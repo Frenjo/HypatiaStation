@@ -5,13 +5,14 @@
  *
  * Takes over after global initialisation happens and the world has been created:
  *	Generates syndicate code phrases and responses.
- *	Initialises job and radio controllers.
- *	Sets up processes.
- *	Calls initialise() on all areas, simulated turfs and movable atoms.
- *	Calls atmos_initialise() and post_status() on all pipe networks and atmospherics machinery.
+ *	Initialises job, radio and economy controllers.
+ *	Creates all processes, then sets them up in order, with deferred processes last.
+ *		The ticker's setup loads an away mission and generates the mining asteroid.
+ *		The initialisation process's setup, deferred until last, calls initialise() and late_initialise() on all atoms.
+ *		Atmospherics machinery connects to its neighbours and broadcasts its status from atmos_initialise(), called in late_initialise().
+ *	Builds the powernets.
  *	Populates latejoin spawn points.
  *	Creates the space parallax background.
- *	Calls setup_genetics() to initialise DNA2.
  *	Sets up factions.
  *	Sets up xenoarchaeological finds and artifacts.
  *

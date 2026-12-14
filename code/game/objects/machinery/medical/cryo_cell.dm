@@ -14,7 +14,7 @@
 	var/current_heat_capacity = 50
 
 /obj/machinery/atmospherics/unary/cryo_cell/initialise()
-	..()
+	. = ..()
 	initialize_directions = dir
 
 /obj/machinery/atmospherics/unary/cryo_cell/Destroy()
