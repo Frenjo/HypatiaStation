@@ -105,7 +105,7 @@
 	if(istype(W, /obj/item/reagent_holder/syringe))
 		var/obj/item/reagent_holder/syringe/S = W
 		to_chat(user, "You inject the solution into the power cell.")
-		if(S.reagents.has_reagent("plasma", 5))
+		if(S.reagents.has_reagent(/datum/reagent/plasma, 5))
 			rigged = 1
 
 			log_admin("LOG: [user.name] ([user.ckey]) injected a power cell with plasma, rigging it to explode.")

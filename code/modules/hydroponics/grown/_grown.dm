@@ -43,7 +43,7 @@
 		output += SPAN_INFO("- Maturation speed: <i>[maturation]</i>")
 		output += SPAN_INFO("- Production speed: <i>[production]</i>")
 		output += SPAN_INFO("- Endurance: <i>[endurance]</i>")
-		output += SPAN_INFO("- Healing properties: <i>[reagents.get_reagent_amount("nutriment")]</i>")
+		output += SPAN_INFO("- Healing properties: <i>[reagents.get_reagent_amount(/datum/reagent/nutriment)]</i>")
 		output += SPAN_INFO_B("*---------*")
 
 		var/joined_output = jointext(output, "<br>")

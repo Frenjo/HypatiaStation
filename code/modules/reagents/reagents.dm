@@ -34,7 +34,7 @@
 			current_list_element = 1
 		var/datum/reagent/current_reagent = reagent_list[current_list_element]
 
-		remove_reagent(current_reagent.id, 1)
+		remove_reagent(current_reagent.type, 1)
 
 		current_list_element++
 		total_transfered++
@@ -43,25 +43,17 @@
 	handle_reactions()
 	return total_transfered
 
+// Returns the reagent with the largest volume.
+/datum/reagents/proc/get_master_reagent()
+	var/the_volume = 0
+	for_no_type_check(var/datum/reagent/A, reagent_list)
+		if(A.volume > the_volume)
+			the_volume = A.volume
+			. = A
+
 /datum/reagents/proc/get_master_reagent_name()
-	var/the_name = null
-	var/the_volume = 0
-	for_no_type_check(var/datum/reagent/A, reagent_list)
-		if(A.volume > the_volume)
-			the_volume = A.volume
-			the_name = A.name
-
-	return the_name
-
-/datum/reagents/proc/get_master_reagent_id()
-	var/the_id = null
-	var/the_volume = 0
-	for_no_type_check(var/datum/reagent/A, reagent_list)
-		if(A.volume > the_volume)
-			the_volume = A.volume
-			the_id = A.id
-
-	return the_id
+	var/datum/reagent/master = get_master_reagent()
+	return master?.name
 
 /datum/reagents/proc/trans_to(obj/target, amount = 1, multiplier = 1, preserve_data = 1)//if preserve_data=0, the reagents data will be lost. Usefull if you use data for some strange stuff and don't want it to be transferred.
 	if(isnull(target?.reagents) || total_volume <= 0)
@@ -81,8 +73,8 @@
 		if(preserve_data)
 			trans_data = current_reagent.data
 
-		R.add_reagent(current_reagent.id, (current_reagent_transfer * multiplier), trans_data, safety = 1)	//safety checks on these so all chemicals are transferred
-		remove_reagent(current_reagent.id, current_reagent_transfer, safety = 1)							// to the target container before handling reactions
+		R.add_reagent(current_reagent.type, (current_reagent_transfer * multiplier), trans_data, safety = 1)	//safety checks on these so all chemicals are transferred
+		remove_reagent(current_reagent.type, current_reagent_transfer, safety = 1)							// to the target container before handling reactions
 
 	update_total()
 	R.update_total()
@@ -112,8 +104,8 @@
 		if(preserve_data)
 			trans_data = current_reagent.data
 
-		B.add_reagent(current_reagent.id, (current_reagent_transfer * multiplier), trans_data, safety = 1)	//safety checks on these so all chemicals are transferred
-		remove_reagent(current_reagent.id, current_reagent_transfer, safety = 1)							// to the target container before handling reactions
+		B.add_reagent(current_reagent.type, (current_reagent_transfer * multiplier), trans_data, safety = 1)	//safety checks on these so all chemicals are transferred
+		remove_reagent(current_reagent.type, current_reagent_transfer, safety = 1)							// to the target container before handling reactions
 
 	update_total()
 	B.update_total()
@@ -149,7 +141,7 @@
 		var/current_reagent_transfer = current_reagent.volume * part
 		if(preserve_data)
 			trans_data = current_reagent.data
-		R.add_reagent(current_reagent.id, (current_reagent_transfer * multiplier), trans_data, safety = 1)	//safety check so all chemicals are transferred before reacting
+		R.add_reagent(current_reagent.type, (current_reagent_transfer * multiplier), trans_data, safety = 1)	//safety check so all chemicals are transferred before reacting
 
 	update_total()
 	R.update_total()
@@ -159,21 +151,14 @@
 	return amount
 
 /datum/reagents/proc/trans_id_to(obj/target, reagent, amount = 1, preserve_data = 1)//Not sure why this proc didn't exist before. It does now! /N
-	if(isnull(target?.reagents) || total_volume <= 0 || !get_reagent_amount(reagent))
+	var/datum/reagent/current_reagent = get_reagent_by_type(reagent)
+	if(isnull(target?.reagents) || total_volume <= 0 || !current_reagent?.volume)
 		return
 
 	var/datum/reagents/R = target.reagents
-	if(get_reagent_amount(reagent)<amount)
-		amount = get_reagent_amount(reagent)
-	amount = min(amount, R.maximum_volume - R.total_volume)
-	var/trans_data = null
-	for_no_type_check(var/datum/reagent/current_reagent, reagent_list)
-		if(current_reagent.id == reagent)
-			if(preserve_data)
-				trans_data = current_reagent.data
-			R.add_reagent(current_reagent.id, amount, trans_data)
-			remove_reagent(current_reagent.id, amount, 1)
-			break
+	amount = min(amount, current_reagent.volume, R.maximum_volume - R.total_volume)
+	R.add_reagent(current_reagent.type, amount, preserve_data ? current_reagent.data : null)
+	remove_reagent(current_reagent.type, amount, 1)
 
 	update_total()
 	R.update_total()
@@ -204,8 +189,8 @@
 		var/datum/reagent/current_reagent = reagent_list[current_list_element]
 		if(preserve_data)
 			trans_data = current_reagent.data
-		R.add_reagent(current_reagent.id, (1 * multiplier), trans_data)
-		remove_reagent(current_reagent.id, 1)
+		R.add_reagent(current_reagent.type, (1 * multiplier), trans_data)
+		remove_reagent(current_reagent.type, 1)
 
 		current_list_element++
 		total_transfered++
@@ -241,8 +226,8 @@
 	do
 		reaction_occured = 0
 		for_no_type_check(var/datum/reagent/R, reagent_list) // Usually a small list
-			// Was a big list but now it should be smaller since we filtered it with our reagent id.
-			for_no_type_check(var/datum/chemical_reaction/C, GLOBL.chemical_reactions_list[R.id])
+			// Was a big list but now it should be smaller since we filtered it with our reagent type.
+			for_no_type_check(var/datum/chemical_reaction/C, GLOBL.chemical_reactions_list[R.type])
 				if(isnull(C))
 					continue
 
@@ -263,15 +248,14 @@
 				var/matching_other = 0
 				var/list/multipliers = list()
 
-				for(var/datum/reagent/required, required_amount in C.required_reagents)
-					var/B = required::id
-					if(!has_reagent(B, required_amount))
+				for_no_type_check_assoc(var/datum/reagent/required, required_amount, C.required_reagents)
+					var/datum/reagent/present = has_reagent(required, required_amount)
+					if(!present)
 						break
 					total_matching_reagents++
-					multipliers += round(get_reagent_amount(B) / required_amount)
-				for(var/datum/reagent/required, required_amount in C.required_catalysts)
-					var/B = required::id
-					if(!has_reagent(B, required_amount))
+					multipliers += round(present.volume / required_amount)
+				for_no_type_check_assoc(var/datum/reagent/required, required_amount, C.required_catalysts)
+					if(!has_reagent(required, required_amount))
 						break
 					total_matching_catalysts++
 
@@ -302,27 +286,21 @@
 				if(total_matching_reagents == total_required_reagents && total_matching_catalysts == total_required_catalysts && matching_container && matching_other)
 					var/multiplier = min(multipliers)
 					var/preserved_data = null
-					for(var/datum/reagent/required, required_amount in C.required_reagents)
-						var/B = required::id
+					for_no_type_check_assoc(var/datum/reagent/required, required_amount, C.required_reagents)
 						if(!preserved_data)
-							preserved_data = get_data(B)
-						remove_reagent(B, (multiplier * required_amount), safety = 1)
+							preserved_data = get_data(required)
+						remove_reagent(required, (multiplier * required_amount), safety = 1)
 
 					var/created_volume = C.result_amount * multiplier
 					if(isnotnull(C.result))
-						// Temporary patch until reagent IDs are removed.
-						var/datum/reagent/result_path = C.result
-						var/result_id = result_path::id
-						// End temporary patch.
-						feedback_add_details("chemical_reaction", "[result_id]|[C.result_amount * multiplier]")
+						feedback_add_details("chemical_reaction", "[C.result]|[C.result_amount * multiplier]")
 						multiplier = max(multiplier, 1) //this shouldnt happen ...
-						add_reagent(result_id, C.result_amount * multiplier)
-						set_data(result_id, preserved_data)
+						add_reagent(C.result, C.result_amount * multiplier)
+						set_data(C.result, preserved_data)
 
 						//add secondary products
-						for(var/datum/reagent/secondary, secondary_amount in C.secondary_results)
-							var/S = secondary::id // Temporary patch until reagent IDs are removed.
-							add_reagent(S, C.result_amount * secondary_amount * multiplier)
+						for_no_type_check_assoc(var/datum/reagent/secondary, secondary_amount, C.secondary_results)
+							add_reagent(secondary, C.result_amount * secondary_amount * multiplier)
 
 					my_atom.visible_message(SPAN_INFO("[icon2html(my_atom, viewers(my_atom))] The solution begins to bubble."))
 
@@ -353,21 +331,27 @@
 	update_total()
 	return 0
 
+// Returns the reagent that's exactly reagent_type, not a subtype.
+/datum/reagents/proc/get_reagent_by_type(reagent_type)
+	for_no_type_check(var/datum/reagent/R, reagent_list)
+		if(R.type == reagent_type)
+			return R
+
 /datum/reagents/proc/isolate_reagent(reagent_type)
 	for_no_type_check(var/datum/reagent/R, reagent_list)
 		if(R.type != reagent_type)
 			del_reagent(R.type)
 			update_total()
 
-/datum/reagents/proc/del_reagent(reagent_type)
-	for_no_type_check(var/datum/reagent/R, reagent_list)
-		if(R.type == reagent_type)
-			reagent_list.Remove(R)
-			qdel(R)
-			update_total()
-			my_atom.on_reagent_change()
-			return 0
-	return 1
+/datum/reagents/proc/del_reagent(reagent)
+	var/datum/reagent/R = get_reagent_by_type(reagent)
+	if(isnull(R))
+		return 1
+	reagent_list.Remove(R)
+	qdel(R)
+	update_total()
+	my_atom.on_reagent_change()
+	return 0
 
 /datum/reagents/proc/update_total()
 	total_volume = 0
@@ -420,49 +404,48 @@
 							return
 						R.reaction_obj(A, R.volume + volume_modifier)
 
-/datum/reagents/proc/add_reagent(reagent, amount, list/data = null, safety = 0)
+/datum/reagents/proc/add_reagent(reagent_type, amount, list/data = null, safety = 0)
 	if(!isnum(amount))
 		return 1
 	update_total()
 	if(total_volume + amount > maximum_volume)
 		amount = (maximum_volume - total_volume) //Doesnt fit in. Make it disappear. Shouldnt happen. Will happen.
 
-	for_no_type_check(var/datum/reagent/R, reagent_list)
-		if(R.id == reagent)
-			R.volume += amount
-			update_total()
-			my_atom.on_reagent_change()
+	var/datum/reagent/existing = get_reagent_by_type(reagent_type)
+	if(isnotnull(existing))
+		existing.volume += amount
+		update_total()
+		my_atom.on_reagent_change()
 
-			// mix dem viruses
-			if(istype(R, /datum/reagent/blood) && reagent == "blood")
-				if(isnotnull(R.data) && isnotnull(data))
-					if(R.data["viruses"] || data["viruses"])
-						var/list/mix1 = R.data["viruses"]
-						var/list/mix2 = data["viruses"]
+		// mix dem viruses
+		if(reagent_type == /datum/reagent/blood)
+			if(isnotnull(existing.data) && isnotnull(data))
+				if(existing.data["viruses"] || data["viruses"])
+					var/list/mix1 = existing.data["viruses"]
+					var/list/mix2 = data["viruses"]
 
-						// Stop issues with the list changing during mixing.
-						var/list/to_mix = list()
+					// Stop issues with the list changing during mixing.
+					var/list/to_mix = list()
 
-						for(var/datum/disease/advance/AD in mix1)
-							to_mix.Add(AD)
-						for(var/datum/disease/advance/AD in mix2)
-							to_mix.Add(AD)
+					for(var/datum/disease/advance/AD in mix1)
+						to_mix.Add(AD)
+					for(var/datum/disease/advance/AD in mix2)
+						to_mix.Add(AD)
 
-						var/datum/disease/advance/AD = Advance_Mix(to_mix)
-						if(isnotnull(AD))
-							var/list/preserve = list(AD)
-							for(var/D in R.data["viruses"])
-								if(!istype(D, /datum/disease/advance))
-									preserve += D
-							R.data["viruses"] = preserve
+					var/datum/disease/advance/AD = Advance_Mix(to_mix)
+					if(isnotnull(AD))
+						var/list/preserve = list(AD)
+						for(var/D in existing.data["viruses"])
+							if(!istype(D, /datum/disease/advance))
+								preserve += D
+						existing.data["viruses"] = preserve
 
-			if(!safety)
-				handle_reactions()
-			return 0
+		if(!safety)
+			handle_reactions()
+		return 0
 
-	var/datum/reagent/D = GLOBL.chemical_reagents_list[reagent]
-	if(isnotnull(D))
-		var/datum/reagent/R = new D.type()
+	if(isnotnull(reagent_type))
+		var/datum/reagent/R = new reagent_type()
 		reagent_list.Add(R)
 		R.holder = src
 		R.volume = amount
@@ -479,7 +462,7 @@
 			handle_reactions()
 		return 0
 	else
-		warning("[my_atom] attempted to add a reagent called '[reagent]' which doesn't exist. ([usr])")
+		warning("[my_atom] attempted to add a reagent of type '[reagent_type]' which doesn't exist. ([usr])")
 
 	if(!safety)
 		handle_reactions()
@@ -490,35 +473,27 @@
 	if(!isnum(amount))
 		return 1
 
-	for_no_type_check(var/datum/reagent/R, reagent_list)
-		if(R.id == reagent)
-			R.volume -= amount
-			update_total()
-			if(!safety)//So it does not handle reactions when it need not to
-				handle_reactions()
-			my_atom.on_reagent_change()
-			return 0
-
-	return 1
+	var/datum/reagent/R = get_reagent_by_type(reagent)
+	if(isnull(R))
+		return 1
+	R.volume -= amount
+	update_total()
+	if(!safety)//So it does not handle reactions when it need not to
+		handle_reactions()
+	my_atom.on_reagent_change()
+	return 0
 
 /datum/reagents/proc/has_reagent(reagent, amount = -1)
-	for_no_type_check(var/datum/reagent/R, reagent_list)
-		if(R.id == reagent)
-			if(!amount)
-				return R
-			else
-				if(R.volume >= amount)
-					return R
-				else return 0
-
+	var/datum/reagent/R = get_reagent_by_type(reagent)
+	if(isnull(R))
+		return 0
+	if(!amount || R.volume >= amount)
+		return R
 	return 0
 
 /datum/reagents/proc/get_reagent_amount(reagent)
-	for_no_type_check(var/datum/reagent/R, reagent_list)
-		if(R.id == reagent)
-			return R.volume
-
-	return 0
+	var/datum/reagent/R = get_reagent_by_type(reagent)
+	return isnotnull(R) ? R.volume : 0
 
 /datum/reagents/proc/get_reagents()
 	var/res = ""
@@ -547,22 +522,19 @@
 		// We found a match, proceed to remove the reagent.	Keep looping, we might find other reagents of the same type.
 		if(matches)
 			// Have our other proc handle removement
-			has_removed_reagent = remove_reagent(R.id, amount, safety)
+			has_removed_reagent = remove_reagent(R.type, amount, safety)
 
 	return has_removed_reagent
 
 //two helper functions to preserve data across reactions (needed for xenoarch)
-/datum/reagents/proc/get_data(reagent_id)
-	for_no_type_check(var/datum/reagent/D, reagent_list)
-		if(D.id == reagent_id)
-			//to_world("proffering a data-carrying reagent ([reagent_id])")
-			return D.data
+/datum/reagents/proc/get_data(reagent)
+	var/datum/reagent/R = get_reagent_by_type(reagent)
+	return R?.data
 
-/datum/reagents/proc/set_data(reagent_id, new_data)
-	for_no_type_check(var/datum/reagent/D, reagent_list)
-		if(D.id == reagent_id)
-			//to_world("reagent data set ([reagent_id])")
-			D.data = new_data
+/datum/reagents/proc/set_data(reagent, new_data)
+	var/datum/reagent/R = get_reagent_by_type(reagent)
+	if(isnotnull(R))
+		R.data = new_data
 
 ///////////////////////////////////////////////////////////////////////////////////
 

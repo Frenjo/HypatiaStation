@@ -390,7 +390,7 @@
 
 	if(istype(O, /obj/item/reagent_holder))
 		var/obj/item/reagent_holder/RG = O
-		RG.reagents.add_reagent("water", min(RG.volume - RG.reagents.total_volume, RG.amount_per_transfer_from_this))
+		RG.reagents.add_reagent(/datum/reagent/water, min(RG.volume - RG.reagents.total_volume, RG.amount_per_transfer_from_this))
 		user.visible_message(
 			SPAN_INFO("[user] fills \the [RG] using \the [src]."),
 			SPAN_INFO("You fill \the [RG] using \the [src].")

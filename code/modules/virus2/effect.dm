@@ -364,8 +364,8 @@
 
 /datum/disease2/effect/stimulant/activate(var/mob/living/carbon/mob, var/multiplier)
 	to_chat(mob, SPAN_NOTICE("You feel a rush of energy inside you!"))
-	if(mob.reagents.get_reagent_amount("hyperzine") < 10)
-		mob.reagents.add_reagent("hyperzine", 4)
+	if(mob.reagents.get_reagent_amount(/datum/reagent/hyperzine) < 10)
+		mob.reagents.add_reagent(/datum/reagent/hyperzine, 4)
 	if(prob(30))
 		mob.jitteriness += 10
 

@@ -37,7 +37,7 @@
 	. = ..()
 	if(isnotnull(matter_amounts))
 		var/list/material_names = list()
-		for(var/decl/material/material_type in matter_amounts)
+		for_no_type_check(var/decl/material/material_type, matter_amounts)
 			material_names += "<em>[lowertext(material_type::name)]</em>"
 		. += SPAN_INFO("It is made from [english_list(material_names)].")
 

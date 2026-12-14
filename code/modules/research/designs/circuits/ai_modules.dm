@@ -1,5 +1,5 @@
-#define AI_MODULE_MATERIALS_COMMON alist(/decl/material/glass = 0.5 MATERIAL_SHEETS, /decl/material/gold = 1 MATERIAL_SHEET, "sacid" = 20)
-#define AI_MODULE_MATERIALS_UNUSUAL alist(/decl/material/glass = 0.5 MATERIAL_SHEETS, /decl/material/diamond = 3 MATERIAL_SHEETS, "sacid" = 20)
+#define AI_MODULE_MATERIALS_COMMON alist(/decl/material/glass = 0.5 MATERIAL_SHEETS, /decl/material/gold = 1 MATERIAL_SHEET, /datum/reagent/toxin/acid = 20)
+#define AI_MODULE_MATERIALS_UNUSUAL alist(/decl/material/glass = 0.5 MATERIAL_SHEETS, /decl/material/diamond = 3 MATERIAL_SHEETS, /datum/reagent/toxin/acid = 20)
 
 ////////////////////////////////////////
 ////////// AI Module Circuits //////////

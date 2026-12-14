@@ -46,8 +46,9 @@ GLOBAL_GLOBL_LIST_INIT(global_map, null)
 
 /atom/New()
 	. = ..()
-	// If the game is already underway, initialise will no longer be called for us.
-	if(global.CTmaster?.initialised)
+	// Once the startup initialisation pass has started, it won't find us in world, so we have to be queued.
+	// The queue is initialised by the initialisation process, after New() has finished.
+	if(global.PCinitialisation?.initialisation_started)
 		queue_for_initialisation(src)
 
 /atom/proc/initialise()
@@ -55,6 +56,11 @@ GLOBAL_GLOBL_LIST_INIT(global_map, null)
 
 	if(GC_DESTROYED(src))
 		CRASH("GC: -- [type] had initialise() called after qdel() --")
+	// The initialisation process checks this flag and won't call initialise() twice.
+	// If this is hit, something has called initialise() directly instead of going through the initialisation process.
+	if(HAS_ATOM_FLAGS(src, ATOM_FLAG_INITIALISED))
+		CRASH("[type] had initialise() called more than once.")
+	SET_ATOM_FLAGS(src, ATOM_FLAG_INITIALISED)
 	return INITIALISE_NORMAL
 
 /atom/proc/late_initialise()

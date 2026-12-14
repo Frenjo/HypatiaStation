@@ -524,7 +524,7 @@ steam.start() -- spawns the effect
 			F.create_reagents(10)
 			if(reagents)
 				for_no_type_check(var/datum/reagent/R, reagents.reagent_list)
-					F.reagents.add_reagent(R.id, 1, safety = 1)		//added safety check since reagents in the foam have already had a chance to react
+					F.reagents.add_reagent(R.type, 1, safety = 1)		//added safety check since reagents in the foam have already had a chance to react
 
 // foam disolves when heated
 // except metal foams
@@ -552,7 +552,7 @@ steam.start() -- spawns the effect
 
 /datum/effect/system/foam_spread
 	var/amount = 5				// the size of the foam spread.
-	var/list/carried_reagents	// the IDs of reagents present when the foam was mixed
+	var/list/carried_reagents	// the types of reagents present when the foam was mixed
 	var/metal = 0				// 0=foam, 1=metalfoam, 2=ironfoam
 
 /datum/effect/system/foam_spread/set_up(amt = 5, loca, datum/reagents/carry = null, metalfoam = 0)
@@ -571,7 +571,7 @@ steam.start() -- spawns the effect
 
 	if(carry && !metal)
 		for_no_type_check(var/datum/reagent/R, carry.reagent_list)
-			carried_reagents += R.id
+			carried_reagents += R.type
 
 /datum/effect/system/foam_spread/start()
 	spawn(0)
@@ -587,10 +587,10 @@ steam.start() -- spawns the effect
 			F.create_reagents(10)
 
 			if(carried_reagents)
-				for(var/id in carried_reagents)
-					F.reagents.add_reagent(id, 1, null, 1) //makes a safety call because all reagents should have already reacted anyway
+				for(var/reagent_type in carried_reagents)
+					F.reagents.add_reagent(reagent_type, 1, null, 1) //makes a safety call because all reagents should have already reacted anyway
 			else
-				F.reagents.add_reagent("water", 1, safety = 1)
+				F.reagents.add_reagent(/datum/reagent/water, 1, safety = 1)
 
 // wall formed by metal foams
 // dense and opaque, but easy to break

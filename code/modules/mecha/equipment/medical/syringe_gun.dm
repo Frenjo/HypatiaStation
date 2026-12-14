@@ -25,8 +25,8 @@
 	SET_ATOM_FLAGS(src, ATOM_FLAG_NO_REACT)
 	syringes = list()
 	known_reagents = list(
-		"inaprovaline" = "Inaprovaline",
-		"dylovene" = "Dylovene"
+		/datum/reagent/inaprovaline = "Inaprovaline",
+		/datum/reagent/dylovene = "Dylovene"
 	)
 	processed_reagents = list()
 	create_reagents(max_volume)
@@ -138,7 +138,7 @@
 		for(var/i in 1 to known_reagents.len)
 			if(m >= synth_speed)
 				break
-			var/reagent = topic.get("reagent_[i]")
+			var/reagent = text2path(topic.get("reagent_[i]"))
 			if(reagent && (reagent in known_reagents))
 				message = "[m ? ", " : null][known_reagents[reagent]]"
 				processed_reagents += reagent
@@ -204,8 +204,8 @@
 
 /obj/item/mecha_equipment/medical/syringe_gun/proc/get_reagents_list()
 	for(var/i in 1 to known_reagents.len)
-		var/reagent_id = known_reagents[i]
-		. += {"<input type="checkbox" value="[reagent_id]" name="reagent_[i]" [(reagent_id in processed_reagents) ? "checked=\"1\"" : null]> [known_reagents[reagent_id]]<br />"}
+		var/reagent_type = known_reagents[i]
+		. += {"<input type="checkbox" value="[reagent_type]" name="reagent_[i]" [(reagent_type in processed_reagents) ? "checked=\"1\"" : null]> [known_reagents[reagent_type]]<br />"}
 
 /obj/item/mecha_equipment/medical/syringe_gun/proc/get_current_reagents()
 	for_no_type_check(var/datum/reagent/R, reagents.reagent_list)
@@ -246,17 +246,17 @@
 		return 0
 	occupant_message(SPAN_INFO_B("Analysing reagents..."))
 	for_no_type_check(var/datum/reagent/R, A.reagents.reagent_list)
-		if(R.reagent_state == 2 && add_known_reagent(R.id, R.name))
+		if(R.reagent_state == 2 && add_known_reagent(R.type, R.name))
 			occupant_message(SPAN_INFO("Reagent analysed, identified as [R.name] and added to database."))
 			send_byjax(chassis.occupant, "msyringegun.browser", "reagents_form", get_reagents_form())
 	occupant_message(SPAN_INFO("Analysis complete."))
 	return 1
 
-/obj/item/mecha_equipment/medical/syringe_gun/proc/add_known_reagent(r_id, r_name)
+/obj/item/mecha_equipment/medical/syringe_gun/proc/add_known_reagent(r_type, r_name)
 	start_cooldown()
-	if(!(r_id in known_reagents))
-		known_reagents.Add(r_id)
-		known_reagents[r_id] = r_name
+	if(!(r_type in known_reagents))
+		known_reagents.Add(r_type)
+		known_reagents[r_type] = r_name
 		return TRUE
 	return FALSE
 

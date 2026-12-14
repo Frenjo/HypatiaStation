@@ -3,7 +3,6 @@
 
 /datum/reagent
 	var/name = "Reagent"
-	var/id = "reagent" // DEPRECATED: In newer code, prefer to use /datum/reagent/* typepaths where possible.
 	var/description = ""
 	var/datum/reagents/holder = null
 	var/reagent_state = REAGENT_SOLID
@@ -15,6 +14,16 @@
 	var/overdose_dam = 1
 	//var/list/viruses = list()
 	var/color = "#000000" // rgb: 0, 0, 0 (does not support alpha channels - yet!)
+
+	// How this reagent looks in a drinking glass, if it's the main reagent in one.
+	var/glass_name = null
+	var/glass_desc = null
+	var/glass_icon_state = null
+
+	// How a condiment bottle looks, if this is the main reagent in one.
+	var/condiment_name = null
+	var/condiment_desc = null
+	var/condiment_icon_state = null
 
 /datum/reagent/Destroy() // This should only be called by the holder, so it's already handled clearing its references
 	holder = null
@@ -50,13 +59,13 @@
 			chance = chance * 100
 
 			if(prob(chance) && !block)
-				M.reagents?.add_reagent(self.id, self.volume / 2)
+				M.reagents?.add_reagent(self.type, self.volume / 2)
 	return 1
 
 /datum/reagent/proc/reaction_obj(obj/O, volume)
 	qdel(src)
 	//By default we transfer a small part of the reagent to the object if it can hold reagents.
-	O.reagents?.add_reagent(id, volume / 3)
+	O.reagents?.add_reagent(type, volume / 3)
 
 /datum/reagent/proc/reaction_turf(turf/T, volume)
 	qdel(src)
@@ -69,7 +78,7 @@
 	if(overdose > 0 && volume >= overdose) //Overdosing, wooo
 		C.adjustToxLoss(overdose_dam)
 	C.nutrition += nutriment_factor
-	holder.remove_reagent(id, custom_metabolism) //By default it slowly disappears.
+	holder.remove_reagent(type, custom_metabolism) //By default it slowly disappears.
 
 /datum/reagent/proc/on_move(mob/M)
 	return

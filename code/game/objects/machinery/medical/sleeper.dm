@@ -104,8 +104,8 @@
 				if(src.connected.occupant)
 					if(src.connected.occupant.stat == DEAD)
 						to_chat(usr, SPAN_DANGER("This person has no life for to preserve anymore. Take them to a department capable of reanimating them."))
-					else if(src.connected.occupant.health > 0 || href_list["chemical"] == "inaprovaline")
-						src.connected.inject_chemical(usr, href_list["chemical"], text2num(href_list["amount"]))
+					else if(src.connected.occupant.health > 0 || text2path(href_list["chemical"]) == /datum/reagent/inaprovaline)
+						src.connected.inject_chemical(usr, text2path(href_list["chemical"]), text2num(href_list["amount"]))
 					else
 						to_chat(usr, SPAN_DANGER("This person is not in good enough condition for sleepers to be effective! Use another means of treatment, such as cryogenics!"))
 					src.updateUsrDialog()
@@ -148,11 +148,11 @@
 
 	var/mob/living/carbon/human/occupant = null
 	var/available_chemicals = list(
-		"inaprovaline" = "Inaprovaline",
-		"soporific" = "Soporific",
-		"paracetamol" = "Paracetamol",
-		"dylovene" = "Dylovene",
-		"dexalin" = "Dexalin"
+		/datum/reagent/inaprovaline = "Inaprovaline",
+		/datum/reagent/toxin/soporific = "Soporific",
+		/datum/reagent/paracetamol = "Paracetamol",
+		/datum/reagent/dylovene = "Dylovene",
+		/datum/reagent/dexalin = "Dexalin"
 	)
 	var/amounts = list(5, 10)
 	var/obj/item/reagent_holder/glass/beaker = null
@@ -280,8 +280,8 @@
 	M.Paralyse(1)
 	M.Weaken(1)
 	M.Stun(1)
-	if(M.reagents.get_reagent_amount("inaprovaline") < 5)
-		M.reagents.add_reagent("inaprovaline", 5)
+	if(M.reagents.get_reagent_amount(/datum/reagent/inaprovaline) < 5)
+		M.reagents.add_reagent(/datum/reagent/inaprovaline, 5)
 	return
 
 /obj/machinery/sleeper/proc/toggle_filter()
@@ -303,6 +303,8 @@
 	icon_state = idle_icon_state
 
 /obj/machinery/sleeper/proc/inject_chemical(mob/living/user, chemical, amount)
+	if(!(chemical in available_chemicals))
+		return
 	if(src.occupant && src.occupant.reagents)
 		if(src.occupant.reagents.get_reagent_amount(chemical) + amount <= 20)
 			src.occupant.reagents.add_reagent(chemical, amount)

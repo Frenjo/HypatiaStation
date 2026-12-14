@@ -55,11 +55,11 @@
 	if(progress < CENTRIFUGE_MAX_PROGRESS)
 		return	//Not done yet.
 
-	var/transfer_enzymes = centrifuging_item.reagents.get_reagent_amount("enzyme")
+	var/transfer_enzymes = centrifuging_item.reagents.get_reagent_amount(/datum/reagent/enzyme)
 
 	if(transfer_enzymes)
 		enzymes += transfer_enzymes
-		centrifuging_item.reagents.remove_reagent("enzyme", transfer_enzymes)
+		centrifuging_item.reagents.remove_reagent(/datum/reagent/enzyme, transfer_enzymes)
 
 	output += centrifuging_item
 	busy = 0

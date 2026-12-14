@@ -13,13 +13,15 @@
 	if(length(things))
 		for(var/i = lootcount, i > 0, i--)
 			if(!length(things))
-				return
+				break
 
 			var/loot_spawn = pick(things)
 			var/loot_path = text2path(loot_spawn)
 
+			// Invalid paths are removed so they can't be picked again, as are valid ones if we can't spawn the same item twice.
 			if(!loot_path || !lootdoubles)
 				things.Remove(loot_spawn)
+			if(!loot_path)
 				continue
 
 			new loot_path(GET_TURF(src))

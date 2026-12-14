@@ -234,7 +234,7 @@
 /mob/living/carbon/monkey/proc/breathe()
 	if(reagents)
 
-		if(reagents.has_reagent("lexorin")) return
+		if(reagents.has_reagent(/datum/reagent/toxin/lexorin)) return
 
 	if(!loc) return //probably ought to make a proper fix for this, but :effort: --NeoFite
 
@@ -376,7 +376,7 @@
 		var/ratio = (breath.gas[/decl/xgm_gas/plasma] / safe_toxins_max) * 10
 		//adjustToxLoss(clamp(ratio, MIN_PLASMA_DAMAGE, MAX_PLASMA_DAMAGE))	//Limit amount of damage toxin exposure can do per second
 		if(reagents)
-			reagents.add_reagent("plasma", clamp(ratio, MIN_PLASMA_DAMAGE, MAX_PLASMA_DAMAGE))
+			reagents.add_reagent(/datum/reagent/plasma, clamp(ratio, MIN_PLASMA_DAMAGE, MAX_PLASMA_DAMAGE))
 		toxins_alert = max(toxins_alert, 1)
 	else
 		toxins_alert = 0
@@ -473,7 +473,7 @@
 			if( health <= 20 && prob(1) )
 				spawn(0)
 					emote("gasp")
-			if(!reagents.has_reagent("inaprovaline"))
+			if(!reagents.has_reagent(/datum/reagent/inaprovaline))
 				adjustOxyLoss(1)
 			Paralyse(3)
 		if(halloss > 100)

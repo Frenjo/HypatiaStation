@@ -76,7 +76,7 @@
 				if(isslime(target))
 					to_chat(user, SPAN_WARNING("You are unable to locate any blood."))
 					return
-				if(src.reagents.has_reagent("blood"))
+				if(src.reagents.has_reagent(/datum/reagent/blood))
 					to_chat(user, SPAN_WARNING("There is already a blood sample in this syringe."))
 					return
 				if(iscarbon(target))//maybe just add a blood reagent to all mobs. Then you can suck them dry...With hundreds of syringes. Jolly good idea.

@@ -158,7 +158,7 @@
 /obj/item/mecha_equipment/tool/extinguisher/initialise()
 	. = ..()
 	create_reagents(200)
-	reagents.add_reagent("water", 200)
+	reagents.add_reagent(/datum/reagent/water, 200)
 
 /obj/item/mecha_equipment/tool/extinguisher/action(atom/target)
 	if(!..() || get_dist(chassis, target) > 3)

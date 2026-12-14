@@ -15,6 +15,7 @@ GLOBAL_GLOBL_ALIST_NEW(cached_icons)
 	volume = 70
 
 	var/paint_type = ""
+	var/paint_reagent = /datum/reagent/paint
 
 /obj/item/reagent_holder/glass/paint/afterattack(turf/open/target, mob/user, proximity)
 	if(!proximity)
@@ -33,7 +34,7 @@ GLOBAL_GLOBL_ALIST_NEW(cached_icons)
 		name = "paint remover bucket"
 	else if(paint_type && length(paint_type) > 0)
 		name = paint_type + " " + name
-	reagents.add_reagent("paint_[paint_type]", volume)
+	reagents.add_reagent(paint_reagent, volume)
 
 /obj/item/reagent_holder/glass/paint/on_reagent_change() //Until we have a generic "paint", this will give new colours to all paints in the can
 	var/mixedcolor = mix_colour_from_reagents(reagents.reagent_list)
@@ -43,33 +44,41 @@ GLOBAL_GLOBL_ALIST_NEW(cached_icons)
 /obj/item/reagent_holder/glass/paint/red
 	icon_state = "red"
 	paint_type = "red"
+	paint_reagent = /datum/reagent/paint/red
 
 /obj/item/reagent_holder/glass/paint/green
 	icon_state = "green"
 	paint_type = "green"
+	paint_reagent = /datum/reagent/paint/green
 
 /obj/item/reagent_holder/glass/paint/blue
 	icon_state = "blue"
 	paint_type = "blue"
+	paint_reagent = /datum/reagent/paint/blue
 
 /obj/item/reagent_holder/glass/paint/yellow
 	icon_state = "yellow"
 	paint_type = "yellow"
+	paint_reagent = /datum/reagent/paint/yellow
 
 /obj/item/reagent_holder/glass/paint/violet
 	icon_state = "violet"
 	paint_type = "violet"
+	paint_reagent = /datum/reagent/paint/violet
 
 /obj/item/reagent_holder/glass/paint/black
 	icon_state = "black"
 	paint_type = "black"
+	paint_reagent = /datum/reagent/paint/black
 
 /obj/item/reagent_holder/glass/paint/white
 	icon_state = "white"
 	paint_type = "white"
+	paint_reagent = /datum/reagent/paint/white
 
 /obj/item/reagent_holder/glass/paint/remover
 	paint_type = "remover"
+	paint_reagent = /datum/reagent/paint_remover
 
 /*
 /obj/item/paint
@@ -175,7 +184,6 @@ GLOBAL_GLOBL_ALIST_NEW(cached_icons)
 
 /datum/reagent/paint
 	name = "Paint"
-	id = "paint_"
 	reagent_state = 2
 	color = "#808080"
 	description = "This paint will only adhere to floor tiles."
@@ -196,43 +204,35 @@ GLOBAL_GLOBL_ALIST_NEW(cached_icons)
 
 /datum/reagent/paint/red
 	name = "Red Paint"
-	id = "paint_red"
 	color = "#FE191A"
 
 /datum/reagent/paint/green
 	name = "Green Paint"
 	color = "#18A31A"
-	id = "paint_green"
 
 /datum/reagent/paint/blue
 	name = "Blue Paint"
 	color = "#247CFF"
-	id = "paint_blue"
 
 /datum/reagent/paint/yellow
 	name = "Yellow Paint"
 	color = "#FDFE7D"
-	id = "paint_yellow"
 
 /datum/reagent/paint/violet
 	name = "Violet Paint"
 	color = "#CC0099"
-	id = "paint_violet"
 
 /datum/reagent/paint/black
 	name = "Black Paint"
 	color = "#333333"
-	id = "paint_black"
 
 /datum/reagent/paint/white
 	name = "White Paint"
 	color = "#F0F8FF"
-	id = "paint_white"
 
 
 /datum/reagent/paint_remover
 	name = "Paint Remover"
-	id = "paint_remover"
 	description = "Paint remover is used to remove floor paint from floor tiles."
 	reagent_state = 2
 	color = "#808080"

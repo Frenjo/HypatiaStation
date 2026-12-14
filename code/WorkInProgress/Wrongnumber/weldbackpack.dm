@@ -11,7 +11,7 @@
 /obj/item/weldpack/initialise()
 	. = ..()
 	create_reagents(max_fuel)
-	reagents.add_reagent("fuel", max_fuel)
+	reagents.add_reagent(/datum/reagent/fuel, max_fuel)
 
 /obj/item/weldpack/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))

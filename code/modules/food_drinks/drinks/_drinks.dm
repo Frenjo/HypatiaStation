@@ -57,7 +57,8 @@
 		if(isrobot(user)) //Cyborg modules that include drinks automatically refill themselves, but drain the borg's cell
 			var/mob/living/silicon/robot/bro = user
 			bro.cell.use(30)
-			var/refill = R.get_master_reagent_id()
+			var/datum/reagent/master = R.get_master_reagent()
+			var/refill = master?.type
 			spawn(600)
 				R.add_reagent(refill, fillevel)
 
@@ -92,11 +93,12 @@
 			return
 
 
-		var/datum/reagent/refill
-		var/datum/reagent/refillName
+		var/refill
+		var/refillName
 		if(isrobot(user))
-			refill = reagents.get_master_reagent_id()
-			refillName = reagents.get_master_reagent_name()
+			var/datum/reagent/master = reagents.get_master_reagent()
+			refill = master?.type
+			refillName = master?.name
 
 		var/trans = src.reagents.trans_to(target, amount_per_transfer_from_this)
 		to_chat(user, SPAN_INFO("You transfer [trans] units of the solution to [target]."))

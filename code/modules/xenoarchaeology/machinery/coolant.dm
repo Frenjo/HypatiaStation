@@ -1,6 +1,5 @@
 /datum/reagent/coolant
 	name = "Coolant"
-	id = "coolant"
 	description = "Industrial cooling substance."
 	reagent_state = REAGENT_LIQUID
 	color = "#C8A5DC" // rgb: 200, 165, 220
@@ -21,7 +20,7 @@
 
 /obj/structure/reagent_dispenser/coolanttank/initialise()
 	. = ..()
-	reagents.add_reagent("coolant", 1000)
+	reagents.add_reagent(/datum/reagent/coolant, 1000)
 
 /obj/structure/reagent_dispenser/coolanttank/bullet_act(obj/projectile/Proj)
 	if(istype(Proj, /obj/projectile/energy) || istype(Proj, /obj/projectile/bullet))

@@ -42,7 +42,7 @@
 	if(iscarbon(M))
 		var/mob/living/carbon/C = M
 		if(C == user)								//If you're eating it yourself.
-			var/fullness = C.nutrition + (C.reagents.get_reagent_amount("nutriment") * 25)
+			var/fullness = C.nutrition + (C.reagents.get_reagent_amount(/datum/reagent/nutriment) * 25)
 			if(fullness <= 50)
 				to_chat(C, SPAN_WARNING("You hungrily chew out a piece of [src] and gobble it!"))
 			if(fullness > 50 && fullness <= 150)
@@ -56,7 +56,7 @@
 				return 0
 		else
 			if(!isslime(C))		//If you're feeding it to someone else.
-				var/fullness = C.nutrition + (C.reagents.get_reagent_amount("nutriment") * 25)
+				var/fullness = C.nutrition + (C.reagents.get_reagent_amount(/datum/reagent/nutriment) * 25)
 				if(fullness <= (550 * (1 + C.overeatduration / 1000)))
 					for(var/mob/O in viewers(world.view, user))
 						O.show_message(SPAN_WARNING("[user] attempts to feed [C] [src]."), 1)
@@ -233,8 +233,8 @@
 //	icon_state = "xburger"												//Refers to an icon in food.dmi
 //	New()																//Don't mess with this.
 //		..()															//Same here.
-//		reagents.add_reagent("xenomicrobes", 10)						//This is what is in the food item. you may copy/paste
-//		reagents.add_reagent("nutriment", 2)							//	this line of code for all the contents.
+//		reagents.add_reagent(/datum/reagent/disease/xenomicrobes, 10)						//This is what is in the food item. you may copy/paste
+//		reagents.add_reagent(/datum/reagent/nutriment, 2)							//	this line of code for all the contents.
 //		bitesize = 3													//This is the amount each bite consumes.
 
 /obj/item/reagent_holder/food/snacks/aesirsalad
@@ -341,25 +341,25 @@
 	var/chaosselect = pick(1,2,3,4,5,6,7,8,9,10)
 	switch(chaosselect)
 		if(1)
-			reagents.add_reagent("nutriment", 3)
+			reagents.add_reagent(/datum/reagent/nutriment, 3)
 		if(2)
-			reagents.add_reagent("capsaicin", 3)
+			reagents.add_reagent(/datum/reagent/capsaicin, 3)
 		if(3)
-			reagents.add_reagent("frostoil", 3)
+			reagents.add_reagent(/datum/reagent/frostoil, 3)
 		if(4)
-			reagents.add_reagent("sprinkles", 3)
+			reagents.add_reagent(/datum/reagent/sprinkles, 3)
 		if(5)
-			reagents.add_reagent("plasma", 3)
+			reagents.add_reagent(/datum/reagent/plasma, 3)
 		if(6)
-			reagents.add_reagent("coco", 3)
+			reagents.add_reagent(/datum/reagent/coco, 3)
 		if(7)
-			reagents.add_reagent("slimejelly", 3)
+			reagents.add_reagent(/datum/reagent/toxin/slimejelly, 3)
 		if(8)
-			reagents.add_reagent("banana", 3)
+			reagents.add_reagent(/datum/reagent/drink/banana, 3)
 		if(9)
-			reagents.add_reagent("berryjuice", 3)
+			reagents.add_reagent(/datum/reagent/drink/berryjuice, 3)
 		if(10)
-			reagents.add_reagent("tricordrazine", 3)
+			reagents.add_reagent(/datum/reagent/tricordrazine, 3)
 
 /obj/item/reagent_holder/food/snacks/donut/jelly
 	name = "jelly donut"
@@ -709,7 +709,7 @@
 /*
 	var/datum/disease/F = new /datum/disease/pierrot_throat(0)
 	var/list/data = list("viruses"= list(F))
-	reagents.add_reagent("blood", 4, data)
+	reagents.add_reagent(/datum/reagent/blood, 4, data)
 */
 
 /obj/item/reagent_holder/food/snacks/mimeburger
@@ -743,7 +743,7 @@
 			"[user] takes a piece of omelette with their fork!",
 			"\blue You take a piece of omelette with your fork!"
 		)
-		reagents.remove_reagent("nutriment", 1)
+		reagents.remove_reagent(/datum/reagent/nutriment, 1)
 		if (reagents.total_volume <= 0)
 			qdel(src)
 /*
@@ -753,7 +753,7 @@
 	desc = "That's all you can say!"
 	New()
 		..()
-		reagents.add_reagent("nutriment", 1)
+		reagents.add_reagent(/datum/reagent/nutriment, 1)
 */
 
 /obj/item/reagent_holder/food/snacks/muffin
@@ -1139,39 +1139,39 @@
 	var/mysteryselect = pick(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
 	switch(mysteryselect)
 		if(1)
-			reagents.add_reagent("nutriment", 6)
-			reagents.add_reagent("capsaicin", 3)
-			reagents.add_reagent("tomatojuice", 2)
+			reagents.add_reagent(/datum/reagent/nutriment, 6)
+			reagents.add_reagent(/datum/reagent/capsaicin, 3)
+			reagents.add_reagent(/datum/reagent/drink/tomatojuice, 2)
 		if(2)
-			reagents.add_reagent("nutriment", 6)
-			reagents.add_reagent("frostoil", 3)
-			reagents.add_reagent("tomatojuice", 2)
+			reagents.add_reagent(/datum/reagent/nutriment, 6)
+			reagents.add_reagent(/datum/reagent/frostoil, 3)
+			reagents.add_reagent(/datum/reagent/drink/tomatojuice, 2)
 		if(3)
-			reagents.add_reagent("nutriment", 5)
-			reagents.add_reagent("water", 5)
-			reagents.add_reagent("tricordrazine", 5)
+			reagents.add_reagent(/datum/reagent/nutriment, 5)
+			reagents.add_reagent(/datum/reagent/water, 5)
+			reagents.add_reagent(/datum/reagent/tricordrazine, 5)
 		if(4)
-			reagents.add_reagent("nutriment", 5)
-			reagents.add_reagent("water", 10)
+			reagents.add_reagent(/datum/reagent/nutriment, 5)
+			reagents.add_reagent(/datum/reagent/water, 10)
 		if(5)
-			reagents.add_reagent("nutriment", 2)
-			reagents.add_reagent("banana", 10)
+			reagents.add_reagent(/datum/reagent/nutriment, 2)
+			reagents.add_reagent(/datum/reagent/drink/banana, 10)
 		if(6)
-			reagents.add_reagent("nutriment", 6)
-			reagents.add_reagent("blood", 10)
+			reagents.add_reagent(/datum/reagent/nutriment, 6)
+			reagents.add_reagent(/datum/reagent/blood, 10)
 		if(7)
-			reagents.add_reagent("slimejelly", 10)
-			reagents.add_reagent("water", 10)
+			reagents.add_reagent(/datum/reagent/toxin/slimejelly, 10)
+			reagents.add_reagent(/datum/reagent/water, 10)
 		if(8)
-			reagents.add_reagent("carbon", 10)
-			reagents.add_reagent("toxin", 10)
+			reagents.add_reagent(/datum/reagent/carbon, 10)
+			reagents.add_reagent(/datum/reagent/toxin, 10)
 		if(9)
-			reagents.add_reagent("nutriment", 5)
-			reagents.add_reagent("tomatojuice", 10)
+			reagents.add_reagent(/datum/reagent/nutriment, 5)
+			reagents.add_reagent(/datum/reagent/drink/tomatojuice, 10)
 		if(10)
-			reagents.add_reagent("nutriment", 6)
-			reagents.add_reagent("tomatojuice", 5)
-			reagents.add_reagent("imidazoline", 5)
+			reagents.add_reagent(/datum/reagent/nutriment, 6)
+			reagents.add_reagent(/datum/reagent/drink/tomatojuice, 5)
+			reagents.add_reagent(/datum/reagent/imidazoline, 5)
 
 /obj/item/reagent_holder/food/snacks/wishsoup
 	name = "Wish Soup"
@@ -1215,7 +1215,7 @@
 	bitesize = 2
 	New()
 		..()
-		reagents.add_reagent("nutriment", 4)
+		reagents.add_reagent(/datum/reagent/nutriment, 4)
 		baconbeacon = new /obj/item/radio/beacon/bacon(src)
 	On_Consume()
 		if(!reagents.total_volume)

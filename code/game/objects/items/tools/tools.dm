@@ -173,11 +173,10 @@
 	var/status = 1					//Whether the welder is secured or unsecured (able to attach rods to it to make a flamethrower)
 	var/max_fuel = 20				//The max amount of fuel the welder can hold
 
-/obj/item/welding_torch/New()
-//	var/random_fuel = min(rand(10,20),max_fuel)
-	create_reagents(max_fuel)
-	reagents.add_reagent("fuel", max_fuel)
+/obj/item/welding_torch/initialise()
 	. = ..()
+	create_reagents(max_fuel)
+	reagents.add_reagent(/datum/reagent/fuel, max_fuel)
 
 /obj/item/welding_torch/get_examine_text(mob/user)
 	. = ..()
@@ -285,14 +284,14 @@
 
 //Returns the amount of fuel in the welder
 /obj/item/welding_torch/proc/get_fuel()
-	return reagents.get_reagent_amount("fuel")
+	return reagents.get_reagent_amount(/datum/reagent/fuel)
 
 //Removes fuel from the welding torch. If a mob is passed, it will perform an eyecheck on the mob. This should probably be renamed to use()
 /obj/item/welding_torch/proc/remove_fuel(amount = 1, mob/M = null)
 	if(!welding || !check_fuel())
 		return 0
 	if(get_fuel() >= amount)
-		reagents.remove_reagent("fuel", amount)
+		reagents.remove_reagent(/datum/reagent/fuel, amount)
 		check_fuel()
 		if(isnotnull(M))
 			eyecheck(M)

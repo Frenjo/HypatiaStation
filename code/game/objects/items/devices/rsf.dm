@@ -220,7 +220,7 @@ RSF
 	to_chat(user, SPAN_INFO("Fabricating cookie..."))
 	var/obj/item/reagent_holder/food/snacks/cookie/S = new /obj/item/reagent_holder/food/snacks/cookie(T)
 	if(toxin)
-		S.reagents.add_reagent("chloralhydrate", 15)
+		S.reagents.add_reagent(/datum/reagent/toxin/chloralhydrate, 15)
 	if(isrobot(user))
 		var/mob/living/silicon/robot/robby = user
 		robby.cell.charge -= 100

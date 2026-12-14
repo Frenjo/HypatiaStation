@@ -35,27 +35,15 @@
 
 /hook/global_init/proc/init_chemistry()
 	. = TRUE
-	// Chemical Reagents - Initialises all /datum/reagent into a list, indexed by reagent id.
-	for(var/path in subtypesof(/datum/reagent))
-		var/datum/reagent/D = new path()
-		GLOBL.chemical_reagents_list[D.id] = D
-
 	// Chemical Reactions - Initialises all /datum/chemical_reaction into a list.
-	// It is filtered into multiple lists within a list.
+	// It is filtered into multiple lists within a list, indexed by the first required reagent's typepath.
 	// For example:
-	// chemical_reaction_list["plasma"] is a list of all reactions relating to plasma
+	// chemical_reaction_list[/datum/reagent/plasma] is a list of all reactions relating to plasma
 	for(var/path in subtypesof(/datum/chemical_reaction))
 		var/datum/chemical_reaction/D = new path()
-		var/list/reaction_ids = list()
-
-		if(length(D.required_reagents))
-			for(var/datum/reagent/required in D.required_reagents)
-				reaction_ids.Add(required::id)
-
-		// Create filters based on each reagent id in the required reagents list.
-		for(var/id in reaction_ids)
-			LAZYADD(GLOBL.chemical_reactions_list[id], D)
-			break // Don't bother adding ourselves to other reagent ids, it is redundant.
+		for_no_type_check(var/datum/reagent/required, D.required_reagents)
+			LAZYADD(GLOBL.chemical_reactions_list[required], D)
+			break // Don't bother adding ourselves to other reagents, it is redundant.
 
 // Medical side effects - Initialises all /datum/medical_effect into a list, indexed by name.
 /hook/global_init/proc/init_medical_side_effects()

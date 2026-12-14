@@ -10,7 +10,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/shand/initialise()
 	. = ..()
-	reagents.add_reagent("bicaridine", round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/bicaridine, round((potency / 10), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/shand/attack_self(mob/user)
@@ -36,8 +36,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/mtear/initialise()
 	. = ..()
-	reagents.add_reagent("honey", 1 + round((potency / 10), 1))
-	reagents.add_reagent("kelotane", 3 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/honey, 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/kelotane, 3 + round((potency / 5), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/mtear/attack_self(mob/user)

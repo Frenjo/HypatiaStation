@@ -55,7 +55,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	files = new /datum/research(src) // Sets up the research data holder.
 	if(!id)
 		FOR_MACHINES_TYPED(server, /obj/machinery/r_n_d/server/centcom)
-			queue_for_initialisation(server)
+			server.assign_server_ids()
 			break
 	sync_devices()
 
@@ -526,7 +526,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 					if(DESIGN_TYPE_AUTOLATHE)
 						dat += "Lathe Type: Auto-lathe<BR>"
 				dat += "Required Materials:<BR>"
-				for(var/decl/material/material_type, material_amount in d_disk.blueprint.materials)
+				for_no_type_check_assoc(var/decl/material/material_type, material_amount, d_disk.blueprint.materials)
 					dat += "* [material_type::name] x [material_amount]<BR>"
 				dat += "<HR>Operations: "
 				dat += "<A href='byond://?src=\ref[src];updt_design=1'>Upload to Database</A> || "
@@ -642,7 +642,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 			dat += "Material Storage<BR><HR>"
 			GET_COMPONENT_FROM(lathe_container, /datum/component/material_container, linked_lathe)
 			var/alist/materials = lathe_container.get_all_materials()
-			for(var/decl/material/material_type, material_amount in materials)
+			for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
 				var/per_unit = material_type::per_unit
 				dat += "* [material_amount] cm<sup>3</sup> of <font color='[material_type::colour_code]'>[material_type::name]</font> || Eject: "
 				if(material_amount >= per_unit)
@@ -719,7 +719,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 			dat += "Material Storage<BR><HR>"
 			GET_COMPONENT_FROM(imprinter_container, /datum/component/material_container, linked_imprinter)
 			var/alist/materials = imprinter_container.get_all_materials()
-			for(var/decl/material/material_type, material_amount in materials)
+			for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
 				var/per_unit = material_type::per_unit
 				dat += "* [material_amount] cm<sup>3</sup> of <font color='[material_type::colour_code]'>[material_type::name]</font> || Eject: "
 				if(material_amount >= per_unit)

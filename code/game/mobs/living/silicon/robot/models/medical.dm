@@ -44,4 +44,4 @@
 		needle.update_icon()
 	if(robby.emagged)
 		var/obj/item/reagent_holder/spray/polyacid/spray = locate() in modules
-		spray.reagents.add_reagent("pacid", 2)
+		spray.reagents.add_reagent(/datum/reagent/toxin/acid/polyacid, 2)

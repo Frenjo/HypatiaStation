@@ -804,7 +804,7 @@ var/list/datum/dna/hivemind_bank = list()
 	T.Paralyse(10)
 	T.make_jittery(1000)
 	if(T.reagents)
-		T.reagents.add_reagent("lexorin", 40)
+		T.reagents.add_reagent(/datum/reagent/toxin/lexorin, 40)
 	feedback_add_details("changeling_powers", "DTHS")
 	return 1
 

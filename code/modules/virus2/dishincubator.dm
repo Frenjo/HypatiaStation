@@ -160,9 +160,14 @@
 		icon_state = "incubator"
 
 	if(beaker)
-		if(!beaker.reagents.remove_reagent("virusfood",5))
+		if(!beaker.reagents.remove_reagent(/datum/reagent/virus_food, 5))
 			foodsupply += 10
-		if(!beaker.reagents.remove_reagent("toxin",1))
-			toxins += 1
+		for(var/datum/reagent/toxin/T in beaker.reagents.reagent_list.Copy()) // Copied as emptied reagents are removed from the list.
+			toxins += max(T.toxpwr, 1)
+			beaker.reagents.remove_reagent(T.type, 1)
+		var/datum/reagent/plasma/P = beaker.reagents.has_reagent(/datum/reagent/plasma)
+		if(P)
+			toxins += max(P.toxpwr, 1)
+			beaker.reagents.remove_reagent(/datum/reagent/plasma, 1)
 
 	src.updateUsrDialog()

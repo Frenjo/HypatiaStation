@@ -3,7 +3,7 @@
 	max_stages = 3
 	spread = "Airborne"
 	cure = "Rest & Spaceacillin"
-	cure_id = "spaceacillin"
+	cure_id = /datum/reagent/spaceacillin
 	agent = "XY-rhinovirus"
 	affected_species = list(SPECIES_HUMAN, "Monkey")
 	permeability_mod = 0.5

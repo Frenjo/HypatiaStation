@@ -58,7 +58,7 @@
 /obj/item/robot_model/service/respawn_consumable(mob/living/silicon/robot/robby)
 	. = ..()
 	var/obj/item/reagent_holder/food/condiment/enzyme/enzyme_container = locate() in modules
-	enzyme_container?.reagents.add_reagent("enzyme", 2)
+	enzyme_container?.reagents.add_reagent(/datum/reagent/enzyme, 2)
 	if(robby.emagged)
 		var/obj/item/reagent_holder/food/drinks/cans/beer/special_brew/special = locate() in modules
-		special.reagents.add_reagent("beer2", 2)
+		special.reagents.add_reagent(/datum/reagent/toxin/beer2, 2)

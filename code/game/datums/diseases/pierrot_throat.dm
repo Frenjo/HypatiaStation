@@ -3,7 +3,7 @@
 	max_stages = 4
 	spread = "Airborne"
 	cure = "A whole banana."
-	cure_id = "banana"
+	cure_id = /datum/reagent/drink/banana
 	cure_chance = 75
 	agent = "H0NI<42 Virus"
 	affected_species = list(SPECIES_HUMAN)

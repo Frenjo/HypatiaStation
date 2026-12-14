@@ -423,7 +423,7 @@
 		adjustCloneLoss(0.1)
 
 /mob/living/carbon/human/proc/breathe()
-	if(reagents.has_reagent("lexorin"))
+	if(reagents.has_reagent(/datum/reagent/toxin/lexorin))
 		return
 	if(istype(loc, /obj/machinery/atmospherics/unary/cryo_cell))
 		return
@@ -530,7 +530,7 @@
 		return
 
 	if(isnull(breath) || (breath.total_moles == 0) || suiciding)
-		if(reagents.has_reagent("inaprovaline"))
+		if(reagents.has_reagent(/datum/reagent/inaprovaline))
 			return
 
 		if(suiciding)
@@ -658,7 +658,7 @@
 	if(toxins_pp > safe_toxins_max)
 		var/ratio = (poison/safe_toxins_max) * 10
 		if(reagents)
-			reagents.add_reagent("toxin", clamp(ratio, MIN_PLASMA_DAMAGE, MAX_PLASMA_DAMAGE))
+			reagents.add_reagent(/datum/reagent/toxin, clamp(ratio, MIN_PLASMA_DAMAGE, MAX_PLASMA_DAMAGE))
 		toxins_alert = max(toxins_alert, 1)
 	else
 		toxins_alert = 0
@@ -1680,7 +1680,7 @@
 
 	var/temp = PULSE_NORM
 
-	if(round(vessel.get_reagent_amount("blood")) <= BLOOD_VOLUME_BAD)	//how much blood do we have
+	if(round(vessel.get_reagent_amount(/datum/reagent/blood)) <= BLOOD_VOLUME_BAD)	//how much blood do we have
 		temp = PULSE_THREADY	//not enough :(
 
 	if(status_flags & FAKEDEATH)

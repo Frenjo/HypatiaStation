@@ -1,6 +1,5 @@
 /datum/reagent/paracetamol
 	name = "Paracetamol"
-	id = "paracetamol"
 	description = "Most probably know this as Tylenol, but this chemical is a mild, simple painkiller."
 
 	reagent_state = REAGENT_LIQUID
@@ -14,7 +13,6 @@
 
 /datum/reagent/tramadol
 	name = "Tramadol"
-	id = "tramadol"
 	description = "A simple, yet effective painkiller."
 
 	reagent_state = REAGENT_LIQUID
@@ -28,7 +26,6 @@
 
 /datum/reagent/oxycodone
 	name = "Oxycodone"
-	id = "oxycodone"
 	description = "An effective and very addictive painkiller."
 
 	reagent_state = REAGENT_LIQUID

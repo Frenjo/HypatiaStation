@@ -4,7 +4,7 @@
 	spread = "On contact"
 	spread_type = CONTACT_GENERAL
 	cure = "Common Cold Anti-bodies & Spaceacillin"
-	cure_id = "spaceacillin"
+	cure_id = /datum/reagent/spaceacillin
 	agent = "ICE9-rhinovirus"
 	affected_species = list(SPECIES_HUMAN)
 	desc = "If left untreated the subject will slow, as if partly frozen."

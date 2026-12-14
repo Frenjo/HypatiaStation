@@ -148,11 +148,8 @@
 		data["beakerMaxVolume"] = null
 
 	var/list/chemicals = list()
-	for(var/datum/reagent/dispensable in dispensable_reagents)
-		var/re = dispensable::id
-		var/datum/reagent/temp = GLOBL.chemical_reagents_list[re]
-		if(temp)
-			chemicals.Add(list(list("title" = temp.name, "id" = temp.id, "commands" = list("dispense" = temp.id)))) // list in a list because Byond merges the first list...
+	for_no_type_check(var/datum/reagent/dispensable, dispensable_reagents)
+		chemicals.Add(list(list("title" = dispensable::name, "commands" = list("dispense" = "[dispensable]")))) // list in a list because Byond merges the first list...
 	data["chemicals"] = chemicals
 
 	// update the ui if it exists, returns null if no ui is passed/found
@@ -179,13 +176,13 @@
 			amount = 100
 
 	if(href_list["dispense"])
-		var/datum/reagent/dispensed = GLOBL.chemical_reagents_list[href_list["dispense"]]
-		if(isnotnull(dispensed) && dispensable_reagents.Find(dispensed::type) && isnotnull(beaker))
+		var/dispensed = text2path(href_list["dispense"])
+		if(isnotnull(dispensed) && dispensable_reagents.Find(dispensed) && isnotnull(beaker))
 			var/obj/item/reagent_holder/B = src.beaker
 			var/datum/reagents/R = B.reagents
 			var/space = R.maximum_volume - R.total_volume
 
-			R.add_reagent(href_list["dispense"], min(amount, energy * 10, space))
+			R.add_reagent(dispensed, min(amount, energy * 10, space))
 			energy = max(energy - min(amount, energy * 10, space) / 10, 0)
 
 	if(href_list["ejectBeaker"])
@@ -424,30 +421,30 @@
 
 		else if(href_list["add"])
 			if(href_list["amount"])
-				var/id = href_list["add"]
+				var/reagent_type = text2path(href_list["add"])
 				var/amount = text2num(href_list["amount"])
-				R.trans_id_to(src, id, amount)
+				R.trans_id_to(src, reagent_type, amount)
 
 		else if(href_list["addcustom"])
-			var/id = href_list["addcustom"]
+			var/reagent_type = href_list["addcustom"]
 			useramount = input("Select the amount to transfer.", 30, useramount) as num
 			useramount = isgoodnumber(useramount)
-			src.Topic(null, list("amount" = "[useramount]", "add" = "[id]"))
+			src.Topic(null, list("amount" = "[useramount]", "add" = "[reagent_type]"))
 
 		else if(href_list["remove"])
 			if(href_list["amount"])
-				var/id = href_list["remove"]
+				var/reagent_type = text2path(href_list["remove"])
 				var/amount = text2num(href_list["amount"])
 				if(mode)
-					reagents.trans_id_to(beaker, id, amount)
+					reagents.trans_id_to(beaker, reagent_type, amount)
 				else
-					reagents.remove_reagent(id, amount)
+					reagents.remove_reagent(reagent_type, amount)
 
 		else if(href_list["removecustom"])
-			var/id = href_list["removecustom"]
+			var/reagent_type = href_list["removecustom"]
 			useramount = input("Select the amount to transfer.", 30, useramount) as num
 			useramount = isgoodnumber(useramount)
-			src.Topic(null, list("amount" = "[useramount]", "remove" = "[id]"))
+			src.Topic(null, list("amount" = "[useramount]", "remove" = "[reagent_type]"))
 
 		else if(href_list["toggle"])
 			mode = !mode
@@ -572,22 +569,22 @@
 			for_no_type_check(var/datum/reagent/G, R.reagent_list)
 				dat += "[G.name], [G.volume] Units - " // Removed a space between [G.name] and the folllowing comma for OCD reasons. -Frenjo
 				dat += "<A href='byond://?src=\ref[src];analyse=1;desc=[G.description];name=[G.name]'>(Analyse)</A> "
-				dat += "<A href='byond://?src=\ref[src];add=[G.id];amount=1'>(1)</A> "
-				dat += "<A href='byond://?src=\ref[src];add=[G.id];amount=5'>(5)</A> "
-				dat += "<A href='byond://?src=\ref[src];add=[G.id];amount=10'>(10)</A> "
-				dat += "<A href='byond://?src=\ref[src];add=[G.id];amount=[G.volume]'>(All)</A> "
-				dat += "<A href='byond://?src=\ref[src];addcustom=[G.id]'>(Custom)</A><BR>"
+				dat += "<A href='byond://?src=\ref[src];add=[G.type];amount=1'>(1)</A> "
+				dat += "<A href='byond://?src=\ref[src];add=[G.type];amount=5'>(5)</A> "
+				dat += "<A href='byond://?src=\ref[src];add=[G.type];amount=10'>(10)</A> "
+				dat += "<A href='byond://?src=\ref[src];add=[G.type];amount=[G.volume]'>(All)</A> "
+				dat += "<A href='byond://?src=\ref[src];addcustom=[G.type]'>(Custom)</A><BR>"
 
 		dat += "<HR>Transfer to <A href='byond://?src=\ref[src];toggle=1'>[(!mode ? "disposal" : "beaker")]:</A><BR>"
 		if(reagents.total_volume)
 			for_no_type_check(var/datum/reagent/N, reagents.reagent_list)
 				dat += "[N.name] , [N.volume] Units - "
 				dat += "<A href='byond://?src=\ref[src];analyse=1;desc=[N.description];name=[N.name]'>(Analyse)</A> "
-				dat += "<A href='byond://?src=\ref[src];remove=[N.id];amount=1'>(1)</A> "
-				dat += "<A href='byond://?src=\ref[src];remove=[N.id];amount=5'>(5)</A> "
-				dat += "<A href='byond://?src=\ref[src];remove=[N.id];amount=10'>(10)</A> "
-				dat += "<A href='byond://?src=\ref[src];remove=[N.id];amount=[N.volume]'>(All)</A> "
-				dat += "<A href='byond://?src=\ref[src];removecustom=[N.id]'>(Custom)</A><BR>"
+				dat += "<A href='byond://?src=\ref[src];remove=[N.type];amount=1'>(1)</A> "
+				dat += "<A href='byond://?src=\ref[src];remove=[N.type];amount=5'>(5)</A> "
+				dat += "<A href='byond://?src=\ref[src];remove=[N.type];amount=10'>(10)</A> "
+				dat += "<A href='byond://?src=\ref[src];remove=[N.type];amount=[N.volume]'>(All)</A> "
+				dat += "<A href='byond://?src=\ref[src];removecustom=[N.type]'>(Custom)</A><BR>"
 		else
 			dat += "Empty<BR>"
 		if(!condi)
@@ -684,7 +681,7 @@
 
 				if(D)
 					B.name = "[D.name] vaccine bottle"
-					B.reagents.add_reagent("vaccine", 15, vaccine_type)
+					B.reagents.add_reagent(/datum/reagent/vaccine, 15, vaccine_type)
 					wait = 1
 					var/datum/reagents/R = beaker.reagents
 					var/datum/reagent/blood/Blood = null
@@ -718,7 +715,7 @@
 				name = D.name
 			B.name = "[name] culture bottle"
 			B.desc = "A small bottle. Contains [D.agent] culture in synthblood medium."
-			B.reagents.add_reagent("blood", 20, data)
+			B.reagents.add_reagent(/datum/reagent/blood, 20, data)
 			src.updateUsrDialog()
 			wait = 1
 			spawn(1000)
@@ -897,25 +894,25 @@
 	var/limit = 10
 	var/list/blend_items = list (
 		//Sheets
-		/obj/item/stack/sheet/plasma = list("plasma" = 20),
-		/obj/item/stack/sheet/uranium = list("uranium" = 20),
-		/obj/item/stack/sheet/bananium = list("banana" = 20),
-		/obj/item/stack/sheet/silver = list("silver" = 20),
-		/obj/item/stack/sheet/gold = list("gold" = 20),
-		/obj/item/grown/nettle = list("sacid" = 0),
-		/obj/item/grown/deathnettle = list("pacid" = 0),
+		/obj/item/stack/sheet/plasma = list(/datum/reagent/plasma = 20),
+		/obj/item/stack/sheet/uranium = list(/datum/reagent/uranium = 20),
+		/obj/item/stack/sheet/bananium = list(/datum/reagent/drink/banana = 20),
+		/obj/item/stack/sheet/silver = list(/datum/reagent/silver = 20),
+		/obj/item/stack/sheet/gold = list(/datum/reagent/gold = 20),
+		/obj/item/grown/nettle = list(/datum/reagent/toxin/acid = 0),
+		/obj/item/grown/deathnettle = list(/datum/reagent/toxin/acid/polyacid = 0),
 
 		//Blender Stuff
-		/obj/item/reagent_holder/food/snacks/grown/soybeans = list("soymilk" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/tomato = list("ketchup" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/corn = list("cornoil" = 0),
+		/obj/item/reagent_holder/food/snacks/grown/soybeans = list(/datum/reagent/drink/milk/soymilk = 0),
+		/obj/item/reagent_holder/food/snacks/grown/tomato = list(/datum/reagent/ketchup = 0),
+		/obj/item/reagent_holder/food/snacks/grown/corn = list(/datum/reagent/cornoil = 0),
 		///obj/item/reagent_holder/food/snacks/grown/wheat = list("flour" = -5),
-		/obj/item/reagent_holder/food/snacks/grown/ricestalk = list("rice" = -5),
-		/obj/item/reagent_holder/food/snacks/grown/cherries = list("cherryjelly" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/plastellium = list("plasticide" = 5),
+		/obj/item/reagent_holder/food/snacks/grown/ricestalk = list(/datum/reagent/rice = -5),
+		/obj/item/reagent_holder/food/snacks/grown/cherries = list(/datum/reagent/cherryjelly = 0),
+		/obj/item/reagent_holder/food/snacks/grown/plastellium = list(/datum/reagent/plasticide = 5),
 
 		//archaeology!
-		/obj/item/rocksliver = list("ground_rock" = 50),
+		/obj/item/rocksliver = list(/datum/reagent/ground_rock = 50),
 
 		//All types that you can put into the grinder to transfer the reagents to the beaker. !Put all recipes above this.!
 		/obj/item/reagent_holder/pill = list(),
@@ -924,16 +921,16 @@
 
 	var/list/juice_items = list (
 		//Juicer Stuff
-		/obj/item/reagent_holder/food/snacks/grown/tomato = list("tomatojuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/carrot = list("carrotjuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/berries = list("berryjuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/banana = list("banana" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/potato = list("potato" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/lemon = list("lemonjuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/orange = list("orangejuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/lime = list("limejuice" = 0),
-		/obj/item/reagent_holder/food/snacks/watermelonslice = list("watermelonjuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/poisonberries = list("poisonberryjuice" = 0),
+		/obj/item/reagent_holder/food/snacks/grown/tomato = list(/datum/reagent/drink/tomatojuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/carrot = list(/datum/reagent/drink/carrotjuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/berries = list(/datum/reagent/drink/berryjuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/banana = list(/datum/reagent/drink/banana = 0),
+		/obj/item/reagent_holder/food/snacks/grown/potato = list(/datum/reagent/drink/potato_juice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/lemon = list(/datum/reagent/drink/lemonjuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/orange = list(/datum/reagent/drink/orangejuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/lime = list(/datum/reagent/drink/limejuice = 0),
+		/obj/item/reagent_holder/food/snacks/watermelonslice = list(/datum/reagent/drink/watermelonjuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/poisonberries = list(/datum/reagent/drink/poisonberryjuice = 0),
 	)
 
 	var/list/holdingitems = list()
@@ -1183,13 +1180,13 @@
 			var/amount = allowed[r_id]
 			if(amount <= 0)
 				if(amount == 0)
-					if(O.reagents != null && O.reagents.has_reagent("nutriment"))
-						beaker.reagents.add_reagent(r_id, min(O.reagents.get_reagent_amount("nutriment"), space))
-						O.reagents.remove_reagent("nutriment", min(O.reagents.get_reagent_amount("nutriment"), space))
+					if(O.reagents != null && O.reagents.has_reagent(/datum/reagent/nutriment))
+						beaker.reagents.add_reagent(r_id, min(O.reagents.get_reagent_amount(/datum/reagent/nutriment), space))
+						O.reagents.remove_reagent(/datum/reagent/nutriment, min(O.reagents.get_reagent_amount(/datum/reagent/nutriment), space))
 				else
-					if(O.reagents != null && O.reagents.has_reagent("nutriment"))
-						beaker.reagents.add_reagent(r_id, min(round(O.reagents.get_reagent_amount("nutriment")*abs(amount)), space))
-						O.reagents.remove_reagent("nutriment", min(O.reagents.get_reagent_amount("nutriment"), space))
+					if(O.reagents != null && O.reagents.has_reagent(/datum/reagent/nutriment))
+						beaker.reagents.add_reagent(r_id, min(round(O.reagents.get_reagent_amount(/datum/reagent/nutriment)*abs(amount)), space))
+						O.reagents.remove_reagent(/datum/reagent/nutriment, min(O.reagents.get_reagent_amount(/datum/reagent/nutriment), space))
 
 			else
 				O.reagents.trans_id_to(beaker, r_id, min(amount, space))

@@ -50,13 +50,13 @@
 
 	playsound(src, 'sound/effects/spray2.ogg', 50, 1, -6)
 
-	if(reagents.has_reagent("sacid"))
+	if(reagents.has_reagent(/datum/reagent/toxin/acid))
 		message_admins("[key_name_admin(user)] fired sulphuric acid from \a [src].")
 		log_game("[key_name(user)] fired sulphuric acid from \a [src].")
-	if(reagents.has_reagent("pacid"))
+	if(reagents.has_reagent(/datum/reagent/toxin/acid/polyacid))
 		message_admins("[key_name_admin(user)] fired Polyacid from \a [src].")
 		log_game("[key_name(user)] fired Polyacid from \a [src].")
-	if(reagents.has_reagent("lube"))
+	if(reagents.has_reagent(/datum/reagent/lube))
 		message_admins("[key_name_admin(user)] fired Space lube from \a [src].")
 		log_game("[key_name(user)] fired Space lube from \a [src].")
 	return

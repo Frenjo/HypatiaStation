@@ -11,7 +11,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/cabbage/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
 	bitesize = reagents.total_volume
 
 /*
@@ -27,7 +27,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/potato/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
 	bitesize = reagents.total_volume
 
 /obj/item/reagent_holder/food/snacks/grown/potato/attackby(obj/item/W, mob/user)
@@ -57,7 +57,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/soybeans/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 20), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -73,8 +73,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/carrot/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 20), 1))
-	reagents.add_reagent("imidazoline", 3 + round(potency / 5, 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/imidazoline, 3 + round(potency / 5, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -90,6 +90,6 @@
 
 /obj/item/reagent_holder/food/snacks/grown/whitebeet/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", round((potency / 20), 1))
-	reagents.add_reagent("sugar", 1 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/sugar, 1 + round((potency / 5), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)

@@ -92,11 +92,11 @@
 		if(user.mind && (user.mind.assigned_role == "Chaplain"))
 			call(/obj/effect/rune/proc/revealrunes)(src)*/
 	if(istype(user.mind?.assigned_job, /datum/job/chaplain))
-		if(A.reagents?.has_reagent("water")) //blesses all the water in the holder
+		if(A.reagents?.has_reagent(/datum/reagent/water)) //blesses all the water in the holder
 			to_chat(user, SPAN_INFO("You bless [A]."))
-			var/water2holy = A.reagents.get_reagent_amount("water")
+			var/water2holy = A.reagents.get_reagent_amount(/datum/reagent/water)
 			A.reagents.del_reagent(/datum/reagent/water)
-			A.reagents.add_reagent("holywater", water2holy)
+			A.reagents.add_reagent(/datum/reagent/water/holy, water2holy)
 
 /obj/item/storage/bible/attackby(obj/item/W, mob/user)
 	if(isnotnull(use_sound))

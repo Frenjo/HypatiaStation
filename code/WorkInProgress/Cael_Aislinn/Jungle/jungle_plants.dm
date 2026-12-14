@@ -64,7 +64,7 @@
 //*******************************//
 
 var/list/fruit_icon_states = list("badrecipe", "kudzupod", "reishi", "lime", "grapes", "boiledrorocore", "chocolateegg")
-var/list/reagent_effects = list("toxin", "dylovene", "soporific", "space_drugs", "mindbreaker", "zombiepowder", "impedrezene")
+var/list/reagent_effects = list(/datum/reagent/toxin, /datum/reagent/dylovene, /datum/reagent/toxin/soporific, /datum/reagent/space_drugs, /datum/reagent/toxin/mindbreaker, /datum/reagent/toxin/zombiepowder, /datum/reagent/impedrezene)
 var/jungle_plants_init = 0
 
 /proc/init_jungle_plants()

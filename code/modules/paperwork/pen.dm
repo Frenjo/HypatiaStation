@@ -65,7 +65,7 @@
 /obj/item/pen/sleepypen/initialise()
 	. = ..()
 	create_reagents(30) // Used to be 300.
-	reagents.add_reagent("chloralhydrate", 22)	//Used to be 100 sleep toxin//30 Chloral seems to be fatal, reducing it to 22./N
+	reagents.add_reagent(/datum/reagent/toxin/chloralhydrate, 22)	//Used to be 100 sleep toxin//30 Chloral seems to be fatal, reducing it to 22./N
 
 /obj/item/pen/sleepypen/attack(mob/M, mob/user)
 	if(!(ismob(M)))
@@ -86,9 +86,9 @@
 /obj/item/pen/paralysis/initialise()
 	. = ..()
 	create_reagents(50)
-	reagents.add_reagent("zombiepowder", 10)
-	reagents.add_reagent("impedrezene", 25)
-	reagents.add_reagent("cryptobiolin", 15)
+	reagents.add_reagent(/datum/reagent/toxin/zombiepowder, 10)
+	reagents.add_reagent(/datum/reagent/impedrezene, 25)
+	reagents.add_reagent(/datum/reagent/cryptobiolin, 15)
 
 /obj/item/pen/paralysis/attack(mob/M, mob/user)
 	if(!(ismob(M)))

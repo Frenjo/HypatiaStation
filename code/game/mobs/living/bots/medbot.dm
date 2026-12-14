@@ -28,21 +28,21 @@
 	var/heal_threshold = 10 //Start healing when they have this much damage in a category
 	var/use_beaker = 0 //Use reagents in beaker instead of default treatment agents.
 	//Setting which reagents to use to treat what by default. By id.
-	var/treatment_brute = "tricordrazine"
-	var/treatment_oxy = "tricordrazine"
-	var/treatment_fire = "tricordrazine"
-	var/treatment_tox = "tricordrazine"
-	var/treatment_virus = "spaceacillin"
+	var/treatment_brute = /datum/reagent/tricordrazine
+	var/treatment_oxy = /datum/reagent/tricordrazine
+	var/treatment_fire = /datum/reagent/tricordrazine
+	var/treatment_tox = /datum/reagent/tricordrazine
+	var/treatment_virus = /datum/reagent/spaceacillin
 	var/shut_up = 0 //self explanatory :)
 
 /mob/living/bot/medbot/mysterious
 	name = "mysterious medibot"
 	desc = "International Medibot of mystery."
 	skin = "bezerk"
-	treatment_oxy = "dexalinp"
-	treatment_brute = "bicaridine"
-	treatment_fire = "kelotane"
-	treatment_tox = "dylovene"
+	treatment_oxy = /datum/reagent/dexalinp
+	treatment_brute = /datum/reagent/bicaridine
+	treatment_fire = /datum/reagent/kelotane
+	treatment_tox = /datum/reagent/dylovene
 
 /mob/living/bot/medbot/New()
 	. = ..()
@@ -373,7 +373,7 @@
 		reagent_id = "internal_beaker"
 
 	if(emagged == 2) //Emagged! Time to poison everybody.
-		reagent_id = "toxin"
+		reagent_id = /datum/reagent/toxin
 
 	var/virus = 0
 	for(var/datum/disease/D in to_heal.viruses)

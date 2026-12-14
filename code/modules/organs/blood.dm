@@ -21,7 +21,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 	if(isnotnull(species) && HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD)) //We want the var for safety but we can do without the actual blood.
 		return
 
-	vessel.add_reagent("blood", 560)
+	vessel.add_reagent(/datum/reagent/blood, 560)
 	spawn(1)
 		fixblood()
 
@@ -39,7 +39,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 		return
 
 	if(stat != DEAD && bodytemperature >= 170)	//Dead or cryosleep people do not pump the blood.
-		var/blood_volume = round(vessel.get_reagent_amount("blood"))
+		var/blood_volume = round(vessel.get_reagent_amount(/datum/reagent/blood))
 
 		//Blood regeneration if there is some space
 		if(blood_volume < 560 && blood_volume)
@@ -52,12 +52,12 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 							break
 
 				B.volume += 0.1 // regenerate blood VERY slowly
-				if(reagents.has_reagent("nutriment"))	//Getting food speeds it up
+				if(reagents.has_reagent(/datum/reagent/nutriment))	//Getting food speeds it up
 					B.volume += 0.4
-					reagents.remove_reagent("nutriment", 0.1)
-				if(reagents.has_reagent("iron"))	//Hematogen candy anyone?
+					reagents.remove_reagent(/datum/reagent/nutriment, 0.1)
+				if(reagents.has_reagent(/datum/reagent/iron))	//Hematogen candy anyone?
 					B.volume += 0.8
-					reagents.remove_reagent("iron", 0.1)
+					reagents.remove_reagent(/datum/reagent/iron, 0.1)
 
 		// Damaged heart virtually reduces the blood volume, as the blood isn't
 		// being pumped properly anymore.
@@ -145,7 +145,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 	var/list/obj/effect/decal/cleanable/blood/drip/nums = list()
 	var/list/iconL = list("1", "2", "3", "4", "5")
 
-	vessel.remove_reagent("blood", amm)
+	vessel.remove_reagent(/datum/reagent/blood, amm)
 
 	for(var/obj/effect/decal/cleanable/blood/drip/G in T)
 		nums += G
@@ -196,8 +196,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 
 	var/list/temp_chem = list()
 	for_no_type_check(var/datum/reagent/R, reagents.reagent_list)
-		temp_chem += R.id
-		temp_chem[R.id] = R.volume
+		temp_chem["[R.type]"] = R.volume
 	B.data["trace_chem"] = list2params(temp_chem)
 	return B
 
@@ -206,11 +205,11 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 	if(isnotnull(species) && HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
 		return null
 
-	if(vessel.get_reagent_amount("blood") < amount)
+	if(vessel.get_reagent_amount(/datum/reagent/blood) < amount)
 		return null
 
 	. = ..()
-	vessel.remove_reagent("blood", amount) // Removes blood if human
+	vessel.remove_reagent(/datum/reagent/blood, amount) // Removes blood if human
 
 //Transfers blood from container ot vessels
 /mob/living/carbon/proc/inject_blood(obj/item/reagent_holder/container, amount)
@@ -226,17 +225,17 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 	var/list/chems = list()
 	chems = params2list(injected.data["trace_chem"])
 	for(var/C in chems)
-		reagents.add_reagent(C, (text2num(chems[C]) / 560) * amount)//adds trace chemicals to owner's blood
+		reagents.add_reagent(text2path(C), (text2num(chems[C]) / 560) * amount)//adds trace chemicals to owner's blood
 	reagents.update_total()
 
-	container.reagents.remove_reagent("blood", amount)
+	container.reagents.remove_reagent(/datum/reagent/blood, amount)
 
 //Transfers blood from container ot vessels, respecting blood types compatability.
 /mob/living/carbon/human/inject_blood(obj/item/reagent_holder/container, amount)
 	var/datum/reagent/blood/injected = get_blood(container.reagents)
 
 	if(isnotnull(species) && HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
-		reagents.add_reagent("blood", amount, injected.data)
+		reagents.add_reagent(/datum/reagent/blood, amount, injected.data)
 		reagents.update_total()
 		return
 
@@ -245,10 +244,10 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 	if(isnull(injected) || isnull(our))
 		return
 	if(blood_incompatible(injected.data["blood_type"], our.data["blood_type"]) )
-		reagents.add_reagent("toxin", amount * 0.5)
+		reagents.add_reagent(/datum/reagent/toxin, amount * 0.5)
 		reagents.update_total()
 	else
-		vessel.add_reagent("blood", amount, injected.data)
+		vessel.add_reagent(/datum/reagent/blood, amount, injected.data)
 		vessel.update_total()
 	..()
 

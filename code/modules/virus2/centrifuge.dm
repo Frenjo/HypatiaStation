@@ -99,11 +99,10 @@
 			if (!B)
 				state("\The [src.name] buzzes, \"No antibody carrier detected.\"", "blue")
 
-			else if(sample.reagents.has_reagent("toxins"))
-				state("\The [src.name] beeps, \"Pathogen purging speed above nominal.\"", "blue")
-				delay = delay/2
-
 			else
+				if((locate(/datum/reagent/toxin) in sample.reagents.reagent_list) || sample.reagents.has_reagent(/datum/reagent/plasma))
+					state("\The [src.name] beeps, \"Pathogen purging speed above nominal.\"", "blue")
+					delay = delay/2
 				curing = delay
 				playsound(src, 'sound/machines/juicer.ogg', 50, 1)
 				update_icon()
@@ -137,9 +136,9 @@
 		return
 
 	var/list/data = list("antibodies" = B.data["antibodies"])
-	var/amt= sample.reagents.get_reagent_amount("blood")
-	sample.reagents.remove_reagent("blood",amt)
-	sample.reagents.add_reagent("antibodies",amt,data)
+	var/amt= sample.reagents.get_reagent_amount(/datum/reagent/blood)
+	sample.reagents.remove_reagent(/datum/reagent/blood, amt)
+	sample.reagents.add_reagent(/datum/reagent/antibodies, amt,data)
 
 	state("\The [src.name] pings", "blue")
 

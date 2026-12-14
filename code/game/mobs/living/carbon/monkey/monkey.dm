@@ -107,7 +107,7 @@
 /mob/living/carbon/monkey/movement_delay()
 	. = ..()
 	if(isnotnull(reagents))
-		if(reagents.has_reagent("hyperzine") || reagents.has_reagent("nuka_cola"))
+		if(reagents.has_reagent(/datum/reagent/hyperzine) || reagents.has_reagent(/datum/reagent/drink/cold/nuka_cola))
 			return -1
 
 	var/health_deficiency = (100 - health)

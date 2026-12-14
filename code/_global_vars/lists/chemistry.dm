@@ -1,5 +1,4 @@
-GLOBAL_GLOBL_LIST_NEW(chemical_reactions_list)	// List of all /datum/chemical_reaction datums. Used during chemical reactions.
-GLOBAL_GLOBL_ALIST_NEW(chemical_reagents_list)	// Associative list of all /datum/reagent datums indexed by reagent id. Used by chemistry stuff.
+GLOBAL_GLOBL_LIST_NEW(chemical_reactions_list)	// List of all /datum/chemical_reaction datums indexed by their first required reagent's typepath. Used during chemical reactions.
 GLOBAL_GLOBL_ALIST_NEW(side_effects)			// Associative list of all medical side effect types indexed by name. |BS12
 
 //feel free to add shit to lists below

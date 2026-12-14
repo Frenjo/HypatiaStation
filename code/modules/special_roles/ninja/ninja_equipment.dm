@@ -79,9 +79,9 @@ ________________________________________________________________________________
 	var/mob/living/carbon/affecting = null 				//The wearer.
 	var/obj/item/cell/cell						//Starts out with a high-capacity cell using New().
 	var/datum/effect/system/spark_spread/spark_system	//To create sparks.
-	var/list/reagent_list = list(							//The reagents ids which are added to the suit at New().
-		"tricordrazine", "dexalinp", "spaceacillin",
-		"dylovene", "nutriment", "radium", "hyronalin"
+	var/list/reagent_list = list(							//The reagent types which are added to the suit at New().
+		/datum/reagent/tricordrazine, /datum/reagent/dexalinp, /datum/reagent/spaceacillin,
+		/datum/reagent/dylovene, /datum/reagent/nutriment, /datum/reagent/radium, /datum/reagent/hyronalin
 	)
 
 	var/list/stored_research = list()			// For stealing station research.
@@ -158,11 +158,11 @@ ________________________________________________________________________________
 
 	var/reagent_amount //reagent initialize
 	for(var/reagent_id in reagent_list)
-		reagent_amount += reagent_id == "radium" ? adrenaline_max_volume + (adrenaline_boosts * adrenaline_inject_volume) : adrenaline_max_volume // AI can inject radium directly.
+		reagent_amount += reagent_id == /datum/reagent/radium ? adrenaline_max_volume + (adrenaline_boosts * adrenaline_inject_volume) : adrenaline_max_volume // AI can inject radium directly.
 	reagents = new(reagent_amount)
 	reagents.my_atom = src
 	for(var/reagent_id in reagent_list)
-		reagent_id == "radium" ? reagents.add_reagent(reagent_id, adrenaline_max_volume+(adrenaline_boosts*adrenaline_inject_volume)) : reagents.add_reagent(reagent_id, adrenaline_max_volume)//It will take into account radium used for adrenaline boosting.
+		reagent_id == /datum/reagent/radium ? reagents.add_reagent(reagent_id, adrenaline_max_volume+(adrenaline_boosts*adrenaline_inject_volume)) : reagents.add_reagent(reagent_id, adrenaline_max_volume)//It will take into account radium used for adrenaline boosting.
 	cell = new/obj/item/cell/high//The suit should *always* have a battery because so many things rely on it.
 	cell.charge = 9000//Starting charge should not be higher than maximum charge. It leads to problems with recharging.
 
@@ -435,7 +435,7 @@ ________________________________________________________________________________
 			for_no_type_check(var/datum/reagent/R, reagents.reagent_list)
 				if(istype(R, /datum/reagent/radium) && controller == NINJA_WEARER_CONTROL)//Can only directly inject radium when AI is in control.
 					continue
-				dat += "<li><a href='byond://?src=\ref[src];choice=Inject;name=[R.name];tag=[R.id]'><img src=sos_2.png> Inject [R.name]: [(reagents.get_reagent_amount(R.id) - (istype(R, /datum/reagent/radium) ? (adrenaline_boosts * adrenaline_inject_volume) : 0)) / (istype(R, /datum/reagent/nutriment) ? 5 : adrenaline_inject_volume)] left</a></li>"
+				dat += "<li><a href='byond://?src=\ref[src];choice=Inject;name=[R.name];tag=[R.type]'><img src=sos_2.png> Inject [R.name]: [(reagents.get_reagent_amount(R.type) - (istype(R, /datum/reagent/radium) ? (adrenaline_boosts * adrenaline_inject_volume) : 0)) / (istype(R, /datum/reagent/nutriment) ? 5 : adrenaline_inject_volume)] left</a></li>"
 			dat += "</ul>"
 		if(1)
 			dat += "<h4><img src=sos_5.png> Atmospheric Scan:</h4>"//Headers don't need breaks. They are automatically placed.
@@ -669,11 +669,12 @@ ________________________________________________________________________________
 			P.add_overlay(image('icons/obj/items/devices/pda.dmi', "pda-r"))
 
 		if("Inject")
-			if( (href_list["tag"]=="radium"? (reagents.get_reagent_amount("radium"))<=(adrenaline_boosts*adrenaline_inject_volume) : !reagents.get_reagent_amount(href_list["tag"])) )//Special case for radium. If there are only adrenaline_boosts*adrenaline_inject_volume radium units left.
+			var/reagent_type = text2path(href_list["tag"])
+			if( (reagent_type == /datum/reagent/radium ? (reagents.get_reagent_amount(/datum/reagent/radium))<=(adrenaline_boosts*adrenaline_inject_volume) : !reagents.get_reagent_amount(reagent_type)) )//Special case for radium. If there are only adrenaline_boosts*adrenaline_inject_volume radium units left.
 				to_chat(display_to, SPAN_WARNING("Error: the suit cannot perform this function. Out of [href_list["name"]]."))
 			else
 				reagents.reaction(U, 2)
-				reagents.trans_id_to(U, href_list["tag"], href_list["tag"]=="nutriment"?5:adrenaline_inject_volume)//Nutriment is a special case since it's very potent. Shouldn't influence actual refill amounts or anything.
+				reagents.trans_id_to(U, reagent_type, reagent_type == /datum/reagent/nutriment ? 5 : adrenaline_inject_volume)//Nutriment is a special case since it's very potent. Shouldn't influence actual refill amounts or anything.
 				to_chat(display_to, "Injecting...")
 				to_chat(U, "You feel a tiny prick and a sudden rush of substance in to your veins.")
 
@@ -939,9 +940,9 @@ ________________________________________________________________________________
 			var/total_reagent_transfer//Keep track of this stuff.
 			for(var/reagent_id in reagent_list)
 				var/datum/reagent/R = I.reagents.has_reagent(reagent_id)//Mostly to pull up the name of the reagent after calculating. Also easier to use than writing long proc paths.
-				if(R&&reagents.get_reagent_amount(reagent_id)<adrenaline_max_volume+(reagent_id == "radium"?(adrenaline_boosts*adrenaline_inject_volume):0)&&R.volume>=adrenaline_inject_volume)//Radium is always special.
+				if(R&&reagents.get_reagent_amount(reagent_id)<adrenaline_max_volume+(reagent_id == /datum/reagent/radium?(adrenaline_boosts*adrenaline_inject_volume):0)&&R.volume>=adrenaline_inject_volume)//Radium is always special.
 					//Here we determine how much reagent will actually transfer if there is enough to transfer or there is a need of transfer. Minimum of max amount available (using adrenaline_inject_volume) or amount needed.
-					var/amount_to_transfer = min( (adrenaline_max_volume+(reagent_id == "radium"?(adrenaline_boosts*adrenaline_inject_volume):0)-reagents.get_reagent_amount(reagent_id)) ,(round(R.volume/adrenaline_inject_volume))*adrenaline_inject_volume)//In the end here, we round the amount available, then multiply it again.
+					var/amount_to_transfer = min( (adrenaline_max_volume+(reagent_id == /datum/reagent/radium?(adrenaline_boosts*adrenaline_inject_volume):0)-reagents.get_reagent_amount(reagent_id)) ,(round(R.volume/adrenaline_inject_volume))*adrenaline_inject_volume)//In the end here, we round the amount available, then multiply it again.
 					R.volume -= amount_to_transfer//Remove from reagent volume. Don't want to delete the reagent now since we need to perserve the name.
 					reagents.add_reagent(reagent_id, amount_to_transfer)//Add to suit. Reactions are not important.
 					total_reagent_transfer += amount_to_transfer//Add to total reagent trans.

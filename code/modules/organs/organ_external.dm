@@ -379,7 +379,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			if(W.germ_level > germ_level)	//Badly infected wounds raise internal germ levels
 				germ_level++
 
-		var/antibiotics = owner.reagents.get_reagent_amount("spaceacillin")
+		var/antibiotics = owner.reagents.get_reagent_amount(/datum/reagent/spaceacillin)
 		if(germ_level > 0 && antibiotics > 5)
 			if(prob(4 * antibiotics)) germ_level--	//the higher the germ level the more antibiotics you'll need.
 
@@ -433,18 +433,18 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 		// Internal wounds get worse over time. Low temperatures (cryo) stop them.
 		if(W.internal && !W.is_treated() && owner.bodytemperature >= 170)
-			var/bicardose = owner.reagents.get_reagent_amount("bicaridine")
+			var/bicardose = owner.reagents.get_reagent_amount(/datum/reagent/bicaridine)
 			if(!bicardose)	//bicard stops internal wounds from growing bigger with time, and also stop bleeding
 				W.open_wound(0.1 * wound_update_accuracy)
-				owner.vessel.remove_reagent("blood", 0.05 * W.damage * wound_update_accuracy)
+				owner.vessel.remove_reagent(/datum/reagent/blood, 0.05 * W.damage * wound_update_accuracy)
 			if(bicardose >= 30)	//overdose of bicaridine begins healing IB
 				W.damage = max(0, W.damage - 0.2)
 
-			if(!owner.reagents.has_reagent("inaprovaline")) //This little copypaste will allow inaprovaline to work too, giving it a much needed buff to help medical.
+			if(!owner.reagents.has_reagent(/datum/reagent/inaprovaline)) //This little copypaste will allow inaprovaline to work too, giving it a much needed buff to help medical.
 				W.open_wound(0.1 * wound_update_accuracy)
-				owner.vessel.remove_reagent("blood", 0.05 * W.damage * wound_update_accuracy)
+				owner.vessel.remove_reagent(/datum/reagent/blood, 0.05 * W.damage * wound_update_accuracy)
 
-			owner.vessel.remove_reagent("blood", 0.02 * W.damage * wound_update_accuracy)
+			owner.vessel.remove_reagent(/datum/reagent/blood, 0.02 * W.damage * wound_update_accuracy)
 			if(prob(1 * wound_update_accuracy))
 				owner.custom_pain("You feel a stabbing pain in your [display_name]!", 1)
 

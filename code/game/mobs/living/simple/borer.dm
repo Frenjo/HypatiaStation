@@ -58,7 +58,7 @@
 
 	if(host)
 		if(!stat && !host.stat)
-			if(host.reagents.has_reagent("sugar"))
+			if(host.reagents.has_reagent(/datum/reagent/sugar))
 				if(!docile)
 					if(controlling)
 						to_chat(host, SPAN_INFO("You feel the soporific flow of sugar in your host's blood, lulling you into docility."))
@@ -261,13 +261,19 @@
 		to_chat(src, SPAN_WARNING("You don't have enough chemicals!"))
 		return
 
-	var/chem = input("Select a chemical to secrete.", "Chemicals") in list("bicaridine","tramadol","hyperzine","alkysine")
+	var/static/list/secretable_chemicals = list(
+		"bicaridine" = /datum/reagent/bicaridine,
+		"tramadol" = /datum/reagent/tramadol,
+		"hyperzine" = /datum/reagent/hyperzine,
+		"alkysine" = /datum/reagent/alkysine
+	)
+	var/chem = input("Select a chemical to secrete.", "Chemicals") in secretable_chemicals
 
 	if(chemicals < 50 || !host || controlling || !src || stat) //Sanity check.
 		return
 
 	to_chat(src, SPAN_DANGER("You squirt a measure of [chem] from your reservoirs into [host]'s bloodstream."))
-	host.reagents.add_reagent(chem, 15)
+	host.reagents.add_reagent(secretable_chemicals[chem], 15)
 	chemicals -= 50
 
 

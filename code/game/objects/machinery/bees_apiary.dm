@@ -91,7 +91,7 @@
 			else
 				to_chat(user, SPAN_INFO("You begin to harvest the honey."))
 			if(do_after(user, 5 SECONDS))
-				G.reagents.add_reagent("honey",harvestable_honey)
+				G.reagents.add_reagent(/datum/reagent/honey, harvestable_honey)
 				harvestable_honey = 0
 				to_chat(user, SPAN_INFO("You successfully harvest the honey."))
 		else
@@ -237,7 +237,7 @@
 		health -= 15
 		var/obj/item/reagent_holder/food/snacks/honeycomb/H = new(src.loc)
 		if(toxic > 0)
-			H.reagents.add_reagent("toxin", toxic)
+			H.reagents.add_reagent(/datum/reagent/toxin, toxic)
 
 	to_chat(usr, SPAN_WARNING("You harvest the honeycomb from the hive. There is a wild buzzing!"))
 	angry_swarm(usr)

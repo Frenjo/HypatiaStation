@@ -92,9 +92,9 @@
 
 /obj/item/udder/gutlunch/generate_milk()
 	if(prob(60))
-		reagents.add_reagent("cream", rand(2, 5))
+		reagents.add_reagent(/datum/reagent/drink/milk/cream, rand(2, 5))
 	if(prob(45))
-		reagents.add_reagent("nutriment", rand(2, 5))
+		reagents.add_reagent(/datum/reagent/nutriment, rand(2, 5))
 	owner.regenerate_icons()
 
 /obj/item/udder/gutlunch/milk_animal(obj/item/I, mob/user)

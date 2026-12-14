@@ -61,7 +61,7 @@
 			targetTurfs += T
 
 	//make secondary list for reagents that affect walls
-	if(chemholder.reagents.has_reagent("thermite") || chemholder.reagents.has_reagent("plantbgone"))
+	if(chemholder.reagents.has_reagent(/datum/reagent/thermite) || chemholder.reagents.has_reagent(/datum/reagent/toxin/plantbgone))
 		wallList = list()
 
 	//pathing check

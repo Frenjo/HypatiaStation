@@ -23,7 +23,7 @@
 	req_tech = alist(/decl/tech/plasma = 3, /decl/tech/bluespace = 4)
 	materials = alist(
 		/decl/material/glass = 2000, /decl/material/gold = 10000, /decl/material/diamond = 5000,
-		/decl/material/plasma = 10000, "sacid" = 20
+		/decl/material/plasma = 10000, /datum/reagent/toxin/acid = 20
 	)
 	build_path = /obj/machinery/shield_gen/external
 
@@ -51,7 +51,7 @@
 	req_tech = alist(/decl/tech/plasma = 3, /decl/tech/bluespace = 4)
 	materials = alist(
 		/decl/material/glass = 2000, /decl/material/gold = 10000, /decl/material/diamond = 5000,
-		/decl/material/plasma = 10000, "sacid" = 20
+		/decl/material/plasma = 10000, /datum/reagent/toxin/acid = 20
 	)
 	build_path = /obj/machinery/shield_gen/external
 
@@ -79,6 +79,6 @@
 	req_tech = alist(/decl/tech/magnets = 3, /decl/tech/power_storage = 4)
 	materials = alist(
 		/decl/material/glass = 2000, /decl/material/silver = 10000, /decl/material/diamond = 5000,
-		/decl/material/plasma = 10000, "sacid" = 20
+		/decl/material/plasma = 10000, /datum/reagent/toxin/acid = 20
 	)
 	build_path = /obj/machinery/shield_gen/external

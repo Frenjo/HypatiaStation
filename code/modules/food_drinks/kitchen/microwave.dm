@@ -102,7 +102,7 @@
 		if(!O.reagents)
 			return 1
 		for_no_type_check(var/datum/reagent/R, O.reagents.reagent_list)
-			if(!(R.id in acceptable_reagents))
+			if(!(R.type in acceptable_reagents))
 				to_chat(user, SPAN_WARNING("Your [O] contains components unsuitable for cookery."))
 				return 1
 		//G.reagents.trans_to(src,G.amount_per_transfer_from_this)
@@ -294,7 +294,7 @@
 	playsound(src, 'sound/machines/ding.ogg', 50, 1)
 	src.visible_message(SPAN_WARNING("The microwave gets covered in muck!"))
 	src.dirty = 100 // Make it dirty so it can't be used util cleaned
-	atom_flags = null //So you can't add condiments
+	UNSET_ATOM_FLAGS(src, ATOM_FLAG_OPEN_CONTAINER) // So you can't add condiments.
 	src.icon_state = "mwbloody" // Make it look dirty too
 	src.operating = 0 // Turn it off again aferwards
 	src.updateUsrDialog()
@@ -304,7 +304,7 @@
 	src.icon_state = "mwb" // Make it look all busted up and shit
 	src.visible_message(SPAN_WARNING("The microwave breaks!")) //Let them know they're stupid
 	src.broken = 2 // Make it broken so it can't be used util fixed
-	atom_flags = null //So you can't add condiments
+	UNSET_ATOM_FLAGS(src, ATOM_FLAG_OPEN_CONTAINER) // So you can't add condiments.
 	src.operating = 0 // Turn it off again aferwards
 	src.updateUsrDialog()
 
@@ -314,13 +314,13 @@
 	for(var/obj/O in contents-ffuu)
 		amount++
 		if(O.reagents)
-			var/id = O.reagents.get_master_reagent_id()
-			if(id)
-				amount += O.reagents.get_reagent_amount(id)
+			var/datum/reagent/master = O.reagents.get_master_reagent()
+			if(master)
+				amount += master.volume
 		qdel(O)
 	src.reagents.clear_reagents()
-	ffuu.reagents.add_reagent("carbon", amount)
-	ffuu.reagents.add_reagent("toxin", amount / 10)
+	ffuu.reagents.add_reagent(/datum/reagent/carbon, amount)
+	ffuu.reagents.add_reagent(/datum/reagent/toxin, amount / 10)
 	return ffuu
 
 /obj/machinery/microwave/handle_topic(mob/user, datum/topic_input/topic, topic_reason)

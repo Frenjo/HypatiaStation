@@ -14,7 +14,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/tomato/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/tomato/throw_impact(atom/hit_atom)
@@ -37,8 +37,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/bloodtomato/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
-	reagents.add_reagent("blood", 1 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/blood, 1 + round((potency / 5), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/bloodtomato/throw_impact(atom/hit_atom)
@@ -73,7 +73,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/killertomato/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 	if(ismob(loc))
 		pickup(loc)
@@ -100,8 +100,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/bluetomato/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 20), 1))
-	reagents.add_reagent("lube", 1 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/lube, 1 + round((potency / 5), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/bluetomato/throw_impact(atom/hit_atom)
@@ -146,8 +146,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/bluespacetomato/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 20), 1))
-	reagents.add_reagent("singulo", 1 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/ethanol/singulo, 1 + round((potency / 5), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/bluespacetomato/throw_impact(atom/hit_atom)

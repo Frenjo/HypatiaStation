@@ -13,17 +13,17 @@
 
 	var/obj/item/reagent_holder/beaker = null
 	var/static/list/allowed_items = list (
-		/obj/item/reagent_holder/food/snacks/grown/tomato = "tomatojuice",
-		/obj/item/reagent_holder/food/snacks/grown/carrot = "carrotjuice",
-		/obj/item/reagent_holder/food/snacks/grown/berries = "berryjuice",
-		/obj/item/reagent_holder/food/snacks/grown/banana = "banana",
-		/obj/item/reagent_holder/food/snacks/grown/potato = "potato",
-		/obj/item/reagent_holder/food/snacks/grown/lemon = "lemonjuice",
-		/obj/item/reagent_holder/food/snacks/grown/orange = "orangejuice",
-		/obj/item/reagent_holder/food/snacks/grown/lime = "limejuice",
-		/obj/item/reagent_holder/food/snacks/watermelonslice = "watermelonjuice",
-		/obj/item/reagent_holder/food/snacks/grown/grapes = "grapejuice",
-		/obj/item/reagent_holder/food/snacks/grown/poisonberries = "poisonberryjuice",
+		/obj/item/reagent_holder/food/snacks/grown/tomato = /datum/reagent/drink/tomatojuice,
+		/obj/item/reagent_holder/food/snacks/grown/carrot = /datum/reagent/drink/carrotjuice,
+		/obj/item/reagent_holder/food/snacks/grown/berries = /datum/reagent/drink/berryjuice,
+		/obj/item/reagent_holder/food/snacks/grown/banana = /datum/reagent/drink/banana,
+		/obj/item/reagent_holder/food/snacks/grown/potato = /datum/reagent/drink/potato_juice,
+		/obj/item/reagent_holder/food/snacks/grown/lemon = /datum/reagent/drink/lemonjuice,
+		/obj/item/reagent_holder/food/snacks/grown/orange = /datum/reagent/drink/orangejuice,
+		/obj/item/reagent_holder/food/snacks/grown/lime = /datum/reagent/drink/limejuice,
+		/obj/item/reagent_holder/food/snacks/watermelonslice = /datum/reagent/drink/watermelonjuice,
+		/obj/item/reagent_holder/food/snacks/grown/grapes = /datum/reagent/drink/grapejuice,
+		/obj/item/reagent_holder/food/snacks/grown/poisonberries = /datum/reagent/drink/poisonberryjuice,
 	)
 
 /obj/machinery/juicer/New()

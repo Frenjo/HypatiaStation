@@ -31,10 +31,10 @@
 	max_water = 30
 	sprite_name = "miniFE"
 
-/obj/item/fire_extinguisher/New()
+/obj/item/fire_extinguisher/initialise()
+	. = ..()
 	create_reagents(max_water)
-	reagents.add_reagent("water", max_water)
-	..()
+	reagents.add_reagent(/datum/reagent/water, max_water)
 
 /obj/item/fire_extinguisher/get_examine_text(mob/user)
 	. = ..()

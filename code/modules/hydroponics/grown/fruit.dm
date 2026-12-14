@@ -10,14 +10,14 @@
 
 /obj/item/reagent_holder/food/snacks/grown/chili/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 25), 1))
-	reagents.add_reagent("capsaicin", 3 + round(potency / 5, 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 25), 1))
+	reagents.add_reagent(/datum/reagent/capsaicin, 3 + round(potency / 5, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/chili/attackby(obj/item/O, mob/user)
 	. = ..()
 	if(istype(O, /obj/item/plant_analyser))
-		to_chat(user, SPAN_INFO("- Capsaicin: <i>[reagents.get_reagent_amount("capsaicin")]%</i>"))
+		to_chat(user, SPAN_INFO("- Capsaicin: <i>[reagents.get_reagent_amount(/datum/reagent/capsaicin)]%</i>"))
 
 /*
  * Ice Pepper
@@ -32,14 +32,14 @@
 
 /obj/item/reagent_holder/food/snacks/grown/icepepper/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 50), 1))
-	reagents.add_reagent("frostoil", 3 + round(potency / 5, 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 50), 1))
+	reagents.add_reagent(/datum/reagent/frostoil, 3 + round(potency / 5, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/icepepper/attackby(obj/item/O, mob/user)
 	. = ..()
 	if(istype(O, /obj/item/plant_analyser))
-		to_chat(user, SPAN_INFO("- Frostoil: <i>[reagents.get_reagent_amount("frostoil")]%</i>"))
+		to_chat(user, SPAN_INFO("- Frostoil: <i>[reagents.get_reagent_amount(/datum/reagent/frostoil)]%</i>"))
 
 /*
  * Grape
@@ -53,8 +53,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/grapes/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
-	reagents.add_reagent("sugar", 1 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/sugar, 1 + round((potency / 5), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -70,8 +70,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/greengrapes/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
-	reagents.add_reagent("kelotane", 3 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/kelotane, 3 + round((potency / 5), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -86,7 +86,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/berries/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -103,8 +103,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/glowberries/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", round((potency / 10), 1))
-	reagents.add_reagent("uranium", 3 + round(potency / 5, 1))
+	reagents.add_reagent(/datum/reagent/nutriment, round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/uranium, 3 + round(potency / 5, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/glowberries/Destroy()
@@ -137,7 +137,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/poisonberries/initialise()
 	. = ..()
-	reagents.add_reagent("toxin", 3 + round(potency / 5, 1))
+	reagents.add_reagent(/datum/reagent/toxin, 3 + round(potency / 5, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -157,8 +157,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/deathberries/initialise()
 	. = ..()
-	reagents.add_reagent("toxin", 3 + round(potency / 3, 1))
-	reagents.add_reagent("lexorin", 1 + round(potency / 5, 1))
+	reagents.add_reagent(/datum/reagent/toxin, 3 + round(potency / 3, 1))
+	reagents.add_reagent(/datum/reagent/toxin/lexorin, 1 + round(potency / 5, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -178,7 +178,7 @@
 	. = ..()
 	pixel_x = rand(-5.0, 5)
 	pixel_y = rand(-5.0, 5)
-	reagents.add_reagent("banana", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/drink/banana, 1 + round((potency / 10), 1))
 	bitesize = 5
 
 /*
@@ -193,7 +193,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/eggplant/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -210,7 +210,7 @@
 /obj/item/reagent_holder/food/snacks/grown/apple/initialise()
 	. = ..()
 	reagents.maximum_volume = 20
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
 	bitesize = reagents.maximum_volume // Always eat the apple in one
 
 /*
@@ -227,7 +227,7 @@
 /obj/item/reagent_holder/food/snacks/grown/apple/poisoned/initialise()
 	. = ..()
 	reagents.maximum_volume = 20
-	reagents.add_reagent("cyanide", 1 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/toxin/cyanide, 1 + round((potency / 5), 1))
 	bitesize = reagents.maximum_volume // Always eat the apple in one
 
 /*
@@ -243,8 +243,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/goldapple/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
-	reagents.add_reagent("gold", 1 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/gold, 1 + round((potency / 5), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -262,7 +262,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/watermelon/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 6), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 6), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -278,7 +278,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/pumpkin/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 6), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 6), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/pumpkin/attackby(obj/item/W, mob/user)
@@ -304,7 +304,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/lime/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 20), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -320,7 +320,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/lemon/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 20), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -336,7 +336,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/orange/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 20), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -352,8 +352,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/cocoapod/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
-	reagents.add_reagent("coco", 4 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/coco, 4 + round((potency / 5), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -369,6 +369,6 @@
 
 /obj/item/reagent_holder/food/snacks/grown/cherries/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 15), 1))
-	reagents.add_reagent("sugar", 1 + round((potency / 15), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 15), 1))
+	reagents.add_reagent(/datum/reagent/sugar, 1 + round((potency / 15), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)

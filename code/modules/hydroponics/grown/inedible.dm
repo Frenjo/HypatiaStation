@@ -36,7 +36,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/plastellium/initialise()
 	. = ..()
-	reagents.add_reagent("plasticide", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/plasticide, 1 + round((potency / 10), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -85,8 +85,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/kudzupod/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 50), 1))
-	reagents.add_reagent("dylovene", 1 + round((potency / 25), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 50), 1))
+	reagents.add_reagent(/datum/reagent/dylovene, 1 + round((potency / 25), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -110,8 +110,8 @@
 //So potency can be set in the proc that creates these crops
 /obj/item/grown/nettle/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 50), 1))
-	reagents.add_reagent("sacid", round(potency, 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 50), 1))
+	reagents.add_reagent(/datum/reagent/toxin/acid, round(potency, 1))
 	force = round((5 + potency / 5), 1)
 
 /obj/item/grown/nettle/pickup(mob/living/carbon/human/user)
@@ -161,8 +161,8 @@
 //So potency can be set in the proc that creates these crops
 /obj/item/grown/deathnettle/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 50), 1))
-	reagents.add_reagent("pacid", round(potency, 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 50), 1))
+	reagents.add_reagent(/datum/reagent/toxin/acid/polyacid, round(potency, 1))
 	force = round((5 + potency / 2.5), 1)
 
 /obj/item/grown/deathnettle/suicide_act(mob/user)
@@ -230,7 +230,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/sugarcane/initialise()
 	. = ..()
-	reagents.add_reagent("sugar", 4 + round((potency / 5), 1))
+	reagents.add_reagent(/datum/reagent/sugar, 4 + round((potency / 5), 1))
 
 // *************************************
 // Complex Grown Object Defines -
