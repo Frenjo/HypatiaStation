@@ -26,7 +26,7 @@
 	create_reagents(volume)
 	if(isnotnull(starting_reagents))
 		for_no_type_check_assoc(var/datum/reagent/reagent, starting_amount, starting_reagents)
-			reagents.add_reagent(reagent::id, starting_amount)
+			reagents.add_reagent(reagent, starting_amount)
 		update_icon()
 
 /obj/item/reagent_holder/attack_self(mob/user)
