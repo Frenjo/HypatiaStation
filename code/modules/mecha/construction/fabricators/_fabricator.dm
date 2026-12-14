@@ -139,7 +139,7 @@
 /obj/machinery/robotics_fabricator/proc/output_part_cost(datum/design/D)
 	var/i = 0
 	GET_COMPONENT(container, /datum/component/material_container)
-	for(var/decl/material/material_type in D.materials)
+	for_no_type_check(var/decl/material/material_type, D.materials)
 		if(container.can_contain(material_type))
 			. += "[i ? " | " : null][get_resource_cost_w_coeff(D, material_type)] [lowertext(material_type::name)]"
 			i++
