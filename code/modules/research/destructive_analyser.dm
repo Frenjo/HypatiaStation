@@ -34,11 +34,11 @@ Note: Must be placed within 3 tiles of the R&D Console
 	qdel(src)
 	return
 
-/obj/machinery/r_n_d/destructive_analyser/attackby(obj/item/O, mob/user)
+/obj/machinery/r_n_d/destructive_analyser/attack_tool(obj/item/tool, mob/user)
 	if(..())
-		return 1
+		return TRUE
 
-	if(isscrewdriver(O))
+	if(isscrewdriver(tool))
 		if(!opened)
 			opened = TRUE
 			if(linked_console)
@@ -50,48 +50,55 @@ Note: Must be placed within 3 tiles of the R&D Console
 			icon_state = "d_analyser"
 		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, opened)
-		return 1
+		return TRUE
+
+	if(opened && iscrowbar(tool))
+		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
+		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
+		M.state = 2
+		M.icon_state = "box_1"
+		for_no_type_check(var/obj/item/part, component_parts)
+			part.forceMove(loc)
+		qdel(src)
+		return TRUE
+
+	return FALSE
+
+/obj/machinery/r_n_d/destructive_analyser/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
 	if(opened)
-		if(iscrowbar(O))
-			playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-			var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(src.loc)
-			M.state = 2
-			M.icon_state = "box_1"
-			for_no_type_check(var/obj/item/part, component_parts)
-				part.forceMove(loc)
-			qdel(src)
-			return 1
-		else
-			to_chat(user, SPAN_WARNING("You can't load \the [src] while it's opened."))
-			return 1
+		to_chat(user, SPAN_WARNING("You can't load \the [src] while it's opened."))
+		return TRUE
 
 	if(!linked_console)
 		to_chat(user, SPAN_WARNING("\The [src] must be linked to an R&D console first!"))
-		return 1
+		return TRUE
 
-	if(!isitem(O) || loaded_item)
-		return 1
+	if(isnotnull(loaded_item))
+		return TRUE
 	if(isrobot(user)) // Don't put your module items in there!
-		return 1
+		return TRUE
 
-	if(!O.origin_tech)
+	if(!I.origin_tech)
 		to_chat(user, SPAN_WARNING("This doesn't seem to have a tech origin!"))
-		return 1
-	var/list/temp_tech = O.origin_tech
+		return TRUE
+	var/list/temp_tech = I.origin_tech
 	if(!length(temp_tech))
 		to_chat(user, SPAN_WARNING("You cannot deconstruct this item!"))
-		return 1
-	if(O.reliability < 90 && !O.crit_fail)
+		return TRUE
+	if(I.reliability < 90 && !I.crit_fail)
 		to_chat(user, SPAN_WARNING("This item is neither reliable enough nor broken enough to learn from."))
-		return 1
+		return TRUE
 
 	busy = TRUE
-	loaded_item = O
+	loaded_item = I
 	user.drop_item()
-	O.forceMove(src)
-	to_chat(user, SPAN_INFO("You add \the [O] to \the [src]!"))
+	I.forceMove(src)
+	to_chat(user, SPAN_INFO("You add \the [I] to \the [src]!"))
 	flick("d_analyser_la", src)
 	spawn(10)
 		icon_state = "d_analyser_l"
 		busy = FALSE
-	return 1
+	return TRUE

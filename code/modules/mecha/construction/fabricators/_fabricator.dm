@@ -492,26 +492,26 @@
 
 	return ..()
 
-/obj/machinery/robotics_fabricator/attackby(obj/W, mob/user)
-	if(opened)
-		to_chat(user, SPAN_WARNING("You can't load \the [src] while it's opened."))
-		return 1
-
-	if(!istype(W, /obj/item/stack/sheet))
-		return
-	var/obj/item/stack/sheet/stack = W
+/obj/machinery/robotics_fabricator/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/stack/sheet))
+		return ..()
+	var/obj/item/stack/sheet/stack = I
 	if(isnull(stack.material))
 		return ..()
+
+	if(opened)
+		to_chat(user, SPAN_WARNING("You can't load \the [src] while it's opened."))
+		return TRUE
 	if(being_built)
 		to_chat(user, SPAN_WARNING("\The [src] is currently processing. Please wait until completion."))
-		return
+		return TRUE
 	GET_COMPONENT(container, /datum/component/material_container)
 	if(!container.can_contain(stack.material.type))
 		to_chat(user, SPAN_WARNING("\The [src] cannot accept [stack.name]!"))
-		return
+		return TRUE
 	if(!container.can_add_amount(stack.material.type, stack.material.per_unit))
 		to_chat(user, SPAN_WARNING("\The [src] cannot hold more [stack.name]."))
-		return
+		return TRUE
 
 	add_overlay("fab-load-[stack.material.icon_prefix]")
 	if(do_after(user, 1 SECOND))
@@ -519,6 +519,7 @@
 	else
 		to_chat(user, SPAN_WARNING("You fail to insert the [stack.name] into \the [src]."))
 	remove_overlay("fab-load-[stack.material.icon_prefix]")
+	return TRUE
 
 // Returns TRUE if the internal container has all of the required material amounts.
 /obj/machinery/robotics_fabricator/proc/has_materials(datum/design/D)

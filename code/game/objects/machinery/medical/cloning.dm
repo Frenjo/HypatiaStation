@@ -239,27 +239,28 @@
 	return TRUE
 
 //Let's unlock this early I guess.  Might be too early, needs tweaking.
-/obj/machinery/clonepod/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/card/id)||istype(W, /obj/item/pda))
-		if(!src.check_access(W))
+/obj/machinery/clonepod/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
+		if(!check_access(I))
 			FEEDBACK_ACCESS_DENIED(user)
-			return
-		if((!src.locked) || (isnull(src.occupant)))
-			return
-		if((src.occupant.health < -20) && (src.occupant.stat != DEAD))
+			return TRUE
+		if(!locked || isnull(occupant))
+			return TRUE
+		if(occupant.health < -20 && occupant.stat != DEAD)
 			to_chat(user, SPAN_WARNING("Access refused."))
-			return
-		else
-			src.locked = 0
-			to_chat(user, "System unlocked.")
-	else if(istype(W, /obj/item/cloning_charge))
-		to_chat(user, SPAN_INFO("\The [src] processes \the [W]."))
+			return TRUE
+		locked = FALSE
+		to_chat(user, "System unlocked.")
+		return TRUE
+
+	if(istype(I, /obj/item/cloning_charge))
+		to_chat(user, SPAN_INFO("\The [src] processes \the [I]."))
 		biomass += 1
 		user.drop_item()
-		qdel(W)
-		return
-	else
-		..()
+		qdel(I)
+		return TRUE
+
+	return ..()
 
 //Put messages in the connected computer's temp var for display.
 /obj/machinery/clonepod/proc/connected_message(message)

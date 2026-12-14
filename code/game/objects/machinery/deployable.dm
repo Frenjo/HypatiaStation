@@ -131,47 +131,44 @@
 
 	return FALSE
 
-/obj/machinery/deployable/barrier/attackby(obj/item/W, mob/user)
-	if (istype(W, /obj/item/card/id/))
-		if (src.allowed(user))
-			if	(src.emagged < 2.0)
-				src.locked = !src.locked
-				src.anchored = !src.anchored
-				src.icon_state = "barrier[src.locked]"
-				if((src.locked == 1.0) && (src.emagged < 2.0))
-					to_chat(user, SPAN_INFO("You lock \the [src]."))
-					return
-				else if((src.locked == 0.0) && (src.emagged < 2.0))
-					to_chat(user, SPAN_INFO("You unlock \the [src]."))
-					return
+/obj/machinery/deployable/barrier/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		if(health < maxhealth || emagged > 0)
+			health = maxhealth
+			emagged = 0
+			req_access = list(ACCESS_SECURITY)
+			visible_message(SPAN_WARNING("[user] repairs \the [src]!"))
+		return TRUE
+
+	return ..()
+
+/obj/machinery/deployable/barrier/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card/id))
+		if(allowed(user))
+			if(emagged < 2)
+				locked = !locked
+				anchored = !anchored
+				icon_state = "barrier[locked]"
+				to_chat(user, SPAN_INFO("You [locked ? "lock" : "unlock"] \the [src]."))
 			else
 				make_sparks(2, TRUE, src)
-				visible_message("\red BZZzZZzZZzZT")
-				return
+				visible_message(SPAN_WARNING("BZZzZZzZZzZT"))
+		return TRUE
+
+	return ..()
+
+/obj/machinery/deployable/barrier/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
 		return
-	else if(iswrench(W))
-		if (src.health < src.maxhealth)
-			src.health = src.maxhealth
-			src.emagged = 0
-			src.req_access = list(ACCESS_SECURITY)
-			visible_message("\red [user] repairs \the [src]!")
-			return
-		else if (src.emagged > 0)
-			src.emagged = 0
-			src.req_access = list(ACCESS_SECURITY)
-			visible_message("\red [user] repairs \the [src]!")
-			return
-		return
-	else
-		switch(W.damtype)
-			if("fire")
-				src.health -= W.force * 0.75
-			if("brute")
-				src.health -= W.force * 0.5
-			else
-		if (src.health <= 0)
-			src.explode()
-		..()
+
+	switch(W.damtype)
+		if("fire")
+			health -= W.force * 0.75
+		if("brute")
+			health -= W.force * 0.5
+	if(health <= 0)
+		explode()
 
 /obj/machinery/deployable/barrier/ex_act(severity)
 	switch(severity)

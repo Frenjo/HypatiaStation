@@ -54,62 +54,74 @@
 	to_chat(user, SPAN_WARNING("This is ridiculous. You can not fit \the [grabbed] inside \the [src]."))
 	return TRUE
 
-/obj/machinery/microwave/attackby(obj/item/O, mob/user)
-	if(src.broken > 0)
-		if(src.broken == 2 && isscrewdriver(O)) // If it's broken and they're using a screwdriver
-			user.visible_message(SPAN_INFO("[user] starts to fix part of the microwave."), SPAN_INFO("You start to fix part of the microwave."))
-			if(do_after(user, 20))
-				user.visible_message(SPAN_INFO("[user] fixes part of the microwave."), SPAN_INFO("You have fixed part of the microwave."))
-				src.broken = 1 // Fix it a bit
-		else if(src.broken == 1 && iswrench(O)) // If it's broken and they're doing the wrench
-			user.visible_message(SPAN_INFO("[user] starts to fix part of the microwave."), SPAN_INFO("You start to fix part of the microwave."))
-			if(do_after(user, 20))
-				user.visible_message(SPAN_INFO("[user] fixes the microwave."), SPAN_INFO("You have fixed the microwave."))
-				src.icon_state = "mw"
-				src.broken = 0 // Fix it!
-				src.dirty = 0 // just to be sure
-				SET_ATOM_FLAGS(src, ATOM_FLAG_OPEN_CONTAINER)
-		else
-			to_chat(user, SPAN_WARNING("It's broken!"))
-			return 1
-	else if(src.dirty == 100) // The microwave is all dirty so can't be used!
-		if(istype(O, /obj/item/reagent_holder/spray/cleaner)) // If they're trying to clean it then let them
+/obj/machinery/microwave/attack_tool(obj/item/tool, mob/user)
+	if(broken == 2 && isscrewdriver(tool)) // If it's broken and they're using a screwdriver.
+		user.visible_message(SPAN_INFO("[user] starts to fix part of the microwave."), SPAN_INFO("You start to fix part of the microwave."))
+		if(do_after(user, 2 SECONDS))
+			user.visible_message(SPAN_INFO("[user] fixes part of the microwave."), SPAN_INFO("You have fixed part of the microwave."))
+			broken = 1 // Fix it a bit.
+		return TRUE
+
+	if(broken == 1 && iswrench(tool)) // If it's broken and they're doing the wrench.
+		user.visible_message(SPAN_INFO("[user] starts to fix part of the microwave."), SPAN_INFO("You start to fix part of the microwave."))
+		if(do_after(user, 2 SECONDS))
+			user.visible_message(SPAN_INFO("[user] fixes the microwave."), SPAN_INFO("You have fixed the microwave."))
+			icon_state = "mw"
+			broken = 0 // Fix it!
+			dirty = 0 // Just to be sure.
+			SET_ATOM_FLAGS(src, ATOM_FLAG_OPEN_CONTAINER)
+		return TRUE
+
+	return ..()
+
+/obj/machinery/microwave/attack_by(obj/item/I, mob/user)
+	if(broken > 0)
+		to_chat(user, SPAN_WARNING("It's broken!"))
+		return TRUE
+
+	if(dirty == 100) // The microwave is all dirty so can't be used!
+		if(istype(I, /obj/item/reagent_holder/spray/cleaner)) // If they're trying to clean it then let them.
 			user.visible_message(SPAN_INFO("[user] starts to clean the microwave."), SPAN_INFO("You start to clean the microwave."))
-			if(do_after(user, 20))
-				user.visible_message(SPAN_INFO("[user]  has cleaned  the microwave."), SPAN_INFO("You have cleaned the microwave."))
-				src.dirty = 0 // It's clean!
-				src.broken = 0 // just to be sure
-				src.icon_state = "mw"
+			if(do_after(user, 2 SECONDS))
+				user.visible_message(SPAN_INFO("[user] has cleaned the microwave."), SPAN_INFO("You have cleaned the microwave."))
+				dirty = 0 // It's clean!
+				broken = 0 // Just to be sure.
+				icon_state = "mw"
 				SET_ATOM_FLAGS(src, ATOM_FLAG_OPEN_CONTAINER)
-		else //Otherwise bad luck!!
+				updateUsrDialog()
+		else // Otherwise bad luck!
 			to_chat(user, SPAN_WARNING("It's dirty!"))
-			return 1
-	else if(is_type_in_list(O,acceptable_items))
+		return TRUE
+
+	if(is_type_in_list(I, acceptable_items))
 		if(length(contents) >= max_n_of_items)
 			to_chat(user, SPAN_WARNING("This [src] is full of ingredients, you cannot put more."))
-			return 1
-		if(istype(O, /obj/item/stack) && O:amount > 1)
-			new O.type(src)
-			O:use(1)
-			user.visible_message(SPAN_INFO("[user] has added one of [O] to \the [src]."), SPAN_INFO("You add one of [O] to \the [src]."))
+			return TRUE
+		var/obj/item/stack/stack = I
+		if(istype(stack) && stack.amount > 1)
+			new stack.type(src)
+			stack.use(1)
+			user.visible_message(SPAN_INFO("[user] has added one of [I] to \the [src]."), SPAN_INFO("You add one of [I] to \the [src]."))
 		else
-		//	user.before_take_item(O)	//This just causes problems so far as I can tell. -Pete
 			user.drop_item()
-			O.forceMove(src)
-			user.visible_message(SPAN_INFO("[user] has added \the [O] to \the [src]."), SPAN_INFO("You add \the [O] to \the [src]."))
+			I.forceMove(src)
+			user.visible_message(SPAN_INFO("[user] has added \the [I] to \the [src]."), SPAN_INFO("You add \the [I] to \the [src]."))
+		updateUsrDialog()
+		return TRUE
 
-	else if(istype(O, /obj/item/reagent_holder/glass) || istype(O, /obj/item/reagent_holder/food/drinks) || istype(O, /obj/item/reagent_holder/food/condiment))
-		if(!O.reagents)
-			return 1
-		for_no_type_check(var/datum/reagent/R, O.reagents.reagent_list)
+	if(istype(I, /obj/item/reagent_holder/glass) || istype(I, /obj/item/reagent_holder/food/drinks) || istype(I, /obj/item/reagent_holder/food/condiment))
+		if(isnull(I.reagents))
+			return TRUE
+		for_no_type_check(var/datum/reagent/R, I.reagents.reagent_list)
 			if(!(R.type in acceptable_reagents))
-				to_chat(user, SPAN_WARNING("Your [O] contains components unsuitable for cookery."))
-				return 1
-		//G.reagents.trans_to(src,G.amount_per_transfer_from_this)
-	else
-		to_chat(user, SPAN_WARNING("You have no idea what you can cook with this [O]."))
-		return 1
-	src.updateUsrDialog()
+				to_chat(user, SPAN_WARNING("Your [I] contains components unsuitable for cookery."))
+				return TRUE
+		// Not handled here so the container's afterattack() can pour into the microwave.
+		updateUsrDialog()
+		return ..()
+
+	to_chat(user, SPAN_WARNING("You have no idea what you can cook with this [I]."))
+	return TRUE
 
 /obj/machinery/microwave/attack_paw(mob/user)
 	return src.attack_hand(user)

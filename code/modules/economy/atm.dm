@@ -86,43 +86,46 @@ log transactions
 	to_chat(user, SPAN_WARNING("[icon2html(src, user)] \The [src] beeps: \"[response]\""))
 	return TRUE
 
-/obj/machinery/atm/attackby(obj/item/I, mob/user)
+/obj/machinery/atm/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/card/id))
 		if(emagged)
-			//prevent inserting id into an emagged ATM
+			// Prevents inserting an ID into an emagged ATM.
 			to_chat(user, SPAN_WARNING("[icon2html(src, user)] CARD READER ERROR. This system has been compromised!"))
-			return
+			return TRUE
 
 		if(isnull(held_card))
-			usr.drop_item()
+			user.drop_item()
 			I.forceMove(src)
 			held_card = I
 			if(authenticated_account && held_card.associated_account_number != authenticated_account.account_number)
 				authenticated_account = null
-	else if(authenticated_account)
-		if(istype(I, /obj/item/cash))
-			//consume the money
-			authenticated_account.money += I:worth
-			if(prob(50))
-				playsound(loc, 'sound/items/polaroid1.ogg', 50, 1)
-			else
-				playsound(loc, 'sound/items/polaroid2.ogg', 50, 1)
+		return TRUE
 
-			//create a transaction log entry
-			var/datum/transaction/T = new /datum/transaction()
-			T.target_name = authenticated_account.owner_name
-			T.purpose = "Credit deposit"
-			T.amount = I:worth
-			T.source_terminal = machine_id
-			T.date = global.CTeconomy.current_date_string
-			T.time = worldtime2text()
-			authenticated_account.transaction_log.Add(T)
+	if(authenticated_account && istype(I, /obj/item/cash))
+		var/obj/item/cash/cash = I
+		// Consumes the money.
+		authenticated_account.money += cash.worth
+		if(prob(50))
+			playsound(loc, 'sound/items/polaroid1.ogg', 50, 1)
+		else
+			playsound(loc, 'sound/items/polaroid2.ogg', 50, 1)
 
-			to_chat(user, SPAN_INFO("You insert [I] into [src]."))
-			src.attack_hand(user)
-			qdel(I)
-	else
-		..()
+		// Creates a transaction log entry.
+		var/datum/transaction/T = new /datum/transaction()
+		T.target_name = authenticated_account.owner_name
+		T.purpose = "Credit deposit"
+		T.amount = cash.worth
+		T.source_terminal = machine_id
+		T.date = global.CTeconomy.current_date_string
+		T.time = worldtime2text()
+		authenticated_account.transaction_log.Add(T)
+
+		to_chat(user, SPAN_INFO("You insert [cash] into [src]."))
+		attack_hand(user)
+		qdel(cash)
+		return TRUE
+
+	return ..()
 
 /obj/machinery/atm/attack_hand(mob/user)
 	if(issilicon(user))

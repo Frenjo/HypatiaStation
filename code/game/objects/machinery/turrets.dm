@@ -378,29 +378,33 @@
 	updateUsrDialog()
 	return TRUE
 
-/obj/machinery/turretid/attackby(obj/item/W, mob/user)
+/obj/machinery/turretid/attack_by(obj/item/I, mob/user)
 	if(stat & BROKEN)
-		return
+		return ..()
 	if(issilicon(user))
-		return src.attack_hand(user)
+		attack_hand(user)
+		return TRUE
 
-	if(get_dist(src, user) == 0)		// trying to unlock the interface
-		if(src.allowed(usr))
+	if(get_dist(src, user) == 0) // Trying to unlock the interface.
+		if(allowed(user))
 			if(emagged)
 				to_chat(user, SPAN_NOTICE("The turret control is unresponsive."))
-				return
+				return TRUE
 
 			locked = !locked
-			to_chat(user, SPAN_NOTICE("You [ locked ? "lock" : "unlock"] the panel."))
+			to_chat(user, SPAN_NOTICE("You [locked ? "lock" : "unlock"] the panel."))
 			if(locked)
 				if(user.machine == src)
 					user.unset_machine()
 					CLOSE_BROWSER(user, "window=turretid")
 			else
 				if(user.machine == src)
-					src.attack_hand(user)
+					attack_hand(user)
 		else
 			FEEDBACK_ACCESS_DENIED(user)
+		return TRUE
+
+	return ..()
 
 /obj/machinery/turretid/attack_ai(mob/user)
 	if(!ailock)

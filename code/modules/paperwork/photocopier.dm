@@ -123,36 +123,43 @@
 
 	return ..()
 
-/obj/machinery/photocopier/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/paper))
+/obj/machinery/photocopier/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/paper))
 		if(!copy && !photocopy)
 			user.drop_item()
-			copy = O
-			O.forceMove(src)
+			copy = I
+			I.forceMove(src)
 			to_chat(user, SPAN_NOTICE("You insert the paper into \the [src]."))
 			flick("bigscanner1", src)
 			updateUsrDialog()
 		else
 			to_chat(user, SPAN_WARNING("There is already something in \the [src]."))
-	else if(istype(O, /obj/item/photo))
+		return TRUE
+
+	if(istype(I, /obj/item/photo))
 		if(!copy && !photocopy)
 			user.drop_item()
-			photocopy = O
-			O.forceMove(src)
+			photocopy = I
+			I.forceMove(src)
 			to_chat(user, SPAN_NOTICE("You insert the photo into \the [src]."))
 			flick("bigscanner1", src)
 			updateUsrDialog()
 		else
 			to_chat(user, SPAN_WARNING("There is already something in \the [src]."))
-	else if(istype(O, /obj/item/toner))
+		return TRUE
+
+	if(istype(I, /obj/item/toner))
 		if(toner == 0)
 			user.drop_item()
-			qdel(O)
+			qdel(I)
 			toner = 30
 			to_chat(user, SPAN_NOTICE("You insert the toner cartridge into \the [src]."))
 			updateUsrDialog()
 		else
 			to_chat(user, SPAN_WARNING("This cartridge is not yet ready for replacement! Use up the rest of the toner."))
+		return TRUE
+
+	return ..()
 
 /obj/machinery/photocopier/ex_act(severity)
 	switch(severity)

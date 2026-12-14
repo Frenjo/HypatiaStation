@@ -52,31 +52,34 @@
 
 	return ..()
 
-/obj/machinery/cell_charger/attackby(obj/item/W, mob/user)
+/obj/machinery/cell_charger/attack_by(obj/item/I, mob/user)
 	if(stat & BROKEN)
-		return
+		return ..()
 
-	if(istype(W, /obj/item/cell) && anchored)
+	if(istype(I, /obj/item/cell) && anchored)
 		if(isnotnull(charging))
 			to_chat(user, SPAN_WARNING("There is already a cell in the charger."))
-			return
-		else
-			var/area/a = loc.loc // Gets our locations location, like a dream within a dream
-			if(!isarea(a))
-				return
-			if(!a.powered(EQUIP)) // There's no APC in this area, don't try to cheat power!
-				to_chat(user, SPAN_WARNING("\The [src] blinks red as you try to insert the cell!"))
-				return
+			return TRUE
 
-			user.drop_item()
-			W.forceMove(src)
-			charging = W
-			user.visible_message(
-				SPAN_INFO("[user] inserts a cell into \the [src]."),
-				SPAN_INFO("You insert a cell into \the [src].")
-			)
-			chargelevel = -1
+		var/area/a = loc.loc // Gets our locations location, like a dream within a dream
+		if(!isarea(a))
+			return TRUE
+		if(!a.powered(EQUIP)) // There's no APC in this area, don't try to cheat power!
+			to_chat(user, SPAN_WARNING("\The [src] blinks red as you try to insert the cell!"))
+			return TRUE
+
+		user.drop_item()
+		I.forceMove(src)
+		charging = I
+		user.visible_message(
+			SPAN_INFO("[user] inserts a cell into \the [src]."),
+			SPAN_INFO("You insert a cell into \the [src].")
+		)
+		chargelevel = -1
 		updateicon()
+		return TRUE
+
+	return ..()
 
 /obj/machinery/cell_charger/attack_hand(mob/user)
 	if(isnotnull(charging))

@@ -54,20 +54,22 @@
 		SHOW_BROWSER(user, "<HTML><HEAD><TITLE>[name] Hacking</TITLE></HEAD><BODY>[dat]</BODY></HTML>","window=hack_win")
 	return
 
-/obj/machinery/r_n_d/attackby(obj/item/O, mob/user)
+// This runs first for every item, so it blocks all item interactions while unusable.
+// Subtypes should call this first with if(..()) return TRUE.
+/obj/machinery/r_n_d/attack_tool(obj/item/tool, mob/user)
 	if(stat)
-		return 1
+		return TRUE
 	if(disabled)
 		to_chat(user, "\The [src] appears to not be working!")
-		return 1
+		return TRUE
 	if(busy)
 		to_chat(user, SPAN_WARNING("\The [src] is busy. Please wait for completion of previous operation."))
-		return 1
+		return TRUE
 
 	if(shocked)
 		shock(user, 50)
 
-	return 0
+	return ..()
 
 /obj/machinery/r_n_d/Topic(href, href_list)
 	if(..())

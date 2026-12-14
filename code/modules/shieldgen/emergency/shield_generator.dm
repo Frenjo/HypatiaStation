@@ -135,6 +135,40 @@
 		is_open = !is_open
 		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, is_open)
 		return TRUE
+
+	if(iscable(tool) && malfunction && is_open)
+		var/obj/item/stack/cable_coil/coil = tool
+		to_chat(user, SPAN_INFO("You begin to replace the wires..."))
+		//if(do_after(user, min(60, round( ((maxhealth/health)*10)+(malfunction*10) ))) //Take longer to repair heavier damage
+		if(do_after(user, 3 SECONDS))
+			if(GC_DESTROYED(src) || GC_DESTROYED(coil))
+				return TRUE
+			coil.use(1)
+			health = max_health
+			malfunction = 0
+			to_chat(user, SPAN_INFO("You repair \the [src]!"))
+			update_icon()
+		return TRUE
+
+	if(iswrench(tool))
+		if(locked)
+			to_chat(user, SPAN_WARNING("The bolts are covered, unlocking this would retract the covers."))
+			return TRUE
+		if(anchored)
+			playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
+			to_chat(user, SPAN_INFO("You unsecure \the [src] from the floor!"))
+			if(active)
+				to_chat(user, SPAN_WARNING("\The [src] shuts off!"))
+				shields_down()
+			anchored = FALSE
+		else
+			if(isspace(GET_TURF(src)))
+				return TRUE // No wrenching these in space!
+			playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
+			to_chat(user, SPAN_INFO("You secure \the [src] to the floor!"))
+			anchored = TRUE
+		return TRUE
+
 	return ..()
 
 /obj/machinery/shieldgen/attack_by(obj/item/W, mob/user)
@@ -147,40 +181,6 @@
 		return TRUE
 
 	return ..()
-
-/obj/machinery/shieldgen/attackby(obj/item/W, mob/user)
-	if(iscable(W) && malfunction && is_open)
-		var/obj/item/stack/cable_coil/coil = W
-		to_chat(user, SPAN_INFO("You begin to replace the wires..."))
-		//if(do_after(user, min(60, round( ((maxhealth/health)*10)+(malfunction*10) ))) //Take longer to repair heavier damage
-		if(do_after(user, 3 SECONDS))
-			if(!src || !coil) return
-			coil.use(1)
-			health = max_health
-			malfunction = 0
-			to_chat(user, SPAN_INFO("You repair \the [src]!"))
-			update_icon()
-
-	else if(iswrench(W))
-		if(locked)
-			to_chat(user, SPAN_WARNING("The bolts are covered, unlocking this would retract the covers."))
-			return
-		if(anchored)
-			playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-			to_chat(user, SPAN_INFO("You unsecure \the [src] from the floor!"))
-			if(active)
-				to_chat(user, SPAN_WARNING("\The [src] shuts off!"))
-				shields_down()
-			anchored = FALSE
-		else
-			if(isspace(GET_TURF(src)))
-				return //No wrenching these in space!
-			playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-			to_chat(user, SPAN_INFO("You secure \the [src] to the floor!"))
-			anchored = TRUE
-
-	else
-		..()
 
 /obj/machinery/shieldgen/update_icon()
 	if(active)

@@ -107,32 +107,35 @@
 	updateUsrDialog()
 	return TRUE
 
-/obj/machinery/suit_cycler/attackby(obj/item/I, mob/user)
-	if(electrified != 0)
-		if(src.shock(user, 100))
-			return
+// This runs first for every item, so it shocks on any item interaction while electrified.
+/obj/machinery/suit_cycler/attack_tool(obj/item/tool, mob/user)
+	if(electrified != 0 && shock(user, 100))
+		return TRUE
 
-	//Hacking init.
-	if(ismultitool(I) || iswirecutter(I))
+	// Hacking init.
+	if(ismultitool(tool) || iswirecutter(tool))
 		if(panel_open)
 			attack_hand(user)
-		return
+		return TRUE
 
-	if(isscrewdriver(I))
+	if(isscrewdriver(tool))
 		panel_open = !panel_open
 		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panel_open)
 		updateUsrDialog()
-		return
+		return TRUE
 
-	else if(istype(I, /obj/item/clothing/head/helmet/space))
+	return ..()
+
+/obj/machinery/suit_cycler/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/clothing/head/helmet/space))
 		if(locked)
 			to_chat(user, SPAN_WARNING("The suit cycler is locked."))
-			return
+			return TRUE
 
 		if(helmet)
 			to_chat(user, SPAN_WARNING("The cycler already contains a helmet."))
-			return
+			return TRUE
 
 		to_chat(user, SPAN_INFO("You fit \the [I] into the suit cycler."))
 		user.drop_item()
@@ -141,26 +144,26 @@
 
 		update_icon()
 		updateUsrDialog()
-		return
+		return TRUE
 
-	else if(istype(I, /obj/item/clothing/suit/space/rig))
+	if(istype(I, /obj/item/clothing/suit/space/rig))
 		if(locked)
 			to_chat(user, SPAN_WARNING("The suit cycler is locked."))
-			return
+			return TRUE
 
 		if(suit)
 			to_chat(user, SPAN_WARNING("The cycler already contains a hardsuit."))
-			return
+			return TRUE
 
 		var/obj/item/clothing/suit/space/rig/S = I
 
 		if(S.helmet)
 			to_chat(user, SPAN_WARNING("\The [S] will not fit into the cycler with a helmet attached."))
-			return
+			return TRUE
 
 		if(S.boots)
 			to_chat(user, SPAN_WARNING("\The [S] will not fit into the cycler with boots attached."))
-			return
+			return TRUE
 
 		to_chat(user, SPAN_INFO("You fit \the [I] into the suit cycler."))
 		user.drop_item()
@@ -169,9 +172,9 @@
 
 		update_icon()
 		updateUsrDialog()
-		return
+		return TRUE
 
-	..()
+	return ..()
 
 /obj/machinery/suit_cycler/attack_hand(mob/user)
 	add_fingerprint(user)

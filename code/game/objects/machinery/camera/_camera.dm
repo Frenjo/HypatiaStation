@@ -139,21 +139,20 @@
 
 	return ..()
 
-/obj/machinery/camera/attackby(obj/item/W, mob/living/user)
-	// OTHER
-	if((istype(W, /obj/item/paper) || istype(W, /obj/item/pda)) && isliving(user))
+/obj/machinery/camera/attack_by(obj/item/I, mob/user)
+	if((istype(I, /obj/item/paper) || istype(I, /obj/item/pda)) && isliving(user))
 		var/mob/living/U = user
 		var/obj/item/paper/X = null
 		var/obj/item/pda/P = null
 
 		var/itemname = ""
 		var/info = ""
-		if(istype(W, /obj/item/paper))
-			X = W
+		if(istype(I, /obj/item/paper))
+			X = I
 			itemname = X.name
 			info = X.info
 		else
-			P = W
+			P = I
 			itemname = P.name
 			info = P.notehtml
 		to_chat(U, "You hold \a [itemname] up to the camera...")
@@ -171,26 +170,30 @@
 				if(S.current == src)
 					to_chat(O, "[U] holds \a [itemname] up to one of the cameras...")
 					SHOW_BROWSER(O, "<HTML><HEAD><TITLE>[itemname]</TITLE></HEAD><BODY><TT>[info]</TT></BODY></HTML>", "window=[itemname]")
-	else if(istype(W, /obj/item/camera_bug))
+		return TRUE
+
+	if(istype(I, /obj/item/camera_bug))
 		if(!can_use())
 			to_chat(user, SPAN_INFO("Camera non-functional."))
-			return
+			return TRUE
 		if(bugged)
 			to_chat(user, SPAN_INFO("Camera bug removed."))
 			bugged = 0
 		else
 			to_chat(user, SPAN_INFO("Camera bugged."))
 			bugged = 1
-	else if(istype(W, /obj/item/melee/energy/blade))//Putting it here last since it's a special case. I wonder if there is a better way to do these than type casting.
-		deactivate(user, 2)//Here so that you can disconnect anyone viewing the camera, regardless if it's on or off.
+		return TRUE
+
+	if(istype(I, /obj/item/melee/energy/blade)) // Putting it here last since it's a special case. I wonder if there is a better way to do these than type casting.
+		deactivate(user, 2) // Here so that you can disconnect anyone viewing the camera, regardless if it's on or off.
 		make_sparks(5, FALSE, loc)
 		playsound(loc, 'sound/weapons/melee/blade1.ogg', 50, 1)
 		playsound(loc, "sparks", 50, 1)
-		visible_message(SPAN_INFO("The camera has been sliced apart by [] with an energy blade!"))
+		visible_message(SPAN_INFO("The camera has been sliced apart by [user] with an energy blade!"))
 		qdel(src)
-	else
-		..()
-	return
+		return TRUE
+
+	return ..()
 
 /obj/machinery/camera/proc/deactivate(mob/user, choice = 1)
 	if(choice == 1)

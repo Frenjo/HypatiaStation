@@ -120,56 +120,57 @@
 *   Item Adding
 ********************/
 
-/obj/machinery/smartfridge/attackby(obj/item/O, mob/user)
-	if(!src.ispowered)
+/obj/machinery/smartfridge/attack_by(obj/item/I, mob/user)
+	if(!ispowered)
 		to_chat(user, SPAN_NOTICE("\The [src] is unpowered and useless."))
-		return
+		return TRUE
 
-	if(accept_check(O))
+	if(accept_check(I))
 		if(length(contents) >= max_n_of_items)
 			to_chat(user, SPAN_NOTICE("\The [src] is full."))
-			return 1
+			return TRUE
+		user.before_take_item(I)
+		I.forceMove(src)
+		if(item_quants[I.name])
+			item_quants[I.name]++
 		else
-			user.before_take_item(O)
-			O.forceMove(src)
-			if(item_quants[O.name])
-				item_quants[O.name]++
-			else
-				item_quants[O.name] = 1
-			user.visible_message(
-				SPAN_NOTICE("[user] has added \the [O] to \the [src]."),
-				SPAN_NOTICE("You add \the [O] to \the [src].")
-			)
+			item_quants[I.name] = 1
+		user.visible_message(
+			SPAN_NOTICE("[user] has added \the [I] to \the [src]."),
+			SPAN_NOTICE("You add \the [I] to \the [src].")
+		)
+		updateUsrDialog()
+		return TRUE
 
-	else if(istype(O, /obj/item/storage/bag/plants))
-		var/obj/item/storage/bag/plants/P = O
+	if(istype(I, /obj/item/storage/bag/plants))
+		var/obj/item/storage/bag/plants/P = I
 		var/plants_loaded = 0
 		for(var/obj/G in P.contents)
 			if(accept_check(G))
 				if(length(contents) >= max_n_of_items)
 					to_chat(user, SPAN_NOTICE("\The [src] is full."))
-					return 1
+					return TRUE
+				P.remove_from_storage(G, src)
+				if(item_quants[G.name])
+					item_quants[G.name]++
 				else
-					P.remove_from_storage(G,src)
-					if(item_quants[G.name])
-						item_quants[G.name]++
-					else
-						item_quants[G.name] = 1
-					plants_loaded++
+					item_quants[G.name] = 1
+				plants_loaded++
 		if(plants_loaded)
-
 			user.visible_message(
 				SPAN_NOTICE("[user] loads \the [src] with \the [P]."),
 				SPAN_NOTICE("You load \the [src] with \the [P].")
 			)
 			if(length(P.contents))
 				to_chat(user, SPAN_NOTICE("Some items are refused."))
+		updateUsrDialog()
+		return TRUE
 
-	else
-		to_chat(user, SPAN_NOTICE("\The [src] smartly refuses [O]."))
-		return 1
+	if(..())
+		return TRUE
 
-	updateUsrDialog()
+	to_chat(user, SPAN_NOTICE("\The [src] smartly refuses [I]."))
+	return TRUE
 
 /obj/machinery/smartfridge/secure/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	if(emagged)
@@ -180,8 +181,8 @@
 	to_chat(user, SPAN_WARNING("You short out the product lock on \the [src]."))
 	return TRUE
 
-/obj/machinery/smartfridge/secure/attackby(obj/item/O, mob/user)
-	if(isscrewdriver(O))
+/obj/machinery/smartfridge/secure/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
 		panel_open = !panel_open
 		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panel_open)
@@ -189,13 +190,14 @@
 		if(panel_open)
 			add_overlay(icon_panel)
 		updateUsrDialog()
-		return
-	else if(ismultitool(O) || iswirecutter(O))
-		if(src.panel_open)
+		return TRUE
+
+	if(ismultitool(tool) || iswirecutter(tool))
+		if(panel_open)
 			attack_hand(user)
-		return
-	..()
-	return
+		return TRUE
+
+	return ..()
 
 /obj/machinery/smartfridge/attack_paw(mob/user)
 	return src.attack_hand(user)

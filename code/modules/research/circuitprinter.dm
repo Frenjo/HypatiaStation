@@ -46,6 +46,9 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 	return
 
 /obj/machinery/r_n_d/circuit_imprinter/attack_tool(obj/item/tool, mob/user)
+	if(..())
+		return TRUE
+
 	if(isscrewdriver(tool))
 		if(!opened)
 			opened = TRUE
@@ -60,30 +63,29 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, opened)
 		return TRUE
 
-	if(opened)
-		if(iscrowbar(tool))
-			playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-			var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(src.loc)
-			M.state = 2
-			M.icon_state = "box_1"
-			for_no_type_check(var/obj/item/part, component_parts)
-				if(istype(part, /obj/item/reagent_holder/glass/beaker))
-					reagents.trans_to(part, reagents.total_volume)
-				if(part.reliability != 100 && crit_fail)
-					part.crit_fail = TRUE
-				part.forceMove(loc)
-			GET_COMPONENT(container, /datum/component/material_container)
-			container.eject_all_sheets()
-			qdel(src)
-			return TRUE
+	if(opened && iscrowbar(tool))
+		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
+		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
+		M.state = 2
+		M.icon_state = "box_1"
+		for_no_type_check(var/obj/item/part, component_parts)
+			if(istype(part, /obj/item/reagent_holder/glass/beaker))
+				reagents.trans_to(part, reagents.total_volume)
+			if(part.reliability != 100 && crit_fail)
+				part.crit_fail = TRUE
+			part.forceMove(loc)
+		GET_COMPONENT(container, /datum/component/material_container)
+		container.eject_all_sheets()
+		qdel(src)
+		return TRUE
 
-	return ..()
+	return FALSE
 
-/obj/machinery/r_n_d/circuit_imprinter/attackby(obj/item/O, mob/user)
+/obj/machinery/r_n_d/circuit_imprinter/attack_by(obj/item/I, mob/user)
 	if(..())
-		return 1
-	if(O.is_open_container())
-		return 0
+		return TRUE
+	if(I.is_open_container())
+		return FALSE
 
 	if(opened)
 		to_chat(user, SPAN_WARNING("You can't load \the [src] while it's opened."))
@@ -91,20 +93,20 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 
 	if(!linked_console)
 		to_chat(user, SPAN_WARNING("\The [src] must be linked to an R&D console first!"))
-		return 1
+		return TRUE
 
-	if(!istype(O, /obj/item/stack/sheet))
+	if(!istype(I, /obj/item/stack/sheet))
 		to_chat(user, SPAN_WARNING("You cannot insert this item into \the [src]!"))
-		return 1
+		return TRUE
 
-	var/obj/item/stack/sheet/sheets = O
+	var/obj/item/stack/sheet/sheets = I
 	GET_COMPONENT(container, /datum/component/material_container)
 	if(!container.can_contain(sheets.material.type))
 		to_chat(user, SPAN_WARNING("\The [src] cannot accept this material!"))
-		return 1
+		return TRUE
 	if(!container.can_add_amount(sheets.material.type, sheets.perunit))
 		to_chat(user, SPAN_WARNING("\The [src]'s material bin is full. Please remove material before adding more."))
-		return 1
+		return TRUE
 
 	busy = TRUE
 	if(do_after(user, 1.6 SECONDS))
@@ -116,4 +118,4 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 	busy = FALSE
 
 	updateUsrDialog()
-	return 1
+	return TRUE

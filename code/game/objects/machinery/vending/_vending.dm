@@ -110,8 +110,8 @@
 	emagged = TRUE
 	return TRUE
 
-/obj/machinery/vending/attackby(obj/item/W, mob/user)
-	if(isscrewdriver(W))
+/obj/machinery/vending/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
 		panel_open = !panel_open
 		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panel_open)
@@ -119,32 +119,42 @@
 		if(panel_open)
 			add_overlay("[initial(icon_state)]-panel")
 		updateUsrDialog()
-		return
-	else if(ismultitool(W) || iswirecutter(W))
+		return TRUE
+
+	if(ismultitool(tool) || iswirecutter(tool))
 		if(panel_open)
 			attack_hand(user)
-		return
-	else if(istype(W, /obj/item/coin) && length(premium))
+		return TRUE
+
+	return ..()
+
+/obj/machinery/vending/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/coin) && length(premium))
 		user.drop_item()
-		W.forceMove(src)
-		coin = W
-		to_chat(user, SPAN_INFO("You insert \the [W] into \the [src]."))
-		return
-	else if(istype(W, /obj/item/card) && currently_vending)
-		var/obj/item/card/I = W
+		I.forceMove(src)
+		coin = I
+		to_chat(user, SPAN_INFO("You insert \the [I] into \the [src]."))
+		return TRUE
+
+	if(istype(I, /obj/item/card) && currently_vending)
 		scan_card(I)
-	else if(istype(W, /obj/item/cash/charge_card))
+		return TRUE
+
+	if(istype(I, /obj/item/cash/charge_card))
 		user.drop_item()
-		W.forceMove(src)
-		cash_card = W
-		to_chat(user, SPAN_INFO("You insert \the [W] into \the [src]."))
-	else if(panel_open)
+		I.forceMove(src)
+		cash_card = I
+		to_chat(user, SPAN_INFO("You insert \the [I] into \the [src]."))
+		return TRUE
+
+	if(panel_open)
 		for_no_type_check(var/datum/data/vending_product/R, product_records)
-			if(istype(W, R.product_path))
+			if(istype(I, R.product_path))
 				stock(R, user)
-				qdel(W)
-	else
-		..()
+				qdel(I)
+				return TRUE
+
+	return ..()
 
 /obj/machinery/vending/attack_paw(mob/user)
 	return attack_hand(user)

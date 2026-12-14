@@ -247,15 +247,16 @@
 	emagged = TRUE
 	return TRUE
 
-/obj/machinery/librarycomp/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/barcodescanner))
-		var/obj/item/barcodescanner/scanner = W
+/obj/machinery/librarycomp/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/barcodescanner))
+		var/obj/item/barcodescanner/scanner = I
 		scanner.computer = src
 		to_chat(user, "[scanner]'s associated machine has been set to [src].")
 		for(var/mob/V in hearers(src))
 			V.show_message("[src] lets out a low, short blip.", 2)
-	else
-		..()
+		return TRUE
+
+	return ..()
 
 /obj/machinery/librarycomp/Topic(href, href_list)
 	if(..())

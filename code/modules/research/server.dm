@@ -128,11 +128,11 @@
 
 				env.merge(removed)
 
-/obj/machinery/r_n_d/server/attackby(obj/item/O, mob/user)
+/obj/machinery/r_n_d/server/attack_tool(obj/item/tool, mob/user)
 	if(..())
-		return 1
+		return TRUE
 
-	if(isscrewdriver(O))
+	if(isscrewdriver(tool))
 		if(!opened)
 			opened = TRUE
 			icon_state = "server_o"
@@ -141,20 +141,22 @@
 			icon_state = "server"
 		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, opened)
-		return 1
-	if(opened)
-		if(iscrowbar(O))
-			griefProtection()
-			playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-			var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(src.loc)
-			M.state = 2
-			M.icon_state = "box_1"
-			for_no_type_check(var/obj/item/part, component_parts)
-				if(part.reliability != 100 && crit_fail)
-					part.crit_fail = TRUE
-				part.forceMove(loc)
-			qdel(src)
-			return 1
+		return TRUE
+
+	if(opened && iscrowbar(tool))
+		griefProtection()
+		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
+		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
+		M.state = 2
+		M.icon_state = "box_1"
+		for_no_type_check(var/obj/item/part, component_parts)
+			if(part.reliability != 100 && crit_fail)
+				part.crit_fail = TRUE
+			part.forceMove(loc)
+		qdel(src)
+		return TRUE
+
+	return FALSE
 
 /obj/machinery/r_n_d/server/attack_hand(mob/user)
 	if(disabled)

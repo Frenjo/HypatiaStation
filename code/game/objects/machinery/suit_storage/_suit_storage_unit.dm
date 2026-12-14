@@ -454,53 +454,53 @@
 		return TRUE
 	return ..()
 
-/obj/machinery/suit_storage_unit/attackby(obj/item/I, mob/user)
+/obj/machinery/suit_storage_unit/attack_by(obj/item/I, mob/user)
 	if(!ispowered)
-		return
+		return ..()
+
 	if(istype(I, /obj/item/clothing/suit/space))
 		if(!isopen)
-			return
-		var/obj/item/clothing/suit/space/S = I
+			return TRUE
 		if(suit)
 			to_chat(user, SPAN_INFO("The unit already contains a suit."))
-			return
-		to_chat(user, "You load the [S.name] into the storage compartment.")
+			return TRUE
+		to_chat(user, "You load \the [I] into the storage compartment.")
 		user.drop_item()
-		S.forceMove(src)
-		suit = S
+		I.forceMove(src)
+		suit = I
 		update_icon()
 		updateUsrDialog()
-		return
+		return TRUE
+
 	if(istype(I, /obj/item/clothing/head/helmet))
 		if(!isopen)
-			return
-		var/obj/item/clothing/head/helmet/H = I
+			return TRUE
 		if(helmet)
 			to_chat(user, SPAN_INFO("The unit already contains a helmet."))
-			return
-		to_chat(user, "You load the [H.name] into the storage compartment.")
+			return TRUE
+		to_chat(user, "You load \the [I] into the storage compartment.")
 		user.drop_item()
-		H.forceMove(src)
-		helmet = H
+		I.forceMove(src)
+		helmet = I
 		update_icon()
 		updateUsrDialog()
-		return
+		return TRUE
+
 	if(istype(I, /obj/item/clothing/mask))
 		if(!isopen)
-			return
-		var/obj/item/clothing/mask/M = I
+			return TRUE
 		if(mask)
 			to_chat(user, SPAN_INFO("The unit already contains a mask."))
-			return
-		to_chat(user, "You load the [M.name] into the storage compartment.")
+			return TRUE
+		to_chat(user, "You load \the [I] into the storage compartment.")
 		user.drop_item()
-		M.forceMove(src)
-		mask = M
+		I.forceMove(src)
+		mask = I
 		update_icon()
 		updateUsrDialog()
-		return
-	update_icon()
-	updateUsrDialog()
+		return TRUE
+
+	return ..()
 
 /obj/machinery/suit_storage_unit/attack_ai(mob/user)
 	return attack_hand(user)

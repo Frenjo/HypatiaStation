@@ -52,7 +52,7 @@
 	emagged = TRUE
 	return TRUE
 
-/obj/machinery/door_control/attackby(obj/item/W, mob/user)
+/obj/machinery/door_control/attack_by(obj/item/I, mob/user)
 	/* For later implementation
 	if(isscrewdriver(W))
 	{
@@ -67,10 +67,11 @@
 		return
 	}
 	*/
-	if(istype(W, /obj/item/detective_scanner))
-		return
+	if(istype(I, /obj/item/detective_scanner))
+		return ..()
 
-	return attack_hand(user)
+	attack_hand(user)
+	return TRUE
 
 /obj/machinery/door_control/attack_hand(mob/user)
 	src.add_fingerprint(usr)
