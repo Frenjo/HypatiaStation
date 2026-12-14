@@ -201,7 +201,7 @@
 			continue
 		if(item.amount >= item.max_amount)
 			continue
-		oldsrc.attackby(item, user)
+		item.handle_attack(oldsrc, user)
 		to_chat(user, "You add new [item.singular_name] to the stack. It now contains [item.amount] [item.singular_name]\s.")
 		if(!oldsrc)
 			break

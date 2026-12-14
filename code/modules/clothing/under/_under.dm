@@ -21,7 +21,7 @@
 
 /obj/item/clothing/under/attackby(obj/item/I, mob/user)
 	if(isnotnull(hastie))
-		hastie.attackby(I, user)
+		I.handle_attack(hastie, user)
 		return
 
 	if(isnull(hastie) && istype(I, /obj/item/clothing/tie))

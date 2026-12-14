@@ -25,7 +25,7 @@
 
 /obj/item/onetankbomb/attackby(obj/item/W, mob/user)
 	if(istype(W, /obj/item/gas_analyser))
-		bombtank.attackby(W, user)
+		W.handle_attack(bombtank, user)
 		return
 
 	if(iswrench(W) && !status)	//This is basically bomb assembly code inverted. apparently it works.

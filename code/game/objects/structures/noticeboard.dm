@@ -61,11 +61,13 @@
 		if((P && P.loc == src)) //ifthe paper's on the board
 			if(istype(usr.r_hand, /obj/item/pen)) //and you're holding a pen
 				add_fingerprint(usr)
-				P.attackby(usr.r_hand, usr) //then do ittttt
+				var/obj/item/pen = usr.r_hand
+				pen.handle_attack(P, usr) //then do ittttt
 			else
 				if(istype(usr.l_hand, /obj/item/pen)) //check other hand for pen
 					add_fingerprint(usr)
-					P.attackby(usr.l_hand, usr)
+					var/obj/item/pen = usr.l_hand
+					pen.handle_attack(P, usr)
 				else
 					to_chat(usr, SPAN_NOTICE("You'll need something to write with!"))
 

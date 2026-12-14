@@ -65,7 +65,7 @@
 /turf/space/attackby(obj/item/C, mob/user)
 	if(iscable(C) && src.hasbelow())
 		var/turf/open/floor/open/W = ChangeTurf(/turf/open/floor/open)
-		W.attackby(C, user)
+		C.handle_attack(W, user)
 		return
 	. = ..()
 

@@ -342,7 +342,7 @@
 				continue
 			if(glass.amount >= glass.max_amount)
 				continue
-			glass.attackby(new_glass, user)
+			new_glass.handle_attack(glass, user)
 			to_chat(usr, SPAN_INFO("You add the newly-formed glass to the stack. It now contains [new_glass.amount] sheets."))
 		qdel(src)
 		return TRUE

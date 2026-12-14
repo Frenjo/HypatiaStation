@@ -64,7 +64,7 @@
 	if(isnotnull(wrapped)) // Already have an item.
 		wrapped.forceMove(user)
 		//Pass the attack on to the target.
-		target.attackby(wrapped, user)
+		wrapped.handle_attack(target, user)
 
 		if(wrapped?.loc == user)
 			wrapped.forceMove(src)

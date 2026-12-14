@@ -439,7 +439,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	if(istype(M.wear_mask, /obj/item/clothing/mask/cigarette) && user.zone_sel.selecting == "mouth" && lit)
 		var/obj/item/clothing/mask/cigarette/cig = M.wear_mask
 		if(M == user)
-			cig.attackby(src, user)
+			handle_attack(cig, user)
 		else
 			if(istype(src, /obj/item/lighter/zippo))
 				cig.light(SPAN("rose", "[user] whips the [name] out and holds it for [M]."))

@@ -347,7 +347,7 @@
 		..(over_object)
 
 /obj/item/clothing/tie/storage/attackby(obj/item/W, mob/user)
-	hold.attackby(W, user)
+	W.handle_attack(hold, user)
 
 /obj/item/clothing/tie/storage/emp_act(severity)
 	hold.emp_act(severity)

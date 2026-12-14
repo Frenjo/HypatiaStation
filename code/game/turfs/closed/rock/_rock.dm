@@ -68,14 +68,17 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 	if(ishuman(AM))
 		var/mob/living/carbon/human/H = AM
 		if(istype(H.l_hand, /obj/item/pickaxe) && !H.hand)
-			attackby(H.l_hand, H)
+			var/obj/item/pickaxe = H.l_hand
+			pickaxe.handle_attack(src, H)
 		else if(istype(H.r_hand, /obj/item/pickaxe) && H.hand)
-			attackby(H.r_hand, H)
+			var/obj/item/pickaxe = H.r_hand
+			pickaxe.handle_attack(src, H)
 
 	else if(isrobot(AM))
 		var/mob/living/silicon/robot/R = AM
 		if(istype(R.module_active, /obj/item/pickaxe))
-			attackby(R.module_active, R)
+			var/obj/item/pickaxe = R.module_active
+			pickaxe.handle_attack(src, R)
 
 	else if(ismecha(AM))
 		var/obj/mecha/M = AM

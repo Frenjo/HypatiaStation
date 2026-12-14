@@ -96,7 +96,7 @@
 				T.ChangeTurf(material.wall_path)
 				if(!istype(material, /decl/material/plasma)) // Stupid shit keeps me from pushing the attackby() to plasma walls -Sieve
 					T = GET_TURF(src)
-					T.attackby(W, user)
+					W.handle_attack(T, user)
 				qdel(src)
 	else
 		to_chat(user, SPAN_WARNING("You can't reach, close it first!"))
@@ -106,7 +106,7 @@
 		T.ChangeTurf(material.wall_path)
 		if(!istype(material, /decl/material/plasma))
 			T = GET_TURF(src)
-			T.attackby(W, user)
+			W.handle_attack(T, user)
 		qdel(src)
 
 	//DRILLING
@@ -114,7 +114,7 @@
 		var/turf/T = GET_TURF(src)
 		T.ChangeTurf(material.wall_path)
 		T = GET_TURF(src)
-		T.attackby(W, user)
+		W.handle_attack(T, user)
 		qdel(src)
 
 	else if(istype(W, /obj/item/melee/energy/blade))
@@ -122,7 +122,7 @@
 		T.ChangeTurf(material.wall_path)
 		if(!istype(material, /decl/material/plasma))
 			T = GET_TURF(src)
-			T.attackby(W, user)
+			W.handle_attack(T, user)
 		qdel(src)
 
 /obj/structure/falsewall/update_icon()//Calling icon_update will refresh the smoothwalls if it's closed, otherwise it will make sure the icon is correct if it's open
@@ -173,14 +173,14 @@
 			var/turf/T = GET_TURF(src)
 			T.ChangeTurf(/turf/closed/wall/steel)
 			T = GET_TURF(src)
-			T.attackby(W, user)
+			W.handle_attack(T, user)
 			qdel(src)
 
 	else if(istype(W, /obj/item/pickaxe/plasmacutter))
 		var/turf/T = GET_TURF(src)
 		T.ChangeTurf(/turf/closed/wall/steel)
 		T = GET_TURF(src)
-		T.attackby(W, user)
+		W.handle_attack(T, user)
 		qdel(src)
 
 	//DRILLING
@@ -188,14 +188,14 @@
 		var/turf/T = GET_TURF(src)
 		T.ChangeTurf(/turf/closed/wall/steel)
 		T = GET_TURF(src)
-		T.attackby(W, user)
+		W.handle_attack(T, user)
 		qdel(src)
 
 	else if(istype(W, /obj/item/melee/energy/blade))
 		var/turf/T = GET_TURF(src)
 		T.ChangeTurf(/turf/closed/wall/steel)
 		T = GET_TURF(src)
-		T.attackby(W, user)
+		W.handle_attack(T, user)
 		qdel(src)
 
 /*

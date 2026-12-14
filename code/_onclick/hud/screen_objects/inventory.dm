@@ -84,7 +84,7 @@
 	if(isnotnull(master))
 		var/obj/item/I = usr.get_active_hand()
 		if(isnotnull(I))
-			master.attackby(I, usr)
+			I.handle_attack(master, usr)
 			usr.next_move = world.time + 2
 	return 1
 

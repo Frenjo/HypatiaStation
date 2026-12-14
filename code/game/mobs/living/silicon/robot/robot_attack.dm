@@ -128,7 +128,7 @@
 			return TRUE
 		if(isnotnull(cell)) // Radio.
 			if(isnotnull(radio))
-				radio.attackby(tool, user) // Push it to the radio to let it handle everything.
+				tool.handle_attack(radio, user) // Push it to the radio to let it handle everything.
 			else
 				to_chat(user, SPAN_WARNING("Unable to locate a radio."))
 			updateicon()
@@ -168,7 +168,7 @@
 
 		if(istype(I, /obj/item/encryptionkey))
 			if(isnotnull(radio)) // Sanityyyyyy.
-				radio.attackby(I, user) // GTFO, you have your own procs.
+				I.handle_attack(radio, user) // GTFO, you have your own procs.
 			else
 				to_chat(user, SPAN_WARNING("Unable to locate a radio."))
 			return TRUE

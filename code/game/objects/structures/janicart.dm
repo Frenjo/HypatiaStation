@@ -78,7 +78,7 @@
 			to_chat(user, SPAN_NOTICE("[src] can't hold any more signs."))
 
 	else if(isnotnull(mybag))
-		mybag.attackby(I, user)
+		I.handle_attack(mybag, user)
 
 /obj/structure/janitorialcart/attack_hand(mob/user)
 	user.set_machine(src)

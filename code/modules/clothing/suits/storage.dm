@@ -22,7 +22,7 @@
 
 /obj/item/clothing/suit/storage/attackby(obj/item/W, mob/user)
 	..()
-	pockets.attackby(W, user)
+	W.handle_attack(pockets, user)
 
 /obj/item/clothing/suit/storage/emp_act(severity)
 	pockets.emp_act(severity)

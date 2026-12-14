@@ -56,7 +56,7 @@
 /obj/structure/lattice/attackby(obj/item/C, mob/user)
 	if(istype(C, /obj/item/stack/tile/metal/grey))
 		var/turf/T = GET_TURF(src)
-		T.attackby(C, user) //BubbleWrap - hand this off to the underlying turf instead
+		C.handle_attack(T, user) //BubbleWrap - hand this off to the underlying turf instead
 		return
 	if(iswelder(C))
 		var/obj/item/welding_torch/WT = C

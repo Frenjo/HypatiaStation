@@ -39,7 +39,7 @@
 
 /obj/item/holder/attackby(obj/item/W, mob/user)
 	for(var/mob/M in src.contents)
-		M.attackby(W, user)
+		W.handle_attack(M, user)
 
 //Mob defines.
 /mob/living/carbon/monkey/diona

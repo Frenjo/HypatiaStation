@@ -134,7 +134,7 @@
 
 	if(!isturf(target) && isitem(focus) && target.Adjacent(focus))
 		var/obj/item/I = focus
-		var/resolved = target.attackby(I, user, user:get_organ_target())
+		var/resolved = I.handle_attack(target, user)
 		if(!resolved && isnotnull(target) && isnotnull(I))
 			I.afterattack(target, user, 1) // for splashing with beakers
 

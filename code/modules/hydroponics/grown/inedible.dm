@@ -68,7 +68,7 @@
 					continue
 				if(G.amount >= G.max_amount)
 					continue
-				G.attackby(NG, user)
+				NG.handle_attack(G, user)
 				to_chat(usr, "You add the newly-formed wood to the stack. It now contains [NG.amount] planks.")
 		qdel(src)
 		return

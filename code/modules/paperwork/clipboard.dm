@@ -52,7 +52,7 @@
 		to_chat(user, SPAN_NOTICE("You clip the [W] onto \the [src]."))
 		update_icon()
 	else if(toppaper)
-		toppaper.attackby(usr.get_active_hand(), usr)
+		W.handle_attack(toppaper, user)
 		update_icon()
 	return
 
@@ -110,7 +110,8 @@
 		var/obj/item/P = topic.get_and_locate("write")
 		if(isnotnull(P))
 			if(user.get_active_hand())
-				P.attackby(user.get_active_hand(), user)
+				var/obj/item/held = user.get_active_hand()
+				held.handle_attack(P, user)
 
 	else if(topic.has("remove"))
 		var/obj/item/P = topic.get_and_locate("remove")
