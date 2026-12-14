@@ -2965,6 +2965,7 @@
 /obj/effect/decal/floor/coloured/blue{
 	dir = 1
 	},
+/obj/machinery/light,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "nl" = (
@@ -3304,6 +3305,7 @@
 /obj/item/storage/firstaid/adv,
 /obj/structure/table/reinforced,
 /obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "oJ" = (
