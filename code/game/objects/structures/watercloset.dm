@@ -96,19 +96,21 @@
 		return TRUE
 	return ..()
 
-/obj/structure/toilet/attackby(obj/item/I, mob/living/user)
-	if(cistern)
-		if(I.w_class > 3)
-			to_chat(user, SPAN_NOTICE("\The [I] does not fit."))
-			return
-		if(w_items + I.w_class > 5)
-			to_chat(user, SPAN_NOTICE("The cistern is full."))
-			return
-		user.drop_item()
-		I.forceMove(src)
-		w_items += I.w_class
-		to_chat(user, "You carefully place \the [I] into the cistern.")
-		return
+/obj/structure/toilet/attack_by(obj/item/I, mob/user)
+	if(!cistern)
+		return ..()
+
+	if(I.w_class > 3)
+		to_chat(user, SPAN_NOTICE("\The [I] does not fit."))
+		return TRUE
+	if(w_items + I.w_class > 5)
+		to_chat(user, SPAN_NOTICE("The cistern is full."))
+		return TRUE
+	user.drop_item()
+	I.forceMove(src)
+	w_items += I.w_class
+	to_chat(user, "You carefully place \the [I] into the cistern.")
+	return TRUE
 
 
 /obj/structure/urinal

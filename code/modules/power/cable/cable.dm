@@ -111,10 +111,15 @@ By design, d1 is the smallest direction and d2 is the highest
 //   - Cable coil: merge cables
 //   - Multitool: get the power currently passing through the cable
 //
+// Returns TRUE if the cable is hidden under an intact floor and can't be reached.
+/obj/structure/cable/proc/is_under_floor()
+	var/turf/T = loc
+	return T?.intact
+
 /obj/structure/cable/attackby(obj/item/W, mob/user)
-	var/turf/T = src.loc
-	if(T.intact)
+	if(is_under_floor())
 		return
+	var/turf/T = loc
 
 	if(iswirecutter(W))
 ///// Z-Level Stuff

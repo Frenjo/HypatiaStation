@@ -207,43 +207,43 @@
 			hit(50)
 	return TRUE
 
-/obj/structure/window/attackby(obj/item/W, mob/user)
-	if(!istype(W))
-		return//I really wish I did not need this
-
-	if(HAS_ITEM_FLAGS(W, ITEM_FLAG_NO_BLUDGEON))
-		return
-
-	if(isscrewdriver(W))
-		if(reinf && state >= 1)
+/obj/structure/window/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
+		playsound(loc, 'sound/items/Screwdriver.ogg', 75, 1)
+		if(reinf && state >= 1) // Fastens or unfastens the window from its frame.
 			state = 3 - state
-			playsound(loc, 'sound/items/Screwdriver.ogg', 75, 1)
 			to_chat(user, SPAN_NOTICE("[state == 1 ? "You have unfastened the window from the frame" : "You have fastened the window to the frame"]."))
-		else if(reinf && state == 0)
-			anchored = !anchored
-			update_nearby_icons()
-			playsound(loc, 'sound/items/Screwdriver.ogg', 75, 1)
+			return TRUE
+
+		anchored = !anchored
+		update_nearby_icons()
+		if(reinf)
 			to_chat(user, SPAN_NOTICE("[anchored ? "You have fastened the frame to the floor" : "You have unfastened the frame from the floor"]."))
-		else if(!reinf)
-			anchored = !anchored
-			update_nearby_icons()
-			playsound(loc, 'sound/items/Screwdriver.ogg', 75, 1)
+		else
 			to_chat(user, SPAN_NOTICE("[anchored ? "You have fastened the window to the floor" : "You have unfastened the window"]."))
-	else if(iscrowbar(W) && reinf && state <= 1)
+		return TRUE
+
+	if(iscrowbar(tool) && reinf && state <= 1)
 		state = 1 - state
 		playsound(loc, 'sound/items/Crowbar.ogg', 75, 1)
 		to_chat(user, SPAN_NOTICE("[state ? "You have pried the window into the frame" : "You have pried the window out of the frame"]."))
+		return TRUE
+
+	return ..()
+
+/obj/structure/window/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
+		return
+
+	if(W.damtype == BRUTE || W.damtype == BURN)
+		hit(W.force)
+		if(health <= 7)
+			anchored = FALSE
+			update_nearby_icons()
+			step(src, get_dir(user, src))
 	else
-		if(W.damtype == BRUTE || W.damtype == BURN)
-			hit(W.force)
-			if(health <= 7)
-				anchored = FALSE
-				update_nearby_icons()
-				step(src, get_dir(user, src))
-		else
-			playsound(loc, 'sound/effects/glass/glass_hit.ogg', 75, 1)
-		..()
-	return
+		playsound(loc, 'sound/effects/glass/glass_hit.ogg', 75, 1)
 
 /obj/structure/window/proc/hit(damage, sound_effect = 1)
 	if(reinf)

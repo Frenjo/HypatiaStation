@@ -643,25 +643,28 @@ steam.start() -- spawns the effect
 
 /obj/structure/foamedmetal/attack_hand(mob/user)
 	if(MUTATION_HULK in user.mutations || prob(75 - metal * 25))
-		to_chat(user, SPAN_INFO("You smash through the metal foam wall."))
-		for(var/mob/O in oviewers(user))
-			if(O.client && !O.blinded)
-				to_chat(O, SPAN_WARNING("[user] smashes through the foamed metal."))
-
-		qdel(src)
+		smash_through(user, "You smash through the metal foam wall.")
 	else
 		to_chat(user, SPAN_INFO("You hit the metal foam but bounce off it."))
 	return
 
-/obj/structure/foamedmetal/attackby(obj/item/I, mob/user)
-	if(prob(I.force * 20 - metal * 25))
-		to_chat(user, SPAN_INFO("You smash through the foamed metal with \the [I]."))
-		for(var/mob/O in oviewers(user))
-			if(O.client && !O.blinded)
-				to_chat(O, SPAN_WARNING("[user] smashes through the foamed metal."))
-		qdel(src)
+/obj/structure/foamedmetal/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
+		return
+
+	if(prob(W.force * 20 - metal * 25))
+		smash_through(user, "You smash through the foamed metal with \the [W].")
 	else
 		to_chat(user, SPAN_INFO("You hit the metal foam to no effect."))
+
+// Destroys the foamed metal, telling the user and anyone watching.
+/obj/structure/foamedmetal/proc/smash_through(mob/user, self_message)
+	user.visible_message(
+		SPAN_WARNING("[user] smashes through the foamed metal."),
+		SPAN_INFO(self_message)
+	)
+	qdel(src)
 
 /obj/structure/foamedmetal/CanPass(atom/movable/mover, turf/target, height = 1.5, air_group = 0)
 	if(air_group)

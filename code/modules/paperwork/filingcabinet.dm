@@ -46,17 +46,19 @@
 
 	return ..()
 
-/obj/structure/filingcabinet/attackby(obj/item/P, mob/user)
-	if(istype(P, /obj/item/paper) || istype(P, /obj/item/folder) || istype(P, /obj/item/photo))
-		to_chat(user, SPAN_NOTICE("You put [P] in [src]."))
+/obj/structure/filingcabinet/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/paper) || istype(I, /obj/item/folder) || istype(I, /obj/item/photo))
+		to_chat(user, SPAN_NOTICE("You put \the [I] in \the [src]."))
 		user.drop_item()
-		P.forceMove(src)
+		I.forceMove(src)
 		icon_state = "[initial(icon_state)]-open"
-		sleep(5)
-		icon_state = initial(icon_state)
+		spawn(5)
+			icon_state = initial(icon_state)
 		updateUsrDialog()
-	else
-		to_chat(user, SPAN_WARNING("You can't put [P] in [src]!"))
+		return TRUE
+
+	to_chat(user, SPAN_WARNING("You can't put \the [I] in \the [src]!"))
+	return ..()
 
 /obj/structure/filingcabinet/attack_hand(mob/user)
 	if(!length(contents))

@@ -114,13 +114,20 @@
 		return TRUE
 	return ..()
 
-/obj/structure/mineral_door/attackby(obj/item/W, mob/user)
-	if(!HAS_ITEM_FLAGS(W, ITEM_FLAG_NO_BLUDGEON)) //not sure, can't not just weapons get passed to this proc?
-		hardness -= W.force / 100
-		to_chat(user, "You hit the [name] with your [W.name]!")
-		CheckHardness()
-	else
+/obj/structure/mineral_door/attack_by(obj/item/I, mob/user)
+	if(HAS_ITEM_FLAGS(I, ITEM_FLAG_NO_BLUDGEON))
 		attack_hand(user)
+		return TRUE
+
+	return ..()
+
+/obj/structure/mineral_door/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
+		return
+
+	hardness -= W.force / 100
+	CheckHardness()
 
 /obj/structure/mineral_door/proc/CheckHardness()
 	if(hardness <= 0)

@@ -10,12 +10,14 @@
 	icon_state = "plasma"
 	material = /decl/material/plasma
 
-/obj/structure/mineral_door/transparent/plasma/attackby(obj/item/W, mob/user)
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
+/obj/structure/mineral_door/transparent/plasma/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool))
+		var/obj/item/welding_torch/WT = tool
 		if(WT.remove_fuel(0, user))
 			TemperatureAct(100)
-	..()
+			return TRUE
+
+	return ..()
 
 /obj/structure/mineral_door/transparent/plasma/fire_act(datum/gas_mixture/air, exposed_temperature, exposed_volume)
 	if(exposed_temperature > 300)
