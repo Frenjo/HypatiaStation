@@ -937,11 +937,10 @@
 	else
 		icon_state = "leamas-empty"
 
-/obj/item/gun/projectile/attackby(obj/item/A, mob/user)
-
-	if(istype(A, /obj/item/ammo_magazine))
-		flick("leamas-reloading",src)
-	..()
+/obj/item/gun/projectile/detective/fluff/callum_leamas/attack_by(obj/item/I, mob/user)
+	. = ..()
+	if(. && istype(I, /obj/item/ammo_magazine))
+		flick("leamas-reloading", src)
 
 
 ///// Custom Items coded by Iamgoofball are Below /////

@@ -78,34 +78,36 @@
 	icon_state = "lightreplacer[emagged]"
 	return TRUE
 
-/obj/item/lightreplacer/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/stack/sheet/glass))
-		var/obj/item/stack/sheet/glass/G = W
+/obj/item/lightreplacer/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/stack/sheet/glass))
+		var/obj/item/stack/sheet/glass/G = I
 		if(G.amount - decrement >= 0 && uses < max_uses)
 			var/remaining = max(G.amount - decrement, 0)
 			if(!remaining && !(G.amount - decrement) == 0)
 				to_chat(user, "There isn't enough glass.")
-				return
+				return TRUE
 			G.amount = remaining
 			if(!G.amount)
 				user.drop_item()
 				qdel(G)
 			AddUses(increment)
-			to_chat(user, "You insert a piece of glass into the [src].name. You have [uses] lights remaining.")
-			return
+			to_chat(user, "You insert a piece of glass into \the [src]. You have [uses] lights remaining.")
+			return TRUE
 
-	if(istype(W, /obj/item/light))
-		var/obj/item/light/L = W
+	if(istype(I, /obj/item/light))
+		var/obj/item/light/L = I
 		if(L.status == 0) // LIGHT OKAY
 			if(uses < max_uses)
 				AddUses(1)
-				to_chat(user, "You insert the [L.name] into the [src].name. You have [uses] lights remaining.")
+				to_chat(user, "You insert \the [L] into \the [src]. You have [uses] lights remaining.")
 				user.drop_item()
 				qdel(L)
-				return
+				return TRUE
 		else
 			to_chat(user, "You need a working light.")
-			return
+			return TRUE
+
+	return ..()
 
 
 /obj/item/lightreplacer/attack_self(mob/user)

@@ -18,10 +18,9 @@
 
 	return ..()
 
-/obj/item/stack/light_w/attackby(obj/item/O, mob/user)
-	..()
-	if(istype(O, /obj/item/stack/sheet/steel))
-		var/obj/item/stack/sheet/steel/M = O
+/obj/item/stack/light_w/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/stack/sheet/steel))
+		var/obj/item/stack/sheet/steel/M = I
 		M.amount--
 		if(M.amount <= 0)
 			user.drop_from_inventory(M)
@@ -31,3 +30,6 @@
 		if(amount <= 0)
 			user.drop_from_inventory(src)
 			qdel(src)
+		return TRUE
+
+	return ..()

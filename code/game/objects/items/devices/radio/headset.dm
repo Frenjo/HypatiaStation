@@ -232,23 +232,25 @@
 
 	return ..()
 
-/obj/item/radio/headset/attackby(obj/item/W, mob/user)
-//	..()
-	user.set_machine(src)
-	if(istype(W, /obj/item/encryptionkey))
+/obj/item/radio/headset/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/encryptionkey))
+		user.set_machine(src)
 		if(keyslot1 && keyslot2)
 			to_chat(user, SPAN_WARNING("The headset can't hold another key!"))
-			return
+			return TRUE
 
 		if(!keyslot1)
 			user.drop_item()
-			W.forceMove(src)
-			keyslot1 = W
+			I.forceMove(src)
+			keyslot1 = I
 		else
 			user.drop_item()
-			W.forceMove(src)
-			keyslot2 = W
+			I.forceMove(src)
+			keyslot2 = I
 		recalculateChannels()
+		return TRUE
+
+	return ..()
 
 /obj/item/radio/headset/proc/recalculateChannels()
 	src.channels = list()

@@ -100,16 +100,18 @@
 	. = ..()
 	air_contents.adjust_gas(/decl/xgm_gas/plasma, (3 * ONE_ATMOSPHERE) * 70 / (R_IDEAL_GAS_EQUATION * T20C))
 
-/obj/item/tank/plasma/attackby(obj/item/W, mob/user)
-	. = ..()
-	if(istype(W, /obj/item/flamethrower))
-		var/obj/item/flamethrower/F = W
+/obj/item/tank/plasma/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/flamethrower))
+		var/obj/item/flamethrower/F = I
 		if(!F.status || F.ptank)
-			return
+			return TRUE
 		master = F
 		F.ptank = src
 		user.before_take_item(src)
 		loc = F
+		return TRUE
+
+	return ..()
 
 /*
  * Plasma2 - Wearable Plasma

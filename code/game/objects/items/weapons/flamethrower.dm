@@ -69,12 +69,11 @@
 	if(istype(tool, /obj/item/gas_analyser))
 		atmos_scan(tool, user, src)
 		return TRUE
-	return ..()
 
-/obj/item/flamethrower/attackby(obj/item/W, mob/user)
 	if(user.stat || user.restrained() || user.lying)
-		return
-	if(iswrench(W) && !status)//Taking this apart
+		return TRUE
+
+	if(iswrench(tool) && !status) // Taking this apart.
 		var/turf/T = GET_TURF(src)
 		if(weldtool)
 			weldtool.forceMove(T)
@@ -87,36 +86,41 @@
 			ptank = null
 		new /obj/item/stack/rods(T)
 		qdel(src)
-		return
+		return TRUE
 
-	if(isscrewdriver(W) && igniter && !lit)
+	if(isscrewdriver(tool) && igniter && !lit)
 		status = !status
 		to_chat(user, SPAN_NOTICE("[igniter] is now [status ? "secured" : "unsecured"]!"))
 		update_icon()
-		return
+		return TRUE
 
-	if(isigniter(W))
-		var/obj/item/assembly/igniter/I = W
-		if(I.secured)	return
-		if(igniter)		return
+	return ..()
+
+/obj/item/flamethrower/attack_by(obj/item/I, mob/user)
+	if(user.stat || user.restrained() || user.lying)
+		return TRUE
+
+	if(isigniter(I))
+		var/obj/item/assembly/igniter/new_igniter = I
+		if(new_igniter.secured || igniter)
+			return TRUE
 		user.drop_item()
-		I.forceMove(src)
-		igniter = I
+		new_igniter.forceMove(src)
+		igniter = new_igniter
 		update_icon()
-		return
+		return TRUE
 
-	if(istype(W, /obj/item/tank/plasma))
+	if(istype(I, /obj/item/tank/plasma))
 		if(ptank)
 			to_chat(user, SPAN_NOTICE("There appears to already be a plasma tank loaded in [src]!"))
-			return
+			return TRUE
 		user.drop_item()
-		ptank = W
-		W.forceMove(src)
+		ptank = I
+		I.forceMove(src)
 		update_icon()
-		return
+		return TRUE
 
-	..()
-	return
+	return ..()
 
 /obj/item/flamethrower/attack_self(mob/user)
 	if(user.stat || user.restrained() || user.lying)

@@ -101,19 +101,21 @@
 		return TRUE
 	return ..()
 
-/obj/item/tank/attackby(obj/item/W, mob/user)
-	. = ..()
-
+/obj/item/tank/attack_by(obj/item/I, mob/user)
 	if(istype(loc, /obj/item/assembly))
 		icon = loc
 
-	if(istype(W, /obj/item/latexballon))
-		var/obj/item/latexballon/LB = W
+	if(istype(I, /obj/item/latexballon))
+		var/obj/item/latexballon/LB = I
 		LB.blow(src)
 		add_fingerprint(user)
+		return TRUE
 
-	if(istype(W, /obj/item/assembly_holder))
-		bomb_assemble(W, user)
+	if(istype(I, /obj/item/assembly_holder))
+		bomb_assemble(I, user)
+		return TRUE
+
+	return ..()
 
 /obj/item/tank/attack_self(mob/user)
 	if(isnull(air_contents))

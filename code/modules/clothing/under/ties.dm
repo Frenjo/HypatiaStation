@@ -423,25 +423,28 @@
 	emagged = TRUE
 	return TRUE
 
-/obj/item/clothing/tie/holobadge/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/card/id) || istype(O, /obj/item/pda))
+/obj/item/clothing/tie/holobadge/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
 		var/obj/item/card/id/id_card = null
 
-		if(istype(O, /obj/item/card/id))
-			id_card = O
+		if(istype(I, /obj/item/card/id))
+			id_card = I
 		else
-			var/obj/item/pda/pda = O
+			var/obj/item/pda/pda = I
 			id_card = pda.id
+		if(isnull(id_card)) // PDAs without an ID inserted.
+			return ..()
 
-		if(ACCESS_SECURITY in id_card.access || emagged)
+		if(emagged || (ACCESS_SECURITY in id_card.access))
 			to_chat(user, "You imprint your ID details onto the badge.")
 			stored_name = id_card.registered_name
 			name = "holobadge ([stored_name])"
 			desc = "This glowing blue badge marks [stored_name] as THE LAW."
 		else
 			to_chat(user, "[src] rejects your insufficient access rights.")
-		return
-	..()
+		return TRUE
+
+	return ..()
 
 /obj/item/clothing/tie/holobadge/attack(mob/living/carbon/human/M, mob/living/user)
 	if(isliving(user))

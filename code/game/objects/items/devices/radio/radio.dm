@@ -697,42 +697,20 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 		return TRUE
 	return ..()
 
-/obj/item/radio/borg/attackby(obj/item/W, mob/user)
-//	..()
-	user.set_machine(src)
-	if(!(isscrewdriver(W) || (istype(W, /obj/item/encryptionkey/))))
-		return
+/obj/item/radio/borg/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/encryptionkey))
+		user.set_machine(src)
+		if(isnotnull(keyslot))
+			to_chat(user, SPAN_WARNING("The radio can't hold another key!"))
+			return TRUE
 
-	if(isscrewdriver(W))
-		if(keyslot)
-			for(var/ch_name in channels)
-				unregister_radio(src, GLOBL.radio_channels[ch_name])
-				secure_radio_connections[ch_name] = null
-
-			if(keyslot)
-				var/turf/T = GET_TURF(user)
-				if(isnotnull(T))
-					keyslot.forceMove(T)
-					keyslot = null
-
-			recalculateChannels()
-			to_chat(user, "You pop out the encryption key in the radio!")
-		else
-			to_chat(user, "This radio doesn't have any encryption keys!")
-
-	if(istype(W, /obj/item/encryptionkey/))
-		if(keyslot)
-			to_chat(user, "The radio can't hold another key!")
-			return
-
-		if(!keyslot)
-			user.drop_item()
-			W.forceMove(src)
-			keyslot = W
-
+		user.drop_item()
+		I.forceMove(src)
+		keyslot = I
 		recalculateChannels()
+		return TRUE
 
-	return
+	return ..()
 
 /obj/item/radio/borg/proc/recalculateChannels()
 	src.channels = list()

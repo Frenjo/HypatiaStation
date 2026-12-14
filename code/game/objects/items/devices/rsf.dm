@@ -174,10 +174,13 @@ RSF
 	. = ..()
 	desc = "A self recharging cookie fabricator. It currently holds [matter]/10 cookie-units."
 
-/obj/item/rsf/cookie/attackby()
-	return
+/obj/item/rsf/cookie/attack_by(obj/item/I, mob/user)
+	// The cookie synthesiser doesn't take compressed matter cartridges.
+	if(istype(I, /obj/item/rcd_ammo))
+		return FALSE
+	return ..()
 
-/obj/item/rsf/cookie/attack_emag(mob/user)
+/obj/item/rsf/cookie/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	emagged = !emagged
 	if(emagged)
 		to_chat(user, SPAN_WARNING("You short out the [src]'s reagent safety checker!"))

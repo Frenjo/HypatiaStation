@@ -17,19 +17,18 @@
 		return
 	..()
 
-/obj/item/radio/electropack/attackby(obj/item/W, mob/user)
-	..()
-	if(istype(W, /obj/item/clothing/head/helmet))
+/obj/item/radio/electropack/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/clothing/head/helmet))
 		if(!b_stat)
 			to_chat(user, SPAN_NOTICE("[src] is not ready to be attached!"))
-			return
+			return TRUE
 		var/obj/item/assembly/shock_kit/A = new /obj/item/assembly/shock_kit(user)
 		A.icon = 'icons/obj/items/assemblies/assemblies.dmi'
 
-		user.drop_from_inventory(W)
-		W.forceMove(A)
-		W.master = A
-		A.part1 = W
+		user.drop_from_inventory(I)
+		I.forceMove(A)
+		I.master = A
+		A.part1 = I
 
 		user.drop_from_inventory(src)
 		loc = A
@@ -38,6 +37,9 @@
 
 		user.put_in_hands(A)
 		A.add_fingerprint(user)
+		return TRUE
+
+	return ..()
 
 /obj/item/radio/electropack/Topic(href, href_list)
 	. = ..()
