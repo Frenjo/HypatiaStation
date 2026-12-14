@@ -247,7 +247,7 @@
 		return
 	if(alien && (alien == IS_VOX || alien == IS_PLASMALIN))
 		C.adjustToxLoss(REAGENTS_METABOLISM)
-		holder.remove_reagent(id, REAGENTS_METABOLISM) // By default it slowly disappears.
+		holder.remove_reagent(type, REAGENTS_METABOLISM) // By default it slowly disappears.
 		return
 	. = ..()
 
@@ -273,7 +273,7 @@
 		return
 	if(alien && alien == IS_VOX)
 		C.adjustOxyLoss(-2 * REM)
-		holder.remove_reagent(id, REAGENTS_METABOLISM) // By default it slowly disappears.
+		holder.remove_reagent(type, REAGENTS_METABOLISM) // By default it slowly disappears.
 		return
 	. = ..()
 

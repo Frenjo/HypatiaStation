@@ -102,7 +102,7 @@
 		if(!O.reagents)
 			return 1
 		for_no_type_check(var/datum/reagent/R, O.reagents.reagent_list)
-			if(!(R.id in acceptable_reagents))
+			if(!(R.type in acceptable_reagents))
 				to_chat(user, SPAN_WARNING("Your [O] contains components unsuitable for cookery."))
 				return 1
 		//G.reagents.trans_to(src,G.amount_per_transfer_from_this)

@@ -421,30 +421,30 @@
 
 		else if(href_list["add"])
 			if(href_list["amount"])
-				var/id = href_list["add"]
+				var/reagent_type = text2path(href_list["add"])
 				var/amount = text2num(href_list["amount"])
-				R.trans_id_to(src, id, amount)
+				R.trans_id_to(src, reagent_type, amount)
 
 		else if(href_list["addcustom"])
-			var/id = href_list["addcustom"]
+			var/reagent_type = href_list["addcustom"]
 			useramount = input("Select the amount to transfer.", 30, useramount) as num
 			useramount = isgoodnumber(useramount)
-			src.Topic(null, list("amount" = "[useramount]", "add" = "[id]"))
+			src.Topic(null, list("amount" = "[useramount]", "add" = "[reagent_type]"))
 
 		else if(href_list["remove"])
 			if(href_list["amount"])
-				var/id = href_list["remove"]
+				var/reagent_type = text2path(href_list["remove"])
 				var/amount = text2num(href_list["amount"])
 				if(mode)
-					reagents.trans_id_to(beaker, id, amount)
+					reagents.trans_id_to(beaker, reagent_type, amount)
 				else
-					reagents.remove_reagent(id, amount)
+					reagents.remove_reagent(reagent_type, amount)
 
 		else if(href_list["removecustom"])
-			var/id = href_list["removecustom"]
+			var/reagent_type = href_list["removecustom"]
 			useramount = input("Select the amount to transfer.", 30, useramount) as num
 			useramount = isgoodnumber(useramount)
-			src.Topic(null, list("amount" = "[useramount]", "remove" = "[id]"))
+			src.Topic(null, list("amount" = "[useramount]", "remove" = "[reagent_type]"))
 
 		else if(href_list["toggle"])
 			mode = !mode
@@ -569,22 +569,22 @@
 			for_no_type_check(var/datum/reagent/G, R.reagent_list)
 				dat += "[G.name], [G.volume] Units - " // Removed a space between [G.name] and the folllowing comma for OCD reasons. -Frenjo
 				dat += "<A href='byond://?src=\ref[src];analyse=1;desc=[G.description];name=[G.name]'>(Analyse)</A> "
-				dat += "<A href='byond://?src=\ref[src];add=[G.id];amount=1'>(1)</A> "
-				dat += "<A href='byond://?src=\ref[src];add=[G.id];amount=5'>(5)</A> "
-				dat += "<A href='byond://?src=\ref[src];add=[G.id];amount=10'>(10)</A> "
-				dat += "<A href='byond://?src=\ref[src];add=[G.id];amount=[G.volume]'>(All)</A> "
-				dat += "<A href='byond://?src=\ref[src];addcustom=[G.id]'>(Custom)</A><BR>"
+				dat += "<A href='byond://?src=\ref[src];add=[G.type];amount=1'>(1)</A> "
+				dat += "<A href='byond://?src=\ref[src];add=[G.type];amount=5'>(5)</A> "
+				dat += "<A href='byond://?src=\ref[src];add=[G.type];amount=10'>(10)</A> "
+				dat += "<A href='byond://?src=\ref[src];add=[G.type];amount=[G.volume]'>(All)</A> "
+				dat += "<A href='byond://?src=\ref[src];addcustom=[G.type]'>(Custom)</A><BR>"
 
 		dat += "<HR>Transfer to <A href='byond://?src=\ref[src];toggle=1'>[(!mode ? "disposal" : "beaker")]:</A><BR>"
 		if(reagents.total_volume)
 			for_no_type_check(var/datum/reagent/N, reagents.reagent_list)
 				dat += "[N.name] , [N.volume] Units - "
 				dat += "<A href='byond://?src=\ref[src];analyse=1;desc=[N.description];name=[N.name]'>(Analyse)</A> "
-				dat += "<A href='byond://?src=\ref[src];remove=[N.id];amount=1'>(1)</A> "
-				dat += "<A href='byond://?src=\ref[src];remove=[N.id];amount=5'>(5)</A> "
-				dat += "<A href='byond://?src=\ref[src];remove=[N.id];amount=10'>(10)</A> "
-				dat += "<A href='byond://?src=\ref[src];remove=[N.id];amount=[N.volume]'>(All)</A> "
-				dat += "<A href='byond://?src=\ref[src];removecustom=[N.id]'>(Custom)</A><BR>"
+				dat += "<A href='byond://?src=\ref[src];remove=[N.type];amount=1'>(1)</A> "
+				dat += "<A href='byond://?src=\ref[src];remove=[N.type];amount=5'>(5)</A> "
+				dat += "<A href='byond://?src=\ref[src];remove=[N.type];amount=10'>(10)</A> "
+				dat += "<A href='byond://?src=\ref[src];remove=[N.type];amount=[N.volume]'>(All)</A> "
+				dat += "<A href='byond://?src=\ref[src];removecustom=[N.type]'>(Custom)</A><BR>"
 		else
 			dat += "Empty<BR>"
 		if(!condi)

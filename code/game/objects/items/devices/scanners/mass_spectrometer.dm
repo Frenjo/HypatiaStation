@@ -55,11 +55,12 @@
 				break
 		var/dat = "Trace Chemicals Found: "
 		for(var/R in blood_traces)
+			var/datum/reagent/trace_type = text2path(R)
 			if(prob(reliability))
 				if(details)
-					dat += "[R] ([blood_traces[R]] units) "
+					dat += "[trace_type::name] ([blood_traces[R]] units) "
 				else
-					dat += "[R] "
+					dat += "[trace_type::name] "
 				recent_fail = FALSE
 			else
 				if(recent_fail)

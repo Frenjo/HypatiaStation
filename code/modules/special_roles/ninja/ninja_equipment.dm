@@ -435,7 +435,7 @@ ________________________________________________________________________________
 			for_no_type_check(var/datum/reagent/R, reagents.reagent_list)
 				if(istype(R, /datum/reagent/radium) && controller == NINJA_WEARER_CONTROL)//Can only directly inject radium when AI is in control.
 					continue
-				dat += "<li><a href='byond://?src=\ref[src];choice=Inject;name=[R.name];tag=[R.id]'><img src=sos_2.png> Inject [R.name]: [(reagents.get_reagent_amount(R.id) - (istype(R, /datum/reagent/radium) ? (adrenaline_boosts * adrenaline_inject_volume) : 0)) / (istype(R, /datum/reagent/nutriment) ? 5 : adrenaline_inject_volume)] left</a></li>"
+				dat += "<li><a href='byond://?src=\ref[src];choice=Inject;name=[R.name];tag=[R.type]'><img src=sos_2.png> Inject [R.name]: [(reagents.get_reagent_amount(R.type) - (istype(R, /datum/reagent/radium) ? (adrenaline_boosts * adrenaline_inject_volume) : 0)) / (istype(R, /datum/reagent/nutriment) ? 5 : adrenaline_inject_volume)] left</a></li>"
 			dat += "</ul>"
 		if(1)
 			dat += "<h4><img src=sos_5.png> Atmospheric Scan:</h4>"//Headers don't need breaks. They are automatically placed.
@@ -669,11 +669,12 @@ ________________________________________________________________________________
 			P.add_overlay(image('icons/obj/items/devices/pda.dmi', "pda-r"))
 
 		if("Inject")
-			if( (href_list["tag"]=="radium"? (reagents.get_reagent_amount(/datum/reagent/radium))<=(adrenaline_boosts*adrenaline_inject_volume) : !reagents.get_reagent_amount(href_list["tag"])) )//Special case for radium. If there are only adrenaline_boosts*adrenaline_inject_volume radium units left.
+			var/reagent_type = text2path(href_list["tag"])
+			if( (reagent_type == /datum/reagent/radium ? (reagents.get_reagent_amount(/datum/reagent/radium))<=(adrenaline_boosts*adrenaline_inject_volume) : !reagents.get_reagent_amount(reagent_type)) )//Special case for radium. If there are only adrenaline_boosts*adrenaline_inject_volume radium units left.
 				to_chat(display_to, SPAN_WARNING("Error: the suit cannot perform this function. Out of [href_list["name"]]."))
 			else
 				reagents.reaction(U, 2)
-				reagents.trans_id_to(U, href_list["tag"], href_list["tag"]=="nutriment"?5:adrenaline_inject_volume)//Nutriment is a special case since it's very potent. Shouldn't influence actual refill amounts or anything.
+				reagents.trans_id_to(U, reagent_type, reagent_type == /datum/reagent/nutriment ? 5 : adrenaline_inject_volume)//Nutriment is a special case since it's very potent. Shouldn't influence actual refill amounts or anything.
 				to_chat(display_to, "Injecting...")
 				to_chat(U, "You feel a tiny prick and a sudden rush of substance in to your veins.")
 

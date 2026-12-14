@@ -22,7 +22,7 @@ I said no!
 
 
 /datum/recipe/friedegg
-	reagents = list("sodiumchloride" = 1, "blackpepper" = 1)
+	reagents = list(/datum/reagent/blackpepper = 1, /datum/reagent/sodiumchloride = 1)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/egg
 	)
@@ -30,7 +30,7 @@ I said no!
 
 
 /datum/recipe/boiledegg
-	reagents = list("water" = 5)
+	reagents = list(/datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/egg
 	)
@@ -38,7 +38,7 @@ I said no!
 
 
 /datum/recipe/dionaroast
-	reagents = list("pacid" = 5) //It dissolves the carapace. Still poisonous, though.
+	reagents = list(/datum/reagent/toxin/acid/polyacid = 5) //It dissolves the carapace. Still poisonous, though.
 	items = list(
 		/obj/item/holder/diona,
 		/obj/item/reagent_holder/food/snacks/grown/apple
@@ -58,7 +58,7 @@ I said no!
 
 
 /datum/recipe/jellydonut
-	reagents = list("berryjuice" = 5, "sugar" = 5)
+	reagents = list(/datum/reagent/drink/berryjuice = 5, /datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough
 	)
@@ -66,7 +66,7 @@ I said no!
 
 
 /datum/recipe/jellydonut/slime
-	reagents = list("slimejelly" = 5, "sugar" = 5)
+	reagents = list(/datum/reagent/sugar = 5, /datum/reagent/toxin/slimejelly = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough
 	)
@@ -74,7 +74,7 @@ I said no!
 
 
 /datum/recipe/jellydonut/cherry
-	reagents = list("cherryjelly" = 5, "sugar" = 5)
+	reagents = list(/datum/reagent/cherryjelly = 5, /datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough
 	)
@@ -82,7 +82,7 @@ I said no!
 
 
 /datum/recipe/donut
-	reagents = list("sugar" = 5)
+	reagents = list(/datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough
 	)
@@ -220,7 +220,7 @@ I said no!
 
 
 /datum/recipe/waffles
-	reagents = list("sugar" = 10)
+	reagents = list(/datum/reagent/sugar = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 		/obj/item/reagent_holder/food/snacks/dough
@@ -308,7 +308,7 @@ I said no!
 
 
 /datum/recipe/bananabread
-	reagents = list("milk" = 5, "sugar" = 15)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/sugar = 15)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 		/obj/item/reagent_holder/food/snacks/dough,
@@ -329,7 +329,7 @@ I said no!
 
 
 /datum/recipe/muffin
-	reagents = list("milk" = 5, "sugar" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 	)
@@ -367,7 +367,7 @@ I said no!
 
 
 /datum/recipe/carrotcake
-	reagents = list("milk" = 5, "sugar" = 15)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/sugar = 15)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 		/obj/item/reagent_holder/food/snacks/dough,
@@ -380,7 +380,7 @@ I said no!
 
 
 /datum/recipe/cheesecake
-	reagents = list("milk" = 5, "sugar" = 15)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/sugar = 15)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 		/obj/item/reagent_holder/food/snacks/dough,
@@ -392,7 +392,7 @@ I said no!
 
 
 /datum/recipe/plaincake
-	reagents = list("milk" = 5, "sugar" = 15)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/sugar = 15)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 		/obj/item/reagent_holder/food/snacks/dough,
@@ -426,7 +426,7 @@ I said no!
 
 
 /datum/recipe/pie
-	reagents = list("sugar" = 5)
+	reagents = list(/datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/sliceable/flatdough,
 		/obj/item/reagent_holder/food/snacks/grown/banana,
@@ -435,7 +435,7 @@ I said no!
 
 
 /datum/recipe/cherrypie
-	reagents = list("sugar" = 10)
+	reagents = list(/datum/reagent/sugar = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/sliceable/flatdough,
 		/obj/item/reagent_holder/food/snacks/grown/cherries,
@@ -452,7 +452,7 @@ I said no!
 
 
 /datum/recipe/wingfangchu
-	reagents = list("soysauce" = 5)
+	reagents = list(/datum/reagent/soysauce = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/xenomeat,
 	)
@@ -460,7 +460,7 @@ I said no!
 
 
 /datum/recipe/chaosdonut
-	reagents = list("frostoil" = 5, "capsaicin" = 5, "sugar" = 5)
+	reagents = list(/datum/reagent/capsaicin = 5, /datum/reagent/frostoil = 5, /datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough
 	)
@@ -551,7 +551,7 @@ I said no!
 
 
 /datum/recipe/cookie
-	reagents = list("milk" = 5, "sugar" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 		/obj/item/reagent_holder/food/snacks/chocolatebar,
@@ -560,7 +560,7 @@ I said no!
 
 
 /datum/recipe/fortunecookie
-	reagents = list("sugar" = 5)
+	reagents = list(/datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/doughslice,
 		/obj/item/paper,
@@ -584,7 +584,7 @@ I said no!
 
 
 /datum/recipe/meatsteak
-	reagents = list("sodiumchloride" = 1, "blackpepper" = 1)
+	reagents = list(/datum/reagent/blackpepper = 1, /datum/reagent/sodiumchloride = 1)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/meat/slab
 	)
@@ -592,7 +592,7 @@ I said no!
 
 
 /datum/recipe/syntisteak
-	reagents = list("sodiumchloride" = 1, "blackpepper" = 1)
+	reagents = list(/datum/reagent/blackpepper = 1, /datum/reagent/sodiumchloride = 1)
 	items = list(
 		/obj/item/syntiflesh
 	)
@@ -662,7 +662,7 @@ I said no!
 
 
 /datum/recipe/spacylibertyduff
-	reagents = list("water" = 5, "vodka" = 5)
+	reagents = list(/datum/reagent/ethanol/vodka = 5, /datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/grown/mushroom/libertycap,
 		/obj/item/reagent_holder/food/snacks/grown/mushroom/libertycap,
@@ -672,7 +672,7 @@ I said no!
 
 
 /datum/recipe/amanitajelly
-	reagents = list("water" = 5, "vodka" = 5)
+	reagents = list(/datum/reagent/ethanol/vodka = 5, /datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/grown/mushroom/amanita,
 		/obj/item/reagent_holder/food/snacks/grown/mushroom/amanita,
@@ -687,7 +687,7 @@ I said no!
 
 
 /datum/recipe/meatballsoup
-	reagents = list("water" = 10)
+	reagents = list(/datum/reagent/water = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/meatball ,
 		/obj/item/reagent_holder/food/snacks/grown/carrot,
@@ -697,7 +697,7 @@ I said no!
 
 
 /datum/recipe/vegetablesoup
-	reagents = list("water" = 10)
+	reagents = list(/datum/reagent/water = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/grown/carrot,
 		/obj/item/reagent_holder/food/snacks/grown/corn,
@@ -708,7 +708,7 @@ I said no!
 
 
 /datum/recipe/nettlesoup
-	reagents = list("water" = 10)
+	reagents = list(/datum/reagent/water = 10)
 	items = list(
 		/obj/item/grown/nettle,
 		/obj/item/reagent_holder/food/snacks/grown/potato,
@@ -718,7 +718,7 @@ I said no!
 
 
 /datum/recipe/wishsoup
-	reagents = list("water" = 20)
+	reagents = list(/datum/reagent/water = 20)
 	result = /obj/item/reagent_holder/food/snacks/wishsoup
 
 
@@ -805,7 +805,7 @@ I said no!
 
 
 /datum/recipe/monkeysdelight
-	reagents = list("sodiumchloride" = 1, "blackpepper" = 1)
+	reagents = list(/datum/reagent/blackpepper = 1, /datum/reagent/sodiumchloride = 1)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/flour,
 		/obj/item/reagent_holder/food/snacks/monkeycube,
@@ -815,7 +815,7 @@ I said no!
 
 
 /datum/recipe/baguette
-	reagents = list("sodiumchloride" = 1, "blackpepper" = 1)
+	reagents = list(/datum/reagent/blackpepper = 1, /datum/reagent/sodiumchloride = 1)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 		/obj/item/reagent_holder/food/snacks/dough,
@@ -832,7 +832,7 @@ I said no!
 
 
 /datum/recipe/birthdaycake
-	reagents = list("milk" = 5, "sugar" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 		/obj/item/reagent_holder/food/snacks/dough,
@@ -877,7 +877,7 @@ I said no!
 
 
 /datum/recipe/tomatosoup
-	reagents = list("water" = 10)
+	reagents = list(/datum/reagent/water = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/grown/tomato,
 		/obj/item/reagent_holder/food/snacks/grown/tomato,
@@ -886,7 +886,7 @@ I said no!
 
 
 /datum/recipe/rofflewaffles
-	reagents = list("psilocybin" = 5, "sugar" = 10)
+	reagents = list(/datum/reagent/psilocybin = 5, /datum/reagent/sugar = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 		/obj/item/reagent_holder/food/snacks/dough,
@@ -895,7 +895,7 @@ I said no!
 
 
 /datum/recipe/stew
-	reagents = list("water" = 10)
+	reagents = list(/datum/reagent/water = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/grown/tomato,
 		/obj/item/reagent_holder/food/snacks/meat/slab,
@@ -908,7 +908,7 @@ I said no!
 
 
 /datum/recipe/slimetoast
-	reagents = list("slimejelly" = 5)
+	reagents = list(/datum/reagent/toxin/slimejelly = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/breadslice,
 	)
@@ -916,7 +916,7 @@ I said no!
 
 
 /datum/recipe/jelliedtoast
-	reagents = list("cherryjelly" = 5)
+	reagents = list(/datum/reagent/cherryjelly = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/breadslice,
 	)
@@ -924,7 +924,7 @@ I said no!
 
 
 /datum/recipe/milosoup
-	reagents = list("water" = 10)
+	reagents = list(/datum/reagent/water = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/soydope,
 		/obj/item/reagent_holder/food/snacks/soydope,
@@ -952,7 +952,7 @@ I said no!
 
 
 /datum/recipe/boiledspagetti
-	reagents = list("water" = 5)
+	reagents = list(/datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/spagetti,
 	)
@@ -960,17 +960,17 @@ I said no!
 
 
 /datum/recipe/boiledrice
-	reagents = list("water" = 5, "rice" = 10)
+	reagents = list(/datum/reagent/rice = 10, /datum/reagent/water = 5)
 	result = /obj/item/reagent_holder/food/snacks/boiledrice
 
 
 /datum/recipe/ricepudding
-	reagents = list("milk" = 5, "rice" = 10)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/rice = 10)
 	result = /obj/item/reagent_holder/food/snacks/ricepudding
 
 
 /datum/recipe/pastatomato
-	reagents = list("water" = 5)
+	reagents = list(/datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/spagetti,
 		/obj/item/reagent_holder/food/snacks/grown/tomato,
@@ -988,7 +988,7 @@ I said no!
 
 
 /datum/recipe/meatballspagetti
-	reagents = list("water" = 5)
+	reagents = list(/datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/spagetti,
 		/obj/item/reagent_holder/food/snacks/meatball,
@@ -998,7 +998,7 @@ I said no!
 
 
 /datum/recipe/spesslaw
-	reagents = list("water" = 5)
+	reagents = list(/datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/spagetti,
 		/obj/item/reagent_holder/food/snacks/meatball,
@@ -1010,7 +1010,7 @@ I said no!
 
 
 /datum/recipe/superbiteburger
-	reagents = list("sodiumchloride" = 5, "blackpepper" = 5)
+	reagents = list(/datum/reagent/blackpepper = 5, /datum/reagent/sodiumchloride = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/bigbiteburger,
 		/obj/item/reagent_holder/food/snacks/dough,
@@ -1023,7 +1023,7 @@ I said no!
 
 
 /datum/recipe/candiedapple
-	reagents = list("water" = 5, "sugar" = 5)
+	reagents = list(/datum/reagent/sugar = 5, /datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/grown/apple
 	)
@@ -1039,7 +1039,7 @@ I said no!
 
 
 /datum/recipe/applecake
-	reagents = list("milk" = 5, "sugar" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/dough,
 		/obj/item/reagent_holder/food/snacks/dough,
@@ -1051,7 +1051,7 @@ I said no!
 
 
 /datum/recipe/slimeburger
-	reagents = list("slimejelly" = 5)
+	reagents = list(/datum/reagent/toxin/slimejelly = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/bun
 	)
@@ -1059,7 +1059,7 @@ I said no!
 
 
 /datum/recipe/jellyburger
-	reagents = list("cherryjelly" = 5)
+	reagents = list(/datum/reagent/cherryjelly = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/bun
 	)
@@ -1067,7 +1067,7 @@ I said no!
 
 
 /datum/recipe/twobread
-	reagents = list("wine" = 5)
+	reagents = list(/datum/reagent/ethanol/wine = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/breadslice,
 		/obj/item/reagent_holder/food/snacks/breadslice,
@@ -1076,7 +1076,7 @@ I said no!
 
 
 /datum/recipe/slimesandwich
-	reagents = list("slimejelly" = 5)
+	reagents = list(/datum/reagent/toxin/slimejelly = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/breadslice,
 		/obj/item/reagent_holder/food/snacks/breadslice,
@@ -1085,7 +1085,7 @@ I said no!
 
 
 /datum/recipe/cherrysandwich
-	reagents = list("cherryjelly" = 5)
+	reagents = list(/datum/reagent/cherryjelly = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/breadslice,
 		/obj/item/reagent_holder/food/snacks/breadslice,
@@ -1094,7 +1094,7 @@ I said no!
 
 
 /datum/recipe/orangecake
-	reagents = list("milk" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/flour,
 		/obj/item/reagent_holder/food/snacks/flour,
@@ -1109,7 +1109,7 @@ I said no!
 
 
 /datum/recipe/limecake
-	reagents = list("milk" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/flour,
 		/obj/item/reagent_holder/food/snacks/flour,
@@ -1124,7 +1124,7 @@ I said no!
 
 
 /datum/recipe/lemoncake
-	reagents = list("milk" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/flour,
 		/obj/item/reagent_holder/food/snacks/flour,
@@ -1139,7 +1139,7 @@ I said no!
 
 
 /datum/recipe/chocolatecake
-	reagents = list("milk" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/flour,
 		/obj/item/reagent_holder/food/snacks/flour,
@@ -1154,7 +1154,7 @@ I said no!
 
 
 /datum/recipe/bloodsoup
-	reagents = list("blood" = 10)
+	reagents = list(/datum/reagent/blood = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/grown/bloodtomato,
 		/obj/item/reagent_holder/food/snacks/grown/bloodtomato,
@@ -1163,13 +1163,13 @@ I said no!
 
 
 /datum/recipe/slimesoup
-	reagents = list("water" = 10, "slimejelly" = 5)
+	reagents = list(/datum/reagent/toxin/slimejelly = 5, /datum/reagent/water = 10)
 	items = list()
 	result = /obj/item/reagent_holder/food/snacks/slimesoup
 
 
 /datum/recipe/clownstears
-	reagents = list("water" = 10)
+	reagents = list(/datum/reagent/water = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/grown/banana,
 		/obj/item/ore/bananium,
@@ -1178,7 +1178,7 @@ I said no!
 
 
 /datum/recipe/boiledslimeextract
-	reagents = list("water" = 5)
+	reagents = list(/datum/reagent/water = 5)
 	items = list(
 		/obj/item/slime_extract,
 	)
@@ -1186,7 +1186,7 @@ I said no!
 
 
 /datum/recipe/braincake
-	reagents = list("milk" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/flour,
 		/obj/item/reagent_holder/food/snacks/flour,
@@ -1226,7 +1226,7 @@ I said no!
 
 
 /datum/recipe/mysterysoup
-	reagents = list("water" = 10)
+	reagents = list(/datum/reagent/water = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/badrecipe,
 		/obj/item/reagent_holder/food/snacks/tofu,
@@ -1237,7 +1237,7 @@ I said no!
 
 
 /datum/recipe/pumpkinpie
-	reagents = list("milk" = 5, "sugar" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/flour,
 		/obj/item/reagent_holder/food/snacks/grown/pumpkin,
@@ -1247,7 +1247,7 @@ I said no!
 
 
 /datum/recipe/plumphelmetbiscuit
-	reagents = list("water" = 5)
+	reagents = list(/datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/flour,
 		/obj/item/reagent_holder/food/snacks/grown/mushroom/plumphelmet,
@@ -1256,7 +1256,7 @@ I said no!
 
 
 /datum/recipe/mushroomsoup
-	reagents = list("water" = 5, "milk" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/grown/mushroom/chanterelle,
 	)
@@ -1264,7 +1264,7 @@ I said no!
 
 
 /datum/recipe/chawanmushi
-	reagents = list("water" = 5, "soysauce" = 5)
+	reagents = list(/datum/reagent/soysauce = 5, /datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/egg,
 		/obj/item/reagent_holder/food/snacks/egg,
@@ -1274,7 +1274,7 @@ I said no!
 
 
 /datum/recipe/beetsoup
-	reagents = list("water" = 10)
+	reagents = list(/datum/reagent/water = 10)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/grown/whitebeet,
 		/obj/item/reagent_holder/food/snacks/grown/cabbage,
@@ -1283,7 +1283,7 @@ I said no!
 
 
 /datum/recipe/appletart
-	reagents = list("sugar" = 5, "milk" = 5)
+	reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/sugar = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/flour,
 		/obj/item/reagent_holder/food/snacks/flour,
@@ -1332,7 +1332,7 @@ I said no!
 
 
 /datum/recipe/cracker
-	reagents = list("sodiumchloride" = 1)
+	reagents = list(/datum/reagent/sodiumchloride = 1)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/doughslice
 	)
@@ -1340,7 +1340,7 @@ I said no!
 
 
 /datum/recipe/stuffing
-	reagents = list("water" = 5, "sodiumchloride" = 1, "blackpepper" = 1)
+	reagents = list(/datum/reagent/blackpepper = 1, /datum/reagent/sodiumchloride = 1, /datum/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_holder/food/snacks/sliceable/bread,
 	)
@@ -1405,5 +1405,5 @@ I said no!
 
 
 /datum/recipe/mint
-	reagents = list("sugar" = 5, "frostoil" = 5)
+	reagents = list(/datum/reagent/frostoil = 5, /datum/reagent/sugar = 5)
 	result = /obj/item/reagent_holder/food/snacks/mint

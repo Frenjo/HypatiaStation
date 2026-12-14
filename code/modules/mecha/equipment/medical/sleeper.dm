@@ -198,10 +198,10 @@
 	if(isnull(R) || isnull(patient) || isnull(SG) || !(SG in chassis.equipment))
 		return 0
 	var/to_inject = min(R.volume, inject_amount)
-	if(to_inject && patient.reagents.get_reagent_amount(R.id) + to_inject <= inject_amount * 2)
+	if(to_inject && patient.reagents.get_reagent_amount(R.type) + to_inject <= inject_amount * 2)
 		occupant_message("Injecting [patient] with [to_inject] units of [R.name].")
 		log_message("Injecting [patient] with [to_inject] units of [R.name].")
-		SG.reagents.trans_id_to(patient, R.id, to_inject)
+		SG.reagents.trans_id_to(patient, R.type, to_inject)
 		update_equip_info()
 
 /obj/item/mecha_equipment/medical/sleeper/update_equip_info()
