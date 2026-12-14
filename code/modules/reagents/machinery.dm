@@ -894,25 +894,25 @@
 	var/limit = 10
 	var/list/blend_items = list (
 		//Sheets
-		/obj/item/stack/sheet/plasma = list("plasma" = 20),
-		/obj/item/stack/sheet/uranium = list("uranium" = 20),
-		/obj/item/stack/sheet/bananium = list("banana" = 20),
-		/obj/item/stack/sheet/silver = list("silver" = 20),
-		/obj/item/stack/sheet/gold = list("gold" = 20),
-		/obj/item/grown/nettle = list("sacid" = 0),
-		/obj/item/grown/deathnettle = list("pacid" = 0),
+		/obj/item/stack/sheet/plasma = list(/datum/reagent/plasma = 20),
+		/obj/item/stack/sheet/uranium = list(/datum/reagent/uranium = 20),
+		/obj/item/stack/sheet/bananium = list(/datum/reagent/drink/banana = 20),
+		/obj/item/stack/sheet/silver = list(/datum/reagent/silver = 20),
+		/obj/item/stack/sheet/gold = list(/datum/reagent/gold = 20),
+		/obj/item/grown/nettle = list(/datum/reagent/toxin/acid = 0),
+		/obj/item/grown/deathnettle = list(/datum/reagent/toxin/acid/polyacid = 0),
 
 		//Blender Stuff
-		/obj/item/reagent_holder/food/snacks/grown/soybeans = list("soymilk" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/tomato = list("ketchup" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/corn = list("cornoil" = 0),
+		/obj/item/reagent_holder/food/snacks/grown/soybeans = list(/datum/reagent/drink/milk/soymilk = 0),
+		/obj/item/reagent_holder/food/snacks/grown/tomato = list(/datum/reagent/ketchup = 0),
+		/obj/item/reagent_holder/food/snacks/grown/corn = list(/datum/reagent/cornoil = 0),
 		///obj/item/reagent_holder/food/snacks/grown/wheat = list("flour" = -5),
-		/obj/item/reagent_holder/food/snacks/grown/ricestalk = list("rice" = -5),
-		/obj/item/reagent_holder/food/snacks/grown/cherries = list("cherryjelly" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/plastellium = list("plasticide" = 5),
+		/obj/item/reagent_holder/food/snacks/grown/ricestalk = list(/datum/reagent/rice = -5),
+		/obj/item/reagent_holder/food/snacks/grown/cherries = list(/datum/reagent/cherryjelly = 0),
+		/obj/item/reagent_holder/food/snacks/grown/plastellium = list(/datum/reagent/plasticide = 5),
 
 		//archaeology!
-		/obj/item/rocksliver = list("ground_rock" = 50),
+		/obj/item/rocksliver = list(/datum/reagent/ground_rock = 50),
 
 		//All types that you can put into the grinder to transfer the reagents to the beaker. !Put all recipes above this.!
 		/obj/item/reagent_holder/pill = list(),
@@ -921,16 +921,16 @@
 
 	var/list/juice_items = list (
 		//Juicer Stuff
-		/obj/item/reagent_holder/food/snacks/grown/tomato = list("tomatojuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/carrot = list("carrotjuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/berries = list("berryjuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/banana = list("banana" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/potato = list("potato" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/lemon = list("lemonjuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/orange = list("orangejuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/lime = list("limejuice" = 0),
-		/obj/item/reagent_holder/food/snacks/watermelonslice = list("watermelonjuice" = 0),
-		/obj/item/reagent_holder/food/snacks/grown/poisonberries = list("poisonberryjuice" = 0),
+		/obj/item/reagent_holder/food/snacks/grown/tomato = list(/datum/reagent/drink/tomatojuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/carrot = list(/datum/reagent/drink/carrotjuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/berries = list(/datum/reagent/drink/berryjuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/banana = list(/datum/reagent/drink/banana = 0),
+		/obj/item/reagent_holder/food/snacks/grown/potato = list(/datum/reagent/drink/potato_juice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/lemon = list(/datum/reagent/drink/lemonjuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/orange = list(/datum/reagent/drink/orangejuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/lime = list(/datum/reagent/drink/limejuice = 0),
+		/obj/item/reagent_holder/food/snacks/watermelonslice = list(/datum/reagent/drink/watermelonjuice = 0),
+		/obj/item/reagent_holder/food/snacks/grown/poisonberries = list(/datum/reagent/drink/poisonberryjuice = 0),
 	)
 
 	var/list/holdingitems = list()

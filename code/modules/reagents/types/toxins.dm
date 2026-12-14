@@ -2,7 +2,6 @@
 
 /datum/reagent/toxin
 	name = "Toxin"
-	id = "toxin"
 	description = "A toxic chemical."
 
 	reagent_state = REAGENT_LIQUID
@@ -18,7 +17,6 @@
 
 /datum/reagent/toxin/amatoxin
 	name = "Amatoxin"
-	id = "amatoxin"
 	description = "A powerful poison derived from certain species of mushroom."
 
 	reagent_state = REAGENT_LIQUID
@@ -28,7 +26,6 @@
 
 /datum/reagent/toxin/mutagen
 	name = "Unstable mutagen"
-	id = "mutagen"
 	description = "Might cause unpredictable mutations. Keep away from children."
 
 	reagent_state = REAGENT_LIQUID
@@ -57,7 +54,6 @@
 
 /datum/reagent/plasma
 	name = "Plasma"
-	id = "plasma"
 	description = "Plasma in its liquid form."
 
 	reagent_state = REAGENT_LIQUID
@@ -93,7 +89,6 @@
 
 /datum/reagent/toxin/lexorin
 	name = "Lexorin"
-	id = "lexorin"
 	description = "Lexorin temporarily stops respiration. Causes tissue damage."
 
 	reagent_state = REAGENT_LIQUID
@@ -114,7 +109,6 @@
 
 /datum/reagent/toxin/slimejelly
 	name = "Slime Jelly"
-	id = "slimejelly"
 	description = "A gooey semi-liquid produced from one of the deadliest lifeforms in existence. SO REAL."
 
 	reagent_state = REAGENT_LIQUID
@@ -132,7 +126,6 @@
 
 /datum/reagent/toxin/cyanide //Fast and Lethal
 	name = "Cyanide"
-	id = "cyanide"
 	description = "A highly toxic chemical."
 
 	reagent_state = REAGENT_LIQUID
@@ -148,7 +141,6 @@
 
 /datum/reagent/toxin/minttoxin
 	name = "Mint Toxin"
-	id = "minttoxin"
 	description = "Useful for dealing with undesirable customers."
 
 	reagent_state = REAGENT_LIQUID
@@ -163,7 +155,6 @@
 
 /datum/reagent/toxin/carpotoxin
 	name = "Carpotoxin"
-	id = "carpotoxin"
 	description = "A deadly neurotoxin produced by the dreaded space carp."
 
 	reagent_state = REAGENT_LIQUID
@@ -173,7 +164,6 @@
 
 /datum/reagent/toxin/zombiepowder
 	name = "Zombie Powder"
-	id = "zombiepowder"
 	description = "A strong neurotoxin that puts the subject into a death-like state."
 
 	reagent_state = REAGENT_SOLID
@@ -197,7 +187,6 @@
 
 /datum/reagent/toxin/plantbgone
 	name = "Plant-B-Gone"
-	id = "plantbgone"
 	description = "A harmful toxic mixture to kill plantlife. Do not ingest!"
 
 	reagent_state = REAGENT_LIQUID
@@ -244,7 +233,6 @@
 
 /datum/reagent/toxin/chloralhydrate
 	name = "Chloral Hydrate"
-	id = "chloralhydrate"
 	description = "A powerful sedative."
 
 	reagent_state = REAGENT_SOLID
@@ -271,7 +259,6 @@
 
 /datum/reagent/toxin/potassium_chloride
 	name = "Potassium Chloride"
-	id = "potassium_chloride"
 	description = "A delicious salt that stops the heart when injected into cardiac muscle."
 
 	reagent_state = REAGENT_SOLID
@@ -291,7 +278,6 @@
 
 /datum/reagent/toxin/potassium_chlorophoride
 	name = "Potassium Chlorophoride"
-	id = "potassium_chlorophoride"
 	description = "A specific chemical based on Potassium Chloride to stop the heart for surgery. Not safe to eat!"
 
 	reagent_state = REAGENT_SOLID
@@ -310,7 +296,6 @@
 
 /datum/reagent/toxin/beer2	//disguised as normal beer for use by emagged brobots
 	name = "Beer"
-	id = "beer2"
 	description = "An alcoholic beverage made from malted grains, hops, yeast, and water. The fermentation appears to be imcomplete." //If the players manage to analyse this, they deserve to know something is wrong.
 
 	reagent_state = REAGENT_LIQUID
@@ -339,7 +324,6 @@
 
 /datum/reagent/toxin/acid
 	name = "Sulphuric acid"
-	id = "sacid"
 	description = "A very corrosive mineral acid with the molecular formula H2SO4."
 
 	reagent_state = REAGENT_LIQUID
@@ -416,7 +400,6 @@
 
 /datum/reagent/toxin/acid/polyacid
 	name = "Polytrinic acid"
-	id = "pacid"
 	description = "Polytrinic acid is a an extremely corrosive chemical substance."
 
 	reagent_state = REAGENT_LIQUID
@@ -428,7 +411,6 @@
 
 /datum/reagent/slimetoxin
 	name = "Mutation Toxin"
-	id = "mutationtoxin"
 	description = "A corruptive toxin produced by slimes."
 
 	reagent_state = REAGENT_LIQUID
@@ -446,7 +428,6 @@
 
 /datum/reagent/aslimetoxin
 	name = "Advanced Mutation Toxin"
-	id = "amutationtoxin"
 	description = "An advanced corruptive toxin produced by slimes."
 
 	reagent_state = REAGENT_LIQUID

@@ -17,7 +17,7 @@
 /obj/item/reagent_holder/food/snacks/grown/chili/attackby(obj/item/O, mob/user)
 	. = ..()
 	if(istype(O, /obj/item/plant_analyser))
-		to_chat(user, SPAN_INFO("- Capsaicin: <i>[reagents.get_reagent_amount("capsaicin")]%</i>"))
+		to_chat(user, SPAN_INFO("- Capsaicin: <i>[reagents.get_reagent_amount(/datum/reagent/capsaicin)]%</i>"))
 
 /*
  * Ice Pepper
@@ -39,7 +39,7 @@
 /obj/item/reagent_holder/food/snacks/grown/icepepper/attackby(obj/item/O, mob/user)
 	. = ..()
 	if(istype(O, /obj/item/plant_analyser))
-		to_chat(user, SPAN_INFO("- Frostoil: <i>[reagents.get_reagent_amount("frostoil")]%</i>"))
+		to_chat(user, SPAN_INFO("- Frostoil: <i>[reagents.get_reagent_amount(/datum/reagent/frostoil)]%</i>"))
 
 /*
  * Grape

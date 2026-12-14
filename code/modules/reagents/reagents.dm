@@ -1,29 +1,5 @@
 //This file was auto-corrected by findeclaration.exe on 25.5.2012 20:42:32
 
-/*
- * RESOLVE_REAGENT_TYPE()
- * resolve_reagent_id()
- *
- * DEPRECATED: These allow reagent ids to be used in place of typepaths while they're being phased out.
- * A warning is logged the first time each proc passes each id.
- */
-#define RESOLVE_REAGENT_TYPE(REAGENT) (ispath(REAGENT, /datum/reagent) ? REAGENT : resolve_reagent_id(REAGENT, callee, caller))
-/proc/resolve_reagent_id(reagent, callee/holder_proc, callee/site)
-	if(!istext(reagent))
-		return null
-
-	var/list/warned_procs = GLOBL.reagent_id_warnings[reagent]
-	if(isnull(warned_procs))
-		warned_procs = list()
-		GLOBL.reagent_id_warnings[reagent] = warned_procs
-	var/site_proc = site?.proc || "an unknown proc" // Null can't be an associative list key.
-	if(!warned_procs[site_proc])
-		warned_procs[site_proc] = TRUE
-		warning("DEPRECATED: [site_proc] passed the reagent id '[reagent]' to [holder_proc?.proc], use its typepath instead.")
-
-	var/datum/reagent/prototype = GLOBL.chemical_reagents_list[reagent]
-	return prototype?.type
-
 ///////////////////////////////////////////////////////////////////////////////////
 
 /datum/reagents
@@ -175,7 +151,7 @@
 	return amount
 
 /datum/reagents/proc/trans_id_to(obj/target, reagent, amount = 1, preserve_data = 1)//Not sure why this proc didn't exist before. It does now! /N
-	var/datum/reagent/current_reagent = get_reagent_by_type(RESOLVE_REAGENT_TYPE(reagent))
+	var/datum/reagent/current_reagent = get_reagent_by_type(reagent)
 	if(isnull(target?.reagents) || total_volume <= 0 || !current_reagent?.volume)
 		return
 
@@ -317,9 +293,7 @@
 
 					var/created_volume = C.result_amount * multiplier
 					if(isnotnull(C.result))
-						// Feedback stats are still keyed by reagent id.
-						var/datum/reagent/result_path = C.result
-						feedback_add_details("chemical_reaction", "[result_path::id]|[C.result_amount * multiplier]")
+						feedback_add_details("chemical_reaction", "[C.result]|[C.result_amount * multiplier]")
 						multiplier = max(multiplier, 1) //this shouldnt happen ...
 						add_reagent(C.result, C.result_amount * multiplier)
 						set_data(C.result, preserved_data)
@@ -363,15 +337,14 @@
 		if(R.type == reagent_type)
 			return R
 
-/datum/reagents/proc/isolate_reagent(reagent)
-	var/reagent_type = RESOLVE_REAGENT_TYPE(reagent)
+/datum/reagents/proc/isolate_reagent(reagent_type)
 	for_no_type_check(var/datum/reagent/R, reagent_list)
 		if(R.type != reagent_type)
 			del_reagent(R.type)
 			update_total()
 
 /datum/reagents/proc/del_reagent(reagent)
-	var/datum/reagent/R = get_reagent_by_type(RESOLVE_REAGENT_TYPE(reagent))
+	var/datum/reagent/R = get_reagent_by_type(reagent)
 	if(isnull(R))
 		return 1
 	reagent_list.Remove(R)
@@ -431,10 +404,9 @@
 							return
 						R.reaction_obj(A, R.volume + volume_modifier)
 
-/datum/reagents/proc/add_reagent(reagent, amount, list/data = null, safety = 0)
+/datum/reagents/proc/add_reagent(reagent_type, amount, list/data = null, safety = 0)
 	if(!isnum(amount))
 		return 1
-	var/reagent_type = RESOLVE_REAGENT_TYPE(reagent)
 	update_total()
 	if(total_volume + amount > maximum_volume)
 		amount = (maximum_volume - total_volume) //Doesnt fit in. Make it disappear. Shouldnt happen. Will happen.
@@ -490,7 +462,7 @@
 			handle_reactions()
 		return 0
 	else
-		warning("[my_atom] attempted to add a reagent called '[reagent]' which doesn't exist. ([usr])")
+		warning("[my_atom] attempted to add a reagent of type '[reagent_type]' which doesn't exist. ([usr])")
 
 	if(!safety)
 		handle_reactions()
@@ -501,7 +473,7 @@
 	if(!isnum(amount))
 		return 1
 
-	var/datum/reagent/R = get_reagent_by_type(RESOLVE_REAGENT_TYPE(reagent))
+	var/datum/reagent/R = get_reagent_by_type(reagent)
 	if(isnull(R))
 		return 1
 	R.volume -= amount
@@ -512,7 +484,7 @@
 	return 0
 
 /datum/reagents/proc/has_reagent(reagent, amount = -1)
-	var/datum/reagent/R = get_reagent_by_type(RESOLVE_REAGENT_TYPE(reagent))
+	var/datum/reagent/R = get_reagent_by_type(reagent)
 	if(isnull(R))
 		return 0
 	if(!amount || R.volume >= amount)
@@ -520,7 +492,7 @@
 	return 0
 
 /datum/reagents/proc/get_reagent_amount(reagent)
-	var/datum/reagent/R = get_reagent_by_type(RESOLVE_REAGENT_TYPE(reagent))
+	var/datum/reagent/R = get_reagent_by_type(reagent)
 	return isnotnull(R) ? R.volume : 0
 
 /datum/reagents/proc/get_reagents()
@@ -556,11 +528,11 @@
 
 //two helper functions to preserve data across reactions (needed for xenoarch)
 /datum/reagents/proc/get_data(reagent)
-	var/datum/reagent/R = get_reagent_by_type(RESOLVE_REAGENT_TYPE(reagent))
+	var/datum/reagent/R = get_reagent_by_type(reagent)
 	return R?.data
 
 /datum/reagents/proc/set_data(reagent, new_data)
-	var/datum/reagent/R = get_reagent_by_type(RESOLVE_REAGENT_TYPE(reagent))
+	var/datum/reagent/R = get_reagent_by_type(reagent)
 	if(isnotnull(R))
 		R.data = new_data
 

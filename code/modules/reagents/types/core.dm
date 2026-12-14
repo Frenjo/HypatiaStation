@@ -1,7 +1,6 @@
 // Reagent declarations
 /datum/reagent/blood
 	name = "Blood"
-	id = "blood"
 
 	reagent_state = REAGENT_LIQUID
 	data = list("donor" = null, "viruses" = null, "blood_DNA" = null, "blood_type" = null, "resistances" = null, "trace_chem" = null, "antibodies" = null)
@@ -96,7 +95,6 @@
 /datum/reagent/vaccine
 	//data must contain virus type
 	name = "Vaccine"
-	id = "vaccine"
 
 	reagent_state = REAGENT_LIQUID
 	color = "#C81040" // rgb: 200, 16, 64
@@ -117,7 +115,6 @@
 
 /datum/reagent/water
 	name = "Water"
-	id = "water"
 	description = "A ubiquitous chemical substance that is composed of hydrogen and oxygen."
 
 	reagent_state = REAGENT_LIQUID
@@ -188,7 +185,6 @@
 
 /datum/reagent/water/holy
 	name = "Holy Water"
-	id = "holywater"
 	description = "An ashen-obsidian-water mix, this solution will alter certain sections of the brain's rationality."
 
 	custom_metabolism = 10 * REAGENTS_METABOLISM //high metabolism to prevent extended uncult rolls.
@@ -209,7 +205,6 @@
 
 /datum/reagent/lube
 	name = "Space Lube"
-	id = "lube"
 	description = "Lubricant is a substance introduced between two moving surfaces to reduce the friction and wear between them. giggity."
 
 	reagent_state = REAGENT_LIQUID
@@ -235,7 +230,6 @@
 
 /datum/reagent/oxygen
 	name = "Oxygen"
-	id = "oxygen"
 	description = "A colorless, odorless gas."
 
 	reagent_state = REAGENT_GAS
@@ -253,7 +247,6 @@
 
 /datum/reagent/copper
 	name = "Copper"
-	id = "copper"
 	description = "A highly ductile metal."
 
 	custom_metabolism = 0.01
@@ -261,7 +254,6 @@
 
 /datum/reagent/nitrogen
 	name = "Nitrogen"
-	id = "nitrogen"
 	description = "A colorless, odorless, tasteless gas."
 
 	reagent_state = REAGENT_GAS
@@ -279,7 +271,6 @@
 
 /datum/reagent/hydrogen
 	name = "Hydrogen"
-	id = "hydrogen"
 	description = "A colorless, odorless, nonmetallic, tasteless, highly combustible diatomic gas."
 
 	reagent_state = REAGENT_GAS
@@ -288,7 +279,6 @@
 
 /datum/reagent/potassium
 	name = "Potassium"
-	id = "potassium"
 	description = "A soft, low-melting solid that can easily be cut with a knife. Reacts violently with water."
 
 	reagent_state = REAGENT_SOLID
@@ -297,7 +287,6 @@
 
 /datum/reagent/mercury
 	name = "Mercury"
-	id = "mercury"
 	description = "A chemical element."
 
 	reagent_state = REAGENT_LIQUID
@@ -314,7 +303,6 @@
 
 /datum/reagent/sulfur
 	name = "Sulfur"
-	id = "sulfur"
 	description = "A chemical element with a pungent smell."
 
 	reagent_state = REAGENT_SOLID
@@ -323,7 +311,6 @@
 
 /datum/reagent/carbon
 	name = "Carbon"
-	id = "carbon"
 	description = "A chemical element, the builing block of life."
 
 	reagent_state = REAGENT_SOLID
@@ -342,7 +329,6 @@
 
 /datum/reagent/chlorine
 	name = "Chlorine"
-	id = "chlorine"
 	description = "A chemical element with a characteristic odour."
 
 	reagent_state = REAGENT_GAS
@@ -355,7 +341,6 @@
 
 /datum/reagent/fluorine
 	name = "Fluorine"
-	id = "fluorine"
 	description = "A highly-reactive chemical element."
 
 	reagent_state = REAGENT_GAS
@@ -368,7 +353,6 @@
 
 /datum/reagent/sodium
 	name = "Sodium"
-	id = "sodium"
 	description = "A chemical element, readily reacts with water."
 
 	reagent_state = REAGENT_SOLID
@@ -377,7 +361,6 @@
 
 /datum/reagent/phosphorus
 	name = "Phosphorus"
-	id = "phosphorus"
 	description = "A chemical element, the backbone of biological energy carriers."
 
 	reagent_state = REAGENT_SOLID
@@ -386,7 +369,6 @@
 
 /datum/reagent/lithium
 	name = "Lithium"
-	id = "lithium"
 	description = "A chemical element, used as antidepressant."
 
 	reagent_state = REAGENT_SOLID
@@ -402,7 +384,6 @@
 
 /datum/reagent/sugar
 	name = "Sugar"
-	id = "sugar"
 	description = "The organic compound commonly known as table sugar and sometimes called saccharose. This white, odorless, crystalline powder has a pleasing, sweet taste."
 
 	reagent_state = REAGENT_SOLID
@@ -418,7 +399,6 @@
 
 /datum/reagent/radium
 	name = "Radium"
-	id = "radium"
 	description = "Radium is an alkaline earth metal. It is extremely radioactive."
 
 	reagent_state = REAGENT_SOLID
@@ -452,7 +432,6 @@
 
 /datum/reagent/thermite
 	name = "Thermite"
-	id = "thermite"
 	description = "Thermite produces an aluminothermic reaction known as a thermite reaction. Can be used to melt walls."
 
 	reagent_state = REAGENT_SOLID
@@ -472,7 +451,6 @@
 
 /datum/reagent/virus_food
 	name = "Virus Food"
-	id = "virusfood"
 	description = "A mixture of water, milk, and oxygen. Virus cells can use this mixture to reproduce."
 
 	reagent_state = REAGENT_LIQUID
@@ -481,7 +459,6 @@
 
 /datum/reagent/iron
 	name = "Iron"
-	id = "iron"
 	description = "Pure iron is a metal."
 
 	reagent_state = REAGENT_SOLID
@@ -490,7 +467,6 @@
 
 /datum/reagent/gold
 	name = "Gold"
-	id = "gold"
 	description = "Gold is a dense, soft, shiny metal and the most malleable and ductile metal known."
 
 	reagent_state = REAGENT_SOLID
@@ -498,7 +474,6 @@
 
 /datum/reagent/silver
 	name = "Silver"
-	id = "silver"
 	description = "A soft, white, lustrous transition metal, it has the highest electrical conductivity of any element and the highest thermal conductivity of any metal."
 
 	reagent_state = REAGENT_SOLID
@@ -506,7 +481,6 @@
 
 /datum/reagent/uranium
 	name ="Uranium"
-	id = "uranium"
 	description = "A silvery-white metallic chemical element in the actinide series, weakly radioactive."
 
 	reagent_state = REAGENT_SOLID
@@ -526,7 +500,6 @@
 
 /datum/reagent/aluminium
 	name = "Aluminium"
-	id = "aluminum"
 	description = "A silvery white and ductile member of the boron group of chemical elements."
 
 	reagent_state = REAGENT_SOLID
@@ -534,7 +507,6 @@
 
 /datum/reagent/silicon
 	name = "Silicon"
-	id = "silicon"
 	description = "A tetravalent metalloid, silicon is less reactive than its chemical analogue carbon."
 
 	reagent_state = REAGENT_SOLID
@@ -542,7 +514,6 @@
 
 /datum/reagent/fuel
 	name = "Welding Fuel"
-	id = "fuel"
 	description = "Required for welders. Flamable."
 
 	reagent_state = REAGENT_LIQUID
@@ -575,7 +546,6 @@
 
 /datum/reagent/space_cleaner
 	name = "Space cleaner"
-	id = "cleaner"
 	description = "A compound used to clean things. Now with 50% more sodium hypochlorite!"
 
 	reagent_state = REAGENT_LIQUID

@@ -1,6 +1,5 @@
 /datum/reagent/antidepressant/methylphenidate
 	name = "Methylphenidate"
-	id = "methylphenidate"
 	description = "Improves the ability to concentrate."
 
 	reagent_state = REAGENT_LIQUID
@@ -21,7 +20,6 @@
 
 /datum/reagent/antidepressant/citalopram
 	name = "Citalopram"
-	id = "citalopram"
 	description = "Stabilizes the mind a little."
 
 	reagent_state = REAGENT_LIQUID
@@ -42,7 +40,6 @@
 
 /datum/reagent/antidepressant/paroxetine
 	name = "Paroxetine"
-	id = "paroxetine"
 	description = "Stabilizes the mind greatly, but has a chance of adverse effects."
 
 	reagent_state = REAGENT_LIQUID

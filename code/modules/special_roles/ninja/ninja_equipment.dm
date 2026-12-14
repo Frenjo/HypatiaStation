@@ -79,9 +79,9 @@ ________________________________________________________________________________
 	var/mob/living/carbon/affecting = null 				//The wearer.
 	var/obj/item/cell/cell						//Starts out with a high-capacity cell using New().
 	var/datum/effect/system/spark_spread/spark_system	//To create sparks.
-	var/list/reagent_list = list(							//The reagents ids which are added to the suit at New().
-		"tricordrazine", "dexalinp", "spaceacillin",
-		"dylovene", "nutriment", "radium", "hyronalin"
+	var/list/reagent_list = list(							//The reagent types which are added to the suit at New().
+		/datum/reagent/tricordrazine, /datum/reagent/dexalinp, /datum/reagent/spaceacillin,
+		/datum/reagent/dylovene, /datum/reagent/nutriment, /datum/reagent/radium, /datum/reagent/hyronalin
 	)
 
 	var/list/stored_research = list()			// For stealing station research.
@@ -158,11 +158,11 @@ ________________________________________________________________________________
 
 	var/reagent_amount //reagent initialize
 	for(var/reagent_id in reagent_list)
-		reagent_amount += reagent_id == "radium" ? adrenaline_max_volume + (adrenaline_boosts * adrenaline_inject_volume) : adrenaline_max_volume // AI can inject radium directly.
+		reagent_amount += reagent_id == /datum/reagent/radium ? adrenaline_max_volume + (adrenaline_boosts * adrenaline_inject_volume) : adrenaline_max_volume // AI can inject radium directly.
 	reagents = new(reagent_amount)
 	reagents.my_atom = src
 	for(var/reagent_id in reagent_list)
-		reagent_id == "radium" ? reagents.add_reagent(reagent_id, adrenaline_max_volume+(adrenaline_boosts*adrenaline_inject_volume)) : reagents.add_reagent(reagent_id, adrenaline_max_volume)//It will take into account radium used for adrenaline boosting.
+		reagent_id == /datum/reagent/radium ? reagents.add_reagent(reagent_id, adrenaline_max_volume+(adrenaline_boosts*adrenaline_inject_volume)) : reagents.add_reagent(reagent_id, adrenaline_max_volume)//It will take into account radium used for adrenaline boosting.
 	cell = new/obj/item/cell/high//The suit should *always* have a battery because so many things rely on it.
 	cell.charge = 9000//Starting charge should not be higher than maximum charge. It leads to problems with recharging.
 
@@ -940,9 +940,9 @@ ________________________________________________________________________________
 			var/total_reagent_transfer//Keep track of this stuff.
 			for(var/reagent_id in reagent_list)
 				var/datum/reagent/R = I.reagents.has_reagent(reagent_id)//Mostly to pull up the name of the reagent after calculating. Also easier to use than writing long proc paths.
-				if(R&&reagents.get_reagent_amount(reagent_id)<adrenaline_max_volume+(reagent_id == "radium"?(adrenaline_boosts*adrenaline_inject_volume):0)&&R.volume>=adrenaline_inject_volume)//Radium is always special.
+				if(R&&reagents.get_reagent_amount(reagent_id)<adrenaline_max_volume+(reagent_id == /datum/reagent/radium?(adrenaline_boosts*adrenaline_inject_volume):0)&&R.volume>=adrenaline_inject_volume)//Radium is always special.
 					//Here we determine how much reagent will actually transfer if there is enough to transfer or there is a need of transfer. Minimum of max amount available (using adrenaline_inject_volume) or amount needed.
-					var/amount_to_transfer = min( (adrenaline_max_volume+(reagent_id == "radium"?(adrenaline_boosts*adrenaline_inject_volume):0)-reagents.get_reagent_amount(reagent_id)) ,(round(R.volume/adrenaline_inject_volume))*adrenaline_inject_volume)//In the end here, we round the amount available, then multiply it again.
+					var/amount_to_transfer = min( (adrenaline_max_volume+(reagent_id == /datum/reagent/radium?(adrenaline_boosts*adrenaline_inject_volume):0)-reagents.get_reagent_amount(reagent_id)) ,(round(R.volume/adrenaline_inject_volume))*adrenaline_inject_volume)//In the end here, we round the amount available, then multiply it again.
 					R.volume -= amount_to_transfer//Remove from reagent volume. Don't want to delete the reagent now since we need to perserve the name.
 					reagents.add_reagent(reagent_id, amount_to_transfer)//Add to suit. Reactions are not important.
 					total_reagent_transfer += amount_to_transfer//Add to total reagent trans.

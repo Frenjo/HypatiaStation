@@ -32,7 +32,6 @@ GLOBAL_GLOBL_ALIST_INIT(antigen_list, list( // Change this to alist() when thing
 // pure concentrated antibodies
 /datum/reagent/antibodies
 	name = "Antibodies"
-	id = "antibodies"
 	reagent_state = REAGENT_LIQUID
 	color = "#0050F0"
 	data = list("antibodies" = 0)

@@ -3,7 +3,6 @@
 // 	condiments, additives, and such go.
 /datum/reagent/nutriment
 	name = "Nutriment"
-	id = "nutriment"
 	description = "All the vitamins, minerals, and carbohydrates the body needs in pure form."
 
 	reagent_state = REAGENT_SOLID
@@ -34,7 +33,6 @@
 // Not sure whether to put this here or in Chemistry-Reagents-Medicine. -Frenjo
 /datum/reagent/stokaline
 	name = "Stokaline"
-	id = "stokaline"
 	description = "A synthetic vitamin supplement for the health conscious spacer. Don't take too much at once."
 
 	reagent_state = REAGENT_LIQUID
@@ -69,7 +67,6 @@
 
 /datum/reagent/lipozine
 	name = "Lipozine" // The anti-nutriment.
-	id = "lipozine"
 	description = "A chemical compound that causes a powerful fat-burning reaction."
 
 	reagent_state = REAGENT_LIQUID
@@ -85,7 +82,6 @@
 
 /datum/reagent/soysauce
 	name = "Soysauce"
-	id = "soysauce"
 	description = "A salty sauce made from the soy plant."
 
 	reagent_state = REAGENT_LIQUID
@@ -98,7 +94,6 @@
 
 /datum/reagent/ketchup
 	name = "Ketchup"
-	id = "ketchup"
 	description = "Ketchup, catsup, whatever. It's tomato paste."
 
 	reagent_state = REAGENT_LIQUID
@@ -111,7 +106,6 @@
 
 /datum/reagent/capsaicin
 	name = "Capsaicin Oil"
-	id = "capsaicin"
 	description = "This is what makes chilis hot."
 
 	reagent_state = REAGENT_LIQUID
@@ -144,7 +138,6 @@
 
 /datum/reagent/condensedcapsaicin
 	name = "Condensed Capsaicin"
-	id = "condensedcapsaicin"
 	description = "A chemical agent used for self-defence and in police work."
 
 	reagent_state = REAGENT_LIQUID
@@ -212,7 +205,6 @@
 
 /datum/reagent/frostoil
 	name = "Frost Oil"
-	id = "frostoil"
 	description = "A special oil that noticably chills the body. Extracted from Ice Peppers."
 
 	reagent_state = REAGENT_LIQUID
@@ -251,7 +243,6 @@
 
 /datum/reagent/sodiumchloride
 	name = "Table Salt"
-	id = "sodiumchloride"
 	description = "A salt made of sodium chloride. Commonly used to season food."
 
 	reagent_state = REAGENT_SOLID
@@ -264,7 +255,6 @@
 
 /datum/reagent/blackpepper
 	name = "Black Pepper"
-	id = "blackpepper"
 	description = "A powder ground from peppercorns. *AAAACHOOO*"
 
 	reagent_state = REAGENT_SOLID
@@ -276,7 +266,6 @@
 
 /datum/reagent/coco
 	name = "Coco Powder"
-	id = "coco"
 	description = "A fatty, bitter paste made from coco beans."
 
 	reagent_state = REAGENT_SOLID
@@ -289,7 +278,6 @@
 
 /datum/reagent/psilocybin
 	name = "Psilocybin"
-	id = "psilocybin"
 	description = "A strong psychotropic derived from certain species of mushroom."
 
 	overdose = REAGENTS_OVERDOSE
@@ -327,7 +315,6 @@
 
 /datum/reagent/sprinkles
 	name = "Sprinkles"
-	id = "sprinkles"
 	description = "Multi-colored little bits of sugar, commonly found on donuts. Loved by cops."
 
 	nutriment_factor = 1 * REAGENTS_METABOLISM
@@ -363,7 +350,6 @@
 
 /datum/reagent/cornoil
 	name = "Corn Oil"
-	id = "cornoil"
 	description = "An oil derived from various types of corn."
 
 	reagent_state = REAGENT_LIQUID
@@ -407,7 +393,6 @@
 
 /datum/reagent/enzyme
 	name = "Universal Enzyme"
-	id = "enzyme"
 	description = "A universal enzyme used in the preperation of certain chemicals and foods."
 
 	reagent_state = REAGENT_LIQUID
@@ -420,7 +405,6 @@
 
 /datum/reagent/dry_ramen
 	name = "Dry Ramen"
-	id = "dry_ramen"
 	description = "Space age food, since August 25, 1958. Contains dried noodles, vegetables, and chemicals that boil in contact with water."
 
 	reagent_state = REAGENT_SOLID
@@ -429,7 +413,6 @@
 
 /datum/reagent/hot_ramen
 	name = "Hot Ramen"
-	id = "hot_ramen"
 	description = "The noodles are boiled, the flavors are artificial, just like being back in school."
 
 	reagent_state = REAGENT_LIQUID
@@ -443,7 +426,6 @@
 
 /datum/reagent/hell_ramen
 	name = "Hell Ramen"
-	id = "hell_ramen"
 	description = "The noodles are boiled, the flavors are artificial, just like being back in school."
 
 	reagent_state = REAGENT_LIQUID
@@ -476,7 +458,6 @@
 
 /datum/reagent/rice
 	name = "Rice"
-	id = "rice"
 	description = "Enjoy the great taste of nothing."
 
 	reagent_state = REAGENT_SOLID
@@ -485,7 +466,6 @@
 
 /datum/reagent/cherryjelly
 	name = "Cherry Jelly"
-	id = "cherryjelly"
 	description = "Totally the best. Only to be spread on foods with excellent lateral symmetry."
 
 	reagent_state = REAGENT_LIQUID

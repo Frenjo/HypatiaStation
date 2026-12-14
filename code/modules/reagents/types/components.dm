@@ -1,6 +1,5 @@
 /datum/reagent/plasticide
 	name = "Plasticide"
-	id = "plasticide"
 	description = "Liquid plastic, do not eat."
 
 	reagent_state = REAGENT_LIQUID
@@ -50,7 +49,6 @@
 
 /datum/reagent/glycerol
 	name = "Glycerol"
-	id = "glycerol"
 	description = "Glycerol is a simple polyol compound. Glycerol is sweet-tasting and of low toxicity."
 
 	reagent_state = REAGENT_LIQUID
@@ -59,7 +57,6 @@
 
 /datum/reagent/fluorosurfactant //foam precursor
 	name = "Fluorosurfactant"
-	id = "fluorosurfactant"
 	description = "A perfluoronated sulfonic acid that forms a foam when mixed with water."
 
 	reagent_state = REAGENT_LIQUID
@@ -67,7 +64,6 @@
 
 /datum/reagent/foaming_agent // Metal foaming agent. This is lithium hydride. Add other recipes (e.g. LiH + H2O -> LiOH + H2) eventually.
 	name = "Foaming agent"
-	id = "foaming_agent"
 	description = "A agent that yields metallic foam when mixed with light metal and a strong acid."
 
 	reagent_state = REAGENT_SOLID
@@ -75,7 +71,6 @@
 
 /datum/reagent/ammonia
 	name = "Ammonia"
-	id = "ammonia"
 	description = "A caustic substance commonly used in fertilizer or household cleaners."
 
 	reagent_state = REAGENT_GAS
@@ -83,14 +78,12 @@
 
 /datum/reagent/ultraglue
 	name = "Ultra Glue"
-	id = "glue"
 	description = "An extremely powerful bonding agent."
 
 	color = "#FFFFCC" // rgb: 255, 255, 204
 
 /datum/reagent/diethylamine
 	name = "Diethylamine"
-	id = "diethylamine"
 	description = "A secondary amine, mildly corrosive."
 
 	reagent_state = REAGENT_LIQUID
@@ -98,7 +91,6 @@
 
 /datum/reagent/oil
 	name = "Oil"
-	id = "oil"
 	description = "A naturally occurring yellowish-black liquid chemical mixture consisting mainly of hydrocarbons."
 
 	reagent_state = REAGENT_LIQUID
@@ -106,7 +98,6 @@
 
 /datum/reagent/phenol
 	name = "Phenol"
-	id = "phenol"
 	description = "An aromatic ring of carbon with a hydroxyl group. A useful precursor to some medicines, but has no healing properties on its own."
 
 	reagent_state = REAGENT_LIQUID
@@ -114,7 +105,6 @@
 
 /datum/reagent/acetone
 	name = "Acetone"
-	id = "acetone"
 	description = "A slick, slightly carcinogenic liquid. Has a multitude of mundane uses in everyday life."
 
 	reagent_state = REAGENT_LIQUID
@@ -122,7 +112,6 @@
 
 /datum/reagent/nitrous_oxide
 	name = "Nitrous Oxide"
-	id = "nitrous_oxide"
 	description = "A potent oxidizer used as fuel in rockets and as an anaesthetic during surgery."
 
 	reagent_state = REAGENT_LIQUID
@@ -142,7 +131,6 @@
 
 /datum/reagent/cryptobiolin
 	name = "Cryptobiolin"
-	id = "cryptobiolin"
 	description = "Cryptobiolin causes confusion and dizzyness."
 
 	reagent_state = REAGENT_LIQUID

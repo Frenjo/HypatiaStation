@@ -3,7 +3,6 @@
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /datum/reagent/drink
 	name = "Drink"
-	id = "drink"
 	description = "Uh, some kind of drink."
 
 	reagent_state = REAGENT_LIQUID
@@ -30,7 +29,6 @@
 
 /datum/reagent/drink/orangejuice
 	name = "Orange juice"
-	id = "orangejuice"
 	description = "Both delicious AND rich in Vitamin C, what more do you need?"
 
 	color = "#E78108" // rgb: 231, 129, 8
@@ -46,7 +44,6 @@
 
 /datum/reagent/drink/tomatojuice
 	name = "Tomato Juice"
-	id = "tomatojuice"
 	description = "Tomatoes made into juice. What a waste of big, juicy tomatoes, huh?"
 
 	color = "#731008" // rgb: 115, 16, 8
@@ -62,7 +59,6 @@
 
 /datum/reagent/drink/limejuice
 	name = "Lime Juice"
-	id = "limejuice"
 	description = "The sweet-sour juice of limes."
 
 	color = "#365E30" // rgb: 54, 94, 48
@@ -78,7 +74,6 @@
 
 /datum/reagent/drink/carrotjuice
 	name = "Carrot juice"
-	id = "carrotjuice"
 	description = "It is just like a carrot but without crunching."
 
 	color = "#973800" // rgb: 151, 56, 0
@@ -103,7 +98,6 @@
 
 /datum/reagent/drink/berryjuice
 	name = "Berry Juice"
-	id = "berryjuice"
 	description = "A delicious blend of several different kinds of berries."
 
 	color = "#990066" // rgb: 153, 0, 102
@@ -114,7 +108,6 @@
 
 /datum/reagent/drink/grapejuice
 	name = "Grape Juice"
-	id = "grapejuice"
 	description = "It's grrrrrape!"
 
 	color = "#863333" // rgb: 134, 51, 51
@@ -125,7 +118,6 @@
 
 /datum/reagent/drink/grapesoda
 	name = "Grape Soda"
-	id = "grapesoda"
 	description = "Grapes made into a fine drank."
 
 	color = "#421C52" // rgb: 98, 57, 53
@@ -138,7 +130,6 @@
 
 /datum/reagent/drink/poisonberryjuice
 	name = "Poison Berry Juice"
-	id = "poisonberryjuice"
 	description = "A tasty juice blended from various kinds of very deadly and toxic berries."
 
 	color = "#863353" // rgb: 134, 51, 83
@@ -153,14 +144,12 @@
 
 /datum/reagent/drink/watermelonjuice
 	name = "Watermelon Juice"
-	id = "watermelonjuice"
 	description = "Delicious juice made from watermelon."
 
 	color = "#863333" // rgb: 134, 51, 51
 
 /datum/reagent/drink/lemonjuice
 	name = "Lemon Juice"
-	id = "lemonjuice"
 	description = "This juice is VERY sour."
 
 	color = "#863333" // rgb: 175, 175, 0
@@ -171,7 +160,6 @@
 
 /datum/reagent/drink/banana
 	name = "Banana Juice"
-	id = "banana"
 	description = "The raw essence of a banana."
 
 	color = "#863333" // rgb: 175, 175, 0
@@ -182,7 +170,6 @@
 
 /datum/reagent/drink/nothing
 	name = "Nothing"
-	id = "nothing"
 	description = "Absolutely nothing."
 
 	glass_name = "nothing"
@@ -191,7 +178,6 @@
 
 /datum/reagent/drink/potato_juice
 	name = "Potato Juice"
-	id = "potato"
 	description = "Juice of the potato. Bleh."
 
 	nutriment_factor = 2 * FOOD_METABOLISM
@@ -199,7 +185,6 @@
 
 /datum/reagent/drink/milk
 	name = "Milk"
-	id = "milk"
 	description = "An opaque white liquid produced by the mammary glands of mammals."
 
 	color = "#DFDFDF" // rgb: 223, 223, 223
@@ -216,7 +201,6 @@
 
 /datum/reagent/drink/milk/soymilk
 	name = "Soy Milk"
-	id = "soymilk"
 	description = "An opaque white liquid made from soybeans."
 
 	color = "#DFDFC7" // rgb: 223, 223, 199
@@ -227,7 +211,6 @@
 
 /datum/reagent/drink/milk/cream
 	name = "Cream"
-	id = "cream"
 	description = "The fatty, still liquid part of milk. Why don't you mix this with sum scotch, eh?"
 
 	color = "#DFD7AF" // rgb: 223, 215, 175
@@ -238,7 +221,6 @@
 
 /datum/reagent/drink/grenadine
 	name = "Grenadine Syrup"
-	id = "grenadine"
 	description = "Made in the modern day with proper pomegranate substitute. Who uses real fruit, anyways?"
 
 	color = "#FF004F" // rgb: 255, 0, 79
@@ -249,7 +231,6 @@
 
 /datum/reagent/drink/hot_coco
 	name = "Hot Chocolate"
-	id = "hot_coco"
 	description = "Made with love! And cocoa beans."
 
 	nutriment_factor = 2 * FOOD_METABOLISM // Old/duplicate /datum/reagent/hot_coco had this set to 2 * REAGENTS_METABOLISM, not sure why this one is different. -Frenjo
@@ -263,7 +244,6 @@
 
 /datum/reagent/drink/coffee
 	name = "Coffee"
-	id = "coffee"
 	description = "Coffee is a brewed drink prepared from roasted seeds, commonly called coffee beans, of the coffee plant."
 
 	custom_metabolism = 0.1
@@ -286,7 +266,6 @@
 
 /datum/reagent/drink/coffee/icecoffee
 	name = "Iced Coffee"
-	id = "icecoffee"
 	description = "Coffee and ice, refreshing and cool."
 
 	color = "#102838" // rgb: 16, 40, 56
@@ -299,7 +278,6 @@
 
 /datum/reagent/drink/coffee/soy_latte
 	name = "Soy Latte"
-	id = "soy_latte"
 	description = "A nice and tasty beverage while you are reading your hippie books."
 
 	color = "#664300" // rgb: 102, 67, 0
@@ -319,7 +297,6 @@
 
 /datum/reagent/drink/coffee/cafe_latte
 	name = "Cafe Latte"
-	id = "cafe_latte"
 	description = "A nice, strong and tasty beverage while you are reading."
 
 	color = "#664300" // rgb: 102, 67, 0
@@ -339,7 +316,6 @@
 
 /datum/reagent/drink/tea
 	name = "Tea"
-	id = "tea"
 	description = "Tasty black tea, it has antioxidants, it's good for you!"
 
 	color = "#101000" // rgb: 16, 16, 0
@@ -356,7 +332,6 @@
 
 /datum/reagent/drink/tea/icetea
 	name = "Iced Tea"
-	id = "icetea"
 	description = "No relation to a certain rap artist/ actor."
 
 	color = "#104038" // rgb: 16, 64, 56
@@ -374,7 +349,6 @@
 
 /datum/reagent/drink/cold/tonic
 	name = "Tonic Water"
-	id = "tonic"
 	description = "It tastes strange but at least the quinine keeps the Space Malaria at bay."
 
 	color = "#664300" // rgb: 102, 67, 0
@@ -389,7 +363,6 @@
 
 /datum/reagent/drink/cold/sodawater
 	name = "Soda Water"
-	id = "sodawater"
 	description = "A can of club soda. Why not make a scotch and soda?"
 
 	color = "#619494" // rgb: 97, 148, 148
@@ -403,7 +376,6 @@
 
 /datum/reagent/drink/cold/ice
 	name = "Ice"
-	id = "ice"
 	description = "Frozen water, your dentist wouldn't like you chewing this."
 
 	reagent_state = REAGENT_SOLID
@@ -415,7 +387,6 @@
 
 /datum/reagent/drink/cold/space_cola
 	name = "Space Cola"
-	id = "cola"
 	description = "A refreshing beverage."
 
 	reagent_state = REAGENT_LIQUID
@@ -429,7 +400,6 @@
 
 /datum/reagent/drink/cold/nuka_cola
 	name = "Nuka Cola"
-	id = "nuka_cola"
 	description = "Cola, cola never changes."
 
 	color = "#100800" // rgb: 16, 8, 0
@@ -449,7 +419,6 @@
 
 /datum/reagent/drink/cold/spacemountainwind
 	name = "Mountain Wind"
-	id = "spacemountainwind"
 	description = "Blows right through you like a space wind."
 
 	color = "#102000" // rgb: 16, 32, 0
@@ -463,7 +432,6 @@
 
 /datum/reagent/drink/cold/dr_gibb
 	name = "Dr. Gibb"
-	id = "dr_gibb"
 	description = "A delicious blend of 42 different flavours"
 
 	color = "#102000" // rgb: 16, 32, 0
@@ -476,7 +444,6 @@
 
 /datum/reagent/drink/cold/space_up
 	name = "Space-Up"
-	id = "space_up"
 	description = "Tastes like a hull breach in your mouth."
 
 	color = "#202800" // rgb: 32, 40, 0
@@ -490,7 +457,6 @@
 /datum/reagent/drink/cold/lemon_lime
 	name = "Lemon Lime"
 	description = "A tangy substance made of 0.5% natural citrus!"
-	id = "lemon_lime"
 
 	color = "#878F00" // rgb: 135, 40, 0
 
@@ -499,7 +465,6 @@
 /datum/reagent/drink/cold/lemonade
 	name = "Lemonade"
 	description = "Oh the nostalgia..."
-	id = "lemonade"
 
 	color = "#FFFF00" // rgb: 255, 255, 0
 
@@ -510,7 +475,6 @@
 /datum/reagent/drink/cold/kiraspecial
 	name = "Kira Special"
 	description = "Long live the guy who everyone had mistaken for a girl. Baka!"
-	id = "kiraspecial"
 
 	color = "#CCCC99" // rgb: 204, 204, 153
 
@@ -521,7 +485,6 @@
 /datum/reagent/drink/cold/brownstar
 	name = "Brown Star"
 	description = "It's not what it sounds like..."
-	id = "brownstar"
 
 	color = "#9F3400" // rgb: 159, 052, 000
 
@@ -534,7 +497,6 @@
 /datum/reagent/drink/cold/milkshake
 	name = "Milkshake"
 	description = "Glorious brainfreezing mixture."
-	id = "milkshake"
 
 	custom_metabolism = FOOD_METABOLISM
 	color = "#AEE5E4" // rgb" 174, 229, 228
@@ -569,7 +531,6 @@
 /datum/reagent/drink/cold/rewriter
 	name = "Rewriter"
 	description = "The secret of the sanctuary of the Libarian..."
-	id = "rewriter"
 
 	color = "#485000" // rgb:72, 080, 0
 
@@ -583,7 +544,6 @@
 
 /datum/reagent/doctor_delight
 	name = "The Doctor's Delight"
-	id = "doctorsdelight"
 	description = "A gulp a day keeps the MediBot away. That's probably for the best."
 
 	reagent_state = REAGENT_LIQUID

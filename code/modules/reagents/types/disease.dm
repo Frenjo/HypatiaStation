@@ -9,7 +9,6 @@
 
 /datum/reagent/disease/nanites
 	name = "Nanomachines"
-	id = "nanites"
 	description = "Microscopic construction robots."
 
 	reagent_state = REAGENT_LIQUID
@@ -19,7 +18,6 @@
 
 /datum/reagent/disease/xenomicrobes
 	name = "Xenomicrobes"
-	id = "xenomicrobes"
 	description = "Microbes with an entirely alien cellular structure."
 
 	reagent_state = REAGENT_LIQUID

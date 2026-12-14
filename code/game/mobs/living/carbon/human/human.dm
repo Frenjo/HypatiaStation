@@ -1117,7 +1117,7 @@
 	spawn(0)
 		update_icons()
 		if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
-			vessel.add_reagent("blood", 560 - vessel.total_volume)
+			vessel.add_reagent(/datum/reagent/blood, 560 - vessel.total_volume)
 
 	mob_bump_flag = species.bump_flag
 	mob_swap_flags = species.swap_flags

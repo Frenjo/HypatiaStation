@@ -252,11 +252,11 @@
 						blood_percent *= 100
 						dat += "[(blood_volume > 448 ?"<font color='blue'>" : "<font color='red'>")]\tBlood Level %: [blood_percent] ([blood_volume] units)</FONT><BR>"
 					if(occupant.reagents)
-						dat += "Inaprovaline units: [occupant.reagents.get_reagent_amount("inaprovaline")] units<BR>"
-						dat += "Soporific units: [occupant.reagents.get_reagent_amount("soporific")] units<BR>"
-						dat += "[(occupant.reagents.get_reagent_amount("dermaline") < 30 ? "<font color='black'>" : "<font color='red'>")]\tDermaline: [occupant.reagents.get_reagent_amount("dermaline")] units</FONT><BR>"
-						dat += "[(occupant.reagents.get_reagent_amount("bicaridine") < 30 ? "<font color='black'>" : "<font color='red'>")]\tBicaridine: [occupant.reagents.get_reagent_amount("bicaridine")] units<BR>"
-						dat += "[(occupant.reagents.get_reagent_amount("dexalin") < 30 ? "<font color='black'>" : "<font color='red'>")]\tDexalin: [occupant.reagents.get_reagent_amount("dexalin")] units<BR>"
+						dat += "Inaprovaline units: [occupant.reagents.get_reagent_amount(/datum/reagent/inaprovaline)] units<BR>"
+						dat += "Soporific units: [occupant.reagents.get_reagent_amount(/datum/reagent/toxin/soporific)] units<BR>"
+						dat += "[(occupant.reagents.get_reagent_amount(/datum/reagent/dermaline) < 30 ? "<font color='black'>" : "<font color='red'>")]\tDermaline: [occupant.reagents.get_reagent_amount(/datum/reagent/dermaline)] units</FONT><BR>"
+						dat += "[(occupant.reagents.get_reagent_amount(/datum/reagent/bicaridine) < 30 ? "<font color='black'>" : "<font color='red'>")]\tBicaridine: [occupant.reagents.get_reagent_amount(/datum/reagent/bicaridine)] units<BR>"
+						dat += "[(occupant.reagents.get_reagent_amount(/datum/reagent/dexalin) < 30 ? "<font color='black'>" : "<font color='red'>")]\tDexalin: [occupant.reagents.get_reagent_amount(/datum/reagent/dexalin)] units<BR>"
 
 					for(var/datum/disease/D in occupant.viruses)
 						if(!D.hidden[DISEASE_INFO_SCANNER])

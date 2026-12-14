@@ -184,7 +184,6 @@ GLOBAL_GLOBL_ALIST_NEW(cached_icons)
 
 /datum/reagent/paint
 	name = "Paint"
-	id = "paint_"
 	reagent_state = 2
 	color = "#808080"
 	description = "This paint will only adhere to floor tiles."
@@ -205,43 +204,35 @@ GLOBAL_GLOBL_ALIST_NEW(cached_icons)
 
 /datum/reagent/paint/red
 	name = "Red Paint"
-	id = "paint_red"
 	color = "#FE191A"
 
 /datum/reagent/paint/green
 	name = "Green Paint"
 	color = "#18A31A"
-	id = "paint_green"
 
 /datum/reagent/paint/blue
 	name = "Blue Paint"
 	color = "#247CFF"
-	id = "paint_blue"
 
 /datum/reagent/paint/yellow
 	name = "Yellow Paint"
 	color = "#FDFE7D"
-	id = "paint_yellow"
 
 /datum/reagent/paint/violet
 	name = "Violet Paint"
 	color = "#CC0099"
-	id = "paint_violet"
 
 /datum/reagent/paint/black
 	name = "Black Paint"
 	color = "#333333"
-	id = "paint_black"
 
 /datum/reagent/paint/white
 	name = "White Paint"
 	color = "#F0F8FF"
-	id = "paint_white"
 
 
 /datum/reagent/paint_remover
 	name = "Paint Remover"
-	id = "paint_remover"
 	description = "Paint remover is used to remove floor paint from floor tiles."
 	reagent_state = 2
 	color = "#808080"

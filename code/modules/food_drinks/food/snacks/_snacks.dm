@@ -233,8 +233,8 @@
 //	icon_state = "xburger"												//Refers to an icon in food.dmi
 //	New()																//Don't mess with this.
 //		..()															//Same here.
-//		reagents.add_reagent("xenomicrobes", 10)						//This is what is in the food item. you may copy/paste
-//		reagents.add_reagent("nutriment", 2)							//	this line of code for all the contents.
+//		reagents.add_reagent(/datum/reagent/disease/xenomicrobes, 10)						//This is what is in the food item. you may copy/paste
+//		reagents.add_reagent(/datum/reagent/nutriment, 2)							//	this line of code for all the contents.
 //		bitesize = 3													//This is the amount each bite consumes.
 
 /obj/item/reagent_holder/food/snacks/aesirsalad
@@ -709,7 +709,7 @@
 /*
 	var/datum/disease/F = new /datum/disease/pierrot_throat(0)
 	var/list/data = list("viruses"= list(F))
-	reagents.add_reagent("blood", 4, data)
+	reagents.add_reagent(/datum/reagent/blood, 4, data)
 */
 
 /obj/item/reagent_holder/food/snacks/mimeburger
@@ -753,7 +753,7 @@
 	desc = "That's all you can say!"
 	New()
 		..()
-		reagents.add_reagent("nutriment", 1)
+		reagents.add_reagent(/datum/reagent/nutriment, 1)
 */
 
 /obj/item/reagent_holder/food/snacks/muffin
@@ -1215,7 +1215,7 @@
 	bitesize = 2
 	New()
 		..()
-		reagents.add_reagent("nutriment", 4)
+		reagents.add_reagent(/datum/reagent/nutriment, 4)
 		baconbeacon = new /obj/item/radio/beacon/bacon(src)
 	On_Consume()
 		if(!reagents.total_volume)

@@ -21,8 +21,8 @@
 /obj/item/reagent_holder/food/snacks/grown/mushroom/reishi/attackby(obj/item/O, mob/user)
 	. = ..()
 	if(istype(O, /obj/item/plant_analyser))
-		to_chat(user, SPAN_INFO("- Soporific: <i>[reagents.get_reagent_amount("soporific")]%</i>"))
-		to_chat(user, SPAN_INFO("- Space Drugs: <i>[reagents.get_reagent_amount("space_drugs")]%</i>"))
+		to_chat(user, SPAN_INFO("- Soporific: <i>[reagents.get_reagent_amount(/datum/reagent/toxin/soporific)]%</i>"))
+		to_chat(user, SPAN_INFO("- Space Drugs: <i>[reagents.get_reagent_amount(/datum/reagent/space_drugs)]%</i>"))
 
 /*
  * Fly Amanita
@@ -47,8 +47,8 @@
 /obj/item/reagent_holder/food/snacks/grown/mushroom/amanita/attackby(obj/item/O, mob/user)
 	. = ..()
 	if(istype(O, /obj/item/plant_analyser))
-		to_chat(user, SPAN_INFO("- Amatoxins: <i>[reagents.get_reagent_amount("amatoxin")]%</i>"))
-		to_chat(user, SPAN_INFO("- Psilocybin: <i>[reagents.get_reagent_amount("psilocybin")]%</i>"))
+		to_chat(user, SPAN_INFO("- Amatoxins: <i>[reagents.get_reagent_amount(/datum/reagent/toxin/amatoxin)]%</i>"))
+		to_chat(user, SPAN_INFO("- Psilocybin: <i>[reagents.get_reagent_amount(/datum/reagent/psilocybin)]%</i>"))
 
 /*
  * Destroying Angel
@@ -71,8 +71,8 @@
 /obj/item/reagent_holder/food/snacks/grown/mushroom/angel/attackby(obj/item/O, mob/user)
 	. = ..()
 	if(istype(O, /obj/item/plant_analyser))
-		to_chat(user, SPAN_INFO("- Amatoxins: <i>[reagents.get_reagent_amount("amatoxin")]%</i>"))
-		to_chat(user, SPAN_INFO("- Psilocybin: <i>[reagents.get_reagent_amount("psilocybin")]%</i>"))
+		to_chat(user, SPAN_INFO("- Amatoxins: <i>[reagents.get_reagent_amount(/datum/reagent/toxin/amatoxin)]%</i>"))
+		to_chat(user, SPAN_INFO("- Psilocybin: <i>[reagents.get_reagent_amount(/datum/reagent/psilocybin)]%</i>"))
 
 /*
  * Liberty Cap
@@ -94,8 +94,8 @@
 /obj/item/reagent_holder/food/snacks/grown/mushroom/libertycap/attackby(obj/item/O, mob/user)
 	. = ..()
 	if(istype(O, /obj/item/plant_analyser))
-		to_chat(user, SPAN_INFO("- Psilocybin: <i>[reagents.get_reagent_amount("psilocybin")]%</i>"))
-		to_chat(user, SPAN_INFO("- Mineral Content: <i>[reagents.get_reagent_amount("gold")]%</i>"))
+		to_chat(user, SPAN_INFO("- Psilocybin: <i>[reagents.get_reagent_amount(/datum/reagent/psilocybin)]%</i>"))
+		to_chat(user, SPAN_INFO("- Mineral Content: <i>[reagents.get_reagent_amount(/datum/reagent/gold)]%</i>"))
 
 /*
  * Chanterelle

@@ -293,7 +293,7 @@
 	desc = "A small gas-powered dartgun, fitted for nonhuman hands."
 
 /obj/item/gun/dartgun/vox/medical
-	starting_chems = list("kelotane", "bicaridine", "dylovene")
+	starting_chems = list(/datum/reagent/kelotane, /datum/reagent/bicaridine, /datum/reagent/dylovene)
 
 /obj/item/gun/dartgun/vox/raider
-	starting_chems = list("space_drugs", "soporific", "impedrezene")
+	starting_chems = list(/datum/reagent/space_drugs, /datum/reagent/toxin/soporific, /datum/reagent/impedrezene)

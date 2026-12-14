@@ -35,15 +35,6 @@
 
 /hook/global_init/proc/init_chemistry()
 	. = TRUE
-	// Chemical Reagents - Initialises all /datum/reagent into a list, indexed by reagent id.
-	for(var/path in subtypesof(/datum/reagent))
-		var/datum/reagent/D = new path()
-		// DEPRECATED: Shared ids resolve to whichever type is registered last.
-		var/datum/reagent/existing = GLOBL.chemical_reagents_list[D.id]
-		if(isnotnull(existing))
-			warning("Reagent id '[D.id]' is shared by [existing.type] and [path], so it will resolve to [path].")
-		GLOBL.chemical_reagents_list[D.id] = D
-
 	// Chemical Reactions - Initialises all /datum/chemical_reaction into a list.
 	// It is filtered into multiple lists within a list, indexed by the first required reagent's typepath.
 	// For example:

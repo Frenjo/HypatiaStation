@@ -39,7 +39,7 @@
 	req_tech = alist(/decl/tech/materials = 7, /decl/tech/biotech = 5, /decl/tech/combat = 8, /decl/tech/power_storage = 6)
 	materials = alist(
 		/decl/material/steel = 1 MATERIAL_SHEET, /decl/material/gold = 2.5 MATERIAL_SHEETS,
-		/decl/material/uranium = 5 MATERIAL_SHEETS, "mutagen" = 40
+		/decl/material/uranium = 5 MATERIAL_SHEETS, /datum/reagent/toxin/mutagen = 40
 	)
 	build_path = /obj/item/gun/energy/decloner
 	locked = 1

@@ -13,7 +13,6 @@
 // Basic stuff.
 /datum/reagent/inaprovaline
 	name = "Inaprovaline"
-	id = "inaprovaline"
 	description = "Inaprovaline is a synaptic stimulant and cardiostimulant. Commonly used to stabilize patients."
 
 	reagent_state = REAGENT_LIQUID
@@ -31,7 +30,6 @@
 
 /datum/reagent/bicaridine
 	name = "Bicaridine"
-	id = "bicaridine"
 	description = "Bicaridine is an analgesic medication and can be used to treat blunt trauma."
 
 	reagent_state = REAGENT_LIQUID
@@ -47,7 +45,6 @@
 
 /datum/reagent/kelotane
 	name = "Kelotane"
-	id = "kelotane"
 	description = "Kelotane is a drug used to treat burns."
 
 	reagent_state = REAGENT_LIQUID
@@ -63,7 +60,6 @@
 
 /datum/reagent/dylovene
 	name = "Dylovene"
-	id = "dylovene"
 	description = "Dylovene is a broad-spectrum antitoxin."
 
 	reagent_state = REAGENT_LIQUID
@@ -79,7 +75,6 @@
 
 /datum/reagent/dexalin
 	name = "Dexalin"
-	id = "dexalin"
 	description = "Dexalin is used in the treatment of oxygen deprivation."
 
 	reagent_state = REAGENT_LIQUID
@@ -101,7 +96,6 @@
 // Added cordrazine for fluff reasons, half as effective as tricordrazine. -Frenjo
 /datum/reagent/cordrazine
 	name = "Cordrazine"
-	id = "cordrazine"
 	description = "Cordrazine is a stimulant, originally derived from inaprovaline. Can be used to treat a wide range of injuries."
 
 	reagent_state = REAGENT_LIQUID
@@ -123,7 +117,6 @@
 
 /datum/reagent/tricordrazine
 	name = "Tricordrazine"
-	id = "tricordrazine"
 	description = "Tricordrazine is a highly potent stimulant, originally derived from cordrazine. Can be used to treat a wide range of injuries."
 
 	reagent_state = REAGENT_LIQUID
@@ -145,7 +138,6 @@
 
 /datum/reagent/hyronalin
 	name = "Hyronalin"
-	id = "hyronalin"
 	description = "Hyronalin is a medicinal drug used to counter the effect of radiation poisoning."
 
 	reagent_state = REAGENT_LIQUID
@@ -159,7 +151,6 @@
 
 /datum/reagent/spaceacillin
 	name = "Spaceacillin"
-	id = "spaceacillin"
 	description = "An all-purpose antiviral agent."
 
 	reagent_state = REAGENT_LIQUID
@@ -169,7 +160,6 @@
 
 /datum/reagent/toxin/soporific
 	name = "Soporific"
-	id = "soporific"
 	description = "An effective hypnotic used to treat insomnia."
 
 	reagent_state = REAGENT_LIQUID
@@ -201,7 +191,6 @@
 // Advanced variants of basic stuff.
 /datum/reagent/atropine
 	name = "Atropine"
-	id = "atropine"
 	description = "If a patient is in critical condition, rapidly heals all damage types as well as regulating oxygen in the body. Excellent for stabilizing wounded patients."
 
 	reagent_state = REAGENT_LIQUID
@@ -228,7 +217,6 @@
 
 /datum/reagent/salicylic_acid
 	name = "Salicylic Acid"
-	id = "salicylic"
 	description = "Stimulates the healing of severe bruises. Extremely rapidly heals severe bruising and slowly heals minor ones. Overdose will worsen existing bruising."
 
 	reagent_state = REAGENT_LIQUID
@@ -245,7 +233,6 @@
 
 /datum/reagent/dermaline
 	name = "Dermaline"
-	id = "dermaline"
 	description = "Dermaline is the next step in burn medication. Works twice as good as kelotane and enables the body to restore even the direst heat-damaged tissue."
 
 	reagent_state = REAGENT_LIQUID
@@ -261,7 +248,6 @@
 
 /datum/reagent/thializid
 	name = "Thializid"
-	id = "thializid"
 	description = "A potent antidote for intravenous use with a narrow therapeutic index."
 
 	reagent_state = REAGENT_LIQUID
@@ -280,7 +266,6 @@
 
 /datum/reagent/dexalinp
 	name = "Dexalin Plus"
-	id = "dexalinp"
 	description = "Dexalin Plus is used in the treatment of oxygen deprivation. It is highly effective."
 
 	reagent_state = REAGENT_LIQUID
@@ -301,7 +286,6 @@
 
 /datum/reagent/arithrazine
 	name = "Arithrazine"
-	id = "arithrazine"
 	description = "Arithrazine is an unstable medication used for the most extreme cases of radiation poisoning."
 
 	reagent_state = REAGENT_LIQUID
@@ -320,7 +304,6 @@
 
 /datum/reagent/srejuvenate
 	name = "Soporific Rejuvenant"
-	id = "stoxin2"
 	description = "Put people to sleep, and heals them."
 
 	reagent_state = REAGENT_LIQUID
@@ -355,7 +338,6 @@
 // Special stuff.
 /datum/reagent/ryetalyn
 	name = "Ryetalyn"
-	id = "ryetalyn"
 	description = "Ryetalyn can cure all genetic abnomalities via a catalytic process."
 
 	reagent_state = REAGENT_SOLID
@@ -378,7 +360,6 @@
 
 /datum/reagent/alkysine
 	name = "Alkysine"
-	id = "alkysine"
 	description = "Alkysine is a drug used to lessen the damage to neurological tissue after a catastrophic injury. Can heal brain tissue."
 
 	reagent_state = REAGENT_LIQUID
@@ -392,7 +373,6 @@
 
 /datum/reagent/imidazoline
 	name = "Imidazoline"
-	id = "imidazoline"
 	description = "Heals eye damage"
 
 	reagent_state = REAGENT_LIQUID
@@ -412,7 +392,6 @@
 
 /datum/reagent/synaptizine
 	name = "Synaptizine"
-	id = "synaptizine"
 	description = "Synaptizine is used to treat various diseases."
 
 	reagent_state = REAGENT_LIQUID
@@ -433,7 +412,6 @@
 
 /datum/reagent/leporazine
 	name = "Leporazine"
-	id = "leporazine"
 	description = "Leporazine can be use to stabilize an individual's body temperature."
 
 	reagent_state = REAGENT_LIQUID
@@ -449,7 +427,6 @@
 
 /datum/reagent/rezadone
 	name = "Rezadone"
-	id = "rezadone"
 	description = "A powder derived from fish toxin, this substance can effectively treat genetic damage in humanoids, though excessive consumption has side effects."
 
 	reagent_state = REAGENT_SOLID
@@ -476,7 +453,6 @@
 
 /datum/reagent/peridaxon
 	name = "Peridaxon"
-	id = "peridaxon"
 	description = "Used to encourage recovery of internal organs and nervous systems. Medicate cautiously."
 
 	reagent_state = REAGENT_LIQUID
@@ -494,7 +470,6 @@
 
 /datum/reagent/ethylredoxrazine	// FUCK YOU, ALCOHOL
 	name = "Ethylredoxrazine"
-	id = "ethylredoxrazine"
 	description = "A powerful oxidizer that reacts with ethanol."
 
 	reagent_state = REAGENT_SOLID
@@ -512,7 +487,6 @@
 // Cryocell chemicals.
 /datum/reagent/cryoxadone
 	name = "Cryoxadone"
-	id = "cryoxadone"
 	description = "A chemical mixture with almost magical healing powers. Its main limitation is that the targets body temperature must be under 170K for it to metabolise correctly."
 
 	reagent_state = REAGENT_LIQUID
@@ -528,7 +502,6 @@
 
 /datum/reagent/clonexadone
 	name = "Clonexadone"
-	id = "clonexadone"
 	description = "A liquid compound similar to that used in the cloning process. Can be used to 'finish' the cloning process when used in conjunction with a cryo tube."
 
 	reagent_state = REAGENT_LIQUID
@@ -545,7 +518,6 @@
 // Misc stuff.
 /datum/reagent/sterilizine
 	name = "Sterilizine"
-	id = "sterilizine"
 	description = "Sterilizes wounds in preparation for surgery."
 
 	reagent_state = REAGENT_LIQUID
@@ -570,7 +542,6 @@
 
 /datum/reagent/adminordrazine //An OP chemical for admins
 	name = "Adminordrazine"
-	id = "adminordrazine"
 	description = "It's magic. We don't have to explain it."
 
 	reagent_state = REAGENT_LIQUID

@@ -1,6 +1,5 @@
 /datum/reagent/coolant
 	name = "Coolant"
-	id = "coolant"
 	description = "Industrial cooling substance."
 	reagent_state = REAGENT_LIQUID
 	color = "#C8A5DC" // rgb: 200, 165, 220

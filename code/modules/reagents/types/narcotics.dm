@@ -1,6 +1,5 @@
 /datum/reagent/nicotine
 	name = "Nicotine"
-	id = "nicotine"
 	description = "A highly addictive stimulant extracted from the tobacco plant."
 
 	reagent_state = REAGENT_LIQUID
@@ -8,7 +7,6 @@
 
 /datum/reagent/space_drugs
 	name = "Space drugs"
-	id = "space_drugs"
 	description = "An illegal chemical compound used as drug."
 
 	reagent_state = REAGENT_LIQUID
@@ -28,7 +26,6 @@
 
 /datum/reagent/impedrezene
 	name = "Impedrezene"
-	id = "impedrezene"
 	description = "Impedrezene is a narcotic that impedes one's ability by slowing down the higher brain cell functions."
 
 	reagent_state = REAGENT_LIQUID
@@ -47,7 +44,6 @@
 
 /datum/reagent/toxin/mindbreaker
 	name = "Mindbreaker Toxin"
-	id = "mindbreaker"
 	description = "A powerful hallucinogen, it can cause fatal effects in users."
 
 	reagent_state = REAGENT_LIQUID
@@ -63,7 +59,6 @@
 
 /datum/reagent/hyperzine // Putting this here because Glu Furro told me to.
 	name = "Hyperzine"
-	id = "hyperzine"
 	description = "Hyperzine is a highly effective, long lasting, muscle stimulant."
 
 	reagent_state = REAGENT_LIQUID
@@ -78,7 +73,6 @@
 
 /datum/reagent/serotrotium
 	name = "Serotrotium"
-	id = "serotrotium"
 	description = "A chemical compound that promotes concentrated production of the serotonin neurotransmitter in humans."
 
 	reagent_state = REAGENT_LIQUID
