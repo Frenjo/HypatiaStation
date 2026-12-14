@@ -168,8 +168,14 @@
 	name = "\improper CentCom central R&D database"
 	server_id = -1
 
-/obj/machinery/r_n_d/server/centcom/initialise()
+// This is done in late_initialise() so every server on the map has registered with the machinery process by the time it runs.
+/obj/machinery/r_n_d/server/centcom/late_initialise()
 	. = ..()
+	assign_server_ids()
+
+// Gives an ID to every server that doesn't have one yet.
+// Also called by R&D consoles when they're initialised, to pick up any servers built since.
+/obj/machinery/r_n_d/server/centcom/proc/assign_server_ids()
 	var/list/no_id_servers = list()
 	var/list/server_ids = list()
 	FOR_MACHINES_SUBTYPED(server, /obj/machinery/r_n_d/server)

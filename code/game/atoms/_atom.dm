@@ -46,8 +46,9 @@ GLOBAL_GLOBL_LIST_INIT(global_map, null)
 
 /atom/New()
 	. = ..()
-	// If the game is already underway, initialise will no longer be called for us.
-	if(global.CTmaster?.initialised)
+	// Once the startup initialisation pass has started, it won't find us in world, so we have to be queued.
+	// The queue is initialised by the initialisation process, after New() has finished.
+	if(global.PCinitialisation?.initialisation_started)
 		queue_for_initialisation(src)
 
 /atom/proc/initialise()

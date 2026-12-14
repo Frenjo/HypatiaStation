@@ -18,8 +18,7 @@
 	var/item_type = pickweight(possible_items)
 	if(isnull(item_type))
 		return
-	var/obj/item/new_item = new item_type(loc)
-	queue_for_initialisation(new_item) // Have to make sure anything spawned during initialise() also gets initialise()'d.
+	new item_type(loc)
 
 // Tool
 /obj/effect/random_spawner/tool

@@ -7,6 +7,10 @@ PROCESS_DEF(initialisation)
 	name = "Initialisation"
 	schedule_interval = 1 // Not 1 SECOND, 1 decisecond.
 
+	// Whether the startup initialisation pass has started.
+	// Before this, atoms are left for the pass to find in world. From this point on, /atom/New() queues them instead.
+	var/initialisation_started = FALSE
+
 	var/list/atom/late_loaders
 	var/list/atom/late_qdels
 
@@ -14,9 +18,14 @@ PROCESS_DEF(initialisation)
 	LAZYINITLIST(late_loaders)
 	LAZYINITLIST(late_qdels)
 
+	// Anything created from here on, such as by another atom's initialise(), gets queued by /atom/New().
+	initialisation_started = TRUE
+
 	to_world(SPAN_DANGER("↪ Initialising atoms..."))
 	for(var/atom/A in world)
 		initialise_atom(A, TRUE)
+	// Atoms created during the pass above are initialised as part of the mapload, so they get late initialised alongside everything else.
+	initialise_queued_atoms(TRUE)
 
 	// Atoms can be deleted by other atoms' late_initialise() before we get to them.
 	for_no_type_check(var/atom/A, late_loaders)
@@ -31,6 +40,21 @@ PROCESS_DEF(initialisation)
 		qdel(A)
 	late_qdels.Cut()
 
+	// Atoms created during late initialisation are initialised normally, as the late pass has already happened.
+	initialise_queued_atoms(FALSE)
+
+/*
+ * initialise_queued_atoms()
+ * Initialises everything in the queue right away, including anything queued while doing so.
+ * Used during setup(), where atoms need to be initialised before startup continues rather than waiting for do_work().
+ */
+/datum/process/initialisation/proc/initialise_queued_atoms(mapload)
+	while(length(GLOBL.queued_initialisations))
+		var/list/atom/to_initialise = GLOBL.queued_initialisations.Copy()
+		GLOBL.queued_initialisations.Cut()
+		for_no_type_check(var/atom/A, to_initialise)
+			initialise_atom(A, mapload)
+
 /datum/process/initialisation/do_work()
 	for(var/last_object in GLOBL.queued_initialisations)
 		var/atom/A = last_object
@@ -43,7 +67,7 @@ PROCESS_DEF(initialisation)
 
 /datum/process/initialisation/proc/initialise_atom(atom/A, mapload)
 	// Skips atoms that were deleted before we got to them (deleted atoms stay in world until they're garbage collected),
-	// and atoms that have already been initialised (such as ones created during the mapload pass and also queued by hand).
+	// and atoms that have already been initialised (such as ones created during the mapload pass that the world loop also reached).
 	if(GC_DESTROYED(A))
 		return
 	if(HAS_ATOM_FLAGS(A, ATOM_FLAG_INITIALISED))
