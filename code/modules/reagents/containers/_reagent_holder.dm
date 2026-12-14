@@ -25,7 +25,7 @@
 		verbs.Remove(/obj/item/reagent_holder/verb/set_APTFT)
 	create_reagents(volume)
 	if(isnotnull(starting_reagents))
-		for(var/datum/reagent/reagent, starting_amount in starting_reagents)
+		for_no_type_check_assoc(var/datum/reagent/reagent, starting_amount, starting_reagents)
 			reagents.add_reagent(reagent::id, starting_amount)
 		update_icon()
 

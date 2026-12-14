@@ -148,7 +148,7 @@
 		data["beakerMaxVolume"] = null
 
 	var/list/chemicals = list()
-	for(var/datum/reagent/dispensable in dispensable_reagents)
+	for_no_type_check(var/datum/reagent/dispensable, dispensable_reagents)
 		var/re = dispensable::id
 		var/datum/reagent/temp = GLOBL.chemical_reagents_list[re]
 		if(temp)

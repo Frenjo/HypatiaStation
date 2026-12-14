@@ -9,8 +9,9 @@
 
 /*
  * for_no_type_check()
+ * for_no_type_check_assoc()
  *
- * This makes use of a BYOND quirk for massive performance increases with typed lists.
+ * These make use of a BYOND quirk for massive performance increases with typed lists.
  * Documented here: https://hackmd.io/@goonstation/code#typecheckless-for-loops
  *
  * NOTE:
@@ -19,6 +20,7 @@
  * At the moment, I don't advise using this for iterating over the contents of an /area. This may also change in future.
  */
 #define for_no_type_check(THING, LIST) for(##THING as anything in LIST)
+#define for_no_type_check_assoc(KEY, VALUE, LIST) for(##KEY as anything, ##VALUE in LIST)
 
 // Allows easily obtaining all subtypes of a type exclusively.
 #define subtypesof(prototype) (typesof(prototype) - prototype)

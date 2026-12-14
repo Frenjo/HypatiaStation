@@ -147,7 +147,7 @@
 /obj/machinery/robotics_fabricator/proc/output_available_resources()
 	GET_COMPONENT(container, /datum/component/material_container)
 	var/alist/materials = container.get_all_materials()
-	for(var/decl/material/material_type, material_amount in materials)
+	for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
 		. += "<span class=\"res_name\"><font color='[material_type::colour_code]'>[material_type::name]:</font></span> [material_amount]cm<sup>3</sup>"
 		if(material_amount > 0)
 			. += "<span style='font-size:80%;'> - Remove \[<a href='byond://?src=\ref[src];remove_mat=1;material=[material_type]'>1</a>\] | \[<a href='byond://?src=\ref[src];remove_mat=10;material=[material_type]'>10</a>\] | \[<a href='byond://?src=\ref[src];remove_mat=[material_amount];material=[material_type]'>All</a>\]</span>"

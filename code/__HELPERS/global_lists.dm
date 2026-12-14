@@ -49,7 +49,7 @@
 		var/list/reaction_ids = list()
 
 		if(length(D.required_reagents))
-			for(var/datum/reagent/required in D.required_reagents)
+			for_no_type_check(var/datum/reagent/required, D.required_reagents)
 				reaction_ids.Add(required::id)
 
 		// Create filters based on each reagent id in the required reagents list.

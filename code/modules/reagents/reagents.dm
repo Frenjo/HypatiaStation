@@ -263,13 +263,13 @@
 				var/matching_other = 0
 				var/list/multipliers = list()
 
-				for(var/datum/reagent/required, required_amount in C.required_reagents)
+				for_no_type_check_assoc(var/datum/reagent/required, required_amount, C.required_reagents)
 					var/B = required::id
 					if(!has_reagent(B, required_amount))
 						break
 					total_matching_reagents++
 					multipliers += round(get_reagent_amount(B) / required_amount)
-				for(var/datum/reagent/required, required_amount in C.required_catalysts)
+				for_no_type_check_assoc(var/datum/reagent/required, required_amount, C.required_catalysts)
 					var/B = required::id
 					if(!has_reagent(B, required_amount))
 						break
@@ -302,7 +302,7 @@
 				if(total_matching_reagents == total_required_reagents && total_matching_catalysts == total_required_catalysts && matching_container && matching_other)
 					var/multiplier = min(multipliers)
 					var/preserved_data = null
-					for(var/datum/reagent/required, required_amount in C.required_reagents)
+					for_no_type_check_assoc(var/datum/reagent/required, required_amount, C.required_reagents)
 						var/B = required::id
 						if(!preserved_data)
 							preserved_data = get_data(B)
@@ -320,7 +320,7 @@
 						set_data(result_id, preserved_data)
 
 						//add secondary products
-						for(var/datum/reagent/secondary, secondary_amount in C.secondary_results)
+						for_no_type_check_assoc(var/datum/reagent/secondary, secondary_amount, C.secondary_results)
 							var/S = secondary::id // Temporary patch until reagent IDs are removed.
 							add_reagent(S, C.result_amount * secondary_amount * multiplier)
 

@@ -86,7 +86,7 @@
 	dat += "<tt>"
 	GET_COMPONENT(container, /datum/component/material_container)
 	var/alist/materials = container.get_all_materials()
-	for(var/decl/material/material_type, material_amount in materials)
+	for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
 		dat += "<font color='[material_type::colour_code]'><b>[material_type::name]:</b></font> [material_amount]cm<sup>3</sup>"
 		dat += " (MAX: [container.get_total_type_capacity(material_type)]cm<sup>3</sup>)"
 		dat += "<br>"
@@ -177,7 +177,7 @@
 		return TRUE
 
 	GET_COMPONENT(container, /datum/component/material_container)
-	for(var/decl/material/material_type, material_amount in I.matter_amounts)
+	for_no_type_check_assoc(var/decl/material/material_type, material_amount, I.matter_amounts)
 		// If it has any matter that we can't accept, then we also can't recycle it.
 		if(!container.can_contain(material_type))
 			to_chat(user, SPAN_WARNING("\The [src] cannot accept \the [I]!"))
@@ -219,7 +219,7 @@
 /obj/machinery/autolathe/proc/output_item_cost(datum/design/D)
 	var/i = 0
 	GET_COMPONENT(container, /datum/component/material_container)
-	for(var/decl/material/material_type, material_amount in D.materials)
+	for_no_type_check_assoc(var/decl/material/material_type, material_amount, D.materials)
 		if(container.can_contain(material_type))
 			. += "[i ? " / " : null][material_amount]cm<sup>3</sup> [lowertext(material_type::name)]"
 			i++
