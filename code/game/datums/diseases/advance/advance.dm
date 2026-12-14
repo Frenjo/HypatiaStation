@@ -12,10 +12,10 @@
 
 // The order goes from easy to cure to hard to cure.
 var/list/advance_cures = list(
-	"nutriment", "sugar", "orangejuice",
-	"spaceacillin", "kelotane", "ethanol",
-	"leporazine", "synaptizine", "lipozine",
-	"silver", "gold", "plasma"
+	/datum/reagent/nutriment, /datum/reagent/sugar, /datum/reagent/drink/orangejuice,
+	/datum/reagent/spaceacillin, /datum/reagent/kelotane, /datum/reagent/ethanol,
+	/datum/reagent/leporazine, /datum/reagent/synaptizine, /datum/reagent/lipozine,
+	/datum/reagent/silver, /datum/reagent/gold, /datum/reagent/plasma
 )
 
 /*
@@ -245,8 +245,8 @@ var/list/advance_cures = list(
 		cure_id = advance_cures[res]
 
 		// Get the cure name from the cure_id
-		var/datum/reagent/D = GLOBL.chemical_reagents_list[cure_id]
-		cure = D.name
+		var/datum/reagent/cure_type = cure_id
+		cure = cure_type::name
 
 	return
 

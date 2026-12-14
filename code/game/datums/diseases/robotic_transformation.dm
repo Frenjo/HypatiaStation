@@ -5,7 +5,7 @@
 	spread = "Syringe"
 	spread_type = SPECIAL
 	cure = "An injection of copper."
-	cure_id = list("copper")
+	cure_id = list(/datum/reagent/copper)
 	cure_chance = 5
 	agent = "R2D2 Nanomachines"
 	affected_species = list(SPECIES_HUMAN)

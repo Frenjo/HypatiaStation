@@ -149,10 +149,7 @@
 
 	var/list/chemicals = list()
 	for_no_type_check(var/datum/reagent/dispensable, dispensable_reagents)
-		var/re = dispensable::id
-		var/datum/reagent/temp = GLOBL.chemical_reagents_list[re]
-		if(temp)
-			chemicals.Add(list(list("title" = temp.name, "id" = temp.id, "commands" = list("dispense" = temp.id)))) // list in a list because Byond merges the first list...
+		chemicals.Add(list(list("title" = dispensable::name, "commands" = list("dispense" = "[dispensable]")))) // list in a list because Byond merges the first list...
 	data["chemicals"] = chemicals
 
 	// update the ui if it exists, returns null if no ui is passed/found
@@ -179,13 +176,13 @@
 			amount = 100
 
 	if(href_list["dispense"])
-		var/datum/reagent/dispensed = GLOBL.chemical_reagents_list[href_list["dispense"]]
-		if(isnotnull(dispensed) && dispensable_reagents.Find(dispensed::type) && isnotnull(beaker))
+		var/dispensed = text2path(href_list["dispense"])
+		if(isnotnull(dispensed) && dispensable_reagents.Find(dispensed) && isnotnull(beaker))
 			var/obj/item/reagent_holder/B = src.beaker
 			var/datum/reagents/R = B.reagents
 			var/space = R.maximum_volume - R.total_volume
 
-			R.add_reagent(href_list["dispense"], min(amount, energy * 10, space))
+			R.add_reagent(dispensed, min(amount, energy * 10, space))
 			energy = max(energy - min(amount, energy * 10, space) / 10, 0)
 
 	if(href_list["ejectBeaker"])

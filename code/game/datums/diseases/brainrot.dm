@@ -4,7 +4,7 @@
 	spread = "On contact"
 	spread_type = CONTACT_GENERAL
 	cure = "Alkysine"
-	cure_id = list("alkysine")
+	cure_id = list(/datum/reagent/alkysine)
 	agent = "Cryptococcus Cosmosis"
 	affected_species = list(SPECIES_HUMAN)
 	curable = 0

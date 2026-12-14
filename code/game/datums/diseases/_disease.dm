@@ -22,7 +22,7 @@ GLOBAL_GLOBL_LIST_INIT(diseases, subtypesof(/datum/disease))
 	var/stage = 1 //all diseases start at stage 1
 	var/max_stages = 0.0
 	var/cure = null
-	var/cure_id = null// reagent.id or list containing them
+	var/cure_id = null// reagent typepath or list containing them
 	var/cure_list = null // allows for multiple possible cure combinations
 	var/cure_chance = 8//chance for the cure to do its job
 	var/spread = null //spread type description

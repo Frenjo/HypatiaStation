@@ -15,13 +15,13 @@
 	var/recharge_time = 5 //Time it takes for shots to recharge (in seconds)
 
 	var/list/datum/reagents/reagent_list = list()
-	//var/list/reagent_ids = list("tricordrazine", "inaprovaline", "spaceacillin")
-	var/list/reagent_ids = list("dexalin", "kelotane", "bicaridine", "dylovene", "inaprovaline", "spaceacillin")
+	//var/list/reagent_types = list(/datum/reagent/tricordrazine, /datum/reagent/inaprovaline, /datum/reagent/spaceacillin)
+	var/list/reagent_types = list(/datum/reagent/dexalin, /datum/reagent/kelotane, /datum/reagent/bicaridine, /datum/reagent/dylovene, /datum/reagent/inaprovaline, /datum/reagent/spaceacillin)
 
 /obj/item/reagent_holder/robot_hypo/initialise()
 	. = ..()
-	for(var/id in reagent_ids)
-		add_reagent(id)
+	for(var/reagent_type in reagent_types)
+		add_reagent(reagent_type)
 	START_PROCESSING(PCobj, src)
 
 /obj/item/reagent_holder/robot_hypo/Destroy()
@@ -40,16 +40,16 @@
 			var/datum/reagents/reagent = reagent_list[mode]
 			if(reagent.total_volume < reagent.maximum_volume) // Don't recharge reagents and drain power if the storage is full.
 				robby.cell.use(charge_cost) // Take power from borg...
-				reagent.add_reagent(reagent_ids[mode], 5) // And fill hypo with reagent.
+				reagent.add_reagent(reagent_types[mode], 5) // And fill hypo with reagent.
 	//update_icon()
 	return 1
 
 // Use this to add more chemicals for the robot hypospray to produce.
-/obj/item/reagent_holder/robot_hypo/proc/add_reagent(reagent_id)
-	reagent_ids |= reagent_id
+/obj/item/reagent_holder/robot_hypo/proc/add_reagent(reagent_type)
+	reagent_types |= reagent_type
 	var/datum/reagents/holder = new /datum/reagents(30)
 	holder.my_atom = src
-	holder.add_reagent(reagent_id, 30)
+	holder.add_reagent(reagent_type, 30)
 	reagent_list.Add(holder)
 
 /obj/item/reagent_holder/robot_hypo/attack(mob/M, mob/user)
@@ -76,8 +76,8 @@
 		mode = 1
 
 	charge_tick = 0 //Prevents wasted chems/cell charge if you're cycling through modes.
-	var/datum/reagent/R = GLOBL.chemical_reagents_list[reagent_ids[mode]]
-	to_chat(user, SPAN_INFO("Synthesizer is now producing '[R.name]'."))
+	var/datum/reagent/reagent_type = reagent_types[mode]
+	to_chat(user, SPAN_INFO("Synthesizer is now producing '[reagent_type::name]'."))
 	return
 
 /obj/item/reagent_holder/robot_hypo/get_examine_text(mob/user)
@@ -99,10 +99,10 @@
 /obj/item/reagent_holder/robot_hypo/peace
 	name = "peace hypospray"
 
-	reagent_ids = list("cryptobiolin")
+	reagent_types = list(/datum/reagent/cryptobiolin)
 
 // Emagged (poison) hypospray
 /obj/item/reagent_holder/robot_hypo/emagged
 	icon_state = "hypo_s"
 
-	reagent_ids = list("chloralhydrate", "cyanide", "lexorin", "soporific", "toxin")
+	reagent_types = list(/datum/reagent/toxin/chloralhydrate, /datum/reagent/toxin/cyanide, /datum/reagent/toxin/lexorin, /datum/reagent/toxin/soporific, /datum/reagent/toxin)

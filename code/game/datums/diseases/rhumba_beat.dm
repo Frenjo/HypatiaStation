@@ -4,7 +4,7 @@
 	spread = "On contact"
 	spread_type = CONTACT_GENERAL
 	cure = "Chick Chicky Boom!"
-	cure_id = list("plasma")
+	cure_id = list(/datum/reagent/plasma)
 	agent = "Unknown"
 	affected_species = list(SPECIES_HUMAN)
 	permeability_mod = 1

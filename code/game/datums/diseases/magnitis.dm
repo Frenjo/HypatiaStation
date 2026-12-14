@@ -3,7 +3,7 @@
 	max_stages = 4
 	spread = "Airborne"
 	cure = "Iron"
-	cure_id = "iron"
+	cure_id = /datum/reagent/iron
 	agent = "Fukkos Miracos"
 	affected_species = list(SPECIES_HUMAN)
 	curable = 0
