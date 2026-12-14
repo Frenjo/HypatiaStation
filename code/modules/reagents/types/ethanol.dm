@@ -356,7 +356,7 @@
 
 /datum/reagent/ethanol/deadrum
 	name = "Deadrum"
-	id = "rum"
+	id = "deadrum"
 	description = "Popular with the sailors. Not very popular with everyone else."
 
 	color = "#664300" // rgb: 102, 67, 0
