@@ -134,7 +134,7 @@
 			newmeat.name = sourcename + newmeat.name
 			newmeat.subjectname = sourcename
 			newmeat.subjectjob = sourcejob
-			newmeat.reagents.add_reagent("nutriment", sourcenutriment / totalslabs) // Thehehe. Fat guys go first
+			newmeat.reagents.add_reagent(/datum/reagent/nutriment, sourcenutriment / totalslabs) // Thehehe. Fat guys go first
 			H.reagents.trans_to(newmeat, round (sourcetotalreagents / totalslabs, 1)) // Transfer all the reagents from the
 			allmeat[i] = newmeat
 
@@ -165,7 +165,7 @@
 			var/obj/item/reagent_holder/food/snacks/meat/slab/newmeat = new /obj/item/reagent_holder/food/snacks/meat/slab()
 			newmeat.name = "[sourcename]-[newmeat.name]"
 
-			newmeat.reagents.add_reagent("nutriment", sourcenutriment / totalslabs)
+			newmeat.reagents.add_reagent(/datum/reagent/nutriment, sourcenutriment / totalslabs)
 
 			// Transfer reagents from the old mob to the meat
 			if(iscarbon(occupant))

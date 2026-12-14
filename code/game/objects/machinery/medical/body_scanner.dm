@@ -247,7 +247,7 @@
 						dat += "Large growth detected in frontal lobe, possibly cancerous. Surgical removal is recommended.<BR/>"
 
 					if(occupant.vessel)
-						var/blood_volume = round(occupant.vessel.get_reagent_amount("blood"))
+						var/blood_volume = round(occupant.vessel.get_reagent_amount(/datum/reagent/blood))
 						var/blood_percent =  blood_volume / 560
 						blood_percent *= 100
 						dat += "[(blood_volume > 448 ?"<font color='blue'>" : "<font color='red'>")]\tBlood Level %: [blood_percent] ([blood_volume] units)</FONT><BR>"

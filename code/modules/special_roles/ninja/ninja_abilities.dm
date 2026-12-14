@@ -242,7 +242,7 @@ Movement impairing would indicate drugs and the like.*/
 			U.say(pick("A CORNERED FOX IS MORE DANGEROUS THAN A JACKAL!", "HURT ME MOOORRREEE!", "IMPRESSIVE!"))
 		spawn(70)
 			reagents.reaction(U, 2)
-			reagents.trans_id_to(U, "radium", adrenaline_inject_volume)
+			reagents.trans_id_to(U, /datum/reagent/radium, adrenaline_inject_volume)
 			to_chat(U, SPAN_WARNING("You are beginning to feel the after-effect of the injection."))
 		adrenaline_boosts--
 		suit_cooldown = 3

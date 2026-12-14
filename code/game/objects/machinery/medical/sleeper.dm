@@ -280,8 +280,8 @@
 	M.Paralyse(1)
 	M.Weaken(1)
 	M.Stun(1)
-	if(M.reagents.get_reagent_amount("inaprovaline") < 5)
-		M.reagents.add_reagent("inaprovaline", 5)
+	if(M.reagents.get_reagent_amount(/datum/reagent/inaprovaline) < 5)
+		M.reagents.add_reagent(/datum/reagent/inaprovaline, 5)
 	return
 
 /obj/machinery/sleeper/proc/toggle_filter()

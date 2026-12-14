@@ -153,7 +153,7 @@
 /obj/item/reagent_holder/food/drinks/cans/beer/special_brew/initialise()
 	. = ..()
 	create_reagents(50)
-	reagents.add_reagent("beer2", 50)
+	reagents.add_reagent(/datum/reagent/toxin/beer2, 50)
 
 /obj/item/reagent_holder/food/drinks/cans/ale
 	name = "Magm-Ale"

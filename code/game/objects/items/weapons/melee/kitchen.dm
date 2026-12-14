@@ -66,11 +66,11 @@
 		if(M == user)
 			for(var/mob/O in viewers(M, null))
 				O.show_message(text("\blue [] eats a delicious forkful of omelette!", user), 1)
-				M.reagents.add_reagent("nutriment", 1)
+				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
 		else
 			for(var/mob/O in viewers(M, null))
 				O.show_message(text("\blue [] feeds [] a delicious forkful of omelette!", user, M), 1)
-				M.reagents.add_reagent("nutriment", 1)
+				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
 		src.icon_state = "fork"
 		return
 	else
@@ -94,11 +94,11 @@
 		if(M == user)
 			for(var/mob/O in viewers(M, null))
 				O.show_message(text("\blue [] eats a delicious forkful of omelette!", user), 1)
-				M.reagents.add_reagent("nutriment", 1)
+				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
 		else
 			for(var/mob/O in viewers(M, null))
 				O.show_message(text("\blue [] feeds [] a delicious forkful of omelette!", user, M), 1)
-				M.reagents.add_reagent("nutriment", 1)
+				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
 		src.icon_state = "fork"
 		return
 	else
@@ -484,7 +484,7 @@
 		W.icon = 'icons/obj/kitchen.dmi'
 		W.icon_state = "forkloaded"
 		viewers(3,user) << "[user] takes a piece of omelette with his fork!"
-		reagents.remove_reagent("nutriment", 1)
+		reagents.remove_reagent(/datum/reagent/nutriment, 1)
 		if (reagents.total_volume <= 0)
 			del(src)*/
 

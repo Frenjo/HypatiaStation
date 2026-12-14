@@ -72,7 +72,7 @@
 
 /obj/item/udder/proc/generate_milk()
 	if(prob(5))
-		reagents.add_reagent("milk", rand(5, 10))
+		reagents.add_reagent(/datum/reagent/drink/milk, rand(5, 10))
 
 /obj/item/udder/proc/milk_animal(obj/item/I, mob/user)
 	user.visible_message(

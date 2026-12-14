@@ -136,9 +136,9 @@
 		return
 
 	var/list/data = list("antibodies" = B.data["antibodies"])
-	var/amt= sample.reagents.get_reagent_amount("blood")
-	sample.reagents.remove_reagent("blood",amt)
-	sample.reagents.add_reagent("antibodies",amt,data)
+	var/amt= sample.reagents.get_reagent_amount(/datum/reagent/blood)
+	sample.reagents.remove_reagent(/datum/reagent/blood, amt)
+	sample.reagents.add_reagent(/datum/reagent/antibodies, amt,data)
 
 	state("\The [src.name] pings", "blue")
 

@@ -71,7 +71,7 @@
 	replacer?.Charge(robby)
 	if(robby.emagged)
 		var/obj/item/reagent_holder/spray/lube/spray = locate() in modules
-		spray.reagents.add_reagent("lube", 2)
+		spray.reagents.add_reagent(/datum/reagent/lube, 2)
 
 /obj/item/robot_model/janitor/on_emag(mob/living/silicon/robot/robby)
 	var/obj/item/soap/nanotrasen/soap = locate() in modules // Removes the regular soap.

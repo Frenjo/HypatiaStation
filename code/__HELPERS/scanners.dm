@@ -112,7 +112,7 @@
 
 	// Handles rejuvenation chemicals.
 	if(isnotnull(target.reagents))
-		var/inaprovaline_amount = target.reagents.get_reagent_amount("inaprovaline")
+		var/inaprovaline_amount = target.reagents.get_reagent_amount(/datum/reagent/inaprovaline)
 		if(inaprovaline_amount != 0)
 			output.Add(SPAN_INFO("Bloodstream analysis located [inaprovaline_amount] units of rejuvenation chemicals."))
 
@@ -153,7 +153,7 @@
 					break
 		// Blood level.
 		if(H.vessel)
-			var/blood_volume = round(H.vessel.get_reagent_amount("blood"))
+			var/blood_volume = round(H.vessel.get_reagent_amount(/datum/reagent/blood))
 			var/blood_percent = blood_volume / 560
 			blood_percent *= 100
 			if(blood_volume <= 500)

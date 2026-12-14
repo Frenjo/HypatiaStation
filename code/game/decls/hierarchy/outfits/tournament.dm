@@ -90,4 +90,4 @@
 	. = ..()
 	var/obj/item/reagent_holder/glass/bucket/water_bucket = locate(/obj/item/reagent_holder/glass/bucket) in user
 	if(isnotnull(water_bucket))
-		water_bucket.reagents.add_reagent("water", 70)
+		water_bucket.reagents.add_reagent(/datum/reagent/water, 70)

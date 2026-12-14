@@ -14,8 +14,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/reishi/initialise()
 	. = ..()
-	reagents.add_reagent("soporific", 3 + round(potency / 3, 1))
-	reagents.add_reagent("space_drugs", 1 + round(potency / 25, 1))
+	reagents.add_reagent(/datum/reagent/toxin/soporific, 3 + round(potency / 3, 1))
+	reagents.add_reagent(/datum/reagent/space_drugs, 1 + round(potency / 25, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/reishi/attackby(obj/item/O, mob/user)
@@ -40,8 +40,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/amanita/initialise()
 	. = ..()
-	reagents.add_reagent("amatoxin", 3 + round(potency / 3, 1))
-	reagents.add_reagent("psilocybin", 1 + round(potency / 25, 1))
+	reagents.add_reagent(/datum/reagent/toxin/amatoxin, 3 + round(potency / 3, 1))
+	reagents.add_reagent(/datum/reagent/psilocybin, 1 + round(potency / 25, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/amanita/attackby(obj/item/O, mob/user)
@@ -63,9 +63,9 @@
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/angel/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 50), 1))
-	reagents.add_reagent("amatoxin", 13 + round(potency / 3, 1))
-	reagents.add_reagent("psilocybin", 1 + round(potency / 25, 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 50), 1))
+	reagents.add_reagent(/datum/reagent/toxin/amatoxin, 13 + round(potency / 3, 1))
+	reagents.add_reagent(/datum/reagent/psilocybin, 1 + round(potency / 25, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/angel/attackby(obj/item/O, mob/user)
@@ -87,8 +87,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/libertycap/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 50), 1))
-	reagents.add_reagent("psilocybin", 3 + round(potency / 5, 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 50), 1))
+	reagents.add_reagent(/datum/reagent/psilocybin, 3 + round(potency / 5, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/libertycap/attackby(obj/item/O, mob/user)
@@ -109,7 +109,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/chanterelle/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 25), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 25), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -132,7 +132,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/glowshroom/initialise()
 	. = ..()
-	reagents.add_reagent("radium", 1 + round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/radium, 1 + round((potency / 20), 1))
 	if(ismob(src.loc))
 		pickup(src.loc)
 	else
@@ -177,7 +177,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/plumphelmet/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 2 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 2 + round((potency / 10), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -200,7 +200,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/walkingmushroom/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 2 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 2 + round((potency / 10), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 	if(ismob(loc))
 		pickup(loc)

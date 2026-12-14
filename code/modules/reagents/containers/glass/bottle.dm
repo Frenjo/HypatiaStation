@@ -91,7 +91,7 @@
 
 /obj/item/reagent_holder/glass/bottle/flu_virion/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/advance/flu(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/advance/flu(0))))
 
 /obj/item/reagent_holder/glass/bottle/epiglottis_virion
 	name = "Epiglottis virion culture bottle"
@@ -102,7 +102,7 @@
 
 /obj/item/reagent_holder/glass/bottle/epiglottis_virion/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/advance/voice_change(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/advance/voice_change(0))))
 
 /obj/item/reagent_holder/glass/bottle/liver_enhance_virion
 	name = "Liver enhancement virion culture bottle"
@@ -113,7 +113,7 @@
 
 /obj/item/reagent_holder/glass/bottle/liver_enhance_virion/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/advance/heal(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/advance/heal(0))))
 
 /obj/item/reagent_holder/glass/bottle/hullucigen_virion
 	name = "Hullucigen virion culture bottle"
@@ -124,7 +124,7 @@
 
 /obj/item/reagent_holder/glass/bottle/hullucigen_virion/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/advance/hullucigen(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/advance/hullucigen(0))))
 
 /obj/item/reagent_holder/glass/bottle/pierrot_throat
 	name = "Pierrot's Throat culture bottle"
@@ -135,7 +135,7 @@
 
 /obj/item/reagent_holder/glass/bottle/pierrot_throat/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/pierrot_throat(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/pierrot_throat(0))))
 
 /obj/item/reagent_holder/glass/bottle/cold
 	name = "Rhinovirus culture bottle"
@@ -146,7 +146,7 @@
 
 /obj/item/reagent_holder/glass/bottle/cold/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/advance/cold(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/advance/cold(0))))
 
 /obj/item/reagent_holder/glass/bottle/random
 	name = "Random culture bottle"
@@ -157,7 +157,7 @@
 
 /obj/item/reagent_holder/glass/bottle/random/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/advance(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/advance(0))))
 
 /obj/item/reagent_holder/glass/bottle/retrovirus
 	name = "Retrovirus culture bottle"
@@ -168,7 +168,7 @@
 
 /obj/item/reagent_holder/glass/bottle/retrovirus/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/dna_retrovirus(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/dna_retrovirus(0))))
 
 /obj/item/reagent_holder/glass/bottle/gbs
 	name = "GBS culture bottle"
@@ -180,7 +180,7 @@
 
 /obj/item/reagent_holder/glass/bottle/gbs/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/gbs(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/gbs(0))))
 
 /obj/item/reagent_holder/glass/bottle/fake_gbs
 	name = "GBS culture bottle"
@@ -191,7 +191,7 @@
 
 /obj/item/reagent_holder/glass/bottle/fake_gbs/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/fake_gbs(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/fake_gbs(0))))
 
 /*
 /obj/item/reagent_holder/glass/bottle/rhumba_beat
@@ -216,7 +216,7 @@
 
 /obj/item/reagent_holder/glass/bottle/brainrot/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/brainrot(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/brainrot(0))))
 
 /obj/item/reagent_holder/glass/bottle/magnitis
 	name = "Magnitis culture bottle"
@@ -226,7 +226,7 @@
 
 /obj/item/reagent_holder/glass/bottle/magnitis/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/magnitis(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/magnitis(0))))
 
 /obj/item/reagent_holder/glass/bottle/wizarditis
 	name = "Wizarditis culture bottle"
@@ -236,7 +236,7 @@
 
 /obj/item/reagent_holder/glass/bottle/wizarditis/initialise()
 	. = ..()
-	reagents.add_reagent("blood", 20, list("viruses" = list(new /datum/disease/wizarditis(0))))
+	reagents.add_reagent(/datum/reagent/blood, 20, list("viruses" = list(new /datum/disease/wizarditis(0))))
 
 /obj/item/reagent_holder/glass/bottle/pacid
 	name = "Polytrinic Acid Bottle"

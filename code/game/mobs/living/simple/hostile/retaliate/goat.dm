@@ -43,7 +43,7 @@
 
 		if(stat == CONSCIOUS)
 			if(udder && prob(5))
-				udder.add_reagent("milk", rand(5, 10))
+				udder.add_reagent(/datum/reagent/drink/milk, rand(5, 10))
 
 		if(locate(/obj/effect/spacevine) in loc)
 			var/obj/effect/spacevine/SV = locate(/obj/effect/spacevine) in loc
@@ -79,7 +79,7 @@
 			SPAN_INFO("You hear liquid being squirted into a container.")
 		)
 		var/obj/item/reagent_holder/glass/G = I
-		var/transfered = udder.trans_id_to(G, "milk", rand(5, 10))
+		var/transfered = udder.trans_id_to(G, /datum/reagent/drink/milk, rand(5, 10))
 		if(G.reagents.total_volume >= G.volume)
 			to_chat(user, SPAN_WARNING("\The [I] is full."))
 		else if(!transfered)

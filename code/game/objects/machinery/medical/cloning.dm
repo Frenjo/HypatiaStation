@@ -193,14 +193,14 @@
 			src.occupant.adjustBrainLoss(-1)
 
 			//So clones don't die of oxyloss in a running pod.
-			if(src.occupant.reagents.get_reagent_amount("inaprovaline") < 30)
-				src.occupant.reagents.add_reagent("inaprovaline", 60)
+			if(src.occupant.reagents.get_reagent_amount(/datum/reagent/inaprovaline) < 30)
+				src.occupant.reagents.add_reagent(/datum/reagent/inaprovaline, 60)
 
 			//So clones will remain asleep for long enough to get them into cryo (Bay RP edit)
-			if(src.occupant.reagents.get_reagent_amount("soporific") < 10)
-				src.occupant.reagents.add_reagent("soporific", 5)
-			if(src.occupant.reagents.get_reagent_amount("chloralhydrate") < 1)
-				src.occupant.reagents.add_reagent("chloralhydrate", 1)
+			if(src.occupant.reagents.get_reagent_amount(/datum/reagent/toxin/soporific) < 10)
+				src.occupant.reagents.add_reagent(/datum/reagent/toxin/soporific, 5)
+			if(src.occupant.reagents.get_reagent_amount(/datum/reagent/toxin/chloralhydrate) < 1)
+				src.occupant.reagents.add_reagent(/datum/reagent/toxin/chloralhydrate, 1)
 
 			//Also heal some oxyloss ourselves because inaprovaline is so bad at preventing it!!
 			src.occupant.adjustOxyLoss(-4)

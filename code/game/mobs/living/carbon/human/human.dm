@@ -937,7 +937,7 @@
 	h.disfigured = 0
 
 	if(isnotnull(species) && !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
-		vessel.add_reagent("blood", 560 - vessel.total_volume)
+		vessel.add_reagent(/datum/reagent/blood, 560 - vessel.total_volume)
 		fixblood()
 
 	for(var/obj/item/organ/head/H in GLOBL.movable_atom_list)

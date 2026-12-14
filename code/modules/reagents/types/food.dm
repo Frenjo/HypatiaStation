@@ -116,7 +116,7 @@
 	switch(data["special"])
 		if(1 to 15)
 			C.bodytemperature += 5 * TEMPERATURE_DAMAGE_COEFFICIENT
-			holder.remove_reagent("frostoil", 5)
+			holder.remove_reagent(/datum/reagent/frostoil, 5)
 			if(isslime(C))
 				C.bodytemperature += rand(5, 20)
 		if(15 to 25)
@@ -213,7 +213,7 @@
 	switch(data["special"])
 		if(1 to 15)
 			C.bodytemperature -= 5 * TEMPERATURE_DAMAGE_COEFFICIENT
-			holder.remove_reagent("capsaicin", 5)
+			holder.remove_reagent(/datum/reagent/capsaicin, 5)
 			if(isslime(C))
 				C.bodytemperature -= rand(5, 20)
 		if(15 to 25)

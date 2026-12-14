@@ -58,7 +58,7 @@
 
 	if(host)
 		if(!stat && !host.stat)
-			if(host.reagents.has_reagent("sugar"))
+			if(host.reagents.has_reagent(/datum/reagent/sugar))
 				if(!docile)
 					if(controlling)
 						to_chat(host, SPAN_INFO("You feel the soporific flow of sugar in your host's blood, lulling you into docility."))

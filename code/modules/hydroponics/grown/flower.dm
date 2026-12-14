@@ -11,8 +11,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/poppy/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 20), 1))
-	reagents.add_reagent("bicaridine", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/bicaridine, 1 + round((potency / 10), 1))
 	bitesize = 1 + round(reagents.total_volume / 3, 1)
 
 /*
@@ -28,7 +28,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/harebell/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 20), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 20), 1))
 	bitesize = 1 + round(reagents.total_volume / 3, 1)
 
 /*

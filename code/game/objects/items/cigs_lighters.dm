@@ -138,15 +138,15 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	if(!src.lit)
 		src.lit = 1
 		damtype = "fire"
-		if(reagents.get_reagent_amount("plasma")) // the plasma explodes when exposed to fire
+		if(reagents.get_reagent_amount(/datum/reagent/plasma)) // the plasma explodes when exposed to fire
 			var/datum/effect/system/reagents_explosion/e = new /datum/effect/system/reagents_explosion()
-			e.set_up(round(reagents.get_reagent_amount("plasma") / 2.5, 1), GET_TURF(src), 0, 0)
+			e.set_up(round(reagents.get_reagent_amount(/datum/reagent/plasma) / 2.5, 1), GET_TURF(src), 0, 0)
 			e.start()
 			qdel(src)
 			return
-		if(reagents.get_reagent_amount("fuel")) // the fuel explodes, too, but much less violently
+		if(reagents.get_reagent_amount(/datum/reagent/fuel)) // the fuel explodes, too, but much less violently
 			var/datum/effect/system/reagents_explosion/e = new /datum/effect/system/reagents_explosion()
-			e.set_up(round(reagents.get_reagent_amount("fuel") / 5, 1), GET_TURF(src), 0, 0)
+			e.set_up(round(reagents.get_reagent_amount(/datum/reagent/fuel) / 5, 1), GET_TURF(src), 0, 0)
 			e.start()
 			qdel(src)
 			return

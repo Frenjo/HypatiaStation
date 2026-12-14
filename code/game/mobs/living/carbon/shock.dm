@@ -11,17 +11,17 @@
 	1.7	* src.getCloneLoss() + 		\
 	2	* src.halloss
 
-	if(reagents.has_reagent("alkysine"))
+	if(reagents.has_reagent(/datum/reagent/alkysine))
 		src.traumatic_shock -= 10
-	if(reagents.has_reagent("inaprovaline"))
+	if(reagents.has_reagent(/datum/reagent/inaprovaline))
 		src.traumatic_shock -= 25
-	if(reagents.has_reagent("synaptizine"))
+	if(reagents.has_reagent(/datum/reagent/synaptizine))
 		src.traumatic_shock -= 40
-	if(reagents.has_reagent("paracetamol"))
+	if(reagents.has_reagent(/datum/reagent/paracetamol))
 		src.traumatic_shock -= 50
-	if(reagents.has_reagent("tramadol"))
+	if(reagents.has_reagent(/datum/reagent/tramadol))
 		src.traumatic_shock -= 80
-	if(reagents.has_reagent("oxycodone"))
+	if(reagents.has_reagent(/datum/reagent/oxycodone))
 		src.traumatic_shock -= 200
 	if(src.slurring)
 		src.traumatic_shock -= 20

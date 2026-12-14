@@ -237,7 +237,7 @@ I said no!
 
 /datum/recipe/donkpocket/proc/warm_up(obj/item/reagent_holder/food/snacks/donkpocket/being_cooked)
 	being_cooked.warm = 1
-	being_cooked.reagents.add_reagent("tricordrazine", 5)
+	being_cooked.reagents.add_reagent(/datum/reagent/tricordrazine, 5)
 	being_cooked.bitesize = 6
 	being_cooked.name = "Warm " + being_cooked.name
 	being_cooked.cooltime()

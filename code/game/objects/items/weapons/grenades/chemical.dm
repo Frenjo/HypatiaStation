@@ -186,7 +186,7 @@
 	var/obj/item/reagent_holder/glass/beaker/B1 = new /obj/item/reagent_holder/glass/beaker(src)
 	B1.starting_reagents = alist(/datum/reagent/aluminium = 30)
 	var/obj/item/reagent_holder/glass/beaker/B2 = new /obj/item/reagent_holder/glass/beaker(src)
-	B2.starting_reagents = alist("foaming_agent" = 10, "pacid" = 10)
+	B2.starting_reagents = alist(/datum/reagent/foaming_agent = 10, /datum/reagent/toxin/acid/polyacid = 10)
 
 	detonator = new /obj/item/assembly_holder/timer_igniter(src)
 
@@ -203,9 +203,9 @@
 /obj/item/grenade/chemical/incendiary/initialise()
 	. = ..()
 	var/obj/item/reagent_holder/glass/beaker/B1 = new /obj/item/reagent_holder/glass/beaker(src)
-	B1.starting_reagents = alist(/datum/reagent/aluminium = 15, "fuel" = 20)
+	B1.starting_reagents = alist(/datum/reagent/aluminium = 15, /datum/reagent/fuel = 20)
 	var/obj/item/reagent_holder/glass/beaker/B2 = new /obj/item/reagent_holder/glass/beaker(src)
-	B2.starting_reagents = alist("plasma" = 15, "sacid" = 15)
+	B2.starting_reagents = alist(/datum/reagent/plasma = 15, /datum/reagent/toxin/acid = 15)
 
 	detonator = new /obj/item/assembly_holder/timer_igniter(src)
 
@@ -222,9 +222,9 @@
 /obj/item/grenade/chemical/antiweed/initialise()
 	. = ..()
 	var/obj/item/reagent_holder/glass/beaker/B1 = new /obj/item/reagent_holder/glass/beaker(src)
-	B1.starting_reagents = alist("plantbgone" = 25, "potassium" = 25)
+	B1.starting_reagents = alist(/datum/reagent/potassium = 25, /datum/reagent/toxin/plantbgone = 25)
 	var/obj/item/reagent_holder/glass/beaker/B2 = new /obj/item/reagent_holder/glass/beaker(src)
-	B2.starting_reagents = alist("phosphorus" = 25, "sugar" = 25)
+	B2.starting_reagents = alist(/datum/reagent/phosphorus = 25, /datum/reagent/sugar = 25)
 
 	detonator = new /obj/item/assembly_holder/timer_igniter(src)
 
@@ -241,9 +241,9 @@
 /obj/item/grenade/chemical/cleaner/initialise()
 	. = ..()
 	var/obj/item/reagent_holder/glass/beaker/B1 = new /obj/item/reagent_holder/glass/beaker(src)
-	B1.starting_reagents = alist("fluorosurfactant" = 40)
+	B1.starting_reagents = alist(/datum/reagent/fluorosurfactant = 40)
 	var/obj/item/reagent_holder/glass/beaker/B2 = new /obj/item/reagent_holder/glass/beaker(src)
-	B2.starting_reagents = alist("water" = 40, "cleaner" = 10)
+	B2.starting_reagents = alist(/datum/reagent/space_cleaner = 10, /datum/reagent/water = 40)
 
 	detonator = new /obj/item/assembly_holder/timer_igniter(src)
 

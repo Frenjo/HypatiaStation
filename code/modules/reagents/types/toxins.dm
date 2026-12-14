@@ -73,7 +73,7 @@
 	if(!alien || alien != IS_PLASMALIN)
 		C.adjustToxLoss(toxpwr * REM)
 
-	holder.remove_reagent("inaprovaline", 2 * REM)
+	holder.remove_reagent(/datum/reagent/inaprovaline, 2 * REM)
 	. = ..()
 
 /datum/reagent/plasma/reaction_obj(obj/O, volume)

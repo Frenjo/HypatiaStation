@@ -517,11 +517,11 @@
 			mode = FARMBOT_MODE_NONE
 	else
 		var/obj/machinery/hydroponics/tray = to_water
-		var/b_amount = tank.reagents.get_reagent_amount("water")
+		var/b_amount = tank.reagents.get_reagent_amount(/datum/reagent/water)
 		if(b_amount > 0 && tray.waterlevel < 100)
 			if(b_amount + tray.waterlevel > 100)
 				b_amount = 100 - tray.waterlevel
-			tank.reagents.remove_reagent("water", b_amount)
+			tank.reagents.remove_reagent(/datum/reagent/water, b_amount)
 			tray.waterlevel += b_amount
 			playsound(src, 'sound/effects/slosh.ogg', 25, 1)
 
@@ -548,7 +548,7 @@
 		return
 	visible_message(SPAN_INFO("[src] finishes filling it's tank."))
 	mode = FARMBOT_MODE_NONE
-	tank.reagents.add_reagent("water", tank.reagents.maximum_volume - tank.reagents.total_volume )
+	tank.reagents.add_reagent(/datum/reagent/water, tank.reagents.maximum_volume - tank.reagents.total_volume )
 	playsound(src, 'sound/effects/slosh.ogg', 25, 1)
 
 // Farmbot Assembly

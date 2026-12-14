@@ -21,7 +21,7 @@
 
 /obj/structure/reagent_dispenser/coolanttank/initialise()
 	. = ..()
-	reagents.add_reagent("coolant", 1000)
+	reagents.add_reagent(/datum/reagent/coolant, 1000)
 
 /obj/structure/reagent_dispenser/coolanttank/bullet_act(obj/projectile/Proj)
 	if(istype(Proj, /obj/projectile/energy) || istype(Proj, /obj/projectile/bullet))

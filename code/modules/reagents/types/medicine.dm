@@ -95,7 +95,7 @@
 	else if(!alien || alien != IS_DIONA)
 		C.adjustOxyLoss(-2 * REM)
 
-	holder.remove_reagent("lexorin", 2 * REM)
+	holder.remove_reagent(/datum/reagent/toxin/lexorin, 2 * REM)
 	. = ..()
 
 // Added cordrazine for fluff reasons, half as effective as tricordrazine. -Frenjo
@@ -296,7 +296,7 @@
 	else if(!alien || alien != IS_DIONA)
 		C.adjustOxyLoss(-C.getOxyLoss())
 
-	holder.remove_reagent("lexorin", 2 * REM)
+	holder.remove_reagent(/datum/reagent/toxin/lexorin, 2 * REM)
 	. = ..()
 
 /datum/reagent/arithrazine
@@ -425,7 +425,7 @@
 	C.AdjustParalysis(-1)
 	C.AdjustStunned(-1)
 	C.AdjustWeakened(-1)
-	holder.remove_reagent("mindbreaker", 5)
+	holder.remove_reagent(/datum/reagent/toxin/mindbreaker, 5)
 	C.hallucination = max(0, C.hallucination - 10)
 	if(prob(60))
 		C.adjustToxLoss(1)

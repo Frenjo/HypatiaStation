@@ -13,7 +13,7 @@
 //So potency can be set in the proc that creates these crops
 /obj/item/reagent_holder/food/snacks/grown/corn/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 10), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 10), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -29,7 +29,7 @@
 
 /obj/item/reagent_holder/food/snacks/grown/wheat/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 25), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 25), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
 /*
@@ -45,5 +45,5 @@
 
 /obj/item/reagent_holder/food/snacks/grown/ricestalk/initialise()
 	. = ..()
-	reagents.add_reagent("nutriment", 1 + round((potency / 25), 1))
+	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 25), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)

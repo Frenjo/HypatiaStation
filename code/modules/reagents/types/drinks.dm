@@ -163,7 +163,7 @@
 /datum/reagent/drink/milk/on_mob_life(mob/living/carbon/C)
 	if(C.getBruteLoss() && prob(20))
 		C.heal_organ_damage(1, 0)
-	holder.remove_reagent("capsaicin", 10 * REAGENTS_METABOLISM)
+	holder.remove_reagent(/datum/reagent/capsaicin, 10 * REAGENTS_METABOLISM)
 	. = ..()
 
 /datum/reagent/drink/milk/soymilk
@@ -214,7 +214,7 @@
 	. = ..()
 	C.make_jittery(5)
 	if(adj_temp > 0)
-		holder.remove_reagent("frostoil", 10 * REAGENTS_METABOLISM)
+		holder.remove_reagent(/datum/reagent/frostoil, 10 * REAGENTS_METABOLISM)
 
 /datum/reagent/drink/coffee/icecoffee
 	name = "Iced Coffee"
@@ -418,7 +418,7 @@
 	switch(data["special"])
 		if(1 to 15)
 			C.bodytemperature -= 5 * TEMPERATURE_DAMAGE_COEFFICIENT
-			holder.remove_reagent("capsaicin", 5)
+			holder.remove_reagent(/datum/reagent/capsaicin, 5)
 			if(isslime(C))
 				C.bodytemperature -= rand(5, 20)
 		if(15 to 25)

@@ -669,7 +669,7 @@ ________________________________________________________________________________
 			P.add_overlay(image('icons/obj/items/devices/pda.dmi', "pda-r"))
 
 		if("Inject")
-			if( (href_list["tag"]=="radium"? (reagents.get_reagent_amount("radium"))<=(adrenaline_boosts*adrenaline_inject_volume) : !reagents.get_reagent_amount(href_list["tag"])) )//Special case for radium. If there are only adrenaline_boosts*adrenaline_inject_volume radium units left.
+			if( (href_list["tag"]=="radium"? (reagents.get_reagent_amount(/datum/reagent/radium))<=(adrenaline_boosts*adrenaline_inject_volume) : !reagents.get_reagent_amount(href_list["tag"])) )//Special case for radium. If there are only adrenaline_boosts*adrenaline_inject_volume radium units left.
 				to_chat(display_to, SPAN_WARNING("Error: the suit cannot perform this function. Out of [href_list["name"]]."))
 			else
 				reagents.reaction(U, 2)

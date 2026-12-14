@@ -454,11 +454,11 @@
 /obj/machinery/hydroponics/attackby(obj/item/O, mob/user)
 	//Called when mob user "attacks" it with object O
 	if(istype(O, /obj/item/reagent_holder/glass))
-		var/b_amount = O.reagents.get_reagent_amount("water")
+		var/b_amount = O.reagents.get_reagent_amount(/datum/reagent/water)
 		if(b_amount > 0 && waterlevel < 100)
 			if(b_amount + waterlevel > 100)
 				b_amount = 100 - waterlevel
-			O.reagents.remove_reagent("water", b_amount)
+			O.reagents.remove_reagent(/datum/reagent/water, b_amount)
 			waterlevel += b_amount
 			playsound(loc, 'sound/effects/slosh.ogg', 25, 1)
 			to_chat(user, "You fill \the [src] with [b_amount] units of water.")
@@ -494,7 +494,7 @@
 				to_chat(user, SPAN_WARNING("You inject the [myseed.plantname] with a chemical solution."))
 
 				// There needs to be a good amount of mutagen to actually work
-				if(S.reagents.has_reagent("mutagen", 5))
+				if(S.reagents.has_reagent(/datum/reagent/toxin/mutagen, 5))
 					switch(rand(100))
 						if(91 to 100)
 							plantdies()
@@ -514,110 +514,110 @@
 							to_chat(user, "Nothing happens...")
 
 				// Antitoxin binds shit pretty well. So the tox goes significantly down
-				if(S.reagents.has_reagent("dylovene", 1))
-					toxic -= round(S.reagents.get_reagent_amount("dylovene") * 2)
+				if(S.reagents.has_reagent(/datum/reagent/dylovene, 1))
+					toxic -= round(S.reagents.get_reagent_amount(/datum/reagent/dylovene) * 2)
 
 				// NIGGA, YOU JUST WENT ON FULL RETARD.
-				if(S.reagents.has_reagent("toxin", 1))
-					toxic += round(S.reagents.get_reagent_amount("toxin") * 2)
+				if(S.reagents.has_reagent(/datum/reagent/toxin, 1))
+					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/toxin) * 2)
 
 				// Milk is good for humans, but bad for plants. The sugars canot be used by plants, and the milk fat fucks up growth. Not shrooms though. I can't deal with this now...
-				if(S.reagents.has_reagent("milk", 1))
-					nutrilevel += round(S.reagents.get_reagent_amount("milk") * 0.1)
-					waterlevel += round(S.reagents.get_reagent_amount("milk") * 0.9)
+				if(S.reagents.has_reagent(/datum/reagent/drink/milk, 1))
+					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/milk) * 0.1)
+					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/milk) * 0.9)
 
 				// Beer is a chemical composition of alcohol and various other things. It's a shitty nutrient but hey, it's still one. Also alcohol is bad, mmmkay?
-				if(S.reagents.has_reagent("beer", 1))
-					health -= round(S.reagents.get_reagent_amount("beer") * 0.05)
-					nutrilevel += round(S.reagents.get_reagent_amount("beer") * 0.25)
-					waterlevel += round(S.reagents.get_reagent_amount("beer") * 0.7)
+				if(S.reagents.has_reagent(/datum/reagent/ethanol/beer, 1))
+					health -= round(S.reagents.get_reagent_amount(/datum/reagent/ethanol/beer) * 0.05)
+					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/ethanol/beer) * 0.25)
+					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/ethanol/beer) * 0.7)
 
 				// You're an idiot of thinking that one of the most corrosive and deadly gasses would be beneficial
-				if(S.reagents.has_reagent("fluorine", 1))
-					health -= round(S.reagents.get_reagent_amount("fluorine") * 2)
+				if(S.reagents.has_reagent(/datum/reagent/fluorine, 1))
+					health -= round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 2)
 					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 2.5)
 					waterlevel -= round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 0.5)
 					weedlevel -= rand(1, 4)
 
 				// You're an idiot of thinking that one of the most corrosive and deadly gasses would be beneficial
-				if(S.reagents.has_reagent("chlorine", 1))
-					health -= round(S.reagents.get_reagent_amount("chlorine") * 1)
-					toxic += round(S.reagents.get_reagent_amount("chlorine") * 1.5)
-					waterlevel -= round(S.reagents.get_reagent_amount("chlorine") * 0.5)
+				if(S.reagents.has_reagent(/datum/reagent/chlorine, 1))
+					health -= round(S.reagents.get_reagent_amount(/datum/reagent/chlorine) * 1)
+					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/chlorine) * 1.5)
+					waterlevel -= round(S.reagents.get_reagent_amount(/datum/reagent/chlorine) * 0.5)
 					weedlevel -= rand(1, 3)
 
 				// White Phosphorous + water -> phosphoric acid. That's not a good thing really. Phosphoric salts are beneficial though. And even if the plant suffers, in the long run the tray gets some nutrients. The benefit isn't worth that much.
-				if(S.reagents.has_reagent("phosphorus", 1))
-					health -= round(S.reagents.get_reagent_amount("phosphorus") * 0.75)
-					nutrilevel += round(S.reagents.get_reagent_amount("phosphorus") * 0.1)
-					waterlevel -= round(S.reagents.get_reagent_amount("phosphorus") * 0.5)
+				if(S.reagents.has_reagent(/datum/reagent/phosphorus, 1))
+					health -= round(S.reagents.get_reagent_amount(/datum/reagent/phosphorus) * 0.75)
+					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/phosphorus) * 0.1)
+					waterlevel -= round(S.reagents.get_reagent_amount(/datum/reagent/phosphorus) * 0.5)
 					weedlevel -= rand(1, 2)
 
 				// Plants should not have sugar, they can't use it and it prevents them getting water/ nutients, it is good for mold though...
-				if(S.reagents.has_reagent("sugar", 1))
+				if(S.reagents.has_reagent(/datum/reagent/sugar, 1))
 					weedlevel += rand(1, 2)
 					pestlevel += rand(1, 2)
-					nutrilevel+= round(S.reagents.get_reagent_amount("sugar") * 0.1)
+					nutrilevel+= round(S.reagents.get_reagent_amount(/datum/reagent/sugar) * 0.1)
 
 				// It is water!
-				if(S.reagents.has_reagent("water", 1))
-					waterlevel += round(S.reagents.get_reagent_amount("water") * 1)
+				if(S.reagents.has_reagent(/datum/reagent/water, 1))
+					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/water) * 1)
 
 				// Holy water. Mostly the same as water, it also heals the plant a little with the power of the spirits~
-				if(S.reagents.has_reagent("holywater", 1))
-					waterlevel += round(S.reagents.get_reagent_amount("holywater") * 1)
-					health += round(S.reagents.get_reagent_amount("holywater") * 0.1)
+				if(S.reagents.has_reagent(/datum/reagent/water/holy, 1))
+					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/water/holy) * 1)
+					health += round(S.reagents.get_reagent_amount(/datum/reagent/water/holy) * 0.1)
 
 				// A variety of nutrients are dissolved in club soda, without sugar. These nutrients include carbon, oxygen, hydrogen, phosphorous, potassium, sulfur and sodium, all of which are needed for healthy plant growth.
-				if(S.reagents.has_reagent("sodawater", 1))
-					waterlevel += round(S.reagents.get_reagent_amount("sodawater") * 1)
-					health += round(S.reagents.get_reagent_amount("sodawater") * 0.1)
-					nutrilevel += round(S.reagents.get_reagent_amount("sodawater") * 0.1)
+				if(S.reagents.has_reagent(/datum/reagent/drink/cold/sodawater, 1))
+					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/cold/sodawater) * 1)
+					health += round(S.reagents.get_reagent_amount(/datum/reagent/drink/cold/sodawater) * 0.1)
+					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/cold/sodawater) * 0.1)
 
 				// Man, you guys are retards
-				if(S.reagents.has_reagent("sacid", 1))
-					health -= round(S.reagents.get_reagent_amount("sacid") * 1)
-					toxic += round(S.reagents.get_reagent_amount("sacid") * 1.5)
+				if(S.reagents.has_reagent(/datum/reagent/toxin/acid, 1))
+					health -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid) * 1)
+					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid) * 1.5)
 					weedlevel -= rand(1, 2)
 
 				// SERIOUSLY
-				if(S.reagents.has_reagent("pacid", 1))
-					health -= round(S.reagents.get_reagent_amount("pacid") * 2)
-					toxic += round(S.reagents.get_reagent_amount("pacid") * 3)
+				if(S.reagents.has_reagent(/datum/reagent/toxin/acid/polyacid, 1))
+					health -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid/polyacid) * 2)
+					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid/polyacid) * 3)
 					weedlevel -= rand(1, 4)
 
 				// Plant-B-Gone is just as bad
-				if(S.reagents.has_reagent("plantbgone", 1))
-					health -= round(S.reagents.get_reagent_amount("plantbgone")*2)
-					toxic -= round(S.reagents.get_reagent_amount("plantbgone")*3)
+				if(S.reagents.has_reagent(/datum/reagent/toxin/plantbgone, 1))
+					health -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/plantbgone)*2)
+					toxic -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/plantbgone)*3)
 					weedlevel -= rand(4, 8)
 
 				// Healing
-				if(S.reagents.has_reagent("cryoxadone", 1))
-					health += round(S.reagents.get_reagent_amount("cryoxadone") * 3)
-					toxic -= round(S.reagents.get_reagent_amount("cryoxadone") * 3)
+				if(S.reagents.has_reagent(/datum/reagent/cryoxadone, 1))
+					health += round(S.reagents.get_reagent_amount(/datum/reagent/cryoxadone) * 3)
+					toxic -= round(S.reagents.get_reagent_amount(/datum/reagent/cryoxadone) * 3)
 
 				// FINALLY IMPLEMENTED, Ammonia is bad ass.
-				if(S.reagents.has_reagent("ammonia", 1))
-					health += round(S.reagents.get_reagent_amount("ammonia") * 0.5)
-					nutrilevel += round(S.reagents.get_reagent_amount("ammonia") * 1)
+				if(S.reagents.has_reagent(/datum/reagent/ammonia, 1))
+					health += round(S.reagents.get_reagent_amount(/datum/reagent/ammonia) * 0.5)
+					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/ammonia) * 1)
 
 				// FINALLY IMPLEMENTED, This is more bad ass, and pests get hurt by the corrosive nature of it, not the plant.
-				if(S.reagents.has_reagent("diethylamine", 1))
-					health += round(S.reagents.get_reagent_amount("diethylamine") * 1)
-					nutrilevel += round(S.reagents.get_reagent_amount("diethylamine") * 2)
+				if(S.reagents.has_reagent(/datum/reagent/diethylamine, 1))
+					health += round(S.reagents.get_reagent_amount(/datum/reagent/diethylamine) * 1)
+					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/diethylamine) * 2)
 					pestlevel -= rand(1, 2)
 
 				// Compost, effectively
-				if(S.reagents.has_reagent("nutriment", 1))
-					health += round(S.reagents.get_reagent_amount("nutriment") * 0.5)
-					nutrilevel += round(S.reagents.get_reagent_amount("nutriment") * 1)
+				if(S.reagents.has_reagent(/datum/reagent/nutriment, 1))
+					health += round(S.reagents.get_reagent_amount(/datum/reagent/nutriment) * 0.5)
+					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/nutriment) * 1)
 
 				// Poor man's mutagen.
-				if(S.reagents.has_reagent("radium", 1))
-					health -= round(S.reagents.get_reagent_amount("radium") * 1.5)
-					toxic += round(S.reagents.get_reagent_amount("radium") * 2)
-				if(S.reagents.has_reagent("radium", 10))
+				if(S.reagents.has_reagent(/datum/reagent/radium, 1))
+					health -= round(S.reagents.get_reagent_amount(/datum/reagent/radium) * 1.5)
+					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/radium) * 2)
+				if(S.reagents.has_reagent(/datum/reagent/radium, 10))
 					switch(rand(100))
 						if(91 to 100)
 							plantdies()
@@ -637,13 +637,13 @@
 							to_chat(user, "Nothing happens...")
 
 				// The best stuff there is. For testing/debugging.
-				if(S.reagents.has_reagent("adminordrazine", 1))
-					waterlevel += round(S.reagents.get_reagent_amount("adminordrazine") * 1)
-					health += round(S.reagents.get_reagent_amount("adminordrazine") * 1)
-					nutrilevel += round(S.reagents.get_reagent_amount("adminordrazine") * 1)
+				if(S.reagents.has_reagent(/datum/reagent/adminordrazine, 1))
+					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/adminordrazine) * 1)
+					health += round(S.reagents.get_reagent_amount(/datum/reagent/adminordrazine) * 1)
+					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/adminordrazine) * 1)
 					pestlevel -= rand(1, 5)
 					weedlevel -= rand(1, 5)
-				if(S.reagents.has_reagent("adminordrazine", 5))
+				if(S.reagents.has_reagent(/datum/reagent/adminordrazine, 5))
 					switch(rand(100))
 						if(66 to 100)
 							mutatespecie()

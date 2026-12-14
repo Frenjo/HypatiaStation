@@ -10,11 +10,11 @@
 /mob/living/carbon/proc/pain(partname, amount, force, burning = 0)
 	if(stat >= 2)
 		return
-	if(reagents.has_reagent("paracetamol"))
+	if(reagents.has_reagent(/datum/reagent/paracetamol))
 		return
-	if(reagents.has_reagent("tramadol"))
+	if(reagents.has_reagent(/datum/reagent/tramadol))
 		return
-	if(reagents.has_reagent("oxycodone"))
+	if(reagents.has_reagent(/datum/reagent/oxycodone))
 		return
 	if(analgesic)
 		return
@@ -59,9 +59,9 @@
 		return
 	if(isnotnull(species) && HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_PAIN))
 		return
-	if(reagents.has_reagent("tramadol"))
+	if(reagents.has_reagent(/datum/reagent/tramadol))
 		return
-	if(reagents.has_reagent("oxycodone"))
+	if(reagents.has_reagent(/datum/reagent/oxycodone))
 		return
 	if(analgesic)
 		return
@@ -81,9 +81,9 @@
 		return
 	if(stat >= 2)
 		return
-	if(reagents.has_reagent("tramadol"))
+	if(reagents.has_reagent(/datum/reagent/tramadol))
 		return
-	if(reagents.has_reagent("oxycodone"))
+	if(reagents.has_reagent(/datum/reagent/oxycodone))
 		return
 	if(analgesic)
 		return

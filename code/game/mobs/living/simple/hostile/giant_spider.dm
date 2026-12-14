@@ -68,7 +68,7 @@
 	if(isliving(target))
 		var/mob/living/L = target
 		if(L.reagents)
-			L.reagents.add_reagent("toxin", poison_per_bite)
+			L.reagents.add_reagent(/datum/reagent/toxin, poison_per_bite)
 			if(prob(poison_per_bite))
 				to_chat(L, SPAN_WARNING("You feel a tiny prick."))
 				L.reagents.add_reagent(poison_type, 5)

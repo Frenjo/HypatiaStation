@@ -319,8 +319,8 @@
 				amount += O.reagents.get_reagent_amount(id)
 		qdel(O)
 	src.reagents.clear_reagents()
-	ffuu.reagents.add_reagent("carbon", amount)
-	ffuu.reagents.add_reagent("toxin", amount / 10)
+	ffuu.reagents.add_reagent(/datum/reagent/carbon, amount)
+	ffuu.reagents.add_reagent(/datum/reagent/toxin, amount / 10)
 	return ffuu
 
 /obj/machinery/microwave/handle_topic(mob/user, datum/topic_input/topic, topic_reason)

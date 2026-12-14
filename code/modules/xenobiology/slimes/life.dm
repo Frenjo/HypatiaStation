@@ -227,7 +227,7 @@
 		// if(src.health <= 20 && prob(1)) spawn(0) emote("gasp")
 
 		//if(!src.rejuv) src.oxyloss++
-		if(!src.reagents.has_reagent("inaprovaline"))
+		if(!src.reagents.has_reagent(/datum/reagent/inaprovaline))
 			src.adjustOxyLoss(10)
 
 		if(src.stat != DEAD)

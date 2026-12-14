@@ -73,7 +73,7 @@
 
 /obj/structure/reagent_dispenser/watertank/initialise()
 	. = ..()
-	reagents.add_reagent("water", 1000)
+	reagents.add_reagent(/datum/reagent/water, 1000)
 
 /obj/structure/reagent_dispenser/fueltank
 	name = "fuel tank"
@@ -86,7 +86,7 @@
 
 /obj/structure/reagent_dispenser/fueltank/initialise()
 	. = ..()
-	reagents.add_reagent("fuel", 1000)
+	reagents.add_reagent(/datum/reagent/fuel, 1000)
 
 /obj/structure/reagent_dispenser/fueltank/get_examine_text(mob/user)
 	. = ..()
@@ -187,7 +187,7 @@
 		return
 
 	amount = min(amount, reagents.total_volume)
-	reagents.remove_reagent("fuel", amount)
+	reagents.remove_reagent(/datum/reagent/fuel, amount)
 	new /obj/effect/decal/cleanable/liquid_fuel(src.loc, amount)
 
 /obj/structure/reagent_dispenser/peppertank
@@ -201,7 +201,7 @@
 
 /obj/structure/reagent_dispenser/peppertank/initialise()
 	. = ..()
-	reagents.add_reagent("condensedcapsaicin", 1000)
+	reagents.add_reagent(/datum/reagent/condensedcapsaicin, 1000)
 
 /obj/structure/reagent_dispenser/water_cooler
 	name = "water cooler"
@@ -214,7 +214,7 @@
 
 /obj/structure/reagent_dispenser/water_cooler/initialise()
 	. = ..()
-	reagents.add_reagent("water", 500)
+	reagents.add_reagent(/datum/reagent/water, 500)
 
 /obj/structure/reagent_dispenser/beerkeg
 	name = "beer keg"
@@ -225,7 +225,7 @@
 
 /obj/structure/reagent_dispenser/beerkeg/initialise()
 	. = ..()
-	reagents.add_reagent("beer", 1000)
+	reagents.add_reagent(/datum/reagent/ethanol/beer, 1000)
 
 /obj/structure/reagent_dispenser/beerkeg/blob_act()
 	explosion(src.loc, 0, 3, 5, 7, 10)
@@ -241,4 +241,4 @@
 
 /obj/structure/reagent_dispenser/virusfood/initialise()
 	. = ..()
-	reagents.add_reagent("virusfood", 1000)
+	reagents.add_reagent(/datum/reagent/virus_food, 1000)
