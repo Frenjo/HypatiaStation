@@ -96,6 +96,7 @@
 #include "code\__DEFINES\flags\atom.dm"
 #include "code\__DEFINES\flags\item.dm"
 #include "code\__DEFINES\flags\language.dm"
+#include "code\__DEFINES\flags\machinery.dm"
 #include "code\__DEFINES\flags\mecha.dm"
 #include "code\__DEFINES\flags\object.dm"
 #include "code\__DEFINES\flags\pass.dm"

@@ -7,12 +7,13 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
 	power_usage = alist(
 		USE_POWER_IDLE = 10,
 		USE_POWER_ACTIVE = 100
 	)
 
-	var/panel_open = FALSE
 
 	var/datum/research/files
 
@@ -140,16 +141,6 @@
 		to_chat(user, SPAN_WARNING("The autolathe is busy. Please wait for completion of previous operation."))
 		return TRUE
 
-	if(isscrewdriver(tool))
-		if(!panel_open)
-			icon_state = "autolathe_t"
-		else
-			icon_state = "autolathe"
-		panel_open = !panel_open
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panel_open)
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		return TRUE
-
 	if(iscrowbar(tool))
 		if(panel_open)
 			playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
@@ -166,6 +157,9 @@
 			return TRUE
 
 	return ..()
+
+/obj/machinery/autolathe/on_panel_toggled(mob/user)
+	icon_state = panel_open ? "autolathe_t" : "autolathe"
 
 /obj/machinery/autolathe/attack_by(obj/item/I, mob/user)
 	if(..())

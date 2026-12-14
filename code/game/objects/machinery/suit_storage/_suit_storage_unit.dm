@@ -9,6 +9,8 @@
 	anchored = TRUE
 	density = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
 	var/mob/living/carbon/human/occupant = null
 
 	//Erro's idea on standarising SSUs whle keeping creation of other SSU types easy: Make a child SSU, name it something then set the TYPE vars to your desired suit output. New() should take it from there by itself.
@@ -25,7 +27,6 @@
 	var/ispowered = TRUE //starts powered
 	var/isbroken = FALSE
 	var/issuperUV = FALSE
-	var/panelopen = FALSE
 	var/safetieson = TRUE
 	var/cycletime_left = 0
 
@@ -86,7 +87,7 @@
 		return
 	if(stat & NOPOWER)
 		return
-	if(panelopen) //The maintenance panel is open. Time for some shady stuff
+	if(panel_open) //The maintenance panel is open. Time for some shady stuff
 		dat += "<HEAD><TITLE>Suit storage unit: Maintenance panel</TITLE></HEAD>"
 		dat += "<Font color ='black'><B>Maintenance panel controls</B></font><HR>"
 		dat += "<font color ='grey'>The panel is ridden with controls, button and meters, labeled in strange signs and symbols that <BR>you cannot understand. Probably the manufactoring world's language.<BR> Among other things, a few controls catch your eye.<BR><BR>"
@@ -173,7 +174,7 @@
 /obj/machinery/suit_storage_unit/proc/toggleUV(mob/user)
 //	var/protected = 0
 //	var/mob/living/carbon/human/H = user
-	if(!panelopen)
+	if(!panel_open)
 		return
 
 	/*if(istype(H)) //Let's check if the guy's wearing electrically insulated gloves
@@ -198,7 +199,7 @@
 /obj/machinery/suit_storage_unit/proc/togglesafeties(mob/user)
 //	var/protected = 0
 //	var/mob/living/carbon/human/H = user
-	if(!panelopen) //Needed check due to bugs
+	if(!panel_open) //Needed check due to bugs
 		return
 
 	/*if(istype(H)) //Let's check if the guy's wearing electrically insulated gloves
@@ -445,14 +446,8 @@
 	update_icon()
 	return TRUE
 
-/obj/machinery/suit_storage_unit/attack_tool(obj/item/tool, mob/user)
-	if(isscrewdriver(tool))
-		panelopen = !panelopen
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panelopen)
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		updateUsrDialog()
-		return TRUE
-	return ..()
+/obj/machinery/suit_storage_unit/on_panel_toggled(mob/user)
+	updateUsrDialog()
 
 /obj/machinery/suit_storage_unit/attack_by(obj/item/I, mob/user)
 	if(!ispowered)

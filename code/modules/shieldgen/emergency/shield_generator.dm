@@ -9,12 +9,13 @@
 	pressure_resistance = 2 * ONE_ATMOSPHERE
 	req_access = list(ACCESS_ENGINE)
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
 	var/const/max_health = 100
 	var/health = max_health
 	var/active = 0
 	var/malfunction = 0 //Malfunction causes parts of the shield to slowly dissapate
 	var/list/obj/effect/shield/deployed_shields = list()
-	var/is_open = 0 //Whether or not the wires are exposed
 	var/locked = 0
 
 /obj/machinery/shieldgen/Destroy()
@@ -96,7 +97,7 @@
 	if(locked)
 		FEEDBACK_CONTROLS_LOCKED(user)
 		return
-	if(is_open)
+	if(panel_open)
 		to_chat(user, SPAN_WARNING("The panel must be closed before operating \the [src]."))
 		return
 
@@ -130,13 +131,7 @@
 	return TRUE
 
 /obj/machinery/shieldgen/attack_tool(obj/item/tool, mob/user)
-	if(isscrewdriver(tool))
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		is_open = !is_open
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, is_open)
-		return TRUE
-
-	if(iscable(tool) && malfunction && is_open)
+	if(iscable(tool) && malfunction && panel_open)
 		var/obj/item/stack/cable_coil/coil = tool
 		to_chat(user, SPAN_INFO("You begin to replace the wires..."))
 		//if(do_after(user, min(60, round( ((maxhealth/health)*10)+(malfunction*10) ))) //Take longer to repair heavier damage

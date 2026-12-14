@@ -25,9 +25,9 @@
 			icon_state = "door_locked"
 		else
 			icon_state = "door_closed"
-		if(p_open || welded)
+		if(panel_open || welded)
 			overlays = list()
-			if(p_open)
+			if(panel_open)
 				add_overlay("panel_open")
 			if(welded)
 				add_overlay("welded")
@@ -39,14 +39,14 @@
 		if("opening")
 			if(isnotnull(overlays))
 				cut_overlays()
-			if(p_open)
+			if(panel_open)
 				flick("o_door_opening", src)
 			else
 				flick("door_opening", src)
 		if("closing")
 			if(isnotnull(overlays))
 				cut_overlays()
-			if(p_open)
+			if(panel_open)
 				flick("o_door_closing", src)
 			else
 				flick("door_closing", src)

@@ -17,6 +17,8 @@
 	anchored = TRUE
 	density = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
 	// If emagged, it ignores if somebody doesn't have card access to the machine.
 
 	// To be filled out at compile time.
@@ -45,7 +47,6 @@
 	var/shoot_inventory = FALSE		// Fire items at customers! We're broken!
 	var/shut_up = TRUE				// Stop spouting those godawful pitches!
 	var/extended_inventory = FALSE	// Can we access the hidden inventory?
-	var/panel_open = FALSE			// Hacking that vending machine. Gonna get a free candy bar.
 	var/obj/item/coin/coin
 
 	var/check_accounts = 0	// 1 = requires PIN and checks accounts. 0 = You slide an ID, it vends, SPACE COMMUNISM!
@@ -110,17 +111,13 @@
 	emagged = TRUE
 	return TRUE
 
-/obj/machinery/vending/attack_tool(obj/item/tool, mob/user)
-	if(isscrewdriver(tool))
-		panel_open = !panel_open
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panel_open)
-		cut_overlays()
-		if(panel_open)
-			add_overlay("[initial(icon_state)]-panel")
-		updateUsrDialog()
-		return TRUE
+/obj/machinery/vending/on_panel_toggled(mob/user)
+	cut_overlays()
+	if(panel_open)
+		add_overlay("[initial(icon_state)]-panel")
+	updateUsrDialog()
 
+/obj/machinery/vending/attack_tool(obj/item/tool, mob/user)
 	if(ismultitool(tool) || iswirecutter(tool))
 		if(panel_open)
 			attack_hand(user)

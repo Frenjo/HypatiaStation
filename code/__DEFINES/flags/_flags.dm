@@ -27,6 +27,11 @@
 // Object
 #define HAS_OBJ_FLAGS(OBJECT, FLAGS) (OBJECT.obj_flags & FLAGS)
 
+// Machinery
+#define SET_MACHINERY_FLAGS(MACHINE, FLAGS) MACHINE.machinery_flags |= FLAGS
+#define UNSET_MACHINERY_FLAGS(MACHINE, FLAGS) MACHINE.machinery_flags &= ~FLAGS
+#define HAS_MACHINERY_FLAGS(MACHINE, FLAGS) (MACHINE.machinery_flags & FLAGS)
+
 // Item
 #define SET_ITEM_FLAGS(ITEM, FLAGS) ITEM.item_flags |= FLAGS
 #define UNSET_ITEM_FLAGS(ITEM, FLAGS) ITEM.item_flags &= ~FLAGS

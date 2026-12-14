@@ -24,7 +24,6 @@
 	var/seconds_electrified = 0;
 	var/shoot_inventory = 0
 	var/locked = 0
-	var/panel_open = 0 //Hacking a smartfridge
 	var/wires = 7
 	var/const/WIRE_SHOCK = 1
 	var/const/WIRE_SHOOTINV = 2
@@ -44,6 +43,9 @@
 
 /obj/machinery/smartfridge/seeds/accept_check(obj/item/O)
 	return istype(O, /obj/item/seeds)
+
+/obj/machinery/smartfridge/secure
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
 
 /obj/machinery/smartfridge/secure/extract
 	name = "slime extract storage"
@@ -181,17 +183,13 @@
 	to_chat(user, SPAN_WARNING("You short out the product lock on \the [src]."))
 	return TRUE
 
-/obj/machinery/smartfridge/secure/attack_tool(obj/item/tool, mob/user)
-	if(isscrewdriver(tool))
-		panel_open = !panel_open
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panel_open)
-		cut_overlays()
-		if(panel_open)
-			add_overlay(icon_panel)
-		updateUsrDialog()
-		return TRUE
+/obj/machinery/smartfridge/secure/on_panel_toggled(mob/user)
+	cut_overlays()
+	if(panel_open)
+		add_overlay(icon_panel)
+	updateUsrDialog()
 
+/obj/machinery/smartfridge/secure/attack_tool(obj/item/tool, mob/user)
 	if(ismultitool(tool) || iswirecutter(tool))
 		if(panel_open)
 			attack_hand(user)

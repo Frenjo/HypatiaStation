@@ -6,6 +6,8 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
 	power_usage = alist(
 		USE_POWER_IDLE = 20,
 		USE_POWER_ACTIVE = 5000
@@ -29,7 +31,6 @@
 	var/list/datum/design/queue = list()
 	var/processing_queue = 0
 	var/screen = "main"
-	var/opened = FALSE
 	var/temp
 	var/list/part_sets = list() //set names must be unique
 
@@ -465,18 +466,7 @@
 	return TRUE
 
 /obj/machinery/robotics_fabricator/attack_tool(obj/item/tool, mob/user)
-	if(isscrewdriver(tool))
-		if(!opened)
-			opened = TRUE
-			icon_state = "fab-o"
-		else
-			opened = FALSE
-			icon_state = "fab-idle"
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, opened)
-		return TRUE
-
-	if(opened && iscrowbar(tool))
+	if(panel_open && iscrowbar(tool))
 		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
 		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
 		M.state = 2
@@ -492,6 +482,9 @@
 
 	return ..()
 
+/obj/machinery/robotics_fabricator/on_panel_toggled(mob/user)
+	icon_state = panel_open ? "fab-o" : "fab-idle"
+
 /obj/machinery/robotics_fabricator/attack_by(obj/item/I, mob/user)
 	if(!istype(I, /obj/item/stack/sheet))
 		return ..()
@@ -499,7 +492,7 @@
 	if(isnull(stack.material))
 		return ..()
 
-	if(opened)
+	if(panel_open)
 		to_chat(user, SPAN_WARNING("You can't load \the [src] while it's opened."))
 		return TRUE
 	if(being_built)

@@ -4,7 +4,7 @@
 			if(shock(user, 100))
 				return
 		// If the door's bolted closed, then flash as if we're denied. -Frenjo
-		if(locked && p_open)
+		if(locked && panel_open)
 			do_animate("deny")
 
 	// No. -- cib
@@ -25,7 +25,7 @@
 				visible_message(SPAN_WARNING("[user] headbutts the airlock. Good thing they're wearing a helmet."))
 			return
 
-	if(p_open)
+	if(panel_open)
 		user.set_machine(src)
 		var/t1 = "<B>Access Panel</B><br>\n"
 
@@ -223,6 +223,9 @@
 			if(isnotnull(user))
 				attack_ai(user)
 
+/obj/machinery/door/airlock/on_panel_toggled(mob/user)
+	update_icon()
+
 /obj/machinery/door/airlock/attack_tool(obj/item/tool, mob/user)
 	add_fingerprint(user)
 	if(!issilicon(usr)) // If there's ever a handler that's before attack_tool, move this there.
@@ -252,13 +255,6 @@
 			update_icon()
 		return TRUE
 
-	if(isscrewdriver(tool))
-		p_open = !p_open
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, p_open)
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		update_icon()
-		return TRUE
-
 	if(iswirecutter(tool) || ismultitool(tool) || istype(tool, /obj/item/assembly/signaler))
 		return attack_hand(user)
 
@@ -272,7 +268,7 @@
 /obj/machinery/door/airlock/attackby(obj/item/C, mob/user)
 	if(iscrowbar(C) || istype(C, /obj/item/twohanded/fireaxe))
 		var/beingcrowbarred = iscrowbar(C) //derp, Agouri
-		if(beingcrowbarred && (operating == -1 || density && welded && operating != 1 && p_open && (!arePowerSystemsOn() || stat & NOPOWER) && !locked))
+		if(beingcrowbarred && (operating == -1 || density && welded && operating != 1 && panel_open && (!arePowerSystemsOn() || stat & NOPOWER) && !locked))
 			playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
 			user.visible_message(
 				SPAN_NOTICE("[user] starts to remove the electronics from the airlock assembly."),

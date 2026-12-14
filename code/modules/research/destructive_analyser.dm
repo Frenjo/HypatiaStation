@@ -34,25 +34,20 @@ Note: Must be placed within 3 tiles of the R&D Console
 	qdel(src)
 	return
 
+/obj/machinery/r_n_d/destructive_analyser/on_panel_toggled(mob/user)
+	if(panel_open)
+		if(isnotnull(linked_console))
+			linked_console.linked_destroy = null
+			linked_console = null
+		icon_state = "d_analyser_t"
+	else
+		icon_state = "d_analyser"
+
 /obj/machinery/r_n_d/destructive_analyser/attack_tool(obj/item/tool, mob/user)
 	if(..())
 		return TRUE
 
-	if(isscrewdriver(tool))
-		if(!opened)
-			opened = TRUE
-			if(linked_console)
-				linked_console.linked_destroy = null
-				linked_console = null
-			icon_state = "d_analyser_t"
-		else
-			opened = FALSE
-			icon_state = "d_analyser"
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, opened)
-		return TRUE
-
-	if(opened && iscrowbar(tool))
+	if(panel_open && iscrowbar(tool))
 		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
 		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
 		M.state = 2
@@ -68,7 +63,7 @@ Note: Must be placed within 3 tiles of the R&D Console
 	if(..())
 		return TRUE
 
-	if(opened)
+	if(panel_open)
 		to_chat(user, SPAN_WARNING("You can't load \the [src] while it's opened."))
 		return TRUE
 

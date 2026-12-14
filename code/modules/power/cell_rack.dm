@@ -58,8 +58,8 @@
 	return round(4 * charge/(capacity ? capacity : 5e6))
 
 /obj/machinery/power/smes/cell_rack/attackby(obj/item/I, mob/user) //these can only be moved by being reconstructed, solves having to remake the powernet.
-	. = ..() // SMES attackby for now handles screwdriver, cable coils and wirecutters, no need to repeat that here
-	if(open_hatch)
+	. = ..() // SMES attackby for now handles cable coils and wirecutters, no need to repeat that here
+	if(panel_open)
 		if(iscrowbar(I))
 			if(charge < (capacity / 100))
 				if(!output_attempt && !input_attempt)

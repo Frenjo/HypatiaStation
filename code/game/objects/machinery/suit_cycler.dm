@@ -9,6 +9,8 @@
 	icon = 'icons/obj/suitstorage.dmi'
 	icon_state = "suitstorage000000100"
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
 	req_access = list(ACCESS_CAPTAIN, ACCESS_BRIDGE)
 
 	var/active = 0			// PLEASE HOLD.
@@ -17,7 +19,6 @@
 	var/radiation_level = 2	// 1 is removing germs, 2 is removing blood, 3 is removing phoron.
 	var/model_text = ""		// Some flavour text for the topic box.
 	var/locked = 1			// If locked, nothing can be taken from or added to the cycler.
-	var/panel_open = 0		// Hacking!
 
 	// Wiring bollocks.
 	var/wires = 15
@@ -107,6 +108,9 @@
 	updateUsrDialog()
 	return TRUE
 
+/obj/machinery/suit_cycler/on_panel_toggled(mob/user)
+	updateUsrDialog()
+
 // This runs first for every item, so it shocks on any item interaction while electrified.
 /obj/machinery/suit_cycler/attack_tool(obj/item/tool, mob/user)
 	if(electrified != 0 && shock(user, 100))
@@ -116,13 +120,6 @@
 	if(ismultitool(tool) || iswirecutter(tool))
 		if(panel_open)
 			attack_hand(user)
-		return TRUE
-
-	if(isscrewdriver(tool))
-		panel_open = !panel_open
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panel_open)
-		updateUsrDialog()
 		return TRUE
 
 	return ..()

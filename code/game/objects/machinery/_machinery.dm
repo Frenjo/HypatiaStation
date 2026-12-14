@@ -100,6 +100,12 @@
 		USE_POWER_ACTIVE = 0 // Power usage while in the USE_POWER_ACTIVE state.
 	)
 
+	// Stores machinery-specific bitflag values.
+	// Overridden on subtypes or manipulated with *_MACHINERY_FLAGS(MACHINE, FLAGS) macros.
+	var/machinery_flags
+
+	var/panel_open = FALSE // Whether the maintenance panel is open, used by MACHINERY_FLAG_HAS_PANEL.
+
 	var/stat = 0
 	var/emagged = 0
 
@@ -286,6 +292,34 @@
 
 	add_fingerprint(user)
 	return 0
+
+/obj/machinery/attack_tool(obj/item/tool, mob/user)
+	if(HAS_MACHINERY_FLAGS(src, MACHINERY_FLAG_HAS_PANEL) && isscrewdriver(tool))
+		toggle_panel(user)
+		return TRUE
+
+	return ..()
+
+/*
+ * toggle_panel()
+ *
+ * Opens or closes the machine's maintenance panel.
+ * Calls on_panel_toggled() afterwards for any subtype-specific updates.
+ */
+/obj/machinery/proc/toggle_panel(mob/user)
+	panel_open = !panel_open
+	playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
+	FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panel_open)
+	on_panel_toggled(user)
+
+/*
+ * on_panel_toggled()
+ *
+ * Called by toggle_panel() after the maintenance panel has been opened or closed.
+ * Overridden on subtypes to update icons, dialogs, etc.
+ */
+/obj/machinery/proc/on_panel_toggled(mob/user)
+	return
 
 // Sets the power_state var and then forces an area power update.
 /obj/machinery/proc/update_power_state(new_power_state)

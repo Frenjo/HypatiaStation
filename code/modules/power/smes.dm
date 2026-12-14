@@ -12,6 +12,8 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
 	var/output = 50000
 
 	var/capacity = 5e6 // maximum charge
@@ -53,7 +55,6 @@
 	var/target_load = 0
 
 	var/name_tag = null
-	var/open_hatch = 0
 	var/building_terminal = 0 //Suggestions about how to avoid clickspam building several terminals accepted!
 	var/obj/machinery/power/terminal/terminal = null
 
@@ -229,17 +230,8 @@
 	add_fingerprint(user)
 	ui_interact(user)
 
-/obj/machinery/power/smes/attack_tool(obj/item/tool, mob/user)
-	if(isscrewdriver(tool))
-		open_hatch = !open_hatch
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, open_hatch)
-		return TRUE
-
-	return ..()
-
 /obj/machinery/power/smes/attackby(obj/item/W, mob/user)
-	if(open_hatch)
+	if(panel_open)
 		if(iscable(W) && !terminal && !building_terminal)
 			building_terminal = 1
 			var/obj/item/stack/cable_coil/CC = W

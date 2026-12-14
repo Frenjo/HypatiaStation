@@ -5,6 +5,8 @@
 	icon_state = "camera"
 	layer = 5
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
 	power_state = USE_POWER_ACTIVE
 	power_usage = alist(
 		USE_POWER_IDLE = 5,
@@ -16,7 +18,6 @@
 	var/c_tag_order = 999
 	var/status = 1.0
 	anchored = TRUE
-	var/panel_open = FALSE
 	var/invuln = null
 	var/bugged = FALSE
 	var/obj/item/camera_assembly/assembly = null
@@ -116,14 +117,6 @@
 
 /obj/machinery/camera/attack_tool(obj/item/tool, mob/user)
 	// DECONSTRUCTION
-	if(isscrewdriver(tool))
-		//user << "<span class='notice'>You start to [panel_open ? "close" : "open"] the camera's panel.</span>"
-		//if(toggle_panel(user)) // No delay because no one likes screwdrivers trying to be hip and have a duration cooldown
-		panel_open = !panel_open
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panel_open)
-		playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-		return TRUE
-
 	if(panel_open && (iswirecutter(tool) || ismultitool(tool)))
 		interact(user)
 		return TRUE

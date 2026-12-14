@@ -45,25 +45,20 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 	qdel(src)
 	return
 
+/obj/machinery/r_n_d/circuit_imprinter/on_panel_toggled(mob/user)
+	if(panel_open)
+		if(isnotnull(linked_console))
+			linked_console.linked_imprinter = null
+			linked_console = null
+		icon_state = "circuit_imprinter_t"
+	else
+		icon_state = "circuit_imprinter"
+
 /obj/machinery/r_n_d/circuit_imprinter/attack_tool(obj/item/tool, mob/user)
 	if(..())
 		return TRUE
 
-	if(isscrewdriver(tool))
-		if(!opened)
-			opened = TRUE
-			if(linked_console)
-				linked_console.linked_imprinter = null
-				linked_console = null
-			icon_state = "circuit_imprinter_t"
-		else
-			opened = FALSE
-			icon_state = "circuit_imprinter"
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, opened)
-		return TRUE
-
-	if(opened && iscrowbar(tool))
+	if(panel_open && iscrowbar(tool))
 		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
 		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
 		M.state = 2
@@ -87,7 +82,7 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 	if(I.is_open_container())
 		return FALSE
 
-	if(opened)
+	if(panel_open)
 		to_chat(user, SPAN_WARNING("You can't load \the [src] while it's opened."))
 		return TRUE
 

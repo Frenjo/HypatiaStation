@@ -128,22 +128,14 @@
 
 				env.merge(removed)
 
+/obj/machinery/r_n_d/server/on_panel_toggled(mob/user)
+	icon_state = panel_open ? "server_o" : "server"
+
 /obj/machinery/r_n_d/server/attack_tool(obj/item/tool, mob/user)
 	if(..())
 		return TRUE
 
-	if(isscrewdriver(tool))
-		if(!opened)
-			opened = TRUE
-			icon_state = "server_o"
-		else
-			opened = FALSE
-			icon_state = "server"
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, opened)
-		return TRUE
-
-	if(opened && iscrowbar(tool))
+	if(panel_open && iscrowbar(tool))
 		griefProtection()
 		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
 		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)

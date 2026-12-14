@@ -16,7 +16,6 @@
 
 	var/secondsElectrified = 0
 	var/visible = TRUE
-	var/p_open = FALSE
 	var/operating = 0
 	var/autoclose = FALSE
 	var/glass = FALSE
@@ -59,7 +58,7 @@
 	//return
 
 /obj/machinery/door/Bumped(atom/AM)
-	if(p_open || operating)
+	if(panel_open || operating)
 		return
 	if(ismob(AM))
 		var/mob/M = AM
@@ -195,12 +194,12 @@
 /obj/machinery/door/proc/do_animate(animation)
 	switch(animation)
 		if("opening")
-			if(p_open)
+			if(panel_open)
 				flick("o_doorc0", src)
 			else
 				flick("doorc0", src)
 		if("closing")
-			if(p_open)
+			if(panel_open)
 				flick("o_doorc1", src)
 			else
 				flick("doorc1", src)

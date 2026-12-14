@@ -8,6 +8,8 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
 	var/busy = FALSE
 	var/hacked = FALSE
 	var/disabled = FALSE
@@ -16,7 +18,6 @@
 	var/hack_wire
 	var/disable_wire
 	var/shock_wire
-	var/opened = FALSE
 
 	var/obj/machinery/computer/rdconsole/linked_console
 
@@ -43,7 +44,7 @@
 /obj/machinery/r_n_d/attack_hand(mob/user)
 	if(shocked)
 		shock(user, 50)
-	if(opened)
+	if(panel_open)
 		var/dat
 		dat += "[name] Wires:<BR>"
 		for(var/wire in wires)

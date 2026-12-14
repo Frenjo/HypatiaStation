@@ -23,6 +23,8 @@
 
 	power_channel = ENVIRON
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
 	secondsElectrified = 0 //How many seconds remain until the door is no longer electrified. -1 if it is permanently electrified until someone fixes it.
 	autoclose = TRUE
 	normalspeed = TRUE
@@ -132,9 +134,9 @@
 			icon_state = "door_locked"
 		else
 			icon_state = "door_closed"
-		if(p_open || welded)
+		if(panel_open || welded)
 			overlays = list()
-			if(p_open)
+			if(panel_open)
 				add_overlay(mutable_appearance(icon, "panel_open"))
 			if(welded)
 				add_overlay(mutable_appearance(icon, "welded"))
@@ -146,14 +148,14 @@
 		if("opening")
 			if(isnotnull(overlays))
 				cut_overlays()
-			if(p_open)
+			if(panel_open)
 				flick("o_door_opening", src)
 			else
 				flick("door_opening", src)
 		if("closing")
 			if(isnotnull(overlays))
 				cut_overlays()
-			if(p_open)
+			if(panel_open)
 				flick("o_door_closing", src)
 			else
 				flick("door_closing", src)
