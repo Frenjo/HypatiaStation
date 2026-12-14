@@ -92,6 +92,10 @@
 	nutriment_factor = 2 * REAGENTS_METABOLISM
 	color = "#792300" // rgb: 121, 35, 0
 
+	condiment_name = "Soy Sauce"
+	condiment_desc = "A salty soy-based flavoring."
+	condiment_icon_state = "soysauce"
+
 /datum/reagent/ketchup
 	name = "Ketchup"
 	id = "ketchup"
@@ -101,6 +105,10 @@
 	nutriment_factor = 5 * REAGENTS_METABOLISM
 	color = "#731008" // rgb: 115, 16, 8
 
+	condiment_name = "Ketchup"
+	condiment_desc = "You feel more American already."
+	condiment_icon_state = "ketchup"
+
 /datum/reagent/capsaicin
 	name = "Capsaicin Oil"
 	id = "capsaicin"
@@ -109,6 +117,10 @@
 	reagent_state = REAGENT_LIQUID
 	custom_metabolism = FOOD_METABOLISM
 	color = "#B31008" // rgb: 179, 16, 8
+
+	condiment_name = "Hotsauce"
+	condiment_desc = "You can almost TASTE the stomach ulcers now!"
+	condiment_icon_state = "hotsauce"
 
 /datum/reagent/capsaicin/on_mob_life(mob/living/carbon/C)
 	if(!data["special"])
@@ -207,6 +219,10 @@
 	custom_metabolism = FOOD_METABOLISM
 	color = "#B31008" // rgb: 139, 166, 233
 
+	condiment_name = "Coldsauce"
+	condiment_desc = "Leaves the tongue numb in its passage."
+	condiment_icon_state = "coldsauce"
+
 /datum/reagent/frostoil/on_mob_life(mob/living/carbon/C)
 	if(!data["special"])
 		data["special"] = 1
@@ -242,6 +258,10 @@
 	overdose = REAGENTS_OVERDOSE
 	color = "#FFFFFF" // rgb: 255,255,255
 
+	condiment_name = "Salt Shaker"
+	condiment_desc = "Salt. From space oceans, presumably."
+	condiment_icon_state = "saltshakersmall"
+
 /datum/reagent/blackpepper
 	name = "Black Pepper"
 	id = "blackpepper"
@@ -249,6 +269,10 @@
 
 	reagent_state = REAGENT_SOLID
 	// no color (ie, black)
+
+	condiment_name = "Pepper Mill"
+	condiment_desc = "Often used to flavor food or make people sneeze."
+	condiment_icon_state = "peppermillsmall"
 
 /datum/reagent/coco
 	name = "Coco Powder"
@@ -346,6 +370,10 @@
 	nutriment_factor = 20 * REAGENTS_METABOLISM
 	color = "#302000" // rgb: 48, 32, 0
 
+	condiment_name = "Corn Oil"
+	condiment_desc = "A delicious oil used in cooking. Made from corn."
+	condiment_icon_state = "oliveoil"
+
 /datum/reagent/cornoil/reaction_turf(turf/open/T, volume)
 	if(!istype(T))
 		return
@@ -385,6 +413,10 @@
 	reagent_state = REAGENT_LIQUID
 	overdose = REAGENTS_OVERDOSE
 	color = "#365E30" // rgb: 54, 94, 48
+
+	condiment_name = "Universal Enzyme"
+	condiment_desc = "Used in cooking various dishes."
+	condiment_icon_state = "enzyme"
 
 /datum/reagent/dry_ramen
 	name = "Dry Ramen"

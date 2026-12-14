@@ -21,6 +21,11 @@
 	var/glass_desc = null
 	var/glass_icon_state = null
 
+	// How a condiment bottle looks, if this is the main reagent in one.
+	var/condiment_name = null
+	var/condiment_desc = null
+	var/condiment_icon_state = null
+
 /datum/reagent/Destroy() // This should only be called by the holder, so it's already handled clearing its references
 	holder = null
 	return ..()

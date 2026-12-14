@@ -82,57 +82,22 @@
 		to_chat(user, SPAN_INFO("You transfer [trans] units of the condiment to [target]."))
 
 /obj/item/reagent_holder/food/condiment/on_reagent_change()
-	if(icon_state == "saltshakersmall" || icon_state == "peppermillsmall")
-		return
-	if(length(reagents.reagent_list))
-		switch(reagents.get_master_reagent_id())
-			if("ketchup")
-				name = "Ketchup"
-				desc = "You feel more American already."
-				icon_state = "ketchup"
-			if("capsaicin")
-				name = "Hotsauce"
-				desc = "You can almost TASTE the stomach ulcers now!"
-				icon_state = "hotsauce"
-			if("enzyme")
-				name = "Universal Enzyme"
-				desc = "Used in cooking various dishes."
-				icon_state = "enzyme"
-			if("soysauce")
-				name = "Soy Sauce"
-				desc = "A salty soy-based flavoring."
-				icon_state = "soysauce"
-			if("frostoil")
-				name = "Coldsauce"
-				desc = "Leaves the tongue numb in its passage."
-				icon_state = "coldsauce"
-			if("sodiumchloride")
-				name = "Salt Shaker"
-				desc = "Salt. From space oceans, presumably."
-				icon_state = "saltshaker"
-			if("blackpepper")
-				name = "Pepper Mill"
-				desc = "Often used to flavor food or make people sneeze."
-				icon_state = "peppermillsmall"
-			if("cornoil")
-				name = "Corn Oil"
-				desc = "A delicious oil used in cooking. Made from corn."
-				icon_state = "oliveoil"
-			if("sugar")
-				name = "Sugar"
-				desc = "Tastey space sugar!"
-			else
-				name = "Misc Condiment Bottle"
-				if(length(reagents.reagent_list) == 1)
-					desc = "Looks like it is [reagents.get_master_reagent_name()], but you are not sure."
-				else
-					desc = "A mixture of various condiments. [reagents.get_master_reagent_name()] is one of them."
-				icon_state = "mixedcondiments"
-	else
-		icon_state = "emptycondiment"
+	var/datum/reagent/master = reagents.get_master_reagent()
+	if(isnull(master))
 		name = "Condiment Bottle"
 		desc = "An empty condiment bottle."
-		return
+		icon_state = "emptycondiment"
+	else if(master.condiment_icon_state)
+		name = master.condiment_name
+		desc = master.condiment_desc
+		icon_state = master.condiment_icon_state
+	else
+		name = "Misc Condiment Bottle"
+		if(length(reagents.reagent_list) == 1)
+			desc = "Looks like it is [master.name], but you are not sure."
+		else
+			desc = "A mixture of various condiments. [master.name] is one of them."
+		icon_state = "mixedcondiments"
 
 
 /obj/item/reagent_holder/food/condiment/enzyme
@@ -153,6 +118,9 @@
 	volume = 20
 	starting_reagents = alist(/datum/reagent/sodiumchloride = 20)
 
+/obj/item/reagent_holder/food/condiment/saltshaker/on_reagent_change()
+	return
+
 /obj/item/reagent_holder/food/condiment/peppermill
 	name = "Pepper Mill"
 	desc = "Often used to flavor food or make people sneeze."
@@ -161,3 +129,6 @@
 	amount_per_transfer_from_this = 1
 	volume = 20
 	starting_reagents = alist(/datum/reagent/blackpepper = 20)
+
+/obj/item/reagent_holder/food/condiment/peppermill/on_reagent_change()
+	return

@@ -408,6 +408,10 @@
 	reagent_state = REAGENT_SOLID
 	color = "#FFFFFF" // rgb: 255, 255, 255
 
+	condiment_name = "Sugar"
+	condiment_desc = "Tastey space sugar!"
+	condiment_icon_state = "sugar"
+
 /datum/reagent/sugar/on_mob_life(mob/living/carbon/C)
 	C.nutrition += 1 * REM
 	. = ..()
