@@ -2965,6 +2965,7 @@
 /obj/effect/decal/floor/coloured/blue{
 	dir = 1
 	},
+/obj/machinery/light,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "nl" = (
@@ -3304,6 +3305,7 @@
 /obj/item/storage/firstaid/adv,
 /obj/structure/table/reinforced,
 /obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "oJ" = (
@@ -10548,6 +10550,9 @@
 "Xy" = (
 /obj/machinery/vending/engivend,
 /obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "Xz" = (
@@ -33086,12 +33091,12 @@ qy
 pm
 qy
 pm
-ua
-ua
-ua
-ua
-ua
-ua
+pm
+pm
+pm
+pm
+pm
+pm
 ua
 ua
 ua
@@ -33343,11 +33348,11 @@ fA
 pm
 fA
 pm
-pm
-pm
-pm
-pm
-pm
+MD
+MD
+MD
+ff
+cX
 pm
 ua
 ua
@@ -33600,11 +33605,11 @@ jA
 pm
 xL
 pm
+XT
 MD
 MD
-MD
-ff
-cX
+Vc
+ji
 pm
 ua
 ua
@@ -33857,11 +33862,11 @@ aW
 uy
 NY
 pm
-XT
 MD
 MD
-Vc
-ji
+MD
+MD
+KI
 pm
 ua
 ua
@@ -34114,11 +34119,11 @@ fk
 OV
 Sv
 pm
-MD
-MD
-MD
-MD
-KI
+pm
+pm
+qd
+pm
+pm
 pm
 ua
 ua
@@ -34371,10 +34376,10 @@ xX
 Ki
 xX
 pm
-pm
-pm
-qd
-pm
+MD
+vT
+MD
+MD
 pm
 pm
 pm
@@ -34629,7 +34634,7 @@ Mu
 eD
 la
 MD
-vT
+MD
 MD
 fj
 pm
