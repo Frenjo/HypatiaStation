@@ -79,10 +79,6 @@
 	var/datum/reagent/master = get_master_reagent()
 	return master?.name
 
-/datum/reagents/proc/get_master_reagent_id()
-	var/datum/reagent/master = get_master_reagent()
-	return master?.id
-
 /datum/reagents/proc/trans_to(obj/target, amount = 1, multiplier = 1, preserve_data = 1)//if preserve_data=0, the reagents data will be lost. Usefull if you use data for some strange stuff and don't want it to be transferred.
 	if(isnull(target?.reagents) || total_volume <= 0)
 		return
