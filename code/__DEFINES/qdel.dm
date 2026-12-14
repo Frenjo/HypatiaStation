@@ -1,5 +1,6 @@
 // Used to determine if an object has been destroyed by qdel.
-#define GC_DESTROYED(X) isnull(X) || isnotnull(X.gc_destroyed)
+// The outer brackets are needed so that !GC_DESTROYED(X) negates the whole check, not just isnull(X).
+#define GC_DESTROYED(X) (isnull(X) || isnotnull(X.gc_destroyed))
 
 // This exists to simplify the many repeated lines of this that are littered throughout the codebase.
 #define QDEL_NULL(X) \

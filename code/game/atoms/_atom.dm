@@ -55,6 +55,11 @@ GLOBAL_GLOBL_LIST_INIT(global_map, null)
 
 	if(GC_DESTROYED(src))
 		CRASH("GC: -- [type] had initialise() called after qdel() --")
+	// The initialisation process checks this flag and won't call initialise() twice.
+	// If this is hit, something has called initialise() directly instead of going through the initialisation process.
+	if(HAS_ATOM_FLAGS(src, ATOM_FLAG_INITIALISED))
+		CRASH("[type] had initialise() called more than once.")
+	SET_ATOM_FLAGS(src, ATOM_FLAG_INITIALISED)
 	return INITIALISE_NORMAL
 
 /atom/proc/late_initialise()
