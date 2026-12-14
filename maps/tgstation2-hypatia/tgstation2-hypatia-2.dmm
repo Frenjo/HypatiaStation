@@ -1392,9 +1392,9 @@
 	pixel_y = 7
 	},
 /obj/item/pen{
-	pixel_x = 0;
 	pixel_y = 5
 	},
+/obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "fg" = (
@@ -1407,10 +1407,10 @@
 /area/space)
 "fj" = (
 /obj/structure/sign/securearea{
-	pixel_x = 0;
-	pixel_y = -31;
-	name = "COMMANDER ACCESS"
+	name = "COMMANDER ACCESS";
+	pixel_y = -31
 	},
+/obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "fk" = (
@@ -2182,6 +2182,7 @@
 /area/centcom/rescue_shuttle/two)
 "ji" = (
 /obj/machinery/computer/security,
+/obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "jj" = (
@@ -2207,8 +2208,8 @@
 	},
 /obj/effect/decal/floor/industrial/delivery,
 /obj/machinery/mech_bay_recharge_floor,
-/obj/mecha/combat/marauder/equipped,
-/turf/open/floor/tiled/grey,
+/obj/mecha/combat/gygax/dark/equipped,
+/turf/open/floor/plating/metal,
 /area/centcom/specops)
 "jp" = (
 /obj/effect/window_spawner/reinforced,
@@ -2263,6 +2264,7 @@
 /obj/structure/sign/greencross{
 	pixel_y = -32
 	},
+/obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "jF" = (
@@ -2483,6 +2485,11 @@
 /obj/structure/window/reinforced,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
+"kS" = (
+/obj/structure/table/reinforced,
+/obj/effect/decal/floor/industrial/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "kT" = (
 /obj/structure/closet/secure/bar,
 /turf/open/floor/tiled/white,
@@ -2514,10 +2521,10 @@
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
 "la" = (
-/obj/machinery/door/poddoor{
-	id = "ASSAULT";
-	name = "Assault Armor Storage Side Door"
+/obj/machinery/light{
+	dir = 1
 	},
+/obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "lc" = (
@@ -3135,7 +3142,7 @@
 "oe" = (
 /obj/machinery/door/poddoor{
 	id = "ASSAULT";
-	name = "Assault Armor Storage"
+	name = "Assault Armour Storage"
 	},
 /obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
@@ -3394,6 +3401,7 @@
 	name = "\improper ARMOURY";
 	pixel_y = 32
 	},
+/obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "oY" = (
@@ -3461,7 +3469,6 @@
 /turf/open/floor/tiled/dark,
 /area/centcom)
 "pj" = (
-/obj/effect/decal/floor/industrial/bot/vault,
 /obj/effect/decal/floor/industrial/warning/corner{
 	dir = 1
 	},
@@ -3660,6 +3667,7 @@
 	name = "Fire Director Station";
 	req_access = list(108)
 	},
+/obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "qe" = (
@@ -4050,6 +4058,13 @@
 /obj/machinery/light/small,
 /turf/open/floor/shuttle/red/vox,
 /area/shuttle/vox/start)
+"rY" = (
+/obj/effect/decal/floor/industrial/bot/vault,
+/obj/effect/decal/floor/industrial/warning/border{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "sa" = (
 /obj/effect/decal/floor/coloured/green,
 /turf/open/floor/holo{
@@ -4499,8 +4514,8 @@
 "ur" = (
 /obj/effect/decal/floor/industrial/delivery,
 /obj/machinery/mech_bay_recharge_floor,
-/obj/mecha/combat/marauder/seraph/equipped,
-/turf/open/floor/tiled/grey,
+/obj/mecha/combat/phazon/dark/equipped,
+/turf/open/floor/plating/metal,
 /area/centcom/specops)
 "ut" = (
 /obj/structure/table,
@@ -4661,10 +4676,11 @@
 /turf/open/floor/shuttle/white,
 /area/shuttle/syndicate/mercenary/start)
 "vf" = (
-/obj/structure/stool/bed/chair{
-	dir = 4
+/obj/effect/decal/floor/industrial/warning/corner,
+/turf/open/floor{
+	dir = 5;
+	icon_state = "vault"
 	},
-/turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "vg" = (
 /obj/machinery/door/poddoor{
@@ -4870,9 +4886,9 @@
 /area/shuttle/administration/centcom)
 "vT" = (
 /obj/structure/sign/securearea{
-	pixel_x = -32;
-	pixel_y = 0
+	pixel_x = -32
 	},
+/obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "vV" = (
@@ -5951,6 +5967,12 @@
 /obj/effect/decal/floor/industrial/warning/corner,
 /turf/open/floor/tiled/grey,
 /area/centcom)
+"Bl" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Bn" = (
 /turf/closed/wall/shuttle{
 	dir = 5;
@@ -6315,6 +6337,16 @@
 	},
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/administration/centcom)
+"De" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/effect/decal/floor/industrial/bot/vault,
+/obj/effect/decal/floor/industrial/warning/corner{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Df" = (
 /obj/item/storage/firstaid/regular{
 	pixel_x = 2;
@@ -6386,8 +6418,9 @@
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
 "Ds" = (
-/obj/effect/decal/cleanable/blood,
-/turf/closed/wall/reinforced/riveted,
+/obj/effect/decal/floor/industrial/loadingarea/vault,
+/obj/effect/decal/floor/industrial/warning/border,
+/turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "Dt" = (
 /obj/effect/decal/floor/coloured/red{
@@ -7680,6 +7713,7 @@
 /area/shuttle/escape/centcom)
 "Js" = (
 /obj/machinery/light,
+/obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "Jt" = (
@@ -7945,6 +7979,7 @@
 /obj/machinery/artillerycontrol{
 	desc = "We will bury them!"
 	},
+/obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "KK" = (
@@ -8580,7 +8615,7 @@
 /obj/effect/decal/floor/industrial/delivery,
 /obj/mecha/medical/odysseus/dark/equipped,
 /obj/machinery/mech_bay_recharge_floor,
-/turf/open/floor/tiled/grey,
+/turf/open/floor/plating/metal,
 /area/centcom/specops)
 "NO" = (
 /obj/effect/decal/floor/snow/gravel/corner{
@@ -8595,6 +8630,11 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/living)
+"NQ" = (
+/obj/effect/decal/floor/industrial/vault,
+/obj/machinery/portable_atmospherics/scrubber,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "NS" = (
 /obj/structure/stool/bed/chair,
 /turf/open/floor/beach/sand,
@@ -8728,6 +8768,12 @@
 "Ot" = (
 /turf/closed/wall/reinforced/riveted,
 /area/centcom/creed)
+"Ou" = (
+/obj/structure/stool/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Ox" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	frequency = 1331;
@@ -8834,7 +8880,7 @@
 /obj/mecha/working/ripley/firefighter,
 /obj/effect/decal/floor/industrial/delivery,
 /obj/machinery/mech_bay_recharge_floor,
-/turf/open/floor/tiled/grey,
+/turf/open/floor/plating/metal,
 /area/centcom/specops)
 "Pb" = (
 /obj/machinery/door/airlock/hatch{
@@ -9230,7 +9276,8 @@
 	},
 /area/enemy/syndicate/mothership)
 "QK" = (
-/obj/structure/stool/bed/chair{
+/obj/effect/decal/floor/industrial/bot/vault,
+/obj/effect/decal/floor/industrial/warning/corner{
 	dir = 8
 	},
 /turf/open/floor/tiled/dark,
@@ -9579,6 +9626,8 @@
 /obj/effect/decal/floor/industrial/loadingarea{
 	dir = 8
 	},
+/obj/item/mecha_equipment/tool/hydraulic_clamp/safety,
+/obj/item/mecha_equipment/weapon/energy/disabler/rigged,
 /turf/open/floor/tiled/grey,
 /area/centcom/specops)
 "Sw" = (
@@ -10099,6 +10148,7 @@
 /area/special/holodeck/source/basketball_court)
 "Vc" = (
 /obj/structure/stool/bed/chair/office/dark,
+/obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "Ve" = (
@@ -31545,7 +31595,7 @@ fA
 pm
 fA
 pm
-Dq
+fA
 pm
 fA
 pm
@@ -33352,7 +33402,7 @@ MD
 MD
 MD
 ff
-cX
+kS
 pm
 ua
 ua
@@ -33607,7 +33657,7 @@ xL
 pm
 XT
 MD
-MD
+Ce
 Vc
 ji
 pm
@@ -33864,7 +33914,7 @@ NY
 pm
 MD
 MD
-MD
+Ce
 MD
 KI
 pm
@@ -34374,12 +34424,12 @@ xX
 Ki
 xX
 Ki
-xX
+vf
 pm
-MD
+QK
 vT
-MD
-MD
+Ce
+Ce
 pm
 pm
 pm
@@ -34631,14 +34681,14 @@ ze
 ef
 eD
 Mu
-eD
-la
-MD
+Ds
+oe
+rY
 MD
 MD
 fj
 pm
-MD
+Ce
 nk
 pm
 ua
@@ -34890,12 +34940,12 @@ pm
 pm
 pm
 pm
-XT
+De
+Ce
 MD
-MD
-MD
+Ce
 eP
-MD
+Ce
 bR
 pm
 ua
@@ -35138,8 +35188,8 @@ ua
 ua
 ua
 pm
-eD
-Ce
+MD
+MD
 pj
 qD
 xy
@@ -35148,9 +35198,9 @@ Ce
 Ce
 pm
 pm
+Ce
 MD
-MD
-MD
+Ce
 pm
 pm
 pm
@@ -35402,10 +35452,10 @@ MD
 MD
 MD
 MD
-MD
+Ce
 HD
 pm
-MD
+Ce
 MD
 Js
 pm
@@ -35662,9 +35712,9 @@ sT
 Ce
 kz
 pm
+Ce
 MD
-MD
-MD
+Ce
 pm
 IW
 Ce
@@ -35919,9 +35969,9 @@ BB
 Ce
 NC
 pm
+Ce
 MD
-MD
-MD
+Ce
 pm
 IW
 Ce
@@ -36176,9 +36226,9 @@ BB
 Ce
 Ce
 om
+Ce
 MD
-MD
-MD
+Ce
 df
 Ce
 Ce
@@ -36690,7 +36740,7 @@ OE
 Ce
 Ce
 uK
-MD
+Ce
 MD
 Ce
 Ce
@@ -37206,10 +37256,10 @@ Eq
 pm
 Fy
 MD
-MD
-MD
+Ou
+Ou
 Ce
-RK
+Ce
 pm
 ua
 kE
@@ -37462,10 +37512,10 @@ DH
 Cg
 pm
 hB
-MD
-vf
-vf
-Ce
+JO
+cX
+cX
+pF
 Qc
 pm
 um
@@ -37976,10 +38026,10 @@ MD
 MD
 MD
 Ce
-JO
-cX
-cX
-pF
+MD
+Bl
+Bl
+MD
 sf
 HB
 rJ
@@ -38228,14 +38278,14 @@ pm
 qJ
 MD
 pm
-XT
+la
 Ce
 Ce
 Ce
 Ce
 MD
-QK
-QK
+MD
+MD
 MD
 MD
 pm
@@ -38485,7 +38535,7 @@ pm
 XT
 MD
 QB
-MD
+Ce
 lu
 TJ
 NX
@@ -38494,7 +38544,7 @@ hM
 BI
 MD
 MD
-MD
+NQ
 pm
 ua
 kE
@@ -38997,7 +39047,7 @@ Ch
 Ch
 pm
 pm
-Ds
+pm
 pm
 bQ
 Ce
@@ -39768,7 +39818,7 @@ Ch
 Ch
 Ch
 Ch
-Ch
+mv
 Ch
 pe
 Ce
@@ -52801,10 +52851,10 @@ Pf
 Pf
 Pf
 Pf
-ir
+XH
 Nu
-ir
-ir
+XH
+XH
 zx
 wh
 wh
@@ -53061,7 +53111,7 @@ RN
 RN
 RN
 RN
-ir
+XH
 qP
 NO
 NO
@@ -53318,13 +53368,13 @@ gI
 gI
 RN
 RN
-ir
-ir
+XH
+XH
 Pf
 Pf
 Pf
-ir
-ir
+XH
+XH
 wh
 wh
 wh
@@ -53575,13 +53625,13 @@ he
 Rl
 RN
 CL
-ir
+XH
 nu
 dc
 nu
 nu
 nu
-ir
+XH
 XH
 XH
 XH
@@ -53832,13 +53882,13 @@ Kl
 Kl
 RN
 RN
-ir
+XH
 AW
 AW
 sN
 AW
 AW
-ir
+XH
 ua
 ua
 ua
@@ -54095,7 +54145,7 @@ Gf
 Sb
 Gf
 JM
-ir
+XH
 ua
 ua
 ua
@@ -54339,20 +54389,20 @@ Qv
 se
 fz
 av
-ir
-ir
+XH
+XH
 WU
-ir
-ir
+XH
+XH
 Wg
-ir
-ir
-ir
-ir
-ir
-ir
-ir
-ir
+XH
+XH
+XH
+XH
+XH
+XH
+XH
+XH
 ua
 ua
 ua
@@ -54596,15 +54646,15 @@ Xj
 Xj
 wh
 av
-ir
+XH
 TC
 SF
 SF
-ir
+XH
 Ap
 Mg
 KZ
-ir
+XH
 ua
 ua
 ua
@@ -54853,15 +54903,15 @@ wh
 wh
 Qv
 XV
-ir
+XH
 EZ
 SF
 yG
-ir
+XH
 Ij
 Mg
 zB
-ir
+XH
 ua
 ua
 ua
@@ -55110,15 +55160,15 @@ Qv
 wh
 wh
 Qn
-ir
-ir
+XH
+XH
 bc
 Sx
-ir
-ir
+XH
+XH
 QD
 QD
-ir
+XH
 ua
 ua
 ua
@@ -55367,15 +55417,15 @@ wh
 wh
 Qv
 av
-ir
-ir
-ir
-ir
-ir
-ir
-ir
-ir
-ir
+XH
+XH
+XH
+XH
+XH
+XH
+XH
+XH
+XH
 ua
 ua
 ua
