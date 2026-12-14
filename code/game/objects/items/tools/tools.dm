@@ -173,11 +173,10 @@
 	var/status = 1					//Whether the welder is secured or unsecured (able to attach rods to it to make a flamethrower)
 	var/max_fuel = 20				//The max amount of fuel the welder can hold
 
-/obj/item/welding_torch/New()
-//	var/random_fuel = min(rand(10,20),max_fuel)
+/obj/item/welding_torch/initialise()
+	. = ..()
 	create_reagents(max_fuel)
 	reagents.add_reagent("fuel", max_fuel)
-	. = ..()
 
 /obj/item/welding_torch/get_examine_text(mob/user)
 	. = ..()

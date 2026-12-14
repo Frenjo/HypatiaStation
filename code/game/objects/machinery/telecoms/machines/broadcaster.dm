@@ -509,10 +509,9 @@
 		if(data == 3) // intercepted radio message
 			part_b_extra = " <i>(Intercepted)</i>"
 
-		// Creates a dummy radio headset for the sole purpose of using its icon.
-		var/static/obj/item/radio/headset/radio = new /obj/item/radio/headset()
-
-		var/part_b = "</span><b> [icon2html(radio, receive)]\[[freq_text]\][part_b_extra]</b> <span class='message'>" // Tweaked for security headsets -- TLE
+		// The headset icon, used directly rather than through a dummy headset object.
+		var/static/icon/headset_icon = icon('icons/obj/items/devices/radio.dmi')
+		var/part_b = "</span><b> [icon2html(headset_icon, receive, "headset")]\[[freq_text]\][part_b_extra]</b> <span class='message'>" // Tweaked for security headsets -- TLE
 		var/part_c = "</span></span>"
 
 		if(display_freq == FREQUENCY_SYNDICATE)
