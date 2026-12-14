@@ -259,6 +259,10 @@
 	nutriment_factor = 5 * REAGENTS_METABOLISM
 	color = "#302000" // rgb: 48, 32, 0
 
+	glass_name = "glass of cocoa powder"
+	glass_desc = "Tasty"
+	glass_icon_state = "chocolateglass"
+
 /datum/reagent/psilocybin
 	name = "Psilocybin"
 	id = "psilocybin"

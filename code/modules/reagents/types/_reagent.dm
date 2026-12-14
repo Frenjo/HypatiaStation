@@ -16,6 +16,11 @@
 	//var/list/viruses = list()
 	var/color = "#000000" // rgb: 0, 0, 0 (does not support alpha channels - yet!)
 
+	// How this reagent looks in a drinking glass, if it's the main reagent in one.
+	var/glass_name = null
+	var/glass_desc = null
+	var/glass_icon_state = null
+
 /datum/reagent/Destroy() // This should only be called by the holder, so it's already handled clearing its references
 	holder = null
 	return ..()

@@ -67,25 +67,21 @@
 	handle_reactions()
 	return total_transfered
 
-/datum/reagents/proc/get_master_reagent_name()
-	var/the_name = null
+// Returns the reagent with the largest volume.
+/datum/reagents/proc/get_master_reagent()
 	var/the_volume = 0
 	for_no_type_check(var/datum/reagent/A, reagent_list)
 		if(A.volume > the_volume)
 			the_volume = A.volume
-			the_name = A.name
+			. = A
 
-	return the_name
+/datum/reagents/proc/get_master_reagent_name()
+	var/datum/reagent/master = get_master_reagent()
+	return master?.name
 
 /datum/reagents/proc/get_master_reagent_id()
-	var/the_id = null
-	var/the_volume = 0
-	for_no_type_check(var/datum/reagent/A, reagent_list)
-		if(A.volume > the_volume)
-			the_volume = A.volume
-			the_id = A.id
-
-	return the_id
+	var/datum/reagent/master = get_master_reagent()
+	return master?.id
 
 /datum/reagents/proc/trans_to(obj/target, amount = 1, multiplier = 1, preserve_data = 1)//if preserve_data=0, the reagents data will be lost. Usefull if you use data for some strange stuff and don't want it to be transferred.
 	if(isnull(target?.reagents) || total_volume <= 0)

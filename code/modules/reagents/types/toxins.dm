@@ -318,6 +318,10 @@
 	overdose = REAGENTS_OVERDOSE / 2
 	color = "#664300" // rgb: 102, 67, 0
 
+	glass_name = "beer glass"
+	glass_desc = "A freezing pint of beer"
+	glass_icon_state = "beerglass"
+
 /datum/reagent/toxin/beer2/on_mob_life(mob/living/carbon/C)
 	if(!data["special"])
 		data["special"] = 1

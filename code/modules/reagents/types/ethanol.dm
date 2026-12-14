@@ -96,6 +96,10 @@
 
 	boozepwr = 1
 
+	glass_name = "beer glass"
+	glass_desc = "A freezing pint of beer"
+	glass_icon_state = "beerglass"
+
 /datum/reagent/ethanol/beer/on_mob_life(mob/living/carbon/C)
 	C.jitteriness = max(C.jitteriness - 3, 0)
 	. = ..()
@@ -112,6 +116,10 @@
 	adj_drowsy = -3
 	adj_sleepy = -2
 
+	glass_name = "glass of rr coffee liquor"
+	glass_desc = "DAMN, THIS THING LOOKS ROBUST"
+	glass_icon_state = "kahluaglass"
+
 /datum/reagent/ethanol/kahlua/on_mob_life(mob/living/carbon/C)
 	C.make_jittery(5)
 	. = ..()
@@ -125,6 +133,10 @@
 
 	boozepwr = 2
 	dizzy_adj = 4
+
+	glass_name = "glass of whiskey"
+	glass_desc = "The silky, smokey whiskey goodness inside the glass makes the drink look very classy."
+	glass_icon_state = "whiskeyglass"
 
 /datum/reagent/ethanol/specialwhiskey
 	name = "Special Blend Whiskey"
@@ -147,6 +159,10 @@
 
 	boozepwr = 2
 
+	glass_name = "glass of thirteen loko"
+	glass_desc = "This is a glass of Thirteen Loko, it appears to be of the highest quality. The drink, not the glass"
+	glass_icon_state = "thirteen_loko_glass"
+
 /datum/reagent/ethanol/thirteenloko/on_mob_life(mob/living/carbon/C)
 	C.drowsyness = max(0, C.drowsyness - 7)
 	if(C.bodytemperature > 310)
@@ -163,6 +179,10 @@
 
 	boozepwr = 2
 
+	glass_name = "glass of vodka"
+	glass_desc = "The glass contain wodka. Xynta."
+	glass_icon_state = "ginvodkaglass"
+
 /datum/reagent/ethanol/vodka/on_mob_life(mob/living/carbon/C)
 	C.radiation = max(C.radiation - 1, 0)
 	. = ..()
@@ -177,6 +197,10 @@
 
 	boozepwr = 1
 
+	glass_name = "glass of bilk"
+	glass_desc = "A brew of milk and beer. For those alcoholics who fear osteoporosis."
+	glass_icon_state = "glass_brown"
+
 /datum/reagent/ethanol/threemileisland
 	name = "Three Mile Island Iced Tea"
 	id = "threemileisland"
@@ -185,6 +209,10 @@
 	color = "#666340" // rgb: 102, 99, 64
 
 	boozepwr = 5
+
+	glass_name = "three mile island ice tea"
+	glass_desc = "A glass of this is sure to prevent a meltdown."
+	glass_icon_state = "threemileislandglass"
 
 /datum/reagent/ethanol/threemileisland/on_mob_life(mob/living/carbon/C)
 	C.druggy = max(C.druggy, 50)
@@ -200,6 +228,10 @@
 	boozepwr = 1
 	dizzy_adj = 3
 
+	glass_name = "glass of gin"
+	glass_desc = "A crystal clear glass of Griffeater gin."
+	glass_icon_state = "ginvodkaglass"
+
 /datum/reagent/ethanol/rum
 	name = "Rum"
 	id = "rum"
@@ -208,6 +240,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 1.5
+
+	glass_name = "glass of rum"
+	glass_desc = "Now you want to Pray for a pirate suit, don't you?"
+	glass_icon_state = "rumglass"
 
 /datum/reagent/ethanol/tequilla
 	name = "Tequila"
@@ -218,6 +254,10 @@
 
 	boozepwr = 2
 
+	glass_name = "glass of tequilla"
+	glass_desc = "Now all that's missing is the weird colored shades!"
+	glass_icon_state = "tequillaglass"
+
 /datum/reagent/ethanol/vermouth
 	name = "Vermouth"
 	id = "vermouth"
@@ -226,6 +266,10 @@
 	color = "#91FF91" // rgb: 145, 255, 145
 
 	boozepwr = 1.5
+
+	glass_name = "glass of vermouth"
+	glass_desc = "You wonder why you're even drinking this straight."
+	glass_icon_state = "vermouthglass"
 
 /datum/reagent/ethanol/wine
 	name = "Wine"
@@ -239,6 +283,10 @@
 	slur_start = 65			//amount absorbed after which mob starts slurring
 	confused_start = 145	//amount absorbed after which mob starts confusing directions
 
+	glass_name = "glass of wine"
+	glass_desc = "A very classy looking drink."
+	glass_icon_state = "wineglass"
+
 /datum/reagent/ethanol/cognac
 	name = "Cognac"
 	id = "cognac"
@@ -249,6 +297,10 @@
 	boozepwr = 1.5
 	dizzy_adj = 4
 	confused_start = 115	//amount absorbed after which mob starts confusing directions
+
+	glass_name = "glass of cognac"
+	glass_desc = "Damn, you feel like some kind of French aristocrat just by holding this."
+	glass_icon_state = "cognacglass"
 
 /datum/reagent/ethanol/hooch
 	name = "Hooch"
@@ -263,6 +315,10 @@
 	slur_start = 35			//amount absorbed after which mob starts slurring
 	confused_start = 90	//amount absorbed after which mob starts confusing directions
 
+	glass_name = "hooch"
+	glass_desc = "You've really hit rock bottom now... your liver packed its bags and left last night."
+	glass_icon_state = "glass_brown2"
+
 /datum/reagent/ethanol/ale
 	name = "Ale"
 	id = "ale"
@@ -271,6 +327,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 1
+
+	glass_name = "ale glass"
+	glass_desc = "A freezing pint of delicious Ale"
+	glass_icon_state = "aleglass"
 
 /datum/reagent/ethanol/absinthe
 	name = "Absinthe"
@@ -284,6 +344,10 @@
 	slur_start = 15
 	confused_start = 30
 
+	glass_name = "glass of absinthe"
+	glass_desc = "Wormwood, anise, oh my."
+	glass_icon_state = "absintheglass"
+
 /datum/reagent/ethanol/pwine
 	name = "Poison Wine"
 	id = "pwine"
@@ -295,6 +359,10 @@
 	dizzy_adj = 1
 	slur_start = 1
 	confused_start = 1
+
+	glass_name = "glass of ???"
+	glass_desc = "A black ichor with an oily purple sheer on top. Are you sure you should drink this?"
+	glass_icon_state = "pwineglass"
 
 /datum/reagent/ethanol/pwine/on_mob_life(mob/living/carbon/C)
 	C.druggy = max(C.druggy, 50)
@@ -376,6 +444,10 @@
 
 	boozepwr = 2
 
+	glass_name = "glass of sake"
+	glass_desc = "A glass of Sake."
+	glass_icon_state = "ginvodkaglass"
+
 /////////////////////////////////////////////////////////////////cocktail entities//////////////////////////////////////////////
 
 /datum/reagent/ethanol/goldschlager
@@ -387,6 +459,10 @@
 
 	boozepwr = 3
 
+	glass_name = "glass of goldschlager"
+	glass_desc = "100 proof that teen girls will drink anything with gold in it."
+	glass_icon_state = "ginvodkaglass"
+
 /datum/reagent/ethanol/patron
 	name = "Patron"
 	id = "patron"
@@ -395,6 +471,10 @@
 	color = "#585840" // rgb: 88, 88, 64
 
 	boozepwr = 1.5
+
+	glass_name = "glass of patron"
+	glass_desc = "Drinking patron in the bar, with all the subpar ladies."
+	glass_icon_state = "patronglass"
 
 /datum/reagent/ethanol/gintonic
 	name = "Gin and Tonic"
@@ -405,6 +485,10 @@
 
 	boozepwr = 1
 
+	glass_name = "gin and tonic"
+	glass_desc = "A mild but still great cocktail. Drink up, like a true Englishman."
+	glass_icon_state = "gintonicglass"
+
 /datum/reagent/ethanol/cuba_libre
 	name = "Cuba Libre"
 	id = "cubalibre"
@@ -413,6 +497,10 @@
 	color = "#3E1B00" // rgb: 62, 27, 0
 
 	boozepwr = 1.5
+
+	glass_name = "cuba libre"
+	glass_desc = "A classic mix of rum and cola."
+	glass_icon_state = "cubalibreglass"
 
 /datum/reagent/ethanol/whiskey_cola
 	name = "Whiskey Cola"
@@ -423,6 +511,10 @@
 
 	boozepwr = 2
 
+	glass_name = "whiskey cola"
+	glass_desc = "An innocent-looking mixture of cola and Whiskey. Delicious."
+	glass_icon_state = "whiskeycolaglass"
+
 /datum/reagent/ethanol/martini
 	name = "Classic Martini"
 	id = "martini"
@@ -431,6 +523,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 2
+
+	glass_name = "classic martini"
+	glass_desc = "Damn, the bartender even stirred it, not shook it."
+	glass_icon_state = "martiniglass"
 
 /datum/reagent/ethanol/vodkamartini
 	name = "Vodka Martini"
@@ -441,6 +537,10 @@
 
 	boozepwr = 4
 
+	glass_name = "vodka martini"
+	glass_desc = "A bastardisation of the classic martini. Still great."
+	glass_icon_state = "martiniglass"
+
 /datum/reagent/ethanol/white_russian
 	name = "White Russian"
 	id = "whiterussian"
@@ -449,6 +549,10 @@
 	color = "#A68340" // rgb: 166, 131, 64
 
 	boozepwr = 3
+
+	glass_name = "white russian"
+	glass_desc = "A very nice looking drink. But that's just, like, your opinion, man."
+	glass_icon_state = "whiterussianglass"
 
 /datum/reagent/ethanol/screwdrivercocktail
 	name = "Screwdriver"
@@ -459,6 +563,10 @@
 
 	boozepwr = 3
 
+	glass_name = "screwdriver"
+	glass_desc = "A simple, yet superb mixture of Vodka and orange juice. Just the thing for the tired engineer."
+	glass_icon_state = "screwdriverglass"
+
 /datum/reagent/ethanol/booger
 	name = "Booger"
 	id = "booger"
@@ -467,6 +575,10 @@
 	color = "#8CFF8C" // rgb: 140, 255, 140
 
 	boozepwr = 1.5
+
+	glass_name = "booger"
+	glass_desc = "Ewww..."
+	glass_icon_state = "booger"
 
 /datum/reagent/ethanol/bloody_mary
 	name = "Bloody Mary"
@@ -477,6 +589,10 @@
 
 	boozepwr = 3
 
+	glass_name = "bloody mary"
+	glass_desc = "Tomato juice, mixed with Vodka and a lil' bit of lime. Tastes like liquid murder."
+	glass_icon_state = "bloodymaryglass"
+
 /datum/reagent/ethanol/brave_bull
 	name = "Brave Bull"
 	id = "bravebull"
@@ -485,6 +601,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 3
+
+	glass_name = "brave bull"
+	glass_desc = "Tequilla and Coffee liquor, brought together in a mouthwatering mixture. Drink up."
+	glass_icon_state = "bravebullglass"
 
 /datum/reagent/ethanol/tequilla_sunrise
 	name = "Tequila Sunrise"
@@ -495,6 +615,10 @@
 
 	boozepwr = 2
 
+	glass_name = "tequilla sunrise"
+	glass_desc = "Oh great, now you feel nostalgic about sunrises back on Terra..."
+	glass_icon_state = "tequillasunriseglass"
+
 /datum/reagent/ethanol/toxins_special
 	name = "Toxins Special"
 	id = "toxinsspecial"
@@ -504,6 +628,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 5
+
+	glass_name = "toxins special"
+	glass_desc = "Whoah, this thing is on FIRE"
+	glass_icon_state = "toxinsspecialglass"
 
 /datum/reagent/ethanol/toxins_special/on_mob_life(mob/living/carbon/C)
 	if(C.bodytemperature < 330)
@@ -520,6 +648,10 @@
 
 	boozepwr = 4
 
+	glass_name = "beepsky smash"
+	glass_desc = "Heavy, hot and strong. Just like the Iron fist of the LAW."
+	glass_icon_state = "beepskysmashglass"
+
 /datum/reagent/ethanol/beepsky_smash/on_mob_life(mob/living/carbon/C)
 	C.Stun(2)
 	. = ..()
@@ -533,6 +665,10 @@
 
 	boozepwr = 2
 
+	glass_name = "irish cream"
+	glass_desc = "It's cream, mixed with whiskey. What else would you expect from the Irish?"
+	glass_icon_state = "irishcreamglass"
+
 /datum/reagent/ethanol/manly_dorf
 	name = "The Manly Dorf"
 	id = "manlydorf"
@@ -541,6 +677,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 2
+
+	glass_name = "the manly dorf"
+	glass_desc = "A manly concotion made from Ale and Beer. Intended for true men only."
+	glass_icon_state = "manlydorfglass"
 
 /datum/reagent/ethanol/longislandicedtea
 	name = "Long Island Iced Tea"
@@ -551,6 +691,10 @@
 
 	boozepwr = 4
 
+	glass_name = "long island iced tea"
+	glass_desc = "The liquor cabinet, brought together in a delicious mix. Intended for middle-aged alcoholic women only."
+	glass_icon_state = "longislandicedteaglass"
+
 /datum/reagent/ethanol/moonshine
 	name = "Moonshine"
 	id = "moonshine"
@@ -559,6 +703,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 4
+
+	glass_name = "moonshine"
+	glass_desc = "You've really hit rock bottom now... your liver packed its bags and left last night."
+	glass_icon_state = "glass_clear"
 
 /datum/reagent/ethanol/b52
 	name = "B-52"
@@ -569,6 +717,10 @@
 
 	boozepwr = 4
 
+	glass_name = "b-52"
+	glass_desc = "Kahlua, Irish Cream, and congac. You will get bombed."
+	glass_icon_state = "b52glass"
+
 /datum/reagent/ethanol/irishcoffee
 	name = "Irish Coffee"
 	id = "irishcoffee"
@@ -577,6 +729,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 3
+
+	glass_name = "irish coffee"
+	glass_desc = "Coffee and alcohol. More fun than a Mimosa to drink in the morning."
+	glass_icon_state = "irishcoffeeglass"
 
 /datum/reagent/ethanol/margarita
 	name = "Margarita"
@@ -587,6 +743,10 @@
 
 	boozepwr = 3
 
+	glass_name = "margarita"
+	glass_desc = "On the rocks with salt on the rim. Arriba~!"
+	glass_icon_state = "margaritaglass"
+
 /datum/reagent/ethanol/black_russian
 	name = "Black Russian"
 	id = "blackrussian"
@@ -595,6 +755,10 @@
 	color = "#360000" // rgb: 54, 0, 0
 
 	boozepwr = 3
+
+	glass_name = "black russian"
+	glass_desc = "For the lactose-intolerant. Still as classy as a White Russian."
+	glass_icon_state = "blackrussianglass"
 
 /datum/reagent/ethanol/manhattan
 	name = "Manhattan"
@@ -605,6 +769,10 @@
 
 	boozepwr = 3
 
+	glass_name = "manhattan"
+	glass_desc = "The Detective's undercover drink of choice. He never could stomach gin..."
+	glass_icon_state = "manhattanglass"
+
 /datum/reagent/ethanol/manhattan_proj
 	name = "Manhattan Project"
 	id = "manhattan_proj"
@@ -613,6 +781,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 5
+
+	glass_name = "manhattan project"
+	glass_desc = "A scienitst drink of choice, for thinking how to blow up the station."
+	glass_icon_state = "proj_manhattanglass"
 
 /datum/reagent/ethanol/manhattan_proj/on_mob_life(mob/living/carbon/C)
 	C.druggy = max(C.druggy, 30)
@@ -627,6 +799,10 @@
 
 	boozepwr = 3
 
+	glass_name = "whiskey soda"
+	glass_desc = "Ultimate refreshment."
+	glass_icon_state = "whiskeysodaglass2"
+
 /datum/reagent/ethanol/antifreeze
 	name = "Anti-freeze"
 	id = "antifreeze"
@@ -635,6 +811,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 4
+
+	glass_name = "anti-freeze"
+	glass_desc = "The ultimate refreshment."
+	glass_icon_state = "antifreeze"
 
 /datum/reagent/ethanol/antifreeze/on_mob_life(mob/living/carbon/C)
 	if(C.bodytemperature < 330)
@@ -650,6 +830,10 @@
 
 	boozepwr = 1.5
 
+	glass_name = "barefoot"
+	glass_desc = "Barefoot and pregnant"
+	glass_icon_state = "b&p"
+
 /datum/reagent/ethanol/snowwhite
 	name = "Snow White"
 	id = "snowwhite"
@@ -658,6 +842,10 @@
 	color = "#FFFFFF" // rgb: 255, 255, 255
 
 	boozepwr = 1.5
+
+	glass_name = "snow white"
+	glass_desc = "A cold refreshment."
+	glass_icon_state = "snowwhite"
 
 /datum/reagent/ethanol/melonliquor
 	name = "Melon Liquor"
@@ -668,6 +856,10 @@
 
 	boozepwr = 1
 
+	glass_name = "glass of melon liquor"
+	glass_desc = "A relatively sweet and fruity 46 proof liquor."
+	glass_icon_state = "emeraldglass"
+
 /datum/reagent/ethanol/bluecuracao
 	name = "Blue Curacao"
 	id = "bluecuracao"
@@ -676,6 +868,10 @@
 	color = "#0000CD" // rgb: 0, 0, 205
 
 	boozepwr = 1.5
+
+	glass_name = "glass of blue curacao"
+	glass_desc = "Exotically blue, fruity drink, distilled from oranges."
+	glass_icon_state = "curacaoglass"
 
 /datum/reagent/ethanol/suidream
 	name = "Sui Dream"
@@ -686,6 +882,10 @@
 
 	boozepwr = 0.5
 
+	glass_name = "sui dream"
+	glass_desc = "A froofy, fruity, and sweet mixed drink. Understanding the name only brings shame."
+	glass_icon_state = "sdreamglass"
+
 /datum/reagent/ethanol/demonsblood
 	name = "Demons Blood"
 	id = "demonsblood"
@@ -694,6 +894,10 @@
 	color = "#820000" // rgb: 130, 0, 0
 
 	boozepwr = 3
+
+	glass_name = "demons blood"
+	glass_desc = "Just looking at this thing makes the hair at the back of your neck stand up."
+	glass_icon_state = "demonsblood"
 
 /datum/reagent/ethanol/vodkatonic
 	name = "Vodka and Tonic"
@@ -706,6 +910,10 @@
 	dizzy_adj = 4
 	slurr_adj = 3
 
+	glass_name = "vodka and tonic"
+	glass_desc = "For when a gin and tonic isn't russian enough."
+	glass_icon_state = "vodkatonicglass"
+
 /datum/reagent/ethanol/ginfizz
 	name = "Gin Fizz"
 	id = "ginfizz"
@@ -717,6 +925,10 @@
 	dizzy_adj = 4
 	slurr_adj = 3
 
+	glass_name = "gin fizz"
+	glass_desc = "Refreshingly lemony, deliciously dry."
+	glass_icon_state = "ginfizzglass"
+
 /datum/reagent/ethanol/bahama_mama
 	name = "Bahama mama"
 	id = "bahama_mama"
@@ -725,6 +937,10 @@
 	color = "#FF7F3B" // rgb: 255, 127, 59
 
 	boozepwr = 2
+
+	glass_name = "bahama mama"
+	glass_desc = "Tropic cocktail"
+	glass_icon_state = "bahama_mama"
 
 /datum/reagent/ethanol/singulo
 	name = "Singulo"
@@ -737,6 +953,10 @@
 	dizzy_adj = 15
 	slurr_adj = 15
 
+	glass_name = "singulo"
+	glass_desc = "A bluespace beverage."
+	glass_icon_state = "singulo"
+
 /datum/reagent/ethanol/sbiten
 	name = "Sbiten"
 	id = "sbiten"
@@ -745,6 +965,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 3
+
+	glass_name = "sbiten"
+	glass_desc = "A spicy mix of Vodka and Spice. Very hot."
+	glass_icon_state = "sbitenglass"
 
 /datum/reagent/ethanol/sbiten/on_mob_life(mob/living/carbon/C)
 	if(C.bodytemperature < 360)
@@ -760,6 +984,10 @@
 
 	boozepwr = 3
 
+	glass_name = "devils kiss"
+	glass_desc = "Creepy time!"
+	glass_icon_state = "devilskiss"
+
 /datum/reagent/ethanol/red_mead
 	name = "Red Mead"
 	id = "red_mead"
@@ -768,6 +996,10 @@
 	color = "#C73C00" // rgb: 199, 60, 0
 
 	boozepwr = 1.5
+
+	glass_name = "red mead"
+	glass_desc = "A True Vikings Beverage, though its colour is strange."
+	glass_icon_state = "red_meadglass"
 
 /datum/reagent/ethanol/mead
 	name = "Mead"
@@ -780,6 +1012,10 @@
 
 	boozepwr = 1.5
 
+	glass_name = "mead"
+	glass_desc = "A Vikings Beverage, though a cheap one."
+	glass_icon_state = "meadglass"
+
 /datum/reagent/ethanol/iced_beer
 	name = "Iced Beer"
 	id = "iced_beer"
@@ -788,6 +1024,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 1
+
+	glass_name = "iced beer"
+	glass_desc = "A beer so frosty, the air around it freezes."
+	glass_icon_state = "iced_beerglass"
 
 /datum/reagent/ethanol/iced_beer/on_mob_life(mob/living/carbon/C)
 	if(C.bodytemperature > 270)
@@ -804,6 +1044,10 @@
 
 	boozepwr = 0.5
 
+	glass_name = "grog"
+	glass_desc = "A fine and cepa drink for Space."
+	glass_icon_state = "grogglass"
+
 /datum/reagent/ethanol/aloe
 	name = "Aloe"
 	id = "aloe"
@@ -812,6 +1056,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 3
+
+	glass_name = "aloe"
+	glass_desc = "Very, very, very good."
+	glass_icon_state = "aloe"
 
 /datum/reagent/ethanol/andalusia
 	name = "Andalusia"
@@ -822,6 +1070,10 @@
 
 	boozepwr = 3
 
+	glass_name = "andalusia"
+	glass_desc = "A nice, strange named drink."
+	glass_icon_state = "andalusia"
+
 /datum/reagent/ethanol/alliescocktail
 	name = "Allies Cocktail"
 	id = "alliescocktail"
@@ -830,6 +1082,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 2
+
+	glass_name = "allies cocktail"
+	glass_desc = "A drink made from your allies."
+	glass_icon_state = "alliescocktail"
 
 /datum/reagent/ethanol/acid_spit
 	name = "Acid Spit"
@@ -841,6 +1097,10 @@
 
 	boozepwr = 1.5
 
+	glass_name = "acid spit"
+	glass_desc = "A drink from NanoTrasen. Made from live aliens."
+	glass_icon_state = "acidspitglass"
+
 /datum/reagent/ethanol/amasec
 	name = "Amasec"
 	id = "amasec"
@@ -851,6 +1111,10 @@
 
 	boozepwr = 2
 
+	glass_name = "amasec"
+	glass_desc = "Always handy before COMBAT!!!"
+	glass_icon_state = "amasecglass"
+
 /datum/reagent/ethanol/changelingsting
 	name = "Changeling Sting"
 	id = "changelingsting"
@@ -858,6 +1122,10 @@
 	color = "#2E6671" // rgb: 46, 102, 113
 
 	boozepwr = 5
+
+	glass_name = "changeling sting"
+	glass_desc = "A stingy drink."
+	glass_icon_state = "changelingsting"
 
 /datum/reagent/ethanol/irishcarbomb
 	name = "Irish Car Bomb"
@@ -869,6 +1137,10 @@
 	boozepwr = 3
 	dizzy_adj = 5
 
+	glass_name = "irish car bomb"
+	glass_desc = "An irish car bomb."
+	glass_icon_state = "irishcarbomb"
+
 /datum/reagent/ethanol/syndicatebomb
 	name = "Syndicate Bomb"
 	id = "syndicatebomb"
@@ -878,6 +1150,10 @@
 
 	boozepwr = 5
 
+	glass_name = "syndicate bomb"
+	glass_desc = "A Syndicate bomb."
+	glass_icon_state = "syndicatebomb"
+
 /datum/reagent/ethanol/erikasurprise
 	name = "Erika Surprise"
 	id = "erikasurprise"
@@ -886,6 +1162,10 @@
 	color = "#2E6671" // rgb: 46, 102, 113
 
 	boozepwr = 3
+
+	glass_name = "erika surprise"
+	glass_desc = "The surprise is, it's green!"
+	glass_icon_state = "erikasurprise"
 
 /datum/reagent/ethanol/driestmartini
 	name = "Driest Martini"
@@ -897,6 +1177,10 @@
 
 	boozepwr = 4
 
+	glass_name = "driest martini"
+	glass_desc = "Only for the experienced. You think you see sand floating in the glass."
+	glass_icon_state = "driestmartiniglass"
+
 /datum/reagent/ethanol/bananahonk
 	name = "Banana Mama"
 	id = "bananahonk"
@@ -907,6 +1191,10 @@
 
 	boozepwr = 4
 
+	glass_name = "banana honk"
+	glass_desc = "A drink from Banana Heaven."
+	glass_icon_state = "bananahonkglass"
+
 /datum/reagent/ethanol/silencer
 	name = "Silencer"
 	id = "silencer"
@@ -916,6 +1204,10 @@
 	color = "#664300" // rgb: 102, 67, 0
 
 	boozepwr = 4
+
+	glass_name = "silencer"
+	glass_desc = "A drink from mime Heaven."
+	glass_icon_state = "silencerglass"
 
 /datum/reagent/ethanol/silencer/on_mob_life(mob/living/carbon/C)
 	if(!data["special"])
@@ -952,6 +1244,10 @@
 	reagent_state = REAGENT_LIQUID
 	color = "#666300" // rgb: 102, 99, 0
 
+	glass_name = "atomic bomb"
+	glass_desc = "NanoTrasen cannot take legal responsibility for your actions after imbibing."
+	glass_icon_state = "atomicbombglass"
+
 /datum/reagent/atomicbomb/on_mob_life(mob/living/carbon/C)
 	C.druggy = max(C.druggy, 50)
 	C.confused = max(C.confused + 2, 0)
@@ -978,6 +1274,10 @@
 	reagent_state = REAGENT_LIQUID
 	color = "#664300" // rgb: 102, 67, 0
 
+	glass_name = "pan-galactic gargle blaster"
+	glass_desc = "Does... does this mean that Arthur and Ford are on the station? Oh joy."
+	glass_icon_state = "gargleblasterglass"
+
 /datum/reagent/gargle_blaster/on_mob_life(mob/living/carbon/C)
 	if(!data["special"])
 		data["special"] = 1
@@ -1002,6 +1302,10 @@
 
 	reagent_state = REAGENT_LIQUID
 	color = "#2E2E61" // rgb: 46, 46, 97
+
+	glass_name = "neurotoxin"
+	glass_desc = "A drink that is guaranteed to knock you silly."
+	glass_icon_state = "neurotoxinglass"
 
 /datum/reagent/neurotoxin/on_mob_life(mob/living/carbon/C)
 	C.apply_effect(3, WEAKEN)
@@ -1028,6 +1332,10 @@
 
 	reagent_state = REAGENT_LIQUID
 	color = "#664300" // rgb: 102, 67, 0
+
+	glass_name = "hippie's delight"
+	glass_desc = "A drink enjoyed by people during the 1960's."
+	glass_icon_state = "hippiesdelightglass"
 
 /datum/reagent/hippies_delight/on_mob_life(mob/living/carbon/C)
 	C.druggy = max(C.druggy, 50)

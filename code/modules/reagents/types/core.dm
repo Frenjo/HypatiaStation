@@ -7,6 +7,10 @@
 	data = list("donor" = null, "viruses" = null, "blood_DNA" = null, "blood_type" = null, "resistances" = null, "trace_chem" = null, "antibodies" = null)
 	color = "#C80000" // rgb: 200, 0, 0
 
+	glass_name = "glass of tomato juice"
+	glass_desc = "Are you sure this is tomato juice?"
+	glass_icon_state = "glass_red"
+
 /datum/reagent/blood/reaction_mob(mob/M, method = TOUCH, volume)
 	var/datum/reagent/blood/self = src
 	qdel(src)
@@ -120,6 +124,10 @@
 	custom_metabolism = 0.01
 	color = "#0064C8" // rgb: 0, 100, 200
 
+	glass_name = "glass of water"
+	glass_desc = "The father of all refreshments."
+	glass_icon_state = "glass_clear"
+
 /datum/reagent/water/reaction_turf(turf/open/T, volume)
 	if(!istype(T))
 		return
@@ -185,6 +193,10 @@
 
 	custom_metabolism = 10 * REAGENTS_METABOLISM //high metabolism to prevent extended uncult rolls.
 	color = "#E0E8EF" // rgb: 224, 232, 239
+
+	glass_name = "glass of holy water"
+	glass_desc = "A glass of holy water."
+	glass_icon_state = "glass_clear"
 
 /datum/reagent/water/holy/on_mob_life(mob/living/carbon/C)
 	if(ishuman(C))
@@ -532,6 +544,10 @@
 	reagent_state = REAGENT_LIQUID
 	overdose = REAGENTS_OVERDOSE
 	color = "#660000" // rgb: 102, 0, 0
+
+	glass_name = "glass of welder fuel"
+	glass_desc = "Unless you are an industrial tool, this is probably not safe for consumption."
+	glass_icon_state = "dr_gibb_glass"
 
 /datum/reagent/fuel/reaction_obj(obj/O, volume)
 	var/turf/the_turf = GET_TURF(O)

@@ -35,6 +35,10 @@
 
 	color = "#E78108" // rgb: 231, 129, 8
 
+	glass_name = "glass of orange juice"
+	glass_desc = "Vitamins! Yay!"
+	glass_icon_state = "glass_orange"
+
 /datum/reagent/drink/orangejuice/on_mob_life(mob/living/carbon/C)
 	. = ..()
 	if(C.getOxyLoss() && prob(30))
@@ -46,6 +50,10 @@
 	description = "Tomatoes made into juice. What a waste of big, juicy tomatoes, huh?"
 
 	color = "#731008" // rgb: 115, 16, 8
+
+	glass_name = "glass of tomato juice"
+	glass_desc = "Are you sure this is tomato juice?"
+	glass_icon_state = "glass_red"
 
 /datum/reagent/drink/tomatojuice/on_mob_life(mob/living/carbon/C)
 	. = ..()
@@ -59,6 +67,10 @@
 
 	color = "#365E30" // rgb: 54, 94, 48
 
+	glass_name = "glass of lime juice"
+	glass_desc = "A glass of sweet-sour lime juice."
+	glass_icon_state = "glass_green"
+
 /datum/reagent/drink/limejuice/on_mob_life(mob/living/carbon/C)
 	. = ..()
 	if(C.getToxLoss() && prob(20))
@@ -70,6 +82,10 @@
 	description = "It is just like a carrot but without crunching."
 
 	color = "#973800" // rgb: 151, 56, 0
+
+	glass_name = "glass of carrot juice"
+	glass_desc = "It is just like a carrot but without crunching."
+	glass_icon_state = "carrotjuice"
 
 /datum/reagent/drink/carrotjuice/on_mob_life(mob/living/carbon/C)
 	. = ..()
@@ -92,12 +108,20 @@
 
 	color = "#990066" // rgb: 153, 0, 102
 
+	glass_name = "glass of berry juice"
+	glass_desc = "Berry juice. Or maybe its jam. Who cares?"
+	glass_icon_state = "berryjuice"
+
 /datum/reagent/drink/grapejuice
 	name = "Grape Juice"
 	id = "grapejuice"
 	description = "It's grrrrrape!"
 
 	color = "#863333" // rgb: 134, 51, 51
+
+	glass_name = "glass of grape juice"
+	glass_desc = "It's grrrrrape!"
+	glass_icon_state = "grapejuice"
 
 /datum/reagent/drink/grapesoda
 	name = "Grape Soda"
@@ -108,12 +132,20 @@
 
 	adj_drowsy = -3
 
+	glass_name = "can of grape soda"
+	glass_desc = "Looks like a delicious drank!"
+	glass_icon_state = "grapesoda"
+
 /datum/reagent/drink/poisonberryjuice
 	name = "Poison Berry Juice"
 	id = "poisonberryjuice"
 	description = "A tasty juice blended from various kinds of very deadly and toxic berries."
 
 	color = "#863353" // rgb: 134, 51, 83
+
+	glass_name = "glass of poison berry juice"
+	glass_desc = "A glass of deadly juice."
+	glass_icon_state = "poisonberryjuice"
 
 /datum/reagent/drink/poisonberryjuice/on_mob_life(mob/living/carbon/C)
 	. = ..()
@@ -133,6 +165,10 @@
 
 	color = "#863333" // rgb: 175, 175, 0
 
+	glass_name = "glass of lemonjuice"
+	glass_desc = "Sour..."
+	glass_icon_state = "lemonglass"
+
 /datum/reagent/drink/banana
 	name = "Banana Juice"
 	id = "banana"
@@ -140,10 +176,18 @@
 
 	color = "#863333" // rgb: 175, 175, 0
 
+	glass_name = "glass of banana juice"
+	glass_desc = "The raw essence of a banana. HONK"
+	glass_icon_state = "banana"
+
 /datum/reagent/drink/nothing
 	name = "Nothing"
 	id = "nothing"
 	description = "Absolutely nothing."
+
+	glass_name = "nothing"
+	glass_desc = "Absolutely nothing."
+	glass_icon_state = "nothing"
 
 /datum/reagent/drink/potato_juice
 	name = "Potato Juice"
@@ -160,6 +204,10 @@
 
 	color = "#DFDFDF" // rgb: 223, 223, 223
 
+	glass_name = "glass of milk"
+	glass_desc = "White and nutritious goodness!"
+	glass_icon_state = "glass_white"
+
 /datum/reagent/drink/milk/on_mob_life(mob/living/carbon/C)
 	if(C.getBruteLoss() && prob(20))
 		C.heal_organ_damage(1, 0)
@@ -173,6 +221,10 @@
 
 	color = "#DFDFC7" // rgb: 223, 223, 199
 
+	glass_name = "glass of soy milk"
+	glass_desc = "White and nutritious soy goodness!"
+	glass_icon_state = "glass_white"
+
 /datum/reagent/drink/milk/cream
 	name = "Cream"
 	id = "cream"
@@ -180,12 +232,20 @@
 
 	color = "#DFD7AF" // rgb: 223, 215, 175
 
+	glass_name = "glass of cream"
+	glass_desc = "Ewwww..."
+	glass_icon_state = "glass_white"
+
 /datum/reagent/drink/grenadine
 	name = "Grenadine Syrup"
 	id = "grenadine"
 	description = "Made in the modern day with proper pomegranate substitute. Who uses real fruit, anyways?"
 
 	color = "#FF004F" // rgb: 255, 0, 79
+
+	glass_name = "glass of grenadine syrup"
+	glass_desc = "Sweet and tangy, a bar syrup used to add colour or flavor to drinks."
+	glass_icon_state = "grenadineglass"
 
 /datum/reagent/drink/hot_coco
 	name = "Hot Chocolate"
@@ -196,6 +256,10 @@
 	color = "#403010" // rgb: 64, 48, 16
 
 	adj_temp = 5
+
+	glass_name = "glass of chocolate"
+	glass_desc = "Tasty"
+	glass_icon_state = "chocolateglass"
 
 /datum/reagent/drink/coffee
 	name = "Coffee"
@@ -209,6 +273,10 @@
 	adj_drowsy = -3
 	adj_sleepy = -2
 	adj_temp = 25
+
+	glass_name = "glass of coffee"
+	glass_desc = "Don't drop it, or you'll send scalding liquid and glass shards everywhere."
+	glass_icon_state = "glass_brown"
 
 /datum/reagent/drink/coffee/on_mob_life(mob/living/carbon/C)
 	. = ..()
@@ -225,6 +293,10 @@
 
 	adj_temp = -5
 
+	glass_name = "iced coffee"
+	glass_desc = "A drink to perk you up and refresh you!"
+	glass_icon_state = "icedcoffeeglass"
+
 /datum/reagent/drink/coffee/soy_latte
 	name = "Soy Latte"
 	id = "soy_latte"
@@ -234,6 +306,10 @@
 
 	adj_sleepy = 0
 	adj_temp = 5
+
+	glass_name = "soy latte"
+	glass_desc = "A nice and refrshing beverage while you are reading."
+	glass_icon_state = "soy_latte"
 
 /datum/reagent/drink/coffee/soy_latte/on_mob_life(mob/living/carbon/C)
 	. = ..()
@@ -250,6 +326,10 @@
 
 	adj_sleepy = 0
 	adj_temp = 5
+
+	glass_name = "cafe latte"
+	glass_desc = "A nice, strong and refreshing beverage while you are reading."
+	glass_icon_state = "cafe_latte"
 
 /datum/reagent/drink/coffee/cafe_latte/on_mob_life(mob/living/carbon/C)
 	. = ..()
@@ -283,6 +363,10 @@
 
 	adj_temp = -5
 
+	glass_name = "iced tea"
+	glass_desc = "No relation to a certain rap artist/ actor."
+	glass_icon_state = "icedteaglass"
+
 /datum/reagent/drink/cold
 	name = "Cold drink"
 
@@ -299,6 +383,10 @@
 	adj_drowsy = -3
 	adj_sleepy = -2
 
+	glass_name = "glass of tonic water"
+	glass_desc = "Quinine tastes funny, but at least it'll keep that Space Malaria away."
+	glass_icon_state = "glass_clear"
+
 /datum/reagent/drink/cold/sodawater
 	name = "Soda Water"
 	id = "sodawater"
@@ -309,6 +397,10 @@
 	adj_dizzy = -5
 	adj_drowsy = -3
 
+	glass_name = "glass of soda water"
+	glass_desc = "Soda water. Why not make a scotch and soda?"
+	glass_icon_state = "glass_clear"
+
 /datum/reagent/drink/cold/ice
 	name = "Ice"
 	id = "ice"
@@ -316,6 +408,10 @@
 
 	reagent_state = REAGENT_SOLID
 	color = "#619494" // rgb: 97, 148, 148
+
+	glass_name = "glass of ice"
+	glass_desc = "Generally, you're supposed to put something else in there too..."
+	glass_icon_state = "iceglass"
 
 /datum/reagent/drink/cold/space_cola
 	name = "Space Cola"
@@ -327,6 +423,10 @@
 
 	adj_drowsy = -3
 
+	glass_name = "glass of space cola"
+	glass_desc = "A glass of refreshing Space Cola"
+	glass_icon_state = "glass_brown"
+
 /datum/reagent/drink/cold/nuka_cola
 	name = "Nuka Cola"
 	id = "nuka_cola"
@@ -335,6 +435,10 @@
 	color = "#100800" // rgb: 16, 8, 0
 
 	adj_sleepy = -2
+
+	glass_name = "nuka cola"
+	glass_desc = "Don't cry, Don't raise your eye, It's only nuclear wasteland"
+	glass_icon_state = "nuka_colaglass"
 
 /datum/reagent/drink/coffee/nuka_cola/on_mob_life(mob/living/carbon/C)
 	C.make_jittery(20)
@@ -353,6 +457,10 @@
 	adj_drowsy = -7
 	adj_sleepy = -1
 
+	glass_name = "glass of space mountain wind"
+	glass_desc = "Space Mountain Wind. As you know, there are no mountains in space, only wind."
+	glass_icon_state = "Space_mountain_wind_glass"
+
 /datum/reagent/drink/cold/dr_gibb
 	name = "Dr. Gibb"
 	id = "dr_gibb"
@@ -362,6 +470,10 @@
 
 	adj_drowsy = -6
 
+	glass_name = "glass of dr. gibb"
+	glass_desc = "Dr. Gibb. Not as dangerous as the name might imply."
+	glass_icon_state = "dr_gibb_glass"
+
 /datum/reagent/drink/cold/space_up
 	name = "Space-Up"
 	id = "space_up"
@@ -370,6 +482,10 @@
 	color = "#202800" // rgb: 32, 40, 0
 
 	adj_temp = -8
+
+	glass_name = "glass of space-up"
+	glass_desc = "Space-up. It helps keep your cool."
+	glass_icon_state = "space-up_glass"
 
 /datum/reagent/drink/cold/lemon_lime
 	name = "Lemon Lime"
@@ -387,12 +503,20 @@
 
 	color = "#FFFF00" // rgb: 255, 255, 0
 
+	glass_name = "lemonade"
+	glass_desc = "Oh the nostalgia..."
+	glass_icon_state = "lemonadeglass"
+
 /datum/reagent/drink/cold/kiraspecial
 	name = "Kira Special"
 	description = "Long live the guy who everyone had mistaken for a girl. Baka!"
 	id = "kiraspecial"
 
 	color = "#CCCC99" // rgb: 204, 204, 153
+
+	glass_name = "kira special"
+	glass_desc = "Long live the guy who everyone had mistaken for a girl. Baka!"
+	glass_icon_state = "kiraspecial"
 
 /datum/reagent/drink/cold/brownstar
 	name = "Brown Star"
@@ -403,6 +527,10 @@
 
 	adj_temp = - 2
 
+	glass_name = "brown star"
+	glass_desc = "It's not what it sounds like..."
+	glass_icon_state = "brownstar"
+
 /datum/reagent/drink/cold/milkshake
 	name = "Milkshake"
 	description = "Glorious brainfreezing mixture."
@@ -411,6 +539,10 @@
 	custom_metabolism = FOOD_METABOLISM
 	color = "#AEE5E4" // rgb" 174, 229, 228
 	adj_temp = -9
+
+	glass_name = "milkshake"
+	glass_desc = "Glorious brainfreezing mixture."
+	glass_icon_state = "milkshake"
 
 /datum/reagent/drink/cold/milkshake/on_mob_life(mob/living/carbon/C)
 	if(!data["special"])
@@ -441,6 +573,10 @@
 
 	color = "#485000" // rgb:72, 080, 0
 
+	glass_name = "rewriter"
+	glass_desc = "The secret of the sanctuary of the Libarian..."
+	glass_icon_state = "rewriter"
+
 /datum/reagent/drink/cold/rewriter/on_mob_life(mob/living/carbon/C)
 	. = ..()
 	C.make_jittery(5)
@@ -454,6 +590,10 @@
 	custom_metabolism = FOOD_METABOLISM
 	nutriment_factor = FOOD_METABOLISM
 	color = "#FF8CFF" // rgb: 255, 140, 255
+
+	glass_name = "doctor's delight"
+	glass_desc = "A healthy mixture of juices, guaranteed to keep you healthy until the next toolboxing takes place."
+	glass_icon_state = "doctorsdelightglass"
 
 /datum/reagent/doctor_delight/on_mob_life(mob/living/carbon/C)
 	if(C.getOxyLoss() && prob(50))
