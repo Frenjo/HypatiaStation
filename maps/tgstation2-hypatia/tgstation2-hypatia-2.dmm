@@ -40,6 +40,15 @@
 	icon_state = "grimy"
 	},
 /area/special/holodeck/source/meeting_hall)
+"aj" = (
+/obj/effect/decal/floor/coloured/red{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/centcom)
 "ak" = (
 /turf/closed/wall/shuttle{
 	icon_state = "swallc2inv"
@@ -80,6 +89,12 @@
 	},
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/centcom/rescue_shuttle/one)
+"at" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/plating/metal,
+/area/centcom/shuttle_dock/supply)
 "au" = (
 /obj/structure/rack,
 /obj/item/gun/dartgun/vox/raider,
@@ -172,6 +187,9 @@
 /obj/structure/stool/bed/chair{
 	dir = 4
 	},
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/open/floor/wood,
 /area/centcom/living)
 "aL" = (
@@ -212,11 +230,14 @@
 /turf/open/floor/shuttle/white,
 /area/shuttle/syndicate/mercenary/start)
 "aS" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "1"
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor{
+	dir = 5;
+	icon_state = "vault"
+	},
+/area/centcom)
 "aT" = (
 /obj/structure/window/reinforced,
 /obj/structure/shuttle/engine/heater{
@@ -261,11 +282,12 @@
 /turf/open/floor/shuttle/red/brig,
 /area/shuttle/vox/start)
 "ba" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "11"
+/obj/effect/decal/floor/coloured/green{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/obj/machinery/light,
+/turf/open/floor/tiled/grey,
+/area/centcom/control)
 "bb" = (
 /turf/closed/wall/shuttle/corner/exterior/white/ne,
 /area/centcom/rescue_shuttle/one)
@@ -408,11 +430,11 @@
 /turf/open/floor/plating/metal,
 /area/centcom/shuttle_dock/supply)
 "bx" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "19"
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/shuttle/purple,
+/area/special/alien)
 "by" = (
 /obj/item/radio/intercom{
 	broadcasting = 1;
@@ -506,6 +528,22 @@
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
+"bR" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/box/flashbangs,
+/obj/item/flash,
+/obj/item/melee/baton,
+/obj/item/handcuffs,
+/obj/item/clothing/glasses/sunglasses/sechud,
+/obj/item/aicard,
+/obj/item/pinpointer/advanced,
+/obj/item/megaphone,
+/obj/effect/decal/floor/industrial/vault,
+/obj/effect/decal/floor/coloured/blue{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "bT" = (
 /obj/structure/stool,
 /turf/open/floor/shuttle/blue,
@@ -546,14 +584,14 @@
 	dir = 8
 	},
 /turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/area/centcom)
 "cb" = (
 /obj/machinery/door/poddoor{
 	id = "thunderdomehea";
 	name = "Heavy Supply"
 	},
 /turf/open/floor/tiled/dark,
-/area/centcom/tdome)
+/area/centcom)
 "cc" = (
 /obj/structure/table,
 /obj/item/lighter/zippo,
@@ -588,7 +626,7 @@
 	name = "General Supply"
 	},
 /turf/open/floor/tiled/dark,
-/area/centcom/tdome)
+/area/centcom)
 "cj" = (
 /obj/machinery/computer/scan_consolenew,
 /turf/open/floor/shuttle/white,
@@ -609,7 +647,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "cn" = (
 /obj/structure/holostool,
 /turf/open/floor/holo{
@@ -971,11 +1009,10 @@
 /turf/open/floor/plating/metal,
 /area/centcom/shuttle_dock/ferry)
 "dG" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "17"
-	},
-/turf/space,
-/area/space)
+/obj/effect/decal/floor/coloured/green,
+/obj/machinery/light,
+/turf/open/floor/tiled/grey,
+/area/centcom)
 "dH" = (
 /obj/machinery/door/airlock/hatch/maintenance{
 	req_access = list(101)
@@ -1118,13 +1155,25 @@
 /obj/item/storage/fancy/crayons,
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/holding)
+"ej" = (
+/obj/effect/decal/floor/coloured/red{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor{
+	dir = 5;
+	icon_state = "vault"
+	},
+/area/centcom)
 "ek" = (
 /obj/structure/rack,
 /obj/item/clothing/under/color/green,
 /obj/item/clothing/shoes/brown,
 /obj/item/melee/energy/axe,
 /turf/open/floor/tiled/dark,
-/area/centcom/tdome)
+/area/centcom)
 "el" = (
 /obj/machinery/librarycomp,
 /obj/structure/table/reinforced{
@@ -1297,6 +1346,10 @@
 	},
 /turf/open/floor/plating/metal,
 /area/centcom/shuttle_dock/administration)
+"eX" = (
+/obj/machinery/light,
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
 "eY" = (
 /obj/effect/decal/floor/coloured/red{
 	dir = 1
@@ -1329,11 +1382,21 @@
 /turf/open/floor/shuttle/white,
 /area/shuttle/syndicate/mercenary/start)
 "fe" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "24"
+/obj/machinery/light,
+/turf/open/floor/grass,
+/area/centcom/specops)
+"ff" = (
+/obj/structure/table/reinforced,
+/obj/item/paper_bin{
+	pixel_x = -4;
+	pixel_y = 7
 	},
-/turf/space,
-/area/space)
+/obj/item/pen{
+	pixel_y = 5
+	},
+/obj/effect/decal/floor/industrial/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "fg" = (
 /obj/item/cash/c1000,
 /obj/item/cash/c500,
@@ -1342,6 +1405,14 @@
 "fi" = (
 /turf/closed/wall/shuttle/corner/exterior/white/ne,
 /area/space)
+"fj" = (
+/obj/structure/sign/securearea{
+	name = "COMMANDER ACCESS";
+	pixel_y = -31
+	},
+/obj/effect/decal/floor/industrial/bot/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "fk" = (
 /obj/effect/decal/floor/industrial/loadingarea{
 	dir = 8
@@ -1356,7 +1427,13 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
+"fn" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/centcom/shuttle_dock/arrival)
 "fr" = (
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/two)
@@ -1401,11 +1478,12 @@
 	},
 /area/shuttle/escape/centcom)
 "fC" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "23"
+/obj/structure/window/reinforced,
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "fE" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -1494,13 +1572,14 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "gf" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "14"
+/obj/structure/closet/alien,
+/obj/machinery/light{
+	dir = 8
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/shuttle/purple,
+/area/special/alien)
 "gl" = (
 /obj/structure/holostool,
 /turf/open/floor/holo{
@@ -1522,7 +1601,7 @@
 /obj/item/clothing/head/helmet/swat,
 /obj/item/gun/energy/laser,
 /turf/open/floor/tiled/dark,
-/area/centcom/tdome)
+/area/centcom)
 "gq" = (
 /turf/closed/wall/shuttle{
 	dir = 5;
@@ -1530,11 +1609,9 @@
 	},
 /area/shuttle/syndicate/mercenary/start)
 "gr" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "12"
-	},
-/turf/space,
-/area/space)
+/obj/machinery/light/small,
+/turf/open/floor/tiled/grey,
+/area/centcom/solitary)
 "gu" = (
 /obj/machinery/door/airlock/external{
 	name = "Shuttle Airlock";
@@ -1620,6 +1697,10 @@
 	icon_state = "bar"
 	},
 /area/centcom/living)
+"gO" = (
+/obj/machinery/light,
+/turf/open/floor/tiled/white,
+/area/centcom/control)
 "gR" = (
 /turf/closed/wall/reinforced/riveted{
 	desc = "Why it no open!";
@@ -1733,6 +1814,12 @@
 	icon_state = "floor"
 	},
 /area/special/holodeck/source/boxing_court)
+"hv" = (
+/obj/machinery/vending/coffee,
+/obj/effect/decal/floor/coloured/green,
+/obj/machinery/light,
+/turf/open/floor/tiled/grey,
+/area/centcom)
 "hw" = (
 /turf/closed/wall/shuttle/corner/exterior/inverted/ne,
 /area/shuttle/specops/centcom)
@@ -1816,6 +1903,14 @@
 /obj/item/roller,
 /turf/open/floor/shuttle/white,
 /area/shuttle/escape/centcom)
+"hM" = (
+/obj/machinery/portable_atmospherics/canister/air,
+/obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "hN" = (
 /turf/open/floor/wood,
 /area/centcom/living)
@@ -1874,6 +1969,16 @@
 	icon_state = "floor"
 	},
 /area/special/holodeck/source/thunderdome_court)
+"if" = (
+/obj/structure/rack,
+/obj/item/clothing/under/color/red,
+/obj/item/clothing/shoes/brown,
+/obj/item/clothing/suit/armor/vest,
+/obj/item/clothing/head/helmet/swat,
+/obj/item/gun/energy/laser,
+/obj/machinery/light,
+/turf/open/floor/tiled/dark,
+/area/centcom)
 "ig" = (
 /obj/structure/shuttle/engine/propulsion/burst/right,
 /turf/open/floor/plating/metal/shuttle,
@@ -1905,6 +2010,11 @@
 	icon_state = "carpetside"
 	},
 /area/centcom/control)
+"ir" = (
+/turf/closed/wall/shuttle{
+	icon_state = "wall3"
+	},
+/area/enemy/syndicate/mothership)
 "is" = (
 /obj/structure/table/reinforced,
 /obj/item/pda/captain,
@@ -1934,6 +2044,13 @@
 "iz" = (
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/one)
+"iA" = (
+/obj/structure/stool{
+	pixel_y = 8
+	},
+/obj/machinery/light,
+/turf/open/floor/tiled/cafeteria,
+/area/centcom/holding)
 "iD" = (
 /obj/structure/window/plasmareinforced{
 	dir = 4
@@ -2020,6 +2137,19 @@
 /obj/item/flashlight/lamp,
 /turf/open/floor/linoleum,
 /area/enemy/wizard_station)
+"ja" = (
+/obj/structure/rack,
+/obj/item/clothing/under/color/green,
+/obj/item/clothing/shoes/brown,
+/obj/item/clothing/suit/armor/tdome/green,
+/obj/item/clothing/head/helmet/thunderdome,
+/obj/item/melee/baton,
+/obj/item/melee/energy/sword/green,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom)
 "jd" = (
 /obj/structure/table,
 /obj/machinery/juicer{
@@ -2050,6 +2180,11 @@
 	},
 /turf/open/floor/plating/metal/shuttle,
 /area/centcom/rescue_shuttle/two)
+"ji" = (
+/obj/machinery/computer/security,
+/obj/effect/decal/floor/industrial/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "jj" = (
 /obj/machinery/atm{
 	pixel_y = 24
@@ -2066,6 +2201,16 @@
 /obj/machinery/vending/cigarette,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/administration/centcom)
+"jn" = (
+/obj/machinery/camera{
+	c_tag = "Assault Armor North";
+	network = list("ERT")
+	},
+/obj/effect/decal/floor/industrial/delivery,
+/obj/machinery/mech_bay_recharge_floor,
+/obj/mecha/combat/gygax/dark/equipped,
+/turf/open/floor/plating/metal,
+/area/centcom/specops)
 "jp" = (
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal/shuttle,
@@ -2114,6 +2259,13 @@
 	name = "Launch Bay #1"
 	},
 /turf/open/floor/plating/metal,
+/area/centcom/specops)
+"jC" = (
+/obj/structure/sign/greencross{
+	pixel_y = -32
+	},
+/obj/effect/decal/floor/industrial/bot/vault,
+/turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "jF" = (
 /obj/structure/window/reinforced{
@@ -2225,7 +2377,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "ki" = (
 /turf/open/floor/carpet,
 /area/centcom/control)
@@ -2249,6 +2401,15 @@
 /obj/machinery/teleporter/station,
 /turf/open/floor/reinforced,
 /area/centcom/control)
+"kq" = (
+/obj/effect/decal/floor/coloured/green{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/centcom)
 "kv" = (
 /obj/item/clothing/head/collectable/xenom,
 /obj/item/clothing/head/chicken,
@@ -2324,10 +2485,15 @@
 /obj/structure/window/reinforced,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
+"kS" = (
+/obj/structure/table/reinforced,
+/obj/effect/decal/floor/industrial/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "kT" = (
 /obj/structure/closet/secure/bar,
 /turf/open/floor/tiled/white,
-/area/centcom/tdome)
+/area/centcom)
 "kU" = (
 /obj/effect/landmark{
 	name = "Syndicate-Commando"
@@ -2354,6 +2520,13 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
+"la" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/effect/decal/floor/industrial/bot/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "lc" = (
 /obj/structure/mirror{
 	pixel_y = -32
@@ -2476,7 +2649,7 @@
 /turf/open/floor{
 	icon_state = "redyellowfull"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "lG" = (
 /obj/structure/flora/grass/green,
 /turf/open/floor/holo{
@@ -2567,6 +2740,13 @@
 /obj/item/storage/box,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
+"md" = (
+/obj/structure/table/reinforced,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/centcom/control)
 "mf" = (
 /obj/structure/table,
 /obj/machinery/door_control{
@@ -2654,6 +2834,12 @@
 /obj/effect/decal/floor/industrial/bot,
 /turf/open/floor/tiled/grey,
 /area/centcom)
+"mG" = (
+/obj/effect/decal/floor/industrial/warning/border{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "mH" = (
 /obj/machinery/light{
 	dir = 4
@@ -2709,14 +2895,13 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "mT" = (
-/obj/structure/rack,
-/obj/item/clothing/head/helmet/space/rig/ert/commander,
-/obj/item/clothing/suit/space/rig/ert/commander,
-/obj/effect/decal/floor/industrial/vault,
-/turf/open/floor/tiled/dark,
-/area/centcom/specops)
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/tiled/grey,
+/area/centcom/shuttle_dock/arrival)
 "mU" = (
 /obj/structure/stool{
 	pixel_y = 8
@@ -2780,11 +2965,16 @@
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/shuttle/escape/centcom)
 "nk" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "21"
+/obj/structure/rack,
+/obj/item/clothing/head/helmet/space/rig/ert/commander,
+/obj/item/clothing/suit/space/rig/ert/commander,
+/obj/effect/decal/floor/industrial/vault,
+/obj/effect/decal/floor/coloured/blue{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/obj/machinery/light,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "nl" = (
 /obj/structure/stool/bed/chair{
 	dir = 4
@@ -2805,6 +2995,12 @@
 /obj/effect/mapping_helper/airlock/lock,
 /turf/open/floor/plating/metal/shuttle,
 /area/centcom/rescue_shuttle/one)
+"no" = (
+/obj/machinery/light/small,
+/turf/open/floor{
+	icon_state = "platingdmg3"
+	},
+/area/centcom/solitary)
 "nt" = (
 /obj/machinery/door/poddoor{
 	density = 0;
@@ -2830,6 +3026,12 @@
 	tag = "icon-beach (SOUTHWEST)"
 	},
 /area/special/holodeck/source/beach)
+"nx" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/shuttle/purple,
+/area/special/alien)
 "ny" = (
 /obj/structure/shuttle/engine/heater,
 /obj/structure/window/reinforced{
@@ -2917,6 +3119,7 @@
 	},
 /area/centcom/tdome/admin)
 "nU" = (
+/obj/machinery/light/small,
 /turf/open/floor{
 	icon_state = "floorgrime"
 	},
@@ -2939,7 +3142,7 @@
 "oe" = (
 /obj/machinery/door/poddoor{
 	id = "ASSAULT";
-	name = "Assault Armor Storage"
+	name = "Assault Armour Storage"
 	},
 /obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
@@ -2975,6 +3178,7 @@
 /obj/structure/closet/secure/medical/anaesthetic{
 	pixel_x = 5
 	},
+/obj/machinery/light,
 /turf/open/floor/tiled/white,
 /area/centcom/test)
 "om" = (
@@ -2986,19 +3190,11 @@
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "oo" = (
-/obj/structure/table/reinforced,
-/obj/item/storage/box/flashbangs,
-/obj/item/flash,
-/obj/item/melee/baton,
-/obj/item/handcuffs,
-/obj/item/clothing/glasses/sunglasses/sechud,
-/obj/item/aicard,
-/obj/item/pinpointer/advanced,
-/obj/item/megaphone,
-/obj/effect/decal/floor/industrial/vault,
-/obj/effect/decal/floor/coloured/blue,
-/turf/open/floor/tiled/dark,
-/area/centcom/specops)
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/tiled/freezer,
+/area/centcom/holding)
 "or" = (
 /turf/closed/wall/reinforced/riveted,
 /area/centcom/control)
@@ -3062,6 +3258,12 @@
 	icon_state = "carpetside"
 	},
 /area/centcom/control)
+"oD" = (
+/obj/machinery/light,
+/turf/open/floor{
+	icon_state = "carpetside"
+	},
+/area/centcom/control)
 "oE" = (
 /obj/machinery/door/airlock/glass/command{
 	name = "Cockpit";
@@ -3069,6 +3271,19 @@
 	},
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
+"oF" = (
+/obj/structure/rack,
+/obj/item/clothing/under/color/red,
+/obj/item/clothing/shoes/brown,
+/obj/item/clothing/suit/armor/tdome/red,
+/obj/item/clothing/head/helmet/thunderdome,
+/obj/item/melee/baton,
+/obj/item/melee/energy/sword/red,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom)
 "oG" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1331;
@@ -3097,6 +3312,7 @@
 /obj/item/storage/firstaid/adv,
 /obj/structure/table/reinforced,
 /obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "oJ" = (
@@ -3135,12 +3351,21 @@
 	},
 /area/centcom/tdome/observation)
 "oO" = (
-/obj/machinery/door/airlock/centcom{
-	name = "General Access";
-	req_access = list(101)
+/obj/machinery/light{
+	dir = 4
 	},
-/turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/turf/open/floor/plating/metal,
+/area/centcom/shuttle_dock/administration)
+"oP" = (
+/obj/structure/rack,
+/obj/item/clothing/under/color/green,
+/obj/item/clothing/shoes/brown,
+/obj/item/melee/energy/axe,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom)
 "oQ" = (
 /turf/open/floor/holo{
 	icon_state = "grimy"
@@ -3205,6 +3430,19 @@
 	icon_state = "platingdmg1"
 	},
 /area/centcom/solitary)
+"pe" = (
+/obj/effect/landmark{
+	name = "Response Team"
+	},
+/obj/effect/landmark{
+	name = "Commando"
+	},
+/obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "pf" = (
 /obj/machinery/computer/pod{
 	id = "NTrasen";
@@ -3220,8 +3458,17 @@
 	icon_state = "floor"
 	},
 /area/special/holodeck/source/empty_court)
+"ph" = (
+/obj/structure/rack,
+/obj/item/clothing/under/color/green,
+/obj/item/clothing/shoes/brown,
+/obj/item/clothing/suit/armor/vest,
+/obj/item/clothing/head/helmet/swat,
+/obj/item/gun/energy/laser,
+/obj/machinery/light,
+/turf/open/floor/tiled/dark,
+/area/centcom)
 "pj" = (
-/obj/effect/decal/floor/industrial/bot/vault,
 /obj/effect/decal/floor/industrial/warning/corner{
 	dir = 1
 	},
@@ -3262,6 +3509,11 @@
 /obj/effect/decal/floor/coloured/green/corner,
 /turf/open/floor/tiled/grey,
 /area/centcom)
+"pz" = (
+/obj/structure/table/reinforced,
+/obj/machinery/light,
+/turf/open/floor/tiled/grey,
+/area/centcom/control)
 "pA" = (
 /turf/closed/wall/shuttle/corner/exterior/inverted/ne,
 /area/shuttle/administration/centcom)
@@ -3350,7 +3602,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "pS" = (
 /obj/structure/rack,
 /obj/item/gun/grenadelauncher,
@@ -3370,12 +3622,23 @@
 	icon_state = "swall14"
 	},
 /area/shuttle/transport/centcom)
-"pY" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "33"
+"pW" = (
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/centcom/living)
+"pY" = (
+/obj/structure/stool/bed/chair/office/dark{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/carpet,
+/area/centcom/living)
 "pZ" = (
 /obj/effect/decal/floor/industrial/warning/border{
 	dir = 8
@@ -3399,6 +3662,14 @@
 	},
 /turf/open/floor/tiled/freezer,
 /area/enemy/wizard_station)
+"qd" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Fire Director Station";
+	req_access = list(108)
+	},
+/obj/effect/decal/floor/industrial/bot/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "qe" = (
 /obj/machinery/door/window/eastleft{
 	name = "Security Desk";
@@ -3444,7 +3715,7 @@
 /area/centcom/test)
 "qq" = (
 /turf/open/floor/tiled/white,
-/area/centcom/tdome)
+/area/centcom)
 "qr" = (
 /obj/structure/stool/bed/chair{
 	dir = 4
@@ -3469,14 +3740,10 @@
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/centcom/rescue_shuttle/two)
 "qy" = (
-/obj/machinery/camera{
-	c_tag = "Assault Armor North";
-	network = list("ERT")
+/obj/machinery/light{
+	dir = 1
 	},
-/obj/mecha/combat/gygax/dark/equipped,
-/obj/effect/decal/floor/industrial/delivery,
-/obj/machinery/mech_bay_recharge_floor,
-/turf/open/floor/tiled/grey,
+/turf/open/floor/plating/metal,
 /area/centcom/specops)
 "qz" = (
 /obj/effect/decal/floor/coloured/green,
@@ -3484,7 +3751,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "qB" = (
 /turf/closed/wall/reinforced/riveted{
 	icon = 'icons/turf/walls/mineral.dmi';
@@ -3559,6 +3826,15 @@
 	icon_state = "plasma14"
 	},
 /area/special/alien)
+"qP" = (
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 5
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
 "qR" = (
 /obj/structure/shuttle/engine/propulsion/left,
 /turf/open/floor/plating/metal/shuttle/airless,
@@ -3569,6 +3845,13 @@
 	},
 /turf/closed/wall/reinforced/riveted,
 /area/space)
+"qU" = (
+/obj/structure/table,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/centcom/living)
 "qV" = (
 /obj/item/camera,
 /turf/open/floor{
@@ -3622,11 +3905,12 @@
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/two)
 "ri" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "30"
+/obj/machinery/light,
+/turf/open/floor/beach/sand{
+	icon_state = "seashallow";
+	tag = "icon-seashallow"
 	},
-/turf/space,
-/area/space)
+/area/centcom/holding)
 "rj" = (
 /obj/machinery/door/poddoor{
 	name = "Shuttle Bay Exterior Blast Door";
@@ -3677,7 +3961,7 @@
 	},
 /obj/structure/table,
 /turf/open/floor/tiled/white,
-/area/centcom/tdome)
+/area/centcom)
 "rC" = (
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Shuttle";
@@ -3705,6 +3989,14 @@
 /obj/effect/decal/floor/industrial/loadingarea,
 /turf/open/floor/tiled/grey,
 /area/centcom/specops)
+"rM" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor{
+	icon_state = "redbluefull"
+	},
+/area/centcom/tdome/observation)
 "rO" = (
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/control)
@@ -3766,6 +4058,13 @@
 /obj/machinery/light/small,
 /turf/open/floor/shuttle/red/vox,
 /area/shuttle/vox/start)
+"rY" = (
+/obj/effect/decal/floor/industrial/bot/vault,
+/obj/effect/decal/floor/industrial/warning/border{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "sa" = (
 /obj/effect/decal/floor/coloured/green,
 /turf/open/floor/holo{
@@ -3780,7 +4079,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "se" = (
 /obj/structure/flora/bush,
 /turf/open/floor/plating/snow,
@@ -3843,7 +4142,7 @@
 "sp" = (
 /obj/effect/decal/floor/coloured/red,
 /turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/area/centcom)
 "ss" = (
 /obj/structure/flora/ausbushes/grassybush,
 /obj/effect/decal/floor/siding/wood/border{
@@ -3944,7 +4243,7 @@
 	dir = 8
 	},
 /turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/area/centcom)
 "sN" = (
 /obj/effect/landmark{
 	name = "Syndicate-Spawn"
@@ -3969,6 +4268,9 @@
 /area/shuttle/vox/start)
 "sS" = (
 /obj/machinery/telecoms/relay/preset/centcom,
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/open/floor/linoleum,
 /area/centcom/creed)
 "sT" = (
@@ -4035,11 +4337,9 @@
 /turf/open/floor/shuttle/red/vox,
 /area/shuttle/vox/start)
 "tq" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "6"
-	},
-/turf/space,
-/area/space)
+/obj/machinery/light,
+/turf/open/floor/grass,
+/area/centcom)
 "tr" = (
 /turf/closed/wall/reinforced/riveted{
 	icon = 'icons/turf/walls/mineral.dmi';
@@ -4079,6 +4379,15 @@
 "tA" = (
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/shuttle/escape/centcom)
+"tB" = (
+/obj/structure/stool/bed/chair{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/carpet,
+/area/centcom/control)
 "tC" = (
 /obj/machinery/computer/card,
 /turf/open/floor/shuttle/red,
@@ -4087,6 +4396,7 @@
 /turf/open/floor/tiled/dark,
 /area/enemy/syndicate/mothership)
 "tH" = (
+/obj/machinery/light/small,
 /turf/open/floor{
 	icon_state = "floorscorched2"
 	},
@@ -4102,6 +4412,12 @@
 	icon_state = "carpetside"
 	},
 /area/centcom/control)
+"tL" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/tiled/freezer,
+/area/centcom/living)
 "tM" = (
 /obj/machinery/door/window/southright,
 /obj/structure/window/reinforced{
@@ -4195,11 +4511,17 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
+"ur" = (
+/obj/effect/decal/floor/industrial/delivery,
+/obj/machinery/mech_bay_recharge_floor,
+/obj/mecha/combat/phazon/dark/equipped,
+/turf/open/floor/plating/metal,
+/area/centcom/specops)
 "ut" = (
 /obj/structure/table,
 /obj/machinery/microwave,
 /turf/open/floor/tiled/white,
-/area/centcom/tdome)
+/area/centcom)
 "uu" = (
 /obj/structure/stool/bed/chair{
 	dir = 1
@@ -4290,12 +4612,19 @@
 	icon_state = "swall13inv"
 	},
 /area/shuttle/administration/centcom)
+"uP" = (
+/obj/machinery/light,
+/turf/open/floor/tiled/dark,
+/area/centcom/control)
 "uQ" = (
 /obj/effect/decal/floor/coloured/green{
 	dir = 8
 	},
 /obj/effect/decal/floor/industrial/warning/corner{
 	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
@@ -4307,7 +4636,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "uT" = (
 /turf/closed/wall/shuttle/corner/interior/white/nw{
 	icon_state = "swall_plating"
@@ -4333,11 +4662,9 @@
 	},
 /area/shuttle/vox/start)
 "uZ" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "13"
-	},
-/turf/space,
-/area/space)
+/obj/machinery/light,
+/turf/open/floor/grass,
+/area/centcom/living)
 "va" = (
 /turf/open/floor{
 	icon_state = "asteroid6";
@@ -4349,10 +4676,11 @@
 /turf/open/floor/shuttle/white,
 /area/shuttle/syndicate/mercenary/start)
 "vf" = (
-/obj/structure/stool/bed/chair{
-	dir = 4
+/obj/effect/decal/floor/industrial/warning/corner,
+/turf/open/floor{
+	dir = 5;
+	icon_state = "vault"
 	},
-/turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "vg" = (
 /obj/machinery/door/poddoor{
@@ -4431,6 +4759,7 @@
 "vq" = (
 /obj/structure/table/reinforced,
 /obj/item/stamp/centcom,
+/obj/machinery/light,
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
 "vr" = (
@@ -4510,11 +4839,14 @@
 /obj/effect/decal/floor/coloured/green{
 	dir = 4
 	},
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/open/floor{
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "vH" = (
 /obj/structure/holostool,
 /turf/open/floor/holo{
@@ -4527,6 +4859,11 @@
 	icon_state = "swall12"
 	},
 /area/space)
+"vK" = (
+/obj/effect/decal/cleanable/blood,
+/obj/machinery/light/small,
+/turf/open/floor/tiled/grey,
+/area/centcom/solitary)
 "vM" = (
 /turf/closed/wall/shuttle/corner/exterior/white/ne,
 /area/shuttle/transport/centcom)
@@ -4547,6 +4884,13 @@
 	},
 /turf/open/floor/shuttle/white,
 /area/shuttle/administration/centcom)
+"vT" = (
+/obj/structure/sign/securearea{
+	pixel_x = -32
+	},
+/obj/effect/decal/floor/industrial/bot/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "vV" = (
 /obj/machinery/portable_atmospherics/canister/oxygen,
 /turf/open/floor/plating/metal/shuttle,
@@ -4708,12 +5052,26 @@
 	},
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/one)
-"wS" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "7"
+"wP" = (
+/obj/machinery/light/small{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/dark,
+/area/enemy/syndicate/mothership)
+"wS" = (
+/obj/structure/table,
+/obj/item/reagent_holder/food/drinks/cans/beer,
+/obj/item/reagent_holder/food/drinks/cans/beer,
+/obj/item/reagent_holder/food/drinks/cans/beer,
+/obj/item/lighter/zippo,
+/obj/item/storage/fancy/cigarettes,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor{
+	icon_state = "redbluefull"
+	},
+/area/centcom/tdome/observation)
 "wV" = (
 /turf/open/floor{
 	icon_state = "panelscorched"
@@ -4750,7 +5108,7 @@
 /turf/open/floor{
 	icon_state = "redbluefull"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "xh" = (
 /turf/closed/wall/shuttle/corner/interior/white/ne,
 /area/shuttle/transport/centcom)
@@ -4822,7 +5180,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "xv" = (
 /obj/structure/window/basic{
 	dir = 1
@@ -4941,11 +5299,12 @@
 /turf/open/floor/shuttle/white,
 /area/centcom/rescue_shuttle/two)
 "xO" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "10"
+/obj/machinery/light,
+/turf/open/floor{
+	dir = 5;
+	icon_state = "vault"
 	},
-/turf/space,
-/area/space)
+/area/centcom)
 "xS" = (
 /obj/item/pickaxe,
 /obj/item/storage/firstaid/toxin,
@@ -5029,10 +5388,16 @@
 "yj" = (
 /obj/machinery/door/window/westright,
 /turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/area/centcom)
 "yk" = (
 /turf/closed/wall/shuttle/corner/interior/white/ne,
 /area/centcom/rescue_shuttle/one)
+"ym" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/reinforced,
+/area/centcom/control)
 "yn" = (
 /turf/open/floor/holo{
 	dir = 5;
@@ -5107,6 +5472,11 @@
 /obj/effect/decal/floor/chapel/red,
 /turf/open/floor/tiled/dark_chapel,
 /area/shuttle/administration/centcom)
+"yG" = (
+/obj/structure/closet/crate/freezer,
+/obj/machinery/light,
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/syndicate/mothership)
 "yK" = (
 /turf/closed/wall/shuttle/corner/interior/inverted/sw{
 	icon_state = "swall_inv_floor4"
@@ -5142,7 +5512,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "yV" = (
 /obj/structure/table/reinforced,
 /obj/item/flash,
@@ -5169,11 +5539,12 @@
 /turf/open/floor/shuttle/blue,
 /area/shuttle/transport/centcom)
 "zc" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "25"
+/obj/effect/decal/floor/industrial/warning/border,
+/obj/machinery/light{
+	dir = 4
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/grey,
+/area/centcom)
 "ze" = (
 /obj/effect/decal/floor/industrial/loadingarea/vault{
 	dir = 4
@@ -5210,11 +5581,14 @@
 /turf/open/floor/tiled/grey,
 /area/centcom)
 "zn" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "2"
+/obj/machinery/light{
+	dir = 4
 	},
-/turf/space,
-/area/space)
+/turf/open/floor{
+	dir = 5;
+	icon_state = "vault"
+	},
+/area/centcom)
 "zr" = (
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/living)
@@ -5261,12 +5635,16 @@
 /obj/effect/decal/floor/industrial/bot,
 /turf/open/floor/tiled/grey,
 /area/centcom/specops)
+"zB" = (
+/obj/machinery/light,
+/turf/open/floor/tiled/freezer,
+/area/enemy/syndicate/mothership)
 "zD" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "4"
+/obj/machinery/light{
+	dir = 8
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/grass,
+/area/centcom)
 "zE" = (
 /obj/structure/shuttle/engine/propulsion,
 /turf/open/floor/plating/metal/shuttle,
@@ -5338,6 +5716,18 @@
 	},
 /turf/open/floor/tiled/freezer,
 /area/centcom/living)
+"zY" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor{
+	dir = 4;
+	icon_state = "carpetside"
+	},
+/area/centcom/control)
 "zZ" = (
 /turf/open/floor/holo/burnmix,
 /area/special/holodeck/source/burn_test)
@@ -5558,11 +5948,11 @@
 /turf/open/floor/tiled/grey,
 /area/centcom/shuttle_dock/emergency)
 "Bd" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "9"
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/plating/metal,
+/area/centcom/shuttle_dock/administration)
 "Bg" = (
 /obj/machinery/robotics_fabricator/robotic,
 /turf/open/floor/shuttle/yellow,
@@ -5577,6 +5967,12 @@
 /obj/effect/decal/floor/industrial/warning/corner,
 /turf/open/floor/tiled/grey,
 /area/centcom)
+"Bl" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Bn" = (
 /turf/closed/wall/shuttle{
 	dir = 5;
@@ -5657,6 +6053,12 @@
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
+"BJ" = (
+/obj/machinery/light/small,
+/turf/open/floor{
+	icon_state = "panelscorched"
+	},
+/area/centcom/solitary)
 "BN" = (
 /turf/open/floor/beach/sand{
 	icon_state = "beachcorner";
@@ -5683,6 +6085,12 @@
 "BU" = (
 /obj/effect/decal/floor/snow/gravel/corner{
 	dir = 5
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"BV" = (
+/obj/machinery/light{
+	dir = 1
 	},
 /turf/open/floor/plating/snow,
 /area/enemy/syndicate/mothership)
@@ -5787,6 +6195,11 @@
 	},
 /turf/open/floor/shuttle/yellow,
 /area/centcom/rescue_shuttle/two)
+"Cs" = (
+/obj/effect/decal/floor/industrial/vault,
+/obj/machinery/portable_atmospherics/canister/oxygen,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Ct" = (
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
@@ -5854,6 +6267,12 @@
 /obj/item/reagent_holder/food/drinks/shaker,
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/living)
+"CL" = (
+/obj/machinery/light,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
 "CO" = (
 /obj/structure/rack,
 /obj/item/clothing/under/color/green,
@@ -5862,7 +6281,7 @@
 /obj/item/clothing/head/helmet/swat,
 /obj/item/gun/energy/laser,
 /turf/open/floor/tiled/dark,
-/area/centcom/tdome)
+/area/centcom)
 "CP" = (
 /obj/structure/stool/bed/chair{
 	dir = 1
@@ -5918,6 +6337,16 @@
 	},
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/administration/centcom)
+"De" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/effect/decal/floor/industrial/bot/vault,
+/obj/effect/decal/floor/industrial/warning/corner{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Df" = (
 /obj/item/storage/firstaid/regular{
 	pixel_x = 2;
@@ -5957,11 +6386,11 @@
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/two)
 "Dm" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "16"
+/obj/machinery/light,
+/turf/open/floor{
+	icon_state = "redyellowfull"
 	},
-/turf/space,
-/area/space)
+/area/centcom/tdome/admin)
 "Do" = (
 /turf/closed/wall/shuttle/corner/exterior/white/ne,
 /area/shuttle/escape/centcom)
@@ -5988,12 +6417,17 @@
 	},
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
+"Ds" = (
+/obj/effect/decal/floor/industrial/loadingarea/vault,
+/obj/effect/decal/floor/industrial/warning/border,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Dt" = (
 /obj/effect/decal/floor/coloured/red{
 	dir = 10
 	},
 /turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/area/centcom)
 "Du" = (
 /obj/structure/stool/bed/chair{
 	dir = 4
@@ -6063,7 +6497,7 @@
 	dir = 4
 	},
 /turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/area/centcom)
 "DH" = (
 /obj/structure/table/reinforced,
 /obj/item/multitool,
@@ -6274,6 +6708,12 @@
 /obj/machinery/vending/magivend,
 /turf/open/floor/shuttle/purple,
 /area/enemy/wizard_station)
+"EE" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/centcom/control)
 "EF" = (
 /obj/structure/window/reinforced,
 /obj/structure/shuttle/engine/heater{
@@ -6384,6 +6824,16 @@
 /obj/item/storage/firstaid/toxin,
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/two)
+"Fe" = (
+/obj/structure/table,
+/obj/machinery/recharger{
+	pixel_y = 4
+	},
+/obj/machinery/light,
+/turf/open/floor{
+	icon_state = "redyellowfull"
+	},
+/area/centcom/tdome/admin)
 "Fg" = (
 /obj/structure/holowindow{
 	dir = 1
@@ -6446,7 +6896,7 @@
 "Fs" = (
 /obj/structure/closet/secure/freezer/meat,
 /turf/open/floor/tiled/white,
-/area/centcom/tdome)
+/area/centcom)
 "Ft" = (
 /obj/effect/decal/floor/coloured/green{
 	dir = 10
@@ -6468,11 +6918,12 @@
 /turf/open/floor/shuttle/red,
 /area/shuttle/syndicate/mercenary/start)
 "Fy" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "34"
+/obj/effect/decal/floor/industrial/bot/vault,
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "FB" = (
 /obj/item/reagent_holder/food/condiment/saltshaker{
 	pixel_x = -6
@@ -6608,9 +7059,11 @@
 	},
 /area/centcom/rescue_shuttle/one)
 "Gb" = (
-/obj/effect/decal/floor/coloured/green,
-/turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/grass,
+/area/centcom)
 "Gc" = (
 /turf/closed/wall/shuttle{
 	dir = 5;
@@ -6691,11 +7144,12 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/structure/window/reinforced{
-	dir = 1
-	},
 /turf/open/floor/shuttle/white,
 /area/shuttle/syndicate/mercenary/start)
+"GB" = (
+/obj/machinery/light,
+/turf/open/floor/plating/metal,
+/area/centcom/shuttle_dock/supply)
 "GC" = (
 /turf/open/floor/tiled/dark,
 /area/centcom/control)
@@ -6723,11 +7177,15 @@
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
 "GG" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "3"
+/obj/structure/rack,
+/obj/item/clothing/under/color/red,
+/obj/item/clothing/shoes/brown,
+/obj/item/melee/energy/axe,
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/dark,
+/area/centcom)
 "GJ" = (
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/administration/centcom)
@@ -6763,11 +7221,14 @@
 /turf/open/floor/beach/sand,
 /area/special/beach)
 "GY" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "26"
+/obj/structure/reagent_dispenser/beerkeg,
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor{
+	icon_state = "redbluefull"
+	},
+/area/centcom/tdome/observation)
 "GZ" = (
 /obj/machinery/computer/pod{
 	id = "thunderdomegen";
@@ -6784,6 +7245,12 @@
 	},
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/escape/centcom)
+"Hc" = (
+/obj/machinery/light/small,
+/turf/open/floor{
+	icon_state = "platingdmg1"
+	},
+/area/centcom/solitary)
 "He" = (
 /obj/structure/table,
 /obj/item/assembly/signaler,
@@ -6805,24 +7272,14 @@
 /turf/closed/wall/shuttle/corner/exterior/white/ne,
 /area/centcom/rescue_shuttle/two)
 "Ho" = (
-/obj/structure/table/reinforced,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
-/obj/item/clothing/mask/gas,
-/obj/effect/decal/floor/industrial/warning/corner{
+/obj/structure/stool/bed/chair,
+/obj/machinery/light{
 	dir = 1
 	},
-/obj/effect/decal/floor/industrial/vault,
-/turf/open/floor/tiled/dark,
-/area/centcom/specops)
+/turf/open/floor{
+	icon_state = "carpetside"
+	},
+/area/centcom/control)
 "Hq" = (
 /obj/structure/rack,
 /obj/item/clothing/under/dress/dress_saloon,
@@ -7024,11 +7481,11 @@
 	},
 /area/centcom/living)
 "Ig" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "31"
+/obj/machinery/light{
+	dir = 4
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/plating/metal,
+/area/centcom/shuttle_dock/ferry)
 "Ih" = (
 /turf/open/floor/beach/water,
 /area/special/beach)
@@ -7087,18 +7544,15 @@
 	},
 /area/special/holodeck/source/thunderdome_court)
 "Iy" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "32"
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/plating/metal,
+/area/centcom/shuttle_dock/ferry)
 "IB" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "28"
-	},
-/obj/machinery/artillerycontrol,
-/turf/space,
-/area/space)
+/obj/machinery/light,
+/turf/open/floor/plating/metal,
+/area/centcom/shuttle_dock/ferry)
 "IC" = (
 /obj/structure/closet/secure/personal/patient,
 /obj/machinery/light/small,
@@ -7109,7 +7563,7 @@
 	dir = 8
 	},
 /turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/area/centcom)
 "IE" = (
 /obj/machinery/vending/coffee,
 /obj/machinery/light/small,
@@ -7135,12 +7589,34 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"IO" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "20"
+"IN" = (
+/obj/structure/table/reinforced,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/item/clothing/mask/gas,
+/obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light{
+	dir = 4
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
+"IO" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/beach/sand{
+	icon_state = "desert";
+	tag = "icon-desert"
+	},
+/area/centcom/holding)
 "IP" = (
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/shuttle/blue,
@@ -7235,6 +7711,11 @@
 "Jr" = (
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/escape/centcom)
+"Js" = (
+/obj/machinery/light,
+/obj/effect/decal/floor/industrial/bot/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Jt" = (
 /turf/closed/wall/shuttle/corner/exterior/inverted/nw,
 /area/shuttle/vox/start)
@@ -7344,6 +7825,15 @@
 	},
 /turf/open/floor/plating/metal,
 /area/centcom/shuttle_dock/ferry)
+"JU" = (
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
 "JV" = (
 /turf/open/floor/plating/metal,
 /area/enemy/syndicate/mothership/elite_squad)
@@ -7485,6 +7975,13 @@
 	tag = "icon-desert"
 	},
 /area/centcom/holding)
+"KI" = (
+/obj/machinery/artillerycontrol{
+	desc = "We will bury them!"
+	},
+/obj/effect/decal/floor/industrial/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "KK" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -7501,11 +7998,11 @@
 /turf/open/floor/plating/metal,
 /area/centcom/shuttle_dock/ferry)
 "KN" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "15"
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/dark,
+/area/centcom/control)
 "KO" = (
 /obj/effect/decal/floor/coloured/green{
 	dir = 10
@@ -7604,6 +8101,11 @@
 	},
 /turf/open/floor/shuttle/white,
 /area/shuttle/syndicate/mercenary/start)
+"Ln" = (
+/obj/effect/decal/floor/snow/gravel/corner,
+/obj/machinery/light,
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
 "Lo" = (
 /turf/closed/wall/shuttle/corner/interior/inverted/nw,
 /area/shuttle/administration/centcom)
@@ -7636,7 +8138,7 @@
 	req_access = list(101)
 	},
 /turf/open/floor/tiled/white,
-/area/centcom/tdome)
+/area/centcom)
 "Lw" = (
 /obj/machinery/embedded_controller/radio/airlock/airlock_controller{
 	frequency = 1331;
@@ -7673,6 +8175,13 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/holding)
+"Lz" = (
+/obj/structure/table/reinforced,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/centcom/control)
 "LD" = (
 /turf/open/floor{
 	icon_state = "sandwater"
@@ -7795,12 +8304,11 @@
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/one)
 "Me" = (
-/obj/structure/sign/greencross{
-	pixel_y = -32
+/obj/machinery/light{
+	dir = 1
 	},
-/obj/effect/decal/floor/industrial/bot/vault,
-/turf/open/floor/tiled/dark,
-/area/centcom/specops)
+/turf/open/floor/grass,
+/area/centcom)
 "Mf" = (
 /obj/machinery/bodyscanner,
 /turf/open/floor/shuttle/red/vox,
@@ -7848,11 +8356,12 @@
 /turf/open/floor/shuttle/red,
 /area/shuttle/syndicate/mercenary/start)
 "Mu" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "22"
+/obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light{
+	dir = 4
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Mv" = (
 /obj/machinery/igniter,
 /obj/effect/decal/floor/coloured/green/corner,
@@ -7966,6 +8475,15 @@
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal/shuttle,
 /area/shuttle/escape/centcom)
+"Nd" = (
+/obj/effect/landmark{
+	name = "Syndicate-Commando"
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
 "Nf" = (
 /turf/open/floor/beach/sand{
 	icon_state = "desert1";
@@ -8069,6 +8587,9 @@
 /obj/effect/decal/floor/industrial/warning/corner{
 	dir = 1
 	},
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
 "NE" = (
@@ -8094,7 +8615,7 @@
 /obj/effect/decal/floor/industrial/delivery,
 /obj/mecha/medical/odysseus/dark/equipped,
 /obj/machinery/mech_bay_recharge_floor,
-/turf/open/floor/tiled/grey,
+/turf/open/floor/plating/metal,
 /area/centcom/specops)
 "NO" = (
 /obj/effect/decal/floor/snow/gravel/corner{
@@ -8109,6 +8630,11 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/living)
+"NQ" = (
+/obj/effect/decal/floor/industrial/vault,
+/obj/machinery/portable_atmospherics/scrubber,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "NS" = (
 /obj/structure/stool/bed/chair,
 /turf/open/floor/beach/sand,
@@ -8195,7 +8721,7 @@
 "Oj" = (
 /obj/machinery/door/window/eastleft,
 /turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/area/centcom)
 "Ol" = (
 /mob/living/bot/medbot,
 /turf/open/floor/shuttle/purple,
@@ -8205,7 +8731,7 @@
 	dir = 4
 	},
 /turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/area/centcom)
 "On" = (
 /obj/effect/decal/floor/coloured/green{
 	dir = 4
@@ -8242,6 +8768,12 @@
 "Ot" = (
 /turf/closed/wall/reinforced/riveted,
 /area/centcom/creed)
+"Ou" = (
+/obj/structure/stool/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Ox" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	frequency = 1331;
@@ -8286,6 +8818,13 @@
 	icon_state = "floor"
 	},
 /area/special/holodeck/source/empty_court)
+"OH" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/machinery/light,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "OI" = (
 /obj/structure/closet/secure/personal/patient,
 /turf/open/floor/shuttle/white,
@@ -8315,11 +8854,11 @@
 /turf/open/floor/tiled/grey,
 /area/centcom)
 "OQ" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "27"
+/obj/machinery/light{
+	dir = 8
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/linoleum,
+/area/centcom/creed)
 "OR" = (
 /obj/structure/closet/crate/bin,
 /obj/item/trash/chips,
@@ -8341,7 +8880,7 @@
 /obj/mecha/working/ripley/firefighter,
 /obj/effect/decal/floor/industrial/delivery,
 /obj/machinery/mech_bay_recharge_floor,
-/turf/open/floor/tiled/grey,
+/turf/open/floor/plating/metal,
 /area/centcom/specops)
 "Pb" = (
 /obj/machinery/door/airlock/hatch{
@@ -8352,7 +8891,7 @@
 "Pc" = (
 /obj/structure/closet/secure/freezer/fridge,
 /turf/open/floor/tiled/white,
-/area/centcom/tdome)
+/area/centcom)
 "Pd" = (
 /obj/structure/sign/securearea{
 	desc = "A warning sign which reads 'EXTERNAL AIRLOCK'";
@@ -8393,7 +8932,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "Pi" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1379;
@@ -8417,7 +8956,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "Pk" = (
 /turf/open/floor{
 	icon_state = "redyellowfull"
@@ -8498,11 +9037,14 @@
 /turf/open/floor/plating/metal,
 /area/centcom/creed)
 "PJ" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "8"
+/obj/effect/decal/floor/coloured/green{
+	dir = 8
 	},
-/turf/space,
-/area/space)
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/centcom/control)
 "PK" = (
 /turf/closed/wall/reinforced/riveted{
 	icon = 'icons/turf/walls/mineral.dmi';
@@ -8524,6 +9066,9 @@
 /obj/item/gun/projectile/automatic,
 /obj/item/gun/projectile/automatic,
 /obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "PO" = (
@@ -8571,7 +9116,7 @@
 /obj/item/clothing/shoes/brown,
 /obj/item/melee/energy/axe,
 /turf/open/floor/tiled/dark,
-/area/centcom/tdome)
+/area/centcom)
 "Qb" = (
 /obj/structure/rack,
 /obj/item/grenade/smoke,
@@ -8626,6 +9171,7 @@
 "Qn" = (
 /obj/structure/flora/tree/pine,
 /obj/effect/decal/floor/snow/gravel/corner,
+/obj/machinery/light,
 /turf/open/floor/plating/snow,
 /area/enemy/syndicate/mothership)
 "Qp" = (
@@ -8675,6 +9221,13 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/tdome/admin)
+"QB" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Custodial Special Operations";
+	req_access = list(103)
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "QC" = (
 /obj/effect/decal/floor/coloured/green/corner{
 	dir = 8
@@ -8723,7 +9276,8 @@
 	},
 /area/enemy/syndicate/mothership)
 "QK" = (
-/obj/structure/stool/bed/chair{
+/obj/effect/decal/floor/industrial/bot/vault,
+/obj/effect/decal/floor/industrial/warning/corner{
 	dir = 8
 	},
 /turf/open/floor/tiled/dark,
@@ -8740,6 +9294,9 @@
 /mob/living/silicon/decoy{
 	icon_state = "ai-malf";
 	name = "GLaDOS"
+	},
+/obj/machinery/light{
+	dir = 1
 	},
 /turf/open/floor/tiled/freezer,
 /area/enemy/syndicate/mothership/control)
@@ -8763,7 +9320,7 @@
 	dir = 5;
 	icon_state = "vault"
 	},
-/area/centcom/tdome)
+/area/centcom)
 "QY" = (
 /obj/machinery/librarycomp,
 /obj/structure/bookcase,
@@ -8781,11 +9338,15 @@
 /turf/open/floor/shuttle/blue,
 /area/shuttle/transport/centcom)
 "Rc" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "29"
+/obj/machinery/light,
+/turf/open/floor/tiled/cafeteria,
+/area/centcom/control)
+"Rd" = (
+/obj/machinery/light{
+	dir = 4
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/shuttle/purple,
+/area/special/alien)
 "Re" = (
 /obj/structure/closet,
 /turf/open/floor/beach/sand,
@@ -8859,7 +9420,7 @@
 	dir = 6
 	},
 /turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/area/centcom)
 "Rq" = (
 /turf/closed/wall/shuttle/corner/exterior/inverted/sw,
 /area/shuttle/vox/start)
@@ -8974,11 +9535,17 @@
 "RO" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/plating/metal,
-/area/centcom/tdome)
+/area/centcom)
 "RU" = (
 /obj/item/organ/r_arm,
 /turf/open/floor/shuttle/red/vox,
 /area/shuttle/vox/start)
+"Sb" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/enemy/syndicate/mothership)
 "Sc" = (
 /obj/structure/table,
 /turf/open/floor/carpet,
@@ -8991,9 +9558,14 @@
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
 "Se" = (
-/obj/structure/stool/bed/chair,
-/turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/obj/effect/decal/floor/coloured/green{
+	dir = 4
+	},
+/turf/open/floor{
+	dir = 5;
+	icon_state = "vault"
+	},
+/area/centcom)
 "Sg" = (
 /turf/open/floor/plating/metal,
 /area/centcom/holding)
@@ -9007,7 +9579,7 @@
 	name = "Axe Supply"
 	},
 /turf/open/floor/tiled/dark,
-/area/centcom/tdome)
+/area/centcom)
 "Sl" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -9054,6 +9626,8 @@
 /obj/effect/decal/floor/industrial/loadingarea{
 	dir = 8
 	},
+/obj/item/mecha_equipment/tool/hydraulic_clamp/safety,
+/obj/item/mecha_equipment/weapon/energy/disabler/rigged,
 /turf/open/floor/tiled/grey,
 /area/centcom/specops)
 "Sw" = (
@@ -9246,11 +9820,11 @@
 /turf/open/floor/tiled/freezer,
 /area/centcom/living)
 "Tr" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "35"
+/obj/machinery/light{
+	dir = 8
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/grey,
+/area/centcom/shuttle_dock/emergency)
 "Tt" = (
 /obj/effect/decal/floor/industrial/warning/border{
 	dir = 4
@@ -9325,8 +9899,14 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/enemy/wizard_station)
+"TH" = (
+/obj/effect/landmark{
+	name = "Holding Facility"
+	},
+/obj/machinery/light,
+/turf/open/floor/reinforced,
+/area/centcom/holding)
 "TJ" = (
-/obj/machinery/portable_atmospherics/canister/oxygen,
 /obj/effect/decal/floor/industrial/warning/corner,
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
@@ -9337,6 +9917,12 @@
 	icon_state = "plasma4"
 	},
 /area/special/alien)
+"TM" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/carpet,
+/area/centcom/control)
 "TN" = (
 /turf/open/floor/holo{
 	dir = 4;
@@ -9382,11 +9968,11 @@
 	},
 /area/shuttle/transport/centcom)
 "TZ" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "18"
+/obj/machinery/light{
+	dir = 4
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/dark,
+/area/centcom/control)
 "Ua" = (
 /obj/structure/stool/bed/chair{
 	dir = 8
@@ -9424,9 +10010,11 @@
 /turf/open/floor/shuttle/red/brig,
 /area/shuttle/vox/start)
 "Un" = (
-/obj/effect/window_spawner/reinforced,
-/turf/open/floor/plating/metal,
-/area/centcom/tdome)
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/centcom/control)
 "Uo" = (
 /turf/open/floor{
 	dir = 4;
@@ -9434,9 +10022,11 @@
 	},
 /area/centcom/control)
 "Up" = (
-/obj/effect/decal/floor/coloured/green/corner,
-/turf/open/floor/tiled/grey,
-/area/centcom/tdome)
+/obj/machinery/light,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/centcom/living)
 "Uq" = (
 /obj/item/stool,
 /obj/machinery/light/small,
@@ -9488,6 +10078,10 @@
 	icon_state = "asteroid"
 	},
 /area/special/holodeck/source/desert)
+"UG" = (
+/obj/machinery/light,
+/turf/open/floor/tiled/grey,
+/area/centcom/shuttle_dock/arrival)
 "UI" = (
 /obj/structure/stool/bed/chair{
 	dir = 8
@@ -9543,7 +10137,7 @@
 /obj/item/melee/baton,
 /obj/item/melee/energy/sword/red,
 /turf/open/floor/tiled/dark,
-/area/centcom/tdome)
+/area/centcom)
 "Vb" = (
 /obj/effect/decal/floor/coloured/green{
 	dir = 5
@@ -9552,6 +10146,11 @@
 	icon_state = "floor"
 	},
 /area/special/holodeck/source/basketball_court)
+"Vc" = (
+/obj/structure/stool/bed/chair/office/dark,
+/obj/effect/decal/floor/industrial/bot/vault,
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "Ve" = (
 /obj/machinery/door/poddoor{
 	name = "Shuttle Bay Exterior Blast Door";
@@ -9588,6 +10187,12 @@
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal/shuttle,
 /area/shuttle/vox/start)
+"Vm" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/tiled/dark,
+/area/centcom/control)
 "Vr" = (
 /obj/structure/stool/bed/chair{
 	dir = 8
@@ -9618,6 +10223,14 @@
 /obj/machinery/door/unpowered/shuttle,
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/transport/centcom)
+"VG" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
 "VI" = (
 /turf/open/floor/linoleum,
 /area/enemy/wizard_station)
@@ -9663,7 +10276,7 @@
 "VZ" = (
 /obj/machinery/gibber,
 /turf/open/floor/tiled/white,
-/area/centcom/tdome)
+/area/centcom)
 "Wa" = (
 /turf/open/floor{
 	dir = 6;
@@ -9737,9 +10350,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/structure/window/reinforced{
-	dir = 1
-	},
 /turf/open/floor/shuttle/white,
 /area/shuttle/syndicate/mercenary/start)
 "Wu" = (
@@ -9779,6 +10389,7 @@
 /obj/structure/rack,
 /obj/item/gun/energy/ion,
 /obj/effect/decal/floor/industrial/vault,
+/obj/item/gun/energy/ion,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "WF" = (
@@ -9827,6 +10438,13 @@
 "WQ" = (
 /obj/machinery/gibber,
 /turf/open/floor/tiled/freezer,
+/area/centcom/living)
+"WR" = (
+/obj/structure/reagent_dispenser/beerkeg,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/tiled/cafeteria,
 /area/centcom/living)
 "WS" = (
 /obj/effect/decal/floor/coloured/green/corner{
@@ -9982,6 +10600,9 @@
 "Xy" = (
 /obj/machinery/vending/engivend,
 /obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "Xz" = (
@@ -10037,11 +10658,11 @@
 	},
 /area/centcom/control)
 "XT" = (
-/obj/structure/stool/bed,
-/turf/open/floor{
-	icon_state = "panelscorched"
+/obj/machinery/light{
+	dir = 1
 	},
-/area/centcom/solitary)
+/turf/open/floor/tiled/dark,
+/area/centcom/specops)
 "XV" = (
 /obj/structure/flora/grass/both,
 /obj/effect/decal/floor/snow/gravel/corner,
@@ -10091,6 +10712,12 @@
 /obj/structure/bookcase,
 /turf/open/floor/linoleum,
 /area/enemy/wizard_station)
+"Yq" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
 "Yr" = (
 /obj/structure/closet/secure/personal/standard,
 /turf/open/floor/wood,
@@ -10157,11 +10784,11 @@
 	},
 /area/centcom/control)
 "YC" = (
-/obj/structure/artilleryplaceholder{
-	icon_state = "5"
+/obj/machinery/light{
+	dir = 1
 	},
-/turf/space,
-/area/space)
+/turf/open/floor/tiled/white,
+/area/centcom)
 "YD" = (
 /obj/machinery/sleep_console,
 /turf/open/floor/shuttle/white,
@@ -10217,6 +10844,15 @@
 	icon_state = "carpet10-0"
 	},
 /area/special/holodeck/source/meeting_hall)
+"YO" = (
+/obj/effect/decal/floor/coloured/green{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/centcom)
 "YP" = (
 /obj/machinery/status_display{
 	layer = 4;
@@ -10356,6 +10992,7 @@
 	},
 /area/special/holodeck/source/thunderdome_court)
 "Zp" = (
+/obj/machinery/light/small,
 /turf/open/floor{
 	icon_state = "floorscorched1"
 	},
@@ -10408,11 +11045,15 @@
 /area/shuttle/syndicate/mercenary/start)
 "ZC" = (
 /obj/effect/decal/floor/industrial/warning/corner,
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/open/floor/plating/metal,
 /area/centcom/shuttle_dock/ferry)
 "ZE" = (
 /obj/structure/table,
 /obj/item/storage/toolbox/electrical,
+/obj/machinery/light,
 /turf/open/floor{
 	icon_state = "redyellowfull"
 	},
@@ -10506,7 +11147,7 @@
 /obj/item/melee/baton,
 /obj/item/melee/energy/sword/green,
 /turf/open/floor/tiled/dark,
-/area/centcom/tdome)
+/area/centcom)
 "ZZ" = (
 /obj/machinery/door/airlock/centcom{
 	frequency = 1379;
@@ -27609,13 +28250,13 @@ ua
 ua
 ua
 ua
+Oh
 ua
+Oh
 ua
+Oh
 ua
-ua
-ua
-ua
-ua
+Oh
 ua
 ua
 ua
@@ -27865,15 +28506,15 @@ ua
 ua
 ua
 ua
-ua
-Oh
-ua
-Oh
-ua
-Oh
-ua
-Oh
-ua
+pm
+Dq
+pm
+Dq
+pm
+Dq
+pm
+Dq
+pm
 ua
 ua
 ua
@@ -28380,13 +29021,13 @@ ua
 ua
 ua
 pm
-Dq
+qy
 pm
-Dq
+qy
 pm
-Dq
+qy
 pm
-Dq
+qy
 pm
 ua
 ua
@@ -30179,13 +30820,13 @@ ua
 ua
 ua
 pm
-Dq
+qy
 pm
-Dq
+qy
 pm
-Dq
+qy
 pm
-Dq
+qy
 pm
 ua
 ua
@@ -30950,268 +31591,11 @@ ua
 ua
 ua
 pm
-Dq
-pm
-Dq
-pm
-Dq
-pm
-Dq
-pm
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-"}
-(81,1,1) = {"
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-pm
 fA
 pm
 fA
 pm
-Dq
+fA
 pm
 fA
 pm
@@ -31334,7 +31718,7 @@ ua
 ua
 ua
 "}
-(82,1,1) = {"
+(81,1,1) = {"
 ua
 ua
 ua
@@ -31591,6 +31975,263 @@ ua
 ua
 ua
 "}
+(82,1,1) = {"
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+pm
+pZ
+pm
+pZ
+pm
+pZ
+pm
+pZ
+pm
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+"}
 (83,1,1) = {"
 ua
 ua
@@ -31721,13 +32362,13 @@ ua
 ua
 ua
 pm
-pZ
+Dq
 pm
-pZ
+Dq
 pm
-pZ
+Dq
 pm
-pZ
+Dq
 pm
 ua
 ua
@@ -32492,20 +33133,20 @@ ua
 ua
 ua
 pm
-Dq
+qy
 pm
-Dq
+qy
 pm
-Dq
+qy
 pm
-Dq
+qy
 pm
-ua
-ua
-ua
-ua
-ua
-ua
+pm
+pm
+pm
+pm
+pm
+pm
 ua
 ua
 ua
@@ -32749,20 +33390,20 @@ ua
 ua
 ua
 pm
-Dq
+fA
 pm
-Dq
+fA
 pm
-Dq
+fA
 pm
-Dq
+fA
 pm
-ua
-ua
-ua
-ua
-ua
-ua
+MD
+MD
+MD
+ff
+kS
+pm
 ua
 ua
 ua
@@ -33004,22 +33645,22 @@ ua
 ua
 ua
 ua
-ua
 pm
-fA
 pm
-fA
+Ib
 pm
-fA
+Hy
 pm
-fA
+jA
 pm
-ua
-ua
-ua
-ua
-ua
-ua
+xL
+pm
+XT
+MD
+Ce
+Vc
+ji
+pm
 ua
 ua
 ua
@@ -33262,21 +33903,21 @@ ua
 ua
 ua
 pm
+uy
+jt
+uy
+bZ
+uy
+aW
+uy
+NY
 pm
-Ib
+MD
+MD
+Ce
+MD
+KI
 pm
-Hy
-pm
-jA
-pm
-xL
-pm
-ua
-ua
-ua
-ua
-ua
-ua
 ua
 ua
 ua
@@ -33519,21 +34160,21 @@ ua
 ua
 ua
 pm
-uy
-jt
-uy
-bZ
-uy
-aW
-uy
-NY
+jn
+fk
+NI
+fk
+ur
+fk
+OV
+Sv
 pm
-ua
-ua
-ua
-ua
-ua
-ua
+pm
+pm
+qd
+pm
+pm
+pm
 ua
 ua
 ua
@@ -33776,23 +34417,23 @@ ua
 ua
 ua
 pm
-qy
-fk
-NI
-fk
-OV
-fk
-OV
-Sv
+Ki
+xX
+Ki
+xX
+Ki
+xX
+Ki
+vf
 pm
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
+QK
+vT
+Ce
+Ce
+pm
+pm
+pm
+pm
 ua
 ua
 ua
@@ -34033,14 +34674,22 @@ ua
 ua
 ua
 pm
-Ki
-xX
-Ki
-xX
-Ki
-xX
-Ki
-xX
+Hv
+Mu
+Hx
+ze
+ef
+eD
+Mu
+Ds
+oe
+rY
+MD
+MD
+fj
+pm
+Ce
+nk
 pm
 ua
 ua
@@ -34065,16 +34714,8 @@ ua
 ua
 ua
 ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
 QP
-KV
+mT
 kV
 Ct
 SD
@@ -34086,7 +34727,7 @@ SD
 SD
 Ct
 xG
-KV
+UG
 QP
 ua
 ua
@@ -34290,23 +34931,23 @@ ua
 ua
 ua
 pm
-Hv
-eD
-Hx
-ze
-ef
-eD
-eD
-eD
 pm
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
+pm
+pm
+oe
+pm
+pm
+pm
+pm
+pm
+De
+Ce
+MD
+Ce
+eP
+Ce
+bR
+pm
 ua
 ua
 ua
@@ -34547,24 +35188,24 @@ ua
 ua
 ua
 pm
+MD
+MD
+pj
+qD
+xy
+Ce
+Ce
+Ce
+pm
+pm
+Ce
+MD
+Ce
 pm
 pm
 pm
-oe
 pm
 pm
-pm
-pm
-pm
-pm
-pm
-pm
-pm
-pm
-pm
-pm
-pm
-ua
 ua
 ua
 ua
@@ -34804,24 +35445,24 @@ rj
 rj
 rj
 pm
-WD
-Ce
-pj
-qD
-xy
-Ce
-Ce
+MD
+MD
+MD
+MD
+MD
+MD
+MD
 Ce
 HD
 pm
-oo
 Ce
+MD
+Js
 pm
 oL
 oL
 EQ
 pm
-ua
 ua
 ua
 ua
@@ -35071,14 +35712,14 @@ sT
 Ce
 kz
 pm
-mT
+Ce
+MD
 Ce
 pm
 IW
 Ce
 oI
 pm
-ua
 ua
 ua
 ua
@@ -35300,7 +35941,7 @@ ua
 ua
 ua
 zS
-MN
+Bd
 MN
 MN
 MN
@@ -35316,7 +35957,7 @@ rm
 MN
 MN
 MN
-MN
+oO
 Ch
 Ch
 Ch
@@ -35328,8 +35969,9 @@ BB
 Ce
 NC
 pm
-pm
-eP
+Ce
+MD
+Ce
 pm
 IW
 Ce
@@ -35357,9 +35999,8 @@ ua
 ua
 ua
 ua
-ua
 QP
-KV
+mT
 KV
 Ct
 SD
@@ -35371,7 +36012,7 @@ SD
 SD
 Ct
 KV
-KV
+UG
 QP
 ua
 ua
@@ -35586,13 +36227,13 @@ Ce
 Ce
 om
 Ce
+MD
 Ce
 df
 Ce
 Ce
 Uf
 pm
-ua
 ua
 ua
 ua
@@ -35843,13 +36484,13 @@ pm
 pm
 pm
 oX
-Me
+MD
+jC
 pm
 pm
 pm
 pm
 pm
-ua
 lo
 WN
 WN
@@ -36100,7 +36741,7 @@ Ce
 Ce
 uK
 Ce
-Ce
+MD
 Ce
 Ce
 Ce
@@ -36387,7 +37028,7 @@ ua
 ua
 ua
 QP
-KV
+mT
 yd
 Ct
 SD
@@ -36399,7 +37040,7 @@ SD
 SD
 Ct
 uM
-KV
+UG
 QP
 ua
 ua
@@ -36604,21 +37245,21 @@ ZP
 MN
 Ch
 wV
-ti
+gr
 Ch
 pc
-ti
+gr
 Ch
 Vh
 Ce
 Eq
 pm
+Fy
+MD
+Ou
+Ou
 Ce
-MD
-MD
-MD
 Ce
-RK
 pm
 ua
 kE
@@ -36862,19 +37503,19 @@ MN
 Ch
 mv
 Ch
-Ch
-Ch
-Ch
-Ch
+pm
+pm
+pm
+pm
 yV
 DH
 Cg
 pm
 hB
-MD
-vf
-vf
-Ce
+JO
+cX
+cX
+pF
 Qc
 pm
 um
@@ -37079,7 +37720,7 @@ hj
 hj
 hj
 qB
-kN
+bx
 yN
 ua
 ua
@@ -37119,10 +37760,10 @@ MN
 Ch
 RF
 Jw
-Ch
-RF
-Jw
-Ch
+pm
+vj
+eB
+pm
 pm
 pm
 pm
@@ -37333,7 +37974,7 @@ ua
 ua
 yN
 kN
-kN
+nx
 xx
 yN
 Qk
@@ -37356,7 +37997,7 @@ ua
 ua
 ua
 zS
-MN
+Bd
 qF
 cx
 ZZ
@@ -37376,19 +38017,19 @@ MN
 Ch
 Xg
 nU
-Ch
-nU
-Xg
-Ch
+pm
+XT
+MD
+pm
 mc
 MD
 MD
 MD
 Ce
-JO
-cX
-cX
-pF
+MD
+Bl
+Bl
+MD
 sf
 HB
 rJ
@@ -37419,11 +38060,11 @@ KV
 KV
 KV
 KV
-KV
+fn
 kV
 fY
 xG
-KV
+fn
 KV
 KV
 KV
@@ -37633,20 +38274,20 @@ MN
 Ch
 Ch
 Ch
-Ch
-Ch
-Ch
-Ch
+pm
+qJ
 MD
+pm
+la
 Ce
 Ce
 Ce
 Ce
 MD
-QK
-QK
 MD
-Ho
+MD
+MD
+MD
 pm
 um
 kE
@@ -37852,7 +38493,7 @@ xx
 yN
 kN
 kN
-xx
+gf
 xx
 yN
 ua
@@ -37890,20 +38531,20 @@ MN
 Ch
 RF
 Jw
-Ch
+pm
 XT
-Jw
-Ch
 MD
+QB
+Ce
 lu
 TJ
 NX
 sw
-BI
+hM
 BI
 MD
 MD
-PS
+NQ
 pm
 ua
 kE
@@ -37912,15 +38553,15 @@ ty
 JL
 kE
 BQ
-LJ
+Iy
 LJ
 bo
 Yi
 LX
 LJ
-LJ
+IB
 GM
-cd
+oo
 cd
 cd
 lJ
@@ -37931,7 +38572,7 @@ gM
 LY
 LY
 GM
-Zs
+Me
 Zs
 Zs
 Ct
@@ -37939,7 +38580,7 @@ KV
 Ct
 Zs
 Zs
-Zs
+tq
 lq
 ua
 ua
@@ -38146,11 +38787,11 @@ ZP
 MN
 Ch
 ti
-WF
-Ch
-Xg
-ti
-Ch
+vK
+pm
+wn
+aE
+pm
 pm
 eP
 pm
@@ -38158,9 +38799,9 @@ Yl
 pm
 pm
 pm
-eB
-MD
-qJ
+mG
+mG
+mG
 pm
 ua
 hw
@@ -38404,10 +39045,10 @@ MN
 Ch
 Ch
 Ch
-Ch
-Ch
-mv
-Ch
+pm
+pm
+pm
+pm
 bQ
 Ce
 um
@@ -38415,9 +39056,9 @@ zz
 um
 Cz
 pm
-vj
-wn
-aE
+Cs
+IN
+PS
 pm
 ua
 ua
@@ -38443,7 +39084,7 @@ lJ
 lJ
 Kh
 LY
-LY
+TH
 GM
 Zs
 Zy
@@ -38618,7 +39259,7 @@ ua
 ua
 yN
 kN
-kN
+Rd
 kN
 kN
 kN
@@ -38670,7 +39311,7 @@ Ce
 um
 Ti
 um
-Cz
+fe
 Ot
 Ot
 Ot
@@ -38718,18 +39359,18 @@ ua
 ua
 ua
 ua
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
 ua
 ua
 ua
@@ -38917,10 +39558,10 @@ El
 MN
 Ch
 Tj
-wV
+BJ
 Ch
 Xg
-ti
+gr
 Ch
 bQ
 Ce
@@ -38932,7 +39573,7 @@ PI
 mP
 by
 Dg
-Dg
+OQ
 Dg
 Dg
 Ot
@@ -38954,7 +39595,7 @@ Aa
 iF
 lJ
 lJ
-iF
+iA
 GM
 GM
 GM
@@ -38968,25 +39609,25 @@ Ie
 de
 Zy
 Zs
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
 cl
 kh
 kh
-kh
+ej
 kh
 kh
 kh
 kh
 kh
 QW
-ht
+lq
 ua
 ua
 ua
@@ -39177,14 +39818,14 @@ Ch
 Ch
 Ch
 Ch
+mv
 Ch
-Ch
-bQ
+pe
 Ce
 um
 Ti
-um
-um
+PI
+PI
 PI
 YK
 Dg
@@ -39225,27 +39866,27 @@ Ie
 de
 Zy
 Zs
-ht
+lq
+mS
+mS
+zn
 mS
 mS
 mS
 mS
 mS
-mS
-mS
-mS
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
 yS
-ht
-ht
-ht
+lq
+lq
+lq
 ua
 ua
 ua
@@ -39482,27 +40123,27 @@ Ie
 Mx
 Zy
 Zs
-ht
+lq
 mS
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
 UZ
 UZ
 UZ
-UZ
+oF
 UZ
 mS
 pP
 mS
 mS
-mS
-ht
+xO
+lq
 ua
 ua
 ua
@@ -39669,7 +40310,7 @@ ua
 ua
 ua
 zS
-MN
+Bd
 MN
 MN
 pA
@@ -39688,17 +40329,17 @@ MN
 MN
 Ch
 WF
-ti
+gr
 Ch
 ti
-pc
+Hc
 Ch
 bQ
 Ce
 um
 Ti
-um
-um
+PI
+PI
 PI
 zK
 Dg
@@ -39739,27 +40380,27 @@ Ie
 Mx
 Zy
 Zs
-ht
+lq
 mS
-ht
+lq
 kT
 kT
 Fs
 Fs
-ht
-ht
-ht
+lq
+lq
+lq
 ci
 ci
 ci
 ci
 ci
 Ph
-ht
-ht
-ht
+lq
+lq
+lq
 mS
-ht
+lq
 ua
 ua
 ua
@@ -39931,13 +40572,13 @@ MN
 MN
 MN
 MN
-MN
+oO
 AC
 eW
 eW
 aQ
 MN
-MN
+oO
 MN
 MN
 MN
@@ -39995,15 +40636,15 @@ Ie
 Ie
 de
 Zy
-Zs
-ht
+tq
+lq
 mS
-ht
+lq
 qq
 qq
 qq
 ry
-ht
+lq
 PZ
 Sj
 dx
@@ -40014,9 +40655,9 @@ dx
 dx
 cb
 go
-ht
+lq
 mS
-ht
+lq
 ua
 ua
 ua
@@ -40242,7 +40883,7 @@ lJ
 iF
 GM
 lq
-Zs
+Me
 Zy
 Kw
 Ie
@@ -40253,14 +40894,14 @@ Ie
 de
 Zy
 Zs
-ht
+lq
 mS
-ht
-qq
+lq
+YC
 qq
 qq
 ut
-ht
+lq
 PZ
 Sj
 dx
@@ -40271,9 +40912,9 @@ Xn
 dx
 cb
 go
-ht
+lq
 mS
-ht
+lq
 ua
 ua
 ua
@@ -40459,7 +41100,7 @@ fG
 yo
 Ch
 ti
-Xg
+no
 Ch
 WF
 tH
@@ -40510,15 +41151,15 @@ Ie
 de
 Zy
 Zs
-ht
+lq
 mS
 Lv
 qq
 qq
 qq
 ut
-ht
-PZ
+lq
+GG
 Sj
 dx
 dx
@@ -40527,10 +41168,10 @@ dx
 dx
 dx
 cb
-go
-ht
+if
+lq
 mS
-ht
+lq
 ua
 ua
 ua
@@ -40704,16 +41345,16 @@ fG
 Mk
 Mk
 zS
-MN
+Bd
 MN
 zS
 EP
 Mk
 fG
-EP
+pY
 Mk
 Xh
-yo
+uZ
 Ch
 Ch
 Ch
@@ -40723,9 +41364,9 @@ Ch
 Ch
 pm
 pm
-zN
+fC
 Ti
-ms
+OH
 pm
 ua
 ua
@@ -40767,14 +41408,14 @@ Ie
 de
 Zy
 Zs
-ht
-mS
-ht
+lq
+xO
+lq
 qq
 qq
 qq
 qq
-ht
+lq
 PZ
 Sj
 dx
@@ -40785,10 +41426,10 @@ Xn
 dx
 cb
 go
-ht
+lq
 mS
-ht
-ht
+lq
+lq
 ua
 ua
 ua
@@ -41010,7 +41651,7 @@ mU
 MI
 SZ
 QE
-QE
+ri
 GM
 lq
 Zs
@@ -41024,14 +41665,14 @@ Ie
 Mx
 lq
 Zy
-ht
+lq
 mS
-ht
+lq
 VZ
 VZ
 Pc
 qq
-ht
+lq
 PZ
 Sj
 dx
@@ -41042,10 +41683,10 @@ dx
 dx
 cb
 go
-ht
+lq
 mS
 mS
-ht
+lq
 ua
 ua
 ua
@@ -41281,14 +41922,14 @@ Ie
 WS
 xD
 pa
-ht
+lq
 mS
-ht
-ht
-ht
-ht
+lq
+lq
+lq
+lq
 RO
-ht
+lq
 ht
 ht
 EI
@@ -41299,11 +41940,11 @@ EI
 EI
 ht
 ht
-ht
-ht
+lq
+lq
 lE
-ht
-ht
+lq
+lq
 ua
 ua
 ua
@@ -41488,18 +42129,18 @@ yo
 or
 sI
 zV
-zV
+PJ
 Ft
 Lx
 jH
+Un
 jH
 jH
 jH
 jH
 jH
 jH
-jH
-jH
+Un
 jH
 or
 ua
@@ -41518,7 +42159,7 @@ LJ
 LJ
 LJ
 GM
-MI
+IO
 MI
 IF
 kg
@@ -41537,11 +42178,11 @@ Ie
 Ie
 Ie
 Ie
-wK
-ht
+hv
+lq
 mS
 mS
-ht
+lq
 iS
 eR
 eR
@@ -41560,7 +42201,7 @@ Ji
 Ji
 Ji
 UB
-ht
+lq
 ua
 ua
 ua
@@ -41768,7 +42409,7 @@ ua
 ua
 BQ
 LJ
-LJ
+Ig
 LJ
 LJ
 ZC
@@ -41795,11 +42436,11 @@ IK
 Ie
 py
 Tp
-ht
+lq
 mS
 mS
-ht
-TD
+lq
+wS
 Ri
 eR
 Ri
@@ -41816,8 +42457,8 @@ Qw
 FR
 Ji
 Ji
-UB
-ht
+Fe
+lq
 ua
 ua
 ua
@@ -42041,21 +42682,21 @@ GM
 GM
 GM
 lq
-Zs
+Me
 Zy
 Kw
 Ie
 Ie
 js
-ht
-Un
-oO
-Un
-ht
-ht
-ht
+lq
+Zy
+fK
+Zy
+lq
+lq
+lq
 mS
-ht
+lq
 lY
 Ri
 fv
@@ -42074,7 +42715,7 @@ FR
 nT
 Ji
 UB
-ht
+lq
 ua
 ua
 ua
@@ -42243,19 +42884,19 @@ ua
 ua
 ua
 fG
-rR
+pW
 qb
 lh
 rR
 rR
 lh
 lh
-rR
+Up
 fG
 aK
 hN
 Xh
-yo
+uZ
 or
 ow
 jH
@@ -42282,18 +42923,18 @@ ua
 ua
 lq
 Zs
-Zs
+zD
 Zs
 Zs
 ZF
 LJ
 ZF
-Zs
+zD
 gM
 Sg
 gM
 Zs
-Zs
+zD
 Zs
 Zs
 Zs
@@ -42304,15 +42945,15 @@ Kw
 Ie
 Ie
 js
-ht
-Se
-hx
+lq
+WL
+Ie
 ID
-KX
+aj
 Dt
-ht
+lq
 mS
-ht
+lq
 TD
 Ri
 qV
@@ -42331,7 +42972,7 @@ FR
 Ji
 eF
 kG
-ht
+lq
 ua
 ua
 ua
@@ -42526,7 +43167,7 @@ Sp
 jH
 Sp
 jH
-dK
+md
 Rh
 ow
 or
@@ -42560,17 +43201,17 @@ lq
 em
 Ie
 Ie
-js
-ht
-Se
-hx
-hx
-hx
+dG
+lq
+WL
+Ie
+Ie
+Ie
 sp
 ge
-mS
-ht
-Te
+xO
+lq
+GY
 Ri
 fv
 Ri
@@ -42588,7 +43229,7 @@ FR
 nT
 eF
 uL
-ht
+lq
 ua
 ua
 ua
@@ -42791,7 +43432,7 @@ lq
 lq
 ls
 nt
-XC
+kq
 Rj
 lN
 KC
@@ -42818,15 +43459,15 @@ xK
 Ie
 Ie
 js
-Un
-Se
-hx
-Un
-Un
+Zy
+WL
+Ie
+Zy
+Zy
 yj
-ht
+lq
 mS
-ht
+lq
 eR
 Ri
 eR
@@ -42845,7 +43486,7 @@ FR
 Ji
 eF
 GZ
-ht
+lq
 ua
 ua
 ua
@@ -43025,7 +43666,7 @@ rR
 rR
 rR
 rR
-rR
+Up
 fG
 GC
 GC
@@ -43042,7 +43683,7 @@ Yh
 cI
 nJ
 Rh
-ow
+ba
 or
 NT
 lq
@@ -43075,15 +43716,15 @@ Ie
 Ie
 Ie
 WS
-Un
+Zy
 sL
 sL
-Un
+Zy
 ca
 sL
-ht
-ht
-ht
+lq
+lq
+lq
 eR
 eR
 eR
@@ -43102,7 +43743,7 @@ AH
 Ji
 Ji
 QA
-ht
+lq
 ua
 ua
 ua
@@ -43339,7 +43980,7 @@ sb
 Pj
 mS
 mS
-mS
+zn
 xg
 eR
 eR
@@ -43358,8 +43999,8 @@ FQ
 QV
 en
 Ji
-Ji
-ht
+Dm
+lq
 ua
 ua
 ua
@@ -43542,11 +44183,11 @@ rR
 rR
 fG
 GC
-GC
+TZ
 GC
 or
 mr
-jH
+EE
 sl
 Rh
 Ir
@@ -43558,7 +44199,7 @@ CR
 Rh
 ow
 or
-NT
+zc
 lq
 IK
 Zy
@@ -43589,15 +44230,15 @@ Ie
 Ie
 Ie
 py
-Un
+Zy
 Om
 Om
-Un
+Zy
 DG
 Om
-ht
-ht
-ht
+lq
+lq
+lq
 eR
 eR
 eR
@@ -43616,7 +44257,7 @@ Ji
 gV
 Ji
 qC
-ht
+lq
 ua
 ua
 ua
@@ -43819,7 +44460,7 @@ lq
 lq
 AI
 vg
-Ec
+YO
 dL
 nA
 Pg
@@ -43846,15 +44487,15 @@ Ie
 Ie
 Ie
 js
-Un
-Se
-hx
-Un
-Un
+Zy
+WL
+Ie
+Zy
+Zy
 Oj
-ht
+lq
 mS
-ht
+lq
 eR
 Ri
 eR
@@ -43873,7 +44514,7 @@ FR
 Ji
 eF
 BW
-ht
+lq
 ua
 ua
 ua
@@ -44068,7 +44709,7 @@ dk
 jH
 dk
 jH
-dK
+Lz
 Rh
 ow
 or
@@ -44102,17 +44743,17 @@ Ie
 Ie
 Ie
 Ie
+dG
+lq
+WL
+Ie
+Ie
+Ie
 js
-ht
-Se
-hx
-hx
-hx
-Gb
 ge
-mS
-ht
-Te
+xO
+lq
+GY
 Ri
 fv
 Ri
@@ -44130,7 +44771,7 @@ FR
 nT
 eF
 oR
-ht
+lq
 ua
 ua
 ua
@@ -44302,7 +44943,7 @@ ua
 ua
 ax
 dg
-dg
+GB
 ax
 By
 zr
@@ -44324,7 +44965,7 @@ rd
 ES
 jH
 FH
-dK
+pz
 or
 or
 ow
@@ -44338,18 +44979,18 @@ ua
 ua
 lq
 Zs
-Zs
+Gb
 Zs
 Zs
 Wo
 lS
 Wo
-Zs
+Gb
 Wo
 lS
 Wo
 Zs
-Zs
+Gb
 Zs
 Zs
 Zy
@@ -44360,15 +45001,15 @@ Ie
 Ie
 Ie
 js
-ht
-Se
-hx
-Up
-vA
+lq
+WL
+Ie
+py
+YO
 Ro
-ht
+lq
 mS
-ht
+lq
 eR
 Ri
 qV
@@ -44387,7 +45028,7 @@ FR
 Ji
 eF
 XY
-ht
+lq
 ua
 ua
 ua
@@ -44561,7 +45202,7 @@ ax
 dg
 dg
 ax
-By
+WR
 zr
 PP
 GR
@@ -44617,15 +45258,15 @@ Ie
 Ie
 Ie
 js
-ht
-Un
-oO
-Un
-ht
-ht
-ht
+lq
+Zy
+fK
+Zy
+lq
+lq
+lq
 mS
-ht
+lq
 Te
 Ri
 fv
@@ -44644,7 +45285,7 @@ FR
 nT
 eF
 ab
-ht
+lq
 ua
 ua
 ua
@@ -44808,9 +45449,9 @@ ua
 ua
 ua
 ua
-aS
-uZ
-zc
+ua
+ua
+ua
 ua
 ua
 ua
@@ -44854,15 +45495,15 @@ ua
 ua
 CA
 Rn
-Rn
+Tr
 zO
 oW
 hY
-Rn
+Tr
 zO
 oW
 hY
-Rn
+Tr
 Rn
 CA
 Zs
@@ -44880,10 +45521,10 @@ Ie
 WS
 JH
 lq
-ht
+lq
 mS
-ht
-eR
+lq
+rM
 of
 KS
 NH
@@ -44901,7 +45542,7 @@ mK
 Nz
 eF
 ZE
-ht
+lq
 ua
 ua
 ua
@@ -45065,8 +45706,8 @@ ua
 ua
 ua
 ua
-zn
-gf
+ua
+ua
 ua
 ua
 ua
@@ -45086,7 +45727,7 @@ yo
 or
 UY
 UY
-UY
+ym
 UY
 Ah
 jH
@@ -45137,9 +45778,9 @@ Ie
 Ie
 wK
 lq
-ht
+lq
 mS
-ht
+lq
 oN
 cO
 eR
@@ -45158,7 +45799,7 @@ Ji
 Ji
 Ji
 ke
-ht
+lq
 ua
 ua
 ua
@@ -45322,9 +45963,9 @@ ua
 ua
 ua
 ua
-GG
-KN
-GY
+ua
+ua
+ua
 ua
 ua
 ua
@@ -45394,13 +46035,13 @@ Cv
 Tm
 ly
 lq
-ht
+lq
 mS
-ht
-ht
-ht
-ht
-ht
+lq
+lq
+lq
+lq
+lq
 ht
 ht
 EI
@@ -45411,11 +46052,11 @@ EI
 EI
 ht
 ht
-ht
-ht
+lq
+lq
 lE
-ht
-ht
+lq
+lq
 ua
 ua
 ua
@@ -45579,17 +46220,17 @@ ua
 ua
 ua
 ua
-zD
-Dm
-OQ
+ua
+ua
+ua
 ua
 ua
 ua
 ax
-dg
+at
 dg
 ax
-Nt
+tL
 Nt
 DQ
 zr
@@ -45651,13 +46292,13 @@ jV
 lq
 Zy
 lq
-ht
+lq
 mS
 mS
+zn
 mS
 mS
-mS
-ht
+lq
 ek
 Sj
 CE
@@ -45668,10 +46309,10 @@ CE
 CE
 cb
 CO
-ht
+lq
 mS
 mS
-ht
+lq
 ua
 ua
 ua
@@ -45836,9 +46477,9 @@ ua
 ua
 ua
 ua
-YC
-dG
-IB
+ua
+ua
+ua
 ua
 ua
 ua
@@ -45850,7 +46491,7 @@ WQ
 zX
 fG
 NP
-PP
+qU
 nP
 fG
 fG
@@ -45898,23 +46539,23 @@ ua
 ua
 ua
 lq
-Zs
+Gb
 Zy
 iE
 Zy
-Zs
+Gb
 Zy
 iE
 Zy
-Zs
+Gb
 lq
-ht
-ht
-ht
-ht
-ht
+lq
+lq
+lq
+lq
+lq
 mS
-ht
+lq
 ek
 Sj
 CE
@@ -45925,10 +46566,10 @@ KW
 CE
 cb
 CO
-ht
+lq
 mS
-ht
-ht
+lq
+lq
 ua
 ua
 ua
@@ -46093,9 +46734,9 @@ ua
 ua
 ua
 ua
-tq
-TZ
-Rc
+ua
+ua
+ua
 ua
 ua
 ax
@@ -46120,7 +46761,7 @@ dJ
 dJ
 ol
 qp
-tJ
+Ho
 GC
 GC
 Rh
@@ -46169,10 +46810,10 @@ ua
 ua
 ua
 ua
-ht
+lq
 mS
-ht
-ek
+lq
+oP
 Sj
 CE
 CE
@@ -46182,9 +46823,9 @@ CE
 CE
 cb
 CO
-ht
-mS
-ht
+lq
+xO
+lq
 ua
 ua
 ua
@@ -46350,9 +46991,9 @@ ua
 ua
 ua
 ua
-wS
-bx
-ri
+ua
+ua
+ua
 ua
 ua
 ax
@@ -46426,9 +47067,9 @@ ua
 ua
 ua
 ua
-ht
+lq
 mS
-ht
+lq
 ek
 Sj
 CE
@@ -46438,10 +47079,10 @@ CE
 KW
 CE
 cb
-CO
-ht
+ph
+lq
 mS
-ht
+lq
 ua
 ua
 ua
@@ -46607,9 +47248,9 @@ ua
 ua
 ua
 ua
-PJ
-IO
-Ig
+ua
+ua
+ua
 ua
 ua
 ax
@@ -46683,9 +47324,9 @@ ua
 ua
 ua
 ua
-ht
-mS
-ht
+lq
+aS
+lq
 ek
 Sj
 CE
@@ -46696,9 +47337,9 @@ CE
 CE
 cb
 CO
-ht
+lq
 mS
-ht
+lq
 ua
 ua
 ua
@@ -46864,9 +47505,9 @@ ua
 ua
 ua
 ua
-Bd
-nk
-Iy
+ua
+ua
+ua
 ua
 ua
 ax
@@ -46940,22 +47581,22 @@ ua
 ua
 ua
 ua
-ht
+lq
 mS
-ht
-ht
-ht
+lq
+lq
+lq
 ci
 ci
 ci
 ci
 ci
 Ph
-ht
-ht
-ht
+lq
+lq
+lq
 mS
-ht
+lq
 ua
 ua
 ua
@@ -47121,9 +47762,9 @@ ua
 ua
 ua
 ua
-xO
-Mu
-pY
+ua
+ua
+ua
 ua
 ua
 ax
@@ -47143,10 +47784,10 @@ zE
 dg
 ax
 EH
-ki
+TM
 or
 AN
-PW
+tB
 PW
 or
 GC
@@ -47197,22 +47838,22 @@ ua
 ua
 ua
 ua
-ht
+lq
 mS
 mS
 mS
-ht
+lq
 ZX
 ZX
-ZX
+ja
 ZX
 ZX
 mS
 pP
 mS
+zn
 mS
-mS
-ht
+lq
 ua
 ua
 ua
@@ -47378,9 +48019,9 @@ ua
 ua
 ua
 ua
-ba
-fC
-Fy
+ua
+ua
+ua
 ua
 ua
 ax
@@ -47412,7 +48053,7 @@ QT
 LV
 LV
 LV
-LV
+gO
 or
 ua
 ua
@@ -47454,22 +48095,22 @@ ua
 ua
 ua
 ua
-ht
-ht
-ht
+lq
+lq
+lq
 uR
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
 qz
-ht
-ht
-ht
+lq
+lq
+lq
 ua
 ua
 ua
@@ -47635,9 +48276,9 @@ ua
 ua
 ua
 ua
-gr
-fe
-Tr
+ua
+ua
+ua
 ua
 ua
 ax
@@ -47713,18 +48354,18 @@ ua
 ua
 ua
 ua
-ht
+lq
 fl
 vG
+Se
+Se
+Se
+Se
 vG
-vG
-vG
-vG
-vG
-vG
-vG
+Se
+Se
 xt
-ht
+lq
 ua
 ua
 ua
@@ -47921,7 +48562,7 @@ or
 or
 or
 GC
-GC
+uP
 or
 ae
 ds
@@ -47970,18 +48611,18 @@ ua
 ua
 ua
 ua
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
-ht
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
+lq
 ua
 ua
 ua
@@ -48173,7 +48814,7 @@ ax
 GC
 GC
 GC
-GC
+Vm
 GC
 GC
 or
@@ -48183,7 +48824,7 @@ or
 VQ
 ds
 ft
-Hz
+oD
 or
 ua
 ua
@@ -48686,7 +49327,7 @@ Ve
 ax
 GC
 GC
-GC
+TZ
 GC
 GC
 GC
@@ -49371,8 +50012,8 @@ ua
 ua
 ua
 XH
-wh
-wh
+XH
+BV
 wh
 wh
 wh
@@ -49712,7 +50353,7 @@ ua
 ua
 ua
 or
-GC
+KN
 pE
 hg
 fE
@@ -49723,7 +50364,7 @@ xM
 CP
 LP
 rO
-rO
+Rc
 or
 ua
 ua
@@ -50913,8 +51554,8 @@ ua
 CG
 ua
 XH
-wh
-wh
+XH
+BV
 wh
 wh
 wh
@@ -51000,10 +51641,10 @@ or
 GC
 sg
 Vr
+zY
 Vr
 Vr
-Vr
-Vr
+zY
 Ua
 ju
 GC
@@ -51263,7 +51904,7 @@ or
 or
 or
 or
-GC
+KN
 pE
 hg
 hg
@@ -51440,7 +52081,7 @@ xI
 wh
 av
 Pf
-tE
+wP
 Pf
 gE
 Fx
@@ -51527,7 +52168,7 @@ hg
 hg
 hg
 bj
-GC
+uP
 or
 ua
 ua
@@ -52471,11 +53112,11 @@ RN
 RN
 RN
 XH
-BU
+qP
 NO
 NO
 NO
-xI
+JU
 xI
 xI
 lk
@@ -52965,7 +53606,7 @@ NA
 NA
 NA
 NA
-NA
+eX
 CG
 ua
 XH
@@ -52983,7 +53624,7 @@ Nq
 he
 Rl
 RN
-RN
+CL
 XH
 nu
 dc
@@ -53216,7 +53857,7 @@ ua
 ua
 ua
 CG
-kU
+Nd
 kU
 kU
 NA
@@ -53234,7 +53875,7 @@ Xj
 wh
 fz
 av
-XH
+ir
 sQ
 RN
 Kl
@@ -53490,18 +54131,18 @@ Xj
 wh
 wh
 wh
-av
-XH
+Ln
+ir
 HO
 RN
-RN
+VG
 RN
 RN
 RN
 qf
 QI
 Gf
-Gf
+Sb
 Gf
 JM
 XH
@@ -54265,11 +54906,11 @@ XV
 XH
 EZ
 SF
-Sx
+yG
 XH
 Ij
 Mg
-Mg
+zB
 XH
 ua
 ua
@@ -54759,11 +55400,11 @@ ua
 ua
 CG
 NA
+Yq
 NA
 NA
 NA
-NA
-NA
+Yq
 NA
 CG
 ua
@@ -70326,39 +70967,39 @@ ua
 ua
 ua
 ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
 ua
 ua
 ua
@@ -70583,39 +71224,39 @@ ua
 ua
 ua
 ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
-ua
+yr
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+Ww
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+yr
 ua
 ua
 ua
@@ -70840,39 +71481,39 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-Ww
+Ks
+EO
+Ks
+Ks
+Ks
+Ks
+Ks
+Ks
+Ks
+Ks
+Ks
+Ks
+Ks
+LD
+xf
+Ih
+Ih
+Ih
+Ih
+Ih
+Ih
+Ih
+Ih
+Ih
+Ih
+Ih
+Ih
+Ih
+Ih
 rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-ua
+yr
 ua
 ua
 ua
@@ -71097,10 +71738,10 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Ks
-EO
+Ks
 Ks
 Ks
 Ks
@@ -71129,7 +71770,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -71354,8 +71995,9 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
+ZG
 Ks
 Ks
 Ks
@@ -71364,9 +72006,8 @@ Ks
 Ks
 Ks
 Ks
-Ks
-Ks
-Ks
+GT
+sz
 Ks
 Ks
 LD
@@ -71386,7 +72027,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -71611,9 +72252,10 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
-ZG
+Ks
+Ks
 Ks
 Ks
 Ks
@@ -71623,9 +72265,8 @@ Ks
 Ks
 Ks
 GT
-sz
 Ks
-Ks
+Hg
 LD
 xf
 Ih
@@ -71643,7 +72284,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -71868,21 +72509,21 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Ks
 Ks
 Ks
 Ks
+sz
 Ks
 Ks
 Ks
 Ks
 Ks
 Ks
-GT
 Ks
-Hg
+Ks
 LD
 xf
 Ih
@@ -71900,7 +72541,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -72125,16 +72766,16 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Ks
 Ks
 Ks
 Ks
-sz
+GT
 Ks
-Ks
-Ks
+yR
+dw
 Ks
 Ks
 Ks
@@ -72157,7 +72798,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -72382,16 +73023,16 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
+Re
 Ks
 Ks
 Ks
 Ks
-GT
 Ks
-yR
-dw
+wl
+xB
 Ks
 Ks
 Ks
@@ -72414,7 +73055,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -72639,7 +73280,7 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Re
 Ks
@@ -72647,12 +73288,12 @@ Ks
 Ks
 Ks
 Ks
-wl
-xB
 Ks
 Ks
 Ks
 Ks
+Ks
+NS
 Ks
 LD
 xf
@@ -72671,7 +73312,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -72896,7 +73537,7 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Re
 Ks
@@ -72909,7 +73550,7 @@ Ks
 Ks
 Ks
 Ks
-NS
+Ks
 Ks
 LD
 xf
@@ -72928,7 +73569,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -73153,9 +73794,8 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
-Re
 Ks
 Ks
 Ks
@@ -73167,6 +73807,7 @@ Ks
 Ks
 Ks
 Ks
+NS
 Ks
 LD
 xf
@@ -73185,7 +73826,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -73410,7 +74051,7 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Ks
 Ks
@@ -73419,11 +74060,11 @@ Ks
 Ks
 Ks
 Ks
+sz
 Ks
 Ks
 Ks
 Ks
-NS
 Ks
 LD
 xf
@@ -73442,7 +74083,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -73667,8 +74308,9 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
+Re
 Ks
 Ks
 Ks
@@ -73676,11 +74318,10 @@ Ks
 Ks
 Ks
 Ks
-sz
 Ks
 Ks
 Ks
-Ks
+NS
 Ks
 LD
 xf
@@ -73699,7 +74340,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -73924,7 +74565,7 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Re
 Ks
@@ -73933,11 +74574,11 @@ Ks
 Ks
 Ks
 Ks
+DD
 Ks
 Ks
 Ks
 Ks
-NS
 Ks
 LD
 xf
@@ -73956,7 +74597,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -74181,20 +74822,20 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Re
 Ks
+GT
+EO
 Ks
 Ks
 Ks
 Ks
 Ks
-DD
 Ks
 Ks
-Ks
-Ks
+Bs
 Ks
 LD
 xf
@@ -74213,7 +74854,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -74438,12 +75079,8 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
-Re
-Ks
-GT
-EO
 Ks
 Ks
 Ks
@@ -74451,7 +75088,11 @@ Ks
 Ks
 Ks
 Ks
-Bs
+Ks
+Ks
+Ks
+Ks
+Ks
 Ks
 LD
 xf
@@ -74470,7 +75111,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -74695,7 +75336,7 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Ks
 Ks
@@ -74727,7 +75368,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -74952,7 +75593,7 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Ks
 Ks
@@ -74963,8 +75604,8 @@ Ks
 Ks
 Ks
 Ks
-Ks
-Ks
+EO
+GT
 Ks
 Ks
 LD
@@ -74984,7 +75625,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -75209,7 +75850,7 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Ks
 Ks
@@ -75220,8 +75861,8 @@ Ks
 Ks
 Ks
 Ks
-EO
-GT
+Ks
+Ks
 Ks
 Ks
 LD
@@ -75241,7 +75882,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -75466,10 +76107,10 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
 Ks
-Ks
+GX
 Ks
 Ks
 Ks
@@ -75498,7 +76139,7 @@ Ih
 Ih
 Ih
 rb
-ua
+yr
 ua
 ua
 ua
@@ -75723,39 +76364,39 @@ ua
 ua
 ua
 ua
-ua
+yr
 nV
-Ks
-GX
-Ks
-Ks
-Ks
-Ks
-Ks
-Ks
-Ks
-Ks
-Ks
-Ks
-Ks
-LD
-xf
-Ih
-Ih
-Ih
-Ih
-Ih
-Ih
-Ih
-Ih
-Ih
-Ih
-Ih
-Ih
-Ih
-Ih
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+nV
+Ww
 rb
-ua
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+rb
+yr
 ua
 ua
 ua
@@ -75980,39 +76621,39 @@ ua
 ua
 ua
 ua
-ua
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-nV
-Ww
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-rb
-ua
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
+yr
 ua
 ua
 ua

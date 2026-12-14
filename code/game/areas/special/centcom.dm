@@ -8,7 +8,7 @@
 	area_flags = AREA_FLAG_IS_CENTCOM
 
 	requires_power = FALSE
-	dynamic_lighting = FALSE
+	dynamic_lighting = TRUE
 
 /area/centcom/control
 	name = "\improper CentCom Control"
