@@ -10548,6 +10548,9 @@
 "Xy" = (
 /obj/machinery/vending/engivend,
 /obj/effect/decal/floor/industrial/vault,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "Xz" = (
