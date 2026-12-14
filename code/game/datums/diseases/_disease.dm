@@ -84,29 +84,17 @@ GLOBAL_GLOBL_LIST_INIT(diseases, subtypesof(/datum/disease))
 	return
 
 /datum/disease/proc/has_cure()//check if affected_mob has required reagents.
-	if(!cure_id)
+	if(!cure_id || isnull(affected_mob?.reagents))
 		return 0
-	var/result = 1
-	if(cure_list == list(cure_id))
-		if(islist(cure_id))
-			for(var/C_id in cure_id)
-				if(!affected_mob.reagents.has_reagent(C_id))
-					result = 0
-		else if(!affected_mob.reagents.has_reagent(cure_id))
-			result = 0
-	else
-		for(var/C_list in cure_list)
-			if(islist(C_list))
-				for(var/C_id in cure_id)
-					if(affected_mob.reagents != null)
-						result = 0
-					else if(!affected_mob.reagents.has_reagent(C_id))
-						result = 0
-			else if(affected_mob.reagents != null)
-				if(!affected_mob.reagents.has_reagent(C_list))
-					result = 0
-
-	return result
+	// Every reagent in cure_list is required, and entries can be lists of reagents.
+	for(var/cure in cure_list)
+		if(islist(cure))
+			for(var/sub_cure in cure)
+				if(!affected_mob.reagents.has_reagent(sub_cure))
+					return 0
+		else if(!affected_mob.reagents.has_reagent(cure))
+			return 0
+	return 1
 
 /datum/disease/proc/spread_by_touch()
 	switch(spread_type)
