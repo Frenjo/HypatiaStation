@@ -10,3 +10,5 @@
 #define ATOM_FLAG_NO_SCREENTIP BITFLAG(4) // This atom doesn't display a screentip when you mouse over it.
 
 #define ATOM_FLAG_UNSIMULATED BITFLAG(5) // This atom doesn't get "affected by things".
+
+#define ATOM_FLAG_INITIALISED BITFLAG(6) // This atom has had initialise() called on it. Set by /atom/proc/initialise(), don't set this manually.

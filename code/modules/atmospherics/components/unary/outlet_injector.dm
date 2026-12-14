@@ -22,6 +22,7 @@
 /obj/machinery/atmospherics/unary/outlet_injector/atmos_initialise()
 	. = ..()
 	radio_connection = register_radio(src, null, frequency, RADIO_ATMOSIA)
+	broadcast_status()
 
 /obj/machinery/atmospherics/unary/outlet_injector/Destroy()
 	unregister_radio(src, frequency)

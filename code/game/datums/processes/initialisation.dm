@@ -18,11 +18,16 @@ PROCESS_DEF(initialisation)
 	for(var/atom/A in world)
 		initialise_atom(A, TRUE)
 
+	// Atoms can be deleted by other atoms' late_initialise() before we get to them.
 	for_no_type_check(var/atom/A, late_loaders)
+		if(GC_DESTROYED(A))
+			continue
 		A.late_initialise()
 	late_loaders.Cut()
 
 	for_no_type_check(var/atom/A, late_qdels)
+		if(GC_DESTROYED(A))
+			continue
 		qdel(A)
 	late_qdels.Cut()
 
@@ -37,7 +42,17 @@ PROCESS_DEF(initialisation)
 		disable() // If we've initialized all pending objects, disable ourselves.
 
 /datum/process/initialisation/proc/initialise_atom(atom/A, mapload)
+	// Skips atoms that were deleted before we got to them (deleted atoms stay in world until they're garbage collected),
+	// and atoms that have already been initialised (such as ones created during the mapload pass and also queued by hand).
+	if(GC_DESTROYED(A))
+		return
+	if(HAS_ATOM_FLAGS(A, ATOM_FLAG_INITIALISED))
+		return
+
 	var/result = A.initialise()
+	// The atom deleted itself during initialise(), so there's nothing left to late initialise or delete.
+	if(GC_DESTROYED(A))
+		return
 	if(result != INITIALISE_NORMAL)
 		switch(result)
 			if(INITIALISE_LATE)

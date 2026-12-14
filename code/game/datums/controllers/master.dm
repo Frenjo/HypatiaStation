@@ -5,13 +5,14 @@
  *
  * Takes over after global initialisation happens and the world has been created:
  *	Generates syndicate code phrases and responses.
- *	Initialises job and radio controllers.
- *	Sets up processes.
- *	Calls initialise() on all areas, simulated turfs and movable atoms.
- *	Calls atmos_initialise() and post_status() on all pipe networks and atmospherics machinery.
+ *	Initialises job, radio and economy controllers.
+ *	Creates all processes, then sets them up in order, with deferred processes last.
+ *		The ticker's setup loads an away mission and generates the mining asteroid.
+ *		The initialisation process's setup, deferred until last, calls initialise() and late_initialise() on all atoms.
+ *		Atmospherics machinery connects to its neighbours and broadcasts its status from atmos_initialise(), called in late_initialise().
+ *	Builds the powernets.
  *	Populates latejoin spawn points.
  *	Creates the space parallax background.
- *	Calls setup_genetics() to initialise DNA2.
  *	Sets up factions.
  *	Sets up xenoarchaeological finds and artifacts.
  *
@@ -215,15 +216,21 @@ CONTROLLER_DEF(master)
 	var/start_time = world.timeofday
 	to_world(SPAN_DANGER("Initialising processes."))
 
+	// Creates every process before any of them are set up, so all of the global.PC* references exist by the time setup() runs.
+	var/list/datum/process/to_setup = list()
 	var/process
 	// Adds all the processes we can find, except those deferred until later.
 	for(process in subtypesof(/datum/process))
 		if(!(process in deferred_setup_list))
-			add_process(new process(src))
+			to_setup.Add(add_process(new process(src)))
 
-	// Adds all deferred processes to the end of the list.
+	// Adds all deferred processes to the end of the list, in the order they were deferred.
 	for(process in deferred_setup_list)
-		add_process(new process(src))
+		to_setup.Add(add_process(new process(src)))
+
+	// Sets up the processes in order.
+	for_no_type_check(var/datum/process/P, to_setup)
+		setup_process(P)
 
 	// Reports how long full process initialisation took.
 	to_world(SPAN_DANGER("Initialised all processes in [(world.timeofday - start_time) / 10] second\s."))
@@ -320,11 +327,12 @@ CONTROLLER_DEF(master)
 	if(!(process_path in deferred_setup_list))
 		deferred_setup_list.Add(process_path)
 
+/*
+ * add_process()
+ * Registers a process with the master controller and returns it.
+ * This does not set the process up, see setup_process().
+ */
 /datum/controller/master/proc/add_process(datum/process/process)
-	var/start_time = world.timeofday
-	// Reports that we're initialising a process.
-	to_world(SPAN_DANGER("Initialising [process.name] process."))
-
 	processes.Add(process)
 	process.idle()
 	idle.Add(process)
@@ -343,11 +351,22 @@ CONTROLLER_DEF(master)
 	record_start(process, 0)
 	record_end(process, 0)
 
-	// Sets up the process.
-	process.setup()
-
 	// Saves the process in the type -> instance map.
 	processes_by_type[process.type] = process
+
+	return process
+
+/*
+ * setup_process()
+ * Calls setup() on a process that has already been added with add_process().
+ */
+/datum/controller/master/proc/setup_process(datum/process/process)
+	var/start_time = world.timeofday
+	// Reports that we're initialising a process.
+	to_world(SPAN_DANGER("Initialising [process.name] process."))
+
+	// Sets up the process.
+	process.setup()
 
 	// Waits until setup is done.
 	WAIT_FOR_BACKLOG

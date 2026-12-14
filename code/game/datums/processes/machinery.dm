@@ -13,12 +13,6 @@ PROCESS_DEF(machinery)
 	var/static/list/obj/item/processing_power_items = list()
 	var/static/list/datum/powernet/powernets = list()
 
-/datum/process/machinery/setup()
-	to_world(SPAN_DANGER("↪ Initialising atmos machinery..."))
-	FOR_MACHINES_SUBTYPED(machine, /obj/machinery/atmospherics/unary)
-		if(!GC_DESTROYED(machine))
-			machine.broadcast_status()
-
 /datum/process/machinery/do_work()
 	internal_sort()
 	internal_process_machinery()
