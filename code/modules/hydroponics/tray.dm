@@ -535,8 +535,8 @@
 				// You're an idiot of thinking that one of the most corrosive and deadly gasses would be beneficial
 				if(S.reagents.has_reagent("fluorine", 1))
 					health -= round(S.reagents.get_reagent_amount("fluorine") * 2)
-					toxic += round(S.reagents.get_reagent_amount("flourine") * 2.5)
-					waterlevel -= round(S.reagents.get_reagent_amount("flourine") * 0.5)
+					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 2.5)
+					waterlevel -= round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 0.5)
 					weedlevel -= rand(1, 4)
 
 				// You're an idiot of thinking that one of the most corrosive and deadly gasses would be beneficial
