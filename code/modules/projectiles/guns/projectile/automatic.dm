@@ -116,18 +116,22 @@
 		update_icon()
 		to_chat(user, SPAN_NOTICE("You remove the magazine from [src]."))
 
-/obj/item/gun/projectile/automatic/l6_saw/attackby(obj/item/A, mob/user)
+/obj/item/gun/projectile/automatic/l6_saw/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/ammo_magazine))
+		return ..()
+
 	if(!cover_open)
 		to_chat(user, SPAN_NOTICE("[src]'s cover is closed! You can't insert a new mag!"))
-		return
-	else if(cover_open && mag_inserted)
+		return TRUE
+	if(mag_inserted)
 		to_chat(user, SPAN_NOTICE("[src] already has a magazine inserted!"))
-		return
-	else if(cover_open && !mag_inserted)
+		return TRUE
+
+	. = ..()
+	if(length(loaded))
 		mag_inserted = TRUE
 		to_chat(user, SPAN_NOTICE("You insert the magazine!"))
 		update_icon()
-	. = ..()
 
 /* The thing I found with guns in ss13 is that they don't seem to simulate the rounds in the magazine in the gun.
    Afaik, since projectile.dm features a revolver, this would make sense since the magazine is part of the gun.

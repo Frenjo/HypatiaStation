@@ -82,6 +82,9 @@
 	calibre = "shotgun"
 	max_shells = 2
 
+	// Items which can saw off the barrel.
+	var/static/list/barrel_cutters = list(/obj/item/circular_saw, /obj/item/melee/energy, /obj/item/pickaxe/plasmacutter)
+
 /obj/item/gun/projectile/shotgun/doublebarrel/load_into_chamber()
 //	if(in_chamber)
 //		return 1 {R}
@@ -111,35 +114,28 @@
 	to_chat(user, SPAN_NOTICE("You break \the [src]."))
 	update_icon()
 
-/obj/item/gun/projectile/shotgun/doublebarrel/attackby(obj/item/A, mob/user)
-	if(istype(A, /obj/item/ammo_casing) && load_method == SPEEDLOADER)
-		var/obj/item/ammo_casing/AC = A
-		if(AC.caliber == calibre && (length(loaded) < max_shells) && (length(contents) < max_shells))	//forgive me father, for i have sinned
-			user.drop_item()
-			AC.forceMove(src)
-			loaded.Add(AC)
-			to_chat(user, SPAN_NOTICE("You load a shell into \the [src]!"))
-	A.update_icon()
-	update_icon()
+/obj/item/gun/projectile/shotgun/doublebarrel/attack_by(obj/item/I, mob/user)
+	if(!is_type_in_list(I, barrel_cutters))
+		return ..()
 
-	if(istype(A, /obj/item/circular_saw) || istype(A, /obj/item/melee/energy) || istype(A, /obj/item/pickaxe/plasmacutter))
-		to_chat(user, SPAN_NOTICE("You begin to shorten the barrel of \the [src]."))
-		if(length(loaded))
-			afterattack(user, user)	//will this work?
-			afterattack(user, user)	//it will. we call it twice, for twice the FUN
-			playsound(user, fire_sound, 50, 1)
-			user.visible_message(
-				SPAN_DANGER("The shotgun goes off!"),
-				SPAN_DANGER("The shotgun goes off in your face!")
-			)
-			return
+	to_chat(user, SPAN_NOTICE("You begin to shorten the barrel of \the [src]."))
+	if(length(loaded))
+		afterattack(user, user) // Will this work?
+		afterattack(user, user) // It will. We call it twice, for twice the FUN.
+		playsound(user, fire_sound, 50, 1)
+		user.visible_message(
+			SPAN_DANGER("The shotgun goes off!"),
+			SPAN_DANGER("The shotgun goes off in your face!")
+		)
+		return TRUE
 
-		if(do_after(user, 30))	//SHIT IS STEALTHY EYYYYY
-			icon_state = "sawnshotgun"
-			w_class = 3
-			item_state = "gun"
-			slot_flags &= ~SLOT_BACK	//you can't sling it on your back
-			slot_flags |= SLOT_BELT		//but you can wear it on your belt (poorly concealed under a trenchcoat, ideally)
-			name = "sawn-off shotgun"
-			desc = "Omar's coming!"
-			to_chat(user, SPAN_WARNING("You shorten the barrel of \the [src]!"))
+	if(do_after(user, 3 SECONDS)) // SHIT IS STEALTHY EYYYYY
+		icon_state = "sawnshotgun"
+		w_class = 3
+		item_state = "gun"
+		slot_flags &= ~SLOT_BACK // You can't sling it on your back.
+		slot_flags |= SLOT_BELT // But you can wear it on your belt (poorly concealed under a trenchcoat, ideally).
+		name = "sawn-off shotgun"
+		desc = "Omar's coming!"
+		to_chat(user, SPAN_WARNING("You shorten the barrel of \the [src]!"))
+	return TRUE

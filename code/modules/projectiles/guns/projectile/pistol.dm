@@ -107,19 +107,20 @@
 			return
 	. = ..()
 
-/obj/item/gun/projectile/pistol/attackby(obj/item/I, mob/user)
+/obj/item/gun/projectile/pistol/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/silencer))
-		if(user.l_hand != src && user.r_hand != src)	//if we're not in his hands
+		if(user.l_hand != src && user.r_hand != src) // If we're not in their hands.
 			to_chat(user, SPAN_NOTICE("You'll need [src] in your hands to do that."))
-			return
+			return TRUE
 		user.drop_item()
 		to_chat(user, SPAN_NOTICE("You screw [I] onto [src]."))
-		silenced = I	//dodgy?
+		silenced = I // Dodgy?
 		w_class = 3
-		I.forceMove(src)		//put the silencer into the gun
+		I.forceMove(src) // Puts the silencer into the gun.
 		update_icon()
-		return
-	. = ..()
+		return TRUE
+
+	return ..()
 
 /obj/item/gun/projectile/pistol/update_icon()
 	. = ..()

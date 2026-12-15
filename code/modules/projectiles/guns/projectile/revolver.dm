@@ -134,39 +134,32 @@
 		else
 			loaded.Add(new ammo_type(src))
 
-/obj/item/gun/projectile/russian/attackby(obj/item/A, mob/user)
-	if(isnull(A))
-		return
+// Only ever loads a single bullet, then spins the chamber.
+/obj/item/gun/projectile/russian/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/ammo_magazine))
+		return ..()
 
-	var/num_loaded = 0
-	if(istype(A, /obj/item/ammo_magazine))
-		if(load_method == MAGAZINE && length(loaded))
-			return
-		var/obj/item/ammo_magazine/AM = A
+	var/obj/item/ammo_magazine/AM = I
+	if(getAmmo() <= 0 && length(loaded) < max_shells)
 		for(var/obj/item/ammo_casing/AC in AM.stored_ammo)
-			if(getAmmo() > 0 || length(loaded) >= max_shells)
-				break
-			if(AC.caliber == calibre && length(loaded) < max_shells)
-				AC.forceMove(src)
-				AM.stored_ammo -= AC
-				loaded += AC
-				num_loaded++
-			break
-		A.update_icon()
+			if(AC.caliber != calibre)
+				continue
+			AC.forceMove(src)
+			AM.stored_ammo -= AC
+			loaded += AC
+			AM.update_icon()
+			user.visible_message(
+				SPAN_WARNING("[user] loads a single bullet into the revolver and spins the chamber."),
+				SPAN_WARNING("You load a single bullet into the chamber and spin it.")
+			)
+			Spin()
+			update_icon()
+			return TRUE
 
-	if(num_loaded)
-		user.visible_message(
-			SPAN_WARNING("[user] loads a single bullet into the revolver and spins the chamber."),
-			SPAN_WARNING("You load a single bullet into the chamber and spin it.")
-		)
-	else
-		user.visible_message(
-			SPAN_WARNING("[user] spins the chamber of the revolver."),
-			SPAN_WARNING("You spin the revolver's chamber.")
-		)
-	if(getAmmo() > 0)
-		Spin()
+	// Nothing loaded, so it just spins.
+	attack_self(user)
 	update_icon()
+	return TRUE
 
 /obj/item/gun/projectile/russian/attack_self(mob/user)
 	user.visible_message(
