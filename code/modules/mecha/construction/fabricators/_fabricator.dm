@@ -37,7 +37,7 @@
 /obj/machinery/robotics_fabricator/initialise()
 	. = ..()
 	add_component(/datum/component/material_container, accepted_materials)
-	files = new /datum/research(src) // Sets up the research data holder.
+	files = new /datum/research() // Sets up the research data holder.
 
 /obj/machinery/robotics_fabricator/Destroy()
 	QDEL_NULL(files)
@@ -244,17 +244,17 @@
 /obj/machinery/robotics_fabricator/proc/update_tech()
 	if(isnull(files))
 		return
-	for_no_type_check(var/decl/tech/T, files.known_tech)
-		if(T?.level > 1)
+	for(var/tech_type, tech_level in files.tech_levels)
+		if(tech_level > 1)
 			var/diff
-			switch(T.type) //bad, bad formulas
+			switch(tech_type) //bad, bad formulas
 				if(/decl/tech/materials)
 					var/pmat = 0//Calculations to make up for the fact that these parts and tech modify the same thing
 					for(var/obj/item/stock_part/micro_laser/Ml in component_parts)
 						pmat += Ml.rating
 					if(pmat >= 1)
 						pmat -= 1//So the equations don't have to be reworked, upgrading a single part from T1 to T2 is == to 1 tech level
-					diff = round(initial(resource_coeff) - (initial(resource_coeff) * (T.level + pmat)) / 25, 0.01)
+					diff = round(initial(resource_coeff) - (initial(resource_coeff) * (tech_level + pmat)) / 25, 0.01)
 					if(resource_coeff != diff)
 						resource_coeff = diff
 						. += "Production efficiency increased.<br>"
@@ -264,7 +264,7 @@
 						ptime += Ma.rating
 					if(ptime >= 2)
 						ptime -= 2
-					diff = round(initial(time_coeff) - (initial(time_coeff) * (T.level + ptime)) / 25, 0.1)
+					diff = round(initial(time_coeff) - (initial(time_coeff) * (tech_level + ptime)) / 25, 0.1)
 					if(time_coeff != diff)
 						time_coeff = diff
 						. += "Production routines updated.<br>"
@@ -281,12 +281,8 @@
 			continue
 		found++
 		var/existing_designs = length(files.known_designs)
-		for_no_type_check(var/decl/tech/T, RDC.files.known_tech)
-			files.AddTech2Known(T)
-		for_no_type_check(var/datum/design/D, RDC.files.known_designs)
-			files.AddDesign2Known(D)
-		files.refresh_research()
-		var/i = existing_designs - length(files.known_designs)
+		files.copy_from(RDC.files)
+		var/i = length(files.known_designs) - existing_designs
 		var/tech_output = update_tech()
 		if(!silent)
 			temp = "Processed [i] equipment designs.<br>"

@@ -25,7 +25,7 @@
 /obj/machinery/r_n_d/server/initialise()
 	. = ..()
 	if(isnull(files))
-		files = new /datum/research(src)
+		files = new /datum/research()
 	var/list/temp_list
 	if(!length(id_with_upload))
 		temp_list = list()
@@ -70,10 +70,10 @@
 			health = max(0, health - 1)
 	if(health <= 0)
 		griefProtection() //I dont like putting this in process() but it's the best I can do without re-writing a chunk of rd servers.
-		files.known_designs = list()
-		for_no_type_check(var/decl/tech/T, files.known_tech)
+		files.known_designs.Cut()
+		for_no_type_check(var/decl/tech/T, GET_DECL_SUBTYPE_INSTANCES(/decl/tech))
 			if(prob(1))
-				T.level--
+				files.tech_levels[T.type] = max(files.tech_levels[T.type] - 1, T.starting_level)
 		files.refresh_research()
 	if(delay)
 		delay--
@@ -101,11 +101,7 @@
 //Backup files to centcom to help admins recover data after greifer attacks
 /obj/machinery/r_n_d/server/proc/griefProtection()
 	FOR_MACHINES_TYPED(server, /obj/machinery/r_n_d/server/centcom)
-		for_no_type_check(var/decl/tech/T, files.known_tech)
-			server.files.AddTech2Known(T)
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			server.files.AddDesign2Known(D)
-		server.files.refresh_research()
+		server.files.copy_from(files)
 
 /obj/machinery/r_n_d/server/proc/produce_heat(/*heat_amt*/new_temperature)
 	if(!(stat & (NOPOWER | BROKEN))) //Blatently stolen from space heater.
@@ -243,10 +239,9 @@
 	else if(href_list["reset_tech"])
 		var/choice = alert("Technology Data Rest", "Are you sure you want to reset this technology to its default data? Data lost cannot be recovered.", "Continue", "Cancel")
 		if(choice == "Continue")
-			for_no_type_check(var/decl/tech/T, temp_server.files.known_tech)
-				if(T.type == text2path(href_list["reset_tech"]))
-					T.level = 1
-					break
+			var/decl/tech/tech_type = text2path(href_list["reset_tech"])
+			if(ispath(tech_type, /decl/tech))
+				temp_server.files.tech_levels[tech_type] = tech_type::starting_level
 		temp_server.files.refresh_research()
 
 	else if(href_list["reset_design"])
@@ -254,7 +249,7 @@
 		if(choice == "Continue")
 			for_no_type_check(var/datum/design/D, temp_server.files.known_designs)
 				if(D.type == text2path(href_list["reset_design"]))
-					D.reliability_mod = 0
+					temp_server.files.reliability_mods.Remove(D.type)
 					temp_server.files.known_designs.Remove(D)
 					break
 		temp_server.files.refresh_research()
@@ -304,9 +299,9 @@
 		if(RDSCONTROL_SCREEN_DATA_MENU) //Data Management menu
 			dat += "[temp_server.name] Data ManagementP<BR><BR>"
 			dat += "Known Technologies<BR>"
-			for_no_type_check(var/decl/tech/T, temp_server.files.known_tech)
-				dat += "* [T.name] "
-				dat += "<A href='byond://?src=\ref[src];reset_tech=[T.type]'>(Reset)</A><BR>" //FYI, these are all strings.
+			for_no_type_check_assoc(var/decl/tech/tech_type, tech_level, temp_server.files.tech_levels)
+				dat += "* [tech_type::name] "
+				dat += "<A href='byond://?src=\ref[src];reset_tech=[tech_type]'>(Reset)</A><BR>" //FYI, these are all strings.
 			dat += "Known Designs<BR>"
 			for_no_type_check(var/datum/design/D, temp_server.files.known_designs)
 				dat += "* [D.name] "

@@ -84,7 +84,7 @@ ________________________________________________________________________________
 		/datum/reagent/dylovene, /datum/reagent/nutriment, /datum/reagent/radium, /datum/reagent/hyronalin
 	)
 
-	var/list/stored_research = list()			// For stealing station research.
+	var/alist/stored_research = alist()			// For stealing station research. /decl/tech/* = level
 	var/obj/item/disk/tech/t_disk 	//To copy design onto disk.
 
 		//Other articles of ninja gear worn together, used to easily reference them after initializing.
@@ -154,7 +154,7 @@ ________________________________________________________________________________
 	spark_system.attach(src)
 
 	for_no_type_check(var/decl/tech/T, GET_DECL_SUBTYPE_INSTANCES(/decl/tech)) // Store up on research.
-		stored_research.Add(T)
+		stored_research[T.type] = T.starting_level
 
 	var/reagent_amount //reagent initialize
 	for(var/reagent_id in reagent_list)
@@ -586,13 +586,12 @@ ________________________________________________________________________________
 			if(t_disk)
 				dat += "<a href='byond://?src=\ref[src];choice=Eject Disk'>Eject Disk</a><br>"
 			dat += "<ul>"
-			if(islist(stored_research)) // If there is stored research. Should be but just in case.
-				for(var/decl/tech/current_data in stored_research)
-					dat += "<li>"
-					dat += "[current_data.name]: [current_data.level]"
-					if(t_disk)//If there is a disk inserted. We can either write or overwrite.
-						dat += " <a href='byond://?src=\ref[src];choice=Copy to Disk;target=\ref[current_data]'><i>*Copy to Disk</i></a><br>"
-					dat += "</li>"
+			for_no_type_check_assoc(var/decl/tech/tech_type, tech_level, stored_research)
+				dat += "<li>"
+				dat += "[tech_type::name]: [tech_level]"
+				if(t_disk)//If there is a disk inserted. We can either write or overwrite.
+					dat += " <a href='byond://?src=\ref[src];choice=Copy to Disk;target=[tech_type]'><i>*Copy to Disk</i></a><br>"
+				dat += "</li>"
 			dat += "</ul>"
 	dat += "</body></html>"
 
@@ -749,9 +748,11 @@ ________________________________________________________________________________
 					to_chat(U, "\red <b>ERROR<b>: \black Could not eject disk.")
 
 		if("Copy to Disk")
-			var/decl/tech/current_data = locate(href_list["target"])
-			to_chat(U, "[current_data.name] successfully [(!t_disk.stored) ? "copied" : "overwritten"] to disk.")
-			t_disk.stored = current_data
+			var/decl/tech/tech_type = text2path(href_list["target"])
+			if(isnotnull(t_disk) && ispath(tech_type, /decl/tech))
+				to_chat(U, "[tech_type::name] successfully [isnull(t_disk.stored) ? "copied" : "overwritten"] to disk.")
+				t_disk.stored = tech_type
+				t_disk.stored_level = stored_research[tech_type]
 
 		if("Configure pAI")
 			pai.attack_self(U)
@@ -974,12 +975,9 @@ ________________________________________________________________________________
 			if(TD.stored)//If it has something on it.
 				to_chat(U, "Research information detected, processing...")
 				if(do_after(U, suit_action_delay))
-					for(var/decl/tech/current_data in stored_research)
-						if(current_data.type == TD.stored.type)
-							if(current_data.level<TD.stored.level)
-								current_data.level=TD.stored.level
-							break
+					stored_research[TD.stored] = max(stored_research[TD.stored], TD.stored_level)
 					TD.stored = null
+					TD.stored_level = 0
 					to_chat(U, SPAN_INFO("Data analysed and updated. Disk erased."))
 				else
 					to_chat(U, "\red <b>ERROR</b>: \black Procedure interrupted. Process terminated.")
@@ -1189,18 +1187,14 @@ ________________________________________________________________________________
 			// These colons really need to be removed but I honestly don't feel like entirely rewriting this section right now.
 			if(A:files && istype(A:files, /datum/research))
 				var/datum/research/files = A:files
-				if(length(files.known_tech))
-					for(var/decl/tech/current_data in S.stored_research)
-						to_chat(U, SPAN_INFO("Checking \the [current_data] database."))
-						if(do_after(U, S.suit_action_delay) && G.candrain && isnotnull(A))
-							for_no_type_check(var/decl/tech/analyzing_data, files.known_tech)
-								if(current_data.type == analyzing_data.type)
-									if(analyzing_data.level > current_data.level)
-										to_chat(U, "\blue Database: \black <b>UPDATED</b>.")
-										current_data.level = analyzing_data.level
-									break //Move on to next.
-						else
-							break //Otherwise, quit processing.
+				for_no_type_check(var/decl/tech/T, GET_DECL_SUBTYPE_INSTANCES(/decl/tech))
+					to_chat(U, SPAN_INFO("Checking \the [T.name] database."))
+					if(do_after(U, S.suit_action_delay) && G.candrain && isnotnull(A))
+						if(files.tech_levels[T.type] > S.stored_research[T.type])
+							to_chat(U, "\blue Database: \black <b>UPDATED</b>.")
+							S.stored_research[T.type] = files.tech_levels[T.type]
+					else
+						break //Otherwise, quit processing.
 			to_chat(U, SPAN_INFO("Data analysed. Process finished."))
 
 		if("WIRE")

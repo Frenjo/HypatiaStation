@@ -52,7 +52,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 /obj/machinery/computer/rdconsole/initialise()
 	. = ..()
-	files = new /datum/research(src) // Sets up the research data holder.
+	files = new /datum/research() // Sets up the research data holder.
 	if(!id)
 		FOR_MACHINES_TYPED(server, /obj/machinery/r_n_d/server/centcom)
 			server.assign_server_ids()
@@ -79,11 +79,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 // Have it automatically push research to the centcom server so wild griffins can't fuck up R&D's work --NEO
 /obj/machinery/computer/rdconsole/proc/grief_protection()
 	FOR_MACHINES_TYPED(server, /obj/machinery/r_n_d/server/centcom)
-		for_no_type_check(var/decl/tech/T, files.known_tech)
-			server.files.AddTech2Known(T)
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			server.files.AddDesign2Known(D)
-		server.files.refresh_research()
+		server.files.copy_from(files)
 
 /*	Instead of calling this every tick, it is only being called when needed
 /obj/machinery/computer/rdconsole/process()
@@ -146,12 +142,14 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		screen = 0.0
 		spawn(50)
 			screen = 1.2
-			files.AddTech2Known(t_disk.stored)
+			if(isnotnull(t_disk?.stored))
+				files.add_tech(t_disk.stored, t_disk.stored_level)
 			updateUsrDialog()
 			grief_protection() //Update centcom too
 
 	else if(href_list["clear_tech"]) //Erase data on the technology disk.
 		t_disk.stored = null
+		t_disk.stored_level = 0
 
 	else if(href_list["eject_tech"]) //Eject the technology disk.
 		t_disk:loc = src.loc
@@ -159,22 +157,24 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		screen = 1.0
 
 	else if(href_list["copy_tech"]) //Copys some technology data from the research holder to the disk.
-		for_no_type_check(var/decl/tech/T, files.known_tech)
-			if(text2path(href_list["copy_tech_ID"]) == T.type)
-				t_disk.stored = T
-				break
+		var/tech_type = text2path(href_list["copy_tech_ID"])
+		if(ispath(tech_type, /decl/tech))
+			t_disk.stored = tech_type
+			t_disk.stored_level = files.tech_levels[tech_type]
 		screen = 1.2
 
 	else if(href_list["updt_design"]) //Updates the research holder with design data from the design disk.
 		screen = 0.0
 		spawn(50)
 			screen = 1.4
-			files.AddDesign2Known(d_disk.blueprint)
+			if(isnotnull(d_disk?.blueprint))
+				files.add_design(d_disk.blueprint, d_disk.reliability_mod)
 			updateUsrDialog()
 			grief_protection() //Update centcom too
 
 	else if(href_list["clear_design"]) //Erases data on the design disk.
 		d_disk.blueprint = null
+		d_disk.reliability_mod = 0
 
 	else if(href_list["eject_design"]) //Eject the design disk.
 		d_disk:loc = src.loc
@@ -185,6 +185,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		for_no_type_check(var/datum/design/D, files.known_designs)
 			if(text2path(href_list["copy_design_ID"]) == D.type)
 				d_disk.blueprint = D
+				d_disk.reliability_mod = files.reliability_mods[D.type] || 0
 				break
 		screen = 1.4
 
@@ -267,18 +268,10 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 						if(server.disabled)
 							continue
 						if((id in server.id_with_upload) || istype(server, /obj/machinery/r_n_d/server/centcom))
-							for_no_type_check(var/decl/tech/T, files.known_tech)
-								server.files.AddTech2Known(T)
-							for_no_type_check(var/datum/design/D, files.known_designs)
-								server.files.AddDesign2Known(D)
-							server.files.refresh_research()
+							server.files.copy_from(files)
 							server_processed = 1
 						if(((id in server.id_with_download) && !istype(server, /obj/machinery/r_n_d/server/centcom)) || server.hacked)
-							for_no_type_check(var/decl/tech/T, server.files.known_tech)
-								files.AddTech2Known(T)
-							for_no_type_check(var/datum/design/D, server.files.known_designs)
-								files.AddDesign2Known(D)
-							files.refresh_research()
+							files.copy_from(server.files)
 							server_processed = 1
 						if(!istype(server, /obj/machinery/r_n_d/server/centcom) && server_processed)
 							server.produce_heat(100)
@@ -317,9 +310,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 						var/obj/new_item = new being_built.build_path(src)
 						if(new_item.type == /obj/item/storage/backpack/holding)
 							new_item.investigate_log("built by [key]", "singulo")
-						new_item.reliability = being_built.reliability
-						if(machine.hacked)
-							being_built.reliability = max((new_item.reliability / 2), 0)
+						new_item.reliability = files.get_design_reliability(being_built)
 						/*if(being_built.locked)
 							var/obj/item/storage/lockbox/L = new/obj/item/storage/lockbox(machine.loc)
 							new_item.forceMove(L)
@@ -355,9 +346,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 						return
 
 					var/obj/new_item = new being_built.build_path(src)
-					new_item.reliability = being_built.reliability
-					if(machine.hacked)
-						being_built.reliability = max((new_item.reliability / 2), 0)
+					new_item.reliability = files.get_design_reliability(being_built)
 					new_item.forceMove(machine.loc)
 					machine.busy = 0
 					screen = 4.1
@@ -413,7 +402,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		if(choice == "Continue")
 			screen = 0.0
 			qdel(files)
-			files = new /datum/research(src)
+			files = new /datum/research()
 			spawn(20)
 				screen = 1.6
 				updateUsrDialog()
@@ -479,12 +468,12 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 		if(1.1) //Research viewer
 			dat += "Current Research Levels:<BR><BR>"
-			for_no_type_check(var/decl/tech/T, files.known_tech)
-				if(T.level == 0) // If it's a secret tech, don't display it until it's actually researched.
+			for_no_type_check_assoc(var/decl/tech/tech_type, tech_level, files.tech_levels)
+				if(tech_level == 0) // If it's a secret tech, don't display it until it's actually researched.
 					continue
-				dat += "[T.name]<BR>"
-				dat +=  "* Level: [T.level]<BR>"
-				dat +=  "* Summary: [T.desc]<HR>"
+				dat += "[tech_type::name]<BR>"
+				dat +=  "* Level: [tech_level]<BR>"
+				dat +=  "* Summary: [tech_type::desc]<HR>"
 			dat += "<A href='byond://?src=\ref[src];menu=1.0'>Main Menu</A>"
 
 		if(1.2) //Technology Disk Menu
@@ -495,9 +484,10 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				dat += "Operations: "
 				dat += "<A href='byond://?src=\ref[src];menu=1.3'>Load Tech to Disk</A> || "
 			else
-				dat += "Name: [t_disk.stored.name]<BR>"
-				dat += "Level: [t_disk.stored.level]<BR>"
-				dat += "Description: [t_disk.stored.desc]<HR>"
+				var/decl/tech/stored_tech = t_disk.stored
+				dat += "Name: [stored_tech::name]<BR>"
+				dat += "Level: [t_disk.stored_level]<BR>"
+				dat += "Description: [stored_tech::desc]<HR>"
 				dat += "Operations: "
 				dat += "<A href='byond://?src=\ref[src];updt_tech=1'>Upload to Database</A> || "
 				dat += "<A href='byond://?src=\ref[src];clear_tech=1'>Clear Disk</A> || "
@@ -507,9 +497,9 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 			dat += "<BR><A href='byond://?src=\ref[src];menu=1.0'>Main Menu</A> || "
 			dat += "<A href='byond://?src=\ref[src];menu=1.2'>Return to Disk Operations</A><HR>"
 			dat += "Load Technology to Disk:<BR><BR>"
-			for_no_type_check(var/decl/tech/T, files.known_tech)
-				dat += "[T.name] "
-				dat += "<A href='byond://?src=\ref[src];copy_tech=1;copy_tech_ID=[T.type]'>(Copy to Disk)</A><BR>"
+			for_no_type_check_assoc(var/decl/tech/tech_type, tech_level, files.tech_levels)
+				dat += "[tech_type::name] "
+				dat += "<A href='byond://?src=\ref[src];copy_tech=1;copy_tech_ID=[tech_type]'>(Copy to Disk)</A><BR>"
 
 		if(1.4) //Design Disk menu.
 			dat += "<A href='byond://?src=\ref[src];menu=1.0'>Main Menu</A><HR>"
@@ -519,7 +509,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				dat += "<A href='byond://?src=\ref[src];menu=1.5'>Load Design to Disk</A> || "
 			else
 				dat += "Name: [d_disk.blueprint.name]<BR>"
-				dat += "Level: [clamp((d_disk.blueprint.reliability + rand(-15, 15)), 0, 100)]<BR>"
+				dat += "Level: [clamp((files.get_design_reliability(d_disk.blueprint) + rand(-15, 15)), 0, 100)]<BR>"
 				switch(d_disk.blueprint.build_type)
 					if(DESIGN_TYPE_IMPRINTER)
 						dat += "Lathe Type: Circuit Imprinter<BR>"

@@ -31,7 +31,7 @@
 		/decl/material/plastic, /decl/material/glass
 	))
 	. = ..()
-	files = new /datum/research(src) // Sets up the research data holder.
+	files = new /datum/research/autolathe() // Sets up the research data holder.
 	wires = new /datum/wires/autolathe(src)
 
 /obj/machinery/autolathe/Destroy()
@@ -203,7 +203,7 @@
 /obj/machinery/autolathe/proc/set_hacked(new_hacked)
 	hacked = new_hacked
 	files.show_hidden_designs = hacked
-	files.refresh_research() // Write a custom version of this that doesn't refresh everything but only refreshes the hidden stuff.
+	files.refresh_research()
 
 /obj/machinery/autolathe/proc/build_item(datum/design/D, multiplier)
 	busy = TRUE
