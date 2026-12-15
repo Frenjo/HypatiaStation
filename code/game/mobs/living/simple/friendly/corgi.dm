@@ -45,22 +45,20 @@
 	onclose(user, "mob[real_name]")
 	return
 
-/mob/living/simple/corgi/attackby(var/obj/item/O, var/mob/user)
-	if(inventory_head && inventory_back)
-		//helmet and armor = 100% protection
-		if( istype(inventory_head,/obj/item/clothing/head/helmet) && istype(inventory_back,/obj/item/clothing/suit/armor) )
-			if( O.force )
-				usr << "\red This animal is wearing too much armor. You can't cause /him any damage."
-				for (var/mob/M in viewers(src, null))
-					M.show_message("\red \b [user] hits [src] with the [O], however [src] is too armored.")
-			else
-				usr << "\red This animal is wearing too much armor. You can't reach its skin."
-				for (var/mob/M in viewers(src, null))
-					M.show_message("\red [user] gently taps [src] with the [O]. ")
-			if(prob(15))
-				emote("looks at [user] with [pick("an amused","an annoyed","a confused","a resentful", "a happy", "an excited")] expression on \his face")
-			return
-	..()
+/mob/living/simple/corgi/attacked_by(obj/item/I, mob/living/user, def_zone)
+	// A helmet and armour give 100% protection.
+	if(!istype(inventory_head, /obj/item/clothing/head/helmet) || !istype(inventory_back, /obj/item/clothing/suit/armor))
+		return ..()
+
+	if(I.force)
+		to_chat(user, SPAN_WARNING("This animal is wearing too much armor. You can't cause it any damage."))
+		visible_message(SPAN_WARNING("[user] hits [src] with \the [I], however [src] is too armored."))
+	else
+		to_chat(user, SPAN_WARNING("This animal is wearing too much armor. You can't reach its skin."))
+		visible_message(SPAN_WARNING("[user] gently taps [src] with \the [I]."))
+	if(prob(15))
+		emote("looks at [user] with [pick("an amused", "an annoyed", "a confused", "a resentful", "a happy", "an excited")] expression on \his face")
+	return TRUE
 
 /mob/living/simple/corgi/Topic(href, href_list)
 	if(usr.stat) return

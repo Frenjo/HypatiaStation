@@ -153,23 +153,11 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 
 	updateUsrDialog()
 
-/mob/living/bot/secbot/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/card/id)||istype(W, /obj/item/pda))
-		if(allowed(user) && !open && !emagged)
-			locked = !locked
-			FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
-		else
-			if(emagged)
-				FEEDBACK_ERROR_GENERIC(user)
-			if(open)
-				to_chat(user, SPAN_WARNING("Please close the access panel before locking it."))
-			else
-				FEEDBACK_ACCESS_DENIED(user)
-	else
-		. = ..() // returns TRUE if actual attack was made
-		if(!target && .)
-			target = user
-			mode = SECBOT_HUNT
+/mob/living/bot/secbot/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(. && isnull(target)) // Retaliates against whoever hit it.
+		target = user
+		mode = SECBOT_HUNT
 
 /mob/living/bot/secbot/Emag(mob/user)
 	..()

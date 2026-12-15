@@ -538,3 +538,78 @@
 	S2.icon_dead = "[colour] baby slime dead"
 	S2.colour = "[colour]"
 	qdel(src)
+
+/mob/living/simple/slime/attacked_by(obj/item/I, mob/living/user, def_zone)
+	var/power = I.force
+	if(MUTATION_HULK in user.mutations)
+		power *= 2
+
+	if(prob(25))
+		to_chat(user, SPAN_WARNING("\The [I] passes right through [src]!"))
+		return FALSE
+
+	if(power > 0)
+		attacked += 10
+
+	if(Discipline && prob(50))	// wow, buddy, why am I getting attacked??
+		Discipline = 0
+
+	if(power >= 3)
+		if(isslimeadult(src))
+			if(prob(5 + round(power / 2)))
+
+				if(Victim)
+					if(prob(80) && !client)
+						Discipline++
+				Victim = null
+				anchored = FALSE
+
+				spawn()
+					if(src)
+						SStun = 1
+						sleep(rand(5, 20))
+						if(src)
+							SStun = 0
+
+				spawn(0)
+					if(src)
+						canmove = FALSE
+						step_away(src, user)
+						if(prob(25 + power))
+							sleep(2)
+							if(src && user)
+								step_away(src, user)
+						canmove = TRUE
+
+		else
+			if(prob(10 + power * 2))
+				if(src)
+					if(Victim)
+						if(prob(80) && !client)
+							Discipline++
+
+							if(Discipline == 1)
+								attacked = 0
+
+						spawn()
+							if(src)
+								SStun = 1
+								sleep(rand(5, 20))
+								if(src)
+									SStun = 0
+
+					Victim = null
+					anchored = FALSE
+
+
+				spawn(0)
+					if(src && user)
+						step_away(src, user)
+						canmove = FALSE
+						if(prob(25 + power * 4))
+							sleep(2)
+							if(src && user)
+								step_away(src, user)
+						canmove = TRUE
+
+	return ..()

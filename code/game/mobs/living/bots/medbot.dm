@@ -151,45 +151,28 @@
 
 	updateUsrDialog()
 
-/mob/living/bot/medbot/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/card/id)||istype(W, /obj/item/pda))
-		if(!allowed(user))
-			FEEDBACK_ACCESS_DENIED(user)
-			return
-
-		if(emagged)
-			FEEDBACK_ERROR_GENERIC(user)
-			return
-
-		if(open)
-			to_chat(user, SPAN_WARNING("Please close the access panel before locking it."))
-			return
-
-		locked = !locked
-		FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
-		updateUsrDialog()
-		return
-
-
-	if(istype(W, /obj/item/reagent_holder/glass))
+/mob/living/bot/medbot/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/glass))
 		if(locked)
 			to_chat(user, SPAN_NOTICE("You cannot insert a beaker because the panel is locked."))
-			return
+			return TRUE
 		if(isnotnull(reagent_glass))
 			to_chat(user, SPAN_NOTICE("There is already a beaker loaded."))
-			return
+			return TRUE
 
 		user.drop_item()
-		W.forceMove(src)
-		reagent_glass = W
-		to_chat(user, SPAN_NOTICE("You insert [W]."))
+		I.forceMove(src)
+		reagent_glass = I
+		to_chat(user, SPAN_NOTICE("You insert [I]."))
 		updateUsrDialog()
-		return
+		return TRUE
 
+	return ..()
 
-	..()
-	if(health < maxHealth && !isscrewdriver(W) && W.force)
-		step_to(src, (get_step_away(src, user)))
+/mob/living/bot/medbot/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(. && health < maxHealth && W.force) // Backs away from whoever hit it.
+		step_to(src, get_step_away(src, user))
 
 /mob/living/bot/medbot/UnarmedAttack(atom/to_attack)
 	if(iscarbon(to_attack))

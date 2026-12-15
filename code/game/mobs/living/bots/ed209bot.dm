@@ -146,26 +146,13 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 
 	updateUsrDialog()
 
-/mob/living/bot/ed209/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/card/id)||istype(W, /obj/item/pda))
-		if(allowed(user) && !open && !emagged)
-			locked = !locked
-			FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
-		else
-			if(emagged)
-				FEEDBACK_ERROR_GENERIC(user)
-			if(open)
-				to_chat(user, SPAN_WARNING("Please close the access panel before locking it."))
-			else
-				FEEDBACK_ACCESS_DENIED(user)
-	else
-		..()
-		if(!isscrewdriver(W) && (!target))
-			if(hasvar(W, "force") && W.force)//If force is defined and non-zero
-				target = user
-				if(lasercolor)//To make up for the fact that lasertag bots don't hunt
-					shootAt(user)
-				mode = SECBOT_HUNT
+/mob/living/bot/ed209/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(. && isnull(target) && W.force) // Retaliates against whoever hit it.
+		target = user
+		if(lasercolor) // To make up for the fact that lasertag bots don't hunt.
+			shootAt(user)
+		mode = SECBOT_HUNT
 
 /mob/living/bot/ed209/proc/baton_whack(mob/living/carbon/criminal)
 	if(criminal.stuttering < 10 && (!(MUTATION_HULK in criminal.mutations))  /*&& (!istype(criminal:wear_suit, /obj/item/clothing/suit/judgerobe))*/)

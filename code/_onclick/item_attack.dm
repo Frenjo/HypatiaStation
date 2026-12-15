@@ -126,126 +126,45 @@
 
 	if(hitsound)
 		playsound(loc, hitsound, 50, 1, -1)
-	/////////////////////////
+
 	user.lastattacked = M
 	M.lastattacker = user
+	var/timestamp = time_stamp()
+	var/attack_details = "with [name] (INTENT: [uppertext(user.a_intent)]) (DAMTYE: [uppertext(damtype)])"
+	user.attack_log += "\[[timestamp]\] <font color='red'>Attacked [M.name] ([M.ckey]) [attack_details]</font>"
+	M.attack_log += "\[[timestamp]\] <font color='orange'>Attacked by [user.name] ([user.ckey]) [attack_details]</font>"
+	msg_admin_attack("[key_name(user)] attacked [key_name(M)] [attack_details]")
 
-	user.attack_log += "\[[time_stamp()]\] <font color='red'>Attacked [M.name] ([M.ckey]) with [name] (INTENT: [uppertext(user.a_intent)]) (DAMTYE: [uppertext(damtype)])</font>"
-	M.attack_log += "\[[time_stamp()]\] <font color='orange'>Attacked by [user.name] ([user.ckey]) with [name] (INTENT: [uppertext(user.a_intent)]) (DAMTYE: [uppertext(damtype)])</font>"
-	msg_admin_attack("[key_name(user)] attacked [key_name(M)] with [name] (INTENT: [uppertext(user.a_intent)]) (DAMTYE: [uppertext(damtype)])" )
+	return M.attacked_by(src, user, def_zone)
 
-	//spawn(1800)            // this wont work right
-	//	M.lastattacker = null
-	/////////////////////////
-
-	var/power = force
+/*
+ * attacked_by()
+ *
+ * Called by /obj/item/proc/attack() when the mob is hit with an item.
+ * Overridden on subtypes which take damage differently, or block or resist certain hits.
+ * Returns TRUE if the hit landed, FALSE if not.
+ */
+/mob/living/proc/attacked_by(obj/item/I, mob/living/user, def_zone)
+	var/power = I.force
 	if(MUTATION_HULK in user.mutations)
 		power *= 2
 
-	if(!ishuman(M))
-		if(isslime(M))
-			var/mob/living/simple/slime/slime = M
-			if(prob(25))
-				to_chat(M, SPAN_WARNING("[src] passes right through [M]!"))
-				return
-
-			if(power > 0)
-				slime.attacked += 10
-
-			if(slime.Discipline && prob(50))	// wow, buddy, why am I getting attacked??
-				slime.Discipline = 0
-
-			if(power >= 3)
-				if(isslimeadult(slime))
-					if(prob(5 + round(power / 2)))
-
-						if(slime.Victim)
-							if(prob(80) && !slime.client)
-								slime.Discipline++
-						slime.Victim = null
-						slime.anchored = FALSE
-
-						spawn()
-							if(slime)
-								slime.SStun = 1
-								sleep(rand(5, 20))
-								if(slime)
-									slime.SStun = 0
-
-						spawn(0)
-							if(slime)
-								slime.canmove = FALSE
-								step_away(slime, user)
-								if(prob(25 + power))
-									sleep(2)
-									if(slime && user)
-										step_away(slime, user)
-								slime.canmove = TRUE
-
-				else
-					if(prob(10 + power * 2))
-						if(slime)
-							if(slime.Victim)
-								if(prob(80) && !slime.client)
-									slime.Discipline++
-
-									if(slime.Discipline == 1)
-										slime.attacked = 0
-
-								spawn()
-									if(slime)
-										slime.SStun = 1
-										sleep(rand(5, 20))
-										if(slime)
-											slime.SStun = 0
-
-							slime.Victim = null
-							slime.anchored = FALSE
-
-
-						spawn(0)
-							if(slime && user)
-								step_away(slime, user)
-								slime.canmove = FALSE
-								if(prob(25 + power * 4))
-									sleep(2)
-									if(slime && user)
-										step_away(slime, user)
-								slime.canmove = TRUE
-
-		var/showname = "."
-		if(user)
-			showname = " by [user]."
-		if(!(user in viewers(M, null)))
-			showname = "."
-
-		if(length(attack_verb))
-			M.visible_message(SPAN_DANGER("[M] has been [pick(attack_verb)] with [src][showname]."))
-		else
-			M.visible_message(SPAN_DANGER("[M] has been attacked with [src][showname]."))
-
-		if(!showname)
-			if(isnotnull(user?.client))
-				to_chat(user, SPAN_DANGER("You attack [M] with [src]."))
-
-	if(ishuman(M))
-		var/mob/living/carbon/human/H = M
-		return H.attacked_by(src, user, def_zone)
+	var/showname = (user in viewers(src, null)) ? " by [user]" : ""
+	if(length(I.attack_verb))
+		visible_message(SPAN_DANGER("[src] has been [pick(I.attack_verb)] with [I][showname]."))
 	else
-		switch(damtype)
-			if("brute")
-				if(isslime(src))
-					M.adjustBrainLoss(power)
-				else
-					M.take_organ_damage(power)
-					if(prob(33)) // Added blood for whacking non-humans too
-						if(isopenturf(M.loc))
-							var/turf/open/location = M.loc
-							location.add_blood_floor(M)
-			if("fire")
-				if(!(MUTATION_COLD_RESISTANCE in M.mutations))
-					M.take_organ_damage(0, power)
-					to_chat(M, "Aargh it burns!")
-		M.updatehealth()
-	add_fingerprint(user)
-	return 1
+		visible_message(SPAN_DANGER("[src] has been attacked with [I][showname]."))
+
+	switch(I.damtype)
+		if("brute")
+			take_organ_damage(power)
+			if(prob(33) && isopenturf(loc)) // Added blood for whacking non-humans too
+				var/turf/open/location = loc
+				location.add_blood_floor(src)
+		if("fire")
+			if(!(MUTATION_COLD_RESISTANCE in mutations))
+				take_organ_damage(0, power)
+				to_chat(src, "Aargh it burns!")
+	updatehealth()
+	I.add_fingerprint(user)
+	return TRUE

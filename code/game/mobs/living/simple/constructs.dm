@@ -81,18 +81,6 @@
 				if(HALLOSS)
 					adjustHalLoss(damage)
 
-/mob/living/simple/construct/attackby(obj/item/O, mob/user)
-	if(O.force)
-		var/damage = O.force
-		if(O.damtype == HALLOSS)
-			damage = 0
-		adjustBruteLoss(damage)
-		visible_message(SPAN_DANGER("[src] has been attacked with \the [O] by [user]."))
-	else
-		to_chat(usr, SPAN_WARNING("This weapon is ineffective, it does no damage."))
-		visible_message(SPAN_WARNING("[user] gently taps [src] with \the [O]."))
-
-
 /////////////////Juggernaut///////////////
 /mob/living/simple/construct/armoured
 	name = "Juggernaut"
@@ -213,19 +201,12 @@
 	var/energy = 0
 	var/max_energy = 1000
 
-/mob/living/simple/construct/behemoth/attackby(obj/item/O, mob/user)
-	if(O.force)
-		if(O.force >= 11)
-			var/damage = O.force
-			if(O.damtype == HALLOSS)
-				damage = 0
-			adjustBruteLoss(damage)
-			visible_message(SPAN_DANGER("[src] has been attacked with \the [O] by [user]."))
-		else
-			visible_message(SPAN_DANGER("\The [O] bounces harmlessly off of [src]."))
-	else
-		to_chat(usr, SPAN_WARNING("This weapon is ineffective, it does no damage."))
-		visible_message(SPAN_WARNING("[user] gently taps [src] with \the [O]."))
+/mob/living/simple/construct/behemoth/attacked_by(obj/item/I, mob/living/user, def_zone)
+	if(I.force && I.force < 11)
+		visible_message(SPAN_DANGER("\The [I] bounces harmlessly off of [src]."))
+		return TRUE
+
+	return ..()
 
 // Proteon
 /mob/living/simple/construct/proteon

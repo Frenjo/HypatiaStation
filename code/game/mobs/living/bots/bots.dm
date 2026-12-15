@@ -103,44 +103,69 @@
 	Emag(user)
 	return TRUE
 
-/mob/living/bot/attackby(obj/item/attacking_item, mob/user)
-	if(isscrewdriver(attacking_item))
+/mob/living/bot/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
 		if(locked)
-			return
+			return TRUE
 		open = !open
 		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, open)
-		return
+		return TRUE
 
-	if(iswelder(attacking_item))
+	if(iswelder(tool))
 		if(health >= maxHealth)
 			to_chat(user, SPAN_NOTICE("[src] does not need repairs."))
-			return
-
+			return TRUE
 		if(!open)
 			to_chat(user, SPAN_WARNING("You must open the maintenance panel first."))
-			return
+			return TRUE
 		health = min(maxHealth, health + 10)
 		user.visible_message(
 			SPAN_WARNING("[user] repairs [src]!"),
 			SPAN_INFO("You repair [src]!")
 		)
-		return
+		return TRUE
 
-	if(!hasvar(attacking_item, "force") || !hasvar(attacking_item, "damtype"))
-		return
+	return ..()
 
-	var/damage = null
-	switch(attacking_item.damtype)
+/mob/living/bot/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
+		toggle_lock(user)
+		return TRUE
+
+	return ..()
+
+/mob/living/bot/attacked_by(obj/item/I, mob/living/user, def_zone)
+	var/damage = I.force
+	switch(I.damtype)
 		if("fire")
-			damage = attacking_item.force * fire_dam_coeff
+			damage *= fire_dam_coeff
 		if("brute")
-			damage = attacking_item.force * brute_dam_coeff
-		else
-			damage = attacking_item.force
+			damage *= brute_dam_coeff
 
-	apply_damage(damage, attacking_item.damtype)
+	visible_message(SPAN_DANGER("[src] has been attacked with \the [I] by [user]."))
+	apply_damage(damage, I.damtype)
 	return TRUE
+
+/*
+ * toggle_lock()
+ *
+ * Toggles the bot's control lock when swiped with an ID, if the user has access.
+ */
+/mob/living/bot/proc/toggle_lock(mob/user)
+	if(!allowed(user))
+		FEEDBACK_ACCESS_DENIED(user)
+		return
+	if(emagged)
+		FEEDBACK_ERROR_GENERIC(user)
+		return
+	if(open)
+		to_chat(user, SPAN_WARNING("Please close the access panel before locking it."))
+		return
+
+	locked = !locked
+	FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
+	updateUsrDialog()
 
 /mob/living/bot/updatehealth()
 	. = ..()

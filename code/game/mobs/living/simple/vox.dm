@@ -33,19 +33,12 @@
 	src.gib()
 	return
 
-/mob/living/simple/vox/armalis/attackby(obj/item/O, mob/user)
-	if(O.force)
-		if(O.force >= 25)
-			var/damage = O.force
-			if (O.damtype == HALLOSS)
-				damage = 0
-			health -= damage
-			visible_message(SPAN_DANGER("[src] has been attacked with \the [O] by [user]."))
-		else
-			visible_message(SPAN_DANGER("\The [O] bounces harmlessly off of [src]."))
-	else
-		to_chat(user, SPAN_WARNING("This weapon is ineffective, it does no damage."))
-		visible_message(SPAN_WARNING("[user] gently taps [src] with \the [O]."))
+/mob/living/simple/vox/armalis/attacked_by(obj/item/I, mob/living/user, def_zone)
+	if(I.force && I.force < 25)
+		visible_message(SPAN_DANGER("\The [I] bounces harmlessly off of [src]."))
+		return TRUE
+
+	return ..()
 
 /mob/living/simple/vox/armalis/verb/fire_quill(mob/target as mob in oview())
 
@@ -105,24 +98,26 @@
 	set name = "Shriek"
 	set desc = "Give voice to a psychic shriek."
 
-/mob/living/simple/vox/armalis/attackby(obj/item/O, mob/user)
-	if(istype(O,/obj/item/vox/armalis_armour))
+/mob/living/simple/vox/armalis/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/vox/armalis_armour))
 		user.drop_item()
-		armour = O
+		armour = I
 		speed = 1
 		maxHealth += 200
 		health += 200
-		O.forceMove(src)
-		visible_message("\blue [src] is quickly outfitted in [O] by [user].","\blue You quickly outfit [src] in [O].")
+		I.forceMove(src)
+		visible_message(SPAN_INFO("[src] is quickly outfitted in [I] by [user]."), SPAN_INFO("You quickly outfit [src] in [I]."))
 		regenerate_icons()
-		return
-	if(istype(O,/obj/item/vox/armalis_amp))
+		return TRUE
+
+	if(istype(I, /obj/item/vox/armalis_amp))
 		user.drop_item()
-		amp = O
-		O.forceMove(src)
-		visible_message("\blue [src] is quickly outfitted in [O] by [user].","\blue You quickly outfit [src] in [O].")
+		amp = I
+		I.forceMove(src)
+		visible_message(SPAN_INFO("[src] is quickly outfitted in [I] by [user]."), SPAN_INFO("You quickly outfit [src] in [I]."))
 		regenerate_icons()
-		return
+		return TRUE
+
 	return ..()
 
 /mob/living/simple/vox/armalis/regenerate_icons()

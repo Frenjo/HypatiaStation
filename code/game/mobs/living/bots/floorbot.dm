@@ -68,31 +68,17 @@
 	SHOW_BROWSER(user, "<HEAD><TITLE>Repairbot v1.0 controls</TITLE></HEAD>[dat]", "window=autorepair")
 	onclose(user, "autorepair")
 
-/mob/living/bot/floorbot/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/stack/tile/metal/grey))
-		var/obj/item/stack/tile/metal/grey/T = W
+/mob/living/bot/floorbot/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/stack/tile/metal/grey))
+		var/obj/item/stack/tile/metal/grey/T = I
 		if(amount >= 50)
-			return
+			return TRUE
 		var/loaded = min(50 - amount, T.amount)
 		T.use(loaded)
 		amount += loaded
 		to_chat(user, SPAN_INFO("You load [loaded] tiles into the floorbot. He now contains [amount] tiles."))
 		updateicon()
-		return
-
-	if(istype(W, /obj/item/card/id)||istype(W, /obj/item/pda))
-		if(allowed(usr) && !open && !emagged)
-			locked = !locked
-			FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
-		else
-			if(emagged)
-				FEEDBACK_ERROR_GENERIC(user)
-			if(open)
-				to_chat(user, SPAN_WARNING("Please close the access panel before locking it."))
-			else
-				FEEDBACK_ACCESS_DENIED(user)
-		updateUsrDialog()
-		return
+		return TRUE
 
 	return ..()
 

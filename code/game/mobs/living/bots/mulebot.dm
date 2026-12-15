@@ -85,11 +85,6 @@
 	return ..()
 
 
-// attack by item
-// emag : lock/unlock,
-// screwdriver: open/close hatch
-// cell: insert it
-// other: chance to knock rider off bot
 /mob/living/bot/mulebot/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	locked = !locked
 	FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
@@ -97,19 +92,11 @@
 	playsound(src, 'sound/effects/sparks/sparks1.ogg', 100, 0)
 	return TRUE
 
-/mob/living/bot/mulebot/attackby(obj/item/I, mob/user)
-	if(istype(I, /obj/item/cell) && open && !cell)
-		var/obj/item/cell/C = I
-		user.drop_item()
-		C.forceMove(src)
-		cell = C
-		updateDialog()
-		return
-
-	if(isscrewdriver(I))
+/mob/living/bot/mulebot/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
 		if(locked)
 			to_chat(user, SPAN_WARNING("The maintenance panel cannot be opened or closed while the controls are locked."))
-			return
+			return TRUE
 
 		open = !open
 		if(open)
@@ -119,31 +106,49 @@
 			icon_state = "mulebot0"
 		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, open)
-
 		updateDialog()
-		return
+		return TRUE
 
-	if(iswrench(I))
+	if(iswrench(tool))
 		if(health >= maxHealth)
 			to_chat(user, SPAN_WARNING("[src] does not need repairs!"))
-			return
+			return TRUE
 		health = min(maxHealth, health + 25)
 		user.visible_message(
 			SPAN_NOTICE("[user] repairs [src]!"),
 			SPAN_NOTICE("You repair [src]!")
 		)
+		return TRUE
+
+	return ..()
+
+/mob/living/bot/mulebot/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/cell) && open && isnull(cell))
+		user.drop_item()
+		I.forceMove(src)
+		cell = I
+		updateDialog()
+		return TRUE
+
+	// MULEbots don't lock with an ID.
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
+		return FALSE
+
+	return ..()
+
+/mob/living/bot/mulebot/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!. || !ismob(load))
 		return
 
-	if(load && ismob(load))  // chance to knock off rider
-		if(!prob(1 + I.force * 2))
-			to_chat(user, SPAN_WARNING("You hit [src] with \the [I] but to no effect."))
-		else
-			unload(0)
-			user.visible_message(
-				SPAN_WARNING("[user] knocks [load] off [src] with \the [I]!"),
-				SPAN_WARNING("You knock [load] off [src] with \the [I]!")
-			)
-	return ..()
+	// Chance to knock off the rider.
+	if(prob(1 + W.force * 2))
+		var/mob/rider = load
+		unload(0)
+		user.visible_message(
+			SPAN_WARNING("[user] knocks [rider] off [src] with \the [W]!"),
+			SPAN_WARNING("You knock [rider] off [src] with \the [W]!")
+		)
 
 /mob/living/bot/mulebot/ex_act(severity)
 	unload(0)

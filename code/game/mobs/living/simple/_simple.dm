@@ -281,36 +281,38 @@
 
 	adjustBruteLoss(damage)
 
-/mob/living/simple/attackby(obj/item/O, mob/user)  //Marker -Agouri
-	if(istype(O, /obj/item/stack/medical))
-		if(stat != DEAD)
-			var/obj/item/stack/medical/MED = O
-			if(health < maxHealth)
-				if(MED.amount >= 1)
-					adjustBruteLoss(-MED.heal_brute)
-					MED.amount -= 1
-					if(MED.amount <= 0)
-						qdel(MED)
-					visible_message(SPAN_INFO("[user] applies \the [MED] on [src]."))
-		else
+/mob/living/simple/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/stack/medical))
+		if(stat == DEAD)
 			to_chat(user, SPAN_INFO("This [src] is dead, medical items won't bring it back to life."))
-	if(meat_type && (stat == DEAD))	//if the animal has a meat, and if it is dead.
-		if(istype(O, /obj/item/kitchenknife) || istype(O, /obj/item/butch))
-			new meat_type(GET_TURF(src))
-			if(prob(95))
-				qdel(src)
-				return
-			gib()
-	else
-		if(O.force)
-			var/damage = O.force
-			if(O.damtype == HALLOSS)
-				damage = 0
-			adjustBruteLoss(damage)
-			visible_message(SPAN_DANGER("[src] has been attacked with \the [O] by [user]."))
+			return TRUE
+		var/obj/item/stack/medical/MED = I
+		if(health < maxHealth && MED.amount >= 1)
+			adjustBruteLoss(-MED.heal_brute)
+			MED.use(1)
+			visible_message(SPAN_INFO("[user] applies \the [MED] on [src]."))
+		return TRUE
+
+	// Butchering, if the animal has meat and is dead.
+	if(isnotnull(meat_type) && stat == DEAD && (istype(I, /obj/item/kitchenknife) || istype(I, /obj/item/butch)))
+		new meat_type(GET_TURF(src))
+		if(prob(95))
+			qdel(src)
 		else
-			to_chat(usr, SPAN_WARNING("This weapon is ineffective, it does no damage."))
-			visible_message(SPAN_WARNING("[user] gently taps [src] with \the [O]."))
+			gib()
+		return TRUE
+
+	return ..()
+
+/mob/living/simple/attacked_by(obj/item/I, mob/living/user, def_zone)
+	if(!I.force)
+		to_chat(user, SPAN_WARNING("This weapon is ineffective, it does no damage."))
+		visible_message(SPAN_WARNING("[user] gently taps [src] with \the [I]."))
+		return TRUE
+
+	adjustBruteLoss(I.damtype == HALLOSS ? 0 : I.force)
+	visible_message(SPAN_DANGER("[src] has been attacked with \the [I] by [user]."))
+	return TRUE
 
 /mob/living/simple/movement_delay()
 	. = ..() //Incase I need to add stuff other than "speed" later

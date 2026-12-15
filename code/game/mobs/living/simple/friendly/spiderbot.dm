@@ -80,79 +80,59 @@
 
 	return ..()
 
-/mob/living/simple/spiderbot/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/mmi) || istype(O, /obj/item/mmi/digital/positronic))
-		var/obj/item/mmi/B = O
-		if(src.mmi) //There's already a brain in it.
+/mob/living/simple/spiderbot/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/mmi))
+		var/obj/item/mmi/B = I
+		if(isnotnull(mmi)) // There's already a brain in it.
 			to_chat(user, SPAN_WARNING("There's already a brain in [src]!"))
-			return
-		if(!B.brainmob)
+			return TRUE
+		if(isnull(B.brainmob))
 			to_chat(user, SPAN_WARNING("Sticking an empty MMI into the frame would sort of defeat the purpose."))
-			return
+			return TRUE
 		if(!B.brainmob.key)
-			var/ghost_can_reenter = 0
+			var/ghost_can_reenter = FALSE
 			if(B.brainmob.mind)
 				for(var/mob/dead/ghost/G in GLOBL.player_list)
 					if(G.can_reenter_corpse && G.mind == B.brainmob.mind)
-						ghost_can_reenter = 1
+						ghost_can_reenter = TRUE
 						break
 			if(!ghost_can_reenter)
-				to_chat(user, SPAN_NOTICE("[O] is completely unresponsive; there's no point."))
-				return
+				to_chat(user, SPAN_NOTICE("[I] is completely unresponsive; there's no point."))
+				return TRUE
 
 		if(B.brainmob.stat == DEAD)
-			to_chat(user, SPAN_WARNING("[O] is dead. Sticking it into the frame would sort of defeat the purpose."))
-			return
+			to_chat(user, SPAN_WARNING("[I] is dead. Sticking it into the frame would sort of defeat the purpose."))
+			return TRUE
 
 		if(jobban_isbanned(B.brainmob, "Robot"))
-			to_chat(user, SPAN_WARNING("[O] does not seem to fit."))
-			return
+			to_chat(user, SPAN_WARNING("[I] does not seem to fit."))
+			return TRUE
 
-		to_chat(user, SPAN_INFO("You install \the [O] in \the [src]!"))
-
+		to_chat(user, SPAN_INFO("You install \the [I] in \the [src]!"))
 		user.drop_item()
-		src.mmi = O
-		src.transfer_personality(O)
+		mmi = I
+		transfer_personality(I)
+		I.forceMove(src)
+		update_icon()
+		return TRUE
 
-		O.forceMove(src)
-		src.update_icon()
-		return 1
-
-	else if(istype(O, /obj/item/card/id) || istype(O, /obj/item/pda))
-		if(!mmi)
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
+		if(isnull(mmi))
 			to_chat(user, SPAN_WARNING("There's no reason to swipe your ID - the spiderbot has no brain to remove."))
-			return 0
+			return TRUE
 
-		var/obj/item/card/id/id_card
-
-		if(istype(O, /obj/item/card/id))
-			id_card = O
-		else
-			var/obj/item/pda/pda = O
-			id_card = pda.id
-
-		if(ACCESS_ROBOTICS in id_card.access)
-			to_chat(user, SPAN_INFO("You swipe your access card and pop the brain out of \the [src]."))
-			eject_brain()
-
-			if(held_item)
-				held_item.forceMove(loc)
-				held_item = null
-
-			return 1
-		else
+		if(!(ACCESS_ROBOTICS in I.get_access()))
 			to_chat(user, SPAN_WARNING("You swipe your card, with no effect."))
-			return 0
-	else
-		if(O.force)
-			var/damage = O.force
-			if(O.damtype == HALLOSS)
-				damage = 0
-			adjustBruteLoss(damage)
-			visible_message(SPAN_DANGER("[src] has been attacked with \the [O] by [user]."))
-		else
-			to_chat(user, SPAN_WARNING("This weapon is ineffective, it does no damage."))
-			visible_message(SPAN_WARNING("[user] gently taps [src] with \the [O]."))
+			return TRUE
+
+		to_chat(user, SPAN_INFO("You swipe your access card and pop the brain out of \the [src]."))
+		eject_brain()
+		if(isnotnull(held_item))
+			held_item.forceMove(loc)
+			held_item = null
+		return TRUE
+
+	return ..()
 
 /mob/living/simple/spiderbot/proc/transfer_personality(obj/item/mmi/M)
 

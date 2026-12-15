@@ -151,28 +151,19 @@
 		setting_ignoreMushrooms = !setting_ignoreMushrooms
 	updateUsrDialog()
 
-/mob/living/bot/farmbot/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/card/id) || istype(W, /obj/item/pda))
-		if(allowed(user))
-			locked = !locked
-			FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
-			updateUsrDialog()
-		else
-			FEEDBACK_ACCESS_DENIED(user)
-
-	else if(istype(W, /obj/item/nutrient))
+/mob/living/bot/farmbot/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/nutrient))
 		if(get_total_ferts() >= Max_Fertilizers)
 			to_chat(user, SPAN_NOTICE("The fertilizer storage is full!"))
-			return
+			return TRUE
 		user.drop_item()
-		W.forceMove(src)
-		to_chat(user, "You insert [W].")
+		I.forceMove(src)
+		to_chat(user, "You insert [I].")
 		flick("farmbot_hatch", src)
 		updateUsrDialog()
-		return
+		return TRUE
 
-	else
-		..()
+	return ..()
 
 /mob/living/bot/farmbot/UnarmedAttack(atom/to_attack)
 	if(!istype(to_attack, /obj/machinery/hydroponics) && !istype(to_attack, /obj/structure/sink) && !emagged)

@@ -129,24 +129,6 @@ Weird button pressed: ["<A href='byond://?src=\ref[src];operation=oddbutton'>[od
 				to_chat(user, SPAN_NOTICE("You press the weird button."))
 		updateUsrDialog()
 
-/mob/living/bot/cleanbot/attackby(obj/item/attacking_item, mob/user)
-	if(!istype(attacking_item, /obj/item/card/id) && istype(attacking_item, /obj/item/pda))
-		return ..()
-	if(allowed(usr) && !open && !emagged)
-		locked = !locked
-		FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
-		return
-
-	if(emagged)
-		FEEDBACK_ERROR_GENERIC(user)
-		return
-
-	if(!open)
-		FEEDBACK_ACCESS_DENIED(user)
-		return
-
-	to_chat(user, SPAN_WARNING("Please close the access panel before locking it."))
-
 /mob/living/bot/cleanbot/UnarmedAttack(atom/to_attack)
 	if(!istype(to_attack, /turf)) // we can't click on decals. for some reason.
 		return ..()

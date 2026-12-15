@@ -52,19 +52,12 @@
 	attacktext = "slashes"
 	status_flags = 0
 
-/mob/living/simple/hostile/syndicate/melee/attackby(obj/item/O, mob/user)
-	if(O.force)
-		if(prob(80))
-			var/damage = O.force
-			if(O.damtype == HALLOSS)
-				damage = 0
-			health -= damage
-			visible_message(SPAN_DANGER("[src] has been attacked with \the [O] by [user]."))
-		else
-			visible_message(SPAN_DANGER("[src] blocks \the [O] with its shield!"))
-	else
-		to_chat(user, SPAN_WARNING("This weapon is ineffective, it does no damage."))
-		visible_message(SPAN_WARNING("[user] gently taps [src] with \the [O]."))
+/mob/living/simple/hostile/syndicate/melee/attacked_by(obj/item/I, mob/living/user, def_zone)
+	if(I.force && prob(20))
+		visible_message(SPAN_DANGER("[src] blocks \the [I] with its shield!"))
+		return TRUE
+
+	return ..()
 
 
 /mob/living/simple/hostile/syndicate/melee/bullet_act(obj/projectile/bullet)
