@@ -135,13 +135,7 @@
 		//dir = node1_direction|node2_direction
 	else
 		if(isnull(node1) && isnull(node2))
-			var/turf/T = GET_TURF(src)
-			new /obj/item/pipe(loc, make_from = src)
-			for(var/obj/machinery/meter/meter in T)
-				if(meter.target == src)
-					new /obj/item/pipe_meter(T)
-					qdel(meter)
-			qdel(src)
+			disassemble()
 		var/have_node1 = isnotnull(node1)
 		var/have_node2 = isnotnull(node2)
 		icon_state = "exposed[have_node1][have_node2][invisibility ? "-f" : "" ]"

@@ -25,6 +25,8 @@
 	var/radio_filter_out
 	var/radio_filter_in
 
+	unwrenchable = TRUE
+
 /obj/machinery/atmospherics/unary/vent_scrubber/initialise()
 	. = ..()
 	initial_loc = GET_AREA(src)
@@ -246,33 +248,11 @@
 		stat |= NOPOWER
 	update_icon()
 
-/obj/machinery/atmospherics/unary/vent_scrubber/attackby(obj/item/W, mob/user)
-	if(!iswrench(W))
-		return ..()
+/obj/machinery/atmospherics/unary/vent_scrubber/can_unwrench(mob/user)
 	if(!(stat & NOPOWER) && on)
 		to_chat(user, SPAN_WARNING("You cannot unwrench this [src], turn it off first."))
-		return 1
-	var/turf/T = loc
-	if(level == 1 && isturf(T) && T.intact)
-		to_chat(user, SPAN_WARNING("You must remove the plating first."))
-		return 1
-
-	var/datum/gas_mixture/int_air = return_air()
-	var/datum/gas_mixture/env_air = loc.return_air()
-	if((int_air.return_pressure() - env_air.return_pressure()) > 2 * ONE_ATMOSPHERE)
-		to_chat(user, SPAN_WARNING("You cannot unwrench this [src], it too exerted due to internal pressure."))
-		add_fingerprint(user)
-		return 1
-	playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-	to_chat(user, SPAN_INFO("You begin to unfasten \the [src]..."))
-	if(do_after(user, 40))
-		user.visible_message(
-			"[user] unfastens \the [src].",
-			SPAN_INFO("You have unfastened \the [src]."),
-			"You hear a ratchet."
-		)
-		new /obj/item/pipe(loc, make_from = src)
-		qdel(src)
+		return FALSE
+	return ..()
 
 // Switched on variant.
 /obj/machinery/atmospherics/unary/vent_scrubber/on

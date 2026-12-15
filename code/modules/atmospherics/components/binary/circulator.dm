@@ -70,8 +70,8 @@
 
 	return 1
 
-/obj/machinery/atmospherics/binary/circulator/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
+/obj/machinery/atmospherics/binary/circulator/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
 		anchored = !anchored
 		to_chat(user, SPAN_INFO("You [anchored ? "secure" : "unsecure"] the bolts holding [src] to the floor."))
 
@@ -99,9 +99,9 @@
 
 			node1 = null
 			node2 = null
+		return TRUE
 
-	else
-		..()
+	return ..()
 
 /obj/machinery/atmospherics/binary/circulator/verb/rotate_clockwise()
 	set category = null

@@ -36,6 +36,8 @@
 	var/radio_filter_out
 	var/radio_filter_in
 
+	unwrenchable = TRUE
+
 /obj/machinery/atmospherics/unary/vent_pump/initialise()
 	. = ..()
 	air_contents.volume = 200
@@ -228,35 +230,37 @@
 		icon_state = "[i == 1 && isopenturf(loc) ? "h" : "" ]off"
 		on = FALSE
 
-/obj/machinery/atmospherics/unary/vent_pump/attackby(obj/item/W, mob/user)
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-		if(WT.remove_fuel(0, user))
-			to_chat(user, SPAN_INFO("You begin to weld the vent."))
-			if(do_after(user, 20))
-				if(isnull(src) || !WT.isOn())
-					return
-				playsound(src, 'sound/items/Welder2.ogg', 50, 1)
-				if(!welded)
-					user.visible_message(
-						"[user] welds the vent shut.",
-						"You weld the vent shut.",
-						SPAN_WARNING("You hear welding.")
-					)
-					welded = TRUE
-					update_icon()
-				else
-					user.visible_message(
-						"[user] unwelds the vent.",
-						"You unweld the vent.",
-						SPAN_WARNING("You hear welding.")
-					)
-					welded = FALSE
-					update_icon()
-			else
-				to_chat(user, SPAN_INFO("\The [WT] needs to be on to start this task."))
+/obj/machinery/atmospherics/unary/vent_pump/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool))
+		var/obj/item/welding_torch/torch = tool
+		if(!torch.remove_fuel(0, user))
+			return TRUE
+
+		to_chat(user, SPAN_INFO("You begin to weld the vent."))
+		if(!do_after(user, 20))
+			to_chat(user, SPAN_INFO("\The [torch] needs to be on to start this task."))
+			return FALSE
+		if(!torch.isOn())
+			return FALSE
+
+		playsound(src, 'sound/items/Welder2.ogg', 50, 1)
+		if(!welded)
+			user.visible_message(
+				"[user] welds the vent shut.",
+				"You weld the vent shut.",
+				SPAN_WARNING("You hear welding.")
+			)
 		else
-			return 1
+			user.visible_message(
+				"[user] unwelds the vent.",
+				"You unweld the vent.",
+				SPAN_WARNING("You hear welding.")
+			)
+		welded = !welded
+		update_icon()
+		return FALSE // This lets the torch's afterattack() use fuel and ignite the surrounding air.
+
+	return ..()
 
 /obj/machinery/atmospherics/unary/vent_pump/get_examine_text()
 	. = ..()
@@ -270,35 +274,11 @@
 		stat |= NOPOWER
 	update_icon()
 
-/obj/machinery/atmospherics/unary/vent_pump/attackby(obj/item/W, mob/user)
-	if(!iswrench(W))
-		return ..()
+/obj/machinery/atmospherics/unary/vent_pump/can_unwrench(mob/user)
 	if(!(stat & NOPOWER) && on)
 		to_chat(user, SPAN_WARNING("You cannot unwrench this [src], turn it off first."))
-		return 1
-
-	var/turf/T = loc
-	if(level == 1 && isturf(T) && T.intact)
-		to_chat(user, SPAN_WARNING("You must remove the plating first."))
-		return 1
-
-	var/datum/gas_mixture/int_air = return_air()
-	var/datum/gas_mixture/env_air = loc.return_air()
-	if((int_air.return_pressure() - env_air.return_pressure()) > 2 * ONE_ATMOSPHERE)
-		to_chat(user, SPAN_WARNING("You cannot unwrench this [src], it too exerted due to internal pressure."))
-		add_fingerprint(user)
-		return 1
-
-	playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-	to_chat(user, SPAN_INFO("You begin to unfasten \the [src]..."))
-	if(do_after(user, 40))
-		user.visible_message(
-			"[user] unfastens \the [src].",
-			SPAN_INFO("You have unfastened \the [src]."),
-			"You hear a ratchet."
-		)
-		new /obj/item/pipe(loc, make_from = src)
-		qdel(src)
+		return FALSE
+	return ..()
 
 /*
 	Alt-click to ventcrawl - Monkeys, aliens, slimes and mice.

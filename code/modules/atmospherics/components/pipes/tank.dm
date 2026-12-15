@@ -13,6 +13,8 @@
 
 	var/obj/machinery/atmospherics/node1
 
+	unwrenchable = FALSE
+
 /obj/machinery/atmospherics/pipe/tank/initialise()
 	. = ..()
 	initialize_directions = dir

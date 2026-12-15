@@ -23,11 +23,68 @@ Pipelines + Other Objects -> Pipe network
 	var/initialize_directions = 0
 	var/pipe_color
 
+	// Whether using a wrench on this tries to unfasten it, see can_unwrench().
+	var/unwrenchable = FALSE
+
+/obj/machinery/atmospherics/attack_tool(obj/item/tool, mob/user)
+	if(unwrenchable && iswrench(tool))
+		unwrench(user)
+		return TRUE
+	return ..()
+
 /obj/machinery/atmospherics/late_initialise()
 	. = ..()
 	atmos_initialise()
 
 /obj/machinery/atmospherics/proc/atmos_initialise()
+	return
+
+/*
+ * unwrench()
+ * Called when a user tries to unfasten this with a wrench, turning it into a pipe item if they succeed.
+ */
+/obj/machinery/atmospherics/proc/unwrench(mob/user)
+	if(!can_unwrench(user))
+		return
+
+	playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
+	to_chat(user, SPAN_INFO("You begin to unfasten \the [src]..."))
+	if(!do_after(user, 40))
+		return
+
+	user.visible_message(
+		"[user] unfastens \the [src].",
+		SPAN_INFO("You have unfastened \the [src]."),
+		"You hear a ratchet."
+	)
+	disassemble()
+
+/*
+ * can_unwrench()
+ * Returns TRUE if this can currently be unfastened, otherwise tells the user why not and returns FALSE.
+ */
+/obj/machinery/atmospherics/proc/can_unwrench(mob/user)
+	var/turf/T = loc
+	if(level == 1 && isturf(T) && T.intact)
+		to_chat(user, SPAN_WARNING("You must remove the plating first."))
+		return FALSE
+
+	var/datum/gas_mixture/int_air = return_air()
+	var/datum/gas_mixture/env_air = loc.return_air()
+	if((int_air.return_pressure() - env_air.return_pressure()) > 2 * ONE_ATMOSPHERE)
+		to_chat(user, SPAN_WARNING("You cannot unwrench [src], it is too exerted due to internal pressure."))
+		add_fingerprint(user)
+		return FALSE
+	return TRUE
+
+// Turns this into a pipe item.
+/obj/machinery/atmospherics/proc/disassemble()
+	new /obj/item/pipe(loc, make_from = src)
+	on_disassembled()
+	qdel(src)
+
+// Called by disassemble() after the pipe item is created, but before this is deleted.
+/obj/machinery/atmospherics/proc/on_disassembled()
 	return
 
 /obj/machinery/atmospherics/process()

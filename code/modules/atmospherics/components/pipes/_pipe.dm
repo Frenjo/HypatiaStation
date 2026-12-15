@@ -11,6 +11,8 @@
 	var/alert_pressure = 80 * ONE_ATMOSPHERE
 	//minimum pressure before check_pressure(...) should be called
 
+	unwrenchable = TRUE
+
 /obj/machinery/atmospherics/pipe/Destroy()
 	QDEL_NULL(parent)
 	if(isnotnull(air_temporary))
@@ -60,40 +62,9 @@
 
 	return parent.return_network(reference)
 
-/obj/machinery/atmospherics/pipe/attackby(obj/item/W, mob/user)
-	if(istype(src, /obj/machinery/atmospherics/pipe/tank))
-		return ..()
-	if(istype(src, /obj/machinery/atmospherics/pipe/vent))
-		return ..()
-
-	if(istype(W, /obj/item/pipe_painter))
-		return 0
-
-	if(!iswrench(W))
-		return ..()
-	var/turf/T = loc
-	if(level == 1 && isturf(T) && T.intact)
-		to_chat(user, SPAN_WARNING("You must remove the plating first."))
-		return 1
-
-	var/datum/gas_mixture/int_air = return_air()
-	var/datum/gas_mixture/env_air = loc.return_air()
-	if((int_air.return_pressure() - env_air.return_pressure()) > 2 * ONE_ATMOSPHERE)
-		to_chat(user, SPAN_WARNING("You cannot unwrench [src], it is too exerted due to internal pressure."))
-		add_fingerprint(user)
-		return 1
-
-	playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-	to_chat(user, SPAN_INFO("You begin to unfasten \the [src]..."))
-	if(do_after(user, 40))
-		user.visible_message(
-			"[user] unfastens \the [src].",
-			SPAN_INFO("You have unfastened \the [src]."),
-			"You hear a ratchet."
-		)
-		new /obj/item/pipe(loc, make_from = src)
-		for(var/obj/machinery/meter/meter in T)
-			if(meter.target == src)
-				new /obj/item/pipe_meter(T)
-				qdel(meter)
-		qdel(src)
+// Meters come off with the pipe that they're attached to.
+/obj/machinery/atmospherics/pipe/on_disassembled()
+	for(var/obj/machinery/meter/meter in loc)
+		if(meter.target == src)
+			new /obj/item/pipe_meter(loc)
+			qdel(meter)
