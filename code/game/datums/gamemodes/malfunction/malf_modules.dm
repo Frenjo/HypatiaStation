@@ -90,7 +90,7 @@ rcd light flash thingy on matter drain
 	mod_pick_name = "overload"
 	uses = 2
 
-/client/proc/overload_machine(obj/machinery/M as anything in global.PCmachinery.machines)
+/client/proc/overload_machine(obj/machinery/M as obj in world)
 	set category = PANEL_MALFUNCTION
 	set name = "Overload Machine"
 

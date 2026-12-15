@@ -116,7 +116,7 @@
 							from_objs += m
 
 				else if(text_starts_with(f, "/obj/machinery"))
-					for_no_type_check(var/obj/machinery/m, global.PCmachinery.machines)
+					FOR_MACHINES_SUBTYPED(m, /obj/machinery)
 						if(istype(m, f2))
 							from_objs += m
 

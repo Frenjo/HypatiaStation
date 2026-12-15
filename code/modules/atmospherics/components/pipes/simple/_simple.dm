@@ -80,46 +80,6 @@
 		invisibility = i ? 101 : 0
 	update_icon()
 
-/obj/machinery/atmospherics/pipe/simple/process()
-	if(isnull(parent)) //This should cut back on the overhead calling build_network thousands of times per cycle
-		..()
-	else
-		. = PROCESS_KILL
-
-	/*if(!node1)
-		parent.mingle_with_turf(loc, volume)
-		if(!nodealert)
-			//to_world("Missing node from [src] at [src.x],[src.y],[src.z]")
-			nodealert = 1
-
-	else if(!node2)
-		parent.mingle_with_turf(loc, volume)
-		if(!nodealert)
-			//to_world("Missing node from [src] at [src.x],[src.y],[src.z]")
-			nodealert = 1
-	else if (nodealert)
-		nodealert = 0
-
-
-	else if(parent)
-		var/environment_temperature = 0
-
-		if(istype(loc, /turf/open/))
-			if(loc:blocks_air)
-				environment_temperature = loc:temperature
-			else
-				var/datum/gas_mixture/environment = loc.return_air()
-				environment_temperature = environment.temperature
-
-		else
-			environment_temperature = loc:temperature
-
-		var/datum/gas_mixture/pipe_air = return_air()
-
-		if(abs(environment_temperature-pipe_air.temperature) > minimum_temperature_difference)
-			parent.temperature_interact(loc, volume, thermal_conductivity)
-	*/  //Screw you heat lag
-
 /obj/machinery/atmospherics/pipe/simple/check_pressure(pressure)
 	var/datum/gas_mixture/environment = loc.return_air()
 

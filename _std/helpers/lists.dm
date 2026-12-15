@@ -350,40 +350,6 @@
 	//TO_WORLD_LOG("	output: [length(out)]")
 	return reverselist(out)
 
-/proc/dd_sortedObjectList(list/L, cache = list())
-	RETURN_TYPE(/list)
-
-	if(length(L) < 2)
-		return L
-	var/middle = length(L) / 2 + 1 // Copy is first,second-1
-	return dd_mergeObjectList(dd_sortedObjectList(L.Copy(0, middle), cache), dd_sortedObjectList(L.Copy(middle), cache), cache) //second parameter null = to end of list
-
-/proc/dd_mergeObjectList(list/L, list/R, list/cache)
-	RETURN_TYPE(/list)
-
-	var/Li = 1
-	var/Ri = 1
-	var/list/result = list()
-	while(Li <= length(L) && Ri <= length(R))
-		var/LLi = L[Li]
-		var/RRi = R[Ri]
-		var/LLiV = cache[LLi]
-		var/RRiV = cache[RRi]
-		if(!LLiV)
-			LLiV = LLi:dd_SortValue()
-			cache[LLi] = LLiV
-		if(!RRiV)
-			RRiV = RRi:dd_SortValue()
-			cache[RRi] = RRiV
-		if(LLiV < RRiV)
-			result.Add(L[Li++])
-		else
-			result.Add(R[Ri++])
-
-	if(Li <= length(L))
-		return (result + L.Copy(Li, 0))
-	return (result + R.Copy(Ri, 0))
-
 // Insert an object into a sorted list, preserving sortedness
 /proc/dd_insertObjectList(list/L, O)
 	var/min = 1

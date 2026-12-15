@@ -154,8 +154,10 @@
 		new_area.machines_list.Add(src)
 	. = ..()
 
-/obj/machinery/process() // If you don't use process or power, why are you here?
-	if(!(power_state || power_usage[USE_POWER_IDLE] || power_usage[USE_POWER_ACTIVE]))
+// If you don't use process or power, why are you here?
+// Overrides that need to keep processing without using any power shouldn't return ..().
+/obj/machinery/process()
+	if(!power_usage[USE_POWER_IDLE] && !power_usage[USE_POWER_ACTIVE])
 		return PROCESS_KILL
 
 /obj/machinery/emp_act(severity)
@@ -337,6 +339,3 @@
 
 /obj/machinery/proc/refresh_parts() //Placeholder proc for machines that are built using frames.
 	return 0
-
-/obj/machinery/dd_SortValue()
-	return "[sanitize(name)]"

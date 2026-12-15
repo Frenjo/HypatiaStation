@@ -9,6 +9,8 @@
 	explosion_resistance = 15
 
 /obj/machinery/door/airlock/receive_signal(datum/signal/signal)
+	set waitfor = FALSE // Opening and closing sleeps, which would hold up whatever sent the signal.
+
 	if(!..() || signal.encryption)
 		return
 

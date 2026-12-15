@@ -23,6 +23,8 @@
 	return ..()
 
 /obj/machinery/door/airlock/alarmlock/receive_signal(datum/signal/signal)
+	set waitfor = FALSE
+
 	..()
 	if(stat & (NOPOWER|BROKEN))
 		return

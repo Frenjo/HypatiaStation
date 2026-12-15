@@ -75,10 +75,6 @@
 			stop_charge()
 
 /obj/machinery/mech_bay_recharge_port/process()
-	. = ..()
-	if(. == PROCESS_KILL)
-		return .
-
 	if(isnotnull(target) && (target in GET_TURF(recharge_floor)))
 		if(isnull(target.cell))
 			return

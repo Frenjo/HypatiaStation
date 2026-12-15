@@ -17,6 +17,13 @@
 		loc.assume_air(air_temporary)
 	return ..()
 
+// Pipes only need to process until they're part of a pipeline.
+/obj/machinery/atmospherics/pipe/process()
+	if(isnull(parent))
+		..()
+	else
+		. = PROCESS_KILL
+
 /obj/machinery/atmospherics/pipe/proc/pipeline_expansion()
 	return null
 

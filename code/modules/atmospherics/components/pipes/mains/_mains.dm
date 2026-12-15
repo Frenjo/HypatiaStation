@@ -75,6 +75,10 @@
 	aux.volume = volume
 	aux.nodes.len = length(nodes)
 
+// The internal pipes build the networks, so there's nothing to do here.
+/obj/machinery/atmospherics/mains_pipe/process()
+	return PROCESS_KILL
+
 /obj/machinery/atmospherics/mains_pipe/atmos_initialise()
 	. = ..()
 	for(var/i in 1 to length(nodes))

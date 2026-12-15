@@ -35,20 +35,6 @@
 /obj/machinery/atmospherics/pipe/tank/pipeline_expansion()
 	return list(node1)
 
-/obj/machinery/atmospherics/pipe/tank/process()
-	if(isnull(parent))
-		..()
-	else
-		. = PROCESS_KILL
-/*			if(!node1)
-		parent.mingle_with_turf(loc, 200)
-		if(!nodealert)
-			//to_world("Missing node from [src] at [src.x],[src.y],[src.z]")
-			nodealert = 1
-	else if (nodealert)
-		nodealert = 0
-*/
-
 /obj/machinery/atmospherics/pipe/tank/update_icon()
 	if(isnotnull(node1))
 		icon_state = "intact"

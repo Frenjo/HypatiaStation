@@ -84,31 +84,6 @@
 /obj/machinery/atmospherics/pipe/manifold/pipeline_expansion()
 	return list(node1, node2, node3)
 
-/obj/machinery/atmospherics/pipe/manifold/process()
-	if(isnull(parent))
-		..()
-	else
-		. = PROCESS_KILL
-/*
-	if(!node1)
-		parent.mingle_with_turf(loc, 70)
-		if(!nodealert)
-			//to_world("Missing node from [src] at [src.x],[src.y],[src.z]")
-			nodealert = 1
-	else if(!node2)
-		parent.mingle_with_turf(loc, 70)
-		if(!nodealert)
-			//to_world("Missing node from [src] at [src.x],[src.y],[src.z]")
-			nodealert = 1
-	else if(!node3)
-		parent.mingle_with_turf(loc, 70)
-		if(!nodealert)
-			//to_world("Missing node from [src] at [src.x],[src.y],[src.z]")
-			nodealert = 1
-	else if (nodealert)
-		nodealert = 0
-*/
-
 /obj/machinery/atmospherics/pipe/manifold/disconnect(obj/machinery/atmospherics/reference)
 	if(reference == node1)
 		if(istype(node1, /obj/machinery/atmospherics/pipe))
@@ -305,31 +280,6 @@
 
 /obj/machinery/atmospherics/pipe/manifold4w/pipeline_expansion()
 	return list(node1, node2, node3, node4)
-
-/obj/machinery/atmospherics/pipe/manifold4w/process()
-	if(isnull(parent))
-		..()
-	else
-		. = PROCESS_KILL
-/*
-	if(!node1)
-		parent.mingle_with_turf(loc, 70)
-		if(!nodealert)
-			//to_world("Missing node from [src] at [src.x],[src.y],[src.z]")
-			nodealert = 1
-	else if(!node2)
-		parent.mingle_with_turf(loc, 70)
-		if(!nodealert)
-			//to_world("Missing node from [src] at [src.x],[src.y],[src.z]")
-			nodealert = 1
-	else if(!node3)
-		parent.mingle_with_turf(loc, 70)
-		if(!nodealert)
-			//to_world("Missing node from [src] at [src.x],[src.y],[src.z]")
-			nodealert = 1
-	else if (nodealert)
-		nodealert = 0
-*/
 
 /obj/machinery/atmospherics/pipe/manifold4w/disconnect(obj/machinery/atmospherics/reference)
 	if(reference == node1)

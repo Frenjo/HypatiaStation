@@ -5,8 +5,6 @@ PROCESS_DEF(machinery)
 	name = "Machinery"
 	schedule_interval = 2 SECONDS
 
-	var/static/machinery_sort_required = FALSE
-
 	var/static/list/obj/machinery/machines = list()
 	var/static/list/machines_by_type = list()
 
@@ -14,17 +12,12 @@ PROCESS_DEF(machinery)
 	var/static/list/datum/powernet/powernets = list()
 
 /datum/process/machinery/do_work()
-	internal_sort()
 	internal_process_machinery()
 	internal_process_powernets()
 
 /datum/process/machinery/proc/register_machine(obj/machinery/machine)
 	LAZYADD(machines_by_type[machine.type], machine)
-	if(machinery_sort_required)
-		dd_insertObjectList(machines, machine)
-	else
-		machines.Add(machine)
-		machinery_sort_required = TRUE
+	machines.Add(machine)
 
 /datum/process/machinery/proc/unregister_machine(obj/machinery/machine)
 	var/list/existing = machines_by_type[machine.type]
@@ -54,22 +47,15 @@ PROCESS_DEF(machinery)
 		if(found_machines)
 			. += found_machines
 
-/datum/process/machinery/proc/internal_sort()
-	if(machinery_sort_required)
-		machines = dd_sortedObjectList(machines)
-		machinery_sort_required = FALSE
-
 /datum/process/machinery/proc/internal_process_machinery()
 	for_no_type_check(var/obj/machinery/M, machines)
 		if(!GC_DESTROYED(M))
 			if(M.process() == PROCESS_KILL)
 				machines.Remove(M)
-				continue
-
-			if(M?.power_state)
+			else if(M?.power_state && M.power_usage[M.power_state]) // Most machines don't use any power, so there's nothing to update.
 				M.auto_use_power()
 
-		SCHECK
+		SCHECK_EVERY(20) // Checking after every machine costs more than most of them do.
 
 /datum/process/machinery/proc/internal_process_powernets()
 	for_no_type_check(var/datum/powernet/powernet, powernets)
