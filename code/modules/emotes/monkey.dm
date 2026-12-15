@@ -1,7 +1,4 @@
 // Emotes for monkeys and diona nymphs.
-/decl/emote/nod/monkey
-	message = " nods his head."
-
 /decl/emote/monkey/chirp
 	key = "chirp"
 	message = " chirps!"
@@ -14,16 +11,12 @@
 	key = "deathgasp"
 	message = " lets out a faint chimper as it collapses and stops moving..."
 
-/decl/emote/monkey/gnarl
-	key = "gnarl"
-	message = " gnarls and shows his teeth.."
-	message_type = EMOTE_AUDIBLE
-	check_muzzle = TRUE
-
 /decl/emote/monkey/paw
 	key = "paw"
-	message = " flails his paw."
 	check_restrained = TRUE
+
+/decl/emote/monkey/paw/get_output_message(mob/user, param)
+	return "<B>\The [user]</B> flails \his paw."
 
 /decl/emote/monkey/roar
 	key = "roar"
@@ -31,14 +24,6 @@
 	message_type = EMOTE_AUDIBLE
 	check_muzzle = TRUE
 
-/decl/emote/monkey/shake
-	key = "shake"
-	message = " shakes his head."
-
 /decl/emote/monkey/sit
 	key = "sit"
 	message = " sits down."
-
-/decl/emote/monkey/tail
-	key = "tail"
-	message = " waves his tail."

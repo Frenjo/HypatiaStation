@@ -1,7 +1,4 @@
 // Emotes for brains inside MMIs.
-/decl/emote/brain
-	maximum_stat = UNCONSCIOUS
-
 /decl/emote/brain/alarm
 	key = "alarm"
 	message = " sounds an alarm."
@@ -28,10 +25,9 @@
 
 /decl/emote/brain/flash
 	key = "flash"
-	message = " flash quickly."
 
-/decl/emote/brain/flash/get_output_message(mob/user, emote_message)
-	return "The lights on <B>\the [user]</B>[emote_message]"
+/decl/emote/brain/flash/get_output_message(mob/user, param)
+	return "The lights on <B>\the [user]</B> flash quickly."
 
 /decl/emote/brain/notice
 	key = "notice"

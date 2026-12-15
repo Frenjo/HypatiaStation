@@ -1458,6 +1458,7 @@
 #include "code\modules\emotes\_emote.dm"
 #include "code\modules\emotes\brain.dm"
 #include "code\modules\emotes\generic.dm"
+#include "code\modules\emotes\human.dm"
 #include "code\modules\emotes\larva.dm"
 #include "code\modules\emotes\monkey.dm"
 #include "code\modules\emotes\slime.dm"

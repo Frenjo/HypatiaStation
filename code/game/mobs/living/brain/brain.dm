@@ -7,6 +7,8 @@
 
 	hud_type = /datum/hud/brain
 
+	emote_stat = UNCONSCIOUS
+
 	var/obj/item/container = null
 	var/timeofhostdeath = 0
 	var/emp_damage = 0 //Handles a type of MMI damage

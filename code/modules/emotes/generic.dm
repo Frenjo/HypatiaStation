@@ -1,14 +1,16 @@
 // Emotes that aren't specific to any type of mob.
 /decl/emote/aflap
 	key = "aflap"
-	message = " flaps his wings ANGRILY!"
 	message_type = EMOTE_AUDIBLE
 	check_restrained = TRUE
+	check_miming = TRUE
+
+/decl/emote/aflap/get_output_message(mob/user, param)
+	return "<B>\The [user]</B> flaps \his wings ANGRILY!"
 
 /decl/emote/blink
 	key = "blink"
 	message = " blinks."
-	maximum_stat = UNCONSCIOUS
 
 /decl/emote/bow
 	key = "bow"
@@ -27,12 +29,14 @@
 	message = " claps."
 	message_type = EMOTE_AUDIBLE
 	check_restrained = TRUE
+	check_miming = TRUE
 
 /decl/emote/collapse
 	key = "collapse"
 	message = " collapses!"
 	message_type = EMOTE_AUDIBLE
 	maximum_stat = UNCONSCIOUS
+	check_miming = TRUE
 
 /decl/emote/collapse/do_emote(mob/user, param)
 	. = ..()
@@ -50,9 +54,12 @@
 
 /decl/emote/flap
 	key = "flap"
-	message = " flaps his wings."
 	message_type = EMOTE_AUDIBLE
 	check_restrained = TRUE
+	check_miming = TRUE
+
+/decl/emote/flap/get_output_message(mob/user, param)
+	return "<B>\The [user]</B> flaps \his wings."
 
 /decl/emote/gasp
 	key = "gasp"
@@ -63,6 +70,16 @@
 	key = "glare"
 	message = " glares."
 	accepts_target = TRUE
+
+/decl/emote/gnarl
+	key = "gnarl"
+	message_type = EMOTE_AUDIBLE
+	check_muzzle = TRUE
+
+/decl/emote/gnarl/get_output_message(mob/user, param)
+	if(is_muzzled(user))
+		return null
+	return "<B>\The [user]</B> gnarls and shows \his teeth.."
 
 /decl/emote/jump
 	key = "jump"
@@ -77,10 +94,16 @@
 	key = "moan"
 	message = " moans!"
 	message_type = EMOTE_AUDIBLE
+	check_miming = TRUE
+	message_miming = " appears to moan!"
 
 /decl/emote/nod
 	key = "nod"
 	message = " nods."
+
+// For animals.
+/decl/emote/nod/head/get_output_message(mob/user, param)
+	return "<B>\The [user]</B> nods \his head."
 
 /decl/emote/roll
 	key = "roll"
@@ -105,10 +128,17 @@
 	message_type = EMOTE_AUDIBLE
 	check_muzzle = TRUE
 
+/decl/emote/shake
+	key = "shake"
+
+/decl/emote/shake/get_output_message(mob/user, param)
+	return "<B>\The [user]</B> shakes \his head."
+
 /decl/emote/shiver
 	key = "shiver"
 	message = " shivers."
 	message_type = EMOTE_AUDIBLE
+	check_miming = TRUE
 
 /decl/emote/sign
 	key = "sign"
@@ -134,6 +164,12 @@
 /decl/emote/sway
 	key = "sway"
 	message = " sways around dizzily."
+
+/decl/emote/tail
+	key = "tail"
+
+/decl/emote/tail/get_output_message(mob/user, param)
+	return "<B>\The [user]</B> waves \his tail."
 
 /decl/emote/twitch
 	key = "twitch"

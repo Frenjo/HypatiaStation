@@ -15,7 +15,7 @@
 	var/sound_volume = 100
 	var/sound_variance = FALSE
 
-	var/maximum_stat = CONSCIOUS // The worst stat a mob can have and still use the emote.
+	var/maximum_stat = CONSCIOUS // The worst stat a mob can have and still use the emote, if it's worse than the mob's own emote_stat.
 	var/check_restrained = FALSE // If TRUE, restrained mobs can't use the emote.
 	var/check_buckled = FALSE // If TRUE, buckled mobs can't use the emote.
 
@@ -30,7 +30,11 @@
 
 // Returns TRUE if the mob's current condition allows it to perform the emote.
 /decl/emote/proc/can_perform_emote(mob/user)
-	if(user.stat > maximum_stat)
+	var/allowed_stat = maximum_stat
+	if(isliving(user))
+		var/mob/living/L = user
+		allowed_stat = max(allowed_stat, L.emote_stat)
+	if(user.stat > allowed_stat)
 		return FALSE
 	if(check_restrained && user.restrained())
 		return FALSE
@@ -54,37 +58,47 @@
 		return EMOTE_AUDIBLE
 	return message_type
 
-// Returns the text that goes after the mob's name. Nothing happens if this is empty.
+// Returns the text that goes after the mob's name.
 /decl/emote/proc/get_emote_message(mob/user, param)
 	if(is_miming(user))
 		return message_miming ? message_miming : message
 	if(is_muzzled(user))
 		return message_muzzle
 
-	if(accepts_target && param)
-		for(var/mob/target in view(null, user))
-			if(param == target.name)
-				return "[copytext(message, 1, -1)] [target_preposition] [target][copytext(message, -1)]"
+	if(accepts_target)
+		var/mob/target = get_target(user, param)
+		if(isnotnull(target))
+			return "[copytext(message, 1, -1)] [target_preposition] [target][copytext(message, -1)]"
 
 	return message
 
-// Returns the full text that gets shown to everyone.
-/decl/emote/proc/get_output_message(mob/user, emote_message)
-	return "<B>\The [user]</B>[emote_message]"
+// Returns the mob with the provided name if the user can see it within range.
+/decl/emote/proc/get_target(mob/user, param, range = null)
+	if(!param)
+		return null
+	for(var/mob/target in view(range, user))
+		if(param == target.name)
+			return target
+	return null
+
+// Returns the full text that gets shown to everyone. Nothing happens if this is empty.
+// Emotes that use \his, \himself and so on have to override this, as those only work in the same string as the mob.
+/decl/emote/proc/get_output_message(mob/user, param)
+	var/emote_message = get_emote_message(user, param)
+	return emote_message ? "<B>\The [user]</B>[emote_message]" : null
 
 // Returns TRUE if the emote was performed.
 /decl/emote/proc/do_emote(mob/user, param)
 	if(!can_use_emote(user) || !can_perform_emote(user))
 		return FALSE
 
-	var/emote_message = get_emote_message(user, param)
-	if(!emote_message)
+	var/output_message = get_output_message(user, param)
+	if(!output_message)
 		return FALSE
 
 	if(message_self)
 		to_chat(user, message_self)
 
-	var/output_message = get_output_message(user, emote_message)
 	// Only logs emotes from players and shows them to distant ghosts, otherwise both would be flooded by monkeys and slimes.
 	if(isnotnull(user.client))
 		log_emote("[user.name]/[user.key] : [output_message]")

@@ -15,6 +15,10 @@
 			.[emote.key] = emote
 		emotes_by_type[type] = .
 
+// Called whenever the mob tries to use an emote that it has access to, even if it isn't able to perform it.
+/mob/living/proc/on_emote(emote_key)
+	return
+
 // Returns TRUE if the emote was handled.
 /mob/living/emote(act, message_type = 1, message = null)
 	if(act == "me" || act == "custom")
@@ -50,6 +54,7 @@
 		to_chat(src, SPAN_INFO("Unusable emote '[act]'. Say *help for a list."))
 		return FALSE
 
+	on_emote(emote.key)
 	emote.do_emote(src, param)
 	return TRUE
 
