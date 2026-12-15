@@ -77,6 +77,36 @@
 		reagents.trans_to(beaker, reagents.total_volume)
 	return ..()
 
+// Returns TRUE if the machine holds enough of every material and reagent that the provided design needs.
+/obj/machinery/r_n_d/proc/has_materials(datum/design/D)
+	GET_COMPONENT(container, /datum/component/material_container)
+	for(var/material_type, material_amount in D.materials)
+		if(ispath(material_type, /decl/material))
+			if(!container.can_remove_amount(material_type, material_amount))
+				return FALSE
+		else if(!reagents.has_reagent(material_type, material_amount))
+			return FALSE
+	return TRUE
+
+// Removes every material and reagent that the provided design needs from the machine.
+/obj/machinery/r_n_d/proc/remove_materials(datum/design/D)
+	GET_COMPONENT(container, /datum/component/material_container)
+	for(var/material_type, material_amount in D.materials)
+		if(ispath(material_type, /decl/material))
+			container.remove_amount(material_type, material_amount)
+		else
+			reagents.remove_reagent(material_type, material_amount)
+
+// Returns TRUE if the machine is able to start building the provided design, or tells the user why it can't.
+/obj/machinery/r_n_d/proc/can_build(datum/design/D, mob/user)
+	if(busy)
+		to_chat(user, SPAN_WARNING("\The [src] is busy. Please wait for completion of previous operation."))
+		return FALSE
+	if(!has_materials(D))
+		to_chat(user, SPAN_WARNING("\The [src] doesn't have enough materials to build that."))
+		return FALSE
+	return TRUE
+
 /obj/machinery/r_n_d/Topic(href, href_list)
 	if(..())
 		return

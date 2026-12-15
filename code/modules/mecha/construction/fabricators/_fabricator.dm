@@ -41,8 +41,7 @@
 
 /obj/machinery/robotics_fabricator/Destroy()
 	QDEL_NULL(files)
-	QDEL_NULL(being_built)
-	QDEL_LIST(queue)
+	being_built = null // The designs are shared by every machine, so they can't be deleted here.
 	queue.Cut()
 	part_sets.Cut()
 	return ..()

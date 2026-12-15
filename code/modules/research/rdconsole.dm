@@ -295,37 +295,38 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				if(D.type == text2path(href_list["build"]))
 					being_built = D
 					break
-			if(being_built)
+			if(isnotnull(being_built) && linked_lathe.can_build(being_built, usr))
+				var/obj/machinery/r_n_d/protolathe/machine = linked_lathe // It could be unlinked while building.
+				machine.remove_materials(being_built)
 				var/power = 2000
 				for(var/material_type, material_amount in being_built.materials)
 					power += round(material_amount / 5)
 				power = max(2000, power)
 				screen = 0.3
-				linked_lathe.busy = 1
-				flick("protolathe_n", linked_lathe)
+				machine.busy = 1
+				flick("protolathe_n", machine)
 				var/key = usr.key	//so we don't lose the info during the spawn delay
 				spawn(being_built.build_time)
 					use_power(power)
-					GET_COMPONENT_FROM(lathe_container, /datum/component/material_container, linked_lathe)
-					for(var/material_type, material_amount in being_built.materials)
-						if(lathe_container.remove_amount(material_type, material_amount))
-							continue
-						linked_lathe.reagents.remove_reagent(material_type, material_amount)
+					if(GC_DESTROYED(machine)) // It was destroyed while building.
+						screen = 3.1
+						updateUsrDialog()
+						return
 
 					if(being_built.build_path)
 						var/obj/new_item = new being_built.build_path(src)
 						if(new_item.type == /obj/item/storage/backpack/holding)
 							new_item.investigate_log("built by [key]", "singulo")
 						new_item.reliability = being_built.reliability
-						if(linked_lathe.hacked)
+						if(machine.hacked)
 							being_built.reliability = max((new_item.reliability / 2), 0)
 						/*if(being_built.locked)
-							var/obj/item/storage/lockbox/L = new/obj/item/storage/lockbox(linked_lathe.loc)
+							var/obj/item/storage/lockbox/L = new/obj/item/storage/lockbox(machine.loc)
 							new_item.forceMove(L)
-							L.name += " ([new_item.name])"*/
-						else
-							new_item.forceMove(linked_lathe.loc)
-						linked_lathe.busy = 0
+							L.name += " ([new_item.name])"
+						else*/
+						new_item.forceMove(machine.loc)
+						machine.busy = 0
 						screen = 3.1
 						updateUsrDialog()
 
@@ -336,28 +337,29 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				if(D.type == text2path(href_list["imprint"]))
 					being_built = D
 					break
-			if(being_built)
+			if(isnotnull(being_built) && linked_imprinter.can_build(being_built, usr))
+				var/obj/machinery/r_n_d/circuit_imprinter/machine = linked_imprinter // It could be unlinked while building.
+				machine.remove_materials(being_built)
 				var/power = 2000
 				for(var/material_type, material_amount in being_built.materials)
 					power += round(material_amount / 5)
 				power = max(2000, power)
 				screen = 0.4
-				linked_imprinter.busy = 1
-				flick("circuit_imprinter_ani", linked_imprinter)
+				machine.busy = 1
+				flick("circuit_imprinter_ani", machine)
 				spawn(being_built.build_time)
 					use_power(power)
-					GET_COMPONENT_FROM(imprinter_container, /datum/component/material_container, linked_imprinter)
-					for(var/material_type, material_amount in being_built.materials)
-						if(imprinter_container.remove_amount(material_type, material_amount))
-							continue
-						linked_imprinter.reagents.remove_reagent(material_type, material_amount)
+					if(GC_DESTROYED(machine)) // It was destroyed while building.
+						screen = 4.1
+						updateUsrDialog()
+						return
 
 					var/obj/new_item = new being_built.build_path(src)
 					new_item.reliability = being_built.reliability
-					if(linked_imprinter.hacked)
+					if(machine.hacked)
 						being_built.reliability = max((new_item.reliability / 2), 0)
-					new_item.forceMove(linked_imprinter.loc)
-					linked_imprinter.busy = 0
+					new_item.forceMove(machine.loc)
+					machine.busy = 0
 					screen = 4.1
 					updateUsrDialog()
 
@@ -612,7 +614,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				if(!(D.build_type & DESIGN_TYPE_PROTOLATHE))
 					continue
 				var/temp_dat = "[D.name] ("
-				var/check_materials = TRUE
+				var/check_materials = linked_lathe.has_materials(D)
 				var/i = 0
 				for(var/material_type, material_amount in D.materials)
 					var/material_name = null
@@ -625,10 +627,6 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 						material_name = reagent::name // If this still comes out as null, then someone has added something invalid to D.materials.
 						is_reagent = TRUE
 					temp_dat += "[i ? " | " : null][material_amount][is_reagent ? "u" : "cm<sup>3</sup>"] [lowertext(material_name)]"
-					if(!lathe_container.can_remove_amount(material_type, material_amount))
-						check_materials = FALSE
-					if(!check_materials && linked_lathe.reagents.has_reagent(material_type, material_amount))
-						check_materials = TRUE
 					i++
 				temp_dat += ")"
 				if(check_materials)
@@ -680,7 +678,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				if(!(D.build_type & DESIGN_TYPE_IMPRINTER))
 					continue
 				var/temp_dat = "[D.name] ("
-				var/check_materials = TRUE
+				var/check_materials = linked_imprinter.has_materials(D)
 				var/i = 0
 				for(var/material_type, material_amount in D.materials)
 					var/material_name = null
@@ -693,10 +691,6 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 						material_name = reagent::name // If this still comes out as null, then someone has added something invalid to D.materials.
 						is_reagent = TRUE
 					temp_dat += "[i ? " | " : null][material_amount][is_reagent ? "u" : "cm<sup>3</sup>"] [lowertext(material_name)]"
-					if(!imprinter_container.can_remove_amount(material_type, material_amount))
-						check_materials = FALSE
-					if(!check_materials && linked_imprinter.reagents.has_reagent(material_type, material_amount))
-						check_materials = TRUE
 					i++
 				temp_dat += ")"
 				if(check_materials)

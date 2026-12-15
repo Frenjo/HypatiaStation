@@ -11,8 +11,8 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 
 /obj/machinery/r_n_d/circuit_imprinter/initialise()
 	add_component(/datum/component/material_container, list(
-		/decl/material/plastic, /decl/material/glass, /decl/material/gold, /decl/material/diamond,
-		/decl/material/uranium
+		/decl/material/plastic, /decl/material/glass, /decl/material/silver, /decl/material/gold,
+		/decl/material/diamond, /decl/material/uranium, /decl/material/plasma
 	), FALSE)
 	. = ..()
 
