@@ -97,3 +97,7 @@
 #define INTENT_DISARM "disarm"
 #define INTENT_GRAB "grab"
 #define INTENT_HARM "harm"
+
+// Emote message types.
+#define EMOTE_VISIBLE 1
+#define EMOTE_AUDIBLE 2

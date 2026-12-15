@@ -9,8 +9,8 @@
 	icon_state = "sculpture"
 	icon_living = "sculpture"
 	icon_dead = "sculpture"
-	emote_hear = list("makes a faint scraping sound")
-	emote_see = list("twitches slightly", "shivers")
+	emote_hear = list("makes a faint scraping sound.")
+	emote_see = list("twitches slightly.", "shivers.")
 	response_help  = "touches the"
 	response_disarm = "pushes the"
 	response_harm   = "hits the"

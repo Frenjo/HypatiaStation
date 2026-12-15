@@ -106,39 +106,19 @@
 					Move(get_step(src, pick(GLOBL.cardinal)))
 					turns_since_move = 0
 
-	// Speaking.
-	if(isnull(client) && speak_chance)
-		if(rand(0, 200) < speak_chance)
-			if(length(speak))
-				if(length(emote_hear) || length(emote_see))
-					var/length = length(speak)
-					if(length(emote_hear))
-						length += length(emote_hear)
-					if(length(emote_see))
-						length += length(emote_see)
-					var/randomValue = rand(1, length)
-					if(randomValue <= length(speak))
-						say(pick(speak))
-					else
-						randomValue -= length(speak)
-						if(emote_see && randomValue <= length(emote_see))
-							emote(pick(emote_see), 1)
-						else
-							emote(pick(emote_hear), 2)
-				else
-					say(pick(speak))
+	// Speaking. Every line has the same chance of being picked.
+	if(isnull(client) && speak_chance && rand(0, 200) < speak_chance)
+		var/speak_count = length(speak)
+		var/see_count = length(emote_see)
+		var/total_count = speak_count + see_count + length(emote_hear)
+		if(total_count)
+			var/choice = rand(1, total_count)
+			if(choice <= speak_count)
+				say(pick(speak))
+			else if(choice <= speak_count + see_count)
+				custom_emote(EMOTE_VISIBLE, pick(emote_see))
 			else
-				if(!length(emote_hear) && length(emote_see))
-					emote(pick(emote_see), 1)
-				if(length(emote_hear) && !length(emote_see))
-					emote(pick(emote_hear), 2)
-				if(length(emote_hear) && length(emote_see))
-					var/length = length(emote_hear) + length(emote_see)
-					var/pick = rand(1, length)
-					if(pick <= length(emote_see))
-						emote(pick(emote_see), 1)
-					else
-						emote(pick(emote_hear), 2)
+				custom_emote(EMOTE_AUDIBLE, pick(emote_hear))
 
 	// Atmos.
 	var/atmos_suitable = TRUE
@@ -196,15 +176,9 @@
 			new meat_type(src.loc)
 	..(icon_gib, 1)
 
-/mob/living/simple/emote(act, type, desc)
-	if(act)
-		if(act == "scream")
-			act = "whimper" //ugly hack to stop animals screaming when crushed :P
-		..(act, type, desc)
-
 /mob/living/simple/attack_animal(mob/living/M)
 	if(M.melee_damage_upper == 0)
-		M.emote("[M.friendly] [src]")
+		M.custom_emote(EMOTE_VISIBLE, "[M.friendly] [src].")
 	else
 		if(M.attack_sound)
 			playsound(loc, M.attack_sound, 50, 1, 1)

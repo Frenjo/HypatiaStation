@@ -1,6 +1,3 @@
-#define EMOTE_VISIBLE 1
-#define EMOTE_AUDIBLE 2
-
 /decl/emote
 	var/key = ""
 	var/message = ""
@@ -99,15 +96,7 @@
 	if(message_self)
 		to_chat(user, message_self)
 
-	// Only logs emotes from players and shows them to distant ghosts, otherwise both would be flooded by monkeys and slimes.
-	if(isnotnull(user.client))
-		log_emote("[user.name]/[user.key] : [output_message]")
-
-		for_no_type_check(var/mob/M, GLOBL.dead_mob_list)
-			if(isnull(M.client) || isnewplayer(M))
-				continue // Skip leavers and new players.
-			if(M.stat == DEAD && (M.client.prefs.toggles & CHAT_GHOSTSIGHT) && !(M in viewers(user, null)))
-				M.show_message(output_message)
+	user.relay_emote(output_message)
 
 	var/output_type = get_message_type(user)
 	if(output_type & EMOTE_VISIBLE)

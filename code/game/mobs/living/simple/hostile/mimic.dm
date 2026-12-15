@@ -33,8 +33,8 @@
 
 /mob/living/simple/hostile/mimic/FindTarget()
 	. = ..()
-	if(.)
-		emote("growls at [.]")
+	if(. && . != target) // Only for new targets.
+		custom_emote(EMOTE_VISIBLE, "growls at [.]")
 
 /mob/living/simple/hostile/mimic/death()
 	..()

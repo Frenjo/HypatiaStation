@@ -5,7 +5,7 @@
 		/decl/emote/brain/notice, /decl/emote/brain/whistle
 	)
 
-/mob/living/brain/emote(act, message_type = 1, message = null)
+/mob/living/brain/emote(act, message_type = EMOTE_VISIBLE, message = null)
 	if(!istype(container, /obj/item/mmi)) // No MMI, no emotes.
 		return FALSE
 	return ..()

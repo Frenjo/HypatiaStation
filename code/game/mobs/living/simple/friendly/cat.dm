@@ -7,8 +7,8 @@
 	icon_dead = "cat_dead"
 	speak = list("Meow!","Esp!","Purr!","HSSSSS")
 	speak_emote = list("purrs", "meows")
-	emote_hear = list("meows","mews")
-	emote_see = list("shakes its head", "shivers")
+	emote_hear = list("meows.","mews.")
+	emote_see = list("shakes its head.", "shivers.")
 	speak_chance = 1
 	turns_per_move = 5
 	see_in_dark = 6
@@ -29,7 +29,7 @@
 			for(var/mob/living/simple/mouse/M in view(1,src))
 				if(!M.stat)
 					M.splat()
-					emote(pick("\red splats the [M]!","\red toys with the [M]","worries the [M]"))
+					custom_emote(EMOTE_VISIBLE, pick("splats \the [M]!", "toys with \the [M].", "worries \the [M]."))
 					movement_target = null
 					stop_automated_movement = FALSE
 					break
@@ -38,7 +38,7 @@
 
 	for(var/mob/living/simple/mouse/snack in oview(src, 3))
 		if(prob(15))
-			emote(pick("hisses and spits!", "mrowls fiercely!", "eyes [snack] hungrily."))
+			custom_emote(EMOTE_VISIBLE, pick("hisses and spits!", "mrowls fiercely!", "eyes \the [snack] hungrily."))
 		break
 
 	if(!stat && !resting && !buckled)

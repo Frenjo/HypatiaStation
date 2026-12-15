@@ -2,7 +2,7 @@
 /mob/living/simple/livestock
 	desc = "Tasty!"
 	icon = 'icons/mob/simple/livestock.dmi'
-	emote_see = list("shakes its head", "kicks the ground")
+	emote_see = list("shakes its head.", "kicks the ground.")
 	speak_chance = 1
 	turns_per_move = 15
 	meat_type = /obj/item/reagent_holder/food/snacks/sliceable/meat
@@ -87,12 +87,12 @@
 							turns_per_move = initial(turns_per_move)
 					else if(ishuman(movement_target.loc))
 						if(prob(20))
-							emote("stares at the [movement_target] that [movement_target.loc] has with a longing expression.")
+							custom_emote(EMOTE_VISIBLE, "stares at \the [movement_target] that [movement_target.loc] has with a longing expression.")
 
 	proc/rage_at(mob/living/M)
 		movement_target = M		// pretty simple
 		turns_per_move = 1
-		emote("becomes enraged")
+		custom_emote(EMOTE_VISIBLE, "becomes enraged.")
 		a_intent = INTENT_HARM
 
 	attackby(var/obj/item/O as obj, var/mob/user as mob)
@@ -112,7 +112,7 @@
 	max_nutrition = 1000
 	speak = list("Moo.","Moooo!","Snort.")
 	speak_emote = list("moos")
-	emote_hear = list("moos", "snorts")
+	emote_hear = list("moos.", "snorts.")
 
 	attackby(var/obj/item/O as obj, var/mob/user as mob)
 		if(istype(O,/obj/item/reagent_holder/glass))
@@ -146,7 +146,7 @@
 	max_nutrition = 200
 	speak = list("Bock bock!","Cl-cluck.","Click.")
 	speak_emote = list("bocks","clucks")
-	emote_hear = list("bocks", "clucks", "squawks")
+	emote_hear = list("bocks.", "clucks.", "squawks.")
 
 /mob/living/simple/livestock/chicken/Life()
 	..()

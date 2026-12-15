@@ -20,7 +20,7 @@
 	return
 
 // Returns TRUE if the emote was handled.
-/mob/living/emote(act, message_type = 1, message = null)
+/mob/living/emote(act, message_type = EMOTE_VISIBLE, message = null)
 	if(act == "me" || act == "custom")
 		if(stat || silent)
 			return TRUE

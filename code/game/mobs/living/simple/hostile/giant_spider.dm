@@ -13,7 +13,7 @@
 	icon_dead = "guard_dead"
 	pass_flags = PASS_FLAG_TABLE
 	speak_emote = list("chitters")
-	emote_hear = list("chitters")
+	emote_hear = list("chitters.")
 	speak_chance = 5
 	turns_per_move = 5
 	see_in_dark = 10

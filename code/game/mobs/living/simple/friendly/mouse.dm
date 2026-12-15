@@ -8,8 +8,8 @@
 	pass_flags = PASS_FLAG_TABLE
 	speak = list("Squeek!","SQUEEK!","Squeek?")
 	speak_emote = list("squeeks","squeeks","squiks")
-	emote_hear = list("squeeks","squeaks","squiks")
-	emote_see = list("runs in a circle", "shakes", "scritches at something")
+	emote_hear = list("squeeks.","squeaks.","squiks.")
+	emote_see = list("runs in a circle.", "shakes.", "scritches at something.")
 	small = 1
 	speak_chance = 1
 	turns_per_move = 5
@@ -47,7 +47,7 @@
 			icon_state = "mouse_[body_color]"
 			wander = TRUE
 		else if(prob(5))
-			emote("snuffles")
+			visible_message("<B>\The [src]</B> snuffles.") // Sleeping mobs can't use custom_emote().
 
 /mob/living/simple/mouse/New()
 	..()

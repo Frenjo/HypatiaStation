@@ -25,7 +25,7 @@
 		/decl/emote/synthetic/sad, /decl/emote/synthetic/warn
 	)
 
-/mob/living/carbon/human/emote(act, message_type = 1, message = null)
+/mob/living/carbon/human/emote(act, message_type = EMOTE_VISIBLE, message = null)
 	if(act == "custom" && !message && stat == CONSCIOUS)
 		var/choice = input(src, "Is this a visible or hearable emote?", "Custom Emote") as null | anything in list("Visible", "Hearable")
 		if(isnull(choice))
@@ -33,7 +33,7 @@
 		if(choice == "Hearable")
 			if(miming)
 				return TRUE
-			message_type = 2
+			message_type = EMOTE_AUDIBLE
 	return ..()
 
 // Some implants are activated by emotes.

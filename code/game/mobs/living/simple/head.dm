@@ -6,8 +6,8 @@
 	icon_living = "crab"
 	icon_dead = "crab_dead"
 	speak_emote = list("clicks")
-	emote_hear = list("clicks")
-	emote_see = list("clacks")
+	emote_hear = list("clicks.")
+	emote_see = list("clacks.")
 	speak_chance = 1
 	turns_per_move = 5
 	meat_type = /obj/item/reagent_holder/food/snacks/meat/slab

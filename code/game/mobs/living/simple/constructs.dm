@@ -3,7 +3,7 @@
 	icon = 'icons/mob/simple/construct.dmi'
 
 	speak_emote = list("hisses")
-	emote_hear = list("wails", "screeches")
+	emote_hear = list("wails.", "screeches.")
 	response_help = "thinks better of touching"
 	response_disarm = "flails at"
 	response_harm = "punches"
@@ -55,10 +55,10 @@
 /mob/living/simple/construct/attack_animal(mob/living/M)
 	if(istype(M, /mob/living/simple/construct/builder))
 		health += 5
-		M.emote("mends some of \the <EM>[src]'s</EM> wounds.")
+		M.custom_emote(EMOTE_VISIBLE, "mends some of \the <EM>[src]'s</EM> wounds.")
 	else
 		if(M.melee_damage_upper <= 0)
-			M.emote("[M.friendly] \the <EM>[src]</EM>")
+			M.custom_emote(EMOTE_VISIBLE, "[M.friendly] \the <EM>[src]</EM>.")
 		else
 			if(M.attack_sound)
 				playsound(loc, M.attack_sound, 50, 1, 1)

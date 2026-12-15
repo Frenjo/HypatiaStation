@@ -32,8 +32,8 @@
 
 /mob/living/simple/hostile/faithless/FindTarget()
 	. = ..()
-	if(.)
-		emote("wails at [.]")
+	if(. && . != target) // Only for new targets.
+		custom_emote(EMOTE_VISIBLE, "wails at [.]")
 
 /mob/living/simple/hostile/faithless/AttackingTarget()
 	. =..()

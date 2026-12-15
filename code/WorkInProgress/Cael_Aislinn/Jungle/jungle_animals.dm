@@ -88,8 +88,8 @@
 
 /mob/living/simple/hostile/panther/FindTarget()
 	. = ..()
-	if(.)
-		emote("nashes at [.]")
+	if(. && . != target) // Only for new targets.
+		custom_emote(EMOTE_VISIBLE, "nashes at [.]")
 
 /mob/living/simple/hostile/panther/AttackingTarget()
 	. =..()
@@ -146,8 +146,8 @@
 
 /mob/living/simple/hostile/snake/FindTarget()
 	. = ..()
-	if(.)
-		emote("hisses wickedly")
+	if(. && . != target) // Only for new targets.
+		custom_emote(EMOTE_VISIBLE, "hisses wickedly.")
 
 /mob/living/simple/hostile/snake/AttackingTarget()
 	. =..()

@@ -29,7 +29,7 @@
 	real_name = "cortical borer"
 	desc = "A small, quivering sluglike creature."
 	speak_emote = list("chirrups")
-	emote_hear = list("chirrups")
+	emote_hear = list("chirrups.")
 	response_help = "pokes the"
 	response_disarm = "prods the"
 	response_harm = "stomps on the"

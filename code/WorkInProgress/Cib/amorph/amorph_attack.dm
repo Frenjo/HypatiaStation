@@ -179,7 +179,7 @@
 
 /mob/living/carbon/amorph/attack_animal(mob/living/simple/M as mob)
 	if(M.melee_damage_upper == 0)
-		M.emote("[M.friendly] [src]")
+		M.custom_emote(EMOTE_VISIBLE, "[M.friendly] [src].")
 	else
 		for(var/mob/O in viewers(src, null))
 			O.show_message("\red <B>[M]</B> [M.attacktext] [src]!", 1)

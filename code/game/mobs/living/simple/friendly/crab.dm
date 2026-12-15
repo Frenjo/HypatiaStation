@@ -7,8 +7,8 @@
 	icon_dead = "crab_dead"
 	small = 1
 	speak_emote = list("clicks")
-	emote_hear = list("clicks")
-	emote_see = list("clacks")
+	emote_hear = list("clicks.")
+	emote_see = list("clacks.")
 	speak_chance = 1
 	turns_per_move = 5
 	meat_type = /obj/item/reagent_holder/food/snacks/meat/slab
@@ -84,8 +84,8 @@
 					name = real_name
 					desc = initial(desc)
 					speak_emote = list("clicks")
-					emote_hear = list("clicks")
-					emote_see = list("clacks")
+					emote_hear = list("clicks.")
+					emote_see = list("clacks.")
 					desc = "Free crabs!"
 					src.sd_SetLuminosity(0)
 					inventory_head.forceMove(loc)
@@ -173,35 +173,35 @@
 							desc = "Probably better than the last captain."
 						if(/obj/item/clothing/head/kitty, /obj/item/clothing/head/collectable/kitty)
 							name = "Runtime"
-							emote_see = list("coughs up a furball", "stretches")
-							emote_hear = list("purrs")
+							emote_see = list("coughs up a furball.", "stretches.")
+							emote_hear = list("purrs.")
 							speak = list("Purrr", "Meow!", "MAOOOOOW!", "HISSSSS", "MEEEEEEW")
 							desc = "It's a cute little kitty-cat! ... wait ... what the hell?"
 						if(/obj/item/clothing/head/rabbitears, /obj/item/clothing/head/collectable/rabbitears)
 							name = "Hoppy"
-							emote_see = list("twitches its nose", "hops around a bit")
+							emote_see = list("twitches its nose.", "hops around a bit.")
 							desc = "This is hoppy. It's a corgi-...urmm... bunny rabbit"
 						if(/obj/item/clothing/head/beret, /obj/item/clothing/head/collectable/beret)
 							name = "Yann"
 							desc = "Mon dieu! C'est un chien!"
 							speak = list("le woof!", "le bark!", "JAPPE!!")
-							emote_see = list("cowers in fear", "surrenders", "plays dead","looks as  though there is a wall in front of /him")
+							emote_see = list("cowers in fear.", "surrenders.", "plays dead.","looks as though there is a wall in front of him.")
 						if(/obj/item/clothing/head/det_hat)
 							name = "Detective [real_name]"
 							desc = "[name] sees through your lies..."
-							emote_see = list("investigates the area","sniffs around for clues","searches for scooby snacks")
+							emote_see = list("investigates the area.","sniffs around for clues.","searches for scooby snacks.")
 						if(/obj/item/clothing/head/nursehat)
 							name = "Nurse [real_name]"
 							desc = "[name] needs 100cc of beef jerky...STAT!"
 						if(/obj/item/clothing/head/pirate, /obj/item/clothing/head/collectable/pirate)
 							name = "'[pick("Ol'","Scurvy","Black","Rum","Gammy","Bloody","Gangrene","Death","Long-John")] [pick("kibble","leg","beard","tooth","poop-deck","Threepwood","Le Chuck","corsair","Silver","Crusoe")]'"
 							desc = "Yaarghh!! Thar' be a scurvy dog!"
-							emote_see = list("hunts for treasure","stares coldly...","gnashes his tiny corgi teeth")
-							emote_hear = list("growls ferociously", "snarls")
+							emote_see = list("hunts for treasure.","stares coldly...","gnashes his tiny corgi teeth.")
+							emote_hear = list("growls ferociously.", "snarls.")
 							speak = list("Arrrrgh!!","Grrrrrr!")
 						if(/obj/item/clothing/head/collectable/police)
 							name = "Officer [real_name]"
-							emote_see = list("drools","looks for donuts")
+							emote_see = list("drools.","looks for donuts.")
 							desc = "Stop right there criminal scum!"
 						if(/obj/item/clothing/head/wizard/fake,	/obj/item/clothing/head/wizard,	/obj/item/clothing/head/collectable/wizard)
 							name = "Grandwizard [real_name]"
@@ -209,8 +209,8 @@
 						if(/obj/item/bedsheet)
 							name = "\improper Ghost"
 							speak = list("WoooOOOooo~","AUUUUUUUUUUUUUUUUUU")
-							emote_see = list("stumbles around", "shivers")
-							emote_hear = list("howls","groans")
+							emote_see = list("stumbles around.", "shivers.")
+							emote_hear = list("howls.","groans.")
 							desc = "Spooky!"
 						if(/obj/item/clothing/head/soft)
 							name = "Corgi Tech [real_name]"
@@ -256,8 +256,8 @@
 	icon_living = "madcrab"
 	icon_dead = "madcrab_dead"
 	speak_emote = list("clicks")
-	emote_hear = list("clicks with fury", "clicks angrily")
-	emote_see = list("clacks")
+	emote_hear = list("clicks with fury.", "clicks angrily.")
+	emote_see = list("clacks.")
 	speak_chance = 1
 	turns_per_move = 15//Gotta go fast
 	maxHealth = 100//So they don't die as quickly

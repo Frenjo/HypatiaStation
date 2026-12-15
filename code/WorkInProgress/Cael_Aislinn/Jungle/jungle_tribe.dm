@@ -57,8 +57,8 @@
 	speak_chance = 25
 	speak = list("Rong a'hu dong'a sik?", "Ahi set mep'a teth.", "Ohen nek'ti ep esi.")
 	speak_emote = list("chatters")
-	emote_hear = list("chatters to themselves", "chatters away at something", "whistles")
-	emote_see = list("bends down to examine something")
+	emote_hear = list("chatters to themselves.", "chatters away at something.", "whistles.")
+	emote_see = list("bends down to examine something.")
 	melee_damage_lower = 5
 	melee_damage_upper = 15
 	turns_per_move = 1
@@ -84,8 +84,8 @@
 
 /mob/living/simple/hostile/tribesman/FindTarget()
 	. = ..()
-	if(.)
-		emote("waves a spear at [.]")
+	if(. && . != target) // Only for new targets.
+		custom_emote(EMOTE_VISIBLE, "waves a spear at [.]")
 
 /mob/living/simple/hostile/tribesman/OpenFire(target_mob)
 	visible_message(SPAN_WARNING("\red <b>[src]</b> throws a spear at [target_mob]!"), 1)

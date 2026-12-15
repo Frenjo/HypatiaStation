@@ -38,8 +38,8 @@
 
 /mob/living/simple/hostile/carp/FindTarget()
 	. = ..()
-	if(.)
-		custom_emote(1,"nashes at [.]")
+	if(. && . != target) // Only for new targets.
+		custom_emote(EMOTE_VISIBLE, "nashes at [.]")
 
 /mob/living/simple/hostile/carp/AttackingTarget()
 	. =..()

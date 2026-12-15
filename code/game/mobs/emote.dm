@@ -2,52 +2,47 @@
 	if(act == "me")
 		return custom_emote(type, message)
 
+// Logs an emote and shows it to distant ghosts with ghost sight enabled.
+// This only happens for mobs with a player, otherwise both would be flooded by monkeys, slimes and simple mobs.
+/mob/proc/relay_emote(message)
+	if(isnull(client))
+		return
+
+	log_emote("[name]/[key] : [message]")
+	var/list/nearby = viewers(src, null)
+	for_no_type_check(var/mob/M, GLOBL.dead_mob_list)
+		if(isnull(M.client) || isnewplayer(M))
+			continue // Skip leavers and new players.
+		if(M.stat == DEAD && (M.client.prefs.toggles & CHAT_GHOSTSIGHT) && !(M in nearby))
+			to_chat(M, message)
+
 // All mobs should have custom emote, really..
-/mob/proc/custom_emote(m_type = 1, message = null)
+/mob/proc/custom_emote(m_type = EMOTE_VISIBLE, message = null)
 	if(stat || !use_me && usr == src)
-		to_chat(usr, "You are unable to emote.")
+		if(usr == src)
+			to_chat(src, "You are unable to emote.")
 		return
 
-	var/muzzled = istype(src.wear_mask, /obj/item/clothing/mask/muzzle)
-	if(m_type == 2 && muzzled)
+	if(m_type == EMOTE_AUDIBLE && istype(wear_mask, /obj/item/clothing/mask/muzzle))
 		return
 
-	var/input
 	if(!message)
-		input = copytext(sanitize(input(src, "Choose an emote to display.") as text | null), 1, MAX_MESSAGE_LEN)
-	else
-		input = message
-	if(input)
-		message = "<B>[src]</B> [input]"
-	else
-		return
+		message = copytext(sanitize(input(src, "Choose an emote to display.") as text | null), 1, MAX_MESSAGE_LEN)
+		if(!message)
+			return
 
-	if(message)
-		log_emote("[name]/[key] : [message]")
+	message = "<B>\The [src]</B> [message]"
+	relay_emote(message)
 
- //Hearing gasp and such every five seconds is not good emotes were not global for a reason.
- // Maybe some people are okay with that.
+	// Visible emotes are sent to anyone in view of the mob.
+	if(m_type & EMOTE_VISIBLE)
+		var/list/can_see = get_mobs_in_view(1, src) // Allows silicon & mmi mobs carried around to see the emotes of the person carrying them around.
+		can_see |= viewers(src, null)
+		for(var/mob/O in can_see)
+			O.show_message(message, m_type)
 
-		for_no_type_check(var/mob/M, GLOBL.player_list)
-			if(!M.client)
-				continue //skip monkeys and leavers
-			if(isnewplayer(M))
-				continue
-			if(findtext(message," snores.")) //Because we have so many sleeping people.
-				break
-			if(M.stat == DEAD && (M.client.prefs.toggles & CHAT_GHOSTSIGHT) && !(M in viewers(src, null)))
-				M.show_message(message)
-
-
-		// Type 1 (Visual) emotes are sent to anyone in view of the item
-		if(m_type & 1)
-			var/list/can_see = get_mobs_in_view(1, src)  //Allows silicon & mmi mobs carried around to see the emotes of the person carrying them around.
-			can_see |= viewers(src,null)
-			for(var/mob/O in can_see)
-				O.show_message(message, m_type)
-
-		// Type 2 (Audible) emotes are sent to anyone in hear range
-		// of the *LOCATION* -- this is important for pAIs to be heard
-		else if(m_type & 2)
-			for(var/mob/O in get_mobs_in_view(7, src))
-				O.show_message(message, m_type)
+	// Audible emotes are sent to anyone in hear range
+	// of the *LOCATION* -- this is important for pAIs to be heard
+	else if(m_type & EMOTE_AUDIBLE)
+		for(var/mob/O in get_mobs_in_view(7, src))
+			O.show_message(message, m_type)

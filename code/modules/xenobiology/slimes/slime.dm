@@ -16,7 +16,7 @@
 	response_disarm = "shoos"
 	response_harm = "stomps on"
 
-	emote_see = list("jiggles", "bounces in place")
+	emote_see = list("jiggles.", "bounces in place.")
 
 	see_in_dark = 8
 	update_slimes = 0
@@ -213,7 +213,7 @@
 
 /mob/living/simple/slime/attack_animal(mob/living/M)
 	if(M.melee_damage_upper == 0)
-		M.emote("[M.friendly] [src]")
+		M.custom_emote(EMOTE_VISIBLE, "[M.friendly] [src].")
 	else
 		if(M.attack_sound)
 			playsound(loc, M.attack_sound, 50, 1, 1)

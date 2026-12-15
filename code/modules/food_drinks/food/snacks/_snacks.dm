@@ -189,19 +189,16 @@
 	if(issimple(M))
 		if(iscorgi(M))
 			if(bitecount == 0 || prob(50))
-				M.emote("nibbles away at the [src]")
+				M.custom_emote(EMOTE_VISIBLE, "nibbles away at \the [src].")
 			bitecount++
 			if(bitecount >= 5)
-				var/sattisfaction_text = pick("burps from enjoyment", "yaps for more", "woofs twice", "looks at the area where the [src] was")
-				if(sattisfaction_text)
-					M.emote("[sattisfaction_text]")
+				M.custom_emote(EMOTE_VISIBLE, pick("burps from enjoyment.", "yaps for more.", "woofs twice.", "looks at the area where \the [src] was."))
 				qdel(src)
 		if(ismouse(M))
 			var/mob/living/simple/mouse/N = M
 			to_chat(N, SPAN_INFO("You nibble away at [src]."))
 			if(prob(50))
 				N.visible_message("[N] nibbles away at [src].", "")
-			//N.emote("nibbles away at the [src]")
 			N.health = min(N.health + 1, N.maxHealth)
 
 

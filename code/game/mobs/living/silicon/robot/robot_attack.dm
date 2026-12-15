@@ -271,7 +271,7 @@
 
 /mob/living/silicon/robot/attack_animal(mob/living/M)
 	if(M.melee_damage_upper == 0)
-		M.emote("[M.friendly] [src]")
+		M.custom_emote(EMOTE_VISIBLE, "[M.friendly] [src].")
 	else
 		if(isnotnull(M.attack_sound))
 			playsound(loc, M.attack_sound, 50, 1, 1)

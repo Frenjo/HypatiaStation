@@ -250,7 +250,7 @@
 
 /mob/living/carbon/monkey/attack_animal(mob/living/M as mob)
 	if(M.melee_damage_upper == 0)
-		M.emote("[M.friendly] [src]")
+		M.custom_emote(EMOTE_VISIBLE, "[M.friendly] [src].")
 	else
 		if(M.attack_sound)
 			playsound(loc, M.attack_sound, 50, 1, 1)

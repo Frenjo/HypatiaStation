@@ -11,8 +11,8 @@ GLOBAL_GLOBL_INIT(chicken_count, 0)
 	pass_flags = PASS_FLAG_TABLE
 	speak = list("Cluck!","BWAAAAARK BWAK BWAK BWAK!","Bwaak bwak.")
 	speak_emote = list("clucks","croons")
-	emote_hear = list("clucks")
-	emote_see = list("pecks at the ground","flaps its wings viciously")
+	emote_hear = list("clucks.")
+	emote_see = list("pecks at the ground.","flaps its wings viciously.")
 	speak_chance = 2
 	turns_per_move = 3
 	meat_type = /obj/item/reagent_holder/food/snacks/meat/slab
@@ -94,8 +94,8 @@ GLOBAL_GLOBL_INIT(chicken_count, 0)
 	pass_flags = PASS_FLAG_TABLE | PASS_FLAG_GRILLE
 	speak = list("Cherp.","Cherp?","Chirrup.","Cheep!")
 	speak_emote = list("cheeps")
-	emote_hear = list("cheeps")
-	emote_see = list("pecks at the ground","flaps its tiny wings")
+	emote_hear = list("cheeps.")
+	emote_see = list("pecks at the ground.","flaps its tiny wings.")
 	speak_chance = 2
 	turns_per_move = 2
 	meat_type = /obj/item/reagent_holder/food/snacks/meat/slab

@@ -11,7 +11,7 @@
 	health = 50
 	universal_speak = 1
 	speak_emote = list("hisses")
-	emote_hear = list("wails", "screeches")
+	emote_hear = list("wails.", "screeches.")
 	response_help = "puts their hand through"
 	response_disarm = "flails at"
 	response_harm = "punches the"

@@ -16,7 +16,7 @@
 	if(issimple(M))
 		var/mob/living/simple/S = M
 		if(S.melee_damage_upper == 0)
-			S.emote("[S.friendly] [src]")
+			S.custom_emote(EMOTE_VISIBLE, "[S.friendly] [src].")
 		else
 			visible_message(SPAN_WARNING("<B>[S]</B> [S.attacktext] [src]!"))
 			var/damage = rand(S.melee_damage_lower, S.melee_damage_upper)

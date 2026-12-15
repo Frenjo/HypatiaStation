@@ -8,8 +8,8 @@
 	icon_gib = "bear_gib"
 	speak = list("RAWR!","Rawr!","GRR!","Growl!")
 	speak_emote = list("growls", "roars")
-	emote_hear = list("rawrs","grumbles","grawls")
-	emote_see = list("stares ferociously", "stomps")
+	emote_hear = list("rawrs.","grumbles.","grawls.")
+	emote_see = list("stares ferociously.", "stomps.")
 	speak_chance = 1
 	turns_per_move = 5
 	see_in_dark = 6
@@ -75,7 +75,7 @@
 					if(stance_step in list(1,4,7)) //every 3 ticks
 						var/action = pick( list( "growls at [target]", "stares angrily at [target]", "prepares to attack [target]", "closely watches [target]" ) )
 						if(action)
-							custom_emote(1,action)
+							custom_emote(EMOTE_VISIBLE, action)
 			if(!found_mob)
 				stance_step--
 
@@ -86,7 +86,7 @@
 
 		if(HOSTILE_STANCE_ATTACKING)
 			if(stance_step >= 20)	//attacks for 20 ticks, then it gets tired and needs to rest
-				custom_emote(1, "is worn out and needs to rest" )
+				custom_emote(EMOTE_VISIBLE, "is worn out and needs to rest" )
 				stance = HOSTILE_STANCE_TIRED
 				stance_step = 0
 				walk(src, 0) //This stops the bear's walking
@@ -115,7 +115,7 @@
 /mob/living/simple/hostile/bear/FindTarget()
 	. = ..()
 	if(.)
-		custom_emote(1,"stares alertly at [.]")
+		custom_emote(EMOTE_VISIBLE, "stares alertly at [.]")
 		stance = HOSTILE_STANCE_ALERT
 
 /mob/living/simple/hostile/bear/LoseTarget()
@@ -124,7 +124,7 @@
 /mob/living/simple/hostile/bear/AttackingTarget()
 	if(!Adjacent(target))
 		return
-	custom_emote(1, pick(list("slashes at [target]", "bites [target]")))
+	custom_emote(EMOTE_VISIBLE, pick(list("slashes at [target]", "bites [target]")))
 
 	var/damage = rand(20,30)
 
