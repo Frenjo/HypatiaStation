@@ -43,22 +43,6 @@ Note: Must be placed within 3 tiles of the R&D Console
 	else
 		icon_state = "d_analyser"
 
-/obj/machinery/r_n_d/destructive_analyser/attack_tool(obj/item/tool, mob/user)
-	if(..())
-		return TRUE
-
-	if(panel_open && iscrowbar(tool))
-		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
-		M.state = 2
-		M.icon_state = "box_1"
-		for_no_type_check(var/obj/item/part, component_parts)
-			part.forceMove(loc)
-		qdel(src)
-		return TRUE
-
-	return FALSE
-
 /obj/machinery/r_n_d/destructive_analyser/attack_by(obj/item/I, mob/user)
 	if(..())
 		return TRUE

@@ -130,34 +130,25 @@
 		return TRUE
 
 	if(isscrewdriver(tool))
-		open = !open
+		panel_open = !panel_open
 		user.visible_message(
-			SPAN_NOTICE("[user] [open ? "open" : "close"]s \the [src]'s access panel."),
-			SPAN_NOTICE("You [open ? "open" : "close"] \the [src]'s access panel."),
+			SPAN_NOTICE("[user] [panel_open ? "open" : "close"]s \the [src]'s access panel."),
+			SPAN_NOTICE("You [panel_open ? "open" : "close"] \the [src]'s access panel."),
 			SPAN_INFO("You hear someone using a screwdriver.")
 		)
 		playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
 		return TRUE
 
-	if(iscrowbar(tool) && open)
-		var/obj/machinery/constructable_frame/machine_frame/new_frame = new /obj/machinery/constructable_frame/machine_frame(loc)
-		for_no_type_check(var/obj/item/part, component_parts)
-			if(part.reliability < 100)
-				part.crit_fail = TRUE
-			part.forceMove(loc)
-		while(sheets > 0)
-			var/obj/item/stack/sheet/G = new fuel_material.sheet_path(loc)
-			if(sheets > 50)
-				G.amount = 50
-			else
-				G.amount = sheets
-			sheets -= G.amount
-
-		new_frame.state = 2
-		new_frame.icon_state = "box_1"
-		qdel(src)
+	if(iscrowbar(tool) && panel_open)
+		dismantle()
 		return TRUE
 
+	return ..()
+
+/obj/machinery/power/port_gen/pacman/dismantle()
+	for_no_type_check(var/obj/item/part, component_parts)
+		if(part.reliability < 100)
+			part.crit_fail = TRUE
 	return ..()
 
 /obj/machinery/power/port_gen/pacman/attack_by(obj/item/I, mob/user)

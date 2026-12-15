@@ -6,7 +6,7 @@
 	density = TRUE
 	anchored = TRUE
 
-	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
 
 	power_usage = alist(
 		USE_POWER_IDLE = 20,
@@ -464,23 +464,6 @@
 	files.show_hidden_designs = TRUE
 	files.refresh_research()
 	return TRUE
-
-/obj/machinery/robotics_fabricator/attack_tool(obj/item/tool, mob/user)
-	if(panel_open && iscrowbar(tool))
-		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
-		M.state = 2
-		M.icon_state = "box_1"
-		for_no_type_check(var/obj/item/part, component_parts)
-			if(part.reliability != 100 && crit_fail)
-				part.crit_fail = TRUE
-			part.forceMove(loc)
-		GET_COMPONENT(container, /datum/component/material_container)
-		container.eject_all_sheets()
-		qdel(src)
-		return TRUE
-
-	return ..()
 
 /obj/machinery/robotics_fabricator/on_panel_toggled(mob/user)
 	icon_state = panel_open ? "fab-o" : "fab-idle"

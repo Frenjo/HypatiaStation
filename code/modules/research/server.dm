@@ -131,25 +131,6 @@
 /obj/machinery/r_n_d/server/on_panel_toggled(mob/user)
 	icon_state = panel_open ? "server_o" : "server"
 
-/obj/machinery/r_n_d/server/attack_tool(obj/item/tool, mob/user)
-	if(..())
-		return TRUE
-
-	if(panel_open && iscrowbar(tool))
-		griefProtection()
-		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
-		M.state = 2
-		M.icon_state = "box_1"
-		for_no_type_check(var/obj/item/part, component_parts)
-			if(part.reliability != 100 && crit_fail)
-				part.crit_fail = TRUE
-			part.forceMove(loc)
-		qdel(src)
-		return TRUE
-
-	return FALSE
-
 /obj/machinery/r_n_d/server/attack_hand(mob/user)
 	if(disabled)
 		return

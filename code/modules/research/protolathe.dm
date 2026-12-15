@@ -52,28 +52,6 @@ Note: Must be placed west/left of and R&D console to function.
 	else
 		icon_state = "protolathe"
 
-/obj/machinery/r_n_d/protolathe/attack_tool(obj/item/tool, mob/user)
-	if(..())
-		return TRUE
-
-	if(panel_open && iscrowbar(tool))
-		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-		var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
-		M.state = 2
-		M.icon_state = "box_1"
-		for_no_type_check(var/obj/item/part, component_parts)
-			if(istype(part, /obj/item/reagent_holder/glass/beaker))
-				reagents.trans_to(part, reagents.total_volume)
-			if(part.reliability != 100 && crit_fail)
-				part.crit_fail = TRUE
-			part.forceMove(loc)
-		GET_COMPONENT(container, /datum/component/material_container)
-		container.eject_all_sheets()
-		qdel(src)
-		return TRUE
-
-	return FALSE
-
 /obj/machinery/r_n_d/protolathe/attack_by(obj/item/I, mob/user)
 	if(..())
 		return TRUE

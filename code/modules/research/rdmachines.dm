@@ -8,7 +8,7 @@
 	density = TRUE
 	anchored = TRUE
 
-	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
 
 	var/busy = FALSE
 	var/hacked = FALSE
@@ -56,7 +56,6 @@
 	return
 
 // This runs first for every item, so it blocks all item interactions while unusable.
-// Subtypes should call this first with if(..()) return TRUE.
 /obj/machinery/r_n_d/attack_tool(obj/item/tool, mob/user)
 	if(stat)
 		return TRUE
@@ -70,6 +69,12 @@
 	if(shocked)
 		shock(user, 50)
 
+	return ..()
+
+// Pours any stored reagents back into the beakers.
+/obj/machinery/r_n_d/dismantle()
+	for(var/obj/item/reagent_holder/glass/beaker/beaker in component_parts)
+		reagents.trans_to(beaker, reagents.total_volume)
 	return ..()
 
 /obj/machinery/r_n_d/Topic(href, href_list)

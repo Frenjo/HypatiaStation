@@ -7,7 +7,7 @@
 	density = TRUE
 	anchored = TRUE
 
-	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
 
 	power_usage = alist(
 		USE_POWER_IDLE = 10,
@@ -140,21 +140,6 @@
 	if(busy)
 		to_chat(user, SPAN_WARNING("The autolathe is busy. Please wait for completion of previous operation."))
 		return TRUE
-
-	if(iscrowbar(tool))
-		if(panel_open)
-			playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-			var/obj/machinery/constructable_frame/machine_frame/M = new /obj/machinery/constructable_frame/machine_frame(loc)
-			M.state = 2
-			M.icon_state = "box_1"
-			for_no_type_check(var/obj/item/part, component_parts)
-				part.forceMove(loc)
-				if(part.reliability != 100 && crit_fail)
-					part.crit_fail = TRUE
-			GET_COMPONENT(container, /datum/component/material_container)
-			container.eject_all_sheets()
-			qdel(src)
-			return TRUE
 
 	return ..()
 

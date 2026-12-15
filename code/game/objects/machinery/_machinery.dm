@@ -300,6 +300,12 @@
 		toggle_panel(user)
 		return TRUE
 
+	if(HAS_MACHINERY_FLAGS(src, MACHINERY_FLAG_CAN_DISMANTLE) && panel_open && iscrowbar(tool))
+		if(can_dismantle(user))
+			playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
+			dismantle()
+		return TRUE
+
 	return ..()
 
 /*
@@ -322,6 +328,29 @@
  */
 /obj/machinery/proc/on_panel_toggled(mob/user)
 	return
+
+/*
+ * can_dismantle()
+ *
+ * Returns TRUE if the machine can currently be dismantled, otherwise tells the user why not and returns FALSE.
+ */
+/obj/machinery/proc/can_dismantle(mob/user)
+	return TRUE
+
+/*
+ * dismantle()
+ *
+ * Turns the machine into a machine frame, dropping its component parts and any stored materials.
+ */
+/obj/machinery/proc/dismantle()
+	var/obj/machinery/constructable_frame/machine_frame/frame = new /obj/machinery/constructable_frame/machine_frame(loc)
+	frame.state = 2
+	frame.icon_state = "box_1"
+	for_no_type_check(var/obj/item/part, component_parts)
+		part.forceMove(loc)
+	GET_COMPONENT(container, /datum/component/material_container)
+	container?.eject_all_sheets()
+	qdel(src)
 
 // Sets the power_state var and then forces an area power update.
 /obj/machinery/proc/update_power_state(new_power_state)
