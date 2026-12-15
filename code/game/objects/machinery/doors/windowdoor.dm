@@ -178,89 +178,101 @@
 			take_damage(25)
 			return
 
-	return attackby(user, user)
+	try_toggle(user)
 
-/obj/machinery/door/window/attackby(obj/item/I, mob/user)
-	//If it's in the process of opening/closing, ignore the click
-	if(operating == 1)
-		return
-
-	//Emags and ninja swords? You may pass.
-	if(density && (istype(I, /obj/item/card/emag) || istype(I, /obj/item/melee/energy/blade)))
-		operating = -1
-		if(istype(I, /obj/item/melee/energy/blade))
-			make_sparks(5, FALSE, loc)
-			playsound(src, "sparks", 50, 1)
-			playsound(src, 'sound/weapons/melee/blade1.ogg', 50, 1)
-			visible_message(SPAN_INFO("The glass door was sliced open by [user]!"))
-		flick("[base_state]spark", src)
-		sleep(6)
-		open()
-		return 1
-
-	//If it's emagged, crowbar can pry electronics out.
-	if(operating == -1 && iscrowbar(I))
+/obj/machinery/door/window/attack_tool(obj/item/tool, mob/user)
+	// If it's emagged, crowbar can pry electronics out.
+	if(operating == -1 && iscrowbar(tool))
 		playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
 		user.visible_message("[user] removes the electronics from the windoor.", "You start to remove electronics from the windoor.")
-		if(do_after(user, 40))
-			to_chat(user, SPAN_INFO("You removed the windoor electronics!"))
+		if(!do_after(user, 4 SECONDS))
+			return TRUE
+		to_chat(user, SPAN_INFO("You removed the windoor electronics!"))
 
-			var/obj/structure/windoor_assembly/wa = new/obj/structure/windoor_assembly(loc)
-			if(istype(src, /obj/machinery/door/window/brigdoor))
-				wa.secure = "secure_"
-				wa.name = "Secure Wired Windoor Assembly"
-			else
-				wa.name = "Wired Windoor Assembly"
-			if(base_state == "right" || base_state == "rightsecure")
-				wa.facing = "r"
-			wa.set_dir(dir)
-			wa.state = "02"
-			wa.update_icon()
+		var/obj/structure/windoor_assembly/wa = new/obj/structure/windoor_assembly(loc)
+		if(istype(src, /obj/machinery/door/window/brigdoor))
+			wa.secure = "secure_"
+			wa.name = "Secure Wired Windoor Assembly"
+		else
+			wa.name = "Wired Windoor Assembly"
+		if(base_state == "right" || base_state == "rightsecure")
+			wa.facing = "r"
+		wa.set_dir(dir)
+		wa.state = "02"
+		wa.update_icon()
 
-			var/obj/item/airlock_electronics/ae
-			if(!electronics)
-				ae = new/obj/item/airlock_electronics(loc)
-				if(!req_access)
-					check_access()
-				if(length(req_access))
-					ae.conf_access = req_access
-				else if(length(req_one_access))
-					ae.conf_access = req_one_access
-					ae.one_access = 1
-			else
-				ae = electronics
-				electronics = null
-				ae.forceMove(loc)
-			ae.icon_state = "door_electronics_smoked"
+		var/obj/item/airlock_electronics/ae
+		if(!electronics)
+			ae = new/obj/item/airlock_electronics(loc)
+			if(!req_access)
+				check_access()
+			if(length(req_access))
+				ae.conf_access = req_access
+			else if(length(req_one_access))
+				ae.conf_access = req_one_access
+				ae.one_access = 1
+		else
+			ae = electronics
+			electronics = null
+			ae.forceMove(loc)
+		ae.icon_state = "door_electronics_smoked"
 
-			operating = 0
-			qdel(src)
-			return
+		operating = 0
+		qdel(src)
+		return TRUE
 
-	//If it's a weapon, smash windoor. Unless it's an id card, agent card, ect.. then ignore it (Cards really shouldnt damage a door anyway)
-	if(density && isitem(I) && !istype(I, /obj/item/card))
-		var/aforce = I.force
-		playsound(src, 'sound/effects/glass/glass_hit.ogg', 75, 1)
-		visible_message(SPAN_DANGER("[src] was hit by [I]."))
-		if(I.damtype == BRUTE || I.damtype == BURN)
-			take_damage(aforce)
+	return ..()
+
+/obj/machinery/door/window/attack_by(obj/item/I, mob/user)
+	// Weapons smash closed windoors in attack_weapon() instead of trying to open them.
+	if((user.a_intent == INTENT_DISARM || user.a_intent == INTENT_HARM) \
+	&& !istype(I, /obj/item/card) && !(density && istype(I, /obj/item/melee/energy/blade)))
+		if(density)
+			return FALSE
+		try_toggle(user)
+		return TRUE
+
+	return ..()
+
+/obj/machinery/door/window/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	// Cards really shouldn't damage a door.
+	if(!. || !density || istype(W, /obj/item/card))
+		return
+
+	playsound(src, 'sound/effects/glass/glass_hit.ogg', 75, 1)
+	if(W.damtype == BRUTE || W.damtype == BURN)
+		take_damage(W.force)
+
+// Unlike other doors, windoors can be used by borgs and from a distance by the AI.
+/obj/machinery/door/window/try_toggle(mob/user)
+	if(operating)
 		return
 
 	add_fingerprint(user)
-	if(!requiresID())
-		//don't care who they are or what they have, act as if they're NOTHING
-		user = null
-
-	if(allowed(user))
+	if(can_activate(user))
 		if(density)
 			open()
 		else
 			close()
-
 	else if(density)
-		flick("[base_state]deny", src)
-	return
+		deny()
 
+/obj/machinery/door/window/can_activate(mob/user)
+	return allowed(requiresID() ? user : null)
+
+/obj/machinery/door/window/deny()
+	flick("[base_state]deny", src)
+
+/obj/machinery/door/window/spark()
+	flick("[base_state]spark", src)
+
+/obj/machinery/door/window/slice_open(mob/user)
+	make_sparks(5, FALSE, loc)
+	playsound(src, "sparks", 50, 1)
+	playsound(src, 'sound/weapons/melee/blade1.ogg', 50, 1)
+	visible_message(SPAN_INFO("The glass door was sliced open by [user]!"))
+	return ..()
 
 /obj/machinery/door/window/brigdoor
 	name = "Secure Door"

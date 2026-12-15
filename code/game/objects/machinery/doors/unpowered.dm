@@ -1,6 +1,8 @@
 /obj/machinery/door/unpowered
 	//autoclose = 0
 	autoclose = 1 // Fixes shuttle doors not automatically closing themselves.
+	can_short_out = FALSE
+
 	var/welded = 0 // ...HOPEFULLY... -Frenjo
 	var/locked = 0
 
@@ -10,13 +12,10 @@
 	..()
 	return
 
-/obj/machinery/door/unpowered/attackby(obj/item/I, mob/user)
-	if(istype(I, /obj/item/card/emag) || istype(I, /obj/item/melee/energy/blade))
-		return
+/obj/machinery/door/unpowered/try_toggle(mob/user)
 	if(locked)
 		return
-	..()
-	return
+	return ..()
 
 /obj/machinery/door/unpowered/shuttle
 	icon = 'icons/turf/shuttle.dmi'

@@ -9,6 +9,8 @@
 	dir = 1
 	explosion_resistance = 25
 
+	can_short_out = FALSE
+
 	var/id = 1.0
 
 /obj/machinery/door/poddoor/Bumped(atom/AM)
@@ -17,21 +19,29 @@
 	else
 		return 0
 
-/obj/machinery/door/poddoor/attackby(obj/item/C, mob/user)
+/obj/machinery/door/poddoor/attack_tool(obj/item/tool, mob/user)
+	if(can_force_with(tool))
+		add_fingerprint(user)
+		if(density && (stat & NOPOWER) && !operating)
+			spawn(0)
+				force_open()
+		return TRUE
+
+	return ..()
+
+// Pod doors are only opened by buttons or by force.
+/obj/machinery/door/poddoor/try_toggle(mob/user)
 	add_fingerprint(user)
-	if(!istype(C, /obj/item/crowbar || (istype(C, /obj/item/twohanded/fireaxe) && C:wielded == 1)))
-		return
-	if(density && (stat & NOPOWER) && !operating)
-		spawn(0)
-			operating = 1
-			flick("pdoorc0", src)
-			icon_state = "pdoor0"
-			set_opacity(0)
-			sleep(15)
-			density = FALSE
-			operating = 0
-			return
-	return
+
+// Called when the door is forced open without power.
+/obj/machinery/door/poddoor/proc/force_open()
+	operating = 1
+	flick("pdoorc0", src)
+	icon_state = "pdoor0"
+	set_opacity(0)
+	sleep(1.5 SECONDS)
+	density = FALSE
+	operating = 0
 
 /obj/machinery/door/poddoor/open()
 	if(operating == 1) //doors can still open when emag-disabled

@@ -9,21 +9,14 @@
 	..()
 	layer = 3.1
 
-/obj/machinery/door/poddoor/shutters/attackby(obj/item/C, mob/user)
-	add_fingerprint(user)
-	if(!istype(C, /obj/item/crowbar || (istype(C, /obj/item/twohanded/fireaxe) && C:wielded == 1)))
-		return
-	if(density && (stat & NOPOWER) && !operating)
-		operating = 1
-		spawn(-1)
-			flick("shutterc0", src)
-			icon_state = "shutter0"
-			sleep(15)
-			density = FALSE
-			set_opacity(0)
-			operating = 0
-			return
-	return
+/obj/machinery/door/poddoor/shutters/force_open()
+	operating = 1
+	flick("shutterc0", src)
+	icon_state = "shutter0"
+	sleep(1.5 SECONDS)
+	density = FALSE
+	set_opacity(0)
+	operating = 0
 
 /obj/machinery/door/poddoor/shutters/open()
 	if(operating == 1) //doors can still open when emag-disabled

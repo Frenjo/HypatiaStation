@@ -21,6 +21,7 @@
 	var/glass = FALSE
 	var/normalspeed = TRUE
 	var/heat_proof = FALSE // For glass airlocks/opacity firedoors
+	var/can_short_out = TRUE // If TRUE, emags and energy blades can short the door out, which forces it open.
 	var/air_properties_vary_with_direction = 0
 
 	var/block_air_zones = TRUE // If TRUE, air zones cannot merge across the door even when it is opened.
@@ -75,7 +76,7 @@
 			if(mecha.occupant && (allowed(mecha.occupant) || check_access_list(mecha.operation_req_access)))
 				open()
 			else
-				flick("door_deny", src)
+				deny()
 		return
 
 /obj/machinery/door/CanPass(atom/movable/mover, turf/target, height = 0, air_group = 0)
@@ -98,7 +99,7 @@
 		if(allowed(user))
 			open()
 		else
-			flick("door_deny", src)
+			deny()
 
 /obj/machinery/door/meteorhit(obj/M)
 	open()
@@ -110,7 +111,7 @@
 	return attack_hand(user)
 
 /obj/machinery/door/attack_hand(mob/user)
-	return attackby(user, user)
+	try_toggle(user)
 
 /obj/machinery/door/attack_tk(mob/user)
 	if(requiresID() && !allowed(null))
@@ -118,6 +119,8 @@
 	..()
 
 /obj/machinery/door/attack_emag(obj/item/card/emag/emag, mob/user, uses)
+	if(!can_short_out)
+		return FALSE
 	if(operating == -1)
 		FEEDBACK_ALREADY_EMAGGED(user)
 		return FALSE
@@ -126,39 +129,76 @@
 		return FALSE
 
 	FEEDBACK_EMAG_GENERIC(user)
-	flick("door_spark", src)
-	sleep(0.6 SECONDS)
-	open()
-	operating = -1
+	spark_open()
 	return TRUE
 
-/obj/machinery/door/attack_tool(obj/item/tool, mob/user)
-	if(istype(tool, /obj/item/detective_scanner))
-		return TRUE
-	return ..()
+/obj/machinery/door/attack_by(obj/item/I, mob/user)
+	// Scans the door in its own afterattack().
+	if(istype(I, /obj/item/detective_scanner))
+		return FALSE
 
-/obj/machinery/door/attackby(obj/item/I, mob/user)
+	if(can_short_out && density && !operating && !isrobot(user) && istype(I, /obj/item/melee/energy/blade))
+		add_fingerprint(user)
+		slice_open(user)
+		return TRUE
+
+	if(..())
+		return TRUE
+
+	// Using any other item on a door opens or closes it.
+	// This isn't counted as handled so that afterattack() still runs, IE for firing a gun at the door.
+	try_toggle(user)
+	return FALSE
+
+/*
+ * try_toggle()
+ *
+ * Called when a mob uses the door, either by hand or with an item that has no other use on it.
+ * Opens or closes the door if the mob is allowed to, otherwise denies them.
+ */
+/obj/machinery/door/proc/try_toggle(mob/user)
+	// Borgs can't attack doors open because it conflicts with their AI-like interaction with them.
 	if(operating || isrobot(user))
-		return //borgs can't attack doors open because it conflicts with their AI-like interaction with them.
+		return
+
 	add_fingerprint(user)
-	if(!Adjacent(user))
-		user = null
-	if(!requiresID())
-		user = null
-	if(density && istype(I, /obj/item/melee/energy/blade))
-		flick("door_spark", src)
-		sleep(6)
-		open()
-		operating = -1
-		return 1
-	if(allowed(user))
+	if(can_activate(user))
 		if(density)
 			open()
 		else
 			close()
-		return
-	if(density)
-		flick("door_deny", src)
+	else if(density)
+		deny()
+
+// Returns TRUE if the mob has access to the door. Mobs which aren't next to it can only use doors that don't need an ID.
+/obj/machinery/door/proc/can_activate(mob/user)
+	return allowed((requiresID() && Adjacent(user)) ? user : null)
+
+// Plays the access denied animation.
+/obj/machinery/door/proc/deny()
+	flick("door_deny", src)
+
+// Plays the sparking animation.
+/obj/machinery/door/proc/spark()
+	flick("door_spark", src)
+
+// Shorts the door out, which opens it and leaves it stuck.
+/obj/machinery/door/proc/spark_open()
+	spark()
+	sleep(0.6 SECONDS)
+	open()
+	operating = -1
+
+// Called when the door is sliced open with an energy blade.
+/obj/machinery/door/proc/slice_open(mob/user)
+	spark_open()
+
+// Returns TRUE if the tool can force doors, IE a crowbar or a wielded fire axe.
+/obj/machinery/door/proc/can_force_with(obj/item/tool)
+	if(iscrowbar(tool))
+		return TRUE
+	var/obj/item/twohanded/fireaxe/axe = tool
+	return istype(axe) && axe.wielded
 
 /obj/machinery/door/blob_act()
 	if(prob(40))

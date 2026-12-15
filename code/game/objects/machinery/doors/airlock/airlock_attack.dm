@@ -1,5 +1,5 @@
 /obj/machinery/door/airlock/attack_hand(mob/user)
-	if(!issilicon(usr))
+	if(!issilicon(user))
 		if(isElectrified())
 			if(shock(user, 100))
 				return
@@ -192,13 +192,10 @@
 
 /obj/machinery/door/airlock/attack_tool(obj/item/tool, mob/user)
 	add_fingerprint(user)
-	if(!issilicon(usr)) // If there's ever a handler that's before attack_tool, move this there.
+	if(!issilicon(user)) // If there's ever a handler that's before attack_tool, move this there.
 		if(isElectrified())
 			if(shock(user, 75))
 				return TRUE
-
-	if(istype(tool, /obj/item/taperoll))
-		return TRUE
 
 	if(iswelder(tool) && !(operating > 0) && density)
 		var/obj/item/welding_torch/welder = tool
@@ -220,95 +217,97 @@
 		return TRUE
 
 	if(iswirecutter(tool) || ismultitool(tool) || istype(tool, /obj/item/assembly/signaler))
-		return attack_hand(user)
+		attack_hand(user)
+		return TRUE
 
 	if(istype(tool, /obj/item/pai_cable))	// -- TLE
 		var/obj/item/pai_cable/cable = tool
 		cable.plugin(src, user)
 		return TRUE
 
-	return ..()
-
-/obj/machinery/door/airlock/attackby(obj/item/C, mob/user)
-	if(iscrowbar(C) || istype(C, /obj/item/twohanded/fireaxe))
-		var/beingcrowbarred = iscrowbar(C) //derp, Agouri
-		if(beingcrowbarred && (operating == -1 || density && welded && operating != 1 && panel_open && !has_power() && !locked))
-			playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
-			user.visible_message(
-				SPAN_NOTICE("[user] starts to remove the electronics from the airlock assembly."),
-				SPAN_NOTICE("You start to remove the electronics from the airlock assembly.")
-			)
-			if(do_after(user, 4 SECONDS))
-				user.visible_message(
-					SPAN_NOTICE("[user] removes the electronics from the airlock assembly."),
-					SPAN_NOTICE("You remove the electronics from the airlock assembly.")
-				)
-				var/obj/structure/door_assembly/da = new assembly_type(loc)
-				da.anchored = TRUE
-				if(isnotnull(mineral))
-					da.glass = mineral
-				//else if(glass)
-				else if(glass && !da.glass)
-					da.glass = TRUE
-				da.state = 1
-				da.created_name = name
-				da.update_state()
-
-				var/obj/item/airlock_electronics/ae
-				if(isnull(electronics))
-					ae = new /obj/item/airlock_electronics(loc)
-					if(isnull(req_access))
-						check_access()
-					if(length(req_access))
-						ae.conf_access = req_access
-					else if(length(req_one_access))
-						ae.conf_access = req_one_access
-						ae.one_access = TRUE
-				else
-					ae = electronics
-					electronics = null
-					ae.forceMove(loc)
-				if(operating == -1)
-					ae.icon_state = "door_electronics_smoked"
-					operating = 0
-
-				qdel(src)
-			return TRUE
-
-		if(has_power())
-			to_chat(user, SPAN_WARNING("The airlock's motors resist your efforts to force it."))
-			return TRUE
-		else if(locked)
-			to_chat(user, SPAN_WARNING("The airlock's bolts prevent it from being forced."))
-			return TRUE
-		else if(!welded && !operating)
-			if(density)
-				if(!beingcrowbarred) //being fireaxe'd
-					var/obj/item/twohanded/fireaxe/F = C
-					if(F.wielded)
-						spawn(0)
-							open(TRUE)
-					else
-						to_chat(user, SPAN_WARNING("You need to be wielding the fire axe to do that."))
-				else
-					spawn(0)
-						open(TRUE)
-			else
-				if(!beingcrowbarred)
-					var/obj/item/twohanded/fireaxe/F = C
-					if(F.wielded)
-						spawn(0)
-							close(TRUE)
-					else
-						to_chat(user, SPAN_WARNING("You need to be wielding the fire axe to do that."))
-				else
-					spawn(0)
-						close(TRUE)
-			return TRUE
+	if(iscrowbar(tool) || istype(tool, /obj/item/twohanded/fireaxe))
+		pry(tool, user)
+		return TRUE
 
 	return ..()
 
-/obj/machinery/door/airlock/plasma/attackby(obj/item/C, mob/user)
-	if(isnotnull(C))
-		ignite(is_hot(C))
-	. = ..()
+/obj/machinery/door/airlock/attack_by(obj/item/I, mob/user)
+	// Gets stuck to the door in its own afterattack().
+	if(istype(I, /obj/item/taperoll))
+		return FALSE
+	return ..()
+
+// Called when a crowbar or fire axe is used on the airlock, to either remove its electronics or force it open or closed.
+/obj/machinery/door/airlock/proc/pry(obj/item/tool, mob/user)
+	if(iscrowbar(tool) && (operating == -1 || (density && welded && operating != 1 && panel_open && !has_power() && !locked)))
+		remove_electronics(user)
+		return
+
+	if(has_power())
+		to_chat(user, SPAN_WARNING("The airlock's motors resist your efforts to force it."))
+		return
+	if(locked)
+		to_chat(user, SPAN_WARNING("The airlock's bolts prevent it from being forced."))
+		return
+	if(welded || operating)
+		return
+	if(!can_force_with(tool))
+		to_chat(user, SPAN_WARNING("You need to be wielding the fire axe to do that."))
+		return
+
+	spawn(0)
+		if(density)
+			open(TRUE)
+		else
+			close(TRUE)
+
+/obj/machinery/door/airlock/proc/remove_electronics(mob/user)
+	playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
+	user.visible_message(
+		SPAN_NOTICE("[user] starts to remove the electronics from the airlock assembly."),
+		SPAN_NOTICE("You start to remove the electronics from the airlock assembly.")
+	)
+	if(!do_after(user, 4 SECONDS))
+		return
+	user.visible_message(
+		SPAN_NOTICE("[user] removes the electronics from the airlock assembly."),
+		SPAN_NOTICE("You remove the electronics from the airlock assembly.")
+	)
+
+	var/obj/structure/door_assembly/da = new assembly_type(loc)
+	da.anchored = TRUE
+	if(isnotnull(mineral))
+		da.glass = mineral
+	//else if(glass)
+	else if(glass && !da.glass)
+		da.glass = TRUE
+	da.state = 1
+	da.created_name = name
+	da.update_state()
+
+	var/obj/item/airlock_electronics/ae
+	if(isnull(electronics))
+		ae = new /obj/item/airlock_electronics(loc)
+		if(isnull(req_access))
+			check_access()
+		if(length(req_access))
+			ae.conf_access = req_access
+		else if(length(req_one_access))
+			ae.conf_access = req_one_access
+			ae.one_access = TRUE
+	else
+		ae = electronics
+		electronics = null
+		ae.forceMove(loc)
+	if(operating == -1)
+		ae.icon_state = "door_electronics_smoked"
+		operating = 0
+
+	qdel(src)
+
+// Runs before everything else, so anything hot enough sets the door off.
+/obj/machinery/door/airlock/plasma/attack_tool(obj/item/tool, mob/user)
+	ignite(is_hot(tool))
+	if(GC_DESTROYED(src))
+		return TRUE
+	return ..()

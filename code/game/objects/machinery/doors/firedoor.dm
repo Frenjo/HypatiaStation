@@ -13,6 +13,8 @@
 	//Generally if a firedoor is at a place where there should be a zone boundery then there will be a regular door underneath it.
 	block_air_zones = 0
 
+	can_short_out = FALSE
+
 	var/blocked = 0
 	var/nextstate = null
 	var/net_id
@@ -121,64 +123,61 @@
 				nextstate = DOOR_CLOSED
 				close()
 
-/obj/machinery/door/firedoor/attackby(obj/item/C, mob/user)
+/obj/machinery/door/firedoor/attack_tool(obj/item/tool, mob/user)
+	if(!iswelder(tool) && !can_force_with(tool))
+		return ..()
+
 	add_fingerprint(user)
 	if(operating)
-		return//Already doing something.
-	if(iswelder(C))
-		var/obj/item/welding_torch/W = C
-		if(W.remove_fuel(0, user))
-			blocked = !blocked
-			user.visible_message(
-				SPAN_WARNING("\The [user] [blocked ? "welds" : "unwelds"] \the [src] with \a [W]."),
-				"You [blocked ? "weld" : "unweld"] \the [src] with \the [W].",
-				"You hear something being welded."
-			)
-			update_icon()
-			return
+		return TRUE // Already doing something.
+
+	if(iswelder(tool))
+		var/obj/item/welding_torch/welder = tool
+		if(!welder.remove_fuel(0, user))
+			return TRUE
+		blocked = !blocked
+		user.visible_message(
+			SPAN_WARNING("\The [user] [blocked ? "welds" : "unwelds"] \the [src] with \a [welder]."),
+			"You [blocked ? "weld" : "unweld"] \the [src] with \the [welder].",
+			"You hear something being welded."
+		)
+		update_icon()
+		return TRUE
 
 	if(blocked)
-		to_chat(user, SPAN_WARNING("\The [src] is welded solid!"))
-		return
-
-	if(iscrowbar(C) || (istype(C, /obj/item/twohanded/fireaxe) && C:wielded == 1))
-		if(operating)
-			return
-
-		if(blocked && iscrowbar(C))
-			user.visible_message(
-				SPAN_WARNING("\The [user] pries at \the [src] with \a [C], but \the [src] is welded in place!"),
-				"You try to pry \the [src] [density ? "open" : "closed"], but it is welded in place!",
-				"You hear someone struggle and metal straining."
-			)
-			return
-
 		user.visible_message(
-			SPAN_WARNING("\The [user] starts to force \the [src] [density ? "open" : "closed"] with \a [C]!"),
-			"You start forcing \the [src] [density ? "open" : "closed"] with \the [C]!",
-			"You hear metal strain."
-			)
-		if(do_after(user, 30))
-			if(iscrowbar(C))
-				if(stat & (BROKEN|NOPOWER) || !density)
-					user.visible_message(
-						SPAN_WARNING("\The [user] forces \the [src] [density ? "open" : "closed"] with \a [C]!"),
-						"You force \the [src] [density ? "open" : "closed"] with \the [C]!",
-						"You hear metal strain, and a door [density ? "open" : "close"]."
-					)
-			else
-				user.visible_message(
-					SPAN_WARNING("\The [user] forces \the [ blocked ? "welded" : "" ] [src] [density ? "open" : "closed"] with \a [C]!"),
-					"You force \the [ blocked ? "welded" : "" ] [src] [density ? "open" : "closed"] with \the [C]!",
-					"You hear metal strain and groan, and a door [density ? "open" : "close"]."
-				)
-			if(density)
-				spawn(0)
-					open()
-			else
-				spawn(0)
-					close()
-			return
+			SPAN_WARNING("\The [user] pries at \the [src] with \a [tool], but \the [src] is welded in place!"),
+			"You try to pry \the [src] [density ? "open" : "closed"], but it is welded in place!",
+			"You hear someone struggle and metal straining."
+		)
+		return TRUE
+
+	user.visible_message(
+		SPAN_WARNING("\The [user] starts to force \the [src] [density ? "open" : "closed"] with \a [tool]!"),
+		"You start forcing \the [src] [density ? "open" : "closed"] with \the [tool]!",
+		"You hear metal strain."
+	)
+	if(!do_after(user, 3 SECONDS))
+		return TRUE
+
+	if(!iscrowbar(tool) || (stat & (BROKEN | NOPOWER)) || !density)
+		user.visible_message(
+			SPAN_WARNING("\The [user] forces \the [src] [density ? "open" : "closed"] with \a [tool]!"),
+			"You force \the [src] [density ? "open" : "closed"] with \the [tool]!",
+			"You hear metal strain, and a door [density ? "open" : "close"]."
+		)
+	spawn(0)
+		if(density)
+			open()
+		else
+			close()
+	return TRUE
+
+// Firedoors are only opened by hand, see attack_hand(), or by force.
+/obj/machinery/door/firedoor/try_toggle(mob/user)
+	add_fingerprint(user)
+	if(blocked && !operating)
+		to_chat(user, SPAN_WARNING("\The [src] is welded solid!"))
 
 /obj/machinery/door/firedoor/proc/latetoggle()
 	if(operating || stat & NOPOWER || !nextstate)
