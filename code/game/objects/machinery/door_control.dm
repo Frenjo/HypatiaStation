@@ -113,7 +113,7 @@
 					if(specialfunctions & IDSCAN)
 						D.aiDisabledIdScanner = FALSE
 					if(specialfunctions & BOLTS)
-						if(!D.isWireCut(4) && D.arePowerSystemsOn())
+						if(D.can_raise_bolts())
 							D.locked = FALSE
 							D.update_icon()
 					if(specialfunctions & SHOCK)

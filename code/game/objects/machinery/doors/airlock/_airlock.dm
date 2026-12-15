@@ -1,10 +1,5 @@
 /*
 	New methods:
-	pulse - sends a pulse into a wire for hacking purposes
-	cut - cuts a wire and makes any necessary state changes
-	mend - mends a wire and makes any necessary state changes
-	isWireColorCut - returns 1 if that color wire is cut, or 0 if not
-	isWireCut - returns 1 if that wire (e.g. AIRLOCK_WIRE_DOOR_BOLTS) is cut, or 0 if not
 	canAIControl - 1 if the AI can control the airlock, 0 if not (then check canAIHack to see if it can hack in)
 	canAIHack - 1 if the AI can hack into the airlock to recover control, 0 if not. Also returns 0 if the AI does not *need* to hack it.
 	arePowerSystemsOn - 1 if the main or backup power are functioning, 0 if not. Does not check whether the power grid is charged or an APC has equipment on or anything like that. (Check (stat & NOPOWER) for that)
@@ -42,11 +37,10 @@
 	var/welded = null
 	var/locked = FALSE
 	var/lights = TRUE // bolt lights show by default
-	var/wires = 4095
+	var/datum/wires/airlock/wires = null
 
 	var/obj/machinery/door/airlock/closeOther = null
 	var/closeOtherId = null
-	var/list/signalers[12]
 	var/lockdownbyai = 0
 
 	var/assembly_type = /obj/structure/door_assembly
@@ -64,6 +58,7 @@
 
 /obj/machinery/door/airlock/New()
 	. = ..()
+	wires = new /datum/wires/airlock(src)
 	GLOBL.airlocks_list.Add(src)
 
 /obj/machinery/door/airlock/initialise()
@@ -76,6 +71,7 @@
 
 /obj/machinery/door/airlock/Destroy()
 	GLOBL.airlocks_list.Remove(src)
+	QDEL_NULL(wires)
 	return ..()
 
 /obj/machinery/door/airlock/bumpopen(mob/living/user) //Airlocks now zap you when you 'bump' them open when they're electrified. --NeoFite
@@ -116,15 +112,49 @@
 /obj/machinery/door/airlock/proc/arePowerSystemsOn()
 	return (secondsMainPowerLost == 0 || secondsBackupPowerLost == 0)
 
+// Returns TRUE if the bolts can be raised, IE the bolt wire is intact and there's power.
+/obj/machinery/door/airlock/proc/can_raise_bolts()
+	return !wires.IsIndexCut(AIRLOCK_WIRE_DOOR_BOLTS) && arePowerSystemsOn()
+
+// Electrifies the door for a number of seconds, or indefinitely if -1, and logs who did it.
+/obj/machinery/door/airlock/proc/electrify(duration, mob/user)
+	if(isnotnull(user))
+		shockedby += "\[[time_stamp()]\][user](ckey:[user.ckey])"
+		user.attack_log += "\[[time_stamp()]\] <font color='red'>Electrified the [name] at [x] [y] [z]</font>"
+	secondsElectrified = duration
+	if(duration <= 0)
+		return
+	spawn(1 SECOND)
+		//TODO: Move this into process() and make re-electrifying reset the timer.
+		while(secondsElectrified > 0)
+			secondsElectrified = max(secondsElectrified - 1, 0)
+			sleep(1 SECOND)
+
+// Blocks AI control, as cutting the AI control wire does.
+/obj/machinery/door/airlock/proc/block_ai_control()
+	if(aiControlDisabled == AIRLOCK_AI_CONTROL_ENABLED)
+		aiControlDisabled = AIRLOCK_AI_CONTROL_HACK_REQUIRED
+	else if(aiControlDisabled == AIRLOCK_AI_CONTROL_BYPASSED)
+		aiControlDisabled = AIRLOCK_AI_CONTROL_HACKED
+
+// Restores AI control, as mending the AI control wire does.
+/obj/machinery/door/airlock/proc/restore_ai_control()
+	if(aiControlDisabled == AIRLOCK_AI_CONTROL_HACK_REQUIRED)
+		aiControlDisabled = AIRLOCK_AI_CONTROL_ENABLED
+	else if(aiControlDisabled == AIRLOCK_AI_CONTROL_HACKED)
+		aiControlDisabled = AIRLOCK_AI_CONTROL_BYPASSED
+
+// Returns TRUE if the main or backup power is working and the area has power.
+/obj/machinery/door/airlock/proc/has_power()
+	return arePowerSystemsOn() && !(stat & NOPOWER)
+
 /obj/machinery/door/airlock/requiresID()
-	return !(isWireCut(AIRLOCK_WIRE_IDSCAN) || aiDisabledIdScanner)
+	return !(wires.IsIndexCut(AIRLOCK_WIRE_IDSCAN) || aiDisabledIdScanner)
 
 /obj/machinery/door/airlock/proc/isAllPowerCut()
-	var/retval = FALSE
-	if(isWireCut(AIRLOCK_WIRE_MAIN_POWER1) || isWireCut(AIRLOCK_WIRE_MAIN_POWER2))
-		if(isWireCut(AIRLOCK_WIRE_BACKUP_POWER1) || isWireCut(AIRLOCK_WIRE_BACKUP_POWER2))
-			retval = TRUE
-	return retval
+	var/main_cut = wires.IsIndexCut(AIRLOCK_WIRE_MAIN_POWER1) || wires.IsIndexCut(AIRLOCK_WIRE_MAIN_POWER2)
+	var/backup_cut = wires.IsIndexCut(AIRLOCK_WIRE_BACKUP_POWER1) || wires.IsIndexCut(AIRLOCK_WIRE_BACKUP_POWER2)
+	return main_cut && backup_cut
 
 /obj/machinery/door/airlock/update_icon()
 	if(isnotnull(overlays))
@@ -176,7 +206,7 @@
 	if(operating || welded || locked)
 		return 0
 	if(!forced)
-		if(!arePowerSystemsOn() || (stat & NOPOWER) || isWireCut(AIRLOCK_WIRE_OPEN_DOOR))
+		if(!has_power() || wires.IsIndexCut(AIRLOCK_WIRE_OPEN_DOOR))
 			return 0
 
 	use_power(360) // 360W seems much more appropriate for an actuator moving an industrial door capable of crushing people.
@@ -191,7 +221,7 @@
 	if(operating || welded || locked)
 		return
 	if(!forced)
-		if(!arePowerSystemsOn() || (stat & NOPOWER) || isWireCut(AIRLOCK_WIRE_DOOR_BOLTS))
+		if(!has_power() || wires.IsIndexCut(AIRLOCK_WIRE_DOOR_BOLTS))
 			return
 	if(safe)
 		for_no_type_check(var/turf/turf, locs)

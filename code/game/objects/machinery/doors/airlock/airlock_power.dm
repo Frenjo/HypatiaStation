@@ -15,13 +15,13 @@
 				sleep(10)
 				cont = 0
 				if(secondsMainPowerLost > 0)
-					if(!isWireCut(AIRLOCK_WIRE_MAIN_POWER1) && !isWireCut(AIRLOCK_WIRE_MAIN_POWER2))
+					if(!wires.IsIndexCut(AIRLOCK_WIRE_MAIN_POWER1) && !wires.IsIndexCut(AIRLOCK_WIRE_MAIN_POWER2))
 						secondsMainPowerLost -= 1
 						updateDialog()
 					cont = 1
 
 				if(secondsBackupPowerLost > 0)
-					if(!isWireCut(AIRLOCK_WIRE_BACKUP_POWER1) && !isWireCut(AIRLOCK_WIRE_BACKUP_POWER2))
+					if(!wires.IsIndexCut(AIRLOCK_WIRE_BACKUP_POWER1) && !wires.IsIndexCut(AIRLOCK_WIRE_BACKUP_POWER2))
 						secondsBackupPowerLost -= 1
 						updateDialog()
 					cont = 1
@@ -40,7 +40,7 @@
 // returns 1 if shocked, 0 otherwise
 // The preceding comment was borrowed from the grille's shock script
 /obj/machinery/door/airlock/proc/shock(mob/user, prb)
-	if((stat & (NOPOWER)) || !arePowerSystemsOn())		// unpowered, no shock
+	if(!has_power()) // Unpowered, no shock.
 		return 0
 	if(hasShocked)
 		return 0	//Already shocked someone recently?
