@@ -21,11 +21,8 @@
 	var/locked = 1			// If locked, nothing can be taken from or added to the cycler.
 
 	// Wiring bollocks.
-	var/wires = 15
+	var/datum/wires/suit_cycler/wires = null
 	var/electrified = 0
-	var/const/WIRE_EXTEND = 1	// Safeties
-	var/const/WIRE_SCANID = 2	// Locked status
-	var/const/WIRE_SHOCK = 3	// What it says on the tin.
 
 	//Departments that the cycler can paint suits to look like.
 	var/list/departments = list("Engineering", "Mining", "Medical", "Security", "Atmos")
@@ -38,6 +35,14 @@
 	var/mob/living/carbon/human/occupant = null
 	var/obj/item/clothing/suit/space/rig/suit = null
 	var/obj/item/clothing/head/helmet/space/helmet = null
+
+/obj/machinery/suit_cycler/initialise()
+	. = ..()
+	wires = new /datum/wires/suit_cycler(src)
+
+/obj/machinery/suit_cycler/Destroy()
+	QDEL_NULL(wires)
+	return ..()
 
 /obj/machinery/suit_cycler/engineering
 	name = "suit cycler (Engineering)"
@@ -213,30 +218,11 @@
 		dat += "<b>Target product: <A href='byond://?src=\ref[src];select_department=1'>[target_department]</a>, <A href='byond://?src=\ref[src];select_species=1'>[target_species]</a>."
 		dat += "<A href='byond://?src=\ref[src];apply_paintjob=1'><br>\[apply customisation routine\]</a><br><hr>"
 
-	if(panel_open)
-		var/list/vendwires = list(
-			"Violet" = 1,
-			"Orange" = 2,
-			"Goldenrod" = 3,
-		)
-		dat += "<h2><B>Access Panel</B></h2>"
-		for(var/wiredesc in vendwires)
-			var/is_uncut = src.wires & APCWireColorToFlag[vendwires[wiredesc]]
-			dat += "[wiredesc] wire: "
-			if(!is_uncut)
-				dat += "<a href='byond://?src=\ref[src];cutwire=[vendwires[wiredesc]]'>Mend</a>"
-			else
-				dat += "<a href='byond://?src=\ref[src];cutwire=[vendwires[wiredesc]]'>Cut</a> "
-				dat += "<a href='byond://?src=\ref[src];pulsewire=[vendwires[wiredesc]]'>Pulse</a> "
-			dat += "<br>"
-
-		dat += "<br>"
-		dat += "The orange light is [(electrified == 0) ? "off" : "on"].<BR>"
-		dat += "The red light is [safeties ? "blinking" : "off"].<BR>"
-		dat += "The yellow light is [locked ? "on" : "off"].<BR>"
-
 	SHOW_BROWSER(user, dat, "window=suit_cycler")
 	onclose(user, "suit_cycler")
+
+	if(panel_open)
+		wires.Interact(user)
 
 /obj/machinery/suit_cycler/Topic(href, href_list)
 	. = ..()
@@ -307,27 +293,6 @@
 				suit.decontaminate()
 			if(radiation_level > 1)
 				suit.clean_blood()
-
-	else if((href_list["cutwire"]) && (src.panel_open))
-		var/twire = text2num(href_list["cutwire"])
-		if(!iswirecutter(usr.get_active_hand()))
-			to_chat(usr, "You need wirecutters!")
-			return
-		if(src.isWireColorCut(twire))
-			src.mend(twire)
-		else
-			src.cut(twire)
-
-	else if((href_list["pulsewire"]) && (src.panel_open))
-		var/twire = text2num(href_list["pulsewire"])
-		if(!ismultitool(usr.get_active_hand()))
-			to_chat(usr, "You need a multitool!")
-			return
-		if(src.isWireColorCut(twire))
-			to_chat(usr, "You can't pulse a cut wire.")
-			return
-		else
-			src.pulse(twire)
 
 	src.updateUsrDialog()
 
@@ -402,46 +367,6 @@
 	add_fingerprint(usr)
 	src.updateUsrDialog()
 	src.update_icon()
-
-//HACKING PROCS, MOSTLY COPIED FROM VENDING MACHINES
-/obj/machinery/suit_cycler/proc/isWireColorCut(wireColor)
-	var/wireFlag = APCWireColorToFlag[wireColor]
-	return ((src.wires & wireFlag) == 0)
-
-/obj/machinery/suit_cycler/proc/isWireCut(wireIndex)
-	var/wireFlag = APCIndexToFlag[wireIndex]
-	return ((src.wires & wireFlag) == 0)
-
-/obj/machinery/suit_cycler/proc/cut(wireColor)
-	var/wireFlag = APCWireColorToFlag[wireColor]
-	var/wireIndex = APCWireColorToIndex[wireColor]
-	src.wires &= ~wireFlag
-	switch(wireIndex)
-
-		if(WIRE_EXTEND)
-			safeties = 0
-		if(WIRE_SHOCK)
-			electrified = -1
-		if(WIRE_SCANID)
-			locked = 0
-
-/obj/machinery/suit_cycler/proc/mend(wireColor)
-	var/wireFlag = APCWireColorToFlag[wireColor]
-	var/wireIndex = APCWireColorToIndex[wireColor] //not used in this function
-	src.wires |= wireFlag
-	switch(wireIndex)
-		if(WIRE_SHOCK)
-			src.electrified = 0
-
-/obj/machinery/suit_cycler/proc/pulse(wireColor)
-	var/wireIndex = APCWireColorToIndex[wireColor]
-	switch(wireIndex)
-		if(WIRE_EXTEND)
-			safeties = !locked
-		if(WIRE_SHOCK)
-			electrified = 30
-		if(WIRE_SCANID)
-			locked = !locked
 
 /obj/machinery/suit_cycler/proc/shock(mob/user, prb)
 	if(stat & (BROKEN|NOPOWER))		// unpowered, no shock

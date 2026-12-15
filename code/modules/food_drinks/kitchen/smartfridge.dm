@@ -21,14 +21,6 @@
 	var/item_quants = list()
 	var/ispowered = 1 //starts powered
 	var/isbroken = 0
-	var/seconds_electrified = 0;
-	var/shoot_inventory = 0
-	var/locked = 0
-	var/wires = 7
-	var/const/WIRE_SHOCK = 1
-	var/const/WIRE_SHOOTINV = 2
-	var/const/WIRE_SCANID = 3 //Only used by the secure smartfridge, but required by the cut, mend and pulse procs.
-
 
 /obj/machinery/smartfridge/proc/accept_check(obj/item/O)
 	return istype(O, /obj/item/reagent_holder/food/snacks/grown) || istype(O, /obj/item/seeds)
@@ -46,6 +38,20 @@
 
 /obj/machinery/smartfridge/secure
 	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
+	var/seconds_electrified = 0
+	var/shoot_inventory = FALSE
+	var/locked = 0 // 1 if the ID scan wire is cut, -1 if it's been pulsed, which bypasses the access check.
+
+	var/datum/wires/smartfridge/wires = null
+
+/obj/machinery/smartfridge/secure/initialise()
+	. = ..()
+	wires = new /datum/wires/smartfridge(src)
+
+/obj/machinery/smartfridge/secure/Destroy()
+	QDEL_NULL(wires)
+	return ..()
 
 /obj/machinery/smartfridge/secure/extract
 	name = "slime extract storage"
@@ -95,14 +101,6 @@
 
 /obj/machinery/smartfridge/drinks/accept_check(obj/item/O)
 	return istype(O, /obj/item/reagent_holder/glass) || istype(O, /obj/item/reagent_holder/food/drinks) || istype(O, /obj/item/reagent_holder/food/condiment)
-
-/obj/machinery/smartfridge/process()
-	if(!src.ispowered)
-		return
-	if(src.seconds_electrified > 0)
-		src.seconds_electrified--
-	if(src.shoot_inventory && prob(2))
-		src.throw_item()
 
 /obj/machinery/smartfridge/power_change()
 	if( powered() )
@@ -205,9 +203,6 @@
 
 /obj/machinery/smartfridge/attack_hand(mob/user)
 	user.set_machine(src)
-	if(src.seconds_electrified != 0)
-		if(src.shock(user, 100))
-			return
 	interact(user)
 
 /*******************
@@ -240,27 +235,6 @@
 				dat += "<br>"
 
 		dat += "</TT>"
-	if(panel_open)
-		//One of the wires does absolutely nothing.
-		var/list/vendwires = list(
-			"Blue" = 1,
-			"Red" = 2,
-			"Black" = 3
-		)
-		dat += "<br><hr><br><B>Access Panel</B><br>"
-		for(var/wiredesc in vendwires)
-			var/is_uncut = src.wires & APCWireColorToFlag[vendwires[wiredesc]]
-			dat += "[wiredesc] wire: "
-			if(!is_uncut)
-				dat += "<a href='byond://?src=\ref[src];cutwire=[vendwires[wiredesc]]'>Mend</a>"
-			else
-				dat += "<a href='byond://?src=\ref[src];cutwire=[vendwires[wiredesc]]'>Cut</a> "
-				dat += "<a href='byond://?src=\ref[src];pulsewire=[vendwires[wiredesc]]'>Pulse</a> "
-			dat += "<br>"
-
-		dat += "<br>"
-		dat += "The orange light is [(src.seconds_electrified == 0) ? "off" : "on"].<BR>"
-		dat += "The red light is [src.shoot_inventory ? "off" : "blinking"].<BR>"
 	SHOW_BROWSER(user, "<HEAD><TITLE>[src] Supplies</TITLE></HEAD><TT>[dat]</TT>", "window=smartfridge")
 	return
 
@@ -269,26 +243,7 @@
 		return
 	usr.set_machine(src)
 
-	if ((href_list["cutwire"]) && (src.panel_open))
-		var/twire = text2num(href_list["cutwire"])
-		if(!iswirecutter(usr.get_active_hand()))
-			to_chat(usr, SPAN_WARNING("You need wirecutters!"))
-			return
-		if (src.isWireColorCut(twire))
-			src.mend(twire)
-		else
-			src.cut(twire)
-	else if ((href_list["pulsewire"]) && (src.panel_open))
-		var/twire = text2num(href_list["pulsewire"])
-		if(!ismultitool(usr.get_active_hand()))
-			to_chat(usr, SPAN_WARNING("You need a multitool!"))
-			return
-		if (src.isWireColorCut(twire))
-			to_chat(usr, SPAN_WARNING("You can't pulse a cut wire."))
-			return
-		else
-			src.pulse(twire)
-	else if (href_list["vend"])
+	if (href_list["vend"])
 		var/N = href_list["vend"]
 		var/amount = text2num(href_list["amount"])
 
@@ -308,54 +263,19 @@
 	src.updateUsrDialog()
 	return
 
-/*************
-*	Hacking
-**************/
+/************************
+*   Secure SmartFridges
+*************************/
 
-/obj/machinery/smartfridge/proc/cut(var/wireColor)
-	var/wireFlag = APCWireColorToFlag[wireColor]
-	var/wireIndex = APCWireColorToIndex[wireColor]
-	src.wires &= ~wireFlag
-	switch(wireIndex)
-		if(WIRE_SHOCK)
-			src.seconds_electrified = -1
-		if (WIRE_SHOOTINV)
-			if(!src.shoot_inventory)
-				src.shoot_inventory = 1
-		if(WIRE_SCANID)
-			src.locked = 1
+/obj/machinery/smartfridge/secure/process()
+	if(!src.ispowered)
+		return
+	if(src.seconds_electrified > 0)
+		src.seconds_electrified--
+	if(src.shoot_inventory && prob(2))
+		src.throw_item()
 
-/obj/machinery/smartfridge/proc/mend(var/wireColor)
-	var/wireFlag = APCWireColorToFlag[wireColor]
-	var/wireIndex = APCWireColorToIndex[wireColor] //not used in this function
-	src.wires |= wireFlag
-	switch(wireIndex)
-		if(WIRE_SHOCK)
-			src.seconds_electrified = 0
-		if (WIRE_SHOOTINV)
-			src.shoot_inventory = 0
-		if(WIRE_SCANID)
-			src.locked = 0
-
-/obj/machinery/smartfridge/proc/pulse(var/wireColor)
-	var/wireIndex = APCWireColorToIndex[wireColor]
-	switch(wireIndex)
-		if(WIRE_SHOCK)
-			src.seconds_electrified = 30
-		if (WIRE_SHOOTINV)
-			src.shoot_inventory = !src.shoot_inventory
-		if(WIRE_SCANID)
-			src.locked = -1
-
-/obj/machinery/smartfridge/proc/isWireColorCut(var/wireColor)
-	var/wireFlag = APCWireColorToFlag[wireColor]
-	return ((src.wires & wireFlag) == 0)
-
-/obj/machinery/smartfridge/proc/isWireCut(var/wireIndex)
-	var/wireFlag = APCIndexToFlag[wireIndex]
-	return ((src.wires & wireFlag) == 0)
-
-/obj/machinery/smartfridge/proc/throw_item()
+/obj/machinery/smartfridge/secure/proc/throw_item()
 	var/obj/throw_item = null
 	var/mob/living/target = locate() in view(7,src)
 	if(!target)
@@ -379,7 +299,7 @@
 	src.visible_message("\red <b>[src] launches [throw_item.name] at [target.name]!</b>")
 	return 1
 
-/obj/machinery/smartfridge/proc/shock(mob/user, prb)
+/obj/machinery/smartfridge/secure/proc/shock(mob/user, prb)
 	if(!src.ispowered)		// unpowered, no shock
 		return 0
 	if(!prob(prb))
@@ -390,9 +310,11 @@
 	else
 		return 0
 
-/************************
-*   Secure SmartFridges
-*************************/
+/obj/machinery/smartfridge/secure/attack_hand(mob/user)
+	user.set_machine(src)
+	if(seconds_electrified != 0 && shock(user, 100))
+		return
+	return ..()
 
 /obj/machinery/smartfridge/secure/Topic(href, href_list)
 	usr.set_machine(src)
@@ -403,55 +325,7 @@
 	..()
 	return
 
-/obj/machinery/smartfridge/secure/interact(mob/user )
-
-	if(!src.ispowered)
-		return
-
-	var/dat = "<TT><b>Select an item:</b><br>"
-
-	if(length(contents))
-		dat += "<font color = 'red'>No product loaded!</font>"
-	else
-		for (var/O in item_quants)
-			if(item_quants[O] > 0)
-				var/N = item_quants[O]
-				dat += "<FONT color = 'blue'><B>[capitalize(O)]</B>:"
-				dat += " [N] </font>"
-				dat += "<a href='byond://?src=\ref[src];vend=[O];amount=1'>Vend</A> "
-				if(N > 5)
-					dat += "(<a href='byond://?src=\ref[src];vend=[O];amount=5'>x5</A>)"
-					if(N > 10)
-						dat += "(<a href='byond://?src=\ref[src];vend=[O];amount=10'>x10</A>)"
-						if(N > 25)
-							dat += "(<a href='byond://?src=\ref[src];vend=[O];amount=25'>x25</A>)"
-				if(N > 1)
-					dat += "(<a href='byond://?src=\ref[src];vend=[O];amount=[N]'>All</A>)"
-				dat += "<br>"
-
-		dat += "</TT>"
-	if(panel_open)
-		var/list/vendwires = list(
-			"Violet" = 1,
-			"Orange" = 2,
-			"Green" = 3
-		)
-		dat += "<br><hr><br><B>Access Panel</B><br>"
-		for(var/wiredesc in vendwires)
-			var/is_uncut = src.wires & APCWireColorToFlag[vendwires[wiredesc]]
-			dat += "[wiredesc] wire: "
-			if(!is_uncut)
-				dat += "<a href='byond://?src=\ref[src];cutwire=[vendwires[wiredesc]]'>Mend</a>"
-			else
-				dat += "<a href='byond://?src=\ref[src];cutwire=[vendwires[wiredesc]]'>Cut</a> "
-				dat += "<a href='byond://?src=\ref[src];pulsewire=[vendwires[wiredesc]]'>Pulse</a> "
-			dat += "<br>"
-
-		dat += "<br>"
-		dat += "The orange light is [(src.seconds_electrified == 0) ? "off" : "on"].<BR>"
-		//dat += "The red light is [src.shoot_inventory ? "off" : "blinking"].<BR>"
-		dat += "The green light is [src.locked == 1 ? "off" : "[src.locked == -1 ? "blinking" : "on"]"].<BR>"
-	SHOW_BROWSER(user, "<HEAD><TITLE>[src] Supplies</TITLE></HEAD><TT>[dat]</TT>", "window=smartfridge")
-	return
-
-//TODO: Make smartfridges hackable. - JoeyJo0
+/obj/machinery/smartfridge/secure/interact(mob/user)
+	. = ..()
+	if(ispowered && panel_open)
+		wires.Interact(user)

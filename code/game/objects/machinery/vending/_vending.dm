@@ -52,14 +52,12 @@
 	var/check_accounts = 0	// 1 = requires PIN and checks accounts. 0 = You slide an ID, it vends, SPACE COMMUNISM!
 	var/obj/item/cash/charge_card/cash_card
 
-	var/wires = 15
-	var/const/WIRE_EXTEND = 1
-	var/const/WIRE_SCANID = 2
-	var/const/WIRE_SHOCK = 3
-	var/const/WIRE_SHOOTINV = 4
+	var/datum/wires/vending/wires = null
 
 /obj/machinery/vending/initialise()
 	. = ..()
+	wires = new /datum/wires/vending(src)
+
 	// So not all machines speak at the exact same time.
 	// The first time this machine says something will be at slogantime + this random value,
 	// so if slogantime is 10 minutes, it will say it at somewhere between 10 and 20 minutes after the machine is crated.
@@ -73,6 +71,7 @@
 
 /obj/machinery/vending/Destroy()
 	QDEL_NULL(coin)
+	QDEL_NULL(wires)
 	return ..()
 
 /obj/machinery/vending/ex_act(severity)
@@ -209,40 +208,15 @@
 				product_info += "<font color='red'>SOLD OUT</font>"
 			content += product_info
 
-	if(panel_open)
-		content += "</code>"
-
-		var/list/vendwires = list(
-			"Violet" = 1,
-			"Orange" = 2,
-			"Goldenrod" = 3,
-			"Green" = 4,
-		)
-		content += "<hr><br><b>Access Panel</b>"
-		for(var/wiredesc in vendwires)
-			var/wire_info = "[wiredesc] wire: "
-			var/is_uncut = wires & APCWireColorToFlag[vendwires[wiredesc]]
-			if(!is_uncut)
-				wire_info += "<a href='byond://?src=\ref[src];cutwire=[vendwires[wiredesc]]'>Mend</a>"
-			else
-				wire_info += "<a href='byond://?src=\ref[src];cutwire=[vendwires[wiredesc]]'>Cut</a> "
-				wire_info += "<a href='byond://?src=\ref[src];pulsewire=[vendwires[wiredesc]]'>Pulse</a>"
-			content += wire_info
-
-		content += "<br>"
-		content += "The orange light is [seconds_electrified == 0 ? "off" : "on"]."
-		content += "The red light is [shoot_inventory ? "off" : "blinking"]."
-		content += "The green light is [extended_inventory ? "on" : "off"]."
-		content += "The [(wires & WIRE_SCANID) ? "purple" : "yellow"] light is on."
-
-		if(length(slogan_list))
-			content += "The speaker switch is [shut_up ? "off" : "on"]. <a href='byond://?src=\ref[src];togglevoice=[1]'>Toggle</a>"
-		content += "</body></html>"
-	else
-		content += "</code></body></html>"
+	if(panel_open && length(slogan_list))
+		content += "<hr>The speaker switch is [shut_up ? "off" : "on"]. <a href='byond://?src=\ref[src];togglevoice=1'>Toggle</a>"
+	content += "</code></body></html>"
 
 	SHOW_BROWSER(user, jointext(content, "<br>"), "window=vending")
 	onclose(user, "")
+
+	if(panel_open)
+		wires.Interact(user)
 
 /obj/machinery/vending/can_handle_topic(mob/user)
 	. = ..()
@@ -291,7 +265,7 @@
 					to_chat(usr, SPAN_WARNING("The vending machine refuses to interface with you, as you are not in its target demographic!"))
 					return
 
-			if(!allowed(usr) && !emagged && (wires & WIRE_SCANID)) //For SECURE VENDING MACHINES YEAH
+			if(!allowed(usr) && !emagged && !wires.IsIndexCut(VENDING_WIRE_IDSCAN)) //For SECURE VENDING MACHINES YEAH
 				FEEDBACK_ACCESS_DENIED(usr) // Unless emagged of course.
 				flick(icon_deny, src)
 				return
@@ -320,27 +294,6 @@
 			currently_vending = null
 			updateUsrDialog()
 			return
-
-		else if((href_list["cutwire"]) && (panel_open))
-			var/twire = text2num(href_list["cutwire"])
-			if(!iswirecutter(usr.get_active_hand()))
-				to_chat(usr, SPAN_WARNING("You need wirecutters!"))
-				return
-			if(isWireColorCut(twire))
-				mend(twire)
-			else
-				cut(twire)
-
-		else if((href_list["pulsewire"]) && (panel_open))
-			var/twire = text2num(href_list["pulsewire"])
-			if(!ismultitool(usr.get_active_hand()))
-				to_chat(usr, SPAN_WARNING("You need a multitool!"))
-				return
-			if(isWireColorCut(twire))
-				to_chat(usr, SPAN_WARNING("You can't pulse a cut wire."))
-				return
-			else
-				pulse(twire)
 
 		else if((href_list["togglevoice"]) && (panel_open))
 			shut_up = !shut_up
@@ -460,7 +413,7 @@
 		to_chat(usr, SPAN_WARNING("[icon2html(src, usr)] Unable to access vendor account. Please record the machine ID and call CentCom Support."))
 
 /obj/machinery/vending/proc/vend(datum/data/vending_product/R, mob/user)
-	if(!allowed(user) && !emagged && (wires & WIRE_SCANID)) //For SECURE VENDING MACHINES YEAH
+	if(!allowed(user) && !emagged && !wires.IsIndexCut(VENDING_WIRE_IDSCAN)) //For SECURE VENDING MACHINES YEAH
 		FEEDBACK_ACCESS_DENIED(user) // Unless emagged of course.
 		flick(icon_deny, src)
 		return
@@ -554,49 +507,6 @@
 		throw_item.throw_at(target, 16, 3)
 	visible_message(SPAN_DANGER("\The [src] launches [throw_item.name] at [target.name]!"))
 	return 1
-
-/obj/machinery/vending/proc/isWireColorCut(wireColor)
-	var/wireFlag = APCWireColorToFlag[wireColor]
-	return ((wires & wireFlag) == 0)
-
-/obj/machinery/vending/proc/isWireCut(wireIndex)
-	var/wireFlag = APCIndexToFlag[wireIndex]
-	return ((wires & wireFlag) == 0)
-
-/obj/machinery/vending/proc/cut(wireColor)
-	var/wireFlag = APCWireColorToFlag[wireColor]
-	var/wireIndex = APCWireColorToIndex[wireColor]
-	wires &= ~wireFlag
-	switch(wireIndex)
-		if(WIRE_EXTEND)
-			extended_inventory = FALSE
-		if(WIRE_SHOCK)
-			seconds_electrified = -1
-		if(WIRE_SHOOTINV)
-			if(!shoot_inventory)
-				shoot_inventory = TRUE
-
-/obj/machinery/vending/proc/mend(wireColor)
-	var/wireFlag = APCWireColorToFlag[wireColor]
-	var/wireIndex = APCWireColorToIndex[wireColor] //not used in this function
-	wires |= wireFlag
-	switch(wireIndex)
-//		if(WIRE_SCANID)
-		if(WIRE_SHOCK)
-			seconds_electrified = 0
-		if(WIRE_SHOOTINV)
-			shoot_inventory = FALSE
-
-/obj/machinery/vending/proc/pulse(wireColor)
-	var/wireIndex = APCWireColorToIndex[wireColor]
-	switch(wireIndex)
-		if(WIRE_EXTEND)
-			extended_inventory = !extended_inventory
-//		if(WIRE_SCANID)
-		if(WIRE_SHOCK)
-			seconds_electrified = 30
-		if(WIRE_SHOOTINV)
-			shoot_inventory = !shoot_inventory
 
 /obj/machinery/vending/proc/shock(mob/user, prb)
 	if(stat & (BROKEN | NOPOWER))	// unpowered, no shock

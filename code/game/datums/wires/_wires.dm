@@ -104,6 +104,8 @@ GLOBAL_GLOBL_LIST_INIT(wire_colours, list("red", "blue", "green", "white", "oran
 	if(!isliving(user))
 		return FALSE
 	var/mob/living/L = user
+	if(L.stat || L.restrained())
+		return FALSE
 	if(!CanUse(L))
 		return FALSE
 

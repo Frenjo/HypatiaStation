@@ -28,29 +28,3 @@ var/airtunnel_bottom = 72 // default
 var/shuttlecoming = 0
 
 var/forceblob = 0
-
-var/list/APCWireColorToFlag = RandomAPCWires()
-var/list/APCIndexToFlag
-var/list/APCIndexToWireColor
-var/list/APCWireColorToIndex
-
-// TODO: Replace
-/proc/RandomAPCWires()
-	//to make this not randomize the wires, just set index to 1 and increment it in the flag for loop (after doing everything else).
-	var/list/apcwires = list(0, 0, 0, 0)
-	APCIndexToFlag = list(0, 0, 0, 0)
-	APCIndexToWireColor = list(0, 0, 0, 0)
-	APCWireColorToIndex = list(0, 0, 0, 0)
-	var/flagIndex = 1
-	for(var/flag = 1, flag < 16, flag += flag)
-		var/valid = 0
-		while(!valid)
-			var/colorIndex = rand(1, 4)
-			if(apcwires[colorIndex] == 0)
-				valid = 1
-				apcwires[colorIndex] = flag
-				APCIndexToFlag[flagIndex] = flag
-				APCIndexToWireColor[flagIndex] = colorIndex
-				APCWireColorToIndex[colorIndex] = flagIndex
-		flagIndex += 1
-	return apcwires
