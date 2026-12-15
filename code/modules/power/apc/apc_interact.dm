@@ -70,6 +70,3 @@
 		ui.open()
 		// auto update every Master Controller tick
 		ui.set_auto_update()
-
-/obj/machinery/power/apc/proc/isWireCut(wireIndex)
-	return wires.IsIndexCut(wireIndex)

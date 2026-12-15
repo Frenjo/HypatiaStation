@@ -79,236 +79,323 @@
 	update_icon()
 	return TRUE
 
-//attack with an item - open/close cover, insert cell, or (un)lock interface
-/obj/machinery/power/apc/attackby(obj/item/W, mob/user)
-	if(issilicon(user) && !in_range(src, user))
-		return src.attack_hand(user)
-	src.add_fingerprint(user)
-	if(iscrowbar(W) && opened)
-		if(has_electronics == 1)
-			if(terminal)
-				to_chat(user, SPAN_WARNING("Disconnect wires first."))
-				return
-			playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-			to_chat(user, "You are trying to remove the power control board...")	//lpeters - fixed grammar issues
-			if(do_after(user, 50))
-				if(has_electronics == 1)
-					has_electronics = 0
-					if((stat & BROKEN) || malfhack)
-						user.visible_message(
-							SPAN_WARNING("[user.name] has broken the power control board inside [src.name]!"),
-							SPAN_NOTICE("You broke the charred power control board and remove the remains."),
-							"You hear a crack!"
-						)
-						//ticker.mode:apcs-- //XSI said no and I agreed. -rastaf0
-					else
-						user.visible_message(
-							SPAN_WARNING("[user.name] has removed the power control board from [src.name]!"),
-							SPAN_NOTICE("You remove the power control board.")
-						)
-						new /obj/item/module/power_control(loc)
-		else if(opened != 2) //cover isn't removed
-			opened = 0
-			update_icon()
-	else if(iscrowbar(W) && !((stat & BROKEN) || malfhack))
+/obj/machinery/power/apc/attack_tool(obj/item/tool, mob/user)
+	add_fingerprint(user)
+
+	if(iscrowbar(tool))
+		if(opened && has_electronics == 1)
+			remove_board(user)
+			return TRUE
+		if(opened || !is_frame_damaged())
+			pry_cover(user)
+			return TRUE
+
+	if(isscrewdriver(tool))
+		use_screwdriver(user)
+		return TRUE
+
+	// This has to handle every cable, otherwise /obj/machinery/power would lay it on the floor instead.
+	if(iscable(tool))
+		add_terminal(tool, user)
+		return TRUE
+
+	if(iswirecutter(tool) && isnotnull(terminal) && can_access_wiring())
+		cut_terminal(user)
+		return TRUE
+
+	if(iswelder(tool) && opened && has_electronics == 0 && isnull(terminal))
+		weld_frame(tool, user)
+		return TRUE
+
+	if(!opened && wiresexposed && (ismultitool(tool) || iswirecutter(tool) || istype(tool, /obj/item/assembly/signaler)))
+		attack_hand(user)
+		return TRUE
+
+	return ..()
+
+/obj/machinery/power/apc/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda)) // Trying to unlock the interface with an ID card.
+		toggle_lock(user)
+		return TRUE
+
+	if(opened)
+		if(istype(I, /obj/item/cell))
+			insert_cell(I, user)
+			return TRUE
+
+		if(istype(I, /obj/item/module/power_control) && has_electronics == 0)
+			insert_board(I, user)
+			return TRUE
+
+		if(istype(I, /obj/item/apc_frame))
+			if(emagged)
+				replace_panel(I, user)
+				return TRUE
+			if(is_frame_damaged())
+				replace_frame(I, user)
+				return TRUE
+
+	if(..())
+		return TRUE
+
+	// Silicons open the interface with anything that has no other use on the APC.
+	if(issilicon(user))
+		attack_hand(user)
+	return FALSE
+
+/obj/machinery/power/apc/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!. || opened || !is_frame_damaged())
+		return
+
+	if(W.force >= 5 && W.w_class >= 3 && prob(20))
+		opened = 2
+		user.visible_message(
+			SPAN_DANGER("The APC cover was knocked down with the [W.name] by [user.name]!"),
+			SPAN_DANGER("You knock down the APC cover with your [W.name]!"),
+			"You hear a bang."
+		)
+		update_icon()
+
+// Returns TRUE if the APC is broken or has been hacked by a malfunctioning AI.
+/obj/machinery/power/apc/proc/is_frame_damaged()
+	return (stat & BROKEN) || malfhack
+
+// Opens or closes the cover.
+/obj/machinery/power/apc/proc/pry_cover(mob/user)
+	if(opened)
+		if(opened == 2) // Cover is removed.
+			return
+		opened = 0
+	else
 		if(coverlocked && !(stat & MAINT))
 			to_chat(user, SPAN_WARNING("The cover is locked and cannot be opened."))
 			return
-		else
-			opened = 1
-			update_icon()
-	else if(istype(W, /obj/item/cell) && opened)	// trying to put a cell inside
-		if(cell)
-			to_chat(user, "There is a power cell already installed.")
-			return
-		else
-			if(stat & MAINT)
-				to_chat(user, SPAN_WARNING("There is no connector for your power cell."))
-				return
-			user.drop_item()
-			W.forceMove(src)
-			cell = W
-			user.visible_message(
-				SPAN_WARNING("[user.name] has inserted the power cell to [src.name]!"),
-				SPAN_NOTICE("You insert the power cell.")
-			)
-			chargecount = 0
-			update_icon()
-	else if(isscrewdriver(W))	// haxing
-		if(opened)
-			if(cell)
-				to_chat(user, SPAN_WARNING("Close the APC first."))	//Less hints more mystery!
-				return
-			else
-				if(has_electronics == 1 && terminal)
-					has_electronics = 2
-					stat &= ~MAINT
-					playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-					to_chat(user, "You screw the circuit electronics into place.")
-				else if(has_electronics == 2)
-					has_electronics = 1
-					stat |= MAINT
-					playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-					to_chat(user, "You unfasten the electronics.")
-				else /* has_electronics==0 */
-					to_chat(user, SPAN_WARNING("There is nothing to secure."))
-					return
-				update_icon()
-		else if(emagged)
-			to_chat(user, "The interface is broken.")
-		else
-			wiresexposed = !wiresexposed
-			to_chat(user, "The wires have been [wiresexposed ? "exposed" : "unexposed"].")
-			update_icon()
+		opened = 1
+	update_icon()
 
-	else if(istype(W, /obj/item/card/id) || istype(W, /obj/item/pda))			// trying to unlock the interface with an ID card
+/obj/machinery/power/apc/proc/remove_board(mob/user)
+	if(isnotnull(terminal))
+		to_chat(user, SPAN_WARNING("Disconnect wires first."))
+		return
+	playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
+	to_chat(user, "You are trying to remove the power control board...")
+	if(!do_after(user, 5 SECONDS) || has_electronics != 1)
+		return
+
+	has_electronics = 0
+	if(is_frame_damaged())
+		user.visible_message(
+			SPAN_WARNING("[user.name] has broken the power control board inside [name]!"),
+			SPAN_NOTICE("You broke the charred power control board and remove the remains."),
+			"You hear a crack!"
+		)
+	else
+		user.visible_message(
+			SPAN_WARNING("[user.name] has removed the power control board from [name]!"),
+			SPAN_NOTICE("You remove the power control board.")
+		)
+		new /obj/item/module/power_control(loc)
+
+// Exposes the wires, or secures the electronics if the cover is open.
+/obj/machinery/power/apc/proc/use_screwdriver(mob/user)
+	if(!opened)
 		if(emagged)
 			to_chat(user, "The interface is broken.")
-		else if(opened)
-			to_chat(user, "You must close the cover to swipe an ID card.")
-		else if(wiresexposed)
-			to_chat(user, "You must close the panel.")
-		else if(stat & (BROKEN|MAINT))
-			to_chat(user, "Nothing happens.")
-		else
-			if(src.allowed(usr) && !isWireCut(APC_WIRE_IDSCAN))
-				locked = !locked
-				to_chat(user, "You [locked ? "lock" : "unlock"] the APC interface.")
-				update_icon()
-			else
-				FEEDBACK_ACCESS_DENIED(user)
-	else if(iscable(W) && !terminal && opened && has_electronics != 2)
-		if(src.loc:intact)
-			to_chat(user, SPAN_WARNING("You must remove the floor plating in front of the APC first."))
 			return
-		var/obj/item/stack/cable_coil/C = W
-		if(C.amount < 10)
-			to_chat(user, SPAN_WARNING("You need ten lengths of cable for APC."))
-			return
-		to_chat(user, "You start adding cables to the APC frame...")
-		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-		if(do_after(user, 20))
-			if(C.amount >= 10 && !terminal && opened && has_electronics != 2)
-				var/turf/T = GET_TURF(src)
-				var/obj/structure/cable/N = T.get_cable_node()
-				if(prob(50) && electrocute_mob(usr, N, N))
-					make_sparks(5, TRUE, src)
-					return
-				C.use(10)
-			user.visible_message(
-				SPAN_WARNING("[user.name] adds cables to the APC frame."),
-				"You start adding cables to the APC frame..."
-			)
-			make_terminal()
-			terminal.connect_to_network()
-	else if(iswirecutter(W) && terminal && opened && has_electronics != 2)
-		if(src.loc:intact)
-			to_chat(user, SPAN_WARNING("You must remove the floor plating in front of the APC first."))
-			return
-		to_chat(user, "You begin to cut the cables...")
-		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-		if(do_after(user, 50))
-			if(terminal && opened && has_electronics != 2)
-				if(prob(50) && electrocute_mob(usr, terminal.powernet, terminal))
-					make_sparks(5, TRUE, src)
-					return
-				new /obj/item/stack/cable_coil(loc, 10)
-				to_chat(user, SPAN_NOTICE("You cut the cables and dismantle the power terminal."))
-				qdel(terminal)
-	else if(istype(W, /obj/item/module/power_control) && opened && has_electronics == 0 && !((stat & BROKEN) || malfhack))
-		user.visible_message(
-			SPAN_WARNING("[user.name] inserts the power control board into [src]."),
-			"You start to insert the power control board into the frame..."
-		)
-		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-		if(do_after(user, 10))
-			if(has_electronics == 0)
-				has_electronics = 1
-				to_chat(user, SPAN_NOTICE("You place the power control board inside the frame."))
-				qdel(W)
-	else if(istype(W, /obj/item/module/power_control) && opened && has_electronics == 0 && ((stat & BROKEN) || malfhack))
-		to_chat(user, SPAN_WARNING("You cannot put the board inside, the frame is damaged."))
+		wiresexposed = !wiresexposed
+		to_chat(user, "The wires have been [wiresexposed ? "exposed" : "unexposed"].")
+		update_icon()
 		return
-	else if(iswelder(W) && opened && has_electronics == 0 && !terminal)
-		var/obj/item/welding_torch/WT = W
-		if(WT.get_fuel() < 3)
-			FEEDBACK_NOT_ENOUGH_WELDING_FUEL(user)
-			return
+
+	if(isnotnull(cell))
+		to_chat(user, SPAN_WARNING("Close the APC first.")) // Less hints more mystery!
+		return
+
+	if(has_electronics == 1 && isnotnull(terminal))
+		has_electronics = 2
+		stat &= ~MAINT
+		to_chat(user, "You screw the circuit electronics into place.")
+	else if(has_electronics == 2)
+		has_electronics = 1
+		stat |= MAINT
+		to_chat(user, "You unfasten the electronics.")
+	else
+		to_chat(user, SPAN_WARNING("There is nothing to secure."))
+		return
+	playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
+	update_icon()
+
+// Returns TRUE if the terminal can be wired or cut, IE the cover is open and the electronics aren't secured.
+/obj/machinery/power/apc/proc/can_access_wiring()
+	return opened && has_electronics != 2
+
+// Returns TRUE and tells the user if the floor under the APC is in the way of its terminal.
+/obj/machinery/power/apc/proc/check_floor_blocking(mob/user)
+	var/turf/T = loc
+	if(!T.intact)
+		return FALSE
+	to_chat(user, SPAN_WARNING("You must remove the floor plating in front of the APC first."))
+	return TRUE
+
+/obj/machinery/power/apc/proc/add_terminal(obj/item/stack/cable_coil/coil, mob/user)
+	if(isnotnull(terminal) || !can_access_wiring())
+		return
+	if(check_floor_blocking(user))
+		return
+	if(coil.amount < 10)
+		to_chat(user, SPAN_WARNING("You need ten lengths of cable for APC."))
+		return
+
+	to_chat(user, "You start adding cables to the APC frame...")
+	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
+	if(!do_after(user, 2 SECONDS))
+		return
+	if(isnotnull(terminal) || !can_access_wiring() || coil.amount < 10)
+		return
+
+	var/turf/T = GET_TURF(src)
+	var/obj/structure/cable/N = T.get_cable_node()
+	if(prob(50) && electrocute_mob(user, N, N))
+		make_sparks(5, TRUE, src)
+		return
+	coil.use(10)
+	user.visible_message(
+		SPAN_WARNING("[user.name] adds cables to the APC frame."),
+		SPAN_NOTICE("You add cables to the APC frame.")
+	)
+	make_terminal()
+	terminal.connect_to_network()
+
+/obj/machinery/power/apc/proc/cut_terminal(mob/user)
+	if(check_floor_blocking(user))
+		return
+
+	to_chat(user, "You begin to cut the cables...")
+	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
+	if(!do_after(user, 5 SECONDS))
+		return
+	if(isnull(terminal) || !can_access_wiring())
+		return
+
+	if(prob(50) && electrocute_mob(user, terminal.powernet, terminal))
+		make_sparks(5, TRUE, src)
+		return
+	new /obj/item/stack/cable_coil(loc, 10)
+	to_chat(user, SPAN_NOTICE("You cut the cables and dismantle the power terminal."))
+	qdel(terminal)
+
+// Cuts the empty frame from the wall.
+/obj/machinery/power/apc/proc/weld_frame(obj/item/welding_torch/welder, mob/user)
+	if(welder.get_fuel() < 3)
+		FEEDBACK_NOT_ENOUGH_WELDING_FUEL(user)
+		return
+	user.visible_message(
+		SPAN_WARNING("[user.name] welds [src]."),
+		"You start welding the APC frame...",
+		SPAN_WARNING("You hear welding.")
+	)
+	playsound(src, 'sound/items/Welder.ogg', 50, 1)
+	if(!do_after(user, 5 SECONDS) || GC_DESTROYED(src) || !welder.remove_fuel(3, user))
+		return
+
+	if(emagged || is_frame_damaged() || opened == 2)
+		new /obj/item/stack/sheet/steel(loc)
 		user.visible_message(
-			SPAN_WARNING("[user.name] welds [src]."),
-			"You start welding the APC frame...",
+			SPAN_WARNING("[src] has been cut apart by [user.name] with the weldingtool."),
+			SPAN_NOTICE("You disassembled the broken APC frame."),
 			SPAN_WARNING("You hear welding.")
 		)
-		playsound(src, 'sound/items/Welder.ogg', 50, 1)
-		if(do_after(user, 50))
-			if(!src || !WT.remove_fuel(3, user))
-				return
-			if(emagged || malfhack || (stat & BROKEN) || opened == 2)
-				new /obj/item/stack/sheet/steel(loc)
-				user.visible_message(
-					SPAN_WARNING("[src] has been cut apart by [user.name] with the weldingtool."),
-					SPAN_NOTICE("You disassembled the broken APC frame.</span>"),
-					SPAN_WARNING("You hear welding.")
-				)
-			else
-				new /obj/item/apc_frame(loc)
-				user.visible_message(
-					SPAN_WARNING("[src] has been cut from the wall by [user.name] with the weldingtool."),
-					SPAN_NOTICE("You cut the APC frame from the wall.</span>"),
-					SPAN_WARNING("You hear welding.")
-				)
-			qdel(src)
-			return
-	else if(istype(W, /obj/item/apc_frame) && opened && emagged)
-		emagged = 0
-		if(opened == 2)
-			opened = 1
-		user.visible_message(
-			SPAN_WARNING("[user.name] has replaced the damaged APC frontal panel with a new one."),
-			SPAN_NOTICE("You replace the damaged APC frontal panel with a new one.</span>")
-		)
-		qdel(W)
-		update_icon()
-	else if(istype(W, /obj/item/apc_frame) && opened && ((stat & BROKEN) || malfhack))
-		if(has_electronics)
-			to_chat(user, SPAN_WARNING("You cannot repair this APC until you remove the electronics still inside."))
-			return
-		user.visible_message(
-			SPAN_WARNING("[user.name] replaces the damaged APC frame with a new one."),
-			"You begin to replace the damaged APC frame..."
-		)
-		if(do_after(user, 50))
-			user.visible_message(
-				SPAN_NOTICE("[user.name] has replaced the damaged APC frame with a new one."),
-				"You replace the damaged APC frame with a new one."
-			)
-			qdel(W)
-			stat &= ~BROKEN
-			malfai = null
-			malfhack = 0
-			if(opened == 2)
-				opened = 1
-			update_icon()
 	else
-		if(((stat & BROKEN) || malfhack) \
-				&& !opened \
-				&& W.force >= 5 \
-				&& W.w_class >= 3.0 \
-				&& prob(20))
-			opened = 2
-			user.visible_message(
-				SPAN_DANGER("The APC cover was knocked down with the [W.name] by [user.name]!"),
-				SPAN_DANGER("You knock down the APC cover with your [W.name]!"),
-				"You hear a bang."
-			)
-			update_icon()
-		else
-			if(issilicon(user))
-				return src.attack_hand(user)
-			if(!opened && wiresexposed && (ismultitool(W) || iswirecutter(W) || istype(W, /obj/item/assembly/signaler)))
-				return src.attack_hand(user)
-			user.visible_message(
-				SPAN_WARNING("The [src.name] has been hit with the [W.name] by [user.name]!"),
-				SPAN_WARNING("You hit the [src.name] with your [W.name]!"),
-				"You hear a bang."
-			)
+		new /obj/item/apc_frame(loc)
+		user.visible_message(
+			SPAN_WARNING("[src] has been cut from the wall by [user.name] with the weldingtool."),
+			SPAN_NOTICE("You cut the APC frame from the wall."),
+			SPAN_WARNING("You hear welding.")
+		)
+	qdel(src)
+
+/obj/machinery/power/apc/proc/toggle_lock(mob/user)
+	if(emagged)
+		to_chat(user, "The interface is broken.")
+	else if(opened)
+		to_chat(user, "You must close the cover to swipe an ID card.")
+	else if(wiresexposed)
+		to_chat(user, "You must close the panel.")
+	else if(stat & (BROKEN | MAINT))
+		to_chat(user, "Nothing happens.")
+	else if(!allowed(user) || wires.IsIndexCut(APC_WIRE_IDSCAN))
+		FEEDBACK_ACCESS_DENIED(user)
+	else
+		locked = !locked
+		to_chat(user, "You [locked ? "lock" : "unlock"] the APC interface.")
+		update_icon()
+
+/obj/machinery/power/apc/proc/insert_cell(obj/item/cell/new_cell, mob/user)
+	if(isnotnull(cell))
+		to_chat(user, "There is a power cell already installed.")
+		return
+	if(stat & MAINT)
+		to_chat(user, SPAN_WARNING("There is no connector for your power cell."))
+		return
+
+	user.drop_item()
+	new_cell.forceMove(src)
+	cell = new_cell
+	user.visible_message(
+		SPAN_WARNING("[user.name] has inserted the power cell to [name]!"),
+		SPAN_NOTICE("You insert the power cell.")
+	)
+	chargecount = 0
+	update_icon()
+
+/obj/machinery/power/apc/proc/insert_board(obj/item/module/power_control/board, mob/user)
+	if(is_frame_damaged())
+		to_chat(user, SPAN_WARNING("You cannot put the board inside, the frame is damaged."))
+		return
+
+	user.visible_message(
+		SPAN_WARNING("[user.name] inserts the power control board into [src]."),
+		"You start to insert the power control board into the frame..."
+	)
+	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
+	if(!do_after(user, 1 SECOND) || has_electronics != 0)
+		return
+	has_electronics = 1
+	to_chat(user, SPAN_NOTICE("You place the power control board inside the frame."))
+	qdel(board)
+
+// Repairs an emagged APC.
+/obj/machinery/power/apc/proc/replace_panel(obj/item/apc_frame/frame, mob/user)
+	emagged = FALSE
+	if(opened == 2)
+		opened = 1
+	user.visible_message(
+		SPAN_WARNING("[user.name] has replaced the damaged APC frontal panel with a new one."),
+		SPAN_NOTICE("You replace the damaged APC frontal panel with a new one.")
+	)
+	qdel(frame)
+	update_icon()
+
+// Repairs a broken or hacked APC.
+/obj/machinery/power/apc/proc/replace_frame(obj/item/apc_frame/frame, mob/user)
+	if(has_electronics)
+		to_chat(user, SPAN_WARNING("You cannot repair this APC until you remove the electronics still inside."))
+		return
+	user.visible_message(
+		SPAN_WARNING("[user.name] replaces the damaged APC frame with a new one."),
+		"You begin to replace the damaged APC frame..."
+	)
+	if(!do_after(user, 5 SECONDS))
+		return
+	user.visible_message(
+		SPAN_NOTICE("[user.name] has replaced the damaged APC frame with a new one."),
+		"You replace the damaged APC frame with a new one."
+	)
+	qdel(frame)
+	stat &= ~BROKEN
+	malfai = null
+	malfhack = 0
+	if(opened == 2)
+		opened = 1
+	update_icon()

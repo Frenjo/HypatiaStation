@@ -51,7 +51,9 @@
 	wrapped = null
 	//update_icon()
 
-/obj/item/gripper/afterattack(atom/target, mob/user)
+/obj/item/gripper/afterattack(atom/target, mob/user, proximity)
+	if(!proximity)
+		return
 	if(!target) // Target is invalid.
 		return
 
@@ -115,7 +117,10 @@
 		/decl/material/wood = 0
 	)
 
-/obj/item/matter_decompiler/afterattack(atom/target, mob/user)
+/obj/item/matter_decompiler/afterattack(atom/target, mob/user, proximity)
+	if(!proximity)
+		return
+
 	//We only want to deal with using this on turfs. Specific items aren't important.
 	var/turf/T = GET_TURF(target)
 	if(!istype(T))

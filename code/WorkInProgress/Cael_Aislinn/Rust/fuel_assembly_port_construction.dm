@@ -62,7 +62,6 @@
 						SPAN_NOTICE("You remove the circuit board from \the [src]."),
 						SPAN_INFO("You hear something being pried apart.") // TODO: Possibly change this once all the tool sound messages are standardised.
 					)
-					has_electronics = 0
 					new /obj/item/module/rust_fuel_port(loc)
 					has_electronics &= ~1
 			else
@@ -91,7 +90,7 @@
 				SPAN_NOTICE("[user] adds cables to \the [src]."),
 				SPAN_NOTICE("You add cables to \the [src].")
 			)
-			has_electronics &= 2
+			has_electronics |= 2
 		return TRUE
 
 	if(iswirecutter(tool) && opened && (has_electronics & 2))
@@ -128,15 +127,11 @@
 	return ..()
 
 /obj/machinery/rust_fuel_assembly_port/attack_by(obj/item/I, mob/user)
-	if(issilicon(user) && get_dist(src, user) > 1)
-		attack_hand(user)
-		return TRUE
-
 	if(istype(I, /obj/item/module/rust_fuel_port) && opened && !(has_electronics & 1))
 		to_chat(user, SPAN_NOTICE("You begin inserting the circuit board into \the [src]."))
 		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
 		if(do_after(user, 1 SECOND))
-			has_electronics &= 1
+			has_electronics |= 1
 			to_chat(user, SPAN_NOTICE("You insert the circuit board into \the [src]."))
 			qdel(I)
 		return TRUE

@@ -58,12 +58,11 @@ var/const/max_assembly_amount = 300
 /obj/machinery/rust_fuel_compressor/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("eject_matter"))
-		var/ejected = 0
-		while(compressed_matter > 10)
-			new /obj/item/rcd_ammo(get_step(GET_TURF(src), dir))
-			compressed_matter -= 10
-			ejected = 1
-		if(ejected)
+		if(compressed_matter > 0)
+			while(compressed_matter >= 10)
+				new /obj/item/rcd_ammo(get_step(GET_TURF(src), dir))
+				compressed_matter -= 10
+			compressed_matter = 0 // Anything left isn't enough to fill a cartridge, so it's lost.
 			to_chat(user, SPAN_INFO("[icon2html(src, user)] [src] ejects some compressed matter units."))
 		else
 			to_chat(user, SPAN_WARNING("[icon2html(src, user)] [src] contains no compressed matter units!"))

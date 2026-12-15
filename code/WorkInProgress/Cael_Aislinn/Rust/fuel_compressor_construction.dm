@@ -30,7 +30,7 @@
 	if(!A.requires_power || A.always_unpowered)
 		to_chat(usr, SPAN_WARNING("Compressor cannot be placed in this area."))
 		return
-	new /obj/machinery/rust_fuel_assembly_port(T, ndir, 1)
+	new /obj/machinery/rust_fuel_compressor(T, ndir, 1)
 	qdel(src)
 
 //construction steps
@@ -81,7 +81,6 @@
 						SPAN_NOTICE("You remove the circuit board from \the [src]."),
 						SPAN_INFO("You hear something being pried apart.") // TODO: Possibly change this once all the tool sound messages are standardised.
 					)
-					has_electronics = 0
 					new /obj/item/module/rust_fuel_compressor(loc)
 					has_electronics &= ~1
 			else
@@ -110,7 +109,7 @@
 				SPAN_NOTICE("[user] adds cables to \the [src]."),
 				SPAN_NOTICE("You add cables to \the [src].")
 			)
-			has_electronics &= 2
+			has_electronics |= 2
 		return TRUE
 
 	if(iswirecutter(tool) && opened && (has_electronics & 2))
@@ -135,7 +134,7 @@
 		if(do_after(user, 5 SECONDS))
 			if(isnull(src) || !welder.remove_fuel(3, user))
 				return TRUE
-			new /obj/item/rust_fuel_assembly_port_frame(loc)
+			new /obj/item/rust_fuel_compressor_frame(loc)
 			user.visible_message(
 				SPAN_NOTICE("[user] cuts \the [src] away from the wall."),
 				SPAN_NOTICE("You cut \the [src] away from the wall."),
@@ -147,10 +146,6 @@
 	return ..()
 
 /obj/machinery/rust_fuel_compressor/attack_by(obj/item/I, mob/user)
-	if(issilicon(user) && !in_range(src, user))
-		attack_hand(user)
-		return TRUE
-
 	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda)) // trying to unlock the interface with an ID card
 		if(opened)
 			to_chat(user, SPAN_WARNING("You must close the cover to swipe an ID card."))
@@ -167,7 +162,7 @@
 		to_chat(user, SPAN_NOTICE("You begin inserting the circuit board into \the [src]."))
 		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
 		if(do_after(user, 1 SECOND))
-			has_electronics &= 1
+			has_electronics |= 1
 			to_chat(user, SPAN_NOTICE("You insert the circuit board into \the [src]."))
 			qdel(I)
 		return TRUE
