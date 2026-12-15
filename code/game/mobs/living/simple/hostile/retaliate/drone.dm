@@ -24,6 +24,8 @@
 	projectilesound = 'sound/weapons/gun/laser3.ogg'
 	destroy_surroundings = 0
 
+	death_message = "suddenly breaks apart."
+
 	// Drones aren't affected by atmos.
 	min_oxy = 0
 	max_tox = 0
@@ -151,7 +153,7 @@
 	walk(src,0)
 
 /mob/living/simple/hostile/retaliate/malf_drone/death()
-	..(null, "suddenly breaks apart.")
+	..(null)
 	qdel(src)
 
 /mob/living/simple/hostile/retaliate/malf_drone/Destroy()

@@ -1463,6 +1463,7 @@
 #include "code\modules\emotes\monkey.dm"
 #include "code\modules\emotes\slime.dm"
 #include "code\modules\emotes\synthetic.dm"
+#include "code\modules\emotes\vocal.dm"
 #include "code\modules\events\event.dm"
 #include "code\modules\events\event_dynamic.dm"
 #include "code\modules\events\holidays\christmas.dm"

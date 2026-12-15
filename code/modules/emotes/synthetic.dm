@@ -42,10 +42,6 @@
 	sound_path = 'sound/machines/chime.ogg'
 	sound_volume = 50
 
-/decl/emote/synthetic/deathgasp
-	key = "deathgasp"
-	message = " shudders violently for a moment, then becomes motionless, its eyes slowly darkening."
-
 /decl/emote/synthetic/halt
 	key = "halt"
 	message = "'s speakers screech, \"Halt! Security!\"."

@@ -3,6 +3,7 @@
 	icon = 'icons/mob/mob.dmi'//
 	icon_state = "shadow"
 
+	death_message = "gives one shrill beep before falling lifeless."
 	emote_type = 2		// pAIs emotes are heard, not seen, so they can be seen through a container (eg. person)
 
 	var/network = "SS13"

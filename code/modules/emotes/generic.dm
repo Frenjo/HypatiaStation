@@ -19,11 +19,6 @@
 	target_preposition = "to"
 	check_buckled = TRUE
 
-/decl/emote/choke
-	key = "choke"
-	message = " chokes."
-	message_type = EMOTE_AUDIBLE
-
 /decl/emote/clap
 	key = "clap"
 	message = " claps."
@@ -48,6 +43,13 @@
 	message = " dances around happily."
 	check_restrained = TRUE
 
+/decl/emote/deathgasp
+	key = "deathgasp"
+	maximum_stat = DEAD
+
+/decl/emote/deathgasp/get_emote_message(mob/living/user, param)
+	return " [user.get_death_message()]"
+
 /decl/emote/drool
 	key = "drool"
 	message = " drools."
@@ -60,11 +62,6 @@
 
 /decl/emote/flap/get_output_message(mob/user, param)
 	return "<B>\The [user]</B> flaps \his wings."
-
-/decl/emote/gasp
-	key = "gasp"
-	message = " gasps."
-	message_type = EMOTE_AUDIBLE
 
 /decl/emote/glare
 	key = "glare"
@@ -152,6 +149,12 @@
 		return " signs the number [number]."
 	return ..()
 
+/decl/emote/sniff
+	key = "sniff"
+	message = " sniffs."
+	message_type = EMOTE_AUDIBLE
+	check_miming = TRUE
+
 /decl/emote/stare
 	key = "stare"
 	message = " stares."
@@ -178,9 +181,3 @@
 /decl/emote/twitch_s
 	key = "twitch_s"
 	message = " twitches."
-
-/decl/emote/whimper
-	key = "whimper"
-	message = " whimpers."
-	message_type = EMOTE_AUDIBLE
-	check_muzzle = TRUE

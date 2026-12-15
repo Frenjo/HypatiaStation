@@ -15,4 +15,4 @@
 
 	sql_report_cyborg_death(src)
 
-	..(gibbed, "shudders violently for a moment, then becomes motionless, its eyes slowly darkening.")
+	..(gibbed)

@@ -20,6 +20,9 @@
 	else
 		..()
 
+/mob/living/carbon/human/get_death_message()
+	return species.death_message
+
 /mob/living/carbon/human/death(gibbed)
 	if(stat == DEAD)
 		return
@@ -61,7 +64,7 @@
 		if(IS_GAME_MODE(/datum/game_mode/heist))
 			GLOBL.vox_kills++ //Bad vox. Shouldn't be killing humans.
 
-	return ..(gibbed, species.death_message)
+	return ..(gibbed)
 
 /mob/living/carbon/human/proc/makeSkeleton()
 	if(MUTATION_SKELETON in src.mutations)	return

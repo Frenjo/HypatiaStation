@@ -1,5 +1,5 @@
 /mob/living/brain/get_emote_paths()
-	return list(
+	return ..() + list(
 		/decl/emote/blink, /decl/emote/brain/alarm, /decl/emote/brain/alert,
 		/decl/emote/brain/beep, /decl/emote/brain/boop, /decl/emote/brain/flash,
 		/decl/emote/brain/notice, /decl/emote/brain/whistle

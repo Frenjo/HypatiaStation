@@ -18,6 +18,8 @@
 	projectiletype = /obj/projectile/hivebotbullet
 	factions = list("hivebot")
 
+	death_message = "blows apart!"
+
 	min_oxy = 0
 	max_tox = 0
 	max_co2 = 0
@@ -41,7 +43,7 @@
 
 /mob/living/simple/hostile/hivebot/Die()
 	..()
-	visible_message("<b>[src]</b> blows apart!")
+	visible_message("<b>[src]</b> [get_death_message()]")
 	new /obj/effect/decal/cleanable/blood/gibs/robot(src.loc)
 	make_sparks(3, TRUE, src)
 	qdel(src)

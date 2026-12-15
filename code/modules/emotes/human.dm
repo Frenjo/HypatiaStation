@@ -23,13 +23,6 @@
 		return "<B>\The [user]</B> gives daps to [target]."
 	return "<B>\The [user]</B> sadly can't find anybody to give daps to, and daps \himself. Shameful."
 
-/decl/emote/human/deathgasp
-	key = "deathgasp"
-	maximum_stat = DEAD
-
-/decl/emote/human/deathgasp/get_emote_message(mob/living/carbon/human/user, param)
-	return " [user.species.death_message]"
-
 /decl/emote/human/eyebrow
 	key = "eyebrow"
 	message = " raises an eyebrow."
@@ -126,12 +119,6 @@
 	key = "smile"
 	message = " smiles."
 
-/decl/emote/human/sniff
-	key = "sniff"
-	message = " sniffs."
-	message_type = EMOTE_AUDIBLE
-	check_miming = TRUE
-
 /decl/emote/human/tremble
 	key = "tremble"
 	message = " trembles in fear!"
@@ -143,98 +130,3 @@
 /decl/emote/human/wink
 	key = "wink"
 	message = " winks."
-
-// Emotes made with the mouth, which are silent when miming and muffled when muzzled.
-/decl/emote/human/vocal
-	message_type = EMOTE_AUDIBLE
-	check_muzzle = TRUE
-	message_muzzle = " makes a noise."
-	check_miming = TRUE
-
-/decl/emote/human/vocal/choke
-	key = "choke"
-	message = " chokes!"
-	message_muzzle = " makes a strong noise."
-
-/decl/emote/human/vocal/choke/get_output_message(mob/user, param)
-	if(!is_miming(user))
-		return ..()
-	return "<B>\The [user]</B> clutches \his throat desperately!"
-
-/decl/emote/human/vocal/chuckle
-	key = "chuckle"
-	message = " chuckles."
-	message_miming = " appears to chuckle."
-
-/decl/emote/human/vocal/cough
-	key = "cough"
-	message = " coughs!"
-	message_miming = " appears to cough!"
-	message_muzzle = " makes a strong noise."
-
-/decl/emote/human/vocal/cry
-	key = "cry"
-	message = " cries."
-
-/decl/emote/human/vocal/cry/get_output_message(mob/user, param)
-	if(is_muzzled(user) && !is_miming(user))
-		return "<B>\The [user]</B> makes a weak noise. \He frowns."
-	return ..()
-
-/decl/emote/human/vocal/gasp
-	key = "gasp"
-	message = " gasps!"
-	message_miming = " appears to be gasping!"
-	message_muzzle = " makes a weak noise."
-
-/decl/emote/human/vocal/giggle
-	key = "giggle"
-	message = " giggles."
-	message_miming = " giggles silently!"
-
-/decl/emote/human/vocal/groan
-	key = "groan"
-	message = " groans!"
-	message_miming = " appears to groan!"
-	message_muzzle = " makes a loud noise."
-
-/decl/emote/human/vocal/grumble
-	key = "grumble"
-	message = " grumbles!"
-
-/decl/emote/human/vocal/laugh
-	key = "laugh"
-	message = " laughs."
-	message_miming = " acts out a laugh."
-
-/decl/emote/human/vocal/scream
-	key = "scream"
-	message = " screams!"
-	message_miming = " acts out a scream!"
-	message_muzzle = " makes a very loud noise."
-
-/decl/emote/human/vocal/sigh
-	key = "sigh"
-	message = " sighs."
-	message_muzzle = " makes a weak noise."
-
-/decl/emote/human/vocal/sneeze
-	key = "sneeze"
-	message = " sneezes."
-	message_muzzle = " makes a strange noise."
-
-/decl/emote/human/vocal/snore
-	key = "snore"
-	message = " snores."
-	message_miming = " sleeps soundly."
-
-/decl/emote/human/vocal/whimper
-	key = "whimper"
-	message = " whimpers."
-	message_miming = " appears hurt."
-	message_muzzle = " makes a weak noise."
-
-/decl/emote/human/vocal/yawn
-	key = "yawn"
-	message = " yawns."
-	message_muzzle = "" // Muzzled humans can't yawn.

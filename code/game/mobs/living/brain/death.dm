@@ -3,7 +3,7 @@
 		container.icon_state = "mmi_dead"
 	stat = DEAD
 
-	return ..(gibbed, "beeps shrilly as the MMI flatlines!")
+	return ..(gibbed)
 
 /mob/living/brain/gib()
 	if(istype(container, /obj/item/mmi))

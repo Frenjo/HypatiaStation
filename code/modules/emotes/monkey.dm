@@ -7,10 +7,6 @@
 	sound_path = 'sound/misc/nymphchirp.ogg'
 	sound_volume = 50
 
-/decl/emote/monkey/deathgasp
-	key = "deathgasp"
-	message = " lets out a faint chimper as it collapses and stops moving..."
-
 /decl/emote/monkey/paw
 	key = "paw"
 	check_restrained = TRUE

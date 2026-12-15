@@ -25,7 +25,7 @@
 			to_chat(src, SPAN_ALIUM("Communication circuit reinitialized. Speech and messaging functionality restored."))
 
 	if(health <= 0)
-		death(null, "gives one shrill beep before falling lifeless.")
+		death()
 
 /mob/living/silicon/pai/updatehealth()
 	if(status_flags & GODMODE)

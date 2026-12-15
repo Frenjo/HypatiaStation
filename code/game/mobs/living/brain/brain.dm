@@ -8,6 +8,7 @@
 	hud_type = /datum/hud/brain
 
 	emote_stat = UNCONSCIOUS
+	death_message = "beeps shrilly as the MMI flatlines!"
 
 	var/obj/item/container = null
 	var/timeofhostdeath = 0

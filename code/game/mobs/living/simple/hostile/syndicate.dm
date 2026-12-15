@@ -146,6 +146,8 @@
 	max_n2 = 0
 	minbodytemp = 0
 
+	death_message = "is smashed into pieces!"
+
 /mob/living/simple/hostile/viscerator/death()
-	..(null, "is smashed into pieces!")
+	..(null)
 	qdel(src)

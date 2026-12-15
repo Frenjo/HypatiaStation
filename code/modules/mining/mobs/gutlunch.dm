@@ -5,6 +5,8 @@
 	icon = 'icons/mob/simple/mining.dmi'
 	icon_state = "gutlunch"
 
+	death_message = "is pulped into bugmash."
+
 	a_intent = "help"
 	factions = list("neutral", "mining")
 
@@ -44,7 +46,7 @@
 	return ..()
 
 /mob/living/simple/gutlunch/Die()
-	visible_message("<b>\The [src]</b> is pulped into bugmash.")
+	visible_message("<b>\The [src]</b> [get_death_message()]")
 	. = ..()
 	qdel(src)
 

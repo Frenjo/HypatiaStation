@@ -20,6 +20,8 @@
 	a_intent = "harm"
 	attack_sound = 'sound/weapons/melee/bladeslice.ogg'
 
+	death_message = "lets out a waning guttural screech, green blood bubbling from its maw..."
+
 	min_oxy = 0
 	max_tox = 0
 	max_co2 = 0
@@ -85,5 +87,5 @@
 
 /mob/living/simple/hostile/alien/Die()
 	..()
-	visible_message("[src] lets out a waning guttural screech, green blood bubbling from its maw...")
+	visible_message("[src] [get_death_message()]")
 	playsound(src, 'sound/voice/hiss6.ogg', 100, 1)

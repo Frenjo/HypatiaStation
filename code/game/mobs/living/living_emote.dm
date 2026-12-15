@@ -1,7 +1,14 @@
 // Returns a list of the /decl/emote typepaths that this type of mob can use.
 // This is only called once per type, so it can't depend on anything that differs between mobs of the same type.
 /mob/living/proc/get_emote_paths()
-	return list()
+	return list(/decl/emote/deathgasp)
+
+/mob/living/carbon/get_emote_paths()
+	return ..() + list(
+		/decl/emote/collapse, /decl/emote/drool, /decl/emote/moan,
+		/decl/emote/shake, /decl/emote/shiver, /decl/emote/twitch,
+		/decl/emote/vocal/choke, /decl/emote/vocal/gasp, /decl/emote/vocal/whimper
+	)
 
 // Returns an associative list of emotes by their key, which is shared between all mobs of the same type.
 /mob/living/proc/get_emotes()
@@ -32,10 +39,6 @@
 		custom_emote(message_type, message)
 		return TRUE
 
-	var/list/emotes = get_emotes()
-	if(!length(emotes))
-		return FALSE
-
 	if(act == "help")
 		show_emote_help()
 		return TRUE
@@ -49,9 +52,10 @@
 	if(findtext(act, "s", -1) && !findtext(act, "_", -2)) // Removes ending s's unless they are prefixed with a '_'.
 		act = copytext(act, 1, -1)
 
-	var/decl/emote/emote = emotes[act]
+	var/decl/emote/emote = get_emotes()[act]
 	if(isnull(emote) || !emote.can_use_emote(src))
-		to_chat(src, SPAN_INFO("Unusable emote '[act]'. Say *help for a list."))
+		if(usr == src) // Don't tell mobs about emotes that they didn't try to use themselves.
+			to_chat(src, SPAN_INFO("Unusable emote '[act]'. Say *help for a list."))
 		return FALSE
 
 	on_emote(emote.key)

@@ -2,6 +2,8 @@
 	name = "Construct"
 	icon = 'icons/mob/simple/construct.dmi'
 
+	death_message = "collapses in a shattered heap."
+
 	speak_emote = list("hisses")
 	emote_hear = list("wails.", "screeches.")
 	response_help = "thinks better of touching"
@@ -39,7 +41,7 @@
 
 /mob/living/simple/construct/death()
 	new /obj/item/ectoplasm(loc)
-	..(null, "collapses in a shattered heap.")
+	..(null)
 	ghostize()
 	qdel(src)
 

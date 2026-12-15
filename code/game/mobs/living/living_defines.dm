@@ -41,6 +41,7 @@
 	var/tod = null // Time of death
 	var/update_slimes = 1
 	var/silent = null 		//Can't talk. Value goes down every life proc.
+	var/death_message = "seizes up and falls limp..." // Use get_death_message() to read this, as humans use their species' message instead.
 	var/emote_stat = CONSCIOUS // The worst stat that this mob can have and still use emotes.
 	var/on_fire = 0 //The "Are we on fire?" var
 	var/fire_stacks

@@ -8,6 +8,8 @@
 
 	hud_type = /datum/hud/robot
 
+	death_message = "shudders violently for a moment, then becomes motionless, its eyes slowly darkening."
+
 	mob_bump_flag = ROBOT
 	mob_swap_flags = ROBOT | MONKEY | SLIME | SIMPLE_ANIMAL
 	mob_push_flags = ALLMOBS //trundle trundle

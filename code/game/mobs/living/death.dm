@@ -1,9 +1,13 @@
-/mob/living/proc/death(gibbed, deathmessage = "seizes up and falls limp...")
+// Returns the text that goes after the mob's name when it dies.
+/mob/living/proc/get_death_message()
+	return death_message
+
+/mob/living/proc/death(gibbed)
 	if(stat == DEAD)
 		return 0
 
 	if(!gibbed)
-		visible_message("<b>\The [name]</b> [deathmessage]")
+		visible_message("<b>\The [name]</b> [get_death_message()]")
 
 	stat = DEAD
 	dizziness = 0

@@ -1,9 +1,9 @@
-/mob/living/silicon/death(gibbed, deathmessage)
+/mob/living/silicon/death(gibbed)
 	if(in_contents_of(/obj/machinery/recharge_station))//exit the recharge station
 		var/obj/machinery/recharge_station/charger = loc
 		charger.go_out()
 	remove_silicon_verbs()
-	return ..(gibbed, deathmessage)
+	return ..(gibbed)
 
 /mob/living/silicon/gib()
 	. = ..("gibbed-r")

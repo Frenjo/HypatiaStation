@@ -16,6 +16,8 @@
 	maxHealth = 250
 	health = 250
 
+	death_message = "is hacked into pieces!"
+
 	pixel_x = -16
 
 	harm_intent_damage = 5
@@ -46,6 +48,6 @@
 			L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))
 
 /mob/living/simple/hostile/tree/death()
-	..(null, "is hacked into pieces!")
+	..(null)
 	new /obj/item/stack/sheet/wood(loc)
 	qdel(src)

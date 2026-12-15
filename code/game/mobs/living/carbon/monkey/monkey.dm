@@ -10,6 +10,8 @@
 
 	hud_type = /datum/hud/monkey
 
+	death_message = "lets out a faint chimper as it collapses and stops moving..."
+
 	mob_swap_flags = MONKEY|SLIME|SIMPLE_ANIMAL
 	mob_push_flags = MONKEY|SLIME|SIMPLE_ANIMAL|ALIEN
 
