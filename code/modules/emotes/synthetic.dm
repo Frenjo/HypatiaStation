@@ -1,5 +1,10 @@
 /decl/emote/synthetic/can_use_emote(mob/user)
-	return issilicon(user) || (ishuman(user) && user:species == SPECIES_MACHINE)
+	if(issilicon(user))
+		return TRUE
+	if(!ishuman(user))
+		return FALSE
+	var/mob/living/carbon/human/H = user
+	return H.species?.name == SPECIES_MACHINE
 
 /decl/emote/synthetic/beep
 	key = "beep"
@@ -36,6 +41,10 @@
 
 	sound_path = 'sound/machines/chime.ogg'
 	sound_volume = 50
+
+/decl/emote/synthetic/deathgasp
+	key = "deathgasp"
+	message = " shudders violently for a moment, then becomes motionless, its eyes slowly darkening."
 
 /decl/emote/synthetic/halt
 	key = "halt"

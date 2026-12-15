@@ -5,49 +5,79 @@
 	var/key = ""
 	var/message = ""
 	var/message_type = EMOTE_VISIBLE
+
 	var/accepts_target = FALSE
+	var/target_preposition = "at" // Goes between the message and the target's name, IE "glares at [target]."
 
 	var/sound_path = null
 	var/sound_volume = 100
 	var/sound_variance = FALSE
 
-	var/check_muzzle = FALSE
-	var/message_muzzle = ""
-	var/check_miming = FALSE
-	var/message_miming = ""
+	var/maximum_stat = CONSCIOUS // The worst stat a mob can have and still use the emote.
+	var/check_restrained = FALSE // If TRUE, restrained mobs can't use the emote.
+	var/check_buckled = FALSE // If TRUE, buckled mobs can't use the emote.
 
+	var/check_muzzle = FALSE
+	var/message_muzzle = "" // If this is empty, muzzled mobs can't use the emote.
+	var/check_miming = FALSE
+	var/message_miming = "" // If this is empty, the normal message is used.
+
+// Returns TRUE if this type of mob has access to the emote.
 /decl/emote/proc/can_use_emote(mob/user)
 	return TRUE
 
-/decl/emote/proc/get_emote_message(mob/user, param)
-	if(check_miming && ishuman(user) && user:miming)
-		message_type = EMOTE_VISIBLE
-		return message_miming ? message_miming : message
+// Returns TRUE if the mob's current condition allows it to perform the emote.
+/decl/emote/proc/can_perform_emote(mob/user)
+	if(user.stat > maximum_stat)
+		return FALSE
+	if(check_restrained && user.restrained())
+		return FALSE
+	if(check_buckled && isnotnull(user.buckled))
+		return FALSE
+	return TRUE
 
-	if(check_muzzle && iscarbon(user) && istype(user:wear_mask, /obj/item/clothing/mask/muzzle))
-		message_type = EMOTE_AUDIBLE
+/decl/emote/proc/is_miming(mob/user)
+	if(!check_miming || !ishuman(user))
+		return FALSE
+	var/mob/living/carbon/human/H = user
+	return H.miming
+
+/decl/emote/proc/is_muzzled(mob/user)
+	return check_muzzle && istype(user.wear_mask, /obj/item/clothing/mask/muzzle)
+
+/decl/emote/proc/get_message_type(mob/user)
+	if(is_miming(user))
+		return EMOTE_VISIBLE
+	if(is_muzzled(user))
+		return EMOTE_AUDIBLE
+	return message_type
+
+// Returns the text that goes after the mob's name. Nothing happens if this is empty.
+/decl/emote/proc/get_emote_message(mob/user, param)
+	if(is_miming(user))
+		return message_miming ? message_miming : message
+	if(is_muzzled(user))
 		return message_muzzle
 
 	if(accepts_target && param)
-		var/mob/target = null
-		for(var/mob/possible_target in view(null, user))
-			if(param == possible_target.name)
-				target = possible_target
-				break
-		if(isnotnull(target))
-			var/new_message = copytext(message, 1, -1)
-			new_message += " at [target][copytext(message, -1, 0)]"
-			return new_message
+		for(var/mob/target in view(null, user))
+			if(param == target.name)
+				return "[copytext(message, 1, -1)] [target_preposition] [target][copytext(message, -1)]"
 
 	return message
 
+// Returns TRUE if the emote was performed.
 /decl/emote/proc/do_emote(mob/user, param)
-	if(!can_use_emote(user))
-		return
-	if(isliving(user) && user:stat != CONSCIOUS)
-		return
+	if(!can_use_emote(user) || !can_perform_emote(user))
+		return FALSE
 
-	var/output_message = "<B>[user]</B>[get_emote_message(user, param)]"
+	var/emote_message = get_emote_message(user, param)
+	if(!emote_message)
+		return FALSE
+
+	var/output_message = "<B>[user]</B>[emote_message]"
+	if(isnotnull(user.client))
+		log_emote("[user.name]/[user.key] : [output_message]")
 
 	for_no_type_check(var/mob/M, GLOBL.dead_mob_list)
 		if(isnull(M.client) || isnewplayer(M))
@@ -55,12 +85,14 @@
 		if(M.stat == DEAD && (M.client.prefs.toggles & CHAT_GHOSTSIGHT) && !(M in viewers(user, null)))
 			M.show_message(output_message)
 
-	if(message_type & EMOTE_VISIBLE)
+	var/output_type = get_message_type(user)
+	if(output_type & EMOTE_VISIBLE)
 		for(var/mob/O in get_mobs_in_view(world.view, user))
-			O.show_message(output_message, message_type)
-	else if(message_type & EMOTE_AUDIBLE)
+			O.show_message(output_message, output_type)
+	else if(output_type & EMOTE_AUDIBLE)
 		for(var/mob/O in (hearers(user.loc, null) | get_mobs_in_view(world.view, user)))
-			O.show_message(output_message, message_type)
+			O.show_message(output_message, output_type)
 
 	if(isnotnull(sound_path))
 		playsound(user, sound_path, sound_volume, sound_variance)
+	return TRUE

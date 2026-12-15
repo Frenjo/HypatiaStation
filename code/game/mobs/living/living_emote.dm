@@ -1,0 +1,63 @@
+// Returns a list of the /decl/emote typepaths that this type of mob can use.
+// This is only called once per type, so it can't depend on anything that differs between mobs of the same type.
+/mob/living/proc/get_emote_paths()
+	return list()
+
+// Returns an associative list of emotes by their key, which is shared between all mobs of the same type.
+/mob/living/proc/get_emotes()
+	var/static/list/emotes_by_type = list()
+
+	. = emotes_by_type[type]
+	if(isnull(.))
+		. = list()
+		for(var/emote_path in get_emote_paths())
+			var/decl/emote/emote = GET_DECL_INSTANCE(emote_path)
+			.[emote.key] = emote
+		emotes_by_type[type] = .
+
+// Returns TRUE if the emote was handled.
+/mob/living/emote(act, message_type = 1, message = null)
+	if(act == "me" || act == "custom")
+		if(stat || silent)
+			return TRUE
+		if(isnotnull(client) && (client.prefs.muted & MUTE_IC))
+			FEEDBACK_IC_MUTED(src)
+			return TRUE
+		if(act == "me" && (!message || client?.handle_spam_prevention(message, MUTE_IC)))
+			return TRUE
+		custom_emote(message_type, message)
+		return TRUE
+
+	var/list/emotes = get_emotes()
+	if(!length(emotes))
+		return FALSE
+
+	if(act == "help")
+		show_emote_help()
+		return TRUE
+
+	var/param = null
+	var/separator = findtext(act, "-")
+	if(separator)
+		param = copytext(act, separator + 1)
+		act = copytext(act, 1, separator)
+
+	if(findtext(act, "s", -1) && !findtext(act, "_", -2)) // Removes ending s's unless they are prefixed with a '_'.
+		act = copytext(act, 1, -1)
+
+	var/decl/emote/emote = emotes[act]
+	if(isnull(emote) || !emote.can_use_emote(src))
+		to_chat(src, SPAN_INFO("Unusable emote '[act]'. Say *help for a list."))
+		return FALSE
+
+	emote.do_emote(src, param)
+	return TRUE
+
+/mob/living/proc/show_emote_help()
+	var/list/emotes = get_emotes()
+	var/list/keys = list()
+	for(var/key in emotes)
+		var/decl/emote/emote = emotes[key]
+		if(emote.can_use_emote(src))
+			keys.Add(emote.accepts_target ? "[key]-(none)/mob" : key)
+	to_chat(src, jointext(keys, ", "))
