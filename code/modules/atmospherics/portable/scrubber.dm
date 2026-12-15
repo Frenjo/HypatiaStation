@@ -158,25 +158,26 @@ Power regulator: <A href='byond://?src=\ref[src];volume_adj=-1000'>-</A> <A href
 	else
 		icon_state = "scrubber:0"
 
-/obj/machinery/portable_atmospherics/scrubber/huge/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
+/obj/machinery/portable_atmospherics/scrubber/huge/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
 		if(on)
 			to_chat(user, SPAN_INFO("Turn it off first!"))
-			return
+			return TRUE
 
 		anchored = !anchored
 		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
 		to_chat(user, SPAN_INFO("You [anchored ? "wrench" : "unwrench"] \the [src]."))
+		return TRUE
 
-		return
-	..()
+	return ..()
 
 
 /obj/machinery/portable_atmospherics/scrubber/huge/stationary
 	name = "Stationary Air Scrubber"
 
-/obj/machinery/portable_atmospherics/scrubber/huge/stationary/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
+/obj/machinery/portable_atmospherics/scrubber/huge/stationary/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
 		to_chat(user, SPAN_INFO("The bolts are too tight for you to unscrew!"))
-		return
-	..()
+		return TRUE
+
+	return ..()

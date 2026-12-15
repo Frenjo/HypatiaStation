@@ -200,29 +200,39 @@
 	health = 0
 	healthcheck()
 
-/obj/machinery/portable_atmospherics/canister/attackby(obj/item/W, mob/user)
-	if(!iswrench(W) && !istype(W, /obj/item/tank) && !istype(W, /obj/item/gas_analyser) && !istype(W, /obj/item/pda))
-		visible_message(SPAN_WARNING("[user] hits the [src] with a [W]!"))
+/obj/machinery/portable_atmospherics/canister/attack_tool(obj/item/tool, mob/user)
+	. = ..()
+	if(.)
+		global.PCnanoui.update_uis(src) // Update all NanoUIs attached to src
+
+/obj/machinery/portable_atmospherics/canister/attack_by(obj/item/I, mob/user)
+	// Cyborgs can refill their jetpacks from canisters.
+	if(isrobot(user) && istype(I, /obj/item/tank/jetpack))
+		var/obj/item/tank/jetpack/jetpack = I
+		var/datum/gas_mixture/jetpack_air = jetpack.air_contents
+		var/env_pressure = jetpack_air.return_pressure()
+		// Can not have a pressure delta that would cause environment pressure > tank pressure.
+		var/pressure_delta = min(10 * ONE_ATMOSPHERE - env_pressure, (air_contents.return_pressure() - env_pressure) / 2)
+		if((air_contents.temperature > 0) && (pressure_delta > 0))
+			var/transfer_moles = pressure_delta * jetpack_air.volume / (air_contents.temperature * R_IDEAL_GAS_EQUATION)
+			jetpack_air.merge(air_contents.remove(transfer_moles))
+			to_chat(user, "You pulse-pressurize your jetpack from the tank.")
+		return TRUE
+
+	. = ..()
+	if(.)
+		global.PCnanoui.update_uis(src) // Update all NanoUIs attached to src
+
+/obj/machinery/portable_atmospherics/canister/attack_weapon(obj/item/W, mob/user)
+	if(istype(W, /obj/item/pda)) // Leaves PDAs free to scan the canister.
+		return FALSE
+
+	. = ..()
+	if(.)
 		health -= W.force
 		add_fingerprint(user)
 		healthcheck()
-
-	if(isrobot(user) && istype(W, /obj/item/tank/jetpack))
-		var/datum/gas_mixture/thejetpack = W:air_contents
-		var/env_pressure = thejetpack.return_pressure()
-		var/pressure_delta = min(10 * ONE_ATMOSPHERE - env_pressure, (air_contents.return_pressure() - env_pressure) / 2)
-		//Can not have a pressure delta that would cause environment pressure > tank pressure
-		var/transfer_moles = 0
-		if((air_contents.temperature > 0) && (pressure_delta > 0))
-			transfer_moles = pressure_delta * thejetpack.volume / (air_contents.temperature * R_IDEAL_GAS_EQUATION)//Actually transfer the gas
-			var/datum/gas_mixture/removed = air_contents.remove(transfer_moles)
-			thejetpack.merge(removed)
-			to_chat(user, "You pulse-pressurize your jetpack from the tank.")
-		return
-
-	..()
-
-	global.PCnanoui.update_uis(src) // Update all NanoUIs attached to src
+		global.PCnanoui.update_uis(src) // Update all NanoUIs attached to src
 
 /obj/machinery/portable_atmospherics/canister/attack_ai(mob/user)
 	return attack_hand(user)

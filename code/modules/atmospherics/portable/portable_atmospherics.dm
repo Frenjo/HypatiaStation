@@ -86,35 +86,35 @@
 	if(istype(tool, /obj/item/gas_analyser))
 		atmos_scan(tool, user, src)
 		return TRUE
-	return ..()
 
-/obj/machinery/portable_atmospherics/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/tank) && !destroyed)
-		if(isnotnull(holding))
-			return
-		var/obj/item/tank/T = W
-		user.drop_item()
-		T.forceMove(src)
-		holding = T
-		update_icon()
-		return
-
-	else if(iswrench(W))
+	if(iswrench(tool))
 		if(isnotnull(connected_port))
 			disconnect()
 			to_chat(user, SPAN_INFO("You disconnect [name] from the port."))
 			update_icon()
-			return
-		else
-			var/obj/machinery/atmospherics/unary/portables_connector/possible_port = locate(/obj/machinery/atmospherics/unary/portables_connector/) in loc
-			if(isnotnull(possible_port))
-				if(connect(possible_port))
-					to_chat(user, SPAN_INFO("You connect [name] to the port."))
-					update_icon()
-					return
-				else
-					to_chat(user, SPAN_INFO("[name] failed to connect to the port."))
-					return
-			else
-				to_chat(user, SPAN_INFO("Nothing happens."))
-				return
+			return TRUE
+
+		var/obj/machinery/atmospherics/unary/portables_connector/possible_port = locate() in loc
+		if(isnull(possible_port))
+			to_chat(user, SPAN_INFO("Nothing happens."))
+			return TRUE
+		if(!connect(possible_port))
+			to_chat(user, SPAN_INFO("[name] failed to connect to the port."))
+			return TRUE
+		to_chat(user, SPAN_INFO("You connect [name] to the port."))
+		update_icon()
+		return TRUE
+
+	return ..()
+
+/obj/machinery/portable_atmospherics/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/tank) && !destroyed)
+		if(isnotnull(holding))
+			return TRUE
+		user.drop_item()
+		I.forceMove(src)
+		holding = I
+		update_icon()
+		return TRUE
+
+	return ..()
