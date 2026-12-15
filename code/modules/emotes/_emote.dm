@@ -5,9 +5,11 @@
 	var/key = ""
 	var/message = ""
 	var/message_type = EMOTE_VISIBLE
+	var/message_self = "" // If set, this is also sent to the user.
 
 	var/accepts_target = FALSE
 	var/target_preposition = "at" // Goes between the message and the target's name, IE "glares at [target]."
+	var/parameter_hint = "" // Shown after the key in *help for emotes that take something other than a target, IE "-#".
 
 	var/sound_path = null
 	var/sound_volume = 100
@@ -66,6 +68,10 @@
 
 	return message
 
+// Returns the full text that gets shown to everyone.
+/decl/emote/proc/get_output_message(mob/user, emote_message)
+	return "<B>\The [user]</B>[emote_message]"
+
 // Returns TRUE if the emote was performed.
 /decl/emote/proc/do_emote(mob/user, param)
 	if(!can_use_emote(user) || !can_perform_emote(user))
@@ -75,15 +81,19 @@
 	if(!emote_message)
 		return FALSE
 
-	var/output_message = "<B>[user]</B>[emote_message]"
+	if(message_self)
+		to_chat(user, message_self)
+
+	var/output_message = get_output_message(user, emote_message)
+	// Only logs emotes from players and shows them to distant ghosts, otherwise both would be flooded by monkeys and slimes.
 	if(isnotnull(user.client))
 		log_emote("[user.name]/[user.key] : [output_message]")
 
-	for_no_type_check(var/mob/M, GLOBL.dead_mob_list)
-		if(isnull(M.client) || isnewplayer(M))
-			continue //skip monkeys, leavers and new players
-		if(M.stat == DEAD && (M.client.prefs.toggles & CHAT_GHOSTSIGHT) && !(M in viewers(user, null)))
-			M.show_message(output_message)
+		for_no_type_check(var/mob/M, GLOBL.dead_mob_list)
+			if(isnull(M.client) || isnewplayer(M))
+				continue // Skip leavers and new players.
+			if(M.stat == DEAD && (M.client.prefs.toggles & CHAT_GHOSTSIGHT) && !(M in viewers(user, null)))
+				M.show_message(output_message)
 
 	var/output_type = get_message_type(user)
 	if(output_type & EMOTE_VISIBLE)

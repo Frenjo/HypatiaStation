@@ -59,5 +59,5 @@
 	for(var/key in emotes)
 		var/decl/emote/emote = emotes[key]
 		if(emote.can_use_emote(src))
-			keys.Add(emote.accepts_target ? "[key]-(none)/mob" : key)
+			keys.Add("[key][emote.accepts_target ? "-(none)/mob" : emote.parameter_hint]")
 	to_chat(src, jointext(keys, ", "))
