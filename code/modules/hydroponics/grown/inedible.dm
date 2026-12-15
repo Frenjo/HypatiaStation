@@ -56,10 +56,11 @@
 	seed = /obj/item/seeds/towercap
 	attack_verb = list("bashed", "battered", "bludgeoned", "whacked")
 
-/obj/item/grown/log/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/circular_saw) || istype(W, /obj/item/hatchet) \
-	|| (istype(W, /obj/item/twohanded/fireaxe) && W:wielded) \
-	|| istype(W, /obj/item/melee/energy))
+/obj/item/grown/log/attack_by(obj/item/I, mob/user)
+	var/obj/item/twohanded/fireaxe/axe = I
+	if(istype(I, /obj/item/circular_saw) || istype(I, /obj/item/hatchet) \
+	|| (istype(axe) && axe.wielded) \
+	|| istype(I, /obj/item/melee/energy))
 		to_chat(user, SPAN_NOTICE("You make planks out of \the [src]!"))
 		for(var/i = 0, i < 2, i++)
 			var/obj/item/stack/sheet/wood/NG = new(user.loc)
@@ -69,9 +70,11 @@
 				if(G.amount >= G.max_amount)
 					continue
 				NG.handle_attack(G, user)
-				to_chat(usr, "You add the newly-formed wood to the stack. It now contains [NG.amount] planks.")
+				to_chat(user, "You add the newly-formed wood to the stack. It now contains [NG.amount] planks.")
 		qdel(src)
-		return
+		return TRUE
+
+	return ..()
 
 /*
  * Kudzu

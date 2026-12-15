@@ -2419,14 +2419,6 @@
 	bitesize = 2
 
 // potato + knife = raw sticks
-/obj/item/reagent_holder/food/snacks/grown/potato/attackby(obj/item/W, mob/user)
-	if(istype(W,/obj/item/kitchen/utensil/knife))
-		new /obj/item/reagent_holder/food/snacks/rawsticks(src)
-		to_chat(user, SPAN_INFO("You cut \the [src]."))
-		qdel(src)
-	else
-		..()
-
 /obj/item/reagent_holder/food/snacks/rawsticks
 	name = "raw potato sticks"
 	desc = "Raw fries, not very tasty."

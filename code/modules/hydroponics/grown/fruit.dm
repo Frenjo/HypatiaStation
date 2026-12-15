@@ -14,10 +14,10 @@
 	reagents.add_reagent(/datum/reagent/capsaicin, 3 + round(potency / 5, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
-/obj/item/reagent_holder/food/snacks/grown/chili/attackby(obj/item/O, mob/user)
-	. = ..()
-	if(istype(O, /obj/item/plant_analyser))
-		to_chat(user, SPAN_INFO("- Capsaicin: <i>[reagents.get_reagent_amount(/datum/reagent/capsaicin)]%</i>"))
+/obj/item/reagent_holder/food/snacks/grown/chili/get_analyser_details()
+	return list(
+		SPAN_INFO("- Capsaicin: <i>[reagents.get_reagent_amount(/datum/reagent/capsaicin)]%</i>")
+	)
 
 /*
  * Ice Pepper
@@ -36,10 +36,10 @@
 	reagents.add_reagent(/datum/reagent/frostoil, 3 + round(potency / 5, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
-/obj/item/reagent_holder/food/snacks/grown/icepepper/attackby(obj/item/O, mob/user)
-	. = ..()
-	if(istype(O, /obj/item/plant_analyser))
-		to_chat(user, SPAN_INFO("- Frostoil: <i>[reagents.get_reagent_amount(/datum/reagent/frostoil)]%</i>"))
+/obj/item/reagent_holder/food/snacks/grown/icepepper/get_analyser_details()
+	return list(
+		SPAN_INFO("- Frostoil: <i>[reagents.get_reagent_amount(/datum/reagent/frostoil)]%</i>")
+	)
 
 /*
  * Grape
@@ -281,15 +281,16 @@
 	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 6), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
-/obj/item/reagent_holder/food/snacks/grown/pumpkin/attackby(obj/item/W, mob/user)
-	..()
-	if(istype(W, /obj/item/circular_saw) || istype(W, /obj/item/hatchet) \
-	|| istype(W, /obj/item/twohanded/fireaxe) || istype(W, /obj/item/kitchen/utensil/knife) \
-	|| istype(W, /obj/item/kitchenknife) || istype(W, /obj/item/melee/energy))
+/obj/item/reagent_holder/food/snacks/grown/pumpkin/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/circular_saw) || istype(I, /obj/item/hatchet) \
+	|| istype(I, /obj/item/twohanded/fireaxe) || istype(I, /obj/item/kitchen/utensil/knife) \
+	|| istype(I, /obj/item/kitchenknife) || istype(I, /obj/item/melee/energy))
 		user.show_message(SPAN_NOTICE("You carve a face into [src]!"), 1)
-		new /obj/item/clothing/head/pumpkinhead (user.loc)
+		new /obj/item/clothing/head/pumpkinhead(user.loc)
 		qdel(src)
-		return
+		return TRUE
+
+	return ..()
 
 /*
  * Lime

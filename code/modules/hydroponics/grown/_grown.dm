@@ -44,12 +44,22 @@
 		output += SPAN_INFO("- Production speed: <i>[production]</i>")
 		output += SPAN_INFO("- Endurance: <i>[endurance]</i>")
 		output += SPAN_INFO("- Healing properties: <i>[reagents.get_reagent_amount(/datum/reagent/nutriment)]</i>")
+		output += get_analyser_details()
 		output += SPAN_INFO_B("*---------*")
 
 		var/joined_output = jointext(output, "<br>")
 		user.show_message("<div class='examine'>[joined_output]</div>", 1)
 		return TRUE
 	return ..()
+
+/*
+ * get_analyser_details()
+ *
+ * Returns a list of extra lines to show when scanned with a plant analyser.
+ * Overridden on subtypes to report their notable reagents.
+ */
+/obj/item/reagent_holder/food/snacks/grown/proc/get_analyser_details()
+	return list()
 
 	/*if (istype(O, /obj/item/storage/bag/plants))
 		var/obj/item/plantbag/S = O
