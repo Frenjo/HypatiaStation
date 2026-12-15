@@ -419,6 +419,7 @@
 #include "code\game\datums\spells\turf_teleport.dm"
 #include "code\game\datums\spells\wizard.dm"
 #include "code\game\datums\wires\_wires.dm"
+#include "code\game\datums\wires\alarm.dm"
 #include "code\game\datums\wires\apc.dm"
 #include "code\game\datums\wires\autolathe.dm"
 #include "code\game\datums\wires\camera.dm"

@@ -3,11 +3,12 @@
  *
  * Moved here because they're used in several places.
  */
-#define AIR_ALARM_WIRE_IDSCAN 1
-#define AIR_ALARM_WIRE_POWER 2
-#define AIR_ALARM_WIRE_SYPHON 3
-#define AIR_ALARM_WIRE_AI_CONTROL 4
-#define AIR_ALARM_WIRE_AALARM 5
+// Wire flags for /datum/wires/alarm.
+#define AIR_ALARM_WIRE_IDSCAN BITFLAG(0)
+#define AIR_ALARM_WIRE_POWER BITFLAG(1)
+#define AIR_ALARM_WIRE_SYPHON BITFLAG(2)
+#define AIR_ALARM_WIRE_AI_CONTROL BITFLAG(3)
+#define AIR_ALARM_WIRE_AALARM BITFLAG(4)
 
 #define AIR_ALARM_SCREEN_MAIN 1
 #define AIR_ALARM_SCREEN_VENT 2

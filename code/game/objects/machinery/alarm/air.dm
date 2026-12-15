@@ -1,23 +1,3 @@
-/proc/RandomAAlarmWires()
-	//to make this not randomize the wires, just set index to 1 and increment it in the flag for loop (after doing everything else).
-	var/list/AAlarmwires = list(0, 0, 0, 0, 0)
-	AAlarmIndexToFlag = list(0, 0, 0, 0, 0)
-	AAlarmIndexToWireColor = list(0, 0, 0, 0, 0)
-	AAlarmWireColorToIndex = list(0, 0, 0, 0, 0)
-	var/flagIndex = 1
-	for(var/flag = 1, flag < 32, flag += flag)
-		var/valid = 0
-		while(!valid)
-			var/colorIndex = rand(1, 5)
-			if(AAlarmwires[colorIndex] == 0)
-				valid = 1
-				AAlarmwires[colorIndex] = flag
-				AAlarmIndexToFlag[flagIndex] = flag
-				AAlarmIndexToWireColor[flagIndex] = colorIndex
-				AAlarmWireColorToIndex[colorIndex] = flagIndex
-		flagIndex += 1
-	return AAlarmwires
-
 /*
  * AIR ALARM CIRCUIT
  * Just an object used in constructing air alarms.
@@ -63,7 +43,7 @@
 	var/locked = TRUE
 	var/wiresexposed = FALSE // If it's been screwdrivered open.
 	var/aidisabled = FALSE
-	var/AAlarmwires = 31
+	var/datum/wires/alarm/wires = null
 	var/shorted = FALSE
 
 	var/static/list/available_modes = list(
@@ -108,6 +88,7 @@
 
 /obj/machinery/air_alarm/New(loc, dir, building = 0)
 	. = ..()
+	wires = new /datum/wires/alarm(src)
 	mode = GET_DECL_INSTANCE(/decl/air_alarm_mode/scrubbing) // Sets the alarm to scrubbing by default.
 	if(building)
 		if(isnotnull(loc))
@@ -132,6 +113,7 @@
 /obj/machinery/air_alarm/Destroy()
 	unregister_radio(src, frequency)
 	radio_connection = null
+	QDEL_NULL(wires)
 	return ..()
 
 /obj/machinery/air_alarm/proc/first_run()
@@ -453,113 +435,6 @@
 					E:air_locked = null
 					E.update_icon()*/
 
-///////////
-//HACKING//
-///////////
-/obj/machinery/air_alarm/proc/isWireColorCut(wireColor)
-	var/wireFlag = AAlarmWireColorToFlag[wireColor]
-	return ((AAlarmwires & wireFlag) == 0)
-
-/obj/machinery/air_alarm/proc/isWireCut(wireIndex)
-	var/wireFlag = AAlarmIndexToFlag[wireIndex]
-	return ((AAlarmwires & wireFlag) == 0)
-
-/obj/machinery/air_alarm/proc/allWiresCut()
-	var/i = 1
-	while(i <= 5)
-		if(AAlarmwires & AAlarmIndexToFlag[i])
-			return 0
-		i++
-	return 1
-
-/obj/machinery/air_alarm/proc/cut(wireColor)
-	var/wireFlag = AAlarmWireColorToFlag[wireColor]
-	var/wireIndex = AAlarmWireColorToIndex[wireColor]
-	AAlarmwires &= ~wireFlag
-	switch(wireIndex)
-		if(AIR_ALARM_WIRE_IDSCAN)
-			locked = TRUE
-
-		if(AIR_ALARM_WIRE_POWER)
-			shock(usr, 50)
-			shorted = TRUE
-			update_icon()
-
-		if(AIR_ALARM_WIRE_AI_CONTROL)
-			if(!aidisabled)
-				aidisabled = TRUE
-
-		if(AIR_ALARM_WIRE_SYPHON)
-			apply_mode(/decl/air_alarm_mode/panic)
-
-		if(AIR_ALARM_WIRE_AALARM)
-			if(alarm_area.trigger_alert(ALERT_ATMOS, 2, src))
-				apply_danger_level(2)
-			spawn(1)
-				updateUsrDialog()
-			update_icon()
-
-	updateDialog()
-
-/obj/machinery/air_alarm/proc/mend(wireColor)
-	var/wireFlag = AAlarmWireColorToFlag[wireColor]
-	var/wireIndex = AAlarmWireColorToIndex[wireColor] //not used in this function
-	AAlarmwires |= wireFlag
-	switch(wireIndex)
-		if(AIR_ALARM_WIRE_IDSCAN)
-
-		if(AIR_ALARM_WIRE_POWER)
-			shorted = FALSE
-			shock(usr, 50)
-			update_icon()
-
-		if(AIR_ALARM_WIRE_AI_CONTROL)
-			if(aidisabled)
-				aidisabled = FALSE
-
-	updateDialog()
-
-/obj/machinery/air_alarm/proc/pulse(wireColor)
-	//var/wireFlag = AAlarmWireColorToFlag[wireColor] //not used in this function
-	var/wireIndex = AAlarmWireColorToIndex[wireColor]
-	switch(wireIndex)
-		if(AIR_ALARM_WIRE_IDSCAN)			//unlocks for 30 seconds, if you have a better way to hack I'm all ears
-			locked = FALSE
-			spawn(300)
-				locked = TRUE
-
-		if(AIR_ALARM_WIRE_POWER)
-			if(!shorted)
-				shorted = TRUE
-				update_icon()
-
-			spawn(1200)
-				if(shorted)
-					shorted = FALSE
-					update_icon()
-
-
-		if(AIR_ALARM_WIRE_AI_CONTROL)
-			if(!aidisabled)
-				aidisabled = TRUE
-			updateDialog()
-			spawn(10)
-				if(aidisabled)
-					aidisabled = FALSE
-				updateDialog()
-
-		if(AIR_ALARM_WIRE_SYPHON)
-			apply_mode(/decl/air_alarm_mode/replacement)
-
-		if(AIR_ALARM_WIRE_AALARM)
-			if(alarm_area.trigger_alert(ALERT_ATMOS, 0, src))
-				apply_danger_level(0)
-			spawn(1)
-				updateUsrDialog()
-			update_icon()
-
-	updateDialog()
-
 /obj/machinery/air_alarm/proc/shock(mob/user, prb)
 	if((stat & NOPOWER))		// unpowered, no shock
 		return 0
@@ -570,9 +445,6 @@
 		return 1
 	else
 		return 0
-///////////////
-//END HACKING//
-///////////////
 
 /obj/machinery/air_alarm/attack_ai(mob/user)
 	return interact(user)
@@ -593,7 +465,7 @@
 		if(!issilicon(user))
 			user.machine = null
 			CLOSE_BROWSER(user, "window=air_alarm")
-			CLOSE_BROWSER(user, "window=AAlarmwires")
+			CLOSE_BROWSER(user, "window=wires")
 			return
 
 
@@ -602,30 +474,8 @@
 			CLOSE_BROWSER(user, "window=air_alarm")
 			return
 
-	if(wiresexposed && (!issilicon(user)))
-		var/t1 = "<html><head><title>[alarm_area.name] Air Alarm Wires</title></head><body><B>Access Panel</B><br>\n"
-		var/list/wirecolors = list(
-			"Orange" = 1,
-			"Dark red" = 2,
-			"White" = 3,
-			"Yellow" = 4,
-			"Black" = 5,
-		)
-		for(var/wiredesc in wirecolors)
-			var/is_uncut = AAlarmwires & AAlarmWireColorToFlag[wirecolors[wiredesc]]
-			t1 += "[wiredesc] wire: "
-			if(!is_uncut)
-				t1 += "<a href='byond://?src=\ref[src];AAlarmwires=[wirecolors[wiredesc]]'>Mend</a>"
-
-			else
-				t1 += "<a href='byond://?src=\ref[src];AAlarmwires=[wirecolors[wiredesc]]'>Cut</a> "
-				t1 += "<a href='byond://?src=\ref[src];pulse=[wirecolors[wiredesc]]'>Pulse</a> "
-
-			t1 += "<br>"
-		t1 += "<br>\n[(locked ? "The Air Alarm is locked." : "The Air Alarm is unlocked.")]<br>\n[((shorted || (stat & (NOPOWER|BROKEN))) ? "The Air Alarm is offline." : "The Air Alarm is working properly!")]<br>\n[(aidisabled ? "The 'AI control allowed' light is off." : "The 'AI control allowed' light is on.")]"
-		t1 += "<p><a href='byond://?src=\ref[src];close2=1'>Close</a></p></body></html>"
-		SHOW_BROWSER(user, t1, "window=AAlarmwires")
-		onclose(user, "AAlarmwires")
+	if(wiresexposed && !issilicon(user))
+		wires.Interact(user)
 
 	if(!shorted)
 		SHOW_BROWSER(user, return_text(user),"window=air_alarm")
@@ -899,7 +749,7 @@ table tr:first-child th:first-child { border: none;}
 		if(!issilicon(usr))
 			usr.unset_machine()
 			CLOSE_BROWSER(usr, "window=air_alarm")
-			CLOSE_BROWSER(usr, "window=AAlarmwires")
+			CLOSE_BROWSER(usr, "window=wires")
 			return
 
 	add_fingerprint(usr)
@@ -1004,32 +854,6 @@ table tr:first-child th:first-child { border: none;}
 		else
 			target_temperature = input_temperature + T0C
 
-	if(href_list["AAlarmwires"])
-		var/t1 = text2num(href_list["AAlarmwires"])
-		if(!iswirecutter(usr.get_active_hand()))
-			to_chat(usr, "You need wirecutters!")
-			return
-		if(isWireColorCut(t1))
-			mend(t1)
-		else
-			cut(t1)
-			if(AAlarmwires == 0)
-				to_chat(usr, SPAN_NOTICE("You cut the last of the wires inside [src]."))
-				update_icon()
-				buildstage = 1
-			return
-
-	else if(href_list["pulse"])
-		var/t1 = text2num(href_list["pulse"])
-		if(!ismultitool(usr.get_active_hand()))
-			to_chat(usr, "You need a multitool!")
-			return
-		if(isWireColorCut(t1))
-			to_chat(usr, "You can't pulse a cut wire.")
-			return
-		else
-			pulse(t1)
-
 	updateUsrDialog()
 
 /obj/machinery/air_alarm/attackby(obj/item/W, mob/user)
@@ -1060,7 +884,7 @@ table tr:first-child th:first-child { border: none;}
 					to_chat(user, "It does nothing.")
 					return
 				else
-					if(allowed(usr) && !isWireCut(AIR_ALARM_WIRE_IDSCAN))
+					if(allowed(user) && !wires.IsIndexCut(AIR_ALARM_WIRE_IDSCAN))
 						locked = !locked
 						to_chat(user, SPAN_INFO("You [locked ? "lock" : "unlock"] the Air Alarm interface."))
 						updateUsrDialog()
@@ -1078,6 +902,9 @@ table tr:first-child th:first-child { border: none;}
 				to_chat(user, "You wire \the [src]!")
 				coil.use(5)
 
+				wires.wires_status = 0
+				shorted = FALSE
+				aidisabled = FALSE
 				buildstage = 2
 				update_icon()
 				first_run()
