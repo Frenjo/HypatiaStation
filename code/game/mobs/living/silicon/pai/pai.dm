@@ -215,3 +215,6 @@
 // No binary for pAIs.
 /mob/living/silicon/pai/binarycheck()
 	return 0
+
+/mob/living/silicon/pai/attack_animal(mob/living/attacker)
+	return

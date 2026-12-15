@@ -12,30 +12,13 @@
 		updatehealth()
 	return
 
-/mob/living/carbon/alien/attack_animal(mob/living/M)
-	if(issimple(M))
-		var/mob/living/simple/S = M
-		if(S.melee_damage_upper == 0)
-			S.custom_emote(EMOTE_VISIBLE, "[S.friendly] [src].")
-		else
-			visible_message(SPAN_WARNING("<B>[S]</B> [S.attacktext] [src]!"))
-			var/damage = rand(S.melee_damage_lower, S.melee_damage_upper)
-			switch(M.melee_damage_type)
-				if(BRUTE)
-					adjustBruteLoss(damage)
-				if(BURN)
-					adjustFireLoss(damage)
-				if(TOX)
-					adjustToxLoss(damage)
-				if(OXY)
-					adjustOxyLoss(damage)
-				if(CLONE)
-					adjustCloneLoss(damage)
-				if(HALLOSS)
-					adjustHalLoss(damage)
-			S.attack_log += "\[[time_stamp()]\] <font color='red'>attacked [src.name] ([src.ckey])</font>"
-			src.attack_log += "\[[time_stamp()]\] <font color='orange'>was attacked by [S.name] ([S.ckey])</font>"
-			updatehealth()
+/mob/living/carbon/alien/attack_animal(mob/living/attacker)
+	if(issimple(attacker))
+		return ..()
+
+// Aliens don't play the attack sound.
+/mob/living/carbon/alien/show_animal_attack(mob/living/attacker)
+	visible_message(SPAN_WARNING("<B>[attacker]</B> [attacker.attacktext] [src]!"))
 
 /mob/living/carbon/alien/attack_paw(mob/living/carbon/monkey/M)
 	if(!ismonkey(M))	return//Fix for aliens receiving double messages when attacking other aliens.

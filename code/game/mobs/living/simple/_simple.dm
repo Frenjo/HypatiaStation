@@ -176,30 +176,6 @@
 			new meat_type(src.loc)
 	..(icon_gib, 1)
 
-/mob/living/simple/attack_animal(mob/living/M)
-	if(M.melee_damage_upper == 0)
-		M.custom_emote(EMOTE_VISIBLE, "[M.friendly] [src].")
-	else
-		if(M.attack_sound)
-			playsound(loc, M.attack_sound, 50, 1, 1)
-		visible_message(SPAN_WARNING("<B>[M]</B> [M.attacktext] [src]!"))
-		M.attack_log += "\[[time_stamp()]\] <font color='red'>attacked [src.name] ([src.ckey])</font>"
-		attack_log += "\[[time_stamp()]\] <font color='orange'>was attacked by [M.name] ([M.ckey])</font>"
-		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
-		switch(M.melee_damage_type)
-			if(BRUTE)
-				adjustBruteLoss(damage)
-			if(BURN)
-				adjustFireLoss(damage)
-			if(TOX)
-				adjustToxLoss(damage)
-			if(OXY)
-				adjustOxyLoss(damage)
-			if(CLONE)
-				adjustCloneLoss(damage)
-			if(HALLOSS)
-				adjustHalLoss(damage)
-
 /mob/living/simple/bullet_act(obj/projectile/bullet)
 	if(isnull(bullet))
 		return

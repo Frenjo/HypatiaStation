@@ -2,6 +2,9 @@
 	name = "host brain"
 	real_name = "host brain"
 
+/mob/living/captive_brain/attack_animal(mob/living/attacker)
+	return
+
 /mob/living/captive_brain/say(message)
 	if(src.client)
 		if(client.prefs.muted & MUTE_IC)

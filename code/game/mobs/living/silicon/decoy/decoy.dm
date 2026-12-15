@@ -8,3 +8,6 @@
 /mob/living/silicon/decoy/New()
 	SHOULD_CALL_PARENT(FALSE)
 	return
+
+/mob/living/silicon/decoy/attack_animal(mob/living/attacker)
+	return

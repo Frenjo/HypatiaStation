@@ -60,3 +60,6 @@
 	else
 		canmove = FALSE
 	return canmove
+
+/mob/living/brain/attack_animal(mob/living/attacker)
+	return

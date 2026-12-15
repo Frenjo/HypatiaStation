@@ -269,31 +269,6 @@
 
 		updatehealth()
 
-/mob/living/silicon/robot/attack_animal(mob/living/M)
-	if(M.melee_damage_upper == 0)
-		M.custom_emote(EMOTE_VISIBLE, "[M.friendly] [src].")
-	else
-		if(isnotnull(M.attack_sound))
-			playsound(loc, M.attack_sound, 50, 1, 1)
-		visible_message(SPAN_WARNING("<B>[M]</B> [M.attacktext] [src]!"))
-		M.attack_log += "\[[time_stamp()]\] <font color='red'>attacked [name] ([ckey])</font>"
-		attack_log += "\[[time_stamp()]\] <font color='orange'>was attacked by [M.name] ([M.ckey])</font>"
-		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
-		switch(M.melee_damage_type)
-			if(BRUTE)
-				adjustBruteLoss(damage)
-			if(BURN)
-				adjustFireLoss(damage)
-			if(TOX)
-				adjustToxLoss(damage)
-			if(OXY)
-				adjustOxyLoss(damage)
-			if(CLONE)
-				adjustCloneLoss(damage)
-			if(HALLOSS)
-				adjustHalLoss(damage)
-		updatehealth()
-
 /mob/living/silicon/robot/attack_hand(mob/user)
 	add_fingerprint(user)
 

@@ -242,3 +242,6 @@
 	)
 	to_chat(B, jointext(message, "<br>"))
 	QDEL_IN(G_found, 1 SECOND)
+
+/mob/living/blob/attack_animal(mob/living/attacker)
+	return

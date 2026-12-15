@@ -172,3 +172,27 @@
 
 	//Scale quadratically so that single digit numbers of fire stacks don't burn ridiculously hot.
 	return round(FIRESUIT_MAX_HEAT_PROTECTION_TEMPERATURE * (fire_stacks / FIRE_MAX_FIRESUIT_STACKS) ** 2)
+
+/*
+ * attack_animal()
+ * Called when another mob attacks this one with its natural attack, or is friendly to it if it can't deal any damage.
+ */
+/mob/living/attack_animal(mob/living/attacker)
+	if(attacker.melee_damage_upper == 0)
+		attacker.custom_emote(EMOTE_VISIBLE, "[attacker.friendly] [src].")
+		return
+
+	show_animal_attack(attacker)
+	attacker.attack_log += "\[[time_stamp()]\] <font color='red'>attacked [name] ([ckey])</font>"
+	attack_log += "\[[time_stamp()]\] <font color='orange'>was attacked by [attacker.name] ([attacker.ckey])</font>"
+	take_animal_damage(attacker, rand(attacker.melee_damage_lower, attacker.melee_damage_upper))
+
+// Plays the sound and shows the message for attack_animal().
+/mob/living/proc/show_animal_attack(mob/living/attacker, message = SPAN_WARNING("<B>[attacker]</B> [attacker.attacktext] [src]!"))
+	if(isnotnull(attacker.attack_sound))
+		playsound(loc, attacker.attack_sound, 50, 1, 1)
+	visible_message(message)
+
+// Applies the damage for attack_animal().
+/mob/living/proc/take_animal_damage(mob/living/attacker, damage)
+	apply_damage(damage, attacker.melee_damage_type)
