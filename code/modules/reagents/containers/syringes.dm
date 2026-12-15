@@ -40,12 +40,12 @@
 			return
 	update_icon()
 
-/obj/item/reagent_holder/syringe/attack_hand()
+/obj/item/reagent_holder/syringe/attack_hand(mob/user)
 	..()
 	update_icon()
 
-/obj/item/reagent_holder/syringe/attack_paw()
-	return attack_hand()
+/obj/item/reagent_holder/syringe/attack_paw(mob/user)
+	return attack_hand(user)
 
 /obj/item/reagent_holder/syringe/attackby(obj/item/I, mob/user)
 	return
@@ -284,12 +284,12 @@
 	mode = !mode
 	update_icon()
 
-/obj/item/reagent_holder/ld50_syringe/attack_hand()
+/obj/item/reagent_holder/ld50_syringe/attack_hand(mob/user)
 	..()
 	update_icon()
 
-/obj/item/reagent_holder/ld50_syringe/attack_paw()
-	return attack_hand()
+/obj/item/reagent_holder/ld50_syringe/attack_paw(mob/user)
+	return attack_hand(user)
 
 /obj/item/reagent_holder/ld50_syringe/attackby(obj/item/I, mob/user)
 	return

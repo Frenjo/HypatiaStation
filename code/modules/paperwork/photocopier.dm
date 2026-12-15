@@ -19,9 +19,6 @@
 /obj/machinery/photocopier/attack_ai(mob/user)
 	return attack_hand(user)
 
-/obj/machinery/photocopier/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/photocopier/attack_hand(mob/user)
 	user.set_machine(src)
 

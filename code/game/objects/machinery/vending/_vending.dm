@@ -152,9 +152,6 @@
 
 	return ..()
 
-/obj/machinery/vending/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/vending/attack_ai(mob/user)
 	return attack_hand(user)
 

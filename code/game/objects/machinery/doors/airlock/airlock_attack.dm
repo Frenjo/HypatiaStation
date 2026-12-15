@@ -30,9 +30,6 @@
 	else
 		..(user)
 
-/obj/machinery/door/airlock/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/door/airlock/attack_ai(mob/user)
 	if(!canAIControl())
 		if(canAIHack())

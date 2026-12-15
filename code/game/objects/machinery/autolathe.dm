@@ -169,9 +169,6 @@
 	add_item(I, user)
 	return TRUE
 
-/obj/machinery/autolathe/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/autolathe/attack_hand(mob/user)
 	user.set_machine(src)
 	interact(user)

@@ -87,9 +87,6 @@
 	else
 		src.toggle(user)
 
-/obj/structure/closet/secure/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/structure/closet/secure/update_icon()//Putting the welded stuff in updateicon() so it's easy to overwrite for special cases (Fridges, cabinets, and whatnot)
 	cut_overlays()
 	if(!opened)

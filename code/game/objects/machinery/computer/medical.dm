@@ -21,9 +21,6 @@
 /obj/machinery/computer/med_data/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/computer/med_data/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/computer/med_data/attack_hand(mob/user)
 	if(..())
 		return

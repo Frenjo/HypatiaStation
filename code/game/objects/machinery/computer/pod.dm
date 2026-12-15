@@ -108,10 +108,6 @@
 	return attack_hand(user)
 
 
-/obj/machinery/computer/pod/attack_paw(mob/user)
-	return attack_hand(user)
-
-
 /obj/machinery/computer/pod/attack_hand(mob/user)
 	if(..())
 		return

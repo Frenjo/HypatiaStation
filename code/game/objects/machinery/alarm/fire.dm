@@ -92,9 +92,6 @@
 /obj/machinery/fire_alarm/bullet_act(BLAH)
 	return alarm()
 
-/obj/machinery/fire_alarm/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/fire_alarm/emp_act(severity)
 	if(prob(50 / severity))
 		alarm()

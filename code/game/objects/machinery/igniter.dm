@@ -144,9 +144,6 @@
 /obj/machinery/ignition_switch/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/ignition_switch/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/ignition_switch/attackby(obj/item/W, mob/user)
 	return src.attack_hand(user)
 

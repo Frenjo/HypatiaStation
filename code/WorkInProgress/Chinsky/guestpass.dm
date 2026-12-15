@@ -67,9 +67,6 @@
 /obj/machinery/computer/guestpass/attack_ai(mob/user as mob)
 	return attack_hand(user)
 
-/obj/machinery/computer/guestpass/attack_paw(mob/user as mob)
-	return attack_hand(user)
-
 /obj/machinery/computer/guestpass/attack_hand(mob/user as mob)
 	if(..())
 		return

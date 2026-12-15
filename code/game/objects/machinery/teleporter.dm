@@ -60,9 +60,6 @@
 
 	return
 
-/obj/machinery/computer/teleporter/attack_paw()
-	src.attack_hand()
-
 /obj/machinery/teleporter/station/attack_ai()
 	src.attack_hand()
 
@@ -280,9 +277,6 @@
 	var/engaged = 0
 
 /obj/machinery/teleporter/station/attackby(obj/item/W)
-	src.attack_hand()
-
-/obj/machinery/teleporter/station/attack_paw()
 	src.attack_hand()
 
 /obj/machinery/teleporter/station/attack_ai()

@@ -29,9 +29,6 @@
 /obj/machinery/computer/disease_splicer/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/computer/disease_splicer/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/computer/disease_splicer/attack_hand(mob/user)
 	if(..())
 		return

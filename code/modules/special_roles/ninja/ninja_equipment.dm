@@ -1577,15 +1577,15 @@ It is possible to destroy the net by the occupant or someone else.
 	..()
 	return
 
-/obj/effect/energy_net/attack_hand()
-	if(MUTATION_HULK in usr.mutations)
-		usr.visible_message(
-			SPAN_WARNING("[usr] rips the energy net apart!"),
+/obj/effect/energy_net/attack_hand(mob/user)
+	if(MUTATION_HULK in user.mutations)
+		user.visible_message(
+			SPAN_WARNING("[user] rips the energy net apart!"),
 			SPAN_INFO("You easily destroy the energy net.")
 		)
 		health -= 50
-	else if(ishuman(usr))
-		var/mob/living/carbon/human/H = usr
+	else if(ishuman(user))
+		var/mob/living/carbon/human/H = user
 		if(H.species.can_shred(H))
 			H.visible_message(
 				SPAN_WARNING("[H] claws at the energy net!"),
@@ -1601,8 +1601,8 @@ It is possible to destroy the net by the occupant or someone else.
 	healthcheck()
 	return
 
-/obj/effect/energy_net/attack_paw()
-	return attack_hand()
+/obj/effect/energy_net/attack_paw(mob/user)
+	return attack_hand(user)
 
 /obj/effect/energy_net/attackby(obj/item/W, mob/user)
 	var/aforce = W.force

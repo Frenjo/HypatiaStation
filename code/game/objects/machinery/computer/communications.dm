@@ -289,9 +289,6 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 /obj/machinery/computer/communications/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/computer/communications/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/computer/communications/attack_hand(mob/user)
 	if(..())
 		return

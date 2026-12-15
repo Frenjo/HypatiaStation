@@ -107,9 +107,6 @@
 /obj/machinery/door/attack_ai(mob/user)
 	return attack_hand(user)
 
-/obj/machinery/door/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/door/attack_hand(mob/user)
 	try_toggle(user)
 

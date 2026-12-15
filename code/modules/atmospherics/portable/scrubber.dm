@@ -78,9 +78,6 @@
 /obj/machinery/portable_atmospherics/scrubber/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/portable_atmospherics/scrubber/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/portable_atmospherics/scrubber/attack_hand(mob/user)
 	user.set_machine(src)
 	var/holding_text

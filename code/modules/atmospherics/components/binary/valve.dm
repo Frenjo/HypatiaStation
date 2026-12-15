@@ -149,9 +149,6 @@
 /obj/machinery/atmospherics/binary/valve/attack_ai(mob/user)
 	return
 
-/obj/machinery/atmospherics/binary/valve/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/atmospherics/binary/valve/attack_hand(mob/user)
 	add_fingerprint(usr)
 	update_icon(1)

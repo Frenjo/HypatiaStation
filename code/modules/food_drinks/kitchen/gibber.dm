@@ -33,9 +33,6 @@
 	else
 		add_overlay("gridle")
 
-/obj/machinery/gibber/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/gibber/relaymove(mob/user)
 	src.go_out()
 	return

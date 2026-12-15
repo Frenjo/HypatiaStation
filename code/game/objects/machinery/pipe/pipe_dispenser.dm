@@ -7,9 +7,6 @@
 	var/unwrenched = 0
 	var/wait = 0
 
-/obj/machinery/pipedispenser/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/pipedispenser/attack_hand(mob/user)
 	if(..())
 		return

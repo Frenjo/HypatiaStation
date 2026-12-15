@@ -38,9 +38,6 @@
 /obj/machinery/computer/disease_curer/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/computer/disease_curer/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/computer/disease_curer/attack_hand(mob/user)
 	if(..())
 		return

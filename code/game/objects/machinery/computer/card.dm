@@ -39,10 +39,6 @@
 	return attack_hand(user)
 
 
-/obj/machinery/computer/card/attack_paw(mob/user)
-	return attack_hand(user)
-
-
 /obj/machinery/computer/card/attack_hand(mob/user)
 	if(..())
 		return

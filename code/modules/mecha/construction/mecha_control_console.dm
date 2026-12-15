@@ -13,9 +13,6 @@
 /obj/machinery/computer/mecha/attack_ai(mob/user)
 	return attack_hand(user)
 
-/obj/machinery/computer/mecha/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/computer/mecha/attack_hand(mob/user)
 	if(..())
 		return

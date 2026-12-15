@@ -195,9 +195,6 @@
 
 	return ..()
 
-/obj/machinery/smartfridge/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/smartfridge/attack_ai(mob/user)
 	return 0
 

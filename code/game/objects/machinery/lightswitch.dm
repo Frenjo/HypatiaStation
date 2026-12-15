@@ -41,9 +41,6 @@
 	. = ..()
 	. += SPAN_INFO("It is switched <em>[on ? "on" : "off"]</em>.")
 
-/obj/machinery/light_switch/attack_paw(mob/user)
-	src.attack_hand(user)
-
 /obj/machinery/light_switch/proc/set_state(newstate)
 	if(on != newstate)
 		on = newstate

@@ -203,9 +203,6 @@ var/bomb_set
 		return TRUE
 	return ..()
 
-/obj/machinery/nuclearbomb/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/nuclearbomb/attack_hand(mob/user)
 	if(src.extended)
 		if(!ishuman(user))

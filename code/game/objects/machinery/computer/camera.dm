@@ -17,9 +17,6 @@
 /obj/machinery/computer/security/attack_ai(mob/user)
 	return attack_hand(user)
 
-/obj/machinery/computer/security/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/computer/security/check_eye(mob/user)
 	if ((get_dist(user, src) > 1 || !( user.canmove ) || user.blinded || !( current ) || !( current.status )) && (!issilicon(user)))
 		return null

@@ -87,9 +87,6 @@
 /obj/machinery/atmospherics/mains_pipe/valve/attack_ai(mob/user)
 	return
 
-/obj/machinery/atmospherics/mains_pipe/valve/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/atmospherics/mains_pipe/valve/attack_hand(mob/user)
 	src.add_fingerprint(usr)
 	update_icon(1)

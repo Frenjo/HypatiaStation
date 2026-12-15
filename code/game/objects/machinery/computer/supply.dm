@@ -21,9 +21,6 @@
 /obj/machinery/computer/supplycomp/attack_ai(mob/user)
 	return attack_hand(user)
 
-/obj/machinery/computer/supplycomp/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/computer/ordercomp
 	name = "supply ordering console"
 	icon_state = "request"
@@ -38,9 +35,6 @@
 	current_category = GET_DECL_INSTANCE(/decl/hierarchy/supply_pack)
 
 /obj/machinery/computer/ordercomp/attack_ai(mob/user)
-	return attack_hand(user)
-
-/obj/machinery/computer/ordercomp/attack_paw(mob/user)
 	return attack_hand(user)
 
 /*

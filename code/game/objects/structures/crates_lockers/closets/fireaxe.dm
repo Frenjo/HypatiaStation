@@ -188,10 +188,6 @@
 		to_chat(usr, SPAN_INFO("The [src.name] is closed."))
 	update_icon()
 
-/obj/structure/closet/fireaxecabinet/attack_paw(mob/user)
-	attack_hand(user)
-	return
-
 /obj/structure/closet/fireaxecabinet/attack_ai(mob/user)
 	if(src.smashed)
 		to_chat(user, SPAN_WARNING("The security of the cabinet is compromised."))

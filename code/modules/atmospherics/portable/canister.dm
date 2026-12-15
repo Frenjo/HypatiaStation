@@ -237,9 +237,6 @@
 /obj/machinery/portable_atmospherics/canister/attack_ai(mob/user)
 	return attack_hand(user)
 
-/obj/machinery/portable_atmospherics/canister/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/portable_atmospherics/canister/attack_hand(mob/user)
 	return ui_interact(user)
 

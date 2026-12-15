@@ -74,9 +74,6 @@
 		return TRUE
 	return ..()
 
-/obj/machinery/computer/cloning/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/computer/cloning/attack_ai(mob/user)
 	return attack_hand(user)
 

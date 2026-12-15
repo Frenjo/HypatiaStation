@@ -70,9 +70,6 @@
 		update_power_state(USE_POWER_IDLE)
 		update_icon()
 
-/obj/machinery/recharger/attack_paw(mob/user)
-	return attack_hand(user)
-
 /obj/machinery/recharger/process()
 	if(stat & (BROKEN | NOPOWER) || !anchored)
 		return

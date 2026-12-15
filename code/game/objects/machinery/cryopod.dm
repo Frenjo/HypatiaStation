@@ -20,9 +20,6 @@ GLOBAL_GLOBL_LIST_NEW(frozen_items)
 	circuit = /obj/item/circuitboard/cryopodcontrol
 	var/mode = null
 
-/obj/machinery/computer/cryopod/attack_paw()
-	src.attack_hand()
-
 /obj/machinery/computer/cryopod/attack_ai()
 	src.attack_hand()
 

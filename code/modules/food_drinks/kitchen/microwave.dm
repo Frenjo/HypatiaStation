@@ -123,9 +123,6 @@
 	to_chat(user, SPAN_WARNING("You have no idea what you can cook with this [I]."))
 	return TRUE
 
-/obj/machinery/microwave/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/microwave/attack_ai(mob/user)
 	return 0
 

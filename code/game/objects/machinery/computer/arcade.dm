@@ -56,9 +56,6 @@
 /obj/machinery/computer/arcade/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/computer/arcade/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/computer/arcade/attack_hand(mob/user)
 	if(..())
 		return

@@ -42,9 +42,6 @@
 /turf/open/floor/reinforced/make_plating()
 	return
 
-/turf/open/floor/reinforced/attack_paw(mob/user)
-	return attack_hand(user)
-
 /turf/open/floor/reinforced/attack_hand(mob/user)
 	if(!user.canmove || user.restrained() || !user.pulling)
 		return

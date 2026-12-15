@@ -39,9 +39,6 @@
 	else
 		to_chat(user, "Error, no route to host.")
 
-/obj/machinery/door_control/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/door_control/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	if(emagged)
 		FEEDBACK_ALREADY_EMAGGED(user)
@@ -162,9 +159,6 @@
 	var/active = FALSE
 
 /obj/machinery/driver_button/attack_ai(mob/user)
-	return src.attack_hand(user)
-
-/obj/machinery/driver_button/attack_paw(mob/user)
 	return src.attack_hand(user)
 
 /obj/machinery/driver_button/attackby(obj/item/W, mob/user)

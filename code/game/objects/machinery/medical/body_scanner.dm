@@ -194,9 +194,6 @@
 
 */
 
-/obj/machinery/body_scanconsole/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/body_scanconsole/attack_ai(mob/user)
 	return src.attack_hand(user)
 

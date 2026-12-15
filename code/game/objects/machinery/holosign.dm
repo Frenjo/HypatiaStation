@@ -62,9 +62,6 @@
 /obj/machinery/holosign_switch/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/holosign_switch/attack_paw(mob/user)
-	return src.attack_hand(user)
-
 /obj/machinery/holosign_switch/attackby(obj/item/W, mob/user)
 	if(istype(W, /obj/item/detective_scanner))
 		return

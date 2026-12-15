@@ -101,23 +101,23 @@
 	healthcheck()
 	..()
 
-/obj/effect/alien/resin/attack_hand()
-	if(MUTATION_HULK in usr.mutations)
-		usr.visible_message(
-			SPAN_WARNING("[usr] destroys \the [src]!"),
+/obj/effect/alien/resin/attack_hand(mob/user)
+	if(MUTATION_HULK in user.mutations)
+		user.visible_message(
+			SPAN_WARNING("[user] destroys \the [src]!"),
 			SPAN_INFO("You easily destroy \the [src].")
 		)
 		health = 0
 	else
-		usr.visible_message(
-			SPAN_WARNING("[usr] claws at \the [src]!"),
+		user.visible_message(
+			SPAN_WARNING("[user] claws at \the [src]!"),
 			SPAN_INFO("You claw at \the [src].")
 		)
 		health -= rand(5, 10)
 	healthcheck()
 
-/obj/effect/alien/resin/attack_paw()
-	return attack_hand()
+/obj/effect/alien/resin/attack_paw(mob/user)
+	return attack_hand(user)
 
 /obj/effect/alien/resin/attackby(obj/item/W, mob/user)
 	var/aforce = W.force
