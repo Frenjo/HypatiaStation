@@ -13,14 +13,12 @@
 		/decl/material/bananium
 	)
 
-	ui_id = "robotic_fabricator"
+	ui_title = "Robotic Fabricator"
 	design_flag = DESIGN_TYPE_ROBOFAB
 
 	part_sets = list(
-		"Robot",
-		"Robot Internal Components",
-		"Robot Upgrade Modules",
-		"Power Cells"
+		"Robots" = list("Robot", "Robot Internal Components", "Robot Upgrade Modules"),
+		"Other" = list("Power Cells")
 	)
 
 /obj/machinery/robotics_fabricator/robotic/add_parts()
@@ -44,25 +42,30 @@
 		/decl/material/imperium, /decl/material/verdantium, /decl/material/morphium
 	)
 
-	ui_id = "mecha_fabricator"
+	ui_title = "Exosuit Fabricator"
 	design_flag = DESIGN_TYPE_MECHFAB
 
+	exosuit_group = "Exosuits"
 	part_sets = list(
-		"Ripley", "Firefighter", "Rescue Ranger", "Dreadnought", "Bulwark",
-		"Clarke",
-		"Odysseus",
-		"Gygax", "Serenity",
-		"Durand", "Archambeau", "Brigand",
-		"Phazon", "Janus" = FALSE, "Imperion" = FALSE, // These are so high tech they need the safeties disabled (they need it emagged).
-		"H.O.N.K",
-		"Reticence",
-		"Justice" = FALSE, // This one's associative because it's hidden unless emagged.
-		"General Exosuit Equipment",
-		"Working Exosuit Equipment",
-		"Medical Exosuit Equipment",
-		"Combat Exosuit Equipment", "Exosuit Weapons",
-		"Exosuit Conversion Kits",
-		"Power Cells"
+		"Exosuits" = list(
+			"Ripley", "Firefighter", "Rescue Ranger", "Dreadnought", "Bulwark",
+			"Clarke",
+			"Odysseus",
+			"Gygax", "Serenity",
+			"Durand", "Archambeau", "Brigand",
+			"Phazon", "Janus" = FALSE, "Imperion" = FALSE, // These are so high tech they need the safeties disabled (they need it emagged).
+			"H.O.N.K",
+			"Reticence",
+			"Justice" = FALSE // This one's associative because it's hidden unless emagged.
+		),
+		"Equipment" = list(
+			"General Exosuit Equipment",
+			"Working Exosuit Equipment",
+			"Medical Exosuit Equipment",
+			"Combat Exosuit Equipment", "Exosuit Weapons",
+			"Exosuit Conversion Kits"
+		),
+		"Other" = list("Power Cells")
 	)
 
 /obj/machinery/robotics_fabricator/mecha/add_parts()

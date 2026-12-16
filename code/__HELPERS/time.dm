@@ -27,3 +27,12 @@ GLOBAL_GLOBL_LIST_INIT(months, list(
 	while(world.tick_usage > STOPLAG_TICK_PERCENTAGE)
 
 #undef DELTA_CALC
+
+// Returns a length of time as text, such as "45s" or "1m 30s".
+/proc/get_duration_text(duration)
+	var/seconds = ceil(duration / 10)
+	if(seconds < 60)
+		return "[seconds]s"
+	. = "[floor(seconds / 60)]m"
+	if(seconds % 60)
+		. += " [seconds % 60]s"

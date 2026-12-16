@@ -1,4 +1,4 @@
-/* Shared by windows for machines which build things (rdconsole.tmpl). */
+/* Shared by windows for machines which build things (rdconsole.tmpl and fabricator.tmpl). */
 
 /* Fills the window, so that only the lists inside it ever need to scroll. */
 #mainTemplate { display: flex; flex-direction: column; height: 796px; }
@@ -22,23 +22,37 @@
 .fabCards { flex: 1; min-width: 0; overflow-y: auto; border: 1px solid #40628a; background: #000000; padding: 8px; margin: 3px 0; }
 .fabBuild { display: flex; align-items: center; border-bottom: 1px solid #22303d; padding: 3px 0; }
 .fabBuildText { flex: 1; min-width: 0; line-height: 16px; }
-.fabBuild .link { margin: 0 0 0 3px; flex: none; }
+.fabBuild .link { margin: 0 0 0 2px; flex: none; }
 .fabCost { display: inline-block; margin: 0 10px 0 0; line-height: 17px; white-space: nowrap; }
 
 /* Stored materials, reagents and the build queue */
 .fabSide { display: flex; flex-direction: column; width: 280px; margin-left: 8px; flex: none; }
 .fabSide .fabPanel { flex: none; }
 .fabSide .displayBar { width: 100%; box-sizing: border-box; height: 18px; margin: 0 0 4px 0; }
-.fabStore { clear: both; display: flex; align-items: center; min-height: 22px; }
+.fabStore { clear: both; display: flex; align-items: center; min-height: 24px; }
 .fabStoreName { flex: 1; min-width: 0; }
 .fabStoreAmount { margin-right: 4px; text-align: right; }
 .fabStoreLabel { font-size: 10px; }
-.fabStore .link { float: none; flex: none; margin: 0 0 0 3px; min-width: 0; height: 16px; line-height: 16px; padding: 0 5px; }
+.fabStore .link { float: none; flex: none; margin: 0 0 0 2px; }
 .fabStore + .fabButtons { padding-top: 8px; }
 .fabSide .fabFillPanel { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; }
 .fabSide .fabQueuePanel { min-height: 90px; }
 .fabFillPanel > * { flex: none; }
 .fabFillPanel > .fabQueue { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+
+/* Fabricator part sets */
+.fabSets { flex: none; width: 216px; margin: 3px 8px 0 0; overflow-y: auto; }
+.fabSets h3 { padding: 6px 0 4px 0; }
+.fabSets h3:first-child { padding-top: 0; }
+.fabMain { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fabHead { flex: none; display: flex; align-items: center; justify-content: space-between; padding-top: 3px; }
+.fabHead h2 { padding: 0; margin: 0; }
+.fabHead .link { float: none; margin: 0; }
+.fabDesc { font-size: 11px; line-height: 14px; color: #c8d3dc; padding: 1px 6px 1px 0; }
+.fabLine { font-size: 11px; line-height: 16px; padding: 1px 0; }
+/* Parts are small, so they're shown at double size. */
+.fabMain .fabIcon { zoom: 2; margin-right: 5px; }
+.fabMain + .fabSide { width: 300px; }
 
 /* Dark scrollbars, for anything which keeps its scroll position. */
 [data-scroll]::-webkit-scrollbar { width: 10px; height: 10px; }

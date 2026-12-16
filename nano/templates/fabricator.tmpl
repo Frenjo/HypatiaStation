@@ -1,0 +1,74 @@
+{{if notice}}
+	<div class="notice">{{:~link('Dismiss', 'close', {'clear_notice' : 1})}}{{:notice}}</div>
+{{/if}}
+
+<div class="fabColumns">
+	<div class="fabSets" data-scroll="sets">
+		{{for groups}}
+			<h3>{{:name}}</h3>
+			{{for sets}}
+				{{:~link(name + '<span>' + parts + '</span>', emag_only ? 'alert' : null, {'part_set' : name}, name == ~root.selected_set ? 'selected' : null, 'fabMenuButton' + (emag_only && name != ~root.selected_set ? ' redButton' : ''))}}
+			{{/for}}
+		{{/for}}
+	</div>
+	<div class="fabMain">
+		<div class="fabHead">
+			<h2>{{:selected_set}}</h2>
+			{{:~link('Add all parts to queue', 'plus', {'partset_to_queue' : selected_set}, queue_full ? 'disabled' : null)}}
+		</div>
+		<div class="fabCards" data-scroll="parts {{:selected_set}}">
+			{{for parts}}
+				<div class="fabBuild">
+					<div class="fabIcon" style="{{:icon}}"></div>
+					<div class="fabBuildText"><b>{{:name}}</b><br>
+						{{if desc}}<div class="fabDesc">{{:desc}}</div>{{/if}}
+						{{for costs}}<span class="fabCost {{:enough ? 'fabMuted' : 'fabMissing'}}">{{:text}}</span>{{/for}}
+						<span class="fabCost fabMuted">{{:time}}</span>
+					</div>
+					{{:~link('Build', null, {'build' : id}, can_build ? null : 'disabled')}}
+					{{:~link('Queue', null, {'add_to_queue' : id}, ~root.queue_full ? 'disabled' : null)}}
+					{{:~link('x5', null, {'add_to_queue' : id, 'amount' : 5}, ~root.queue_full ? 'disabled' : null)}}
+				</div>
+			{{/for}}
+		</div>
+	</div>
+	<div class="fabSide">
+		<div class="fabPanel">
+			<h3>Research</h3>
+			<div class="fabButtons">{{:~link(syncing ? 'Syncing...' : 'Sync with R&amp;D consoles', 'transferthick-e-w', {'sync' : 1}, syncing ? 'disabled' : null)}}</div>
+		</div>
+		<div class="fabPanel">
+			<h3>Materials</h3>
+			<div class="fabStore fabMuted"><div class="fabStoreName fabStoreLabel">Holds {{:material_max}} sheets of each</div><div class="fabStoreLabel">Eject sheets</div></div>
+			{{for materials}}
+				<div class="fabStore">
+					<div class="fabStoreName" style="color: {{:colour}};"><b>{{:name}}</b></div><div class="fabStoreAmount">{{:amount}}</div>
+					{{:~link('1', null, {'eject_sheets' : id, 'amount' : 1}, one ? null : 'disabled')}}
+					{{:~link('10', null, {'eject_sheets' : id, 'amount' : 10}, ten ? null : 'disabled')}}
+					{{:~link('Max', null, {'eject_sheets' : id, 'amount' : 50}, one ? null : 'disabled')}}
+				</div>
+			{{/for}}
+		</div>
+		<div class="fabPanel fabFillPanel fabQueuePanel">
+			<h3>Queue</h3>
+			{{if building}}{{:~displayBar(building.progress, 0, 100, 'good', building.name)}}<div class="fabMuted fabLine">{{:building.left}} left</div>{{/if}}
+			<div class="fabButtons">
+				{{:~link(processing ? 'Processing...' : 'Process queue', 'play', {'process_queue' : 1}, queue.length && !building && !processing ? null : 'disabled')}}
+				{{:~link('Clear', 'trash', {'clear_queue' : 1}, queue.length ? null : 'disabled')}}
+			</div>
+			{{if queue.length}}<div class="fabMuted fabLine">{{:queue.length}} queued, {{:queue_time}}</div>{{/if}}
+			{{if queue_missing}}<div class="fabMissing fabLine">Short of {{:queue_missing}}</div>{{/if}}
+			<div class="fabQueue" data-scroll="queue">
+				{{for queue}}
+					<div class="fabStore">
+						<div class="fabStoreName{{if !enough}} fabMissing{{/if}}">{{:name}}</div>
+						{{:~link('&uarr;', null, {'queue_move' : -1, 'index' : #index + 1}, #index ? null : 'disabled')}}
+						{{:~link('&darr;', null, {'queue_move' : 1, 'index' : #index + 1}, #index + 1 < ~root.queue.length ? null : 'disabled')}}
+						{{:~link('Remove', null, {'remove_from_queue' : #index + 1})}}
+					</div>
+				{{/for}}
+			</div>
+			{{if !queue.length}}<span class="fabMuted">Empty</span>{{/if}}
+		</div>
+	</div>
+</div>

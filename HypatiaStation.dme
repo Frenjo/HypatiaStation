@@ -1591,6 +1591,7 @@
 #include "code\modules\mecha\construction\mech_bay.dm"
 #include "code\modules\mecha\construction\mecha_control_console.dm"
 #include "code\modules\mecha\construction\fabricators\_fabricator.dm"
+#include "code\modules\mecha\construction\fabricators\_fabricator_ui.dm"
 #include "code\modules\mecha\construction\fabricators\types.dm"
 #include "code\modules\mecha\construction\parts\_part.dm"
 #include "code\modules\mecha\construction\parts\archambeau.dm"

@@ -1,3 +1,5 @@
+#define MAX_QUEUED_PARTS 50
+
 ////////////////////////////////////
 ///// Base Robotics Fabricator /////
 ////////////////////////////////////
@@ -19,20 +21,26 @@
 	var/resource_coeff = 1.5 //can be upgraded with research
 	var/list/accepted_materials = list() // A list of /decl/material typepaths of materials this machine can accept and store.
 
-	var/ui_id = null
+	var/ui_title = null
 
 	var/datum/research/files
 	var/design_flag = null
 
 	var/id
-	var/sync = 0
-	var/part_set
-	var/datum/design/being_built
+	var/syncing = FALSE // Whether this is currently syncing with the R&D consoles in the same area.
+
+	var/datum/design/being_built = null		// The design being built right now, this is no longer in the queue.
+	var/build_start_time = 0				// The world.time at which the current part was started.
+	var/build_duration = 0					// How long the current part takes to build, in deciseconds.
 	var/list/datum/design/queue = list()
 	var/processing_queue = FALSE // If TRUE, the next part in the queue is built whenever one finishes.
-	var/screen = "main"
-	var/temp
-	var/list/part_sets = list() //set names must be unique
+
+	// The sets of parts that this can build, as an associative list of group names to lists of set names.
+	// Set names must be unique. Any which are associated with FALSE are hidden unless this is emagged.
+	var/list/part_sets = list()
+	var/exosuit_group = null	// The name of the group whose sets are hidden until their chassis is known, if any.
+	var/selected_set = null	// The name of the part set that's currently showing.
+	var/notice = null		// The result of the last action, shown at the top of the window.
 
 /obj/machinery/robotics_fabricator/initialise()
 	. = ..()
@@ -123,41 +131,40 @@
 		if(1)
 			visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"No records in User DB.\"")
 
-// Returns every known design in the provided part set that this can build.
-/obj/machinery/robotics_fabricator/proc/get_part_set_designs(set_name)
-	RETURN_TYPE(/list/datum/design)
+/*
+ * get_available_part_sets()
+ *
+ * Returns every part set that can currently be shown, as an associative list of set names to lists of known designs.
+ * Sets with nothing in them are left out, along with exosuits that don't have their chassis yet.
+ */
+/obj/machinery/robotics_fabricator/proc/get_available_part_sets()
+	RETURN_TYPE(/list)
 
-	. = list()
+	var/list/designs_by_set = list()
 	for(var/design_type in files.known_designs)
 		var/datum/design/D = files.get_design(design_type, design_flag)
-		if(set_name in D?.categories)
-			. += D
+		for(var/set_name in D?.categories)
+			if(isnull(designs_by_set[set_name]))
+				designs_by_set[set_name] = list()
+			designs_by_set[set_name] += D
 
-/obj/machinery/robotics_fabricator/proc/output_parts_list(set_name)
-	. = ""
-	for_no_type_check(var/datum/design/D, get_part_set_designs(set_name))
-		. += "<div class='part'>[output_part_info(D)]<br>\[[has_materials(D) ? "<a href='byond://?src=\ref[src];part=[D.type]'>Build</a> | " : null]<a href='byond://?src=\ref[src];add_to_queue=[D.type]'>Add to queue</a>\]\[<a href='byond://?src=\ref[src];part_desc=[D.type]'>?</a>\]</div>"
+	. = list()
+	for(var/group_name in part_sets)
+		var/list/set_names = part_sets[group_name]
+		for(var/set_name in set_names)
+			if(isnotnull(set_names[set_name]) && !files.show_hidden_designs)
+				continue
+			var/list/datum/design/designs = designs_by_set[set_name]
+			if(!length(designs) || (group_name == exosuit_group && !has_chassis(designs)))
+				continue
+			.[set_name] = designs
 
-/obj/machinery/robotics_fabricator/proc/output_part_info(datum/design/D)
-	var/obj/part = D.build_path
-	. = "[initial(part.name)] (Cost: [output_part_cost(D)]) [get_construction_time_w_coeff(D) / 10]sec"
-
-/obj/machinery/robotics_fabricator/proc/output_part_cost(datum/design/D)
-	var/i = 0
-	GET_COMPONENT(container, /datum/component/material_container)
-	for_no_type_check(var/decl/material/material_type, D.materials)
-		if(container.can_contain(material_type))
-			. += "[i ? " | " : null][get_resource_cost_w_coeff(D, material_type)] [lowertext(material_type::name)]"
-			i++
-
-/obj/machinery/robotics_fabricator/proc/output_available_resources()
-	GET_COMPONENT(container, /datum/component/material_container)
-	var/list/materials = container.get_all_materials()
-	for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
-		. += "<span class=\"res_name\"><font color='[material_type::colour_code]'>[material_type::name]:</font></span> [material_amount]cm<sup>3</sup>"
-		if(material_amount > 0)
-			. += "<span style='font-size:80%;'> - Remove \[<a href='byond://?src=\ref[src];remove_mat=1;material=[material_type]'>1</a>\] | \[<a href='byond://?src=\ref[src];remove_mat=10;material=[material_type]'>10</a>\] | \[<a href='byond://?src=\ref[src];remove_mat=[material_amount];material=[material_type]'>All</a>\]</span>"
-		. += "<br/>"
+// Returns TRUE if any of the provided designs are for an exosuit's chassis.
+/obj/machinery/robotics_fabricator/proc/has_chassis(list/datum/design/designs)
+	for_no_type_check(var/datum/design/D, designs)
+		if(ispath(D.build_path, /obj/item/mecha_part/chassis))
+			return TRUE
+	return FALSE
 
 /obj/machinery/robotics_fabricator/get_examine_text()
 	. = ..()
@@ -183,9 +190,11 @@
 
 	being_built = D
 	container.remove_materials(used_materials)
+	build_start_time = world.time
+	build_duration = get_construction_time_w_coeff(D)
 	add_overlay("fab-active")
 	update_power_state(USE_POWER_ACTIVE)
-	spawn(get_construction_time_w_coeff(D))
+	spawn(build_duration)
 		if(!GC_DESTROYED(src))
 			finish_part(used_materials)
 	return TRUE
@@ -204,28 +213,15 @@
 
 	if(processing_queue)
 		process_queue()
-	updateUsrDialog()
+	global.PCnanoui.update_uis(src)
 
-/obj/machinery/robotics_fabricator/proc/update_queue_on_page()
-	send_byjax(usr, "[ui_id].browser", "queue", list_queue())
-
-/obj/machinery/robotics_fabricator/proc/add_part_set_to_queue(set_name)
-	if(set_name in part_sets)
-		for_no_type_check(var/datum/design/D, get_part_set_designs(set_name))
-			add_to_queue(D)
-
-/obj/machinery/robotics_fabricator/proc/add_to_queue(datum/design/D)
-	if(!istype(queue))
-		queue = list()
-	if(D)
-		queue[++queue.len] = D
-	return length(queue)
-
-/obj/machinery/robotics_fabricator/proc/remove_from_queue(index)
-	if(!isnum(index) || !istype(queue) || (index < 1 || index > length(queue)))
-		return 0
-	queue.Cut(index, ++index)
-	return 1
+// Adds one or more copies of the provided design to the end of the queue, stopping if it fills up.
+/obj/machinery/robotics_fabricator/proc/add_to_queue(datum/design/D, amount = 1)
+	for(var/i in 1 to amount)
+		if(length(queue) >= MAX_QUEUED_PARTS)
+			notice = "The queue is full."
+			return
+		queue += D
 
 /*
  * process_queue()
@@ -239,33 +235,20 @@
 		return
 
 	processing_queue = FALSE
-	temp = null
 	if(!length(queue))
 		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Queue processing finished successfully\".")
+		notice = "Queue finished."
 		return
 
 	if(build_part(queue[1]))
 		processing_queue = TRUE
-		remove_from_queue(1)
+		queue.Cut(1, 2)
 	else if(!(stat & (NOPOWER | BROKEN)))
 		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Not enough resources. Queue processing stopped\".")
-		temp = {"<font color='red'>Not enough resources to build next part.</font><br>
-					<a href='byond://?src=\ref[src];process_queue=1'>Try again</a> | <a href='byond://?src=\ref[src];clear_temp=1'>Return</a><a>"}
+		notice = "Not enough materials for the next part, so the queue has stopped."
 
-/obj/machinery/robotics_fabricator/proc/list_queue()
-	. = "<b>Queue contains:</b>"
-	if(!length(queue))
-		. += "<br>Nothing"
-	else
-		. += "<ol>"
-		var/i = 0
-		for_no_type_check(var/datum/design/D, queue)
-			i++
-			var/obj/part = D.build_path
-			. += "<li[!has_materials(D) ? " style='color: #f00;'" : null]>[initial(part.name)] - [i > 1 ? "<a href='byond://?src=\ref[src];queue_move=-1;index=[i]' class='arrow'>&uarr;</a>" : null] [i < length(queue) ? "<a href='byond://?src=\ref[src];queue_move=+1;index=[i]' class='arrow'>&darr;</a>" : null] <a href='byond://?src=\ref[src];remove_from_queue=[i]'>Remove</a></li>"
-		. += "</ol>"
-		. += "\[<a href='byond://?src=\ref[src];process_queue=1'>Process queue</a> | <a href='byond://?src=\ref[src];clear_queue=1'>Clear queue</a>\]"
-
+// Updates the cost and time multipliers using the synced tech levels.
+// Returns a description of anything that changed, or null if nothing did.
 /obj/machinery/robotics_fabricator/proc/update_tech()
 	if(isnull(files))
 		return
@@ -282,7 +265,7 @@
 					diff = round(initial(resource_coeff) - (initial(resource_coeff) * (tech_level + pmat)) / 25, 0.01)
 					if(resource_coeff != diff)
 						resource_coeff = diff
-						. += "Production efficiency increased.<br>"
+						. += " Production efficiency increased."
 				if(/decl/tech/programming)
 					var/ptime = 0
 					for(var/obj/item/stock_part/manipulator/Ma in component_parts)
@@ -292,173 +275,54 @@
 					diff = round(initial(time_coeff) - (initial(time_coeff) * (tech_level + ptime)) / 25, 0.1)
 					if(time_coeff != diff)
 						time_coeff = diff
-						. += "Production routines updated.<br>"
+						. += " Production routines updated."
 
 // Copies research from every networked R&D console in the same area. This doesn't use the R&D servers.
-/obj/machinery/robotics_fabricator/proc/sync(silent = null)
-	if(!silent)
-		temp = "Updating local R&D database..."
-		updateUsrDialog()
-		sleep(30) //only sleep if called by user
-	var/found = 0
+/obj/machinery/robotics_fabricator/proc/sync()
+	syncing = TRUE
+	spawn(3 SECONDS)
+		if(!GC_DESTROYED(src))
+			finish_sync()
+
+/obj/machinery/robotics_fabricator/proc/finish_sync()
+	syncing = FALSE
+	var/found_console = FALSE
+	var/existing_designs = count_known_designs()
 	var/area/A = GET_AREA(src)
 	for(var/obj/machinery/computer/rdconsole/RDC in A.machines_list)
-		if(!RDC.sync)
-			continue
-		found++
-		var/existing_designs = length(files.known_designs)
-		files.copy_from(RDC.files)
-		var/i = length(files.known_designs) - existing_designs
-		var/tech_output = update_tech()
-		if(!silent)
-			temp = "Processed [i] equipment designs.<br>"
-			temp += tech_output
-			temp += "<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>"
-			updateUsrDialog()
-		if(i || tech_output)
+		if(RDC.sync)
+			found_console = TRUE
+			files.copy_from(RDC.files)
+
+	if(found_console)
+		var/new_designs = count_known_designs() - existing_designs
+		var/tech_changes = update_tech()
+		notice = "Synced with the R&D consoles in this area. [new_designs || "No"] new design\s.[tech_changes]"
+		if(new_designs || tech_changes)
 			visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Successfully synchronised with an R&D console. New data processed.\"")
-	if(found == 0)
-		temp = "Couldn't find a networked R&D console in this area.<br>"
-		temp += "<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>"
-		updateUsrDialog()
+	else
+		notice = "Couldn't find a networked R&D console in this area."
 		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Error! Couldn't find a networked R&D console in this area.\"")
+	global.PCnanoui.update_uis(src)
+
+// Returns the number of known designs that this can build.
+/obj/machinery/robotics_fabricator/proc/count_known_designs()
+	. = 0
+	for(var/design_type in files.known_designs)
+		if(isnotnull(files.get_design(design_type, design_flag)))
+			.++
 
 /obj/machinery/robotics_fabricator/attack_hand(mob/user)
-	var/dat, left_part
 	if(..())
 		return
 	if(!operation_allowed(user))
 		return
-	user.set_machine(src)
 	var/turf/exit = get_step(src, SOUTH)
 	if(exit.density)
 		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Error! Part outlet is obstructed\".")
 		return
-	if(temp)
-		left_part = temp
-	else if(being_built)
-		var/obj/building = being_built.build_path
-		left_part = {"<TT>Building [initial(building.name)].<BR>
-							Please wait until completion...</TT>"}
-	else
-		switch(screen)
-			if("main")
-				left_part = output_available_resources()+"<hr>"
-				left_part += "<a href='byond://?src=\ref[src];sync=1'>Sync with R&D consoles</a><hr>"
-				for(var/part_set in part_sets)
-					if(isnotnull(part_sets[part_set]) && !files.show_hidden_designs) // Only show hidden sets if they're available for printing.
-						continue
-					left_part += "<a href='byond://?src=\ref[src];part_set=[part_set]'>[part_set]</a> - <a href='byond://?src=\ref[src];partset_to_queue=[part_set]'>\[Add all parts to queue\]<br>"
-			if("parts")
-				left_part += output_parts_list(part_set)
-				left_part += "<hr><a href='byond://?src=\ref[src];screen=main'>Return</a>"
-	dat = {"<html>
-			  <head>
-			  <title>[name]</title>
-				<style>
-				.res_name {font-weight: bold; text-transform: capitalize;}
-				.red {color: #f00;}
-				.part {margin-bottom: 10px;}
-				.arrow {text-decoration: none; font-size: 10px;}
-				body, table {height: 100%;}
-				td {vertical-align: top; padding: 5px;}
-				html, body {padding: 0px; margin: 0px;}
-				h1 {font-size: 18px; margin: 5px 0px;}
-				</style>
-				<script language='javascript' type='text/javascript'>
-				[js_byjax]
-				</script>
-				</head><body>
-				<body>
-				<table style='width: 100%;'>
-				<tr>
-				<td style='width: 70%; padding-right: 10px;'>
-				[left_part]
-				</td>
-				<td style='width: 30%; background: #ccc;' id='queue'>
-				[list_queue()]
-				</td>
-				<tr>
-				</table>
-				</body>
-				</html>"}
-	SHOW_BROWSER(user, dat, "window=[ui_id];size=1000x600")
-	onclose(user, ui_id)
-
-/obj/machinery/robotics_fabricator/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("part_set"))
-		var/tpart_set = topic.get_str("part_set")
-		if(tpart_set)
-			if(tpart_set == "clear")
-				part_set = null
-			else
-				part_set = tpart_set
-				screen = "parts"
-
-	else if(topic.has("part"))
-		var/datum/design/D = files.get_design(topic.get_path("part"), design_flag)
-		if(isnotnull(D))
-			if(processing_queue)
-				add_to_queue(D)
-			else if(!build_part(D)) // The window could be out of date.
-				to_chat(user, SPAN_WARNING("\The [src] can't build that right now."))
-
-	else if(topic.has("add_to_queue"))
-		add_to_queue(files.get_design(topic.get_path("add_to_queue"), design_flag))
-		return update_queue_on_page()
-
-	else if(topic.has("remove_from_queue"))
-		remove_from_queue(topic.get_num("remove_from_queue"))
-		return update_queue_on_page()
-
-	else if(topic.has("partset_to_queue"))
-		add_part_set_to_queue(topic.get("partset_to_queue"))
-		return update_queue_on_page()
-
-	else if(topic.has("process_queue"))
-		if(length(queue))
-			process_queue()
-
-	else if(topic.has("clear_temp"))
-		temp = null
-
-	else if(topic.has("screen"))
-		screen = topic.get("screen")
-
-	else if(topic.has("queue_move") && topic.has("index"))
-		var/index = topic.get_num("index")
-		var/new_index = index + topic.get_num("queue_move")
-		if(isnum(index) && isnum(new_index))
-			if(InRange(new_index, 1, length(queue)))
-				queue.Swap(index, new_index)
-		return update_queue_on_page()
-
-	else if(topic.has("clear_queue"))
-		queue = list()
-		return update_queue_on_page()
-
-	else if(topic.has("sync"))
-		sync()
-		return update_queue_on_page()
-
-	else if(topic.has("part_desc"))
-		var/datum/design/D = files.get_design(topic.get_path("part_desc"), design_flag)
-		if(isnotnull(D))
-			var/obj/part = D.build_path
-			temp = {"<h1>[initial(part.name)] description:</h1>
-						[initial(part.desc)]<br>
-						<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>
-					"}
-
-	else if(topic.has("remove_mat") && topic.has("material"))
-		var/decl/material/material_type = topic.get_path("material")
-		GET_COMPONENT(container, /datum/component/material_container)
-		temp = "Ejected [container.eject_sheets(material_type, topic.get_num("remove_mat"))] sheets of [lowertext(material_type::name)]."
-		temp += "<br>"
-		temp += "<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>"
-
-	updateUsrDialog()
+	user.set_machine(src)
+	ui_interact(user)
 
 /obj/machinery/robotics_fabricator/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	if(emagged > 0)
@@ -468,6 +332,7 @@
 	emag()
 	files.show_hidden_designs = TRUE
 	files.refresh_research()
+	global.PCnanoui.update_uis(src)
 	return TRUE
 
 /obj/machinery/robotics_fabricator/on_panel_toggled(mob/user)
@@ -497,6 +362,7 @@
 	else
 		to_chat(user, SPAN_WARNING("You fail to insert the [stack.name] into \the [src]."))
 	remove_overlay("fab-load-[stack.material.icon_prefix]")
+	global.PCnanoui.update_uis(src)
 	return TRUE
 
 // Returns TRUE if the internal container has all of the required material amounts.
