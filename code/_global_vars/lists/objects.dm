@@ -23,7 +23,6 @@ GLOBAL_GLOBL_LIST_INIT(tagger_locations, list(
 ))
 
 GLOBAL_GLOBL_LIST_NEW(light_type_cache)
-GLOBAL_GLOBL_LIST_NEW(solars_list)
 
 GLOBAL_GLOBL_LIST_NEW(obj/item/pda/pda_list)
 GLOBAL_GLOBL_LIST_NEW(pda_chatrooms)

@@ -1,4 +1,3 @@
-#undef SOLAR_MAX_DIST
 #undef SOLARGENRATE
 
 #undef TRACKING_OFF

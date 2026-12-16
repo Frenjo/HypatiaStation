@@ -5,14 +5,11 @@
 	icon_state = "sp_base"
 	anchored = TRUE
 	density = TRUE
+	dir = NORTH
 
 	var/id = 0
 	var/health = 10
-	var/obscured = FALSE
-	var/sunfrac = 0
-	var/adir = SOUTH // actual dir
-	var/ndir = SOUTH // target dir
-	var/turn_angle = 0
+	var/generated_power = 0 // How much power it generates, which the control computer adds to the powernet.
 	var/obj/machinery/power/solar_control/control = null
 
 	var/static/alist/health_multiplier_by_glass_type = alist(
@@ -70,28 +67,6 @@
 		add_overlay(mutable_appearance(icon, "solar_panel-b", layer = FLY_LAYER))
 	else
 		add_overlay(mutable_appearance(icon, "solar_panel", layer = FLY_LAYER))
-		set_dir(angle2dir(adir))
-
-/obj/machinery/power/solar/process()//TODO: remove/add this from machines to save on processing as needed ~Carn PRIORITY
-	if(stat & BROKEN)
-		return
-	if(!global.PCsun || !control) //if there's no sun or the panel is not linked to a solar control computer, no need to proceed
-		return
-
-	if(adir != ndir)
-		adir = (360 + adir + dd_range(-10, 10, ndir - adir)) % 360
-		update_icon()
-		update_solar_exposure()
-
-	if(powernet)
-		if(powernet == control.powernet)//check if the panel is still connected to the computer
-			if(obscured) //get no light from the sun, so don't generate power
-				return
-			var/sgen = SOLARGENRATE * sunfrac
-			add_avail(sgen)
-			control.gen += sgen
-		else //if we're no longer on the same powernet, remove from control computer
-			unset_control()
 
 /obj/machinery/power/solar/ex_act(severity)
 	switch(severity)
@@ -116,13 +91,6 @@
 	if(prob(75))
 		broken()
 		src.density = FALSE
-
-//set the control of the panel to a given computer if closer than SOLAR_MAX_DIST
-/obj/machinery/power/solar/proc/set_control(obj/machinery/power/solar_control/SC)
-	if(SC && (get_dist(src, SC) > SOLAR_MAX_DIST))
-		return 0
-	control = SC
-	return 1
 
 //set the control of the panel to null and removes it from the control list of the previous control computer if needed
 /obj/machinery/power/solar/proc/unset_control()
@@ -149,23 +117,20 @@
 			return
 	return
 
-//calculates the fraction of the sunlight that the panel recieves
-/obj/machinery/power/solar/proc/update_solar_exposure()
-	if(!global.PCsun)
-		return
-	if(obscured)
-		sunfrac = 0
-		return
+// Turns to face the provided angle, then updates how much power is being generated.
+// This is called by the control computer whenever it or the sun moves.
+/obj/machinery/power/solar/proc/face_angle(angle)
+	set_dir(angle2dir(angle))
+	generated_power = get_generated_power(angle)
 
-	//find the smaller angle between the direction the panel is facing and the direction of the sun (the sign is not important here)
-	var/p_angle = min(abs(adir - global.PCsun.angle), 360 - abs(adir - global.PCsun.angle))
-
-	if(p_angle > 90)			// if facing more than 90deg from sun, zero output
-		sunfrac = 0
-		return
-
-	sunfrac = cos(p_angle) ** 2
-	//isn't the power recieved from the incoming light proportionnal to cos(p_angle) (Lambert's cosine law) rather than cos(p_angle)^2 ?
+// Returns how much power is generated from the current position of the sun while facing the provided angle.
+/obj/machinery/power/solar/proc/get_generated_power(angle)
+	// Finds the smaller angle between the panel and the sun.
+	var/sun_offset = abs(angle - global.PCsun.angle)
+	sun_offset = min(sun_offset, 360 - sun_offset)
+	if(sun_offset > 90 || is_shaded()) // It's facing away from the sun, or something's in the way.
+		return 0
+	return SOLARGENRATE * cos(sun_offset) ** 2
 
 /obj/machinery/power/solar/proc/broken()
 	stat |= BROKEN
@@ -173,32 +138,22 @@
 	update_icon()
 	return
 
-//trace towards sun to see if we're in shadow
-/obj/machinery/power/solar/proc/occlusion()
-	var/ax = x		// start at the solar panel
+// Returns TRUE if there's a solid turf between the panel and the sun.
+/obj/machinery/power/solar/proc/is_shaded()
+	var/ax = x // Starts at the panel.
 	var/ay = y
-	var/turf/T = null
-
-	for(var/i in 1 to 20)		// 20 steps is enough
-		ax += global.PCsun.dx	// do step
-		ay += global.PCsun.dy
-
-		T = locate(round(ax, 0.5), round(ay, 0.5), z)
-
-		if(T.x == 1 || T.x == world.maxx || T.y == 1 || T.y == world.maxy)		// not obscured if we reach the edge
-			break
-
-		if(T.density)			// if we hit a solid turf, panel is obscured
-			obscured = TRUE
-			return
-
-	obscured = FALSE	// if hit the edge or stepped 20 times, not obscured
-	update_solar_exposure()
+	var/dx = global.PCsun.dx
+	var/dy = global.PCsun.dy
+	for(var/i in 1 to 20) // 20 steps is enough.
+		ax += dx
+		ay += dy
+		var/turf/T = locate(round(ax, 0.5), round(ay, 0.5), z)
+		if(isnull(T) || T.x == 1 || T.x == world.maxx || T.y == 1 || T.y == world.maxy) // It reached the edge of the map.
+			return FALSE
+		if(T.density)
+			return TRUE
+	return FALSE
 
 // Fake variant.
-/obj/machinery/power/solar/fake/New(turf/loc, obj/item/solar_assembly/S)
-	..(loc, S, 0)
-
-/obj/machinery/power/solar/fake/process()
-	. = PROCESS_KILL
-	return
+/obj/machinery/power/solar/fake/get_generated_power()
+	return 0

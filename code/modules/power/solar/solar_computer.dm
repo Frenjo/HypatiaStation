@@ -24,8 +24,7 @@
 	var/id = 0
 	var/cdir = 0
 	var/targetdir = 0		// target angle in manual tracking (since it updates every game minute)
-	var/gen = 0
-	var/lastgen = 0
+	var/gen = 0 // How much power the connected panels are generating.
 	var/track = TRACKING_OFF
 	var/trackrate = 600		// 300-900 seconds
 	var/nexttime = 0		// time for a panel to rotate of 1° in manual tracking
@@ -44,15 +43,6 @@
 	connected_tracker?.unset_control()
 	connected_tracker = null
 	return ..()
-
-/obj/machinery/power/solar_control/disconnect_from_network()
-	..()
-	GLOBL.solars_list.Remove(src)
-
-/obj/machinery/power/solar_control/connect_to_network()
-	. = ..()
-	if(isnotnull(powernet)) //if connected and not already in solar_list...
-		GLOBL.solars_list |= src //... add it
 
 /obj/machinery/power/solar_control/update_icon()
 	if(stat & BROKEN)
@@ -83,7 +73,7 @@
 /obj/machinery/power/solar_control/interact(mob/user)
 	user.set_machine(src)
 
-	var/html = "<B><span class='highlight'>Generated power</span></B> : [round(lastgen)] W<BR>"
+	var/html = "<B><span class='highlight'>Generated power</span></B> : [round(gen)] W<BR>"
 	html += "<B><span class='highlight'>Orientation</span></B>: [rate_control(src,"cdir","[cdir]&deg",1,15)] ([angle2text(cdir)])<BR>"
 	html += "<B><span class='highlight'>Tracking:</B><div class='statusDisplay'>"
 	switch(track)
@@ -135,8 +125,16 @@
 	return ..()
 
 /obj/machinery/power/solar_control/process()
-	lastgen = gen
+	// Panels keep generating power even if the computer is broken or doesn't have any.
 	gen = 0
+	for_no_type_check(var/obj/machinery/power/solar/panel, connected_panels)
+		if(isnull(panel.powernet))
+			continue
+		if(panel.powernet == powernet)
+			gen += panel.generated_power
+		else
+			panel.unset_control()
+	add_avail(gen)
 
 	if(stat & (NOPOWER | BROKEN))
 		return
@@ -144,10 +142,10 @@
 	if(isnotnull(connected_tracker) && connected_tracker.powernet != powernet) //NOTE : handled here so that we don't add trackers to the processing list
 		connected_tracker.unset_control()
 
-	if(track == TRACKING_MANUAL && trackrate) //manual tracking and set a rotation speed
-		if(nexttime <= world.time) //every time we need to increase/decrease the angle by 1°...
-			targetdir = (targetdir + trackrate/abs(trackrate) + 360) % 360	//... do it
-			nexttime += 36000 / abs(trackrate) //reset the counter for the next 1°
+	// Timed tracking turns by a single degree each time, the panels catch up the next time that the sun moves.
+	if(track == TRACKING_MANUAL && trackrate && nexttime <= world.time)
+		targetdir = WRAP(targetdir + (trackrate > 0 ? 1 : -1), 0, 360)
+		nexttime += 36000 / abs(trackrate)
 
 	updateDialog()
 
@@ -159,11 +157,11 @@
 
 	if(href_list["rate control"])
 		if(href_list["cdir"])
-			src.targetdir = src.cdir
+			cdir = WRAP(cdir + text2num(href_list["cdir"]), 0, 360)
+			targetdir = cdir
 			if(track == TRACKING_AUTO) //manual update, so losing auto-tracking
 				track = TRACKING_OFF
-			spawn(1)
-				set_panels(cdir)
+			update()
 		if(href_list["tdir"])
 			src.trackrate = dd_range(-7200, 7200, src.trackrate + text2num(href_list["tdir"]))
 			if(src.trackrate)
@@ -171,21 +169,15 @@
 
 	if(href_list["track"])
 		track = text2num(href_list["track"])
-		if(track == TRACKING_AUTO)
-			if(connected_tracker)
-				connected_tracker.set_angle(global.PCsun.angle)
-				set_panels(cdir)
-		else if(track == TRACKING_MANUAL) //begin manual tracking
-			src.targetdir = src.cdir
-			if(src.trackrate)
+		if(track == TRACKING_MANUAL) //begin manual tracking
+			targetdir = cdir
+			if(trackrate)
 				nexttime = world.time + 36000 / abs(trackrate)
-			set_panels(targetdir)
+		update()
 
 	if(href_list["search_connected"])
 		search_for_connected()
-		if(isnotnull(connected_tracker) && track == TRACKING_AUTO)
-			connected_tracker.set_angle(global.PCsun.angle)
-		set_panels(cdir)
+		update()
 
 	interact(usr)
 	return 1
@@ -212,43 +204,36 @@
 		broken()
 		src.density = FALSE
 
-//search for unconnected panels and trackers in the computer powernet and connect them
+// Connects every unconnected panel on the same powernet, along with a tracker if there isn't one already.
 /obj/machinery/power/solar_control/proc/search_for_connected()
-	if(isnotnull(powernet))
-		for(var/obj/machinery/power/M in powernet.nodes)
-			if(istype(M, /obj/machinery/power/solar))
-				var/obj/machinery/power/solar/S = M
-				if(isnull(S.control)) //i.e unconnected
-					S.set_control(src)
-					connected_panels |= S
-			else if(istype(M, /obj/machinery/power/tracker))
-				if(isnull(connected_tracker)) //if there's already a tracker connected to the computer don't add another
-					var/obj/machinery/power/tracker/T = M
-					if(isnull(T.control)) //i.e unconnected
-						connected_tracker = T
-						T.set_control(src)
-
-//called by the sun controller, update the facing angle (either manually or via tracking) and rotates the panels accordingly
-/obj/machinery/power/solar_control/proc/update()
-	if(stat & (NOPOWER | BROKEN))
+	if(isnull(powernet))
 		return
 
-	switch(track)
-		if(TRACKING_MANUAL)
-			if(trackrate)	//we're manual tracking. If we set a rotation speed...
-				cdir = targetdir	//...the current direction is the targetted one (and rotates panels to it)
-		if(TRACKING_AUTO) // auto-tracking
-			connected_tracker?.set_angle(global.PCsun.angle)
+	for(var/obj/machinery/power/solar/panel in powernet.nodes)
+		if(isnull(panel.control) && !(panel.stat & BROKEN))
+			panel.control = src
+			connected_panels.Add(panel)
 
-	set_panels(cdir)
-	updateDialog()
+	if(isnotnull(connected_tracker))
+		return
+	for(var/obj/machinery/power/tracker/tracker in powernet.nodes)
+		if(isnull(tracker.control))
+			tracker.control = src
+			connected_tracker = tracker
+			return
 
-/obj/machinery/power/solar_control/proc/set_panels(cdir)
-	for_no_type_check(var/obj/machinery/power/solar/S, connected_panels)
-		S.adir = cdir //instantly rotates the panel
-		S.occlusion()//and
-		S.update_icon() //update it
+// Works out which way to face, then turns every connected panel. Called whenever the sun moves or a setting is changed.
+// The panels are always updated, as their power and shade change even if they don't turn.
+/obj/machinery/power/solar_control/proc/update()
+	if(!(stat & (NOPOWER | BROKEN)))
+		switch(track)
+			if(TRACKING_MANUAL)
+				cdir = targetdir
+			if(TRACKING_AUTO)
+				connected_tracker?.set_angle(global.PCsun.angle) // This also updates cdir.
 
+	for_no_type_check(var/obj/machinery/power/solar/panel, connected_panels)
+		panel.face_angle(cdir)
 	update_icon()
 
 /obj/machinery/power/solar_control/proc/broken()
@@ -259,9 +244,8 @@
 /obj/machinery/power/solar_control/tracking
 	track = TRACKING_AUTO
 
-/obj/machinery/power/solar_control/tracking/initialise()
+// Powernets don't exist yet when this is initialised, so it has to wait for the sun to move.
+/obj/machinery/power/solar_control/tracking/update()
+	if(!length(connected_panels))
+		search_for_connected()
 	. = ..()
-	search_for_connected()
-	if(isnotnull(connected_tracker) && track == TRACKING_AUTO)
-		connected_tracker.set_angle(global.PCsun.angle)
-	set_panels(cdir)
