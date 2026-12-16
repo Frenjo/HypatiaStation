@@ -57,8 +57,7 @@
 
 /obj/structure/closet/syndicate/nuclear/New()
 	. = ..()
-	var/obj/item/radio/uplink/U = new(src)
-	U.hidden_uplink.uses = 40
+	new /obj/item/radio/uplink(src, 40)
 
 /*
  * Syndicate Resources

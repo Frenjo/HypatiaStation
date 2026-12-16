@@ -207,7 +207,7 @@
 				suspects.Add(H)
 
 				// If they're a traitor or likewise, give them extra TC in exchange.
-				var/obj/item/uplink/hidden/suplink = H.mind.find_syndicate_uplink()
+				var/obj/item/uplink/suplink = H.mind.find_syndicate_uplink()
 				if(isnotnull(suplink))
 					var/extra = 4
 					suplink.uses += extra

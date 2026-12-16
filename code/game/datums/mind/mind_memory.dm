@@ -236,7 +236,7 @@
 	if((has_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY) || has_special_role(SPECIAL_ROLE_TRAITOR) || has_special_role(SPECIAL_ROLE_NUCLEAR_OPERATIVE)) \
 		&& ishuman(current))
 		text = "Uplink: <a href='byond://?src=\ref[src];common=uplink'>give</a>"
-		var/obj/item/uplink/hidden/suplink = find_syndicate_uplink()
+		var/obj/item/uplink/suplink = find_syndicate_uplink()
 		var/crystals
 		if(suplink)
 			crystals = suplink.uses

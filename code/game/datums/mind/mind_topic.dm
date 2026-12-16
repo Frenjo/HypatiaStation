@@ -572,7 +572,7 @@
 				memory = null // Remove any memory they may have had.
 			if("crystals")
 				if(user.client.holder.rights & R_FUN)
-					var/obj/item/uplink/hidden/suplink = find_syndicate_uplink()
+					var/obj/item/uplink/suplink = find_syndicate_uplink()
 					var/crystals = suplink?.uses
 					crystals = input("Amount of telecrystals for [key]", "Syndicate uplink", crystals) as null | num
 					if(isnotnull(crystals))

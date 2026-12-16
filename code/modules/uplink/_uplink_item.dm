@@ -32,7 +32,7 @@
 /decl/hierarchy/uplink_item/badassery
 	name = "(Pointless) Badassery"
 
-/decl/hierarchy/uplink_item/proc/can_buy(obj/item/uplink/hidden/uplink)
+/decl/hierarchy/uplink_item/proc/can_buy(obj/item/uplink/uplink)
 	SHOULD_NOT_OVERRIDE(TRUE)
 
 	return !is_category() && cost <= uplink.uses
@@ -50,7 +50,7 @@
  * Random purchases are counted separately in the statistics.
  * Returns TRUE if it was bought, FALSE if not.
  */
-/decl/hierarchy/uplink_item/proc/buy(obj/item/uplink/hidden/uplink, mob/living/carbon/human/user, random = FALSE)
+/decl/hierarchy/uplink_item/proc/buy(obj/item/uplink/uplink, mob/living/carbon/human/user, random = FALSE)
 	SHOULD_NOT_OVERRIDE(TRUE)
 
 	if(!can_buy(uplink))

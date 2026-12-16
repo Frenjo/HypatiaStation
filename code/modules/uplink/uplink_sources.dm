@@ -33,7 +33,7 @@
 	var/obj/item/host = locate(host_type) in user.contents
 	if(isnull(host))
 		return FALSE
-	host.hidden_uplink = new /obj/item/uplink/hidden(host)
+	host.hidden_uplink = new /obj/item/uplink(host)
 	set_trigger(user, host)
 	return TRUE
 

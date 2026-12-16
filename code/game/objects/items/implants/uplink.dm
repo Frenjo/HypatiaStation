@@ -5,8 +5,7 @@
 
 /obj/item/implant/uplink/New()
 	activation_emote = pick("blink", "blink_r", "eyebrow", "chuckle", "twitch_s", "frown", "nod", "blush", "giggle", "grin", "groan", "shrug", "smile", "pale", "sniff", "whimper", "wink")
-	hidden_uplink = new(src)
-	hidden_uplink.uses = 5
+	hidden_uplink = new /obj/item/uplink(src, 5)
 	..()
 	return
 

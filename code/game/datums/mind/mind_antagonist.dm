@@ -32,7 +32,7 @@
 	return null
 
 /datum/mind/proc/take_uplink()
-	var/obj/item/uplink/hidden/H = find_syndicate_uplink()
+	var/obj/item/uplink/H = find_syndicate_uplink()
 	if(isnotnull(H))
 		qdel(H)
 
