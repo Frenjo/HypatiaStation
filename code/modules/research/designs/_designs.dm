@@ -63,6 +63,10 @@ other types of metals and chemistry for reagents).
 	if(isnotnull(name_prefix))
 		name = "[name_prefix] ([name])"
 
+// Returns TRUE if nothing but an autolathe can build this. These designs aren't part of research.
+/datum/design/proc/is_autolathe_only()
+	return build_type == DESIGN_TYPE_AUTOLATHE
+
 /////////////////////////////////////////
 //////////////////Test///////////////////
 /////////////////////////////////////////

@@ -3,7 +3,7 @@
  *
  * Arranges the nodes of a category into a map, so that nodes don't need to have their positions set by hand.
  *	Nodes are placed in rows, always below every node that they require.
- *	The top row is only for nodes which can be unlocked at the start of the round.
+ *	The top row is only for nodes which are already unlocked at the start of the round.
  *	Groups of linked nodes are arranged separately, then packed together with any single nodes in the gaps.
  *	Several arrangements are tried for each group. The one with the fewest crossed lines is kept, then the one with the straightest.
  * The same nodes always result in the same map.

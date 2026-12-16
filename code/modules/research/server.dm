@@ -244,8 +244,14 @@
 				temp_server.files.tech_levels[tech_type] = tech_type::starting_level
 		temp_server.files.refresh_research()
 
+	else if(href_list["reset_node"])
+		var/choice = alert("Technology Node Reset", "Are you sure you want to reset this node? Its designs will be deleted, along with every node that needs it. Data lost cannot be recovered.", "Continue", "Cancel")
+		var/node_type = text2path(href_list["reset_node"])
+		if(choice == "Continue" && isnotnull(temp_server) && (node_type in temp_server.files.unlocked_nodes))
+			temp_server.files.lock_node(GET_DECL_INSTANCE(node_type))
+
 	else if(href_list["reset_design"])
-		var/choice = alert("Design Data Deletion", "Are you sure you want to delete this design? If you still have the prerequisites for the design, it'll reset to its base reliability. Data lost cannot be recovered.", "Continue", "Cancel")
+		var/choice = alert("Design Data Deletion", "Are you sure you want to delete this design? If its node is still researched, it'll reset to its base reliability. Data lost cannot be recovered.", "Continue", "Cancel")
 		if(choice == "Continue")
 			for_no_type_check(var/datum/design/D, temp_server.files.known_designs)
 				if(D.type == text2path(href_list["reset_design"]))
@@ -302,6 +308,13 @@
 			for_no_type_check_assoc(var/decl/tech/tech_type, tech_level, temp_server.files.tech_levels)
 				dat += "* [tech_type::name] "
 				dat += "<A href='byond://?src=\ref[src];reset_tech=[tech_type]'>(Reset)</A><BR>" //FYI, these are all strings.
+			dat += "Researched Nodes<BR>"
+			for(var/node_type in temp_server.files.unlocked_nodes)
+				var/decl/tech_node/node = GET_DECL_INSTANCE(node_type)
+				if(node.starts_unlocked) // Nothing to reset.
+					continue
+				dat += "* [node.name] "
+				dat += "<A href='byond://?src=\ref[src];reset_node=[node_type]'>(Reset)</A><BR>"
 			dat += "Known Designs<BR>"
 			for_no_type_check(var/datum/design/D, temp_server.files.known_designs)
 				dat += "* [D.name] "

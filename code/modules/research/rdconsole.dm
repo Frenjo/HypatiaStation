@@ -193,7 +193,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 // Learns everything possible from an item, and returns a description of what that was.
 /obj/machinery/computer/rdconsole/proc/learn_from_item(obj/item/item)
-	var/existing_designs = length(files.known_designs)
+	var/existing_ready_nodes = files.count_ready_nodes()
 	var/list/raised_techs = list()
 	if(can_learn_techs_from(item))
 		for_no_type_check_assoc(var/decl/tech/tech_type, tech_level, item.origin_tech)
@@ -201,13 +201,13 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				raised_techs.Add("[tech_type::short_name] is now level [files.tech_levels[tech_type]]")
 	if(item.reliability < 100 && item.crit_fail)
 		files.update_design(item.type)
-	files.refresh_research()
+	files.add_hidden_designs()
 
 	var/result = "<b>[item.name]</b> analysed. "
 	result += length(raised_techs) ? "[english_list(raised_techs)]." : "Nothing new was learned."
-	var/new_designs = length(files.known_designs) - existing_designs
-	if(new_designs)
-		result += " [new_designs] new design\s available."
+	var/new_ready_nodes = files.count_ready_nodes() - existing_ready_nodes
+	if(new_ready_nodes)
+		result += " [new_ready_nodes] new node\s ready to research."
 	return result
 
 /*

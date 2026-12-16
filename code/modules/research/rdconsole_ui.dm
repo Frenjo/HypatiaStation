@@ -3,10 +3,12 @@
  *
  * Everything for the NanoUI window, which uses nano/templates/rdconsole.tmpl and nano/css/research.css.
  * Everyone using the same console shares the same screen, and only the data for that screen is sent.
+ * The research screen is in rdconsole_nodes.dm.
  */
 // These are also used by the template.
 #define SCREEN_MAIN "main"
 #define SCREEN_LOCKED "locked"
+#define SCREEN_RESEARCH "research"
 #define SCREEN_DISK "disk"
 #define SCREEN_PROTOLATHE "protolathe"
 #define SCREEN_IMPRINTER "imprinter"
@@ -50,6 +52,8 @@
 	switch(shown_screen)
 		if(SCREEN_MAIN)
 			add_main_data(data)
+		if(SCREEN_RESEARCH)
+			add_research_data(data)
 		if(SCREEN_DISK)
 			add_disk_screen_data(data)
 		if(SCREEN_PROTOLATHE)
@@ -68,6 +72,7 @@
 // Adds the data for the main menu.
 /obj/machinery/computer/rdconsole/proc/add_main_data(alist/data)
 	data["levels"] = get_level_data()
+	data["ready_count"] = files.count_ready_nodes()
 	data["networked"] = sync
 	data["syncing"] = syncing
 	data["open"] = open_sections
@@ -155,14 +160,18 @@
 	for(var/group_name, group_designs in select_design_groups(data))
 		var/list/design_data = list()
 		for_no_type_check(var/datum/design/design, group_designs)
-			design_data += list(alist(
-				"id" = "[design.type]",
-				"name" = design.short_name,
-				"icon" = get_design_icon(design),
-				"machine" = get_machine_names(design)
-			))
+			design_data += list(get_design_data(design))
 		groups += list(alist("name" = group_name, "designs" = design_data))
 	data["groups"] = groups
+
+// Returns the data for a single design, for screens which can't build it.
+/obj/machinery/computer/rdconsole/proc/get_design_data(datum/design/design)
+	return alist(
+		"id" = "[design.type]",
+		"name" = design.short_name,
+		"icon" = get_design_icon(design),
+		"machine" = get_machine_names(design)
+	)
 
 // Adds the data for building things with the provided machine.
 /obj/machinery/computer/rdconsole/proc/add_build_data(alist/data, obj/machinery/r_n_d/machine)
@@ -299,10 +308,13 @@
 
 // Returns the CSS for showing the icon of whatever the provided design builds.
 /obj/machinery/computer/rdconsole/proc/get_design_icon(datum/design/design)
-	var/atom/product = design.build_path
-	if(isnull(product))
+	return get_type_icon(design.build_path)
+
+// Returns the CSS for showing the icon of the provided typepath.
+/obj/machinery/computer/rdconsole/proc/get_type_icon(atom/type_path)
+	if(isnull(type_path))
 		return null
-	return get_icon_style(product::icon, product::icon_state)
+	return get_icon_style(type_path::icon, type_path::icon_state)
 
 // Returns the CSS for showing an icon, which browsers can load straight from the game's icon files.
 /obj/machinery/computer/rdconsole/proc/get_icon_style(icon, icon_state)
@@ -335,19 +347,22 @@
 /obj/machinery/computer/rdconsole/proc/handle_public_topic(mob/user, datum/topic_input/topic)
 	if(topic.has("screen"))
 		var/new_screen = topic.get_str("screen")
-		if(!(new_screen in list(SCREEN_MAIN, SCREEN_PROTOLATHE, SCREEN_IMPRINTER)))
+		if(!(new_screen in list(SCREEN_MAIN, SCREEN_RESEARCH, SCREEN_PROTOLATHE, SCREEN_IMPRINTER)))
 			return FALSE
 		screen = new_screen
-		return TRUE
-
-	if(topic.has("category"))
-		selected_category = topic.get_str("category") // This is checked by select_design_groups().
 		return TRUE
 
 	if(topic.has("toggle"))
 		var/section = topic.get_str("toggle")
 		if(isnotnull(open_sections[section]))
 			open_sections[section] = !open_sections[section]
+		return TRUE
+
+	if(screen == SCREEN_RESEARCH)
+		return handle_research_topic(topic)
+
+	if(topic.has("category"))
+		selected_category = topic.get_str("category") // This is checked by select_design_groups().
 		return TRUE
 
 	switch(screen)
@@ -403,6 +418,9 @@
 	if(topic.has("screen"))
 		if(topic.get_str("screen") == SCREEN_DISK && isnotnull(loaded_disk))
 			screen = SCREEN_DISK
+
+	else if(topic.has("research"))
+		research_node(get_topic_node(topic, "research"))
 
 	else if(topic.has("analyse"))
 		try_analyse(user)
@@ -492,7 +510,7 @@
 		files.add_design(design_disk.blueprint, design_disk.reliability_mod)
 	else
 		return
-	files.refresh_research()
+	files.add_hidden_designs()
 	grief_protection() // Update centcom too.
 	notice = "Uploaded from the disk."
 
@@ -529,6 +547,7 @@
 
 #undef SCREEN_MAIN
 #undef SCREEN_LOCKED
+#undef SCREEN_RESEARCH
 #undef SCREEN_DISK
 #undef SCREEN_PROTOLATHE
 #undef SCREEN_IMPRINTER

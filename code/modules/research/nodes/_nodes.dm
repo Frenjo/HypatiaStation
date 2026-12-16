@@ -62,7 +62,7 @@
 
 	// Everything below is filled in by initialise_tech_nodes().
 	var/alist/req_tech = alist()		// The highest level of each tech that's needed by any of the designs. /decl/tech/* = level
-	var/starts_unlocked = FALSE			// If TRUE, this can be unlocked using only the levels that techs start the round at.
+	var/starts_unlocked = FALSE			// If TRUE, this is already unlocked when the round starts, as it only needs the levels that techs start at.
 	var/map_x = 0						// The position of the top left corner on the category's map in pixels.
 	var/map_y = 0
 
@@ -70,8 +70,6 @@
 /decl/tech_node/proc/read_designs()
 	for(var/design_type in designs)
 		var/datum/design/D = GLOBL.all_designs[design_type]
-		if(isnull(D))
-			continue
 		if(isnull(icon_type))
 			icon_type = D.build_path
 		for(var/tech_type, tech_level in D.req_tech)
@@ -128,7 +126,7 @@
 /*
  * check_tech_nodes()
  *
- * Warns about any mistakes in the nodes, and removes any parents that would break the map.
+ * Warns about any mistakes in the nodes, and removes any designs that don't exist or parents that would break the map.
  */
 /proc/check_tech_nodes(list/decl/tech_node/all_nodes)
 	var/alist/design_nodes = alist() // The node that each design is in.
@@ -136,9 +134,14 @@
 		if(!length(node.designs))
 			warning("Tech node [node.type] has no designs.")
 		for(var/design_type in node.designs)
-			if(isnull(GLOBL.all_designs[design_type]))
+			var/datum/design/D = GLOBL.all_designs[design_type]
+			if(isnull(D))
 				warning("Tech node [node.type] has an invalid design: [design_type].")
-			else if(isnotnull(design_nodes[design_type]))
+				node.designs.Remove(design_type)
+				continue
+			if(D.hidden)
+				warning("Tech node [node.type] has a hidden design, which would be unlocked without an emag: [design_type].")
+			if(isnotnull(design_nodes[design_type]))
 				warning("Design [design_type] is in two tech nodes: [design_nodes[design_type]] and [node.type].")
 			else
 				design_nodes[design_type] = node.type
@@ -154,7 +157,7 @@
 
 	for(var/design_type in GLOBL.all_designs)
 		var/datum/design/D = GLOBL.all_designs[design_type]
-		if(D.hidden || D.build_type == DESIGN_TYPE_AUTOLATHE) // These are never unlocked by research.
+		if(D.hidden || D.is_autolathe_only()) // These are never unlocked by research.
 			continue
 		if(isnull(design_nodes[design_type]))
 			warning("Design [design_type] isn't in any tech node.")

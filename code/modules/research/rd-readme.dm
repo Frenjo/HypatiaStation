@@ -19,10 +19,22 @@ them in the process. Destroyed items will send their raw materials to a linked P
 - Circuit Imprinter: Similar to the Protolathe, it allows for the construction of circuit boards. Uses glass and acid as the raw
 materials.
 
-While researching you are dealing with two different types of information: Technology Paths and Device Designs. Technology Paths
+While researching you are dealing with three different types of information: Technology Paths, Nodes and Device Designs. Technology Paths
 are the "Tech Trees" of the game. You start out with a number of them at the game start and they are improved by using the
-Destructive Analyser. By themselves, they don't do a whole lot. However, they unlock Device Designs. This is the information used
-by the circuit imprinter and the protolathe to produce objects. It also tracks the current reliability of that particular design.
+Destructive Analyser. By themselves, they don't do a whole lot. However, they're needed to research Nodes, which are groups of Device
+Designs. This is the information used by the circuit imprinter and the protolathe to produce objects. The current reliability of each
+design is also tracked.
+
+//NODES
+Nodes are defined in the nodes folder, as subtypes of /decl/tech_node. They're researched on the R&D Console, which is free.
+- A node can be researched once every tech that its designs need is at a high enough level, and all of its parents have been researched.
+Its required levels are worked out from its designs, so don't set them by hand.
+- Nodes that can be researched using only the starting levels begin the round already researched.
+- Nodes that need a secret tech, which is one with a starting level of 0, are hidden until that tech has been raised.
+- The map for each category arranges itself when the server starts, so new nodes don't need a position.
+- Every design needs to be in exactly one node, or it can only be found on a design disk. There's a warning when the server starts if one
+isn't. The exceptions are designs which can only be built by autolathes, and hidden ones which are unlocked by emagging instead.
+- Researched nodes stay researched, even if the levels they needed are lost afterwards.
 
 //EXISTING TECH
 Each tech path should have at LEAST one item at every level (levels 1 - 20). This is to allow for a more fluid progression of the

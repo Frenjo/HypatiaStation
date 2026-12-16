@@ -9,7 +9,8 @@
  */
 /datum/research
 	var/alist/tech_levels = alist()					// The level of every tech. /decl/tech/* = level
-	var/list/datum/design/known_designs = list()	// List of available designs.
+	var/list/unlocked_nodes = list()				// The typepath of every node that has been unlocked.
+	var/list/datum/design/known_designs = list()	// List of available designs. These come from unlocked nodes and design disks.
 	var/alist/reliability_mods = alist()			// Reliability improvements made to designs. /datum/design/* = modifier
 
 	var/show_hidden_designs = FALSE // If true, displays designs marked as hidden.
@@ -18,23 +19,84 @@
 	. = ..()
 	for_no_type_check(var/decl/tech/T, GET_DECL_SUBTYPE_INSTANCES(/decl/tech))
 		tech_levels[T.type] = T.starting_level
+	for_no_type_check(var/decl/tech_node/node, GET_DECL_SUBTYPE_INSTANCES(/decl/tech_node))
+		if(node.starts_unlocked)
+			unlocked_nodes.Add(node.type)
 	refresh_research()
 
-// Returns TRUE if all of the design's requirements have been met.
-/datum/research/proc/design_has_reqs(datum/design/D)
-	if(D.hidden && !show_hidden_designs)
-		return FALSE
-	for(var/tech_type, tech_level in D.req_tech)
+// Returns TRUE if every tech is at or above the provided level. /decl/tech/* = level
+/datum/research/proc/has_levels(alist/required_levels)
+	for(var/tech_type, tech_level in required_levels)
 		if(tech_levels[tech_type] < tech_level)
 			return FALSE
 	return TRUE
 
-// Adds every design which has had its requirements met to the known designs.
+// Adds the designs from every unlocked node to the known designs, along with any hidden ones.
 /datum/research/proc/refresh_research()
+	for(var/node_type in unlocked_nodes)
+		add_node_designs(GET_DECL_INSTANCE(node_type))
+	add_hidden_designs()
+
+/datum/research/proc/add_node_designs(decl/tech_node/node)
+	for(var/design_type in node.designs)
+		known_designs |= GLOBL.all_designs[design_type]
+
+// Adds any hidden designs that are available. These aren't in a node, so they only need their levels.
+// This has to be called whenever a tech level is raised.
+/datum/research/proc/add_hidden_designs()
+	if(!show_hidden_designs)
+		return
 	for(var/design_type in GLOBL.all_designs)
 		var/datum/design/D = GLOBL.all_designs[design_type]
-		if(design_has_reqs(D))
+		if(D.hidden && !D.is_autolathe_only() && has_levels(D.req_tech))
 			known_designs |= D
+
+// Returns TRUE if the node should be shown. Nodes which need a secret tech are left out until it's been researched.
+/datum/research/proc/can_see_node(decl/tech_node/node)
+	if(node.type in unlocked_nodes)
+		return TRUE
+	for(var/tech_type in node.req_tech)
+		if(!tech_levels[tech_type])
+			return FALSE
+	return TRUE
+
+// Returns TRUE if the node is still locked, and everything that it needs has been researched.
+/datum/research/proc/can_unlock_node(decl/tech_node/node)
+	if((node.type in unlocked_nodes) || !has_levels(node.req_tech))
+		return FALSE
+	for(var/parent_type in node.parents)
+		if(!(parent_type in unlocked_nodes))
+			return FALSE
+	return TRUE
+
+// Unlocks a node and all of its designs.
+// Returns FALSE if it can't be unlocked yet.
+/datum/research/proc/unlock_node(decl/tech_node/node)
+	if(!can_unlock_node(node))
+		return FALSE
+	unlocked_nodes.Add(node.type)
+	add_node_designs(node)
+	return TRUE
+
+// Locks a node and forgets all of its designs. This also locks every node that needs it.
+// Nodes which start the round unlocked always stay that way.
+/datum/research/proc/lock_node(decl/tech_node/node)
+	if(node.starts_unlocked || !(node.type in unlocked_nodes))
+		return
+	unlocked_nodes.Remove(node.type)
+	for(var/design_type in node.designs)
+		known_designs.Remove(GLOBL.all_designs[design_type])
+	var/decl/tech_category/category = GET_DECL_INSTANCE(node.category)
+	for_no_type_check(var/decl/tech_node/child, category.nodes)
+		if(node.type in child.parents)
+			lock_node(child)
+
+// Returns the number of nodes which can be unlocked right now.
+/datum/research/proc/count_ready_nodes()
+	. = 0
+	for_no_type_check(var/decl/tech_node/node, GET_DECL_SUBTYPE_INSTANCES(/decl/tech_node))
+		if(can_unlock_node(node))
+			.++
 
 // Raises a tech to the provided level, does nothing if it's already that high.
 /datum/research/proc/add_tech(tech_type, level)
@@ -50,9 +112,10 @@
 /datum/research/proc/copy_from(datum/research/other)
 	for(var/tech_type, tech_level in other.tech_levels)
 		add_tech(tech_type, tech_level)
+	unlocked_nodes |= other.unlocked_nodes
 	for_no_type_check(var/datum/design/D, other.known_designs)
-		add_design(D, other.reliability_mods[D.type])
-	refresh_research()
+		add_design(D, other.reliability_mods[D.type]) // This includes the designs from their nodes.
+	add_hidden_designs()
 
 // Returns the level that a tech would have after analysing an item which has the provided level in it.
 /datum/research/proc/get_improved_level(tech_type, level)
@@ -84,9 +147,12 @@
 		. += tech_levels[tech_type]
 	return clamp(., D.reliability_base, 100)
 
-// Autolathes can't raise their tech levels, so they know all of their designs from the start.
-/datum/research/autolathe/design_has_reqs(datum/design/D)
-	return (D.build_type & DESIGN_TYPE_AUTOLATHE) && (!D.hidden || show_hidden_designs)
+// Autolathes don't use tech nodes, so they know all of their designs from the start.
+/datum/research/autolathe/refresh_research()
+	for(var/design_type in GLOBL.all_designs)
+		var/datum/design/D = GLOBL.all_designs[design_type]
+		if((D.build_type & DESIGN_TYPE_AUTOLATHE) && (!D.hidden || show_hidden_designs))
+			known_designs |= D
 
 /*
  * Technology Declarations
