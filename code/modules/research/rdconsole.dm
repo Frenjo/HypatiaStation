@@ -213,7 +213,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 /*
  * sync_with_network()
  *
- * Shares research with every server that the console has access to.
+ * Shares research with every working server that the console has access to.
  */
 /obj/machinery/computer/rdconsole/proc/sync_with_network()
 	syncing = TRUE
@@ -225,20 +225,28 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 /obj/machinery/computer/rdconsole/proc/finish_sync()
 	syncing = FALSE
+	var/failed_servers = 0
 	FOR_MACHINES_SUBTYPED(server, /obj/machinery/r_n_d/server)
 		if(server.disabled)
 			continue
 		var/is_centcom = istype(server, /obj/machinery/r_n_d/server/centcom)
-		var/server_processed = FALSE
-		if((id in server.id_with_upload) || is_centcom)
+		var/can_upload = (id in server.id_with_upload) || is_centcom
+		var/can_download = ((id in server.id_with_download) && !is_centcom) || server.hacked
+		if(!can_upload && !can_download)
+			continue
+		if(server.health <= 0) // It can't store anything until it recovers.
+			failed_servers++
+			continue
+
+		if(can_upload)
 			server.files.copy_from(files)
-			server_processed = TRUE
-		if(((id in server.id_with_download) && !is_centcom) || server.hacked)
+		if(can_download)
 			files.copy_from(server.files)
-			server_processed = TRUE
-		if(server_processed && !is_centcom)
+		if(!is_centcom)
 			server.produce_heat(100)
 	notice = "Database synced with the research network."
+	if(failed_servers)
+		notice += " [failed_servers] server\s failed to respond."
 	global.PCnanoui.update_uis(src)
 
 // Forgets everything that has been researched, except for what's still on the servers.
