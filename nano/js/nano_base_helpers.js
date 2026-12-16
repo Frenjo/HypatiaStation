@@ -3,6 +3,8 @@ NanoBaseHelpers = function ()
 {
 	var _urlParameters = {}; // This is populated with the base url parameters (used by all links), which is probaby just the "src" parameter
 
+	var _honkTimer = null; // Changes the colours of H.O.N.K. windows, see honkMode().
+
 	var init = function ()
 	{
 		var body = $('body'); // We store data in the body tag, it's as good a place as any
@@ -10,6 +12,18 @@ NanoBaseHelpers = function ()
 		_urlParameters = body.data('urlParameters');
 
 		initHelpers();
+	};
+
+	// Gives each of the hues used by honkMode() a random colour, spread out so that no two are alike
+	var changeHonkColours = function ()
+	{
+		var hues = [0, 40, 80, 120, 160, 200, 240, 280, 320];
+		var offset = Math.random() * 360;
+		for (var i = 0; hues.length; i++)
+		{
+			var hue = hues.splice(Math.floor(Math.random() * hues.length), 1)[0];
+			document.body.style.setProperty('--hue-' + i, Math.round(hue + offset + Math.random() * 20) % 360);
+		}
 	};
 
 	var initHelpers = function ()
@@ -27,6 +41,17 @@ NanoBaseHelpers = function ()
 				$('#uiTitleFluff').css("background-repeat", "no-repeat");
 
 			return '';
+			},
+
+			// Changes the window's colours every second, the window's css must use the --hue-0 to --hue-8 variables
+			honkMode: function() {
+				if (!_honkTimer) // This is called on every update
+				{
+					$('body').addClass('honkMode');
+					_honkTimer = setInterval(changeHonkColours, 1000);
+				}
+
+				return '';
 			},
 
 			// Generate a Byond link

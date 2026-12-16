@@ -70,23 +70,48 @@
 .syndicate [data-scroll]::-webkit-scrollbar-track { background: #2a0606; }
 .syndicate [data-scroll]::-webkit-scrollbar-thumb { background: #b04a4a; }
 
-/* HONK */
-.honk .fabPanel { background: #3b0f33; border-color: #ff6ec7; }
-.honk h2, .honk h3, .honk .exoGood { color: #ffd83d; }
-.honk .fabMuted { color: #ff9ad8; }
-.honk .exoEmpty { border-color: #ff6ec7; }
-.honk .fabDesc { color: #ffd9f0; }
-.honk .exoView, .honk .exoDetail { border-color: #ff6ec7; background-color: transparent; }
-.honk .displayBarFill.good { background: #e08a00; }
-.honk .link { background: #c2187a; }
-.honk .link.linkActive:hover { background: #e0359a; }
-.honk .link.selected { background: #e08a00; }
-.honk .link.selected.linkActive:hover { background: #ee9c14; }
-.honk .link.exoItem { border-color: #ff9ad8; }
-.honk .link.exoItem.selected { border-color: #ffd83d; }
-.honk .link.exoItem.viewed { background: #e83fa2; }
-.honk .link.exoItem.selected.viewed { background: #f7a820; }
-.honk .exoItem small { color: #ffd0ec; }
-.honk .exoItem.selected small { color: #fff3c8; }
-.honk [data-scroll]::-webkit-scrollbar-track { background: #2a0a24; }
-.honk [data-scroll]::-webkit-scrollbar-thumb { background: #c2187a; }
+/* H.O.N.K., every hue is replaced with a random one each second by honkMode(). They all start out as lime. */
+.honkMode { --hue-0: 120; --hue-1: 120; --hue-2: 120; --hue-3: 120; --hue-4: 120; --hue-5: 120; --hue-6: 120; --hue-7: 120; --hue-8: 120; background: hsl(var(--hue-0) 90% 66%); }
+.honkMode #uiTitle { color: #000000; }
+
+/* Which hues each panel and piece of equipment uses. */
+.honk .exoLeft .fabPanel:nth-child(1) { --main: var(--hue-1); --second: var(--hue-5); --third: var(--hue-3); }
+.honk .exoLeft .fabPanel:nth-child(2) { --main: var(--hue-2); --second: var(--hue-6); --third: var(--hue-4); }
+.honk .exoLeft .fabPanel:nth-child(3) { --main: var(--hue-3); --second: var(--hue-7); --third: var(--hue-1); }
+.honk .exoLeft .fabPanel:nth-child(4) { --main: var(--hue-4); --second: var(--hue-1); --third: var(--hue-6); }
+.honk .exoRight .fabPanel { --main: var(--hue-6); --second: var(--hue-3); --third: var(--hue-1); }
+.honk .exoRight .exoEquipment { --main: var(--hue-5); --second: var(--hue-2); --third: var(--hue-7); }
+.honk .exoItem:nth-child(4n+1) { --main: var(--hue-1); --second: var(--hue-1); }
+.honk .exoItem:nth-child(4n+2) { --main: var(--hue-3); --second: var(--hue-3); }
+.honk .exoItem:nth-child(4n+3) { --main: var(--hue-7); --second: var(--hue-7); }
+.honk .exoItem:nth-child(4n+4) { --main: var(--hue-4); --second: var(--hue-4); }
+.honk .exoSystem:nth-child(5n+2) { --third: var(--hue-1); }
+.honk .exoSystem:nth-child(5n+3) { --third: var(--hue-3); }
+.honk .exoSystem:nth-child(5n+4) { --third: var(--hue-5); }
+.honk .exoSystem:nth-child(5n+6) { --third: var(--hue-7); }
+
+/* These lightnesses keep the text readable with any hue. */
+.honk .fabPanel { background: #000000; border-color: hsl(var(--main) 95% 71%); }
+.honk h3 { background: hsl(var(--main) 95% 71%); color: #000000; padding: 2px 6px; margin-bottom: 5px; }
+.honk h2 { color: hsl(var(--main) 95% 71%); }
+.honk .exoHead h3 { flex: 1; }
+.honk .exoHead .link { margin: 0 0 5px 4px; }
+.honk .exoHead .fabMuted { margin-left: 8px; }
+.honk .fabMuted { color: hsl(var(--second) 100% 78%); }
+.honk .exoValue, .honk .fabDesc { color: hsl(var(--third) 100% 78%); }
+.honk .exoBad { color: #ff3b3b; }
+.honk .exoView, .honk .exoDetail, .honk .exoEmpty { border-color: hsl(var(--main) 95% 71%); }
+.honk .displayBar { color: #ffffff; }
+.honk .displayBarFill.good { background: hsl(var(--second) 85% 25%); }
+.honk .link { background: hsl(var(--second) 75% 17%); border-color: hsl(var(--main) 95% 71%); color: hsl(var(--second) 100% 80%); }
+.honk .link.selected { background: hsl(var(--third) 95% 71%); border-color: hsl(var(--third) 95% 71%); color: #000000; }
+.honk .link.redButton { background: #e00000; color: #ffffff; }
+.honk .link.exoItem, .honk .link.exoItem.selected { border-color: hsl(var(--main) 95% 71%); }
+.honk .link.exoItem.selected { background: hsl(var(--main) 95% 71%); }
+.honk .link.exoItem.viewed { background: hsl(var(--main) 70% 28%); }
+.honk .link.exoItem.selected.viewed { background: hsl(var(--main) 95% 71%); outline: 1px solid #ffffff; outline-offset: -3px; }
+.honk .link.linkActive:hover, .honk .link.selected.linkActive:hover { background: #ffffff; color: #000000; }
+.honk .exoItem small, .honk .exoItem.selected small { color: inherit; }
+.honk .link.selected .uiIcon16, .honk .link.linkActive:hover .uiIcon16 { filter: brightness(0); }
+.honk [data-scroll]::-webkit-scrollbar-track { background: #000000; }
+.honk [data-scroll]::-webkit-scrollbar-thumb { background: hsl(var(--main) 95% 71%); }
