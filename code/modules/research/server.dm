@@ -1,10 +1,12 @@
+#define RDSERVER_POWER_USAGE 600 // With basic parts, better ones lower this.
+
 /obj/machinery/r_n_d/server
 	name = "\improper R&D server"
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "server"
 
 	power_usage = alist(
-		USE_POWER_IDLE = 600
+		USE_POWER_IDLE = RDSERVER_POWER_USAGE
 	)
 
 	req_access = list(ACCESS_RD) //Only the R&D can change server settings.
@@ -18,9 +20,7 @@
 	var/id_with_upload_string = ""		//String versions for easy editing in map editor.
 	var/id_with_download_string = ""
 	var/server_id = 0
-	//var/heat_gen = 100
-	//var/heating_power = 40000
-	var/operating_temperature = 100 + T0C
+	var/operating_temperature = 100 + T0C // The temperature that this tries to heat its surroundings to. Better parts lower this.
 
 /obj/machinery/r_n_d/server/initialise()
 	. = ..()
@@ -61,9 +61,9 @@
 	var/total_rating = 0
 	for(var/obj/item/stock_part/part in src)
 		total_rating += part.rating
-	//heat_gen /= max(1, tot_rating)
-	operating_temperature /= max(1, total_rating)
-	power_usage[USE_POWER_IDLE] /= max(1, total_rating)
+	total_rating = max(1, total_rating)
+	operating_temperature = ((initial(operating_temperature) - T0C) / total_rating) + T0C // Scaled in celsius, not kelvin.
+	power_usage[USE_POWER_IDLE] = RDSERVER_POWER_USAGE / total_rating
 
 // Takes the lowest ID that isn't being used by another server.
 /obj/machinery/r_n_d/server/proc/assign_server_id()
@@ -88,8 +88,7 @@
 	if(delay)
 		delay--
 	else
-		//produce_heat(heat_gen)
-		produce_heat(operating_temperature)
+		produce_heat()
 		delay = initial(delay)
 
 // Returns TRUE if this has no health left. It can't store or share anything until it recovers.
@@ -135,26 +134,23 @@
 	FOR_MACHINES_TYPED(server, /obj/machinery/r_n_d/server/centcom)
 		server.files.copy_from(files)
 
-/obj/machinery/r_n_d/server/proc/produce_heat(/*heat_amt*/new_temperature)
-	if(!(stat & (NOPOWER | BROKEN))) //Blatently stolen from space heater.
-		var/turf/open/L = loc
-		if(istype(L))
-			var/datum/gas_mixture/env = L.return_air()
-			//if(env.temperature < (heat_amt+T0C))
-			if(env.temperature < new_temperature)
-				var/transfer_moles = 0.25 * env.total_moles
-				var/datum/gas_mixture/removed = env.remove(transfer_moles)
-				if(removed)
-					/*
-					var/heat_capacity = removed.heat_capacity()
-					if(heat_capacity == 0 || heat_capacity == null)
-						heat_capacity = 1
-					removed.temperature = min((removed.temperature*heat_capacity + heating_power)/heat_capacity, 1000)
-					*/
-					var/heat_produced = min(removed.get_thermal_energy_change(new_temperature), power_usage[USE_POWER_IDLE])	//obviously can't produce more heat than the machine draws from it's power source
-					removed.add_thermal_energy(heat_produced)
+// Warms the surrounding air towards the operating temperature. This happens regularly, and whenever a console syncs with this.
+/obj/machinery/r_n_d/server/proc/produce_heat()
+	if(stat & (NOPOWER | BROKEN))
+		return
+	var/turf/open/T = loc
+	if(!istype(T))
+		return
+	var/datum/gas_mixture/environment = T.return_air()
+	if(environment.temperature >= operating_temperature)
+		return
+	var/datum/gas_mixture/removed = environment.remove(0.25 * environment.total_moles)
+	if(isnull(removed))
+		return
 
-				env.merge(removed)
+	// This can't produce more heat than the power that it draws.
+	removed.add_thermal_energy(min(removed.get_thermal_energy_change(operating_temperature), power_usage[USE_POWER_IDLE]))
+	environment.merge(removed)
 
 /obj/machinery/r_n_d/server/on_panel_toggled(mob/user)
 	icon_state = panel_open ? "server_o" : "server"
@@ -166,6 +162,8 @@
 		shock(user, 50)
 	return
 
+
+#undef RDSERVER_POWER_USAGE
 
 /obj/machinery/r_n_d/server/centcom
 	name = "\improper CentCom central R&D database"

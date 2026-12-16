@@ -239,7 +239,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		if(can_download)
 			files.copy_from(server.files)
 		if(!is_centcom)
-			server.produce_heat(100)
+			server.produce_heat()
 	notice = "Database synced with the research network."
 	if(failed_servers)
 		notice += " [failed_servers] server\s failed to respond."
