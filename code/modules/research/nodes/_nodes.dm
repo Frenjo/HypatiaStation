@@ -121,9 +121,9 @@
  * check_tech_nodes()
  *
  * Warns about any mistakes in the nodes, and removes any designs that don't exist or parents that would break the map.
+ * Also lets each design know which node it's in.
  */
 /proc/check_tech_nodes(list/decl/tech_node/all_nodes)
-	var/alist/design_nodes = alist() // The node that each design is in.
 	for_no_type_check(var/decl/tech_node/node, all_nodes)
 		if(!length(node.designs))
 			warning("Tech node [node.type] has no designs.")
@@ -135,10 +135,10 @@
 				continue
 			if(D.hidden)
 				warning("Tech node [node.type] has a hidden design, which would be unlocked without an emag: [design_type].")
-			if(isnotnull(design_nodes[design_type]))
-				warning("Design [design_type] is in two tech nodes: [design_nodes[design_type]] and [node.type].")
+			if(isnotnull(D.tech_node))
+				warning("Design [design_type] is in two tech nodes: [D.tech_node.type] and [node.type].")
 			else
-				design_nodes[design_type] = node.type
+				D.tech_node = node
 
 		for(var/parent_path in node.parents.Copy())
 			var/decl/tech_node/parent = GET_DECL_INSTANCE(parent_path)
@@ -155,5 +155,5 @@
 		var/datum/design/D = GLOBL.all_designs[design_type]
 		if(D.hidden || D.is_autolathe_only()) // These are never unlocked by research.
 			continue
-		if(isnull(design_nodes[design_type]))
+		if(isnull(D.tech_node))
 			warning("Design [design_type] isn't in any tech node.")

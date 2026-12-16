@@ -10,7 +10,7 @@
 /datum/research
 	var/alist/tech_levels = alist()					// The level of every tech. /decl/tech/* = level
 	var/list/unlocked_nodes = list()				// The typepath of every node that has been unlocked.
-	var/list/datum/design/known_designs = list()	// List of available designs. These come from unlocked nodes and design disks.
+	var/list/known_designs = list()					// Every available design, these come from unlocked nodes and design disks. /datum/design/* = design
 	var/alist/reliability_mods = alist()			// Reliability improvements made to designs. /datum/design/* = modifier
 
 	var/show_hidden_designs = FALSE // If true, displays designs marked as hidden.
@@ -39,7 +39,7 @@
 
 /datum/research/proc/add_node_designs(decl/tech_node/node)
 	for(var/design_type in node.designs)
-		known_designs |= GLOBL.all_designs[design_type]
+		known_designs[design_type] = GLOBL.all_designs[design_type]
 
 // Adds any hidden designs that are available. These aren't in a node, so they only need their levels.
 // This has to be called whenever a tech level is raised.
@@ -49,7 +49,7 @@
 	for(var/design_type in GLOBL.all_designs)
 		var/datum/design/D = GLOBL.all_designs[design_type]
 		if(D.hidden && !D.is_autolathe_only() && has_levels(D.req_tech))
-			known_designs |= D
+			known_designs[design_type] = D
 
 // Returns TRUE if the node should be shown. Nodes which need a secret tech are left out until it's been researched.
 /datum/research/proc/can_see_node(decl/tech_node/node)
@@ -84,8 +84,7 @@
 	if(node.starts_unlocked || !(node.type in unlocked_nodes))
 		return
 	unlocked_nodes.Remove(node.type)
-	for(var/design_type in node.designs)
-		known_designs.Remove(GLOBL.all_designs[design_type])
+	known_designs.Remove(node.designs)
 	var/decl/tech_category/category = GET_DECL_INSTANCE(node.category)
 	for_no_type_check(var/decl/tech_node/child, category.nodes)
 		if(node.type in child.parents)
@@ -104,17 +103,38 @@
 
 // Adds a design, keeping whichever reliability modifier is better.
 /datum/research/proc/add_design(datum/design/D, reliability_mod = 0)
-	known_designs |= D
+	known_designs[D.type] = D
 	if(reliability_mod > reliability_mods[D.type])
 		reliability_mods[D.type] = reliability_mod
+
+// Returns a known design from its typepath, or null if it isn't known.
+// If a DESIGN_TYPE_* flag is provided, then this also returns null for designs which can't be built that way.
+/datum/research/proc/get_design(design_type, build_type = null)
+	RETURN_TYPE(/datum/design)
+
+	var/datum/design/D = known_designs[design_type]
+	if(isnotnull(build_type) && !(D?.build_type & build_type))
+		return null
+	return D
+
+// Forgets a design and any improvements made to it. It's added back without them if its node is still unlocked.
+/datum/research/proc/reset_design(design_type)
+	known_designs.Remove(design_type)
+	reliability_mods.Remove(design_type)
+	refresh_research()
+
+// Forgets every design which didn't come from a node.
+/datum/research/proc/reset_all_designs()
+	known_designs.Cut()
+	refresh_research()
 
 // Adds everything that the other holder knows to this one.
 /datum/research/proc/copy_from(datum/research/other)
 	for(var/tech_type, tech_level in other.tech_levels)
 		add_tech(tech_type, tech_level)
 	unlocked_nodes |= other.unlocked_nodes
-	for_no_type_check(var/datum/design/D, other.known_designs)
-		add_design(D, other.reliability_mods[D.type]) // This includes the designs from their nodes.
+	for(var/design_type, design in other.known_designs)
+		add_design(design, other.reliability_mods[design_type]) // This includes the designs from their nodes.
 	add_hidden_designs()
 
 // Returns the level that a tech would have after analysing an item which has the provided level in it.
@@ -135,9 +155,10 @@
 
 // Improves the reliability of the design which builds the provided path.
 /datum/research/proc/update_design(path)
-	for_no_type_check(var/datum/design/D, known_designs)
+	for(var/design_type in known_designs)
+		var/datum/design/D = known_designs[design_type]
 		if(D.build_path == path)
-			reliability_mods[D.type] += rand(1, 2)
+			reliability_mods[design_type] += rand(1, 2)
 			break
 
 // Returns the reliability of a design, based on its improvements and the levels of the techs it needs.
@@ -152,7 +173,7 @@
 	for(var/design_type in GLOBL.all_designs)
 		var/datum/design/D = GLOBL.all_designs[design_type]
 		if((D.build_type & DESIGN_TYPE_AUTOLATHE) && (!D.hidden || show_hidden_designs))
-			known_designs |= D
+			known_designs[design_type] = D
 
 /*
  * Technology Declarations

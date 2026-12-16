@@ -60,6 +60,7 @@
 	power_usage[USE_POWER_IDLE] /= max(1, total_rating)
 
 /obj/machinery/r_n_d/server/process()
+	var/was_working = health > 0
 	var/datum/gas_mixture/environment = loc.return_air()
 	switch(environment.temperature)
 		if(0 to T0C)
@@ -69,18 +70,31 @@
 		if((T20C + 20) to (T0C + 70))
 			health = max(0, health - 1)
 	if(health <= 0)
-		griefProtection() //I dont like putting this in process() but it's the best I can do without re-writing a chunk of rd servers.
-		files.known_designs.Cut()
-		for_no_type_check(var/decl/tech/T, GET_DECL_SUBTYPE_INSTANCES(/decl/tech))
-			if(prob(1))
-				files.tech_levels[T.type] = max(files.tech_levels[T.type] - 1, T.starting_level)
-		files.refresh_research()
+		corrupt_data(was_working)
 	if(delay)
 		delay--
 	else
 		//produce_heat(heat_gen)
 		produce_heat(operating_temperature)
 		delay = initial(delay)
+
+/*
+ * corrupt_data()
+ *
+ * Slowly loses tech levels, called for as long as the server has no health left.
+ * Any designs which didn't come from a tech node are also forgotten, both when it first fails and whenever a level is lost.
+ */
+/obj/machinery/r_n_d/server/proc/corrupt_data(just_failed)
+	if(just_failed)
+		griefProtection()
+
+	var/data_lost = just_failed
+	for_no_type_check(var/decl/tech/T, GET_DECL_SUBTYPE_INSTANCES(/decl/tech))
+		if(files.tech_levels[T.type] > T.starting_level && prob(1))
+			files.tech_levels[T.type]--
+			data_lost = TRUE
+	if(data_lost)
+		files.reset_all_designs()
 
 /obj/machinery/r_n_d/server/meteorhit(obj/O)
 	griefProtection()
@@ -253,12 +267,7 @@
 	else if(href_list["reset_design"])
 		var/choice = alert("Design Data Deletion", "Are you sure you want to delete this design? If its node is still researched, it'll reset to its base reliability. Data lost cannot be recovered.", "Continue", "Cancel")
 		if(choice == "Continue")
-			for_no_type_check(var/datum/design/D, temp_server.files.known_designs)
-				if(D.type == text2path(href_list["reset_design"]))
-					temp_server.files.reliability_mods.Remove(D.type)
-					temp_server.files.known_designs.Remove(D)
-					break
-		temp_server.files.refresh_research()
+			temp_server.files.reset_design(text2path(href_list["reset_design"]))
 
 	updateUsrDialog()
 	return
@@ -316,9 +325,10 @@
 				dat += "* [node.name] "
 				dat += "<A href='byond://?src=\ref[src];reset_node=[node_type]'>(Reset)</A><BR>"
 			dat += "Known Designs<BR>"
-			for_no_type_check(var/datum/design/D, temp_server.files.known_designs)
+			for(var/design_type in temp_server.files.known_designs)
+				var/datum/design/D = temp_server.files.known_designs[design_type]
 				dat += "* [D.name] "
-				dat += "<A href='byond://?src=\ref[src];reset_design=[D.type]'>(Delete)</A><BR>"
+				dat += "<A href='byond://?src=\ref[src];reset_design=[design_type]'>(Delete)</A><BR>"
 			dat += "<HR><A href='byond://?src=\ref[src];main=1'>Main Menu</A>"
 
 		if(RDSCONTROL_SCREEN_TRANSFER_MENU) //Server Data Transfer

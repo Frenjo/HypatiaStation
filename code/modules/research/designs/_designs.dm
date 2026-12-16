@@ -52,6 +52,8 @@ other types of metals and chemistry for reagents).
 
 	var/name_prefix = null
 
+	var/decl/tech_node/tech_node = null	// The node which unlocks this, or null if it isn't in one. This is set automatically.
+
 	var/hidden = FALSE // If true, this design is only visible when the machine is hacked or emagged.
 
 /datum/design/New()

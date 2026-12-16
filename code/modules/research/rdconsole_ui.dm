@@ -254,32 +254,23 @@
 /obj/machinery/computer/rdconsole/proc/select_design_groups(alist/data, build_type = null)
 	RETURN_TYPE(/list)
 
-	// Every design which hasn't been put in a category yet. /datum/design/* = design
-	var/list/remaining_designs = list()
-	for_no_type_check(var/datum/design/design, files.known_designs)
-		if(isnull(build_type) || (design.build_type & build_type))
-			remaining_designs[design.type] = design
-
-	var/list/categories = list()
-	for_no_type_check(var/decl/tech_category/category, GET_DECL_SUBTYPE_INSTANCES(/decl/tech_category))
-		var/list/groups = list()
-		for_no_type_check(var/decl/tech_node/node, category.nodes)
-			var/list/datum/design/node_designs = list()
-			for(var/design_type in node.designs)
-				if(isnull(remaining_designs[design_type]))
-					continue
-				node_designs.Add(remaining_designs[design_type])
-				remaining_designs.Remove(design_type)
-			if(length(node_designs))
-				groups[node.name] = node_designs
-		if(length(groups))
-			categories[category.name] = groups
-
-	if(length(remaining_designs))
-		var/list/datum/design/other_designs = list()
-		for(var/design_type, design in remaining_designs)
+	var/alist/used_categories = alist() // /decl/tech_category/* = TRUE
+	var/list/datum/design/other_designs = list()
+	for(var/design_type in files.known_designs)
+		var/datum/design/design = files.get_design(design_type, build_type)
+		if(isnull(design))
+			continue
+		if(isnull(design.tech_node))
 			other_designs.Add(design)
-		categories[OTHER_CATEGORY] = list(OTHER_CATEGORY = other_designs)
+		else
+			used_categories[design.tech_node.category] = TRUE
+
+	var/list/categories = list() // The name of each tab = the category that it shows, which is null for other designs.
+	for_no_type_check(var/decl/tech_category/category, GET_DECL_SUBTYPE_INSTANCES(/decl/tech_category))
+		if(used_categories[category.type])
+			categories[category.name] = category
+	if(length(other_designs))
+		categories[OTHER_CATEGORY] = null
 
 	if(!(selected_category in categories))
 		selected_category = length(categories) ? categories[1] : null
@@ -289,7 +280,26 @@
 		tabs += list(alist("name" = category_name))
 	data["categories"] = tabs
 	data["selected_category"] = selected_category
-	return isnull(selected_category) ? list() : categories[selected_category]
+
+	if(isnull(selected_category))
+		return list()
+	if(selected_category == OTHER_CATEGORY)
+		return list(OTHER_CATEGORY = other_designs)
+	return get_category_groups(categories[selected_category], build_type)
+
+// Returns the known designs from each node in a category, as an associative list of node names to lists of designs.
+/obj/machinery/computer/rdconsole/proc/get_category_groups(decl/tech_category/category, build_type = null)
+	RETURN_TYPE(/list)
+
+	. = list()
+	for_no_type_check(var/decl/tech_node/node, category.nodes)
+		var/list/datum/design/node_designs = list()
+		for(var/design_type in node.designs)
+			var/datum/design/design = files.get_design(design_type, build_type)
+			if(isnotnull(design))
+				node_designs.Add(design)
+		if(length(node_designs))
+			.[node.name] = node_designs
 
 // Returns the names of every machine which can build the provided design.
 /obj/machinery/computer/rdconsole/proc/get_machine_names(datum/design/design)
@@ -379,8 +389,8 @@
 		return FALSE
 
 	if(topic.has("build"))
-		var/datum/design/design = GLOBL.all_designs[topic.get_path("build")]
-		if(design in files.known_designs)
+		var/datum/design/design = files.get_design(topic.get_path("build"))
+		if(isnotnull(design))
 			machine.queue_design(design, clamp(round(topic.get_num("amount") || 1), 1, MAX_BUILD_AMOUNT), user)
 		return TRUE
 
@@ -523,8 +533,8 @@
 		tech_disk.stored = copied_type
 		tech_disk.stored_level = files.tech_levels[copied_type]
 	else if(istype(loaded_disk, /obj/item/disk/design))
-		var/datum/design/design = GLOBL.all_designs[copied_type]
-		if(!(design in files.known_designs))
+		var/datum/design/design = files.get_design(copied_type)
+		if(isnull(design))
 			return
 		var/obj/item/disk/design/design_disk = loaded_disk
 		design_disk.blueprint = design

@@ -123,14 +123,20 @@
 		if(1)
 			visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"No records in User DB.\"")
 
+// Returns every known design in the provided part set that this can build.
+/obj/machinery/robotics_fabricator/proc/get_part_set_designs(set_name)
+	RETURN_TYPE(/list/datum/design)
+
+	. = list()
+	for(var/design_type in files.known_designs)
+		var/datum/design/D = files.get_design(design_type, design_flag)
+		if(set_name in D?.categories)
+			. += D
+
 /obj/machinery/robotics_fabricator/proc/output_parts_list(set_name)
 	. = ""
-	for_no_type_check(var/datum/design/D, files.known_designs)
-		if(D.build_type & design_flag)
-			for(var/category in D.categories)
-				if(category != set_name)
-					continue
-				. += "<div class='part'>[output_part_info(D)]<br>\[[has_materials(D) ? "<a href='byond://?src=\ref[src];part=[D.type]'>Build</a> | " : null]<a href='byond://?src=\ref[src];add_to_queue=[D.type]'>Add to queue</a>\]\[<a href='byond://?src=\ref[src];part_desc=[D.type]'>?</a>\]</div>"
+	for_no_type_check(var/datum/design/D, get_part_set_designs(set_name))
+		. += "<div class='part'>[output_part_info(D)]<br>\[[has_materials(D) ? "<a href='byond://?src=\ref[src];part=[D.type]'>Build</a> | " : null]<a href='byond://?src=\ref[src];add_to_queue=[D.type]'>Add to queue</a>\]\[<a href='byond://?src=\ref[src];part_desc=[D.type]'>?</a>\]</div>"
 
 /obj/machinery/robotics_fabricator/proc/output_part_info(datum/design/D)
 	var/obj/part = D.build_path
@@ -184,12 +190,8 @@
 
 /obj/machinery/robotics_fabricator/proc/add_part_set_to_queue(set_name)
 	if(set_name in part_sets)
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			if(D.build_type & design_flag)
-				for(var/category in D.categories)
-					if(category != set_name)
-						continue
-					add_to_queue(D)
+		for_no_type_check(var/datum/design/D, get_part_set_designs(set_name))
+			add_to_queue(D)
 
 /obj/machinery/robotics_fabricator/proc/add_to_queue(datum/design/D)
 	if(!istype(queue))
@@ -371,23 +373,15 @@
 				screen = "parts"
 
 	else if(topic.has("part"))
-		var/path = topic.get_path("part")
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			if(D.build_type & design_flag)
-				if(D.type == path)
-					if(!processing_queue)
-						build_part(D)
-					else
-						add_to_queue(D)
-					break
+		var/datum/design/D = files.get_design(topic.get_path("part"), design_flag)
+		if(isnotnull(D))
+			if(!processing_queue)
+				build_part(D)
+			else
+				add_to_queue(D)
 
 	else if(topic.has("add_to_queue"))
-		var/path = topic.get_path("add_to_queue")
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			if(D.build_type & design_flag)
-				if(D.type == path)
-					add_to_queue(D)
-					break
+		add_to_queue(files.get_design(topic.get_path("add_to_queue"), design_flag))
 		return update_queue_on_page()
 
 	else if(topic.has("remove_from_queue"))
@@ -430,16 +424,13 @@
 		return update_queue_on_page()
 
 	else if(topic.has("part_desc"))
-		var/path = topic.get_path("part_desc")
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			if(D.build_type & design_flag)
-				if(D.type == path)
-					var/obj/part = D.build_path
-					temp = {"<h1>[initial(part.name)] description:</h1>
-								[initial(part.desc)]<br>
-								<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>
-							"}
-					break
+		var/datum/design/D = files.get_design(topic.get_path("part_desc"), design_flag)
+		if(isnotnull(D))
+			var/obj/part = D.build_path
+			temp = {"<h1>[initial(part.name)] description:</h1>
+						[initial(part.desc)]<br>
+						<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>
+					"}
 
 	else if(topic.has("remove_mat") && topic.has("material"))
 		var/decl/material/material_type = topic.get_path("material")
