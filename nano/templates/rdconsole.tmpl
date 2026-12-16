@@ -231,7 +231,7 @@
 				<div class="rdStore rdMuted"><div class="rdStoreName"></div><div class="rdStoreLabel">Eject sheets</div></div>
 				{{for materials}}
 					<div class="rdStore">
-						<div class="rdStoreName">{{:name}}</div><div class="rdStoreAmount">{{:amount}}</div>
+						<div class="rdStoreName" style="color: {{:colour}};"><b>{{:name}}</b></div><div class="rdStoreAmount">{{:amount}}</div>
 						{{:~link('1', null, {'eject_sheets' : id, 'amount' : 1}, one ? null : 'disabled')}}
 						{{:~link('5', null, {'eject_sheets' : id, 'amount' : 5}, five ? null : 'disabled')}}
 						{{:~link('Max', null, {'eject_sheets' : id, 'amount' : 50}, one ? null : 'disabled')}}

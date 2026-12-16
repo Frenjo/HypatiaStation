@@ -192,6 +192,7 @@
 		materials += list(alist(
 			"id" = "[material_type]",
 			"name" = material_type::name,
+			"colour" = material_type::colour_code,
 			"amount" = round(sheet_count, 0.1),
 			"one" = sheet_count >= 1,
 			"five" = sheet_count >= 5
