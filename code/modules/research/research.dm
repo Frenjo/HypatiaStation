@@ -117,6 +117,19 @@
 		return null
 	return D
 
+// Returns the known designs as an associative list of category names to lists of designs.
+// If a DESIGN_TYPE_* flag is provided, then this only includes designs which can be built that way.
+/datum/research/proc/get_designs_by_category(build_type = null)
+	RETURN_TYPE(/list)
+
+	. = list()
+	for(var/design_type in known_designs)
+		var/datum/design/D = get_design(design_type, build_type)
+		for(var/category in D?.categories)
+			if(isnull(.[category]))
+				.[category] = list()
+			.[category] += D
+
 // Forgets a design and any improvements made to it. It's added back without them if its node is still unlocked.
 /datum/research/proc/reset_design(design_type)
 	known_designs.Remove(design_type)
@@ -170,6 +183,7 @@
 
 // Autolathes don't use tech nodes, so they know all of their designs from the start.
 /datum/research/autolathe/refresh_research()
+	known_designs.Cut() // The hidden ones are forgotten if they're no longer shown.
 	for(var/design_type in GLOBL.all_designs)
 		var/datum/design/D = GLOBL.all_designs[design_type]
 		if((D.build_type & DESIGN_TYPE_AUTOLATHE) && (!D.hidden || show_hidden_designs))

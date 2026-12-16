@@ -1,4 +1,4 @@
-/* Shared by windows for machines which build things (rdconsole.tmpl and fabricator.tmpl). */
+/* Shared by windows for machines which build things (rdconsole.tmpl, fabricator.tmpl and autolathe.tmpl). */
 
 /* Fills the window, so that only the lists inside it ever need to scroll. */
 #mainTemplate { display: flex; flex-direction: column; height: 796px; }
@@ -40,7 +40,7 @@
 .fabFillPanel > * { flex: none; }
 .fabFillPanel > .fabQueue { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
 
-/* Fabricator part sets */
+/* Fabricator part sets and autolathe categories */
 .fabSets { flex: none; width: 216px; margin: 3px 8px 0 0; overflow-y: auto; }
 .fabSets h3 { padding: 6px 0 4px 0; }
 .fabSets h3:first-child { padding-top: 0; }

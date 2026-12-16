@@ -21,7 +21,7 @@
 		"groups" = get_set_group_data(available_sets),
 		"selected_set" = selected_set,
 		"parts" = get_part_data(selected_set && available_sets[selected_set], container),
-		"materials" = get_material_data(container),
+		"materials" = container.get_ui_data(),
 		"material_max" = round(container.get_total_type_capacity(accepted_materials[1]) / SHEET_MATERIAL_AMOUNT, 0.1)
 	)
 	add_queue_data(data, container)
@@ -60,39 +60,15 @@
 	. = list()
 	for_no_type_check(var/datum/design/D, designs)
 		var/obj/part = D.build_path
-		var/list/costs = list()
-		var/has_enough = TRUE
 		var/list/required_materials = calculate_materials_with_coeff(D)
-		for_no_type_check_assoc(var/decl/material/material_type, material_amount, required_materials)
-			var/enough = container.can_remove_amount(material_type, material_amount)
-			if(!enough)
-				has_enough = FALSE
-			costs += list(alist("text" = get_material_text(material_type, material_amount), "enough" = enough))
 		. += list(alist(
 			"id" = "[D.type]",
 			"name" = capitalize(part::name),
 			"desc" = part::desc,
 			"icon" = get_type_icon_css(part),
-			"costs" = costs,
+			"costs" = container.get_cost_ui_data(required_materials),
 			"time" = get_duration_text(get_construction_time_w_coeff(D)),
-			"can_build" = has_enough && isnull(being_built)
-		))
-
-// Returns the data for each stored material.
-/obj/machinery/robotics_fabricator/proc/get_material_data(datum/component/material_container/container)
-	RETURN_TYPE(/list)
-
-	. = list()
-	var/list/stored_materials = container.get_all_materials()
-	for_no_type_check_assoc(var/decl/material/material_type, material_amount, stored_materials)
-		var/sheet_count = material_amount / material_type::per_unit
-		. += list(alist(
-			"id" = "[material_type]",
-			"name" = material_type::name,
-			"colour" = material_type::colour_code,
-			"amount" = round(sheet_count, 0.01),
-			"one" = sheet_count >= 1,
-			"ten" = sheet_count >= 10
+			"can_build" = isnull(being_built) && container.has_materials(required_materials)
 		))
 
 // Adds the data for the part being built, and for everything in the queue.
@@ -133,10 +109,6 @@
 	data["queue_time"] = get_duration_text(queue_duration)
 	data["queue_missing"] = jointext(missing_materials, ", ")
 	data["processing"] = processing_queue
-
-// Returns an amount of a material as text, in sheets.
-/obj/machinery/robotics_fabricator/proc/get_material_text(decl/material/material_type, amount)
-	return "[round(amount / material_type::per_unit, 0.01)] [lowertext(material_type::name)]"
 
 /obj/machinery/robotics_fabricator/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
@@ -183,11 +155,8 @@
 			sync()
 
 	else if(topic.has("eject_sheets"))
-		var/decl/material/material_type = topic.get_path("eject_sheets")
 		GET_COMPONENT(container, /datum/component/material_container)
-		if(container.can_contain(material_type))
-			var/ejected_amount = container.eject_sheets(material_type, clamp(round(topic.get_num("amount") || 1), 1, /obj/item/stack/sheet::max_amount))
-			notice = "Ejected [ejected_amount] sheet\s of [lowertext(material_type::name)]."
+		notice = container.eject_from_topic(topic)
 
 #undef MAX_BUILD_AMOUNT
 #undef MAX_QUEUED_PARTS

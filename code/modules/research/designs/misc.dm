@@ -8,6 +8,7 @@
 	build_type = DESIGN_TYPE_PROTOLATHE | DESIGN_TYPE_AUTOLATHE
 	materials = alist(/decl/material/iron = QUARTER_SHEET_MATERIAL_AMOUNT * 3, /decl/material/plastic = QUARTER_SHEET_MATERIAL_AMOUNT * 3)
 	build_path = /obj/item/disk/design
+	categories = list("Components")
 
 /datum/design/tech_disk
 	name = "Disk Design (Technology Data)"
@@ -16,6 +17,7 @@
 	build_type = DESIGN_TYPE_PROTOLATHE | DESIGN_TYPE_AUTOLATHE
 	materials = alist(/decl/material/iron = QUARTER_SHEET_MATERIAL_AMOUNT * 3, /decl/material/plastic = QUARTER_SHEET_MATERIAL_AMOUNT * 3)
 	build_path = /obj/item/disk/tech
+	categories = list("Components")
 
 ////////////////////////////////////////////////
 ////////// Non-Circuit Computer Stuff //////////

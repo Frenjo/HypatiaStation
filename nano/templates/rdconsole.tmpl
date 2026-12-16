@@ -232,9 +232,9 @@
 				{{for materials}}
 					<div class="fabStore">
 						<div class="fabStoreName" style="color: {{:colour}};"><b>{{:name}}</b></div><div class="fabStoreAmount">{{:amount}}</div>
-						{{:~link('1', null, {'eject_sheets' : id, 'amount' : 1}, one ? null : 'disabled')}}
-						{{:~link('5', null, {'eject_sheets' : id, 'amount' : 5}, five ? null : 'disabled')}}
-						{{:~link('Max', null, {'eject_sheets' : id, 'amount' : 50}, one ? null : 'disabled')}}
+						{{:~link('1', null, {'eject_sheets' : id, 'amount' : 1}, sheets >= 1 ? null : 'disabled')}}
+						{{:~link('5', null, {'eject_sheets' : id, 'amount' : 5}, sheets >= 5 ? null : 'disabled')}}
+						{{:~link('Max', null, {'eject_sheets' : id, 'amount' : 50}, sheets >= 1 ? null : 'disabled')}}
 					</div>
 				{{/for}}
 			</div>

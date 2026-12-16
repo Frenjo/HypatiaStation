@@ -12,6 +12,7 @@
 	build_type = DESIGN_TYPE_PROTOLATHE | DESIGN_TYPE_AUTOLATHE
 	materials = alist(/decl/material/plastic = 0.25 MATERIAL_SHEETS, /decl/material/glass = 0.25 MATERIAL_SHEETS)
 	build_path = /obj/item/stock_part/capacitor
+	categories = list("Components")
 
 /datum/design/stock_part/basic_scanning_module
 	name = "Basic Scanning Module"
@@ -19,6 +20,7 @@
 	build_type = DESIGN_TYPE_PROTOLATHE | DESIGN_TYPE_AUTOLATHE
 	materials = alist(/decl/material/plastic = 0.25 MATERIAL_SHEETS, /decl/material/glass = QUARTER_SHEET_MATERIAL_AMOUNT * 0.5)
 	build_path = /obj/item/stock_part/scanning_module
+	categories = list("Components")
 
 /datum/design/stock_part/micro_mani
 	name = "Micro-Manipulator"
@@ -26,6 +28,7 @@
 	build_type = DESIGN_TYPE_PROTOLATHE | DESIGN_TYPE_AUTOLATHE
 	materials = alist(/decl/material/plastic = 0.25 MATERIAL_SHEETS)
 	build_path = /obj/item/stock_part/manipulator
+	categories = list("Components")
 
 /datum/design/stock_part/basic_micro_laser
 	name = "Basic Micro-Laser"
@@ -33,6 +36,7 @@
 	build_type = DESIGN_TYPE_PROTOLATHE | DESIGN_TYPE_AUTOLATHE
 	materials = alist(/decl/material/plastic = 0.25 MATERIAL_SHEETS, /decl/material/glass = QUARTER_SHEET_MATERIAL_AMOUNT * 0.5)
 	build_path = /obj/item/stock_part/micro_laser
+	categories = list("Components")
 
 /datum/design/stock_part/basic_matter_bin
 	name = "Basic Matter Bin"
@@ -40,6 +44,7 @@
 	build_type = DESIGN_TYPE_PROTOLATHE | DESIGN_TYPE_AUTOLATHE
 	materials = alist(/decl/material/plastic = 0.25 MATERIAL_SHEETS)
 	build_path = /obj/item/stock_part/matter_bin
+	categories = list("Components")
 
 /datum/design/stock_part/console_screen
 	name = "Console Screen"
@@ -47,6 +52,7 @@
 	build_type = DESIGN_TYPE_PROTOLATHE | DESIGN_TYPE_AUTOLATHE
 	materials = alist(/decl/material/glass = QUARTER_SHEET_MATERIAL_AMOUNT * 0.5)
 	build_path = /obj/item/stock_part/console_screen
+	categories = list("Components")
 
 // Rating 2.
 /datum/design/stock_part/adv_capacitor
@@ -238,25 +244,25 @@
 	name_prefix = "Power Cell Design"
 
 /datum/design/power_cell/basic
-	name = "Basic"
+	name = "Basic Power Cell"
 	desc = "A power cell that holds 1000 units of energy."
 	req_tech = alist(/decl/tech/power_storage = 1)
 	build_type = DESIGN_TYPE_PROTOLATHE | DESIGN_TYPE_AUTOLATHE | DESIGN_TYPE_ROBOFAB | DESIGN_TYPE_MECHFAB
 	materials = alist(/decl/material/steel = 1.75 MATERIAL_SHEETS, /decl/material/glass = QUARTER_SHEET_MATERIAL_AMOUNT * 0.5)
 	build_path = /obj/item/cell
-	categories = list("Power Cells")
+	categories = list("Power Cells", "Components")
 
 /datum/design/power_cell/high
-	name = "High-Capacity"
+	name = "High-Capacity Power Cell"
 	desc = "A power cell that holds 10000 units of energy."
 	req_tech = alist(/decl/tech/power_storage = 2)
 	build_type = DESIGN_TYPE_PROTOLATHE | DESIGN_TYPE_AUTOLATHE | DESIGN_TYPE_ROBOFAB | DESIGN_TYPE_MECHFAB
 	materials = alist(/decl/material/steel = 1.75 MATERIAL_SHEETS, /decl/material/glass = QUARTER_SHEET_MATERIAL_AMOUNT * 0.6)
 	build_path = /obj/item/cell/high
-	categories = list("Power Cells")
+	categories = list("Power Cells", "Components")
 
 /datum/design/power_cell/super
-	name = "Super-Capacity"
+	name = "Super-Capacity Power Cell"
 	desc = "A power cell that holds 20000 units of energy."
 	req_tech = alist(/decl/tech/materials = 2, /decl/tech/power_storage = 3)
 	reliability_base = 75
@@ -269,7 +275,7 @@
 	categories = list("Power Cells")
 
 /datum/design/power_cell/hyper
-	name = "Hyper-Capacity"
+	name = "Hyper-Capacity Power Cell"
 	desc = "A power cell that holds 30000 units of energy."
 	req_tech = alist(/decl/tech/materials = 4, /decl/tech/power_storage = 5)
 	reliability_base = 70

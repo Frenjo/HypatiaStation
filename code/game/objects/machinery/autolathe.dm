@@ -14,7 +14,6 @@
 		USE_POWER_ACTIVE = 100
 	)
 
-
 	var/datum/research/files
 
 	var/hacked = FALSE
@@ -23,7 +22,9 @@
 
 	var/datum/wires/autolathe/wires = null
 
-	var/busy = FALSE
+	var/datum/design/being_built = null	// The design being built right now.
+	var/build_amount = 0				// How many of it are being built.
+	var/build_start_time = 0			// The world.time at which it was started.
 
 /obj/machinery/autolathe/New()
 	add_component(/datum/component/material_container, list(
@@ -58,70 +59,6 @@
 	GET_COMPONENT(container, /datum/component/material_container)
 	container.set_max_capacity(total_rating * 2)
 
-/obj/machinery/autolathe/interact(mob/user)
-	if(..())
-		return
-
-	if(shocked)
-		shock(user, 50)
-
-	if(panel_open)
-		wires_win(user, 50)
-		return
-
-	if(disabled)
-		to_chat(user, SPAN_WARNING("You press the button, but nothing happens."))
-		return
-
-	regular_win(user)
-	return
-
-/obj/machinery/autolathe/proc/wires_win(mob/user)
-	var/dat
-	dat += "Autolathe Wires:"
-	dat += "<br>"
-	dat += wires.GetInteractWindow()
-
-/obj/machinery/autolathe/proc/regular_win(mob/user)
-	var/dat = "<html><head><title>[name]</title></head><body>"
-	dat += "<tt>"
-	GET_COMPONENT(container, /datum/component/material_container)
-	var/list/materials = container.get_all_materials()
-	for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
-		dat += "<font color='[material_type::colour_code]'><b>[material_type::name]:</b></font> [material_amount]cm<sup>3</sup>"
-		dat += " (MAX: [container.get_total_type_capacity(material_type)]cm<sup>3</sup>)"
-		dat += "<br>"
-	dat += "<b>Total Amount:</b> [container.get_total_amount()]cm<sup>3</sup> (MAX: [container.get_total_capacity()]cm<sup>3</sup>)"
-	dat += "<hr>"
-
-	for(var/design_type in files.known_designs)
-		var/datum/design/D = files.known_designs[design_type]
-		var/obj/thing = D.build_path
-		var/title = "[initial(thing.name)] ([output_item_cost(D)])"
-		if(!container.has_materials(D.materials))
-			dat += title
-			dat += "<br>"
-			continue
-		dat += "<A href='byond://?src=\ref[src];make=[D.type]'>[title]</A>"
-		if(ispath(D.build_path, /obj/item/stack))
-			var/obj/item/stack/S = thing
-			var/max_multiplier = initial(S.max_amount)
-			var/list/matter_amounts = initial(S.matter_amounts)
-			for(var/material_type, material_amount in matter_amounts)
-				max_multiplier = min(max_multiplier, round(container.get_type_amount(material_type) / material_amount))
-			if(max_multiplier > 1)
-				dat += " |"
-			if(max_multiplier > 10)
-				dat += " <A href='byond://?src=\ref[src];make=[D.type];multiplier=10'>x10</A>"
-			if(max_multiplier > 25)
-				dat += " <A href='byond://?src=\ref[src];make=[D.type];multiplier=25'>x25</A>"
-			if(max_multiplier > 1)
-				dat += " <A href='byond://?src=\ref[src];make=[D.type];multiplier=[max_multiplier]'>x[max_multiplier]</A>"
-		dat += "<br>"
-	dat += "</tt></body></html>"
-	SHOW_BROWSER(user, dat, "window=autolathe_regular;size=600x800")
-	onclose(user, "autolathe_regular")
-
 /obj/machinery/autolathe/proc/shock(mob/user, prb)
 	if(stat & (BROKEN | NOPOWER))		// unpowered, no shock
 		return 0
@@ -136,17 +73,26 @@
 /obj/machinery/autolathe/attack_tool(obj/item/tool, mob/user)
 	if(stat)
 		return TRUE
-	if(busy)
-		to_chat(user, SPAN_WARNING("The autolathe is busy. Please wait for completion of previous operation."))
+	if(isnotnull(being_built) && (isscrewdriver(tool) || iscrowbar(tool)))
+		to_chat(user, SPAN_WARNING("\The [src] is busy. Please wait for completion of the previous operation."))
+		return TRUE
+	if(panel_open && (iswirecutter(tool) || ismultitool(tool)))
+		attack_hand(user)
 		return TRUE
 
 	return ..()
 
 /obj/machinery/autolathe/on_panel_toggled(mob/user)
 	icon_state = panel_open ? "autolathe_t" : "autolathe"
+	if(panel_open)
+		global.PCnanoui.close_uis(src)
 
 /obj/machinery/autolathe/attack_by(obj/item/I, mob/user)
 	if(..())
+		return TRUE
+
+	if(panel_open)
+		to_chat(user, SPAN_WARNING("You can't load \the [src] while it's opened."))
 		return TRUE
 
 	// If it doesn't have any matter then we obviously can't recycle it.
@@ -169,83 +115,96 @@
 	return TRUE
 
 /obj/machinery/autolathe/attack_hand(mob/user)
+	if(..())
+		return
+	if(shocked)
+		shock(user, 50)
+
 	user.set_machine(src)
-	interact(user)
-
-/obj/machinery/autolathe/can_handle_topic(mob/user)
-	. = ..()
-	if(!.)
-		return FALSE
-	if(busy)
-		to_chat(user, SPAN_WARNING("\The [src] is busy. Please wait for completion of the previous operation."))
-		return FALSE
-
-/obj/machinery/autolathe/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("make"))
-		var/datum/design/D = files.get_design(topic.get_path("make"))
-		var/multiplier = topic.get_num("multiplier")
-		if(isnotnull(D))
-			build_item(D, isnotnull(multiplier) ? multiplier : 1)
-
-/obj/machinery/autolathe/proc/output_item_cost(datum/design/D)
-	var/i = 0
-	GET_COMPONENT(container, /datum/component/material_container)
-	for_no_type_check_assoc(var/decl/material/material_type, material_amount, D.materials)
-		if(container.can_contain(material_type))
-			. += "[i ? " / " : null][material_amount]cm<sup>3</sup> [lowertext(material_type::name)]"
-			i++
+	if(panel_open)
+		wires.Interact(user)
+	else if(disabled)
+		to_chat(user, SPAN_WARNING("You press the button, but nothing happens."))
+	else
+		ui_interact(user)
 
 /obj/machinery/autolathe/proc/set_hacked(new_hacked)
 	hacked = new_hacked
 	files.show_hidden_designs = hacked
 	files.refresh_research()
+	global.PCnanoui.update_uis(src)
 
-/obj/machinery/autolathe/proc/build_item(datum/design/D, multiplier)
-	busy = TRUE
+/*
+ * build_design()
+ *
+ * Starts building one or more copies of the provided design, as long as nothing else is being built and there are enough materials.
+ * This takes the same amount of time no matter how many are being built.
+ * Returns TRUE if it was started, otherwise returns FALSE.
+ */
+/obj/machinery/autolathe/proc/build_design(datum/design/D, amount)
 	GET_COMPONENT(container, /datum/component/material_container)
-	var/total_amount_used = container.remove_materials(D.materials)
+	if(isnotnull(being_built) || !container.has_materials(D.materials, amount))
+		return FALSE
+
+	being_built = D
+	build_amount = amount
+	build_start_time = world.time
+	var/total_amount_used = container.remove_materials(D.materials, amount)
 	icon_state = "autolathe_n"
-	power_usage[USE_POWER_ACTIVE] = max(2000, total_amount_used * multiplier / 5)
+	power_usage[USE_POWER_ACTIVE] = max(2000, total_amount_used / 5)
 	update_power_state(USE_POWER_ACTIVE)
-	updateUsrDialog()
-	sleep(D.build_time)
+	spawn(D.build_time)
+		if(!GC_DESTROYED(src))
+			finish_design()
+	return TRUE
+
+// Creates whatever was being built, as a single stack if possible.
+/obj/machinery/autolathe/proc/finish_design()
+	var/datum/design/D = being_built
+	being_built = null
 	update_power_state(USE_POWER_IDLE)
 	power_usage[USE_POWER_ACTIVE] = initial(power_usage[USE_POWER_ACTIVE])
 	icon_state = "autolathe"
 
+	var/turf/output_turf = get_step(src, SOUTH)
+	if(ispath(D.build_path, /obj/item/stack))
+		var/obj/item/stack/output_stack = create_output(D, output_turf)
+		output_stack.amount = build_amount
+	else
+		for(var/i in 1 to build_amount)
+			create_output(D, output_turf)
+	global.PCnanoui.update_uis(src)
+
+// Creates and returns a single copy of the provided design, which can be recycled for the materials that it cost.
+/obj/machinery/autolathe/proc/create_output(datum/design/D, turf/output_turf)
 	var/obj/item/output = new D.build_path()
-	if(multiplier > 1)
-		var/obj/item/stack/output_stack = output
-		output_stack.amount = multiplier
-	output.forceMove(get_step(src, SOUTH))
+	output.forceMove(output_turf)
 	for(var/material_type, material_amount in D.materials)
 		output.matter_amounts[material_type] = material_amount
-	busy = FALSE
-	updateUsrDialog()
+	return output
 
+// Recycles the provided item, or as much of it as there's room for if it's a stack.
 /obj/machinery/autolathe/proc/add_item(obj/item/I, mob/user)
 	var/amount = 1
+	var/list/added_materials = I.matter_amounts
 	GET_COMPONENT(container, /datum/component/material_container)
 	if(istype(I, /obj/item/stack))
 		var/obj/item/stack/input_stack = I
 		if(!do_after(user, 0.25 SECONDS))
 			to_chat(user, SPAN_WARNING("You fail to insert \the [input_stack] into \the [src]."))
-			return TRUE
+			return
 		amount = input_stack.amount
-		for(var/material_type, material_amount in I.matter_amounts)
+		for(var/material_type, material_amount in added_materials)
 			amount = min(amount, round(container.get_remaining_type_capacity(material_type) / material_amount))
+		if(amount < 1) // It could have been filled or used up while waiting.
+			return
 		input_stack.use(amount)
 		to_chat(user, SPAN_INFO("You insert [amount] [input_stack.singular_name]\s into \the [src]."))
 	else
 		to_chat(user, SPAN_INFO("You insert \the [I] into \the [src]."))
-
-	busy = TRUE
-	var/total_amount_added = container.add_materials(I.matter_amounts, amount)
-	use_power(max(1000, (total_amount_added * amount) / 10))
-	if(isnotnull(I))
 		user.drop_from_inventory(I)
 		qdel(I)
-	busy = FALSE
-	updateUsrDialog()
-	return TRUE
+
+	var/total_amount_added = container.add_materials(added_materials, amount)
+	use_power(max(1000, total_amount_added / 10))
+	global.PCnanoui.update_uis(src)

@@ -186,19 +186,7 @@
 		groups += list(alist("name" = group_name, "designs" = design_data))
 	data["groups"] = groups
 
-	var/list/materials = list()
-	var/list/stored_materials = container.get_all_materials()
-	for_no_type_check_assoc(var/decl/material/material_type, material_amount, stored_materials)
-		var/sheet_count = material_amount / material_type::per_unit
-		materials += list(alist(
-			"id" = "[material_type]",
-			"name" = material_type::name,
-			"colour" = material_type::colour_code,
-			"amount" = round(sheet_count, 0.1),
-			"one" = sheet_count >= 1,
-			"five" = sheet_count >= 5
-		))
-	data["materials"] = materials
+	data["materials"] = container.get_ui_data()
 	data["material_total"] = round(container.get_total_amount() / SHEET_MATERIAL_AMOUNT, 0.1)
 	data["material_max"] = round(container.get_total_capacity() / SHEET_MATERIAL_AMOUNT, 0.1)
 
@@ -389,11 +377,8 @@
 		return TRUE
 
 	if(topic.has("eject_sheets"))
-		var/decl/material/material_type = topic.get_path("eject_sheets")
 		GET_COMPONENT_FROM(container, /datum/component/material_container, machine)
-		if(container.can_contain(material_type))
-			var/ejected_amount = container.eject_sheets(material_type, clamp(round(topic.get_num("amount") || 1), 1, /obj/item/stack/sheet::max_amount))
-			notice = "Ejected [ejected_amount] sheet\s of [lowertext(material_type::name)]."
+		notice = container.eject_from_topic(topic)
 		return TRUE
 
 	if(topic.has("purge"))

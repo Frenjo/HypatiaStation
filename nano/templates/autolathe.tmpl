@@ -1,0 +1,51 @@
+{{if notice}}
+	<div class="notice">{{:~link('Dismiss', 'close', {'clear_notice' : 1})}}{{:notice}}</div>
+{{/if}}
+
+<div class="fabColumns">
+	<div class="fabSets" data-scroll="categories">
+		<h3>Categories</h3>
+		{{for categories}}
+			{{:~link(name + '<span>' + count + '</span>', null, {'category' : name}, name == ~root.selected_category ? 'selected' : null, 'fabMenuButton')}}
+		{{/for}}
+	</div>
+	<div class="fabMain">
+		<div class="fabHead"><h2>{{:selected_category}}</h2></div>
+		<div class="fabCards" data-scroll="designs {{:selected_category}}">
+			{{for designs}}
+				<div class="fabBuild">
+					<div class="fabIcon" style="{{:icon}}"></div>
+					<div class="fabBuildText"><b{{if hidden}} class="bad"{{/if}}>{{:name}}</b><br>
+						{{if desc}}<div class="fabDesc">{{:desc}}</div>{{/if}}
+						{{for costs}}<span class="fabCost {{:enough ? 'fabMuted' : 'fabMissing'}}">{{:text}}</span>{{/for}}
+					</div>
+					{{for ~root.build_amounts ~id=id ~buildable=buildable}}
+						{{:~link(#data == 1 ? 'Make' : 'x' + #data, null, {'make' : ~id, 'amount' : #data}, #data <= ~buildable ? null : 'disabled')}}
+					{{/for}}
+				</div>
+			{{/for}}
+		</div>
+	</div>
+	<div class="fabSide">
+		<div class="fabPanel">
+			<h3>Materials</h3>
+			<div class="fabStore fabMuted"><div class="fabStoreName fabStoreLabel">Holds {{:material_max}} sheets of each</div><div class="fabStoreLabel">Eject sheets</div></div>
+			{{for materials}}
+				<div class="fabStore">
+					<div class="fabStoreName" style="color: {{:colour}};"><b>{{:name}}</b></div><div class="fabStoreAmount">{{:amount}}</div>
+					{{:~link('1', null, {'eject_sheets' : id, 'amount' : 1}, sheets >= 1 ? null : 'disabled')}}
+					{{:~link('10', null, {'eject_sheets' : id, 'amount' : 10}, sheets >= 10 ? null : 'disabled')}}
+					{{:~link('Max', null, {'eject_sheets' : id, 'amount' : 50}, sheets >= 1 ? null : 'disabled')}}
+				</div>
+			{{/for}}
+		</div>
+		<div class="fabPanel">
+			<h3>Making</h3>
+			{{if building}}
+				{{:~displayBar(building.progress, 0, 100, 'good', building.name)}}<div class="fabMuted fabLine">{{:building.left}} left</div>
+			{{else}}
+				<span class="fabMuted">Nothing</span>
+			{{/if}}
+		</div>
+	</div>
+</div>

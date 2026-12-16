@@ -984,6 +984,7 @@
 #include "code\game\objects\machinery\airlock_control.dm"
 #include "code\game\objects\machinery\atmo_control.dm"
 #include "code\game\objects\machinery\autolathe.dm"
+#include "code\game\objects\machinery\autolathe_ui.dm"
 #include "code\game\objects\machinery\bees_apiary.dm"
 #include "code\game\objects\machinery\bluespace_beacon.dm"
 #include "code\game\objects\machinery\constructable_frame.dm"

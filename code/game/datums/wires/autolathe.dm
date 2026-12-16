@@ -19,10 +19,11 @@ var/const/AUTOLATHE_DISABLE_WIRE = 4
 		return 1
 	return 0
 
-/datum/wires/autolathe/Interact(mob/living/user)
-	if(CanUse(user))
-		var/obj/machinery/autolathe/V = holder
-		V.attack_hand(user)
+/datum/wires/autolathe/handle_topic(mob/user, datum/topic_input/topic, topic_result)
+	var/obj/machinery/autolathe/A = holder
+	if(A.shocked && A.shock(user, 50))
+		return
+	return ..()
 
 /datum/wires/autolathe/UpdateCut(index, mended)
 	var/obj/machinery/autolathe/A = holder
@@ -41,19 +42,13 @@ var/const/AUTOLATHE_DISABLE_WIRE = 4
 	switch(index)
 		if(AUTOLATHE_HACK_WIRE)
 			A.set_hacked(!A.hacked)
-			spawn(50)
-				if(A && !IsIndexCut(index))
-					A.set_hacked(FALSE)
-					Interact(usr)
 		if(AUTOLATHE_SHOCK_WIRE)
 			A.shocked = !A.shocked
-			spawn(50)
-				if(A && !IsIndexCut(index))
-					A.shocked = FALSE
-					Interact(usr)
 		if(AUTOLATHE_DISABLE_WIRE)
 			A.disabled = !A.disabled
-			spawn(50)
-				if(A && !IsIndexCut(index))
-					A.disabled = FALSE
-					Interact(usr)
+
+	spawn(5 SECONDS)
+		if(!GC_DESTROYED(A) && !IsIndexCut(index))
+			UpdateCut(index, TRUE) // This has the same effect as mending the wire.
+			if(usr?.machine == A && can_handle_topic(usr)) // Only update the window if they're still using the wires.
+				Interact(usr)

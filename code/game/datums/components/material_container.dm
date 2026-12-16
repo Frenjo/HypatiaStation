@@ -32,7 +32,7 @@
 	if(!can_contain(material_type))
 		return FALSE
 	var/new_amount = _has_individual_storage ? (_stored_materials[material_type] + amount) : (get_total_amount() + amount)
-	return new_amount < _max_capacity
+	return new_amount <= _max_capacity
 
 // Adds amount of material_type to the container if possible.
 /datum/component/material_container/proc/add_amount(material_type, amount)
@@ -136,10 +136,10 @@
 			. += to_add
 
 // Returns TRUE if the container has all of the required material amounts.
-/datum/component/material_container/proc/has_materials(list/required_materials)
+/datum/component/material_container/proc/has_materials(list/required_materials, multiplier = 1)
 	for(var/material_type, material_amount in required_materials)
 		if(can_contain(material_type))
-			if(_stored_materials[material_type] < material_amount)
+			if(_stored_materials[material_type] < material_amount * multiplier)
 				return FALSE
 		else
 			return FALSE
@@ -147,8 +147,49 @@
 
 // Removes the provided material amounts from the container's stored materials.
 // Returns the total amount of materials removed.
-/datum/component/material_container/proc/remove_materials(list/required_materials)
+/datum/component/material_container/proc/remove_materials(list/required_materials, multiplier = 1)
 	. = 0
 	for(var/material_type, material_amount in required_materials)
-		if(remove_amount(material_type, material_amount))
-			. += material_amount
+		var/to_remove = material_amount * multiplier
+		if(remove_amount(material_type, to_remove))
+			. += to_remove
+
+// Returns the data that NanoUI windows need to list the stored materials, with amounts in sheets.
+/datum/component/material_container/proc/get_ui_data()
+	RETURN_TYPE(/list)
+
+	. = list()
+	var/list/materials = get_all_materials()
+	for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
+		var/sheet_count = material_amount / material_type::per_unit
+		. += list(alist(
+			"id" = "[material_type]",
+			"name" = material_type::name,
+			"colour" = material_type::colour_code,
+			"amount" = round(sheet_count, 0.01),
+			"sheets" = floor(sheet_count) // How many can be ejected.
+		))
+
+// Returns the data that NanoUI windows need to list what something costs, and whether there's enough of each material.
+/datum/component/material_container/proc/get_cost_ui_data(list/required_materials)
+	RETURN_TYPE(/list)
+
+	. = list()
+	for(var/material_type, material_amount in required_materials)
+		. += list(alist(
+			"text" = get_material_text(material_type, material_amount),
+			"enough" = can_remove_amount(material_type, material_amount)
+		))
+
+// Ejects sheets using a NanoUI window's "eject_sheets" and "amount" parameters.
+// Returns a description of what was ejected, or null if the container can't hold that material.
+/datum/component/material_container/proc/eject_from_topic(datum/topic_input/topic)
+	var/decl/material/material_type = topic.get_path("eject_sheets")
+	if(!can_contain(material_type))
+		return null
+	var/ejected_amount = eject_sheets(material_type, clamp(round(topic.get_num("amount") || 1), 1, /obj/item/stack/sheet::max_amount))
+	return "Ejected [ejected_amount] sheet\s of [lowertext(material_type::name)]."
+
+// Returns an amount of a material as text, in sheets.
+/proc/get_material_text(decl/material/material_type, amount)
+	return "[round(amount / material_type::per_unit, 0.01)] [lowertext(material_type::name)]"

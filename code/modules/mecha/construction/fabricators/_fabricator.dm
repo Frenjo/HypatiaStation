@@ -140,14 +140,7 @@
 /obj/machinery/robotics_fabricator/proc/get_available_part_sets()
 	RETURN_TYPE(/list)
 
-	var/list/designs_by_set = list()
-	for(var/design_type in files.known_designs)
-		var/datum/design/D = files.get_design(design_type, design_flag)
-		for(var/set_name in D?.categories)
-			if(isnull(designs_by_set[set_name]))
-				designs_by_set[set_name] = list()
-			designs_by_set[set_name] += D
-
+	var/list/designs_by_set = files.get_designs_by_category(design_flag)
 	. = list()
 	for(var/group_name in part_sets)
 		var/list/set_names = part_sets[group_name]
@@ -364,11 +357,6 @@
 	remove_overlay("fab-load-[stack.material.icon_prefix]")
 	global.PCnanoui.update_uis(src)
 	return TRUE
-
-// Returns TRUE if the internal container has all of the required material amounts.
-/obj/machinery/robotics_fabricator/proc/has_materials(datum/design/D)
-	GET_COMPONENT(container, /datum/component/material_container)
-	return container.has_materials(calculate_materials_with_coeff(D))
 
 // Helper procs related to calculating material and time coefficients.
 /obj/machinery/robotics_fabricator/proc/calculate_materials_with_coeff(datum/design/D)
