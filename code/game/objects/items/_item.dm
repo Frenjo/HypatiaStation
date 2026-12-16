@@ -32,8 +32,10 @@
 //	causeerrorheresoifixthis
 	var/obj/item/master = null
 
-	var/icon_action_button = null //If this is set, The item will make an action button on the player's HUD when picked up. The button will have the icon_action_button sprite from the screen1_action.dmi file.
-	var/action_button_name = null //This is the text which gets displayed on the action button. If not set it defaults to 'Use [name]'. Note that icon_action_button needs to be set in order for the action button to appear.
+	// If this is set then the item gives an action button to whoever is holding or wearing it.
+	// This should be a typepath of /datum/action/item_action.
+	var/action_type = null
+	var/datum/action/item_action/action = null // Created the first time that the item is equipped.
 
 	//Since any item can now be a piece of clothing, this has to be put here so all items share it.
 	var/item_color = null
@@ -52,6 +54,7 @@
 
 /obj/item/Destroy()
 	QDEL_NULL(hidden_uplink)
+	QDEL_NULL(action)
 	if(ismob(loc))
 		var/mob/M = loc
 		M.drop_from_inventory(src)
@@ -248,6 +251,11 @@
 
 	loc = user
 	layer_to_hud()
+
+	if(isnotnull(action_type) && isliving(user))
+		if(isnull(action))
+			action = new action_type(src)
+		action.grant(user)
 
 //the mob M is attempting to equip this item into the slot passed through as 'slot'. Return TRUE if it can do this and FALSE if it can't.
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
@@ -454,12 +462,10 @@
 	usr.UnarmedAttack(src)
 	return
 
-//This proc is executed when someone clicks the on-screen UI button. To make the UI button show, set the 'icon_action_button' to the icon_state of the image of the button in screen1_action.dmi
-//The default action is attack_self().
-//Checks before we get to here are: mob is alive, mob is not restrained, paralyzed, asleep, resting, laying, item is on the mob.
-/obj/item/proc/ui_action_click()
-	if(src in usr)
-		attack_self(usr)
+// Called when someone clicks this item's action button, see /datum/action/item_action.
+// All of the checks have already been made by this point.
+/obj/item/proc/ui_action_click(mob/living/user)
+	attack_self(user)
 
 /obj/item/proc/IsShield()
 	return 0

@@ -4,8 +4,7 @@
 	icon_state = "magboots0"
 	species_restricted = null
 	var/magpulse = 0
-	icon_action_button = "action_blank"
-	action_button_name = "Toggle the magboots"
+	action_type = /datum/action/item_action/magboots
 //	flags = NOSLIP //disabled by default
 
 /obj/item/clothing/shoes/magboots/attack_self(mob/user)

@@ -1220,8 +1220,6 @@
 		GLOBL.global_hud.thermal, GLOBL.global_hud.meson
 	)
 
-	update_action_buttons()
-
 	if(damageoverlay.overlays)
 		damageoverlay.overlays = list()
 

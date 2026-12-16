@@ -3,7 +3,7 @@
 	name = "breath mask"
 	icon_state = "breath"
 	item_state = "breath"
-	icon_action_button = "action_mask"
+	action_type = /datum/action/item_action
 	item_flags = ITEM_FLAG_AIRTIGHT | ITEM_FLAG_COVERS_MOUTH
 	w_class = WEIGHT_CLASS_SMALL
 	gas_transfer_coefficient = 0.10

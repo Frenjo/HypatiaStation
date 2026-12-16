@@ -8,7 +8,7 @@
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
 	matter_amounts = /datum/design/autolathe/flashlight::materials
-	icon_action_button = "action_flashlight"
+	action_type = /datum/action/item_action
 
 	var/on = 0
 	var/brightness_on = 4 //luminosity when on
@@ -143,7 +143,7 @@
 	brightness_on = 7 // Pretty bright.
 	icon_state = "flare"
 	item_state = "flare"
-	icon_action_button = null	//just pull it manually, neckbeard.
+	action_type = null	//just pull it manually, neckbeard.
 
 	var/fuel = 0
 	var/on_damage = 7

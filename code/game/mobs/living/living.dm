@@ -1,3 +1,16 @@
+/mob/living/Destroy()
+	for_no_type_check(var/datum/action/action, actions?.Copy())
+		action.remove()
+	return ..()
+
+/mob/living/Exited(atom/movable/mover)
+	. = ..()
+	if(!isitem(mover))
+		return
+	var/obj/item/item = mover
+	if(item.action?.owner == src)
+		item.action.remove()
+
 //mob verbs are faster than object verbs. See above.
 /mob/living/point(atom/A as mob|obj|turf in view())
 	if(src.stat || !src.canmove || src.restrained())

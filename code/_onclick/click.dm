@@ -85,6 +85,7 @@
 		if(HAS_ITEM_FLAGS(W, ITEM_FLAG_HAS_USE_DELAY))
 			next_move += 5
 		W.attack_self(src)
+		W?.action?.update_button() // Using the item could have deleted it.
 		if(hand)
 			update_inv_l_hand(0)
 		else

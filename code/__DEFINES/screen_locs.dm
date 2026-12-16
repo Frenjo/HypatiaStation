@@ -17,15 +17,11 @@
 
 /*
  * Upper Left Action Buttons
- * Displayed when you pick up an item that has this enabled.
+ * Displayed when you have any actions, see /datum/action.
  *
- * These are in left-to-right order.
+ * Columns go from left to right and rows from top to bottom, both start from zero.
  */
-#define UI_ACTION_SLOT1 "WEST:6, SOUTH+13:26"
-#define UI_ACTION_SLOT2 "WEST+1:8, SOUTH+13:26"
-#define UI_ACTION_SLOT3 "WEST+2:10, SOUTH+13:26"
-#define UI_ACTION_SLOT4 "WEST+3:12, SOUTH+13:26"
-#define UI_ACTION_SLOT5 "WEST+4:14, SOUTH+13:26"
+#define UI_ACTION_BUTTON(COLUMN, ROW) "WEST+[COLUMN]:[6 + (COLUMN) * 2], NORTH-[(ROW) + 1]:[26 - (ROW) * 2]"
 
 // Lower Left (Persistent Menu)
 #define UI_INVENTORY_TOGGLE "WEST:6, SOUTH:5"

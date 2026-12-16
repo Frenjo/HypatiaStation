@@ -1,0 +1,106 @@
+/*
+ * Actions
+ *
+ * Something that a mob can do by clicking a button at the top of its screen.
+ * These are given to a mob by grant() and taken away again by remove().
+ */
+/datum/action
+	var/name = "Generic Action"
+
+	var/atom/movable/target = null // The thing that this action controls, if any.
+	var/mob/living/owner = null // The mob which currently has this action.
+	var/check_flags = 0 // The conditions that the owner has to meet, see code/__DEFINES/flags/action.dm.
+
+	// The button's background and the picture on top of it.
+	var/background_icon_state = "action_blank"
+	var/button_icon = null
+	var/button_icon_state = null
+
+	var/atom/movable/screen/movable/action_button/action/button = null
+
+/datum/action/New(atom/movable/new_target)
+	. = ..()
+	target = new_target
+	button = new /atom/movable/screen/movable/action_button/action(null, src)
+
+/datum/action/Destroy()
+	remove()
+	target = null
+	QDEL_NULL(button)
+	return ..()
+
+/*
+ * grant()
+ *
+ * Gives this action to the provided mob, taking it away from its previous owner.
+ */
+/datum/action/proc/grant(mob/living/new_owner)
+	SHOULD_CALL_PARENT(TRUE)
+
+	if(owner == new_owner)
+		return
+	remove()
+	owner = new_owner
+	LAZYADD(owner.actions, src)
+	owner.update_action_buttons()
+
+/*
+ * remove()
+ *
+ * Takes this action away from its owner.
+ */
+/datum/action/proc/remove()
+	SHOULD_CALL_PARENT(TRUE)
+
+	if(isnull(owner))
+		return
+	var/mob/living/old_owner = owner
+	owner = null
+	LAZYREMOVE(old_owner.actions, src)
+	old_owner.client?.screen.Remove(button)
+	button.moved = FALSE
+	old_owner.update_action_buttons()
+
+/*
+ * trigger()
+ *
+ * Called when the button is clicked.
+ * Overrides should call the parent first and stop if it returns FALSE.
+ */
+/datum/action/proc/trigger()
+	SHOULD_CALL_PARENT(TRUE)
+
+	return is_available()
+
+/*
+ * is_available()
+ *
+ * Returns TRUE if the owner can currently use this action, the button is red if they can't.
+ */
+/datum/action/proc/is_available()
+	if(isnull(owner))
+		return FALSE
+	if(HAS_ACTION_CHECK_FLAGS(src, ACTION_CHECK_CONSCIOUS) && owner.stat)
+		return FALSE
+	if(HAS_ACTION_CHECK_FLAGS(src, ACTION_CHECK_RESTRAINED) && owner.restrained())
+		return FALSE
+	if(HAS_ACTION_CHECK_FLAGS(src, ACTION_CHECK_STUNNED) && owner.stunned)
+		return FALSE
+	if(HAS_ACTION_CHECK_FLAGS(src, ACTION_CHECK_LYING) && owner.lying)
+		return FALSE
+	return TRUE
+
+// Returns the name which is shown on the button.
+/datum/action/proc/get_button_name()
+	return name
+
+/*
+ * update_button()
+ *
+ * Updates the button's name, picture and colour.
+ * Overrides should change the icon vars before calling the parent.
+ */
+/datum/action/proc/update_button()
+	button.name = get_button_name()
+	button.set_picture(background_icon_state, button_icon, button_icon_state)
+	button.color = is_available() ? null : "#80000080"

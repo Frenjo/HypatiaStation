@@ -10,7 +10,7 @@
 	item_state = "jetpack"
 	w_class = WEIGHT_CLASS_BULKY
 	distribute_pressure = ONE_ATMOSPHERE * O2STANDARD
-	icon_action_button = "action_jetpack"
+	action_type = /datum/action/item_action
 
 	alert_gas_amount = 10
 
@@ -24,7 +24,7 @@
 	ion_trail = new /datum/effect/system/ion_trail_follow()
 	ion_trail.set_up(src)
 
-/obj/item/tank/jetpack/ui_action_click()
+/obj/item/tank/jetpack/ui_action_click(mob/living/user)
 	toggle()
 
 /obj/item/tank/jetpack/verb/toggle_rockets()
@@ -47,6 +47,7 @@
 		icon_state = initial(icon_state)
 //		item_state = initial(item_state)
 		ion_trail.stop()
+	action?.update_button()
 
 /obj/item/tank/jetpack/proc/allow_thrust(num, mob/living/user)
 	if(!on)

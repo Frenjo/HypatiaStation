@@ -1,6 +1,8 @@
 
 /mob/living/Login()
 	. = ..()
+	update_action_buttons() // The HUD has just been rebuilt.
+
 	//Mind updates
 	mind_initialize()	//updates the mind (or creates and initializes one if one doesn't exist)
 	mind.active = TRUE	//indicates that the mind is currently synced with a client

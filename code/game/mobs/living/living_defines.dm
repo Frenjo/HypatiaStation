@@ -71,6 +71,8 @@
 
 	var/job = null
 
+	var/list/datum/action/actions = null // The actions that this mob has, see /datum/action.
+
 	var/immune_to_ssd = FALSE
 
 	var/drowsyness = 0 //Carbon

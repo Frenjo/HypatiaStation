@@ -28,6 +28,10 @@
 	// UI for screentips that appear when you mouse over things.
 	var/atom/movable/screen/screentip/screentip_text
 
+	// The button that hides or shows the action buttons.
+	var/action_buttons_shown = TRUE
+	var/atom/movable/screen/movable/action_button/toggle/action_toggle
+
 	var/atom/movable/screen/lingchemdisplay
 
 	var/list/adding
@@ -42,6 +46,7 @@
 	. = ..()
 	owner = target
 	screentip_text = new /atom/movable/screen/screentip(src)
+	action_toggle = new /atom/movable/screen/movable/action_button/toggle()
 	adding = list(screentip_text)
 	other = list()
 	setup(ui_style2icon(owner.client.prefs.UI_style), owner.client.prefs.UI_style_color, owner.client.prefs.UI_style_alpha)
@@ -50,6 +55,7 @@
 /datum/hud/Destroy()
 	owner = null
 	QDEL_NULL(screentip_text)
+	QDEL_NULL(action_toggle)
 	return ..()
 
 /*

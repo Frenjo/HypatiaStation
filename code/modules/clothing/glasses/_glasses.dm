@@ -44,7 +44,7 @@
 	desc = "Used for seeing walls, floors, and stuff through anything."
 	icon_state = "meson"
 	item_state = "glasses"
-	icon_action_button = "action_meson"
+	action_type = /datum/action/item_action
 	matter_amounts = /datum/design/mining/mesons::materials
 	origin_tech = /datum/design/mining/mesons::req_tech
 	toggleable = TRUE
@@ -64,7 +64,7 @@
 	desc = "The goggles do nothing!"
 	icon_state = "purple"
 	item_state = "glasses"
-	icon_action_button = "action_science"
+	action_type = /datum/action/item_action
 	toggleable = TRUE
 
 /obj/item/clothing/glasses/science/initialise()
@@ -100,7 +100,7 @@
 	desc = "Very confusing glasses."
 	icon_state = "material"
 	item_state = "glasses"
-	icon_action_button = "action_material"
+	action_type = /datum/action/item_action
 	origin_tech = alist(/decl/tech/magnets = 3, /decl/tech/engineering = 3)
 	toggleable = TRUE
 	vision_flags = SEE_OBJS
@@ -174,7 +174,7 @@
 	desc = "Protects the eyes from welders, approved by the mad scientist association."
 	icon_state = "welding-g"
 	item_state = "welding-g"
-	icon_action_button = "action_welding_g"
+	action_type = /datum/action/item_action
 
 	var/up = FALSE
 
@@ -199,14 +199,13 @@
 	desc = "Welding goggles made from more expensive materials, strangely smells like potatoes."
 	icon_state = "rwelding-g"
 	item_state = "rwelding-g"
-	icon_action_button = "action_welding_g"
 
 /obj/item/clothing/glasses/thermal
 	name = "optical thermal scanner"
 	desc = "Thermals in the shape of glasses."
 	icon_state = "thermal"
 	item_state = "glasses"
-	icon_action_button = "action_thermal"
+	action_type = /datum/action/item_action
 	origin_tech = alist(/decl/tech/magnets = 3)
 	toggleable = TRUE
 	vision_flags = SEE_MOBS
@@ -232,7 +231,6 @@
 	name = "optical meson scanner"
 	desc = "Used for seeing walls, floors, and stuff through anything."
 	icon_state = "meson"
-	icon_action_button = "action_meson"
 	origin_tech = alist(/decl/tech/magnets = 3, /decl/tech/syndicate = 4)
 
 /obj/item/clothing/glasses/thermal/monocle

@@ -302,15 +302,14 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	if(ismecha(loc))
 		return
 
-	if(hand)
-		var/obj/item/W = l_hand
-		if(isnotnull(W))
-			W.attack_self(src)
+	var/using_left_hand = hand
+	var/obj/item/W = using_left_hand ? l_hand : r_hand
+	if(isnotnull(W))
+		W.attack_self(src)
+		W?.action?.update_button() // Using the item could have deleted it.
+		if(using_left_hand)
 			update_inv_l_hand()
-	else
-		var/obj/item/W = r_hand
-		if(isnotnull(W))
-			W.attack_self(src)
+		else
 			update_inv_r_hand()
 	if(next_move < world.time)
 		next_move = world.time + 2

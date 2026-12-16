@@ -5,6 +5,9 @@
  * These do sacrifice compactness for readability, but they...
  * ... clearly allow someone to see at first glance exactly what's happening.
  */
+// Action
+#define HAS_ACTION_CHECK_FLAGS(ACTION, FLAGS) (ACTION.check_flags & FLAGS)
+
 // Atom
 #define SET_ATOM_FLAGS(ATOM, FLAGS) ATOM.atom_flags |= FLAGS
 #define UNSET_ATOM_FLAGS(ATOM, FLAGS) ATOM.atom_flags &= ~FLAGS

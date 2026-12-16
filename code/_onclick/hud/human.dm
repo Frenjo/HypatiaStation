@@ -2,14 +2,10 @@
 	var/hotkey_ui_hidden = FALSE	// This is to hide the buttons that can be used via hotkeys. (hotkey_buttons list of buttons)
 	var/list/atom/movable/screen/hotkey_buttons // These can be disabled for hotkey users.
 
-	// A list containing the item action button objects.
-	var/list/atom/movable/screen/item_action/item_actions
-
 	var/inventory_shown = TRUE // The inventory.
 
 /datum/hud/human/New(mob/living/carbon/human/owner)
 	hotkey_buttons = list()
-	item_actions = list()
 	. = ..(owner)
 
 // Pass the player UI style chosen in preferences.
@@ -341,8 +337,6 @@ if(isnotnull(VAR)) \
 			client.screen.Remove(human_hud.other)
 		if(isnotnull(human_hud.hotkey_buttons))
 			client.screen.Remove(human_hud.hotkey_buttons)
-		if(isnotnull(human_hud.item_actions))
-			client.screen.Remove(human_hud.item_actions)
 
 		//Due to some poor coding some things need special treatment:
 		//These ones are a part of 'adding', 'other' or 'hotkey_buttons' but we want them to stay

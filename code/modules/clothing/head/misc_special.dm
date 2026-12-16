@@ -21,7 +21,7 @@
 
 	armor = list(melee = 10, bullet = 0, laser = 0, energy = 0, bomb = 0, bio = 0, rad = 0)
 	inv_flags = INV_FLAG_HIDE_MASK | INV_FLAG_HIDE_EARS | INV_FLAG_HIDE_EYES | INV_FLAG_HIDE_FACE
-	icon_action_button = "action_welding"
+	action_type = /datum/action/item_action
 	siemens_coefficient = 0.9
 	w_class = WEIGHT_CLASS_NORMAL
 
