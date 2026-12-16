@@ -240,18 +240,18 @@ var/list/sacrificed = list()
 		return fizzle()
 
 	is_sacrifice_target = 0
-	find_sacrifice:
-		for(var/obj/effect/rune/R in GLOBL.movable_atom_list)
-			if(R.word1 == cultwords["blood"] && R.word2 == cultwords["join"] && R.word3 == cultwords["hell"])
-				for(var/mob/living/carbon/human/N in R.loc)
-					if(IS_GAME_MODE(/datum/game_mode/cult))
-						var/datum/game_mode/cult/cult = global.PCticker.mode
-						if(N.mind == cult.sacrifice_target)
-							is_sacrifice_target = 1
-					else
-						if(N.stat != DEAD)
-							body_to_sacrifice = N
-							break find_sacrifice
+	for(var/obj/effect/rune/R in GLOBL.movable_atom_list)
+		if(R.word1 == cultwords["blood"] && R.word2 == cultwords["join"] && R.word3 == cultwords["hell"])
+			for(var/mob/living/carbon/human/N in R.loc)
+				if(IS_GAME_MODE(/datum/game_mode/cult))
+					var/datum/game_mode/cult/cult = global.PCticker.mode
+					if(N.mind == cult.sacrifice_target)
+						is_sacrifice_target = 1
+				else if(N.stat != DEAD)
+					body_to_sacrifice = N
+					break
+			if(isnotnull(body_to_sacrifice))
+				break
 
 	if(!body_to_sacrifice)
 		if(is_sacrifice_target)

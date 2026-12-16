@@ -172,24 +172,27 @@ Alien plants should do something if theres a lot of poison
 		del(src)
 		return
 
-	direction_loop:
-		for(var/dirn in cardinal)
-			var/turf/T = get_step(src, dirn)
+	for(var/dirn in cardinal)
+		var/turf/T = get_step(src, dirn)
 
-			if(!istype(T) || T.density || locate(/obj/effect/alien/flesh/weeds) in T || isspace(T))
-				continue
+		if(!istype(T) || T.density || locate(/obj/effect/alien/flesh/weeds) in T || isspace(T))
+			continue
 
-			if(!linked_node || get_dist(linked_node, src) > linked_node.node_range)
-				return
+		if(!linked_node || get_dist(linked_node, src) > linked_node.node_range)
+			return
 
 	//		if (locate(/obj/movable, T)) // don't propogate into movables
 	//			continue
 
-			for(var/obj/O in T)
-				if(O.density)
-					continue direction_loop
+		var/blocked = FALSE
+		for(var/obj/O in T)
+			if(O.density)
+				blocked = TRUE
+				break
+		if(blocked)
+			continue
 
-			new /obj/effect/alien/flesh/weeds(T, linked_node)
+		new /obj/effect/alien/flesh/weeds(T, linked_node)
 
 
 /obj/effect/alien/flesh/weeds/ex_act(severity)

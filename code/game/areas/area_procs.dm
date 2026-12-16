@@ -95,64 +95,62 @@
 
 	var/list/copiedobjs = list()
 
-	moving:
-		for_no_type_check(var/turf/T, refined_src)
-			var/vector/C_src = refined_src[T]
-			for_no_type_check(var/turf/B, refined_trg)
-				var/vector/C_trg = refined_trg[B]
-				if(C_src.x == C_trg.x && C_src.y == C_trg.y)
-					var/old_dir1 = T.dir
-					var/old_icon_state1 = T.icon_state
-					var/old_icon1 = T.icon
+	for_no_type_check(var/turf/T, refined_src)
+		var/vector/C_src = refined_src[T]
+		for_no_type_check(var/turf/B, refined_trg)
+			var/vector/C_trg = refined_trg[B]
+			if(C_src.x == C_trg.x && C_src.y == C_trg.y)
+				var/old_dir1 = T.dir
+				var/old_icon_state1 = T.icon_state
+				var/old_icon1 = T.icon
 
-					if(platingRequired)
-						if(isspace(B))
-							continue moving
+				if(platingRequired && isspace(B))
+					break
 
-					var/turf/X = new T.type(B)
-					X.set_dir(old_dir1)
-					X.icon_state = old_icon_state1
-					X.icon = old_icon1 //Shuttle floors are in shuttle.dmi while the defaults are floors.dmi
+				var/turf/X = new T.type(B)
+				X.set_dir(old_dir1)
+				X.icon_state = old_icon_state1
+				X.icon = old_icon1 //Shuttle floors are in shuttle.dmi while the defaults are floors.dmi
 
-					var/list/objs = list()
-					var/list/newobjs = list()
-					var/list/mobs = list()
-					var/list/newmobs = list()
+				var/list/objs = list()
+				var/list/newobjs = list()
+				var/list/mobs = list()
+				var/list/newmobs = list()
 
-					for(var/obj/O in T)
-						if(!isobj(O))
-							continue
-						objs.Add(O)
+				for(var/obj/O in T)
+					if(!isobj(O))
+						continue
+					objs.Add(O)
 
-					for(var/obj/O in objs)
-						newobjs.Add(DuplicateObject(O, TRUE))
+				for(var/obj/O in objs)
+					newobjs.Add(DuplicateObject(O, TRUE))
 
-					for(var/obj/O in newobjs)
-						O.forceMove(X)
+				for(var/obj/O in newobjs)
+					O.forceMove(X)
 
-					for(var/mob/M in T)
-						if(!ismob(M) || isaieye(M))
-							continue // If we need to check for more mobs, I'll add a variable
-						mobs.Add(M)
+				for(var/mob/M in T)
+					if(!ismob(M) || isaieye(M))
+						continue // If we need to check for more mobs, I'll add a variable
+					mobs.Add(M)
 
-					for(var/mob/M in mobs)
-						newmobs.Add(DuplicateObject(M, TRUE))
+				for(var/mob/M in mobs)
+					newmobs.Add(DuplicateObject(M, TRUE))
 
-					for(var/mob/M in newmobs)
-						M.forceMove(X)
+				for(var/mob/M in newmobs)
+					M.forceMove(X)
 
-					copiedobjs.Add(newobjs)
-					copiedobjs.Add(newmobs)
+				copiedobjs.Add(newobjs)
+				copiedobjs.Add(newmobs)
 
-					for(var/V in T.vars)
-						if(!(V in list("type", "loc", "locs", "vars", "parent", "parent_type", "verbs", "ckey", "key", "x", "y", "z", "contents", "luminosity")))
-							X.vars[V] = T.vars[V]
+				for(var/V in T.vars)
+					if(!(V in list("type", "loc", "locs", "vars", "parent", "parent_type", "verbs", "ckey", "key", "x", "y", "z", "contents", "luminosity")))
+						X.vars[V] = T.vars[V]
 
-					toupdate.Add(X)
+				toupdate.Add(X)
 
-					refined_src.Remove(T)
-					refined_trg.Remove(B)
-					continue moving
+				refined_src.Remove(T)
+				refined_trg.Remove(B)
+				break
 
 	if(length(toupdate))
 		for(var/turf/open/T1 in toupdate)
