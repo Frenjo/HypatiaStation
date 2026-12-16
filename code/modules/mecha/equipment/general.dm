@@ -10,6 +10,7 @@
 	equip_cooldown = 2 SECONDS
 	energy_drain = 100
 	selectable = FALSE
+	toggleable = TRUE
 
 	allow_duplicates = FALSE
 
@@ -38,19 +39,19 @@
 /obj/item/mecha_equipment/repair_droid/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("toggle_repairs"))
-		chassis.remove_overlay(droid_overlay)
-		if(equip_ready)
-			START_PROCESSING(PCobj, src)
-			droid_overlay = new /icon(icon, icon_state = "repair_droid_a")
-			log_message("Activated.")
-			set_ready_state(FALSE)
-		else
-			STOP_PROCESSING(PCobj, src)
-			droid_overlay = new /icon(icon, icon_state = "repair_droid_idle")
-			log_message("Deactivated.")
-			set_ready_state(TRUE)
-		chassis.add_overlay(droid_overlay)
-		send_byjax(chassis.occupant, "exosuit.browser", "\ref[src]", get_equip_info())
+		toggle_active()
+
+/obj/item/mecha_equipment/repair_droid/get_button_icon_state()
+	return is_active() ? "repair_droid_a" : "repair_droid_idle"
+
+/obj/item/mecha_equipment/repair_droid/set_ready_state(state)
+	. = ..()
+	if(isnull(chassis))
+		return
+	// This also covers the droid turning itself off.
+	chassis.remove_overlay(droid_overlay)
+	droid_overlay = new /icon(icon, icon_state = get_button_icon_state())
+	chassis.add_overlay(droid_overlay)
 
 /obj/item/mecha_equipment/repair_droid/process()
 	if(..() == PROCESS_KILL)

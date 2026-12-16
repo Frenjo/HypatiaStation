@@ -89,31 +89,13 @@
 	if(topic.has("phasing"))
 		toggle_phasing()
 	else if(topic.has("switch_damage_type"))
-		switch_damage_type()
+		query_damage_type()
 
-/obj/mecha/combat/phazon/verb/toggle_phasing()
-	set category = "Exosuit Interface"
-	set name = "Toggle Phasing"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-
+/obj/mecha/combat/phazon/proc/toggle_phasing()
 	phasing = !phasing
 	balloon_alert(occupant, "[phasing ? "en" : "dis"]abled phasing")
 	send_byjax(occupant, "exosuit.browser", "phasing_command", "[phasing ? "Dis" : "En"]able Phasing")
-
-/obj/mecha/combat/phazon/verb/switch_damage_type()
-	set category = "Exosuit Interface"
-	set name = "Change Melee Damage Type"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-
-	query_damage_type()
+	update_actions()
 
 // This is a proc so that subtypes can override it and change the functionality.
 /obj/mecha/combat/phazon/proc/query_damage_type()
@@ -126,6 +108,42 @@
 		if("Toxin")
 			damtype = TOX
 	occupant_message(SPAN_INFO("Melee damage type switched to [lowertext(new_damtype)]."))
+	update_actions()
+
+/obj/mecha/combat/phazon/get_action_types()
+	. = ..()
+	. += /datum/action/mecha/phasing
+	. += /datum/action/mecha/damage_type
+
+/datum/action/mecha/phasing
+	name = "Toggle Phasing"
+	toggle_icon_state = "phasing"
+
+/datum/action/mecha/phasing/is_active()
+	var/obj/mecha/combat/phazon/mech = target
+	return mech.phasing
+
+/datum/action/mecha/phasing/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/phazon/mech = target
+	mech.toggle_phasing()
+
+/datum/action/mecha/damage_type
+	name = "Change Melee Damage Type"
+
+/datum/action/mecha/damage_type/update_button()
+	var/obj/mecha/combat/phazon/mech = target
+	button_icon_state = "damtype_[mech.damtype]"
+	. = ..()
+
+/datum/action/mecha/damage_type/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/phazon/mech = target
+	mech.query_damage_type()
 
 // Dark Phazon
 // This is the new variant to replace the old pre-equipped/pre-constructable version for admin shenanigans.

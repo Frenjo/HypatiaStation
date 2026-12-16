@@ -18,10 +18,7 @@
 	else if(topic.has("select_equip"))
 		var/obj/item/mecha_equipment/equip = topic.get_obj("select_equip")
 		if(isnotnull(equip))
-			selected = equip
-			occupant_message("You switch to [equip]")
-			visible_message("[src] raises [equip]")
-			send_byjax(occupant, "exosuit.browser", "eq_list", get_equipment_list())
+			select_equipment(equip)
 
 	else if(topic.has("eject"))
 		eject()
@@ -47,11 +44,8 @@
 		radio.radio_connection = register_radio(radio, new_frequency, new_frequency, RADIO_CHAT)
 		send_byjax(occupant, "exosuit.browser", "rfreq", "[format_frequency(radio.frequency)]")
 
-	else if(topic.has("port_disconnect"))
-		disconnect_from_port()
-
-	else if(topic.has("port_connect"))
-		connect_to_port()
+	else if(topic.has("toggle_port"))
+		toggle_port()
 
 	else if(topic.has("view_log"))
 		SHOW_BROWSER(occupant, get_log_html(), "window=exosuit_log")

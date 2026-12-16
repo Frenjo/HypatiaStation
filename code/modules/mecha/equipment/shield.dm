@@ -5,6 +5,7 @@
 	equip_cooldown = 1 SECOND
 	energy_drain = 50
 	selectable = FALSE
+	toggleable = TRUE
 
 	allow_duplicates = FALSE
 
@@ -53,7 +54,13 @@
 	if(isnotnull(chassis))
 		shield.update_shield_positions()
 
-/obj/item/mecha_equipment/shield_droid/proc/toggle_shield()
+/obj/item/mecha_equipment/shield_droid/is_active()
+	return shield.active
+
+/obj/item/mecha_equipment/shield_droid/get_button_icon_state()
+	return is_active() ? "shield_droid_idle" : "shield_droid"
+
+/obj/item/mecha_equipment/shield_droid/toggle_active()
 	if(isnull(chassis))
 		return
 	shield.attack_self(chassis.occupant)
@@ -67,8 +74,7 @@
 /obj/item/mecha_equipment/shield_droid/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("toggle_shield"))
-		toggle_shield()
-		send_byjax(chassis.occupant, "exosuit.browser", "\ref[src]", get_equip_info())
+		toggle_active()
 
 /obj/item/mecha_equipment/shield_droid/get_equip_info()
 	. = "[..()] - <a href='byond://?src=\ref[src];toggle_shield=1'>[shield.active ? "Dea" : "A"]ctivate</a>"

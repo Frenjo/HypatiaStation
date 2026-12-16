@@ -1,55 +1,28 @@
-/////////////////////////
-////////  Verbs  ////////
-/////////////////////////
-/obj/mecha/verb/connect_to_port()
-	set category = "Exosuit Interface"
-	set name = "Connect To Port"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(isnull(occupant))
-		return
-	if(usr != occupant)
+/*
+ * Exosuit Controls
+ *
+ * These are called by action buttons and the stats window, which both check that the user is the pilot.
+ */
+/obj/mecha/proc/toggle_port()
+	if(isnull(internal_tank))
 		return
 
-	var/obj/machinery/atmospherics/unary/portables_connector/possible_port = locate(/obj/machinery/atmospherics/unary/portables_connector/) in loc
-	if(isnull(possible_port))
-		occupant_message(SPAN_WARNING("Nothing happens."))
-		return
-	if(connect(possible_port))
-		occupant_message(SPAN_INFO("\The [src] connects to the port."))
-		verbs.Add(/obj/mecha/verb/disconnect_from_port)
-		verbs.Remove(/obj/mecha/verb/connect_to_port)
-		return
-	occupant_message(SPAN_WARNING("\The [src] fails to connect to the port."))
-
-/obj/mecha/verb/disconnect_from_port()
-	set category = "Exosuit Interface"
-	set name = "Disconnect From Port"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(isnull(occupant))
-		return
-	if(usr != occupant)
-		return
-
-	if(disconnect())
+	if(isnotnull(connected_port))
+		disconnect()
 		occupant_message(SPAN_INFO("\The [src] disconnects from the port."))
-		verbs.Remove(/obj/mecha/verb/disconnect_from_port)
-		verbs.Remove(/obj/mecha/verb/connect_to_port)
 	else
-		occupant_message(SPAN_WARNING("\The [src] is not connected to a port at the moment."))
+		var/obj/machinery/atmospherics/unary/portables_connector/possible_port = locate() in loc
+		if(isnull(possible_port))
+			occupant_message(SPAN_WARNING("Nothing happens."))
+			return
+		if(!connect(possible_port))
+			occupant_message(SPAN_WARNING("\The [src] fails to connect to the port."))
+			return
+		occupant_message(SPAN_INFO("\The [src] connects to the port."))
+	send_byjax(occupant, "exosuit.browser", "port_command", "[connected_port ? "Disconnect From" : "Connect To"] Port")
+	update_actions()
 
-/obj/mecha/verb/toggle_lights()
-	set category = "Exosuit Interface"
-	set name = "Toggle Lights"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-
+/obj/mecha/proc/toggle_lights()
 	lights = !lights
 	if(lights)
 		set_light(luminosity + lights_power)
@@ -57,52 +30,21 @@
 		set_light(luminosity - lights_power)
 	occupant_message(SPAN_INFO("Toggled lights [lights ? "on" : "off"]."))
 	log_message("Toggled lights [lights ? "on" : "off"].")
+	update_actions()
 
-/obj/mecha/verb/toggle_internal_tank()
-	set category = "Exosuit Interface"
-	set name = "Toggle Internal Air Tank Usage"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-
+/obj/mecha/proc/toggle_internal_tank()
 	use_internal_tank = !use_internal_tank
 	occupant_message(SPAN_INFO("Now taking air from [use_internal_tank ? "internal air tank" : "environment"]."))
 	log_message("Now taking air from [use_internal_tank ? "internal air tank" : "environment"].")
+	update_actions()
 
-/obj/mecha/verb/view_stats()
-	set category = "Exosuit Interface"
-	set name = "View Stats"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-
+/obj/mecha/proc/view_stats()
 	//pr_update_stats.start()
 	SHOW_BROWSER(occupant, get_stats_html(), "window=exosuit")
 
-/*
-/obj/mecha/verb/force_eject()
-	set category = PANEL_OBJECT
-	set name = "Force Eject"
-	set src in view(5)
-
+/obj/mecha/proc/eject()
+	add_fingerprint(occupant)
 	go_out()
-*/
-
-/obj/mecha/verb/eject()
-	set category = "Exosuit Interface"
-	set name = "Eject"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-
-	go_out()
-	add_fingerprint(usr)
 
 /obj/mecha/proc/go_out()
 	if(isnull(occupant))
@@ -150,9 +92,9 @@
 			if(isnotnull(mmi.brainmob))
 				occupant.forceMove(mmi)
 			occupant.canmove = FALSE
-			verbs.Add(/obj/mecha/verb/eject)
 		if(custom_cursor)
 			occupant.client.mouse_pointer_icon = initial(occupant.client.mouse_pointer_icon)
+		remove_actions()
 		occupant = null
 		icon_state = initial(icon_state) + "-open"
 		set_dir(entry_direction)

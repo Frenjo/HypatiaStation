@@ -71,6 +71,8 @@
 	var/max_equip = 3
 	var/list/obj/item/mecha_equipment/starts_with = null // A list of equipment typepaths that the exosuit comes pre-equipped with.
 
+	var/list/datum/action/mecha/actions = null // The actions that the pilot currently has, see mecha_actions.dm.
+
 	var/wreckage
 
 /obj/mecha/initialise()
@@ -78,15 +80,12 @@
 	icon_state += "-open"
 	add_radio()
 	add_cabin()
-	if(!add_airtank()) //we check this here in case mecha does not have an internal tank available by default - WIP
-		verbs.Remove(/obj/mecha/verb/connect_to_port)
-		verbs.Remove(/obj/mecha/verb/toggle_internal_tank)
+	add_airtank()
 	spark_system = new /datum/effect/system/spark_spread(src)
 	spark_system.set_up(2, 0, src)
 	spark_system.attach(src)
 	add_cell()
 	pr_inertial_movement = new /datum/global_iterator/mecha_inertial_movement(null, 0)
-	verbs.Remove(/obj/mecha/verb/disconnect_from_port)
 	verbs.Remove(/atom/movable/verb/pull)
 	log_message("[name] created.")
 	GLOBL.mechas_list.Add(src) //global mech list
@@ -99,6 +98,7 @@
 
 /obj/mecha/Destroy()
 	go_out()
+	remove_actions()
 	for(var/mob/M in src)
 		M.forceMove(loc)
 		step_rand(M)

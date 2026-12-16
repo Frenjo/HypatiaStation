@@ -22,6 +22,8 @@
  * Columns go from left to right and rows from top to bottom, both start from zero.
  */
 #define UI_ACTION_BUTTON(COLUMN, ROW) "WEST+[COLUMN]:[6 + (COLUMN) * 2], NORTH-[(ROW) + 1]:[26 - (ROW) * 2]"
+// The screentip is pinned below the action buttons, ROW is how many rows of them there are.
+#define UI_SCREENTIP(ROW) "WEST, NORTH-[(ROW) + 1]:[26 - (ROW) * 2]"
 
 // Lower Left (Persistent Menu)
 #define UI_INVENTORY_TOGGLE "WEST:6, SOUTH:5"

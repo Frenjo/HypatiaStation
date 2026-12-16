@@ -241,19 +241,31 @@
 	if(topic.has("flashers"))
 		toggle_flashers()
 
-/obj/mecha/working/ripley/paddy/verb/toggle_flashers()
-	set category = "Exosuit Interface"
-	set name = "Toggle Flashers"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-
+/obj/mecha/working/ripley/paddy/proc/toggle_flashers()
 	flashers = !flashers
 	balloon_alert(occupant, "[flashers ? "en" : "dis"]abled flashers")
 	send_byjax(occupant, "exosuit.browser", "flashers_command", "[flashers ? "Dis" : "En"]able Flashers")
 	update_overlays()
+	update_actions()
+
+/obj/mecha/working/ripley/paddy/get_action_types()
+	. = ..()
+	. += /datum/action/mecha/flashers
+
+/datum/action/mecha/flashers
+	name = "Toggle Flashers"
+	toggle_icon_state = "flashers"
+
+/datum/action/mecha/flashers/is_active()
+	var/obj/mecha/working/ripley/paddy/mech = target
+	return mech.flashers
+
+/datum/action/mecha/flashers/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/working/ripley/paddy/mech = target
+	mech.toggle_flashers()
 
 /obj/mecha/working/ripley/rogue
 	name = "\improper APLU \"Rogue\""

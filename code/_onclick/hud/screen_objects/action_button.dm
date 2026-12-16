@@ -58,8 +58,7 @@
 	action.trigger()
 	action?.update_button() // Triggering the action could have deleted it.
 
-/atom/movable/screen/movable/action_button/action/proc/set_picture(background_icon_state, new_icon, new_icon_state)
-	icon_state = background_icon_state
+/atom/movable/screen/movable/action_button/action/proc/set_picture(new_icon, new_icon_state)
 	if(picture_icon == new_icon && picture_icon_state == new_icon_state)
 		return
 	picture_icon = new_icon
@@ -97,10 +96,18 @@
 	// This has the same style as balloon alerts.
 	maptext = "<span style='text-align: center; vertical-align: middle; -dm-text-outline: 1px #0005'>[label]</span>"
 
+// Updates how each of the mob's action buttons looks, without moving any of them.
+// This is called from Life() as things like being stunned don't update them.
+/mob/living/proc/refresh_action_buttons()
+	if(isnull(client))
+		return
+	for_no_type_check(var/datum/action/action, actions)
+		action.update_button()
+
 /*
  * update_action_buttons()
  *
- * Shows, hides and arranges all of the mob's action buttons.
+ * Shows, hides and arranges all of the mob's action buttons, with the screentip below them.
  * Called when an action is added or removed, or when the HUD is changed.
  */
 /mob/living/proc/update_action_buttons()
@@ -117,8 +124,10 @@
 			client.screen.Remove(action.button)
 
 	if(hud_used.hud_shown && length(actions))
-		hud_used.action_toggle.show_to(client, position)
+		position = hud_used.action_toggle.show_to(client, position)
 	else
 		client.screen.Remove(hud_used.action_toggle)
+
+	hud_used.screentip_text?.screen_loc = UI_SCREENTIP(ceil(position / ACTION_BUTTON_COLUMNS))
 
 #undef ACTION_BUTTON_COLUMNS

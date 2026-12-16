@@ -22,13 +22,14 @@
 	var/defence_mode_capable = FALSE
 	var/defence_mode = FALSE
 	var/defence_mode_deflect = 35
+	var/defence_mode_action = /datum/action/mecha/defence_mode // The type of the action which toggles defence mode.
 
-/obj/mecha/combat/New()
+/obj/mecha/combat/get_action_types()
 	. = ..()
-	if(!zoom_capable)
-		verbs.Remove(/obj/mecha/combat/verb/toggle_zoom_mode)
-	if(!defence_mode_capable)
-		verbs.Remove(/obj/mecha/combat/verb/toggle_defence_mode)
+	if(zoom_capable)
+		. += /datum/action/mecha/zoom
+	if(defence_mode_capable)
+		. += defence_mode_action
 
 /*
 /obj/mecha/combat/range_action(atom/target)
@@ -293,14 +294,7 @@
 		return FALSE
 	return ..()
 
-/obj/mecha/combat/verb/toggle_zoom_mode()
-	set category = "Exosuit Interface"
-	set name = "Toggle Zoom Mode"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
+/obj/mecha/combat/proc/toggle_zoom_mode()
 	if(isnull(occupant?.client))
 		return
 
@@ -313,16 +307,9 @@
 		SOUND_TO(occupant, sound(zoom_sound, volume = zoom_sound_volume))
 	else
 		occupant.client.view = world.view//world.view - default mob view size
+	update_actions()
 
-/obj/mecha/combat/verb/toggle_defence_mode()
-	set category = "Exosuit Interface"
-	set name = "Toggle Defence Mode"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-
+/obj/mecha/combat/proc/toggle_defence_mode()
 	defence_mode = !defence_mode
 	if(defence_mode)
 		deflect_chance = defence_mode_deflect
@@ -331,3 +318,34 @@
 	balloon_alert(occupant, "[defence_mode ? "en" : "dis"]abled defence mode")
 	send_byjax(occupant, "exosuit.browser", "defence_mode_command", "[defence_mode ? "Dis" : "En"]able Defence Mode")
 	log_message("Toggled defence mode.")
+	update_actions()
+
+/datum/action/mecha/zoom
+	name = "Toggle Zoom Mode"
+	toggle_icon_state = "zoom"
+
+/datum/action/mecha/zoom/is_active()
+	var/obj/mecha/combat/mech = target
+	return mech.zoom_mode
+
+/datum/action/mecha/zoom/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/mech = target
+	mech.toggle_zoom_mode()
+
+/datum/action/mecha/defence_mode
+	name = "Toggle Defence Mode"
+	toggle_icon_state = "defence_mode"
+
+/datum/action/mecha/defence_mode/is_active()
+	var/obj/mecha/combat/mech = target
+	return mech.defence_mode
+
+/datum/action/mecha/defence_mode/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/mech = target
+	mech.toggle_defence_mode()

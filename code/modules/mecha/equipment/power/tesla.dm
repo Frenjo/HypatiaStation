@@ -10,6 +10,7 @@
 	equip_cooldown = 1 SECOND
 
 	selectable = FALSE
+	toggleable = TRUE
 
 	attaches_to_string = "<em><i>any</i></em> exosuit except the <em><i>Thales</i></em>"
 
@@ -37,19 +38,16 @@
 /obj/item/mecha_equipment/tesla_energy_relay/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("toggle_relay"))
-		if(equip_ready)
-			START_PROCESSING(PCobj, src)
-			log_message("Activated.")
-			set_ready_state(FALSE)
-		else
-			log_message("Deactivated.")
-			set_ready_state(TRUE)
+		toggle_active()
 
 /obj/item/mecha_equipment/tesla_energy_relay/get_equip_info()
 	. = "[..()] - <a href='byond://?src=\ref[src];toggle_relay=1'>[equip_ready ? "A" : "Dea"]ctivate</a>"
 
 /obj/item/mecha_equipment/tesla_energy_relay/process()
-	if(..() == PROCESS_KILL || chassis.internal_damage & MECHA_INT_SHORT_CIRCUIT)
+	if(..() == PROCESS_KILL)
+		return PROCESS_KILL
+	if(chassis.internal_damage & MECHA_INT_SHORT_CIRCUIT)
+		set_ready_state(TRUE)
 		return PROCESS_KILL
 
 	var/cur_charge = chassis.get_charge()

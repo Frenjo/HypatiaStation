@@ -52,9 +52,13 @@
 /obj/mecha/working/hoverpod/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("stabilisation"))
-		stabilisation = !stabilisation
-		balloon_alert(occupant, "[stabilisation ? "en" : "dis"]abled stabilisation")
-		send_byjax(occupant, "exosuit.browser", "stabilisation_command", "[stabilisation ? "Dis" : "En"]able Thruster Stabilisation")
+		toggle_stabilisation()
+
+/obj/mecha/working/hoverpod/proc/toggle_stabilisation()
+	stabilisation = !stabilisation
+	balloon_alert(occupant, "[stabilisation ? "en" : "dis"]abled stabilisation")
+	send_byjax(occupant, "exosuit.browser", "stabilisation_command", "[stabilisation ? "Dis" : "En"]able Thruster Stabilisation")
+	update_actions()
 
 //No space drifting
 /obj/mecha/working/hoverpod/check_for_support()
@@ -90,6 +94,25 @@
 
 /obj/mecha/working/hoverpod/proc/stop_floating_animation()
 	animate(src, pixel_y = initial_pixel_y, time = 2 SECONDS)
+
+/obj/mecha/working/hoverpod/get_action_types()
+	. = ..()
+	. += /datum/action/mecha/stabilisation
+
+/datum/action/mecha/stabilisation
+	name = "Toggle Thruster Stabilisation"
+	toggle_icon_state = "stabilisation"
+
+/datum/action/mecha/stabilisation/is_active()
+	var/obj/mecha/working/hoverpod/mech = target
+	return mech.stabilisation
+
+/datum/action/mecha/stabilisation/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/working/hoverpod/mech = target
+	mech.toggle_stabilisation()
 
 //Hoverpod variants
 /obj/mecha/working/hoverpod/combat

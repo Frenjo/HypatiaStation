@@ -33,6 +33,7 @@
 	equip_cooldown = 1 SECOND
 	energy_drain = 100
 	selectable = FALSE
+	toggleable = TRUE
 
 	allow_duplicates = FALSE
 
@@ -54,8 +55,15 @@
 /obj/item/mecha_equipment/melee_defence_shocker/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("toggle_shocker"))
-		active = !active
-		send_byjax(chassis.occupant, "exosuit.browser", "\ref[src]", get_equip_info())
+		toggle_active()
+
+/obj/item/mecha_equipment/melee_defence_shocker/toggle_active()
+	active = !active
+	update_equip_info()
+	chassis.update_actions()
+
+/obj/item/mecha_equipment/melee_defence_shocker/is_active()
+	return active
 
 // Ranged Armour Booster
 /obj/item/mecha_equipment/ranged_armour_booster

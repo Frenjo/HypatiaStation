@@ -136,19 +136,6 @@
 	if(topic.has("camouflage"))
 		do_camouflage()
 
-/obj/mecha/medical/odysseus/eurymachus/verb/toggle_camouflage()
-	set category = "Exosuit Interface"
-	set name = "Toggle Camouflage"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-	if(isnull(occupant))
-		return
-
-	do_camouflage()
-
 /obj/mecha/medical/odysseus/eurymachus/proc/do_camouflage(failed = FALSE)
 	if(camouflage)
 		camouflage = FALSE
@@ -171,6 +158,7 @@
 
 	send_byjax(occupant, "exosuit.browser", "camouflage_command", "[camouflage ? "Dis" : "En"]able Camouflage")
 	log_message("Toggled camouflage.")
+	update_actions()
 
 /obj/mecha/medical/odysseus/eurymachus/proc/do_camouflage_effects()
 	var/turf/T = GET_TURF(src)
@@ -193,6 +181,25 @@
 	camouflage = FALSE
 	icon_state = initial(icon_state)
 	desc = initial(desc)
+
+/obj/mecha/medical/odysseus/eurymachus/get_action_types()
+	. = ..()
+	. += /datum/action/mecha/camouflage
+
+/datum/action/mecha/camouflage
+	name = "Toggle Camouflage"
+	toggle_icon_state = "cloaking"
+
+/datum/action/mecha/camouflage/is_active()
+	var/obj/mecha/medical/odysseus/eurymachus/mech = target
+	return mech.camouflage
+
+/datum/action/mecha/camouflage/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/medical/odysseus/eurymachus/mech = target
+	mech.do_camouflage()
 
 // Equipped variant
 /obj/mecha/medical/odysseus/eurymachus/equipped

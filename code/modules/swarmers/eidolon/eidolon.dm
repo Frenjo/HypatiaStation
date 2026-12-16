@@ -48,11 +48,9 @@
 	return TRUE
 
 /obj/mecha/combat/eidolon/go_out()
-	. = ..()
-	if(isnotnull(occupant))
-		return
-	if(rolling)
+	if(rolling && isnotnull(occupant))
 		toggle_ball_mode()
+	. = ..()
 
 /obj/mecha/combat/eidolon/play_step_sound() // No strafing when rolling, also looping movement sound.
 	if(rolling)
@@ -80,15 +78,7 @@
 	if(topic.has("ball_mode"))
 		toggle_ball_mode()
 
-/obj/mecha/combat/eidolon/verb/toggle_ball_mode()
-	set category = "Exosuit Interface"
-	set name = "Toggle Ball Mode"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-
+/obj/mecha/combat/eidolon/proc/toggle_ball_mode()
 	rolling = !rolling
 	if(rolling)
 		icon_state = "eidolon-ball"
@@ -103,6 +93,26 @@
 	balloon_alert(occupant, "[rolling ? "en" : "dis"]abled ball mode")
 	send_byjax(occupant, "exosuit.browser", "ball_mode_command", "[rolling ? "Dis" : "En"]able Ball Mode")
 	log_message("Toggled ball mode.")
+	update_actions()
+
+/obj/mecha/combat/eidolon/get_action_types()
+	. = ..()
+	. += /datum/action/mecha/ball_mode
+
+/datum/action/mecha/ball_mode
+	name = "Toggle Ball Mode"
+	toggle_icon_state = "ball_mode"
+
+/datum/action/mecha/ball_mode/is_active()
+	var/obj/mecha/combat/eidolon/mech = target
+	return mech.rolling
+
+/datum/action/mecha/ball_mode/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/eidolon/mech = target
+	mech.toggle_ball_mode()
 
 /obj/mecha/combat/eidolon/salvaged // We can rebuild him.
 	name = "\improper Salvaged Eidolon"

@@ -101,8 +101,7 @@
 						<div class='header'>Air Tank</div>
 						<div class='links'>
 						<a href='byond://?src=\ref[src];toggle_airtank=1'>Toggle Internal Air Tank Usage</a><br>
-						[(/obj/mecha/verb/disconnect_from_port in verbs) ? "<a href='byond://?src=\ref[src];port_disconnect=1'>Disconnect From Port</a><br>" : null]
-						[(/obj/mecha/verb/connect_to_port in verbs) ? "<a href='byond://?src=\ref[src];port_connect=1'>Connect To Port</a><br>" : null]
+						<a href='byond://?src=\ref[src];toggle_port=1'><span id="port_command">[connected_port ? "Disconnect From" : "Connect To"] Port</span></a><br>
 						</div>
 						</div>
 						<div class='wr'>
@@ -117,7 +116,7 @@
 						</div>
 						<div id='equipment_menu'>[get_equipment_menu()]</div>
 						<hr>
-						[(/obj/mecha/verb/eject in verbs) ? "<a href='byond://?src=\ref[src];eject=1'>Eject</a><br>" : null]
+						[!isbrain(occupant) ? "<a href='byond://?src=\ref[src];eject=1'>Eject</a><br>" : null]
 						"}
 
 /obj/mecha/proc/get_equipment_menu() //outputs mecha html equipment menu

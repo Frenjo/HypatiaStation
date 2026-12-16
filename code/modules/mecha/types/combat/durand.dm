@@ -52,6 +52,8 @@
 
 	wreckage = /obj/structure/mecha_wreckage/durand/paladin
 
+	defence_mode_action = /datum/action/mecha/defence_mode/shock
+
 	var/shock_power_use = 100
 	var/shock_damage = 10
 
@@ -67,6 +69,11 @@
 		var/mob/living/alive = user
 		alive.electrocute_act(shock_damage, src)
 	return ..()
+
+// This also shocks anybody who attacks the exosuit in melee.
+/datum/action/mecha/defence_mode/shock
+	name = "Toggle Shocking Defence Mode"
+	toggle_icon_state = "defence_mode_shock"
 
 // Archambeau
 /obj/mecha/combat/durand/archambeau

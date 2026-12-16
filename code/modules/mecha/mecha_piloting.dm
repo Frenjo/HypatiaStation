@@ -65,6 +65,7 @@
 			SOUND_TO(occupant, sound(activation_sound, volume = activation_sound_volume))
 		if(custom_cursor)
 			occupant.client.mouse_pointer_icon = custom_cursor_icon
+		grant_actions()
 		return TRUE
 	return FALSE
 
@@ -117,7 +118,6 @@
 		brainmob.forceMove(src) //should allow relaymove
 		brainmob.canmove = TRUE
 		mmi_as_oc.forceMove(src)
-		verbs.Remove(/obj/mecha/verb/eject)
 		icon_state = initial(icon_state)
 		set_dir(entry_direction)
 		log_message("[mmi_as_oc] moved in as pilot.")
@@ -125,5 +125,6 @@
 			SOUND_TO(occupant, sound(activation_sound, volume = activation_sound_volume))
 		if(custom_cursor)
 			occupant.client.mouse_pointer_icon = custom_cursor_icon
+		grant_actions()
 		return TRUE
 	return FALSE

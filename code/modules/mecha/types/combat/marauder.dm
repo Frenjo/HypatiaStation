@@ -39,31 +39,15 @@
 	QDEL_NULL(smoke_system)
 	return ..()
 
-/obj/mecha/combat/marauder/verb/toggle_thrusters()
-	set category = "Exosuit Interface"
-	set name = "Toggle Thrusters"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-	if(isnull(occupant))
-		return
-
+/obj/mecha/combat/marauder/proc/toggle_thrusters()
 	if(get_charge() > 0)
 		thrusters = !thrusters
 		balloon_alert(occupant, "[thrusters ? "en" : "dis"]abled thrusters")
 		send_byjax(occupant, "exosuit.browser", "thrusters_command", "[thrusters ? "Dis" : "En"]able Thrusters")
 		log_message("Toggled thrusters.")
+		update_actions()
 
-/obj/mecha/combat/marauder/verb/smoke()
-	set category = "Exosuit Interface"
-	set name = "Smoke"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
+/obj/mecha/combat/marauder/proc/smoke()
 	if(!COOLDOWN_FINISHED(src, smoke_cooldown))
 		return
 	if(smoke <= 0)
@@ -72,6 +56,42 @@
 	smoke_system.start()
 	smoke--
 	COOLDOWN_START(src, smoke_cooldown, 10 SECONDS)
+	update_actions()
+
+/obj/mecha/combat/marauder/get_action_types()
+	. = ..()
+	. += /datum/action/mecha/thrusters
+	. += /datum/action/mecha/smoke
+
+/datum/action/mecha/thrusters
+	name = "Toggle Thrusters"
+	toggle_icon_state = "thrusters"
+
+/datum/action/mecha/thrusters/is_active()
+	var/obj/mecha/combat/marauder/mech = target
+	return mech.thrusters
+
+/datum/action/mecha/thrusters/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/marauder/mech = target
+	mech.toggle_thrusters()
+
+/datum/action/mecha/smoke
+	name = "Smoke"
+	button_icon_state = "smoke"
+
+/datum/action/mecha/smoke/is_available()
+	var/obj/mecha/combat/marauder/mech = target
+	return ..() && mech.smoke > 0 && COOLDOWN_FINISHED(mech, smoke_cooldown)
+
+/datum/action/mecha/smoke/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/marauder/mech = target
+	mech.smoke()
 
 /obj/mecha/combat/marauder/get_stats_part()
 	. = ..()

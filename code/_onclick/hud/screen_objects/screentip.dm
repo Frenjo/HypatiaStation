@@ -2,10 +2,10 @@
 	icon = null
 	icon_state = null
 	mouse_opacity = FALSE
-	screen_loc = "TOP,LEFT"
-	maptext_height = 480
+	maptext_height = 32 // The text is at the very top of this.
 
 /atom/movable/screen/screentip/New()
 	. = ..()
+	screen_loc = UI_SCREENTIP(0)
 	// If world.view ever changes, this needs to change with it.
 	maptext_width = 15 * world.icon_size

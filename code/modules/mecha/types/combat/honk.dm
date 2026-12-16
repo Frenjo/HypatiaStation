@@ -140,7 +140,25 @@
 	if(topic.has("play_sound"))
 		switch(topic.get_str("play_sound"))
 			if("sadtrombone")
-				playsound(src, 'sound/misc/sadtrombone.ogg', 50)
+				play_trombone()
+
+/obj/mecha/combat/honk/proc/play_trombone()
+	playsound(src, 'sound/misc/sadtrombone.ogg', 50)
+
+/obj/mecha/combat/honk/get_action_types()
+	. = ..()
+	. += /datum/action/mecha/trombone
+
+/datum/action/mecha/trombone
+	name = "Sad Trombone"
+	button_icon_state = "trombone"
+
+/datum/action/mecha/trombone/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/honk/mech = target
+	mech.play_trombone()
 
 /proc/rand_hex_colour()
 	var/list/colours = list("0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f")

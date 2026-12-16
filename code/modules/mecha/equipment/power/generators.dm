@@ -37,14 +37,7 @@
 /obj/item/mecha_equipment/generator/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("toggle"))
-		if(equip_ready)
-			START_PROCESSING(PCobj, src)
-			log_message("Activated.")
-			set_ready_state(FALSE)
-		else
-			STOP_PROCESSING(PCobj, src)
-			log_message("Deactivated.")
-			set_ready_state(TRUE)
+		toggle_active()
 
 /obj/item/mecha_equipment/generator/get_equip_info()
 	. = "[..()] \[[fuel]: [round(fuel.amount * fuel.perunit, 0.1)] cm<sup>3</sup>\] - <a href='byond://?src=\ref[src];toggle=1'>[equip_ready ? "A" : "Dea"]ctivate</a>"

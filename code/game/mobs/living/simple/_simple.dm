@@ -74,6 +74,8 @@
 	return
 
 /mob/living/simple/Life()
+	refresh_action_buttons()
+
 	//Health
 	if(stat == DEAD)
 		if(health > 0)

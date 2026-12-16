@@ -25,6 +25,8 @@
 	var/equip_range = 0 //bitflags
 	var/selectable = TRUE // This should be set to FALSE for equipment that's passive or has a separate activate button. IE armour plates, droids and passenger compartments.
 
+	var/toggleable = FALSE // This should be set to TRUE for equipment that's turned on and off by its action button instead of being selected.
+
 	var/salvageable = TRUE
 	var/destruction_sound = 'sound/mecha/voice/critdestr.ogg'
 
@@ -39,6 +41,7 @@
 		listclearnulls(chassis.equipment)
 		if(chassis.selected == src)
 			chassis.selected = null
+		chassis.remove_equipment_action(src)
 		update_chassis_page()
 		chassis.occupant_message(SPAN_DANGER("The [src] is destroyed!"))
 		chassis.log_append_to_last("[src] is destroyed.", 1)
@@ -89,6 +92,7 @@
 	M.log_message("[src] initialized.")
 	if(!M.selected && selectable)
 		M.selected = src
+	M.add_equipment_action(src)
 	update_chassis_page()
 
 /obj/item/mecha_equipment/proc/can_detach(obj/mecha/mech)
@@ -108,6 +112,7 @@
 	chassis.equipment.Remove(src)
 	if(chassis.selected == src)
 		chassis.selected = null
+	chassis.remove_equipment_action(src)
 	update_chassis_page()
 	chassis.log_message("[src] removed from equipment.")
 	chassis = null
@@ -191,6 +196,27 @@
 	equip_ready = state
 	if(isnotnull(chassis))
 		send_byjax(chassis.occupant, "exosuit.browser", "\ref[src]", get_equip_info())
+		if(toggleable)
+			chassis.update_actions()
+
+// Turns the equipment on or off, only used if it's something that can be.
+/obj/item/mecha_equipment/proc/toggle_active()
+	if(equip_ready)
+		START_PROCESSING(PCobj, src)
+		log_message("Activated.")
+		set_ready_state(FALSE)
+	else
+		STOP_PROCESSING(PCobj, src)
+		log_message("Deactivated.")
+		set_ready_state(TRUE)
+
+// Returns TRUE if the equipment is currently turned on.
+/obj/item/mecha_equipment/proc/is_active()
+	return !equip_ready
+
+// Returns the icon state which is shown on the equipment's action button.
+/obj/item/mecha_equipment/proc/get_button_icon_state()
+	return icon_state
 
 /obj/item/mecha_equipment/proc/occupant_message(message)
 	if(isnotnull(chassis))

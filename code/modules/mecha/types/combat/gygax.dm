@@ -33,10 +33,8 @@
 	health--
 	var/initial_health = initial(health)
 	if(health < initial_health - (initial_health / 3))
-		overload = FALSE
-		move_delay = initial(move_delay)
-		step_energy_drain = initial(step_energy_drain)
-		occupant_message(SPAN_WARNING("Leg actuator damage threshold exceded. Disabling overload."))
+		occupant_message(SPAN_WARNING("Leg actuator damage threshold exceeded. Disabling overload."))
+		toggle_actuator_overload()
 
 /obj/mecha/combat/gygax/get_stats_part()
 	. = ..()
@@ -52,15 +50,7 @@
 	"}
 	. += ..()
 
-/obj/mecha/combat/gygax/verb/toggle_actuator_overload()
-	set category = "Exosuit Interface"
-	set name = "Toggle Leg Actuator Overload"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-
+/obj/mecha/combat/gygax/proc/toggle_actuator_overload()
 	overload = !overload
 	if(overload)
 		move_delay = min(1, round(move_delay / 2))
@@ -71,6 +61,26 @@
 	balloon_alert(occupant, "[overload ? "en" : "dis"]abled leg overload")
 	send_byjax(occupant, "exosuit.browser", "leg_overload_command", "[overload ? "Dis" : "En"]able Leg Actuator Overload")
 	log_message("Toggled leg actuator overload.")
+	update_actions()
+
+/obj/mecha/combat/gygax/get_action_types()
+	. = ..()
+	. += /datum/action/mecha/overload
+
+/datum/action/mecha/overload
+	name = "Toggle Leg Actuator Overload"
+	toggle_icon_state = "overload"
+
+/datum/action/mecha/overload/is_active()
+	var/obj/mecha/combat/gygax/mech = target
+	return mech.overload
+
+/datum/action/mecha/overload/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/gygax/mech = target
+	mech.toggle_actuator_overload()
 
 // Dark Gygax
 /obj/mecha/combat/gygax/dark

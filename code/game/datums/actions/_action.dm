@@ -12,6 +12,7 @@
 	var/check_flags = 0 // The conditions that the owner has to meet, see code/__DEFINES/flags/action.dm.
 
 	// The button's background and the picture on top of it.
+	var/background_icon = 'icons/hud/screen1_action.dmi'
 	var/background_icon_state = "action_blank"
 	var/button_icon = null
 	var/button_icon_state = null
@@ -33,8 +34,9 @@
  * grant()
  *
  * Gives this action to the provided mob, taking it away from its previous owner.
+ * If update_buttons is FALSE then update_action_buttons() needs to be called on the mob afterwards.
  */
-/datum/action/proc/grant(mob/living/new_owner)
+/datum/action/proc/grant(mob/living/new_owner, update_buttons = TRUE)
 	SHOULD_CALL_PARENT(TRUE)
 
 	if(owner == new_owner)
@@ -42,14 +44,16 @@
 	remove()
 	owner = new_owner
 	LAZYADD(owner.actions, src)
-	owner.update_action_buttons()
+	if(update_buttons)
+		owner.update_action_buttons()
 
 /*
  * remove()
  *
  * Takes this action away from its owner.
+ * If update_buttons is FALSE then update_action_buttons() needs to be called on the mob afterwards.
  */
-/datum/action/proc/remove()
+/datum/action/proc/remove(update_buttons = TRUE)
 	SHOULD_CALL_PARENT(TRUE)
 
 	if(isnull(owner))
@@ -59,7 +63,8 @@
 	LAZYREMOVE(old_owner.actions, src)
 	old_owner.client?.screen.Remove(button)
 	button.moved = FALSE
-	old_owner.update_action_buttons()
+	if(update_buttons)
+		old_owner.update_action_buttons()
 
 /*
  * trigger()
@@ -102,5 +107,7 @@
  */
 /datum/action/proc/update_button()
 	button.name = get_button_name()
-	button.set_picture(background_icon_state, button_icon, button_icon_state)
+	button.icon = background_icon
+	button.icon_state = background_icon_state
+	button.set_picture(button_icon, button_icon_state)
 	button.color = is_available() ? null : "#80000080"

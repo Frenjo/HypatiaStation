@@ -7,10 +7,7 @@
 	if(monkeyizing)
 		return
 
-	// Keeps the action buttons up to date, as being stunned or restrained doesn't update them.
-	if(isnotnull(client))
-		for_no_type_check(var/datum/action/action, actions)
-			action.update_button()
+	refresh_action_buttons()
 
 	var/datum/gas_mixture/environment = loc.return_air()
 

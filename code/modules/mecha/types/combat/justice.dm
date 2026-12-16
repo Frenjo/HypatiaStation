@@ -81,19 +81,6 @@
 	else if(topic.has("invisibility"))
 		do_invisibility()
 
-/obj/mecha/combat/justice/verb/toggle_safety()
-	set category = "Exosuit Interface"
-	set name = "Toggle Safety"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-	if(isnull(occupant))
-		return
-
-	do_safety()
-
 /obj/mecha/combat/justice/proc/do_safety()
 	weapons_safety = !weapons_safety
 	if(weapons_safety)
@@ -109,19 +96,7 @@
 	balloon_alert(occupant, "[weapons_safety ? "en" : "dis"]abled safety")
 	send_byjax(occupant, "exosuit.browser", "safety_command", "[weapons_safety ? "Dis" : "En"]able Safety")
 	log_message("Toggled safety.")
-
-/obj/mecha/combat/justice/verb/toggle_invisibility()
-	set category = "Exosuit Interface"
-	set name = "Toggle Invisibility"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-	if(isnull(occupant))
-		return
-
-	do_invisibility()
+	update_actions()
 
 /obj/mecha/combat/justice/proc/do_invisibility()
 	if(weapons_safety)
@@ -148,6 +123,7 @@
 	balloon_alert(occupant, "enabled invisibility")
 	send_byjax(occupant, "exosuit.browser", "invisibility_command", "Disable Invisibility")
 	log_message("Toggled invisibility.")
+	update_actions()
 
 /obj/mecha/combat/justice/proc/disable_invisibility(failed = FALSE)
 	if(!is_invisible)
@@ -161,6 +137,7 @@
 	balloon_alert(occupant, failed ? "invisibility failed" : "disabled invisibility")
 	send_byjax(occupant, "exosuit.browser", "invisibility_command", "Enable Invisibility")
 	log_message("Toggled invisibility.")
+	update_actions()
 
 /obj/mecha/combat/justice/process()
 	. = ..()
@@ -174,6 +151,41 @@
 		use_power(invisibility_energy_drain)
 	else
 		disable_invisibility(TRUE)
+
+/obj/mecha/combat/justice/get_action_types()
+	. = ..()
+	. += /datum/action/mecha/safety
+	. += /datum/action/mecha/invisibility
+
+/datum/action/mecha/safety
+	name = "Toggle Safety"
+	toggle_icon_state = "safety"
+
+/datum/action/mecha/safety/is_active()
+	var/obj/mecha/combat/justice/mech = target
+	return mech.weapons_safety
+
+/datum/action/mecha/safety/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/justice/mech = target
+	mech.do_safety()
+
+/datum/action/mecha/invisibility
+	name = "Toggle Invisibility"
+	toggle_icon_state = "cloaking"
+
+/datum/action/mecha/invisibility/is_active()
+	var/obj/mecha/combat/justice/mech = target
+	return mech.is_invisible
+
+/datum/action/mecha/invisibility/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/justice/mech = target
+	mech.do_invisibility()
 
 #undef MOVE_DELAY_SAFETY
 #undef MOVE_DELAY_ANGRY

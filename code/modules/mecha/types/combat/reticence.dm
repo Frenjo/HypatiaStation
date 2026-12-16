@@ -61,19 +61,6 @@
 	if(topic.has("stealth"))
 		do_stealth()
 
-/obj/mecha/combat/reticence/verb/toggle_stealth()
-	set category = "Exosuit Interface"
-	set name = "Toggle Stealth"
-	set popup_menu = FALSE
-	set src = usr.loc
-
-	if(usr != occupant)
-		return
-	if(isnull(occupant))
-		return
-
-	do_stealth()
-
 /obj/mecha/combat/reticence/proc/do_stealth()
 	if(!has_charge(2000)) // This is akin to the force fields where they stop working below 2000 charge.
 		disable_stealth(TRUE)
@@ -92,6 +79,7 @@
 	balloon_alert(occupant, "enabled stealth")
 	send_byjax(occupant, "exosuit.browser", "stealth_command", "Disable Stealth")
 	log_message("Toggled stealth.")
+	update_actions()
 
 /obj/mecha/combat/reticence/proc/disable_stealth(failed = FALSE)
 	if(!is_stealthed)
@@ -101,6 +89,26 @@
 	balloon_alert(occupant, failed ? "stealth failed" : "disabled stealth")
 	send_byjax(occupant, "exosuit.browser", "stealth_command", "Enable Stealth")
 	log_message("Toggled stealth.")
+	update_actions()
+
+/obj/mecha/combat/reticence/get_action_types()
+	. = ..()
+	. += /datum/action/mecha/stealth
+
+/datum/action/mecha/stealth
+	name = "Toggle Stealth"
+	toggle_icon_state = "cloaking"
+
+/datum/action/mecha/stealth/is_active()
+	var/obj/mecha/combat/reticence/mech = target
+	return mech.is_stealthed
+
+/datum/action/mecha/stealth/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/mecha/combat/reticence/mech = target
+	mech.do_stealth()
 
 /obj/mecha/combat/reticence/process()
 	. = ..()
