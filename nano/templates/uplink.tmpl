@@ -27,13 +27,13 @@ Used In File(s): \code\game\objects\items\devices\uplinks.dm
 <span class="white"><i>Each item costs a number of tele-crystals as indicated by the number following their name.</i></span>
 
 <br><br>
-{{for nano_items}}
+{{for categories}}
 <div class="item">
-	<H3><span class="white">{{:Category}}</span></H3>
+	<H3><span class="white">{{:name}}</span></H3>
 </div>
 	{{for items}}
 <div class="item">
-		{{:~link( Name, 'gear', {'buy_item' : obj_path, 'cost' : Cost}, Cost > ~root.crystals ? 'disabled' : null, null)}} -<span class="white"> {{:Cost}}</span>
+		{{:~link(name, 'gear', {'buy_item' : type}, cost > ~root.crystals ? 'disabled' : null, null)}} -<span class="white"> {{:cost}}</span>
 </div>
 	{{/for}}
 <br>
@@ -41,5 +41,5 @@ Used In File(s): \code\game\objects\items\devices\uplinks.dm
 {{/for}}
 
 <div class="item">
-				{{:~link('Buy Random (??)' , 'gear', {'buy_item' : 'random'}, null, 'fixedLeftWidest')}}
+				{{:~link('Buy Random (??)' , 'gear', {'buy_random' : 1}, null, 'fixedLeftWidest')}}
 </div>

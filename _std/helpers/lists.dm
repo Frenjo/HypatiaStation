@@ -353,25 +353,18 @@
 // Insert an object into a sorted list, preserving sortedness
 /proc/dd_insertObjectList(list/L, O)
 	var/min = 1
-	var/max = length(L)
+	var/max = length(L) + 1 // One past the end, so that it can also go after everything else.
 	var/Oval = O:dd_SortValue()
 
-	while(1)
+	while(min < max)
 		var/mid = min + round((max - min) / 2)
-
-		if(mid == max)
-			L.Insert(mid, O)
-			return
-
 		var/Lmid = L[mid]
-		var/midval = Lmid:dd_SortValue()
-		if(Oval == midval)
-			L.Insert(mid, O)
-			return
-		else if(Oval < midval)
-			max = mid
-		else
+		if(Oval > Lmid:dd_SortValue())
 			min = mid + 1
+		else
+			max = mid
+
+	L.Insert(min, O)
 
 /datum/proc/dd_SortValue()
 	return "[src]"

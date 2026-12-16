@@ -1,24 +1,21 @@
 /decl/hierarchy
 	var/name = "Hierarchy"
+	var/sort_children = TRUE // If TRUE, children are sorted by name. If FALSE, they stay in the order that they're defined.
 	var/decl/hierarchy/parent
 	var/list/decl/hierarchy/children
 
-/decl/hierarchy/New(full_init = TRUE)
+/decl/hierarchy/New()
 	. = ..()
 	children = list()
-	if(!full_init)
-		return
-
-	var/list/all_subtypes = list()
-	all_subtypes[type] = src
 	for(var/subtype in subtypesof(type))
-		all_subtypes[subtype] = new subtype(FALSE)
-
-	for(var/subtype in (all_subtypes - type))
-		var/decl/hierarchy/subtype_instance = all_subtypes[subtype]
-		var/decl/hierarchy/subtype_parent = all_subtypes[subtype_instance.parent_type]
-		subtype_instance.parent = subtype_parent
-		dd_insertObjectList(subtype_parent.children, subtype_instance)
+		var/decl/hierarchy/child = GET_DECL_INSTANCE(subtype)
+		if(child.parent_type != type) // This is a grandchild, so it belongs to one of the children instead.
+			continue
+		child.parent = src
+		if(sort_children)
+			dd_insertObjectList(children, child)
+		else
+			children.Add(child)
 
 /decl/hierarchy/proc/is_category()
 	return length(children)
