@@ -29,9 +29,8 @@
 					//id card needs to replace the original ID
 					if(M.ckey == "nerezza" && M.real_name == "Asher Spock" && M.mind.job_alt_title && M.mind.job_alt_title != "Emergency Physician")
 						//only spawn ID if asher is joining as an emergency physician
-						ok = 1
 						qdel(Item)
-						goto skip
+						continue
 					var/obj/item/card/id/I = Item
 					for(var/obj/item/card/id/C in M)
 						//default settings
@@ -59,9 +58,8 @@
 						break
 				else if(istype(Item,/obj/item/storage/belt))
 					if(M.ckey == "jakksergal" && M.real_name == "Nashi Ra'hal" && M.mind.job_alt_title && M.mind.job_alt_title != "Nurse" && M.mind.job_alt_title != "Chemist")
-						ok = 1
 						qdel(Item)
-						goto skip
+						continue
 					var/obj/item/storage/belt/medical/fluff/nashi_belt/I = Item
 					if(istype(M.belt,/obj/item/storage/belt))
 						for(var/obj/item/storage/belt/B in M)
@@ -87,6 +85,5 @@
 							ok = 1
 							break
 
-				skip:
 				if (ok == 0) // Finally, since everything else failed, place it on the ground
 					Item.forceMove(GET_TURF(M))

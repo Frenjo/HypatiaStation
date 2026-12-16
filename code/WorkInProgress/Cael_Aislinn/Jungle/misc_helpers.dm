@@ -39,46 +39,44 @@
 	var/copiedobjs = list()
 
 
-	moving:
-		for_no_type_check(var/turf/T, refined_src)
-			var/vector/C_src = refined_src[T]
-			for_no_type_check(var/turf/B, refined_trg)
-				var/vector/C_trg = refined_trg[B]
-				if(C_src.x == C_trg.x && C_src.y == C_trg.y)
+	for_no_type_check(var/turf/T, refined_src)
+		var/vector/C_src = refined_src[T]
+		for_no_type_check(var/turf/B, refined_trg)
+			var/vector/C_trg = refined_trg[B]
+			if(C_src.x == C_trg.x && C_src.y == C_trg.y)
 
-					var/old_dir1 = T.dir
-					var/old_icon_state1 = T.icon_state
-					var/old_icon1 = T.icon
+				var/old_dir1 = T.dir
+				var/old_icon_state1 = T.icon_state
+				var/old_icon1 = T.icon
 
-					if(platingRequired)
-						if(isspace(B))
-							continue moving
+				if(platingRequired && isspace(B))
+					break
 
-					var/turf/X = new T.type(B)
-					X.set_dir(old_dir1)
-					X.icon_state = old_icon_state1
-					X.icon = old_icon1 //Shuttle floors are in shuttle.dmi while the defaults are floors.dmi
+				var/turf/X = new T.type(B)
+				X.set_dir(old_dir1)
+				X.icon_state = old_icon_state1
+				X.icon = old_icon1 //Shuttle floors are in shuttle.dmi while the defaults are floors.dmi
 
 
-					var/list/mobs = list()
-					var/list/newmobs = list()
+				var/list/mobs = list()
+				var/list/newmobs = list()
 
-					for(var/mob/M in T)
-						if(!ismob(M) || istype(M, /mob/aiEye))
-							continue // If we need to check for more mobs, I'll add a variable
-						mobs += M
+				for(var/mob/M in T)
+					if(!ismob(M) || istype(M, /mob/aiEye))
+						continue // If we need to check for more mobs, I'll add a variable
+					mobs += M
 
-					for(var/mob/M in mobs)
-						newmobs += DuplicateObject(M , 1)
+				for(var/mob/M in mobs)
+					newmobs += DuplicateObject(M , 1)
 
-					for(var/mob/M in newmobs)
-						M.forceMove(X)
+				for(var/mob/M in newmobs)
+					M.forceMove(X)
 
 
 
-					for(var/V in T.vars)
-						if(!(V in list("type", "loc", "locs", "vars", "parent", "parent_type", "verbs", "ckey", "key", "x", "y", "z", "contents", "luminosity")))
-							X.vars[V] = T.vars[V]
+				for(var/V in T.vars)
+					if(!(V in list("type", "loc", "locs", "vars", "parent", "parent_type", "verbs", "ckey", "key", "x", "y", "z", "contents", "luminosity")))
+						X.vars[V] = T.vars[V]
 
 //					var/area/AR = X.loc
 
@@ -86,11 +84,11 @@
 //						X.opacity = !X.opacity
 //						X.sd_SetOpacity(!X.opacity)			//TODO: rewrite this code so it's not messed by lighting ~Carn
 
-					toupdate += X
+				toupdate += X
 
-					refined_src -= T
-					refined_trg -= B
-					continue moving
+				refined_src -= T
+				refined_trg -= B
+				break
 
 
 

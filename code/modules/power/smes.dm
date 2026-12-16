@@ -63,13 +63,14 @@
 	if(isnull(powernet))
 		connect_to_network()
 
-	dir_loop:
-		for(var/d in GLOBL.cardinal)
-			var/turf/T = get_step(src, d)
-			for(var/obj/machinery/power/terminal/term in T)
-				if(term && term.dir == turn(d, 180))
-					terminal = term
-					break dir_loop
+	for(var/d in GLOBL.cardinal)
+		var/turf/T = get_step(src, d)
+		for(var/obj/machinery/power/terminal/term in T)
+			if(term.dir == turn(d, 180))
+				terminal = term
+				break
+		if(isnotnull(terminal))
+			break
 	if(!terminal)
 		stat |= BROKEN
 		return
