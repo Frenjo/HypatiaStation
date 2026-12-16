@@ -54,10 +54,6 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 /obj/machinery/computer/rdconsole/initialise()
 	. = ..()
 	files = new /datum/research() // Sets up the research data holder.
-	if(!id)
-		FOR_MACHINES_TYPED(server, /obj/machinery/r_n_d/server/centcom)
-			server.assign_server_ids()
-			break
 	sync_devices()
 
 /obj/machinery/computer/rdconsole/Destroy()
