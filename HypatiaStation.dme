@@ -1669,6 +1669,7 @@
 #include "code\modules\mecha\equipment\weapons\energy\ion.dm"
 #include "code\modules\mecha\equipment\weapons\energy\laser.dm"
 #include "code\modules\mecha\types\combat\_combat.dm"
+#include "code\modules\mecha\types\combat\_machine_spirit.dm"
 #include "code\modules\mecha\types\combat\brigand.dm"
 #include "code\modules\mecha\types\combat\durand.dm"
 #include "code\modules\mecha\types\combat\gygax.dm"

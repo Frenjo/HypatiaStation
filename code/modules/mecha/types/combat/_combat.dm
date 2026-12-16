@@ -161,6 +161,7 @@
 	if(isnotnull(occupant?.client))
 		occupant.client.view = world.view
 		zoom_mode = FALSE
+		CLOSE_BROWSER(occupant, "window=machine_spirit")
 	. = ..()
 
 /obj/mecha/combat/relaymove(mob/user, direction)
