@@ -1,0 +1,46 @@
+/* Shared by windows for machines which build things (rdconsole.tmpl). */
+
+/* Fills the window, so that only the lists inside it ever need to scroll. */
+#mainTemplate { display: flex; flex-direction: column; height: 796px; }
+#mainTemplate > * { flex: none; }
+#mainTemplate > .fabColumns, #mainTemplate > .fabCards { flex: 1; min-height: 0; }
+
+.fabColumns { display: flex; clear: both; }
+.fabPanel { background: #000000; border: 1px solid #40628a; padding: 8px; margin: 3px 0; overflow: hidden; }
+.fabPanel h3 { padding: 0 0 4px 0; }
+.fabIcon { flex: none; width: 32px; height: 32px; margin-right: 8px; background-repeat: no-repeat; image-rendering: pixelated; }
+.fabButtons { overflow: hidden; }
+.fabMissing { color: #e9c183; }
+.fabMuted { color: #98b0c3; }
+.notice { overflow: hidden; }
+.notice .link { float: right; margin: 0; font-style: normal; font-weight: normal; }
+/* Standard buttons, but as wide as whatever they're in. */
+.link.fabMenuButton { float: none; margin: 0 0 2px 0; text-align: left; }
+.fabMenuButton > span { float: right; }
+
+/* Lists of designs */
+.fabCards { flex: 1; min-width: 0; overflow-y: auto; border: 1px solid #40628a; background: #000000; padding: 8px; margin: 3px 0; }
+.fabBuild { display: flex; align-items: center; border-bottom: 1px solid #22303d; padding: 3px 0; }
+.fabBuildText { flex: 1; min-width: 0; line-height: 16px; }
+.fabBuild .link { margin: 0 0 0 3px; flex: none; }
+.fabCost { display: inline-block; margin: 0 10px 0 0; line-height: 17px; white-space: nowrap; }
+
+/* Stored materials, reagents and the build queue */
+.fabSide { display: flex; flex-direction: column; width: 280px; margin-left: 8px; flex: none; }
+.fabSide .fabPanel { flex: none; }
+.fabSide .displayBar { width: 100%; box-sizing: border-box; height: 18px; margin: 0 0 4px 0; }
+.fabStore { clear: both; display: flex; align-items: center; min-height: 22px; }
+.fabStoreName { flex: 1; min-width: 0; }
+.fabStoreAmount { margin-right: 4px; text-align: right; }
+.fabStoreLabel { font-size: 10px; }
+.fabStore .link { float: none; flex: none; margin: 0 0 0 3px; min-width: 0; height: 16px; line-height: 16px; padding: 0 5px; }
+.fabStore + .fabButtons { padding-top: 8px; }
+.fabSide .fabFillPanel { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.fabSide .fabQueuePanel { min-height: 90px; }
+.fabFillPanel > * { flex: none; }
+.fabFillPanel > .fabQueue { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+
+/* Dark scrollbars, for anything which keeps its scroll position. */
+[data-scroll]::-webkit-scrollbar { width: 10px; height: 10px; }
+[data-scroll]::-webkit-scrollbar-track { background: #11181f; }
+[data-scroll]::-webkit-scrollbar-thumb { background: #40628a; }

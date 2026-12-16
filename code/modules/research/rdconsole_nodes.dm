@@ -28,7 +28,7 @@
 		nodes += list(alist(
 			"id" = "[node.type]",
 			"name" = node.name,
-			"icon" = get_type_icon(node.icon_type),
+			"icon" = get_type_icon_css(node.icon_type),
 			"state" = get_node_state(node),
 			"selected" = (node == selected_node),
 			"x" = node.map_x,
@@ -110,7 +110,7 @@
 		"id" = "[node.type]",
 		"name" = node.name,
 		"desc" = node.desc,
-		"icon" = get_type_icon(node.icon_type),
+		"icon" = get_type_icon_css(node.icon_type),
 		"state" = get_node_state(node),
 		"levels" = levels,
 		"parents" = parents,

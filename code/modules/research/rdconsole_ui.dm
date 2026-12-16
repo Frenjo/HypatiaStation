@@ -1,7 +1,7 @@
 /*
  * R&D Console Window
  *
- * Everything for the NanoUI window, which uses nano/templates/rdconsole.tmpl and nano/css/research.css.
+ * Everything for the NanoUI window, which uses nano/templates/rdconsole.tmpl, nano/css/fabrication.css and nano/css/research.css.
  * Everyone using the same console shares the same screen, and only the data for that screen is sent.
  * The research screen is in rdconsole_nodes.dm.
  */
@@ -64,6 +64,7 @@
 	ui = global.PCnanoui.try_update_ui(user, src, ui_key, ui, data)
 	if(isnull(ui))
 		ui = new /datum/nanoui(user, src, ui_key, "rdconsole.tmpl", "R&D Console", 1120, 845)
+		ui.add_stylesheet("fabrication.css")
 		ui.add_stylesheet("research.css")
 		ui.set_initial_data(data)
 		ui.open()
@@ -120,7 +121,7 @@
 		))
 	return alist(
 		"name" = item.name,
-		"icon" = get_icon_style(item.icon, item.icon_state),
+		"icon" = get_icon_css(item.icon, item.icon_state),
 		"busy" = linked_destroy.busy,
 		"techs" = techs
 	)
@@ -169,7 +170,7 @@
 	return alist(
 		"id" = "[design.type]",
 		"name" = design.short_name,
-		"icon" = get_design_icon(design),
+		"icon" = get_type_icon_css(design.build_path),
 		"machine" = get_machine_names(design)
 	)
 
@@ -239,7 +240,7 @@
 	return alist(
 		"id" = "[design.type]",
 		"name" = design.short_name,
-		"icon" = get_design_icon(design),
+		"icon" = get_type_icon_css(design.build_path),
 		"costs" = costs,
 		"can_build" = buildable_amount >= 1,
 		"can_build_max" = buildable_amount >= MAX_BUILD_AMOUNT
@@ -316,20 +317,6 @@
 		if(design.build_type & machine_names[machine_name])
 			names.Add(machine_name)
 	return jointext(names, ", ")
-
-// Returns the CSS for showing the icon of whatever the provided design builds.
-/obj/machinery/computer/rdconsole/proc/get_design_icon(datum/design/design)
-	return get_type_icon(design.build_path)
-
-// Returns the CSS for showing the icon of the provided typepath.
-/obj/machinery/computer/rdconsole/proc/get_type_icon(atom/type_path)
-	if(isnull(type_path))
-		return null
-	return get_icon_style(type_path::icon, type_path::icon_state)
-
-// Returns the CSS for showing an icon, which browsers can load straight from the game's icon files.
-/obj/machinery/computer/rdconsole/proc/get_icon_style(icon, icon_state)
-	return "background-image: url(\ref[icon]?state=[url_encode(icon_state)]);"
 
 // Building things doesn't need access, so it's only checked for the actions which do.
 /obj/machinery/computer/rdconsole/can_access_topic(mob/user)

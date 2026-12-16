@@ -200,6 +200,19 @@ h4
 	color: #ee0000;
 	font-weight: bold;
 }
+.idle
+{
+	color: #272727;
+	font-weight: bold;
+}
+.redButton
+{
+	background: #ea0000;
+}
+.yellowButton
+{
+	background: #cacc00;
+}
 .redBackground
 {
 	background: #ea0000;

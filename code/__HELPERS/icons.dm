@@ -892,3 +892,13 @@ as a single icon. Useful for when you want to manipulate an icon via the above a
 	RGB[2] = clamp(RGB[2] + value, 0, 255)
 	RGB[3] = clamp(RGB[3] + value, 0, 255)
 	return rgb(RGB[1], RGB[2], RGB[3])
+
+// Returns the CSS for showing an icon in a window, which browsers can load straight from the game's icon files.
+/proc/get_icon_css(icon, icon_state)
+	return "background-image: url(\ref[icon]?state=[url_encode(icon_state)]);"
+
+// Returns the CSS for showing the icon of the provided typepath in a window, or null if there isn't one.
+/proc/get_type_icon_css(atom/type_path)
+	if(isnull(type_path))
+		return null
+	return get_icon_css(type_path::icon, type_path::icon_state)
