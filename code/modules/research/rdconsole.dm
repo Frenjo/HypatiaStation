@@ -234,7 +234,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		var/can_download = ((id in server.id_with_download) && !is_centcom) || server.hacked
 		if(!can_upload && !can_download)
 			continue
-		if(server.health <= 0) // It can't store anything until it recovers.
+		if(server.has_failed())
 			failed_servers++
 			continue
 

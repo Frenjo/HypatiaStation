@@ -60,20 +60,24 @@
 	power_usage[USE_POWER_IDLE] /= max(1, total_rating)
 
 /obj/machinery/r_n_d/server/process()
-	var/was_working = health > 0
+	var/had_failed = has_failed()
 	var/datum/gas_mixture/environment = loc.return_air()
 	if(environment.temperature <= T0C)
 		health = min(100, health + 1)
 	else if(environment.temperature > T20C + 20)
 		health = max(0, health - 1)
-	if(health <= 0)
-		corrupt_data(was_working)
+	if(has_failed())
+		corrupt_data(!had_failed)
 	if(delay)
 		delay--
 	else
 		//produce_heat(heat_gen)
 		produce_heat(operating_temperature)
 		delay = initial(delay)
+
+// Returns TRUE if this has no health left. It can't store or share anything until it recovers.
+/obj/machinery/r_n_d/server/proc/has_failed()
+	return health <= 0
 
 /*
  * corrupt_data()
@@ -196,7 +200,7 @@
 	var/obj/machinery/r_n_d/server/temp_server
 	var/list/servers = list()
 	var/list/consoles = list()
-	var/badmin = 0
+	var/badmin = FALSE // If TRUE, this can also use the CentCom server and transfer research between servers. Only set by admins.
 
 /obj/machinery/computer/rdservercontrol/Topic(href, href_list)
 	if(..())
@@ -229,7 +233,7 @@
 		else if(href_list["transfer"])
 			screen = RDSCONTROL_SCREEN_TRANSFER_MENU
 			FOR_MACHINES_SUBTYPED(server, /obj/machinery/r_n_d/server)
-				if(server == src)
+				if(server == temp_server)
 					continue
 				servers += server
 
@@ -266,8 +270,23 @@
 		if(choice == "Continue")
 			temp_server.files.reset_design(text2path(href_list["reset_design"]))
 
+	else if(href_list["send_to"])
+		transfer_data(locate(href_list["send_to"]) in servers, usr)
+
 	updateUsrDialog()
 	return
+
+// Copies everything on the selected server to another one, mainly so that admins can restore research from CentCom's backup.
+/obj/machinery/computer/rdservercontrol/proc/transfer_data(obj/machinery/r_n_d/server/target, mob/user)
+	if(!badmin || GC_DESTROYED(temp_server) || GC_DESTROYED(target))
+		return
+	if(target.disabled || target.has_failed())
+		to_chat(user, SPAN_WARNING("\The [target] failed to respond."))
+		return
+
+	target.files.copy_from(temp_server.files)
+	to_chat(user, SPAN_NOTICE("Research copied from \the [temp_server] to \the [target]."))
+	log_admin("[key_name(user)] copied the research on \the [temp_server] to \the [target].")
 
 /obj/machinery/computer/rdservercontrol/attack_hand(mob/user as mob)
 	if(stat & (BROKEN | NOPOWER))
@@ -332,7 +351,7 @@
 			dat += "[temp_server.name] Server to Server Transfer<BR><BR>"
 			dat += "Send Data to what server?<BR>"
 			for(var/obj/machinery/r_n_d/server/S in servers)
-				dat += "[S.name] <A href='byond://?src=\ref[src];send_to=[S.server_id]'> (Transfer)</A><BR>"
+				dat += "[S.name] <A href='byond://?src=\ref[src];send_to=\ref[S]'> (Transfer)</A><BR>"
 			dat += "<HR><A href='byond://?src=\ref[src];main=1'>Main Menu</A>"
 	SHOW_BROWSER(user, "<TITLE>R&D Server Control</TITLE><HR>[dat]", "window=server_control;size=575x400")
 	onclose(user, "server_control")
