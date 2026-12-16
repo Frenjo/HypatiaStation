@@ -20,20 +20,6 @@
 
 	defence_mode_capable = TRUE
 
-/obj/mecha/combat/durand/get_stats_part()
-	. = ..()
-	. += "<b>Defence Mode: [defence_mode ? "enabled" : "disabled"]</b>"
-
-/obj/mecha/combat/durand/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];defence_mode=1'><span id="defence_mode_command">[defence_mode ? "Dis" : "En"]able Defence Mode</span></a>
-		</div>
-		</div>
-	"}
-	. += ..()
-
 // Paladin
 /obj/mecha/combat/durand/paladin
 	name = "\improper Paladin"

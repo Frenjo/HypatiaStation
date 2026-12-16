@@ -180,8 +180,9 @@
 	spray_extinguisher(target)
 	return TRUE
 
-/obj/item/mecha_equipment/tool/extinguisher/get_equip_info()
-	. = "[..()] \[[reagents?.total_volume]\]"
+/obj/item/mecha_equipment/tool/extinguisher/get_ui_rows()
+	. = ..()
+	. += get_ui_row("Water", "[round(reagents.total_volume, 0.1)] / [reagents.maximum_volume]")
 
 /obj/item/mecha_equipment/tool/extinguisher/on_reagent_change()
 	return

@@ -1,6 +1,7 @@
 // Ion
 /obj/item/mecha_equipment/weapon/energy/ion
 	name = "mkIV ion heavy cannon"
+	desc = "A weapon for combat exosuits. Shoots technology-disabling ion beams. Don't catch yourself in the blast!"
 	icon_state = "ion"
 
 	matter_amounts = /datum/design/mechfab/equipment/weapon/ion::materials

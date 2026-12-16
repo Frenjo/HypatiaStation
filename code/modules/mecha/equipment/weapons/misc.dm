@@ -1,6 +1,7 @@
 // This is technically a weapon, but is also very unique.
 /obj/item/mecha_equipment/honker
 	name = "\improper HoNkER BlAsT 5000"
+	desc = "Equipment for clown exosuits. Spreads fun and joy to everyone around. Honk!"
 	icon_state = "honker"
 
 	matter_amounts = /datum/design/mechfab/equipment/weapon/honker::materials

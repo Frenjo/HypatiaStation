@@ -33,31 +33,9 @@
 	QDEL_NULL(ion_trail)
 	return ..()
 
-/obj/mecha/working/hoverpod/get_stats_part()
-	. = ..()
-	. += "<b>Thruster Stabilisation: [stabilisation ? "enabled" : "disabled"]</b>"
-
-/obj/mecha/working/hoverpod/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];stabilisation=1'><span id="stabilisation_command">[stabilisation ? "Dis" : "En"]able Thruster Stabilisation</span></a>
-		<br>
-		</div>
-		</div>
-	"}
-	. += ..()
-
-//Modified phazon code
-/obj/mecha/working/hoverpod/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("stabilisation"))
-		toggle_stabilisation()
-
 /obj/mecha/working/hoverpod/proc/toggle_stabilisation()
 	stabilisation = !stabilisation
 	balloon_alert(occupant, "[stabilisation ? "en" : "dis"]abled stabilisation")
-	send_byjax(occupant, "exosuit.browser", "stabilisation_command", "[stabilisation ? "Dis" : "En"]able Thruster Stabilisation")
 	update_actions()
 
 //No space drifting

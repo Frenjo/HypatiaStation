@@ -1,0 +1,92 @@
+/* The exosuit window (exosuit.tmpl), which also uses fabrication.css. */
+
+#mainTemplate { height: 591px; }
+.exoLeft { flex: none; width: 330px; margin-right: 8px; display: flex; flex-direction: column; }
+.exoRight { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.exoLeft .fabPanel, .exoRight .fabPanel, .exoRight .notice { flex: none; }
+.exoHead { display: flex; justify-content: space-between; align-items: center; }
+.exoHead .link { float: none; margin: 0 0 4px 0; }
+.exoLeft .fabButtons, .exoRight .fabPanel > .fabButtons { padding-top: 4px; }
+
+/* Rows with a label and a value */
+.exoRow { display: flex; align-items: center; min-height: 24px; }
+.exoLabel { flex: none; width: 92px; }
+.exoValue { flex: 1; min-width: 0; }
+.exoText { margin-right: 6px; }
+.exoFrequency { margin: 0 4px 0 2px; }
+.exoRow .link { float: none; flex: none; display: inline-block; margin: 0 2px 0 0; vertical-align: middle; }
+
+/* Status and systems */
+.exoTop { display: flex; }
+.exoView { flex: none; width: 96px; height: 96px; margin-right: 8px; border: 1px solid #40628a; background: #11181f center/96px no-repeat; image-rendering: pixelated; }
+.exoBars { flex: 1; min-width: 0; }
+.exoBars .displayBar { width: 100%; box-sizing: border-box; height: 18px; float: none; margin: 0 0 4px 0; }
+.exoAmount { float: right; margin-right: 10px; }
+.exoSystem { min-height: 20px; line-height: 16px; }
+.exoSystem .link { line-height: 20px; margin: 0; }
+.exoGood { color: #6fae3a; }
+.exoBad { color: #ff4a4a; font-weight: bold; }
+
+/* Equipment */
+.exoRight .exoEquipment { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.exoBody { display: flex; flex: 1; min-height: 0; }
+.exoList { flex: none; width: 270px; overflow-y: auto; margin-right: 8px; }
+.link.exoItem { float: none; display: flex; align-items: center; height: auto; min-height: 50px; padding: 2px 6px 2px 3px; margin: 0 0 2px 0; border: 1px solid #8ba5c4; text-align: left; white-space: normal; line-height: 14px; }
+.exoItem .fabIcon { width: 48px; height: 48px; background-size: 48px; }
+.exoItem b { flex: 1; min-width: 0; font-weight: normal; }
+.exoItem i { flex: none; font-style: normal; margin-left: 4px; }
+.exoItem small { display: block; font-size: 10px; line-height: 12px; color: #c9d8e8; }
+.exoItem.selected small { color: #d6f7da; }
+.link.exoItem.selected { border-color: #7fd08a; }
+.link.selected.linkActive:hover { background: #3aa848; }
+/* The one whose details are shown is a lighter shade of its own colour. */
+.link.exoItem.viewed { background: #5c86b6; }
+.link.exoItem.selected.viewed { background: #43b552; }
+.exoEmpty { height: 54px; line-height: 54px; padding-left: 10px; margin-bottom: 2px; border: 1px dashed #40628a; }
+.exoDetail { flex: 1; min-width: 0; border-left: 1px solid #22303d; padding-left: 8px; overflow-y: auto; }
+.exoDetail h2 { padding: 0 0 2px; }
+.exoDetail .fabDesc { padding-bottom: 6px; }
+.exoDetail .fabButtons { padding-top: 8px; }
+.exoCargo { max-height: 78px; overflow-y: auto; }
+
+/* Syndicate exosuits, this matches the uplink but with red buttons. */
+.syndicate .fabPanel { background: rgba(0, 0, 0, .28); border-color: #e9c183; }
+.syndicate h2, .syndicate h3, .syndicate .fabDesc, .syndicate .exoGood { color: #ffffff; }
+.syndicate .fabMuted, .syndicate .exoItem small { color: #e9c183; }
+.syndicate .exoBad { color: #ffd23e; }
+.syndicate .exoView { border-color: #e9c183; background-color: rgba(0, 0, 0, .35); }
+.syndicate .exoDetail, .syndicate .exoEmpty { border-color: #e9c183; }
+.syndicate .link { background: #4a0c0c; border-color: #1c0303; }
+.syndicate .link.linkActive:hover { background: #6e1616; }
+.syndicate .link.selected { background: #d01c1c; }
+.syndicate .link.selected.linkActive:hover { background: #e03434; }
+.syndicate .link.redButton { background: #ea0000; }
+.syndicate .link.redButton:hover { background: #ff3030; }
+.syndicate .link.exoItem { border-color: #b04a4a; }
+.syndicate .link.exoItem.selected { border-color: #ff9c8c; }
+.syndicate .link.exoItem.viewed { background: #7d2424; }
+.syndicate .link.exoItem.selected.viewed { background: #ea3a3a; }
+.syndicate .exoItem.selected small { color: #ffe9c8; }
+.syndicate [data-scroll]::-webkit-scrollbar-track { background: #2a0606; }
+.syndicate [data-scroll]::-webkit-scrollbar-thumb { background: #b04a4a; }
+
+/* HONK */
+.honk .fabPanel { background: #3b0f33; border-color: #ff6ec7; }
+.honk h2, .honk h3, .honk .exoGood { color: #ffd83d; }
+.honk .fabMuted { color: #ff9ad8; }
+.honk .exoEmpty { border-color: #ff6ec7; }
+.honk .fabDesc { color: #ffd9f0; }
+.honk .exoView, .honk .exoDetail { border-color: #ff6ec7; background-color: transparent; }
+.honk .displayBarFill.good { background: #e08a00; }
+.honk .link { background: #c2187a; }
+.honk .link.linkActive:hover { background: #e0359a; }
+.honk .link.selected { background: #e08a00; }
+.honk .link.selected.linkActive:hover { background: #ee9c14; }
+.honk .link.exoItem { border-color: #ff9ad8; }
+.honk .link.exoItem.selected { border-color: #ffd83d; }
+.honk .link.exoItem.viewed { background: #e83fa2; }
+.honk .link.exoItem.selected.viewed { background: #f7a820; }
+.honk .exoItem small { color: #ffd0ec; }
+.honk .exoItem.selected small { color: #fff3c8; }
+.honk [data-scroll]::-webkit-scrollbar-track { background: #2a0a24; }
+.honk [data-scroll]::-webkit-scrollbar-thumb { background: #c2187a; }

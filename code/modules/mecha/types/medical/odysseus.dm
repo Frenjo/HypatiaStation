@@ -92,6 +92,8 @@
 
 	wreckage = /obj/structure/mecha_wreckage/odysseus/eurymachus
 
+	ui_theme = "syndicate"
+
 	var/camouflage = FALSE
 	var/camouflage_energy_drain = 50
 	var/camouflage_animation_playing = FALSE
@@ -116,26 +118,6 @@
 		return
 	cell = new /obj/item/cell/hyper(src)
 
-/obj/mecha/medical/odysseus/eurymachus/get_stats_part()
-	. = ..()
-	. += "<b>Camouflage: [camouflage ? "enabled" : "disabled"]</b>"
-
-/obj/mecha/medical/odysseus/eurymachus/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];camouflage=1'><span id="camouflage_command">[camouflage ? "Dis" : "En"]able Camouflage</span></a>
-		<br>
-		</div>
-		</div>
-	"}
-	. += ..()
-
-/obj/mecha/medical/odysseus/eurymachus/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("camouflage"))
-		do_camouflage()
-
 /obj/mecha/medical/odysseus/eurymachus/proc/do_camouflage(failed = FALSE)
 	if(camouflage)
 		camouflage = FALSE
@@ -156,7 +138,6 @@
 		remove_wibbly_filters(src)
 		camouflage_animation_playing = FALSE
 
-	send_byjax(occupant, "exosuit.browser", "camouflage_command", "[camouflage ? "Dis" : "En"]able Camouflage")
 	log_message("Toggled camouflage.")
 	update_actions()
 

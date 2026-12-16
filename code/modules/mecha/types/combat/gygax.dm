@@ -18,11 +18,6 @@
 	var/overload = FALSE
 	var/overload_coeff = 2
 
-/obj/mecha/combat/gygax/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("toggle_leg_overload"))
-		toggle_actuator_overload()
-
 /obj/mecha/combat/gygax/do_move(direction)
 	. = ..()
 	if(!.)
@@ -36,20 +31,6 @@
 		occupant_message(SPAN_WARNING("Leg actuator damage threshold exceeded. Disabling overload."))
 		toggle_actuator_overload()
 
-/obj/mecha/combat/gygax/get_stats_part()
-	. = ..()
-	. += "<b>Leg Actuator Overload: [overload ? "enabled" : "disabled"]</b>"
-
-/obj/mecha/combat/gygax/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];toggle_leg_overload=1'><span id="leg_overload_command">[overload ? "Dis" : "En"]able Leg Actuator Overload</span></a>
-		</div>
-		</div>
-	"}
-	. += ..()
-
 /obj/mecha/combat/gygax/proc/toggle_actuator_overload()
 	overload = !overload
 	if(overload)
@@ -59,7 +40,6 @@
 		move_delay = initial(move_delay)
 		step_energy_drain = initial(step_energy_drain)
 	balloon_alert(occupant, "[overload ? "en" : "dis"]abled leg overload")
-	send_byjax(occupant, "exosuit.browser", "leg_overload_command", "[overload ? "Dis" : "En"]able Leg Actuator Overload")
 	log_message("Toggled leg actuator overload.")
 	update_actions()
 

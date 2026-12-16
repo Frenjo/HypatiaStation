@@ -9,6 +9,7 @@
 // Missile
 /obj/item/mecha_equipment/weapon/ballistic/launcher/missile_rack
 	name = "\improper SRM-8 missile rack"
+	desc = "A weapon for combat exosuits. Launches light explosive missiles."
 	icon_state = "missilerack"
 
 	equip_cooldown = 6 SECONDS
@@ -40,6 +41,7 @@
 // Banana
 /obj/item/mecha_equipment/weapon/ballistic/launcher/banana_mortar
 	name = "banana mortar"
+	desc = "Equipment for clown exosuits. Launches banana peels."
 	icon_state = "bananamrtr"
 
 	matter_amounts = /datum/design/mechfab/equipment/weapon/banana_mortar::materials
@@ -58,6 +60,7 @@
 // Mousetrap
 /obj/item/mecha_equipment/weapon/ballistic/launcher/banana_mortar/mousetrap_mortar
 	name = "mousetrap mortar"
+	desc = "Equipment for clown exosuits. Launches armed mousetraps."
 	icon_state = "mousetrapmrtr"
 
 	matter_amounts = /datum/design/mechfab/equipment/weapon/mousetrap_mortar::materials
@@ -94,6 +97,7 @@
 // Flashbang
 /obj/item/mecha_equipment/weapon/ballistic/launcher/grenade/flashbang
 	name = "\improper SGL-6 grenade launcher"
+	desc = "A weapon for combat exosuits. Launches primed flashbangs."
 	icon_state = "grenadelnchr"
 
 	matter_amounts = /datum/design/mechfab/equipment/weapon/grenade_launcher::materials
@@ -104,6 +108,7 @@
 // Clusterbang
 /obj/item/mecha_equipment/weapon/ballistic/launcher/grenade/flashbang/cluster //Because I am a heartless bastard -Sieve
 	name = "\improper SOP-6 grenade launcher"
+	desc = "A weapon for combat exosuits. Launches primed clusterbangs. You monster."
 	projectile = /obj/item/grenade/flashbang/clusterbang
 
 // Limited version of the clusterbang launcher that can't reload.
@@ -111,15 +116,12 @@
 	matter_amounts = /datum/design/mechfab/equipment/weapon/clusterbang_launcher::materials
 	origin_tech = /datum/design/mechfab/equipment/weapon/clusterbang_launcher::req_tech
 
-/obj/item/mecha_equipment/weapon/ballistic/launcher/grenade/flashbang/cluster/limited/get_equip_info()
-	. = "<span style=\"color:[equip_ready ? "#0f0" : "#f00"];\">*</span>&nbsp;[chassis.selected == src ? "<b>" : "<a href='byond://?src=\ref[chassis];select_equip=\ref[src]'>"][name][chassis.selected == src ? "</b>" : "</a>"]\[[projectiles]\]"
-
-/obj/item/mecha_equipment/weapon/ballistic/launcher/grenade/flashbang/cluster/limited/rearm()
-	return//Extra bit of security
+	can_rearm = FALSE
 
 // Cleaner
 /obj/item/mecha_equipment/weapon/ballistic/launcher/grenade/cleaner
 	name = "\improper CCL-6 grenade launcher" // CCL-6 = Custodial Cleaner Launcher with a 6 shot magazine.
+	desc = "A tool for working exosuits. Launches primed cleaning grenades."
 	icon_state = "cleaner_grenade_launcher"
 
 	matter_amounts = /datum/design/mechfab/equipment/working/cleaner_grenade_launcher::materials

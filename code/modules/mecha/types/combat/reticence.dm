@@ -41,26 +41,6 @@
 	if(ismob(target))
 		step_away(target, src, 15)
 
-/obj/mecha/combat/reticence/get_stats_part()
-	. = ..()
-	. += "<b>Stealth: [is_stealthed ? "enabled" : "disabled"]</b>"
-
-/obj/mecha/combat/reticence/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];stealth=1'><span id="stealth_command">[is_stealthed ? "Dis" : "En"]able Stealth</span></a>
-		<br>
-		</div>
-		</div>
-	"}
-	. += ..()
-
-/obj/mecha/combat/reticence/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("stealth"))
-		do_stealth()
-
 /obj/mecha/combat/reticence/proc/do_stealth()
 	if(!has_charge(2000)) // This is akin to the force fields where they stop working below 2000 charge.
 		disable_stealth(TRUE)
@@ -77,7 +57,6 @@
 	animate(src, alpha = 21, color = "#878787", time = 1 SECOND)
 	is_stealthed = TRUE
 	balloon_alert(occupant, "enabled stealth")
-	send_byjax(occupant, "exosuit.browser", "stealth_command", "Disable Stealth")
 	log_message("Toggled stealth.")
 	update_actions()
 
@@ -87,7 +66,6 @@
 	animate(src, alpha = 255, color = initial(color), time = 1 SECOND)
 	is_stealthed = FALSE
 	balloon_alert(occupant, failed ? "stealth failed" : "disabled stealth")
-	send_byjax(occupant, "exosuit.browser", "stealth_command", "Enable Stealth")
 	log_message("Toggled stealth.")
 	update_actions()
 

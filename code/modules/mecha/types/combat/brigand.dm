@@ -24,14 +24,3 @@
 
 	zoom_capable = TRUE
 	defence_mode_capable = TRUE
-
-/obj/mecha/combat/brigand/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];defence_mode=1'><span id="defence_mode_command">[defence_mode ? "Dis" : "En"]able Defence Mode</span></a>
-		<a href='byond://?src=\ref[src];zoom=1'><span id="zoom_command">[zoom_mode ? "Dis" : "En"]able Zoom Mode</span></a><br>
-		</div>
-		</div>
-	"}
-	. += ..()

@@ -68,10 +68,12 @@
 	var/obj/item/cell/cell
 	var/list/obj/item/mecha_equipment/equipment = list()
 	var/obj/item/mecha_equipment/selected
+	var/obj/item/mecha_equipment/viewed_equipment // The equipment that the pilot's window is showing the details of.
 	var/max_equip = 3
 	var/list/obj/item/mecha_equipment/starts_with = null // A list of equipment typepaths that the exosuit comes pre-equipped with.
 
 	var/list/datum/action/mecha/actions = null // The actions that the pilot currently has, see mecha_actions.dm.
+	var/ui_theme = null // The colours that the pilot's window uses, either "syndicate", "honk" or null for the normal ones.
 
 	var/wreckage
 
@@ -288,6 +290,7 @@
 		for(var/req in access_list)
 			if(req in I.access)
 				return TRUE
+		return FALSE
 	return TRUE
 
 ////////////////////////////////

@@ -7,10 +7,6 @@ nanoui is used to open and update nano browser uis
 **********************************************************/
 
 
-#define STATUS_INTERACTIVE 2 // GREEN Visability
-#define STATUS_UPDATE 1 // ORANGE Visability
-#define STATUS_DISABLED 0 // RED Visability
-
 /datum/nanoui
 	// the user who opened this ui
 	var/mob/user
@@ -136,12 +132,13 @@ nanoui is used to open and update nano browser uis
 			close()
 			return
 
+		var/object_status = src_object.get_nanoui_status(user)
 		if((allowed_user_stat > -1) && (user.stat > allowed_user_stat))
 			set_status(STATUS_DISABLED, push_update) // no updates, completely disabled (red visibility)
+		else if(isnotnull(object_status)) // Some objects decide this for themselves.
+			set_status(object_status, push_update)
 		else if(user.restrained() || user.lying)
 			set_status(STATUS_UPDATE, push_update) // update only (orange visibility)
-		else if(istype(src_object, /obj/item/uplink/hidden)) // You know what if they have the uplink open let them use the UI
-			set_status(STATUS_INTERACTIVE, push_update)		// Will build in distance checks on the topics for sanity.
 		else if(!(src_object in view(4, user))) // If the src object is not in visable, set status to 0
 			set_status(STATUS_DISABLED, push_update) // interactive (green visibility)
 		else if(dist <= 1)
@@ -421,7 +418,3 @@ nanoui is used to open and update nano browser uis
 		src_object.ui_interact(user, ui_key, src) // Update the UI (update_status() is called whenever a UI is updated)
 	else
 		update_status(TRUE) // Not updating UI, so lets check here if status has changed
-
-#undef STATUS_INTERACTIVE
-#undef STATUS_UPDATE
-#undef STATUS_DISABLED

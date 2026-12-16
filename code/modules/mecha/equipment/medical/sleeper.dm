@@ -99,6 +99,8 @@
 	occupant_message(SPAN_INFO("[patient] ejected. Life support functions disabled."))
 	log_message(SPAN_INFO("[patient] ejected. Life support functions disabled."))
 	patient.reset_view()
+	patient = null
+	CLOSE_BROWSER(chassis.occupant, "window=msleeper")
 
 	STOP_PROCESSING(PCobj, src)
 	update_equip_info()
@@ -115,11 +117,20 @@
 	update_equip_info()
 	return ..()
 
-/obj/item/mecha_equipment/medical/sleeper/get_equip_info()
+/obj/item/mecha_equipment/medical/sleeper/get_ui_status()
+	return isnull(patient) ? "Empty" : "Occupied"
+
+/obj/item/mecha_equipment/medical/sleeper/get_ui_rows()
 	. = ..()
 	if(isnull(patient))
+		. += get_ui_row("Patient", "None")
 		return
-	. += "<br>\[Occupant: [patient] (Health: [patient.health]%)\]<br /><a href='byond://?src=\ref[src];view_stats=1'>View stats</a>|<a href='byond://?src=\ref[src];eject=1'>Eject</a>"
+	. += get_ui_row("Patient", patient.name)
+	. += get_ui_row("Health", "[patient.health]%")
+	. += get_ui_row("Controls", null, list(
+		get_ui_button("View stats", alist("view_stats" = 1), FALSE, "document"),
+		get_ui_button("Eject", alist("eject" = 1), FALSE, "eject")
+	))
 
 /obj/item/mecha_equipment/medical/sleeper/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
@@ -205,8 +216,8 @@
 		update_equip_info()
 
 /obj/item/mecha_equipment/medical/sleeper/update_equip_info()
-	if(..())
+	. = ..()
+	if(. && isnotnull(patient))
 		send_byjax(chassis.occupant, "msleeper.browser", "lossinfo", get_patient_dam())
 		send_byjax(chassis.occupant, "msleeper.browser", "reagents", get_patient_reagents())
 		send_byjax(chassis.occupant, "msleeper.browser", "injectwith", get_available_reagents())
-		return 1

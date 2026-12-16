@@ -1,6 +1,7 @@
 // Laser
 /obj/item/mecha_equipment/weapon/energy/laser
 	name = "\improper CH-PS \"Immolator\" laser"
+	desc = "A weapon for combat exosuits. Shoots basic lasers."
 	icon_state = "laser"
 
 	matter_amounts = /datum/design/mechfab/equipment/weapon/laser::materials
@@ -14,6 +15,7 @@
 
 /obj/item/mecha_equipment/weapon/energy/laser/heavy
 	name = "\improper CH-LC \"Solaris\" laser cannon"
+	desc = "A weapon for combat exosuits. Shoots heavy lasers."
 	icon_state = "laser_cannon"
 
 	matter_amounts = /datum/design/mechfab/equipment/weapon/heavy_laser::materials
@@ -62,12 +64,12 @@
 	var/burst_energy_drain = parent_type::energy_drain * 4
 	var/heavy_energy_drain = (parent_type::energy_drain * 4) * 4
 
-/obj/item/mecha_equipment/weapon/energy/laser/axis_projector/get_equip_info()
+/obj/item/mecha_equipment/weapon/energy/laser/axis_projector/get_ui_rows()
 	. = ..()
-	if(chassis.selected == src)
-		. += " \[<a href='byond://?src=\ref[src];burst_mode=1'>[burst_mode ? "<b>Burst</b>" : "Burst"]</a>|<a href='byond://?src=\ref[src];cannon_mode=1'>[burst_mode ? "Cannon" : "<b>Cannon</b>"]</a>\]"
-	else
-		. += " \[\"Burst\"|\"Cannon\"\]"
+	. += get_ui_row("Mode", null, list(
+		get_ui_button("Burst", alist("burst_mode" = 1), burst_mode),
+		get_ui_button("Cannon", alist("cannon_mode" = 1), !burst_mode)
+	))
 
 /obj/item/mecha_equipment/weapon/energy/laser/axis_projector/handle_topic(mob/user, datum/topic_input/topic)
 	. = ..()
@@ -75,7 +77,6 @@
 		burst_mode = TRUE
 	else if(topic.get("cannon_mode"))
 		burst_mode = FALSE
-	update_equip_info()
 
 /obj/item/mecha_equipment/weapon/energy/laser/axis_projector/action_checks(atom/target)
 	if(!..())

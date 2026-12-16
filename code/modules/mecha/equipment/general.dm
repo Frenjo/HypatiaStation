@@ -33,14 +33,6 @@
 	STOP_PROCESSING(PCobj, src)
 	. = ..()
 
-/obj/item/mecha_equipment/repair_droid/get_equip_info()
-	. = "[..()] - <a href='byond://?src=\ref[src];toggle_repairs=1'>[equip_ready ? "A" : "Dea"]ctivate</a>"
-
-/obj/item/mecha_equipment/repair_droid/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("toggle_repairs"))
-		toggle_active()
-
 /obj/item/mecha_equipment/repair_droid/get_button_icon_state()
 	return is_active() ? "repair_droid_a" : "repair_droid_idle"
 
@@ -194,18 +186,17 @@
 					return FALSE
 				locked = target
 				occupant_message("Locked on [target].")
-				send_byjax(chassis.occupant, "exosuit.browser","\ref[src]", get_equip_info())
+				update_equip_info()
 				return TRUE
 			else if(target != locked)
 				if(locked in view(chassis))
 					locked.throw_at(target, 14, 1.5)
 					locked = null
-					send_byjax(chassis.occupant, "exosuit.browser", "\ref[src]", get_equip_info())
 					start_cooldown()
 				else
-					locked = null
 					occupant_message("Lock on [locked] disengaged.")
-					send_byjax(chassis.occupant, "exosuit.browser", "\ref[src]", get_equip_info())
+					locked = null
+					update_equip_info()
 		if(2)
 			var/list/atom/movable/atoms = null
 			if(isturf(target))
@@ -223,11 +214,16 @@
 			start_cooldown()
 	return TRUE
 
-/obj/item/mecha_equipment/gravcatapult/get_equip_info()
-	. = "[..()] [mode == 1 ? "([locked || "Nothing"])" : null] \[<a href='byond://?src=\ref[src];mode=1'>S</a>|<a href='byond://?src=\ref[src];mode=2'>P</a>\]"
+/obj/item/mecha_equipment/gravcatapult/get_ui_rows()
+	. = ..()
+	. += get_ui_row("Mode", null, list(
+		get_ui_button("Sling", alist("mode" = 1), mode == 1),
+		get_ui_button("Push", alist("mode" = 2), mode == 2)
+	))
+	if(mode == 1)
+		. += get_ui_row("Target", locked?.name || "Nothing")
 
 /obj/item/mecha_equipment/gravcatapult/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("mode"))
 		mode = topic.get_num("mode")
-		send_byjax(chassis.occupant, "exosuit.browser", "\ref[src]", get_equip_info())

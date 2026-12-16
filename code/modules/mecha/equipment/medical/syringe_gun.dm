@@ -43,10 +43,19 @@
 	. = ..()
 	UNSET_ATOM_FLAGS(src, ATOM_FLAG_NO_REACT)
 
-/obj/item/mecha_equipment/medical/syringe_gun/get_equip_info()
-	if(isnull(reagents))
-		return ""
-	. = "[..()] \[<a href='byond://?src=\ref[src];toggle_mode=1'>[mode ? "Analyse" : "Launch"]</a>\]<br>\[Syringes: [length(syringes)]/[max_syringes] | Reagents: [reagents.total_volume]/[reagents.maximum_volume]\]<br><a href='byond://?src=\ref[src];show_reagents=1'>Reagents list</a>"
+/obj/item/mecha_equipment/medical/syringe_gun/get_ui_status()
+	return "[length(syringes)]"
+
+/obj/item/mecha_equipment/medical/syringe_gun/get_ui_rows()
+	. = ..()
+	. += get_ui_row("Mode", null, list(
+		get_ui_button("Launch", alist("toggle_mode" = 1), !mode),
+		get_ui_button("Analyse", alist("toggle_mode" = 1), mode)
+	))
+	. += get_ui_row("Syringes", "[length(syringes)] / [max_syringes]")
+	. += get_ui_row("Reagents", "[round(reagents.total_volume, 0.1)] / [reagents.maximum_volume]", list(
+		get_ui_button("View", alist("show_reagents" = 1), FALSE, "document")
+	))
 
 /obj/item/mecha_equipment/medical/syringe_gun/action(atom/movable/target)
 	if(!..())
@@ -129,7 +138,6 @@
 	. = ..()
 	if(topic.has("toggle_mode"))
 		mode = !mode
-		update_equip_info()
 
 	else if(topic.has("select_reagents"))
 		processed_reagents.len = 0

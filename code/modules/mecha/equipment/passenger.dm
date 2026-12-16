@@ -37,6 +37,7 @@
 		if(isnull(passenger))
 			user.forceMove(src)
 			passenger = user
+			update_equip_info()
 			log_message("[user] boarded.")
 			occupant_message(SPAN_INFO("\The [user] boarded."))
 		else if(passenger != user)
@@ -70,6 +71,7 @@
 		occupant.client.perspective = MOB_PERSPECTIVE
 	*/
 	passenger = null
+	update_equip_info()
 
 /obj/item/mecha_equipment/passenger/attach()
 	. = ..()
@@ -86,8 +88,16 @@
 	if(isnotnull(M) && !(locate(/obj/item/mecha_equipment/passenger) in M))
 		M.verbs.Remove(/obj/mecha/proc/move_inside_passenger)
 
-/obj/item/mecha_equipment/passenger/get_equip_info()
-	. = "[..()]<br>[passenger ? "\[Occupant: [passenger]\]|" : ""]Exterior Hatch: <a href='byond://?src=\ref[src];toggle_lock=1'>Toggle Lock</a>"
+/obj/item/mecha_equipment/passenger/get_ui_status()
+	return isnull(passenger) ? "Empty" : "Occupied"
+
+/obj/item/mecha_equipment/passenger/get_ui_rows()
+	. = ..()
+	. += get_ui_row("Passenger", passenger?.name || "None")
+	. += get_ui_row("Exterior hatch", null, list(
+		get_ui_button("Unlocked", alist("toggle_lock" = 1), !door_locked, "unlocked"),
+		get_ui_button("Locked", alist("toggle_lock" = 1), door_locked, "locked")
+	))
 
 /obj/item/mecha_equipment/passenger/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()

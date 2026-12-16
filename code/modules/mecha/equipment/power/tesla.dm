@@ -35,14 +35,6 @@
 			. = channel
 			break
 
-/obj/item/mecha_equipment/tesla_energy_relay/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("toggle_relay"))
-		toggle_active()
-
-/obj/item/mecha_equipment/tesla_energy_relay/get_equip_info()
-	. = "[..()] - <a href='byond://?src=\ref[src];toggle_relay=1'>[equip_ready ? "A" : "Dea"]ctivate</a>"
-
 /obj/item/mecha_equipment/tesla_energy_relay/process()
 	if(..() == PROCESS_KILL)
 		return PROCESS_KILL

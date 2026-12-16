@@ -13,17 +13,15 @@
 		return 0
 	return ..()
 
-/obj/mecha/working/get_stats_part()
+/obj/mecha/working/get_ui_data()
 	. = ..()
-	. += "<b>Cargo Compartment Contents:</b><div style=\"margin-left: 15px;\">"
-	if(length(cargo))
-		for_no_type_check(var/atom/movable/mover, cargo)
-			. += "<a href='byond://?src=\ref[src];drop_from_cargo=\ref[mover]'>Unload</a> : [mover]<br>"
-	else
-		. += "Nothing"
-	. += "</div>"
+	var/list/cargo_data = list()
+	for_no_type_check(var/atom/movable/mover, cargo)
+		cargo_data += list(alist("id" = "\ref[mover]", "name" = mover.name))
+	.["cargo"] = cargo_data
+	.["cargo_capacity"] = cargo_capacity
 
-/obj/mecha/working/handle_topic(mob/user, datum/topic_input/topic, topic_result)
+/obj/mecha/working/handle_pilot_topic(mob/user, datum/topic_input/topic)
 	. = ..()
 	if(topic.has("drop_from_cargo"))
 		var/atom/movable/mover = topic.get_and_locate("drop_from_cargo")

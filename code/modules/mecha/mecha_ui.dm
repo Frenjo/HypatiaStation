@@ -1,142 +1,116 @@
-////////////////////////////////////
-///// Rendering stats window ///////
-////////////////////////////////////
-/obj/mecha/proc/get_stats_html()
-	. = {"<html>
-						<head><title>[name] data</title>
-						<style>
-						body {color: #00ff00; background: #000000; font-family:"Lucida Console",monospace; font-size: 12px;}
-						hr {border: 1px solid #0f0; color: #0f0; background-color: #0f0;}
-						a {padding:2px 5px;;color:#0f0;}
-						.wr {margin-bottom: 5px;}
-						.header {cursor:pointer;}
-						.open, .closed {background: #32CD32; color:#000; padding:1px 2px;}
-						.links a {margin-bottom: 2px;padding-top:3px;}
-						.visible {display: block;}
-						.hidden {display: none;}
-						</style>
-						<script language='javascript' type='text/javascript'>
-						[js_byjax]
-						[js_dropdowns]
-						function ticker() {
-						    setInterval(function(){
-						        window.location='byond://?src=\ref[src]&update_content=1';
-						    }, 1000);
-						}
-
-						window.onload = function() {
-							dropdowns();
-							ticker();
-						}
-						</script>
-						</head>
-						<body>
-						<div id='content'>
-						[get_stats_part()]
-						</div>
-						<div id='eq_list'>
-						[get_equipment_list()]
-						</div>
-						<hr>
-						<div id='commands'>
-						[get_commands()]
-						</div>
-						</body>
-						</html>
-					 "}
-
-/obj/mecha/proc/report_internal_damage()
-	. = null
-	var/alist/dam_reports = alist(
-		MECHA_INT_FIRE = SPAN_DANGER("INTERNAL FIRE"),
-		MECHA_INT_TEMP_CONTROL = SPAN_DANGER("LIFE SUPPORT SYSTEM MALFUNCTION"),
-		MECHA_INT_TANK_BREACH = SPAN_DANGER("GAS TANK BREACH"),
-		MECHA_INT_CONTROL_LOST = "[SPAN_DANGER("COORDINATION SYSTEM CALIBRATION FAILURE")] - <a href='byond://?src=\ref[src];repair_int_control_lost=1'>Recalibrate</a>",
-		MECHA_INT_SHORT_CIRCUIT = SPAN_DANGER("SHORT CIRCUIT")
-	)
-	for(var/int_flag, int_report in dam_reports)
-		if(internal_damage & int_flag)
-			. += int_report
-			. += "<br>"
-	if(return_pressure() > WARNING_HIGH_PRESSURE)
-		. += SPAN_DANGER("DANGEROUSLY HIGH CABIN PRESSURE")
-		. += "<br>"
-
-/obj/mecha/proc/get_stats_part()
-	var/integrity = health/initial(health) * 100
-	var/cell_charge = get_charge()
-	var/tank_pressure = internal_tank ? round(internal_tank.return_pressure(), 0.01) : "None"
-	var/tank_temperature = internal_tank ? internal_tank.return_temperature() : "Unknown"
-	var/cabin_pressure = round(return_pressure(), 0.01)
-	. = {"[report_internal_damage()]
-						[integrity < 30 ? "[SPAN_DANGER("DAMAGE LEVEL CRITICAL")]<br>" : null]
-						<b>Integrity:</b> [integrity]%<br>
-						<b>Power Cell Charge:</b> [!cell_charge ? "No Power Cell Installed" : "[cell.percent()]%"]<br>
-						<b>Air Source:</b> [use_internal_tank ? "internal air tank" : "environment"]<br>
-						<b>Air Tank Pressure:</b> [tank_pressure]kPa<br>
-						<b>Air Tank Temperature:</b> [tank_temperature]&deg;K|[tank_temperature - T0C]&deg;C<br>
-						<b>Cabin Pressure:</b> [cabin_pressure > WARNING_HIGH_PRESSURE ? SPAN_WARNING(cabin_pressure) : cabin_pressure]kPa<br>
-						<b>Cabin Temperature:</b> [return_temperature()]&deg;K|[return_temperature() - T0C]&deg;C<br>
-						<b>Lights:</b> [lights ? "on" : "off"]<br>
-						[isnotnull(dna) ? "<b>DNA-locked:</b><br> <span style='font-size:10px;letter-spacing:-1px;'>[dna]</span> \[<a href='byond://?src=\ref[src];reset_dna=1'>Reset</a>\]<br>" : null]
-					"}
-
-/obj/mecha/proc/get_commands()
-	. = {"<div class='wr'>
-						<div class='header'>Electronics</div>
-						<div class='links'>
-						<a href='byond://?src=\ref[src];toggle_lights=1'>Toggle Lights</a><br>
-						<b>Radio settings:</b><br>
-						Microphone: <a href='byond://?src=\ref[src];rmictoggle=1'><span id="rmicstate">[radio.broadcasting ? "Engaged" : "Disengaged"]</span></a><br>
-						Speaker: <a href='byond://?src=\ref[src];rspktoggle=1'><span id="rspkstate">[radio.listening ? "Engaged" : "Disengaged"]</span></a><br>
-						Frequency:
-						<a href='byond://?src=\ref[src];rfreq=-10'>-</a>
-						<a href='byond://?src=\ref[src];rfreq=-2'>-</a>
-						<span id="rfreq">[format_frequency(radio.frequency)]</span>
-						<a href='byond://?src=\ref[src];rfreq=2'>+</a>
-						<a href='byond://?src=\ref[src];rfreq=10'>+</a><br>
-						</div>
-						</div>
-						<div class='wr'>
-						<div class='header'>Air Tank</div>
-						<div class='links'>
-						<a href='byond://?src=\ref[src];toggle_airtank=1'>Toggle Internal Air Tank Usage</a><br>
-						<a href='byond://?src=\ref[src];toggle_port=1'><span id="port_command">[connected_port ? "Disconnect From" : "Connect To"] Port</span></a><br>
-						</div>
-						</div>
-						<div class='wr'>
-						<div class='header'>Permissions & Logging</div>
-						<div class='links'>
-						<a href='byond://?src=\ref[src];toggle_id_upload=1'><span id='t_id_upload'>[add_req_access?"L":"Unl"]ock ID Upload Panel</span></a><br>
-						<a href='byond://?src=\ref[src];toggle_maint_access=1'><span id='t_maint_access'>[maint_access ? "Forbid" : "Permit"] Maintenance Protocols</span></a><br>
-						<a href='byond://?src=\ref[src];dna_lock=1'>DNA-lock</a><br>
-						<a href='byond://?src=\ref[src];view_log=1'>View Internal Log</a><br>
-						<a href='byond://?src=\ref[src];change_name=1'>Change Exosuit Name</a><br>
-						</div>
-						</div>
-						<div id='equipment_menu'>[get_equipment_menu()]</div>
-						<hr>
-						[!isbrain(occupant) ? "<a href='byond://?src=\ref[src];eject=1'>Eject</a><br>" : null]
-						"}
-
-/obj/mecha/proc/get_equipment_menu() //outputs mecha html equipment menu
-	. = ""
-	if(length(equipment))
-		. += {"<div class='wr'>
-						<div class='header'>Equipment</div>
-						<div class='links'>"}
-		for(var/obj/item/mecha_equipment/equip in equipment)
-			. += "[equip.name] <a href='byond://?src=\ref[equip];detach=1'>Detach</a><br>"
-		. += "<b>Available equipment slots:</b> [max_equip - length(equipment)]"
-		. += "</div></div>"
-
-/obj/mecha/proc/get_equipment_list() //outputs mecha equipment list in html
-	if(!length(equipment))
+/*
+ * Exosuit Window
+ *
+ * Everything for the pilot's NanoUI window, which uses nano/templates/exosuit.tmpl and nano/css/exosuit.css.
+ * Lights, air, special abilities and ejecting are on action buttons instead, see mecha_actions.dm.
+ */
+/obj/mecha/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
+	if(user != occupant)
+		ui?.close()
 		return
-	. = "<b>Equipment:</b><div style=\"margin-left: 15px;\">"
-	for(var/obj/item/mecha_equipment/equip in equipment)
-		. += "<div id='\ref[equip]'>[equip.get_equip_info()]</div>"
-	. += "</div>"
+
+	var/alist/data = get_ui_data()
+	ui = global.PCnanoui.try_update_ui(user, src, ui_key, ui, data)
+	if(isnull(ui))
+		ui = new /datum/nanoui(user, src, ui_key, "exosuit.tmpl", name, 910, 640)
+		ui.add_stylesheet("fabrication.css")
+		ui.add_stylesheet("exosuit.css")
+		ui.set_initial_data(data)
+		ui.open()
+		ui.set_auto_update()
+
+// Pilots are inside of the exosuit, so they can't always see it.
+/obj/mecha/get_nanoui_status(mob/user)
+	return user == occupant ? STATUS_INTERACTIVE : STATUS_DISABLED
+
+// Returns all of the data for the window.
+/obj/mecha/proc/get_ui_data()
+	RETURN_TYPE(/alist)
+
+	var/integrity = round(100 * max(health, 0) / initial(health), 0.1)
+	var/cell_percent = isnull(cell) ? 0 : round(cell.percent(), 0.1)
+	var/cabin_pressure = return_pressure()
+	if(!(viewed_equipment in equipment))
+		viewed_equipment = selected || (length(equipment) ? equipment[1] : null)
+
+	. = alist(
+		"theme" = ui_theme,
+		"labels" = get_ui_labels(),
+		"icon" = get_icon_css(icon, icon_state),
+		"integrity" = integrity,
+		"integrity_amount" = "[max(round(health), 0)] / [initial(health)]",
+		"integrity_class" = get_bar_class(integrity),
+		"charge" = cell_percent,
+		"charge_text" = isnull(cell) ? "No Power Cell Installed" : "[cell_percent]%",
+		"charge_amount" = isnull(cell) ? null : "[round(get_charge())] / [cell.maxcharge]",
+		"charge_class" = get_bar_class(cell_percent),
+		"systems" = get_system_ui_data(),
+		"tank" = isnull(internal_tank) ? "No tank installed" : get_air_text(internal_tank.return_pressure(), internal_tank.return_temperature()),
+		"cabin" = get_air_text(cabin_pressure, return_temperature()),
+		"high_pressure" = cabin_pressure > WARNING_HIGH_PRESSURE,
+		"frequency" = format_frequency(radio.frequency),
+		"microphone" = radio.broadcasting,
+		"speaker" = radio.listening,
+		"equipment" = list(),
+		"details" = viewed_equipment?.get_ui_details(),
+		"max_equipment" = max_equip,
+		"empty_slots" = list(),
+		"cargo" = null,
+		"dna" = dna,
+		"id_upload" = add_req_access,
+		"maintenance" = maint_access
+	)
+	for_no_type_check(var/obj/item/mecha_equipment/equip, equipment)
+		.["equipment"] += list(equip.get_ui_data())
+	for(var/i in length(equipment) + 1 to max_equip)
+		.["empty_slots"] += i
+
+// Returns the names which the window uses for things.
+/obj/mecha/proc/get_ui_labels()
+	RETURN_TYPE(/alist)
+
+	return alist(
+		"status" = "Status",
+		"integrity" = "Integrity",
+		"charge" = "Power cell charge",
+		"tank" = "Tank",
+		"cabin" = "Cabin",
+		"equipment" = "Equipment"
+	)
+
+// Returns the text for each type of internal damage, first for when it's fine and then for when it's damaged.
+/obj/mecha/proc/get_system_names()
+	RETURN_TYPE(/alist)
+
+	return alist(
+		MECHA_INT_FIRE = list("No internal fires", "INTERNAL FIRE"),
+		MECHA_INT_TEMP_CONTROL = list("Life support active", "LIFE SUPPORT SYSTEM MALFUNCTION"),
+		MECHA_INT_TANK_BREACH = list("Gas tank intact", "GAS TANK BREACH"),
+		MECHA_INT_CONTROL_LOST = list("Coordination calibrated", "COORDINATION SYSTEM CALIBRATION FAILURE"),
+		MECHA_INT_SHORT_CIRCUIT = list("Circuits operational", "SHORT CIRCUIT")
+	)
+
+/obj/mecha/proc/get_system_ui_data()
+	RETURN_TYPE(/list)
+
+	. = list()
+	var/alist/system_names = get_system_names()
+	for(var/damage_flag in list(MECHA_INT_FIRE, MECHA_INT_TEMP_CONTROL, MECHA_INT_TANK_BREACH, MECHA_INT_CONTROL_LOST, MECHA_INT_SHORT_CIRCUIT)) // Alists aren't in order.
+		var/list/names = system_names[damage_flag]
+		var/damaged = !!(internal_damage & damage_flag)
+		. += list(alist(
+			"text" = names[damaged ? 2 : 1],
+			"damaged" = damaged,
+			"repairable" = damaged && damage_flag == MECHA_INT_CONTROL_LOST
+		))
+
+/obj/mecha/proc/get_air_text(pressure, temperature)
+	return "[round(pressure, 0.01)] kPa, [round(temperature - T0C, 0.1)]&deg;C"
+
+/obj/mecha/proc/get_bar_class(percentage)
+	if(percentage < 30)
+		return "bad"
+	return percentage < 60 ? "average" : "good"
 
 /obj/mecha/proc/get_log_html()
 	. = "<html><head><title>[name] Log</title></head><body style='font: 13px 'Courier', monospace;'>"

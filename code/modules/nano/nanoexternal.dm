@@ -43,3 +43,14 @@
   */
 /atom/movable/proc/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
 	return
+
+ /**
+  * Lets an object decide how usable its Nano UIs are for conscious users who are close enough to it.
+  * This should be overridden if the normal checks don't work, for instance if the user is inside of the object.
+  *
+  * @param user /mob The mob who is interacting with the ui
+  *
+  * @return one of the STATUS_* defines, or null to use the normal checks
+  */
+/atom/movable/proc/get_nanoui_status(mob/user)
+	return null

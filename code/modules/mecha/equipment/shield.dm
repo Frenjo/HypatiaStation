@@ -71,14 +71,6 @@
 		set_ready_state(1)
 		log_message("Deactivated.")
 
-/obj/item/mecha_equipment/shield_droid/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("toggle_shield"))
-		toggle_active()
-
-/obj/item/mecha_equipment/shield_droid/get_equip_info()
-	. = "[..()] - <a href='byond://?src=\ref[src];toggle_shield=1'>[shield.active ? "Dea" : "A"]ctivate</a>"
-
 // Linear
 /obj/item/mecha_equipment/shield_droid/linear
 	name = "exosuit linear shield droid"

@@ -49,17 +49,8 @@
 	start_cooldown()
 	return TRUE
 
-/obj/item/mecha_equipment/melee_defence_shocker/get_equip_info()
-	. = "[..()] - <a href='byond://?src=\ref[src];toggle_shocker=1'>[active ? "Dea" : "A"]ctivate</a>"
-
-/obj/item/mecha_equipment/melee_defence_shocker/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("toggle_shocker"))
-		toggle_active()
-
 /obj/item/mecha_equipment/melee_defence_shocker/toggle_active()
 	active = !active
-	update_equip_info()
 	chassis.update_actions()
 
 /obj/item/mecha_equipment/melee_defence_shocker/is_active()

@@ -93,8 +93,13 @@
 			if(2)
 				occupant_message("Switched RCD to Construct Airlock.")
 
-/obj/item/mecha_equipment/tool/rcd/get_equip_info()
-	. = "[..()] \[<a href='byond://?src=\ref[src];mode=0'>D</a>|<a href='byond://?src=\ref[src];mode=1'>C</a>|<a href='byond://?src=\ref[src];mode=2'>A</a>\]"
+/obj/item/mecha_equipment/tool/rcd/get_ui_rows()
+	. = ..()
+	. += get_ui_row("Mode", null, list(
+		get_ui_button("Deconstruct", alist("mode" = 0), mode == 0),
+		get_ui_button("Construct", alist("mode" = 1), mode == 1),
+		get_ui_button("Airlock", alist("mode" = 2), mode == 2)
+	))
 
 // Cable Layer
 /obj/item/mecha_equipment/tool/cable_layer
@@ -105,6 +110,7 @@
 	matter_amounts = /datum/design/mechfab/equipment/working/cable_layer::materials
 
 	equip_range = MECHA_EQUIP_MELEE
+	toggleable = TRUE
 
 	var/turf/old_turf
 	var/obj/structure/cable/last_piece
@@ -132,17 +138,12 @@
 		return FALSE
 
 	occupant_message("[result] meters of cable successfully loaded.")
-	send_byjax(chassis.occupant, "exosuit.browser", "\ref[src]", get_equip_info())
+	update_equip_info()
 	return TRUE
 
 /obj/item/mecha_equipment/tool/cable_layer/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
-	if(topic.has("toggle"))
-		set_ready_state(!equip_ready)
-		occupant_message("[src] [equip_ready ? "dea" : "a"]ctivated.")
-		log_message("[equip_ready ? "Dea" : "A"]ctivated.")
-
-	else if(topic.has("cut"))
+	if(topic.has("cut"))
 		if(cable?.amount)
 			var/m = round(input(chassis.occupant, "Please specify the length of cable to cut", "Cut cable", min(cable.amount, 30)), 1)
 			m = min(m, cable.amount)
@@ -152,8 +153,17 @@
 		else
 			occupant_message(SPAN_WARNING("There's no more cable on the reel."))
 
-/obj/item/mecha_equipment/tool/cable_layer/get_equip_info()
-	. = "[..()] \[Cable: [cable ? cable.amount : 0] m\][cable?.amount ? "- <a href='byond://?src=\ref[src];toggle=1'>[!equip_ready ? "Dea" : "A"]ctivate</a>|<a href='byond://?src=\ref[src];cut=1'>Cut</a>" : null]"
+/obj/item/mecha_equipment/tool/cable_layer/toggle_active()
+	if(equip_ready && !cable?.amount)
+		occupant_message(SPAN_WARNING("There's no more cable on the reel."))
+		return
+	set_ready_state(!equip_ready)
+	occupant_message("[src] [equip_ready ? "dea" : "a"]ctivated.")
+	log_message("[equip_ready ? "Dea" : "A"]ctivated.")
+
+/obj/item/mecha_equipment/tool/cable_layer/get_ui_rows()
+	. = ..()
+	. += get_ui_row("Cable", "[cable ? cable.amount : 0] m", list(get_ui_button("Cut", alist("cut" = 1))))
 
 /obj/item/mecha_equipment/tool/cable_layer/proc/load_cable(obj/item/stack/cable_coil/CC)
 	if(istype(CC) && CC.amount)

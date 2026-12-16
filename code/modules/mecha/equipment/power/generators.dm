@@ -11,6 +11,7 @@
 	origin_tech = /datum/design/mechfab/equipment/general/plasma_generator::req_tech
 
 	equip_cooldown = 1 SECOND
+	toggleable = TRUE
 
 	attaches_to_string = "<em><i>any</i></em> exosuit except the <em><i>Thales</i></em>"
 
@@ -34,13 +35,9 @@
 	STOP_PROCESSING(PCobj, src)
 	. = ..()
 
-/obj/item/mecha_equipment/generator/handle_topic(mob/user, datum/topic_input/topic, topic_result)
+/obj/item/mecha_equipment/generator/get_ui_rows()
 	. = ..()
-	if(topic.has("toggle"))
-		toggle_active()
-
-/obj/item/mecha_equipment/generator/get_equip_info()
-	. = "[..()] \[[fuel]: [round(fuel.amount * fuel.perunit, 0.1)] cm<sup>3</sup>\] - <a href='byond://?src=\ref[src];toggle=1'>[equip_ready ? "A" : "Dea"]ctivate</a>"
+	. += get_ui_row("Fuel", "[fuel.name]: [round(fuel.amount * fuel.perunit, 0.1)] cm&sup3;")
 
 /obj/item/mecha_equipment/generator/action(target)
 	if(!..())
@@ -57,7 +54,7 @@
 		return FALSE
 
 	occupant_message(SPAN_INFO("[result] unit\s of [fuel] successfully loaded."))
-	send_byjax(chassis.occupant,"exosuit.browser", "\ref[src]", get_equip_info())
+	update_equip_info()
 	return TRUE
 
 /obj/item/mecha_equipment/generator/proc/load_fuel(obj/item/stack/sheet/P)

@@ -25,6 +25,8 @@
 
 	wreckage = /obj/structure/mecha_wreckage/justice
 
+	ui_theme = "syndicate"
+
 	var/weapons_safety = TRUE
 	var/is_invisible = FALSE
 	var/invisibility_energy_drain = 200
@@ -55,32 +57,6 @@
 	. = ..()
 	playsound(src, 'sound/mecha/justice/blade_attack.ogg', 100, TRUE)
 
-/obj/mecha/combat/justice/get_stats_part()
-	. = ..()
-	. += "<b>Safety: [weapons_safety ? "enabled" : "disabled"]</b>"
-	. += "<br>"
-	. += "<b>Invisibility: [is_invisible ? "enabled" : "disabled"]</b>"
-
-/obj/mecha/combat/justice/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];safety=1'><span id="safety_command">[weapons_safety ? "Dis" : "En"]able Safety</span></a>
-		<br>
-		<a href='byond://?src=\ref[src];invisibility=1'><span id="invisibility_command">[is_invisible ? "Dis" : "En"]able Invisibility</span></a>
-		<br>
-		</div>
-		</div>
-	"}
-	. += ..()
-
-/obj/mecha/combat/justice/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("safety"))
-		do_safety()
-	else if(topic.has("invisibility"))
-		do_invisibility()
-
 /obj/mecha/combat/justice/proc/do_safety()
 	weapons_safety = !weapons_safety
 	if(weapons_safety)
@@ -94,7 +70,6 @@
 
 	playsound(src, 'sound/mecha/justice/blade_safety.ogg', 100, FALSE) // Everyone needs to hear this sound.
 	balloon_alert(occupant, "[weapons_safety ? "en" : "dis"]abled safety")
-	send_byjax(occupant, "exosuit.browser", "safety_command", "[weapons_safety ? "Dis" : "En"]able Safety")
 	log_message("Toggled safety.")
 	update_actions()
 
@@ -121,7 +96,6 @@
 	turn_sound_volume = 0
 	is_invisible = TRUE
 	balloon_alert(occupant, "enabled invisibility")
-	send_byjax(occupant, "exosuit.browser", "invisibility_command", "Disable Invisibility")
 	log_message("Toggled invisibility.")
 	update_actions()
 
@@ -135,7 +109,6 @@
 	turn_sound_volume = initial(turn_sound_volume)
 	is_invisible = FALSE
 	balloon_alert(occupant, failed ? "invisibility failed" : "disabled invisibility")
-	send_byjax(occupant, "exosuit.browser", "invisibility_command", "Enable Invisibility")
 	log_message("Toggled invisibility.")
 	update_actions()
 

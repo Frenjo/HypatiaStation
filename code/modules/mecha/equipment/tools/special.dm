@@ -65,8 +65,12 @@
 			ore.forceMove(ore_box)
 	return TRUE
 
-/obj/item/mecha_equipment/tool/ore_compartment/get_equip_info()
-	. = "[..()] - <a href='byond://?src=\ref[src];dump_ore=1'>Dump All Ore</a>"
+/obj/item/mecha_equipment/tool/ore_compartment/get_ui_status()
+	return "[length(ore_box?.contents)]"
+
+/obj/item/mecha_equipment/tool/ore_compartment/get_ui_rows()
+	. = ..()
+	. += get_ui_row("Stored ore", "[length(ore_box?.contents)]", list(get_ui_button("Dump all", alist("dump_ore" = 1), FALSE, "arrowthickstop-1-s")))
 
 /obj/item/mecha_equipment/tool/ore_compartment/handle_topic(mob/user, datum/topic_input/topic)
 	. = ..()

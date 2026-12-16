@@ -1,7 +1,7 @@
 /*
  * Exosuit Controls
  *
- * These are called by action buttons and the stats window, which both check that the user is the pilot.
+ * These are called by action buttons, which check that the user is the pilot.
  */
 /obj/mecha/proc/toggle_port()
 	if(isnull(internal_tank))
@@ -19,7 +19,6 @@
 			occupant_message(SPAN_WARNING("\The [src] fails to connect to the port."))
 			return
 		occupant_message(SPAN_INFO("\The [src] connects to the port."))
-	send_byjax(occupant, "exosuit.browser", "port_command", "[connected_port ? "Disconnect From" : "Connect To"] Port")
 	update_actions()
 
 /obj/mecha/proc/toggle_lights()
@@ -39,8 +38,7 @@
 	update_actions()
 
 /obj/mecha/proc/view_stats()
-	//pr_update_stats.start()
-	SHOW_BROWSER(occupant, get_stats_html(), "window=exosuit")
+	ui_interact(occupant)
 
 /obj/mecha/proc/eject()
 	add_fingerprint(occupant)
@@ -86,7 +84,7 @@
 			occupant.client.eye = occupant.client.mob
 			occupant.client.perspective = MOB_PERSPECTIVE
 		*/
-		CLOSE_BROWSER(occupant, "window=exosuit")
+		global.PCnanoui.close_user_uis(occupant, src)
 		if(isMMI(mob_container)) // This should also cover /obj/item/mmi/posibrain.
 			var/obj/item/mmi/mmi = mob_container
 			if(isnotnull(mmi.brainmob))

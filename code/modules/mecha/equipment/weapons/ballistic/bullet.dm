@@ -1,6 +1,7 @@
 // LMG
 /obj/item/mecha_equipment/weapon/ballistic/lmg
 	name = "\improper Ultra AC 2"
+	desc = "A weapon for combat exosuits. Shoots a rapid, three shot burst."
 	icon_state = "uac2"
 
 	matter_amounts = /datum/design/mechfab/equipment/weapon/lmg::materials
@@ -39,6 +40,7 @@
 // Scattershot
 /obj/item/mecha_equipment/weapon/ballistic/scattershot
 	name = "\improper LBX AC 10 \"Scattershot\""
+	desc = "A weapon for combat exosuits. Shoots a spread of pellets."
 	icon_state = "scatter"
 
 	matter_amounts = /datum/design/mechfab/equipment/weapon/scattershot::materials

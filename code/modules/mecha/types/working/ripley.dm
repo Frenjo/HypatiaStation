@@ -170,6 +170,8 @@
 
 	wreckage = /obj/structure/mecha_wreckage/ripley/sindy
 
+	ui_theme = "syndicate"
+
 	cargo_capacity = 10
 
 	custom_goliath_overlay = TRUE
@@ -222,29 +224,9 @@
 	flasher_lights = mutable_appearance('icons/obj/mecha/mecha_overlays.dmi', "paddy-flashers", UNLIT_EFFECTS_PLANE)
 	add_overlay(flasher_lights)
 
-/obj/mecha/working/ripley/paddy/get_stats_part()
-	. = ..()
-	. += "<b>Flashers: [flashers ? "enabled" : "disabled"]</b>"
-
-/obj/mecha/working/ripley/paddy/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];flashers=1'><span id="flashers_command">[flashers ? "Dis" : "En"]able Flashers</span></a>
-		</div>
-		</div>
-	"}
-	. += ..()
-
-/obj/mecha/working/ripley/paddy/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("flashers"))
-		toggle_flashers()
-
 /obj/mecha/working/ripley/paddy/proc/toggle_flashers()
 	flashers = !flashers
 	balloon_alert(occupant, "[flashers ? "en" : "dis"]abled flashers")
-	send_byjax(occupant, "exosuit.browser", "flashers_command", "[flashers ? "Dis" : "En"]able Flashers")
 	update_overlays()
 	update_actions()
 

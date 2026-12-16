@@ -42,10 +42,11 @@
 	actions = null
 	occupant?.update_action_buttons()
 
-// Updates how the pilot's buttons look, this should be called whenever something that they control changes.
+// Updates the pilot's buttons and window, this should be called whenever something that they control changes.
 /obj/mecha/proc/update_actions()
 	for_no_type_check(var/datum/action/mecha/action, actions)
 		action.update_button()
+	global.PCnanoui.update_uis(src)
 
 // Called when equipment is attached or removed, in case somebody is piloting the exosuit.
 /obj/mecha/proc/add_equipment_action(obj/item/mecha_equipment/equip)
@@ -68,9 +69,9 @@
 	if(selected == equip || !equip.selectable || !(equip in equipment))
 		return
 	selected = equip
+	viewed_equipment = equip
 	occupant_message("You switch to [equip]")
 	visible_message("[src] raises [equip]")
-	send_byjax(occupant, "exosuit.browser", "eq_list", get_equipment_list())
 	update_actions()
 
 /*

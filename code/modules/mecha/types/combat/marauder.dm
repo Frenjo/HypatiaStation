@@ -43,7 +43,6 @@
 	if(get_charge() > 0)
 		thrusters = !thrusters
 		balloon_alert(occupant, "[thrusters ? "en" : "dis"]abled thrusters")
-		send_byjax(occupant, "exosuit.browser", "thrusters_command", "[thrusters ? "Dis" : "En"]able Thrusters")
 		log_message("Toggled thrusters.")
 		update_actions()
 
@@ -82,6 +81,10 @@
 	name = "Smoke"
 	button_icon_state = "smoke"
 
+/datum/action/mecha/smoke/get_button_name()
+	var/obj/mecha/combat/marauder/mech = target
+	return "Smoke ([mech.smoke] left)"
+
 /datum/action/mecha/smoke/is_available()
 	var/obj/mecha/combat/marauder/mech = target
 	return ..() && mech.smoke > 0 && COOLDOWN_FINISHED(mech, smoke_cooldown)
@@ -92,32 +95,6 @@
 		return
 	var/obj/mecha/combat/marauder/mech = target
 	mech.smoke()
-
-/obj/mecha/combat/marauder/get_stats_part()
-	. = ..()
-	. += {"<b>Thrusters:</b> [thrusters ? "enabled" : "disabled"]
-		<br>
-		<b>Smoke:</b> [smoke]
-	"}
-
-/obj/mecha/combat/marauder/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];thrusters=1'><span id="thrusters_command">[thrusters ? "Dis" : "En"]able Thrusters</span></a><br>
-		<a href='byond://?src=\ref[src];zoom=1'><span id="zoom_command">[zoom_mode ? "Dis" : "En"]able Zoom Mode</span></a><br>
-		<a href='byond://?src=\ref[src];smoke=1'>Smoke</a>
-		</div>
-		</div>
-	"}
-	. += ..()
-
-/obj/mecha/combat/marauder/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("thrusters"))
-		toggle_thrusters()
-	else if(topic.has("smoke"))
-		smoke()
 
 /obj/mecha/combat/marauder/add_cell(obj/item/cell/C = null)
 	if(isnotnull(C))
@@ -146,6 +123,8 @@
 	operation_req_access = list(ACCESS_SYNDICATE)
 
 	wreckage = /obj/structure/mecha_wreckage/mauler
+
+	ui_theme = "syndicate"
 
 	zoom_sound = 'sound/mecha/voice/image_enhsyndi.ogg'
 	zoom_sound_volume = 90.5
@@ -196,6 +175,8 @@
 	operation_req_access = list(ACCESS_SYNDICATE)
 
 	wreckage = /obj/structure/mecha_wreckage/fiend
+
+	ui_theme = "syndicate"
 
 	zoom_sound = 'sound/mecha/voice/image_enhsyndi.ogg'
 	zoom_sound_volume = 90.5

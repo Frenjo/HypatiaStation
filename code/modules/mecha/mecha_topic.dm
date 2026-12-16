@@ -5,117 +5,74 @@
 	. = ..()
 	if(!.)
 		return
-	if(user != occupant)
-		return FALSE
-	if(user.stat > 0)
+	if(user.stat)
 		return FALSE
 
 /obj/mecha/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
-	if(topic.has("update_content"))
-		send_byjax(occupant, "exosuit.browser", "content", get_stats_part())
+	if(user == occupant)
+		handle_pilot_topic(user, topic)
+	else
+		handle_maintenance_topic(user, topic)
 
-	else if(topic.has("select_equip"))
-		var/obj/item/mecha_equipment/equip = topic.get_obj("select_equip")
-		if(isnotnull(equip))
+// Handles everything in the pilot's window.
+/obj/mecha/proc/handle_pilot_topic(mob/user, datum/topic_input/topic)
+	if(topic.has("equip"))
+		var/obj/item/mecha_equipment/equip = topic.get_obj("equip")
+		if(equip in equipment)
+			equip.Topic(topic._href, topic._href_list)
+
+	else if(topic.has("view_equip"))
+		var/obj/item/mecha_equipment/equip = topic.get_obj("view_equip")
+		if(equip in equipment)
+			viewed_equipment = equip
 			select_equipment(equip)
-
-	else if(topic.has("eject"))
-		eject()
-
-	else if(topic.has("toggle_lights"))
-		toggle_lights()
-
-	else if(topic.has("toggle_airtank"))
-		toggle_internal_tank()
 
 	else if(topic.has("rmictoggle"))
 		radio.broadcasting = !radio.broadcasting
-		send_byjax(occupant, "exosuit.browser", "rmicstate", (radio.broadcasting ? "Engaged" : "Disengaged"))
 
 	else if(topic.has("rspktoggle"))
 		radio.listening = !radio.listening
-		send_byjax(occupant, "exosuit.browser", "rspkstate", (radio.listening ? "Engaged" : "Disengaged"))
 
 	else if(topic.has("rfreq"))
 		var/new_frequency = (radio.frequency + topic.get_num("rfreq"))
 		if(!radio.freerange || (radio.frequency < 1200 || radio.frequency > 1600))
 			new_frequency = sanitize_frequency(new_frequency)
 		radio.radio_connection = register_radio(radio, new_frequency, new_frequency, RADIO_CHAT)
-		send_byjax(occupant, "exosuit.browser", "rfreq", "[format_frequency(radio.frequency)]")
-
-	else if(topic.has("toggle_port"))
-		toggle_port()
 
 	else if(topic.has("view_log"))
-		SHOW_BROWSER(occupant, get_log_html(), "window=exosuit_log")
-		onclose(occupant, "exosuit_log")
+		SHOW_BROWSER(user, get_log_html(), "window=exosuit_log")
+		onclose(user, "exosuit_log")
 
 	else if(topic.has("change_name"))
-		var/newname = strip_html_simple(input(occupant, "Choose new exosuit name", "Rename exosuit", initial(name)) as text, MAX_NAME_LEN)
-		if(newname && trim(newname))
-			name = newname
+		var/new_name = strip_html_simple(input(user, "Choose new exosuit name", "Rename exosuit", initial(name)) as text, MAX_NAME_LEN)
+		if(user != occupant)
+			return
+		if(new_name && trim(new_name))
+			name = new_name
+			global.PCnanoui.close_user_uis(user, src) // The title only changes when the window is opened.
+			ui_interact(user)
 		else
-			alert(occupant, "nope.avi")
+			alert(user, "nope.avi")
 
 	else if(topic.has("toggle_id_upload"))
 		add_req_access = !add_req_access
-		send_byjax(occupant, "exosuit.browser", "t_id_upload", "[add_req_access ? "L" : "Unl"]ock ID upload panel")
 
 	else if(topic.has("toggle_maint_access"))
 		if(state)
 			occupant_message(SPAN_WARNING("Maintenance protocols in effect."))
 			return
 		maint_access = !maint_access
-		send_byjax(occupant, "exosuit.browser", "t_maint_access", "[maint_access ? "Forbid" : "Permit"] maintenance protocols")
-
-	else if(topic.has("req_access") && add_req_access)
-		output_access_dialog(topic.get_obj("id_card"), user)
-
-	else if(topic.has("maint_access") && maint_access)
-		if(!in_range(src, user))
-			return
-		if(state == 0)
-			state = 1
-			to_chat(user, SPAN_INFO("The securing bolts are now exposed."))
-		else if(state == 1)
-			state = 0
-			to_chat(user, SPAN_INFO("The securing bolts are now hidden."))
-		output_maintenance_dialog(topic.get_obj("id_card"), user)
-
-	else if(topic.has("set_internal_tank_valve") && state >= 1)
-		if(!in_range(src, user))
-			return
-		var/new_pressure = input(user, "Input new output pressure", "Pressure setting", internal_tank_valve) as num
-		if(isnotnull(new_pressure))
-			internal_tank_valve = new_pressure
-			to_chat(user, SPAN_INFO("The internal pressure valve has been set to [internal_tank_valve]kPa."))
-
-	else if(topic.has("add_req_access") && add_req_access && topic.get_obj("id_card"))
-		if(!in_range(src, user))
-			return
-		operation_req_access += topic.get_num("add_req_access")
-		output_access_dialog(topic.get_obj("id_card"), user)
-
-	else if(topic.has("del_req_access") && add_req_access && topic.get_obj("id_card"))
-		if(!in_range(src, user))
-			return
-		operation_req_access -= topic.get_num("del_req_access")
-		output_access_dialog(topic.get_obj("id_card"), user)
-
-	else if(topic.has("finish_req_access"))
-		if(!in_range(src, user))
-			return
-		add_req_access = FALSE
-		CLOSE_BROWSER(user,"window=exosuit_add_access")
 
 	else if(topic.has("dna_lock"))
 		if(isbrain(occupant))
 			occupant_message("You are a brain. No.")
 			return
-		if(occupant)
-			dna = occupant.dna.unique_enzymes
-			occupant_message("You feel a prick as the needle takes your DNA sample.")
+		if(isnull(occupant.dna))
+			occupant_message(SPAN_WARNING("Unable to take a DNA sample."))
+			return
+		dna = occupant.dna.unique_enzymes
+		occupant_message("You feel a prick as the needle takes your DNA sample.")
 
 	else if(topic.has("reset_dna"))
 		dna = null
@@ -132,6 +89,42 @@
 			else
 				occupant_message(SPAN_WARNING("Recalibration failed."))
 				log_message("Recalibration of coordination system failed with 1 error.", 1)
+
+// Handles the windows which somebody outside of the exosuit gets by swiping their ID on it.
+/obj/mecha/proc/handle_maintenance_topic(mob/user, datum/topic_input/topic)
+	if(!ishuman(user) || user.restrained() || !in_range(src, user) || !internals_access_allowed(user))
+		return
+
+	var/obj/item/card/id/id_card = topic.get_type("id_card", /obj/item/card/id)
+	if(topic.has("req_access") && add_req_access)
+		output_access_dialog(id_card, user)
+
+	else if(topic.has("maint_access") && maint_access)
+		if(state == 0)
+			state = 1
+			to_chat(user, SPAN_INFO("The securing bolts are now exposed."))
+		else if(state == 1)
+			state = 0
+			to_chat(user, SPAN_INFO("The securing bolts are now hidden."))
+		output_maintenance_dialog(id_card, user)
+
+	else if(topic.has("set_internal_tank_valve") && state >= 1)
+		var/new_pressure = input(user, "Input new output pressure", "Pressure setting", internal_tank_valve) as num
+		if(isnotnull(new_pressure) && in_range(src, user))
+			internal_tank_valve = new_pressure
+			to_chat(user, SPAN_INFO("The internal pressure valve has been set to [internal_tank_valve]kPa."))
+
+	else if(topic.has("add_req_access") && add_req_access && isnotnull(id_card))
+		operation_req_access += topic.get_num("add_req_access")
+		output_access_dialog(id_card, user)
+
+	else if(topic.has("del_req_access") && add_req_access && isnotnull(id_card))
+		operation_req_access -= topic.get_num("del_req_access")
+		output_access_dialog(id_card, user)
+
+	else if(topic.has("finish_req_access"))
+		add_req_access = FALSE
+		CLOSE_BROWSER(user, "window=exosuit_add_access")
 
 /*
 /obj/mecha/Topic(href, href_list)

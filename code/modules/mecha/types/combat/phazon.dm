@@ -68,33 +68,9 @@
 		return
 	return ..()
 
-/obj/mecha/combat/phazon/get_stats_part()
-	. = ..()
-	. += "<b>Phasing: [phasing ? "enabled" : "disabled"]</b>"
-
-/obj/mecha/combat/phazon/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];phasing=1'><span id="phasing_command">[phasing ? "Dis" : "En"]able Phasing</span></a>
-		<br>
-		<a href='byond://?src=\ref[src];switch_damage_type=1'>Change Melee Damage Type</a><br>
-		</div>
-		</div>
-	"}
-	. += ..()
-
-/obj/mecha/combat/phazon/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("phasing"))
-		toggle_phasing()
-	else if(topic.has("switch_damage_type"))
-		query_damage_type()
-
 /obj/mecha/combat/phazon/proc/toggle_phasing()
 	phasing = !phasing
 	balloon_alert(occupant, "[phasing ? "en" : "dis"]abled phasing")
-	send_byjax(occupant, "exosuit.browser", "phasing_command", "[phasing ? "Dis" : "En"]able Phasing")
 	update_actions()
 
 // This is a proc so that subtypes can override it and change the functionality.

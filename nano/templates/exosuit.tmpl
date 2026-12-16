@@ -1,0 +1,121 @@
+<!--
+Title: Exosuit
+Used In File(s): \code\modules\mecha\mecha_ui.dm
+ -->
+{{if theme == 'syndicate'}}{{:~syndicateMode()}}{{/if}}
+<div class="fabColumns {{:theme}}">
+	<div class="exoLeft">
+		<div class="fabPanel">
+			<div class="exoHead"><h3>{{:labels.status}}</h3>{{:~link('Rename', 'pencil', {'change_name' : 1})}}</div>
+			<div class="exoTop">
+				<div class="exoView" style="{{:icon}}"></div>
+				<div class="exoBars">
+					<div class="fabMuted">{{:labels.integrity}}</div>
+					{{:~displayBar(integrity, 0, 100, integrity_class, integrity + '%<span class="exoAmount">' + integrity_amount + '</span>')}}
+					<div class="fabMuted">{{:labels.charge}}</div>
+					{{:~displayBar(charge, 0, 100, charge_class, charge_text + (charge_amount ? '<span class="exoAmount">' + charge_amount + '</span>' : ''))}}
+				</div>
+			</div>
+		</div>
+		<div class="fabPanel">
+			<h3>Systems</h3>
+			{{for systems}}
+				<div class="exoRow exoSystem">
+					<div class="uiIcon16 icon-{{:damaged ? 'alert' : 'check'}}"></div><div class="exoValue {{:damaged ? 'exoBad' : 'exoGood'}}">{{:text}}</div>
+					{{if repairable}}{{:~link('Recalibrate', 'wrench', {'repair_int_control_lost' : 1}, null, 'redButton')}}{{/if}}
+				</div>
+			{{/for}}
+			{{if high_pressure}}<div class="exoRow exoSystem"><div class="uiIcon16 icon-alert"></div><div class="exoValue exoBad">DANGEROUSLY HIGH CABIN PRESSURE</div></div>{{/if}}
+		</div>
+		<div class="fabPanel">
+			<h3>Air</h3>
+			<div class="exoRow"><div class="exoLabel fabMuted">{{:labels.tank}}</div><div class="exoValue">{{:tank}}</div></div>
+			<div class="exoRow"><div class="exoLabel fabMuted">{{:labels.cabin}}</div><div class="exoValue {{:high_pressure ? 'exoBad' : ''}}">{{:cabin}}</div></div>
+		</div>
+		<div class="fabPanel">
+			<h3>Radio</h3>
+			<div class="exoRow">
+				<div class="exoLabel fabMuted">Frequency</div>
+				<div class="exoValue">
+					{{:~link('&#45;&#45;', null, {'rfreq' : -10})}}{{:~link('-', null, {'rfreq' : -2})}}
+					<span class="exoFrequency">{{:frequency}}</span>
+					{{:~link('+', null, {'rfreq' : 2})}}{{:~link('&#43;&#43;', null, {'rfreq' : 10})}}
+				</div>
+			</div>
+			<div class="fabButtons">
+				{{:~link('Microphone', microphone ? 'volume-on' : 'volume-off', {'rmictoggle' : 1}, null, microphone ? 'selected' : '')}}
+				{{:~link('Speaker', speaker ? 'volume-on' : 'volume-off', {'rspktoggle' : 1}, null, speaker ? 'selected' : '')}}
+			</div>
+		</div>
+	</div>
+	<div class="exoRight">
+		{{if integrity_class == 'bad'}}<div class="notice">DAMAGE LEVEL CRITICAL</div>{{/if}}
+		<div class="fabPanel exoEquipment">
+			<div class="exoHead"><h3>{{:labels.equipment}}</h3><span class="fabMuted">{{:equipment.length}} of {{:max_equipment}} slots used</span></div>
+			<div class="exoBody">
+				<div class="exoList" data-scroll="equipment">
+					{{for equipment}}
+						{{:~link('<div class="fabIcon" style="' + icon + '"></div><b>' + name + (marker ? '<small>' + marker + '</small>' : '') + '</b>' + (status ? '<i>' + status + '</i>' : ''), null, {'view_equip' : id}, null, 'exoItem' + (highlighted ? ' selected' : '') + (viewed ? ' viewed' : ''))}}
+					{{/for}}
+					{{for empty_slots}}<div class="exoEmpty fabMuted">Empty slot</div>{{/for}}
+				</div>
+				<div class="exoDetail" data-scroll="details">
+					{{if details}}
+						<h2>{{:details.name}}</h2>
+						<div class="fabDesc">{{:details.desc}}</div>
+						{{for details.rows}}
+							<div class="exoRow">
+								<div class="exoLabel fabMuted">{{:label}}</div>
+								<div class="exoValue">
+									{{if text}}<span class="exoText">{{:text}}</span>{{/if}}
+									{{for buttons}}{{:~link(text, icon, params, status)}}{{/for}}
+								</div>
+							</div>
+						{{/for}}
+						{{if details.can_detach}}<div class="fabButtons">{{:~link('Detach', 'eject', {'equip' : details.id, 'detach' : 1}, null, 'redButton')}}</div>{{/if}}
+					{{else}}
+						<div class="fabMuted">No equipment fitted.</div>
+					{{/if}}
+				</div>
+			</div>
+		</div>
+		{{if cargo}}
+			<div class="fabPanel">
+				<div class="exoHead"><h3>Cargo Compartment</h3><span class="fabMuted">{{:cargo.length}} of {{:cargo_capacity}}</span></div>
+				<div class="exoCargo" data-scroll="cargo">
+					{{for cargo}}
+						<div class="exoRow"><div class="exoValue">{{:name}}</div>{{:~link('Unload', 'arrowthickstop-1-s', {'drop_from_cargo' : id})}}</div>
+					{{else}}
+						<div class="exoRow fabMuted">Nothing</div>
+					{{/for}}
+				</div>
+			</div>
+		{{/if}}
+		<div class="fabPanel">
+			<h3>Permissions &amp; Logging</h3>
+			<div class="exoRow">
+				<div class="exoLabel fabMuted">DNA lock</div>
+				<div class="exoValue">
+					{{if dna}}
+						<span class="exoText" title="{{:dna}}">Locked</span>{{:~link('Reset', 'unlocked', {'reset_dna' : 1})}}
+					{{else}}
+						<span class="exoText">Unset</span>{{:~link('Lock to pilot', 'locked', {'dna_lock' : 1})}}
+					{{/if}}
+				</div>
+			</div>
+			<div class="exoRow">
+				<div class="exoLabel fabMuted">ID upload</div>
+				<div class="exoValue">
+					{{:~link('Unlocked', 'unlocked', {'toggle_id_upload' : 1}, id_upload ? 'selected' : null)}}{{:~link('Locked', 'locked', {'toggle_id_upload' : 1}, id_upload ? null : 'selected')}}
+				</div>
+			</div>
+			<div class="exoRow">
+				<div class="exoLabel fabMuted">Maintenance</div>
+				<div class="exoValue">
+					{{:~link('Permitted', 'wrench', {'toggle_maint_access' : 1}, maintenance ? 'selected' : null)}}{{:~link('Forbidden', 'cancel', {'toggle_maint_access' : 1}, maintenance ? null : 'selected')}}
+				</div>
+			</div>
+			<div class="fabButtons">{{:~link('View internal log', 'document', {'view_log' : 1})}}</div>
+		</div>
+	</div>
+</div>

@@ -353,6 +353,13 @@ A list of items and costs is stored under the datum of every game mode, alongsid
 		// open the new ui window
 		ui.open()
 
+// You know what if they have the uplink open let them use the UI.
+// Will build in distance checks on the topics for sanity.
+/obj/item/uplink/hidden/get_nanoui_status(mob/user)
+	if(user.restrained() || user.lying)
+		return STATUS_UPDATE
+	return STATUS_INTERACTIVE
+
 // Interaction code. Gathers a list of items purchasable from the paren't uplink and displays it. It also adds a lock button.
 /obj/item/uplink/hidden/interact(mob/user)
 	ui_interact(user)

@@ -5,6 +5,7 @@
 // Taser
 /obj/item/mecha_equipment/weapon/energy/taser
 	name = "PBT \"Pacifier\" mounted taser"
+	desc = "A weapon for combat exosuits. Shoots non-lethal stunning electrodes."
 	icon_state = "taser"
 
 	matter_amounts = /datum/design/mechfab/equipment/weapon/taser::materials
@@ -19,6 +20,7 @@
 // Pulse
 /obj/item/mecha_equipment/weapon/energy/pulse
 	name = "eZ-13 mk2 heavy pulse rifle"
+	desc = "A weapon for combat exosuits. Shoots powerful, destructive pulse beams."
 	icon_state = "pulse"
 
 	origin_tech = alist(/decl/tech/materials = 3, /decl/tech/combat = 6, /decl/tech/power_storage = 4)

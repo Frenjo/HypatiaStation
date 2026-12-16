@@ -59,25 +59,6 @@
 		step_loop = (step_loop++) % 3
 		playsound(src, "sound/mecha/movement/eidolon/sbdwalk[step_loop].ogg", step_sound_volume, TRUE)
 
-/obj/mecha/combat/eidolon/get_stats_part()
-	. = ..()
-	. += "<b>Ball Mode: [rolling ? "enabled" : "disabled"]</b>"
-
-/obj/mecha/combat/eidolon/get_commands()
-	. = {"<div class='wr'>
-		<div class='header'>Special</div>
-		<div class='links'>
-		<a href='byond://?src=\ref[src];ball_mode=1'><span id="ball_mode_command">[rolling ? "Dis" : "En"]able Ball Mode</span></a>
-		</div>
-		</div>
-	"}
-	. += ..()
-
-/obj/mecha/combat/eidolon/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("ball_mode"))
-		toggle_ball_mode()
-
 /obj/mecha/combat/eidolon/proc/toggle_ball_mode()
 	rolling = !rolling
 	if(rolling)
@@ -91,7 +72,6 @@
 		move_delay = initial(move_delay)
 		turn_sound = initial(turn_sound)
 	balloon_alert(occupant, "[rolling ? "en" : "dis"]abled ball mode")
-	send_byjax(occupant, "exosuit.browser", "ball_mode_command", "[rolling ? "Dis" : "En"]able Ball Mode")
 	log_message("Toggled ball mode.")
 	update_actions()
 
