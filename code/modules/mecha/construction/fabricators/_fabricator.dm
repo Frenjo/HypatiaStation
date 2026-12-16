@@ -271,6 +271,7 @@
 						time_coeff = diff
 						. += "Production routines updated.<br>"
 
+// Copies research from every networked R&D console in the same area. This doesn't use the R&D servers.
 /obj/machinery/robotics_fabricator/proc/sync(silent = null)
 	if(!silent)
 		temp = "Updating local R&D database..."
@@ -292,12 +293,12 @@
 			temp += "<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>"
 			updateUsrDialog()
 		if(i || tech_output)
-			visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Successfully synchronized with R&D server. New data processed.\"")
+			visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Successfully synchronised with an R&D console. New data processed.\"")
 	if(found == 0)
-		temp = "Couldn't contact R&D server.<br>"
+		temp = "Couldn't find a networked R&D console in this area.<br>"
 		temp += "<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>"
 		updateUsrDialog()
-		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Error! Couldn't connect to R&D server.\"")
+		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Error! Couldn't find a networked R&D console in this area.\"")
 
 /obj/machinery/robotics_fabricator/attack_hand(mob/user)
 	var/dat, left_part
@@ -320,7 +321,7 @@
 		switch(screen)
 			if("main")
 				left_part = output_available_resources()+"<hr>"
-				left_part += "<a href='byond://?src=\ref[src];sync=1'>Sync with R&D servers</a><hr>"
+				left_part += "<a href='byond://?src=\ref[src];sync=1'>Sync with R&D consoles</a><hr>"
 				for(var/part_set in part_sets)
 					if(isnotnull(part_sets[part_set]) && !files.show_hidden_designs) // Only show hidden sets if they're available for printing.
 						continue
