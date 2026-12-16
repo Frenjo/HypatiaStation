@@ -4,6 +4,7 @@
 	desc = "Simple components for building and repairing machinery."
 	category = /decl/tech_category/fabrication
 	icon_type = /datum/design/stock_part/micro_mani::build_path
+	starts_unlocked = TRUE
 	designs = list(
 		/datum/design/design_disk,
 		/datum/design/tech_disk,
@@ -91,4 +92,19 @@
 		/datum/design/stock_part/femto_mani,
 		/datum/design/stock_part/hyper_ultra_micro_laser,
 		/datum/design/stock_part/hyper_matter_bin
+	)
+
+/decl/tech_node/subspace_parts
+	name = "Subspace Parts"
+	desc = "Components for telecommunications machines."
+	category = /decl/tech_category/fabrication
+	parents = list(/decl/tech_node/basic_parts)
+	designs = list(
+		/datum/design/stock_part/subspace_ansible,
+		/datum/design/stock_part/hyperwave_filter,
+		/datum/design/stock_part/subspace_amplifier,
+		/datum/design/stock_part/subspace_treatment,
+		/datum/design/stock_part/subspace_analyser,
+		/datum/design/stock_part/ansible_crystal,
+		/datum/design/stock_part/subspace_transmitter
 	)

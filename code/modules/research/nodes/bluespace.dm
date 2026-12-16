@@ -3,6 +3,7 @@
 	name = "Tracking Beacons"
 	desc = "Beacons that teleporters can lock on to."
 	category = /decl/tech_category/bluespace
+	starts_unlocked = TRUE
 	designs = list(
 		/datum/design/bluespace/beacon
 	)

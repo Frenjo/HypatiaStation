@@ -61,13 +61,15 @@
 .rdMap { flex: 1; min-height: 0; position: relative; overflow: auto; border: 1px solid #40628a; background: #000000; margin: 3px 0; }
 .rdLine { stroke: #40628a; stroke-width: 2; }
 .rdLine.done { stroke: #2f943c; }
-.rdNode { position: absolute; width: 98px; text-align: center; }
+/* The width is also MAP_COLUMN_WIDTH in _map.dm, and the height of the icon's button sets MAP_NODE_CENTRE_Y. */
+.rdNode { position: absolute; width: 88px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 /* A button just big enough for the icon at 1.5x, with the node's state in its top right corner. */
-.rdNode .link { float: none; display: block; box-sizing: border-box; width: 54px; height: 54px; padding: 0; margin: 0 auto; position: relative; }
+.rdNode .link { box-sizing: border-box; width: 54px; height: 54px; padding: 0; margin: 0; position: relative; }
 .rdNode .rdIcon { position: absolute; left: 2px; top: 2px; transform: scale(1.5); transform-origin: 0 0; }
 .rdMark { position: absolute; right: -9px; top: -8px; width: 16px; height: 16px; overflow: hidden; background-color: inherit; border: 1px solid #000000; }
 .rdMark .uiIcon16 { position: absolute; left: 0; top: 0; margin: 0; }
-.rdName { display: table; margin: 2px auto 0 auto; padding: 0 2px; background: #000000; font-size: 12px; line-height: 13px; }
+/* The outline keeps names readable where lines pass behind them. */
+.rdName { margin-top: 2px; padding: 0 1px; font-size: 12px; line-height: 13px; text-shadow: 0 0 2px #000000, 0 0 2px #000000, 0 0 3px #000000, 0 0 3px #000000; }
 /* These are the colours of disabled and selected buttons. Nodes that are ready use the normal button colours. */
 .link.rdNode-locked { background: #666666; }
 .link.rdNode-locked.linkActive:hover { background: #777777; }

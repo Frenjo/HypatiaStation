@@ -59,10 +59,10 @@
 	var/atom/icon_type					// The typepath of the object to use the icon of. Defaults to whatever the first design builds.
 	var/list/parents = list()			// The typepaths of the nodes which must be unlocked before this one. These must be in the same category.
 	var/list/designs = list()			// The typepaths of the designs that this unlocks.
+	var/starts_unlocked = FALSE			// If TRUE, this is already unlocked when the round starts, no matter which levels it needs.
 
 	// Everything below is filled in by initialise_tech_nodes().
 	var/alist/req_tech = alist()		// The highest level of each tech that's needed by any of the designs. /decl/tech/* = level
-	var/starts_unlocked = FALSE			// If TRUE, this is already unlocked when the round starts, as it only needs the levels that techs start at.
 	var/map_x = 0						// The position of the top left corner on the category's map in pixels.
 	var/map_y = 0
 
@@ -75,16 +75,12 @@
 		for(var/tech_type, tech_level in D.req_tech)
 			req_tech[tech_type] = max(req_tech[tech_type], tech_level)
 
-// Returns TRUE if the node's levels, and those of every node before it, are met at the start of the round.
-/decl/tech_node/proc/check_starts_unlocked()
-	for_no_type_check_assoc(var/decl/tech/tech_type, tech_level, req_tech)
-		if(tech_type::starting_level < tech_level)
-			return FALSE
-	for(var/parent_path in parents)
-		var/decl/tech_node/parent = GET_DECL_INSTANCE(parent_path)
-		if(!parent.check_starts_unlocked())
-			return FALSE
-	return TRUE
+// Returns the nodes which should have a line to this one on the map.
+// Nodes that start unlocked are all on the top row, so there's no room to draw any lines between them.
+/decl/tech_node/proc/get_map_parents()
+	RETURN_TYPE(/list)
+
+	return starts_unlocked ? list() : parents
 
 // Returns TRUE if the provided node is this one, or has to be unlocked at any point before it.
 /decl/tech_node/proc/requires_node(decl/tech_node/other, list/checked = list())
@@ -113,8 +109,6 @@
 		node.read_designs()
 		var/decl/tech_category/category = GET_DECL_INSTANCE(node.category)
 		category.nodes.Add(node)
-	for_no_type_check(var/decl/tech_node/node, all_nodes)
-		node.starts_unlocked = node.check_starts_unlocked()
 
 	for_no_type_check(var/decl/tech_category/category, GET_DECL_SUBTYPE_INSTANCES(/decl/tech_category))
 		if(!length(category.nodes))
@@ -154,6 +148,8 @@
 			else if(parent.requires_node(node))
 				warning("Tech node [node.type] and its parent [parent_path] require each other.")
 				node.parents.Remove(parent_path)
+			else if(node.starts_unlocked && !parent.starts_unlocked)
+				warning("Tech node [node.type] starts unlocked, but its parent [parent_path] doesn't.")
 
 	for(var/design_type in GLOBL.all_designs)
 		var/datum/design/D = GLOBL.all_designs[design_type]

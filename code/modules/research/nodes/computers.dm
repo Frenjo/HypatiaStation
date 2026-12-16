@@ -114,6 +114,7 @@
 	name = "Arcade Machines"
 	desc = "For morale."
 	category = /decl/tech_category/computers
+	starts_unlocked = TRUE
 	designs = list(
 		/datum/design/circuit/arcademachine
 	)

@@ -3,6 +3,7 @@
 	name = "Robot Parts"
 	desc = "Everything needed to build a robot."
 	category = /decl/tech_category/robotics
+	starts_unlocked = TRUE
 	designs = list(
 		/datum/design/robofab/robot/chassis,
 		/datum/design/robofab/robot/torso,
@@ -23,15 +24,17 @@
 	name = "Brain Interfaces"
 	desc = "Connects a brain to a machine."
 	category = /decl/tech_category/robotics
+	parents = list(/decl/tech_node/robot_parts)
 	designs = list(
 		/datum/design/medical/mmi
 	)
 
-/decl/tech_node/service_modules
-	name = "Service Modules"
+/decl/tech_node/robot_maintenance
+	name = "Robot Maintenance"
 	desc = "Rename, reset or restart a robot."
 	category = /decl/tech_category/robotics
 	parents = list(/decl/tech_node/robot_parts)
+	starts_unlocked = TRUE
 	designs = list(
 		/datum/design/robofab/robot_upgrade/reset,
 		/datum/design/robofab/robot_upgrade/rename,
@@ -52,6 +55,7 @@
 	name = "Synthetic Flashes"
 	desc = "Flashes built for robots."
 	category = /decl/tech_category/robotics
+	parents = list(/decl/tech_node/robot_parts)
 	designs = list(
 		/datum/design/robofab/synthetic_flash
 	)
@@ -125,6 +129,7 @@
 	name = "Exosuit Consoles"
 	desc = "Track and recharge exosuits."
 	category = /decl/tech_category/robotics
+	parents = list(/decl/tech_node/robot_parts)
 	designs = list(
 		/datum/design/circuit/mechacontrol,
 		/datum/design/circuit/mechapower
@@ -135,7 +140,7 @@
 	desc = "Watch over robots, and change their laws."
 	category = /decl/tech_category/robotics
 	icon_type = /datum/design/circuit/robocontrol::build_path
-	parents = list(/decl/tech_node/exosuit_consoles)
+	parents = list(/decl/tech_node/robot_maintenance, /decl/tech_node/exosuit_consoles)
 	designs = list(
 		/datum/design/circuit/robot_upload,
 		/datum/design/circuit/robocontrol
@@ -150,8 +155,8 @@
 		/datum/design/robofab/robot_upgrade/shield_projector
 	)
 
-/decl/tech_node/robot_sabotage
-	name = "Robot Sabotage"
+/decl/tech_node/illegal_modules
+	name = "Illegal Modules"
 	desc = "Modules that robots aren't meant to have."
 	category = /decl/tech_category/robotics
 	parents = list(/decl/tech_node/performance_modules)
@@ -164,6 +169,7 @@
 	name = "AI Cores"
 	desc = "House and control an artificial intelligence."
 	category = /decl/tech_category/robotics
+	parents = list(/decl/tech_node/brain_interfaces)
 	designs = list(
 		/datum/design/circuit/aicore,
 		/datum/design/circuit/ai_upload

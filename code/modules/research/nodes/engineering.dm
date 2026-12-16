@@ -22,7 +22,6 @@
 	desc = "Machines for the station's radio network."
 	category = /decl/tech_category/engineering
 	icon_type = /datum/design/circuit/telecoms_hub::build_path
-	parents = list(/decl/tech_node/subspace_parts)
 	designs = list(
 		/datum/design/circuit/telecoms_bus,
 		/datum/design/circuit/telecoms_hub,
@@ -34,25 +33,11 @@
 	name = "Subspace Machines"
 	desc = "Sends and receives radio through subspace."
 	category = /decl/tech_category/engineering
-	parents = list(/decl/tech_node/subspace_parts)
+	parents = list(/decl/tech_node/telecoms)
 	designs = list(
 		/datum/design/circuit/subspace_receiver,
 		/datum/design/circuit/telecoms_relay,
 		/datum/design/circuit/subspace_broadcaster
-	)
-
-/decl/tech_node/subspace_parts
-	name = "Subspace Parts"
-	desc = "Components for telecommunications machines."
-	category = /decl/tech_category/engineering
-	designs = list(
-		/datum/design/stock_part/subspace_ansible,
-		/datum/design/stock_part/hyperwave_filter,
-		/datum/design/stock_part/subspace_amplifier,
-		/datum/design/stock_part/subspace_treatment,
-		/datum/design/stock_part/subspace_analyser,
-		/datum/design/stock_part/ansible_crystal,
-		/datum/design/stock_part/subspace_transmitter
 	)
 
 /decl/tech_node/mining_tools

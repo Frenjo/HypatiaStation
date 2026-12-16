@@ -8,13 +8,13 @@
  *	Several arrangements are tried for each group. The one with the fewest crossed lines is kept, then the one with the straightest.
  * The same nodes always result in the same map.
  */
-#define MAP_COLUMNS 8				// The number of nodes that fit across the map.
-#define MAP_COLUMN_WIDTH 100		// The distance in pixels between nodes in the same row.
+#define MAP_COLUMNS 9				// The number of nodes that fit across the map.
+#define MAP_COLUMN_WIDTH 88			// The distance in pixels between nodes in the same row. This is also the width of .rdNode in research.css.
 #define MAP_ROW_HEIGHT 92			// The distance in pixels between rows.
 #define MAP_MAX_ROW_HEIGHT 280		// The furthest apart that rows can be moved to keep lines away from nodes.
 #define MAP_MIN_WIDTH 798			// The size in pixels of the area that the map is shown in.
 #define MAP_MIN_HEIGHT 600
-#define MAP_NODE_CENTRE_X 49		// The centre of a node's icon in pixels, from its top left corner.
+#define MAP_NODE_CENTRE_X (MAP_COLUMN_WIDTH / 2) // The centre of a node's icon in pixels, from its top left corner.
 #define MAP_NODE_CENTRE_Y 27
 #define MAP_NODE_CLEARANCE 29		// The closest in pixels that a line can get to the centre of a node that it isn't linked to.
 #define MAP_PADDING 8				// The gap in pixels above the top row.
@@ -95,7 +95,7 @@
 /datum/tech_map_group/proc/get_depth(decl/tech_node/node, alist/depths)
 	if(isnull(depths[node.type]))
 		depths[node.type] = 1
-		for(var/parent_path in node.parents)
+		for(var/parent_path in node.get_map_parents())
 			depths[node.type] = max(depths[node.type], get_depth(GET_DECL_INSTANCE(parent_path), depths) + 1)
 	return depths[node.type]
 
@@ -107,7 +107,7 @@
 		if(depths[node.type] == depth)
 			used++
 		else if(depths[node.type] > depth)
-			for(var/parent_path in node.parents)
+			for(var/parent_path in node.get_map_parents())
 				if(depths[parent_path] < depth)
 					passing |= parent_path
 	return used + length(passing) * 0.5 > MAP_COLUMNS
@@ -122,14 +122,14 @@
 			break
 	if(has_starting_nodes)
 		for_no_type_check(var/decl/tech_node/node, nodes)
-			if(!node.starts_unlocked && !length(node.parents))
+			if(!node.starts_unlocked && !length(node.get_map_parents()))
 				depths[node.type] = 2
 
 	var/alist/children = alist()
 	var/list/parents_in_order = list() // Alists aren't kept in the order that things are added, which would change which siblings get moved.
 	for_no_type_check(var/decl/tech_node/node, nodes)
 		get_depth(node, depths)
-		for(var/parent_path in node.parents)
+		for(var/parent_path in node.get_map_parents())
 			if(isnull(children[parent_path]))
 				children[parent_path] = list()
 				parents_in_order.Add(parent_path)
@@ -142,7 +142,7 @@
 			for(var/parent_path in parents_in_order)
 				var/list/decl/tech_node/movable = list()
 				for_no_type_check(var/decl/tech_node/node, children[parent_path])
-					if(depths[node.type] == depth && isnull(children[node.type]) && length(node.parents) == 1)
+					if(depths[node.type] == depth && isnull(children[node.type]) && length(node.get_map_parents()) == 1)
 						movable.Add(node)
 				if(length(movable) > length(largest))
 					largest = movable
@@ -168,7 +168,7 @@
 	var/alist/bends = alist()
 	for_no_type_check(var/decl/tech_node/node, nodes)
 		var/datum/tech_map_item/child = items[node.type]
-		for(var/parent_path in node.parents)
+		for(var/parent_path in node.get_map_parents())
 			var/datum/tech_map_item/current = items[parent_path]
 			var/list/datum/tech_map_item/path = list(current)
 			for(var/row = current.row + 1, row < child.row, row++)
@@ -324,15 +324,18 @@
 		changed = FALSE
 		for(var/list/row in rows)
 			for(var/i in 2 to length(row))
-				var/before = get_slant()
 				swap_items(row, i)
 				var/new_crossings = count_crossings()
-				if(new_crossings <= crossings)
-					spread_rows()
-					if(get_slant() < before - 0.01)
-						changed = TRUE
-						crossings = new_crossings
-						continue
+				if(new_crossings > crossings)
+					swap_items(row, i)
+					continue
+
+				var/before = get_slant() // Nothing moves until the rows are spread again.
+				spread_rows()
+				if(get_slant() < before - 0.01)
+					changed = TRUE
+					crossings = new_crossings
+					continue
 				swap_items(row, i)
 				spread_rows()
 	return crossings
@@ -416,9 +419,7 @@
 	for_no_type_check(var/decl/tech_node/node, category.nodes)
 		neighbours[node] = list()
 	for_no_type_check(var/decl/tech_node/node, category.nodes)
-		if(node.starts_unlocked) // These are all on the top row, so there's no room to draw any links between them.
-			continue
-		for(var/parent_path in node.parents)
+		for(var/parent_path in node.get_map_parents())
 			var/decl/tech_node/parent = GET_DECL_INSTANCE(parent_path)
 			neighbours[node] += parent
 			neighbours[parent] += node
@@ -493,8 +494,8 @@
 		var/last_y = y + parent.row - 1
 		for(var/i in 2 to length(path))
 			var/datum/tech_map_item/item = path[i]
-			// Lines go straight down between the nodes when they pass through a row.
-			for(var/offset in (isnull(item.node) ? list(-0.12, 0.45) : list(0)))
+			// Lines go straight down between the nodes when they pass through a row, until they're below the names.
+			for(var/offset in (isnull(item.node) ? list(-0.12, 0.55) : list(0)))
 				var/new_x = x + item.x
 				var/new_y = y + item.row - 1 + offset
 				lines.Add(new /datum/tech_node_line(last_x, last_y, new_x, new_y, parent.node.type, child.node.type))
@@ -576,7 +577,7 @@
 		line.y2 = round(line.y2 * row_height + MAP_PADDING + MAP_NODE_CENTRE_Y - end_offset, 1)
 
 	category.lines = lines
-	category.map_width = max(MAP_MIN_WIDTH, round(right * MAP_COLUMN_WIDTH + 98, 1))
+	category.map_width = max(MAP_MIN_WIDTH, round((right + 1) * MAP_COLUMN_WIDTH, 1))
 	category.map_height = max(MAP_MIN_HEIGHT, round(bottom * row_height + 100, 1))
 
 #undef MAP_COLUMNS

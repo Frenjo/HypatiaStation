@@ -3,6 +3,7 @@
 	name = "Basic Weapons"
 	desc = "Tasers and disablers."
 	category = /decl/tech_category/exosuit_gear
+	parents = list(/decl/tech_node/exosuit_basic_gear)
 	designs = list(
 		/datum/design/mechfab/equipment/weapon/taser,
 		/datum/design/mechfab/equipment/weapon/disabler
@@ -13,14 +14,14 @@
 	desc = "Clamps, drills and other everyday equipment."
 	category = /decl/tech_category/exosuit_gear
 	icon_type = /datum/design/mechfab/equipment/working/hydraulic_clamp::build_path
+	starts_unlocked = TRUE
 	designs = list(
 		/datum/design/mechfab/equipment/general/tracking,
 		/datum/design/mechfab/equipment/general/passenger_compartment,
 		/datum/design/mechfab/equipment/working/hydraulic_clamp,
 		/datum/design/mechfab/equipment/working/drill,
 		/datum/design/mechfab/equipment/working/extinguisher,
-		/datum/design/mechfab/equipment/working/cable_layer,
-		/datum/design/mechfab/equipment/rescue_jaw
+		/datum/design/mechfab/equipment/working/cable_layer
 	)
 
 /decl/tech_node/exosuit_comedy_weapons
@@ -28,7 +29,7 @@
 	desc = "Banana mortars and worse."
 	category = /decl/tech_category/exosuit_gear
 	icon_type = /datum/design/mechfab/equipment/weapon/banana_mortar::build_path
-	parents = list(/decl/tech_node/exosuit_launchers)
+	parents = list(/decl/tech_node/exosuit_projectile_weapons, /decl/tech_node/exosuit_launchers)
 	designs = list(
 		/datum/design/mechfab/equipment/weapon/quietus,
 		/datum/design/mechfab/equipment/weapon/honker,
@@ -93,7 +94,8 @@
 	parents = list(/decl/tech_node/exosuit_basic_gear)
 	designs = list(
 		/datum/design/mechfab/equipment/syringe_gun,
-		/datum/design/mechfab/equipment/sleeper
+		/datum/design/mechfab/equipment/sleeper,
+		/datum/design/mechfab/equipment/rescue_jaw
 	)
 
 /decl/tech_node/exosuit_gravity_catapults
@@ -121,7 +123,7 @@
 	desc = "Lets an exosuit charge itself."
 	category = /decl/tech_category/exosuit_gear
 	icon_type = /datum/design/mechfab/equipment/general/nuclear_generator::build_path
-	parents = list(/decl/tech_node/exosuit_repair_droids)
+	parents = list(/decl/tech_node/exosuit_basic_gear)
 	designs = list(
 		/datum/design/mechfab/equipment/general/plasma_generator,
 		/datum/design/mechfab/equipment/general/nuclear_generator
@@ -159,7 +161,7 @@
 	name = "Armour Boosters"
 	desc = "Extra protection for combat exosuits."
 	category = /decl/tech_category/exosuit_gear
-	parents = list(/decl/tech_node/exosuit_basic_gear)
+	parents = list(/decl/tech_node/exosuit_repair_droids)
 	designs = list(
 		/datum/design/mechfab/equipment/melee_armour_booster,
 		/datum/design/mechfab/equipment/melee_defence_shocker,

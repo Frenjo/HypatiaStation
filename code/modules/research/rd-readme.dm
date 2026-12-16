@@ -29,7 +29,8 @@ design is also tracked.
 Nodes are defined in the nodes folder, as subtypes of /decl/tech_node. They're researched on the R&D Console, which is free.
 - A node can be researched once every tech that its designs need is at a high enough level, and all of its parents have been researched.
 Its required levels are worked out from its designs, so don't set them by hand.
-- Nodes that can be researched using only the starting levels begin the round already researched.
+- Nodes with starts_unlocked set begin the round already researched, no matter which levels they need. Any nodes after them still need to
+be researched.
 - Nodes that need a secret tech, which is one with a starting level of 0, are hidden until that tech has been raised.
 - The map for each category arranges itself when the server starts, so new nodes don't need a position.
 - Every design needs to be in exactly one node, or it can only be found on a design disk. There's a warning when the server starts if one

@@ -4,6 +4,7 @@
 	desc = "An autonomous power loader unit for heavy lifting."
 	category = /decl/tech_category/exosuits
 	icon_type = /obj/mecha/working/ripley
+	starts_unlocked = TRUE // Cargo can order its circuit boards, so it can be built without any research.
 	designs = list(
 		/datum/design/mechfab/part/ripley_chassis,
 		/datum/design/mechfab/part/ripley_torso,
