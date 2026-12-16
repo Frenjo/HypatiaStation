@@ -29,7 +29,7 @@
 	var/part_set
 	var/datum/design/being_built
 	var/list/datum/design/queue = list()
-	var/processing_queue = 0
+	var/processing_queue = FALSE // If TRUE, the next part in the queue is built whenever one finishes.
 	var/screen = "main"
 	var/temp
 	var/list/part_sets = list() //set names must be unique
@@ -167,23 +167,44 @@
 	else
 		. += SPAN_INFO("Nothing is being built.")
 
+/*
+ * build_part()
+ *
+ * Starts building the provided design, as long as nothing else is being built and there are enough materials.
+ * Returns TRUE if it was started, otherwise returns FALSE.
+ */
 /obj/machinery/robotics_fabricator/proc/build_part(datum/design/D)
+	if(isnotnull(being_built) || (stat & (NOPOWER | BROKEN)))
+		return FALSE
+	var/list/used_materials = calculate_materials_with_coeff(D) // Syncing can change the costs while building.
+	GET_COMPONENT(container, /datum/component/material_container)
+	if(!container.has_materials(used_materials))
+		return FALSE
+
 	being_built = D
-	remove_materials(D)
+	container.remove_materials(used_materials)
 	add_overlay("fab-active")
 	update_power_state(USE_POWER_ACTIVE)
-	updateUsrDialog()
-	sleep(get_construction_time_w_coeff(D))
+	spawn(get_construction_time_w_coeff(D))
+		if(!GC_DESTROYED(src))
+			finish_part(used_materials)
+	return TRUE
+
+// Creates whatever was being built, then moves on to the next part if the queue is being processed.
+/obj/machinery/robotics_fabricator/proc/finish_part(list/used_materials)
+	var/datum/design/D = being_built
+	being_built = null
 	update_power_state(USE_POWER_IDLE)
 	remove_overlay("fab-active")
 
 	var/obj/item/output = new D.build_path()
 	output.forceMove(get_step(src, SOUTH))
-	output.matter_amounts = calculate_materials_with_coeff(D)
+	output.matter_amounts = used_materials
 	visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"The following has been completed: [output.name] is built.\"")
-	being_built = null
+
+	if(processing_queue)
+		process_queue()
 	updateUsrDialog()
-	return 1
 
 /obj/machinery/robotics_fabricator/proc/update_queue_on_page()
 	send_byjax(usr, "[ui_id].browser", "queue", list_queue())
@@ -206,28 +227,30 @@
 	queue.Cut(index, ++index)
 	return 1
 
+/*
+ * process_queue()
+ *
+ * Starts building the first part in the queue, or stops processing the queue if that isn't possible.
+ * Does nothing if something is already being built.
+ * finish_part() calls this again afterwards, so the queue carries on until it's empty or something stops it.
+ */
 /obj/machinery/robotics_fabricator/proc/process_queue()
-	var/datum/design/D = queue[1]
-	if(isnull(D))
-		remove_from_queue(1)
-		if(length(queue))
-			return process_queue()
-		else
-			return
+	if(isnotnull(being_built))
+		return
+
+	processing_queue = FALSE
 	temp = null
-	while(D)
-		if(stat & (NOPOWER | BROKEN))
-			return 0
-		if(!has_materials(D))
-			visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Not enough resources. Queue processing stopped\".")
-			temp = {"<font color='red'>Not enough resources to build next part.</font><br>
-						<a href='byond://?src=\ref[src];process_queue=1'>Try again</a> | <a href='byond://?src=\ref[src];clear_temp=1'>Return</a><a>"}
-			return 0
+	if(!length(queue))
+		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Queue processing finished successfully\".")
+		return
+
+	if(build_part(queue[1]))
+		processing_queue = TRUE
 		remove_from_queue(1)
-		build_part(D)
-		D = listgetindex(queue, 1)
-	visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Queue processing finished successfully\".")
-	return 1
+	else if(!(stat & (NOPOWER | BROKEN)))
+		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Not enough resources. Queue processing stopped\".")
+		temp = {"<font color='red'>Not enough resources to build next part.</font><br>
+					<a href='byond://?src=\ref[src];process_queue=1'>Try again</a> | <a href='byond://?src=\ref[src];clear_temp=1'>Return</a><a>"}
 
 /obj/machinery/robotics_fabricator/proc/list_queue()
 	. = "<b>Queue contains:</b>"
@@ -376,10 +399,10 @@
 	else if(topic.has("part"))
 		var/datum/design/D = files.get_design(topic.get_path("part"), design_flag)
 		if(isnotnull(D))
-			if(!processing_queue)
-				build_part(D)
-			else
+			if(processing_queue)
 				add_to_queue(D)
+			else if(!build_part(D)) // The window could be out of date.
+				to_chat(user, SPAN_WARNING("\The [src] can't build that right now."))
 
 	else if(topic.has("add_to_queue"))
 		add_to_queue(files.get_design(topic.get_path("add_to_queue"), design_flag))
@@ -394,12 +417,8 @@
 		return update_queue_on_page()
 
 	else if(topic.has("process_queue"))
-		spawn(-1)
-			if(processing_queue || being_built)
-				return
-			processing_queue = TRUE
+		if(length(queue))
 			process_queue()
-			processing_queue = FALSE
 
 	else if(topic.has("clear_temp"))
 		temp = null
@@ -420,7 +439,6 @@
 		return update_queue_on_page()
 
 	else if(topic.has("sync"))
-		queue = list()
 		sync()
 		return update_queue_on_page()
 
@@ -465,9 +483,6 @@
 	if(panel_open)
 		to_chat(user, SPAN_WARNING("You can't load \the [src] while it's opened."))
 		return TRUE
-	if(being_built)
-		to_chat(user, SPAN_WARNING("\The [src] is currently processing. Please wait until completion."))
-		return TRUE
 	GET_COMPONENT(container, /datum/component/material_container)
 	if(!container.can_contain(stack.material.type))
 		to_chat(user, SPAN_WARNING("\The [src] cannot accept [stack.name]!"))
@@ -488,11 +503,6 @@
 /obj/machinery/robotics_fabricator/proc/has_materials(datum/design/D)
 	GET_COMPONENT(container, /datum/component/material_container)
 	return container.has_materials(calculate_materials_with_coeff(D))
-
-// Removes the provided material amounts from the internal container's stored materials.
-/obj/machinery/robotics_fabricator/proc/remove_materials(datum/design/D)
-	GET_COMPONENT(container, /datum/component/material_container)
-	return container.remove_materials(calculate_materials_with_coeff(D))
 
 // Helper procs related to calculating material and time coefficients.
 /obj/machinery/robotics_fabricator/proc/calculate_materials_with_coeff(datum/design/D)
