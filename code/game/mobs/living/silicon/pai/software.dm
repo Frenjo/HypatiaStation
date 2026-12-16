@@ -147,7 +147,7 @@
 				if(new_frequency < 1441 || new_frequency > 1599)
 					new_frequency = sanitize_frequency(new_frequency)
 				else
-					radio.radio_connection = register_radio(radio, new_frequency, new_frequency, RADIO_CHAT)
+					radio.set_frequency(new_frequency)
 			else if(href_list["talk"])
 				radio.broadcasting = text2num(href_list["talk"])
 			else if(href_list["listen"])
@@ -188,7 +188,7 @@
 				var/new_frequency = (sradio.frequency + text2num(href_list["freq"]))
 				if(new_frequency < 1200 || new_frequency > 1600)
 					new_frequency = sanitize_frequency(new_frequency)
-				sradio.radio_connection = register_radio(sradio, new_frequency, new_frequency, null)
+				sradio.set_frequency(new_frequency)
 
 			if(href_list["code"])
 				sradio.code += text2num(href_list["code"])

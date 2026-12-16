@@ -3,8 +3,7 @@
 	html += "<b>Special Roles</b>"
 	html += "<hr>"
 
-	// Once this is fixed, remove the <s> and </s> to un-strikethrough it.
-	html += "<s><b>Uplink Type:</b> <a href='byond://?src=\ref[user];preference=specialroles;task=uplinktype;active=1'><b>[uplinklocation]</b></a></s>"
+	html += "<b>Uplink Type:</b> <a href='byond://?src=\ref[user];preference=specialroles;task=uplinktype;active=1'><b>[uplinklocation]</b></a>"
 	html += "<br>"
 	html += "<br>"
 

@@ -16,7 +16,7 @@
 /decl/hierarchy/outfit/vox/post_equip(mob/living/carbon/human/user)
 	. = ..()
 	var/obj/item/radio/headset/syndicate/radio = user.l_ear
-	radio.radio_connection = register_radio(radio, null, FREQUENCY_SYNDICATE, RADIO_CHAT) // Same frequency as the syndicate team in Nuke mode.
+	radio.set_frequency(FREQUENCY_SYNDICATE) // Same frequency as the syndicate team in Nuke mode.
 
 // Vox Raider
 /decl/hierarchy/outfit/vox/raider

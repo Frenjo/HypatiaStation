@@ -34,7 +34,7 @@
 /decl/hierarchy/outfit/syndicate/nuclear/post_equip(mob/living/carbon/human/user)
 	. = ..()
 	var/obj/item/radio/headset/syndicate/radio = user.l_ear
-	radio.radio_connection = register_radio(radio, null, FREQUENCY_SYNDICATE, RADIO_CHAT)
+	radio.set_frequency(FREQUENCY_SYNDICATE)
 
 	var/species = user.get_species()
 	var/obj/item/clothing/suit/space/rig/syndi/new_suit = user.wear_suit

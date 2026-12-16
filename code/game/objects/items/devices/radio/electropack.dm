@@ -42,14 +42,14 @@
 	return ..()
 
 /obj/item/radio/electropack/Topic(href, href_list)
-	. = ..()
+	. = ..(href, href_list - "freq") // The frequency is handled below, so this stops the parent from changing it too.
 	if(usr.stat || usr.restrained())
 		return
 	if(((ishuman(usr) && ((!global.PCticker || (global.PCticker && global.PCticker.mode != "monkey")) && usr.contents.Find(src))) || (usr.contents.Find(master) || (in_range(src, usr) && isturf(loc)))))
 		usr.set_machine(src)
 		if(href_list["freq"])
 			var/new_frequency = sanitize_frequency(frequency + text2num(href_list["freq"]))
-			radio_connection = register_radio(src, new_frequency, new_frequency, RADIO_CHAT)
+			set_frequency(new_frequency)
 		else
 			if(href_list["code"])
 				code += text2num(href_list["code"])

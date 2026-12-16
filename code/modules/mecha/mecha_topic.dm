@@ -38,7 +38,7 @@
 		var/new_frequency = (radio.frequency + topic.get_num("rfreq"))
 		if(!radio.freerange || (radio.frequency < 1200 || radio.frequency > 1600))
 			new_frequency = sanitize_frequency(new_frequency)
-		radio.radio_connection = register_radio(radio, new_frequency, new_frequency, RADIO_CHAT)
+		radio.set_frequency(new_frequency)
 
 	else if(topic.has("view_log"))
 		SHOW_BROWSER(user, get_log_html(), "window=exosuit_log")

@@ -78,7 +78,7 @@
 	. = ..()
 	var/obj/item/radio/headset/radio = locate(/obj/item/radio/headset) in user
 	if(isnotnull(radio))
-		radio.radio_connection = register_radio(radio, null, FREQUENCY_DEATHSQUAD, RADIO_CHAT)
+		radio.set_frequency(FREQUENCY_DEATHSQUAD)
 
 	var/obj/item/implant/loyalty/loyalty_implant = new /obj/item/implant/loyalty(src)
 	loyalty_implant.imp_in = src

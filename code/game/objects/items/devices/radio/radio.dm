@@ -36,6 +36,7 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 	var/const/TRANSMISSION_DELAY = 5 // only 2/second/radio
 	var/const/FREQ_LISTENING = 1
 
+	var/radio_filter = RADIO_CHAT // The filter to register with. If this is null, then signals with any filter are received.
 	var/datum/radio_frequency/radio_connection
 	var/list/datum/radio_frequency/secure_radio_connections = new
 
@@ -54,18 +55,23 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 
 /obj/item/radio/initialise()
 	. = ..()
-	if(freerange)
-		if(frequency < 1200 || frequency > 1600)
+	if(isnull(radio_connection)) // Outfits can tune a radio before it's initialised, so don't overwrite that.
+		if(freerange)
+			if(frequency < 1200 || frequency > 1600)
+				frequency = sanitize_frequency(frequency, maxf)
+		// The max freq is higher than a regular headset to decrease the chance of people listening in, if you use the higher channels.
+		else if (frequency < 1441 || frequency > maxf)
+			//TO_WORLD_LOG("[src] ([type]) has a frequency of [frequency], sanitizing.")
 			frequency = sanitize_frequency(frequency, maxf)
-	// The max freq is higher than a regular headset to decrease the chance of people listening in, if you use the higher channels.
-	else if (frequency < 1441 || frequency > maxf)
-		//TO_WORLD_LOG("[src] ([type]) has a frequency of [frequency], sanitizing.")
-		frequency = sanitize_frequency(frequency, maxf)
-
-	radio_connection = register_radio(src, null, frequency, RADIO_CHAT)
+		radio_connection = register_radio(src, null, frequency, radio_filter)
 
 	for(var/ch_name in channels)
 		secure_radio_connections[ch_name] = register_radio(src, null, GLOBL.radio_channels[ch_name], RADIO_CHAT)
+
+// Tunes the radio to the provided frequency.
+/obj/item/radio/proc/set_frequency(new_frequency)
+	radio_connection = register_radio(src, frequency, new_frequency, radio_filter)
+	frequency = new_frequency
 
 /obj/item/radio/attack_self(mob/user)
 	user.set_machine(src)
@@ -147,7 +153,7 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 		var/new_frequency = (frequency + text2num(href_list["freq"]))
 		if(!freerange || (frequency < 1200 || frequency > 1600))
 			new_frequency = sanitize_frequency(new_frequency, maxf)
-		radio_connection = register_radio(src, new_frequency, new_frequency, RADIO_CHAT)
+		set_frequency(new_frequency)
 		if(hidden_uplink)
 			if(hidden_uplink.check_trigger(usr, frequency, traitor_frequency))
 				CLOSE_BROWSER(usr, "window=radio")

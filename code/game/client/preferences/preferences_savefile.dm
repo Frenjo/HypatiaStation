@@ -187,6 +187,8 @@
 		spawnpoint = "Arrivals Shuttle"
 	if(isnull(nanotrasen_relation))
 		nanotrasen_relation = initial(nanotrasen_relation)
+	if(!uplinklocation)
+		uplinklocation = initial(uplinklocation)
 	if(!real_name)
 		real_name = random_name(gender)
 	be_random_name	= sanitize_integer(be_random_name, FALSE, TRUE, initial(be_random_name))

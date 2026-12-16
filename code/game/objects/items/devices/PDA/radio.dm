@@ -207,6 +207,7 @@
  */
 /obj/item/radio/integrated/signal
 	frequency = 1457
+	radio_filter = null
 	var/code = 30.0
 
 /obj/item/radio/integrated/signal/initialise()

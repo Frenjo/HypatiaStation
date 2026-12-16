@@ -415,7 +415,7 @@
 
 		if("Signal Frequency")
 			var/new_frequency = sanitize_frequency(radio:frequency + topic.get_num("sfreq"))
-			radio:radio_connection = register_radio(radio, new_frequency, new_frequency, null)
+			radio:set_frequency(new_frequency)
 
 		if("Signal Code")
 			radio:code += topic.get_num("scode")

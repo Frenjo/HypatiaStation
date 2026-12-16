@@ -20,6 +20,11 @@
 	. = ..()
 	radio_connection = register_radio(src, null, frequency, RADIO_CHAT)
 
+// Tunes the signaller to the provided frequency.
+/obj/item/assembly/signaler/proc/set_frequency(new_frequency)
+	radio_connection = register_radio(src, frequency, new_frequency, RADIO_CHAT)
+	frequency = new_frequency
+
 /obj/item/assembly/signaler/activate()
 	if(cooldown > 0)
 		return 0
@@ -78,7 +83,7 @@ Code:
 		var/new_frequency = (frequency + topic.get_num("freq"))
 		if(new_frequency < 1200 || new_frequency > 1600)
 			new_frequency = sanitize_frequency(new_frequency)
-		radio_connection = register_radio(src, new_frequency, new_frequency, RADIO_CHAT)
+		set_frequency(new_frequency)
 
 	else if(topic.has("code"))
 		src.code += topic.get_num("code")
