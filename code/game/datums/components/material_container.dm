@@ -1,5 +1,7 @@
 /datum/component/material_container
-	VAR_PRIVATE/alist/_stored_materials = alist() // An associative list of /decl/material typepaths to their corresponding amounts in cm3.
+	// An associative list of /decl/material typepaths to their corresponding amounts in cm3.
+	// This isn't an alist because those don't keep their order, and materials should be shown in the order they were provided.
+	VAR_PRIVATE/list/_stored_materials = list()
 	// A list of /decl/material typepaths for materials which should only be displayed if actually present.
 	VAR_PRIVATE/list/_hidden_materials = list(
 		/decl/material/durasteel, /decl/material/imperium, /decl/material/valhollide,
@@ -97,9 +99,9 @@
 // Returns an associative list containing all materials the container can accept and their associated amounts.
 // If include_hidden is set to TRUE, then hidden materials are also included even if they aren't present.
 /datum/component/material_container/proc/get_all_materials(include_hidden = FALSE)
-	RETURN_TYPE(/alist)
+	RETURN_TYPE(/list)
 
-	. = alist()
+	. = list()
 	for(var/material_type, material_amount in _stored_materials)
 		if((material_type in _hidden_materials) && !material_amount && !include_hidden)
 			continue

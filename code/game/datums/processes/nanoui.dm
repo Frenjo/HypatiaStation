@@ -154,7 +154,7 @@ PROCESS_DEF(nanoui)
 	var/datum/src_object = ui.src_object
 	LAZYINITALIST(src_object.open_uis)
 	LAZYDISTINCTADD(ui.user.opened_uis, ui)
-	LAZYASET(src_object.open_uis, ui.ui_key, ui)
+	LAZYADD(src_object.open_uis[ui.ui_key], ui)
 	processing_uis.Add(ui)
 
 /*
@@ -167,14 +167,17 @@ PROCESS_DEF(nanoui)
  */
 /datum/process/nanoui/proc/ui_closed(datum/nanoui/ui)
 	var/datum/src_object = ui.src_object
-	if(isnull(src_object.open_uis?[ui.ui_key]))
+	var/list/datum/nanoui/key_uis = src_object.open_uis?[ui.ui_key]
+	if(!(ui in key_uis))
 		return FALSE // wasn't open
 
 	processing_uis.Remove(ui)
 	if(isnotnull(ui.user)) // Sanity check in case a user has been deleted, IE a blown up borg watching the alarm interface.
 		LAZYREMOVE(ui.user.opened_uis, ui)
 
-	LAZYREMOVE(src_object.open_uis, ui.ui_key)
+	key_uis.Remove(ui)
+	if(!length(key_uis)) // Other users might still have the same window open.
+		LAZYREMOVE(src_object.open_uis, ui.ui_key)
 	return TRUE
 
 /*

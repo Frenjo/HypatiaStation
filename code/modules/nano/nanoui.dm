@@ -391,15 +391,18 @@ nanoui is used to open and update nano browser uis
 
  /**
   * This handle_topic() proc is called whenever a user clicks on a link within a Nano UI.
-  * If the UI status is currently STATUS_INTERACTIVE then call the src_object's Topic().
-  * If the src_object's Topic() returns TRUE then update all UIs attached to src_object.
+  * If the UI status is currently STATUS_INTERACTIVE then call the src_object's Topic() and update all UIs attached to it.
+  * The return value of Topic() isn't checked because it means different things for different types.
   *
   * @return nothing
   */
 /datum/nanoui/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
-	if(src_object?.Topic(topic._href, topic._href_list))
-		global.PCnanoui.update_uis(src_object) // update all UIs attached to src_object
+	if(isnull(src_object))
+		return
+	src_object.Topic(topic._href, topic._href_list)
+	if(isnotnull(src_object)) // It could have been deleted by its own Topic().
+		global.PCnanoui.update_uis(src_object)
 
  /**
   * Process this UI, updating the entire UI or just the status (aka visibility)

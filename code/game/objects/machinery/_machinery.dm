@@ -230,7 +230,7 @@
 		return FALSE
 	if(user.restrained() || user.lying || user.stat)
 		return FALSE
-	if(!allowed(user))
+	if(!can_access_topic(user))
 		FEEDBACK_ACCESS_DENIED(user)
 		return FALSE
 	if(ismonkey(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
@@ -249,6 +249,15 @@
 	if(!bypass_range)
 		if((!in_range(src, user) || !isturf(loc)) && !issilicon(user))
 			return FALSE
+
+/*
+ * can_access_topic()
+ *
+ * Returns TRUE if the user has enough access to use the machine's interface at all.
+ * Overridden on subtypes which only need access for some actions, these must check it themselves in handle_topic().
+ */
+/obj/machinery/proc/can_access_topic(mob/user)
+	return allowed(user)
 
 /obj/machinery/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()

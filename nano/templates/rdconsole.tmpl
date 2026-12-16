@@ -1,0 +1,204 @@
+{{if linked && screen != 'main' && screen != 'locked'}}
+<div class="rdTabs">
+	{{:~link('Main Menu', 'arrowreturn-1-w', {'screen' : 'main'})}}
+	{{:~link('Protolathe', 'wrench', {'screen' : 'protolathe'}, screen == 'protolathe' ? 'selected' : linked.lathe ? null : 'disabled')}}
+	{{:~link('Circuit Imprinter', 'calculator', {'screen' : 'imprinter'}, screen == 'imprinter' ? 'selected' : linked.imprinter ? null : 'disabled')}}
+</div>
+{{/if}}
+
+{{if notice}}
+	<div class="notice">{{:notice}}</div>
+{{/if}}
+
+{{if screen == 'locked'}}
+	<div class="rdLockScreen">
+		<h2>System Locked</h2>
+		{{:~link('Unlock', 'unlocked', {'unlock' : 1}, null, 'rdMenuButton')}}
+	</div>
+{{/if}}
+
+{{if screen == 'main'}}
+	<div class="rdColumns">
+		<div class="rdMenu" data-scroll="main">
+			<h2>R&amp;D Console Menu</h2>
+			{{:~link('Destructive Analyser' + (!linked.analyser ? '<span>Not linked</span>' : analyser ? '<span class="rdCount">Item loaded</span>' : ''), open.analyser && linked.analyser ? 'triangle-1-s' : 'triangle-1-e', {'toggle' : 'analyser'}, linked.analyser ? null : 'disabled', 'rdMenuButton')}}
+			{{if open.analyser && linked.analyser}}
+				<div class="rdPanel">
+					{{if analyser}}
+						<div class="rdRow"><div class="rdIcon" style="{{:analyser.icon}}"></div><b>{{:analyser.name}}</b></div>
+						{{for analyser.techs}}
+							<div class="rdTech">
+								<div>{{:name}}</div>
+								{{:~displayBar(level, 0, max, new > current ? 'good' : null, 'Level ' + level)}}
+								{{if new > current}}<div class="rdCount">Raises {{:current}} to {{:new}}</div>{{else}}<div class="rdMuted">Nothing new</div>{{/if}}
+							</div>
+						{{/for}}
+						<div class="rdButtons">
+							{{:~link(analyser.busy ? 'Analysing...' : 'Analyse', 'search', {'analyse' : 1}, analyser.busy ? 'disabled' : null)}}
+							{{:~link('Eject', 'eject', {'eject_item' : 1}, analyser.busy ? 'disabled' : null)}}
+						</div>
+					{{else}}
+						<span class="rdMuted">No item loaded.</span>
+					{{/if}}
+				</div>
+			{{/if}}
+
+			{{:~link('Protolathe' + (linked.lathe ? '' : '<span>Not linked</span>'), 'wrench', {'screen' : 'protolathe'}, linked.lathe ? null : 'disabled', 'rdMenuButton')}}
+			{{:~link('Circuit Imprinter' + (linked.imprinter ? '' : '<span>Not linked</span>'), 'calculator', {'screen' : 'imprinter'}, linked.imprinter ? null : 'disabled', 'rdMenuButton')}}
+
+			{{:~link('Disk' + (disk ? '<span class="rdCount">Disk inserted</span>' : ''), open.disk ? 'triangle-1-s' : 'triangle-1-e', {'toggle' : 'disk'}, null, 'rdMenuButton')}}
+			{{if open.disk}}
+				<div class="rdPanel">
+					{{if disk}}
+						<div class="rdRow"><div><b>{{:disk.label}}</b><br>
+							{{if disk.name}}{{:disk.name}} <span class="rdMuted">{{:disk.detail}}</span>{{else}}<span class="rdMuted">Empty</span>{{/if}}
+						</div></div>
+						<div class="rdButtons">
+							{{if disk.name}}
+								{{:~link('Upload to Database', 'arrowthickstop-1-n', {'disk_upload' : 1})}}
+								{{:~link('Clear', 'trash', {'disk_clear' : 1})}}
+							{{else}}
+								{{:~link(disk.type == 'tech' ? 'Copy a Technology' : 'Copy a Design', 'copy', {'screen' : 'disk'})}}
+							{{/if}}
+							{{:~link('Eject', 'eject', {'disk_eject' : 1})}}
+						</div>
+					{{else}}
+						<span class="rdMuted">No disk inserted.</span>
+					{{/if}}
+				</div>
+			{{/if}}
+
+			{{:~link('Settings', open.settings ? 'triangle-1-s' : 'triangle-1-e', {'toggle' : 'settings'}, null, 'rdMenuButton')}}
+			{{if open.settings}}
+				<div class="rdPanel rdButtons">
+					{{:~link(syncing ? 'Syncing...' : 'Sync with Network', 'transferthick-e-w', {'sync' : 1}, networked && !syncing ? null : 'disabled')}}
+					{{if networked}}
+						{{:~link('Disconnect from Network', 'cancel', {'toggle_sync' : 1})}}
+					{{else}}
+						{{:~link('Connect to Network', 'signal', {'toggle_sync' : 1})}}
+					{{/if}}
+					{{:~link('Lock Console', 'locked', {'lock' : 1})}}
+					{{:~link('Reset Database', 'trash', {'reset' : 1})}}
+				</div>
+			{{/if}}
+
+			{{:~link('Device Linkage', open.links ? 'triangle-1-s' : 'triangle-1-e', {'toggle' : 'links'}, null, 'rdMenuButton')}}
+			{{if open.links}}
+				<div class="rdPanel">
+					{{for devices}}
+						<div class="rdStore">
+							<div class="rdStoreName">{{:name}}</div>
+							{{if linked}}{{:~link('Disconnect', 'close', {'disconnect' : id})}}{{else}}<span class="rdMuted">Not linked</span>{{/if}}
+						</div>
+					{{/for}}
+					<div class="rdButtons">{{:~link('Link Nearby Devices', 'link', {'find_devices' : 1})}}</div>
+				</div>
+			{{/if}}
+		</div>
+		<div class="rdLevels">
+			<h2>Technology Research</h2>
+			<div class="rdPanel">
+				<div class="rdBars">
+					{{for levels}}
+						<div>{{:name}}</div>
+						<div>{{:~displayBar(level, 0, max, 'good', level + ' / ' + max)}}</div>
+					{{/for}}
+				</div>
+			</div>
+		</div>
+	</div>
+{{/if}}
+
+{{if categories}}
+	<div class="rdTabs">
+		{{for categories}}
+			{{:~link(name, null, {'category' : name}, name == ~root.selected_category ? 'selected' : null)}}
+		{{/for}}
+	</div>
+{{/if}}
+
+{{if screen == 'disk'}}
+	{{if disk.type == 'tech'}}
+		<h2>Copy a Technology to Disk</h2>
+		<div class="rdCards">
+			{{for levels}}
+				<div class="rdBuild">
+					<div class="rdBuildText"><b>{{:name}}</b> <span class="rdMuted">Level {{:level}}</span></div>
+					{{:~link('Copy', 'copy', {'disk_copy' : id})}}
+				</div>
+			{{/for}}
+		</div>
+	{{else}}
+		<div class="rdCards" data-scroll="disk {{:selected_category}}">
+			{{for groups}}
+				<h3>{{:name}}</h3>
+				{{for designs}}
+					<div class="rdBuild">
+						<div class="rdIcon" style="{{:icon}}"></div>
+						<div class="rdBuildText"><b>{{:name}}</b><br><span class="rdMuted">{{:machine}}</span></div>
+						{{:~link('Copy', 'copy', {'disk_copy' : id})}}
+					</div>
+				{{/for}}
+			{{/for}}
+		</div>
+	{{/if}}
+{{/if}}
+
+{{if screen == 'protolathe' || screen == 'imprinter'}}
+	<div class="rdColumns">
+		<div class="rdCards" data-scroll="{{:screen}} {{:selected_category}}">
+			{{for groups}}
+				<h3>{{:name}}</h3>
+				{{for designs}}
+					<div class="rdBuild">
+						<div class="rdIcon" style="{{:icon}}"></div>
+						<div class="rdBuildText"><b>{{:name}}</b><br>
+							{{for costs}}<span class="rdCost {{:enough ? 'rdMuted' : 'rdMissing'}}">{{:text}}</span>{{/for}}
+						</div>
+						{{:~link('Build', null, {'build' : id}, can_build ? null : 'disabled')}}
+						{{:~link('x5', null, {'build' : id, 'amount' : 5}, can_build_max ? null : 'disabled')}}
+					</div>
+				{{/for}}
+			{{/for}}
+			{{if !groups.length}}<div class="rdMuted">Nothing has been researched for this machine yet.</div>{{/if}}
+		</div>
+		<div class="rdSide">
+			<div class="rdPanel">
+				<h3>Materials</h3>
+				{{:~displayBar(material_total, 0, material_max, null, material_total + ' / ' + material_max + ' sheets')}}
+				<div class="rdStore rdMuted"><div class="rdStoreName"></div><div class="rdStoreLabel">Eject sheets</div></div>
+				{{for materials}}
+					<div class="rdStore">
+						<div class="rdStoreName">{{:name}}</div><div class="rdStoreAmount">{{:amount}}</div>
+						{{:~link('1', null, {'eject_sheets' : id, 'amount' : 1}, one ? null : 'disabled')}}
+						{{:~link('5', null, {'eject_sheets' : id, 'amount' : 5}, five ? null : 'disabled')}}
+						{{:~link('Max', null, {'eject_sheets' : id, 'amount' : 50}, one ? null : 'disabled')}}
+					</div>
+				{{/for}}
+			</div>
+			<div class="rdPanel">
+				<h3>Reagents</h3>
+				{{:~displayBar(reagent_total, 0, reagent_max, null, reagent_total + ' / ' + reagent_max + 'u')}}
+				{{for reagents}}
+					<div class="rdStore">
+						<div class="rdStoreName">{{:name}}</div><div class="rdStoreAmount">{{:amount}}u</div>
+						{{:~link('Purge', null, {'purge' : id})}}
+					</div>
+				{{/for}}
+				{{if reagents.length > 1}}<div class="rdStore"><div class="rdStoreName"></div>{{:~link('Purge all', null, {'purge_all' : 1})}}</div>{{/if}}
+				{{if !reagents.length}}<span class="rdMuted">Empty</span>{{/if}}
+			</div>
+			<div class="rdPanel rdQueuePanel">
+				<h3>Queue</h3>
+				{{if building}}<div class="rdStore"><div class="rdStoreName"><b>{{:building}}</b></div><span class="rdMuted">Building</span></div>{{/if}}
+				{{if problem}}<div class="rdMissing">Paused: {{:problem}}</div>{{/if}}
+				<div class="rdQueue" data-scroll="{{:screen}} queue">
+					{{for queue}}
+						<div class="rdStore"><div class="rdStoreName">{{:name}}</div>{{:~link('Remove', null, {'cancel' : id})}}</div>
+					{{/for}}
+				</div>
+				{{if !building && !queue.length}}<span class="rdMuted">Empty</span>{{/if}}
+			</div>
+		</div>
+	</div>
+{{/if}}

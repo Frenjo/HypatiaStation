@@ -54,11 +54,21 @@
 		add_design(D, other.reliability_mods[D.type])
 	refresh_research()
 
-// Improves a tech by analysing an item which has the provided level in it.
-/datum/research/proc/update_tech(tech_type, level)
+// Returns the level that a tech would have after analysing an item which has the provided level in it.
+/datum/research/proc/get_improved_level(tech_type, level)
 	var/current_level = tech_levels[tech_type]
-	if(current_level <= level)
-		tech_levels[tech_type] = max(current_level + 1, level - 1)
+	if(current_level > level)
+		return current_level
+	return max(current_level + 1, level - 1)
+
+// Improves a tech by analysing an item which has the provided level in it.
+// Returns TRUE if its level was raised.
+/datum/research/proc/update_tech(tech_type, level)
+	var/new_level = get_improved_level(tech_type, level)
+	if(new_level == tech_levels[tech_type])
+		return FALSE
+	tech_levels[tech_type] = new_level
+	return TRUE
 
 // Improves the reliability of the design which builds the provided path.
 /datum/research/proc/update_design(path)
@@ -86,55 +96,67 @@
 // Base technology decl.
 /decl/tech
 	var/name = "name"			// Name of the technology.
+	var/short_name = "name"		// Shorter version of the name, used in lists of levels.
 	var/desc = "description"	// General description of what it does and what it makes.
 	var/starting_level = 1		// The level that this starts the round at. Level 0 = Secret tech.
 
 // Standard Techs
 /decl/tech/materials
 	name = "Materials Research"
+	short_name = "Materials"
 	desc = "Development of new and improved materials."
 
 /decl/tech/magnets
 	name = "Electromagnetic Spectrum Research"
+	short_name = "Magnets"
 	desc = "Research into the electromagnetic spectrum. No clue how they actually work, though."
 
 /decl/tech/biotech
 	name = "Biological Technology"
+	short_name = "Biotech"
 	desc = "Research into the deeper mysteries of life and organic substances."
 
 /decl/tech/combat
 	name = "Combat Systems Research"
+	short_name = "Combat"
 	desc = "The development of offensive and defensive systems."
 
 /decl/tech/engineering
 	name = "Engineering Research"
+	short_name = "Engineering"
 	desc = "Development of new and improved engineering parts and technologies."
 
 /decl/tech/power_storage
 	name = "Power Manipulation Technology"
+	short_name = "Power"
 	desc = "The various technologies behind the storage and generation of electicity."
 
 /decl/tech/programming
 	name = "Data Theory Research"
+	short_name = "Programming"
 	desc = "The development of new computer, artificial intelligence and data storage systems."
 
 /decl/tech/plasma
 	name = "Plasma Research"
+	short_name = "Plasma"
 	desc = "Research into the mysterious substance colloqually known as 'plasma'."
 
 /decl/tech/bluespace
 	name = "'Bluespace' Research"
+	short_name = "Bluespace"
 	desc = "Research into the sub-reality known as 'bluespace'."
 
 // Secret Techs
 /decl/tech/syndicate
 	name = "Illegal Technologies Research"
+	short_name = "Illegal"
 	desc = "The study of technologies that violate standard NanoTrasen regulations."
 	starting_level = 0
 
 // Added this, hopefully it's fixed. -Frenjo
 /decl/tech/arcane
 	name = "Arcane Research"
+	short_name = "Arcane"
 	desc = "Research into the occult and arcane fields for use in practical science."
 	starting_level = 0
 

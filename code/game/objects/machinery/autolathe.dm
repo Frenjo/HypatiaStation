@@ -86,7 +86,7 @@
 	var/dat = "<html><head><title>[name]</title></head><body>"
 	dat += "<tt>"
 	GET_COMPONENT(container, /datum/component/material_container)
-	var/alist/materials = container.get_all_materials()
+	var/list/materials = container.get_all_materials()
 	for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
 		dat += "<font color='[material_type::colour_code]'><b>[material_type::name]:</b></font> [material_amount]cm<sup>3</sup>"
 		dat += " (MAX: [container.get_total_type_capacity(material_type)]cm<sup>3</sup>)"

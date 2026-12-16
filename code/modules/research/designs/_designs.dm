@@ -39,6 +39,7 @@ other types of metals and chemistry for reagents).
 
 /datum/design						//Datum for object designs, used in construction
 	var/name = "Name"					//Name of the created object.
+	var/short_name = null				// The name without its prefix, this is set automatically.
 	var/desc = "Desc"					//Description of the created object.
 	var/alist/req_tech = alist()		// Associative list of tech typepaths the object originated from and their minimum level requirements.
 	var/reliability_base = 100			//Base reliability of a device before modifiers.
@@ -55,6 +56,10 @@ other types of metals and chemistry for reagents).
 
 /datum/design/New()
 	. = ..()
+	if(name == /datum/design::name) // Designs without their own name use the name of whatever they build.
+		var/atom/product = build_path
+		name = product::name
+	short_name = name
 	if(isnotnull(name_prefix))
 		name = "[name_prefix] ([name])"
 

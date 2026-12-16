@@ -146,7 +146,7 @@
 
 /obj/machinery/robotics_fabricator/proc/output_available_resources()
 	GET_COMPONENT(container, /datum/component/material_container)
-	var/alist/materials = container.get_all_materials()
+	var/list/materials = container.get_all_materials()
 	for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
 		. += "<span class=\"res_name\"><font color='[material_type::colour_code]'>[material_type::name]:</font></span> [material_amount]cm<sup>3</sup>"
 		if(material_amount > 0)
