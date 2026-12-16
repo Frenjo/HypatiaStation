@@ -24,7 +24,8 @@
 	matter_amounts = /datum/design/tech_disk::materials
 	origin_tech = /datum/design/tech_disk::req_tech
 
-	var/decl/tech/stored = null
+	var/decl/tech/stored = null	// The typepath of the stored tech.
+	var/stored_level = 0		// The level of the stored tech.
 
 /obj/item/disk/tech/New()
 	. = ..()
@@ -40,7 +41,8 @@
 	matter_amounts = /datum/design/design_disk::materials
 	origin_tech = /datum/design/design_disk::req_tech
 
-	var/datum/design/blueprint = null
+	var/datum/design/blueprint = null	// The stored design.
+	var/reliability_mod = 0				// The reliability modifier of the stored design.
 
 /obj/item/disk/design/New()
 	. = ..()

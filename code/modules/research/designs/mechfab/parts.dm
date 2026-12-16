@@ -11,11 +11,13 @@
 	categories = list("Ripley")
 
 /datum/design/mechfab/part/firefighter_chassis
+	req_tech = alist(/decl/tech/materials = 2, /decl/tech/engineering = 2)
 	materials = alist(/decl/material/steel = 10 MATERIAL_SHEETS)
 	build_path = /obj/item/mecha_part/chassis/firefighter
 	categories = list("Firefighter")
 
 /datum/design/mechfab/part/rescue_ranger_chassis
+	req_tech = alist(/decl/tech/biotech = 2)
 	materials = alist(/decl/material/steel = 10 MATERIAL_SHEETS)
 	build_path = /obj/item/mecha_part/chassis/rescue_ranger
 	categories = list("Rescue Ranger")

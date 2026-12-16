@@ -95,6 +95,53 @@ should be listed in the changelog upon commit though. Thanks. -->
 <!-- DO NOT REMOVE, MOVE, OR COPY THIS COMMENT! THIS MUST BE THE LAST NON-EMPTY LINE BEFORE THE LOGS #ADDTOCHANGELOGMARKER# -->
 
 <div class='commit sansserif'>
+	<h2 class='date'>16th December 2026</h2>
+	<h3 class='author'>Frenjo updated:</h3>
+	<ul class='changes bgimages16'>
+		<li class='rscadd'>Added technology nodes. Designs are now unlocked by researching the node that they're in, instead of as soon as their tech levels are reached.</li>
+		<li class='rscadd'>Added a Research screen to R&D consoles, with a map showing every node and what it needs.</li>
+		<li class='tweak'>Most exosuit parts which used to be available roundstart now need to be researched.</li>
+		<li class='tweak'>Ripley circuit boards are now available at roundstart, rather than requiring 3 programming tech.</li>
+		<li class='tweak'>The Firefighter chassis now requires 2 materials and 2 engineering tech.</li>
+		<li class='tweak'>The Rescue Ranger chassis now requires 2 biological tech.</li>
+		<li class='tweak'>The exosuit taser and disabler now require and provide 2 combat tech.</li>
+		<li class='tweak'>Updated the Research and Development 101 book to explain the new research system.</li>
+		<li class='bugfix'>Fixed rogue drones dropping a single circuit board instead of 1 to 4 different ones.</li>
+		<li class='rscadd'>Added a new R&D console window, with designs sorted into categories and pictures of what they build.</li>
+		<li class='rscadd'>Added build queues to the protolathe and circuit imprinter.</li>
+		<li class='rscadd'>The R&D console now shows which tech levels an item would raise before it's destroyed.</li>
+		<li class='tweak'>The protolathe and circuit imprinter now use up materials when a build starts instead of when it finishes, and can be loaded while they're building.</li>
+		<li class='tweak'>R&D consoles now check access every time that a button is pressed. Building things still doesn't need any.</li>
+		<li class='tweak'>Emagged R&D consoles can now be locked and unlocked by anyone.</li>
+		<li class='bugfix'>Fixed the protolathe and circuit imprinter being able to build things without all of the required materials.</li>
+		<li class='bugfix'>Fixed the circuit imprinter not accepting plasma and silver.</li>
+		<li class='bugfix'>Fixed items built by a hacked protolathe getting stuck inside the R&D console.</li>
+		<li class='bugfix'>Fixed protolathes, circuit imprinters and destructive analysers not linking to a new R&D console after their old one was destroyed.</li>
+		<li class='bugfix'>Fixed resetting an emagged R&D console's database hiding its illegal designs.</li>
+		<li class='bugfix'>Fixed purging all reagents from a protolathe or circuit imprinter only removing one of them.</li>
+		<li class='bugfix'>Fixed research levels and designs being shared across every R&D console, server, fabricator, disk and ninja suit in the game.</li>
+		<li class='tweak'>R&D consoles no longer sync with R&D servers that have failed, and now say when a server didn't respond.</li>
+		<li class='bugfix'>Fixed fabricators reporting a negative number of new designs when synced.</li>
+		<li class='tweak'>Fabricators now say that they sync with R&D consoles in the same area, instead of with R&D servers.</li>
+		<li class='rscadd'>Added resetting researched nodes to the R&D server controller.</li>
+		<li class='tweak'>The R&D server controller now shows each server's ID next to its name.</li>
+		<li class='bugfix'>Fixed changing the access rights or data of a newly built R&D server sometimes affecting another new one instead.</li>
+		<li class='bugfix'>Fixed resetting a secret technology on an R&D server revealing it instead.</li>
+		<li class='bugfix'>Fixed R&D servers not taking any damage from heat above 70&deg;C.</li>
+		<li class='bugfix'>Fixed R&D servers with upgraded parts not producing any heat, and using less power than they should.</li>
+		<li class='bugfix'>Fixed R&D servers not producing extra heat when an R&D console syncs with them.</li>
+		<li class='tweak'>Autolathes no longer depend on research, so they can always print high-capacity power cells.</li>
+		<li class='bugfix'>Fixed autolathes not being able to print welding helmets, radio headsets, station bounced radios, cameras and buckets.</li>
+		<li class='bugfix'>Fixed hacked autolathes not being able to print handcuffs, electropacks and RCDs.</li>
+		<li class='bugfix'>Fixed autolathes being able to print some hidden designs, such as .357 ammunition, without being hacked.</li>
+		<li class='bugfix'>Fixed parts becoming unavailable for the rest of the round when an exosuit or robotic fabricator was destroyed with them queued.</li>
+		<li class='bugfix'>Fixed some exosuit parts being called "Name" on R&D consoles and R&D server controllers.</li>
+		<li class='bugfix'>Fixed autolathes, fabricators and R&D consoles listing stored materials in the wrong order.</li>
+		<li class='bugfix'>Fixed some interface windows not updating straight away after pressing a button, or while somebody else had the same one open.</li>
+	</ul>
+</div>
+
+<div class='commit sansserif'>
 	<h2 class='date'>15th December 2026</h2>
 	<h3 class='author'>Frenjo updated:</h3>
 	<ul class='changes bgimages16'>

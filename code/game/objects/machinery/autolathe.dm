@@ -31,7 +31,7 @@
 		/decl/material/plastic, /decl/material/glass
 	))
 	. = ..()
-	files = new /datum/research(src) // Sets up the research data holder.
+	files = new /datum/research/autolathe() // Sets up the research data holder.
 	wires = new /datum/wires/autolathe(src)
 
 /obj/machinery/autolathe/Destroy()
@@ -86,7 +86,7 @@
 	var/dat = "<html><head><title>[name]</title></head><body>"
 	dat += "<tt>"
 	GET_COMPONENT(container, /datum/component/material_container)
-	var/alist/materials = container.get_all_materials()
+	var/list/materials = container.get_all_materials()
 	for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
 		dat += "<font color='[material_type::colour_code]'><b>[material_type::name]:</b></font> [material_amount]cm<sup>3</sup>"
 		dat += " (MAX: [container.get_total_type_capacity(material_type)]cm<sup>3</sup>)"
@@ -94,9 +94,8 @@
 	dat += "<b>Total Amount:</b> [container.get_total_amount()]cm<sup>3</sup> (MAX: [container.get_total_capacity()]cm<sup>3</sup>)"
 	dat += "<hr>"
 
-	for_no_type_check(var/datum/design/D, files.known_designs)
-		if(!(D.build_type & DESIGN_TYPE_AUTOLATHE))
-			continue
+	for(var/design_type in files.known_designs)
+		var/datum/design/D = files.known_designs[design_type]
 		var/obj/thing = D.build_path
 		var/title = "[initial(thing.name)] ([output_item_cost(D)])"
 		if(!container.has_materials(D.materials))
@@ -184,13 +183,10 @@
 /obj/machinery/autolathe/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("make"))
-		var/build_path = topic.get_path("make")
+		var/datum/design/D = files.get_design(topic.get_path("make"))
 		var/multiplier = topic.get_num("multiplier")
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			if(!(D.build_type & DESIGN_TYPE_AUTOLATHE))
-				continue
-			if(D.type == build_path)
-				build_item(D, isnotnull(multiplier) ? multiplier : 1)
+		if(isnotnull(D))
+			build_item(D, isnotnull(multiplier) ? multiplier : 1)
 
 /obj/machinery/autolathe/proc/output_item_cost(datum/design/D)
 	var/i = 0
@@ -203,7 +199,7 @@
 /obj/machinery/autolathe/proc/set_hacked(new_hacked)
 	hacked = new_hacked
 	files.show_hidden_designs = hacked
-	files.refresh_research() // Write a custom version of this that doesn't refresh everything but only refreshes the hidden stuff.
+	files.refresh_research()
 
 /obj/machinery/autolathe/proc/build_item(datum/design/D, multiplier)
 	busy = TRUE

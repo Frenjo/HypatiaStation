@@ -96,6 +96,7 @@
 		if(isnull(D.build_path))
 			continue
 		GLOBL.all_designs[path] = D
+	initialise_tech_nodes() // This uses the list of designs, so it has to come after them.
 
 // Outfits - Initialises all /decl/outfit typepaths into a list, indexed by name.
 /hook/global_init/proc/init_outfits()

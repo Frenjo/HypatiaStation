@@ -1333,8 +1333,8 @@ datum
 				if(!length(S.stored_research))
 					return 0
 				else
-					for(var/decl/tech/current_data in S.stored_research)
-						if(current_data.level>1)	current_amount+=(current_data.level-1)
+					for(var/tech_type, tech_level in S.stored_research)
+						if(tech_level > 1)	current_amount += (tech_level - 1)
 				if(current_amount<target_amount)	return 0
 				return 1
 

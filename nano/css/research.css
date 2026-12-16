@@ -1,0 +1,98 @@
+/* R&D console (rdconsole.tmpl) */
+
+/* Fills the window, so that only the lists inside it ever need to scroll. */
+#mainTemplate { display: flex; flex-direction: column; height: 796px; }
+#mainTemplate > * { flex: none; }
+#mainTemplate > .rdColumns, #mainTemplate > .rdCards { flex: 1; min-height: 0; }
+
+.rdColumns { display: flex; clear: both; }
+.rdTabs { clear: both; overflow: hidden; padding: 4px 0; }
+.rdPanel { background: #000000; border: 1px solid #40628a; padding: 8px; margin: 3px 0; overflow: hidden; }
+.rdPanel h3 { padding: 0 0 4px 0; }
+.rdIcon { flex: none; width: 32px; height: 32px; margin-right: 8px; background-repeat: no-repeat; image-rendering: pixelated; }
+.rdRow { display: flex; align-items: center; min-height: 34px; padding: 1px 0; line-height: 15px; }
+.rdButtons { overflow: hidden; }
+.rdRow + .rdButtons, .rdTech + .rdButtons, .rdStore + .rdButtons { padding-top: 8px; }
+.rdCount { color: #e9c183; font-weight: bold; }
+.rdMissing { color: #e9c183; }
+.rdMuted { color: #98b0c3; }
+.notice { overflow: hidden; }
+.notice .link { float: right; margin: 0; font-style: normal; font-weight: normal; }
+
+/* Main menu */
+.rdMenu { flex: 1; min-width: 0; overflow-y: auto; }
+.rdLevels { width: 480px; margin-left: 12px; flex: none; }
+.rdMenu h2, .rdLevels h2 { padding: 4px 0 6px 0; }
+.rdMenu .rdPanel, .rdLevels .rdPanel { margin: 0 0 6px 0; }
+/* Standard buttons, but as wide as the menu. */
+.link.rdMenuButton { float: none; margin: 0 0 2px 0; text-align: left; }
+.rdMenuButton > span { float: right; }
+.rdLockScreen { width: 320px; margin: 260px auto 0 auto; text-align: center; }
+.rdLockScreen h2 { padding-bottom: 10px; }
+
+/* Tech levels */
+.rdBars { display: grid; grid-template-columns: 96px 1fr; row-gap: 5px; align-items: center; }
+.rdTech { display: grid; grid-template-columns: 96px 1fr 110px; column-gap: 8px; align-items: center; min-height: 24px; }
+.rdBars .displayBar, .rdTech .displayBar, .rdSide .displayBar { width: 100%; box-sizing: border-box; height: 18px; margin: 0; }
+.rdSide .displayBar { margin: 0 0 4px 0; }
+
+/* Lists of designs */
+.rdCards { flex: 1; min-width: 0; overflow-y: auto; border: 1px solid #40628a; background: #000000; padding: 8px; margin: 3px 0; }
+.rdBuild { display: flex; align-items: center; border-bottom: 1px solid #22303d; padding: 3px 0; }
+.rdBuildText { flex: 1; min-width: 0; line-height: 16px; }
+.rdBuild .link { margin: 0 0 0 3px; flex: none; }
+.rdCost { display: inline-block; margin: 0 10px 0 0; line-height: 17px; white-space: nowrap; }
+
+/* Stored materials, reagents and the build queue */
+.rdSide { display: flex; flex-direction: column; width: 280px; margin-left: 8px; flex: none; }
+.rdSide .rdPanel { flex: none; }
+.rdStore { clear: both; display: flex; align-items: center; min-height: 22px; }
+.rdStoreName { flex: 1; min-width: 0; }
+.rdStoreAmount { margin-right: 4px; text-align: right; }
+.rdStoreLabel { font-size: 10px; }
+.rdStore .link { float: none; flex: none; margin: 0 0 0 3px; min-width: 0; height: 16px; line-height: 16px; padding: 0 5px; }
+.rdSide .rdFillPanel { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.rdSide .rdQueuePanel { min-height: 90px; }
+.rdFillPanel > * { flex: none; }
+.rdFillPanel > .rdQueue, .rdFillPanel > .rdList { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+
+/* Node map */
+.rdMain { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.rdMap { flex: 1; min-height: 0; position: relative; overflow: auto; border: 1px solid #40628a; background: #000000; margin: 3px 0; }
+.rdLine { stroke: #40628a; stroke-width: 2; }
+.rdLine.done { stroke: #2f943c; }
+/* The width is also MAP_COLUMN_WIDTH in _map.dm, and the height of the icon's button sets MAP_NODE_CENTRE_Y. */
+.rdNode { position: absolute; width: 88px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* A button just big enough for the icon at 1.5x, with the node's state in its top right corner. */
+.rdNode .link { box-sizing: border-box; width: 54px; height: 54px; padding: 0; margin: 0; position: relative; }
+.rdNode .rdIcon { position: absolute; left: 2px; top: 2px; transform: scale(1.5); transform-origin: 0 0; }
+.rdMark { position: absolute; right: -9px; top: -8px; width: 16px; height: 16px; overflow: hidden; background-color: inherit; border: 1px solid #000000; }
+.rdMark .uiIcon16 { position: absolute; left: 0; top: 0; margin: 0; }
+/* The outline keeps names readable where lines pass behind them. */
+.rdName { margin-top: 2px; padding: 0 1px; font-size: 12px; line-height: 13px; text-shadow: 0 0 2px #000000, 0 0 2px #000000, 0 0 3px #000000, 0 0 3px #000000; }
+/* These are the colours of disabled and selected buttons. Nodes that are ready use the normal button colours. */
+.link.rdNode-locked { background: #666666; }
+.link.rdNode-locked.linkActive:hover { background: #777777; }
+.link.rdNode-done { background: #2f943c; }
+.link.rdSelected { border-color: #ffffff; }
+.rdKey { flex: none; overflow: hidden; padding-top: 2px; }
+.rdKey .link { margin-right: 6px; }
+
+/* Selected node */
+.rdFillPanel > * + h3 { padding-top: 6px; }
+.rdHead { display: flex; align-items: center; min-height: 48px; }
+.rdHead b { font-size: 18px; line-height: 21px; }
+.rdHeadIcon { flex: none; width: 48px; height: 48px; margin-right: 8px; }
+.rdHeadIcon .rdIcon { transform: scale(1.5); transform-origin: 0 0; }
+.rdDesc { font-size: 14px; line-height: 18px; padding: 4px 0; }
+.rdNeeds { overflow: hidden; }
+.rdNeeds .uiIcon16 { margin: 0 2px 0 0; }
+.rdAction .link { float: none; display: block; height: 20px; line-height: 20px; padding: 2px 0; margin: 6px 0; }
+.rdList .rdRow { min-height: 32px; padding: 0; font-size: 13px; line-height: 16px; }
+.rdList .rdMuted { font-size: 11px; }
+.rdList .rdIcon { margin-right: 4px; }
+
+/* Dark scrollbars */
+.rdMenu::-webkit-scrollbar, .rdCards::-webkit-scrollbar, .rdQueue::-webkit-scrollbar, .rdMap::-webkit-scrollbar, .rdList::-webkit-scrollbar { width: 10px; height: 10px; }
+.rdMenu::-webkit-scrollbar-track, .rdCards::-webkit-scrollbar-track, .rdQueue::-webkit-scrollbar-track, .rdMap::-webkit-scrollbar-track, .rdList::-webkit-scrollbar-track { background: #11181f; }
+.rdMenu::-webkit-scrollbar-thumb, .rdCards::-webkit-scrollbar-thumb, .rdQueue::-webkit-scrollbar-thumb, .rdMap::-webkit-scrollbar-thumb, .rdList::-webkit-scrollbar-thumb { background: #40628a; }

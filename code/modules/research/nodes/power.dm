@@ -1,0 +1,121 @@
+// Power
+/decl/tech_node/power_consoles
+	name = "Power Consoles"
+	desc = "Monitor and control the station's power."
+	category = /decl/tech_category/power
+	designs = list(
+		/datum/design/circuit/powermonitor,
+		/datum/design/circuit/solarcontrol
+	)
+
+/decl/tech_node/cell_racks
+	name = "Cell Racks"
+	desc = "Store power in racks of cells."
+	category = /decl/tech_category/power
+	parents = list(/decl/tech_node/power_consoles)
+	designs = list(
+		/datum/design/circuit/cell_rack
+	)
+
+/decl/tech_node/pacman
+	name = "PACMAN"
+	desc = "A portable plasma generator."
+	category = /decl/tech_category/power
+	parents = list(/decl/tech_node/power_consoles)
+	designs = list(
+		/datum/design/circuit/pacman
+	)
+
+/decl/tech_node/superpacman
+	name = "SUPERPACMAN"
+	desc = "A portable uranium generator."
+	category = /decl/tech_category/power
+	parents = list(/decl/tech_node/pacman)
+	designs = list(
+		/datum/design/circuit/superpacman
+	)
+
+/decl/tech_node/mrspacman
+	name = "MRSPACMAN"
+	desc = "A portable diamond generator."
+	category = /decl/tech_category/power
+	parents = list(/decl/tech_node/pacman)
+	designs = list(
+		/datum/design/circuit/mrspacman
+	)
+
+/decl/tech_node/high_capacity_cells
+	name = "High-Capacity Cells"
+	desc = "Power cells that last longer."
+	category = /decl/tech_category/power
+	designs = list(
+		/datum/design/power_cell/high
+	)
+
+/decl/tech_node/super_capacity_cells
+	name = "Super-Capacity Cells"
+	desc = "Power cells that last longer still."
+	category = /decl/tech_category/power
+	parents = list(/decl/tech_node/high_capacity_cells)
+	designs = list(
+		/datum/design/power_cell/super
+	)
+
+/decl/tech_node/hyper_cells
+	name = "Hyper Cells"
+	desc = "Power cells that last much longer."
+	category = /decl/tech_category/power
+	parents = list(/decl/tech_node/super_capacity_cells)
+	designs = list(
+		/datum/design/power_cell/hyper
+	)
+
+/decl/tech_node/shield_capacitors
+	name = "Shield Capacitors"
+	desc = "Stores power for a shield generator."
+	category = /decl/tech_category/power
+	parents = list(/decl/tech_node/high_capacity_cells)
+	designs = list(
+		/datum/design/circuit/shield_cap
+	)
+
+/decl/tech_node/shield_generators
+	name = "Shield Generators"
+	desc = "Projects a shield around the station."
+	category = /decl/tech_category/power
+	icon_type = /datum/design/circuit/shield_gen::build_path
+	parents = list(/decl/tech_node/shield_capacitors)
+	designs = list(
+		/datum/design/circuit/shield_gen_ex,
+		/datum/design/circuit/shield_gen
+	)
+
+/decl/tech_node/rust_controls
+	name = "RUST Controls"
+	desc = "Control consoles for a fusion engine."
+	category = /decl/tech_category/power
+	designs = list(
+		/datum/design/circuit/rust_core_control,
+		/datum/design/circuit/rust_fuel_control
+	)
+
+/decl/tech_node/rust_fuel_systems
+	name = "RUST Fuel Systems"
+	desc = "Make and inject fuel for a fusion engine."
+	category = /decl/tech_category/power
+	icon_type = /datum/design/circuit/rust_fuel_compressor::build_path
+	parents = list(/decl/tech_node/rust_controls)
+	designs = list(
+		/datum/design/circuit/rust_fuel_port,
+		/datum/design/circuit/rust_fuel_compressor,
+		/datum/design/circuit/rust_injector
+	)
+
+/decl/tech_node/rust_tokamaks
+	name = "RUST Tokamaks"
+	desc = "The heart of a fusion engine."
+	category = /decl/tech_category/power
+	parents = list(/decl/tech_node/rust_fuel_systems)
+	designs = list(
+		/datum/design/circuit/rust_core
+	)

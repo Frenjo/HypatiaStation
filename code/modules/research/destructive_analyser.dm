@@ -35,13 +35,17 @@ Note: Must be placed within 3 tiles of the R&D Console
 	return
 
 /obj/machinery/r_n_d/destructive_analyser/on_panel_toggled(mob/user)
-	if(panel_open)
-		if(isnotnull(linked_console))
-			linked_console.linked_destroy = null
-			linked_console = null
-		icon_state = "d_analyser_t"
-	else
-		icon_state = "d_analyser"
+	. = ..()
+	icon_state = panel_open ? "d_analyser_t" : "d_analyser"
+
+// Empties the machine and returns whatever was in it, which still needs to be moved or deleted.
+/obj/machinery/r_n_d/destructive_analyser/proc/unload_item()
+	RETURN_TYPE(/obj/item)
+
+	var/obj/item/item = loaded_item
+	loaded_item = null
+	icon_state = "d_analyser"
+	return item
 
 /obj/machinery/r_n_d/destructive_analyser/attack_by(obj/item/I, mob/user)
 	if(..())
@@ -80,4 +84,5 @@ Note: Must be placed within 3 tiles of the R&D Console
 	spawn(10)
 		icon_state = "d_analyser_l"
 		busy = FALSE
+		update_console()
 	return TRUE

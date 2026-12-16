@@ -8,6 +8,8 @@ NanoUpdate = function ()
 	var _templates = null;
 	// the data for this ui
 	var _data = null;
+	// the last update which was rendered, this is used to ignore updates which wouldn't change anything
+	var _lastJsonString = null;
 	// new data which arrives before _isInitialised is true is stored here for processing later
 	var _earlyUpdateData = null;
 
@@ -163,7 +165,11 @@ NanoUpdate = function ()
 		{
 			executeCallbacks(_beforeUpdateCallbacks, updateData);
 
-			renderTemplates(updateData);
+			if (jsonString !== _lastJsonString)
+			{
+				_lastJsonString = jsonString;
+				renderTemplates(updateData);
+			}
 
 			executeCallbacks(_afterUpdateCallbacks, updateData);
 		}
@@ -186,7 +192,17 @@ NanoUpdate = function ()
 
 		try
 		{
+			// Elements with a data-scroll attribute stay scrolled to the same place, as long as its value doesn't change
+			var scrollPositions = {};
+			$('[data-scroll]').each(function () {
+				scrollPositions[$(this).attr('data-scroll')] = $(this).scrollTop();
+			});
+
 			$("#mainTemplate").html(_templates["main"].render(_data));
+
+			$('[data-scroll]').each(function () {
+				$(this).scrollTop(scrollPositions[$(this).attr('data-scroll')] || 0);
+			});
 		}
 		catch(error)
 		{

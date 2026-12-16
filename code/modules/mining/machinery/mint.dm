@@ -47,7 +47,7 @@
 		dat += "<b><font color='red'>NOT CONNECTED</font></b><br>"
 
 	GET_COMPONENT(container, /datum/component/material_container)
-	var/alist/materials = container.get_all_materials()
+	var/list/materials = container.get_all_materials()
 	for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
 		dat += "<br><font color='[material_type::colour_code]'><b>[material_type::name] inserted: </b>[material_amount]cm<sup>3</sup></font> "
 		if(chosen == material_type)

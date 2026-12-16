@@ -442,11 +442,12 @@
 				<body>
 
 				<h1>Science For Dummies</h1>
-				So you want to further SCIENCE? Good man/woman/thing! However, SCIENCE is a complicated process even though it's quite easy. For the most part, it's a three step process:
+				So you want to further SCIENCE? Good man/woman/thing! However, SCIENCE is a complicated process even though it's quite easy. For the most part, it's a four step process:
 				<ol>
-					<li> 1) Deconstruct items in the Destructive Analyser to advance technology or improve the design.</li>
-					<li> 2) Build unlocked designs in the Protolathe and Circuit Imprinter</li>
-					<li> 3) Repeat!</li>
+					<li> 1) Deconstruct items in the Destructive Analyser to raise your technology levels or improve the design.</li>
+					<li> 2) Research any nodes that are ready on the R&D Console to unlock their designs.</li>
+					<li> 3) Build unlocked designs in the Protolathe and Circuit Imprinter.</li>
+					<li> 4) Repeat!</li>
 				</ol>
 
 				Those are the basic steps to furthing science. What do you do science with, however? Well, you have four major tools: R&D Console, the Destructive Analyser, the Protolathe, and the Circuit Imprinter.
@@ -458,7 +459,13 @@
 				In addition to this important purpose, the R&D console has a disk menu that lets you transfer data from the database onto disk or from the disk into the database.
 				It also has a settings menu that lets you re-sync with nearby R&D devices (if they've become disconnected), lock the console from the unworthy,
 				upload the data to all other R&D consoles in the network (all R&D consoles are networked by default), connect/disconnect from the network, and purge all data from the database.
-				<b>NOTE:</b> The technology list screen, circuit imprinter, and protolathe menus are accessible by non-scientists. This is intended to allow 'public' systems for the plebians to utilize some new devices.
+				<b>NOTE:</b> The research map, circuit imprinter, and protolathe menus are accessible by non-scientists, although only scientists can research nodes. This is intended to allow 'public' systems for the plebians to utilize some new devices.
+
+				<h2>Technology Nodes</h2>
+				Designs are grouped together into nodes, which are found on the Research screen of the R&D console. Each node needs certain technology levels, and most of them also need the nodes above them to be researched first.
+				Once a node has everything it needs, it turns blue and can be researched. This is free and instant, and unlocks all of its designs at once. Researched nodes are green, and grey ones still need something. Select a node to see exactly what that is.
+				Nodes are shared with the rest of the network along with everything else when you sync the database, so don't forget to do that if the roboticists are waiting for something!
+				Some nodes don't show up at all until you've found the right technology. Where you might find it is best left unwritten.
 
 				<h2>Destructive Analyser</h2>
 				This is the source of all technology. Whenever you put a handheld object in it, it analyses it and determines what sort of technological advancements you can discover from it. If the technology of the object is equal or higher then your current knowledge,

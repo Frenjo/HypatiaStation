@@ -4,10 +4,12 @@
 
 // Stun
 /datum/design/mechfab/equipment/weapon/taser
+	req_tech = alist(/decl/tech/combat = 2)
 	materials = alist(/decl/material/steel = 5 MATERIAL_SHEETS)
 	build_path = /obj/item/mecha_equipment/weapon/energy/taser
 
 /datum/design/mechfab/equipment/weapon/disabler
+	req_tech = alist(/decl/tech/combat = 2)
 	materials = alist(/decl/material/steel = 5 MATERIAL_SHEETS)
 	build_path = /obj/item/mecha_equipment/weapon/energy/disabler
 

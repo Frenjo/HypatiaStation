@@ -12,6 +12,9 @@ Note: Must be placed west/left of and R&D console to function.
 	icon_state = "protolathe"
 	atom_flags = ATOM_FLAG_OPEN_CONTAINER
 
+	build_type = DESIGN_TYPE_PROTOLATHE
+	build_animation = "protolathe_n"
+
 /obj/machinery/r_n_d/protolathe/initialise()
 	add_component(/datum/component/material_container, list(
 		/decl/material/iron, /decl/material/steel, /decl/material/plastic, /decl/material/glass,
@@ -44,13 +47,8 @@ Note: Must be placed west/left of and R&D console to function.
 	container.set_max_capacity(total_rating * 75000)
 
 /obj/machinery/r_n_d/protolathe/on_panel_toggled(mob/user)
-	if(panel_open)
-		if(isnotnull(linked_console))
-			linked_console.linked_lathe = null
-			linked_console = null
-		icon_state = "protolathe_t"
-	else
-		icon_state = "protolathe"
+	. = ..()
+	icon_state = panel_open ? "protolathe_t" : "protolathe"
 
 /obj/machinery/r_n_d/protolathe/attack_by(obj/item/I, mob/user)
 	if(..())
@@ -90,5 +88,6 @@ Note: Must be placed west/left of and R&D console to function.
 	busy = FALSE
 	remove_overlay("protolathe_[sheets.material.icon_prefix]")
 
-	updateUsrDialog()
+	build_next() // The queue might have been waiting for these.
+	update_console()
 	return TRUE

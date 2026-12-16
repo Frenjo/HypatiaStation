@@ -84,10 +84,10 @@
 /datum/design/autolathe/bucket
 	name = "Bucket"
 	materials = alist(/decl/material/plastic = 0.5 MATERIAL_SHEETS)
-	build_type = /obj/item/reagent_holder/glass/bucket
+	build_path = /obj/item/reagent_holder/glass/bucket
 
 /datum/design/autolathe/rcd
 	name = "Rapid Construction Device"
 	materials = alist(/decl/material/steel = 25 MATERIAL_SHEETS)
-	build_type = /obj/item/rcd
+	build_path = /obj/item/rcd
 	hidden = TRUE

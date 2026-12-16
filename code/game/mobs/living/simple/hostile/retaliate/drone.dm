@@ -201,57 +201,25 @@
 			O = new /obj/item/stack/sheet/plasteel(loc)
 			step_to(O, GET_TURF(pick(view(7, src))))
 
-		//also drop dummy circuit boards deconstructable for research (loot)
-		var/obj/item/circuitboard/C = new /obj/item/circuitboard(loc)
-
-		//spawn 1-4 boards of a random type
-		var/spawnees = 0
-		var/num_boards = rand(1,4)
-		var/list/options = list(1,2,4,8,16,32,64,128,256, 512)
-		for(var/i = 0, i < num_boards, i++)
-			var/chosen = pick(options)
-			options.Remove(options.Find(chosen))
-			spawnees |= chosen
-
-		if(spawnees & 1)
-			C.name = "circuit board (drone CPU motherboard)"
-			C.origin_tech = alist(/decl/tech/programming = rand(3, 6))
-
-		if(spawnees & 2)
-			C.name = "circuit board (drone neural interface)"
-			C.origin_tech = alist(/decl/tech/biotech = rand(3, 6))
-
-		if(spawnees & 4)
-			C.name = "circuit board (drone suspension processor)"
-			C.origin_tech = alist(/decl/tech/magnets = rand(3, 6))
-
-		if(spawnees & 8)
-			C.name = "circuit board (drone shielding controller)"
-			C.origin_tech = alist(/decl/tech/bluespace = rand(3, 6))
-
-		if(spawnees & 16)
-			C.name = "circuit board (drone power capacitor)"
-			C.origin_tech = alist(/decl/tech/power_storage = rand(3, 6))
-
-		if(spawnees & 32)
-			C.name = "circuit board (drone hull reinforcer)"
-			C.origin_tech = alist(/decl/tech/materials = rand(3, 6))
-
-		if(spawnees & 64)
-			C.name = "circuit board (drone auto-repair system)"
-			C.origin_tech = alist(/decl/tech/engineering = rand(3, 6))
-
-		if(spawnees & 128)
-			C.name = "circuit board (drone plasma overcharge counter)"
-			C.origin_tech = alist(/decl/tech/plasma = rand(3, 6))
-
-		if(spawnees & 256)
-			C.name = "circuit board (drone targeting circuit)"
-			C.origin_tech = alist(/decl/tech/combat = rand(3, 6))
-
-		if(spawnees & 512)
-			C.name = "circuit board (corrupted drone morality core)"
-			C.origin_tech = alist(/decl/tech/syndicate = rand(3, 6))
+		// Also drops 1 to 4 different dummy circuit boards, which can be deconstructed for research.
+		var/list/board_types = list( // The name of each board = the tech that it gives.
+			"drone CPU motherboard" = /decl/tech/programming,
+			"drone neural interface" = /decl/tech/biotech,
+			"drone suspension processor" = /decl/tech/magnets,
+			"drone shielding controller" = /decl/tech/bluespace,
+			"drone power capacitor" = /decl/tech/power_storage,
+			"drone hull reinforcer" = /decl/tech/materials,
+			"drone auto-repair system" = /decl/tech/engineering,
+			"drone plasma overcharge counter" = /decl/tech/plasma,
+			"drone targeting circuit" = /decl/tech/combat,
+			"corrupted drone morality core" = /decl/tech/syndicate
+		)
+		for(var/i in 1 to rand(1, 4))
+			var/board_name = pick(board_types)
+			var/obj/item/circuitboard/board = new /obj/item/circuitboard(loc)
+			board.name = "circuit board ([board_name])"
+			board.origin_tech = alist(board_types[board_name] = rand(3, 6))
+			board_types.Remove(board_name)
 
 	return ..()
 

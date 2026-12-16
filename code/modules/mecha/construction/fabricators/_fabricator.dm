@@ -37,12 +37,11 @@
 /obj/machinery/robotics_fabricator/initialise()
 	. = ..()
 	add_component(/datum/component/material_container, accepted_materials)
-	files = new /datum/research(src) // Sets up the research data holder.
+	files = new /datum/research() // Sets up the research data holder.
 
 /obj/machinery/robotics_fabricator/Destroy()
 	QDEL_NULL(files)
-	QDEL_NULL(being_built)
-	QDEL_LIST(queue)
+	being_built = null // The designs are shared by every machine, so they can't be deleted here.
 	queue.Cut()
 	part_sets.Cut()
 	return ..()
@@ -124,14 +123,20 @@
 		if(1)
 			visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"No records in User DB.\"")
 
+// Returns every known design in the provided part set that this can build.
+/obj/machinery/robotics_fabricator/proc/get_part_set_designs(set_name)
+	RETURN_TYPE(/list/datum/design)
+
+	. = list()
+	for(var/design_type in files.known_designs)
+		var/datum/design/D = files.get_design(design_type, design_flag)
+		if(set_name in D?.categories)
+			. += D
+
 /obj/machinery/robotics_fabricator/proc/output_parts_list(set_name)
 	. = ""
-	for_no_type_check(var/datum/design/D, files.known_designs)
-		if(D.build_type & design_flag)
-			for(var/category in D.categories)
-				if(category != set_name)
-					continue
-				. += "<div class='part'>[output_part_info(D)]<br>\[[has_materials(D) ? "<a href='byond://?src=\ref[src];part=[D.type]'>Build</a> | " : null]<a href='byond://?src=\ref[src];add_to_queue=[D.type]'>Add to queue</a>\]\[<a href='byond://?src=\ref[src];part_desc=[D.type]'>?</a>\]</div>"
+	for_no_type_check(var/datum/design/D, get_part_set_designs(set_name))
+		. += "<div class='part'>[output_part_info(D)]<br>\[[has_materials(D) ? "<a href='byond://?src=\ref[src];part=[D.type]'>Build</a> | " : null]<a href='byond://?src=\ref[src];add_to_queue=[D.type]'>Add to queue</a>\]\[<a href='byond://?src=\ref[src];part_desc=[D.type]'>?</a>\]</div>"
 
 /obj/machinery/robotics_fabricator/proc/output_part_info(datum/design/D)
 	var/obj/part = D.build_path
@@ -147,7 +152,7 @@
 
 /obj/machinery/robotics_fabricator/proc/output_available_resources()
 	GET_COMPONENT(container, /datum/component/material_container)
-	var/alist/materials = container.get_all_materials()
+	var/list/materials = container.get_all_materials()
 	for_no_type_check_assoc(var/decl/material/material_type, material_amount, materials)
 		. += "<span class=\"res_name\"><font color='[material_type::colour_code]'>[material_type::name]:</font></span> [material_amount]cm<sup>3</sup>"
 		if(material_amount > 0)
@@ -185,12 +190,8 @@
 
 /obj/machinery/robotics_fabricator/proc/add_part_set_to_queue(set_name)
 	if(set_name in part_sets)
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			if(D.build_type & design_flag)
-				for(var/category in D.categories)
-					if(category != set_name)
-						continue
-					add_to_queue(D)
+		for_no_type_check(var/datum/design/D, get_part_set_designs(set_name))
+			add_to_queue(D)
 
 /obj/machinery/robotics_fabricator/proc/add_to_queue(datum/design/D)
 	if(!istype(queue))
@@ -245,17 +246,17 @@
 /obj/machinery/robotics_fabricator/proc/update_tech()
 	if(isnull(files))
 		return
-	for_no_type_check(var/decl/tech/T, files.known_tech)
-		if(T?.level > 1)
+	for(var/tech_type, tech_level in files.tech_levels)
+		if(tech_level > 1)
 			var/diff
-			switch(T.type) //bad, bad formulas
+			switch(tech_type) //bad, bad formulas
 				if(/decl/tech/materials)
 					var/pmat = 0//Calculations to make up for the fact that these parts and tech modify the same thing
 					for(var/obj/item/stock_part/micro_laser/Ml in component_parts)
 						pmat += Ml.rating
 					if(pmat >= 1)
 						pmat -= 1//So the equations don't have to be reworked, upgrading a single part from T1 to T2 is == to 1 tech level
-					diff = round(initial(resource_coeff) - (initial(resource_coeff) * (T.level + pmat)) / 25, 0.01)
+					diff = round(initial(resource_coeff) - (initial(resource_coeff) * (tech_level + pmat)) / 25, 0.01)
 					if(resource_coeff != diff)
 						resource_coeff = diff
 						. += "Production efficiency increased.<br>"
@@ -265,11 +266,12 @@
 						ptime += Ma.rating
 					if(ptime >= 2)
 						ptime -= 2
-					diff = round(initial(time_coeff) - (initial(time_coeff) * (T.level + ptime)) / 25, 0.1)
+					diff = round(initial(time_coeff) - (initial(time_coeff) * (tech_level + ptime)) / 25, 0.1)
 					if(time_coeff != diff)
 						time_coeff = diff
 						. += "Production routines updated.<br>"
 
+// Copies research from every networked R&D console in the same area. This doesn't use the R&D servers.
 /obj/machinery/robotics_fabricator/proc/sync(silent = null)
 	if(!silent)
 		temp = "Updating local R&D database..."
@@ -282,12 +284,8 @@
 			continue
 		found++
 		var/existing_designs = length(files.known_designs)
-		for_no_type_check(var/decl/tech/T, RDC.files.known_tech)
-			files.AddTech2Known(T)
-		for_no_type_check(var/datum/design/D, RDC.files.known_designs)
-			files.AddDesign2Known(D)
-		files.refresh_research()
-		var/i = existing_designs - length(files.known_designs)
+		files.copy_from(RDC.files)
+		var/i = length(files.known_designs) - existing_designs
 		var/tech_output = update_tech()
 		if(!silent)
 			temp = "Processed [i] equipment designs.<br>"
@@ -295,12 +293,12 @@
 			temp += "<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>"
 			updateUsrDialog()
 		if(i || tech_output)
-			visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Successfully synchronized with R&D server. New data processed.\"")
+			visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Successfully synchronised with an R&D console. New data processed.\"")
 	if(found == 0)
-		temp = "Couldn't contact R&D server.<br>"
+		temp = "Couldn't find a networked R&D console in this area.<br>"
 		temp += "<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>"
 		updateUsrDialog()
-		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Error! Couldn't connect to R&D server.\"")
+		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Error! Couldn't find a networked R&D console in this area.\"")
 
 /obj/machinery/robotics_fabricator/attack_hand(mob/user)
 	var/dat, left_part
@@ -323,7 +321,7 @@
 		switch(screen)
 			if("main")
 				left_part = output_available_resources()+"<hr>"
-				left_part += "<a href='byond://?src=\ref[src];sync=1'>Sync with R&D servers</a><hr>"
+				left_part += "<a href='byond://?src=\ref[src];sync=1'>Sync with R&D consoles</a><hr>"
 				for(var/part_set in part_sets)
 					if(isnotnull(part_sets[part_set]) && !files.show_hidden_designs) // Only show hidden sets if they're available for printing.
 						continue
@@ -376,23 +374,15 @@
 				screen = "parts"
 
 	else if(topic.has("part"))
-		var/path = topic.get_path("part")
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			if(D.build_type & design_flag)
-				if(D.type == path)
-					if(!processing_queue)
-						build_part(D)
-					else
-						add_to_queue(D)
-					break
+		var/datum/design/D = files.get_design(topic.get_path("part"), design_flag)
+		if(isnotnull(D))
+			if(!processing_queue)
+				build_part(D)
+			else
+				add_to_queue(D)
 
 	else if(topic.has("add_to_queue"))
-		var/path = topic.get_path("add_to_queue")
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			if(D.build_type & design_flag)
-				if(D.type == path)
-					add_to_queue(D)
-					break
+		add_to_queue(files.get_design(topic.get_path("add_to_queue"), design_flag))
 		return update_queue_on_page()
 
 	else if(topic.has("remove_from_queue"))
@@ -435,16 +425,13 @@
 		return update_queue_on_page()
 
 	else if(topic.has("part_desc"))
-		var/path = topic.get_path("part_desc")
-		for_no_type_check(var/datum/design/D, files.known_designs)
-			if(D.build_type & design_flag)
-				if(D.type == path)
-					var/obj/part = D.build_path
-					temp = {"<h1>[initial(part.name)] description:</h1>
-								[initial(part.desc)]<br>
-								<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>
-							"}
-					break
+		var/datum/design/D = files.get_design(topic.get_path("part_desc"), design_flag)
+		if(isnotnull(D))
+			var/obj/part = D.build_path
+			temp = {"<h1>[initial(part.name)] description:</h1>
+						[initial(part.desc)]<br>
+						<a href='byond://?src=\ref[src];clear_temp=1'>Return</a>
+					"}
 
 	else if(topic.has("remove_mat") && topic.has("material"))
 		var/decl/material/material_type = topic.get_path("material")

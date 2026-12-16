@@ -9,10 +9,13 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 	icon_state = "circuit_imprinter"
 	atom_flags = ATOM_FLAG_OPEN_CONTAINER
 
+	build_type = DESIGN_TYPE_IMPRINTER
+	build_animation = "circuit_imprinter_ani"
+
 /obj/machinery/r_n_d/circuit_imprinter/initialise()
 	add_component(/datum/component/material_container, list(
-		/decl/material/plastic, /decl/material/glass, /decl/material/gold, /decl/material/diamond,
-		/decl/material/uranium
+		/decl/material/plastic, /decl/material/glass, /decl/material/silver, /decl/material/gold,
+		/decl/material/diamond, /decl/material/uranium, /decl/material/plasma
 	), FALSE)
 	. = ..()
 
@@ -46,13 +49,8 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 	return
 
 /obj/machinery/r_n_d/circuit_imprinter/on_panel_toggled(mob/user)
-	if(panel_open)
-		if(isnotnull(linked_console))
-			linked_console.linked_imprinter = null
-			linked_console = null
-		icon_state = "circuit_imprinter_t"
-	else
-		icon_state = "circuit_imprinter"
+	. = ..()
+	icon_state = panel_open ? "circuit_imprinter_t" : "circuit_imprinter"
 
 /obj/machinery/r_n_d/circuit_imprinter/attack_by(obj/item/I, mob/user)
 	if(..())
@@ -90,5 +88,6 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 		to_chat(user, SPAN_WARNING("You fail to insert the [sheets.name] into \the [src]."))
 	busy = FALSE
 
-	updateUsrDialog()
+	build_next() // The queue might have been waiting for these.
+	update_console()
 	return TRUE
