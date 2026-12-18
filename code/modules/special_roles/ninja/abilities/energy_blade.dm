@@ -4,36 +4,38 @@
 ===========================================================================================
 */
 
-//Summons a blade of energy in active hand.
-/obj/item/clothing/suit/space/ninja/proc/ninjablade()
-	set name = "Energy Blade (500E)"
-	set desc = "Create a focused beam of energy in your active hand."
-	set category = "Ninja Ability"
-	set popup_menu = 0
+// Creates a blade of energy in the ninja's active hand.
+/datum/action/ninja/ability/energy_blade
+	name = "Energy Blade"
+	button_icon_state = "energy_blade"
+	energy_cost = 500
 
-	var/C = 50
-	if(!ninjacost(C)) //Same spawn cost but higher upkeep cost
-		var/mob/living/carbon/human/U = affecting
-		if(!kamikaze)
-			if(!U.get_active_hand() && !istype(U.get_inactive_hand(), /obj/item/melee/energy/blade))
-				var/obj/item/melee/energy/blade/W = new()
-				spark_system.start()
-				playsound(U.loc, "sparks", 50, 1)
-				U.put_in_hands(W)
-				cell.use(C * 10)
-			else
-				to_chat(U, SPAN_WARNING("You can only summon one blade. Try dropping an item first."))
-		else	//Else you can run around with TWO energy blades. I don't know why you'd want to but cool factor remains.
-			if(!U.get_active_hand())
-				var/obj/item/melee/energy/blade/W = new()
-				U.put_in_hands(W)
-			if(!U.get_inactive_hand())
-				var/obj/item/melee/energy/blade/W = new()
-				U.put_in_inactive_hand(W)
-			spark_system.start()
-			playsound(U.loc, "sparks", 50, 1)
-			COOLDOWN_START(src, suit_cooldown, 1 SECOND)
-	return
+/datum/action/ninja/ability/energy_blade/use_ability(obj/item/clothing/suit/space/ninja/suit, mob/living/carbon/human/ninja, atom/chosen)
+	if(isnotnull(ninja.get_active_hand()) || istype(ninja.get_inactive_hand(), /obj/item/melee/energy/blade))
+		to_chat(ninja, SPAN_WARNING("You can only summon one blade. Try dropping an item first."))
+		return FALSE
+
+	ninja.put_in_hands(new /obj/item/melee/energy/blade())
+	suit.spark_system.start()
+	playsound(ninja.loc, "sparks", 50, 1)
+	return TRUE
+
+// In kamikaze mode you can run around with TWO energy blades. I don't know why you'd want to but cool factor remains.
+/datum/action/ninja/ability/energy_blade/kamikaze
+	cooldown = 1 SECOND
+
+/datum/action/ninja/ability/energy_blade/kamikaze/use_ability(obj/item/clothing/suit/space/ninja/suit, mob/living/carbon/human/ninja, atom/chosen)
+	if(isnull(ninja.get_active_hand()))
+		ninja.put_in_active_hand(new /obj/item/melee/energy/blade())
+	if(isnull(ninja.get_inactive_hand()))
+		ninja.put_in_inactive_hand(new /obj/item/melee/energy/blade())
+	suit.spark_system.start()
+	playsound(ninja.loc, "sparks", 50, 1)
+	return TRUE
+
+// These need the energy to be there but they don't use it.
+/datum/action/ninja/ability/energy_blade/kamikaze/pay_costs(obj/item/clothing/suit/space/ninja/suit)
+	COOLDOWN_START(suit, suit_cooldown, cooldown)
 
 //=======//BLADE CHECK//=======//
 

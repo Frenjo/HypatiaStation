@@ -5,18 +5,24 @@
 The suit's built-in computer.
 */
 
-//=======//SUIT VERBS//=======//
+//=======//SUIT ACTION//=======//
 
-/obj/item/clothing/suit/space/ninja/proc/spideros()
-	set name = "Display SpiderOS"
-	set desc = "Utilize built-in computer system."
-	set category = "Ninja Equip"
+/datum/action/ninja/spideros
+	name = "SpiderOS"
+	button_icon_state = "spideros"
 
-	if(controller == NINJA_WEARER_CONTROL && !suit_busy && !kamikaze)
-		display_spideros()
-	else
-		to_chat(affecting, SPAN_WARNING("The interface is locked!"))
-	return
+/datum/action/ninja/spideros/get_problem()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	if(suit.controller != NINJA_WEARER_CONTROL || suit.suit_busy)
+		return "The interface is locked!"
+	return null
+
+/datum/action/ninja/spideros/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	suit.display_spideros()
 
 //=======//SPIDEROS PROC//=======//
 
@@ -151,7 +157,7 @@ The suit's built-in computer.
 					<h5>The reason they (you) are here:</h5>
 					Space ninjas are renowned throughout the known controlled space as fearless spies, infiltrators, and assassins. They are sent on missions of varying nature by NanoTrasen, the Syndicate, and other shady organisations and people. To hire a space ninja means serious business.
 					<h5>Their playstyle:</h5>
-					A mix of traitor, changeling, and wizard. Ninjas rely on energy, or electricity to be precise, to keep their suits running (when out of energy, a suit hibernates). Suits gain energy from objects or creatures that contain electrical charge. APCs, cell batteries, rechargers, SMES batteries, cyborgs, mechs, and exposed wires are currently supported. Through energy ninjas gain access to special powers--while all powers are tied to the ninja suit, the most useful of them are verb activated--to help them in their mission.<br>It is a constant struggle for a ninja to remain hidden long enough to recharge the suit and accomplish their objective; despite their arsenal of abilities, ninjas can die like any other. Unlike wizards, ninjas do not possess good crowd control and are typically forced to play more subdued in order to achieve their goals. Some of their abilities are specifically designed to confuse and disorient others.<br>With that said, it should be perfectly possible to completely flip the fuck out and rampage as a ninja.
+					A mix of traitor, changeling, and wizard. Ninjas rely on energy, or electricity to be precise, to keep their suits running (when out of energy, a suit hibernates). Suits gain energy from objects or creatures that contain electrical charge. APCs, cell batteries, rechargers, SMES batteries, cyborgs, mechs, and exposed wires are currently supported. Through energy ninjas gain access to special powers--while all powers are tied to the ninja suit, the most useful of them are activated by the buttons at the top of your screen--to help them in their mission.<br>It is a constant struggle for a ninja to remain hidden long enough to recharge the suit and accomplish their objective; despite their arsenal of abilities, ninjas can die like any other. Unlike wizards, ninjas do not possess good crowd control and are typically forced to play more subdued in order to achieve their goals. Some of their abilities are specifically designed to confuse and disorient others.<br>With that said, it should be perfectly possible to completely flip the fuck out and rampage as a ninja.
 					<h5>Their powers:</h5>
 					There are two primary types: Equipment and Abilties. Passive effect are always on. Active effect must be turned on and remain active only when there is energy to do so. Ability costs are listed next to them.
 					<b>Equipment</b>: cannot be tracked by AI (passive), faster speed (passive), stealth (active), vision switch (passive if toggled), voice masking (passive), SpiderOS (passive if toggled), energy drain (passive if toggled).
@@ -164,17 +170,17 @@ The suit's built-in computer.
 					</ul>
 					<b>Abilities</b>:
 					<ul>
-					<li>*<b>Phase Shift</b> (<i>400E</i>) is a unique power in that it can be used for both defense and offense. It takes you to any turf in view, but cannot be used on walls. It is possible to teleport with a target, provided you grab them before teleporting.</li>
+					<li>*<b>Phase Shift</b> (<i>400E</i>) is a unique power in that it can be used for both defense and offense. It takes you to any turf in view, but cannot be used on walls. It is possible to teleport with a target, provided you grab them before teleporting. Press its button and then click where you want to go with an empty hand.</li>
 					<li>*<b>Energy Blade</b> (<i>500E</i>) is a highly effective weapon. It is summoned directly to the ninja's hand and can also function as an EMAG for certain objects (doors/lockers/etc). You may also use it to cut through walls and disabled doors. Experiment! The blade will crit humans in two hits. This item cannot be placed in containers and when dropped or thrown disappears. Having an energy blade drains more power from the battery each tick.</li>
 					<li>*<b>EM Pulse</b> (<i>2000E</i>) is a highly useful ability that will create an electromagnetic shockwave around the ninja, disabling technology whenever possible. If used properly it can render a security force effectively useless. Of course, getting beat up with a toolbox is not accounted for.</li>
 					<li>*<b>Energy Star</b> (<i>800E</i>) is a ninja star made of green energy AND coated in poison. It works by picking a random living target within range and can be spammed to great effect in incapacitating foes. Just remember that the poison used is also used by the Xeno Hivemind (and will have no effect on them).</li>
-					<li>*<b>Energy Net</b> (<i>7000E</i>) is a non-lethal solution to incapacitating humanoids. The net is made of non-harmful phase energy and will halt movement as long as it remains in effect--it can be destroyed. If the net is not destroyed, after a certain time it will teleport the target to a holding facility for the Spider Clan and then vanish. You will be notified if the net fails or succeeds in capturing a target in this manner. Combine with energy stars or stripping to ensure success. Abduction never looked this leet.</li>
+					<li>*<b>Energy Net</b> (<i>7000E</i>) is a non-lethal solution to incapacitating humanoids. The net is made of non-harmful phase energy and will halt movement as long as it remains in effect--it can be destroyed. If the net is not destroyed, after a certain time it will teleport the target to a holding facility for the Spider Clan and then vanish. You will be notified if the net fails or succeeds in capturing a target in this manner. Combine with energy stars or stripping to ensure success. Abduction never looked this leet. Press its button and then click your target with an empty hand.</li>
 					<li>*<b>Adrenaline Boost</b> (<i>1 E. Boost/3</i>) recovers the user from stun, weakness, and paralysis. Also injects 20 units of radium into the bloodstream.</li>
 					<li>*<b>Smoke Bomb</b> (<i>1 Sm.Bomb/10</i>) is a weak but potentially useful ability. It creates harmful smoke and can be used in tandem with other powers to confuse enemies.</li>
 					<li>*<b>???</b>: unleash the <b>True Ultimate Power!</b></li>
 					<h4>IMPORTANT:</h4>
 					<ul>
-					<li>*Make sure to toggle Special Interaction from the Ninja Equipment menu to interact differently with certain objects.</li>
+					<li>*Make sure to press the Toggle Interaction button to interact differently with certain objects.</li>
 					<li>*Your starting power cell can be replaced if you find one with higher maximum energy capacity by clicking on your suit with the higher capacity cell.</li>
 					<li>*Conserve your energy. Without it, you are very vulnerable.</li>
 					<li>*Death before dishonour. If you die while the suit is active, it will explode and leave nothing behind.</li>
@@ -223,8 +229,8 @@ The suit's built-in computer.
 		if(6)
 			dat += "<h4><img src=sos_6.png> Activate Abilities:</h4>"
 			dat += "<ul>"
-			for(var/ability_name in ai_abilities)
-				dat += "<li><a href='byond://?src=\ref[src];choice=Trigger Ability;name=[ability_name]'><img src=sos_13.png> [ability_name]</a></li>"
+			for(var/datum/action/ninja/ability/ability in actions)
+				dat += "<li><a href='byond://?src=\ref[src];choice=Trigger Ability;ability=\ref[ability]'><img src=sos_13.png> [ability.get_button_name()]</a></li>"
 			dat += "</ul>"
 		if(7)
 			dat += "<h4><img src=sos_4.png> Research Stored:</h4>"
@@ -325,31 +331,9 @@ The suit's built-in computer.
 				to_chat(U, "You feel a tiny prick and a sudden rush of substance in to your veins.")
 
 		if("Trigger Ability")
-			var/ability_name = href_list["name"]
-			var/ability_proc = ai_abilities[ability_name]
-			if(isnull(ability_proc))
-				return
-			var/proc_arguments//What arguments to later pass to the proc, if any.
-			var/list/targets = list() // To later check for.
-			var/safety = 0//To later make sure we're triggering the proc when needed.
-			switch(ability_proc)//Special case.
-				if(/obj/item/clothing/suit/space/ninja/proc/ninjashift)
-					safety = 1
-					for(var/turf/T in oview(5,loc))
-						targets.Add(T)
-				if(/obj/item/clothing/suit/space/ninja/proc/ninjanet)
-					safety = 1
-					for(var/mob/living/carbon/M in oview(5,loc))
-						targets.Add(M)
-			if(length(targets))//Let's create an argument for the proc if needed.
-				proc_arguments = pick(targets)
-				safety = 0
-			if(!safety)
-				to_chat(A, "You trigger [ability_name].")
-				to_chat(U, "[ability_name] suddenly triggered!")
-				call(src, ability_proc)(proc_arguments)
-			else
-				to_chat(A, "There are no potential [ability_proc == /obj/item/clothing/suit/space/ninja/proc/ninjashift ? "destinations" : "targets"] in view.")
+			var/datum/action/ninja/ability/ability = locate(href_list["ability"]) in actions
+			if(istype(ability))
+				ability.trigger_remotely(A)
 
 		if("Unlock Kamikaze")
 			if(input(U)== "Divine Wind")
@@ -369,7 +353,8 @@ The suit's built-in computer.
 								if(3)
 									grant_kamikaze(U)//Give them verbs and change variables as necessary.
 									U.regenerate_icons()//Update their clothing.
-									ninjablade()//Summon two energy blades.
+									var/datum/action/ninja/ability/energy_blade/kamikaze/blades = locate() in actions
+									blades?.activate() // Summon two energy blades.
 									message_admins(SPAN_INFO("[key_name_admin(U)] used KAMIKAZE mode."))//Let the admins know.
 									suit_busy = FALSE
 									return

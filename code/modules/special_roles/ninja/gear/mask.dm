@@ -17,20 +17,68 @@
 	var/datum/ninja_vision/ninja_vision
 	var/list/datum/ninja_vision/ninja_visions
 
+	/// The actions that the wearer currently has, see ninja_actions.dm.
+	var/list/datum/action/ninja/actions = null
+
 /obj/item/clothing/mask/gas/voice/ninja/New()
 	. = ..()
 	ninja_visions = list(new /datum/ninja_vision/scouter(), new /datum/ninja_vision/nvg(), new /datum/ninja_vision/thermal(), new /datum/ninja_vision/meson())
 	ninja_vision = ninja_visions[1]
-	verbs.Add(/obj/item/clothing/mask/gas/voice/ninja/proc/togglev)
-	verbs.Add(/obj/item/clothing/mask/gas/voice/ninja/proc/switchm)
 
-/obj/item/clothing/mask/gas/voice/ninja/proc/togglev()
-	set name = "Toggle Voice"
-	set desc = "Toggles the voice synthesizer on or off."
-	set category = "Ninja Equip"
+/obj/item/clothing/mask/gas/voice/ninja/Destroy()
+	remove_actions()
+	return ..()
 
-	var/mob/U = loc//Can't toggle voice when you're not wearing the mask.
+//=======//ACTIONS//=======//
+
+/obj/item/clothing/mask/gas/voice/ninja/grant_actions(mob/living/carbon/wearer)
+	remove_actions(wearer)
+	if(!istype(wearer) || wearer.wear_mask != src)
+		return
+
+	actions = list(new /datum/action/ninja/voice(src), new /datum/action/ninja/vision(src))
+	for_no_type_check(var/datum/action/ninja/action, actions)
+		action.grant(wearer, FALSE)
+	wearer.update_action_buttons()
+
+/obj/item/clothing/mask/gas/voice/ninja/remove_actions(mob/living/wearer)
+	QDEL_LIST(actions)
+	actions = null
+
+/datum/action/ninja/voice
+	name = "Toggle Voice"
+	button_icon_state = "voice"
+
+/datum/action/ninja/voice/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/item/clothing/mask/gas/voice/ninja/mask = target
+	mask.toggle_voice(owner)
+
+/datum/action/ninja/vision
+	name = "Switch Vision"
+	button_icon_state = "vision"
+
+/datum/action/ninja/vision/get_button_name()
+	var/obj/item/clothing/mask/gas/voice/ninja/mask = target
+	return "[name] ([mask.ninja_vision.mode])"
+
+/datum/action/ninja/vision/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/item/clothing/mask/gas/voice/ninja/mask = target
+	mask.switch_vision(owner)
+
+//=======//VOICE AND VISION//=======//
+
+/obj/item/clothing/mask/gas/voice/ninja/proc/toggle_voice(mob/living/U)
+	set waitfor = FALSE
+
 	var/vchange = (alert("Would you like to synthesize a new name or turn off the voice synthesizer?",,"New Name","Turn Off"))
+	if(loc != U) // Can't toggle voice when you're not wearing the mask.
+		return
 	if(vchange=="New Name")
 		var/chance = rand(1,100)
 		switch(chance)
@@ -50,19 +98,14 @@
 	else
 		to_chat(U, "The voice synthesizer is [voice != "Unknown" ? "now" : "already"] deactivated.")
 		voice = "Unknown"
-	return
 
-/obj/item/clothing/mask/gas/voice/ninja/proc/switchm()
-	set name = "Switch Mode"
-	set desc = "Switches between Night Vision, Meson, or Thermal vision modes."
-	set category = "Ninja Equip"
-
+// Switches to the next vision mode.
+/obj/item/clothing/mask/gas/voice/ninja/proc/switch_vision(mob/living/user)
 	var/index = ninja_visions.Find(ninja_vision) + 1
 	if(index > length(ninja_visions))
 		index = 1
 	ninja_vision = ninja_visions[index]
-	var/mob/U = loc
-	to_chat(U, "Switching mode to <B>[ninja_vision.mode]</B>.")
+	to_chat(user, "Switching mode to <B>[ninja_vision.mode]</B>.")
 
 /obj/item/clothing/mask/gas/voice/ninja/get_examine_text()
 	. = ..()

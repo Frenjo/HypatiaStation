@@ -7,64 +7,170 @@ ________________________________________________________________________________
 The code that the abilities share. Each ability is in its own file in this folder.
 */
 
-//=======//SAFETY CHECK//=======//
+//=======//ABILITIES//=======//
+
+/datum/action/ninja/ability
+	/// How much energy this uses.
+	var/energy_cost = 0
+	/// How long it is until any ability can be used again, as they all share the suit's cooldown.
+	var/cooldown = 0
+	/// If using this uncloaks the ninja.
+	var/cancels_stealth = FALSE
+
+/datum/action/ninja/ability/get_button_name()
+	if(!energy_cost)
+		return name
+	if(energy_cost < 1000)
+		return "[name] ([energy_cost]E)"
+	return "[name] ([round(energy_cost / 1000)],[num2text(energy_cost % 1000, 3, 10)]E)"
+
+/datum/action/ninja/ability/get_problem()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	if(suit.affecting.stat || suit.affecting.incorporeal_move)
+		return "You must be conscious and solid to do this."
+	if(suit.cell.charge < energy_cost)
+		return "Not enough energy."
+	return null
+
+/datum/action/ninja/ability/trigger()
+	. = ..()
+	if(.)
+		pressed()
+
+// Called when the button is pressed, if the ability can be used.
+/datum/action/ninja/ability/proc/pressed()
+	activate()
 
 /*
-X is optional, tells the proc to check for specific stuff. C is also optional.
-All the procs here assume that the character is wearing the ninja suit if they are using the procs.
-They should, as I have made every effort for that to be the case.
-In the case that they are not, I imagine the game will run-time error like crazy.
-suit_cooldown is started by the abilities and blocks all of them until it's over. Some abilities have no cool down.
-*/
-/obj/item/clothing/suit/space/ninja/proc/ninjacost(energy_cost = 0, additional_cost = 0)
-	var/mob/living/carbon/human/U = affecting
-	if((U.stat || U.incorporeal_move) && additional_cost != NINJA_COST_CHECK_ADRENALINE)	//Will not return if user is using an adrenaline booster since you can use them when stat==1.
-		to_chat(U, SPAN_WARNING("You must be conscious and solid to do this."))	//It's not a problem of stat==2 since the ninja will explode anyway if they die, see self_destruct().
-		return 1
-	else if(energy_cost && cell.charge < energy_cost * 10)
-		to_chat(U, SPAN_WARNING("Not enough energy."))
-		return 1
-	switch(additional_cost)
-		if(NINJA_COST_CANCEL_STEALTH)
-			cancel_stealth()	//Get rid of it.
-		if(NINJA_COST_CHECK_SMOKES)
-			if(smoke_bombs <= 0)
-				to_chat(U, SPAN_WARNING("There are no more smoke bombs remaining."))
-				return 1
-		if(NINJA_COST_CHECK_ADRENALINE)
-			if(adrenaline_boosts <= 0)
-				to_chat(U, SPAN_WARNING("You do not have any more adrenaline boosters."))
-				return 1
-	return !COOLDOWN_FINISHED(src, suit_cooldown)
+ * activate()
+ *
+ * Uses the ability and pays for it, the chosen thing is only for abilities which need a target.
+ * Returns TRUE if it was used.
+ */
+/datum/action/ninja/ability/proc/activate(atom/chosen)
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	var/mob/living/carbon/human/ninja = suit.affecting
+	var/problem = get_problem()
+	if(isnotnull(problem))
+		to_chat(ninja, SPAN_WARNING(problem))
+		return FALSE
+	if(!COOLDOWN_FINISHED(suit, suit_cooldown))
+		return FALSE
 
-//=======//TELEPORT GRAB CHECK//=======//
+	if(cancels_stealth)
+		suit.cancel_stealth()
+	if(!use_ability(suit, ninja, chosen))
+		return FALSE
+	pay_costs(suit)
+	suit.update_actions()
+	return TRUE
 
-/obj/item/clothing/suit/space/ninja/proc/handle_teleport_grab(turf/T, mob/living/U)
-	var/turf/destination = locate(T.x + rand(-1, 1), T.y + rand(-1, 1), T.z)
-	if(istype(U.get_active_hand(), /obj/item/grab))//Handles grabbed persons.
-		var/obj/item/grab/G = U.get_active_hand()
-		G.affecting.forceMove(destination) //variation of position.
-	if(istype(U.get_inactive_hand(), /obj/item/grab))
-		var/obj/item/grab/G = U.get_inactive_hand()
-		G.affecting.forceMove(destination) //variation of position.
-	return
+// What the ability does. Returns TRUE if it worked, it's free if it didn't.
+/datum/action/ninja/ability/proc/use_ability(obj/item/clothing/suit/space/ninja/suit, mob/living/carbon/human/ninja, atom/chosen)
+	return FALSE
 
-//=======//GENERIC VERB MODIFIERS//=======//
+/datum/action/ninja/ability/proc/pay_costs(obj/item/clothing/suit/space/ninja/suit)
+	if(energy_cost)
+		suit.cell.use(energy_cost)
+	if(cooldown)
+		COOLDOWN_START(suit, suit_cooldown, cooldown)
 
-/obj/item/clothing/suit/space/ninja/proc/grant_ninja_verbs()
-	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjashift
-	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjasmoke
-	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjaboost
-	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjapulse
-	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjablade
-	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjastar
-	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjanet
+// Called when an AI in control of the suit triggers this.
+/datum/action/ninja/ability/proc/trigger_remotely(mob/living/silicon/ai/hacker, atom/chosen)
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	to_chat(hacker, "You trigger [name].")
+	to_chat(suit.affecting, "[name] suddenly triggered!")
+	activate(chosen)
 
-/obj/item/clothing/suit/space/ninja/proc/remove_ninja_verbs()
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjashift
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjasmoke
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjaboost
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjapulse
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjablade
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjastar
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjanet
+//=======//TARGETED ABILITIES//=======//
+
+/*
+ * These are turned on by their button and then used on whatever the ninja clicks with an empty hand.
+ * The click comes from the gloves, see /obj/item/clothing/gloves/ninja/Touch().
+ */
+/datum/action/ninja/ability/targeted
+	/// What the ninja is told when they press the button.
+	var/instructions = null
+	/// What the targets are called when an AI can't find any.
+	var/target_description = "targets"
+
+/datum/action/ninja/ability/targeted/Destroy()
+	if(is_active())
+		var/obj/item/clothing/suit/space/ninja/suit = target
+		suit.n_gloves.selected_ability = null
+	return ..()
+
+/datum/action/ninja/ability/targeted/is_active()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	return suit?.n_gloves?.selected_ability == src
+
+/datum/action/ninja/ability/targeted/trigger()
+	if(is_active()) // This can always be cancelled, even if it can't be used any more.
+		select(FALSE)
+		to_chat(owner, SPAN_INFO("You decide not to use [name]."))
+		return TRUE
+	return ..()
+
+/datum/action/ninja/ability/targeted/pressed()
+	select(TRUE)
+	to_chat(owner, SPAN_INFO("[instructions] Press the button again to cancel."))
+
+// Sets if this will be used on the next thing that the ninja clicks.
+/datum/action/ninja/ability/targeted/proc/select(selected)
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	suit.n_gloves.selected_ability = selected ? src : null
+	suit.update_actions()
+
+// Called when the ninja clicks something while this is turned on.
+/datum/action/ninja/ability/targeted/proc/click_on(atom/clicked)
+	var/atom/chosen = get_target(clicked)
+	if(isnull(chosen))
+		to_chat(owner, SPAN_WARNING("You cannot use [name] on that."))
+		return
+	if(activate(chosen))
+		select(FALSE)
+
+// Returns what the ability should be used on when the ninja clicks the provided thing, or null if it can't be.
+/datum/action/ninja/ability/targeted/proc/get_target(atom/clicked)
+	return null
+
+// Returns a list of things which an AI could use this on.
+/datum/action/ninja/ability/targeted/proc/get_nearby_targets()
+	return list()
+
+/datum/action/ninja/ability/targeted/trigger_remotely(mob/living/silicon/ai/hacker)
+	var/list/targets = get_nearby_targets()
+	if(!length(targets))
+		to_chat(hacker, "There are no potential [target_description] in view.")
+		return
+	..(hacker, pick(targets))
+
+//=======//TELEPORTING//=======//
+
+// Moves anybody that the ninja is grabbing to somewhere near the provided turf.
+/datum/action/ninja/ability/proc/teleport_grabbed(mob/living/carbon/human/ninja, turf/destination)
+	for(var/obj/item/grab/grab in list(ninja.get_active_hand(), ninja.get_inactive_hand()))
+		var/turf/nearby = locate(destination.x + rand(-1, 1), destination.y + rand(-1, 1), destination.z)
+		grab.affecting.forceMove(nearby || destination)
+
+// The effects for when the ninja disappears, the provided turf is where they left from.
+/datum/action/ninja/ability/proc/phase_out(mob/living/carbon/human/ninja, turf/origin, sound = "sparks")
+	set waitfor = FALSE
+
+	playsound(origin, sound, 50, 1)
+	anim(origin, ninja, 'icons/mob/mob.dmi', , "phaseout", , ninja.dir)
+
+// The effects for when the ninja appears again.
+/datum/action/ninja/ability/proc/phase_in(obj/item/clothing/suit/space/ninja/suit, mob/living/carbon/human/ninja, sound = "sparks")
+	set waitfor = FALSE
+
+	suit.spark_system.start()
+	playsound(ninja.loc, 'sound/effects/phasein.ogg', 25, 1)
+	playsound(ninja.loc, sound, 50, 1)
+	anim(ninja.loc, ninja, 'icons/mob/mob.dmi', , "phasein", , ninja.dir)
+
+// Shows the ninja appearing on a turf that they aren't on.
+/datum/action/ninja/ability/proc/show_afterimage(mob/living/carbon/human/ninja, turf/location)
+	set waitfor = FALSE
+
+	anim(location, ninja, 'icons/mob/mob.dmi', , "phasein", , ninja.dir)

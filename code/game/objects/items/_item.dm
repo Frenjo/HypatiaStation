@@ -252,10 +252,21 @@
 	loc = user
 	layer_to_hud()
 
-	if(isnotnull(action_type) && isliving(user))
-		if(isnull(action))
-			action = new action_type(src)
-		action.grant(user)
+	if(isliving(user))
+		grant_actions(user)
+
+// Gives this item's actions to whoever just picked it up or put it on.
+/obj/item/proc/grant_actions(mob/living/user)
+	if(isnull(action_type))
+		return
+	if(isnull(action))
+		action = new action_type(src)
+	action.grant(user)
+
+// Takes this item's actions away again, called when it leaves the user.
+/obj/item/proc/remove_actions(mob/living/user)
+	if(action?.owner == user)
+		action.remove()
 
 //the mob M is attempting to equip this item into the slot passed through as 'slot'. Return TRUE if it can do this and FALSE if it can't.
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.

@@ -3,46 +3,28 @@
 <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<KAMIKAZE MODE>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 ===========================================================================================
 Or otherwise known as anime mode. Which also happens to be ridiculously powerful.
+This swaps some of the ninja's actions for others, see get_action_types().
 */
 
-//=======//KAMIKAZE VERBS//=======//
-
 /obj/item/clothing/suit/space/ninja/proc/grant_kamikaze(mob/living/carbon/U)
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjashift
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjanet
-	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjaslayer
-	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjawalk
-	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjamirage
-
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/stealth
-
 	kamikaze = TRUE
 
 	update_worn_icon()
-	if(n_gloves)
-		n_gloves.candrain = 0
-		n_gloves.draining = 0
-		n_gloves.verbs -= /obj/item/clothing/gloves/ninja/proc/toggled
-
+	if(isnotnull(n_gloves))
+		n_gloves.candrain = FALSE
+		n_gloves.draining = FALSE
 	cancel_stealth()
+	grant_actions(U)
 
 	CLOSE_BROWSER(U, "window=spideros")
 	to_chat(U, SPAN_WARNING("Do or Die, <b>LET'S ROCK!!</b>"))
 
 /obj/item/clothing/suit/space/ninja/proc/remove_kamikaze(mob/living/carbon/U)
-	if(kamikaze)
-		verbs += /obj/item/clothing/suit/space/ninja/proc/ninjashift
-		verbs += /obj/item/clothing/suit/space/ninja/proc/ninjapulse
-		verbs += /obj/item/clothing/suit/space/ninja/proc/ninjastar
-		verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjaslayer
-		verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjawalk
-		verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjamirage
+	if(!kamikaze)
+		return
 
-		verbs += /obj/item/clothing/suit/space/ninja/proc/stealth
-		if(n_gloves)
-			n_gloves.verbs -= /obj/item/clothing/gloves/ninja/proc/toggled
-
-		U.incorporeal_move = 0
-		kamikaze = FALSE
-		kamikaze_unlock_tracker = 0
-		to_chat(U, SPAN_INFO("Disengaging mode...<br>\black<b>CODE NAME</b>: \red <b>KAMIKAZE</b>"))
+	kamikaze = FALSE
+	kamikaze_unlock_tracker = 0
+	U.incorporeal_move = 0
+	grant_actions(U)
+	to_chat(U, SPAN_INFO("Disengaging mode...<br>\black<b>CODE NAME</b>: \red <b>KAMIKAZE</b>"))

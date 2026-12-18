@@ -8,8 +8,7 @@
 	if(!isitem(mover))
 		return
 	var/obj/item/item = mover
-	if(item.action?.owner == src)
-		item.action.remove()
+	item.remove_actions(src)
 
 //mob verbs are faster than object verbs. See above.
 /mob/living/point(atom/A as mob|obj|turf in view())

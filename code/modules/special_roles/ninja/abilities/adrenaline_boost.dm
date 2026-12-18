@@ -4,33 +4,45 @@
 ===========================================================================================
 */
 
-/*Wakes the user so they are able to do their thing. Also injects a decent dose of radium.
-Movement impairing would indicate drugs and the like.*/
-/obj/item/clothing/suit/space/ninja/proc/ninjaboost()
-	set name = "Adrenaline Boost"
-	set desc = "Inject a secret chemical that will counteract all movement-impairing effect."
-	set category = "Ninja Ability"
-	set popup_menu = 0
+/*
+ * Wakes the ninja up so they are able to do their thing. Also injects a decent dose of radium.
+ * This makes it technically possible to come back from crit, but Life() will knock them out again shortly afterwards.
+ */
+/datum/action/ninja/ability/adrenaline_boost
+	name = "Adrenaline Boost"
+	button_icon_state = "adrenaline_boost"
+	cooldown = 3 SECONDS
 
-	if(!ninjacost(0, NINJA_COST_CHECK_ADRENALINE))//Have to make sure stat is not counted for this ability.
-		var/mob/living/carbon/human/U = affecting
-		//Wouldn't need to track adrenaline boosters if there was a miracle injection to get rid of paralysis and the like instantly.
-		//For now, adrenaline boosters ARE the miracle injection. Well, radium, really.
-		U.SetParalysis(0)
-		U.SetWeakened(0)
-	/*
-	Due to lag, it was possible to adrenaline boost but remain helpless while life.dm resets player stat.
-	This lead to me and others spamming adrenaline boosters because they failed to kick in on time.
-	It's technically possible to come back from crit with this but it is very temporary.
-	Life.dm will kick the player back into unconsciosness the next process loop.
-	*/
-		U.stat = 0	//At least now you should be able to teleport away or shoot ninja stars.
-		spawn(30)	//Slight delay so the enemy does not immedietly know the ability was used. Due to lag, this often came before waking up.
-			U.say(pick("A CORNERED FOX IS MORE DANGEROUS THAN A JACKAL!", "HURT ME MOOORRREEE!", "IMPRESSIVE!"))
-		spawn(70)
-			reagents.reaction(U, 2)
-			reagents.trans_id_to(U, /datum/reagent/radium, adrenaline_inject_volume)
-			to_chat(U, SPAN_WARNING("You are beginning to feel the after-effect of the injection."))
-		adrenaline_boosts--
-		COOLDOWN_START(src, suit_cooldown, 3 SECONDS)
-	return
+/datum/action/ninja/ability/adrenaline_boost/get_button_name()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	return "[name] ([suit.adrenaline_boosts] left)"
+
+// The parent isn't called because this can be used while unconscious.
+/datum/action/ninja/ability/adrenaline_boost/get_problem()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	if(suit.adrenaline_boosts <= 0)
+		return "You do not have any more adrenaline boosters."
+	return null
+
+/datum/action/ninja/ability/adrenaline_boost/use_ability(obj/item/clothing/suit/space/ninja/suit, mob/living/carbon/human/ninja, atom/chosen)
+	ninja.SetParalysis(0)
+	ninja.SetWeakened(0)
+	ninja.stat = CONSCIOUS // Otherwise they'd be helpless until the next time that Life() is called.
+	suit.adrenaline_boosts--
+	show_after_effects(suit, ninja)
+	return TRUE
+
+/datum/action/ninja/ability/adrenaline_boost/proc/show_after_effects(obj/item/clothing/suit/space/ninja/suit, mob/living/carbon/human/ninja)
+	set waitfor = FALSE
+
+	sleep(3 SECONDS) // Slight delay so that the enemy doesn't immediately know that this was used.
+	if(GC_DESTROYED(suit) || GC_DESTROYED(ninja))
+		return
+	ninja.say(pick("A CORNERED FOX IS MORE DANGEROUS THAN A JACKAL!", "HURT ME MOOORRREEE!", "IMPRESSIVE!"))
+
+	sleep(4 SECONDS)
+	if(GC_DESTROYED(suit) || GC_DESTROYED(ninja))
+		return
+	suit.reagents.reaction(ninja, 2)
+	suit.reagents.trans_id_to(ninja, /datum/reagent/radium, suit.adrenaline_inject_volume)
+	to_chat(ninja, SPAN_WARNING("You are beginning to feel the after-effect of the injection."))

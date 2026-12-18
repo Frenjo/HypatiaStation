@@ -5,26 +5,27 @@
 Switching the suit on and off, and locking it onto the wearer.
 */
 
-//=======//SUIT VERBS//=======//
+//=======//SUIT ACTION//=======//
 
-// Verbs link to procs because verb-like procs have a bug which prevents their use if the arguments are not readily referenced.
+/datum/action/ninja/suit_power
+	name = "Start Ninja Suit"
+	button_icon_state = "suit"
 
-/obj/item/clothing/suit/space/ninja/proc/init()
-	set name = "Initialize Suit"
-	set desc = "Initializes the suit for field operation."
-	set category = "Ninja Equip"
+/datum/action/ninja/suit_power/get_button_name()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	return suit.is_suit_initialized ? "Shut Down Ninja Suit" : name
 
-	ninitialize()
-
-/obj/item/clothing/suit/space/ninja/proc/deinit()
-	set name = "De-Initialize Suit"
-	set desc = "Begins procedure to remove the suit."
-	set category = "Ninja Equip"
-
-	if(controller != NINJA_WEARER_CONTROL || suit_busy)
-		to_chat(affecting, SPAN_WARNING("The function did not trigger!"))
+/datum/action/ninja/suit_power/trigger()
+	. = ..()
+	if(!.)
 		return
-	deinitialize()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	if(!suit.is_suit_initialized)
+		suit.ninitialize()
+	else if(suit.controller != NINJA_WEARER_CONTROL || suit.suit_busy)
+		to_chat(owner, SPAN_WARNING("The function did not trigger!"))
+	else
+		suit.deinitialize()
 
 //=======//INITIALIZE//=======//
 
@@ -35,6 +36,8 @@ Switching the suit on and off, and locking it onto the wearer.
  * The delay is the time between each message.
  */
 /obj/item/clothing/suit/space/ninja/proc/ninitialize(delay = suit_action_delay, mob/living/carbon/human/wearer = loc)
+	set waitfor = FALSE
+
 	if(!wearer.mind?.has_special_role()) // Your run of the mill persons shouldn't know what it is. Or how to turn it on.
 		to_chat(wearer, "You do not understand how this suit functions. Where the heck did it even come from?")
 		return
@@ -84,6 +87,8 @@ Switching the suit on and off, and locking it onto the wearer.
  * The delay is the time between each message.
  */
 /obj/item/clothing/suit/space/ninja/proc/deinitialize(delay = suit_action_delay)
+	set waitfor = FALSE
+
 	if(affecting != loc || suit_busy)
 		return
 	if(!is_suit_initialized)
@@ -105,7 +110,7 @@ Switching the suit on and off, and locking it onto the wearer.
 	if(!show_messages(wearer, delay, list(SPAN_INFO("Now de-initializing..."))))
 		return
 
-	remove_ninja_verbs()
+	remove_abilities()
 	if(!show_messages(wearer, delay, list(
 		SPAN_INFO("Logging off, [wearer.real_name]. Shutting down <B>SpiderOS</B>."),
 		SPAN_INFO("Primary system status: <B>OFFLINE</B>.<br>Backup system status: <B>OFFLINE</B>.")
@@ -137,8 +142,7 @@ Switching the suit on and off, and locking it onto the wearer.
 // Gives the wearer their abilities and starts using power.
 /obj/item/clothing/suit/space/ninja/proc/turn_on()
 	is_suit_initialized = TRUE
-	grant_ninja_verbs()
-	grant_equip_verbs()
+	grant_actions(affecting)
 	START_PROCESSING(PCobj, src)
 
 // Takes the wearer's abilities away and lets them take the suit off.
@@ -147,8 +151,7 @@ Switching the suit on and off, and locking it onto the wearer.
 	STOP_PROCESSING(PCobj, src)
 	clear_hologram()
 	blade_check(affecting, 2)
-	remove_ninja_verbs()
-	remove_equip_verbs()
+	grant_actions(affecting) // This only leaves the one which starts the suit.
 	unlock_suit()
 
 // Randomizes suit parameters.
@@ -227,19 +230,3 @@ Switching the suit on and off, and locking it onto the wearer.
 		n_gloves.icon_state = "s-ninja[kamikaze ? "k" : "n"]"
 		n_gloves.item_state = n_gloves.icon_state
 	affecting.regenerate_icons()
-
-//=======//GENERIC VERB MODIFIERS//=======//
-
-/obj/item/clothing/suit/space/ninja/proc/grant_equip_verbs()
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/init
-	verbs += /obj/item/clothing/suit/space/ninja/proc/deinit
-	verbs += /obj/item/clothing/suit/space/ninja/proc/spideros
-	verbs += /obj/item/clothing/suit/space/ninja/proc/stealth
-	n_gloves.verbs += /obj/item/clothing/gloves/ninja/proc/toggled
-
-/obj/item/clothing/suit/space/ninja/proc/remove_equip_verbs()
-	verbs += /obj/item/clothing/suit/space/ninja/proc/init
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/deinit
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/spideros
-	verbs -= /obj/item/clothing/suit/space/ninja/proc/stealth
-	n_gloves?.verbs -= /obj/item/clothing/gloves/ninja/proc/toggled

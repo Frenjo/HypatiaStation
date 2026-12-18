@@ -59,7 +59,7 @@ Old notes and unused code.
 	Make sure your character has a mind.
 	Change their assigned_role to "MODE", no quotes. Otherwise, the suit won't initialize.
 	Change their special_role to "Ninja", no quotes. Otherwise, the character will be gibbed.
-	Spawn ninja gear, put it on, hit initialize. Let the suit do the rest. You are now a space ninja.
+	Spawn ninja gear, put it on, press the Start Ninja Suit button. Let the suit do the rest. You are now a space ninja.
 	I don't recommend messing with suit variables unless you really know what you're doing.
 
 	Miscellaneous Notes:

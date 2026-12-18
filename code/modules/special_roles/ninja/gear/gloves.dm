@@ -30,10 +30,15 @@
 	/// The least and most power that can be drained each second.
 	var/mindrain = 200
 	var/maxdrain = 400
+	/// The targeted ability which will be used on the next thing that the ninja clicks, if any.
+	var/datum/action/ninja/ability/targeted/selected_ability = null
 
 // What the gloves do depends on what they touched, see attack_ninja() on each thing.
 /obj/item/clothing/gloves/ninja/Touch(atom/A, proximity)
-	if(!proximity || !candrain || draining) // todo: you could add ninja stars or computer hacking here
+	if(isnotnull(selected_ability))
+		selected_ability.click_on(A)
+		return TRUE
+	if(!proximity || !candrain || draining)
 		return FALSE
 
 	var/mob/living/carbon/human/ninja = loc
@@ -46,14 +51,24 @@
 
 //=======//GENERAL PROCS//=======//
 
-/obj/item/clothing/gloves/ninja/proc/toggled()
-	set name = "Toggle Interaction"
-	set desc = "Toggles special interaction on or off."
-	set category = "Ninja Equip"
+/datum/action/ninja/interaction
+	name = "Toggle Interaction"
+	button_icon_state = "interaction"
 
-	var/mob/living/carbon/human/U = loc
-	to_chat(U, "You <b>[candrain ? "disable" : "enable"]</b> special interaction.")
+/datum/action/ninja/interaction/is_active()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	return suit.n_gloves?.candrain
+
+/datum/action/ninja/interaction/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	suit.n_gloves.toggle_interaction(owner)
+
+/obj/item/clothing/gloves/ninja/proc/toggle_interaction(mob/living/carbon/human/ninja)
 	candrain = !candrain
+	to_chat(ninja, "You <b>[candrain ? "enable" : "disable"]</b> special interaction.")
 
 /obj/item/clothing/gloves/ninja/get_examine_text(mob/user)
 	. = ..()

@@ -1,11 +1,3 @@
-// Used in ninjacost to check for additional costs
-/// Check that we have adrenaline charges
-#define NINJA_COST_CHECK_ADRENALINE 3
-/// Check that we have smoke bombs
-#define NINJA_COST_CHECK_SMOKES 2
-/// After checking for charge, cancel stealth
-#define NINJA_COST_CANCEL_STEALTH 1
-
 /// Used in unlocking the kamikaze mode
 #define NINJA_KAMIKAZE_UNLOCK 7
 

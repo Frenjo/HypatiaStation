@@ -4,31 +4,32 @@
 ===========================================================================================
 */
 
-//Right click to teleport somewhere, almost exactly like admin jump to turf.
-/obj/item/clothing/suit/space/ninja/proc/ninjashift(turf/T in oview())
-	set name = "Phase Shift (400E)"
-	set desc = "Utilizes the internal VOID-shift device to rapidly transit to a destination in view."
-	set category = null	//So it does not show up on the panel but can still be right-clicked.
-	set src = usr.contents	//Fixes verbs not attaching properly for objects. Praise the DM reference guide!
+// Teleports the ninja to a turf that they can see.
+/datum/action/ninja/ability/targeted/phase_shift
+	name = "Phase Shift"
+	button_icon_state = "phase_shift"
+	energy_cost = 400
+	cancels_stealth = TRUE
+	instructions = "Click where you want to go with an empty hand."
+	target_description = "destinations"
 
-	var/C = 40
-	if(!ninjacost(C, NINJA_COST_CANCEL_STEALTH))
-		var/mob/living/carbon/human/U = affecting
-		var/turf/mobloc = GET_TURF(U)	//To make sure that certain things work properly below.
-		if(!T.density && isturf(mobloc))
-			spawn(0)
-				playsound(U.loc, 'sound/effects/sparks/sparks4.ogg', 50, 1)
-				anim(mobloc, src, 'icons/mob/mob.dmi', , "phaseout", , U.dir)
+/datum/action/ninja/ability/targeted/phase_shift/get_target(atom/clicked)
+	var/turf/destination = GET_TURF(clicked)
+	return (destination in oview(owner)) ? destination : null
 
-			cell.use(C * 10)
-			handle_teleport_grab(T, U)
-			U.forceMove(T)
+/datum/action/ninja/ability/targeted/phase_shift/get_nearby_targets()
+	. = list()
+	for(var/turf/nearby in oview(5, owner))
+		. += nearby
 
-			spawn(0)
-				spark_system.start()
-				playsound(U.loc, 'sound/effects/phasein.ogg', 25, 1)
-				playsound(U.loc, 'sound/effects/sparks/sparks2.ogg', 50, 1)
-				anim(U.loc, U, 'icons/mob/mob.dmi', , "phasein", , U.dir)
-		else
-			to_chat(U, SPAN_WARNING("You cannot teleport into solid walls or from solid matter."))
-	return
+/datum/action/ninja/ability/targeted/phase_shift/use_ability(obj/item/clothing/suit/space/ninja/suit, mob/living/carbon/human/ninja, turf/chosen)
+	var/turf/origin = GET_TURF(ninja)
+	if(chosen.density || !isturf(origin))
+		to_chat(ninja, SPAN_WARNING("You cannot teleport into solid walls or from solid matter."))
+		return FALSE
+
+	phase_out(ninja, origin, 'sound/effects/sparks/sparks4.ogg')
+	teleport_grabbed(ninja, chosen)
+	ninja.forceMove(chosen)
+	phase_in(suit, ninja, 'sound/effects/sparks/sparks2.ogg')
+	return TRUE

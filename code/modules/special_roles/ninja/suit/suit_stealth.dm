@@ -5,17 +5,28 @@
 The CLOAK-tech device.
 */
 
-//=======//SUIT VERBS//=======//
+//=======//SUIT ACTION//=======//
 
-/obj/item/clothing/suit/space/ninja/proc/stealth()
-	set name = "Toggle Stealth"
-	set desc = "Utilize the internal CLOAK-tech device to activate or deactivate stealth-camo."
-	set category = "Ninja Equip"
+/datum/action/ninja/stealth
+	name = "Toggle Stealth"
+	button_icon_state = "stealth"
 
-	if(controller != NINJA_WEARER_CONTROL || suit_busy)
-		to_chat(affecting, SPAN_WARNING("Stealth does not appear to work!"))
+/datum/action/ninja/stealth/is_active()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	return suit.stealth_mode
+
+/datum/action/ninja/stealth/get_problem()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	if(suit.controller != NINJA_WEARER_CONTROL || suit.suit_busy)
+		return "Stealth does not appear to work!"
+	return null
+
+/datum/action/ninja/stealth/trigger()
+	. = ..()
+	if(!.)
 		return
-	toggle_stealth()
+	var/obj/item/clothing/suit/space/ninja/suit = target
+	suit.toggle_stealth()
 
 //=======//TOGGLING STEALTH//=======//
 
@@ -36,6 +47,7 @@ The CLOAK-tech device.
 		SPAN_INFO("You are now invisible to normal detection.")
 	)
 	affecting.invisibility = INVISIBILITY_OBSERVER
+	update_actions()
 
 // Returns TRUE if the suit was cloaked.
 /obj/item/clothing/suit/space/ninja/proc/cancel_stealth()
@@ -52,6 +64,7 @@ The CLOAK-tech device.
 		"[affecting.name] appears from thin air!",
 		SPAN_INFO("You are now visible.")
 	)
+	update_actions()
 	return TRUE
 
 //=======//HELPER PROCS//=======//

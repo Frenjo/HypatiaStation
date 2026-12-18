@@ -4,33 +4,25 @@
 ===========================================================================================
 */
 
-/*Shoots ninja stars at random people.
-This could be a lot better but I'm too tired atm.*/
-/obj/item/clothing/suit/space/ninja/proc/ninjastar()
-	set name = "Energy Star (800E)"
-	set desc = "Launches an energy star at a random living target."
-	set category = "Ninja Ability"
-	set popup_menu = 0
+// Shoots a ninja star at somebody random who's in view.
+/datum/action/ninja/ability/energy_star
+	name = "Energy Star"
+	button_icon_state = "energy_star"
+	energy_cost = 800
+	cancels_stealth = TRUE
 
-	var/C = 80
-	if(!ninjacost(C, NINJA_COST_CANCEL_STEALTH))
-		var/mob/living/carbon/human/U = affecting
-		var/list/targets = list()	//So yo can shoot while yo throw dawg
-		for(var/mob/living/M in oview(loc))
-			if(M.stat)
-				continue //Doesn't target corpses or paralyzed persons.
-			targets.Add(M)
-		if(length(targets))
-			var/mob/living/target = pick(targets)	//The point here is to pick a random, living mob in oview to shoot stuff at.
-			var/turf/curloc = U.loc
-			var/atom/targloc = GET_TURF(target)
-			if(!isturf(targloc) || isnull(curloc))
-				return
-			if(targloc == curloc)
-				return
-			var/obj/projectile/energy/dart/A = new /obj/projectile/energy/dart(U.loc)
-			cell.use(C * 10)
-			A.launch(target, U)
-		else
-			to_chat(U, SPAN_WARNING("There are no targets in view."))
-	return
+/datum/action/ninja/ability/energy_star/use_ability(obj/item/clothing/suit/space/ninja/suit, mob/living/carbon/human/ninja, atom/chosen)
+	var/list/mob/living/targets = list() // So yo can shoot while yo throw dawg.
+	for(var/mob/living/nearby in oview(ninja))
+		if(nearby.stat == CONSCIOUS)
+			targets.Add(nearby)
+	if(!length(targets))
+		to_chat(ninja, SPAN_WARNING("There are no targets in view."))
+		return FALSE
+
+	var/mob/living/victim = pick(targets)
+	if(!isturf(ninja.loc) || GET_TURF(victim) == ninja.loc)
+		return FALSE
+	var/obj/projectile/energy/dart/star = new /obj/projectile/energy/dart(ninja.loc)
+	star.launch(victim, ninja)
+	return TRUE

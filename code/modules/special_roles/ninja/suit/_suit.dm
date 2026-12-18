@@ -70,6 +70,9 @@ The suit itself. The rest of its code is in the other files in this folder.
 	/// How much of each reagent there is in total.
 	var/adrenaline_max_volume = 80
 
+	/// The actions that the wearer currently has, see ninja_actions.dm.
+	var/list/datum/action/ninja/actions = null
+
 	// Support function variables.
 	/// Mode of SpiderOS.
 	/// This can change so I won't bother listing the modes here (0 is hub).
@@ -104,22 +107,11 @@ The suit itself. The rest of its code is in the other files in this folder.
 	var/flush = FALSE
 	/// Tracks who is in control of the suit.
 	var/controller = NINJA_WEARER_CONTROL
-	/// The abilities that an AI in control of the suit can trigger. Name on the menu = proc.
-	var/static/alist/ai_abilities = alist(
-		"Phase Shift (400E)" = /obj/item/clothing/suit/space/ninja/proc/ninjashift,
-		"Energy Blade (500E)" = /obj/item/clothing/suit/space/ninja/proc/ninjablade,
-		"Energy Star (800E)" = /obj/item/clothing/suit/space/ninja/proc/ninjastar,
-		"Energy Net (7,000E)" = /obj/item/clothing/suit/space/ninja/proc/ninjanet,
-		"EM Burst (2,000E)" = /obj/item/clothing/suit/space/ninja/proc/ninjapulse,
-		"Smoke Bomb" = /obj/item/clothing/suit/space/ninja/proc/ninjasmoke,
-		"Adrenaline Boost" = /obj/item/clothing/suit/space/ninja/proc/ninjaboost
-	)
 
 //=======//NEW AND DEL//=======//
 
 /obj/item/clothing/suit/space/ninja/New()
 	. = ..()
-	verbs += /obj/item/clothing/suit/space/ninja/proc/init
 	verbs += /obj/item/clothing/suit/space/ninja/proc/ai_instruction
 	verbs += /obj/item/clothing/suit/space/ninja/proc/ai_holo
 
@@ -148,6 +140,7 @@ The suit itself. The rest of its code is in the other files in this folder.
 		cancel_stealth()
 		remove_kamikaze(affecting)
 	is_suit_initialized = FALSE
+	remove_actions(affecting)
 	STOP_PROCESSING(PCobj, src)
 	killai() // If there are AIs present when the ninja kicks the bucket.
 	clear_hologram()

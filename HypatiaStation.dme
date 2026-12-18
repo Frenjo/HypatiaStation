@@ -1979,6 +1979,7 @@
 #include "code\modules\special_roles\heist\raider_role.dm"
 #include "code\modules\special_roles\ninja\energy_drain.dm"
 #include "code\modules\special_roles\ninja\energy_net.dm"
+#include "code\modules\special_roles\ninja\ninja_actions.dm"
 #include "code\modules\special_roles\ninja\ninja_mode.dm"
 #include "code\modules\special_roles\ninja\ninja_outfit.dm"
 #include "code\modules\special_roles\ninja\ninja_role.dm"
