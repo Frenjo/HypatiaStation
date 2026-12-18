@@ -12,10 +12,8 @@
 	// If a mech doesn't have an assigned wreckage type then something is very wrong with said mech.
 	var/obj/structure/mecha_wreckage/new_wreck = new wreckage(T)
 	for_no_type_check(var/obj/item/mecha_equipment/equip, equipment)
-		if(equip.salvageable && prob(30))
+		if(equip.salvageable && prob(30) && equip.detach(new_wreck, TRUE)) // Anything still attached gets deleted along with the exosuit.
 			new_wreck.crowbar_salvage.Add(equip)
-			equip.forceMove(new_wreck)
-			equip.equip_ready = TRUE
 			equip.reliability = round(rand(equip.reliability / 3, equip.reliability))
 		else
 			equip.forceMove(T)

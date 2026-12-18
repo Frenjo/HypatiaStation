@@ -323,7 +323,7 @@
 	var/drained_energy = drained_hp * 20
 
 	if(source_area)
-		source_area.use_power(drained_energy)
+		source_area.use_power(drained_energy, EQUIP)
 	else if(istype(power_source, /datum/powernet))
 		//var/drained_power = drained_energy/CELLRATE //convert from "joules" to "watts" << apparently this is wrong!
 		PN.draw_power(drained_energy)

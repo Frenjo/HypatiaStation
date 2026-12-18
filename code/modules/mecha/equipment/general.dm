@@ -50,19 +50,21 @@
 		return PROCESS_KILL
 
 	var/repaired = FALSE
-	var/health_change = health_boost
 	if(chassis.internal_damage & MECHA_INT_SHORT_CIRCUIT) // The droid damages the exosuit until this is fixed.
-		health_change *= -2
-	else if(chassis.internal_damage && prob(15))
-		for(var/int_dam_flag in repairable_damage)
-			if(chassis.internal_damage & int_dam_flag)
-				chassis.clear_internal_damage(int_dam_flag)
-				repaired = TRUE
-				break
-
-	if(health_change < 0 || chassis.health < initial(chassis.health))
-		chassis.health += min(health_change, initial(chassis.health) - chassis.health)
+		chassis.take_damage(health_boost * 2, "internal") // Armour doesn't help against this.
+		if(GC_DESTROYED(src) || isnull(chassis) || GC_DESTROYED(chassis)) // That could have wrecked it.
+			return PROCESS_KILL
 		repaired = TRUE
+	else
+		if(chassis.internal_damage && prob(15))
+			for(var/int_dam_flag in repairable_damage)
+				if(chassis.internal_damage & int_dam_flag)
+					chassis.clear_internal_damage(int_dam_flag)
+					repaired = TRUE
+					break
+		if(chassis.health < initial(chassis.health))
+			chassis.health = min(chassis.health + health_boost, initial(chassis.health))
+			repaired = TRUE
 
 	if(repaired)
 		if(!chassis.use_power(energy_drain))

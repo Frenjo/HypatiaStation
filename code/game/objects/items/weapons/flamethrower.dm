@@ -134,9 +134,16 @@
 	onclose(user, "flamethrower")
 	return
 
+/obj/item/flamethrower/can_handle_topic(mob/user)
+	. = ..()
+	if(!.)
+		return
+	if(loc != user || user.stat || user.restrained() || user.lying)
+		return FALSE
+
 /obj/item/flamethrower/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
-	if(!topic.has("light"))
+	if(topic.has("light"))
 		if(ptank?.air_contents.gas[/decl/xgm_gas/plasma] < 1)
 			return
 		if(!status)
@@ -155,8 +162,12 @@
 		user.put_in_hands(ptank)
 		ptank = null
 		lit = FALSE
+		user.unset_machine()
+		CLOSE_BROWSER(user, "window=flamethrower")
 
 	update_icon()
+	if(isnotnull(ptank))
+		attack_self(user) // Refreshes the window.
 
 //Called from turf.dm turf/dblclick
 /obj/item/flamethrower/proc/flame_turf(turflist)
@@ -164,7 +175,7 @@
 		return
 	operating = 1
 	for(var/turf/T in turflist)
-		if(T.density || isspace(T))
+		if(!lit || T.density || isspace(T)) // It could have been put out or had its tank removed by now.
 			break
 		if(isnull(previousturf) && length(turflist) > 1)
 			previousturf = GET_TURF(src)

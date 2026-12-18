@@ -26,8 +26,6 @@
 	. = ..()
 	if(!.)
 		return
-	if(loc != user || (!in_range(src, user) || !isturf(loc)))
-		return FALSE
 	if(user.stat || user.restrained() || loc != user)
 		return FALSE
 	if(!ishuman(user))
@@ -47,7 +45,7 @@
 	A = input(user, "Area to jump to", "BOOYEA", A) in GLOBL.teleportlocs
 	var/area/thearea = GLOBL.teleportlocs[A]
 
-	if(user.stat || user.restrained())
+	if(uses < 1 || user.stat || user.restrained()) // These could have changed while choosing an area.
 		return
 	if(!(user == loc || (in_range(src, user) && isturf(src.loc))))
 		return
