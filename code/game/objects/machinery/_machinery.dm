@@ -6,9 +6,9 @@
  *
  * Class Variables:
  *	power_state (num)
- *		current state of auto power use.
+ *		Which constant power usage currently applies.
  *		Possible Values:
- *			USE_POWER_OFF -- no auto power use
+ *			USE_POWER_OFF -- machine isn't constantly using any power
  *			USE_POWER_IDLE -- machine is using power at its idle power level
  *			USE_POWER_ACTIVE -- machine is using power at its active power level
  *
@@ -48,23 +48,21 @@
  *
  *	Destroy()	'game/machinery/machine.dm'
  *
- *	auto_use_power()	'game/machinery/machine.dm'
- *		This proc determines how power mode power is deducted by the machine.
- *		'auto_use_power()' is called by the machinery process every tick.
- *		Return Value:
- *			TRUE -- if object is powered
- *			FALSE -- if object is not powered.
- *		Default definition uses 'power_state', 'power_channel', 'power_usage',
- * 		'powered()', and 'use_power()' implement behavior.
+ *	get_power_usage()	'game/machinery/machine.dm'
+ *		Returns how much power the machine constantly uses, based on 'power_state' and 'power_usage'.
+ *		This is included in the area's running total for as long as the machine is in it.
+ *
+ *	update_power_state(), update_power_usage(), update_power_channel()	'game/machinery/machine.dm'
+ *		These are the only ways that 'power_state', 'power_usage' and 'power_channel' should be changed,
+ *		because otherwise the area's running total won't match. See 'retally_power()' to check it.
  *
  *	powered(chan = EQUIP)	'modules/power/power.dm'
  * 		Checks to see if area that contains the object has power available for power
  * 		channel given in 'chan'.
  *
- *	use_power(amount, chan=EQUIP, autocalled)	'modules/power/power.dm'
- *		Deducts 'amount' from the power channel 'chan' of the area that contains the object.
- *		If it's autocalled then everything is normal, if something else calls use_power we are going to
- *		need to recalculate the power two ticks in a row.
+ *	use_power(amount, chan=EQUIP)	'modules/power/power.dm'
+ *		Uses 'amount' once from the power channel 'chan' of the area that contains the object.
+ *		This is in addition to the power that the machine constantly uses.
  *
  *	power_change()	'modules/power/power.dm'
  *		Called by the area that contains the object when ever that area under goes a
@@ -131,8 +129,7 @@
 	refresh_parts()
 
 /obj/machinery/Destroy()
-	current_area?.machines_list.Remove(src)
-	current_area = null
+	set_current_area(null)
 	global.PCmachinery.unregister_machine(src)
 
 	if(length(component_parts))
@@ -163,16 +160,28 @@
  *
  * Makes sure that this is in the machines_list of the area that it's in, and not in any others.
  * This needs to be called whenever the machine or the turf under it changes area.
- * Returns TRUE if the area was different, power_change() should usually be called afterwards.
+ * Machines which aren't directly on a turf, such as cyborg cameras, don't belong to any area or use its power.
+ * Returns TRUE if it's now in a different area, power_change() should usually be called afterwards.
  */
 /obj/machinery/proc/update_area()
-	var/area/new_area = GET_AREA(src)
+	var/area/new_area = isturf(loc) ? loc.loc : null
 	if(new_area == current_area)
 		return FALSE
-	current_area?.machines_list.Remove(src)
+	set_current_area(new_area)
+	return isnotnull(new_area)
+
+// Moves this and its power usage from current_area to new_area, either of which can be null.
+/obj/machinery/proc/set_current_area(area/new_area)
+	PRIVATE_PROC(TRUE)
+
+	var/usage = get_power_usage()
+	if(isnotnull(current_area))
+		current_area.machines_list.Remove(src)
+		current_area.power_use_change(-usage, power_channel)
 	current_area = new_area
-	current_area?.machines_list.Add(src)
-	return TRUE
+	if(isnotnull(current_area))
+		current_area.machines_list.Add(src)
+		current_area.power_use_change(usage, power_channel)
 
 // If you don't use process or power, why are you here?
 // Overrides that need to keep processing without using any power shouldn't return ..().
@@ -381,16 +390,34 @@
 	container?.eject_all_sheets()
 	qdel(src)
 
-// Sets the power_state var and then forces an area power update.
-/obj/machinery/proc/update_power_state(new_power_state)
-	power_state = new_power_state
-	use_power(0) // Force area power update.
+// Returns how much power this constantly uses in its current state.
+/obj/machinery/proc/get_power_usage()
+	return power_state ? power_usage[power_state] : 0
 
-/obj/machinery/proc/auto_use_power()
-	if(!powered(power_channel) || power_state == USE_POWER_OFF)
-		return FALSE
-	use_power(power_usage[power_state], power_channel, 1)
-	return TRUE
+// Changes the power state, and how much of the area's power this is using to match.
+/obj/machinery/proc/update_power_state(new_power_state)
+	if(power_state == new_power_state)
+		return
+	var/old_usage = get_power_usage()
+	power_state = new_power_state
+	current_area?.power_use_change(get_power_usage() - old_usage, power_channel)
+
+// Changes how much power this uses in the provided state, which doesn't have to be the current one.
+/obj/machinery/proc/update_power_usage(state, new_usage)
+	if(power_usage[state] == new_usage)
+		return
+	var/old_usage = get_power_usage()
+	power_usage[state] = new_usage
+	current_area?.power_use_change(get_power_usage() - old_usage, power_channel)
+
+// Changes which of the area's channels this uses power from.
+/obj/machinery/proc/update_power_channel(new_power_channel)
+	if(power_channel == new_power_channel)
+		return
+	var/usage = get_power_usage()
+	current_area?.power_use_change(-usage, power_channel)
+	power_channel = new_power_channel
+	current_area?.power_use_change(usage, power_channel)
 
 /obj/machinery/proc/add_parts()
 	return FALSE

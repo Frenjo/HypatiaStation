@@ -14,3 +14,9 @@ GLOBAL_GLOBL_LIST_NEW(available_factions)	// list of factions with openings
 GLOBAL_GLOBL_LIST_NEW(syndicate_coalition)	// list of traitor-compatible factions
 
 GLOBAL_GLOBL_LIST_NEW(all_dreams)
+
+// The names of variables which should never be copied from one atom to another.
+GLOBAL_GLOBL_LIST_INIT(uncopyable_vars, list(
+	"type", "loc", "locs", "vars", "parent", "parent_type", "verbs", "ckey", "key", "pixloc",
+	"current_area", "power_usage" // Machines keep track of their own area and power usage.
+))

@@ -151,7 +151,7 @@
 	build_start_time = world.time
 	var/total_amount_used = container.remove_materials(D.materials, amount)
 	icon_state = "autolathe_n"
-	power_usage[USE_POWER_ACTIVE] = max(2000, total_amount_used / 5)
+	update_power_usage(USE_POWER_ACTIVE, max(2000, total_amount_used / 5))
 	update_power_state(USE_POWER_ACTIVE)
 	spawn(D.build_time)
 		if(!GC_DESTROYED(src))
@@ -163,7 +163,6 @@
 	var/datum/design/D = being_built
 	being_built = null
 	update_power_state(USE_POWER_IDLE)
-	power_usage[USE_POWER_ACTIVE] = initial(power_usage[USE_POWER_ACTIVE])
 	icon_state = "autolathe"
 
 	var/turf/output_turf = get_step(src, SOUTH)

@@ -288,7 +288,7 @@
 		update_power_state(USE_POWER_OFF)
 		set_light(0)
 
-	power_usage[USE_POWER_ACTIVE] = ((light_range + light_power) * 10)
+	update_power_usage(USE_POWER_ACTIVE, (light_range + light_power) * 10)
 
 /obj/machinery/light/proc/switch_check()
 	if(status != LIGHT_OK)
@@ -314,11 +314,11 @@
 	if(enable)
 		if(LIGHT_MODE_EMERGENCY in lighting_modes)
 			set_mode(LIGHT_MODE_EMERGENCY)
-			power_channel = ENVIRON
+			update_power_channel(ENVIRON)
 	else
 		if(current_mode == LIGHT_MODE_EMERGENCY)
 			set_mode(null)
-			power_channel = initial(power_channel)
+			update_power_channel(initial(power_channel))
 
 // attempt to set the light's on/off status
 // will not switch on if broken/burned/empty

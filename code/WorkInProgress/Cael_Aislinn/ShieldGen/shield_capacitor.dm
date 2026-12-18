@@ -109,10 +109,7 @@
 	//
 	if(active)
 		update_power_state(USE_POWER_ACTIVE)
-		if(stored_charge + charge_rate > max_charge)
-			power_usage[USE_POWER_ACTIVE] = max_charge - stored_charge
-		else
-			power_usage[USE_POWER_ACTIVE] = charge_rate
+		update_power_usage(USE_POWER_ACTIVE, min(charge_rate, max_charge - stored_charge))
 		stored_charge += power_usage[USE_POWER_ACTIVE]
 	else
 		update_power_state(USE_POWER_IDLE)

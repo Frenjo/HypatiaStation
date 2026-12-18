@@ -62,7 +62,10 @@
 	var/always_unpowered = FALSE
 	var/obj/machinery/power/apc/apc = null
 	var/alist/power_channels = alist(EQUIP = TRUE, LIGHT = TRUE, ENVIRON = TRUE)
+	// The total power that this area's machines constantly use, see power_use_change().
 	var/alist/power_used = alist(EQUIP = 0, LIGHT = 0, ENVIRON = 0)
+	// Any extra power used since the APC last processed, this gets cleared every time.
+	var/alist/power_used_oneoff = alist(EQUIP = 0, LIGHT = 0, ENVIRON = 0)
 
 	/*
 	 * Light Switch / Gravity

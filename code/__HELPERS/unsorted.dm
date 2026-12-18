@@ -339,7 +339,7 @@
 	if(perfectcopy)
 		if(isnotnull(O) && isnotnull(original))
 			for(var/V in original.vars)
-				if(!(V in list("type", "loc", "locs", "vars", "parent", "parent_type", "verbs", "ckey", "key")))
+				if(!(V in GLOBL.uncopyable_vars))
 					O.vars[V] = original.vars[V]
 	return O
 

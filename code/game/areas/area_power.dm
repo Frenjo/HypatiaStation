@@ -21,18 +21,43 @@
 		updateicon()
 
 // Returns the current usage on the provided channel.
+// Machines don't constantly use power while their channel is off.
 /area/proc/usage(channel)
 	if(channel == TOTAL)
-		return (power_used[EQUIP] + power_used[LIGHT] + power_used[ENVIRON])
+		return usage(EQUIP) + usage(LIGHT) + usage(ENVIRON)
 
-	return power_used[channel]
+	. = power_used_oneoff[channel]
+	if(powered(channel))
+		. += power_used[channel]
 
-// Sets usage on all channels to zero.
+// Clears the one-off usage on all channels, the constant usage always stays.
 /area/proc/clear_usage()
-	for(var/channel in power_used)
-		power_used[channel] = 0
+	for(var/channel in power_used_oneoff)
+		power_used_oneoff[channel] = 0
 
-// Adds the provided usage amount to the provided channel.
+// Adds the provided amount of one-off usage to the provided channel.
 /area/proc/use_power(amount, channel)
+	if(isnotnull(power_used_oneoff[channel]))
+		power_used_oneoff[channel] += amount
+
+// Changes the constant usage on the provided channel by the provided amount, which can be negative.
+/area/proc/power_use_change(amount, channel)
 	if(isnotnull(power_used[channel]))
 		power_used[channel] += amount
+
+/*
+ * retally_power()
+ *
+ * Recounts the constant usage from scratch using every machine in the area.
+ * This is only for testing and recovery, it should never find anything wrong.
+ * Returns the total amount that the old usage was wrong by.
+ */
+/area/proc/retally_power()
+	var/alist/old_power_used = power_used
+	power_used = alist(EQUIP = 0, LIGHT = 0, ENVIRON = 0)
+	for_no_type_check(var/obj/machinery/M, machines_list)
+		power_use_change(M.get_power_usage(), M.power_channel)
+
+	. = 0
+	for(var/channel in power_used)
+		. += abs(power_used[channel] - old_power_used[channel])

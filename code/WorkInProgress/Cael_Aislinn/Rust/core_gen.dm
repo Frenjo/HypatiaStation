@@ -255,7 +255,7 @@ max volume of plasma storeable by the field = the total volume of a number of ti
 	if(topic.has("str"))
 		var/dif = topic.get_num("str")
 		field_strength = min(max(field_strength + dif, MIN_FIELD_STR), MAX_FIELD_STR)
-		power_usage[USE_POWER_ACTIVE] = 5 * field_strength //change to 500 later
+		update_power_usage(USE_POWER_ACTIVE, 5 * field_strength) //change to 500 later
 		owned_field?.ChangeFieldStrength(field_strength)
 
 	else if(topic.has("freq"))

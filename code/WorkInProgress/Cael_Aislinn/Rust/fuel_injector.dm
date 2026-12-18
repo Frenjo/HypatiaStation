@@ -227,7 +227,7 @@
 		new_usage = max(new_usage, 0.01)
 		new_usage = min(new_usage, 100)
 		fuel_usage = new_usage / 100
-		power_usage[USE_POWER_ACTIVE] = 500 + 1000 * fuel_usage
+		update_power_usage(USE_POWER_ACTIVE, 500 + 1000 * fuel_usage)
 
 	else if(topic.has("update_extern"))
 		var/obj/machinery/computer/rust_fuel_control/C = topic.get_and_locate("update_extern")

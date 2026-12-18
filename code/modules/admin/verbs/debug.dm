@@ -365,6 +365,20 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 	message_admins("[key_name_admin(src)] has remade the powernets. makepowernets() called.", 0)
 	feedback_add_details("admin_verb", "MPWN") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
+/client/proc/cmd_debug_retally_power()
+	set category = PANEL_DEBUG
+	set name = "Recount Area Power"
+
+	var/wrong_areas = 0
+	for_no_type_check(var/area/A, GLOBL.area_list)
+		var/difference = A.retally_power()
+		if(difference >= 1) // Anything smaller is just rounding.
+			to_chat(src, SPAN_WARNING("[A.name] was wrong by [difference]W."))
+			wrong_areas++
+	to_chat(src, SPAN_INFO("Recounted the power usage of every area, found [wrong_areas] wrong total\s."))
+	log_admin("[key_name(src)] has recounted the power usage of every area, found [wrong_areas] wrong total\s.")
+	feedback_add_details("admin_verb", "RCAP") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
+
 /client/proc/cmd_admin_grantfullaccess(mob/M in GLOBL.mob_list)
 	set category = PANEL_ADMIN
 	set name = "Grant Full Access"

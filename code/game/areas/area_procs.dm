@@ -154,7 +154,7 @@
 				copiedobjs.Add(newmobs)
 
 				for(var/V in T.vars)
-					if(!(V in list("type", "loc", "locs", "vars", "parent", "parent_type", "verbs", "ckey", "key", "x", "y", "z", "contents", "luminosity")))
+					if(!(V in GLOBL.uncopyable_vars) && !(V in list("x", "y", "z", "contents", "luminosity")))
 						X.vars[V] = T.vars[V]
 
 				toupdate.Add(X)

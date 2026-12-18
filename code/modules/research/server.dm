@@ -63,7 +63,7 @@
 		total_rating += part.rating
 	total_rating = max(1, total_rating)
 	operating_temperature = ((initial(operating_temperature) - T0C) / total_rating) + T0C // Scaled in celsius, not kelvin.
-	power_usage[USE_POWER_IDLE] = RDSERVER_POWER_USAGE / total_rating
+	update_power_usage(USE_POWER_IDLE, RDSERVER_POWER_USAGE / total_rating)
 
 // Takes the lowest ID that isn't being used by another server.
 /obj/machinery/r_n_d/server/proc/assign_server_id()

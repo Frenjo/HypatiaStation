@@ -85,7 +85,7 @@
 
 	// Update power usage:
 	if(on)
-		power_usage[USE_POWER_ACTIVE] = electricity_level * 15
+		update_power_usage(USE_POWER_ACTIVE, electricity_level * 15)
 		update_power_state(USE_POWER_ACTIVE)
 	else
 		update_power_state(USE_POWER_OFF)

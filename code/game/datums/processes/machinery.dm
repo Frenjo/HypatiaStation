@@ -52,8 +52,6 @@ PROCESS_DEF(machinery)
 		if(!GC_DESTROYED(M))
 			if(M.process() == PROCESS_KILL)
 				machines.Remove(M)
-			else if(M?.power_state && M.power_usage[M.power_state]) // Most machines don't use any power, so there's nothing to update.
-				M.auto_use_power()
 
 		SCHECK_EVERY(20) // Checking after every machine costs more than most of them do.
 

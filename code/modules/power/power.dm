@@ -59,7 +59,7 @@
 		chan = power_channel
 	return A.powered(chan) // return power status of the area
 
-// increment the power usage stats for an area
+// uses the area's power once, on top of any constant usage
 /obj/machinery/proc/use_power(amount, chan = -1) // defaults to power_channel
 	var/area/A = GET_AREA(src)		// make sure it's in an area
 	if(!isarea(A))
