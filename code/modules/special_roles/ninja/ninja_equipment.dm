@@ -128,6 +128,8 @@ ________________________________________________________________________________
 	var/kamikaze = FALSE
 	/// Some value that increments until it hits [NINJA_KAMIKAZE_UNLOCK] and then allows the user to use Kamikaze.
 	var/kamikaze_unlock_tracker = 0
+	/// Set once the wearer has died and the suit is about to explode.
+	var/self_destructing = FALSE
 
 		//Ability function variables.
 	/// Number of starting ninja smoke bombs.
@@ -142,6 +144,16 @@ ________________________________________________________________________________
 	var/flush = 0					//If an AI purge is in progress.
 	/// Tracks who is in control of the suit
 	var/controller = NINJA_WEARER_CONTROL
+	/// The abilities that an AI in control of the suit can trigger. Name on the menu = proc.
+	var/static/alist/ai_abilities = alist(
+		"Phase Shift (400E)" = /obj/item/clothing/suit/space/ninja/proc/ninjashift,
+		"Energy Blade (500E)" = /obj/item/clothing/suit/space/ninja/proc/ninjablade,
+		"Energy Star (800E)" = /obj/item/clothing/suit/space/ninja/proc/ninjastar,
+		"Energy Net (7,000E)" = /obj/item/clothing/suit/space/ninja/proc/ninjanet,
+		"EM Burst (2,000E)" = /obj/item/clothing/suit/space/ninja/proc/ninjapulse,
+		"Smoke Bomb" = /obj/item/clothing/suit/space/ninja/proc/ninjasmoke,
+		"Adrenaline Boost" = /obj/item/clothing/suit/space/ninja/proc/ninjaboost
+	)
 
 /obj/item/clothing/suit/space/ninja/New()
 	..()
@@ -167,12 +179,21 @@ ________________________________________________________________________________
 	cell.charge = 9000//Starting charge should not be higher than maximum charge. It leads to problems with recharging.
 
 /obj/item/clothing/suit/space/ninja/Destroy()
-	if(affecting)//To make sure the window is closed.
-		CLOSE_BROWSER(affecting, "window=hack spideros")
-	if(isnotnull(AI))//If there are AIs present when the ninja kicks the bucket.
-		killai()
-	QDEL_NULL(hologram.i_attached)// If there is a hologram, delete it and the attached image.
-	QDEL_NULL(hologram)
+	if(isnotnull(affecting))
+		CLOSE_BROWSER(affecting, "window=spideros")
+		cancel_stealth()
+		remove_kamikaze(affecting)
+	is_suit_initialized = FALSE // Stops ntick().
+	killai() // If there are AIs present when the ninja kicks the bucket.
+	clear_hologram()
+	QDEL_NULL(spark_system)
+	QDEL_NULL(cell)
+	QDEL_NULL(t_disk)
+	QDEL_NULL(pai)
+	affecting = null
+	n_hood = null
+	n_gloves = null
+	n_shoes = null
 	return ..()
 
 //Simply deletes all the attachments and self, killing all related procs.
@@ -182,10 +203,37 @@ ________________________________________________________________________________
 	qdel(n_shoes)
 	qdel(src)
 
+/*
+ * self_destruct()
+ *
+ * Death before dishonour. Called when the wearer dies while the suit is on.
+ * The explosion is the same size as the microbomb implant that tgstation's ninjas have.
+ */
+/obj/item/clothing/suit/space/ninja/proc/self_destruct(gibbed = FALSE)
+	set waitfor = FALSE
+
+	if(!is_suit_initialized || self_destructing)
+		return
+	self_destructing = TRUE
+	cancel_stealth()
+
+	var/mob/living/carbon/human/wearer = affecting
+	var/turf/epicentre = GET_TURF(wearer)
+	message_admins("[key_name_admin(wearer)] died and their ninja suit self-destructed.")
+	log_game("[key_name(wearer)] died and their ninja suit self-destructed.")
+
+	sleep(0) // Lets the wearer finish dying first.
+	explosion(epicentre, 0, 0, 2, 2)
+	terminate()
+	if(!gibbed && !GC_DESTROYED(wearer))
+		wearer.gib()
+
 /obj/item/clothing/suit/space/ninja/proc/killai(mob/living/silicon/ai/A = AI)
+	if(isnull(A))
+		return
 	if(A.client)
 		to_chat(A, SPAN_WARNING("Self-erase protocol dete-- *bzzzzz*"))
-		CLOSE_BROWSER(A, "window=hack spideros")
+		CLOSE_BROWSER(A, "window=spideros")
 	AI = null
 	A.death(1)//Kill, deleting mob.
 	qdel(A)
@@ -241,13 +289,15 @@ ________________________________________________________________________________
 	set background = BACKGROUND_ENABLED
 
 	//Runs in the background while the suit is initialized.
-	spawn while(cell.charge >= 0)
+	spawn while(is_suit_initialized) // When turned off the proc stops.
 
 		//Let's check for some safeties.
-		if(is_suit_initialized && !affecting)
+		if(isnull(affecting))
 			terminate()//Kills the suit and attached objects.
-		if(!is_suit_initialized)
-			return //When turned off the proc stops.
+			return
+		if(wearer.stat == DEAD) // Covers dying while the suit was still starting up.
+			self_destruct()
+			return
 
 		if(AI?.stat == DEAD) //If there is an AI and it's ded. Shouldn't happen without purging, could happen.
 			if(controller == NINJA_AI_CONTROL)
@@ -286,7 +336,9 @@ ________________________________________________________________________________
 /obj/item/clothing/suit/space/ninja/proc/ninitialize(delay = suit_action_delay, mob/living/carbon/human/U = loc)
 	if(U.mind?.has_special_role(SPECIAL_ROLE_NINJA) && !is_suit_initialized && !suit_busy) // Shouldn't be busy... but anything is possible I guess.
 		suit_busy = TRUE
-		for(var/i,i<7,i++)
+		for(var/i = 0, i < 7, i++)
+			if(GC_DESTROYED(src))
+				return
 			switch(i)
 				if(0)
 					to_chat(U, SPAN_INFO("Now initializing..."))
@@ -338,7 +390,9 @@ ________________________________________________________________________________
 			to_chat(U, "\red <B>ERROR</B>: \black You cannot use this function at this time.")
 			return
 		suit_busy = TRUE
-		for(var/i = 0,i<7,i++)
+		for(var/i = 0, i < 7, i++)
+			if(GC_DESTROYED(src))
+				return
 			switch(i)
 				if(0)
 					to_chat(U, SPAN_INFO("Now de-initializing..."))
@@ -512,11 +566,11 @@ ________________________________________________________________________________
 					</ul>
 					<b>Abilities</b>:
 					<ul>
-					<li>*<b>Phase Shift</b> (<i>2000E</i>) and <b>Phase Jaunt</b> (<i>1000E</i>) are unique powers in that they can both be used for defense and offense. Jaunt launches the ninja forward facing up to 9 squares, somewhat randomly selecting the final destination. Shift can only be used on turf in view but is precise (cannot be used on walls). Any living mob in the area teleported to is instantly gibbed (mechs are damaged, huggers and other similar critters are killed). It is possible to teleport with a target, provided you grab them before teleporting.</li>
+					<li>*<b>Phase Shift</b> (<i>400E</i>) is a unique power in that it can be used for both defense and offense. It takes you to any turf in view, but cannot be used on walls. It is possible to teleport with a target, provided you grab them before teleporting.</li>
 					<li>*<b>Energy Blade</b> (<i>500E</i>) is a highly effective weapon. It is summoned directly to the ninja's hand and can also function as an EMAG for certain objects (doors/lockers/etc). You may also use it to cut through walls and disabled doors. Experiment! The blade will crit humans in two hits. This item cannot be placed in containers and when dropped or thrown disappears. Having an energy blade drains more power from the battery each tick.</li>
-					<li>*<b>EM Pulse</b> (<i>2500E</i>) is a highly useful ability that will create an electromagnetic shockwave around the ninja, disabling technology whenever possible. If used properly it can render a security force effectively useless. Of course, getting beat up with a toolbox is not accounted for.</li>
-					<li>*<b>Energy Star</b> (<i>500E</i>) is a ninja star made of green energy AND coated in poison. It works by picking a random living target within range and can be spammed to great effect in incapacitating foes. Just remember that the poison used is also used by the Xeno Hivemind (and will have no effect on them).</li>
-					<li>*<b>Energy Net</b> (<i>2000E</i>) is a non-lethal solution to incapacitating humanoids. The net is made of non-harmful phase energy and will halt movement as long as it remains in effect--it can be destroyed. If the net is not destroyed, after a certain time it will teleport the target to a holding facility for the Spider Clan and then vanish. You will be notified if the net fails or succeeds in capturing a target in this manner. Combine with energy stars or stripping to ensure success. Abduction never looked this leet.</li>
+					<li>*<b>EM Pulse</b> (<i>2000E</i>) is a highly useful ability that will create an electromagnetic shockwave around the ninja, disabling technology whenever possible. If used properly it can render a security force effectively useless. Of course, getting beat up with a toolbox is not accounted for.</li>
+					<li>*<b>Energy Star</b> (<i>800E</i>) is a ninja star made of green energy AND coated in poison. It works by picking a random living target within range and can be spammed to great effect in incapacitating foes. Just remember that the poison used is also used by the Xeno Hivemind (and will have no effect on them).</li>
+					<li>*<b>Energy Net</b> (<i>7000E</i>) is a non-lethal solution to incapacitating humanoids. The net is made of non-harmful phase energy and will halt movement as long as it remains in effect--it can be destroyed. If the net is not destroyed, after a certain time it will teleport the target to a holding facility for the Spider Clan and then vanish. You will be notified if the net fails or succeeds in capturing a target in this manner. Combine with energy stars or stripping to ensure success. Abduction never looked this leet.</li>
 					<li>*<b>Adrenaline Boost</b> (<i>1 E. Boost/3</i>) recovers the user from stun, weakness, and paralysis. Also injects 20 units of radium into the bloodstream.</li>
 					<li>*<b>Smoke Bomb</b> (<i>1 Sm.Bomb/10</i>) is a weak but potentially useful ability. It creates harmful smoke and can be used in tandem with other powers to confuse enemies.</li>
 					<li>*<b>???</b>: unleash the <b>True Ultimate Power!</b></li>
@@ -525,6 +579,7 @@ ________________________________________________________________________________
 					<li>*Make sure to toggle Special Interaction from the Ninja Equipment menu to interact differently with certain objects.</li>
 					<li>*Your starting power cell can be replaced if you find one with higher maximum energy capacity by clicking on your suit with the higher capacity cell.</li>
 					<li>*Conserve your energy. Without it, you are very vulnerable.</li>
+					<li>*Death before dishonour. If you die while the suit is active, it will explode and leave nothing behind.</li>
 					</ul>
 					That is all you will need to know. The rest will come with practice and talent. Good luck!
 					<h4>Master /N</h4>
@@ -568,19 +623,11 @@ ________________________________________________________________________________
 					dat += "<b>Purge in progress...</b><br>"
 				dat += " <A href='byond://?src=\ref[src];choice=Wireless AI'>[A.control_disabled ? "Enable" : "Disable"] Wireless Activity</A>"
 		if(6)
-			dat += {"
-					<h4><img src=sos_6.png> Activate Abilities:</h4>
-					<ul>
-					<li><a href='byond://?src=\ref[src];choice=Trigger Ability;name=Phase Jaunt;cost= (10E)'><img src=sos_13.png> Phase Jaunt</a></li>
-					<li><a href='byond://?src=\ref[src];choice=Trigger Ability;name=Phase Shift;cost= (20E)'><img src=sos_13.png> Phase Shift</a></li>
-					<li><a href='byond://?src=\ref[src];choice=Trigger Ability;name=Energy Blade;cost= (5E)'><img src=sos_13.png> Energy Blade</a></li>
-					<li><a href='byond://?src=\ref[src];choice=Trigger Ability;name=Energy Star;cost= (5E)'><img src=sos_13.png> Energy Star</a></li>
-					<li><a href='byond://?src=\ref[src];choice=Trigger Ability;name=Energy Net;cost= (20E)'><img src=sos_13.png> Energy Net</a></li>
-					<li><a href='byond://?src=\ref[src];choice=Trigger Ability;name=EM Burst;cost= (25E)'><img src=sos_13.png> EM Pulse</a></li>
-					<li><a href='byond://?src=\ref[src];choice=Trigger Ability;name=Smoke Bomb;cost='><img src=sos_13.png> Smoke Bomb</a></li>
-					<li><a href='byond://?src=\ref[src];choice=Trigger Ability;name=Adrenaline Boost;cost='><img src=sos_13.png> Adrenaline Boost</a></li>
-					</ul>
-					"}
+			dat += "<h4><img src=sos_6.png> Activate Abilities:</h4>"
+			dat += "<ul>"
+			for(var/ability_name in ai_abilities)
+				dat += "<li><a href='byond://?src=\ref[src];choice=Trigger Ability;name=[ability_name]'><img src=sos_13.png> [ability_name]</a></li>"
+			dat += "</ul>"
 		if(7)
 			dat += "<h4><img src=sos_4.png> Research Stored:</h4>"
 			if(t_disk)
@@ -605,6 +652,8 @@ ________________________________________________________________________________
 	var/mob/living/carbon/human/U = affecting
 	var/mob/living/silicon/ai/A = AI
 	var/display_to = controller == NINJA_WEARER_CONTROL ? U : A//Who do we want to display certain messages to?
+	if(usr != display_to) // Only whoever is in control of the suit can use it.
+		return
 
 	if(controller == NINJA_WEARER_CONTROL)
 		if(!affecting||U.stat||!is_suit_initialized)//Check to make sure the guy is wearing the suit after clicking and it's on.
@@ -678,16 +727,19 @@ ________________________________________________________________________________
 				to_chat(U, "You feel a tiny prick and a sudden rush of substance in to your veins.")
 
 		if("Trigger Ability")
-			var/ability_name = href_list["name"]+href_list["cost"]//Adds the name and cost to create the full proc name.
+			var/ability_name = href_list["name"]
+			var/ability_proc = ai_abilities[ability_name]
+			if(isnull(ability_proc))
+				return
 			var/proc_arguments//What arguments to later pass to the proc, if any.
 			var/list/targets = list() // To later check for.
 			var/safety = 0//To later make sure we're triggering the proc when needed.
-			switch(href_list["name"])//Special case.
-				if("Phase Shift")
+			switch(ability_proc)//Special case.
+				if(/obj/item/clothing/suit/space/ninja/proc/ninjashift)
 					safety = 1
 					for(var/turf/T in oview(5,loc))
 						targets.Add(T)
-				if("Energy Net")
+				if(/obj/item/clothing/suit/space/ninja/proc/ninjanet)
 					safety = 1
 					for(var/mob/living/carbon/M in oview(5,loc))
 						targets.Add(M)
@@ -695,18 +747,20 @@ ________________________________________________________________________________
 				proc_arguments = pick(targets)
 				safety = 0
 			if(!safety)
-				to_chat(A, "You trigger [href_list["name"]].")
-				to_chat(U, "[href_list["name"]] suddenly triggered!")
-				call(src,ability_name)(proc_arguments)
+				to_chat(A, "You trigger [ability_name].")
+				to_chat(U, "[ability_name] suddenly triggered!")
+				call(src, ability_proc)(proc_arguments)
 			else
-				to_chat(A, "There are no potential [href_list["name"]=="Phase Shift"?"destinations" : "targets"] in view.")
+				to_chat(A, "There are no potential [ability_proc == /obj/item/clothing/suit/space/ninja/proc/ninjashift ? "destinations" : "targets"] in view.")
 
 		if("Unlock Kamikaze")
 			if(input(U)== "Divine Wind")
 				if(U.stat == CONSCIOUS && U.wear_suit == src && is_suit_initialized)
 					if(cell.charge > 1 && !suit_busy)
 						suit_busy = TRUE
-						for(var/i, i<4, i++)
+						for(var/i = 0, i < 4, i++)
+							if(GC_DESTROYED(src))
+								return
 							switch(i)
 								if(0)
 									to_chat(U, "\blue Engaging mode...<br>\black<b>CODE NAME</b>: \red <b>KAMIKAZE</b>")
@@ -785,7 +839,7 @@ ________________________________________________________________________________
 			if(confirm == "Yes"&&AI)
 				if(A.laws.zeroth)//Gives a few seconds to re-upload the AI somewhere before it takes full control.
 					suit_busy = TRUE
-					for(var/i,i<5,i++)
+					for(var/i = 0, i < 5, i++)
 						if(AI==A)
 							switch(i)
 								if(0)
@@ -869,12 +923,10 @@ ________________________________________________________________________________
 /obj/item/clothing/suit/space/ninja/proc/ai_holo_process()
 	set background = BACKGROUND_ENABLED
 
-	spawn while(hologram&&is_suit_initialized&&AI)//Suit on and there is an AI present.
-		if(!is_suit_initialized||get_dist(affecting,hologram.loc)>3)//Once suit is de-initialized or hologram reaches out of bounds.
-			qdel(hologram.i_attached)
-			qdel(hologram)
-
-			verbs -= /obj/item/clothing/suit/space/ninja/proc/ai_holo_clear
+	spawn while(isnotnull(hologram))
+		// Once the suit is de-initialized, the AI is gone or the hologram is out of bounds.
+		if(!is_suit_initialized || isnull(AI) || get_dist(affecting, hologram.loc) > 3)
+			clear_hologram()
 			return
 		sleep(10)//Checks every second.
 
@@ -884,7 +936,7 @@ ________________________________________________________________________________
 	set category = "AI Ninja Equip"
 	set src = usr.loc
 
-	to_chat(AI, "The menu you are seeing will contain other commands if they become available.<br>Right click a nearby turf to display an AI Hologram. It will only be visible to you and your host. You can move it freely using normal movement keys--it will disappear if placed too far away.")
+	to_chat(AI, "The menu you are seeing will contain other commands if they become available.<br>Right click a nearby turf to display an AI Hologram. It will only be visible to you and your host. It will disappear if your host moves too far away from it.")
 
 /obj/item/clothing/suit/space/ninja/proc/ai_holo_clear()
 	set name = "Clear Hologram"
@@ -892,11 +944,16 @@ ________________________________________________________________________________
 	set category = "AI Ninja Equip"
 	set src = usr.loc
 
-	qdel(hologram.i_attached)
-	qdel(hologram)
+	clear_hologram()
 
+// Deletes the AI's hologram and its image, if there is one.
+/obj/item/clothing/suit/space/ninja/proc/clear_hologram()
+	if(isnull(hologram))
+		return
+	qdel(hologram.i_attached)
+	hologram.i_attached = null
+	QDEL_NULL(hologram)
 	verbs -= /obj/item/clothing/suit/space/ninja/proc/ai_holo_clear
-	return
 
 /obj/item/clothing/suit/space/ninja/proc/ai_hack_ninja()
 	set name = "Hack SpiderOS"
@@ -981,7 +1038,10 @@ ________________________________________________________________________________
 					to_chat(U, SPAN_INFO("Data analysed and updated. Disk erased."))
 				else
 					to_chat(U, "\red <b>ERROR</b>: \black Procedure interrupted. Process terminated.")
+			else if(isnotnull(t_disk))
+				to_chat(U, SPAN_WARNING("There is already a disk in \the [src]."))
 			else
+				U.drop_item()
 				I.forceMove(src)
 				t_disk = I
 				to_chat(U, SPAN_INFO("You slot \the [I] into \the [src]."))
@@ -1006,7 +1066,8 @@ ________________________________________________________________________________
 /obj/item/clothing/suit/space/ninja/proc/cancel_stealth()
 	var/mob/living/carbon/human/U = affecting
 	if(stealth_mode)
-		anim(U.loc,U,'icons/mob/mob.dmi',,"uncloak",,U.dir)
+		spawn(0) // anim() sleeps.
+			anim(U.loc,U,'icons/mob/mob.dmi',,"uncloak",,U.dir)
 		stealth_mode =! stealth_mode
 		to_chat(U, SPAN_INFO("You are now visible."))
 		U.invisibility = 0
@@ -1441,7 +1502,7 @@ ________________________________________________________________________________
 */
 
 /*
-It will teleport people to a holding facility after 30 seconds. (Check the process() proc to change where teleport goes)
+It will teleport people to a holding facility after a minute. (Check the process() proc to change where teleport goes)
 It is possible to destroy the net by the occupant or someone else.
 */
 
@@ -1460,14 +1521,26 @@ It is possible to destroy the net by the occupant or someone else.
 	var/mob/living/affecting = null//Who it is currently affecting, if anyone.
 	var/mob/living/master = null//Who shot web. Will let this person know if the net was successful or failed.
 
+/obj/effect/energy_net/Destroy()
+	release_captive()
+	master = null
+	return ..()
+
+// Lets whoever is in the net move again.
+/obj/effect/energy_net/proc/release_captive()
+	if(isnull(affecting))
+		return
+	affecting.captured = 0
+	affecting.anchored = initial(affecting.anchored)
+	affecting.update_canmove()
+	affecting = null
+
 /obj/effect/energy_net/proc/healthcheck()
 	if(health <= 0)
 		density = FALSE
 		if(affecting)
-			var/mob/living/carbon/M = affecting
-			M.anchored = FALSE
 			visible_message(
-				"[M.name] was recovered from the energy net!",
+				"[affecting.name] was recovered from the energy net!",
 				"You hear a grunt."
 			)
 			if(isnotnull(master))//As long as they still exist.
@@ -1476,12 +1549,14 @@ It is possible to destroy the net by the occupant or someone else.
 	return
 
 /obj/effect/energy_net/process(mob/living/carbon/M)
-	var/check = 60//30 seconds before teleportation. Could be extended I guess. - Extended to one minute
+	var/check = 60 // Seconds before teleportation.
 	var/mob_name = affecting.name//Since they will report as null if terminated before teleport.
 	//The person can still try and attack the net when inside.
-	while(isnotnull(M)&&isnotnull(src)&&check>0)//While M and net exist, and 60 seconds have not passed.
+	while(isnotnull(M) && !GC_DESTROYED(src) && check > 0) // While M and net exist, and 60 seconds have not passed.
 		check--
-		sleep(10)
+		sleep(1 SECOND)
+	if(GC_DESTROYED(src)) // The net was broken.
+		return
 
 	if(isnull(M)||M.loc!=loc)//If mob is gone or not at the location.
 		if(isnotnull(master))//As long as they still exist.
@@ -1523,8 +1598,7 @@ It is possible to destroy the net by the occupant or someone else.
 		if(isnotnull(master))//As long as they still exist.
 			to_chat(master, "\blue <b>SUCCESS</b>: \black transport procedure of \the [affecting] complete.")
 
-		M.captured = 0 //Important.
-		M.anchored = initial(M.anchored) //Changes the mob's anchored status to the original one; this is not handled by the can_move proc.
+		release_captive()
 
 	else//And they are free.
 		to_chat(M, SPAN_INFO("You are free of the net!"))

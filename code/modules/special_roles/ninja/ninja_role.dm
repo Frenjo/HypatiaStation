@@ -150,7 +150,7 @@
 
 			if(OBJECTIVE_PROTECT) // Protect. Keeping people alive can be pretty difficult.
 				var/datum/mind/to_protect = pick_n_take(friendly_targets)
-				var/datum/objective/protect/ninja_objective = new /datum/objective/assassinate()
+				var/datum/objective/protect/ninja_objective = new /datum/objective/protect()
 				var/has_special_role = to_protect.has_special_role()
 				var/target_role = has_special_role ? to_protect.special_roles[1] : to_protect.assigned_job.title
 				ninja_objective.find_target_by_role(target_role, has_special_role) //If they have a special role, use that instead to find em.

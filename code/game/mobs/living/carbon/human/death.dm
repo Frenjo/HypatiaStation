@@ -36,6 +36,11 @@
 	if(species)
 		species.handle_death(src)
 
+	// Ninjas don't leave anything behind.
+	var/obj/item/clothing/suit/space/ninja/ninja_suit = wear_suit
+	if(istype(ninja_suit))
+		ninja_suit.self_destruct(gibbed)
+
 	//Handle brain slugs.
 	var/datum/organ/external/head = get_organ("head")
 	var/mob/living/simple/borer/B

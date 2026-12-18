@@ -17,7 +17,7 @@ suit_cooldownown ticks off each second based on the suit recharge proc, in secon
 /obj/item/clothing/suit/space/ninja/proc/ninjacost(energy_cost = 0, additional_cost = 0)
 	var/mob/living/carbon/human/U = affecting
 	if((U.stat || U.incorporeal_move) && additional_cost != NINJA_COST_CHECK_ADRENALINE)	//Will not return if user is using an adrenaline booster since you can use them when stat==1.
-		to_chat(U, SPAN_WARNING("You must be conscious and solid to do this."))	//It's not a problem of stat==2 since the ninja will explode anyway if they die.
+		to_chat(U, SPAN_WARNING("You must be conscious and solid to do this."))	//It's not a problem of stat==2 since the ninja will explode anyway if they die, see self_destruct().
 		return 1
 	else if(energy_cost && cell.charge < energy_cost * 10)
 		to_chat(U, SPAN_WARNING("Not enough energy."))
@@ -184,7 +184,7 @@ This could be a lot better but I'm too tired atm.*/
 Must right click on a mob to activate.*/
 /obj/item/clothing/suit/space/ninja/proc/ninjanet(mob/living/carbon/M in oview())//Only living carbon mobs.
 	set name = "Energy Net (7,000E)"
-	set desc = "Captures a fallen opponent in a net of energy. Will teleport them to a holding facility after 30 seconds."
+	set desc = "Captures a fallen opponent in a net of energy. Will teleport them to a holding facility after a minute."
 	set category = null
 	set src = usr.contents
 

@@ -409,6 +409,7 @@ GLOBAL_GLOBL_INIT(sent_ninja_to_station, FALSE)	//If a ninja is already on the s
 
 /obj/item/clothing/suit/space/ninja/proc/remove_ninja_verbs()
 	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjashift
+	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjasmoke
 	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjaboost
 	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjapulse
 	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjablade
