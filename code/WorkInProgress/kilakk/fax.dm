@@ -31,9 +31,6 @@ var/list/alldepartments = list("Central Command")
 	if(!("[department]" in alldepartments))
 		alldepartments += department
 
-/obj/machinery/faxmachine/process()
-	return 0
-
 /obj/machinery/faxmachine/attack_ai(mob/user as mob)
 	return attack_hand(user)
 

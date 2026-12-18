@@ -17,9 +17,6 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/doppler_array/doppler_arrays)
 	GLOBL.doppler_arrays.Remove(src)
 	return ..()
 
-/obj/machinery/doppler_array/process()
-	return PROCESS_KILL
-
 /obj/machinery/doppler_array/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
 		anchored = !anchored

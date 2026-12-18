@@ -255,12 +255,6 @@
 	if(prob(75))
 		broken()
 
-// timed process
-// use power
-/obj/machinery/light/process()
-	if(on)
-		use_power(light_range * LIGHT_POWER_FACTOR, LIGHT)
-
 // called when area power state changes
 /obj/machinery/light/power_change()
 	spawn(10)
@@ -288,7 +282,7 @@
 		update_power_state(USE_POWER_OFF)
 		set_light(0)
 
-	update_power_usage(USE_POWER_ACTIVE, (light_range + light_power) * 10)
+	update_power_usage(USE_POWER_ACTIVE, (light_range * LIGHT_POWER_FACTOR) + ((light_range + light_power) * 10))
 
 /obj/machinery/light/proc/switch_check()
 	if(status != LIGHT_OK)

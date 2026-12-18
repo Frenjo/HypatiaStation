@@ -79,6 +79,7 @@
  *
  *	process()	'game/machinery/machine.dm'
  *		Called by the machinery process once per game tick for each machine that is listed in the 'machines' list.
+ *		Returning PROCESS_KILL removes the machine from that list, which is all that the default definition does.
  *
  * Originally compiled by Aygar, reformatted by Frenjo.
  */
@@ -183,11 +184,10 @@
 		current_area.machines_list.Add(src)
 		current_area.power_use_change(usage, power_channel)
 
-// If you don't use process or power, why are you here?
-// Overrides that need to keep processing without using any power shouldn't return ..().
+// Machines only need to process if they override this, using power doesn't count as the area handles it.
+// Overrides that need to keep processing shouldn't return ..().
 /obj/machinery/process()
-	if(!power_usage[USE_POWER_IDLE] && !power_usage[USE_POWER_ACTIVE])
-		return PROCESS_KILL
+	return PROCESS_KILL
 
 /obj/machinery/emp_act(severity)
 	if(power_state && stat == 0)

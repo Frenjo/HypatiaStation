@@ -73,7 +73,7 @@
 	return
 
 /obj/machinery/computer/aifixer/process()
-	if(..())
+	if(!(stat & (NOPOWER | BROKEN)))
 		src.updateDialog()
 		return
 

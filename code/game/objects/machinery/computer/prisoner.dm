@@ -66,7 +66,7 @@
 	return
 
 /obj/machinery/computer/prisoner/process()
-	if(!..())
+	if(stat & (NOPOWER | BROKEN))
 		src.updateDialog()
 	return
 

@@ -19,11 +19,6 @@
 	. = ..()
 	power_change()
 
-/obj/machinery/computer/process()
-	if(stat & (NOPOWER|BROKEN))
-		return 0
-	return 1
-
 /obj/machinery/computer/meteorhit(obj/O)
 	for(var/x in verbs)
 		verbs.Remove(x)

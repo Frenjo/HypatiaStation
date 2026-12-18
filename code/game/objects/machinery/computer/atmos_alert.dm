@@ -46,7 +46,7 @@
 	onclose(user, "computer")
 
 /obj/machinery/computer/atmos_alert/process()
-	if(..())
+	if(!(stat & (NOPOWER | BROKEN)))
 		src.updateDialog()
 
 /obj/machinery/computer/atmos_alert/update_icon()

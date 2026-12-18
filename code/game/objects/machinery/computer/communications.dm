@@ -53,7 +53,7 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 	return ..()
 
 /obj/machinery/computer/communications/process()
-	if(..())
+	if(!(stat & (NOPOWER | BROKEN)))
 		if(state != STATE_STATUSDISPLAY)
 			src.updateDialog()
 

@@ -70,5 +70,5 @@
 	onclose(user, "op")
 
 /obj/machinery/computer/operating/process()
-	if(..())
+	if(!(stat & (NOPOWER | BROKEN)))
 		src.updateDialog()

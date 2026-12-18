@@ -213,7 +213,7 @@
 		if(!(GET_TURF(item) in linked_holodeck))
 			derez(item, 0)
 
-	if(!..())
+	if(stat & (NOPOWER | BROKEN))
 		return
 	if(active)
 		if(!checkInteg(linked_holodeck))
