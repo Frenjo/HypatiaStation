@@ -36,3 +36,8 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/conveyor/conveyors_list)
 GLOBAL_GLOBL_LIST_NEW(obj/machinery/newscaster/all_newscasters)
 
 GLOBAL_GLOBL_LIST_NEW(mob/living/bot/bot_list)
+
+// Janitorial supplies, used by the janitor's PDA.
+GLOBAL_GLOBL_LIST_NEW(obj/item/mop/mops_list)
+GLOBAL_GLOBL_LIST_NEW(obj/structure/mopbucket/mop_buckets_list)
+GLOBAL_GLOBL_LIST_NEW(obj/structure/janitorialcart/janitorial_carts_list)

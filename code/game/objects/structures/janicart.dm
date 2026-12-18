@@ -15,9 +15,17 @@
 	var/obj/item/lightreplacer/myreplacer = null
 	var/signs = 0	//maximum capacity hardcoded below
 
+/obj/structure/janitorialcart/New()
+	. = ..()
+	GLOBL.janitorial_carts_list.Add(src)
+
 /obj/structure/janitorialcart/initialise()
 	. = ..()
 	create_reagents(100)
+
+/obj/structure/janitorialcart/Destroy()
+	GLOBL.janitorial_carts_list.Remove(src)
+	return ..()
 
 /obj/structure/janitorialcart/get_examine_text()
 	. = ..()

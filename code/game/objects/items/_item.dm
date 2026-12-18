@@ -572,14 +572,18 @@
 	if(blood_overlay)
 		return
 
-	var/icon/I = new /icon(icon, icon_state)
-	I.Blend(new /icon('icons/effects/decals/blood.dmi', rgb(255, 255, 255)), ICON_ADD) //fills the icon_state with white (except where it's transparent)
-	I.Blend(new /icon('icons/effects/decals/blood.dmi', "itemblood"), ICON_MULTIPLY) //adds blood and the remaining white areas become transparant
+	// Blending icons is slow, so items which look the same share one.
+	var/static/list/blood_icons = list()
+	var/icon_key = "[type]-[icon_state]"
+	var/icon/blood_icon = blood_icons[icon_key]
+	if(isnull(blood_icon))
+		blood_icon = new /icon(icon, icon_state)
+		blood_icon.Blend(new /icon('icons/effects/decals/blood.dmi', rgb(255, 255, 255)), ICON_ADD) //fills the icon_state with white (except where it's transparent)
+		blood_icon.Blend(new /icon('icons/effects/decals/blood.dmi', "itemblood"), ICON_MULTIPLY) //adds blood and the remaining white areas become transparant
+		blood_icons[icon_key] = blood_icon
 
-	//not sure if this is worth it. It attaches the blood_overlay to every item of the same type if they don't have one already made.
-	for(var/obj/item/A in GLOBL.movable_atom_list)
-		if(A.type == type && !A.blood_overlay)
-			A.blood_overlay = image(I)
+	// Every item needs its own image, as they're coloured separately.
+	blood_overlay = image(blood_icon)
 
 /obj/item/proc/showoff(mob/user)
 	for(var/mob/M in view(user))

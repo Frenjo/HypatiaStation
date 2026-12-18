@@ -2,6 +2,7 @@
 	name = "proximity sensor"
 	desc = "Used for scanning and alerting when someone enters a certain proximity."
 	icon_state = "prox"
+	atom_flags = ATOM_FLAG_PROXIMITY
 	matter_amounts = /datum/design/autolathe/proximity_sensor::materials
 	origin_tech = /datum/design/autolathe/proximity_sensor::req_tech
 

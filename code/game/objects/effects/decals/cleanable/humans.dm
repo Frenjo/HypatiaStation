@@ -43,6 +43,10 @@
 		D.cure(0)
 	return ..()
 
+/obj/effect/decal/cleanable/blood/clean_blood()
+	. = ..()
+	blood_DNA = list() // Blood on the floor always needs a list, as things walking through it copy from this.
+
 /obj/effect/decal/cleanable/blood/update_icon()
 	if(basecolor == "rainbow")
 		basecolor = "#[pick(list("FF0000", "FF7F00", "FFFF00", "00FF00", "0000FF", "4B0082", "8F00FF"))]"

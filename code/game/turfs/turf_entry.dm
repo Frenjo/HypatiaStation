@@ -59,7 +59,6 @@
 	if(mover.is_unsimulated())
 		return
 
-	var/loopsanity = 100
 	if(ismob(mover))
 		var/mob/mob = mover
 		if(isnull(mob.lastarea))
@@ -74,14 +73,9 @@
 
 		else if(!isspace(src))
 			mob.inertia_dir = 0
-	..()
-	var/objects = 0
-	for_no_type_check(var/atom/A, range(1))
-		if(A.is_unsimulated())
+	for_no_type_check(var/atom/A, range(src, 1))
+		if(!HAS_ATOM_FLAGS(A, ATOM_FLAG_PROXIMITY)) // Almost nothing reacts to this, so don't spawn() for everything else.
 			continue
-		if(objects > loopsanity)
-			break
-		objects++
 		spawn(0)
 			if(isnotnull(A) && isnotnull(mover))
 				A.HasProximity(mover, 1)

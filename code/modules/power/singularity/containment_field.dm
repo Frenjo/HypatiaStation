@@ -7,6 +7,7 @@
 	icon_state = "Contain_F"
 	anchored = TRUE
 	density = FALSE
+	atom_flags = ATOM_FLAG_PROXIMITY
 	obj_flags = OBJ_FLAG_UNACIDABLE
 
 	power_state = USE_POWER_OFF

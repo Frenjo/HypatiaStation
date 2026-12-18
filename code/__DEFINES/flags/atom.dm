@@ -12,3 +12,5 @@
 #define ATOM_FLAG_UNSIMULATED BITFLAG(5) // This atom doesn't get "affected by things".
 
 #define ATOM_FLAG_INITIALISED BITFLAG(6) // This atom has had initialise() called on it. Set by /atom/proc/initialise(), don't set this manually.
+
+#define ATOM_FLAG_PROXIMITY BITFLAG(7) // This atom has HasProximity() called on it when something moves next to it.

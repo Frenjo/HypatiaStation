@@ -18,6 +18,7 @@
 	name = "portable flasher"
 	desc = "A portable flashing device. Wrench to activate and deactivate. Cannot detect slow movements."
 	icon_state = "pflash1"
+	atom_flags = ATOM_FLAG_PROXIMITY
 	strength = 8
 	anchored = FALSE
 	base_state = "pflash"

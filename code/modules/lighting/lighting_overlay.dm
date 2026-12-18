@@ -26,6 +26,7 @@ GLOBAL_GLOBL_LIST_NEW(all_lighting_overlays) // Global list of lighting overlays
 		return
 
 	. = ..()
+	GLOBL.movable_atom_list.Remove(src) // Nothing looks for these in here and they'd be nearly half of the list.
 	verbs.Cut()
 	GLOBL.all_lighting_overlays.Add(src)
 

@@ -5,6 +5,7 @@
 	throwforce = 5
 	throw_speed = 2
 	throw_range = 4
+	atom_flags = ATOM_FLAG_PROXIMITY
 	obj_flags = OBJ_FLAG_CONDUCT //Copied this from old code, so this may or may not be necessary
 
 	var/status = 0   //0 - not readied //1 - bomb finished with welder

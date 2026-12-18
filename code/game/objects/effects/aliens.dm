@@ -343,6 +343,7 @@ Alien plants should do something if theres a lot of poison
 	desc = "It looks like a weird egg"
 	name = "egg"
 	icon_state = "egg_growing"
+	atom_flags = ATOM_FLAG_PROXIMITY
 	density = FALSE
 	anchored = TRUE
 

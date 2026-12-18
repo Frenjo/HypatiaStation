@@ -14,6 +14,11 @@
 /obj/item/mop/New()
 	. = ..()
 	create_reagents(5)
+	GLOBL.mops_list.Add(src)
+
+/obj/item/mop/Destroy()
+	GLOBL.mops_list.Remove(src)
+	return ..()
 
 /obj/item/mop/proc/clean(turf/open/A)
 	if(reagents.has_reagent(/datum/reagent/water, 1))

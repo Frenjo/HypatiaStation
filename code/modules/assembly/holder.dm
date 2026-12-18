@@ -3,6 +3,7 @@
 	icon = 'icons/obj/items/assemblies/new_assemblies.dmi'
 	icon_state = "holder"
 	item_state = "assembly"
+	atom_flags = ATOM_FLAG_PROXIMITY
 	obj_flags = OBJ_FLAG_CONDUCT
 	throwforce = 5
 	w_class = WEIGHT_CLASS_SMALL

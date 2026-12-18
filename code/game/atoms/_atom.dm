@@ -130,6 +130,7 @@ GLOBAL_GLOBL_LIST_INIT(global_map, null)
 /atom/proc/CheckExit()
 	return 1
 
+// Called when something moves next to this atom, if it has ATOM_FLAG_PROXIMITY.
 /atom/proc/HasProximity(atom/movable/AM)
 	return
 
@@ -222,11 +223,13 @@ Maxdistance is the longest range the beam will persist before it gives up.
 		if(toxvomit)
 			this.icon_state = "vomittox_[pick(1, 4)]"
 
+// Returns TRUE if there was any blood to clean, FALSE if not.
 /atom/proc/clean_blood()
 	germ_level = 0
-	if(islist(blood_DNA))
-		qdel(blood_DNA)
-		return 1
+	if(isnull(blood_DNA))
+		return FALSE
+	blood_DNA = null
+	return TRUE
 
 /atom/proc/get_global_map_pos()
 	if(!islist(GLOBL.global_map) || isemptylist(GLOBL.global_map))

@@ -5,6 +5,7 @@
 	icon_state = "camera"
 	layer = 5
 
+	atom_flags = ATOM_FLAG_PROXIMITY
 	machinery_flags = MACHINERY_FLAG_HAS_PANEL
 
 	power_state = USE_POWER_ACTIVE

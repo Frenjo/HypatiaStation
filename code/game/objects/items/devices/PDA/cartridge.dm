@@ -317,7 +317,7 @@
 		else
 			JaniData["user_loc"] = list("x" = 0, "y" = 0)
 		var/MopData[0]
-		for(var/obj/item/mop/M in GLOBL.movable_atom_list)
+		for_no_type_check(var/obj/item/mop/M, GLOBL.mops_list)
 			var/turf/ml = GET_TURF(M)
 			if(isnotnull(ml))
 				if(ml.z != cl.z)
@@ -330,7 +330,7 @@
 
 
 		var/BucketData[0]
-		for(var/obj/structure/mopbucket/B in GLOBL.movable_atom_list)
+		for_no_type_check(var/obj/structure/mopbucket/B, GLOBL.mop_buckets_list)
 			var/turf/bl = GET_TURF(B)
 			if(isnotnull(bl))
 				if(bl.z != cl.z)
@@ -354,7 +354,7 @@
 		if(!length(CbotData))
 			CbotData[++CbotData.len] = list("x" = 0, "y" = 0, dir = null, status = null)
 		var/CartData[0]
-		for(var/obj/structure/janitorialcart/B in GLOBL.movable_atom_list)
+		for_no_type_check(var/obj/structure/janitorialcart/B, GLOBL.janitorial_carts_list)
 			var/turf/bl = GET_TURF(B)
 			if(isnotnull(bl))
 				if(bl.z != cl.z)

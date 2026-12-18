@@ -233,7 +233,7 @@
 				H.update_inv_gloves(0)
 			H.gloves.germ_level = 0
 		else
-			if(H.bloody_hands)
+			if(. || H.bloody_hands)
 				H.bloody_hands = 0
 				H.update_inv_gloves(0)
 			H.germ_level = 0
