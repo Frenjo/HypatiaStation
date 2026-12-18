@@ -1,4 +1,10 @@
 /*
+===========================================================================================
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<SPACE NINJA GLOVES>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+===========================================================================================
+*/
+
+/*
 	Dear ninja gloves
 
 	This isn't because I like you
@@ -28,7 +34,7 @@
 	This was mostly introduced to keep ninja code from contaminating other code;
 	with this in place it would be easier to untangle the rest of it.
 
-	For the drain proc, see events/ninja.dm
+	For the drain proc, see energy_drain.dm
 */
 /obj/item/clothing/gloves/ninja/Touch(atom/A, proximity)
 	if(!candrain || draining)
@@ -116,3 +122,21 @@
 			return 1
 		drain("RESEARCH", A, suit)
 		return 1
+
+//=======//GENERAL PROCS//=======//
+
+/obj/item/clothing/gloves/ninja/proc/toggled()
+	set name = "Toggle Interaction"
+	set desc = "Toggles special interaction on or off."
+	set category = "Ninja Equip"
+
+	var/mob/living/carbon/human/U = loc
+	to_chat(U, "You <b>[candrain ? "disable" : "enable"]</b> special interaction.")
+	candrain = !candrain
+
+/obj/item/clothing/gloves/ninja/get_examine_text(mob/user)
+	. = ..()
+	if(user != loc)
+		return
+	if(!can_remove)
+		. += SPAN_INFO("The energy drain mechanism is <em>[candrain ? "active" : "inactive"]</em>.")

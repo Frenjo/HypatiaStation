@@ -149,7 +149,7 @@ GLOBAL_GLOBL_LIST_NEW(event_last_fired)
 				meteor_wave(10)
 				spawn_meteors()
 		if("Space Ninja")
-			//Handled in space_ninja.dm. Doesn't announce arrival, all sneaky-like.
+			//Handled in ninja_spawning.dm. Doesn't announce arrival, all sneaky-like.
 			space_ninja_arrival()
 		if("Radiation")
 			high_radiation_event()
