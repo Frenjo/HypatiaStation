@@ -123,7 +123,7 @@ move an amendment</a> to the drawing.</p>
 	for(var/channel in A.power_channels)
 		A.power_channels[channel] = FALSE
 	A.always_unpowered = FALSE
-	move_turfs_to_area(turfs, A)
+	A.take_turfs(turfs)
 
 	//for_no_type_check(var/turf/T, A.turf_list)
 	//	T.lighting_changed = 1
@@ -134,11 +134,6 @@ move an amendment</a> to the drawing.</p>
 		//to_world("DEBUG: create_area(5): <br>A.name=[A.name]<br>A.tag=[A.tag]<br>A.master=[ma]")
 		interact()
 	return
-
-/obj/item/blueprints/proc/move_turfs_to_area(list/turf/turfs, area/A)
-	A.contents.Add(turfs)
-	//oldarea.contents.Remove(usr.loc) // not needed
-	//T.forceMove(A) //error: cannot change constant value
 
 /obj/item/blueprints/proc/edit_area()
 	var/area/A = GET_AREA(src)

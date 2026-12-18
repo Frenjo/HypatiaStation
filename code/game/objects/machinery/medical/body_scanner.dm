@@ -149,6 +149,8 @@
 		stat &= ~NOPOWER
 	else
 		spawn(rand(0, 15))
+			if(powered()) // It could have come back by now.
+				return
 			src.icon_state = "body_scannerconsole-p"
 			stat |= NOPOWER
 

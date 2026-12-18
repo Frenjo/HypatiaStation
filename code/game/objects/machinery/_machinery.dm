@@ -92,6 +92,9 @@
 	var/static/static_uid = 0
 	var/uid
 
+	// The area whose machines_list this is currently in, see update_area().
+	var/area/current_area = null
+
 	// Power.
 	var/power_channel = EQUIP // This can be either EQUIP, LIGHT or ENVIRON.
 	var/power_state = USE_POWER_IDLE // This one used to be called use_power.
@@ -116,8 +119,7 @@
 
 	. = ..()
 	add_parts()
-	var/area/machine_area = GET_AREA(src)
-	machine_area.machines_list.Add(src)
+	update_area()
 
 /obj/machinery/initialise()
 	. = ..()
@@ -129,8 +131,8 @@
 	refresh_parts()
 
 /obj/machinery/Destroy()
-	var/area/machine_area = GET_AREA(src)
-	machine_area?.machines_list.Remove(src)
+	current_area?.machines_list.Remove(src)
+	current_area = null
 	global.PCmachinery.unregister_machine(src)
 
 	if(length(component_parts))
@@ -146,13 +148,31 @@
 			qdel(mover)
 	return ..()
 
-/obj/machinery/Move(NewLoc)
-	var/area/old_area = GET_AREA(src)
-	var/area/new_area = GET_AREA(NewLoc)
-	if(old_area != new_area)
-		old_area.machines_list.Remove(src)
-		new_area.machines_list.Add(src)
+/obj/machinery/Move()
 	. = ..()
+	if(. && update_area())
+		power_change()
+
+/obj/machinery/forceMove(atom/destination)
+	. = ..()
+	if(. && !GC_DESTROYED(src) && update_area())
+		power_change()
+
+/*
+ * update_area()
+ *
+ * Makes sure that this is in the machines_list of the area that it's in, and not in any others.
+ * This needs to be called whenever the machine or the turf under it changes area.
+ * Returns TRUE if the area was different, power_change() should usually be called afterwards.
+ */
+/obj/machinery/proc/update_area()
+	var/area/new_area = GET_AREA(src)
+	if(new_area == current_area)
+		return FALSE
+	current_area?.machines_list.Remove(src)
+	current_area = new_area
+	current_area?.machines_list.Add(src)
+	return TRUE
 
 // If you don't use process or power, why are you here?
 // Overrides that need to keep processing without using any power shouldn't return ..().

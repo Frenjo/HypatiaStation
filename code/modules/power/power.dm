@@ -90,7 +90,7 @@
 
 // remove and disconnect the machine from its current powernet
 /obj/machinery/power/proc/disconnect_from_network()
-	if(isnull(powernet))
+	if(!powernet) // APCs set this to 0.
 		return 0
 	powernet.remove_machine(src)
 	return 1

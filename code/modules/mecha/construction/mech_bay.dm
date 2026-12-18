@@ -71,6 +71,8 @@
 		stat &= ~NOPOWER
 	else
 		spawn(rand(0, 15))
+			if(powered()) // It could have come back by now.
+				return
 			stat |= NOPOWER
 			stop_charge()
 
@@ -152,6 +154,8 @@
 		stat &= ~NOPOWER
 	else
 		spawn(rand(0, 15))
+			if(powered()) // It could have come back by now.
+				return
 			icon_state = initial(icon_state) + "_nopower"
 			stat |= NOPOWER
 			recharge_port?.stop_charge()

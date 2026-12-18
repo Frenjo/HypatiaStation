@@ -181,6 +181,8 @@
 		update_icon()
 	else
 		spawn(rand(0, 15))
+			if(powered(ENVIRON)) // It could have come back by now.
+				return
 			stat |= NOPOWER
 			update_icon()
 

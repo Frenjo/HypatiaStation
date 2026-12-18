@@ -129,6 +129,8 @@
 			stat &= ~NOPOWER
 		else
 			spawn(rand(0, 15))
+				if(powered()) // It could have come back by now.
+					return
 				src.icon_state = "grey_target_prism"
 				stat |= NOPOWER
 

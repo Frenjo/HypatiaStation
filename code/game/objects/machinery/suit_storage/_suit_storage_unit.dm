@@ -59,6 +59,8 @@
 		update_icon()
 	else
 		spawn(rand(0, 15))
+			if(powered()) // It could have come back by now.
+				return
 			ispowered = FALSE
 			stat |= NOPOWER
 			islocked = FALSE

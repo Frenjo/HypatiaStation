@@ -1,3 +1,14 @@
+// Adds turfs to this area, along with any machines on them.
+/area/proc/take_turfs(list/turf/turfs)
+	for_no_type_check(var/turf/T, turfs)
+		var/area/old_area = T.loc
+		old_area.turf_list.Remove(T)
+		contents.Add(T)
+		turf_list.Add(T)
+		for(var/obj/machinery/machine in T)
+			if(machine.update_area())
+				machine.power_change()
+
 /area/proc/move_contents_to(area/A, turftoleave = null, direction = null, ignore_turf = null)
 	//Takes: Area. Optional: turf type to leave behind.
 	//Returns: Nothing.

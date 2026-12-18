@@ -76,6 +76,8 @@
 		stat &= ~NOPOWER
 	else
 		spawn(rand(0, 15))
+			if(powered()) // It could have come back by now.
+				return
 			stat |= NOPOWER
 	global.PCnanoui.update_uis(src) // update all UIs attached to src
 
@@ -351,6 +353,8 @@
 		stat &= ~NOPOWER
 	else
 		spawn(rand(0, 15))
+			if(powered()) // It could have come back by now.
+				return
 			stat |= NOPOWER
 
 /obj/machinery/chem_master/attackby(obj/item/B, mob/user)
@@ -641,6 +645,8 @@
 
 	else
 		spawn(rand(0, 15))
+			if(powered()) // It could have come back by now.
+				return
 			src.icon_state = (src.beaker ? "mixer1_nopower" : "mixer0_nopower")
 			stat |= NOPOWER
 

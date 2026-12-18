@@ -330,6 +330,8 @@
 			stat &= ~NOPOWER
 		else
 			spawn(rand(0, 15))
+				if(powered()) // It could have come back by now.
+					return
 				icon_state = "[initial(icon_state)]-off"
 				stat |= NOPOWER
 
