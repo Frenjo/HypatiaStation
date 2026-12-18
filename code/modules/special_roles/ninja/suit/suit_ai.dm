@@ -7,57 +7,48 @@ The AI stored in the suit, its hologram and taking control.
 
 //=======//REMOVING THE AI//=======//
 
-/obj/item/clothing/suit/space/ninja/proc/killai(mob/living/silicon/ai/A = AI)
-	if(isnull(A))
+// Kills and deletes the AI in the suit, if there is one.
+/obj/item/clothing/suit/space/ninja/proc/killai()
+	if(isnull(AI))
 		return
-	if(A.client)
-		to_chat(A, SPAN_WARNING("Self-erase protocol dete-- *bzzzzz*"))
-		CLOSE_BROWSER(A, "window=spideros")
+	var/mob/living/silicon/ai/dying_ai = AI
 	AI = null
-	A.death(1)//Kill, deleting mob.
-	qdel(A)
-	return
+	to_chat(dying_ai, SPAN_WARNING("Self-erase protocol dete-- *bzzzzz*"))
+	CLOSE_BROWSER(dying_ai, "window=spideros")
+	dying_ai.death(TRUE)
+	qdel(dying_ai)
 
 //=======//SPECIAL AI FUNCTIONS//=======//
 
-/obj/item/clothing/suit/space/ninja/proc/ai_holo(turf/T in oview(3, affecting))//To have an internal AI display a hologram to the AI and ninja only.
+// Has an internal AI display a hologram to the AI and ninja only.
+/obj/item/clothing/suit/space/ninja/proc/ai_holo(turf/T in oview(3, affecting))
 	set name = "Display Hologram"
 	set desc = "Channel a holographic image directly to the user's field of vision. Others will not see it."
 	set category = null
 	set src = usr.loc
 
-	if(is_suit_initialized && affecting && affecting.client && isturf(affecting.loc))//If the host exists and they are playing, and their location is a turf.
-		if(!hologram)//If there is not already a hologram.
-			hologram = new(T)//Spawn a blank effect at the location.
-			hologram.invisibility = INVISIBILITY_MAXIMUM//So that it doesn't show up, ever. This also means one could attach a number of images to a single obj and display them differently to differnet people.
-			hologram.anchored = TRUE//So it cannot be dragged by space wind and the like.
-			hologram.set_dir(get_dir(T, affecting.loc))
-			var/image/I = image(AI.holo_icon, hologram)//Attach an image to object.
-			hologram.i_attached = I//To attach the image in order to later reference.
-			AI << I
-			affecting << I
-			to_chat(affecting, "<i>An image flicks to life nearby. It appears visible to you only.</i>")
+	if(!is_suit_initialized || isnull(affecting?.client) || !isturf(affecting.loc))
+		to_chat(AI, SPAN_WARNING("ERROR: Unable to project image."))
+		return
+	if(isnotnull(hologram))
+		to_chat(AI, SPAN_WARNING("ERROR: Image feed in progress."))
+		return
 
-			verbs += /obj/item/clothing/suit/space/ninja/proc/ai_holo_clear
+	// The overlay itself can never be seen, only the image that's attached to it.
+	hologram = new /obj/effect/overlay(T)
+	hologram.invisibility = INVISIBILITY_MAXIMUM
+	hologram.anchored = TRUE // So it cannot be dragged by space wind and the like.
+	hologram.set_dir(get_dir(T, affecting.loc))
+	var/image/holo_image = image(AI.holo_icon, hologram)
+	hologram.i_attached = holo_image
+	AI << holo_image
+	affecting << holo_image
+	to_chat(affecting, "<i>An image flicks to life nearby. It appears visible to you only.</i>")
 
-			ai_holo_process()//Move to initialize
-		else
-			to_chat(AI, "\red ERROR: \black Image feed in progress.")
-	else
-		to_chat(AI, "\red ERROR: \black Unable to project image.")
-	return
+	verbs += /obj/item/clothing/suit/space/ninja/proc/ai_holo_clear
 
-/obj/item/clothing/suit/space/ninja/proc/ai_holo_process()
-	set background = BACKGROUND_ENABLED
-
-	spawn while(isnotnull(hologram))
-		// Once the suit is de-initialized, the AI is gone or the hologram is out of bounds.
-		if(!is_suit_initialized || isnull(AI) || get_dist(affecting, hologram.loc) > 3)
-			clear_hologram()
-			return
-		sleep(10)//Checks every second.
-
-/obj/item/clothing/suit/space/ninja/proc/ai_instruction()//Let's the AI know what they can do.
+// Lets the AI know what they can do.
+/obj/item/clothing/suit/space/ninja/proc/ai_instruction()
 	set name = "Instructions"
 	set desc = "Displays a list of helpful information."
 	set category = "AI Ninja Equip"
@@ -89,7 +80,6 @@ The AI stored in the suit, its hologram and taking control.
 	set src = usr.loc
 
 	display_spideros()
-	return
 
 /obj/item/clothing/suit/space/ninja/proc/ai_return_control()
 	set name = "Relinquish Control"
@@ -102,7 +92,6 @@ The AI stored in the suit, its hologram and taking control.
 	to_chat(affecting, "<b>UPDATE</b>: [AI.real_name] has ceased hacking attempt. All systems clear.")
 
 	remove_AI_verbs()
-	return
 
 //=======//AI VERBS//=======//
 

@@ -74,7 +74,7 @@ This is so anime it hurts. But that's the point.*/
 					playsound(U.loc, 'sound/effects/phasein.ogg', 25, 1)
 					playsound(U.loc, "sparks", 50, 1)
 					anim(U.loc,U,'icons/mob/mob.dmi',,"phasein",,U.dir)
-				suit_cooldown = 1
+				COOLDOWN_START(src, suit_cooldown, 1 SECOND)
 			else
 				to_chat(U, SPAN_WARNING("The VOID-shift device is malfunctioning, <B>teleportation failed</B>."))
 		else

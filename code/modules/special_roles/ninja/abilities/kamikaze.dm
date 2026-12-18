@@ -18,10 +18,8 @@ Or otherwise known as anime mode. Which also happens to be ridiculously powerful
 
 	kamikaze = TRUE
 
-	icon_state = U.gender == FEMALE ? "s-ninjakf" : "s-ninjak"
+	update_worn_icon()
 	if(n_gloves)
-		n_gloves.icon_state = "s-ninjak"
-		n_gloves.item_state = "s-ninjak"
 		n_gloves.candrain = 0
 		n_gloves.draining = 0
 		n_gloves.verbs -= /obj/item/clothing/gloves/ninja/proc/toggled

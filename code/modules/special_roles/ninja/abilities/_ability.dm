@@ -14,7 +14,7 @@ X is optional, tells the proc to check for specific stuff. C is also optional.
 All the procs here assume that the character is wearing the ninja suit if they are using the procs.
 They should, as I have made every effort for that to be the case.
 In the case that they are not, I imagine the game will run-time error like crazy.
-suit_cooldownown ticks off each second based on the suit recharge proc, in seconds. Default of 1 seconds. Some abilities have no cool down.
+suit_cooldown is started by the abilities and blocks all of them until it's over. Some abilities have no cool down.
 */
 /obj/item/clothing/suit/space/ninja/proc/ninjacost(energy_cost = 0, additional_cost = 0)
 	var/mob/living/carbon/human/U = affecting
@@ -35,7 +35,7 @@ suit_cooldownown ticks off each second based on the suit recharge proc, in secon
 			if(adrenaline_boosts <= 0)
 				to_chat(U, SPAN_WARNING("You do not have any more adrenaline boosters."))
 				return 1
-	return (suit_cooldown)	//Returns the value of the variable which counts down to zero.
+	return !COOLDOWN_FINISHED(src, suit_cooldown)
 
 //=======//TELEPORT GRAB CHECK//=======//
 
@@ -59,9 +59,6 @@ suit_cooldownown ticks off each second based on the suit recharge proc, in secon
 	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjablade
 	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjastar
 	verbs += /obj/item/clothing/suit/space/ninja/proc/ninjanet
-
-	is_suit_initialized = TRUE
-	slowdown = 0
 
 /obj/item/clothing/suit/space/ninja/proc/remove_ninja_verbs()
 	verbs -= /obj/item/clothing/suit/space/ninja/proc/ninjashift

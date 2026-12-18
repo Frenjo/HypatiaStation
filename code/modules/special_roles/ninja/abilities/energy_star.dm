@@ -29,11 +29,8 @@ This could be a lot better but I'm too tired atm.*/
 			if(targloc == curloc)
 				return
 			var/obj/projectile/energy/dart/A = new /obj/projectile/energy/dart(U.loc)
-			A.current = curloc
-			A.yo = targloc.y - curloc.y
-			A.xo = targloc.x - curloc.x
 			cell.use(C * 10)
-			A.process()
+			A.launch(target, U)
 		else
 			to_chat(U, SPAN_WARNING("There are no targets in view."))
 	return

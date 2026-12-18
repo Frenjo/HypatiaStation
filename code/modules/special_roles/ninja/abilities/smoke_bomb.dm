@@ -18,5 +18,5 @@ Not sure why this would be useful (it's not) but whatever. Ninjas need their smo
 		make_bad_smoke(10, FALSE, U.loc)
 		playsound(U.loc, 'sound/effects/bamf.ogg', 50, 2)
 		smoke_bombs--
-		suit_cooldown = 1
+		COOLDOWN_START(src, suit_cooldown, 1 SECOND)
 	return

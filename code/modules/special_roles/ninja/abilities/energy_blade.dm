@@ -32,7 +32,7 @@
 				U.put_in_inactive_hand(W)
 			spark_system.start()
 			playsound(U.loc, "sparks", 50, 1)
-			suit_cooldown = 1
+			COOLDOWN_START(src, suit_cooldown, 1 SECOND)
 	return
 
 //=======//BLADE CHECK//=======//

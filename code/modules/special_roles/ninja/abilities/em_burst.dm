@@ -16,6 +16,6 @@
 		var/mob/living/carbon/human/U = affecting
 		playsound(U.loc, 'sound/effects/EMPulse.ogg', 60, 2)
 		empulse(U, 2, 3) //Procs sure are nice. Slightly weaker than wizard's disable tch.
-		suit_cooldown = 2
+		COOLDOWN_START(src, suit_cooldown, 2 SECONDS)
 		cell.use(C * 10)
 	return

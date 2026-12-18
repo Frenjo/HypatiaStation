@@ -12,43 +12,47 @@ The CLOAK-tech device.
 	set desc = "Utilize the internal CLOAK-tech device to activate or deactivate stealth-camo."
 	set category = "Ninja Equip"
 
-	if(controller == NINJA_WEARER_CONTROL && !suit_busy)
-		toggle_stealth()
-	else
+	if(controller != NINJA_WEARER_CONTROL || suit_busy)
 		to_chat(affecting, SPAN_WARNING("Stealth does not appear to work!"))
-	return
+		return
+	toggle_stealth()
 
 //=======//TOGGLING STEALTH//=======//
 
 /obj/item/clothing/suit/space/ninja/proc/toggle_stealth()
-	var/mob/living/carbon/human/U = affecting
 	if(stealth_mode)
 		cancel_stealth()
-	else
-		anim(U.loc,U,'icons/mob/mob.dmi',,"cloak",,U.dir)
-		stealth_mode = !stealth_mode
-		icon_state = U.gender==FEMALE ? "s-ninjasf" : "s-ninjas"
-		U.regenerate_icons()	//update their icons
-		to_chat(U, SPAN_INFO("You are now invisible to normal detection."))
-		for(var/mob/O in oviewers(U))
-			O.show_message("[U.name] vanishes into thin air!",1)
-		U.invisibility = INVISIBILITY_OBSERVER
-	return
+		return
 
+	// This sleeps until the animation is over, so make sure that the suit can still cloak afterwards.
+	anim(affecting.loc, affecting, 'icons/mob/mob.dmi', , "cloak", , affecting.dir)
+	if(!is_suit_initialized || stealth_mode || kamikaze)
+		return
+
+	stealth_mode = TRUE
+	update_worn_icon()
+	affecting.visible_message(
+		"[affecting.name] vanishes into thin air!",
+		SPAN_INFO("You are now invisible to normal detection.")
+	)
+	affecting.invisibility = INVISIBILITY_OBSERVER
+
+// Returns TRUE if the suit was cloaked.
 /obj/item/clothing/suit/space/ninja/proc/cancel_stealth()
-	var/mob/living/carbon/human/U = affecting
-	if(stealth_mode)
-		spawn(0) // anim() sleeps.
-			anim(U.loc,U,'icons/mob/mob.dmi',,"uncloak",,U.dir)
-		stealth_mode =! stealth_mode
-		to_chat(U, SPAN_INFO("You are now visible."))
-		U.invisibility = 0
-		for(var/mob/O in oviewers(U))
-			O.show_message("[U.name] appears from thin air!",1)
-		icon_state = U.gender==FEMALE ? "s-ninjanf" : "s-ninjan"
-		U.regenerate_icons()	//update their icons
-		return 1
-	return 0
+	if(!stealth_mode)
+		return FALSE
+
+	stealth_mode = FALSE
+	var/mob/living/carbon/human/wearer = affecting // In case that the suit is being deleted.
+	spawn(0) // anim() sleeps.
+		anim(wearer.loc, wearer, 'icons/mob/mob.dmi', , "uncloak", , wearer.dir)
+	affecting.invisibility = 0
+	update_worn_icon()
+	affecting.visible_message(
+		"[affecting.name] appears from thin air!",
+		SPAN_INFO("You are now visible.")
+	)
+	return TRUE
 
 //=======//HELPER PROCS//=======//
 

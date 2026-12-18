@@ -7,51 +7,48 @@ Power use, cooldowns and the self-destruct.
 
 //=======//PROCESS PROCS//=======//
 
-/obj/item/clothing/suit/space/ninja/proc/ntick(mob/living/carbon/human/wearer = affecting)
-	set background = BACKGROUND_ENABLED
+/obj/item/clothing/suit/space/ninja/process()
+	if(!is_suit_initialized)
+		return PROCESS_KILL
+	if(isnull(affecting)) // Kills the suit and attached objects.
+		terminate()
+		return PROCESS_KILL
+	if(affecting.stat == DEAD) // Covers dying while the suit was still starting up.
+		self_destruct()
+		return PROCESS_KILL
 
-	//Runs in the background while the suit is initialized.
-	spawn while(is_suit_initialized) // When turned off the proc stops.
+	if(AI?.stat == DEAD) // Shouldn't happen without purging, could happen.
+		if(controller == NINJA_AI_CONTROL)
+			ai_return_control()
+		killai()
+	if(isnotnull(hologram) && (isnull(AI) || get_dist(affecting, hologram.loc) > 3))
+		clear_hologram()
 
-		//Let's check for some safeties.
-		if(isnull(affecting))
-			terminate()//Kills the suit and attached objects.
-			return
-		if(wearer.stat == DEAD) // Covers dying while the suit was still starting up.
-			self_destruct()
-			return
+	drain_power()
 
-		if(AI?.stat == DEAD) //If there is an AI and it's ded. Shouldn't happen without purging, could happen.
-			if(controller == NINJA_AI_CONTROL)
-				ai_return_control() //Return control to ninja if the AI was previously in control.
-			killai() //Delete AI.
+// Uses up power for everything that's active, all of the costs are per second.
+/obj/item/clothing/suit/space/ninja/proc/drain_power()
+	var/total_drain = passive_energy_drain
+	if(kamikaze)
+		total_drain = kamikaze_energy_drain
+		if(prob(suit_action_delay)) // Suit delay is used as probability. May change later.
+			affecting.adjustBruteLoss(kamikaze_passive_damage * NINJA_SUIT_PROCESS_SECONDS)
+	else
+		if(blade_check(affecting))
+			total_drain += active_energy_drain
+		if(stealth_mode)
+			total_drain += active_energy_drain
 
-		//Now let's do the normal processing.
-		suit_cooldown = max(0, suit_cooldown - 1)
+	cell.charge = max(0, cell.charge - total_drain * NINJA_SUIT_PROCESS_SECONDS)
+	if(cell.charge > 0)
+		return
 
-		var/total_drain = passive_energy_drain //s_cost is the default energy cost each ntick, usually 5.
-		if(!kamikaze)
-			if(blade_check(wearer))//If there is a blade held in hand.
-				total_drain += active_energy_drain
-			if(stealth_mode)//If stealth is active.
-				total_drain += active_energy_drain
-		else
-			if(prob(suit_action_delay))//Suit delay is used as probability. May change later.
-				wearer.adjustBruteLoss(kamikaze_passive_damage)//Default damage done, usually 1.
-			total_drain = kamikaze_energy_drain//kamikaze cost.
-
-		cell.charge -= total_drain
-		if(cell.charge <= 0)
-			if(kamikaze)
-				wearer.say("I DIE TO LIVE AGAIN!")
-				CLOSE_BROWSER(wearer, "window=spideros") // Just in case.
-				wearer.death()
-				return
-
-			cell.charge = 0
-			cancel_stealth()
-
-		sleep(1 SECONDS)//Checks every second.
+	if(kamikaze)
+		affecting.say("I DIE TO LIVE AGAIN!")
+		CLOSE_BROWSER(affecting, "window=spideros") // Just in case.
+		affecting.death()
+		return
+	cancel_stealth()
 
 //=======//SELF-DESTRUCT//=======//
 

@@ -5,71 +5,105 @@
 Putting cells, disks, beakers, AIs and pAIs into the suit.
 */
 
-/obj/item/clothing/suit/space/ninja/attackby(obj/item/I, mob/U)
-	if(U==affecting)//Safety, in case you try doing this without wearing the suit/being the person with the suit.
-		if(istype(I, /obj/item/aicard))//If it's an AI card.
-			if(controller == NINJA_WEARER_CONTROL)
-				I:transfer_ai("NINJASUIT","AICARD",src,U)
-			else
-				to_chat(U, "\red <b>ERROR</b>: \black Remote access channel disabled.")
-			return//Return individually so that ..() can run properly at the end of the proc.
-		else if(istype(I, /obj/item/paicard) && !pai)//If it's a pai card.
-			U:drop_item()
-			I.forceMove(src)
-			pai = I
-			to_chat(U, SPAN_INFO("You slot \the [I] into \the [src]."))
-			updateUsrDialog()
-			return
-		else if(istype(I, /obj/item/reagent_holder/glass))//If it's a glass beaker.
-			var/total_reagent_transfer//Keep track of this stuff.
-			for(var/reagent_id in reagent_list)
-				var/datum/reagent/R = I.reagents.has_reagent(reagent_id)//Mostly to pull up the name of the reagent after calculating. Also easier to use than writing long proc paths.
-				if(R&&reagents.get_reagent_amount(reagent_id)<adrenaline_max_volume+(reagent_id == /datum/reagent/radium?(adrenaline_boosts*adrenaline_inject_volume):0)&&R.volume>=adrenaline_inject_volume)//Radium is always special.
-					//Here we determine how much reagent will actually transfer if there is enough to transfer or there is a need of transfer. Minimum of max amount available (using adrenaline_inject_volume) or amount needed.
-					var/amount_to_transfer = min( (adrenaline_max_volume+(reagent_id == /datum/reagent/radium?(adrenaline_boosts*adrenaline_inject_volume):0)-reagents.get_reagent_amount(reagent_id)) ,(round(R.volume/adrenaline_inject_volume))*adrenaline_inject_volume)//In the end here, we round the amount available, then multiply it again.
-					R.volume -= amount_to_transfer//Remove from reagent volume. Don't want to delete the reagent now since we need to perserve the name.
-					reagents.add_reagent(reagent_id, amount_to_transfer)//Add to suit. Reactions are not important.
-					total_reagent_transfer += amount_to_transfer//Add to total reagent trans.
-					to_chat(U, "Added [amount_to_transfer] units of [R.name].") // Reports on the specific reagent added.
-					I.reagents.update_total()//Now we manually update the total to make sure everything is properly shoved under the rug.
+/obj/item/clothing/suit/space/ninja/attackby(obj/item/I, mob/user)
+	if(user != affecting) // Only the wearer can put things into the suit.
+		return ..()
 
-			to_chat(U, "Replenished a total of [total_reagent_transfer ? total_reagent_transfer : "zero"] chemical units.") // Let the player know how much total volume was added.
+	if(istype(I, /obj/item/aicard))
+		if(controller == NINJA_WEARER_CONTROL)
+			I.transfer_ai("NINJASUIT", "AICARD", src, user)
+		else
+			to_chat(user, SPAN_WARNING("<B>ERROR</B>: Remote access channel disabled."))
+		return TRUE
+
+	if(istype(I, /obj/item/paicard) && isnull(pai))
+		insert_pai(I, user)
+		return TRUE
+
+	if(istype(I, /obj/item/reagent_holder/glass))
+		refill_reagents(I, user)
+		return TRUE
+
+	if(istype(I, /obj/item/cell))
+		upgrade_cell(I, user)
+		return TRUE
+
+	if(istype(I, /obj/item/disk/tech))
+		insert_tech_disk(I, user)
+		return TRUE
+
+	return ..()
+
+/obj/item/clothing/suit/space/ninja/proc/insert_pai(obj/item/paicard/card, mob/user)
+	user.drop_item()
+	card.forceMove(src)
+	pai = card
+	to_chat(user, SPAN_INFO("You slot \the [card] into \the [src]."))
+	updateUsrDialog()
+
+// Returns the most that the suit can hold of the provided reagent.
+// Radium is always special, because the adrenaline boosters use it as well.
+/obj/item/clothing/suit/space/ninja/proc/get_reagent_capacity(reagent_type)
+	. = adrenaline_max_volume
+	if(reagent_type == /datum/reagent/radium)
+		. += adrenaline_boosts * adrenaline_inject_volume
+
+// Refills the suit's reagents from a container, one injection's worth at a time.
+/obj/item/clothing/suit/space/ninja/proc/refill_reagents(obj/item/reagent_holder/glass/container, mob/user)
+	var/total_transferred = 0
+	for_no_type_check(var/datum/reagent/reagent_type, reagent_list)
+		var/needed = get_reagent_capacity(reagent_type) - reagents.get_reagent_amount(reagent_type)
+		var/injections = round(container.reagents.get_reagent_amount(reagent_type) / adrenaline_inject_volume)
+		var/amount = min(needed, injections * adrenaline_inject_volume)
+		if(amount <= 0)
+			continue
+		container.reagents.remove_reagent(reagent_type, amount, TRUE)
+		reagents.add_reagent(reagent_type, amount)
+		total_transferred += amount
+		to_chat(user, "Added [amount] units of [reagent_type::name].")
+
+	to_chat(user, "Replenished a total of [total_transferred || "zero"] chemical units.")
+
+// Swaps the suit's cell for a bigger one, keeping the charge.
+/obj/item/clothing/suit/space/ninja/proc/upgrade_cell(obj/item/cell/new_cell, mob/user)
+	if(new_cell.maxcharge <= cell.maxcharge || !n_gloves?.candrain)
+		return
+
+	to_chat(user, SPAN_INFO("Higher maximum capacity detected.<br>Upgrading..."))
+	if(!do_after(user, suit_action_delay) || !n_gloves?.candrain)
+		to_chat(user, SPAN_WARNING("Procedure interrupted. Protocol terminated."))
+		return
+
+	var/obj/item/cell/old_cell = cell
+	user.drop_item()
+	new_cell.forceMove(src)
+	new_cell.charge = min(new_cell.charge + old_cell.charge, new_cell.maxcharge)
+	cell = new_cell
+
+	old_cell.charge = 0
+	old_cell.corrupt()
+	old_cell.updateicon()
+	old_cell.add_fingerprint(user)
+	user.put_in_hands(old_cell)
+	to_chat(user, SPAN_INFO("Upgrade complete. Maximum capacity: <b>[round(cell.maxcharge / 100)]</b>%"))
+
+// Copies the research on a disk to the suit and wipes it, or stores the disk if it's blank.
+/obj/item/clothing/suit/space/ninja/proc/insert_tech_disk(obj/item/disk/tech/disk, mob/user)
+	if(isnotnull(disk.stored))
+		to_chat(user, SPAN_INFO("Research information detected, processing..."))
+		if(!do_after(user, suit_action_delay))
+			to_chat(user, SPAN_WARNING("<B>ERROR</B>: Procedure interrupted. Process terminated."))
 			return
-		else if(istype(I, /obj/item/cell))
-			if(I:maxcharge > cell.maxcharge && n_gloves?.candrain)
-				to_chat(U, "\blue Higher maximum capacity detected.<br>Upgrading...")
-				if (n_gloves?.candrain && do_after(U, suit_action_delay))
-					U.drop_item()
-					I.forceMove(src)
-					I:charge = min(I:charge+cell.charge, I:maxcharge)
-					var/obj/item/cell/old_cell = cell
-					old_cell.charge = 0
-					U.put_in_hands(old_cell)
-					old_cell.add_fingerprint(U)
-					old_cell.corrupt()
-					old_cell.updateicon()
-					cell = I
-					to_chat(U, SPAN_INFO("Upgrade complete. Maximum capacity: <b>[round(cell.maxcharge / 100)]</b>%"))
-				else
-					to_chat(U, SPAN_WARNING("Procedure interrupted. Protocol terminated."))
-			return
-		else if(istype(I, /obj/item/disk/tech))//If it's a data disk, we want to copy the research on to the suit.
-			var/obj/item/disk/tech/TD = I
-			if(TD.stored)//If it has something on it.
-				to_chat(U, "Research information detected, processing...")
-				if(do_after(U, suit_action_delay))
-					stored_research[TD.stored] = max(stored_research[TD.stored], TD.stored_level)
-					TD.stored = null
-					TD.stored_level = 0
-					to_chat(U, SPAN_INFO("Data analysed and updated. Disk erased."))
-				else
-					to_chat(U, "\red <b>ERROR</b>: \black Procedure interrupted. Process terminated.")
-			else if(isnotnull(t_disk))
-				to_chat(U, SPAN_WARNING("There is already a disk in \the [src]."))
-			else
-				U.drop_item()
-				I.forceMove(src)
-				t_disk = I
-				to_chat(U, SPAN_INFO("You slot \the [I] into \the [src]."))
-			return
-	..()
+		stored_research[disk.stored] = max(stored_research[disk.stored], disk.stored_level)
+		disk.stored = null
+		disk.stored_level = 0
+		to_chat(user, SPAN_INFO("Data analysed and updated. Disk erased."))
+		return
+
+	if(isnotnull(t_disk))
+		to_chat(user, SPAN_WARNING("There is already a disk in \the [src]."))
+		return
+	user.drop_item()
+	disk.forceMove(src)
+	t_disk = disk
+	to_chat(user, SPAN_INFO("You slot \the [disk] into \the [src]."))
