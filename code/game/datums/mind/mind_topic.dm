@@ -358,7 +358,7 @@
 				wizard_role.name_wizard(current)
 			if("autoobjectives")
 				if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-					wizard_role.forge_wizard_objectives(src)
+					wizard_role.forge_wizard_objectives(current)
 					to_chat(user, SPAN_INFO("The objectives for wizard [key] have been generated. You can edit them and anounce manually."))
 
 	else if(topic.has("changeling"))

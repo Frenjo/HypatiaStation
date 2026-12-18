@@ -196,6 +196,8 @@
 		if(isnotnull(H.client) && isnotnull(H.mind))
 			// NT relation option
 			var/datum/mind/human_mind = H.mind
+			if(isnull(human_mind.assigned_job))
+				continue // They're not part of the crew.
 			if(human_mind.has_special_role(SPECIAL_ROLE_WIZARD) || human_mind.has_special_role(SPECIAL_ROLE_NINJA) \
 			|| human_mind.has_special_role(SPECIAL_ROLE_NUCLEAR_OPERATIVE) || human_mind.has_special_role(SPECIAL_ROLE_VOX_RAIDER))
 				continue	//NT intelligence ruled out possiblity that those are too classy to pretend to be a crew.
@@ -222,10 +224,10 @@
 	for_no_type_check(var/mob/M, suspects)
 		switch(rand(1, 100))
 			if(1 to 50)
-				text += "Someone with the job of <b>[M.mind.assigned_job.title]</b>."
+				text += "Someone with the job of <b>[M.mind.assigned_job?.title]</b>."
 				text += "<br>"
 			else
-				text += "<b>[M.name]</b>, the <b>[M.mind.assigned_job.title]</b>."
+				text += "<b>[M.name]</b>, the <b>[M.mind.assigned_job?.title]</b>."
 				text += "<br>"
 
 	print_command_report(text)
@@ -355,7 +357,7 @@
 /datum/game_mode/proc/get_living_heads()
 	. = list()
 	for(var/mob/living/carbon/human/player in GLOBL.mob_list)
-		if(player.stat != DEAD && player.mind?.assigned_job.head_position)
+		if(player.stat != DEAD && player.mind?.assigned_job?.head_position)
 			. += player.mind
 
 ////////////////////////////
@@ -364,7 +366,7 @@
 /datum/game_mode/proc/get_all_heads()
 	. = list()
 	for_no_type_check(var/mob/player, GLOBL.mob_list)
-		if(player.mind?.assigned_job.head_position)
+		if(player.mind?.assigned_job?.head_position)
 			. += player.mind
 
 //////////////////////////

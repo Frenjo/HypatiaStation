@@ -12,7 +12,7 @@
 
 /decl/special_role/changeling/setup(mob/living/carbon/changeling)
 	. = ..()
-	global.PCticker.mode.changelings.Add(changeling)
+	global.PCticker.mode.changelings |= changeling.mind
 	grant_changeling_powers(changeling)
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		forge_changeling_objectives(changeling)
@@ -61,7 +61,7 @@
 	to_chat(changeling, SPAN_DANGER("<font size=3>You are a changeling!</font>"))
 	to_chat(changeling, SPAN_DANGER("Use say \":g message\" to communicate with your fellow changelings. Remember: you get all of their absorbed DNA if you absorb them."))
 
-	if(istype(changeling.mind.assigned_job.type, /datum/job/clown))
+	if(istype(changeling.mind.assigned_job, /datum/job/clown))
 		to_chat(changeling, "You have evolved beyond your clownish nature, allowing you to wield weapons without harming yourself.")
 		changeling.mutations.Remove(MUTATION_CLUMSY)
 

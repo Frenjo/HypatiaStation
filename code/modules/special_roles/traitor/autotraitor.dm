@@ -14,6 +14,7 @@
 
 /datum/game_mode/traitor/auto/pre_setup()
 	. = ..()
+	selected_traitors.Cut() // This mode picks its own number of traitors below.
 	possible_traitors = get_players_for_role(/decl/special_role/traitor)
 	// Stop setup if no possible traitors
 	if(!length(possible_traitors))
@@ -38,6 +39,8 @@
 		num_traitors = max(1, min(num_players(), traitors_possible))
 
 	for(var/i = 0, i < num_traitors, i++)
+		if(!length(possible_traitors))
+			break
 		var/datum/mind/traitor = pick(possible_traitors)
 		selected_traitors += traitor
 		possible_traitors.Remove(traitor)
@@ -45,9 +48,6 @@
 /datum/game_mode/traitor/auto/post_setup()
 	. = ..()
 	CONFIG_SET(/decl/configuration_entry/respawn, TRUE)
-	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	for_no_type_check(var/datum/mind/traitor, selected_traitors)
-		traitor_role.setup(traitor.current)
 	traitorcheckloop()
 
 /datum/game_mode/traitor/auto/proc/traitorcheckloop()

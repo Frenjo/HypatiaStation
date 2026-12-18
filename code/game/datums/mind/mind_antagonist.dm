@@ -3,7 +3,7 @@
 
 	if(isnull(special_role))
 		return
-	special_roles.Add(special_role)
+	special_roles |= special_role
 
 /datum/mind/proc/has_special_role(special_role = null)
 	SHOULD_NOT_OVERRIDE(TRUE)

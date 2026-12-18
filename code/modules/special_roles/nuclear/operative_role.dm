@@ -19,6 +19,7 @@
 
 /decl/special_role/operative/setup(mob/living/carbon/human/operative)
 	. = ..()
+	global.PCticker.mode.syndicates |= operative.mind
 
 	var/static/spawnpos = 1
 	if(spawnpos > length(operative_spawns))
@@ -30,6 +31,7 @@
 
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		forge_syndicate_objectives(operative)
+	strip_equipment(operative)
 	operative.equip_outfit(/decl/hierarchy/outfit/syndicate/nuclear)
 	greet_operative(operative, spawnpos == 1)
 	spawnpos++

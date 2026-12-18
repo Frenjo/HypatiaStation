@@ -91,8 +91,8 @@
 
 	if(IS_GAME_MODE(/datum/game_mode/heist))
 		var/datum/game_mode/heist/M = global.PCticker.mode
-		M.cortical_stacks.Add(I)
-		M.raiders[H.mind] = I
+		if(H.mind in M.raiders) // Any vox in the crew aren't the raiders' responsibility.
+			M.register_cortical_stack(H)
 
 /datum/species/vox/handle_post_spawn(mob/living/carbon/human/H)
 	. = ..()

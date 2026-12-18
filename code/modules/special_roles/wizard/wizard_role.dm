@@ -6,7 +6,7 @@
 
 /decl/special_role/wizard/setup(mob/living/carbon/human/wizard)
 	. = ..()
-	global.PCticker.mode.wizards.Add(wizard.mind)
+	global.PCticker.mode.wizards |= wizard.mind
 	if(!length(GLOBL.wizardstart))
 		wizard.forceMove(pick(GLOBL.latejoin))
 		to_chat(wizard, "HOT INSERTION, GO GO GO!")

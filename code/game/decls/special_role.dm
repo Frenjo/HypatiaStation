@@ -18,13 +18,24 @@
 	RETURN_TYPE(/list/datum/mind)
 
 	. = list()
-	if(isemptylist(restricted_jobs))
-		return .
-
 	for_no_type_check(var/datum/mind/candidate, candidates)
-		for(var/datum/job/job_type in restricted_jobs)
-			if(!istype(candidate.assigned_job, job_type))
-				. += candidate
+		if(!has_restricted_job(candidate))
+			. += candidate
+
+// Returns TRUE if the provided mind has a job that can't be this special role.
+/decl/special_role/proc/has_restricted_job(datum/mind/candidate)
+	// These are typepaths so the variable can't be typed, as that would filter them all out.
+	for(var/job_type in restricted_jobs)
+		if(istype(candidate.assigned_job, job_type))
+			return TRUE
+	return FALSE
+
+// Deletes everything that the provided human is wearing or holding, so their new equipment has somewhere to go.
+/decl/special_role/proc/strip_equipment(mob/living/carbon/human/specialist)
+	for(var/obj/item/I in specialist)
+		if(istype(I, /obj/item/implant))
+			continue
+		qdel(I)
 
 /decl/special_role/proc/setup(mob/living/specialist)
 	SHOULD_CALL_PARENT(TRUE)

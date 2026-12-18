@@ -27,7 +27,7 @@
 
 	var/head_check = 0
 	for(var/mob/dead/new_player/player in GLOBL.dead_mob_list)
-		if(player.mind.assigned_job.head_position)
+		if(player.mind.assigned_job?.head_position)
 			head_check = 1
 			break
 
@@ -66,12 +66,12 @@
 
 /datum/game_mode/revolution/rp_revolution/greet_revolutionary(datum/mind/rev_mind, you_are = 1)
 	var/obj_count = 1
+	rev_mind.assign_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY)
 	if(you_are)
 		to_chat(rev_mind.current, SPAN_INFO("You are a member of the revolutionaries' leadership!"))
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		for_no_type_check(var/datum/objective/objective, rev_mind.objectives)
 			to_chat(rev_mind.current, "<B>Objective #[obj_count]</B>: [objective.explanation_text]")
-			rev_mind.assign_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY)
 			obj_count++
 	else
 		FEEDBACK_ANTAGONIST_GREETING_GUIDE(rev_mind.current)
@@ -238,7 +238,7 @@
 
 /datum/game_mode/revolution/rp_revolution/latespawn(mob/M)
 	. = ..()
-	if(M.mind.assigned_job.head_position)
+	if(M.mind.assigned_job?.head_position)
 		log_debug("Adding head kill/capture/convert objective for [M.name]")
 		heads += M
 
@@ -246,6 +246,6 @@
 			var/datum/objective/mutiny/rp/rev_obj = new
 			rev_obj.owner = rev_mind
 			rev_obj.target = M.mind
-			rev_obj.explanation_text = "Assassinate, convert or capture [M.real_name], the [M.mind.assigned_job.title]."
+			rev_obj.explanation_text = "Assassinate, convert or capture [M.real_name], the [M.mind.assigned_job?.title]."
 			rev_mind.objectives += rev_obj
-			to_chat(rev_mind.current, SPAN_WARNING("A new Head of Staff, [M.real_name], the [M.mind.assigned_job.title] has appeared. Your objectives have been updated."))
+			to_chat(rev_mind.current, SPAN_WARNING("A new Head of Staff, [M.real_name], the [M.mind.assigned_job?.title] has appeared. Your objectives have been updated."))

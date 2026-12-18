@@ -24,7 +24,8 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/proc/find_target()
 	var/list/possible_targets = list()
 	for_no_type_check(var/datum/mind/possible_target, global.PCticker.minds)
-		if(possible_target != owner && ishuman(possible_target.current) && possible_target.current.stat != DEAD)
+		// Anyone without a job isn't part of the crew.
+		if(possible_target != owner && isnotnull(possible_target.assigned_job) && ishuman(possible_target.current) && possible_target.current.stat != DEAD)
 			possible_targets += possible_target
 	if(length(possible_targets))
 		target = pick(possible_targets)
@@ -34,7 +35,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 		if(possible_target == owner || !ishuman(possible_target.current))
 			continue
 
-		if(!role_type && possible_target.assigned_job.title == role)
+		if(!role_type && possible_target.assigned_job?.title == role)
 			target = possible_target
 			break
 

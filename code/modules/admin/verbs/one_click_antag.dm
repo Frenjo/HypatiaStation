@@ -38,13 +38,13 @@
 	for(var/mob/living/carbon/human/applicant in GLOBL.player_list)
 		if(!(applicant.client.prefs.be_special & role.role_flag))
 			continue
-		if(!applicant.stat || isnull(applicant.mind))
+		if(applicant.stat || isnull(applicant.mind))
 			continue
 		if(applicant.mind.has_special_role(role.role_type))
 			continue
 		if(jobban_isbanned(applicant, role.role_type) || jobban_isbanned(applicant, "Syndicate"))
 			continue
-		if(applicant.job in role.restricted_jobs)
+		if(role.has_restricted_job(applicant.mind))
 			continue
 		. += (applicant)
 

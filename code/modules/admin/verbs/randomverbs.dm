@@ -373,7 +373,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(G_found.mind && !G_found.mind.active)	//mind isn't currently in use by someone/something
 		/*Try and locate a record for the person being respawned through data_core.
 		This isn't an exact science but it does the trick more often than not.*/
-		var/id = md5("[G_found.real_name][G_found.mind.assigned_job.title]")
+		var/id = md5("[G_found.real_name][G_found.mind.assigned_job?.title]")
 		for_no_type_check(var/datum/record/t, GLOBL.data_core.locked)
 			if(t.fields["id"] == id)
 				record_found = t//We shall now reference the record.
@@ -432,33 +432,33 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	var/player_key = G_found.key
 
 	//Now for special roles and equipment.
-	switch(new_character.mind.special_roles[1])
-		if("traitor")
-			global.CTjobs.equip_rank(new_character, new_character.mind.assigned_job.title, TRUE)
+	switch(new_character.mind.has_special_role() ? new_character.mind.special_roles[1] : null)
+		if(SPECIAL_ROLE_TRAITOR)
+			global.CTjobs.equip_rank(new_character, new_character.mind.assigned_job?.title, TRUE)
 			global.PCticker.mode.equip_traitor(new_character)
-		if("Wizard")
+		if(SPECIAL_ROLE_WIZARD)
 			new_character.forceMove(pick(GLOBL.wizardstart))
 			//ticker.mode.learn_basic_spells(new_character)
 			var/decl/special_role/wizard/wizard_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 			wizard_role.equip_wizard(new_character)
-		if("Syndicate")
+		if(SPECIAL_ROLE_NUCLEAR_OPERATIVE)
 			var/obj/effect/landmark/synd_spawn = locate("landmark*Syndicate-Spawn")
 			if(synd_spawn)
 				new_character.forceMove(GET_TURF(synd_spawn))
 			new_character.equip_outfit(/decl/hierarchy/outfit/syndicate/nuclear)
-		if("Ninja")
+		if(SPECIAL_ROLE_NINJA)
 			new_character.equip_outfit(/decl/hierarchy/outfit/space_ninja)
 			var/atom/move_to = find_ninja_start()
 			if(!isnull(move_to))
 				new_character.forceMove(move_to)
 
-		if("Death Commando")//Leaves them at late-join spawn.
+		if(SPECIAL_ROLE_DEATH_COMMANDO)//Leaves them at late-join spawn.
 			new_character.equip_outfit(/decl/hierarchy/outfit/death_commando/standard)
 			new_character.internal = new_character.suit_store
 			new_character.internals.icon_state = "internal1"
 
 		else // They may also be a cyborg or AI.
-			switch(new_character.mind.assigned_job.type)
+			switch(new_character.mind.assigned_job?.type)
 				if(/datum/job/robot)//More rigging to make em' work and check if they're traitor.
 					new_character = new_character.Robotize()
 					if(new_character.mind.has_special_role(SPECIAL_ROLE_TRAITOR))
@@ -469,7 +469,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 						call(/datum/game_mode/proc/add_law_zero)(new_character)
 				//Add aliens.
 				else
-					global.CTjobs.equip_rank(new_character, new_character.mind.assigned_job.title, TRUE)//Or we simply equip them.
+					global.CTjobs.equip_rank(new_character, new_character.mind.assigned_job?.title, TRUE)//Or we simply equip them.
 
 	//Announces the character on all the systems, based on the record.
 	if(!issilicon(new_character))//If they are not a cyborg/AI.
@@ -479,7 +479,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 				GLOBL.data_core.manifest_inject(new_character)
 
 			if(alert(new_character, "Would you like an active AI to announce this character?", , "No", "Yes") == "Yes")
-				call(/mob/dead/new_player/proc/announce_arrival)(new_character, new_character.mind.assigned_job.title)
+				call(/mob/dead/new_player/proc/announce_arrival)(new_character, new_character.mind.assigned_job?.title)
 
 	message_admins("\blue [admin] has respawned [player_key] as [new_character.real_name].", 1)
 

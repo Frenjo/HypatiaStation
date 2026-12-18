@@ -20,25 +20,32 @@
 	if(!length(possible_ninjas))
 		return FALSE
 
-	// create_space_ninja gives the suit and whatnot, objectives are handled in post setup
-	var/mob/living/new_ninja = create_space_ninja()
-	if(isnull(new_ninja))
+	if(isnull(find_ninja_start()))
 		return FALSE
 
 	var/datum/mind/ninja = pick(possible_ninjas)
 	ninjas += ninja
-	ninja.original = ninja.current
-	ninja.current = new_ninja
-	ninja.current.key = ninja.key
+	ninja.assigned_job = null // They're not part of the crew.
 
 /datum/game_mode/ninja/post_setup()
 	. = ..()
+	var/decl/special_role/ninja/ninja_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	for_no_type_check(var/datum/mind/ninja, ninjas)
-		if(ninja.current && !ishuman(ninja.current))
+		// create_space_ninja gives the suit and whatnot
+		var/mob/living/carbon/human/new_ninja = create_space_ninja()
+		if(isnull(new_ninja))
 			continue
 
-		var/decl/special_role/ninja/ninja_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		ninja_role.give_mission(ninja.current, NINJA_HEEL) // always assigns to heel
+		// Replaces the body that they were given at roundstart.
+		var/mob/living/old_body = ninja.current
+		global.PCticker.minds.Remove(new_ninja.mind)
+		ninja.transfer_to(new_ninja)
+		ninja.original = new_ninja
+		ninja.name = new_ninja.real_name
+		ninja.assign_special_role(SPECIAL_ROLE_NINJA)
+		qdel(old_body)
+
+		ninja_role.give_mission(new_ninja, NINJA_HEEL) // always assigns to heel
 
 /datum/game_mode/ninja/check_finished()
 	if(CONFIG_GET(/decl/configuration_entry/continous_rounds))

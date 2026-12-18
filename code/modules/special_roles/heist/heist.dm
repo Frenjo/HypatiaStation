@@ -42,6 +42,7 @@ VOX HEIST ROUNDTYPE
 	while(raider_num > 0)
 		var/datum/mind/new_raider = pick(candidates)
 		possible_raiders.Add(new_raider)
+		new_raider.assigned_job = null // They're not part of the crew.
 		candidates.Remove(new_raider)
 		raider_num--
 
@@ -50,6 +51,15 @@ VOX HEIST ROUNDTYPE
 	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	for_no_type_check(var/datum/mind/raider, possible_raiders)
 		raider_role.setup(raider.current)
+	raid_objectives = raider_role.raider_objectives
+
+// Tracks the cortical stack of the provided raider, replacing any that they had before.
+/datum/game_mode/heist/proc/register_cortical_stack(mob/living/carbon/human/raider)
+	cortical_stacks.Remove(raiders[raider.mind])
+	var/obj/item/implant/cortical/stack = locate() in raider
+	raiders[raider.mind] = stack
+	if(isnotnull(stack))
+		cortical_stacks.Add(stack)
 
 /datum/game_mode/heist/proc/is_raider_crew_safe()
 	if(!length(cortical_stacks))

@@ -31,7 +31,7 @@
 /datum/game_mode/nuclear/pre_setup()
 	. = ..()
 	var/list/possible_syndicates = get_players_for_role(/decl/special_role/operative)
-	if(!possible_syndicates)
+	if(!length(possible_syndicates))
 		return 0
 
 	var/agent_number = 0
@@ -56,6 +56,7 @@
 	while(agent_number > 0)
 		var/datum/mind/new_syndicate = pick(possible_syndicates)
 		possible_operatives.Add(new_syndicate)
+		new_syndicate.assigned_job = null // They're not part of the crew.
 		possible_syndicates.Remove(new_syndicate) // So it doesn't pick the same guy each time.
 		agent_number--
 
@@ -133,10 +134,8 @@
 
 /datum/game_mode/proc/is_operatives_are_dead()
 	for_no_type_check(var/datum/mind/operative_mind, syndicates)
-		if(!ishuman(operative_mind.current))
-			if(operative_mind.current)
-				if(operative_mind.current.stat != DEAD)
-					return 0
+		if(isnotnull(operative_mind.current) && operative_mind.current.stat != DEAD)
+			return 0
 	return 1
 
 

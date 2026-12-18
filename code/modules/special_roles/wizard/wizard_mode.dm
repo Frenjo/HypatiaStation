@@ -30,6 +30,7 @@
 
 	var/datum/mind/wizard = pick(possible_wizards)
 	selected_wizards.Add(wizard)
+	wizard.assigned_job = null // They're not part of the crew.
 	wizard.original = wizard.current
 
 	if(!length(GLOBL.wizardstart))

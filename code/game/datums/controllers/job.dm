@@ -372,7 +372,7 @@ CONTROLLER_DEF(jobs)
 		H.mind.initial_account = M
 
 	// If they're a head, give them the account info for their department.
-	if(isnotnull(H.mind) && job.head_position)
+	if(isnotnull(H.mind) && job?.head_position)
 		var/remembered_info = ""
 		var/decl/department/department = GET_DECL_INSTANCE(job.department)
 		var/datum/money_account/department_account = department.account

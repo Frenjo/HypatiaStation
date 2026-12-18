@@ -25,7 +25,7 @@
 
 	var/out = "<B>[name]</B>[(current && (current.real_name != name)) ? " (as [current.real_name])" : ""]<br>"
 	out += "Mind currently owned by key: [key] [active ? "(synced)" : "(not synced)"]<br>"
-	out += "Assigned role: [assigned_job.title]. <a href='byond://?src=\ref[src];role_edit=1'>Edit</a><br>"
+	out += "Assigned role: [assigned_job?.title]. <a href='byond://?src=\ref[src];role_edit=1'>Edit</a><br>"
 	out += "Factions and special roles:<br>"
 
 	var/list/sections = list(
@@ -122,7 +122,7 @@
 		if(IS_GAME_MODE(/datum/game_mode/changeling) || IS_GAME_MODE(/datum/game_mode/traitor/changeling))
 			text = uppertext(text)
 		text = "<i><b>[text]</b></i>: "
-		if(has_special_role(SPECIAL_ROLE_WIZARD))
+		if(has_special_role(SPECIAL_ROLE_CHANGELING))
 			text += "<b>YES</b>|<a href='byond://?src=\ref[src];changeling=clear'>no</a>"
 			if(!length(objectives))
 				text += "<br>Objectives are empty! <a href='byond://?src=\ref[src];changeling=autoobjectives'>Randomize!</a>"

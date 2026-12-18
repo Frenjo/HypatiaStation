@@ -15,12 +15,13 @@
 			qdel(L)
 			continue
 
-	// Generate objectives for the group.
-	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-		raider_objectives = forge_vox_objectives()
-
 /decl/special_role/raider/setup(mob/living/carbon/human/vox)
 	. = ..()
+	global.PCticker.mode.raiders |= vox.mind
+
+	// Generates objectives for the group, which has to wait until there's a crew to target.
+	if(isnull(raider_objectives) && !CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+		raider_objectives = forge_vox_objectives()
 
 	var/static/index = 1
 	if(index > length(raider_spawns))
@@ -42,7 +43,10 @@
 	vox.mind.name = vox.name
 	vox.age = rand(12, 20)
 	vox.dna.mutantrace = "vox"
-	vox.set_species(SPECIES_VOX)
+	vox.set_species(SPECIES_VOX, TRUE)
+	if(IS_GAME_MODE(/datum/game_mode/heist))
+		var/datum/game_mode/heist/heist = global.PCticker.mode
+		heist.register_cortical_stack(vox)
 	vox.languages = list() // Removing language from chargen.
 	vox.flavor_text = ""
 	vox.add_language("Vox-Pidgin")
@@ -50,10 +54,13 @@
 	vox.f_style = "Shaved"
 	for(var/datum/organ/external/limb in vox.organs)
 		limb.status &= ~(ORGAN_DESTROYED | ORGAN_ROBOT)
+	strip_equipment(vox)
 	equip_vox_raider(vox)
+	vox.internal = vox.back
 	vox.regenerate_icons()
 
-	vox.mind.objectives = raider_objectives
+	if(isnotnull(raider_objectives))
+		vox.mind.objectives = raider_objectives
 	greet_vox_raider(vox)
 
 /decl/special_role/raider/proc/forge_vox_objectives()

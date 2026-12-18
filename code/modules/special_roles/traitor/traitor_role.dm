@@ -12,7 +12,7 @@
 
 /decl/special_role/traitor/setup(mob/living/traitor, traitor_type = TRAITOR_NORMAL)
 	. = ..()
-	global.PCticker.mode.traitors.Add(traitor)
+	global.PCticker.mode.traitors |= traitor.mind
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		forge_traitor_objectives(traitor, traitor_type)
 	finalise_traitor(traitor, traitor_type)
@@ -132,11 +132,7 @@
 		global.PCticker.mode.equip_traitor(traitor)
 
 	else if(traitor_type == TRAITOR_HIGHLANDER)
-		for(var/obj/item/I in traitor)
-			if(istype(I, /obj/item/implant))
-				continue
-			qdel(I)
-
+		strip_equipment(traitor)
 		traitor.equip_outfit(/decl/hierarchy/outfit/highlander)
 
 		var/obj/item/card/id/W = new /obj/item/card/id(traitor)

@@ -196,13 +196,13 @@ GLOBAL_GLOBL_LIST_NEW(event_last_fired)
 		if(!M.mind || !M.client || M.client.inactivity > 10 * 10 * 60) // longer than 10 minutes AFK counts them as inactive
 			continue
 
-		if(M.mind.assigned_job.type in list(/datum/job/chief_engineer, /datum/job/engineer))
+		if(M.mind.assigned_job?.type in list(/datum/job/chief_engineer, /datum/job/engineer))
 			active_with_role["Engineer"]++
 
-		if(M.mind.assigned_job.type in list(/datum/job/cmo, /datum/job/doctor))
+		if(M.mind.assigned_job?.type in list(/datum/job/cmo, /datum/job/doctor))
 			active_with_role["Medical"]++
 
-		if(M.mind.assigned_job.title in GLOBL.security_positions)
+		if(M.mind.assigned_job?.title in GLOBL.security_positions)
 			active_with_role["Security"]++
 
 		// Engineering, Medical and Security cyborgs.
@@ -215,7 +215,7 @@ GLOBAL_GLOBL_LIST_NEW(event_last_fired)
 			else if(istype(robot.model, /obj/item/robot_model/security))
 				active_with_role["Security"]++
 
-		if(M.mind.assigned_job.type in list(/datum/job/rd, /datum/job/scientist))
+		if(M.mind.assigned_job?.type in list(/datum/job/rd, /datum/job/scientist))
 			active_with_role["Scientist"]++
 
 		if(istype(M.mind.assigned_job, /datum/job/ai))

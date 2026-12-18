@@ -44,7 +44,7 @@
 /datum/game_mode/revolution/pre_setup()
 	var/head_check = 0
 	for(var/mob/dead/new_player/player in GLOBL.dead_mob_list)
-		if(player.mind.assigned_job.head_position)
+		if(player.mind.assigned_job?.head_position)
 			head_check = 1
 			break
 
@@ -106,12 +106,12 @@
 
 /datum/game_mode/proc/greet_revolutionary(datum/mind/rev_mind, you_are = 1)
 	var/obj_count = 1
+	rev_mind.assign_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY)
 	if(you_are)
 		to_chat(rev_mind.current, SPAN_INFO("You are a member of the revolutionaries' leadership!"))
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		for_no_type_check(var/datum/objective/objective, rev_mind.objectives)
 			to_chat(rev_mind.current, "<B>Objective #[obj_count]</B>: [objective.explanation_text]")
-			rev_mind.assign_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY)
 			obj_count++
 	else
 		FEEDBACK_ANTAGONIST_GREETING_GUIDE(rev_mind.current)
@@ -173,7 +173,7 @@
 //Deals with converting players to the revolution//
 ///////////////////////////////////////////////////
 /datum/game_mode/proc/add_revolutionary(datum/mind/rev_mind)
-	if(rev_mind.assigned_job.head_position)
+	if(rev_mind.assigned_job?.head_position)
 		return 0
 	var/mob/living/carbon/human/H = rev_mind.current//Check to see if the potential rev is implanted
 	if(H.is_mindshield_implanted() || H.is_loyalty_implanted())
@@ -414,5 +414,5 @@
 		to_world(text)
 
 /proc/is_convertable_to_rev(datum/mind/mind)
-	return istype(mind) && ishuman(mind.current) && !(mind.assigned_job.head_position) \
-	&& !(mind.assigned_job.type in list(/datum/job/officer, /datum/job/detective, /datum/job/warden))
+	return istype(mind) && ishuman(mind.current) && !(mind.assigned_job?.head_position) \
+	&& !(mind.assigned_job?.type in list(/datum/job/officer, /datum/job/detective, /datum/job/warden))

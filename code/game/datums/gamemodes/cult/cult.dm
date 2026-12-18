@@ -13,7 +13,7 @@
 /proc/is_convertable_to_cult(datum/mind/mind)
 	if(!istype(mind))
 		return 0
-	if(ishuman(mind.current) && (mind.assigned_job.type in list(/datum/job/captain, /datum/job/captain)))
+	if(ishuman(mind.current) && (mind.assigned_job?.type in list(/datum/job/captain, /datum/job/chaplain)))
 		return 0
 	for(var/obj/item/implant/loyalty/L in mind.current)
 		if(L && (L.imp_in == mind.current))	//Checks to see if the person contains an implant, then checks that the implant is actually inside of them
@@ -122,7 +122,7 @@
 		return
 
 	if(mob.mind)
-		if(istype(mob.mind.assigned_job.type, /datum/job/clown))
+		if(istype(mob.mind.assigned_job, /datum/job/clown))
 			to_chat(mob, "Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself.")
 			mob.mutations.Remove(MUTATION_CLUMSY)
 
@@ -175,6 +175,8 @@
 /datum/game_mode/proc/remove_cultist(datum/mind/cult_mind, show_message = TRUE)
 	if(cult_mind in cult)
 		cult -= cult_mind
+		cult_mind.remove_special_role(SPECIAL_ROLE_CULTIST)
+		BITSET(cult_mind.current.hud_updateflag, SPECIALROLE_HUD)
 		to_chat(cult_mind.current, SPAN_DANGER("<FONT size = 3>An unfamiliar white light flashes through your mind, cleansing the taint of the dark-one and the memories of your time as his servant with it.</FONT>"))
 		cult_mind.memory = ""
 		update_cult_icons_removed(cult_mind)
