@@ -6,6 +6,9 @@
 	var/obj/machinery/atmospherics/mains_pipe/parent_pipe = null
 	var/list/nodes = list()
 
+	// Whether our parent pipe is a splitter which joins us to a normal pipe.
+	var/is_split = FALSE
+
 /obj/machinery/atmospherics/pipe/mains_component/New(loc)
 	. = ..(loc)
 	parent_pipe = loc
@@ -29,12 +32,17 @@
 	else
 		return 1
 
+// Splitters include themselves so that networks can expand through them to whatever is on the other side.
 /obj/machinery/atmospherics/pipe/mains_component/pipeline_expansion()
-	return nodes
+	return is_split ? nodes + parent_pipe : nodes
 
 /obj/machinery/atmospherics/pipe/mains_component/disconnect(obj/machinery/atmospherics/reference)
-	if(nodes.Find(reference))
-		nodes.Remove(reference)
+	var/index = nodes.Find(reference)
+	if(!index)
+		return
+	// The list has to stay the same length as each index is for a specific direction.
+	nodes[index] = null
+	qdel(parent)
 
 /obj/machinery/atmospherics/pipe/mains_component/proc/mains_burst()
 	parent_pipe.burst()
@@ -89,7 +97,10 @@
 			aux.nodes[i] = node.aux
 
 /obj/machinery/atmospherics/mains_pipe/Destroy()
-	disconnect()
+	for(var/obj/machinery/atmospherics/mains_pipe/node in nodes)
+		node.disconnect(src)
+	for(var/i in 1 to length(nodes))
+		nodes[i] = null
 	QDEL_NULL(supply)
 	QDEL_NULL(scrubbers)
 	QDEL_NULL(aux)
@@ -118,7 +129,14 @@
 	else
 		return 1
 
-/obj/machinery/atmospherics/mains_pipe/disconnect()
-	..()
-	for(var/obj/machinery/atmospherics/pipe/mains_component/node in nodes)
-		node.disconnect()
+/obj/machinery/atmospherics/mains_pipe/disconnect(obj/machinery/atmospherics/reference)
+	var/index = nodes.Find(reference)
+	if(!index)
+		return
+
+	var/obj/machinery/atmospherics/mains_pipe/node = reference
+	nodes[index] = null
+	supply.disconnect(node.supply)
+	scrubbers.disconnect(node.scrubbers)
+	aux.disconnect(node.aux)
+	update_icon()

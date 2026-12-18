@@ -66,6 +66,7 @@
 	else
 		if(!nodes[1] && !nodes[2])
 			qdel(src) //TODO: silent deleting looks weird
+			return
 		var/have_node1 = nodes[1] ? 1 : 0
 		var/have_node2 = nodes[2] ? 1 : 0
 		icon_state = "exposed[have_node1][have_node2][invisibility ? "-f" : "" ]"

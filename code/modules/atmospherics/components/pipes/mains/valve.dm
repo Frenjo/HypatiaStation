@@ -67,6 +67,13 @@
 	update_icon()
 
 	atmos_initialise()
+	for(var/obj/machinery/atmospherics/mains_pipe/node in nodes)
+		node.atmos_initialise() // Reconnects the pipes on either side to us.
+	// Lets everything get rebuilt as a single pipeline.
+	for(var/obj/machinery/atmospherics/pipe/mains_component/node in src)
+		qdel(node.parent)
+		for(var/obj/machinery/atmospherics/pipe/mains_component/o in node.nodes)
+			qdel(o.parent)
 
 	return TRUE
 
@@ -80,6 +87,7 @@
 	for(var/obj/machinery/atmospherics/pipe/mains_component/node in src)
 		for(var/obj/machinery/atmospherics/pipe/mains_component/o in node.nodes)
 			o.disconnect(node)
+			node.disconnect(o)
 			o.build_network()
 
 	return TRUE

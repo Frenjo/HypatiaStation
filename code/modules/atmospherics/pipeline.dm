@@ -59,7 +59,11 @@
 
 			if(edge_check)
 				for(var/obj/machinery/atmospherics/pipe/item in result)
-					if(!members.Find(item))
+					// Another pipeline already has this one, so leave it as an edge for network_expand() to join up.
+					if(isnotnull(item.parent) && item.parent != src)
+						continue
+
+					if(isnull(item.parent))
 						members.Add(item)
 						possible_expansions.Add(item)
 
@@ -70,6 +74,7 @@
 
 						if(isnotnull(item.air_temporary))
 							air.merge(item.air_temporary)
+							item.air_temporary = null // It's part of the pipeline now, so this would duplicate it if the pipe broke.
 
 					edge_check--
 
@@ -84,14 +89,25 @@
 	if(new_network.line_members.Find(src))
 		return 0
 
+	// If we're already part of a complete network then the two are connected, so the new one takes over all of it.
+	if(isnotnull(network) && network != new_network)
+		new_network.merge(network)
+		return 1
+
 	new_network.line_members.Add(src)
 
 	network = new_network
 
 	for_no_type_check(var/obj/machinery/atmospherics/pipe/edge, edges)
 		for(var/obj/machinery/atmospherics/result in edge.pipeline_expansion()) // This can't be converted to for_no_type_check() since there are nulls involved.
-			if(!istype(result, /obj/machinery/atmospherics/pipe) && result != reference)
-				result.network_expand(new_network, edge)
+			if(result == reference)
+				continue
+			// Pipes in this pipeline are already covered, but they can also lead to a different one.
+			if(istype(result, /obj/machinery/atmospherics/pipe))
+				var/obj/machinery/atmospherics/pipe/pipe = result
+				if(pipe.parent == src)
+					continue
+			result.network_expand(new_network, edge)
 
 	return 1
 

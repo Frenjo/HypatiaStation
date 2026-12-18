@@ -32,17 +32,28 @@
 
 	..() // initialize internal pipes
 
-	// bind them
-	spawn(5)
-		if(node3 && split_node)
-			var/datum/pipe_network/N1 = node3.return_network(src)
-			var/datum/pipe_network/N2 = split_node.return_network(split_node)
-			if(N1 && N2)
-				N1.merge(N2)
-
 	var/turf/T = loc			// hide if turf is not intact
 	hide(T.intact)
 	update_icon()
+
+/obj/machinery/atmospherics/mains_pipe/split/Destroy()
+	node3?.disconnect(src)
+	node3 = null
+	split_node = null
+	return ..()
+
+/obj/machinery/atmospherics/mains_pipe/split/disconnect(obj/machinery/atmospherics/reference)
+	if(reference == node3)
+		node3 = null
+		return
+	return ..()
+
+// Passes the network through to the other side.
+/obj/machinery/atmospherics/mains_pipe/split/network_expand(datum/pipe_network/new_network, obj/machinery/atmospherics/reference)
+	if(reference == node3)
+		return split_node.network_expand(new_network, src)
+	if(reference == split_node)
+		return node3?.network_expand(new_network, src)
 
 /obj/machinery/atmospherics/mains_pipe/split/update_icon()
 	icon_state = "split-[icon_type][invisibility ? "-f" : "" ]"
@@ -58,6 +69,7 @@
 /obj/machinery/atmospherics/mains_pipe/split/supply/New()
 	. = ..()
 	split_node = supply
+	split_node.is_split = TRUE
 
 /obj/machinery/atmospherics/mains_pipe/split/supply/hidden
 	level = 1
@@ -75,6 +87,7 @@
 /obj/machinery/atmospherics/mains_pipe/split/scrubbers/New()
 	. = ..()
 	split_node = scrubbers
+	split_node.is_split = TRUE
 
 /obj/machinery/atmospherics/mains_pipe/split/scrubbers/hidden
 	level = 1
@@ -92,6 +105,7 @@
 /obj/machinery/atmospherics/mains_pipe/split/aux/New()
 	. = ..()
 	split_node = aux
+	split_node.is_split = TRUE
 
 /obj/machinery/atmospherics/mains_pipe/split/aux/hidden
 	level = 1
@@ -115,6 +129,9 @@
 	. = ..()
 	initialize_mains_directions = dir
 	initialize_directions = GLOBL.cardinal & ~dir // actually have a normal connection too
+	supply.is_split = TRUE
+	scrubbers.is_split = TRUE
+	aux.is_split = TRUE
 
 /obj/machinery/atmospherics/mains_pipe/split3/atmos_initialise()
 	var/node1_dir = dir
@@ -148,27 +165,43 @@
 
 	..() // initialize internal pipes
 
-	// bind them
-	spawn(5)
-		if(isnotnull(supply_node))
-			var/datum/pipe_network/N1 = supply_node.return_network(src)
-			var/datum/pipe_network/N2 = supply.return_network(supply)
-			if(isnotnull(N1) && isnotnull(N2))
-				N1.merge(N2)
-		if(isnotnull(scrubbers_node))
-			var/datum/pipe_network/N1 = scrubbers_node.return_network(src)
-			var/datum/pipe_network/N2 = scrubbers.return_network(scrubbers)
-			if(isnotnull(N1) && isnotnull(N2))
-				N1.merge(N2)
-		if(isnotnull(aux_node))
-			var/datum/pipe_network/N1 = aux_node.return_network(src)
-			var/datum/pipe_network/N2 = aux.return_network(aux)
-			if(isnotnull(N1) && isnotnull(N2))
-				N1.merge(N2)
-
 	var/turf/T = loc			// hide if turf is not intact
 	hide(T.intact)
 	update_icon()
+
+/obj/machinery/atmospherics/mains_pipe/split3/Destroy()
+	supply_node?.disconnect(src)
+	supply_node = null
+	scrubbers_node?.disconnect(src)
+	scrubbers_node = null
+	aux_node?.disconnect(src)
+	aux_node = null
+	return ..()
+
+/obj/machinery/atmospherics/mains_pipe/split3/disconnect(obj/machinery/atmospherics/reference)
+	if(reference == supply_node)
+		supply_node = null
+	else if(reference == scrubbers_node)
+		scrubbers_node = null
+	else if(reference == aux_node)
+		aux_node = null
+	else
+		return ..()
+
+// Passes the network through to the other side.
+/obj/machinery/atmospherics/mains_pipe/split3/network_expand(datum/pipe_network/new_network, obj/machinery/atmospherics/reference)
+	if(reference == supply_node)
+		return supply.network_expand(new_network, src)
+	if(reference == scrubbers_node)
+		return scrubbers.network_expand(new_network, src)
+	if(reference == aux_node)
+		return aux.network_expand(new_network, src)
+	if(reference == supply)
+		return supply_node?.network_expand(new_network, src)
+	if(reference == scrubbers)
+		return scrubbers_node?.network_expand(new_network, src)
+	if(reference == aux)
+		return aux_node?.network_expand(new_network, src)
 
 /obj/machinery/atmospherics/mains_pipe/split3/update_icon()
 	icon_state = "split-t[invisibility ? "-f" : "" ]"
