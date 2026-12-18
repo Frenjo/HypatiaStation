@@ -17,6 +17,7 @@ PROCESS_DEF(lighting)
 /datum/process/lighting/setup()
 	schedule_interval = world.tick_lag // Run as fast as we possibly can.
 
+	create_starlight()
 	create_all_lighting_overlays()
 	lighting_overlays_initialised = TRUE
 	// TODO: Give this more debug output like the air_system has, total areas, total turfs, total overlays, total corners, etc.
@@ -91,6 +92,22 @@ PROCESS_DEF(lighting)
 #undef MAX_LIGHT_UPDATES_PER_WORK
 #undef MAX_CORNER_UPDATES_PER_WORK
 #undef MAX_OVERLAY_UPDATES_PER_WORK
+
+/*
+ * create_starlight()
+ * Lights up every space turf which is next to an open turf.
+ * Most space turfs aren't next to anything, so it's much faster to go through the open turfs than to have every space turf check around itself.
+ */
+/datum/process/lighting/proc/create_starlight()
+	var/starlight = CONFIG_GET(/decl/configuration_entry/starlight)
+	if(!starlight)
+		return
+
+	for_no_type_check(var/turf/open/T, GLOBL.open_turf_list)
+		for(var/turf/space/S in RANGE_TURFS(T, 1))
+			if(isnull(S.light))
+				S.set_light(starlight)
+		CHECK_TICK
 
 /datum/process/lighting/proc/create_all_lighting_overlays()
 	for(var/zlevel in 1 to world.maxz)

@@ -1,3 +1,6 @@
+// Picks which dust image a space turf at the provided coordinates uses.
+#define DUST_INDEX(X, Y, Z) (((X + Y) ^ ~(X * Y) + Z) % 25 + 1)
+
 /turf/space
 	name = "\proper space"
 	icon = 'icons/turf/space.dmi'
@@ -26,9 +29,12 @@
 
 	if(isnull(dust_cache))
 		build_dust_cache()
-	toggle_transit() //add static dust
+	// Adds the static dust. There's nothing to remove yet, so this avoids the extra work in toggle_transit().
+	overlays += dust_cache[DUST_INDEX(x, y, z)]
 
-	update_starlight()
+	// Starlight is applied to the whole map at once during startup, see /datum/process/lighting/proc/create_starlight().
+	if(global.PClighting?.lighting_overlays_initialised)
+		update_starlight()
 
 /turf/space/proc/update_starlight()
 	if(!CONFIG_GET(/decl/configuration_entry/starlight))
@@ -42,12 +48,12 @@
 /turf/space/proc/build_dust_cache()
 	// Static.
 	dust_cache = list()
-	for(var/i in 0 to 25)
+	for(var/i in 0 to 24)
 		var/image/im = image('icons/turf/space_dust.dmi', "[i]")
 		im.plane = SPACE_DUST_PLANE
 		im.alpha = 128 //80
 		im.blend_mode = BLEND_ADD
-		dust_cache["[i]"] = im
+		dust_cache.Add(im)
 
 	// Moving.
 	speedspace_cache = list()
@@ -67,7 +73,7 @@
 	cut_overlays()
 
 	if(!direction)
-		overlays |= dust_cache["[((x + y) ^ ~(x * y) + z) % 25]"]
+		overlays |= dust_cache[DUST_INDEX(x, y, z)]
 		return
 
 	if(direction & (NORTH|SOUTH))
@@ -86,6 +92,8 @@
 	for_no_type_check(var/atom/movable/mover, src)
 		if(!mover.is_unsimulated() && !mover.anchored)
 			mover.throw_at(get_step(src, reverse_direction(direction)), 5, 1)
+
+#undef DUST_INDEX
 
 //generates a list used to randomize transit animations so they aren't in lockstep
 /turf/space/proc/get_cross_shift_list(size)

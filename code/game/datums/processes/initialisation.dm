@@ -23,6 +23,10 @@ PROCESS_DEF(initialisation)
 
 	to_world(SPAN_DANGER("↪ Initialising atoms..."))
 	for(var/atom/A in world)
+		// Plain space has nothing to initialise and there are hundreds of thousands of them, so they're just marked as done.
+		if(A.type == /turf/space)
+			SET_ATOM_FLAGS(A, ATOM_FLAG_INITIALISED)
+			continue
 		initialise_atom(A, TRUE)
 	// Atoms created during the pass above are initialised as part of the mapload, so they get late initialised alongside everything else.
 	initialise_queued_atoms(TRUE)

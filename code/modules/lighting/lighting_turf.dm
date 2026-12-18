@@ -25,7 +25,7 @@
 		qdel(lighting_overlay)
 
 	for_no_type_check(var/datum/lighting_corner/C, corners)
-		C.update_active()
+		C?.update_active() // Corners which no light has reached yet don't exist.
 
 // Builds a lighting overlay for us, but only if our area is dynamic.
 /turf/proc/lighting_build_overlay()

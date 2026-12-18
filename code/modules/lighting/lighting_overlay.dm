@@ -53,9 +53,9 @@ GLOBAL_GLOBL_LIST_NEW(all_lighting_overlays) // Global list of lighting overlays
 	return
 
 /atom/movable/lighting_overlay/forceMove(atom/destination)
-	if(GC_DESTROYED(src))
-		return ..() // Unless they're being deleted for some strange reason.
-	return 0
+	if(isnull(destination))
+		return ..() // Unless they're being deleted, in which case they have to leave their turf.
+	return FALSE
 
 // Lighting overlays should not get exploded either.
 /atom/movable/lighting_overlay/ex_act()

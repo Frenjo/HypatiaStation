@@ -84,8 +84,10 @@ PROCESS_DEF(garbage)
 	testing("GC: AddTrash(\ref[A] - [A.type])")
 	#endif
 	A.gc_destroyed = world.time
-	destroyed.Remove("\ref[A]") // Removing any previous references that were GC'd so that the current object will be at the end of the list.
-	destroyed["\ref[A]"] = world.time
+	var/ref_id = "\ref[A]"
+	if(isnotnull(destroyed[ref_id])) // Checked first because looking up a key is much faster than searching the whole queue for it.
+		destroyed.Remove(ref_id) // Removing any previous references that were GC'd so that the current object will be at the end of the list.
+	destroyed[ref_id] = world.time
 
 /datum/process/garbage/stat_entry()
 	return list(
