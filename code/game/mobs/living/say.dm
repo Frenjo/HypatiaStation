@@ -37,24 +37,25 @@ GLOBAL_GLOBL_ALIST_INIT(department_radio_keys, alist(
 	":S" = CHANNEL_SECURITY,	"#S" = CHANNEL_SECURITY,	".S" = CHANNEL_SECURITY,
 	":X" = CHANNEL_MINING,		"#X" = CHANNEL_MINING,		".X" = CHANNEL_MINING,
 
-	// TODO: Fix this because I don't know russian keyboards. -Frenjo
-	//kinda localization -- rastaf0
-	//same keys as above, but on russian keyboard layout. This file uses cp1251 as encoding.
-	":�" = "whisper",			"#�" = "whisper",			".�" = "whisper",
-	":�" = "changeling",		"#�" = "changeling",		".�" = "changeling",
+	// Kinda localisation. -- rastaf0
+	// These are the same keys as above, but on a Russian keyboard layout.
+	":ц" = "whisper",			"#ц" = "whisper",			".ц" = "whisper",
+	":п" = "changeling",		"#п" = "changeling",		".п" = "changeling",
 
-	":�" = "right ear",			"#�" = "right ear",			".�" = "right ear",
-	":�" = "left ear",			"#�" = "left ear",			".�" = "left ear",
-	":�" = "intercom",			"#�" = "intercom",			".�" = "intercom",
-	":�" = "department",		"#�" = "department",		".�" = "department",
+	":к" = "right ear",			"#к" = "right ear",			".к" = "right ear",
+	":д" = "left ear",			"#д" = "left ear",			".д" = "left ear",
+	":ш" = "intercom",			"#ш" = "intercom",			".ш" = "intercom",
+	":р" = "department",		"#р" = "department",		".р" = "department",
 
-	":�" = CHANNEL_SYNDICATE,	"#�" = CHANNEL_SYNDICATE,	".�" = CHANNEL_SYNDICATE,
-	":�" = CHANNEL_SUPPLY,		"#�" = CHANNEL_SUPPLY,		".�" = CHANNEL_SUPPLY,
-	":�" = CHANNEL_SCIENCE,		"#�" = CHANNEL_SCIENCE,		".�" = CHANNEL_SCIENCE,
-	":�" = CHANNEL_COMMAND,		"#�" = CHANNEL_COMMAND,		".�" = CHANNEL_COMMAND,
-	":�" = CHANNEL_MEDICAL,		"#�" = CHANNEL_MEDICAL,		".�" = CHANNEL_MEDICAL,
-	":�" = CHANNEL_ENGINEERING,	"#�" = CHANNEL_ENGINEERING,	".�" = CHANNEL_ENGINEERING,
-	":�" = CHANNEL_SECURITY,	"#�" = CHANNEL_SECURITY,	".�" = CHANNEL_SECURITY
+	":е" = CHANNEL_SYNDICATE,	"#е" = CHANNEL_SYNDICATE,	".е" = CHANNEL_SYNDICATE,
+	":й" = CHANNEL_SUPPLY,		"#й" = CHANNEL_SUPPLY,		".й" = CHANNEL_SUPPLY,
+	":м" = CHANNEL_SERVICE,		"#м" = CHANNEL_SERVICE,		".м" = CHANNEL_SERVICE,
+	":т" = CHANNEL_SCIENCE,		"#т" = CHANNEL_SCIENCE,		".т" = CHANNEL_SCIENCE,
+	":с" = CHANNEL_COMMAND,		"#с" = CHANNEL_COMMAND,		".с" = CHANNEL_COMMAND,
+	":ь" = CHANNEL_MEDICAL,		"#ь" = CHANNEL_MEDICAL,		".ь" = CHANNEL_MEDICAL,
+	":у" = CHANNEL_ENGINEERING,	"#у" = CHANNEL_ENGINEERING,	".у" = CHANNEL_ENGINEERING,
+	":ы" = CHANNEL_SECURITY,	"#ы" = CHANNEL_SECURITY,	".ы" = CHANNEL_SECURITY,
+	":ч" = CHANNEL_MINING,		"#ч" = CHANNEL_MINING,		".ч" = CHANNEL_MINING
 ))
 
 /mob/living/proc/binarycheck()

@@ -175,4 +175,4 @@ The suit itself. The rest of its code is in the other files in this folder.
 		. += SPAN_INFO("There are <em>[smoke_bombs]</em> smoke bombs remaining.")
 		. += SPAN_INFO("There are <em>[adrenaline_boosts]</em> adrenaline boosters remaining.")
 	else
-		. += SPAN_WARNING("�rr�R �a��a�� No-�-� f��N� 3RR�r")
+		. += SPAN_WARNING("ÈrrÖR Ða†Ða†Ä No-†-† fÖÚNÐ 3RRÖr")

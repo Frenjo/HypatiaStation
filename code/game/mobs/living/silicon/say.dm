@@ -67,7 +67,7 @@
 		if(message_mode == "general")
 			message = trim(copytext(message, 2))
 		else
-			message = trim(copytext(message, 3))
+			message = trim(copytext_char(message, 3))
 
 	//parse language key and consume it
 	var/datum/language/speaking = parse_language(message)

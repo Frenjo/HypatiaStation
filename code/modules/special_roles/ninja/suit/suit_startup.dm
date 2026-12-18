@@ -64,7 +64,7 @@ Switching the suit on and off, and locking it onto the wearer.
 	)))
 		return
 	if(wearer.stat == DEAD || wearer.health <= 0)
-		to_chat(wearer, SPAN_WARNING("<B>FĆAL �Rr�R</B>: 344--93#�&&21 BR��N |/|/aV� PATT$RN <B>RED</B><br>A-A-aB�rT�NG..."))
+		to_chat(wearer, SPAN_WARNING("<B>FÄ†AL ÈRrÖR</B>: 344--93#†&&21 BRÄÌN |/|/aVÈ PATT$RN <B>RED</B><br>A-A-aBÖrTÌNG..."))
 		unlock_suit()
 		return
 
@@ -169,7 +169,7 @@ Switching the suit on and off, and locking it onto the wearer.
 // Returns FALSE if something is missing.
 /obj/item/clothing/suit/space/ninja/proc/lock_suit(mob/living/carbon/human/wearer)
 	if(!wearer.mind.has_special_role(SPECIAL_ROLE_NINJA))
-		to_chat(wearer, SPAN_WARNING("<B>f�TaL ��RRoR</B>: 382200-*#00C�DE <B>RED</B><br>UNAU�HORIZED US� DET�C���eD<br>CoMM�NCING SUB-R0U�IN3 13...<br>T�RMInATING U-U-US�R..."))
+		to_chat(wearer, SPAN_WARNING("<B>fÄTaL ÈÈRRoR</B>: 382200-*#00CÖDE <B>RED</B><br>UNAU†HORIZED USÈ DETÈC†††eD<br>CoMMÈNCING SUB-R0U†IN3 13...<br>TÈRMInATING U-U-USÈR..."))
 		wearer.gib()
 		return FALSE
 	if(wearer.wear_suit != src)

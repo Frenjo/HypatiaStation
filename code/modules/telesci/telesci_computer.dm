@@ -91,9 +91,9 @@
 
 	var/html = "<div class='statusDisplay'>[temp_msg]</div><BR>"
 	html += "<A href='byond://?src=\ref[src];setrotation=1'>Set Bearing</A>"
-	html += "<div class='statusDisplay'>[rotation]�</div>"
+	html += "<div class='statusDisplay'>[rotation]&deg;</div>"
 	html += "<A href='byond://?src=\ref[src];setangle=1'>Set Elevation</A>"
-	html += "<div class='statusDisplay'>[angle]�</div>"
+	html += "<div class='statusDisplay'>[angle]&deg;</div>"
 	html += "<span class='linkOn'>Set Power</span>"
 	html += "<div class='statusDisplay'>"
 

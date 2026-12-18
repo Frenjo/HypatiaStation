@@ -188,11 +188,11 @@ The AI stored in the suit, its hologram and taking control.
 		"Connection established and secured. Menu updated."
 	)
 	var/list/host_messages = list(
-		"<b>WARNING</b>: HACKING AT��TEMP� IN PR0GRESs!",
-		"<b>WAR�NING</b>: �R�O0�Gr�--S 2&3%",
-		"<b>WARNING</b>: P����RֆGr�5S 677^%",
-		"<b>WARNING</b>: �R�r�R_404",
-		"<b>W�r#nING</b>: #%@!!WȆ|_4�54@ <br>Un�B88l3 T� L�-�o-L�CaT2 ##$!�RN�0..%.."
+		"<b>WARNING</b>: HACKING AT††TEMP† IN PR0GRESs!",
+		"<b>WAR†NING</b>: þR†O0†GrÈ--S 2&3%",
+		"<b>WARNING</b>: PþþþþRÖ†GrÈ5S 677^%",
+		"<b>WARNING</b>: ÈR†rÖR_404",
+		"<b>WÄr#nING</b>: #%@!!WÈ†|_4þ54@ <br>UnÄB88l3 TÖ LÖ-†o-LÖCaT2 ##$!ÈRNÈ0..%.."
 	)
 
 	suit_busy = TRUE

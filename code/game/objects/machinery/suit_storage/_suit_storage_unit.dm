@@ -93,7 +93,7 @@
 		dat += "<HEAD><TITLE>Suit storage unit: Maintenance panel</TITLE></HEAD>"
 		dat += "<Font color ='black'><B>Maintenance panel controls</B></font><HR>"
 		dat += "<font color ='grey'>The panel is ridden with controls, button and meters, labeled in strange signs and symbols that <BR>you cannot understand. Probably the manufactoring world's language.<BR> Among other things, a few controls catch your eye.<BR><BR>"
-		dat += "<font color ='black'>A small dial with a \"�\" symbol embroidded on it. It's pointing towards a gauge that reads [(issuperUV ? "15nm" : "185nm")]</font>.<BR> <font color='blue'><A href='byond://?src=\ref[src];toggleUV=1'> Turn towards [(issuperUV ? "185nm" : "15nm")]</A><BR>"
+		dat += "<font color ='black'>A small dial with a \"&lambda;\" symbol embroidded on it. It's pointing towards a gauge that reads [(issuperUV ? "15nm" : "185nm")]</font>.<BR> <font color='blue'><A href='byond://?src=\ref[src];toggleUV=1'> Turn towards [(issuperUV ? "185nm" : "15nm")]</A><BR>"
 		dat += "<font color ='black'>A thick old-style button, with 2 grimy LED lights next to it. The [(safetieson ? "<font color='green'><B>GREEN</B></font>" : "<font color='red'><B>RED</B></font>")] LED is on.</font><BR><font color ='blue'><A href='byond://?src=\ref[src];togglesafeties=1'>Press button</a></font>"
 		dat += "<HR>"
 		//SHOW_BROWSER(user, dat, "window=ssu_m_panel;size=400x500")

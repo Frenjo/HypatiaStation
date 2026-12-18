@@ -102,7 +102,7 @@ obj/machinery/nanosprayer/attack_hand(user as mob)
 	var/dat
 	if(..())
 		return
-	dat += text("Core Temp: [temp]�C<BR>")
+	dat += text("Core Temp: [temp]°C<BR>")
 	dat += text("Nanocloud Density: [usr_density] million<BR>")
 	dat += text("\[<A href='byond://?src=\ref[src];minus=1'>-</A> / <A href='byond://?src=\ref[src];plus=1'>+</A>\]<BR>")
 	if(payload)

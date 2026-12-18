@@ -38,7 +38,7 @@ GLOBAL_GLOBL_LIST_INIT(paper_tag_whitelist, list(
 	return t
 
 //Runs byond's sanitization proc along-side replace_characters
-/proc/sanitize(t, list/repl_chars = list("\n" = "#", "\t" = "#", "�" = "�"))
+/proc/sanitize(t, list/repl_chars = list("\n" = "#", "\t" = "#"))
 	return html_encode(replace_characters(t, repl_chars))
 
 //Runs sanitize and strip_html_simple
@@ -61,7 +61,7 @@ GLOBAL_GLOBL_LIST_INIT(paper_tag_whitelist, list(
 			if(62, 60, 92, 47)
 				return			//rejects the text if it contains these bad characters: <, >, \ or /
 			if(127 to 255)
-				return			//rejects weird letters like �
+				return			//rejects weird letters like ÿ
 			if(0 to 31)
 				return			//more weird stuff
 			if(32)

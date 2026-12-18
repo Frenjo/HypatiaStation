@@ -31,7 +31,7 @@
 		if(message_mode == "headset")
 			message = copytext(message, 2)	//it would be really nice if the parse procs could do this for us.
 		else
-			message = copytext(message, 3)
+			message = copytext_char(message, 3)
 
 	//parse the language code and consume it
 	var/datum/language/speaking = parse_language(message)
@@ -198,7 +198,7 @@
 		if(istype(wear_mask, /obj/item/clothing/mask/horsehead))
 			var/obj/item/clothing/mask/horsehead/hoers = wear_mask
 			if(hoers.voicechange)
-				if(mind?.changeling && GLOBL.department_radio_keys[copytext(message, 1, 3)] != "changeling")
+				if(mind?.changeling && GLOBL.department_radio_keys[copytext_char(message, 1, 3)] != "changeling")
 					message = pick("NEEIIGGGHHHH!", "NEEEIIIIGHH!", "NEIIIGGHH!", "HAAWWWWW!", "HAAAWWW!")
 					verbage = pick("whinnies","neighs", "says")
 					handled = 1

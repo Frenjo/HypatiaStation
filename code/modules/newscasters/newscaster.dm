@@ -190,11 +190,11 @@
 			if(6)
 				dat += "<B><FONT COLOR='maroon'>ERROR: Could not submit Feed story to Network.</B></FONT><HR><BR>"
 				if(channel_name == "")
-					dat += "<FONT COLOR='maroon'>�Invalid receiving channel name.</FONT><BR>"
+					dat += "<FONT COLOR='maroon'>&bull;Invalid receiving channel name.</FONT><BR>"
 				if(scanned_user == "Unknown")
-					dat += "<FONT COLOR='maroon'>�Channel author unverified.</FONT><BR>"
+					dat += "<FONT COLOR='maroon'>&bull;Channel author unverified.</FONT><BR>"
 				if(msg == "" || msg == "\[REDACTED\]")
-					dat += "<FONT COLOR='maroon'>�Invalid message body.</FONT><BR>"
+					dat += "<FONT COLOR='maroon'>&bull;Invalid message body.</FONT><BR>"
 
 				dat += "<BR><A href='byond://?src=\ref[src];setScreen=[3]'>Return</A><BR>"
 			if(7)
@@ -208,18 +208,18 @@
 					else
 						existing_authors += FC.author
 				if(scanned_user in existing_authors)
-					dat += "<FONT COLOR='maroon'>�There already exists a Feed channel under your name.</FONT><BR>"
+					dat += "<FONT COLOR='maroon'>&bull;There already exists a Feed channel under your name.</FONT><BR>"
 				if(channel_name == "" || channel_name == "\[REDACTED\]")
-					dat += "<FONT COLOR='maroon'>�Invalid channel name.</FONT><BR>"
+					dat += "<FONT COLOR='maroon'>&bull;Invalid channel name.</FONT><BR>"
 				var/check = 0
 				for_no_type_check(var/datum/feed_channel/FC, global.CTeconomy.news_network.channels)
 					if(FC.channel_name == channel_name)
 						check = 1
 						break
 				if(check)
-					dat += "<FONT COLOR='maroon'>�Channel name already in use.</FONT><BR>"
+					dat += "<FONT COLOR='maroon'>&bull;Channel name already in use.</FONT><BR>"
 				if(scanned_user == "Unknown")
-					dat += "<FONT COLOR='maroon'>�Channel author unverified.</FONT><BR>"
+					dat += "<FONT COLOR='maroon'>&bull;Channel author unverified.</FONT><BR>"
 				dat += "<BR><A href='byond://?src=\ref[src];setScreen=[2]'>Return</A><BR>"
 			if(8)
 				var/total_num = length(global.CTeconomy.news_network.channels)
@@ -329,11 +329,11 @@
 			if(16)
 				dat += "<B><FONT COLOR='maroon'>ERROR: Wanted Issue rejected by Network.</B></FONT><HR><BR>"
 				if(channel_name == "" || channel_name == "\[REDACTED\]")
-					dat += "<FONT COLOR='maroon'>�Invalid name for person wanted.</FONT><BR>"
+					dat += "<FONT COLOR='maroon'>&bull;Invalid name for person wanted.</FONT><BR>"
 				if(scanned_user == "Unknown")
-					dat += "<FONT COLOR='maroon'>�Issue author unverified.</FONT><BR>"
+					dat += "<FONT COLOR='maroon'>&bull;Issue author unverified.</FONT><BR>"
 				if(msg == "" || msg == "\[REDACTED\]")
-					dat += "<FONT COLOR='maroon'>�Invalid description.</FONT><BR>"
+					dat += "<FONT COLOR='maroon'>&bull;Invalid description.</FONT><BR>"
 				dat += "<BR><A href='byond://?src=\ref[src];setScreen=[0]'>Return</A><BR>"
 			if(17)
 				dat += "<B>Wanted Issue successfully deleted from Circulation</B><BR>"
@@ -708,7 +708,7 @@
 		switch(screen)
 			if(0) //Cover
 				dat += "<DIV ALIGN='center'><B><FONT SIZE=6>The Griffon</FONT></B></div>"
-				dat += "<DIV ALIGN='center'><FONT SIZE=2>NanoTrasen-standard newspaper, for use on NanoTrasen� Space Facilities</FONT></div><HR>"
+				dat += "<DIV ALIGN='center'><FONT SIZE=2>NanoTrasen-standard newspaper, for use on NanoTrasen&copy; Space Facilities</FONT></div><HR>"
 				if(isemptylist(news_content))
 					if(important_message)
 						dat += "Contents:<BR><ul><B><FONT COLOR='red'>**</FONT>Important Security Announcement<FONT COLOR='red'>**</FONT></B> <FONT SIZE=2>\[page [pages+2]\]</FONT><BR></ul>"
