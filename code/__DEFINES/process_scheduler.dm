@@ -24,8 +24,9 @@
 //some arbitrary defines to be used by self-pruning global lists. (see master_controller)
 #define PROCESS_KILL 26	//Used to trigger removal from a processing list
 
-// Used to add and remove THINGs from PROCESS' processing_list.
-#define START_PROCESSING(PROCESS, THING) global.PROCESS.processing_list.Add(THING)
+// Used to add and remove THINGs from PROCESS' processing_list, nothing can be added to a list twice.
+// Machinery is always processed by PCmachinery so it should never use these, or it'd be processed twice as often.
+#define START_PROCESSING(PROCESS, THING) global.PROCESS.processing_list |= THING
 #define STOP_PROCESSING(PROCESS, THING) global.PROCESS.processing_list.Remove(THING)
 
 // Returns an explicitly typed list of all machinery of TYPE (excluding subtypes).

@@ -226,8 +226,7 @@ rcd light flash thingy on matter drain
 					if(!C.isMotion())
 						C.upgradeMotion()
 						upgraded = 1
-						// Add it to machines that process
-						global.PCmachinery.register_machine(C)
+						global.PCmachinery.machines |= C // Cameras stop processing unless they detect motion.
 
 					if(upgraded)
 						UC.uses --

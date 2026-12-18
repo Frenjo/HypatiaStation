@@ -90,7 +90,6 @@
 			SPAN_INFO("You turn on \the [src]."),
 			SPAN_INFO("You hear heavy droning.")
 		)
-		START_PROCESSING(PCobj, src)
 	add_fingerprint(user)
 
 /obj/machinery/shieldwallgen/process()

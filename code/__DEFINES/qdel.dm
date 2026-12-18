@@ -8,12 +8,13 @@ qdel(X); \
 X = null;
 
 // Used for properly calling qdel() on list entries.
+// The list can be null by the end, as things like components remove themselves from it when they're deleted.
 #define QDEL_LIST(X) \
 if(isnotnull(X)) \
 { \
 	for(var/I in X) \
 		qdel(I); \
-	X.Cut(); \
+	X?.Cut(); \
 }
 
 #define QDEL_IN(ITEM, TIME) \

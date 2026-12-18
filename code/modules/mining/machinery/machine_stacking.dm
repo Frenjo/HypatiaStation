@@ -118,11 +118,6 @@ if(machine.stack_amounts[STACK]) html += "[NAME]: [machine.stack_amounts[STACK]]
 	. = ..()
 	input_turf = get_step(src, EAST)
 	output_turf = get_step(src, WEST)
-	START_PROCESSING(PCobj, src)
-
-/obj/machinery/stacking_machine/Destroy()
-	STOP_PROCESSING(PCobj, src)
-	return ..()
 
 /obj/machinery/stacking_machine/process()
 	if(isnotnull(input_turf) && isnotnull(output_turf))

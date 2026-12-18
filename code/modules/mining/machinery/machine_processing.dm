@@ -273,11 +273,6 @@
 	. = ..()
 	input_turf = get_step(src, NORTH)
 	output_turf = get_step(src, SOUTH)
-	START_PROCESSING(PCobj, src)
-
-/obj/machinery/processing_unit/Destroy()
-	STOP_PROCESSING(PCobj, src)
-	return ..()
 
 /obj/machinery/processing_unit/process()
 	if(isnotnull(input_turf) && isnotnull(output_turf))

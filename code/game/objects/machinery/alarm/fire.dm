@@ -158,7 +158,7 @@
 
 	alarm()
 
-/obj/machinery/fire_alarm/process()//Note: this processing was mostly phased out due to other code, and only runs when needed
+/obj/machinery/fire_alarm/process()
 	if(stat & (NOPOWER|BROKEN))
 		return
 
@@ -169,7 +169,6 @@
 			alarm()
 			time = 0
 			timing = 0
-			STOP_PROCESSING(PCobj, src)
 		updateDialog()
 	last_process = world.timeofday
 
@@ -245,7 +244,6 @@
 	else if(topic.has("time"))
 		timing = topic.get_num("time")
 		last_process = world.timeofday
-		START_PROCESSING(PCobj, src)
 
 	else if(topic.has("tp"))
 		time += topic.get_num("tp")

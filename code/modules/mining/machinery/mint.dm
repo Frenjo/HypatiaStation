@@ -21,13 +21,10 @@
 		/decl/material/plasma, /decl/material/bananium, /decl/material/tranquilite,
 		/decl/material/adamantine, /decl/material/mythril
 	))
+	GET_COMPONENT(container, /datum/component/material_container)
+	container.set_max_capacity(INFINITY)
 	input_turf = get_step(src, WEST)
 	output_turf = get_step(src, EAST)
-	START_PROCESSING(PCobj, src)
-
-/obj/machinery/mint/Destroy()
-	STOP_PROCESSING(PCobj, src)
-	return ..()
 
 /obj/machinery/mint/process()
 	if(isnotnull(input_turf))

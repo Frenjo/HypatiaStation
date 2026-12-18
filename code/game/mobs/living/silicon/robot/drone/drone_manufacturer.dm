@@ -22,23 +22,25 @@
 /obj/machinery/drone_fabricator/power_change()
 	if(powered())
 		stat &= ~NOPOWER
-		START_PROCESSING(PCobj, src)
 	else
-		icon_state = "drone_fab_nopower"
 		stat |= NOPOWER
-		STOP_PROCESSING(PCobj, src)
+	update_icon()
+
+/obj/machinery/drone_fabricator/update_icon()
+	if(stat & NOPOWER)
+		icon_state = "drone_fab_nopower"
+	else if(drone_ready)
+		icon_state = "drone_fab_idle"
+	else
+		icon_state = "drone_fab_active"
 
 /obj/machinery/drone_fabricator/process()
-	if(COOLDOWN_FINISHED(src, build_time))
-		icon_state = "drone_fab_idle"
-		drone_ready = TRUE
-		visible_message("\The [src] voices a strident beep, indicating a drone chassis is prepared.")
-		return PROCESS_KILL
-
-	if(drone_ready)
-		icon_state = "drone_fab_active"
-		drone_ready = FALSE
+	if((stat & NOPOWER) || drone_ready || !COOLDOWN_FINISHED(src, build_time))
 		return
+
+	drone_ready = TRUE
+	update_icon()
+	visible_message("\The [src] voices a strident beep, indicating a drone chassis is prepared.")
 
 /obj/machinery/drone_fabricator/get_examine_text(mob/user)
 	. = ..()
@@ -62,7 +64,7 @@
 	return drones
 
 /obj/machinery/drone_fabricator/proc/create_drone(client/player)
-	if(stat & NOPOWER)
+	if((stat & NOPOWER) || !drone_ready)
 		return
 
 	if(!produce_drones || !CONFIG_GET(/decl/configuration_entry/allow_drone_spawn) || count_drones() >= CONFIG_GET(/decl/configuration_entry/max_maint_drones))
@@ -77,7 +79,9 @@
 	var/mob/living/silicon/robot/drone/new_drone = new /mob/living/silicon/robot/drone(GET_TURF(src))
 	new_drone.transfer_personality(player)
 
+	drone_ready = FALSE
 	COOLDOWN_START(src, build_time, CONFIG_GET(/decl/configuration_entry/drone_build_time))
+	update_icon()
 
 /mob/dead/ghost/verb/join_as_drone()
 	set category = PANEL_GHOST
@@ -110,7 +114,7 @@
 		return
 
 	FOR_MACHINES_TYPED(drone_fab, /obj/machinery/drone_fabricator)
-		if(drone_fab.stat & NOPOWER || !drone_fab.produce_drones)
+		if((drone_fab.stat & NOPOWER) || !drone_fab.produce_drones || !drone_fab.drone_ready)
 			continue
 		if(drone_fab.count_drones() >= CONFIG_GET(/decl/configuration_entry/max_maint_drones))
 			to_chat(src, SPAN_WARNING("There are too many active drones in the world for you to spawn."))

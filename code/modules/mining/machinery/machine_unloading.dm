@@ -18,11 +18,6 @@
 	. = ..()
 	input_turf = get_step(src, input_dir)
 	output_turf = get_step(src, output_dir)
-	START_PROCESSING(PCobj, src)
-
-/obj/machinery/unloading_machine/Destroy()
-	STOP_PROCESSING(PCobj, src)
-	return ..()
 
 /obj/machinery/unloading_machine/process()
 	if(isnotnull(input_turf) && isnotnull(output_turf))
