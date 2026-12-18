@@ -51,6 +51,9 @@
 		tag_airlock_mech_sensor = controller.tag_airlock_mech_sensor? controller.tag_airlock_mech_sensor : "[id_tag]_airlock_mech"
 		tag_shuttle_mech_sensor = controller.tag_shuttle_mech_sensor? controller.tag_shuttle_mech_sensor : "[id_tag]_shuttle_mech"
 		memory["secure"] = controller.tag_secure
+		// Access controllers only have doors, so there's no pump to report its status or to be told to stop.
+		if(istype(controller, /obj/machinery/embedded_controller/radio/airlock/access_controller))
+			memory["pump_status"] = "off"
 
 		spawn(10)
 			signalDoor(tag_exterior_door, "update")		//signals connected doors to update their status

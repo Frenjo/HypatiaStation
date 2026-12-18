@@ -130,7 +130,8 @@
 		"external" = external_pressure_bound,
 		"sigtype" = "status"
 	)
-	radio_connection.post_signal(src, signal, filter = RADIO_ATMOSIA)
+	// This isn't filtered because airlock controllers have to hear it too.
+	radio_connection.post_signal(src, signal)
 
 	return 1
 

@@ -52718,7 +52718,7 @@
 "sqE" = (
 /obj/machinery/atmospherics/binary/dp_vent_pump/high_volume{
 	dir = 1;
-	frequency = 1449;
+	frequency = 1379;
 	id_tag = "tox_airlock_pump"
 	},
 /turf/open/floor/reinforced,
