@@ -1,0 +1,55 @@
+/* The ninja suit's SpiderOS window (spideros.tmpl), which is meant to look like an old terminal instead of a normal window. */
+
+body { background: #3d5b43; color: #b65b5b; font: 22px/30px "Times New Roman", Times, serif; text-shadow: 1px 1px 2px rgba(0, 0, 0, .53), 0 0 4px rgba(0, 0, 0, .33); }
+h3 { padding: 0; margin: 8px 0 4px; font-size: 23px; line-height: 37px; color: #b65b5b; }
+ul { margin: 0 0 8px; padding: 0 0 0 22px; list-style: disc; }
+li { padding: 0; }
+img { image-rendering: pixelated; }
+
+/* The title, which has the spider next to it. */
+#uiTitleWrapper { height: 46px; margin: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; }
+#uiTitleWrapper::before { content: ""; width: 32px; height: 32px; margin-right: 10px; background: url(sos_1.png) 0 0/32px; image-rendering: pixelated; }
+#uiTitle { position: static; width: auto; font-size: 30px; line-height: 36px; font-weight: bold; color: #b65b5b; }
+#uiTitleFluff, #uiStatusIcon { display: none; }
+#uiContent { padding: 0 8px; }
+#mainTemplate { height: 616px; }
+
+/* Every link is underlined text instead of a button. */
+.link, .linkActive:hover, .linkPending, .linkPending:hover, .inactive { float: none; display: inline; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; text-decoration: underline; white-space: normal; }
+.link { cursor: pointer; }
+.link.linkActive:hover { color: #e0484d; }
+.link.inactive { opacity: .55; cursor: default; }
+.link.sosCurrent { font-weight: bold; text-decoration: none; cursor: default; }
+.link.sosOff { opacity: .55; text-decoration: none; cursor: default; }
+
+.sosColumns { display: flex; height: 100%; }
+.sosLeft { flex: none; width: 302px; padding: 5px 9px; margin-right: 8px; }
+.sosPage { flex: 1; min-width: 0; padding: 5px 9px; overflow-y: auto; }
+.sosPage > h3:first-child { margin-top: 0; }
+.sosIcon { width: 16px; height: 16px; margin-right: 5px; vertical-align: -3px; }
+
+/* The ninja and their suit */
+.sosTop { display: flex; align-items: center; padding-bottom: 6px; line-height: 37px; }
+.sosView { flex: none; width: 64px; height: 64px; margin-right: 8px; border: 1px solid #b65b5b; background: center/64px no-repeat; image-rendering: pixelated; }
+.sosRow { display: flex; line-height: 37px; }
+.sosLabel { flex: none; width: 164px; white-space: nowrap; }
+.sosMenu { margin-top: 22px; }
+
+.displayBar { float: none; box-sizing: border-box; width: 360px; height: 28px; margin: 0 0 4px; border-color: #000000; background: #1c2a1f; font-size: 19px; line-height: 26px; text-shadow: none; }
+.sosLeft .displayBar { width: 100%; }
+.displayBarFill { background: #af2d2f; }
+.displayBarText { top: 0; }
+.sosAmount { float: right; margin-right: 10px; }
+
+/* The manual */
+.sosChapters { padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid #b65b5b; box-shadow: 0 3px 2px -2px rgba(0, 0, 0, .8); }
+.sosManual { line-height: 26px; }
+.sosManual h3 { margin: 0; }
+.sosManual p { margin: 0 0 10px; }
+.sosEntry { display: flex; padding: 6px 0; }
+.sosButton { flex: none; width: 32px; height: 32px; margin-right: 10px; image-rendering: pixelated; }
+.sosButton div { width: 32px; height: 32px; }
+
+[data-scroll]::-webkit-scrollbar { width: 10px; }
+[data-scroll]::-webkit-scrollbar-track { background: #1c2a1f; }
+[data-scroll]::-webkit-scrollbar-thumb { background: #af2d2f; }

@@ -43,6 +43,5 @@
 	sleep(4 SECONDS)
 	if(GC_DESTROYED(suit) || GC_DESTROYED(ninja))
 		return
-	suit.reagents.reaction(ninja, 2)
 	suit.reagents.trans_id_to(ninja, /datum/reagent/radium, suit.adrenaline_inject_volume)
 	to_chat(ninja, SPAN_WARNING("You are beginning to feel the after-effect of the injection."))

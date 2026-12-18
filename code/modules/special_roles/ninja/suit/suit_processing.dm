@@ -45,7 +45,7 @@ Power use, cooldowns and the self-destruct.
 
 	if(kamikaze)
 		affecting.say("I DIE TO LIVE AGAIN!")
-		CLOSE_BROWSER(affecting, "window=spideros") // Just in case.
+		global.PCnanoui.close_user_uis(affecting, src) // Just in case.
 		affecting.death()
 		return
 	cancel_stealth()

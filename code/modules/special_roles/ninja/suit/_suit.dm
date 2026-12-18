@@ -74,10 +74,10 @@ The suit itself. The rest of its code is in the other files in this folder.
 	var/list/datum/action/ninja/actions = null
 
 	// Support function variables.
-	/// Mode of SpiderOS.
-	/// This can change so I won't bother listing the modes here (0 is hub).
-	/// Check suit_ui.dm for how it all works.
-	var/spideros = 0
+	/// The page of SpiderOS which is open, see suit_ui.dm for how it all works.
+	var/spideros_page = SPIDEROS_PAGE_MEDICAL
+	/// Which chapter of the manual is open.
+	var/spideros_chapter = 1
 	/// If stealth mode is on or off.
 	var/stealth_mode = FALSE
 	/// Is the suit busy with a process? Like AI hacking. Used for safety functions.
@@ -136,7 +136,6 @@ The suit itself. The rest of its code is in the other files in this folder.
 
 /obj/item/clothing/suit/space/ninja/Destroy()
 	if(isnotnull(affecting))
-		CLOSE_BROWSER(affecting, "window=spideros")
 		cancel_stealth()
 		remove_kamikaze(affecting)
 	is_suit_initialized = FALSE

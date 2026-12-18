@@ -106,7 +106,8 @@ Switching the suit on and off, and locking it onto the wearer.
 
 /obj/item/clothing/suit/space/ninja/proc/shutdown_sequence(delay, mob/living/carbon/human/wearer)
 	remove_kamikaze(wearer)
-	spideros = 0
+	spideros_page = SPIDEROS_PAGE_MEDICAL
+	global.PCnanoui.close_user_uis(wearer, src)
 	if(!show_messages(wearer, delay, list(SPAN_INFO("Now de-initializing..."))))
 		return
 
