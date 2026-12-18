@@ -208,29 +208,27 @@
 //remove the old powernet and replace it with a new one throughout the network.
 /proc/propagate_network(obj/O, datum/powernet/PN)
 	//TO_WORLD_LOG("propagating new network")
-	var/list/worklist = list()
+	var/list/obj/structure/cable/worklist = list()
 	var/list/obj/machinery/power/found_machines = list()
 	var/index = 1
-	var/obj/P = null
+	var/list/obj/found = list(O) //start propagating from the passed object
 
-	worklist.Add(O) //start propagating from the passed object
+	while(TRUE) //until we've exhausted all power objects
+		for_no_type_check(var/obj/P, found)
+			if(istype(P, /obj/structure/cable))
+				var/obj/structure/cable/C = P
+				if(C.powernet != PN) //anything already in the powernet has also already been added to the worklist
+					PN.add_cable(C)
+					worklist.Add(C)
 
-	while(index <= length(worklist)) //until we've exhausted all power objects
-		P = worklist[index] //get the next power object found
+			else if(P.anchored && istype(P, /obj/machinery/power))
+				found_machines[P] = TRUE //we wait until the powernet is fully propagates to connect the machines
+
+		if(index > length(worklist))
+			break
+		var/obj/structure/cable/next_cable = worklist[index] //get the next cable found
 		index++
-
-		if(istype(P, /obj/structure/cable))
-			var/obj/structure/cable/C = P
-			if(C.powernet != PN) //add it to the powernet, if it isn't already there
-				PN.add_cable(C)
-			worklist |= C.get_connections() //get adjacents power objects, with or without a powernet
-
-		else if(P.anchored && istype(P, /obj/machinery/power))
-			var/obj/machinery/power/M = P
-			found_machines |= M //we wait until the powernet is fully propagates to connect the machines
-
-		else
-			continue
+		found = next_cable.get_connections() //get adjacents power objects, with or without a powernet
 
 	for_no_type_check(var/obj/machinery/power/PM, found_machines)
 		if(!PM.connect_to_network()) //couldn't find a node on its turf...
@@ -249,6 +247,10 @@
 		var/temp = net1
 		net1 = net2
 		net2 = temp
+
+	// If the smaller network was waiting to be rebuilt then the merged one has to be instead.
+	if(net2 in global.PCmachinery.powernets_to_rebuild)
+		global.PCmachinery.queue_powernet_rebuild(net1)
 
 	//merge net2 into net1
 	for_no_type_check(var/obj/structure/cable/C, net2.cables) //merge cables

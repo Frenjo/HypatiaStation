@@ -10,6 +10,8 @@ PROCESS_DEF(machinery)
 
 	var/static/list/obj/item/processing_power_items = list()
 	var/static/list/datum/powernet/powernets = list()
+	var/static/list/datum/powernet/powernets_to_rebuild = list() // Powernets which have had cables removed.
+	var/static/powernet_rebuild_queued = FALSE
 
 /datum/process/machinery/do_work()
 	internal_process_machinery()
@@ -82,6 +84,26 @@ PROCESS_DEF(machinery)
 		"[length(processing_power_items)] power item\s"
 	)
 
+/*
+ * queue_powernet_rebuild()
+ * Rebuilds a powernet as soon as whatever is currently running has finished.
+ * This way something which destroys lots of cables at once, such as an explosion, only causes a single rebuild.
+ */
+/datum/process/machinery/proc/queue_powernet_rebuild(datum/powernet/network)
+	powernets_to_rebuild |= network
+	if(powernet_rebuild_queued)
+		return
+	powernet_rebuild_queued = TRUE
+	spawn(0)
+		rebuild_queued_powernets()
+
+/datum/process/machinery/proc/rebuild_queued_powernets()
+	powernet_rebuild_queued = FALSE
+	while(length(powernets_to_rebuild))
+		var/datum/powernet/network = powernets_to_rebuild[1]
+		powernets_to_rebuild.Cut(1, 2)
+		network.rebuild()
+
 // rebuild all power networks from scratch - only called at world creation or by the admin verb
 /datum/process/machinery/proc/makepowernets()
 	for_no_type_check(var/datum/powernet/power_network, powernets)
@@ -91,6 +113,5 @@ PROCESS_DEF(machinery)
 	for_no_type_check(var/obj/structure/cable/power_cable, GLOBL.cable_list)
 		if(isnull(power_cable.powernet))
 			var/datum/powernet/new_powernet = new /datum/powernet()
-			new_powernet.add_cable(power_cable)
-			propagate_network(power_cable, power_cable.powernet)
+			propagate_network(power_cable, new_powernet)
 	return 1

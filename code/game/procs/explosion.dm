@@ -71,9 +71,6 @@
 
 		//var/lighting_controller_was_processing = lighting_controller.processing	//Pause the lighting updates for a bit
 		//lighting_controller.processing = 0
-		var/powernet_rebuild_was_deferred_already = GLOBL.defer_powernet_rebuild
-		if(GLOBL.defer_powernet_rebuild != 2)
-			GLOBL.defer_powernet_rebuild = 1
 
 		if(heavy_impact_range > 1)
 			var/datum/effect/system/explosion/E = new/datum/effect/system/explosion()
@@ -111,12 +108,7 @@
 		for_no_type_check(var/obj/machinery/doppler_array/array, GLOBL.doppler_arrays)
 			array.sense_explosion(x0, y0, z0, devastation_range, heavy_impact_range, light_impact_range, took)
 
-		sleep(8)
-
 		//if(!lighting_controller.processing)	lighting_controller.processing = lighting_controller_was_processing
-		if(!powernet_rebuild_was_deferred_already)
-			if(GLOBL.defer_powernet_rebuild != 2)
-				GLOBL.defer_powernet_rebuild = 0
 	return 1
 
 /proc/secondaryexplosion(turf/epicenter, range)

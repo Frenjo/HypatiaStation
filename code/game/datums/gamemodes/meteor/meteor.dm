@@ -19,7 +19,6 @@
 
 /datum/game_mode/meteor/post_setup()
 	. = ..()
-	GLOBL.defer_powernet_rebuild = 2	//Might help with the lag
 	spawn(meteordelay)
 		nometeors = 0
 

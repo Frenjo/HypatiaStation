@@ -68,6 +68,13 @@
 		line_member.network = src
 
 	update_network_gases()
+
+	// Everything the old network had is ours now, so it has to be emptied and stopped or it'd keep on mixing gases.
+	// It doesn't need to be deleted as nothing uses it any more.
+	STOP_PROCESSING(PCpipenet, giver)
+	giver.gases.Cut()
+	giver.normal_members.Cut()
+	giver.line_members.Cut()
 	return 1
 
 /datum/pipe_network/proc/update_network_gases()

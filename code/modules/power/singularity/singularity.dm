@@ -230,8 +230,6 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 
 /obj/singularity/proc/eat()
 	set background = BACKGROUND_ENABLED
-	if(GLOBL.defer_powernet_rebuild != 2)
-		GLOBL.defer_powernet_rebuild = 1
 	// Let's just make this one loop.
 	for(var/atom/X in orange(grav_pull, src))
 		var/dist = get_dist(X, src)
@@ -252,8 +250,6 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 		else if(dist <= consume_range && (isturf(X) || ismovable(X)))
 			consume(X)
 
-	if(GLOBL.defer_powernet_rebuild != 2)
-		GLOBL.defer_powernet_rebuild = 0
 	return
 
 /obj/singularity/proc/consume(atom/A)
@@ -586,11 +582,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 
 /obj/singularity/narsie/wizard/eat()
 	set background = BACKGROUND_ENABLED
-	if(GLOBL.defer_powernet_rebuild != 2)
-		GLOBL.defer_powernet_rebuild = 1
 	for(var/atom/X in orange(consume_range, src))
 		if(isturf(X) || ismovable(X))
 			consume(X)
-	if(GLOBL.defer_powernet_rebuild != 2)
-		GLOBL.defer_powernet_rebuild = 0
 	return

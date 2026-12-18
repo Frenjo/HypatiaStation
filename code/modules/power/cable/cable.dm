@@ -430,39 +430,10 @@ By design, d1 is the smallest direction and d2 is the highest
 		if(PN.is_empty()) //can happen with machines made nodeless when smoothing cables
 			qdel(PN) // qdel
 
-// cut the cable's powernet at this cable and updates the powergrid
+// Removes the cable from its powernet, which then gets rebuilt in case this split it or disconnected any machines.
 /obj/structure/cable/proc/cut_cable_from_powernet()
-	var/turf/T1 = loc
-	var/list/P_list
-	if(!T1)
-		return
-	if(d1)
-		T1 = get_step(T1, d1)
-		P_list = power_list(T1, src, turn(d1, 180), 0, cable_only = 1)	// what adjacently joins on to cut cable...
-
-	P_list += power_list(loc, src, d1, 0, cable_only = 1)//... and on turf
-
-
-	if(!length(P_list))//if nothing in both list, then the cable was a lone cable, just delete it and its powernet
-		powernet.remove_cable(src)
-
-		for(var/obj/machinery/power/P in T1)//check if it was powering a machine
-			if(!P.connect_to_network()) //can't find a node cable on a the turf to connect to
-				P.disconnect_from_network() //remove from current network (and delete powernet)
-		return
-
-	// remove the cut cable from its turf and powernet, so that it doesn't get count in propagate_network worklist
-	loc = null
-	powernet.remove_cable(src) //remove the cut cable from its powernet
-
-	var/datum/powernet/newPN = new()// creates a new powernet...
-	propagate_network(P_list[1], newPN)//... and propagates it to the other side of the cable
-
-	// Disconnect machines connected to nodes
-	if(d1 == 0) // if we cut a node (O-X) cable
-		for(var/obj/machinery/power/P in T1)
-			if(!P.connect_to_network()) //can't find a node cable on a the turf to connect to
-				P.disconnect_from_network() //remove from current network
+	global.PCmachinery.queue_powernet_rebuild(powernet)
+	powernet.remove_cable(src)
 
 ///////////////////////////////////////////////
 // The cable coil object, used for laying cable

@@ -26,6 +26,7 @@
 		nodes.Remove(M)
 		M.powernet = null
 	UNREGISTER_POWERNET(src)
+	global.PCmachinery.powernets_to_rebuild.Remove(src)
 	return ..()
 
 //Returns the amount of excess power (before refunding to SMESs) from last tick.
@@ -39,6 +40,43 @@
 
 /datum/powernet/proc/is_empty()
 	return !length(cables) && !length(nodes)
+
+/*
+ * rebuild()
+ * Replaces this powernet with a new one for each group of cables that are still connected to each other.
+ * The largest group takes over this powernet's power, so cutting a cable doesn't interrupt the rest of the grid.
+ * Don't call this directly, use /datum/process/machinery/proc/queue_powernet_rebuild().
+ */
+/datum/powernet/proc/rebuild()
+	var/list/obj/structure/cable/old_cables = cables
+	var/list/obj/machinery/power/old_nodes = nodes
+	cables = list()
+	nodes = list()
+	for_no_type_check(var/obj/structure/cable/C, old_cables)
+		C.powernet = null
+	for_no_type_check(var/obj/machinery/power/M, old_nodes)
+		M.powernet = null
+
+	var/datum/powernet/largest = null
+	for_no_type_check(var/obj/structure/cable/C, old_cables)
+		if(isnotnull(C.powernet)) // Already part of one of the new networks.
+			continue
+		var/datum/powernet/new_network = new /datum/powernet()
+		propagate_network(C, new_network)
+		if(isnull(largest) || length(new_network.cables) > length(largest.cables))
+			largest = new_network
+
+	if(isnotnull(largest))
+		largest.load = load
+		largest.newavail = newavail
+		largest.avail = avail
+		largest.viewload = viewload
+		largest.perapc = perapc
+		largest.perapc_excess = perapc_excess
+		largest.netexcess = netexcess
+		largest.problem = problem
+
+	qdel(src)
 
 //remove a cable from the current powernet
 //if the powernet is then empty, delete it

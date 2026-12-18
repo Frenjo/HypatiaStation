@@ -120,11 +120,32 @@ PROCESS_DEF(garbage)
 /datum/proc/finalize_qdel()
 	del(src)
 
-/atom/finalize_qdel()
+// Leaves the datum for the garbage process instead of deleting it on the spot.
+// Deleting something that's still referenced makes BYOND search through everything in the world for the references, which is very slow.
+/datum/proc/queue_for_garbage()
 	if(isnotnull(global.PCgarbage))
 		global.PCgarbage.AddTrash(src)
 	else
 		global.delayed_garbage |= src
+
+/atom/finalize_qdel()
+	queue_for_garbage()
+
+// These are usually still referenced by their owner when they get deleted, such as by QDEL_NULL().
+/datum/gas_mixture/finalize_qdel()
+	queue_for_garbage()
+
+/datum/pipeline/finalize_qdel()
+	queue_for_garbage()
+
+/datum/powernet/finalize_qdel()
+	queue_for_garbage()
+
+/datum/reagent/finalize_qdel()
+	queue_for_garbage()
+
+/datum/wires/finalize_qdel()
+	queue_for_garbage()
 
 /icon/finalize_qdel()
 	del(src)
