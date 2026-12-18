@@ -75,6 +75,9 @@
 			stop_charge()
 
 /obj/machinery/mech_bay_recharge_port/process()
+	if(!charging)
+		return
+
 	if(isnotnull(target) && (target in GET_TURF(recharge_floor)))
 		if(isnull(target.cell))
 			return
@@ -98,14 +101,12 @@
 		mech.occupant_message(SPAN_INFO("Now charging..."))
 		charging = TRUE
 		target = mech
-		START_PROCESSING(PCobj, src)
 		return TRUE
 	return FALSE
 
 /obj/machinery/mech_bay_recharge_port/proc/stop_charge()
 	if(isnotnull(recharge_console) && !recharge_console.stat)
 		recharge_console.icon_state = initial(recharge_console.icon_state)
-	STOP_PROCESSING(PCobj, src)
 	target = null
 	charging = FALSE
 

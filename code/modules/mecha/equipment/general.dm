@@ -50,8 +50,9 @@
 		return PROCESS_KILL
 
 	var/repaired = FALSE
-	if(chassis.internal_damage & MECHA_INT_SHORT_CIRCUIT)
-		health_boost *= -2
+	var/health_change = health_boost
+	if(chassis.internal_damage & MECHA_INT_SHORT_CIRCUIT) // The droid damages the exosuit until this is fixed.
+		health_change *= -2
 	else if(chassis.internal_damage && prob(15))
 		for(var/int_dam_flag in repairable_damage)
 			if(chassis.internal_damage & int_dam_flag)
@@ -59,8 +60,8 @@
 				repaired = TRUE
 				break
 
-	if(health_boost < 0 || chassis.health < initial(chassis.health))
-		chassis.health += min(health_boost, initial(chassis.health) - chassis.health)
+	if(health_change < 0 || chassis.health < initial(chassis.health))
+		chassis.health += min(health_change, initial(chassis.health) - chassis.health)
 		repaired = TRUE
 
 	if(repaired)
