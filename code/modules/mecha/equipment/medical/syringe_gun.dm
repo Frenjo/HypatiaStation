@@ -20,7 +20,8 @@
 
 	var/mode = 0 //0 - fire syringe, 1 - analyse reagents.
 
-/obj/item/mecha_equipment/medical/syringe_gun/initialise()
+// This can't wait for initialise(), as exosuits which start with one attach it before then.
+/obj/item/mecha_equipment/medical/syringe_gun/New()
 	. = ..()
 	SET_ATOM_FLAGS(src, ATOM_FLAG_NO_REACT)
 	syringes = list()
@@ -65,7 +66,9 @@
 	if(istype(target, /obj/item/storage))//Loads syringes from boxes
 		var/result = FALSE
 		for(var/obj/item/reagent_holder/syringe/S in target.contents)
-			result = result || load_syringe(S)
+			if(!load_syringe(S)) // It's full or they can't be reached, so the rest won't load either.
+				break
+			result = TRUE
 		return result
 	if(mode)
 		return analyse_reagents(target)
@@ -86,7 +89,6 @@
 	playsound(chassis, 'sound/items/syringeproj.ogg', 50, 1)
 	log_message("Launched [S] from [src], targeting [target].")
 	spawn(-1)
-		qdel(src) //if src is deleted, still process the syringe
 		for(var/i = 0, i < 6, i++)
 			if(!S)
 				break
