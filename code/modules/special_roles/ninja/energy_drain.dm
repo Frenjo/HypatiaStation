@@ -5,218 +5,90 @@
 Draining energy and downloading research with the gloves.
 */
 
-/obj/item/clothing/gloves/ninja/proc/drain(target_type as text, target, obj/suit)
-//Var Initialize
-	var/obj/item/clothing/suit/space/ninja/S = suit
-	var/mob/living/carbon/human/U = S.affecting
-	var/obj/item/clothing/gloves/ninja/G = S.n_gloves
+//=======//POWER//=======//
 
-	var/drain = 0//To drain from battery.
-	var/maxcapacity = 0//Safety check for full battery.
-	var/totaldrain = 0//Total energy drained.
+/*
+ * drain_ninja_charge()
+ *
+ * Called by /obj/item/clothing/gloves/ninja/proc/drain_power() once a second.
+ * Takes up to the provided amount of charge and returns how much was taken.
+ */
+/atom/proc/drain_ninja_charge(amount)
+	return 0
 
-	G.draining = 1
+/*
+ * drain_power()
+ *
+ * Keeps on draining something until it's empty, the suit is full or the ninja stops.
+ * The multiplier changes how much is drained and silent leaves out the noise.
+ */
+/obj/item/clothing/gloves/ninja/proc/drain_power(atom/source, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit, multiplier = 1, silent = FALSE)
+	source.add_fingerprint(ninja)
+	draining = TRUE
+	to_chat(ninja, SPAN_INFO("Now charging battery..."))
 
-	if(target_type!="RESEARCH")//I lumped research downloading here for ease of use.
-		to_chat(U, SPAN_INFO("Now charging battery..."))
+	var/total_drained = 0
+	var/ran_dry = FALSE
+	while(suit.cell.charge < suit.cell.maxcharge)
+		if(!do_after(ninja, 1 SECOND, source) || !candrain || GC_DESTROYED(suit) || GC_DESTROYED(source))
+			break
+		var/amount = min(round(rand(mindrain, maxdrain) * multiplier), suit.cell.maxcharge - suit.cell.charge)
+		var/drained = source.drain_ninja_charge(amount)
+		if(drained <= 0)
+			ran_dry = TRUE
+			break
+		suit.cell.charge = min(suit.cell.charge + drained, suit.cell.maxcharge)
+		total_drained += drained
+		make_sparks(5, FALSE, source.loc)
+		if(!silent)
+			playsound(source.loc, "sparks", 50, 1)
 
-	switch(target_type)
+	draining = FALSE
+	if(GC_DESTROYED(source))
+		return
+	if(ran_dry && !total_drained)
+		to_chat(ninja, SPAN_WARNING("\The [source] has run dry of power. You must find another source."))
+	else
+		to_chat(ninja, SPAN_INFO("Gained <B>[total_drained]</B> energy from \the [source]."))
 
-		if("APC")
-			var/obj/machinery/power/apc/A = target
-			if(A.cell&&A.cell.charge)
-				while(G.candrain&&A.cell.charge>0&&!maxcapacity)
-					drain = rand(G.mindrain,G.maxdrain)
-					if(A.cell.charge<drain)
-						drain = A.cell.charge
-					if(S.cell.charge+drain>S.cell.maxcharge)
-						drain = S.cell.maxcharge-S.cell.charge
-						maxcapacity = 1//Reached maximum battery capacity.
-					if (do_after(U,10))
-						make_sparks(5, FALSE, A.loc)
-						playsound(A.loc, "sparks", 50, 1)
-						A.cell.charge-=drain
-						S.cell.charge+=drain
-						totaldrain+=drain
-					else	break
-				to_chat(U, SPAN_INFO("Gained <B>[totaldrain]</B> energy from the APC."))
-				if(!A.emagged)
-					flick("apc-spark", src)
-					A.emagged = 1
-					A.locked = 0
-					A.update_icon()
-			else
-				to_chat(U, SPAN_WARNING("This APC has run dry of power. You must find another source."))
+// Takes all of a cell's charge at once and ruins it.
+/obj/item/clothing/gloves/ninja/proc/drain_cell(obj/item/cell/source, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	if(source.charge <= 0)
+		to_chat(ninja, SPAN_WARNING("This cell is empty and of no use."))
+		return
 
-		if("SMES")
-			var/obj/machinery/power/smes/A = target
-			if(A.charge)
-				while(G.candrain&&A.charge>0&&!maxcapacity)
-					drain = rand(G.mindrain,G.maxdrain)
-					if(A.charge<drain)
-						drain = A.charge
-					if(S.cell.charge+drain>S.cell.maxcharge)
-						drain = S.cell.maxcharge-S.cell.charge
-						maxcapacity = 1
-					if (do_after(U,10))
-						make_sparks(5, FALSE, A.loc)
-						playsound(A.loc, "sparks", 50, 1)
-						A.charge-=drain
-						S.cell.charge+=drain
-						totaldrain+=drain
-					else	break
-				to_chat(U, SPAN_INFO("Gained <B>[totaldrain]</B> energy from the SMES cell."))
-			else
-				to_chat(U, SPAN_WARNING("This SMES cell has run dry of power. You must find another source."))
+	draining = TRUE
+	to_chat(ninja, SPAN_INFO("Now charging battery..."))
+	var/finished = do_after(ninja, 3 SECONDS)
+	draining = FALSE
+	if(!finished || !candrain || GC_DESTROYED(suit) || GC_DESTROYED(source))
+		to_chat(ninja, SPAN_WARNING("Procedure interrupted. Protocol terminated."))
+		return
 
-		if("CELL")
-			var/obj/item/cell/A = target
-			if(A.charge)
-				if (G.candrain&&do_after(U,30))
-					to_chat(U, SPAN_INFO("Gained <B>[A.charge]</B> energy from the cell."))
-					if(S.cell.charge+A.charge>S.cell.maxcharge)
-						S.cell.charge=S.cell.maxcharge
-					else
-						S.cell.charge+=A.charge
-					A.charge = 0
-					G.draining = 0
-					A.corrupt()
-					A.updateicon()
-				else
-					to_chat(U, SPAN_WARNING("Procedure interrupted. Protocol terminated."))
-			else
-				to_chat(U, SPAN_WARNING("This cell is empty and of no use."))
+	to_chat(ninja, SPAN_INFO("Gained <B>[source.charge]</B> energy from the cell."))
+	suit.cell.charge = min(suit.cell.charge + source.charge, suit.cell.maxcharge)
+	source.charge = 0
+	source.corrupt()
+	source.updateicon()
 
-		if("MACHINERY")//Can be applied to generically to all powered machinery. I'm leaving this alone for now.
-			var/obj/machinery/A = target
-			if(A.powered())//If powered.
-				var/obj/machinery/power/apc/B = A.loc.loc:get_apc()//Object.turf.area find APC
-				if(B)//If APC exists. Might not if the area is unpowered like CentCom.
-					var/datum/powernet/PN = B.terminal.powernet
-					while(G.candrain&&!maxcapacity&&isnotnull(A))//And start a proc similar to drain from wire.
-						drain = rand(G.mindrain,G.maxdrain)
-						var/drained = 0
-						if(PN&&do_after(U,10))
-							drained = min(drain, PN.avail)
-							PN.draw_power(drained)
-							if(drained < drain)//if no power on net, drain apcs
-								for(var/obj/machinery/power/terminal/T in PN.nodes)
-									if(istype(T.master, /obj/machinery/power/apc))
-										var/obj/machinery/power/apc/AP = T.master
-										if(AP.operating && AP.cell && AP.cell.charge>0)
-											AP.cell.charge = max(0, AP.cell.charge - 5)
-											drained += 5
-						else	break
-						S.cell.charge += drained
-						if(S.cell.charge>S.cell.maxcharge)
-							totaldrain += (drained-(S.cell.charge-S.cell.maxcharge))
-							S.cell.charge = S.cell.maxcharge
-							maxcapacity = 1
-						else
-							totaldrain += drained
-						make_sparks(5, FALSE, A.loc)
-						if(drained==0)	break
-					to_chat(U, SPAN_INFO("Gained <B>[totaldrain]</B> energy from the power network."))
-				else
-					to_chat(U, SPAN_WARNING("Power network could not be found. Aborting."))
-			else
-				to_chat(U, SPAN_WARNING("This recharger is not providing energy. You must find another source."))
+//=======//RESEARCH//=======//
 
-		if("RESEARCH")
-			var/obj/machinery/A = target
-			to_chat(U, SPAN_INFO("Hacking \the [A]..."))
-			spawn(0)
-				var/turf/location = GET_TURF(U)
-				for(var/mob/living/silicon/ai/ai in GLOBL.player_list)
-					to_chat(ai, SPAN_DANGER("Network Alert: Hacking attempt detected[location ? " in [location]" : ". Unable to pinpoint location"]."))
-			// These colons really need to be removed but I honestly don't feel like entirely rewriting this section right now.
-			if(A:files && istype(A:files, /datum/research))
-				var/datum/research/files = A:files
-				for_no_type_check(var/decl/tech/T, GET_DECL_SUBTYPE_INSTANCES(/decl/tech))
-					to_chat(U, SPAN_INFO("Checking \the [T.name] database."))
-					if(do_after(U, S.suit_action_delay) && G.candrain && isnotnull(A))
-						if(files.tech_levels[T.type] > S.stored_research[T.type])
-							to_chat(U, "\blue Database: \black <b>UPDATED</b>.")
-							S.stored_research[T.type] = files.tech_levels[T.type]
-					else
-						break //Otherwise, quit processing.
-			to_chat(U, SPAN_INFO("Data analysed. Process finished."))
+// Copies every tech level that's higher than what the suit already has, one at a time.
+/obj/item/clothing/gloves/ninja/proc/download_research(atom/source, datum/research/files, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	source.add_fingerprint(ninja)
+	draining = TRUE
+	to_chat(ninja, SPAN_INFO("Hacking \the [source]..."))
+	var/turf/location = GET_TURF(ninja)
+	for(var/mob/living/silicon/ai/ai in GLOBL.player_list)
+		to_chat(ai, SPAN_DANGER("Network Alert: Hacking attempt detected[isnotnull(location) ? " in [location]" : ". Unable to pinpoint location"]."))
 
-		if("WIRE")
-			var/obj/structure/cable/A = target
-			var/datum/powernet/PN = A.get_powernet()
-			while(G.candrain&&!maxcapacity&&isnotnull(A))
-				drain = (round((rand(G.mindrain,G.maxdrain))/2))
-				var/drained = 0
-				if(PN&&do_after(U,10))
-					drained = min(drain, PN.avail)
-					PN.draw_power(drained)
-					if(drained < drain)//if no power on net, drain apcs
-						for(var/obj/machinery/power/terminal/T in PN.nodes)
-							if(istype(T.master, /obj/machinery/power/apc))
-								var/obj/machinery/power/apc/AP = T.master
-								if(AP.operating && AP.cell && AP.cell.charge>0)
-									AP.cell.charge = max(0, AP.cell.charge - 5)
-									drained += 5
-				else	break
-				S.cell.charge += drained
-				if(S.cell.charge>S.cell.maxcharge)
-					totaldrain += (drained-(S.cell.charge-S.cell.maxcharge))
-					S.cell.charge = S.cell.maxcharge
-					maxcapacity = 1
-				else
-					totaldrain += drained
-				S.spark_system.start()
-				if(drained==0)	break
-			to_chat(U, SPAN_INFO("Gained <B>[totaldrain]</B> energy from the power network."))
+	for_no_type_check(var/decl/tech/tech, GET_DECL_SUBTYPE_INSTANCES(/decl/tech))
+		to_chat(ninja, SPAN_INFO("Checking \the [tech.name] database."))
+		if(!do_after(ninja, suit.suit_action_delay, source) || !candrain || GC_DESTROYED(suit) || GC_DESTROYED(source))
+			break
+		if(files.tech_levels[tech.type] > suit.stored_research[tech.type])
+			suit.stored_research[tech.type] = files.tech_levels[tech.type]
+			to_chat(ninja, SPAN_INFO("Database: <b>UPDATED</b>."))
 
-		if("MECHA")
-			var/obj/mecha/A = target
-			A.occupant_message("\red Warning: Unauthorized access through sub-route 4, block H, detected.")
-			if(A.get_charge())
-				while(G.candrain&&A.cell.charge>0&&!maxcapacity)
-					drain = rand(G.mindrain,G.maxdrain)
-					if(A.cell.charge<drain)
-						drain = A.cell.charge
-					if(S.cell.charge+drain>S.cell.maxcharge)
-						drain = S.cell.maxcharge-S.cell.charge
-						maxcapacity = 1
-					if (do_after(U,10))
-						A.spark_system.start()
-						playsound(A.loc, "sparks", 50, 1)
-						A.cell.use(drain)
-						S.cell.charge+=drain
-						totaldrain+=drain
-					else	break
-				to_chat(U, SPAN_INFO("Gained <B>[totaldrain]</B> energy from [src]."))
-			else
-				to_chat(U, SPAN_WARNING("The exosuit's battery has run dry. You must find another source of power."))
-
-		if("CYBORG")
-			var/mob/living/silicon/robot/A = target
-			to_chat(A, SPAN_WARNING("Warning: Unauthorized access through sub-route 12, block C, detected."))
-			G.draining = 1
-			if(A.cell&&A.cell.charge)
-				while(G.candrain&&A.cell.charge>0&&!maxcapacity)
-					drain = rand(G.mindrain,G.maxdrain)
-					if(A.cell.charge<drain)
-						drain = A.cell.charge
-					if(S.cell.charge+drain>S.cell.maxcharge)
-						drain = S.cell.maxcharge-S.cell.charge
-						maxcapacity = 1
-					if (do_after(U,10))
-						A.spark_system.start()
-						playsound(A.loc, "sparks", 50, 1)
-						A.cell.charge-=drain
-						S.cell.charge+=drain
-						totaldrain+=drain
-					else	break
-				to_chat(U, SPAN_INFO("Gained <B>[totaldrain]</B> energy from [A]."))
-			else
-				to_chat(U, SPAN_WARNING("Their battery has run dry of power. You must find another source."))
-
-		else//Else nothing :<
-
-	G.draining = 0
-
-	return
+	draining = FALSE
+	to_chat(ninja, SPAN_INFO("Data analysed. Process finished."))

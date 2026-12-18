@@ -16,6 +16,15 @@
 	return FALSE
 
 /*
+ * attack_ninja()
+ *
+ * Called by /obj/item/clothing/gloves/ninja/Touch().
+ * Returns TRUE if the gloves did something, FALSE if it should be treated as a normal click with an empty hand.
+ */
+/atom/proc/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	return FALSE
+
+/*
  * attack_grab()
  *
  * Called by /obj/item/grab/handle_attack().

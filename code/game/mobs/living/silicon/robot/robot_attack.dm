@@ -34,6 +34,17 @@
 	emag(user)
 	return TRUE
 
+/mob/living/silicon/robot/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	to_chat(src, SPAN_WARNING("Warning: Unauthorized access through sub-route 12, block C, detected."))
+	gloves.drain_power(src, ninja, suit)
+	return TRUE
+
+/mob/living/silicon/robot/drain_ninja_charge(amount)
+	if(isnull(cell))
+		return 0
+	. = min(amount, cell.charge)
+	cell.charge -= .
+
 /mob/living/silicon/robot/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
 		if(!getBruteLoss())

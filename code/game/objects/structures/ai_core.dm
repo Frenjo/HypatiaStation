@@ -175,6 +175,9 @@
 	anchored = TRUE
 	state = 20 // So it doesn't interact based on the above. Not really necessary.
 
+/obj/structure/ai_core/deactivated/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	return suit.move_ai("INACTIVE", src, ninja)
+
 /obj/structure/ai_core/deactivated/attackby(obj/item/aicard/card, mob/user)
 	if(istype(card, /obj/item/aicard)) //Is it?
 		card.transfer_ai("INACTIVE", "AICARD", src, user)

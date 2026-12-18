@@ -155,6 +155,15 @@
 /obj/machinery/r_n_d/server/on_panel_toggled(mob/user)
 	icon_state = panel_open ? "server_o" : "server"
 
+/obj/machinery/r_n_d/server/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	if(disabled)
+		return TRUE
+	if(shocked)
+		shock(ninja, 50)
+		return TRUE
+	gloves.download_research(src, files, ninja, suit)
+	return TRUE
+
 /obj/machinery/r_n_d/server/attack_hand(mob/user)
 	if(disabled)
 		return

@@ -116,6 +116,27 @@ By design, d1 is the smallest direction and d2 is the highest
 	var/turf/T = loc
 	return T?.intact
 
+/obj/structure/cable/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	gloves.drain_power(src, ninja, suit, 0.5, TRUE)
+	return TRUE
+
+// If there isn't enough power on the network then this also takes a bit from every APC that's connected to it.
+/obj/structure/cable/drain_ninja_charge(amount)
+	var/datum/powernet/network = get_powernet()
+	if(isnull(network))
+		return 0
+	. = min(amount, network.avail)
+	network.draw_power(.)
+	if(. >= amount)
+		return
+
+	for(var/obj/machinery/power/terminal/terminal in network.nodes)
+		var/obj/machinery/power/apc/apc = terminal.master
+		if(!istype(apc) || !apc.operating || apc.cell?.charge <= 0)
+			continue
+		apc.cell.charge = max(0, apc.cell.charge - 5)
+		. += 5
+
 /obj/structure/cable/attackby(obj/item/W, mob/user)
 	if(is_under_floor())
 		return

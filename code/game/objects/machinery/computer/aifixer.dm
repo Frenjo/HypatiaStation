@@ -13,6 +13,9 @@
 	. = ..()
 	add_overlay("ai-fixer-empty")
 
+/obj/machinery/computer/aifixer/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	return suit.move_ai("AIFIXER", src, ninja)
+
 /obj/machinery/computer/aifixer/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/aicard))
 		var/obj/item/aicard/card = I

@@ -120,6 +120,10 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	global.PCnanoui.update_uis(src)
 	return TRUE
 
+/obj/machinery/computer/rdconsole/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	gloves.download_research(src, files, ninja, suit)
+	return TRUE
+
 /obj/machinery/computer/rdconsole/attack_by(obj/item/I, mob/user)
 	// Loading a disk into it.
 	if(istype(I, /obj/item/disk))

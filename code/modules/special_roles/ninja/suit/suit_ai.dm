@@ -18,6 +18,17 @@ The AI stored in the suit, its hologram and taking control.
 	dying_ai.death(TRUE)
 	qdel(dying_ai)
 
+//=======//MOVING THE AI//=======//
+
+// Moves an AI between the suit and whatever the gloves touched, see transfer_ai() for the choices.
+/obj/item/clothing/suit/space/ninja/proc/move_ai(choice, atom/target, mob/living/carbon/human/ninja)
+	if(controller != NINJA_WEARER_CONTROL)
+		to_chat(ninja, SPAN_WARNING("<b>ERROR</b>: Remote access channel disabled."))
+		return FALSE
+	target.add_fingerprint(ninja)
+	transfer_ai(choice, "NINJASUIT", target, ninja)
+	return TRUE
+
 //=======//SPECIAL AI FUNCTIONS//=======//
 
 // Has an internal AI display a hologram to the AI and ninja only.

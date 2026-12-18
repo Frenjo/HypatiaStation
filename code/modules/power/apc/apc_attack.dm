@@ -79,6 +79,23 @@
 	update_icon()
 	return TRUE
 
+// Draining an APC also breaks its lock.
+/obj/machinery/power/apc/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	var/had_charge = cell?.charge
+	gloves.drain_power(src, ninja, suit)
+	if(had_charge && !emagged)
+		flick("apc-spark", src)
+		emagged = TRUE
+		locked = FALSE
+		update_icon()
+	return TRUE
+
+/obj/machinery/power/apc/drain_ninja_charge(amount)
+	if(isnull(cell))
+		return 0
+	. = min(amount, cell.charge)
+	cell.charge -= .
+
 /obj/machinery/power/apc/attack_tool(obj/item/tool, mob/user)
 	add_fingerprint(user)
 

@@ -252,6 +252,9 @@
 
 	return has_alarm
 
+/mob/living/silicon/ai/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	return suit.move_ai("AICORE", src, ninja)
+
 /mob/living/silicon/ai/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
 		if(anchored)

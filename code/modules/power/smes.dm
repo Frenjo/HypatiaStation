@@ -223,6 +223,14 @@
 		return terminal.powernet.draw_power(amount)
 	return 0
 
+/obj/machinery/power/smes/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	gloves.drain_power(src, ninja, suit)
+	return TRUE
+
+/obj/machinery/power/smes/drain_ninja_charge(amount)
+	. = min(amount, charge)
+	charge -= .
+
 /obj/machinery/power/smes/attack_ai(mob/user)
 	add_fingerprint(user)
 	ui_interact(user)

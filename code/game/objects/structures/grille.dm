@@ -95,6 +95,12 @@
 		health -= bullet.damage * 0.2
 		healthcheck()
 
+// Drains the cable underneath, if there is one.
+/obj/structure/grille/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	var/obj/structure/cable/cable = locate() in loc
+	cable?.attack_ninja(gloves, ninja, suit)
+	return TRUE
+
 /obj/structure/grille/attackby(obj/item/W, mob/user)
 	if(iswirecutter(W))
 		if(!shock(user, 100))

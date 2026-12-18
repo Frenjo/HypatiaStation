@@ -225,6 +225,46 @@ BYOND fixed the verb bugs so this is no longer necessary. I prefer verb panels.
 	return
 */
 
+/*
+//Generic way of draining any powered machine, from before each thing had its own attack_ninja().
+/obj/item/clothing/gloves/ninja/proc/drain(target_type as text, target, obj/suit)
+	switch(target_type)
+		if("MACHINERY")//Can be applied to generically to all powered machinery. I'm leaving this alone for now.
+			var/obj/machinery/A = target
+			if(A.powered())//If powered.
+				var/obj/machinery/power/apc/B = A.loc.loc:get_apc()//Object.turf.area find APC
+				if(B)//If APC exists. Might not if the area is unpowered like CentCom.
+					var/datum/powernet/PN = B.terminal.powernet
+					while(G.candrain&&!maxcapacity&&isnotnull(A))//And start a proc similar to drain from wire.
+						drain = rand(G.mindrain,G.maxdrain)
+						var/drained = 0
+						if(PN&&do_after(U,10))
+							drained = min(drain, PN.avail)
+							PN.draw_power(drained)
+							if(drained < drain)//if no power on net, drain apcs
+								for(var/obj/machinery/power/terminal/T in PN.nodes)
+									if(istype(T.master, /obj/machinery/power/apc))
+										var/obj/machinery/power/apc/AP = T.master
+										if(AP.operating && AP.cell && AP.cell.charge>0)
+											AP.cell.charge = max(0, AP.cell.charge - 5)
+											drained += 5
+						else	break
+						S.cell.charge += drained
+						if(S.cell.charge>S.cell.maxcharge)
+							totaldrain += (drained-(S.cell.charge-S.cell.maxcharge))
+							S.cell.charge = S.cell.maxcharge
+							maxcapacity = 1
+						else
+							totaldrain += drained
+						make_sparks(5, FALSE, A.loc)
+						if(drained==0)	break
+					to_chat(U, SPAN_INFO("Gained <B>[totaldrain]</B> energy from the power network."))
+				else
+					to_chat(U, SPAN_WARNING("Power network could not be found. Aborting."))
+			else
+				to_chat(U, SPAN_WARNING("This recharger is not providing energy. You must find another source."))
+*/
+
 //=======//DEBUG//=======//
 
 /*

@@ -90,15 +90,20 @@
 		. += SPAN_WARNING("It seems to be faulty...")
 
 /obj/item/cell/attack_self(mob/user)
-	src.add_fingerprint(user)
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		var/obj/item/clothing/gloves/ninja/SNG = H.gloves
-		if(!istype(SNG) || !SNG.candrain || SNG.draining)
-			return
+	add_fingerprint(user)
+	if(!ishuman(user))
+		return
+	var/mob/living/carbon/human/ninja = user
+	var/obj/item/clothing/gloves/ninja/ninja_gloves = ninja.gloves
+	if(istype(ninja_gloves))
+		ninja_gloves.Touch(src, TRUE)
 
-		SNG.drain("CELL", src, H.wear_suit)
-	return
+// Takes the whole charge at once, but only from a cell that's being used in hand.
+/obj/item/cell/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	if(ninja.get_active_hand() != src)
+		return FALSE
+	gloves.drain_cell(src, ninja, suit)
+	return TRUE
 
 /obj/item/cell/attackby(obj/item/W, mob/user)
 	..()

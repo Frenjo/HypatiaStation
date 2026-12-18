@@ -21,107 +21,28 @@
 	icon_state = "s-ninja"
 	item_state = "s-ninja"
 	siemens_coefficient = 0
-	var/draining = 0
-	var/candrain = 0
-	var/mindrain = 200
-	var/maxdrain = 400
 	species_restricted = null
 
-/*
-	This runs the gamut of what ninja gloves can do
-	The other option would be a dedicated ninja touch bullshit proc on everything
-	which would probably more efficient, but ninjas are pretty rare.
-	This was mostly introduced to keep ninja code from contaminating other code;
-	with this in place it would be easier to untangle the rest of it.
+	/// If the gloves are currently draining or downloading something.
+	var/draining = FALSE
+	/// If special interaction is turned on.
+	var/candrain = FALSE
+	/// The least and most power that can be drained each second.
+	var/mindrain = 200
+	var/maxdrain = 400
 
-	For the drain proc, see energy_drain.dm
-*/
+// What the gloves do depends on what they touched, see attack_ninja() on each thing.
 /obj/item/clothing/gloves/ninja/Touch(atom/A, proximity)
-	if(!candrain || draining)
-		return 0
+	if(!proximity || !candrain || draining) // todo: you could add ninja stars or computer hacking here
+		return FALSE
 
-	var/mob/living/carbon/human/H = loc
-	if(!istype(H))
-		return 0 // what
-	var/obj/item/clothing/suit/space/ninja/suit = H.wear_suit
+	var/mob/living/carbon/human/ninja = loc
+	if(!istype(ninja))
+		return FALSE // what
+	var/obj/item/clothing/suit/space/ninja/suit = ninja.wear_suit
 	if(!istype(suit))
-		return 0
-	if(isturf(A))
-		return 0
-
-	if(!proximity) // todo: you could add ninja stars or computer hacking here
-		return 0
-
-	// Move an AI into and out of things
-	if(isAI(A))
-		if(suit.controller == NINJA_WEARER_CONTROL)
-			A.add_fingerprint(H)
-			suit.transfer_ai("AICORE", "NINJASUIT", A, H)
-			return 1
-		else
-			to_chat(H, "\red <b>ERROR</b>: \black Remote access channel disabled.")
-			return 0
-
-	if(istype(A, /obj/structure/ai_core/deactivated))
-		if(suit.controller == NINJA_WEARER_CONTROL)
-			A.add_fingerprint(H)
-			suit.transfer_ai("INACTIVE", "NINJASUIT", A, H)
-			return 1
-		else
-			to_chat(H, "\red <b>ERROR</b>: \black Remote access channel disabled.")
-			return 0
-
-	if(istype(A, /obj/machinery/computer/aifixer))
-		if(suit.controller == NINJA_WEARER_CONTROL)
-			A.add_fingerprint(H)
-			suit.transfer_ai("AIFIXER", "NINJASUIT", A, H)
-			return 1
-		else
-			to_chat(H, "\red <b>ERROR</b>: \black Remote access channel disabled.")
-			return 0
-
-	// steal energy from powered things
-	if(isrobot(A))
-		A.add_fingerprint(H)
-		drain("CYBORG", A, suit)
-		return 1
-	if(istype(A, /obj/machinery/power/apc))
-		A.add_fingerprint(H)
-		drain("APC", A, suit)
-		return 1
-	if(istype(A, /obj/structure/cable))
-		A.add_fingerprint(H)
-		drain("WIRE", A, suit)
-		return 1
-	if(istype(A, /obj/structure/grille))
-		var/obj/structure/cable/C = locate() in A.loc
-		if(C)
-			drain("WIRE", C, suit)
-		return 1
-	if(istype(A, /obj/machinery/power/smes))
-		A.add_fingerprint(H)
-		drain("SMES", A, suit)
-		return 1
-	if(ismecha(A))
-		A.add_fingerprint(H)
-		drain("MECHA", A, suit)
-		return 1
-
-	// download research
-	if(istype(A, /obj/machinery/computer/rdconsole))
-		A.add_fingerprint(H)
-		drain("RESEARCH", A, suit)
-		return 1
-	if(istype(A, /obj/machinery/r_n_d/server))
-		A.add_fingerprint(H)
-		var/obj/machinery/r_n_d/server/S = A
-		if(S.disabled)
-			return 1
-		if(S.shocked)
-			S.shock(H, 50)
-			return 1
-		drain("RESEARCH", A, suit)
-		return 1
+		return FALSE
+	return A.attack_ninja(src, ninja, suit)
 
 //=======//GENERAL PROCS//=======//
 

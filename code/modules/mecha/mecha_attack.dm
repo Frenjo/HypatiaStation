@@ -94,6 +94,16 @@
 //////////////////////
 ////// AttackBy //////
 //////////////////////
+/obj/mecha/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
+	occupant_message(SPAN_WARNING("Warning: Unauthorized access through sub-route 4, block H, detected."))
+	gloves.drain_power(src, ninja, suit)
+	return TRUE
+
+/obj/mecha/drain_ninja_charge(amount)
+	. = min(amount, get_charge())
+	if(!use_power(.))
+		return 0
+
 /obj/mecha/attack_tool(obj/item/tool, mob/user)
 	if(isliving(user)) // This needs to be moved to a future pre_attack() proc.
 		var/mob/living/L = user
