@@ -48,9 +48,10 @@
 /obj/item/clothing/mask/gas/voice
 	name = "gas mask"
 	//desc = "A face-covering mask that can be connected to an air supply. It seems to house some odd electronics."
-	var/mode = 0// 0==Scouter | 1==Night Vision | 2==Thermal | 3==Meson
+	/// The name that the wearer speaks with if vchange is TRUE.
 	var/voice = "Unknown"
-	var/vchange = 0//This didn't do anything before. It now checks if the mask has special functions/N
+	/// If the mask gives its wearer a different voice. If not, they speak as whoever they look like.
+	var/vchange = FALSE
 	origin_tech = alist(/decl/tech/syndicate = 4)
 
 /obj/item/clothing/mask/gas/clown_hat

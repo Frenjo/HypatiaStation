@@ -60,24 +60,9 @@
 		return
 
 	//looks like this only appears in whisper. Should it be elsewhere as well? Maybe handle_speech_problems?
-	if(istype(src.wear_mask, /obj/item/clothing/mask/gas/voice/ninja)&&src.wear_mask:voice == "Unknown")
-		if(copytext(message, 1, 2) != "*")
-			var/list/temp_message = splittext(message, " ")
-			var/list/pick_list = list()
-			for(var/i in 1 to length(temp_message))
-				pick_list += i
-			for(var/i in 1 to abs(length(temp_message) / 3))
-				var/H = pick(pick_list)
-				if(findtext(temp_message[H], "*") || findtext(temp_message[H], ";") || findtext(temp_message[H], ":")) continue
-				temp_message[H] = ninjaspeak(temp_message[H])
-				pick_list -= H
-			message = jointext(temp_message, " ")
-			message = replacetext(message, "o", "�")
-			message = replacetext(message, "p", "�")
-			message = replacetext(message, "l", "�")
-			message = replacetext(message, "s", "�")
-			message = replacetext(message, "u", "�")
-			message = replacetext(message, "b", "�")
+	var/obj/item/clothing/mask/gas/voice/ninja/ninja_mask = wear_mask
+	if(istype(ninja_mask) && !ninja_mask.is_mimicking())
+		message = ninja_mask.garble_message(message)
 
 	//TODO: handle_speech_problems
 	if(src.stuttering)

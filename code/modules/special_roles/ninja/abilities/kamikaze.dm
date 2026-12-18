@@ -10,9 +10,7 @@ This swaps some of the ninja's actions for others, see get_action_types().
 	kamikaze = TRUE
 
 	update_worn_icon()
-	if(isnotnull(n_gloves))
-		n_gloves.candrain = FALSE
-		n_gloves.draining = FALSE
+	n_gloves?.stop_interaction()
 	cancel_stealth()
 	grant_actions(U)
 

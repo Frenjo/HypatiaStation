@@ -5,53 +5,44 @@
 */
 
 /obj/item/clothing/glasses/hud/ninja
-	name = "Ninja Scanner HUD"
-	desc = "Assesses targets"
+	name = "ninja scanner HUD"
+	desc = "Assesses targets."
 	body_parts_covered = 0
 
-/obj/item/clothing/glasses/hud/ninja/process_hud(mob/M)
-	var/list/target_list = list()
-	for(var/mob/living/target in oview(M))
-		if(target.mind?.has_special_role() || issilicon(target)) //They need to have a mind.
-			target_list += target
-	if(length(target_list))
-		assess_targets(target_list, M)
-	if(iscarbon(M))
-		var/mob/living/carbon/C = M
-		if(!C.druggy)
-			M.see_invisible = SEE_INVISIBLE_LIVING
+	/// The icon which is shown over somebody with each special role.
+	var/static/alist/role_icon_states = alist(
+		SPECIAL_ROLE_ALIEN = "hudalien",
+		SPECIAL_ROLE_CHANGELING = "hudchangeling",
+		SPECIAL_ROLE_CULTIST = "hudcultist",
+		SPECIAL_ROLE_DEATH_COMMANDO = "huddeathsquad",
+		SPECIAL_ROLE_HEAD_REVOLUTIONARY = "hudrevolutionary",
+		SPECIAL_ROLE_LARVA = "hudalien",
+		SPECIAL_ROLE_NINJA = "hudninja",
+		SPECIAL_ROLE_NUCLEAR_OPERATIVE = "hudoperative",
+		SPECIAL_ROLE_REVOLUTIONARY = "hudrevolutionary",
+		SPECIAL_ROLE_TRAITOR = "hudtraitor",
+		SPECIAL_ROLE_WIZARD = "hudwizard"
+	)
 
-/obj/item/clothing/glasses/hud/ninja/proc/assess_targets(list/target_list, mob/living/carbon/U)
-	var/icon/tempHud = 'icons/hud/hud.dmi'
-	for(var/mob/living/target in target_list)
-		if(iscarbon(target))
-			var/special_role = pick(target.mind.special_roles)
-			switch(special_role)
-				if(SPECIAL_ROLE_TRAITOR)
-					U.client.images += image(tempHud,target,"hudtraitor")
-				if(SPECIAL_ROLE_REVOLUTIONARY, SPECIAL_ROLE_HEAD_REVOLUTIONARY)
-					U.client.images += image(tempHud,target,"hudrevolutionary")
-				if(SPECIAL_ROLE_CULTIST)
-					U.client.images += image(tempHud,target,"hudcultist")
-				if(SPECIAL_ROLE_CHANGELING)
-					U.client.images += image(tempHud,target,"hudchangeling")
-				if(SPECIAL_ROLE_WIZARD, "Fake Wizard")
-					U.client.images += image(tempHud,target,"hudwizard")
-				if("Hunter","Sentinel","Drone","Queen")
-					U.client.images += image(tempHud,target,"hudalien")
-				if(SPECIAL_ROLE_NUCLEAR_OPERATIVE)
-					U.client.images += image(tempHud,target,"hudoperative")
-				if(SPECIAL_ROLE_DEATH_COMMANDO)
-					U.client.images += image(tempHud,target,"huddeathsquad")
-				if(SPECIAL_ROLE_NINJA)
-					U.client.images += image(tempHud,target,"hudninja")
-				else//If we don't know what role they have but they have one.
-					U.client.images += image(tempHud,target,"hudunknown1")
-		else//If the silicon mob has no law datum, no inherent laws, or a law zero, add them to the hud.
-			var/mob/living/silicon/silicon_target = target
-			if(!silicon_target.laws || (silicon_target.laws && (silicon_target.laws.zeroth || !length(silicon_target.laws.inherent))))
-				if(isrobot(silicon_target))//Different icons for robutts and AI.
-					U.client.images += image(tempHud,silicon_target, "hudmalborg")
-				else
-					U.client.images += image(tempHud,silicon_target, "hudmalai")
-	return 1
+/obj/item/clothing/glasses/hud/ninja/process_hud(mob/M)
+	if(!can_process_hud(M))
+		return
+
+	for(var/mob/living/target in oview(M))
+		var/target_icon_state = get_target_icon_state(target)
+		if(isnotnull(target_icon_state))
+			M.client.images.Add(image('icons/hud/hud.dmi', target, target_icon_state))
+
+// Returns the icon which should be shown over a mob, or null if they aren't of interest.
+/obj/item/clothing/glasses/hud/ninja/proc/get_target_icon_state(mob/living/target)
+	if(issilicon(target))
+		// Silicons are of interest if they have no laws, no inherent laws or a law zero.
+		var/mob/living/silicon/silicon_target = target
+		if(isnotnull(silicon_target.laws) && isnull(silicon_target.laws.zeroth) && length(silicon_target.laws.inherent))
+			return null
+		return isrobot(silicon_target) ? "hudmalborg" : "hudmalai"
+
+	if(!target.mind?.has_special_role())
+		return null
+	// If we don't know what role they have but they have one.
+	return role_icon_states[pick(target.mind.special_roles)] || "hudunknown1"

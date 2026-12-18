@@ -66,11 +66,11 @@ Putting cells, disks, beakers, AIs and pAIs into the suit.
 
 // Swaps the suit's cell for a bigger one, keeping the charge.
 /obj/item/clothing/suit/space/ninja/proc/upgrade_cell(obj/item/cell/new_cell, mob/user)
-	if(new_cell.maxcharge <= cell.maxcharge || !n_gloves?.candrain)
+	if(new_cell.maxcharge <= cell.maxcharge || !n_gloves?.interaction)
 		return
 
 	to_chat(user, SPAN_INFO("Higher maximum capacity detected.<br>Upgrading..."))
-	if(!do_after(user, suit_action_delay) || !n_gloves?.candrain)
+	if(!do_after(user, suit_action_delay) || !n_gloves?.interaction)
 		to_chat(user, SPAN_WARNING("Procedure interrupted. Protocol terminated."))
 		return
 

@@ -16,20 +16,21 @@
 */
 
 /obj/item/clothing/gloves/ninja
-	desc = "These nano-enhanced gloves insulate from electricity and provide fire resistance."
 	name = "ninja gloves"
+	desc = "These nano-enhanced gloves insulate from electricity and provide fire resistance."
 	icon_state = "s-ninja"
 	item_state = "s-ninja"
 	siemens_coefficient = 0
 	species_restricted = null
 
+	/// If special interaction is turned on, this is what drains power and downloads research.
+	var/interaction = FALSE
 	/// If the gloves are currently draining or downloading something.
 	var/draining = FALSE
-	/// If special interaction is turned on.
-	var/candrain = FALSE
-	/// The least and most power that can be drained each second.
-	var/mindrain = 200
-	var/maxdrain = 400
+	/// The least power that can be drained each second.
+	var/min_drain = 200
+	/// The most power that can be drained each second.
+	var/max_drain = 400
 	/// The targeted ability which will be used on the next thing that the ninja clicks, if any.
 	var/datum/action/ninja/ability/targeted/selected_ability = null
 
@@ -38,7 +39,7 @@
 	if(isnotnull(selected_ability))
 		selected_ability.click_on(A)
 		return TRUE
-	if(!proximity || !candrain || draining)
+	if(!proximity || !interaction || draining)
 		return FALSE
 
 	var/mob/living/carbon/human/ninja = loc
@@ -49,7 +50,12 @@
 		return FALSE
 	return A.attack_ninja(src, ninja, suit)
 
-//=======//GENERAL PROCS//=======//
+/obj/item/clothing/gloves/ninja/get_examine_text(mob/user)
+	. = ..()
+	if(user == loc && !can_remove)
+		. += SPAN_INFO("The energy drain mechanism is <em>[interaction ? "active" : "inactive"]</em>.")
+
+//=======//SPECIAL INTERACTION//=======//
 
 /datum/action/ninja/interaction
 	name = "Toggle Interaction"
@@ -57,7 +63,7 @@
 
 /datum/action/ninja/interaction/is_active()
 	var/obj/item/clothing/suit/space/ninja/suit = target
-	return suit.n_gloves?.candrain
+	return suit.n_gloves?.interaction
 
 /datum/action/ninja/interaction/trigger()
 	. = ..()
@@ -67,12 +73,10 @@
 	suit.n_gloves.toggle_interaction(owner)
 
 /obj/item/clothing/gloves/ninja/proc/toggle_interaction(mob/living/carbon/human/ninja)
-	candrain = !candrain
-	to_chat(ninja, "You <b>[candrain ? "enable" : "disable"]</b> special interaction.")
+	interaction = !interaction
+	to_chat(ninja, "You <b>[interaction ? "enable" : "disable"]</b> special interaction.")
 
-/obj/item/clothing/gloves/ninja/get_examine_text(mob/user)
-	. = ..()
-	if(user != loc)
-		return
-	if(!can_remove)
-		. += SPAN_INFO("The energy drain mechanism is <em>[candrain ? "active" : "inactive"]</em>.")
+// Turns off special interaction and stops anything that it was doing.
+/obj/item/clothing/gloves/ninja/proc/stop_interaction()
+	interaction = FALSE
+	draining = FALSE

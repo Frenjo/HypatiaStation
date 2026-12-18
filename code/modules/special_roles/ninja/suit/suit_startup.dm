@@ -213,8 +213,7 @@ Switching the suit on and off, and locking it onto the wearer.
 		n_gloves.icon_state = "s-ninja"
 		n_gloves.item_state = "s-ninja"
 		n_gloves.can_remove = TRUE
-		n_gloves.candrain = FALSE
-		n_gloves.draining = FALSE
+		n_gloves.stop_interaction()
 		n_gloves = null
 	affecting?.regenerate_icons()
 	affecting = null

@@ -1332,10 +1332,10 @@
 				seer = FALSE
 
 		var/glasses_processed = FALSE
-		if(istype(wear_mask, /obj/item/clothing/mask/gas/voice/ninja))
-			var/obj/item/clothing/mask/gas/voice/ninja/O = wear_mask
+		var/obj/item/clothing/mask/gas/voice/ninja/ninja_mask = wear_mask
+		if(istype(ninja_mask))
 			glasses_processed = TRUE
-			process_glasses(O.ninja_vision.glasses)
+			process_glasses(ninja_mask.vision.glasses)
 
 		if(isnotnull(glasses))
 			glasses_processed = TRUE
