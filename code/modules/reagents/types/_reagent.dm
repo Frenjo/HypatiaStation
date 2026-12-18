@@ -1,5 +1,5 @@
-//The reaction procs must ALWAYS set del(src), this detaches the proc from the object (the reagent)
-//so that it can continue working when the reagent is deleted while the proc is still active.
+// The reaction procs must NEVER delete src, as the reagent is still in its container and the callers remove what was used.
+// Deleting src also ends the proc, so nothing after it would happen.
 
 /datum/reagent
 	var/name = "Reagent"
@@ -32,12 +32,8 @@
 /datum/reagent/proc/reaction_mob(mob/M, method = TOUCH, volume) // By default we have a chance to transfer some of the reagent to the mob on TOUCHING it.
 	if(!isliving(M))
 		return 0
-	var/datum/reagent/self = src
-	qdel(src)
-	if(isnull(self.holder)) // For catching rare runtimes.
-		return 0
 
-	if(!istype(self.holder.my_atom, /obj/effect/smoke/chem))
+	if(!istype(holder?.my_atom, /obj/effect/smoke/chem))
 		// If the chemicals are in a smoke cloud, do not try to let the chemicals "penetrate" into the mob's system (balance station 13) -- Doohl
 		if(method == TOUCH)
 			var/chance = 1
@@ -59,16 +55,19 @@
 			chance = chance * 100
 
 			if(prob(chance) && !block)
-				M.reagents?.add_reagent(self.type, self.volume / 2)
+				M.reagents?.add_reagent(type, src.volume / 2)
 	return 1
 
 /datum/reagent/proc/reaction_obj(obj/O, volume)
-	qdel(src)
+	// Smoke touches everything several times, so this would multiply what was in it.
+	if(istype(holder?.my_atom, /obj/effect/smoke/chem))
+		return
+
 	//By default we transfer a small part of the reagent to the object if it can hold reagents.
 	O.reagents?.add_reagent(type, volume / 3)
 
 /datum/reagent/proc/reaction_turf(turf/T, volume)
-	qdel(src)
+	return
 
 /datum/reagent/proc/on_mob_life(mob/living/carbon/C, alien)
 	SHOULD_CALL_PARENT(TRUE)

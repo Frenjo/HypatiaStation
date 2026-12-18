@@ -389,8 +389,7 @@
 		return TRUE
 
 	if(topic.has("purge_all"))
-		for_no_type_check(var/datum/reagent/reagent, machine.reagents.reagent_list) // clear_reagents() only removes the first one.
-			machine.reagents.del_reagent(reagent.type)
+		machine.reagents.clear_reagents()
 		notice = "Purged all reagents."
 		return TRUE
 

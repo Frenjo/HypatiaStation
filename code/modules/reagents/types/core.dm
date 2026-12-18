@@ -11,13 +11,11 @@
 	glass_icon_state = "glass_red"
 
 /datum/reagent/blood/reaction_mob(mob/M, method = TOUCH, volume)
-	var/datum/reagent/blood/self = src
-	qdel(src)
-	if(isnull(self.data))
+	if(isnull(data))
 		return
 
-	if(self.data["viruses"])
-		for(var/datum/disease/D in self.data["viruses"])
+	if(data["viruses"])
+		for(var/datum/disease/D in data["viruses"])
 			//var/datum/disease/virus = new D.type(0, D, 1)
 			// We don't spread.
 			if(D.spread_type == SPECIAL || D.spread_type == NON_CONTAGIOUS)
@@ -27,8 +25,8 @@
 			else //injected
 				M.contract_disease(D, 1, 0)
 
-	if(self.data["virus2"] && iscarbon(M)) // infecting...
-		var/list/vlist = self.data["virus2"]
+	if(data["virus2"] && iscarbon(M)) // infecting...
+		var/list/vlist = data["virus2"]
 		if(length(vlist))
 			for(var/ID in vlist)
 				var/datum/disease2/disease/V = vlist[ID]
@@ -37,49 +35,47 @@
 				else
 					infect_virus2(M, V.getcopy(), TRUE) //injected, force infection!
 
-	if(self.data["antibodies"] && iscarbon(M))// ... and curing
+	if(data["antibodies"] && iscarbon(M))// ... and curing
 		var/mob/living/carbon/C = M
-		C.antibodies |= self.data["antibodies"]
+		C.antibodies |= data["antibodies"]
 
 /datum/reagent/blood/reaction_turf(turf/open/T, volume)//splash the blood all over the place
 	if(!istype(T))
 		return
-	var/datum/reagent/blood/self = src
-	qdel(src)
 	if(!(volume >= 3))
 		return
 
-	//var/datum/disease/D = self.data["virus"]
-	if(!self.data["donor"] || ishuman(self.data["donor"]))
+	//var/datum/disease/D = data["virus"]
+	if(!data["donor"] || ishuman(data["donor"]))
 		var/obj/effect/decal/cleanable/blood/blood_prop = locate() in T //find some blood here
 		if(isnull(blood_prop)) //first blood!
 			blood_prop = new /obj/effect/decal/cleanable/blood(T)
-			blood_prop.blood_DNA[self.data["blood_DNA"]] = self.data["blood_type"]
+			blood_prop.blood_DNA[data["blood_DNA"]] = data["blood_type"]
 
-		for(var/datum/disease/D in self.data["viruses"])
+		for(var/datum/disease/D in data["viruses"])
 			var/datum/disease/newVirus = D.Copy(TRUE)
 			blood_prop.viruses.Add(newVirus)
 			newVirus.holder = blood_prop
 
-		if(self.data["virus2"])
-			blood_prop.virus2 = virus_copylist(self.data["virus2"])
+		if(data["virus2"])
+			blood_prop.virus2 = virus_copylist(data["virus2"])
 
-	else if(ismonkey(self.data["donor"]))
+	else if(ismonkey(data["donor"]))
 		var/obj/effect/decal/cleanable/blood/blood_prop = locate() in T
 		if(isnull(blood_prop))
 			blood_prop = new /obj/effect/decal/cleanable/blood(T)
 			blood_prop.blood_DNA["Non-Human DNA"] = "A+"
-		for(var/datum/disease/D in self.data["viruses"])
+		for(var/datum/disease/D in data["viruses"])
 			var/datum/disease/newVirus = D.Copy(TRUE)
 			blood_prop.viruses.Add(newVirus)
 			newVirus.holder = blood_prop
 
-	else if(isalien(self.data["donor"]))
+	else if(isalien(data["donor"]))
 		var/obj/effect/decal/cleanable/blood/xeno/blood_prop = locate() in T
 		if(isnull(blood_prop))
 			blood_prop = new /obj/effect/decal/cleanable/blood(T)
 			blood_prop.blood_DNA["UNKNOWN DNA STRUCTURE"] = "X*"
-		for(var/datum/disease/D in self.data["viruses"])
+		for(var/datum/disease/D in data["viruses"])
 			var/datum/disease/newVirus = D.Copy(TRUE)
 			blood_prop.viruses.Add(newVirus)
 			newVirus.holder = blood_prop
@@ -100,18 +96,16 @@
 	color = "#C81040" // rgb: 200, 16, 64
 
 /datum/reagent/vaccine/reaction_mob(mob/M, method = TOUCH, volume)
-	var/datum/reagent/vaccine/self = src
-	qdel(src)
-	if(isnotnull(self.data) && method == INGEST)
+	if(isnotnull(data) && method == INGEST)
 		for(var/datum/disease/D in M.viruses)
 			if(istype(D, /datum/disease/advance))
 				var/datum/disease/advance/A = D
-				if(A.GetDiseaseID() == self.data)
+				if(A.GetDiseaseID() == data)
 					D.cure()
 			else
-				if(D.type == self.data)
+				if(D.type == data)
 					D.cure()
-			M.resistances.Add(self.data)
+			M.resistances.Add(data)
 
 /datum/reagent/water
 	name = "Water"
@@ -128,7 +122,6 @@
 /datum/reagent/water/reaction_turf(turf/open/T, volume)
 	if(!istype(T))
 		return
-	qdel(src)
 
 	if(volume >= 3)
 		if(T.wet >= 1)
@@ -162,7 +155,6 @@
 		qdel(hotspot)
 
 /datum/reagent/water/reaction_obj(obj/O, volume)
-	qdel(src)
 	var/turf/T = GET_TURF(O)
 	var/obj/effect/fire/hotspot = locate(/obj/effect/fire) in T
 	if(isnotnull(hotspot) && !isspace(T))
@@ -214,7 +206,6 @@
 /datum/reagent/lube/reaction_turf(turf/open/T, volume)
 	if(!istype(T))
 		return
-	qdel(src)
 
 	if(volume >= 1)
 		if(T.wet >= 2)
@@ -318,7 +309,6 @@
 	color = "#1C1300" // rgb: 30, 20, 0
 
 /datum/reagent/carbon/reaction_turf(turf/T, volume)
-	qdel(src)
 	if(!isspace(T))
 		var/obj/effect/decal/cleanable/dirt/dirt_overlay = locate(/obj/effect/decal/cleanable/dirt, T)
 		if(isnull(dirt_overlay))
@@ -423,7 +413,6 @@
 	. = ..()
 
 /datum/reagent/radium/reaction_turf(turf/T, volume)
-	qdel(src)
 	if(volume >= 3)
 		if(isspace(T))
 			return
@@ -438,7 +427,6 @@
 	color = "#673910" // rgb: 103, 57, 16
 
 /datum/reagent/thermite/reaction_turf(turf/T, volume)
-	qdel(src)
 	if(volume >= 5)
 		if(istype(T, /turf/closed/wall))
 			var/turf/closed/wall/W = T
@@ -491,7 +479,6 @@
 	. = ..()
 
 /datum/reagent/uranium/reaction_turf(turf/T, volume)
-	qdel(src)
 	if(volume >= 3)
 		if(isspace(T))
 			return

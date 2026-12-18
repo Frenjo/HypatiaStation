@@ -123,11 +123,9 @@
 		return
 	var/turf/the_turf = GET_TURF(O)
 	the_turf?.assume_gas(/decl/xgm_gas/nitrous_oxide, volume, T20C)
-	qdel(src)
 
 /datum/reagent/nitrous_oxide/reaction_turf(turf/T, volume)
 	T.assume_gas(/decl/xgm_gas/nitrous_oxide, volume, T20C)
-	qdel(src)
 
 /datum/reagent/cryptobiolin
 	name = "Cryptobiolin"

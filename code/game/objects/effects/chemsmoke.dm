@@ -30,8 +30,8 @@
 
 /datum/effect/system/smoke_spread/chem/New()
 	. = ..()
-	chemholder = new /obj()
-	chemholder.create_reagents(500)
+	// This has to be chem smoke so the reagents know not to soak into people, it deletes itself after the smoke is gone.
+	chemholder = new /obj/effect/smoke/chem()
 
 //------------------------------------------
 //Sets up the chem smoke effect

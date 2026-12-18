@@ -38,7 +38,6 @@
 		return
 	if(!istype(M) || !M.dna)
 		return // No robots, AIs, aliens, Ians or other mobs should be affected by this.
-	qdel(src)
 	if((method == TOUCH && prob(33)) || method == INGEST)
 		randmuti(M)
 		if(prob(98))
@@ -73,7 +72,6 @@
 	. = ..()
 
 /datum/reagent/plasma/reaction_obj(obj/O, volume)
-	qdel(src)
 	/*if(istype(O,/obj/item/reagent_holder/food/snacks/egg/slime))
 		var/obj/item/reagent_holder/food/snacks/egg/slime/egg = O
 		if (egg.grown)
@@ -84,7 +82,6 @@
 	the_turf?.assume_gas(/decl/xgm_gas/volatile_fuel, volume, T20C)
 
 /datum/reagent/plasma/reaction_turf(turf/T, volume)
-	qdel(src)
 	T.assume_gas(/decl/xgm_gas/volatile_fuel, volume, T20C)
 
 /datum/reagent/toxin/lexorin
@@ -220,7 +217,6 @@
 	// Damage that is done to growing plants is separately at code/game/machinery/hydroponics at obj/item/hydroponics
 
 /datum/reagent/toxin/plantbgone/reaction_mob(mob/living/M, method = TOUCH, volume)
-	qdel(src)
 	if(iscarbon(M))
 		var/mob/living/carbon/C = M
 		if(isnull(C.wear_mask)) // If not wearing a mask

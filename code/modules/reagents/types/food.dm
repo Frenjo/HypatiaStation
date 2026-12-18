@@ -363,7 +363,6 @@
 /datum/reagent/cornoil/reaction_turf(turf/open/T, volume)
 	if(!istype(T))
 		return
-	qdel(src)
 	if(volume >= 3)
 		if(T.wet >= 1)
 			return

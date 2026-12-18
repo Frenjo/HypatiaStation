@@ -1,9 +1,8 @@
-// Base type for reagents which delete themselves and infect a mob with a given disease.
+// Base type for reagents which infect a mob with a given disease.
 /datum/reagent/disease
 	var/disease_path = null
 
 /datum/reagent/disease/reaction_mob(mob/M, method = TOUCH, volume)
-	del(src)
 	if((prob(10) && method == TOUCH) || method == INGEST)
 		M.contract_disease(new disease_path(FALSE), 1)
 

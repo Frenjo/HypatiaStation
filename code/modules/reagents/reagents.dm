@@ -226,6 +226,8 @@
 	do
 		reaction_occured = 0
 		for_no_type_check(var/datum/reagent/R, reagent_list) // Usually a small list
+			if(isnull(R)) // It was used up or cleared by the last reaction.
+				continue
 			// Was a big list but now it should be smaller since we filtered it with our reagent type.
 			for_no_type_check(var/datum/chemical_reaction/C, GLOBL.chemical_reactions_list[R.type])
 				if(isnull(C))
@@ -365,44 +367,24 @@
 /datum/reagents/proc/clear_reagents()
 	for_no_type_check(var/datum/reagent/R, reagent_list)
 		del_reagent(R.type)
-		return 0
+	return 0
 
+// Applies the touch or ingest effects of every reagent to an atom, this doesn't use any of them up.
+// This has to happen straight away, as the container could be deleted as soon as this returns (IE a smashed bottle).
 /datum/reagents/proc/reaction(atom/A, method = TOUCH, volume_modifier = 0)
-	switch(method)
-		if(TOUCH)
-			for_no_type_check(var/datum/reagent/R, reagent_list)
-				if(ismob(A))
-					spawn(0)
-						if(isnull(R))
-							return
-						R.reaction_mob(A, TOUCH, R.volume + volume_modifier)
-				if(isturf(A))
-					spawn(0)
-						if(isnull(R))
-							return
-						R.reaction_turf(A, R.volume + volume_modifier)
-				if(isobj(A))
-					spawn(0)
-						if(isnull(R))
-							return
-						R.reaction_obj(A, R.volume + volume_modifier)
-		if(INGEST)
-			for_no_type_check(var/datum/reagent/R, reagent_list)
-				if(ismob(A))
-					spawn(0)
-						if(isnull(R))
-							return
-						R.reaction_mob(A, INGEST, R.volume + volume_modifier)
-				if(isturf(A))
-					spawn(0)
-						if(isnull(R))
-							return
-						R.reaction_turf(A, R.volume + volume_modifier)
-				if(isobj(A))
-					spawn(0)
-						if(isnull(R))
-							return
-						R.reaction_obj(A, R.volume + volume_modifier)
+	set waitfor = FALSE
+
+	for_no_type_check(var/datum/reagent/R, reagent_list)
+		if(GC_DESTROYED(A))
+			return
+		if(isnull(R)) // An earlier reagent could have set off something which removed this one.
+			continue
+		if(ismob(A))
+			R.reaction_mob(A, method, R.volume + volume_modifier)
+		else if(isturf(A))
+			R.reaction_turf(A, R.volume + volume_modifier)
+		else if(isobj(A))
+			R.reaction_obj(A, R.volume + volume_modifier)
 
 /datum/reagents/proc/add_reagent(reagent_type, amount, list/data = null, safety = 0)
 	if(!isnum(amount))
