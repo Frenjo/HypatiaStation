@@ -47,6 +47,11 @@
 	icon_state = "implant_melted"
 	malfunction = MALFUNCTION_PERMANENT
 
+/obj/item/implant/New()
+	. = ..()
+	GLOBL.implants_list.Add(src)
+
 /obj/item/implant/Destroy()
+	GLOBL.implants_list.Remove(src)
 	part?.implants.Remove(src)
 	return ..()

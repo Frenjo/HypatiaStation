@@ -24,6 +24,9 @@
 /obj/machinery/computer/prisoner/attack_hand(mob/user)
 	if(..())
 		return
+	interact(user)
+
+/obj/machinery/computer/prisoner/interact(mob/user)
 	user.set_machine(src)
 	var/dat
 	dat += "<B>Prisoner Implant Manager System</B><BR>"
@@ -32,11 +35,11 @@
 	else if(screen == 1)
 		dat += "<HR>Chemical Implants<BR>"
 		var/turf/Tr = null
-		for(var/obj/item/implant/chem/C in GLOBL.movable_atom_list)
+		for(var/obj/item/implant/chem/C in GLOBL.implants_list)
 			Tr = GET_TURF(C)
 			if(isnotnull(Tr) && (Tr.z != src.z))
 				continue//Out of range
-			if(!C.implanted)
+			if(!C.implanted || isnull(C.imp_in))
 				continue
 			dat += "[C.imp_in.name] | Remaining Units: [C.reagents.total_volume] | Inject: "
 			dat += "<A href='byond://?src=\ref[src];inject1=\ref[C]'>(<font color=red>(1)</font>)</A>"
@@ -44,11 +47,11 @@
 			dat += "<A href='byond://?src=\ref[src];inject10=\ref[C]'>(<font color=red>(10)</font>)</A><BR>"
 			dat += "********************************<BR>"
 		dat += "<HR>Tracking Implants<BR>"
-		for(var/obj/item/implant/tracking/T in GLOBL.movable_atom_list)
+		for(var/obj/item/implant/tracking/T in GLOBL.implants_list)
 			Tr = GET_TURF(T)
 			if(isnotnull(Tr) && (Tr.z != src.z))
 				continue//Out of range
-			if(!T.implanted)
+			if(!T.implanted || isnull(T.imp_in))
 				continue
 			var/loc_display = "Unknown"
 			var/mob/living/carbon/M = T.imp_in
@@ -66,9 +69,8 @@
 	return
 
 /obj/machinery/computer/prisoner/process()
-	if(stat & (NOPOWER | BROKEN))
-		src.updateDialog()
-	return
+	if(!(stat & (NOPOWER | BROKEN)))
+		updateDialog()
 
 /obj/machinery/computer/prisoner/Topic(href, href_list)
 	if(..())
