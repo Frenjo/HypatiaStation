@@ -57,7 +57,8 @@
 		return
 	if(istype(O, /obj/item/twohanded/fireaxe) && src.localopened)
 		if(!fireaxe)
-			if(O:wielded)
+			var/obj/item/twohanded/fireaxe/axe = O
+			if(axe.is_wielded())
 				to_chat(user, SPAN_WARNING("Unwield the axe first."))
 				return
 			fireaxe = O

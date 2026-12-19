@@ -57,9 +57,8 @@
 	attack_verb = list("bashed", "battered", "bludgeoned", "whacked")
 
 /obj/item/grown/log/attack_by(obj/item/I, mob/user)
-	var/obj/item/twohanded/fireaxe/axe = I
 	if(istype(I, /obj/item/circular_saw) || istype(I, /obj/item/hatchet) \
-	|| (istype(axe) && axe.wielded) \
+	|| (istype(I, /obj/item/twohanded/fireaxe) && I.is_wielded()) \
 	|| istype(I, /obj/item/melee/energy))
 		to_chat(user, SPAN_NOTICE("You make planks out of \the [src]!"))
 		for(var/i = 0, i < 2, i++)

@@ -114,12 +114,9 @@
 
 /mob/living/carbon/proc/swap_hand()
 	var/obj/item/item_in_hand = get_active_hand()
-	if(isnotnull(item_in_hand)) //this segment checks if the item in your hand is twohanded.
-		if(istype(item_in_hand, /obj/item/twohanded))
-			var/obj/item/twohanded/twohanded = item_in_hand
-			if(twohanded.wielded)
-				to_chat(usr, SPAN_WARNING("Your other hand is too busy holding the [twohanded.name]."))
-				return
+	if(item_in_hand?.is_wielded()) //this segment checks if the item in your hand is twohanded.
+		to_chat(usr, SPAN_WARNING("Your other hand is too busy holding the [item_in_hand.name]."))
+		return
 	hand = !hand
 	if(hud_used.l_hand_hud_object && hud_used.r_hand_hud_object)
 		if(hand)	//This being 1 means the left hand is in use

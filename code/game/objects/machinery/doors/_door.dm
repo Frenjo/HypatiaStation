@@ -194,8 +194,7 @@
 /obj/machinery/door/proc/can_force_with(obj/item/tool)
 	if(iscrowbar(tool))
 		return TRUE
-	var/obj/item/twohanded/fireaxe/axe = tool
-	return istype(axe) && axe.wielded
+	return istype(tool, /obj/item/twohanded/fireaxe) && tool.is_wielded()
 
 /obj/machinery/door/blob_act()
 	if(prob(40))
