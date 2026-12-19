@@ -26,4 +26,4 @@
 	icon = 'icons/obj/storage/box.dmi'
 	icon_state = "box"
 	item_state = "syringe_kit"
-	foldable = /obj/item/stack/sheet/cardboard	//BubbleWrap
+	storage_type = /datum/storage/box

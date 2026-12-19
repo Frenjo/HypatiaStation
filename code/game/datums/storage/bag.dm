@@ -6,6 +6,8 @@
 /datum/storage/bag
 	display_contents_with_number = 0 // UNStABLE AS FuCK, turn on when it stops crashing clients
 	use_to_pickup = 1
+	allow_quick_gather = 1
+	allow_quick_empty = 1
 
 /datum/storage/bag/trash
 	storage_slots = 21

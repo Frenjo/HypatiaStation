@@ -136,7 +136,6 @@
 	item_state = "contsolid"
 	w_class = WEIGHT_CLASS_SMALL
 	storage_type = /datum/storage/pill_bottle
-	allow_quick_gather = 1
 
 /obj/item/storage/pill_bottle/kelotane
 	name = "bottle of kelotane pills"

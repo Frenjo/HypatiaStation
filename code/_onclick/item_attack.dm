@@ -4,7 +4,7 @@
  * Called when the item is in the active hand, and clicked; alternatively, there is an 'activate held object' verb.
  */
 /obj/item/proc/attack_self(mob/user)
-	return
+	storage?.handle_attack_self(user)
 
 /*
  * attack_emag()

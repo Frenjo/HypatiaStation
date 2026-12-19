@@ -386,7 +386,6 @@
 	item_color = "soghunharness2"
 	storage_type = /datum/storage/pockets/webbing/knife_harness
 
-/obj/item/clothing/tie/storage/knifeharness/initialise()
-	. = ..()
-	new /obj/item/hatchet/soghunknife(src)
-	new /obj/item/hatchet/soghunknife(src)
+	starts_with = list(
+		/obj/item/hatchet/soghunknife = 2
+	)

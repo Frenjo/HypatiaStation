@@ -11,8 +11,7 @@
 
 	storage_type = /datum/storage/pneumatic
 
-	var/obj/item/tank/tank = null							// Tank of gas for use in firing the cannon.
-	var/obj/item/storage/tank_container = null				// Something to hold the tank item so we don't accidentally fire it.
+	var/obj/item/tank/tank = null							// Tank of gas for use in firing the cannon. This isn't kept inside so we don't accidentally fire it.
 	var/pressure_setting = 10								// Percentage of the gas in the tank used to fire the projectile.
 	var/possible_pressure_amounts = list(5, 10, 20, 25, 50)	// Possible pressure settings.
 	var/minimum_tank_pressure = 10							// Minimum pressure to fire the gun.
@@ -22,9 +21,9 @@
 															// For reference, a fully pressurized oxy tank at 50% gas release firing a health
 															// analyser with a force_divisor of 10 hit with a damage multiplier of 3000+.
 
-/obj/item/storage/pneumatic/initialise()
-	. = ..()
-	tank_container = new /obj/item/storage(src)
+/obj/item/storage/pneumatic/Destroy()
+	QDEL_NULL(tank)
+	return ..()
 
 /obj/item/storage/pneumatic/verb/set_pressure() //set amount of tank pressure.
 	set category = null
@@ -53,7 +52,7 @@
 	if(isnull(tank) && istype(W, /obj/item/tank))
 		user.drop_item()
 		tank = W
-		tank.forceMove(tank_container)
+		tank.forceMove(null)
 		user.visible_message(
 			"[user] jams [W] into [src]'s valve and twists it closed.",
 			"You jam [W] into [src]'s valve and twist it closed."

@@ -3,14 +3,6 @@
  *
  * For boxes which show how many items are left inside.
  */
-/datum/storage/fancy/remove_from_storage(obj/item/W, atom/new_location)
-	if(!istype(W))
-		return 0
-
-	var/obj/item/storage/fancy/box = holder
-	box.update_icon(1)
-	return ..()
-
 /datum/storage/fancy/donut_box
 	storage_slots = 6
 	can_hold = list(/obj/item/reagent_holder/food/snacks/donut)

@@ -25,9 +25,8 @@
 	. = ..()
 	update_icon()
 
-/obj/item/storage/fancy/update_icon(itemremoved = 0)
-	var/total_contents = length(contents) - itemremoved
-	icon_state = "[icon_type]box[total_contents]"
+/obj/item/storage/fancy/update_icon()
+	icon_state = "[icon_type]box[length(contents)]"
 
 /obj/item/storage/fancy/get_examine_text()
 	. = ..()
@@ -139,7 +138,6 @@
 	storage_type = /datum/storage/fancy/cigarettes
 	icon_type = "cigarette"
 
-
 /obj/item/storage/fancy/cigarettes/New()
 	..()
 	SET_ATOM_FLAGS(src, ATOM_FLAG_NO_REACT)
@@ -199,9 +197,8 @@
 	storage_type = /datum/storage/lockbox/vials
 	req_access = list(ACCESS_VIROLOGY)
 
-/obj/item/storage/lockbox/vials/update_icon(itemremoved = 0)
-	var/total_contents = length(contents) - itemremoved
-	icon_state = "vialbox[total_contents]"
+/obj/item/storage/lockbox/vials/update_icon()
+	icon_state = "vialbox[length(contents)]"
 	cut_overlays()
 	if(!broken)
 		add_overlay("led[locked]")

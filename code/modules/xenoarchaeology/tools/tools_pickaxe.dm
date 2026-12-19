@@ -113,7 +113,6 @@
 	icon_state = "excavation"
 	desc = "A set of picks for excavation."
 	item_state = "syringe_kit"
-	foldable = /obj/item/stack/sheet/cardboard //BubbleWrap
 	storage_type = /datum/storage/box/excavation
 	w_class = WEIGHT_CLASS_SMALL
 

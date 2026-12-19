@@ -16,8 +16,6 @@
 
 //  Generic non-item
 /obj/item/storage/bag
-	allow_quick_gather = 1
-	allow_quick_empty = 1
 	storage_type = /datum/storage/bag
 	slot_flags = SLOT_BELT
 
@@ -100,20 +98,7 @@
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "sheetsnatcher"
 
-	allow_quick_empty = 1 // this function is superceded
-
 	storage_type = /datum/storage/bag/sheet_snatcher
-
-	var/capacity = 300 //the number of sheets it can carry.
-
-/obj/item/storage/bag/sheetsnatcher/New()
-	. = ..()
-	//verbs -= /obj/item/storage/verb/quick_empty
-	//verbs += /obj/item/storage/bag/sheetsnatcher/quick_empty
-
-// This doesn't have the usual checks.
-/obj/item/storage/bag/sheetsnatcher/quick_empty()
-	storage.quick_empty(usr)
 
 // -----------------------------
 //    Sheet Snatcher (Robot)
@@ -121,7 +106,7 @@
 /obj/item/storage/bag/sheetsnatcher/robot
 	name = "sheet snatcher 9000"
 	desc = ""
-	capacity = 500//Borgs get more because >specialization
+	storage_type = /datum/storage/bag/sheet_snatcher/robot
 
 // -----------------------------
 //           Cash Bag

@@ -6,6 +6,15 @@
 /datum/storage/bag/sheet_snatcher
 	ui_type = /datum/storage_ui/sheet_snatcher
 
+	var/capacity = 300 //the number of sheets it can carry.
+
+/datum/storage/bag/sheet_snatcher/robot
+	capacity = 500//Borgs get more because >specialization
+
+// This doesn't have the usual checks.
+/datum/storage/bag/sheet_snatcher/can_quick_empty(mob/user)
+	return TRUE
+
 /datum/storage/bag/sheet_snatcher/can_be_inserted(obj/item/W, stop_messages = 0)
 	if(!istype(W, /obj/item/stack/sheet) || istype(W, /obj/item/stack/sheet/sandstone) || istype(W, /obj/item/stack/sheet/wood))
 		if(!stop_messages)
@@ -14,8 +23,7 @@
 	var/current = 0
 	for(var/obj/item/stack/sheet/S in holder.contents)
 		current += S.amount
-	var/obj/item/storage/bag/sheetsnatcher/snatcher = holder
-	if(snatcher.capacity == current)//If it's full, you're done
+	if(capacity == current)//If it's full, you're done
 		if(!stop_messages)
 			to_chat(usr, SPAN_WARNING("The snatcher is full."))
 		return 0
@@ -32,9 +40,8 @@
 	var/current = 0
 	for(var/obj/item/stack/sheet/S2 in holder.contents)
 		current += S2.amount
-	var/obj/item/storage/bag/sheetsnatcher/snatcher = holder
-	if(snatcher.capacity < current + S.amount)//If the stack will fill it up
-		amount = snatcher.capacity - current
+	if(capacity < current + S.amount)//If the stack will fill it up
+		amount = capacity - current
 	else
 		amount = S.amount
 

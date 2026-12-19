@@ -1,6 +1,9 @@
 /*
  * Boxes
  */
+/datum/storage/box
+	foldable = /obj/item/stack/sheet/cardboard	//BubbleWrap
+
 /datum/storage/box/monkey_cubes
 	can_hold = list(/obj/item/reagent_holder/food/snacks/monkeycube)
 

@@ -41,6 +41,11 @@
 	var/item_color = null
 	var/body_parts_covered = 0 //see setup.dm for appropriate bit flags
 
+	// An associative list of typepaths of things the item will spawn with and their quantities.
+	// If an entry isn't associative, the quantity is assumed to be one.
+	// This is only used if the item has storage.
+	var/list/starts_with = null
+
 	var/obj/item/uplink/hidden_uplink = null // All items can have an uplink hidden inside, just remember to add the triggers.
 	/* Species-specific sprites, concept stolen from Paradise//vg/.
 	ex:
@@ -51,6 +56,17 @@
 	*/
 	var/list/sprite_sheets = null
 	var/icon_override = null  //Used to override hardcoded clothing dmis in human clothing proc.
+
+// Spawns the items in the starts_with list.
+/obj/item/create_starting_items()
+	if(isnull(starts_with))
+		return
+
+	for(var/type in starts_with)
+		// If the entry isn't associative, then assume we just want a single one.
+		var/count = starts_with[type] || 1
+		for(var/i in 1 to count)
+			new type(src)
 
 /obj/item/Destroy()
 	QDEL_NULL(hidden_uplink)

@@ -17,11 +17,18 @@
 	var/use_to_pickup	//Set this to make it possible to use the holder in an inverse way, so you can have it in your hand and click items on the floor to pick them up.
 	var/display_contents_with_number	//Set this to group contents of the same type and display them as a number.
 	var/collection_mode = 1;  //0 = pick one at a time, 1 = pick all on tile
+	var/allow_quick_empty	//Set this to give the holder the 'empty' verb, which dumps all the contents on the floor.
+	var/allow_quick_gather	//Set this to give the holder the 'toggle mode' verb, which quickly collects all items from a tile.
+	var/foldable = null	// BubbleWrap - if set, the holder can be folded (when empty) into a sheet of cardboard
 	var/use_sound = "rustle"	//sound played when used. null for no sound.
 
 /datum/storage/New(obj/new_holder)
 	. = ..()
 	holder = new_holder
+	if(allow_quick_empty)
+		holder.verbs.Add(/obj/item/proc/empty_storage)
+	if(allow_quick_gather)
+		holder.verbs.Add(/obj/item/proc/toggle_gathering_mode)
 
 /datum/storage/Destroy()
 	close_all()
@@ -190,6 +197,10 @@
 	holder.update_icon()
 	return 1
 
+// Returns TRUE if the user is able to empty this with the "Empty Contents" verb.
+/datum/storage/proc/can_quick_empty(mob/user)
+	return (ishuman(user) || holder.loc == user) && !user.stat && !user.restrained()
+
 // Drops everything where the holder is.
 /datum/storage/proc/quick_empty(mob/user)
 	var/turf/T = GET_TURF(holder)
@@ -232,6 +243,36 @@
 
 	close_all() // It's about to be picked up.
 	return FALSE
+
+// BubbleWrap - A box can be folded up to make card
+/datum/storage/proc/handle_attack_self(mob/user)
+	//Clicking on itself will empty it, if it has the verb to do that.
+	if(allow_quick_empty && user.get_active_hand() == holder)
+		if(can_quick_empty(user))
+			quick_empty(user)
+		return
+
+	// Otherwise we'll try to fold it.
+	if(!ispath(foldable))
+		return
+	if(length(holder.contents))
+		to_chat(user, SPAN_WARNING("You can't fold \the [holder] with items still inside!"))
+		return
+
+	var/found = FALSE
+	// Close any open UI windows first
+	for(var/mob/M in range(1, user))
+		if(M.s_active == src)
+			close(M)
+		if(M == user)
+			found = TRUE
+	if(!found)	// User is too far away
+		return
+	// Now make the cardboard
+	to_chat(user, SPAN_NOTICE("You fold \the [holder] flat."))
+	new foldable(GET_TURF(holder))
+	qdel(holder)
+//BubbleWrap END
 
 //This proc is called when you want to place an item into the storage.
 /datum/storage/proc/handle_attackby(obj/item/W, mob/user)
@@ -298,3 +339,30 @@
 /datum/storage/proc/handle_hear_talk(mob/M, text)
 	for(var/obj/O in holder)
 		O.hear_talk(M, text)
+
+/*
+ * Holder Verbs
+ *
+ * These are only given to items whose storage allows them.
+ */
+/obj/item/proc/toggle_gathering_mode()
+	set category = null
+	set name = "Switch Gathering Method"
+	set src in usr
+
+	if(loc != usr)
+		return
+
+	storage.collection_mode = !storage.collection_mode
+	if(storage.collection_mode)
+		to_chat(usr, SPAN_INFO("[src] now picks up all items in a tile at once."))
+	else
+		to_chat(usr, SPAN_INFO("[src] now picks up one item at a time."))
+
+/obj/item/proc/empty_storage()
+	set category = null
+	set name = "Empty Contents"
+	set src in usr
+
+	if(storage.can_quick_empty(usr))
+		storage.quick_empty(usr)

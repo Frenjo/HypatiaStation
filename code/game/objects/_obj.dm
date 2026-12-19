@@ -27,6 +27,11 @@
 	. = ..()
 	if(isnotnull(storage_type))
 		storage = new storage_type(src)
+		create_starting_items()
+
+// Creates whatever this should have inside of it when it's made. This is only called for things which have storage.
+/obj/proc/create_starting_items()
+	return
 
 /obj/Destroy()
 	STOP_PROCESSING(PCobj, src)
