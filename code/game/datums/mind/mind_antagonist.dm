@@ -69,19 +69,15 @@
 	malf.icon_state = "ai-malf"
 
 /datum/mind/proc/make_cultist()
-	if(!assign_special_role(/decl/special_role/cultist))
+	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!cultist_role.add_antagonist(src))
 		return
 	to_chat(current, "<font color=\"purple\"><b><i>You catch a glimpse of the Realm of Nar-Sie, The Geometer of Blood. You now see how flimsy the world is, you see that it should be open to the knowledge of Nar-Sie.</b></i></font>")
 	to_chat(current, "<font color=\"purple\"><b><i>Assist your new compatriots in their dark dealings. Their goal is yours, and yours is theirs. You serve the Dark One above all else. Bring It back.</b></i></font>")
-	var/datum/game_mode/cult/cult = global.PCticker.mode
-	if(istype(cult))
-		cult.memoize_cult_objectives(src)
+	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+		cultist_role.memoize_cult_objectives(src)
 	else
-		var/explanation = "Summon Nar-Sie via the use of the appropriate rune (Hell join self). It will only work if nine cultists stand on and around it."
-		to_chat(current, "<B>Objective #1</B>: [explanation]")
-		current.memory += "<B>Objective #1</B>: [explanation]<BR>"
-		to_chat(current, "The convert rune is join blood self.")
-		current.memory += "The convert rune is join blood self<BR>"
+		FEEDBACK_ANTAGONIST_GREETING_GUIDE(current)
 
 	var/mob/living/carbon/human/H = current
 	if(istype(H))
@@ -98,18 +94,15 @@
 		else
 			to_chat(H, "A tome, a message from your new master, appears in your [where].")
 
-	if(!global.PCticker.mode.equip_cultist(current))
+	if(!cultist_role.equip_cultist(current))
 		to_chat(H, "Spawning an amulet from your Master failed.")
 
-	cult.grant_runeword(H)
+	cultist_role.grant_runeword(H)
 
 /datum/mind/proc/make_revolutionary()
-	current.verbs.Add(/mob/living/carbon/human/proc/RevConvert)
-	assign_special_role(/decl/special_role/revolutionary/head)
-
 	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	head_role.forge_mutiny_objectives(src)
-	global.PCticker.mode.greet_revolutionary(src, 0)
+	head_role.promote(src)
+	head_role.greet_leader(src, FALSE)
 
 	var/list/L = current.get_contents()
 	var/obj/item/flash/flash = locate() in L
@@ -117,7 +110,7 @@
 	take_uplink()
 	var/fail = FALSE
 //	fail |= !ticker.mode.equip_traitor(current, 1)
-	fail |= !global.PCticker.mode.equip_revolutionary(current)
+	fail |= !head_role.equip_leader(current)
 
 // check whether this mind's mob has been brigged for the given duration
 // have to call this periodically for the duration to work properly

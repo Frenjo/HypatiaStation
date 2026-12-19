@@ -200,9 +200,6 @@
 					to_chat(src, SPAN_DANGER("<font size=3>The nanobots in the loyalty implant remove all thoughts about being a revolutionary. Get back to work!</font>"))
 				if(has_special_role(/decl/special_role/cultist))
 					remove_special_role(/decl/special_role/cultist)
-					var/datum/game_mode/cult/cult = global.PCticker.mode
-					if(istype(cult))
-						cult.memoize_cult_objectives(src)
 					to_chat(current, SPAN_DANGER("<font size=3>The nanobots in the loyalty implant remove all thoughts about being in a cult. Have a productive day!</font>"))
 					memory = ""
 				if(has_special_role(/decl/special_role/traitor))
@@ -211,6 +208,7 @@
 					log_admin("[key_name_admin(user)] has de-traitor'ed [current].")
 
 	else if(topic.has("revolution"))
+		var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		BITSET(current.hud_updateflag, SPECIALROLE_HUD)
 		switch(topic.get_str("revolution"))
 			if("clear")
@@ -249,13 +247,12 @@
 				log_admin("[key_name_admin(user)] has head-rev'ed [current].")
 
 			if("autoobjectives")
-				var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 				head_role.forge_mutiny_objectives(src)
-				global.PCticker.mode.greet_revolutionary(src, 0)
+				head_role.greet_leader(src, FALSE)
 				to_chat(user, SPAN_INFO("The objectives for revolution have been generated and shown to [key]."))
 
 			if("flash")
-				if(!global.PCticker.mode.equip_revolutionary(current))
+				if(!head_role.equip_leader(current))
 					to_chat(user, SPAN_WARNING("Spawning flash failed!"))
 
 			if("takeflash")
@@ -280,7 +277,7 @@
 				take_uplink()
 				var/fail = FALSE
 				fail |= !global.PCticker.mode.equip_traitor(current, 1)
-				fail |= !global.PCticker.mode.equip_revolutionary(current)
+				fail |= !head_role.equip_leader(current)
 				if(fail)
 					to_chat(user, SPAN_WARNING("Re-equipping revolutionary goes wrong!"))
 
@@ -290,10 +287,6 @@
 			if("clear")
 				if(has_special_role(/decl/special_role/cultist))
 					remove_special_role(/decl/special_role/cultist)
-					var/datum/game_mode/cult/cult = global.PCticker.mode
-					if(istype(cult))
-						if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-							cult.memoize_cult_objectives(src)
 					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a cultist!</font>"))
 					memory = ""
 					log_admin("[key_name_admin(user)] has de-cult'ed [current].")
@@ -320,7 +313,8 @@
 						to_chat(H, "A tome, a message from your new master, appears in your [where].")
 
 			if("amulet")
-				if(!global.PCticker.mode.equip_cultist(current))
+				var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(!cultist_role.equip_cultist(current))
 					to_chat(user, SPAN_WARNING("Spawning amulet failed!"))
 
 	else if(topic.has("wizard"))

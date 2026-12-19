@@ -68,7 +68,8 @@
 		H.visible_message("[H] seems to resist the implant!", "You feel the corporate tendrils of NanoTrasen try to invade your mind!")
 		return FALSE
 	else if(H.mind.has_special_role(/decl/special_role/revolutionary))
-		global.PCticker.mode.remove_revolutionary(H.mind)
+		var/decl/special_role/revolutionary/rev_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		rev_role.deconvert(H.mind)
 	to_chat(H, SPAN_INFO("You feel a surge of loyalty towards NanoTrasen."))
 	return TRUE
 

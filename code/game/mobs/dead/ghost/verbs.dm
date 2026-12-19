@@ -201,9 +201,8 @@ GLOBAL_GLOBL_INIT(mouse_respawn_time, 5 MINUTES) // Amount of time that must pas
 		return 0 //something is terribly wrong
 
 	var/ghosts_can_write
-	if(IS_GAME_MODE(/datum/game_mode/cult))
-		if(length(get_antagonists(/decl/special_role/cultist)) > CONFIG_GET(/decl/configuration_entry/cult_ghostwriter_req_cultists))
-			ghosts_can_write = TRUE
+	if(length(get_antagonists(/decl/special_role/cultist)) > CONFIG_GET(/decl/configuration_entry/cult_ghostwriter_req_cultists))
+		ghosts_can_write = TRUE
 
 	if(!ghosts_can_write)
 		to_chat(src, SPAN_WARNING("The veil is not thin enough for you to do that."))

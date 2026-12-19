@@ -74,7 +74,7 @@
 
 			if(ishuman(M) && ishuman(user) && M.stat != DEAD)
 				var/mob/living/carbon/human/H = M
-				if(user.mind?.has_special_role(/decl/special_role/revolutionary/head) && IS_GAME_MODE(/datum/game_mode/revolution))
+				if(user.mind?.has_special_role(/decl/special_role/revolutionary/head))
 					var/revsafe = 0
 					if(H.is_mindshield_implanted() || H.is_loyalty_implanted())
 						revsafe = 1
@@ -83,7 +83,8 @@
 						revsafe = 2
 					if(!revsafe)
 						M.mind.has_been_rev = 1
-						global.PCticker.mode.add_revolutionary(M.mind)
+						var/decl/special_role/revolutionary/rev_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+						rev_role.convert(M.mind)
 					else if(revsafe == 1)
 						to_chat(user, SPAN_WARNING("Something seems to be blocking the flash!"))
 					else

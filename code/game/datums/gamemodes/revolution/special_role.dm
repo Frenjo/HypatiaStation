@@ -49,6 +49,46 @@
 		var/entry = get_report_entry(head_of_staff)
 		. += (head_of_staff in targets) ? "<font color='red'>[entry]</font>" : entry
 
+// Returns TRUE if the provided mind is able to join the revolution.
+/decl/special_role/revolutionary/proc/can_convert(datum/mind/convert)
+	if(!ishuman(convert?.current) || is_implanted(convert.current))
+		return FALSE
+	// Even the heads of staff can be convinced by a less violent revolution.
+	return IS_GAME_MODE(/datum/game_mode/revolution/rp_revolution) || !convert.assigned_job?.head_position
+
+// Returns TRUE if the provided human has an implant which protects them from the revolution.
+/decl/special_role/revolutionary/proc/is_implanted(mob/living/carbon/human/convert)
+	return convert.is_mindshield_implanted() || convert.is_loyalty_implanted()
+
+// Brings the provided mind into the revolution. Returns FALSE if they can't join it.
+/decl/special_role/revolutionary/proc/convert(datum/mind/convert)
+	if(!can_convert(convert) || convert.has_special_role(/decl/special_role/revolutionary/head) || !add_antagonist(convert))
+		return FALSE
+
+	if(IS_GAME_MODE(/datum/game_mode/revolution/rp_revolution))
+		to_chat(convert.current, SPAN_WARNING("<FONT size = 3>You are now a revolutionary! Help your cause. Do not harm your fellow freedom fighters. You can identify your comrades by the red \"R\" icons, and your leaders by the blue \"R\" icons. Help them kill, capture or convert the heads to win the revolution!</FONT>"))
+	else
+		to_chat(convert.current, SPAN_WARNING("<FONT size = 3> You are now a revolutionary! Help your cause. Do not harm your fellow freedom fighters. You can identify your comrades by the red \"R\" icons, and your leaders by the blue \"R\" icons. Help them kill the heads to win the revolution!</FONT>"))
+	if(CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+		FEEDBACK_ANTAGONIST_GREETING_GUIDE(convert.current)
+	return TRUE
+
+// Takes the provided mind out of the revolution. This can be called on anybody, but it doesn't work on the leaders.
+/decl/special_role/revolutionary/proc/deconvert(datum/mind/revolutionary, being_borged = FALSE)
+	if(!remove_antagonist(revolutionary))
+		return
+
+	if(being_borged)
+		to_chat(revolutionary.current, SPAN_DANGER("<FONT size = 3>The frame's firmware detects and deletes your neural reprogramming!  You remember nothing from the moment you were flashed until now.</FONT>"))
+	else
+		to_chat(revolutionary.current, SPAN_DANGER("<FONT size = 3>You have been brainwashed! You are no longer a revolutionary! Your memory is hazy from the time you were a rebel...the only thing you remember is the name of the one who brainwashed you...</FONT>"))
+
+	for(var/mob/living/viewer in view(revolutionary.current))
+		if(being_borged)
+			to_chat(viewer, "The frame beeps contentedly, purging the hostile memory engram from the MMI before initalizing it.")
+		else
+			to_chat(viewer, "[revolutionary.current] looks like they just remembered their real allegiance!")
+
 /decl/special_role/revolutionary/head
 	name = "Head Revolutionary"
 
@@ -77,3 +117,88 @@
 	var/datum/objective/mutiny/objective = add_objective(leader, is_rp_revolution ? /datum/objective/mutiny/rp : /datum/objective/mutiny)
 	objective.target = head_of_staff
 	objective.explanation_text = "[is_rp_revolution ? "Assassinate, convert or capture" : "Assassinate"] [head_of_staff.name], the [head_of_staff.assigned_job.title]."
+
+/*
+ * promote()
+ *
+ * Makes the provided mind a leader of the revolution.
+ */
+/decl/special_role/revolutionary/head/proc/promote(datum/mind/revolutionary)
+	revolutionary.remove_special_role(/decl/special_role/revolutionary)
+	revolutionary.current.verbs.Add(/mob/living/carbon/human/proc/RevConvert)
+	add_antagonist(revolutionary)
+	forge_mutiny_objectives(revolutionary)
+
+/decl/special_role/revolutionary/head/proc/greet_leader(datum/mind/leader, is_new = TRUE)
+	if(is_new)
+		to_chat(leader.current, SPAN_INFO("You are a member of the revolutionaries' leadership!"))
+	show_objectives(leader.current)
+	if(IS_GAME_MODE(/datum/game_mode/revolution/rp_revolution))
+		suggest_collaborators(leader)
+
+// Tells the provided leader about people that they might want to contact.
+/decl/special_role/revolutionary/head/proc/suggest_collaborators(datum/mind/leader)
+	var/mob/leader_body = leader.current
+	var/list/mob/already_considered = list(leader_body)
+	for(var/i in 1 to 2)
+		var/mob/living/carbon/human/collaborator = get_nt_opposed()
+		if(isnull(collaborator) || (collaborator in already_considered) || collaborator.mind?.has_special_role(/decl/special_role/revolutionary/head))
+			continue
+		already_considered += collaborator
+		to_chat(leader_body, "We have received credible reports that [collaborator.real_name] might be willing to help our cause. If you need assistance, consider contacting them.")
+		leader.store_memory("<b>Potential Collaborator</b>: [collaborator.real_name]")
+
+// Gives the provided leader their gear, and makes clowns not clumsy.
+/decl/special_role/revolutionary/head/proc/equip_leader(mob/living/carbon/human/leader)
+	if(!istype(leader))
+		return FALSE
+
+	if(istype(leader.mind?.assigned_job, /datum/job/clown))
+		to_chat(leader, "Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself.")
+		leader.mutations.Remove(MUTATION_CLUMSY)
+
+	var/obj/item/flash/flash = new /obj/item/flash(leader)
+	var/list/slots = list(
+		"backpack" = SLOT_ID_IN_BACKPACK,
+		"left pocket" = SLOT_ID_L_POCKET,
+		"right pocket" = SLOT_ID_R_POCKET,
+		"left hand" = SLOT_ID_L_HAND,
+		"right hand" = SLOT_ID_R_HAND,
+	)
+	var/where = leader.equip_in_one_of_slots(flash, slots)
+	if(!where)
+		to_chat(leader, "The Syndicate were unfortunately unable to get you a flash.")
+		return FALSE
+
+	to_chat(leader, "The flash in your [where] will help you to persuade the crew to join your cause.")
+	leader.update_icons()
+	return TRUE
+
+// Returns TRUE if every leader has dealt with all of the heads of staff.
+/decl/special_role/revolutionary/head/proc/has_won()
+	// There's nothing to say whether they've won without any objectives.
+	if(!length(current_antagonists) || CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+		return FALSE
+
+	for_no_type_check(var/datum/mind/leader, current_antagonists)
+		for(var/datum/objective/objective in leader.objectives)
+			// Any objectives from their other special roles aren't the revolution's problem.
+			if(isnotnull(objective.special_role) && objective.special_role != type)
+				continue
+			if(!objective.check_completion())
+				return FALSE
+	return TRUE
+
+// Returns TRUE if the heads of staff have dealt with every leader.
+/decl/special_role/revolutionary/head/proc/has_lost()
+	for_no_type_check(var/datum/mind/leader, current_antagonists)
+		if(is_still_leading(leader.current))
+			return FALSE
+	return TRUE
+
+/decl/special_role/revolutionary/head/proc/is_still_leading(mob/living/carbon/leader)
+	if(isnull(leader) || leader.stat == DEAD || !isstationlevel(GET_TURF_Z(leader)))
+		return FALSE
+	if(IS_GAME_MODE(/datum/game_mode/revolution/rp_revolution)) // It's enough to arrest them in a less violent revolution.
+		return istype(leader) && isnull(leader.handcuffed)
+	return ishuman(leader)

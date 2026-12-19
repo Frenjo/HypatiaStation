@@ -268,7 +268,8 @@ emp_act
 					apply_effect(20, PARALYZE, armor)
 					visible_message(SPAN_DANGER("[src] has been knocked unconscious!"))
 					if(src != user && I.damtype == BRUTE)
-						global.PCticker.mode.remove_revolutionary(mind)
+						var/decl/special_role/revolutionary/rev_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+						rev_role.deconvert(mind)
 
 				if(bloody)//Apply blood
 					if(isnotnull(wear_mask))

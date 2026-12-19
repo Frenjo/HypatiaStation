@@ -130,8 +130,10 @@
 					return
 
 				if(mmi.brainmob.mind)
-					global.PCticker.mode.remove_cultist(mmi.brainmob.mind)
-					global.PCticker.mode.remove_revolutionary(mmi.brainmob.mind, 1)
+					var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+					cultist_role.deconvert(mmi.brainmob.mind)
+					var/decl/special_role/revolutionary/rev_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+					rev_role.deconvert(mmi.brainmob.mind, TRUE)
 
 				user.drop_item()
 				mmi.forceMove(src)

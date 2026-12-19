@@ -191,7 +191,8 @@
 		var/mob/living/carbon/human/H = C
 		if(iscultist(H) && prob(10))
 			to_chat(H, SPAN_INFO("A cooling sensation from inside you brings you an untold calmness."))
-			global.PCticker.mode.remove_cultist(H.mind)
+			var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			cultist_role.deconvert(H.mind)
 			H.visible_message(SPAN_INFO("[H]'s eyes blink and become clearer.")) // So observers know it worked.
 	. = ..()
 

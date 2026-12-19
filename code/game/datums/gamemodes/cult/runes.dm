@@ -1,4 +1,3 @@
-var/list/sacrificed = list()
 
 /obj/effect/rune
 /////////////////////////////////////////FIRST RUNE
@@ -107,8 +106,9 @@ var/list/sacrificed = list()
 			SPAN_WARNING("AAAAAAHHHH!."),
 			SPAN_WARNING("You hear an anguished scream.")
 		)
-		if(is_convertable_to_cult(M.mind) && !jobban_isbanned(M, "cultist"))//putting jobban check here because is_convertable uses mind as argument
-			global.PCticker.mode.add_cultist(M.mind)
+		var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(cultist_role.can_convert(M.mind) && !jobban_isbanned(M, "cultist"))//putting jobban check here because can_convert uses mind as argument
+			cultist_role.convert(M.mind)
 			to_chat(M, "<font color=\"purple\"><b><i>Your blood pulses. Your head throbs. The world goes red. All at once you are aware of a horrible, horrible truth. The veil of reality has been ripped away and in the festering wound left behind something sinister takes root.</b></i></font>")
 			to_chat(M, "<font color=\"purple\"><b><i>Assist your new compatriots in their dark dealings. Their goal is yours, and yours is theirs. You serve the Dark One above all else. Bring It back.</b></i></font>")
 			return 1
@@ -129,9 +129,8 @@ var/list/sacrificed = list()
 			cultist_count += 1
 	if(cultist_count >= 9)
 		new /obj/singularity/narsie/large(src.loc)
-		if(IS_GAME_MODE(/datum/game_mode/cult))
-			var/datum/game_mode/cult/cult = global.PCticker.mode
-			cult.eldergod = 0
+		var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		cultist_role.narsie_summoned = TRUE
 		return
 	else
 		return fizzle()
@@ -221,13 +220,12 @@ var/list/sacrificed = list()
 	var/mob/living/carbon/human/corpse_to_raise
 	var/mob/living/carbon/human/body_to_sacrifice
 
+	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/is_sacrifice_target = 0
 	for(var/mob/living/carbon/human/M in src.loc)
 		if(M.stat == DEAD)
-			if(IS_GAME_MODE(/datum/game_mode/cult))
-				var/datum/game_mode/cult/cult = global.PCticker.mode
-				if(M.mind == cult.sacrifice_target)
-					is_sacrifice_target = 1
+			if(cultist_role.is_sacrifice_target(M.mind))
+				is_sacrifice_target = 1
 			else
 				corpse_to_raise = M
 				if(M.key)
@@ -242,10 +240,8 @@ var/list/sacrificed = list()
 	for(var/obj/effect/rune/R in GLOBL.movable_atom_list)
 		if(R.word1 == cultwords["blood"] && R.word2 == cultwords["join"] && R.word3 == cultwords["hell"])
 			for(var/mob/living/carbon/human/N in R.loc)
-				if(IS_GAME_MODE(/datum/game_mode/cult))
-					var/datum/game_mode/cult/cult = global.PCticker.mode
-					if(N.mind == cult.sacrifice_target)
-						is_sacrifice_target = 1
+				if(cultist_role.is_sacrifice_target(N.mind))
+					is_sacrifice_target = 1
 				else if(N.stat != DEAD)
 					body_to_sacrifice = N
 					break
@@ -395,7 +391,8 @@ var/list/sacrificed = list()
 
 	D.key = ghost.key
 
-	global.PCticker.mode.add_cultist(D.mind)
+	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	cultist_role.convert(D.mind)
 	to_chat(D, "<font color=\"purple\"><b><i>Your blood pulses. Your head throbs. The world goes red. All at once you are aware of a horrible, horrible truth. The veil of reality has been ripped away and in the festering wound left behind something sinister takes root.</b></i></font>")
 	to_chat(D, "<font color=\"purple\"><b><i>Assist your new compatriots in their dark dealings. Their goal is yours, and yours is theirs. You serve the Dark One above all else. Bring It back.</b></i></font>")
 
@@ -561,117 +558,45 @@ var/list/sacrificed = list()
 		if(iscultist(C) && !C.stat)
 			cultsinrange += C
 			C.say("Barhah hra zar[pick("'", "`")]garis!")
+	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	var/enough_cultists = length(cultsinrange) >= 3
 	for(var/mob/living/H in victims)
-		if(IS_GAME_MODE(/datum/game_mode/cult))
-			var/datum/game_mode/cult/cult = global.PCticker.mode
-			if(H.mind == cult.sacrifice_target)
-				if(length(cultsinrange) >= 3)
-					sacrificed += H.mind
-					if(isrobot(H))
-						H.dust()	//To prevent the MMI from remaining
-					else
-						H.gib()
-					to_chat(usr, SPAN_WARNING("The Geometer of Blood accepts this sacrifice, your objective is now complete."))
-				else
-					to_chat(usr, SPAN_WARNING("Your target's earthly bonds are too strong. You need more cultists to succeed in this ritual."))
-			else
-				if(length(cultsinrange) >= 3)
-					if(H.stat !=2)
-						if(prob(80))
-							FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-							cult.grant_runeword(usr)
-						else
-							FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-							to_chat(usr, SPAN_WARNING("However, this soul was not enough to gain His favor."))
-						if(isrobot(H))
-							H.dust()	//To prevent the MMI from remaining
-						else
-							H.gib()
-					else
-						if(prob(40))
-							FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-							cult.grant_runeword(usr)
-						else
-							FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-							to_chat(usr, SPAN_WARNING("However, a mere dead body is not enough to satisfy Him."))
-						if(isrobot(H))
-							H.dust()	//To prevent the MMI from remaining
-						else
-							H.gib()
-				else
-					if(H.stat != DEAD)
-						to_chat(usr, SPAN_WARNING("The victim is still alive, you will need more cultists chanting for the sacrifice to succeed."))
-					else
-						if(prob(40))
-							FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-							cult.grant_runeword(usr)
-						else
-							FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-							to_chat(usr, SPAN_WARNING("However, a mere dead body is not enough to satisfy Him."))
-						if(isrobot(H))
-							H.dust()//To prevent the MMI from remaining
-						else
-							H.gib()
+		if(cultist_role.is_sacrifice_target(H.mind))
+			if(!enough_cultists)
+				to_chat(usr, SPAN_WARNING("Your target's earthly bonds are too strong. You need more cultists to succeed in this ritual."))
+				continue
+			cultist_role.sacrificed += H.mind
+			to_chat(usr, SPAN_WARNING("The Geometer of Blood accepts this sacrifice, your objective is now complete."))
 		else
-			if(length(cultsinrange) >= 3)
-				if(H.stat !=2)
-					if(prob(80))
-						FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-						global.PCticker.mode.grant_runeword(usr)
-					else
-						FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-						to_chat(usr, SPAN_WARNING("However, this soul was not enough to gain His favor."))
-					if(isrobot(H))
-						H.dust()//To prevent the MMI from remaining
-					else
-						H.gib()
-				else
-					if(prob(40))
-						FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-						global.PCticker.mode.grant_runeword(usr)
-					else
-						FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-						to_chat(usr, SPAN_WARNING("However, a mere dead body is not enough to satisfy Him."))
-					if(isrobot(H))
-						H.dust()//To prevent the MMI from remaining
-					else
-						H.gib()
+			if(H.stat != DEAD && !enough_cultists)
+				to_chat(usr, SPAN_WARNING("The victim is still alive, you will need more cultists chanting for the sacrifice to succeed."))
+				continue
+			FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
+			if(prob(H.stat != DEAD ? 80 : 40))
+				cultist_role.grant_runeword(usr)
+			else if(H.stat != DEAD)
+				to_chat(usr, SPAN_WARNING("However, this soul was not enough to gain His favor."))
 			else
-				if(H.stat != DEAD)
-					to_chat(usr, SPAN_WARNING("The victim is still alive, you will need more cultists chanting for the sacrifice to succeed."))
-				else
-					if(prob(40))
-						FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-						global.PCticker.mode.grant_runeword(usr)
-					else
-						FEEDBACK_CULT_SACRIFICE_ACCEPTED(usr)
-						to_chat(usr, SPAN_WARNING("However, a mere dead body is not enough to satisfy Him."))
-					if(isrobot(H))
-						H.dust()//To prevent the MMI from remaining
-					else
-						H.gib()
+				to_chat(usr, SPAN_WARNING("However, a mere dead body is not enough to satisfy Him."))
+
+		if(isrobot(H))
+			H.dust() // To prevent the MMI from remaining.
+		else
+			H.gib()
 
 	for(var/mob/living/carbon/monkey/M in src.loc)
-		if(IS_GAME_MODE(/datum/game_mode/cult))
-			var/datum/game_mode/cult/cult = global.PCticker.mode
-			if(M.mind == cult.sacrifice_target)
-				if(length(cultsinrange) >= 3)
-					sacrificed += M.mind
-					to_chat(usr, SPAN_WARNING("The Geometer of Blood accepts this sacrifice, your objective is now complete."))
-				else
-					to_chat(usr, SPAN_WARNING("Your target's earthly bonds are too strong. You need more cultists to succeed in this ritual."))
-					continue
-			else
-				if(prob(20))
-					to_chat(usr, SPAN_WARNING("The Geometer of Blood accepts your meager sacrifice."))
-					cult.grant_runeword(usr)
-				else
-					to_chat(usr, SPAN_WARNING("The Geometer of blood accepts this sacrifice."))
-					to_chat(usr, SPAN_WARNING("However, a mere monkey is not enough to satisfy Him."))
-		else
+		if(cultist_role.is_sacrifice_target(M.mind))
+			if(!enough_cultists)
+				to_chat(usr, SPAN_WARNING("Your target's earthly bonds are too strong. You need more cultists to succeed in this ritual."))
+				continue
+			cultist_role.sacrificed += M.mind
+			to_chat(usr, SPAN_WARNING("The Geometer of Blood accepts this sacrifice, your objective is now complete."))
+		else if(prob(20))
 			to_chat(usr, SPAN_WARNING("The Geometer of Blood accepts your meager sacrifice."))
-			if(prob(20))
-				global.PCticker.mode.grant_runeword(usr)
+			cultist_role.grant_runeword(usr)
+		else
+			to_chat(usr, SPAN_WARNING("The Geometer of blood accepts this sacrifice."))
+			to_chat(usr, SPAN_WARNING("However, a mere monkey is not enough to satisfy Him."))
 		M.gib()
 /*
 	for(var/mob/living/carbon/alien/A)

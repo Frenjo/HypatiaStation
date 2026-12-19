@@ -1,23 +1,7 @@
 //This file was auto-corrected by findeclaration.exe on 25.5.2012 20:42:31
 
-/datum/game_mode
-	var/list/allwords = list(
-		"travel", "self", "see", "hell", "blood",
-		"join", "tech", "destroy", "other", "hide"
-	)
-
 /proc/iscultist(mob/living/M)
 	return istype(M) && M.mind?.has_special_role(/decl/special_role/cultist)
-
-/proc/is_convertable_to_cult(datum/mind/mind)
-	if(!istype(mind))
-		return 0
-	if(ishuman(mind.current) && (mind.assigned_job?.type in list(/datum/job/captain, /datum/job/chaplain)))
-		return 0
-	for(var/obj/item/implant/loyalty/L in mind.current)
-		if(L && (L.imp_in == mind.current))	//Checks to see if the person contains an implant, then checks that the implant is actually inside of them
-			return 0
-	return 1
 
 /datum/game_mode/cult
 	name = "cult"
@@ -31,19 +15,10 @@
 	uplink_welcome = "Nar-Sie Uplink Console:"
 	uplink_uses = 10
 
-	var/datum/mind/sacrifice_target = null
 	var/finished = 0
 
-	var/list/startwords = list("blood", "join", "self", "hell")
-
-	var/list/objectives = list()
-
-	var/eldergod = 1 //for the summon god objective
-
-	var/const/acolytes_needed = 5 //for the survive objective
 	var/const/min_cultists_to_start = 3
 	var/const/max_cultists_to_start = 4
-	var/acolytes_survived = 0
 
 /datum/game_mode/cult/get_announce_content()
 	. = list()
@@ -54,14 +29,6 @@
 
 /datum/game_mode/cult/pre_setup()
 	. = ..()
-	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-		if(prob(50))
-			objectives += "survive"
-			objectives += "sacrifice"
-		else
-			objectives += "eldergod"
-			objectives += "sacrifice"
-
 	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/datum/mind/possible_cultists = get_players_for_role(/decl/special_role/cultist)
 	if(!length(possible_cultists))
@@ -79,181 +46,30 @@
 	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	cultist_role.setup_pending()
 
-	if("sacrifice" in objectives)
-		var/list/possible_targets = get_unconvertables()
-
-		if(!length(possible_targets))
-			for(var/mob/living/carbon/human/player in GLOBL.player_list)
-				if(player.mind && !iscultist(player))
-					possible_targets += player.mind
-
-		if(length(possible_targets))
-			sacrifice_target = pick(possible_targets)
-
+	cultist_role.forge_cult_objectives()
 	for_no_type_check(var/datum/mind/cult_mind, cultist_role.current_antagonists)
-		equip_cultist(cult_mind.current)
-		grant_runeword(cult_mind.current)
+		cultist_role.equip_cultist(cult_mind.current)
+		cultist_role.grant_runeword(cult_mind.current)
 		to_chat(cult_mind.current, SPAN_INFO("You are a member of the cult!"))
 		if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-			memoize_cult_objectives(cult_mind)
+			cultist_role.memoize_cult_objectives(cult_mind)
 		else
 			FEEDBACK_ANTAGONIST_GREETING_GUIDE(cult_mind.current)
-
-/datum/game_mode/cult/proc/memoize_cult_objectives(datum/mind/cult_mind)
-	for(var/obj_count in 1 to length(objectives))
-		var/explanation
-		switch(objectives[obj_count])
-			if("survive")
-				explanation = "Our knowledge must live on. Make sure at least [acolytes_needed] acolytes escape on the shuttle to spread their work on an another station."
-			if("sacrifice")
-				if(sacrifice_target)
-					explanation = "Sacrifice [sacrifice_target.name], the [sacrifice_target.assigned_job.title]. You will need the sacrifice rune (Hell blood join) and three acolytes to do so."
-				else
-					explanation = "Free objective."
-			if("eldergod")
-				explanation = "Summon Nar-Sie via the use of the appropriate rune (Hell join self). It will only work if nine cultists stand on and around it."
-		to_chat(cult_mind.current, "<B>Objective #[obj_count]</B>: [explanation]")
-		cult_mind.memory += "<B>Objective #[obj_count]</B>: [explanation]<BR>"
-	to_chat(cult_mind.current, "The convert rune is join blood self")
-	cult_mind.memory += "The convert rune is join blood self<BR>"
-
-/datum/game_mode/proc/equip_cultist(mob/living/carbon/human/mob)
-	if(!istype(mob))
-		return
-
-	if(mob.mind)
-		if(istype(mob.mind.assigned_job, /datum/job/clown))
-			to_chat(mob, "Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself.")
-			mob.mutations.Remove(MUTATION_CLUMSY)
-
-	var/obj/item/paper/talisman/supply/T = new(mob)
-	var/list/slots = list(
-		"backpack" = SLOT_ID_IN_BACKPACK,
-		"left pocket" = SLOT_ID_L_POCKET,
-		"right pocket" = SLOT_ID_R_POCKET,
-		"left hand" = SLOT_ID_L_HAND,
-		"right hand" = SLOT_ID_R_HAND,
-	)
-	var/where = mob.equip_in_one_of_slots(T, slots)
-	if(!where)
-		to_chat(mob, "Unfortunately, you weren't able to get a talisman. This is very bad and you should adminhelp immediately.")
-	else
-		to_chat(mob, "You have a talisman in your [where], one that will help you start the cult on this station. Use it well and remember - there are others.")
-		mob.update_icons()
-		return 1
-
-/datum/game_mode/cult/grant_runeword(mob/living/carbon/human/cult_mob, word)
-	if(!word)
-		if(length(startwords))
-			word = pick(startwords)
-			startwords -= word
-	return ..(cult_mob, word)
-
-/datum/game_mode/proc/grant_runeword(mob/living/carbon/human/cult_mob, word)
-	if(!cultwords["travel"])
-		runerandom()
-	if(!word)
-		word = pick(allwords)
-	var/wordexp = "[cultwords[word]] is [word]..."
-	to_chat(cult_mob, SPAN_WARNING("You remember one thing from the dark teachings of your master... [wordexp]"))
-	cult_mob.mind.store_memory("<B>You remember that</B> [wordexp]", 0, 0)
-
-/datum/game_mode/proc/add_cultist(datum/mind/cult_mind) //BASE
-	if(!istype(cult_mind))
-		return 0
-	if(!is_convertable_to_cult(cult_mind))
-		return 0
-	return cult_mind.assign_special_role(/decl/special_role/cultist)
-
-/datum/game_mode/cult/add_cultist(datum/mind/cult_mind) //INHERIT
-	if(!..(cult_mind))
-		return
-	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-		memoize_cult_objectives(cult_mind)
-
-/datum/game_mode/proc/remove_cultist(datum/mind/cult_mind, show_message = TRUE)
-	if(cult_mind.remove_special_role(/decl/special_role/cultist))
-		to_chat(cult_mind.current, SPAN_DANGER("<FONT size = 3>An unfamiliar white light flashes through your mind, cleansing the taint of the dark-one and the memories of your time as his servant with it.</FONT>"))
-		cult_mind.memory = ""
-		if(show_message)
-			cult_mind.current.visible_message("<FONT size = 3>[cult_mind.current] looks like they just reverted to their old faith!</FONT>")
-
-/datum/game_mode/cult/proc/get_unconvertables()
-	. = list()
-	for(var/mob/living/carbon/human/player in GLOBL.mob_list)
-		if(!is_convertable_to_cult(player.mind))
-			. += player.mind
-
-/datum/game_mode/cult/proc/check_cult_victory()
-	var/cult_fail = 0
-	if(objectives.Find("survive"))
-		cult_fail += check_survive() //the proc returns 1 if there are not enough cultists on the shuttle, 0 otherwise
-	if(objectives.Find("eldergod"))
-		cult_fail += eldergod //1 by default, 0 if the elder god has been summoned at least once
-	if(objectives.Find("sacrifice"))
-		if(sacrifice_target && !sacrificed.Find(sacrifice_target)) //if the target has been sacrificed, ignore this step. otherwise, add 1 to cult_fail
-			cult_fail++
-
-	return cult_fail //if any objectives aren't met, failure
-
-/datum/game_mode/cult/proc/check_survive()
-	acolytes_survived = 0
-	for_no_type_check(var/datum/mind/cult_mind, get_antagonists(/decl/special_role/cultist))
-		if(cult_mind.current && cult_mind.current.stat != DEAD)
-			var/area/mind_area = GET_AREA(cult_mind.current)
-			if(HAS_AREA_FLAGS(mind_area, AREA_FLAG_IS_CENTCOM))
-				acolytes_survived++
-	if(acolytes_survived >= acolytes_needed)
-		return 0
-	else
-		return 1
 
 /datum/game_mode/cult/declare_completion()
 	if(CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		return 1
-	if(!check_cult_victory())
+
+	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(cultist_role.has_won())
 		feedback_set_details("round_end_result", "win - cult win")
-		feedback_set("round_end_result", acolytes_survived)
+		feedback_set("round_end_result", cultist_role.acolytes_escaped)
 		to_world(SPAN_DANGER("<FONT size = 3>The cult wins! It has succeeded in serving its dark masters!"))
 	else
 		feedback_set_details("round_end_result", "loss - staff stopped the cult")
-		feedback_set("round_end_result", acolytes_survived)
+		feedback_set("round_end_result", cultist_role.acolytes_escaped)
 		to_world(SPAN_DANGER("<FONT size = 3>The staff managed to stop the cult!</FONT>"))
 
-	var/text = "<b>Cultists escaped:</b> [acolytes_survived]"
-	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-		if(length(objectives))
-			text += "<br><b>The cultists' objectives were:</b>"
-			for(var/obj_count in 1 to length(objectives))
-				var/explanation
-				switch(objectives[obj_count])
-					if("survive")
-						if(!check_survive())
-							explanation = "Make sure at least [acolytes_needed] acolytes escape on the shuttle. <font color='green'><B>Success!</B></font>"
-							feedback_add_details("cult_objective", "cult_survive|SUCCESS|[acolytes_needed]")
-						else
-							explanation = "Make sure at least [acolytes_needed] acolytes escape on the shuttle. <font color='red'>Fail.</font>"
-							feedback_add_details("cult_objective", "cult_survive|FAIL|[acolytes_needed]")
-					if("sacrifice")
-						if(sacrifice_target)
-							if(sacrifice_target in sacrificed)
-								explanation = "Sacrifice [sacrifice_target.name], the [sacrifice_target.assigned_job.title]. <font color='green'><B>Success!</B></font>"
-								feedback_add_details("cult_objective", "cult_sacrifice|SUCCESS")
-							else if(sacrifice_target && sacrifice_target.current)
-								explanation = "Sacrifice [sacrifice_target.name], the [sacrifice_target.assigned_job.title]. <font color='red'>Fail.</font>"
-								feedback_add_details("cult_objective", "cult_sacrifice|FAIL")
-						else
-							explanation = "Sacrifice [sacrifice_target.name], the [sacrifice_target.assigned_job.title]. <font color='red'>Fail (Gibbed).</font>"
-							feedback_add_details("cult_objective", "cult_sacrifice|FAIL|GIBBED")
-					if("eldergod")
-						if(!eldergod)
-							explanation = "Summon Nar-Sie. <font color='green'><B>Success!</B></font>"
-							feedback_add_details("cult_objective", "cult_narsie|SUCCESS")
-						else
-							explanation = "Summon Nar-Sie. <font color='red'>Fail.</font>"
-						feedback_add_details("cult_objective", "cult_narsie|FAIL")
-				text += "<br><B>Objective #[obj_count]</B>: [explanation]"
-
-	to_world(text)
+	to_world(cultist_role.get_cult_objectives_report())
 	..()
 	return 1
