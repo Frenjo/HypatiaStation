@@ -34,8 +34,18 @@
 
 	var/atom/movable/screen/lingchemdisplay
 
+	// The typepath of the /decl/hud_data this is laid out by, or null if it has no elements of its own.
+	var/layout
+
+	// The player's style, after the layout has had its say.
+	var/ui_style
+	var/ui_colour
+	var/ui_alpha = 255
+
 	var/list/adding
 	var/list/other
+	var/list/atom/movable/screen/permanent // These aren't hidden by F12, unless it asks for them by name.
+	var/list/atom/movable/screen/hotkey_buttons // These can be disabled for hotkey users.
 
 /datum/hud/New(mob/target)
 	if(!ismob(target))
@@ -49,6 +59,8 @@
 	action_toggle = new /atom/movable/screen/movable/action_button/toggle()
 	adding = list(screentip_text)
 	other = list()
+	permanent = list()
+	hotkey_buttons = list()
 	setup(ui_style2icon(owner.client.prefs.UI_style), owner.client.prefs.UI_style_color, owner.client.prefs.UI_style_alpha)
 	hidden_inventory_update()
 
@@ -59,25 +71,68 @@
 	return ..()
 
 /*
- * Factory proc for generic screen objects.
+ * Returns the /decl/hud_data this is laid out by, or null if it has none.
  */
-/datum/hud/proc/setup_screen_object(name, icon, icon_state, screen_loc)
-	RETURN_TYPE(/atom/movable/screen)
+/datum/hud/proc/get_layout()
+	RETURN_TYPE(/decl/hud_data)
 
-	var/atom/movable/screen/screen = new /atom/movable/screen(src)
-	screen.name = name
-	screen.icon = icon
-	screen.icon_state = icon_state
-	screen.screen_loc = screen_loc
+	return isnotnull(layout) ? GET_DECL_INSTANCE(layout) : null
 
-	return screen
-
-// ui_colour and ui_alpha can be safely ignored if not needed.
+/*
+ * Creates everything in the layout and shows it to the owner.
+ */
 /datum/hud/proc/setup(ui_style, ui_colour, ui_alpha)
-	// Provides some default behaviour.
-	if(isnotnull(owner?.client))
-		owner.client.screen.Cut()
-		owner.client.screen.Add(adding + other)
+	var/decl/hud_data/hud_data = get_layout()
+	if(isnotnull(hud_data))
+		src.ui_style = hud_data.icon || ui_style
+		if(hud_data.uses_player_colours)
+			src.ui_colour = ui_colour
+			src.ui_alpha = ui_alpha
+
+		setup_gear(hud_data.gear)
+		for(var/element_type in hud_data.elements)
+			var/decl/hud_element/element = GET_DECL_INSTANCE(element_type)
+			add_to_group(element.create(src), element.group)
+
+	owner.client.screen.Cut()
+	owner.client.screen.Add(adding + other + permanent + hotkey_buttons)
+
+/*
+ * Draws the various inventory equipment slots.
+ */
+/datum/hud/proc/setup_gear(list/gear)
+	var/has_hidden_gear = FALSE
+	for(var/gear_slot in gear)
+		var/list/slot_data = gear[gear_slot]
+		var/atom/movable/screen/inventory/inv_box = new /atom/movable/screen/inventory()
+		inv_box.name = gear_slot
+		inv_box.icon = ui_style
+		inv_box.icon_state = slot_data["state"]
+		inv_box.color = ui_colour
+		inv_box.alpha = ui_alpha
+		inv_box.screen_loc = slot_data["loc"]
+		inv_box.slot_id = slot_data["slot"]
+		if(slot_data["dir"])
+			inv_box.set_dir(slot_data["dir"])
+
+		if(slot_data["toggle"])
+			other.Add(inv_box)
+			has_hidden_gear = TRUE
+		else
+			adding.Add(inv_box)
+
+	if(has_hidden_gear)
+		var/decl/hud_element/toggle = GET_DECL_INSTANCE(/decl/hud_element/inventory_toggle)
+		add_to_group(toggle.create(src), toggle.group)
+
+/datum/hud/proc/add_to_group(atom/movable/screen/screen, group)
+	switch(group)
+		if(HUD_GROUP_MAIN)
+			adding.Add(screen)
+		if(HUD_GROUP_HOTKEY)
+			hotkey_buttons.Add(screen)
+		if(HUD_GROUP_PERMANENT)
+			permanent.Add(screen)
 
 /datum/hud/proc/hidden_inventory_update()
 	SHOULD_CALL_PARENT(TRUE)

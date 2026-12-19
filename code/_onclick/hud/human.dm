@@ -1,241 +1,64 @@
 /datum/hud/human
 	var/hotkey_ui_hidden = FALSE	// This is to hide the buttons that can be used via hotkeys. (hotkey_buttons list of buttons)
-	var/list/atom/movable/screen/hotkey_buttons // These can be disabled for hotkey users.
-
 	var/inventory_shown = TRUE // The inventory.
 
-/datum/hud/human/New(mob/living/carbon/human/owner)
-	hotkey_buttons = list()
-	. = ..(owner)
-
-// Pass the player UI style chosen in preferences.
-/datum/hud/human/setup(ui_style = 'icons/hud/screen1_White.dmi', ui_colour = "#ffffff", ui_alpha = 255)
+// The layout comes from the species.
+/datum/hud/human/get_layout()
 	var/mob/living/carbon/human/H = owner
-	var/decl/hud_data/hud_data = GET_DECL_INSTANCE(H.species.hud_type)
-	if(hud_data.icon)
-		ui_style = hud_data.icon
+	return GET_DECL_INSTANCE(H.species.hud_type)
 
-	var/list/hud_elements = list()
-	var/atom/movable/screen/using
-	var/atom/movable/screen/inventory/inv_box
+/decl/hud_data/human
+	uses_player_colours = TRUE
 
-	// Draw the various inventory equipment slots.
-	var/has_hidden_gear
-	for(var/gear_slot in hud_data.gear)
-		inv_box = new /atom/movable/screen/inventory()
-		inv_box.icon = ui_style
-		inv_box.color = ui_colour
-		inv_box.alpha = ui_alpha
+	elements = list(
+		/decl/hud_element/action_intent,
+		/decl/hud_element/intent_button/help,
+		/decl/hud_element/intent_button/disarm,
+		/decl/hud_element/intent_button/grab,
+		/decl/hud_element/intent_button/harm,
+		/decl/hud_element/move_intent,
+		/decl/hud_element/drop,
+		/decl/hud_element/equip,
+		/decl/hud_element/right_hand,
+		/decl/hud_element/left_hand,
+		/decl/hud_element/swap_hands/right,
+		/decl/hud_element/swap_hands/left,
+		/decl/hud_element/resist,
+		/decl/hud_element/throw_icon,
+		/decl/hud_element/pull,
+		/decl/hud_element/internals,
+		/decl/hud_element/oxygen,
+		/decl/hud_element/toxin,
+		/decl/hud_element/fire,
+		/decl/hud_element/health,
+		/decl/hud_element/pressure,
+		/decl/hud_element/body_temperature,
+		/decl/hud_element/nutrition,
+		/decl/hud_element/blind/click_through,
+		/decl/hud_element/damage_overlay,
+		/decl/hud_element/flash/click_through,
+		/decl/hud_element/pain,
+		/decl/hud_element/zone_sel,
+		/decl/hud_element/gun_mode
+	)
 
-		var/list/slot_data = hud_data.gear[gear_slot]
-		inv_box.name = gear_slot
-		inv_box.screen_loc = slot_data["loc"]
-		inv_box.slot_id = slot_data["slot"]
-		inv_box.icon_state = slot_data["state"]
-
-		if(slot_data["dir"])
-			inv_box.set_dir(slot_data["dir"])
-
-		if(slot_data["toggle"])
-			other.Add(inv_box)
-			has_hidden_gear = 1
-		else
-			adding.Add(inv_box)
-
-	if(has_hidden_gear)
-		using = new /atom/movable/screen/inventory_toggle()
-		using.icon = ui_style
-		using.color = ui_colour
-		using.alpha = ui_alpha
-		adding.Add(using)
-
-	// Draw the attack intent dialogue.
-	if(hud_data.has_a_intent)
-		using = setup_screen_object("act_intent", ui_style, "intent_" + H.a_intent, UI_ACTI)
-		using.set_dir(SOUTHWEST)
-		using.color = ui_colour
-		using.alpha = ui_alpha
-		adding.Add(using)
-		action_intent = using
-		hud_elements |= using
-
-		// Small action intent boxes.
-		adding.Add(
-			new /atom/movable/screen/action_intent/help(src, ui_style, ui_alpha),
-			new /atom/movable/screen/action_intent/disarm(src, ui_style, ui_alpha),
-			new /atom/movable/screen/action_intent/grab(src, ui_style, ui_alpha),
-			new /atom/movable/screen/action_intent/harm(src, ui_style, ui_alpha)
-		)
-		// End small action intent boxes.
-
-	if(hud_data.has_m_intent)
-		using = new /atom/movable/screen/move_intent()
-		using.icon = ui_style
-		using.icon_state = H.move_intent.hud_icon_state
-		using.color = ui_colour
-		using.alpha = ui_alpha
-		adding.Add(using)
-		move_intent = using
-
-	if(hud_data.has_drop)
-		using = new /atom/movable/screen/action/drop(ui_style, UI_DROP_THROW)
-		using.color = ui_colour
-		using.alpha = ui_alpha
-		hotkey_buttons.Add(using)
-
-	if(hud_data.has_hands)
-		using = new /atom/movable/screen/equip(ui_style)
-		using.color = ui_colour
-		using.alpha = ui_alpha
-		adding.Add(using)
-
-		inv_box = new /atom/movable/screen/inventory()
-		inv_box.name = "r_hand"
-		inv_box.set_dir(WEST)
-		inv_box.icon = ui_style
-		inv_box.icon_state = "hand_inactive"
-		if(isnotnull(H) && !H.hand)	//This being 0 or null means the right hand is in use
-			inv_box.icon_state = "hand_active"
-		inv_box.screen_loc = UI_RHAND
-		inv_box.slot_id = SLOT_ID_R_HAND
-		inv_box.color = ui_colour
-		inv_box.alpha = ui_alpha
-
-		r_hand_hud_object = inv_box
-		adding.Add(inv_box)
-
-		inv_box = new /atom/movable/screen/inventory()
-		inv_box.name = "l_hand"
-		inv_box.set_dir(EAST)
-		inv_box.icon = ui_style
-		inv_box.icon_state = "hand_inactive"
-		if(isnotnull(H) && H.hand)	//This being 1 means the left hand is in use
-			inv_box.icon_state = "hand_active"
-		inv_box.screen_loc = UI_LHAND
-		inv_box.slot_id = SLOT_ID_L_HAND
-		inv_box.color = ui_colour
-		inv_box.alpha = ui_alpha
-		l_hand_hud_object = inv_box
-		adding.Add(inv_box)
-
-		using = new /atom/movable/screen/swap_hands(ui_style, "hand1", UI_SWAPHAND1)
-		using.color = ui_colour
-		using.alpha = ui_alpha
-		adding.Add(using)
-
-		using = new /atom/movable/screen/swap_hands(ui_style, "hand2", UI_SWAPHAND2)
-		using.color = ui_colour
-		using.alpha = ui_alpha
-		adding.Add(using)
-
-	if(hud_data.has_resist)
-		using = new /atom/movable/screen/action/resist(ui_style, UI_PULL_RESIST)
-		using.color = ui_colour
-		using.alpha = ui_alpha
-		hotkey_buttons.Add(using)
-
-	if(hud_data.has_throw)
-		H.throw_icon = new /atom/movable/screen/action/throw_icon(ui_style, UI_DROP_THROW)
-		H.throw_icon.color = ui_colour
-		H.throw_icon.alpha = ui_alpha
-		hotkey_buttons.Add(H.throw_icon)
-		hud_elements |= H.throw_icon
-
-		H.pullin = new /atom/movable/screen/action/pull(ui_style, UI_PULL_RESIST)
-		hotkey_buttons.Add(H.pullin)
-		hud_elements |= H.pullin
-
-	if(hud_data.has_internals)
-		H.internals = new /atom/movable/screen/internals(ui_style)
-		hud_elements |= H.internals
-
-	if(hud_data.has_warnings)
-		H.oxygen = setup_screen_object("oxygen", ui_style, "oxy0", UI_OXYGEN)
-		hud_elements |= H.oxygen
-
-		H.toxin = setup_screen_object("toxin", ui_style, "tox0", UI_TOXIN)
-		hud_elements |= H.toxin
-
-		H.fire = setup_screen_object("fire", ui_style, "fire0", UI_FIRE)
-		hud_elements |= H.fire
-
-		H.healths = setup_screen_object("health", ui_style, "health0", UI_HEALTH)
-		hud_elements |= H.healths
-
-	if(hud_data.has_pressure)
-		H.pressure = setup_screen_object("pressure", ui_style, "pressure0", UI_PRESSURE)
-		hud_elements |= H.pressure
-
-	if(hud_data.has_bodytemp)
-		H.bodytemp = setup_screen_object("body temperature", ui_style, "temp1", UI_TEMP)
-		hud_elements |= H.bodytemp
-
-	if(hud_data.has_nutrition)
-		H.nutrition_icon = setup_screen_object("nutrition", ui_style, "nutrition0", UI_NUTRITION)
-		hud_elements |= H.nutrition_icon
-
-	H.blind = new /atom/movable/screen()
-	H.blind.icon = 'icons/hud/screen1_full.dmi'
-	H.blind.icon_state = "blackimageoverlay"
-	H.blind.name = " "
-	H.blind.screen_loc = "1,1"
-	H.blind.mouse_opacity = FALSE
-	H.blind.invisibility = INVISIBILITY_MAXIMUM // Changed blind.layer to blind.invisibility to become compatible with not-2014 BYOND. -Frenjo
-	hud_elements |= H.blind
-
-	H.damageoverlay = new /atom/movable/screen()
-	H.damageoverlay.icon = 'icons/hud/screen1_full.dmi'
-	H.damageoverlay.icon_state = "oxydamageoverlay0"
-	H.damageoverlay.name = "dmg"
-	H.damageoverlay.screen_loc = "1,1"
-	H.damageoverlay.mouse_opacity = FALSE
-	H.damageoverlay.layer = 18.1 //The black screen overlay sets layer to 18 to display it, this one has to be just on top.
-	hud_elements |= H.damageoverlay
-
-	H.flash = new /atom/movable/screen()
-	H.flash.icon = ui_style
-	H.flash.icon_state = "blank"
-	H.flash.name = "flash"
-	H.flash.screen_loc = "WEST,SOUTH to EAST,NORTH"
-	H.flash.mouse_opacity = FALSE
-	H.flash.plane = FULLSCREEN_PLANE
-	hud_elements |= H.flash
-
-	H.pain = new /atom/movable/screen(null)
-
-	H.zone_sel = new /atom/movable/screen/zone_sel()
-	H.zone_sel.icon = ui_style
-	H.zone_sel.color = ui_colour
-	H.zone_sel.alpha = ui_alpha
-	H.zone_sel.update_icon()
-	hud_elements |= H.zone_sel
-
-	//Handle the gun settings buttons
-	H.gun_setting_icon = new /atom/movable/screen/gun/mode()
-	hud_elements |= H.gun_setting_icon
-	if(isnotnull(H.client))
-		if(H.client.gun_mode) // If in aim mode, correct the sprite
-			H.gun_setting_icon.set_dir(2)
-	for(var/obj/item/gun/G in H) // If targeting someone, display other buttons
-		if(isnotnull(G.aim_targets))
-			H.item_use_icon = new /atom/movable/screen/gun/item()
-			if(H.client.target_can_click)
-				H.item_use_icon.set_dir(1)
-			adding.Add(H.item_use_icon)
-			H.gun_move_icon = new /atom/movable/screen/gun/move()
-			if(H.client.target_can_move)
-				H.gun_move_icon.set_dir(1)
-				H.gun_run_icon = new /atom/movable/screen/gun/run()
-				if(H.client.target_can_run)
-					H.gun_run_icon.set_dir(1)
-				adding.Add(H.gun_run_icon)
-			adding.Add(H.gun_move_icon)
-
-	. = ..()
-	H.client.screen.Add(hud_elements)
-	H.client.screen.Add(hotkey_buttons)
-
-	return TRUE
+	gear = list(
+		"i_clothing" =		list("loc" = UI_ICLOTHING,	"slot" = SLOT_ID_WEAR_UNIFORM,	"state" = "center",		"toggle" = TRUE,	"dir" = SOUTH),
+		"o_clothing" =		list("loc" = UI_OCLOTHING,	"slot" = SLOT_ID_WEAR_SUIT,		"state" = "equip",		"toggle" = TRUE,	"dir" = SOUTH),
+		"mask" =			list("loc" = UI_MASK,		"slot" = SLOT_ID_WEAR_MASK,		"state" = "equip",		"toggle" = TRUE,	"dir" = NORTH),
+		"gloves" =			list("loc" = UI_GLOVES,		"slot" = SLOT_ID_GLOVES,		"state" = "gloves",		"toggle" = TRUE),
+		"eyes" =			list("loc" = UI_GLASSES,	"slot" = SLOT_ID_GLASSES,		"state" = "glasses",	"toggle" = TRUE),
+		"l_ear" =			list("loc" = UI_L_EAR,		"slot" = SLOT_ID_L_EAR,			"state" = "ears",		"toggle" = TRUE),
+		"r_ear" =			list("loc" = UI_R_EAR,		"slot" = SLOT_ID_R_EAR,			"state" = "ears",		"toggle" = TRUE),
+		"head" =			list("loc" = UI_HEAD,		"slot" = SLOT_ID_HEAD,			"state" = "hair",		"toggle" = TRUE),
+		"shoes" =			list("loc" = UI_SHOES,		"slot" = SLOT_ID_SHOES,			"state" = "shoes",		"toggle" = TRUE),
+		"suit storage" =	list("loc" = UI_SSTORE1,	"slot" = SLOT_ID_SUIT_STORE,	"state" = "belt",		"toggle" = TRUE,	"dir" = WEST),
+		"back" =			list("loc" = UI_BACK,		"slot" = SLOT_ID_BACK,			"state" = "back",		"dir" = NORTH),
+		"id" =				list("loc" = UI_ID_STORE,	"slot" = SLOT_ID_ID_STORE,		"state" = "id",			"dir" = NORTH),
+		"storage1" =		list("loc" = UI_STORAGE1,	"slot" = SLOT_ID_L_POCKET,		"state" = "pocket"),
+		"storage2" =		list("loc" = UI_STORAGE2,	"slot" = SLOT_ID_R_POCKET,		"state" = "pocket"),
+		"belt" =			list("loc" = UI_BELT, 		"slot" = SLOT_ID_BELT,			"state" = "belt")
+	)
 
 #define SET_SCREEN_LOC(VAR, LOC) \
 if(isnotnull(VAR)) \

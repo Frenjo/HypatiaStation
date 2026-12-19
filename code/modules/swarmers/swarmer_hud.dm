@@ -12,6 +12,7 @@
 	name = "Contact Swarmers"
 	desc = "Sends a message to all other swarmers, should they exist."
 	icon_state = "contact"
+	screen_loc = UI_INVENTORY_TOGGLE
 
 /atom/movable/screen/swarmer/contact/Click(location, control, params)
 	. = ..()
@@ -27,6 +28,7 @@
 	name = "Toggle Lights"
 	desc = "Toggles our inbuilt lights on or off."
 	icon_state = "light"
+	screen_loc = UI_BACK
 
 /atom/movable/screen/swarmer/toggle_lights/Click(location, control, params)
 	. = ..()
@@ -42,6 +44,7 @@
 	name = "Repair Self"
 	desc = "Repairs damage to our body."
 	icon_state = "self_repair"
+	screen_loc = UI_STORAGE1
 
 /atom/movable/screen/swarmer/self_repair/Click(location, control, params)
 	. = ..()
@@ -57,6 +60,7 @@
 	name = "Replicate"
 	desc = "Creates another of our kind. (Costs 50 resources)"
 	icon_state = "replicate"
+	screen_loc = UI_ZONESEL
 
 /atom/movable/screen/swarmer/replicate/Click(location, control, params)
 	. = ..()
@@ -72,6 +76,7 @@
 	name = "Fabricate Trap"
 	desc = "Creates a trap that will nonlethally shock any non-swarmer that attempts to cross it. (Costs 5 resources)"
 	icon_state = "trap"
+	screen_loc = UI_RHAND
 
 /atom/movable/screen/swarmer/trap/Click(location, control, params)
 	. = ..()
@@ -88,6 +93,7 @@
 	name = "Fabricate Barricade"
 	desc = "Creates a destructible barricade that will stop any non swarmer from passing it. Also allows disabler beams to pass through. (Costs 5 resources)"
 	icon_state = "barricade"
+	screen_loc = UI_LHAND
 
 /atom/movable/screen/swarmer/barricade/Click(location, control, params)
 	. = ..()
@@ -99,31 +105,36 @@
 		to_chat(sammy, SPAN_INFO("We successfully fabricate a barricade."))
 	return TRUE
 
-/datum/hud/swarmer/setup()
-	var/atom/movable/screen/using
+/datum/hud/swarmer
+	layout = /decl/hud_data/swarmer
 
-	using = new /atom/movable/screen/swarmer/contact(src)
-	using.screen_loc = UI_INVENTORY_TOGGLE
-	adding.Add(using)
+/decl/hud_data/swarmer
+	elements = list(
+		/decl/hud_element/swarmer/contact,
+		/decl/hud_element/swarmer/toggle_lights,
+		/decl/hud_element/swarmer/self_repair,
+		/decl/hud_element/swarmer/replicate,
+		/decl/hud_element/swarmer/trap,
+		/decl/hud_element/swarmer/barricade
+	)
 
-	using = new /atom/movable/screen/swarmer/toggle_lights(src)
-	using.screen_loc = UI_BACK
-	adding.Add(using)
+/decl/hud_element/swarmer
+	uses_style = FALSE
 
-	using = new /atom/movable/screen/swarmer/self_repair(src)
-	using.screen_loc = UI_STORAGE1
-	adding.Add(using)
+/decl/hud_element/swarmer/contact
+	screen_type = /atom/movable/screen/swarmer/contact
 
-	using = new /atom/movable/screen/swarmer/replicate(src)
-	using.screen_loc = UI_ZONESEL
-	adding.Add(using)
+/decl/hud_element/swarmer/toggle_lights
+	screen_type = /atom/movable/screen/swarmer/toggle_lights
 
-	using = new /atom/movable/screen/swarmer/trap(src)
-	using.screen_loc = UI_RHAND
-	adding.Add(using)
+/decl/hud_element/swarmer/self_repair
+	screen_type = /atom/movable/screen/swarmer/self_repair
 
-	using = new /atom/movable/screen/swarmer/barricade(src)
-	using.screen_loc = UI_LHAND
-	adding.Add(using)
+/decl/hud_element/swarmer/replicate
+	screen_type = /atom/movable/screen/swarmer/replicate
 
-	. = ..()
+/decl/hud_element/swarmer/trap
+	screen_type = /atom/movable/screen/swarmer/trap
+
+/decl/hud_element/swarmer/barricade
+	screen_type = /atom/movable/screen/swarmer/barricade

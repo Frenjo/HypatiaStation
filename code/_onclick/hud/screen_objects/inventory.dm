@@ -28,6 +28,20 @@
 				usr.next_move = world.time + 6
 	return 1
 
+/atom/movable/screen/inventory/right_hand
+	name = "r_hand"
+	icon_state = "hand_inactive"
+	dir = WEST
+	screen_loc = UI_RHAND
+	slot_id = SLOT_ID_R_HAND
+
+/atom/movable/screen/inventory/left_hand
+	name = "l_hand"
+	icon_state = "hand_inactive"
+	dir = EAST
+	screen_loc = UI_LHAND
+	slot_id = SLOT_ID_L_HAND
+
 // The little button in the bottom left corner which hides the pop-up inventory slots.
 /atom/movable/screen/inventory_toggle
 	name = "inventory toggle"

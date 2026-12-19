@@ -1,15 +1,6 @@
 /atom/movable/screen/robot
 	icon = 'icons/hud/robot/robot.dmi'
 
-/atom/movable/screen/robot/New(_name = null, _icon_state = null, _screen_loc = null)
-	. = ..()
-	if(isnotnull(_name))
-		name = _name
-	if(isnotnull(_icon_state))
-		icon_state = _icon_state
-	if(isnotnull(_screen_loc))
-		screen_loc = _screen_loc
-
 /atom/movable/screen/robot/Click(location, control, params)
 	if(!isrobot(usr))
 		return FALSE
@@ -38,9 +29,23 @@
 
 	var/module_number
 
-/atom/movable/screen/robot/active_module/New(_module_number, _screen_loc)
-	. = ..("module[_module_number]", "inv[_module_number]", _screen_loc)
-	module_number = _module_number
+/atom/movable/screen/robot/active_module/first
+	name = "module1"
+	icon_state = "inv1"
+	screen_loc = UI_INV1
+	module_number = 1
+
+/atom/movable/screen/robot/active_module/second
+	name = "module2"
+	icon_state = "inv2"
+	screen_loc = UI_INV2
+	module_number = 2
+
+/atom/movable/screen/robot/active_module/third
+	name = "module3"
+	icon_state = "inv3"
+	screen_loc = UI_INV3
+	module_number = 3
 
 /atom/movable/screen/robot/active_module/Click(location, control, params)
 	. = ..()
@@ -54,6 +59,7 @@
 /atom/movable/screen/robot/store_module
 	name = "store"
 	icon_state = "store"
+	screen_loc = UI_BORG_STORE
 	mouse_over_pointer = MOUSE_HAND_POINTER
 
 /atom/movable/screen/robot/store_module/Click(location, control, params)
@@ -69,6 +75,7 @@
 	name = "model"
 	icon = 'icons/hud/robot/model_icons.dmi'
 	icon_state = "nomod"
+	screen_loc = UI_BORG_MODEL
 	mouse_over_pointer = MOUSE_HAND_POINTER
 
 /atom/movable/screen/robot/installed_model/Click(location, control, params)
@@ -102,6 +109,7 @@
 /atom/movable/screen/robot/panel
 	name = "panel"
 	icon_state = "panel"
+	screen_loc = UI_BORG_PANEL
 	mouse_over_pointer = MOUSE_HAND_POINTER
 
 /atom/movable/screen/robot/panel/Click(location, control, params)
@@ -111,6 +119,12 @@
 	var/mob/living/silicon/robot/robby = usr
 	robby.installed_modules()
 	return TRUE
+
+// Cell charge
+/atom/movable/screen/robot/cell
+	name = "cell"
+	icon_state = "charge-empty"
+	screen_loc = UI_TOXIN
 
 // Action intent
 /atom/movable/screen/robot/action_intent

@@ -14,7 +14,7 @@
 	var/language								// Default racial language, if any.
 	var/secondary_langs = list()				// The names of secondary languages that are available to this species.
 
-	var/hud_type = /decl/hud_data				// The layout of the HUD.
+	var/hud_type = /decl/hud_data/human			// The layout of the HUD.
 	var/slowdown = 0
 	var/gluttonous								// Can eat some mobs. 1 for monkeys, 2 for people.
 

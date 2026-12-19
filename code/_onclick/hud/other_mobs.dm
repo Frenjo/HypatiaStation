@@ -1,27 +1,24 @@
 /datum/hud/ghost
 
-/datum/hud/brain/setup(ui_style = 'icons/hud/screen1_Midnight.dmi')
-	var/mob/living/brain/B = owner
+/datum/hud/brain
+	layout = /decl/hud_data/brain
 
-	B.blind = new /atom/movable/screen()
-	B.blind.icon = 'icons/hud/screen1_full.dmi'
-	B.blind.icon_state = "blackimageoverlay"
-	B.blind.name = ""
-	B.blind.screen_loc = "WEST,SOUTH"
-	B.blind.invisibility = INVISIBILITY_MAXIMUM // Changed blind.layer to blind.invisibility to become compatible with not-2014 BYOND. -Frenjo
-
-	. = ..()
+/decl/hud_data/brain
+	elements = list(
+		/decl/hud_element/blind/brain
+	)
 
 /datum/hud/ai
 
 /datum/hud/blob
+	layout = /decl/hud_data/blob
+
 	// Blob health and power display objects.
 	var/atom/movable/screen/blob_health_display
 	var/atom/movable/screen/blob_power_display
 
-/datum/hud/blob/setup(ui_style = 'icons/hud/screen1_Midnight.dmi')
-	blob_health_display = setup_screen_object("blob health", ui_style, "block", UI_INTERNAL)
-	blob_power_display = setup_screen_object("blob power", ui_style, "block", UI_HEALTH)
-
-	. = ..()
-	owner.client.screen.Add(list(blob_health_display, blob_power_display))
+/decl/hud_data/blob
+	elements = list(
+		/decl/hud_element/blob_health,
+		/decl/hud_element/blob_power
+	)

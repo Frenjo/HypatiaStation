@@ -9,7 +9,7 @@
 		/decl/unarmed_attack/bite/strong
 	)
 
-	hud_type = /decl/hud_data/alien
+	hud_type = /decl/hud_data/xenomorph
 
 	eyes = "blank_eyes"
 
@@ -220,12 +220,37 @@
 		H.real_name = "alien princess ([alien_number])"
 		H.name = H.real_name
 
-/decl/hud_data/alien
+/decl/hud_data/xenomorph
 	icon = 'icons/hud/screen1_alien.dmi'
-	has_pressure =	FALSE
-	has_nutrition =	FALSE
-	has_bodytemp =	FALSE
-	has_internals =	FALSE
+	uses_player_colours = TRUE
+
+	elements = list(
+		/decl/hud_element/action_intent,
+		/decl/hud_element/intent_button/help,
+		/decl/hud_element/intent_button/disarm,
+		/decl/hud_element/intent_button/grab,
+		/decl/hud_element/intent_button/harm,
+		/decl/hud_element/move_intent,
+		/decl/hud_element/drop,
+		/decl/hud_element/equip,
+		/decl/hud_element/right_hand,
+		/decl/hud_element/left_hand,
+		/decl/hud_element/swap_hands/right,
+		/decl/hud_element/swap_hands/left,
+		/decl/hud_element/resist,
+		/decl/hud_element/throw_icon,
+		/decl/hud_element/pull,
+		/decl/hud_element/oxygen,
+		/decl/hud_element/toxin,
+		/decl/hud_element/fire,
+		/decl/hud_element/health,
+		/decl/hud_element/blind/click_through,
+		/decl/hud_element/damage_overlay,
+		/decl/hud_element/flash/click_through,
+		/decl/hud_element/pain,
+		/decl/hud_element/zone_sel,
+		/decl/hud_element/gun_mode
+	)
 
 	gear = list(
 		"o_clothing" =	list("loc" = UI_BELT,		"slot" = SLOT_ID_WEAR_SUIT,	"state" = "equip",	"dir" = SOUTH),

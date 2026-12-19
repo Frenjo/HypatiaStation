@@ -1,15 +1,11 @@
 /atom/movable/screen/action
 	mouse_over_pointer = MOUSE_HAND_POINTER
 
-/atom/movable/screen/action/New(ico, s_loc)
-	. = ..()
-	icon = ico
-	screen_loc = s_loc
-
 // Dropping
 /atom/movable/screen/action/drop
 	name = "drop"
 	icon_state = "act_drop"
+	screen_loc = UI_DROP_THROW
 
 /atom/movable/screen/action/drop/Click(location, control, params)
 	usr.drop_item_v()
@@ -18,6 +14,7 @@
 /atom/movable/screen/action/resist
 	name = "resist"
 	icon_state = "act_resist"
+	screen_loc = UI_PULL_RESIST
 
 /atom/movable/screen/action/resist/Click(location, control, params)
 	var/mob/living/L = usr
@@ -28,6 +25,7 @@
 /atom/movable/screen/action/throw_icon
 	name = "throw"
 	icon_state = "act_throw_off"
+	screen_loc = UI_DROP_THROW
 
 /atom/movable/screen/action/throw_icon/Click(location, control, params)
 	var/mob/living/carbon/C = usr
@@ -38,6 +36,7 @@
 /atom/movable/screen/action/pull
 	name = "pull"
 	icon_state = "pull0"
+	screen_loc = UI_PULL_RESIST
 
 /atom/movable/screen/action/pull/Click(location, control, params)
 	usr.stop_pulling()

@@ -20,9 +20,6 @@
 /atom/movable/screen/Click(location, control, params)
 	if(isnull(usr))
 		return FALSE
-	if(name == "act_intent")
-		usr.a_intent_change("right")
-		return FALSE
 	return TRUE
 
 // Internals
@@ -31,10 +28,6 @@
 	icon_state = "internal0"
 	screen_loc = UI_INTERNAL
 	mouse_over_pointer = MOUSE_HAND_POINTER
-
-/atom/movable/screen/internals/New(_ico)
-	. = ..()
-	icon = _ico
 
 /atom/movable/screen/internals/Click(location, control, params)
 	. = ..()
@@ -53,10 +46,6 @@
 	icon_state = "act_equip"
 	screen_loc = UI_EQUIP
 	mouse_over_pointer = MOUSE_HAND_POINTER
-
-/atom/movable/screen/equip/New(_ico)
-	. = ..()
-	icon = _ico
 
 /atom/movable/screen/equip/Click(location, control, params)
 	. = ..()
@@ -77,11 +66,13 @@
 	dir = SOUTH
 	mouse_over_pointer = MOUSE_HAND_POINTER
 
-/atom/movable/screen/swap_hands/New(_ico, _icon_state, _screen_loc)
-	. = ..()
-	icon = _ico
-	icon_state = _icon_state
-	screen_loc = _screen_loc
+/atom/movable/screen/swap_hands/right
+	icon_state = "hand1"
+	screen_loc = UI_SWAPHAND1
+
+/atom/movable/screen/swap_hands/left
+	icon_state = "hand2"
+	screen_loc = UI_SWAPHAND2
 
 /atom/movable/screen/swap_hands/Click(location, control, params)
 	. = ..()

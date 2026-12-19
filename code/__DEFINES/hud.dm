@@ -18,3 +18,8 @@
 
 #define APPEARANCE_UI_IGNORE_ALPHA	RESET_COLOR | RESET_TRANSFORM | NO_CLIENT_COLOR | RESET_ALPHA
 #define APPEARANCE_UI				RESET_COLOR | RESET_TRANSFORM | NO_CLIENT_COLOR
+
+// Which group of a HUD an element belongs to, see /decl/hud_element.
+#define HUD_GROUP_MAIN "main"			// Hidden by F12.
+#define HUD_GROUP_HOTKEY "hotkey"		// Hidden by F12 and the hotkey button toggle.
+#define HUD_GROUP_PERMANENT "permanent"	// Not hidden by F12, unless it asks for them by name.

@@ -21,6 +21,21 @@
 	return TRUE
 
 /*
+ * Action Intent Switcher
+ */
+/atom/movable/screen/intent_selector
+	name = "act_intent"
+	dir = SOUTHWEST
+	screen_loc = UI_ACTI
+
+/atom/movable/screen/intent_selector/Click(location, control, params)
+	. = ..()
+	if(!.)
+		return FALSE
+	usr.a_intent_change("right")
+	return TRUE
+
+/*
  * Action Intent Buttons
  *
  * These were originally called "attack" intents.
