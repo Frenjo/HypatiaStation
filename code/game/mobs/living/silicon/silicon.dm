@@ -11,6 +11,7 @@
 	var/alist/hud_list
 	var/list/speech_synthesizer_langs //which languages can be vocalized by the speech synthesizer
 
+	var/obj/item/radio/radio = null // What we talk into when using a radio key.
 	var/local_transmit //If set, can only speak to others of the same type within a short range.
 
 	var/sensor_mode = 0 //Determines the current HUD.

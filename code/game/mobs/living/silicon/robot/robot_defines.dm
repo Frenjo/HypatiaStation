@@ -33,7 +33,6 @@
 	var/obj/item/module_active = null // The selected module, which is always in one of the slots.
 	var/list/obj/item/module_slots = list(null, null, null)
 
-	var/obj/item/radio/borg/radio = null
 	var/mob/living/silicon/ai/connected_ai = null
 	var/obj/item/cell/cell = null
 	var/obj/machinery/camera/camera = null
