@@ -9,12 +9,11 @@
 
 	var/list/can_hold = list() //List of objects which this can store (if set, it can't store anything else)
 	var/list/cant_hold = list() //List of objects which this can't store (in effect only if can_hold isn't set)
-	var/list/is_seeing = list() //List of mobs which are currently seeing the contents of this storage
 	var/max_w_class = WEIGHT_CLASS_SMALL //Max size of objects that this can store (in effect only if can_hold isn't set)
 	var/max_combined_w_class = 14 //The sum of the w_classes of all the items in this.
 	var/storage_slots = 7 //The number of storage slots in this.
-	var/atom/movable/screen/storage/boxes = null
-	var/atom/movable/screen/close/closer = null
+	var/ui_type = /datum/storage_ui //The type of window to show the contents in.
+	var/datum/storage_ui/ui = null //The window itself. This is only created when it's first shown to someone.
 	var/use_to_pickup	//Set this to make it possible to use the holder in an inverse way, so you can have it in your hand and click items on the floor to pick them up.
 	var/display_contents_with_number	//Set this to group contents of the same type and display them as a number.
 	var/collection_mode = 1;  //0 = pick one at a time, 1 = pick all on tile
@@ -25,21 +24,9 @@
 	holder = new_holder
 	copy_item_settings()
 
-	boxes = new /atom/movable/screen/storage()
-	boxes.name = "storage"
-	boxes.master = holder
-	boxes.icon_state = "block"
-	boxes.screen_loc = "7,7 to 10,8"
-
-	closer = new /atom/movable/screen/close()
-	closer.master = holder
-	closer.icon_state = "x"
-	orient2hud()
-
 /datum/storage/Destroy()
 	close_all()
-	QDEL_NULL(boxes)
-	QDEL_NULL(closer)
+	QDEL_NULL(ui)
 	holder = null
 	return ..()
 
@@ -73,32 +60,20 @@
 		for(var/obj/item/I in holder)
 			if(I.on_found(user))
 				return
-	if(isnotnull(user.s_active))
-		user.s_active.hide_from(user)
-	user.client.screen.Remove(boxes)
-	user.client.screen.Remove(closer)
-	user.client.screen.Remove(holder.contents)
-	user.client.screen.Add(boxes)
-	user.client.screen.Add(closer)
-	user.client.screen.Add(holder.contents)
-	user.s_active = src
-	is_seeing |= user
+	user.s_active?.hide_from(user)
+
+	if(isnull(ui))
+		ui = new ui_type(src)
+	ui.show_to(user)
 
 /datum/storage/proc/hide_from(mob/user)
-	if(isnull(user.client))
-		return
-	user.client.screen.Remove(boxes)
-	user.client.screen.Remove(closer)
-	user.client.screen.Remove(holder.contents)
-	if(user.s_active == src)
-		user.s_active = null
-	is_seeing.Remove(user)
+	ui?.hide_from(user)
 
 /datum/storage/proc/open(mob/user)
 	if(isnotnull(use_sound))
 		playsound(holder.loc, use_sound, 50, 1, -5)
 
-	orient2hud(user)
+	ui?.update_layout()
 	user.s_active?.close(user)
 	show_to(user)
 
@@ -107,86 +82,14 @@
 	user.s_active = null
 
 /datum/storage/proc/close_all()
-	for(var/mob/M in can_see_contents())
+	for(var/mob/M in ui?.get_viewers())
 		close(M)
 		. = 1
 
-/datum/storage/proc/can_see_contents()
-	var/list/cansee = list()
-	for(var/mob/M in is_seeing)
-		if(M.s_active == src && isnotnull(M.client))
-			cansee |= M
-		else
-			is_seeing.Remove(M)
-	return cansee
-
-//This proc draws out the inventory and places the items on it. tx and ty are the upper left tile and mx, my are the bottm right.
-//The numbers are calculated from the bottom-left The bottom-left slot being 1,1.
-/datum/storage/proc/orient_objs(tx, ty, mx, my)
-	var/cx = tx
-	var/cy = ty
-	boxes.screen_loc = "[tx]:,[ty] to [mx],[my]"
-	for(var/obj/O in holder.contents)
-		O.screen_loc = "[cx],[cy]"
-		O.layer_to_hud()
-		cx++
-		if(cx > mx)
-			cx = tx
-			cy--
-	closer.screen_loc = "[mx + 1],[my]"
-
-//This proc draws out the inventory and places the items on it. It uses the standard position.
-/datum/storage/proc/standard_orient_objs(rows, cols, list/obj/item/display_contents)
-	var/cx = 4
-	var/cy = 2 + rows
-	boxes.screen_loc = "4:16,2:16 to [4 + cols]:16,[2 + rows]:16"
-
-	if(display_contents_with_number)
-		for(var/datum/numbered_display/ND in display_contents)
-			ND.sample_object.screen_loc = "[cx]:16,[cy]:16"
-			ND.sample_object.maptext = "<font color='white'>[(ND.number > 1)? "[ND.number]" : ""]</font>"
-			ND.sample_object.layer_to_hud()
-			cx++
-			if(cx > (4 + cols))
-				cx = 4
-				cy--
-	else
-		for(var/obj/O in holder.contents)
-			O.screen_loc = "[cx]:16,[cy]:16"
-			O.maptext = ""
-			O.layer_to_hud()
-			cx++
-			if(cx > (4 + cols))
-				cx = 4
-				cy--
-	closer.screen_loc = "[4 + cols + 1]:16,2:16"
-
-//This proc determins the size of the inventory to be displayed. Please touch it only if you know what you're doing.
-/datum/storage/proc/orient2hud(mob/user)
-	var/adjusted_contents = length(holder.contents)
-
-	//Numbered contents display
-	var/list/datum/numbered_display/numbered_contents
-	if(display_contents_with_number)
-		numbered_contents = list()
-		adjusted_contents = 0
-		for(var/obj/item/I in holder.contents)
-			var/found = FALSE
-			for(var/datum/numbered_display/ND in numbered_contents)
-				if(ND.sample_object.type == I.type)
-					ND.number++
-					found = TRUE
-					break
-			if(!found)
-				adjusted_contents++
-				numbered_contents.Add(new /datum/numbered_display(I))
-
-	//var/mob/living/carbon/human/H = user
-	var/row_num = 0
-	var/col_count = min(7, storage_slots) -1
-	if(adjusted_contents > 7)
-		row_num = round((adjusted_contents-1) / 7) // 7 is the maximum allowed width.
-	standard_orient_objs(row_num, col_count, numbered_contents)
+// Updates the window after something has been moved in or out, then refreshes whatever the user has open.
+/datum/storage/proc/refresh_ui(mob/user)
+	ui?.update_layout()
+	user.s_active?.show_to(user)
 
 //This proc return 1 if the item can be picked up and 0 if it can't.
 //Set the stop_messages to stop it from printing messages
@@ -272,8 +175,7 @@
 				else if(W?.w_class >= 3.0) //Otherwise they can only see large or normal items from a distance...
 					M.show_message(SPAN_NOTICE("[usr] puts [W] into [holder]."))
 
-		orient2hud(usr)
-		usr.s_active?.show_to(usr)
+		refresh_ui(usr)
 	holder.update_icon()
 	return 1
 
@@ -298,8 +200,7 @@
 		W.forceMove(GET_TURF(holder))
 
 	if(isnotnull(usr))
-		orient2hud(usr)
-		usr.s_active?.show_to(usr)
+		refresh_ui(usr)
 	if(isnotnull(W.maptext))
 		W.maptext = ""
 	W.on_exit_storage(src)
@@ -414,13 +315,3 @@
 /datum/storage/proc/handle_hear_talk(mob/M, text)
 	for(var/obj/O in holder)
 		O.hear_talk(M, text)
-
-/datum/numbered_display
-	var/obj/item/sample_object
-	var/number
-
-/datum/numbered_display/New(obj/item/sample)
-	if(!istype(sample))
-		qdel(src)
-	sample_object = sample
-	number = 1

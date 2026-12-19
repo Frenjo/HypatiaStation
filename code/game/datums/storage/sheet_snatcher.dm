@@ -3,6 +3,9 @@
  *
  * Holds an amount of sheets instead of a number of items.
  */
+/datum/storage/sheet_snatcher
+	ui_type = /datum/storage_ui/sheet_snatcher
+
 /datum/storage/sheet_snatcher/can_be_inserted(obj/item/W, stop_messages = 0)
 	if(!istype(W, /obj/item/stack/sheet) || istype(W, /obj/item/stack/sheet/sandstone) || istype(W, /obj/item/stack/sheet/wood))
 		if(!stop_messages)
@@ -53,34 +56,9 @@
 		else
 			S.forceMove(holder)
 
-	orient2hud(usr)
-	if(usr.s_active)
-		usr.s_active.show_to(usr)
+	refresh_ui(usr)
 	holder.update_icon()
 	return 1
-
-// Sets up numbered display to show the stack size of each stored mineral
-// NOTE: numbered display is turned off currently because it's broken
-/datum/storage/sheet_snatcher/orient2hud(mob/user)
-	var/adjusted_contents = length(holder.contents)
-
-	//Numbered contents display
-	var/list/datum/numbered_display/numbered_contents
-	if(display_contents_with_number)
-		numbered_contents = list()
-		adjusted_contents = 0
-		for(var/obj/item/stack/sheet/I in holder.contents)
-			adjusted_contents++
-			var/datum/numbered_display/D = new/datum/numbered_display(I)
-			D.number = I.amount
-			numbered_contents.Add(D)
-
-	var/row_num = 0
-	var/col_count = min(7, storage_slots) -1
-	if(adjusted_contents > 7)
-		row_num = round((adjusted_contents - 1) / 7) // 7 is the maximum allowed width.
-	standard_orient_objs(row_num, col_count, numbered_contents)
-	return
 
 // Modified quick_empty verb drops appropriate sized stacks
 /datum/storage/sheet_snatcher/quick_empty(mob/user)
@@ -93,9 +71,7 @@
 			S.amount -= stacksize
 		if(!S.amount)
 			qdel(S) // todo: there's probably something missing here
-	orient2hud(usr)
-	if(usr.s_active)
-		usr.s_active.show_to(usr)
+	refresh_ui(usr)
 	holder.update_icon()
 
 // Instead of removing
@@ -115,3 +91,12 @@
 		S.amount = S.max_amount
 
 	return ..(S,new_location)
+
+// Sets up numbered display to show the stack size of each stored mineral
+// NOTE: numbered display is turned off currently because it's broken
+/datum/storage_ui/sheet_snatcher/get_numbered_contents()
+	. = list()
+	for(var/obj/item/stack/sheet/I in storage.holder.contents)
+		var/datum/numbered_display/D = new /datum/numbered_display(I)
+		D.number = I.amount
+		. += D

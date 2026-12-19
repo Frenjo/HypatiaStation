@@ -464,6 +464,7 @@
 #include "code\game\datums\spells\turf_teleport.dm"
 #include "code\game\datums\spells\wizard.dm"
 #include "code\game\datums\storage\_storage.dm"
+#include "code\game\datums\storage\_storage_ui.dm"
 #include "code\game\datums\storage\bag_of_holding.dm"
 #include "code\game\datums\storage\fancy.dm"
 #include "code\game\datums\storage\lockbox.dm"
