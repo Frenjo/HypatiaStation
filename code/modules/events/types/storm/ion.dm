@@ -1,3 +1,7 @@
+/decl/random_event/ion_storm
+	event_type = /datum/round_event/storm/ion
+	role_weights = list(EVENT_ROLE_AI = 25, EVENT_ROLE_ROBOT = 25, EVENT_ROLE_ENGINEER = 10, EVENT_ROLE_SCIENTIST = 5)
+
 /datum/round_event/storm/ion
 	start_when = 1
 

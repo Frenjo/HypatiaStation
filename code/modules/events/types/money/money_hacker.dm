@@ -1,5 +1,13 @@
 GLOBAL_GLOBL_INIT(account_hack_attempted, FALSE)
 
+/decl/random_event/money_hacker
+	event_type = /datum/round_event/money_hacker
+	base_weight = 200
+
+// TODO: This is only set by the event itself, so it can't happen until an admin has triggered it once.
+/decl/random_event/money_hacker/can_occur(list/active_roles)
+	return ..() && GLOBL.account_hack_attempted
+
 /datum/round_event/money_hacker
 	end_when = 100
 

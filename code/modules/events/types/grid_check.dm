@@ -1,6 +1,11 @@
 /datum/round_event/grid_check	//NOTE: Times are measured in master controller ticks!
 	announce_when = 5
 
+/decl/random_event/grid_check
+	event_type = /datum/round_event/grid_check
+	base_weight = 25
+	role_weights = list(EVENT_ROLE_ENGINEER = 10)
+
 /datum/round_event/grid_check/setup()
 	end_when = rand(30, 120)
 

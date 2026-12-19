@@ -1,3 +1,7 @@
+/decl/random_event/pda_spam
+	event_type = /datum/round_event/pda_spam
+	base_weight = 200
+
 /datum/round_event/pda_spam
 	end_when = 6000
 

@@ -13,6 +13,11 @@
 #define VERM_LIZARDS 1
 #define VERM_SPIDERS 2
 
+/decl/random_event/infestation
+	event_type = /datum/round_event/infestation
+	base_weight = 100
+	role_weights = list(EVENT_ROLE_JANITOR = 100)
+
 /datum/round_event/infestation
 	announce_when = 10
 	end_when = 11

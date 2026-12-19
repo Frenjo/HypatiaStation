@@ -1,3 +1,7 @@
+/decl/random_event/radiation_storm
+	event_type = /datum/round_event/storm/radiation
+	role_weights = list(EVENT_ROLE_MEDICAL = 10)
+
 /datum/round_event/storm/radiation
 	start_when = 15
 	end_when = 35

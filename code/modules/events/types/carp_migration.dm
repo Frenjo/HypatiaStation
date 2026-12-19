@@ -1,3 +1,8 @@
+/decl/random_event/carp_migration
+	event_type = /datum/round_event/carp_migration
+	base_weight = 20
+	role_weights = list(EVENT_ROLE_ENGINEER = 10)
+
 /datum/round_event/carp_migration
 	announce_when = 50
 	end_when = 900

@@ -1,3 +1,7 @@
+/decl/random_event/organ_failure
+	event_type = /datum/round_event/organ_failure
+	role_weights = list(EVENT_ROLE_MEDICAL = 50)
+
 /datum/round_event/organ_failure
 	var/severity = 1
 

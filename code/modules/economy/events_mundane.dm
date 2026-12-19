@@ -1,3 +1,7 @@
+/decl/random_event/mundane_news
+	event_type = /datum/round_event/mundane_news
+	base_weight = 300
+
 /datum/round_event/mundane_news
 	end_when = 10
 
@@ -119,6 +123,10 @@
 				Tau Ceti Daily is offering discount tickets for two to see [random_name(pick(MALE, FEMALE))] live in return for eyewitness reports and up to the minute coverage."
 
 	global.CTeconomy.news_network.submit_message("Tau Ceti Daily", message, /datum/feed_channel/tau_ceti_daily::channel_name, null, TRUE)
+
+/decl/random_event/trivial_news
+	event_type = /datum/round_event/trivial_news
+	base_weight = 400
 
 /datum/round_event/trivial_news
 	end_when = 10

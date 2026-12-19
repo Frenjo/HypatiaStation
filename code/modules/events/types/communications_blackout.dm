@@ -1,3 +1,8 @@
+/decl/random_event/communications_blackout
+	event_type = /datum/round_event/communications_blackout
+	base_weight = 50
+	role_weights = list(EVENT_ROLE_AI = 25, EVENT_ROLE_SCIENTIST = 25)
+
 /datum/round_event/communications_blackout
 	var/force_announce = FALSE
 

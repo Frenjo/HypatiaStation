@@ -12,6 +12,15 @@ Spawning ninjas, from the random event and by admins.
 GLOBAL_GLOBL_INIT(toggle_space_ninja, FALSE)	//If ninjas can spawn or not.
 GLOBAL_GLOBL_INIT(sent_ninja_to_station, FALSE)	//If a ninja is already on the station.
 
+/decl/random_event/space_ninja
+	event_type = /datum/round_event/space_ninja
+	role_weights = list(EVENT_ROLE_SECURITY = 1)
+	required_role = EVENT_ROLE_SECURITY
+	minimum_role_count = 5
+
+/decl/random_event/space_ninja/can_occur(list/active_roles)
+	return ..() && GLOBL.toggle_space_ninja && !GLOBL.sent_ninja_to_station
+
 /datum/round_event/space_ninja/setup()
 	space_ninja_arrival()
 

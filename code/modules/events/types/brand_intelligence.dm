@@ -1,3 +1,8 @@
+/decl/random_event/brand_intelligence
+	event_type = /datum/round_event/brand_intelligence
+	base_weight = 20
+	role_weights = list(EVENT_ROLE_JANITOR = 25)
+
 /datum/round_event/brand_intelligence
 	announce_when = 21
 	end_when = 1000 // Ends when all vending machines are subverted anyway.

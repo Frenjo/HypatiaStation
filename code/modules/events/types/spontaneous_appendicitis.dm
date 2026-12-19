@@ -1,3 +1,7 @@
+/decl/random_event/spontaneous_appendicitis
+	event_type = /datum/round_event/spontaneous_appendicitis
+	role_weights = list(EVENT_ROLE_MEDICAL = 10)
+
 /datum/round_event/spontaneous_appendicitis/start()
 	for(var/mob/living/carbon/human/H in shuffle(GLOBL.living_mob_list))
 		if(isnotnull(H.client) && H.stat != DEAD)

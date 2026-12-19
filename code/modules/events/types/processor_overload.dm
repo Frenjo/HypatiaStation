@@ -1,3 +1,8 @@
+/decl/random_event/processor_overload
+	event_type = /datum/round_event/processor_overload
+	base_weight = 50
+	role_weights = list(EVENT_ROLE_AI = 25, EVENT_ROLE_SCIENTIST = 25)
+
 /datum/round_event/processor_overload
 	announce_when = 1
 

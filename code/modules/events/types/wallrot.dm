@@ -1,3 +1,7 @@
+/decl/random_event/wallrot
+	event_type = /datum/round_event/wallrot
+	role_weights = list(EVENT_ROLE_ENGINEER = 30, EVENT_ROLE_BOTANIST = 50)
+
 /datum/round_event/wallrot
 	var/severity = 1
 

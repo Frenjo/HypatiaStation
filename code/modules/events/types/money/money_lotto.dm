@@ -1,3 +1,7 @@
+/decl/random_event/money_lotto
+	event_type = /datum/round_event/money_lotto
+	base_weight = 50
+
 /datum/round_event/money_lotto
 	var/winner_name = "John Smith"
 	var/winner_sum = 0

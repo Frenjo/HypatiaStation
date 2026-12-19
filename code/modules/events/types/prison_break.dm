@@ -1,3 +1,7 @@
+/decl/random_event/prison_break
+	event_type = /datum/round_event/prison_break
+	role_weights = list(EVENT_ROLE_SECURITY = 50)
+
 /datum/round_event/prison_break
 	announce_when = 50
 	one_shot = TRUE

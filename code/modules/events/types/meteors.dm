@@ -1,5 +1,10 @@
 //cael - two events here
 
+/decl/random_event/meteor_wave
+	event_type = /datum/round_event/meteor_wave
+	role_weights = list(EVENT_ROLE_ENGINEER = 10)
+	earliest_start = 30 MINUTES // Give engineers time to set up engine
+
 //meteor storms are much heavier
 /datum/round_event/meteor_wave
 	start_when = 6
@@ -17,6 +22,11 @@
 
 /datum/round_event/meteor_wave/end()
 	priority_announce("The station has cleared the meteor storm.", "Meteor Alert")
+
+/decl/random_event/meteor_shower
+	event_type = /datum/round_event/meteor_shower
+	role_weights = list(EVENT_ROLE_ENGINEER = 20)
+	earliest_start = 30 MINUTES // Give engineers time to set up engine
 
 //
 /datum/round_event/meteor_shower

@@ -1,3 +1,7 @@
+/decl/random_event/electrical_storm
+	event_type = /datum/round_event/storm/electrical
+	role_weights = list(EVENT_ROLE_JANITOR = 15, EVENT_ROLE_ENGINEER = 5)
+
 /datum/round_event/storm/electrical
 	start_when = 1
 	end_when = 1
@@ -23,6 +27,10 @@
 	for_no_type_check(var/obj/effect/landmark/epicentre, epicentres)
 		for(var/obj/machinery/power/apc/apc in range(epicentre, lightsoutRange))
 			apc.overload_lighting()
+
+/decl/random_event/electrical_storm_large
+	event_type = /datum/round_event/storm/electrical/large
+	role_weights = list(EVENT_ROLE_JANITOR = 7.5, EVENT_ROLE_ENGINEER = 2.5)
 
 // Large/severe variant
 /datum/round_event/storm/electrical/large

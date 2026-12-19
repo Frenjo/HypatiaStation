@@ -1,3 +1,7 @@
+/decl/random_event/economic
+	event_type = /datum/round_event/economic
+	base_weight = 300
+
 /datum/round_event/economic
 	end_when = 50 //this will be set randomly, later
 	announce_when = 15

@@ -1,5 +1,15 @@
 GLOBAL_GLOBL_INIT(sent_aliens_to_station, FALSE)
 
+/decl/random_event/alien_infestation
+	event_type = /datum/round_event/alien_infestation
+	base_weight = 2.5
+	role_weights = list(EVENT_ROLE_SECURITY = 1)
+	required_role = EVENT_ROLE_SECURITY
+	minimum_role_count = 5
+
+/decl/random_event/alien_infestation/can_occur(list/active_roles)
+	return ..() && CONFIG_GET(/decl/configuration_entry/aliens_allowed) && !GLOBL.sent_aliens_to_station
+
 /datum/round_event/alien_infestation
 	announce_when = 400
 	one_shot = TRUE

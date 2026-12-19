@@ -1,5 +1,13 @@
 GLOBAL_GLOBL_INIT(spacevines_spawned, FALSE)
 
+/decl/random_event/spacevine
+	event_type = /datum/round_event/spacevine
+	base_weight = 10
+	role_weights = list(EVENT_ROLE_ENGINEER = 5)
+
+/decl/random_event/spacevine/can_occur(list/active_roles)
+	return ..() && !GLOBL.spacevines_spawned
+
 /datum/round_event/spacevine
 	one_shot = TRUE
 

@@ -1,3 +1,8 @@
+/decl/random_event/blob
+	event_type = /datum/round_event/blob
+	role_weights = list(EVENT_ROLE_ENGINEER = 10)
+	earliest_start = 30 MINUTES // Give engineers time to set up engine
+
 /datum/round_event/blob
 	announce_when = 12
 	end_when = 120

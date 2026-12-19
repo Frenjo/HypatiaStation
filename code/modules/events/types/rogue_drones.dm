@@ -1,3 +1,8 @@
+/decl/random_event/rogue_drone
+	event_type = /datum/round_event/rogue_drone
+	base_weight = 5
+	role_weights = list(EVENT_ROLE_ENGINEER = 25, EVENT_ROLE_SECURITY = 25)
+
 /datum/round_event/rogue_drone
 	start_when = 10
 	end_when = 1000

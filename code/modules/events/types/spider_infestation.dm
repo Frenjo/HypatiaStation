@@ -1,5 +1,15 @@
 GLOBAL_GLOBL_INIT(sent_spiders_to_station, FALSE)
 
+/decl/random_event/spider_infestation
+	event_type = /datum/round_event/spider_infestation
+	base_weight = 5
+	role_weights = list(EVENT_ROLE_SECURITY = 1)
+	required_role = EVENT_ROLE_SECURITY
+	minimum_role_count = 5
+
+/decl/random_event/spider_infestation/can_occur(list/active_roles)
+	return ..() && !GLOBL.sent_spiders_to_station
+
 /datum/round_event/spider_infestation
 	announce_when = 400
 	one_shot = TRUE
