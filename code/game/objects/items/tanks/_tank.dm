@@ -183,14 +183,13 @@
 		var/mob/living/carbon/carbon = user
 		if(carbon.internal == src)
 			carbon.internal = null
-			carbon.internals.icon_state = "internal0"
 			to_chat(user, SPAN_INFO("You close the tank release valve."))
-			carbon.internals?.icon_state = "internal0"
+			carbon.update_internals_icon()
 		else
 			if(isnotnull(carbon.wear_mask) && HAS_ITEM_FLAGS(carbon.wear_mask, ITEM_FLAG_AIRTIGHT))
 				carbon.internal = src
 				to_chat(user, SPAN_INFO("You open \the [src] valve."))
-				carbon.internals?.icon_state = "internal1"
+				carbon.update_internals_icon()
 			else
 				to_chat(user, SPAN_INFO("You need something to connect to \the [src]."))
 

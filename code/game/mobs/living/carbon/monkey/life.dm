@@ -295,12 +295,9 @@
 		if(isnull(wear_mask) || !HAS_ITEM_FLAGS(wear_mask, ITEM_FLAG_AIRTIGHT))
 			internal = null
 		if(internal)
-			if (internals)
-				internals.icon_state = "internal1"
+			update_internals_icon()
 			return internal.remove_air_volume(volume_needed)
-		else
-			if (internals)
-				internals.icon_state = "internal0"
+		update_internals_icon()
 	return null
 
 /mob/living/carbon/monkey/proc/handle_breath(datum/gas_mixture/breath)

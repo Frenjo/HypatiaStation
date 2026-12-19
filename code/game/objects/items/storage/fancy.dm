@@ -167,7 +167,7 @@
 	if(!ismob(M))
 		return
 
-	if(M == user && user.zone_sel.selecting == "mouth" && length(contents) && !user.wear_mask)
+	if(M == user && user.get_target_zone() == "mouth" && length(contents) && !user.wear_mask)
 		var/obj/item/clothing/mask/cigarette/W = new /obj/item/clothing/mask/cigarette(user)
 		reagents.trans_to(W, (reagents.total_volume / length(contents)))
 		user.equip_to_slot_if_possible(W, SLOT_ID_WEAR_MASK)

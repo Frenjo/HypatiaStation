@@ -93,7 +93,7 @@ var/last_chew = 0
 		return
 	if(H.a_intent != INTENT_HARM)
 		return
-	if(H.zone_sel.selecting != "mouth")
+	if(H.get_target_zone() != "mouth")
 		return
 	if(H.wear_mask)
 		return

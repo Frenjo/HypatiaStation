@@ -30,7 +30,7 @@
 
 	if(ishuman(M))		//Repairing robolimbs
 		var/mob/living/carbon/human/H = M
-		var/datum/organ/external/S = H.get_organ(user.zone_sel.selecting)
+		var/datum/organ/external/S = H.get_organ(user.get_target_zone())
 
 		if(S.open == 1)
 			if(S && (S.status & ORGAN_ROBOT))

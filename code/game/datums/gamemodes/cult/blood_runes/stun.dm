@@ -15,7 +15,7 @@
 	for(var/mob/living/L in viewers(source))
 		if(iscarbon(L))
 			var/mob/living/carbon/C = L
-			flick("e_flash", C.flash)
+			C.flash_screen("e_flash")
 			if(C.stuttering < 1 && !(MUTATION_HULK in C.mutations))
 				C.stuttering = 1
 			C.Weaken(1)
@@ -40,7 +40,7 @@
 		target.Weaken(15)
 	else if(iscarbon(target))
 		var/mob/living/carbon/C = target
-		flick("e_flash", C.flash)
+		C.flash_screen("e_flash")
 		if(!(MUTATION_HULK in C.mutations))
 			C.silent += 15
 		C.Weaken(25)

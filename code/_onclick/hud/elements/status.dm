@@ -4,7 +4,7 @@
 	updates = TRUE
 
 /decl/hud_element/health/setup(atom/movable/screen/screen, datum/hud/hud)
-	hud.owner.healths = screen
+	hud.health_icon = screen
 
 /decl/hud_element/health/human
 	screen_type = /atom/movable/screen/status/health/human
@@ -21,9 +21,6 @@
 	group = HUD_GROUP_PERMANENT
 	updates = TRUE
 
-/decl/hud_element/oxygen/setup(atom/movable/screen/screen, datum/hud/hud)
-	hud.owner.oxygen = screen
-
 /decl/hud_element/oxygen/alien
 	screen_loc = UI_ALIEN_OXYGEN
 
@@ -36,9 +33,6 @@
 	group = HUD_GROUP_PERMANENT
 	updates = TRUE
 
-/decl/hud_element/toxin/setup(atom/movable/screen/screen, datum/hud/hud)
-	hud.owner.toxin = screen
-
 /decl/hud_element/toxin/alien
 	screen_loc = UI_ALIEN_TOXIN
 
@@ -46,9 +40,6 @@
 	screen_type = /atom/movable/screen/status/fire
 	group = HUD_GROUP_PERMANENT
 	updates = TRUE
-
-/decl/hud_element/fire/setup(atom/movable/screen/screen, datum/hud/hud)
-	hud.owner.fire = screen
 
 /decl/hud_element/fire/alien
 	screen_loc = UI_ALIEN_FIRE
@@ -61,16 +52,10 @@
 	group = HUD_GROUP_PERMANENT
 	updates = TRUE
 
-/decl/hud_element/pressure/setup(atom/movable/screen/screen, datum/hud/hud)
-	hud.owner.pressure = screen
-
 /decl/hud_element/body_temperature
 	screen_type = /atom/movable/screen/status/body_temperature
 	group = HUD_GROUP_PERMANENT
 	updates = TRUE
-
-/decl/hud_element/body_temperature/setup(atom/movable/screen/screen, datum/hud/hud)
-	hud.owner.bodytemp = screen
 
 /decl/hud_element/body_temperature/human
 	screen_type = /atom/movable/screen/status/body_temperature/human
@@ -85,9 +70,6 @@
 	screen_type = /atom/movable/screen/status/nutrition
 	group = HUD_GROUP_PERMANENT
 	updates = TRUE
-
-/decl/hud_element/nutrition/setup(atom/movable/screen/screen, datum/hud/hud)
-	hud.owner.nutrition_icon = screen
 
 /decl/hud_element/blob_health
 	screen_type = /atom/movable/screen/status/blob_health

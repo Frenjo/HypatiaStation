@@ -10,20 +10,20 @@
 	if(!ishuman(M))
 		return ..()
 
-	if((user.zone_sel.selecting == "l_arm") && (istype(src, /obj/item/robot_part/l_arm)))
+	if((user.get_target_zone() == "l_arm") && (istype(src, /obj/item/robot_part/l_arm)))
 		limbloc = "l_hand"
-	else if((user.zone_sel.selecting == "r_arm") && (istype(src, /obj/item/robot_part/r_arm)))
+	else if((user.get_target_zone() == "r_arm") && (istype(src, /obj/item/robot_part/r_arm)))
 		limbloc = "r_hand"
-	else if((user.zone_sel.selecting == "r_leg") && (istype(src, /obj/item/robot_part/r_leg)))
+	else if((user.get_target_zone() == "r_leg") && (istype(src, /obj/item/robot_part/r_leg)))
 		limbloc = "r_foot"
-	else if((user.zone_sel.selecting == "l_leg") && (istype(src, /obj/item/robot_part/l_leg)))
+	else if((user.get_target_zone() == "l_leg") && (istype(src, /obj/item/robot_part/l_leg)))
 		limbloc = "l_foot"
 	else
 		to_chat(user, SPAN_WARNING("That doesn't fit there!"))
 		return ..()
 
 	var/mob/living/carbon/human/H = M
-	var/datum/organ/external/S = H.organs[user.zone_sel.selecting]
+	var/datum/organ/external/S = H.organs[user.get_target_zone()]
 	if(S.status & ORGAN_DESTROYED)
 		if(!(S.status & ORGAN_ATTACHABLE))
 			to_chat(user, SPAN_WARNING("The wound is not ready for a replacement!"))

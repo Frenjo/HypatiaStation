@@ -182,7 +182,7 @@
 
 	src.timeofdeath = M.timeofdeath
 
-	var/datum/organ/external/S = M.get_organ(user.zone_sel.selecting)
+	var/datum/organ/external/S = M.get_organ(user.get_target_zone())
 	if(!S)
 		to_chat(usr, SPAN_WARNING("You can't scan this body part."))
 		return

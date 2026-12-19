@@ -17,6 +17,12 @@
 /atom/movable/screen/fullscreen/blind/click_through
 	mouse_opacity = FALSE
 
+// This icon is only the size of a tile, so it's repeated to cover the screen.
+/atom/movable/screen/fullscreen/blind/ai
+	icon = 'icons/hud/screen1.dmi'
+	icon_state = "black"
+	screen_loc = "1,1 to 15,15"
+
 // Closes in on the screen as the owner gets hurt.
 /atom/movable/screen/fullscreen/damage_overlay
 	name = "dmg"
@@ -98,6 +104,12 @@
 
 /atom/movable/screen/fullscreen/flash/click_through
 	mouse_opacity = FALSE
+
+/atom/movable/screen/fullscreen/flash/ai
+	icon = 'icons/hud/screen1.dmi'
+	screen_loc = "1,1 to 15,15"
+	plane = HUD_PLANE
+	layer = 17
 
 /atom/movable/screen/fullscreen/pain
 	icon = 'icons/hud/screen1.dmi'

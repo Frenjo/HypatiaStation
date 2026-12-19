@@ -16,7 +16,7 @@
 		playsound(T, 'sound/effects/phasein.ogg', 100, 1)
 		for(var/mob/living/carbon/human/H in viewers(T, null))
 			if(H.eyecheck() <= 0)
-				flick("e_flash", H.flash)
+				H.flash_screen("e_flash")
 
 		for(var/i in 1 to deliveryamt)
 			var/atom/movable/x = new spawn_type(T)

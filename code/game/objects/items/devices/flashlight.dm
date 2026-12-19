@@ -31,7 +31,7 @@
 
 /obj/item/flashlight/attack(mob/living/M, mob/living/user)
 	add_fingerprint(user)
-	if(is_on() && user.zone_sel.selecting == "eyes")
+	if(is_on() && user.get_target_zone() == "eyes")
 		if(((MUTATION_CLUMSY in user.mutations) || user.getBrainLoss() >= 60) && prob(50))	//too dumb to use flashlight properly
 			return ..()	//just hit them in the head
 
@@ -48,7 +48,7 @@
 
 		if(M == user)	//they're using it on themselves
 			if(!M.blinded)
-				flick("flash", M.flash)
+				M.flash_screen()
 				M.visible_message(
 					SPAN_NOTICE("[M] directs [src] to \his eyes."),
 					SPAN_NOTICE("You wave the light in front of your eyes! Trippy!")
@@ -69,11 +69,11 @@
 			if(M.stat == DEAD || M.sdisabilities & BLIND)	//mob is dead or fully blind
 				to_chat(user, SPAN_NOTICE("[M]'s pupils do not react to the light!"))
 			else if(MUTATION_XRAY in M.mutations)	//mob has X-RAY vision
-				flick("flash", M.flash) //Yes, you can still get flashed wit X-Ray.
+				M.flash_screen() //Yes, you can still get flashed wit X-Ray.
 				to_chat(user, SPAN_NOTICE("[M]'s pupils give an eerie glow!"))
 			else	//they're okay!
 				if(!M.blinded)
-					flick("flash", M.flash)	//flash the affected mob
+					M.flash_screen()	//flash the affected mob
 					to_chat(user, SPAN_NOTICE("[M]'s pupils narrow."))
 	else
 		return ..()

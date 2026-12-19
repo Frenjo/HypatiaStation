@@ -202,9 +202,9 @@ emp_act
 	if(!I || !user)
 		return 0
 
-	var/target_zone = get_zone_with_miss_chance(user.zone_sel.selecting, src)
+	var/target_zone = get_zone_with_miss_chance(user.get_target_zone(), src)
 	if(user == src) // Attacking yourself can't miss
-		target_zone = user.zone_sel.selecting
+		target_zone = user.get_target_zone()
 	if(!target_zone)
 		visible_message(SPAN_DANGER("[user] misses [src] with \the [I]!"))
 		return 0

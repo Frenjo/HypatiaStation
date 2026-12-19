@@ -490,7 +490,7 @@ By design, d1 is the smallest direction and d2 is the highest
 /obj/item/stack/cable_coil/attack(mob/M, mob/user)
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		var/datum/organ/external/S = H.get_organ(user.zone_sel.selecting)
+		var/datum/organ/external/S = H.get_organ(user.get_target_zone())
 		if(!(S.status & ORGAN_ROBOT) || user.a_intent != INTENT_HELP)
 			return ..()
 

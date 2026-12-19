@@ -120,7 +120,7 @@
 
 	user.next_move = world.time + 4
 
-	if(process_projectile(in_chamber, target, user, user.zone_sel.selecting, params, point_blank))
+	if(process_projectile(in_chamber, target, user, user.get_target_zone(), params, point_blank))
 		handle_post_fire(target, user, point_blank, reflex)
 		update_icon()
 		if(user.hand)
@@ -186,7 +186,7 @@
 
 /obj/item/gun/attack(atom/A, mob/living/user, def_zone)
 	// Suicide handling.
-	if(A == user && user.zone_sel.selecting == "mouth" && !mouthshoot)
+	if(A == user && user.get_target_zone() == "mouth" && !mouthshoot)
 		handle_suicide(user)
 		return
 

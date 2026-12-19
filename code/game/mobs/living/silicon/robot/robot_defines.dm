@@ -28,11 +28,7 @@
 	var/custom_sprite = FALSE // Due to all the sprites involved, a var for our custom borgs may be best.
 	var/crisis //Admin-settable for combat module use.
 
-	//Hud stuff
-	var/atom/movable/screen/cells = null
-	var/atom/movable/screen/inv1 = null
-	var/atom/movable/screen/inv2 = null
-	var/atom/movable/screen/inv3 = null
+	var/obj/item/tank/jetpack/installed_jetpack = null // Added by the mining jetpack upgrade.
 
 	//3 Modules can be activated at any one time.
 	var/obj/item/robot_model/model = null

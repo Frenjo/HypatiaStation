@@ -20,7 +20,7 @@
 /mob/living/silicon/robot/syndicate/Login()
 	. = ..()
 	if(!selected_icon)
-		hands.icon_state = "malf"
+		set_hud_model_icon("malf")
 		updateicon()
 		choose_icon(model.sprites)
 		selected_icon = TRUE

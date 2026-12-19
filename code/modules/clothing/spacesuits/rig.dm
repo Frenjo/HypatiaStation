@@ -195,7 +195,7 @@
 			to_chat(user, "How do you propose to modify a hardsuit while it is being worn?")
 			return
 
-		var/target_zone = user.zone_sel.selecting
+		var/target_zone = user.get_target_zone()
 		if(target_zone == "head")
 			//Installing a component into or modifying the contents of the helmet.
 			if(!attached_helmet)

@@ -29,6 +29,26 @@
 	// UI for screentips that appear when you mouse over things.
 	var/atom/movable/screen/screentip/screentip_text
 
+	// Buttons.
+	var/atom/movable/screen/internals/internals_icon
+	var/atom/movable/screen/action/throw_icon/throw_icon
+	var/atom/movable/screen/action/pull/pull_icon
+	var/atom/movable/screen/zone_sel/zone_sel
+
+	// Guns.
+	var/atom/movable/screen/gun/item/item_use_icon
+	var/atom/movable/screen/gun/move/gun_move_icon
+	var/atom/movable/screen/gun/run/gun_run_icon
+	var/atom/movable/screen/gun/mode/gun_setting_icon
+
+	// Status.
+	var/atom/movable/screen/status/health/health_icon
+
+	// Fullscreen.
+	var/atom/movable/screen/fullscreen/blind/blind
+	var/atom/movable/screen/fullscreen/flash/flash
+	var/atom/movable/screen/fullscreen/pain/pain
+
 	// The button that hides or shows the action buttons.
 	var/action_buttons_shown = TRUE
 	var/atom/movable/screen/movable/action_button/toggle/action_toggle

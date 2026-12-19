@@ -595,8 +595,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	if(isnotnull(pulling))
 		pulling.pulledby = null
 		pulling = null
-		if(pullin)
-			pullin.icon_state = "pull0"
+		hud_used?.pull_icon?.icon_state = "pull0"
 
 /mob/proc/start_pulling(atom/movable/AM)
 	if(isnull(AM) || isnull(usr) || src == AM || !isturf(src.loc)) // If there's no person pulling OR the person is pulling themself OR the object being pulled is inside something: abort!
@@ -622,8 +621,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 
 	src.pulling = AM
 	AM.pulledby = src
-	if(pullin)
-		pullin.icon_state = "pull1"
+	hud_used?.pull_icon?.icon_state = "pull1"
 
 	if(ishuman(AM))
 		var/mob/living/carbon/human/H = AM
@@ -860,7 +858,17 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	return ""
 
 /mob/proc/flash_weak_pain()
-	flick("weak_pain", pain)
+	if(isnotnull(hud_used?.pain))
+		flick("weak_pain", hud_used.pain)
+
+// Briefly covers the mob's screen, the state is the icon to do it with.
+/mob/proc/flash_screen(state = "flash")
+	if(isnotnull(hud_used?.flash))
+		flick(state, hud_used.flash)
+
+// Returns the part of the body that the mob is aiming for, anything without a HUD to pick one always goes for the chest.
+/mob/proc/get_target_zone()
+	return hud_used?.zone_sel?.selecting || "chest"
 
 /mob/proc/get_visible_implants(class = 0)
 	var/list/visible_implants = list()

@@ -361,7 +361,7 @@ default behaviour is:
 
 /mob/living/proc/get_organ_target()
 	var/mob/shooter = src
-	var/t = shooter.zone_sel.selecting
+	var/t = shooter.get_target_zone()
 	if((t in list("eyes", "mouth")))
 		t = "head"
 	var/datum/organ/external/def_zone = ran_zone(t)

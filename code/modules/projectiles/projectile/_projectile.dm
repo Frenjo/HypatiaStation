@@ -208,7 +208,7 @@
 		return FALSE
 
 	firer = user
-	def_zone = user.zone_sel.selecting
+	def_zone = user.get_target_zone()
 	if(user == target) // Shooting yourself.
 		user.bullet_act(src, target_zone)
 		on_impact(user)

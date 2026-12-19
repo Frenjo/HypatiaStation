@@ -15,13 +15,13 @@
 		return 0
 	for_no_type_check(var/decl/surgery_step/S, GET_DECL_SUBTYPE_INSTANCES(/decl/surgery_step))
 		//check if tool is right or close enough and if this step is possible
-		if(S.tool_quality(tool) && S.can_use(user, M, user.zone_sel.selecting, tool) && S.is_valid_mutantrace(M))
-			S.begin_step(user, M, user.zone_sel.selecting, tool)		//start on it
+		if(S.tool_quality(tool) && S.can_use(user, M, user.get_target_zone(), tool) && S.is_valid_mutantrace(M))
+			S.begin_step(user, M, user.get_target_zone(), tool)		//start on it
 			//We had proper tools! (or RNG smiled.) and User did not move or change hands.
 			if(prob(S.tool_quality(tool)) &&  do_mob(user, M, rand(S.min_duration, S.max_duration)))
-				S.end_step(user, M, user.zone_sel.selecting, tool)		//finish successfully
+				S.end_step(user, M, user.get_target_zone(), tool)		//finish successfully
 			else														//or
-				S.fail_step(user, M, user.zone_sel.selecting, tool)		//malpractice~
+				S.fail_step(user, M, user.get_target_zone(), tool)		//malpractice~
 			return	1	  												//don't want to do weapony things after surgery
 	return 0
 

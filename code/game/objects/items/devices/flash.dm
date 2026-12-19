@@ -70,7 +70,7 @@
 		var/safety = M:eyecheck()
 		if(safety <= 0)
 			M.Weaken(10)
-			flick("e_flash", M.flash)
+			M.flash_screen("e_flash")
 
 			if(ishuman(M) && ishuman(user) && M.stat != DEAD)
 				var/mob/living/carbon/human/H = M
@@ -165,7 +165,7 @@
 		var/safety = M:eyecheck()
 		if(!safety)
 			if(!M.blinded)
-				flick("flash", M.flash)
+				M.flash_screen()
 	return
 
 /obj/item/flash/emp_act(severity)
@@ -184,7 +184,7 @@
 				var/safety = M.eyecheck()
 				if(safety <= 0)
 					M.Weaken(10)
-					flick("e_flash", M.flash)
+					M.flash_screen("e_flash")
 					for(var/mob/O in viewers(M, null))
 						O.show_message(SPAN_DISARM("[M] is blinded by the flash!"))
 	..()

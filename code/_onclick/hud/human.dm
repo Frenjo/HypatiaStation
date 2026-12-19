@@ -107,12 +107,12 @@
 			client.screen.Add(human_hud.action_intent)		//we want the intent swticher visible
 			human_hud.action_intent.screen_loc = UI_ACTI_ALT	//move this to the alternative position, where zone_select usually is.
 		else
-			client.screen.Remove(healths)
-			client.screen.Remove(internals)
-			client.screen.Remove(gun_setting_icon)
+			client.screen.Remove(human_hud.health_icon)
+			client.screen.Remove(human_hud.internals_icon)
+			client.screen.Remove(human_hud.gun_setting_icon)
 
 		//These ones are not a part of 'adding', 'other' or 'hotkey_buttons' but we want them gone.
-		client.screen.Remove(zone_sel)	//zone_sel is a mob variable for some reason.
+		client.screen.Remove(human_hud.zone_sel)
 
 	else
 		if(isnotnull(human_hud.adding))
@@ -121,15 +121,15 @@
 			client.screen.Add(human_hud.other)
 		if(isnotnull(human_hud.hotkey_buttons) && !human_hud.hotkey_ui_hidden)
 			client.screen.Add(human_hud.hotkey_buttons)
-		if(isnotnull(healths))
-			client.screen |= healths
-		if(isnotnull(internals))
-			client.screen |= internals
-		if(isnotnull(gun_setting_icon))
-			client.screen |= gun_setting_icon
+		if(isnotnull(human_hud.health_icon))
+			client.screen |= human_hud.health_icon
+		if(isnotnull(human_hud.internals_icon))
+			client.screen |= human_hud.internals_icon
+		if(isnotnull(human_hud.gun_setting_icon))
+			client.screen |= human_hud.gun_setting_icon
 
 		human_hud.action_intent.screen_loc = UI_ACTI //Restore intent selection to the original position
-		client.screen.Add(zone_sel)				//This one is a special snowflake
+		client.screen.Add(human_hud.zone_sel)				//This one is a special snowflake
 
 	human_hud.update_inventory()
 	update_action_buttons()

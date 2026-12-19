@@ -17,7 +17,7 @@
 		contents -= module_state_1
 		module_active = null
 		module_state_1 = null
-		inv1.icon_state = "inv1"
+		highlight_module(1, FALSE)
 	else if(module_state_2 == module_active)
 		if(istype(module_state_2, /obj/item/robot_module/sight))
 			sight_mode &= ~module_state_2:sight_mode
@@ -26,7 +26,7 @@
 		contents -= module_state_2
 		module_active = null
 		module_state_2 = null
-		inv2.icon_state = "inv2"
+		highlight_module(2, FALSE)
 	else if(module_state_3 == module_active)
 		if(istype(module_state_3, /obj/item/robot_module/sight))
 			sight_mode &= ~module_state_3:sight_mode
@@ -35,7 +35,7 @@
 		contents -= module_state_3
 		module_active = null
 		module_state_3 = null
-		inv3.icon_state = "inv3"
+		highlight_module(3, FALSE)
 	updateicon()
 
 /mob/living/silicon/robot/proc/uneq_all()
@@ -48,7 +48,7 @@
 			client.screen -= module_state_1
 		contents -= module_state_1
 		module_state_1 = null
-		inv1.icon_state = "inv1"
+		highlight_module(1, FALSE)
 	if(module_state_2)
 		if(istype(module_state_2, /obj/item/robot_module/sight))
 			sight_mode &= ~module_state_2:sight_mode
@@ -56,7 +56,7 @@
 			client.screen -= module_state_2
 		contents -= module_state_2
 		module_state_2 = null
-		inv2.icon_state = "inv2"
+		highlight_module(2, FALSE)
 	if(module_state_3)
 		if(istype(module_state_3, /obj/item/robot_module/sight))
 			sight_mode &= ~module_state_3:sight_mode
@@ -64,8 +64,19 @@
 			client.screen -= module_state_3
 		contents -= module_state_3
 		module_state_3 = null
-		inv3.icon_state = "inv3"
+		highlight_module(3, FALSE)
 	updateicon()
+
+// Highlights a module slot on the HUD and stops highlighting the others, or just stops highlighting that one.
+/mob/living/silicon/robot/proc/highlight_module(number, highlighted = TRUE)
+	var/datum/hud/robot/robot_hud = hud_used
+	if(!istype(robot_hud))
+		return
+	if(!highlighted)
+		robot_hud.module_icons[number].icon_state = "inv[number]"
+		return
+	for(var/i in 1 to length(robot_hud.module_icons))
+		robot_hud.module_icons[i].icon_state = i == number ? "inv[i] +a" : "inv[i]"
 
 /mob/living/silicon/robot/proc/activated(obj/item/O)
 	updateicon()
@@ -121,23 +132,17 @@
 	switch(module)
 		if(1)
 			if(module_active != module_state_1)
-				inv1.icon_state = "inv1 +a"
-				inv2.icon_state = "inv2"
-				inv3.icon_state = "inv3"
+				highlight_module(1)
 				module_active = module_state_1
 				return
 		if(2)
 			if(module_active != module_state_2)
-				inv1.icon_state = "inv1"
-				inv2.icon_state = "inv2 +a"
-				inv3.icon_state = "inv3"
+				highlight_module(2)
 				module_active = module_state_2
 				return
 		if(3)
 			if(module_active != module_state_3)
-				inv1.icon_state = "inv1"
-				inv2.icon_state = "inv2"
-				inv3.icon_state = "inv3 +a"
+				highlight_module(3)
 				module_active = module_state_3
 				return
 	return
@@ -149,17 +154,17 @@
 	switch(module)
 		if(1)
 			if(module_active == module_state_1)
-				inv1.icon_state = "inv1"
+				highlight_module(1, FALSE)
 				module_active = null
 				return
 		if(2)
 			if(module_active == module_state_2)
-				inv2.icon_state = "inv2"
+				highlight_module(2, FALSE)
 				module_active = null
 				return
 		if(3)
 			if(module_active == module_state_3)
-				inv3.icon_state = "inv3"
+				highlight_module(3, FALSE)
 				module_active = null
 				return
 	return

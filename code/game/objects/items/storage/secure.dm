@@ -182,7 +182,7 @@
 
 		log_attack("<font color='red'>[user.name] ([user.ckey]) attacked [M.name] ([M.ckey]) with [name] (INTENT: [uppertext(user.a_intent)])</font>")
 
-		var/t = user:zone_sel.selecting
+		var/t = user.get_target_zone()
 		if (t == "head")
 			if(ishuman(M))
 				var/mob/living/carbon/human/H = M

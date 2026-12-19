@@ -48,7 +48,7 @@
 
 	add_fingerprint(user)
 
-	if(!(user.zone_sel.selecting == ("head")) || !ishuman(M))
+	if(!(user.get_target_zone() == ("head")) || !ishuman(M))
 		return ..()
 
 	if(!(locate(/obj/machinery/optable, M.loc) && M.resting) && (!(locate(/obj/structure/table/, M.loc) && M.lying) && prob(50)))

@@ -24,7 +24,7 @@
 
 					msg_admin_attack("[M.name] ([M.ckey]) stungloved [src.name] ([src.ckey]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[M.x];Y=[M.y];Z=[M.z]'>JMP</a>)")
 
-					var/armorblock = run_armor_check(M.zone_sel.selecting, "energy")
+					var/armorblock = run_armor_check(M.get_target_zone(), "energy")
 					apply_effects(5, 5, 0, 0, 5, 0, 0, armorblock)
 					return 1
 				else
@@ -38,7 +38,7 @@
 				playsound(loc, 'sound/weapons/melee/punchmiss.ogg', 25, 1, -1)
 				visible_message(SPAN_DANGER("[M] has attempted to punch [src]!"))
 				return 0
-			var/datum/organ/external/affecting = get_organ(ran_zone(M.zone_sel.selecting))
+			var/datum/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
 			var/armor_block = run_armor_check(affecting, "melee")
 
 			if(MUTATION_HULK in M.mutations)			damage += 5
@@ -130,7 +130,7 @@
 				visible_message(SPAN_DANGER("[M] attempted to [attack_verb] [src]!"))
 				return 0
 
-			var/datum/organ/external/affecting = get_organ(ran_zone(M.zone_sel.selecting))
+			var/datum/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
 			var/armor_block = run_armor_check(affecting, "melee")
 
 			if(MUTATION_HULK in M.mutations)
@@ -155,7 +155,7 @@
 
 			if(wear_uniform)
 				wear_uniform.add_fingerprint(M)
-			var/datum/organ/external/affecting = get_organ(ran_zone(M.zone_sel.selecting))
+			var/datum/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
 
 			if(istype(r_hand, /obj/item/gun) || istype(l_hand, /obj/item/gun))
 				var/obj/item/gun/W = null

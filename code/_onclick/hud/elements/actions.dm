@@ -14,14 +14,14 @@
 	group = HUD_GROUP_HOTKEY
 
 /decl/hud_element/throw_icon/setup(atom/movable/screen/screen, datum/hud/hud)
-	hud.owner.throw_icon = screen
+	hud.throw_icon = screen
 
 /decl/hud_element/pull
 	screen_type = /atom/movable/screen/action/pull
 	group = HUD_GROUP_HOTKEY
 
 /decl/hud_element/pull/setup(atom/movable/screen/screen, datum/hud/hud)
-	hud.owner.pullin = screen
+	hud.pull_icon = screen
 
 /decl/hud_element/pull/robot
 	screen_loc = UI_BORG_PULL
@@ -31,7 +31,9 @@
 	group = HUD_GROUP_PERMANENT
 
 /decl/hud_element/internals/setup(atom/movable/screen/screen, datum/hud/hud)
-	hud.owner.internals = screen
+	if(isnotnull(hud.owner.internal)) // They may already be running on internals.
+		screen.icon_state = "internal1"
+	hud.internals_icon = screen
 
 /decl/hud_element/zone_sel
 	screen_type = /atom/movable/screen/zone_sel
@@ -41,7 +43,7 @@
 /decl/hud_element/zone_sel/setup(atom/movable/screen/screen, datum/hud/hud)
 	var/atom/movable/screen/zone_sel/zone_sel = screen
 	zone_sel.update_icon()
-	hud.owner.zone_sel = zone_sel
+	hud.zone_sel = zone_sel
 
 /decl/hud_element/zone_sel/larva
 	uses_style = FALSE

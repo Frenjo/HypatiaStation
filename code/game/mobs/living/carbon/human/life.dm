@@ -516,8 +516,7 @@
 			internal = null
 		if(internal)
 			return internal.remove_air_volume(volume_needed)
-		else if(internals)
-			internals.icon_state = "internal0"
+		update_internals_icon()
 	return null
 
 

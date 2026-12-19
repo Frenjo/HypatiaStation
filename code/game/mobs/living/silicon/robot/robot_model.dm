@@ -67,7 +67,7 @@
 	var/model_icon = model.model_icon
 	if(isnull(model_icon))
 		model_icon = lowertext(model.display_name)
-	hands?.icon_state = model_icon
+	set_hud_model_icon(model_icon)
 	feedback_inc("cyborg_[lowertext(model.display_name)]", 1)
 	updatename()
 
@@ -80,6 +80,12 @@
 		model.on_emag(src)
 
 	notify_ai(2)
+
+// Sets the icon for the robot's model on its HUD.
+/mob/living/silicon/robot/proc/set_hud_model_icon(new_icon_state)
+	var/datum/hud/robot/robot_hud = hud_used
+	if(istype(robot_hud))
+		robot_hud.model_icon.icon_state = new_icon_state
 
 /mob/living/silicon/robot/proc/choose_icon(list/model_sprites)
 	set waitfor = FALSE

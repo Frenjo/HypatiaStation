@@ -17,8 +17,8 @@
 
 	layer = MOB_LAYER
 
-	if(blind && client)
-		blind.layer = 0
+	if(client)
+		hud_used?.blind?.layer = 0
 
 	sight |= SEE_TURFS|SEE_MOBS|SEE_OBJS
 	see_in_dark = 8
@@ -27,8 +27,7 @@
 	drop_r_hand()
 	drop_l_hand()
 
-	if(healths)
-		healths.icon_state = "health6"
+	hud_used?.health_icon?.icon_state = "health6"
 
 	timeofdeath = world.time
 	if(mind)

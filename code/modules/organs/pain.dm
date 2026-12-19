@@ -1,5 +1,6 @@
 /mob/proc/flash_pain()
-	flick("pain", pain)
+	if(isnotnull(hud_used?.pain))
+		flick("pain", hud_used.pain)
 
 /mob/var/list/pain_stored = list()
 /mob/var/last_pain_message = ""

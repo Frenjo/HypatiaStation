@@ -83,5 +83,4 @@
 	else if(isnull(H.l_hand))
 		H.equip_to_slot_or_del(new /obj/item/tank/nitrogen(src), SLOT_ID_L_HAND)
 		H.internal = H.l_hand
-	spawn(20) // I hate the fact that this is necessary but I don't have the will to track down where HUD initialisation happens.
-		H.internals.icon_state = "internal1"
+	H.update_internals_icon()

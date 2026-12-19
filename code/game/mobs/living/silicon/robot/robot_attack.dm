@@ -271,7 +271,7 @@
 
 				visible_message(SPAN_DANGER("The [M.name] has electrified [src]!"))
 
-				flick("noise", flash)
+				flash_screen("noise")
 
 				make_sparks(5, TRUE, src)
 

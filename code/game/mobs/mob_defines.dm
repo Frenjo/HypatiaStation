@@ -14,47 +14,12 @@
 	//Not in use yet
 	var/obj/effect/organstructure/organStructure = null
 
-	var/atom/movable/screen/hands = null
-	var/atom/movable/screen/internals/internals = null
-	var/atom/movable/screen/i_select = null
-	var/atom/movable/screen/m_select = null
-
-	// Actions
-	var/atom/movable/screen/action/throw_icon/throw_icon = null
-	var/atom/movable/screen/action/pull/pullin = null
-
-	// Warnings
-	var/atom/movable/screen/oxygen = null
-	var/atom/movable/screen/toxin = null
-	var/atom/movable/screen/fire = null
-	var/atom/movable/screen/healths = null
-
-	var/atom/movable/screen/pressure = null
-
-	var/atom/movable/screen/bodytemp = null
-
-	var/atom/movable/screen/nutrition_icon = null
-
-	// Guns
-	var/atom/movable/screen/gun/item/item_use_icon = null
-	var/atom/movable/screen/gun/move/gun_move_icon = null
-	var/atom/movable/screen/gun/run/gun_run_icon = null
-	var/atom/movable/screen/gun/mode/gun_setting_icon = null
-
-	// Fullscreen
-	var/atom/movable/screen/blind = null
-	var/atom/movable/screen/damageoverlay = null
-	var/atom/movable/screen/flash = null
-	var/atom/movable/screen/pain = null
-
 	/*A bunch of this stuff really needs to go under their own defines instead of being globally attached to mob.
 	A variable should only be globally attached to turfs/objects/whatever, when it is in fact needed as such.
 	The current method unnecessarily clusters up the variable list, especially for humans (although rearranging won't really clean it up a lot but the difference will be noticable for other mobs).
 	I'll make some notes on where certain variable defines should probably go.
 	Changing this around would probably require a good look-over the pre-existing code.
 	*/
-	var/atom/movable/screen/zone_sel/zone_sel = null
-
 	var/use_me = TRUE //Allows all mobs to use the me verb by default, will have to manually specify they cannot
 
 	var/computer_id = null

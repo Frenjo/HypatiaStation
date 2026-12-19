@@ -28,7 +28,7 @@
 			var/mob/living/carbon/human/commando = create_commando(L.loc, is_leader)
 			commando.key = candidate.key
 			commando.internal = commando.suit_store
-			commando.internals?.icon_state = "internal1"
+			commando.update_internals_icon()
 
 			to_chat(commando, SPAN_INFO("You are an Elite Syndicate [is_leader ? "<B>LEADER</B>" : "commando"] in the service of the Syndicate."))
 			to_chat(commando, "Your current mission is: [SPAN_DANGER(mission)]")

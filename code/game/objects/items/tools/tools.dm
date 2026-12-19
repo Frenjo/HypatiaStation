@@ -92,7 +92,7 @@
 /obj/item/screwdriver/attack(mob/living/carbon/M, mob/living/carbon/user)
 	if(!istype(M))
 		return ..()
-	if(user.zone_sel.selecting != "eyes" && user.zone_sel.selecting != "head")
+	if(user.get_target_zone() != "eyes" && user.get_target_zone() != "head")
 		return ..()
 	if((MUTATION_CLUMSY in user.mutations) && prob(50))
 		M = user
@@ -402,7 +402,7 @@
 
 /obj/item/welding_torch/attack(mob/M, mob/user)
 	if(hasorgans(M))
-		var/datum/organ/external/S = M:organs_by_name[user.zone_sel.selecting]
+		var/datum/organ/external/S = M:organs_by_name[user.get_target_zone()]
 		if(!S)
 			return
 		if(!(S.status & ORGAN_ROBOT) || user.a_intent != INTENT_HELP)

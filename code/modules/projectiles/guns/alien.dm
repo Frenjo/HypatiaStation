@@ -65,7 +65,7 @@
 		Fire(A, user, params)
 
 /obj/item/spikethrower/attack(mob/living/M, mob/living/user, def_zone)
-	if(M == user && user.zone_sel.selecting == "mouth")
+	if(M == user && user.get_target_zone() == "mouth")
 		M.visible_message(SPAN_WARNING("[user] attempts without success to fit [src] into their mouth."))
 		return
 

@@ -69,7 +69,7 @@ GLOBAL_GLOBL_INIT(sent_strike_team, 0)
 				new_commando.key = pick(commandos)
 				commandos -= new_commando.key
 				new_commando.internal = new_commando.suit_store
-				new_commando.internals.icon_state = "internal1"
+				new_commando.update_internals_icon()
 
 			//So they don't forget their code or mission.
 			if(nuke_code)

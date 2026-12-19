@@ -176,7 +176,7 @@
 
 	if(isliving(target) && isliving(user))
 		if(target == user)
-			var/datum/organ/external/affecting = user.zone_sel.selecting
+			var/datum/organ/external/affecting = user.get_target_zone()
 			if(affecting == "head")
 				var/obj/item/ammo_casing/AC = loaded[1]
 				if(!load_into_chamber())

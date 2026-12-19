@@ -1,6 +1,9 @@
 /datum/hud/robot
 	layout = /decl/hud_data/robot
 
+	var/atom/movable/screen/robot/installed_model/model_icon
+	var/list/atom/movable/screen/robot/active_module/module_icons = list(null, null, null)
+
 /decl/hud_data/robot
 	icon = 'icons/hud/robot/robot.dmi'
 

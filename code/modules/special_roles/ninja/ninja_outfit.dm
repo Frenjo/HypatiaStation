@@ -26,7 +26,7 @@
 	. = ..()
 
 	user.internal = user.suit_store
-	user.internals?.icon_state = "internal1"
+	user.update_internals_icon()
 
 	var/obj/item/clothing/suit/space/ninja/ninja_suit = user.wear_suit
 	if(istype(ninja_suit))

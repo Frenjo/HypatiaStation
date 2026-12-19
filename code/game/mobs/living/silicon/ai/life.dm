@@ -73,8 +73,7 @@
 		if(aiRestorePowerRoutine)
 			restore_power()
 	else
-		blind.screen_loc = "1,1 to 15,15"
-		blind.invisibility = 0
+		hud_used?.blind?.invisibility = 0
 		sight &= ~SEE_TURFS
 		sight &= ~SEE_MOBS
 		sight &= ~SEE_OBJS
@@ -165,4 +164,4 @@
 		to_chat(src, "Alert cancelled. Power has been restored without our assistance.")
 
 	aiRestorePowerRoutine = AI_POWER_RESTORATION_OFF
-	blind.invisibility = INVISIBILITY_MAXIMUM // This, too, is a fix to issue 603.
+	hud_used?.blind?.invisibility = INVISIBILITY_MAXIMUM // This, too, is a fix to issue 603.

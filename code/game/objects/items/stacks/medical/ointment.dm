@@ -13,7 +13,7 @@
 
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		var/datum/organ/external/affecting = H.get_organ(user.zone_sel.selecting)
+		var/datum/organ/external/affecting = H.get_organ(user.get_target_zone())
 
 		if(affecting.open == 0)
 			if(!affecting.salve())

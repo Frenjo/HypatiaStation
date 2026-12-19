@@ -216,7 +216,7 @@
 	msg_admin_attack("[user.name] ([user.ckey]) attacked [target.name] ([target.ckey]) with [src.name] (INTENT: [uppertext(user.a_intent)]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)")
 
 	if(ishuman(target))
-		var/target_zone = check_zone(user.zone_sel.selecting, target)
+		var/target_zone = check_zone(user.get_target_zone(), target)
 		var/datum/organ/external/affecting = target:get_organ(target_zone)
 
 		if(!affecting)

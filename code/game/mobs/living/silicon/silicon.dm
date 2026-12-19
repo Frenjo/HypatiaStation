@@ -37,7 +37,7 @@
 		if(2)
 			take_organ_damage(10)
 			Stun(rand(1, 5))
-	flick("noise", src:flash)
+	flash_screen("noise")
 	to_chat(src, SPAN_DANGER("*BZZZT*"))
 	to_chat(src, SPAN_WARNING("Warning: Electromagnetic pulse detected."))
 	..()
@@ -87,7 +87,7 @@
 
 /mob/living/silicon/ex_act(severity)
 	if(!blinded)
-		flick("flash", flash)
+		flash_screen()
 
 	switch(severity)
 		if(1)

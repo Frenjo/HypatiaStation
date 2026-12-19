@@ -20,7 +20,7 @@
 
 	//update UI
 	var/list/icons = human_hud.adding + human_hud.other + human_hud.hotkey_buttons
-	icons.Add(user.zone_sel)
+	icons.Add(human_hud.zone_sel)
 
 	for(var/atom/movable/screen/I in icons)
 		if(I.color && I.alpha)

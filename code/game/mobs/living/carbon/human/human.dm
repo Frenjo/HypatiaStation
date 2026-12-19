@@ -92,7 +92,7 @@
 
 /mob/living/carbon/human/ex_act(severity)
 	if(!blinded)
-		flick("flash", flash)
+		flash_screen()
 
 	var/shielded = 0
 	var/b_loss = null

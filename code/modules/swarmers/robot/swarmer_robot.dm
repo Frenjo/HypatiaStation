@@ -21,7 +21,7 @@
 /mob/living/silicon/robot/swarmer/Login()
 	. = ..()
 	if(!selected_icon)
-		hands.icon_state = "swarmer"
+		set_hud_model_icon("swarmer")
 		updateicon()
 		//choose_icon(model.sprites)
 		selected_icon = TRUE

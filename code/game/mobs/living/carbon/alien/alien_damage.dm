@@ -1,6 +1,6 @@
 /mob/living/carbon/alien/ex_act(severity)
 	if(!blinded)
-		flick("flash", flash)
+		flash_screen()
 
 	var/b_loss = null
 	var/f_loss = null

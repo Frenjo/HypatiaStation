@@ -48,7 +48,7 @@
 
 //Flashing everyone
 	if(eye_safety < 1)
-		flick("e_flash", M.flash)
+		M.flash_screen("e_flash")
 		M.Stun(2)
 		M.Weaken(10)
 

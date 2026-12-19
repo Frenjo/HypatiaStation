@@ -247,13 +247,11 @@
 
 /mob/living/carbon/proc/throw_mode_off()
 	in_throw_mode = FALSE
-	if(isnotnull(throw_icon))
-		src.throw_icon.icon_state = "act_throw_off"
+	hud_used?.throw_icon?.icon_state = "act_throw_off"
 
 /mob/living/carbon/proc/throw_mode_on()
 	in_throw_mode = TRUE
-	if(isnotnull(throw_icon))
-		throw_icon.icon_state = "act_throw_on"
+	hud_used?.throw_icon?.icon_state = "act_throw_on"
 
 /mob/proc/throw_item(atom/target)
 	return

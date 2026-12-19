@@ -267,36 +267,40 @@
 
 //These are called by the on-screen buttons, adjusting what the victim can and cannot do.
 /client/proc/add_gun_icons()
-	if(isnull(usr.item_use_icon))
-		usr.item_use_icon = new /atom/movable/screen/gun/item(null)
-		usr.item_use_icon.icon_state = "no_item[target_can_click]"
-		usr.item_use_icon.name = "[target_can_click ? "Disallow" : "Allow"] Item Use"
+	var/datum/hud/hud = usr?.hud_used
+	if(isnull(hud))
+		return
 
-	if(isnull(usr.gun_move_icon))
-		usr.gun_move_icon = new /atom/movable/screen/gun/move(null)
-		usr.gun_move_icon.icon_state = "no_walk[target_can_move]"
-		usr.gun_move_icon.name = "[target_can_move ? "Disallow" : "Allow"] Walking"
+	if(isnull(hud.item_use_icon))
+		hud.item_use_icon = new /atom/movable/screen/gun/item(null)
+		hud.item_use_icon.icon_state = "no_item[target_can_click]"
+		hud.item_use_icon.name = "[target_can_click ? "Disallow" : "Allow"] Item Use"
 
-	if(target_can_move && isnull(usr.gun_run_icon))
-		usr.gun_run_icon = new /atom/movable/screen/gun/run(null)
-		usr.gun_run_icon.icon_state = "no_run[target_can_run]"
-		usr.gun_run_icon.name = "[target_can_run ? "Disallow" : "Allow"] Running"
+	if(isnull(hud.gun_move_icon))
+		hud.gun_move_icon = new /atom/movable/screen/gun/move(null)
+		hud.gun_move_icon.icon_state = "no_walk[target_can_move]"
+		hud.gun_move_icon.name = "[target_can_move ? "Disallow" : "Allow"] Walking"
 
-	screen.Add(usr.item_use_icon)
-	screen.Add(usr.gun_move_icon)
+	if(target_can_move && isnull(hud.gun_run_icon))
+		hud.gun_run_icon = new /atom/movable/screen/gun/run(null)
+		hud.gun_run_icon.icon_state = "no_run[target_can_run]"
+		hud.gun_run_icon.name = "[target_can_run ? "Disallow" : "Allow"] Running"
+
+	screen.Add(hud.item_use_icon)
+	screen.Add(hud.gun_move_icon)
 	if(target_can_move)
-		screen.Add(usr.gun_run_icon)
+		screen.Add(hud.gun_run_icon)
 
 /client/proc/remove_gun_icons()
-	if(isnull(usr))
+	var/datum/hud/hud = usr?.hud_used
+	if(isnull(hud))
 		return 1 // Runtime prevention on N00k agents spawning with SMG
-	screen.Remove(usr.item_use_icon)
-	screen.Remove(usr.gun_move_icon)
-	if(target_can_move)
-		screen.Remove(usr.gun_run_icon)
-	qdel(usr.gun_move_icon)
-	qdel(usr.item_use_icon)
-	qdel(usr.gun_run_icon)
+	screen.Remove(hud.item_use_icon)
+	screen.Remove(hud.gun_move_icon)
+	screen.Remove(hud.gun_run_icon)
+	QDEL_NULL(hud.gun_move_icon)
+	QDEL_NULL(hud.item_use_icon)
+	QDEL_NULL(hud.gun_run_icon)
 
 /client/verb/ToggleGunMode()
 	set hidden = TRUE
@@ -310,26 +314,31 @@
 		for(var/obj/item/gun/G in usr)
 			G.stop_aim()
 		remove_gun_icons()
-	usr.gun_setting_icon?.icon_state = "gun[gun_mode]"
+	usr.hud_used?.gun_setting_icon?.icon_state = "gun[gun_mode]"
 
 /client/verb/AllowTargetMove()
 	set hidden = TRUE
+
+	var/datum/hud/hud = usr.hud_used
 
 	//Changing client's permissions
 	target_can_move = !target_can_move
 	if(target_can_move)
 		to_chat(usr, "Target may now walk.")
-		usr.gun_run_icon = new /atom/movable/screen/gun/run(null)	//adding icon for running permission
-		screen.Add(usr.gun_run_icon)
+		if(isnotnull(hud))
+			hud.gun_run_icon = new /atom/movable/screen/gun/run(null)	//adding icon for running permission
+			screen.Add(hud.gun_run_icon)
 	else
 		to_chat(usr, "Target may no longer move.")
 		target_can_run = FALSE
-		qdel(usr.gun_run_icon)	//no need for icon for running permission
+		if(isnotnull(hud))
+			screen.Remove(hud.gun_run_icon)	//no need for icon for running permission
+			QDEL_NULL(hud.gun_run_icon)
 
 	//Updating walking permission button
-	if(isnotnull(usr.gun_move_icon))
-		usr.gun_move_icon.icon_state = "no_walk[target_can_move]"
-		usr.gun_move_icon.name = "[target_can_move ? "Disallow" : "Allow"] Walking"
+	if(isnotnull(hud?.gun_move_icon))
+		hud.gun_move_icon.icon_state = "no_walk[target_can_move]"
+		hud.gun_move_icon.name = "[target_can_move ? "Disallow" : "Allow"] Walking"
 
 	//Handling change for all the guns on client
 	for(var/obj/item/gun/G in usr)
@@ -347,6 +356,8 @@
 /client/verb/AllowTargetRun()
 	set hidden = TRUE
 
+	var/datum/hud/hud = usr.hud_used
+
 	//Changing client's permissions
 	target_can_run = !target_can_run
 	if(target_can_run)
@@ -355,9 +366,9 @@
 		to_chat(usr, "Target may no longer run.")
 
 	//Updating running permission button
-	if(isnotnull(usr.gun_run_icon))
-		usr.gun_run_icon.icon_state = "no_run[target_can_run]"
-		usr.gun_run_icon.name = "[target_can_run ? "Disallow" : "Allow"] Running"
+	if(isnotnull(hud?.gun_run_icon))
+		hud.gun_run_icon.icon_state = "no_run[target_can_run]"
+		hud.gun_run_icon.name = "[target_can_run ? "Disallow" : "Allow"] Running"
 
 	//Handling change for all the guns on client
 	for(var/obj/item/gun/G in usr)
@@ -372,6 +383,8 @@
 /client/verb/AllowTargetClick()
 	set hidden = TRUE
 
+	var/datum/hud/hud = usr.hud_used
+
 	//Changing client's permissions
 	target_can_click = !target_can_click
 	if(target_can_click)
@@ -379,9 +392,9 @@
 	else
 		to_chat(usr, "Target may no longer use items.")
 
-	if(isnotnull(usr.item_use_icon))
-		usr.item_use_icon.icon_state = "no_item[target_can_click]"
-		usr.item_use_icon.name = "[target_can_click ? "Disallow" : "Allow"] Item Use"
+	if(isnotnull(hud?.item_use_icon))
+		hud.item_use_icon.icon_state = "no_item[target_can_click]"
+		hud.item_use_icon.name = "[target_can_click ? "Disallow" : "Allow"] Item Use"
 
 	//Handling change for all the guns on client
 	for(var/obj/item/gun/G in usr)

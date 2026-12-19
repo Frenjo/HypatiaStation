@@ -456,7 +456,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		if(/decl/special_role/death_commando)//Leaves them at late-join spawn.
 			new_character.equip_outfit(/decl/hierarchy/outfit/death_commando/standard)
 			new_character.internal = new_character.suit_store
-			new_character.internals.icon_state = "internal1"
+			new_character.update_internals_icon()
 
 		else // They may also be a cyborg or AI.
 			switch(new_character.mind.assigned_job?.type)

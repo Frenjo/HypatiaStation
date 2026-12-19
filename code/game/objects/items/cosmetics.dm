@@ -73,7 +73,7 @@
 
 //you can wipe off lipstick with paper!
 /obj/item/paper/attack(mob/living/carbon/M, mob/living/carbon/user)
-	if(user.zone_sel.selecting == "mouth")
+	if(user.get_target_zone() == "mouth")
 		if(!ismob(M))
 			return
 

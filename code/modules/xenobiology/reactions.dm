@@ -79,7 +79,7 @@
 
 	for(var/mob/living/carbon/human/M in viewers(get_turf_loc(holder.my_atom), null))
 		if(M:eyecheck() <= 0)
-			flick("e_flash", M.flash)
+			M.flash_screen("e_flash")
 
 	for(var/i in 1 to 5)
 		var/chosen = pick(critters)
@@ -108,7 +108,7 @@
 
 	for(var/mob/living/carbon/human/M in viewers(location, null))
 		if(M.eyecheck() <= 0)
-			flick("e_flash", M.flash)
+			M.flash_screen("e_flash")
 
 	for(var/i in 1 to (4 + rand(1, 2)))
 		var/chosen = pick(borks)
@@ -435,7 +435,7 @@
 		var/list/flashers = list()
 		for(var/mob/living/carbon/human/M in viewers(TO, null))
 			if(M:eyecheck() <= 0)
-				flick("e_flash", M.flash)
+				M.flash_screen("e_flash")
 				flashers += M
 
 		var/y_distance = TO.y - FROM.y
@@ -495,7 +495,7 @@
 
 	for(var/mob/living/carbon/human/M in viewers(get_turf_loc(holder.my_atom), null))
 		if(M:eyecheck() <= 0)
-			flick("e_flash", M.flash)
+			M.flash_screen("e_flash")
 
 	for(var/i in 1 to created_volume)
 		var/chosen = pick(critters)
@@ -520,7 +520,7 @@
 
 	for(var/mob/living/carbon/human/M in viewers(get_turf_loc(holder.my_atom), null))
 		if(M:eyecheck() <= 0)
-			flick("e_flash", M.flash)
+			M.flash_screen("e_flash")
 
 	for(var/i in 1 to (created_volume + rand(1, 2)))
 		var/chosen = pick(borks)

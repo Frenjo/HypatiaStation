@@ -286,7 +286,7 @@
 
 /mob/living/simple/ex_act(severity)
 	if(!blinded)
-		flick("flash", flash)
+		flash_screen()
 	switch(severity)
 		if(1.0)
 			adjustBruteLoss(500)

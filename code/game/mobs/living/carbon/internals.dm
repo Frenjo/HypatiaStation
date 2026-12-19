@@ -1,3 +1,7 @@
+// Shows on the HUD whether the mob is running on internals.
+/mob/living/carbon/proc/update_internals_icon()
+	hud_used?.internals_icon?.icon_state = "internal[isnotnull(internal) ? 1 : 0]"
+
 /mob/living/carbon/ui_toggle_internals()
 	if(iscarbon(usr))
 		var/mob/living/carbon/C = usr
@@ -5,7 +9,7 @@
 			if(isnotnull(C.internal))
 				C.internal = null
 				to_chat(C, SPAN_NOTICE("No longer running on internals."))
-				C.internals?.icon_state = "internal0"
+				C.update_internals_icon()
 				return
 
 			if(!istype(C.wear_mask, /obj/item/clothing/mask))
@@ -81,6 +85,6 @@
 				C.internal = slots_to_check[best]
 
 			if(isnotnull(C.internal))
-				C.internals?.icon_state = "internal1"
+				C.update_internals_icon()
 			else
 				to_chat(C, SPAN_NOTICE("You don't have a[breathes == /decl/xgm_gas/oxygen ? "n oxygen" : addtext(" ", breathes)] tank."))

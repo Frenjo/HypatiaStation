@@ -36,7 +36,7 @@
 	)
 	target.equip_to_slot(magichead, SLOT_ID_WEAR_MASK)
 
-	flick("e_flash", target.flash)
+	target.flash_screen("e_flash")
 
 //item used by the horsehead spell
 /obj/item/clothing/mask/horsehead/magic

@@ -174,9 +174,8 @@
 			update_hair()	//rebuild hair
 			update_inv_ears()
 		if(internal)
-			if(internals)
-				internals.icon_state = "internal0"
 			internal = null
+			update_internals_icon()
 		update_inv_wear_mask()
 	else if(W == id_store)
 		id_store = null
@@ -720,8 +719,7 @@ It can still be worn/put on as normal.
 			if (target.internal)
 				target.internal.add_fingerprint(source)
 				target.internal = null
-				if (target.internals)
-					target.internals.icon_state = "internal0"
+				target.update_internals_icon()
 			else
 				if(!istype(target.wear_mask, /obj/item/clothing/mask))
 					return
@@ -735,8 +733,7 @@ It can still be worn/put on as normal.
 					if(target.internal)
 						target.visible_message("[target] is now running on internals.")
 						target.internal.add_fingerprint(source)
-						if(target.internals)
-							target.internals.icon_state = "internal1"
+						target.update_internals_icon()
 	if(slot_to_process)
 		if(strip_item) //Stripping an item from the mob
 			var/obj/item/W = strip_item
