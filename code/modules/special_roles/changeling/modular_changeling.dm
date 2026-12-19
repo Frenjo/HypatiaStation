@@ -1,183 +1,4 @@
-// READ: Don't use the apostrophe in name or desc. Causes script errors.
-
-var/list/powers = subtypesof(/datum/power/changeling) //needed for the badmin verb for now
-var/list/datum/power/changeling/powerinstances = list()
-
-/datum/power			//Could be used by other antags too
-	var/name = "Power"
-	var/desc = "Placeholder"
-	var/helptext = ""
-	var/isVerb = 1 // Is it an active power, or passive?
-	var/verbpath // Path to a verb that contains the effects.
-
-/datum/power/changeling
-	var/allowduringlesserform = 0
-	var/genomecost = 500000 // Cost for the changling to evolve this power.
-
-/datum/power/changeling/absorb_dna
-	name = "Absorb DNA"
-	desc = "Permits us to syphon the DNA from a human. They become one with us, and we become stronger."
-	genomecost = 0
-	verbpath = /mob/proc/changeling_absorb_dna
-
-/datum/power/changeling/transform
-	name = "Transform"
-	desc = "We take on the apperance and voice of one we have absorbed."
-	genomecost = 0
-	verbpath = /mob/proc/changeling_transform
-
-/datum/power/changeling/fakedeath
-	name = "Regenerative Stasis"
-	desc = "We become weakened to a death-like state, where we will rise again from death."
-	helptext = "Can be used before or after death. Duration varies greatly."
-	genomecost = 0
-	allowduringlesserform = 1
-	verbpath = /mob/proc/changeling_fakedeath
-
-// Hivemind
-
-/datum/power/changeling/hive_upload
-	name = "Hive Channel"
-	desc = "We can channel a DNA into the airwaves, allowing our fellow changelings to absorb it and transform into it as if they acquired the DNA themselves."
-	helptext = "Allows other changelings to absorb the DNA you channel from the airwaves. Will not help them towards their absorb objectives."
-	genomecost = 0
-	verbpath = /mob/proc/changeling_hiveupload
-
-/datum/power/changeling/hive_download
-	name = "Hive Absorb"
-	desc = "We can absorb a single DNA from the airwaves, allowing us to use more disguises with help from our fellow changelings."
-	helptext = "Allows you to absorb a single DNA and use it. Does not count towards your absorb objective."
-	genomecost = 0
-	verbpath = /mob/proc/changeling_hivedownload
-
-/datum/power/changeling/lesser_form
-	name = "Lesser Form"
-	desc = "We debase ourselves and become lesser.  We become a monkey."
-	genomecost = 1
-	verbpath = /mob/proc/changeling_lesser_form
-
-/datum/power/changeling/deaf_sting
-	name = "Deaf Sting"
-	desc = "We silently sting a human, completely deafening them for a short time."
-	genomecost = 1
-	allowduringlesserform = 1
-	verbpath = /mob/proc/changeling_deaf_sting
-
-/datum/power/changeling/blind_sting
-	name = "Blind Sting"
-	desc = "We silently sting a human, completely blinding them for a short time."
-	genomecost = 2
-	allowduringlesserform = 1
-	verbpath = /mob/proc/changeling_blind_sting
-
-/datum/power/changeling/silence_sting
-	name = "Silence Sting"
-	desc = "We silently sting a human, completely silencing them for a short time."
-	helptext = "Does not provide a warning to a victim that they have been stung, until they try to speak and cannot."
-	genomecost = 2
-	allowduringlesserform = 1
-	verbpath = /mob/proc/changeling_silence_sting
-
-/datum/power/changeling/mimicvoice
-	name = "Mimic Voice"
-	desc = "We shape our vocal glands to sound like a desired voice."
-	helptext = "Will turn your voice into the name that you enter. We must constantly expend chemicals to maintain our form like this"
-	genomecost = 3
-	verbpath = /mob/proc/changeling_mimicvoice
-
-/datum/power/changeling/extractdna
-	name = "Extract DNA"
-	desc = "We stealthily sting a target and extract the DNA from them."
-	helptext = "Will give you the DNA of your target, allowing you to transform into them. Does not count towards absorb objectives."
-	genomecost = 4
-	allowduringlesserform = 1
-	verbpath = /mob/proc/changeling_extract_dna_sting
-
-/datum/power/changeling/transformation_sting
-	name = "Transformation Sting"
-	desc = "We silently sting a human, injecting a retrovirus that forces them to transform into another."
-	helptext = "Does not provide a warning to others. The victim will transform much like a changeling would."
-	genomecost = 3
-	verbpath = /mob/proc/changeling_transformation_sting
-
-/datum/power/changeling/paralysis_sting
-	name = "Paralysis Sting"
-	desc = "We silently sting a human, paralyzing them for a short time."
-	genomecost = 3
-	verbpath = /mob/proc/changeling_paralysis_sting
-
-/datum/power/changeling/LSDSting
-	name = "Hallucination Sting"
-	desc = "We evolve the ability to sting a target with a powerful hallunicationary chemical."
-	helptext = "The target does not notice they have been stung.  The effect occurs after 30 to 60 seconds."
-	genomecost = 3
-	verbpath = /mob/proc/changeling_lsdsting
-
-/datum/power/changeling/DeathSting
-	name = "Death Sting"
-	desc = "We silently sting a human, filling him with potent chemicals. His rapid death is all but assured."
-	genomecost = 10
-	verbpath = /mob/proc/changeling_deathsting
-
-///datum/power/changeling/unfat_sting
-//	name = "Unfat Sting"
-//	desc = "We silently sting a human, forcing them to rapidly metabolize their fat."
-//	genomecost = 1
-//	verbpath = /mob/proc/changeling_unfat_sting
-
-/datum/power/changeling/boost_range
-	name = "Boost Range"
-	desc = "We evolve the ability to shoot our stingers at humans, with some preperation."
-	genomecost = 2
-	allowduringlesserform = 1
-	verbpath = /mob/proc/changeling_boost_range
-
-/datum/power/changeling/Epinephrine
-	name = "Epinephrine sacs"
-	desc = "We evolve additional sacs of adrenaline throughout our body."
-	helptext = "Gives the ability to instantly recover from stuns.  High chemical cost."
-	genomecost = 4
-	verbpath = /mob/proc/changeling_unstun
-
-/datum/power/changeling/ChemicalSynth
-	name = "Rapid Chemical-Synthesis"
-	desc = "We evolve new pathways for producing our necessary chemicals, permitting us to naturally create them faster."
-	helptext = "Doubles the rate at which we naturally recharge chemicals."
-	genomecost = 4
-	isVerb = 0
-	verbpath = /mob/proc/changeling_fastchemical
-/*
-/datum/power/changeling/AdvChemicalSynth
-	name = "Advanced Chemical-Synthesis"
-	desc = "We evolve new pathways for producing our necessary chemicals, permitting us to naturally create them faster."
-	helptext = "Doubles the rate at which we naturally recharge chemicals."
-	genomecost = 8
-	isVerb = 0
-	verbpath = /mob/proc/changeling_fastchemical
-*/
-/datum/power/changeling/EngorgedGlands
-	name = "Engorged Chemical Glands"
-	desc = "Our chemical glands swell, permitting us to store more chemicals inside of them."
-	helptext = "Allows us to store an extra 25 units of chemicals."
-	genomecost = 4
-	isVerb = 0
-	verbpath = /mob/proc/changeling_engorgedglands
-
-/datum/power/changeling/DigitalCamoflague
-	name = "Digital Camoflauge"
-	desc = "We evolve the ability to distort our form and proprtions, defeating common altgorthms used to detect lifeforms on cameras."
-	helptext = "We cannot be tracked by camera while using this skill.  However, humans looking at us will find us.. uncanny.  We must constantly expend chemicals to maintain our form like this."
-	genomecost = 3
-	allowduringlesserform = 1
-	verbpath = /mob/proc/changeling_digitalcamo
-
-/datum/power/changeling/rapidregeneration
-	name = "Rapid Regeneration"
-	desc = "We evolve the ability to rapidly regenerate, negating the need for stasis."
-	helptext = "Heals a moderate amount of damage every tick."
-	genomecost = 8
-	verbpath = /mob/proc/changeling_rapidregen
-
+// READ: Don't use the apostrophe in a power's name, desc or helptext. Causes script errors.
 
 // Modularchangling, totally stolen from the new player panel.  YAYY
 /datum/changeling/proc/EvolutionMenu()//The new one
@@ -187,10 +8,6 @@ var/list/datum/power/changeling/powerinstances = list()
 	if(!usr || !usr.mind || !usr.mind.changeling)
 		return
 	src = usr.mind.changeling
-
-	if(!length(powerinstances))
-		for(var/P in powers)
-			powerinstances += new P()
 
 	var/dat = "<html><head><title>Changling Evolution Menu</title></head>"
 
@@ -402,7 +219,7 @@ var/list/datum/power/changeling/powerinstances = list()
 		<table width='560' align='center' cellspacing='0' cellpadding='5' id='maintable_data'>"}
 
 	var/i = 1
-	for_no_type_check(var/datum/power/changeling/P, powerinstances)
+	for_no_type_check(var/decl/changeling_power/P, get_changeling_powers())
 		var/ownsthis = 0
 
 		if(P in purchasedpowers)
@@ -422,7 +239,7 @@ var/list/datum/power/changeling/powerinstances = list()
 					<a id='link[i]'
 					onmouseover='expand("item[i]","[P.name]","[P.desc]","[P.helptext]","[P]",[ownsthis])'
 					>
-					<b id='search[i]'>Evolve [P] - Cost: [ownsthis ? "Purchased" : P.genomecost]</b>
+					<b id='search[i]'>Evolve [P] - Cost: [ownsthis ? "Purchased" : P.genome_cost]</b>
 					</a>
 					<br><span id='item[i]'></span>
 				</td>
@@ -464,35 +281,29 @@ var/list/datum/power/changeling/powerinstances = list()
 		call(/datum/changeling/proc/EvolutionMenu)()
 
 
-/datum/changeling/proc/purchasePower(datum/mind/M, Pname, remake_verbs = 1)
-	if(!M || !M.changeling)
+/datum/changeling/proc/purchasePower(datum/mind/M, Pname, remake_verbs = TRUE)
+	if(isnull(M?.changeling))
 		return
 
-	var/datum/power/changeling/Thepower = Pname
-
-	for_no_type_check(var/datum/power/changeling/P, powerinstances)
-		//to_world("[P] - [Pname] = [P.name == Pname ? "True" : "False"]")
+	var/decl/changeling_power/power = null
+	for_no_type_check(var/decl/changeling_power/P, get_changeling_powers())
 		if(P.name == Pname)
-			Thepower = P
+			power = P
 			break
 
-	if(Thepower == null)
+	if(isnull(power))
 		to_chat(M.current, "This is awkward.  Changeling power purchase failed, please report this bug to a coder!")
 		return
-
-	if(Thepower in purchasedpowers)
+	if(power in purchasedpowers)
 		to_chat(M.current, "We have already evolved this ability!")
 		return
-
-	if(geneticpoints < Thepower.genomecost)
+	if(geneticpoints < power.genome_cost)
 		to_chat(M.current, "We cannot evolve this... yet.  We must acquire more DNA.")
 		return
 
-	geneticpoints -= Thepower.genomecost
+	geneticpoints -= power.genome_cost
 
-	purchasedpowers += Thepower
-
-	if(!Thepower.isVerb && Thepower.verbpath)
-		call(M.current, Thepower.verbpath)()
-	else if(remake_verbs)
+	purchasedpowers.Add(power)
+	power.on_gain(src)
+	if(isnotnull(power.verb_path) && remake_verbs)
 		M.current.make_changeling()

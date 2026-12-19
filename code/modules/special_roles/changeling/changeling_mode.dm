@@ -63,7 +63,7 @@ var/list/possible_changeling_IDs = list(
 	return 0*/
 
 /datum/changeling //stores changeling powers, changeling recharge thingie, changeling absorbed DNA and changeling ID (for changeling hivemind)
-	var/list/absorbed_dna = list()
+	var/list/datum/dna/absorbed_dna = list()
 	var/absorbedcount = 0
 	var/chem_charges = 20
 	var/chem_recharge_rate = 0.5
@@ -73,7 +73,7 @@ var/list/possible_changeling_IDs = list(
 	var/geneticdamage = 0
 	var/isabsorbing = 0
 	var/geneticpoints = 5
-	var/purchasedpowers = list()
+	var/list/decl/changeling_power/purchasedpowers = list()
 	var/mimicing = ""
 
 /datum/changeling/New(gender = FEMALE)
@@ -101,3 +101,16 @@ var/list/possible_changeling_IDs = list(
 			chosen_dna = DNA
 			break
 	return chosen_dna
+
+// Asks the provided user which of our DNA to use.
+/datum/changeling/proc/choose_dna(mob/user)
+	RETURN_TYPE(/datum/dna)
+
+	var/list/names = list()
+	for_no_type_check(var/datum/dna/dna, absorbed_dna)
+		names.Add("[dna.real_name]")
+
+	var/chosen_name = input(user, "Select the target DNA: ", "Target DNA", null) as null | anything in names
+	if(!chosen_name)
+		return null
+	return GetDNA(chosen_name)
