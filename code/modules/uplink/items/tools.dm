@@ -13,7 +13,7 @@
 
 /decl/hierarchy/uplink_item/tools/space_suit
 	name = "Space Suit"
-	path = /obj/item/storage/box/syndie_kit/space
+	path = /obj/item/box/syndie_kit/space
 	cost = 3
 	stat_code = "SS"
 

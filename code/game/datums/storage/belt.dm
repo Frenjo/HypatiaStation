@@ -93,7 +93,7 @@
 
 /datum/storage/belt/archaeology
 	can_hold = list(
-		/obj/item/storage/box/samplebags,
+		/obj/item/box/samplebags,
 		/obj/item/core_sampler,
 		/obj/item/beacon_locator,
 		/obj/item/radio/beacon,
@@ -112,6 +112,6 @@
 		/obj/item/anodevice,
 		/obj/item/clothing/glasses,
 		/obj/item/wrench,
-		/obj/item/storage/box/excavation,
+		/obj/item/box/excavation,
 		/obj/item/anobattery
 	)

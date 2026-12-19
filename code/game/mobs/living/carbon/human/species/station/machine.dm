@@ -39,4 +39,4 @@
 	has_appendix = FALSE
 	synthetic_emotes = TRUE
 
-	survival_kit = /obj/item/storage/box/survival/machine
+	survival_kit = /obj/item/box/survival/machine

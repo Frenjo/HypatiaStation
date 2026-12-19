@@ -12,7 +12,7 @@
 	l_ear = /obj/item/radio/headset/syndicate
 
 	backpack_contents = list(
-		/obj/item/storage/box/survival/engineer = 1,
+		/obj/item/box/survival/engineer = 1,
 		/obj/item/reagent_holder/pill/cyanide = 1,
 		/obj/item/ammo_magazine/a12mm = 2
 	)

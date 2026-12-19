@@ -129,11 +129,11 @@
 /area/station/crew/bar)
 "adp" = (
 /obj/structure/table,
-/obj/item/storage/box/gloves{
+/obj/item/box/gloves{
 	pixel_x = 3;
 	pixel_y = 4
 	},
-/obj/item/storage/box/masks,
+/obj/item/box/masks,
 /turf/open/floor/tiled/dark,
 /area/station/medical/morgue)
 "adr" = (
@@ -1385,7 +1385,7 @@
 	dir = 8
 	},
 /obj/structure/table,
-/obj/item/storage/firstaid/adv{
+/obj/item/firstaid/adv{
 	pixel_x = 2;
 	pixel_y = 2
 	},
@@ -2718,7 +2718,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/disposalpipe/segment,
-/obj/item/storage/fancy/donut_box,
+/obj/item/fancy/donut_box,
 /obj/effect/decal/floor/coloured/red/full,
 /turf/open/floor/tiled/grey,
 /area/station/security/main)
@@ -3024,7 +3024,7 @@
 /obj/machinery/camera{
 	c_tag = "Bridge East"
 	},
-/obj/item/storage/fancy/donut_box,
+/obj/item/fancy/donut_box,
 /obj/structure/noticeboard{
 	pixel_y = 27
 	},
@@ -3654,7 +3654,7 @@
 	icon_state = "pipe-c"
 	},
 /obj/structure/table,
-/obj/item/storage/firstaid/regular,
+/obj/item/firstaid/regular,
 /turf/open/floor/tiled/grey,
 /area/station/engineering/storage)
 "bry" = (
@@ -4633,7 +4633,7 @@
 /area/station/security/lobby)
 "bHU" = (
 /obj/structure/table/woodentable,
-/obj/item/storage/fancy/donut_box,
+/obj/item/fancy/donut_box,
 /turf/open/floor/carpet,
 /area/station/command/office/captain)
 "bHV" = (
@@ -4738,11 +4738,11 @@
 /area/external/prison/control)
 "bJf" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/radiation{
+/obj/item/firstaid/radiation{
 	pixel_x = 2;
 	pixel_y = 6
 	},
-/obj/item/storage/firstaid/radiation{
+/obj/item/firstaid/radiation{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -6016,7 +6016,7 @@
 /area/station/security/brig)
 "cdg" = (
 /obj/structure/table,
-/obj/item/storage/box/cups,
+/obj/item/box/cups,
 /obj/effect/decal/floor/coloured/light_green{
 	dir = 8
 	},
@@ -6416,8 +6416,8 @@
 /turf/open/floor/tiled/grey,
 /area/station/security/main)
 "cjI" = (
-/obj/item/storage/box/lights/mixed,
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /obj/machinery/light_switch{
 	pixel_y = 28
 	},
@@ -9181,7 +9181,7 @@
 	dir = 8
 	},
 /obj/structure/table,
-/obj/item/storage/box/bodybags{
+/obj/item/box/bodybags{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -9939,15 +9939,15 @@
 /area/station/medical/cloning)
 "dvL" = (
 /obj/structure/table,
-/obj/item/storage/box/beakers{
+/obj/item/box/beakers{
 	pixel_x = 6;
 	pixel_y = 6
 	},
-/obj/item/storage/box/syringes{
+/obj/item/box/syringes{
 	pixel_x = 3;
 	pixel_y = 4
 	},
-/obj/item/storage/box/cdeathalarm_kit,
+/obj/item/box/cdeathalarm_kit,
 /obj/effect/decal/floor/coloured/green/full,
 /turf/open/floor/tiled/white,
 /area/station/medical/main_storage)
@@ -10629,11 +10629,11 @@
 /area/station/command/office/captain)
 "dJe" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/o2{
+/obj/item/firstaid/o2{
 	pixel_x = 2;
 	pixel_y = 6
 	},
-/obj/item/storage/firstaid/o2{
+/obj/item/firstaid/o2{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -11477,15 +11477,15 @@
 /area/station/security/detective)
 "dXD" = (
 /obj/structure/table,
-/obj/item/storage/box/circuits{
+/obj/item/box/circuits{
 	pixel_x = 6;
 	pixel_y = 6
 	},
-/obj/item/storage/box/circuits{
+/obj/item/box/circuits{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/circuits,
+/obj/item/box/circuits,
 /obj/effect/decal/floor/coloured/light_purple{
 	dir = 1
 	},
@@ -11542,11 +11542,11 @@
 /area/station/crew/hydroponics)
 "dYy" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/fire{
+/obj/item/firstaid/fire{
 	pixel_x = 2;
 	pixel_y = 6
 	},
-/obj/item/storage/firstaid/fire{
+/obj/item/firstaid/fire{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -11897,7 +11897,7 @@
 /obj/structure/rack{
 	dir = 1
 	},
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /obj/effect/random_spawner/tool,
 /turf/open/floor/plating/metal,
 /area/station/maintenance/aft/starboard_central)
@@ -12639,12 +12639,12 @@
 /area/station/cargo/bay/warehouse)
 "exL" = (
 /obj/structure/rack,
-/obj/item/storage/box/seccarts{
+/obj/item/box/seccarts{
 	pixel_x = 3;
 	pixel_y = 2
 	},
-/obj/item/storage/box/handcuffs,
-/obj/item/storage/box/flashbangs{
+/obj/item/box/handcuffs,
+/obj/item/box/flashbangs{
 	pixel_x = -2;
 	pixel_y = -2
 	},
@@ -13243,7 +13243,7 @@
 /area/station/command/bridge)
 "eGF" = (
 /obj/structure/table/woodentable,
-/obj/item/storage/fancy/cigarettes{
+/obj/item/fancy/cigarettes{
 	pixel_y = 2
 	},
 /obj/item/lighter{
@@ -15274,11 +15274,11 @@
 /area/station/maintenance/central)
 "fvk" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/toxin{
+/obj/item/firstaid/toxin{
 	pixel_x = 2;
 	pixel_y = 6
 	},
-/obj/item/storage/firstaid/toxin{
+/obj/item/firstaid/toxin{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -15354,7 +15354,7 @@
 /area/station/medical/virology)
 "fws" = (
 /obj/structure/table,
-/obj/item/storage/box/beakers{
+/obj/item/box/beakers{
 	pixel_x = 2;
 	pixel_y = 2
 	},
@@ -15474,7 +15474,7 @@
 	pixel_y = -27
 	},
 /obj/structure/table,
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = 6;
 	pixel_y = -5
 	},
@@ -15698,7 +15698,7 @@
 /obj/item/clothing/gloves/black,
 /obj/item/clothing/gloves/black,
 /obj/item/crowbar,
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /turf/open/floor/tiled/grey,
 /area/station/engineering/storage)
 "fDr" = (
@@ -15875,7 +15875,7 @@
 /obj/machinery/light/small{
 	dir = 8
 	},
-/obj/item/storage/box/bodybags{
+/obj/item/box/bodybags{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -15975,7 +15975,7 @@
 	pixel_x = 5;
 	pixel_y = 29
 	},
-/obj/item/storage/box/monkeycubes,
+/obj/item/box/monkeycubes,
 /obj/effect/decal/floor/coloured/light_green{
 	dir = 5
 	},
@@ -16289,11 +16289,11 @@
 /area/station/medical/chemistry)
 "fMG" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = 2;
 	pixel_y = 6
 	},
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -16455,7 +16455,7 @@
 /area/station/research/telescience)
 "fOF" = (
 /obj/structure/table,
-/obj/item/storage/box/disks{
+/obj/item/box/disks{
 	pixel_x = 2;
 	pixel_y = 2
 	},
@@ -16989,11 +16989,11 @@
 /area/station/cargo/bay)
 "fXj" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/adv{
+/obj/item/firstaid/adv{
 	pixel_x = 2;
 	pixel_y = 6
 	},
-/obj/item/storage/firstaid/adv{
+/obj/item/firstaid/adv{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -17639,8 +17639,8 @@
 /area/station/medical/surgery/one)
 "gjq" = (
 /obj/structure/table,
-/obj/item/storage/fancy/vials,
-/obj/item/storage/fancy/vials,
+/obj/item/fancy/vials,
+/obj/item/fancy/vials,
 /obj/effect/decal/floor/coloured/light_green{
 	dir = 4
 	},
@@ -17868,7 +17868,7 @@
 	name = "Station Intercom (General)";
 	pixel_y = -29
 	},
-/obj/item/storage/box/matches,
+/obj/item/box/matches,
 /obj/item/clothing/mask/cigarette/cigar,
 /obj/item/reagent_holder/food/drinks/flask{
 	pixel_x = 8
@@ -18573,7 +18573,7 @@
 /obj/structure/stool/bed/chair{
 	dir = 1
 	},
-/obj/item/storage/fancy/cigarettes,
+/obj/item/fancy/cigarettes,
 /turf/open/floor/plating/metal,
 /area/station/maintenance/aft/starboard_central)
 "gyq" = (
@@ -19585,7 +19585,7 @@
 /area/station/command/teleporter)
 "gQH" = (
 /obj/structure/table,
-/obj/item/storage/box/evidence,
+/obj/item/box/evidence,
 /obj/machinery/light,
 /obj/machinery/camera{
 	c_tag = "Detective South";
@@ -20404,7 +20404,7 @@
 "hgX" = (
 /obj/structure/table,
 /obj/item/bodybag/cryo,
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -20442,7 +20442,7 @@
 /area/station/hallway/primary/fore)
 "hhy" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/purple,
+/obj/item/firstaid/purple,
 /turf/open/floor{
 	icon_state = "whitecorner"
 	},
@@ -22398,8 +22398,8 @@
 "hQD" = (
 /obj/item/legcuffs/beartrap,
 /obj/item/legcuffs/beartrap,
-/obj/item/storage/box/mousetraps,
-/obj/item/storage/box/mousetraps,
+/obj/item/box/mousetraps,
+/obj/item/box/mousetraps,
 /turf/open/floor/tiled/grey,
 /area/station/crew/custodial)
 "hQE" = (
@@ -23779,11 +23779,11 @@
 /area/station/security/main)
 "ipd" = (
 /obj/structure/table,
-/obj/item/storage/box/beakers{
+/obj/item/box/beakers{
 	pixel_x = 2;
 	pixel_y = 2
 	},
-/obj/item/storage/box/syringes,
+/obj/item/box/syringes,
 /obj/item/hand_labeler,
 /obj/effect/decal/floor/coloured/light_green{
 	dir = 8
@@ -25120,15 +25120,15 @@
 /obj/structure/table/reinforced{
 	icon_state = "table"
 	},
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -26137,7 +26137,7 @@
 /turf/open/floor/plating/metal,
 /area/station/maintenance/aft/starboard_central)
 "jaK" = (
-/obj/item/storage/fancy/donut_box,
+/obj/item/fancy/donut_box,
 /obj/structure/table/woodentable,
 /turf/open/floor/wood,
 /area/station/command/bridge/meeting_room)
@@ -27452,7 +27452,7 @@
 	pixel_y = -32
 	},
 /obj/structure/table,
-/obj/item/storage/firstaid/purple,
+/obj/item/firstaid/purple,
 /obj/item/reagent_holder/spray/cleaner{
 	desc = "Someone has crossed out the Space from Space Cleaner and written in Surgery. 'Do not remove under punishment of death!!!' is scrawled on the back.";
 	name = "surgery cleaner"
@@ -29279,7 +29279,7 @@
 	pixel_x = -4;
 	pixel_y = -3
 	},
-/obj/item/storage/firstaid/o2{
+/obj/item/firstaid/o2{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -29348,7 +29348,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/item/storage/box/evidence,
+/obj/item/box/evidence,
 /obj/machinery/air_alarm{
 	dir = 4;
 	name = "west bump";
@@ -30350,7 +30350,7 @@
 /obj/item/clothing/mask/breath,
 /obj/item/flashlight,
 /obj/item/flashlight,
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /obj/machinery/light/small/emergency{
 	dir = 1
 	},
@@ -30474,7 +30474,7 @@
 /area/station/engineering/hallway/main)
 "kEu" = (
 /obj/structure/table,
-/obj/item/storage/box/syringes,
+/obj/item/box/syringes,
 /obj/item/bodybag/cryo{
 	pixel_x = 5
 	},
@@ -30549,11 +30549,11 @@
 /area/station/hallway/secondary/arrivals)
 "kGv" = (
 /obj/structure/table,
-/obj/item/storage/box/rxglasses{
+/obj/item/box/rxglasses{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/bodybags{
+/obj/item/box/bodybags{
 	pixel_x = -1;
 	pixel_y = -2
 	},
@@ -31658,7 +31658,7 @@
 	pixel_x = 2;
 	pixel_y = 6
 	},
-/obj/item/storage/box/syringes,
+/obj/item/box/syringes,
 /obj/item/clothing/glasses/science{
 	pixel_y = 1
 	},
@@ -33058,7 +33058,7 @@
 /turf/open/floor/linoleum,
 /area/station/security/detective)
 "lEE" = (
-/obj/item/storage/box/flashbangs,
+/obj/item/box/flashbangs,
 /obj/machinery/light_switch{
 	pixel_x = -23
 	},
@@ -33938,7 +33938,7 @@
 /obj/item/clothing/mask/breath,
 /obj/item/flashlight,
 /obj/item/flashlight,
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /turf/open/floor/plating/metal,
 /area/station/storage/emergency/port)
 "lTh" = (
@@ -34709,7 +34709,7 @@
 	on = 1
 	},
 /obj/structure/table,
-/obj/item/storage/box/cups,
+/obj/item/box/cups,
 /turf/open/floor/tiled/cafeteria,
 /area/station/research/breakroom)
 "mid" = (
@@ -37927,7 +37927,7 @@
 /area/station/hallway/secondary/arrivals)
 "nno" = (
 /obj/structure/rack,
-/obj/item/storage/box/trackimp,
+/obj/item/box/trackimp,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -37982,7 +37982,7 @@
 /area/station/hallway/primary/aft)
 "nol" = (
 /obj/structure/table,
-/obj/item/storage/box/monkeycubes,
+/obj/item/box/monkeycubes,
 /obj/effect/decal/floor/coloured/light_green{
 	dir = 8
 	},
@@ -38625,11 +38625,11 @@
 /turf/open/floor/reinforced/vacuum,
 /area/station/engineering/engine/thermoelectric)
 "nye" = (
-/obj/item/storage/box/gloves{
+/obj/item/box/gloves{
 	pixel_x = 3;
 	pixel_y = 4
 	},
-/obj/item/storage/box/masks,
+/obj/item/box/masks,
 /obj/structure/table,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
@@ -39472,7 +39472,7 @@
 /area/station/security/post/arrivals)
 "nOt" = (
 /obj/structure/rack,
-/obj/item/storage/box/chemimp{
+/obj/item/box/chemimp{
 	pixel_x = 4;
 	pixel_y = 3
 	},
@@ -42448,11 +42448,11 @@
 /area/station/security/post/arrivals)
 "oSC" = (
 /obj/structure/table,
-/obj/item/storage/box/gloves{
+/obj/item/box/gloves{
 	pixel_x = 3;
 	pixel_y = 4
 	},
-/obj/item/storage/box/masks,
+/obj/item/box/masks,
 /obj/item/reagent_holder/spray/cleaner,
 /obj/item/reagent_holder/spray/cleaner,
 /obj/effect/decal/floor/coloured/green/full,
@@ -43784,7 +43784,7 @@
 /obj/structure/sign/biohazard{
 	pixel_x = -32
 	},
-/obj/item/storage/firstaid/regular,
+/obj/item/firstaid/regular,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/open/floor/tiled/grey,
 /area/station/command/gateway)
@@ -44156,7 +44156,7 @@
 /area/station/medical/surgery/two)
 "puJ" = (
 /obj/structure/table,
-/obj/item/storage/box/syringes,
+/obj/item/box/syringes,
 /obj/item/fire_extinguisher/mini,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -44592,7 +44592,7 @@
 /obj/structure/table/reinforced,
 /obj/machinery/computer/skills,
 /obj/item/lighter/zippo,
-/obj/item/storage/fancy/cigarettes,
+/obj/item/fancy/cigarettes,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -45365,10 +45365,10 @@
 /area/station/research/toxins/mixing)
 "pRl" = (
 /obj/structure/table,
-/obj/item/storage/box/monkeycubes,
-/obj/item/storage/box/monkeycubes,
-/obj/item/storage/box/monkeycubes,
-/obj/item/storage/box/monkeycubes,
+/obj/item/box/monkeycubes,
+/obj/item/box/monkeycubes,
+/obj/item/box/monkeycubes,
+/obj/item/box/monkeycubes,
 /obj/effect/decal/floor/coloured/light_green/full,
 /turf/open/floor/tiled/white,
 /area/station/research/xenobiology)
@@ -46445,8 +46445,8 @@
 /area/station/medical/virology)
 "qlA" = (
 /obj/structure/table,
-/obj/item/storage/box/lights/mixed,
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /obj/structure/extinguisher_cabinet{
 	dir = 4;
 	pixel_x = 26
@@ -46782,11 +46782,11 @@
 	network = list("SS13","Medical")
 	},
 /obj/structure/table,
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -47922,11 +47922,11 @@
 /area/station/medical/virology)
 "qMr" = (
 /obj/structure/rack,
-/obj/item/storage/box/bodybags{
+/obj/item/box/bodybags{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/rxglasses,
+/obj/item/box/rxglasses,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/decal/floor/coloured/green/full,
 /turf/open/floor/tiled/white,
@@ -48640,7 +48640,7 @@
 /area/station/engineering/engine/supermatter)
 "qXZ" = (
 /obj/structure/table,
-/obj/item/storage/box/rxglasses,
+/obj/item/box/rxglasses,
 /obj/effect/decal/floor/coloured/light_blue{
 	dir = 8
 	},
@@ -49768,7 +49768,7 @@
 /area/station/storage/tools/primary)
 "rqm" = (
 /obj/structure/table,
-/obj/item/storage/box/cups,
+/obj/item/box/cups,
 /turf/open/floor/tiled/cafeteria,
 /area/station/medical/break_room)
 "rqN" = (
@@ -51331,7 +51331,7 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/storage/firstaid/regular,
+/obj/item/firstaid/regular,
 /obj/structure/table/reinforced{
 	icon_state = "table"
 	},
@@ -54889,7 +54889,7 @@
 "tlX" = (
 /obj/structure/table/woodentable,
 /obj/item/ashtray/bronze,
-/obj/item/storage/fancy/cigarettes/dromedaryco,
+/obj/item/fancy/cigarettes/dromedaryco,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/open/floor/carpet,
 /area/station/security/detective)
@@ -54948,11 +54948,11 @@
 	},
 /obj/item/clothing/head/chefhat,
 /obj/item/clothing/under/rank/chef,
-/obj/item/storage/box/mousetraps{
+/obj/item/box/mousetraps{
 	pixel_x = 5;
 	pixel_y = 5
 	},
-/obj/item/storage/box/mousetraps,
+/obj/item/box/mousetraps,
 /obj/item/clothing/under/waiter,
 /obj/item/clothing/under/waiter,
 /obj/item/clothing/under/sundress,
@@ -55896,7 +55896,7 @@
 /area/station/medical/virology)
 "tCy" = (
 /obj/structure/table,
-/obj/item/storage/box/cups,
+/obj/item/box/cups,
 /obj/effect/decal/floor/coloured/light_red/corner{
 	dir = 4
 	},
@@ -57461,11 +57461,11 @@
 /obj/structure/closet/secure/medical/medicine{
 	name = "medical emergencies closet"
 	},
-/obj/item/storage/box/bodybags{
+/obj/item/box/bodybags{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/syringes,
+/obj/item/box/syringes,
 /obj/structure/cable/orange{
 	icon_state = "4-8"
 	},
@@ -58939,7 +58939,7 @@
 	},
 /obj/machinery/light,
 /obj/structure/table,
-/obj/item/storage/firstaid/purple,
+/obj/item/firstaid/purple,
 /obj/item/reagent_holder/spray/cleaner{
 	desc = "Someone has crossed out the Space from Space Cleaner and written in Surgery. 'Do not remove under punishment of death!!!' is scrawled on the back.";
 	name = "surgery cleaner"
@@ -59429,10 +59429,10 @@
 /area/station/medical/treatment)
 "uSX" = (
 /obj/structure/table,
-/obj/item/storage/box/monkeycubes/stokcubes,
-/obj/item/storage/box/monkeycubes/neaeracubes,
-/obj/item/storage/box/monkeycubes/farwacubes,
-/obj/item/storage/box/monkeycubes,
+/obj/item/box/monkeycubes/stokcubes,
+/obj/item/box/monkeycubes/neaeracubes,
+/obj/item/box/monkeycubes/farwacubes,
+/obj/item/box/monkeycubes,
 /obj/effect/decal/floor/coloured/light_blue{
 	dir = 4
 	},
@@ -59693,11 +59693,11 @@
 	dir = 8
 	},
 /obj/structure/table,
-/obj/item/storage/firstaid/radiation{
+/obj/item/firstaid/radiation{
 	pixel_x = 2;
 	pixel_y = 3
 	},
-/obj/item/storage/firstaid/o2{
+/obj/item/firstaid/o2{
 	pixel_x = -2;
 	pixel_y = 1
 	},
@@ -60003,8 +60003,8 @@
 /area/station/research/hallway)
 "vfw" = (
 /obj/structure/table,
-/obj/item/storage/fancy/crayons,
-/obj/item/storage/fancy/crayons,
+/obj/item/fancy/crayons,
+/obj/item/fancy/crayons,
 /obj/machinery/status_display{
 	layer = 4;
 	pixel_y = -32
@@ -61025,10 +61025,10 @@
 /turf/open/floor/plating/metal,
 /area/external/prison/cell_block/A)
 "vAX" = (
-/obj/item/storage/box,
+/obj/item/box,
 /obj/structure/table,
-/obj/item/storage/box,
-/obj/item/storage/box,
+/obj/item/box,
+/obj/item/box,
 /obj/item/radio/intercom{
 	dir = 1;
 	name = "Station Intercom (General)";
@@ -62167,11 +62167,11 @@
 /area/station/engineering/hallway/main)
 "vVJ" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/fire{
+/obj/item/firstaid/fire{
 	pixel_x = 2;
 	pixel_y = 3
 	},
-/obj/item/storage/firstaid/toxin{
+/obj/item/firstaid/toxin{
 	pixel_x = -2;
 	pixel_y = 1
 	},
@@ -64501,11 +64501,11 @@
 /area/station/crew/bar)
 "wLO" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = 2;
 	pixel_y = 3
 	},
-/obj/item/storage/firstaid/adv{
+/obj/item/firstaid/adv{
 	pixel_x = -2;
 	pixel_y = 1
 	},
@@ -65237,15 +65237,15 @@
 /area/station/engineering/atmospherics)
 "wZf" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	empty = 1;
 	name = "First-Aid (empty)"
 	},
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	empty = 1;
 	name = "First-Aid (empty)"
 	},
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	empty = 1;
 	name = "First-Aid (empty)"
 	},
@@ -65372,7 +65372,7 @@
 /area/station/crew/locker_room)
 "xaz" = (
 /obj/structure/table,
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -65529,7 +65529,7 @@
 /area/station/medical/main)
 "xec" = (
 /obj/structure/table,
-/obj/item/storage/box/bodybags{
+/obj/item/box/bodybags{
 	pixel_x = -1;
 	pixel_y = -2
 	},
@@ -65609,7 +65609,7 @@
 /area/station/crew/theatre)
 "xeF" = (
 /obj/structure/table,
-/obj/item/storage/box/beakers,
+/obj/item/box/beakers,
 /obj/effect/decal/floor/coloured/light_yellow{
 	dir = 8
 	},
@@ -67033,7 +67033,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/item/storage/firstaid/regular,
+/obj/item/firstaid/regular,
 /obj/structure/table/reinforced{
 	icon_state = "table"
 	},
@@ -67091,11 +67091,11 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/storage/box/PDAs{
+/obj/item/box/PDAs{
 	pixel_x = 4;
 	pixel_y = 4
 	},
-/obj/item/storage/box/ids,
+/obj/item/box/ids,
 /obj/structure/table/reinforced{
 	icon_state = "table"
 	},
@@ -68621,7 +68621,7 @@
 	pixel_x = -2;
 	pixel_y = 5
 	},
-/obj/item/storage/fancy/crayons,
+/obj/item/fancy/crayons,
 /turf/open/floor/linoleum,
 /area/station/crew/chapel/office)
 "ygW" = (

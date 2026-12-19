@@ -11,7 +11,7 @@
  * The contents of these should have a vaguely standardised ordering (where applicable).
  *	Health Analysers -> Autoinjectors -> Syringes -> Anything Else.
  */
-/obj/item/storage/firstaid
+/obj/item/firstaid
 	name = "first aid kit"
 	desc = "It's an emergency medical kit for those serious boo-boos."
 	icon = 'icons/obj/storage/firstaid.dmi'
@@ -19,17 +19,19 @@
 	throw_speed = 2
 	throw_range = 8
 
+	storage_type = /datum/storage
+
 	var/list/possible_icon_states = null
 	var/empty = FALSE
 
-/obj/item/storage/firstaid/New()
+/obj/item/firstaid/New()
 	if(possible_icon_states)
 		icon_state = pick(possible_icon_states)
 	if(empty)
 		starts_with = null
 	. = ..()
 
-/obj/item/storage/firstaid/regular
+/obj/item/firstaid/regular
 	starts_with = list(
 		/obj/item/health_analyser,
 		/obj/item/reagent_holder/hypospray/autoinjector,
@@ -37,7 +39,7 @@
 		/obj/item/stack/medical/ointment = 2
 	)
 
-/obj/item/storage/firstaid/fire
+/obj/item/firstaid/fire
 	name = "fire first aid kit"
 	desc = "It's an emergency medical kit for when the toxins lab <i>-spontaneously-</i> burns down."
 	icon_state = "fire"
@@ -51,7 +53,7 @@
 		/obj/item/reagent_holder/pill/kelotane = 2 // Replaced ointment with these since they actually work --Errorage
 	)
 
-/obj/item/storage/firstaid/toxin
+/obj/item/firstaid/toxin
 	name = "toxin first aid kit"
 	desc = "Used to treat when you have a high amount of toxins in your body."
 	icon_state = "toxin"
@@ -64,7 +66,7 @@
 		/obj/item/reagent_holder/pill/antitox = 3
 	)
 
-/obj/item/storage/firstaid/o2
+/obj/item/firstaid/o2
 	name = "oxygen deprivation first aid kit"
 	desc = "A box full of oxygen goodies."
 	icon_state = "oxygen"
@@ -77,7 +79,7 @@
 		/obj/item/reagent_holder/pill/dexalin = 4
 	)
 
-/obj/item/storage/firstaid/adv
+/obj/item/firstaid/adv
 	name = "advanced first aid kit"
 	desc = "Contains advanced medical treatments."
 	icon_state = "advanced"
@@ -91,7 +93,7 @@
 	)
 
 // Added radiation first aid kit since there was an unused sprite for it. -Frenjo
-/obj/item/storage/firstaid/radiation
+/obj/item/firstaid/radiation
 	name = "radiation first aid kit"
 	desc = "Used to treat high amounts of radiation."
 	icon_state = "radiation"
@@ -109,7 +111,7 @@
 	)
 
 // Added a purple first aid kit containing surgery stuff, and redid sprite. -Frenjo
-/obj/item/storage/firstaid/purple
+/obj/item/firstaid/purple
 	name = "surgical first aid kit"
 	desc = "Used to carry around surgical tools with you, so it's not really a first aid kit."
 	icon_state = "purple"

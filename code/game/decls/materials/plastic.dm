@@ -21,10 +21,10 @@
 /decl/material/cardboard/generate_recipes()
 	. = ..()
 	. += list(
-		new /datum/stack_recipe("box", /obj/item/storage/box),
-		new /datum/stack_recipe("light tubes", /obj/item/storage/box/lights/tubes),
-		new /datum/stack_recipe("light bulbs", /obj/item/storage/box/lights/bulbs),
-		new /datum/stack_recipe("mouse traps", /obj/item/storage/box/mousetraps),
+		new /datum/stack_recipe("box", /obj/item/box),
+		new /datum/stack_recipe("light tubes", /obj/item/box/lights/tubes),
+		new /datum/stack_recipe("light bulbs", /obj/item/box/lights/bulbs),
+		new /datum/stack_recipe("mouse traps", /obj/item/box/mousetraps),
 		new /datum/stack_recipe("cardborg suit", /obj/item/clothing/suit/cardborg, 3),
 		new /datum/stack_recipe("cardborg helmet", /obj/item/clothing/head/cardborg),
 		new /datum/stack_recipe("pizza box", /obj/item/pizzabox),

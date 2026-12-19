@@ -105,7 +105,7 @@
 	return M?.get_log_html()
 
 
-/obj/item/storage/box/mechabeacons
+/obj/item/box/mechabeacons
 	name = "Exosuit Tracking Beacons"
 
 	starts_with = list(

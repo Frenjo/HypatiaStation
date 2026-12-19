@@ -99,8 +99,8 @@
 		/obj/item/multitool,
 		/obj/item/multitool,
 
-		/obj/item/storage/box/circuits,
-		/obj/item/storage/box/circuits
+		/obj/item/box/circuits,
+		/obj/item/box/circuits
 	)
 
 /*

@@ -25,7 +25,7 @@
 	has_appendix = FALSE
 	contamination_immune = TRUE
 
-	survival_kit = /obj/item/storage/box/survival/plasmalin
+	survival_kit = /obj/item/box/survival/plasmalin
 
 /decl/species/plasmalin/equip_default_clothing(mob/living/carbon/human/H)
 	H.equip_to_slot_or_del(new /obj/item/clothing/under/plasmalin(H), SLOT_ID_WEAR_UNIFORM)

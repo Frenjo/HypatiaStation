@@ -153,7 +153,7 @@
 /obj/item/grenade/chemical/cleaner,
 /obj/item/grenade/chemical/cleaner,
 /obj/item/reagent_holder/glass/bucket,
-/obj/item/storage/box,
+/obj/item/box,
 /obj/item/tank/emergency/oxygen/double,
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
@@ -368,8 +368,8 @@
 /area/centcom/rescue_shuttle/one)
 "bn" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/fire,
-/obj/item/storage/firstaid/fire{
+/obj/item/firstaid/fire,
+/obj/item/firstaid/fire{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -383,10 +383,10 @@
 /area/shuttle/transport/centcom)
 "bp" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = 2
 	},
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -530,7 +530,7 @@
 /area/centcom/specops)
 "bR" = (
 /obj/structure/table/reinforced,
-/obj/item/storage/box/flashbangs,
+/obj/item/box/flashbangs,
 /obj/item/flash,
 /obj/item/melee/baton,
 /obj/item/handcuffs,
@@ -633,7 +633,7 @@
 /area/shuttle/administration/centcom)
 "ck" = (
 /obj/structure/table,
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -739,11 +739,11 @@
 /area/shuttle/syndicate/elite/mothership)
 "cE" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/toxin{
+/obj/item/firstaid/toxin{
 	pixel_x = -2;
 	pixel_y = 4
 	},
-/obj/item/storage/firstaid/toxin,
+/obj/item/firstaid/toxin,
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/one)
 "cF" = (
@@ -1152,7 +1152,7 @@
 /area/centcom/specops)
 "eg" = (
 /obj/structure/rack,
-/obj/item/storage/fancy/crayons,
+/obj/item/fancy/crayons,
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/holding)
 "ej" = (
@@ -1360,7 +1360,7 @@
 /area/special/holodeck/source/empty_court)
 "eZ" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/adv{
+/obj/item/firstaid/adv{
 	pixel_x = 2;
 	pixel_y = 2
 	},
@@ -2728,16 +2728,16 @@
 /area/shuttle/vox/start)
 "mc" = (
 /obj/structure/table/reinforced,
-/obj/item/storage/box,
-/obj/item/storage/box,
-/obj/item/storage/box,
-/obj/item/storage/box,
-/obj/item/storage/box,
-/obj/item/storage/box,
-/obj/item/storage/box,
-/obj/item/storage/box,
-/obj/item/storage/box,
-/obj/item/storage/box,
+/obj/item/box,
+/obj/item/box,
+/obj/item/box,
+/obj/item/box,
+/obj/item/box,
+/obj/item/box,
+/obj/item/box,
+/obj/item/box,
+/obj/item/box,
+/obj/item/box,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "md" = (
@@ -2936,8 +2936,8 @@
 /area/shuttle/syndicate/mercenary/start)
 "ng" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/fire,
-/obj/item/storage/firstaid/fire{
+/obj/item/firstaid/fire,
+/obj/item/firstaid/fire{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -3293,23 +3293,23 @@
 /turf/open/floor/plating/metal/shuttle,
 /area/shuttle/syndicate/mercenary/start)
 "oI" = (
-/obj/item/storage/box/bodybags,
-/obj/item/storage/firstaid/o2,
-/obj/item/storage/firstaid/regular,
+/obj/item/box/bodybags,
+/obj/item/firstaid/o2,
+/obj/item/firstaid/regular,
 /obj/item/flash,
 /obj/item/clothing/glasses/hud/health,
 /obj/item/clothing/glasses/hud/health,
 /obj/item/clothing/glasses/hud/health,
 /obj/item/flash,
-/obj/item/storage/firstaid/regular,
-/obj/item/storage/firstaid/regular,
+/obj/item/firstaid/regular,
+/obj/item/firstaid/regular,
 /obj/item/pill_bottle/antitox,
 /obj/item/pill_bottle/kelotane,
 /obj/item/pill_bottle/kelotane,
 /obj/item/pill_bottle/antitox,
 /obj/item/pill_bottle/kelotane,
-/obj/item/storage/firstaid/adv,
-/obj/item/storage/firstaid/adv,
+/obj/item/firstaid/adv,
+/obj/item/firstaid/adv,
 /obj/structure/table/reinforced,
 /obj/effect/decal/floor/industrial/vault,
 /obj/machinery/light,
@@ -3333,7 +3333,7 @@
 /obj/item/reagent_holder/hypospray/preloaded,
 /obj/item/reagent_holder/hypospray/preloaded,
 /obj/item/reagent_holder/hypospray/preloaded,
-/obj/item/storage/box/syringes,
+/obj/item/box/syringes,
 /obj/item/flash,
 /obj/item/flash,
 /turf/open/floor/tiled/dark,
@@ -3496,7 +3496,7 @@
 /area/centcom/living)
 "ps" = (
 /obj/structure/table,
-/obj/item/storage/box/handcuffs,
+/obj/item/box/handcuffs,
 /obj/item/flash,
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/two)
@@ -3943,19 +3943,19 @@
 /turf/closed/wall/shuttle/corner/exterior/white/nw,
 /area/centcom/rescue_shuttle/one)
 "ry" = (
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -4348,10 +4348,10 @@
 /area/special/alien)
 "tu" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = 2
 	},
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -4438,11 +4438,11 @@
 /area/centcom/rescue_shuttle/two)
 "tV" = (
 /obj/structure/closet/crate/medical,
-/obj/item/storage/firstaid/fire,
-/obj/item/storage/firstaid/o2,
-/obj/item/storage/firstaid/regular,
-/obj/item/storage/firstaid/toxin,
-/obj/item/storage/firstaid/adv,
+/obj/item/firstaid/fire,
+/obj/item/firstaid/o2,
+/obj/item/firstaid/regular,
+/obj/item/firstaid/toxin,
+/obj/item/firstaid/adv,
 /obj/machinery/light/small{
 	dir = 4
 	},
@@ -4478,7 +4478,7 @@
 /area/shuttle/escape/centcom)
 "uf" = (
 /obj/structure/table/woodentable,
-/obj/item/storage/box/donkpockets,
+/obj/item/box/donkpockets,
 /turf/open/floor/tiled/cafeteria,
 /area/enemy/wizard_station)
 "ug" = (
@@ -4954,7 +4954,7 @@
 /area/centcom/shuttle_dock/supply)
 "wn" = (
 /obj/structure/table/reinforced,
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /obj/item/flash,
 /obj/item/mop,
 /obj/item/reagent_holder/spray/cleaner,
@@ -5064,7 +5064,7 @@
 /obj/item/reagent_holder/food/drinks/cans/beer,
 /obj/item/reagent_holder/food/drinks/cans/beer,
 /obj/item/lighter/zippo,
-/obj/item/storage/fancy/cigarettes,
+/obj/item/fancy/cigarettes,
 /obj/machinery/light{
 	dir = 1
 	},
@@ -5307,7 +5307,7 @@
 /area/centcom)
 "xS" = (
 /obj/item/pickaxe,
-/obj/item/storage/firstaid/toxin,
+/obj/item/firstaid/toxin,
 /obj/structure/window/basic{
 	dir = 1
 	},
@@ -5669,7 +5669,7 @@
 "zK" = (
 /obj/structure/rack,
 /obj/item/storage/secure/briefcase,
-/obj/item/storage/fancy/cigarettes,
+/obj/item/fancy/cigarettes,
 /obj/item/lighter/zippo,
 /obj/item/belt/utility,
 /obj/item/satchel,
@@ -6348,11 +6348,11 @@
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
 "Df" = (
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = 2;
 	pixel_y = 6
 	},
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -6626,11 +6626,11 @@
 /area/centcom/control)
 "Eh" = (
 /obj/structure/table,
-/obj/item/storage/box/bodybags{
+/obj/item/box/bodybags{
 	pixel_x = 5;
 	pixel_y = 3
 	},
-/obj/item/storage/firstaid/adv{
+/obj/item/firstaid/adv{
 	pixel_x = 2;
 	pixel_y = 2
 	},
@@ -6758,23 +6758,23 @@
 /area/centcom/living)
 "EQ" = (
 /obj/structure/table/reinforced,
-/obj/item/storage/box/bodybags,
-/obj/item/storage/firstaid/o2,
-/obj/item/storage/firstaid/regular,
+/obj/item/box/bodybags,
+/obj/item/firstaid/o2,
+/obj/item/firstaid/regular,
 /obj/item/flash,
 /obj/item/clothing/glasses/hud/health,
 /obj/item/clothing/glasses/hud/health,
 /obj/item/clothing/glasses/hud/health,
 /obj/item/flash,
-/obj/item/storage/firstaid/regular,
-/obj/item/storage/firstaid/regular,
+/obj/item/firstaid/regular,
+/obj/item/firstaid/regular,
 /obj/item/pill_bottle/antitox,
 /obj/item/pill_bottle/kelotane,
 /obj/item/pill_bottle/kelotane,
 /obj/item/pill_bottle/antitox,
 /obj/item/pill_bottle/kelotane,
-/obj/item/storage/firstaid/adv,
-/obj/item/storage/firstaid/adv,
+/obj/item/firstaid/adv,
+/obj/item/firstaid/adv,
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
@@ -6809,7 +6809,7 @@
 /area/shuttle/vox/start)
 "EZ" = (
 /obj/structure/table,
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -6817,11 +6817,11 @@
 /area/enemy/syndicate/mothership)
 "Fb" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/toxin{
+/obj/item/firstaid/toxin{
 	pixel_x = -2;
 	pixel_y = 4
 	},
-/obj/item/storage/firstaid/toxin,
+/obj/item/firstaid/toxin,
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/two)
 "Fe" = (
@@ -7099,11 +7099,11 @@
 	},
 /area/special/holodeck/source/theatre)
 "Gk" = (
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = 2;
 	pixel_y = 6
 	},
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = -2;
 	pixel_y = 4
 	},
@@ -7112,7 +7112,7 @@
 /area/centcom/rescue_shuttle/one)
 "Gr" = (
 /obj/structure/table,
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -7345,13 +7345,13 @@
 /area/centcom/specops)
 "HD" = (
 /obj/structure/table/reinforced,
-/obj/item/storage/box/flashbangs,
-/obj/item/storage/box/handcuffs,
+/obj/item/box/flashbangs,
+/obj/item/box/handcuffs,
 /obj/item/flash,
 /obj/item/clothing/glasses/sunglasses/sechud,
 /obj/item/clothing/glasses/sunglasses/sechud,
 /obj/item/clothing/glasses/sunglasses/sechud,
-/obj/item/storage/box/handcuffs,
+/obj/item/box/handcuffs,
 /obj/item/clothing/glasses/night,
 /obj/item/clothing/glasses/night,
 /obj/item/clothing/glasses/night,
@@ -8492,8 +8492,8 @@
 /area/special/holodeck/source/beach)
 "Ng" = (
 /obj/structure/rack,
-/obj/item/storage/box/flashbangs,
-/obj/item/storage/box/flashbangs,
+/obj/item/box/flashbangs,
+/obj/item/box/flashbangs,
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
@@ -8750,7 +8750,7 @@
 "Oq" = (
 /obj/item/scalpel,
 /obj/item/stack/cable_coil,
-/obj/item/storage/firstaid/regular,
+/obj/item/firstaid/regular,
 /obj/structure/window/basic{
 	dir = 1
 	},
@@ -8903,7 +8903,7 @@
 /area/centcom/shuttle_dock/emergency)
 "Pe" = (
 /obj/structure/table,
-/obj/item/storage/box/handcuffs,
+/obj/item/box/handcuffs,
 /obj/item/flash,
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/one)
@@ -9788,7 +9788,7 @@
 /turf/open/floor/tiled/grey,
 /area/centcom/solitary)
 "Tk" = (
-/obj/item/storage/fancy/cigarettes,
+/obj/item/fancy/cigarettes,
 /obj/structure/table/reinforced,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/administration/centcom)
@@ -9876,7 +9876,7 @@
 /obj/item/reagent_holder/food/drinks/cans/beer,
 /obj/item/reagent_holder/food/drinks/cans/beer,
 /obj/item/lighter/zippo,
-/obj/item/storage/fancy/cigarettes,
+/obj/item/fancy/cigarettes,
 /turf/open/floor{
 	icon_state = "redbluefull"
 	},
@@ -10670,7 +10670,7 @@
 /area/enemy/syndicate/mothership)
 "XY" = (
 /obj/structure/table,
-/obj/item/storage/box/handcuffs,
+/obj/item/box/handcuffs,
 /turf/open/floor{
 	icon_state = "redyellowfull"
 	},
@@ -10885,19 +10885,19 @@
 /area/special/holodeck/source/beach)
 "YU" = (
 /obj/structure/table,
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},

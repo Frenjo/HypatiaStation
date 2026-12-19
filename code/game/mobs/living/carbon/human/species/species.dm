@@ -100,7 +100,7 @@
 	var/speech_sound_chance = 0	// The percentage chance of one playing each time.
 
 	// For species with custom survival kits, defaults to the standard kit.
-	var/survival_kit = /obj/item/storage/box/survival
+	var/survival_kit = /obj/item/box/survival
 
 	// Bump vars
 	var/bump_flag = HUMAN		// What are we considered to be when bumped?

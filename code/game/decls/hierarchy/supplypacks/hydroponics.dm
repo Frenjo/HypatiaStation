@@ -3,28 +3,28 @@
 
 /decl/hierarchy/supply_pack/hydroponics/monkey
 	name = "Monkey crate"
-	contains = list(/obj/item/storage/box/monkeycubes)
+	contains = list(/obj/item/box/monkeycubes)
 	cost = 20
 	containertype = /obj/structure/closet/crate/freezer
 	containername = "monkey crate"
 
 /decl/hierarchy/supply_pack/hydroponics/farwa
 	name = "Farwa crate"
-	contains = list(/obj/item/storage/box/monkeycubes/farwacubes)
+	contains = list(/obj/item/box/monkeycubes/farwacubes)
 	cost = 30
 	containertype = /obj/structure/closet/crate/freezer
 	containername = "farwa crate"
 
 /decl/hierarchy/supply_pack/hydroponics/skrell
 	name = "Neaera crate"
-	contains = list(/obj/item/storage/box/monkeycubes/neaeracubes)
+	contains = list(/obj/item/box/monkeycubes/neaeracubes)
 	cost = 30
 	containertype = /obj/structure/closet/crate/freezer
 	containername = "neaera crate"
 
 /decl/hierarchy/supply_pack/hydroponics/stok
 	name = "Stok crate"
-	contains = list(/obj/item/storage/box/monkeycubes/stokcubes)
+	contains = list(/obj/item/box/monkeycubes/stokcubes)
 	cost = 30
 	containertype = /obj/structure/closet/crate/freezer
 	containername = "stok crate"

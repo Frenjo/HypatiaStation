@@ -141,8 +141,8 @@
 	name = "emergency rations"
 
 	starts_with = list(
-		/obj/item/storage/box/donkpockets,
-		/obj/item/storage/box/donkpockets
+		/obj/item/box/donkpockets,
+		/obj/item/box/donkpockets
 	)
 
 /*

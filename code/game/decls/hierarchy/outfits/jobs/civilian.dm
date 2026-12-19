@@ -18,7 +18,7 @@
 
 	uniform = /obj/item/clothing/under/rank/bartender
 
-	backpack_contents = list(/obj/item/storage/box/survival/bartender = 1)
+	backpack_contents = list(/obj/item/box/survival/bartender = 1)
 
 	pda_type = /obj/item/pda/bar
 
@@ -69,7 +69,7 @@
 		/obj/item/bikehorn,
 		/obj/item/stamp/clown,
 		/obj/item/toy/crayon/rainbow,
-		/obj/item/storage/fancy/crayons,
+		/obj/item/fancy/crayons,
 		/obj/item/toy/waterflower
 	)
 

@@ -370,7 +370,7 @@
 			SPAN_WARNING("You invade [M]'s personal space, thrusting [src] into their face insistently. You are the law.")
 		)
 
-/obj/item/storage/box/holobadge
+/obj/item/box/holobadge
 	name = "holobadge box"
 	desc = "A box claiming to contain holobadges."
 

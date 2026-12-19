@@ -69,7 +69,7 @@
 	l_pocket = /obj/item/lighter/zippo
 
 	backpack_contents = list(
-		/obj/item/storage/box/evidence,
+		/obj/item/box/evidence,
 		/obj/item/detective_scanner
 	)
 	implants = list(/obj/item/implant/mindshield)
@@ -116,7 +116,7 @@
 
 	l_ear = /obj/item/radio/headset/sec_para
 
-	l_hand = /obj/item/storage/firstaid/regular
+	l_hand = /obj/item/firstaid/regular
 
 	implants = list(/obj/item/implant/mindshield)
 

@@ -399,7 +399,7 @@
 "hI" = (/obj/structure/grille,/obj/structure/window/reinforced{dir = 8},/obj/structure/window/reinforced{dir = 4},/turf/open/floor/plating/metal/airless,/area/away_mission/arrivalblock)
 "hJ" = (/obj/effect/decal/floor/coloured/red{dir = 8},/turf/open/floor/airless,/area/away_mission/arrivalblock)
 "hK" = (/obj/structure/stool/bed/chair{dir = 4},/turf/open/floor/airless,/area/away_mission/arrivalblock)
-"hL" = (/obj/structure/table,/obj/item/storage/fancy/donut_box,/turf/open/floor/airless,/area/away_mission/arrivalblock)
+"hL" = (/obj/structure/table,/obj/item/fancy/donut_box,/turf/open/floor/airless,/area/away_mission/arrivalblock)
 "hM" = (/obj/structure/table,/obj/item/handcuffs,/obj/item/flash,/turf/open/floor/airless,/area/away_mission/arrivalblock)
 "hN" = (/obj/effect/decal/floor/coloured/red{dir = 4},/turf/open/floor/airless,/area/away_mission/arrivalblock)
 "hO" = (/obj/structure/stool/bed,/obj/item/bedsheet/blue,/obj/effect/decal/remains/human,/turf/open/floor,/area/away_mission/midblock)

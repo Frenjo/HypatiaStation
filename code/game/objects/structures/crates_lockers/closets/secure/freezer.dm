@@ -73,8 +73,8 @@
 		/obj/item/reagent_holder/food/drinks/soymilk,
 		/obj/item/reagent_holder/food/drinks/soymilk,
 		/obj/item/reagent_holder/food/drinks/soymilk,
-		/obj/item/storage/fancy/egg_box,
-		/obj/item/storage/fancy/egg_box
+		/obj/item/fancy/egg_box,
+		/obj/item/fancy/egg_box
 	)
 
 /*

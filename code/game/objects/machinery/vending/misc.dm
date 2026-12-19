@@ -42,10 +42,10 @@
 	desc = "If you want to get cancer, might as well do it in style!"
 	icon_state = "cigs"
 
-	products = list(/obj/item/storage/fancy/cigarettes = 10, /obj/item/storage/box/matches = 10, /obj/item/lighter/random = 4)
+	products = list(/obj/item/fancy/cigarettes = 10, /obj/item/box/matches = 10, /obj/item/lighter/random = 4)
 	contraband = list(/obj/item/lighter/zippo = 4)
 	premium = list(/obj/item/clothing/mask/cigarette/cigar/havana = 2)
-	prices = list(/obj/item/storage/fancy/cigarettes = 15, /obj/item/storage/box/matches = 1, /obj/item/lighter/random = 2)
+	prices = list(/obj/item/fancy/cigarettes = 15, /obj/item/box/matches = 1, /obj/item/lighter/random = 2)
 
 	slogan_list = list(
 		"Space cigs taste good like a cigarette should.", "I'd rather toolbox than switch.",

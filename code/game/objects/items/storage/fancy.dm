@@ -12,7 +12,7 @@
  *		Crayon Box
  *		Cigarette Box
  */
-/obj/item/storage/fancy
+/obj/item/fancy
 	name = "donut box"
 	icon = 'icons/obj/items/food.dmi'
 	icon_state = "donutbox6"
@@ -21,14 +21,14 @@
 
 	var/icon_type = "donut"
 
-/obj/item/storage/fancy/New()
+/obj/item/fancy/New()
 	. = ..()
 	update_icon()
 
-/obj/item/storage/fancy/update_icon()
+/obj/item/fancy/update_icon()
 	icon_state = "[icon_type]box[length(contents)]"
 
-/obj/item/storage/fancy/get_examine_text()
+/obj/item/fancy/get_examine_text()
 	. = ..()
 	if(length(contents) <= 0)
 		. += SPAN_INFO("There are <em>no</em> [icon_type]s left in the box.")
@@ -40,7 +40,7 @@
 /*
  * Donut Box
  */
-/obj/item/storage/fancy/donut_box
+/obj/item/fancy/donut_box
 	icon = 'icons/obj/items/food.dmi'
 	icon_state = "donutbox6"
 	icon_type = "donut"
@@ -51,13 +51,13 @@
 		/obj/item/reagent_holder/food/snacks/donut/normal = 6
 	)
 
-/obj/item/storage/fancy/donut_box/empty
+/obj/item/fancy/donut_box/empty
 	starts_with = null
 
 /*
  * Egg Box
  */
-/obj/item/storage/fancy/egg_box
+/obj/item/fancy/egg_box
 	icon = 'icons/obj/items/food.dmi'
 	icon_state = "eggbox"
 	icon_type = "egg"
@@ -71,7 +71,7 @@
 /*
  * Candle Box
  */
-/obj/item/storage/fancy/candle_box
+/obj/item/fancy/candle_box
 	name = "candle pack"
 	desc = "A pack of red candles."
 	icon = 'icons/obj/items/candle.dmi'
@@ -89,7 +89,7 @@
 /*
  * Crayon Box
  */
-/obj/item/storage/fancy/crayons
+/obj/item/fancy/crayons
 	name = "box of crayons"
 	desc = "A box of crayons for all your rune drawing needs."
 	icon = 'icons/obj/items/crayons.dmi'
@@ -107,12 +107,12 @@
 		/obj/item/toy/crayon/purple
 	)
 
-/obj/item/storage/fancy/crayons/update_icon()
+/obj/item/fancy/crayons/update_icon()
 	cut_overlays() // Resets list.
 	for(var/obj/item/toy/crayon/crayon in contents)
 		add_overlay(mutable_appearance('icons/obj/items/crayons.dmi', crayon.colourName))
 
-/obj/item/storage/fancy/crayons/attackby(obj/item/W, mob/user)
+/obj/item/fancy/crayons/attackby(obj/item/W, mob/user)
 	if(istype(W, /obj/item/toy/crayon))
 		switch(W:colourName)
 			if("mime")
@@ -126,7 +126,7 @@
 ////////////
 //CIG PACK//
 ////////////
-/obj/item/storage/fancy/cigarettes
+/obj/item/fancy/cigarettes
 	name = "cigarette packet"
 	desc = "The most popular brand of Space Cigarettes, sponsors of the Space Olympics."
 	icon = 'icons/obj/items/cigarettes.dmi'
@@ -138,22 +138,22 @@
 	storage_type = /datum/storage/fancy/cigarettes
 	icon_type = "cigarette"
 
-/obj/item/storage/fancy/cigarettes/New()
+/obj/item/fancy/cigarettes/New()
 	..()
 	SET_ATOM_FLAGS(src, ATOM_FLAG_NO_REACT)
 	for(var/i in 1 to storage.storage_slots)
 		new /obj/item/clothing/mask/cigarette(src)
 	create_reagents(15 * storage.storage_slots)//so people can inject cigarettes without opening a packet, now with being able to inject the whole one
 
-/obj/item/storage/fancy/cigarettes/Destroy()
+/obj/item/fancy/cigarettes/Destroy()
 	QDEL_NULL(reagents)
 	return ..()
 
-/obj/item/storage/fancy/cigarettes/update_icon()
+/obj/item/fancy/cigarettes/update_icon()
 	icon_state = "[initial(icon_state)][length(contents)]"
 	desc = "There are [length(contents)] cig\s left!"
 
-/obj/item/storage/fancy/cigarettes/attack(mob/living/carbon/M, mob/living/carbon/user)
+/obj/item/fancy/cigarettes/attack(mob/living/carbon/M, mob/living/carbon/user)
 	if(!ismob(M))
 		return
 
@@ -168,7 +168,7 @@
 	else
 		..()
 
-/obj/item/storage/fancy/cigarettes/dromedaryco
+/obj/item/fancy/cigarettes/dromedaryco
 	name = "\improper DromedaryCo packet"
 	desc = "A packet of six imported DromedaryCo cancer sticks. A label on the packaging reads, \"Wouldn't a slow death make a change?\""
 	icon_state = "Dpacket"
@@ -177,7 +177,7 @@
 /*
  * Vial Box
  */
-/obj/item/storage/fancy/vials
+/obj/item/fancy/vials
 	icon = 'icons/obj/items/vialbox.dmi'
 	icon_state = "vialbox6"
 	icon_type = "vial"

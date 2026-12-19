@@ -54,8 +54,8 @@
 		/obj/item/clothing/head/helmet,
 		/obj/item/cartridge/hop,
 		/obj/item/radio/headset/heads/hop,
-		/obj/item/storage/box/ids,
-		/obj/item/storage/box/ids,
+		/obj/item/box/ids,
+		/obj/item/box/ids,
 		/obj/item/gun/energy/gun,
 		/obj/item/flash
 	)
@@ -116,7 +116,7 @@
 		/obj/item/shield/riot,
 		/obj/item/storage/lockbox/mindshield,
 		/obj/item/storage/lockbox/loyalty,
-		/obj/item/storage/box/flashbangs,
+		/obj/item/box/flashbangs,
 		/obj/item/belt/security,
 		/obj/item/flash,
 		/obj/item/melee/baton,
@@ -155,12 +155,12 @@
 		/obj/item/radio/headset/sec,
 		/obj/item/clothing/glasses/sunglasses/sechud,
 		/obj/item/taperoll/police,
-		/obj/item/storage/box/flashbangs,
+		/obj/item/box/flashbangs,
 		/obj/item/belt/security,
 		/obj/item/reagent_holder/spray/pepper,
 		/obj/item/melee/baton,
 		/obj/item/gun/energy/taser,
-		/obj/item/storage/box/holobadge
+		/obj/item/box/holobadge
 	)
 
 /obj/structure/closet/secure/warden/New()
@@ -255,7 +255,7 @@
 		/obj/item/clothing/head/det_hat,
 		/obj/item/clothing/head/det_hat/black,
 		/obj/item/clothing/shoes/brown,
-		/obj/item/storage/box/evidence,
+		/obj/item/box/evidence,
 		/obj/item/radio/headset/sec,
 		/obj/item/detective_scanner,
 		/obj/item/clothing/suit/armor/det_suit,

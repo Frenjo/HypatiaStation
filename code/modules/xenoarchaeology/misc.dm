@@ -79,7 +79,7 @@
 		/obj/item/clothing/glasses/science,
 		/obj/item/radio/headset/xenoarch,
 		/obj/item/belt/archaeology,
-		/obj/item/storage/box/excavation
+		/obj/item/box/excavation
 	)
 
 /obj/structure/closet/excavation
@@ -90,7 +90,7 @@
 
 	starts_with = list(
 		/obj/item/belt/archaeology,
-		/obj/item/storage/box/excavation,
+		/obj/item/box/excavation,
 		/obj/item/flashlight/lantern,
 		/obj/item/ano_scanner,
 		/obj/item/depth_scanner,

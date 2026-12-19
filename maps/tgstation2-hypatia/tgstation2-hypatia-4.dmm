@@ -2833,7 +2833,7 @@
 /obj/item/stack/sheet/steel{
 	amount = 50
 	},
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
 "EW" = (
@@ -3797,7 +3797,7 @@
 /turf/open/floor/circuit_grid/blue/airless,
 /area/external/abandoned/derelict/singularity_engine)
 "Qn" = (
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /turf/open/floor/plating/metal/airless,
 /area/external/abandoned/derelict/singularity_engine)
 "Qt" = (

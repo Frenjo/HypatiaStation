@@ -9,7 +9,7 @@
  */
 // SURVIVAL KITS
 // Standard
-/obj/item/storage/box/survival
+/obj/item/box/survival
 	name = "survival kit"
 	desc = "A standard issue survival kit for use in emergencies."
 
@@ -20,7 +20,7 @@
 	)
 
 // Engineering survival kit with a bigger oxygen tank.
-/obj/item/storage/box/survival/engineer
+/obj/item/box/survival/engineer
 	name = "engineering survival kit"
 	desc = "An engineering issue survival kit for use in emergencies."
 
@@ -31,7 +31,7 @@
 	)
 
 // Plasmalin survival kit with only a breath mask and an emergency wearable plasma tank.
-/obj/item/storage/box/survival/plasmalin
+/obj/item/box/survival/plasmalin
 	name = "plasmalin survival kit"
 	desc = "A plasmalin-issue survival kit for use in emergencies."
 
@@ -42,7 +42,7 @@
 
 // Diona survival kit with a flashlight, penlight and a flare.
 // TODO: Add batteries when flashlights get ported to run on batteries.
-/obj/item/storage/box/survival/diona
+/obj/item/box/survival/diona
 	name = "diona survival kit"
 	desc = "A diona-issue survival kit for use in emergencies."
 
@@ -57,7 +57,7 @@
 // Machine survival kit containing (temporarily) a flashlight.
 // TODO: When Machines are converted to run off cells and need recharging, add a power cell, crowbar and screwdriver.
 // I honestly can't think what to put in these.
-/obj/item/storage/box/survival/machine
+/obj/item/box/survival/machine
 	name = "machine survival kit"
 	desc = "A machine-issue survival kit for use in emergencies."
 
@@ -66,7 +66,7 @@
 	)
 
 // Bartender
-/obj/item/storage/box/survival/bartender
+/obj/item/box/survival/bartender
 	name = "bartender survival kit"
 	desc = "A bartender-issue survival kit for use in emergencies."
 

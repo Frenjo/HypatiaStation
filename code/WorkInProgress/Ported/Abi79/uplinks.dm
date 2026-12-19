@@ -93,7 +93,7 @@ A list of items and costs is stored under the datum of every game mode, alongsid
 				if(uses > 9)
 					randomItems.Add("/obj/item/toy/syndicateballoon")//Syndicate Balloon
 					randomItems.Add("/obj/item/storage/syndie_kit/imp_uplink") //Uplink Implanter
-					randomItems.Add("/obj/item/storage/box/syndicate") //Syndicate bundle
+					randomItems.Add("/obj/item/box/syndicate") //Syndicate bundle
 
 				//if(uses > 8)	//Nothing... yet.
 				//if(uses > 7)	//Nothing... yet.
@@ -153,7 +153,7 @@ A list of items and costs is stored under the datum of every game mode, alongsid
 					switch(href_list["buy_item"]) //Ok, this gets a little messy, sorry.
 						if("/obj/item/circuitboard/teleporter")
 							uses -= 20
-						if("/obj/item/toy/syndicateballoon" , "/obj/item/storage/syndie_kit/imp_uplink" , "/obj/item/storage/box/syndicate")
+						if("/obj/item/toy/syndicateballoon" , "/obj/item/storage/syndie_kit/imp_uplink" , "/obj/item/box/syndicate")
 							uses -= 10
 						if("/obj/item/ai_module/syndicate" , "/obj/item/radio/beacon/syndicate")
 							uses -= 7

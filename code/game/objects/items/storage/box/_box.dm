@@ -20,7 +20,7 @@
  *		For syndicate call-ins see uplink_kits.dm.
  *		For starter boxes see survival_kits.dm.
  */
-/obj/item/storage/box
+/obj/item/box
 	name = "box"
 	desc = "It's just an ordinary box."
 	icon = 'icons/obj/storage/box.dmi'

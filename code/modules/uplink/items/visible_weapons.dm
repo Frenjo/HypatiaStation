@@ -25,12 +25,12 @@
 
 /decl/hierarchy/uplink_item/visible_weapons/bundle
 	name = "Syndicate Bundle"
-	path = /obj/item/storage/box/syndicate
+	path = /obj/item/box/syndicate
 	cost = 10
 	stat_code = "BU"
 
 /decl/hierarchy/uplink_item/visible_weapons/emp_grenades
 	name = "5 EMP Grenades"
-	path = /obj/item/storage/box/emps
+	path = /obj/item/box/emps
 	cost = 3
 	stat_code = "EM"

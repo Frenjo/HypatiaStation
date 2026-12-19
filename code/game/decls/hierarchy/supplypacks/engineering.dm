@@ -51,9 +51,9 @@
 /decl/hierarchy/supply_pack/engineering/lightbulbs
 	name = "Replacement lights"
 	contains = list(
-		/obj/item/storage/box/lights/mixed,
-		/obj/item/storage/box/lights/mixed,
-		/obj/item/storage/box/lights/mixed
+		/obj/item/box/lights/mixed,
+		/obj/item/box/lights/mixed,
+		/obj/item/box/lights/mixed
 	)
 	cost = 10
 	containertype = /obj/structure/closet/crate

@@ -43,7 +43,7 @@
 
 	has_appendix = FALSE
 
-	survival_kit = /obj/item/storage/box/survival/diona
+	survival_kit = /obj/item/box/survival/diona
 
 /decl/species/diona/handle_post_spawn(mob/living/carbon/human/H)
 	if(isnull(H))

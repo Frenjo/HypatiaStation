@@ -230,8 +230,8 @@ var/global/admin_emergency_team = 0 // Used for admin-spawned response teams
 	equip_to_slot_or_del(new /obj/item/backpack/security(src), SLOT_ID_BACK)
 
 	// Put stuff into their backpacks
-	equip_to_slot_or_del(new /obj/item/storage/box/engineer(src), SLOT_ID_IN_BACKPACK)
-	// equip_to_slot_or_del(new /obj/item/storage/firstaid/regular(src), SLOT_ID_IN_BACKPACK) // Regular medkit
+	equip_to_slot_or_del(new /obj/item/box/engineer(src), SLOT_ID_IN_BACKPACK)
+	// equip_to_slot_or_del(new /obj/item/firstaid/regular(src), SLOT_ID_IN_BACKPACK) // Regular medkit
 
 	// Loyalty implants
 	var/obj/item/implant/loyalty/L = new/obj/item/implant/loyalty(src)

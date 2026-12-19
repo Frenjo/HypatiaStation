@@ -80,7 +80,7 @@
 	can_store = list(
 		/obj/item/tank/emergency/oxygen, /obj/item/flashlight, /obj/item/gun/energy,
 		/obj/item/gun/projectile, /obj/item/ammo_magazine, /obj/item/ammo_casing,
-		/obj/item/melee/baton, /obj/item/handcuffs, /obj/item/storage/fancy/cigarettes,
+		/obj/item/melee/baton, /obj/item/handcuffs, /obj/item/fancy/cigarettes,
 		/obj/item/lighter, /obj/item/detective_scanner, /obj/item/taperecorder
 	)
 	armor = list(melee = 50, bullet = 10, laser = 25, energy = 10, bomb = 0, bio = 0, rad = 0)

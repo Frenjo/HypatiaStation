@@ -403,7 +403,7 @@ CONTROLLER_DEF(jobs)
 				// Puts the player's account number onto their ID.
 				identification.associated_account_number = H.mind.initial_account.account_number
 
-	if(ispath(job.special_survival_kit) && H.species.survival_kit == /obj/item/storage/box/survival)
+	if(ispath(job.special_survival_kit) && H.species.survival_kit == /obj/item/box/survival)
 		if(isnotnull(H.back))
 			H.equip_to_slot_or_del(new job.special_survival_kit(H.back), SLOT_ID_IN_BACKPACK)
 		else

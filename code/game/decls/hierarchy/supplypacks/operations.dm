@@ -19,7 +19,7 @@
 /decl/hierarchy/supply_pack/operations/artscrafts
 	name = "Arts and Crafts supplies"
 	contains = list(
-		/obj/item/storage/fancy/crayons,
+		/obj/item/fancy/crayons,
 		/obj/item/camera,
 		/obj/item/camera_film,
 		/obj/item/camera_film,

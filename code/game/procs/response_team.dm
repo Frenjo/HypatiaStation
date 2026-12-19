@@ -226,8 +226,8 @@ GLOBAL_GLOBL(can_call_ert)
 
 	//Backpack
 	equip_to_slot_or_del(new /obj/item/backpack/security(src), SLOT_ID_BACK)
-	equip_to_slot_or_del(new /obj/item/storage/box/engineer(src), SLOT_ID_IN_BACKPACK)
-	equip_to_slot_or_del(new /obj/item/storage/firstaid/regular(src), SLOT_ID_IN_BACKPACK)
+	equip_to_slot_or_del(new /obj/item/box/engineer(src), SLOT_ID_IN_BACKPACK)
+	equip_to_slot_or_del(new /obj/item/firstaid/regular(src), SLOT_ID_IN_BACKPACK)
 */
 	var/obj/item/card/id/W = new(src)
 	W.assignment = "Emergency Response Team[leader_selected ? " Leader" : ""]"

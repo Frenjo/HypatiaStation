@@ -376,7 +376,7 @@
 	desc = "A special suit that protects against hazardous, low pressure environments. Has minor radiation shielding."
 	item_state = "medical_hardsuit"
 	can_store = list(
-		/obj/item/flashlight, /obj/item/tank, /obj/item/storage/firstaid,
+		/obj/item/flashlight, /obj/item/tank, /obj/item/firstaid,
 		/obj/item/health_analyser, /obj/item/stack/medical, /obj/item/suit_cooling_unit
 	)
 	sprite_sheets = list(

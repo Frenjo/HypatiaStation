@@ -70,8 +70,8 @@
 		/obj/item/sord, \
 		/obj/item/wallet, \
 		/obj/item/storage/photo_album, \
-		/obj/item/storage/box/snappops, \
-		/obj/item/storage/fancy/crayons, \
+		/obj/item/box/snappops, \
+		/obj/item/fancy/crayons, \
 		/obj/item/backpack/holding, \
 		/obj/item/belt/champion, \
 		/obj/item/soap/deluxe, \

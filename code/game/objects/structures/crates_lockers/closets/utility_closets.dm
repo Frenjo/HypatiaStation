@@ -33,7 +33,7 @@
 				/obj/item/tank/emergency/oxygen,
 				/obj/item/storage/toolbox/emergency,
 				/obj/item/clothing/mask/breath,
-				/obj/item/storage/firstaid/o2
+				/obj/item/firstaid/o2
 			)
 		if("tank")
 			starts_with = list(
@@ -47,7 +47,7 @@
 				/obj/item/storage/toolbox/emergency,
 				/obj/item/tank/emergency/oxygen/engi,
 				/obj/item/clothing/mask/breath,
-				/obj/item/storage/firstaid/o2
+				/obj/item/firstaid/o2
 			)
 		if("nothing")
 			// doot

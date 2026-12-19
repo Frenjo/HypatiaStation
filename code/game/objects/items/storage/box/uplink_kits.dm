@@ -1,4 +1,4 @@
-/obj/item/storage/box/syndicate/New()
+/obj/item/box/syndicate/New()
 	switch(pickweight(list(
 		"bloodyspai" = 1, "stealth" = 1, "screwed" = 1,
 		"guns" = 1, "murder" = 1, "freedom" = 1,
@@ -77,44 +77,44 @@
 
 	return ..()
 
-/obj/item/storage/box/syndie_kit
+/obj/item/box/syndie_kit
 	name = "box"
 	desc = "A sleek, sturdy box"
 	icon_state = "box_of_doom"
 
-/obj/item/storage/box/syndie_kit/imp_freedom
+/obj/item/box/syndie_kit/imp_freedom
 	name = "boxed freedom implant (with injector)"
 
-/obj/item/storage/box/syndie_kit/imp_freedom/New()
+/obj/item/box/syndie_kit/imp_freedom/New()
 	. = ..()
 	var/obj/item/implanter/O = new /obj/item/implanter(src)
 	O.imp = new /obj/item/implant/freedom(O)
 	O.update()
 
-/obj/item/storage/box/syndie_kit/imp_compress
+/obj/item/box/syndie_kit/imp_compress
 	name = "box (C)"
 
 	starts_with = list(
 		/obj/item/implanter/compressed
 	)
 
-/obj/item/storage/box/syndie_kit/imp_explosive
+/obj/item/box/syndie_kit/imp_explosive
 	name = "box (E)"
 
 	starts_with = list(
 		/obj/item/implanter/explosive
 	)
 
-/obj/item/storage/box/syndie_kit/imp_uplink
+/obj/item/box/syndie_kit/imp_uplink
 	name = "boxed uplink implant (with injector)"
 
-/obj/item/storage/box/syndie_kit/imp_uplink/New()
+/obj/item/box/syndie_kit/imp_uplink/New()
 	. = ..()
 	var/obj/item/implanter/O = new /obj/item/implanter(src)
 	O.imp = new /obj/item/implant/uplink(O)
 	O.update()
 
-/obj/item/storage/box/syndie_kit/space
+/obj/item/box/syndie_kit/space
 	name = "boxed space suit and helmet"
 
 	starts_with = list(

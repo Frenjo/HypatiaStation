@@ -13,9 +13,9 @@
 
 	products = list(
 		/obj/item/handcuffs = 8, /obj/item/grenade/flashbang = 4, /obj/item/flash = 5,
-		/obj/item/reagent_holder/food/snacks/donut/normal = 12, /obj/item/storage/box/evidence = 6
+		/obj/item/reagent_holder/food/snacks/donut/normal = 12, /obj/item/box/evidence = 6
 	)
-	contraband = list(/obj/item/clothing/glasses/sunglasses = 2, /obj/item/storage/fancy/donut_box = 2)
+	contraband = list(/obj/item/clothing/glasses/sunglasses = 2, /obj/item/fancy/donut_box = 2)
 
 	ad_list = list(
 		"Crack capitalist skulls!", "Beat some heads in!", "Don't forget - harm is good!",

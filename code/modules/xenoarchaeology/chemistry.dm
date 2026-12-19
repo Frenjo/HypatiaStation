@@ -82,7 +82,7 @@
 	return ..()
 
 
-/obj/item/storage/box/solution_trays
+/obj/item/box/solution_trays
 	name = "solution tray box"
 	icon_state = "solution_trays"
 

@@ -10,7 +10,7 @@
 		/obj/item/reagent_holder/food/snacks/flour,
 		/obj/item/reagent_holder/food/drinks/milk,
 		/obj/item/reagent_holder/food/drinks/milk,
-		/obj/item/storage/fancy/egg_box,
+		/obj/item/fancy/egg_box,
 		/obj/item/reagent_holder/food/snacks/tofu,
 		/obj/item/reagent_holder/food/snacks/tofu,
 		/obj/item/reagent_holder/food/snacks/meat/slab,
@@ -61,16 +61,16 @@
 /decl/hierarchy/supply_pack/supply/boxes
 	name = "Empty boxes"
 	contains = list(
-		/obj/item/storage/box,
-		/obj/item/storage/box,
-		/obj/item/storage/box,
-		/obj/item/storage/box,
-		/obj/item/storage/box,
-		/obj/item/storage/box,
-		/obj/item/storage/box,
-		/obj/item/storage/box,
-		/obj/item/storage/box,
-		/obj/item/storage/box
+		/obj/item/box,
+		/obj/item/box,
+		/obj/item/box,
+		/obj/item/box,
+		/obj/item/box,
+		/obj/item/box,
+		/obj/item/box,
+		/obj/item/box,
+		/obj/item/box,
+		/obj/item/box
 	)
 	cost = 10
 	containertype = /obj/structure/closet/crate

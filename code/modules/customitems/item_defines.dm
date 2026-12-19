@@ -181,7 +181,7 @@
 	icon = 'icons/obj/custom_items.dmi'
 	icon_state = "williamhackett"
 
-/obj/item/storage/firstaid/fluff/asus_rose //Kerbal22 - Asus Rose
+/obj/item/firstaid/fluff/asus_rose //Kerbal22 - Asus Rose
 	name = "rugged medkit"
 	desc = "A dinged up medkit, it seems to have seen quite a bit of use."
 	icon = 'icons/obj/custom_items.dmi'

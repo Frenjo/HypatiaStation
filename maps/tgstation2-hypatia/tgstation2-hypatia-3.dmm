@@ -2314,7 +2314,7 @@
 /area/turret_protected/tcomsat)
 "Ft" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/regular{
+/obj/item/firstaid/regular{
 	pixel_x = 6;
 	pixel_y = -5
 	},

@@ -15,17 +15,17 @@
 /decl/hierarchy/supply_pack/medsci/medical
 	name = "Medical crate"
 	contains = list(
-		/obj/item/storage/firstaid/regular,
-		/obj/item/storage/firstaid/fire,
-		/obj/item/storage/firstaid/toxin,
-		/obj/item/storage/firstaid/o2,
-		/obj/item/storage/firstaid/adv,
-		/obj/item/storage/firstaid/radiation, // Added this so we can get the kit from somewhere before I try editing the map. -Frenjo
+		/obj/item/firstaid/regular,
+		/obj/item/firstaid/fire,
+		/obj/item/firstaid/toxin,
+		/obj/item/firstaid/o2,
+		/obj/item/firstaid/adv,
+		/obj/item/firstaid/radiation, // Added this so we can get the kit from somewhere before I try editing the map. -Frenjo
 		/obj/item/reagent_holder/glass/bottle/inaprovaline,
 		/obj/item/reagent_holder/glass/bottle/dylovene,
 		/obj/item/reagent_holder/glass/bottle/stoxin,
-		/obj/item/storage/box/syringes,
-		/obj/item/storage/box/autoinjectors
+		/obj/item/box/syringes,
+		/obj/item/box/autoinjectors
 	)
 	cost = 10
 	containertype = /obj/structure/closet/crate/medical
@@ -42,8 +42,8 @@
 					/obj/item/reagent_holder/glass/bottle/pierrot_throat,
 					/obj/item/reagent_holder/glass/bottle/brainrot,
 					/obj/item/reagent_holder/glass/bottle/hullucigen_virion,
-					/obj/item/storage/box/syringes,
-					/obj/item/storage/box/beakers,
+					/obj/item/box/syringes,
+					/obj/item/box/beakers,
 					/obj/item/reagent_holder/glass/bottle/mutagen)*/
 	contains = list(
 		/obj/item/virusdish/random,
@@ -109,8 +109,8 @@
 	contains = list(
 		/obj/item/clothing/under/rank/medical/green,
 		/obj/item/clothing/under/rank/medical/green,
-		/obj/item/storage/box/masks,
-		/obj/item/storage/box/gloves
+		/obj/item/box/masks,
+		/obj/item/box/gloves
 	)
 	cost = 15
 	containertype = /obj/structure/closet/crate

@@ -77,7 +77,7 @@
 // Box
 /decl/archaeological_find/box
 	item_type = "box"
-	possible_items = list(/obj/item/storage/box = 1)
+	possible_items = list(/obj/item/box = 1)
 	new_icon = 'icons/obj/xenoarchaeology.dmi'
 	new_icon_state = "box"
 	engraving_chance = 30

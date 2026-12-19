@@ -24,7 +24,7 @@
 
 	l_ear = /obj/item/radio/headset/heads/cmo
 
-	l_hand = /obj/item/storage/firstaid/adv
+	l_hand = /obj/item/firstaid/adv
 
 	id_type = /obj/item/card/id/silver
 	pda_type = /obj/item/pda/heads/cmo
@@ -40,7 +40,7 @@
 
 	l_ear = /obj/item/radio/headset/med
 
-	l_hand = /obj/item/storage/firstaid/adv
+	l_hand = /obj/item/firstaid/adv
 
 // Emergency Physician
 /decl/hierarchy/outfit/job/medical/doctor/physician

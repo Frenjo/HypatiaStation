@@ -971,7 +971,7 @@
 // End owner and job helpers.
 
 //Some spare PDAs in a box
-/obj/item/storage/box/PDAs
+/obj/item/box/PDAs
 	name = "spare PDAs"
 	desc = "A box of spare PDA microcomputers."
 	icon = 'icons/obj/items/devices/pda.dmi'
@@ -982,7 +982,7 @@
 		/obj/item/cartridge/head
 	)
 
-/obj/item/storage/box/PDAs/New()
+/obj/item/box/PDAs/New()
 	var/list/cartridges = list(
 		/obj/item/cartridge/engineering,
 		/obj/item/cartridge/security,

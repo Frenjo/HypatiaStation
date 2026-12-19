@@ -13,7 +13,7 @@
 	qdel(src)
 
 
-/obj/item/storage/box/bodybags
+/obj/item/box/bodybags
 	name = "body bags"
 	desc = "This box contains body bags."
 	icon_state = "bodybags"

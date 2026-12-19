@@ -120,7 +120,7 @@ datum/hSB
 					new/obj/item/crowbar (hsb)
 					hsb.forceMove(usr.loc)
 				if("hsbmedkit")
-					var/obj/item/storage/firstaid/hsb = new/obj/item/storage/firstaid/regular
+					var/obj/item/firstaid/hsb = new/obj/item/firstaid/regular
 					hsb.forceMove(usr.loc)
 				if("hsbobj")
 					if(!hsboxspawn) return

@@ -1,7 +1,7 @@
 // GENERAL BOXES
 
 // Latex Gloves
-/obj/item/storage/box/gloves
+/obj/item/box/gloves
 	name = "box of latex gloves"
 	desc = "Contains white gloves."
 	icon_state = "latex"
@@ -11,7 +11,7 @@
 	)
 
 // Sterile Masks
-/obj/item/storage/box/masks
+/obj/item/box/masks
 	name = "box of sterile masks"
 	desc = "This box contains masks of sterility."
 	icon_state = "sterile"
@@ -21,7 +21,7 @@
 	)
 
 // Syringes
-/obj/item/storage/box/syringes
+/obj/item/box/syringes
 	name = "box of syringes"
 	desc = "A box full of syringes. A biohazard warning is printed on it."
 	icon_state = "syringe"
@@ -31,7 +31,7 @@
 	)
 
 // Beakers
-/obj/item/storage/box/beakers
+/obj/item/box/beakers
 	name = "box of beakers"
 	icon_state = "beaker"
 
@@ -40,7 +40,7 @@
 	)
 
 // DNA Injectors
-/obj/item/storage/box/injectors
+/obj/item/box/injectors
 	name = "box of DNA injectors"
 	desc = "This box contains injectors it seems."
 
@@ -49,7 +49,7 @@
 	)
 
 // Blank Shells
-/obj/item/storage/box/blanks
+/obj/item/box/blanks
 	name = "box of blank shells"
 	desc = "It has a picture of a gun and several warning symbols on the front."
 
@@ -58,7 +58,7 @@
 	)
 
 // Flashbangs
-/obj/item/storage/box/flashbangs
+/obj/item/box/flashbangs
 	name = "box of flashbangs (WARNING)"
 	desc = "<B>WARNING: These devices are extremely dangerous and can cause blindness or deafness in repeated use.</B>"
 	icon_state = "flashbang"
@@ -68,7 +68,7 @@
 	)
 
 // EMP Grenades
-/obj/item/storage/box/emps
+/obj/item/box/emps
 	name = "box of EMP grenades"
 	desc = "A box with 5 EMP grenades."
 	icon_state = "flashbang"
@@ -78,7 +78,7 @@
 	)
 
 // Tracking Implant Kit
-/obj/item/storage/box/trackimp
+/obj/item/box/trackimp
 	name = "boxed tracking implant kit"
 	desc = "Box full of scum-bag tracking utensils."
 	icon_state = "implant"
@@ -91,7 +91,7 @@
 	)
 
 // Chemical Implant Kit
-/obj/item/storage/box/chemimp
+/obj/item/box/chemimp
 	name = "boxed chemical implant kit"
 	desc = "Box of stuff used to implant chemicals."
 	icon_state = "implant"
@@ -103,7 +103,7 @@
 	)
 
 // Death Alarm Kit
-/obj/item/storage/box/cdeathalarm_kit
+/obj/item/box/cdeathalarm_kit
 	name = "death alarm kit"
 	desc = "Box of stuff used to implant death alarms."
 	icon_state = "implant"
@@ -115,7 +115,7 @@
 	)
 
 // Prescription Glasses
-/obj/item/storage/box/rxglasses
+/obj/item/box/rxglasses
 	name = "box of prescription glasses"
 	desc = "This box contains nerd glasses."
 	icon_state = "glasses"
@@ -125,7 +125,7 @@
 	)
 
 // Drinking Glasses
-/obj/item/storage/box/drinkingglasses
+/obj/item/box/drinkingglasses
 	name = "box of drinking glasses"
 	desc = "It has a picture of drinking glasses on it."
 
@@ -134,7 +134,7 @@
 	)
 
 // Condiment Bottles
-/obj/item/storage/box/condimentbottles
+/obj/item/box/condimentbottles
 	name = "box of condiment bottles"
 	desc = "It has a large ketchup smear on it."
 
@@ -143,7 +143,7 @@
 	)
 
 // Paper Cups
-/obj/item/storage/box/cups
+/obj/item/box/cups
 	name = "box of paper cups"
 	desc = "It has pictures of paper cups on the front."
 
@@ -151,11 +151,11 @@
 		/obj/item/reagent_holder/food/drinks/sillycup = 7
 	)
 
-/obj/item/storage/box/cups/empty
+/obj/item/box/cups/empty
 	starts_with = null
 
 // Donk Pockets
-/obj/item/storage/box/donkpockets
+/obj/item/box/donkpockets
 	name = "box of donk-pockets"
 	desc = "<B>Instructions:</B> <I>Heat in microwave. Product will cool if not eaten within seven minutes.</I>"
 	icon_state = "donk_kit"
@@ -164,11 +164,11 @@
 		/obj/item/reagent_holder/food/snacks/donkpocket = 6
 	)
 
-/obj/item/storage/box/donkpockets/empty
+/obj/item/box/donkpockets/empty
 	starts_with = null
 
 // Monkey Cubes
-/obj/item/storage/box/monkeycubes
+/obj/item/box/monkeycubes
 	name = "monkey cube box"
 	desc = "Drymate brand monkey cubes. Just add water!"
 	icon = 'icons/obj/items/food.dmi'
@@ -179,7 +179,7 @@
 		/obj/item/reagent_holder/food/snacks/monkeycube/wrapped = 5
 	)
 
-/obj/item/storage/box/monkeycubes/farwacubes
+/obj/item/box/monkeycubes/farwacubes
 	name = "farwa cube box"
 	desc = "Drymate brand farwa cubes, shipped from Ahdomai. Just add water!"
 
@@ -187,7 +187,7 @@
 		/obj/item/reagent_holder/food/snacks/monkeycube/wrapped/farwacube = 5
 	)
 
-/obj/item/storage/box/monkeycubes/stokcubes
+/obj/item/box/monkeycubes/stokcubes
 	name = "stok cube box"
 	desc = "Drymate brand stok cubes, shipped from Moghes. Just add water!"
 
@@ -195,7 +195,7 @@
 		/obj/item/reagent_holder/food/snacks/monkeycube/wrapped/stokcube = 5
 	)
 
-/obj/item/storage/box/monkeycubes/neaeracubes
+/obj/item/box/monkeycubes/neaeracubes
 	name = "neaera cube box"
 	desc = "Drymate brand neaera cubes, shipped from Jargon 4. Just add water!"
 
@@ -204,7 +204,7 @@
 	)
 
 // Spare IDs
-/obj/item/storage/box/ids
+/obj/item/box/ids
 	name = "box of spare IDs"
 	desc = "Has so many empty IDs."
 	icon_state = "id"
@@ -214,7 +214,7 @@
 	)
 
 // R.O.B.U.S.T. Cartridges
-/obj/item/storage/box/seccarts
+/obj/item/box/seccarts
 	name = "box of spare R.O.B.U.S.T. Cartridges"
 	desc = "A box full of R.O.B.U.S.T. Cartridges, used by Security."
 	icon_state = "pda"
@@ -224,7 +224,7 @@
 	)
 
 // Handcuffs
-/obj/item/storage/box/handcuffs
+/obj/item/box/handcuffs
 	name = "box of spare handcuffs"
 	desc = "A box full of handcuffs."
 	icon_state = "handcuff"
@@ -234,7 +234,7 @@
 	)
 
 // Mousetraps
-/obj/item/storage/box/mousetraps
+/obj/item/box/mousetraps
 	name = "box of Pest-B-Gon mousetraps"
 	desc = "<B><FONT=red>WARNING:</FONT></B> <I>Keep out of reach of children</I>."
 	icon_state = "mousetraps"
@@ -244,7 +244,7 @@
 	)
 
 // Pill Bottles
-/obj/item/storage/box/pillbottles
+/obj/item/box/pillbottles
 	name = "box of pill bottles"
 	desc = "It has pictures of pill bottles on its front."
 
@@ -253,7 +253,7 @@
 	)
 
 // Snap Pops
-/obj/item/storage/box/snappops
+/obj/item/box/snappops
 	name = "snap pop box"
 	desc = "Eight wrappers of fun! Ages 8 and up. Not suitable for children."
 	icon = 'icons/obj/items/toy.dmi'
@@ -265,7 +265,7 @@
 	)
 
 // Matches
-/obj/item/storage/box/matches
+/obj/item/box/matches
 	name = "matchbox"
 	desc = "A small box of Almost But Not Quite Plasma Premium Matches."
 	icon = 'icons/obj/items/cigarettes.dmi'
@@ -279,7 +279,7 @@
 		/obj/item/match = 10
 	)
 
-/obj/item/storage/box/matches/attackby(obj/item/match/W, mob/user)
+/obj/item/box/matches/attackby(obj/item/match/W, mob/user)
 	if(istype(W) && !W.lit && !W.burnt)
 		W.lit = TRUE
 		W.damtype = "burn"
@@ -288,7 +288,7 @@
 	W.update_icon()
 
 // Injectors
-/obj/item/storage/box/autoinjectors
+/obj/item/box/autoinjectors
 	name = "box of injectors"
 	desc = "Contains autoinjectors."
 	icon_state = "syringe"
@@ -298,7 +298,7 @@
 	)
 
 // Lights
-/obj/item/storage/box/lights
+/obj/item/box/lights
 	name = "box of replacement lights"
 	icon_state = "light"
 	desc = "This box is shaped on the inside so that only light tubes and bulbs fit."
@@ -307,7 +307,7 @@
 	storage_type = /datum/storage/box/lights
 
 // Bulbs
-/obj/item/storage/box/lights/bulbs
+/obj/item/box/lights/bulbs
 	name = "box of replacement bulbs"
 
 	starts_with = list(
@@ -315,7 +315,7 @@
 	)
 
 // Tubes
-/obj/item/storage/box/lights/tubes
+/obj/item/box/lights/tubes
 	name = "box of replacement tubes"
 	icon_state = "lighttube"
 
@@ -324,7 +324,7 @@
 	)
 
 // Mixed
-/obj/item/storage/box/lights/mixed
+/obj/item/box/lights/mixed
 	name = "box of replacement lights"
 	icon_state = "lightmixed"
 
@@ -335,7 +335,7 @@
 
 // Circuits
 // Adds a circuit storage box since there's an unused sprite for it. -Frenjo
-/obj/item/storage/box/circuits
+/obj/item/box/circuits
 	name = "circuit storage box"
 	desc = "This box appears to be shaped to hold circuit boards."
 	icon_state = "circuit"

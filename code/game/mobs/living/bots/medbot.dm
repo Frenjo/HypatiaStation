@@ -425,7 +425,7 @@
 	visible_message(SPAN_DANGER("[src] blows apart!"))
 
 	var/turf/T = GET_TURF(src)
-	new /obj/item/storage/firstaid(T)
+	new /obj/item/firstaid(T)
 	new /obj/item/assembly/prox_sensor(T)
 	new /obj/item/health_analyser(T)
 
@@ -489,7 +489,7 @@
 /*
  *	Medbot Assembly -- Can be made out of all three medkits.
  */
-/obj/item/storage/firstaid/attack_by(obj/item/I, mob/user)
+/obj/item/firstaid/attack_by(obj/item/I, mob/user)
 	if(!istype(I, /obj/item/robot_part/l_arm) && !istype(I, /obj/item/robot_part/r_arm))
 		return ..()
 
@@ -499,11 +499,11 @@
 		return TRUE
 
 	var/obj/item/medbot_assembly/assembly = new /obj/item/medbot_assembly()
-	if(istype(src, /obj/item/storage/firstaid/fire))
+	if(istype(src, /obj/item/firstaid/fire))
 		assembly.skin = "ointment"
-	else if(istype(src, /obj/item/storage/firstaid/toxin))
+	else if(istype(src, /obj/item/firstaid/toxin))
 		assembly.skin = "tox"
-	else if(istype(src, /obj/item/storage/firstaid/o2))
+	else if(istype(src, /obj/item/firstaid/o2))
 		assembly.skin = "o2"
 
 	qdel(I)

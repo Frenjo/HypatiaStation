@@ -67,10 +67,10 @@
 	id_pda_assignment = "Death Commando"
 
 	backpack_contents = list(
-		/obj/item/storage/box,
+		/obj/item/box,
 		/obj/item/ammo_magazine/a357,
-		/obj/item/storage/firstaid/regular,
-		/obj/item/storage/box/flashbangs,
+		/obj/item/firstaid/regular,
+		/obj/item/box/flashbangs,
 		/obj/item/flashlight
 	)
 
@@ -135,9 +135,9 @@
 	id_pda_assignment = "Syndicate Commando"
 
 	backpack_contents = list(
-		/obj/item/storage/box = 1,
+		/obj/item/box = 1,
 		/obj/item/ammo_magazine/c45 = 1,
-		/obj/item/storage/firstaid/regular = 1,
+		/obj/item/firstaid/regular = 1,
 		/obj/item/flashlight = 1
 	)
 

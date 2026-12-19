@@ -15,7 +15,7 @@
 	r_hand = /obj/item/spellbook
 
 	backpack_contents = list(
-		/obj/item/storage/box = 1
+		/obj/item/box = 1
 	)
 
 /decl/hierarchy/outfit/wizard/pre_equip(mob/living/carbon/human/user)

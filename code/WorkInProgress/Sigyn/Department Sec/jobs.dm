@@ -78,10 +78,10 @@ proc/assign_sec_to_department(var/mob/living/carbon/human/H)
 		H.equip_to_slot_or_del(new /obj/item/handcuffs(H), SLOT_ID_S_STORE)
 		H.equip_to_slot_or_del(new /obj/item/flash(H), SLOT_ID_L_POCKET)
 		if(H.backbag == 1)
-			H.equip_to_slot_or_del(new /obj/item/storage/box/survival(H), SLOT_ID_R_HAND)
+			H.equip_to_slot_or_del(new /obj/item/box/survival(H), SLOT_ID_R_HAND)
 			H.equip_to_slot_or_del(new /obj/item/handcuffs(H), SLOT_ID_L_HAND)
 		else
-			H.equip_to_slot_or_del(new /obj/item/storage/box/survival(H.back), SLOT_ID_IN_BACKPACK)
+			H.equip_to_slot_or_del(new /obj/item/box/survival(H.back), SLOT_ID_IN_BACKPACK)
 			H.equip_to_slot_or_del(new /obj/item/handcuffs(H), SLOT_ID_IN_BACKPACK)
 		var/obj/item/implant/loyalty/L = new/obj/item/implant/loyalty(H)
 		L.imp_in = H

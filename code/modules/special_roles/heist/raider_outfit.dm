@@ -53,7 +53,7 @@
 	glasses =/obj/item/clothing/glasses/meson // REPLACE WITH CODED VOX ALTERNATIVE.
 
 	l_hand = /obj/item/multitool
-	r_hand = /obj/item/storage/box/emps
+	r_hand = /obj/item/box/emps
 
 // Vox Saboteur
 /decl/hierarchy/outfit/vox/saboteur

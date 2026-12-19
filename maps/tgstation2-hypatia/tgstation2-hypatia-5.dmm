@@ -865,15 +865,15 @@
 /area/external/mining_outpost/eva)
 "eg" = (
 /obj/structure/rack,
-/obj/item/storage/box/lights/bulbs{
+/obj/item/box/lights/bulbs{
 	pixel_x = 5;
 	pixel_y = 5
 	},
-/obj/item/storage/box/lights/tubes{
+/obj/item/box/lights/tubes{
 	pixel_x = -5;
 	pixel_y = 5
 	},
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /obj/machinery/light/small,
 /turf/open/floor/plating/metal,
 /area/external/research_outpost/storage/maintenance)
@@ -1937,11 +1937,11 @@
 /area/external/research_outpost/hallway)
 "iX" = (
 /obj/structure/rack,
-/obj/item/storage/box/gloves{
+/obj/item/box/gloves{
 	pixel_x = 4;
 	pixel_y = 5
 	},
-/obj/item/storage/box/samplebags{
+/obj/item/box/samplebags{
 	pixel_x = 3;
 	pixel_y = -3
 	},
@@ -2820,9 +2820,9 @@
 /area/external/asteroid/mine/unexplored)
 "mX" = (
 /obj/structure/rack,
-/obj/item/storage/box/monkeycubes,
-/obj/item/storage/box/monkeycubes,
-/obj/item/storage/box/monkeycubes,
+/obj/item/box/monkeycubes,
+/obj/item/box/monkeycubes,
+/obj/item/box/monkeycubes,
 /obj/item/reagent_holder/spray/cleaner,
 /turf/open/floor/plating/metal,
 /area/external/research_outpost/storage/maintenance)
@@ -4605,7 +4605,7 @@
 	dir = 1
 	},
 /obj/structure/table,
-/obj/item/storage/box/donkpockets{
+/obj/item/box/donkpockets{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -4700,7 +4700,7 @@
 /area/external/abandoned/mining_outpost)
 "wi" = (
 /obj/structure/table,
-/obj/item/storage/box/beakers{
+/obj/item/box/beakers{
 	pixel_x = 2;
 	pixel_y = 2
 	},
@@ -5310,7 +5310,7 @@
 /area/external/research_outpost/atmos)
 "yw" = (
 /obj/structure/table,
-/obj/item/storage/box/excavation,
+/obj/item/box/excavation,
 /obj/item/pickaxe,
 /obj/item/wrench,
 /obj/item/measuring_tape,
@@ -5413,7 +5413,7 @@
 /area/external/asteroid/mine/explored)
 "yL" = (
 /obj/structure/rack,
-/obj/item/storage/box/lights/bulbs,
+/obj/item/box/lights/bulbs,
 /obj/effect/decal/floor/coloured/brown{
 	dir = 1
 	},
@@ -7136,7 +7136,7 @@
 /area/external/mining_outpost/starboard_wing)
 "Gl" = (
 /obj/structure/table,
-/obj/item/storage/box/donkpockets,
+/obj/item/box/donkpockets,
 /obj/effect/decal/floor/coloured/brown{
 	dir = 4
 	},
@@ -7334,8 +7334,8 @@
 /area/external/research_outpost/hallway)
 "Hk" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/regular,
-/obj/item/storage/firstaid/toxin,
+/obj/item/firstaid/regular,
+/obj/item/firstaid/toxin,
 /obj/effect/decal/floor/coloured/green{
 	dir = 1
 	},
@@ -7601,11 +7601,11 @@
 /area/external/mining_outpost/starboard_wing)
 "IB" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/o2{
+/obj/item/firstaid/o2{
 	pixel_x = 2;
 	pixel_y = 2
 	},
-/obj/item/storage/firstaid/regular,
+/obj/item/firstaid/regular,
 /obj/effect/decal/floor/coloured/green{
 	dir = 6
 	},
@@ -7630,7 +7630,7 @@
 /area/external/research_outpost/hallway)
 "IF" = (
 /obj/structure/table,
-/obj/item/storage/box/excavation,
+/obj/item/box/excavation,
 /obj/item/pickaxe,
 /obj/machinery/status_display{
 	layer = 4;
@@ -8276,7 +8276,7 @@
 /area/external/abandoned/mining_outpost)
 "Mk" = (
 /obj/structure/table,
-/obj/item/storage/box/donkpockets,
+/obj/item/box/donkpockets,
 /obj/machinery/atmospherics/mains_pipe/cap/hidden{
 	dir = 4
 	},
@@ -8832,7 +8832,7 @@
 "OO" = (
 /obj/structure/table,
 /obj/item/melee/baton,
-/obj/item/storage/box/monkeycubes,
+/obj/item/box/monkeycubes,
 /turf/open/floor/tiled/white,
 /area/external/research_outpost/anomaly)
 "OQ" = (
@@ -9294,7 +9294,7 @@
 /area/external/mining_outpost/starboard_wing)
 "QV" = (
 /obj/structure/table,
-/obj/item/storage/box/solution_trays,
+/obj/item/box/solution_trays,
 /obj/effect/decal/floor/coloured/light_yellow{
 	dir = 5
 	},
@@ -9439,7 +9439,7 @@
 	layer = 4;
 	pixel_y = 32
 	},
-/obj/item/storage/box/lights/mixed,
+/obj/item/box/lights/mixed,
 /obj/effect/decal/floor/coloured/neutral/corner{
 	dir = 1
 	},
@@ -9499,11 +9499,11 @@
 /area/external/asteroid/mine/explored)
 "RR" = (
 /obj/structure/table,
-/obj/item/storage/firstaid/o2{
+/obj/item/firstaid/o2{
 	pixel_x = 2;
 	pixel_y = 2
 	},
-/obj/item/storage/firstaid/fire,
+/obj/item/firstaid/fire,
 /obj/machinery/light/small{
 	dir = 1
 	},

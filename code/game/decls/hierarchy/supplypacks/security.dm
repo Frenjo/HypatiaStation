@@ -4,7 +4,7 @@
 /decl/hierarchy/supply_pack/security/specialops
 	name = "Special Ops supplies"
 	contains = list(
-		/obj/item/storage/box/emps,
+		/obj/item/box/emps,
 		/obj/item/grenade/smoke,
 		/obj/item/grenade/smoke,
 		/obj/item/grenade/smoke,
@@ -43,8 +43,8 @@
 		/obj/item/gun/energy/laser,
 		/obj/item/gun/energy/taser,
 		/obj/item/gun/energy/taser,
-		/obj/item/storage/box/flashbangs,
-		/obj/item/storage/box/flashbangs
+		/obj/item/box/flashbangs,
+		/obj/item/box/flashbangs
 	)
 	cost = 30
 	containertype = /obj/structure/closet/crate/secure/weapon
@@ -89,9 +89,9 @@
 		/obj/item/shield/riot,
 		/obj/item/shield/riot,
 		/obj/item/shield/riot,
-		/obj/item/storage/box/flashbangs,
-		/obj/item/storage/box/flashbangs,
-		/obj/item/storage/box/flashbangs,
+		/obj/item/box/flashbangs,
+		/obj/item/box/flashbangs,
+		/obj/item/box/flashbangs,
 		/obj/item/handcuffs,
 		/obj/item/handcuffs,
 		/obj/item/handcuffs,

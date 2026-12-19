@@ -13,8 +13,8 @@
 	icon_off = "medicaloff"
 
 	starts_with = list(
-		/obj/item/storage/box/autoinjectors,
-		/obj/item/storage/box/syringes,
+		/obj/item/box/autoinjectors,
+		/obj/item/box/syringes,
 		/obj/item/reagent_holder/dropper,
 		/obj/item/reagent_holder/dropper,
 		/obj/item/reagent_holder/glass/beaker,
@@ -179,8 +179,8 @@
 	icon_off = "medicaloff"
 
 	starts_with = list(
-		/obj/item/storage/box/pillbottles,
-		/obj/item/storage/box/pillbottles
+		/obj/item/box/pillbottles,
+		/obj/item/box/pillbottles
 	)
 
 /*

@@ -18,7 +18,7 @@
 	l_ear = /obj/item/radio/headset/heads/captain
 
 	backpack_contents = list(
-		/obj/item/storage/box/ids
+		/obj/item/box/ids
 	)
 	implants = list(/obj/item/implant/loyalty)
 
@@ -46,7 +46,7 @@
 	l_ear = /obj/item/radio/headset/heads/hop
 
 	backpack_contents = list(
-		/obj/item/storage/box/ids
+		/obj/item/box/ids
 	)
 
 	id_type = /obj/item/card/id/silver

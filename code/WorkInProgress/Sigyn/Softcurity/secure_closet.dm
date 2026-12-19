@@ -152,7 +152,7 @@
 		new /obj/item/cartridge/detective(src)
 		new /obj/item/clipboard(src)
 		new /obj/item/detective_scanner(src)
-		new /obj/item/storage/box/evidence(src)
+		new /obj/item/box/evidence(src)
 		return
 
 /obj/structure/closet/secure/detective/update_icon()

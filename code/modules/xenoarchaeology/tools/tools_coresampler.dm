@@ -6,7 +6,7 @@
 	name = "sample bag"
 	desc = "a bag for holding research samples."
 
-/obj/item/storage/box/samplebags
+/obj/item/box/samplebags
 	name = "sample bag box"
 	desc = "A box claiming to contain sample bags."
 

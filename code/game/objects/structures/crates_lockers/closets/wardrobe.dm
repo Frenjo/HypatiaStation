@@ -89,8 +89,8 @@
 		/obj/item/clothing/suit/holidaypriest,
 		/obj/item/clothing/under/wedding/bride_white,
 		/obj/item/backpack/cultpack,
-		/obj/item/storage/fancy/candle_box,
-		/obj/item/storage/fancy/candle_box
+		/obj/item/fancy/candle_box,
+		/obj/item/fancy/candle_box
 	)
 
 /*

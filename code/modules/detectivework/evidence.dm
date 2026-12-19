@@ -82,7 +82,7 @@
 	return
 
 
-/obj/item/storage/box/evidence
+/obj/item/box/evidence
 	name = "evidence bag box"
 	desc = "A box claiming to contain evidence bags."
 

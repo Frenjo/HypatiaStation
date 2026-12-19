@@ -353,7 +353,7 @@
  *	Diskette Box
  */
 
-/obj/item/storage/box/disks
+/obj/item/box/disks
 	name = "Diskette Box"
 	icon_state = "disk_kit"
 
