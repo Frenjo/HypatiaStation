@@ -1,5 +1,6 @@
 /mob/living/silicon/robot/Login()
 	. = ..()
+	s_active?.close(src) // The screen has just been cleared, so this isn't being shown any more.
 	regenerate_icons()
 	show_laws(0)
 	if(mind)

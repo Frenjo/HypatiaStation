@@ -17,7 +17,7 @@
 		return FALSE
 
 	var/obj/item/robot_model/miner/model = robby.model
-	model.modules.Add(new /obj/item/tank/jetpack/carbon_dioxide(src))
+	model.modules.Add(new /obj/item/tank/jetpack/carbon_dioxide(model))
 	for(var/obj/item/tank/jetpack/carbon_dioxide/jetpack in model.modules)
 		robby.installed_jetpack = jetpack
 	robby.updateicon()
@@ -47,6 +47,6 @@
 	var/obj/item/bag/ore/satchel = locate() in model.modules
 	qdel(satchel)
 
-	model.modules.Add(new /obj/item/bag/ore/holding(src)) // Adds a holding satchel.
+	model.modules.Add(new /obj/item/bag/ore/holding(model)) // Adds a holding satchel.
 	model.rebuild()
 	return TRUE

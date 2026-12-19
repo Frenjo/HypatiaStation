@@ -1,71 +1,102 @@
-//These procs handle putting s tuff in your hand. It's probably best to use these rather than setting stuff manually
-//as they handle all relevant stuff like adding it to the player's screen and such
-
-//Returns the thing in our active hand (whatever is in our active module-slot, in this case)
+/*
+ * Cyborg Modules
+ *
+ * A cyborg's modules are kept inside of its model until they're equipped into one of its module slots.
+ * It's best to use these procs rather than moving modules around by hand, as they also handle things like the HUD.
+ */
+// Returns the thing in our active hand, which is whatever's in our selected module slot.
 /mob/living/silicon/robot/get_active_hand()
 	return module_active
 
-/*-------TODOOOOOOOOOO--------*/
+// Returns everything which is in our module slots, without any of the empty ones.
+/mob/living/silicon/robot/proc/get_equipped_modules()
+	RETURN_TYPE(/list/obj/item)
+
+	. = list()
+	for_no_type_check(var/obj/item/module, module_slots)
+		if(isnotnull(module))
+			. += module
+
+// Puts one of our model's modules into the first empty module slot.
+/mob/living/silicon/robot/proc/equip_module(obj/item/module)
+	if(weapon_lock)
+		to_chat(src, SPAN_WARNING("Weapon lock active, unable to use modules! Count: [weaponlock_time]."))
+		return FALSE
+	if(module in module_slots)
+		return FALSE
+
+	var/slot = module_slots.Find(null)
+	if(!slot)
+		to_chat(src, SPAN_WARNING("You need to disable a module first!"))
+		return FALSE
+
+	module_slots[slot] = module
+	module.forceMove(src)
+	module.layer_to_hud()
+	if(istype(module, /obj/item/robot_module/sight))
+		var/obj/item/robot_module/sight/sight_module = module
+		sight_mode |= sight_module.sight_mode
+
+	refresh_module_inventory()
+	update_items()
+	return TRUE
+
+// Empties a module slot, putting whatever was in it back into our model.
+/mob/living/silicon/robot/proc/empty_module_slot(slot)
+	var/obj/item/module = module_slots[slot]
+	if(isnull(module))
+		return
+
+	module_slots[slot] = null
+	if(module_active == module)
+		module_active = null
+	highlight_module(slot, FALSE)
+
+	if(istype(module, /obj/item/robot_module/sight))
+		var/obj/item/robot_module/sight/sight_module = module
+		sight_mode &= ~sight_module.sight_mode
+
+	client?.screen.Remove(module)
+	module.maptext = ""
+	if(module.loc == src) // It might have been used up or put somewhere else.
+		module.forceMove(model)
+
+// Stores the selected module.
 /mob/living/silicon/robot/proc/uneq_active()
 	if(isnull(module_active))
 		return
-	if(module_state_1 == module_active)
-		if(istype(module_state_1, /obj/item/robot_module/sight))
-			sight_mode &= ~module_state_1:sight_mode
-		if (client)
-			client.screen -= module_state_1
-		contents -= module_state_1
-		module_active = null
-		module_state_1 = null
-		highlight_module(1, FALSE)
-	else if(module_state_2 == module_active)
-		if(istype(module_state_2, /obj/item/robot_module/sight))
-			sight_mode &= ~module_state_2:sight_mode
-		if (client)
-			client.screen -= module_state_2
-		contents -= module_state_2
-		module_active = null
-		module_state_2 = null
-		highlight_module(2, FALSE)
-	else if(module_state_3 == module_active)
-		if(istype(module_state_3, /obj/item/robot_module/sight))
-			sight_mode &= ~module_state_3:sight_mode
-		if (client)
-			client.screen -= module_state_3
-		contents -= module_state_3
-		module_active = null
-		module_state_3 = null
-		highlight_module(3, FALSE)
+	empty_module_slot(get_selected_module())
+	refresh_module_inventory()
 	updateicon()
 
+// Stores every module.
 /mob/living/silicon/robot/proc/uneq_all()
-	module_active = null
-
-	if(module_state_1)
-		if(istype(module_state_1, /obj/item/robot_module/sight))
-			sight_mode &= ~module_state_1:sight_mode
-		if (client)
-			client.screen -= module_state_1
-		contents -= module_state_1
-		module_state_1 = null
-		highlight_module(1, FALSE)
-	if(module_state_2)
-		if(istype(module_state_2, /obj/item/robot_module/sight))
-			sight_mode &= ~module_state_2:sight_mode
-		if (client)
-			client.screen -= module_state_2
-		contents -= module_state_2
-		module_state_2 = null
-		highlight_module(2, FALSE)
-	if(module_state_3)
-		if(istype(module_state_3, /obj/item/robot_module/sight))
-			sight_mode &= ~module_state_3:sight_mode
-		if (client)
-			client.screen -= module_state_3
-		contents -= module_state_3
-		module_state_3 = null
-		highlight_module(3, FALSE)
+	for(var/slot in 1 to length(module_slots))
+		empty_module_slot(slot)
+	refresh_module_inventory()
 	updateicon()
+
+// Empties the module slot of anything which gets used up or taken away.
+/mob/living/silicon/robot/u_equip(obj/W)
+	. = ..()
+	var/slot = module_slots.Find(W)
+	if(slot)
+		empty_module_slot(slot)
+
+// Opens our model's inventory, or closes it if it's already open.
+/mob/living/silicon/robot/proc/toggle_module_inventory()
+	if(s_active == model.storage)
+		model.storage.close(src)
+		return
+	if(weapon_lock)
+		to_chat(src, SPAN_WARNING("Weapon lock active, unable to use modules! Count: [weaponlock_time]."))
+		return
+	model.storage.open(src)
+
+// Updates our model's inventory if it's open.
+/mob/living/silicon/robot/proc/refresh_module_inventory()
+	if(isnotnull(client) && isnotnull(s_active) && s_active == model.storage)
+		s_active.refresh_ui(src)
 
 // Highlights a module slot on the HUD and stops highlighting the others, or just stops highlighting that one.
 /mob/living/silicon/robot/proc/highlight_module(number, highlighted = TRUE)
@@ -78,127 +109,42 @@
 	for(var/i in 1 to length(robot_hud.module_icons))
 		robot_hud.module_icons[i].icon_state = i == number ? "inv[i] +a" : "inv[i]"
 
-/mob/living/silicon/robot/proc/activated(obj/item/O)
-	updateicon()
-	if(module_state_1 == O)
-		return 1
-	else if(module_state_2 == O)
-		return 1
-	else if(module_state_3 == O)
-		return 1
-	else
-		return 0
-
-//Helper procs for cyborg modules on the UI.
-//These are hackish but they help clean up code elsewhere.
-
-//module_selected(module) - Checks whether the module slot specified by "module" is currently selected.
-/mob/living/silicon/robot/proc/module_selected(var/module) //Module is 1-3
-	return module == get_selected_module()
-
-//module_active(module) - Checks whether there is a module active in the slot specified by "module".
-/mob/living/silicon/robot/proc/module_active(var/module) //Module is 1-3
-	if(module < 1 || module > 3) return 0
-
-	switch(module)
-		if(1)
-			if(module_state_1)
-				return 1
-		if(2)
-			if(module_state_2)
-				return 1
-		if(3)
-			if(module_state_3)
-				return 1
-	return 0
-
-//get_selected_module() - Returns the slot number of the currently selected module.  Returns 0 if no modules are selected.
+// Returns the number of the selected module slot, or 0 if none are selected.
 /mob/living/silicon/robot/proc/get_selected_module()
-	if(module_state_1 && module_active == module_state_1)
-		return 1
-	else if(module_state_2 && module_active == module_state_2)
-		return 2
-	else if(module_state_3 && module_active == module_state_3)
-		return 3
+	return isnotnull(module_active) ? module_slots.Find(module_active) : 0
 
-	return 0
+// Selects a module slot, as long as there's something in it.
+/mob/living/silicon/robot/proc/select_module(slot)
+	if(isnull(module_slots[slot]))
+		return
+	module_active = module_slots[slot]
+	highlight_module(slot)
 
-//select_module(module) - Selects the module slot specified by "module"
-/mob/living/silicon/robot/proc/select_module(var/module) //Module is 1-3
-	if(module < 1 || module > 3) return
+// Stops using the selected module without storing it.
+/mob/living/silicon/robot/proc/deselect_module()
+	var/slot = get_selected_module()
+	if(!slot)
+		return
+	module_active = null
+	highlight_module(slot, FALSE)
 
-	if(!module_active(module)) return
-
-	switch(module)
-		if(1)
-			if(module_active != module_state_1)
-				highlight_module(1)
-				module_active = module_state_1
-				return
-		if(2)
-			if(module_active != module_state_2)
-				highlight_module(2)
-				module_active = module_state_2
-				return
-		if(3)
-			if(module_active != module_state_3)
-				highlight_module(3)
-				module_active = module_state_3
-				return
-	return
-
-//deselect_module(module) - Deselects the module slot specified by "module"
-/mob/living/silicon/robot/proc/deselect_module(var/module) //Module is 1-3
-	if(module < 1 || module > 3) return
-
-	switch(module)
-		if(1)
-			if(module_active == module_state_1)
-				highlight_module(1, FALSE)
-				module_active = null
-				return
-		if(2)
-			if(module_active == module_state_2)
-				highlight_module(2, FALSE)
-				module_active = null
-				return
-		if(3)
-			if(module_active == module_state_3)
-				highlight_module(3, FALSE)
-				module_active = null
-				return
-	return
-
-//toggle_module(module) - Toggles the selection of the module slot specified by "module".
-/mob/living/silicon/robot/proc/toggle_module(var/module) //Module is 1-3
-	if(module < 1 || module > 3) return
-
-	if(module_selected(module))
-		deselect_module(module)
+// Selects a module slot, or deselects it if it's already selected.
+/mob/living/silicon/robot/proc/toggle_module(slot)
+	if(slot == get_selected_module() || isnull(module_slots[slot]))
+		deselect_module()
 	else
-		if(module_active(module))
-			select_module(module)
-		else
-			deselect_module(get_selected_module()) //If we can't do select anything, at least deselect the current module.
-	return
+		select_module(slot)
 
-//cycle_modules() - Cycles through the list of selected modules.
+// Selects the next module slot which has something in it.
 /mob/living/silicon/robot/proc/cycle_modules()
-	var/slot_start = get_selected_module()
-	if(slot_start) deselect_module(slot_start) //Only deselect if we have a selected slot.
+	var/selected_slot = get_selected_module()
+	deselect_module()
 
-	var/slot_num
-	if(slot_start == 0)
-		slot_num = 1
-		slot_start = 2
-	else
-		slot_num = slot_start + 1
-
-	while(slot_start != slot_num) //If we wrap around without finding any free slots, just give up.
-		if(module_active(slot_num))
-			select_module(slot_num)
+	var/slot_count = length(module_slots)
+	for(var/i in 1 to slot_count)
+		var/slot = (selected_slot + i - 1) % slot_count + 1
+		if(slot == selected_slot) // If there's nothing else to select, then just leave it deselected.
 			return
-		slot_num++
-		if(slot_num > 3) slot_num = 1 //Wrap around.
-
-	return
+		if(isnotnull(module_slots[slot]))
+			select_module(slot)
+			return

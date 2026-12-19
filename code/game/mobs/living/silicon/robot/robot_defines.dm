@@ -32,10 +32,8 @@
 
 	//3 Modules can be activated at any one time.
 	var/obj/item/robot_model/model = null
-	var/module_active = null
-	var/module_state_1 = null
-	var/module_state_2 = null
-	var/module_state_3 = null
+	var/obj/item/module_active = null // The selected module, which is always in one of the slots.
+	var/list/obj/item/module_slots = list(null, null, null)
 
 	var/obj/item/radio/borg/radio = null
 	var/mob/living/silicon/ai/connected_ai = null

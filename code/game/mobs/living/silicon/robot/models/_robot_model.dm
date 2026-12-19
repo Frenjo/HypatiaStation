@@ -7,6 +7,7 @@
 	icon_state = "std_module"
 	w_class = 100
 	item_state = "electronic"
+	storage_type = /datum/storage/robot_modules
 	obj_flags = OBJ_FLAG_CONDUCT
 
 	// The visible display name of the model.
@@ -56,6 +57,17 @@
 			O.emp_act(severity)
 	. = ..()
 
+// Returns every module which can be equipped, in the order that they're listed in.
+/obj/item/robot_model/proc/get_stored_modules()
+	RETURN_TYPE(/list/obj/item)
+
+	. = list()
+	var/mob/living/silicon/robot/robby = loc
+	for(var/obj/item/module in modules)
+		if(GC_DESTROYED(module) || (istype(robby) && (module in robby.module_slots)))
+			continue
+		. += module
+
 /obj/item/robot_model/proc/on_transform_to(mob/living/silicon/robot/robby)
 	return
 
@@ -64,6 +76,8 @@
 
 /obj/item/robot_model/proc/respawn_consumable(mob/living/silicon/robot/robby)
 	SHOULD_CALL_PARENT(TRUE)
+
+	rebuild() // Clears out anything that's been used up, so that it can be replaced.
 
 	var/obj/item/flash/flasher = locate() in modules
 	if(isnotnull(flasher))
@@ -78,7 +92,7 @@
 	var/list/temp_list = modules
 	modules = list()
 	for(var/obj/O in temp_list)
-		if(isnotnull(O))
+		if(!GC_DESTROYED(O))
 			modules.Add(O)
 
 /obj/item/robot_model/proc/add_languages(mob/living/silicon/robot/robby)
@@ -108,14 +122,7 @@
 	for(var/obj/module in modules)
 		if(!(module.type in emag_modules))
 			continue
-		if(robby.activated(module))
-			robby.module_active = null
-		if(robby.module_state_1 == module)
-			robby.module_state_1 = null
-		else if(robby.module_state_2 == module)
-			robby.module_state_2 = null
-		else if(robby.module_state_3 == module)
-			robby.module_state_3 = null
+		robby.u_equip(module)
 		modules.Remove(module)
 		qdel(module)
 	rebuild()

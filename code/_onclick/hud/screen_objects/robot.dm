@@ -83,10 +83,10 @@
 	if(!.)
 		return FALSE
 	var/mob/living/silicon/robot/robby = usr
-	if(!istype(robby.model, /obj/item/robot_model/default))
-		return FALSE
-
-	robby.pick_model()
+	if(istype(robby.model, /obj/item/robot_model/default))
+		robby.pick_model()
+	else
+		robby.toggle_module_inventory()
 	return TRUE
 
 // Radio
@@ -106,19 +106,11 @@
 	return TRUE
 
 // Panel
+// This doesn't do anything at the moment, as the model icon opens the modules.
 /atom/movable/screen/robot/panel
 	name = "panel"
 	icon_state = "panel"
 	screen_loc = UI_BORG_PANEL
-	mouse_over_pointer = MOUSE_HAND_POINTER
-
-/atom/movable/screen/robot/panel/Click(location, control, params)
-	. = ..()
-	if(!.)
-		return FALSE
-	var/mob/living/silicon/robot/robby = usr
-	robby.installed_modules()
-	return TRUE
 
 // Cell charge
 /atom/movable/screen/robot/cell

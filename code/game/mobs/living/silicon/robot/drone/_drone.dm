@@ -21,13 +21,8 @@
 
 	default_law_type = /datum/ai_laws/drone
 
-	// We need to keep track of a few module items so we don't need to do list operations
-	// every time we need them. These get set in New() after the module is chosen.
-
-	var/obj/item/stack/sheet/steel/cyborg/stack_metal = null
-	var/obj/item/stack/sheet/wood/cyborg/stack_wood = null
-	var/obj/item/stack/sheet/glass/cyborg/stack_glass = null
-	var/obj/item/stack/sheet/plastic/cyborg/stack_plastic = null
+	// We need to keep track of this so we don't need to look for it every time that we need it.
+	// This gets set in New() after the module is chosen.
 	var/obj/item/matter_decompiler/decompiler = null
 
 	// Used for self-mailing.
@@ -55,12 +50,6 @@
 
 	verbs.Remove(/mob/living/silicon/robot/verb/namepick)
 	transform_to_model(/obj/item/robot_model/drone)
-
-	// Grab stacks.
-	stack_metal = locate(/obj/item/stack/sheet/steel/cyborg) in model
-	stack_wood = locate(/obj/item/stack/sheet/wood/cyborg) in model
-	stack_glass = locate(/obj/item/stack/sheet/glass/cyborg) in model
-	stack_plastic = locate(/obj/item/stack/sheet/plastic/cyborg) in model
 
 	// Grab decompiler.
 	decompiler = locate(/obj/item/matter_decompiler) in model

@@ -37,6 +37,10 @@
 /obj/item/stack/attack_self(mob/user)
 	list_recipes(user)
 
+// Shows how many are left in the corner of the stack, for when it's on someone's screen.
+/obj/item/stack/proc/show_amount()
+	maptext = "<span style='text-align: right; color: white; -dm-text-outline: 1px #000'>[amount]</span>"
+
 /obj/item/stack/proc/list_recipes(mob/user, recipes_sublist)
 	if(!recipes)
 		return

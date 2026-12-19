@@ -205,59 +205,6 @@
 		robot_alerts()
 		return
 
-	else if(topic.has("mod"))
-		var/obj/item/O = topic.get_and_locate("mod")
-		if(isnotnull(O))
-			O.attack_self(user)
-
-	else if(topic.has("act"))
-		var/obj/item/O = topic.get_and_locate("act")
-		if(activated(O))
-			to_chat(user, SPAN_WARNING("Module already activated."))
-			return
-		if(isnull(module_state_1))
-			module_state_1 = O
-			O.layer_to_hud()
-			contents.Add(O)
-			if(istype(module_state_1, /obj/item/robot_module/sight))
-				var/obj/item/robot_module/sight/sight = module_state_1
-				sight_mode |= sight.sight_mode
-		else if(isnull(module_state_2))
-			module_state_2 = O
-			O.layer_to_hud()
-			contents.Add(O)
-			if(istype(module_state_2, /obj/item/robot_module/sight))
-				var/obj/item/robot_module/sight/sight = module_state_2
-				sight_mode |= sight.sight_mode
-		else if(isnull(module_state_3))
-			module_state_3 = O
-			O.layer_to_hud()
-			contents.Add(O)
-			if(istype(module_state_3, /obj/item/robot_module/sight))
-				var/obj/item/robot_module/sight/sight = module_state_3
-				sight_mode |= sight.sight_mode
-		else
-			to_chat(user, SPAN_WARNING("You need to disable a module first!"))
-		installed_modules()
-
-	else if(topic.has("deact"))
-		var/obj/item/O = topic.get_and_locate("deact")
-		if(activated(O))
-			if(module_state_1 == O)
-				module_state_1 = null
-				contents.Remove(O)
-			else if(module_state_2 == O)
-				module_state_2 = null
-				contents.Remove(O)
-			else if(module_state_3 == O)
-				module_state_3 = null
-				contents.Remove(O)
-			else
-				to_chat(user, SPAN_WARNING("Module isn't activated."))
-		else
-			to_chat(user, SPAN_WARNING("Module isn't activated."))
-		installed_modules()
-
 /mob/living/silicon/robot/proc/radio_menu()
 	radio.interact(src) // Just use the radio's Topic() instead of bullshit special-snowflake code.
 

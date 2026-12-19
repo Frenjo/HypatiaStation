@@ -479,6 +479,7 @@
 #include "code\game\datums\storage\pill_bottle.dm"
 #include "code\game\datums\storage\pneumatic_cannon.dm"
 #include "code\game\datums\storage\pockets.dm"
+#include "code\game\datums\storage\robot_modules.dm"
 #include "code\game\datums\storage\safe.dm"
 #include "code\game\datums\storage\sheet_snatcher.dm"
 #include "code\game\datums\storage\wallet.dm"

@@ -45,6 +45,12 @@
 		L.Add(O.return_inv())
 	return L
 
+// Returns everything that should be shown in the window, in order.
+/datum/storage/proc/get_displayed_contents()
+	RETURN_TYPE(/list)
+
+	return holder.contents
+
 /datum/storage/proc/show_to(mob/user)
 	if(user.s_active != src)
 		for(var/obj/item/I in holder)

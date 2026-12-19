@@ -31,6 +31,11 @@
 	if(stat || lockcharge || weakened || stunned || paralysis)
 		return
 
+	// Clicking on something in our model's inventory equips it.
+	if(isnotnull(s_active) && s_active == model.storage && (A in model.get_stored_modules()))
+		equip_module(A)
+		return
+
 	if(next_move >= world.time)
 		return
 
@@ -47,6 +52,10 @@
 
 	// Cyborgs have no range-checking unless there is item use
 	if(isnull(W))
+		var/slot = module_slots.Find(A)
+		if(slot)
+			select_module(slot)
+			return
 		A.add_hiddenprint(src)
 		A.attack_robot(src)
 		return

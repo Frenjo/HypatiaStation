@@ -35,10 +35,10 @@
 /datum/storage_ui/proc/show_to(mob/user)
 	user.client.screen.Remove(boxes)
 	user.client.screen.Remove(closer)
-	user.client.screen.Remove(storage.holder.contents)
+	user.client.screen.Remove(storage.get_displayed_contents())
 	user.client.screen.Add(boxes)
 	user.client.screen.Add(closer)
-	user.client.screen.Add(storage.holder.contents)
+	user.client.screen.Add(storage.get_displayed_contents())
 	user.s_active = storage
 	is_seeing |= user
 
@@ -47,7 +47,7 @@
 		return
 	user.client.screen.Remove(boxes)
 	user.client.screen.Remove(closer)
-	user.client.screen.Remove(storage.holder.contents)
+	user.client.screen.Remove(storage.get_displayed_contents())
 	if(user.s_active == storage)
 		user.s_active = null
 	is_seeing.Remove(user)
@@ -66,7 +66,7 @@
 
 //This proc determines the size of the inventory to be displayed. Please touch it only if you know what you're doing.
 /datum/storage_ui/proc/update_layout()
-	var/adjusted_contents = length(storage.holder.contents)
+	var/adjusted_contents = length(storage.get_displayed_contents())
 
 	//Numbered contents display
 	var/list/datum/numbered_display/numbered_contents
@@ -85,7 +85,7 @@
 	RETURN_TYPE(/list/datum/numbered_display)
 
 	. = list()
-	for(var/obj/item/I in storage.holder.contents)
+	for(var/obj/item/I in storage.get_displayed_contents())
 		var/found = FALSE
 		for(var/datum/numbered_display/ND in .)
 			if(ND.sample_object.type == I.type)
@@ -101,7 +101,7 @@
 	var/cx = tx
 	var/cy = ty
 	boxes.screen_loc = "[tx]:,[ty] to [mx],[my]"
-	for(var/obj/O in storage.holder.contents)
+	for(var/obj/O in storage.get_displayed_contents())
 		O.screen_loc = "[cx],[cy]"
 		O.layer_to_hud()
 		cx++
@@ -126,7 +126,7 @@
 				cx = 4
 				cy--
 	else
-		for(var/obj/O in storage.holder.contents)
+		for(var/obj/O in storage.get_displayed_contents())
 			O.screen_loc = "[cx]:16,[cy]:16"
 			O.maptext = ""
 			O.layer_to_hud()

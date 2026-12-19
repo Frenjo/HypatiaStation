@@ -11,6 +11,7 @@
 	if(isnotnull(client))
 		handle_regular_hud_updates()
 		update_items()
+		refresh_module_inventory()
 	if(stat != DEAD) //still using power
 		use_power()
 		process_killswitch()
@@ -33,11 +34,7 @@
 		C.update_power_state()
 
 	if(isnotnull(cell) && is_component_functioning("power cell") && cell.charge > 0)
-		if(isnotnull(module_state_1))
-			cell.use(3)
-		if(isnotnull(module_state_2))
-			cell.use(3)
-		if(isnotnull(module_state_3))
+		for(var/i in 1 to length(get_equipped_modules()))
 			cell.use(3)
 
 		has_power = TRUE
@@ -63,7 +60,7 @@
 		death()
 
 	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_crit)) // Robot enters 'critically damaged' state.
-		if(isnotnull(module_state_1) || isnotnull(module_state_2) || isnotnull(module_state_3))
+		if(length(get_equipped_modules()))
 			uneq_all()
 			to_chat(src, SPAN_DANGER("SYSTEM ERROR: Critical damage sustained! All modules unresponsive!"))
 
@@ -213,12 +210,15 @@
 		for(var/obj/I in contents)
 			if(isnotnull(I) && !(istype(I, /obj/item/cell) || isradio(I) || istype(I, /obj/machinery/camera) || istype(I, /obj/item/mmi)))
 				client.screen.Add(I)
-	if(isnotnull(module_state_1))
-		module_state_1:screen_loc = UI_INV1
-	if(isnotnull(module_state_2))
-		module_state_2:screen_loc = UI_INV2
-	if(isnotnull(module_state_3))
-		module_state_3:screen_loc = UI_INV3
+	var/static/list/slot_locations = list(UI_INV1, UI_INV2, UI_INV3)
+	for(var/slot in 1 to length(module_slots))
+		var/obj/item/module = module_slots[slot]
+		if(isnull(module))
+			continue
+		module.screen_loc = slot_locations[slot]
+		if(istype(module, /obj/item/stack))
+			var/obj/item/stack/stack = module
+			stack.show_amount()
 	updateicon()
 
 /mob/living/silicon/robot/proc/process_killswitch()

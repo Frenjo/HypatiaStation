@@ -112,30 +112,3 @@
 	remove_overlay("eyes")
 	updateicon()
 	to_chat(src, "Your icon has been set. You now require a model reset to change it.")
-
-/mob/living/silicon/robot/proc/installed_modules()
-	if(weapon_lock)
-		to_chat(src, SPAN_WARNING("Weapon lock active, unable to use modules! Count: [weaponlock_time]."))
-		return
-	if(istype(model, /obj/item/robot_model/default))
-		pick_model()
-		return
-
-	var/dat = "<HEAD><TITLE>Modules</TITLE><META HTTP-EQUIV='Refresh' CONTENT='10'></HEAD><BODY>\n"
-	dat += {"<B>Activated Modules</B>
-	<BR>
-	Module 1: [module_state_1 ? "<A href='byond://?src=\ref[src];mod=\ref[module_state_1]'>[module_state_1]</A>" : "No Module"]<BR>
-	Module 2: [module_state_2 ? "<A href='byond://?src=\ref[src];mod=\ref[module_state_2]'>[module_state_2]</A>" : "No Module"]<BR>
-	Module 3: [module_state_3 ? "<A href='byond://?src=\ref[src];mod=\ref[module_state_3]'>[module_state_3]</A>" : "No Module"]<BR>
-	<BR>
-	<B>Installed Modules</B><BR><BR>"}
-
-	for(var/obj in model.modules)
-		if(!obj)
-			dat += "<B>Resource depleted</B><BR>"
-		else if(activated(obj))
-			dat += "[obj]: <B>Activated</B><BR>"
-		else
-			dat += "[obj]: <A href='byond://?src=\ref[src];act=\ref[obj]'>Activate</A><BR>"
-
-	SHOW_BROWSER(src, dat, "window=robotmod")
