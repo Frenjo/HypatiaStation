@@ -1,4 +1,4 @@
-/proc/random_hair_style(gender, species = SPECIES_HUMAN)
+/proc/random_hair_style(gender, species = /decl/species/human)
 	var/h_style = "Bald"
 
 	var/list/valid_hairstyles = list()
@@ -17,7 +17,7 @@
 
 	return h_style
 
-/proc/random_facial_hair_style(gender, species = SPECIES_HUMAN)
+/proc/random_facial_hair_style(gender, species = /decl/species/human)
 	var/f_style = "Shaved"
 
 	var/list/valid_facialhairstyles = list()
@@ -37,7 +37,7 @@
 
 		return f_style
 
-/proc/random_name(gender, species = SPECIES_HUMAN)
+/proc/random_name(gender, species = /decl/species/human)
 	if(gender == FEMALE)
 		return capitalize(pick(GLOBL.first_names_female)) + " " + capitalize(pick(GLOBL.last_names))
 	else

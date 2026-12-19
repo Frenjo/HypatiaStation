@@ -7,7 +7,7 @@
 	cure_id = /datum/reagent/ryetalyn
 	curable = 1
 	agent = "S4E1 retrovirus"
-	affected_species = list(SPECIES_HUMAN)
+	affected_species = list(/mob/living/carbon/human)
 	desc = "This disease transplants the genetic code of the intial vector into new hosts."
 	severity = "Medium"
 

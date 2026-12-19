@@ -4,10 +4,10 @@
 	desc = "Smoothly contoured and polished to a shine. Still looks like a fishbowl."
 	armor = list(melee = 20, bullet = 20, laser = 50, energy = 50, bomb = 50, bio = 100, rad = 100)
 	max_heat_protection_temperature = SPACE_SUIT_MAX_HEAT_PROTECTION_TEMPERATURE
-	species_restricted = list(SPECIES_HUMAN, SPECIES_SKRELL)
+	species_restricted = list(/decl/species/human, /decl/species/skrell)
 	sprite_sheets = list(
-		SPECIES_HUMAN = 'icons/mob/species/skrell/helmet.dmi',
-		SPECIES_SKRELL = 'icons/mob/species/skrell/helmet.dmi'
+		/decl/species/human = 'icons/mob/species/skrell/helmet.dmi',
+		/decl/species/skrell = 'icons/mob/species/skrell/helmet.dmi'
 	)
 
 /obj/item/clothing/head/helmet/space/skrell/white
@@ -30,10 +30,10 @@
 	)
 	heat_protection = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS | HANDS
 	max_heat_protection_temperature = SPACE_SUIT_MAX_HEAT_PROTECTION_TEMPERATURE
-	species_restricted = list(SPECIES_HUMAN, SPECIES_SKRELL)
+	species_restricted = list(/decl/species/human, /decl/species/skrell)
 	sprite_sheets = list(
-		SPECIES_HUMAN = 'icons/mob/species/skrell/suit.dmi',
-		SPECIES_SKRELL = 'icons/mob/species/skrell/suit.dmi'
+		/decl/species/human = 'icons/mob/species/skrell/suit.dmi',
+		/decl/species/skrell = 'icons/mob/species/skrell/suit.dmi'
 	)
 
 /obj/item/clothing/suit/space/skrell/white
@@ -52,9 +52,9 @@
 	heat_protection = HEAD
 	max_heat_protection_temperature = SPACE_SUIT_MAX_HEAT_PROTECTION_TEMPERATURE
 	var/up = 0 //So Soghun helmets play nicely with the weldervision check.
-	species_restricted = list(SPECIES_SOGHUN)
+	species_restricted = list(/decl/species/soghun)
 	sprite_sheets = list(
-		SPECIES_SOGHUN = 'icons/mob/species/soghun/helmet.dmi'
+		/decl/species/soghun = 'icons/mob/species/soghun/helmet.dmi'
 	)
 
 /obj/item/clothing/head/helmet/space/soghun/helmet_cheap
@@ -72,9 +72,9 @@
 	)
 	heat_protection = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS | HANDS
 	max_heat_protection_temperature = SPACE_SUIT_MAX_HEAT_PROTECTION_TEMPERATURE
-	species_restricted = list(SPECIES_SOGHUN)
+	species_restricted = list(/decl/species/soghun)
 	sprite_sheets = list(
-		SPECIES_SOGHUN = 'icons/mob/species/soghun/suit.dmi'
+		/decl/species/soghun = 'icons/mob/species/soghun/suit.dmi'
 	)
 
 /obj/item/clothing/suit/space/soghun/rig_cheap
@@ -112,19 +112,19 @@
 	armor = list(melee = 60, bullet = 50, laser = 30, energy = 15, bomb = 30, bio = 30, rad = 30)
 	heat_protection = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS | HANDS
 	max_heat_protection_temperature = SPACE_SUIT_MAX_HEAT_PROTECTION_TEMPERATURE
-	species_restricted = list(SPECIES_VOX, SPECIES_VOX_ARMALIS)
+	species_restricted = list(/decl/species/vox, /decl/species/vox/armalis)
 	sprite_sheets = list(
-		SPECIES_VOX = 'icons/mob/species/vox/suit.dmi',
-		SPECIES_VOX_ARMALIS = 'icons/mob/species/armalis/suit.dmi',
+		/decl/species/vox = 'icons/mob/species/vox/suit.dmi',
+		/decl/species/vox/armalis = 'icons/mob/species/armalis/suit.dmi',
 	)
 
 /obj/item/clothing/head/helmet/space/vox
 	armor = list(melee = 60, bullet = 50, laser = 30, energy = 15, bomb = 30, bio = 30, rad = 30)
 	item_flags = ITEM_FLAG_STOPS_PRESSURE_DAMAGE | ITEM_FLAG_COVERS_EYES
-	species_restricted = list(SPECIES_VOX, SPECIES_VOX_ARMALIS)
+	species_restricted = list(/decl/species/vox, /decl/species/vox/armalis)
 	sprite_sheets = list(
-		SPECIES_VOX = 'icons/mob/species/vox/head.dmi',
-		SPECIES_VOX_ARMALIS = 'icons/mob/species/armalis/head.dmi',
+		/decl/species/vox = 'icons/mob/species/vox/head.dmi',
+		/decl/species/vox/armalis = 'icons/mob/species/armalis/head.dmi',
 	)
 
 /obj/item/clothing/head/helmet/space/vox/pressure
@@ -177,7 +177,7 @@
 
 /obj/item/clothing/under/vox
 	has_sensor = 0
-	species_restricted = list(SPECIES_VOX)
+	species_restricted = list(/decl/species/vox)
 
 /obj/item/clothing/under/vox/vox_casual
 	name = "alien clothing"
@@ -201,10 +201,10 @@
 	siemens_coefficient = 0
 	permeability_coefficient = 0.05
 	item_color = "gloves-vox"
-	species_restricted = list(SPECIES_VOX, SPECIES_VOX_ARMALIS)
+	species_restricted = list(/decl/species/vox, /decl/species/vox/armalis)
 	sprite_sheets = list(
-		SPECIES_VOX = 'icons/mob/species/vox/gloves.dmi',
-		SPECIES_VOX_ARMALIS = 'icons/mob/species/armalis/gloves.dmi',
+		/decl/species/vox = 'icons/mob/species/vox/gloves.dmi',
+		/decl/species/vox/armalis = 'icons/mob/species/armalis/gloves.dmi',
 	)
 
 /obj/item/clothing/shoes/magboots/vox
@@ -212,10 +212,10 @@
 	name = "vox boots"
 	item_state = "boots-vox"
 	icon_state = "boots-vox"
-	species_restricted = list(SPECIES_VOX, SPECIES_VOX_ARMALIS)
+	species_restricted = list(/decl/species/vox, /decl/species/vox/armalis)
 	sprite_sheets = list(
-		SPECIES_VOX = 'icons/mob/species/vox/feet.dmi',
-		SPECIES_VOX_ARMALIS = 'icons/mob/species/armalis/feet.dmi',
+		/decl/species/vox = 'icons/mob/species/vox/feet.dmi',
+		/decl/species/vox/armalis = 'icons/mob/species/armalis/feet.dmi',
 	)
 
 /obj/item/clothing/shoes/magboots/vox/attack_self(mob/user)
@@ -234,4 +234,4 @@
 	desc = "A space-capable helmet designed to prevent a Plasmalin from combusting in a human-breathable atmosphere."
 	icon_state = "rig0-standard-plasmalin"
 	item_state = "rig0-standard-plasmalin"
-	species_restricted = list(SPECIES_PLASMALIN)
+	species_restricted = list(/decl/species/plasmalin)

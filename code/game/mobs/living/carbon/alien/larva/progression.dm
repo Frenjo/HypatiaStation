@@ -12,8 +12,13 @@
 		SPAN_INFO("<b>Drones</b> are the working class, offering the largest plasma storage and generation. They are the only caste which may evolve again, turning into the dreaded alien queen.")
 	)
 	to_chat(src, jointext(message, "<br>"))
-	var/alien_caste = alert(src, "Please choose which alien caste you shall belong to.", , "Hunter", "Sentinel", "Drone")
-	return alien_caste ? "Xenomorph [alien_caste]" : null
+	switch(alert(src, "Please choose which alien caste you shall belong to.", , "Hunter", "Sentinel", "Drone"))
+		if("Hunter")
+			return /decl/species/xenos/hunter
+		if("Sentinel")
+			return /decl/species/xenos/sentinel
+		if("Drone")
+			return /decl/species/xenos/drone
 
 /mob/living/carbon/alien/larva/show_evolution_blurb()
 	return

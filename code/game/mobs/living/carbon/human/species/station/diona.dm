@@ -1,5 +1,5 @@
 /decl/species/diona
-	name = SPECIES_DIONA
+	name = "Diona"
 	icobase = 'icons/mob/human_races/r_diona.dmi'
 	deform = 'icons/mob/human_races/r_def_plant.dmi'
 	language = "Rootspeak"

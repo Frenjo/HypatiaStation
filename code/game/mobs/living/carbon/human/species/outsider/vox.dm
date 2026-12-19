@@ -1,5 +1,5 @@
 /decl/species/vox
-	name = SPECIES_VOX
+	name = "Vox"
 	icobase = 'icons/mob/human_races/r_vox.dmi'
 	deform = 'icons/mob/human_races/r_def_vox.dmi'
 	language = "Vox-Pidgin"
@@ -32,7 +32,7 @@
 	)
 
 /decl/species/vox/armalis
-	name = SPECIES_VOX_ARMALIS
+	name = "Vox Armalis"
 	icobase = 'icons/mob/human_races/r_armalis.dmi'
 	deform = 'icons/mob/human_races/r_armalis.dmi'
 	language = "Vox-pidgin"

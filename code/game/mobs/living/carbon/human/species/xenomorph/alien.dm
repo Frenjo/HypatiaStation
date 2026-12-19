@@ -1,27 +1,27 @@
-/proc/create_new_xenomorph(alien_caste, target)
+/proc/create_new_xenomorph(caste_type, target)
 	target = GET_TURF(target)
-	if(isnull(target) || isnull(alien_caste))
+	if(isnull(target) || isnull(caste_type))
 		return
 
 	var/mob/living/carbon/human/new_alien = new /mob/living/carbon/human(target)
-	new_alien.set_species("Xenomorph [alien_caste]")
+	new_alien.set_species(caste_type)
 	return new_alien
 
 /mob/living/carbon/human/xdrone/New(new_loc)
 	h_style = "Bald"
-	. = ..(new_loc, SPECIES_XENOMORPH_DRONE)
+	. = ..(new_loc, /decl/species/xenos/drone)
 
 /mob/living/carbon/human/xsentinel/New(new_loc)
 	h_style = "Bald"
-	. = ..(new_loc, SPECIES_XENOMORPH_SENTINEL)
+	. = ..(new_loc, /decl/species/xenos/sentinel)
 
 /mob/living/carbon/human/xhunter/New(new_loc)
 	h_style = "Bald"
-	. = ..(new_loc, SPECIES_XENOMORPH_HUNTER)
+	. = ..(new_loc, /decl/species/xenos/hunter)
 
 /mob/living/carbon/human/xqueen/New(new_loc)
 	h_style = "Bald"
-	. = ..(new_loc, SPECIES_XENOMORPH_QUEEN)
+	. = ..(new_loc, /decl/species/xenos/queen)
 
 /mob/living/carbon/human/Stat()
 	. = ..()

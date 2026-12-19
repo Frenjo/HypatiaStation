@@ -59,11 +59,14 @@
 					new_mob = new /mob/living/simple/slime(M.loc)
 				new_mob.universal_speak = TRUE
 			if("xeno")
-				var/alien_caste = pick("Hunter", "Sentinel", "Drone", "Larva")
-				new_mob = create_new_xenomorph(alien_caste, M.loc)
+				var/xeno_type = pick(/decl/species/xenos/hunter, /decl/species/xenos/sentinel, /decl/species/xenos/drone, /mob/living/carbon/alien/larva)
+				if(ispath(xeno_type, /decl/species))
+					new_mob = create_new_xenomorph(xeno_type, M.loc)
+				else
+					new_mob = new xeno_type(M.loc)
 				new_mob.universal_speak = TRUE
 			if("human")
-				new_mob = new /mob/living/carbon/human(M.loc, pick(GLOBL.all_species))
+				new_mob = new /mob/living/carbon/human(M.loc, pick(subtypesof(/decl/species)))
 				if(M.gender == MALE)
 					new_mob.gender = MALE
 					new_mob.name = pick(GLOBL.first_names_male)
@@ -77,7 +80,7 @@
 				A.randomize_appearance_for(new_mob)
 
 				var/mob/living/carbon/human/H = new_mob
-				var/newspecies = pick(GLOBL.all_species)
+				var/newspecies = pick(subtypesof(/decl/species))
 				H.set_species(newspecies)
 			else
 				return

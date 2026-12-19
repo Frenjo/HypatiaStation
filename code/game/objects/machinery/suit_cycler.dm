@@ -27,10 +27,10 @@
 	//Departments that the cycler can paint suits to look like.
 	var/list/departments = list("Engineering", "Mining", "Medical", "Security", "Atmos")
 	//Species that the suits can be configured to fit.
-	var/list/species = list(SPECIES_HUMAN, SPECIES_TAJARAN)
+	var/list/species = list(/decl/species/human, /decl/species/tajaran)
 
 	var/target_department = "Engineering"
-	var/target_species = SPECIES_HUMAN
+	var/target_species = /decl/species/human
 
 	var/mob/living/carbon/human/occupant = null
 	var/obj/item/clothing/suit/space/rig/suit = null
@@ -49,14 +49,14 @@
 	model_text = "Engineering"
 	req_access = list(ACCESS_CONSTRUCTION)
 	departments = list("Engineering", "Atmos")
-	species = list(SPECIES_HUMAN, SPECIES_TAJARAN)
+	species = list(/decl/species/human, /decl/species/tajaran)
 
 /obj/machinery/suit_cycler/mining
 	name = "suit cycler (Mining)"
 	model_text = "Mining"
 	req_access = list(ACCESS_MINING)
 	departments = list("Mining")
-	species = list(SPECIES_HUMAN, SPECIES_TAJARAN)
+	species = list(/decl/species/human, /decl/species/tajaran)
 	target_department = "Mining"
 
 /obj/machinery/suit_cycler/security
@@ -64,7 +64,7 @@
 	model_text = "Security"
 	req_access = list(ACCESS_SECURITY)
 	departments = list("Security")
-	species = list(SPECIES_HUMAN, SPECIES_SOGHUN, SPECIES_TAJARAN)
+	species = list(/decl/species/human, /decl/species/soghun, /decl/species/tajaran)
 	target_department = "Security"
 
 /obj/machinery/suit_cycler/attack_ai(mob/user)
@@ -215,7 +215,8 @@
 		dat += "<A href='byond://?src=\ref[src];select_rad_level=1'>\[select power level\]</a> <A href='byond://?src=\ref[src];begin_decontamination=1'>\[begin decontamination cycle\]</a><br><hr>"
 
 		dat += "<h2>Customisation</h2>"
-		dat += "<b>Target product: <A href='byond://?src=\ref[src];select_department=1'>[target_department]</a>, <A href='byond://?src=\ref[src];select_species=1'>[target_species]</a>."
+		var/decl/species/species_decl = isnotnull(target_species) ? GET_DECL_INSTANCE(target_species) : null
+		dat += "<b>Target product: <A href='byond://?src=\ref[src];select_department=1'>[target_department]</a>, <A href='byond://?src=\ref[src];select_species=1'>[species_decl?.name]</a>."
 		dat += "<A href='byond://?src=\ref[src];apply_paintjob=1'><br>\[apply customisation routine\]</a><br><hr>"
 
 	SHOW_BROWSER(user, dat, "window=suit_cycler")
@@ -239,7 +240,11 @@
 	else if(href_list["select_department"])
 		target_department = input("Please select the target department paintjob.", "Suit cycler", null) as null|anything in departments
 	else if(href_list["select_species"])
-		target_species = input("Please select the target species configuration.", "Suit cycler", null) as null|anything in species
+		var/list/species_names = list()
+		for(var/path in species)
+			var/decl/species/species_decl = GET_DECL_INSTANCE(path)
+			species_names.Add(species_decl.name)
+		target_species = GLOBL.all_species[input("Please select the target species configuration.", "Suit cycler", null) as null|anything in species_names]
 	else if(href_list["select_rad_level"])
 		var/choices = list(1, 2, 3)
 		if(emagged)
@@ -385,21 +390,21 @@
 		return
 
 	switch(target_species)
-		if(SPECIES_HUMAN, SPECIES_SKRELL)
+		if(/decl/species/human, /decl/species/skrell)
 			if(helmet)
-				helmet.species_restricted = list("exclude", SPECIES_SOGHUN, SPECIES_TAJARAN, SPECIES_DIONA, SPECIES_VOX)
+				helmet.species_restricted = list("exclude", /decl/species/soghun, /decl/species/tajaran, /decl/species/diona, /decl/species/vox)
 			if(suit)
-				suit.species_restricted = list("exclude", SPECIES_SOGHUN, SPECIES_TAJARAN, SPECIES_DIONA, SPECIES_VOX)
-		if(SPECIES_SOGHUN)
+				suit.species_restricted = list("exclude", /decl/species/soghun, /decl/species/tajaran, /decl/species/diona, /decl/species/vox)
+		if(/decl/species/soghun)
 			if(helmet)
-				helmet.species_restricted = list(SPECIES_SOGHUN)
+				helmet.species_restricted = list(/decl/species/soghun)
 			if(suit)
-				suit.species_restricted = list(SPECIES_SOGHUN)
-		if(SPECIES_TAJARAN)
+				suit.species_restricted = list(/decl/species/soghun)
+		if(/decl/species/tajaran)
 			if(helmet)
-				helmet.species_restricted = list(SPECIES_TAJARAN)
+				helmet.species_restricted = list(/decl/species/tajaran)
 			if(suit)
-				suit.species_restricted = list(SPECIES_TAJARAN)
+				suit.species_restricted = list(/decl/species/tajaran)
 
 	switch(target_department)
 		if("Engineering")

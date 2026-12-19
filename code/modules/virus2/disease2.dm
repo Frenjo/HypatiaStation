@@ -10,7 +10,7 @@
 	var/list/datum/disease2/effectholder/effects = list()
 	var/antigen = 0 // 16 bits describing the antigens, when one bit is set, a cure with that bit can dock here
 	var/max_stage = 4
-	var/list/affected_species = list(SPECIES_HUMAN, SPECIES_SOGHUN, SPECIES_SKRELL, SPECIES_TAJARAN)
+	var/list/affected_species = list(/decl/species/human, /decl/species/soghun, /decl/species/skrell, /decl/species/tajaran)
 
 /datum/disease2/disease/New()
 	uniqueID = rand(0, 10000)
@@ -31,16 +31,14 @@
 	antigen |= text2num(pick(GLOBL.antigen_list))
 	spreadtype = prob(70) ? "Airborne" : "Contact"
 
-	if(length(GLOBL.all_species))
-		affected_species = get_infectable_species()
+	affected_species = get_infectable_species()
 
 /proc/get_infectable_species()
 	var/list/meat = list()
 	var/list/res = list()
-	for (var/specie in GLOBL.all_species)
-		var/decl/species/S = GLOBL.all_species[specie]
+	for_no_type_check(var/decl/species/S, GET_DECL_SUBTYPE_INSTANCES(/decl/species))
 		if(!HAS_SPECIES_FLAGS(S, SPECIES_FLAG_IS_SYNTHETIC))
-			meat += S.name
+			meat += S.type
 	if(length(meat))
 		var/num = rand(1, length(meat))
 		for(var/i = 0, i < num, i++)
@@ -115,7 +113,7 @@
 	if(prob(5))
 		antigen = text2num(pick(GLOBL.antigen_list))
 		antigen |= text2num(pick(GLOBL.antigen_list))
-	if(prob(5) && length(GLOBL.all_species))
+	if(prob(5))
 		affected_species = get_infectable_species()
 
 /datum/disease2/disease/proc/getcopy()
@@ -177,8 +175,9 @@ var/global/list/virusDB = list()
 	r += "<BR>Spread form : [spreadtype]"
 	r += "<BR>Progress Speed : [stageprob * 10]"
 	r += "<BR>Affected species:"
-	for(var/S in affected_species)
-		r += "<BR>[S]"
+	for(var/path in affected_species)
+		var/decl/species/S = GET_DECL_INSTANCE(path)
+		r += "<BR>[S.name]"
 	for(var/datum/disease2/effectholder/E in effects)
 		r += "<BR>Effect:[E.effect.name]. Strength : [E.multiplier * 8]. Verosity : [E.chance * 15]. Type : [5-E.stage]."
 

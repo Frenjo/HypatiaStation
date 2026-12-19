@@ -16,7 +16,7 @@
 	mob_push_flags = MONKEY|SLIME|SIMPLE_ANIMAL|ALIEN
 
 	var/obj/item/card/id/id_store = null	// Fix for station bounced radios -- Skie
-	var/greaterform = SPECIES_HUMAN				// Used when humanizing a monkey.
+	var/greaterform = /decl/species/human				// Used when humanizing a monkey.
 	//var/uni_append = "12C4E2"					// Small appearance modifier for different species.
 	var/list/uni_append = list(0x12C, 0x4E2)	// Same as above for DNA2.
 	var/update_muts = 1							// Monkey gene must be set at start.
@@ -83,19 +83,19 @@
 /mob/living/carbon/monkey/soghun/New()
 	..()
 	dna.mutantrace = "lizard"
-	greaterform = SPECIES_SOGHUN
+	greaterform = /decl/species/soghun
 	add_language("Sinta'unathi")
 
 /mob/living/carbon/monkey/skrell/New()
 	..()
 	dna.mutantrace = "skrell"
-	greaterform = SPECIES_SKRELL
+	greaterform = /decl/species/skrell
 	add_language("Skrellian")
 
 /mob/living/carbon/monkey/tajara/New()
 	..()
 	dna.mutantrace = "tajaran"
-	greaterform = SPECIES_TAJARAN
+	greaterform = /decl/species/tajaran
 	add_language("Siik'tajr")
 
 /mob/living/carbon/monkey/diona/New()
@@ -103,7 +103,7 @@
 	alien = 1
 	gender = NEUTER
 	dna.mutantrace = "plant"
-	greaterform = SPECIES_DIONA
+	greaterform = /decl/species/diona
 	add_language("Rootspeak")
 
 /mob/living/carbon/monkey/movement_delay()

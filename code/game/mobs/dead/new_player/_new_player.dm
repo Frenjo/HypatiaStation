@@ -133,9 +133,10 @@
 			to_chat(user, SPAN_WARNING("The round is either not ready, or has already finished..."))
 			return
 
-		if(client.prefs.species != SPECIES_HUMAN)
-			if(!is_alien_whitelisted(src, client.prefs.species) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
-				src << alert("You are currently not whitelisted to play [client.prefs.species].")
+		if(client.prefs.species != /decl/species/human)
+			var/decl/species/chosen_species = GET_DECL_INSTANCE(client.prefs.species)
+			if(!is_alien_whitelisted(src, chosen_species.name) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
+				src << alert("You are currently not whitelisted to play [chosen_species.name].")
 				return
 
 		late_join_choices_panel()
@@ -148,8 +149,9 @@
 			to_chat(user, SPAN_INFO("There is an administrative lock on entering the game!"))
 			return
 
-		if(!is_alien_whitelisted(src, client.prefs.species) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
-			src << alert("You are currently not whitelisted to play [client.prefs.species].")
+		var/decl/species/chosen_species = GET_DECL_INSTANCE(client.prefs.species)
+		if(!is_alien_whitelisted(src, chosen_species.name) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
+			src << alert("You are currently not whitelisted to play [chosen_species.name].")
 			return 0
 
 		attempt_late_spawn(topic.get("SelectedJob"), client.prefs.spawnpoint)
@@ -364,18 +366,15 @@
 
 	var/mob/living/carbon/human/new_character
 
-	var/decl/species/chosen_species
-	if(client.prefs.species)
-		chosen_species = GLOBL.all_species[client.prefs.species]
-	if(chosen_species)
-		if(is_alien_whitelisted(src, client.prefs.species) || !CONFIG_GET(/decl/configuration_entry/usealienwhitelist) || !HAS_SPECIES_FLAGS(chosen_species, SPECIES_FLAG_IS_WHITELISTED) \
-		|| (client.holder.rights & R_ADMIN))// Have to recheck admin due to no usr at roundstart. Latejoins are fine though.
-			new_character = new(loc, client.prefs.species)
+	var/decl/species/chosen_species = GET_DECL_INSTANCE(client.prefs.species)
+	if(is_alien_whitelisted(src, chosen_species.name) || !CONFIG_GET(/decl/configuration_entry/usealienwhitelist) || !HAS_SPECIES_FLAGS(chosen_species, SPECIES_FLAG_IS_WHITELISTED) \
+	|| (client.holder.rights & R_ADMIN))// Have to recheck admin due to no usr at roundstart. Latejoins are fine though.
+		new_character = new(loc, client.prefs.species)
 
-		if(!new_character)
-			new_character = new(loc)
+	if(!new_character)
+		new_character = new(loc)
 
-		new_character.lastarea = GET_AREA(src)
+	new_character.lastarea = GET_AREA(src)
 
 	var/datum/language/chosen_language
 	if(client.prefs.secondary_language)

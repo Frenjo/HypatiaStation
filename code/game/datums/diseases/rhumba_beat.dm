@@ -6,7 +6,7 @@
 	cure = "Chick Chicky Boom!"
 	cure_id = list(/datum/reagent/plasma)
 	agent = "Unknown"
-	affected_species = list(SPECIES_HUMAN)
+	affected_species = list(/mob/living/carbon/human)
 	permeability_mod = 1
 
 /datum/disease/rhumba_beat/stage_act()

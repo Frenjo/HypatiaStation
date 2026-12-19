@@ -1,5 +1,5 @@
 /decl/species/tajaran
-	name = SPECIES_TAJARAN
+	name = "Tajaran"
 	icobase = 'icons/mob/human_races/r_tajaran.dmi'
 	deform = 'icons/mob/human_races/r_def_tajaran.dmi'
 	language = "Siik'maas"

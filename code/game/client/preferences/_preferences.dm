@@ -48,7 +48,7 @@
 	var/r_eyes = 0						//Eye color
 	var/g_eyes = 0						//Eye color
 	var/b_eyes = 0						//Eye color
-	var/species = SPECIES_HUMAN
+	var/species = /decl/species/human // This is saved by name.
 	var/secondary_language = "None"		//Secondary language
 
 	//Mob preview
@@ -136,7 +136,7 @@
 	character.name = character.real_name
 	if(isnotnull(character.dna))
 		character.dna.real_name = character.real_name
-	character.species = GLOBL.all_species[species]
+	character.species = GET_DECL_INSTANCE(species)
 
 	character.flavor_text = flavor_text
 	character.med_record = med_record

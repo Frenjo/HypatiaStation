@@ -8,7 +8,7 @@
 	icon = 'icons/obj/items/devices/device.dmi'
 	icon_state = "modkit"
 	var/parts = MODKIT_FULL
-	var/list/target_species = list(SPECIES_HUMAN, SPECIES_SKRELL)
+	var/list/target_species = list(/decl/species/human, /decl/species/skrell)
 
 	var/list/permitted_types = list(
 		/obj/item/clothing/head/helmet/space/rig,
@@ -50,13 +50,14 @@
 /obj/item/modkit/tajaran
 	name = "tajara hardsuit modification kit"
 	desc = "A kit containing all the needed tools and parts to modify a hardsuit for another user. This one looks like it's meant for Tajara."
-	target_species = list(SPECIES_TAJARAN)
+	target_species = list(/decl/species/tajaran)
 
 /obj/item/modkit/get_examine_text()
 	. = ..()
 	. += SPAN_INFO("It looks as though it modifies hardsuits to fit the following users:")
-	for(var/species in target_species)
-		. += SPAN_INFO("- <em>[species]</em>")
+	for(var/path in target_species)
+		var/decl/species/species = GET_DECL_INSTANCE(path)
+		. += SPAN_INFO("- <em>[species.name]</em>")
 
 #undef MODKIT_HELMET
 #undef MODKIT_SUIT

@@ -8,7 +8,7 @@
 	cure_id = list(/datum/reagent/spaceacillin, /datum/reagent/glycerol)
 	cure_chance = 5
 	agent = "Rip-LEY Alien Microbes"
-	affected_species = list(SPECIES_HUMAN)
+	affected_species = list(/mob/living/carbon/human)
 
 	var/gibbed = 0
 

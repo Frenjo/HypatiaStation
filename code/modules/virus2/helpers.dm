@@ -80,7 +80,7 @@
 
 	if(ishuman(M))
 		var/mob/living/carbon/human/chump = M
-		if (!(chump.species.name in disease.affected_species))
+		if (!(chump.species.type in disease.affected_species))
 			return
 
 //	log_debug("Infecting [M]")

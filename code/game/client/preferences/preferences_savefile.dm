@@ -126,7 +126,8 @@
 	FROM_SAVEFILE(S, "name_is_always_random", be_random_name)
 	FROM_SAVEFILE(S, "gender", gender)
 	FROM_SAVEFILE(S, "age", age)
-	FROM_SAVEFILE(S, "species", species)
+	var/species_name = null
+	FROM_SAVEFILE(S, "species", species_name)
 	FROM_SAVEFILE(S, "language", secondary_language)
 	FROM_SAVEFILE(S, "spawnpoint", spawnpoint)
 
@@ -179,8 +180,7 @@
 	// Sanitize.
 	metadata		= sanitize_text(metadata, initial(metadata))
 	real_name		= reject_bad_name(real_name)
-	if(isnull(species))
-		species = SPECIES_HUMAN
+	species			= GLOBL.all_species[species_name] || /decl/species/human
 	if(isnull(secondary_language))
 		secondary_language = "None"
 	if(isnull(spawnpoint))
@@ -246,7 +246,8 @@
 	TO_SAVEFILE(S, "name_is_always_random", be_random_name)
 	TO_SAVEFILE(S, "gender", gender)
 	TO_SAVEFILE(S, "age", age)
-	TO_SAVEFILE(S, "species", species)
+	var/decl/species/species_decl = GET_DECL_INSTANCE(species)
+	TO_SAVEFILE(S, "species", species_decl.name)
 	TO_SAVEFILE(S, "language", secondary_language)
 	TO_SAVEFILE(S, "hair_red", r_hair)
 	TO_SAVEFILE(S, "hair_green", g_hair)

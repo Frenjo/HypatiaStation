@@ -98,7 +98,7 @@
 	vox.mind.name = vox.name
 	vox.age = rand(12, 20)
 	vox.dna.mutantrace = "vox"
-	vox.set_species(SPECIES_VOX, TRUE)
+	vox.set_species(/decl/species/vox, TRUE)
 	register_cortical_stack(vox)
 	vox.languages = list() // Removing language from chargen.
 	vox.flavor_text = ""
@@ -269,7 +269,7 @@
 	return TRUE
 
 /decl/special_role/raider/proc/create_vox_raider(turf/spawn_turf)
-	var/mob/living/carbon/human/new_vox = new /mob/living/carbon/human(spawn_turf, SPECIES_VOX)
+	var/mob/living/carbon/human/new_vox = new /mob/living/carbon/human(spawn_turf, /decl/species/vox)
 
 	new_vox.gender = pick(MALE, FEMALE)
 	new_vox.h_style = "Short Vox Quills"

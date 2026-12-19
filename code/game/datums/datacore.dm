@@ -271,7 +271,7 @@ using /datum/datacore/proc/manifest_inject(), or manifest_insert()
 		G.fields["p_stat"]		= "Active"
 		G.fields["m_stat"]		= "Stable"
 		G.fields["sex"]			= H.gender
-		G.fields["species"]		= H.get_species()
+		G.fields["species"]		= H.get_species_name()
 		G.fields["photo"]		= get_id_photo(H)
 		if(H.gen_record && !jobban_isbanned(H, "Records"))
 			G.fields["notes"] = H.gen_record

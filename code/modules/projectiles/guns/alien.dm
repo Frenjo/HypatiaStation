@@ -90,7 +90,7 @@
 
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		if(H.species?.name != SPECIES_VOX)
+		if(H.species?.type != /decl/species/vox)
 			to_chat(user, SPAN_WARNING("The weapon does not respond to you!"))
 			return
 	else

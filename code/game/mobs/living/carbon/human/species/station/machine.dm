@@ -1,5 +1,5 @@
 /decl/species/machine
-	name = SPECIES_MACHINE
+	name = "Machine"
 	icobase = 'icons/mob/human_races/r_machine.dmi'
 	deform = 'icons/mob/human_races/r_machine.dmi'
 	language = "Binary Audio Language"

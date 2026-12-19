@@ -1,5 +1,5 @@
 /decl/species/skrell
-	name = SPECIES_SKRELL
+	name = "Skrell"
 	icobase = 'icons/mob/human_races/r_skrell.dmi'
 	deform = 'icons/mob/human_races/r_def_skrell.dmi'
 	language = "Skrellian"

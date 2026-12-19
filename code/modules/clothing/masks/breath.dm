@@ -40,10 +40,10 @@
 	icon_state = "voxmask"
 	item_state = "voxmask"
 	permeability_coefficient = 0.01
-	species_restricted = list(SPECIES_VOX, SPECIES_VOX_ARMALIS)
+	species_restricted = list(/decl/species/vox, /decl/species/vox/armalis)
 	sprite_sheets = list(
-		SPECIES_VOX = 'icons/mob/species/vox/mask.dmi',
-		SPECIES_VOX_ARMALIS = 'icons/mob/species/armalis/mask.dmi',
+		/decl/species/vox = 'icons/mob/species/vox/mask.dmi',
+		/decl/species/vox/armalis = 'icons/mob/species/armalis/mask.dmi',
 	)
 
 /obj/item/clothing/mask/breath/vox/attack_self(mob/user)
@@ -51,7 +51,7 @@
 
 /obj/item/clothing/mask/breath/vox/mob_can_equip(mob/M, slot)
 	var/mob/living/carbon/human/V = M
-	if(V.species.name != SPECIES_VOX)
+	if(V.species.type != /decl/species/vox)
 		to_chat(V, SPAN_WARNING("This clearly isn't designed for your species!"))
 		return 0
 

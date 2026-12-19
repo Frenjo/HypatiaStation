@@ -29,7 +29,8 @@
 	dat += "<table><tr><td>"
 	dat += "<b>Body</b> (<a href='byond://?_src_=prefs;preference=all;task=random'>&reg;</A>)"
 	dat += "<br>"
-	dat += "Species: <a href='byond://?src=\ref[user];preference=species;task=input'>[species]</a>"
+	var/decl/species/species_decl = GET_DECL_INSTANCE(species)
+	dat += "Species: <a href='byond://?src=\ref[user];preference=species;task=input'>[species_decl.name]</a>"
 	dat += "<br>"
 	dat += "Secondary Language:<br><a href='byond://?src=\ref[user];preference=language;task=input'>[secondary_language]</a>"
 	dat += "<br>"

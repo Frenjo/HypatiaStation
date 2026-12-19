@@ -724,7 +724,13 @@
 	if(!species)
 		set_species()
 
-	if(dna && dna.mutantrace == "golem")
+	if(dna?.mutantrace == "golem")
+		return null
+
+	return species.type
+
+/mob/living/carbon/human/get_species_name()
+	if(isnull(get_species()))
 		return "Animated Construct"
 
 	return species.name
@@ -1079,10 +1085,11 @@
 	else
 		to_chat(usr, SPAN_INFO("[self ? "Your" : "[src]'s"] pulse is [src.get_pulse(GETPULSE_HAND)]."))
 
+// Takes the typepath of the new species.
 /mob/living/carbon/human/proc/set_species(new_species, force_organs)
 	if(isnull(dna))
 		if(isnull(new_species))
-			new_species = SPECIES_HUMAN
+			new_species = /decl/species/human
 	else
 		if(isnull(new_species))
 			new_species = dna.species
@@ -1090,12 +1097,12 @@
 			dna.species = new_species
 
 	if(isnotnull(species))
-		if(isnotnull(species.name) && species.name == new_species)
+		if(species.type == new_species)
 			return
 		if(isnotnull(species.language))
 			remove_language(species.language)
 
-	species = GLOBL.all_species[new_species]
+	species = GET_DECL_INSTANCE(new_species)
 
 	if(force_organs || !length(organs))
 		species.create_organs(src)

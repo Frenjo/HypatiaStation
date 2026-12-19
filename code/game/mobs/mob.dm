@@ -852,7 +852,11 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	resting = max(resting + amount, 0)
 	return
 
+// Returns the typepath of the mob's species, if it has one.
 /mob/proc/get_species()
+	return null
+
+/mob/proc/get_species_name()
 	return ""
 
 /mob/proc/flash_weak_pain()

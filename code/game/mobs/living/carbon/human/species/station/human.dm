@@ -1,5 +1,5 @@
 /decl/species/human
-	name = SPECIES_HUMAN
+	name = "Human"
 	language = "Sol Common"
 	primitive = /mob/living/carbon/monkey
 

@@ -5,7 +5,7 @@
 	cure = "Iron"
 	cure_id = /datum/reagent/iron
 	agent = "Fukkos Miracos"
-	affected_species = list(SPECIES_HUMAN)
+	affected_species = list(/mob/living/carbon/human)
 	curable = 0
 	permeability_mod = 0.75
 	desc = "This disease disrupts the magnetic field of your body, making it act as if a powerful magnet. Injections of iron help stabilize the field."

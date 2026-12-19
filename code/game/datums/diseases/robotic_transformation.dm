@@ -8,7 +8,7 @@
 	cure_id = list(/datum/reagent/copper)
 	cure_chance = 5
 	agent = "R2D2 Nanomachines"
-	affected_species = list(SPECIES_HUMAN)
+	affected_species = list(/mob/living/carbon/human)
 	desc = "This disease, actually acute nanomachine infection, converts the victim into a cyborg."
 	severity = "Major"
 

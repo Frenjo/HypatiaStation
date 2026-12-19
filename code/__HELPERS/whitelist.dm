@@ -39,7 +39,7 @@ GLOBAL_GLOBL_LIST_NEW(alien_whitelist)
 /proc/is_alien_whitelisted(mob/M, thing_name)
 	if(!CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
 		return TRUE
-	if(thing_name == SPECIES_HUMAN)
+	if(thing_name == /decl/species/human::name)
 		return TRUE
 	if(check_rights(R_ADMIN, 0))
 		return TRUE

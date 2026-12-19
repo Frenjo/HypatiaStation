@@ -6,7 +6,7 @@
 	cure_id = /datum/reagent/spaceacillin
 	cure_chance = 10
 	agent = "H13N1 flu virion"
-	affected_species = list(SPECIES_HUMAN, "Monkey")
+	affected_species = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
 	permeability_mod = 0.75
 	desc = "If left untreated the subject will feel quite unwell."
 	severity = "Medium"

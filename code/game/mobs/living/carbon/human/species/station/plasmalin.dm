@@ -1,5 +1,5 @@
 /decl/species/plasmalin
-	name = SPECIES_PLASMALIN
+	name = "Plasmalin"
 	icobase = 'icons/mob/human_races/r_plasmalin.dmi'
 	deform = 'icons/mob/human_races/r_plasmalin.dmi'
 	language = "Plasmalin"

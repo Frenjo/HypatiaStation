@@ -15,36 +15,36 @@
 
 /mob/living/carbon/human/soghun/New(new_loc)
 	h_style = "Soghun Horns"
-	..(new_loc, SPECIES_SOGHUN)
+	..(new_loc, /decl/species/soghun)
 
 /mob/living/carbon/human/tajaran/New(new_loc)
 	h_style = "Tajaran Ears"
-	..(new_loc, SPECIES_TAJARAN)
+	..(new_loc, /decl/species/tajaran)
 
 /mob/living/carbon/human/skrell/New(new_loc)
 	h_style = "Skrell Male Tentacles"
-	..(new_loc, SPECIES_SKRELL)
+	..(new_loc, /decl/species/skrell)
 
 /mob/living/carbon/human/machine/New(new_loc)
 	h_style = "blue IPC screen"
-	..(new_loc, SPECIES_MACHINE)
+	..(new_loc, /decl/species/machine)
 
 /mob/living/carbon/human/vox/New(new_loc)
 	h_style = "Short Vox Quills"
-	..(new_loc, SPECIES_VOX)
+	..(new_loc, /decl/species/vox)
 
 /mob/living/carbon/human/voxarmalis/New(new_loc)
 	h_style = "Bald"
-	..(new_loc, SPECIES_VOX_ARMALIS)
+	..(new_loc, /decl/species/vox/armalis)
 
 /mob/living/carbon/human/diona/New(new_loc)
 	h_style = "Bald"
-	..(new_loc, SPECIES_DIONA)
+	..(new_loc, /decl/species/diona)
 
 /mob/living/carbon/human/obsedai/New(new_loc)
 	h_style = "Bald"
-	..(new_loc, SPECIES_OBSEDAI)
+	..(new_loc, /decl/species/obsedai)
 
 /mob/living/carbon/human/plasmalin/New(new_loc)
 	h_style = "Bald"
-	..(new_loc, SPECIES_PLASMALIN)
+	..(new_loc, /decl/species/plasmalin)

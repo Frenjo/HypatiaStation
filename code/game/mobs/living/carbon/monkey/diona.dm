@@ -74,7 +74,7 @@
 	..()
 	gender = NEUTER
 	dna.mutantrace = "plant"
-	greaterform = SPECIES_DIONA
+	greaterform = /decl/species/diona
 	add_language("Rootspeak")
 	src.verbs += /mob/living/carbon/monkey/diona/proc/merge
 
@@ -96,7 +96,7 @@
 
 		if(ishuman(C))
 			var/mob/living/carbon/human/D = C
-			if(D.species && D.species.name == "Diona")
+			if(istype(D.species, /decl/species/diona))
 				choices += C
 
 	var/mob/living/M = input(src, "Who do you wish to merge with?") in null|choices
@@ -133,7 +133,7 @@
 	set name = "Evolve"
 	set desc = "Grow to a more complex form."
 
-	if(!is_alien_whitelisted(src, SPECIES_DIONA) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
+	if(!is_alien_whitelisted(src, /decl/species/diona::name) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
 		src << alert("You are currently not whitelisted to play as a full diona.")
 		return 0
 
@@ -149,7 +149,7 @@
 	src.visible_message("\red [src] begins to shift and quiver, and erupts in a shower of shed bark and twigs!","\red You begin to shift and quiver, then erupt in a shower of shed bark and twigs, attaining your adult form!")
 
 	var/mob/living/carbon/human/adult = new /mob/living/carbon/human(GET_TURF(src))
-	adult.set_species(SPECIES_DIONA)
+	adult.set_species(/decl/species/diona)
 
 	if(istype(loc, /obj/item/holder/diona))
 		var/obj/item/holder/diona/L = loc

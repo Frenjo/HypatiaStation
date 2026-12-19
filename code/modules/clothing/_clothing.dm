@@ -31,10 +31,10 @@
 
 		if(isnotnull(H.species))
 			if(exclusive)
-				if(!(H.species.name in species_restricted))
+				if(!(H.species.type in species_restricted))
 					wearable = TRUE
 			else
-				if(H.species.name in species_restricted)
+				if(H.species.type in species_restricted)
 					wearable = TRUE
 
 			if(!wearable && (slot != SLOT_ID_L_POCKET && slot != SLOT_ID_R_POCKET)) // Pockets.

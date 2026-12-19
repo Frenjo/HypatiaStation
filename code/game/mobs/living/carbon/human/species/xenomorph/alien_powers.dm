@@ -2,7 +2,7 @@
 	for(var/mob/living/carbon/human/Q in GLOBL.living_mob_list)
 		if(isnotnull(self) && ignore_self && self == Q)
 			continue
-		if(Q.species.name != SPECIES_XENOMORPH_QUEEN)
+		if(Q.species.type != /decl/species/xenos/queen)
 			continue
 		if(isnull(Q.key) || isnull(Q.client) || Q.stat)
 			continue
@@ -110,7 +110,7 @@
 			SPAN_RADIOACTIVE("[src] begins to twist and contort!"),
 			SPAN_ALIUM("You begin to evolve!")
 		)
-		set_species(SPECIES_XENOMORPH_QUEEN)
+		set_species(/decl/species/xenos/queen)
 
 /mob/living/carbon/human/proc/plant()
 	set name = "Plant Weeds (50)"

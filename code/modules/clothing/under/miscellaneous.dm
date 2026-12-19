@@ -381,7 +381,7 @@
 	icon_state = "plasmalin"
 	item_state = "plasmalin"
 	item_color = "plasmalin"
-	species_restricted = list(SPECIES_PLASMALIN)
+	species_restricted = list(/decl/species/plasmalin)
 	inv_flags = INV_FLAG_HIDE_SHOES
 	body_parts_covered = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS
 

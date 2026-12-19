@@ -68,7 +68,7 @@
 					if(new_age)
 						age = max(min(round(text2num(new_age)), AGE_MAX), AGE_MIN)
 				if("species")
-					var/list/new_species = list(SPECIES_HUMAN)
+					var/list/new_species = list(/decl/species/human::name)
 					var/prev_species = species
 					var/whitelisted = 0
 
@@ -82,7 +82,10 @@
 					else //Not using the whitelist? Aliens for everyone!
 						new_species = GLOBL.whitelisted_species
 
-					species = input("Please select a species", "Character Generation", null) in new_species
+					var/chosen_name = input("Please select a species", "Character Generation", null) in new_species
+					if(isnull(chosen_name))
+						return
+					species = GLOBL.all_species[chosen_name]
 
 					if(prev_species != species)
 						//grab one of the valid hair styles for the newly chosen species
@@ -132,7 +135,7 @@
 				if("language")
 					var/languages_available
 					var/list/new_languages = list("None")
-					var/decl/species/S = GLOBL.all_species[species]
+					var/decl/species/S = GET_DECL_INSTANCE(species)
 
 					if(CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
 						for(var/L in GLOBL.all_languages)
@@ -163,7 +166,7 @@
 						b_type = new_b_type
 
 				if("hair")
-					var/decl/species/species_instance = GLOBL.all_species[species]
+					var/decl/species/species_instance = GET_DECL_INSTANCE(species)
 					if(!HAS_SPECIES_FLAGS(species_instance, SPECIES_FLAG_HAS_HAIR_COLOUR))
 						return
 					var/new_hair = input(user, "Choose your character's hair colour:", "Character Preference") as color | null
@@ -229,7 +232,7 @@
 						b_eyes = hex2num(copytext(new_eyes, 6, 8))
 
 				if("s_tone")
-					var/decl/species/species_instance = GLOBL.all_species[species]
+					var/decl/species/species_instance = GET_DECL_INSTANCE(species)
 					if(!HAS_SPECIES_FLAGS(species_instance, SPECIES_FLAG_HAS_SKIN_TONE))
 						return
 					var/new_s_tone = input(user, "Choose your character's skin-tone:\n(Light 1 - 220 Dark)", "Character Preference") as num | null
@@ -237,7 +240,7 @@
 						s_tone = 35 - max(min( round(new_s_tone), 220),1)
 
 				if("skin")
-					var/decl/species/species_instance = GLOBL.all_species[species]
+					var/decl/species/species_instance = GET_DECL_INSTANCE(species)
 					if(!HAS_SPECIES_FLAGS(species_instance, SPECIES_FLAG_HAS_SKIN_COLOUR))
 						return
 					var/new_skin = input(user, "Choose your character's skin colour: ", "Character Preference") as color | null

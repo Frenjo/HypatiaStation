@@ -11,7 +11,7 @@
 	body_parts_covered = HANDS
 	slot_flags = SLOT_GLOVES
 	attack_verb = list("challenged")
-	species_restricted = list("exclude", SPECIES_SOGHUN, SPECIES_TAJARAN)
+	species_restricted = list("exclude", /decl/species/soghun, /decl/species/tajaran)
 
 	var/wired = FALSE
 	var/obj/item/cell/cell = null

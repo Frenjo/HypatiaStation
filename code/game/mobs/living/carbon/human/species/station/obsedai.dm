@@ -1,5 +1,5 @@
 /decl/species/obsedai
-	name = SPECIES_OBSEDAI
+	name = "Obsedai"
 	icobase = 'icons/mob/human_races/r_obsedai.dmi'
 	deform = 'icons/mob/human_races/r_obsedai.dmi'
 	language = "Obsedaian"

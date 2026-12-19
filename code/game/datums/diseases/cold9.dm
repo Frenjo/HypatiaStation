@@ -6,7 +6,7 @@
 	cure = "Common Cold Anti-bodies & Spaceacillin"
 	cure_id = /datum/reagent/spaceacillin
 	agent = "ICE9-rhinovirus"
-	affected_species = list(SPECIES_HUMAN)
+	affected_species = list(/mob/living/carbon/human)
 	desc = "If left untreated the subject will slow, as if partly frozen."
 	severity = "Moderate"
 

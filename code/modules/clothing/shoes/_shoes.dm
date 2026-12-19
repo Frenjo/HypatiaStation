@@ -13,6 +13,6 @@
 
 	permeability_coefficient = 0.50
 	slowdown = SHOES_SLOWDOWN
-	species_restricted = list("exclude", SPECIES_SOGHUN, SPECIES_TAJARAN)
+	species_restricted = list("exclude", /decl/species/soghun, /decl/species/tajaran)
 
 	var/chained = 0

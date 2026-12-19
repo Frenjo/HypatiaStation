@@ -67,11 +67,12 @@
 		GLOBL.all_languages[L.name] = L
 		GLOBL.language_keys["[LANGUAGE_PREFIX_KEY][lowertext(L.key)]"] = L.name
 
-// Species - Initialises all /decl/species into a list, indexed by name.
+// Species - Initialises all /decl/species and adds their typepaths into a list, indexed by name.
 /hook/global_init/proc/init_species()
 	. = TRUE
+	GLOBL.whitelisted_species.Add(/decl/species/human::name) // Humans are always available.
 	for_no_type_check(var/decl/species/S, GET_DECL_SUBTYPE_INSTANCES(/decl/species))
-		GLOBL.all_species[S.name] = S
+		GLOBL.all_species[S.name] = S.type
 
 		if(HAS_SPECIES_FLAGS(S, SPECIES_FLAG_IS_WHITELISTED))
 			GLOBL.whitelisted_species.Add(S.name)

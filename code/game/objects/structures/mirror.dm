@@ -36,7 +36,7 @@
 			if(H.species)
 				for(var/i in GLOBL.facial_hair_styles_list)
 					var/datum/sprite_accessory/facial_hair/tmp_facial = GLOBL.facial_hair_styles_list[i]
-					if(H.species.name in tmp_facial.species_allowed)
+					if(H.species.type in tmp_facial.species_allowed)
 						species_facial_hair += i
 			else
 				species_facial_hair = GLOBL.facial_hair_styles_list
@@ -52,7 +52,7 @@
 		if(H.species)
 			for(var/i in GLOBL.hair_styles_list)
 				var/datum/sprite_accessory/hair/tmp_hair = GLOBL.hair_styles_list[i]
-				if(H.species.name in tmp_hair.species_allowed)
+				if(H.species.type in tmp_hair.species_allowed)
 					species_hair += i
 		else
 			species_hair = GLOBL.hair_styles_list

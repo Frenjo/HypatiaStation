@@ -60,7 +60,7 @@ Creature-level abilities.
 	var/intensity = input("How intense do you want the projection to be?") in list(1, 2, 3)
 	var/say = input("What do you wish to say?")
 
-	if(target.get_species() == SPECIES_SKRELL)
+	if(target.get_species() == /decl/species/skrell)
 		to_chat(target, SPAN_INFO("You hear [mob]'s words in your mind: [say]"))
 	else
 		switch(intensity)

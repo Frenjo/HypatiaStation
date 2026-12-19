@@ -798,7 +798,7 @@ body
 		// Clear out their species abilities.
 		//H.species.remove_inherent_verbs(H)
 
-		if(H.set_species(new_species))
+		if(H.set_species(GLOBL.all_species[new_species]))
 			to_chat(usr, "Set species of [H] to [H.species].")
 			H.regenerate_icons()
 		else

@@ -7,7 +7,7 @@
 	cure_id = list(/datum/reagent/synaptizine, /datum/reagent/sulfur)
 	cure_chance = 15//higher chance to cure, since two reagents are required
 	agent = "Gravitokinetic Bipotential SADS+"
-	affected_species = list(SPECIES_HUMAN)
+	affected_species = list(/mob/living/carbon/human)
 	curable = 0
 	permeability_mod = 1
 

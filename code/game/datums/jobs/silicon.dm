@@ -17,7 +17,7 @@
 	minimal_player_age = 7
 
 /datum/job/ai/equip_preview(mob/living/carbon/human/H, alt_title)
-	H.set_species(SPECIES_HUMAN)
+	H.set_species(/decl/species/human)
 	H.equip_outfit(/decl/hierarchy/outfit/job/assistant)
 	H.equip_to_slot(new /obj/item/clothing/head/cardborg(H), SLOT_ID_HEAD)
 	H.equip_to_slot(new /obj/item/clothing/suit/straight_jacket(H), SLOT_ID_WEAR_SUIT)
@@ -43,7 +43,7 @@
 	alt_titles = list("Android", "Cyborg", "Drone")
 
 /datum/job/robot/equip_preview(mob/living/carbon/human/H, alt_title)
-	H.set_species(SPECIES_HUMAN)
+	H.set_species(/decl/species/human)
 	H.equip_outfit(/decl/hierarchy/outfit/job/assistant)
 	H.equip_to_slot(new /obj/item/clothing/head/cardborg(H), SLOT_ID_HEAD)
 	H.equip_to_slot(new /obj/item/clothing/suit/cardborg(H), SLOT_ID_WEAR_SUIT)

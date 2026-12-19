@@ -4,7 +4,7 @@
 
 	// type path referencing tools that can be used for this step, and how well are they suited for it
 	var/list/allowed_tools = null
-	// type paths referencing mutantraces that this step applies to.
+	// Typepaths of the species that this step applies to.
 	var/list/allowed_species = null
 	var/list/disallowed_species = null
 
@@ -28,12 +28,12 @@
 /decl/surgery_step/proc/is_valid_mutantrace(mob/living/carbon/human/target)
 	if(allowed_species)
 		for(var/species in allowed_species)
-			if(target.species.name == species)
+			if(target.species.type == species)
 				return 1
 
 	if(disallowed_species)
 		for(var/species in disallowed_species)
-			if(target.species.name == species)
+			if(target.species.type == species)
 				return 0
 
 	return 1

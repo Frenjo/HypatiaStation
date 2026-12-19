@@ -1,7 +1,7 @@
 //TODO: Generalize some kind of power pool so that other races can use it.
 //Stand-in until this is made more lore-friendly.
 /decl/species/xenos
-	name = SPECIES_XENOMORPH
+	name = "Xenomorph"
 	language = "Hivemind"
 
 	unarmed_attacks = list(
@@ -91,7 +91,7 @@
 	H.RemoveInfectionImages()
 
 /decl/species/xenos/drone
-	name = SPECIES_XENOMORPH_DRONE
+	name = "Xenomorph Drone"
 	caste_name = "drone"
 	weeds_plasma_rate = 15
 	slowdown = 2
@@ -120,7 +120,7 @@
 	)
 
 /decl/species/xenos/hunter
-	name = SPECIES_XENOMORPH_HUNTER
+	name = "Xenomorph Hunter"
 	weeds_plasma_rate = 5
 	caste_name = "hunter"
 	slowdown = -1
@@ -147,7 +147,7 @@
 	)
 
 /decl/species/xenos/sentinel
-	name = SPECIES_XENOMORPH_SENTINEL
+	name = "Xenomorph Sentinel"
 	weeds_plasma_rate = 10
 	caste_name = "sentinel"
 	slowdown = 1
@@ -175,7 +175,7 @@
 	)
 
 /decl/species/xenos/queen
-	name = SPECIES_XENOMORPH_QUEEN
+	name = "Xenomorph Queen"
 	weeds_heal_rate = 5
 	weeds_plasma_rate = 20
 	caste_name = "queen"

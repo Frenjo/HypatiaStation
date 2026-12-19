@@ -181,8 +181,8 @@
 	for(var/t in organs)
 		qdel(t)
 
-	var/alien_caste = pick("Hunter", "Sentinel", "Drone")
-	var/mob/living/carbon/human/new_xeno = create_new_xenomorph(alien_caste, loc)
+	var/caste_type = pick(/decl/species/xenos/hunter, /decl/species/xenos/sentinel, /decl/species/xenos/drone)
+	var/mob/living/carbon/human/new_xeno = create_new_xenomorph(caste_type, loc)
 
 	new_xeno.a_intent = INTENT_HARM
 	new_xeno.key = key

@@ -1,12 +1,12 @@
 //Soghun clothing.
 /obj/item/clothing/suit/soghun
-	species_restricted = list("exclude", SPECIES_VOX, SPECIES_VOX_ARMALIS, SPECIES_OBSEDAI)
+	species_restricted = list("exclude", /decl/species/vox, /decl/species/vox/armalis, /decl/species/obsedai)
 	sprite_sheets = list(
-		SPECIES_HUMAN = 'icons/mob/species/soghun/suit.dmi',
-		SPECIES_SOGHUN = 'icons/mob/species/soghun/suit.dmi',
-		SPECIES_TAJARAN = 'icons/mob/species/soghun/suit.dmi',
-		SPECIES_SKRELL = 'icons/mob/species/soghun/suit.dmi',
-		SPECIES_PLASMALIN = 'icons/mob/species/soghun/suit.dmi'
+		/decl/species/human = 'icons/mob/species/soghun/suit.dmi',
+		/decl/species/soghun = 'icons/mob/species/soghun/suit.dmi',
+		/decl/species/tajaran = 'icons/mob/species/soghun/suit.dmi',
+		/decl/species/skrell = 'icons/mob/species/soghun/suit.dmi',
+		/decl/species/plasmalin = 'icons/mob/species/soghun/suit.dmi'
 	)
 
 /obj/item/clothing/suit/soghun/robe

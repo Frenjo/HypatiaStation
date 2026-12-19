@@ -29,7 +29,7 @@ GLOBAL_GLOBL_LIST_INIT(diseases, subtypesof(/datum/disease))
 	var/initial_spread = null
 	var/spread_type = AIRBORNE
 	var/contagious_period = 0//the disease stage when it can be spread
-	var/list/affected_species = list()
+	var/list/affected_species = list() // The types of mob which can catch this.
 	var/mob/living/carbon/affected_mob = null //the mob which is affected by disease.
 	var/holder = null //the atom containing the disease (mob or obj)
 	var/carrier = 0.0 //there will be a small chance that the person will be a carrier

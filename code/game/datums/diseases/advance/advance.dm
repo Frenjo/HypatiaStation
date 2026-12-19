@@ -30,7 +30,7 @@ var/list/advance_cures = list(
 	agent = "advance microbes"
 	max_stages = 5
 	spread = "Unknown"
-	affected_species = list(SPECIES_HUMAN, "Monkey")
+	affected_species = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
 
 	// NEW VARS
 
