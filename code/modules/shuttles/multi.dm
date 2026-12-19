@@ -6,7 +6,6 @@
 /datum/shuttle/multi_shuttle
 	var/cloaked = 1
 	var/at_origin = 1
-	var/returned_home = FALSE
 	var/move_time = 240
 	var/cooldown = 20 SECONDS
 	COOLDOWN_DECLARE(move_cooldown)
@@ -29,8 +28,6 @@
 /datum/shuttle/multi_shuttle/move(area/origin, area/destination)
 	. = ..()
 	COOLDOWN_START(src, move_cooldown, cooldown)
-	if(destination == src.origin)
-		returned_home = TRUE
 
 /datum/shuttle/multi_shuttle/proc/announce_departure()
 	if(cloaked || isnull(departure_message))

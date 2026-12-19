@@ -187,10 +187,6 @@
 /*
  * Round Ending
  */
-/decl/special_role/raider/has_ended_round()
-	var/datum/shuttle/multi_shuttle/vox_shuttle = global.PCshuttle.shuttles["Vox Skipjack"]
-	return !is_anybody_alive() || vox_shuttle?.returned_home
-
 /decl/special_role/raider/declare_result()
 	if(!length(raider_objectives))
 		return

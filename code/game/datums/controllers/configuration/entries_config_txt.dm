@@ -97,8 +97,6 @@ CONFIG_ENTRY(automute_on, FALSE, list("If set, enables automuting/spam preventio
  */
 CONFIG_ENTRY(cult_ghostwriter, TRUE, list("If set, allows ghosts to write in blood during Cult rounds."), CATEGORY_GAMEMODE, TYPE_BOOLEAN)
 CONFIG_ENTRY(cult_ghostwriter_req_cultists, 6, list("Sets the minimum number of cultists needed for ghosts to write in blood."), CATEGORY_GAMEMODE, TYPE_NUMERIC)
-CONFIG_ENTRY(continous_rounds, TRUE, list("If set, gamemodes which end instantly will instead keep on going until the round ends by escape shuttle or nuke.",\
-"Malf and Rev will let the shuttle be called when the antags/protags are dead."), CATEGORY_GAMEMODE, TYPE_BOOLEAN)
 CONFIG_ENTRY(protect_roles_from_antagonist, FALSE, list("Set this to make it prohibited for security to be most antagonists."), CATEGORY_GAMEMODE, TYPE_BOOLEAN)
 CONFIG_ENTRY(traitor_scaling, TRUE, list("If amount of traitors scales based on amount of players."), CATEGORY_GAMEMODE, TYPE_BOOLEAN)
 CONFIG_ENTRY(objectives_disabled, FALSE, list("If antagonist objectives are disabled or not."), CATEGORY_GAMEMODE, TYPE_BOOLEAN)

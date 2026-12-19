@@ -182,10 +182,6 @@ CULT_GHOSTWRITER 1
 ## Sets the minimum number of cultists needed for ghosts to write in blood.
 CULT_GHOSTWRITER_REQ_CULTISTS 6
 
-## If set, gamemodes which end instantly will instead keep on going until the round ends by escape shuttle or nuke.
-## Malf and Rev will let the shuttle be called when the antags/protags are dead.
-CONTINOUS_ROUNDS 1
-
 ## Set this to make it prohibited for security to be most antagonists.
 PROTECT_ROLES_FROM_ANTAGONIST 0
 

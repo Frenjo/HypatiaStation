@@ -215,14 +215,17 @@ PROCESS_DEF(ticker)
 	cinematic.mouse_opacity = FALSE
 	cinematic.screen_loc = "1,0"
 
+	var/list/previously_buckled = list() // What everybody was buckled to before the cinematic.
 	var/obj/structure/stool/bed/temp_buckle = new(src)
 	//Incredibly hackish. It creates a bed within the gameticker (lol) to stop mobs running around
 	if(station_missed)
 		for_no_type_check(var/mob/living/M, GLOBL.living_mob_list)
+			previously_buckled[M] = M.buckled
 			M.buckled = temp_buckle				//buckles the mob so it can't do anything
 			M.client?.screen.Add(cinematic)	//show every client the cinematic
 	else	//nuke kills everyone on z-level 1 to prevent "hurr-durr I survived"
 		for_no_type_check(var/mob/living/M, GLOBL.living_mob_list)
+			previously_buckled[M] = M.buckled
 			M.buckled = temp_buckle
 			M.client?.screen.Add(cinematic)
 
@@ -292,10 +295,13 @@ PROCESS_DEF(ticker)
 	//Otherwise if its a verb it will continue on afterwards.
 	sleep(300)
 
-	if(isnotnull(cinematic))
-		qdel(cinematic)		//end the cinematic
-	if(isnotnull(temp_buckle))
-		qdel(temp_buckle)	//release everybody
+	for(var/mob/living/M in previously_buckled)
+		M.client?.screen.Remove(cinematic)
+		if(M.buckled == temp_buckle)
+			M.buckled = previously_buckled[M]	//release everybody
+			M.update_canmove()
+	QDEL_NULL(cinematic)		//end the cinematic
+	qdel(temp_buckle)
 	return
 
 /datum/process/ticker/proc/create_characters()
@@ -339,8 +345,7 @@ PROCESS_DEF(ticker)
 	for_no_type_check(var/decl/special_role/role, GET_DECL_SUBTYPE_INSTANCES(/decl/special_role))
 		role.process_role()
 
-	var/mode_finished = mode.check_finished() || (global.PCemergency.returned() && global.PCemergency.evac)
-	if(!mode.explosion_in_progress && mode_finished)
+	if(!mode.explosion_in_progress && mode.check_finished())
 		current_state = GAME_STATE_FINISHED
 
 		declare_completion()

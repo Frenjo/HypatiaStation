@@ -12,8 +12,6 @@ PROCESS_DEF(emergency)
 	var/list/datum/shuttle/ferry/escape_pod/escape_pods
 
 	var/launch_time				// The time at which the shuttle will be launched.
-	var/auto_recall = FALSE		// Whether the shuttle will be auto-recalled.
-	var/auto_recall_time		// The time at which the shuttle will be auto-recalled.
 	var/evac = FALSE			// Whether it's an evacuation or a crew transfer.
 	var/wait_for_launch = FALSE	// Whether the shuttle is waiting to launch.
 	var/autopilot = TRUE		// Whether the shuttle will automatically launch.
@@ -21,15 +19,25 @@ PROCESS_DEF(emergency)
 	var/deny_shuttle = FALSE	// Allows admins to prevent the shuttle from being called.
 	var/departed = FALSE		// If the shuttle has left the station at least once.
 
+	var/departure_held = FALSE				// Whether a hostile environment is stopping the shuttle from leaving the station.
+	var/ignore_hostile_environment = FALSE	// Allows admins to let the shuttle leave anyway.
+
 	/*var/datum/announcement/priority/emergency_shuttle_docked = new(0, new_sound = sound('sound/AI/shuttledock.ogg'))
 	var/datum/announcement/priority/emergency_shuttle_called = new(0, new_sound = sound('sound/AI/shuttlecalled.ogg'))
 	var/datum/announcement/priority/emergency_shuttle_recalled = new(0, new_sound = sound('sound/AI/shuttlerecalled.ogg'))*/
 
 /datum/process/emergency/do_work()
+	if(departure_held)
+		if(!has_hostile_environment())
+			release_departure()
+		return
+
 	if(wait_for_launch)
-		if(auto_recall && world.time >= auto_recall_time)
-			recall()
 		if(world.time >= launch_time)	//time to launch the shuttle
+			if(!shuttle.location && has_hostile_environment())
+				hold_departure()
+				return
+
 			stop_launch_countdown()
 
 			if(!shuttle.location)	//leaving from the station
@@ -71,6 +79,45 @@ PROCESS_DEF(emergency)
 /datum/process/emergency/proc/stop_launch_countdown()
 	wait_for_launch = FALSE
 
+/*
+ * Hostile Environments
+ *
+ * The shuttle can still be called and will dock as normal, but it can't leave until the threat has been dealt with.
+ */
+// Returns TRUE if something on the station is too dangerous for the shuttle to leave.
+/datum/process/emergency/proc/has_hostile_environment()
+	if(ignore_hostile_environment)
+		return FALSE
+	return global.PCticker?.mode?.has_hostile_environment()
+
+/datum/process/emergency/proc/hold_departure()
+	departure_held = TRUE
+	stop_launch_countdown()
+	if(evac)
+		priority_announce(
+			"A hostile environment has been detected on the station. The emergency shuttle will not depart until it has been resolved.",
+			type = ANNOUNCEMENT_TYPE_PRIORITY
+		)
+	else
+		priority_announce(
+			"A hostile environment has been detected on the station. The crew transfer shuttle will not depart until it has been resolved.",
+			type = ANNOUNCEMENT_TYPE_PRIORITY
+		)
+
+/datum/process/emergency/proc/release_departure()
+	departure_held = FALSE
+	set_launch_countdown(SHUTTLE_LEAVETIME)
+	if(evac)
+		priority_announce(
+			"The hostile environment has been resolved. You have approximately [round(estimate_launch_time() / 60, 1)] minutes to board the emergency shuttle.",
+			type = ANNOUNCEMENT_TYPE_PRIORITY
+		)
+	else
+		priority_announce(
+			"The hostile environment has been resolved. The crew transfer shuttle will depart in approximately [round(estimate_launch_time() / 60, 1)] minutes.",
+			type = ANNOUNCEMENT_TYPE_PRIORITY
+		)
+
 // Calls the shuttle for an emergency evacuation.
 /datum/process/emergency/proc/call_evac()
 	if(!can_call())
@@ -79,7 +126,6 @@ PROCESS_DEF(emergency)
 	//set the launch timer
 	autopilot = TRUE
 	set_launch_countdown(get_shuttle_prep_time())
-	auto_recall_time = rand(world.time + 300, launch_time - 300)
 
 	//reset the shuttle transit time if we need to
 	shuttle.move_time = SHUTTLE_TRANSIT_DURATION
@@ -102,7 +148,6 @@ PROCESS_DEF(emergency)
 	//set the launch timer
 	autopilot = TRUE
 	set_launch_countdown(get_shuttle_prep_time())
-	auto_recall_time = rand(world.time + 300, launch_time - 300)
 
 	//reset the shuttle transit time if we need to
 	shuttle.move_time = SHUTTLE_TRANSIT_DURATION
@@ -230,6 +275,8 @@ PROCESS_DEF(emergency)
 		if(waiting_to_leave())
 			if(shuttle.moving_status == SHUTTLE_WARMUP)
 				return "Departing..."
+			if(departure_held)
+				return "Departure postponed"
 
 			var/timeleft = estimate_launch_time()
 			return "ETD-[(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]"

@@ -382,7 +382,9 @@
 		dat += "Current Game Mode: <B>[global.PCticker.mode.name]</B><BR>"
 		dat += "Round Duration: <B>[round(world.time / 36000)]:[add_zero(world.time / 600 % 60, 2)]:[world.time / 100 % 6][world.time / 100 % 10]</B><BR>"
 		dat += "<B>Emergency shuttle</B><BR>"
-		if(!global.PCemergency.online())
+		if(global.PCemergency.departure_held)
+			dat += "Departure held by a hostile environment<br>"
+		else if(!global.PCemergency.online())
 			dat += "<a href='byond://?src=\ref[src];call_shuttle=1'>Call Shuttle</a><br>"
 		else
 			var/timeleft = global.PCemergency.estimate_arrival_time()

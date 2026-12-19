@@ -143,7 +143,9 @@
 	statpanel(PANEL_STATUS)
 
 	if(global.PCemergency)
-		if(global.PCemergency.online() && !global.PCemergency.returned())
+		if(global.PCemergency.departure_held)
+			stat(null, "ETD-HELD")
+		else if(global.PCemergency.online() && !global.PCemergency.returned())
 			var/timeleft = global.PCemergency.estimate_arrival_time()
 			if(timeleft)
 				stat(null, "ETA-[(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]")

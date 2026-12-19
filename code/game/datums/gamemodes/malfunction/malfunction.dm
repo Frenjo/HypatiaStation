@@ -28,6 +28,3 @@
 		blackbox?.save_all_data_to_sql()
 		sleep(50)
 		world.Reboot()
-		return
-
-	global.PCemergency?.auto_recall = TRUE

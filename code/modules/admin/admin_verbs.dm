@@ -42,6 +42,7 @@ var/list/admin_verbs_admin = list(
 	/client/proc/jumptoturf,					/*allows us to jump to a specific turf*/
 	/client/proc/admin_call_shuttle,			/*allows us to call the emergency shuttle*/
 	/client/proc/admin_cancel_shuttle,			/*allows us to cancel the emergency shuttle, sending it back to centcom*/
+	/client/proc/admin_toggle_hostile_environment,	/*allows us to let the emergency shuttle leave during a hostile environment*/
 	/client/proc/cmd_admin_direct_narrate,		/*send text directly to a player with no padding. Useful for narratives and fluff-text*/
 	/client/proc/cmd_admin_world_narrate,		/*sends text to all players with no padding*/
 	/client/proc/cmd_admin_create_centcom_report,
@@ -181,6 +182,7 @@ var/list/admin_verbs_hideable = list(
 	/datum/admins/proc/access_news_network,
 	/client/proc/admin_call_shuttle,
 	/client/proc/admin_cancel_shuttle,
+	/client/proc/admin_toggle_hostile_environment,
 	/client/proc/cmd_admin_direct_narrate,
 	/client/proc/cmd_admin_world_narrate,
 	/client/proc/check_words,

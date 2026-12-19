@@ -821,13 +821,6 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	var/confirm = alert(src, "You sure?", "Confirm", "Yes", "No")
 	if(confirm != "Yes") return
 
-	if(IS_GAME_MODE(/datum/game_mode/revolution) || IS_GAME_MODE(/datum/game_mode/malfunction) || global.PCticker.mode.name == "confliction")
-		var/choice = input("The shuttle will just return if you call it. Call anyway?") in list("Confirm", "Cancel")
-		if(choice == "Confirm")
-			global.PCemergency.auto_recall = TRUE
-		else
-			return
-
 	global.PCemergency.call_evac()
 	feedback_add_details("admin_verb","CSHUT") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	log_admin("[key_name(usr)] admin-called the emergency shuttle.")
@@ -865,6 +858,20 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 	log_admin("[key_name(src)] has [global.PCemergency.deny_shuttle ? "denied" : "allowed"] the shuttle to be called.")
 	message_admins("[key_name_admin(usr)] has [global.PCemergency.deny_shuttle ? "denied" : "allowed"] the shuttle to be called.")
+
+// Lets the shuttle leave during a hostile environment, in case nobody's able to resolve it.
+/client/proc/admin_toggle_hostile_environment()
+	set category = PANEL_ADMIN
+	set name = "Toggle Hostile Environments"
+
+	if(!check_rights(R_ADMIN))
+		return
+
+	global.PCemergency.ignore_hostile_environment = !global.PCemergency.ignore_hostile_environment
+
+	var/result = global.PCemergency.ignore_hostile_environment ? "allowed the shuttle to leave during" : "stopped the shuttle from leaving during"
+	log_admin("[key_name(usr)] has [result] hostile environments.")
+	message_admins("[key_name_admin(usr)] has [result] hostile environments.")
 
 /client/proc/cmd_admin_attack_log(mob/M as mob in GLOBL.mob_list)
 	set category = PANEL_SPECIAL_VERBS

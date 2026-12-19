@@ -298,7 +298,9 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 
 	user.set_machine(src)
 	var/dat = "<head><title>Communications Console</title></head><body>"
-	if(global.PCemergency.online() && !global.PCemergency.location())
+	if(global.PCemergency.departure_held)
+		dat += "<B>Emergency shuttle</B>\n<BR>\nDeparture postponed<BR>"
+	else if(global.PCemergency.online() && !global.PCemergency.location())
 		var/timeleft = global.PCemergency.estimate_arrival_time()
 		dat += "<B>Emergency shuttle</B>\n<BR>\nETA: [timeleft / 60 % 60]:[add_zero(num2text(timeleft % 60), 2)]<BR>"
 
@@ -504,10 +506,6 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 			to_chat(user, "It is not crew transfer time. [round((135000 - world.time) / 600)] minutes before trying again.") //may need to change "/600"
 			return
 
-		if(IS_GAME_MODE(/datum/game_mode/revolution) || IS_GAME_MODE(/datum/game_mode/malfunction) || global.PCticker.mode.name == "sandbox")
-			// New version pretends to call the shuttle but cause the shuttle to return after a random duration.
-			global.PCemergency.auto_recall = TRUE
-
 		if(global.PCticker.mode.name == "blob" || global.PCticker.mode.name == "epidemic")
 			to_chat(user, "Under directive 7-10, [station_name()] is quarantined until further notice.")
 			return
@@ -570,7 +568,7 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 		if(!shuttlecaller.stat && shuttlecaller.client && isturf(shuttlecaller.loc))
 			return ..()
 
-	if(IS_GAME_MODE(/datum/game_mode/revolution) || IS_GAME_MODE(/datum/game_mode/malfunction) || GLOBL.sent_strike_team)
+	if(GLOBL.sent_strike_team)
 		return ..()
 
 	global.PCemergency.call_evac()

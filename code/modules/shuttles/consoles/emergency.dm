@@ -85,7 +85,9 @@
 	var/shuttle_status
 	switch(shuttle.process_state)
 		if(IDLE_STATE)
-			if(shuttle.in_use)
+			if(global.PCemergency.departure_held)
+				shuttle_status = "Departure postponed due to a hostile environment."
+			else if(shuttle.in_use)
 				shuttle_status = "Busy."
 			else if(!shuttle.location)
 				shuttle_status = "Standing-by at [GLOBL.current_map.station_name]."

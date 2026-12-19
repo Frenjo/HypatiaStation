@@ -43,6 +43,8 @@
 			)
 
 /datum/shuttle/ferry/emergency/can_launch(user)
+	if(!location && global.PCemergency.has_hostile_environment())
+		return 0
 	if(istype(user, /obj/machinery/computer/shuttle_control/emergency))
 		var/obj/machinery/computer/shuttle_control/emergency/C = user
 		if(!C.has_authorisation())

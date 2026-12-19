@@ -59,7 +59,9 @@
 		stat(null, "Time left: [malf_role.get_takeover_time()]")
 	if(global.PCemergency)
 		var/timeleft
-		if(global.PCemergency.online())
+		if(global.PCemergency.departure_held)
+			stat(null, "ETD-HELD")
+		else if(global.PCemergency.online())
 			if(global.PCemergency.has_eta())
 				timeleft = global.PCemergency.estimate_arrival_time()
 				stat(null, "ETA-[(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]")

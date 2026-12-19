@@ -26,9 +26,3 @@
 	. += "<B>Some crewmembers are attempting to start a revolution!</B>"
 	. += "<B>Revolutionaries:</B> Kill the Captain, HoP, HoS, CE, RD and CMO. Convert other crewmembers (excluding heads of staff and security officers) to your cause by flashing them. Protect your leaders."
 	. += "<B>Personnel:</B> Protect the heads of staff. Kill the leaders of the revolution, and brainwash the other revolutionaries (by beating them in the head)."
-
-
-/datum/game_mode/revolution/post_setup()
-	. = ..()
-	if(global.PCemergency)
-		global.PCemergency.auto_recall = TRUE

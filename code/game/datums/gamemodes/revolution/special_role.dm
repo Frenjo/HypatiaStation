@@ -251,14 +251,8 @@
 	else if(has_lost())
 		outcome = FALSE
 
-/decl/special_role/revolutionary/head/has_ended_round()
-	if(isnull(outcome))
-		return FALSE
-	if(!CONFIG_GET(/decl/configuration_entry/continous_rounds))
-		return TRUE
-
-	global.PCemergency?.auto_recall = TRUE
-	return FALSE
+/decl/special_role/revolutionary/head/causes_hostile_environment()
+	return isnull(outcome)
 
 /decl/special_role/revolutionary/head/declare_result()
 	if(isnull(outcome) || CONFIG_GET(/decl/configuration_entry/objectives_disabled))

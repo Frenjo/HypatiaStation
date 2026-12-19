@@ -167,16 +167,8 @@
 /*
  * Round Ending
  */
-/decl/special_role/malf_ai/has_ended_round()
-	if(station_captured && !deciding_explosion)
-		return TRUE
-	if(is_anybody_alive())
-		return FALSE
-	if(!CONFIG_GET(/decl/configuration_entry/continous_rounds))
-		return TRUE
-
-	global.PCemergency?.auto_recall = TRUE
-	return FALSE
+/decl/special_role/malf_ai/causes_hostile_environment()
+	return takeover_declared && !station_captured
 
 /decl/special_role/malf_ai/declare_result()
 	var/malf_dead = !is_anybody_alive()

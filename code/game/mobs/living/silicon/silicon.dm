@@ -176,6 +176,10 @@
 
 // this function displays the shuttles ETA in the status panel if the shuttle has been called
 /mob/living/silicon/proc/show_emergency_shuttle_eta()
+	if(global.PCemergency.departure_held)
+		stat(null, "ETD-HELD")
+		return
+
 	if(global.PCemergency.online() && !global.PCemergency.returned())
 		var/timeleft = global.PCemergency.estimate_arrival_time()
 		if(timeleft)

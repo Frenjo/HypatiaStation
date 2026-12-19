@@ -22,7 +22,6 @@
 	create_prompt = "Do you wish to be considered for the position of Space Wizard Foundation 'diplomat'?"
 
 	keeps_job = FALSE
-	ends_round_on_death = TRUE
 
 /decl/special_role/wizard/can_start_round()
 	if(length(GLOBL.wizardstart))
@@ -56,7 +55,7 @@
 	return ..() && isnotnull(wizard.current) && wizard.current.stat != DEAD
 
 /decl/special_role/wizard/declare_result()
-	if(!has_ended_round())
+	if(!length(current_antagonists) || is_anybody_alive())
 		return
 
 	feedback_set_details("round_end_result", "loss - wizard killed")

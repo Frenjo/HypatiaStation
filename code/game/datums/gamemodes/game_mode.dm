@@ -134,20 +134,13 @@
 		return 0
 
 	win_check_counter = 0
-	for(var/role_path in antagonist_roles)
-		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
-		if(isnull(role.outcome))
-			role.check_win()
+	check_win()
 	return 0
 
 /datum/game_mode/proc/check_finished() //to be called by ticker
 	SHOULD_CALL_PARENT(TRUE)
 
-	for(var/role_path in antagonist_roles)
-		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
-		if(role.has_ended_round())
-			return 1
-
+	// Killing the antagonists doesn't end the round, as it only ends by shuttle or if there's no station left to evacuate.
 	if(global.PCemergency.returned() || station_was_nuked)
 		return 1
 	return 0
@@ -236,7 +229,16 @@
 /datum/game_mode/proc/check_win() //universal trigger to be called at mob death, nuke explosion, etc. To be called from everywhere.
 	for(var/role_path in antagonist_roles)
 		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
-		role.check_win()
+		if(isnull(role.outcome)) // Winning or losing is final, otherwise everybody evacuating could change the result.
+			role.check_win()
+
+// Returns TRUE if any of the special roles that this mode is about are stopping the shuttle from leaving.
+/datum/game_mode/proc/has_hostile_environment()
+	for(var/role_path in antagonist_roles)
+		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+		if(role.causes_hostile_environment())
+			return TRUE
+	return FALSE
 
 /datum/game_mode/proc/send_intercept()
 	var/text = "<font size = 3><B>CentCom Update</B></font>"

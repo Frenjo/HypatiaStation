@@ -185,6 +185,9 @@
 		maptext = new_text
 
 /obj/machinery/status_display/proc/get_shuttle_timer()
+	if(global.PCemergency.departure_held)
+		return "HELD"
+
 	var/timeleft
 	if(global.PCemergency.has_eta())
 		timeleft = global.PCemergency.estimate_arrival_time()

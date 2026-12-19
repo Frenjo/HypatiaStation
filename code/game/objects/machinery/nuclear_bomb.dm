@@ -426,8 +426,6 @@ var/bomb_set
 	global.PCticker?.mode?.explosion_in_progress = 1
 	sleep(100)
 
-	GLOBL.enter_allowed = FALSE
-
 	var/off_station = 0
 	var/turf/bomb_location = GET_TURF(src)
 	if(isnotnull(bomb_location) && isstationlevel(bomb_location.z))
@@ -435,6 +433,9 @@ var/bomb_set
 			off_station = 1
 	else
 		off_station = 2
+
+	if(!off_station)
+		GLOBL.enter_allowed = FALSE
 
 	if(global.PCticker)
 		var/decl/special_role/operative/operative_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
@@ -445,24 +446,14 @@ var/bomb_set
 		global.PCticker.station_explosion_cinematic(off_station, null)
 		if(isnotnull(global.PCticker.mode))
 			global.PCticker.mode.explosion_in_progress = 0
-			if(!IS_GAME_MODE(/datum/game_mode/nuclear))
-				to_world("<B>The station was destoyed by the nuclear blast!</B>")
+			if(!off_station) // A miss doesn't end the round, as there's still a station left.
+				global.PCticker.mode.station_was_nuked = TRUE
+				if(!IS_GAME_MODE(/datum/game_mode/nuclear))
+					to_world("<B>The station was destoyed by the nuclear blast!</B>")
 
-			global.PCticker.mode.station_was_nuked = (off_station < 2)	//offstation == 1 is a draw. the station becomes irradiated and needs to be evacuated.
-																//kinda shit but I couldn't  get permission to do what I wanted to do.
-
-			if(!global.PCticker.mode.check_finished())//If the mode does not deal with the nuke going off so just reboot because everyone is stuck as is
-				to_world("<B>Resetting in 30 seconds!</B>")
-
-				feedback_set_details("end_error", "nuke - unhandled ending")
-
-				if(blackbox)
-					blackbox.save_all_data_to_sql()
-				sleep(300)
-				log_game("Rebooting due to nuclear detonation")
-				world.Reboot()
-				return
-	return
+	if(off_station)
+		bomb_set = 0
+		qdel(src) // It's already gone off, so nobody can use it again.
 #undef NUKERANGE
 
 /obj/item/disk/nuclear/Destroy()
