@@ -67,14 +67,10 @@
 		GLOBL.all_languages[L.name] = L
 		GLOBL.language_keys["[LANGUAGE_PREFIX_KEY][lowertext(L.key)]"] = L.name
 
-// Species - Initialises all /datum/species into a list.
+// Species - Initialises all /decl/species into a list, indexed by name.
 /hook/global_init/proc/init_species()
 	. = TRUE
-	var/rkey = 0
-	for(var/path in subtypesof(/datum/species))
-		rkey++
-		var/datum/species/S = new path()
-		S.race_key = rkey //Used in mob icon caching.
+	for_no_type_check(var/decl/species/S, GET_DECL_SUBTYPE_INSTANCES(/decl/species))
 		GLOBL.all_species[S.name] = S
 
 		if(HAS_SPECIES_FLAGS(S, SPECIES_FLAG_IS_WHITELISTED))

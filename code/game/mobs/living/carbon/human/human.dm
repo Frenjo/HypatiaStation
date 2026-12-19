@@ -8,7 +8,7 @@
 	emote_stat = UNCONSCIOUS
 
 	var/alist/hud_list
-	var/datum/species/species //Contains icon generation and language information, set during New().
+	var/decl/species/species //Contains icon generation and language information, set during New().
 	var/embedded_flag	  //To check if we've need to roll for damage on movement while an item is imbedded in us.
 
 /mob/living/carbon/human/New(new_loc, new_species = null)

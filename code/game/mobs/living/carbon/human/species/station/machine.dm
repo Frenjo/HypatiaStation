@@ -1,4 +1,4 @@
-/datum/species/machine
+/decl/species/machine
 	name = SPECIES_MACHINE
 	icobase = 'icons/mob/human_races/r_machine.dmi'
 	deform = 'icons/mob/human_races/r_machine.dmi'

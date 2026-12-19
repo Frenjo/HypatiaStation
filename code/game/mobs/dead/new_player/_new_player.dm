@@ -364,7 +364,7 @@
 
 	var/mob/living/carbon/human/new_character
 
-	var/datum/species/chosen_species
+	var/decl/species/chosen_species
 	if(client.prefs.species)
 		chosen_species = GLOBL.all_species[client.prefs.species]
 	if(chosen_species)

@@ -1,4 +1,4 @@
-/datum/species/human
+/decl/species/human
 	name = SPECIES_HUMAN
 	language = "Sol Common"
 	primitive = /mob/living/carbon/monkey

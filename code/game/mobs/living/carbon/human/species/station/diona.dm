@@ -1,4 +1,4 @@
-/datum/species/diona
+/decl/species/diona
 	name = SPECIES_DIONA
 	icobase = 'icons/mob/human_races/r_diona.dmi'
 	deform = 'icons/mob/human_races/r_def_plant.dmi'
@@ -43,7 +43,7 @@
 
 	survival_kit = /obj/item/storage/box/survival/diona
 
-/datum/species/diona/handle_post_spawn(mob/living/carbon/human/H)
+/decl/species/diona/handle_post_spawn(mob/living/carbon/human/H)
 	if(isnull(H))
 		return
 
@@ -51,7 +51,7 @@
 
 	return ..()
 
-/datum/species/diona/handle_death(mob/living/carbon/human/H)
+/decl/species/diona/handle_death(mob/living/carbon/human/H)
 	var/mob/living/carbon/monkey/diona/S = new /mob/living/carbon/monkey/diona(GET_TURF(H))
 
 	if(isnotnull(H.mind))

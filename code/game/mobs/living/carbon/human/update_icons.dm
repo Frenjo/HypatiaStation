@@ -2,7 +2,7 @@
 	Global associative list for caching humanoid icons.
 	Index format m or f, followed by a string of 0 and 1 to represent bodyparts followed by husk fat hulk skeleton 1 or 0.
 	TODO: Proper documentation
-	icon_key is [species.race_key][g][husk][fat][hulk][skeleton][s_tone]
+	icon_key is [species.type][g][limbs][husk][fat][hulk][skeleton][s_tone]
 */
 GLOBAL_BYOND_LIST_NEW(human_icon_cache)
 
@@ -250,7 +250,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 	stand_icon = new(species.icon_template ? species.icon_template : 'icons/mob/human.dmi',"blank")
 
-	var/icon_key = "[species.race_key][g][s_tone]"
+	var/icon_key = "[species.type][g]"
 	for(var/datum/organ/external/part in organs)
 		if(istype(part, /datum/organ/external/head) && !(part.status & ORGAN_DESTROYED))
 			has_head = 1

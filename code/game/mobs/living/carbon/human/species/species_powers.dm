@@ -1,4 +1,4 @@
-/datum/species/proc/hug(mob/living/carbon/human/H, mob/living/target)
+/decl/species/proc/hug(mob/living/carbon/human/H, mob/living/target)
 	var/t_him = "them"
 	switch(target.gender)
 		if(MALE)

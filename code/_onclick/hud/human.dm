@@ -11,7 +11,7 @@
 // Pass the player UI style chosen in preferences.
 /datum/hud/human/setup(ui_style = 'icons/hud/screen1_White.dmi', ui_colour = "#ffffff", ui_alpha = 255)
 	var/mob/living/carbon/human/H = owner
-	var/datum/hud_data/hud_data = H.species.hud
+	var/decl/hud_data/hud_data = GET_DECL_INSTANCE(H.species.hud_type)
 	if(hud_data.icon)
 		ui_style = hud_data.icon
 

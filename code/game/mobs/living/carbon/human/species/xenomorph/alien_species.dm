@@ -1,6 +1,6 @@
 //TODO: Generalize some kind of power pool so that other races can use it.
 //Stand-in until this is made more lore-friendly.
-/datum/species/xenos
+/decl/species/xenos
 	name = SPECIES_XENOMORPH
 	language = "Hivemind"
 
@@ -9,7 +9,7 @@
 		/decl/unarmed_attack/bite/strong
 	)
 
-	hud_type = /datum/hud_data/alien
+	hud_type = /decl/hud_data/alien
 
 	eyes = "blank_eyes"
 
@@ -55,13 +55,13 @@
 	var/weeds_heal_rate = 1		// Health regen on weeds.
 	var/weeds_plasma_rate = 5	// Plasma regen on weeds.
 
-/datum/species/xenos/hug(mob/living/carbon/human/H, mob/living/target)
+/decl/species/xenos/hug(mob/living/carbon/human/H, mob/living/target)
 	H.visible_message(
 		SPAN_NOTICE("[H] caresses [target] with its scythe-like arm."),
 		SPAN_NOTICE("You caress [target] with your scythe-like arm.")
 	)
 
-/datum/species/xenos/handle_post_spawn(mob/living/carbon/human/H)
+/decl/species/xenos/handle_post_spawn(mob/living/carbon/human/H)
 	. = ..()
 	H.mind?.assign_special_role(/decl/special_role/alien)
 
@@ -69,7 +69,7 @@
 	H.real_name = "alien [caste_name] ([alien_number])"
 	H.name = H.real_name
 
-/datum/species/xenos/handle_environment_special(mob/living/carbon/human/H)
+/decl/species/xenos/handle_environment_special(mob/living/carbon/human/H)
 	if(isnull(H.loc))
 		return
 
@@ -84,13 +84,13 @@
 			H.adjustOxyLoss(-weeds_heal_rate)
 			H.adjustToxLoss(-weeds_heal_rate)
 
-/datum/species/xenos/handle_login_special(mob/living/carbon/human/H)
+/decl/species/xenos/handle_login_special(mob/living/carbon/human/H)
 	H.AddInfectionImages()
 
-/datum/species/xenos/handle_logout_special(mob/living/carbon/human/H)
+/decl/species/xenos/handle_logout_special(mob/living/carbon/human/H)
 	H.RemoveInfectionImages()
 
-/datum/species/xenos/drone
+/decl/species/xenos/drone
 	name = SPECIES_XENOMORPH_DRONE
 	caste_name = "drone"
 	weeds_plasma_rate = 15
@@ -119,14 +119,7 @@
 		/mob/living/carbon/human/proc/corrosive_acid
 	)
 
-/datum/species/xenos/drone/handle_post_spawn(mob/living/carbon/human/H)
-	var/mob/living/carbon/human/A = H
-	if(!istype(A))
-		return ..()
-
-	return ..()
-
-/datum/species/xenos/hunter
+/decl/species/xenos/hunter
 	name = SPECIES_XENOMORPH_HUNTER
 	weeds_plasma_rate = 5
 	caste_name = "hunter"
@@ -153,7 +146,7 @@
 		/mob/living/carbon/human/proc/regurgitate
 	)
 
-/datum/species/xenos/sentinel
+/decl/species/xenos/sentinel
 	name = SPECIES_XENOMORPH_SENTINEL
 	weeds_plasma_rate = 10
 	caste_name = "sentinel"
@@ -181,7 +174,7 @@
 		/mob/living/carbon/human/proc/neurotoxin
 	)
 
-/datum/species/xenos/queen
+/decl/species/xenos/queen
 	name = SPECIES_XENOMORPH_QUEEN
 	weeds_heal_rate = 5
 	weeds_plasma_rate = 20
@@ -217,7 +210,7 @@
 	//maxHealth = 250
 	//health = 250
 
-/datum/species/xenos/queen/handle_login_special(mob/living/carbon/human/H)
+/decl/species/xenos/queen/handle_login_special(mob/living/carbon/human/H)
 	. = ..()
 	// Make sure only one official queen exists at any point.
 	if(!alien_queen_exists(1, H))
@@ -227,15 +220,8 @@
 		H.real_name = "alien princess ([alien_number])"
 		H.name = H.real_name
 
-/datum/hud_data/alien
+/decl/hud_data/alien
 	icon = 'icons/hud/screen1_alien.dmi'
-	has_a_intent =	TRUE
-	has_m_intent =	TRUE
-	has_warnings =	TRUE
-	has_hands =		TRUE
-	has_drop =		TRUE
-	has_throw =		TRUE
-	has_resist =	TRUE
 	has_pressure =	FALSE
 	has_nutrition =	FALSE
 	has_bodytemp =	FALSE

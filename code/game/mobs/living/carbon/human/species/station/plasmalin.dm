@@ -1,4 +1,4 @@
-/datum/species/plasmalin
+/decl/species/plasmalin
 	name = SPECIES_PLASMALIN
 	icobase = 'icons/mob/human_races/r_plasmalin.dmi'
 	deform = 'icons/mob/human_races/r_plasmalin.dmi'
@@ -24,7 +24,7 @@
 
 	survival_kit = /obj/item/storage/box/survival/plasmalin
 
-/datum/species/plasmalin/handle_post_spawn(mob/living/carbon/human/H)
+/decl/species/plasmalin/handle_post_spawn(mob/living/carbon/human/H)
 	. = ..()
 
 	H.gender = NEUTER
@@ -45,7 +45,7 @@
 	spawn(20) // I hate the fact that this is necessary but I don't have the will to track down where HUD initialisation happens.
 		H.internals.icon_state = "internal1"
 
-/datum/species/plasmalin/handle_environment_special(mob/living/carbon/human/H)
+/decl/species/plasmalin/handle_environment_special(mob/living/carbon/human/H)
 	if(isnull(H.loc))
 		return
 

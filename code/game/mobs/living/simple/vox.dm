@@ -88,7 +88,7 @@
 	to_chat(M, SPAN_INFO("Like lead slabs crashing into the ocean, alien thoughts drop into your mind: [text]"))
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		if(istype(H.species, /datum/species/vox))
+		if(istype(H.species, /decl/species/vox))
 			return
 		to_chat(H, SPAN_WARNING("Your nose begins to bleed..."))
 		H.drip(1)

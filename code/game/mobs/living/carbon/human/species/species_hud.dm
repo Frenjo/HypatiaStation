@@ -1,4 +1,4 @@
-/datum/hud_data
+/decl/hud_data
 	var/icon	// If set, overrides ui_style.
 	var/has_a_intent = TRUE		// Set to draw intent box.
 	var/has_m_intent = TRUE		// Set to draw move intent box.

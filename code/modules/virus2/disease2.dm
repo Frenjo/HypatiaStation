@@ -38,7 +38,7 @@
 	var/list/meat = list()
 	var/list/res = list()
 	for (var/specie in GLOBL.all_species)
-		var/datum/species/S = GLOBL.all_species[specie]
+		var/decl/species/S = GLOBL.all_species[specie]
 		if(!HAS_SPECIES_FLAGS(S, SPECIES_FLAG_IS_SYNTHETIC))
 			meat += S.name
 	if(length(meat))

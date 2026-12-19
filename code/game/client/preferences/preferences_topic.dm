@@ -132,7 +132,7 @@
 				if("language")
 					var/languages_available
 					var/list/new_languages = list("None")
-					var/datum/species/S = GLOBL.all_species[species]
+					var/decl/species/S = GLOBL.all_species[species]
 
 					if(CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
 						for(var/L in GLOBL.all_languages)
@@ -163,7 +163,7 @@
 						b_type = new_b_type
 
 				if("hair")
-					var/datum/species/species_instance = GLOBL.all_species[species]
+					var/decl/species/species_instance = GLOBL.all_species[species]
 					if(!HAS_SPECIES_FLAGS(species_instance, SPECIES_FLAG_HAS_HAIR_COLOUR))
 						return
 					var/new_hair = input(user, "Choose your character's hair colour:", "Character Preference") as color | null
@@ -229,7 +229,7 @@
 						b_eyes = hex2num(copytext(new_eyes, 6, 8))
 
 				if("s_tone")
-					var/datum/species/species_instance = GLOBL.all_species[species]
+					var/decl/species/species_instance = GLOBL.all_species[species]
 					if(!HAS_SPECIES_FLAGS(species_instance, SPECIES_FLAG_HAS_SKIN_TONE))
 						return
 					var/new_s_tone = input(user, "Choose your character's skin-tone:\n(Light 1 - 220 Dark)", "Character Preference") as num | null
@@ -237,7 +237,7 @@
 						s_tone = 35 - max(min( round(new_s_tone), 220),1)
 
 				if("skin")
-					var/datum/species/species_instance = GLOBL.all_species[species]
+					var/decl/species/species_instance = GLOBL.all_species[species]
 					if(!HAS_SPECIES_FLAGS(species_instance, SPECIES_FLAG_HAS_SKIN_COLOUR))
 						return
 					var/new_skin = input(user, "Choose your character's skin colour: ", "Character Preference") as color | null

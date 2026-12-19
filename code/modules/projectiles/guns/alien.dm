@@ -143,7 +143,7 @@
 	if(loc != user)
 		var/mob/living/carbon/human/H = user
 		if(istype(H))
-			if(istype(H.species, /datum/species/vox/armalis))
+			if(istype(H.species, /decl/species/vox/armalis))
 				..()
 				return
 		to_chat(user, SPAN_WARNING("\The [src] is far too large for you to pick up."))

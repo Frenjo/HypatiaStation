@@ -120,9 +120,9 @@
 	var/list/xeno_list = list()
 	var/list/xeno_queen_list = list()
 	for(var/mob/living/carbon/human/xeno in GLOBL.player_list)
-		if(istype(xeno.species, /datum/species/xenos))
+		if(istype(xeno.species, /decl/species/xenos))
 			xeno_list += xeno
-		if(istype(xeno.species, /datum/species/xenos/queen) && xeno.mind && xeno.stat != DEAD)
+		if(istype(xeno.species, /decl/species/xenos/queen) && xeno.mind && xeno.stat != DEAD)
 			xeno_queen_list += xeno
 
 	. = list()

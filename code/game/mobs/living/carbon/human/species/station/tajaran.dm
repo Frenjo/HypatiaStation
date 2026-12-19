@@ -1,4 +1,4 @@
-/datum/species/tajaran
+/decl/species/tajaran
 	name = SPECIES_TAJARAN
 	icobase = 'icons/mob/human_races/r_tajaran.dmi'
 	deform = 'icons/mob/human_races/r_def_tajaran.dmi'
@@ -30,6 +30,6 @@
 
 	flesh_color = "#AFA59E"
 
-/datum/species/tajaran/handle_post_spawn(mob/living/carbon/human/H)
+/decl/species/tajaran/handle_post_spawn(mob/living/carbon/human/H)
 	. = ..()
 	H.equip_to_slot_or_del(new /obj/item/clothing/shoes/sandal(H), SLOT_ID_SHOES)

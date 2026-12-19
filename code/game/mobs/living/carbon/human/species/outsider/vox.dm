@@ -1,4 +1,4 @@
-/datum/species/vox
+/decl/species/vox
 	name = SPECIES_VOX
 	icobase = 'icons/mob/human_races/r_vox.dmi'
 	deform = 'icons/mob/human_races/r_def_vox.dmi'
@@ -31,27 +31,11 @@
 		/mob/living/carbon/human/proc/leap
 	)
 
-	has_organ = list(
-		"heart" =	/datum/organ/internal/heart,
-		"lungs" =	/datum/organ/internal/lungs,
-		"liver" =	/datum/organ/internal/liver,
-		"kidneys" =	/datum/organ/internal/kidney,
-		"brain" =	/datum/organ/internal/brain,
-		"eyes" =	/datum/organ/internal/eyes
-	)
-
-/datum/species/vox/armalis
+/decl/species/vox/armalis
 	name = SPECIES_VOX_ARMALIS
 	icobase = 'icons/mob/human_races/r_armalis.dmi'
 	deform = 'icons/mob/human_races/r_armalis.dmi'
 	language = "Vox-pidgin"
-
-	warning_low_pressure = 50
-	hazard_low_pressure = 0
-
-	cold_level_1 = 80
-	cold_level_2 = 50
-	cold_level_3 = 0
 
 	heat_level_1 = 2000
 	heat_level_2 = 3000
@@ -61,18 +45,13 @@
 	burn_mod = 0.2
 
 	eyes = "blank_eyes"
-	breath_type = /decl/xgm_gas/nitrogen
-	poison_type = /decl/xgm_gas/oxygen
 
 	species_flags = SPECIES_FLAG_NO_BLOOD | SPECIES_FLAG_NO_SCAN | SPECIES_FLAG_NO_PAIN | SPECIES_FLAG_HAS_TAIL | SPECIES_FLAG_IS_WHITELISTED
-
-	blood_color = "#2299FC"
-	flesh_color = "#808D11"
 
 	tail = "armalis_tail"
 	icon_template = 'icons/mob/human_races/r_armalis.dmi'
 
-/datum/species/vox/create_organs(mob/living/carbon/human/H)
+/decl/species/vox/create_organs(mob/living/carbon/human/H)
 	. = ..() // Create organs first.
 
 	// Now apply cortical stack.
@@ -93,7 +72,7 @@
 		var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		raider_role.register_cortical_stack(H)
 
-/datum/species/vox/handle_post_spawn(mob/living/carbon/human/H)
+/decl/species/vox/handle_post_spawn(mob/living/carbon/human/H)
 	. = ..()
 
 	// Equips a set of nitrogen internals and activates them.

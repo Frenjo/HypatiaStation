@@ -1,4 +1,4 @@
-/datum/species/obsedai
+/decl/species/obsedai
 	name = SPECIES_OBSEDAI
 	icobase = 'icons/mob/human_races/r_obsedai.dmi'
 	deform = 'icons/mob/human_races/r_obsedai.dmi'

@@ -1,8 +1,9 @@
 /*
-	Datum-based species. Should make for much cleaner and easier to maintain mutantrace code.
-*/
-
-/datum/species
+ * Species
+ *
+ * Should make for much cleaner and easier to maintain mutantrace code.
+ */
+/decl/species
 	var/name												// Species name.
 	var/icobase = 'icons/mob/human_races/r_human.dmi'		// Normal icon set.
 	var/deform = 'icons/mob/human_races/r_def_human.dmi'	// Mutated icon set.
@@ -13,8 +14,7 @@
 	var/language								// Default racial language, if any.
 	var/secondary_langs = list()				// The names of secondary languages that are available to this species.
 
-	var/datum/hud_data/hud
-	var/hud_type
+	var/hud_type = /decl/hud_data				// The layout of the HUD.
 	var/slowdown = 0
 	var/gluttonous								// Can eat some mobs. 1 for monkeys, 2 for people.
 
@@ -63,7 +63,7 @@
 	var/burn_mod = null		// Burn damage reduction/malus.
 
 	// Stores species-specific bitflag values.
-	// Overridden on subtypes or manipulated with *_SPECIES_FLAGS(SPECIES, FLAGS) macros.
+	// Overridden on subtypes and checked with the HAS_SPECIES_FLAGS(SPECIES, FLAGS) macro.
 	// Various specific features.
 	var/species_flags
 
@@ -72,8 +72,6 @@
 	var/blood_color = "#A10808" //Red.
 	var/flesh_color = "#FFC896" //Pink.
 
-	//Used in icon caching.
-	var/race_key = 0
 	var/icon/icon_template
 
 	// Species-specific abilities.
@@ -95,14 +93,8 @@
 	var/push_flags = ALLMOBS	// What can we push?
 	var/swap_flags = ALLMOBS	// What can we swap place with?
 
-/datum/species/New()
-	if(isnotnull(hud_type))
-		hud = new hud_type()
-	else
-		hud = new /datum/hud_data()
-
 // Handles creation of mob organs.
-/datum/species/proc/create_organs(mob/living/carbon/human/H)
+/decl/species/proc/create_organs(mob/living/carbon/human/H)
 	SHOULD_CALL_PARENT(TRUE)
 
 	// Trying to work out why species changes aren't fixing organs properly.
@@ -152,24 +144,24 @@
 		for(var/datum/organ/internal/I in H.internal_organs)
 			I.mechanize()
 
-/datum/species/proc/add_inherent_verbs(mob/living/carbon/human/H)
+/decl/species/proc/add_inherent_verbs(mob/living/carbon/human/H)
 	if(isnotnull(inherent_verbs))
 		for(var/verb_path in inherent_verbs)
 			H.verbs |= verb_path
 
-/datum/species/proc/remove_inherent_verbs(mob/living/carbon/human/H)
+/decl/species/proc/remove_inherent_verbs(mob/living/carbon/human/H)
 	if(isnotnull(inherent_verbs))
 		for(var/verb_path in inherent_verbs)
 			H.verbs.Remove(verb_path)
 
 // Handles anything not already covered by basic species assignment.
-/datum/species/proc/handle_post_spawn(mob/living/carbon/human/H)
+/decl/species/proc/handle_post_spawn(mob/living/carbon/human/H)
 	SHOULD_CALL_PARENT(TRUE)
 
 	add_inherent_verbs(H)
 
 // Handles any species-specific death events (such as dionaea nymph spawns).
-/datum/species/proc/handle_death(mob/living/carbon/human/H)
+/decl/species/proc/handle_death(mob/living/carbon/human/H)
 	if(HAS_SPECIES_FLAGS(src, SPECIES_FLAG_IS_SYNTHETIC))
 		//H.make_jittery(200) //S-s-s-s-sytem f-f-ai-i-i-i-i-lure-ure-ure-ure
 		H.h_style = ""
@@ -179,27 +171,19 @@
 			H.update_hair()
 
 // Only used for alien plasma weeds atm, but could be used for Dionaea later.
-/datum/species/proc/handle_environment_special(mob/living/carbon/human/H)
+/decl/species/proc/handle_environment_special(mob/living/carbon/human/H)
 	return
 
 // Used to update alien icons for aliens.
-/datum/species/proc/handle_login_special(mob/living/carbon/human/H)
+/decl/species/proc/handle_login_special(mob/living/carbon/human/H)
 	return
 
 // As above.
-/datum/species/proc/handle_logout_special(mob/living/carbon/human/H)
-	return
-
-// Builds the HUD using species-specific icons and usable slots.
-/datum/species/proc/build_hud(mob/living/carbon/human/H)
-	return
-
-// Grabs the window recieved when you click-drag someone onto you.
-/datum/species/proc/get_inventory_dialogue(mob/living/carbon/human/H)
+/decl/species/proc/handle_logout_special(mob/living/carbon/human/H)
 	return
 
 // Called when using the shredding behavior.
-/datum/species/proc/can_shred(mob/living/carbon/human/H)
+/decl/species/proc/can_shred(mob/living/carbon/human/H)
 	if(H.a_intent != INTENT_HARM)
 		return FALSE
 

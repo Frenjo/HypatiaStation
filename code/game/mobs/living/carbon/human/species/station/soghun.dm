@@ -1,5 +1,5 @@
 // Standardised the species is called 'Soghun' but their language is 'Sinta'unathi'. -Frenjo
-/datum/species/soghun
+/decl/species/soghun
 	name = SPECIES_SOGHUN
 	icobase = 'icons/mob/human_races/r_lizard.dmi'
 	deform = 'icons/mob/human_races/r_def_lizard.dmi'
@@ -30,6 +30,6 @@
 
 	flesh_color = "#34AF10"
 
-/datum/species/soghun/handle_post_spawn(mob/living/carbon/human/H)
+/decl/species/soghun/handle_post_spawn(mob/living/carbon/human/H)
 	. = ..()
 	H.equip_to_slot_or_del(new /obj/item/clothing/shoes/sandal(H), SLOT_ID_SHOES)
