@@ -29,6 +29,8 @@
 	var/required_players_secret = 0 //Minimum number of players for that game mode to be chose in Secret
 	var/recommended_enemies = 0 // People who voted for this mode can be chosen too if there are fewer volunteers than this.
 
+	var/win_check_counter = 0
+
 	var/newscaster_announcements = null
 
 	var/uplink_welcome = "Syndicate Uplink Console:"
@@ -123,10 +125,25 @@
 ///process()
 ///Called by the gameticker
 /datum/game_mode/proc/process()
+	// Not every win involves somebody dying, as the heads of staff can also flee from a revolution.
+	win_check_counter++
+	if(win_check_counter < 5)
+		return 0
+
+	win_check_counter = 0
+	for(var/role_path in antagonist_roles)
+		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+		if(isnull(role.outcome))
+			role.check_win()
 	return 0
 
 /datum/game_mode/proc/check_finished() //to be called by ticker
 	SHOULD_CALL_PARENT(TRUE)
+
+	for(var/role_path in antagonist_roles)
+		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+		if(role.has_ended_round())
+			return 1
 
 	if(global.PCemergency.returned() || station_was_nuked)
 		return 1
@@ -134,6 +151,10 @@
 
 /datum/game_mode/proc/declare_completion()
 	SHOULD_CALL_PARENT(TRUE)
+
+	for(var/role_path in antagonist_roles)
+		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+		role.declare_result()
 
 	var/clients = 0
 	var/surviving_humans = 0
@@ -210,7 +231,9 @@
 	return 0
 
 /datum/game_mode/proc/check_win() //universal trigger to be called at mob death, nuke explosion, etc. To be called from everywhere.
-	return 0
+	for(var/role_path in antagonist_roles)
+		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+		role.check_win()
 
 /datum/game_mode/proc/send_intercept()
 	var/text = "<font size = 3><B>CentCom Update</B></font>"

@@ -446,6 +446,7 @@
 #include "code\game\decls\security_level.dm"
 #include "code\game\decls\special_role.dm"
 #include "code\game\decls\special_role_creation.dm"
+#include "code\game\decls\special_role_ending.dm"
 #include "code\game\decls\special_role_hud.dm"
 #include "code\game\decls\special_role_misc.dm"
 #include "code\game\decls\special_role_objectives.dm"

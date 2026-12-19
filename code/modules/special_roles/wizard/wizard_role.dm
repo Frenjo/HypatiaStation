@@ -22,6 +22,7 @@
 	create_prompt = "Do you wish to be considered for the position of Space Wizard Foundation 'diplomat'?"
 
 	keeps_job = FALSE
+	ends_round_on_death = TRUE
 
 /decl/special_role/wizard/can_start_round()
 	if(length(GLOBL.wizardstart))
@@ -53,6 +54,13 @@
 
 /decl/special_role/wizard/can_succeed(datum/mind/wizard)
 	return isnotnull(wizard.current) && wizard.current.stat != DEAD
+
+/decl/special_role/wizard/declare_result()
+	if(!has_ended_round())
+		return
+
+	feedback_set_details("round_end_result", "loss - wizard killed")
+	to_world(SPAN_DANGER("<FONT size = 3>The wizard[length(current_antagonists) > 1 ? "s" : ""] has been killed by the crew! The Space Wizards Federation has been taught a lesson they will not soon forget!</FONT>"))
 
 /decl/special_role/wizard/proc/equip_wizard(mob/living/carbon/human/wizard)
 	if(!istype(wizard))

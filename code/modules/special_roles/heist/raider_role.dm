@@ -185,6 +185,70 @@
 	show_objectives(raider)
 
 /*
+ * Round Ending
+ */
+/decl/special_role/raider/has_ended_round()
+	var/datum/shuttle/multi_shuttle/vox_shuttle = global.PCshuttle.shuttles["Vox Skipjack"]
+	return !is_anybody_alive() || vox_shuttle?.returned_home
+
+/decl/special_role/raider/declare_result()
+	if(!length(raider_objectives))
+		return
+
+	var/win_type = "Major"
+	var/win_group = "Crew"
+	var/win_msg = ""
+
+	var/success = length(raider_objectives)
+
+	//Decrease success for failed objectives.
+	for(var/datum/objective/O in raider_objectives)
+		if(!(O.check_completion()))
+			success--
+
+	//Set result by objectives.
+	if(success == length(raider_objectives))
+		win_type = "Major"
+		win_group = "Vox"
+	else if(success > 2)
+		win_type = "Minor"
+		win_group = "Vox"
+	else
+		win_type = "Minor"
+		win_group = "Crew"
+
+	//Now we modify that result by the state of the vox crew.
+	if(!is_anybody_alive())
+		win_type = "Major"
+		win_group = "Crew"
+		win_msg += "<B>The Vox Raiders have been wiped out!</B>"
+
+	else if(!is_everybody_safe())
+		if(win_group == "Crew" && win_type == "Minor")
+			win_type = "Major"
+
+		win_group = "Crew"
+		win_msg += "<B>The Vox Raiders have left someone behind!</B>"
+
+	else
+		if(win_group == "Vox")
+			if(win_type == "Minor")
+
+				win_type = "Major"
+			win_msg += "<B>The Vox Raiders escaped the station!</B>"
+		else
+			win_msg += "<B>The Vox Raiders were repelled!</B>"
+
+	to_world("\red <FONT size = 3><B>[win_type] [win_group] victory!</B></FONT>")
+	to_world("[win_msg]")
+	feedback_set_details("round_end_result","heist - [win_type] [win_group]")
+
+	var/count = 1
+	for(var/datum/objective/objective in raider_objectives)
+		to_world(get_objective_report(objective, count, objective.check_completion()))
+		count++
+
+/*
  * Admin Panel
  */
 /decl/special_role/raider/setup_by_admin(mob/living/carbon/human/vox)

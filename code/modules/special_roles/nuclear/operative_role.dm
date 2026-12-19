@@ -31,6 +31,9 @@
 
 	var/nuke_code
 
+	var/nuke_off_station = 0 // Whether the bomb missed. 1 is close to the station and 2 is nowhere near it.
+	var/syndies_didnt_escape = FALSE // Whether their shuttle was still on the station's level when the bomb went off.
+
 /decl/special_role/operative/New()
 	. = ..()
 	nuke_code = "[rand(10000, 99999)]"
@@ -101,6 +104,67 @@
 		P.forceMove(operative.loc)
 
 	show_objectives(operative)
+
+/*
+ * Round Ending
+ */
+/decl/special_role/operative/declare_result()
+	if(CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+		return
+	var/disk_rescued = 1
+	for(var/obj/item/disk/nuclear/D in GLOBL.movable_atom_list)
+		var/area/disk_area = GET_AREA(D)
+		if(!HAS_AREA_FLAGS(disk_area, AREA_FLAG_IS_CENTCOM))
+			disk_rescued = 0
+			break
+	var/crew_evacuated = global.PCemergency.returned()
+	var/operatives_are_dead = !is_anybody_alive()
+	var/station_was_nuked = global.PCticker.mode.station_was_nuked
+
+	if(!disk_rescued && station_was_nuked && !syndies_didnt_escape)
+		feedback_set_details("round_end_result", "win - syndicate nuke")
+		to_world("<FONT size = 3><B>Syndicate Major Victory!</B></FONT>")
+		to_world("<B>[syndicate_name()] operatives have destroyed [station_name()]!</B>")
+
+	else if(!disk_rescued && station_was_nuked && syndies_didnt_escape)
+		feedback_set_details("round_end_result", "halfwin - syndicate nuke - did not evacuate in time")
+		to_world("<FONT size = 3><B>Total Annihilation</B></FONT>")
+		to_world("<B>[syndicate_name()] operatives destroyed [station_name()] but did not leave the area in time and got caught in the explosion.</B> Next time, don't lose the disk!")
+
+	else if(!disk_rescued && !station_was_nuked && nuke_off_station && !syndies_didnt_escape)
+		feedback_set_details("round_end_result", "halfwin - blew wrong station")
+		to_world("<FONT size = 3><B>Crew Minor Victory</B></FONT>")
+		to_world("<B>[syndicate_name()] operatives secured the authentication disk but blew up something that wasn't [station_name()].</B> Next time, don't lose the disk!")
+
+	else if(!disk_rescued && !station_was_nuked && nuke_off_station && syndies_didnt_escape)
+		feedback_set_details("round_end_result", "halfwin - blew wrong station - did not evacuate in time")
+		to_world("<FONT size = 3><B>[syndicate_name()] operatives have earned a Darwin Award!</B></FONT>")
+		to_world("<B>[syndicate_name()] operatives blew up something that wasn't [station_name()] and got caught in the explosion.</B> Next time, don't lose the disk!")
+
+	else if(disk_rescued && operatives_are_dead)
+		feedback_set_details("round_end_result", "loss - evacuation - disk secured - syndi team dead")
+		to_world("<FONT size = 3><B>Crew Major Victory!</B></FONT>")
+		to_world("<B>The Research Staff have saved the disk and killed the [syndicate_name()] Operatives</B>")
+
+	else if(disk_rescued)
+		feedback_set_details("round_end_result", "loss - evacuation - disk secured")
+		to_world("<FONT size = 3><B>Crew Major Victory</B></FONT>")
+		to_world("<B>The Research Staff have saved the disk and stopped the [syndicate_name()] Operatives!</B>")
+
+	else if(!disk_rescued && operatives_are_dead)
+		feedback_set_details("round_end_result", "loss - evacuation - disk not secured")
+		to_world("<FONT size = 3><B>Syndicate Minor Victory!</B></FONT>")
+		to_world("<B>The Research Staff failed to secure the authentication disk but did manage to kill most of the [syndicate_name()] Operatives!</B>")
+
+	else if(!disk_rescued && crew_evacuated)
+		feedback_set_details("round_end_result", "halfwin - detonation averted")
+		to_world("<FONT size = 3><B>Syndicate Minor Victory!</B></FONT>")
+		to_world("<B>[syndicate_name()] operatives recovered the abandoned authentication disk but detonation of [station_name()] was averted.</B> Next time, don't lose the disk!")
+
+	else if(!disk_rescued && !crew_evacuated)
+		feedback_set_details("round_end_result","halfwin - interrupted")
+		to_world("<FONT size = 3><B>Neutral Victory</B></FONT>")
+		to_world("<B>The round was mysteriously interrupted!</B>")
 
 /*
  * Admin Panel

@@ -40,20 +40,6 @@
 	. += "<B>Some crewmembers are attempting to start a revolution!</B>"
 */
 
-//////////////////////////////////////////////////////////////////////
-//Announces the end of the game with all relavent information stated//
-//////////////////////////////////////////////////////////////////////
-/datum/game_mode/revolution/rp_revolution/declare_completion()
-	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-		if(finished == 1)
-			feedback_set_details("round_end_result", "win - heads overthrown")
-			to_world(SPAN_DANGER("<FONT size = 3>The heads of staff were overthrown! The revolutionaries win!</FONT>"))
-		else if(finished == 2)
-			feedback_set_details("round_end_result", "loss - revolution stopped")
-			to_world(SPAN_DANGER("<FONT size = 3>The heads of staff managed to stop the revolution!</FONT>"))
-		..()
-	return 1
-
 /mob/living/carbon/human/proc/RevConvert()
 	set category = PANEL_IC
 	set name = "Rev-Convert"

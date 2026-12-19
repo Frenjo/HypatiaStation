@@ -9,8 +9,6 @@
 	uplink_welcome = "Wizardly Uplink Console:"
 	uplink_uses = 10
 
-	var/finished = 0
-
 /datum/game_mode/wizard/get_announce_content()
 	. = list()
 	. += "<B>The current game mode is - Wizard!</B>"
@@ -25,24 +23,6 @@
 	else
 		wizard_mob.spell_list += new /obj/effect/proc_holder/spell/targeted/ethereal_jaunt(usr)
 */
-
-/datum/game_mode/wizard/check_finished()
-	if(CONFIG_GET(/decl/configuration_entry/continous_rounds))
-		return ..()
-
-	var/decl/special_role/wizard/wizard_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	if(wizard_role.is_anybody_alive())
-		return ..()
-	else
-		finished = 1
-		return 1
-
-/datum/game_mode/wizard/declare_completion()
-	if(finished)
-		feedback_set_details("round_end_result", "loss - wizard killed")
-		to_world(SPAN_DANGER("<FONT size = 3>The wizard[(length(get_antagonists(/decl/special_role/wizard)) > 1) ? "s" : ""] has been killed by the crew! The Space Wizards Federation has been taught a lesson they will not soon forget!</FONT>"))
-	..()
-	return 1
 
 //OTHER PROCS
 

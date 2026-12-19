@@ -165,6 +165,60 @@
 		malf.current?.verbs.Remove(verb_path)
 
 /*
+ * Round Ending
+ */
+/decl/special_role/malf_ai/has_ended_round()
+	if(station_captured && !deciding_explosion)
+		return TRUE
+	if(is_anybody_alive())
+		return FALSE
+	if(!CONFIG_GET(/decl/configuration_entry/continous_rounds))
+		return TRUE
+
+	global.PCemergency?.auto_recall = TRUE
+	return FALSE
+
+/decl/special_role/malf_ai/declare_result()
+	var/malf_dead = !is_anybody_alive()
+	var/station_was_nuked = global.PCticker.mode.station_was_nuked
+	var/crew_evacuated = global.PCemergency.returned()
+
+	if(station_captured && station_was_nuked)
+		feedback_set_details("round_end_result", "win - AI win - nuke")
+		to_world("<FONT size = 3><B>AI Victory</B></FONT>")
+		to_world("<B>Everyone was killed by the self-destruct!</B>")
+
+	else if(station_captured && malf_dead && !station_was_nuked)
+		feedback_set_details("round_end_result", "halfwin - AI killed, staff lost control")
+		to_world("<FONT size = 3><B>Neutral Victory</B></FONT>")
+		to_world("<B>The AI has been killed!</B> The staff have lost control of the station.")
+
+	else if(station_captured && !malf_dead && !station_was_nuked)
+		feedback_set_details("round_end_result", "win - AI win - no explosion")
+		to_world("<FONT size = 3><B>AI Victory</B></FONT>")
+		to_world("<B>The AI has chosen not to explode you all!</B>")
+
+	else if(!station_captured && station_was_nuked)
+		feedback_set_details("round_end_result", "halfwin - everyone killed by nuke")
+		to_world("<FONT size = 3><B>Neutral Victory</B></FONT>")
+		to_world("<B>Everyone was killed by the nuclear blast!</B>")
+
+	else if(!station_captured && malf_dead && !station_was_nuked)
+		feedback_set_details("round_end_result", "loss - staff win")
+		to_world("<FONT size = 3><B>Human Victory</B></FONT>")
+		to_world("<B>The AI has been killed!</B> The staff are victorious.")
+
+	else if(!station_captured && !malf_dead && !station_was_nuked && crew_evacuated)
+		feedback_set_details("round_end_result", "halfwin - evacuated")
+		to_world("<FONT size = 3><B>Neutral Victory</B></FONT>")
+		to_world("<B>The Corporation has lost [station_name()]! All surviving personnel will be fired!</B>")
+
+	else if(!station_captured && !malf_dead && !station_was_nuked && !crew_evacuated)
+		feedback_set_details("round_end_result", "nalfwin - interrupted")
+		to_world("<FONT size = 3><B>Neutral Victory</B></FONT>")
+		to_world("<B>The round was mysteriously interrupted!</B>")
+
+/*
  * Admin Panel
  */
 /decl/special_role/malf_ai/can_give_to(mob/living/body)

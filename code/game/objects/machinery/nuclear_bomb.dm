@@ -437,19 +437,15 @@ var/bomb_set
 		off_station = 2
 
 	if(global.PCticker)
-		if(IS_GAME_MODE(/datum/game_mode/nuclear))
-			var/datum/game_mode/nuclear/nuclear = global.PCticker.mode
-			var/obj/machinery/computer/shuttle_control/multi/syndicate/syndie_location = locate(/obj/machinery/computer/shuttle_control/multi/syndicate)
-			if(syndie_location)
-				nuclear.syndies_didnt_escape = (syndie_location.z > 1 ? 0 : 1)	//muskets will make me change this, but it will do for now
-			nuclear.nuke_off_station = off_station
+		var/decl/special_role/operative/operative_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		var/obj/machinery/computer/shuttle_control/multi/syndicate/syndie_location = locate(/obj/machinery/computer/shuttle_control/multi/syndicate)
+		if(syndie_location)
+			operative_role.syndies_didnt_escape = (syndie_location.z > 1 ? FALSE : TRUE)	//muskets will make me change this, but it will do for now
+		operative_role.nuke_off_station = off_station
 		global.PCticker.station_explosion_cinematic(off_station, null)
 		if(isnotnull(global.PCticker.mode))
 			global.PCticker.mode.explosion_in_progress = 0
-			if(IS_GAME_MODE(/datum/game_mode/nuclear))
-				var/datum/game_mode/nuclear/nuclear = global.PCticker.mode
-				nuclear.nukes_left --
-			else
+			if(!IS_GAME_MODE(/datum/game_mode/nuclear))
 				to_world("<B>The station was destoyed by the nuclear blast!</B>")
 
 			global.PCticker.mode.station_was_nuked = (off_station < 2)	//offstation == 1 is a draw. the station becomes irradiated and needs to be evacuated.

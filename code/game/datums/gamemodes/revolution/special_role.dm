@@ -243,6 +243,36 @@
 	return ishuman(leader)
 
 /*
+ * Round Ending
+ */
+/decl/special_role/revolutionary/head/check_win()
+	if(has_won())
+		outcome = TRUE
+	else if(has_lost())
+		outcome = FALSE
+
+/decl/special_role/revolutionary/head/has_ended_round()
+	if(isnull(outcome))
+		return FALSE
+	if(!CONFIG_GET(/decl/configuration_entry/continous_rounds))
+		return TRUE
+
+	global.PCemergency?.auto_recall = TRUE
+	return FALSE
+
+/decl/special_role/revolutionary/head/declare_result()
+	if(isnull(outcome) || CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+		return
+
+	var/is_rp_revolution = IS_GAME_MODE(/datum/game_mode/revolution/rp_revolution)
+	if(outcome)
+		feedback_set_details("round_end_result", is_rp_revolution ? "win - heads overthrown" : "win - heads killed")
+		to_world(SPAN_DANGER("<FONT size = 3>The heads of staff were [is_rp_revolution ? "overthrown" : "killed or abandoned the station"]! The revolutionaries win!</FONT>"))
+	else
+		feedback_set_details("round_end_result", is_rp_revolution ? "loss - revolution stopped" : "loss - rev heads killed")
+		to_world(SPAN_DANGER("<FONT size = 3>The heads of staff managed to stop the revolution!</FONT>"))
+
+/*
  * Admin Panel
  */
 /decl/special_role/revolutionary/is_creation_candidate(mob/living/carbon/human/applicant)

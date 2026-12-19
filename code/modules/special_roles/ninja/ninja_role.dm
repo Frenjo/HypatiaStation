@@ -18,6 +18,7 @@
 	create_log_name = "a ninja"
 
 	keeps_job = FALSE
+	ends_round_on_death = TRUE
 
 /decl/special_role/ninja/can_start_round()
 	return isnotnull(find_ninja_start())

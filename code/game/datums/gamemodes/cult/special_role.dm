@@ -202,6 +202,21 @@
 		if(!check_cult_objective(cult_objective))
 			. = FALSE
 
+/decl/special_role/cultist/declare_result()
+	if(CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+		return
+
+	if(has_won())
+		feedback_set_details("round_end_result", "win - cult win")
+		feedback_set("round_end_result", acolytes_escaped)
+		to_world(SPAN_DANGER("<FONT size = 3>The cult wins! It has succeeded in serving its dark masters!"))
+	else
+		feedback_set_details("round_end_result", "loss - staff stopped the cult")
+		feedback_set("round_end_result", acolytes_escaped)
+		to_world(SPAN_DANGER("<FONT size = 3>The staff managed to stop the cult!</FONT>"))
+
+	to_world(get_cult_objectives_report())
+
 // Returns the list of the cult's objectives and how each of them went.
 /decl/special_role/cultist/proc/get_cult_objectives_report()
 	. = "<b>Cultists escaped:</b> [acolytes_escaped]"
