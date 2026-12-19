@@ -388,7 +388,9 @@
 /obj/item/nullrod/afterattack(atom/A, mob/user)
 	if(isfloorturf(A))
 		to_chat(user, SPAN_INFO("You hit the floor with the [src]."))
-		call(/obj/effect/rune/proc/revealrunes)(src)
+		var/decl/blood_rune/reveal/reveal_rune = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(reveal_rune.reveal_runes(user, 1))
+			to_chat(user, SPAN_WARNING("Arcane markings suddenly glow from underneath a thin layer of dust!"))
 
 /obj/item/sord
 	name = "\improper SORD"

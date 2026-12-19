@@ -23,165 +23,6 @@ var/engwords = list(
 		cultwords[word] = pick(runewords)
 		runewords -= cultwords[word]
 
-/obj/effect/rune
-	desc = ""
-	anchored = TRUE
-	icon = 'icons/obj/rune.dmi'
-	icon_state = "1"
-	layer = TURF_LAYER
-	var/visibility = 0
-
-	var/word1
-	var/word2
-	var/word3
-// Places these combos are mentioned: this file - twice in the rune code, once in imbued tome, once in tome's HTML runes.dm - in the imbue rune code. If you change a combination - dont forget to change it everywhere.
-
-// travel self [word] - Teleport to random [rune with word destination matching]
-// travel other [word] - Portal to rune with word destination matching - kinda doesnt work. At least the icon. No idea why.
-// see blood Hell - Create a new tome
-// join blood self - Incorporate person over the rune into the group
-// Hell join self - Summon TERROR
-// destroy see technology - EMP rune
-// travel blood self - Drain blood
-// see Hell join - See invisible
-// blood join Hell - Raise dead
-
-// hide see blood - Hide nearby runes
-// blood see hide - Reveal nearby runes  - The point of this rune is that its reversed obscure rune. So you always know the words to reveal the rune once oyu have obscured it.
-
-// Hell travel self - Leave your body and ghost around
-// blood see travel - Manifest a ghost into a mortal body
-// Hell tech join - Imbue a rune into a talisman
-// Hell blood join - Sacrifice rune
-// destroy travel self - Wall rune
-// join other self - Summon cultist rune
-// travel technology other - Freeing rune    //    other blood travel was freedom join other
-
-// hide other see - Deafening rune     //     was destroy see hear
-// destroy see other - Blinding rune
-// destroy see blood - BLOOD BOIL
-
-// self other technology - Communication rune  //was other hear blood
-// join hide technology - stun rune. Rune color: bright pink.
-
-/obj/effect/rune/New()
-	..()
-	var/image/blood = image(loc = src)
-	blood.override = 1
-	for(var/mob/living/silicon/ai/AI in GLOBL.player_list)
-		AI.client.images += blood
-
-/obj/effect/rune/get_examine_text(mob/user)
-	. = ..()
-	if(!in_range(src, user))
-		return
-
-	if(!iscultist(user))
-		. += "A strange collection of symbols drawn in blood."
-		return
-
-	if(!desc)
-		. += SPAN_WARNING("A spell circle drawn in blood. It reads: <i>[word1] [word2] [word3]</i>.")
-	else
-		. += SPAN_WARNING("Explosive Runes inscription in blood. It reads: <i>[desc]</i>.")
-
-/obj/effect/rune/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/tome) && iscultist(user))
-		to_chat(user, "You retrace your steps, carefully undoing the lines of the rune.")
-		qdel(src)
-		return TRUE
-
-	if(istype(I, /obj/item/nullrod))
-		to_chat(user, SPAN_INFO("You disrupt the vile magic with the deadening field of the null rod!"))
-		qdel(src)
-		return TRUE
-
-	return ..()
-
-/obj/effect/rune/attack_hand(mob/living/user)
-	if(!iscultist(user))
-		to_chat(user, "You can't mouth the arcane scratchings without fumbling over them.")
-		return
-	if(istype(user.wear_mask, /obj/item/clothing/mask/muzzle))
-		to_chat(user, "You are unable to speak the words of the rune.")
-		return
-	if(!word1 || !word2 || !word3 || prob(user.getBrainLoss()))
-		return fizzle()
-//	if(!src.visibility)
-//		src.visibility=1
-	if(word1 == cultwords["travel"] && word2 == cultwords["self"])
-		return teleport(src.word3)
-	if(word1 == cultwords["see"] && word2 == cultwords["blood"] && word3 == cultwords["hell"])
-		return tomesummon()
-	if(word1 == cultwords["hell"] && word2 == cultwords["destroy"] && word3 == cultwords["other"])
-		return armor()
-	if(word1 == cultwords["join"] && word2 == cultwords["blood"] && word3 == cultwords["self"])
-		return convert()
-	if(word1 == cultwords["hell"] && word2 == cultwords["join"] && word3 == cultwords["self"])
-		return tearreality()
-	if(word1 == cultwords["destroy"] && word2 == cultwords["see"] && word3 == cultwords["technology"])
-		return emp(src.loc, 3)
-	if(word1 == cultwords["travel"] && word2 == cultwords["blood"] && word3 == cultwords["self"])
-		return drain()
-	if(word1 == cultwords["see"] && word2 == cultwords["hell"] && word3 == cultwords["join"])
-		return seer()
-	if(word1 == cultwords["blood"] && word2 == cultwords["join"] && word3 == cultwords["hell"])
-		return raise()
-	if(word1 == cultwords["hide"] && word2 == cultwords["see"] && word3 == cultwords["blood"])
-		return obscure(4)
-	if(word1 == cultwords["hell"] && word2 == cultwords["travel"] && word3 == cultwords["self"])
-		return ajourney()
-	if(word1 == cultwords["blood"] && word2 == cultwords["see"] && word3 == cultwords["travel"])
-		return manifest()
-	if(word1 == cultwords["hell"] && word2 == cultwords["technology"] && word3 == cultwords["join"])
-		return talisman()
-	if(word1 == cultwords["hell"] && word2 == cultwords["blood"] && word3 == cultwords["join"])
-		return sacrifice()
-	if(word1 == cultwords["blood"] && word2 == cultwords["see"] && word3 == cultwords["hide"])
-		return revealrunes(src)
-	if(word1 == cultwords["destroy"] && word2 == cultwords["travel"] && word3 == cultwords["self"])
-		return wall()
-	if(word1 == cultwords["travel"] && word2 == cultwords["technology"] && word3 == cultwords["other"])
-		return freedom()
-	if(word1 == cultwords["join"] && word2 == cultwords["other"] && word3 == cultwords["self"])
-		return cultsummon()
-	if(word1 == cultwords["hide"] && word2 == cultwords["other"] && word3 == cultwords["see"])
-		return deafen()
-	if(word1 == cultwords["destroy"] && word2 == cultwords["see"] && word3 == cultwords["other"])
-		return blind()
-	if(word1 == cultwords["destroy"] && word2 == cultwords["see"] && word3 == cultwords["blood"])
-		return bloodboil()
-	if(word1 == cultwords["self"] && word2 == cultwords["other"] && word3 == cultwords["technology"])
-		return communicate()
-	if(word1 == cultwords["travel"] && word2 == cultwords["other"])
-		return itemport(src.word3)
-	if(word1 == cultwords["join"] && word2 == cultwords["hide"] && word3 == cultwords["technology"])
-		return runestun()
-	else
-		return fizzle()
-
-/obj/effect/rune/proc/fizzle()
-	if(isrune(src))
-		usr.say(pick( \
-			"Hakkrutju gopoenjim.", "Nherasai pivroiashan.", \
-			"Firjji prhiv mazenhor.", "Tanah eh wakantahe.",
-			"Obliyae na oraie.", "Miyf hon vnor'c.", \
-			"Wakabai hij fen juswix."))
-	else
-		usr.whisper(pick( \
-			"Hakkrutju gopoenjim.", "Nherasai pivroiashan.", \
-			"Firjji prhiv mazenhor.", "Tanah eh wakantahe.", \
-			"Obliyae na oraie.", "Miyf hon vnor'c.", \
-			"Wakabai hij fen juswix."))
-	visible_message(
-		SPAN_WARNING("The markings pulse with a small burst of light, then fall dark."),
-		SPAN_WARNING("You hear a faint fizzle.")
-	)
-
-/obj/effect/rune/proc/check_icon()
-	icon = get_uristrune_cult(word1, word2, word3)
-
-
 /obj/item/tome
 	name = "arcane tome"
 	icon = 'icons/obj/weapons/weapons.dmi'
@@ -386,14 +227,11 @@ var/engwords = list(
 	if(!cultwords["travel"])
 		runerandom()
 	if(iscultist(user))
-		var/C = 0
-		for(var/obj/effect/rune/N in GLOBL.movable_atom_list)
-			C++
 		if(!isturf(user.loc))
 			to_chat(user, SPAN_WARNING("You do not have enough space to write a proper rune."))
 			return
 
-		if(C >= 26 + runedec + length(get_antagonists(/decl/special_role/cultist))) //including the useless rune at the secret room, shouldn't count against the limit of 25 runes - Urist
+		if(length(GLOBL.rune_list) >= 26 + runedec + length(get_antagonists(/decl/special_role/cultist))) //including the useless rune at the secret room, shouldn't count against the limit of 25 runes - Urist
 			alert("The cloth of reality can't take that much of a strain. Remove some runes first!")
 			return
 		else
@@ -462,11 +300,9 @@ var/engwords = list(
 			if(usr.get_active_hand() != src)
 				return
 			var/mob/living/carbon/human/H = user
-			var/obj/effect/rune/R = new /obj/effect/rune(user.loc)
+			var/obj/effect/rune/blood/R = new /obj/effect/rune/blood(user.loc)
 			to_chat(user, SPAN_WARNING("You finish drawing the arcane markings of the Geometer."))
-			R.word1 = w1
-			R.word2 = w2
-			R.word3 = w3
+			R.set_words(w1, w2, w3)
 			R.check_icon()
 			R.blood_DNA = list()
 			R.blood_DNA[H.dna.unique_enzymes] = H.dna.b_type
@@ -521,7 +357,7 @@ var/engwords = list(
 			"blind", "bloodboil", "communicate", "stun"
 		)
 		r = input("Choose a rune to scribe", "Rune Scribing") in runes //not cancellable.
-		var/obj/effect/rune/R = new /obj/effect/rune
+		var/obj/effect/rune/blood/R = new /obj/effect/rune/blood()
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
 			R.blood_DNA = list()
@@ -641,5 +477,6 @@ var/engwords = list(
 				R.word3 = cultwords["technology"]
 			else
 				return
+		R.set_words(R.word1, R.word2, R.word3)
 		R.forceMove(user.loc)
 		R.check_icon()

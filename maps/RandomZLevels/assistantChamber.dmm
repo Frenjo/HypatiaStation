@@ -8,7 +8,7 @@
 "h" = (/obj/item/gun/energy/gun/nuclear,/turf/open/floor/tiled/white,/area/away_mission)
 "i" = (/obj/item/soulstone,/turf/open/floor/tiled/white,/area/away_mission)
 "j" = (/obj/item/ammo_magazine,/turf/open/floor/tiled/white,/area/away_mission)
-"k" = (/obj/effect/rune,/turf/open/floor/tiled/white,/area/away_mission)
+"k" = (/obj/effect/rune/blood,/turf/open/floor/tiled/white,/area/away_mission)
 "l" = (/obj/machinery/turret{dir = 8; lasers = 1; name = "Angry Turret"},/obj/machinery/light{dir = 4},/turf/open/floor/tiled/white,/area/away_mission)
 "m" = (/obj/item/assembly/mousetrap/armed,/turf/open/floor/tiled/white,/area/away_mission)
 "n" = (/obj/item/nullrod,/turf/open/floor/tiled/white,/area/away_mission)

@@ -141,7 +141,7 @@
 "cK" = (/obj/structure/shuttle/engine/heater{dir = 8; tag = "icon-heater (WEST)"},/obj/structure/window/reinforced{dir = 4},/obj/structure/window/reinforced,/obj/structure/window/reinforced{dir = 1},/turf/open/floor/plating/metal/airless,/area/away_mission/research)
 "cL" = (/obj/effect/decal/remains/human{desc = "This guy seemed to have died in terrible way! Half his remains are dust."; name = "Syndicate agent remains"},/obj/item/clothing/suit/storage/labcoat,/obj/item/clipboard{pixel_x = -7; pixel_y = -4},/turf/open/floor/tiled/dark,/area/away_mission/research)
 "cM" = (/obj/structure/window/reinforced,/obj/structure/window/reinforced{dir = 4},/turf/open/floor/tiled/dark,/area/away_mission/research)
-"cN" = (/obj/effect/rune,/turf/open/floor/tiled/dark,/area/away_mission/research)
+"cN" = (/obj/effect/rune/blood,/turf/open/floor/tiled/dark,/area/away_mission/research)
 "cO" = (/obj/structure/window/reinforced,/obj/structure/window/reinforced{dir = 8},/turf/open/floor/tiled/dark,/area/away_mission/research)
 "cP" = (/obj/machinery/light{dir = 4},/turf/open/floor/tiled/dark,/area/away_mission/research)
 "cQ" = (/obj/structure/lattice,/obj/machinery/atmospherics/pipe/simple,/turf/space,/area/away_mission/northblock)

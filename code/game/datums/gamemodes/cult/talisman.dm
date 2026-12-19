@@ -1,57 +1,62 @@
 /obj/item/paper/talisman
 	icon_state = "paper_talisman"
-	var/imbue = null
-	var/uses = 0
+
+	var/rune_type = null // The typepath of the /decl/blood_rune that this has been imbued with.
+	var/destination = null // The last word of the rune, if it had one that linked it to others.
+
+/obj/item/paper/talisman/New(loc, new_rune_type, new_destination)
+	. = ..()
+	if(isnotnull(new_rune_type))
+		rune_type = new_rune_type
+	if(isnotnull(new_destination))
+		destination = new_destination
+		info = new_destination
 
 /obj/item/paper/talisman/attack_self(mob/living/user)
-	if(iscultist(user))
-		var/delete = 1
-		switch(imbue)
-			if("newtome")
-				call(/obj/effect/rune/proc/tomesummon)()
-			if("armor")
-				call(/obj/effect/rune/proc/armor)()
-			if("emp")
-				call(/obj/effect/rune/proc/emp)(usr.loc, 3)
-			if("conceal")
-				call(/obj/effect/rune/proc/obscure)(2)
-			if("revealrunes")
-				call(/obj/effect/rune/proc/revealrunes)(src)
-			if("ire", "ego", "nahlizet", "certum", "veri", "jatkaa", "balaq", "mgar", "karazet", "geeri")
-				call(/obj/effect/rune/proc/teleport)(imbue)
-			if("communicate")
-				//If the user cancels the talisman this var will be set to 0
-				delete = call(/obj/effect/rune/proc/communicate)()
-			if("deafen")
-				call(/obj/effect/rune/proc/deafen)()
-			if("blind")
-				call(/obj/effect/rune/proc/blind)()
-			if("runestun")
-				to_chat(user, SPAN_WARNING("To use this talisman, attack your target directly."))
-				return
-			if("supply")
-				supply()
-		user.take_organ_damage(5, 0)
-		if(src && src.imbue != "supply" && src.imbue != "runestun")
-			if(delete)
-				qdel(src)
-		return
-	else
+	if(!iscultist(user))
 		to_chat(user, "You see strange symbols on the paper. Are they supposed to mean something?")
 		return
 
-/obj/item/paper/talisman/attack(mob/living/carbon/T, mob/living/user)
-	if(iscultist(user))
-		if(imbue == "runestun")
-			user.take_organ_damage(5, 0)
-			call(/obj/effect/rune/proc/runestun)(T)
-			qdel(src)
-		else
-			..()	///If its some other talisman, use the generic attack code, is this supposed to work this way?
-	else
-		..()
+	use_talisman(user)
 
-/obj/item/paper/talisman/proc/supply(key)
+/obj/item/paper/talisman/proc/use_talisman(mob/living/user)
+	if(isnull(rune_type))
+		return
+	var/decl/blood_rune/rune = GET_DECL_INSTANCE(rune_type)
+	if(rune.talisman_needs_target)
+		to_chat(user, SPAN_WARNING("To use this talisman, attack your target directly."))
+		return
+
+	if(!rune.invoke_talisman(user, src))
+		return
+	user.take_organ_damage(5, 0)
+	if(!GC_DESTROYED(src))
+		qdel(src)
+
+/obj/item/paper/talisman/attack(mob/living/carbon/T, mob/living/user)
+	if(!iscultist(user) || isnull(rune_type))
+		return ..()
+	var/decl/blood_rune/rune = GET_DECL_INSTANCE(rune_type)
+	if(!rune.talisman_needs_target)
+		return ..() ///If its some other talisman, use the generic attack code, is this supposed to work this way?
+
+	user.take_organ_damage(5, 0)
+	if(rune.invoke_talisman(user, src, T))
+		qdel(src)
+
+/*
+ * Supply Talismans
+ *
+ * Every cultist starts with one of these, which can be turned into other things.
+ */
+/obj/item/paper/talisman/supply
+	var/uses = 5
+
+/obj/item/paper/talisman/supply/use_talisman(mob/living/user)
+	supply()
+	user.take_organ_damage(5, 0)
+
+/obj/item/paper/talisman/supply/proc/supply()
 	if(!src.uses)
 		qdel(src)
 		return
@@ -71,46 +76,36 @@
 	SHOW_BROWSER(usr, dat, "window=id_com;size=350x200")
 	return
 
-/obj/item/paper/talisman/can_handle_topic(mob/user)
+/obj/item/paper/talisman/supply/can_handle_topic(mob/user)
 	. = ..()
 	if(!.)
 		return
 	if(user.stat || user.restrained() || !in_range(src, user))
 		return FALSE
 
-/obj/item/paper/talisman/handle_topic(mob/user, datum/topic_input/topic, topic_result)
+/obj/item/paper/talisman/supply/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("rune"))
 		switch(topic.get_str("rune"))
 			if("newtome")
-				var/obj/item/paper/talisman/T = new /obj/item/paper/talisman(GET_TURF(user))
-				T.imbue = "newtome"
+				new /obj/item/paper/talisman(GET_TURF(user), /decl/blood_rune/summon_tome)
 			if("teleport")
-				var/obj/item/paper/talisman/T = new /obj/item/paper/talisman(GET_TURF(user))
-				T.imbue = "[pick("ire", "ego", "nahlizet", "certum", "veri", "jatkaa", "balaq", "mgar", "karazet", "geeri", "orkan", "allaq")]"
-				T.info = "[T.imbue]"
+				if(!cultwords["travel"])
+					runerandom()
+				new /obj/item/paper/talisman(GET_TURF(user), /decl/blood_rune/teleport, cultwords[pick(engwords)])
 			if("emp")
-				var/obj/item/paper/talisman/T = new /obj/item/paper/talisman(GET_TURF(user))
-				T.imbue = "emp"
+				new /obj/item/paper/talisman(GET_TURF(user), /decl/blood_rune/emp)
 			if("conceal")
-				var/obj/item/paper/talisman/T = new /obj/item/paper/talisman(GET_TURF(user))
-				T.imbue = "conceal"
+				new /obj/item/paper/talisman(GET_TURF(user), /decl/blood_rune/conceal)
 			if("communicate")
-				var/obj/item/paper/talisman/T = new /obj/item/paper/talisman(GET_TURF(user))
-				T.imbue = "communicate"
+				new /obj/item/paper/talisman(GET_TURF(user), /decl/blood_rune/communicate)
 			if("runestun")
-				var/obj/item/paper/talisman/T = new /obj/item/paper/talisman(GET_TURF(user))
-				T.imbue = "runestun"
+				new /obj/item/paper/talisman(GET_TURF(user), /decl/blood_rune/stun)
 			if("armor")
-				var/obj/item/paper/talisman/T = new /obj/item/paper/talisman(GET_TURF(user))
-				T.imbue = "armor"
+				new /obj/item/paper/talisman(GET_TURF(user), /decl/blood_rune/summon_armour)
 			if("soulstone")
 				new /obj/item/soulstone(GET_TURF(user))
 			if("construct")
 				new /obj/structure/constructshell(GET_TURF(user))
 		uses--
 		supply()
-
-/obj/item/paper/talisman/supply
-	imbue = "supply"
-	uses = 5

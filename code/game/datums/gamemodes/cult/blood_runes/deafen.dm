@@ -1,0 +1,40 @@
+/decl/blood_rune/deafen
+	name = "deafen"
+	words = list("hide", "other", "see")
+	incantation = "Sti% kaliedir!"
+	can_imbue = TRUE
+
+/decl/blood_rune/deafen/invoke(mob/living/user, obj/effect/rune/blood/source)
+	var/affected = FALSE
+	for(var/mob/living/carbon/C in range(7, source))
+		if(!can_harm(C))
+			continue
+		C.ear_deaf += 50
+		C.show_message(SPAN_WARNING("The world around you suddenly becomes quiet."), 3)
+		affected = TRUE
+		if(prob(1))
+			C.sdisabilities |= DEAF
+	if(!affected)
+		fizzle(user, source)
+		return
+
+	chant(user, source)
+	to_chat(user, SPAN_WARNING("The world becomes quiet as the deafening rune dissipates into fine dust."))
+	qdel(source)
+
+// Talismans are weaker.
+/decl/blood_rune/deafen/invoke_talisman(mob/living/user, obj/item/paper/talisman/source)
+	var/affected = FALSE
+	for(var/mob/living/carbon/C in range(7, user))
+		if(!can_harm(C))
+			continue
+		C.ear_deaf += 30
+		C.show_message(SPAN_WARNING("The world around you suddenly becomes quiet."), 3)
+		affected = TRUE
+	if(affected)
+		chant(user, source)
+		to_chat(user, SPAN_WARNING("Your talisman turns into gray dust, deafening everyone around."))
+		for(var/mob/V in orange(1, user))
+			if(!iscultist(V))
+				V.show_message(SPAN_WARNING("Dust flows from [user]'s hands for a moment, and the world suddenly becomes quiet.."), 3)
+	return TRUE

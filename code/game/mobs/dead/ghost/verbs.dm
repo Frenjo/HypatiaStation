@@ -15,8 +15,8 @@ GLOBAL_GLOBL_INIT(mouse_respawn_time, 5 MINUTES) // Amount of time that must pas
 	if(ishuman(mind.current))
 		var/mob/living/carbon/human/H = mind.current
 		if(H.ajourn && H.stat != DEAD)	//check if the corpse is astral-journeying (it's client ghosted using a cultist rune).
-			var/obj/effect/rune/R = locate() in H.loc	//whilst corpse is alive, we can only reenter the body if it's on the rune
-			if(!(isnotnull(R) && R.word1 == cultwords["hell"] && R.word2 == cultwords["travel"] && R.word3 == cultwords["self"]))	//astral journeying rune
+			var/obj/effect/rune/blood/R = locate() in H.loc	//whilst corpse is alive, we can only reenter the body if it's on the rune
+			if(!istype(R?.rune, /decl/blood_rune/astral_journey))
 				to_chat(src, SPAN_WARNING("The astral cord that ties your body and your spirit has been severed. You are likely to wander the realm beyond until your body is finally dead and thus reunited with you."))
 				return
 		H.ajourn = FALSE

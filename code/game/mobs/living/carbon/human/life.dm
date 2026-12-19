@@ -1324,8 +1324,8 @@
 				see_invisible = SEE_INVISIBLE_LEVEL_TWO
 
 		if(seer)
-			var/obj/effect/rune/R = locate() in loc
-			if(isnotnull(R) && R.word1 == cultwords["see"] && R.word2 == cultwords["hell"] && R.word3 == cultwords["join"])
+			var/obj/effect/rune/blood/R = locate() in loc
+			if(istype(R?.rune, /decl/blood_rune/see_invisible))
 				see_invisible = SEE_INVISIBLE_OBSERVER
 			else
 				see_invisible = SEE_INVISIBLE_LIVING

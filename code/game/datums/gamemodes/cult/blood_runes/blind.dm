@@ -1,0 +1,41 @@
+/decl/blood_rune/blind
+	name = "blind"
+	words = list("destroy", "see", "other")
+	incantation = "Sti% kaliesin!"
+	can_imbue = TRUE
+
+/decl/blood_rune/blind/invoke(mob/living/user, obj/effect/rune/blood/source)
+	var/affected = FALSE
+	for(var/mob/living/carbon/C in viewers(source))
+		if(!can_harm(C))
+			continue
+		C.eye_blurry += 50
+		C.eye_blind += 20
+		if(prob(5))
+			C.disabilities |= NEARSIGHTED
+			if(prob(10))
+				C.sdisabilities |= BLIND
+		C.show_message(SPAN_WARNING("Suddenly you see red flash that blinds you."), 3)
+		affected = TRUE
+	if(!affected)
+		fizzle(user, source)
+		return
+
+	chant(user, source)
+	to_chat(user, SPAN_WARNING("The rune flashes, blinding those who not follow the Nar-Sie, and dissipates into fine dust."))
+	qdel(source)
+
+// Talismans are weaker.
+/decl/blood_rune/blind/invoke_talisman(mob/living/user, obj/item/paper/talisman/source)
+	var/affected = FALSE
+	for(var/mob/living/carbon/C in view(2, user))
+		if(!can_harm(C))
+			continue
+		C.eye_blurry += 30
+		C.eye_blind += 10
+		C.show_message(SPAN_WARNING("You feel a sharp pain in your eyes, and the world disappears into darkness.."), 3)
+		affected = TRUE
+	if(affected)
+		chant(user, source)
+		to_chat(user, SPAN_WARNING("Your talisman turns into gray dust, blinding those who not follow the Nar-Sie."))
+	return TRUE
