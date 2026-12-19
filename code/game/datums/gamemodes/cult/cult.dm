@@ -6,6 +6,7 @@
 /datum/game_mode/cult
 	name = "cult"
 	config_tag = "cult"
+	antagonist_roles = list(/decl/special_role/cultist)
 
 	required_players = 5
 	required_players_secret = 15

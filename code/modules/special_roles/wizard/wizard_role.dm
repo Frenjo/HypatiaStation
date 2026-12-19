@@ -11,6 +11,16 @@
 	antag_hud_icon_state = "hudwizard"
 	ninja_hud_icon_state = "hudwizard"
 
+	panel_key = "wizard"
+	panel_title = "wizard"
+	panel_order = 3
+
+	create_order = 6
+	create_label = "Make Wizard (Requires Ghosts)"
+	create_log_name = "a wizard"
+	create_amount = 1
+	create_prompt = "Do you wish to be considered for the position of Space Wizard Foundation 'diplomat'?"
+
 /decl/special_role/wizard/setup(mob/living/carbon/human/wizard)
 	. = ..()
 	if(!length(GLOBL.wizardstart))
@@ -95,3 +105,36 @@
 	wizard.mind.store_memory("<B>Remember:</B> do not forget to prepare your spells.")
 	to_chat(wizard, "<B>The Space Wizards Federation has given you the following tasks:</B>")
 	show_objectives(wizard)
+
+/*
+ * Admin Panel
+ */
+/decl/special_role/wizard/get_panel_content(datum/mind/wizard)
+	if(!wizard.has_special_role(type))
+		return "[get_panel_link(wizard, "wizard", "yes")]|<b>NO</b>"
+
+	. = "<b>YES</b>|[get_panel_link(wizard, "clear", "no")]"
+	. += "<br>[get_panel_link(wizard, "lair", "To lair")], <a href='byond://?src=\ref[wizard];common=undress'>undress</a>, [get_panel_link(wizard, "dressup", "dress up")], [get_panel_link(wizard, "name", "let choose name")]."
+	if(!length(wizard.objectives))
+		. += "<br>Objectives are empty! [get_panel_link(wizard, "autoobjectives", "Randomize!")]"
+
+/decl/special_role/wizard/handle_panel_action(datum/mind/wizard, mob/user, action)
+	var/mob/living/body = wizard.current
+	switch(action)
+		if("clear")
+			if(remove_antagonist(wizard))
+				to_chat(body, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a wizard!</font>"))
+				log_admin("[key_name_admin(user)] has de-wizard'ed [body].")
+		if("wizard")
+			if(!wizard.has_special_role(type) && setup_by_admin(body))
+				log_admin("[key_name_admin(user)] has wizard'ed [body].")
+		if("lair")
+			body.forceMove(pick(GLOBL.wizardstart))
+		if("dressup")
+			equip_wizard(body)
+		if("name")
+			name_wizard(body)
+		if("autoobjectives")
+			if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+				forge_wizard_objectives(body)
+				to_chat(user, SPAN_INFO("The objectives for wizard [wizard.key] have been generated. You can edit them and anounce manually."))

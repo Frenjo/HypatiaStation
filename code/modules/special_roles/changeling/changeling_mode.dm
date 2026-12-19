@@ -10,6 +10,7 @@ var/list/possible_changeling_IDs = list(
 /datum/game_mode/changeling
 	name = "changeling"
 	config_tag = "changeling"
+	antagonist_roles = list(/decl/special_role/changeling)
 	required_players = 2
 	required_players_secret = 10
 	required_enemies = 1

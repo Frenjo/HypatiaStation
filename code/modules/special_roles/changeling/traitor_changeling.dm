@@ -1,6 +1,7 @@
 /datum/game_mode/traitor/changeling
 	name = "traitor+changeling"
 	config_tag = "traitorchan"
+	antagonist_roles = list(/decl/special_role/traitor, /decl/special_role/changeling)
 	traitors_possible = 3 //hard limit on traitors if scaling is turned off
 	required_players = 3
 	required_players_secret = 10

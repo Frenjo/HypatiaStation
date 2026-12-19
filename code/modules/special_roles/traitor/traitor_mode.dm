@@ -1,6 +1,7 @@
 /datum/game_mode/traitor
 	name = "traitor"
 	config_tag = "traitor"
+	antagonist_roles = list(/decl/special_role/traitor)
 	required_players = 0
 	required_enemies = 1
 	recommended_enemies = 4

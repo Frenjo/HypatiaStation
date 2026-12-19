@@ -8,6 +8,7 @@
 /datum/game_mode/revolution
 	name = "revolution"
 	config_tag = "revolution"
+	antagonist_roles = list(/decl/special_role/revolutionary/head)
 
 	required_players = 4
 	required_players_secret = 15

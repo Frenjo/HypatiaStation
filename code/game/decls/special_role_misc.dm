@@ -6,6 +6,15 @@
 
 	ninja_hud_icon_state = "hudalien"
 
+	create_order = 10
+	create_hidden = TRUE
+	create_label = "Make Aliens (Requires Ghosts)"
+	create_log_name = "aliens"
+
+/decl/special_role/alien/create_antagonists()
+	new /datum/round_event/alien_infestation(3)
+	return TRUE
+
 /decl/special_role/construct
 	name = "Construct"
 
@@ -37,11 +46,6 @@
 	name = "Response Team"
 
 	role_type = SPECIAL_ROLE_RESPONSE_TEAM
-
-/decl/special_role/syndicate_commando
-	name = "Syndicate Commando"
-
-	role_type = SPECIAL_ROLE_SYNDICATE_COMMANDO
 
 /decl/special_role/wish_granter_avatar
 	name = "Avatar of the Wish Granter"

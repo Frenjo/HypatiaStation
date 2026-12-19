@@ -6,6 +6,12 @@
 
 	report_name = "vox raiders"
 
+	create_order = 7
+	create_label = "Make Vox Raiders (Requires Ghosts)"
+	create_log_name = "vox raiders"
+	create_amount = 1
+	create_prompt = "Do you wish to be considered for a vox raiding party arriving on the station?"
+
 	var/list/turf/raider_spawns = list()
 	var/list/datum/objective/raider_objectives = null // The raiders all share the same list of these.
 
@@ -171,3 +177,50 @@
 	to_chat(raider, SPAN_INFO("Use :V to voxtalk, :H to talk on your encrypted channel, and don't forget to turn on your nitrogen internals!"))
 	to_chat(raider, SPAN_WARNING("IF YOU HAVE NOT PLAYED A VOX BEFORE, REVIEW THIS THREAD: http://baystation12.net/forums/viewtopic.php?f=6&t=8657.")) // TODO: Do some research into this, maybe use the wayback machine or just talk to Loaf?
 	show_objectives(raider)
+
+/*
+ * Antagonist Creation
+ */
+/decl/special_role/raider/create_antagonist(mob/dead/ghost/candidate)
+	if(!length(raider_spawns))
+		find_raider_spawns()
+	if(!length(raider_spawns))
+		return FALSE
+
+	var/mob/living/carbon/human/new_vox = create_vox_raider(raider_spawns[1])
+	new_vox.key = candidate.key
+	to_chat(new_vox, SPAN_INFO("You are a Vox Primalis, fresh out of the Shoal. Your ship has arrived at the Tau Ceti system hosting the NSV Exodus... or was it the Luna? NSS? Utopia? Nobody is really sure, but everyone is raring to start pillaging!"))
+	to_chat(new_vox, "Your current goal is: [SPAN_DANGER("Disregard shinies, acquire hardware.")]")
+	to_chat(new_vox, SPAN_WARNING("Don't forget to turn on your nitrogen internals!"))
+	return TRUE
+
+/decl/special_role/raider/proc/create_vox_raider(turf/spawn_turf)
+	var/mob/living/carbon/human/new_vox = new /mob/living/carbon/human(spawn_turf, SPECIES_VOX)
+
+	new_vox.gender = pick(MALE, FEMALE)
+	new_vox.h_style = "Short Vox Quills"
+	new_vox.regenerate_icons()
+
+	var/sounds = rand(2, 10)
+	var/i = 0
+	var/newname = ""
+
+	while(i <= sounds)
+		i++
+		newname += pick(list("ti","hi","ki","ya","ta","ha","ka","ya","chi","cha","kah"))
+
+	new_vox.real_name = capitalize(newname)
+	new_vox.name = new_vox.real_name
+	new_vox.age = rand(12, 20)
+
+	new_vox.dna.ready_dna(new_vox) // Creates DNA.
+	new_vox.dna.mutantrace = "vox"
+	new_vox.mind_initialize()
+	add_antagonist(new_vox.mind)
+	new_vox.mutations |= MUTATION_NO_CLONE //Stops the station crew from messing around with their DNA.
+
+	strip_equipment(new_vox) // New vox come with a nitrogen tank in their hand.
+	equip_vox_raider(new_vox)
+	new_vox.internal = new_vox.back
+
+	return new_vox

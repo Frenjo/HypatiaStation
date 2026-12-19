@@ -18,6 +18,14 @@
 	antag_hud_icon_state = "hudchangeling"
 	ninja_hud_icon_state = "hudchangeling"
 
+	panel_key = "changeling"
+	panel_title = "changeling"
+	panel_order = 4
+
+	create_order = 2
+	create_label = "Make Changelings"
+	create_log_name = "a changeling"
+
 /decl/special_role/changeling/setup(mob/living/carbon/changeling)
 	. = ..()
 	grant_changeling_powers(changeling)
@@ -85,3 +93,42 @@
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		to_chat(changeling, "<B>You must complete the following tasks:</B>")
 		show_objectives(changeling)
+
+/*
+ * Admin Panel
+ */
+/decl/special_role/changeling/get_panel_content(datum/mind/changeling)
+	if(!changeling.has_special_role(type))
+		return "[get_panel_link(changeling, "changeling", "yes")]|<b>NO</b>"
+
+	. = "<b>YES</b>|[get_panel_link(changeling, "clear", "no")]"
+	if(!length(changeling.objectives))
+		. += "<br>Objectives are empty! [get_panel_link(changeling, "autoobjectives", "Randomize!")]"
+	var/list/absorbed_dna = changeling.changeling?.absorbed_dna
+	if(length(absorbed_dna) && changeling.current.real_name != absorbed_dna[1])
+		. += "<br>[get_panel_link(changeling, "initialdna", "Transform to initial appearance.")]"
+
+/decl/special_role/changeling/handle_panel_action(datum/mind/changeling, mob/user, action)
+	var/mob/living/carbon/body = changeling.current
+	switch(action)
+		if("clear")
+			if(remove_antagonist(changeling))
+				to_chat(body, SPAN_DANGER("<font size=3>You grow weak and lose your powers! You are no longer a changeling and are stuck in your current form!</font>"))
+				log_admin("[key_name_admin(user)] has de-changeling'ed [body].")
+		if("changeling")
+			if(!changeling.has_special_role(type))
+				to_chat(body, SPAN_DANGER("Your powers are awoken. A flash of memory returns to us..."))
+				setup_by_admin(body)
+				log_admin("[key_name_admin(user)] has changeling'ed [body].")
+		if("autoobjectives")
+			if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+				forge_changeling_objectives(body)
+				to_chat(user, SPAN_INFO("The objectives for changeling [changeling.key] have been generated. You can edit them and anounce manually."))
+		if("initialdna")
+			if(!length(changeling.changeling?.absorbed_dna))
+				to_chat(user, SPAN_WARNING("Resetting DNA failed!"))
+			else
+				body.dna = changeling.changeling.absorbed_dna[1]
+				body.real_name = body.dna.real_name
+				body.UpdateAppearance()
+				domutcheck(body, null)

@@ -1,6 +1,7 @@
 /datum/game_mode/malfunction
 	name = "AI Malfunction"
 	config_tag = "malfunction"
+	antagonist_roles = list(/decl/special_role/malf_ai)
 	required_players = 2
 	required_players_secret = 15
 	required_enemies = 1

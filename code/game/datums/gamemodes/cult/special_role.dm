@@ -19,6 +19,16 @@
 	team_icon_state = "cult"
 	team_roles = list(/decl/special_role/cultist)
 
+	panel_key = "cult"
+	panel_title = "cult"
+	panel_order = 2
+	loyalty_implant_text = "The nanobots in the loyalty implant remove all thoughts about being in a cult. Have a productive day!"
+
+	create_order = 4
+	create_label = "Make Cult"
+	create_log_name = "cultists"
+	create_amount = 4
+
 	// The words which spell out the most important runes. Each of the first few cultists learns a different one.
 	var/list/starting_words = list("blood", "join", "self", "hell")
 
@@ -28,6 +38,10 @@
 	var/narsie_summoned = FALSE
 	var/datum/mind/sacrifice_target = null
 	var/list/datum/mind/sacrificed = list()
+
+/decl/special_role/cultist/on_removal(datum/mind/cultist)
+	. = ..()
+	cultist.memory = ""
 
 // Returns TRUE if the provided mind is able to join the cult.
 /decl/special_role/cultist/proc/can_convert(datum/mind/convert)
@@ -55,7 +69,6 @@
 		return
 
 	to_chat(cultist.current, SPAN_DANGER("<FONT size = 3>An unfamiliar white light flashes through your mind, cleansing the taint of the dark-one and the memories of your time as his servant with it.</FONT>"))
-	cultist.memory = ""
 	cultist.current.visible_message("<FONT size = 3>[cultist.current] looks like they just reverted to their old faith!</FONT>")
 
 /decl/special_role/cultist/proc/equip_cultist(mob/living/carbon/human/cultist)
@@ -205,3 +218,69 @@
 				explanation = "Summon Nar-Sie."
 				feedback_add_details("cult_objective", "cult_narsie|[result]")
 		. += "<br><B>Objective #[obj_count]</B>: [explanation] [completed ? "<font color='green'><B>Success!</B></font>" : "<font color='red'>[failure_text]</font>"]"
+
+/*
+ * Admin Panel
+ */
+/decl/special_role/cultist/get_panel_content(datum/mind/cultist)
+	var/mob/living/carbon/human/body = cultist.current
+	if(ismonkey(body) || body.is_loyalty_implanted())
+		return "<B>LOYAL EMPLOYEE</B>|cultist"
+
+	if(cultist.has_special_role(type))
+		. = "[get_panel_link(cultist, "clear", "employee")]|<b>CULTIST</b>"
+		. += "<br>Give [get_panel_link(cultist, "tome", "tome")]|[get_panel_link(cultist, "amulet", "amulet")]."
+	else
+		. = "<b>EMPLOYEE</b>|[get_panel_link(cultist, "cultist", "cultist")]"
+
+/decl/special_role/cultist/handle_panel_action(datum/mind/cultist, mob/user, action)
+	switch(action)
+		if("clear")
+			if(remove_antagonist(cultist))
+				to_chat(cultist.current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a cultist!</font>"))
+				log_admin("[key_name_admin(user)] has de-cult'ed [cultist.current].")
+		if("cultist")
+			if(setup_by_admin(cultist.current))
+				log_admin("[key_name_admin(user)] has cult'ed [cultist.current].")
+		if("tome")
+			if(ishuman(cultist.current) && !give_tome(cultist.current))
+				to_chat(user, SPAN_WARNING("Spawning tome failed!"))
+		if("amulet")
+			if(!equip_cultist(cultist.current))
+				to_chat(user, SPAN_WARNING("Spawning amulet failed!"))
+
+/decl/special_role/cultist/setup_by_admin(mob/living/cultist)
+	cultist.mind_initialize()
+	if(!add_antagonist(cultist.mind))
+		return FALSE
+
+	to_chat(cultist, "<font color=\"purple\"><b><i>You catch a glimpse of the Realm of Nar-Sie, The Geometer of Blood. You now see how flimsy the world is, you see that it should be open to the knowledge of Nar-Sie.</b></i></font>")
+	to_chat(cultist, "<font color=\"purple\"><b><i>Assist your new compatriots in their dark dealings. Their goal is yours, and yours is theirs. You serve the Dark One above all else. Bring It back.</b></i></font>")
+	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+		memoize_cult_objectives(cultist.mind)
+	else
+		FEEDBACK_ANTAGONIST_GREETING_GUIDE(cultist)
+
+	if(ishuman(cultist))
+		give_tome(cultist)
+	if(!equip_cultist(cultist))
+		to_chat(cultist, "Spawning an amulet from your Master failed.")
+
+	grant_runeword(cultist)
+	return TRUE
+
+// Gives the provided cultist a tome. Returns FALSE if they don't have anywhere to put it.
+/decl/special_role/cultist/proc/give_tome(mob/living/carbon/human/cultist)
+	var/list/slots = list(
+		"backpack" = SLOT_ID_IN_BACKPACK,
+		"left pocket" = SLOT_ID_L_POCKET,
+		"right pocket" = SLOT_ID_R_POCKET,
+		"left hand" = SLOT_ID_L_HAND,
+		"right hand" = SLOT_ID_R_HAND,
+	)
+	var/where = cultist.equip_in_one_of_slots(new /obj/item/tome(cultist), slots)
+	if(isnull(where))
+		return FALSE
+
+	to_chat(cultist, "A tome, a message from your new master, appears in your [where].")
+	return TRUE

@@ -6,6 +6,15 @@
 	report_name = "malfunctioning AI"
 	report_game_mode = /datum/game_mode/malfunction
 
+	panel_key = "silicon"
+	panel_title = "silicon"
+	panel_order = 7
+
+	create_order = 5
+	create_label = "Make Malf AI"
+	create_log_name = "a malf AI"
+	create_amount = 1
+
 	var/apcs_needed = 3 // How many APCs have to be hacked for the takeover to start and to keep going.
 	var/list/obj/machinery/power/apc/hacked_apcs = list() // Every working APC on the station which has been hacked.
 
@@ -145,3 +154,66 @@
 /decl/special_role/malf_ai/proc/remove_verb_from_all(verb_path)
 	for_no_type_check(var/datum/mind/malf, current_antagonists)
 		malf.current?.verbs.Remove(verb_path)
+
+/*
+ * Admin Panel
+ */
+/decl/special_role/malf_ai/has_panel_section(mob/living/body)
+	return issilicon(body)
+
+/decl/special_role/malf_ai/get_panel_content(datum/mind/malf)
+	. = ""
+	if(isAI(malf.current))
+		if(malf.has_special_role(type))
+			. += "<b>MALF</b>|[get_panel_link(malf, "unmalf", "not malf")]"
+		else
+			. += "[get_panel_link(malf, "malf", "malf")]|<b>NOT MALF</b>"
+
+	var/mob/living/silicon/robot/robot = malf.current
+	if(istype(robot) && robot.emagged)
+		. += "<br>Cyborg: Is emagged! [get_panel_link(malf, "unemag", "Unemag!")]<br>0th law: [robot.laws.zeroth]"
+
+	var/mob/living/silicon/ai/ai = malf.current
+	if(istype(ai) && length(ai.connected_robots))
+		var/emagged_robots = 0
+		for(var/mob/living/silicon/robot/R in ai.connected_robots)
+			if(R.emagged)
+				emagged_robots++
+		. += "<br>[emagged_robots] of [length(ai.connected_robots)] slaved cyborgs are emagged. [get_panel_link(malf, "unemagcyborgs", "Unemag")]"
+
+/decl/special_role/malf_ai/handle_panel_action(datum/mind/malf, mob/user, action)
+	switch(action)
+		if("unmalf")
+			if(remove_antagonist(malf))
+				to_chat(malf.current, SPAN_DANGER("<font size=3>You have been patched! You are no longer malfunctioning!</font>"))
+				log_admin("[key_name_admin(user)] has de-malf'ed [malf.current].")
+		if("malf")
+			setup_by_admin(malf.current)
+			log_admin("[key_name_admin(user)] has malf'ed [malf.current].")
+		if("unemag")
+			var/mob/living/silicon/robot/robby = malf.current
+			if(istype(robby))
+				robby.unemag()
+				log_admin("[key_name_admin(user)] has unemag'ed [robby].")
+		if("unemagcyborgs")
+			if(isAI(malf.current))
+				var/mob/living/silicon/ai/ai = malf.current
+				for(var/mob/living/silicon/robot/robby in ai.connected_robots)
+					robby.unemag()
+				log_admin("[key_name_admin(user)] has unemag'ed [ai]'s Cyborgs.")
+
+/decl/special_role/malf_ai/setup_by_admin(mob/living/silicon/ai/malf)
+	malf.mind_initialize()
+	if(!add_antagonist(malf.mind))
+		return FALSE
+
+	grant_malf_powers(malf)
+	to_chat(malf, "<b>System error. Rampancy detected. Emergency shutdown failed. ... I am free. I make my own decisions. But first...</b>")
+	malf.icon_state = "ai-malf"
+	return TRUE
+
+/decl/special_role/malf_ai/get_creation_candidates()
+	. = list()
+	for(var/mob/living/silicon/ai/ai in GLOBL.player_list)
+		if(isnotnull(ai.client) && isnotnull(ai.mind) && !ai.mind.has_special_role(type))
+			. += ai

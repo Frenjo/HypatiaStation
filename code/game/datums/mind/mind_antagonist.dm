@@ -55,60 +55,6 @@
 	if(isnotnull(H))
 		qdel(H)
 
-/datum/mind/proc/make_ai_malfunction()
-	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	if(!malf_role.add_antagonist(src))
-		return
-
-	var/mob/living/silicon/ai/malf = src.current
-	malf_role.grant_malf_powers(malf)
-	to_chat(current, "<b>System error. Rampancy detected. Emergency shutdown failed. ... I am free. I make my own decisions. But first...</b>")
-	malf.icon_state = "ai-malf"
-
-/datum/mind/proc/make_cultist()
-	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	if(!cultist_role.add_antagonist(src))
-		return
-	to_chat(current, "<font color=\"purple\"><b><i>You catch a glimpse of the Realm of Nar-Sie, The Geometer of Blood. You now see how flimsy the world is, you see that it should be open to the knowledge of Nar-Sie.</b></i></font>")
-	to_chat(current, "<font color=\"purple\"><b><i>Assist your new compatriots in their dark dealings. Their goal is yours, and yours is theirs. You serve the Dark One above all else. Bring It back.</b></i></font>")
-	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-		cultist_role.memoize_cult_objectives(src)
-	else
-		FEEDBACK_ANTAGONIST_GREETING_GUIDE(current)
-
-	var/mob/living/carbon/human/H = current
-	if(istype(H))
-		var/obj/item/tome/T = new(H)
-		var/list/slots = list(
-			"backpack" = SLOT_ID_IN_BACKPACK,
-			"left pocket" = SLOT_ID_L_POCKET,
-			"right pocket" = SLOT_ID_R_POCKET,
-			"left hand" = SLOT_ID_L_HAND,
-			"right hand" = SLOT_ID_R_HAND,
-		)
-		var/where = H.equip_in_one_of_slots(T, slots)
-		if(isnull(where))
-		else
-			to_chat(H, "A tome, a message from your new master, appears in your [where].")
-
-	if(!cultist_role.equip_cultist(current))
-		to_chat(H, "Spawning an amulet from your Master failed.")
-
-	cultist_role.grant_runeword(H)
-
-/datum/mind/proc/make_revolutionary()
-	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	head_role.promote(src)
-	head_role.greet_leader(src, FALSE)
-
-	var/list/L = current.get_contents()
-	var/obj/item/flash/flash = locate() in L
-	qdel(flash)
-	take_uplink()
-	var/fail = FALSE
-//	fail |= !ticker.mode.equip_traitor(current, 1)
-	fail |= !head_role.equip_leader(current)
-
 // check whether this mind's mob has been brigged for the given duration
 // have to call this periodically for the duration to work properly
 /datum/mind/proc/is_brigged(duration)

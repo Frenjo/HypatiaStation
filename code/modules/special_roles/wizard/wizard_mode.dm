@@ -1,6 +1,7 @@
 /datum/game_mode/wizard
 	name = "wizard"
 	config_tag = "wizard"
+	antagonist_roles = list(/decl/special_role/wizard)
 	required_players = 2
 	required_players_secret = 10
 	required_enemies = 1

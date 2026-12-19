@@ -21,6 +21,15 @@
 	antag_hud_icon_state = "hudsyndicate"
 	ninja_hud_icon_state = "hudtraitor"
 
+	panel_key = "traitor"
+	panel_title = "traitor"
+	panel_order = 6
+	loyalty_implant_text = "The nanobots in the loyalty implant remove all thoughts about being a traitor to NanoTrasen. Have a nice day!"
+
+	create_order = 1
+	create_label = "Make Traitors"
+	create_log_name = "a traitor"
+
 /decl/special_role/traitor/setup(mob/living/traitor, traitor_type = TRAITOR_NORMAL)
 	. = ..()
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
@@ -178,3 +187,38 @@
 			to_chat(traitor, SPAN_DANGER("Your own safety matters above all else, trust no one and kill anyone who gets in your way. However, armed as you are, now would be the perfect time to settle that score or grab that pair of yellow gloves you've been eyeing..."))
 
 	show_objectives(traitor)
+
+/*
+ * Admin Panel
+ */
+/decl/special_role/traitor/has_panel_section(mob/living/body)
+	return TRUE
+
+/decl/special_role/traitor/get_panel_content(datum/mind/traitor)
+	var/mob/living/carbon/human/body = traitor.current
+	if(!istype(body))
+		return ""
+	if(body.is_loyalty_implanted())
+		return "traitor|<b>LOYAL EMPLOYEE</b>"
+	if(!traitor.has_special_role(type))
+		return "[get_panel_link(traitor, "traitor", "traitor")]|<b>Employee</b>"
+
+	. = "<b>TRAITOR</b>|[get_panel_link(traitor, "clear", "Employee")]"
+	if(!length(traitor.objectives))
+		. += "<br>Objectives are empty! [get_panel_link(traitor, "autoobjectives", "Randomize")]!"
+
+/decl/special_role/traitor/handle_panel_action(datum/mind/traitor, mob/user, action)
+	var/mob/living/body = traitor.current
+	switch(action)
+		if("clear")
+			if(traitor.has_special_role(type))
+				to_chat(body, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a traitor!</font>"))
+				remove_antagonist(traitor)
+				log_admin("[key_name_admin(user)] has de-traitor'ed [body].")
+		if("traitor")
+			if(!traitor.has_special_role(type) && setup_by_admin(body))
+				log_admin("[key_name_admin(user)] has traitor'ed [body].")
+		if("autoobjectives")
+			if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+				forge_traitor_objectives(body)
+				to_chat(user, SPAN_INFO("The objectives for traitor [traitor.key] have been generated. You can edit them and anounce manually."))

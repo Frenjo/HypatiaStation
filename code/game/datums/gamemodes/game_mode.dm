@@ -17,6 +17,8 @@
 	var/intercept_hacked = 0
 	var/list/intercept_time = list(1 MINUTE, 3 MINUTES) // The time range between which the intercept will be sent.
 
+	var/list/antagonist_roles = list() // The typepaths of the special roles that this mode is about.
+
 	var/votable = TRUE
 	var/probability = 0
 

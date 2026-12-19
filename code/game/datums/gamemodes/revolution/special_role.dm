@@ -20,6 +20,12 @@
 	team_icon_state = "rev"
 	team_roles = list(/decl/special_role/revolutionary, /decl/special_role/revolutionary/head)
 
+	loyalty_implant_text = "The nanobots in the loyalty implant remove all thoughts about being a revolutionary. Get back to work!"
+
+	create_order = 3
+	create_label = "Make Revs"
+	create_log_name = "revolutionaries"
+
 // The leaders are listed first, and the heads of staff are listed last.
 /decl/special_role/revolutionary/declare_report()
 	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
@@ -99,6 +105,12 @@
 	antag_hud_icon_state = "hudheadrevolutionary"
 
 	team_icon_state = "rev_head"
+
+	panel_key = "revolution"
+	panel_title = "revolution"
+	panel_order = 1
+
+	create_order = null // The revolutionaries' button already makes leaders.
 
 // The revolutionaries' report already includes this.
 /decl/special_role/revolutionary/head/declare_report()
@@ -206,3 +218,121 @@
 	if(IS_GAME_MODE(/datum/game_mode/revolution/rp_revolution)) // It's enough to arrest them in a less violent revolution.
 		return istype(leader) && isnull(leader.handcuffed)
 	return ishuman(leader)
+
+/*
+ * Admin Panel
+ */
+/decl/special_role/revolutionary/is_creation_candidate(mob/living/carbon/human/applicant)
+	return ..() && !applicant.mind.has_special_role(/decl/special_role/revolutionary/head)
+
+// Admins always make new leaders, as there might not be a revolution to join yet.
+/decl/special_role/revolutionary/setup_by_admin(mob/living/specialist)
+	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	specialist.mind_initialize()
+	var/datum/mind/leader = specialist.mind
+	head_role.promote(leader)
+	head_role.greet_leader(leader, FALSE)
+
+	qdel(head_role.find_flash(leader))
+	leader.take_uplink()
+	head_role.equip_leader(specialist)
+	return TRUE
+
+/decl/special_role/revolutionary/head/proc/find_flash(datum/mind/leader)
+	RETURN_TYPE(/obj/item/flash)
+
+	return locate(/obj/item/flash) in leader.current.get_contents()
+
+/decl/special_role/revolutionary/head/get_panel_content(datum/mind/leader)
+	var/mob/living/carbon/human/body = leader.current
+	if(ismonkey(body) || body.is_loyalty_implanted())
+		return "<b>LOYAL EMPLOYEE</b>|headrev|rev"
+
+	if(leader.has_special_role(type))
+		. = "[get_panel_link(leader, "clear", "employee")]|<b>HEADREV</b>|[get_panel_link(leader, "rev", "rev")]"
+		. += "<br>Flash: [get_panel_link(leader, "flash", "give")]"
+
+		var/obj/item/flash/flash = find_flash(leader)
+		if(isnotnull(flash))
+			. += "|[get_panel_link(leader, "takeflash", "take")]"
+			if(flash.broken)
+				. += "|[get_panel_link(leader, "repairflash", "repair")]"
+		. += "."
+
+		. += " [get_panel_link(leader, "reequip", "Reequip")] (gives traitor uplink)."
+		if(!length(leader.objectives))
+			. += "<br>Objectives are empty! [get_panel_link(leader, "autoobjectives", "Set to kill all heads")]."
+	else if(leader.has_special_role(/decl/special_role/revolutionary))
+		. = "[get_panel_link(leader, "clear", "employee")]|[get_panel_link(leader, "headrev", "headrev")]|<b>REV</b>"
+	else
+		. = "<b>EMPLOYEE</b>|[get_panel_link(leader, "headrev", "headrev")]|[get_panel_link(leader, "rev", "rev")]"
+
+/decl/special_role/revolutionary/head/handle_panel_action(datum/mind/leader, mob/user, action)
+	var/mob/living/body = leader.current
+	var/is_follower = leader.has_special_role(/decl/special_role/revolutionary)
+	var/is_leader = leader.has_special_role(type)
+	switch(action)
+		if("clear")
+			if(is_follower)
+				to_chat(body, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a revolutionary!</font>"))
+				leader.remove_special_role(/decl/special_role/revolutionary)
+			if(is_leader)
+				to_chat(body, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a head revolutionary!</font>"))
+				remove_antagonist(leader)
+			log_admin("[key_name_admin(user)] has de-rev'ed [body].")
+
+		if("rev")
+			if(is_leader)
+				remove_antagonist(leader)
+				to_chat(body, SPAN_DANGER("<font size=3>Revolution has been disappointed of your leader traits! You are a regular revolutionary now!</font>"))
+			else if(!is_follower)
+				to_chat(body, SPAN_WARNING("<font size=3>You are now a revolutionary! Help your cause. Do not harm your fellow freedom fighters. You can identify your comrades by the red \"R\" icons, and your leaders by the blue \"R\" icons. Help them kill the heads to win the revolution!</font>"))
+				FEEDBACK_ANTAGONIST_GREETING_GUIDE(body)
+			else
+				return
+			leader.assign_special_role(/decl/special_role/revolutionary)
+			log_admin("[key_name(user)] has rev'ed [body].")
+
+		if("headrev")
+			if(is_follower)
+				leader.remove_special_role(/decl/special_role/revolutionary)
+				to_chat(body, SPAN_DANGER("<font size=3>You have proved your devotion to revoltion! You are a head revolutionary now!</font>"))
+				FEEDBACK_ANTAGONIST_GREETING_GUIDE(body)
+			else if(!is_leader)
+				to_chat(body, SPAN_INFO("You are a member of the revolutionaries' leadership now!"))
+			else
+				return
+			setup_by_admin(body)
+			log_admin("[key_name_admin(user)] has head-rev'ed [body].")
+
+		if("autoobjectives")
+			forge_mutiny_objectives(leader)
+			greet_leader(leader, FALSE)
+			to_chat(user, SPAN_INFO("The objectives for revolution have been generated and shown to [leader.key]."))
+
+		if("flash")
+			if(!equip_leader(body))
+				to_chat(user, SPAN_WARNING("Spawning flash failed!"))
+
+		if("takeflash")
+			var/obj/item/flash/flash = find_flash(leader)
+			if(isnull(flash))
+				to_chat(user, SPAN_WARNING("Deleting flash failed!"))
+			qdel(flash)
+
+		if("repairflash")
+			var/obj/item/flash/flash = find_flash(leader)
+			if(isnull(flash))
+				to_chat(user, SPAN_WARNING("Repairing flash failed!"))
+			else
+				flash.broken = 0
+
+		if("reequip")
+			qdel(find_flash(leader))
+			leader.take_uplink()
+			var/fail = FALSE
+			var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			fail |= !traitor_role.equip_traitor(body, TRUE)
+			fail |= !equip_leader(body)
+			if(fail)
+				to_chat(user, SPAN_WARNING("Re-equipping revolutionary goes wrong!"))

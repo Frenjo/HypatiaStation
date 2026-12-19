@@ -192,243 +192,13 @@
 				L.part = affected
 
 				to_chat(H, SPAN_DANGER("<font size=3>You have somehow become the recipient of a loyalty implant, and it just activated!</font>"))
-				if(has_special_role(/decl/special_role/revolutionary))
-					remove_special_role(/decl/special_role/revolutionary)
-					to_chat(src, SPAN_DANGER("<font size=3>The nanobots in the loyalty implant remove all thoughts about being a revolutionary. Get back to work!</font>"))
-				if(has_special_role(/decl/special_role/revolutionary/head))
-					remove_special_role(/decl/special_role/revolutionary/head)
-					to_chat(src, SPAN_DANGER("<font size=3>The nanobots in the loyalty implant remove all thoughts about being a revolutionary. Get back to work!</font>"))
-				if(has_special_role(/decl/special_role/cultist))
-					remove_special_role(/decl/special_role/cultist)
-					to_chat(current, SPAN_DANGER("<font size=3>The nanobots in the loyalty implant remove all thoughts about being in a cult. Have a productive day!</font>"))
-					memory = ""
-				if(has_special_role(/decl/special_role/traitor))
-					remove_special_role(/decl/special_role/traitor)
-					to_chat(current, SPAN_DANGER("<font size=3>The nanobots in the loyalty implant remove all thoughts about being a traitor to NanoTrasen. Have a nice day!</font>"))
-					log_admin("[key_name_admin(user)] has de-traitor'ed [current].")
-
-	else if(topic.has("revolution"))
-		var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		BITSET(current.hud_updateflag, SPECIALROLE_HUD)
-		switch(topic.get_str("revolution"))
-			if("clear")
-				if(has_special_role(/decl/special_role/revolutionary))
-					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a revolutionary!</font>"))
-					remove_special_role(/decl/special_role/revolutionary)
-				if(has_special_role(/decl/special_role/revolutionary/head))
-					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a head revolutionary!</font>"))
-					remove_special_role(/decl/special_role/revolutionary/head)
-				log_admin("[key_name_admin(user)] has de-rev'ed [current].")
-
-			if("rev")
-				if(has_special_role(/decl/special_role/revolutionary/head))
-					remove_special_role(/decl/special_role/revolutionary/head)
-					to_chat(current, SPAN_DANGER("<font size=3>Revolution has been disappointed of your leader traits! You are a regular revolutionary now!</font>"))
-				else if(!has_special_role(/decl/special_role/revolutionary))
-					to_chat(current, SPAN_WARNING("<font size=3>You are now a revolutionary! Help your cause. Do not harm your fellow freedom fighters. You can identify your comrades by the red \"R\" icons, and your leaders by the blue \"R\" icons. Help them kill the heads to win the revolution!</font>"))
-					FEEDBACK_ANTAGONIST_GREETING_GUIDE(current)
-				else
-					return FALSE
-				assign_special_role(/decl/special_role/revolutionary)
-				log_admin("[key_name(user)] has rev'ed [current].")
-
-			if("headrev")
-				if(has_special_role(/decl/special_role/revolutionary))
-					remove_special_role(/decl/special_role/revolutionary)
-					to_chat(current, SPAN_DANGER("<font size=3>You have proved your devotion to revoltion! You are a head revolutionary now!</font>"))
-					FEEDBACK_ANTAGONIST_GREETING_GUIDE(current)
-				else if(!has_special_role(/decl/special_role/revolutionary/head))
-					to_chat(current, SPAN_INFO("You are a member of the revolutionaries' leadership now!"))
-				else
-					return FALSE
-
-				make_revolutionary()
-				log_admin("[key_name_admin(user)] has head-rev'ed [current].")
-
-			if("autoobjectives")
-				head_role.forge_mutiny_objectives(src)
-				head_role.greet_leader(src, FALSE)
-				to_chat(user, SPAN_INFO("The objectives for revolution have been generated and shown to [key]."))
-
-			if("flash")
-				if(!head_role.equip_leader(current))
-					to_chat(user, SPAN_WARNING("Spawning flash failed!"))
-
-			if("takeflash")
-				var/list/L = current.get_contents()
-				var/obj/item/flash/flash = locate() in L
-				if(isnull(flash))
-					to_chat(user, SPAN_WARNING("Deleting flash failed!"))
-				qdel(flash)
-
-			if("repairflash")
-				var/list/L = current.get_contents()
-				var/obj/item/flash/flash = locate() in L
-				if(isnull(flash))
-					to_chat(user, SPAN_WARNING("Repairing flash failed!"))
-				else
-					flash.broken = 0
-
-			if("reequip")
-				var/list/L = current.get_contents()
-				var/obj/item/flash/flash = locate() in L
-				qdel(flash)
-				take_uplink()
-				var/fail = FALSE
-				var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				fail |= !traitor_role.equip_traitor(current, TRUE)
-				fail |= !head_role.equip_leader(current)
-				if(fail)
-					to_chat(user, SPAN_WARNING("Re-equipping revolutionary goes wrong!"))
-
-	else if(topic.has("cult"))
-		BITSET(current.hud_updateflag, SPECIALROLE_HUD)
-		switch(topic.get_str("cult"))
-			if("clear")
-				if(has_special_role(/decl/special_role/cultist))
-					remove_special_role(/decl/special_role/cultist)
-					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a cultist!</font>"))
-					memory = ""
-					log_admin("[key_name_admin(user)] has de-cult'ed [current].")
-			if("cultist")
-				if(!has_special_role(/decl/special_role/cultist))
-					make_cultist()
-					log_admin("[key_name_admin(user)] has cult'ed [current].")
-			if("tome")
-				var/mob/living/carbon/human/H = current
-				if(istype(H))
-					var/obj/item/tome/T = new(H)
-
-					var/list/slots = list (
-						"backpack" = SLOT_ID_IN_BACKPACK,
-						"left pocket" = SLOT_ID_L_POCKET,
-						"right pocket" = SLOT_ID_R_POCKET,
-						"left hand" = SLOT_ID_L_HAND,
-						"right hand" = SLOT_ID_R_HAND,
-					)
-					var/where = H.equip_in_one_of_slots(T, slots)
-					if(isnull(where))
-						to_chat(user, SPAN_WARNING("Spawning tome failed!"))
-					else
-						to_chat(H, "A tome, a message from your new master, appears in your [where].")
-
-			if("amulet")
-				var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(!cultist_role.equip_cultist(current))
-					to_chat(user, SPAN_WARNING("Spawning amulet failed!"))
-
-	else if(topic.has("wizard"))
-		var/decl/special_role/wizard/wizard_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		BITSET(current.hud_updateflag, SPECIALROLE_HUD)
-		switch(topic.get_str("wizard"))
-			if("clear")
-				if(has_special_role(/decl/special_role/wizard))
-					remove_special_role(/decl/special_role/wizard)
-					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a wizard!</font>"))
-					log_admin("[key_name_admin(user)] has de-wizard'ed [current].")
-			if("wizard")
-				if(!has_special_role(/decl/special_role/wizard) && wizard_role.setup(current))
-					log_admin("[key_name_admin(user)] has wizard'ed [current].")
-			if("lair")
-				current.forceMove(pick(GLOBL.wizardstart))
-			if("dressup")
-				wizard_role.equip_wizard(current)
-			if("name")
-				wizard_role.name_wizard(current)
-			if("autoobjectives")
-				if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-					wizard_role.forge_wizard_objectives(current)
-					to_chat(user, SPAN_INFO("The objectives for wizard [key] have been generated. You can edit them and anounce manually."))
-
-	else if(topic.has("changeling"))
-		BITSET(current.hud_updateflag, SPECIALROLE_HUD)
-		switch(topic.get_str("changeling"))
-			if("clear")
-				if(has_special_role(/decl/special_role/changeling))
-					remove_special_role(/decl/special_role/changeling)
-					to_chat(current, SPAN_DANGER("<font size=3>You grow weak and lose your powers! You are no longer a changeling and are stuck in your current form!</font>"))
-					log_admin("[key_name_admin(user)] has de-changeling'ed [current].")
-			if("changeling")
-				if(!has_special_role(/decl/special_role/changeling))
-					to_chat(current, SPAN_DANGER("Your powers are awoken. A flash of memory returns to us..."))
-					var/decl/special_role/changeling/changeling_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-					changeling_role.setup(current)
-					log_admin("[key_name_admin(user)] has changeling'ed [current].")
-			if("autoobjectives")
-				if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-					var/decl/special_role/changeling/changeling_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-					changeling_role.forge_changeling_objectives(current)
-					to_chat(user, SPAN_INFO("The objectives for changeling [key] have been generated. You can edit them and anounce manually."))
-
-			if("initialdna")
-				if(isnull(changeling) || !length(changeling.absorbed_dna))
-					to_chat(user, SPAN_WARNING("Resetting DNA failed!"))
-				else
-					current.dna = changeling.absorbed_dna[1]
-					current.real_name = current.dna.real_name
-					current.UpdateAppearance()
-					domutcheck(current, null)
-
-	else if(topic.has("nuclear"))
-		var/mob/living/carbon/human/H = current
-		BITSET(current.hud_updateflag, SPECIALROLE_HUD)
-		switch(topic.get_str("nuclear"))
-			if("clear")
-				if(has_special_role(/decl/special_role/operative))
-					remove_special_role(/decl/special_role/operative)
-					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a Syndicate operative!</font>"))
-					log_admin("[key_name_admin(user)] has de-nuke op'ed [current].")
-			if("nuclear")
-				var/decl/special_role/operative/operative_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(!has_special_role(/decl/special_role/operative) && operative_role.setup(current))
-					log_admin("[key_name_admin(user)] has nuke op'ed [current].")
-			if("lair")
-				current.forceMove(GET_TURF(locate("landmark*Syndicate-Spawn")))
-			if("dressup")
-				qdel(H.belt)
-				qdel(H.back)
-				qdel(H.l_ear)
-				qdel(H.r_ear)
-				qdel(H.gloves)
-				qdel(H.head)
-				qdel(H.shoes)
-				qdel(H.id_store)
-				qdel(H.wear_suit)
-				qdel(H.wear_uniform)
-
-				if(!H.equip_outfit(/decl/hierarchy/outfit/syndicate/nuclear))
-					to_chat(user, SPAN_WARNING("Equipping a Syndicate failed!"))
-			if("tellcode")
-				var/code
-				FOR_MACHINES_TYPED(bomb, /obj/machinery/nuclearbomb)
-					if(length(bomb.r_code) <= 5 && bomb.r_code != "LOLNO" && bomb.r_code != "ADMIN")
-						code = bomb.r_code
-						break
-				if(code)
-					store_memory("<B>Syndicate Nuclear Bomb Code</B>: [code]", 0, 0)
-					to_chat(current, "The nuclear authorisation code is: <B>[code]</B>.")
-				else
-					to_chat(user, SPAN_WARNING("No valid nuke found!"))
-
-	else if(topic.has("traitor"))
-		BITSET(current.hud_updateflag, SPECIALROLE_HUD)
-		switch(topic.get_str("traitor"))
-			if("clear")
-				if(has_special_role(/decl/special_role/traitor))
-					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a traitor!</font>"))
-					remove_special_role(/decl/special_role/traitor)
-					log_admin("[key_name_admin(user)] has de-traitor'ed [current].")
-
-			if("traitor")
-				var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(!has_special_role(/decl/special_role/traitor) && traitor_role.setup(current))
-					log_admin("[key_name_admin(user)] has traitor'ed [current].")
-
-			if("autoobjectives")
-				if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-					var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-					traitor_role.forge_traitor_objectives(current)
-					to_chat(user, SPAN_INFO("The objectives for traitor [key] have been generated. You can edit them and anounce manually."))
+				for(var/role_path in special_roles.Copy())
+					var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+					if(isnull(role.loyalty_implant_text))
+						continue
+					role.remove_antagonist(src)
+					to_chat(current, SPAN_DANGER("<font size=3>[role.loyalty_implant_text]</font>"))
+					log_admin("[key_name_admin(user)] has de-[role.role_type]'ed [current].")
 
 	else if(topic.has("monkey"))
 		var/mob/living/L = current
@@ -480,32 +250,6 @@
 					qdel(mobfinder)
 					current.radiation -= 50
 
-	else if(topic.has("silicon"))
-		BITSET(current.hud_updateflag, SPECIALROLE_HUD)
-		switch(topic.get_str("silicon"))
-			if("unmalf")
-				if(has_special_role(/decl/special_role/malf_ai))
-					remove_special_role(/decl/special_role/malf_ai)
-					to_chat(current, SPAN_DANGER("<font size=3>You have been patched! You are no longer malfunctioning!</font>"))
-					log_admin("[key_name_admin(user)] has de-malf'ed [current].")
-
-			if("malf")
-				make_ai_malfunction()
-				log_admin("[key_name_admin(user)] has malf'ed [current].")
-
-			if("unemag")
-				var/mob/living/silicon/robot/robby = current
-				if(istype(robby))
-					robby.unemag()
-					log_admin("[key_name_admin(user)] has unemag'ed [robby].")
-
-			if("unemagcyborgs")
-				if(isAI(current))
-					var/mob/living/silicon/ai/ai = current
-					for(var/mob/living/silicon/robot/robby in ai.connected_robots)
-						robby.unemag()
-					log_admin("[key_name_admin(user)] has unemag'ed [ai]'s Cyborgs.")
-
 	else if(topic.has("common"))
 		switch(topic.get_str("common"))
 			if("undress")
@@ -532,5 +276,12 @@
 		for(var/datum/objective/objective in objectives)
 			to_chat(current, "<B>Objective #[obj_count]</B>: [objective.explanation_text]")
 			obj_count++
+
+	else
+		for_no_type_check(var/decl/special_role/role, get_ordered_special_roles("panel_order"))
+			if(topic.has(role.panel_key))
+				role.update_role_hud(current)
+				role.handle_panel_action(src, user, topic.get_str(role.panel_key))
+				break
 
 	edit_memory()

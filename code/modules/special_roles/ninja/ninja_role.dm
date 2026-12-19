@@ -10,6 +10,11 @@
 	antag_hud_icon_state = "hudninja"
 	ninja_hud_icon_state = "hudninja"
 
+	create_order = 9
+	create_hidden = TRUE
+	create_label = "Make Space Ninja (Requires Ghosts)"
+	create_log_name = "a ninja"
+
 /decl/special_role/ninja/setup(mob/living/carbon/human/ninja)
 	. = ..()
 	ninja.equip_outfit(/decl/hierarchy/outfit/space_ninja)
@@ -254,3 +259,10 @@
 		else
 			directive += "There are no special supplemental instructions at this time."
 	return directive
+
+/*
+ * Antagonist Creation
+ */
+/decl/special_role/ninja/create_antagonists()
+	space_ninja_arrival()
+	return TRUE // This asks ghosts by itself, then tells the admin if nobody accepted.

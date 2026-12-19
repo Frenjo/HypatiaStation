@@ -64,12 +64,14 @@ GLOBAL_GLOBL_INIT(sent_syndicate_strike_team, 0)
 		commandos += candidate//Add their ghost to commandos.
 
 //Spawns commandos and equips them.
+	var/decl/special_role/syndicate_commando/commando_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	for_no_type_check(var/obj/effect/landmark/L, GLOBL.landmark_list)
 		if(syndicate_commando_number<=0)	break
 		if (L.name == "Syndicate-Commando")
 			syndicate_leader_selected = syndicate_commando_number == 1?1:0
 
-			var/mob/living/carbon/human/new_syndicate_commando = create_syndicate_death_commando(L, syndicate_leader_selected)
+			var/mob/living/carbon/human/new_syndicate_commando = commando_role.create_commando(L.loc, syndicate_leader_selected)
+			qdel(L)
 
 			if(length(commandos))
 				new_syndicate_commando.key = pick(commandos)
@@ -103,26 +105,3 @@ GLOBAL_GLOBL_INIT(sent_syndicate_strike_team, 0)
 	message_admins("\blue [key_name_admin(usr)] has spawned a Syndicate strike squad.", 1)
 	log_admin("[key_name(usr)] used Spawn Syndicate Squad.")
 	feedback_add_details("admin_verb","SDTHS") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
-
-/client/proc/create_syndicate_death_commando(obj/spawn_location, syndicate_leader_selected = 0)
-	var/mob/living/carbon/human/new_syndicate_commando = new /mob/living/carbon/human/(spawn_location.loc)
-	var/syndicate_commando_leader_rank = pick("Lieutenant", "Captain", "Major")
-	var/syndicate_commando_rank = pick("Corporal", "Sergeant", "Staff Sergeant", "Sergeant 1st Class", "Master Sergeant", "Sergeant Major")
-	var/syndicate_commando_name = pick(GLOBL.last_names)
-
-	new_syndicate_commando.gender = pick(MALE, FEMALE)
-
-	var/datum/preferences/A = new()//Randomize appearance for the commando.
-	A.randomize_appearance_for(new_syndicate_commando)
-
-	new_syndicate_commando.real_name = "[!syndicate_leader_selected ? syndicate_commando_rank : syndicate_commando_leader_rank] [syndicate_commando_name]"
-	new_syndicate_commando.age = !syndicate_leader_selected ? rand(23,35) : rand(35,45)
-
-	new_syndicate_commando.dna.ready_dna(new_syndicate_commando)//Creates DNA.
-
-	//Creates mind stuff.
-	new_syndicate_commando.mind_initialize()
-	new_syndicate_commando.mind.assign_special_role(/decl/special_role/syndicate_commando)
-	new_syndicate_commando.equip_outfit(syndicate_leader_selected ? /decl/hierarchy/outfit/syndicate/commando/leader : /decl/hierarchy/outfit/syndicate/commando/standard)
-	qdel(spawn_location)
-	return new_syndicate_commando
