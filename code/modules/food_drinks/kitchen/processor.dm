@@ -71,11 +71,11 @@
 	output = /obj/item/reagent_holder/glass/beaker/slime
 
 /datum/food_processor_process/mob/monkey
-	input = /mob/living/carbon/monkey
+	input = /mob/living/carbon/primitive
 	output = null
 
 /datum/food_processor_process/mob/monkey/process(loc, what)
-	var/mob/living/carbon/monkey/O = what
+	var/mob/living/carbon/primitive/O = what
 	if(O.client) //grief-proof
 		O.forceMove(loc)
 		O.visible_message(

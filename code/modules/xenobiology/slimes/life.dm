@@ -505,7 +505,7 @@
 							if(islarva(C))
 								Target = C
 								break
-							if(ismonkey(C))
+							if(isprimitive(C))
 								Target = C
 								break
 					else

@@ -210,8 +210,8 @@
 
 	return
 
-/mob/living/simple/slime/attack_paw(mob/living/carbon/monkey/M)
-	if(!ismonkey(M))
+/mob/living/simple/slime/attack_paw(mob/living/carbon/primitive/M)
+	if(!isprimitive(M))
 		return//Fix for aliens receiving double messages when attacking other aliens.
 
 	if(!global.PCticker)

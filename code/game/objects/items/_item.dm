@@ -488,7 +488,7 @@
 		to_chat(user, SPAN_WARNING("You're going to need to remove the eye covering first."))
 		return
 
-	var/mob/living/carbon/monkey/mo = M
+	var/mob/living/carbon/primitive/mo = M
 	if(istype(mo) && mo.are_eyes_covered())
 		// you can't stab someone in the eyes wearing a mask!
 		to_chat(user, SPAN_WARNING("You're going to need to remove the eye covering first."))

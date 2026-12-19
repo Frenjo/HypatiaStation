@@ -227,7 +227,7 @@
 		return 1
 	if(usr.restrained() || usr.lying || usr.stat)
 		return 1
-	if(ismonkey(usr) && !IS_GAME_MODE(/datum/game_mode/monkey))
+	if(isprimitive(usr) && !IS_GAME_MODE(/datum/game_mode/monkey))
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
 		return 1
 	else if(!ishuman(usr) && !issilicon(usr))
@@ -262,7 +262,7 @@
 	if(!can_access_topic(user))
 		FEEDBACK_ACCESS_DENIED(user)
 		return FALSE
-	if(ismonkey(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
+	if(isprimitive(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return FALSE
 	else if(!ishuman(user) && !issilicon(user))
@@ -310,7 +310,7 @@
 		return TRUE
 	if(user.lying || user.stat)
 		return TRUE
-	if(ismonkey(usr) && !IS_GAME_MODE(/datum/game_mode/monkey))
+	if(isprimitive(usr) && !IS_GAME_MODE(/datum/game_mode/monkey))
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
 		return TRUE
 	else if(!ishuman(usr) && !issilicon(usr))

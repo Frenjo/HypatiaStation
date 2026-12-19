@@ -152,7 +152,7 @@
 		else
 			if(!inuse)
 				M.visible_message(SPAN_WARNING("[user] injects [M] with \the [src]."))
-				if(!(ishuman(M) || ismonkey(M)))
+				if(!(ishuman(M) || isprimitive(M)))
 					to_chat(user, SPAN_WARNING("Apparently it didn't work."))
 					return
 

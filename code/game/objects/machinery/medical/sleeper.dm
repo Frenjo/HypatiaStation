@@ -369,7 +369,7 @@
 	set name = "Enter Sleeper"
 	set src in oview(1)
 
-	if(usr.stat != CONSCIOUS || !(ishuman(usr) || ismonkey(usr)))
+	if(usr.stat != CONSCIOUS || !(ishuman(usr) || isprimitive(usr)))
 		return
 
 	if(src.occupant)

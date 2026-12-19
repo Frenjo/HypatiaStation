@@ -9,11 +9,11 @@
 #define M_TOTAL_LAYERS			7
 /////////////////////////////////
 
-/mob/living/carbon/monkey
+/mob/living/carbon/primitive
 	var/list/overlays_lying[M_TOTAL_LAYERS]
 	var/list/overlays_standing[M_TOTAL_LAYERS]
 
-/mob/living/carbon/monkey/regenerate_icons()
+/mob/living/carbon/primitive/regenerate_icons()
 	..()
 	update_inv_wear_mask(0)
 	update_inv_back(0)
@@ -26,7 +26,7 @@
 	update_hud()
 	return
 
-/mob/living/carbon/monkey/update_icons()
+/mob/living/carbon/primitive/update_icons()
 	update_hud()
 	lying_prev = lying	//so we don't update overlays for lying/standing unless our stance changes again
 	cut_overlays()
@@ -43,7 +43,7 @@
 		src.transform = M
 
 ////////
-/mob/living/carbon/monkey/update_inv_wear_mask(var/update_icons=1)
+/mob/living/carbon/primitive/update_inv_wear_mask(var/update_icons=1)
 	if(wear_mask && istype(wear_mask, /obj/item/clothing/mask))
 		overlays_standing[M_MASK_LAYER]	= image("icon" = 'icons/mob/monkey.dmi', "icon_state" = "[wear_mask.icon_state]")
 	else
@@ -51,7 +51,7 @@
 	if(update_icons)
 		update_icons()
 
-/mob/living/carbon/monkey/update_inv_r_hand(var/update_icons=1)
+/mob/living/carbon/primitive/update_inv_r_hand(var/update_icons=1)
 	if(r_hand)
 		var/t_state = r_hand.item_state
 		if(!t_state)
@@ -65,7 +65,7 @@
 	if(update_icons)
 		update_icons()
 
-/mob/living/carbon/monkey/update_inv_l_hand(var/update_icons=1)
+/mob/living/carbon/primitive/update_inv_l_hand(var/update_icons=1)
 	if(l_hand)
 		var/t_state = l_hand.item_state
 		if(!t_state)
@@ -79,7 +79,7 @@
 	if(update_icons)
 		update_icons()
 
-/mob/living/carbon/monkey/update_inv_back(var/update_icons=1)
+/mob/living/carbon/primitive/update_inv_back(var/update_icons=1)
 	if(back)
 		overlays_standing[M_BACK_LAYER]	= image("icon" = 'icons/mob/on_mob/back.dmi', "icon_state" = "[back.icon_state]")
 	else
@@ -87,7 +87,7 @@
 	if(update_icons)
 		update_icons()
 
-/mob/living/carbon/monkey/update_inv_handcuffed(var/update_icons=1)
+/mob/living/carbon/primitive/update_inv_handcuffed(var/update_icons=1)
 	if(handcuffed)
 		drop_r_hand()
 		drop_l_hand()
@@ -98,13 +98,13 @@
 	if(update_icons)
 		update_icons()
 
-/mob/living/carbon/monkey/update_hud()
+/mob/living/carbon/primitive/update_hud()
 	if(client)
 		client.screen |= contents
 		hud_used?.update_inventory()
 
 //Call when target overlay should be added/removed
-/mob/living/carbon/monkey/update_targeted(var/update_icons=1)
+/mob/living/carbon/primitive/update_targeted(var/update_icons=1)
 	if (targeted_by && target_locked)
 		overlays_standing[TARGETED_LAYER] = target_locked
 	else if (!targeted_by && target_locked)
@@ -114,7 +114,7 @@
 	if(update_icons)
 		update_icons()
 
-/mob/living/carbon/monkey/update_fire(var/update_icons=1)
+/mob/living/carbon/primitive/update_fire(var/update_icons=1)
 	if(on_fire)
 		overlays_standing[M_FIRE_LAYER] = mutable_appearance('icons/mob/on_fire.dmi', "standing", layer = -M_FIRE_LAYER)
 	else

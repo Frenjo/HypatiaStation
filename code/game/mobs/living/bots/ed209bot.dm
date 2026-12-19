@@ -219,7 +219,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 			continue
 		if(ishuman(C))
 			threatlevel = assess_perp(C)
-		else if(ismonkey(C) && isnotnull(C.client) && IS_GAME_MODE(/datum/game_mode/monkey))
+		else if(isprimitive(C) && isnotnull(C.client) && IS_GAME_MODE(/datum/game_mode/monkey))
 			threatlevel = 4
 		//speak(C.real_name + text(": threat: []", threatlevel))
 		if(threatlevel < 4)
@@ -589,7 +589,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 
 		if(ishuman(C))
 			threatlevel = assess_perp(C)
-		else if(ismonkey(C) && C.client && IS_GAME_MODE(/datum/game_mode/monkey))
+		else if(isprimitive(C) && C.client && IS_GAME_MODE(/datum/game_mode/monkey))
 			threatlevel = 4
 
 		if(!threatlevel)

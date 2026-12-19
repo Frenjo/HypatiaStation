@@ -21,7 +21,7 @@
 	heat_level_2 = 380 //Default 400
 	heat_level_3 = 800 //Default 1000
 
-	primitive = /mob/living/carbon/monkey/tajara
+	primitive = /mob/living/carbon/primitive/monkey/tajara
 
 	species_flags = SPECIES_FLAG_HAS_SKIN_TONE | SPECIES_FLAG_HAS_SKIN_COLOUR | SPECIES_FLAG_HAS_EYE_COLOUR | SPECIES_FLAG_HAS_HAIR_COLOUR \
 		| SPECIES_FLAG_HAS_LIPS | SPECIES_FLAG_HAS_UNDERWEAR | SPECIES_FLAG_HAS_TAIL | SPECIES_FLAG_IS_WHITELISTED

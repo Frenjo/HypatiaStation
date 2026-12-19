@@ -54,7 +54,7 @@
 		else
 			H.gib()
 
-	for(var/mob/living/carbon/monkey/M in source.loc)
+	for(var/mob/living/carbon/primitive/M in source.loc)
 		if(cultist_role.is_sacrifice_target(M.mind))
 			if(!enough_cultists)
 				to_chat(user, SPAN_WARNING("Your target's earthly bonds are too strong. You need more cultists to succeed in this ritual."))

@@ -42,22 +42,28 @@
 		W.handle_attack(M, user)
 
 //Mob defines.
-/mob/living/carbon/monkey/diona
+/mob/living/carbon/primitive/nymph
 	name = "diona nymph"
 	voice_name = "diona nymph"
 	speak_emote = list("chirrups")
 	icon_state = "nymph1"
+
+	death_message = "lets out a faint chimper as it collapses and stops moving..."
+
+	greaterform = /decl/species/diona
+	alien = 1
+
 	var/list/donors = list()
 	var/ready_evolve = 0
 
-/mob/living/carbon/monkey/diona/attack_hand(mob/living/carbon/human/M)
+/mob/living/carbon/primitive/nymph/attack_hand(mob/living/carbon/human/M)
 	//Let people pick the little buggers up.
 	if(M.a_intent == INTENT_HELP)
 		if(M.species && istype(M.species, /decl/species/diona))
 			to_chat(M, SPAN_INFO("You feel your being twine with that of [src] as it merges with your biomass."))
 			to_chat(src, SPAN_INFO("You feel your being twine with that of [M] as you merge with its biomass."))
-			src.verbs += /mob/living/carbon/monkey/diona/proc/split
-			src.verbs -= /mob/living/carbon/monkey/diona/proc/merge
+			src.verbs += /mob/living/carbon/primitive/nymph/proc/split
+			src.verbs -= /mob/living/carbon/primitive/nymph/proc/merge
 			forceMove(M)
 		else
 			var/obj/item/holder/diona/D = new(loc)
@@ -70,22 +76,56 @@
 
 	..()
 
-/mob/living/carbon/monkey/diona/New()
+/mob/living/carbon/primitive/nymph/New()
 	..()
 	gender = NEUTER
 	dna.mutantrace = "plant"
-	greaterform = /decl/species/diona
 	add_language(/decl/language/diona)
-	src.verbs += /mob/living/carbon/monkey/diona/proc/merge
+	src.verbs += /mob/living/carbon/primitive/nymph/proc/merge
+
+/mob/living/carbon/primitive/nymph/get_emote_paths()
+	return ..() + list(/decl/emote/monkey/chirp)
+
+// Nymphs gain nutrition and heal from radiation instead of being hurt by it.
+/mob/living/carbon/primitive/nymph/handle_radiation()
+	var/rads = radiation / 25
+	radiation -= rads
+	nutrition += rads
+	heal_overall_damage(rads, rads)
+	adjustOxyLoss(-rads)
+	adjustToxLoss(-rads)
+
+// Nymphs feed on light, which also heals them if there's enough of it.
+/mob/living/carbon/primitive/nymph/handle_chemicals_in_body()
+	var/light_amount = 0 //how much light there is in the place, affects receiving nutrition and healing
+	if(isturf(loc)) //else, there's considered to be no light
+		var/turf/T = loc
+		var/atom/movable/lighting_overlay/L = locate(/atom/movable/lighting_overlay) in T
+		if(L)
+			light_amount = min(10,L.lum_r + L.lum_g + L.lum_b) - 5 //hardcapped so it's not abused by having a ton of flashlights
+		else
+			light_amount = 5
+
+	nutrition += light_amount
+	traumatic_shock -= light_amount
+
+	if(nutrition > 500)
+		nutrition = 500
+	if(light_amount > 2) //if there's enough light, heal
+		adjustBruteLoss(-1)
+		adjustToxLoss(-1)
+		adjustOxyLoss(-1)
+
+	return ..()
 
 //Verbs after this point.
-/mob/living/carbon/monkey/diona/proc/merge()
+/mob/living/carbon/primitive/nymph/proc/merge()
 	set category = "Diona"
 	set name = "Merge with gestalt"
 	set desc = "Merge with another diona."
 
 	if(iscarbon(src.loc))
-		src.verbs -= /mob/living/carbon/monkey/diona/proc/merge
+		src.verbs -= /mob/living/carbon/primitive/nymph/proc/merge
 		return
 
 	var/list/choices = list()
@@ -108,27 +148,27 @@
 		to_chat(M, SPAN_INFO("You feel your being twine with that of [src] as it merges with your biomass."))
 		to_chat(src, SPAN_INFO("You feel your being twine with that of [M] as you merge with its biomass."))
 		forceMove(M)
-		src.verbs += /mob/living/carbon/monkey/diona/proc/split
-		src.verbs -= /mob/living/carbon/monkey/diona/proc/merge
+		src.verbs += /mob/living/carbon/primitive/nymph/proc/split
+		src.verbs -= /mob/living/carbon/primitive/nymph/proc/merge
 	else
 		return
 
-/mob/living/carbon/monkey/diona/proc/split()
+/mob/living/carbon/primitive/nymph/proc/split()
 	set category = "Diona"
 	set name = "Split from gestalt"
 	set desc = "Split away from your gestalt as a lone nymph."
 
 	if(!iscarbon(src.loc))
-		src.verbs -= /mob/living/carbon/monkey/diona/proc/split
+		src.verbs -= /mob/living/carbon/primitive/nymph/proc/split
 		return
 
 	to_chat(loc, SPAN_INFO("You feel a pang of loss as \the [src] splits away from your biomass."))
 	to_chat(src, SPAN_INFO("You wiggle out of the depths of [loc]'s biomass and plop to the ground."))
 	forceMove(GET_TURF(src))
-	src.verbs -= /mob/living/carbon/monkey/diona/proc/split
-	src.verbs += /mob/living/carbon/monkey/diona/proc/merge
+	src.verbs -= /mob/living/carbon/primitive/nymph/proc/split
+	src.verbs += /mob/living/carbon/primitive/nymph/proc/merge
 
-/mob/living/carbon/monkey/diona/verb/evolve()
+/mob/living/carbon/primitive/nymph/verb/evolve()
 	set category = "Diona"
 	set name = "Evolve"
 	set desc = "Grow to a more complex form."
@@ -168,7 +208,7 @@
 		src.drop_from_inventory(W)
 	qdel(src)
 
-/mob/living/carbon/monkey/diona/verb/steal_blood()
+/mob/living/carbon/primitive/nymph/verb/steal_blood()
 	set category = "Diona"
 	set name = "Steal Blood"
 	set desc = "Take a blood sample from a suitable donor."
@@ -198,7 +238,7 @@
 	spawn(25)
 		update_progression()
 
-/mob/living/carbon/monkey/diona/proc/update_progression()
+/mob/living/carbon/primitive/nymph/proc/update_progression()
 	if(!length(donors))
 		return
 
@@ -211,13 +251,13 @@
 	else
 		to_chat(src, SPAN_ALIUM("The blood seeps into your small form, and you draw out the echoes of memories and personality from it, working them into your budding mind."))
 
-/mob/living/carbon/monkey/diona/say_understands(mob/other, decl/language/speaking = null)
+/mob/living/carbon/primitive/nymph/say_understands(mob/other, decl/language/speaking = null)
 	if(ishuman(other) && !speaking)
 		if(length(languages) >= 2) // They have sucked down some blood.
 			return TRUE
 	return ..()
 
-/mob/living/carbon/monkey/diona/say(message)
+/mob/living/carbon/primitive/nymph/say(message)
 	var/verbage = "says"
 	var/message_range = world.view
 

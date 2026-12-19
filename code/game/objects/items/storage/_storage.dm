@@ -71,7 +71,7 @@
 	return ..()
 
 /obj/item/storage/MouseDrop(obj/over_object)
-	if(ishuman(usr) || ismonkey(usr)) //so monkeys can take off their backpacks -- Urist
+	if(ishuman(usr) || isprimitive(usr)) //so monkeys can take off their backpacks -- Urist
 		if(ismecha(usr.loc)) // stops inventory actions in a mech
 			return
 

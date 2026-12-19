@@ -63,7 +63,7 @@ var/list/spells = typesof(/obj/effect/proc_holder/spell) //needed for the badmin
 		to_chat(usr, "Not when you're incapacitated.")
 		return 0
 
-	if(ishuman(usr) || ismonkey(usr))
+	if(ishuman(usr) || isprimitive(usr))
 		var/mob/living/carbon/C = usr
 		if(istype(C.wear_mask, /obj/item/clothing/mask/muzzle))
 			to_chat(C, "Mmmf mrrfff!")

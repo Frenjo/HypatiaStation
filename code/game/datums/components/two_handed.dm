@@ -33,7 +33,7 @@
 // Grips the item in both hands, or goes back to holding it in one.
 /datum/component/two_handed/proc/toggle(mob/user)
 	var/obj/item/parent = parent_datum
-	if(ismonkey(user))
+	if(isprimitive(user))
 		to_chat(user, SPAN_WARNING("It's too heavy for you to wield fully."))
 		return
 

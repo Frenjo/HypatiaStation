@@ -233,7 +233,7 @@
 			if("human")				M.change_mob_type( /mob/living/carbon/human , null, null, delmob )
 			if("slime")			M.change_mob_type( /mob/living/simple/slime , null, null, delmob )
 			if("adultslime")		M.change_mob_type( /mob/living/simple/slime/adult , null, null, delmob )
-			if("monkey")			M.change_mob_type( /mob/living/carbon/monkey , null, null, delmob )
+			if("monkey")			M.change_mob_type( /mob/living/carbon/primitive/monkey , null, null, delmob )
 			if("robot")				M.change_mob_type( /mob/living/silicon/robot , null, null, delmob )
 			if("cat")				M.change_mob_type( /mob/living/simple/cat , null, null, delmob )
 			if("runtime")		M.change_mob_type( /mob/living/simple/cat/Runtime , null, null, delmob )
@@ -1262,7 +1262,7 @@
 				else
 					foo += text("\[ <B>Authorized</B> | ")
 				if(M.start)
-					if(!ismonkey(M))
+					if(!isprimitive(M))
 						foo += text("<A href='byond://?src=\ref[];monkeyone=\ref[]'>Monkeyize</A> | ", src, M)
 					else
 						foo += text("<B>Monkeyized</B> | ")
@@ -1646,7 +1646,7 @@
 			where = "onfloor"
 
 		if(where == "inhand")	//Can only give when human or monkey
-			if(!(ishuman(usr) || ismonkey(usr)))
+			if(!(ishuman(usr) || isprimitive(usr)))
 				to_chat(usr, SPAN_WARNING("Can only spawn in hand when you're a human or a monkey."))
 				where = "onfloor"
 			else if(usr.get_active_hand())

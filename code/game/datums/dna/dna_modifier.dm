@@ -103,7 +103,7 @@
 
 	if(usr.stat != CONSCIOUS)
 		return
-	if(!ishuman(usr) && !ismonkey(usr)) //Make sure they're a mob that has dna
+	if(!ishuman(usr) && !isprimitive(usr)) //Make sure they're a mob that has dna
 		to_chat(usr, SPAN_INFO("Try as you might, you can not climb up into the scanner."))
 		return
 	if(src.occupant)

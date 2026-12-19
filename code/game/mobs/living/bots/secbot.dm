@@ -578,7 +578,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 
 			if(ishuman(C))
 				threatlevel = assess_perp(C)
-			else if(idcheck && ismonkey(C))
+			else if(idcheck && isprimitive(C))
 				threatlevel = 4
 
 		else if(istype(M, /mob/living/simple/hostile))

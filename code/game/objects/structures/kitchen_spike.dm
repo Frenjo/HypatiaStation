@@ -19,7 +19,7 @@
 	return src.attack_hand(usr)
 
 /obj/structure/kitchenspike/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
-	if(ismonkey(grabbed))
+	if(isprimitive(grabbed))
 		if(!occupied)
 			icon_state = "spikebloody"
 			occupied = TRUE

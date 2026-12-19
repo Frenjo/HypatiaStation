@@ -34,7 +34,7 @@
 	var/datum/dna/chosen_dna = chosen["dna"]
 	if(!deliver_sting(user, victim))
 		return FALSE
-	if((MUTATION_HUSK in victim.mutations) || (!ishuman(victim) && !ismonkey(victim)))
+	if((MUTATION_HUSK in victim.mutations) || (!ishuman(victim) && !isprimitive(victim)))
 		to_chat(user, SPAN_WARNING("Our sting appears ineffective against its DNA."))
 		return FALSE
 

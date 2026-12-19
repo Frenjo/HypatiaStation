@@ -6,7 +6,7 @@
 	cure = "Synaptizine & Sulfur"
 	cure_id = list(/datum/reagent/synaptizine,/datum/reagent/sulfur)
 	agent = "Gravitokinetic Bipotential SADS-"
-	affected_species = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
+	affected_species = list(/mob/living/carbon/human, /mob/living/carbon/primitive)
 	desc = "If left untreated death will occur."
 	severity = "Major"
 

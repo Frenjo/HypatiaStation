@@ -34,7 +34,7 @@
 	var/list/obj/item/implant/implants = get_implants(user)
 	play_animation(user, "h2monkey")
 
-	var/mob/living/carbon/monkey/new_body = new /mob/living/carbon/monkey(user)
+	var/mob/living/carbon/primitive/monkey/new_body = new /mob/living/carbon/primitive/monkey(user)
 	new_body.dna = user.dna.Clone()
 	user.dna = null
 

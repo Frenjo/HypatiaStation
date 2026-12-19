@@ -109,7 +109,7 @@
 	return locate(/datum/dna) in changeling.changeling?.absorbed_dna
 
 /decl/special_role/changeling/can_give_to(mob/living/body)
-	return can_give_in_panel && (ishuman(body) || ismonkey(body))
+	return can_give_in_panel && (ishuman(body) || isprimitive(body))
 
 /decl/special_role/changeling/get_panel_tools(datum/mind/changeling)
 	var/datum/dna/initial_dna = get_initial_dna(changeling)

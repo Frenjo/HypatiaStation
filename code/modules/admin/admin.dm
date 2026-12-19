@@ -92,7 +92,7 @@ var/global/floorIsLava = 0
 			body += "<br>"
 
 			//Monkey
-			if(ismonkey(M))
+			if(isprimitive(M))
 				body += "<B>Monkeyized</B> | "
 			else
 				body += "<A href='byond://?src=\ref[src];monkeyone=\ref[M]'>Monkeyize</A> | "
@@ -1015,7 +1015,7 @@ var/global/floorIsLava = 0
 			return "Destroy the AI"
 		if(3)
 			var/count = 0
-			for(var/mob/living/carbon/monkey/Monkey in GLOBL.mob_list)
+			for(var/mob/living/carbon/primitive/Monkey in GLOBL.mob_list)
 				if(Monkey.z == 1)
 					count++
 			return "Kill all [count] of the monkeys on the station"

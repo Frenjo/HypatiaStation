@@ -8,7 +8,7 @@
 		/decl/unarmed_attack/diona
 	)
 
-	primitive = /mob/living/carbon/monkey/diona
+	primitive = /mob/living/carbon/primitive/nymph
 	slowdown = 7
 
 	has_organ = list(
@@ -54,13 +54,13 @@
 	return ..()
 
 /decl/species/diona/handle_death(mob/living/carbon/human/H)
-	var/mob/living/carbon/monkey/diona/S = new /mob/living/carbon/monkey/diona(GET_TURF(H))
+	var/mob/living/carbon/primitive/nymph/S = new /mob/living/carbon/primitive/nymph(GET_TURF(H))
 
 	if(isnotnull(H.mind))
 		H.mind.transfer_to(S)
 		S.key = H
 
-	for(var/mob/living/carbon/monkey/diona/D in H.contents)
+	for(var/mob/living/carbon/primitive/nymph/D in H.contents)
 		if(isnotnull(D.client))
 			D.forceMove(H.loc)
 		else

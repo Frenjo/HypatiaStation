@@ -16,7 +16,7 @@
 		to_chat(user, SPAN_WARNING("\The [src] cannot be applied to [M]!"))
 		return 1
 
-	if(ismonkey(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
+	if(isprimitive(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return 1
 	else if(!ishuman(user) && !issilicon(user))

@@ -183,7 +183,7 @@
 
 // Only adds blood on the floor -- Skie
 /turf/open/proc/add_blood_floor(mob/living/carbon/M)
-	if(ismonkey(M))
+	if(isprimitive(M))
 		var/obj/effect/decal/cleanable/blood/this = new /obj/effect/decal/cleanable/blood(src)
 		this.blood_DNA[M.dna.unique_enzymes] = M.dna.b_type
 		this.basecolor = "#A10808"

@@ -639,7 +639,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 			captured_amount += 0.5
 			continue
 		captured_amount += 1
-	for(var/mob/living/carbon/monkey/M in A)//Monkeys are almost worthless, you failure.
+	for(var/mob/living/carbon/primitive/M in A)//Monkeys are almost worthless, you failure.
 		captured_amount += 0.1
 	for(var/mob/living/carbon/alien/larva/M in A)//Larva are important for research.
 		if(M.stat == DEAD)

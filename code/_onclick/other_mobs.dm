@@ -59,7 +59,7 @@
 /*
 	Monkeys
 */
-/mob/living/carbon/monkey/UnarmedAttack(atom/A)
+/mob/living/carbon/primitive/UnarmedAttack(atom/A)
 	A.attack_paw(src)
 
 /atom/proc/attack_paw(mob/user)
@@ -72,7 +72,7 @@
 	moving it here instead of various hand_p's has simplified
 	things considerably
 */
-/mob/living/carbon/monkey/RestrainedClickOn(atom/A)
+/mob/living/carbon/primitive/RestrainedClickOn(atom/A)
 	if(a_intent != INTENT_HARM || !ismob(A))
 		return
 	if(istype(wear_mask, /obj/item/clothing/mask/muzzle))
@@ -85,7 +85,7 @@
 		visible_message(SPAN_DANGER("[name] has bit [ML]!"))
 		if(armor >= 2)
 			return
-		if(ismonkey(ML))
+		if(isprimitive(ML))
 			for_no_type_check(var/datum/disease/D, viruses)
 				if(istype(D, /datum/disease/jungle_fever))
 					ML.contract_disease(D, 1, 0)

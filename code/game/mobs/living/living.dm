@@ -174,10 +174,10 @@ default behaviour is:
 				H.UpdateDamageIcon()
 		H.updatehealth()
 		return 1
-	else if(ismonkey(src))
+	else if(isprimitive(src))
 		if(MUTATION_COLD_RESISTANCE in src.mutations) //fireproof
 			return 0
-		var/mob/living/carbon/monkey/M = src
+		var/mob/living/carbon/primitive/M = src
 		M.adjustFireLoss(burn_amount)
 		M.updatehealth()
 		return 1

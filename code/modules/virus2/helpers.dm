@@ -73,8 +73,8 @@
 	if(M.reagents.has_reagent(/datum/reagent/spaceacillin))
 		return
 
-	if(ismonkey(M))
-		var/mob/living/carbon/monkey/chimp = M
+	if(isprimitive(M))
+		var/mob/living/carbon/primitive/chimp = M
 		if(!(chimp.greaterform in disease.affected_species))
 			return
 

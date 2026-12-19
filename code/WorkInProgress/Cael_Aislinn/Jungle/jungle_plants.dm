@@ -23,8 +23,8 @@
 	if(issimple(M))
 		var/mob/living/simple/A = M
 		A.forceMove(GET_TURF(src))
-	else if(ismonkey(M))
-		var/mob/living/carbon/monkey/A = M
+	else if(isprimitive(M))
+		var/mob/living/carbon/primitive/A = M
 		A.forceMove(GET_TURF(src))
 
 /obj/structure/bush/attack_tool(obj/item/tool, mob/user)

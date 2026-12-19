@@ -366,7 +366,7 @@
 
 /obj/effect/equip_e/monkey
 	name = "monkey"
-	var/mob/living/carbon/monkey/target = null
+	var/mob/living/carbon/primitive/target = null
 
 /obj/effect/equip_e/process()
 	return

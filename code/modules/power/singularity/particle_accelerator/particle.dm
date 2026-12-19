@@ -71,7 +71,7 @@
 /*	if(ishuman(M))
 		if(M:wear_suit) //TODO: check for radiation protection
 			radiation = round(radiation/2,1)
-	if(ismonkey(M))
+	if(isprimitive(M))
 		if(M:wear_suit) //TODO: check for radiation protection
 			radiation = round(radiation/2,1)*/
 	M.apply_effect((radiation * 3), IRRADIATE, 0)

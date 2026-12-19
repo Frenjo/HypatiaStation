@@ -1249,13 +1249,13 @@
 	if(monkey_type)
 		switch(monkey_type)
 			if("tajara")
-				new /mob/living/carbon/monkey/tajara(GET_TURF(src))
+				new /mob/living/carbon/primitive/monkey/tajara(GET_TURF(src))
 			if("soghun")
-				new /mob/living/carbon/monkey/soghun(GET_TURF(src))
+				new /mob/living/carbon/primitive/monkey/soghun(GET_TURF(src))
 			if("skrell")
-				new /mob/living/carbon/monkey/skrell(GET_TURF(src))
+				new /mob/living/carbon/primitive/monkey/skrell(GET_TURF(src))
 	else
-		new /mob/living/carbon/monkey(GET_TURF(src))
+		new /mob/living/carbon/primitive/monkey(GET_TURF(src))
 	qdel(src)
 
 /obj/item/reagent_holder/food/snacks/monkeycube/proc/Unwrap(mob/user)

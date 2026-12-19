@@ -21,7 +21,7 @@
 	if(triggered)
 		return
 
-	if(ishuman(AM) || ismonkey(AM))
+	if(ishuman(AM) || isprimitive(AM))
 		visible_message(SPAN_WARNING("[AM] triggers [icon2html(src, viewers(src))] \the [src]!"))
 		triggered = TRUE
 		call(src, triggerproc)(AM)

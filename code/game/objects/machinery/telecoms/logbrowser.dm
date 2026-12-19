@@ -67,7 +67,7 @@
 					if(ishuman(M) || isbrain(M))
 						race = "Human"
 
-					else if(ismonkey(M))
+					else if(isprimitive(M))
 						race = "Monkey"
 						language = race
 

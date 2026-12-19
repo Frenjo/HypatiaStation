@@ -65,7 +65,7 @@
 			SPAN_NOTICE("You direct [src] to [M]'s eyes.")
 		)
 
-		if(ishuman(M) || ismonkey(M))	//robots and aliens are unaffected
+		if(ishuman(M) || isprimitive(M))	//robots and aliens are unaffected
 			if(M.stat == DEAD || M.sdisabilities & BLIND)	//mob is dead or fully blind
 				to_chat(user, SPAN_NOTICE("[M]'s pupils do not react to the light!"))
 			else if(MUTATION_XRAY in M.mutations)	//mob has X-RAY vision

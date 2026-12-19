@@ -211,7 +211,7 @@
 	if(M == assailant && state >= GRAB_AGGRESSIVE)
 		var/can_eat
 
-		if((MUTATION_FAT in user.mutations) && ismonkey(affecting))
+		if((MUTATION_FAT in user.mutations) && isprimitive(affecting))
 			can_eat = 1
 		else
 			var/mob/living/carbon/human/H = user

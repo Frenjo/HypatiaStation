@@ -45,7 +45,7 @@
 
 // This is to ensure people can take off suits when there is an attached accessory
 /obj/item/clothing/under/MouseDrop(obj/over_object)
-	if(ishuman(usr) || ismonkey(usr))
+	if(ishuman(usr) || isprimitive(usr))
 		// Makes sure that the clothing is equipped so that we can't drag it into our hand from miles away.
 		if(loc != usr)
 			return

@@ -291,7 +291,7 @@ var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 		if(hud_used?.action_intent)
 			hud_used.action_intent.icon_state = "intent_[a_intent]"
 
-	else if(isrobot(src) || ismonkey(src) || islarva(src))
+	else if(isrobot(src) || isprimitive(src) || islarva(src))
 		switch(input)
 			if(INTENT_HELP, INTENT_HARM)
 				a_intent = input

@@ -9,7 +9,7 @@
 	block = GLOBL.dna_data.monkey_block
 
 /decl/gene/monkey/can_activate(mob/M, flags)
-	return ishuman(M) || ismonkey(M)
+	return ishuman(M) || isprimitive(M)
 
 /decl/gene/monkey/activate(mob/living/M, connected, flags)
 	if(!ishuman(M))
@@ -39,7 +39,7 @@
 		sleep(48)
 		qdel(animation)
 
-	var/mob/living/carbon/monkey/O = null
+	var/mob/living/carbon/primitive/O = null
 	if(isnotnull(H.species.primitive))
 		O = new H.species.primitive(src)
 	else
@@ -84,10 +84,10 @@
 	qdel(M)
 
 /decl/gene/monkey/deactivate(mob/living/M, connected, flags)
-	if(!ismonkey(M))
+	if(!isprimitive(M))
 		//testing("Cannot humanize [M], type is [M.type].")
 		return
-	var/mob/living/carbon/monkey/Mo = M
+	var/mob/living/carbon/primitive/Mo = M
 	Mo.monkeyizing = 1
 	var/list/implants = list() //Still preserving implants
 	for(var/obj/item/implant/W in Mo)

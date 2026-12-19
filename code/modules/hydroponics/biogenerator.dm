@@ -199,7 +199,7 @@
 		if("cashbag")
 			new/obj/item/storage/bag/cash(src.loc)
 		if("monkey")
-			new/mob/living/carbon/monkey(src.loc)
+			new/mob/living/carbon/primitive/monkey(src.loc)
 	processing = 0
 	menustat = "complete"
 	update_icon()

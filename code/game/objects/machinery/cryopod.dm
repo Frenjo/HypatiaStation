@@ -325,7 +325,7 @@ GLOBAL_GLOBL_LIST_NEW(frozen_items)
 	set name = "Enter Pod"
 	set src in oview(1)
 
-	if(usr.stat != 0 || !(ishuman(usr) || ismonkey(usr)))
+	if(usr.stat != 0 || !(ishuman(usr) || isprimitive(usr)))
 		return
 
 	if(src.occupant)

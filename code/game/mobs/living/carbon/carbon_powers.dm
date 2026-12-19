@@ -1,4 +1,3 @@
-//TODO: Consider renaming carbon/monkey to carbon/small.
 /mob/living/carbon/proc/fertilize_plant()
 	set category = "Abilities"
 	set name = "Fertilize plant"

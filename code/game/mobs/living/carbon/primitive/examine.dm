@@ -1,4 +1,4 @@
-/mob/living/carbon/monkey/get_examine_text(mob/user)
+/mob/living/carbon/primitive/get_examine_text(mob/user)
 	. = ..()
 	if(isnotnull(wear_mask))
 		. += SPAN_INFO("It has [icon2html(wear_mask, user)] <em>\a [wear_mask]</em> on its head.")

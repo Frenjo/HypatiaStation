@@ -217,7 +217,7 @@
 			if("healthy")
 				if(user.client.holder.rights & R_ADMIN)
 					var/mob/living/carbon/human/H = current
-					var/mob/living/carbon/monkey/M = current
+					var/mob/living/carbon/primitive/M = current
 					if(istype(H))
 						log_admin("[key_name(user)] attempting to monkeyize [key_name(current)].")
 						message_admins(SPAN_INFO("[key_name_admin(user)] attempting to monkeyize [key_name_admin(current)]."))
@@ -232,7 +232,7 @@
 			if("infected")
 				if(user.client.holder.rights & R_ADMIN)
 					var/mob/living/carbon/human/H = current
-					var/mob/living/carbon/monkey/M = current
+					var/mob/living/carbon/primitive/M = current
 					if(istype(H))
 						log_admin("[key_name(user)] attempting to monkeyize and infect [key_name(current)].")
 						message_admins(SPAN_INFO("[key_name_admin(user)] attempting to monkeyize and infect [key_name_admin(current)]."), 1)
@@ -243,7 +243,7 @@
 					else if(istype(M))
 						current.contract_disease(new /datum/disease/jungle_fever, 1, 0)
 			if("human")
-				var/mob/living/carbon/monkey/M = current
+				var/mob/living/carbon/primitive/M = current
 				if(istype(M))
 					for(var/datum/disease/D in M.viruses)
 						if(istype(D, /datum/disease/jungle_fever))

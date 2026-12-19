@@ -1,8 +1,10 @@
-/mob/living/carbon/monkey
-	name = "monkey"
-	voice_name = "monkey"
-	speak_emote = list("chimpers")
-	icon_state = "monkey1"
+/*
+ * Primitives
+ *
+ * Small creatures which are the lesser form of a species, such as monkeys and diona nymphs.
+ * This holds everything that they share and shouldn't be spawned itself.
+ */
+/mob/living/carbon/primitive
 	icon = 'icons/mob/monkey.dmi'
 	gender = NEUTER
 	pass_flags = PASS_FLAG_TABLE
@@ -10,40 +12,17 @@
 
 	hud_type = /datum/hud/monkey
 
-	death_message = "lets out a faint chimper as it collapses and stops moving..."
-
 	mob_swap_flags = MONKEY|SLIME|SIMPLE_ANIMAL
 	mob_push_flags = MONKEY|SLIME|SIMPLE_ANIMAL|ALIEN
 
 	var/obj/item/card/id/id_store = null	// Fix for station bounced radios -- Skie
-	var/greaterform = /decl/species/human				// Used when humanizing a monkey.
+	var/greaterform								// The species that this turns into when humanised.
 	//var/uni_append = "12C4E2"					// Small appearance modifier for different species.
 	var/list/uni_append = list(0x12C, 0x4E2)	// Same as above for DNA2.
 	var/update_muts = 1							// Monkey gene must be set at start.
 	var/alien = 0								//Used for reagent metabolism.
 
-/mob/living/carbon/monkey/tajara
-	name = "farwa"
-	voice_name = "farwa"
-	speak_emote = list("mews")
-	icon_state = "tajkey1"
-	uni_append = list(0x0A0, 0xE00) // 0A0E00
-
-/mob/living/carbon/monkey/skrell
-	name = "neaera"
-	voice_name = "neaera"
-	speak_emote = list("squicks")
-	icon_state = "skrellkey1"
-	uni_append = list(0x01C, 0xC92) // 01CC92
-
-/mob/living/carbon/monkey/soghun
-	name = "stok"
-	voice_name = "stok"
-	speak_emote = list("hisses")
-	icon_state = "stokkey1"
-	uni_append = list(0x044, 0xC5D) // 044C5D
-
-/mob/living/carbon/monkey/New()
+/mob/living/carbon/primitive/New()
 	create_reagents(1000)
 
 	if(name == initial(name)) //To stop Pun-Pun becoming generic.
@@ -80,33 +59,7 @@
 	. = ..()
 	update_icons()
 
-/mob/living/carbon/monkey/soghun/New()
-	..()
-	dna.mutantrace = "lizard"
-	greaterform = /decl/species/soghun
-	add_language(/decl/language/soghun)
-
-/mob/living/carbon/monkey/skrell/New()
-	..()
-	dna.mutantrace = "skrell"
-	greaterform = /decl/species/skrell
-	add_language(/decl/language/skrell)
-
-/mob/living/carbon/monkey/tajara/New()
-	..()
-	dna.mutantrace = "tajaran"
-	greaterform = /decl/species/tajaran
-	add_language(/decl/language/tajaran_sign)
-
-/mob/living/carbon/monkey/diona/New()
-	..()
-	alien = 1
-	gender = NEUTER
-	dna.mutantrace = "plant"
-	greaterform = /decl/species/diona
-	add_language(/decl/language/diona)
-
-/mob/living/carbon/monkey/movement_delay()
+/mob/living/carbon/primitive/movement_delay()
 	. = ..()
 	if(isnotnull(reagents))
 		if(reagents.has_reagent(/datum/reagent/hyperzine) || reagents.has_reagent(/datum/reagent/drink/cold/nuka_cola))
@@ -121,7 +74,7 @@
 
 	. += CONFIG_GET(/decl/configuration_entry/monkey_delay)
 
-/mob/living/carbon/monkey/can_handle_topic(mob/user)
+/mob/living/carbon/primitive/can_handle_topic(mob/user)
 	. = ..()
 	if(!.)
 		return
@@ -130,7 +83,7 @@
 	if(!in_range(src, user))
 		return FALSE
 
-/mob/living/carbon/monkey/handle_topic(mob/user, datum/topic_input/topic, topic_result)
+/mob/living/carbon/primitive/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("item"))
 		var/obj/effect/equip_e/monkey/O = new /obj/effect/equip_e/monkey()
@@ -144,7 +97,7 @@
 		spawn(0)
 			O.process()
 
-/mob/living/carbon/monkey/meteorhit(obj/O as obj)
+/mob/living/carbon/primitive/meteorhit(obj/O as obj)
 	visible_message(SPAN_WARNING("[src] has been hit by [O]!"))
 	if(health > 0)
 		var/shielded = 0
@@ -154,9 +107,9 @@
 		health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
 	return
 
-//mob/living/carbon/monkey/bullet_act(var/obj/projectile/Proj)taken care of in living
+//mob/living/carbon/primitive/bullet_act(var/obj/projectile/Proj)taken care of in living
 
-/mob/living/carbon/monkey/attack_paw(mob/M as mob)
+/mob/living/carbon/primitive/attack_paw(mob/M as mob)
 	..()
 
 	if(M.a_intent == INTENT_HELP)
@@ -176,7 +129,7 @@
 				visible_message(SPAN_DANGER("[M] attempted to bite [src]!"))
 	return
 
-/mob/living/carbon/monkey/attack_hand(mob/living/carbon/human/M as mob)
+/mob/living/carbon/primitive/attack_hand(mob/living/carbon/human/M as mob)
 	if(!global.PCticker)
 		to_chat(M, SPAN_WARNING("You cannot attack people before the game has started."))
 		return
@@ -250,7 +203,7 @@
 						visible_message(SPAN_DANGER("[M] disarms [src]!"))
 	return
 
-/mob/living/carbon/monkey/attack_slime(mob/living/simple/slime/M as mob)
+/mob/living/carbon/primitive/attack_slime(mob/living/simple/slime/M as mob)
 	if(!global.PCticker)
 		to_chat(M, SPAN_WARNING("You cannot attack people before the game has started."))
 		return
@@ -303,7 +256,7 @@
 
 	return
 
-/mob/living/carbon/monkey/Stat()
+/mob/living/carbon/primitive/Stat()
 	..()
 	statpanel(PANEL_STATUS)
 	stat("Intent: ", "[a_intent]")
@@ -315,21 +268,20 @@
 				stat("Genetic Damage Time", mind.changeling.geneticdamage)
 	return
 
-/mob/living/carbon/monkey/verb/removeinternal()
+/mob/living/carbon/primitive/verb/removeinternal()
 	set category = PANEL_IC
 	set name = "Remove Internals"
 
 	internal = null
 	return
 
-/mob/living/carbon/monkey/var/co2overloadtime = null
-/mob/living/carbon/monkey/var/temperature_resistance = T0C + 75
+/mob/living/carbon/primitive/var/temperature_resistance = T0C + 75
 
-/mob/living/carbon/monkey/emp_act(severity)
+/mob/living/carbon/primitive/emp_act(severity)
 	if(id_store) id_store.emp_act(severity)
 	..()
 
-/mob/living/carbon/monkey/ex_act(severity)
+/mob/living/carbon/primitive/ex_act(severity)
 	if(!blinded)
 		flash_screen()
 
@@ -352,7 +304,7 @@
 		else
 	return
 
-/mob/living/carbon/monkey/blob_act()
+/mob/living/carbon/primitive/blob_act()
 	if(stat != DEAD)
 		adjustFireLoss(60)
 		health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
@@ -366,14 +318,14 @@
 		qdel(src)
 		return
 
-/mob/living/carbon/monkey/IsAdvancedToolUser()//Unless its monkey mode monkeys cant use advanced tools
+/mob/living/carbon/primitive/IsAdvancedToolUser()//Unless its monkey mode monkeys cant use advanced tools
 	if(!global.PCticker)
 		return 0
 	if(!IS_GAME_MODE(/datum/game_mode/monkey))
 		return 0
 	return 1
 
-/mob/living/carbon/monkey/say(message, decl/language/speaking = null, verbage = "says", alt_name = "", italics = 0, message_range = world.view, list/used_radios = list())
+/mob/living/carbon/primitive/say(message, decl/language/speaking = null, verbage = "says", alt_name = "", italics = 0, message_range = world.view, list/used_radios = list())
 	if(stat)
 		return
 

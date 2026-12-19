@@ -44,7 +44,9 @@
 // Carbon
 #define iscarbon(X) istype(X, /mob/living/carbon)
 #define ishuman(X) istype(X, /mob/living/carbon/human)
-#define ismonkey(X) istype(X, /mob/living/carbon/monkey)
+#define isprimitive(X) istype(X, /mob/living/carbon/primitive)
+#define ismonkey(X) istype(X, /mob/living/carbon/primitive/monkey)
+#define isnymph(X) istype(X, /mob/living/carbon/primitive/nymph)
 #define isalien(X) istype(X, /mob/living/carbon/alien)
 #define islarva(X) istype(X, /mob/living/carbon/alien/larva)
 

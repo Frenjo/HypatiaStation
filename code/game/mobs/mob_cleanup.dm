@@ -153,8 +153,8 @@ Put (mob/proc)s here that are in dire need of a code cleanup.
 					//
 					to_world("Shoes pass [passed]")
 			*/		//
-	else if(ismonkey(src))
-		var/mob/living/carbon/monkey/M = src
+	else if(isprimitive(src))
+		var/mob/living/carbon/primitive/M = src
 		switch(target_zone)
 			if(1)
 				if(M.wear_mask && isobj(M.wear_mask))

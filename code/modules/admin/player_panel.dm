@@ -231,7 +231,7 @@
 						M_job = H.job
 					else if(isslime(M))
 						M_job = "slime"
-					else if(ismonkey(M))
+					else if(isprimitive(M))
 						M_job = "Monkey"
 					else if(isalien(M))
 						M_job = "Alien"
@@ -342,7 +342,7 @@
 			dat += "<td>New Player</td>"
 		else if(isghost(M))
 			dat += "<td>Ghost</td>"
-		else if(ismonkey(M))
+		else if(isprimitive(M))
 			dat += "<td>Monkey</td>"
 		else if(isalien(M))
 			dat += "<td>Alien</td>"

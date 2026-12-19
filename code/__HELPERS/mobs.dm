@@ -400,7 +400,7 @@
 		. += M
 	for(var/mob/dead/new_player/M in sorted_mob_list)
 		. += M
-	for(var/mob/living/carbon/monkey/M in sorted_mob_list)
+	for(var/mob/living/carbon/primitive/M in sorted_mob_list)
 		. += M
 	for(var/mob/living/simple/slime/M in sorted_mob_list)
 		. += M

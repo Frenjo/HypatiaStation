@@ -5,7 +5,7 @@
 	cure = "Rest & Spaceacillin"
 	cure_id = /datum/reagent/spaceacillin
 	agent = "XY-rhinovirus"
-	affected_species = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
+	affected_species = list(/mob/living/carbon/human, /mob/living/carbon/primitive)
 	permeability_mod = 0.5
 	desc = "If left untreated the subject will contract the flu."
 	severity = "Minor"

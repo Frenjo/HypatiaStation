@@ -38,7 +38,7 @@
 					randmutg(H) // Applies good mutation
 					domutcheck(H, null, MUTCHK_FORCED)
 
-	for(var/mob/living/carbon/monkey/M in GLOBL.living_mob_list)
+	for(var/mob/living/carbon/primitive/M in GLOBL.living_mob_list)
 		var/turf/T = GET_TURF(M)
 		if(isnull(T))
 			continue

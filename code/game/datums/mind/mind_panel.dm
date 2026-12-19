@@ -68,7 +68,7 @@
 		var/mob/living/carbon/human/body = current
 		. += list(get_panel_implant_row("Mindshield", body.is_mindshield_implanted(), "shieldadd", "shieldremove"))
 		. += list(get_panel_implant_row("Loyalty", body.is_loyalty_implanted(), "loyaltyadd", "loyaltyremove"))
-	else if(ismonkey(current))
+	else if(isprimitive(current))
 		. += list(get_antagonist_panel_row("Loyalty", list(list(get_antagonist_panel_note("Don't implant that monkey!")))))
 
 /datum/mind/proc/get_panel_implant_row(title, is_implanted, add_action, remove_action)
@@ -84,7 +84,7 @@
 	RETURN_TYPE(/alist)
 
 	var/is_human = ishuman(current)
-	var/is_monkey = ismonkey(current)
+	var/is_monkey = isprimitive(current)
 	var/is_infected = is_monkey && isnotnull(locate(/datum/disease/jungle_fever) in current.viruses)
 	var/is_other = !is_monkey && !is_human
 	return get_antagonist_panel_row("Monkey", list(list(

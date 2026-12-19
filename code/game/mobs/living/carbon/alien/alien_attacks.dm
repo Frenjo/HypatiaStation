@@ -20,8 +20,8 @@
 /mob/living/carbon/alien/show_animal_attack(mob/living/attacker)
 	visible_message(SPAN_WARNING("<B>[attacker]</B> [attacker.attacktext] [src]!"))
 
-/mob/living/carbon/alien/attack_paw(mob/living/carbon/monkey/M)
-	if(!ismonkey(M))	return//Fix for aliens receiving double messages when attacking other aliens.
+/mob/living/carbon/alien/attack_paw(mob/living/carbon/primitive/M)
+	if(!isprimitive(M))	return//Fix for aliens receiving double messages when attacking other aliens.
 
 	if(!global.PCticker)
 		to_chat(M, SPAN_WARNING("You cannot attack people before the game has started."))

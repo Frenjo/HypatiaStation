@@ -60,7 +60,7 @@
 		if(data["virus2"])
 			blood_prop.virus2 = virus_copylist(data["virus2"])
 
-	else if(ismonkey(data["donor"]))
+	else if(isprimitive(data["donor"]))
 		var/obj/effect/decal/cleanable/blood/blood_prop = locate() in T
 		if(isnull(blood_prop))
 			blood_prop = new /obj/effect/decal/cleanable/blood(T)

@@ -230,7 +230,7 @@
 		return 0
 	if(!user.client)
 		return 0
-	if(ismonkey(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
+	if(isprimitive(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return 1
 	else if(!ishuman(user) && !issilicon(user))

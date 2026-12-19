@@ -23,7 +23,7 @@
 			if("gib")
 				target.gib()
 			if("gib_brain")
-				if(ishuman(target) || ismonkey(target))
+				if(ishuman(target) || isprimitive(target))
 					var/mob/living/carbon/C = target
 					if(C.brain_op_stage != 4) // Their brain is already taken out
 						var/obj/item/brain/B = new(C.loc)

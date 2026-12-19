@@ -136,7 +136,7 @@
 		return
 
 	//Is the usr's mob type able to do this? (lolaliens)
-	if(ishuman(usr) || ismonkey(usr) || isrobot(usr))
+	if(ishuman(usr) || isprimitive(usr) || isrobot(usr))
 
 		//Removing from inventory
 		if(href_list["remove_inv"])
@@ -231,7 +231,7 @@
 			drop_held_item(0)
 	return
 
-/mob/living/simple/parrot/attack_paw(mob/living/carbon/monkey/M)
+/mob/living/simple/parrot/attack_paw(mob/living/carbon/primitive/M)
 	attack_hand(M)
 
 //Simple animals

@@ -358,7 +358,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		//check if they were a monkey
 		if(findtext(G_found.real_name,"monkey"))
 			if(alert("This character appears to have been a monkey. Would you like to respawn them as such?",,"Yes","No")=="Yes")
-				var/mob/living/carbon/monkey/new_monkey = new(pick(GLOBL.latejoin))
+				var/mob/living/carbon/primitive/monkey/new_monkey = new(pick(GLOBL.latejoin))
 				G_found.mind.transfer_to(new_monkey)	//be careful when doing stuff like this! I've already checked the mind isn't in use
 				new_monkey.key = G_found.key
 				to_chat(new_monkey, SPAN_NOTICE("You have been fully respawned. Enjoy the game."))

@@ -6,7 +6,7 @@
 	cure = "???"
 	cure_id = "???"
 	agent = "Bees"
-	affected_species = list(/mob/living/carbon/human, /mob/living/carbon/monkey)
+	affected_species = list(/mob/living/carbon/human, /mob/living/carbon/primitive)
 	curable = 0
 
 /datum/disease/beesease/stage_act()

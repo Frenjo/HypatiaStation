@@ -30,7 +30,7 @@
 //returns 1 if the master item's parent's MouseDrop() should be called, 0 otherwise. It's strange, but no other way of
 //doing it without the ability to call another proc's parent, really.
 /obj/item/storage/internal/proc/handle_mousedrop(mob/user, obj/over_object)
-	if(ishuman(user) || ismonkey(user)) //so monkeys can take off their backpacks -- Urist
+	if(ishuman(user) || isprimitive(user)) //so monkeys can take off their backpacks -- Urist
 		if(ismecha(user.loc)) // stops inventory actions in a mech
 			return 0
 

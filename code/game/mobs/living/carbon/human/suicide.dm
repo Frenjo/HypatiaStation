@@ -112,7 +112,7 @@
 			death(0)
 			suiciding = 0
 
-/mob/living/carbon/monkey/verb/suicide()
+/mob/living/carbon/primitive/verb/suicide()
 	set hidden = 1
 
 	if(stat == DEAD)
