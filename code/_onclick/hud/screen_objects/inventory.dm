@@ -106,8 +106,7 @@
 	name = "close"
 
 /atom/movable/screen/close/Click()
-	if(isnotnull(master))
-		if(istype(master, /obj/item/storage))
-			var/obj/item/storage/S = master
-			S.close(usr)
+	var/obj/O = master
+	if(istype(O))
+		O.storage?.close(usr)
 	return 1

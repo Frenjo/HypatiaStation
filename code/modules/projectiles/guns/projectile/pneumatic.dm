@@ -138,7 +138,7 @@
 		SPAN_DANGER("You fire [src] and launch [object] at [target]!")
 	)
 
-	remove_from_storage(object, user.loc)
+	storage.remove_from_storage(object, user.loc)
 	object.throw_at(target, 10, speed)
 
 	var/lost_gas_amount = tank.air_contents.total_moles * (pressure_setting / 100)

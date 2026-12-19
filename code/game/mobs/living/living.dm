@@ -307,18 +307,18 @@ default behaviour is:
 	var/list/L = list()
 
 	if(Storage) //If it called itself
-		L += Storage.return_inv()
+		L += Storage.storage.return_inv()
 
 		//Leave this commented out, it will cause storage items to exponentially add duplicate to the list
-		//for(var/obj/item/storage/S in Storage.return_inv()) //Check for storage items
+		//for(var/obj/item/storage/S in Storage.storage.return_inv()) //Check for storage items
 		//	L += get_contents(S)
 
-		for(var/obj/item/gift/G in Storage.return_inv()) //Check for gift-wrapped items
+		for(var/obj/item/gift/G in Storage.storage.return_inv()) //Check for gift-wrapped items
 			L += G.gift
 			if(istype(G.gift, /obj/item/storage))
 				L += get_contents(G.gift)
 
-		for(var/obj/item/small_delivery/D in Storage.return_inv()) //Check for package wrapped items
+		for(var/obj/item/small_delivery/D in Storage.storage.return_inv()) //Check for package wrapped items
 			L += D.wrapped
 			if(istype(D.wrapped, /obj/item/storage)) //this should never happen
 				L += get_contents(D.wrapped)
@@ -568,7 +568,7 @@ default behaviour is:
 	else
 		stop_pulling()
 		. = ..()
-	if((s_active && !(s_active in contents)))
+	if((s_active && !(s_active.holder in contents)))
 		s_active.close(src)
 
 	if(update_slimes)

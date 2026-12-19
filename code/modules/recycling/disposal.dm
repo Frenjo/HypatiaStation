@@ -99,7 +99,7 @@
 		var/obj/item/storage/bag/trash/T = I
 		to_chat(user, SPAN_INFO("You empty the bag."))
 		for(var/obj/item/O in T.contents)
-			T.remove_from_storage(O, src)
+			T.storage.remove_from_storage(O, src)
 		T.update_icon()
 		update()
 		return

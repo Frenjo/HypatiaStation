@@ -74,13 +74,13 @@
 						ok = M.equip_if_possible(I, SLOT_ID_BELT, FALSE)
 				else if(istype(M.back,/obj/item/storage)) // Try to place it in something on the mob's back
 					var/obj/item/storage/back = M.back
-					if(back.contents.len < back.storage_slots)
+					if(back.contents.len < back.storage.storage_slots)
 						Item.forceMove(back)
 						ok = 1
 
 				else
 					for(var/obj/item/storage/S in M.contents) // Try to place it in any item that can store stuff, on the mob.
-						if (S.contents.len < S.storage_slots)
+						if (S.contents.len < S.storage.storage_slots)
 							Item.forceMove(S)
 							ok = 1
 							break

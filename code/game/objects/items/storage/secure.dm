@@ -125,7 +125,7 @@
 				locked = 1
 				cut_overlays()
 				code = null
-				close(usr)
+				storage.close(usr)
 			else
 				code += text("[]", href_list["type"])
 				if (length(code) > 5)
@@ -160,12 +160,12 @@
 	if((loc == user) && (locked == 1))
 		to_chat(user, SPAN_WARNING("\The [src] is locked and cannot be opened!"))
 	else if((loc == user) && (!locked))
-		open(usr)
+		storage.open(usr)
 	else
 		..()
 		for(var/mob/M in range(1))
-			if(M.s_active == src)
-				close(M)
+			if(M.s_active == storage)
+				storage.close(M)
 	add_fingerprint(user)
 	return
 

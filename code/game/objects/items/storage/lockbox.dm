@@ -11,6 +11,8 @@
 	storage_slots = 4
 	req_access = list(ACCESS_ARMOURY)
 
+	storage_type = /datum/storage/lockbox
+
 	var/locked = 1
 	var/broken = 0
 	var/icon_locked = "lockbox+l"
@@ -53,13 +55,6 @@
 		..()
 	else
 		to_chat(user, SPAN_WARNING("It's locked!"))
-	return
-
-/obj/item/storage/lockbox/show_to(mob/user)
-	if(locked)
-		to_chat(user, SPAN_WARNING("It's locked!"))
-	else
-		..()
 	return
 
 // Mindshield implants

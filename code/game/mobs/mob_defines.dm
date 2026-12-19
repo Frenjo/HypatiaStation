@@ -87,7 +87,7 @@
 	var/lastKnownIP = null
 	var/obj/structure/stool/bed/buckled = null	//Living
 	var/obj/item/tank/internal = null	//Human/Monkey
-	var/obj/item/storage/s_active = null	//Carbon
+	var/datum/storage/s_active = null	//Carbon
 
 	// The typepath of the HUD used by the mob.
 	// Must be a subtype of /datum/hud.

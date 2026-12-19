@@ -97,7 +97,7 @@
 		if(over_object == usr && in_range(src, usr) || usr.contents.Find(src))
 			if(usr.s_active)
 				usr.s_active.close(usr)
-			show_to(usr)
+			storage.show_to(usr)
 			return
 	return
 

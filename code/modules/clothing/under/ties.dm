@@ -258,11 +258,11 @@
 /obj/item/clothing/tie/storage/initialise()
 	. = ..()
 	hold = new /obj/item/storage/internal(src)
-	hold.storage_slots = slots
+	hold.storage.storage_slots = slots
 
 /obj/item/clothing/tie/storage/attack_hand(mob/user)
 	if(has_suit)	//if we are part of a suit
-		hold.open(user)
+		hold.storage.open(user)
 		return
 
 	if(hold.handle_attack_hand(user))	//otherwise interact as a regular storage item
@@ -289,9 +289,9 @@
 /obj/item/clothing/tie/storage/attack_self(mob/user)
 	to_chat(user, SPAN_NOTICE("You empty [src]."))
 	var/turf/T = GET_TURF(src)
-	hold.hide_from(usr)
+	hold.storage.hide_from(usr)
 	for(var/obj/item/I in hold.contents)
-		hold.remove_from_storage(I, T)
+		hold.storage.remove_from_storage(I, T)
 	src.add_fingerprint(user)
 
 /obj/item/clothing/tie/storage/webbing
@@ -400,8 +400,8 @@
 
 /obj/item/clothing/tie/storage/knifeharness/initialise()
 	. = ..()
-	hold.max_combined_w_class = 4
-	hold.can_hold = list(
+	hold.storage.max_combined_w_class = 4
+	hold.storage.can_hold = list(
 		/obj/item/hatchet/soghunknife,
 		/obj/item/kitchen/utensil/knife,
 		/obj/item/kitchen/utensil/pknife,

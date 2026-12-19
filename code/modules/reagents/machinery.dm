@@ -492,7 +492,7 @@
 				P.icon_state = "pill" + pillsprite
 				reagents.trans_to(P, amount_per_pill)
 				if(src.loaded_pill_bottle)
-					if(length(loaded_pill_bottle.contents) < loaded_pill_bottle.storage_slots)
+					if(length(loaded_pill_bottle.contents) < loaded_pill_bottle.storage.storage_slots)
 						P.forceMove(loaded_pill_bottle)
 						src.updateUsrDialog()
 
@@ -550,14 +550,14 @@
 	if(!beaker)
 		dat = "Please insert beaker.<BR>"
 		if(src.loaded_pill_bottle)
-			dat += "<A href='byond://?src=\ref[src];ejectp=1'>Eject Pill Bottle \[[length(loaded_pill_bottle.contents)]/[loaded_pill_bottle.storage_slots]\]</A><BR><BR>"
+			dat += "<A href='byond://?src=\ref[src];ejectp=1'>Eject Pill Bottle \[[length(loaded_pill_bottle.contents)]/[loaded_pill_bottle.storage.storage_slots]\]</A><BR><BR>"
 		else
 			dat += "No pill bottle inserted.<BR><BR>"
 	else
 		var/datum/reagents/R = beaker:reagents
 		dat += "<A href='byond://?src=\ref[src];eject=1'>Eject beaker and Clear Buffer</A><BR>"
 		if(src.loaded_pill_bottle)
-			dat += "<A href='byond://?src=\ref[src];ejectp=1'>Eject Pill Bottle \[[length(loaded_pill_bottle.contents)]/[loaded_pill_bottle.storage_slots]\]</A><BR><BR>"
+			dat += "<A href='byond://?src=\ref[src];ejectp=1'>Eject Pill Bottle \[[length(loaded_pill_bottle.contents)]/[loaded_pill_bottle.storage.storage_slots]\]</A><BR><BR>"
 		else
 			dat += "No pill bottle inserted.<BR><BR>"
 		if(!R.total_volume)

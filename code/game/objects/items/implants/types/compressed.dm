@@ -82,6 +82,6 @@
 			H.u_equip(A)
 		else if(istype(A.loc, /obj/item/storage))
 			var/obj/item/storage/S = A.loc
-			S.remove_from_storage(A)
+			S.storage.remove_from_storage(A)
 		A.loc.contents.Remove(A)
 		update()

@@ -278,7 +278,7 @@ if(isnull(SLOT)) \
 		if(SLOT_ID_IN_BACKPACK)
 			if(isnotnull(back) && istype(back, /obj/item/storage/backpack))
 				var/obj/item/storage/backpack/B = back
-				if(length(B.contents) < B.storage_slots && W.w_class <= B.max_w_class)
+				if(length(B.contents) < B.storage.storage_slots && W.w_class <= B.storage.max_w_class)
 					W.forceMove(B)
 					. = TRUE
 

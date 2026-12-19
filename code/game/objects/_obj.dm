@@ -10,6 +10,8 @@
 	// Associative list of the materials this object recycles into. list(/decl/material/* = 500) etc.
 	var/alist/matter_amounts
 
+	var/datum/storage/storage // Lets this hold items if it's set.
+
 	var/reliability = 100	//Used by SOME devices to determine how reliable they are.
 	var/crit_fail = FALSE
 	var/throwforce = 1

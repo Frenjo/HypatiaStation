@@ -35,7 +35,7 @@
 			return 0
 
 		if(over_object == user && Adjacent(user)) // this must come before the screen objects only block
-			open(user)
+			storage.open(user)
 			return 0
 
 		if(!(istype(over_object, /atom/movable/screen)))
@@ -75,12 +75,12 @@
 
 	add_fingerprint(user)
 	if(master_item.loc == user)
-		open(user)
+		storage.open(user)
 		return 0
 
 	for(var/mob/M in range(1, master_item.loc))
-		if(M.s_active == src)
-			close(M)
+		if(M.s_active == storage)
+			storage.close(M)
 	return 1
 
 /obj/item/storage/internal/Adjacent(atom/neighbor)

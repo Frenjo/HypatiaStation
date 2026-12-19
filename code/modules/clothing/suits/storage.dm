@@ -4,9 +4,9 @@
 /obj/item/clothing/suit/storage/initialise()
 	. = ..()
 	pockets = new /obj/item/storage/internal(src)
-	pockets.storage_slots = 2	//two slots
-	pockets.max_w_class = 2		//fit only pocket sized items
-	pockets.max_combined_w_class = 4
+	pockets.storage.storage_slots = 2	//two slots
+	pockets.storage.max_w_class = 2		//fit only pocket sized items
+	pockets.storage.max_combined_w_class = 4
 
 /obj/item/clothing/suit/storage/Destroy()
 	QDEL_NULL(pockets)

@@ -168,7 +168,7 @@
 	C.registered_user = src
 
 	var/obj/item/storage/wallet/W = new /obj/item/storage/wallet(src)
-	W.handle_item_insertion(C)
+	W.storage.handle_item_insertion(C)
 	spawn_money(rand(50, 150) * 10, W)
 	raider.equip_to_slot_or_del(W, SLOT_ID_ID_STORE)
 

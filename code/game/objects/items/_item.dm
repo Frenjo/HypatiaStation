@@ -138,7 +138,7 @@
 
 	if(istype(loc, /obj/item/storage))
 		var/obj/item/storage/S = loc
-		S.remove_from_storage(src)
+		S.storage.remove_from_storage(src)
 
 	throwing = THROW_NONE
 	if(loc == user)
@@ -159,7 +159,7 @@
 /obj/item/attack_paw(mob/user)
 	if(istype(src.loc, /obj/item/storage))
 		for(var/mob/M in range(1, src.loc))
-			if(M.s_active == src.loc)
+			if(M.s_active?.holder == src.loc)
 				if(M.client)
 					M.client.screen -= src
 	throwing = THROW_NONE
@@ -184,8 +184,8 @@
 /obj/item/attackby(obj/item/W, mob/user)
 	if(istype(W,/obj/item/storage))
 		var/obj/item/storage/S = W
-		if(S.use_to_pickup)
-			if(S.collection_mode) //Mode is set to collect all items on a tile and we clicked on a valid one.
+		if(S.storage.use_to_pickup)
+			if(S.storage.collection_mode) //Mode is set to collect all items on a tile and we clicked on a valid one.
 				if(isturf(src.loc))
 					var/list/rejections = list()
 					var/success = 0
@@ -194,12 +194,12 @@
 					for(var/obj/item/I in src.loc)
 						if(I.type in rejections) // To limit bag spamming: any given type only complains once
 							continue
-						if(!S.can_be_inserted(I))	// Note can_be_inserted still makes noise when the answer is no
+						if(!S.storage.can_be_inserted(I))	// Note can_be_inserted still makes noise when the answer is no
 							rejections += I.type	// therefore full bags are still a little spammy
 							failure = 1
 							continue
 						success = 1
-						S.handle_item_insertion(I, 1)	//The 1 stops the "You put the [src] into [S]" insertion message from being displayed.
+						S.storage.handle_item_insertion(I, 1)	//The 1 stops the "You put the [src] into [S]" insertion message from being displayed.
 					if(success && !failure)
 						to_chat(user, SPAN_NOTICE("You put everything in [S]."))
 					else if(success)
@@ -207,8 +207,8 @@
 					else
 						to_chat(user, SPAN_NOTICE("You fail to pick anything up with [S]."))
 
-			else if(S.can_be_inserted(src))
-				S.handle_item_insertion(src)
+			else if(S.storage.can_be_inserted(src))
+				S.storage.handle_item_insertion(src)
 
 	return
 
@@ -229,12 +229,12 @@
 /obj/item/proc/pickup(mob/user)
 	return
 
-// called when this item is removed from a storage item, which is passed on as S. The loc variable is already set to the new destination before this is called.
-/obj/item/proc/on_exit_storage(obj/item/storage/S)
+// called when this item is removed from storage, which is passed on as S. The loc variable is already set to the new destination before this is called.
+/obj/item/proc/on_exit_storage(datum/storage/S)
 	return
 
-// called when this item is added into a storage item, which is passed on as S. The loc variable is already set to the storage item.
-/obj/item/proc/on_enter_storage(obj/item/storage/S)
+// called when this item is added into storage, which is passed on as S. The loc variable is already set to the storage item.
+/obj/item/proc/on_enter_storage(datum/storage/S)
 	return
 
 // called when "found" in pockets and storage items. Returns 1 if the search should end.
@@ -436,7 +436,7 @@
 			if(SLOT_ID_IN_BACKPACK)
 				if(isnotnull(H.back) && (istype(H.back, /obj/item/storage/backpack) || istype(H.back, /obj/item/storage/satchel)))
 					var/obj/item/storage/store = H.back
-					if(length(store.contents) < store.storage_slots && w_class <= store.max_w_class)
+					if(length(store.contents) < store.storage.storage_slots && w_class <= store.storage.max_w_class)
 						return TRUE
 				return FALSE
 		return FALSE //Unsupported slot

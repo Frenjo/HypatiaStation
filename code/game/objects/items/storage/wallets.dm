@@ -27,6 +27,8 @@
 	)
 	slot_flags = SLOT_ID
 
+	storage_type = /datum/storage/wallet
+
 	var/obj/item/card/id/front_id = null
 
 /obj/item/storage/wallet/random/New()
@@ -46,6 +48,7 @@
 	var/item2_type = prob(50) ? pick(cash_types) : null
 	var/item3_type = pick(coin_types)
 
+	starts_with = list()
 	if(isnotnull(item1_type))
 		starts_with.Add(item1_type)
 	if(isnotnull(item2_type))
@@ -53,22 +56,6 @@
 	if(isnotnull(item3_type))
 		starts_with.Add(item3_type)
 	. = ..()
-
-/obj/item/storage/wallet/remove_from_storage(obj/item/W, atom/new_location)
-	. = ..(W, new_location)
-	if(.)
-		if(W == front_id)
-			front_id = null
-			name = initial(name)
-			update_icon()
-
-/obj/item/storage/wallet/handle_item_insertion(obj/item/W, prevent_warning = 0)
-	. = ..(W, prevent_warning)
-	if(.)
-		if(!front_id && istype(W, /obj/item/card/id))
-			front_id = W
-			name = "[name] ([front_id])"
-			update_icon()
 
 /obj/item/storage/wallet/update_icon()
 	if(front_id)

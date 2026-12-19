@@ -17,6 +17,8 @@
 	icon = 'icons/obj/items/food.dmi'
 	icon_state = "donutbox6"
 
+	storage_type = /datum/storage/fancy
+
 	var/icon_type = "donut"
 
 /obj/item/storage/fancy/New()
@@ -141,6 +143,8 @@
 	can_hold = list(/obj/item/clothing/mask/cigarette)
 	icon_type = "cigarette"
 
+	storage_type = /datum/storage/fancy/cigarettes
+
 /obj/item/storage/fancy/cigarettes/New()
 	..()
 	SET_ATOM_FLAGS(src, ATOM_FLAG_NO_REACT)
@@ -155,13 +159,6 @@
 /obj/item/storage/fancy/cigarettes/update_icon()
 	icon_state = "[initial(icon_state)][length(contents)]"
 	desc = "There are [length(contents)] cig\s left!"
-
-/obj/item/storage/fancy/cigarettes/remove_from_storage(obj/item/W, atom/new_location)
-	var/obj/item/clothing/mask/cigarette/C = W
-	if(!istype(C))
-		return // what
-	reagents.trans_to(C, (reagents.total_volume / length(contents)))
-	..()
 
 /obj/item/storage/fancy/cigarettes/attack(mob/living/carbon/M, mob/living/carbon/user)
 	if(!ismob(M))

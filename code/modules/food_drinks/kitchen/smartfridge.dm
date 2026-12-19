@@ -150,7 +150,7 @@
 				if(length(contents) >= max_n_of_items)
 					to_chat(user, SPAN_NOTICE("\The [src] is full."))
 					return TRUE
-				P.remove_from_storage(G, src)
+				P.storage.remove_from_storage(G, src)
 				if(item_quants[G.name])
 					item_quants[G.name]++
 				else
