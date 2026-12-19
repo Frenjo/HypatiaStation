@@ -85,11 +85,8 @@
 	update()
 
 /obj/machinery/power/apc/Destroy()
-	if(malfai && operating)
-		if(IS_GAME_MODE(/datum/game_mode/malfunction))
-			if(isstationlevel(src.z))
-				var/datum/game_mode/malfunction/malf = global.PCticker.mode
-				malf.apcs--
+	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	malf_role.hacked_apcs.Remove(src)
 
 	area.apc = null
 	for(var/channel in area.power_channels)
@@ -170,7 +167,7 @@
 	else if(topic.has("malfhack") && (get_malf_status(user) == 1))
 		var/mob/living/silicon/ai/malf_ai = user
 		if(malf_ai.malfhacking)
-			to_chat(malfai, SPAN_WARNING("You are already hacking an APC."))
+			to_chat(malf_ai, SPAN_WARNING("You are already hacking an APC."))
 			return TRUE
 		to_chat(malf_ai, SPAN_INFO("Beginning override of APC systems. This takes some time, and you cannot perform other actions during the process."))
 		malf_ai.malfhack = src
@@ -180,11 +177,8 @@
 				malf_ai.malfhack = null
 				malf_ai.malfhacking = FALSE
 				locked = TRUE
-				if(IS_GAME_MODE(/datum/game_mode/malfunction))
-					if(isstationlevel(z))
-						var/datum/game_mode/malfunction/malf = global.PCticker.mode
-						malf.apcs++
-				malfai = malf_ai
+				malfai = malf_ai.parent || malf_ai // AIs inside of an APC hack on behalf of their core.
+				update_hacked_status()
 				to_chat(malf_ai, SPAN_INFO("Hack complete. The APC is now under your exclusive control."))
 				update_icon()
 

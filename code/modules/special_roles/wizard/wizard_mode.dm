@@ -51,15 +51,8 @@
 	if(CONFIG_GET(/decl/configuration_entry/continous_rounds))
 		return ..()
 
-	var/wizards_alive = 0
-	for_no_type_check(var/datum/mind/wizard, get_antagonists(/decl/special_role/wizard))
-		if(!iscarbon(wizard.current))
-			continue
-		if(wizard.current.stat == DEAD)
-			continue
-		wizards_alive++
-
-	if(wizards_alive)
+	var/decl/special_role/wizard/wizard_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(wizard_role.is_anybody_alive())
 		return ..()
 	else
 		finished = 1

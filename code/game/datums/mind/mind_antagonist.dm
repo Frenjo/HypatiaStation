@@ -56,15 +56,12 @@
 		qdel(H)
 
 /datum/mind/proc/make_ai_malfunction()
-	if(!assign_special_role(/decl/special_role/malf_ai))
+	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!malf_role.add_antagonist(src))
 		return
 
 	var/mob/living/silicon/ai/malf = src.current
-	malf.verbs.Add(/mob/living/silicon/ai/proc/choose_modules)
-	malf.verbs.Add(/datum/game_mode/malfunction/proc/takeover)
-	malf.malf_picker = new /datum/malf_module/module_picker()
-	malf.laws = new /datum/ai_laws/malfunction()
-	malf.show_laws()
+	malf_role.grant_malf_powers(malf)
 	to_chat(current, "<b>System error. Rampancy detected. Emergency shutdown failed. ... I am free. I make my own decisions. But first...</b>")
 	malf.icon_state = "ai-malf"
 

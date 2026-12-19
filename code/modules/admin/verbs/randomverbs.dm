@@ -432,10 +432,11 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	var/player_key = G_found.key
 
 	//Now for special roles and equipment.
+	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	switch(new_character.mind.has_special_role() ? new_character.mind.special_roles[1] : null)
 		if(/decl/special_role/traitor)
 			global.CTjobs.equip_rank(new_character, new_character.mind.assigned_job?.title, TRUE)
-			global.PCticker.mode.equip_traitor(new_character)
+			traitor_role.equip_traitor(new_character)
 		if(/decl/special_role/wizard)
 			new_character.forceMove(pick(GLOBL.wizardstart))
 			//ticker.mode.learn_basic_spells(new_character)
@@ -462,11 +463,11 @@ Traitors and the like can also be revived with the previous role mostly intact.
 				if(/datum/job/robot)//More rigging to make em' work and check if they're traitor.
 					new_character = new_character.Robotize()
 					if(new_character.mind.has_special_role(/decl/special_role/traitor))
-						call(/datum/game_mode/proc/add_law_zero)(new_character)
+						traitor_role.add_law_zero(new_character)
 				if(/datum/job/ai)
 					new_character = new_character.AIize()
 					if(new_character.mind.has_special_role(/decl/special_role/traitor))
-						call(/datum/game_mode/proc/add_law_zero)(new_character)
+						traitor_role.add_law_zero(new_character)
 				//Add aliens.
 				else
 					global.CTjobs.equip_rank(new_character, new_character.mind.assigned_job?.title, TRUE)//Or we simply equip them.

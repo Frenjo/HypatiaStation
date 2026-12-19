@@ -79,13 +79,6 @@
 	return ..()
 
 
-/datum/game_mode/proc/is_operatives_are_dead()
-	for_no_type_check(var/datum/mind/operative_mind, get_antagonists(/decl/special_role/operative))
-		if(isnotnull(operative_mind.current) && operative_mind.current.stat != DEAD)
-			return 0
-	return 1
-
-
 /datum/game_mode/nuclear/declare_completion()
 	if(CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		return
@@ -96,7 +89,8 @@
 			disk_rescued = 0
 			break
 	var/crew_evacuated = global.PCemergency.returned()
-	//var/operatives_are_dead = is_operatives_are_dead()
+	var/decl/special_role/operative/operative_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	var/operatives_are_dead = !operative_role.is_anybody_alive()
 
 
 	//nukes_left
@@ -124,7 +118,7 @@
 		to_world("<FONT size = 3><B>[syndicate_name()] operatives have earned a Darwin Award!</B></FONT>")
 		to_world("<B>[syndicate_name()] operatives blew up something that wasn't [station_name()] and got caught in the explosion.</B> Next time, don't lose the disk!")
 
-	else if(disk_rescued && is_operatives_are_dead())
+	else if(disk_rescued && operatives_are_dead)
 		feedback_set_details("round_end_result", "loss - evacuation - disk secured - syndi team dead")
 		to_world("<FONT size = 3><B>Crew Major Victory!</B></FONT>")
 		to_world("<B>The Research Staff have saved the disk and killed the [syndicate_name()] Operatives</B>")
@@ -134,7 +128,7 @@
 		to_world("<FONT size = 3><B>Crew Major Victory</B></FONT>")
 		to_world("<B>The Research Staff have saved the disk and stopped the [syndicate_name()] Operatives!</B>")
 
-	else if(!disk_rescued && is_operatives_are_dead())
+	else if(!disk_rescued && operatives_are_dead)
 		feedback_set_details("round_end_result", "loss - evacuation - disk not secured")
 		to_world("<FONT size = 3><B>Syndicate Minor Victory!</B></FONT>")
 		to_world("<B>The Research Staff failed to secure the authentication disk but did manage to kill most of the [syndicate_name()] Operatives!</B>")

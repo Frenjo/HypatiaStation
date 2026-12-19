@@ -28,9 +28,10 @@
 
 /datum/game_mode/revolution/rp_revolution/post_setup()
 	. = ..()
+	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	for_no_type_check(var/datum/mind/rev_mind, get_antagonists(/decl/special_role/revolutionary/head))
 		rev_mind.current.verbs += /mob/living/carbon/human/proc/RevConvert
-		equip_traitor(rev_mind.current, 1) //changing how revs get assigned their uplink so they can get PDA uplinks. --NEO
+		traitor_role.equip_traitor(rev_mind.current, TRUE) //changing how revs get assigned their uplink so they can get PDA uplinks. --NEO
 
 ///////////////////////////
 //Announces the game type//

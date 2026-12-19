@@ -25,6 +25,13 @@
 		forge_wizard_objectives(wizard)
 	greet_wizard(wizard)
 
+/decl/special_role/wizard/on_removal(datum/mind/wizard)
+	. = ..()
+	wizard.current?.spellremove()
+
+/decl/special_role/wizard/is_alive(datum/mind/wizard)
+	return iscarbon(wizard.current) && ..()
+
 /decl/special_role/wizard/can_succeed(datum/mind/wizard)
 	return isnotnull(wizard.current) && wizard.current.stat != DEAD
 

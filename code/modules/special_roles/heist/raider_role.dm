@@ -21,11 +21,26 @@
 	cortical_stacks.Remove(raider)
 
 /decl/special_role/raider/get_fate(datum/mind/raider)
-	if(IS_GAME_MODE(/datum/game_mode/heist) && (raider in cortical_stacks))
-		var/obj/stack = cortical_stacks[raider]
-		if(GET_AREA(stack) != locate(/area/shuttle/vox/start))
-			return "left behind"
+	if((raider in cortical_stacks) && !is_safe(raider))
+		return "left behind"
 	return ..()
+
+/decl/special_role/raider/is_alive(datum/mind/raider)
+	return ishuman(raider.current) && ..()
+
+// Returns TRUE if the provided raider's cortical stack has made it back to their ship, whether they're alive or not.
+/decl/special_role/raider/proc/is_safe(datum/mind/raider)
+	return GET_AREA(cortical_stacks[raider]) == locate(/area/shuttle/vox/start)
+
+// Returns TRUE if none of the raiders have been left behind.
+/decl/special_role/raider/proc/is_everybody_safe()
+	if(!length(cortical_stacks))
+		return FALSE
+
+	for_no_type_check(var/datum/mind/raider, cortical_stacks)
+		if(!is_safe(raider))
+			return FALSE
+	return TRUE
 
 // Tracks the cortical stack of the provided raider, replacing any that they had before.
 /decl/special_role/raider/proc/register_cortical_stack(mob/living/carbon/human/raider)

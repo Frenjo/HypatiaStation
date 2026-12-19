@@ -44,24 +44,6 @@ VOX HEIST ROUNDTYPE
 	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	raider_role.setup_pending()
 
-/datum/game_mode/heist/proc/is_raider_crew_safe()
-	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	if(!length(raider_role.cortical_stacks))
-		return 0
-
-	for_no_type_check(var/datum/mind/raider, raider_role.cortical_stacks)
-		var/obj/stack = raider_role.cortical_stacks[raider]
-		if(GET_AREA(stack) != locate(/area/shuttle/vox/start))
-			return 0
-	return 1
-
-/datum/game_mode/heist/proc/is_raider_crew_alive()
-	for_no_type_check(var/datum/mind/raider, get_antagonists(/decl/special_role/raider))
-		if(raider.current)
-			if(ishuman(raider.current) && raider.current.stat != DEAD)
-				return 1
-	return 0
-
 /datum/game_mode/heist/declare_completion()
 	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/datum/objective/raid_objectives = raider_role.raider_objectives
@@ -92,12 +74,12 @@ VOX HEIST ROUNDTYPE
 		win_group = "Crew"
 
 	//Now we modify that result by the state of the vox crew.
-	if(!is_raider_crew_alive())
+	if(!raider_role.is_anybody_alive())
 		win_type = "Major"
 		win_group = "Crew"
 		win_msg += "<B>The Vox Raiders have been wiped out!</B>"
 
-	else if(!is_raider_crew_safe())
+	else if(!raider_role.is_everybody_safe())
 		if(win_group == "Crew" && win_type == "Minor")
 			win_type = "Major"
 
@@ -125,7 +107,8 @@ VOX HEIST ROUNDTYPE
 	..()
 
 /datum/game_mode/heist/check_finished()
+	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/datum/shuttle/multi_shuttle/vox_shuttle = global.PCshuttle.shuttles["Vox Skipjack"]
-	if(!is_raider_crew_alive() || vox_shuttle?.returned_home)
+	if(!raider_role.is_anybody_alive() || vox_shuttle?.returned_home)
 		return TRUE
 	return ..()

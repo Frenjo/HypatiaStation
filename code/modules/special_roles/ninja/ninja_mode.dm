@@ -53,14 +53,8 @@
 	if(CONFIG_GET(/decl/configuration_entry/continous_rounds))
 		return ..()
 
-	var/ninjas_alive = 0
-	for_no_type_check(var/datum/mind/ninja, get_antagonists(/decl/special_role/ninja))
-		if(!ishuman(ninja.current))
-			continue
-		if(ninja.current.stat == DEAD)
-			continue
-		ninjas_alive++
-	if(ninjas_alive)
+	var/decl/special_role/ninja/ninja_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(ninja_role.is_anybody_alive())
 		return ..()
 
 	finished = TRUE

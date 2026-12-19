@@ -336,6 +336,8 @@ PROCESS_DEF(ticker)
 		return 0
 
 	mode.process()
+	for_no_type_check(var/decl/special_role/role, GET_DECL_SUBTYPE_INSTANCES(/decl/special_role))
+		role.process_role()
 
 	var/mode_finished = mode.check_finished() || (global.PCemergency.returned() && global.PCemergency.evac)
 	if(!mode.explosion_in_progress && mode_finished)

@@ -218,7 +218,6 @@
 				if(has_special_role(/decl/special_role/revolutionary/head))
 					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a head revolutionary!</font>"))
 					remove_special_role(/decl/special_role/revolutionary/head)
-					current.verbs.Remove(/mob/living/carbon/human/proc/RevConvert)
 				log_admin("[key_name_admin(user)] has de-rev'ed [current].")
 
 			if("rev")
@@ -276,7 +275,8 @@
 				qdel(flash)
 				take_uplink()
 				var/fail = FALSE
-				fail |= !global.PCticker.mode.equip_traitor(current, 1)
+				var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				fail |= !traitor_role.equip_traitor(current, TRUE)
 				fail |= !head_role.equip_leader(current)
 				if(fail)
 					to_chat(user, SPAN_WARNING("Re-equipping revolutionary goes wrong!"))
@@ -324,7 +324,6 @@
 			if("clear")
 				if(has_special_role(/decl/special_role/wizard))
 					remove_special_role(/decl/special_role/wizard)
-					current.spellremove(current, CONFIG_GET(/decl/configuration_entry/feature_object_spell_system) ? "object": "verb")
 					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a wizard!</font>"))
 					log_admin("[key_name_admin(user)] has de-wizard'ed [current].")
 			if("wizard")
@@ -347,10 +346,6 @@
 			if("clear")
 				if(has_special_role(/decl/special_role/changeling))
 					remove_special_role(/decl/special_role/changeling)
-					current.remove_changeling_powers()
-					current.verbs.Remove(/datum/changeling/proc/EvolutionMenu)
-					if(isnotnull(changeling))
-						qdel(changeling)
 					to_chat(current, SPAN_DANGER("<font size=3>You grow weak and lose your powers! You are no longer a changeling and are stuck in your current form!</font>"))
 					log_admin("[key_name_admin(user)] has de-changeling'ed [current].")
 			if("changeling")
@@ -420,13 +415,9 @@
 		switch(topic.get_str("traitor"))
 			if("clear")
 				if(has_special_role(/decl/special_role/traitor))
-					remove_special_role(/decl/special_role/traitor)
 					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a traitor!</font>"))
+					remove_special_role(/decl/special_role/traitor)
 					log_admin("[key_name_admin(user)] has de-traitor'ed [current].")
-					if(isAI(current))
-						var/mob/living/silicon/ai/A = current
-						A.set_zeroth_law("")
-						A.show_laws()
 
 			if("traitor")
 				var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
@@ -495,26 +486,6 @@
 			if("unmalf")
 				if(has_special_role(/decl/special_role/malf_ai))
 					remove_special_role(/decl/special_role/malf_ai)
-
-					var/mob/living/silicon/ai/malf = src.current
-					malf.verbs.Remove(
-						/mob/living/silicon/ai/proc/choose_modules,
-						/datum/game_mode/malfunction/proc/takeover,
-						/datum/game_mode/malfunction/proc/ai_win,
-						/client/proc/fireproof_core,
-						/client/proc/upgrade_turrets,
-						/client/proc/disable_rcd,
-						/client/proc/overload_machine,
-						/client/proc/blackout,
-						/client/proc/interhack,
-						/client/proc/reactivate_camera
-					)
-
-					malf.laws = new /datum/ai_laws/nanotrasen()
-					qdel(malf.malf_picker)
-					malf.show_laws()
-					current.icon_state = "ai"
-
 					to_chat(current, SPAN_DANGER("<font size=3>You have been patched! You are no longer malfunctioning!</font>"))
 					log_admin("[key_name_admin(user)] has de-malf'ed [current].")
 
@@ -551,7 +522,8 @@
 					if(isnotnull(crystals))
 						suplink?.uses = crystals
 			if("uplink")
-				if(!global.PCticker.mode.equip_traitor(current, !has_special_role(/decl/special_role/traitor)))
+				var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(!traitor_role.equip_traitor(current, !has_special_role(/decl/special_role/traitor)))
 					to_chat(user, SPAN_WARNING("Equipping a Syndicate failed!"))
 
 	else if(topic.has("obj_announce"))

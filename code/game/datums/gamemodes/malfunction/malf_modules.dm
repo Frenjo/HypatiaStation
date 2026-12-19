@@ -153,12 +153,8 @@ rcd light flash thingy on matter drain
 		return
 	var/mob/living/silicon/ai/malf = usr
 
-	if(!IS_GAME_MODE(/datum/game_mode/malfunction))
-		return
-	var/datum/game_mode/malfunction/malfunction = global.PCticker.mode
-
 	malf.verbs.Remove(/client/proc/interhack)
-	malfunction.hack_intercept()
+	global.PCticker.mode.intercept_hacked = TRUE
 
 /*
  * Reactivate Camera

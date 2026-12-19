@@ -80,6 +80,21 @@
 	if(isliving(body)) // Minds can still be in the lobby.
 		BITSET(body.hud_updateflag, SPECIALROLE_HUD)
 
+// Called regularly while the round is being played, whether or not anybody has this special role.
+/decl/special_role/proc/process_role()
+	return
+
+// Returns TRUE if the provided mind's body is still alive and able to act as this special role.
+/decl/special_role/proc/is_alive(datum/mind/antagonist)
+	return isnotnull(antagonist.current) && antagonist.current.stat != DEAD
+
+// Returns TRUE if at least one person with this special role is still alive.
+/decl/special_role/proc/is_anybody_alive()
+	for_no_type_check(var/datum/mind/antagonist, current_antagonists)
+		if(is_alive(antagonist))
+			return TRUE
+	return FALSE
+
 // Returns TRUE if the provided mind has this special role, or has been chosen to get it.
 /decl/special_role/proc/is_chosen(datum/mind/candidate)
 	return (candidate in current_antagonists) || (candidate in pending_antagonists)

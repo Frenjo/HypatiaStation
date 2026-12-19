@@ -54,10 +54,9 @@
 
 	stat("Intent:", "[a_intent]")
 	stat("Move Mode:", "[move_intent.name]")
-	if(IS_GAME_MODE(/datum/game_mode/malfunction))
-		var/datum/game_mode/malfunction/malf = global.PCticker.mode
-		if(malf.malf_mode_declared)
-			stat(null, "Time left: [max(malf.AI_win_timeleft / (malf.apcs / 3), 0)]")
+	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(malf_role.takeover_declared)
+		stat(null, "Time left: [malf_role.get_takeover_time()]")
 	if(global.PCemergency)
 		var/timeleft
 		if(global.PCemergency.online())

@@ -259,13 +259,9 @@
 	return cur_state //leave unchanged
 
 /obj/machinery/power/apc/proc/set_broken()
-	if(malfai && operating)
-		if(IS_GAME_MODE(/datum/game_mode/malfunction))
-			if(isstationlevel(src.z))
-				var/datum/game_mode/malfunction/malf = global.PCticker.mode
-				malf.apcs--
 	stat |= BROKEN
 	operating = 0
+	update_hacked_status()
 	if(occupant)
 		malfvacate(1)
 	update_icon()
@@ -273,11 +269,6 @@
 
 /obj/machinery/power/apc/proc/toggle_breaker()
 	operating = !operating
-	if(malfai)
-		if(IS_GAME_MODE(/datum/game_mode/malfunction))
-			if(isstationlevel(src.z))
-				var/datum/game_mode/malfunction/malf = global.PCticker.mode
-				operating ? malf.apcs++ : malf.apcs--
-
+	update_hacked_status()
 	src.update()
 	update_icon()

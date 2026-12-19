@@ -25,6 +25,13 @@
 		forge_changeling_objectives(changeling)
 	greet_changeling(changeling)
 
+/decl/special_role/changeling/on_removal(datum/mind/changeling)
+	. = ..()
+	if(isnotnull(changeling.current))
+		changeling.current.remove_changeling_powers(changeling.changeling)
+		changeling.current.verbs.Remove(/datum/changeling/proc/EvolutionMenu)
+	QDEL_NULL(changeling.changeling)
+
 /decl/special_role/changeling/on_body_transfer(datum/mind/changeling, mob/living/old_body, mob/living/new_body)
 	. = ..()
 	if(isnull(changeling.changeling))

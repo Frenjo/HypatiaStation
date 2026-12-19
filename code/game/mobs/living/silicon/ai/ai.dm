@@ -134,12 +134,12 @@
 
 // displays the malf_ai information if the AI is the malf
 /mob/living/silicon/ai/show_malf_ai()
-	if(!IS_GAME_MODE(/datum/game_mode/malfunction))
-		var/datum/game_mode/malfunction/malf = global.PCticker.mode
-		for_no_type_check(var/datum/mind/malfai, get_antagonists(/decl/special_role/malf_ai))
-			if(mind == malfai) // are we the evil one?
-				if(malf.apcs >= 3)
-					stat(null, "Time until station control secured: [max(malf.AI_win_timeleft / (malf.apcs / 3), 0)] seconds.")
+	if(!mind?.has_special_role(/decl/special_role/malf_ai)) // are we the evil one?
+		return
+
+	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(length(malf_role.hacked_apcs) >= malf_role.apcs_needed)
+		stat(null, "Time until station control secured: [malf_role.get_takeover_time()] seconds.")
 
 /mob/living/silicon/ai/check_eye(mob/user)
 	if(isnull(current))

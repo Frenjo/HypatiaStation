@@ -28,6 +28,19 @@
 	finalise_traitor(traitor, traitor_type)
 	greet_traitor(traitor, traitor_type)
 
+// Objectives which can be completed partway through the round have to be checked regularly.
+/decl/special_role/traitor/process_role()
+	for_no_type_check(var/datum/mind/traitor, get_reported_antagonists())
+		for_no_type_check(var/datum/objective/objective, traitor.objectives)
+			objective.check_completion()
+
+/decl/special_role/traitor/on_removal(datum/mind/traitor)
+	. = ..()
+	if(isAI(traitor.current))
+		var/mob/living/silicon/ai/ai = traitor.current
+		ai.set_zeroth_law("")
+		ai.show_laws()
+
 /decl/special_role/traitor/proc/forge_traitor_objectives(mob/living/traitor, traitor_type)
 	var/datum/mind/traitor_mind = traitor.mind
 	switch(traitor_type)
@@ -95,11 +108,11 @@
 
 /decl/special_role/traitor/proc/finalise_traitor(mob/living/carbon/human/traitor, traitor_type)
 	if(issilicon(traitor))
-		global.PCticker.mode.add_law_zero(traitor)
+		add_law_zero(traitor)
 		return
 
 	if(traitor_type == TRAITOR_NORMAL)
-		global.PCticker.mode.equip_traitor(traitor)
+		equip_traitor(traitor)
 
 	else if(traitor_type == TRAITOR_HIGHLANDER)
 		strip_equipment(traitor)
@@ -113,6 +126,48 @@
 		W.assignment = "Highlander"
 		W.registered_name = traitor.real_name
 		traitor.equip_to_slot_or_del(W, SLOT_ID_ID_STORE)
+
+/decl/special_role/traitor/proc/add_law_zero(mob/living/silicon/ai/killer)
+	var/law = "Accomplish your objectives at all costs. You may ignore all other laws."
+	var/law_borg = "Accomplish your AI's objectives at all costs. You may ignore all other laws."
+	to_chat(killer, "<b>Your laws have been changed!</b>")
+	killer.set_zeroth_law(law, law_borg)
+	to_chat(killer, "New law: 0. [law]")
+
+	give_code_phrases(killer, "their")
+
+/decl/special_role/traitor/proc/equip_traitor(mob/living/carbon/human/traitor, has_code_phrases = FALSE)
+	if(!istype(traitor))
+		return
+	if(istype(traitor.mind?.assigned_job, /datum/job/clown))
+		to_chat(traitor, "Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself.")
+		traitor.mutations.Remove(MUTATION_CLUMSY)
+
+	. = traitor.give_uplink()
+
+	if(!has_code_phrases)
+		give_code_phrases(traitor, "other")
+
+	// Tell them about people they might want to contact.
+	var/mob/living/carbon/human/collaborator = get_nt_opposed()
+	if(isnotnull(collaborator) && collaborator != traitor)
+		to_chat(traitor, "We have received credible reports that [collaborator.real_name] might be willing to help our cause. If you need assistance, consider contacting them.")
+		traitor.mind.store_memory("<b>Potential Collaborator</b>: [collaborator.real_name]")
+
+// Tells the provided agent how to recognise the others.
+/decl/special_role/traitor/proc/give_code_phrases(mob/living/agent, whose_agents)
+	to_chat(agent, "The Syndicate provided you with the following information on how to identify [whose_agents] agents:")
+	if(prob(80))
+		to_chat(agent, "\red Code Phrase: \black [GLOBL.syndicate_code_phrase]")
+		agent.mind.store_memory("<b>Code Phrase</b>: [GLOBL.syndicate_code_phrase]")
+	else
+		to_chat(agent, "Unfortunately, the Syndicate did not provide you with a code phrase.")
+	if(prob(80))
+		to_chat(agent, "\red Code Response: \black [GLOBL.syndicate_code_response]")
+		agent.mind.store_memory("<b>Code Response</b>: [GLOBL.syndicate_code_response]")
+	else
+		to_chat(agent, "Unfortunately, the Syndicate did not provide you with a code response.")
+	to_chat(agent, "Use the code words in the order provided, during regular conversation, to identify other agents. Proceed with caution, however, as everyone is a potential foe.")
 
 /decl/special_role/traitor/proc/greet_traitor(mob/living/traitor, traitor_type)
 	switch(traitor_type)

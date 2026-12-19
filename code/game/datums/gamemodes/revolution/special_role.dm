@@ -104,6 +104,10 @@
 /decl/special_role/revolutionary/head/declare_report()
 	return
 
+/decl/special_role/revolutionary/head/on_removal(datum/mind/leader)
+	. = ..()
+	leader.current?.verbs.Remove(/mob/living/carbon/human/proc/RevConvert)
+
 // Gives the provided leader an objective for each living head of staff.
 /decl/special_role/revolutionary/head/proc/forge_mutiny_objectives(datum/mind/leader)
 	if(CONFIG_GET(/decl/configuration_entry/objectives_disabled))

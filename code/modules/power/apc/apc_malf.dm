@@ -12,6 +12,14 @@
 	else
 		return 0 // 0 = User is not a Malf AI
 
+// Updates whether this APC counts towards the malfunctioning AI's takeover.
+/obj/machinery/power/apc/proc/update_hacked_status()
+	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(isnotnull(malfai) && operating && !(stat & BROKEN) && isstationlevel(z))
+		malf_role.hacked_apcs |= src
+	else
+		malf_role.hacked_apcs.Remove(src)
+
 /obj/machinery/power/apc/proc/malfoccupy(mob/living/silicon/ai/malf)
 	if(!istype(malf))
 		return
@@ -33,7 +41,7 @@
 	if(malf.parent)
 		qdel(malf)
 	src.occupant.verbs += /mob/living/silicon/ai/proc/corereturn
-	src.occupant.verbs += /datum/game_mode/malfunction/proc/takeover
+	src.occupant.verbs += /mob/living/silicon/ai/proc/system_override
 	src.occupant.cancel_camera()
 
 /obj/machinery/power/apc/proc/malfvacate(forced)

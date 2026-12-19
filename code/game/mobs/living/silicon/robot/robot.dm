@@ -78,14 +78,12 @@
 // this function shows information about the malf_ai gameplay type in the status screen
 /mob/living/silicon/robot/show_malf_ai()
 	. = ..()
-	if(IS_GAME_MODE(/datum/game_mode/malfunction))
-		var/datum/game_mode/malfunction/malf = global.PCticker.mode
-		for_no_type_check(var/datum/mind/malfai, get_antagonists(/decl/special_role/malf_ai))
-			if(connected_ai?.mind == malfai)
-				if(malf.apcs >= 3)
-					stat(null, "Time until station control secured: [max(malf.AI_win_timeleft / (malf.apcs / 3), 0)] seconds")
-			else if(malf.malf_mode_declared)
-				stat(null, "Time left: [max(malf.AI_win_timeleft / (malf.apcs / 3), 0)]")
+	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(connected_ai?.mind?.has_special_role(/decl/special_role/malf_ai))
+		if(length(malf_role.hacked_apcs) >= malf_role.apcs_needed)
+			stat(null, "Time until station control secured: [malf_role.get_takeover_time()] seconds")
+	else if(malf_role.takeover_declared)
+		stat(null, "Time left: [malf_role.get_takeover_time()]")
 	return 0
 
 // update the status screen display
