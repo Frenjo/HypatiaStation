@@ -1,12 +1,12 @@
 //Let's get some REAL contraband stuff in here. Because come on, getting brigged for LIPSTICK is no fun.
 
 //Illicit drugs~
-/obj/item/storage/pill_bottle/happy
+/obj/item/pill_bottle/happy
 	name = "bottle of happy pills"
 	desc = "Highly illegal drug. When you want to see the rainbow."
 	starts_with = list(/obj/item/reagent_holder/pill/happy = 7)
 
-/obj/item/storage/pill_bottle/zoom
+/obj/item/pill_bottle/zoom
 	name = "bottle of zoom pills"
 	desc = "Highly illegal drug. Trade brain for speed."
 	starts_with = list(/obj/item/reagent_holder/pill/zoom = 7)

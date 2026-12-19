@@ -57,13 +57,13 @@
 /decl/hierarchy/outfit/job/cargo/mining
 	backpack_contents = list(
 		/obj/item/crowbar,
-		/obj/item/storage/bag/ore
+		/obj/item/bag/ore
 	)
 
 	pda_type = /obj/item/pda/shaftminer
 
-	backpack = /obj/item/storage/backpack/industrial
-	satchel_one = /obj/item/storage/satchel/eng
+	backpack = /obj/item/backpack/industrial
+	satchel_one = /obj/item/satchel/eng
 
 /*
  * Mining Foreman

@@ -9,7 +9,7 @@
 		/obj/item/flash,
 		/obj/item/fire_extinguisher/mini,
 		/obj/item/soap/nanotrasen,
-		/obj/item/storage/bag/trash,
+		/obj/item/bag/trash,
 		/obj/item/mop,
 		/obj/item/lightreplacer
 	)

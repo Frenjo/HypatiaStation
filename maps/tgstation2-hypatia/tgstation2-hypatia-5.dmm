@@ -4279,8 +4279,8 @@
 /area/external/mining_outpost/eva)
 "tW" = (
 /obj/structure/rack,
-/obj/item/storage/belt/archaeology,
-/obj/item/storage/belt/archaeology,
+/obj/item/belt/archaeology,
+/obj/item/belt/archaeology,
 /obj/machinery/atmospherics/mains_pipe/cap/hidden{
 	dir = 4
 	},
@@ -4503,9 +4503,9 @@
 /area/external/mining_outpost/starboard_wing)
 "vi" = (
 /obj/structure/rack,
-/obj/item/storage/satchel,
+/obj/item/satchel,
 /obj/item/pickaxe,
-/obj/item/storage/belt/utility,
+/obj/item/belt/utility,
 /obj/effect/decal/floor/coloured/brown{
 	dir = 1
 	},
@@ -5889,7 +5889,7 @@
 /area/external/mining_outpost/gutlunch_farm)
 "AU" = (
 /obj/structure/table,
-/obj/item/storage/satchel,
+/obj/item/satchel,
 /obj/item/clothing/glasses/meson,
 /obj/machinery/light/small{
 	dir = 8
@@ -8412,7 +8412,7 @@
 	pixel_y = 5
 	},
 /obj/item/stack/sheet/glass,
-/obj/item/storage/belt/utility{
+/obj/item/belt/utility{
 	pixel_x = 3;
 	pixel_y = 3
 	},

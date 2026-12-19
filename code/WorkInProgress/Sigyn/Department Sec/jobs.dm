@@ -68,7 +68,7 @@ proc/assign_sec_to_department(var/mob/living/carbon/human/H)
 
 	equip(var/mob/living/carbon/human/H)
 		if(!H)	return 0
-		if(H.backbag == 2) H.equip_to_slot_or_del(new /obj/item/storage/backpack/security(H), SLOT_ID_BACK)
+		if(H.backbag == 2) H.equip_to_slot_or_del(new /obj/item/backpack/security(H), SLOT_ID_BACK)
 		if(H.backbag == 3) H.equip_to_slot_or_del(new /obj/item/storage/satchel_sec(H), SLOT_ID_BACK)
 		assign_sec_to_department(H)
 		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/jackboots(H), SLOT_ID_SHOES)

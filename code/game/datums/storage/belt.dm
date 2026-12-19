@@ -26,7 +26,7 @@
 		/obj/item/reagent_holder/pill,
 		/obj/item/reagent_holder/syringe,
 //		/obj/item/reagent_holder/glass/dispenser, // I don't know what this one would map to in current code.
-		/obj/item/storage/pill_bottle,
+		/obj/item/pill_bottle,
 		/obj/item/stack/medical,
 		/obj/item/flashlight/pen,
 		/obj/item/clothing/mask/surgical,

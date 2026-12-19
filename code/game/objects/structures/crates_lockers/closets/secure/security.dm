@@ -30,9 +30,9 @@
 
 /obj/structure/closet/secure/captains/New()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack/captain)
+		starts_with.Add(/obj/item/backpack/captain)
 	else
-		starts_with.Add(/obj/item/storage/satchel/cap)
+		starts_with.Add(/obj/item/satchel/cap)
 	. = ..()
 
 /*
@@ -117,7 +117,7 @@
 		/obj/item/storage/lockbox/mindshield,
 		/obj/item/storage/lockbox/loyalty,
 		/obj/item/storage/box/flashbangs,
-		/obj/item/storage/belt/security,
+		/obj/item/belt/security,
 		/obj/item/flash,
 		/obj/item/melee/baton,
 		/obj/item/gun/energy/gun,
@@ -127,9 +127,9 @@
 
 /obj/structure/closet/secure/hos/New()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack/security)
+		starts_with.Add(/obj/item/backpack/security)
 	else
-		starts_with.Add(/obj/item/storage/satchel/sec)
+		starts_with.Add(/obj/item/satchel/sec)
 	. = ..()
 
 /*
@@ -156,7 +156,7 @@
 		/obj/item/clothing/glasses/sunglasses/sechud,
 		/obj/item/taperoll/police,
 		/obj/item/storage/box/flashbangs,
-		/obj/item/storage/belt/security,
+		/obj/item/belt/security,
 		/obj/item/reagent_holder/spray/pepper,
 		/obj/item/melee/baton,
 		/obj/item/gun/energy/taser,
@@ -165,9 +165,9 @@
 
 /obj/structure/closet/secure/warden/New()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack/security)
+		starts_with.Add(/obj/item/backpack/security)
 	else
-		starts_with.Add(/obj/item/storage/satchel/sec)
+		starts_with.Add(/obj/item/satchel/sec)
 	. = ..()
 
 /*
@@ -188,7 +188,7 @@
 		/obj/item/clothing/head/helmet,
 	//	/obj/item/cartridge/security,
 		/obj/item/radio/headset/sec,
-		/obj/item/storage/belt/security,
+		/obj/item/belt/security,
 		/obj/item/flash,
 		/obj/item/reagent_holder/spray/pepper,
 		/obj/item/grenade/flashbang,
@@ -205,9 +205,9 @@
 
 /obj/structure/closet/secure/security/New()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack/security)
+		starts_with.Add(/obj/item/backpack/security)
 	else
-		starts_with.Add(/obj/item/storage/satchel/sec)
+		starts_with.Add(/obj/item/satchel/sec)
 	. = ..()
 
 /obj/structure/closet/secure/security/cargo/New()

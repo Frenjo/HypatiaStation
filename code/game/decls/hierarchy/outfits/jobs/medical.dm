@@ -8,8 +8,8 @@
 
 	pda_type = /obj/item/pda/medical
 
-	backpack = /obj/item/storage/backpack/medic
-	satchel_one = /obj/item/storage/satchel/med
+	backpack = /obj/item/backpack/medic
+	satchel_one = /obj/item/satchel/med
 
 /*
  * Chief Medical Officer
@@ -88,7 +88,7 @@
 
 	pda_type = /obj/item/pda/chemist
 
-	satchel_one = /obj/item/storage/satchel/chem
+	satchel_one = /obj/item/satchel/chem
 
 /*
  * Virologist
@@ -105,7 +105,7 @@
 
 	pda_type = /obj/item/pda/viro
 
-	satchel_one = /obj/item/storage/satchel/vir
+	satchel_one = /obj/item/satchel/vir
 
 /*
  * Psychiatrist

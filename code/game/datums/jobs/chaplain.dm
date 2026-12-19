@@ -25,7 +25,7 @@
 	if(!ask_questions)
 		return
 
-	var/obj/item/storage/bible/B = locate(/obj/item/storage/bible) in H
+	var/obj/item/bible/B = locate(/obj/item/bible) in H
 	if(isnull(B))
 		return
 

@@ -71,7 +71,7 @@
 	req_one_access = list(ACCESS_MEDICAL, ACCESS_CHEMISTRY)
 
 /obj/machinery/smartfridge/secure/medbay/accept_check(obj/item/O)
-	return istype(O, /obj/item/reagent_holder/glass) || istype(O, /obj/item/storage/pill_bottle) || istype(O, /obj/item/reagent_holder/pill)
+	return istype(O, /obj/item/reagent_holder/glass) || istype(O, /obj/item/pill_bottle) || istype(O, /obj/item/reagent_holder/pill)
 
 /obj/machinery/smartfridge/secure/virology
 	name = "refrigerated virus storage"
@@ -89,7 +89,7 @@
 	desc = "A refrigerated storage unit for medicine and chemical storage."
 
 /obj/machinery/smartfridge/chemistry/accept_check(obj/item/O)
-	return istype(O, /obj/item/storage/pill_bottle) || istype(O, /obj/item/reagent_holder)
+	return istype(O, /obj/item/pill_bottle) || istype(O, /obj/item/reagent_holder)
 
 /obj/machinery/smartfridge/chemistry/virology
 	name = "smart virus storage"
@@ -142,8 +142,8 @@
 		updateUsrDialog()
 		return TRUE
 
-	if(istype(I, /obj/item/storage/bag/plants))
-		var/obj/item/storage/bag/plants/P = I
+	if(istype(I, /obj/item/bag/plants))
+		var/obj/item/bag/plants/P = I
 		var/plants_loaded = 0
 		for(var/obj/G in P.contents)
 			if(accept_check(G))

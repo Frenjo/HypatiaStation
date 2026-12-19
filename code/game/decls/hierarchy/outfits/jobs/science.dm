@@ -2,7 +2,7 @@
  * Science
  */
 /decl/hierarchy/outfit/job/science
-	satchel_one = /obj/item/storage/satchel/tox
+	satchel_one = /obj/item/satchel/tox
 
 /*
  * Research Director
@@ -70,5 +70,5 @@
 
 	pda_type = /obj/item/pda/roboticist
 
-	backpack = /obj/item/storage/backpack
-	satchel_one = /obj/item/storage/satchel/norm
+	backpack = /obj/item/backpack
+	satchel_one = /obj/item/satchel/norm

@@ -9,7 +9,7 @@
 
 	//copypaste sorry
 	var/amount_per_transfer_from_this = 5 //shit I dunno, adding this so syringes stop runtime erroring. --NeoFite
-	var/obj/item/storage/bag/trash/mybag	= null
+	var/obj/item/bag/trash/mybag	= null
 	var/obj/item/mop/mymop = null
 	var/obj/item/reagent_holder/spray/myspray = null
 	var/obj/item/lightreplacer/myreplacer = null
@@ -33,7 +33,7 @@
 	//everything else is visible, so doesn't need to be mentioned
 
 /obj/structure/janitorialcart/attackby(obj/item/I, mob/user)
-	if(istype(I, /obj/item/storage/bag/trash) && isnull(mybag))
+	if(istype(I, /obj/item/bag/trash) && isnull(mybag))
 		user.drop_item()
 		mybag = I
 		I.forceMove(src)
@@ -180,7 +180,7 @@
 
 	//copypaste sorry
 	var/amount_per_transfer_from_this = 5 //shit I dunno, adding this so syringes stop runtime erroring. --NeoFite
-	var/obj/item/storage/bag/trash/mybag	= null
+	var/obj/item/bag/trash/mybag	= null
 	var/callme = "pimpin' ride"	//how do people refer to it?
 
 /obj/structure/stool/bed/chair/janicart/initialise()
@@ -204,7 +204,7 @@
 			to_chat(user, SPAN_NOTICE("This [callme] is out of water!"))
 	else if(istype(I, /obj/item/key))
 		to_chat(user, "Hold [I] in one of your hands while you drive this [callme].")
-	else if(istype(I, /obj/item/storage/bag/trash))
+	else if(istype(I, /obj/item/bag/trash))
 		to_chat(user, SPAN_NOTICE("You hook the trashbag onto the [callme]."))
 		user.drop_item()
 		I.forceMove(src)

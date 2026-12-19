@@ -25,8 +25,8 @@
 // item/attackby() properly, making this unnecessary
 
 /*/obj/item/stack/sheet/attackby(obj/item/W, mob/user)
-	if (istype(W, /obj/item/storage/bag/sheetsnatcher))
-		var/obj/item/storage/bag/sheetsnatcher/S = W
+	if (istype(W, /obj/item/bag/sheetsnatcher))
+		var/obj/item/bag/sheetsnatcher/S = W
 		if(!S.mode)
 			S.add(src,user)
 		else

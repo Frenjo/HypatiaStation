@@ -15,14 +15,16 @@
  */
 
 //  Generic non-item
-/obj/item/storage/bag
+/obj/item/bag
+	name = "bag"
+	icon = 'icons/obj/storage/storage.dmi'
 	storage_type = /datum/storage/bag
 	slot_flags = SLOT_BELT
 
 // -----------------------------
 //          Trash bag
 // -----------------------------
-/obj/item/storage/bag/trash
+/obj/item/bag/trash
 	name = "trash bag"
 	desc = "It's the heavy-duty black polymer kind. Time to take out the trash!"
 	icon = 'icons/obj/janitor.dmi'
@@ -32,7 +34,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	storage_type = /datum/storage/bag/trash
 
-/obj/item/storage/bag/trash/update_icon()
+/obj/item/bag/trash/update_icon()
 	if(!length(contents))
 		icon_state = "trashbag0"
 	else if(length(contents) < 12)
@@ -44,7 +46,7 @@
 // -----------------------------
 //        Plastic Bag
 // -----------------------------
-/obj/item/storage/bag/plasticbag
+/obj/item/bag/plasticbag
 	name = "plastic bag"
 	desc = "It's a very flimsy, very noisy alternative to a bag."
 	icon = 'icons/obj/items/trash.dmi'
@@ -57,7 +59,7 @@
 // -----------------------------
 //        Mining Satchel
 // -----------------------------
-/obj/item/storage/bag/ore
+/obj/item/bag/ore
 	name = "mining satchel"
 	desc = "This little bugger can be used to store and transport ores."
 	icon = 'icons/obj/mining.dmi'
@@ -68,7 +70,7 @@
 // -----------------------------
 //   Mining Satchel of Holding
 // -----------------------------
-/obj/item/storage/bag/ore/holding //miners, your messiah has arrived
+/obj/item/bag/ore/holding //miners, your messiah has arrived
 	name = "mining satchel of holding"
 	desc = "A revolution in convenience, this satchel allows for infinite ore storage. It's been outfitted with anti-malfunction safety measures."
 	icon_state = "satchel_bspace"
@@ -80,7 +82,7 @@
 // -----------------------------
 //          Plant bag
 // -----------------------------
-/obj/item/storage/bag/plants
+/obj/item/bag/plants
 	name = "plant bag"
 	icon = 'icons/obj/flora/hydroponics.dmi'
 	icon_state = "plantbag"
@@ -91,8 +93,8 @@
 //        Sheet Snatcher
 // -----------------------------
 // Because it stacks stacks, this doesn't operate normally.
-// However, making it a storage/bag allows us to reuse existing code in some places. -Sayu
-/obj/item/storage/bag/sheetsnatcher
+// However, making it a bag allows us to reuse existing code in some places. -Sayu
+/obj/item/bag/sheetsnatcher
 	name = "sheet snatcher"
 	desc = "A patented NanoTrasen storage system designed for any kind of mineral sheet."
 	icon = 'icons/obj/mining.dmi'
@@ -103,7 +105,7 @@
 // -----------------------------
 //    Sheet Snatcher (Robot)
 // -----------------------------
-/obj/item/storage/bag/sheetsnatcher/robot
+/obj/item/bag/sheetsnatcher/robot
 	name = "sheet snatcher 9000"
 	desc = ""
 	storage_type = /datum/storage/bag/sheet_snatcher/robot
@@ -111,7 +113,7 @@
 // -----------------------------
 //           Cash Bag
 // -----------------------------
-/obj/item/storage/bag/cash
+/obj/item/bag/cash
 	icon = 'icons/obj/storage/storage.dmi'
 	icon_state = "cashbag"
 	name = "cash bag"

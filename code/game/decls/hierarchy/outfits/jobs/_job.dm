@@ -15,9 +15,9 @@
 	pda_slot = SLOT_ID_BELT
 	pda_type = /obj/item/pda
 
-	var/backpack = /obj/item/storage/backpack
-	var/satchel_one = /obj/item/storage/satchel/norm
-	var/satchel_two = /obj/item/storage/satchel
+	var/backpack = /obj/item/backpack
+	var/satchel_one = /obj/item/satchel/norm
+	var/satchel_two = /obj/item/satchel
 
 /decl/hierarchy/outfit/job/pre_equip(mob/living/carbon/human/user)
 	. = ..()

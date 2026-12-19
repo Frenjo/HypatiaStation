@@ -78,9 +78,9 @@
 /decl/hierarchy/supply_pack/engineering/mechanical
 	name = "Mechanical maintenance crate"
 	contains = list(
-		/obj/item/storage/belt/utility/full,
-		/obj/item/storage/belt/utility/full,
-		/obj/item/storage/belt/utility/full,
+		/obj/item/belt/utility/full,
+		/obj/item/belt/utility/full,
+		/obj/item/belt/utility/full,
 		/obj/item/clothing/suit/storage/hazardvest,
 		/obj/item/clothing/suit/storage/hazardvest,
 		/obj/item/clothing/suit/storage/hazardvest,

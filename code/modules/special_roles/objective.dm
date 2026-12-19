@@ -507,7 +507,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 		/*"nuclear authentication disk" = /obj/item/disk/nuclear,*///Broken with the change to nuke disk making it respawn on z level change.
 		"nuclear gun" = /obj/item/gun/energy/gun/nuclear,
 		"diamond drill" = /obj/item/pickaxe/drill/diamond,
-		"bag of holding" = /obj/item/storage/backpack/holding,
+		"bag of holding" = /obj/item/backpack/holding,
 		"hyper-capacity cell" = /obj/item/cell/hyper,
 		"10 diamonds" = /obj/item/stack/sheet/diamond,
 		"50 gold bars" = /obj/item/stack/sheet/gold,

@@ -19,4 +19,4 @@
 
 	pda_type = /obj/item/pda/geneticist
 
-	satchel_one = /obj/item/storage/satchel/gen
+	satchel_one = /obj/item/satchel/gen

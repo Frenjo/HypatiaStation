@@ -72,14 +72,14 @@
 		/obj/item/clothing/shoes/white,
 	//	/obj/item/cartridge/medical,
 		/obj/item/radio/headset/med,
-		/obj/item/storage/belt/medical
+		/obj/item/belt/medical
 	)
 
 /obj/structure/closet/secure/medical/doctor/New()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack/medic)
+		starts_with.Add(/obj/item/backpack/medic)
 	else
-		starts_with.Add(/obj/item/storage/satchel/med)
+		starts_with.Add(/obj/item/satchel/med)
 
 	switch(pick("blue", "green", "purple"))
 		if("blue")
@@ -127,16 +127,16 @@
 		/obj/item/clothing/gloves/latex,
 		/obj/item/clothing/shoes/brown,
 		/obj/item/radio/headset/heads/cmo,
-		/obj/item/storage/belt/medical,
+		/obj/item/belt/medical,
 		/obj/item/flash,
 		/obj/item/reagent_holder/hypospray/preloaded
 	)
 
 /obj/structure/closet/secure/medical/cmo/New()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack/medic)
+		starts_with.Add(/obj/item/backpack/medic)
 	else
-		starts_with.Add(/obj/item/storage/satchel/med)
+		starts_with.Add(/obj/item/satchel/med)
 
 	switch(pick("blue", "green", "purple"))
 		if("blue")

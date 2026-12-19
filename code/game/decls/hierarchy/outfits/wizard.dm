@@ -3,7 +3,7 @@
  */
 /decl/hierarchy/outfit/wizard
 	uniform = /obj/item/clothing/under/lightpurple
-	back = /obj/item/storage/backpack
+	back = /obj/item/backpack
 
 	shoes = /obj/item/clothing/shoes/sandal
 

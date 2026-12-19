@@ -16,7 +16,7 @@
 	starts_with = list(
 		/obj/item/clothing/mask/breath,
 		/obj/item/tank/emergency/oxygen,
-		/obj/item/storage/pill_bottle/stokaline
+		/obj/item/pill_bottle/stokaline
 	)
 
 // Engineering survival kit with a bigger oxygen tank.
@@ -27,7 +27,7 @@
 	starts_with = list(
 		/obj/item/clothing/mask/breath,
 		/obj/item/tank/emergency/oxygen/engi,
-		/obj/item/storage/pill_bottle/stokaline
+		/obj/item/pill_bottle/stokaline
 	)
 
 // Plasmalin survival kit with only a breath mask and an emergency wearable plasma tank.

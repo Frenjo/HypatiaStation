@@ -132,7 +132,7 @@ RSF
 		if(matter >= 1)
 			to_chat(user, SPAN_INFO("Dispensing Dice Pack..."))
 			playsound(src, 'sound/machines/click.ogg', 10, 1)
-			new /obj/item/storage/pill_bottle/dice(GET_TURF(A))
+			new /obj/item/pill_bottle/dice(GET_TURF(A))
 			if(isrobot(user))
 				var/mob/living/silicon/robot/engy = user
 				engy.cell.charge -= 200

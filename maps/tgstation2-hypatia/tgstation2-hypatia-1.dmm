@@ -9082,13 +9082,13 @@
 /area/turret_protected/ai_upload)
 "dhs" = (
 /obj/structure/rack,
-/obj/item/storage/belt/medical{
+/obj/item/belt/medical{
 	pixel_y = 2
 	},
-/obj/item/storage/belt/medical{
+/obj/item/belt/medical{
 	pixel_y = 2
 	},
-/obj/item/storage/belt/medical{
+/obj/item/belt/medical{
 	pixel_y = 2
 	},
 /obj/item/cane,
@@ -13379,7 +13379,7 @@
 /obj/item/clothing/gloves/white,
 /obj/item/clothing/head/beret,
 /obj/item/clothing/head/soft/mime,
-/obj/item/storage/satchel,
+/obj/item/satchel,
 /obj/item/cartridge/mime,
 /obj/item/toy/crayon/mime,
 /obj/structure/window/reinforced/tinted{
@@ -16836,7 +16836,7 @@
 /obj/item/stack/sheet/plastic{
 	amount = 50
 	},
-/obj/item/storage/belt/utility,
+/obj/item/belt/utility,
 /obj/item/clothing/gloves/latex,
 /obj/effect/decal/floor/coloured/light_purple{
 	dir = 1
@@ -28158,7 +28158,7 @@
 /obj/item/stack/sheet/gold{
 	pixel_y = 2
 	},
-/obj/item/storage/belt/champion,
+/obj/item/belt/champion,
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/station/command/vault)
@@ -32135,7 +32135,7 @@
 /area/station/crew/dormitories/cabin2)
 "lkV" = (
 /obj/structure/table,
-/obj/item/storage/belt/utility,
+/obj/item/belt/utility,
 /obj/machinery/air_alarm{
 	dir = 4;
 	name = "west bump";
@@ -34853,7 +34853,7 @@
 	pixel_x = 2;
 	pixel_y = 5
 	},
-/obj/item/storage/belt/utility,
+/obj/item/belt/utility,
 /obj/machinery/requests_console{
 	department = "Robotics";
 	departmentType = 2;
@@ -34864,7 +34864,7 @@
 	dir = 1;
 	on = 1
 	},
-/obj/item/storage/belt/utility,
+/obj/item/belt/utility,
 /obj/item/reagent_holder/glass/beaker/large,
 /obj/effect/decal/floor/coloured/light_red{
 	dir = 1
@@ -36689,7 +36689,7 @@
 /obj/item/clothing/shoes/clown_shoes,
 /obj/item/clothing/mask/gas/clown_hat,
 /obj/item/clothing/gloves/rainbow/clown,
-/obj/item/storage/backpack/clown,
+/obj/item/backpack/clown,
 /obj/item/cartridge/clown,
 /obj/item/toy/crayon/rainbow,
 /obj/item/coin/bananium,
@@ -40406,7 +40406,7 @@
 /obj/machinery/light_switch{
 	pixel_y = 24
 	},
-/obj/item/storage/belt/utility,
+/obj/item/belt/utility,
 /obj/effect/decal/floor/coloured/brown{
 	dir = 5
 	},
@@ -50617,11 +50617,11 @@
 /obj/item/storage/toolbox/mechanical{
 	pixel_y = 5
 	},
-/obj/item/storage/belt/utility,
+/obj/item/belt/utility,
 /obj/item/storage/toolbox/mechanical{
 	pixel_y = 5
 	},
-/obj/item/storage/belt/utility,
+/obj/item/belt/utility,
 /obj/structure/cable{
 	d1 = 4;
 	d2 = 8;
@@ -51740,7 +51740,7 @@
 	layer = 2.9
 	},
 /obj/item/tank/oxygen,
-/obj/item/storage/belt/utility,
+/obj/item/belt/utility,
 /obj/item/clothing/mask/breath,
 /turf/open/floor/plating/metal,
 /area/station/storage/emergency/starboard)
@@ -53993,11 +53993,11 @@
 	pixel_x = 4;
 	pixel_y = 4
 	},
-/obj/item/storage/pill_bottle/inaprovaline{
+/obj/item/pill_bottle/inaprovaline{
 	pixel_x = 5;
 	pixel_y = -2
 	},
-/obj/item/storage/pill_bottle/inaprovaline{
+/obj/item/pill_bottle/inaprovaline{
 	pixel_x = 5;
 	pixel_y = -2
 	},
@@ -56524,7 +56524,7 @@
 /area/station/maintenance/fore/port_central)
 "tPr" = (
 /obj/item/clothing/head/welding,
-/obj/item/storage/belt/utility,
+/obj/item/belt/utility,
 /obj/structure/table/reinforced{
 	icon_state = "table"
 	},

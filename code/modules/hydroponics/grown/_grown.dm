@@ -61,7 +61,7 @@
 /obj/item/reagent_holder/food/snacks/grown/proc/get_analyser_details()
 	return list()
 
-	/*if (istype(O, /obj/item/storage/bag/plants))
+	/*if (istype(O, /obj/item/bag/plants))
 		var/obj/item/plantbag/S = O
 		if (S.mode == 1)
 			for(var/obj/item/G in GET_TURF(src))
@@ -79,7 +79,7 @@
 				user << "\blue The plant bag is full."*/
 
 /*/obj/item/seeds/attackby(var/obj/item/O, var/mob/user)
-	if (istype(O, /obj/item/storage/bag/plants))
+	if (istype(O, /obj/item/bag/plants))
 		var/obj/item/plantbag/S = O
 		if (S.mode == 1)
 			for(var/obj/item/G in GET_TURF(src))

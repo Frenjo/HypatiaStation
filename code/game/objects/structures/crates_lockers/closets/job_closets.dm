@@ -50,7 +50,7 @@
 		/obj/item/caution,
 		/obj/item/caution,
 		/obj/item/lightreplacer,
-		/obj/item/storage/bag/trash,
+		/obj/item/bag/trash,
 		/obj/item/clothing/shoes/galoshes
 	)
 

@@ -26,7 +26,7 @@
 		/obj/item/clothing/gloves/black,
 		/obj/item/clothing/shoes/black,
 		/obj/item/gas_analyser,
-		/obj/item/storage/bag/ore,
+		/obj/item/bag/ore,
 		/obj/item/flashlight/lantern,
 		/obj/item/shovel,
 		/obj/item/pickaxe,
@@ -35,9 +35,9 @@
 
 /obj/structure/closet/secure/miner/initialise()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack/industrial)
+		starts_with.Add(/obj/item/backpack/industrial)
 	else
-		starts_with.Add(/obj/item/storage/satchel/eng)
+		starts_with.Add(/obj/item/satchel/eng)
 	. = ..()
 
 /*

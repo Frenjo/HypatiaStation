@@ -2,14 +2,14 @@
  * Engineering
  */
 /decl/hierarchy/outfit/job/engineering
-	belt = /obj/item/storage/belt/utility/full
+	belt = /obj/item/belt/utility/full
 
 	pda_slot = SLOT_ID_L_POCKET
 
 	l_ear = /obj/item/radio/headset/engi
 
-	backpack = /obj/item/storage/backpack/industrial
-	satchel_one = /obj/item/storage/satchel/eng
+	backpack = /obj/item/backpack/industrial
+	satchel_one = /obj/item/satchel/eng
 
 /*
  * Chief Engineer
@@ -50,11 +50,11 @@
 	name = "Atmospheric Technician"
 
 	uniform = /obj/item/clothing/under/rank/atmospheric_technician
-	belt = /obj/item/storage/belt/utility/atmostech
+	belt = /obj/item/belt/utility/atmostech
 
 	shoes = /obj/item/clothing/shoes/black
 
 	pda_type = /obj/item/pda/atmos
 
-	backpack = /obj/item/storage/backpack
-	satchel_one = /obj/item/storage/satchel/norm
+	backpack = /obj/item/backpack
+	satchel_one = /obj/item/satchel/norm

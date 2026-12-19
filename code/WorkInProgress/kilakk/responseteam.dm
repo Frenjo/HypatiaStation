@@ -227,7 +227,7 @@ var/global/admin_emergency_team = 0 // Used for admin-spawned response teams
 	equip_to_slot_or_del(new /obj/item/clothing/glasses/sunglasses/sechud(src), SLOT_ID_GLASSES)
 
 	// Backpack
-	equip_to_slot_or_del(new /obj/item/storage/backpack/security(src), SLOT_ID_BACK)
+	equip_to_slot_or_del(new /obj/item/backpack/security(src), SLOT_ID_BACK)
 
 	// Put stuff into their backpacks
 	equip_to_slot_or_del(new /obj/item/storage/box/engineer(src), SLOT_ID_IN_BACKPACK)

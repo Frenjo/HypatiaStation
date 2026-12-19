@@ -280,7 +280,7 @@
 				screenstate = 5
 			if("6")
 				if(!bibledelay)
-					var/obj/item/storage/bible/B = new /obj/item/storage/bible(src.loc)
+					var/obj/item/bible/B = new /obj/item/bible(src.loc)
 					if(isnotnull(GLOBL.religion.bible_icon_state) && isnotnull(GLOBL.religion.bible_item_state))
 						B.deity_name = GLOBL.religion.deity_name
 						B.name = GLOBL.religion.bible_name

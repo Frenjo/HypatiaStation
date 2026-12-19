@@ -1,4 +1,4 @@
-/obj/item/storage/belt/archaeology
+/obj/item/belt/archaeology
 	name = "excavation gear-belt"
 	desc = "Can hold various excavation gear."
 	icon_state = "gearbelt"

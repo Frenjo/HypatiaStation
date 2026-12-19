@@ -92,7 +92,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda(src)
@@ -106,7 +106,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/industrial/BPK = new /obj/item/storage/backpack/industrial(src)
+		var/obj/item/backpack/industrial/BPK = new /obj/item/backpack/industrial(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/heads/ce(src)
@@ -114,7 +114,7 @@
 		new /obj/item/flash(src)
 		new /obj/item/clothing/head/helmet/hardhat/white(src)
 		new /obj/item/clothing/head/helmet/welding(src)
-		new /obj/item/storage/belt/utility/full(src)
+		new /obj/item/belt/utility/full(src)
 		new /obj/item/storage/toolbox/mechanical(src)
 		new /obj/item/clothing/suit/storage/hazardvest(src)
 		new /obj/item/clothing/gloves/yellow(src)
@@ -130,13 +130,13 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/industrial/BPK = new /obj/item/storage/backpack/industrial(src)
+		var/obj/item/backpack/industrial/BPK = new /obj/item/backpack/industrial(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/engineering(src)
 		new /obj/item/t_scanner(src)
 		new /obj/item/clothing/suit/storage/hazardvest(src)
-		new /obj/item/storage/belt/utility/full(src)
+		new /obj/item/belt/utility/full(src)
 		new /obj/item/storage/toolbox/mechanical(src)
 		new /obj/item/clothing/mask/gas(src)
 		new /obj/item/clothing/head/helmet/hardhat(src)
@@ -151,7 +151,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/engineering(src)
@@ -166,7 +166,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/engineering(src)
@@ -183,10 +183,10 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
-		new /obj/item/storage/bible(src)
+		new /obj/item/bible(src)
 		new /obj/item/pda/chaplain(src)
 		new /obj/item/radio/headset(src)
 		new /obj/item/clothing/shoes/black(src)
@@ -198,7 +198,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/captain(src)
@@ -221,7 +221,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/clipboard(src)
@@ -240,7 +240,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/medic/BPK = new /obj/item/storage/backpack/medic(src)
+		var/obj/item/backpack/medic/BPK = new /obj/item/backpack/medic(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/heads/cmo(src)
@@ -262,7 +262,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/medic/BPK = new /obj/item/storage/backpack/medic(src)
+		var/obj/item/backpack/medic/BPK = new /obj/item/backpack/medic(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/medical(src)
@@ -270,7 +270,7 @@
 		new /obj/item/flashlight/pen(src)
 		new /obj/item/clothing/suit/storage/labcoat(src)
 		new /obj/item/clothing/head/nursehat (src)
-		new /obj/item/storage/belt/medical(src)
+		new /obj/item/belt/medical(src)
 		new /obj/item/clothing/shoes/white(src)
 		new /obj/item/radio/headset/headset_med(src)
 		new /obj/item/clothing/under/rank/nursesuit (src)
@@ -283,7 +283,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/medic/BPK = new /obj/item/storage/backpack/medic(src)
+		var/obj/item/backpack/medic/BPK = new /obj/item/backpack/medic(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/medical(src)
@@ -299,7 +299,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/medic/BPK = new /obj/item/storage/backpack/medic(src)
+		var/obj/item/backpack/medic/BPK = new /obj/item/backpack/medic(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/flashlight/pen(src)
@@ -316,7 +316,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pda/heads/rd(src)
 		new /obj/item/clipboard(src)
@@ -337,7 +337,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/toxins(src)
@@ -354,7 +354,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/medic/BPK = new /obj/item/storage/backpack/medic(src)
+		var/obj/item/backpack/medic/BPK = new /obj/item/backpack/medic(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/radio/headset/headset_medsci(src)
@@ -369,7 +369,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/security/BPK = new /obj/item/storage/backpack/security(src)
+		var/obj/item/backpack/security/BPK = new /obj/item/backpack/security(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/melee/baton(src)
@@ -379,7 +379,7 @@
 		new /obj/item/clothing/suit/storage/armourrigvest(src)
 		new /obj/item/clothing/suit/armor/hos(src)
 		new /obj/item/clothing/head/helmet/HoS(src)
-		new /obj/item/storage/belt/security(src)
+		new /obj/item/belt/security(src)
 		new /obj/item/clothing/gloves/hos(src)
 		new /obj/item/clothing/glasses/sunglasses/sechud(src)
 		new /obj/item/radio/headset/heads/hos(src)
@@ -392,7 +392,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/security/BPK = new /obj/item/storage/backpack/security(src)
+		var/obj/item/backpack/security/BPK = new /obj/item/backpack/security(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/flash(src)
@@ -403,7 +403,7 @@
 		new /obj/item/clothing/suit/storage/gearharness(src)
 		new /obj/item/clothing/head/helmet/warden(src)
 		new /obj/item/clothing/gloves/red(src)
-		new /obj/item/storage/belt/security(src)
+		new /obj/item/belt/security(src)
 		new /obj/item/clothing/glasses/sunglasses/sechud(src)
 		new /obj/item/radio/headset/headset_sec(src)
 		new /obj/item/clothing/shoes/jackboots(src)
@@ -417,7 +417,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/security/BPK = new /obj/item/storage/backpack/security(src)
+		var/obj/item/backpack/security/BPK = new /obj/item/backpack/security(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/fcardholder(src)
 		new /obj/item/clipboard(src)
@@ -441,7 +441,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/security/BPK = new /obj/item/storage/backpack/security(src)
+		var/obj/item/backpack/security/BPK = new /obj/item/backpack/security(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pepperspray(src)
@@ -453,7 +453,7 @@
 		new /obj/item/clothing/suit/armor/vest(src)
 		new /obj/item/clothing/suit/storage/gearharness(src)
 		new /obj/item/clothing/glasses/sunglasses/sechud(src)
-		new /obj/item/storage/belt/security(src)
+		new /obj/item/belt/security(src)
 		new /obj/item/clothing/head/helmet(src)
 		new /obj/item/clothing/head/secsoft(src)
 		new /obj/item/clothing/gloves/red(src)
@@ -469,7 +469,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/ammo_casing/shotgun/beanbag(BPK)
 		new /obj/item/ammo_casing/shotgun/beanbag(BPK)
@@ -487,7 +487,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/clothing/suit/storage/chef(src)
@@ -502,7 +502,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/plant_analyser(src)
@@ -518,7 +518,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/clipboard(src)
@@ -534,7 +534,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/quartermaster(src)
@@ -549,7 +549,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/industrial/BPK = new /obj/item/storage/backpack/industrial(src)
+		var/obj/item/backpack/industrial/BPK = new /obj/item/backpack/industrial(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/gas_analyser(src)
@@ -570,7 +570,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/janitor(src)
@@ -584,7 +584,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/barcodescanner(src)
@@ -597,7 +597,7 @@
 
 	New()
 		..()
-		var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+		var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 		new /obj/item/storage/box(BPK)
 		new /obj/item/pen(src)
 		new /obj/item/pda/lawyer(src)

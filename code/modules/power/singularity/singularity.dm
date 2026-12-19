@@ -270,7 +270,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 			A:gib()
 		sleep(1)
 	else if(isobj(A))
-		if(istype(A, /obj/item/storage/backpack/holding))
+		if(istype(A, /obj/item/backpack/holding))
 			var/dist = max((current_size - 2), 1)
 			explosion(src.loc, (dist), (dist * 2), (dist * 4))
 			return

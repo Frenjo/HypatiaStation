@@ -276,8 +276,8 @@ if(isnull(SLOT)) \
 				suit_store = W
 				. = TRUE
 		if(SLOT_ID_IN_BACKPACK)
-			if(isnotnull(back) && istype(back, /obj/item/storage/backpack))
-				var/obj/item/storage/backpack/B = back
+			if(isnotnull(back) && istype(back, /obj/item/backpack))
+				var/obj/item/backpack/B = back
 				if(length(B.contents) < B.storage.storage_slots && W.w_class <= B.storage.max_w_class)
 					W.forceMove(B)
 					. = TRUE

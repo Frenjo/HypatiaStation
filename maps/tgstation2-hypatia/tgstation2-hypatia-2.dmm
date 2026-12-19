@@ -148,7 +148,7 @@
 "aE" = (
 /obj/structure/table/reinforced,
 /obj/item/clothing/mask/gas,
-/obj/item/storage/backpack/security,
+/obj/item/backpack/security,
 /obj/item/grenade/chemical/cleaner,
 /obj/item/grenade/chemical/cleaner,
 /obj/item/grenade/chemical/cleaner,
@@ -1079,7 +1079,7 @@
 /area/centcom/living)
 "dU" = (
 /obj/structure/closet/cabinet,
-/obj/item/storage/satchel,
+/obj/item/satchel,
 /turf/open/floor/carpet,
 /area/enemy/wizard_station)
 "dW" = (
@@ -2363,7 +2363,7 @@
 /turf/closed/wall/reinforced/riveted,
 /area/space)
 "kg" = (
-/obj/item/storage/belt/inflatable,
+/obj/item/belt/inflatable,
 /turf/open/floor/beach/sand{
 	icon_state = "desert";
 	tag = "icon-desert"
@@ -2422,9 +2422,9 @@
 /area/shuttle/vox/start)
 "kz" = (
 /obj/structure/table/reinforced,
-/obj/item/storage/belt/security,
-/obj/item/storage/belt/security,
-/obj/item/storage/belt/security,
+/obj/item/belt/security,
+/obj/item/belt/security,
+/obj/item/belt/security,
 /obj/item/flash,
 /obj/item/flash,
 /obj/item/melee/baton,
@@ -3303,11 +3303,11 @@
 /obj/item/flash,
 /obj/item/storage/firstaid/regular,
 /obj/item/storage/firstaid/regular,
-/obj/item/storage/pill_bottle/antitox,
-/obj/item/storage/pill_bottle/kelotane,
-/obj/item/storage/pill_bottle/kelotane,
-/obj/item/storage/pill_bottle/antitox,
-/obj/item/storage/pill_bottle/kelotane,
+/obj/item/pill_bottle/antitox,
+/obj/item/pill_bottle/kelotane,
+/obj/item/pill_bottle/kelotane,
+/obj/item/pill_bottle/antitox,
+/obj/item/pill_bottle/kelotane,
 /obj/item/storage/firstaid/adv,
 /obj/item/storage/firstaid/adv,
 /obj/structure/table/reinforced,
@@ -3324,9 +3324,9 @@
 "oL" = (
 /obj/effect/decal/floor/industrial/vault,
 /obj/structure/table/reinforced,
-/obj/item/storage/belt/medical,
-/obj/item/storage/belt/medical,
-/obj/item/storage/belt/medical,
+/obj/item/belt/medical,
+/obj/item/belt/medical,
+/obj/item/belt/medical,
 /obj/item/reagent_holder/glass/bottle/inaprovaline,
 /obj/item/reagent_holder/glass/bottle/inaprovaline,
 /obj/item/reagent_holder/glass/bottle/inaprovaline,
@@ -5519,9 +5519,9 @@
 /obj/item/clothing/glasses/meson,
 /obj/item/clothing/glasses/meson,
 /obj/item/clothing/glasses/meson,
-/obj/item/storage/belt/utility/full,
-/obj/item/storage/belt/utility/full,
-/obj/item/storage/belt/utility/full,
+/obj/item/belt/utility/full,
+/obj/item/belt/utility/full,
+/obj/item/belt/utility/full,
 /obj/item/clothing/gloves/yellow,
 /obj/item/clothing/gloves/yellow,
 /obj/item/clothing/gloves/yellow,
@@ -5671,8 +5671,8 @@
 /obj/item/storage/secure/briefcase,
 /obj/item/storage/fancy/cigarettes,
 /obj/item/lighter/zippo,
-/obj/item/storage/belt/utility,
-/obj/item/storage/satchel,
+/obj/item/belt/utility,
+/obj/item/satchel,
 /turf/open/floor/linoleum,
 /area/centcom/creed)
 "zL" = (
@@ -6768,11 +6768,11 @@
 /obj/item/flash,
 /obj/item/storage/firstaid/regular,
 /obj/item/storage/firstaid/regular,
-/obj/item/storage/pill_bottle/antitox,
-/obj/item/storage/pill_bottle/kelotane,
-/obj/item/storage/pill_bottle/kelotane,
-/obj/item/storage/pill_bottle/antitox,
-/obj/item/storage/pill_bottle/kelotane,
+/obj/item/pill_bottle/antitox,
+/obj/item/pill_bottle/kelotane,
+/obj/item/pill_bottle/kelotane,
+/obj/item/pill_bottle/antitox,
+/obj/item/pill_bottle/kelotane,
 /obj/item/storage/firstaid/adv,
 /obj/item/storage/firstaid/adv,
 /obj/effect/decal/floor/industrial/vault,
@@ -9934,7 +9934,7 @@
 /turf/open/floor/plating/metal,
 /area/enemy/syndicate/mothership/elite_squad)
 "TQ" = (
-/obj/item/storage/belt/inflatable,
+/obj/item/belt/inflatable,
 /turf/open/floor/beach/sand{
 	icon_state = "desert1";
 	tag = "icon-desert1"

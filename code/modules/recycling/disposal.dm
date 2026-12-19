@@ -53,7 +53,7 @@
 	if(stat & BROKEN || !I || !user)
 		return
 
-	if(isrobot(user) && !istype(I, /obj/item/storage/bag/trash))
+	if(isrobot(user) && !istype(I, /obj/item/bag/trash))
 		return
 	src.add_fingerprint(user)
 	if(mode <= 0) // It's off
@@ -95,8 +95,8 @@
 		to_chat(user, "You can't place that item inside the disposal unit.")
 		return
 
-	if(istype(I, /obj/item/storage/bag/trash))
-		var/obj/item/storage/bag/trash/T = I
+	if(istype(I, /obj/item/bag/trash))
+		var/obj/item/bag/trash/T = I
 		to_chat(user, SPAN_INFO("You empty the bag."))
 		for(var/obj/item/O in T.contents)
 			T.storage.remove_from_storage(O, src)

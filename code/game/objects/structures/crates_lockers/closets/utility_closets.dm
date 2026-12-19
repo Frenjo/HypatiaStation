@@ -140,7 +140,7 @@
 	if(prob(70))
 		starts_with.Add(/obj/item/t_scanner)
 	if(prob(20))
-		starts_with.Add(/obj/item/storage/belt/utility)
+		starts_with.Add(/obj/item/belt/utility)
 	if(prob(30))
 		starts_with.Add(/obj/item/stack/cable_coil/random)
 	if(prob(30))

@@ -47,7 +47,7 @@
 	name = "Vox Engineer"
 
 	suit = /obj/item/clothing/suit/space/vox/pressure
-	belt = /obj/item/storage/belt/utility/full
+	belt = /obj/item/belt/utility/full
 
 	head = /obj/item/clothing/head/helmet/space/vox/pressure
 	glasses =/obj/item/clothing/glasses/meson // REPLACE WITH CODED VOX ALTERNATIVE.
@@ -60,7 +60,7 @@
 	name = "Vox Saboteur"
 
 	suit = /obj/item/clothing/suit/space/vox/stealth
-	belt = /obj/item/storage/belt/utility/full
+	belt = /obj/item/belt/utility/full
 
 	head = /obj/item/clothing/head/helmet/space/vox/stealth
 	glasses = /obj/item/clothing/glasses/thermal/monocle // REPLACE WITH CODED VOX ALTERNATIVE.
@@ -75,7 +75,7 @@
 	name = "Vox Medic"
 
 	suit = /obj/item/clothing/suit/space/vox/medic
-	belt = /obj/item/storage/belt/utility/full // Who needs actual surgical tools?
+	belt = /obj/item/belt/utility/full // Who needs actual surgical tools?
 
 	head = /obj/item/clothing/head/helmet/space/vox/medic
 	glasses = /obj/item/clothing/glasses/hud/health // REPLACE WITH CODED VOX ALTERNATIVE.

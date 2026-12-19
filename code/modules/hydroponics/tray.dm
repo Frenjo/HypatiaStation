@@ -740,9 +740,9 @@
 		qdel(O)
 		updateicon()
 
-	else if(istype(O, /obj/item/storage/bag/plants))
+	else if(istype(O, /obj/item/bag/plants))
 		attack_hand(user)
-		var/obj/item/storage/bag/plants/S = O
+		var/obj/item/bag/plants/S = O
 		for(var/obj/item/reagent_holder/food/snacks/grown/G in locate(user.x, user.y, user.z))
 			if(!S.storage.can_be_inserted(G))
 				return

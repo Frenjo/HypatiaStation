@@ -46,7 +46,7 @@
 		/obj/item/caution,
 		/obj/item/caution,
 		/obj/item/caution,
-		/obj/item/storage/bag/trash,
+		/obj/item/bag/trash,
 		/obj/item/reagent_holder/spray/cleaner,
 		/obj/item/reagent_holder/glass/rag,
 		/obj/item/grenade/chemical/cleaner,

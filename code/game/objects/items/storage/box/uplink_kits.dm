@@ -69,7 +69,7 @@
 				/obj/item/gun/projectile/pistol,
 				/obj/item/silencer,
 				/obj/item/soap/syndie,
-				/obj/item/storage/bag/trash,
+				/obj/item/bag/trash,
 				/obj/item/bodybag,
 				/obj/item/clothing/under/suit_jacket,
 				/obj/item/clothing/shoes/laceup

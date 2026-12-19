@@ -107,7 +107,7 @@
 	corpseradio = /obj/item/radio/headset
 	corpsemask = /obj/item/clothing/mask/gas
 	corpsehelmet = /obj/item/clothing/head/helmet/swat
-	corpseback = /obj/item/storage/backpack
+	corpseback = /obj/item/backpack
 	corpseid = 1
 	corpseidjob = "Operative"
 	corpseidaccess = "Syndicate"
@@ -137,7 +137,7 @@
 	corpsesuit = /obj/item/clothing/suit/chef/classic
 	corpseshoes = /obj/item/clothing/shoes/black
 	corpsehelmet = /obj/item/clothing/head/chefhat
-	corpseback = /obj/item/storage/backpack
+	corpseback = /obj/item/backpack
 	corpseradio = /obj/item/radio/headset
 	corpseid = 1
 	corpseidjob = "Chef"
@@ -149,7 +149,7 @@
 	corpseradio = /obj/item/radio/headset/med
 	corpseuniform = /obj/item/clothing/under/rank/medical
 	corpsesuit = /obj/item/clothing/suit/storage/labcoat
-	corpseback = /obj/item/storage/backpack/medic
+	corpseback = /obj/item/backpack/medic
 	corpsepocket1 = /obj/item/flashlight/pen
 	corpseshoes = /obj/item/clothing/shoes/black
 	corpseid = 1
@@ -161,9 +161,9 @@
 	name = "Engineer"
 	corpseradio = /obj/item/radio/headset/engi
 	corpseuniform = /obj/item/clothing/under/rank/engineer
-	corpseback = /obj/item/storage/backpack/industrial
+	corpseback = /obj/item/backpack/industrial
 	corpseshoes = /obj/item/clothing/shoes/orange
-	corpsebelt = /obj/item/storage/belt/utility/full
+	corpsebelt = /obj/item/belt/utility/full
 	corpsegloves = /obj/item/clothing/gloves/yellow
 	corpsehelmet = /obj/item/clothing/head/hardhat
 	corpseid = 1
@@ -183,7 +183,7 @@
 	corpseradio = /obj/item/radio/headset
 	corpsemask = /obj/item/clothing/mask/gas/clown_hat
 	corpsepocket1 = /obj/item/bikehorn
-	corpseback = /obj/item/storage/backpack/clown
+	corpseback = /obj/item/backpack/clown
 	corpseid = 1
 	corpseidjob = "Clown"
 	corpseidaccess = "Clown"
@@ -194,7 +194,7 @@
 	corpseradio = /obj/item/radio/headset/sci
 	corpseuniform = /obj/item/clothing/under/rank/scientist
 	corpsesuit = /obj/item/clothing/suit/storage/labcoat/science
-	corpseback = /obj/item/storage/backpack
+	corpseback = /obj/item/backpack
 	corpseshoes = /obj/item/clothing/shoes/white
 	corpseid = 1
 	corpseidjob = "Scientist"
@@ -205,7 +205,7 @@
 	corpseradio = /obj/item/radio/headset/cargo
 	corpseuniform = /obj/item/clothing/under/rank/miner
 	corpsegloves = /obj/item/clothing/gloves/black
-	corpseback = /obj/item/storage/backpack/industrial
+	corpseback = /obj/item/backpack/industrial
 	corpseshoes = /obj/item/clothing/shoes/black
 	corpseid = 1
 	corpseidjob = "Shaft Miner"

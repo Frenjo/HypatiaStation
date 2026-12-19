@@ -44,8 +44,8 @@
 	return ..()
 
 /turf/open/floor/plating/asteroid/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/storage/bag/ore))
-		var/obj/item/storage/bag/ore/S = I
+	if(istype(I, /obj/item/bag/ore))
+		var/obj/item/bag/ore/S = I
 		if(S.storage.collection_mode)
 			for(var/obj/item/ore/O in src)
 				O.handle_attack(I, user)

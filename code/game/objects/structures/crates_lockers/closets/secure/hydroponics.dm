@@ -9,7 +9,7 @@
 	icon_off = "hydrosecureoff"
 
 	starts_with = list(
-		/obj/item/storage/bag/plants,
+		/obj/item/bag/plants,
 		/obj/item/clothing/under/rank/hydroponics,
 		/obj/item/plant_analyser,
 		/obj/item/clothing/head/greenbandana,

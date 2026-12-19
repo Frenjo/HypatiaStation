@@ -44,7 +44,7 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 	//Clothing and backpacks can be contaminated.
 	if(HAS_ITEM_FLAGS(src, ITEM_FLAG_PLASMAGUARD))
 		return 0
-	else if(istype(src, /obj/item/storage/backpack))
+	else if(istype(src, /obj/item/backpack))
 		return 0 //Cannot be washed :(
 	else if(istype(src, /obj/item/clothing))
 		return 1
@@ -71,7 +71,7 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 			suit_contamination() //Plasma can sometimes get through such an open suit.
 
 //Cannot wash backpacks currently.
-//	if(istype(back,/obj/item/storage/backpack))
+//	if(istype(back,/obj/item/backpack))
 //		back.contaminate()
 
 /mob/proc/pl_effects()

@@ -25,11 +25,11 @@
 	. = ..()
 	switch(user.backbag)
 		if(2)
-			back = /obj/item/storage/backpack
+			back = /obj/item/backpack
 		if(3)
-			back = /obj/item/storage/satchel/norm
+			back = /obj/item/satchel/norm
 		if(4)
-			back = /obj/item/storage/satchel
+			back = /obj/item/satchel
 
 /decl/hierarchy/outfit/syndicate/nuclear/post_equip(mob/living/carbon/human/user)
 	. = ..()

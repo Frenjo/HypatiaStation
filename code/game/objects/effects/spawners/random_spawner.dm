@@ -99,7 +99,7 @@
 		/obj/effect/random_spawner/technology_scanner = 2,
 		/obj/effect/random_spawner/bomb_supply = 2,
 		/obj/effect/random_spawner/toolbox = 2,
-		/obj/item/storage/belt/utility = 2,
+		/obj/item/belt/utility = 2,
 		/obj/item/package_wrap = 1,
 		/obj/item/fire_extinguisher = 1,
 		/obj/item/clothing/gloves/fyellow = 1

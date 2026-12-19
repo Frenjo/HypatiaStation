@@ -54,9 +54,9 @@
 
 /obj/structure/closet/secure/personal/standard/New()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack)
+		starts_with.Add(/obj/item/backpack)
 	else
-		starts_with.Add(/obj/item/storage/satchel/norm)
+		starts_with.Add(/obj/item/satchel/norm)
 	. = ..()
 
 /obj/structure/closet/secure/personal/patient
@@ -76,7 +76,7 @@
 	icon_off = "cabinetdetective_broken"
 
 	starts_with = list(
-		/obj/item/storage/satchel/withwallet,
+		/obj/item/satchel/withwallet,
 		/obj/item/radio/headset
 	)
 

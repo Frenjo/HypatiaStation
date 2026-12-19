@@ -128,7 +128,7 @@
 /*
  * Pill Bottles
  */
-/obj/item/storage/pill_bottle
+/obj/item/pill_bottle
 	name = "pill bottle"
 	desc = "It's an airtight container for storing medication."
 	icon_state = "pill_canister"
@@ -137,7 +137,7 @@
 	w_class = WEIGHT_CLASS_SMALL
 	storage_type = /datum/storage/pill_bottle
 
-/obj/item/storage/pill_bottle/kelotane
+/obj/item/pill_bottle/kelotane
 	name = "bottle of kelotane pills"
 	desc = "Contains pills used to treat burns."
 
@@ -145,7 +145,7 @@
 		/obj/item/reagent_holder/pill/kelotane = 7
 	)
 
-/obj/item/storage/pill_bottle/antitox
+/obj/item/pill_bottle/antitox
 	name = "bottle of dylovene pills"
 	desc = "Contains pills used to counter toxins."
 
@@ -153,7 +153,7 @@
 		/obj/item/reagent_holder/pill/antitox = 7
 	)
 
-/obj/item/storage/pill_bottle/inaprovaline
+/obj/item/pill_bottle/inaprovaline
 	name = "bottle of inaprovaline pills"
 	desc = "Contains pills used to stabilize patients."
 
@@ -161,7 +161,7 @@
 		/obj/item/reagent_holder/pill/inaprovaline = 7
 	)
 
-/obj/item/storage/pill_bottle/tramadol
+/obj/item/pill_bottle/tramadol
 	name = "bottle of tramadol pills"
 	desc = "Contains pills used to relieve pain."
 
@@ -170,7 +170,7 @@
 	)
 
 // Added this to go with the radiation first aid kit. -Frenjo
-/obj/item/storage/pill_bottle/hyronalin
+/obj/item/pill_bottle/hyronalin
 	name = "bottle of hyronalin pills"
 	desc = "Contains pills used to lower radiation levels."
 
@@ -179,7 +179,7 @@
 	)
 
 // Added this along with stokaline for survival boxes. -Frenjo
-/obj/item/storage/pill_bottle/stokaline
+/obj/item/pill_bottle/stokaline
 	name = "bottle of stokaline pills"
 	desc = "Contains pills used to provide essential nutrients in emergency situations."
 
@@ -187,7 +187,7 @@
 		/obj/item/reagent_holder/pill/stokaline = 7
 	)
 
-/obj/item/storage/pill_bottle/dice
+/obj/item/pill_bottle/dice
 	name = "pack of dice"
 	desc = "It's a small container with dice inside."
 

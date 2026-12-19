@@ -138,10 +138,10 @@
 
 /datum/teleport/instant/science/setPrecision(aprecision)
 	..()
-	if(istype(teleatom, /obj/item/storage/backpack/holding))
+	if(istype(teleatom, /obj/item/backpack/holding))
 		precision = rand(1, 100)
 
-	var/list/bagholding = teleatom.search_contents_for(/obj/item/storage/backpack/holding)
+	var/list/bagholding = teleatom.search_contents_for(/obj/item/backpack/holding)
 	if(length(bagholding))
 		precision = max(rand(1, 100) * length(bagholding), 100)
 		if(isliving(teleatom))
@@ -168,7 +168,7 @@
 			var/obj/mecha/MM = teleatom
 			to_chat(MM.occupant, SPAN_DANGER("The mech would not survive the jump to a location so far away!"))
 			return 0
-		if(!isemptylist(teleatom.search_contents_for(/obj/item/storage/backpack/holding)))
+		if(!isemptylist(teleatom.search_contents_for(/obj/item/backpack/holding)))
 			teleatom.visible_message(SPAN_DANGER("The Bag of Holding bounces off of the portal!"))
 			return 0
 

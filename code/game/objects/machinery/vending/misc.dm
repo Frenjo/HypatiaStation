@@ -133,7 +133,7 @@
 		/obj/item/clothing/head/wizard/fake = 1, /obj/item/staff = 3,
 		/*/obj/item/clothing/mask/gas/clown_hat/sexyclown = 1, /obj/item/clothing/under/sexyclown = 1,*/ /obj/item/clothing/mask/gas/sexymime = 1,
 		/obj/item/clothing/under/sexymime = 1, /obj/item/clothing/suit/apron/overalls = 1, /obj/item/clothing/head/rabbitears = 1,
-		/obj/item/storage/backpack/clown = 1, /obj/item/clothing/under/rank/clown = 1, /obj/item/clothing/shoes/clown_shoes = 1,
+		/obj/item/backpack/clown = 1, /obj/item/clothing/under/rank/clown = 1, /obj/item/clothing/shoes/clown_shoes = 1,
 		/obj/item/clothing/mask/gas/clown_hat = 1, /obj/item/bikehorn = 1, /obj/item/toy/crayon/rainbow = 1, /obj/item/clothing/under/mime = 1,
 		/obj/item/clothing/shoes/black = 1, /obj/item/clothing/gloves/white = 1, /obj/item/clothing/mask/gas/mime = 1, /obj/item/clothing/head/beret = 1,
 		/obj/item/clothing/suit/suspenders = 1

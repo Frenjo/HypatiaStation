@@ -316,7 +316,7 @@
 	)
 
 	var/beaker = null
-	var/obj/item/storage/pill_bottle/loaded_pill_bottle = null
+	var/obj/item/pill_bottle/loaded_pill_bottle = null
 	var/mode = 0
 	var/condi = 0
 	var/useramount = 30 // Last used amount
@@ -369,7 +369,7 @@
 		src.updateUsrDialog()
 		icon_state = "mixer1"
 
-	else if(istype(B, /obj/item/storage/pill_bottle))
+	else if(istype(B, /obj/item/pill_bottle))
 		if(src.loaded_pill_bottle)
 			to_chat(user, "A pill bottle is already loaded into the machine.")
 			return
@@ -962,7 +962,7 @@
 		return 1
 
 	//Fill machine with the plantbag!
-	if(istype(O, /obj/item/storage/bag/plants))
+	if(istype(O, /obj/item/bag/plants))
 		for(var/obj/item/reagent_holder/food/snacks/grown/G in O.contents)
 			O.contents -= G
 			G.forceMove(src)

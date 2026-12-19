@@ -74,7 +74,7 @@
 
 	uniform = /obj/item/clothing/under/rank/janitor
 	suit = null
-	back = /obj/item/storage/backpack
+	back = /obj/item/backpack
 
 	head = null
 

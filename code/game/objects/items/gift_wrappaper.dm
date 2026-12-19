@@ -68,12 +68,12 @@
 /obj/item/a_gift/attack_self(mob/M)
 	var/gift_type = pick( \
 		/obj/item/sord, \
-		/obj/item/storage/wallet, \
+		/obj/item/wallet, \
 		/obj/item/storage/photo_album, \
 		/obj/item/storage/box/snappops, \
 		/obj/item/storage/fancy/crayons, \
-		/obj/item/storage/backpack/holding, \
-		/obj/item/storage/belt/champion, \
+		/obj/item/backpack/holding, \
+		/obj/item/belt/champion, \
 		/obj/item/soap/deluxe, \
 		/obj/item/pickaxe/silver, \
 		/obj/item/pen/invisible, \
@@ -109,7 +109,7 @@
 		/obj/item/reagent_holder/food/snacks/grown/ambrosiavulgaris, \
 		/obj/item/paicard, \
 		/obj/item/violin, \
-		/obj/item/storage/belt/utility/full, \
+		/obj/item/belt/utility/full, \
 		/obj/item/clothing/tie/horrible \
 	)
 

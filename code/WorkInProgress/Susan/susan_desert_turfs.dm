@@ -76,8 +76,8 @@
 	name = "Laborer"
 	corpseuniform = /obj/item/clothing/under/overalls
 	corpseradio = /obj/item/radio/headset/headset_eng
-	corpseback = /obj/item/storage/backpack/industrial
-	corpsebelt = /obj/item/storage/belt/utility/full
+	corpseback = /obj/item/backpack/industrial
+	corpsebelt = /obj/item/belt/utility/full
 	corpsehelmet = /obj/item/clothing/head/hardhat
 	corpseid = 1
 	corpseidjob = "Laborer"

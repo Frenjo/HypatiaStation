@@ -21,7 +21,7 @@
 
 /obj/structure/closet/secure/scientist/New()
 	. = ..()
-	var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+	var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 	var/obj/item/storage/box/B = new(BPK)
 	new /obj/item/pen(B)
 
@@ -49,6 +49,6 @@
 
 /obj/structure/closet/secure/rd/New()
 	. = ..()
-	var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+	var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 	var/obj/item/storage/box/B = new(BPK)
 	new /obj/item/pen(B)

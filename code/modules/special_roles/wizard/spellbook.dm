@@ -173,7 +173,7 @@
 							max_uses--
 						if("soulstone")
 							feedback_add_details("wizard_spell_learned", "SS") //please do not change the abbreviation to keep data processing consistent. Add a unique id to any new spells
-							new /obj/item/storage/belt/soulstone/full(GET_TURF(H))
+							new /obj/item/belt/soulstone/full(GET_TURF(H))
 							H.spell_list += new /obj/effect/proc_holder/spell/aoe_turf/conjure/construct(H)
 							temp = "Soul Stone Shards are ancient tools capable of capturing and harnessing the spirits of the dead and dying. The spell Artificer allows you to create arcane machines for the captured souls to pilot."
 							max_uses--

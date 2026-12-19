@@ -44,4 +44,4 @@
 		/decl/material/uranium = 0.25 MATERIAL_SHEETS
 	)
 	reliability_base = 100
-	build_path = /obj/item/storage/bag/ore/holding
+	build_path = /obj/item/bag/ore/holding

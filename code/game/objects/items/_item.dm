@@ -451,7 +451,7 @@
 					return FALSE
 				return TRUE
 			if(SLOT_ID_IN_BACKPACK)
-				if(isnotnull(H.back) && (istype(H.back, /obj/item/storage/backpack) || istype(H.back, /obj/item/storage/satchel)))
+				if(isnotnull(H.back) && (istype(H.back, /obj/item/backpack) || istype(H.back, /obj/item/satchel)))
 					var/obj/item/storage/store = H.back
 					if(length(store.contents) < store.storage.storage_slots && w_class <= store.storage.max_w_class)
 						return TRUE

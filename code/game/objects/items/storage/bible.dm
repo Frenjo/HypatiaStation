@@ -1,4 +1,4 @@
-/obj/item/storage/bible
+/obj/item/bible
 	name = "bible"
 	desc = "Apply to head repeatedly."
 	icon = 'icons/obj/storage/bible.dmi'
@@ -6,10 +6,12 @@
 	throw_speed = 1
 	throw_range = 5
 
+	storage_type = /datum/storage
+
 	var/mob/affecting = null
 	var/deity_name = "Christ"
 
-/obj/item/storage/bible/booze
+/obj/item/bible/booze
 	desc = "To be applied to the head repeatedly."
 
 	starts_with = list(
@@ -19,7 +21,7 @@
 
 //BS12 EDIT
 /* // All cult functionality moved to Null Rod
-/obj/item/storage/bible/proc/bless(mob/living/carbon/M)
+/obj/item/bible/proc/bless(mob/living/carbon/M)
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
 		var/heal_amt = 10
@@ -28,7 +30,7 @@
 				H.UpdateDamageIcon()
 	return
 
-/obj/item/storage/bible/attack(mob/living/M, mob/living/user)
+/obj/item/bible/attack(mob/living/M, mob/living/user)
 
 	var/chaplain = 0
 	if(user.mind && (user.mind.assigned_role == "Chaplain"))
@@ -84,7 +86,7 @@
 		playsound(src.loc, "punch", 25, 1, -1)
 	return
 */
-/obj/item/storage/bible/afterattack(atom/A, mob/user, proximity)
+/obj/item/bible/afterattack(atom/A, mob/user, proximity)
 	if(!proximity)
 		return
 /*	if (isfloorturf(A))
@@ -98,7 +100,7 @@
 			A.reagents.del_reagent(/datum/reagent/water)
 			A.reagents.add_reagent(/datum/reagent/water/holy, water2holy)
 
-/obj/item/storage/bible/attackby(obj/item/W, mob/user)
+/obj/item/bible/attackby(obj/item/W, mob/user)
 	if(isnotnull(storage?.use_sound))
 		playsound(loc, storage.use_sound, 50, 1, -5)
 	..()

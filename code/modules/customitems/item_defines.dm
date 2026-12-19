@@ -323,11 +323,11 @@
 	amount_per_transfer_from_this = 10
 	possible_transfer_amounts = list(5,10,15,25,30,50,150)
 
-/obj/item/storage/pill_bottle/fluff/listermedbottle //compactninja: Lister Black
+/obj/item/pill_bottle/fluff/listermedbottle //compactninja: Lister Black
 	name = "Pill bottle (anti-depressants)"
 	desc = "Contains pills used to deal with depression. They appear to be prescribed to Lister Black"
 
-/obj/item/storage/pill_bottle/fluff/listermedbottle/initialise()
+/obj/item/pill_bottle/fluff/listermedbottle/initialise()
 	. = ..()
 	new /obj/item/reagent_holder/pill/fluff/listermed(src)
 	new /obj/item/reagent_holder/pill/fluff/listermed(src)
@@ -944,14 +944,14 @@
 
 
 ///// Custom Items coded by Iamgoofball are Below /////
-/obj/item/storage/belt/medical/fluff/nashi_belt
+/obj/item/belt/medical/fluff/nashi_belt
 	name = "rainbow medical belt"
 	desc = "A somewhat-worn, modified, rainbow belt."
 	icon = 'icons/obj/custom_items.dmi'
 	icon_state = "nashi_belt"
 	item_state = "fluff_rbelt"
 
-/obj/item/storage/belt/medical/fluff/nashi_belt/initialise()
+/obj/item/belt/medical/fluff/nashi_belt/initialise()
 	. = ..()
 	new /obj/item/reagent_holder/glass/bottle/fluff/nashi_bottle(src, 14, "Bicaridine")
 	new /obj/item/reagent_holder/glass/bottle/fluff/nashi_bottle(src, 15, "Dermaline")

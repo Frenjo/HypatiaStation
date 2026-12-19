@@ -202,7 +202,7 @@ GLOBAL_GLOBL(can_call_ert)
 	equip_to_slot_or_del(new /obj/item/clothing/shoes/swat(src), SLOT_ID_SHOES)
 	equip_to_slot_or_del(new /obj/item/clothing/gloves/swat(src), SLOT_ID_GLOVES)
 	equip_to_slot_or_del(new /obj/item/clothing/glasses/sunglasses(src), SLOT_ID_GLASSES)
-	equip_to_slot_or_del(new /obj/item/storage/satchel(src), SLOT_ID_BACK)
+	equip_to_slot_or_del(new /obj/item/satchel(src), SLOT_ID_BACK)
 /*
 
 	//Old ERT Uniform
@@ -225,7 +225,7 @@ GLOBAL_GLOBL(can_call_ert)
 //	equip_to_slot_or_del(new /obj/item/clothing/head/helmet/space/deathsquad(src), SLOT_ID_HEAD)
 
 	//Backpack
-	equip_to_slot_or_del(new /obj/item/storage/backpack/security(src), SLOT_ID_BACK)
+	equip_to_slot_or_del(new /obj/item/backpack/security(src), SLOT_ID_BACK)
 	equip_to_slot_or_del(new /obj/item/storage/box/engineer(src), SLOT_ID_IN_BACKPACK)
 	equip_to_slot_or_del(new /obj/item/storage/firstaid/regular(src), SLOT_ID_IN_BACKPACK)
 */

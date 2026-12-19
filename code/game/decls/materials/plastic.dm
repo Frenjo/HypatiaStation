@@ -11,7 +11,7 @@
 		new /datum/stack_recipe("plastic fork", /obj/item/kitchen/utensil/pfork, 1, on_floor = TRUE),
 		new /datum/stack_recipe("plastic spoon", /obj/item/kitchen/utensil/pspoon, 1, on_floor = TRUE),
 		new /datum/stack_recipe("plastic knife", /obj/item/kitchen/utensil/pknife, 1, on_floor = TRUE),
-		new /datum/stack_recipe("plastic bag", /obj/item/storage/bag/plasticbag, 3, on_floor = TRUE)
+		new /datum/stack_recipe("plastic bag", /obj/item/bag/plasticbag, 3, on_floor = TRUE)
 	)
 
 /decl/material/cardboard

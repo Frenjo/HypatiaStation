@@ -423,7 +423,7 @@
 	return
 
 /obj/item/toy/waterflower/afterattack(atom/A, mob/user)
-	if(istype(A, /obj/item/storage/backpack))
+	if(istype(A, /obj/item/backpack))
 		return
 
 	else if(locate(/obj/structure/table, src.loc))

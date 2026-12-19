@@ -23,9 +23,9 @@
 
 /obj/structure/closet/secure/engineering/New()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack/industrial)
+		starts_with.Add(/obj/item/backpack/industrial)
 	else
-		starts_with.Add(/obj/item/storage/satchel/eng)
+		starts_with.Add(/obj/item/satchel/eng)
 	if(prob(70))
 		starts_with.Add(/obj/item/clothing/tie/storage/brown_vest)
 	else
@@ -64,9 +64,9 @@
 
 /obj/structure/closet/secure/engineering/chief/New()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack/industrial)
+		starts_with.Add(/obj/item/backpack/industrial)
 	else
-		starts_with.Add(/obj/item/storage/satchel/eng)
+		starts_with.Add(/obj/item/satchel/eng)
 	if(prob(70))
 		starts_with.Add(/obj/item/clothing/tie/storage/brown_vest)
 	else
@@ -154,9 +154,9 @@
 
 /obj/structure/closet/secure/engineering/atmos/New()
 	if(prob(50))
-		starts_with.Add(/obj/item/storage/backpack/industrial)
+		starts_with.Add(/obj/item/backpack/industrial)
 	else
-		starts_with.Add(/obj/item/storage/satchel/eng)
+		starts_with.Add(/obj/item/satchel/eng)
 	if(prob(70))
 		starts_with.Add(/obj/item/clothing/tie/storage/brown_vest)
 	else

@@ -5,7 +5,7 @@
 	name = "Emergency Response Team"
 
 	uniform = /obj/item/clothing/under/rank/centcom_officer
-	back = /obj/item/storage/satchel
+	back = /obj/item/satchel
 	belt = /obj/item/gun/energy/gun
 
 	glasses = /obj/item/clothing/glasses/sunglasses
@@ -23,7 +23,7 @@
 
 	uniform = /obj/item/clothing/under/syndicate/combat
 	suit = /obj/item/clothing/suit/armor/swat/officer
-	back = /obj/item/storage/satchel
+	back = /obj/item/satchel
 	belt = /obj/item/gun/energy/pulse_rifle/M1911
 
 	head = /obj/item/clothing/head/helmet/space/deathsquad/beret
@@ -45,7 +45,7 @@
  */
 /decl/hierarchy/outfit/death_commando
 	suit = /obj/item/clothing/suit/armor/swat
-	back = /obj/item/storage/backpack/security
+	back = /obj/item/backpack/security
 	belt = /obj/item/gun/projectile/mateba
 
 	head = /obj/item/clothing/head/helmet/space/deathsquad
@@ -113,7 +113,7 @@
  */
 /decl/hierarchy/outfit/syndicate/commando
 	uniform = /obj/item/clothing/under/syndicate
-	back = /obj/item/storage/backpack/security
+	back = /obj/item/backpack/security
 	belt = /obj/item/gun/projectile/silenced
 
 	glasses = /obj/item/clothing/glasses/thermal

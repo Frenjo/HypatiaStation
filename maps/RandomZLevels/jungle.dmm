@@ -153,7 +153,7 @@
 "cW" = (/obj/machinery/gateway{dir = 1; tag = "icon-off (NORTH)"},/turf/open/floor,/area/jungle)
 "cX" = (/obj/machinery/gateway{dir = 5; tag = "icon-off (NORTHEAST)"},/turf/open/floor,/area/jungle)
 "cY" = (/obj/structure/barricade/wooden,/turf/open/jungle/clear,/area/jungle)
-"cZ" = (/obj/structure/rack,/obj/item/storage/pill_bottle/antitox,/turf/open/floor,/area/jungle)
+"cZ" = (/obj/structure/rack,/obj/item/pill_bottle/antitox,/turf/open/floor,/area/jungle)
 "da" = (/obj/structure/rack,/turf/open/floor,/area/jungle)
 "db" = (/obj/machinery/gateway{dir = 8; tag = "icon-off (WEST)"},/turf/open/floor,/area/jungle)
 "dc" = (/obj/machinery/gateway/centeraway,/turf/open/floor,/area/jungle)

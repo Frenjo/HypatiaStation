@@ -78,7 +78,7 @@
 		/obj/item/clothing/shoes/white,
 		/obj/item/clothing/glasses/science,
 		/obj/item/radio/headset/xenoarch,
-		/obj/item/storage/belt/archaeology,
+		/obj/item/belt/archaeology,
 		/obj/item/storage/box/excavation
 	)
 
@@ -89,7 +89,7 @@
 	icon_opened = "toolclosetopen"
 
 	starts_with = list(
-		/obj/item/storage/belt/archaeology,
+		/obj/item/belt/archaeology,
 		/obj/item/storage/box/excavation,
 		/obj/item/flashlight/lantern,
 		/obj/item/ano_scanner,

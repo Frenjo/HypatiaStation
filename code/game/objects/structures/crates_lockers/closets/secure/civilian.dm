@@ -12,7 +12,7 @@
 
 /obj/structure/closet/secure/chef_personal/New()
 	. = ..()
-	var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+	var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 	var/obj/item/storage/box/B = new(BPK)
 	new /obj/item/pen(B)
 
@@ -50,7 +50,7 @@
 
 /obj/structure/closet/secure/barman_personal/New()
 	. = ..()
-	var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+	var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 	new /obj/item/ammo_casing/shotgun/beanbag(BPK)
 	new /obj/item/ammo_casing/shotgun/beanbag(BPK)
 	new /obj/item/ammo_casing/shotgun/beanbag(BPK)
@@ -73,7 +73,7 @@
 
 /obj/structure/closet/secure/hydro_personal/New()
 	. = ..()
-	var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+	var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 	var/obj/item/storage/box/B = new(BPK)
 	new /obj/item/pen(B)
 
@@ -91,7 +91,7 @@
 
 /obj/structure/closet/secure/janitor_personal/New()
 	. = ..()
-	var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+	var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 	var/obj/item/storage/box/B = new(BPK)
 	new /obj/item/pen(B)
 
@@ -111,7 +111,7 @@
 
 /obj/structure/closet/secure/lawyer_personal/New()
 	. = ..()
-	var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+	var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 	var/obj/item/storage/box/B = new(BPK)
 	new /obj/item/pen(B)
 
@@ -129,7 +129,7 @@
 
 /obj/structure/closet/secure/librarian_personal/New()
 	. = ..()
-	var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+	var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 	var/obj/item/storage/box/B = new(BPK)
 	new /obj/item/pen(B)
 
@@ -142,8 +142,8 @@
 
 	starts_with = list(
 		/obj/item/wardrobe/chaplain,
-		/obj/item/storage/backpack/cultpack,
-		/obj/item/storage/bible,
+		/obj/item/backpack/cultpack,
+		/obj/item/bible,
 		/obj/item/pda/chaplain,
 		/obj/item/radio/headset,
 		/obj/item/candlepack,
@@ -152,6 +152,6 @@
 
 /obj/structure/closet/secure/counselor_personal/New()
 	. = ..()
-	var/obj/item/storage/backpack/BPK = new /obj/item/storage/backpack(src)
+	var/obj/item/backpack/BPK = new /obj/item/backpack(src)
 	var/obj/item/storage/box/B = new(BPK)
 	new /obj/item/pen(B)

@@ -163,7 +163,7 @@
 			increase_tension(user)
 
 /obj/item/crossbow/afterattack(atom/target, mob/living/user, flag, params)
-	if(istype(target, /obj/item/storage/backpack))
+	if(istype(target, /obj/item/backpack))
 		dropped()
 		return
 

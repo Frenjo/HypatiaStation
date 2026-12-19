@@ -189,7 +189,7 @@
 
 	if(isnotnull(design.build_path))
 		var/obj/new_item = new design.build_path(src)
-		if(new_item.type == /obj/item/storage/backpack/holding)
+		if(new_item.type == /obj/item/backpack/holding)
 			new_item.investigate_log("built by [order.user_key]", "singulo")
 		new_item.reliability = order.reliability
 		new_item.forceMove(loc)

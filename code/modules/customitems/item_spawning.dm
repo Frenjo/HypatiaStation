@@ -56,13 +56,13 @@
 						qdel(C)
 						ok = M.equip_if_possible(I, SLOT_ID_ID_STORE, FALSE) // if TRUE, last argument deletes on fail
 						break
-				else if(istype(Item,/obj/item/storage/belt))
+				else if(istype(Item,/obj/item/belt))
 					if(M.ckey == "jakksergal" && M.real_name == "Nashi Ra'hal" && M.mind.job_alt_title && M.mind.job_alt_title != "Nurse" && M.mind.job_alt_title != "Chemist")
 						qdel(Item)
 						continue
-					var/obj/item/storage/belt/medical/fluff/nashi_belt/I = Item
-					if(istype(M.belt,/obj/item/storage/belt))
-						for(var/obj/item/storage/belt/B in M)
+					var/obj/item/belt/medical/fluff/nashi_belt/I = Item
+					if(istype(M.belt,/obj/item/belt))
+						for(var/obj/item/belt/B in M)
 							qdel(B)
 							M.belt = null
 						ok = M.equip_if_possible(I, SLOT_ID_BELT, FALSE)

@@ -1,6 +1,7 @@
-/obj/item/storage/wallet
+/obj/item/wallet
 	name = "wallet"
 	desc = "It can hold a few small and personal things."
+	icon = 'icons/obj/storage/storage.dmi'
 	storage_type = /datum/storage/wallet
 	icon_state = "wallet"
 	w_class = WEIGHT_CLASS_SMALL
@@ -8,7 +9,7 @@
 
 	var/obj/item/card/id/front_id = null
 
-/obj/item/storage/wallet/random/New()
+/obj/item/wallet/random/New()
 	var/list/cash_types = list(
 		/obj/item/cash/c10, /obj/item/cash/c100,
 		/obj/item/cash/c1000, /obj/item/cash/c20,
@@ -34,7 +35,7 @@
 		starts_with.Add(item3_type)
 	. = ..()
 
-/obj/item/storage/wallet/update_icon()
+/obj/item/wallet/update_icon()
 	if(front_id)
 		switch(front_id.icon_state)
 			if("id")
@@ -51,9 +52,9 @@
 				return
 	icon_state = "wallet"
 
-/obj/item/storage/wallet/get_id()
+/obj/item/wallet/get_id()
 	return front_id
 
-/obj/item/storage/wallet/get_access()
+/obj/item/wallet/get_access()
 	var/obj/item/I = get_id()
 	return isnotnull(I) ? I.get_access() : ..()

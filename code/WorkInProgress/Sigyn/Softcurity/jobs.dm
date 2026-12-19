@@ -139,7 +139,7 @@
 	equip(var/mob/living/carbon/human/H)
 		if(!H)	return 0
 		H.equip_to_slot_or_del(new /obj/item/radio/headset/heads/hop(H), slot_ears)
-		if(H.backbag == 2) H.equip_to_slot_or_del(new /obj/item/storage/backpack(H), SLOT_ID_BACK)
+		if(H.backbag == 2) H.equip_to_slot_or_del(new /obj/item/backpack(H), SLOT_ID_BACK)
 		if(H.backbag == 3) H.equip_to_slot_or_del(new /obj/item/storage/satchel_norm(H), SLOT_ID_BACK)
 		H.equip_to_slot_or_del(new /obj/item/storage/box/survival(H.back), SLOT_ID_IN_BACKPACK)
 		H.equip_to_slot_or_del(new /obj/item/clothing/under/rank/head_of_personnel(H), SLOT_ID_WEAR_UNIFORM)

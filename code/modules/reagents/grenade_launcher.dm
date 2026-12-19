@@ -28,7 +28,7 @@
 			to_chat(usr, SPAN_WARNING("The grenade launcher cannot hold more grenades."))
 
 /obj/item/gun/grenadelauncher/afterattack(obj/target, mob/user , flag)
-	if(istype(target, /obj/item/storage/backpack))
+	if(istype(target, /obj/item/backpack))
 		return
 
 	else if(locate(/obj/structure/table, src.loc))

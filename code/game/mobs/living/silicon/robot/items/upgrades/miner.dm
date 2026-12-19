@@ -39,14 +39,14 @@
 	if(!..())
 		return FALSE
 	var/obj/item/robot_model/miner/model = robby.model
-	if(locate(/obj/item/storage/bag/ore/holding) in model.modules)
+	if(locate(/obj/item/bag/ore/holding) in model.modules)
 		to_chat(user, SPAN_WARNING("\The [robby] already has a holding satchel installed!")) // Can only have one!
 		return FALSE
 
 	// Removes the standard satchel.
-	var/obj/item/storage/bag/ore/satchel = locate() in model.modules
+	var/obj/item/bag/ore/satchel = locate() in model.modules
 	qdel(satchel)
 
-	model.modules.Add(new /obj/item/storage/bag/ore/holding(src)) // Adds a holding satchel.
+	model.modules.Add(new /obj/item/bag/ore/holding(src)) // Adds a holding satchel.
 	model.rebuild()
 	return TRUE

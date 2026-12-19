@@ -32,7 +32,7 @@
 
 	uniform = /obj/item/clothing/under/soviet
 	suit = /obj/item/clothing/suit/hgpirate
-	back = /obj/item/storage/satchel
+	back = /obj/item/satchel
 	belt = /obj/item/gun/projectile/mateba
 
 	head = /obj/item/clothing/head/hgpiratecap

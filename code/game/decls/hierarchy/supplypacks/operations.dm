@@ -46,8 +46,8 @@
 	name = "Contraband crate"
 	contains = list(
 		/obj/item/seeds/tomato/blood,
-		/obj/item/storage/pill_bottle/zoom,
-		/obj/item/storage/pill_bottle/happy,
+		/obj/item/pill_bottle/zoom,
+		/obj/item/pill_bottle/happy,
 		/obj/item/reagent_holder/food/drinks/bottle/pwine
 	)
 	cost = 30

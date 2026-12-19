@@ -50,7 +50,7 @@
 
 	pda_type = /obj/item/pda/botanist
 
-	satchel_one = /obj/item/storage/satchel/hyd
+	satchel_one = /obj/item/satchel/hyd
 
 /*
  * Clown
@@ -59,7 +59,7 @@
 	name = "Clown"
 
 	uniform = /obj/item/clothing/under/rank/clown
-	back = /obj/item/storage/backpack/clown
+	back = /obj/item/backpack/clown
 
 	mask = /obj/item/clothing/mask/gas/clown_hat
 	shoes = /obj/item/clothing/shoes/clown_shoes
@@ -125,7 +125,7 @@
 
 	uniform = /obj/item/clothing/under/rank/chaplain
 
-	l_hand = /obj/item/storage/bible
+	l_hand = /obj/item/bible
 
 	pda_type = /obj/item/pda/chaplain
 

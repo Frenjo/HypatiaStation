@@ -1,4 +1,4 @@
-/obj/item/storage/backpack/holding
+/obj/item/backpack/holding
 	name = "bag of holding"
 	desc = "A backpack that opens into a localised pocket of bluespace."
 	icon_state = "holdingpack"
@@ -15,18 +15,18 @@
 	storage_type = /datum/storage/backpack/holding
 
 
-/obj/item/storage/backpack/holding/attack_by(obj/item/I, mob/user)
+/obj/item/backpack/holding/attack_by(obj/item/I, mob/user)
 	if(crit_fail)
 		to_chat(user, SPAN_WARNING("The bluespace generator isn't working."))
 		return TRUE
 
-	if(istype(I, /obj/item/storage/backpack/holding) && !I.crit_fail)
+	if(istype(I, /obj/item/backpack/holding) && !I.crit_fail)
 		to_chat(user, SPAN_WARNING("The bluespace interfaces of the two devices conflict and malfunction."))
 		qdel(I)
 		return TRUE
 
 	/* //BoH+BoH=Singularity, commented out.
-	if(istype(I, /obj/item/storage/backpack/holding) && !I.crit_fail)
+	if(istype(I, /obj/item/backpack/holding) && !I.crit_fail)
 		investigate_log("has become a singularity. Caused by [user.key]","singulo")
 		user << "\red The bluespace interfaces of the two devices catastrophically malfunction!"
 		del(I)
@@ -40,7 +40,7 @@
 
 	return ..()
 
-/obj/item/storage/backpack/holding/proc/failcheck(mob/user)
+/obj/item/backpack/holding/proc/failcheck(mob/user)
 	if(prob(reliability))
 		return 1 // No failure!
 	if(prob(reliability))
@@ -69,7 +69,7 @@
 	add_component(/datum/component/construction/reversible/bag_of_holding)
 
 /datum/component/construction/reversible/bag_of_holding
-	result = /obj/item/storage/backpack/holding
+	result = /obj/item/backpack/holding
 
 	steps = list(
 		list(

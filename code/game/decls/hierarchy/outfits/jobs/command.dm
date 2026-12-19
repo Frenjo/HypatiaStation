@@ -25,8 +25,8 @@
 	id_type = /obj/item/card/id/gold
 	pda_type = /obj/item/pda/captain
 
-	backpack = /obj/item/storage/backpack/captain
-	satchel_one = /obj/item/storage/satchel/cap
+	backpack = /obj/item/backpack/captain
+	satchel_one = /obj/item/satchel/cap
 
 /decl/hierarchy/outfit/job/command/captain/post_equip(mob/living/carbon/human/user)
 	. = ..()

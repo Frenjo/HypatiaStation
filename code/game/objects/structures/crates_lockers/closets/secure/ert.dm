@@ -15,7 +15,7 @@
 		/obj/item/clothing/head/helmet/space/ert/commander,
 		/obj/item/clothing/suit/space/ert/commander,
 		/obj/item/plastique,
-		/obj/item/storage/belt/security/full,
+		/obj/item/belt/security/full,
 		/obj/item/gun/energy/ion,
 		/obj/item/gun/energy/gun/nuclear,
 		/obj/item/clothing/glasses/thermal,
@@ -40,7 +40,7 @@
 		/obj/item/clothing/head/helmet/space/ert/security,
 		/obj/item/clothing/suit/space/ert/security,
 		/obj/item/plastique,
-		/obj/item/storage/belt/security/full,
+		/obj/item/belt/security/full,
 		/obj/item/gun/energy/ion,
 		/obj/item/gun/energy/gun/nuclear,
 		/obj/item/clothing/glasses/thermal
@@ -63,8 +63,8 @@
 		/obj/item/clothing/head/helmet/space/ert/engineer,
 		/obj/item/clothing/suit/space/ert/engineer,
 		/obj/item/gun/energy/taser,
-		/obj/item/storage/belt/utility/full,
-		/obj/item/storage/backpack/industrial/full,
+		/obj/item/belt/utility/full,
+		/obj/item/backpack/industrial/full,
 		/obj/item/t_scanner,
 		/obj/item/clothing/glasses/meson
 	)
@@ -86,7 +86,7 @@
 		/obj/item/clothing/head/helmet/space/ert/medical,
 		/obj/item/clothing/suit/space/ert/medical,
 		/obj/item/gun/energy/taser,
-		/obj/item/storage/backpack/medic/full,
-		/obj/item/storage/belt/medical,
+		/obj/item/backpack/medic/full,
+		/obj/item/belt/medical,
 		/obj/item/clothing/glasses/hud/health
 	)

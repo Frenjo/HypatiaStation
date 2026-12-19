@@ -25,7 +25,7 @@
 	desc = "Seems like a wetsuit with reinforced plating seamlessly attached to it. Very chic."
 	armor = list(melee = 20, bullet = 20, laser = 50, energy = 50, bomb = 50, bio = 100, rad = 100)
 	can_store = list(
-		/obj/item/flashlight, /obj/item/tank, /obj/item/storage/bag/ore,
+		/obj/item/flashlight, /obj/item/tank, /obj/item/bag/ore,
 		/obj/item/t_scanner, /obj/item/pickaxe, /obj/item/rcd
 	)
 	heat_protection = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS | HANDS
@@ -67,7 +67,7 @@
 /obj/item/clothing/suit/space/soghun
 	armor = list(melee = 40, bullet = 30, laser = 30, energy = 15, bomb = 35, bio = 100, rad = 50)
 	can_store = list(
-		/obj/item/flashlight, /obj/item/tank, /obj/item/storage/bag/ore,
+		/obj/item/flashlight, /obj/item/tank, /obj/item/bag/ore,
 		/obj/item/t_scanner, /obj/item/pickaxe, /obj/item/rcd
 	)
 	heat_protection = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS | HANDS

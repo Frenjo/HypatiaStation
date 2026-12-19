@@ -43,7 +43,7 @@
 			updateUsrDialog()
 	else if(processing)
 		to_chat(user, SPAN_WARNING("The biogenerator is currently processing."))
-	else if(istype(O, /obj/item/storage/bag/plants))
+	else if(istype(O, /obj/item/bag/plants))
 		var/i = 0
 		for(var/obj/item/reagent_holder/food/snacks/grown/G in contents)
 			i++
@@ -189,15 +189,15 @@
 			new/obj/item/nutrient/rh(src.loc)
 			new/obj/item/nutrient/rh(src.loc)
 		if("wallet")
-			new/obj/item/storage/wallet(src.loc)
+			new/obj/item/wallet(src.loc)
 		if("gloves")
 			new/obj/item/clothing/gloves/botanic_leather(src.loc)
 		if("tbelt")
-			new/obj/item/storage/belt/utility(src.loc)
+			new/obj/item/belt/utility(src.loc)
 		if("satchel")
-			new/obj/item/storage/satchel(src.loc)
+			new/obj/item/satchel(src.loc)
 		if("cashbag")
-			new/obj/item/storage/bag/cash(src.loc)
+			new/obj/item/bag/cash(src.loc)
 		if("monkey")
 			new/mob/living/carbon/primitive/monkey(src.loc)
 	processing = 0

@@ -6,8 +6,8 @@
 
 	l_ear = /obj/item/radio/headset/sec
 
-	backpack = /obj/item/storage/backpack/security
-	satchel_one = /obj/item/storage/satchel/sec
+	backpack = /obj/item/backpack/security
+	satchel_one = /obj/item/satchel/sec
 
 /*
  * Head of Security
@@ -76,8 +76,8 @@
 
 	pda_type = /obj/item/pda/detective
 
-	backpack = /obj/item/storage/backpack
-	satchel_one = /obj/item/storage/satchel/norm
+	backpack = /obj/item/backpack
+	satchel_one = /obj/item/satchel/norm
 
 // Forensic Technician
 /decl/hierarchy/outfit/job/security/detective/forensics
@@ -122,5 +122,5 @@
 
 	pda_type = /obj/item/pda/medical
 
-	backpack = /obj/item/storage/backpack/medic
-	satchel_one = /obj/item/storage/satchel/med
+	backpack = /obj/item/backpack/medic
+	satchel_one = /obj/item/satchel/med

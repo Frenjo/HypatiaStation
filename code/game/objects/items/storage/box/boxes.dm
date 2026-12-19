@@ -249,7 +249,7 @@
 	desc = "It has pictures of pill bottles on its front."
 
 	starts_with = list(
-		/obj/item/storage/pill_bottle = 7
+		/obj/item/pill_bottle = 7
 	)
 
 // Snap Pops

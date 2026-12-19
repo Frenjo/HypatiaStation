@@ -41,7 +41,7 @@
 	slowdown = 1
 	armor = list(melee = 40, bullet = 5, laser = 20, energy = 5, bomb = 35, bio = 100, rad = 80)
 	can_store = list(
-		/obj/item/flashlight, /obj/item/tank, /obj/item/storage/bag/ore,
+		/obj/item/flashlight, /obj/item/tank, /obj/item/bag/ore,
 		/obj/item/t_scanner, /obj/item/pickaxe, /obj/item/rcd,
 		/obj/item/suit_cooling_unit
 	)
