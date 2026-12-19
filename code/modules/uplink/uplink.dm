@@ -17,6 +17,7 @@
 	var/welcome			// The welcome message shown at the top of the window.
 	var/uses			// The number of telecrystals left.
 	var/active = FALSE	// Whether this is unlocked.
+	var/memory_text		// What the owner remembers about how to unlock this.
 
 /obj/item/uplink/New(atom/new_loc, telecrystals)
 	. = ..()

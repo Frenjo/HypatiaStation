@@ -18,9 +18,10 @@
 	antag_hud_icon_state = "hudchangeling"
 	ninja_hud_icon_state = "hudchangeling"
 
-	panel_key = "changeling"
-	panel_title = "changeling"
-	panel_order = 4
+	panel_order = 5
+	can_give_in_panel = TRUE
+	removal_text = "You grow weak and lose your powers! You are no longer a changeling and are stuck in your current form!"
+	objectives_label = "Randomize Changeling"
 
 	create_order = 2
 	create_label = "Make Changelings"
@@ -97,38 +98,39 @@
 /*
  * Admin Panel
  */
-/decl/special_role/changeling/get_panel_content(datum/mind/changeling)
-	if(!changeling.has_special_role(type))
-		return "[get_panel_link(changeling, "changeling", "yes")]|<b>NO</b>"
+// Returns the DNA that the provided changeling started with.
+/decl/special_role/changeling/proc/get_initial_dna(datum/mind/changeling)
+	RETURN_TYPE(/datum/dna)
 
-	. = "<b>YES</b>|[get_panel_link(changeling, "clear", "no")]"
-	if(!length(changeling.objectives))
-		. += "<br>Objectives are empty! [get_panel_link(changeling, "autoobjectives", "Randomize!")]"
-	var/list/absorbed_dna = changeling.changeling?.absorbed_dna
-	if(length(absorbed_dna) && changeling.current.real_name != absorbed_dna[1])
-		. += "<br>[get_panel_link(changeling, "initialdna", "Transform to initial appearance.")]"
+	return locate(/datum/dna) in changeling.changeling?.absorbed_dna
+
+/decl/special_role/changeling/can_give_to(mob/living/body)
+	return can_give_in_panel && (ishuman(body) || ismonkey(body))
+
+/decl/special_role/changeling/get_panel_tools(datum/mind/changeling)
+	var/datum/dna/initial_dna = get_initial_dna(changeling)
+	if(isnull(initial_dna) || changeling.current?.real_name == initial_dna.real_name)
+		return list()
+	return list(list(get_panel_button("Transform to Initial Appearance", "initialdna")))
 
 /decl/special_role/changeling/handle_panel_action(datum/mind/changeling, mob/user, action)
 	var/mob/living/carbon/body = changeling.current
 	switch(action)
-		if("clear")
-			if(remove_antagonist(changeling))
-				to_chat(body, SPAN_DANGER("<font size=3>You grow weak and lose your powers! You are no longer a changeling and are stuck in your current form!</font>"))
-				log_admin("[key_name_admin(user)] has de-changeling'ed [body].")
-		if("changeling")
-			if(!changeling.has_special_role(type))
+		if("give")
+			if(!changeling.has_special_role(type) && can_give_to(body))
 				to_chat(body, SPAN_DANGER("Your powers are awoken. A flash of memory returns to us..."))
-				setup_by_admin(body)
-				log_admin("[key_name_admin(user)] has changeling'ed [body].")
-		if("autoobjectives")
-			if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-				forge_changeling_objectives(body)
-				to_chat(user, SPAN_INFO("The objectives for changeling [changeling.key] have been generated. You can edit them and anounce manually."))
+			..()
 		if("initialdna")
-			if(!length(changeling.changeling?.absorbed_dna))
+			var/datum/dna/initial_dna = get_initial_dna(changeling)
+			if(isnull(initial_dna))
 				to_chat(user, SPAN_WARNING("Resetting DNA failed!"))
 			else
-				body.dna = changeling.changeling.absorbed_dna[1]
+				body.dna = initial_dna
 				body.real_name = body.dna.real_name
 				body.UpdateAppearance()
 				domutcheck(body, null)
+		else
+			..()
+
+/decl/special_role/changeling/forge_objectives_by_admin(datum/mind/changeling)
+	forge_changeling_objectives(changeling.current)

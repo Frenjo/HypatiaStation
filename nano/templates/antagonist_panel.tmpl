@@ -1,0 +1,85 @@
+<!--
+Title: Antagonist panel, for admins to edit somebody's special roles.
+Used In File(s): \code\game\datums\mind\mind_panel.dm
+ -->
+<div class="statusDisplay agBox">
+	<div><b>{{:name}}</b>{{if real_name}} (as {{:real_name}}){{/if}}</div>
+	<div><span class="agLabel">Played By:</span> {{:key || ''}} ({{:connected ? 'synced' : 'not synced'}})</div>
+	<div class="agButtons"><span class="agLabel">Assigned Role:</span><span class="agNote">{{:job || ''}}</span>{{:~link('Edit', 'pencil', {'role_edit' : 1})}}</div>
+</div>
+
+{{if implants.length}}
+	<h3 class="agHeader">Implants</h3>
+	<div class="statusDisplay agBox agRows">
+		{{for implants}}
+			<div class="agRow">
+				<div class="{{:is_antagonist ? 'bad' : 'agLabel'}}">{{:title}}:</div>
+				<div class="agButtons">
+					{{for groups}}
+						<div class="agGroup">
+							{{if #index}}<span class="agSeparator">|</span>{{/if}}
+							{{for items}}
+								{{if note}}<span class="agNote">{{:note}}</span>{{else}}{{:~link(text, icon, link, status)}}{{/if}}
+							{{/for}}
+						</div>
+					{{/for}}
+				</div>
+			</div>
+		{{/for}}
+	</div>
+{{/if}}
+
+<h3 class="agHeader">Roles</h3>
+<div class="statusDisplay agBox agRows">
+	{{for roles}}
+		<div class="agRow">
+			<div class="{{:is_antagonist ? 'bad' : 'agLabel'}}">{{:title}}:</div>
+			<div class="agButtons">
+				{{for groups}}
+					<div class="agGroup">
+						{{if #index}}<span class="agSeparator">|</span>{{/if}}
+						{{for items}}
+							{{if note}}<span class="agNote">{{:note}}</span>{{else}}{{:~link(text, icon, link, status)}}{{/if}}
+						{{/for}}
+					</div>
+				{{/for}}
+			</div>
+		</div>
+	{{/for}}
+</div>
+
+<h3 class="agHeader">Objectives</h3>
+<div class="statusDisplay agBox">
+	{{if objectives.length}}
+		{{for objectives}}
+			<div class="agObjective">
+				<b>{{:#index + 1}}</b>
+				<div>{{:text}}</div>
+				<div class="agButtons">
+					{{:~link('Edit', 'pencil', {'obj_edit' : ref})}}
+					{{:~link('Delete', 'trash', {'obj_delete' : ref})}}
+					{{:~link('Toggle Completion', null, {'obj_completed' : ref}, null, completed ? 'agDone' : 'redButton')}}
+				</div>
+			</div>
+		{{/for}}
+	{{else}}
+		<div>EMPTY</div>
+	{{/if}}
+	<div class="agButtons">
+		{{:~link('Add Objective', 'plus', {'obj_add' : 1})}}
+		{{:~link('Announce Objectives', 'comment', {'obj_announce' : 1})}}
+	</div>
+	{{if objective_buttons.length}}
+		<div class="agButtons">
+			{{for objective_buttons}}
+				{{:~link(text, icon, link, status)}}
+			{{/for}}
+		</div>
+	{{/if}}
+</div>
+
+<h3 class="agHeader">Memory</h3>
+<div class="statusDisplay agBox">
+	{{if memory}}<div class="agMemory" data-scroll="memory">{{:memory}}</div>{{/if}}
+	<div class="agButtons">{{:~link('Edit Memory', 'pencil', {'memory_edit' : 1})}}</div>
+</div>

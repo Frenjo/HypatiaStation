@@ -3,19 +3,35 @@
 	set name = "Create Antagonist"
 	set desc = "Auto-create an antagonist of your choice"
 
-	if(isnotnull(holder))
-		holder.one_click_antag()
+	holder?.ui_interact(mob, "create_antagonist")
 
-/datum/admins/proc/one_click_antag()
-	var/dat = "<B>One-click Antagonist</B><br>"
+// This uses nano/templates/create_antagonist.tmpl and nano/css/antagonist.css.
+/datum/admins/ui_interact(mob/user, ui_key = "create_antagonist", datum/nanoui/ui = null)
+	var/list/crew_roles = list()
+	var/list/ghost_roles = list()
 	for_no_type_check(var/decl/special_role/role, get_ordered_special_roles("create_order"))
-		if(!role.create_hidden)
-			dat += "<a href='byond://?src=\ref[src];makeAntag=[role.type]'>[role.create_label]</a><br>"
-	SHOW_BROWSER(usr, dat, "window=oneclickantag;size=400x400")
+		if(role.create_hidden)
+			continue
+		var/alist/role_data = alist("type" = "[role.type]", "label" = role.create_label, "amount" = role.create_amount)
+		if(isnull(role.create_prompt))
+			crew_roles += list(role_data)
+		else
+			ghost_roles += list(role_data)
+
+	var/alist/data = alist("crew_roles" = crew_roles, "ghost_roles" = ghost_roles)
+	ui = global.PCnanoui.try_update_ui(user, src, ui_key, ui, data)
+	if(isnull(ui))
+		ui = new /datum/nanoui(user, src, ui_key, "create_antagonist.tmpl", "Create Antagonist", 400, 400)
+		ui.add_stylesheet("antagonist.css")
+		ui.set_initial_data(data)
+		ui.open()
+
+/datum/admins/get_nanoui_status(mob/user)
+	return (user.client == owner && (rights & R_FUN)) ? STATUS_INTERACTIVE : STATUS_DISABLED
 
 // Called when one of the buttons in the window is clicked.
 /datum/admins/proc/create_antagonists(role_path)
-	if(!ispath(role_path, /decl/special_role))
+	if(!check_rights(R_FUN) || !ispath(role_path, /decl/special_role))
 		return
 	var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
 	if(isnull(role?.create_order) || role.create_hidden)

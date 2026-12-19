@@ -11,12 +11,12 @@
 	antag_hud_icon_state = "hudwizard"
 	ninja_hud_icon_state = "hudwizard"
 
-	panel_key = "wizard"
-	panel_title = "wizard"
-	panel_order = 3
+	panel_order = 4
+	can_give_in_panel = TRUE
+	objectives_label = "Randomize Wizard"
 
 	create_order = 6
-	create_label = "Make Wizard (Requires Ghosts)"
+	create_label = "Make Wizard"
 	create_log_name = "a wizard"
 	create_amount = 1
 	create_prompt = "Do you wish to be considered for the position of Space Wizard Foundation 'diplomat'?"
@@ -109,32 +109,27 @@
 /*
  * Admin Panel
  */
-/decl/special_role/wizard/get_panel_content(datum/mind/wizard)
-	if(!wizard.has_special_role(type))
-		return "[get_panel_link(wizard, "wizard", "yes")]|<b>NO</b>"
-
-	. = "<b>YES</b>|[get_panel_link(wizard, "clear", "no")]"
-	. += "<br>[get_panel_link(wizard, "lair", "To lair")], <a href='byond://?src=\ref[wizard];common=undress'>undress</a>, [get_panel_link(wizard, "dressup", "dress up")], [get_panel_link(wizard, "name", "let choose name")]."
-	if(!length(wizard.objectives))
-		. += "<br>Objectives are empty! [get_panel_link(wizard, "autoobjectives", "Randomize!")]"
+/decl/special_role/wizard/get_panel_tools(datum/mind/wizard)
+	return list(
+		list(get_antagonist_panel_button("Undress", alist("common" = "undress")), get_panel_button("Dress Up", "dressup")),
+		list(get_panel_button("To Lair", "lair")),
+		list(get_panel_button("Let Choose Name", "name"))
+	)
 
 /decl/special_role/wizard/handle_panel_action(datum/mind/wizard, mob/user, action)
 	var/mob/living/body = wizard.current
 	switch(action)
-		if("clear")
-			if(remove_antagonist(wizard))
-				to_chat(body, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a wizard!</font>"))
-				log_admin("[key_name_admin(user)] has de-wizard'ed [body].")
-		if("wizard")
-			if(!wizard.has_special_role(type) && setup_by_admin(body))
-				log_admin("[key_name_admin(user)] has wizard'ed [body].")
 		if("lair")
+			if(!length(GLOBL.wizardstart))
+				to_chat(user, SPAN_WARNING("This map doesn't have a lair!"))
+				return
 			body.forceMove(pick(GLOBL.wizardstart))
 		if("dressup")
 			equip_wizard(body)
 		if("name")
 			name_wizard(body)
-		if("autoobjectives")
-			if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-				forge_wizard_objectives(body)
-				to_chat(user, SPAN_INFO("The objectives for wizard [wizard.key] have been generated. You can edit them and anounce manually."))
+		else
+			..()
+
+/decl/special_role/wizard/forge_objectives_by_admin(datum/mind/wizard)
+	forge_wizard_objectives(wizard.current)

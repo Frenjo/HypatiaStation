@@ -5,7 +5,7 @@
 
 	create_order = 11
 	create_hidden = TRUE
-	create_label = "Make Deathsquad (Syndicate) (Requires Ghosts)"
+	create_label = "Make Deathsquad (Syndicate)"
 	create_log_name = "a death squad"
 	create_amount = 6
 	create_prompt = "Do you wish to be considered for an elite Syndicate strike team being sent in?"

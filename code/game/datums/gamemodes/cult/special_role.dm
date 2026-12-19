@@ -19,9 +19,8 @@
 	team_icon_state = "cult"
 	team_roles = list(/decl/special_role/cultist)
 
-	panel_key = "cult"
-	panel_title = "cult"
-	panel_order = 2
+	panel_order = 3
+	can_give_in_panel = TRUE
 	loyalty_implant_text = "The nanobots in the loyalty implant remove all thoughts about being in a cult. Have a productive day!"
 
 	create_order = 4
@@ -222,32 +221,22 @@
 /*
  * Admin Panel
  */
-/decl/special_role/cultist/get_panel_content(datum/mind/cultist)
-	var/mob/living/carbon/human/body = cultist.current
-	if(ismonkey(body) || body.is_loyalty_implanted())
-		return "<B>LOYAL EMPLOYEE</B>|cultist"
+/decl/special_role/cultist/can_give_to(mob/living/carbon/human/body)
+	return ..() && !body.is_loyalty_implanted()
 
-	if(cultist.has_special_role(type))
-		. = "[get_panel_link(cultist, "clear", "employee")]|<b>CULTIST</b>"
-		. += "<br>Give [get_panel_link(cultist, "tome", "tome")]|[get_panel_link(cultist, "amulet", "amulet")]."
-	else
-		. = "<b>EMPLOYEE</b>|[get_panel_link(cultist, "cultist", "cultist")]"
+/decl/special_role/cultist/get_panel_tools(datum/mind/cultist)
+	return list(list(get_panel_button("Give Tome", "tome"), get_panel_button("Give Amulet", "amulet")))
 
 /decl/special_role/cultist/handle_panel_action(datum/mind/cultist, mob/user, action)
 	switch(action)
-		if("clear")
-			if(remove_antagonist(cultist))
-				to_chat(cultist.current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a cultist!</font>"))
-				log_admin("[key_name_admin(user)] has de-cult'ed [cultist.current].")
-		if("cultist")
-			if(setup_by_admin(cultist.current))
-				log_admin("[key_name_admin(user)] has cult'ed [cultist.current].")
 		if("tome")
 			if(ishuman(cultist.current) && !give_tome(cultist.current))
 				to_chat(user, SPAN_WARNING("Spawning tome failed!"))
 		if("amulet")
 			if(!equip_cultist(cultist.current))
 				to_chat(user, SPAN_WARNING("Spawning amulet failed!"))
+		else
+			..()
 
 /decl/special_role/cultist/setup_by_admin(mob/living/cultist)
 	cultist.mind_initialize()

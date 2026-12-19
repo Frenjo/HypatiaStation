@@ -6,9 +6,9 @@
 	report_name = "malfunctioning AI"
 	report_game_mode = /datum/game_mode/malfunction
 
-	panel_key = "silicon"
-	panel_title = "silicon"
-	panel_order = 7
+	panel_order = 8
+	can_give_in_panel = TRUE
+	removal_text = "You have been patched! You are no longer malfunctioning!"
 
 	create_order = 5
 	create_label = "Make Malf AI"
@@ -158,20 +158,19 @@
 /*
  * Admin Panel
  */
-/decl/special_role/malf_ai/has_panel_section(mob/living/body)
-	return issilicon(body)
+/decl/special_role/malf_ai/can_give_to(mob/living/body)
+	return can_give_in_panel && isAI(body)
 
-/decl/special_role/malf_ai/get_panel_content(datum/mind/malf)
-	. = ""
-	if(isAI(malf.current))
-		if(malf.has_special_role(type))
-			. += "<b>MALF</b>|[get_panel_link(malf, "unmalf", "not malf")]"
-		else
-			. += "[get_panel_link(malf, "malf", "malf")]|<b>NOT MALF</b>"
+// Any AI can have emagged cyborgs, whether or not it's malfunctioning.
+/decl/special_role/malf_ai/has_panel_tools(datum/mind/malf)
+	return issilicon(malf.current)
 
+/decl/special_role/malf_ai/get_panel_tools(datum/mind/malf)
+	. = list()
 	var/mob/living/silicon/robot/robot = malf.current
 	if(istype(robot) && robot.emagged)
-		. += "<br>Cyborg: Is emagged! [get_panel_link(malf, "unemag", "Unemag!")]<br>0th law: [robot.laws.zeroth]"
+		. += list(list(get_antagonist_panel_note("Cyborg is emagged!"), get_panel_button("Unemag", "unemag")))
+		. += list(list(get_antagonist_panel_note("0th Law: [robot.laws.zeroth]")))
 
 	var/mob/living/silicon/ai/ai = malf.current
 	if(istype(ai) && length(ai.connected_robots))
@@ -179,17 +178,13 @@
 		for(var/mob/living/silicon/robot/R in ai.connected_robots)
 			if(R.emagged)
 				emagged_robots++
-		. += "<br>[emagged_robots] of [length(ai.connected_robots)] slaved cyborgs are emagged. [get_panel_link(malf, "unemagcyborgs", "Unemag")]"
+		. += list(list(
+			get_antagonist_panel_note("[emagged_robots] of [length(ai.connected_robots)] slaved cyborgs are emagged."),
+			get_panel_button("Unemag", "unemagcyborgs")
+		))
 
 /decl/special_role/malf_ai/handle_panel_action(datum/mind/malf, mob/user, action)
 	switch(action)
-		if("unmalf")
-			if(remove_antagonist(malf))
-				to_chat(malf.current, SPAN_DANGER("<font size=3>You have been patched! You are no longer malfunctioning!</font>"))
-				log_admin("[key_name_admin(user)] has de-malf'ed [malf.current].")
-		if("malf")
-			setup_by_admin(malf.current)
-			log_admin("[key_name_admin(user)] has malf'ed [malf.current].")
 		if("unemag")
 			var/mob/living/silicon/robot/robby = malf.current
 			if(istype(robby))
@@ -201,6 +196,8 @@
 				for(var/mob/living/silicon/robot/robby in ai.connected_robots)
 					robby.unemag()
 				log_admin("[key_name_admin(user)] has unemag'ed [ai]'s Cyborgs.")
+		else
+			..()
 
 /decl/special_role/malf_ai/setup_by_admin(mob/living/silicon/ai/malf)
 	malf.mind_initialize()

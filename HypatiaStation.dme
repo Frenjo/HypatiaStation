@@ -383,6 +383,7 @@
 #include "code\game\datums\mind\mind_antagonist.dm"
 #include "code\game\datums\mind\mind_init.dm"
 #include "code\game\datums\mind\mind_memory.dm"
+#include "code\game\datums\mind\mind_panel.dm"
 #include "code\game\datums\mind\mind_topic.dm"
 #include "code\game\datums\processes\_process.dm"
 #include "code\game\datums\processes\air.dm"

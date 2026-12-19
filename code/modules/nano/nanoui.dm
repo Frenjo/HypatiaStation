@@ -10,8 +10,8 @@ nanoui is used to open and update nano browser uis
 /datum/nanoui
 	// the user who opened this ui
 	var/mob/user
-	// the object this ui "belongs" to
-	var/atom/movable/src_object
+	// the datum this ui "belongs" to
+	var/datum/src_object
 	// the title of this ui
 	var/title
 	// the key of this ui, this is to allow multiple (different) uis for each src_object
@@ -51,7 +51,7 @@ nanoui is used to open and update nano browser uis
   * Create a new nanoui instance.
   *
   * @param nuser /mob The mob who has opened/owns this ui
-  * @param nsrc_object /obj|/mob The obj or mob which this ui belongs to
+  * @param nsrc_object /datum The datum which this ui belongs to
   * @param nui_key string A string key to use for this ui. Allows for multiple unique uis on one src_oject
   * @param ntemplate string The name of the template file from /nano/templates (e.g. "my_template.tmpl")
   * @param ntitle string The title of this ui
@@ -118,7 +118,9 @@ nanoui is used to open and update nano browser uis
   * @return nothing
   */
 /datum/nanoui/proc/update_status(push_update = FALSE)
-	if(isAI(user))
+	if(!ismovable(src_object)) // These don't have a location to check, so they always decide for themselves.
+		set_status(src_object.get_nanoui_status(user) || STATUS_DISABLED, push_update)
+	else if(isAI(user))
 		set_status(STATUS_INTERACTIVE, push_update) // interactive (green visibility)
 	else if(isrobot(user))
 		if(src_object in view(7, user)) // robots can see and interact with things they can see within 7 tiles
@@ -272,7 +274,8 @@ nanoui is used to open and update nano browser uis
 	if(length(templatel_data))
 		template_data_json = json_encode(templatel_data)
 
-	var/initial_data_json = replacetext(replacetext(json_encode(initial_data), "&#34;", "&amp;#34;"), "'", "&#39;")
+	// This goes inside of an attribute, so anything that's already been encoded has to be encoded again.
+	var/initial_data_json = replacetext(replacetext(json_encode(initial_data), "&", "&amp;"), "'", "&#39;")
 
 	var/url_parameters_json = json_encode(list("src" = "\ref[src]"))
 

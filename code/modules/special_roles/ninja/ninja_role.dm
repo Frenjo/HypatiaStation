@@ -10,9 +10,11 @@
 	antag_hud_icon_state = "hudninja"
 	ninja_hud_icon_state = "hudninja"
 
+	can_give_in_panel = TRUE
+
 	create_order = 9
 	create_hidden = TRUE
-	create_label = "Make Space Ninja (Requires Ghosts)"
+	create_label = "Make Space Ninja"
 	create_log_name = "a ninja"
 
 /decl/special_role/ninja/setup(mob/living/carbon/human/ninja)
@@ -259,6 +261,14 @@
 		else
 			directive += "There are no special supplemental instructions at this time."
 	return directive
+
+/*
+ * Admin Panel
+ */
+/decl/special_role/ninja/setup_by_admin(mob/living/carbon/human/ninja)
+	strip_equipment(ninja)
+	. = ..()
+	give_mission(ninja)
 
 /*
  * Antagonist Creation

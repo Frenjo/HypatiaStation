@@ -13,13 +13,14 @@
 	team_icon_state = "synd"
 	team_roles = list(/decl/special_role/operative)
 
-	panel_key = "nuclear"
-	panel_title = "nuclear"
-	panel_order = 5
+	panel_order = 6
+	can_give_in_panel = TRUE
+	removal_text = "You have been brainwashed! You are no longer a Syndicate operative!"
+	uses_uplink = TRUE
 
 	create_order = 8
 	create_hidden = TRUE
-	create_label = "Make Nuke Team (Requires Ghosts)"
+	create_label = "Make Nuke Team"
 	create_log_name = "a nuke team"
 	create_amount = 5
 	create_prompt = "Do you wish to be considered for a nuke team being sent in?"
@@ -74,9 +75,9 @@
 
 /decl/special_role/operative/proc/greet_operative(mob/living/carbon/human/operative, is_leader = FALSE)
 	to_chat(operative, SPAN_DANGER("<font size=3>You are a [syndicate_name()] [is_leader ? "leader" : "agent"].</font>"))
+	operative.mind.store_memory("<B>Syndicate Nuclear Bomb Code</B>: [nuke_code]")
+	to_chat(operative, "The nuclear authorisation code is: <B>[nuke_code]</B>")
 	if(is_leader)
-		operative.mind.store_memory("<B>Syndicate Nuclear Bomb Code</B>: [nuke_code]", 0, 0)
-		to_chat(operative, "The nuclear authorisation code is: <B>[nuke_code]</B>")
 		var/obj/item/paper/P = new /obj/item/paper()
 		P.info = "The nuclear authorisation code is: <b>[nuke_code]</b>"
 		P.name = "nuclear bomb code"
@@ -87,31 +88,25 @@
 /*
  * Admin Panel
  */
-/decl/special_role/operative/get_panel_content(datum/mind/operative)
-	if(!operative.has_special_role(type))
-		return "[get_panel_link(operative, "nuclear", "operative")]|<b>NANOTRASEN</b>"
-
-	. = "<b>OPERATIVE</b>|[get_panel_link(operative, "clear", "nanotrasen")]"
-	. += "<br>[get_panel_link(operative, "lair", "To shuttle")], <a href='byond://?src=\ref[operative];common=undress'>undress</a>, [get_panel_link(operative, "dressup", "dress up")]."
-	var/code = find_bomb_code()
-	if(code)
-		. += " Code is [code]. [get_panel_link(operative, "tellcode", "tell the code.")]"
+/decl/special_role/operative/get_panel_tools(datum/mind/operative)
+	return list(
+		list(get_antagonist_panel_button("Undress", alist("common" = "undress")), get_panel_button("Dress Up", "dressup")),
+		list(get_panel_button("To Mothership", "lair"))
+	)
 
 /decl/special_role/operative/handle_panel_action(datum/mind/operative, mob/user, action)
 	var/mob/living/carbon/human/body = operative.current
 	switch(action)
-		if("clear")
-			if(remove_antagonist(operative))
-				to_chat(body, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a Syndicate operative!</font>"))
-				log_admin("[key_name_admin(user)] has de-nuke op'ed [body].")
-		if("nuclear")
-			if(!operative.has_special_role(type) && setup_by_admin(body))
-				log_admin("[key_name_admin(user)] has nuke op'ed [body].")
 		if("lair")
 			if(!length(operative_spawns))
 				find_operative_spawns()
+			if(!length(operative_spawns))
+				to_chat(user, SPAN_WARNING("This map doesn't have a Syndicate mothership!"))
+				return
 			body.forceMove(pick(operative_spawns))
 		if("dressup")
+			if(!ishuman(body))
+				return
 			qdel(body.belt)
 			qdel(body.back)
 			qdel(body.l_ear)
@@ -125,20 +120,23 @@
 
 			if(!body.equip_outfit(/decl/hierarchy/outfit/syndicate/nuclear))
 				to_chat(user, SPAN_WARNING("Equipping a Syndicate failed!"))
-		if("tellcode")
-			var/code = find_bomb_code()
-			if(code)
-				operative.store_memory("<B>Syndicate Nuclear Bomb Code</B>: [code]", 0, 0)
-				to_chat(body, "The nuclear authorisation code is: <B>[code]</B>.")
-			else
-				to_chat(user, SPAN_WARNING("No valid nuke found!"))
+		else
+			..()
 
-// Returns the code for the first nuclear bomb that has a usable one.
-/decl/special_role/operative/proc/find_bomb_code()
+/decl/special_role/operative/setup_by_admin(mob/living/carbon/human/operative)
+	update_nuke_code()
+	return ..()
+
+// Makes sure that the code is for a real bomb, by using the station's one if the Syndicate don't have their own.
+/decl/special_role/operative/proc/update_nuke_code()
+	var/station_code
 	FOR_MACHINES_TYPED(bomb, /obj/machinery/nuclearbomb)
-		if(length(bomb.r_code) <= 5 && bomb.r_code != "LOLNO" && bomb.r_code != "ADMIN")
-			return bomb.r_code
-	return null
+		if(bomb.r_code == nuke_code)
+			return
+		if(isnull(station_code) && isstationlevel(GET_TURF_Z(bomb)) && isnotnull(text2num(bomb.r_code)))
+			station_code = bomb.r_code
+	if(isnotnull(station_code))
+		nuke_code = station_code
 
 /*
  * Antagonist Creation

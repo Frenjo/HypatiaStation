@@ -1,0 +1,14 @@
+<!--
+Title: Create Antagonist, for admins to give special roles to random players.
+Used In File(s): \code\modules\admin\verbs\one_click_antag.dm
+ -->
+<h3>From the Crew</h3>
+{{for crew_roles}}
+	{{:~link(label + '<span>up to ' + amount + '</span>', 'person', {'makeAntag' : type}, null, 'agCreate')}}
+{{/for}}
+
+<h3>From Ghosts</h3>
+<div class="agMuted">Ghosts have 30 seconds to answer.</div>
+{{for ghost_roles}}
+	{{:~link(label + '<span>up to ' + amount + '</span>', 'comment', {'makeAntag' : type}, null, 'agCreate')}}
+{{/for}}

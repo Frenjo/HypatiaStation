@@ -1,0 +1,21 @@
+/* Shared by the admin windows for antagonists (antagonist_panel.tmpl and create_antagonist.tmpl). */
+
+.agLabel { color: #e9c183; }
+.agMuted { color: #98b0c3; }
+
+/* Antagonist panel */
+.agHeader { padding: 0 0 4px 0; }
+.agBox { margin: 0 0 8px 0; }
+.agRows { display: grid; grid-template-columns: max-content 1fr; column-gap: 8px; align-items: center; }
+.agRow { display: contents; }
+.agButtons { display: flex; flex-wrap: wrap; align-items: center; min-height: 24px; }
+.agGroup { display: flex; align-items: center; }
+.agSeparator { margin: 0 8px 0 6px; opacity: 0.5; }
+.agNote { margin: 0 6px 0 4px; }
+.agMemory { max-height: 110px; overflow-y: auto; line-height: 17px; }
+.agObjective { display: grid; grid-template-columns: 20px 1fr auto; align-items: start; border-bottom: 1px solid #22303d; padding: 3px 0; line-height: 17px; }
+.link.agDone { background: #2f943c; }
+
+/* Create Antagonist */
+.link.agCreate { float: none; margin: 0 0 2px 0; text-align: left; }
+.agCreate > span { float: right; color: #c8d3dc; }

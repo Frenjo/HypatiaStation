@@ -53,6 +53,8 @@
 /datum/mind/proc/take_uplink()
 	var/obj/item/uplink/H = find_syndicate_uplink()
 	if(isnotnull(H))
+		if(H.memory_text)
+			memory = replacetext(memory, "[H.memory_text]<BR>", "")
 		qdel(H)
 
 // check whether this mind's mob has been brigged for the given duration

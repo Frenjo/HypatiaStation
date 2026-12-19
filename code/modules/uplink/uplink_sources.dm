@@ -41,6 +41,11 @@
 /decl/uplink_source/proc/set_trigger(mob/living/carbon/human/user, obj/item/host)
 	return
 
+// Keeps a copy of what the user remembers, so they can forget it if the uplink is taken away.
+/decl/uplink_source/proc/remember_trigger(mob/living/carbon/human/user, obj/item/host, text)
+	user.mind.store_memory(text)
+	host.hidden_uplink.memory_text = text
+
 // PDA, unlocked by entering a code as the ringtone.
 /decl/uplink_source/pda
 	name = "PDA"
@@ -51,7 +56,7 @@
 /decl/uplink_source/pda/set_trigger(mob/living/carbon/human/user, obj/item/pda/host)
 	host.lock_code = "[rand(100, 999)] [pick("Alpha", "Bravo", "Delta", "Omega")]"
 	to_chat(user, "A portable object teleportation relay has been installed in your [host.name]. Simply enter the code \"[host.lock_code]\" into the ringtone select to unlock its hidden features.")
-	user.mind.store_memory("<B>Uplink Passcode:</B> [host.lock_code] ([host.name]).")
+	remember_trigger(user, host, "<B>Uplink Passcode:</B> [host.lock_code] ([host.name]).")
 
 // Radio, unlocked by tuning it to a frequency. This is usually a headset.
 /decl/uplink_source/radio
@@ -67,7 +72,7 @@
 			frequencies.Add(frequency)
 	host.traitor_frequency = pick(frequencies)
 	to_chat(user, "A portable object teleportation relay has been installed in your [host.name]. Simply dial the frequency [format_frequency(host.traitor_frequency)] to unlock its hidden features.")
-	user.mind.store_memory("<B>Radio Freq:</B> [format_frequency(host.traitor_frequency)] ([host.name]).")
+	remember_trigger(user, host, "<B>Radio Freq:</B> [format_frequency(host.traitor_frequency)] ([host.name]).")
 
 // None, for players who don't want an uplink.
 /decl/uplink_source/none

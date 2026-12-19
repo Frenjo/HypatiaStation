@@ -6,8 +6,10 @@
 
 	report_name = "vox raiders"
 
+	can_give_in_panel = TRUE
+
 	create_order = 7
-	create_label = "Make Vox Raiders (Requires Ghosts)"
+	create_label = "Make Vox Raiders"
 	create_log_name = "vox raiders"
 	create_amount = 1
 	create_prompt = "Do you wish to be considered for a vox raiding party arriving on the station?"
@@ -177,6 +179,14 @@
 	to_chat(raider, SPAN_INFO("Use :V to voxtalk, :H to talk on your encrypted channel, and don't forget to turn on your nitrogen internals!"))
 	to_chat(raider, SPAN_WARNING("IF YOU HAVE NOT PLAYED A VOX BEFORE, REVIEW THIS THREAD: http://baystation12.net/forums/viewtopic.php?f=6&t=8657.")) // TODO: Do some research into this, maybe use the wayback machine or just talk to Loaf?
 	show_objectives(raider)
+
+/*
+ * Admin Panel
+ */
+/decl/special_role/raider/setup_by_admin(mob/living/carbon/human/vox)
+	if(!length(raider_spawns))
+		find_raider_spawns()
+	return length(raider_spawns) && ..()
 
 /*
  * Antagonist Creation

@@ -7,7 +7,14 @@
 
 /datum/mind/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
-	if(topic.has("memory_edit"))
+	if(topic.has("role_edit"))
+		var/new_job = input(user, "Select new role", "Assigned role", assigned_job?.title) as null | anything in GLOBL.all_jobs
+		if(isnull(new_job))
+			return FALSE
+		assigned_job = global.CTjobs.get_job(new_job)
+		log_admin("[key_name(user)] has changed [key_name(current)]'s assigned role to [new_job].")
+
+	else if(topic.has("memory_edit"))
 		var/new_memo = copytext(sanitize(input("Write new memory", "Memory", memory) as null | message), 1, MAX_MESSAGE_LEN)
 		if(isnull(new_memo))
 			return FALSE
@@ -155,6 +162,8 @@
 		objective.completed = !objective.completed
 
 	else if(topic.has("implant"))
+		if(!ishuman(current))
+			return FALSE
 		var/mob/living/carbon/human/H = current
 		BITSET(H.hud_updateflag, IMPLOYAL_HUD)	// Updates that players HUD images so secHUD's pick up they are implanted or not.
 		switch(topic.get_str("implant"))
@@ -249,15 +258,13 @@
 					src = mobfinder.loc:mind
 					qdel(mobfinder)
 					current.radiation -= 50
+		ui_interact(user) // Changing species replaces the mind, which closes the old window.
 
 	else if(topic.has("common"))
 		switch(topic.get_str("common"))
 			if("undress")
 				for(var/obj/item/W in current)
 					current.drop_from_inventory(W)
-			if("takeuplink")
-				take_uplink()
-				memory = null // Remove any memory they may have had.
 			if("crystals")
 				if(user.client.holder.rights & R_FUN)
 					var/obj/item/uplink/suplink = find_syndicate_uplink()
@@ -266,8 +273,11 @@
 					if(isnotnull(crystals))
 						suplink?.uses = crystals
 			if("uplink")
-				var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(!traitor_role.equip_traitor(current, !has_special_role(/decl/special_role/traitor)))
+				if(!ishuman(current) || isnull(get_uplink_role()))
+					return FALSE
+				var/mob/living/carbon/human/agent = current
+				take_uplink()
+				if(!agent.give_uplink())
 					to_chat(user, SPAN_WARNING("Equipping a Syndicate failed!"))
 
 	else if(topic.has("obj_announce"))
@@ -277,11 +287,12 @@
 			to_chat(current, "<B>Objective #[obj_count]</B>: [objective.explanation_text]")
 			obj_count++
 
-	else
-		for_no_type_check(var/decl/special_role/role, get_ordered_special_roles("panel_order"))
-			if(topic.has(role.panel_key))
-				role.update_role_hud(current)
-				role.handle_panel_action(src, user, topic.get_str(role.panel_key))
-				break
-
-	edit_memory()
+	else if(topic.has("special_role"))
+		var/role_path = topic.get_path("special_role")
+		if(!ispath(role_path, /decl/special_role))
+			return FALSE
+		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+		if(isnull(role))
+			return FALSE
+		role.update_role_hud(current)
+		role.handle_panel_action(src, user, topic.get_str("role_action"))

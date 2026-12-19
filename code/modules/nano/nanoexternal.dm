@@ -33,7 +33,7 @@
  /**
   * The ui_interact proc is used to open and update Nano UIs
   * If ui_interact is not used then the UI will not update correctly
-  * ui_interact is currently defined for /atom/movable
+  * ui_interact is currently defined for /datum
   *
   * @param user /mob The mob who is interacting with this ui
   * @param ui_key string A string key to use for this ui. Allows for multiple unique uis on one obj/mob (defaut value "main")
@@ -41,16 +41,17 @@
   *
   * @return nothing
   */
-/atom/movable/proc/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
+/datum/proc/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
 	return
 
  /**
   * Lets an object decide how usable its Nano UIs are for conscious users who are close enough to it.
+  * Datums which aren't objects or mobs don't have any other checks, so nobody can use their Nano UIs unless this is overridden.
   * This should be overridden if the normal checks don't work, for instance if the user is inside of the object.
   *
   * @param user /mob The mob who is interacting with the ui
   *
   * @return one of the STATUS_* defines, or null to use the normal checks
   */
-/atom/movable/proc/get_nanoui_status(mob/user)
+/datum/proc/get_nanoui_status(mob/user)
 	return null

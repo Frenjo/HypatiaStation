@@ -8,7 +8,7 @@
 
 	create_order = 10
 	create_hidden = TRUE
-	create_label = "Make Aliens (Requires Ghosts)"
+	create_label = "Make Aliens"
 	create_log_name = "aliens"
 
 /decl/special_role/alien/create_antagonists()
