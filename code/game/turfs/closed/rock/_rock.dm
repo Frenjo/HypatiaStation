@@ -172,7 +172,7 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 	//many finds are ancient and thus very delicate - luckily there is a specialised energy suspension field which protects them when they're being extracted
 	if(prob(F.prob_delicate))
 		var/obj/effect/suspension_field/S = locate() in src
-		if(isnull(S) || S.field_type != get_responsive_reagent(F.find_type))
+		if(isnull(S) || S.field_type != F.get_responsive_reagent())
 			if(isnotnull(X))
 				visible_message(SPAN_DANGER("[pick("[display_name] crumbles away into dust", "[display_name] breaks apart")]."))
 				qdel(X)

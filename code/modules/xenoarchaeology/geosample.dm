@@ -81,7 +81,7 @@
 
 	//loop over finds, grab any relevant stuff
 	for_no_type_check(var/datum/find/F, container.finds)
-		var/responsive_reagent = get_responsive_reagent(F.find_type)
+		var/responsive_reagent = F.get_responsive_reagent()
 		find_presence[responsive_reagent] = F.dissonance_spread
 
 	//loop over again to reset values to percentages

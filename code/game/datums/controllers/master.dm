@@ -273,7 +273,7 @@ CONTROLLER_DEF(master)
 		if(!prob(XENOARCH_SPAWN_CHANCE))
 			continue
 
-		var/digsite = get_random_digsite_type()
+		var/decl/xenoarch_digsite/digsite = get_random_digsite()
 		var/list/processed_turfs = list()
 		var/list/turf/closed/rock/turfs_to_process = list(turf)
 		for_no_type_check(var/turf/closed/rock/archeo_turf, turfs_to_process)
@@ -304,8 +304,7 @@ CONTROLLER_DEF(master)
 					archeo_turf.archaeo_overlay = "overlay_archaeo[rand(1, 3)]"
 					archeo_turf.add_overlay(archeo_turf.archaeo_overlay)
 
-		//dont create artifact machinery in animal or plant digsites, or if we already have one
-		if(isnull(turf.artifact_find) && digsite != 1 && digsite != 2 && prob(ARTIFACT_SPAWN_CHANCE))
+		if(isnull(turf.artifact_find) && digsite.can_have_artifacts && prob(ARTIFACT_SPAWN_CHANCE))
 			turf.artifact_find = new /datum/artifact_find()
 
 	WAIT_FOR_BACKLOG
