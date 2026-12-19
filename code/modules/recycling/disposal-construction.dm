@@ -1,6 +1,8 @@
-// Disposal pipe construction
-// This is the pipe that you drag around, not the attached ones.
-
+/*
+ * Disposal Construct
+ *
+ * This is the pipe or machine that you drag around, not the finished one that's attached to the floor.
+ */
 /obj/structure/disposalconstruct
 	name = "disposal pipe segment"
 	desc = "A huge pipe segment used for constructing disposal systems."
@@ -12,77 +14,20 @@
 	matter_amounts = alist(/decl/material/steel = 1850)
 	level = 2
 
-	var/ptype = 0
-	// 0=straight, 1=bent, 2=junction-j1, 3=junction-j2, 4=junction-y, 5=trunk, 6=disposal bin, 7=outlet, 8=inlet
+	var/decl/disposal_fitting/fitting // What this turns into when it's welded in place.
 
-	var/dpdir = 0	// directions as disposalpipe
-	var/base_state = "pipe-s"
+/obj/structure/disposalconstruct/New(loc, fitting_type = /decl/disposal_fitting/pipe/straight, new_dir = SOUTH, is_anchored = FALSE)
+	. = ..()
+	fitting = GET_DECL_INSTANCE(fitting_type)
+	set_dir(new_dir)
+	anchored = is_anchored
+	density = !fitting.under_floor
+	update()
 
-// update iconstate and dpdir due to dir and type
+// Updates the icon to match the type of fitting.
 /obj/structure/disposalconstruct/proc/update()
-	var/flip = turn(dir, 180)
-	var/left = turn(dir, 90)
-	var/right = turn(dir, -90)
-
-	switch(ptype)
-		if(0)
-			base_state = "pipe-s"
-			dpdir = dir | flip
-		if(1)
-			base_state = "pipe-c"
-			dpdir = dir | right
-		if(2)
-			base_state = "pipe-j1"
-			dpdir = dir | right | flip
-		if(3)
-			base_state = "pipe-j2"
-			dpdir = dir | left | flip
-		if(4)
-			base_state = "pipe-y"
-			dpdir = dir | left | right
-		if(5)
-			base_state = "pipe-t"
-			dpdir = dir
-		 // disposal bin has only one dir, thus we don't need to care about setting it
-		if(6)
-			if(anchored)
-				base_state = "disposal"
-			else
-				base_state = "condisposal"
-
-		if(7)
-			base_state = "outlet"
-			dpdir = dir
-
-		if(8)
-			base_state = "intake"
-			dpdir = dir
-
-		if(9)
-			base_state = "pipe-j1s"
-			dpdir = dir | right | flip
-
-		if(10)
-			base_state = "pipe-j2s"
-			dpdir = dir | left | flip
-///// Z-Level stuff
-		if(11)
-			base_state = "pipe-u"
-			dpdir = dir
-		if(12)
-			base_state = "pipe-d"
-			dpdir = dir
-///// Z-Level stuff
-
-
-///// Z-Level stuff
-	if(ptype < 6 || ptype > 8 && !(ptype == 11 || ptype == 12))
-///// Z-Level stuff
-		icon_state = "con[base_state]"
-	else
-		icon_state = base_state
-
-	if(invisibility)				// if invisible, fade icon
+	icon_state = fitting.get_construct_icon_state(anchored)
+	if(invisibility) // If it's invisible, fade the icon.
 		icon -= rgb(0, 0, 0, 128)
 
 // hide called by levelupdate if turf intact status changes
@@ -104,7 +49,7 @@
 		to_chat(usr, "You must unfasten the pipe before rotating it.")
 		return
 
-	dir = turn(dir, -90)
+	set_dir(turn(dir, -90))
 	update()
 
 /obj/structure/disposalconstruct/verb/flip()
@@ -119,155 +64,69 @@
 		to_chat(usr, "You must unfasten the pipe before flipping it.")
 		return
 
-	dir = turn(dir, 180)
-	switch(ptype)
-		if(2)
-			ptype = 3
-		if(3)
-			ptype = 2
-		if(9)
-			ptype = 10
-		if(10)
-			ptype = 9
-
+	set_dir(turn(dir, 180))
+	if(isnotnull(fitting.flipped_type))
+		fitting = GET_DECL_INSTANCE(fitting.flipped_type)
 	update()
 
-// returns the type path of disposalpipe corresponding to this item dtype
-/obj/structure/disposalconstruct/proc/dpipetype()
-	switch(ptype)
-		if(0, 1)
-			return /obj/structure/disposalpipe/segment
-		if(2, 3, 4)
-			return /obj/structure/disposalpipe/junction
-		if(5)
-			return /obj/structure/disposalpipe/trunk
-		if(6)
-			return /obj/machinery/disposal
-		if(7)
-			return /obj/structure/disposaloutlet
-		if(8)
-			return /obj/machinery/disposal/delivery_chute
-		if(9, 10)
-			return /obj/structure/disposalpipe/sortjunction
-///// Z-Level stuff
-		if(11)
-			return /obj/structure/disposalpipe/up
-		if(12)
-			return /obj/structure/disposalpipe/down
-///// Z-Level stuff
-	return
+/obj/structure/disposalconstruct/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		add_fingerprint(user)
+		if(can_attach(user))
+			toggle_anchored(user)
+		return TRUE
+	if(iswelder(tool))
+		add_fingerprint(user)
+		if(can_attach(user))
+			weld_in_place(tool, user)
+		return TRUE
+	return ..()
 
-// attackby item
-// wrench: (un)anchor
-// weldingtool: convert to real pipe
-/obj/structure/disposalconstruct/attackby(obj/item/I, mob/user)
-	var/nicetype = "pipe"
-	var/ispipe = 0 // Indicates if we should change the level of this pipe
-	src.add_fingerprint(user)
-	switch(ptype)
-		if(6)
-			nicetype = "disposal bin"
-		if(7)
-			nicetype = "disposal outlet"
-		if(8)
-			nicetype = "delivery chute"
-		if(9, 10)
-			nicetype = "sorting pipe"
-			ispipe = 1
-		else
-			nicetype = "pipe"
-			ispipe = 1
-
-	var/turf/T = src.loc
+// Returns TRUE if there's nothing stopping this from being attached here, otherwise tells the user why not.
+/obj/structure/disposalconstruct/proc/can_attach(mob/user)
+	var/turf/T = loc
 	if(T.intact)
-		to_chat(user, "You can only attach the [nicetype] if the floor plating is removed.")
+		to_chat(user, "You can only attach the [fitting.name] if the floor plating is removed.")
+		return FALSE
+
+	var/obj/structure/disposalpipe/pipe = locate() in T
+	if(!fitting.under_floor)
+		if(!istype(pipe, /obj/structure/disposalpipe/trunk))
+			to_chat(user, "The [fitting.name] requires a trunk underneath it in order to work.")
+			return FALSE
+		return TRUE
+
+	if(isnull(pipe))
+		return TRUE
+	var/pipe_directions = istype(pipe, /obj/structure/disposalpipe/broken) ? pipe.dir : pipe.dpdir
+	if(pipe_directions & get_pipe_end_directions(dir, fitting.ends))
+		to_chat(user, "There is already a [fitting.name] at that location.")
+		return FALSE
+	return TRUE
+
+// Attaches this to the floor, or detaches it if it already is.
+/obj/structure/disposalconstruct/proc/toggle_anchored(mob/user)
+	anchored = !anchored
+	density = !fitting.under_floor
+	if(fitting.under_floor) // Disposal bins shouldn't disappear under the floor.
+		level = anchored ? 1 : 2
+	to_chat(user, "You [anchored ? "attach" : "detach"] the [fitting.name] [anchored ? "to" : "from"] the underfloor.")
+	playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
+	update()
+
+// Turns this into the finished pipe or machine.
+/obj/structure/disposalconstruct/proc/weld_in_place(obj/item/welding_torch/torch, mob/user)
+	if(!anchored)
+		to_chat(user, "You need to attach it to the plating first!")
+		return
+	if(!torch.remove_fuel(0, user))
 		return
 
-	var/obj/structure/disposalpipe/CP = locate() in T
-	if(ptype >= 6 && ptype <= 8) // Disposal or outlet
-		if(CP) // There's something there
-			if(!istype(CP, /obj/structure/disposalpipe/trunk))
-				to_chat(user, "The [nicetype] requires a trunk underneath it in order to work.")
-				return
-		else // Nothing under, fuck.
-			to_chat(user, "The [nicetype] requires a trunk underneath it in order to work.")
-			return
-	else
-		if(CP)
-			update()
-			var/pdir = CP.dpdir
-			if(istype(CP, /obj/structure/disposalpipe/broken))
-				pdir = CP.dir
-			if(pdir & dpdir)
-				to_chat(user, "There is already a [nicetype] at that location.")
-				return
+	playsound(src, 'sound/items/Welder2.ogg', 100, 1)
+	to_chat(user, "Welding the [fitting.name] in place.")
+	if(!do_after(user, 20) || GC_DESTROYED(src) || !torch.isOn())
+		return
 
-	if(iswrench(I))
-		if(anchored)
-			anchored = FALSE
-			if(ispipe)
-				level = 2
-				density = FALSE
-			else
-				density = TRUE
-			to_chat(user, "You detach the [nicetype] from the underfloor.")
-		else
-			anchored = TRUE
-			if(ispipe)
-				level = 1 // We don't want disposal bins to disappear under the floors
-				density = FALSE
-			else
-				density = TRUE // We don't want disposal bins or outlets to go density 0
-			to_chat(user, "You attach the [nicetype] to the underfloor.")
-		playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-		update()
-
-	else if(iswelder(I))
-		if(anchored)
-			var/obj/item/welding_torch/W = I
-			if(W.remove_fuel(0, user))
-				playsound(src, 'sound/items/Welder2.ogg', 100, 1)
-				to_chat(user, "Welding the [nicetype] in place.")
-				if(do_after(user, 20))
-					if(!src || !W.isOn())
-						return
-					to_chat(user, "The [nicetype] has been welded in place!")
-					update() // TODO: Make this neat
-					if(ispipe) // Pipe
-						var/pipetype = dpipetype()
-						var/obj/structure/disposalpipe/P = new pipetype(src.loc)
-						src.transfer_fingerprints_to(P)
-						P.base_icon_state = base_state
-						P.set_dir(dir)
-						P.dpdir = dpdir
-						P.updateicon()
-
-						//Needs some special treatment ;)
-						if(ptype == 9 || ptype == 10)
-							var/obj/structure/disposalpipe/sortjunction/SortP = P
-							SortP.updatedir()
-
-					else if(ptype == 6) // Disposal bin
-						var/obj/machinery/disposal/P = new /obj/machinery/disposal(src.loc)
-						src.transfer_fingerprints_to(P)
-						P.mode = 0 // start with pump off
-
-					else if(ptype == 7) // Disposal outlet
-						var/obj/structure/disposaloutlet/P = new /obj/structure/disposaloutlet(src.loc)
-						src.transfer_fingerprints_to(P)
-						P.set_dir(dir)
-						var/obj/structure/disposalpipe/trunk/Trunk = CP
-						Trunk.linked = P
-
-					else if(ptype == 8) // Disposal outlet
-						var/obj/machinery/disposal/delivery_chute/P = new /obj/machinery/disposal/delivery_chute(src.loc)
-						src.transfer_fingerprints_to(P)
-						P.set_dir(dir)
-
-					qdel(src)
-					return
-			else
-				return
-		else
-			to_chat(user, "You need to attach it to the plating first!")
-			return
+	to_chat(user, "The [fitting.name] has been welded in place!")
+	fitting.build(src)
+	qdel(src)

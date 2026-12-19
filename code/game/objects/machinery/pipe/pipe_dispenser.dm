@@ -115,58 +115,23 @@ Nah
 	if(..())
 		return
 
-///// Z-Level stuff
-	var/dat = {"<b>Disposal Pipes</b><br><br>
-<A href='byond://?src=\ref[src];dmake=0'>Pipe</A><BR>
-<A href='byond://?src=\ref[src];dmake=1'>Bent Pipe</A><BR>
-<A href='byond://?src=\ref[src];dmake=2'>Junction</A><BR>
-<A href='byond://?src=\ref[src];dmake=3'>Y-Junction</A><BR>
-<A href='byond://?src=\ref[src];dmake=4'>Trunk</A><BR>
-<A href='byond://?src=\ref[src];dmake=5'>Bin</A><BR>
-<A href='byond://?src=\ref[src];dmake=6'>Outlet</A><BR>
-<A href='byond://?src=\ref[src];dmake=7'>Chute</A><BR>
-<A href='byond://?src=\ref[src];dmake=21'>Upwards</A><BR>
-<A href='byond://?src=\ref[src];dmake=22'>Downwards</A><BR>
-"}
-///// Z-Level stuff
+	var/dat = "<b>Disposal Pipes</b><br><br>"
+	for_no_type_check(var/decl/disposal_fitting/fitting, get_ordered_decls(/decl/disposal_fitting, "dispenser_order"))
+		dat += "<A href='byond://?src=\ref[src];dmake=[fitting.type]'>[fitting.dispenser_name]</A><BR>"
 
 	SHOW_BROWSER(user, "<HEAD><TITLE>[src]</TITLE></HEAD><TT>[dat]</TT>", "window=pipedispenser")
 	return
 
-// 0=straight, 1=bent, 2=junction-j1, 3=junction-j2, 4=junction-y, 5=trunk
-
 /obj/machinery/pipedispenser/disposal/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("dmake"))
-		var/p_type = topic.get_num("dmake")
-		var/obj/structure/disposalconstruct/C = new /obj/structure/disposalconstruct(loc)
-		switch(p_type)
-			if(0)
-				C.ptype = 0
-			if(1)
-				C.ptype = 1
-			if(2)
-				C.ptype = 2
-			if(3)
-				C.ptype = 4
-			if(4)
-				C.ptype = 5
-			if(5)
-				C.ptype = 6
-				C.density = TRUE
-			if(6)
-				C.ptype = 7
-				C.density = TRUE
-			if(7)
-				C.ptype = 8
-				C.density = TRUE
-///// Z-Level stuff
-			if(21)
-				C.ptype = 11
-			if(22)
-				C.ptype = 12
-///// Z-Level stuff
-		C.update()
+		var/fitting_type = topic.get_path("dmake")
+		if(!ispath(fitting_type, /decl/disposal_fitting))
+			return
+		var/decl/disposal_fitting/fitting = GET_DECL_INSTANCE(fitting_type)
+		if(isnull(fitting?.dispenser_order))
+			return
+		new /obj/structure/disposalconstruct(loc, fitting_type)
 		wait = TRUE
 		spawn(1.5 SECONDS)
 			wait = FALSE

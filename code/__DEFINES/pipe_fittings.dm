@@ -1,4 +1,4 @@
-// The ends of a pipe fitting, relative to the direction that it's facing.
+// The ends of a pipe or disposal fitting, relative to the direction that it's facing.
 #define PIPE_END_FRONT BITFLAG(0)
 #define PIPE_END_BACK BITFLAG(1)
 #define PIPE_END_CLOCKWISE BITFLAG(2)

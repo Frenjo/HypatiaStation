@@ -45,8 +45,8 @@
 				return dir | turn(dir, 90)
 	return dir
 
-// Returns all of the directions that the provided ends point in, for a fitting facing dir.
-/decl/pipe_fitting/proc/get_directions(dir, which_ends)
+// Returns all of the directions that the provided ends point in, for a pipe or disposal fitting facing dir.
+/proc/get_pipe_end_directions(dir, which_ends)
 	. = 0
 	if(!dir)
 		return
@@ -61,7 +61,7 @@
 
 // Sets which directions a newly built machine connects in.
 /decl/pipe_fitting/proc/set_directions(obj/machinery/atmospherics/machine)
-	machine.initialize_directions = get_directions(machine.dir, ends)
+	machine.initialize_directions = get_pipe_end_directions(machine.dir, ends)
 
 // Builds the machine on the provided turf and connects it to its neighbours.
 // Returns FALSE if it couldn't be built because there was nothing to connect it to.
@@ -309,7 +309,7 @@
 
 /decl/pipe_fitting/heat_exchanging/set_directions(obj/machinery/atmospherics/pipe/simple/heat_exchanging/machine)
 	..()
-	machine.initialize_directions_he = get_directions(machine.dir, heat_ends)
+	machine.initialize_directions_he = get_pipe_end_directions(machine.dir, heat_ends)
 
 /decl/pipe_fitting/heat_exchanging/bent
 	name = "bent h/e pipe"

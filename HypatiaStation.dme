@@ -472,6 +472,7 @@
 #include "code\game\decls\_decl.dm"
 #include "code\game\decls\air_alarm_mode.dm"
 #include "code\game\decls\department.dm"
+#include "code\game\decls\disposal_fittings.dm"
 #include "code\game\decls\gases.dm"
 #include "code\game\decls\move_intent.dm"
 #include "code\game\decls\music_track.dm"

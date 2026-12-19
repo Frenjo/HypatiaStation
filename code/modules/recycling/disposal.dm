@@ -84,12 +84,8 @@
 					if(!src || !W.isOn())
 						return
 					to_chat(user, "You sliced the floorweld off the disposal unit.")
-					var/obj/structure/disposalconstruct/C = new(src.loc)
+					var/obj/structure/disposalconstruct/C = new(src.loc, /decl/disposal_fitting/bin, is_anchored = TRUE)
 					src.transfer_fingerprints_to(C)
-					C.ptype = 6 // 6 = disposal unit
-					C.anchored = TRUE
-					C.density = TRUE
-					C.update()
 					qdel(src)
 				return
 			else
@@ -850,36 +846,8 @@
 
 // called when pipe is cut with welder
 /obj/structure/disposalpipe/proc/welded()
-	var/obj/structure/disposalconstruct/C = new(src.loc)
-	switch(base_icon_state)
-		if("pipe-s")
-			C.ptype = 0
-		if("pipe-c")
-			C.ptype = 1
-		if("pipe-j1")
-			C.ptype = 2
-		if("pipe-j2")
-			C.ptype = 3
-		if("pipe-y")
-			C.ptype = 4
-		if("pipe-t")
-			C.ptype = 5
-		if("pipe-j1s")
-			C.ptype = 9
-		if("pipe-j2s")
-			C.ptype = 10
-///// Z-Level stuff
-		if("pipe-u")
-			C.ptype = 11
-		if("pipe-d")
-			C.ptype = 12
-///// Z-Level stuff
-	src.transfer_fingerprints_to(C)
-	C.set_dir(dir)
-	C.density = FALSE
-	C.anchored = TRUE
-	C.update()
-
+	var/obj/structure/disposalconstruct/C = new(loc, get_disposal_fitting_type(src), dir, TRUE)
+	transfer_fingerprints_to(C)
 	qdel(src)
 
 // *** TEST verb
@@ -1369,12 +1337,8 @@
 				if(!src || !W.isOn())
 					return
 				to_chat(user, "You sliced the floorweld off the disposal outlet.")
-				var/obj/structure/disposalconstruct/C = new(src.loc)
+				var/obj/structure/disposalconstruct/C = new(src.loc, /decl/disposal_fitting/outlet, dir, TRUE)
 				src.transfer_fingerprints_to(C)
-				C.ptype = 7 // 7 =  outlet
-				C.update()
-				C.anchored = TRUE
-				C.density = TRUE
 				qdel(src)
 			return
 		else

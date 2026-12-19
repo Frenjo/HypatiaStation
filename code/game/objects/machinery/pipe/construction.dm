@@ -62,7 +62,7 @@
 // Turns this into the machine that it's for, unless there's already something in the way.
 /obj/item/pipe/proc/fasten(mob/user)
 	set_dir(fitting.get_allowed_dir(dir))
-	var/pipe_directions = fitting.get_directions(dir, fitting.ends | fitting.heat_ends)
+	var/pipe_directions = get_pipe_end_directions(dir, fitting.ends | fitting.heat_ends)
 	for(var/obj/machinery/atmospherics/machine in loc)
 		if(machine.initialize_directions & pipe_directions) // Matches at least one direction on either type of pipe.
 			to_chat(user, SPAN_WARNING("There is already a pipe at that location."))

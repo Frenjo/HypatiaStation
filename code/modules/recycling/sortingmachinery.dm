@@ -313,11 +313,7 @@
 				if(!src || !W.isOn())
 					return
 				to_chat(user, "You sliced the floorweld off the delivery chute.")
-				var/obj/structure/disposalconstruct/C = new(src.loc)
-				C.ptype = 8 // 8 =  Delivery chute
-				C.update()
-				C.anchored = TRUE
-				C.density = TRUE
+				new /obj/structure/disposalconstruct(loc, /decl/disposal_fitting/chute, dir, TRUE)
 				qdel(src)
 			return
 		else
