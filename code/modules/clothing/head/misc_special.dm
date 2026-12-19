@@ -115,32 +115,21 @@
 	item_color = "pumpkin"
 	item_flags = ITEM_FLAG_COVERS_EYES | ITEM_FLAG_COVERS_MOUTH
 	inv_flags = INV_FLAG_HIDE_MASK | INV_FLAG_HIDE_EARS | INV_FLAG_HIDE_EYES | INV_FLAG_HIDE_FACE | INV_FLAG_BLOCK_HAIR
-	var/brightness_on = 2 //luminosity when on
-	var/on = 0
 	w_class = WEIGHT_CLASS_NORMAL
 
-/obj/item/clothing/head/pumpkinhead/attack_self(mob/user)
-	if(!isturf(user.loc))
-		to_chat(user, "You cannot turn the light on while in this [user.loc].") //To prevent some lighting anomalies.
-		return
-	on = !on
+/obj/item/clothing/head/pumpkinhead/initialise()
+	. = ..()
+	add_component(/datum/component/toggleable_light, 2)
+
+/obj/item/clothing/head/pumpkinhead/update_icon()
+	GET_COMPONENT(toggle, /datum/component/toggleable_light)
+	var/on = toggle?.is_on()
 	icon_state = "hardhat[on]_[item_color]"
 	item_state = "hardhat[on]_[item_color]"
 
-	if(on)
-		user.set_light(user.luminosity + brightness_on)
-	else
-		user.set_light(user.luminosity - brightness_on)
-
-/obj/item/clothing/head/pumpkinhead/pickup(mob/user)
-	if(on)
-		user.set_light(user.luminosity + brightness_on)
-		set_light(0)
-
-/obj/item/clothing/head/pumpkinhead/dropped(mob/user)
-	if(on)
-		user.set_light(user.luminosity - brightness_on)
-		set_light(brightness_on)
+/obj/item/clothing/head/pumpkinhead/attack_self(mob/user)
+	GET_COMPONENT(toggle, /datum/component/toggleable_light)
+	toggle?.toggle(user)
 
 /*
  * Kitty ears

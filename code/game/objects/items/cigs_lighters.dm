@@ -411,8 +411,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 					user.adjustFireLoss(5)
 					user.visible_message(SPAN_NOTICE("After a few attempts, [user] manages to light the [src], they however burn their finger in the process."))
 
-			//user.SetLuminosity(user.luminosity + 2)
-			user.set_light(user.luminosity + 2)
+			set_light(2)
 			START_PROCESSING(PCobj, src)
 		else
 			lit = 0
@@ -423,8 +422,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 			else
 				user.visible_message(SPAN_NOTICE("[user] quietly shuts off the [src]."))
 
-			//user.SetLuminosity(user.luminosity - 2)
-			user.set_light(user.luminosity - 2)
+			set_light(0)
 			STOP_PROCESSING(PCobj, src)
 	else
 		return ..()
@@ -451,22 +449,3 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /obj/item/lighter/process()
 	var/turf/location = GET_TURF(src)
 	location?.hotspot_expose(700, 5)
-	return
-
-
-/obj/item/lighter/pickup(mob/user)
-	if(lit)
-		//SetLuminosity(0)
-		//user.SetLuminosity(user.luminosity+2)
-		set_light(0)
-		user.set_light(user.luminosity+2)
-	return
-
-
-/obj/item/lighter/dropped(mob/user)
-	if(lit)
-		//user.SetLuminosity(user.luminosity-2)
-		//SetLuminosity(2)
-		user.set_light(user.luminosity-2)
-		set_light(2)
-	return

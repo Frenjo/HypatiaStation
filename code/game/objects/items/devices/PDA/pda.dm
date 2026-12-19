@@ -68,16 +68,6 @@
 		id.forceMove(GET_TURF(src))
 	return ..()
 
-/obj/item/pda/pickup(mob/user)
-	if(fon)
-		set_light(0)
-		user.set_light(user.luminosity + f_lum)
-
-/obj/item/pda/dropped(mob/user)
-	if(fon)
-		user.set_light(user.luminosity - f_lum)
-		set_light(f_lum)
-
 /obj/item/pda/proc/can_use()
 	if(!ismob(loc))
 		return 0
@@ -341,18 +331,8 @@
 //MAIN FUNCTIONS===================================
 
 		if("Light")
-			if(fon)
-				fon = 0
-				if(src in U.contents)
-					U.set_light(U.luminosity - f_lum)
-				else
-					set_light(0)
-			else
-				fon = 1
-				if(src in U.contents)
-					U.set_light(U.luminosity + f_lum)
-				else
-					set_light(f_lum)
+			fon = !fon
+			set_light(fon ? f_lum : 0)
 		if("Medical Scan")
 			if(scanmode == 1)
 				scanmode = 0

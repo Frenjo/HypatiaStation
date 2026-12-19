@@ -186,11 +186,11 @@
 		if(harvest)
 			add_overlay(mutable_appearance('icons/obj/flora/hydroponics.dmi', "over_harvest3"))
 
-	if(istype(myseed,/obj/item/seeds/glowshroom))
-		set_light(round(myseed.potency / 10))
-	else
-		set_light(0)
-	return
+	update_glow()
+
+// Lights this up if there are glowshrooms growing in it.
+/obj/machinery/hydroponics/proc/update_glow()
+	set_light(istype(myseed, /obj/item/seeds/glowshroom) ? round(myseed.potency / 10) : 0)
 
 /obj/machinery/hydroponics/proc/weedinvasion() // If a weed growth is sufficient, this happens.
 	dead = 0
@@ -963,11 +963,6 @@
 		else
 			add_overlay(image('icons/obj/flora/hydroponics.dmi', icon_state = "[myseed.species]-grow[myseed.growthstages]"))
 
-	if(!luminosity)
-		if(istype(myseed, /obj/item/seeds/glowshroom))
-			set_light(round(myseed.potency / 10))
-	else
-		set_light(0)
-	return
+	update_glow()
 
 #undef HYDRO_SPEED_MULTIPLIER

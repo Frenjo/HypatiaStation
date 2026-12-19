@@ -17,36 +17,21 @@
 		SPECIES_TAJARAN = 'icons/mob/species/tajara/helmet.dmi'
 	)
 
-	var/brightness_on = 4 //luminosity when on
-	var/on = 0
+/obj/item/clothing/head/helmet/space/rig/initialise()
+	. = ..()
+	add_component(/datum/component/toggleable_light, 4)
 
-/obj/item/clothing/head/helmet/space/rig/attack_self(mob/user)
-	if(!isturf(user.loc))
-		to_chat(user, "You cannot turn the light on while in this [user.loc].") //To prevent some lighting anomalies.
-		return
-	on = !on
+/obj/item/clothing/head/helmet/space/rig/update_icon()
+	GET_COMPONENT(toggle, /datum/component/toggleable_light)
+	var/on = toggle?.is_on()
 	icon_state = "rig[on]-[item_color]"
 //	item_state = "rig[on]-[color]"
 
-	if(on)
-		user.set_light(user.luminosity + brightness_on)
-	else
-		user.set_light(user.luminosity - brightness_on)
-
-	if(ishuman(user))
+/obj/item/clothing/head/helmet/space/rig/attack_self(mob/user)
+	GET_COMPONENT(toggle, /datum/component/toggleable_light)
+	if(toggle?.toggle(user) && ishuman(user))
 		var/mob/living/carbon/human/H = user
 		H.update_inv_head()
-
-/obj/item/clothing/head/helmet/space/rig/pickup(mob/user)
-	if(on)
-		user.set_light(user.luminosity + brightness_on)
-		set_light(0)
-
-/obj/item/clothing/head/helmet/space/rig/dropped(mob/user)
-	if(on)
-		user.set_light(user.luminosity - brightness_on)
-		set_light(brightness_on)
-
 
 /obj/item/clothing/suit/space/rig
 	name = "engineering hardsuit"

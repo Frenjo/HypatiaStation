@@ -96,8 +96,6 @@
 	seed = /obj/item/seeds/berry/glow
 	name = "bunch of glow-berries"
 	desc = "Nutritious!"
-	var/light_on = 1
-	var/brightness_on = 2 //luminosity when on
 	filling_color = "#D3FF9E"
 	icon_state = "glowberrypile"
 
@@ -107,18 +105,9 @@
 	reagents.add_reagent(/datum/reagent/uranium, 3 + round(potency / 5, 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
-/obj/item/reagent_holder/food/snacks/grown/glowberries/Destroy()
-	if(ismob(loc))
-		loc.set_light(round(loc.luminosity - potency / 5, 1))
-	return ..()
-
 /obj/item/reagent_holder/food/snacks/grown/glowberries/pickup(mob/user)
-	src.set_light(0)
-	user.set_light(round(user.luminosity + (potency / 5), 1))
-
-/obj/item/reagent_holder/food/snacks/grown/glowberries/dropped(mob/user)
-	user.set_light(round(user.luminosity - (potency / 5), 1))
-	src.set_light(round(potency / 5, 1))
+	set_light(round(potency / 5, 1))
+	return ..()
 
 /*
  * Poison Berry

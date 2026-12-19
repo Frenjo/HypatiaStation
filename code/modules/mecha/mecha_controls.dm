@@ -23,10 +23,7 @@
 
 /obj/mecha/proc/toggle_lights()
 	lights = !lights
-	if(lights)
-		set_light(luminosity + lights_power)
-	else
-		set_light(luminosity - lights_power)
+	set_light(lights ? lights_power : 0)
 	occupant_message(SPAN_INFO("Toggled lights [lights ? "on" : "off"]."))
 	log_message("Toggled lights [lights ? "on" : "off"].")
 	update_actions()

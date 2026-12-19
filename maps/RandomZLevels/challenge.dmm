@@ -6,7 +6,7 @@
 "af" = (/turf/open/floor/airless{icon_state = "damaged2"},/area/away_mission/challenge/start)
 "ag" = (/obj/item/clothing/suit/space/syndicate/blue,/obj/item/clothing/head/helmet/space/syndicate/blue,/turf/open/floor/airless{icon_state = "damaged2"},/area/away_mission/challenge/start)
 "ah" = (/turf/open/floor/airless,/area/away_mission/challenge/start)
-"ai" = (/obj/item/flashlight{icon_state = "flashlight-on"; on = 1},/turf/open/floor/airless,/area/away_mission/challenge/start)
+"ai" = (/obj/item/flashlight{icon_state = "flashlight-on"; starts_on = 1},/turf/open/floor/airless,/area/away_mission/challenge/start)
 "aj" = (/obj/effect/landmark{name = "awaystart"},/turf/open/floor/airless{icon_state = "damaged3"},/area/away_mission/challenge/start)
 "ak" = (/obj/effect/decal/remains/human,/turf/open/floor/airless{icon_state = "damaged4"},/area/away_mission/challenge/start)
 "al" = (/obj/effect/landmark{name = "awaystart"},/turf/open/floor/airless,/area/away_mission/challenge/start)

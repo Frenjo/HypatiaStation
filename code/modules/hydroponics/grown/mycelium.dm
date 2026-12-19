@@ -133,10 +133,7 @@
 /obj/item/reagent_holder/food/snacks/grown/mushroom/glowshroom/initialise()
 	. = ..()
 	reagents.add_reagent(/datum/reagent/radium, 1 + round((potency / 20), 1))
-	if(ismob(src.loc))
-		pickup(src.loc)
-	else
-		src.set_light(round(potency / 10, 1))
+	set_light(round(potency / 10, 1))
 
 /obj/item/reagent_holder/food/snacks/grown/mushroom/glowshroom/attack_self(mob/user)
 	if(isspace(user.loc))
@@ -151,19 +148,6 @@
 	qdel(src)
 
 	to_chat(user, SPAN_NOTICE("You plant the glowshroom."))
-
-/obj/item/reagent_holder/food/snacks/grown/mushroom/glowshroom/Destroy()
-	if(ismob(loc))
-		loc.set_light(round(loc.luminosity - potency / 10, 1))
-	return ..()
-
-/obj/item/reagent_holder/food/snacks/grown/mushroom/glowshroom/pickup(mob/user)
-	set_light(0)
-	user.set_light(round(user.luminosity + (potency / 10), 1))
-
-/obj/item/reagent_holder/food/snacks/grown/mushroom/glowshroom/dropped(mob/user)
-	user.set_light(round(user.luminosity - (potency / 10), 1))
-	set_light(round(potency / 10, 1))
 
 /*
  * Plump-Helmet

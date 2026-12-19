@@ -5542,7 +5542,7 @@
 "bVY" = (
 /obj/structure/table/woodentable,
 /obj/item/flashlight/lamp/green{
-	on = 0;
+	starts_on = 0;
 	pixel_x = -3;
 	pixel_y = 8
 	},
@@ -28925,7 +28925,7 @@
 "kgZ" = (
 /obj/structure/table/woodentable,
 /obj/item/flashlight/lamp{
-	on = 0
+	starts_on = 0
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/open/floor/wood,
@@ -33998,7 +33998,7 @@
 "lUd" = (
 /obj/structure/table/woodentable,
 /obj/item/flashlight/lamp/green{
-	on = 0
+	starts_on = 0
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/open/floor/wood,
@@ -68078,7 +68078,7 @@
 /obj/structure/table/woodentable,
 /obj/item/book/manual/security_space_law,
 /obj/item/flashlight/lamp/green{
-	on = 0;
+	starts_on = 0;
 	pixel_x = -3;
 	pixel_y = 8
 	},

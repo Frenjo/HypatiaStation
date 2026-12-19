@@ -10,43 +10,28 @@
 	matter_amounts = /datum/design/autolathe/flashlight::materials
 	action_type = /datum/action/item_action
 
-	var/on = 0
-	var/brightness_on = 4 //luminosity when on
+	var/starts_on = FALSE
+	var/brightness_on = 4 // How far the light reaches when it's on.
 
 /obj/item/flashlight/initialise()
 	. = ..()
-	if(on)
-		icon_state = "[initial(icon_state)]-on"
-		set_light(brightness_on)
-	else
-		icon_state = initial(icon_state)
-		set_light(0)
+	add_component(/datum/component/toggleable_light, brightness_on, starts_on)
+	update_icon()
 
-/obj/item/flashlight/proc/update_brightness(mob/user = null)
-	if(on)
-		icon_state = "[initial(icon_state)]-on"
-		if(loc == user)
-			user.set_light(user.luminosity + brightness_on)
-		else if(isturf(loc))
-			set_light(brightness_on)
-	else
-		icon_state = initial(icon_state)
-		if(loc == user)
-			user.set_light(user.luminosity - brightness_on)
-		else if(isturf(loc))
-			set_light(0)
+/obj/item/flashlight/update_icon()
+	icon_state = is_on() ? "[initial(icon_state)]-on" : initial(icon_state)
+
+/obj/item/flashlight/proc/is_on()
+	GET_COMPONENT(toggle, /datum/component/toggleable_light)
+	return toggle?.is_on()
 
 /obj/item/flashlight/attack_self(mob/user)
-	if(!isturf(user.loc))
-		to_chat(user, "You cannot turn the light on while in this [user.loc].") //To prevent some lighting anomalies.
-		return 0
-	on = !on
-	update_brightness(user)
-	return 1
+	GET_COMPONENT(toggle, /datum/component/toggleable_light)
+	return toggle?.toggle(user)
 
 /obj/item/flashlight/attack(mob/living/M, mob/living/user)
 	add_fingerprint(user)
-	if(on && user.zone_sel.selecting == "eyes")
+	if(is_on() && user.zone_sel.selecting == "eyes")
 		if(((MUTATION_CLUMSY in user.mutations) || user.getBrainLoss() >= 60) && prob(50))	//too dumb to use flashlight properly
 			return ..()	//just hit them in the head
 
@@ -93,16 +78,6 @@
 	else
 		return ..()
 
-/obj/item/flashlight/pickup(mob/user)
-	if(on)
-		user.set_light(user.luminosity + brightness_on)
-		set_light(0)
-
-/obj/item/flashlight/dropped(mob/user)
-	if(on)
-		user.set_light(user.luminosity - brightness_on)
-		set_light(brightness_on)
-
 /obj/item/flashlight/pen
 	name = "penlight"
 	desc = "A pen-sized light, used by medical staff."
@@ -119,7 +94,7 @@
 	brightness_on = 5
 	w_class = WEIGHT_CLASS_BULKY
 	matter_amounts = alist()
-	on = 1
+	starts_on = TRUE
 
 // green-shaded desk lamp
 /obj/item/flashlight/lamp/green
@@ -157,28 +132,23 @@
 	var/turf/pos = GET_TURF(src)
 	pos?.hotspot_expose(produce_heat, 5)
 	fuel = max(fuel - 1, 0)
-	if(!fuel || !on)
+	if(!fuel)
 		turn_off()
-		if(!fuel)
-			src.icon_state = "[initial(icon_state)]-empty"
+		icon_state = "[initial(icon_state)]-empty"
 		return PROCESS_KILL
 
 /obj/item/flashlight/flare/proc/turn_off()
-	on = 0
-	src.force = initial(src.force)
-	src.damtype = initial(src.damtype)
-	if(ismob(loc))
-		var/mob/U = loc
-		update_brightness(U)
-	else
-		update_brightness(null)
+	force = initial(force)
+	damtype = initial(damtype)
+	GET_COMPONENT(toggle, /datum/component/toggleable_light)
+	toggle?.set_on(FALSE)
 
 /obj/item/flashlight/flare/attack_self(mob/user)
 	// Usual checks
 	if(!fuel)
 		to_chat(user, SPAN_NOTICE("It's out of fuel."))
 		return
-	if(on)
+	if(is_on())
 		return
 
 	. = ..()
@@ -202,18 +172,10 @@
 	w_class = WEIGHT_CLASS_TINY
 	matter_amounts = alist()
 	brightness_on = 6
-	on = 1 //Bio-luminesence has one setting, on.
+	starts_on = TRUE //Bio-luminesence has one setting, on.
 
-/obj/item/flashlight/slime/New()
-	. = ..()
-	set_light(brightness_on)
-
-/obj/item/flashlight/slime/initialise()
-	SHOULD_CALL_PARENT(FALSE) // TODO: Refactor this.
-
-	spawn(1) //Might be sloppy, but seems to be necessary to prevent further runtimes and make these work as intended... don't judge me!
-		update_brightness()
-		icon_state = initial(icon_state)
+/obj/item/flashlight/slime/update_icon()
+	return // It looks the same whether it's on or not.
 
 /obj/item/flashlight/slime/attack_self(mob/user)
 	return //Bio-luminescence does not toggle.

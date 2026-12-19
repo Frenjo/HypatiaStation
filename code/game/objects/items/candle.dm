@@ -52,19 +52,17 @@
 		src.lit = 1
 		//src.damtype = "fire"
 		visible_message("[flavor_text]")
-		//SetLuminosity(CANDLE_LUM)
 		set_light(CANDLE_LUM)
 		START_PROCESSING(PCobj, src)
 
 /obj/item/candle/process()
 	if(!lit)
-		return
+		return PROCESS_KILL
 	wax--
 	if(!wax)
-		new/obj/item/trash/candle(src.loc)
-		if(ismob(src.loc))
-			src.dropped()
+		new /obj/item/trash/candle(ismob(loc) ? GET_TURF(src) : loc)
 		qdel(src)
+		return PROCESS_KILL
 	update_icon()
 	if(isturf(loc)) //start a fire if possible
 		var/turf/T = loc
@@ -75,14 +73,3 @@
 		lit = 0
 		update_icon()
 		set_light(0)
-		user.set_light(user.luminosity - CANDLE_LUM)
-
-/obj/item/candle/pickup(mob/user)
-	if(lit)
-		set_light(0)
-		user.set_light(user.luminosity + CANDLE_LUM)
-
-/obj/item/candle/dropped(mob/user)
-	if(lit)
-		user.set_light(user.luminosity - CANDLE_LUM)
-		set_light(CANDLE_LUM)
