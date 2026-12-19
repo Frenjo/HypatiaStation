@@ -214,6 +214,8 @@ GLOBAL_GLOBL_LIST_NEW(frozen_items)
 								O.owner.objectives -= O
 								qdel(O)
 
+			occupant.mind.in_long_term_storage = TRUE
+
 			//Handle job slot/tater cleanup.
 			global.CTjobs.free_role(occupant.mind.assigned_job?.title)
 

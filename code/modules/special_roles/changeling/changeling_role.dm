@@ -61,7 +61,7 @@
 	. += "<br><b>Genomes Absorbed:</b> [changeling.changeling.absorbedcount]"
 
 /decl/special_role/changeling/can_succeed(datum/mind/changeling)
-	return isnotnull(changeling.current)
+	return ..() && isnotnull(changeling.current)
 
 /decl/special_role/changeling/proc/grant_changeling_powers(mob/living/carbon/changeling)
 	if(!istype(changeling))

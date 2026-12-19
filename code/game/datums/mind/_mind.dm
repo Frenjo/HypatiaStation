@@ -38,6 +38,7 @@
 
 	var/datum/job/assigned_job = null // If a mind doesn't have an assigned job, then it's an off-station antagonist.
 	var/job_alt_title = null
+	var/in_long_term_storage = FALSE // Whether they've left the round by using a cryopod.
 
 	var/list/special_roles = list() // The typepaths of this mind's special roles. See mind_antagonist.dm.
 

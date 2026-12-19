@@ -17,7 +17,7 @@
 	var/intercept_hacked = 0
 	var/list/intercept_time = list(1 MINUTE, 3 MINUTES) // The time range between which the intercept will be sent.
 
-	var/list/antagonist_roles = list() // The typepaths of the special roles that the round starts with.
+	var/list/antagonist_roles = list() // The typepaths of the special roles that the round starts with, in the order that people are chosen for them.
 
 	var/votable = TRUE
 	var/probability = 0
@@ -84,6 +84,9 @@
 		return FALSE
 
 	var/list/datum/mind/candidates = role.get_roundstart_candidates(src)
+	for(var/role_path in antagonist_roles) // Nobody can start the round with more than one special role.
+		var/decl/special_role/other_role = GET_DECL_INSTANCE(role_path)
+		candidates -= other_role.pending_antagonists
 	if(length(candidates) < role.roundstart_minimum)
 		return FALSE
 

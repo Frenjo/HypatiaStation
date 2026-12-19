@@ -59,6 +59,9 @@
 
 // Returns what happened to the provided mind.
 /decl/special_role/proc/get_fate(datum/mind/antagonist)
+	if(antagonist.in_long_term_storage)
+		return "entered long-term storage"
+
 	var/mob/living/body = antagonist.current
 	if(isnull(body))
 		return "body destroyed"
@@ -72,7 +75,7 @@
 
 // Returns FALSE if the provided mind has failed no matter how their objectives went.
 /decl/special_role/proc/can_succeed(datum/mind/antagonist)
-	return TRUE
+	return !antagonist.in_long_term_storage // Their objectives were deleted, so there'd be nothing left to fail.
 
 // Returns the list of somebody's objectives and whether they succeeded overall.
 /decl/special_role/proc/get_objectives_report(datum/mind/antagonist)

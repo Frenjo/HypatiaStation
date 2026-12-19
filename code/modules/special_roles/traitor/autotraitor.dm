@@ -41,7 +41,11 @@
 			if(player.mind.has_special_role(/decl/special_role/traitor))
 				traitorcount += 1
 				continue
-		var/list/datum/mind/possible_traitors = get_players_for_role(/decl/special_role/traitor)
+		var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		var/list/mob/living/possible_traitors = list()
+		for(var/mob/living/candidate in traitor_role.get_creation_candidates())
+			if(!candidate.mind.has_special_role()) // Anybody who's already up to something doesn't need any more to do.
+				possible_traitors += candidate
 
 		//message_admins("Live Players: [playercount]")
 		//message_admins("Live Traitors: [traitorcount]")
@@ -68,7 +72,6 @@
 					traitorcheckloop()
 					return
 				var/mob/living/newtraitor = pick(possible_traitors)
-				var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 				//message_admins("[newtraitor.real_name] is the new Traitor.")
 				to_chat(newtraitor, "\red <B>ATTENTION:</B> \black It is time to pay your debt to the Syndicate...")
 				traitor_role.setup(newtraitor)

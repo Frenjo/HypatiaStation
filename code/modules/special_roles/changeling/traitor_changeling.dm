@@ -1,7 +1,7 @@
 /datum/game_mode/traitor/changeling
 	name = "traitor+changeling"
 	config_tag = "traitorchan"
-	antagonist_roles = list(/decl/special_role/traitor, /decl/special_role/changeling)
+	antagonist_roles = list(/decl/special_role/changeling, /decl/special_role/traitor) // The traitors could use up every candidate if they went first.
 	required_players = 3
 	required_players_secret = 10
 	recommended_enemies = 3

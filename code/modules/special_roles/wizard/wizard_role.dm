@@ -53,7 +53,7 @@
 	return iscarbon(wizard.current) && ..()
 
 /decl/special_role/wizard/can_succeed(datum/mind/wizard)
-	return isnotnull(wizard.current) && wizard.current.stat != DEAD
+	return ..() && isnotnull(wizard.current) && wizard.current.stat != DEAD
 
 /decl/special_role/wizard/declare_result()
 	if(!has_ended_round())
