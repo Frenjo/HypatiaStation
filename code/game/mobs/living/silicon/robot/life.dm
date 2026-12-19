@@ -170,43 +170,7 @@
 		if(SILICON_HUD_MEDICAL)
 			process_med_hud(src, is_advanced)
 
-	if(isnotnull(healths))
-		if(stat != DEAD)
-			if(isdrone(src))
-				switch(health)
-					if(35 to INFINITY)
-						healths.icon_state = "health0"
-					if(25 to 34)
-						healths.icon_state = "health1"
-					if(15 to 24)
-						healths.icon_state = "health2"
-					if(5 to 14)
-						healths.icon_state = "health3"
-					if(0 to 4)
-						healths.icon_state = "health4"
-					if(-35 to 0)
-						healths.icon_state = "health5"
-					else
-						healths.icon_state = "health6"
-			else
-				switch(health)
-					if(100 to INFINITY)
-						healths.icon_state = "health0"
-					if(75 to 100)
-						healths.icon_state = "health1"
-					if(50 to 75)
-						healths.icon_state = "health2"
-					if(25 to 50)
-						healths.icon_state = "health3"
-					if(0 to 25)
-						healths.icon_state = "health4"
-					else
-						if(health > CONFIG_GET(/decl/configuration_entry/health_threshold_dead))
-							healths.icon_state = "health5"
-						else
-							healths.icon_state = "health6"
-		else
-			healths.icon_state = "health7"
+	hud_used?.update_elements()
 
 	if(syndicate && isnotnull(client))
 		if(IS_GAME_MODE(/datum/game_mode/traitor))
@@ -221,55 +185,17 @@
 		if(isnotnull(mind))
 			mind.assign_special_role(/decl/special_role/traitor)
 
-	if(isnotnull(cells))
-		if(isnotnull(cell))
-			var/cellcharge = cell.charge / cell.maxcharge
-			switch(cellcharge)
-				if(0.75 to INFINITY)
-					cells.icon_state = "charge4"
-				if(0.5 to 0.75)
-					cells.icon_state = "charge3"
-				if(0.25 to 0.5)
-					cells.icon_state = "charge2"
-				if(0 to 0.25)
-					cells.icon_state = "charge1"
-				else
-					cells.icon_state = "charge0"
-		else
-			cells.icon_state = "charge-empty"
-
-	if(isnotnull(bodytemp))
-		switch(bodytemperature) //310.055 optimal body temp
-			if(335 to INFINITY)
-				bodytemp.icon_state = "temp2"
-			if(320 to 335)
-				bodytemp.icon_state = "temp1"
-			if(300 to 320)
-				bodytemp.icon_state = "temp0"
-			if(260 to 300)
-				bodytemp.icon_state = "temp-1"
-			else
-				bodytemp.icon_state = "temp-2"
-
-//Oxygen and fire does nothing yet!!
-//	if(oxygen) oxygen.icon_state = "oxy[oxygen_alert ? 1 : 0]"
-//	if(fire) fire.icon_state = "fire[fire_alert ? 1 : 0]"
-
 	client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
 
-	if(isnotnull(blind) && stat != DEAD)
-		if(blinded)
-			blind.invisibility = 0 // Changed blind.layer to blind.invisibility to become compatible with not-2014 BYOND. -Frenjo
-		else
-			blind.invisibility = INVISIBILITY_MAXIMUM // Changed blind.layer to blind.invisibility to become compatible with not-2014 BYOND. -Frenjo
-			if(disabilities & NEARSIGHTED)
-				client.screen.Add(GLOBL.global_hud.vimpaired)
+	if(stat != DEAD && !blinded)
+		if(disabilities & NEARSIGHTED)
+			client.screen.Add(GLOBL.global_hud.vimpaired)
 
-			if(eye_blurry)
-				client.screen.Add(GLOBL.global_hud.blurry)
+		if(eye_blurry)
+			client.screen.Add(GLOBL.global_hud.blurry)
 
-			if(druggy)
-				client.screen.Add(GLOBL.global_hud.druggy)
+		if(druggy)
+			client.screen.Add(GLOBL.global_hud.druggy)
 
 	if(stat != DEAD)
 		if(isnotnull(machine))

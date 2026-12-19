@@ -11,6 +11,8 @@
 	var/uses_style = TRUE			// Whether the screen object uses the HUD's icon instead of its own.
 	var/uses_colours = FALSE		// Whether the screen object uses the player's chosen UI colour and transparency.
 
+	var/updates = FALSE				// Whether the screen object's update_status() is called with the owner's Life().
+
 	var/group = HUD_GROUP_MAIN		// Which group this belongs to, if null then it's created but never shown.
 
 // Creates this element's screen object for a HUD.

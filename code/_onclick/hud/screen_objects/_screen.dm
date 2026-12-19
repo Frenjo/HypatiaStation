@@ -13,6 +13,8 @@
 
 	var/obj/master = null // A reference to the object in the slot. Grabs or items, generally.
 
+	var/updates_when_dead = FALSE // Whether update_status() is still called once the owner is dead.
+
 /atom/movable/screen/Destroy()
 	master = null
 	return ..()
@@ -21,6 +23,10 @@
 	if(isnull(usr))
 		return FALSE
 	return TRUE
+
+// Updates this to show how the owner of the HUD is doing.
+/atom/movable/screen/proc/update_status(mob/living/owner)
+	return
 
 // Internals
 /atom/movable/screen/internals

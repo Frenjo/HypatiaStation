@@ -45,6 +45,7 @@
 
 /decl/hud_element/robot_cell
 	screen_type = /atom/movable/screen/robot/cell
+	updates = TRUE
 	group = HUD_GROUP_PERMANENT
 
 /decl/hud_element/robot_cell/setup(atom/movable/screen/screen, datum/hud/hud)

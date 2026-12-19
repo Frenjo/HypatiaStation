@@ -21,6 +21,12 @@
 
 	var/pulse = PULSE_NORM	//current pulse level
 
+	// These are shown by the warnings on the HUD.
+	var/oxygen_alert = 0
+	var/toxins_alert = 0
+	var/fire_alert = 0		// 1 for cold and 2 for heat.
+	var/pressure_alert = 0	// Negative for low pressure and positive for high pressure.
+
 	/*
 	 * All below were moved from /mob.
 	 * These need to be sorted eventually.

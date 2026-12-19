@@ -1,5 +1,6 @@
 /decl/hud_element/blind
 	screen_type = /atom/movable/screen/fullscreen/blind
+	updates = TRUE
 	uses_style = FALSE
 	group = HUD_GROUP_PERMANENT
 
@@ -15,6 +16,7 @@
 
 /decl/hud_element/damage_overlay
 	screen_type = /atom/movable/screen/fullscreen/damage_overlay
+	updates = TRUE
 	uses_style = FALSE
 	group = HUD_GROUP_PERMANENT
 

@@ -51,6 +51,8 @@
 	var/list/atom/movable/screen/permanent // These aren't hidden by F12, unless it asks for them by name.
 	var/list/atom/movable/screen/hotkey_buttons // These can be disabled for hotkey users.
 
+	var/list/atom/movable/screen/updating // These are updated every time the owner's Life() is called.
+
 /datum/hud/New(mob/target)
 	if(!ismob(target))
 		return
@@ -65,6 +67,7 @@
 	other = list()
 	permanent = list()
 	hotkey_buttons = list()
+	updating = list()
 	setup(ui_style2icon(owner.client.prefs.UI_style), owner.client.prefs.UI_style_color, owner.client.prefs.UI_style_alpha)
 	update_inventory()
 
@@ -97,7 +100,10 @@
 		setup_gear()
 		for(var/element_type in hud_data.elements)
 			var/decl/hud_element/element = GET_DECL_INSTANCE(element_type)
-			add_to_group(element.create(src), element.group)
+			var/atom/movable/screen/screen = element.create(src)
+			add_to_group(screen, element.group)
+			if(element.updates)
+				updating.Add(screen)
 
 	owner.client.screen.Cut()
 	owner.client.screen.Add(adding + other + permanent + hotkey_buttons)
@@ -138,6 +144,14 @@
 			hotkey_buttons.Add(screen)
 		if(HUD_GROUP_PERMANENT)
 			permanent.Add(screen)
+
+/*
+ * Updates everything that shows how the owner is doing, such as their health and any warnings.
+ */
+/datum/hud/proc/update_elements()
+	for_no_type_check(var/atom/movable/screen/screen, updating)
+		if(owner.stat != DEAD || screen.updates_when_dead)
+			screen.update_status(owner)
 
 /*
  * Places the owner's worn items over their slots, or hides them if those slots are hidden.

@@ -198,43 +198,20 @@
 		see_in_dark = 2
 		see_invisible = SEE_INVISIBLE_LIVING
 
-	if(isnotnull(healths))
-		if(stat != DEAD)
-			switch(health)
-				if(100 to INFINITY)
-					healths.icon_state = "health0"
-				if(80 to 100)
-					healths.icon_state = "health1"
-				if(60 to 80)
-					healths.icon_state = "health2"
-				if(40 to 60)
-					healths.icon_state = "health3"
-				if(20 to 40)
-					healths.icon_state = "health4"
-				if(0 to 20)
-					healths.icon_state = "health5"
-				else
-					healths.icon_state = "health6"
-		else
-			healths.icon_state = "health7"
+	hud_used?.update_elements()
 
 	if(isnotnull(client))
 		client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
 
-	if(isnotnull(blind) && stat != DEAD)
-		if(blinded)
-			blind.invisibility = 0 // Changed blind.layer to blind.invisibility to become compatible with not-2014 BYOND. -Frenjo
-		else
-			blind.invisibility = INVISIBILITY_MAXIMUM // Changed blind.layer to blind.invisibility to become compatible with not-2014 BYOND. -Frenjo
+	if(stat != DEAD && !blinded)
+		if(disabilities & NEARSIGHTED)
+			client.screen.Add(GLOBL.global_hud.vimpaired)
 
-			if(disabilities & NEARSIGHTED)
-				client.screen.Add(GLOBL.global_hud.vimpaired)
+		if(eye_blurry)
+			client.screen.Add(GLOBL.global_hud.blurry)
 
-			if(eye_blurry)
-				client.screen.Add(GLOBL.global_hud.blurry)
-
-			if(druggy)
-				client.screen.Add(GLOBL.global_hud.druggy)
+		if(druggy)
+			client.screen.Add(GLOBL.global_hud.druggy)
 
 	if(stat != DEAD)
 		if(isnotnull(machine))

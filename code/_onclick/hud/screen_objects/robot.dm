@@ -125,6 +125,24 @@
 	name = "cell"
 	icon_state = "charge-empty"
 	screen_loc = UI_TOXIN
+	updates_when_dead = TRUE
+
+/atom/movable/screen/robot/cell/update_status(mob/living/silicon/robot/owner)
+	if(isnotnull(owner.cell))
+		var/cellcharge = owner.cell.charge / owner.cell.maxcharge
+		switch(cellcharge)
+			if(0.75 to INFINITY)
+				icon_state = "charge4"
+			if(0.5 to 0.75)
+				icon_state = "charge3"
+			if(0.25 to 0.5)
+				icon_state = "charge2"
+			if(0 to 0.25)
+				icon_state = "charge1"
+			else
+				icon_state = "charge0"
+	else
+		icon_state = "charge-empty"
 
 // Action intent
 /atom/movable/screen/robot/action_intent
