@@ -1,9 +1,6 @@
 /*
 VOX HEIST ROUNDTYPE
 */
-/datum/game_mode/
-	var/list/datum/mind/raiders = list() // Antags.
-
 /datum/game_mode/heist
 	name = "heist"
 	config_tag = "heist"
@@ -12,10 +9,7 @@ VOX HEIST ROUNDTYPE
 	required_enemies = 4
 	recommended_enemies = 6
 
-	var/list/datum/mind/possible_raiders = list()
-
 	var/list/raid_objectives = list()	//Raid objectives.
-	var/list/obj/item/implant/cortical/cortical_stacks = list()	//Stacks for 'leave nobody behind' objective.
 
 /datum/game_mode/heist/get_announce_content()
 	. = list()
@@ -27,6 +21,7 @@ VOX HEIST ROUNDTYPE
 
 /datum/game_mode/heist/pre_setup()
 	. = ..()
+	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/candidates = get_players_for_role(/decl/special_role/raider)
 	var/raider_num = 0
 
@@ -41,7 +36,7 @@ VOX HEIST ROUNDTYPE
 	// Grab candidates randomly until we have enough.
 	while(raider_num > 0)
 		var/datum/mind/new_raider = pick(candidates)
-		possible_raiders.Add(new_raider)
+		raider_role.pending_antagonists.Add(new_raider)
 		new_raider.assigned_job = null // They're not part of the crew.
 		candidates.Remove(new_raider)
 		raider_num--
@@ -49,29 +44,22 @@ VOX HEIST ROUNDTYPE
 /datum/game_mode/heist/post_setup()
 	. = ..()
 	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	for_no_type_check(var/datum/mind/raider, possible_raiders)
-		raider_role.setup(raider.current)
+	raider_role.setup_pending()
 	raid_objectives = raider_role.raider_objectives
 
-// Tracks the cortical stack of the provided raider, replacing any that they had before.
-/datum/game_mode/heist/proc/register_cortical_stack(mob/living/carbon/human/raider)
-	cortical_stacks.Remove(raiders[raider.mind])
-	var/obj/item/implant/cortical/stack = locate() in raider
-	raiders[raider.mind] = stack
-	if(isnotnull(stack))
-		cortical_stacks.Add(stack)
-
 /datum/game_mode/heist/proc/is_raider_crew_safe()
-	if(!length(cortical_stacks))
+	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!length(raider_role.cortical_stacks))
 		return 0
 
-	for_no_type_check(var/obj/item/implant/cortical/stack, cortical_stacks)
+	for_no_type_check(var/datum/mind/raider, raider_role.cortical_stacks)
+		var/obj/stack = raider_role.cortical_stacks[raider]
 		if(GET_AREA(stack) != locate(/area/shuttle/vox/start))
 			return 0
 	return 1
 
 /datum/game_mode/heist/proc/is_raider_crew_alive()
-	for_no_type_check(var/datum/mind/raider, raiders)
+	for_no_type_check(var/datum/mind/raider, get_antagonists(/decl/special_role/raider))
 		if(raider.current)
 			if(ishuman(raider.current) && raider.current.stat != DEAD)
 				return 1
@@ -143,6 +131,8 @@ VOX HEIST ROUNDTYPE
 	..()
 
 /datum/game_mode/proc/auto_declare_completion_heist()
+	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	var/list/datum/mind/raiders = raider_role.current_antagonists
 	if(!length(raiders))
 		return
 
@@ -153,8 +143,8 @@ VOX HEIST ROUNDTYPE
 	var/text = "<FONT size = 2><B>The vox raiders were:</B></FONT>"
 	for_no_type_check(var/datum/mind/vox, raiders)
 		text += "<br>[vox.key] was [vox.name] ("
-		if(check_return)
-			var/obj/stack = raiders[vox]
+		if(check_return && (vox in raider_role.cortical_stacks))
+			var/obj/stack = raider_role.cortical_stacks[vox]
 			if(GET_AREA(stack) != locate(/area/shuttle/vox/start))
 				text += "left behind)"
 				continue

@@ -189,7 +189,7 @@
 /datum/reagent/water/holy/on_mob_life(mob/living/carbon/C)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
-		if((H.mind in global.PCticker?.mode.cult) && prob(10))
+		if(iscultist(H) && prob(10))
 			to_chat(H, SPAN_INFO("A cooling sensation from inside you brings you an untold calmness."))
 			global.PCticker.mode.remove_cultist(H.mind)
 			H.visible_message(SPAN_INFO("[H]'s eyes blink and become clearer.")) // So observers know it worked.

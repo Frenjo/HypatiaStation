@@ -201,11 +201,9 @@ That prevents a few funky behaviors.
 							to_chat(user, "\red <b>Transfer failed</b>: \black Existing AI found on this terminal. Remove existing AI to install a new one.")
 						else
 							if(IS_GAME_MODE(/datum/game_mode/malfunction))
-								var/datum/game_mode/malfunction/malf = global.PCticker.mode
-								for_no_type_check(var/datum/mind/malfai, malf.malf_ai)
-									if(target_ai.mind == malfai)
-										to_chat(user, "\red <b>ERROR</b>: \black Remote transfer interface disabled.") //Do ho ho ho~
-										return
+								if(target_ai.mind?.has_special_role(/decl/special_role/malf_ai))
+									to_chat(user, "\red <b>ERROR</b>: \black Remote transfer interface disabled.") //Do ho ho ho~
+									return
 							new /obj/structure/ai_core/deactivated(target_ai.loc) //Spawns a deactivated terminal at AI location.
 							target_ai.aiRestorePowerRoutine = AI_POWER_RESTORATION_OFF //So the AI initially has power.
 							target_ai.control_disabled = TRUE //Can't control things remotely if you're stuck in a card!
@@ -224,11 +222,9 @@ That prevents a few funky behaviors.
 							to_chat(user, "\red <b>Transfer failed</b>: \black Existing AI found on this terminal. Remove existing AI to install a new one.")
 						else
 							if(IS_GAME_MODE(/datum/game_mode/malfunction))
-								var/datum/game_mode/malfunction/malf = global.PCticker.mode
-								for_no_type_check(var/datum/mind/malfai, malf.malf_ai)
-									if(target_ai.mind == malfai)
-										to_chat(user, "\red <b>ERROR</b>: \black Remote transfer interface disabled.")
-										return
+								if(target_ai.mind?.has_special_role(/decl/special_role/malf_ai))
+									to_chat(user, "\red <b>ERROR</b>: \black Remote transfer interface disabled.")
+									return
 							if(target_ai.stat) //If the ai is dead/dying.
 								to_chat(user, "\red <b>ERROR</b>: \black [target_ai.name] data core is corrupted. Unable to install.")
 							else

@@ -1,6 +1,3 @@
-/datum/game_mode
-	var/list/datum/mind/malf_ai = list()
-
 /datum/game_mode/malfunction
 	name = "AI Malfunction"
 	config_tag = "malfunction"
@@ -25,17 +22,20 @@
 	. += "The AI satellite is deep in space and can only be accessed with the use of a teleporter! You have [AI_win_timeleft / 60] minutes to disable it."
 
 /datum/game_mode/malfunction/pre_setup()
+	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	for(var/mob/dead/new_player/player in GLOBL.dead_mob_list)
 		if(player.mind?.assigned_job?.type == /datum/job/ai)
-			malf_ai.Add(player.mind)
-	if(length(malf_ai))
+			malf_role.pending_antagonists.Add(player.mind)
+	if(length(malf_role.pending_antagonists))
 		return 1
 	return 0
 
 /datum/game_mode/malfunction/post_setup()
 	. = ..()
-	for_no_type_check(var/datum/mind/ai_mind, malf_ai)
-		if(!length(malf_ai))
+	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	malf_role.setup_pending()
+	for_no_type_check(var/datum/mind/ai_mind, malf_role.current_antagonists)
+		if(!length(malf_role.current_antagonists))
 			to_world("Uh oh, it's malfunction and there is no AI! Please report this.")
 			to_world("Rebooting world in 5 seconds.")
 
@@ -53,8 +53,6 @@
 		ai.show_laws()
 
 		greet_malf(ai_mind)
-
-		ai_mind.assign_special_role(SPECIAL_ROLE_MALF_AI)
 
 		ai.verbs.Add(/datum/game_mode/malfunction/proc/takeover)
 
@@ -154,29 +152,29 @@
 	to_world("<B>It has fully taken control of all of [station_name()]'s systems.</B>")
 
 	to_nuke_or_not_to_nuke = TRUE
-	for_no_type_check(var/datum/mind/AI_mind, malf_ai)
+	for_no_type_check(var/datum/mind/AI_mind, get_antagonists(/decl/special_role/malf_ai))
 		to_chat(AI_mind.current, "Congratulations you have taken control of the station.")
 		to_chat(AI_mind.current, "You may decide to blow up the station. You have 60 seconds to choose.")
 		to_chat(AI_mind.current, "You should have a new verb in the Malfunction tab. If you dont - rejoin the game.")
 		AI_mind.current.verbs.Add(/datum/game_mode/malfunction/proc/ai_win)
 	spawn(60 SECONDS)
-		for_no_type_check(var/datum/mind/AI_mind, malf_ai)
+		for_no_type_check(var/datum/mind/AI_mind, get_antagonists(/decl/special_role/malf_ai))
 			AI_mind.current.verbs.Remove(/datum/game_mode/malfunction/proc/ai_win)
 		to_nuke_or_not_to_nuke = FALSE
 
 /datum/game_mode/proc/is_malf_ai_dead()
 	var/all_dead = TRUE
-	for_no_type_check(var/datum/mind/AI_mind, malf_ai)
+	for_no_type_check(var/datum/mind/AI_mind, get_antagonists(/decl/special_role/malf_ai))
 		if(isAI(AI_mind.current) && AI_mind.current.stat != DEAD)
 			all_dead = FALSE
 	return all_dead
 
 /datum/game_mode/proc/auto_declare_completion_malfunction()
-	if(!length(malf_ai) && !IS_GAME_MODE(/datum/game_mode/malfunction))
+	if(!length(get_antagonists(/decl/special_role/malf_ai)) && !IS_GAME_MODE(/datum/game_mode/malfunction))
 		return
 
 	var/text = "<FONT size = 2><B>The malfunctioning AI were:</B></FONT>"
-	for_no_type_check(var/datum/mind/malf, malf_ai)
+	for_no_type_check(var/datum/mind/malf, get_antagonists(/decl/special_role/malf_ai))
 		text += "<br>[malf.key] was [malf.name] ("
 		if(malf.current)
 			if(malf.current.stat == DEAD)

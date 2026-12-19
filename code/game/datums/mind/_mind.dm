@@ -39,7 +39,7 @@
 	var/datum/job/assigned_job = null // If a mind doesn't have an assigned job, then it's an off-station antagonist.
 	var/job_alt_title = null
 
-	var/list/special_roles = list()
+	var/list/special_roles = list() // The typepaths of this mind's special roles. See mind_antagonist.dm.
 
 	var/list/datum/objective/objectives = list()
 	var/list/datum/objective/special_verbs = list()
@@ -64,11 +64,9 @@
 /datum/mind/proc/transfer_to(mob/living/new_character)
 	if(!istype(new_character))
 		TO_WORLD_LOG("## DEBUG: transfer_to(): Some idiot has tried to transfer_to() a non mob/living mob. Please inform Carn")
-	if(isnotnull(current))			// Remove ourself from our old body's mind variable.
-		if(isnotnull(changeling))
-			current.remove_changeling_powers()
-			current.verbs.Remove(/datum/changeling/proc/EvolutionMenu)
-		current.mind = null
+	var/mob/living/old_body = current
+	if(isnotnull(old_body))			// Remove ourself from our old body's mind variable.
+		old_body.mind = null
 
 	new_character.mind?.current = null // Remove any mind currently in our new body's mind variable.
 
@@ -77,8 +75,9 @@
 	current = new_character		// Link ourself to our new body.
 	new_character.mind = src	// And link our new body to ourself.
 
-	if(isnotnull(changeling))
-		new_character.make_changeling()
+	for(var/role_path in special_roles)
+		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+		role.on_body_transfer(src, old_body, new_character)
 
 	if(active)
 		new_character.key = key		// Now transfer the key to link the client to our new body.

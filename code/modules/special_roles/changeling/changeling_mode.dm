@@ -7,9 +7,6 @@ var/list/possible_changeling_IDs = list(
 	"Phi", "Chi", "Psi", "Omega"
 )
 
-/datum/game_mode
-	var/list/datum/mind/changelings = list()
-
 /datum/game_mode/changeling
 	name = "changeling"
 	config_tag = "changeling"
@@ -40,8 +37,6 @@ var/list/possible_changeling_IDs = list(
 
 	var/changeling_amount = 4
 
-	var/list/selected_changelings = list()
-
 /datum/game_mode/changeling/get_announce_content()
 	. = list()
 	. += "<B>The current game mode is - Changeling!</B>"
@@ -49,6 +44,7 @@ var/list/possible_changeling_IDs = list(
 
 /datum/game_mode/changeling/pre_setup()
 	. = ..()
+	var/decl/special_role/changeling/changeling_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/datum/mind/possible_changelings = get_players_for_role(/decl/special_role/changeling)
 	if(!length(possible_changelings))
 		return 0
@@ -59,14 +55,13 @@ var/list/possible_changeling_IDs = list(
 		if(!length(possible_changelings))
 			break
 		var/datum/mind/changeling = pick(possible_changelings)
-		selected_changelings.Add(changeling)
+		changeling_role.pending_antagonists.Add(changeling)
 		possible_changelings.Remove(changeling)
 
 /datum/game_mode/changeling/post_setup()
 	. = ..()
 	var/decl/special_role/changeling/changeling_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	for_no_type_check(var/datum/mind/changeling, selected_changelings)
-		changeling_role.setup(changeling.current)
+	changeling_role.setup_pending()
 
 /*/datum/game_mode/changeling/check_finished()
 	var/changelings_alive = 0
@@ -91,6 +86,7 @@ var/list/possible_changeling_IDs = list(
 	return 0*/
 
 /datum/game_mode/proc/auto_declare_completion_changeling()
+	var/list/datum/mind/changelings = get_antagonists(/decl/special_role/changeling)
 	if(!length(changelings))
 		return
 

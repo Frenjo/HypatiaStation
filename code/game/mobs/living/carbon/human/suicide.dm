@@ -13,8 +13,8 @@
 
 	var/permitted = 0
 	var/list/allowed = list(
-		SPECIAL_ROLE_NUCLEAR_OPERATIVE, SPECIAL_ROLE_TRAITOR, SPECIAL_ROLE_WIZARD,
-		SPECIAL_ROLE_HEAD_REVOLUTIONARY, SPECIAL_ROLE_CULTIST, SPECIAL_ROLE_CHANGELING
+		/decl/special_role/operative, /decl/special_role/traitor, /decl/special_role/wizard,
+		/decl/special_role/revolutionary/head, /decl/special_role/cultist, /decl/special_role/changeling
 	)
 	for(var/T in allowed)
 		if(mind.has_special_role(T))

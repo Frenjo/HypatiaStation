@@ -12,15 +12,15 @@
 		switch(global.PCticker.mode.type)
 			if(/datum/game_mode/revolution)
 				var/datum/game_mode/revolution/revolution = global.PCticker.mode
-				if((mind in revolution.revolutionaries) || (mind in revolution.head_revolutionaries))
+				if(mind.has_special_role(/decl/special_role/revolutionary) || mind.has_special_role(/decl/special_role/revolutionary/head))
 					revolution.update_rev_icons_added(mind)
 			if(/datum/game_mode/cult)
 				var/datum/game_mode/cult/cult = global.PCticker.mode
-				if(mind in cult.cult)
+				if(mind.has_special_role(/decl/special_role/cultist))
 					cult.update_cult_icons_added(mind)
 			if(/datum/game_mode/nuclear)
 				var/datum/game_mode/nuclear/nuclear = global.PCticker.mode
-				if(mind in nuclear.syndicates)
+				if(mind.has_special_role(/decl/special_role/operative))
 					nuclear.update_all_synd_icons()
 
 //This stuff needs to be merged from cloning.dm but I'm not in the mood to be shouted at for breaking all the things :< ~Carn

@@ -52,7 +52,7 @@
 	var/sqlname = sanitizeSQL(H.real_name)
 	var/sqlkey = sanitizeSQL(H.key)
 	var/sqlpod = sanitizeSQL(podname)
-	var/sqlspecial = sanitizeSQL(H.mind.special_roles[1])
+	var/sqlspecial = sanitizeSQL(H.mind.get_special_role_name())
 	var/sqljob = sanitizeSQL(H.mind.assigned_job?.title)
 	var/laname
 	var/lakey
@@ -85,7 +85,7 @@
 	var/sqlname = sanitizeSQL(H.real_name)
 	var/sqlkey = sanitizeSQL(H.key)
 	var/sqlpod = sanitizeSQL(podname)
-	var/sqlspecial = sanitizeSQL(H.mind.special_roles[1])
+	var/sqlspecial = sanitizeSQL(H.mind.get_special_role_name())
 	var/sqljob = sanitizeSQL(H.mind.assigned_job?.title)
 	var/laname
 	var/lakey

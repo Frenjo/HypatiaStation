@@ -167,12 +167,7 @@
 						var/mob/living/simple/construct/armoured/Z = new /mob/living/simple/construct/armoured(GET_TURF(T))
 						Z.key = A.key
 						if(iscultist(U))
-							if(IS_GAME_MODE(/datum/game_mode/cult))
-								var/datum/game_mode/cult/cult = global.PCticker.mode
-								cult.add_cultist(Z.mind)
-							else
-								global.PCticker.mode.cult.Add(Z.mind)
-							global.PCticker.mode.update_cult_icons_added(Z.mind)
+							global.PCticker.mode.add_cultist(Z.mind)
 						qdel(T)
 						to_chat(Z, "<B>You are playing a Juggernaut. Though slow, you can withstand extreme punishment, and rip apart enemies and walls alike.</B>")
 						to_chat(Z, "<B>You are still bound to serve your creator, follow their orders and help them complete their goals at all costs.</B>")
@@ -184,12 +179,7 @@
 						var/mob/living/simple/construct/wraith/Z = new /mob/living/simple/construct/wraith(GET_TURF(T))
 						Z.key = A.key
 						if(iscultist(U))
-							if(IS_GAME_MODE(/datum/game_mode/cult))
-								var/datum/game_mode/cult/cult = global.PCticker.mode
-								cult.add_cultist(Z.mind)
-							else
-								global.PCticker.mode.cult.Add(Z.mind)
-							global.PCticker.mode.update_cult_icons_added(Z.mind)
+							global.PCticker.mode.add_cultist(Z.mind)
 						qdel(T)
 						to_chat(Z, "<B>You are playing a Wraith. Though relatively fragile, you are fast, deadly, and even able to phase through walls.</B>")
 						to_chat(Z, "<B>You are still bound to serve your creator, follow their orders and help them complete their goals at all costs.</B>")
@@ -201,12 +191,7 @@
 						var/mob/living/simple/construct/builder/Z = new /mob/living/simple/construct/builder(GET_TURF(T))
 						Z.key = A.key
 						if(iscultist(U))
-							if(IS_GAME_MODE(/datum/game_mode/cult))
-								var/datum/game_mode/cult/cult = global.PCticker.mode
-								cult.add_cultist(Z.mind)
-							else
-								global.PCticker.mode.cult.Add(Z.mind)
-							global.PCticker.mode.update_cult_icons_added(Z.mind)
+							global.PCticker.mode.add_cultist(Z.mind)
 						qdel(T)
 						to_chat(Z, "<B>You are playing an Artificer. You are incredibly weak and fragile, but you are able to construct fortifications, repair allied constructs (by clicking on them), and even create new constructs.</B>")
 						to_chat(Z, "<B>You are still bound to serve your creator, follow their orders and help them complete their goals at all costs.</B>")

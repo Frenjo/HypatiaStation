@@ -1,17 +1,89 @@
 /decl/special_role
 	var/name
 
-	var/role_type
+	var/role_type // The role's name in text, which is also used for job bans.
 	var/role_flag
 
 	// Jobs that can't be this special role at roundstart.
 	var/list/restricted_jobs = list()
 	var/list/protected_jobs = list()
 
+	// Everybody who has this special role. Only add_antagonist() and remove_antagonist() should change this.
+	var/list/datum/mind/current_antagonists = list()
+	// Everybody who has been chosen to get this special role once the round starts.
+	var/list/datum/mind/pending_antagonists = list()
+
 /decl/special_role/New()
 	. = ..()
 	if(CONFIG_GET(/decl/configuration_entry/protect_roles_from_antagonist))
 		restricted_jobs |= protected_jobs
+
+/*
+ * add_antagonist()
+ *
+ * Gives this special role to the provided mind.
+ * Returns FALSE if they already had it.
+ */
+/decl/special_role/proc/add_antagonist(datum/mind/antagonist)
+	SHOULD_NOT_OVERRIDE(TRUE)
+
+	if(isnull(antagonist) || antagonist.has_special_role(type))
+		return FALSE
+
+	antagonist.special_roles.Add(type)
+	current_antagonists.Add(antagonist)
+	on_gain(antagonist)
+	return TRUE
+
+/*
+ * remove_antagonist()
+ *
+ * Takes this special role away from the provided mind.
+ * Returns FALSE if they didn't have it.
+ */
+/decl/special_role/proc/remove_antagonist(datum/mind/antagonist)
+	SHOULD_NOT_OVERRIDE(TRUE)
+
+	if(isnull(antagonist) || !antagonist.has_special_role(type))
+		return FALSE
+
+	antagonist.special_roles.Remove(type)
+	current_antagonists.Remove(antagonist)
+	on_removal(antagonist)
+	return TRUE
+
+// Called after the provided mind is given this special role.
+/decl/special_role/proc/on_gain(datum/mind/antagonist)
+	SHOULD_CALL_PARENT(TRUE)
+
+	update_role_hud(antagonist.current)
+
+// Called after this special role is taken away from the provided mind.
+/decl/special_role/proc/on_removal(datum/mind/antagonist)
+	SHOULD_CALL_PARENT(TRUE)
+
+	update_role_hud(antagonist.current)
+
+// Called after somebody with this special role moves to a new body, but before their client follows them.
+/decl/special_role/proc/on_body_transfer(datum/mind/antagonist, mob/living/old_body, mob/living/new_body)
+	SHOULD_CALL_PARENT(TRUE)
+
+	update_role_hud(old_body)
+	update_role_hud(new_body)
+
+/decl/special_role/proc/update_role_hud(mob/living/body)
+	if(isliving(body)) // Minds can still be in the lobby.
+		BITSET(body.hud_updateflag, SPECIALROLE_HUD)
+
+// Returns TRUE if the provided mind has this special role, or has been chosen to get it.
+/decl/special_role/proc/is_chosen(datum/mind/candidate)
+	return (candidate in current_antagonists) || (candidate in pending_antagonists)
+
+// Sets up everybody who was chosen for this special role.
+/decl/special_role/proc/setup_pending()
+	for_no_type_check(var/datum/mind/antagonist, pending_antagonists)
+		setup(antagonist.current)
+	pending_antagonists.Cut()
 
 // Removes candidates who want to be antagonist but have a job that precludes it.
 /decl/special_role/proc/get_candidates(list/datum/mind/candidates)
@@ -41,8 +113,7 @@
 	SHOULD_CALL_PARENT(TRUE)
 
 	specialist.mind_initialize()
-	specialist.mind.assign_special_role(role_type)
-	BITSET(specialist.hud_updateflag, SPECIALROLE_HUD)
+	add_antagonist(specialist.mind)
 	return TRUE
 
 /decl/special_role/proc/show_objectives(mob/living/specialist)
@@ -56,3 +127,10 @@
 	for_no_type_check(var/datum/objective/objective, specialist.mind.objectives)
 		to_chat(specialist, "<B>Objective #[obj_count]</B>: [objective.explanation_text]")
 		obj_count++
+
+// Returns everybody who has the special role with the provided typepath.
+/proc/get_antagonists(role_path)
+	RETURN_TYPE(/list/datum/mind)
+
+	var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+	return role.current_antagonists

@@ -202,8 +202,7 @@ GLOBAL_GLOBL_INIT(mouse_respawn_time, 5 MINUTES) // Amount of time that must pas
 
 	var/ghosts_can_write
 	if(IS_GAME_MODE(/datum/game_mode/cult))
-		var/datum/game_mode/cult/cult = global.PCticker.mode
-		if(length(cult.cult) > CONFIG_GET(/decl/configuration_entry/cult_ghostwriter_req_cultists))
+		if(length(get_antagonists(/decl/special_role/cultist)) > CONFIG_GET(/decl/configuration_entry/cult_ghostwriter_req_cultists))
 			ghosts_can_write = TRUE
 
 	if(!ghosts_can_write)

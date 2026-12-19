@@ -121,6 +121,8 @@ CONTROLLER_DEF(jobs)
 		if(isnotnull(player?.mind))
 			player.mind.assigned_job = null
 			player.mind.clear_special_roles()
+	for_no_type_check(var/decl/special_role/role, GET_DECL_SUBTYPE_INSTANCES(/decl/special_role))
+		role.pending_antagonists.Cut()
 	setup_occupations()
 	unassigned = list()
 

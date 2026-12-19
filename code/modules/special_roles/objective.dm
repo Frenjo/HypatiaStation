@@ -56,7 +56,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/assassinate/find_target_by_role(role, role_type = 0)
 	..(role, role_type)
 	if(target?.current)
-		explanation_text = "Assassinate [target.current.real_name], the [!role_type ? target.assigned_job.title : target.special_roles[1]]."
+		explanation_text = "Assassinate [target.current.real_name], the [!role_type ? target.assigned_job.title : target.get_special_role_name()]."
 	else
 		explanation_text = "Free Objective"
 	return target
@@ -82,7 +82,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/mutiny/find_target_by_role(role, role_type = 0)
 	..(role, role_type)
 	if(target && target.current)
-		explanation_text = "Assassinate [target.current.real_name], the [!role_type ? target.assigned_job.title : target.special_roles[1]]."
+		explanation_text = "Assassinate [target.current.real_name], the [!role_type ? target.assigned_job.title : target.get_special_role_name()]."
 	else
 		explanation_text = "Free Objective"
 	return target
@@ -111,7 +111,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/mutiny/rp/find_target_by_role(role, role_type=0)
 	..(role, role_type)
 	if(target && target.current)
-		explanation_text = "Assassinate, capture or convert [target.current.real_name], the [!role_type ? target.assigned_job.title : target.special_roles[1]]."
+		explanation_text = "Assassinate, capture or convert [target.current.real_name], the [!role_type ? target.assigned_job.title : target.get_special_role_name()]."
 	else
 		explanation_text = "Free Objective"
 	return target
@@ -124,10 +124,8 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 		if(target.current.stat == DEAD || target.current:handcuffed || !ishuman(target.current))
 			return 1
 		// Check if they're converted
-		if(IS_GAME_MODE(/datum/game_mode/revolution))
-			var/datum/game_mode/revolution/rev = global.PCticker.mode
-			if(target in rev.head_revolutionaries)
-				return 1
+		if(target.has_special_role(/decl/special_role/revolutionary/head))
+			return 1
 		var/turf/T = GET_TURF(target.current)
 		if(isnotnull(T) && isnotstationlevel(T.z)) // If they leave the station they count as dead for this.
 			rval = 2
@@ -148,7 +146,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/anti_revolution/execute/find_target_by_role(role, role_type = 0)
 	..(role, role_type)
 	if(isnotnull(target?.current))
-		explanation_text = "[target.current.real_name], the [!role_type ? target.assigned_job.title : target.special_roles[1]] has extracted confidential information above their clearance. Execute \him[target.current]."
+		explanation_text = "[target.current.real_name], the [!role_type ? target.assigned_job.title : target.get_special_role_name()] has extracted confidential information above their clearance. Execute \him[target.current]."
 	else
 		explanation_text = "Free Objective"
 	return target
@@ -175,7 +173,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/anti_revolution/brig/find_target_by_role(role, role_type=0)
 	..(role, role_type)
 	if(isnotnull(target?.current))
-		explanation_text = "Brig [target.current.real_name], the [!role_type ? target.assigned_job.title : target.special_roles[1]] for 20 minutes to set an example."
+		explanation_text = "Brig [target.current.real_name], the [!role_type ? target.assigned_job.title : target.get_special_role_name()] for 20 minutes to set an example."
 	else
 		explanation_text = "Free Objective"
 	return target
@@ -207,7 +205,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/anti_revolution/demote/find_target_by_role(role, role_type = 0)
 	..(role, role_type)
 	if(isnotnull(target?.current))
-		explanation_text = "[target.current.real_name], the [!role_type ? target.assigned_job.title : target.special_roles[1]] has been classified as harmful to NanoTrasen's goals. Demote \him[target.current] to assistant."
+		explanation_text = "[target.current.real_name], the [!role_type ? target.assigned_job.title : target.get_special_role_name()] has been classified as harmful to NanoTrasen's goals. Demote \him[target.current] to assistant."
 	else
 		explanation_text = "Free Objective"
 	return target
@@ -242,7 +240,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/debrain/find_target_by_role(role, role_type = 0)
 	..(role, role_type)
 	if(isnotnull(target?.current))
-		explanation_text = "Steal the brain of [target.current.real_name] the [!role_type ? target.assigned_job.title : target.special_roles[1]]."
+		explanation_text = "Steal the brain of [target.current.real_name] the [!role_type ? target.assigned_job.title : target.get_special_role_name()]."
 	else
 		explanation_text = "Free Objective"
 	return target
@@ -275,7 +273,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/protect/find_target_by_role(role, role_type = 0)
 	..(role, role_type)
 	if(isnotnull(target?.current))
-		explanation_text = "Protect [target.current.real_name], the [!role_type ? target.assigned_job.title : target.special_roles[1]]."
+		explanation_text = "Protect [target.current.real_name], the [!role_type ? target.assigned_job.title : target.get_special_role_name()]."
 	else
 		explanation_text = "Free Objective"
 	return target
@@ -410,7 +408,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/brig/find_target_by_role(role, role_type = 0)
 	..(role, role_type)
 	if(isnotnull(target?.current))
-		explanation_text = "Have [target.current.real_name], the [!role_type ? target.assigned_job.title : target.special_roles[1]] brigged for 10 minutes."
+		explanation_text = "Have [target.current.real_name], the [!role_type ? target.assigned_job.title : target.get_special_role_name()] brigged for 10 minutes."
 	else
 		explanation_text = "Free Objective"
 	return target
@@ -445,7 +443,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/harm/find_target_by_role(role, role_type = 0)
 	..(role, role_type)
 	if(isnotnull(target?.current))
-		explanation_text = "Make an example of [target.current.real_name], the [!role_type ? target.assigned_job.title : target.special_roles[1]]. Break one of their bones, detach one of their limbs or disfigure their face. Make sure they're alive when you do it."
+		explanation_text = "Make an example of [target.current.real_name], the [!role_type ? target.assigned_job.title : target.get_special_role_name()]. Break one of their bones, detach one of their limbs or disfigure their face. Make sure they're alive when you do it."
 	else
 		explanation_text = "Free Objective"
 	return target
@@ -675,7 +673,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 					n_p ++
 		else if(global.PCticker.current_state == GAME_STATE_PLAYING)
 			for(var/mob/living/carbon/human/P in GLOBL.player_list)
-				if(isnotnull(P.client) && !P.mind.has_special_role(SPECIAL_ROLE_CHANGELING) && P.mind != owner)
+				if(isnotnull(P.client) && !P.mind.has_special_role(/decl/special_role/changeling) && P.mind != owner)
 					n_p ++
 		target_amount = min(target_amount, n_p)
 

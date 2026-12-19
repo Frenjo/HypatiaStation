@@ -1,6 +1,3 @@
-/datum/game_mode
-	var/list/datum/mind/syndicates = list()
-
 /datum/game_mode/nuclear
 	name = "nuclear emergency"
 	config_tag = "nuclear"
@@ -18,8 +15,6 @@
 	var/nuke_off_station = 0 //Used for tracking if the syndies actually haul the nuke to the station
 	var/syndies_didnt_escape = 0 //Used for tracking if the syndies got the shuttle off of the z-level
 
-	var/list/possible_operatives = list()
-
 /datum/game_mode/nuclear/get_announce_content()
 	. = list()
 	. += "<B>The current game mode is - Nuclear Emergency!</B>"
@@ -30,6 +25,7 @@
 
 /datum/game_mode/nuclear/pre_setup()
 	. = ..()
+	var/decl/special_role/operative/operative_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/possible_syndicates = get_players_for_role(/decl/special_role/operative)
 	if(!length(possible_syndicates))
 		return 0
@@ -55,7 +51,7 @@
 
 	while(agent_number > 0)
 		var/datum/mind/new_syndicate = pick(possible_syndicates)
-		possible_operatives.Add(new_syndicate)
+		operative_role.pending_antagonists.Add(new_syndicate)
 		new_syndicate.assigned_job = null // They're not part of the crew.
 		possible_syndicates.Remove(new_syndicate) // So it doesn't pick the same guy each time.
 		agent_number--
@@ -63,8 +59,7 @@
 /datum/game_mode/nuclear/post_setup()
 	. = ..()
 	var/decl/special_role/operative/operative_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	for_no_type_check(var/datum/mind/operative, possible_operatives)
-		operative_role.setup(operative.current)
+	operative_role.setup_pending()
 	update_all_synd_icons()
 
 	var/obj/effect/landmark/uplink_locker = locate("landmark*Syndicate-Uplink")
@@ -80,17 +75,17 @@
 /datum/game_mode/proc/update_all_synd_icons()
 	set waitfor = FALSE
 
-	for_no_type_check(var/datum/mind/synd_mind, syndicates)
+	for_no_type_check(var/datum/mind/synd_mind, get_antagonists(/decl/special_role/operative))
 		if(synd_mind.current)
 			if(synd_mind.current.client)
 				for_no_type_check(var/image/I, synd_mind.current.client.images)
 					if(I.icon_state == "synd")
 						qdel(I)
 
-	for_no_type_check(var/datum/mind/synd_mind, syndicates)
+	for_no_type_check(var/datum/mind/synd_mind, get_antagonists(/decl/special_role/operative))
 		if(synd_mind.current)
 			if(synd_mind.current.client)
-				for_no_type_check(var/datum/mind/synd_mind_1, syndicates)
+				for_no_type_check(var/datum/mind/synd_mind_1, get_antagonists(/decl/special_role/operative))
 					if(synd_mind_1.current)
 						var/I = image('icons/mob/mob.dmi', loc = synd_mind_1.current, icon_state = "synd")
 						synd_mind.current.client.images += I
@@ -106,7 +101,7 @@
 /datum/game_mode/proc/update_synd_icons_removed(datum/mind/synd_mind)
 	set waitfor = FALSE
 
-	for_no_type_check(var/datum/mind/synd, syndicates)
+	for_no_type_check(var/datum/mind/synd, get_antagonists(/decl/special_role/operative))
 		if(synd.current)
 			if(synd.current.client)
 				for_no_type_check(var/image/I, synd.current.client.images)
@@ -133,7 +128,7 @@
 
 
 /datum/game_mode/proc/is_operatives_are_dead()
-	for_no_type_check(var/datum/mind/operative_mind, syndicates)
+	for_no_type_check(var/datum/mind/operative_mind, get_antagonists(/decl/special_role/operative))
 		if(isnotnull(operative_mind.current) && operative_mind.current.stat != DEAD)
 			return 0
 	return 1
@@ -207,11 +202,11 @@
 
 
 /datum/game_mode/proc/auto_declare_completion_nuclear()
-	if(!length(syndicates) && !IS_GAME_MODE(/datum/game_mode/nuclear))
+	if(!length(get_antagonists(/decl/special_role/operative)) && !IS_GAME_MODE(/datum/game_mode/nuclear))
 		return
 
 	var/text = "<FONT size = 2><B>The Syndicate operatives were:</B></FONT>"
-	for_no_type_check(var/datum/mind/syndicate, syndicates)
+	for_no_type_check(var/datum/mind/syndicate, get_antagonists(/decl/special_role/operative))
 		text += "<br>[syndicate.key] was [syndicate.name] ("
 		if(isnotnull(syndicate.current))
 			if(syndicate.current.stat == DEAD)

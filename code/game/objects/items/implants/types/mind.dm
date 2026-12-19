@@ -21,7 +21,7 @@
 	if(!ishuman(M))
 		return FALSE
 	var/mob/living/carbon/human/H = M
-	if(H.mind.has_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY))
+	if(H.mind.has_special_role(/decl/special_role/revolutionary/head))
 		H.visible_message("[H] seems to resist the implant!", "You feel the corporate tendrils of NanoTrasen try to invade your mind!")
 		return FALSE
 	return TRUE
@@ -64,11 +64,11 @@
 	if(!ishuman(M))
 		return FALSE
 	var/mob/living/carbon/human/H = M
-	if(H.mind.has_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY))
+	if(H.mind.has_special_role(/decl/special_role/revolutionary/head))
 		H.visible_message("[H] seems to resist the implant!", "You feel the corporate tendrils of NanoTrasen try to invade your mind!")
 		return FALSE
-	else if(H.mind in global.PCticker.mode:revolutionaries)
-		global.PCticker.mode:remove_revolutionary(H.mind)
+	else if(H.mind.has_special_role(/decl/special_role/revolutionary))
+		global.PCticker.mode.remove_revolutionary(H.mind)
 	to_chat(H, SPAN_INFO("You feel a surge of loyalty towards NanoTrasen."))
 	return TRUE
 

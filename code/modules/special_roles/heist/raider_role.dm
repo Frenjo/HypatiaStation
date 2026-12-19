@@ -7,8 +7,26 @@
 	var/list/turf/raider_spawns = list()
 	var/list/raider_objectives = null
 
-/decl/special_role/raider/New()
+	var/list/cortical_stacks = list() // Each raider's cortical stack, for the 'leave nobody behind' objective.
+
+/decl/special_role/raider/on_gain(datum/mind/raider)
 	. = ..()
+	if(ishuman(raider.current))
+		register_cortical_stack(raider.current)
+
+/decl/special_role/raider/on_removal(datum/mind/raider)
+	. = ..()
+	cortical_stacks.Remove(raider)
+
+// Tracks the cortical stack of the provided raider, replacing any that they had before.
+/decl/special_role/raider/proc/register_cortical_stack(mob/living/carbon/human/raider)
+	cortical_stacks.Remove(raider.mind)
+	var/obj/item/implant/cortical/stack = locate() in raider
+	if(isnotnull(stack))
+		cortical_stacks[raider.mind] = stack
+
+// Finds where the raiders start. Admins can use these landmarks too, so this waits until there's a raider.
+/decl/special_role/raider/proc/find_raider_spawns()
 	for_no_type_check(var/obj/effect/landmark/L, GLOBL.landmark_list)
 		if(L.name == "voxstart")
 			raider_spawns += GET_TURF(L)
@@ -17,7 +35,8 @@
 
 /decl/special_role/raider/setup(mob/living/carbon/human/vox)
 	. = ..()
-	global.PCticker.mode.raiders |= vox.mind
+	if(!length(raider_spawns))
+		find_raider_spawns()
 
 	// Generates objectives for the group, which has to wait until there's a crew to target.
 	if(isnull(raider_objectives) && !CONFIG_GET(/decl/configuration_entry/objectives_disabled))
@@ -44,9 +63,7 @@
 	vox.age = rand(12, 20)
 	vox.dna.mutantrace = "vox"
 	vox.set_species(SPECIES_VOX, TRUE)
-	if(IS_GAME_MODE(/datum/game_mode/heist))
-		var/datum/game_mode/heist/heist = global.PCticker.mode
-		heist.register_cortical_stack(vox)
+	register_cortical_stack(vox)
 	vox.languages = list() // Removing language from chargen.
 	vox.flavor_text = ""
 	vox.add_language("Vox-Pidgin")

@@ -59,14 +59,14 @@
 		obj_count++
 
 /decl/special_role/ninja/proc/get_all_antagonists()
-	// Add a global list tracking all of your antags in the future you will thank me later - Melbert
+	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/possible_bad_dudes = list(
-		global.PCticker.mode.traitors,
-		global.PCticker.mode.head_revolutionaries,
-		global.PCticker.mode.cult,
-		global.PCticker.mode.wizards,
-		global.PCticker.mode.changelings,
-		global.PCticker.mode.syndicates,
+		traitor_role.get_reported_antagonists(),
+		get_antagonists(/decl/special_role/revolutionary/head),
+		get_antagonists(/decl/special_role/cultist),
+		get_antagonists(/decl/special_role/wizard),
+		get_antagonists(/decl/special_role/changeling),
+		get_antagonists(/decl/special_role/operative),
 	)
 
 	. = list()
@@ -102,9 +102,9 @@
 /decl/special_role/ninja/proc/hunt_deathsquad_objectives(list/antagonist_list)
 	. = list()
 	for(var/datum/mind/current_mind in antagonist_list)//Search and destroy. Since we already have an antagonist list, they should appear there.
-		if(current_mind?.has_special_role(SPECIAL_ROLE_DEATH_COMMANDO))
+		if(current_mind?.has_special_role(/decl/special_role/death_commando))
 			var/datum/objective/assassinate/ninja_objective = new /datum/objective/assassinate()
-			ninja_objective.find_target_by_role(SPECIAL_ROLE_DEATH_COMMANDO, role_type = TRUE)
+			ninja_objective.find_target_by_role(/decl/special_role/death_commando, role_type = TRUE)
 			. += ninja_objective
 
 #define OBJECTIVE_KILL 1

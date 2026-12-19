@@ -40,7 +40,7 @@
 			continue
 		if(applicant.stat || isnull(applicant.mind))
 			continue
-		if(applicant.mind.has_special_role(role.role_type))
+		if(applicant.mind.has_special_role(role_type))
 			continue
 		if(jobban_isbanned(applicant, role.role_type) || jobban_isbanned(applicant, "Syndicate"))
 			continue
@@ -218,15 +218,15 @@
 				qdel(A)
 				continue
 
-		for_no_type_check(var/datum/mind/synd_mind, global.PCticker.mode.syndicates)
+		for_no_type_check(var/datum/mind/synd_mind, get_antagonists(/decl/special_role/operative))
 			if(isnotnull(synd_mind.current?.client))
 				for(var/image/I in synd_mind.current.client.images)
 					if(I.icon_state == "synd")
 						qdel(I)
 
-		for_no_type_check(var/datum/mind/synd_mind, global.PCticker.mode.syndicates)
+		for_no_type_check(var/datum/mind/synd_mind, get_antagonists(/decl/special_role/operative))
 			if(isnotnull(synd_mind.current?.client))
-				for_no_type_check(var/datum/mind/synd_mind_1, global.PCticker.mode.syndicates)
+				for_no_type_check(var/datum/mind/synd_mind_1, get_antagonists(/decl/special_role/operative))
 					if(isnotnull(synd_mind_1.current))
 						var/I = image('icons/mob/mob.dmi', loc = synd_mind_1.current, icon_state = "synd")
 						synd_mind.current.client.images.Add(I)
@@ -344,10 +344,7 @@
 
 	//Creates mind stuff.
 	new_syndicate_commando.mind_initialize()
-	new_syndicate_commando.mind.assign_special_role(SPECIAL_ROLE_SYNDICATE_COMMANDO)
-
-	//Adds them to current traitor list. Which is really the extra antagonist list.
-	global.PCticker.mode.traitors.Add(new_syndicate_commando.mind)
+	new_syndicate_commando.mind.assign_special_role(/decl/special_role/syndicate_commando)
 	new_syndicate_commando.equip_outfit(syndicate_leader_selected ? /decl/hierarchy/outfit/syndicate/commando/leader : /decl/hierarchy/outfit/syndicate/commando/standard)
 
 	return new_syndicate_commando
@@ -433,10 +430,11 @@
 	new_vox.dna.ready_dna(new_vox) // Creates DNA.
 	new_vox.dna.mutantrace = "vox"
 	new_vox.mind_initialize()
-	new_vox.mind.assign_special_role(SPECIAL_ROLE_VOX_RAIDER)
+	new_vox.mind.assign_special_role(/decl/special_role/raider)
 	new_vox.mutations |= MUTATION_NO_CLONE //Stops the station crew from messing around with their DNA.
 
-	global.PCticker.mode.traitors.Add(new_vox.mind)
+	raider_role.strip_equipment(new_vox) // New vox come with a nitrogen tank in their hand.
 	raider_role.equip_vox_raider(new_vox)
+	new_vox.internal = new_vox.back
 
 	return new_vox

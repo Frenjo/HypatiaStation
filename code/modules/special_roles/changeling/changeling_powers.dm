@@ -29,10 +29,10 @@
 	return 1
 
 //removes our changeling verbs
-/mob/proc/remove_changeling_powers()
-	if(!mind || !mind.changeling)
+/mob/proc/remove_changeling_powers(datum/changeling/changeling = mind?.changeling)
+	if(isnull(changeling))
 		return
-	for(var/datum/power/changeling/P in mind.changeling.purchasedpowers)
+	for(var/datum/power/changeling/P in changeling.purchasedpowers)
 		if(P.isVerb)
 			verbs -= P.verbpath
 

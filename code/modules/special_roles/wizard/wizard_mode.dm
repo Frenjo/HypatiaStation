@@ -1,7 +1,3 @@
-
-/datum/game_mode
-	var/list/datum/mind/wizards = list()
-
 /datum/game_mode/wizard
 	name = "wizard"
 	config_tag = "wizard"
@@ -13,8 +9,6 @@
 	uplink_welcome = "Wizardly Uplink Console:"
 	uplink_uses = 10
 
-	var/list/selected_wizards = list()
-
 	var/finished = 0
 
 /datum/game_mode/wizard/get_announce_content()
@@ -24,12 +18,13 @@
 
 /datum/game_mode/wizard/pre_setup()
 	. = ..()
+	var/decl/special_role/wizard/wizard_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/datum/mind/possible_wizards = get_players_for_role(/decl/special_role/wizard)
 	if(!length(possible_wizards))
 		return 0
 
 	var/datum/mind/wizard = pick(possible_wizards)
-	selected_wizards.Add(wizard)
+	wizard_role.pending_antagonists.Add(wizard)
 	wizard.assigned_job = null // They're not part of the crew.
 	wizard.original = wizard.current
 
@@ -40,8 +35,7 @@
 /datum/game_mode/wizard/post_setup()
 	. = ..()
 	var/decl/special_role/wizard/wizard_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	for_no_type_check(var/datum/mind/wizard, selected_wizards)
-		wizard_role.setup(wizard.current)
+	wizard_role.setup_pending()
 
 /*/datum/game_mode/proc/learn_basic_spells(mob/living/carbon/human/wizard_mob)
 	if (!istype(wizard_mob))
@@ -58,7 +52,7 @@
 		return ..()
 
 	var/wizards_alive = 0
-	for_no_type_check(var/datum/mind/wizard, wizards)
+	for_no_type_check(var/datum/mind/wizard, get_antagonists(/decl/special_role/wizard))
 		if(!iscarbon(wizard.current))
 			continue
 		if(wizard.current.stat == DEAD)
@@ -74,11 +68,12 @@
 /datum/game_mode/wizard/declare_completion()
 	if(finished)
 		feedback_set_details("round_end_result", "loss - wizard killed")
-		to_world(SPAN_DANGER("<FONT size = 3>The wizard[(length(wizards) > 1) ? "s" : ""] has been killed by the crew! The Space Wizards Federation has been taught a lesson they will not soon forget!</FONT>"))
+		to_world(SPAN_DANGER("<FONT size = 3>The wizard[(length(get_antagonists(/decl/special_role/wizard)) > 1) ? "s" : ""] has been killed by the crew! The Space Wizards Federation has been taught a lesson they will not soon forget!</FONT>"))
 	..()
 	return 1
 
 /datum/game_mode/proc/auto_declare_completion_wizard()
+	var/list/datum/mind/wizards = get_antagonists(/decl/special_role/wizard)
 	if(!length(wizards))
 		return
 

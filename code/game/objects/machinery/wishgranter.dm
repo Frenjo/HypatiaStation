@@ -59,8 +59,7 @@
 
 		user.update_mutations()
 
-		global.PCticker.mode.traitors += user.mind
-		user.mind.assign_special_role(SPECIAL_ROLE_WISH_GRANTER_AVATAR)
+		user.mind.assign_special_role(/decl/special_role/wish_granter_avatar)
 
 		var/datum/objective/silence/silence = new /datum/objective/silence()
 		silence.owner = user.mind

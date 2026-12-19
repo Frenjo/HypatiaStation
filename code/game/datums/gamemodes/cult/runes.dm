@@ -109,7 +109,6 @@ var/list/sacrificed = list()
 		)
 		if(is_convertable_to_cult(M.mind) && !jobban_isbanned(M, "cultist"))//putting jobban check here because is_convertable uses mind as argument
 			global.PCticker.mode.add_cultist(M.mind)
-			M.mind.assign_special_role(SPECIAL_ROLE_CULTIST)
 			to_chat(M, "<font color=\"purple\"><b><i>Your blood pulses. Your head throbs. The world goes red. All at once you are aware of a horrible, horrible truth. The veil of reality has been ripped away and in the festering wound left behind something sinister takes root.</b></i></font>")
 			to_chat(M, "<font color=\"purple\"><b><i>Assist your new compatriots in their dark dealings. Their goal is yours, and yours is theirs. You serve the Dark One above all else. Bring It back.</b></i></font>")
 			return 1
@@ -396,13 +395,7 @@ var/list/sacrificed = list()
 
 	D.key = ghost.key
 
-	if(IS_GAME_MODE(/datum/game_mode/cult))
-		var/datum/game_mode/cult/cult = global.PCticker.mode
-		cult.add_cultist(D.mind)
-	else
-		global.PCticker.mode.cult.Add(D.mind)
-
-	D.mind.assign_special_role(SPECIAL_ROLE_CULTIST)
+	global.PCticker.mode.add_cultist(D.mind)
 	to_chat(D, "<font color=\"purple\"><b><i>Your blood pulses. Your head throbs. The world goes red. All at once you are aware of a horrible, horrible truth. The veil of reality has been ripped away and in the festering wound left behind something sinister takes root.</b></i></font>")
 	to_chat(D, "<font color=\"purple\"><b><i>Assist your new compatriots in their dark dealings. Their goal is yours, and yours is theirs. You serve the Dark One above all else. Bring It back.</b></i></font>")
 
@@ -539,7 +532,7 @@ var/list/sacrificed = list()
 		usr.say("[input]")
 	else
 		usr.whisper("[input]")
-	for_no_type_check(var/datum/mind/H, global.PCticker.mode.cult)
+	for_no_type_check(var/datum/mind/H, get_antagonists(/decl/special_role/cultist))
 		if(H.current)
 			to_chat(H.current, SPAN_WARNING("\b [input]"))
 	qdel(src)
@@ -760,7 +753,7 @@ var/list/sacrificed = list()
 /obj/effect/rune/proc/freedom()
 	var/mob/living/user = usr
 	var/list/mob/living/carbon/cultists = new
-	for_no_type_check(var/datum/mind/H, global.PCticker.mode.cult)
+	for_no_type_check(var/datum/mind/H, get_antagonists(/decl/special_role/cultist))
 		if(iscarbon(H.current))
 			cultists += H.current
 	var/list/mob/living/carbon/users = new
@@ -806,7 +799,7 @@ var/list/sacrificed = list()
 /obj/effect/rune/proc/cultsummon()
 	var/mob/living/user = usr
 	var/list/mob/living/carbon/cultists = new
-	for_no_type_check(var/datum/mind/H, global.PCticker.mode.cult)
+	for_no_type_check(var/datum/mind/H, get_antagonists(/decl/special_role/cultist))
 		if(iscarbon(H.current))
 			cultists += H.current
 	var/list/mob/living/carbon/users = new
@@ -927,7 +920,7 @@ var/list/sacrificed = list()
 /obj/effect/rune/proc/bloodboil() //cultists need at least one DANGEROUS rune. Even if they're all stealthy.
 /*
 	var/list/mob/living/carbon/cultists = new
-	for_no_type_check(var/datum/mind/H, global.PCticker.mode.cult)
+	for_no_type_check(var/datum/mind/H, get_antagonists(/decl/special_role/cultist))
 		if(iscarbon(H.current))
 			cultists+=H.current
 */

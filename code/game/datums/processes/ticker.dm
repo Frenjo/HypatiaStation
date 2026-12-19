@@ -412,7 +412,7 @@ PROCESS_DEF(ticker)
 	var/list/total_antagonists = list()
 	//Look into all mobs in world, dead or alive
 	for_no_type_check(var/datum/mind/mind, minds)
-		for(var/temprole in mind.special_roles) //if they are an antagonist of some sort.
+		for(var/temprole in mind.get_special_role_names()) //if they are an antagonist of some sort.
 			if(temprole in total_antagonists)	//If the role exists already, add the name to it
 				total_antagonists[temprole] += ", [mind.name]([mind.key])"
 			else

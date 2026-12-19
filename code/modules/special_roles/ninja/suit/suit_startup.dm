@@ -44,7 +44,7 @@ Switching the suit on and off, and locking it onto the wearer.
 	if(is_suit_initialized)
 		to_chat(wearer, SPAN_WARNING("The suit is already functioning. <b>Please report this bug.</b>"))
 		return
-	if(suit_busy || !wearer.mind.has_special_role(SPECIAL_ROLE_NINJA))
+	if(suit_busy || !wearer.mind.has_special_role(/decl/special_role/ninja))
 		to_chat(wearer, SPAN_WARNING("<B>ERROR</B>: You cannot use this function at this time."))
 		return
 
@@ -168,7 +168,7 @@ Switching the suit on and off, and locking it onto the wearer.
 // Prevents the suit and the rest of the gear from being taken off.
 // Returns FALSE if something is missing.
 /obj/item/clothing/suit/space/ninja/proc/lock_suit(mob/living/carbon/human/wearer)
-	if(!wearer.mind.has_special_role(SPECIAL_ROLE_NINJA))
+	if(!wearer.mind.has_special_role(/decl/special_role/ninja))
 		to_chat(wearer, SPAN_WARNING("<B>fÄTaL ÈÈRRoR</B>: 382200-*#00CÖDE <B>RED</B><br>UNAU†HORIZED USÈ DETÈC†††eD<br>CoMMÈNCING SUB-R0U†IN3 13...<br>TÈRMInATING U-U-USÈR..."))
 		wearer.gib()
 		return FALSE

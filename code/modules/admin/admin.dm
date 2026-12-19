@@ -967,27 +967,27 @@ var/global/floorIsLava = 0
 		return 0
 	if(!istype(M))
 		return 0
-	if(M.mind.has_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY) || M.mind.has_special_role(SPECIAL_ROLE_REVOLUTIONARY))
+	if(M.mind?.has_special_role(/decl/special_role/revolutionary/head) || M.mind?.has_special_role(/decl/special_role/revolutionary))
 		if(IS_GAME_MODE(/datum/game_mode/revolution))
 			return 2
 		return 1
-	if(M.mind.has_special_role(SPECIAL_ROLE_CULTIST))
+	if(M.mind?.has_special_role(/decl/special_role/cultist))
 		if(IS_GAME_MODE(/datum/game_mode/cult))
 			return 2
 		return 1
-	if(M.mind.has_special_role(SPECIAL_ROLE_MALF_AI))
+	if(M.mind?.has_special_role(/decl/special_role/malf_ai))
 		if(IS_GAME_MODE(/datum/game_mode/malfunction))
 			return 2
 		return 1
-	if(M.mind.has_special_role(SPECIAL_ROLE_NUCLEAR_OPERATIVE))
+	if(M.mind?.has_special_role(/decl/special_role/operative))
 		if(IS_GAME_MODE(/datum/game_mode/nuclear))
 			return 2
 		return 1
-	if(M.mind.has_special_role(SPECIAL_ROLE_WIZARD))
+	if(M.mind?.has_special_role(/decl/special_role/wizard))
 		if(IS_GAME_MODE(/datum/game_mode/wizard))
 			return 2
 		return 1
-	if(M.mind.has_special_role(SPECIAL_ROLE_CHANGELING))
+	if(M.mind?.has_special_role(/decl/special_role/changeling))
 		if(IS_GAME_MODE(/datum/game_mode/changeling))
 			return 2
 		return 1

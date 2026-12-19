@@ -11,17 +11,18 @@
 
 	/// The icon which is shown over somebody with each special role.
 	var/static/alist/role_icon_states = alist(
-		SPECIAL_ROLE_ALIEN = "hudalien",
-		SPECIAL_ROLE_CHANGELING = "hudchangeling",
-		SPECIAL_ROLE_CULTIST = "hudcultist",
-		SPECIAL_ROLE_DEATH_COMMANDO = "huddeathsquad",
-		SPECIAL_ROLE_HEAD_REVOLUTIONARY = "hudrevolutionary",
-		SPECIAL_ROLE_LARVA = "hudalien",
-		SPECIAL_ROLE_NINJA = "hudninja",
-		SPECIAL_ROLE_NUCLEAR_OPERATIVE = "hudoperative",
-		SPECIAL_ROLE_REVOLUTIONARY = "hudrevolutionary",
-		SPECIAL_ROLE_TRAITOR = "hudtraitor",
-		SPECIAL_ROLE_WIZARD = "hudwizard"
+		/decl/special_role/alien = "hudalien",
+		/decl/special_role/changeling = "hudchangeling",
+		/decl/special_role/construct = "hudcultist",
+		/decl/special_role/cultist = "hudcultist",
+		/decl/special_role/death_commando = "huddeathsquad",
+		/decl/special_role/revolutionary/head = "hudrevolutionary",
+		/decl/special_role/larva = "hudalien",
+		/decl/special_role/ninja = "hudninja",
+		/decl/special_role/operative = "hudoperative",
+		/decl/special_role/revolutionary = "hudrevolutionary",
+		/decl/special_role/traitor = "hudtraitor",
+		/decl/special_role/wizard = "hudwizard"
 	)
 
 /obj/item/clothing/glasses/hud/ninja/process_hud(mob/M)

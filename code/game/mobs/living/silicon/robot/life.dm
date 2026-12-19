@@ -210,7 +210,8 @@
 
 	if(syndicate && isnotnull(client))
 		if(IS_GAME_MODE(/datum/game_mode/traitor))
-			for_no_type_check(var/datum/mind/tra, global.PCticker.mode.traitors)
+			var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			for_no_type_check(var/datum/mind/tra, traitor_role.get_reported_antagonists())
 				if(isnotnull(tra.current))
 					var/I = image('icons/mob/mob.dmi', loc = tra.current, icon_state = "traitor")
 					client.images.Add(I)
@@ -218,8 +219,7 @@
 			connected_ai.connected_robots.Remove(src)
 			connected_ai = null
 		if(isnotnull(mind))
-			mind.assign_special_role(SPECIAL_ROLE_TRAITOR)
-			global.PCticker.mode.traitors += mind
+			mind.assign_special_role(/decl/special_role/traitor)
 
 	if(isnotnull(cells))
 		if(isnotnull(cell))

@@ -97,8 +97,7 @@
 		if(total_amount >= target_amount)
 			return 1
 
-	var/datum/game_mode/heist/H = global.PCticker.mode
-	for_no_type_check(var/datum/mind/raider, H.raiders)
+	for_no_type_check(var/datum/mind/raider, get_antagonists(/decl/special_role/raider))
 		if(isnotnull(raider.current))
 			for(var/obj/O in raider.current.get_contents())
 				if(istype(O, target))
@@ -154,8 +153,7 @@
 				if(S.material.type == target)
 					total_amount += S.amount
 
-	var/datum/game_mode/heist/H = global.PCticker.mode
-	for_no_type_check(var/datum/mind/raider, H.raiders)
+	for_no_type_check(var/datum/mind/raider, get_antagonists(/decl/special_role/raider))
 		if(raider.current)
 			for(var/obj/item/O in raider.current.get_contents())
 				if(istype(O, /obj/item/stack/sheet))

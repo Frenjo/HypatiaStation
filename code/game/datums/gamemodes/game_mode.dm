@@ -198,14 +198,14 @@
 			var/datum/mind/human_mind = H.mind
 			if(isnull(human_mind.assigned_job))
 				continue // They're not part of the crew.
-			if(human_mind.has_special_role(SPECIAL_ROLE_WIZARD) || human_mind.has_special_role(SPECIAL_ROLE_NINJA) \
-			|| human_mind.has_special_role(SPECIAL_ROLE_NUCLEAR_OPERATIVE) || human_mind.has_special_role(SPECIAL_ROLE_VOX_RAIDER))
+			if(human_mind.has_special_role(/decl/special_role/wizard) || human_mind.has_special_role(/decl/special_role/ninja) \
+			|| human_mind.has_special_role(/decl/special_role/operative) || human_mind.has_special_role(/decl/special_role/raider))
 				continue	//NT intelligence ruled out possiblity that those are too classy to pretend to be a crew.
 			if(H.client.prefs.nanotrasen_relation == "Opposed" && prob(50) || H.client.prefs.nanotrasen_relation == "Skeptical" && prob(20))
 				suspects.Add(H)
 			// Antags
-			else if(human_mind.has_special_role(SPECIAL_ROLE_TRAITOR) && prob(40) || human_mind.has_special_role(SPECIAL_ROLE_CHANGELING) && prob(50) \
-			|| human_mind.has_special_role(SPECIAL_ROLE_CULTIST) && prob(30) || human_mind.has_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY) && prob(30))
+			else if(human_mind.has_special_role(/decl/special_role/traitor) && prob(40) || human_mind.has_special_role(/decl/special_role/changeling) && prob(50) \
+			|| human_mind.has_special_role(/decl/special_role/cultist) && prob(30) || human_mind.has_special_role(/decl/special_role/revolutionary/head) && prob(30))
 				suspects.Add(H)
 
 				// If they're a traitor or likewise, give them extra TC in exchange.

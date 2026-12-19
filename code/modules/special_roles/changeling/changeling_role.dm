@@ -12,11 +12,20 @@
 
 /decl/special_role/changeling/setup(mob/living/carbon/changeling)
 	. = ..()
-	global.PCticker.mode.changelings |= changeling.mind
 	grant_changeling_powers(changeling)
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		forge_changeling_objectives(changeling)
 	greet_changeling(changeling)
+
+/decl/special_role/changeling/on_body_transfer(datum/mind/changeling, mob/living/old_body, mob/living/new_body)
+	. = ..()
+	if(isnull(changeling.changeling))
+		return
+
+	if(isnotnull(old_body))
+		old_body.remove_changeling_powers(changeling.changeling)
+		old_body.verbs.Remove(/datum/changeling/proc/EvolutionMenu)
+	new_body.make_changeling()
 
 /decl/special_role/changeling/proc/grant_changeling_powers(mob/living/carbon/changeling)
 	if(!istype(changeling))

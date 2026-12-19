@@ -14,7 +14,8 @@
 
 /datum/game_mode/traitor/auto/pre_setup()
 	. = ..()
-	selected_traitors.Cut() // This mode picks its own number of traitors below.
+	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	traitor_role.pending_antagonists.Cut() // This mode picks its own number of traitors below.
 	possible_traitors = get_players_for_role(/decl/special_role/traitor)
 	// Stop setup if no possible traitors
 	if(!length(possible_traitors))
@@ -42,7 +43,7 @@
 		if(!length(possible_traitors))
 			break
 		var/datum/mind/traitor = pick(possible_traitors)
-		selected_traitors += traitor
+		traitor_role.pending_antagonists += traitor
 		possible_traitors.Remove(traitor)
 
 /datum/game_mode/traitor/auto/post_setup()
@@ -64,7 +65,7 @@
 				playercount += 1
 			if(isnull(player.mind) || player.stat == DEAD)
 				continue
-			if(player.mind.has_special_role(SPECIAL_ROLE_TRAITOR))
+			if(player.mind.has_special_role(/decl/special_role/traitor))
 				traitorcount += 1
 				continue
 		possible_traitors = get_players_for_role(/decl/special_role/traitor)
@@ -120,7 +121,7 @@
 				continue
 			if(player.stat != DEAD)
 				playercount += 1
-			if(player.mind?.has_special_role(SPECIAL_ROLE_TRAITOR) && player.stat != DEAD)
+			if(player.mind?.has_special_role(/decl/special_role/traitor) && player.stat != DEAD)
 				traitorcount += 1
 		//message_admins("Live Players: [playercount]")
 		//message_admins("Live Traitors: [traitorcount]")

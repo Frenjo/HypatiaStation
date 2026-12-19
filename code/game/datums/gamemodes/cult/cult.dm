@@ -1,14 +1,13 @@
 //This file was auto-corrected by findeclaration.exe on 25.5.2012 20:42:31
 
 /datum/game_mode
-	var/list/datum/mind/cult = list()
 	var/list/allwords = list(
 		"travel", "self", "see", "hell", "blood",
 		"join", "tech", "destroy", "other", "hide"
 	)
 
 /proc/iscultist(mob/living/M)
-	return istype(M) && M.mind && (M.mind in global.PCticker?.mode?.cult)
+	return istype(M) && M.mind?.has_special_role(/decl/special_role/cultist)
 
 /proc/is_convertable_to_cult(datum/mind/mind)
 	if(!istype(mind))
@@ -63,6 +62,7 @@
 			objectives += "eldergod"
 			objectives += "sacrifice"
 
+	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/datum/mind/possible_cultists = get_players_for_role(/decl/special_role/cultist)
 	if(!length(possible_cultists))
 		return 0
@@ -71,33 +71,33 @@
 		if(!length(possible_cultists))
 			break
 		var/datum/mind/cultist = pick(possible_cultists)
-		cult.Add(cultist)
+		cultist_role.pending_antagonists.Add(cultist)
 		possible_cultists.Remove(cultist)
 
 /datum/game_mode/cult/post_setup()
 	. = ..()
+	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	cultist_role.setup_pending()
 
 	if("sacrifice" in objectives)
 		var/list/possible_targets = get_unconvertables()
 
 		if(!length(possible_targets))
 			for(var/mob/living/carbon/human/player in GLOBL.player_list)
-				if(player.mind && !(player.mind in cult))
+				if(player.mind && !iscultist(player))
 					possible_targets += player.mind
 
 		if(length(possible_targets))
 			sacrifice_target = pick(possible_targets)
 
-	for_no_type_check(var/datum/mind/cult_mind, cult)
+	for_no_type_check(var/datum/mind/cult_mind, cultist_role.current_antagonists)
 		equip_cultist(cult_mind.current)
 		grant_runeword(cult_mind.current)
-		update_cult_icons_added(cult_mind)
 		to_chat(cult_mind.current, SPAN_INFO("You are a member of the cult!"))
 		if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 			memoize_cult_objectives(cult_mind)
 		else
 			FEEDBACK_ANTAGONIST_GREETING_GUIDE(cult_mind.current)
-		cult_mind.assign_special_role(SPECIAL_ROLE_CULTIST)
 
 /datum/game_mode/cult/proc/memoize_cult_objectives(datum/mind/cult_mind)
 	for(var/obj_count in 1 to length(objectives))
@@ -161,10 +161,9 @@
 /datum/game_mode/proc/add_cultist(datum/mind/cult_mind) //BASE
 	if(!istype(cult_mind))
 		return 0
-	if(!(cult_mind in cult) && is_convertable_to_cult(cult_mind))
-		cult += cult_mind
-		update_cult_icons_added(cult_mind)
-		return 1
+	if(!is_convertable_to_cult(cult_mind))
+		return 0
+	return cult_mind.assign_special_role(/decl/special_role/cultist)
 
 /datum/game_mode/cult/add_cultist(datum/mind/cult_mind) //INHERIT
 	if(!..(cult_mind))
@@ -173,36 +172,32 @@
 		memoize_cult_objectives(cult_mind)
 
 /datum/game_mode/proc/remove_cultist(datum/mind/cult_mind, show_message = TRUE)
-	if(cult_mind in cult)
-		cult -= cult_mind
-		cult_mind.remove_special_role(SPECIAL_ROLE_CULTIST)
-		BITSET(cult_mind.current.hud_updateflag, SPECIALROLE_HUD)
+	if(cult_mind.remove_special_role(/decl/special_role/cultist))
 		to_chat(cult_mind.current, SPAN_DANGER("<FONT size = 3>An unfamiliar white light flashes through your mind, cleansing the taint of the dark-one and the memories of your time as his servant with it.</FONT>"))
 		cult_mind.memory = ""
-		update_cult_icons_removed(cult_mind)
 		if(show_message)
 			cult_mind.current.visible_message("<FONT size = 3>[cult_mind.current] looks like they just reverted to their old faith!</FONT>")
 
 /datum/game_mode/proc/update_all_cult_icons()
 	spawn(0)
-		for_no_type_check(var/datum/mind/cultist, cult)
+		for_no_type_check(var/datum/mind/cultist, get_antagonists(/decl/special_role/cultist))
 			if(cultist.current)
 				if(cultist.current.client)
 					for_no_type_check(var/image/I, cultist.current.client.images)
 						if(I.icon_state == "cult")
 							qdel(I)
 
-		for_no_type_check(var/datum/mind/cultist, cult)
+		for_no_type_check(var/datum/mind/cultist, get_antagonists(/decl/special_role/cultist))
 			if(cultist.current)
 				if(cultist.current.client)
-					for_no_type_check(var/datum/mind/cultist_1, cult)
+					for_no_type_check(var/datum/mind/cultist_1, get_antagonists(/decl/special_role/cultist))
 						if(cultist_1.current)
 							var/I = image('icons/mob/mob.dmi', loc = cultist_1.current, icon_state = "cult")
 							cultist.current.client.images += I
 
 /datum/game_mode/proc/update_cult_icons_added(datum/mind/cult_mind)
 	spawn(0)
-		for_no_type_check(var/datum/mind/cultist, cult)
+		for_no_type_check(var/datum/mind/cultist, get_antagonists(/decl/special_role/cultist))
 			if(cultist.current)
 				if(cultist.current.client)
 					var/I = image('icons/mob/mob.dmi', loc = cult_mind.current, icon_state = "cult")
@@ -214,7 +209,7 @@
 
 /datum/game_mode/proc/update_cult_icons_removed(datum/mind/cult_mind)
 	spawn(0)
-		for_no_type_check(var/datum/mind/cultist, cult)
+		for_no_type_check(var/datum/mind/cultist, get_antagonists(/decl/special_role/cultist))
 			if(cultist.current)
 				if(cultist.current.client)
 					for_no_type_check(var/image/I, cultist.current.client.images)
@@ -247,7 +242,7 @@
 
 /datum/game_mode/cult/proc/check_survive()
 	acolytes_survived = 0
-	for_no_type_check(var/datum/mind/cult_mind, cult)
+	for_no_type_check(var/datum/mind/cult_mind, get_antagonists(/decl/special_role/cultist))
 		if(cult_mind.current && cult_mind.current.stat != DEAD)
 			var/area/mind_area = GET_AREA(cult_mind.current)
 			if(HAS_AREA_FLAGS(mind_area, AREA_FLAG_IS_CENTCOM))
@@ -308,11 +303,11 @@
 	return 1
 
 /datum/game_mode/proc/auto_declare_completion_cult()
-	if(!length(cult) && !IS_GAME_MODE(/datum/game_mode/cult))
+	if(!length(get_antagonists(/decl/special_role/cultist)) && !IS_GAME_MODE(/datum/game_mode/cult))
 		return
 
 	var/text = "<FONT size = 2><B>The cultists were:</B></FONT>"
-	for_no_type_check(var/datum/mind/cultist, cult)
+	for_no_type_check(var/datum/mind/cultist, get_antagonists(/decl/special_role/cultist))
 		text += "<br>[cultist.key] was [cultist.name] ("
 		if(isnotnull(cultist.current))
 			if(cultist.current.stat == DEAD)

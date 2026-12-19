@@ -115,7 +115,8 @@
 	to_chat(O, "<B>While observing through a camera, you can use most (networked) devices which you can see, such as computers, APCs, intercoms, doors, etc.</B>")
 	to_chat(O, "To use something, simply click on it.")
 	to_chat(O, {"Use say ":b to speak to your cyborgs through binary."})
-	if(!(O.mind in global.PCticker?.mode?.malf_ai))
+	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!malf_role.is_chosen(O.mind))
 		O.show_laws()
 		to_chat(O, "<b>These laws may be changed by other players, or by you being the traitor.</b>")
 

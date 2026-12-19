@@ -218,8 +218,7 @@ GLOBAL_GLOBL_LIST_NEW(frozen_items)
 			global.CTjobs.free_role(occupant.mind.assigned_job?.title)
 
 			if(length(occupant.mind.objectives))
-				qdel(occupant.mind.objectives)
-				occupant.mind.clear_special_roles()
+				qdel(occupant.mind.objectives) // They keep their special roles so that they're still listed at the end of the round.
 			else
 				if(IS_GAME_MODE(/datum/game_mode/traitor/auto))
 					var/datum/game_mode/traitor/auto/current_mode = global.PCticker.mode

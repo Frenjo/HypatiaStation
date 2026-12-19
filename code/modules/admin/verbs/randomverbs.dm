@@ -433,26 +433,26 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 	//Now for special roles and equipment.
 	switch(new_character.mind.has_special_role() ? new_character.mind.special_roles[1] : null)
-		if(SPECIAL_ROLE_TRAITOR)
+		if(/decl/special_role/traitor)
 			global.CTjobs.equip_rank(new_character, new_character.mind.assigned_job?.title, TRUE)
 			global.PCticker.mode.equip_traitor(new_character)
-		if(SPECIAL_ROLE_WIZARD)
+		if(/decl/special_role/wizard)
 			new_character.forceMove(pick(GLOBL.wizardstart))
 			//ticker.mode.learn_basic_spells(new_character)
 			var/decl/special_role/wizard/wizard_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 			wizard_role.equip_wizard(new_character)
-		if(SPECIAL_ROLE_NUCLEAR_OPERATIVE)
+		if(/decl/special_role/operative)
 			var/obj/effect/landmark/synd_spawn = locate("landmark*Syndicate-Spawn")
 			if(synd_spawn)
 				new_character.forceMove(GET_TURF(synd_spawn))
 			new_character.equip_outfit(/decl/hierarchy/outfit/syndicate/nuclear)
-		if(SPECIAL_ROLE_NINJA)
+		if(/decl/special_role/ninja)
 			new_character.equip_outfit(/decl/hierarchy/outfit/space_ninja)
 			var/atom/move_to = find_ninja_start()
 			if(!isnull(move_to))
 				new_character.forceMove(move_to)
 
-		if(SPECIAL_ROLE_DEATH_COMMANDO)//Leaves them at late-join spawn.
+		if(/decl/special_role/death_commando)//Leaves them at late-join spawn.
 			new_character.equip_outfit(/decl/hierarchy/outfit/death_commando/standard)
 			new_character.internal = new_character.suit_store
 			new_character.internals.icon_state = "internal1"
@@ -461,11 +461,11 @@ Traitors and the like can also be revived with the previous role mostly intact.
 			switch(new_character.mind.assigned_job?.type)
 				if(/datum/job/robot)//More rigging to make em' work and check if they're traitor.
 					new_character = new_character.Robotize()
-					if(new_character.mind.has_special_role(SPECIAL_ROLE_TRAITOR))
+					if(new_character.mind.has_special_role(/decl/special_role/traitor))
 						call(/datum/game_mode/proc/add_law_zero)(new_character)
 				if(/datum/job/ai)
 					new_character = new_character.AIize()
-					if(new_character.mind.has_special_role(SPECIAL_ROLE_TRAITOR))
+					if(new_character.mind.has_special_role(/decl/special_role/traitor))
 						call(/datum/game_mode/proc/add_law_zero)(new_character)
 				//Add aliens.
 				else

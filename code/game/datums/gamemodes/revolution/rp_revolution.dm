@@ -31,6 +31,7 @@
 			head_check = 1
 			break
 
+	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/datum/mind/possible_headrevs = get_players_for_role(/decl/special_role/revolutionary)
 
 	for(var/i in 1 to max_headrevs)
@@ -38,9 +39,9 @@
 			break
 		var/datum/mind/lenin = pick(possible_headrevs)
 		possible_headrevs -= lenin
-		head_revolutionaries += lenin
+		head_role.pending_antagonists += lenin
 
-	if(!length(head_revolutionaries) || !head_check)
+	if(!length(head_role.pending_antagonists) || !head_check)
 		return 0
 	return 1
 
@@ -48,7 +49,7 @@
 /datum/game_mode/revolution/rp_revolution/post_setup()
 	. = ..()
 	heads = get_living_heads()
-	for_no_type_check(var/datum/mind/rev_mind, head_revolutionaries)
+	for_no_type_check(var/datum/mind/rev_mind, get_antagonists(/decl/special_role/revolutionary/head))
 		if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 			for(var/datum/mind/head_mind in heads)
 				var/datum/objective/mutiny/rp/rev_obj = new
@@ -57,16 +58,13 @@
 				rev_obj.explanation_text = "Assassinate, convert or capture [head_mind.name], the [head_mind.assigned_job.title]."
 				rev_mind.objectives += rev_obj
 
-		update_rev_icons_added(rev_mind)
-
-	for_no_type_check(var/datum/mind/rev_mind, head_revolutionaries)
+	for_no_type_check(var/datum/mind/rev_mind, get_antagonists(/decl/special_role/revolutionary/head))
 		greet_revolutionary(rev_mind)
 		rev_mind.current.verbs += /mob/living/carbon/human/proc/RevConvert
 		equip_traitor(rev_mind.current, 1) //changing how revs get assigned their uplink so they can get PDA uplinks. --NEO
 
 /datum/game_mode/revolution/rp_revolution/greet_revolutionary(datum/mind/rev_mind, you_are = 1)
 	var/obj_count = 1
-	rev_mind.assign_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY)
 	if(you_are)
 		to_chat(rev_mind.current, SPAN_INFO("You are a member of the revolutionaries' leadership!"))
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
@@ -83,7 +81,7 @@
 		already_considered += rev_mob
 		// Tell them about people they might want to contact.
 		var/mob/living/carbon/human/M = get_nt_opposed()
-		if(M && !(M.mind in head_revolutionaries) && !(M in already_considered))
+		if(M && !M.mind.has_special_role(/decl/special_role/revolutionary/head) && !(M in already_considered))
 			to_chat(rev_mob, "We have received credible reports that [M.real_name] might be willing to help our cause. If you need assistance, consider contacting them.")
 			rev_mob.mind.store_memory("<b>Potential Collaborator</b>: [M.real_name]")
 
@@ -95,22 +93,18 @@
 	var/mob/living/carbon/human/H = rev_mind.current//Check to see if the potential rev is implanted
 	if(!is_convertible(H))
 		return 0
-	if((rev_mind in revolutionaries) || (rev_mind in head_revolutionaries))
+	if(rev_mind.has_special_role(/decl/special_role/revolutionary/head) || !rev_mind.assign_special_role(/decl/special_role/revolutionary))
 		return 0
-	revolutionaries += rev_mind
 	to_chat(rev_mind.current, SPAN_WARNING("<FONT size = 3>You are now a revolutionary! Help your cause. Do not harm your fellow freedom fighters. You can identify your comrades by the red \"R\" icons, and your leaders by the blue \"R\" icons. Help them kill, capture or convert the heads to win the revolution!</FONT>"))
-	rev_mind.assign_special_role(SPECIAL_ROLE_REVOLUTIONARY)
 	if(CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		FEEDBACK_ANTAGONIST_GREETING_GUIDE(rev_mind.current)
-	update_rev_icons_added(rev_mind)
-	BITSET(H.hud_updateflag, SPECIALROLE_HUD)
 	return 1
 
 /////////////////////////////
 //Checks for a head victory//
 /////////////////////////////
 /datum/game_mode/revolution/rp_revolution/check_heads_victory()
-	for_no_type_check(var/datum/mind/rev_mind, head_revolutionaries)
+	for_no_type_check(var/datum/mind/rev_mind, get_antagonists(/decl/special_role/revolutionary/head))
 		if(rev_mind.current.stat != DEAD)
 			// TODO: add a similar check that also checks whether they're without ID in the brig..
 			//       probably wanna export this stuff into a separate function for use by both
@@ -165,8 +159,8 @@
 		to_chat(src, SPAN_WARNING("There doesn't appear to be anyone available for you to convert here."))
 		return
 	var/mob/living/carbon/human/M = input("Select a person to convert", "Viva la revolution!", null) as mob in Possible
-	if(((src.mind in global.PCticker.mode:head_revolutionaries) || (src.mind in global.PCticker.mode:revolutionaries)))
-		if((M.mind in global.PCticker.mode:head_revolutionaries) || (M.mind in global.PCticker.mode:revolutionaries))
+	if(mind.has_special_role(/decl/special_role/revolutionary/head) || mind.has_special_role(/decl/special_role/revolutionary))
+		if(M.mind.has_special_role(/decl/special_role/revolutionary/head) || M.mind.has_special_role(/decl/special_role/revolutionary))
 			to_chat(src, SPAN_DANGER("[M] is already be a revolutionary!"))
 		else if(!global.PCticker.mode:is_convertible(M))
 			to_chat(src, SPAN_DANGER("[M] is implanted with a loyalty implant - Remove it first!"))
@@ -192,7 +186,7 @@
 	if(tried_to_add_revheads < world.time)
 		tried_to_add_revheads = world.time + 50
 		var/active_revs = 0
-		for_no_type_check(var/datum/mind/rev_mind, head_revolutionaries)
+		for_no_type_check(var/datum/mind/rev_mind, get_antagonists(/decl/special_role/revolutionary/head))
 			if(rev_mind.current && rev_mind.current.client && rev_mind.current.client.inactivity <= 10 * 60 * 20) // 20 minutes inactivity are OK
 				active_revs++
 
@@ -200,8 +194,9 @@
 			log_debug("There are zero active heads of revolution, trying to add some..")
 			var/added_heads = 0
 			for(var/mob/living/carbon/human/H in GLOBL.mob_list)
-				if(isnotnull(H.client) && isnotnull(H.mind) && H.client.inactivity <= 10 * 60 * 20 && (H.mind in revolutionaries))
-					head_revolutionaries += H.mind
+				if(isnotnull(H.client) && isnotnull(H.mind) && H.client.inactivity <= 10 * 60 * 20 && H.mind.has_special_role(/decl/special_role/revolutionary))
+					H.mind.remove_special_role(/decl/special_role/revolutionary)
+					H.mind.assign_special_role(/decl/special_role/revolutionary/head)
 					for(var/datum/mind/head_mind in heads)
 						var/datum/objective/mutiny/rp/rev_obj = new
 						rev_obj.owner = H.mind
@@ -209,12 +204,11 @@
 						rev_obj.explanation_text = "Assassinate or capture [head_mind.name], the [head_mind.assigned_job.title]."
 						H.mind.objectives += rev_obj
 
-				update_rev_icons_added(H.mind)
-				H.verbs += /mob/living/carbon/human/proc/RevConvert
+					H.verbs += /mob/living/carbon/human/proc/RevConvert
 
-				to_chat(H, SPAN_WARNING("Congratulations, yer heads of revolution are all gone now, so yer earned yourself a promotion."))
-				added_heads = 1
-				break
+					to_chat(H, SPAN_WARNING("Congratulations, yer heads of revolution are all gone now, so yer earned yourself a promotion."))
+					added_heads = 1
+					break
 
 			if(added_heads)
 				log_admin("Managed to add new heads of revolution.")
@@ -242,7 +236,7 @@
 		log_debug("Adding head kill/capture/convert objective for [M.name]")
 		heads += M
 
-		for_no_type_check(var/datum/mind/rev_mind, head_revolutionaries)
+		for_no_type_check(var/datum/mind/rev_mind, get_antagonists(/decl/special_role/revolutionary/head))
 			var/datum/objective/mutiny/rp/rev_obj = new
 			rev_obj.owner = rev_mind
 			rev_obj.target = M.mind

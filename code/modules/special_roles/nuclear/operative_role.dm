@@ -11,6 +11,17 @@
 /decl/special_role/operative/New()
 	. = ..()
 	nuke_code = "[rand(10000, 99999)]"
+
+/decl/special_role/operative/on_removal(datum/mind/operative)
+	. = ..()
+	global.PCticker?.mode?.update_synd_icons_removed(operative)
+
+/decl/special_role/operative/on_body_transfer(datum/mind/operative, mob/living/old_body, mob/living/new_body)
+	. = ..()
+	global.PCticker?.mode?.update_all_synd_icons()
+
+// Finds where the operatives start. Other things use these landmarks too, so this waits until there's an operative.
+/decl/special_role/operative/proc/find_operative_spawns()
 	for_no_type_check(var/obj/effect/landmark/A, GLOBL.landmark_list)
 		if(A.name == "Syndicate-Spawn")
 			operative_spawns += GET_TURF(A)
@@ -19,7 +30,8 @@
 
 /decl/special_role/operative/setup(mob/living/carbon/human/operative)
 	. = ..()
-	global.PCticker.mode.syndicates |= operative.mind
+	if(!length(operative_spawns))
+		find_operative_spawns()
 
 	var/static/spawnpos = 1
 	if(spawnpos > length(operative_spawns))

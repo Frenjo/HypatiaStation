@@ -454,4 +454,4 @@
 
 	src.mind = candidate.mob.mind
 	src.ckey = candidate.ckey
-	mind?.assign_special_role(SPECIAL_ROLE_CORTICAL_BORER)
+	mind?.assign_special_role(/decl/special_role/cortical_borer)

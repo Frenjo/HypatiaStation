@@ -10,13 +10,27 @@
 		/datum/job/hos, /datum/job/captain
 	) // AI is currently out of the list as malf does not work for shit.
 
+	// Special roles that don't have a list of their own at the end of the round, so they go on the traitors' one.
+	var/list/extra_reported_roles = list(
+		/decl/special_role/death_commando,
+		/decl/special_role/syndicate_commando,
+		/decl/special_role/wish_granter_avatar
+	)
+
 /decl/special_role/traitor/setup(mob/living/traitor, traitor_type = TRAITOR_NORMAL)
 	. = ..()
-	global.PCticker.mode.traitors |= traitor.mind
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		forge_traitor_objectives(traitor, traitor_type)
 	finalise_traitor(traitor, traitor_type)
 	greet_traitor(traitor, traitor_type)
+
+// Returns everybody who should be listed as a traitor at the end of the round.
+/decl/special_role/traitor/proc/get_reported_antagonists()
+	RETURN_TYPE(/list/datum/mind)
+
+	. = current_antagonists.Copy()
+	for(var/role_path in extra_reported_roles)
+		. |= get_antagonists(role_path)
 
 /decl/special_role/traitor/proc/forge_traitor_objectives(mob/living/traitor, traitor_type)
 	var/datum/mind/traitor_mind = traitor.mind

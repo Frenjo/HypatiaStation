@@ -1,5 +1,5 @@
 /obj/machinery/power/apc/proc/get_malf_status(mob/user)
-	if((user.mind in global.PCticker?.mode?.malf_ai) && isAI(user))
+	if(user.mind?.has_special_role(/decl/special_role/malf_ai) && isAI(user))
 		if(src.malfai == (user:parent ? user:parent : user))
 			if(src.occupant == user)
 				return 3 // 3 = User is shunted in this APC
@@ -46,7 +46,7 @@
 		qdel(src.occupant)
 		if(IS_SEC_LEVEL(/decl/security_level/delta))
 			for(var/obj/item/pinpointer/point in GLOBL.movable_atom_list)
-				for(var/datum/mind/AI_mind in global.PCticker.mode.malf_ai)
+				for(var/datum/mind/AI_mind in get_antagonists(/decl/special_role/malf_ai))
 					var/mob/living/silicon/ai/A = AI_mind.current // the current mob the mind owns
 					if(A.stat != DEAD)
 						point.thing_to_find = A //The pinpointer tracks the AI back into its core.

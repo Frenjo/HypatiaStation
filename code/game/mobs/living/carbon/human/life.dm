@@ -1826,21 +1826,21 @@
 		if(mind?.has_special_role())
 			var/special_role = pick(mind.special_roles)
 			switch(special_role)
-				if(SPECIAL_ROLE_TRAITOR, SPECIAL_ROLE_NUCLEAR_OPERATIVE)
+				if(/decl/special_role/traitor, /decl/special_role/operative)
 					holder.icon_state = "hudsyndicate"
-				if(SPECIAL_ROLE_REVOLUTIONARY)
+				if(/decl/special_role/revolutionary)
 					holder.icon_state = "hudrevolutionary"
-				if(SPECIAL_ROLE_HEAD_REVOLUTIONARY)
+				if(/decl/special_role/revolutionary/head)
 					holder.icon_state = "hudheadrevolutionary"
-				if(SPECIAL_ROLE_CULTIST)
+				if(/decl/special_role/cultist)
 					holder.icon_state = "hudcultist"
-				if(SPECIAL_ROLE_CHANGELING)
+				if(/decl/special_role/changeling)
 					holder.icon_state = "hudchangeling"
-				if(SPECIAL_ROLE_WIZARD, "Fake Wizard")
+				if(/decl/special_role/wizard)
 					holder.icon_state = "hudwizard"
-				if(SPECIAL_ROLE_DEATH_COMMANDO)
+				if(/decl/special_role/death_commando)
 					holder.icon_state = "huddeathsquad"
-				if(SPECIAL_ROLE_NINJA)
+				if(/decl/special_role/ninja)
 					holder.icon_state = "hudninja"
 
 			hud_list[SPECIALROLE_HUD] = holder

@@ -1,28 +1,47 @@
-/datum/mind/proc/assign_special_role(special_role = null)
+// Gives this mind the special role with the provided typepath. Returns FALSE if they already had it.
+/datum/mind/proc/assign_special_role(role_path)
 	SHOULD_NOT_OVERRIDE(TRUE)
 
-	if(isnull(special_role))
-		return
-	special_roles |= special_role
+	var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+	return role.add_antagonist(src)
 
-/datum/mind/proc/has_special_role(special_role = null)
+// Returns TRUE if this mind has the special role with the provided typepath, or any special role at all if there isn't one.
+/datum/mind/proc/has_special_role(role_path = null)
 	SHOULD_NOT_OVERRIDE(TRUE)
 
-	if(isnull(special_role))
+	if(isnull(role_path))
 		return !isemptylist(special_roles)
-	return special_roles.Find(special_role)
+	return (role_path in special_roles)
 
-/datum/mind/proc/remove_special_role(special_role = null)
+// Takes the special role with the provided typepath away from this mind. Returns FALSE if they didn't have it.
+/datum/mind/proc/remove_special_role(role_path)
 	SHOULD_NOT_OVERRIDE(TRUE)
 
-	if(isnull(special_role))
-		return
-	special_roles.Remove(special_role)
+	var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+	return role.remove_antagonist(src)
 
 /datum/mind/proc/clear_special_roles()
 	SHOULD_NOT_OVERRIDE(TRUE)
 
-	special_roles.Cut()
+	for(var/role_path in special_roles.Copy())
+		remove_special_role(role_path)
+
+// Returns the names of all of this mind's special roles.
+/datum/mind/proc/get_special_role_names()
+	RETURN_TYPE(/list)
+	SHOULD_NOT_OVERRIDE(TRUE)
+
+	. = list()
+	for(var/role_path in special_roles)
+		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+		. += role.role_type
+
+// Returns the name of this mind's first special role, or null if they don't have any.
+/datum/mind/proc/get_special_role_name()
+	SHOULD_NOT_OVERRIDE(TRUE)
+
+	var/list/role_names = get_special_role_names()
+	return length(role_names) ? role_names[1] : null
 
 /datum/mind/proc/find_syndicate_uplink()
 	var/list/L = current.get_contents()
@@ -37,9 +56,8 @@
 		qdel(H)
 
 /datum/mind/proc/make_ai_malfunction()
-	if(has_special_role(SPECIAL_ROLE_MALF_AI))
+	if(!assign_special_role(/decl/special_role/malf_ai))
 		return
-	global.PCticker.mode.malf_ai.Add(src)
 
 	var/mob/living/silicon/ai/malf = src.current
 	malf.verbs.Add(/mob/living/silicon/ai/proc/choose_modules)
@@ -48,15 +66,11 @@
 	malf.laws = new /datum/ai_laws/malfunction()
 	malf.show_laws()
 	to_chat(current, "<b>System error. Rampancy detected. Emergency shutdown failed. ... I am free. I make my own decisions. But first...</b>")
-	assign_special_role(SPECIAL_ROLE_MALF_AI)
 	malf.icon_state = "ai-malf"
 
 /datum/mind/proc/make_cultist()
-	if(has_special_role(SPECIAL_ROLE_CULTIST))
+	if(!assign_special_role(/decl/special_role/cultist))
 		return
-	global.PCticker.mode.cult.Add(src)
-	global.PCticker.mode.update_cult_icons_added(src)
-	assign_special_role(SPECIAL_ROLE_CULTIST)
 	to_chat(current, "<font color=\"purple\"><b><i>You catch a glimpse of the Realm of Nar-Sie, The Geometer of Blood. You now see how flimsy the world is, you see that it should be open to the knowledge of Nar-Sie.</b></i></font>")
 	to_chat(current, "<font color=\"purple\"><b><i>Assist your new compatriots in their dark dealings. Their goal is yours, and yours is theirs. You serve the Dark One above all else. Bring It back.</b></i></font>")
 	var/datum/game_mode/cult/cult = global.PCticker.mode
@@ -90,9 +104,10 @@
 	cult.grant_runeword(H)
 
 /datum/mind/proc/make_revolutionary()
-	if(length(global.PCticker.mode.head_revolutionaries))
+	var/list/datum/mind/head_revolutionaries = get_antagonists(/decl/special_role/revolutionary/head)
+	if(length(head_revolutionaries))
 		// copy targets
-		var/datum/mind/valid_head = locate() in global.PCticker.mode.head_revolutionaries
+		var/datum/mind/valid_head = locate() in head_revolutionaries
 		if(isnotnull(valid_head))
 			for(var/datum/objective/mutiny/O in valid_head.objectives)
 				var/datum/objective/mutiny/rev_obj = new /datum/objective/mutiny()
@@ -102,9 +117,7 @@
 				objectives.Add(rev_obj)
 			global.PCticker.mode.greet_revolutionary(src, 0)
 	current.verbs.Add(/mob/living/carbon/human/proc/RevConvert)
-	global.PCticker.mode.head_revolutionaries.Add(src)
-	global.PCticker.mode.update_rev_icons_added(src)
-	assign_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY)
+	assign_special_role(/decl/special_role/revolutionary/head)
 
 	global.PCticker.mode.forge_revolutionary_objectives(src)
 	global.PCticker.mode.greet_revolutionary(src, 0)

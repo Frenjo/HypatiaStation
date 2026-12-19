@@ -7,10 +7,6 @@
 // If the rev icons start going wrong for some reason, ticker.mode:update_all_rev_icons() can be called to correct them.
 // If the game somtimes isn't registering a win properly, then ticker.mode.check_win() isn't being called somewhere.
 
-/datum/game_mode
-	var/list/datum/mind/head_revolutionaries = list()
-	var/list/datum/mind/revolutionaries = list()
-
 /datum/game_mode/revolution
 	name = "revolution"
 	config_tag = "revolution"
@@ -48,6 +44,7 @@
 			head_check = 1
 			break
 
+	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/datum/mind/possible_headrevs = get_players_for_role(/decl/special_role/revolutionary)
 
 	for(var/i in 1 to max_headrevs)
@@ -55,17 +52,20 @@
 			break
 		var/datum/mind/lenin = pick(possible_headrevs)
 		possible_headrevs -= lenin
-		head_revolutionaries += lenin
+		head_role.pending_antagonists += lenin
 
-	if(!length(head_revolutionaries) || !head_check)
+	if(!length(head_role.pending_antagonists) || !head_check)
 		return 0
 	return 1
 
 
 /datum/game_mode/revolution/post_setup()
 	. = ..()
+	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	head_role.setup_pending()
+
 	var/list/heads = get_living_heads()
-	for(var/datum/mind/rev_mind in head_revolutionaries)
+	for(var/datum/mind/rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
 		if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 			for(var/datum/mind/head_mind in heads)
 				var/datum/objective/mutiny/rev_obj = new
@@ -77,9 +77,8 @@
 	//	equip_traitor(rev_mind.current, 1) //changing how revs get assigned their uplink so they can get PDA uplinks. --NEO
 	//	Removing revolutionary uplinks.	-Pete
 		equip_revolutionary(rev_mind.current)
-		update_rev_icons_added(rev_mind)
 
-	for(var/datum/mind/rev_mind in head_revolutionaries)
+	for(var/datum/mind/rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
 		greet_revolutionary(rev_mind)
 	if(global.PCemergency)
 		global.PCemergency.auto_recall = TRUE
@@ -106,7 +105,6 @@
 
 /datum/game_mode/proc/greet_revolutionary(datum/mind/rev_mind, you_are = 1)
 	var/obj_count = 1
-	rev_mind.assign_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY)
 	if(you_are)
 		to_chat(rev_mind.current, SPAN_INFO("You are a member of the revolutionaries' leadership!"))
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
@@ -178,31 +176,23 @@
 	var/mob/living/carbon/human/H = rev_mind.current//Check to see if the potential rev is implanted
 	if(H.is_mindshield_implanted() || H.is_loyalty_implanted())
 		return FALSE
-	if((rev_mind in revolutionaries) || (rev_mind in head_revolutionaries))
+	if(rev_mind.has_special_role(/decl/special_role/revolutionary/head) || !rev_mind.assign_special_role(/decl/special_role/revolutionary))
 		return 0
-	revolutionaries += rev_mind
 	to_chat(rev_mind.current, SPAN_WARNING("<FONT size = 3> You are now a revolutionary! Help your cause. Do not harm your fellow freedom fighters. You can identify your comrades by the red \"R\" icons, and your leaders by the blue \"R\" icons. Help them kill the heads to win the revolution!</FONT>"))
-	rev_mind.assign_special_role(SPECIAL_ROLE_REVOLUTIONARY)
 	if(CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		FEEDBACK_ANTAGONIST_GREETING_GUIDE(rev_mind.current)
-	update_rev_icons_added(rev_mind)
 	return 1
 //////////////////////////////////////////////////////////////////////////////
 //Deals with players being converted from the revolution (Not a rev anymore)//  // Modified to handle borged MMIs.  Accepts another var if the target is being borged at the time  -- Polymorph.
 //////////////////////////////////////////////////////////////////////////////
 /datum/game_mode/proc/remove_revolutionary(datum/mind/rev_mind, beingborged)
-	if(rev_mind in revolutionaries)
-		revolutionaries -= rev_mind
-		rev_mind.remove_special_role(SPECIAL_ROLE_REVOLUTIONARY)
-		BITSET(rev_mind.current.hud_updateflag, SPECIALROLE_HUD)
-
+	if(rev_mind.remove_special_role(/decl/special_role/revolutionary))
 		if(beingborged)
 			to_chat(rev_mind.current, SPAN_DANGER("<FONT size = 3>The frame's firmware detects and deletes your neural reprogramming!  You remember nothing from the moment you were flashed until now.</FONT>"))
 
 		else
 			to_chat(rev_mind.current, SPAN_DANGER("<FONT size = 3>You have been brainwashed! You are no longer a revolutionary! Your memory is hazy from the time you were a rebel...the only thing you remember is the name of the one who brainwashed you...</FONT>"))
 
-		update_rev_icons_removed(rev_mind)
 		for(var/mob/living/M in view(rev_mind.current))
 			if(beingborged)
 				to_chat(M, "The frame beeps contentedly, purging the hostile memory engram from the MMI before initalizing it.")
@@ -220,40 +210,40 @@
 /////////////////////////////////////////////////////////////////////////////////////////////////
 /datum/game_mode/proc/update_all_rev_icons()
 	spawn(0)
-		for(var/datum/mind/head_rev_mind in head_revolutionaries)
+		for(var/datum/mind/head_rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
 			if(head_rev_mind.current)
 				if(head_rev_mind.current.client)
 					for_no_type_check(var/image/I, head_rev_mind.current.client.images)
 						if(I.icon_state == "rev" || I.icon_state == "rev_head")
 							qdel(I)
 
-		for(var/datum/mind/rev_mind in revolutionaries)
+		for(var/datum/mind/rev_mind in get_antagonists(/decl/special_role/revolutionary))
 			if(rev_mind.current)
 				if(rev_mind.current.client)
 					for_no_type_check(var/image/I, rev_mind.current.client.images)
 						if(I.icon_state == "rev" || I.icon_state == "rev_head")
 							qdel(I)
 
-		for(var/datum/mind/head_rev in head_revolutionaries)
+		for(var/datum/mind/head_rev in get_antagonists(/decl/special_role/revolutionary/head))
 			if(head_rev.current)
 				if(head_rev.current.client)
-					for(var/datum/mind/rev in revolutionaries)
+					for(var/datum/mind/rev in get_antagonists(/decl/special_role/revolutionary))
 						if(rev.current)
 							var/I = image('icons/mob/mob.dmi', loc = rev.current, icon_state = "rev")
 							head_rev.current.client.images += I
-					for(var/datum/mind/head_rev_1 in head_revolutionaries)
+					for(var/datum/mind/head_rev_1 in get_antagonists(/decl/special_role/revolutionary/head))
 						if(head_rev_1.current)
 							var/I = image('icons/mob/mob.dmi', loc = head_rev_1.current, icon_state = "rev_head")
 							head_rev.current.client.images += I
 
-		for(var/datum/mind/rev in revolutionaries)
+		for(var/datum/mind/rev in get_antagonists(/decl/special_role/revolutionary))
 			if(rev.current)
 				if(rev.current.client)
-					for(var/datum/mind/head_rev in head_revolutionaries)
+					for(var/datum/mind/head_rev in get_antagonists(/decl/special_role/revolutionary/head))
 						if(head_rev.current)
 							var/I = image('icons/mob/mob.dmi', loc = head_rev.current, icon_state = "rev_head")
 							rev.current.client.images += I
-					for(var/datum/mind/rev_1 in revolutionaries)
+					for(var/datum/mind/rev_1 in get_antagonists(/decl/special_role/revolutionary))
 						if(rev_1.current)
 							var/I = image('icons/mob/mob.dmi', loc = rev_1.current, icon_state = "rev")
 							rev.current.client.images += I
@@ -264,7 +254,7 @@
 ////////////////////////////////////////////////////
 /datum/game_mode/proc/update_rev_icons_added(datum/mind/rev_mind)
 	spawn(0)
-		for(var/datum/mind/head_rev_mind in head_revolutionaries)
+		for(var/datum/mind/head_rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
 			if(head_rev_mind.current)
 				if(head_rev_mind.current.client)
 					var/I = image('icons/mob/mob.dmi', loc = rev_mind.current, icon_state = "rev")
@@ -274,7 +264,7 @@
 					var/image/J = image('icons/mob/mob.dmi', loc = head_rev_mind.current, icon_state = "rev_head")
 					rev_mind.current.client.images += J
 
-		for(var/datum/mind/rev_mind_1 in revolutionaries)
+		for(var/datum/mind/rev_mind_1 in get_antagonists(/decl/special_role/revolutionary))
 			if(rev_mind_1.current)
 				if(rev_mind_1.current.client)
 					var/I = image('icons/mob/mob.dmi', loc = rev_mind.current, icon_state = "rev")
@@ -289,14 +279,14 @@
 ///////////////////////////////////
 /datum/game_mode/proc/update_rev_icons_removed(datum/mind/rev_mind)
 	spawn(0)
-		for(var/datum/mind/head_rev_mind in head_revolutionaries)
+		for(var/datum/mind/head_rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
 			if(head_rev_mind.current)
 				if(head_rev_mind.current.client)
 					for_no_type_check(var/image/I, head_rev_mind.current.client.images)
 						if((I.icon_state == "rev" || I.icon_state == "rev_head") && I.loc == rev_mind.current)
 							qdel(I)
 
-		for(var/datum/mind/rev_mind_1 in revolutionaries)
+		for(var/datum/mind/rev_mind_1 in get_antagonists(/decl/special_role/revolutionary))
 			if(rev_mind_1.current)
 				if(rev_mind_1.current.client)
 					for_no_type_check(var/image/I, rev_mind_1.current.client.images)
@@ -313,7 +303,7 @@
 //Checks for rev victory//
 //////////////////////////
 /datum/game_mode/revolution/proc/check_rev_victory()
-	for(var/datum/mind/rev_mind in head_revolutionaries)
+	for(var/datum/mind/rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
 		for_no_type_check(var/datum/objective/objective, rev_mind.objectives)
 			if(!(objective.check_completion()))
 				return 0
@@ -324,7 +314,7 @@
 //Checks for a head victory//
 /////////////////////////////
 /datum/game_mode/revolution/proc/check_heads_victory()
-	for(var/datum/mind/rev_mind in head_revolutionaries)
+	for(var/datum/mind/rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
 		if(rev_mind.current?.stat != DEAD && isstationlevel(GET_TURF_Z(rev_mind.current)))
 			if(ishuman(rev_mind.current))
 				return 0
@@ -345,6 +335,8 @@
 	return 1
 
 /datum/game_mode/proc/auto_declare_completion_revolution()
+	var/list/datum/mind/head_revolutionaries = get_antagonists(/decl/special_role/revolutionary/head)
+	var/list/datum/mind/revolutionaries = get_antagonists(/decl/special_role/revolutionary)
 	if(!length(head_revolutionaries) && !length(revolutionaries) && !IS_GAME_MODE(/datum/game_mode/revolution))
 		return
 

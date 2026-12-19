@@ -1,4 +1,3 @@
-/datum/game_mode/var/list/datum/mind/ninjas = list()
 // Keep in mind ninja-procs that aren't here will be where the event's defined
 /datum/game_mode/ninja
 	name = "ninja"
@@ -24,13 +23,14 @@
 		return FALSE
 
 	var/datum/mind/ninja = pick(possible_ninjas)
-	ninjas += ninja
+	var/decl/special_role/ninja/ninja_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	ninja_role.pending_antagonists += ninja
 	ninja.assigned_job = null // They're not part of the crew.
 
 /datum/game_mode/ninja/post_setup()
 	. = ..()
 	var/decl/special_role/ninja/ninja_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	for_no_type_check(var/datum/mind/ninja, ninjas)
+	for_no_type_check(var/datum/mind/ninja, ninja_role.pending_antagonists)
 		// create_space_ninja gives the suit and whatnot
 		var/mob/living/carbon/human/new_ninja = create_space_ninja()
 		if(isnull(new_ninja))
@@ -39,20 +39,22 @@
 		// Replaces the body that they were given at roundstart.
 		var/mob/living/old_body = ninja.current
 		global.PCticker.minds.Remove(new_ninja.mind)
+		ninja_role.remove_antagonist(new_ninja.mind)
 		ninja.transfer_to(new_ninja)
 		ninja.original = new_ninja
 		ninja.name = new_ninja.real_name
-		ninja.assign_special_role(SPECIAL_ROLE_NINJA)
+		ninja.assign_special_role(/decl/special_role/ninja)
 		qdel(old_body)
 
 		ninja_role.give_mission(new_ninja, NINJA_HEEL) // always assigns to heel
+	ninja_role.pending_antagonists.Cut()
 
 /datum/game_mode/ninja/check_finished()
 	if(CONFIG_GET(/decl/configuration_entry/continous_rounds))
 		return ..()
 
 	var/ninjas_alive = 0
-	for_no_type_check(var/datum/mind/ninja, ninjas)
+	for_no_type_check(var/datum/mind/ninja, get_antagonists(/decl/special_role/ninja))
 		if(!ishuman(ninja.current))
 			continue
 		if(ninja.current.stat == DEAD)
@@ -65,6 +67,7 @@
 	return TRUE
 
 /datum/game_mode/proc/auto_declare_completion_ninja()
+	var/list/datum/mind/ninjas = get_antagonists(/decl/special_role/ninja)
 	if(!length(ninjas))
 		return
 
@@ -97,7 +100,7 @@
 
 		var/special_role_text
 		if(ninja.has_special_role())
-			special_role_text = lowertext(jointext(ninja.special_roles, ", "))
+			special_role_text = lowertext(jointext(ninja.get_special_role_names(), ", "))
 		else
 			special_role_text = "antagonist"
 

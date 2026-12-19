@@ -129,22 +129,6 @@
 	H.ckey = R.ckey
 	to_chat(H, SPAN_NOTICE("<b>Consciousness slowly creeps over you as your body regenerates.</b><br><i>So this is what cloning feels like?</i>"))
 
-	// -- Mode/mind specific stuff goes here
-
-	switch(global.PCticker.mode.name)
-		if("revolution")
-			if(H.mind.has_special_role(SPECIAL_ROLE_REVOLUTIONARY) || H.mind.has_special_role(SPECIAL_ROLE_HEAD_REVOLUTIONARY))
-				global.PCticker.mode.update_all_rev_icons() //So the icon actually appears
-		if("nuclear emergency")
-			if(H.mind.has_special_role(SPECIAL_ROLE_NUCLEAR_OPERATIVE))
-				global.PCticker.mode.update_all_synd_icons()
-		if("cult")
-			if(H.mind.has_special_role(SPECIAL_ROLE_CULTIST))
-				global.PCticker.mode.add_cultist(src.occupant.mind)
-				global.PCticker.mode.update_all_cult_icons() //So the icon actually appears
-
-	// -- End mode specific stuff
-
 	if(!R.dna)
 		H.dna = new /datum/dna()
 		H.dna.real_name = H.real_name

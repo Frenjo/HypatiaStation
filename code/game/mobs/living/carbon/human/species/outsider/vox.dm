@@ -89,10 +89,9 @@
 	affected.implants.Add(I)
 	I.part = affected
 
-	if(IS_GAME_MODE(/datum/game_mode/heist))
-		var/datum/game_mode/heist/M = global.PCticker.mode
-		if(H.mind in M.raiders) // Any vox in the crew aren't the raiders' responsibility.
-			M.register_cortical_stack(H)
+	if(H.mind?.has_special_role(/decl/special_role/raider)) // Any vox in the crew aren't the raiders' responsibility.
+		var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		raider_role.register_cortical_stack(H)
 
 /datum/species/vox/handle_post_spawn(mob/living/carbon/human/H)
 	. = ..()

@@ -1,7 +1,3 @@
-/datum/game_mode
-	// this includes admin-appointed traitors and multitraitors. Easy!
-	var/list/datum/mind/traitors = list()
-
 /datum/game_mode/traitor
 	name = "traitor"
 	config_tag = "traitor"
@@ -11,8 +7,6 @@
 
 	uplink_welcome = "AntagCorp Portable Teleportation Relay:"
 	uplink_uses = 10
-
-	var/list/selected_traitors = list()
 
 	var/traitors_possible = 4 //hard limit on traitors if scaling is turned off
 	var/const/traitor_scaling_coeff = 5.0 //how much does the amount of players get divided by to determine traitors
@@ -24,6 +18,7 @@
 
 /datum/game_mode/traitor/pre_setup()
 	. = ..()
+	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/list/possible_traitors = get_players_for_role(/decl/special_role/traitor)
 	// stop setup if no possible traitors
 	if(!length(possible_traitors))
@@ -39,14 +34,13 @@
 		if(!length(possible_traitors))
 			break
 		var/datum/mind/traitor = pick(possible_traitors)
-		selected_traitors.Add(traitor)
+		traitor_role.pending_antagonists.Add(traitor)
 		possible_traitors.Remove(traitor)
 
 /datum/game_mode/traitor/post_setup()
 	. = ..()
 	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	for_no_type_check(var/datum/mind/traitor, selected_traitors)
-		traitor_role.setup(traitor.current)
+	traitor_role.setup_pending()
 
 /datum/game_mode/traitor/declare_completion()
 	..()
@@ -55,7 +49,8 @@
 /datum/game_mode/traitor/process()
 	// Make sure all objectives are processed regularly, so that objectives
 	// which can be checked mid-round are checked mid-round.
-	for_no_type_check(var/datum/mind/traitor_mind, traitors)
+	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	for_no_type_check(var/datum/mind/traitor_mind, traitor_role.get_reported_antagonists())
 		for_no_type_check(var/datum/objective/objective, traitor_mind.objectives)
 			objective.check_completion()
 	return 0
@@ -83,6 +78,8 @@
 	//End code phrase.
 
 /datum/game_mode/proc/auto_declare_completion_traitor()
+	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	var/list/datum/mind/traitors = traitor_role.get_reported_antagonists()
 	if(!length(traitors))
 		return
 
@@ -115,7 +112,7 @@
 
 		var/special_role_text
 		if(traitor.has_special_role())
-			special_role_text = lowertext(jointext(traitor.special_roles, ", "))
+			special_role_text = lowertext(jointext(traitor.get_special_role_names(), ", "))
 		else
 			special_role_text = "antagonist"
 		if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
