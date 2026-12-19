@@ -103,6 +103,7 @@
 	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 20), 1))
 	reagents.add_reagent(/datum/reagent/lube, 1 + round((potency / 5), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
+	add_component(/datum/component/slippery, 8, 5)
 
 /obj/item/reagent_holder/food/snacks/grown/bluetomato/throw_impact(atom/hit_atom)
 	..()
@@ -117,20 +118,6 @@
 		reagents.reaction(mover)
 	qdel(src)
 	return
-
-/obj/item/reagent_holder/food/snacks/grown/bluetomato/Crossed(atom/movable/AM)
-	if(iscarbon(AM))
-		var/mob/M =	AM
-		if(ishuman(M))
-			var/mob/living/carbon/human/human = M
-			if(isobj(human.shoes) && HAS_ITEM_FLAGS(human.shoes, ITEM_FLAG_NO_SLIP))
-				return
-
-		M.stop_pulling()
-		to_chat(M, SPAN_INFO("You slipped on the [name]!"))
-		playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
-		M.Stun(8)
-		M.Weaken(5)
 
 /*
  * Bluespace Tomato

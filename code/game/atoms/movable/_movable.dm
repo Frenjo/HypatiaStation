@@ -55,6 +55,12 @@
 	if(A != loc && A?.z == z)
 		last_move = get_dir(A, loc)
 
+// Lets any attached components know that something has moved onto us.
+/atom/movable/Crossed(atom/movable/mover)
+	. = ..()
+	for_no_type_check(var/datum/component/component, datum_components)
+		component.on_crossed(mover)
+
 /atom/movable/Bump(atom/A, yes)
 	if(throwing)
 		throw_impact(A)

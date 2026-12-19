@@ -26,6 +26,11 @@
 /datum/component/proc/initialise(...)
 	return TRUE
 
+// Called when something moves onto the same turf as the parent, if the parent is an /atom/movable.
+// If the parent has its own Crossed(), that has to call ..() for this to work.
+/datum/component/proc/on_crossed(atom/movable/mover)
+	return
+
 /datum/component/Destroy()
 	// Ensures that components remove themselves from their parents when Destroy()'d.
 	if(isnotnull(parent_datum))

@@ -45,22 +45,25 @@
 	desc = "A portable microcomputer by Thinktronic Systems, LTD. The surface is coated with polytetrafluoroethylene and banana drippings."
 	ttone = "honk"
 
-/obj/item/pda/clown/Crossed(atom/movable/AM) //Clown PDA is slippery.
-	if(iscarbon(AM))
-		var/mob/living/carbon/M = AM
-		if(ishuman(M))
-			var/mob/living/carbon/human/H = M
-			if((istype(H.shoes, /obj/item/clothing/shoes) && HAS_ITEM_FLAGS(H.shoes, ITEM_FLAG_NO_SLIP)) || IS_WALKING(M))
-				return
-			if(M.real_name != src.owner && istype(src.cartridge, /obj/item/cartridge/clown))
-				if(src.cartridge.charges < 5)
-					src.cartridge.charges++
+/obj/item/pda/clown/initialise()
+	. = ..()
+	add_component(/datum/component/slippery/clown_pda, 8, 5, "PDA")
 
-		M.stop_pulling()
-		to_chat(M, SPAN_INFO("You slipped on the PDA!"))
-		playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
-		M.Stun(8)
-		M.Weaken(5)
+/*
+ * Clown PDA Slipping
+ *
+ * Humans can avoid slipping by walking, and the clown's cartridge gains a charge when somebody else slips.
+ */
+/datum/component/slippery/clown_pda/can_slip(mob/living/carbon/victim)
+	if(ishuman(victim) && IS_WALKING(victim))
+		return FALSE
+	return ..()
+
+/datum/component/slippery/clown_pda/slip(mob/living/carbon/victim)
+	var/obj/item/pda/pda = parent_datum
+	if(ishuman(victim) && victim.real_name != pda.owner && istype(pda.cartridge, /obj/item/cartridge/clown) && pda.cartridge.charges < 5)
+		pda.cartridge.charges++
+	return ..()
 
 /obj/item/pda/mime
 	default_cartridge = /obj/item/cartridge/mime

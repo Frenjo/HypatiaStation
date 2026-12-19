@@ -478,6 +478,8 @@ steam.start() -- spawns the effect
 /obj/effect/foam/initialise()
 	. = ..()
 	playsound(src, 'sound/effects/bubbles2.ogg', 80, 1, -3)
+	if(!metal) // Metal foam isn't slippery.
+		add_component(/datum/component/slippery, 5, 2)
 	spawn(3 + metal * 3)
 		process()
 		checkReagents()
@@ -532,23 +534,6 @@ steam.start() -- spawns the effect
 	if(!metal && prob(max(0, exposed_temperature - 475)))
 		flick("[icon_state]-disolve", src)
 		QDEL_IN(src, 5)
-
-/obj/effect/foam/Crossed(atom/movable/AM)
-	if(metal)
-		return
-
-	if(iscarbon(AM))
-		var/mob/M =	AM
-		if(ishuman(M))
-			var/mob/living/carbon/human/human = M
-			if(istype(human.shoes, /obj/item/clothing/shoes) && HAS_ITEM_FLAGS(human.shoes, ITEM_FLAG_NO_SLIP))
-				return
-
-		M.stop_pulling()
-		to_chat(M, SPAN_INFO("You slipped on the foam!"))
-		playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
-		M.Stun(5)
-		M.Weaken(2)
 
 /datum/effect/system/foam_spread
 	var/amount = 5				// the size of the foam spread.

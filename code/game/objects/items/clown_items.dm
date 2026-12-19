@@ -17,19 +17,9 @@
 	throw_speed = 4
 	throw_range = 20
 
-/obj/item/bananapeel/Crossed(atom/movable/AM)
-	if(iscarbon(AM))
-		var/mob/M =	AM
-		if(ishuman(M))
-			var/mob/living/carbon/human/human = M
-			if(isobj(human.shoes) && HAS_ITEM_FLAGS(human.shoes, ITEM_FLAG_NO_SLIP))
-				return
-
-		M.stop_pulling()
-		to_chat(M, SPAN_INFO("You slipped on the [name]!"))
-		playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
-		M.Stun(4)
-		M.Weaken(2)
+/obj/item/bananapeel/initialise()
+	. = ..()
+	add_component(/datum/component/slippery, 4, 2)
 
 // Soap
 /obj/item/soap
@@ -43,19 +33,9 @@
 	throw_speed = 4
 	throw_range = 20
 
-/obj/item/soap/Crossed(atom/movable/AM) //EXACTLY the same as bananapeel for now, so it makes sense to put it in the same dm -- Urist
-	if(iscarbon(AM))
-		var/mob/M =	AM
-		if(ishuman(M))
-			var/mob/living/carbon/human/human = M
-			if(isobj(human.shoes) && HAS_ITEM_FLAGS(human.shoes, ITEM_FLAG_NO_SLIP))
-				return
-
-		M.stop_pulling()
-		to_chat(M, SPAN_INFO("You slipped on the [name]!"))
-		playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
-		M.Stun(3)
-		M.Weaken(2)
+/obj/item/soap/initialise()
+	. = ..()
+	add_component(/datum/component/slippery, 3, 2)
 
 /obj/item/soap/nanotrasen
 	desc = "A NanoTrasen brand bar of soap. Smells of plasma."
