@@ -83,6 +83,6 @@
 /obj/item/diseasedisk/premade/initialise()
 	. = ..()
 	effect = new /datum/disease2/effectholder()
-	effect.effect = new /datum/disease2/effect/invisible()
+	effect.effect = GET_DECL_INSTANCE(/decl/virus_symptom/invisible)
 	effect.stage = stage
 	name = "blank GNA disk (stage: [5-stage])"
