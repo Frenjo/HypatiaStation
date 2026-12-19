@@ -39,6 +39,23 @@ Pipelines + Other Objects -> Pipe network
 /obj/machinery/atmospherics/proc/atmos_initialise()
 	return
 
+// Returns a list of everything that this is connected to, which can contain nulls.
+/obj/machinery/atmospherics/proc/get_nodes()
+	RETURN_TYPE(/list/obj/machinery/atmospherics)
+
+	return list()
+
+// Connects this to everything next to it after being built.
+/obj/machinery/atmospherics/proc/connect_to_neighbours()
+	atmos_initialise()
+	if(GC_DESTROYED(src)) // Most pipes delete themselves if there's nothing to connect to.
+		return
+
+	build_network()
+	for_no_type_check(var/obj/machinery/atmospherics/node, get_nodes())
+		node?.atmos_initialise()
+		node?.build_network()
+
 /*
  * unwrench()
  * Called when a user tries to unfasten this with a wrench, turning it into a pipe item if they succeed.

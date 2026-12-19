@@ -29,6 +29,9 @@
 	air1.volume = 200
 	air2.volume = 200
 
+/obj/machinery/atmospherics/binary/get_nodes()
+	return list(node1, node2)
+
 /obj/machinery/atmospherics/binary/atmos_initialise()
 	if(isnotnull(node1) && isnotnull(node2))
 		return

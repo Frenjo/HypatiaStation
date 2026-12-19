@@ -10,40 +10,14 @@
 /obj/machinery/pipedispenser/attack_hand(mob/user)
 	if(..())
 		return
-///// Z-Level stuff
-	var/dat = {"
-<b>Regular pipes:</b><BR>
-<A href='byond://?src=\ref[src];make=0;dir=1'>Pipe</A><BR>
-<A href='byond://?src=\ref[src];make=1;dir=5'>Bent Pipe</A><BR>
-<A href='byond://?src=\ref[src];make=5;dir=1'>Manifold</A><BR>
-<A href='byond://?src=\ref[src];make=8;dir=1'>Manual Valve</A><BR>
-<A href='byond://?src=\ref[src];make=20;dir=1'>Pipe Cap</A><BR>
-<A href='byond://?src=\ref[src];make=19;dir=1'>4-Way Manifold</A><BR>
-<A href='byond://?src=\ref[src];make=18;dir=1'>Manual T-Valve</A><BR>
-<A href='byond://?src=\ref[src];make=21;dir=1'>upward Pipe</A><BR>
-<A href='byond://?src=\ref[src];make=22;dir=1'>downward Pipe</A><BR>
-<b>Devices:</b><BR>
-<A href='byond://?src=\ref[src];make=4;dir=1'>Connector</A><BR>
-<A href='byond://?src=\ref[src];make=7;dir=1'>Unary Vent</A><BR>
-<A href='byond://?src=\ref[src];make=9;dir=1'>Gas Pump</A><BR>
-<A href='byond://?src=\ref[src];make=15;dir=1'>Passive Gate</A><BR>
-<A href='byond://?src=\ref[src];make=16;dir=1'>Volume Pump</A><BR>
-<A href='byond://?src=\ref[src];make=10;dir=1'>Scrubber</A><BR>
-<A href='byond://?src=\ref[src];makemeter=1'>Meter</A><BR>
-<A href='byond://?src=\ref[src];make=13;dir=1'>Gas Filter</A><BR>
-<A href='byond://?src=\ref[src];make=14;dir=1'>Gas Mixer</A><BR>
-<b>Heat exchange:</b><BR>
-<A href='byond://?src=\ref[src];make=2;dir=1'>Pipe</A><BR>
-<A href='byond://?src=\ref[src];make=3;dir=5'>Bent Pipe</A><BR>
-<A href='byond://?src=\ref[src];make=6;dir=1'>Junction</A><BR>
-<A href='byond://?src=\ref[src];make=17;dir=1'>Heat Exchanger</A><BR>
-<b>Insulated pipes:</b><BR>
-<A href='byond://?src=\ref[src];make=11;dir=1'>Pipe</A><BR>
-<A href='byond://?src=\ref[src];make=12;dir=5'>Bent Pipe</A><BR>
 
-"}
-///// Z-Level stuff
-//What number the make points to is in the define # at the top of construction.dm in same folder
+	var/dat = ""
+	var/category = null
+	for_no_type_check(var/decl/pipe_fitting/fitting, get_ordered_decls(/decl/pipe_fitting, "dispenser_order"))
+		if(category != fitting.dispenser_category)
+			category = fitting.dispenser_category
+			dat += "<b>[category]:</b><BR>"
+		dat += "<A href='byond://?src=\ref[src];make=[fitting.type]'>[fitting.dispenser_name]</A><BR>"
 
 	SHOW_BROWSER(user, "<HEAD><TITLE>[src]</TITLE></HEAD><TT>[dat]</TT>", "window=pipedispenser")
 	onclose(user, "pipedispenser")
@@ -61,21 +35,16 @@
 /obj/machinery/pipedispenser/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("make"))
-		if(!wait)
-			var/p_type = topic.get_num("make")
-			var/p_dir = topic.get_num("dir")
-			var/obj/item/pipe/P = new /obj/item/pipe(loc, pipe_type = p_type, dir = p_dir)
-			P.update()
-			wait = TRUE
-			spawn(1 SECOND)
-				wait = FALSE
-
-	else if(topic.has("makemeter"))
-		if(!wait)
-			new /obj/item/pipe_meter(loc)
-			wait = TRUE
-			spawn(1.5 SECONDS)
-				wait = FALSE
+		var/fitting_type = topic.get_path("make")
+		if(wait || !ispath(fitting_type, /decl/pipe_fitting))
+			return
+		var/decl/pipe_fitting/fitting = GET_DECL_INSTANCE(fitting_type)
+		if(isnull(fitting?.dispenser_order))
+			return
+		fitting.dispense(loc)
+		wait = TRUE
+		spawn(fitting.dispenser_delay)
+			wait = FALSE
 
 /obj/machinery/pipedispenser/attackby(obj/item/W, mob/user)
 	src.add_fingerprint(usr)

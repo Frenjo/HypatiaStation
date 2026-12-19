@@ -16,6 +16,9 @@
 
 	air_contents.volume = 200
 
+/obj/machinery/atmospherics/unary/get_nodes()
+	return list(node)
+
 /obj/machinery/atmospherics/unary/atmos_initialise()
 	if(isnotnull(node))
 		return

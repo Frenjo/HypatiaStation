@@ -29,6 +29,9 @@
 /obj/machinery/atmospherics/pipe/proc/pipeline_expansion()
 	return null
 
+/obj/machinery/atmospherics/pipe/get_nodes()
+	return pipeline_expansion()
+
 /obj/machinery/atmospherics/pipe/proc/check_pressure(pressure)
 	//Return 1 if parent should continue checking other pipes
 	//Return null if parent should stop checking other pipes. Recall: src = null will by default return null

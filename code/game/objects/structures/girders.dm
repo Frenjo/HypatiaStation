@@ -112,7 +112,7 @@
 
 	else if(istype(W, /obj/item/pipe))
 		var/obj/item/pipe/P = W
-		if(P.pipe_type in list(0, 1, 5))	//simple pipes, simple bends, and simple manifolds.
+		if(P.fitting.fits_in_girders)
 			user.drop_item()
 			P.forceMove(loc)
 			to_chat(user, SPAN_INFO("You fit the pipe into \the [src]!"))

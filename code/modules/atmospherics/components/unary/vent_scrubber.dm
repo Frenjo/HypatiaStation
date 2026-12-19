@@ -63,6 +63,8 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/broadcast_status()
 	if(isnull(radio_connection))
 		return 0
+	if(isnull(initial_loc)) // It's only just been built, so this happens again once it's been initialised.
+		return FALSE
 
 	var/datum/signal/signal = new /datum/signal()
 	signal.transmission_method = TRANSMISSION_RADIO

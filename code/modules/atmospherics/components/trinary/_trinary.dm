@@ -34,6 +34,9 @@
 	air2.volume = 200
 	air3.volume = 200
 
+/obj/machinery/atmospherics/trinary/get_nodes()
+	return list(node1, node2, node3)
+
 /obj/machinery/atmospherics/trinary/atmos_initialise()
 	if(isnotnull(node1) && isnotnull(node2) && isnotnull(node3))
 		return
