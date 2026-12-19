@@ -44,10 +44,7 @@
 		item.icon_state = found_icon_state
 
 	if(prob(talking_chance))
-		item.listening_to_players = TRUE
-		if(prob(25))
-			item.speaking_to_players = TRUE
-			START_PROCESSING(PCobj, item)
+		item.add_component(/datum/component/listen_and_repeat, prob(25))
 	return item
 
 // Creates the item that this find really is, or returns null if it's only a placeholder.

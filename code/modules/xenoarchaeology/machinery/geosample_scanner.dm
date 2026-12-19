@@ -301,10 +301,10 @@
 			if(/obj/item/archaeological_find)
 				data = " - Mundane object (archaic xenos origins)<br>"
 
-				var/obj/item/archaeological_find/A = scanned_item
-				if(A.speaking_to_players)
+				var/datum/component/listen_and_repeat/repeater = scanned_item.get_component(/datum/component/listen_and_repeat)
+				if(repeater?.can_speak())
 					data = " - Exhibits properties consistent with sonic reproduction.<br>"
-				if(A.listening_to_players)
+				if(isnotnull(repeater))
 					data = " - Exhibits properties similar to audio capture technology.<br>"
 
 		var/anom_found = 0
