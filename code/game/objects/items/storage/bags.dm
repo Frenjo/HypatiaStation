@@ -18,8 +18,7 @@
 /obj/item/storage/bag
 	allow_quick_gather = 1
 	allow_quick_empty = 1
-	display_contents_with_number = 0 // UNStABLE AS FuCK, turn on when it stops crashing clients
-	use_to_pickup = 1
+	storage_type = /datum/storage/bag
 	slot_flags = SLOT_BELT
 
 // -----------------------------
@@ -33,10 +32,7 @@
 	item_state = "trashbag"
 
 	w_class = WEIGHT_CLASS_BULKY
-	max_w_class = WEIGHT_CLASS_SMALL
-	storage_slots = 21
-	can_hold = list() // any
-	cant_hold = list(/obj/item/disk/nuclear)
+	storage_type = /datum/storage/bag/trash
 
 /obj/item/storage/bag/trash/update_icon()
 	if(!length(contents))
@@ -58,10 +54,7 @@
 	item_state = "plasticbag"
 
 	w_class = WEIGHT_CLASS_BULKY
-	max_w_class = WEIGHT_CLASS_SMALL
-	storage_slots = 21
-	can_hold = list() // any
-	cant_hold = list(/obj/item/disk/nuclear)
+	storage_type = /datum/storage/bag/trash
 
 // -----------------------------
 //        Mining Satchel
@@ -72,10 +65,7 @@
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "satchel"
 	slot_flags = SLOT_BELT | SLOT_POCKET
-	storage_slots = 50
-	max_combined_w_class = 200 //Doesn't matter what this is, so long as it's more or equal to storage_slots * ore.w_class
-	max_w_class = WEIGHT_CLASS_NORMAL
-	can_hold = list(/obj/item/ore)
+	storage_type = /datum/storage/bag/ore
 
 // -----------------------------
 //   Mining Satchel of Holding
@@ -87,8 +77,7 @@
 
 	matter_amounts = /datum/design/bluespace/mining_satchel_holding::materials
 	origin_tech = /datum/design/bluespace/mining_satchel_holding::req_tech
-	storage_slots = INFINITY
-	max_combined_w_class = INFINITY
+	storage_type = /datum/storage/bag/ore/holding
 
 // -----------------------------
 //          Plant bag
@@ -97,11 +86,8 @@
 	name = "plant bag"
 	icon = 'icons/obj/flora/hydroponics.dmi'
 	icon_state = "plantbag"
-	storage_slots = 50; //the number of plant pieces it can carry.
-	max_combined_w_class = 200 //Doesn't matter what this is, so long as it's more or equal to storage_slots * plants.w_class
-	max_w_class = WEIGHT_CLASS_NORMAL
+	storage_type = /datum/storage/bag/plants
 	w_class = WEIGHT_CLASS_TINY
-	can_hold = list(/obj/item/reagent_holder/food/snacks/grown, /obj/item/seeds, /obj/item/grown)
 
 // -----------------------------
 //        Sheet Snatcher
@@ -116,7 +102,7 @@
 
 	allow_quick_empty = 1 // this function is superceded
 
-	storage_type = /datum/storage/sheet_snatcher
+	storage_type = /datum/storage/bag/sheet_snatcher
 
 	var/capacity = 300 //the number of sheets it can carry.
 
@@ -145,8 +131,5 @@
 	icon_state = "cashbag"
 	name = "cash bag"
 	desc = "A bag for carrying lots of cash. It's got a big dollar sign printed on the front."
-	storage_slots = 50; //the number of cash pieces it can carry.
-	max_combined_w_class = 200 //Doesn't matter what this is, so long as it's more or equal to storage_slots * cash.w_class
-	max_w_class = WEIGHT_CLASS_NORMAL
+	storage_type = /datum/storage/bag/cash
 	w_class = WEIGHT_CLASS_TINY
-	can_hold = list(/obj/item/coin, /obj/item/cash)

@@ -12,10 +12,8 @@
 	// It requires an artificial bluespace crystal to assemble.
 	origin_tech = /datum/design/bluespace/bluespace_crystal::req_tech
 
-	storage_type = /datum/storage/bag_of_holding
+	storage_type = /datum/storage/backpack/holding
 
-	max_w_class = WEIGHT_CLASS_BULKY
-	max_combined_w_class = 28
 
 /obj/item/storage/backpack/holding/attack_by(obj/item/I, mob/user)
 	if(crit_fail)

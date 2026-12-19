@@ -173,8 +173,7 @@
 	desc = "Drymate brand monkey cubes. Just add water!"
 	icon = 'icons/obj/items/food.dmi'
 	icon_state = "monkeycubebox"
-	storage_slots = 7
-	can_hold = list(/obj/item/reagent_holder/food/snacks/monkeycube)
+	storage_type = /datum/storage/box/monkey_cubes
 
 	starts_with = list(
 		/obj/item/reagent_holder/food/snacks/monkeycube/wrapped = 5
@@ -259,8 +258,7 @@
 	desc = "Eight wrappers of fun! Ages 8 and up. Not suitable for children."
 	icon = 'icons/obj/items/toy.dmi'
 	icon_state = "spbox"
-	storage_slots = 8
-	can_hold = list(/obj/item/toy/snappop)
+	storage_type = /datum/storage/box/snap_pops
 
 	starts_with = list(
 		/obj/item/toy/snappop = 8
@@ -273,10 +271,9 @@
 	icon = 'icons/obj/items/cigarettes.dmi'
 	icon_state = "matchbox"
 	item_state = "zippo"
-	storage_slots = 10
+	storage_type = /datum/storage/box/matches
 	w_class = WEIGHT_CLASS_TINY
 	slot_flags = SLOT_BELT
-	can_hold = list(/obj/item/match)
 
 	starts_with = list(
 		/obj/item/match = 10
@@ -307,10 +304,7 @@
 	desc = "This box is shaped on the inside so that only light tubes and bulbs fit."
 	item_state = "syringe_kit"
 
-	storage_slots = 21
-	can_hold = list(/obj/item/light/tube, /obj/item/light/bulb)
-	max_combined_w_class = 42	//holds 21 items of w_class 2
-	use_to_pickup = 1 // for picking up broken bulbs, not that most people will try
+	storage_type = /datum/storage/box/lights
 
 // Bulbs
 /obj/item/storage/box/lights/bulbs
@@ -345,5 +339,4 @@
 	name = "circuit storage box"
 	desc = "This box appears to be shaped to hold circuit boards."
 	icon_state = "circuit"
-	storage_slots = 5
-	can_hold = list(/obj/item/circuitboard, /obj/item/module)
+	storage_type = /datum/storage/box/circuits

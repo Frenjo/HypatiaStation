@@ -135,11 +135,8 @@
 	icon = 'icons/obj/chemical.dmi'
 	item_state = "contsolid"
 	w_class = WEIGHT_CLASS_SMALL
-	can_hold = list(/obj/item/reagent_holder/pill, /obj/item/dice, /obj/item/paper)
+	storage_type = /datum/storage/pill_bottle
 	allow_quick_gather = 1
-	use_to_pickup = 1
-	storage_slots = 14
-	use_sound = null
 
 /obj/item/storage/pill_bottle/kelotane
 	name = "bottle of kelotane pills"

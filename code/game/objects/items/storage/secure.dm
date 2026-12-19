@@ -12,8 +12,6 @@
 // -----------------------------
 /obj/item/storage/secure
 	name = "secstorage"
-	max_w_class = WEIGHT_CLASS_SMALL
-	max_combined_w_class = 14
 
 	var/icon_locking = "secureb"
 	var/icon_sparking = "securespark"
@@ -217,10 +215,9 @@
 	icon_sparking = "safespark"
 	force = 8.0
 	w_class = 8.0
-	max_w_class = 8
+	storage_type = /datum/storage/safe
 	anchored = TRUE
 	density = FALSE
-	cant_hold = list("/obj/item/storage/secure/briefcase")
 
 /obj/item/storage/secure/safe/New()
 	..()

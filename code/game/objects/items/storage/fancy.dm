@@ -46,8 +46,7 @@
 	icon_state = "donutbox6"
 	icon_type = "donut"
 	name = "donut box"
-	storage_slots = 6
-	can_hold = list(/obj/item/reagent_holder/food/snacks/donut)
+	storage_type = /datum/storage/fancy/donut_box
 
 	starts_with = list(
 		/obj/item/reagent_holder/food/snacks/donut/normal = 6
@@ -64,8 +63,7 @@
 	icon_state = "eggbox"
 	icon_type = "egg"
 	name = "egg box"
-	storage_slots = 12
-	can_hold = list(/obj/item/reagent_holder/food/snacks/egg)
+	storage_type = /datum/storage/fancy/egg_box
 
 	starts_with = list(
 		/obj/item/reagent_holder/food/snacks/egg = 12
@@ -81,7 +79,7 @@
 	icon_state = "candlebox5"
 	icon_type = "candle"
 	item_state = "candlebox5"
-	storage_slots = 5
+	storage_type = /datum/storage/fancy/candle_box
 	throwforce = 2
 	slot_flags = SLOT_BELT
 
@@ -98,9 +96,8 @@
 	icon = 'icons/obj/items/crayons.dmi'
 	icon_state = "crayonbox"
 	w_class = WEIGHT_CLASS_SMALL
-	storage_slots = 6
+	storage_type = /datum/storage/fancy/crayons
 	icon_type = "crayon"
-	can_hold = list(/obj/item/toy/crayon)
 
 	starts_with = list(
 		/obj/item/toy/crayon/red,
@@ -139,18 +136,16 @@
 	w_class = WEIGHT_CLASS_TINY
 	throwforce = 2
 	slot_flags = SLOT_BELT
-	storage_slots = 6
-	can_hold = list(/obj/item/clothing/mask/cigarette)
+	storage_type = /datum/storage/fancy/cigarettes
 	icon_type = "cigarette"
 
-	storage_type = /datum/storage/fancy/cigarettes
 
 /obj/item/storage/fancy/cigarettes/New()
 	..()
 	SET_ATOM_FLAGS(src, ATOM_FLAG_NO_REACT)
-	for(var/i in 1 to storage_slots)
+	for(var/i in 1 to storage.storage_slots)
 		new /obj/item/clothing/mask/cigarette(src)
-	create_reagents(15 * storage_slots)//so people can inject cigarettes without opening a packet, now with being able to inject the whole one
+	create_reagents(15 * storage.storage_slots)//so people can inject cigarettes without opening a packet, now with being able to inject the whole one
 
 /obj/item/storage/fancy/cigarettes/Destroy()
 	QDEL_NULL(reagents)
@@ -189,8 +184,7 @@
 	icon_state = "vialbox6"
 	icon_type = "vial"
 	name = "vial storage box"
-	storage_slots = 6
-	can_hold = list(/obj/item/reagent_holder/glass/beaker/vial)
+	storage_type = /datum/storage/fancy/vials
 
 	starts_with = list(
 		/obj/item/reagent_holder/glass/beaker/vial = 6
@@ -202,10 +196,7 @@
 	icon = 'icons/obj/items/vialbox.dmi'
 	icon_state = "vialbox0"
 	item_state = "syringe_kit"
-	max_w_class = WEIGHT_CLASS_NORMAL
-	can_hold = list(/obj/item/reagent_holder/glass/beaker/vial)
-	max_combined_w_class = 14 //The sum of the w_classes of all the items in this storage item.
-	storage_slots = 6
+	storage_type = /datum/storage/lockbox/vials
 	req_access = list(ACCESS_VIROLOGY)
 
 /obj/item/storage/lockbox/vials/update_icon(itemremoved = 0)

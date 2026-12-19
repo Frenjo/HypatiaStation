@@ -8,8 +8,7 @@
 	icon_state = "satchel"
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = SLOT_BACK
-	max_w_class = WEIGHT_CLASS_NORMAL
-	max_combined_w_class = 21
+	storage_type = /datum/storage/backpack
 
 /obj/item/storage/satchel/withwallet
 	starts_with = list(

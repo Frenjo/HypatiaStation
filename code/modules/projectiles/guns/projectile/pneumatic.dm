@@ -9,8 +9,7 @@
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
 
-	max_w_class = WEIGHT_CLASS_NORMAL
-	max_combined_w_class = 20
+	storage_type = /datum/storage/pneumatic
 
 	var/obj/item/tank/tank = null							// Tank of gas for use in firing the cannon.
 	var/obj/item/storage/tank_container = null				// Something to hold the tank item so we don't accidentally fire it.

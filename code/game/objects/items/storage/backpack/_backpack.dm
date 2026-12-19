@@ -9,23 +9,22 @@
 	item_state = "backpack"
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = SLOT_BACK	//ERROOOOO
-	max_w_class = WEIGHT_CLASS_NORMAL
-	max_combined_w_class = 21
+	storage_type = /datum/storage/backpack
 
 /obj/item/storage/backpack/attackby(obj/item/W, mob/user)
-	if(isnotnull(use_sound))
-		playsound(loc, use_sound, 50, 1, -5)
+	if(isnotnull(storage?.use_sound))
+		playsound(loc, storage.use_sound, 50, 1, -5)
 	..()
 
 /obj/item/storage/backpack/equipped(mob/user, slot)
-	if(slot == SLOT_ID_BACK && isnotnull(use_sound))
-		playsound(loc, use_sound, 50, 1, -5)
+	if(slot == SLOT_ID_BACK && isnotnull(storage?.use_sound))
+		playsound(loc, storage.use_sound, 50, 1, -5)
 	..(user, slot)
 
 /*
 /obj/item/storage/backpack/dropped(mob/user)
-	if (loc == user && use_sound)
-		playsound(loc, use_sound, 50, 1, -5)
+	if (loc == user && storage?.use_sound)
+		playsound(loc, storage.use_sound, 50, 1, -5)
 	..(user)
 */
 
@@ -37,8 +36,7 @@
 	desc = "Space Santa uses this to deliver toys to all the nice children in space in Christmas! Wow, it's pretty big!"
 	icon_state = "giftbag0"
 	item_state = "giftbag"
-	storage_slots = 20
-	max_combined_w_class = 400 // can store a ton of shit!
+	storage_type = /datum/storage/backpack/santa_bag
 
 /obj/item/storage/backpack/cultpack
 	name = "trophy rack"

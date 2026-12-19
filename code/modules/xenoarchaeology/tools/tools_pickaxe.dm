@@ -114,20 +114,8 @@
 	desc = "A set of picks for excavation."
 	item_state = "syringe_kit"
 	foldable = /obj/item/stack/sheet/cardboard //BubbleWrap
-	storage_slots = 7
+	storage_type = /datum/storage/box/excavation
 	w_class = WEIGHT_CLASS_SMALL
-	can_hold = list(
-		/obj/item/pickaxe/brush,
-		/obj/item/pickaxe/one_pick,
-		/obj/item/pickaxe/two_pick,
-		/obj/item/pickaxe/three_pick,
-		/obj/item/pickaxe/four_pick,
-		/obj/item/pickaxe/five_pick,
-		/obj/item/pickaxe/six_pick
-	)
-	max_combined_w_class = 17
-	max_w_class = WEIGHT_CLASS_BULKY
-	use_to_pickup = 1 // for picking up broken bulbs, not that most people will try
 
 	starts_with = list(
 		/obj/item/pickaxe/brush,

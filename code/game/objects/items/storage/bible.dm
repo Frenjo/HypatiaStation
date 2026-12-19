@@ -99,6 +99,6 @@
 			A.reagents.add_reagent(/datum/reagent/water/holy, water2holy)
 
 /obj/item/storage/bible/attackby(obj/item/W, mob/user)
-	if(isnotnull(use_sound))
-		playsound(loc, use_sound, 50, 1, -5)
+	if(isnotnull(storage?.use_sound))
+		playsound(loc, storage.use_sound, 50, 1, -5)
 	..()

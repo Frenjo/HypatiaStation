@@ -7,8 +7,8 @@
 /datum/storage
 	var/obj/holder // The object which the items are stored inside of.
 
-	var/list/can_hold = list() //List of objects which this can store (if set, it can't store anything else)
-	var/list/cant_hold = list() //List of objects which this can't store (in effect only if can_hold isn't set)
+	var/list/can_hold = null //List of objects which this can store (if set, it can't store anything else)
+	var/list/cant_hold = null //List of objects which this can't store (in effect only if can_hold isn't set)
 	var/max_w_class = WEIGHT_CLASS_SMALL //Max size of objects that this can store (in effect only if can_hold isn't set)
 	var/max_combined_w_class = 14 //The sum of the w_classes of all the items in this.
 	var/storage_slots = 7 //The number of storage slots in this.
@@ -22,29 +22,12 @@
 /datum/storage/New(obj/new_holder)
 	. = ..()
 	holder = new_holder
-	copy_item_settings()
 
 /datum/storage/Destroy()
 	close_all()
 	QDEL_NULL(ui)
 	holder = null
 	return ..()
-
-// Storage items still set their own limits, so this copies them over.
-// TODO: Remove this once each type's settings are in its own storage datum.
-/datum/storage/proc/copy_item_settings()
-	var/obj/item/storage/item = holder
-	if(!istype(item))
-		return
-
-	can_hold = item.can_hold
-	cant_hold = item.cant_hold
-	max_w_class = item.max_w_class
-	max_combined_w_class = item.max_combined_w_class
-	storage_slots = item.storage_slots
-	use_to_pickup = item.use_to_pickup
-	display_contents_with_number = item.display_contents_with_number
-	use_sound = item.use_sound
 
 // Returns everything inside of this, including anything that's inside of those things.
 /datum/storage/proc/return_inv()

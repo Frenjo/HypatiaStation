@@ -12,19 +12,7 @@
 	desc = "Can hold various tools."
 	icon_state = "utilitybelt"
 	item_state = "utility"
-	can_hold = list(
-		/obj/item/crowbar,
-		/obj/item/screwdriver,
-		/obj/item/welding_torch,
-		/obj/item/wirecutters,
-		/obj/item/wrench,
-		/obj/item/multitool,
-		/obj/item/flashlight,
-		/obj/item/stack/cable_coil,
-		/obj/item/t_scanner,
-		/obj/item/gas_analyser,
-		/obj/item/taperoll/engineering
-	)
+	storage_type = /datum/storage/belt/utility
 
 /obj/item/storage/belt/utility/full
 	starts_with = list(
@@ -56,61 +44,21 @@
 	desc = "Can hold various medical equipment."
 	icon_state = "medicalbelt"
 	item_state = "medical"
-	can_hold = list(
-		/obj/item/health_analyser,
-		/obj/item/dnainjector,
-		/obj/item/reagent_holder/dropper,
-		/obj/item/reagent_holder/glass/beaker,
-		/obj/item/reagent_holder/glass/bottle,
-		/obj/item/reagent_holder/pill,
-		/obj/item/reagent_holder/syringe,
-//		/obj/item/reagent_holder/glass/dispenser, // I don't know what this one would map to in current code.
-		/obj/item/storage/pill_bottle,
-		/obj/item/stack/medical,
-		/obj/item/flashlight/pen,
-		/obj/item/clothing/mask/surgical,
-		/obj/item/clothing/gloves/latex,
-		/obj/item/reagent_holder/hypospray
-	)
+	storage_type = /datum/storage/belt/medical
 
 /obj/item/storage/belt/security
 	name = "security belt"
 	desc = "Can hold security gear like handcuffs and flashes."
 	icon_state = "securitybelt"
 	item_state = "security"//Could likely use a better one.
-	storage_slots = 7
-	max_w_class = WEIGHT_CLASS_NORMAL
-	max_combined_w_class = 21
-	can_hold = list(
-		/obj/item/grenade/flashbang,
-		/obj/item/reagent_holder/spray/pepper,
-		/obj/item/handcuffs,
-		/obj/item/flash,
-		/obj/item/clothing/glasses,
-		/obj/item/ammo_casing/shotgun,
-		/obj/item/ammo_magazine,
-		/obj/item/reagent_holder/food/snacks/donut/normal,
-		/obj/item/reagent_holder/food/snacks/donut/jelly,
-		/obj/item/melee/baton,
-		/obj/item/gun/energy/taser,
-		/obj/item/clothing/glasses/hud/security,
-		/obj/item/flashlight,
-		/obj/item/pda,
-		/obj/item/radio/headset,
-		/obj/item/melee,
-		/obj/item/taperoll/police,
-		/obj/item/gun/energy/taser
-	)
+	storage_type = /datum/storage/belt/security
 
 /obj/item/storage/belt/soulstone
 	name = "soul stone belt"
 	desc = "Designed for ease of access to the shards during a fight, as to not let a single enemy spirit slip away"
 	icon_state = "soulstonebelt"
 	item_state = "soulstonebelt"
-	storage_slots = 6
-	can_hold = list(
-		/obj/item/soulstone
-	)
+	storage_type = /datum/storage/belt/soulstone
 
 /obj/item/storage/belt/soulstone/full
 	starts_with = list(
@@ -122,10 +70,7 @@
 	desc = "Proves to the world that you are the strongest!"
 	icon_state = "championbelt"
 	item_state = "champion"
-	storage_slots = 1
-	can_hold = list(
-		/obj/item/clothing/mask/luchador
-	)
+	storage_type = /datum/storage/belt/champion
 
 /obj/item/storage/belt/inflatable
 	name = "inflatable duck"
@@ -138,24 +83,4 @@
 	desc = "Can hold security gear like handcuffs and flashes, with more pouches for more storage."
 	icon_state = "swatbelt"
 	item_state = "swatbelt"
-	storage_slots = 9
-	max_w_class = WEIGHT_CLASS_NORMAL
-	max_combined_w_class = 21
-	can_hold = list(
-		/obj/item/grenade/flashbang,
-		/obj/item/reagent_holder/spray/pepper,
-		/obj/item/handcuffs,
-		/obj/item/flash,
-		/obj/item/clothing/glasses,
-		/obj/item/ammo_casing/shotgun,
-		/obj/item/ammo_magazine,
-		/obj/item/reagent_holder/food/snacks/donut/normal,
-		/obj/item/reagent_holder/food/snacks/donut/jelly,
-		/obj/item/melee/baton,
-		/obj/item/gun/energy/taser,
-		/obj/item/clothing/glasses/hud/security,
-		/obj/item/flashlight,
-		/obj/item/pda,
-		/obj/item/radio/headset,
-		/obj/item/melee
-	)
+	storage_type = /datum/storage/belt/security/tactical

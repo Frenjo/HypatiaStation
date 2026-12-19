@@ -282,6 +282,6 @@
 	desc = "Contains inflatable walls and doors."
 	icon_state = "inf_box"
 	item_state = "syringe_kit"
-	max_combined_w_class = 21
+	storage_type = /datum/storage/briefcase/inflatable
 
 	starts_with = list(/obj/item/inflatable/door = 3, /obj/item/inflatable = 4)

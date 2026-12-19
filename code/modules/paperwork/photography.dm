@@ -76,7 +76,7 @@
 	icon = 'icons/obj/items.dmi'
 	icon_state = "album"
 	item_state = "briefcase"
-	can_hold = list(/obj/item/photo)
+	storage_type = /datum/storage/photo_album
 
 /obj/item/storage/photo_album/MouseDrop(obj/over_object)
 	if((ishuman(usr) || IS_GAME_MODE(/datum/game_mode/monkey)))

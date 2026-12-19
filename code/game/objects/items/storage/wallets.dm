@@ -1,33 +1,10 @@
 /obj/item/storage/wallet
 	name = "wallet"
 	desc = "It can hold a few small and personal things."
-	storage_slots = 10
+	storage_type = /datum/storage/wallet
 	icon_state = "wallet"
 	w_class = WEIGHT_CLASS_SMALL
-	can_hold = list(
-		/obj/item/cash,
-		/obj/item/card,
-		/obj/item/clothing/mask/cigarette,
-		/obj/item/flashlight/pen,
-		/obj/item/seeds,
-		/obj/item/stack/medical,
-		/obj/item/toy/crayon,
-		/obj/item/coin,
-		/obj/item/dice,
-		/obj/item/disk,
-		/obj/item/implanter,
-		/obj/item/lighter,
-		/obj/item/match,
-		/obj/item/paper,
-		/obj/item/pen,
-		/obj/item/photo,
-		/obj/item/reagent_holder/dropper,
-		/obj/item/screwdriver,
-		/obj/item/stamp
-	)
 	slot_flags = SLOT_ID
-
-	storage_type = /datum/storage/wallet
 
 	var/obj/item/card/id/front_id = null
 
