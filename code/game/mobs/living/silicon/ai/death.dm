@@ -19,7 +19,7 @@
 	for(var/obj/item/circuitboard/communications/commboard in GLOBL.movable_atom_list)
 		if(commboard.z == 2)
 			continue
-		if(isturf(commboard.loc) || istype(commboard.loc, /obj/item/storage))
+		if(isturf(commboard.loc) || isnotnull(commboard.get_containing_storage()))
 			break
 		callshuttle++
 

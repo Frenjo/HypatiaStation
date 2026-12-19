@@ -59,17 +59,13 @@
 	display_contents_with_number = item.display_contents_with_number
 	use_sound = item.use_sound
 
+// Returns everything inside of this, including anything that's inside of those things.
 /datum/storage/proc/return_inv()
 	var/list/L = list()
 	L.Add(holder.contents)
 
 	for(var/obj/O in holder)
-		if(isnotnull(O.storage))
-			L.Add(O.storage.return_inv())
-	for(var/obj/item/gift/G in holder)
-		L.Add(G.gift)
-		if(isnotnull(G.gift?.storage))
-			L.Add(G.gift.storage.return_inv())
+		L.Add(O.return_inv())
 	return L
 
 /datum/storage/proc/show_to(mob/user)
@@ -238,14 +234,17 @@
 			to_chat(usr, SPAN_NOTICE("[holder] is full, make some space."))
 		return 0
 
-	var/obj/item/holder_item = holder
-	if(istype(holder_item) && W.w_class >= holder_item.w_class && isnotnull(W.storage))
-		if(!istype(holder, /obj/item/storage/backpack/holding))	//bohs should be able to hold backpacks again. The override for putting a boh in a boh is in backpack.dm.
-			if(!stop_messages)
-				to_chat(usr, SPAN_NOTICE("[holder] cannot hold [W] as it's a storage item of the same size."))
-			return 0 //To prevent the stacking of same sized storage items.
+	if(isnotnull(W.storage) && !can_hold_storage_item(W))
+		if(!stop_messages)
+			to_chat(usr, SPAN_NOTICE("[holder] cannot hold [W] as it's a storage item of the same size."))
+		return 0 //To prevent the stacking of same sized storage items.
 
 	return 1
+
+// Returns TRUE if another storage item is small enough to fit in this, separately from the usual size limits.
+/datum/storage/proc/can_hold_storage_item(obj/item/W)
+	var/obj/item/holder_item = holder
+	return !istype(holder_item) || W.w_class < holder_item.w_class
 
 //This proc handles items being inserted. It does not perform any checks of whether an item can or can't be inserted. That's done by can_be_inserted()
 //The stop_warning parameter will stop the insertion message from being displayed. It is intended for cases where you are inserting multiple items at once,
@@ -313,6 +312,108 @@
 	hide_from(user)
 	for(var/obj/item/I in holder.contents)
 		remove_from_storage(I, T)
+
+// Returns TRUE if this should stay open after the user has moved.
+/datum/storage/proc/stays_open_for(mob/user)
+	return get_worn_item() in user.contents
+
+// Returns the item which is actually worn or held, as the holder could be attached to something else.
+/datum/storage/proc/get_worn_item()
+	RETURN_TYPE(/obj)
+
+	return holder
+
+/*
+ * Holder Interactions
+ *
+ * These are called by the holder, so that anything which has storage can be used in the same way.
+ */
+// Returns TRUE if the click was handled, or FALSE if the holder should do what it normally would.
+/datum/storage/proc/handle_attack_hand(mob/user)
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		if(H.l_pocket == holder && !H.get_active_hand())	//Prevents opening if it's in a pocket.
+			H.put_in_hands(holder)
+			H.l_pocket = null
+			return TRUE
+		if(H.r_pocket == holder && !H.get_active_hand())
+			H.put_in_hands(holder)
+			H.r_pocket = null
+			return TRUE
+
+	holder.add_fingerprint(user)
+	if(holder.loc == user || !isitem(holder))
+		open(user)
+		return TRUE
+
+	close_all() // It's about to be picked up.
+	return FALSE
+
+//This proc is called when you want to place an item into the storage.
+/datum/storage/proc/handle_attackby(obj/item/W, mob/user)
+	if(isrobot(user))
+		to_chat(user, SPAN_INFO("You're a robot. No."))
+		return //Robots can't interact with storage items.
+
+	if(!can_be_inserted(W))
+		return
+
+	if(istype(W, /obj/item/tray))
+		var/obj/item/tray/T = W
+		if(T.calc_carry() > 0)
+			if(prob(85))
+				to_chat(user, SPAN_WARNING("The tray won't fit in [holder]."))
+				return
+			else
+				W.forceMove(user.loc)
+				if(user.s_active != src)
+					user.client?.screen.Remove(W)
+				W.dropped(user)
+				to_chat(user, SPAN_WARNING("God damnit!"))
+
+	W.add_fingerprint(user)
+	handle_item_insertion(W)
+
+// Returns TRUE if the holder should do what it normally would when dragged.
+/datum/storage/proc/handle_mouse_drop(mob/user, atom/over)
+	if(!ishuman(user) && !isprimitive(user)) //so monkeys can take off their backpacks -- Urist
+		return FALSE
+	if(ismecha(user.loc)) // stops inventory actions in a mech
+		return FALSE
+
+	if(over == user && holder.Adjacent(user)) // this must come before the screen objects only block
+		open(user)
+		return FALSE
+
+	if(!istype(over, /atom/movable/screen))
+		return TRUE
+
+	//makes sure that the holder is equipped, so that we can't drag it into our hand from miles away.
+	//there's got to be a better way of doing this.
+	if(holder.loc != user)
+		return FALSE
+
+	if(!user.restrained() && !user.stat)
+		switch(over.name)
+			if("r_hand")
+				user.u_equip(holder)
+				user.put_in_r_hand(holder)
+			if("l_hand")
+				user.u_equip(holder)
+				user.put_in_l_hand(holder)
+		holder.add_fingerprint(user)
+	return FALSE
+
+/datum/storage/proc/handle_emp_act(severity)
+	var/obj/worn_item = get_worn_item()
+	if(isliving(worn_item.loc)) // Whoever is wearing or holding it handles everything that they have.
+		return
+	for(var/obj/O in holder.contents)
+		O.emp_act(severity)
+
+/datum/storage/proc/handle_hear_talk(mob/M, text)
+	for(var/obj/O in holder)
+		O.hear_talk(M, text)
 
 /datum/numbered_display
 	var/obj/item/sample_object

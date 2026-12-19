@@ -43,6 +43,13 @@
 		return
 	..()
 
+// Includes the attached accessory, along with anything inside of it.
+/obj/item/clothing/under/return_inv()
+	. = ..()
+	if(isnotnull(hastie))
+		. += hastie
+		. += hastie.return_inv()
+
 // This is to ensure people can take off suits when there is an attached accessory
 /obj/item/clothing/under/MouseDrop(obj/over_object)
 	if(ishuman(usr) || isprimitive(usr))

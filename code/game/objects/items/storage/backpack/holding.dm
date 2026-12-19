@@ -12,6 +12,8 @@
 	// It requires an artificial bluespace crystal to assemble.
 	origin_tech = /datum/design/bluespace/bluespace_crystal::req_tech
 
+	storage_type = /datum/storage/bag_of_holding
+
 	max_w_class = WEIGHT_CLASS_BULKY
 	max_combined_w_class = 28
 

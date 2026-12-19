@@ -10,7 +10,8 @@
 	// Associative list of the materials this object recycles into. list(/decl/material/* = 500) etc.
 	var/alist/matter_amounts
 
-	var/datum/storage/storage // Lets this hold items if it's set.
+	var/storage_type // The type of storage datum to create, if this can hold items.
+	var/datum/storage/storage
 
 	var/reliability = 100	//Used by SOME devices to determine how reliable they are.
 	var/crit_fail = FALSE
@@ -22,8 +23,39 @@
 	var/damtype = "brute"
 	var/force = 0
 
+/obj/New()
+	. = ..()
+	if(isnotnull(storage_type))
+		storage = new storage_type(src)
+
 /obj/Destroy()
 	STOP_PROCESSING(PCobj, src)
+	if(isnotnull(storage))
+		QDEL_NULL(storage)
+	return ..()
+
+// Returns everything that would be found by searching this, not including itself.
+/obj/proc/return_inv()
+	RETURN_TYPE(/list)
+
+	return isnotnull(storage) ? storage.return_inv() : list()
+
+/obj/attack_hand(mob/user)
+	if(storage?.handle_attack_hand(user))
+		return
+	return ..()
+
+/obj/attackby(obj/item/W, mob/user)
+	storage?.handle_attackby(W, user)
+	return ..()
+
+/obj/MouseDrop(atom/over)
+	if(isnotnull(storage) && !storage.handle_mouse_drop(usr, over))
+		return
+	return ..()
+
+/obj/emp_act(severity)
+	storage?.handle_emp_act(severity)
 	return ..()
 
 /obj/assume_air(datum/gas_mixture/giver)
@@ -124,4 +156,4 @@
 		var/rendered = "<span class='game say'><span class='name'>[speaker.name]: </span> <span class='message'>[message]</span></span>"
 		mo.show_message(rendered, 2)
 		*/
-	return
+	storage?.handle_hear_talk(speaker, message)

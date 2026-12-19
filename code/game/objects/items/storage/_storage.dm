@@ -8,7 +8,7 @@
 	name = "storage"
 	icon = 'icons/obj/storage/storage.dmi'
 
-	var/storage_type = /datum/storage // The type of storage datum to create.
+	storage_type = /datum/storage
 
 	// These are only the starting settings, which are copied to the storage datum when it's created.
 	// Anything which checks or changes them afterwards should use the datum instead.
@@ -42,8 +42,6 @@
 	else
 		verbs.Remove(/obj/item/storage/verb/toggle_gathering_mode)
 
-	storage = new storage_type(src)
-
 	// Spawns the items in the starts_with list.
 	if(isnotnull(starts_with))
 		for(var/type in starts_with)
@@ -55,87 +53,8 @@
 				for(var/i = 0; i < count; i++)
 					new type(src)
 
-/obj/item/storage/Destroy()
-	QDEL_NULL(storage)
-	return ..()
-
-/obj/item/storage/MouseDrop(obj/over_object)
-	if(ishuman(usr) || isprimitive(usr)) //so monkeys can take off their backpacks -- Urist
-		if(ismecha(usr.loc)) // stops inventory actions in a mech
-			return
-
-		if(over_object == usr && Adjacent(usr)) // this must come before the screen objects only block
-			storage.open(usr)
-
-		if(!(istype(over_object, /atom/movable/screen)))
-			return ..()
-
-		//makes sure that the storage is equipped, so that we can't drag it into our hand from miles away.
-		//there's got to be a better way of doing this.
-		if(!(loc == usr) || (isnotnull(loc) && loc.loc == usr))
-			return
-
-		if(!(usr.restrained()) && !(usr.stat))
-			switch(over_object.name)
-				if("r_hand")
-					usr.u_equip(src)
-					usr.put_in_r_hand(src)
-				if("l_hand")
-					usr.u_equip(src)
-					usr.put_in_l_hand(src)
-			add_fingerprint(usr)
-			return
-
-//This proc is called when you want to place an item into the storage item.
-/obj/item/storage/attackby(obj/item/W, mob/user)
-	..()
-
-	if(isrobot(user))
-		to_chat(user, SPAN_INFO("You're a robot. No."))
-		return //Robots can't interact with storage items.
-
-	if(!storage.can_be_inserted(W))
-		return
-
-	if(istype(W, /obj/item/tray))
-		var/obj/item/tray/T = W
-		if(T.calc_carry() > 0)
-			if(prob(85))
-				to_chat(user, SPAN_WARNING("The tray won't fit in [src]."))
-				return
-			else
-				W.forceMove(user.loc)
-				if(user.s_active != storage)
-					user.client?.screen.Remove(W)
-				W.dropped(user)
-				to_chat(user, SPAN_WARNING("God damnit!"))
-
-	W.add_fingerprint(user)
-	storage.handle_item_insertion(W)
-
 /obj/item/storage/dropped(mob/user)
 	return
-
-/obj/item/storage/attack_hand(mob/user)
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		if(H.l_pocket == src && !H.get_active_hand())	//Prevents opening if it's in a pocket.
-			H.put_in_hands(src)
-			H.l_pocket = null
-			return
-		if(H.r_pocket == src && !H.get_active_hand())
-			H.put_in_hands(src)
-			H.r_pocket = null
-			return
-
-	if(loc == user)
-		storage.open(user)
-	else
-		..()
-		for(var/mob/M in range(1))
-			if(M.s_active == storage)
-				storage.close(M)
-	add_fingerprint(user)
 
 /obj/item/storage/verb/toggle_gathering_mode()
 	set category = null
@@ -159,12 +78,6 @@
 		return
 
 	storage.quick_empty(usr)
-
-/obj/item/storage/emp_act(severity)
-	if(!isliving(loc))
-		for(var/obj/O in contents)
-			O.emp_act(severity)
-	..()
 
 // BubbleWrap - A box can be folded up to make card
 /obj/item/storage/attack_self(mob/user)
@@ -196,11 +109,12 @@
 	qdel(src)
 //BubbleWrap END
 
-/obj/item/storage/hear_talk(mob/M, text)
-	for_no_type_check(var/atom/movable/mover, src)
-		if(isobj(mover))
-			var/obj/O = mover
-			O.hear_talk(M, text)
+// Returns the storage which this is directly inside of, if there is any.
+/atom/proc/get_containing_storage()
+	RETURN_TYPE(/datum/storage)
+
+	var/obj/container = loc
+	return istype(container) ? container.storage : null
 
 //Returns the storage depth of an atom. This is the number of storage items the atom is contained in before reaching toplevel (the area).
 //Returns -1 if the atom was not found on container.
@@ -211,7 +125,7 @@
 	while(cur_atom && !(cur_atom in container.contents))
 		if(isarea(cur_atom))
 			return -1
-		if(istype(cur_atom.loc, /obj/item/storage))
+		if(isnotnull(cur_atom.get_containing_storage()))
 			depth++
 		cur_atom = cur_atom.loc
 
@@ -229,7 +143,7 @@
 	while(cur_atom && !isturf(cur_atom))
 		if(isarea(cur_atom))
 			return -1
-		if(istype(cur_atom.loc, /obj/item/storage))
+		if(isnotnull(cur_atom.get_containing_storage()))
 			depth++
 		cur_atom = cur_atom.loc
 

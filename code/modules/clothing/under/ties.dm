@@ -216,7 +216,12 @@
 	get_holster()?.holster(W, user)
 
 /obj/item/clothing/tie/holster/emp_act(severity)
-	get_holster()?.get_holstered()?.emp_act(severity)
+	// Whoever is carrying this handles everything that they have, including what's inside of their bags.
+	var/atom/carrier = loc
+	while(isobj(carrier))
+		carrier = carrier.loc
+	if(!isliving(carrier))
+		get_holster()?.get_holstered()?.emp_act(severity)
 	..()
 
 /obj/item/clothing/tie/holster/get_examine_text()
@@ -252,46 +257,29 @@
 	desc = "Used to hold things when you don't have enough hands."
 	icon_state = "webbing"
 	item_color = "webbing"
-	var/slots = 3
-	var/obj/item/storage/internal/hold
 
-/obj/item/clothing/tie/storage/initialise()
-	. = ..()
-	hold = new /obj/item/storage/internal(src)
-	hold.storage.storage_slots = slots
+	storage_type = /datum/storage/pockets/webbing
 
 /obj/item/clothing/tie/storage/attack_hand(mob/user)
 	if(has_suit)	//if we are part of a suit
-		hold.storage.open(user)
+		storage.open(user)
 		return
 
-	if(hold.handle_attack_hand(user))	//otherwise interact as a regular storage item
-		..(user)
+	..()	//otherwise interact as a regular storage item
 
 /obj/item/clothing/tie/storage/MouseDrop(obj/over_object)
 	if(has_suit)
 		return
 
-	if(hold.handle_mousedrop(usr, over_object))
-		..(over_object)
-
-/obj/item/clothing/tie/storage/attackby(obj/item/W, mob/user)
-	W.handle_attack(hold, user)
-
-/obj/item/clothing/tie/storage/emp_act(severity)
-	hold.emp_act(severity)
 	..()
 
-/obj/item/clothing/tie/storage/hear_talk(mob/M, msg)
-	hold.hear_talk(M, msg)
-	..()
+// This can still be reached while it's attached to something else.
+/obj/item/clothing/tie/storage/Adjacent(atom/neighbor, recurse = 1)
+	return isnotnull(has_suit) ? has_suit.Adjacent(neighbor) : ..()
 
 /obj/item/clothing/tie/storage/attack_self(mob/user)
 	to_chat(user, SPAN_NOTICE("You empty [src]."))
-	var/turf/T = GET_TURF(src)
-	hold.storage.hide_from(usr)
-	for(var/obj/item/I in hold.contents)
-		hold.storage.remove_from_storage(I, T)
+	storage.quick_empty(user)
 	src.add_fingerprint(user)
 
 /obj/item/clothing/tie/storage/webbing
@@ -305,14 +293,14 @@
 	desc = "Robust black synthcotton vest with lots of pockets to hold whatever you need, but cannot hold in hands."
 	icon_state = "vest_black"
 	item_color = "vest_black"
-	slots = 5
+	storage_type = /datum/storage/pockets/webbing/vest
 
 /obj/item/clothing/tie/storage/brown_vest
 	name = "brown webbing vest"
 	desc = "Worn brownish synthcotton vest with lots of pockets to unload your hands."
 	icon_state = "vest_brown"
 	item_color = "vest_brown"
-	slots = 5
+	storage_type = /datum/storage/pockets/webbing/vest
 /*
 	Holobadges are worn on the belt or neck, and can be used to show that the holder is an authorized
 	Security agent - the user details can be imprinted on the badge with a Security-access ID card,
@@ -396,18 +384,9 @@
 	desc = "A heavily decorated harness of sinew and leather with two knife-loops."
 	icon_state = "soghunharness2"
 	item_color = "soghunharness2"
-	slots = 2
+	storage_type = /datum/storage/pockets/webbing/knife_harness
 
 /obj/item/clothing/tie/storage/knifeharness/initialise()
 	. = ..()
-	hold.storage.max_combined_w_class = 4
-	hold.storage.can_hold = list(
-		/obj/item/hatchet/soghunknife,
-		/obj/item/kitchen/utensil/knife,
-		/obj/item/kitchen/utensil/pknife,
-		/obj/item/kitchenknife,
-		/obj/item/kitchenknife/ritual
-	)
-
-	new /obj/item/hatchet/soghunknife(hold)
-	new /obj/item/hatchet/soghunknife(hold)
+	new /obj/item/hatchet/soghunknife(src)
+	new /obj/item/hatchet/soghunknife(src)

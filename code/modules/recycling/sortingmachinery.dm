@@ -59,6 +59,12 @@
 	var/obj/item/wrapped = null
 	var/sortTag = 0
 
+/obj/item/small_delivery/return_inv()
+	. = ..()
+	if(isnotnull(wrapped))
+		. += wrapped
+		. += wrapped.return_inv()
+
 /obj/item/small_delivery/attack_self(mob/user)
 	if(src.wrapped) //sometimes items can disappear. For example, bombs. --rastaf0
 		wrapped.forceMove(user.loc)

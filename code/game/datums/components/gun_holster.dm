@@ -107,3 +107,11 @@
 
 /obj/item/clothing/under/get_holster()
 	return hastie?.get_holster()
+
+// Includes the gun in this item's own holster.
+/obj/item/return_inv()
+	. = ..()
+	var/datum/component/gun_holster/holster = get_component(/datum/component/gun_holster)
+	var/obj/item/gun/holstered = holster?.get_holstered()
+	if(isnotnull(holstered))
+		. |= holstered

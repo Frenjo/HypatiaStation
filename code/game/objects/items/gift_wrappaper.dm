@@ -24,6 +24,12 @@
 		icon_state = "gift[pick(1, 2, 3)]"
 	return
 
+/obj/item/gift/return_inv()
+	. = ..()
+	if(isnotnull(gift))
+		. += gift
+		. += gift.return_inv()
+
 /obj/item/gift/attack_self(mob/user)
 	user.drop_item()
 	if(src.gift)

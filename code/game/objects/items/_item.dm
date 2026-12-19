@@ -128,6 +128,8 @@
 /obj/item/attack_hand(mob/user)
 	if(isnull(user))
 		return
+	if(storage?.handle_attack_hand(user))
+		return
 	if(hasorgans(user))
 		var/datum/organ/external/temp = user:organs_by_name["r_hand"]
 		if(user.hand)
@@ -136,9 +138,7 @@
 			to_chat(user, SPAN_NOTICE("You try to move your [temp.display_name], but cannot!"))
 			return
 
-	if(istype(loc, /obj/item/storage))
-		var/obj/item/storage/S = loc
-		S.storage.remove_from_storage(src)
+	get_containing_storage()?.remove_from_storage(src)
 
 	throwing = THROW_NONE
 	if(loc == user)
@@ -157,9 +157,10 @@
 	user.put_in_active_hand(src)
 
 /obj/item/attack_paw(mob/user)
-	if(istype(src.loc, /obj/item/storage))
+	var/datum/storage/containing_storage = get_containing_storage()
+	if(isnotnull(containing_storage))
 		for(var/mob/M in range(1, src.loc))
-			if(M.s_active?.holder == src.loc)
+			if(M.s_active == containing_storage)
 				if(M.client)
 					M.client.screen -= src
 	throwing = THROW_NONE
@@ -182,10 +183,10 @@
 // Due to storage type consolidation this should get used more now.
 // I have cleaned it up a little, but it could probably use more.  -Sayu
 /obj/item/attackby(obj/item/W, mob/user)
-	if(istype(W,/obj/item/storage))
-		var/obj/item/storage/S = W
-		if(S.storage.use_to_pickup)
-			if(S.storage.collection_mode) //Mode is set to collect all items on a tile and we clicked on a valid one.
+	var/datum/storage/S = W.storage
+	if(isnotnull(S))
+		if(S.use_to_pickup)
+			if(S.collection_mode) //Mode is set to collect all items on a tile and we clicked on a valid one.
 				if(isturf(src.loc))
 					var/list/rejections = list()
 					var/success = 0
@@ -194,23 +195,23 @@
 					for(var/obj/item/I in src.loc)
 						if(I.type in rejections) // To limit bag spamming: any given type only complains once
 							continue
-						if(!S.storage.can_be_inserted(I))	// Note can_be_inserted still makes noise when the answer is no
+						if(!S.can_be_inserted(I))	// Note can_be_inserted still makes noise when the answer is no
 							rejections += I.type	// therefore full bags are still a little spammy
 							failure = 1
 							continue
 						success = 1
-						S.storage.handle_item_insertion(I, 1)	//The 1 stops the "You put the [src] into [S]" insertion message from being displayed.
+						S.handle_item_insertion(I, 1)	//The 1 stops the "You put the [src] into [S]" insertion message from being displayed.
 					if(success && !failure)
-						to_chat(user, SPAN_NOTICE("You put everything in [S]."))
+						to_chat(user, SPAN_NOTICE("You put everything in [W]."))
 					else if(success)
-						to_chat(user, SPAN_NOTICE("You put some things in [S]."))
+						to_chat(user, SPAN_NOTICE("You put some things in [W]."))
 					else
-						to_chat(user, SPAN_NOTICE("You fail to pick anything up with [S]."))
+						to_chat(user, SPAN_NOTICE("You fail to pick anything up with [W]."))
 
-			else if(S.storage.can_be_inserted(src))
-				S.storage.handle_item_insertion(src)
+			else if(S.can_be_inserted(src))
+				S.handle_item_insertion(src)
 
-	return
+	storage?.handle_attackby(W, user)
 
 /obj/item/proc/is_used_on(obj/O, mob/user)
 	return

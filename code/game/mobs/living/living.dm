@@ -302,44 +302,12 @@ default behaviour is:
 /mob/proc/get_contents()
 
 
-//Recursive function to find everything a mob is holding.
-/mob/living/get_contents(obj/item/storage/Storage = null)
-	var/list/L = list()
-
-	if(Storage) //If it called itself
-		L += Storage.storage.return_inv()
-
-		//Leave this commented out, it will cause storage items to exponentially add duplicate to the list
-		//for(var/obj/item/storage/S in Storage.storage.return_inv()) //Check for storage items
-		//	L += get_contents(S)
-
-		for(var/obj/item/gift/G in Storage.storage.return_inv()) //Check for gift-wrapped items
-			L += G.gift
-			if(istype(G.gift, /obj/item/storage))
-				L += get_contents(G.gift)
-
-		for(var/obj/item/small_delivery/D in Storage.storage.return_inv()) //Check for package wrapped items
-			L += D.wrapped
-			if(istype(D.wrapped, /obj/item/storage)) //this should never happen
-				L += get_contents(D.wrapped)
-		return L
-
-	else
-
-		L += src.contents
-		for(var/obj/item/storage/S in src.contents)	//Check for storage items
-			L += get_contents(S)
-
-		for(var/obj/item/gift/G in src.contents) //Check for gift-wrapped items
-			L += G.gift
-			if(istype(G.gift, /obj/item/storage))
-				L += get_contents(G.gift)
-
-		for(var/obj/item/small_delivery/D in src.contents) //Check for package wrapped items
-			L += D.wrapped
-			if(istype(D.wrapped, /obj/item/storage)) //this should never happen
-				L += get_contents(D.wrapped)
-		return L
+//Finds everything a mob is holding, including what's inside of bags, pockets, gifts and packages.
+/mob/living/get_contents()
+	. = list()
+	. += contents
+	for(var/obj/O in contents)
+		. += O.return_inv()
 
 /mob/living/proc/check_contents_for(A)
 	var/list/L = src.get_contents()
@@ -568,7 +536,7 @@ default behaviour is:
 	else
 		stop_pulling()
 		. = ..()
-	if((s_active && !(s_active.holder in contents)))
+	if(isnotnull(s_active) && !s_active.stays_open_for(src))
 		s_active.close(src)
 
 	if(update_slimes)

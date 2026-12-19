@@ -17,7 +17,7 @@
 			return
 
 	for(var/obj/item/circuitboard/communications/commboard in GLOBL.movable_atom_list)
-		if((isturf(commboard.loc) || istype(commboard.loc, /obj/item/storage)) && commboard != src)
+		if((isturf(commboard.loc) || isnotnull(commboard.get_containing_storage())) && commboard != src)
 			return
 
 	for(var/mob/living/silicon/ai/shuttlecaller in GLOBL.player_list)

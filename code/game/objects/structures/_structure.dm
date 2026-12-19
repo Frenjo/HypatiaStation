@@ -25,6 +25,7 @@
 			if(H.species.can_shred(user))
 				visible_message(SPAN_DANGER("[H] slices [src] apart!"))
 				qdel(src)
+	return ..()
 
 /obj/structure/attack_animal(mob/living/user)
 	if(breakable)

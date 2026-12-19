@@ -30,10 +30,10 @@
 		return ..()
 
 	if(!isturf(I.loc)) //If it isn't on the floor. Do some checks to see if it's in our hands or a box. Otherwise give up.
-		if(istype(I.loc,/obj/item/storage))	//in a container.
-			var/obj/item/storage/U = I.loc
+		var/datum/storage/containing_storage = I.get_containing_storage()
+		if(isnotnull(containing_storage))	//in a container.
 			user.client.screen -= I
-			U.contents.Remove(I)
+			containing_storage.holder.contents.Remove(I)
 		else if(user.l_hand == I)					//in a hand
 			user.drop_l_hand()
 		else if(user.r_hand == I)					//in a hand
