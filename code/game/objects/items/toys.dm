@@ -316,30 +316,19 @@
 	item_flags = ITEM_FLAG_NO_SHIELD
 	attack_verb = list("attacked", "struck", "hit")
 
-	var/active = 0
+/obj/item/toy/sword/initialise()
+	. = ..()
+	add_component(/datum/component/extendable_weapon, force, WEIGHT_CLASS_BULKY, 'sound/weapons/melee/saberon.ogg', 'sound/weapons/melee/saberoff.ogg')
+
+/obj/item/toy/sword/update_icon()
+	icon_state = is_extended() ? "swordblue" : "sword0"
+	item_state = icon_state
 
 /obj/item/toy/sword/attack_self(mob/user)
-	src.active = !(src.active)
-	if(src.active)
+	if(toggle_extended(user))
 		to_chat(user, SPAN_INFO("You extend the plastic blade with a quick flick of your wrist."))
-		playsound(user, 'sound/weapons/melee/saberon.ogg', 50, 1)
-		src.icon_state = "swordblue"
-		src.item_state = "swordblue"
-		src.w_class = 4
 	else
 		to_chat(user, SPAN_INFO("You push the plastic blade back down into the handle."))
-		playsound(user, 'sound/weapons/melee/saberoff.ogg', 50, 1)
-		src.icon_state = "sword0"
-		src.item_state = "sword0"
-		src.w_class = 2
-
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
-
-	src.add_fingerprint(user)
-	return
 
 /obj/item/toy/katana
 	name = "replica katana"

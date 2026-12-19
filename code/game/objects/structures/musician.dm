@@ -7,6 +7,11 @@
 	anchored = TRUE
 	density = TRUE
 
+// The holodeck makes these by copying others, which doesn't call initialise() or copy components, so this uses New() as well.
+/obj/structure/piano/New()
+	. = ..()
+	add_component(/datum/component/musical_instrument/piano)
+
 /obj/structure/piano/initialise()
 	. = ..()
 	if(prob(50))
@@ -17,7 +22,6 @@
 		name = "space piano"
 		desc = "This is a space piano, like a regular piano, but always in tune! Even if the musician isn't."
 		icon_state = "piano"
-	add_component(/datum/component/musical_instrument/piano)
 
 /obj/structure/piano/attack_hand(mob/user)
 	if(!anchored)

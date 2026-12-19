@@ -1,5 +1,4 @@
 /obj/item/melee/energy
-	var/active = 0
 	atom_flags = ATOM_FLAG_NO_BLOODY
 
 /obj/item/melee/energy/suicide_act(mob/user)
@@ -32,19 +31,18 @@
 	user.visible_message(SPAN_DANGER("[user] swings \the [src] towards \his head! It looks like \he's trying to commit suicide."))
 	return (BRUTELOSS|FIRELOSS)
 
+/obj/item/melee/energy/axe/initialise()
+	. = ..()
+	add_component(/datum/component/extendable_weapon, 150, WEIGHT_CLASS_HUGE)
+
+/obj/item/melee/energy/axe/update_icon()
+	icon_state = "axe[is_extended()]"
+
 /obj/item/melee/energy/axe/attack_self(mob/user)
-	active = !active
-	if(active)
+	if(toggle_extended(user))
 		to_chat(user, SPAN_INFO("The axe is now energised."))
-		force = 150
-		icon_state = "axe1"
-		w_class = 5
 	else
 		to_chat(user, SPAN_INFO("The axe can now be concealed."))
-		force = 40
-		icon_state = "axe0"
-		w_class = 5
-	add_fingerprint(user)
 
 /*
  * Energy Sword
@@ -69,40 +67,24 @@
 	. = ..()
 	item_color = pick("red", "blue", "green", "purple")
 
+/obj/item/melee/energy/sword/initialise()
+	. = ..()
+	add_component(/datum/component/extendable_weapon, 30, WEIGHT_CLASS_BULKY, 'sound/weapons/melee/saberon.ogg', 'sound/weapons/melee/saberoff.ogg')
+
+/obj/item/melee/energy/sword/update_icon()
+	icon_state = is_extended() ? "sword[item_color]" : "sword0"
+
 /obj/item/melee/energy/sword/IsShield()
-	return active
+	return is_extended()
 
 /obj/item/melee/energy/sword/attack_self(mob/living/user)
 	if((MUTATION_CLUMSY in user.mutations) && prob(50))
 		to_chat(user, SPAN_WARNING("You accidentally cut yourself with [src]."))
 		user.take_organ_damage(5, 5)
-	active = !active
-	if(active)
-		force = 30
-		if(istype(src, /obj/item/melee/energy/sword/pirate))
-			icon_state = "cutlass1"
-		else
-			icon_state = "sword[item_color]"
-		w_class = 4
-		playsound(user, 'sound/weapons/melee/saberon.ogg', 50, 1)
+	if(toggle_extended(user))
 		to_chat(user, SPAN_INFO("[src] is now active."))
-
 	else
-		force = 3
-		if(istype(src, /obj/item/melee/energy/sword/pirate))
-			icon_state = "cutlass0"
-		else
-			icon_state = "sword0"
-		w_class = 2
-		playsound(user, 'sound/weapons/melee/saberoff.ogg', 50, 1)
 		to_chat(user, SPAN_INFO("[src] can now be concealed."))
-
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
-
-	add_fingerprint(user)
 
 /obj/item/melee/energy/sword/green/New()
 	. = ..()
@@ -116,6 +98,9 @@
 	name = "energy cutlass"
 	desc = "Arrrr matey."
 	icon_state = "cutlass0"
+
+/obj/item/melee/energy/sword/pirate/update_icon()
+	icon_state = "cutlass[is_extended()]"
 
 /*
  * Energy Blade

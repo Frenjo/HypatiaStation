@@ -50,37 +50,24 @@
 	origin_tech = alist(/decl/tech/materials = 4, /decl/tech/magnets = 3, /decl/tech/syndicate = 4)
 	attack_verb = list("shoved", "bashed")
 
-	var/active = FALSE
+/obj/item/shield/energy/initialise()
+	. = ..()
+	add_component(/datum/component/extendable_weapon, 10, WEIGHT_CLASS_BULKY, 'sound/weapons/melee/saberon.ogg', 'sound/weapons/melee/saberoff.ogg')
+
+/obj/item/shield/energy/update_icon()
+	icon_state = is_extended() ? "[initial(icon_state)]_on" : initial(icon_state)
 
 /obj/item/shield/energy/IsShield()
-	return active
+	return is_extended()
 
 /obj/item/shield/energy/attack_self(mob/living/user)
 	if((MUTATION_CLUMSY in user.mutations) && prob(50))
 		to_chat(user, SPAN_WARNING("You beat yourself in the head with [src]."))
 		user.take_organ_damage(5)
-	active = !active
-	if(active)
-		force = 10
-		icon_state = initial(icon_state) + "_on"
-		w_class = 4
-		playsound(user, 'sound/weapons/melee/saberon.ogg', 50, 1)
+	if(toggle_extended(user))
 		to_chat(user, SPAN_INFO("[src] is now active."))
-
 	else
-		force = 3
-		icon_state = initial(icon_state)
-		w_class = 1
-		playsound(user, 'sound/weapons/melee/saberoff.ogg', 50, 1)
 		to_chat(user, SPAN_INFO("[src] can now be concealed."))
-
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
-
-	add_fingerprint(user)
-	return
 
 /obj/item/cloaking_device
 	name = "cloaking device"

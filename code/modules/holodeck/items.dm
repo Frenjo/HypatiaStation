@@ -22,44 +22,28 @@
 	w_class = WEIGHT_CLASS_SMALL
 	item_flags = ITEM_FLAG_NO_SHIELD
 
-	var/active = 0
-
-/obj/item/holo/esword/initialise()
+// The holodeck makes these by copying others, which doesn't call initialise() or copy components, so this uses New() instead.
+/obj/item/holo/esword/New()
 	. = ..()
 	item_color = pick("red", "blue", "green", "purple")
+	add_component(/datum/component/extendable_weapon, 30, WEIGHT_CLASS_BULKY, 'sound/weapons/melee/saberon.ogg', 'sound/weapons/melee/saberoff.ogg')
+
+/obj/item/holo/esword/update_icon()
+	icon_state = is_extended() ? "sword[item_color]" : "sword0"
 
 /obj/item/holo/esword/attack_self(mob/living/user)
-	active = !active
-	if(active)
-		force = 30
-		icon_state = "sword[item_color]"
-		w_class = 4
-		playsound(user, 'sound/weapons/melee/saberon.ogg', 50, 1)
+	if(toggle_extended(user))
 		to_chat(user, SPAN_INFO("[src] is now active."))
 	else
-		force = 3
-		icon_state = "sword0"
-		w_class = 2
-		playsound(user, 'sound/weapons/melee/saberoff.ogg', 50, 1)
 		to_chat(user, SPAN_INFO("[src] can now be concealed."))
 
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
-
-	add_fingerprint(user)
-	return
-
 /obj/item/holo/esword/IsShield()
-	if(active)
-		return 1
-	return 0
+	return is_extended()
 
-/obj/item/holo/esword/green/initialise()
+/obj/item/holo/esword/green/New()
 	. = ..()
 	item_color = "green"
 
-/obj/item/holo/esword/red/initialise()
+/obj/item/holo/esword/red/New()
 	. = ..()
 	item_color = "red"

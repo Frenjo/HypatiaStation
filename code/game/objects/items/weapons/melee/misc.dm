@@ -93,20 +93,22 @@
 	slot_flags = SLOT_BELT
 	w_class = WEIGHT_CLASS_SMALL
 	force = 3
-	var/on = 0
+
+/obj/item/melee/telebaton/initialise()
+	. = ..()
+	add_component(/datum/component/extendable_weapon, 15, WEIGHT_CLASS_NORMAL, 'sound/weapons/empty.ogg', 'sound/weapons/empty.ogg')
+
+/obj/item/melee/telebaton/update_icon()
+	icon_state = "telebaton_[is_extended()]"
+	item_state = icon_state
 
 /obj/item/melee/telebaton/attack_self(mob/user)
-	on = !on
-	if(on)
+	if(toggle_extended(user))
 		user.visible_message(
 			SPAN_WARNING("With a flick of their wrist, [user] extends their telescopic baton."),
 			SPAN_WARNING("You extend the baton."),
 			"You hear an ominous click."
 		)
-		icon_state = "telebaton_1"
-		item_state = "telebaton_1"
-		w_class = 3
-		force = 15//quite robust
 		attack_verb = list("smacked", "struck", "slapped")
 	else
 		user.visible_message(
@@ -114,19 +116,7 @@
 			SPAN_INFO("You collapse the baton."),
 			"You hear a click."
 		)
-		icon_state = "telebaton_0"
-		item_state = "telebaton_0"
-		w_class = 2
-		force = 3//not so robust now
 		attack_verb = list("hit", "punched")
-
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
-
-	playsound(src, 'sound/weapons/empty.ogg', 50, 1)
-	add_fingerprint(user)
 
 	if(blood_overlay && length(blood_DNA)) //updates blood overlay, if any
 		cut_overlays()//this might delete other item overlays as well but eeeeeeeh
@@ -141,7 +131,7 @@
 	return
 
 /obj/item/melee/telebaton/attack(mob/target, mob/living/user)
-	if(on)
+	if(is_extended())
 		if((MUTATION_CLUMSY in user.mutations) && prob(50))
 			to_chat(user, SPAN_WARNING("You club yourself over the head."))
 			user.Weaken(3 * force)

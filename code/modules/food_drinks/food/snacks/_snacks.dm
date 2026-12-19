@@ -129,7 +129,7 @@
 		)
 	else if( \
 			istype(W, /obj/item/circular_saw) || \
-			istype(W, /obj/item/melee/energy/sword) && W:active || \
+			istype(W, /obj/item/melee/energy/sword) && W.is_extended() || \
 			istype(W, /obj/item/melee/energy/blade) || \
 			istype(W, /obj/item/shovel) || \
 			istype(W, /obj/item/hatchet) \
