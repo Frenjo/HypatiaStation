@@ -68,7 +68,10 @@
 			to_chat(user, SPAN_WARNING("There is already a pipe at that location."))
 			return
 
-	fitting.build(loc, dir, color, pipename)
+	if(!fitting.build(loc, dir, color, pipename))
+		to_chat(user, SPAN_WARNING("There's nothing to connect \the [src] to!"))
+		return
+
 	playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
 	user.visible_message(
 		"[user] fastens \the [src].",

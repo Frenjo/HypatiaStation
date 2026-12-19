@@ -39,6 +39,11 @@
 		if(target.initialize_directions_he & get_dir(target, src))
 			node2 = target
 			break
+
+	if(isnull(node1) && isnull(node2))
+		qdel(src)
+		return
+
 	update_icon()
 
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging/process()
@@ -118,6 +123,10 @@
 			node2 = target
 			break
 
+	if(isnull(node1) && isnull(node2))
+		qdel(src)
+		return
+
 	update_icon()
 
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction/process()
@@ -132,4 +141,4 @@
 		icon_state = "exposed[have_node1][have_node2]"
 
 	if(isnull(node1) && isnull(node2))
-		qdel(src)
+		disassemble()

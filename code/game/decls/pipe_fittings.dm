@@ -64,6 +64,7 @@
 	machine.initialize_directions = get_directions(machine.dir, ends)
 
 // Builds the machine on the provided turf and connects it to its neighbours.
+// Returns FALSE if it couldn't be built because there was nothing to connect it to.
 /decl/pipe_fitting/proc/build(turf/location, dir, colour, custom_name)
 	var/obj/machinery/atmospherics/machine = new constructed_path(location)
 	if(keeps_colour)
@@ -75,6 +76,7 @@
 	if(hides_under_floors)
 		machine.level = location.intact ? 2 : 1
 	machine.connect_to_neighbours()
+	return !GC_DESTROYED(machine)
 
 // Returns the type of fitting that a machine turns into when it's taken apart.
 /proc/get_pipe_fitting_type(obj/machinery/atmospherics/machine)
