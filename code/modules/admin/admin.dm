@@ -567,7 +567,7 @@ var/global/floorIsLava = 0
 	html += "<a href='byond://?src=\ref[src];vsc=airflow'>Edit Airflow Settings</a><br>"
 	html += "<a href='byond://?src=\ref[src];vsc=plasma'>Edit Plasma Settings</a><br>"
 	html += "<a href='byond://?src=\ref[src];vsc=default'>Choose Default ZAS Settings</a><br>"
-	html += "<a href='byond://?src=\ref[src];secretsadmin=change_sec'>Change Security Level</a><br>"
+	html += "<a href='byond://?src=\ref[src];admin_secret=/decl/hierarchy/admin_secret/info/security_level'>Change Security Level</a><br>"
 
 	var/datum/browser/panel = new /datum/browser(usr, "admin2", "", 240, 300)
 	panel.set_content(html)
@@ -580,131 +580,10 @@ var/global/floorIsLava = 0
 	var/html = "<b>The first rule of adminbuse is: You don't talk about the adminbuse.</b>"
 	html += "<hr>"
 
-	if(check_rights(R_ADMIN, 0))
-		html += "<b>Admin Secrets</b>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretsadmin=list_bombers'>Bombing List</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsadmin=check_antagonist'>Show Current Traitors and Objectives</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsadmin=list_signalers'>Show Last [length(GLOBL.lastsignalers)] Signalers</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsadmin=list_lawchanges'>Show Last [length(GLOBL.lawchanges)] Law Changes</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsadmin=showailaws'>Show AI Laws</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsadmin=showgm'>Show Game Mode</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsadmin=manifest'>Show Crew Manifest</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsadmin=DNA'>List DNA (Blood)</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsadmin=fingerprints'>List Fingerprints</a><br>"
-		html += "<hr>"
-
-	if(check_rights(R_FUN, 0))
-		html += "<b>'Random' Events</b>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=gravity'>Toggle Station Artificial Gravity</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=wave'>Spawn a Wave of Meteors</a> <i>(aka lagocolyptic shower)</i><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=gravanomalies'>Spawn a Gravitational Anomaly</a> <i>(aka lagitational anomolag)</i><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=timeanomalies'>Spawn Wormholes</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=goblob'>Spawn Blob</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=aliens'>Trigger a Xenomorph Infestation</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=borers'>Trigger a Cortical Borer Infestation</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=alien_silent'>Spawn an Alien Silently</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=spiders'>Trigger a Spider Infestation</a><br>"
-		html += "Send In a: "
-		html += "<a href='byond://?src=\ref[src];secretsfun=spaceninja'>Space Ninja</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=striketeam'>Strike Team</a>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=carp'>Trigger a Carp Migration</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=radiation'>Irradiate The Station</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=prison_break'>Trigger a Prison Break</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=virus'>Trigger a Virus Outbreak</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=immovable_rod'>Spawn an Immovable Rod</a><br>"
-		html += "Spawn an Ion Storm: "
-		html += "<a href='byond://?src=\ref[src];secretsfun=ion_storm'>Standard</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=ion_storm_large'>Severe</a>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=spacevines'>Spawn Space-Vines</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=comms_blackout'>Trigger a Communications Blackout</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=processor_overload'>Trigger a Processor Overload</a><br>"
-		html += "Spawn an Electrical Storm: "
-		html += "<a href='byond://?src=\ref[src];secretsfun=electrical_storm'>Standard</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=electrical_storm_large'>Severe</a>"
-		html += "<br>"
-		html += "Spawn Space Dust: "
-		html += "<a href='byond://?src=\ref[src];secretsfun=space_dust;severity=weak'>Weak</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=space_dust;severity=normal'>Normal</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=space_dust;severity=strong'>Strong</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=space_dust;severity=super'>Super</a>"
-		html += "<br>"
-		html += "Spawn a Portal Storm: "
-		html += "<a href='byond://?src=\ref[src];secretsfun=portal_storm;faction=syndie'>Syndicate</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=portal_storm;faction=cult'>Nar'sie</a>"
-		html += "<br>"
-		html += "<hr>"
-
-		html += "<b>Fun Secrets</b>"
-		html += "<br>"
-		html += "Remove: "
-		html += "<a href='byond://?src=\ref[src];secretsfun=sec_clothes'>'Internal' Clothing</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=sec_all_clothes'>ALL Clothing</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=sec_classic1'>Firesuits, Grilles, and Pods</a>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=monkey'>Turn All Humans Into Monkeys</a><br>"
-		html += "Make All Areas: "
-		html += "<a href='byond://?src=\ref[src];secretsfun=power'>Powered</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=unpower'>Unpowered</a>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=quickpower'>Power All SMES</a><br>"
-
-		//<A href='byond://?src=\ref[src];secretsfun=toggleprisonstatus'>Toggle Prison Shuttle Status(Use with S/R)</A><BR>
-		//<A href='byond://?src=\ref[src];secretsfun=activateprison'>Send Prison Shuttle</A><BR>
-		//<A href='byond://?src=\ref[src];secretsfun=deactivateprison'>Return Prison Shuttle</A><BR>
-		//<A href='byond://?src=\ref[src];secretsfun=prisonwarp'>Warp all Players to Prison</A><BR>
-
-		if(global.PCticker?.current_state != GAME_STATE_PLAYING && global.PCticker?.current_state != GAME_STATE_FINISHED)
-			html += "<a href='byond://?src=\ref[src];secretsfun=tripleAI'>Triple AI Mode</a> <i>(needs to be used in the lobby)</i><br>"
-		else
-			html += "<s><a>Triple AI Mode</a></s> <i><b>(needs to be used in the lobby)</b></i><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=traitor_all'>Everyone Is The Traitor</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=onlyone'>There Can Only Be One!</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=flicklights'>Ghost Mode</a><br>"
-		html += "Make All: "
-		html += "<a href='byond://?src=\ref[src];secretsfun=braindamage'>Players Brain-Damaged</a> | "
-		html += "<a href='byond://?src=\ref[src];secretsfun=fakeguns'>Items Look Like Guns</a>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=schoolgirl'>Japanese Animes Mode</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=eagles'>Egalitarian Station Mode</a><br>"
-		html += "All Lights: <a href='byond://?src=\ref[src];secretsfun=blackout'>Break</a> | <a href='byond://?src=\ref[src];secretsfun=whiteout'>Fix</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=friendai'>Best Friend AI</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=floorlava'>The Floor is Lava!</a> <font color='red'><i>(DANGEROUS: extremely lame)</i></font><br>"
-		html += "<hr>"
-
-		html += "<b>Shuttle Secrets</b>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=moveadminshuttle'>Move Administration Shuttle</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=moveferry'>Move CentCom Ferry</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=movealienship'>Move Alien Dinghy</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=moveminingshuttle'>Move Mining Shuttle</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=moveresearchshuttle'>Move Research Shuttle</a><br>"
-		html += "<hr>"
-
-	if(check_rights(R_SERVER, 0))
-		html += "<b>Server Secrets</b>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretsfun=togglebombcap'>Toggle Bomb Cap</a><br>"
-		html += "<hr>"
-
-	if(check_rights(R_DEBUG, 0))
-		html += "<b>Security Level Elevated</b>"
-		html += "<br>"
-		html += "Change All Maintenance Door Access: "
-		html += "<a href='byond://?src=\ref[src];secretscoder=maint_access_engiebrig'>Engie/Brig Access Only</a> | "
-		html += "<a href='byond://?src=\ref[src];secretscoder=maint_access_brig'>Brig Access Only</a>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretscoder=infinite_sec'>Remove Cap on Security Officers</a><br>"
-		html += "<hr>"
-
-		html += "<b>Coder Secrets</b>"
-		html += "<br>"
-		html += "<a href='byond://?src=\ref[src];secretsadmin=list_job_debug'>Show Job Debug</a><br>"
-		html += "<a href='byond://?src=\ref[src];secretscoder=spawn_objects'>Admin Log</a><br>"
-		html += "<hr>"
+	var/decl/hierarchy/admin_secret/secrets = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	for_no_type_check(var/decl/hierarchy/admin_secret/section, secrets.children)
+		if(check_rights(section.rights, 0))
+			html += section.get_section(src)
 
 	var/datum/browser/panel = new /datum/browser(usr, "secrets", "", 600, 900)
 	panel.set_content(html)
