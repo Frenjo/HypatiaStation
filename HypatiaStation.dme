@@ -266,6 +266,7 @@
 #include "code\game\datums\ai\ai_laws.dm"
 #include "code\game\datums\components\_component.dm"
 #include "code\game\datums\components\construction.dm"
+#include "code\game\datums\components\gun_holster.dm"
 #include "code\game\datums\components\listen_and_repeat.dm"
 #include "code\game\datums\components\material_container.dm"
 #include "code\game\datums\components\slippery.dm"

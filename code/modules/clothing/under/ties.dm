@@ -200,111 +200,40 @@
 	desc = "A handgun holster."
 	icon_state = "holster"
 	item_color = "holster"
-	var/obj/item/gun/holstered = null
 
-//subtypes can override this to specify what can be holstered
-/obj/item/clothing/tie/holster/proc/can_holster(obj/item/gun/W)
-	return W.isHandgun()
-
-/obj/item/clothing/tie/holster/proc/holster(obj/item/I, mob/user)
-	if(holstered)
-		to_chat(user, SPAN_WARNING("There is already a [holstered] holstered here!"))
-
-	if(!istype(I, /obj/item/gun))
-		to_chat(user, SPAN_WARNING("Only guns can be holstered!"))
-
-	var/obj/item/gun/W = I
-	if(!can_holster(W))
-		to_chat(user, SPAN_WARNING("This [W] won't fit in the [src]!"))
-		return
-
-	holstered = W
-	user.drop_from_inventory(holstered)
-	holstered.forceMove(src)
-	holstered.add_fingerprint(user)
-	user.visible_message(SPAN_INFO("[user] holsters the [holstered]."), "You holster the [holstered].")
-
-/obj/item/clothing/tie/holster/proc/unholster(mob/user)
-	if(!holstered)
-		return
-
-	if(isobj(user.get_active_hand()) && isobj(user.get_inactive_hand()))
-		to_chat(user, SPAN_WARNING("You need an empty hand to draw the [holstered]!"))
-	else
-		if(user.a_intent == INTENT_HARM)
-			user.visible_message(
-				SPAN_WARNING("[user] draws the [holstered], ready to shoot!"),
-				SPAN_WARNING("You draw the [holstered], ready to shoot!")
-			)
-		else
-			user.visible_message(
-				SPAN_INFO("[user] draws the [holstered], pointing it at the ground."),
-				SPAN_INFO("You draw the [holstered], pointing it at the ground.")
-			)
-		user.put_in_hands(holstered)
-		holstered.add_fingerprint(user)
-		holstered = null
+/obj/item/clothing/tie/holster/initialise()
+	. = ..()
+	add_component(/datum/component/gun_holster)
 
 /obj/item/clothing/tie/holster/attack_hand(mob/user)
 	if(has_suit)	//if we are part of a suit
-		if(holstered)
-			unholster(user)
+		get_holster()?.unholster(user)
 		return
 
 	..(user)
 
 /obj/item/clothing/tie/holster/attackby(obj/item/W, mob/user)
-	holster(W, user)
+	get_holster()?.holster(W, user)
 
 /obj/item/clothing/tie/holster/emp_act(severity)
-	if(holstered)
-		holstered.emp_act(severity)
+	get_holster()?.get_holstered()?.emp_act(severity)
 	..()
 
 /obj/item/clothing/tie/holster/get_examine_text()
 	. = ..()
+	var/obj/item/gun/holstered = get_holster()?.get_holstered()
 	if(isnotnull(holstered))
-		. += "A <em>[holstered]</em> is holstered here."
+		. += "<em>\A [holstered]</em> is holstered here."
 	else
 		. += "It is <em>empty</em>."
 
 /obj/item/clothing/tie/holster/on_attached(obj/item/clothing/under/S, mob/user)
 	..()
-	has_suit.verbs += /obj/item/clothing/tie/holster/verb/holster_verb
+	has_suit.verbs += /obj/item/proc/use_holster
 
 /obj/item/clothing/tie/holster/on_removed(mob/user)
-	has_suit.verbs -= /obj/item/clothing/tie/holster/verb/holster_verb
+	has_suit.verbs -= /obj/item/proc/use_holster
 	..()
-
-//For the holster hotkey
-/obj/item/clothing/tie/holster/verb/holster_verb()
-	set category = PANEL_OBJECT
-	set name = "Holster"
-
-	if(!isliving(usr))
-		return
-	if(usr.stat)
-		return
-
-	var/obj/item/clothing/tie/holster/H = null
-	if(istype(src, /obj/item/clothing/tie/holster))
-		H = src
-	else if(istype(src, /obj/item/clothing/under))
-		var/obj/item/clothing/under/S = src
-		if(S.hastie)
-			H = S.hastie
-
-	if(!H)
-		to_chat(usr, SPAN_WARNING("Something is very wrong."))
-
-	if(!H.holstered)
-		if(!istype(usr.get_active_hand(), /obj/item/gun))
-			to_chat(usr, SPAN_INFO("You need your gun equiped to holster it."))
-			return
-		var/obj/item/gun/W = usr.get_active_hand()
-		H.holster(W, usr)
-	else
-		H.unholster(usr)
 
 /obj/item/clothing/tie/holster/armpit
 	name = "shoulder holster"

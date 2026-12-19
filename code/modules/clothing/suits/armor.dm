@@ -192,46 +192,11 @@
 	desc = "A suit of armour most often used by Special Weapons and Tactics squads. Includes padded vest with pockets along with shoulder and kneeguards."
 	icon_state = "swatarmor"
 	item_state = "armor"
-	var/obj/item/gun/holstered = null
 	body_parts_covered = UPPER_TORSO | LOWER_TORSO | LEGS | ARMS
 	slowdown = 1
 	armor = list(melee = 60, bullet = 60, laser = 60, energy = 40, bomb = 20, bio = 0, rad = 0)
 	siemens_coefficient = 0.7
 
-/obj/item/clothing/suit/armor/tactical/verb/holster()
-	set category = PANEL_OBJECT
-	set name = "Holster"
-
-	if(!isliving(usr))
-		return
-	if(usr.stat)
-		return
-
-	if(!holstered)
-		if(!istype(usr.get_active_hand(), /obj/item/gun))
-			to_chat(usr, SPAN_INFO("You need your gun equipped to holster it."))
-			return
-		var/obj/item/gun/W = usr.get_active_hand()
-		if(!W.isHandgun())
-			to_chat(usr, SPAN_WARNING("This gun won't fit in \the belt!"))
-			return
-		holstered = usr.get_active_hand()
-		usr.drop_item()
-		holstered.forceMove(src)
-		usr.visible_message(SPAN_INFO("\The [usr] holsters \the [holstered]."), "You holster \the [holstered].")
-	else
-		if(isobj(usr.get_active_hand()) && isobj(usr.get_inactive_hand()))
-			to_chat(usr, SPAN_WARNING("You need an empty hand to draw the gun!"))
-		else
-			if(usr.a_intent == INTENT_HARM)
-				usr.visible_message(
-					SPAN_WARNING("\The [usr] draws \the [holstered], ready to shoot!"),
-					SPAN_WARNING("You draw \the [holstered], ready to shoot!")
-				)
-			else
-				usr.visible_message(
-					SPAN_INFO("\The [usr] draws \the [holstered], pointing it at the ground."),
-					SPAN_INFO("You draw \the [holstered], pointing it at the ground.")
-				)
-			usr.put_in_hands(holstered)
-		holstered = null
+/obj/item/clothing/suit/armor/tactical/initialise()
+	. = ..()
+	add_component(/datum/component/gun_holster)
