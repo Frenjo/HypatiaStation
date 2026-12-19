@@ -161,7 +161,7 @@
 				user.put_in_hands(O)
 		O.add_fingerprint(user)
 		//BubbleWrap - so newly formed boxes are empty
-		if(istype(O, /obj/item/storage))
+		if(isnotnull(O.get_storage()))
 			for(var/obj/item/I in O)
 				qdel(I)
 		//BubbleWrap END

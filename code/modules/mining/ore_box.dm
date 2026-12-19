@@ -23,11 +23,10 @@
 		contents.Add(I)
 		return TRUE
 
-	if(istype(I, /obj/item/storage))
-		var/obj/item/storage/S = I
-		S.storage.hide_from(usr)
-		for(var/obj/item/ore/O in S)
-			S.storage.remove_from_storage(O, src) // This will move the item to this item's contents
+	if(isnotnull(I.storage))
+		I.storage.hide_from(usr)
+		for(var/obj/item/ore/O in I)
+			I.storage.remove_from_storage(O, src) // This will move the item to this item's contents
 		to_chat(user, SPAN_INFO("You empty the satchel into the box."))
 		return TRUE
 

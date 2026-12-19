@@ -116,9 +116,7 @@
 		. += SPAN_INFO("It was bitten multiple times!")
 
 /obj/item/reagent_holder/food/snacks/attackby(obj/item/W, mob/user)
-	if(istype(W,/obj/item/storage))
-		..() // -> item/attackby()
-	if(istype(W,/obj/item/storage))
+	if(isnotnull(W.storage))
 		..() // -> item/attackby()
 	if((slices_num <= 0 || !slices_num) || !slice_path)
 		return 0

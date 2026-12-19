@@ -121,7 +121,8 @@
 
 	user.attack_log += "\[[time_stamp()]\] <font color='blue'>Has used [src.name] on \ref[target]</font>"
 
-	if(isitem(target) && !(istype(target, /obj/item/storage) && !istype(target, /obj/item/storage/box)))
+	// Boxes and clothing with pockets can be wrapped, but not anything else that holds items.
+	if(isitem(target) && (isnull(target.storage) || istype(target, /obj/item/storage/box) || istype(target, /obj/item/clothing)))
 		var/obj/item/O = target
 		if(src.amount > 1)
 			var/obj/item/small_delivery/P = new /obj/item/small_delivery(GET_TURF(O))	//Aaannd wrap it up!

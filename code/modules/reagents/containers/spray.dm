@@ -22,7 +22,7 @@
 	verbs -= /obj/item/reagent_holder/verb/set_APTFT
 
 /obj/item/reagent_holder/spray/afterattack(atom/A, mob/user)
-	if(istype(A, /obj/item/storage) || istype(A, /obj/structure/table) || istype(A, /obj/structure/rack) || istype(A, /obj/structure/closet) \
+	if(isnotnull(A.get_storage()) || istype(A, /obj/structure/table) || istype(A, /obj/structure/rack) || istype(A, /obj/structure/closet) \
 	|| istype(A, /obj/item/reagent_holder) || istype(A, /obj/structure/sink) || istype(A, /obj/structure/janitorialcart))
 		return
 

@@ -23,13 +23,11 @@
 		/obj/structure/table,
 		/obj/structure/closet,
 		/obj/structure/sink,
-		/obj/item/storage,
 		/obj/machinery/atmospherics/unary/cryo_cell,
 		/obj/machinery/dna_scannernew,
 		/obj/item/grenade/chemical,
 		/mob/living/bot/medbot,
 		/obj/machinery/computer/pandemic,
-		/obj/item/storage/secure/safe,
 		/obj/machinery/iv_drip,
 		/obj/machinery/disease_incubator,
 		/obj/machinery/disposal,
@@ -74,6 +72,8 @@
 	if(!is_open_container() || !flag)
 		return
 
+	if(isnotnull(target.get_storage())) // It's been put inside instead.
+		return
 	for(var/type in src.can_be_placed_into)
 		if(istype(target, type))
 			return

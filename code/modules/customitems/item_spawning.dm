@@ -72,16 +72,15 @@
 							M.belt = null
 							M.equip_if_possible(Pda, SLOT_ID_L_POCKET, FALSE)
 						ok = M.equip_if_possible(I, SLOT_ID_BELT, FALSE)
-				else if(istype(M.back,/obj/item/storage)) // Try to place it in something on the mob's back
-					var/obj/item/storage/back = M.back
-					if(back.contents.len < back.storage.storage_slots)
-						Item.forceMove(back)
+				else if(isnotnull(M.back?.storage)) // Try to place it in something on the mob's back
+					if(length(M.back.contents) < M.back.storage.storage_slots)
+						Item.forceMove(M.back)
 						ok = 1
 
 				else
-					for(var/obj/item/storage/S in M.contents) // Try to place it in any item that can store stuff, on the mob.
-						if (S.contents.len < S.storage.storage_slots)
-							Item.forceMove(S)
+					for(var/obj/item/container in M.contents) // Try to place it in any item that can store stuff, on the mob.
+						if(container.storage?.can_be_inserted(Item, TRUE))
+							Item.forceMove(container)
 							ok = 1
 							break
 

@@ -63,7 +63,7 @@
 		return FALSE
 	if(istype(target, /obj/item/reagent_holder/syringe))
 		return load_syringe(target)
-	if(istype(target, /obj/item/storage))//Loads syringes from boxes
+	if(isnotnull(target.get_storage()))//Loads syringes from boxes
 		var/result = FALSE
 		for(var/obj/item/reagent_holder/syringe/S in target.contents)
 			if(!load_syringe(S)) // It's full or they can't be reached, so the rest won't load either.

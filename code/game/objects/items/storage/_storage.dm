@@ -99,12 +99,20 @@
 	qdel(src)
 //BubbleWrap END
 
+// Returns this thing's storage, if it can hold items.
+/atom/proc/get_storage()
+	RETURN_TYPE(/datum/storage)
+
+	return null
+
+/obj/get_storage()
+	return storage
+
 // Returns the storage which this is directly inside of, if there is any.
 /atom/proc/get_containing_storage()
 	RETURN_TYPE(/datum/storage)
 
-	var/obj/container = loc
-	return istype(container) ? container.storage : null
+	return loc?.get_storage()
 
 //Returns the storage depth of an atom. This is the number of storage items the atom is contained in before reaching toplevel (the area).
 //Returns -1 if the atom was not found on container.
