@@ -2,8 +2,8 @@
 	name = "Tajaran"
 	icobase = 'icons/mob/human_races/r_tajaran.dmi'
 	deform = 'icons/mob/human_races/r_def_tajaran.dmi'
-	language = "Siik'maas"
-	secondary_langs = list("Siik'tajr")
+	language = /decl/language/tajaran
+	secondary_langs = list(/decl/language/tajaran_sign)
 	tail = "tajtail"
 
 	unarmed_attacks = list(

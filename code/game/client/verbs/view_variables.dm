@@ -822,7 +822,7 @@ body
 			to_chat(usr, "Mob doesn't exist anymore.")
 			return
 
-		if(H.add_language(new_language))
+		if(H.add_language(GLOBL.all_languages[new_language]))
 			to_chat(usr, "Added [new_language] to [H].")
 		else
 			to_chat(usr, "Mob already knows that language.")
@@ -840,7 +840,7 @@ body
 			to_chat(usr, "This mob knows no languages.")
 			return
 
-		var/datum/language/rem_language = input("Please choose a language to remove.", "Language", null) as null|anything in H.languages
+		var/decl/language/rem_language = input("Please choose a language to remove.", "Language", null) as null|anything in H.languages
 
 		if(!rem_language)
 			return
@@ -849,7 +849,7 @@ body
 			to_chat(usr, "Mob doesn't exist anymore.")
 			return
 
-		if(H.remove_language(rem_language.name))
+		if(H.remove_language(rem_language.type))
 			to_chat(usr, "Removed [rem_language] from [H].")
 		else
 			to_chat(usr, "Mob doesn't know that language.")

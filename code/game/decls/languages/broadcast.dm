@@ -1,7 +1,7 @@
 /*
  * Broadcast languages.
  */
-/datum/language/xenos
+/decl/language/xenos
 	name = "Hivemind"
 	desc = "Xenomorphs have the strange ability to commune over a psychic hivemind."
 	speech_verb = "hisses"
@@ -9,7 +9,7 @@
 	key = "a"
 	flags = LANGUAGE_FLAG_RESTRICTED | LANGUAGE_FLAG_HIVEMIND
 
-/datum/language/ling
+/decl/language/ling
 	name = "Changeling"
 	desc = "Although they are normally wary and suspicious of each other, changelings can commune over a distance."
 	speech_verb = "says"
@@ -17,13 +17,13 @@
 	key = "g"
 	flags = LANGUAGE_FLAG_RESTRICTED | LANGUAGE_FLAG_HIVEMIND
 
-/datum/language/ling/broadcast(mob/living/speaker, message, speaker_mask)
+/decl/language/ling/broadcast(mob/living/speaker, message, speaker_mask)
 	if(speaker.mind?.changeling)
 		..(speaker, message, speaker.mind.changeling.changelingID)
 	else
 		..(speaker, message)
 
-/datum/language/binary
+/decl/language/binary
 	name = "Robot Talk"
 	desc = "Most human stations support free-use communications protocols and routing hubs for synthetic use."
 	speech_verb = "transmits"
@@ -33,7 +33,7 @@
 
 	var/drone_only
 
-/datum/language/binary/broadcast(mob/living/speaker, message, speaker_mask)
+/decl/language/binary/broadcast(mob/living/speaker, message, speaker_mask)
 	if(!speaker.binarycheck())
 		return
 	if(isnull(message))
@@ -64,7 +64,7 @@
 			continue
 		M.show_message("<i><span class='game say'><span class='name'>synthesised voice</span> <span class='message'>beeps, \"beep beep beep\"</span></span></i>",2)
 
-/datum/language/binary/drone
+/decl/language/binary/drone
 	name = "Drone Talk"
 	desc = "A heavily encoded damage control coordination stream."
 	key = "d"

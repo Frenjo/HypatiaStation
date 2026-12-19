@@ -1,19 +1,21 @@
 /*
  * Language Handling
  */
-/mob/proc/add_language(add_lang)
-	var/datum/language/new_language = GLOBL.all_languages[add_lang]
-	if(!istype(new_language) || (new_language in languages))
-		return 0
+// Teaches the mob a language by typepath. Returns TRUE if it didn't already know it.
+/mob/proc/add_language(language_type)
+	var/decl/language/new_language = GET_DECL_INSTANCE(language_type)
+	if(new_language in languages)
+		return FALSE
 
 	languages.Add(new_language)
-	return 1
+	return TRUE
 
-/mob/proc/remove_language(rem_lang)
-	languages.Remove(GLOBL.all_languages[rem_lang])
+// Makes the mob forget a language by typepath. Returns TRUE if it knew it.
+/mob/proc/remove_language(language_type)
+	return languages.Remove(GET_DECL_INSTANCE(language_type))
 
 // Can we speak this language, as opposed to just understanding it?
-/mob/proc/can_speak(datum/language/speaking)
+/mob/proc/can_speak(decl/language/speaking)
 	return (universal_speak || (speaking in languages))
 
 //TBD
@@ -24,7 +26,7 @@
 
 	var/dat = "<b><font size = 5>Known Languages</font></b><br/><br/>"
 
-	for(var/datum/language/L in languages)
+	for_no_type_check(var/decl/language/L, languages)
 		dat += "<b>[L.name] ([LANGUAGE_PREFIX_KEY][L.key])</b><br/>[L.desc]<br/><br/>"
 
 	SHOW_BROWSER(src, dat, "window=checklanguage")

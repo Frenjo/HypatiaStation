@@ -117,19 +117,17 @@
 		show_malf_ai()
 
 //Silicon mob language procs
-/mob/living/silicon/can_speak(datum/language/speaking)
+/mob/living/silicon/can_speak(decl/language/speaking)
 	return universal_speak || (speaking in speech_synthesizer_langs)	//need speech synthesizer support to vocalize a language
 
-/mob/living/silicon/add_language(language, can_speak = TRUE)
-	if(..(language) && can_speak)
-		speech_synthesizer_langs.Add(GLOBL.all_languages[language])
+/mob/living/silicon/add_language(language_type, can_speak = TRUE)
+	. = ..(language_type)
+	if(. && can_speak)
+		speech_synthesizer_langs.Add(GET_DECL_INSTANCE(language_type))
 
-/mob/living/silicon/remove_language(rem_language)
-	..(rem_language)
-
-	for(var/datum/language/L in speech_synthesizer_langs)
-		if(L.name == rem_language)
-			speech_synthesizer_langs.Remove(L)
+/mob/living/silicon/remove_language(language_type)
+	. = ..()
+	speech_synthesizer_langs.Remove(GET_DECL_INSTANCE(language_type))
 
 /mob/living/silicon/check_languages()
 	set category = PANEL_IC
@@ -138,7 +136,7 @@
 
 	var/dat = "<b><font size = 5>Known Languages</font></b><br/><br/>"
 
-	for(var/datum/language/L in languages)
+	for_no_type_check(var/decl/language/L, languages)
 		dat += "<b>[L.name] ([LANGUAGE_PREFIX_KEY][L.key])</b><br/>Speech Synthesizer: <i>[(L in speech_synthesizer_langs)? "YES" : "NOT SUPPORTED"]</i><br/>[L.desc]<br/><br/>"
 
 	SHOW_BROWSER(src, dat, "window=checklanguage")

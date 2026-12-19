@@ -222,7 +222,7 @@
 **/
 /proc/Broadcast_Message(datum/radio_frequency/connection, mob/M, vmask, vmessage, obj/item/radio/radio,
 						message, name, job, realname, vname, data, compression, list/level, freq,
-						verbage = "says", datum/language/speaking = null)
+						verbage = "says", decl/language/speaking = null)
 
   /* ###### Prepare the radio connection ###### */
 	var/display_freq = freq

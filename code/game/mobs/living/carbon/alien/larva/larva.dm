@@ -6,7 +6,7 @@
 	adult_form = /mob/living/carbon/human
 	speak_emote = list("hisses")
 	icon_state = "larva"
-	language = "Hivemind"
+	language = /decl/language/xenos
 	melee_damage_lower = 3
 	melee_damage_upper = 6
 
@@ -20,4 +20,4 @@
 
 /mob/living/carbon/alien/larva/New()
 	..()
-	//add_language("Rootspeak")
+	//add_language(/decl/language/diona)

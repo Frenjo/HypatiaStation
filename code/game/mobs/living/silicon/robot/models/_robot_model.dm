@@ -84,9 +84,9 @@
 /obj/item/robot_model/proc/add_languages(mob/living/silicon/robot/robby)
 	SHOULD_CALL_PARENT(TRUE)
 
-	robby.add_language("Robot Talk")
-	robby.add_language("Drone Talk", FALSE)
-	robby.add_language("Binary Audio Language")
+	robby.add_language(/decl/language/binary)
+	robby.add_language(/decl/language/binary/drone, FALSE)
+	robby.add_language(/decl/language/machine)
 
 /obj/item/robot_model/proc/get_playstyle_string()
 	SHOULD_CALL_PARENT(FALSE)

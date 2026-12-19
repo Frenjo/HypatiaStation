@@ -2,7 +2,7 @@
 	name = "Plasmalin"
 	icobase = 'icons/mob/human_races/r_plasmalin.dmi'
 	deform = 'icons/mob/human_races/r_plasmalin.dmi'
-	language = "Plasmalin"
+	language = /decl/language/plasmalin
 
 	unarmed_attacks = list(
 		/decl/unarmed_attack/punch

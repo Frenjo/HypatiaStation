@@ -2,7 +2,7 @@
 	name = "Diona"
 	icobase = 'icons/mob/human_races/r_diona.dmi'
 	deform = 'icons/mob/human_races/r_def_plant.dmi'
-	language = "Rootspeak"
+	language = /decl/language/diona
 
 	unarmed_attacks = list(
 		/decl/unarmed_attack/diona

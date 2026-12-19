@@ -1,6 +1,6 @@
 /decl/species/human
 	name = "Human"
-	language = "Sol Common"
+	language = /decl/language/human
 	primitive = /mob/living/carbon/monkey
 
 	species_flags = SPECIES_FLAG_HAS_SKIN_TONE | SPECIES_FLAG_HAS_EYE_COLOUR | SPECIES_FLAG_HAS_HAIR_COLOUR | SPECIES_FLAG_HAS_LIPS \

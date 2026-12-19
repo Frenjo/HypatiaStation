@@ -11,8 +11,8 @@
 
 	var/primitive								// Lesser form, if any (ie. monkey for humans)
 	var/tail									// Name of tail image in species effects icon file.
-	var/language								// Default racial language, if any.
-	var/secondary_langs = list()				// The names of secondary languages that are available to this species.
+	var/language								// Typepath of the default racial language, if any.
+	var/secondary_langs = list()				// Typepaths of secondary languages that are available to this species.
 
 	var/hud_type = /decl/hud_data/human			// The layout of the HUD.
 	var/slowdown = 0

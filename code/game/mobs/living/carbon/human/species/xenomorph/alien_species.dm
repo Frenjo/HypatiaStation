@@ -2,7 +2,7 @@
 //Stand-in until this is made more lore-friendly.
 /decl/species/xenos
 	name = "Xenomorph"
-	language = "Hivemind"
+	language = /decl/language/xenos
 
 	unarmed_attacks = list(
 		/decl/unarmed_attack/claws/strong,

@@ -376,13 +376,12 @@
 
 	new_character.lastarea = GET_AREA(src)
 
-	var/datum/language/chosen_language
-	if(client.prefs.secondary_language)
-		chosen_language = GLOBL.all_languages["[client.prefs.secondary_language]"]
-	if(chosen_language)
+	var/language_type = GLOBL.all_languages[client.prefs.secondary_language]
+	if(isnotnull(language_type))
+		var/decl/language/chosen_language = GET_DECL_INSTANCE(language_type)
 		if(is_alien_whitelisted(src, client.prefs.secondary_language) || !CONFIG_GET(/decl/configuration_entry/usealienwhitelist) \
-		|| !HAS_LANGUAGE_FLAGS(chosen_language, LANGUAGE_FLAG_WHITELISTED) || (new_character.species && (chosen_language.name in new_character.species.secondary_langs)))
-			new_character.add_language("[client.prefs.secondary_language]")
+		|| !HAS_LANGUAGE_FLAGS(chosen_language, LANGUAGE_FLAG_WHITELISTED) || (new_character.species && (language_type in new_character.species.secondary_langs)))
+			new_character.add_language(language_type)
 
 	if(global.PCticker.random_players)
 		new_character.gender = pick(MALE, FEMALE)
@@ -424,8 +423,8 @@
 	CLOSE_BROWSER(src, "window=latechoices") //closes late choices window
 	CLOSE_BROWSER(src, "window=playersetup") //closes the player setup window
 
-/mob/dead/new_player/hear_say(message, verbage = "says", datum/language/language = null, alt_name = "", italics = 0, mob/speaker = null)
+/mob/dead/new_player/hear_say(message, verbage = "says", decl/language/language = null, alt_name = "", italics = 0, mob/speaker = null)
 	return
 
-/mob/dead/new_player/hear_radio(message, verbage = "says", datum/language/language = null, part_a, part_b, mob/speaker = null, hard_to_hear = 0)
+/mob/dead/new_player/hear_radio(message, verbage = "says", decl/language/language = null, part_a, part_b, mob/speaker = null, hard_to_hear = 0)
 	return

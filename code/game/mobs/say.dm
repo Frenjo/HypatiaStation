@@ -67,19 +67,11 @@
 		else if(M.stat == DEAD && (M.client.prefs.toggles & CHAT_DEAD)) // Show the message to regular ghosts with deadchat toggled on.
 			M.show_message("[chat_tag] [rendered]", 2) //Takes into account blindness and such.
 
-/mob/proc/say_understands_language(mob/other, datum/language/speaking = null)
+/mob/proc/say_understands_language(mob/other, decl/language/speaking = null)
 	if(isnotnull(speaking)) // Language check.
-		var/understood = FALSE
-		for_no_type_check(var/datum/language/L, languages)
-			if(speaking.name == L.name)
-				understood = TRUE
-				break
-		if(understood || universal_speak)
-			return TRUE
-		else
-			return FALSE
+		return universal_speak || (speaking in languages)
 
-/mob/proc/say_understands(mob/other, datum/language/speaking = null)
+/mob/proc/say_understands(mob/other, decl/language/speaking = null)
 	if(stat == DEAD) //Dead
 		return TRUE
 
@@ -100,17 +92,14 @@
 		return FALSE
 
 	//Language check.
-	for_no_type_check(var/datum/language/L, languages)
-		if(speaking.name == L.name)
-			if(HAS_LANGUAGE_FLAGS(L, LANGUAGE_FLAG_NONVERBAL))
-				if((sdisabilities & BLIND || blinded || stat) || !(other in view(src)))
-					return FALSE
+	if(!(speaking in languages))
+		return FALSE
+	if(HAS_LANGUAGE_FLAGS(speaking, LANGUAGE_FLAG_NONVERBAL))
+		if((sdisabilities & BLIND || blinded || stat) || !(other in view(src)))
+			return FALSE
+	return TRUE
 
-			return TRUE
-
-	return FALSE
-
-/mob/proc/say_quote(text, datum/language/speaking)
+/mob/proc/say_quote(text, decl/language/speaking)
 	if(!text)
 		return "says, \"...\"";	//not the best solution, but it will stop a large number of runtimes. The cause is somewhere in the Tcomms code
 		//tcomms code is still runtiming somewhere here
@@ -173,7 +162,10 @@
 /mob/proc/parse_language(message)
 	if(length(message) >= 2)
 		var/language_prefix = lowertext(copytext(message, 1, 3))
-		var/datum/language/L = GLOBL.all_languages[GLOBL.language_keys[language_prefix]]
+		var/language_type = GLOBL.language_keys[language_prefix]
+		if(isnull(language_type))
+			return null
+		var/decl/language/L = GET_DECL_INSTANCE(language_type)
 		if(can_speak(L))
 			return L
 	return null

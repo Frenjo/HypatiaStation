@@ -59,13 +59,12 @@
 		var/datum/job/J = new path()
 		GLOBL.all_jobs[J.title] = J
 
-// Languages - Initialises all /datum/language and language keys into lists.
+// Languages - Initialises all /decl/language and adds their typepaths into lists, indexed by name and by key.
 /hook/global_init/proc/init_languages()
 	. = TRUE
-	for(var/path in subtypesof(/datum/language))
-		var/datum/language/L = new path()
-		GLOBL.all_languages[L.name] = L
-		GLOBL.language_keys["[LANGUAGE_PREFIX_KEY][lowertext(L.key)]"] = L.name
+	for_no_type_check(var/decl/language/L, GET_DECL_SUBTYPE_INSTANCES(/decl/language))
+		GLOBL.all_languages[L.name] = L.type
+		GLOBL.language_keys["[LANGUAGE_PREFIX_KEY][lowertext(L.key)]"] = L.type
 
 // Species - Initialises all /decl/species and adds their typepaths into a list, indexed by name.
 /hook/global_init/proc/init_species()

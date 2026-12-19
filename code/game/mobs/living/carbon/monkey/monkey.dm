@@ -84,19 +84,19 @@
 	..()
 	dna.mutantrace = "lizard"
 	greaterform = /decl/species/soghun
-	add_language("Sinta'unathi")
+	add_language(/decl/language/soghun)
 
 /mob/living/carbon/monkey/skrell/New()
 	..()
 	dna.mutantrace = "skrell"
 	greaterform = /decl/species/skrell
-	add_language("Skrellian")
+	add_language(/decl/language/skrell)
 
 /mob/living/carbon/monkey/tajara/New()
 	..()
 	dna.mutantrace = "tajaran"
 	greaterform = /decl/species/tajaran
-	add_language("Siik'tajr")
+	add_language(/decl/language/tajaran_sign)
 
 /mob/living/carbon/monkey/diona/New()
 	..()
@@ -104,7 +104,7 @@
 	gender = NEUTER
 	dna.mutantrace = "plant"
 	greaterform = /decl/species/diona
-	add_language("Rootspeak")
+	add_language(/decl/language/diona)
 
 /mob/living/carbon/monkey/movement_delay()
 	. = ..()
@@ -373,7 +373,7 @@
 		return 0
 	return 1
 
-/mob/living/carbon/monkey/say(message, datum/language/speaking = null, verbage = "says", alt_name = "", italics = 0, message_range = world.view, list/used_radios = list())
+/mob/living/carbon/monkey/say(message, decl/language/speaking = null, verbage = "says", alt_name = "", italics = 0, message_range = world.view, list/used_radios = list())
 	if(stat)
 		return
 

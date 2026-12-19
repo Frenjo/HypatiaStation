@@ -12,7 +12,7 @@
 #define IS_ROBOT 2
 #define IS_PAI 3
 
-/mob/living/silicon/say_understands(other, datum/language/speaking = null)
+/mob/living/silicon/say_understands(other, decl/language/speaking = null)
 	// These only pertain to common. Languages are handled by mob/say_understands()
 	if(isnull(speaking))
 		if(ishuman(other))
@@ -70,7 +70,7 @@
 			message = trim(copytext_char(message, 3))
 
 	//parse language key and consume it
-	var/datum/language/speaking = parse_language(message)
+	var/decl/language/speaking = parse_language(message)
 	if(isnotnull(speaking))
 		verbage = speaking.speech_verb
 		message = copytext(message, 3)

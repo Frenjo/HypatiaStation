@@ -2,7 +2,7 @@
 	name = "Vox"
 	icobase = 'icons/mob/human_races/r_vox.dmi'
 	deform = 'icons/mob/human_races/r_def_vox.dmi'
-	language = "Vox-Pidgin"
+	language = /decl/language/vox
 
 	unarmed_attacks = list(
 		/decl/unarmed_attack/claws/strong,
@@ -35,7 +35,7 @@
 	name = "Vox Armalis"
 	icobase = 'icons/mob/human_races/r_armalis.dmi'
 	deform = 'icons/mob/human_races/r_armalis.dmi'
-	language = "Vox-pidgin"
+	language = /decl/language/vox
 
 	heat_level_1 = 2000
 	heat_level_2 = 3000

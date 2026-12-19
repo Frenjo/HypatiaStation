@@ -75,7 +75,7 @@
 	gender = NEUTER
 	dna.mutantrace = "plant"
 	greaterform = /decl/species/diona
-	add_language("Rootspeak")
+	add_language(/decl/language/diona)
 	src.verbs += /mob/living/carbon/monkey/diona/proc/merge
 
 //Verbs after this point.
@@ -156,8 +156,8 @@
 		forceMove(L.loc)
 		qdel(L)
 
-	for(var/datum/language/L in languages)
-		adult.add_language(L.name)
+	for_no_type_check(var/decl/language/L, languages)
+		adult.add_language(L.type)
 	adult.regenerate_icons()
 
 	adult.name = "diona ([rand(100,999)])"
@@ -192,7 +192,7 @@
 
 	src.visible_message("\red [src] flicks out a feeler and neatly steals a sample of [M]'s blood.","\red You flick out a feeler and neatly steal a sample of [M]'s blood.")
 	donors += M.real_name
-	for(var/datum/language/L in M.languages)
+	for_no_type_check(var/decl/language/L, M.languages)
 		languages += L
 
 	spawn(25)
@@ -211,7 +211,7 @@
 	else
 		to_chat(src, SPAN_ALIUM("The blood seeps into your small form, and you draw out the echoes of memories and personality from it, working them into your budding mind."))
 
-/mob/living/carbon/monkey/diona/say_understands(mob/other, datum/language/speaking = null)
+/mob/living/carbon/monkey/diona/say_understands(mob/other, decl/language/speaking = null)
 	if(ishuman(other) && !speaking)
 		if(length(languages) >= 2) // They have sucked down some blood.
 			return TRUE
@@ -231,12 +231,12 @@
 	if(stat == DEAD)
 		return say_dead(message)
 
-	var/datum/language/speaking = null
+	var/decl/language/speaking = null
 
 	if(length(message) >= 2)
 		var/channel_prefix = copytext(message, 1, 3)
 		if(length(languages))
-			for(var/datum/language/L in languages)
+			for_no_type_check(var/decl/language/L, languages)
 				if(lowertext(channel_prefix) == "[LANGUAGE_PREFIX_KEY][L.key]")
 					verbage = L.speech_verb
 					speaking = L

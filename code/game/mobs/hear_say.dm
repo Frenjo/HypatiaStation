@@ -1,5 +1,5 @@
 // At minimum every mob has a hear_say proc.
-/mob/proc/hear_say(message, verbage = "says", datum/language/language = null, alt_name = "", italics = 0, mob/speaker = null)
+/mob/proc/hear_say(message, verbage = "says", decl/language/language = null, alt_name = "", italics = 0, mob/speaker = null)
 	if(!client)
 		return
 
@@ -46,7 +46,7 @@
 		to_chat(src, "<span class='game say'><span class='name'>[speaker_name]</span>[alt_name] [track][verbage], <span class='message'><span class='[style]'>\"[message]\"</span></span></span>")
 
 
-/mob/proc/hear_radio(message, verbage = "says", datum/language/language = null, part_a, part_b, mob/speaker = null, hard_to_hear = 0, vname = "")
+/mob/proc/hear_radio(message, verbage = "says", decl/language/language = null, part_a, part_b, mob/speaker = null, hard_to_hear = 0, vname = "")
 	if(!client)
 		return
 

@@ -20,7 +20,7 @@
 	var/time_of_birth
 	var/co2overloadtime = null
 	var/temperature_resistance = T0C+75
-	var/language
+	var/language // Typepath of the language it knows from birth, if any.
 
 /mob/living/carbon/alien/New()
 	. = ..()

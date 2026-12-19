@@ -33,8 +33,8 @@
 	. = ..()
 	name = "[initial(name)] ([rand(1, 1000)])"
 	real_name = name
-	add_language("Cult")
-	add_language("Occult")
+	add_language(/decl/language/cult)
+	add_language(/decl/language/occult)
 	for(var/spell in construct_spells)
 		spell_list.Add(new spell(src))
 	updateicon()

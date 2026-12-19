@@ -2,7 +2,7 @@
 	name = "Obsedai"
 	icobase = 'icons/mob/human_races/r_obsedai.dmi'
 	deform = 'icons/mob/human_races/r_obsedai.dmi'
-	language = "Obsedaian"
+	language = /decl/language/obsedai
 
 	unarmed_attacks = list(
 		/decl/unarmed_attack/punch/verystrong

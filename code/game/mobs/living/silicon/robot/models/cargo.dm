@@ -30,7 +30,7 @@
 
 /obj/item/robot_model/cargo/add_languages(mob/living/silicon/robot/robby)
 	. = ..()
-	robby.add_language("Tradeband")
+	robby.add_language(/decl/language/trader)
 
 /obj/item/robot_model/cargo/respawn_consumable(mob/living/silicon/robot/robby)
 	. = ..()

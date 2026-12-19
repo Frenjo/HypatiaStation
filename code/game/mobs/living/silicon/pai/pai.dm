@@ -72,9 +72,9 @@
 	. = ..()
 
 	// Default languages without universal translator software.
-	add_language("Sol Common")
-	add_language("Tradeband")
-	add_language("Gutter")
+	add_language(/decl/language/human)
+	add_language(/decl/language/trader)
+	add_language(/decl/language/gutter)
 
 /mob/living/silicon/pai/Login()
 	. = ..()

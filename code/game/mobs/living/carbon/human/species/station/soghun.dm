@@ -3,7 +3,7 @@
 	name = "Soghun"
 	icobase = 'icons/mob/human_races/r_lizard.dmi'
 	deform = 'icons/mob/human_races/r_def_lizard.dmi'
-	language = "Sinta'unathi"
+	language = /decl/language/soghun
 	tail = "sogtail"
 
 	unarmed_attacks = list(

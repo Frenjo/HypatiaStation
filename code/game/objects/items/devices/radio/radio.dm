@@ -208,7 +208,7 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 	qdel(A)
 	return
 
-/obj/item/radio/talk_into(mob/living/M, message, channel, verbage = "says", datum/language/speaking = null)
+/obj/item/radio/talk_into(mob/living/M, message, channel, verbage = "says", decl/language/speaking = null)
 	if(!on)
 		return // the device has to be on
 	// Fix for permacell radios, but kinda eh about actually fixing them.
@@ -592,7 +592,7 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 					else
 						R.show_message(rendered, 2)
 
-/obj/item/radio/hear_talk(mob/M, msg, verbage = "says", datum/language/speaking = null)
+/obj/item/radio/hear_talk(mob/M, msg, verbage = "says", decl/language/speaking = null)
 	if(broadcasting)
 		if(get_dist(src, M) <= canhear_range)
 			talk_into(M, msg, null, verbage, speaking)

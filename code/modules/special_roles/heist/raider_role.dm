@@ -102,7 +102,7 @@
 	register_cortical_stack(vox)
 	vox.languages = list() // Removing language from chargen.
 	vox.flavor_text = ""
-	vox.add_language("Vox-Pidgin")
+	vox.add_language(/decl/language/vox)
 	vox.h_style = "Short Vox Quills"
 	vox.f_style = "Shaved"
 	for(var/datum/organ/external/limb in vox.organs)

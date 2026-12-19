@@ -35,8 +35,8 @@
 	for (var/obj/item/W in src.contents)
 		src.drop_from_inventory(W)
 
-	for(var/datum/language/L in languages)
-		adult.add_language(L.name)
+	for_no_type_check(var/decl/language/L, languages)
+		adult.add_language(L.type)
 	qdel(src)
 
 /mob/living/carbon/alien/proc/update_progression()

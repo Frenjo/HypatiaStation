@@ -2,7 +2,7 @@
 	name = "Machine"
 	icobase = 'icons/mob/human_races/r_machine.dmi'
 	deform = 'icons/mob/human_races/r_machine.dmi'
-	language = "Binary Audio Language"
+	language = /decl/language/machine
 
 	unarmed_attacks = list(
 		/decl/unarmed_attack/punch/strong

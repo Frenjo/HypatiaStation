@@ -12,12 +12,12 @@
 	if(stat == DEAD)
 		return say_dead(message)
 
-	var/datum/language/speaking = null
+	var/decl/language/speaking = null
 
 	if(length(message) >= 2)
 		var/channel_prefix = copytext(message, 1 ,3)
 		if(length(languages))
-			for(var/datum/language/L in languages)
+			for_no_type_check(var/decl/language/L, languages)
 				if(lowertext(channel_prefix) == "[LANGUAGE_PREFIX_KEY][L.key]")
 					verb = L.speech_verb
 					speaking = L

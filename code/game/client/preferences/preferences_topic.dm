@@ -138,20 +138,18 @@
 					var/decl/species/S = GET_DECL_INSTANCE(species)
 
 					if(CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
-						for(var/L in GLOBL.all_languages)
-							var/datum/language/lang = GLOBL.all_languages[L]
-							if(!HAS_LANGUAGE_FLAGS(lang, LANGUAGE_FLAG_RESTRICTED) && (is_alien_whitelisted(user, L) \
-							|| !HAS_LANGUAGE_FLAGS(lang, LANGUAGE_FLAG_WHITELISTED) || (S && (L in S.secondary_langs))))
-								new_languages += lang
+						for_no_type_check(var/decl/language/L, GET_DECL_SUBTYPE_INSTANCES(/decl/language))
+							if(!HAS_LANGUAGE_FLAGS(L, LANGUAGE_FLAG_RESTRICTED) && (is_alien_whitelisted(user, L.name) \
+							|| !HAS_LANGUAGE_FLAGS(L, LANGUAGE_FLAG_WHITELISTED) || (S && (L.type in S.secondary_langs))))
+								new_languages += L.name
 								languages_available = 1
 
 						if(!(languages_available))
 							alert(user, "There are not currently any available secondary languages.")
 					else
-						for(var/L in GLOBL.all_languages)
-							var/datum/language/lang = GLOBL.all_languages[L]
-							if(!HAS_LANGUAGE_FLAGS(lang, LANGUAGE_FLAG_RESTRICTED))
-								new_languages += lang.name
+						for_no_type_check(var/decl/language/L, GET_DECL_SUBTYPE_INSTANCES(/decl/language))
+							if(!HAS_LANGUAGE_FLAGS(L, LANGUAGE_FLAG_RESTRICTED))
+								new_languages += L.name
 
 					secondary_language = input("Please select a secondary language", "Character Generation", null) in new_languages
 

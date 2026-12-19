@@ -34,7 +34,7 @@
 			message = copytext_char(message, 3)
 
 	//parse the language code and consume it
-	var/datum/language/speaking = parse_language(message)
+	var/decl/language/speaking = parse_language(message)
 	if(speaking)
 		verbage = speaking.speech_verb
 		message = copytext(message,3)
@@ -135,7 +135,7 @@
 
 	..(message, speaking, verbage, alt_name, italics, message_range, used_radios)
 
-/mob/living/carbon/human/say_understands(mob/other, datum/language/speaking = null)
+/mob/living/carbon/human/say_understands(mob/other, decl/language/speaking = null)
 	if(has_brain_worms()) // Brain worms translate everything. Even mice and alien speak.
 		return TRUE
 

@@ -145,8 +145,8 @@
 
 	H.set_species(R.dna.species)
 
-	//for(var/datum/language/L in languages)
-	//	H.add_language(L.name)
+	//for_no_type_check(var/decl/language/L, languages)
+	//	H.add_language(L.type)
 	H.suiciding = 0
 	src.attempting = 0
 	return 1

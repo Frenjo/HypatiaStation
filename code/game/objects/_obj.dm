@@ -115,7 +115,7 @@
 /obj/proc/hide(h)
 	return
 
-/obj/proc/hear_talk(mob/speaker, message, verbage, datum/language/speaking, alt_name, italics)
+/obj/proc/hear_talk(mob/speaker, message, verbage, decl/language/speaking, alt_name, italics)
 /*
 	var/mob/mo = locate(/mob) in src
 	if(mo)

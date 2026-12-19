@@ -1,9 +1,9 @@
 /*
- * Datum based languages.
+ * Decl based languages.
  *
  * Easily editable and modular.
  */
-/datum/language
+/decl/language
 	var/name = "an unknown language"	// Fluff name of language if any.
 	var/desc = "A language."			// Short description for 'Check Languages'.
 	var/speech_verb = "says"			// 'says', 'hisses', 'farts'.
@@ -14,7 +14,7 @@
 	var/flags
 	var/native							// If set, non-native speakers will have trouble speaking.
 
-/datum/language/proc/broadcast(mob/living/speaker, message, speaker_mask)
+/decl/language/proc/broadcast(mob/living/speaker, message, speaker_mask)
 	log_say("[key_name(speaker)] : ([name]) [message]")
 
 	for_no_type_check(var/mob/player, GLOBL.player_list)

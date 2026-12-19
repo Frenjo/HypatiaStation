@@ -73,7 +73,7 @@
 
 /obj/item/robot_model/drone/add_languages(mob/living/silicon/robot/robby)
 	. = ..()
-	robby.remove_language("Robot Talk")
-	robby.add_language("Robot Talk", FALSE)
-	robby.remove_language("Drone Talk")
-	robby.add_language("Drone Talk")
+	robby.remove_language(/decl/language/binary)
+	robby.add_language(/decl/language/binary, FALSE)
+	robby.remove_language(/decl/language/binary/drone)
+	robby.add_language(/decl/language/binary/drone)

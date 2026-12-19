@@ -81,20 +81,20 @@
 		add_ai_verbs()
 
 	// Languages
-	add_language("Robot Talk")
-	add_language("Drone Talk", FALSE)
+	add_language(/decl/language/binary)
+	add_language(/decl/language/binary/drone, FALSE)
 
-	add_language("Sol Common", FALSE)
-	add_language("Sinta'unathi", FALSE)
-	add_language("Siik'maas", FALSE)
-	add_language("Siik'tajr", FALSE)
-	add_language("Skrellian", FALSE)
-	add_language("Rootspeak", FALSE)
-	add_language("Obsedaian", FALSE)
-	add_language("Plasmalin", FALSE)
-	add_language("Binary Audio Language")
-	add_language("Tradeband")
-	add_language("Gutter", FALSE)
+	add_language(/decl/language/human, FALSE)
+	add_language(/decl/language/soghun, FALSE)
+	add_language(/decl/language/tajaran, FALSE)
+	add_language(/decl/language/tajaran_sign, FALSE)
+	add_language(/decl/language/skrell, FALSE)
+	add_language(/decl/language/diona, FALSE)
+	add_language(/decl/language/obsedai, FALSE)
+	add_language(/decl/language/plasmalin, FALSE)
+	add_language(/decl/language/machine)
+	add_language(/decl/language/trader)
+	add_language(/decl/language/gutter, FALSE)
 
 	if(!safety) // Only used by AIize() to successfully spawn an AI.
 		if(isnull(B)) // If there is no player/brain inside.
