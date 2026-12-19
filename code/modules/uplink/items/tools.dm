@@ -7,7 +7,7 @@
 
 /decl/hierarchy/uplink_item/tools/toolbox
 	name = "Fully Loaded Toolbox"
-	path = /obj/item/storage/toolbox/syndicate
+	path = /obj/item/toolbox/syndicate
 	cost = 1
 	stat_code = "ST"
 

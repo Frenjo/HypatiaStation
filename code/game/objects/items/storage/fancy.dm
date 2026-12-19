@@ -188,7 +188,7 @@
 		/obj/item/reagent_holder/glass/beaker/vial = 6
 	)
 
-/obj/item/storage/lockbox/vials
+/obj/item/lockbox/vials
 	name = "secure vial storage box"
 	desc = "A locked box for keeping things away from children."
 	icon = 'icons/obj/items/vialbox.dmi'
@@ -197,7 +197,7 @@
 	storage_type = /datum/storage/lockbox/vials
 	req_access = list(ACCESS_VIROLOGY)
 
-/obj/item/storage/lockbox/vials/update_icon()
+/obj/item/lockbox/vials/update_icon()
 	icon_state = "vialbox[length(contents)]"
 	cut_overlays()
 	if(!broken)
@@ -207,6 +207,6 @@
 	else
 		add_overlay("ledb")
 
-/obj/item/storage/lockbox/vials/attackby(obj/item/W, mob/user)
+/obj/item/lockbox/vials/attackby(obj/item/W, mob/user)
 	. = ..()
 	update_icon()

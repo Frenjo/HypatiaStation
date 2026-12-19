@@ -130,7 +130,7 @@
 "cz" = (/turf/open/floor{icon_state = "stage_bleft"; tag = "icon-stage_bleft"},/area/away_mission/wwgov)
 "cA" = (/obj/effect/decal/cleanable/blood/splatter,/turf/open/floor/wood,/area/away_mission/wwmines)
 "cB" = (/obj/effect/mine/plasma,/obj/item/ammo_magazine/a12mm,/turf/open/floor/plating/metal/ironsand{icon_state = "ironsand1"; tag = "icon-ironsand1"},/area/away_mission/wwmines)
-"cC" = (/obj/structure/table/woodentable,/obj/item/storage/toolbox/electrical,/turf/open/floor/wood,/area/away_mission/wwgov)
+"cC" = (/obj/structure/table/woodentable,/obj/item/toolbox/electrical,/turf/open/floor/wood,/area/away_mission/wwgov)
 "cD" = (/obj/structure/table/woodentable,/obj/item/clothing/gloves/yellow,/obj/item/multitool,/turf/open/floor/wood,/area/away_mission/wwgov)
 "cE" = (/obj/structure/stool/bed/chair/wood/normal{dir = 4},/turf/open/floor/wood,/area/away_mission/wwgov)
 "cF" = (/obj/structure/table/woodentable,/turf/open/floor/wood,/area/away_mission/wwgov)

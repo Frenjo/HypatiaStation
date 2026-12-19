@@ -474,7 +474,7 @@
 #include "code\game\datums\storage\lockbox.dm"
 #include "code\game\datums\storage\photo_album.dm"
 #include "code\game\datums\storage\pill_bottle.dm"
-#include "code\game\datums\storage\pneumatic.dm"
+#include "code\game\datums\storage\pneumatic_cannon.dm"
 #include "code\game\datums\storage\pockets.dm"
 #include "code\game\datums\storage\safe.dm"
 #include "code\game\datums\storage\sheet_snatcher.dm"

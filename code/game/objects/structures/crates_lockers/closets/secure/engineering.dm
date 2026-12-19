@@ -12,7 +12,7 @@
 	icon_off = "secureengoff"
 
 	starts_with = list(
-		/obj/item/storage/toolbox/mechanical,
+		/obj/item/toolbox/mechanical,
 		/obj/item/radio/headset/engi,
 		/obj/item/clothing/suit/storage/hazardvest,
 		/obj/item/clothing/mask/gas,
@@ -54,7 +54,7 @@
 		/obj/item/clothing/shoes/brown,
 		/obj/item/cartridge/ce,
 		/obj/item/radio/headset/heads/ce,
-		/obj/item/storage/toolbox/mechanical,
+		/obj/item/toolbox/mechanical,
 		/obj/item/clothing/suit/storage/hazardvest,
 		/obj/item/clothing/mask/gas,
 		/obj/item/multitool,
@@ -89,9 +89,9 @@
 	starts_with = list(
 		/obj/item/clothing/gloves/yellow,
 		/obj/item/clothing/gloves/yellow,
-		/obj/item/storage/toolbox/electrical,
-		/obj/item/storage/toolbox/electrical,
-		/obj/item/storage/toolbox/electrical,
+		/obj/item/toolbox/electrical,
+		/obj/item/toolbox/electrical,
+		/obj/item/toolbox/electrical,
 		/obj/item/module/power_control,
 		/obj/item/module/power_control,
 		/obj/item/module/power_control,

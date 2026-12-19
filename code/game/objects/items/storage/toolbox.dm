@@ -1,4 +1,4 @@
-/obj/item/storage/toolbox
+/obj/item/toolbox
 	name = "toolbox"
 	desc = "Danger. Very robust."
 	icon = 'icons/obj/storage/toolbox.dmi'
@@ -13,13 +13,15 @@
 	origin_tech = alist(/decl/tech/combat = 1)
 	attack_verb = list("robusted")
 
-/obj/item/storage/toolbox/New()
+	storage_type = /datum/storage
+
+/obj/item/toolbox/New()
 	. = ..()
-	if(type == /obj/item/storage/toolbox)
+	if(type == /obj/item/toolbox)
 		to_world("BAD: [src] ([type]) spawned at [x] [y] [z]")
 		qdel(src)
 
-/obj/item/storage/toolbox/emergency
+/obj/item/toolbox/emergency
 	name = "emergency toolbox"
 	icon_state = "red"
 	item_state = "toolbox_red"
@@ -30,14 +32,14 @@
 		/obj/item/radio
 	)
 
-/obj/item/storage/toolbox/emergency/New()
+/obj/item/toolbox/emergency/New()
 	if(prob(50))
 		starts_with.Add(/obj/item/flashlight)
 	else
 		starts_with.Add(/obj/item/flashlight/flare)
 	. = ..()
 
-/obj/item/storage/toolbox/mechanical
+/obj/item/toolbox/mechanical
 	name = "mechanical toolbox"
 	icon_state = "blue"
 	item_state = "toolbox_blue"
@@ -51,7 +53,7 @@
 		/obj/item/wirecutters
 	)
 
-/obj/item/storage/toolbox/electrical
+/obj/item/toolbox/electrical
 	name = "electrical toolbox"
 	icon_state = "yellow"
 	item_state = "toolbox_yellow"
@@ -63,7 +65,7 @@
 		/obj/item/crowbar
 	)
 
-/obj/item/storage/toolbox/electrical/New()
+/obj/item/toolbox/electrical/New()
 	var/color = pick("red", "yellow", "green", "blue", "pink", "orange", "cyan", "white")
 	new /obj/item/stack/cable_coil(src, 30, color)
 	new /obj/item/stack/cable_coil(src, 30, color)
@@ -73,7 +75,7 @@
 		new /obj/item/stack/cable_coil(src, 30, color)
 	. = ..()
 
-/obj/item/storage/toolbox/syndicate
+/obj/item/toolbox/syndicate
 	name = "suspicious looking toolbox"
 	icon_state = "syndicate"
 	item_state = "toolbox_syndi"
@@ -89,7 +91,7 @@
 		/obj/item/multitool
 	)
 
-/obj/item/storage/toolbox/syndicate/New()
+/obj/item/toolbox/syndicate/New()
 	var/color = pick("red", "yellow", "green", "blue", "pink", "orange", "cyan", "white")
 	new /obj/item/stack/cable_coil(src, 30, color)
 	. = ..()

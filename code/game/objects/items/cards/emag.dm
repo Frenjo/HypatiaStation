@@ -16,8 +16,8 @@
 	// List of devices that cost a use to emag.
 	// TODO: Gradually convert these to use attack_emag and remove them from the list as they're converted.
 	var/static/list/devices = list(
-		/obj/item/storage/lockbox,
-		/obj/item/storage/secure,
+		/obj/item/lockbox,
+		/obj/item/secure_storage,
 		/obj/item/eftpos,
 		/obj/structure/closet/crate/secure,
 		/obj/structure/closet/secure,

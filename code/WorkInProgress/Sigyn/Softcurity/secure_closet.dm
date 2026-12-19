@@ -70,7 +70,7 @@
 		new /obj/item/storage/satchel_sec(src)
 		new /obj/item/cartridge/hos(src)
 		new /obj/item/radio/headset/heads/hos(src)
-		new /obj/item/storage/lockbox/loyalty(src)
+		new /obj/item/lockbox/loyalty(src)
 		new /obj/item/storage/flashbang_kit(src)
 		new /obj/item/belt/security(src)
 		new /obj/item/flash(src)
@@ -205,7 +205,7 @@
 		new /obj/item/pen (src)
 		new /obj/item/clothing/suit/judgerobe (src)
 		new /obj/item/clothing/head/powdered_wig (src)
-		new /obj/item/storage/briefcase(src)
+		new /obj/item/briefcase(src)
 		return
 
 /obj/structure/closet/secure/wall

@@ -81,9 +81,9 @@
 	icon_state = "toolbox"
 
 	possible_items = list(
-		/obj/item/storage/toolbox/mechanical = 3,
-		/obj/item/storage/toolbox/electrical = 3,
-		/obj/item/storage/toolbox/emergency = 1
+		/obj/item/toolbox/mechanical = 3,
+		/obj/item/toolbox/electrical = 3,
+		/obj/item/toolbox/emergency = 1
 	)
 
 // Tech Supply

@@ -126,7 +126,7 @@ Stealth and Camouflage Items;
 Whitespace:Seperator;
 Devices and Tools;
 /obj/item/card/emag:3:Cryptographic Sequencer;
-/obj/item/storage/toolbox/syndicate:1:Fully Loaded Toolbox;
+/obj/item/toolbox/syndicate:1:Fully Loaded Toolbox;
 /obj/item/box/syndie_kit/space:3:Space Suit;
 /obj/item/clothing/glasses/thermal/syndi:3:Thermal Imaging Glasses;
 /obj/item/encryptionkey/binary:3:Binary Translator Key;

@@ -1,5 +1,5 @@
 //This file was auto-corrected by findeclaration.exe on 25.5.2012 20:42:32
-/obj/item/storage/lockbox
+/obj/item/lockbox
 	name = "lockbox"
 	desc = "A locked box."
 	icon = 'icons/obj/storage/lockbox.dmi'
@@ -15,7 +15,7 @@
 	var/icon_closed = "lockbox"
 	var/icon_broken = "lockbox+b"
 
-/obj/item/storage/lockbox/attackby(obj/item/W, mob/user)
+/obj/item/lockbox/attackby(obj/item/W, mob/user)
 	if (istype(W, /obj/item/card/id))
 		if(broken)
 			to_chat(user, SPAN_WARNING("It appears to be broken."))
@@ -54,11 +54,11 @@
 	return
 
 // Mindshield implants
-/obj/item/storage/lockbox/mindshield
+/obj/item/lockbox/mindshield
 	name = "lockbox of mindshield implants"
 	req_access = list(ACCESS_SECURITY)
 
-/obj/item/storage/lockbox/mindshield/New()
+/obj/item/lockbox/mindshield/New()
 	. = ..()
 	new /obj/item/implantcase/mindshield(src)
 	new /obj/item/implantcase/mindshield(src)
@@ -66,11 +66,11 @@
 	new /obj/item/implanter/mindshield(src)
 
 // Loyalty implants
-/obj/item/storage/lockbox/loyalty
+/obj/item/lockbox/loyalty
 	name = "lockbox of loyalty implants"
 	req_access = list(ACCESS_SECURITY)
 
-/obj/item/storage/lockbox/loyalty/New()
+/obj/item/lockbox/loyalty/New()
 	. = ..()
 	new /obj/item/implantcase/loyalty(src)
 	new /obj/item/implantcase/loyalty(src)
@@ -78,11 +78,11 @@
 	new /obj/item/implanter/loyalty(src)
 
 // Clusterbangs
-/obj/item/storage/lockbox/clusterbang
+/obj/item/lockbox/clusterbang
 	name = "lockbox of clusterbangs"
 	desc = "You have a bad feeling about opening this."
 	req_access = list(ACCESS_SECURITY)
 
-/obj/item/storage/lockbox/clusterbang/New()
+/obj/item/lockbox/clusterbang/New()
 	. = ..()
 	new /obj/item/grenade/flashbang/clusterbang(src)

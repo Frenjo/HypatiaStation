@@ -71,14 +71,14 @@
 /**************
 * photo album *
 **************/
-/obj/item/storage/photo_album
+/obj/item/photo_album
 	name = "Photo album"
 	icon = 'icons/obj/items.dmi'
 	icon_state = "album"
 	item_state = "briefcase"
 	storage_type = /datum/storage/photo_album
 
-/obj/item/storage/photo_album/MouseDrop(obj/over_object)
+/obj/item/photo_album/MouseDrop(obj/over_object)
 	if((ishuman(usr) || IS_GAME_MODE(/datum/game_mode/monkey)))
 		var/mob/M = usr
 		if(!(istype(over_object, /atom/movable/screen)))

@@ -4,12 +4,6 @@
 // Do not remove this functionality without good reason, cough reagent_containers cough.
 // -Sayu
 
-/obj/item/storage
-	name = "storage"
-	icon = 'icons/obj/storage/storage.dmi'
-
-	storage_type = /datum/storage
-
 // Returns this thing's storage, if it can hold items.
 /atom/proc/get_storage()
 	RETURN_TYPE(/datum/storage)

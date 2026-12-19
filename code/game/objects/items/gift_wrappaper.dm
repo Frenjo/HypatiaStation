@@ -69,7 +69,7 @@
 	var/gift_type = pick( \
 		/obj/item/sord, \
 		/obj/item/wallet, \
-		/obj/item/storage/photo_album, \
+		/obj/item/photo_album, \
 		/obj/item/box/snappops, \
 		/obj/item/fancy/crayons, \
 		/obj/item/backpack/holding, \

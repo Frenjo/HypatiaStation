@@ -106,7 +106,7 @@
 		/obj/item/wardrobe/lawyer,
 		/obj/item/pda/lawyer,
 		/obj/item/detective_scanner,
-		/obj/item/storage/briefcase
+		/obj/item/briefcase
 	)
 
 /obj/structure/closet/secure/lawyer_personal/New()

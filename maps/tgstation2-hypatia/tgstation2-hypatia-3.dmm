@@ -1108,7 +1108,7 @@
 /area/space)
 "rm" = (
 /obj/structure/rack,
-/obj/item/storage/toolbox/mechanical,
+/obj/item/toolbox/mechanical,
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
 "rq" = (
@@ -2053,7 +2053,7 @@
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
 "BP" = (
-/obj/item/storage/toolbox/electrical{
+/obj/item/toolbox/electrical{
 	pixel_x = 1;
 	pixel_y = -1
 	},
@@ -2375,7 +2375,7 @@
 /area/external/tcomsat/computer)
 "GC" = (
 /obj/structure/rack,
-/obj/item/storage/toolbox/syndicate,
+/obj/item/toolbox/syndicate,
 /turf/open/floor/shuttle/white,
 /area/external/abandoned/ship)
 "GJ" = (

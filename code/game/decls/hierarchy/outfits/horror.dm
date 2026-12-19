@@ -72,7 +72,7 @@
 	r_pocket = /obj/item/cloaking_device
 	l_pocket = /obj/item/melee/energy/sword
 
-	l_hand = /obj/item/storage/secure/briefcase
+	l_hand = /obj/item/secure_storage/briefcase
 
 	id_slot = SLOT_ID_ID_STORE
 	id_type = /obj/item/card/id/syndicate/station_access
@@ -82,7 +82,7 @@
 
 /decl/hierarchy/outfit/assassin/post_equip(mob/living/carbon/human/user)
 	. = ..()
-	var/obj/item/storage/secure/briefcase/case = locate(/obj/item/storage/secure/briefcase) in user
+	var/obj/item/secure_storage/briefcase/case = locate(/obj/item/secure_storage/briefcase) in user
 	if(isnotnull(case))
 		for(var/obj/item/item in case)
 			qdel(item)

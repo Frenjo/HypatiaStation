@@ -1,4 +1,4 @@
-/obj/item/storage/pneumatic
+/obj/item/pneumatic_cannon
 	name = "pneumatic cannon"
 	desc = "A large gas-powered cannon."
 	icon = 'icons/obj/weapons/gun.dmi'
@@ -9,7 +9,7 @@
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
 
-	storage_type = /datum/storage/pneumatic
+	storage_type = /datum/storage/pneumatic_cannon
 
 	var/obj/item/tank/tank = null							// Tank of gas for use in firing the cannon. This isn't kept inside so we don't accidentally fire it.
 	var/pressure_setting = 10								// Percentage of the gas in the tank used to fire the projectile.
@@ -21,11 +21,11 @@
 															// For reference, a fully pressurized oxy tank at 50% gas release firing a health
 															// analyser with a force_divisor of 10 hit with a damage multiplier of 3000+.
 
-/obj/item/storage/pneumatic/Destroy()
+/obj/item/pneumatic_cannon/Destroy()
 	QDEL_NULL(tank)
 	return ..()
 
-/obj/item/storage/pneumatic/verb/set_pressure() //set amount of tank pressure.
+/obj/item/pneumatic_cannon/verb/set_pressure() //set amount of tank pressure.
 	set category = null
 	set name = "Set Valve Pressure"
 
@@ -34,7 +34,7 @@
 		pressure_setting = N
 		to_chat(usr, "You dial the pressure valve to [pressure_setting]%.")
 
-/obj/item/storage/pneumatic/verb/eject_tank() //Remove the tank.
+/obj/item/pneumatic_cannon/verb/eject_tank() //Remove the tank.
 	set category = null
 	set name = "Eject Tank"
 
@@ -48,7 +48,7 @@
 	else
 		to_chat(usr, "There's no tank in [src].")
 
-/obj/item/storage/pneumatic/attackby(obj/item/W, mob/user)
+/obj/item/pneumatic_cannon/attackby(obj/item/W, mob/user)
 	if(isnull(tank) && istype(W, /obj/item/tank))
 		user.drop_item()
 		tank = W
@@ -63,7 +63,7 @@
 	else
 		. = ..()
 
-/obj/item/storage/pneumatic/get_examine_text(mob/user)
+/obj/item/pneumatic_cannon/get_examine_text(mob/user)
 	. = ..()
 	if(!in_range(src, user))
 		return
@@ -74,7 +74,7 @@
 	else
 		. += "Nothing is attached to the tank valve!"
 
-/obj/item/storage/pneumatic/afterattack(atom/target, mob/living/user, flag, params)
+/obj/item/pneumatic_cannon/afterattack(atom/target, mob/living/user, flag, params)
 	if(istype(target, /obj/item/backpack))
 		return
 
@@ -94,7 +94,7 @@
 		spawn(0)
 			Fire(target, user, params)
 
-/obj/item/storage/pneumatic/attack(mob/living/M, mob/living/user, def_zone)
+/obj/item/pneumatic_cannon/attack(mob/living/M, mob/living/user, def_zone)
 	if(length(contents) > 0)
 		if(user.a_intent == INTENT_HARM)
 			user.visible_message(SPAN_DANGER("\The [user] fires \the [src] point blank at [M]!"))
@@ -104,7 +104,7 @@
 			Fire(M, user)
 			return
 
-/obj/item/storage/pneumatic/proc/Fire(atom/target, mob/living/user, params, reflex = 0)
+/obj/item/pneumatic_cannon/proc/Fire(atom/target, mob/living/user, params, reflex = 0)
 	if(isnull(tank))
 		to_chat(user, "There is no gas tank in [src]!")
 		return 0

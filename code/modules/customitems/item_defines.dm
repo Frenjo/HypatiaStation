@@ -169,11 +169,13 @@
 	icon_state = "smallnotetext"
 	item_state = "smallnotetext"
 
-/obj/item/storage/fluff/maye_daye_1 //morrinn: Maye Day
+/obj/item/fluff/maye_daye_1 //morrinn: Maye Day
 	name = "pristine lunchbox"
 	desc = "A pristine stainless steel lunch box. The initials M.D. are engraved on the inside of the lid."
 	icon = 'icons/obj/custom_items.dmi'
 	icon_state = "maye_daye_1"
+	w_class = WEIGHT_CLASS_NORMAL
+	storage_type = /datum/storage
 
 /obj/item/reagent_holder/food/drinks/flask/fluff/william_hackett
 	name = "handmade flask"

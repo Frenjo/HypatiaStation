@@ -114,7 +114,7 @@ datum/hSB
 					//var/obj/hsb = new/obj/watertank
 					//hsb.forceMove(usr.loc)
 				if("hsbtoolbox")
-					var/obj/item/storage/hsb = new/obj/item/storage/toolbox/mechanical
+					var/obj/item/hsb = new/obj/item/toolbox/mechanical
 					for(var/obj/item/radio/T in hsb)
 						del(T)
 					new/obj/item/crowbar (hsb)

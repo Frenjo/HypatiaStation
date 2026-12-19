@@ -1,4 +1,4 @@
-/obj/item/storage/briefcase
+/obj/item/briefcase
 	name = "briefcase"
 	desc = "It's made of AUTHENTIC faux-leather and has a price-tag still attached. Its owner must be a real professional."
 	icon = 'icons/obj/storage/briefcase.dmi'
@@ -11,7 +11,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	storage_type = /datum/storage/briefcase
 
-/obj/item/storage/briefcase/attack(mob/living/M, mob/living/user)
+/obj/item/briefcase/attack(mob/living/M, mob/living/user)
 	//..()
 	if((MUTATION_CLUMSY in user.mutations) && prob(50))
 		to_chat(user, SPAN_WARNING("The [src] slips out of your hand and hits your head."))

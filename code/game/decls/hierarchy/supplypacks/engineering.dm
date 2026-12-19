@@ -18,8 +18,8 @@
 /decl/hierarchy/supply_pack/engineering/evacuation
 	name = "Emergency equipment"
 	contains = list(
-		/obj/item/storage/toolbox/emergency,
-		/obj/item/storage/toolbox/emergency,
+		/obj/item/toolbox/emergency,
+		/obj/item/toolbox/emergency,
 		/obj/item/clothing/suit/storage/hazardvest,
 		/obj/item/clothing/suit/storage/hazardvest,
 		/obj/item/tank/emergency/oxygen,
@@ -40,9 +40,9 @@
 /decl/hierarchy/supply_pack/engineering/inflatables
 	name = "Inflatable barriers"
 	contains = list(
-		/obj/item/storage/briefcase/inflatable,
-		/obj/item/storage/briefcase/inflatable,
-		/obj/item/storage/briefcase/inflatable
+		/obj/item/briefcase/inflatable,
+		/obj/item/briefcase/inflatable,
+		/obj/item/briefcase/inflatable
 	)
 	cost = 20
 	containertype = /obj/structure/closet/crate
@@ -62,8 +62,8 @@
 /decl/hierarchy/supply_pack/engineering/electrical
 	name = "Electrical maintenance crate"
 	contains = list(
-		/obj/item/storage/toolbox/electrical,
-		/obj/item/storage/toolbox/electrical,
+		/obj/item/toolbox/electrical,
+		/obj/item/toolbox/electrical,
 		/obj/item/clothing/gloves/yellow,
 		/obj/item/clothing/gloves/yellow,
 		/obj/item/cell,
@@ -213,7 +213,7 @@
 		/obj/item/assembly/prox_sensor,
 		/obj/item/assembly/prox_sensor,
 		/obj/item/assembly/prox_sensor,
-		/obj/item/storage/toolbox/electrical,
+		/obj/item/toolbox/electrical,
 		/obj/item/flash/synthetic,
 		/obj/item/flash/synthetic,
 		/obj/item/flash/synthetic,

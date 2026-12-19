@@ -257,14 +257,14 @@
 
 			//chance to have any combination of up to two electrical/mechanical toolboxes and one cell
 			if(prob(33))
-				new /obj/item/storage/toolbox/electrical(C)
+				new /obj/item/toolbox/electrical(C)
 			else if(prob(50))
-				new /obj/item/storage/toolbox/mechanical(C)
+				new /obj/item/toolbox/mechanical(C)
 
 			if(prob(33))
-				new /obj/item/storage/toolbox/mechanical(C)
+				new /obj/item/toolbox/mechanical(C)
 			else if(prob(50))
-				new /obj/item/storage/toolbox/electrical(C)
+				new /obj/item/toolbox/electrical(C)
 
 			if(prob(25))
 				new /obj/item/cell(C)

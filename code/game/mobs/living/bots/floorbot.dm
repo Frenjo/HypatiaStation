@@ -376,7 +376,7 @@
 	visible_message(SPAN_DANGER("[src] blows apart!"))
 
 	var/turf/T = GET_TURF(src)
-	var/obj/item/storage/toolbox/mechanical/N = new /obj/item/storage/toolbox/mechanical(T)
+	var/obj/item/toolbox/mechanical/N = new /obj/item/toolbox/mechanical(T)
 	N.contents = list()
 	new /obj/item/assembly/prox_sensor(T)
 	if(prob(50))
@@ -396,7 +396,7 @@
 	return ..()
 
 // Floorbot Assembly
-/obj/item/storage/toolbox/mechanical/attack_by(obj/item/I, mob/user)
+/obj/item/toolbox/mechanical/attack_by(obj/item/I, mob/user)
 	if(!istype(I, /obj/item/stack/tile/metal/grey))
 		return ..()
 	if(length(contents))

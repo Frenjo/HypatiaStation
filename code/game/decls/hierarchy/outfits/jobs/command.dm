@@ -65,7 +65,7 @@
 
 	l_ear = /obj/item/radio/headset/sec
 
-	l_hand = /obj/item/storage/briefcase
+	l_hand = /obj/item/briefcase
 	r_hand = /obj/item/encryptionkey/com
 
 	implants = list(/obj/item/implant/loyalty)

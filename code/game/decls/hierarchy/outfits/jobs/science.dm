@@ -66,7 +66,7 @@
 
 	l_ear = /obj/item/radio/headset/robo
 
-	l_hand = /obj/item/storage/toolbox/mechanical
+	l_hand = /obj/item/toolbox/mechanical
 
 	pda_type = /obj/item/pda/roboticist
 

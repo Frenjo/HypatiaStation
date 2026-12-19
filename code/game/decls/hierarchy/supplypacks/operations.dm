@@ -23,7 +23,7 @@
 		/obj/item/camera,
 		/obj/item/camera_film,
 		/obj/item/camera_film,
-		/obj/item/storage/photo_album,
+		/obj/item/photo_album,
 		/obj/item/package_wrap,
 		/obj/item/reagent_holder/glass/paint/red,
 		/obj/item/reagent_holder/glass/paint/green,

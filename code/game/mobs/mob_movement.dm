@@ -379,12 +379,11 @@
 		O.on_loc_moved(new_loc, direction)
 
 // Received from post_move(), useful for items that need to know that their loc just moved.
+// Anything which holds items passes this on to what's inside of it.
 /obj/proc/on_loc_moved(new_loc, direction)
-	return
-
-/obj/item/storage/on_loc_moved(new_loc, direction)
-	for(var/obj/O in contents)
-		O.on_loc_moved(new_loc, direction)
+	if(isnotnull(storage))
+		for(var/obj/O in contents)
+			O.on_loc_moved(new_loc, direction)
 
 // /tg/ movement verbs
 // The BYOND versions of these verbs wait for the next tick before acting.

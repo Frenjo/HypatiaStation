@@ -114,8 +114,8 @@
 		/obj/item/clothing/glasses/sunglasses/sechud,
 		/obj/item/taperoll/police,
 		/obj/item/shield/riot,
-		/obj/item/storage/lockbox/mindshield,
-		/obj/item/storage/lockbox/loyalty,
+		/obj/item/lockbox/mindshield,
+		/obj/item/lockbox/loyalty,
 		/obj/item/box/flashbangs,
 		/obj/item/belt/security,
 		/obj/item/flash,
@@ -320,7 +320,7 @@
 		/obj/item/pen,
 		/obj/item/clothing/suit/judgerobe,
 		/obj/item/clothing/head/powdered_wig,
-		/obj/item/storage/briefcase
+		/obj/item/briefcase
 	)
 
 /*

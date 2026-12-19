@@ -10,8 +10,11 @@
 // -----------------------------
 //         Generic Item
 // -----------------------------
-/obj/item/storage/secure
+/obj/item/secure_storage
 	name = "secstorage"
+	icon = 'icons/obj/storage/storage.dmi'
+
+	storage_type = /datum/storage
 
 	var/icon_locking = "secureb"
 	var/icon_sparking = "securespark"
@@ -25,16 +28,16 @@
 	var/emagged = 0
 	var/open = 0
 
-/obj/item/storage/secure/get_examine_text(mob/user)
+/obj/item/secure_storage/get_examine_text(mob/user)
 	. = ..()
 	if(!in_range(src, user))
 		return
 	. += SPAN_INFO("The service panel is <em>[open ? "open" : "closed"]</em>.")
 
-/obj/item/storage/secure/attack_paw(mob/user)
+/obj/item/secure_storage/attack_paw(mob/user)
 	return attack_hand(user)
 
-/obj/item/storage/secure/attackby(obj/item/W, mob/user)
+/obj/item/secure_storage/attackby(obj/item/W, mob/user)
 	if(locked)
 		if((istype(W, /obj/item/card/emag)||istype(W, /obj/item/melee/energy/blade)) && (!emagged))
 			emagged = 1
@@ -80,13 +83,13 @@
 	// -> storage/attackby() what with handle insertion, etc
 	..()
 
-/obj/item/storage/secure/MouseDrop(over_object, src_location, over_location)
+/obj/item/secure_storage/MouseDrop(over_object, src_location, over_location)
 	if (locked)
 		add_fingerprint(usr)
 		return
 	..()
 
-/obj/item/storage/secure/attack_self(mob/user)
+/obj/item/secure_storage/attack_self(mob/user)
 	user.set_machine(src)
 	var/dat = text("<TT><B>[]</B><BR>\n\nLock Status: []",src, (locked ? "LOCKED" : "UNLOCKED"))
 	var/message = "Code"
@@ -102,7 +105,7 @@
 	dat += text("<HR>\n>[]<BR>\n<A href='byond://?src=\ref[];type=1'>1</A>-<A href='byond://?src=\ref[];type=2'>2</A>-<A href='byond://?src=\ref[];type=3'>3</A><BR>\n<A href='byond://?src=\ref[];type=4'>4</A>-<A href='byond://?src=\ref[];type=5'>5</A>-<A href='byond://?src=\ref[];type=6'>6</A><BR>\n<A href='byond://?src=\ref[];type=7'>7</A>-<A href='byond://?src=\ref[];type=8'>8</A>-<A href='byond://?src=\ref[];type=9'>9</A><BR>\n<A href='byond://?src=\ref[];type=R'>R</A>-<A href='byond://?src=\ref[];type=0'>0</A>-<A href='byond://?src=\ref[];type=E'>E</A><BR>\n</TT>", message, src, src, src, src, src, src, src, src, src, src, src, src)
 	SHOW_BROWSER(user, dat, "window=caselock;size=300x280")
 
-/obj/item/storage/secure/Topic(href, href_list)
+/obj/item/secure_storage/Topic(href, href_list)
 	..()
 	if((usr.stat || usr.restrained()) || !in_range(src, usr))
 		return
@@ -138,7 +141,7 @@
 // -----------------------------
 //        Secure Briefcase
 // -----------------------------
-/obj/item/storage/secure/briefcase
+/obj/item/secure_storage/briefcase
 	name = "secure briefcase"
 	icon = 'icons/obj/storage/briefcase.dmi'
 	icon_state = "secure"
@@ -149,12 +152,12 @@
 	throw_range = 4
 	w_class = WEIGHT_CLASS_BULKY
 
-/obj/item/storage/secure/briefcase/New()
+/obj/item/secure_storage/briefcase/New()
 	..()
 	new /obj/item/paper(src)
 	new /obj/item/pen(src)
 
-/obj/item/storage/secure/briefcase/attack_hand(mob/user)
+/obj/item/secure_storage/briefcase/attack_hand(mob/user)
 	if((loc == user) && (locked == 1))
 		to_chat(user, SPAN_WARNING("\The [src] is locked and cannot be opened!"))
 	else if((loc == user) && (!locked))
@@ -206,7 +209,7 @@
 // -----------------------------
 //        Secure Safe
 // -----------------------------
-/obj/item/storage/secure/safe
+/obj/item/secure_storage/safe
 	name = "secure safe"
 	icon = 'icons/obj/storage/safe.dmi'
 	icon_state = "safe"
@@ -219,14 +222,14 @@
 	anchored = TRUE
 	density = FALSE
 
-/obj/item/storage/secure/safe/New()
+/obj/item/secure_storage/safe/New()
 	..()
 	new /obj/item/paper(src)
 	new /obj/item/pen(src)
 
-/obj/item/storage/secure/safe/attack_hand(mob/user)
+/obj/item/secure_storage/safe/attack_hand(mob/user)
 	return attack_self(user)
 
-/obj/item/storage/secure/safe/HoS/New()
+/obj/item/secure_storage/safe/HoS/New()
 	..()
-	//new /obj/item/storage/lockbox/clusterbang(src) This item is currently broken... and probably shouldnt exist to begin with (even though it's cool)
+	//new /obj/item/lockbox/clusterbang(src) This item is currently broken... and probably shouldnt exist to begin with (even though it's cool)

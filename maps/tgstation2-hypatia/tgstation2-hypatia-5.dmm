@@ -165,7 +165,7 @@
 /area/external/research_outpost/harvesting)
 "aL" = (
 /obj/structure/table,
-/obj/item/storage/toolbox/mechanical,
+/obj/item/toolbox/mechanical,
 /obj/effect/decal/floor/coloured/brown{
 	dir = 10
 	},
@@ -1267,7 +1267,7 @@
 "fN" = (
 /obj/structure/cable,
 /obj/structure/table,
-/obj/item/storage/toolbox/mechanical,
+/obj/item/toolbox/mechanical,
 /obj/machinery/power/apc/standard/apc{
 	name = "south bump";
 	pixel_y = -24
@@ -1949,7 +1949,7 @@
 	d2 = 8;
 	icon_state = "0-8"
 	},
-/obj/item/storage/toolbox/emergency{
+/obj/item/toolbox/emergency{
 	pixel_x = 5;
 	pixel_y = 5
 	},
@@ -2935,7 +2935,7 @@
 /turf/open/floor/tiled/grey/asteroid/airless,
 /area/external/asteroid/mine/unexplored)
 "nP" = (
-/obj/item/storage/toolbox/mechanical{
+/obj/item/toolbox/mechanical{
 	pixel_x = -2;
 	pixel_y = -1
 	},
@@ -8416,8 +8416,8 @@
 	pixel_x = 3;
 	pixel_y = 3
 	},
-/obj/item/storage/toolbox/mechanical,
-/obj/item/storage/toolbox/emergency{
+/obj/item/toolbox/mechanical,
+/obj/item/toolbox/emergency{
 	pixel_x = 5;
 	pixel_y = 5
 	},
@@ -10025,7 +10025,7 @@
 	dir = 8
 	},
 /obj/structure/closet/crate,
-/obj/item/storage/toolbox/mechanical{
+/obj/item/toolbox/mechanical{
 	pixel_x = -2;
 	pixel_y = -1
 	},

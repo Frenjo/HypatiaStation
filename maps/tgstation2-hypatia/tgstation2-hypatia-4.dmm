@@ -1031,7 +1031,7 @@
 	},
 /area/external/abandoned/derelict/medical)
 "kl" = (
-/obj/item/storage/toolbox/electrical{
+/obj/item/toolbox/electrical{
 	pixel_x = 1;
 	pixel_y = -1
 	},
@@ -1999,7 +1999,7 @@
 /area/external/abandoned/derelict/singularity_engine)
 "wa" = (
 /obj/structure/rack,
-/obj/item/storage/toolbox/mechanical{
+/obj/item/toolbox/mechanical{
 	pixel_x = -2;
 	pixel_y = -1
 	},
@@ -2734,7 +2734,7 @@
 /turf/open/floor/tiled/grey,
 /area/external/abandoned/derelict/bridge)
 "Ec" = (
-/obj/item/storage/toolbox/syndicate,
+/obj/item/toolbox/syndicate,
 /turf/open/floor/airless{
 	icon_state = "damaged2"
 	},
@@ -2888,7 +2888,7 @@
 /turf/open/floor/plating/metal/airless,
 /area/external/abandoned/derelict/solar/aft)
 "Fp" = (
-/obj/item/storage/toolbox/syndicate,
+/obj/item/toolbox/syndicate,
 /turf/open/floor/airless,
 /area/external/abandoned/derelict/bridge/ai_upload)
 "Fr" = (

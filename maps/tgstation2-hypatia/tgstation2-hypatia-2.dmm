@@ -556,7 +556,7 @@
 /area/shuttle/vox/start)
 "bV" = (
 /obj/structure/table,
-/obj/item/storage/lockbox,
+/obj/item/lockbox,
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/two)
 "bY" = (
@@ -871,7 +871,7 @@
 /area/enemy/syndicate/mothership)
 "dd" = (
 /obj/structure/table,
-/obj/item/storage/toolbox/emergency,
+/obj/item/toolbox/emergency,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
 "de" = (
@@ -2351,7 +2351,7 @@
 /area/centcom/rescue_shuttle/two)
 "ke" = (
 /obj/structure/table,
-/obj/item/storage/toolbox/mechanical,
+/obj/item/toolbox/mechanical,
 /turf/open/floor{
 	icon_state = "redyellowfull"
 	},
@@ -3317,7 +3317,7 @@
 /area/centcom/specops)
 "oJ" = (
 /obj/structure/table,
-/obj/item/storage/toolbox/syndicate,
+/obj/item/toolbox/syndicate,
 /obj/effect/spawner/newbomb/timer/syndicate,
 /turf/open/floor/shuttle/red,
 /area/shuttle/syndicate/mercenary/start)
@@ -3889,7 +3889,7 @@
 /area/special/holodeck/source/picnic_area)
 "rf" = (
 /obj/structure/table,
-/obj/item/storage/toolbox/mechanical,
+/obj/item/toolbox/mechanical,
 /obj/item/multitool,
 /obj/item/reagent_holder/spray/cleaner,
 /obj/machinery/light/small{
@@ -4534,7 +4534,7 @@
 /area/shuttle/escape/centcom)
 "uv" = (
 /obj/structure/table,
-/obj/item/storage/lockbox,
+/obj/item/lockbox,
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/one)
 "ux" = (
@@ -5668,7 +5668,7 @@
 /area/centcom/test)
 "zK" = (
 /obj/structure/rack,
-/obj/item/storage/secure/briefcase,
+/obj/item/secure_storage/briefcase,
 /obj/item/fancy/cigarettes,
 /obj/item/lighter/zippo,
 /obj/item/belt/utility,
@@ -6739,7 +6739,7 @@
 /area/shuttle/vox/start)
 "EL" = (
 /obj/structure/table,
-/obj/item/storage/toolbox/syndicate,
+/obj/item/toolbox/syndicate,
 /obj/effect/spawner/newbomb/timer/syndicate,
 /obj/machinery/light/small{
 	dir = 4
@@ -8460,7 +8460,7 @@
 /area/centcom/shuttle_dock/supply)
 "MW" = (
 /obj/structure/rack,
-/obj/item/storage/pneumatic,
+/obj/item/pneumatic_cannon,
 /obj/item/harpoon,
 /obj/item/harpoon,
 /obj/item/harpoon,
@@ -10474,7 +10474,7 @@
 /area/centcom/creed)
 "WX" = (
 /obj/structure/table,
-/obj/item/storage/toolbox/emergency,
+/obj/item/toolbox/emergency,
 /obj/structure/window/reinforced,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
@@ -11052,7 +11052,7 @@
 /area/centcom/shuttle_dock/ferry)
 "ZE" = (
 /obj/structure/table,
-/obj/item/storage/toolbox/electrical,
+/obj/item/toolbox/electrical,
 /obj/machinery/light,
 /turf/open/floor{
 	icon_state = "redyellowfull"

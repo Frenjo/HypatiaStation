@@ -142,7 +142,7 @@ A list of items and costs is stored under the datum of every game mode, alongsid
 
 				if(uses > 0)
 					randomItems.Add("/obj/item/soap/syndie") //Syndicate Soap
-					randomItems.Add("/obj/item/storage/toolbox/syndicate") //Syndicate Toolbox
+					randomItems.Add("/obj/item/toolbox/syndicate") //Syndicate Toolbox
 
 				if(!randomItems)
 					del(randomItems)
@@ -169,7 +169,7 @@ A list of items and costs is stored under the datum of every game mode, alongsid
 							uses -= 3
 						if("/obj/item/ammo_magazine/a357" , "/obj/item/clothing/shoes/syndigaloshes" , "/obj/item/plastique")
 							uses -= 2
-						if("/obj/item/soap/syndie" , "/obj/item/storage/toolbox/syndicate")
+						if("/obj/item/soap/syndie" , "/obj/item/toolbox/syndicate")
 							uses -= 1
 
 					del(randomItems)
