@@ -4,13 +4,10 @@
 	antagonist_roles = list(/decl/special_role/operative)
 	required_players = 15
 	required_players_secret = 25 // 25 players - 5 players to be the nuke ops = 20 players remaining
-	required_enemies = 1
 	recommended_enemies = 5
 
 	uplink_welcome = "Corporate Backed Uplink Console:"
 	uplink_uses = 40
-
-	var/const/agents_possible = 5 //If we ever need more syndicate agents.
 
 	var/nukes_left = 1 // Call 3714-PRAY right now and order more nukes! Limited offer!
 	var/nuke_off_station = 0 //Used for tracking if the syndies actually haul the nuke to the station
@@ -23,52 +20,6 @@
 	. += "A nuclear explosive was being transported by NanoTrasen to a military base. The transport ship mysteriously lost contact with Space Traffic Control (STC). About that time a strange disk was discovered around [station_name()]. It was identified by NanoTrasen as a nuclear auth. disk and now Syndicate Operatives have arrived to retake the disk and detonate SS13! Also, most likely Syndicate star ships are in the vicinity so take care not to lose the disk!"
 	. += "<B>Syndicate</B>: Reclaim the disk and detonate the nuclear bomb anywhere on SS13."
 	. += "<B>Personnel</B>: Hold the disk and <B>escape with the disk</B> on the shuttle!"
-
-/datum/game_mode/nuclear/pre_setup()
-	. = ..()
-	var/decl/special_role/operative/operative_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	var/list/possible_syndicates = get_players_for_role(/decl/special_role/operative)
-	if(!length(possible_syndicates))
-		return 0
-
-	var/agent_number = 0
-
-    /*
-	 * if(length(possible_syndicates) > agents_possible)
-	 * 	agent_number = agents_possible
-	 * else
-	 * 	agent_number = length(possible_syndicates)
-	 *
-	 * if(agent_number > n_players)
-	 *	agent_number = n_players/2
-	 */
-
-	// Antag number should scale to active crew.
-	var/n_players = num_players()
-	agent_number = clamp((n_players / 5), 2, 6)
-
-	if(length(possible_syndicates) < agent_number)
-		agent_number = length(possible_syndicates)
-
-	while(agent_number > 0)
-		var/datum/mind/new_syndicate = pick(possible_syndicates)
-		operative_role.pending_antagonists.Add(new_syndicate)
-		new_syndicate.assigned_job = null // They're not part of the crew.
-		possible_syndicates.Remove(new_syndicate) // So it doesn't pick the same guy each time.
-		agent_number--
-
-/datum/game_mode/nuclear/post_setup()
-	. = ..()
-	var/decl/special_role/operative/operative_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	operative_role.setup_pending()
-
-	var/obj/effect/landmark/uplink_locker = locate("landmark*Syndicate-Uplink")
-	var/obj/effect/landmark/nuke_spawn = locate("landmark*Nuclear-Bomb")
-	if(isnotnull(uplink_locker))
-		new /obj/structure/closet/syndicate/nuclear(GET_TURF(uplink_locker))
-	if(isnotnull(nuke_spawn) && length(operative_role.operative_spawns))
-		var/obj/machinery/nuclearbomb/the_bomb = new /obj/machinery/nuclearbomb(GET_TURF(nuke_spawn))
-		the_bomb.r_code = operative_role.nuke_code
 
 /datum/game_mode/proc/random_radio_frequency()
 	return 1337 // WHY??? -- Doohl

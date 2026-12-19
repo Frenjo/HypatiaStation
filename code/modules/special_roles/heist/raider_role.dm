@@ -14,6 +14,10 @@
 	create_amount = 1
 	create_prompt = "Do you wish to be considered for a vox raiding party arriving on the station?"
 
+	roundstart_amount = 6
+	roundstart_minimum = 4
+	keeps_job = FALSE
+
 	var/list/turf/raider_spawns = list()
 	var/list/datum/objective/raider_objectives = null // The raiders all share the same list of these.
 

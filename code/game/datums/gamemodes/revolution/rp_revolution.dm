@@ -5,8 +5,6 @@
 	config_tag = "rp-revolution"
 	required_players = 4
 	required_players_secret = 12
-	required_enemies = 3
-	recommended_enemies = 3
 
 	uplink_welcome = "AntagCorp Uplink Console:"
 	uplink_uses = 5
@@ -16,15 +14,13 @@
 	var/last_command_report = 0
 	var/tried_to_add_revheads = 0
 
-///////////////////////////////////////////////////////////////////////////////
-//Gets the round setup, cancelling if there's not enough players at the start//
-///////////////////////////////////////////////////////////////////////////////
+// Larger crews get more leaders, rather than the usual three.
 /datum/game_mode/revolution/rp_revolution/pre_setup()
-	var/num_players = num_players()
-	max_headrevs = max(num_players / 4, 3)
-	recommended_enemies = max_headrevs
-
+	recommended_enemies = max(num_players() / 4, 3)
 	return ..()
+
+/datum/game_mode/revolution/rp_revolution/get_antagonist_amount(decl/special_role/role, player_count)
+	return round(recommended_enemies)
 
 /datum/game_mode/revolution/rp_revolution/post_setup()
 	. = ..()

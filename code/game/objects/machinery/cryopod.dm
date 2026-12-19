@@ -222,10 +222,6 @@ GLOBAL_GLOBL_LIST_NEW(frozen_items)
 				for(var/datum/objective/objective in occupant.mind.objectives)
 					if(objective.owner == occupant.mind) // The rest of their team still needs any shared ones.
 						qdel(objective)
-			else
-				if(IS_GAME_MODE(/datum/game_mode/traitor/auto))
-					var/datum/game_mode/traitor/auto/current_mode = global.PCticker.mode
-					current_mode.possible_traitors.Remove(occupant)
 
 			// Delete them from datacore.
 			if(length(GLOBL.data_core.pda_manifest))

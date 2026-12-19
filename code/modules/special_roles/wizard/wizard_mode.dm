@@ -4,7 +4,6 @@
 	antagonist_roles = list(/decl/special_role/wizard)
 	required_players = 2
 	required_players_secret = 10
-	required_enemies = 1
 	recommended_enemies = 1
 
 	uplink_welcome = "Wizardly Uplink Console:"
@@ -16,27 +15,6 @@
 	. = list()
 	. += "<B>The current game mode is - Wizard!</B>"
 	. += "<B>There is a [SPAN_WARNING("SPACE WIZARD")] on the station. You can't let them achieve their objective!</B>"
-
-/datum/game_mode/wizard/pre_setup()
-	. = ..()
-	var/decl/special_role/wizard/wizard_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	var/list/datum/mind/possible_wizards = get_players_for_role(/decl/special_role/wizard)
-	if(!length(possible_wizards))
-		return 0
-
-	var/datum/mind/wizard = pick(possible_wizards)
-	wizard_role.pending_antagonists.Add(wizard)
-	wizard.assigned_job = null // They're not part of the crew.
-	wizard.original = wizard.current
-
-	if(!length(GLOBL.wizardstart))
-		to_chat(wizard.current, SPAN_DANGER("A starting location for you could not be found, please report this bug!"))
-		return 0
-
-/datum/game_mode/wizard/post_setup()
-	. = ..()
-	var/decl/special_role/wizard/wizard_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	wizard_role.setup_pending()
 
 /*/datum/game_mode/proc/learn_basic_spells(mob/living/carbon/human/wizard_mob)
 	if (!istype(wizard_mob))

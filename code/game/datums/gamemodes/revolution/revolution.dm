@@ -12,7 +12,6 @@
 
 	required_players = 4
 	required_players_secret = 15
-	required_enemies = 3
 	recommended_enemies = 3
 
 	uplink_welcome = "AntagCorp Uplink Console:"
@@ -20,7 +19,6 @@
 
 	var/finished = 0
 	var/checkwin_counter = 0
-	var/max_headrevs = 3
 
 ///////////////////////////
 //Announces the game type//
@@ -33,45 +31,8 @@
 	. += "<B>Personnel:</B> Protect the heads of staff. Kill the leaders of the revolution, and brainwash the other revolutionaries (by beating them in the head)."
 
 
-///////////////////////////////////////////////////////////////////////////////
-//Gets the round setup, cancelling if there's not enough players at the start//
-///////////////////////////////////////////////////////////////////////////////
-/datum/game_mode/revolution/pre_setup()
-	var/head_check = 0
-	for(var/mob/dead/new_player/player in GLOBL.dead_mob_list)
-		if(player.mind.assigned_job?.head_position)
-			head_check = 1
-			break
-
-	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	var/list/datum/mind/possible_headrevs = get_players_for_role(/decl/special_role/revolutionary)
-
-	for(var/i in 1 to max_headrevs)
-		if(!length(possible_headrevs))
-			break
-		var/datum/mind/lenin = pick(possible_headrevs)
-		possible_headrevs -= lenin
-		head_role.pending_antagonists += lenin
-
-	if(!length(head_role.pending_antagonists) || !head_check)
-		return 0
-	return 1
-
-
 /datum/game_mode/revolution/post_setup()
 	. = ..()
-	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	head_role.setup_pending()
-
-	for(var/datum/mind/rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
-		head_role.forge_mutiny_objectives(rev_mind)
-
-	//	equip_traitor(rev_mind.current, 1) //changing how revs get assigned their uplink so they can get PDA uplinks. --NEO
-	//	Removing revolutionary uplinks.	-Pete
-		head_role.equip_leader(rev_mind.current)
-
-	for(var/datum/mind/rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
-		head_role.greet_leader(rev_mind)
 	if(global.PCemergency)
 		global.PCemergency.auto_recall = TRUE
 

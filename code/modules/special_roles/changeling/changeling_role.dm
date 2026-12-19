@@ -27,6 +27,10 @@
 	create_label = "Make Changelings"
 	create_log_name = "a changeling"
 
+// One changeling, and another for every ten players.
+/decl/special_role/changeling/get_roundstart_amount(player_count)
+	return 1 + round(player_count / 10)
+
 /decl/special_role/changeling/setup(mob/living/carbon/changeling)
 	. = ..()
 	grant_changeling_powers(changeling)

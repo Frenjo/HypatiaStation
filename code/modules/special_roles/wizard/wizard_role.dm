@@ -21,6 +21,15 @@
 	create_amount = 1
 	create_prompt = "Do you wish to be considered for the position of Space Wizard Foundation 'diplomat'?"
 
+	keeps_job = FALSE
+
+/decl/special_role/wizard/can_start_round()
+	if(length(GLOBL.wizardstart))
+		return TRUE
+
+	message_admins(SPAN_DANGER("A starting location for the wizard could not be found, please report this bug!"))
+	return FALSE
+
 /decl/special_role/wizard/setup(mob/living/carbon/human/wizard)
 	. = ..()
 	if(!length(GLOBL.wizardstart))

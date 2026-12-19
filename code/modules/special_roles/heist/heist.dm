@@ -7,7 +7,6 @@ VOX HEIST ROUNDTYPE
 	antagonist_roles = list(/decl/special_role/raider)
 	required_players = 15
 	required_players_secret = 25
-	required_enemies = 4
 	recommended_enemies = 6
 
 /datum/game_mode/heist/get_announce_content()
@@ -17,33 +16,6 @@ VOX HEIST ROUNDTYPE
 	. += "Whoever they are, they're likely up to no good. Protect the crew and station resources against this dastardly threat!"
 	. += "<B>Raiders:</B> Loot [station_name()] for anything and everything you need."
 	. += "<B>Personnel:</B> Repel the raiders and their low, low prices and/or crossbows."
-
-/datum/game_mode/heist/pre_setup()
-	. = ..()
-	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	var/list/candidates = get_players_for_role(/decl/special_role/raider)
-	var/raider_num = 0
-
-	// Check that we have enough vox.
-	if(length(candidates) < required_enemies)
-		return 0
-	else if(length(candidates) < recommended_enemies)
-		raider_num = length(candidates)
-	else
-		raider_num = recommended_enemies
-
-	// Grab candidates randomly until we have enough.
-	while(raider_num > 0)
-		var/datum/mind/new_raider = pick(candidates)
-		raider_role.pending_antagonists.Add(new_raider)
-		new_raider.assigned_job = null // They're not part of the crew.
-		candidates.Remove(new_raider)
-		raider_num--
-
-/datum/game_mode/heist/post_setup()
-	. = ..()
-	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	raider_role.setup_pending()
 
 /datum/game_mode/heist/declare_completion()
 	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)

@@ -25,6 +25,8 @@
 	create_amount = 5
 	create_prompt = "Do you wish to be considered for a nuke team being sent in?"
 
+	keeps_job = FALSE
+
 	var/list/operative_spawns = list()
 
 	var/nuke_code
@@ -32,6 +34,21 @@
 /decl/special_role/operative/New()
 	. = ..()
 	nuke_code = "[rand(10000, 99999)]"
+
+// One operative for every five players, with a team of between two and six.
+/decl/special_role/operative/get_roundstart_amount(player_count)
+	return clamp(ceil(player_count / 5), 2, 6)
+
+// The team shares a locker and a bomb.
+/decl/special_role/operative/setup_pending()
+	. = ..()
+	var/obj/effect/landmark/uplink_locker = locate("landmark*Syndicate-Uplink")
+	var/obj/effect/landmark/nuke_spawn = locate("landmark*Nuclear-Bomb")
+	if(isnotnull(uplink_locker))
+		new /obj/structure/closet/syndicate/nuclear(GET_TURF(uplink_locker))
+	if(isnotnull(nuke_spawn) && length(operative_spawns))
+		var/obj/machinery/nuclearbomb/the_bomb = new /obj/machinery/nuclearbomb(GET_TURF(nuke_spawn))
+		the_bomb.r_code = nuke_code
 
 // Finds where the operatives start. Other things use these landmarks too, so this waits until there's an operative.
 /decl/special_role/operative/proc/find_operative_spawns()

@@ -115,6 +115,26 @@
 
 	create_order = null // The revolutionaries' button already makes leaders.
 
+	roundstart_amount = 3
+
+// There has to be at least one head of staff to overthrow.
+/decl/special_role/revolutionary/head/can_start_round()
+	return length(global.PCticker.mode.get_all_heads()) > 0
+
+// Being banned from the revolution includes leading it.
+/decl/special_role/revolutionary/head/is_banned(mob/applicant)
+	var/decl/special_role/revolutionary/rev_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	return rev_role.is_banned(applicant)
+
+// Every leader gets their objectives before any of them are told about the others.
+/decl/special_role/revolutionary/head/setup_pending()
+	. = ..()
+	for_no_type_check(var/datum/mind/leader, current_antagonists)
+		forge_mutiny_objectives(leader)
+		equip_leader(leader.current)
+	for_no_type_check(var/datum/mind/leader, current_antagonists)
+		greet_leader(leader)
+
 // The revolutionaries' report already includes this.
 /decl/special_role/revolutionary/head/declare_report()
 	return

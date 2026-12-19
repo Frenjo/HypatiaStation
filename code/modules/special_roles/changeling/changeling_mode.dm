@@ -13,7 +13,6 @@ var/list/possible_changeling_IDs = list(
 	antagonist_roles = list(/decl/special_role/changeling)
 	required_players = 2
 	required_players_secret = 10
-	required_enemies = 1
 	recommended_enemies = 4
 
 	uplink_welcome = "Syndicate Uplink Console:"
@@ -36,33 +35,10 @@ var/list/possible_changeling_IDs = list(
 	var/const/prob_right_objective_l = 25 //lower bound on probability of determining the objective correctly
 	var/const/prob_right_objective_h = 50 //upper bound on probability of determining the objective correctly
 
-	var/changeling_amount = 4
-
 /datum/game_mode/changeling/get_announce_content()
 	. = list()
 	. += "<B>The current game mode is - Changeling!</B>"
 	. += "<B>There are alien changelings on the station. Do not let the changelings succeed!</B>"
-
-/datum/game_mode/changeling/pre_setup()
-	. = ..()
-	var/decl/special_role/changeling/changeling_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	var/list/datum/mind/possible_changelings = get_players_for_role(/decl/special_role/changeling)
-	if(!length(possible_changelings))
-		return 0
-
-	changeling_amount = 1 + round(num_players() / 10)
-
-	for(var/i = 0, i < changeling_amount, i++)
-		if(!length(possible_changelings))
-			break
-		var/datum/mind/changeling = pick(possible_changelings)
-		changeling_role.pending_antagonists.Add(changeling)
-		possible_changelings.Remove(changeling)
-
-/datum/game_mode/changeling/post_setup()
-	. = ..()
-	var/decl/special_role/changeling/changeling_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	changeling_role.setup_pending()
 
 /*/datum/game_mode/changeling/check_finished()
 	var/changelings_alive = 0

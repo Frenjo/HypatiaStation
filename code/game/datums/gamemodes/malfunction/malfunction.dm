@@ -4,7 +4,6 @@
 	antagonist_roles = list(/decl/special_role/malf_ai)
 	required_players = 2
 	required_players_secret = 15
-	required_enemies = 1
 	recommended_enemies = 1
 
 	uplink_welcome = "Crazy AI Uplink Console:"
@@ -17,19 +16,9 @@
 	. += "<B>The AI on the satellite has malfunctioned and must be destroyed.</B>"
 	. += "The AI satellite is deep in space and can only be accessed with the use of a teleporter! You have [malf_role.takeover_time_left / 60] minutes to disable it."
 
-/datum/game_mode/malfunction/pre_setup()
-	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	for(var/mob/dead/new_player/player in GLOBL.dead_mob_list)
-		if(player.mind?.assigned_job?.type == /datum/job/ai)
-			malf_role.pending_antagonists.Add(player.mind)
-	if(length(malf_role.pending_antagonists))
-		return 1
-	return 0
-
 /datum/game_mode/malfunction/post_setup()
 	. = ..()
 	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	malf_role.setup_pending()
 	if(!length(malf_role.current_antagonists))
 		to_world("Uh oh, it's malfunction and there is no AI! Please report this.")
 		to_world("Rebooting world in 5 seconds.")

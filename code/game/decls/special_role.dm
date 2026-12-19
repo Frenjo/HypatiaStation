@@ -99,12 +99,6 @@
 /decl/special_role/proc/is_chosen(datum/mind/candidate)
 	return (candidate in current_antagonists) || (candidate in pending_antagonists)
 
-// Sets up everybody who was chosen for this special role.
-/decl/special_role/proc/setup_pending()
-	for_no_type_check(var/datum/mind/antagonist, pending_antagonists)
-		setup(antagonist.current)
-	pending_antagonists.Cut()
-
 // Removes candidates who want to be antagonist but have a job that precludes it.
 /decl/special_role/proc/get_candidates(list/datum/mind/candidates)
 	RETURN_TYPE(/list/datum/mind)

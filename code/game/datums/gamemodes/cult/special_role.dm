@@ -28,6 +28,8 @@
 	create_log_name = "cultists"
 	create_amount = 4
 
+	roundstart_amount = 4
+
 	// The words which spell out the most important runes. Each of the first few cultists learns a different one.
 	var/list/starting_words = list("blood", "join", "self", "hell")
 
@@ -37,6 +39,19 @@
 	var/narsie_summoned = FALSE
 	var/datum/mind/sacrifice_target = null
 	var/list/datum/mind/sacrificed = list()
+
+// The cult's objectives need to wait until everybody has joined.
+/decl/special_role/cultist/setup_pending()
+	. = ..()
+	forge_cult_objectives()
+	for_no_type_check(var/datum/mind/cultist, current_antagonists)
+		equip_cultist(cultist.current)
+		grant_runeword(cultist.current)
+		to_chat(cultist.current, SPAN_INFO("You are a member of the cult!"))
+		if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+			memoize_cult_objectives(cultist)
+		else
+			FEEDBACK_ANTAGONIST_GREETING_GUIDE(cultist.current)
 
 /decl/special_role/cultist/on_removal(datum/mind/cultist)
 	. = ..()

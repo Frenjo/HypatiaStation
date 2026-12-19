@@ -31,6 +31,14 @@
 	create_label = "Make Traitors"
 	create_log_name = "a traitor"
 
+	roundstart_amount = 4 // This is only used if scaling is turned off.
+
+// One traitor for every five players.
+/decl/special_role/traitor/get_roundstart_amount(player_count)
+	if(CONFIG_GET(/decl/configuration_entry/traitor_scaling))
+		return max(1, round(player_count / 5))
+	return clamp(player_count, 1, roundstart_amount)
+
 /decl/special_role/traitor/setup(mob/living/traitor, traitor_type = TRAITOR_NORMAL)
 	. = ..()
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))

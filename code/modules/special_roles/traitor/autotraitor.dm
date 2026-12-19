@@ -5,46 +5,19 @@
 	name = "AutoTraitor"
 	config_tag = "extend-a-traitormongous"
 
-	var/list/datum/mind/possible_traitors = list()
-	var/num_players = 0
-
 /datum/game_mode/traitor/auto/get_announce_content()
 	. = ..()
 	. += "<B>Game mode is AutoTraitor. Traitors will be added to the round automagically as needed.</B>"
 
-/datum/game_mode/traitor/auto/pre_setup()
-	. = ..()
-	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	traitor_role.pending_antagonists.Cut() // This mode picks its own number of traitors below.
-	possible_traitors = get_players_for_role(/decl/special_role/traitor)
-	// Stop setup if no possible traitors
-	if(!length(possible_traitors))
-		return 0
+// This mode has fewer traitors to start with, because more are added later.
+/datum/game_mode/traitor/auto/get_antagonist_amount(decl/special_role/role, player_count)
+	if(!CONFIG_GET(/decl/configuration_entry/traitor_scaling))
+		return ..()
 
-	for(var/mob/dead/new_player/P in GLOBL.dead_mob_list)
-		if(isnotnull(P.client) && P.ready)
-			num_players++
-
-	//var/r = rand(5)
-	var/num_traitors = 1
-	var/max_traitors = 1
-	var/traitor_prob = 0
-	max_traitors = round(num_players / 10) + 1
-	traitor_prob = (num_players - (max_traitors - 1) * 10) * 10
-
-	if(CONFIG_GET(/decl/configuration_entry/traitor_scaling))
-		num_traitors = max_traitors - 1 + prob(traitor_prob)
-		log_game("Number of traitors: [num_traitors]")
-		message_admins("Players counted: [num_players]  Number of traitors chosen: [num_traitors]")
-	else
-		num_traitors = max(1, min(num_players(), traitors_possible))
-
-	for(var/i = 0, i < num_traitors, i++)
-		if(!length(possible_traitors))
-			break
-		var/datum/mind/traitor = pick(possible_traitors)
-		traitor_role.pending_antagonists += traitor
-		possible_traitors.Remove(traitor)
+	// One for every ten players, and each player left over adds a 10% chance of another.
+	. = round(player_count / 10) + prob((player_count % 10) * 10)
+	log_game("Number of traitors: [.]")
+	message_admins("Players counted: [player_count]  Number of traitors chosen: [.]")
 
 /datum/game_mode/traitor/auto/post_setup()
 	. = ..()
@@ -68,7 +41,7 @@
 			if(player.mind.has_special_role(/decl/special_role/traitor))
 				traitorcount += 1
 				continue
-		possible_traitors = get_players_for_role(/decl/special_role/traitor)
+		var/list/datum/mind/possible_traitors = get_players_for_role(/decl/special_role/traitor)
 
 		//message_admins("Live Players: [playercount]")
 		//message_admins("Live Traitors: [traitorcount]")
@@ -135,8 +108,6 @@
 		if(traitorcount < max_traitors - 1)
 			traitor_prob += 50
 
-		//target_traitors = max(1, min(round((playercount + r) / 10, 1), traitors_possible))
-		//message_admins("Target Traitor Count is: [target_traitors]")
 		if(traitorcount < max_traitors)
 			//message_admins("Number of Traitors is below maximum.  Rolling for New Arrival Traitor.")
 			//message_admins("The probability of a new traitor is [traitor_prob]%")

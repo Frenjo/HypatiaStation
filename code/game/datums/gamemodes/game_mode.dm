@@ -17,7 +17,7 @@
 	var/intercept_hacked = 0
 	var/list/intercept_time = list(1 MINUTE, 3 MINUTES) // The time range between which the intercept will be sent.
 
-	var/list/antagonist_roles = list() // The typepaths of the special roles that this mode is about.
+	var/list/antagonist_roles = list() // The typepaths of the special roles that the round starts with.
 
 	var/votable = TRUE
 	var/probability = 0
@@ -27,8 +27,7 @@
 
 	var/required_players = 0
 	var/required_players_secret = 0 //Minimum number of players for that game mode to be chose in Secret
-	var/required_enemies = 0
-	var/recommended_enemies = 0
+	var/recommended_enemies = 0 // People who voted for this mode can be chosen too if there are fewer volunteers than this.
 
 	var/newscaster_announcements = null
 
@@ -72,7 +71,31 @@
 ///pre_setup()
 ///Attempts to select players for special roles the mode might have.
 /datum/game_mode/proc/pre_setup()
-	return 1
+	for(var/role_path in antagonist_roles)
+		if(!choose_antagonists(GET_DECL_INSTANCE(role_path)))
+			return FALSE
+	return TRUE
+
+// Chooses who starts the round with the provided special role. Returns FALSE if the round can't start without them.
+/datum/game_mode/proc/choose_antagonists(decl/special_role/role)
+	if(!role.can_start_round())
+		return FALSE
+
+	var/list/datum/mind/candidates = role.get_roundstart_candidates(src)
+	if(length(candidates) < role.roundstart_minimum)
+		return FALSE
+
+	var/amount = min(get_antagonist_amount(role, num_players()), length(candidates))
+	for(var/i in 1 to amount)
+		var/datum/mind/antagonist = pick_n_take(candidates)
+		role.pending_antagonists.Add(antagonist)
+		if(!role.keeps_job)
+			antagonist.assigned_job = null
+	return TRUE
+
+// Returns how many people should start the round with the provided special role.
+/datum/game_mode/proc/get_antagonist_amount(decl/special_role/role, player_count)
+	return role.get_roundstart_amount(player_count)
 
 ///post_setup()
 ///Everyone should now be on the station and have their normal gear.  This is the place to give the special roles extra things
@@ -91,6 +114,10 @@
 
 	spawn(rand(intercept_time[1], intercept_time[2]))
 		send_intercept()
+
+	for(var/role_path in antagonist_roles)
+		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+		role.setup_pending()
 	return 1
 
 ///process()
@@ -259,7 +286,7 @@
 	// Assemble a list of active players without jobbans.
 	for(var/mob/dead/new_player/player in GLOBL.dead_mob_list)
 		if(player.client && player.ready)
-			if(!jobban_isbanned(player, "Syndicate") && !jobban_isbanned(player, role.role_type))
+			if(!role.is_banned(player))
 				players.Add(player)
 
 	// Shuffle the players list so that it becomes ping-independent.

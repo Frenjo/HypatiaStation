@@ -17,6 +17,31 @@
 	create_label = "Make Space Ninja"
 	create_log_name = "a ninja"
 
+	keeps_job = FALSE
+
+/decl/special_role/ninja/can_start_round()
+	return isnotnull(find_ninja_start())
+
+// Replaces the body that each ninja was given at roundstart.
+/decl/special_role/ninja/setup_pending()
+	for_no_type_check(var/datum/mind/ninja, pending_antagonists)
+		// create_space_ninja gives the suit and whatnot
+		var/mob/living/carbon/human/new_ninja = create_space_ninja()
+		if(isnull(new_ninja))
+			continue
+
+		var/mob/living/old_body = ninja.current
+		global.PCticker.minds.Remove(new_ninja.mind)
+		remove_antagonist(new_ninja.mind)
+		ninja.transfer_to(new_ninja)
+		ninja.original = new_ninja
+		ninja.name = new_ninja.real_name
+		add_antagonist(ninja)
+		qdel(old_body)
+
+		give_mission(new_ninja, NINJA_HEEL) // always assigns to heel
+	pending_antagonists.Cut()
+
 /decl/special_role/ninja/setup(mob/living/carbon/human/ninja)
 	. = ..()
 	ninja.equip_outfit(/decl/hierarchy/outfit/space_ninja)

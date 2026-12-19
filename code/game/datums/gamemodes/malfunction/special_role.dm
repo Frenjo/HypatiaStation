@@ -15,6 +15,8 @@
 	create_log_name = "a malf AI"
 	create_amount = 1
 
+	roundstart_amount = INFINITY // Every AI that starts the round malfunctions.
+
 	var/apcs_needed = 3 // How many APCs have to be hacked for the takeover to start and to keep going.
 	var/list/obj/machinery/power/apc/hacked_apcs = list() // Every working APC on the station which has been hacked.
 
@@ -27,6 +29,13 @@
 	. = ..()
 	grant_malf_powers(malf)
 	greet_malf(malf)
+
+// The players who want this have already been given the AI job.
+/decl/special_role/malf_ai/get_roundstart_candidates(datum/game_mode/mode)
+	. = list()
+	for(var/mob/dead/new_player/player in GLOBL.dead_mob_list)
+		if(player.mind?.assigned_job?.type == /datum/job/ai)
+			. += player.mind
 
 /decl/special_role/malf_ai/on_removal(datum/mind/malf)
 	. = ..()
