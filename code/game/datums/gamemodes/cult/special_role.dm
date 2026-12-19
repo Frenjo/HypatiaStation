@@ -10,14 +10,11 @@
 		/datum/job/hos, /datum/job/captain
 	)
 
-/decl/special_role/cultist/on_gain(datum/mind/cultist)
-	. = ..()
-	global.PCticker?.mode?.update_cult_icons_added(cultist)
+	report_name = "cultists"
+	report_game_mode = /datum/game_mode/cult
 
-/decl/special_role/cultist/on_removal(datum/mind/cultist)
-	. = ..()
-	global.PCticker?.mode?.update_cult_icons_removed(cultist)
+	antag_hud_icon_state = "hudcultist"
+	ninja_hud_icon_state = "hudcultist"
 
-/decl/special_role/cultist/on_body_transfer(datum/mind/cultist, mob/living/old_body, mob/living/new_body)
-	. = ..()
-	global.PCticker?.mode?.update_all_cult_icons()
+	team_icon_state = "cult"
+	team_roles = list(/decl/special_role/cultist)

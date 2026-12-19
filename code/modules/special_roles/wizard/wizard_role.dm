@@ -4,6 +4,13 @@
 	role_type = SPECIAL_ROLE_WIZARD
 	role_flag = BE_WIZARD
 
+	report_name = "wizards/witches"
+	report_objectives = TRUE
+	feedback_name = "wizard"
+
+	antag_hud_icon_state = "hudwizard"
+	ninja_hud_icon_state = "hudwizard"
+
 /decl/special_role/wizard/setup(mob/living/carbon/human/wizard)
 	. = ..()
 	if(!length(GLOBL.wizardstart))
@@ -14,8 +21,12 @@
 
 	equip_wizard(wizard)
 	name_wizard(wizard)
-	forge_wizard_objectives(wizard)
+	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
+		forge_wizard_objectives(wizard)
 	greet_wizard(wizard)
+
+/decl/special_role/wizard/can_succeed(datum/mind/wizard)
+	return isnotnull(wizard.current) && wizard.current.stat != DEAD
 
 /decl/special_role/wizard/proc/equip_wizard(mob/living/carbon/human/wizard)
 	if(!istype(wizard))
@@ -55,47 +66,20 @@
 	var/datum/mind/wizard_mind = wizard.mind
 	switch(rand(1, 100))
 		if(1 to 30)
-			var/datum/objective/assassinate/kill_objective = new /datum/objective/assassinate()
-			kill_objective.owner = wizard_mind
-			kill_objective.find_target()
-			wizard_mind.objectives += kill_objective
+			add_targeted_objective(wizard_mind, /datum/objective/assassinate)
+			add_unique_objective(wizard_mind, /datum/objective/escape)
 
-			if(!(locate(/datum/objective/escape) in wizard_mind.objectives))
-				var/datum/objective/escape/escape_objective = new /datum/objective/escape()
-				escape_objective.owner = wizard_mind
-				wizard_mind.objectives += escape_objective
 		if(31 to 60)
-			var/datum/objective/steal/steal_objective = new /datum/objective/steal()
-			steal_objective.owner = wizard_mind
-			steal_objective.find_target()
-			wizard_mind.objectives += steal_objective
-
-			if(!(locate(/datum/objective/escape) in wizard_mind.objectives))
-				var/datum/objective/escape/escape_objective = new /datum/objective/escape()
-				escape_objective.owner = wizard_mind
-				wizard_mind.objectives += escape_objective
+			add_targeted_objective(wizard_mind, /datum/objective/steal)
+			add_unique_objective(wizard_mind, /datum/objective/escape)
 
 		if(61 to 100)
-			var/datum/objective/assassinate/kill_objective = new /datum/objective/assassinate()
-			kill_objective.owner = wizard_mind
-			kill_objective.find_target()
-			wizard_mind.objectives += kill_objective
-
-			var/datum/objective/steal/steal_objective = new /datum/objective/steal()
-			steal_objective.owner = wizard_mind
-			steal_objective.find_target()
-			wizard_mind.objectives += steal_objective
-
-			if(!(locate(/datum/objective/survive) in wizard_mind.objectives))
-				var/datum/objective/survive/survive_objective = new /datum/objective/survive()
-				survive_objective.owner = wizard_mind
-				wizard_mind.objectives += survive_objective
+			add_targeted_objective(wizard_mind, /datum/objective/assassinate)
+			add_targeted_objective(wizard_mind, /datum/objective/steal)
+			add_unique_objective(wizard_mind, /datum/objective/survive)
 
 		else
-			if(!(locate(/datum/objective/hijack) in wizard_mind.objectives))
-				var/datum/objective/hijack/hijack_objective = new /datum/objective/hijack()
-				hijack_objective.owner = wizard_mind
-				wizard_mind.objectives += hijack_objective
+			add_unique_objective(wizard_mind, /datum/objective/hijack)
 
 /decl/special_role/wizard/proc/greet_wizard(mob/living/carbon/human/wizard)
 	to_chat(wizard, SPAN_DANGER("<font size=3>You are the Space Wizard!</font>"))

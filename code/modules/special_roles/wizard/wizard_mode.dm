@@ -72,46 +72,6 @@
 	..()
 	return 1
 
-/datum/game_mode/proc/auto_declare_completion_wizard()
-	var/list/datum/mind/wizards = get_antagonists(/decl/special_role/wizard)
-	if(!length(wizards))
-		return
-
-	var/text = "<FONT size = 2><B>The wizards/witches were:</B></FONT>"
-	for_no_type_check(var/datum/mind/wizard, wizards)
-		text += "<br>[wizard.key] was [wizard.name] ("
-		if(isnotnull(wizard.current))
-			if(wizard.current.stat == DEAD)
-				text += "died"
-			else
-				text += "survived"
-			if(wizard.current.real_name != wizard.name)
-				text += " as [wizard.current.real_name]"
-		else
-			text += "body destroyed"
-		text += ")"
-
-		var/count = 1
-		var/wizardwin = TRUE
-		if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-			for_no_type_check(var/datum/objective/objective, wizard.objectives)
-				if(objective.check_completion())
-					text += "<br><B>Objective #[count]</B>: [objective.explanation_text] <font color='green'><B>Success!</B></font>"
-					feedback_add_details("wizard_objective", "[objective.type]|SUCCESS")
-				else
-					text += "<br><B>Objective #[count]</B>: [objective.explanation_text] <font color='red'>Fail.</font>"
-					feedback_add_details("wizard_objective", "[objective.type]|FAIL")
-					wizardwin = FALSE
-				count++
-
-			if(isnotnull(wizard.current) && wizard.current.stat != DEAD && wizardwin)
-				text += "<br><font color='green'><B>The wizard was successful!</B></font>"
-				feedback_add_details("wizard_success", "SUCCESS")
-			else
-				text += "<br><font color='red'><B>The wizard has failed!</B></font>"
-				feedback_add_details("wizard_success", "FAIL")
-	to_world(text)
-
 //OTHER PROCS
 
 //To batch-remove wizard spells. Linked to mind.dm.

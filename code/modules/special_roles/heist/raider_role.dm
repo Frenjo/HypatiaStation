@@ -4,8 +4,10 @@
 	role_type = SPECIAL_ROLE_VOX_RAIDER
 	role_flag = BE_RAIDER
 
+	report_name = "vox raiders"
+
 	var/list/turf/raider_spawns = list()
-	var/list/raider_objectives = null
+	var/list/datum/objective/raider_objectives = null // The raiders all share the same list of these.
 
 	var/list/cortical_stacks = list() // Each raider's cortical stack, for the 'leave nobody behind' objective.
 
@@ -17,6 +19,13 @@
 /decl/special_role/raider/on_removal(datum/mind/raider)
 	. = ..()
 	cortical_stacks.Remove(raider)
+
+/decl/special_role/raider/get_fate(datum/mind/raider)
+	if(IS_GAME_MODE(/datum/game_mode/heist) && (raider in cortical_stacks))
+		var/obj/stack = cortical_stacks[raider]
+		if(GET_AREA(stack) != locate(/area/shuttle/vox/start))
+			return "left behind"
+	return ..()
 
 // Tracks the cortical stack of the provided raider, replacing any that they had before.
 /decl/special_role/raider/proc/register_cortical_stack(mob/living/carbon/human/raider)
@@ -107,6 +116,9 @@
 	// -All- vox raids have these two objectives. Failing them loses the game.
 	. += new /datum/objective/heist/inviolate_crew()
 	. += new /datum/objective/heist/inviolate_death()
+
+	for(var/datum/objective/objective in .)
+		objective.special_role = type
 
 /decl/special_role/raider/proc/equip_vox_raider(mob/living/carbon/human/raider)
 	var/static/vox_tick = 1

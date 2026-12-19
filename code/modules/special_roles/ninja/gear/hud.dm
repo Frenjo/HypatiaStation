@@ -9,22 +9,6 @@
 	desc = "Assesses targets."
 	body_parts_covered = 0
 
-	/// The icon which is shown over somebody with each special role.
-	var/static/alist/role_icon_states = alist(
-		/decl/special_role/alien = "hudalien",
-		/decl/special_role/changeling = "hudchangeling",
-		/decl/special_role/construct = "hudcultist",
-		/decl/special_role/cultist = "hudcultist",
-		/decl/special_role/death_commando = "huddeathsquad",
-		/decl/special_role/revolutionary/head = "hudrevolutionary",
-		/decl/special_role/larva = "hudalien",
-		/decl/special_role/ninja = "hudninja",
-		/decl/special_role/operative = "hudoperative",
-		/decl/special_role/revolutionary = "hudrevolutionary",
-		/decl/special_role/traitor = "hudtraitor",
-		/decl/special_role/wizard = "hudwizard"
-	)
-
 /obj/item/clothing/glasses/hud/ninja/process_hud(mob/M)
 	if(!can_process_hud(M))
 		return
@@ -45,5 +29,5 @@
 
 	if(!target.mind?.has_special_role())
 		return null
-	// If we don't know what role they have but they have one.
-	return role_icon_states[pick(target.mind.special_roles)] || "hudunknown1"
+	var/decl/special_role/role = GET_DECL_INSTANCE(pick(target.mind.special_roles))
+	return role.ninja_hud_icon_state

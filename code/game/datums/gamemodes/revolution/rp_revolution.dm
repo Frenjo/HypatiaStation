@@ -14,7 +14,6 @@
 	newscaster_announcements = /datum/news_announcement/revolution_inciting_event
 
 	var/last_command_report = 0
-	var/list/heads = list()
 	var/tried_to_add_revheads = 0
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -48,31 +47,12 @@
 
 /datum/game_mode/revolution/rp_revolution/post_setup()
 	. = ..()
-	heads = get_living_heads()
 	for_no_type_check(var/datum/mind/rev_mind, get_antagonists(/decl/special_role/revolutionary/head))
-		if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-			for(var/datum/mind/head_mind in heads)
-				var/datum/objective/mutiny/rp/rev_obj = new
-				rev_obj.owner = rev_mind
-				rev_obj.target = head_mind
-				rev_obj.explanation_text = "Assassinate, convert or capture [head_mind.name], the [head_mind.assigned_job.title]."
-				rev_mind.objectives += rev_obj
-
-	for_no_type_check(var/datum/mind/rev_mind, get_antagonists(/decl/special_role/revolutionary/head))
-		greet_revolutionary(rev_mind)
 		rev_mind.current.verbs += /mob/living/carbon/human/proc/RevConvert
 		equip_traitor(rev_mind.current, 1) //changing how revs get assigned their uplink so they can get PDA uplinks. --NEO
 
 /datum/game_mode/revolution/rp_revolution/greet_revolutionary(datum/mind/rev_mind, you_are = 1)
-	var/obj_count = 1
-	if(you_are)
-		to_chat(rev_mind.current, SPAN_INFO("You are a member of the revolutionaries' leadership!"))
-	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-		for_no_type_check(var/datum/objective/objective, rev_mind.objectives)
-			to_chat(rev_mind.current, "<B>Objective #[obj_count]</B>: [objective.explanation_text]")
-			obj_count++
-	else
-		FEEDBACK_ANTAGONIST_GREETING_GUIDE(rev_mind.current)
+	. = ..()
 
 	// Show each head revolutionary up to 3 candidates
 	var/list/already_considered = list()
@@ -197,12 +177,8 @@
 				if(isnotnull(H.client) && isnotnull(H.mind) && H.client.inactivity <= 10 * 60 * 20 && H.mind.has_special_role(/decl/special_role/revolutionary))
 					H.mind.remove_special_role(/decl/special_role/revolutionary)
 					H.mind.assign_special_role(/decl/special_role/revolutionary/head)
-					for(var/datum/mind/head_mind in heads)
-						var/datum/objective/mutiny/rp/rev_obj = new
-						rev_obj.owner = H.mind
-						rev_obj.target = head_mind
-						rev_obj.explanation_text = "Assassinate or capture [head_mind.name], the [head_mind.assigned_job.title]."
-						H.mind.objectives += rev_obj
+					var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+					head_role.forge_mutiny_objectives(H.mind)
 
 					H.verbs += /mob/living/carbon/human/proc/RevConvert
 
@@ -234,12 +210,7 @@
 	. = ..()
 	if(M.mind.assigned_job?.head_position)
 		log_debug("Adding head kill/capture/convert objective for [M.name]")
-		heads += M
-
-		for_no_type_check(var/datum/mind/rev_mind, get_antagonists(/decl/special_role/revolutionary/head))
-			var/datum/objective/mutiny/rp/rev_obj = new
-			rev_obj.owner = rev_mind
-			rev_obj.target = M.mind
-			rev_obj.explanation_text = "Assassinate, convert or capture [M.real_name], the [M.mind.assigned_job?.title]."
-			rev_mind.objectives += rev_obj
+		var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		for_no_type_check(var/datum/mind/rev_mind, head_role.current_antagonists)
+			head_role.add_mutiny_objective(rev_mind, M.mind)
 			to_chat(rev_mind.current, SPAN_WARNING("A new Head of Staff, [M.real_name], the [M.mind.assigned_job?.title] has appeared. Your objectives have been updated."))

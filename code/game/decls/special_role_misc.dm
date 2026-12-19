@@ -4,10 +4,14 @@
 
 	role_type = SPECIAL_ROLE_ALIEN
 
+	ninja_hud_icon_state = "hudalien"
+
 /decl/special_role/construct
 	name = "Construct"
 
 	role_type = SPECIAL_ROLE_CONSTRUCT
+
+	ninja_hud_icon_state = "hudcultist"
 
 /decl/special_role/cortical_borer
 	name = "Cortical Borer"
@@ -19,10 +23,15 @@
 
 	role_type = SPECIAL_ROLE_DEATH_COMMANDO
 
+	antag_hud_icon_state = "huddeathsquad"
+	ninja_hud_icon_state = "huddeathsquad"
+
 /decl/special_role/larva
 	name = "Larva"
 
 	role_type = SPECIAL_ROLE_LARVA
+
+	ninja_hud_icon_state = "hudalien"
 
 /decl/special_role/response_team
 	name = "Response Team"

@@ -10,12 +10,16 @@
 		/datum/job/hos, /datum/job/captain
 	) // AI is currently out of the list as malf does not work for shit.
 
-	// Special roles that don't have a list of their own at the end of the round, so they go on the traitors' one.
-	var/list/extra_reported_roles = list(
+	report_name = "traitors"
+	report_objectives = TRUE
+	extra_reported_roles = list(
 		/decl/special_role/death_commando,
 		/decl/special_role/syndicate_commando,
 		/decl/special_role/wish_granter_avatar
 	)
+
+	antag_hud_icon_state = "hudsyndicate"
+	ninja_hud_icon_state = "hudtraitor"
 
 /decl/special_role/traitor/setup(mob/living/traitor, traitor_type = TRAITOR_NORMAL)
 	. = ..()
@@ -23,14 +27,6 @@
 		forge_traitor_objectives(traitor, traitor_type)
 	finalise_traitor(traitor, traitor_type)
 	greet_traitor(traitor, traitor_type)
-
-// Returns everybody who should be listed as a traitor at the end of the round.
-/decl/special_role/traitor/proc/get_reported_antagonists()
-	RETURN_TYPE(/list/datum/mind)
-
-	. = current_antagonists.Copy()
-	for(var/role_path in extra_reported_roles)
-		. |= get_antagonists(role_path)
 
 /decl/special_role/traitor/proc/forge_traitor_objectives(mob/living/traitor, traitor_type)
 	var/datum/mind/traitor_mind = traitor.mind
@@ -42,9 +38,7 @@
 				forge_normal_objectives(traitor_mind)
 
 		if(TRAITOR_SURVIVOR)
-			var/datum/objective/survive/survive_objective = new /datum/objective/survive()
-			survive_objective.owner = traitor_mind
-			traitor_mind.objectives += survive_objective
+			add_objective(traitor_mind, /datum/objective/survive)
 
 		if(TRAITOR_HIGHLANDER)
 			forge_highlander_objectives(traitor_mind)
@@ -53,65 +47,32 @@
 			forge_beacon_objectives(traitor_mind)
 
 /decl/special_role/traitor/proc/forge_silicon_objectives(datum/mind/traitor_mind)
-	var/datum/objective/assassinate/kill_objective = new /datum/objective/assassinate()
-	kill_objective.owner = traitor_mind
-	kill_objective.find_target()
-	traitor_mind.objectives += kill_objective
-
-	var/datum/objective/survive/survive_objective = new /datum/objective/survive()
-	survive_objective.owner = traitor_mind
-	traitor_mind.objectives += survive_objective
-
+	add_targeted_objective(traitor_mind, /datum/objective/assassinate)
+	add_objective(traitor_mind, /datum/objective/survive)
 	if(prob(10))
-		var/datum/objective/block/block_objective = new /datum/objective/block()
-		block_objective.owner = traitor_mind
-		traitor_mind.objectives += block_objective
+		add_objective(traitor_mind, /datum/objective/block)
 
 /decl/special_role/traitor/proc/forge_normal_objectives(datum/mind/traitor_mind)
 	switch(rand(1, 100))
 		if(1 to 33)
-			var/datum/objective/assassinate/kill_objective = new /datum/objective/assassinate()
-			kill_objective.owner = traitor_mind
-			kill_objective.find_target()
-			traitor_mind.objectives += kill_objective
+			add_targeted_objective(traitor_mind, /datum/objective/assassinate)
 		if(34 to 50)
-			var/datum/objective/brig/brig_objective = new /datum/objective/brig()
-			brig_objective.owner = traitor_mind
-			brig_objective.find_target()
-			traitor_mind.objectives += brig_objective
+			add_targeted_objective(traitor_mind, /datum/objective/brig)
 		if(51 to 66)
-			var/datum/objective/harm/harm_objective = new /datum/objective/harm()
-			harm_objective.owner = traitor_mind
-			harm_objective.find_target()
-			traitor_mind.objectives += harm_objective
+			add_targeted_objective(traitor_mind, /datum/objective/harm)
 		else
-			var/datum/objective/steal/steal_objective = new /datum/objective/steal()
-			steal_objective.owner = traitor_mind
-			steal_objective.find_target()
-			traitor_mind.objectives += steal_objective
+			add_targeted_objective(traitor_mind, /datum/objective/steal)
 
 	switch(rand(1, 100))
 		if(1 to 100)
-			if(!(locate(/datum/objective/escape) in traitor_mind.objectives))
-				var/datum/objective/escape/escape_objective = new /datum/objective/escape()
-				escape_objective.owner = traitor_mind
-				traitor_mind.objectives += escape_objective
-
+			add_unique_objective(traitor_mind, /datum/objective/escape)
 		else
-			if(!(locate(/datum/objective/hijack) in traitor_mind.objectives))
-				var/datum/objective/hijack/hijack_objective = new /datum/objective/hijack()
-				hijack_objective.owner = traitor_mind
-				traitor_mind.objectives += hijack_objective
+			add_unique_objective(traitor_mind, /datum/objective/hijack)
 
 /decl/special_role/traitor/proc/forge_highlander_objectives(datum/mind/traitor_mind)
-	var/datum/objective/steal/steal_objective = new /datum/objective/steal()
-	steal_objective.owner = traitor_mind
+	var/datum/objective/steal/steal_objective = add_objective(traitor_mind, /datum/objective/steal)
 	steal_objective.set_target("nuclear authentication disk")
-	traitor_mind.objectives += steal_objective
-
-	var/datum/objective/hijack/hijack_objective = new /datum/objective/hijack()
-	hijack_objective.owner = traitor_mind
-	traitor_mind.objectives += hijack_objective
+	add_objective(traitor_mind, /datum/objective/hijack)
 
 /decl/special_role/traitor/proc/forge_beacon_objectives(datum/mind/traitor_mind)
 	var/objective = "Free Objective"
@@ -129,13 +90,8 @@
 		else
 			objective = "Make certain at least 80% of the station evacuates on the shuttle."
 
-	var/datum/objective/custom_objective = new /datum/objective(objective)
-	custom_objective.owner = traitor_mind
-	traitor_mind.objectives += custom_objective
-
-	var/datum/objective/escape/escape_objective = new /datum/objective/escape()
-	escape_objective.owner = traitor_mind
-	traitor_mind.objectives += escape_objective
+	add_objective(traitor_mind, new /datum/objective(objective))
+	add_objective(traitor_mind, /datum/objective/escape)
 
 /decl/special_role/traitor/proc/finalise_traitor(mob/living/carbon/human/traitor, traitor_type)
 	if(issilicon(traitor))

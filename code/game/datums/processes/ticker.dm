@@ -403,10 +403,10 @@ PROCESS_DEF(ticker)
 
 	mode.declare_completion()//To declare normal completion.
 
-	//calls auto_declare_completion_* for all modes
-	for(var/handler in typesof(/datum/game_mode/proc))
-		if(findtext("[handler]", "auto_declare_completion_"))
-			call(mode, handler)()
+	// Lists everybody who had each special role.
+	for(var/role_path in subtypesof(/decl/special_role))
+		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
+		role.declare_report()
 
 	//Print a list of antagonists to the server log
 	var/list/total_antagonists = list()

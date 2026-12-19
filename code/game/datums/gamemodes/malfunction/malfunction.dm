@@ -168,22 +168,3 @@
 		if(isAI(AI_mind.current) && AI_mind.current.stat != DEAD)
 			all_dead = FALSE
 	return all_dead
-
-/datum/game_mode/proc/auto_declare_completion_malfunction()
-	if(!length(get_antagonists(/decl/special_role/malf_ai)) && !IS_GAME_MODE(/datum/game_mode/malfunction))
-		return
-
-	var/text = "<FONT size = 2><B>The malfunctioning AI were:</B></FONT>"
-	for_no_type_check(var/datum/mind/malf, get_antagonists(/decl/special_role/malf_ai))
-		text += "<br>[malf.key] was [malf.name] ("
-		if(malf.current)
-			if(malf.current.stat == DEAD)
-				text += "deactivated"
-			else
-				text += "operational"
-			if(malf.current.real_name != malf.name)
-				text += " as [malf.current.real_name]"
-		else
-			text += "hardware destroyed"
-		text += ")"
-	to_world(text)

@@ -136,6 +136,7 @@
 			return FALSE
 
 		if(isnotnull(objective))
+			new_objective.special_role = objective.special_role
 			objectives.Remove(objective)
 			objectives.Insert(objective_pos, new_objective)
 		else
@@ -248,7 +249,8 @@
 				log_admin("[key_name_admin(user)] has head-rev'ed [current].")
 
 			if("autoobjectives")
-				global.PCticker.mode.forge_revolutionary_objectives(src)
+				var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				head_role.forge_mutiny_objectives(src)
 				global.PCticker.mode.greet_revolutionary(src, 0)
 				to_chat(user, SPAN_INFO("The objectives for revolution have been generated and shown to [key]."))
 
@@ -385,8 +387,6 @@
 			if("clear")
 				if(has_special_role(/decl/special_role/operative))
 					remove_special_role(/decl/special_role/operative)
-					for(var/datum/objective/nuclear/O in objectives)
-						objectives.Remove(O)
 					to_chat(current, SPAN_DANGER("<font size=3>You have been brainwashed! You are no longer a Syndicate operative!</font>"))
 					log_admin("[key_name_admin(user)] has de-nuke op'ed [current].")
 			if("nuclear")

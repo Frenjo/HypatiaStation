@@ -4,6 +4,15 @@
 	role_type = SPECIAL_ROLE_NUCLEAR_OPERATIVE
 	role_flag = BE_OPERATIVE
 
+	report_name = "Syndicate operatives"
+	report_game_mode = /datum/game_mode/nuclear
+
+	antag_hud_icon_state = "hudsyndicate"
+	ninja_hud_icon_state = "hudoperative"
+
+	team_icon_state = "synd"
+	team_roles = list(/decl/special_role/operative)
+
 	var/list/operative_spawns = list()
 
 	var/nuke_code
@@ -11,14 +20,6 @@
 /decl/special_role/operative/New()
 	. = ..()
 	nuke_code = "[rand(10000, 99999)]"
-
-/decl/special_role/operative/on_removal(datum/mind/operative)
-	. = ..()
-	global.PCticker?.mode?.update_synd_icons_removed(operative)
-
-/decl/special_role/operative/on_body_transfer(datum/mind/operative, mob/living/old_body, mob/living/new_body)
-	. = ..()
-	global.PCticker?.mode?.update_all_synd_icons()
 
 // Finds where the operatives start. Other things use these landmarks too, so this waits until there's an operative.
 /decl/special_role/operative/proc/find_operative_spawns()
@@ -48,8 +49,6 @@
 	greet_operative(operative, spawnpos == 1)
 	spawnpos++
 
-	global.PCticker.mode.update_synd_icons_added(operative.mind)
-
 /decl/special_role/operative/proc/assign_name(mob/living/carbon/human/operative)
 	set waitfor = FALSE
 
@@ -60,9 +59,7 @@
 	operative.real_name = choose_name
 
 /decl/special_role/operative/proc/forge_syndicate_objectives(mob/living/carbon/human/operative)
-	var/datum/objective/nuclear/syndobj = new /datum/objective/nuclear()
-	syndobj.owner = operative.mind
-	operative.mind.objectives += syndobj
+	add_objective(operative.mind, /datum/objective/nuclear)
 
 /decl/special_role/operative/proc/greet_operative(mob/living/carbon/human/operative, is_leader = FALSE)
 	to_chat(operative, SPAN_DANGER("<font size=3>You are a [syndicate_name()] [is_leader ? "leader" : "agent"].</font>"))

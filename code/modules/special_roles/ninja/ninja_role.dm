@@ -4,6 +4,12 @@
 	role_type = SPECIAL_ROLE_NINJA
 	role_flag = BE_NINJA
 
+	report_name = "ninjas"
+	report_objectives = TRUE
+
+	antag_hud_icon_state = "hudninja"
+	ninja_hud_icon_state = "hudninja"
+
 /decl/special_role/ninja/setup(mob/living/carbon/human/ninja)
 	. = ..()
 	ninja.equip_outfit(/decl/hierarchy/outfit/space_ninja)
@@ -44,19 +50,15 @@
 	objective_pool += survive
 
 	for_no_type_check(var/datum/objective/generated, objective_pool)
-		generated.owner = ninja
-		ninja.objectives += generated
+		add_objective(ninja, generated)
 
 	var/directive = generate_ninja_directive(ninja_type)
 	to_chat(ninja.current, "Your current directive is: [SPAN_DANGER(directive)]")
 	to_chat(ninja.current, SPAN_INFO("Try your best to adhere to this."))
 	ninja.store_memory("<B>Directive:</B> \red [directive]<br>")
 
-	var/obj_count = 1
 	to_chat(ninja.current, SPAN_INFO("Your current objectives:"))
-	for_no_type_check(var/datum/objective/objective, ninja.objectives)
-		to_chat(ninja.current, "<B>Objective #[obj_count]</B>: [objective.explanation_text]")
-		obj_count++
+	show_objectives(ninja.current)
 
 /decl/special_role/ninja/proc/get_all_antagonists()
 	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)

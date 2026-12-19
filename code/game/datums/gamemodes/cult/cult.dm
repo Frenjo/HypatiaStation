@@ -178,50 +178,6 @@
 		if(show_message)
 			cult_mind.current.visible_message("<FONT size = 3>[cult_mind.current] looks like they just reverted to their old faith!</FONT>")
 
-/datum/game_mode/proc/update_all_cult_icons()
-	spawn(0)
-		for_no_type_check(var/datum/mind/cultist, get_antagonists(/decl/special_role/cultist))
-			if(cultist.current)
-				if(cultist.current.client)
-					for_no_type_check(var/image/I, cultist.current.client.images)
-						if(I.icon_state == "cult")
-							qdel(I)
-
-		for_no_type_check(var/datum/mind/cultist, get_antagonists(/decl/special_role/cultist))
-			if(cultist.current)
-				if(cultist.current.client)
-					for_no_type_check(var/datum/mind/cultist_1, get_antagonists(/decl/special_role/cultist))
-						if(cultist_1.current)
-							var/I = image('icons/mob/mob.dmi', loc = cultist_1.current, icon_state = "cult")
-							cultist.current.client.images += I
-
-/datum/game_mode/proc/update_cult_icons_added(datum/mind/cult_mind)
-	spawn(0)
-		for_no_type_check(var/datum/mind/cultist, get_antagonists(/decl/special_role/cultist))
-			if(cultist.current)
-				if(cultist.current.client)
-					var/I = image('icons/mob/mob.dmi', loc = cult_mind.current, icon_state = "cult")
-					cultist.current.client.images += I
-			if(cult_mind.current)
-				if(cult_mind.current.client)
-					var/image/J = image('icons/mob/mob.dmi', loc = cultist.current, icon_state = "cult")
-					cult_mind.current.client.images += J
-
-/datum/game_mode/proc/update_cult_icons_removed(datum/mind/cult_mind)
-	spawn(0)
-		for_no_type_check(var/datum/mind/cultist, get_antagonists(/decl/special_role/cultist))
-			if(cultist.current)
-				if(cultist.current.client)
-					for_no_type_check(var/image/I, cultist.current.client.images)
-						if(I.icon_state == "cult" && I.loc == cult_mind.current)
-							qdel(I)
-
-		if(cult_mind.current)
-			if(cult_mind.current.client)
-				for_no_type_check(var/image/I, cult_mind.current.client.images)
-					if(I.icon_state == "cult")
-						qdel(I)
-
 /datum/game_mode/cult/proc/get_unconvertables()
 	. = list()
 	for(var/mob/living/carbon/human/player in GLOBL.mob_list)
@@ -301,22 +257,3 @@
 	to_world(text)
 	..()
 	return 1
-
-/datum/game_mode/proc/auto_declare_completion_cult()
-	if(!length(get_antagonists(/decl/special_role/cultist)) && !IS_GAME_MODE(/datum/game_mode/cult))
-		return
-
-	var/text = "<FONT size = 2><B>The cultists were:</B></FONT>"
-	for_no_type_check(var/datum/mind/cultist, get_antagonists(/decl/special_role/cultist))
-		text += "<br>[cultist.key] was [cultist.name] ("
-		if(isnotnull(cultist.current))
-			if(cultist.current.stat == DEAD)
-				text += "died"
-			else
-				text += "survived"
-			if(cultist.current.real_name != cultist.name)
-				text += " as [cultist.current.real_name]"
-		else
-			text += "body destroyed"
-		text += ")"
-	to_world(text)

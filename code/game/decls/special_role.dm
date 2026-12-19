@@ -57,12 +57,16 @@
 	SHOULD_CALL_PARENT(TRUE)
 
 	update_role_hud(antagonist.current)
+	update_team_icons()
 
 // Called after this special role is taken away from the provided mind.
 /decl/special_role/proc/on_removal(datum/mind/antagonist)
 	SHOULD_CALL_PARENT(TRUE)
 
+	remove_objectives(antagonist)
 	update_role_hud(antagonist.current)
+	remove_team_icons(antagonist.current?.client)
+	update_team_icons()
 
 // Called after somebody with this special role moves to a new body, but before their client follows them.
 /decl/special_role/proc/on_body_transfer(datum/mind/antagonist, mob/living/old_body, mob/living/new_body)
@@ -70,6 +74,7 @@
 
 	update_role_hud(old_body)
 	update_role_hud(new_body)
+	update_team_icons()
 
 /decl/special_role/proc/update_role_hud(mob/living/body)
 	if(isliving(body)) // Minds can still be in the lobby.

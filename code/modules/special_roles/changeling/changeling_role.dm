@@ -10,6 +10,14 @@
 		/datum/job/hos, /datum/job/captain
 	)
 
+	report_name = "changelings"
+	report_objectives = TRUE
+	report_failure_text = "has failed."
+	feedback_name = "changeling"
+
+	antag_hud_icon_state = "hudchangeling"
+	ninja_hud_icon_state = "hudchangeling"
+
 /decl/special_role/changeling/setup(mob/living/carbon/changeling)
 	. = ..()
 	grant_changeling_powers(changeling)
@@ -27,6 +35,14 @@
 		old_body.verbs.Remove(/datum/changeling/proc/EvolutionMenu)
 	new_body.make_changeling()
 
+/decl/special_role/changeling/get_report_details(datum/mind/changeling)
+	// There's no check for whether this exists because we -want- a runtime to inform us that somebody isn't really a changeling.
+	. = "<br><b>Changeling ID:</b> [changeling.changeling.changelingID]."
+	. += "<br><b>Genomes Absorbed:</b> [changeling.changeling.absorbedcount]"
+
+/decl/special_role/changeling/can_succeed(datum/mind/changeling)
+	return isnotnull(changeling.current)
+
 /decl/special_role/changeling/proc/grant_changeling_powers(mob/living/carbon/changeling)
 	if(!istype(changeling))
 		return
@@ -39,32 +55,17 @@
 	//If it seems like they'd be able to do it in play, add a 10% chance to have to escape alone
 	var/datum/mind/changeling_mind = changeling.mind
 
-	var/datum/objective/absorb/absorb_objective = new /datum/objective/absorb()
-	absorb_objective.owner = changeling_mind
+	var/datum/objective/absorb/absorb_objective = add_objective(changeling_mind, /datum/objective/absorb)
 	absorb_objective.gen_amount_goal(2, 3)
-	changeling_mind.objectives += absorb_objective
 
-	var/datum/objective/assassinate/kill_objective = new /datum/objective/assassinate()
-	kill_objective.owner = changeling_mind
-	kill_objective.find_target()
-	changeling_mind.objectives += kill_objective
-
-	var/datum/objective/steal/steal_objective = new /datum/objective/steal()
-	steal_objective.owner = changeling_mind
-	steal_objective.find_target()
-	changeling_mind.objectives += steal_objective
+	add_targeted_objective(changeling_mind, /datum/objective/assassinate)
+	add_targeted_objective(changeling_mind, /datum/objective/steal)
 
 	switch(rand(1, 100))
 		if(1 to 80)
-			if(!(locate(/datum/objective/escape) in changeling_mind.objectives))
-				var/datum/objective/escape/escape_objective = new /datum/objective/escape()
-				escape_objective.owner = changeling_mind
-				changeling_mind.objectives += escape_objective
+			add_unique_objective(changeling_mind, /datum/objective/escape)
 		else
-			if(!(locate(/datum/objective/survive) in changeling_mind.objectives))
-				var/datum/objective/survive/survive_objective = new /datum/objective/survive()
-				survive_objective.owner = changeling_mind
-				changeling_mind.objectives += survive_objective
+			add_unique_objective(changeling_mind, /datum/objective/survive)
 
 /decl/special_role/changeling/proc/greet_changeling(mob/living/carbon/changeling)
 	to_chat(changeling, SPAN_DANGER("<font size=3>You are a changeling!</font>"))

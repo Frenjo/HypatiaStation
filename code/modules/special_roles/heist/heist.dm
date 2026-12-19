@@ -9,8 +9,6 @@ VOX HEIST ROUNDTYPE
 	required_enemies = 4
 	recommended_enemies = 6
 
-	var/list/raid_objectives = list()	//Raid objectives.
-
 /datum/game_mode/heist/get_announce_content()
 	. = list()
 	. += "<B>The current game mode is - Heist!</B>"
@@ -45,7 +43,6 @@ VOX HEIST ROUNDTYPE
 	. = ..()
 	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	raider_role.setup_pending()
-	raid_objectives = raider_role.raider_objectives
 
 /datum/game_mode/heist/proc/is_raider_crew_safe()
 	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
@@ -66,6 +63,8 @@ VOX HEIST ROUNDTYPE
 	return 0
 
 /datum/game_mode/heist/declare_completion()
+	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	var/list/datum/objective/raid_objectives = raider_role.raider_objectives
 	//No objectives, go straight to the feedback.
 	if(!length(raid_objectives))
 		return ..()
@@ -120,45 +119,10 @@ VOX HEIST ROUNDTYPE
 
 	var/count = 1
 	for(var/datum/objective/objective in raid_objectives)
-		if(objective.check_completion())
-			to_world("<br><B>Objective #[count]</B>: [objective.explanation_text] <font color='green'><B>Success!</B></font>")
-			feedback_add_details("traitor_objective","[objective.type]|SUCCESS")
-		else
-			to_world("<br><B>Objective #[count]</B>: [objective.explanation_text] <font color='red'>Fail.</font>")
-			feedback_add_details("traitor_objective","[objective.type]|FAIL")
+		to_world(raider_role.get_objective_report(objective, count, objective.check_completion()))
 		count++
 
 	..()
-
-/datum/game_mode/proc/auto_declare_completion_heist()
-	var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	var/list/datum/mind/raiders = raider_role.current_antagonists
-	if(!length(raiders))
-		return
-
-	var/check_return = FALSE
-	if(IS_GAME_MODE(/datum/game_mode/heist))
-		check_return = TRUE
-
-	var/text = "<FONT size = 2><B>The vox raiders were:</B></FONT>"
-	for_no_type_check(var/datum/mind/vox, raiders)
-		text += "<br>[vox.key] was [vox.name] ("
-		if(check_return && (vox in raider_role.cortical_stacks))
-			var/obj/stack = raider_role.cortical_stacks[vox]
-			if(GET_AREA(stack) != locate(/area/shuttle/vox/start))
-				text += "left behind)"
-				continue
-		if(isnotnull(vox.current))
-			if(vox.current.stat == DEAD)
-				text += "died"
-			else
-				text += "survived"
-			if(vox.current.real_name != vox.name)
-				text += " as [vox.current.real_name]"
-		else
-			text += "body destroyed"
-		text += ")"
-	to_world(text)
 
 /datum/game_mode/heist/check_finished()
 	var/datum/shuttle/multi_shuttle/vox_shuttle = global.PCshuttle.shuttles["Vox Skipjack"]

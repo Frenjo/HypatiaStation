@@ -104,22 +104,11 @@
 	cult.grant_runeword(H)
 
 /datum/mind/proc/make_revolutionary()
-	var/list/datum/mind/head_revolutionaries = get_antagonists(/decl/special_role/revolutionary/head)
-	if(length(head_revolutionaries))
-		// copy targets
-		var/datum/mind/valid_head = locate() in head_revolutionaries
-		if(isnotnull(valid_head))
-			for(var/datum/objective/mutiny/O in valid_head.objectives)
-				var/datum/objective/mutiny/rev_obj = new /datum/objective/mutiny()
-				rev_obj.owner = src
-				rev_obj.target = O.target
-				rev_obj.explanation_text = "Assassinate [O.target.current.real_name], the [O.target.assigned_job.title]."
-				objectives.Add(rev_obj)
-			global.PCticker.mode.greet_revolutionary(src, 0)
 	current.verbs.Add(/mob/living/carbon/human/proc/RevConvert)
 	assign_special_role(/decl/special_role/revolutionary/head)
 
-	global.PCticker.mode.forge_revolutionary_objectives(src)
+	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	head_role.forge_mutiny_objectives(src)
 	global.PCticker.mode.greet_revolutionary(src, 0)
 
 	var/list/L = current.get_contents()

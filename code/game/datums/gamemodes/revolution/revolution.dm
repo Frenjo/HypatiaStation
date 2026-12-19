@@ -4,7 +4,7 @@
 // Just make sure the converter is a head before you call it!
 // To remove a rev (from brainwashing or w/e), call ticker.mode:remove_revolutionary(_THE_PLAYERS_MIND_),
 // this will also check they're not a head, so it can just be called freely
-// If the rev icons start going wrong for some reason, ticker.mode:update_all_rev_icons() can be called to correct them.
+// If the rev icons start going wrong for some reason, then update_team_icons() can be called on the revolutionary role to correct them.
 // If the game somtimes isn't registering a win properly, then ticker.mode.check_win() isn't being called somewhere.
 
 /datum/game_mode/revolution
@@ -64,15 +64,8 @@
 	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	head_role.setup_pending()
 
-	var/list/heads = get_living_heads()
 	for(var/datum/mind/rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
-		if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-			for(var/datum/mind/head_mind in heads)
-				var/datum/objective/mutiny/rev_obj = new
-				rev_obj.owner = rev_mind
-				rev_obj.target = head_mind
-				rev_obj.explanation_text = "Assassinate [head_mind.name], the [head_mind.assigned_job.title]."
-				rev_mind.objectives += rev_obj
+		head_role.forge_mutiny_objectives(rev_mind)
 
 	//	equip_traitor(rev_mind.current, 1) //changing how revs get assigned their uplink so they can get PDA uplinks. --NEO
 	//	Removing revolutionary uplinks.	-Pete
@@ -93,26 +86,11 @@
 	return 0
 
 
-/datum/game_mode/proc/forge_revolutionary_objectives(datum/mind/rev_mind)
-	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-		var/list/heads = get_living_heads()
-		for(var/datum/mind/head_mind in heads)
-			var/datum/objective/mutiny/rev_obj = new
-			rev_obj.owner = rev_mind
-			rev_obj.target = head_mind
-			rev_obj.explanation_text = "Assassinate [head_mind.name], the [head_mind.assigned_job.title]."
-			rev_mind.objectives += rev_obj
-
 /datum/game_mode/proc/greet_revolutionary(datum/mind/rev_mind, you_are = 1)
-	var/obj_count = 1
 	if(you_are)
 		to_chat(rev_mind.current, SPAN_INFO("You are a member of the revolutionaries' leadership!"))
-	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-		for_no_type_check(var/datum/objective/objective, rev_mind.objectives)
-			to_chat(rev_mind.current, "<B>Objective #[obj_count]</B>: [objective.explanation_text]")
-			obj_count++
-	else
-		FEEDBACK_ANTAGONIST_GREETING_GUIDE(rev_mind.current)
+	var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	head_role.show_objectives(rev_mind.current)
 
 /////////////////////////////////////////////////////////////////////////////////
 //This are equips the rev heads with their gear, and makes the clown not clumsy//
@@ -200,105 +178,6 @@
 			else
 				to_chat(M, "[rev_mind.current] looks like they just remembered their real allegiance!")
 
-
-/////////////////////////////////////////////////////////////////////////////////////////////////
-//Keeps track of players having the correct icons////////////////////////////////////////////////
-//CURRENTLY CONTAINS BUGS:///////////////////////////////////////////////////////////////////////
-//-PLAYERS THAT HAVE BEEN REVS FOR AWHILE OBTAIN THE BLUE ICON WHILE STILL NOT BEING A REV HEAD//
-// -Possibly caused by cloning of a standard rev/////////////////////////////////////////////////
-//-UNCONFIRMED: DECONVERTED REVS NOT LOSING THEIR ICON PROPERLY//////////////////////////////////
-/////////////////////////////////////////////////////////////////////////////////////////////////
-/datum/game_mode/proc/update_all_rev_icons()
-	spawn(0)
-		for(var/datum/mind/head_rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
-			if(head_rev_mind.current)
-				if(head_rev_mind.current.client)
-					for_no_type_check(var/image/I, head_rev_mind.current.client.images)
-						if(I.icon_state == "rev" || I.icon_state == "rev_head")
-							qdel(I)
-
-		for(var/datum/mind/rev_mind in get_antagonists(/decl/special_role/revolutionary))
-			if(rev_mind.current)
-				if(rev_mind.current.client)
-					for_no_type_check(var/image/I, rev_mind.current.client.images)
-						if(I.icon_state == "rev" || I.icon_state == "rev_head")
-							qdel(I)
-
-		for(var/datum/mind/head_rev in get_antagonists(/decl/special_role/revolutionary/head))
-			if(head_rev.current)
-				if(head_rev.current.client)
-					for(var/datum/mind/rev in get_antagonists(/decl/special_role/revolutionary))
-						if(rev.current)
-							var/I = image('icons/mob/mob.dmi', loc = rev.current, icon_state = "rev")
-							head_rev.current.client.images += I
-					for(var/datum/mind/head_rev_1 in get_antagonists(/decl/special_role/revolutionary/head))
-						if(head_rev_1.current)
-							var/I = image('icons/mob/mob.dmi', loc = head_rev_1.current, icon_state = "rev_head")
-							head_rev.current.client.images += I
-
-		for(var/datum/mind/rev in get_antagonists(/decl/special_role/revolutionary))
-			if(rev.current)
-				if(rev.current.client)
-					for(var/datum/mind/head_rev in get_antagonists(/decl/special_role/revolutionary/head))
-						if(head_rev.current)
-							var/I = image('icons/mob/mob.dmi', loc = head_rev.current, icon_state = "rev_head")
-							rev.current.client.images += I
-					for(var/datum/mind/rev_1 in get_antagonists(/decl/special_role/revolutionary))
-						if(rev_1.current)
-							var/I = image('icons/mob/mob.dmi', loc = rev_1.current, icon_state = "rev")
-							rev.current.client.images += I
-
-////////////////////////////////////////////////////
-//Keeps track of converted revs icons///////////////
-//Refer to above bugs. They may apply here as well//
-////////////////////////////////////////////////////
-/datum/game_mode/proc/update_rev_icons_added(datum/mind/rev_mind)
-	spawn(0)
-		for(var/datum/mind/head_rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
-			if(head_rev_mind.current)
-				if(head_rev_mind.current.client)
-					var/I = image('icons/mob/mob.dmi', loc = rev_mind.current, icon_state = "rev")
-					head_rev_mind.current.client.images += I
-			if(rev_mind.current)
-				if(rev_mind.current.client)
-					var/image/J = image('icons/mob/mob.dmi', loc = head_rev_mind.current, icon_state = "rev_head")
-					rev_mind.current.client.images += J
-
-		for(var/datum/mind/rev_mind_1 in get_antagonists(/decl/special_role/revolutionary))
-			if(rev_mind_1.current)
-				if(rev_mind_1.current.client)
-					var/I = image('icons/mob/mob.dmi', loc = rev_mind.current, icon_state = "rev")
-					rev_mind_1.current.client.images += I
-			if(rev_mind.current)
-				if(rev_mind.current.client)
-					var/image/J = image('icons/mob/mob.dmi', loc = rev_mind_1.current, icon_state = "rev")
-					rev_mind.current.client.images += J
-
-///////////////////////////////////
-//Keeps track of deconverted revs//
-///////////////////////////////////
-/datum/game_mode/proc/update_rev_icons_removed(datum/mind/rev_mind)
-	spawn(0)
-		for(var/datum/mind/head_rev_mind in get_antagonists(/decl/special_role/revolutionary/head))
-			if(head_rev_mind.current)
-				if(head_rev_mind.current.client)
-					for_no_type_check(var/image/I, head_rev_mind.current.client.images)
-						if((I.icon_state == "rev" || I.icon_state == "rev_head") && I.loc == rev_mind.current)
-							qdel(I)
-
-		for(var/datum/mind/rev_mind_1 in get_antagonists(/decl/special_role/revolutionary))
-			if(rev_mind_1.current)
-				if(rev_mind_1.current.client)
-					for_no_type_check(var/image/I, rev_mind_1.current.client.images)
-						if((I.icon_state == "rev" || I.icon_state == "rev_head") && I.loc == rev_mind.current)
-							qdel(I)
-
-		if(rev_mind.current)
-			if(rev_mind.current.client)
-				for_no_type_check(var/image/I, rev_mind.current.client.images)
-					if(I.icon_state == "rev" || I.icon_state == "rev_head")
-						qdel(I)
-
 //////////////////////////
 //Checks for rev victory//
 //////////////////////////
@@ -333,77 +212,6 @@
 			to_world(SPAN_DANGER("<FONT size = 3>The heads of staff managed to stop the revolution!</FONT>"))
 		..()
 	return 1
-
-/datum/game_mode/proc/auto_declare_completion_revolution()
-	var/list/datum/mind/head_revolutionaries = get_antagonists(/decl/special_role/revolutionary/head)
-	var/list/datum/mind/revolutionaries = get_antagonists(/decl/special_role/revolutionary)
-	if(!length(head_revolutionaries) && !length(revolutionaries) && !IS_GAME_MODE(/datum/game_mode/revolution))
-		return
-
-	var/list/targets = list()
-
-	if(length(head_revolutionaries) || IS_GAME_MODE(/datum/game_mode/revolution))
-		var/text = "<FONT size = 2><B>The head revolutionaries were:</B></FONT>"
-		for(var/datum/mind/headrev in head_revolutionaries)
-			text += "<br>[headrev.key] was [headrev.name] ("
-			if(headrev.current)
-				if(headrev.current.stat == DEAD)
-					text += "died"
-				else if(isnotstationlevel(headrev.current.z))
-					text += "fled the station"
-				else
-					text += "survived the revolution"
-				if(headrev.current.real_name != headrev.name)
-					text += " as [headrev.current.real_name]"
-			else
-				text += "body destroyed"
-			text += ")"
-
-			for(var/datum/objective/mutiny/objective in headrev.objectives)
-				targets |= objective.target
-		to_world(text)
-
-	if(length(revolutionaries) || IS_GAME_MODE(/datum/game_mode/revolution))
-		var/text = "<FONT size = 2><B>The revolutionaries were:</B></FONT>"
-		for(var/datum/mind/rev in revolutionaries)
-			text += "<br>[rev.key] was [rev.name] ("
-			if(rev.current)
-				if(rev.current.stat == DEAD)
-					text += "died"
-				else if(isnotstationlevel(rev.current.z))
-					text += "fled the station"
-				else
-					text += "survived the revolution"
-				if(rev.current.real_name != rev.name)
-					text += " as [rev.current.real_name]"
-			else
-				text += "body destroyed"
-			text += ")"
-		to_world(text)
-
-	if(length(head_revolutionaries) || length(revolutionaries) || IS_GAME_MODE(/datum/game_mode/revolution))
-		var/text = "<FONT size = 2><B>The heads of staff were:</B></FONT>"
-		var/list/heads = get_all_heads()
-		for(var/datum/mind/head in heads)
-			var/target = (head in targets)
-			if(target)
-				text += "<font color='red'>"
-			text += "<br>[head.key] was [head.name] ("
-			if(head.current)
-				if(head.current.stat == DEAD)
-					text += "died"
-				else if(isnotstationlevel(head.current.z))
-					text += "fled the station"
-				else
-					text += "survived the revolution"
-				if(head.current.real_name != head.name)
-					text += " as [head.current.real_name]"
-			else
-				text += "body destroyed"
-			text += ")"
-			if(target)
-				text += "</font>"
-		to_world(text)
 
 /proc/is_convertable_to_rev(datum/mind/mind)
 	return istype(mind) && ishuman(mind.current) && !(mind.assigned_job?.head_position) \

@@ -3,6 +3,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective
 	var/datum/mind/owner = null			//Who owns the objective.
+	var/special_role = null				//The typepath of the special role that it came from, if there is one.
 	var/explanation_text = "Nothing"	//What that person is supposed to do.
 	var/datum/mind/target = null		//If they are focused on a particular person.
 	var/target_amount = 0				//If they are focused on a particular number. Steal objectives have their own counter.

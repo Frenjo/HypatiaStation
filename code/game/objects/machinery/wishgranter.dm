@@ -59,11 +59,9 @@
 
 		user.update_mutations()
 
-		user.mind.assign_special_role(/decl/special_role/wish_granter_avatar)
-
-		var/datum/objective/silence/silence = new /datum/objective/silence()
-		silence.owner = user.mind
-		user.mind.objectives += silence
+		var/decl/special_role/wish_granter_avatar/avatar_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		avatar_role.add_antagonist(user.mind)
+		avatar_role.add_objective(user.mind, /datum/objective/silence)
 
 		var/obj_count = 1
 		for_no_type_check(var/datum/objective/OBJ, user.mind.objectives)

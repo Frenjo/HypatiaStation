@@ -77,53 +77,6 @@
 	to_chat(killer, "Use the code words in the order provided, during regular conversation, to identify other agents. Proceed with caution, however, as everyone is a potential foe.")
 	//End code phrase.
 
-/datum/game_mode/proc/auto_declare_completion_traitor()
-	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	var/list/datum/mind/traitors = traitor_role.get_reported_antagonists()
-	if(!length(traitors))
-		return
-
-	var/text = "<FONT size = 2><B>The traitors were:</B></FONT>"
-	for(var/datum/mind/traitor in traitors)
-		var/traitorwin = TRUE
-		text += "<br>[traitor.key] was [traitor.name] ("
-		if(isnotnull(traitor.current))
-			if(traitor.current.stat == DEAD)
-				text += "died"
-			else
-				text += "survived"
-			if(traitor.current.real_name != traitor.name)
-				text += " as [traitor.current.real_name]"
-		else
-			text += "body destroyed"
-		text += ")"
-
-		if(length(traitor.objectives))//If the traitor had no objectives, don't need to process this.
-			var/count = 1
-			for_no_type_check(var/datum/objective/objective, traitor.objectives)
-				if(objective.check_completion())
-					text += "<br><B>Objective #[count]</B>: [objective.explanation_text] <font color='green'><B>Success!</B></font>"
-					feedback_add_details("traitor_objective", "[objective.type]|SUCCESS")
-				else
-					text += "<br><B>Objective #[count]</B>: [objective.explanation_text] <font color='red'>Fail.</font>"
-					feedback_add_details("traitor_objective", "[objective.type]|FAIL")
-					traitorwin = FALSE
-				count++
-
-		var/special_role_text
-		if(traitor.has_special_role())
-			special_role_text = lowertext(jointext(traitor.get_special_role_names(), ", "))
-		else
-			special_role_text = "antagonist"
-		if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
-			if(traitorwin)
-				text += "<br><font color='green'><B>The [special_role_text] was successful!</B></font>"
-				feedback_add_details("traitor_success","SUCCESS")
-			else
-				text += "<br><font color='red'><B>The [special_role_text] has failed!</B></font>"
-				feedback_add_details("traitor_success","FAIL")
-	to_world(text)
-
 /datum/game_mode/proc/equip_traitor(mob/living/carbon/human/traitor_mob, safety = 0)
 	if(!istype(traitor_mob))
 		return

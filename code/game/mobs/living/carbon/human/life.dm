@@ -1824,24 +1824,8 @@
 		var/image/holder = hud_list[SPECIALROLE_HUD]
 		holder.icon_state = "hudblank"
 		if(mind?.has_special_role())
-			var/special_role = pick(mind.special_roles)
-			switch(special_role)
-				if(/decl/special_role/traitor, /decl/special_role/operative)
-					holder.icon_state = "hudsyndicate"
-				if(/decl/special_role/revolutionary)
-					holder.icon_state = "hudrevolutionary"
-				if(/decl/special_role/revolutionary/head)
-					holder.icon_state = "hudheadrevolutionary"
-				if(/decl/special_role/cultist)
-					holder.icon_state = "hudcultist"
-				if(/decl/special_role/changeling)
-					holder.icon_state = "hudchangeling"
-				if(/decl/special_role/wizard)
-					holder.icon_state = "hudwizard"
-				if(/decl/special_role/death_commando)
-					holder.icon_state = "huddeathsquad"
-				if(/decl/special_role/ninja)
-					holder.icon_state = "hudninja"
+			var/decl/special_role/role = GET_DECL_INSTANCE(pick(mind.special_roles))
+			holder.icon_state = role.antag_hud_icon_state
 
 			hud_list[SPECIALROLE_HUD] = holder
 	hud_updateflag = 0

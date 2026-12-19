@@ -37,9 +37,6 @@ CONTROLLER_DEF(pai)
 			card.setPersonality(pai)
 			card.looking_for_personality = 0
 
-			global.PCticker.mode.update_cult_icons_removed(card.pai.mind)
-			global.PCticker.mode.update_rev_icons_removed(card.pai.mind)
-
 			candidates.Remove(candidate)
 			CLOSE_BROWSER(user, "window=findPai")
 
