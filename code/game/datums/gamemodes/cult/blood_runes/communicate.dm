@@ -4,6 +4,10 @@
 	incantation = "O bidai nabora se%sma!"
 	can_imbue = TRUE
 
+	tome_order = 21
+	tome_name = "Communicate"
+	tome_description = "Invoking this rune allows you to relay a message to all cultists on the station and nearby space objects."
+
 /decl/blood_rune/communicate/invoke(mob/living/user, obj/effect/rune/blood/source)
 	if(!communicate(user, source))
 		fizzle(user, source)

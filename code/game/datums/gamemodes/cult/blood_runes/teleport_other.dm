@@ -5,6 +5,10 @@
 	incantation = "Sas%so c'arta forbici tarem!"
 	required_chanters = 3
 
+	tome_order = 2
+	tome_name = "Teleport other"
+	tome_description = "Teleport other allows for teleportation for any movable object to another rune with the same third word. You need 3 cultists chanting the invocation for this rune to work."
+
 /decl/blood_rune/teleport_other/invoke(mob/living/user, obj/effect/rune/blood/source)
 	var/list/obj/effect/rune/blood/destinations = get_linked_runes(source, source.word3)
 	if(length(destinations) >= 2)

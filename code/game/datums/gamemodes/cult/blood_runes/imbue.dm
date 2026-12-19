@@ -3,6 +3,10 @@
 	words = list("hell", "technology", "join")
 	incantation = "H'drak v%loso, mir'kanas verbot!"
 
+	tome_order = 13
+	tome_name = "Imbue a talisman"
+	tome_description = "This rune allows you to imbue the magic of some runes into paper talismans. Create an imbue rune, then an appropriate rune beside it. Put an empty piece of paper on the imbue rune and invoke it. You will now have a one-use talisman with the power of the target rune. Using a talisman drains some health, so be careful with it. You can imbue a talisman with power of the following runes: summon tome, reveal, conceal, teleport, disable technology, communicate, deafen, blind, stun and summon cultist armor."
+
 /decl/blood_rune/imbue/invoke(mob/living/user, obj/effect/rune/blood/source)
 	var/obj/item/paper/blank_paper
 	var/has_tainted_paper = FALSE

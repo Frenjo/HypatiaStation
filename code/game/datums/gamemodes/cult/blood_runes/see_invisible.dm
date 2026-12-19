@@ -3,6 +3,10 @@
 	words = list("see", "hell", "join")
 	incantation = "Rash'tla sektath mal%zua. Zasan therium vivira. Itonis al'ra matum!"
 
+	tome_order = 24
+	tome_name = "See Invisible"
+	tome_description = "When invoked when standing on it, this rune allows the user to see the the world beyond as long as he does not move."
+
 /decl/blood_rune/see_invisible/invoke(mob/living/carbon/user, obj/effect/rune/blood/source)
 	if(!iscarbon(user) || user.loc != source.loc)
 		fizzle(user, source)

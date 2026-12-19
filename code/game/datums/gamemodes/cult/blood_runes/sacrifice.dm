@@ -4,6 +4,10 @@
 	incantation = "Barhah hra zar%garis!"
 	required_chanters = 3
 
+	tome_order = 14
+	tome_name = "Sacrifice"
+	tome_description = "Sacrifice rune allows you to sacrifice a living thing or a body to the Geometer of Blood. Monkeys and dead humans are the most basic sacrifices, they might or might not be enough to gain His favor. A living human is what a real sacrifice should be, however, you will need 3 people chanting the invocation to sacrifice a living person."
+
 /decl/blood_rune/sacrifice/invoke(mob/living/user, obj/effect/rune/blood/source)
 	var/list/mob/living/victims = list()
 	for(var/mob/living/carbon/human/V in source.loc)	//Checks for non-cultist humans to sacrifice

@@ -4,6 +4,11 @@
 	incantation = "Nikt%o barada kla'atu!"
 	can_imbue = TRUE
 
+	tome_order = 10
+	tome_name = "Reveal hidden runes"
+	tome_heading = "Reveal runes"
+	tome_description = "This rune is made to reverse the process of hiding a rune. It reveals all hidden runes in a rather large area around it."
+
 /decl/blood_rune/reveal/invoke(mob/living/user, obj/effect/rune/blood/source)
 	if(!reveal_runes(source, 6))
 		fizzle(user, source)

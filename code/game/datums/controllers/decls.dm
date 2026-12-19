@@ -39,3 +39,20 @@ CONTROLLER_DEF(decls)
 			var/decl/decl = GET_DECL_INSTANCE(path)
 			. += decl
 		instance_lists_by_type[prototype] = .
+
+// Returns every subtype of the provided decl which has a value for the provided variable, ordered from lowest to highest.
+/proc/get_ordered_decls(base_path, order_variable)
+	RETURN_TYPE(/list/decl)
+
+	var/list/decl/ordered = list()
+	for_no_type_check(var/decl/entry, GET_DECL_SUBTYPE_INSTANCES(base_path))
+		if(isnull(entry.vars[order_variable]))
+			continue
+
+		var/index = 1
+		for_no_type_check(var/decl/other, ordered)
+			if(other.vars[order_variable] > entry.vars[order_variable])
+				break
+			index++
+		ordered.Insert(index, entry)
+	return ordered

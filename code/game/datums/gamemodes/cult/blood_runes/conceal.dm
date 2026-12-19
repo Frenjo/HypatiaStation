@@ -4,6 +4,10 @@
 	incantation = "Kla%atu barada nikt'o!"
 	can_imbue = TRUE
 
+	tome_order = 9
+	tome_name = "Hide runes"
+	tome_description = "This rune makes all nearby runes completely invisible. They are still there and will work if activated somehow, but you cannot invoke them directly if you do not see them."
+
 /decl/blood_rune/conceal/invoke(mob/living/user, obj/effect/rune/blood/source)
 	if(!conceal_runes(source, 4))
 		fizzle(user, source)

@@ -4,6 +4,10 @@
 	incantation = "Sti% kaliesin!"
 	can_imbue = TRUE
 
+	tome_order = 19
+	tome_name = "Blind"
+	tome_description = "This rune temporarily blinds all non-cultists around you. Very robust. Use together with the deafen rune to leave your enemies completely helpless."
+
 /decl/blood_rune/blind/invoke(mob/living/user, obj/effect/rune/blood/source)
 	var/affected = FALSE
 	for(var/mob/living/carbon/C in viewers(source))

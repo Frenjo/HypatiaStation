@@ -4,6 +4,10 @@
 	incantation = "N%ath reth sh'yro eth d'raggathnor!"
 	can_imbue = TRUE
 
+	tome_order = 3
+	tome_name = "Summon new tome"
+	tome_description = "Invoking this rune summons a new arcane tome."
+
 /decl/blood_rune/summon_tome/invoke(mob/living/user, obj/effect/rune/blood/source)
 	summon_tome(user, source)
 

@@ -4,6 +4,10 @@
 	incantation = "Khari%d! Gual'te nikka!"
 	required_chanters = 3
 
+	tome_order = 17
+	tome_name = "Free a cultist"
+	tome_description = "This rune unhandcuffs and unbuckles any cultist of your choice, no matter where he is. You need to have 3 people invoking the rune for it to work. Invoking it takes heavy strain on the bodies of all chanting cultists."
+
 /decl/blood_rune/free_cultist/invoke(mob/living/user, obj/effect/rune/blood/source)
 	var/list/mob/living/carbon/chanters = get_chanters(source)
 	if(length(chanters) < required_chanters)

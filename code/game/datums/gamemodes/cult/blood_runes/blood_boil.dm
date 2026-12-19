@@ -4,6 +4,11 @@
 	incantation = "Dedo ol%btoh!"
 	required_chanters = 3
 
+	tome_order = 20
+	tome_name = "Blood Boil"
+	tome_heading = "Blood boil"
+	tome_description = "This rune boils the blood all non-cultists in visible range. The damage is enough to instantly critically hurt any person. You need 3 cultists invoking the rune for it to work. This rune is unreliable and may cause unpredicted effect when invoked. It also drains significant amount of your health when succesfully invoked."
+
 /decl/blood_rune/blood_boil/invoke(mob/living/user, obj/effect/rune/blood/source) //cultists need at least one DANGEROUS rune. Even if they're all stealthy.
 	if(!has_enough_chanters(source))
 		fizzle(user, source)

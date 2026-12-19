@@ -5,6 +5,10 @@
 	incantation = "Sas%so c'arta forbici!"
 	can_imbue = TRUE
 
+	tome_order = 1
+	tome_name = "Teleport self"
+	tome_description = "Teleport rune is a special rune, as it only needs two words, with the third word being destination. Basically, when you have two runes with the same destination, invoking one will teleport you to the other one. If there are more than 2 runes, you will be teleported to a random one. Runes with different third words will create separate networks. You can imbue this rune into a talisman, giving you a great escape mechanism."
+
 /decl/blood_rune/teleport/invoke(mob/living/user, obj/effect/rune/blood/source)
 	teleport(user, source, source.word3)
 

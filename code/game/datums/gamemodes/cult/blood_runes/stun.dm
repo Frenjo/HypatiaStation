@@ -5,6 +5,10 @@
 	can_imbue = TRUE
 	talisman_needs_target = TRUE
 
+	tome_order = 22
+	tome_name = "Stun"
+	tome_description = "Unlike other runes, this ons is supposed to be used in talisman form. When invoked directly, it simply releases some dark energy, briefly stunning everyone around. When imbued into a talisman, you can force all of its energy into one person, stunning him so hard he cant even speak. However, effect wears off rather fast."
+
 // When this is used as a rune, it flashes and stuns everyone around.
 /decl/blood_rune/stun/invoke(mob/living/user, obj/effect/rune/blood/source)
 	chant(user, source)

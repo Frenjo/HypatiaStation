@@ -99,18 +99,7 @@
 /proc/get_ordered_special_roles(order_variable)
 	RETURN_TYPE(/list/decl/special_role)
 
-	var/list/decl/special_role/roles = list()
-	for_no_type_check(var/decl/special_role/role, GET_DECL_SUBTYPE_INSTANCES(/decl/special_role))
-		if(isnull(role.vars[order_variable]))
-			continue
-
-		var/index = 1
-		for_no_type_check(var/decl/special_role/other, roles)
-			if(other.vars[order_variable] > role.vars[order_variable])
-				break
-			index++
-		roles.Insert(index, role)
-	return roles
+	return get_ordered_decls(/decl/special_role, order_variable)
 
 // Returns every special role without a place in the panel, in alphabetical order.
 /proc/get_unordered_panel_roles()

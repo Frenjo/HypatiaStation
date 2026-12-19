@@ -15,6 +15,11 @@
 	var/can_imbue = FALSE // Whether this can be made into a talisman.
 	var/talisman_needs_target = FALSE // Whether the talisman is used by attacking somebody instead of by activating it.
 
+	var/tome_order = null // Where this goes in the arcane tome, from lowest to highest. Runes without one aren't listed.
+	var/tome_name = null
+	var/tome_heading = null // The title above the description, if it isn't the same as the name in the contents.
+	var/tome_description = null
+
 // Returns the rune which is made up of the provided words, or null if they don't mean anything.
 /proc/get_blood_rune(word1, word2, word3)
 	RETURN_TYPE(/decl/blood_rune)
@@ -54,6 +59,15 @@
  */
 /decl/blood_rune/proc/invoke_talisman(mob/living/user, obj/item/paper/talisman/source, mob/living/target)
 	return TRUE
+
+// Returns what this rune's words are for the arcane tome.
+/decl/blood_rune/proc/get_tome_words()
+	. = list()
+	for(var/word in words)
+		. += capitalize(word)
+	if(has_destination)
+		. += "(word)"
+	return jointext(., " ")
 
 // Runes are chanted out loud, but talismans only need to be whispered.
 /decl/blood_rune/proc/chant(mob/living/user, atom/source, message = incantation)

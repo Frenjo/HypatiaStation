@@ -3,6 +3,11 @@
 	words = list("blood", "join", "hell")
 	incantation = "Pasnar val'keriam usinar. Savrae ines amutan. Yam'toth remium il'tarat!"
 
+	tome_order = 8
+	tome_name = "Raise dead"
+	tome_heading = "Raise Dead"
+	tome_description = "This rune allows for the resurrection of any dead person. You will need a dead human body and a living human sacrifice. Make 2 raise dead runes. Put a living, awake human on top of one, and a dead body on the other one. When you invoke the rune, the life force of the living human will be transferred into the dead body, allowing a ghost standing on top of the dead body to enter it, instantly and fully healing it. Use other runes to ensure there is a ghost ready to be resurrected."
+
 /decl/blood_rune/raise_dead/invoke(mob/living/user, obj/effect/rune/blood/source)
 	var/mob/living/carbon/human/corpse_to_raise
 	var/mob/living/carbon/human/body_to_sacrifice

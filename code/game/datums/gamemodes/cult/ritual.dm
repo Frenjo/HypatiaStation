@@ -30,8 +30,6 @@ var/engwords = list(
 	throw_speed = 1
 	throw_range = 5
 	w_class = WEIGHT_CLASS_SMALL
-	var/notedat = ""
-	var/tomedat = ""
 	var/list/words = list(
 		"ire" = "ire",
 		"ego" = "ego",
@@ -45,101 +43,47 @@ var/engwords = list(
 		"geeri" = "geeri"
 	)
 
-	tomedat = {"<html>
-				<head>
-				<style>
-				h1 {font-size: 25px; margin: 15px 0px 5px;}
-				h2 {font-size: 20px; margin: 15px 0px 5px;}
-				li {margin: 2px 0px 2px 15px;}
-				ul {list-style: none; margin: 5px; padding: 0px;}
-				ol {margin: 5px; padding: 0px 15px;}
-				</style>
-				</head>
-				<body>
-				<h1>The scriptures of Nar-Sie, The One Who Sees, The Geometer of Blood.</h1>
+// Returns the page that describes every rune, which is the same for every tome.
+/obj/item/tome/proc/get_scriptures()
+	var/static/scriptures = null
+	if(isnotnull(scriptures))
+		return scriptures
 
-				<i>The book is written in an unknown dialect, there are lots of pictures of various complex geometric shapes. You find some notes in english that give you basic understanding of the many runes written in the book. The notes give you an understanding what the words for the runes should be. However, you do not know how to write all these words in this dialect.</i><br>
-				<i>Below is the summary of the runes.</i> <br>
+	var/contents = ""
+	var/descriptions = ""
+	for_no_type_check(var/decl/blood_rune/rune, get_ordered_decls(/decl/blood_rune, "tome_order"))
+		contents += "<b>[rune.tome_name]: </b>[rune.get_tome_words()]<br>"
+		descriptions += "<h3>[rune.tome_heading || rune.tome_name]</h3>[rune.tome_description]<br>"
 
-				<h2>Contents</h2>
-				<p>
-				<b>Teleport self: </b>Travel Self (word)<br>
-				<b>Teleport other: </b>Travel Other (word)<br>
-				<b>Summon new tome: </b>See Blood Hell<br>
-				<b>Convert a person: </b>Join Blood Self<br>
-				<b>Summon Nar-Sie: </b>Hell Join Self<br>
-				<b>Disable technology: </b>Destroy See Technology<br>
-				<b>Drain blood: </b>Travel Blood Self<br>
-				<b>Raise dead: </b>Blood Join Hell<br>
-				<b>Hide runes: </b>Hide See Blood<br>
-				<b>Reveal hidden runes: </b>Blood See Hide<br>
-				<b>Leave your body: </b>Hell travel self<br>
-				<b>Ghost Manifest: </b>Blood See Travel<br>
-				<b>Imbue a talisman: </b>Hell Technology Join<br>
-				<b>Sacrifice: </b>Hell Blood Join<br>
-				<b>Create a wall: </b>Destroy Travel Self<br>
-				<b>Summon cultist: </b>Join Other Self<br>
-				<b>Free a cultist: </b>Travel technology other<br>
-				<b>Deafen: </b>Hide Other See<br>
-				<b>Blind: </b>Destroy See Other<br>
-				<b>Blood Boil: </b>Destroy See Blood<br>
-				<b>Communicate: </b>Self Other Technology<br>
-				<b>Stun: </b>Join Hide Technology<br>
-				<b>Summon Cultist Armor: </b>Hell Destroy Other<br>
-				<b>See Invisible: </b>See Hell Join<br>
-				</p>
-				<h2>Rune Descriptions</h2>
-				<h3>Teleport self</h3>
-				Teleport rune is a special rune, as it only needs two words, with the third word being destination. Basically, when you have two runes with the same destination, invoking one will teleport you to the other one. If there are more than 2 runes, you will be teleported to a random one. Runes with different third words will create separate networks. You can imbue this rune into a talisman, giving you a great escape mechanism.<br>
-				<h3>Teleport other</h3>
-				Teleport other allows for teleportation for any movable object to another rune with the same third word. You need 3 cultists chanting the invocation for this rune to work.<br>
-				<h3>Summon new tome</h3>
-				Invoking this rune summons a new arcane tome.
-				<h3>Convert a person</h3>
-				This rune opens target's mind to the realm of Nar-Sie, which usually results in this person joining the cult. However, some people (mostly the ones who posess high authority) have strong enough will to stay true to their old ideals. <br>
-				<h3>Summon Nar-Sie</h3>
-				The ultimate rune. It summons the Avatar of Nar-Sie himself, tearing a huge hole in reality and consuming everything around it. Summoning it is the final goal of any cult.<br>
-				<h3>Disable Technology</h3>
-				Invoking this rune creates a strong electromagnetic pulse in a small radius, making it basically analogic to an EMP grenade. You can imbue this rune into a talisman, making it a decent defensive item.<br>
-				<h3>Drain Blood</h3>
-				This rune instantly heals you of some brute damage at the expense of a person placed on top of the rune. Whenever you invoke a drain rune, ALL drain runes on the station are activated, draining blood from anyone located on top of those runes. This includes yourself, though the blood you drain from yourself just comes back to you. This might help you identify this rune when studying words. One drain gives up to 25HP per each victim, but you can repeat it if you need more. Draining only works on living people, so you might need to recharge your "Battery" once its empty. Drinking too much blood at once might cause blood hunger.<br>
-				<h3>Raise Dead</h3>
-				This rune allows for the resurrection of any dead person. You will need a dead human body and a living human sacrifice. Make 2 raise dead runes. Put a living, awake human on top of one, and a dead body on the other one. When you invoke the rune, the life force of the living human will be transferred into the dead body, allowing a ghost standing on top of the dead body to enter it, instantly and fully healing it. Use other runes to ensure there is a ghost ready to be resurrected.<br>
-				<h3>Hide runes</h3>
-				This rune makes all nearby runes completely invisible. They are still there and will work if activated somehow, but you cannot invoke them directly if you do not see them.<br>
-				<h3>Reveal runes</h3>
-				This rune is made to reverse the process of hiding a rune. It reveals all hidden runes in a rather large area around it.
-				<h3>Leave your body</h3>
-				This rune gently rips your soul out of your body, leaving it intact. You can observe the surroundings as a ghost as well as communicate with other ghosts. Your body takes damage while you are there, so ensure your journey is not too long, or you might never come back.<br>
-				<h3>Manifest a ghost</h3>
-				Unlike the Raise Dead rune, this rune does not require any special preparations or vessels. Instead of using full lifeforce of a sacrifice, it will drain YOUR lifeforce. Stand on the rune and invoke it. If theres a ghost standing over the rune, it will materialise, and will live as long as you dont move off the rune or die. You can put a paper with a name on the rune to make the new body look like that person.<br>
-				<h3>Imbue a talisman</h3>
-				This rune allows you to imbue the magic of some runes into paper talismans. Create an imbue rune, then an appropriate rune beside it. Put an empty piece of paper on the imbue rune and invoke it. You will now have a one-use talisman with the power of the target rune. Using a talisman drains some health, so be careful with it. You can imbue a talisman with power of the following runes: summon tome, reveal, conceal, teleport, tisable technology, communicate, deafen, blind and stun.<br>
-				<h3>Sacrifice</h3>
-				Sacrifice rune allows you to sacrifice a living thing or a body to the Geometer of Blood. Monkeys and dead humans are the most basic sacrifices, they might or might not be enough to gain His favor. A living human is what a real sacrifice should be, however, you will need 3 people chanting the invocation to sacrifice a living person.
-				<h3>Create a wall</h3>
-				Invoking this rune solidifies the air above it, creating an an invisible wall. To remove the wall, simply invoke the rune again.
-				<h3>Summon cultist</h3>
-				This rune allows you to summon a fellow cultist to your location. The target cultist must be unhandcuffed ant not buckled to anything. You also need to have 3 people chanting at the rune to succesfully invoke it. Invoking it takes heavy strain on the bodies of all chanting cultists.<br>
-				<h3>Free a cultist</h3>
-				This rune unhandcuffs and unbuckles any cultist of your choice, no matter where he is. You need to have 3 people invoking the rune for it to work. Invoking it takes heavy strain on the bodies of all chanting cultists.<br>
-				<h3>Deafen</h3>
-				This rune temporarily deafens all non-cultists around you.<br>
-				<h3>Blind</h3>
-				This rune temporarily blinds all non-cultists around you. Very robust. Use together with the deafen rune to leave your enemies completely helpless.<br>
-				<h3>Blood boil</h3>
-				This rune boils the blood all non-cultists in visible range. The damage is enough to instantly critically hurt any person. You need 3 cultists invoking the rune for it to work. This rune is unreliable and may cause unpredicted effect when invoked. It also drains significant amount of your health when succesfully invoked.<br>
-				<h3>Communicate</h3>
-				Invoking this rune allows you to relay a message to all cultists on the station and nearby space objects.
-				<h3>Stun</h3>
-				Unlike other runes, this ons is supposed to be used in talisman form. When invoked directly, it simply releases some dark energy, briefly stunning everyone around. When imbued into a talisman, you can force all of its energy into one person, stunning him so hard he cant even speak. However, effect wears off rather fast.<br>
-				<h3>Equip Armor</h3>
-				When this rune is invoked, either from a rune or a talisman, it will equip the user with the armor of the followers of Nar-Sie. To use this rune to its fullest extent, make sure you are not wearing any form of headgear, armor, gloves or shoes, and make sure you are not holding anything in your hands.<br>
-				<h3>See Invisible</h3>
-				When invoked when standing on it, this rune allows the user to see the the world beyond as long as he does not move.<br>
-				</body>
-				</html>
-				"}
+	scriptures = {"<html>
+		<head>
+		<style>
+		h1 {font-size: 25px; margin: 15px 0px 5px;}
+		h2 {font-size: 20px; margin: 15px 0px 5px;}
+		li {margin: 2px 0px 2px 15px;}
+		ul {list-style: none; margin: 5px; padding: 0px;}
+		ol {margin: 5px; padding: 0px 15px;}
+		</style>
+		</head>
+		<body>
+		<h1>The scriptures of Nar-Sie, The One Who Sees, The Geometer of Blood.</h1>
+
+		<i>The book is written in an unknown dialect, there are lots of pictures of various complex geometric shapes. You find some notes in english that give you basic understanding of the many runes written in the book. The notes give you an understanding what the words for the runes should be. However, you do not know how to write all these words in this dialect.</i><br>
+		<i>Below is the summary of the runes.</i> <br>
+		<h2>Contents</h2>
+		<p>[contents]</p>
+		<h2>Rune Descriptions</h2>
+		[descriptions]
+		</body>
+		</html>
+	"}
+	return scriptures
+
+// Returns the page where cultists keep track of what they think each word means.
+/obj/item/tome/proc/get_notes()
+	. = "<br><b>Word translation notes</b> <br>"
+	for(var/i in 1 to length(words))
+		. += "[words[i]] is <a href='byond://?src=\ref[src];number=[i];action=change'>[words[words[i]]]</A> <A href='byond://?src=\ref[src];number=[i];action=clear'>Clear</A><BR>"
 
 /obj/item/tome/can_handle_topic(mob/user)
 	. = ..()
@@ -162,40 +106,7 @@ var/engwords = list(
 				if((words[w] == words[words[number]]) && (w != words[number]))
 					words[w] = w
 
-	notedat = {"
-				<br><b>Word translation notes</b> <br>
-				[words[1]] is <a href='byond://?src=\ref[src];number=1;action=change'>[words[words[1]]]</A> <A href='byond://?src=\ref[src];number=1;action=clear'>Clear</A><BR>
-				[words[2]] is <A href='byond://?src=\ref[src];number=2;action=change'>[words[words[2]]]</A> <A href='byond://?src=\ref[src];number=2;action=clear'>Clear</A><BR>
-				[words[3]] is <a href='byond://?src=\ref[src];number=3;action=change'>[words[words[3]]]</A> <A href='byond://?src=\ref[src];number=3;action=clear'>Clear</A><BR>
-				[words[4]] is <a href='byond://?src=\ref[src];number=4;action=change'>[words[words[4]]]</A> <A href='byond://?src=\ref[src];number=4;action=clear'>Clear</A><BR>
-				[words[5]] is <a href='byond://?src=\ref[src];number=5;action=change'>[words[words[5]]]</A> <A href='byond://?src=\ref[src];number=5;action=clear'>Clear</A><BR>
-				[words[6]] is <a href='byond://?src=\ref[src];number=6;action=change'>[words[words[6]]]</A> <A href='byond://?src=\ref[src];number=6;action=clear'>Clear</A><BR>
-				[words[7]] is <a href='byond://?src=\ref[src];number=7;action=change'>[words[words[7]]]</A> <A href='byond://?src=\ref[src];number=7;action=clear'>Clear</A><BR>
-				[words[8]] is <a href='byond://?src=\ref[src];number=8;action=change'>[words[words[8]]]</A> <A href='byond://?src=\ref[src];number=8;action=clear'>Clear</A><BR>
-				[words[9]] is <a href='byond://?src=\ref[src];number=9;action=change'>[words[words[9]]]</A> <A href='byond://?src=\ref[src];number=9;action=clear'>Clear</A><BR>
-				[words[10]] is <a href='byond://?src=\ref[src];number=10;action=change'>[words[words[10]]]</A> <A href='byond://?src=\ref[src];number=10;action=clear'>Clear</A><BR>
-				"}
-	SHOW_BROWSER(user, "[notedat]", "window=notes")
-//		call(/obj/item/tome/proc/edit_notes)()
-
-
-//	proc/edit_notes()     FUCK IT. Cant get it to work properly. - K0000
-//		to_world("its been called! [usr]")
-//		notedat = {"
-//		<br><b>Word translation notes</b> <br>
-//			[words[1]] is <a href='byond://?src=\ref[src];number=1;action=change'>[words[words[1]]]</A> <A href='byond://?src=\ref[src];number=1;action=clear'>Clear</A><BR>
-//			[words[2]] is <A href='byond://?src=\ref[src];number=2;action=change'>[words[words[2]]]</A> <A href='byond://?src=\ref[src];number=2;action=clear'>Clear</A><BR>
-//			[words[3]] is <a href='byond://?src=\ref[src];number=3;action=change'>[words[words[3]]]</A> <A href='byond://?src=\ref[src];number=3;action=clear'>Clear</A><BR>
-//			[words[4]] is <a href='byond://?src=\ref[src];number=4;action=change'>[words[words[4]]]</A> <A href='byond://?src=\ref[src];number=4;action=clear'>Clear</A><BR>
-//			[words[5]] is <a href='byond://?src=\ref[src];number=5;action=change'>[words[words[5]]]</A> <A href='byond://?src=\ref[src];number=5;action=clear'>Clear</A><BR>
-//			[words[6]] is <a href='byond://?src=\ref[src];number=6;action=change'>[words[words[6]]]</A> <A href='byond://?src=\ref[src];number=6;action=clear'>Clear</A><BR>
-//			[words[7]] is <a href='byond://?src=\ref[src];number=7;action=change'>[words[words[7]]]</A> <A href='byond://?src=\ref[src];number=7;action=clear'>Clear</A><BR>
-//			[words[8]] is <a href='byond://?src=\ref[src];number=8;action=change'>[words[words[8]]]</A> <A href='byond://?src=\ref[src];number=8;action=clear'>Clear</A><BR>
-//			[words[9]] is <a href='byond://?src=\ref[src];number=9;action=change'>[words[words[9]]]</A> <A href='byond://?src=\ref[src];number=9;action=clear'>Clear</A><BR>
-//			[words[10]] is <a href='byond://?src=\ref[src];number=10;action=change'>[words[words[10]]]</A> <A href='byond://?src=\ref[src];number=10;action=clear'>Clear</A><BR>
-//					"}
-//		to_chat(usr, "whatev")
-//		CLOSE_BROWSER(usr, "window=tank")
+	SHOW_BROWSER(user, get_notes(), "window=notes")
 
 /obj/item/tome/attack(mob/living/M, mob/living/user)
 	M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has had the [name] used on him by [user.name] ([user.ckey])</font>"
@@ -220,108 +131,71 @@ var/engwords = list(
 	to_chat(user, SPAN_WARNING("You feel searing heat inside!")) // This has always confused me. Why does the person DOING the beating feel searing heat?
 
 /obj/item/tome/attack_self(mob/living/user)
-	usr = user
-	if(!usr.canmove || usr.stat || usr.restrained())
+	if(!user.canmove || user.stat || user.restrained())
 		return
 
 	if(!cultwords["travel"])
 		runerandom()
-	if(iscultist(user))
-		if(!isturf(user.loc))
-			to_chat(user, SPAN_WARNING("You do not have enough space to write a proper rune."))
-			return
-
-		if(length(GLOBL.rune_list) >= 26 + runedec + length(get_antagonists(/decl/special_role/cultist))) //including the useless rune at the secret room, shouldn't count against the limit of 25 runes - Urist
-			alert("The cloth of reality can't take that much of a strain. Remove some runes first!")
-			return
-		else
-			switch(alert("You open the tome", , "Read it", "Scribe a rune", "Notes")) //Fuck the "Cancel" option. Rewrite the whole tome interface yourself if you want it to work better. And input() is just ugly. - K0000
-				if("Cancel")
-					return
-				if("Read it")
-					if(usr.get_active_hand() != src)
-						return
-					SHOW_BROWSER(user, tomedat, "window=Arcane Tome")
-					return
-				if("Notes")
-					if(usr.get_active_hand() != src)
-						return
-					notedat = {"
-				<br><b>Word translation notes</b> <br>
-				[words[1]] is <a href='byond://?src=\ref[src];number=1;action=change'>[words[words[1]]]</A> <A href='byond://?src=\ref[src];number=1;action=clear'>Clear</A><BR>
-				[words[2]] is <A href='byond://?src=\ref[src];number=2;action=change'>[words[words[2]]]</A> <A href='byond://?src=\ref[src];number=2;action=clear'>Clear</A><BR>
-				[words[3]] is <a href='byond://?src=\ref[src];number=3;action=change'>[words[words[3]]]</A> <A href='byond://?src=\ref[src];number=3;action=clear'>Clear</A><BR>
-				[words[4]] is <a href='byond://?src=\ref[src];number=4;action=change'>[words[words[4]]]</A> <A href='byond://?src=\ref[src];number=4;action=clear'>Clear</A><BR>
-				[words[5]] is <a href='byond://?src=\ref[src];number=5;action=change'>[words[words[5]]]</A> <A href='byond://?src=\ref[src];number=5;action=clear'>Clear</A><BR>
-				[words[6]] is <a href='byond://?src=\ref[src];number=6;action=change'>[words[words[6]]]</A> <A href='byond://?src=\ref[src];number=6;action=clear'>Clear</A><BR>
-				[words[7]] is <a href='byond://?src=\ref[src];number=7;action=change'>[words[words[7]]]</A> <A href='byond://?src=\ref[src];number=7;action=clear'>Clear</A><BR>
-				[words[8]] is <a href='byond://?src=\ref[src];number=8;action=change'>[words[words[8]]]</A> <A href='byond://?src=\ref[src];number=8;action=clear'>Clear</A><BR>
-				[words[9]] is <a href='byond://?src=\ref[src];number=9;action=change'>[words[words[9]]]</A> <A href='byond://?src=\ref[src];number=9;action=clear'>Clear</A><BR>
-				[words[10]] is <a href='byond://?src=\ref[src];number=10;action=change'>[words[words[10]]]</A> <A href='byond://?src=\ref[src];number=10;action=clear'>Clear</A><BR>
-				"}
-//						call(/obj/item/tome/proc/edit_notes)()
-					SHOW_BROWSER(user, notedat, "window=notes")
-					return
-		if(usr.get_active_hand() != src)
-			return
-
-		var/w1
-		var/w2
-		var/w3
-		var/list/english = list()
-		for(var/w in words)
-			english += words[w]
-		if(usr)
-			w1 = input("Write your first rune:", "Rune Scribing") in english
-			for(var/w in words)
-				if (words[w] == w1)
-					w1 = w
-		if(usr)
-			w2 = input("Write your second rune:", "Rune Scribing") in english
-			for(var/w in words)
-				if (words[w] == w2)
-					w2 = w
-		if(usr)
-			w3 = input("Write your third rune:", "Rune Scribing") in english
-			for(var/w in words)
-				if (words[w] == w3)
-					w3 = w
-
-		if(usr.get_active_hand() != src)
-			return
-
-		visible_message(
-			SPAN_WARNING("[user] slices open a finger and begins to chant and paint symbols on the floor."),
-			SPAN_WARNING("You hear chanting.")
-		)
-		to_chat(user, SPAN_WARNING("You slice open one of your fingers and begin drawing a rune on the floor whilst chanting the ritual that binds your life essence with the dark arcane energies flowing through the surrounding world."))
-		user.take_overall_damage((rand(9) + 1) / 10) // 0.1 to 1.0 damage
-		if(do_after(user, 50))
-			if(usr.get_active_hand() != src)
-				return
-			var/mob/living/carbon/human/H = user
-			var/obj/effect/rune/blood/R = new /obj/effect/rune/blood(user.loc)
-			to_chat(user, SPAN_WARNING("You finish drawing the arcane markings of the Geometer."))
-			R.set_words(w1, w2, w3)
-			R.check_icon()
-			R.blood_DNA = list()
-			R.blood_DNA[H.dna.unique_enzymes] = H.dna.b_type
-		return
-	else
+	if(!iscultist(user))
 		to_chat(user, "The book seems full of illegible scribbles. Is this a joke?")
 		return
+	if(!isturf(user.loc))
+		to_chat(user, SPAN_WARNING("You do not have enough space to write a proper rune."))
+		return
+	if(length(GLOBL.rune_list) >= 26 + runedec + length(get_antagonists(/decl/special_role/cultist))) //including the useless rune at the secret room, shouldn't count against the limit of 25 runes - Urist
+		alert(user, "The cloth of reality can't take that much of a strain. Remove some runes first!")
+		return
+
+	var/choice = alert(user, "You open the tome", , "Read it", "Scribe a rune", "Notes")
+	if(user.get_active_hand() != src)
+		return
+	switch(choice)
+		if("Read it")
+			SHOW_BROWSER(user, get_scriptures(), "window=Arcane Tome")
+		if("Notes")
+			SHOW_BROWSER(user, get_notes(), "window=notes")
+		if("Scribe a rune")
+			scribe_rune(user)
+
+/obj/item/tome/proc/scribe_rune(mob/living/user)
+	var/word1 = choose_word(user, "Write your first rune:")
+	var/word2 = choose_word(user, "Write your second rune:")
+	var/word3 = choose_word(user, "Write your third rune:")
+	if(user.get_active_hand() != src)
+		return
+
+	visible_message(
+		SPAN_WARNING("[user] slices open a finger and begins to chant and paint symbols on the floor."),
+		SPAN_WARNING("You hear chanting.")
+	)
+	to_chat(user, SPAN_WARNING("You slice open one of your fingers and begin drawing a rune on the floor whilst chanting the ritual that binds your life essence with the dark arcane energies flowing through the surrounding world."))
+	user.take_overall_damage((rand(9) + 1) / 10) // 0.1 to 1.0 damage
+	if(!do_after(user, 50) || user.get_active_hand() != src)
+		return
+
+	to_chat(user, SPAN_WARNING("You finish drawing the arcane markings of the Geometer."))
+	draw_rune(user, word1, word2, word3)
+
+// Cultists choose from what they think the words mean, so this returns the real word behind it.
+/obj/item/tome/proc/choose_word(mob/living/user, message)
+	var/list/meanings = list()
+	for(var/word in words)
+		meanings[words[word]] = word
+	return meanings[input(user, message, "Rune Scribing") in meanings]
+
+/obj/item/tome/proc/draw_rune(mob/living/carbon/user, word1, word2, word3)
+	var/obj/effect/rune/blood/rune = new /obj/effect/rune/blood(user.loc)
+	rune.set_words(word1, word2, word3)
+	rune.check_icon()
+	if(iscarbon(user))
+		rune.blood_DNA = list()
+		rune.blood_DNA[user.dna.unique_enzymes] = user.dna.b_type
 
 /obj/item/tome/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/tome)) // sanity check to prevent a runtime error
 		var/obj/item/tome/tome = I
-		switch(alert("Copy the runes from your tome?", , "Copy", "Cancel"))
-			if("cancel")
-				return TRUE
-//		var/list/nearby = viewers(1,src) //- Fuck this as well. No clue why this doesnt work. -K0000
-//			if(tome.loc != user)
-//				return
-//		for(var/mob/M in nearby)
-//			if(M == user)
+		if(alert(user, "Copy the runes from your tome?", , "Copy", "Cancel") != "Copy")
+			return TRUE
 		for(var/w in words)
 			words[w] = tome.words[w]
 		to_chat(user, "You copy the translation notes from your tome.")
@@ -339,144 +213,25 @@ var/engwords = list(
 /obj/item/tome/imbued //admin tome, spawns working runes without waiting
 	var/cultistsonly = 1
 
-/obj/item/tome/imbued/attack_self(mob/user)
-	if(src.cultistsonly && !iscultist(usr))
+/obj/item/tome/imbued/attack_self(mob/living/user)
+	if(cultistsonly && !iscultist(user))
+		return
+	if(!isturf(user.loc))
+		to_chat(user, SPAN_WARNING("You do not have enough space to write a proper rune."))
 		return
 	if(!cultwords["travel"])
 		runerandom()
-	if(user)
-		var/r
-		if(!isturf(user.loc))
-			to_chat(user, SPAN_WARNING("You do not have enough space to write a proper rune."))
-		var/list/runes = list(
-			"teleport", "itemport", "tome", "armor",
-			"convert", "tear in reality", "emp", "drain",
-			"seer", "raise", "obscure", "reveal",
-			"astral journey", "manifest", "imbue talisman", "sacrifice",
-			"wall", "freedom", "cultsummon", "deafen",
-			"blind", "bloodboil", "communicate", "stun"
-		)
-		r = input("Choose a rune to scribe", "Rune Scribing") in runes //not cancellable.
-		var/obj/effect/rune/blood/R = new /obj/effect/rune/blood()
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			R.blood_DNA = list()
-			R.blood_DNA[H.dna.unique_enzymes] = H.dna.b_type
-		switch(r)
-			if("teleport")
-				var/list/words = list(
-					"ire", "ego", "nahlizet", "certum",
-					"veri", "jatkaa", "balaq", "mgar",
-					"karazet", "geeri"
-				)
-				var/beacon
-				if(usr)
-					beacon = input("Select the last rune", "Rune Scribing") in words
-				R.word1 = cultwords["travel"]
-				R.word2 = cultwords["self"]
-				R.word3 = beacon
-			if("itemport")
-				var/list/words = list(
-					"ire", "ego", "nahlizet", "certum",
-					"veri", "jatkaa", "balaq", "mgar",
-					"karazet", "geeri"
-				)
-				var/beacon
-				if(usr)
-					beacon = input("Select the last rune", "Rune Scribing") in words
-				R.word1 = cultwords["travel"]
-				R.word2 = cultwords["other"]
-				R.word3 = beacon
-			if("tome")
-				R.word1 = cultwords["see"]
-				R.word2 = cultwords["blood"]
-				R.word3 = cultwords["hell"]
-			if("armor")
-				R.word1 = cultwords["hell"]
-				R.word2 = cultwords["destroy"]
-				R.word3 = cultwords["other"]
-			if("convert")
-				R.word1 = cultwords["join"]
-				R.word2 = cultwords["blood"]
-				R.word3 = cultwords["self"]
-			if("tear in reality")
-				R.word1 = cultwords["hell"]
-				R.word2 = cultwords["join"]
-				R.word3 = cultwords["self"]
-			if("emp")
-				R.word1 = cultwords["destroy"]
-				R.word2 = cultwords["see"]
-				R.word3 = cultwords["technology"]
-			if("drain")
-				R.word1 = cultwords["travel"]
-				R.word2 = cultwords["blood"]
-				R.word3 = cultwords["self"]
-			if("seer")
-				R.word1 = cultwords["see"]
-				R.word2 = cultwords["hell"]
-				R.word3 = cultwords["join"]
-			if("raise")
-				R.word1 = cultwords["blood"]
-				R.word2 = cultwords["join"]
-				R.word3 = cultwords["hell"]
-			if("obscure")
-				R.word1 = cultwords["hide"]
-				R.word2 = cultwords["see"]
-				R.word3 = cultwords["blood"]
-			if("astral journey")
-				R.word1 = cultwords["hell"]
-				R.word2 = cultwords["travel"]
-				R.word3 = cultwords["self"]
-			if("manifest")
-				R.word1 = cultwords["blood"]
-				R.word2 = cultwords["see"]
-				R.word3 = cultwords["travel"]
-			if("imbue talisman")
-				R.word1 = cultwords["hell"]
-				R.word2 = cultwords["technology"]
-				R.word3 = cultwords["join"]
-			if("sacrifice")
-				R.word1 = cultwords["hell"]
-				R.word2 = cultwords["blood"]
-				R.word3 = cultwords["join"]
-			if("reveal")
-				R.word1 = cultwords["blood"]
-				R.word2 = cultwords["see"]
-				R.word3 = cultwords["hide"]
-			if("wall")
-				R.word1 = cultwords["destroy"]
-				R.word2 = cultwords["travel"]
-				R.word3 = cultwords["self"]
-			if("freedom")
-				R.word1 = cultwords["travel"]
-				R.word2 = cultwords["technology"]
-				R.word3 = cultwords["other"]
-			if("cultsummon")
-				R.word1 = cultwords["join"]
-				R.word2 = cultwords["other"]
-				R.word3 = cultwords["self"]
-			if("deafen")
-				R.word1 = cultwords["hide"]
-				R.word2 = cultwords["other"]
-				R.word3 = cultwords["see"]
-			if("blind")
-				R.word1 = cultwords["destroy"]
-				R.word2 = cultwords["see"]
-				R.word3 = cultwords["other"]
-			if("bloodboil")
-				R.word1 = cultwords["destroy"]
-				R.word2 = cultwords["see"]
-				R.word3 = cultwords["blood"]
-			if("communicate")
-				R.word1 = cultwords["self"]
-				R.word2 = cultwords["other"]
-				R.word3 = cultwords["technology"]
-			if("stun")
-				R.word1 = cultwords["join"]
-				R.word2 = cultwords["hide"]
-				R.word3 = cultwords["technology"]
-			else
-				return
-		R.set_words(R.word1, R.word2, R.word3)
-		R.forceMove(user.loc)
-		R.check_icon()
+
+	var/list/choices = list()
+	for_no_type_check(var/decl/blood_rune/listed_rune, get_ordered_decls(/decl/blood_rune, "tome_order"))
+		choices[listed_rune.name] = listed_rune
+	var/decl/blood_rune/rune = choices[input(user, "Choose a rune to scribe", "Rune Scribing") in choices] //not cancellable.
+	if(isnull(rune))
+		return
+
+	var/list/rune_words = list()
+	for(var/word in rune.words)
+		rune_words += cultwords[word]
+	if(rune.has_destination)
+		rune_words += input(user, "Select the last rune", "Rune Scribing") in words
+	draw_rune(user, rune_words[1], rune_words[2], rune_words[3])

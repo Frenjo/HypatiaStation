@@ -3,6 +3,11 @@
 	words = list("blood", "see", "travel")
 	incantation = "Gal'h'rfikk harfrandid mud%gib!"
 
+	tome_order = 12
+	tome_name = "Ghost Manifest"
+	tome_heading = "Manifest a ghost"
+	tome_description = "Unlike the Raise Dead rune, this rune does not require any special preparations or vessels. Instead of using full lifeforce of a sacrifice, it will drain YOUR lifeforce. Stand on the rune and invoke it. If theres a ghost standing over the rune, it will materialise, and will live as long as you dont move off the rune or die. You can put a paper with a name on the rune to make the new body look like that person."
+
 /decl/blood_rune/manifest/invoke(mob/living/user, obj/effect/rune/blood/source)
 	if(user.loc != source.loc)
 		fizzle(user, source)

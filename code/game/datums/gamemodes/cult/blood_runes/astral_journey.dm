@@ -3,6 +3,10 @@
 	words = list("hell", "travel", "self")
 	incantation = "Fwe%sh mah erl nyag r'ya!"
 
+	tome_order = 11
+	tome_name = "Leave your body"
+	tome_description = "This rune gently rips your soul out of your body, leaving it intact. You can observe the surroundings as a ghost as well as communicate with other ghosts. Your body takes damage while you are there, so ensure your journey is not too long, or you might never come back."
+
 /decl/blood_rune/astral_journey/invoke(mob/living/carbon/human/user, obj/effect/rune/blood/source) //some bits copypastaed from admin tools - Urist
 	if(!ishuman(user) || user.loc != source.loc)
 		fizzle(user, source)

@@ -4,6 +4,10 @@
 	incantation = "Sti% kaliedir!"
 	can_imbue = TRUE
 
+	tome_order = 18
+	tome_name = "Deafen"
+	tome_description = "This rune temporarily deafens all non-cultists around you."
+
 /decl/blood_rune/deafen/invoke(mob/living/user, obj/effect/rune/blood/source)
 	var/affected = FALSE
 	for(var/mob/living/carbon/C in range(7, source))

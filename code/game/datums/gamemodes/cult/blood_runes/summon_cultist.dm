@@ -4,6 +4,10 @@
 	incantation = "N'ath reth sh'yro eth d%rekkathnor!"
 	required_chanters = 3
 
+	tome_order = 16
+	tome_name = "Summon cultist"
+	tome_description = "This rune allows you to summon a fellow cultist to your location. The target cultist must be unhandcuffed ant not buckled to anything. You also need to have 3 people chanting at the rune to succesfully invoke it. Invoking it takes heavy strain on the bodies of all chanting cultists."
+
 /decl/blood_rune/summon_cultist/invoke(mob/living/user, obj/effect/rune/blood/source)
 	if(!has_enough_chanters(source))
 		fizzle(user, source)

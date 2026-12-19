@@ -3,6 +3,11 @@
 	words = list("travel", "blood", "self")
 	incantation = "Yu%gular faras desdae. Havas mithum javara. Umathar uf'kal thenar!"
 
+	tome_order = 7
+	tome_name = "Drain blood"
+	tome_heading = "Drain Blood"
+	tome_description = "This rune instantly heals you of some brute damage at the expense of a person placed on top of the rune. Whenever you invoke a drain rune, ALL drain runes on the station are activated, draining blood from anyone located on top of those runes. This includes yourself, though the blood you drain from yourself just comes back to you. This might help you identify this rune when studying words. One drain gives up to 25HP per each victim, but you can repeat it if you need more. Draining only works on living people, so you might need to recharge your \"Battery\" once its empty. Drinking too much blood at once might cause blood hunger."
+
 /decl/blood_rune/drain/invoke(mob/living/carbon/user, obj/effect/rune/blood/source)
 	if(!iscarbon(user))
 		fizzle(user, source)

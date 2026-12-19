@@ -3,6 +3,10 @@
 	words = list("join", "blood", "self")
 	incantation = "Mah%weyh pleggh at e'ntrath!"
 
+	tome_order = 4
+	tome_name = "Convert a person"
+	tome_description = "This rune opens target's mind to the realm of Nar-Sie, which usually results in this person joining the cult. However, some people (mostly the ones who posess high authority) have strong enough will to stay true to their old ideals."
+
 /decl/blood_rune/convert/invoke(mob/living/user, obj/effect/rune/blood/source)
 	for(var/mob/living/carbon/M in source.loc)
 		if(iscultist(M))
