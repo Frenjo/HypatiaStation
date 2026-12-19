@@ -135,6 +135,10 @@
 	blood_overlay_type = "coat"
 	body_parts_covered = UPPER_TORSO | ARMS
 
+/obj/item/clothing/suit/storage/lawyer/bluejacket/initialise()
+	. = ..()
+	add_component(/datum/component/buttoned_clothing, "suit jacket", "Toggle Jacket Buttons")
+
 /obj/item/clothing/suit/storage/lawyer/purpjacket
 	name = "purple suit jacket"
 	desc = "A snappy dress jacket."
@@ -152,24 +156,9 @@
 	blood_overlay_type = "coat"
 	body_parts_covered = UPPER_TORSO | ARMS
 
-/obj/item/clothing/suit/storage/internalaffairs/verb/toggle()
-	set category = null
-	set name = "Toggle Coat Buttons"
-
-	if(!usr.canmove || usr.stat || usr.restrained())
-		return 0
-
-	switch(icon_state)
-		if("ia_jacket_open")
-			src.icon_state = "ia_jacket"
-			to_chat(usr, "You button up the jacket.")
-		if("ia_jacket")
-			src.icon_state = "ia_jacket_open"
-			to_chat(usr, "You unbutton the jacket.")
-		else
-			to_chat(usr, "You attempt to button-up the velcro on your [src], before promptly realising how retarded you are.")
-			return
-	usr.update_inv_wear_suit()	//so our overlays update
+/obj/item/clothing/suit/storage/internalaffairs/initialise()
+	. = ..()
+	add_component(/datum/component/buttoned_clothing, "jacket", "Toggle Coat Buttons")
 
 //Medical
 /obj/item/clothing/suit/storage/fr_jacket
@@ -184,21 +173,9 @@
 		/obj/item/radio, /obj/item/tank/emergency/oxygen
 	)
 
-/obj/item/clothing/suit/storage/fr_jacket/verb/toggle()
-	set category = null
-	set name = "Toggle Jacket Buttons"
-
-	if(!usr.canmove || usr.stat || usr.restrained())
-		return 0
-
-	switch(icon_state)
-		if("fr_jacket_open")
-			src.icon_state = "fr_jacket"
-			to_chat(usr, "You button up the jacket.")
-		if("fr_jacket")
-			src.icon_state = "fr_jacket_open"
-			to_chat(usr, "You unbutton the jacket.")
-	usr.update_inv_wear_suit()	//so our overlays update
+/obj/item/clothing/suit/storage/fr_jacket/initialise()
+	. = ..()
+	add_component(/datum/component/buttoned_clothing, "jacket", "Toggle Jacket Buttons")
 
 //Mime
 /obj/item/clothing/suit/suspenders

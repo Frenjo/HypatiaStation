@@ -14,90 +14,9 @@
 	)
 	armor = list(melee = 0, bullet = 0, laser = 0, energy = 0, bomb = 0, bio = 50, rad = 0)
 
-/obj/item/clothing/suit/storage/labcoat/verb/toggle()
-	set category = null
-	set name = "Toggle Labcoat Buttons"
-
-	if(!usr.canmove || usr.stat || usr.restrained())
-		return 0
-
-	switch(icon_state)
-		if("labcoat_open")
-			src.icon_state = "labcoat"
-			to_chat(usr, "You button up the labcoat.")
-		if("labcoat")
-			src.icon_state = "labcoat_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("red_labcoat_open")
-			src.icon_state = "red_labcoat"
-			to_chat(usr, "You button up the labcoat.")
-		if("red_labcoat")
-			src.icon_state = "red_labcoat_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("blue_labcoat_open")
-			src.icon_state = "blue_labcoat"
-			to_chat(usr, "You button up the labcoat.")
-		if("blue_labcoat")
-			src.icon_state = "blue_labcoat_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("purple_labcoat_open")
-			src.icon_state = "purple_labcoat"
-			to_chat(usr, "You button up the labcoat.")
-		if("purple_labcoat")
-			src.icon_state = "purple_labcoat_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("green_labcoat_open")
-			src.icon_state = "green_labcoat"
-			to_chat(usr, "You button up the labcoat.")
-		if("green_labcoat")
-			src.icon_state = "green_labcoat_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("orange_labcoat_open")
-			src.icon_state = "orange_labcoat"
-			to_chat(usr, "You button up the labcoat.")
-		if("orange_labcoat")
-			src.icon_state = "orange_labcoat_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("labcoat_cmo_open")
-			src.icon_state = "labcoat_cmo"
-			to_chat(usr, "You button up the labcoat.")
-		if("labcoat_cmo")
-			src.icon_state = "labcoat_cmo_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("labcoat_gen_open")
-			src.icon_state = "labcoat_gen"
-			to_chat(usr, "You button up the labcoat.")
-		if("labcoat_gen")
-			src.icon_state = "labcoat_gen_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("labcoat_chem_open")
-			src.icon_state = "labcoat_chem"
-			to_chat(usr, "You button up the labcoat.")
-		if("labcoat_chem")
-			src.icon_state = "labcoat_chem_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("labcoat_vir_open")
-			src.icon_state = "labcoat_vir"
-			to_chat(usr, "You button up the labcoat.")
-		if("labcoat_vir")
-			src.icon_state = "labcoat_vir_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("labcoat_tox_open")
-			src.icon_state = "labcoat_tox"
-			to_chat(usr, "You button up the labcoat.")
-		if("labcoat_tox")
-			src.icon_state = "labcoat_tox_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		if("labgreen_open")
-			src.icon_state = "labgreen"
-			to_chat(usr, "You button up the labcoat.")
-		if("labgreen")
-			src.icon_state = "labgreen_open"
-			to_chat(usr, "You unbutton the labcoat.")
-		else
-			to_chat(usr, "You attempt to button-up the velcro on your [src], before promptly realising how retarded you are.")
-			return
-	usr.update_inv_wear_suit()	//so our overlays update
+/obj/item/clothing/suit/storage/labcoat/initialise()
+	. = ..()
+	add_component(/datum/component/buttoned_clothing, "labcoat", "Toggle Labcoat Buttons")
 
 /obj/item/clothing/suit/storage/labcoat/red
 	name = "red labcoat"
