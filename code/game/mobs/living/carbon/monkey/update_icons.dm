@@ -46,7 +46,6 @@
 /mob/living/carbon/monkey/update_inv_wear_mask(var/update_icons=1)
 	if(wear_mask && istype(wear_mask, /obj/item/clothing/mask))
 		overlays_standing[M_MASK_LAYER]	= image("icon" = 'icons/mob/monkey.dmi', "icon_state" = "[wear_mask.icon_state]")
-		wear_mask.screen_loc = UI_MONKEY_MASK
 	else
 		overlays_standing[M_MASK_LAYER]	= null
 	if(update_icons)
@@ -83,7 +82,6 @@
 /mob/living/carbon/monkey/update_inv_back(var/update_icons=1)
 	if(back)
 		overlays_standing[M_BACK_LAYER]	= image("icon" = 'icons/mob/on_mob/back.dmi', "icon_state" = "[back.icon_state]")
-		back.screen_loc = UI_MONKEY_BACK
 	else
 		overlays_standing[M_BACK_LAYER]	= null
 	if(update_icons)
@@ -103,6 +101,7 @@
 /mob/living/carbon/monkey/update_hud()
 	if(client)
 		client.screen |= contents
+		hud_used?.update_inventory()
 
 //Call when target overlay should be added/removed
 /mob/living/carbon/monkey/update_targeted(var/update_icons=1)

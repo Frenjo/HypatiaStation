@@ -62,7 +62,7 @@
 	else
 		user.client.screen.Remove(hud_used.other)
 
-	hud_used.hidden_inventory_update()
+	hud_used.update_inventory()
 	return TRUE
 
 /*

@@ -8,6 +8,7 @@
 	var/mob/owner = null
 
 	var/hud_shown = TRUE			// Used for the HUD toggle (F12).
+	var/inventory_shown = TRUE		// Used for the inventory toggle.
 	var/show_intent_icons = 0
 
 	/*
@@ -42,6 +43,9 @@
 	var/ui_colour
 	var/ui_alpha = 255
 
+	// The inventory slots that were drawn, as listed in the layout.
+	var/list/gear
+
 	var/list/adding
 	var/list/other
 	var/list/atom/movable/screen/permanent // These aren't hidden by F12, unless it asks for them by name.
@@ -62,7 +66,7 @@
 	permanent = list()
 	hotkey_buttons = list()
 	setup(ui_style2icon(owner.client.prefs.UI_style), owner.client.prefs.UI_style_color, owner.client.prefs.UI_style_alpha)
-	hidden_inventory_update()
+	update_inventory()
 
 /datum/hud/Destroy()
 	owner = null
@@ -89,7 +93,8 @@
 			src.ui_colour = ui_colour
 			src.ui_alpha = ui_alpha
 
-		setup_gear(hud_data.gear)
+		gear = hud_data.gear
+		setup_gear()
 		for(var/element_type in hud_data.elements)
 			var/decl/hud_element/element = GET_DECL_INSTANCE(element_type)
 			add_to_group(element.create(src), element.group)
@@ -100,7 +105,7 @@
 /*
  * Draws the various inventory equipment slots.
  */
-/datum/hud/proc/setup_gear(list/gear)
+/datum/hud/proc/setup_gear()
 	var/has_hidden_gear = FALSE
 	for(var/gear_slot in gear)
 		var/list/slot_data = gear[gear_slot]
@@ -134,19 +139,22 @@
 		if(HUD_GROUP_PERMANENT)
 			permanent.Add(screen)
 
-/datum/hud/proc/hidden_inventory_update()
-	SHOULD_CALL_PARENT(TRUE)
+/*
+ * Places the owner's worn items over their slots, or hides them if those slots are hidden.
+ */
+/datum/hud/proc/update_inventory()
+	place_items(gear)
 
-	if(isnull(owner))
-		return FALSE
-	return TRUE
-
-/datum/hud/proc/persistent_inventory_update()
-	SHOULD_CALL_PARENT(TRUE)
-
-	if(isnull(owner))
-		return FALSE
-	return TRUE
+/datum/hud/proc/place_items(list/gear)
+	for(var/gear_slot in gear)
+		var/list/slot_data = gear[gear_slot]
+		var/obj/item/worn = owner?.get_item_by_slot(slot_data["slot"])
+		if(isnull(worn))
+			continue
+		if(hud_shown && (inventory_shown || !slot_data["toggle"]))
+			worn.screen_loc = slot_data["loc"]
+		else
+			worn.screen_loc = null
 
 //Triggered when F12 is pressed (Unless someone changed something in the DMF)
 /mob/verb/button_pressed_F12(full = FALSE as null)

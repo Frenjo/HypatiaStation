@@ -74,6 +74,40 @@
 		if(SLOT_ID_IN_BACKPACK)
 			return 1
 
+/mob/living/carbon/human/get_item_by_slot(slot)
+	switch(slot)
+		if(SLOT_ID_BELT)
+			return belt
+		if(SLOT_ID_ID_STORE)
+			return id_store
+		if(SLOT_ID_L_EAR)
+			return l_ear
+		if(SLOT_ID_R_EAR)
+			return r_ear
+		if(SLOT_ID_GLASSES)
+			return glasses
+		if(SLOT_ID_GLOVES)
+			return gloves
+		if(SLOT_ID_HEAD)
+			return head
+		if(SLOT_ID_SHOES)
+			return shoes
+		if(SLOT_ID_WEAR_SUIT)
+			return wear_suit
+		if(SLOT_ID_WEAR_UNIFORM)
+			return wear_uniform
+		if(SLOT_ID_L_POCKET)
+			return l_pocket
+		if(SLOT_ID_R_POCKET)
+			return r_pocket
+		if(SLOT_ID_SUIT_STORE)
+			return suit_store
+		if(SLOT_ID_HANDCUFFED)
+			return handcuffed
+		if(SLOT_ID_LEGCUFFED)
+			return legcuffed
+	return ..()
+
 /mob/living/carbon/human/u_equip(obj/item/W)
 	if(!W)
 		return 0

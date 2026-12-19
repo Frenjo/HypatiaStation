@@ -1,6 +1,5 @@
 /datum/hud/human
 	var/hotkey_ui_hidden = FALSE	// This is to hide the buttons that can be used via hotkeys. (hotkey_buttons list of buttons)
-	var/inventory_shown = TRUE // The inventory.
 
 // The layout comes from the species.
 /datum/hud/human/get_layout()
@@ -60,73 +59,12 @@
 		"belt" =			list("loc" = UI_BELT, 		"slot" = SLOT_ID_BELT,			"state" = "belt")
 	)
 
-#define SET_SCREEN_LOC(VAR, LOC) \
-if(isnotnull(VAR)) \
-	VAR.screen_loc = LOC
-#define UNSET_SCREEN_LOC(VAR) \
-if(isnotnull(VAR)) \
-	VAR.screen_loc = null
-/datum/hud/human/hidden_inventory_update()
-	. = ..()
-	if(!.)
-		return
-
-	var/mob/living/carbon/human/H = owner
-	if(inventory_shown && hud_shown)
-		SET_SCREEN_LOC(H.wear_mask, UI_MASK)
-		// Head
-		SET_SCREEN_LOC(H.head, UI_HEAD)
-		SET_SCREEN_LOC(H.glasses, UI_GLASSES)
-		SET_SCREEN_LOC(H.l_ear, UI_L_EAR)
-		SET_SCREEN_LOC(H.r_ear, UI_R_EAR)
-		// Uniform
-		SET_SCREEN_LOC(H.wear_uniform, UI_ICLOTHING)
-		// Suit
-		SET_SCREEN_LOC(H.wear_suit, UI_OCLOTHING)
-		SET_SCREEN_LOC(H.suit_store, UI_SSTORE1)
-		// Other
-		SET_SCREEN_LOC(H.gloves, UI_GLOVES)
-		SET_SCREEN_LOC(H.shoes, UI_SHOES)
-	else
-		UNSET_SCREEN_LOC(H.wear_mask)
-		// Head
-		UNSET_SCREEN_LOC(H.head)
-		UNSET_SCREEN_LOC(H.glasses)
-		UNSET_SCREEN_LOC(H.l_ear)
-		UNSET_SCREEN_LOC(H.r_ear)
-		// Uniform
-		UNSET_SCREEN_LOC(H.wear_uniform)
-		// Suit
-		UNSET_SCREEN_LOC(H.wear_suit)
-		UNSET_SCREEN_LOC(H.suit_store)
-		// Other
-		UNSET_SCREEN_LOC(H.gloves)
-		UNSET_SCREEN_LOC(H.shoes)
-
-/datum/hud/human/persistent_inventory_update()
-	. = ..()
-	if(!.)
-		return
-
-	var/mob/living/carbon/human/H = owner
-	if(hud_shown)
-		SET_SCREEN_LOC(H.back, UI_BACK)
-		// Uniform
-		SET_SCREEN_LOC(H.id_store, UI_ID_STORE)
-		SET_SCREEN_LOC(H.l_pocket, UI_STORAGE1)
-		SET_SCREEN_LOC(H.r_pocket, UI_STORAGE2)
-		// Other
-		SET_SCREEN_LOC(H.belt, UI_BELT)
-	else
-		UNSET_SCREEN_LOC(H.back)
-		// Uniform
-		UNSET_SCREEN_LOC(H.id_store)
-		UNSET_SCREEN_LOC(H.l_pocket)
-		UNSET_SCREEN_LOC(H.r_pocket)
-		// Other
-		UNSET_SCREEN_LOC(H.belt)
-#undef UNSET_SCREEN_LOC
-#undef SET_SCREEN_LOC
+/datum/hud/human/update_inventory()
+	// Xenomorphs can wear things their layout has no slots for, so those go where a human's would.
+	var/decl/hud_data/human_layout = GET_DECL_INSTANCE(/decl/hud_data/human)
+	if(gear != human_layout.gear)
+		place_items(human_layout.gear)
+	..()
 
 /mob/living/carbon/human/verb/toggle_hotkey_verbs()
 	set category = PANEL_PREFERENCES
@@ -193,6 +131,5 @@ if(isnotnull(VAR)) \
 		human_hud.action_intent.screen_loc = UI_ACTI //Restore intent selection to the original position
 		client.screen.Add(zone_sel)				//This one is a special snowflake
 
-	human_hud.hidden_inventory_update()
-	human_hud.persistent_inventory_update()
+	human_hud.update_inventory()
 	update_action_buttons()

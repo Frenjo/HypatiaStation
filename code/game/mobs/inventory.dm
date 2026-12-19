@@ -15,6 +15,19 @@
 /mob/proc/get_inactive_hand()
 	return hand ? r_hand : l_hand
 
+// Returns the item in an inventory slot, which is one of the SLOT_ID_* defines.
+/mob/proc/get_item_by_slot(slot)
+	switch(slot)
+		if(SLOT_ID_L_HAND)
+			return l_hand
+		if(SLOT_ID_R_HAND)
+			return r_hand
+		if(SLOT_ID_BACK)
+			return back
+		if(SLOT_ID_WEAR_MASK)
+			return wear_mask
+	return null
+
 // Puts the item into your l_hand if possible and calls all necessary triggers/updates.
 // Returns TRUE on success.
 /mob/proc/put_in_l_hand(obj/item/W)

@@ -539,7 +539,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 /mob/living/carbon/human/update_inv_wear_uniform(update_icons = 1)
 	if(wear_uniform && istype(wear_uniform, /obj/item/clothing/under))
 		var/obj/item/clothing/under/uniform = wear_uniform
-		uniform.screen_loc = UI_ICLOTHING
 		var/t_color = uniform.item_color
 		if(!t_color)
 			t_color = icon_state
@@ -583,7 +582,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 /mob/living/carbon/human/update_inv_id_store(update_icons = 1)
 	if(isnotnull(id_store))
-		id_store.screen_loc = UI_ID_STORE	//TODO
 		if(wear_uniform && wear_uniform:displays_id)
 			overlays_standing[ID_LAYER]	= image("icon" = 'icons/mob/mob.dmi', "icon_state" = "id")
 		else
@@ -615,8 +613,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 			var/image/bloodsies	= image("icon" = 'icons/effects/decals/blood.dmi', "icon_state" = "bloodyhands")
 			bloodsies.color = gloves.blood_color
 			standing.overlays	+= bloodsies
-		gloves.screen_loc = UI_GLOVES
-
 		overlays_standing[GLOVES_LAYER] = standing
 
 	else
@@ -702,7 +698,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		if(!t_state)
 			t_state = suit_store.icon_state
 		overlays_standing[SUIT_STORE_LAYER] = image("icon" = 'icons/mob/on_mob/belt_mirror.dmi', "icon_state" = "[t_state]")
-		suit_store.screen_loc = UI_SSTORE1		//TODO
 	else
 		overlays_standing[SUIT_STORE_LAYER] = null
 	if(update_icons)
@@ -710,8 +705,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 /mob/living/carbon/human/update_inv_head(update_icons = 1)
 	if(isnotnull(head))
-		head.screen_loc = UI_HEAD		//TODO
-
 		var/image/standing
 		if(istype(head, /obj/item/clothing/head/kitty))
 			standing = image("icon" = head:mob)
@@ -738,7 +731,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 /mob/living/carbon/human/update_inv_belt(update_icons = 1)
 	if(isnotnull(belt))
-		belt.screen_loc = UI_BELT	//TODO
 		var/t_state = belt.item_state
 		if(!t_state)
 			t_state = belt.icon_state
@@ -757,8 +749,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 /mob/living/carbon/human/update_inv_wear_suit(update_icons = 1)
 	if(isnotnull(wear_suit))	//TODO check this
-		wear_suit.screen_loc = UI_OCLOTHING	//TODO
-
 		var/image/standing
 		if(wear_suit.icon_override)
 			standing = image("icon" = wear_suit.icon_override, "icon_state" = "[wear_suit.icon_state]")
@@ -791,17 +781,11 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		update_icons()
 
 /mob/living/carbon/human/update_inv_pockets( update_icons = 1)
-	if(isnotnull(l_pocket))
-		l_pocket.screen_loc = UI_STORAGE1	//TODO
-	if(isnotnull(r_pocket))
-		r_pocket.screen_loc = UI_STORAGE2	//TODO
 	if(update_icons)
 		update_icons()
 
 /mob/living/carbon/human/update_inv_wear_mask(update_icons = 1)
 	if(isnotnull(wear_mask) && !(head && HAS_INV_FLAGS(head, INV_FLAG_HIDE_MASK)))
-		wear_mask.screen_loc = UI_MASK	//TODO
-
 		var/image/standing
 		if(wear_mask.icon_override)
 			standing = image("icon" = wear_mask.icon_override, "icon_state" = "[wear_mask.icon_state]")
@@ -825,8 +809,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 /mob/living/carbon/human/update_inv_back(update_icons = 1)
 	if(isnotnull(back))
-		back.screen_loc = UI_BACK	//TODO
-
 		if(back.icon_override)
 			overlays_standing[BACK_LAYER] = image("icon" = back.icon_override, "icon_state" = "[back.icon_state]")
 		else if(back.sprite_sheets && back.sprite_sheets[species.type])
@@ -842,7 +824,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 /mob/living/carbon/human/update_hud()	//TODO: do away with this if possible
 	if(isnotnull(client))
 		client.screen |= contents
-		hud_used?.hidden_inventory_update() 	//Updates the screenloc of the items on the 'other' inventory bar
+		hud_used?.update_inventory()
 
 /mob/living/carbon/human/update_inv_handcuffed(update_icons = 1)
 	if(isnotnull(handcuffed))
