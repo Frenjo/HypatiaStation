@@ -5,6 +5,7 @@
 
 	lawupdate = FALSE
 	scrambledcodes = TRUE
+	syndicate = TRUE
 
 	default_law_type = /datum/ai_laws/syndicate_override
 

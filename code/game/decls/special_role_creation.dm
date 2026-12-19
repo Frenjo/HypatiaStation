@@ -5,12 +5,15 @@
  */
 /decl/special_role
 	var/create_order = null // Where the button goes in the window, from lowest to highest.
-	var/create_hidden = FALSE // Whether the button isn't ready to be used yet.
 	var/create_label = null
 	var/create_log_name = null // What the admin log says has been spawned.
 
 	var/create_amount = 3 // The most people who can be given this special role at once.
 	var/create_prompt = null // What ghosts are asked before they're given this special role, or null if it goes to the crew instead.
+
+// Returns TRUE if this special role is given to ghosts instead of the crew.
+/decl/special_role/proc/is_created_from_ghosts()
+	return isnotnull(create_prompt)
 
 // Gives this special role to some random candidates. Returns FALSE if nobody got it.
 /decl/special_role/proc/create_antagonists()
@@ -29,7 +32,7 @@
 /decl/special_role/proc/get_creation_candidates()
 	RETURN_TYPE(/list/mob)
 
-	if(isnotnull(create_prompt))
+	if(is_created_from_ghosts())
 		return poll_ghosts()
 
 	. = list()

@@ -19,7 +19,6 @@
 	uses_uplink = TRUE
 
 	create_order = 8
-	create_hidden = TRUE
 	create_label = "Make Nuke Team"
 	create_log_name = "a nuke team"
 	create_amount = 5

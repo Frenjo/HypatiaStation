@@ -7,9 +7,10 @@ GLOBAL_GLOBL_INIT(sent_aliens_to_station, FALSE)
 	var/spawncount
 	var/successSpawn = FALSE	// So we don't make a command report if nothing gets spawned.
 
-/datum/round_event/alien_infestation/New(spawn_count = 1)
+/datum/round_event/alien_infestation/New(spawn_count)
 	. = ..()
-	spawncount = spawn_count
+	if(isnotnull(spawn_count)) // Otherwise it's random.
+		spawncount = spawn_count
 
 /datum/round_event/alien_infestation/setup()
 	announce_when = rand(announce_when, announce_when + 50)

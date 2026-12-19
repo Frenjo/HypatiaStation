@@ -4,7 +4,6 @@
 	role_type = SPECIAL_ROLE_SYNDICATE_COMMANDO
 
 	create_order = 11
-	create_hidden = TRUE
 	create_label = "Make Deathsquad (Syndicate)"
 	create_log_name = "a death squad"
 	create_amount = 6

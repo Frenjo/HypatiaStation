@@ -13,9 +13,10 @@
 	can_give_in_panel = TRUE
 
 	create_order = 9
-	create_hidden = TRUE
 	create_label = "Make Space Ninja"
 	create_log_name = "a ninja"
+	create_amount = 1
+	create_prompt = "Do you wish to be considered for the position of a Spider Clan space ninja?"
 
 	keeps_job = FALSE
 
@@ -298,6 +299,12 @@
 /*
  * Antagonist Creation
  */
-/decl/special_role/ninja/create_antagonists()
-	space_ninja_arrival()
-	return TRUE // This asks ghosts by itself, then tells the admin if nobody accepted.
+/decl/special_role/ninja/create_antagonist(mob/dead/ghost/candidate)
+	var/mob/living/carbon/human/new_ninja = create_space_ninja()
+	if(isnull(new_ninja))
+		return FALSE
+
+	new_ninja.key = candidate.key
+	give_mission(new_ninja, pick(NINJA_HEEL, NINJA_FACE))
+	GLOBL.sent_ninja_to_station = TRUE
+	return TRUE

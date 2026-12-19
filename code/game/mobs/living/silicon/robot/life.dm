@@ -213,8 +213,8 @@
 			var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 			for_no_type_check(var/datum/mind/tra, traitor_role.get_reported_antagonists())
 				if(isnotnull(tra.current))
-					var/I = image('icons/mob/mob.dmi', loc = tra.current, icon_state = "traitor")
-					client.images.Add(I)
+					// Anything from this file is cleared by regular_hud_updates(), so these don't build up.
+					client.images.Add(image('icons/hud/hud.dmi', tra.current, "hudtraitor"))
 		if(isnotnull(connected_ai))
 			connected_ai.connected_robots.Remove(src)
 			connected_ai = null

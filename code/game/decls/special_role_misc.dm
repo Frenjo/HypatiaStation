@@ -7,12 +7,17 @@
 	ninja_hud_icon_state = "hudalien"
 
 	create_order = 10
-	create_hidden = TRUE
 	create_label = "Make Aliens"
 	create_log_name = "aliens"
 
+// The event picks ghosts who have chosen to be aliens by itself, so they aren't asked.
+/decl/special_role/alien/is_created_from_ghosts()
+	return TRUE
+
 /decl/special_role/alien/create_antagonists()
-	new /datum/round_event/alien_infestation(3)
+	if(!length(get_alien_candidates()))
+		return FALSE
+	new /datum/round_event/alien_infestation(create_amount)
 	return TRUE
 
 /decl/special_role/construct

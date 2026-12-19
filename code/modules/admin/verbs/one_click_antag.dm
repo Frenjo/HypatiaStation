@@ -10,18 +10,16 @@
 	var/list/crew_roles = list()
 	var/list/ghost_roles = list()
 	for_no_type_check(var/decl/special_role/role, get_ordered_special_roles("create_order"))
-		if(role.create_hidden)
-			continue
 		var/alist/role_data = alist("type" = "[role.type]", "label" = role.create_label, "amount" = role.create_amount)
-		if(isnull(role.create_prompt))
-			crew_roles += list(role_data)
-		else
+		if(role.is_created_from_ghosts())
 			ghost_roles += list(role_data)
+		else
+			crew_roles += list(role_data)
 
 	var/alist/data = alist("crew_roles" = crew_roles, "ghost_roles" = ghost_roles)
 	ui = global.PCnanoui.try_update_ui(user, src, ui_key, ui, data)
 	if(isnull(ui))
-		ui = new /datum/nanoui(user, src, ui_key, "create_antagonist.tmpl", "Create Antagonist", 400, 400)
+		ui = new /datum/nanoui(user, src, ui_key, "create_antagonist.tmpl", "Create Antagonist", 400, 460)
 		ui.add_stylesheet("antagonist.css")
 		ui.set_initial_data(data)
 		ui.open()
@@ -34,7 +32,7 @@
 	if(!check_rights(R_FUN) || !ispath(role_path, /decl/special_role))
 		return
 	var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
-	if(isnull(role?.create_order) || role.create_hidden)
+	if(isnull(role?.create_order))
 		return
 
 	log_admin("[key_name(usr)] has spawned [role.create_log_name].")
