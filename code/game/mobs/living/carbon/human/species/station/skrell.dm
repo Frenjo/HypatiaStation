@@ -12,4 +12,5 @@
 
 	flesh_color = "#8CD7A3"
 
+	is_telepathic = TRUE
 	abilities = list(/client/proc/skrell_remotesay) // Added Skrell telepathy. -Frenjo

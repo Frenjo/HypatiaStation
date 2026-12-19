@@ -1,16 +1,25 @@
 // Interactions
-/turf/closed/wall/attack_paw(mob/user)
-	if((MUTATION_HULK in user.mutations))
+
+// Hulks and species which smash walls have a chance to break through. Returns TRUE if the user tried to.
+/turf/closed/wall/proc/try_smash(mob/user)
+	var/is_hulk = (MUTATION_HULK in user.mutations)
+	var/decl/species/user_species = user.get_species_instance()
+	if(!is_hulk && !user_species?.smashes_walls)
+		return FALSE
+
+	if(is_hulk)
 		usr.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!" ))
-	if((MUTATION_HULK in user.mutations) || user.get_species() == /decl/species/obsedai)
-		if(prob(40))
-			to_chat(user, SPAN_INFO("You smash through the wall."))
-			dismantle_wall(1)
-			return
-		else
-			to_chat(user, SPAN_INFO("You punch the wall."))
-			take_damage(rand(25, 75))
-			return
+	if(prob(40))
+		to_chat(user, SPAN_INFO("You smash through the wall."))
+		dismantle_wall(1)
+	else
+		to_chat(user, SPAN_INFO("You punch the wall."))
+		take_damage(rand(25, 75))
+	return TRUE
+
+/turf/closed/wall/attack_paw(mob/user)
+	if(try_smash(user))
+		return
 
 	return attack_hand(user)
 
@@ -32,17 +41,8 @@
 	to_chat(M, SPAN_INFO("You push the wall but nothing happens!"))
 
 /turf/closed/wall/attack_hand(mob/user)
-	if((MUTATION_HULK in user.mutations))
-		usr.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!" ))
-	if((MUTATION_HULK in user.mutations) || user.get_species() == /decl/species/obsedai)
-		if(prob(40))
-			to_chat(user, SPAN_INFO("You smash through the wall."))
-			dismantle_wall(1)
-			return
-		else
-			to_chat(user, SPAN_INFO("You punch the wall."))
-			take_damage(rand(25, 75))
-			return
+	if(try_smash(user))
+		return
 
 	if(rotting)
 		to_chat(user, SPAN_INFO("The wall crumbles under your touch."))

@@ -27,6 +27,11 @@
 	blood_color = "#2299FC"
 	flesh_color = "#808D11"
 
+	has_appendix = FALSE
+
+	speech_sounds = list('sound/voice/shriek1.ogg')
+	speech_sound_chance = 20
+
 	inherent_verbs = list(
 		/mob/living/carbon/human/proc/leap
 	)
@@ -72,11 +77,14 @@
 		var/decl/special_role/raider/raider_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		raider_role.register_cortical_stack(H)
 
+/decl/species/vox/equip_default_clothing(mob/living/carbon/human/H)
+	H.equip_to_slot_or_del(new /obj/item/clothing/mask/breath/vox(H), SLOT_ID_WEAR_MASK)
+
 /decl/species/vox/handle_post_spawn(mob/living/carbon/human/H)
 	. = ..()
 
 	// Equips a set of nitrogen internals and activates them.
-	H.equip_to_slot_or_del(new /obj/item/clothing/mask/breath/vox(src), SLOT_ID_WEAR_MASK)
+	equip_default_clothing(H)
 	if(isnull(H.r_hand))
 		H.equip_to_slot_or_del(new /obj/item/tank/nitrogen(src), SLOT_ID_R_HAND)
 		H.internal = H.r_hand

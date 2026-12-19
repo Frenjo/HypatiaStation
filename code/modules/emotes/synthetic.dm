@@ -4,7 +4,7 @@
 	if(!ishuman(user))
 		return FALSE
 	var/mob/living/carbon/human/H = user
-	return H.species?.type == /decl/species/machine
+	return H.species?.synthetic_emotes
 
 /decl/emote/synthetic/beep
 	key = "beep"

@@ -854,6 +854,13 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 /mob/proc/get_species()
 	return null
 
+// Returns the mob's species itself, if it has one.
+/mob/proc/get_species_instance()
+	RETURN_TYPE(/decl/species)
+
+	var/species_type = get_species()
+	return isnotnull(species_type) ? GET_DECL_INSTANCE(species_type) : null
+
 /mob/proc/get_species_name()
 	return ""
 

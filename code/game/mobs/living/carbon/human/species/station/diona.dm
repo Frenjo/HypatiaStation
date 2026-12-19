@@ -41,6 +41,8 @@
 	blood_color = "#004400"
 	flesh_color = "#907E4A"
 
+	has_appendix = FALSE
+
 	survival_kit = /obj/item/storage/box/survival/diona
 
 /decl/species/diona/handle_post_spawn(mob/living/carbon/human/H)

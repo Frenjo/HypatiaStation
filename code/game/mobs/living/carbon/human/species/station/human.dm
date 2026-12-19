@@ -8,5 +8,8 @@
 
 	reagent_tag = IS_HUMAN
 
+	can_lose_hair = TRUE
+	cloned_hair_styles = list("Bedhead", "Bedhead 2", "Bedhead 3")
+
 	//If you wanted to add a species-level ability:
 	/*abilities = list(/client/proc/test_ability)*/

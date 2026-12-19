@@ -398,8 +398,6 @@
 /datum/reagent/radium/on_mob_life(mob/living/carbon/C)
 	C.apply_effect(2 * REM, IRRADIATE, 0)
 	// radium may increase your chances to cure a disease
-	if(!length(C.virus2))
-		return
 	for(var/ID in C.virus2)
 		var/datum/disease2/disease/V = C.virus2[ID]
 		if(prob(5))

@@ -18,9 +18,7 @@
 	..()
 	if(ishuman(affected_mob))
 		var/mob/living/carbon/human/H = affected_mob
-		if(HAS_SPECIES_FLAGS(H.species, SPECIES_FLAG_IS_PLANT) || HAS_SPECIES_FLAGS(H.species, SPECIES_FLAG_IS_SYNTHETIC))
-			cure()
-		else if(istype(H.species, /decl/species/vox) || istype(H.species, /decl/species/plasmalin))
+		if(!H.species.has_appendix)
 			cure()
 
 	if(stage == 1)

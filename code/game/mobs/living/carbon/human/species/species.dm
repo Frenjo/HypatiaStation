@@ -85,6 +85,20 @@
 		"eyes" =	/datum/organ/internal/eyes
 	)
 
+	var/has_appendix = TRUE				// Whether it can get appendicitis.
+	var/contamination_immune = FALSE	// Whether wearing or carrying plasma contaminated items is harmless.
+	var/is_telepathic = FALSE			// Whether it hears telepathy clearly, instead of it hurting.
+	var/smashes_walls = FALSE			// Whether it can punch through walls without being a hulk.
+	var/synthetic_emotes = FALSE		// Whether it can use synthetic emotes, such as beeping.
+
+	// Hair.
+	var/can_lose_hair = FALSE		// Whether diseases can make its hair fall out.
+	var/list/cloned_hair_styles		// The hairstyles it can have after being cloned. It keeps its own if there aren't any.
+
+	// Sounds which are sometimes made when speaking.
+	var/list/speech_sounds
+	var/speech_sound_chance = 0	// The percentage chance of one playing each time.
+
 	// For species with custom survival kits, defaults to the standard kit.
 	var/survival_kit = /obj/item/storage/box/survival
 
@@ -153,6 +167,10 @@
 	if(isnotnull(inherent_verbs))
 		for(var/verb_path in inherent_verbs)
 			H.verbs.Remove(verb_path)
+
+// Equips any clothing that the species always wears, before anything else is equipped.
+/decl/species/proc/equip_default_clothing(mob/living/carbon/human/H)
+	return
 
 // Handles anything not already covered by basic species assignment.
 /decl/species/proc/handle_post_spawn(mob/living/carbon/human/H)

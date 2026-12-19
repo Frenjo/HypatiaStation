@@ -140,8 +140,9 @@
 	H.dna.UpdateUI()
 
 	H.f_style = "Shaved"
-	if(R.dna.species == /decl/species/human) //no more xenos losing ears/tentacles
-		H.h_style = pick("Bedhead", "Bedhead 2", "Bedhead 3")
+	var/decl/species/cloned_species = GET_DECL_INSTANCE(R.dna.species)
+	if(length(cloned_species.cloned_hair_styles)) //no more xenos losing ears/tentacles
+		H.h_style = pick(cloned_species.cloned_hair_styles)
 
 	H.set_species(R.dna.species)
 

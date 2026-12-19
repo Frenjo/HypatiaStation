@@ -164,13 +164,5 @@
 
 // This one's very special snowflake.
 /datum/job/chaplain/equip_preview(mob/living/carbon/human/H, alt_title)
-	var/species = H.get_species()
-	if(species == /decl/species/soghun || species == /decl/species/tajaran)
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/sandal(H), SLOT_ID_SHOES)
-	else if(species == /decl/species/plasmalin)
-		H.equip_to_slot_or_del(new /obj/item/clothing/under/plasmalin(H), SLOT_ID_WEAR_UNIFORM)
-		H.equip_to_slot_or_del(new /obj/item/clothing/gloves/plasmalin(H), SLOT_ID_GLOVES)
-		H.equip_to_slot_or_del(new /obj/item/clothing/head/helmet/space/plasmalin(H), SLOT_ID_HEAD)
-	else if(species == /decl/species/vox)
-		H.equip_to_slot_or_del(new /obj/item/clothing/mask/breath/vox(src), SLOT_ID_WEAR_MASK)
+	H.species.equip_default_clothing(H)
 	return equip(H, alt_title, FALSE)

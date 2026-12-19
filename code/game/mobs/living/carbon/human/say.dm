@@ -130,8 +130,8 @@
 			italics = 1
 			message_range = 1
 
-	if(istype(species, /decl/species/vox) && prob(20))
-		playsound(src.loc, 'sound/voice/shriek1.ogg', 50, 1)
+	if(length(species.speech_sounds) && prob(species.speech_sound_chance))
+		playsound(src.loc, pick(species.speech_sounds), 50, 1)
 
 	..(message, speaking, verbage, alt_name, italics, message_range, used_radios)
 

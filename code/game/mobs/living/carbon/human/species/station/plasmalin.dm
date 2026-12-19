@@ -22,17 +22,22 @@
 
 	reagent_tag = IS_PLASMALIN
 
+	has_appendix = FALSE
+	contamination_immune = TRUE
+
 	survival_kit = /obj/item/storage/box/survival/plasmalin
+
+/decl/species/plasmalin/equip_default_clothing(mob/living/carbon/human/H)
+	H.equip_to_slot_or_del(new /obj/item/clothing/under/plasmalin(H), SLOT_ID_WEAR_UNIFORM)
+	H.equip_to_slot_or_del(new /obj/item/clothing/gloves/plasmalin(H), SLOT_ID_GLOVES)
+	H.equip_to_slot_or_del(new /obj/item/clothing/head/helmet/space/plasmalin(H), SLOT_ID_HEAD)
 
 /decl/species/plasmalin/handle_post_spawn(mob/living/carbon/human/H)
 	. = ..()
 
 	H.gender = NEUTER
 
-	// Equips the standard Plasmalin clothing.
-	H.equip_to_slot_or_del(new /obj/item/clothing/under/plasmalin(H), SLOT_ID_WEAR_UNIFORM)
-	H.equip_to_slot_or_del(new /obj/item/clothing/gloves/plasmalin(H), SLOT_ID_GLOVES)
-	H.equip_to_slot_or_del(new /obj/item/clothing/head/helmet/space/plasmalin(H), SLOT_ID_HEAD)
+	equip_default_clothing(H)
 
 	// Equips a set of plasma internals and activates them.
 	H.equip_to_slot_or_del(new /obj/item/clothing/mask/breath(H), SLOT_ID_WEAR_MASK)

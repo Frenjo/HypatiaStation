@@ -36,4 +36,7 @@
 	blood_color = "#1F181F"
 	flesh_color = "#575757"
 
+	has_appendix = FALSE
+	synthetic_emotes = TRUE
+
 	survival_kit = /obj/item/storage/box/survival/machine

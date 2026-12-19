@@ -954,12 +954,9 @@
 
 /mob/living/carbon/human/proc/handle_chemicals_in_body()
 	if(isnotnull(reagents) && !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC)) //Synths don't process reagents.
-		var/alien = 0 //Not the best way to handle it, but neater than checking this for every single reagent proc.
-		if(species?.reagent_tag)
-			alien = species.reagent_tag
-			reagents.metabolize(src, alien)
+		reagents.metabolize(src, species.reagent_tag) //Not the best way to handle it, but neater than checking this for every single reagent proc.
 
-	if(species.type != /decl/species/plasmalin) // Plasmalins aren't affected by plasmaloss.
+	if(!species.contamination_immune)
 		var/total_plasmaloss = 0
 		for(var/obj/item/I in src)
 			if(I.contaminated)

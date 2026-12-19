@@ -30,6 +30,9 @@
 
 	flesh_color = "#34AF10"
 
+/decl/species/soghun/equip_default_clothing(mob/living/carbon/human/H)
+	H.equip_to_slot_or_del(new /obj/item/clothing/shoes/sandal(H), SLOT_ID_SHOES)
+
 /decl/species/soghun/handle_post_spawn(mob/living/carbon/human/H)
 	. = ..()
-	H.equip_to_slot_or_del(new /obj/item/clothing/shoes/sandal(H), SLOT_ID_SHOES)
+	equip_default_clothing(H)
