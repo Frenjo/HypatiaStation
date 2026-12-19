@@ -123,35 +123,25 @@ GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
 	var/list = "<b>Which laws do you want to include when stating them for the crew?</b><br><br>"
 
 	if(isnotnull(laws.zeroth))
-		if(!lawcheck[1])
-			lawcheck[1] = "No" // Given Law 0's usual nature, it defaults to NOT getting reported. --NeoFite
-		list += {"<A href='byond://?src=\ref[src];lawc=0'>[lawcheck[1]] 0:</A> [laws.zeroth]<BR>"}
+		// Given Law 0's usual nature, it defaults to NOT getting reported. --NeoFite
+		list += {"<A href='byond://?src=\ref[src];lawc=0'>[get_law_check(lawcheck, 1, "No")] 0:</A> [laws.zeroth]<BR>"}
 
 	for(var/index in 1 to length(laws.ion))
 		var/law = laws.ion[index]
 		if(length(law) > 0)
-			if(!ioncheck[index])
-				ioncheck[index] = "Yes"
-			list += {"<A href='byond://?src=\ref[src];lawi=[index]'>[ioncheck[index]] [ionnum()]:</A> [law]<BR>"}
-			ioncheck.len += 1
+			list += {"<A href='byond://?src=\ref[src];lawi=[index]'>[get_law_check(ioncheck, index)] [ionnum()]:</A> [law]<BR>"}
 
 	var/number = 1
 	for(var/index in 1 to length(laws.inherent))
 		var/law = laws.inherent[index]
 		if(length(law) > 0)
-			lawcheck.len += 1
-			if(!lawcheck[number + 1])
-				lawcheck[number + 1] = "Yes"
-			list += {"<A href='byond://?src=\ref[src];lawc=[number]'>[lawcheck[number + 1]] [number]:</A> [law]<BR>"}
+			list += {"<A href='byond://?src=\ref[src];lawc=[number]'>[get_law_check(lawcheck, number + 1)] [number]:</A> [law]<BR>"}
 			number++
 
 	for(var/index in 1 to length(laws.supplied))
 		var/law = laws.supplied[index]
 		if(length(law) > 0)
-			lawcheck.len += 1
-			if(!lawcheck[number + 1])
-				lawcheck[number + 1] = "Yes"
-			list += {"<A href='byond://?src=\ref[src];lawc=[number]'>[lawcheck[number + 1]] [number]:</A> [law]<BR>"}
+			list += {"<A href='byond://?src=\ref[src];lawc=[number]'>[get_law_check(lawcheck, number + 1)] [number]:</A> [law]<BR>"}
 			number++
 	list += {"<br><br><A href='byond://?src=\ref[src];laws=1'>State Laws</A>"}
 	SHOW_BROWSER(usr, list, "window=laws")

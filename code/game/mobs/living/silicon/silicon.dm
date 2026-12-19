@@ -6,6 +6,7 @@
 
 	var/syndicate = 0
 	var/datum/ai_laws/laws = null	//Now... THEY ALL CAN ALL HAVE LAWS
+	var/default_law_type = BASE_LAW_TYPE // The type of laws that this starts with.
 
 	var/alist/hud_list
 	var/list/speech_synthesizer_langs //which languages can be vocalized by the speech synthesizer
@@ -14,8 +15,9 @@
 
 	var/sensor_mode = 0 //Determines the current HUD.
 
-	var/list/lawcheck = list() // For stating laws.
-	var/list/ioncheck = list() // Ditto.
+	// Whether each law is "Yes" or "No" for being stated, which is read with get_law_check().
+	var/list/lawcheck = list() // Starts from law zero, so this is always one ahead of the law's number.
+	var/list/ioncheck = list()
 
 /mob/living/silicon/New()
 	LAZYINITALIST(hud_list)
@@ -150,9 +152,6 @@
 	if(bot.connected_ai == ai)
 		return 1
 	return 0
-
-/mob/living/silicon/proc/show_laws()
-	return
 
 /mob/living/silicon/proc/damage_mob(brute = 0, fire = 0, tox = 0)
 	return

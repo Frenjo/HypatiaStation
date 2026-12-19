@@ -2,21 +2,13 @@
 	. = ..()
 	if(topic.has("lawc")) // Toggling whether or not a law gets stated by the State Laws verb --NeoFite
 		var/L = topic.get_num("lawc")
-		switch(lawcheck[L + 1])
-			if("Yes")
-				lawcheck[L + 1] = "No"
-			if("No")
-				lawcheck[L + 1] = "Yes"
+		toggle_law_check(lawcheck, L + 1)
 		//to_chat(src, "Switching Law [L]'s report status to [lawcheck[L+1]]")
 		state_laws_verb()
 
 	else if(topic.has("lawi")) // Toggling whether or not a law gets stated by the State Laws verb --NeoFite
 		var/L = topic.get_num("lawi")
-		switch(ioncheck[L])
-			if("Yes")
-				ioncheck[L] = "No"
-			if("No")
-				ioncheck[L] = "Yes"
+		toggle_law_check(ioncheck, L)
 		//to_chat(src, "Switching Law [L]'s report status to []lawcheck[L+1]")
 		state_laws_verb()
 

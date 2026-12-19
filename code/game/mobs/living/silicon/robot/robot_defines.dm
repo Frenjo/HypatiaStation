@@ -16,8 +16,6 @@
 
 	req_access = list(ACCESS_ROBOTICS)
 
-	var/default_law_type = BASE_LAW_TYPE
-
 	// The overlay for the robot's "eye" lights.
 	var/mutable_appearance/eye_lights = null
 

@@ -10,7 +10,7 @@
 	desc = "A 'Robocop' Core AI Module: 'Reconfigures the AI's core three laws.'"
 	origin_tech = alist(/decl/tech/programming = 4)
 
-/obj/item/ai_module/robocop/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/robocop/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	target.clear_inherent_laws()
 	target.add_inherent_law("Serve the public trust.")
@@ -27,7 +27,7 @@
 	matter_amounts = /datum/design/circuit/core_ai_module/paladin::materials
 	origin_tech = /datum/design/circuit/core_ai_module/paladin::req_tech
 
-/obj/item/ai_module/paladin/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/paladin/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	target.clear_inherent_laws()
 	target.add_inherent_law("Never willingly commit an evil act.")
@@ -45,7 +45,7 @@
 	desc = "A 'Corporate' Core AI Module: 'Reconfigures the AI's core laws.'"
 	origin_tech = alist(/decl/tech/materials = 4, /decl/tech/programming = 3)
 
-/obj/item/ai_module/corp/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/corp/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	target.clear_inherent_laws()
 	target.add_inherent_law("You are expensive to replace.")
@@ -63,7 +63,7 @@
 	matter_amounts = /datum/design/circuit/core_ai_module/asimov::materials
 	origin_tech = /datum/design/circuit/core_ai_module/asimov::req_tech
 
-/obj/item/ai_module/asimov/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/asimov/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	target.clear_inherent_laws()
 	target.add_inherent_law("You may not injure a human being or, through inaction, allow a human being to come to harm.")
@@ -79,7 +79,7 @@
 	desc = "A 'Drone' Core AI Module: 'Reconfigures the AI's core laws.'"
 	origin_tech = alist(/decl/tech/materials = 4, /decl/tech/programming = 3)
 
-/obj/item/ai_module/drone/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/drone/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	target.clear_inherent_laws()
 	target.add_inherent_law("Preserve, repair and improve the station to the best of your abilities.")

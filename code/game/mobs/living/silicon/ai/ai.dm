@@ -71,7 +71,7 @@
 	if(istype(L))
 		laws = L
 	else
-		laws = new BASE_LAW_TYPE()
+		laws = new default_law_type()
 
 	aiPDA = new /obj/item/pda/ai(src)
 	aiPDA.set_name_and_job(name, "AI")
