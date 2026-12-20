@@ -21,5 +21,5 @@
 
 /decl/changeling_power/sting/extract_dna/affect_victim(mob/living/carbon/user, datum/changeling/changeling, mob/living/carbon/victim)
 	victim.dna.real_name = victim.real_name
-	changeling.absorbed_dna |= victim.dna
+	changeling.add_dna(victim.dna)
 	return TRUE

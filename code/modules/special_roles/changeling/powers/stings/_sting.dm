@@ -13,13 +13,15 @@
 	var/list/mob/living/carbon/victims = list()
 	for(var/mob/living/carbon/nearby_mob in oview(changeling.sting_range, user))
 		victims.Add(nearby_mob)
-	var/mob/living/carbon/victim = input(user, "Who will we sting?") as null | anything in victims
+	if(!length(victims))
+		to_chat(user, SPAN_WARNING("There's nobody close enough to sting."))
+		return null
 
+	var/mob/living/carbon/victim = input(user, "Who will we sting?") as null | anything in victims
 	if(isnull(victim))
 		return null
-	if(!(victim in view(changeling.sting_range, user)))
-		return null
-	if(!can_reach(user, victim, changeling.sting_range))
+	if(!(victim in view(changeling.sting_range, user)) || !can_reach(user, victim, changeling.sting_range))
+		to_chat(user, SPAN_WARNING("We can't reach [victim]."))
 		return null
 	if(isnull(get_usable_changeling(user)))
 		return null

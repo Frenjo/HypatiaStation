@@ -130,7 +130,7 @@
 		return
 	if(assailant.next_move > world.time)
 		return
-	if(COOLDOWN_FINISHED(src, upgrade_cooldown))
+	if(!COOLDOWN_FINISHED(src, upgrade_cooldown))
 		return
 	if(!assailant.canmove || assailant.lying)
 		qdel(src)

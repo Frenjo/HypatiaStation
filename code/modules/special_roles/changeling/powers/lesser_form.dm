@@ -48,10 +48,7 @@
 	new_body.a_intent = INTENT_HARM
 	copy_condition(user, new_body, implants)
 
-	user.mind.transfer_to(new_body)
-
-	new_body.make_changeling()
-	new_body.verbs.Add(/mob/proc/changeling_lesser_transform)
+	user.mind.transfer_to(new_body) // This also gives them their powers back.
 	qdel(user)
 	return TRUE
 
@@ -91,7 +88,7 @@
 		implant.implanted = new_body
 
 //Transform into a human
-// This comes with becoming a monkey, so it isn't in the evolution menu.
+// Every changeling has this from the start, so it isn't in the evolution menu.
 /decl/changeling_power/lesser_form/revert
 	name = "Transform"
 	desc = null
@@ -110,6 +107,10 @@
 	set name = "Transform (1)"
 
 	use_changeling_power(/decl/changeling_power/lesser_form/revert)
+
+/decl/changeling_power/lesser_form/revert/give_verb(mob/user)
+	if(isprimitive(user)) // It's only any use as a monkey.
+		..()
 
 /decl/changeling_power/lesser_form/revert/choose_target(mob/living/carbon/user, datum/changeling/changeling)
 	return changeling.choose_dna(user)
@@ -145,7 +146,5 @@
 	copy_condition(user, new_body, implants)
 
 	user.mind.transfer_to(new_body)
-
-	new_body.make_changeling()
 	qdel(user)
 	return TRUE

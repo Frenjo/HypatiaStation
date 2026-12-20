@@ -1402,7 +1402,7 @@
 					nutrition += 10
 
 /mob/living/carbon/human/proc/handle_changeling()
-	mind?.changeling?.regenerate()
+	mind?.changeling?.regenerate(src)
 
 /mob/living/carbon/human/handle_shock()
 	..()

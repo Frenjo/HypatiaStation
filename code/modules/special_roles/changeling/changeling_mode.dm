@@ -75,6 +75,7 @@ var/list/possible_changeling_IDs = list(
 	var/geneticpoints = 5
 	var/list/decl/changeling_power/purchasedpowers = list()
 	var/mimicing = ""
+	var/in_stasis = FALSE // Whether we're regenerating, which we can't use any powers during.
 
 /datum/changeling/New(gender = FEMALE)
 	..()
@@ -89,28 +90,57 @@ var/list/possible_changeling_IDs = list(
 		changelingID = "[honorific] [changelingID]"
 	else
 		changelingID = "[honorific] [rand(1, 999)]"
+	purchasedpowers.Add(GET_DECL_INSTANCE(/decl/changeling_power/lesser_form/revert)) // However we become a monkey, we can always turn back.
 
-/datum/changeling/proc/regenerate()
-	chem_charges = min(max(0, chem_charges + chem_recharge_rate), chem_storage)
+// Called every time that our provided body processes life.
+/datum/changeling/proc/regenerate(mob/living/carbon/body)
+	var/upkeep = 0
+	if(mimicing)
+		upkeep += 0.5
+	if(body.digitalcamo)
+		upkeep += 0.5
+	chem_charges = clamp(chem_charges + chem_recharge_rate - upkeep, 0, chem_storage)
 	geneticdamage = max(0, geneticdamage - 1)
 
-/datum/changeling/proc/GetDNA(dna_owner)
-	var/datum/dna/chosen_dna
-	for(var/datum/dna/DNA in absorbed_dna)
-		if(dna_owner == DNA.real_name)
-			chosen_dna = DNA
-			break
-	return chosen_dna
+// Lets the provided body stop playing dead.
+/datum/changeling/proc/end_stasis(mob/living/body)
+	in_stasis = FALSE
+	body.status_flags &= ~FAKEDEATH
+	body.update_canmove()
+
+// Adds the provided DNA to our collection. Returns FALSE if we already have it.
+/datum/changeling/proc/add_dna(datum/dna/new_dna)
+	if(isnull(new_dna) || has_matching_dna(absorbed_dna, new_dna))
+		return FALSE
+	absorbed_dna.Add(new_dna)
+	return TRUE
+
+// Returns TRUE if the provided list has the same person's DNA in it, as it's often a copy instead of the same datum.
+/proc/has_matching_dna(list/datum/dna/samples, datum/dna/dna)
+	for_no_type_check(var/datum/dna/sample, samples)
+		if(sample.real_name == dna.real_name && sample.unique_enzymes == dna.unique_enzymes && sample.uni_identity == dna.uni_identity)
+			return TRUE
+	return FALSE
+
+// Returns the provided DNA by name, with a number after any names that are used more than once.
+/proc/get_named_dna(list/datum/dna/samples)
+	RETURN_TYPE(/list/datum/dna)
+
+	. = list()
+	for_no_type_check(var/datum/dna/dna, samples)
+		var/name = "[dna.real_name]"
+		var/count = 1
+		while(isnotnull(.[name]))
+			count++
+			name = "[dna.real_name] ([count])"
+		.[name] = dna
 
 // Asks the provided user which of our DNA to use.
 /datum/changeling/proc/choose_dna(mob/user)
 	RETURN_TYPE(/datum/dna)
 
-	var/list/names = list()
-	for_no_type_check(var/datum/dna/dna, absorbed_dna)
-		names.Add("[dna.real_name]")
-
+	var/list/datum/dna/names = get_named_dna(absorbed_dna)
 	var/chosen_name = input(user, "Select the target DNA: ", "Target DNA", null) as null | anything in names
 	if(!chosen_name)
 		return null
-	return GetDNA(chosen_name)
+	return names[chosen_name]

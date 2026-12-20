@@ -35,6 +35,7 @@
 	user.status_flags |= FAKEDEATH //play dead
 	user.update_canmove()
 	user.remove_changeling_powers()
+	changeling.in_stasis = TRUE
 
 	user.emote("gasp")
 	user.tod = worldtime2text()
@@ -44,20 +45,17 @@
 	return TRUE
 
 /decl/changeling_power/regenerative_stasis/proc/regenerate(mob/living/carbon/user, datum/changeling/changeling)
-	if(isnull(get_usable_changeling(user)))
+	if(!changeling?.in_stasis || user?.mind?.changeling != changeling) // They aren't in stasis any more.
 		return
 
-	// charge the changeling chemical cost for stasis
-	changeling.chem_charges -= chemical_cost
+	// charge the changeling chemical cost for stasis, or as much of it as they still have
+	changeling.chem_charges = max(changeling.chem_charges - chemical_cost, 0)
 
 	// restore us to health
 	user.revive()
 
-	// remove our fake death flag
-	user.status_flags &= ~FAKEDEATH
-
-	// let us move again
-	user.update_canmove()
+	// remove our fake death flag and let us move again
+	changeling.end_stasis(user)
 
 	// re-add out changeling powers
 	user.make_changeling()

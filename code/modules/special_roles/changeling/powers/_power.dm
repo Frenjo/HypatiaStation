@@ -97,7 +97,16 @@
 
 	user.verbs.Remove(verb_path)
 	spawn(cooldown)
-		user?.verbs.Add(verb_path)
+		give_verb(user) // They might not be able to use this any more.
+
+// Gives the provided user our verb, if they have this power and are able to use it at the moment.
+/decl/changeling_power/proc/give_verb(mob/user)
+	var/datum/changeling/changeling = user?.mind?.changeling
+	if(isnull(verb_path) || isnull(changeling) || changeling.in_stasis || !(src in changeling.purchasedpowers))
+		return
+	if(!allow_during_lesser_form && !ishuman(user))
+		return
+	user.verbs.Add(verb_path)
 
 // What the power does. Returns TRUE if it worked, but it's been paid for either way.
 /decl/changeling_power/proc/apply_power(mob/living/carbon/user, datum/changeling/changeling, chosen)
