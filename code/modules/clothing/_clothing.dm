@@ -20,7 +20,7 @@
 	var/siemens_coefficient = 1 // for electrical admittance/conductance (electrocution checks and shit)
 
 //BS12: Species-restricted clothing check.
-/obj/item/clothing/mob_can_equip(mob/M, slot)
+/obj/item/clothing/mob_can_equip(mob/M, slot, disable_warning = FALSE)
 	if(species_restricted && ishuman(M))
 		var/wearable = FALSE
 		var/exclusive = FALSE
@@ -38,7 +38,8 @@
 					wearable = TRUE
 
 			if(!wearable && (slot != SLOT_ID_L_POCKET && slot != SLOT_ID_R_POCKET)) // Pockets.
-				to_chat(M, SPAN_WARNING("Your species cannot wear [src]."))
-				return 0
+				if(!disable_warning)
+					to_chat(M, SPAN_WARNING("Your species cannot wear [src]."))
+				return FALSE
 
 	return ..()
