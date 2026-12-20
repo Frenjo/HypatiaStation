@@ -248,6 +248,23 @@
 			return M
 	return null
 
+// Asks every provided ghost a yes or no question, then returns everybody who said yes within 30 seconds.
+/proc/ask_ghosts(list/mob/dead/ghost/ghosts, question)
+	RETURN_TYPE(/list/mob/dead/ghost)
+
+	var/list/mob/dead/ghost/volunteers = list()
+	var/end_time = world.time + 30 SECONDS
+	for_no_type_check(var/mob/dead/ghost/ghost, ghosts)
+		spawn(0)
+			if(alert(ghost, question, "Please answer in 30 seconds!", "Yes", "No") == "Yes" && world.time <= end_time)
+				volunteers |= ghost
+	sleep(30 SECONDS)
+
+	. = list()
+	for(var/mob/dead/ghost/ghost in volunteers)
+		if(isnotnull(ghost.client)) // They might have left since they answered.
+			. += ghost
+
 // Will return a list of active candidates. It increases the buffer 5 times until it finds a candidate which is active within the buffer.
 /proc/get_active_candidates(buffer = 1)
 	. = list() //List of candidate KEYS to assume control of the new larva ~Carn

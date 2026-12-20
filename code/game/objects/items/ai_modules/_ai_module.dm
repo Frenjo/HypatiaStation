@@ -17,59 +17,19 @@
 
 	origin_tech = alist(/decl/tech/programming = 3)
 
-/obj/item/ai_module/proc/install(obj/machinery/computer/C)
-	if(istype(C, /obj/machinery/computer/law_upload/ai))
-		var/obj/machinery/computer/law_upload/ai/comp = C
-		if(comp.stat & NOPOWER)
-			to_chat(usr, SPAN_WARNING("The upload computer has no power!"))
-			return
-		if(comp.stat & BROKEN)
-			to_chat(usr, SPAN_WARNING("The upload computer is broken!"))
-			return
-		if(isnull(comp.current))
-			to_chat(usr, SPAN_WARNING("You haven't selected an AI to transmit laws to!"))
-			return
+// Returns TRUE if this is ready to be used, and tells the user what's missing if it isn't.
+/obj/item/ai_module/proc/can_install(mob/user)
+	return TRUE
 
-		//if(IS_GAME_MODE(/datum/game_mode/blob))
-		if(global.PCticker?.mode?.name == "blob")
-			to_chat(usr, SPAN_WARNING("Law uploads have been disabled by NanoTrasen!"))
-			return
+// Changes the target's laws. Returns TRUE if they've been changed.
+/obj/item/ai_module/proc/install(mob/living/silicon/target, mob/user)
+	if(!can_install(user))
+		return FALSE
 
-		if(comp.current.stat == DEAD || comp.current.control_disabled)
-			to_chat(usr, SPAN_WARNING("Upload failed. No signal is being detected from the AI."))
-		else if(comp.current.see_in_dark == 0)
-			to_chat(usr, SPAN_WARNING("Upload failed. Only a faint signal is being detected from the AI, and it is not responding to our requests. It may be low on power."))
-		else
-			transmitInstructions(comp.current, usr)
-			to_chat(comp.current, SPAN_INFO("These are your laws now:"))
-			comp.current.show_laws()
-			for(var/mob/living/silicon/robot/R in GLOBL.mob_list)
-				if(R.lawupdate && (R.connected_ai == comp.current))
-					to_chat(R, SPAN_INFO("These are your laws now:"))
-					R.show_laws()
-			to_chat(usr, SPAN_INFO("Upload complete. The AI's laws have been modified."))
-
-	else if(istype(C, /obj/machinery/computer/law_upload/robot))
-		var/obj/machinery/computer/law_upload/robot/comp = C
-		if(comp.stat & NOPOWER)
-			to_chat(usr, SPAN_WARNING("The upload computer has no power!"))
-			return
-		if(comp.stat & BROKEN)
-			to_chat(usr, SPAN_WARNING("The upload computer is broken!"))
-			return
-		if(!comp.current)
-			to_chat(usr, SPAN_WARNING("You haven't selected a robot to transmit laws to!"))
-			return
-
-		if(comp.current.stat == DEAD || comp.current.emagged)
-			to_chat(usr, SPAN_WARNING("Upload failed. No signal is being detected from the robot."))
-		else if(comp.current.connected_ai)
-			to_chat(usr, SPAN_WARNING("Upload failed. The robot is slaved to an AI."))
-		else
-			transmitInstructions(comp.current, usr)
-			to_chat(comp.current, SPAN_INFO("These are your laws now:"))
-			comp.current.show_laws()
-			to_chat(usr, SPAN_INFO("Upload complete. The robot's laws have been modified."))
+	transmitInstructions(target, user)
+	to_chat(target, SPAN_INFO("These are your laws now:"))
+	target.show_laws()
+	return TRUE
 
 /obj/item/ai_module/proc/transmitInstructions(mob/living/silicon/target, mob/sender)
 	to_chat(target, SPAN_NOTICE("[sender] has uploaded a change to the laws you must follow, using a [name]. From now on: "))

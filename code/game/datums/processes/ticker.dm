@@ -390,15 +390,18 @@ PROCESS_DEF(ticker)
 		aiPlayer.show_laws(1)
 
 		if(length(aiPlayer.connected_robots))
-			var/robolist = "<b>The AI's loyal minions were:</b> "
+			var/list/minions = list()
 			for(var/mob/living/silicon/robot/robo in aiPlayer.connected_robots)
-				robolist += "[robo.name][robo.stat ?" (Deactivated) (Played by: [robo.key]), " : " (Played by: [robo.key]), "]"
-			to_world(robolist)
+				if(robo.is_shell) // Nobody's really in these, and whoever was controlling one is listed under their own body.
+					continue
+				minions += "[robo.name][robo.stat ? " (Deactivated)" : ""] (Played by: [robo.key])"
+			if(length(minions))
+				to_world("<b>The AI's loyal minions were:</b> [jointext(minions, ", ")]")
 
 	for(var/mob/living/silicon/robot/robo in GLOBL.mob_list)
 		if(isnull(robo))
 			continue
-		if(isnotnull(robo.connected_ai))
+		if(isnotnull(robo.connected_ai) || robo.is_shell)
 			continue
 		if(isdrone(robo) && !robo.emagged) // Drones never have an AI, so they're only worth mentioning if somebody subverted them.
 			continue

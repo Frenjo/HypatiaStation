@@ -57,20 +57,11 @@
 /decl/special_role/proc/poll_ghosts()
 	RETURN_TYPE(/list/mob/dead/ghost)
 
-	var/list/mob/dead/ghost/volunteers = list()
-	var/end_time = world.time + 30 SECONDS
+	var/list/mob/dead/ghost/eligible = list()
 	for(var/mob/dead/ghost/ghost in GLOBL.player_list)
-		if(is_banned(ghost))
-			continue
-		spawn(0)
-			if(alert(ghost, create_prompt, "Please answer in 30 seconds!", "Yes", "No") == "Yes" && world.time <= end_time)
-				volunteers |= ghost
-	sleep(30 SECONDS)
-
-	. = list()
-	for(var/mob/dead/ghost/ghost in volunteers)
-		if(isnotnull(ghost.client)) // They might have left since they answered.
-			. += ghost
+		if(!is_banned(ghost))
+			eligible += ghost
+	return ask_ghosts(eligible, create_prompt)
 
 // Gives the provided ghost a new body with a random appearance.
 /decl/special_role/proc/create_random_body(mob/dead/ghost/ghost) // Uses stripped down and bastardized code from respawn character

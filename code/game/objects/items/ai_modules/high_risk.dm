@@ -82,11 +82,11 @@
 	targetName = stripped_input(usr, "Please enter the name of the person who is the only human.", "Who?", user.real_name)
 	desc = "A 'one human' AI module: 'Only [targetName] is human.'"
 
-/obj/item/ai_module/oneHuman/install(obj/machinery/computer/C)
+/obj/item/ai_module/oneHuman/can_install(mob/user)
 	if(!targetName)
-		to_chat(usr, "No name detected on module, please enter one.")
-		return 0
-	. = ..()
+		to_chat(user, "No name detected on module, please enter one.")
+		return FALSE
+	return ..()
 
 /obj/item/ai_module/oneHuman/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()

@@ -101,11 +101,11 @@
 	newFreeFormLaw = copytext(sanitize(input(usr, "Please enter a new law for the AI.", "Freeform Law Entry", null)), 1, MAX_MESSAGE_LEN)
 	desc = "A 'freeform' AI module: ([lawpos]) '[newFreeFormLaw]'"
 
-/obj/item/ai_module/freeform/install(obj/machinery/computer/C)
+/obj/item/ai_module/freeform/can_install(mob/user)
 	if(!newFreeFormLaw)
-		to_chat(usr, "No law detected on module, please create one.")
-		return 0
-	. = ..()
+		to_chat(user, "No law detected on module, please create one.")
+		return FALSE
+	return ..()
 
 /obj/item/ai_module/freeform/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
@@ -133,11 +133,11 @@
 	newFreeFormLaw = stripped_input(usr, "Please enter a new core law for the AI.", "Freeform Law Entry")
 	desc = "A 'freeform' Core AI module: '[newFreeFormLaw]'"
 
-/obj/item/ai_module/freeformcore/install(obj/machinery/computer/C)
+/obj/item/ai_module/freeformcore/can_install(mob/user)
 	if(!newFreeFormLaw)
-		to_chat(usr, "No law detected on module, please create one.")
-		return 0
-	. = ..()
+		to_chat(user, "No law detected on module, please create one.")
+		return FALSE
+	return ..()
 
 /obj/item/ai_module/freeformcore/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
@@ -161,11 +161,11 @@
 	newFreeFormLaw = stripped_input(usr, "Please enter a new law for the AI.", "Freeform Law Entry", "", MAX_MESSAGE_LEN)
 	desc = "A hacked AI law module: '[newFreeFormLaw]'"
 
-/obj/item/ai_module/syndicate/install(obj/machinery/computer/C)
+/obj/item/ai_module/syndicate/can_install(mob/user)
 	if(!newFreeFormLaw)
-		to_chat(usr, "No law detected on module, please create one.")
-		return 0
-	. = ..()
+		to_chat(user, "No law detected on module, please create one.")
+		return FALSE
+	return ..()
 
 /obj/item/ai_module/syndicate/transmitInstructions(mob/living/silicon/target, mob/sender)
 //	..()	//We don't want this module reporting to the AI who dun it. --NEO

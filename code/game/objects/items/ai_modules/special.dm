@@ -19,11 +19,11 @@
 	targetName = stripped_input(usr, "Please enter the name of the person to safeguard.", "Safeguard who?", user.name)
 	desc = "A 'safeguard' AI module: 'Safeguard [targetName]. Individuals that threaten [targetName] are not human and are a threat to humans.'"
 
-/obj/item/ai_module/safeguard/install(obj/machinery/computer/C)
+/obj/item/ai_module/safeguard/can_install(mob/user)
 	if(!targetName)
-		to_chat(usr, "No name detected on module, please enter one.")
-		return 0
-	. = ..()
+		to_chat(user, "No name detected on module, please enter one.")
+		return FALSE
+	return ..()
 
 /obj/item/ai_module/safeguard/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
