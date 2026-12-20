@@ -101,6 +101,22 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 									{{:~link('View', 'video', {'view' : structure.id}, structure.in_range ? null : 'disabled')}}
 								{{/if}}
 							</div>
+							{{if structure.channels}}
+								<div class="exoHead"><h3>Channels</h3><span class="fabMuted">{{:structure.channel_count}}</span></div>
+								{{for structure.channels}}
+									<div class="hiveChannel">
+										<div>{{:name}}</div>
+										<div class="hiveTune">
+											{{if button == 'Decrypt'}}
+												{{:~link('Decrypt', 'unlocked', {'decrypt' : name}, available ? null : 'disabled')}}
+											{{else}}
+												{{:~link(button, 'cancel', {'drop_channel' : name})}}
+											{{/if}}
+										</div>
+										<span class="fabMuted">{{:status || ''}}</span>
+									</div>
+								{{/for}}
+							{{/if}}
 							<h3>Parts</h3>
 							{{for structure.parts}}<div class="hivePart">{{:name}}<div class="fabMuted">{{:effect}}</div></div>{{/for}}
 							{{if structure.several}}
@@ -157,7 +173,7 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 					<div class="hiveReason fabMuted">Hivebots can scan somebody's ID to get the same access, or one that's been left lying around. Using it on a hivebot takes it away.</div>
 					<h3>Radio</h3>
 					<div class="exoRow"><div class="exoLabel fabMuted">Hears</div><div class="exoValue">{{:heard_channels}}</div></div>
-					<div class="exoRow"><div class="exoLabel fabMuted">Speaks on</div><div class="exoValue">Nothing</div></div>
+					<div class="exoRow"><div class="exoLabel fabMuted">Speaks on</div><div class="exoValue">{{:spoken_channels}}</div></div>
 					<div class="hiveReason fabMuted">Hivebots can override a headset that's been left lying around to hear its channels.</div>
 				</div>
 			{{/if}}

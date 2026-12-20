@@ -26,6 +26,10 @@
 .hiveStatus { display: inline-block; padding: 0 6px; margin-bottom: 2px; border: 1px solid currentColor; font-weight: bold; line-height: 16px; }
 .hiveReason { clear: both; padding: 4px 0; line-height: 15px; font-size: 11px; }
 .hivePart { margin-bottom: 3px; line-height: 16px; }
+.hiveChannel { display: flex; align-items: center; min-height: 18px; margin-bottom: 2px; line-height: 16px; }
+.hiveChannel > div:first-child { flex: none; width: 88px; }
+.hiveTune { flex: none; width: 84px; margin-right: 8px; }
+.hiveTune .link { float: none; display: block; margin: 0; line-height: 20px; }
 
 .hiveCrew { flex: 1; min-height: 0; overflow-y: auto; }
 .hiveCrew .hiveReason + h3 { padding-top: 12px; }

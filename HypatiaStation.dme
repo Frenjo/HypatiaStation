@@ -1667,6 +1667,7 @@
 #include "code\modules\hive\structures\kit.dm"
 #include "code\modules\hive\structures\power_tap.dm"
 #include "code\modules\hive\structures\recharger.dm"
+#include "code\modules\hive\structures\relay.dm"
 #include "code\modules\hive\structures\silo.dm"
 #include "code\modules\hive\structures\solar.dm"
 #include "code\modules\holodeck\basketball.dm"

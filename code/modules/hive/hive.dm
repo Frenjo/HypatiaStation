@@ -108,14 +108,17 @@
 	var/system_type = structure_type::required_system
 	return isnull(system_type) || has_system(system_type)
 
-// Returns TRUE if the mainframe can reach something, which has to be on the same level as it.
+// Returns TRUE if the mainframe can reach something, which has to be on the same level unless our relay connects us to the one that it's on.
 // Hivebots which have outlived their mainframe don't need one, so they're always in range.
 /datum/hive/proc/is_in_range(atom/thing)
 	if(isnull(mainframe))
 		return TRUE
 	var/turf/mainframe_turf = GET_TURF(mainframe)
 	var/turf/place = GET_TURF(thing)
-	return isnotnull(place) && mainframe_turf?.z == place.z
+	if(isnull(mainframe_turf) || isnull(place))
+		return FALSE
+	var/obj/machinery/hive/relay/relay = get_online_relay()
+	return mainframe_turf.z == place.z || relay?.can_reach_level(place.z)
 
 // Returns the closest hivebot that nobody's using, or null if there aren't any.
 /datum/hive/proc/get_nearest_empty_hivebot(atom/location)

@@ -260,7 +260,8 @@
 	return hive.system_progress[system.type] ? "Started" : "Available"
 
 /mob/living/silicon/hive_mainframe/proc/add_crew_ui_data(alist/data)
-	data["heard_channels"] = jointext(list(CHANNEL_COMMON) + (hive.department_channels & hive.heard_channels), ", ")
+	data["heard_channels"] = jointext(list(CHANNEL_COMMON) + hive.get_heard_channels(), ", ")
+	data["spoken_channels"] = isnull(hive.get_online_relay()) ? "Nothing" : CHANNEL_COMMON
 	data["shared_ids"] = list()
 	for_no_type_check(var/obj/item/card/id/id_card, hive.get_shared_ids())
 		data["shared_ids"] += list(alist(
@@ -411,6 +412,13 @@
 
 	else if(topic.has("pick_number"))
 		picked_structure = (locate(topic.get("pick_number")) in hive.structures) || picked_structure
+
+	else if(topic.has("decrypt"))
+		var/obj/machinery/hive/relay/relay = hive.get_structure(/obj/machinery/hive/relay)
+		relay?.start_decrypting(topic.get("decrypt"))
+
+	else if(topic.has("drop_channel"))
+		hive.drop_channel(topic.get("drop_channel"))
 
 	else if(topic.has("pick_system"))
 		picked_system = get_system_from_topic(topic, "pick_system") || picked_system
