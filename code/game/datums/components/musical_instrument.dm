@@ -14,6 +14,7 @@
 
 	VAR_PRIVATE/datum/song/song = null
 	VAR_PRIVATE/playing = FALSE
+	VAR_PRIVATE/performance = 0 // Goes up each time a song is played, so that an old play_song() knows to stop.
 	VAR_PRIVATE/repeats = 0 // How many more times the song will play.
 
 	VAR_PRIVATE/showing_editor = TRUE
@@ -39,6 +40,13 @@
 	return !GC_DESTROYED(src)
 
 /datum/component/musical_instrument/proc/play_song()
+	set waitfor = FALSE
+
+	if(playing)
+		return
+	playing = TRUE
+	var/this_performance = ++performance
+
 	do
 		// Accidentals and octaves are remembered for each note from A to G.
 		var/list/octaves = list("3", "3", "3", "3", "3", "3", "3")
@@ -49,7 +57,7 @@
 				var/list/chord = splittext(beat, "/")
 				var/list/notes = length(chord) ? splittext(chord[1], "-") : null // Splitting an empty chord gives an empty list, which is just a pause.
 				for(var/note in notes)
-					if(!playing || !can_play())
+					if(!can_play())
 						playing = FALSE
 						return
 					if(!length(note))
@@ -75,10 +83,13 @@
 					sleep(song.tempo / text2num(chord[2]))
 				else
 					sleep(song.tempo)
+				if(!playing || performance != this_performance) // It was stopped, and could've been started again since.
+					return
 
-		if(repeats > 0)
-			repeats-- // Infinite loops are baaaad.
-	while(repeats > 0)
+		if(repeats <= 0)
+			break
+		repeats-- // Infinite loops are baaaad.
+	while(TRUE)
 	playing = FALSE
 	update_windows()
 
@@ -165,6 +176,13 @@
 	. = ..()
 	if(topic.has("newsong"))
 		song = new /datum/song()
+	else if(topic.has("import"))
+		if(!import_song(user))
+			return
+	else if(topic.has("help"))
+		showing_help = topic.get_num("help") - 1
+	else if(topic.has("edit"))
+		showing_editor = topic.get_num("edit") - 1
 	else if(isnotnull(song) && !handle_song_topic(user, topic))
 		return
 
@@ -183,9 +201,7 @@
 		song.tempo = max(song.tempo + round(topic.get_num("tempo")), 1)
 
 	else if(topic.has("play"))
-		playing = TRUE
-		spawn()
-			play_song()
+		play_song()
 
 	else if(topic.has("newline"))
 		var/line = input_line(user)
@@ -211,15 +227,6 @@
 	else if(topic.has("stop"))
 		playing = FALSE
 
-	else if(topic.has("help"))
-		showing_help = topic.get_num("help") - 1
-
-	else if(topic.has("edit"))
-		showing_editor = topic.get_num("edit") - 1
-
-	else if(topic.has("import"))
-		return import_song(user)
-
 	return TRUE
 
 // Asks for a single line of a song. Returns null if it was cancelled.
@@ -228,7 +235,7 @@
 	if(length(.) > 50)
 		. = copytext(., 1, 50)
 
-// Asks for a whole song. Returns FALSE if the user moved away.
+// Asks for a whole song. Returns FALSE if nothing was imported.
 /datum/component/musical_instrument/proc/import_song(mob/user)
 	var/obj/parent = parent_datum
 	var/text = ""
@@ -241,12 +248,16 @@
 			if(keep_editing == "no")
 				break
 	while(length(text) > 3072)
+	if(!length(text))
+		return FALSE
 
 	// Splits it into lines.
 	var/list/lines = splittext(text, "\n")
 	var/tempo = 5
 	if(copytext(lines[1], 1, 6) == "BPM: ")
-		tempo = 600 / text2num(copytext(lines[1], 6))
+		var/bpm = text2num(copytext(lines[1], 6))
+		if(bpm > 0)
+			tempo = 600 / bpm
 		lines.Cut(1, 2)
 	if(length(lines) > 50)
 		to_chat(user, SPAN_WARNING("Too many lines!"))

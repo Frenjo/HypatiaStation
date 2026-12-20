@@ -340,7 +340,7 @@
 					dat += "</table>"
 					if(occupant.sdisabilities & BLIND)
 						dat += "<font color='red'>Cataracts detected.</font><BR>"
-					if(occupant.sdisabilities & NEARSIGHTED)
+					if(occupant.disabilities & NEARSIGHTED)
 						dat += "<font color='red'>Retinal misalignment detected.</font><BR>"
 			else
 				dat += "\The [src] is empty."

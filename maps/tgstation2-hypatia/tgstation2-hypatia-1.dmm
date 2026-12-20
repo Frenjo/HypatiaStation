@@ -20816,6 +20816,7 @@
 /area/station/engineering/atmospherics/control)
 "hpI" = (
 /obj/machinery/door/airlock/external{
+	frequency = 1379;
 	id_tag = "solar_prison_inner"
 	},
 /obj/machinery/atmospherics/pipe/simple/visible,
@@ -38383,6 +38384,7 @@
 /area/station/research/xenobiology)
 "nuI" = (
 /obj/machinery/door/airlock/external{
+	frequency = 1379;
 	id_tag = "solar_prison_outer"
 	},
 /obj/structure/cable/yellow{

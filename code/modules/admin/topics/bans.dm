@@ -156,7 +156,7 @@
 				return
 			AddBan(M.ckey, M.computer_id, reason, user.ckey, 1, mins)
 			ban_unban_log_save("[user.client.ckey] has banned [M.ckey]. - Reason: [reason] - This will be removed in [mins] minutes.")
-			to_chat(M, SPAN_DANGER("<big>ou have been banned by [user.client.ckey].</big>"))
+			to_chat(M, SPAN_DANGER("<big>You have been banned by [user.client.ckey].</big>"))
 			to_chat(M, SPAN_DANGER("<big>Reason: [reason].</big>"))
 			to_chat(M, SPAN_WARNING("This is a temporary ban, it will be removed in [mins] minutes."))
 			feedback_inc("ban_tmp",1)

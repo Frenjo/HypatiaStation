@@ -25,9 +25,4 @@
 	else
 		to_chat(user, SPAN_NOTICE("We distort our form to prevent AI-tracking."))
 	user.digitalcamo = !user.digitalcamo
-
-	spawn(0)
-		while(user?.digitalcamo && isnotnull(user.mind?.changeling))
-			user.mind.changeling.chem_charges = max(user.mind.changeling.chem_charges - 1, 0)
-			sleep(40)
 	return TRUE

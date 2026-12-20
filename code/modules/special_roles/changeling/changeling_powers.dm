@@ -11,13 +11,10 @@
 		if(!power.genome_cost && !(power in mind.changeling.purchasedpowers)) // Is it free, and do we not have it already?
 			mind.changeling.purchasePower(mind, power.name, FALSE) // Purchase it. Don't remake our verbs, we're doing it after this.
 
-	var/lesser_form = !ishuman(src)
 	for_no_type_check(var/decl/changeling_power/power, mind.changeling.purchasedpowers)
-		if(isnull(power.verb_path) || (lesser_form && !power.allow_during_lesser_form))
-			continue
-		verbs.Add(power.verb_path)
+		power.give_verb(src)
 
-	mind.changeling.absorbed_dna |= dna
+	mind.changeling.add_dna(dna)
 	return TRUE
 
 //removes our changeling verbs

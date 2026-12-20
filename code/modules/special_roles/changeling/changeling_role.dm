@@ -40,9 +40,7 @@
 
 /decl/special_role/changeling/on_removal(datum/mind/changeling)
 	. = ..()
-	if(isnotnull(changeling.current))
-		changeling.current.remove_changeling_powers(changeling.changeling)
-		changeling.current.verbs.Remove(/datum/changeling/proc/EvolutionMenu)
+	reset_body(changeling.current, changeling.changeling)
 	QDEL_NULL(changeling.changeling)
 
 /decl/special_role/changeling/on_body_transfer(datum/mind/changeling, mob/living/old_body, mob/living/new_body)
@@ -50,10 +48,21 @@
 	if(isnull(changeling.changeling))
 		return
 
-	if(isnotnull(old_body))
-		old_body.remove_changeling_powers(changeling.changeling)
-		old_body.verbs.Remove(/datum/changeling/proc/EvolutionMenu)
+	reset_body(old_body, changeling.changeling)
 	new_body.make_changeling()
+
+// Removes everything that being a changeling did to the provided body.
+/decl/special_role/changeling/proc/reset_body(mob/living/body, datum/changeling/changeling)
+	if(isnull(body) || isnull(changeling))
+		return
+
+	body.remove_changeling_powers(changeling)
+	body.verbs.Remove(/datum/changeling/proc/EvolutionMenu)
+	if(changeling.in_stasis)
+		changeling.end_stasis(body)
+	if(iscarbon(body))
+		var/mob/living/carbon/carbon_body = body
+		carbon_body.digitalcamo = FALSE
 
 /decl/special_role/changeling/get_report_details(datum/mind/changeling)
 	// There's no check for whether this exists because we -want- a runtime to inform us that somebody isn't really a changeling.

@@ -14,7 +14,7 @@
 
 /datum/disease2/effectholder/proc/runeffect(mob/living/carbon/human/mob, stage)
 	if(happensonce > -1 && effect.stage <= stage && prob(chance))
-		effect.activate(mob)
+		effect.activate(mob, multiplier)
 		if(happensonce == 1)
 			happensonce = -1
 

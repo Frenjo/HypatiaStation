@@ -161,4 +161,6 @@
 		var/rendered = "<span class='game say'><span class='name'>[speaker.name]: </span> <span class='message'>[message]</span></span>"
 		mo.show_message(rendered, 2)
 		*/
+	for_no_type_check(var/datum/component/component, datum_components)
+		component.on_hear_talk(speaker, message)
 	storage?.handle_hear_talk(speaker, message)

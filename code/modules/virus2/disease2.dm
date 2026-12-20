@@ -96,7 +96,7 @@
 
 /datum/disease2/disease/proc/cure(mob/living/carbon/mob)
 	for(var/datum/disease2/effectholder/e in effects)
-		e.effect.deactivate(mob)
+		e.effect.deactivate(mob, e.multiplier)
 	mob.virus2.Remove("[uniqueID]")
 	BITSET(mob.hud_updateflag, STATUS_HUD)
 

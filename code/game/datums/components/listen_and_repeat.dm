@@ -3,8 +3,6 @@
  *
  * Lets any item 'parrot' player speech back to them. Formerly talking crystals.
  * Every word that the item hears is remembered along with the words that have come after it, which are then used to make up sentences.
- *
- * Nothing passes speech to hear_message() yet, so these currently stay silent.
  */
 /datum/component/listen_and_repeat
 	VAR_PRIVATE/can_speak // If FALSE, the item listens but never says anything.
@@ -34,8 +32,7 @@
 /datum/component/listen_and_repeat/proc/can_speak()
 	return can_speak
 
-// Called when the item hears somebody say something.
-/datum/component/listen_and_repeat/proc/hear_message(message)
+/datum/component/listen_and_repeat/on_hear_talk(mob/speaker, message)
 	if(can_speak)
 		// Ignores anything out of character, and single words.
 		if(findtext(message, "((") || findtext(message, "))") || !findtext(message, " "))

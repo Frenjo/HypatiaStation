@@ -23,7 +23,9 @@
 		var/obj/item/reagent_holder/glass/beaker/product = new /obj/item/reagent_holder/glass/beaker(loc)
 
 		var/list/data = list("donor" = null, "viruses" = null, "blood_DNA" = null, "blood_type" = null, "resistances" = null, "trace_chem" = null, "virus2" = list(), "antibodies" = 0)
-		data["virus2"] |= I:virus2
+		var/obj/item/virusdish/dish = I
+		if(isnotnull(dish.virus2))
+			data["virus2"]["[dish.virus2.uniqueID]"] = dish.virus2.getcopy()
 		product.reagents.add_reagent(/datum/reagent/blood, 30, data)
 
 		virusing = TRUE

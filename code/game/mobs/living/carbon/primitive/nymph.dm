@@ -51,7 +51,7 @@
 	death_message = "lets out a faint chimper as it collapses and stops moving..."
 
 	greaterform = /decl/species/diona
-	alien = 1
+	alien = IS_DIONA
 
 	var/list/donors = list()
 	var/ready_evolve = 0

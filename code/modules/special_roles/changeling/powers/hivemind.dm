@@ -8,6 +8,24 @@
 
 	var/static/list/datum/dna/hivemind_bank = list() // All of the DNA that's been channeled so far.
 
+// Asks the provided user which of the samples to use, leaving out any that are in the excluded list.
+/decl/changeling_power/hivemind/proc/choose_new_dna(mob/user, list/datum/dna/samples, list/datum/dna/excluded, message, title, none_message)
+	RETURN_TYPE(/datum/dna)
+
+	var/list/datum/dna/new_dna = list()
+	for_no_type_check(var/datum/dna/dna, samples)
+		if(!has_matching_dna(excluded, dna))
+			new_dna.Add(dna)
+	if(!length(new_dna))
+		to_chat(user, SPAN_NOTICE(none_message))
+		return null
+
+	var/list/datum/dna/names = get_named_dna(new_dna)
+	var/chosen_name = input(user, message, title, null) as null | anything in names
+	if(!chosen_name)
+		return null
+	return names[chosen_name]
+
 // Hive Channel
 /decl/changeling_power/hivemind/channel
 	name = "Hive Channel"
@@ -29,18 +47,7 @@
 	use_changeling_power(/decl/changeling_power/hivemind/channel)
 
 /decl/changeling_power/hivemind/channel/choose_target(mob/living/carbon/user, datum/changeling/changeling)
-	var/list/names = list()
-	for_no_type_check(var/datum/dna/dna, changeling.absorbed_dna)
-		if(!(dna in hivemind_bank))
-			names.Add(dna.real_name)
-	if(!length(names))
-		to_chat(user, SPAN_NOTICE("The airwaves already have all of our DNA."))
-		return null
-
-	var/chosen_name = input(user, "Select a DNA to channel: ", "Channel DNA", null) as null|anything in names
-	if(!chosen_name)
-		return null
-	return changeling.GetDNA(chosen_name)
+	return choose_new_dna(user, changeling.absorbed_dna, hivemind_bank, "Select a DNA to channel: ", "Channel DNA", "The airwaves already have all of our DNA.")
 
 /decl/changeling_power/hivemind/channel/apply_power(mob/living/carbon/user, datum/changeling/changeling, datum/dna/chosen_dna)
 	hivemind_bank.Add(chosen_dna)
@@ -68,20 +75,9 @@
 	use_changeling_power(/decl/changeling_power/hivemind/absorb)
 
 /decl/changeling_power/hivemind/absorb/choose_target(mob/living/carbon/user, datum/changeling/changeling)
-	var/list/names = list()
-	for_no_type_check(var/datum/dna/dna, hivemind_bank)
-		if(!(dna in changeling.absorbed_dna))
-			names[dna.real_name] = dna
-	if(!length(names))
-		to_chat(user, SPAN_NOTICE("There's no new DNA to absorb from the air."))
-		return null
-
-	var/chosen_name = input(user, "Select a DNA absorb from the air: ", "Absorb DNA", null) as null|anything in names
-	if(!chosen_name)
-		return null
-	return names[chosen_name]
+	return choose_new_dna(user, hivemind_bank, changeling.absorbed_dna, "Select a DNA absorb from the air: ", "Absorb DNA", "There's no new DNA to absorb from the air.")
 
 /decl/changeling_power/hivemind/absorb/apply_power(mob/living/carbon/user, datum/changeling/changeling, datum/dna/chosen_dna)
-	changeling.absorbed_dna.Add(chosen_dna)
+	changeling.add_dna(chosen_dna)
 	to_chat(user, SPAN_NOTICE("We absorb the DNA of [chosen_dna.real_name] from the air."))
 	return TRUE

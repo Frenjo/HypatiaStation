@@ -222,9 +222,7 @@
 		if(M.glasses == src)
 			M.eye_blind = 3
 			M.eye_blurry = 5
-			M.disabilities |= NEARSIGHTED
-			spawn(100)
-				M.disabilities &= ~NEARSIGHTED
+			M.make_temporarily_nearsighted(10 SECONDS)
 	..()
 
 /obj/item/clothing/glasses/thermal/syndi	//These are now a traitor item, concealed as mesons.	-Pete

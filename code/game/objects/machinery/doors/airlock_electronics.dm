@@ -63,13 +63,11 @@
 			locked = FALSE
 			last_configurator = usr.name
 		else
-			var/obj/item/I = usr.get_active_hand()
-			if(istype(I, /obj/item/pda))
-				var/obj/item/pda/pda = I
-				I = pda.id
-			if(isnotnull(I) && check_access(I))
+			var/obj/item/held_item = usr.get_active_hand()
+			var/obj/item/card/id/id = held_item?.get_id()
+			if(isnotnull(id) && check_access(id))
 				locked = FALSE
-				last_configurator = I:registered_name
+				last_configurator = id.registered_name
 
 	if(locked)
 		return

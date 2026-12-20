@@ -17,15 +17,12 @@
 /decl/virus_symptom/radian/activate(mob/living/carbon/mob, multiplier)
 	mob.radiation += (2 * multiplier)
 
-// This had the same typepath as Hard of Hearing Syndrome, which overrode it, so it's never been possible to get.
-/*
-/decl/virus_symptom/deaf
+/decl/virus_symptom/dead_ear
 	name = "Dead Ear Syndrome"
 	stage = 4
 
-/decl/virus_symptom/deaf/activate(mob/living/carbon/mob, multiplier)
-	mob.ear_deaf += 20
-*/
+/decl/virus_symptom/dead_ear/activate(mob/living/carbon/mob, multiplier)
+	mob.ear_deaf = max(mob.ear_deaf, 20)
 
 /decl/virus_symptom/monkey
 	name = "Monkism Syndrome"
@@ -55,6 +52,7 @@
 /decl/virus_symptom/killertoxins
 	name = "Toxification Syndrome"
 	stage = 4
+	badness = 2
 
 /decl/virus_symptom/killertoxins/activate(mob/living/carbon/mob, multiplier)
 	mob.adjustToxLoss(15 * multiplier)
@@ -62,6 +60,7 @@
 /decl/virus_symptom/dna
 	name = "Reverse Pattern Syndrome"
 	stage = 4
+	badness = 2
 
 /decl/virus_symptom/dna/activate(mob/living/carbon/mob, multiplier)
 	mob.bodytemperature = max(mob.bodytemperature, 350)
@@ -71,11 +70,12 @@
 /decl/virus_symptom/organs
 	name = "Shutdown Syndrome"
 	stage = 4
+	badness = 2
 
 /decl/virus_symptom/organs/activate(mob/living/carbon/mob, multiplier)
 	if(ishuman(mob))
 		var/mob/living/carbon/human/H = mob
-		var/organ = pick(list("r_arm", "l_arm", "r_leg", "r_leg"))
+		var/organ = pick(list("r_arm", "l_arm", "r_leg", "l_leg"))
 		var/datum/organ/external/E = H.organs_by_name[organ]
 		if(!(E.status & ORGAN_DEAD))
 			E.status |= ORGAN_DEAD

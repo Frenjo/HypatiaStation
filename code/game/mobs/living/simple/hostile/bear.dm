@@ -116,6 +116,11 @@
 	. = ..()
 	if(.)
 		custom_emote(EMOTE_VISIBLE, "stares alertly at [.]")
+
+// Bears stare at their target for a while before they attack it.
+/mob/living/simple/hostile/bear/give_target(new_target)
+	target = new_target
+	if(isnotnull(target))
 		stance = HOSTILE_STANCE_ALERT
 
 /mob/living/simple/hostile/bear/LoseTarget()

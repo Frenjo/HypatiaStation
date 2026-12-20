@@ -77,7 +77,7 @@
 			scanner_seal_integrity = round(scanner_seal_integrity + amount_used * 10)
 		else
 			if(isnull(scanned_item))
-				scan_item(I)
+				scan_item(I, user)
 		return TRUE
 
 	if(istype(I, /obj/item/reagent_holder/glass))
@@ -97,11 +97,11 @@
 				update_coolant()
 			else
 				if(isnull(scanned_item))
-					scan_item(I)
+					scan_item(I, user)
 		return TRUE
 
 	if(isnull(scanned_item))
-		scan_item(I)
+		scan_item(I, user)
 		return TRUE
 
 	return ..()
@@ -287,25 +287,19 @@
 		//work out data
 		var/data = " - Mundane object: [scanned_item.desc ? scanned_item.desc : "No information on record."]<br>"
 		var/datum/geosample/G
-		switch(scanned_item.type)
-			if(/obj/item/ore)
-				var/obj/item/ore/O = scanned_item
-				if(O.geologic_data)
-					G = O.geologic_data
+		if(istype(scanned_item, /obj/item/ore))
+			var/obj/item/ore/ore = scanned_item
+			G = ore.geologic_data
+		else if(istype(scanned_item, /obj/item/rocksliver))
+			var/obj/item/rocksliver/sliver = scanned_item
+			G = sliver.geological_data
+		else if(istype(scanned_item, /obj/item/archaeological_find))
+			data = " - Mundane object (archaic xenos origins)<br>"
 
-			if(/obj/item/rocksliver)
-				var/obj/item/rocksliver/O = scanned_item
-				if(O.geological_data)
-					G = O.geological_data
-
-			if(/obj/item/archaeological_find)
-				data = " - Mundane object (archaic xenos origins)<br>"
-
-				var/datum/component/listen_and_repeat/repeater = scanned_item.get_component(/datum/component/listen_and_repeat)
-				if(repeater?.can_speak())
-					data = " - Exhibits properties consistent with sonic reproduction.<br>"
-				if(isnotnull(repeater))
-					data = " - Exhibits properties similar to audio capture technology.<br>"
+		// Most finds have been replaced by a different item, so this can't go by type.
+		var/datum/component/listen_and_repeat/repeater = scanned_item.get_component(/datum/component/listen_and_repeat)
+		if(isnotnull(repeater))
+			data = " - Exhibits properties [repeater.can_speak() ? "consistent with sonic reproduction" : "similar to audio capture technology"].<br>"
 
 		var/anom_found = 0
 		if(G)

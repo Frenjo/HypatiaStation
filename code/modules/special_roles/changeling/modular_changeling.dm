@@ -305,5 +305,5 @@
 
 	purchasedpowers.Add(power)
 	power.on_gain(src)
-	if(isnotnull(power.verb_path) && remake_verbs)
-		M.current.make_changeling()
+	if(remake_verbs)
+		power.give_verb(M.current)

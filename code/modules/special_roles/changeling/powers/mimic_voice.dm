@@ -23,7 +23,7 @@
 		to_chat(user, SPAN_NOTICE("We return our vocal glands to their original location."))
 		return null
 
-	var/mimic_voice = input(user, "Enter a name to mimic.", "Mimic Voice", null) as text
+	var/mimic_voice = trim(stripped_input(user, "Enter a name to mimic.", "Mimic Voice", "", MAX_NAME_LEN))
 	if(!mimic_voice)
 		return null
 	return mimic_voice
@@ -33,9 +33,4 @@
 
 	to_chat(user, SPAN_NOTICE("We shape our glands to take the voice of <b>[mimic_voice]</b>, this will stop us from regenerating chemicals while active."))
 	to_chat(user, SPAN_NOTICE("Use this power again to return to our original voice and reproduce chemicals again."))
-
-	spawn(0)
-		while(user?.mind?.changeling?.mimicing)
-			user.mind.changeling.chem_charges = max(user.mind.changeling.chem_charges - 1, 0)
-			sleep(40)
 	return TRUE

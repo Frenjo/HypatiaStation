@@ -23,8 +23,8 @@ Step_to(src, src.path_list[1])
 src.path_list -= src.path_list[1] or equivilent to remove that node from the list.
 
 Optional extras to add on (in order):
-MaxNodes: The maximum number of nodes the returned path can be (0 = infinite)
-Maxnodedepth: The maximum number of nodes to search (default: 30, 0 = infinite)
+MaxNodes: The maximum number of nodes that can be waiting to be searched at once, any more are forgotten about (0 = infinite)
+Maxnodedepth: The maximum number of nodes the returned path can be (default: 30, 0 = infinite)
 Mintargetdist: Minimum distance to the target before path returns, could be used to get
 near a target, but not right to it - for an AI mob with a gun, for example.
 Minnodedist: Minimum number of nodes to return in the path, could be used to give a path a minimum
@@ -173,6 +173,8 @@ length to avoid portals or something i guess?? Not that they're counted right no
 
 			open.Enqueue(new /PathNode(d, cur, ng, call(d, dist)(end), cur.nt + 1))
 			if(maxnodes && length(open.L) > maxnodes)
+				var/PathNode/dropped = open.L[length(open.L)]
+				closed.Add(dropped.source) // So that its bestF still gets reset below.
 				open.L.Cut(length(open.L))
 	}
 

@@ -89,7 +89,7 @@
 
 /turf/proc/AdjacentTurfs()
 	var/list/list = list()
-	for(var/turf/open/t in oview(src, 1))
+	for(var/turf/open/t in orange(1, src)) // This can't use oview(), as that doesn't include unlit turfs.
 		if(!t.density)
 			if(!LinkBlocked(src, t) && !TurfBlockedNonWindow(t))
 				list.Add(t)
@@ -105,7 +105,7 @@
 
 /turf/proc/AdjacentTurfsSpace()
 	var/list/list = list()
-	for(var/turf/t in oview(src, 1))
+	for(var/turf/t in orange(1, src))
 		if(!t.density)
 			if(!LinkBlocked(src, t) && !TurfBlockedNonWindow(t))
 				list.Add(t)

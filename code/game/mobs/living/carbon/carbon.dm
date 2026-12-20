@@ -55,13 +55,21 @@
 		visible_message(SPAN_DANGER("[M] bursts out of [src]!"))
 	. = ..(null, 1)
 
+// Makes somebody short-sighted for the provided duration, without curing them of it afterwards if they already were.
+/mob/living/carbon/proc/make_temporarily_nearsighted(duration)
+	if(disabilities & NEARSIGHTED)
+		return
+	disabilities |= NEARSIGHTED
+	spawn(duration)
+		disabilities &= ~NEARSIGHTED
+
 /mob/living/carbon/attack_hand(mob/M)
 	if(!iscarbon(M))
 		return
 
 	if(hasorgans(M))
 		var/datum/organ/external/temp = M:organs_by_name["r_hand"]
-		if(isnotnull(M.hand))
+		if(M.hand)
 			temp = M:organs_by_name["l_hand"]
 		if(temp && !temp.is_usable())
 			to_chat(M, SPAN_WARNING("You can't use your [temp.display_name]!"))

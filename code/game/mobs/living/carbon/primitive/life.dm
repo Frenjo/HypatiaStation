@@ -380,4 +380,4 @@
 
 /mob/living/carbon/primitive/proc/handle_changeling()
 	if(mind && mind.changeling)
-		mind.changeling.regenerate()
+		mind.changeling.regenerate(src)

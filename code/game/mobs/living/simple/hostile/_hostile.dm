@@ -52,7 +52,6 @@
 		else if(ismecha(A)) // Our line of sight stuff was already done in ListTargets().
 			var/obj/mecha/M = A
 			if(M.occupant)
-				stance = HOSTILE_STANCE_ATTACK
 				T = M
 				break
 	return T
@@ -142,7 +141,7 @@
 	if(!stat)
 		switch(stance)
 			if(HOSTILE_STANCE_IDLE)
-				target = FindTarget()
+				give_target(FindTarget())
 
 			if(HOSTILE_STANCE_ATTACK)
 				if(destroy_surroundings)
@@ -175,7 +174,7 @@
 	else
 		Shoot(tturf, src.loc, src)
 		if(casingtype)
-			new casingtype
+			new casingtype(GET_TURF(src))
 
 	COOLDOWN_START(src, ranged_cooldown, max_ranged_cooldown)
 	stance = HOSTILE_STANCE_IDLE

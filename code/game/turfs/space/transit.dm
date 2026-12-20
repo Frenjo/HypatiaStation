@@ -1,6 +1,12 @@
 /turf/space/transit
 	var/pushdirection // push things that get caught in the transit tile this direction
 
+// Space doesn't call the parent New(), so any of these that are created during a round have to be queued here.
+/turf/space/transit/New()
+	. = ..()
+	if(global.PCinitialisation?.initialisation_started)
+		queue_for_initialisation(src)
+
 /turf/space/transit/initialise()
 	. = ..()
 	toggle_transit(GLOBL.reverse_dir[pushdirection])

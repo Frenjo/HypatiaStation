@@ -355,65 +355,41 @@ By design, d1 is the smallest direction and d2 is the highest
 
 //if powernetless_only = 1, will only get connections without powernet
 /obj/structure/cable/proc/get_connections(powernetless_only = 0)
-	. = list()	// this will be a list of all connected power objects
+	return get_direction_connections(d1, powernetless_only) + get_direction_connections(d2, powernetless_only)
+
+// Returns everything that's connected to the end of this cable which is facing the provided direction.
+/obj/structure/cable/proc/get_direction_connections(direction, powernetless_only = 0)
+	. = power_list(loc, src, direction, powernetless_only) //get on turf matching cables
+	if(!direction) //node cables end in the centre of the turf
+		return
+
 	var/turf/T
-
 ///// Z-Level Stuff
-	if(d1 == 11 || d1 == 12)
+	if(direction == 11 || direction == 12)
 		var/turf/controllerlocation = locate(1, 1, z)
 		for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)
-			if(controller.up && d1 == 12)
+			if(controller.up && direction == 12)
 				T = locate(src.x, src.y, controller.up_target)
 				if(T)
-					. += power_list(T, src, 11, 1)
-			if(controller.down && d1 == 11)
+					. += power_list(T, src, 11, powernetless_only)
+			if(controller.down && direction == 11)
 				T = locate(src.x, src.y, controller.down_target)
 				if(T)
-					. += power_list(T, src, 12, 1)
+					. += power_list(T, src, 12, powernetless_only)
+		return
 ///// Z-Level Stuff
-	//get matching cables from the first direction
-	else if(d1) //if not a node cable
-		T = get_step(src, d1)
-		if(T)
-			. += power_list(T, src, turn(d1, 180), powernetless_only) //get adjacents matching cables
 
-	if(d1 & (d1 - 1)) //diagonal direction, must check the 4 possibles adjacents tiles
-		T = get_step(src, d1 & 3) // go north/south
-		if(T)
-			. += power_list(T, src, d1 ^ 3, powernetless_only) //get diagonally matching cables
-		T = get_step(src, d1 & 12) // go east/west
-		if(T)
-			. += power_list(T, src, d1 ^ 12, powernetless_only) //get diagonally matching cables
+	T = get_step(src, direction)
+	if(T)
+		. += power_list(T, src, turn(direction, 180), powernetless_only) //get adjacents matching cables
 
-	. += power_list(loc, src, d1, powernetless_only) //get on turf matching cables
-
-///// Z-Level Stuff
-	if(d2 == 11 || d2 == 12)
-		var/turf/controllerlocation = locate(1, 1, z)
-		for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)
-			if(controller.up && d2 == 12)
-				T = locate(src.x, src.y, controller.up_target)
-				if(T)
-					. += power_list(T, src, 11, 1)
-			if(controller.down && d2 == 11)
-				T = locate(src.x, src.y, controller.down_target)
-				if(T)
-					. += power_list(T, src, 12, 1)
-///// Z-Level Stuff
-	else
-		//do the same on the second direction (which can't be 0)
-		T = get_step(src, d2)
+	if(direction & (direction - 1)) //diagonal direction, must check the 4 possibles adjacents tiles
+		T = get_step(src, direction & 3) // go north/south
 		if(T)
-			. += power_list(T, src, turn(d2, 180), powernetless_only) //get adjacents matching cables
-
-		if(d2 & (d2 - 1)) //diagonal direction, must check the 4 possibles adjacents tiles
-			T = get_step(src, d2 & 3) // go north/south
-			if(T)
-				. += power_list(T, src, d2 ^ 3, powernetless_only) //get diagonally matching cables
-			T = get_step(src, d2 & 12) // go east/west
-			if(T)
-				. += power_list(T, src, d2 ^ 12, powernetless_only) //get diagonally matching cables
-		. += power_list(loc, src, d2, powernetless_only) //get on turf matching cables
+			. += power_list(T, src, direction ^ 3, powernetless_only) //get diagonally matching cables
+		T = get_step(src, direction & 12) // go east/west
+		if(T)
+			. += power_list(T, src, direction ^ 12, powernetless_only) //get diagonally matching cables
 
 //should be called after placing a cable which extends another cable, creating a "smooth" cable that no longer terminates in the centre of a turf.
 //needed as this can, unlike other placements, disconnect cables
