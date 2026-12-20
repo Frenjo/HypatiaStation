@@ -53,10 +53,11 @@
 		src.occupant.parent.cancel_camera()
 		qdel(src.occupant)
 		if(IS_SEC_LEVEL(/decl/security_level/delta))
+			var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 			for(var/obj/item/pinpointer/point in GLOBL.movable_atom_list)
 				for(var/datum/mind/AI_mind in get_antagonists(/decl/special_role/malf_ai))
-					var/mob/living/silicon/ai/A = AI_mind.current // the current mob the mind owns
-					if(A.stat != DEAD)
+					var/mob/living/silicon/ai/A = malf_role.get_ai_body(AI_mind)
+					if(isnotnull(A) && A.stat != DEAD)
 						point.thing_to_find = A //The pinpointer tracks the AI back into its core.
 	else
 		to_chat(src.occupant, SPAN_WARNING("Primary core damaged, unable to return core processes."))

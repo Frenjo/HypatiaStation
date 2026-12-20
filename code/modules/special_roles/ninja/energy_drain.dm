@@ -79,8 +79,8 @@ Draining energy and downloading research with the gloves.
 	draining = TRUE
 	to_chat(ninja, SPAN_INFO("Hacking \the [source]..."))
 	var/turf/location = GET_TURF(ninja)
-	for(var/mob/living/silicon/ai/ai in GLOBL.player_list)
-		to_chat(ai, SPAN_DANGER("Network Alert: Hacking attempt detected[isnotnull(location) ? " in [location]" : ". Unable to pinpoint location"]."))
+	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
+		to_chat(ai.get_active_body(), SPAN_DANGER("Network Alert: Hacking attempt detected[isnotnull(location) ? " in [location]" : ". Unable to pinpoint location"]."))
 
 	for_no_type_check(var/decl/tech/tech, GET_DECL_SUBTYPE_INSTANCES(/decl/tech))
 		to_chat(ninja, SPAN_INFO("Checking \the [tech.name] database."))

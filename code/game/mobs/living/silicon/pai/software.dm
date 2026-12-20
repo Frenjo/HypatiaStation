@@ -624,11 +624,11 @@
 // Door Jack - supporting proc
 /mob/living/silicon/pai/proc/hackloop()
 	var/turf/T = GET_TURF(src)
-	for(var/mob/living/silicon/ai/ai in GLOBL.player_list)
+	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
 		if(isnotnull(T.loc))
-			to_chat(ai, SPAN_DANGER("Network Alert: Brute-force encryption crack in progress in [T.loc]."))
+			to_chat(ai.get_active_body(), SPAN_DANGER("Network Alert: Brute-force encryption crack in progress in [T.loc]."))
 		else
-			to_chat(ai, SPAN_DANGER("Network Alert: Brute-force encryption crack in progress. Unable to pinpoint location."))
+			to_chat(ai.get_active_body(), SPAN_DANGER("Network Alert: Brute-force encryption crack in progress. Unable to pinpoint location."))
 	while(hackprogress < 100)
 		if(isnotnull(cable?.machine) && istype(cable.machine, /obj/machinery/door) && cable.machine == hackdoor && get_dist(src, hackdoor) <= 1)
 			hackprogress += rand(1, 10)

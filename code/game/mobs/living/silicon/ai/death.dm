@@ -7,36 +7,7 @@
 
 	eyeobj?.setLoc(GET_TURF(src))
 
-	var/callshuttle = 0
-
-	for_no_type_check(var/obj/machinery/computer/communications/commconsole, GLOBL.communications_consoles)
-		if(commconsole.z == 2)
-			continue
-		if(isturf(commconsole.loc))
-			break
-		callshuttle++
-
-	for(var/obj/item/circuitboard/communications/commboard in GLOBL.movable_atom_list)
-		if(commboard.z == 2)
-			continue
-		if(isturf(commboard.loc) || isnotnull(commboard.get_containing_storage()))
-			break
-		callshuttle++
-
-	for(var/mob/living/silicon/ai/shuttlecaller in GLOBL.player_list)
-		if(shuttlecaller.z == 2)
-			continue
-		if(!shuttlecaller.stat && isnotnull(shuttlecaller.client) && isturf(shuttlecaller.loc))
-			break
-		callshuttle++
-
-	if(GLOBL.sent_strike_team)
-		callshuttle = 0
-
-	if(callshuttle == 3) //if all three conditions are met
-		log_game("All the AIs, comm consoles and boards are destroyed. Shuttle called.")
-		message_admins("All the AIs, comm consoles and boards are destroyed. Shuttle called.", 1)
-		global.PCemergency.call_evac()
+	global.PCemergency?.check_communications(src)
 
 	if(explosive)
 		spawn(10)

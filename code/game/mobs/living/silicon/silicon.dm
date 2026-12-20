@@ -16,6 +16,8 @@
 
 	var/custom_sprite = FALSE // Whether we're using a sprite from config/custom_sprites.txt.
 
+	var/mob/living/silicon/robot/deployed_shell = null // The shell that our player is remotely controlling, if any.
+
 	var/sensor_mode = 0 //Determines the current HUD.
 
 	// Whether each law is "Yes" or "No" for being stated, which is read with get_law_check().
@@ -27,6 +29,27 @@
 	speech_synthesizer_langs = list()
 	. = ..()
 	add_silicon_verbs()
+
+// Returns the body that our player is using, which is different from us while they're controlling a shell.
+/mob/living/silicon/proc/get_active_body()
+	RETURN_TYPE(/mob/living/silicon)
+
+	return deployed_shell || src
+
+// Returns TRUE if we have a player, whether they're in this body or controlling a shell.
+/mob/living/silicon/proc/has_player()
+	return isnotnull(get_active_body().client)
+
+// Returns every silicon which has a player, including those whose player is controlling a shell.
+/proc/get_player_silicons()
+	RETURN_TYPE(/list/mob/living/silicon)
+
+	. = list()
+	for(var/mob/living/silicon/player in GLOBL.player_list)
+		. += player
+	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
+		if(ai.has_player())
+			. |= ai
 
 // Creates all of the images which are shown to people with HUDs.
 /mob/living/silicon/proc/create_hud_images(status_icon_state = "hudblank")

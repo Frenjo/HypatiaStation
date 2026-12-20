@@ -384,9 +384,9 @@ PROCESS_DEF(ticker)
 	set waitfor = FALSE
 	for(var/mob/living/silicon/ai/aiPlayer in GLOBL.mob_list)
 		if(aiPlayer.stat != DEAD)
-			to_world("<b>[aiPlayer.name] (Played by: [aiPlayer.key])'s laws at the end of the game were:</b>")
+			to_world("<b>[aiPlayer.name] (Played by: [aiPlayer.get_active_body().key])'s laws at the end of the game were:</b>")
 		else
-			to_world("<b>[aiPlayer.name] (Played by: [aiPlayer.key])'s laws when it was deactivated were:</b>")
+			to_world("<b>[aiPlayer.name] (Played by: [aiPlayer.get_active_body().key])'s laws when it was deactivated were:</b>")
 		aiPlayer.show_laws(1)
 
 		if(length(aiPlayer.connected_robots))

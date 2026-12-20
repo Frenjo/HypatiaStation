@@ -85,7 +85,7 @@
 
 			if(length(alarms_to_show) < 5)
 				for(var/msg in alarms_to_show)
-					to_chat(src, msg)
+					to_chat(get_active_body(), msg)
 			else if(length(alarms_to_show))
 				var/msg = "--- "
 
@@ -105,11 +105,11 @@
 					msg += "CAMERA: [alarm_types_show["Power"]] alarms detected. - "
 
 				msg += "<A href='byond://?src=\ref[src];showalerts=1'>\[Show Alerts\]</a>"
-				to_chat(src, msg)
+				to_chat(get_active_body(), msg)
 
 			if(length(alarms_to_clear) < 3)
 				for(var/msg in alarms_to_clear)
-					to_chat(src, msg)
+					to_chat(get_active_body(), msg)
 
 			else if(length(alarms_to_clear))
 				var/msg = "--- "
@@ -130,7 +130,7 @@
 					msg += "CAMERA: [alarm_types_show["Power"]] alarms detected. - "
 
 				msg += "<A href='byond://?src=\ref[src];showalerts=1'>\[Show Alerts\]</a>"
-				to_chat(src, msg)
+				to_chat(get_active_body(), msg)
 
 			alarms_to_show = list()
 			alarms_to_clear = list()
