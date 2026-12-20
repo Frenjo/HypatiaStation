@@ -582,7 +582,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 /mob/living/carbon/human/update_inv_id_store(update_icons = 1)
 	if(isnotnull(id_store))
-		if(wear_uniform && wear_uniform:displays_id)
+		if(wear_uniform && wear_uniform.displays_id)
 			overlays_standing[ID_LAYER]	= image("icon" = 'icons/mob/mob.dmi', "icon_state" = "id")
 		else
 			overlays_standing[ID_LAYER]	= null
@@ -707,7 +707,8 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 	if(isnotnull(head))
 		var/image/standing
 		if(istype(head, /obj/item/clothing/head/kitty))
-			standing = image("icon" = head:mob)
+			var/obj/item/clothing/head/kitty/ears = head
+			standing = image("icon" = ears.mob)
 		else
 			if(head.icon_override)
 				standing = image("icon" = head.icon_override, "icon_state" = "[head.icon_state]")

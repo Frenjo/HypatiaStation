@@ -7,7 +7,7 @@
 
 	var/obj/item/tank/tank_one
 	var/obj/item/tank/tank_two
-	var/obj/item/attached_device
+	var/obj/item/assembly/attached_device
 	var/mob/attacher = null
 	var/valve_open = 0
 	var/toggle = 1
@@ -119,7 +119,7 @@
 	else if(isnotnull(attached_device))
 		if(topic.has("rem_device"))
 			attached_device.forceMove(GET_TURF(src))
-			attached_device:holder = null
+			attached_device.holder = null
 			attached_device = null
 			update_icon()
 		if(topic.has("device"))

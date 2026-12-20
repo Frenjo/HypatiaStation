@@ -643,7 +643,7 @@
 			paiInterface()
 		if(hackprogress >= 100)
 			hackprogress = 0
-			cable.machine:open()
+			hackdoor.open()
 		sleep(50)			// Update every 5 seconds
 
 // Digital Messenger

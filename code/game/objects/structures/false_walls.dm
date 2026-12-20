@@ -92,7 +92,7 @@
 
 		if(iswelder(W))
 			var/obj/item/welding_torch/WT = W
-			if( WT:welding )
+			if(WT.welding)
 				T.ChangeTurf(material.wall_path)
 				if(!istype(material, /decl/material/plasma)) // Stupid shit keeps me from pushing the attackby() to plasma walls -Sieve
 					T = GET_TURF(src)

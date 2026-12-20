@@ -423,9 +423,9 @@
 			return
 
 	user.set_machine(src)
-	var/loc = src.loc
+	var/atom/loc = src.loc
 	if(isturf(loc))
-		loc = loc:loc
+		loc = loc.loc
 	if(!isarea(loc))
 		to_chat(user, "Turret badly positioned - loc.loc is [loc].")
 		return

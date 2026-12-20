@@ -295,8 +295,8 @@ emp_act
 /mob/living/carbon/human/proc/bloody_hands(mob/living/source, amount = 2)
 	if(gloves)
 		gloves.add_blood(source)
-		gloves:transfer_blood = amount
-		gloves:bloody_hands_mob = source
+		gloves.transfer_blood = amount
+		gloves.bloody_hands_mob = source
 	else
 		add_blood(source)
 		bloody_hands = amount

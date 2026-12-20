@@ -138,12 +138,13 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 		var/mob/target = locate(href_list["track"])
 		var/mob/living/silicon/ai/A = locate(href_list["track2"])
 		if(A && target)
-			A:cameraFollow = target
+			A.cameraFollow = target
 			to_chat(A, "Now tracking [target.name] on camera.")
 			if(usr.machine == null)
 				usr.machine = usr
 
-			while(usr:cameraFollow == target)
+			var/mob/living/tracker = usr
+			while(tracker.cameraFollow == target)
 				to_chat(usr, "Target is not on or near any active cameras on the station. We'll check again in 5 seconds (unless you use the cancel-camera verb).")
 				sleep(40)
 				continue
@@ -275,7 +276,8 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 
 		// --- Human: use their actual job ---
 		if(ishuman(M))
-			jobname = M:get_assignment()
+			var/mob/living/carbon/human/H = M
+			jobname = H.get_assignment()
 
 		// --- Carbon Nonhuman ---
 		else if(iscarbon(M)) // Nonhuman carbon mob
@@ -441,7 +443,8 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 		var/eqjobname
 
 		if(ishuman(M))
-			eqjobname = M:get_assignment()
+			var/mob/living/carbon/human/H = M
+			eqjobname = H.get_assignment()
 		else if(iscarbon(M))
 			eqjobname = "No id" //only humans can wear ID
 		else if(isAI(M))

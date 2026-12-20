@@ -445,7 +445,7 @@
 			D.open()
 			frustration = 0
 	else if(isliving(M) && !anchored)
-		loc = M:loc
+		loc = M.loc
 		frustration = 0
 
 /* terrible

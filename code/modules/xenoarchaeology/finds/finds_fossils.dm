@@ -15,11 +15,7 @@
 		/obj/item/fossil/skull/horned = 2
 	)
 	var/path = pickweight(paths)
-	var/obj/item/W = new path(loc)
-	var/turf/T = GET_TURF(src)
-	if(istype(T, /turf/closed/rock))
-		var/turf/closed/rock/closed = T
-		closed.last_find = W
+	new path(loc)
 	return INITIALISE_QDEL
 
 /obj/item/fossil/bone

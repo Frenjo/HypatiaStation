@@ -168,7 +168,7 @@
 	if(get_dist(user, src) > 1)
 		to_chat(user, SPAN_WARNING("You can't reach [src] from here."))
 		return
-	if(ishuman(user) && user:gloves)
+	if(astype(user, /mob/living/carbon/human)?.gloves)
 		to_chat(user, "<b>You touch [src]</b> with your gloved hands, [pick("but nothing of note happens", "but nothing happens", "but nothing interesting happens", "but you notice nothing different", "but nothing seems to have happened")].")
 		return
 
@@ -211,7 +211,7 @@
 				my_effect.ToggleActivate()
 			if(secondary_effect && secondary_effect.trigger == TRIGGER_TOXIN && prob(25))
 				secondary_effect.ToggleActivate(0)
-	else if(istype(W,/obj/item/melee/baton) && W:status ||\
+	else if(astype(W, /obj/item/melee/baton)?.status ||\
 			istype(W,/obj/item/melee/energy) ||\
 			istype(W,/obj/item/melee/cultblade) ||\
 			istype(W,/obj/item/card/emag) ||\
@@ -221,9 +221,9 @@
 		if(secondary_effect && secondary_effect.trigger == TRIGGER_ENERGY && prob(25))
 			secondary_effect.ToggleActivate(0)
 
-	else if(istype(W,/obj/item/match) && W:lit ||\
-			iswelder(W) && W:welding ||\
-			istype(W,/obj/item/lighter) && W:lit)
+	else if(astype(W, /obj/item/match)?.lit ||\
+			astype(W, /obj/item/welding_torch)?.welding ||\
+			astype(W, /obj/item/lighter)?.lit)
 		if(my_effect.trigger == TRIGGER_HEAT)
 			my_effect.ToggleActivate()
 		if(secondary_effect && secondary_effect.trigger == TRIGGER_HEAT && prob(25))
@@ -238,12 +238,13 @@
 /obj/machinery/artifact/Bumped(atom/movable/M)
 	..()
 	if(isobj(M))
-		if(M:throwforce >= 10)
+		var/obj/thrown_object = M
+		if(thrown_object.throwforce >= 10)
 			if(my_effect.trigger == TRIGGER_FORCE)
 				my_effect.ToggleActivate()
 			if(secondary_effect && secondary_effect.trigger == TRIGGER_FORCE && prob(25))
 				secondary_effect.ToggleActivate(0)
-	else if(ishuman(M) && !istype(M:gloves, /obj/item/clothing/gloves))
+	else if(ishuman(M) && !istype(astype(M, /mob/living/carbon/human).gloves, /obj/item/clothing/gloves))
 		var/warn = 0
 
 		if(my_effect.trigger == TRIGGER_TOUCH && prob(50))

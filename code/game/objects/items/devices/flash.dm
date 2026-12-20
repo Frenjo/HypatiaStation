@@ -67,7 +67,8 @@
 	var/flashfail = 0
 
 	if(iscarbon(M))
-		var/safety = M:eyecheck()
+		var/mob/living/carbon/C = M
+		var/safety = C.eyecheck()
 		if(safety <= 0)
 			M.Weaken(10)
 			M.flash_screen("e_flash")
@@ -162,7 +163,7 @@
 				for(var/obj/item/cloaking_device/S in M)
 					S.active = 0
 					S.icon_state = "shield0"
-		var/safety = M:eyecheck()
+		var/safety = M.eyecheck()
 		if(!safety)
 			if(!M.blinded)
 				M.flash_screen()

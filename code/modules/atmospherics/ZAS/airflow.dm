@@ -91,15 +91,16 @@ Contains helper procs for airflow, handled in /connection_group.
 	if(airflow_dest == loc)
 		step_away(src, loc)
 	if(ismob(src))
-		if(src:status_flags & GODMODE)
+		var/mob/M = src
+		if(M.status_flags & GODMODE)
 			return
 		if(ishuman(src))
-			if(src:buckled)
+			var/mob/living/carbon/human/H = src
+			if(H.buckled)
 				return
-			if(src:shoes)
-				if(istype(src:shoes, /obj/item/clothing/shoes/magboots))
-					if(src:shoes:magpulse)
-						return
+			var/obj/item/clothing/shoes/magboots/boots = H.shoes
+			if(istype(boots) && boots.magpulse)
+				return
 		to_chat(src, SPAN_WARNING("You are sucked away by airflow!"))
 	var/airflow_falloff = 9 - ul_FalloffAmount(airflow_dest) //It's a fast falloff calc.  Very useful.
 	if(airflow_falloff < 1)
@@ -136,8 +137,9 @@ Contains helper procs for airflow, handled in /connection_group.
 		if(!isturf(loc))
 			return
 		step_towards(src, src.airflow_dest)
-		if(ismob(src) && src:client)
-			src:client:move_delay = world.time + global.vsc.airflow_mob_slowdown
+		var/client/client = astype(src, /mob)?.client
+		if(client)
+			client.move_delay = world.time + global.vsc.airflow_mob_slowdown
 	airflow_dest = null
 	airflow_speed = 0
 	airflow_time = 0
@@ -197,8 +199,9 @@ Contains helper procs for airflow, handled in /connection_group.
 		if(!isturf(loc))
 			return
 		step_towards(src, src.airflow_dest)
-		if(ismob(src) && src:client)
-			src:client:move_delay = world.time + global.vsc.airflow_mob_slowdown
+		var/client/client = astype(src, /mob)?.client
+		if(client)
+			client.move_delay = world.time + global.vsc.airflow_mob_slowdown
 	airflow_dest = null
 	airflow_speed = 0
 	airflow_time = 0
@@ -221,7 +224,7 @@ Contains helper procs for airflow, handled in /connection_group.
 	for(var/mob/M in hearers(src))
 		M.show_message(SPAN_DANGER("\The [src] slams into \a [A]!"), 1, SPAN_WARNING("You hear a loud slam!"), 2)
 	playsound(src, "smash.ogg", 25, 1, -1)
-	weakened = max(weakened, (isitem(A) ? A:w_class : rand(1, 5))) //Heheheh
+	weakened = max(weakened, (astype(A, /obj/item)?.w_class || rand(1, 5))) //Heheheh
 	. = ..()
 
 /obj/airflow_hit(atom/A)

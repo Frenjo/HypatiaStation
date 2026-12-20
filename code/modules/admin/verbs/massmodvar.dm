@@ -130,7 +130,7 @@
 	if(!isatom(O))
 		original_name = "\ref[O] ([O])"
 	else
-		original_name = O:name
+		original_name = O.name
 
 	switch(class)
 		if("restore to default")

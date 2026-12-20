@@ -8,7 +8,8 @@
 /obj/structure/closet/secure/personal/attackby(obj/item/W, mob/user)
 	if(src.opened)
 		if(istype(W, /obj/item/grab))
-			src.MouseDrop_T(W:affecting, user)      //act like they were dragged onto the closet
+			var/obj/item/grab/grab = W
+			src.MouseDrop_T(grab.affecting, user)      //act like they were dragged onto the closet
 		user.drop_item()
 		if(W)
 			W.forceMove(loc)

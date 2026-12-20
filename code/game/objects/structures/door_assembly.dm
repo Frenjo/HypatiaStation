@@ -201,7 +201,7 @@
 			new/obj/item/stack/cable_coil(src.loc, 1)
 			src.state = 0
 
-	else if(istype(W, /obj/item/airlock_electronics) && state == 1 && W:icon_state != "door_electronics_smoked")
+	else if(istype(W, /obj/item/airlock_electronics) && state == 1 && W.icon_state != "door_electronics_smoked")
 		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 		user.visible_message("[user] installs the electronics into the airlock assembly.", "You start to install electronics into the airlock assembly.")
 		user.drop_item()

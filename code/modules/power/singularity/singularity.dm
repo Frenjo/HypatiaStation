@@ -237,7 +237,8 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 		if(dist > consume_range && ismovable(X))
 			if(is_type_in_list(X, GLOBL.uneatable))
 				continue
-			if((X && !X:anchored && !ishuman(X)) || src.current_size >= 9)
+			var/atom/movable/pulled = X
+			if((!pulled.anchored && !ishuman(pulled)) || src.current_size >= 9)
 				step_towards(X, src)
 			else if(ishuman(X))
 				var/mob/living/carbon/human/H = X
@@ -266,8 +267,9 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 
 				if(istype(H.mind.assigned_job, /datum/job/clown))
 					gain = rand(-300, 300) // HONK
+		var/mob/living/victim = A
 		spawn()
-			A:gib()
+			victim.gib()
 		sleep(1)
 	else if(isobj(A))
 		if(istype(A, /obj/item/backpack/holding))
@@ -512,7 +514,8 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 	if(is_type_in_list(A, GLOBL.uneatable))
 		return 0
 	if(isliving(A))//Mobs get gibbed
-		A:gib()
+		var/mob/living/victim = A
+		victim.gib()
 	else if(isobj(A))
 		qdel(A)
 	else if(isturf(A))
@@ -523,7 +526,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 					continue
 				if(O.invisibility == 101)
 					src.consume(O)
-		A:ChangeTurf(/turf/space)
+		T.ChangeTurf(/turf/space)
 	if(last_boom + 100 < world.time && prob(5))
 		explosion(loc, -1, -1, -1, 1, 0) //Since we're not exploding everything in consume() toss out an explosion effect every now and again
 		last_boom = world.time

@@ -72,12 +72,13 @@
 				state = 1
 				icon_state = "1"
 			if(iscable(P))
-				if(P:amount >= 5)
+				var/obj/item/stack/cable_coil/cables = P
+				if(cables.amount >= 5)
 					playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
 					if(do_after(user, 20))
-						if(P)
-							P:amount -= 5
-							if(!P:amount)
+						if(cables)
+							cables.amount -= 5
+							if(!cables.amount)
 								qdel(P)
 							to_chat(user, SPAN_INFO("You add cables to the frame."))
 							state = 3
@@ -92,11 +93,12 @@
 				A.amount = 5
 
 			if(istype(P, /obj/item/stack/sheet/glass))
-				if(P:amount >= 2)
+				var/obj/item/stack/sheet/glass/sheets = P
+				if(sheets.amount >= 2)
 					playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
 					if(do_after(user, 20))
-						if(P)
-							P:use(2)
+						if(sheets)
+							sheets.use(2)
 							to_chat(user, SPAN_INFO("You put in the glass panel."))
 							state = 4
 							icon_state = "4"
@@ -111,14 +113,6 @@
 				playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
 				to_chat(user, SPAN_INFO("You connect the monitor."))
 				var/B = new circuit.build_path(loc)
-				if(circuit.powernet)
-					B:powernet = circuit.powernet
-				if(circuit.id)
-					B:id = circuit.id
-				if(circuit.records)
-					B:records = circuit.records
-				if(circuit.frequency)
-					B:frequency = circuit.frequency
 				if(istype(circuit, /obj/item/circuitboard/supplycomp))
 					var/obj/machinery/computer/supplycomp/SC = B
 					var/obj/item/circuitboard/supplycomp/C = circuit

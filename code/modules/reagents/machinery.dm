@@ -144,7 +144,7 @@
 
 	if(has_beaker)
 		data["beakerCurrentVolume"] = beakerCurrentVolume
-		data["beakerMaxVolume"] = beaker:volume
+		data["beakerMaxVolume"] = beaker.volume
 	else
 		data["beakerCurrentVolume"] = null
 		data["beakerMaxVolume"] = null
@@ -315,7 +315,7 @@
 		USE_POWER_IDLE = 20
 	)
 
-	var/beaker = null
+	var/obj/item/reagent_holder/beaker = null
 	var/obj/item/pill_bottle/loaded_pill_bottle = null
 	var/mode = 0
 	var/condi = 0
@@ -399,7 +399,7 @@
 			loaded_pill_bottle = null
 
 	if(beaker)
-		var/datum/reagents/R = beaker:reagents
+		var/datum/reagents/R = beaker.reagents
 		if(href_list["analyse"])
 			var/dat = ""
 			if(!condi)
@@ -456,7 +456,7 @@
 
 		else if(href_list["eject"])
 			if(beaker)
-				beaker:loc = src.loc
+				beaker.forceMove(loc)
 				beaker = null
 				reagents.clear_reagents()
 				icon_state = "mixer0"
@@ -554,7 +554,7 @@
 		else
 			dat += "No pill bottle inserted.<BR><BR>"
 	else
-		var/datum/reagents/R = beaker:reagents
+		var/datum/reagents/R = beaker.reagents
 		dat += "<A href='byond://?src=\ref[src];eject=1'>Eject beaker and Clear Buffer</A><BR>"
 		if(src.loaded_pill_bottle)
 			dat += "<A href='byond://?src=\ref[src];ejectp=1'>Eject Pill Bottle \[[length(loaded_pill_bottle.contents)]/[loaded_pill_bottle.storage.storage_slots]\]</A><BR><BR>"
@@ -729,7 +729,7 @@
 		src.updateUsrDialog()
 		return
 	else if (href_list["eject"])
-		beaker:loc = src.loc
+		beaker.forceMove(loc)
 		beaker = null
 		icon_state = "mixer0"
 		src.updateUsrDialog()

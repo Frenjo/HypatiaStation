@@ -144,7 +144,7 @@
 
 	else if(iscarbon(occupant) || issimple(occupant))
 		// I don't think /simple_animal actually did anything with their nutrition so it would just always be 400.
-		var/nutrition = iscarbon(occupant) ? src.occupant:nutrition : 400
+		var/nutrition = iscarbon(occupant) ? astype(occupant, /mob/living/carbon).nutrition : 400
 		var/sourcename = occupant.name
 		var/sourcenutriment = nutrition / 15
 		var/sourcetotalreagents = 0

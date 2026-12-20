@@ -150,9 +150,10 @@
 	stmt.var_name = new(name)
 	NextToken()
 	if(t)
-		stmt.value = new t()
-		stmt.value:exp = new/node/expression/value/variable(stmt.var_name)
-		stmt.value:exp2 = ParseExpression()
+		var/node/expression/_operator/binary/operation = new t()
+		operation.exp = new/node/expression/value/variable(stmt.var_name)
+		operation.exp2 = ParseExpression()
+		stmt.value = operation
 	else
 		stmt.value = ParseExpression()
 	curBlock.statements += stmt

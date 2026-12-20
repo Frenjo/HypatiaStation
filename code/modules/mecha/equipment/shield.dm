@@ -17,7 +17,7 @@
 	. = ..()
 	shield = new shield_type(src)
 	shield.shield_regen_delay = equip_cooldown
-	shield:my_tool = src
+	shield.my_tool = src
 
 /obj/item/mecha_equipment/shield_droid/critfail()
 	. = ..()
@@ -27,8 +27,8 @@
 	chassis.remove_overlay(drone_overlay)
 	shield.forceMove(src)
 	shield.destroy_shields()
-	shield:my_tool = null
-	shield:my_mecha = null
+	shield.my_tool = null
+	shield.my_mecha = null
 	QDEL_NULL(shield)
 	return ..()
 
@@ -36,7 +36,7 @@
 	. = ..()
 	if(isnotnull(chassis))
 		shield.shield_health = shield.shield_health / 2
-		shield:my_mecha = chassis
+		shield.my_mecha = chassis
 		shield.forceMove(chassis)
 
 		drone_overlay = new /icon(icon, icon_state = "shield_droid_idle")
@@ -46,7 +46,7 @@
 	chassis.remove_overlay(drone_overlay)
 	. = ..()
 	shield.destroy_shields()
-	shield:my_mecha = null
+	shield.my_mecha = null
 	shield.shield_health = shield.max_shield_health
 	shield.forceMove(src)
 

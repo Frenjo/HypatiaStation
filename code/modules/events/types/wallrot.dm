@@ -15,7 +15,7 @@
 
 /datum/round_event/wallrot/start()
 	spawn()
-		var/turf/center = null
+		var/turf/closed/wall/center = null
 
 		// 100 attempts
 		for(var/i = 0, i < 100, i++)
@@ -25,13 +25,13 @@
 
 		if(center)
 			// Make sure at least one piece of wall rots!
-			center:rot()
+			center.rot()
 
 			// Have a chance to rot lots of other walls.
 			var/rotcount = 0
 			for(var/turf/closed/wall/W in RANGE_TURFS(center, 5))
 				if(prob(50))
-					W:rot()
+					W.rot()
 					rotcount++
 
 				// Only rot up to severity walls

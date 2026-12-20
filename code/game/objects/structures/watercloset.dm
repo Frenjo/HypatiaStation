@@ -351,13 +351,10 @@
 	var/busy = 0 	//Something's being washed at the moment
 
 /obj/structure/sink/attack_hand(mob/user)
-	if(hasorgans(user))
-		var/datum/organ/external/temp = user:organs_by_name["r_hand"]
-		if(user.hand)
-			temp = user:organs_by_name["l_hand"]
-		if(temp && !temp.is_usable())
-			to_chat(user, SPAN_NOTICE("You try to move your [temp.display_name], but cannot!"))
-			return
+	var/datum/organ/external/temp = user.get_active_hand_organ()
+	if(temp && !temp.is_usable())
+		to_chat(user, SPAN_NOTICE("You try to move your [temp.display_name], but cannot!"))
+		return
 
 	if(isrobot(user) || isAI(user))
 		return
@@ -380,7 +377,7 @@
 
 	user.clean_blood()
 	if(ishuman(user))
-		user:update_inv_gloves()
+		user.update_inv_gloves()
 	for(var/mob/V in viewers(src, null))
 		V.show_message(SPAN_INFO("[user] washes their hands using \the [src]."))
 

@@ -26,11 +26,11 @@
 		triggered = TRUE
 		call(src, triggerproc)(AM)
 
-/obj/effect/mine/proc/triggerrad(obj)
+/obj/effect/mine/proc/triggerrad(mob/victim)
 	make_sparks(3, TRUE, src)
-	obj:radiation += 50
-	randmutb(obj)
-	domutcheck(obj,null)
+	victim.radiation += 50
+	randmutb(victim)
+	domutcheck(victim, null)
 	QDEL_IN(src, 0)
 
 /obj/effect/mine/proc/triggerstun(obj)
@@ -57,9 +57,9 @@
 
 	QDEL_IN(src, 0)
 
-/obj/effect/mine/proc/triggerkick(obj)
+/obj/effect/mine/proc/triggerkick(mob/victim)
 	make_sparks(3, TRUE, src)
-	qdel(obj:client)
+	qdel(victim.client)
 	QDEL_IN(src, 0)
 
 /obj/effect/mine/proc/explode(obj)

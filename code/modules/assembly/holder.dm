@@ -15,7 +15,7 @@
 	var/obj/item/assembly/a_right = null
 	var/obj/special_assembly = null
 
-/obj/item/assembly_holder/proc/attach(obj/item/D, obj/item/D2, mob/user)
+/obj/item/assembly_holder/proc/attach(obj/item/assembly/D, obj/item/assembly/D2, mob/user)
 	return
 
 /obj/item/assembly_holder/proc/attach_special(obj/O, mob/user)
@@ -30,18 +30,18 @@
 /obj/item/assembly_holder/IsAssemblyHolder()
 	return 1
 
-/obj/item/assembly_holder/attach(obj/item/D, obj/item/D2, mob/user)
+/obj/item/assembly_holder/attach(obj/item/assembly/D, obj/item/assembly/D2, mob/user)
 	if(!D || !D2)
 		return 0
 	if(!isassembly(D) || !isassembly(D2))
 		return 0
-	if(D:secured || D2:secured)
+	if(D.secured || D2.secured)
 		return 0
 	if(user)
 		user.remove_from_mob(D)
 		user.remove_from_mob(D2)
-	D:holder = src
-	D2:holder = src
+	D.holder = src
+	D2.holder = src
 	D.forceMove(src)
 	D2.forceMove(src)
 	a_left = D
@@ -182,10 +182,10 @@
 		if(isnull(T))
 			return 0
 		if(a_left)
-			a_left:holder = null
+			a_left.holder = null
 			a_left.forceMove(T)
 		if(a_right)
-			a_right:holder = null
+			a_right.holder = null
 			a_right.forceMove(T)
 		QDEL_IN(src, 0)
 	return

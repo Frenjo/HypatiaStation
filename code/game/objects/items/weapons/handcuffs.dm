@@ -100,7 +100,7 @@ var/last_chew = 0
 	if(istype(H.wear_suit, /obj/item/clothing/suit/straight_jacket))
 		return
 
-	var/datum/organ/external/O = H.organs_by_name[H.hand ? "l_hand" : "r_hand"]
+	var/datum/organ/external/O = H.get_active_hand_organ()
 	if(!O)
 		return
 
@@ -110,7 +110,7 @@ var/last_chew = 0
 	log_attack("[s] ([H.ckey])")
 
 	if(O.take_damage(3, 0, 1, 1, "teeth marks"))
-		H:UpdateDamageIcon()
+		H.UpdateDamageIcon()
 
 	last_chew = world.time
 

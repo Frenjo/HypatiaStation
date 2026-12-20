@@ -11,6 +11,9 @@
 	slot_flags = SLOT_BELT
 	var/flush = null
 
+/obj/item/aicard/is_wiping_ai()
+	return flush
+
 /obj/item/aicard/attack(mob/living/silicon/ai/M, mob/user)
 	if(!isAI(M))//If target is not an AI.
 		return ..()

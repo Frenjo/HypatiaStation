@@ -22,5 +22,4 @@
 
 	reset_view(null)
 	unset_machine()
-	if(src:cameraFollow)
-		src:cameraFollow = null
+	cameraFollow = null

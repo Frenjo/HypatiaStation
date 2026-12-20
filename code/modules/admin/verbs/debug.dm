@@ -161,8 +161,9 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		return
 	if(ishuman(M))
 		log_admin("[key_name(src)] has robotized [M.key].")
+		var/mob/living/carbon/human/H = M
 		spawn(10)
-			M:Robotize()
+			H.Robotize()
 
 	else
 		alert("Invalid mob")
@@ -223,8 +224,9 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		return
 	if(ishuman(M))
 		log_admin("[key_name(src)] has alienized [M.key].")
+		var/mob/living/carbon/human/H = M
 		spawn(10)
-			M:Alienize()
+			H.Alienize()
 			feedback_add_details("admin_verb", "MKAL") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		log_admin("[key_name(usr)] made [key_name(M)] into an alien.")
 		message_admins(SPAN_INFO("[key_name_admin(usr)] made [key_name(M)] into an alien."), 1)
@@ -240,8 +242,9 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		return
 	if(ishuman(M))
 		log_admin("[key_name(src)] has slimeized [M.key].")
+		var/mob/living/carbon/human/H = M
 		spawn(10)
-			M:slimeize()
+			H.slimeize()
 			feedback_add_details("admin_verb", "MKMET") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		log_admin("[key_name(usr)] made [key_name(M)] into a slime.")
 		message_admins(SPAN_INFO("[key_name_admin(usr)] made [key_name(M)] into a slime."), 1)
@@ -394,11 +397,11 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 				var/obj/item/pda/pda = H.id_store
 				id = pda.id
 			id.icon_state = "gold"
-			id:access = get_all_access()
+			id.access = get_all_access()
 		else
 			var/obj/item/card/id/id = new/obj/item/card/id(M);
 			id.icon_state = "gold"
-			id:access = get_all_access()
+			id.access = get_all_access()
 			id.registered_name = H.real_name
 			id.assignment = "Captain"
 			id.name = "[id.registered_name]'s ID Card ([id.assignment])"

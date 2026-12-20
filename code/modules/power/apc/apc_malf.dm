@@ -1,6 +1,7 @@
 /obj/machinery/power/apc/proc/get_malf_status(mob/user)
 	if(user.mind?.has_special_role(/decl/special_role/malf_ai) && isAI(user))
-		if(src.malfai == (user:parent ? user:parent : user))
+		var/mob/living/silicon/ai/ai = user
+		if(malfai == (ai.parent || ai))
 			if(src.occupant == user)
 				return 3 // 3 = User is shunted in this APC
 			else if(istype(user.loc, /obj/machinery/power/apc))

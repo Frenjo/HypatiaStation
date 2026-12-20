@@ -180,7 +180,7 @@
 						src.name = "Anchored Windoor Assembly"
 
 			//Adding airlock electronics for access. Step 6 complete.
-			else if(istype(W, /obj/item/airlock_electronics) && W:icon_state != "door_electronics_smoked")
+			else if(istype(W, /obj/item/airlock_electronics) && W.icon_state != "door_electronics_smoked")
 				playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 				user.visible_message(
 					"[user] installs the electronics into the airlock assembly.",

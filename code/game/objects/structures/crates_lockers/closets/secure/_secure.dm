@@ -51,10 +51,11 @@
 /obj/structure/closet/secure/attackby(obj/item/W, mob/user)
 	if(src.opened)
 		if(istype(W, /obj/item/grab))
+			var/obj/item/grab/grab = W
 			if(src.large)
-				src.MouseDrop_T(W:affecting, user)	//act like they were dragged onto the closet
+				src.MouseDrop_T(grab.affecting, user)	//act like they were dragged onto the closet
 			else
-				to_chat(user, SPAN_NOTICE("The locker is too small to stuff [W:affecting] into!"))
+				to_chat(user, SPAN_NOTICE("The locker is too small to stuff [grab.affecting] into!"))
 		if(isrobot(user))
 			return
 		user.drop_item()

@@ -160,7 +160,8 @@
 	if(ismob(AM))
 		tforce = 40
 	else
-		tforce = AM:throwforce
+		var/obj/thrown_object = AM
+		tforce = thrown_object.throwforce
 	playsound(src, 'sound/effects/glass/glass_hit.ogg', 100, 1)
 	take_damage(tforce)
 	//..() //Does this really need to be here twice? The parent proc doesn't even do anything yet. - Nodrak

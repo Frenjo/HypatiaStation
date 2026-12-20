@@ -59,9 +59,9 @@
 	var/a_ip
 
 	if(src.owner && isclient(src.owner))
-		a_ckey = src.owner:ckey
-		a_computerid = src.owner:computer_id
-		a_ip = src.owner:address
+		a_ckey = src.owner.ckey
+		a_computerid = src.owner.computer_id
+		a_ip = src.owner.address
 
 	var/who
 	for_no_type_check(var/client/C, GLOBL.clients)
@@ -241,9 +241,9 @@
 	if(!src.owner || !isclient(src.owner))
 		return
 
-	var/unban_ckey = src.owner:ckey
-	var/unban_computerid = src.owner:computer_id
-	var/unban_ip = src.owner:address
+	var/unban_ckey = src.owner.ckey
+	var/unban_computerid = src.owner.computer_id
+	var/unban_ip = src.owner.address
 
 	var/sql_update = "UPDATE erro_ban SET unbanned = 1, unbanned_datetime = Now(), unbanned_ckey = '[unban_ckey]', unbanned_computerid = '[unban_computerid]', unbanned_ip = '[unban_ip]' WHERE id = [id]"
 	message_admins("[key_name_admin(usr)] has lifted [pckey]'s ban.",1)

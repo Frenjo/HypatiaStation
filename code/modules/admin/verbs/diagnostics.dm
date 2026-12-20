@@ -105,7 +105,8 @@
 			output += "&nbsp;&nbsp;[filters[filter]]: [length(f)]<br>"
 			for(var/device in f)
 				if(isobj(device))
-					output += "&nbsp;&nbsp;&nbsp;&nbsp;[device] ([device:x],[device:y],[device:z] in area [GET_AREA(device)])<br>"
+					var/obj/radio_object = device
+					output += "&nbsp;&nbsp;&nbsp;&nbsp;[radio_object] ([radio_object.x],[radio_object.y],[radio_object.z] in area [GET_AREA(radio_object)])<br>"
 				else
 					output += "&nbsp;&nbsp;&nbsp;&nbsp;[device]<br>"
 

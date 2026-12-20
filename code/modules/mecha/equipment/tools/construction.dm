@@ -33,7 +33,8 @@
 					if(disabled)
 						return FALSE
 					chassis.spark_system.start()
-					target:ChangeTurf(/turf/open/floor/plating/metal)
+					var/turf/T = target
+					T.ChangeTurf(/turf/open/floor/plating/metal)
 					playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
 			else if(isfloorturf(target))
 				occupant_message("Deconstructing [target]...")
@@ -41,7 +42,8 @@
 					if(disabled)
 						return FALSE
 					chassis.spark_system.start()
-					target:ChangeTurf(/turf/space)
+					var/turf/T = target
+					T.ChangeTurf(/turf/space)
 					playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
 			else if(istype(target, /obj/machinery/door/airlock))
 				occupant_message("Deconstructing [target]...")
@@ -57,7 +59,8 @@
 				if(do_after_cooldown(target, 2))
 					if(disabled)
 						return FALSE
-					target:ChangeTurf(/turf/open/floor/plating/metal)
+					var/turf/T = target
+					T.ChangeTurf(/turf/open/floor/plating/metal)
 					playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
 					chassis.spark_system.start()
 			else if(isfloorturf(target))
@@ -65,7 +68,8 @@
 				if(do_after_cooldown(target, 2))
 					if(disabled)
 						return FALSE
-					target:ChangeTurf(/turf/closed/wall/steel)
+					var/turf/T = target
+					T.ChangeTurf(/turf/closed/wall/steel)
 					playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
 					chassis.spark_system.start()
 		if(2)

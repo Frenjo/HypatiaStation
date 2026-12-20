@@ -43,6 +43,14 @@
 /mob/living/carbon/human/var/list/internal_organs_by_name = list() // so internal organs have less ickiness too
 
 
+// Returns the hand that this is using at the moment, or null if it doesn't have any organs.
+/mob/proc/get_active_hand_organ()
+	RETURN_TYPE(/datum/organ/external)
+	return null
+
+/mob/living/carbon/human/get_active_hand_organ()
+	return organs_by_name[hand ? "l_hand" : "r_hand"]
+
 // Takes care of organ related updates, such as broken and missing limbs
 /mob/living/carbon/human/proc/handle_organs()
 	number_wounds = 0

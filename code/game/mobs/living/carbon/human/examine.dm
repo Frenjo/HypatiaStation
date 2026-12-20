@@ -425,17 +425,8 @@
 			. += "<span class = 'deptradio'>Security records:</span> <a href='byond://?src=\ref[src];secrecord=`'>\[View\]</a>  <a href='byond://?src=\ref[src];secrecordadd=`'>\[Add comment\]</a>"
 
 	if(hasHUD(user, "medical"))
-		var/perpname = "wot"
+		var/perpname = get_record_name()
 		var/medical = "None"
-
-		if(id_store)
-			if(istype(id_store, /obj/item/card/id))
-				perpname = id_store:registered_name
-			else if(istype(id_store, /obj/item/pda))
-				var/obj/item/pda/tempPda = id_store
-				perpname = tempPda.owner
-		else
-			perpname = name
 
 		for_no_type_check(var/datum/record/E, GLOBL.data_core.general)
 			if(E.fields["name"] == perpname)

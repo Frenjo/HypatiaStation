@@ -57,17 +57,15 @@
 	for(var/mob/living/carbon/M in viewers(world.view, location))
 		switch(get_dist(M, location))
 			if(0 to 3)
-				if(hasvar(M, "glasses"))
-					if(istype(M:glasses, /obj/item/clothing/glasses/sunglasses))
-						continue
+				if(istype(astype(M, /mob/living/carbon/human)?.glasses, /obj/item/clothing/glasses/sunglasses))
+					continue
 
 				M.flash_screen("e_flash")
 				M.Weaken(15)
 
 			if(4 to 5)
-				if(hasvar(M, "glasses"))
-					if(istype(M:glasses, /obj/item/clothing/glasses/sunglasses))
-						continue
+				if(istype(astype(M, /mob/living/carbon/human)?.glasses, /obj/item/clothing/glasses/sunglasses))
+					continue
 
 				M.flash_screen("e_flash")
 				M.Stun(5)

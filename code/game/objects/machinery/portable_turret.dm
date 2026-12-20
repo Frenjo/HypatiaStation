@@ -705,12 +705,13 @@ Status: []<BR>"},
 
 		if(1)
 			if(istype(W, /obj/item/stack/sheet/steel))
-				if(W:amount>=2) // requires 2 steel sheets
+				var/obj/item/stack/sheet/steel/sheets = W
+				if(sheets.amount >= 2) // requires 2 steel sheets
 					to_chat(user, SPAN_INFO("You add some steel armor to the interior frame."))
 					build_step = 2
-					W:amount -= 2
+					sheets.amount -= 2
 					icon_state = "turret_frame2"
-					if(W:amount <= 0)
+					if(sheets.amount <= 0)
 						qdel(W)
 					return
 
@@ -782,11 +783,12 @@ Status: []<BR>"},
 
 		if(6)
 			if(istype(W, /obj/item/stack/sheet/steel))
-				if(W:amount>=2)
+				var/obj/item/stack/sheet/steel/sheets = W
+				if(sheets.amount >= 2)
 					to_chat(user, SPAN_INFO("You add some steel armor to the exterior frame."))
 					build_step = 7
-					W:amount -= 2
-					if(W:amount <= 0)
+					sheets.amount -= 2
+					if(sheets.amount <= 0)
 						qdel(W)
 					return
 

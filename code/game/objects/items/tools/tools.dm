@@ -366,7 +366,8 @@
 /obj/item/welding_torch/proc/eyecheck(mob/user)
 	if(!iscarbon(user))
 		return 1
-	var/safety = user:eyecheck()
+	var/mob/living/carbon/C = user
+	var/safety = C.eyecheck()
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		var/datum/organ/internal/eyes/E = H.internal_organs["eyes"]
@@ -400,7 +401,8 @@
 
 /obj/item/welding_torch/attack(mob/M, mob/user)
 	if(hasorgans(M))
-		var/datum/organ/external/S = M:organs_by_name[user.get_target_zone()]
+		var/mob/living/carbon/human/H = M
+		var/datum/organ/external/S = H.organs_by_name[user.get_target_zone()]
 		if(!S)
 			return
 		if(!(S.status & ORGAN_ROBOT) || user.a_intent != INTENT_HELP)

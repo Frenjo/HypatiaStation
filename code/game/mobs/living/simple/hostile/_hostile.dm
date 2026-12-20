@@ -180,7 +180,7 @@
 	stance = HOSTILE_STANCE_IDLE
 	return
 
-/mob/living/simple/hostile/proc/Shoot(target, start, user, bullet = 0)
+/mob/living/simple/hostile/proc/Shoot(atom/target, atom/start, user, bullet = 0)
 	if(target == start)
 		return
 
@@ -195,8 +195,8 @@
 	A.current = target
 	A.starting = GET_TURF(src)
 	A.original = GET_TURF(target)
-	A.yo = target:y - start:y
-	A.xo = target:x - start:x
+	A.yo = target.y - start.y
+	A.xo = target.x - start.x
 	spawn(0)
 		A.process()
 

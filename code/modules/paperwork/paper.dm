@@ -311,8 +311,9 @@
 		clown = 1
 
 	if(istype(P, /obj/item/pen) || istype(P, /obj/item/toy/crayon))
-		if(istype(P, /obj/item/pen/robot) && P:mode == 2)
-			P:rename_paper(user, src)
+		var/obj/item/pen/robot/robot_pen = P
+		if(istype(robot_pen) && robot_pen.mode == 2)
+			robot_pen.rename_paper(user, src)
 		else
 			SHOW_BROWSER(user, "<HTML><HEAD><TITLE>[name]</TITLE></HEAD><BODY>[info_links][stamps]</BODY></HTML>", "window=[name]")
 		//openhelp(user)

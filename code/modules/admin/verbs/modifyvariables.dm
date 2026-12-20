@@ -447,7 +447,7 @@ var/list/forbidden_varedit_object_types = list(
 	if(!isatom(O))
 		original_name = "\ref[O] ([O])"
 	else
-		original_name = O:name
+		original_name = O.name
 
 	if(holder.marked_datum && class == "marked datum ([holder.marked_datum.type])")
 		class = "marked datum"

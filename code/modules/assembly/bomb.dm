@@ -43,7 +43,7 @@
 		qdel(src)
 		return
 
-	if(iswelder(W) && W:welding)
+	if(iswelder(W) && astype(W, /obj/item/welding_torch)?.welding)
 		if(!status)
 			status = 1
 			GLOBL.bombers += "[key_name(user)] welded a single tank bomb. Temp: [bombtank.air_contents.temperature-T0C]"

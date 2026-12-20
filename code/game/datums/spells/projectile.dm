@@ -29,8 +29,9 @@
 				var/projectile_type = proj_type
 				projectile = new projectile_type(user)
 			if(istype(proj_type,/obj/effect/proc_holder/spell))
-				projectile = new /obj/effect/proc_holder/spell/targeted/trigger(user)
-				projectile:linked_spells += proj_type
+				var/obj/effect/proc_holder/spell/targeted/trigger/trigger = new(user)
+				trigger.linked_spells += proj_type
+				projectile = trigger
 			projectile.icon = proj_icon
 			projectile.icon_state = proj_icon_state
 			projectile.set_dir(get_dir(target, projectile))

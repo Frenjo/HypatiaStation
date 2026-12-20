@@ -190,9 +190,13 @@ This is a good place for AI-related object verbs so I'm sticking it here.
 If adding stuff to this, don't forget that an AI need to cancel_camera() whenever it physically moves to a different location.
 That prevents a few funky behaviors.
 */
+// Returns whether an AI is being wiped from this at the moment, which stops it from being moved.
+/obj/item/proc/is_wiping_ai()
+	return FALSE
+
 //What operation to perform based on target, what ineraction to perform based on object used, target itself, user. The object used is src and calls this proc.
 /obj/item/proc/transfer_ai(choice as text, interaction as text, target, mob/user)
-	if(!src:flush)
+	if(!is_wiping_ai())
 		switch(choice)
 			if("AICORE") //AI mob.
 				var/mob/living/silicon/ai/target_ai = target

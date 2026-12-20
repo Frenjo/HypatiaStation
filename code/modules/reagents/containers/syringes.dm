@@ -217,7 +217,8 @@
 
 	if(ishuman(target))
 		var/target_zone = check_zone(user.get_target_zone(), target)
-		var/datum/organ/external/affecting = target:get_organ(target_zone)
+		var/mob/living/carbon/human/H = target
+		var/datum/organ/external/affecting = H.get_organ(target_zone)
 
 		if(!affecting)
 			return
@@ -226,7 +227,6 @@
 			return
 		var/hit_area = affecting.display_name
 
-		var/mob/living/carbon/human/H = target
 		if((user != target) && H.check_shields(7, "the [src.name]"))
 			return
 
@@ -241,7 +241,7 @@
 			O.show_message(SPAN_DANGER("[user] stabs [target] in \the [hit_area] with [src.name]!"), 1)
 
 		if(affecting.take_damage(3))
-			target:UpdateDamageIcon()
+			target.UpdateDamageIcon()
 	else
 		for(var/mob/O in viewers(world.view, user))
 			O.show_message(SPAN_DANGER("[user] stabs [target] with [src.name]!"), 1)

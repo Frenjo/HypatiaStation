@@ -58,4 +58,4 @@
 				gibs(T)
 				src.cure(0)
 				gibbed = 1
-				affected_mob:Alienize()
+				astype(affected_mob, /mob/living/carbon/human)?.Alienize()

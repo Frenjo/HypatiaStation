@@ -24,7 +24,8 @@
 			visible_message("\red [user] begins to repair \the [src]!")
 			if(do_after(user,20))
 				src.health = src.maxhealth
-				W:use(1)
+				var/obj/item/stack/sheet/wood/planks = W
+				planks.use(1)
 				visible_message("\red [user] repairs \the [src]!")
 				return
 		else

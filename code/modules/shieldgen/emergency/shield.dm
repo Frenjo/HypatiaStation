@@ -111,7 +111,8 @@
 	if(ismob(mover))
 		tforce = 40
 	else
-		tforce = mover:throwforce
+		var/obj/thrown_object = mover
+		tforce = thrown_object.throwforce
 
 	health -= tforce
 

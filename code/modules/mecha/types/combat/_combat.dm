@@ -115,9 +115,10 @@
 					occupant_message(SPAN_DANGER("You hit [target]."))
 					visible_message(SPAN_DANGER("[name] hits [target]!"))
 					if(!istype(target, /turf/closed/wall))
-						target:attackby(src, occupant)
+						target.attackby(src, occupant)
 					else if(prob(5))
-						target:dismantle_wall(1)
+						var/turf/closed/wall/wall = target
+						wall.dismantle_wall(1)
 						occupant_message(SPAN_INFO_B("You smash through the wall."))
 						visible_message(SPAN_INFO_B("[name] smashes through the wall!"))
 						playsound(src, 'sound/weapons/melee/smash.ogg', 50, 1)

@@ -63,7 +63,8 @@
 			parent.radiate_heat_to_space(surface, 1)
 
 		else
-			environment_temperature = loc:temperature
+			var/turf/T = loc
+			environment_temperature = T.temperature
 		var/datum/gas_mixture/pipe_air = return_air()
 		if(abs(environment_temperature - pipe_air.temperature) > minimum_temperature_difference)
 			parent.temperature_interact(loc, volume, thermal_conductivity)
