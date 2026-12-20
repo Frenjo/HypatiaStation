@@ -6,14 +6,17 @@
  */
 #define DECRYPTION_TIME (5 MINUTES)
 
+/decl/hive_blueprint/relay
+	structure_type = /obj/machinery/hive/relay
+	description = "Connects us to the station, so we can control hivebots there and speak on its common channel. It also decrypts other channels."
+
+	kit_cost = alist(/decl/material/steel = 20 MATERIAL_SHEETS, /decl/material/glass = 10 MATERIAL_SHEETS, /decl/material/silver = 3 MATERIAL_SHEETS)
+	required_system = /decl/hive_system/network_relay
+
 /obj/machinery/hive/relay
 	name = "hive relay"
 	desc = "A tall antenna on top of some old radio equipment. It's listening to something."
 	icon_state = "hive_relay"
-	ui_desc = "Connects us to the station, so we can control hivebots there and speak on its common channel. It also decrypts other channels."
-
-	kit_cost = alist(/decl/material/steel = 20 MATERIAL_SHEETS, /decl/material/glass = 10 MATERIAL_SHEETS, /decl/material/silver = 3 MATERIAL_SHEETS)
-	required_system = /decl/hive_system/network_relay
 
 	max_health = 75
 	health = 75

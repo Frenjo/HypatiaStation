@@ -1666,6 +1666,7 @@
 #include "code\modules\hive\mainframe_ui.dm"
 #include "code\modules\hive\power\conduit.dm"
 #include "code\modules\hive\power\powernet.dm"
+#include "code\modules\hive\structures\_blueprint.dm"
 #include "code\modules\hive\structures\_structure.dm"
 #include "code\modules\hive\structures\array.dm"
 #include "code\modules\hive\structures\generator.dm"

@@ -3,11 +3,9 @@
  *
  * Calls home, see hive_call.dm.
  */
-/obj/machinery/hive/array
-	name = "hive array"
-	desc = "A large dish, pointed at an empty part of the sky."
-	icon_state = "commdish"
-	ui_desc = "A dish that's strong enough to call home. It has to keep working for the whole call."
+/decl/hive_blueprint/array
+	structure_type = /obj/machinery/hive/array
+	description = "A dish that's strong enough to call home. It has to keep working for the whole call."
 
 	kit_cost = alist(
 		/decl/material/steel = 40 MATERIAL_SHEETS, /decl/material/glass = 10 MATERIAL_SHEETS,
@@ -15,6 +13,11 @@
 	)
 	unpack_time = 30 SECONDS
 	required_system = /decl/hive_system/long_range_signals
+
+/obj/machinery/hive/array
+	name = "hive array"
+	desc = "A large dish, pointed at an empty part of the sky."
+	icon_state = "commdish"
 
 	max_health = 75
 	health = 75

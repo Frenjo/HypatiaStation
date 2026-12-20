@@ -6,13 +6,17 @@
  */
 #define GENERATOR_BURN_POWER (10 KILOWATTS) // How many watts each sheet makes for as long as our burn time.
 
+/decl/hive_blueprint/generator
+	structure_type = /obj/machinery/hive/generator
+	description = "Burns plasma to power whatever it's connected to. A hivebot has to carry it here, and you can drop some from our materials."
+
+	kit_cost = alist(/decl/material/steel = 20 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
+
 /obj/machinery/hive/generator
 	name = "hive generator"
 	desc = "A sturdy old generator. There's a hatch on the side for sheets of plasma."
 	icon_state = "pow_gen"
-	ui_desc = "Burns plasma to power whatever it's connected to. A hivebot has to carry it here, and you can drop some from our materials."
 
-	kit_cost = alist(/decl/material/steel = 20 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
 	part_types = list(/obj/item/stock_part/matter_bin, /obj/item/stock_part/micro_laser, /obj/item/stock_part/capacitor)
 	cell_type = null
 	power_gen = 20 KILOWATTS

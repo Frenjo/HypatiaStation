@@ -17,13 +17,6 @@
 
 	var/datum/hive/hive = null
 
-	var/alist/kit_cost = alist()
-	var/unpack_time = 20 SECONDS
-	var/ui_desc = null // How the mainframe's window describes this.
-	var/max_count = 1 // How many of these a hive can have.
-	var/decl/hive_system/required_system = null // The type of system that a hive has to recover before it can make these.
-	var/needs_cable = FALSE // Whether this has to be unpacked on top of one of the crew's cables.
-
 	var/max_health = 100
 	var/health = 100
 	var/next_attack_warning = 0
@@ -222,11 +215,19 @@
 
 	return ..()
 
+/obj/machinery/hive/proc/get_blueprint()
+	RETURN_TYPE(/decl/hive_blueprint)
+
+	for_no_type_check(var/decl/hive_blueprint/blueprint, GET_DECL_SUBTYPE_INSTANCES(/decl/hive_blueprint))
+		if(blueprint.structure_type == type)
+			return blueprint
+	return null
+
 // Turns us back into a kit.
 /obj/machinery/hive/proc/pack_up()
 	SHOULD_CALL_PARENT(TRUE)
 
-	var/obj/item/hive_kit/kit = new /obj/item/hive_kit(loc, type)
+	var/obj/item/hive_kit/kit = new /obj/item/hive_kit(loc, get_blueprint())
 	kit.has_parts = TRUE
 	move_parts_to(kit)
 	transfer_fingerprints_to(kit)
@@ -345,7 +346,6 @@
 	return alist(
 		"id" = "\ref[src]",
 		"name" = name,
-		"desc" = ui_desc,
 		"icon" = get_icon_css(icon, icon_state),
 		"status" = get_ui_status(),
 		"built" = TRUE,

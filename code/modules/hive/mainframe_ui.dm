@@ -7,7 +7,7 @@
 /mob/living/silicon/hive_mainframe
 	var/ui_tab = "hivebots"
 	var/mob/living/silicon/robot/hivebot/picked_hivebot = null
-	var/obj/machinery/hive/picked_structure_type = /obj/machinery/hive/generator
+	var/decl/hive_blueprint/picked_blueprint = null
 	var/obj/machinery/hive/picked_structure = null // Which one we're looking at, for anything that we can have several of.
 	var/decl/hive_system/picked_system = null
 
@@ -126,33 +126,35 @@
 /mob/living/silicon/hive_mainframe/proc/add_base_ui_data(alist/data)
 	data["base_power"] = hive.get_power_status()
 	data["structures"] = list()
-	for(var/obj/machinery/hive/structure_type as anything in subtypesof(/obj/machinery/hive))
-		var/obj/machinery/hive/structure = hive.get_structure(structure_type)
+	picked_blueprint ||= GET_DECL_INSTANCE(/decl/hive_blueprint/generator)
+	for_no_type_check(var/decl/hive_blueprint/blueprint, GET_DECL_SUBTYPE_INSTANCES(/decl/hive_blueprint))
+		var/obj/machinery/hive/structure = hive.get_structure(blueprint.structure_type)
 		data["structures"] += list(alist(
-			"id" = "[structure_type]",
-			"name" = structure_type::name,
-			"icon" = isnull(structure) ? get_type_icon_css(structure_type) : get_icon_css(structure.icon, structure.icon_state),
-			"status" = get_structure_status(structure_type),
+			"id" = "[blueprint.type]",
+			"name" = blueprint.structure_type::name,
+			"icon" = isnull(structure) ? get_type_icon_css(blueprint.structure_type) : get_icon_css(structure.icon, structure.icon_state),
+			"status" = get_structure_status(blueprint),
 			"built" = isnotnull(structure),
-			"picked" = structure_type == picked_structure_type
+			"picked" = blueprint == picked_blueprint
 		))
 
-	if(!(picked_structure in hive.structures) || !istype(picked_structure, picked_structure_type))
-		picked_structure = hive.get_structure(picked_structure_type)
+	if(!(picked_structure in hive.structures) || !istype(picked_structure, picked_blueprint.structure_type))
+		picked_structure = hive.get_structure(picked_blueprint.structure_type)
 	if(isnull(picked_structure))
-		data["structure"] = get_unbuilt_ui_data(picked_structure_type)
+		data["structure"] = get_unbuilt_ui_data(picked_blueprint)
 		return
 	data["structure"] = picked_structure.get_ui_data(src)
-	if(picked_structure_type::max_count > 1)
+	data["structure"]["desc"] = picked_blueprint.description
+	if(picked_blueprint.max_count > 1)
 		add_several_ui_data(data["structure"])
 
 // Returns the status of a type of structure, for the list of everything that we can build.
-/mob/living/silicon/hive_mainframe/proc/get_structure_status(obj/machinery/hive/structure_type)
-	var/obj/machinery/hive/structure = hive.get_structure(structure_type)
+/mob/living/silicon/hive_mainframe/proc/get_structure_status(decl/hive_blueprint/blueprint)
+	var/obj/machinery/hive/structure = hive.get_structure(blueprint.structure_type)
 	if(isnull(structure))
-		return hive.can_make_structure(structure_type) ? "Not Built" : "Not Recovered"
-	if(structure_type::max_count > 1)
-		return "[hive.count_structures(structure_type)] / [structure_type::max_count] Built"
+		return hive.can_make_structure(blueprint) ? "Not Built" : "Not Recovered"
+	if(blueprint.max_count > 1)
+		return "[hive.count_structures(blueprint.structure_type)] / [blueprint.max_count] Built"
 	return structure.get_ui_status()
 
 // Adds everything that's needed to look at and build more than one of a type of structure.
@@ -160,40 +162,39 @@
 	data["several"] = list()
 	var/number = 1
 	for_no_type_check(var/obj/machinery/hive/structure, hive.structures)
-		if(istype(structure, picked_structure_type))
+		if(istype(structure, picked_blueprint.structure_type))
 			data["several"] += list(alist(
 				"id" = "\ref[structure]",
 				"name" = "[structure.name] [number++]",
 				"status" = structure.get_ui_status(),
 				"picked" = structure == picked_structure
 			))
-	if(hive.can_have_more(picked_structure_type))
-		data["kit"] = get_kit_ui_data(picked_structure_type)
+	if(hive.can_have_more(picked_blueprint))
+		data["kit"] = get_kit_ui_data(picked_blueprint)
 
 // Returns the page for a structure that we haven't built yet.
-/mob/living/silicon/hive_mainframe/proc/get_unbuilt_ui_data(obj/machinery/hive/structure_type)
+/mob/living/silicon/hive_mainframe/proc/get_unbuilt_ui_data(decl/hive_blueprint/blueprint)
 	RETURN_TYPE(/alist)
 
 	return alist(
-		"name" = structure_type::name,
-		"desc" = structure_type::ui_desc,
-		"icon" = get_type_icon_css(structure_type),
-		"status" = get_structure_status(structure_type),
+		"name" = blueprint.structure_type::name,
+		"desc" = blueprint.description,
+		"icon" = get_type_icon_css(blueprint.structure_type),
+		"status" = get_structure_status(blueprint),
 		"built" = FALSE,
-		"kit" = get_kit_ui_data(structure_type)
+		"kit" = get_kit_ui_data(blueprint)
 	)
 
 // Returns the button and cost for making a structure's kit.
-/mob/living/silicon/hive_mainframe/proc/get_kit_ui_data(obj/machinery/hive/structure_type)
+/mob/living/silicon/hive_mainframe/proc/get_kit_ui_data(decl/hive_blueprint/blueprint)
 	RETURN_TYPE(/alist)
 
-	var/alist/cost = hive.get_kit_cost(structure_type)
-	var/can_make = hive.can_make_structure(structure_type)
+	var/can_make = hive.can_make_structure(blueprint)
 	return alist(
-		"type" = "[structure_type]",
-		"cost" = get_cost_ui_data(cost),
-		"available" = can_make && hive.has_materials(cost),
-		"reason" = can_make ? null : "Recover [structure_type::required_system::name] first."
+		"type" = "[blueprint.type]",
+		"cost" = get_cost_ui_data(blueprint.kit_cost),
+		"available" = can_make && hive.has_materials(blueprint.kit_cost),
+		"reason" = can_make ? null : "Recover [blueprint.required_system::name] first."
 	)
 
 /mob/living/silicon/hive_mainframe/proc/get_cost_ui_data(alist/cost)
@@ -420,9 +421,7 @@
 		picked_hivebot = locate(topic.get("pick_hivebot")) in hive.hivebots
 
 	else if(topic.has("pick_structure"))
-		var/structure_type = topic.get_path("pick_structure")
-		if(structure_type in subtypesof(/obj/machinery/hive))
-			picked_structure_type = structure_type
+		picked_blueprint = topic.get_decl("pick_structure", /decl/hive_blueprint) || picked_blueprint
 
 	else if(topic.has("pick_number"))
 		picked_structure = (locate(topic.get("pick_number")) in hive.structures) || picked_structure
@@ -490,11 +489,10 @@
 			to_chat(src, SPAN_INFO("You [hivebot.locked ? "lock" : "unlock"] [hivebot]'s cover."))
 
 	else if(topic.has("make_kit"))
-		var/structure_type = topic.get_path("make_kit")
-		if(structure_type in subtypesof(/obj/machinery/hive))
-			var/obj/item/hive_kit/kit = hive.make_kit(structure_type)
-			if(isnotnull(kit))
-				to_chat(src, SPAN_INFO("You make \a [kit]."))
+		var/decl/hive_blueprint/blueprint = topic.get_decl("make_kit", /decl/hive_blueprint)
+		var/obj/item/hive_kit/kit = isnull(blueprint) ? null : hive.make_kit(blueprint)
+		if(isnotnull(kit))
+			to_chat(src, SPAN_INFO("You make \a [kit]."))
 
 	else if(topic.has("drop"))
 		var/decl/material/material_type = topic.get_path("drop")

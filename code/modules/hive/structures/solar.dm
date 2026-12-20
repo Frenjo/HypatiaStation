@@ -3,15 +3,18 @@
  *
  * Turns to face the sun by itself, and makes power for as long as there isn't anything in the way. A hive can have four of these.
  */
-/obj/machinery/hive/solar
-	name = "hive solar panel"
-	desc = "A solar panel on a motorised stand. It's turning to follow the sun, but there isn't a computer controlling it."
-	icon_state = "hive_solar"
-	ui_desc = "Turns sunlight into power, so the generator burns less plasma. Rock and walls block the sun, so panels need open ground."
+/decl/hive_blueprint/solar
+	structure_type = /obj/machinery/hive/solar
+	description = "Turns sunlight into power, so the generator burns less plasma. Rock and walls block the sun, so panels need open ground."
 
 	kit_cost = alist(/decl/material/steel = 10 MATERIAL_SHEETS, /decl/material/glass = 15 MATERIAL_SHEETS)
 	max_count = 4
 	required_system = /decl/hive_system/solar_power
+
+/obj/machinery/hive/solar
+	name = "hive solar panel"
+	desc = "A solar panel on a motorised stand. It's turning to follow the sun, but there isn't a computer controlling it."
+	icon_state = "hive_solar"
 
 	max_health = 30
 	health = 30

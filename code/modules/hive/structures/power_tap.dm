@@ -5,16 +5,19 @@
  */
 #define TAP_SOUND_INTERVAL (10 SECONDS)
 
-/obj/machinery/hive/power_tap
-	name = "hive power tap"
-	desc = "A tall coil, with clamps around its base to grip a cable."
-	icon_state = "hive_tap"
-	ui_desc = "Draws power from the crew's cables, so the generator burns less plasma. They can see it, and cut us off."
+/decl/hive_blueprint/power_tap
+	structure_type = /obj/machinery/hive/power_tap
+	description = "Draws power from the crew's cables, so the generator burns less plasma. They can see it, and cut us off."
 
 	kit_cost = alist(/decl/material/steel = 20 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS, /decl/material/gold = 5 MATERIAL_SHEETS)
 	unpack_time = 30 SECONDS
 	required_system = /decl/hive_system/power_tapping
 	needs_cable = TRUE
+
+/obj/machinery/hive/power_tap
+	name = "hive power tap"
+	desc = "A tall coil, with clamps around its base to grip a cable."
+	icon_state = "hive_tap"
 
 	max_health = 75
 	health = 75

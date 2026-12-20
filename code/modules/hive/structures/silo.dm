@@ -4,13 +4,17 @@
  * Stores most of a hive's materials, and smelts its ore. Anybody can put sheets in, or take them out by hand.
  * Without any power it only holds sheets.
  */
+/decl/hive_blueprint/silo
+	structure_type = /obj/machinery/hive/silo
+	description = "Smelts our ore and stores our materials. We can build from them while this has power."
+
+	kit_cost = alist(/decl/material/steel = 15 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
+
 /obj/machinery/hive/silo
 	name = "hive silo"
 	desc = "A large tank full of neatly stacked sheets of metal."
 	icon_state = "hive_silo"
-	ui_desc = "Smelts our ore and stores our materials. We can build from them while this has power."
 
-	kit_cost = alist(/decl/material/steel = 15 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
 	part_types = list(/obj/item/stock_part/matter_bin, /obj/item/stock_part/micro_laser)
 
 	var/ore_yield = 1 // How many sheets we get from each piece of ore.

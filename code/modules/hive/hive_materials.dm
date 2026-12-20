@@ -157,26 +157,14 @@
 	source.visible_message(SPAN_INFO("\The [source] dispenses \a [.]."))
 
 // Makes a kit, which a hivebot can unpack into a structure. Returns the kit, or null if we can't make it.
-/datum/hive/proc/make_kit(obj/machinery/hive/structure_type)
+/datum/hive/proc/make_kit(decl/hive_blueprint/blueprint)
 	RETURN_TYPE(/obj/item/hive_kit)
 
-	if(isnull(get_dispenser()) || !can_make_structure(structure_type) || !can_have_more(structure_type))
+	if(isnull(get_dispenser()) || !can_make_structure(blueprint) || !can_have_more(blueprint))
 		return null
-	var/alist/cost = get_kit_cost(structure_type)
-	if(!use_materials(cost))
+	if(!use_materials(blueprint.kit_cost))
 		return null
-	return dispense(/obj/item/hive_kit, structure_type)
-
-// Returns what a structure's kit costs.
-/datum/hive/proc/get_kit_cost(structure_type)
-	RETURN_TYPE(/alist)
-
-	var/static/alist/costs = alist()
-	if(isnull(costs[structure_type])) // Lists can't be read from a typepath.
-		var/obj/machinery/hive/structure = new structure_type(null)
-		costs[structure_type] = structure.kit_cost
-		qdel(structure)
-	return costs[structure_type]
+	return dispense(/obj/item/hive_kit, blueprint)
 
 // Drops half of everything in a store which has been destroyed. The rest is lost.
 /proc/drop_half_materials(atom/movable/store)

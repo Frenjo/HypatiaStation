@@ -103,13 +103,12 @@
 			.++
 
 // Returns TRUE if we haven't reached the limit for a type of structure.
-/datum/hive/proc/can_have_more(obj/machinery/hive/structure_type)
-	return count_structures(structure_type) < structure_type::max_count
+/datum/hive/proc/can_have_more(decl/hive_blueprint/blueprint)
+	return count_structures(blueprint.structure_type) < blueprint.max_count
 
 // Returns TRUE if we've recovered whatever we need to make a type of structure.
-/datum/hive/proc/can_make_structure(obj/machinery/hive/structure_type)
-	var/system_type = structure_type::required_system
-	return isnull(system_type) || has_system(system_type)
+/datum/hive/proc/can_make_structure(decl/hive_blueprint/blueprint)
+	return isnull(blueprint.required_system) || has_system(blueprint.required_system)
 
 // Returns TRUE if the mainframe can reach something, which has to be on the same level unless our relay connects us to the one that it's on.
 // Hivebots which have outlived their mainframe don't need one, so they're always in range.

@@ -3,13 +3,17 @@
  *
  * Quickly recharges and restocks whoever's inside, which can be a hivebot or any other cyborg.
  */
+/decl/hive_blueprint/recharger
+	structure_type = /obj/machinery/hive/recharger
+	description = "Recharges whoever is inside, and slowly repairs them too once we've recovered Self-Repair."
+
+	kit_cost = alist(/decl/material/steel = 15 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
+
 /obj/machinery/hive/recharger
 	name = "hive recharger"
 	desc = "An old recharging station. It looks like it was made for something smaller than a cyborg."
 	icon_state = "hive_recharger"
-	ui_desc = "Recharges whoever is inside, and slowly repairs them too once we've recovered Self-Repair."
 
-	kit_cost = alist(/decl/material/steel = 15 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
 	part_types = list(/obj/item/stock_part/capacitor, /obj/item/stock_part/manipulator)
 
 	var/mob/living/silicon/robot/occupant = null
