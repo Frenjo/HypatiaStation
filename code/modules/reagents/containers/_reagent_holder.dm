@@ -19,11 +19,15 @@
 	if(isnotnull(N))
 		amount_per_transfer_from_this = N
 
+// Our reagents have to exist as soon as we do, because initialise() runs after whatever created us might have already tried to fill us.
+/obj/item/reagent_holder/New()
+	create_reagents(volume)
+	. = ..()
+
 /obj/item/reagent_holder/initialise()
 	. = ..()
 	if(!possible_transfer_amounts)
 		verbs.Remove(/obj/item/reagent_holder/verb/set_APTFT)
-	create_reagents(volume)
 	if(isnotnull(starting_reagents))
 		for_no_type_check_assoc(var/datum/reagent/reagent, starting_amount, starting_reagents)
 			reagents.add_reagent(reagent, starting_amount)
