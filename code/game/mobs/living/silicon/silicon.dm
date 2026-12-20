@@ -210,6 +210,25 @@
 /mob/living/silicon/proc/damage_mob(brute = 0, fire = 0, tox = 0)
 	return
 
+// Returns the health that we have to be below to die.
+/mob/living/silicon/proc/get_death_health()
+	return CONFIG_GET(/decl/configuration_entry/health_threshold_dead)
+
+// Returns the icon state that our HUD's health display uses while we're alive.
+/mob/living/silicon/proc/get_health_icon_state()
+	switch(health / maxHealth * 100) // As a percentage, because not everything has 100 health.
+		if(100 to INFINITY)
+			return "health0"
+		if(75 to 100)
+			return "health1"
+		if(50 to 75)
+			return "health2"
+		if(25 to 50)
+			return "health3"
+		if(0 to 25)
+			return "health4"
+	return health > get_death_health() ? "health5" : "health6"
+
 // this function shows the health of the silicon in the Status panel.
 /mob/living/silicon/proc/show_system_integrity()
 	if(!stat)

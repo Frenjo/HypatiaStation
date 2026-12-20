@@ -64,7 +64,7 @@
 		else
 			icon_state = "health6"
 
-/atom/movable/screen/status/health/robot/update_status(mob/living/silicon/robot/owner)
+/atom/movable/screen/status/health/robot/update_status(mob/living/silicon/owner)
 	if(owner.stat == DEAD)
 		icon_state = "health7"
 		return

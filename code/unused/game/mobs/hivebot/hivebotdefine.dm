@@ -1,6 +1,6 @@
 /mob/living/silicon/hivebot
 	name = "Robot"
-	icon = 'icons/mob/silicon/hivebot.dmi'
+	icon = 'code/unused/game/mobs/hivebot/hivebot.dmi'
 	icon_state = "basic"
 	health = 80
 	var/health_max = 80
