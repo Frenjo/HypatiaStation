@@ -372,7 +372,7 @@
 	return
 
 /mob/living/simple/slime/updatehealth()
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		health = maxHealth
 		stat = CONSCIOUS
 	else

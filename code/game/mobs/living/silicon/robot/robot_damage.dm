@@ -1,5 +1,5 @@
 /mob/living/silicon/robot/updatehealth()
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		health = maxHealth
 		stat = CONSCIOUS
 		return
@@ -112,7 +112,7 @@
 		parts -= picked
 
 /mob/living/silicon/robot/take_overall_damage(brute = 0, burn = 0, sharp = 0, used_weapon = null)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return	//godmode
 	var/list/datum/robot_component/parts = get_damageable_components()
 

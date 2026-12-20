@@ -30,7 +30,7 @@
 			D.real_name = copytext(P.info, findtext(P.info, ">") + 1, findtext(P.info, "<", 2))
 			break
 	D.universal_speak = 1
-	D.status_flags &= ~GODMODE
+	D.remove_trait(/decl/trait/godmode, /mob/living/carbon/human/dummy)
 	D.s_tone = 35
 	D.b_eyes = 200
 	D.r_eyes = 200

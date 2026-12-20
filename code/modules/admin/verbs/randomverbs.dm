@@ -114,11 +114,15 @@
 	if(!holder)
 		FEEDBACK_COMMAND_ADMIN_ONLY(src)
 		return
-	M.status_flags ^= GODMODE
-	to_chat(usr, SPAN_INFO("Toggled [(M.status_flags & GODMODE) ? "ON" : "OFF"]"))
+	var/enable = !M.has_trait_from(/decl/trait/godmode, /client/proc/cmd_admin_godmode)
+	if(enable)
+		M.add_trait(/decl/trait/godmode, /client/proc/cmd_admin_godmode)
+	else
+		M.remove_trait(/decl/trait/godmode, /client/proc/cmd_admin_godmode)
+	to_chat(usr, SPAN_INFO("Toggled [enable ? "ON" : "OFF"]"))
 
-	log_admin("[key_name(usr)] has toggled [key_name(M)]'s nodamage to [(M.status_flags & GODMODE) ? "On" : "Off"]")
-	message_admins("[key_name_admin(usr)] has toggled [key_name_admin(M)]'s nodamage to [(M.status_flags & GODMODE) ? "On" : "Off"]", 1)
+	log_admin("[key_name(usr)] has toggled [key_name(M)]'s nodamage to [enable ? "On" : "Off"]")
+	message_admins("[key_name_admin(usr)] has toggled [key_name_admin(M)]'s nodamage to [enable ? "On" : "Off"]", 1)
 	feedback_add_details("admin_verb","GOD") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 

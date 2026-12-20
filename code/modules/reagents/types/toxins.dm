@@ -169,7 +169,7 @@
 	toxpwr = 0.5
 
 /datum/reagent/toxin/zombiepowder/on_mob_life(mob/living/carbon/C)
-	C.status_flags |= FAKEDEATH
+	C.add_trait(/decl/trait/fake_death, type)
 	C.adjustOxyLoss(0.5 * REM)
 	C.Weaken(10)
 	C.silent = max(C.silent, 10)
@@ -179,7 +179,7 @@
 /datum/reagent/toxin/zombiepowder/Destroy()
 	if(ismob(holder?.my_atom))
 		var/mob/M = holder.my_atom
-		M.status_flags &= ~FAKEDEATH
+		M.remove_trait(/decl/trait/fake_death, type)
 	return ..()
 
 /datum/reagent/toxin/plantbgone

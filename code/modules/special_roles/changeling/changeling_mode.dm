@@ -105,8 +105,7 @@ var/list/possible_changeling_IDs = list(
 // Lets the provided body stop playing dead.
 /datum/changeling/proc/end_stasis(mob/living/body)
 	in_stasis = FALSE
-	body.status_flags &= ~FAKEDEATH
-	body.update_canmove()
+	body.remove_trait(/decl/trait/fake_death, /decl/changeling_power/regenerative_stasis)
 
 // Adds the provided DNA to our collection. Returns FALSE if we already have it.
 /datum/changeling/proc/add_dna(datum/dna/new_dna)

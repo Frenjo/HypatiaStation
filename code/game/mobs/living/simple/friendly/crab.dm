@@ -5,7 +5,6 @@
 	icon_state = "crab"
 	icon_living = "crab"
 	icon_dead = "crab_dead"
-	small = 1
 	speak_emote = list("clicks")
 	emote_hear = list("clicks.")
 	emote_see = list("clacks.")
@@ -19,6 +18,10 @@
 	friendly = "pinches"
 	var/obj/item/inventory_head
 	var/obj/item/inventory_mask
+
+/mob/living/simple/crab/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/small)
+	return innate_traits
 
 /mob/living/simple/crab/Life()
 	..()

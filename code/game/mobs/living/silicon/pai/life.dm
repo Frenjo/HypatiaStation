@@ -28,7 +28,7 @@
 		death()
 
 /mob/living/silicon/pai/updatehealth()
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		health = maxHealth
 		stat = CONSCIOUS
 	else

@@ -32,8 +32,7 @@
 /decl/changeling_power/regenerative_stasis/apply_power(mob/living/carbon/user, datum/changeling/changeling, chosen)
 	to_chat(user, SPAN_NOTICE("We will attempt to regenerate our form."))
 
-	user.status_flags |= FAKEDEATH //play dead
-	user.update_canmove()
+	user.add_trait(/decl/trait/fake_death, type) //play dead
 	user.remove_changeling_powers()
 	changeling.in_stasis = TRUE
 

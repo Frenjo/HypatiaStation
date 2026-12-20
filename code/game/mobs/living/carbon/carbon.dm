@@ -93,7 +93,7 @@
 			contract_disease(D, 0, 1, CONTACT_HANDS)
 
 /mob/living/carbon/electrocute_act(shock_damage, obj/source, siemens_coeff = 1.0)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	shock_damage *= siemens_coeff
 	if(shock_damage < 1)

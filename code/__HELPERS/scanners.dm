@@ -41,8 +41,8 @@
 	var/oxy_loss = target.getOxyLoss()
 	var/target_status = (target.stat == DEAD ? "dead" : "[target.health - target.halloss]% healthy")
 
-	// Handles FAKEDEATH status flag.
-	if(target.status_flags & FAKEDEATH)
+	// Handles mobs which are playing dead.
+	if(target.has_trait(/decl/trait/fake_death))
 		target_status = "dead"
 		oxy_loss = max(rand(1, 40), oxy_loss, (300 - (tox_loss + fire_loss + brute_loss)))
 
@@ -60,7 +60,7 @@
 	output.Add(SPAN_INFO("Body Temperature: [target.bodytemperature - T0C]&deg;C ([target.bodytemperature * 1.8-459.67]&deg;F)"))
 
 	// Handles time of death.
-	if(isnotnull(target.tod) && (target.stat == DEAD || (target.status_flags & FAKEDEATH)))
+	if(isnotnull(target.tod) && (target.stat == DEAD || target.has_trait(/decl/trait/fake_death)))
 		output.Add(SPAN_INFO("Time of Death: [target.tod]"))
 
 	// Handles limb damage.

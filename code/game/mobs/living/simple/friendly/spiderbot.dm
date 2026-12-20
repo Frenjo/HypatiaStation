@@ -28,7 +28,6 @@
 
 	speed = -1                    //Spiderbots gotta go fast.
 	//pass_flags = PASS_FLAG_TABLE      //Maybe griefy?
-	small = 1
 	speak_emote = list("beeps","clicks","chirps")
 
 	req_access = list(ACCESS_ROBOTICS) //Access needed to pop out the brain.
@@ -42,6 +41,10 @@
 	var/obj/item/held_item = null //Storage for single item they can hold.
 	var/emagged = 0               //IS WE EXPLODEN?
 	var/syndie = 0                //IS WE SYNDICAT? (currently unused)
+
+/mob/living/simple/spiderbot/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/small)
+	return innate_traits
 
 /mob/living/simple/spiderbot/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	if(emagged)

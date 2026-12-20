@@ -254,7 +254,7 @@
 	if(bodytemperature > species.heat_level_1)
 		//Body temperature is too hot.
 		fire_alert = max(fire_alert, 1)
-		if(status_flags & GODMODE)
+		if(has_trait(/decl/trait/godmode))
 			return 1	//godmode
 
 		var/burn_damage = 0
@@ -269,7 +269,7 @@
 
 	else if(bodytemperature < BODYTEMP_COLD_DAMAGE_LIMIT)
 		fire_alert = max(fire_alert, 1)
-		if(status_flags & GODMODE)
+		if(has_trait(/decl/trait/godmode))
 			return 1	//godmode
 
 		if(!istype(loc, /obj/machinery/atmospherics/unary/cryo_cell))
@@ -285,7 +285,7 @@
 
 	// Account for massive pressure differences.  Done by Polymorph
 	// Made it possible to actually have something that can protect against high pressure... Done by Errorage. Polymorph now has an axe sticking from his head for his previous hardcoded nonsense!
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 1	//godmode
 
 	if(adjusted_pressure >= species.hazard_high_pressure)
@@ -522,7 +522,7 @@
 
 
 /mob/living/carbon/human/proc/handle_breath(datum/gas_mixture/breath)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return
 
 	if(isnull(breath) || (breath.total_moles == 0) || suiciding)
@@ -685,7 +685,7 @@
 
 	// Hot air hurts :(
 	if((breath.temperature < species.cold_level_1 || breath.temperature > species.heat_level_1) && !(MUTATION_COLD_RESISTANCE in mutations))
-		if(status_flags & GODMODE)
+		if(has_trait(/decl/trait/godmode))
 			return 1
 
 		var/damage = 0
@@ -962,7 +962,7 @@
 		for(var/obj/item/I in src)
 			if(I.contaminated)
 				total_plasmaloss += global.vsc.plc.CONTAMINATION_LOSS
-		if(status_flags & GODMODE)
+		if(has_trait(/decl/trait/godmode))
 			return 0	//godmode
 		adjustToxLoss(total_plasmaloss)
 
@@ -1343,7 +1343,7 @@
 		//	playsound_local(src,pick(scarySounds),50, 1, -1)
 
 /mob/living/carbon/human/proc/handle_virus_updates()
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	if(bodytemperature > 406)
 		for(var/datum/disease/D in viruses)
@@ -1398,7 +1398,7 @@
 					qdel(M)
 					continue
 				if(global.PCair.current_cycle % 3 == 1)
-					if(!(M.status_flags & GODMODE))
+					if(!M.has_trait(/decl/trait/godmode))
 						M.adjustBruteLoss(5)
 					nutrition += 10
 
@@ -1407,7 +1407,7 @@
 
 /mob/living/carbon/human/handle_shock()
 	..()
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	if(analgesic || HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_PAIN))
 		return // analgesic avoids all traumatic shock temporarily
@@ -1480,7 +1480,7 @@
 	if(round(vessel.get_reagent_amount(/datum/reagent/blood)) <= BLOOD_VOLUME_BAD)	//how much blood do we have
 		temp = PULSE_THREADY	//not enough :(
 
-	if(status_flags & FAKEDEATH)
+	if(has_trait(/decl/trait/fake_death))
 		temp = PULSE_NONE		//pretend that we're dead. unlike actual death, can be inflienced by meds
 
 	//handles different chems' influence on pulse

@@ -73,7 +73,7 @@
 	return //TODO: DEFERRED
 
 /mob/living/brain/proc/handle_temperature_damage(body_part, exposed_temperature, exposed_intensity)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return
 
 	if(exposed_temperature > bodytemperature)
