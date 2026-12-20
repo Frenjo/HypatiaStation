@@ -150,9 +150,11 @@
 			Because this is a compiled-in map, its turfs are not deleted
 			when the datum is deleted.
 			*/
-		x1 = min(x:x, y:x); x2 = max(x:x, y:x)
-		y1 = min(x:y, y:y); y2 = max(x:y, y:y)
-		z1 = min(x:z, y:z); z2 = max(x:z, y:z)
+		var/turf/corner1 = x
+		var/turf/corner2 = y
+		x1 = min(corner1.x, corner2.x); x2 = max(corner1.x, corner2.x)
+		y1 = min(corner1.y, corner2.y); y2 = max(corner1.y, corner2.y)
+		z1 = min(corner1.z, corner2.z); z2 = max(corner1.z, corner2.z)
 		InitializeSwapMaps()
 		if(z2 > swapmaps_compiled_maxz || y2 > swapmaps_compiled_maxy || x2 > swapmaps_compiled_maxx)
 			qdel(src)

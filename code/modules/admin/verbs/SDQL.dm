@@ -140,7 +140,8 @@
 
 	for(var/from_obj in from_objs)
 		if("*" in types)
-			objs += from_obj:contents
+			var/atom/thing = from_obj // This can also be the world, which has contents too.
+			objs += thing.contents
 		else
 			for(var/f in types)
 				if(copytext(f, 1, 2) == "'" || copytext(f, 1, 2) == "\"")
