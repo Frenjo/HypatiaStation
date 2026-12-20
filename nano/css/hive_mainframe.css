@@ -1,0 +1,36 @@
+/* The hive mainframe's window (hive_mainframe.tmpl), which also uses fabrication.css, exosuit.css and hivebot.css. */
+
+#mainTemplate { height: 611px; }
+.hiveTabs { display: flex; flex: none; margin: 3px 0 0; }
+.hiveTabs .link { float: none; flex: 1; margin: 0 2px 0 0; padding: 3px 4px 6px; }
+.hiveTabs .link:last-child { margin-right: 0; }
+.exoRight .hivePage { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.hiveName { text-transform: capitalize; }
+
+/* The list */
+.hivePage .exoList { width: 220px; }
+.exoItem .fabIcon { background-position: center; }
+.exoItem.hiveDim { opacity: .62; }
+.exoItem i { text-align: right; }
+.hivePage .exoEmpty { height: auto; line-height: 16px; padding: 8px 10px; }
+
+/* Details of whatever's picked */
+.exoDetail .exoView { float: right; margin: 0 0 6px 8px; }
+.exoDetail h2 { clear: none; }
+.exoDetail h3 { padding: 10px 0 2px; }
+.exoDetail .exoLabel { width: 66px; }
+.exoDetail .displayBar { float: none; box-sizing: border-box; width: auto; height: 18px; margin: 0 0 4px; }
+.displayBarText { white-space: nowrap; }
+.hiveStatus { display: inline-block; padding: 0 6px; margin-bottom: 2px; border: 1px solid currentColor; font-weight: bold; line-height: 16px; }
+.hiveReason { clear: both; padding: 4px 0; line-height: 15px; font-size: 11px; }
+.hivePart { margin-bottom: 3px; line-height: 16px; }
+
+/* Materials and laws */
+.hiveSheet { flex: none; width: 24px; height: 24px; margin-right: 3px; background: center/24px no-repeat; image-rendering: pixelated; }
+.hiveCost { display: inline-flex; align-items: center; margin-right: 10px; white-space: nowrap; }
+.hiveMaterial { display: flex; align-items: center; height: 25px; }
+.hiveMaterial .link { float: none; margin: 0 0 0 2px; }
+.hiveMaterial b { width: 36px; text-align: right; margin-right: 8px; font-weight: normal; }
+.exoLeft .hiveLawPanel { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 60px; }
+.hiveLaws { font-size: 11px; line-height: 15px; overflow-y: auto; }
+.hiveLaws div { padding: 0 0 2px 16px; text-indent: -16px; }

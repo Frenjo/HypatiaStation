@@ -8,6 +8,7 @@
 	name = "hive silo"
 	desc = "A large tank full of neatly stacked sheets of metal."
 	icon_state = "hive_silo"
+	ui_desc = "Smelts our ore and stores our materials. We can build from them while this has power."
 
 	kit_cost = alist(/decl/material/steel = 15 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
 	part_types = list(/obj/item/stock_part/matter_bin, /obj/item/stock_part/micro_laser)
@@ -36,6 +37,13 @@
 		if(amount)
 			descriptions += get_material_text(material_type, amount)
 	. += SPAN_INFO("It contains [english_list(descriptions, "nothing")].")
+
+/obj/machinery/hive/silo/get_part_effect(part_type, rating)
+	switch(part_type)
+		if(/obj/item/stock_part/matter_bin)
+			return "Holds [100 * rating] of each material"
+		if(/obj/item/stock_part/micro_laser)
+			return rating > 1 ? "Ore gives [round((ore_yield - 1) * 100, 1)]% more" : "Ore gives the usual amount"
 
 /obj/machinery/hive/silo/attack_by(obj/item/I, mob/user)
 	if(user.a_intent != INTENT_HARM && hive?.insert_materials(I, user, src, is_working(), ore_yield))

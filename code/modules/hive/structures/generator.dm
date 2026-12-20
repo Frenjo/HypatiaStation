@@ -7,6 +7,7 @@
 	name = "hive generator"
 	desc = "A sturdy old generator. There's a hatch on the side for sheets of plasma."
 	icon_state = "pow_gen"
+	ui_desc = "Burns plasma to power whatever it's connected to. A hivebot has to carry it here, and you can drop some from our materials."
 
 	kit_cost = alist(/decl/material/steel = 20 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
 	part_types = list(/obj/item/stock_part/matter_bin, /obj/item/stock_part/micro_laser, /obj/item/stock_part/capacitor)
@@ -67,6 +68,35 @@
 			add_fuel(I, user)
 			return TRUE
 	return ..()
+
+/obj/machinery/hive/generator/get_ui_status()
+	if(!is_on)
+		return "Switched Off"
+	return is_working() ? "Running" : "No Fuel"
+
+/obj/machinery/hive/generator/get_ui_bars()
+	. = ..()
+	. += list(get_fuel_bar("Fuel", is_working() ? null : get_ui_status()))
+
+// Returns the data for a bar which shows our fuel, and how long it'll last unless it's given some other text.
+/obj/machinery/hive/generator/proc/get_fuel_bar(label, text = null)
+	RETURN_TYPE(/alist)
+
+	var/fuel = get_fuel()
+	var/max_fuel = fuel_tank.get_total_capacity() / (1 MATERIAL_SHEET)
+	if(isnull(text))
+		text = "[ceil((fuel * burn_time + burn_time_left) / (1 MINUTE))] minute\s left"
+	var/bar_class = fuel > 7 ? "good" : (fuel > 3 ? "average" : "bad")
+	return get_hive_bar(label, fuel / max_fuel * 100, text, "[fuel] / [max_fuel]", bar_class)
+
+/obj/machinery/hive/generator/get_part_effect(part_type, rating)
+	switch(part_type)
+		if(/obj/item/stock_part/matter_bin)
+			return "Holds [fuel_tank.get_total_capacity() / (1 MATERIAL_SHEET)] sheets"
+		if(/obj/item/stock_part/micro_laser)
+			return "Burns a sheet every [burn_time / (1 SECOND)] seconds"
+		if(/obj/item/stock_part/capacitor)
+			return get_speed_text("Refills power cells", rating)
 
 // Adds plasma from a stack of sheets, or a sheet snatcher.
 /obj/machinery/hive/generator/proc/add_fuel(obj/item/I, mob/user)

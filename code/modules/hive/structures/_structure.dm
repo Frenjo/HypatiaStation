@@ -18,6 +18,7 @@
 
 	var/alist/kit_cost = alist()
 	var/unpack_time = 20 SECONDS
+	var/ui_desc = null // How the mainframe's window describes this.
 	var/max_count = 1 // How many of these a hive can have.
 
 	var/max_health = 100
@@ -305,5 +306,62 @@
 	hive?.report_outsider(user, SPAN_WARNING("[user] has taken the power cell out of your [name]."))
 	update_icon()
 	return TRUE
+
+/*
+ * Our page in the mainframe's window, see mainframe_ui.dm.
+ */
+/obj/machinery/hive/proc/get_ui_data(mob/living/silicon/hive_mainframe/mainframe)
+	RETURN_TYPE(/alist)
+
+	return alist(
+		"id" = "\ref[src]",
+		"name" = name,
+		"desc" = ui_desc,
+		"icon" = get_icon_css(icon, icon_state),
+		"status" = get_ui_status(),
+		"built" = TRUE,
+		"working" = is_working(),
+		"bars" = get_ui_bars(),
+		"parts" = get_part_ui_data(),
+		"in_range" = hive.is_in_range(src),
+		"viewed" = mainframe.viewed_thing == src
+	)
+
+/obj/machinery/hive/proc/get_ui_status()
+	if(is_working())
+		return power_node.has_power ? "Running" : "On Power Cell"
+	return hive.has_running_generator() && !power_node.has_power ? "Disconnected" : "No Power"
+
+/obj/machinery/hive/proc/get_ui_bars()
+	RETURN_TYPE(/list)
+
+	. = list(get_hive_bar("Health", health / max_health * 100))
+	if(isnotnull(cell))
+		. += list(get_hive_bar("Power cell", cell.percent()))
+	else if(isnotnull(cell_type))
+		. += list(get_hive_bar("Power cell", 0, "No Power Cell"))
+
+/obj/machinery/hive/proc/get_part_ui_data()
+	RETURN_TYPE(/list)
+
+	. = list()
+	if(isnotnull(cell))
+		var/seconds = round(cell.maxcharge / HIVE_CELL_USE * 2) // Machinery processes every two seconds.
+		. += list(alist(
+			"name" = capitalize(cell.name),
+			"effect" = "Lasts [seconds < 60 ? "[seconds] second\s" : "[round(seconds / 60, 0.1)] minute\s"] without power"
+		))
+	for(var/part_type in part_types)
+		var/obj/item/stock_part/part = locate(part_type) in component_parts
+		if(isnotnull(part))
+			. += list(alist("name" = capitalize(part.name), "effect" = get_part_effect(part_type, part.rating)))
+
+// Returns a description of what one of our parts does.
+/obj/machinery/hive/proc/get_part_effect(part_type, rating)
+	return null
+
+// Returns a description of how quickly a part does something.
+/obj/machinery/hive/proc/get_speed_text(action, rating)
+	return rating > 1 ? "[action] [rating] times as fast" : "[action] at normal speed"
 
 #undef HIVE_CELL_USE

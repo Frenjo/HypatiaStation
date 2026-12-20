@@ -1656,6 +1656,7 @@
 #include "code\modules\hive\mainframe_hud.dm"
 #include "code\modules\hive\mainframe_life.dm"
 #include "code\modules\hive\mainframe_materials.dm"
+#include "code\modules\hive\mainframe_ui.dm"
 #include "code\modules\hive\power\conduit.dm"
 #include "code\modules\hive\power\grid.dm"
 #include "code\modules\hive\structures\_structure.dm"

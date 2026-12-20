@@ -1,0 +1,116 @@
+<!--
+Title: Hive Mainframe
+Used In File(s): \code\modules\hive\mainframe_ui.dm
+ -->
+{{:~hivebotMode()}}
+<div class="fabColumns">
+	<div class="exoLeft">
+		<div class="fabPanel">
+			<div class="exoHead"><h3>Mainframe</h3>{{if viewing}}{{:~link('Stop Viewing', 'home', {'stop_viewing' : 1})}}{{/if}}</div>
+			<div class="exoTop">
+				<div class="exoView" style="{{:icon}}"></div>
+				<div class="exoBars">
+					{{for bars}}
+						<div class="fabMuted">{{:label}}</div>
+						{{:~displayBar(percent, 0, 100, bar_class, text + (amount ? '<span class="exoAmount">' + amount + '</span>' : ''))}}
+					{{/for}}
+				</div>
+			</div>
+		</div>
+		<div class="fabPanel">
+			<div class="exoHead"><h3>Materials</h3><span class="fabMuted">Holds {{:capacity}} of each</span></div>
+			{{for materials}}
+				<div class="hiveMaterial">
+					<div class="hiveSheet" style="{{:icon}}"></div><div class="exoValue {{:sheets ? '' : 'fabMuted'}}">{{:name}}</div><b>{{:sheets}}</b>
+					{{:~link('Drop 5', null, {'drop' : id, 'amount' : 5}, sheets ? null : 'disabled')}}{{:~link('All', null, {'drop' : id}, sheets ? null : 'disabled')}}
+				</div>
+			{{/for}}
+		</div>
+		<div class="fabPanel hiveLawPanel">
+			<h3>Laws</h3>
+			<div class="hiveLaws" data-scroll="laws">{{for laws}}<div>{{:number}}. {{:text}}</div>{{/for}}</div>
+		</div>
+	</div>
+	<div class="exoRight">
+		{{if notice}}<div class="notice">{{:notice}}</div>{{/if}}
+		<div class="hiveTabs">
+			{{:~link('Hivebots', null, {'tab' : 'hivebots'}, null, tab == 'hivebots' ? 'selected' : '')}}
+			{{:~link('Base', null, {'tab' : 'base'}, null, tab == 'base' ? 'selected' : '')}}
+		</div>
+		<div class="fabPanel hivePage">
+			{{if tab == 'hivebots'}}
+				<div class="exoHead"><h3>Hivebots</h3><span class="fabMuted">{{:hivebots.length}} active</span></div>
+				<div class="exoBody">
+					<div class="exoList" data-scroll="hivebots">
+						{{for hivebots}}
+							{{:~link('<div class="fabIcon" style="' + icon + '"></div><b>' + name + '<small>' + model + '</small></b><i>' + health + '</i>', null, {'pick_hivebot' : id}, null, 'exoItem' + (picked ? ' viewed' : ''))}}
+						{{/for}}
+						{{if assembling}}<div class="exoEmpty fabMuted">Assembling a hivebot<br>{{:assembling}}</div>{{/if}}
+					</div>
+					<div class="exoDetail" data-scroll="hivebot">
+						{{if hivebot}}
+							<div class="exoView" style="{{:hivebot.icon}}"></div>
+							<h2>{{:hivebot.name}}</h2>
+							<div class="exoRow"><div class="exoLabel fabMuted">Model</div><div class="exoValue">{{:hivebot.model}}</div></div>
+							<div class="exoRow"><div class="exoLabel fabMuted">Location</div><div class="exoValue">{{:hivebot.place}}</div></div>
+							<div style="clear: both"></div>
+							{{for hivebot.bars}}
+								<div class="fabMuted">{{:label}}</div>
+								{{:~displayBar(percent, 0, 100, bar_class, text + (amount ? '<span class="exoAmount">' + amount + '</span>' : ''))}}
+							{{/for}}
+							<div class="fabButtons">
+								{{:~link('Take Control', 'play', {'control' : hivebot.id}, hivebot.problem ? 'disabled' : null)}}
+								{{if hivebot.viewed}}
+									{{:~link('Viewing', 'video', {'stop_viewing' : 1}, null, 'selected')}}
+								{{else}}
+									{{:~link('View', 'video', {'view' : hivebot.id}, hivebot.in_range ? null : 'disabled')}}
+								{{/if}}
+							</div>
+							{{if hivebot.problem}}<div class="hiveReason fabMuted">{{:hivebot.problem}}</div>{{/if}}
+							<h3>Cover</h3>
+							<div class="fabButtons">{{:~link(hivebot.locked ? 'Unlock Cover' : 'Lock Cover', hivebot.locked ? 'unlocked' : 'locked', {'cover' : hivebot.id}, hivebot.cover_problem ? 'disabled' : null)}}</div>
+							<div class="hiveReason fabMuted">{{:hivebot.cover_problem || 'It has to be unlocked before anybody can open it and reach the power cell.'}}</div>
+						{{else}}
+							<div class="fabMuted">We don't have any hivebots.</div>
+						{{/if}}
+					</div>
+				</div>
+			{{else}}
+				<div class="exoHead"><h3>Base</h3><span class="fabMuted">{{:base_power}}</span></div>
+				<div class="exoBody">
+					<div class="exoList" data-scroll="base">
+						{{for structures}}
+							{{:~link('<div class="fabIcon" style="' + icon + '"></div><b class="hiveName">' + name + '<small>' + status + '</small></b>', null, {'pick_structure' : id}, null, 'exoItem' + (picked ? ' viewed' : '') + (built ? '' : ' hiveDim'))}}
+						{{/for}}
+					</div>
+					<div class="exoDetail" data-scroll="structure">
+						<div class="exoView" style="{{:structure.icon}}"></div>
+						<h2 class="hiveName">{{:structure.name}}</h2>
+						<div class="fabDesc">{{:structure.desc}}</div>
+						<div class="hiveStatus {{:structure.built && !structure.working ? 'exoBad' : ''}}">{{:structure.status}}</div>
+						<div style="clear: both"></div>
+						{{if structure.built}}
+							{{for structure.bars}}
+								<div class="fabMuted">{{:label}}</div>
+								{{:~displayBar(percent, 0, 100, bar_class, text + (amount ? '<span class="exoAmount">' + amount + '</span>' : ''))}}
+							{{/for}}
+							<div class="fabButtons">
+								{{if structure.viewed}}
+									{{:~link('Viewing', 'video', {'stop_viewing' : 1}, null, 'selected')}}
+								{{else}}
+									{{:~link('View', 'video', {'view' : structure.id}, structure.in_range ? null : 'disabled')}}
+								{{/if}}
+							</div>
+							<h3>Parts</h3>
+							{{for structure.parts}}<div class="hivePart">{{:name}}<div class="fabMuted">{{:effect}}</div></div>{{/for}}
+						{{else}}
+							<h3>Cost</h3>
+							{{for structure.cost}}<span class="hiveCost {{:enough ? '' : 'fabMissing'}}"><span class="hiveSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
+							<div class="fabButtons">{{:~link('Make Kit', 'suitcase', {'make_kit' : structure.type}, structure.affordable ? null : 'disabled')}}</div>
+						{{/if}}
+					</div>
+				</div>
+			{{/if}}
+		</div>
+	</div>
+</div>

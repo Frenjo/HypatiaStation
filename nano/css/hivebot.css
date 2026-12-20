@@ -1,0 +1,50 @@
+/*
+ * The hivebot theme, for any window which belongs to the hive. Its colours come from the basic hivebot.
+ * Add this after the standard stylesheets, then call hivebotMode() in the window's template.
+ */
+body.hivebot { background: #1d1e18 url(uiBackground-Hivebot.png) 50% 0 repeat-x; }
+
+.hivebot #uiTitle { color: #c9c92e; }
+.hivebot #uiTitleFluff { top: 0; height: 30px; background-image: url(uiTitleFluff-Hivebot.png); }
+.hivebot hr { background-color: #626200; }
+.hivebot h1, .hivebot h2, .hivebot h3, .hivebot h4 { color: #b5b51c; }
+.hivebot .good, .hivebot .exoGood { color: #b8b82a; }
+.hivebot .average, .hivebot .fabMissing { color: #e08a5a; }
+.hivebot .bad, .hivebot .exoBad { color: #e06a6a; }
+.hivebot .highlight, .hivebot .fabMuted, .hivebot .fabDesc, .hivebot .statusLabel { color: #a5a595; }
+.hivebot .itemLabel, .hivebot .itemLabelNarrow, .hivebot .itemLabelWide { color: #a5a595; }
+
+/* The hivebot's outline, in the middle of the window. It only lightens what's darker than it, so text and buttons stay the same. */
+.hivebot::after { content: ""; position: fixed; top: 30px; right: 0; bottom: 0; left: 0; background: url(uiHivebot.png) center/448px no-repeat; image-rendering: pixelated; mix-blend-mode: lighten; pointer-events: none; }
+
+/* Panels */
+.hivebot .fabPanel, .hivebot .fabCards, .hivebot .block, .hivebot .statusDisplay, .hivebot .itemGroup { background: rgba(8, 9, 6, .72); border-color: #626200; }
+.hivebot .notice { background: #9c3434; color: #ffffff; font-style: normal; }
+
+/* Buttons */
+.hivebot .link { background: #45463b; border-color: #1a1b15; color: #f0f0e4; }
+.hivebot .link.linkActive:hover { background: #5d5e4e; }
+.hivebot .link.selected { background: #7d7d00; }
+.hivebot .link.selected.linkActive:hover { background: #949400; }
+.hivebot .link.disabled { background: #2b2c26; border-color: #3a3b32; color: #8a8b7c; }
+.hivebot .link.redButton { background: #9c3434; }
+.hivebot .link.redButton.linkActive:hover { background: #bc5858; }
+
+/* Bars */
+.hivebot .displayBarText { color: #ffffff; font-weight: normal; }
+.hivebot .displayBar { border-color: #55564a; }
+.hivebot .displayBarFill, .hivebot .displayBarFill.good { background: #626200; }
+.hivebot .displayBarFill.average { background: #a35a12; }
+.hivebot .displayBarFill.bad { background: #9c2b2b; }
+
+/* Lists with details, from exosuit.css */
+.hivebot .link.exoItem { border-color: #5f604f; background: #2d2e27; }
+.hivebot .link.exoItem.linkActive:hover { background: #3c3d33; }
+.hivebot .link.exoItem.viewed, .hivebot .link.exoItem.viewed:hover { background: #55560f; border-color: #a4a400; }
+.hivebot .exoItem small { color: #bdbda9; }
+.hivebot .exoView { border-color: #626200; background-color: #191a16; }
+.hivebot .exoDetail, .hivebot .fabBuild { border-color: #35362c; }
+.hivebot .exoEmpty { border-color: #626200; }
+
+.hivebot [data-scroll]::-webkit-scrollbar-track { background: #191a16; }
+.hivebot [data-scroll]::-webkit-scrollbar-thumb { background: #626200; }

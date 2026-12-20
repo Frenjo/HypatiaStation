@@ -7,6 +7,7 @@
 	name = "hive recharger"
 	desc = "An old recharging station. It looks like it was made for something smaller than a cyborg."
 	icon_state = "hive_recharger"
+	ui_desc = "Recharges whoever is inside."
 
 	kit_cost = alist(/decl/material/steel = 15 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
 	part_types = list(/obj/item/stock_part/capacitor, /obj/item/stock_part/manipulator) // TODO: The manipulator repairs them with Self-Repair.
@@ -41,6 +42,23 @@
 	. = ..()
 	if(isnotnull(occupant))
 		. += SPAN_INFO("[occupant] is inside, with its power cell at [round(occupant.cell?.percent())]%.")
+
+/obj/machinery/hive/recharger/get_ui_status()
+	if(!is_working())
+		return ..()
+	return isnotnull(occupant) ? "In Use" : "Empty"
+
+/obj/machinery/hive/recharger/get_ui_bars()
+	. = ..()
+	if(isnotnull(occupant?.cell))
+		. += list(get_hive_bar("[occupant]'s power cell", occupant.cell.percent()))
+
+/obj/machinery/hive/recharger/get_part_effect(part_type, rating)
+	switch(part_type)
+		if(/obj/item/stock_part/capacitor)
+			return get_speed_text("Recharges", rating)
+		if(/obj/item/stock_part/manipulator)
+			return "Not in use yet"
 
 /obj/machinery/hive/recharger/allow_drop()
 	return FALSE

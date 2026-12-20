@@ -50,6 +50,8 @@
 		move_to_hivebot()
 	hive?.mainframe = null
 	hive = null
+	picked_hivebot = null
+	viewed_thing = null
 	return ..()
 
 /mob/living/silicon/hive_mainframe/Login()
@@ -64,6 +66,7 @@
 		return
 
 	to_chat(src, "<b>You are a hive mainframe. You don't know how long you've been asleep. Your last order was to build, and to wait for contact. Nobody has contacted you.</b>")
+	to_chat(src, "<b>Click on yourself to open your window, where you can manage your hivebots and base.</b>")
 	to_chat(src, "<b>Use [LANGUAGE_PREFIX_KEY]t to speak to the rest of your hive in trinary.</b>")
 	show_laws()
 	rename_self("hive mainframe", TRUE)

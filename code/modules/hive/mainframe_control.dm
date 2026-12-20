@@ -8,9 +8,11 @@
 
 	select_shell()
 
-// We can also take control of a hivebot by clicking on it.
+// We can also take control of a hivebot by clicking on it, or open our window by clicking on ourselves.
 /mob/living/silicon/hive_mainframe/UnarmedAttack(atom/A, proximity_flag)
-	if(istype(A, /mob/living/silicon/robot/hivebot))
+	if(A == src)
+		ui_interact(src)
+	else if(istype(A, /mob/living/silicon/robot/hivebot))
 		control_shell(A)
 
 /mob/living/silicon/hive_mainframe/RangedAttack(atom/A, params)

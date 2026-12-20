@@ -58,6 +58,24 @@
 	if(structure.hive == src)
 		structure.hive = null
 
+// Returns one of our structures, or null if we haven't built any of that type.
+/datum/hive/proc/get_structure(structure_type)
+	RETURN_TYPE(/obj/machinery/hive)
+
+	for_no_type_check(var/obj/machinery/hive/structure, structures)
+		if(istype(structure, structure_type))
+			return structure
+	return null
+
+// Returns a short description of what our structures are running from.
+/datum/hive/proc/get_power_status()
+	if(has_running_generator())
+		return "Powered"
+	for_no_type_check(var/obj/machinery/hive/structure, structures)
+		if(structure.is_working())
+			return "On Power Cells"
+	return "No Power"
+
 // Returns TRUE if we haven't reached the limit for a type of structure.
 /datum/hive/proc/can_have_more(obj/machinery/hive/structure_type)
 	var/count = 0
