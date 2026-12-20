@@ -520,7 +520,7 @@
 	//if((MUTATION_CLUMSY in user.mutations) && prob(50))
 	//	M = user
 		/*
-		M << "\red You stab yourself in the eye."
+		to_chat(M, "\red You stab yourself in the eye.")
 		M.sdisabilities |= BLIND
 		M.weakened += 4
 		M.adjustBruteLoss(10)

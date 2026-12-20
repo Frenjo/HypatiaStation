@@ -69,14 +69,14 @@
 					if(length(S.contents) < S.capacity)
 						S.contents += G
 					else
-						user << "\blue The plant bag is full."
+						to_chat(user, "\blue The plant bag is full.")
 						return
-			user << "\blue You pick up all the plants and seeds."
+			to_chat(user, "\blue You pick up all the plants and seeds.")
 		else
 			if(length(S.contents) < S.capacity)
 				S.contents += src;
 			else
-				user << "\blue The plant bag is full."*/
+				to_chat(user, "\blue The plant bag is full.")*/
 
 /*/obj/item/seeds/attackby(var/obj/item/O, var/mob/user)
 	if (istype(O, /obj/item/bag/plants))
@@ -87,14 +87,14 @@
 					if(length(S.contents) < S.capacity)
 						S.contents += G
 					else
-						user << "\blue The plant bag is full."
+						to_chat(user, "\blue The plant bag is full.")
 						return
-			user << "\blue You pick up all the plants and seeds."
+			to_chat(user, "\blue You pick up all the plants and seeds.")
 		else
 			if(length(S.contents) < S.capacity)
 				S.contents += src;
 			else
-				user << "\blue The plant bag is full."
+				to_chat(user, "\blue The plant bag is full.")
 	return*/
 
 /obj/item/grown/attack_tool(obj/item/tool, mob/user)

@@ -136,7 +136,7 @@
 		if(client.prefs.species != /decl/species/human)
 			var/decl/species/chosen_species = GET_DECL_INSTANCE(client.prefs.species)
 			if(!is_alien_whitelisted(src, chosen_species.name) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
-				src << alert("You are currently not whitelisted to play [chosen_species.name].")
+				alert(src, "You are currently not whitelisted to play [chosen_species.name].")
 				return
 
 		late_join_choices_panel()
@@ -151,7 +151,7 @@
 
 		var/decl/species/chosen_species = GET_DECL_INSTANCE(client.prefs.species)
 		if(!is_alien_whitelisted(src, chosen_species.name) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
-			src << alert("You are currently not whitelisted to play [chosen_species.name].")
+			alert(src, "You are currently not whitelisted to play [chosen_species.name].")
 			return 0
 
 		attempt_late_spawn(topic.get("SelectedJob"), client.prefs.spawnpoint)
@@ -267,7 +267,7 @@
 		to_chat(usr, SPAN_INFO("There is an administrative lock on entering the game!"))
 		return 0
 	if(!is_job_available(rank))
-		src << alert("[rank] is not available. Please try another.")
+		alert(src, "[rank] is not available. Please try another.")
 		return 0
 
 	spawning = TRUE

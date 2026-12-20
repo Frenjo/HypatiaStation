@@ -161,12 +161,12 @@
 			src.anchored = FALSE
 			disconnect_from_network()
 		else
-			user << "\red Once bolted and linked to a shielding unit it the [src.name] is unable to be moved!"
+			to_chat(user, "\red Once bolted and linked to a shielding unit it the [src.name] is unable to be moved!")
 		return
 
 	if(istype(W, /obj/item/am_containment))
 		if(fueljar)
-			user << "\red There is already a [fueljar] inside!"
+			to_chat(user, "\red There is already a [fueljar] inside!")
 			return
 		fueljar = W
 		W.forceMove(src)

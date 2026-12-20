@@ -312,7 +312,7 @@
 						ME.Uses--
 						if(ME.Uses <= 0) // give the notification that the slime core is dead
 							for(var/mob/M in viewers(4, GET_TURF(my_atom)))
-								M << "\blue [icon2html(my_atom, M)] The innards begin to boil!"
+								to_chat(M, "\blue [icon2html(my_atom, M)] The innards begin to boil!")
 				*/
 
 					if(istype(my_atom, /obj/item/slime_extract))

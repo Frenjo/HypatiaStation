@@ -187,7 +187,7 @@
 
 	if(!protected)
 		playsound(loc, "sparks", 75, 1, -1)
-		user << "<font color='red'>You try to touch the controls but you get zapped. There must be a short circuit somewhere.</font>"
+		to_chat(user, "<font color='red'>You try to touch the controls but you get zapped. There must be a short circuit somewhere.</font>")
 		return*/
 	else //welp, the guy is protected, we can continue
 		if(issuperUV)
@@ -212,7 +212,7 @@
 
 	if(!protected)
 		playsound(loc, "sparks", 75, 1, -1)
-		user << "<font color='red'>You try to touch the controls but you get zapped. There must be a short circuit somewhere.</font>"
+		to_chat(user, "<font color='red'>You try to touch the controls but you get zapped. There must be a short circuit somewhere.</font>")
 		return*/
 	else
 		to_chat(user, "You push the button. The coloured LED next to it changes.")
@@ -337,10 +337,10 @@
 			if(occupant)
 				if(issuperUV)
 					occupant.take_organ_damage(0,40)
-					user << "Test. You gave him 40 damage"
+					to_chat(user, "Test. You gave him 40 damage")
 				else
 					occupant.take_organ_damage(0,8)
-					user << "Test. You gave him 8 damage"
+					to_chat(user, "Test. You gave him 8 damage")
 	return*/
 
 /obj/machinery/suit_storage_unit/proc/cycletimeleft()

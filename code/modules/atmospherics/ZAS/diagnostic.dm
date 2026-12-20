@@ -104,34 +104,34 @@
 		for(var/turf/space/S in unsimulated_tiles)
 			current_zone_images.Add(image('icons/misc/debug_space.dmi', S, null, TURF_LAYER))
 
-		client << "<u>Zone Air Contents</u>"
-		client << "Oxygen: [air.oxygen]"
-		client << "Nitrogen: [air.nitrogen]"
-		client << "Plasma: [air.toxins]"
-		client << "Carbon Dioxide: [air.carbon_dioxide]"
-		client << "Temperature: [air.temperature] K"
-		client << "Heat Energy: [air.temperature * air.heat_capacity()] J"
-		client << "Pressure: [air.return_pressure()] KPa"
-		client << ""
-		client << "Space Tiles: [length(unsimulated_tiles)]"
-		client << "Movable Objects: [length(movables())]"
-		client << "<u>Connections: [length(connections)]</u>"
+		to_chat(client, "<u>Zone Air Contents</u>")
+		to_chat(client, "Oxygen: [air.oxygen]")
+		to_chat(client, "Nitrogen: [air.nitrogen]")
+		to_chat(client, "Plasma: [air.toxins]")
+		to_chat(client, "Carbon Dioxide: [air.carbon_dioxide]")
+		to_chat(client, "Temperature: [air.temperature] K")
+		to_chat(client, "Heat Energy: [air.temperature * air.heat_capacity()] J")
+		to_chat(client, "Pressure: [air.return_pressure()] KPa")
+		to_chat(client, "")
+		to_chat(client, "Space Tiles: [length(unsimulated_tiles)]")
+		to_chat(client, "Movable Objects: [length(movables())]")
+		to_chat(client, "<u>Connections: [length(connections)]</u>")
 
 		for(var/connection/C in connections)
-			client << "\ref[C] [C.A] --> [C.B] [(C.indirect?"Open":"Closed")]"
+			to_chat(client, "\ref[C] [C.A] --> [C.B] [(C.indirect?"Open":"Closed")]")
 			current_zone_images.Add(image('icons/misc/debug_connect.dmi', C.A, null, TURF_LAYER))
 			current_zone_images.Add(image('icons/misc/debug_connect.dmi', C.B, null, TURF_LAYER))
 
-		client << "Connected Zones:"
+		to_chat(client, "Connected Zones:")
 		for(var/zone/zone in connected_zones)
-			client << "\ref[zone] [zone] - [connected_zones[zone]] (Connected)"
+			to_chat(client, "\ref[zone] [zone] - [connected_zones[zone]] (Connected)")
 
 		for(var/zone/zone in closed_connection_zones)
-			client << "\ref[zone] [zone] - [closed_connection_zones[zone]] (Unconnected)"
+			to_chat(client, "\ref[zone] [zone] - [closed_connection_zones[zone]] (Unconnected)")
 
 		for(var/C in connections)
 			if(!istype(C,/connection))
-				client << "[C] (Not Connection!)"
+				to_chat(client, "[C] (Not Connection!)")
 
 		if(!client.zone_debug_images)
 			client.zone_debug_images = list()
@@ -149,7 +149,7 @@
 		for(var/zone/Z in air_master.zones)
 			if(Z.air == air && Z != src)
 				var/turf/zloc = pick(Z.contents)
-				client << "\red Illegal air datum shared by: [zloc.loc.name]"*/
+				to_chat(client, "\red Illegal air datum shared by: [zloc.loc.name]")*/
 
 
 /*client/proc/TestZASRebuild()
@@ -158,7 +158,7 @@
 //	var/turf/turf = GET_TURF(mob)
 	var/zone/current_zone = mob.loc:zone
 	if(!current_zone)
-		src << "There is no zone there!"
+		to_chat(src, "There is no zone there!")
 		return
 
 	var/list/current_adjacents = list()
@@ -226,7 +226,7 @@
 	//lazy but fast
 	final_arrangement.Remove(null)
 
-	src << "There are [length(final_arrangement)] unique segments."
+	to_chat(src, "There are [length(final_arrangement)] unique segments.")
 
 	for(var/turf/current in turfs)
 		current.remove_overlay(overlays)

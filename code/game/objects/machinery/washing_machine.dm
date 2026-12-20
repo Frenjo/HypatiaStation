@@ -196,7 +196,7 @@
 /obj/machinery/washing_machine/attackby(obj/item/W, mob/user)
 	/*if(isscrewdriver(W))
 		panel = !panel
-		user << "\blue you [panel ? "open" : "close"] the [src]'s maintenance panel"*/
+		to_chat(user, "\blue you [panel ? "open" : "close"] the [src]'s maintenance panel")*/
 	if(istype(W, /obj/item/toy/crayon) ||istype(W, /obj/item/stamp))
 		if(state in list(1, 3, 6))
 			if(!crayon)

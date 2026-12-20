@@ -53,11 +53,11 @@
 		if(!src.locked)
 			if(src.active==1)
 				src.active = 0
-				user << "You turn off the [src]."
+				to_chat(user, "You turn off the [src].")
 				src.use_power = 1
 			else
 				src.active = 1
-				user << "You turn on the [src]."
+				to_chat(user, "You turn on the [src].")
 				src.shot_number = 0
 				src.fire_delay = 100
 				src.use_power = 2
@@ -65,7 +65,7 @@
 		else
 			FEEDBACK_CONTROLS_LOCKED(user)
 	else
-		user << "\red The [src] needs to be firmly secured to the floor first."
+		to_chat(user, "\red The [src] needs to be firmly secured to the floor first.")
 		return 1*/
 
 /obj/machinery/zero_point_emitter/emp_act(severity)//Emitters are hardened but still might have issues

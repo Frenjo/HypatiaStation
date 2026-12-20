@@ -47,7 +47,7 @@
 /*/mob/living/simple/crab/attackby(var/obj/item/O, var/mob/user)
 	if(iswirecutter(O))
 		if(prob(50))
-			user << "\red \b This kills the crab."
+			to_chat(user, "\red \b This kills the crab.")
 			health -= 20
 			Die()
 		else
@@ -94,14 +94,14 @@
 					inventory_head.forceMove(loc)
 					inventory_head = null
 				else
-					usr << "\red There is nothing to remove from its [remove_from]."
+					to_chat(usr, "\red There is nothing to remove from its [remove_from].")
 					return
 			if("mask")
 				if(inventory_mask)
 					inventory_mask.forceMove(loc)
 					inventory_mask = null
 				else
-					usr << "\red There is nothing to remove from its [remove_from]."
+					to_chat(usr, "\red There is nothing to remove from its [remove_from].")
 					return
 
 		//show_inv(usr) //Commented out because changing Ian's  name and then calling up his inventory opens a new inventory...which is annoying.
@@ -112,12 +112,12 @@
 			return
 		var/add_to = href_list["add_inv"]
 		if(!usr.get_active_hand())
-			usr << "\red You have nothing in your hand to put on its [add_to]."
+			to_chat(usr, "\red You have nothing in your hand to put on its [add_to].")
 			return
 		switch(add_to)
 			if("head")
 				if(inventory_head)
-					usr << "\red It's is already wearing something."
+					to_chat(usr, "\red It's is already wearing something.")
 					return
 				else
 					var/obj/item/item_to_add = usr.get_active_hand()
@@ -159,7 +159,7 @@
 					)
 
 					if( ! ( item_to_add.type in allowed_types ) )
-						usr << "\red It doesn't seem too keen on wearing that item."
+						to_chat(usr, "\red It doesn't seem too keen on wearing that item.")
 						return
 
 					usr.drop_item()
@@ -222,7 +222,7 @@
 
 			if("mask")
 				if(inventory_mask)
-					usr << "\red It's already wearing something."
+					to_chat(usr, "\red It's already wearing something.")
 					return
 				else
 					var/obj/item/item_to_add = usr.get_active_hand()
@@ -238,7 +238,7 @@
 					)
 
 					if( ! ( item_to_add.type in allowed_types ) )
-						usr << "\red This object won't fit."
+						to_chat(usr, "\red This object won't fit.")
 						return
 
 					usr.drop_item()

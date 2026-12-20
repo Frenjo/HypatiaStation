@@ -28,7 +28,7 @@
 	/* //BoH+BoH=Singularity, commented out.
 	if(istype(I, /obj/item/backpack/holding) && !I.crit_fail)
 		investigate_log("has become a singularity. Caused by [user.key]","singulo")
-		user << "\red The bluespace interfaces of the two devices catastrophically malfunction!"
+		to_chat(user, "\red The bluespace interfaces of the two devices catastrophically malfunction!")
 		del(I)
 		var/obj/machinery/singularity/singulo = new /obj/machinery/singularity(GET_TURF(src))
 		singulo.energy = 300 //should make it a bit bigger~

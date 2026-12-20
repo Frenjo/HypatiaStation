@@ -46,12 +46,12 @@
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
 	if(!chaplain)
-		user << "\red The book sizzles in your hands."
+		to_chat(user, "\red The book sizzles in your hands.")
 		user.take_organ_damage(0,10)
 		return
 
 	if ((MUTATION_CLUMSY in user.mutations) && prob(50))
-		user << "\red The [src] slips out of your hand and hits your head."
+		to_chat(user, "\red The [src] slips out of your hand and hits your head.")
 		user.take_organ_damage(10)
 		user.Paralyse(20)
 		return
@@ -61,22 +61,22 @@
 
 	if (M.stat !=2)
 		if(M.mind && (M.mind.assigned_role == "Chaplain"))
-			user << "\red You can't heal yourself!"
+			to_chat(user, "\red You can't heal yourself!")
 			return
 		/*if((M.mind in ticker.mode.cult) && (prob(20)))
-			M << "\red The power of [src.deity_name] clears your mind of heresy!"
-			user << "\red You see how [M]'s eyes become clear, the cult no longer holds control over him!"
+			to_chat(M, "\red The power of [src.deity_name] clears your mind of heresy!")
+			to_chat(user, "\red You see how [M]'s eyes become clear, the cult no longer holds control over him!")
 			ticker.mode.remove_cultist(M.mind)*/
 		if(ishuman(M) && prob(60))
 			bless(M)
 			for(var/mob/O in viewers(M, null))
 				O.show_message(text("\red <B>[] heals [] with the power of [src.deity_name]!</B>", user, M), 1)
-			M << "\red May the power of [src.deity_name] compel you to be healed!"
+			to_chat(M, "\red May the power of [src.deity_name] compel you to be healed!")
 			playsound(src.loc, "punch", 25, 1, -1)
 		else
 			if(ishuman(M) && !istype(M:head, /obj/item/clothing/head/helmet))
 				M.adjustBrainLoss(10)
-				M << "\red You feel dumber."
+				to_chat(M, "\red You feel dumber.")
 			for(var/mob/O in viewers(M, null))
 				O.show_message(text("\red <B>[] beats [] over the head with []!</B>", user, M, src), 1)
 			playsound(src.loc, "punch", 25, 1, -1)
@@ -90,7 +90,7 @@
 	if(!proximity)
 		return
 /*	if (isfloorturf(A))
-		user << "\blue You hit the floor with the bible."
+		to_chat(user, "\blue You hit the floor with the bible.")
 		if(user.mind && (user.mind.assigned_role == "Chaplain"))
 			call(/obj/effect/rune/proc/revealrunes)(src)*/
 	if(istype(user.mind?.assigned_job, /datum/job/chaplain))

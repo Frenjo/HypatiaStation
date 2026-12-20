@@ -240,7 +240,7 @@
 				/*
 				// I don't even know what flag this was supposed to be checking?? Were they checking NO_BLUDGEON but for the wrong reason?
 				if(istype(H, /obj/item/clothing/head) && H.flags & 8 && prob(80))
-					H << "\red The helmet protects you from being hit hard in the head!"
+					to_chat(H, "\red The helmet protects you from being hit hard in the head!")
 					return
 				*/
 				var/time = rand(2, 6)
@@ -479,7 +479,7 @@
 /*/obj/item/tray/attackby(obj/item/W, mob/user)
 	if(istype(W,/obj/item/kitchen/utensil/fork))
 		if (W.icon_state == "forkloaded")
-			user << "\red You already have omelette on your fork."
+			to_chat(user, "\red You already have omelette on your fork.")
 			return
 		W.icon = 'icons/obj/kitchen.dmi'
 		W.icon_state = "forkloaded"

@@ -527,7 +527,7 @@
 						if(M.health >= -100 && M.health <= 0)
 							M.crit_op_stage = 0.0
 				if (method==INGEST)
-					usr << "Well, that was stupid."
+					to_chat(usr, "Well, that was stupid.")
 					M.adjustToxLoss(3)
 				return
 			on_mob_life(var/mob/living/M)

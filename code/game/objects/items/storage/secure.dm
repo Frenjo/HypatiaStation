@@ -173,7 +173,7 @@
 	//I consider this worthless but it isn't my code so whatever.  Remove or uncomment.
 	/*attack(mob/M, mob/living/user)
 		if ((MUTATION_CLUMSY in user.mutations) && prob(50))
-			user << "\red The [src] slips out of your hand and hits your head."
+			to_chat(user, "\red The [src] slips out of your hand and hits your head.")
 			user.take_organ_damage(10)
 			user.Paralyse(2)
 			return
@@ -190,7 +190,7 @@
 				if (H.stat < 2 && H.health < 50 && prob(90))
 				// ******* Check
 					if (istype(H, /obj/item/clothing/head) && H.flags & 8 && prob(80))
-						H << "\red The helmet protects you from being hit hard in the head!"
+						to_chat(H, "\red The helmet protects you from being hit hard in the head!")
 						return
 					var/time = rand(2, 6)
 					if (prob(75))
@@ -201,7 +201,7 @@
 					for(var/mob/O in viewers(H, null))
 						O.show_message(text("\red <B>[] has been knocked unconscious!</B>", H), 1, "\red You hear someone fall.", 2)
 				else
-					H << text("\red [] tried to knock you unconcious!",user)
+					to_chat(H, text("\red [] tried to knock you unconcious!",user))
 					H.eye_blurry += 3
 
 		return*/

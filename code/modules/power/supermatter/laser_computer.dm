@@ -119,7 +119,7 @@
 		if(laser.state == 2)
 			laser.active = !laser.active
 		else
-			usr << "\red NOTICE: Laser unsecured!"
+			to_chat(usr, "\red NOTICE: Laser unsecured!")
 
 		src.updateDialog()
 	else if( href_list["freq"] )
