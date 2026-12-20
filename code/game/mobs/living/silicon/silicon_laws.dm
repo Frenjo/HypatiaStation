@@ -41,6 +41,13 @@
 	laws_sanity_check()
 	laws.clear_ion_laws()
 
+// Returns how many inherent and supplied laws we have, which are the ones that are numbered from 1.
+/mob/living/silicon/proc/get_numbered_law_count()
+	. = 0
+	for(var/law in laws.inherent + laws.supplied)
+		if(length(law))
+			.++
+
 // Returns "Yes" if a law should be stated or "No" if it shouldn't. Any laws which are new to the list are given the default.
 /mob/living/silicon/proc/get_law_check(list/check_list, index, default = "Yes")
 	if(length(check_list) < index)

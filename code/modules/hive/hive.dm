@@ -124,7 +124,7 @@
 	var/obj/machinery/hive/relay/relay = get_online_relay()
 	return relay?.can_reach_level(place.z)
 
-// Returns the closest hivebot that nobody's using, or null if there aren't any.
+// Returns the closest hivebot that nobody's using, or null if there aren't any. Any with power come first, as one without can't move.
 /datum/hive/proc/get_nearest_empty_hivebot(atom/location)
 	RETURN_TYPE(/mob/living/silicon/robot/hivebot)
 
@@ -137,6 +137,8 @@
 		var/distance = get_dist(start, place)
 		if(start?.z != place?.z) // Anything on our own level is closer.
 			distance += world.maxx + world.maxy
+		if(!hivebot.has_power)
+			distance += (world.maxx + world.maxy) * 2
 		if(distance < nearest_distance)
 			nearest_distance = distance
 			. = hivebot

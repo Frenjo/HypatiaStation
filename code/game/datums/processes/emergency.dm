@@ -160,8 +160,6 @@ PROCESS_DEF(emergency)
 	for(var/obj/item/circuitboard/communications/board in GLOBL.movable_atom_list)
 		if(board == ignored)
 			continue
-		if(!isturf(board.loc) && !istype(board.loc, /obj/structure/computerframe) && isnull(board.get_containing_storage()))
-			continue
 		var/turf/location = GET_TURF(board)
 		if(isnotnull(location) && isnotadminlevel(location.z))
 			return TRUE
