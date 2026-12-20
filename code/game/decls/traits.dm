@@ -29,5 +29,15 @@
 // Stops a mob from being damaged.
 /decl/trait/godmode
 
+// Lets a human wear an ID, a belt and things in their pockets without a uniform.
+/decl/trait/no_uniform_needed
+
+/decl/trait/no_uniform_needed/on_loss(mob/target)
+	if(!ishuman(target))
+		return
+	var/mob/living/carbon/human/human_target = target
+	if(!human_target.has_uniform_slots())
+		human_target.drop_uniform_slots()
+
 // The mob is too small to open doors by walking into them, or to reach a door's wires.
 /decl/trait/small

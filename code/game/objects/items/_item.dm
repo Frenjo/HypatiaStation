@@ -342,7 +342,7 @@
 			if(SLOT_ID_BELT)
 				if(isnotnull(H.belt))
 					return FALSE
-				if(isnull(H.wear_uniform))
+				if(!H.has_uniform_slots())
 					if(!disable_warning)
 						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
 					return FALSE
@@ -390,7 +390,7 @@
 			if(SLOT_ID_ID_STORE)
 				if(isnotnull(H.id_store))
 					return FALSE
-				if(isnull(H.wear_uniform))
+				if(!H.has_uniform_slots())
 					if(!disable_warning)
 						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
 					return FALSE
@@ -400,7 +400,7 @@
 			if(SLOT_ID_L_POCKET)
 				if(isnotnull(H.l_pocket))
 					return FALSE
-				if(isnull(H.wear_uniform))
+				if(!H.has_uniform_slots())
 					if(!disable_warning)
 						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
 					return FALSE
@@ -412,7 +412,7 @@
 			if(SLOT_ID_R_POCKET)
 				if(isnotnull(H.r_pocket))
 					return FALSE
-				if(isnull(H.wear_uniform))
+				if(!H.has_uniform_slots())
 					if(!disable_warning)
 						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
 					return FALSE

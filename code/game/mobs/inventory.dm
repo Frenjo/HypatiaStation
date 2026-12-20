@@ -240,11 +240,11 @@ if(isnull(SLOT)) \
 		if(SLOT_ID_R_HAND)
 			EQUIP_IF_POSSIBLE(r_hand)
 		if(SLOT_ID_BELT)
-			if(isnull(belt) && isnotnull(wear_uniform))
+			if(isnull(belt) && has_uniform_slots())
 				belt = W
 				. = TRUE
 		if(SLOT_ID_ID_STORE)
-			if(isnull(id_store) && isnotnull(wear_uniform))
+			if(isnull(id_store) && has_uniform_slots())
 				id_store = W
 				. = TRUE
 		if(SLOT_ID_L_EAR)
@@ -264,11 +264,11 @@ if(isnull(SLOT)) \
 		if(SLOT_ID_WEAR_UNIFORM)
 			EQUIP_IF_POSSIBLE(wear_uniform)
 		if(SLOT_ID_L_POCKET)
-			if(isnull(l_pocket) && isnotnull(wear_uniform))
+			if(isnull(l_pocket) && has_uniform_slots())
 				l_pocket = W
 				. = TRUE
 		if(SLOT_ID_R_POCKET)
-			if(isnull(r_pocket) && isnotnull(wear_uniform))
+			if(isnull(r_pocket) && has_uniform_slots())
 				r_pocket = W
 				. = TRUE
 		if(SLOT_ID_SUIT_STORE)

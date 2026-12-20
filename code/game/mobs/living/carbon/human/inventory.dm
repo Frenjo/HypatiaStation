@@ -108,6 +108,15 @@
 			return legcuffed
 	return ..()
 
+// Returns TRUE if we have something to attach an ID, a belt and the contents of our pockets to.
+/mob/living/carbon/human/proc/has_uniform_slots()
+	return isnotnull(wear_uniform) || has_trait(/decl/trait/no_uniform_needed)
+
+// Drops everything that needs a uniform to be attached to.
+/mob/living/carbon/human/proc/drop_uniform_slots()
+	for(var/obj/item/thing in list(r_pocket, l_pocket, id_store, belt))
+		drop_from_inventory(thing)
+
 /mob/living/carbon/human/u_equip(obj/item/W)
 	if(!W)
 		return 0
@@ -124,15 +133,9 @@
 			update_inv_shoes(0)
 		update_inv_wear_suit()
 	else if(W == wear_uniform)
-		if(r_pocket)
-			drop_from_inventory(r_pocket)
-		if(l_pocket)
-			drop_from_inventory(l_pocket)
-		if(id_store)
-			drop_from_inventory(id_store)
-		if(belt)
-			drop_from_inventory(belt)
 		wear_uniform = null
+		if(!has_uniform_slots())
+			drop_uniform_slots()
 		success = 1
 		update_inv_wear_uniform()
 	else if(W == gloves)
@@ -417,7 +420,7 @@
 				if(!(target.handcuffed))
 					qdel(src)
 			if("id")
-				if((!(target.id_store) || !(target.wear_uniform)))
+				if(isnull(target.id_store) || !target.has_uniform_slots())
 					qdel(src)
 			if("splints")
 				var/count = 0

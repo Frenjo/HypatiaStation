@@ -565,24 +565,20 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		overlays_standing[UNIFORM_LAYER] = standing
 	else
 		overlays_standing[UNIFORM_LAYER] = null
-		// This really, really seems like it should not be mixed in the middle of display code...
-		// Automatically drop anything in store / id / belt if you're not wearing a uniform.	//CHECK IF NECESARRY
-		for(var/obj/item/thing in list(r_pocket, l_pocket, id_store, belt))						//
-			if(thing)																			//
-				u_equip(thing)																	//
-				if(client)																		//
-					client.screen -= thing														//
-																								//
-				if(thing)																		//
-					thing.forceMove(loc)														//
-					thing.dropped(src)															//
-					thing.reset_plane_and_layer()
+		// Covers the uniform being deleted instead of taken off.
+		if(!has_uniform_slots())
+			drop_uniform_slots()
+
+	// What we're wearing decides whether our ID can be seen.
+	if(isnotnull(id_store))
+		update_inv_id_store(0)
+
 	if(update_icons)
 		update_icons()
 
 /mob/living/carbon/human/update_inv_id_store(update_icons = 1)
 	if(isnotnull(id_store))
-		if(wear_uniform && wear_uniform.displays_id)
+		if(isnotnull(wear_uniform) ? wear_uniform.displays_id : has_uniform_slots())
 			overlays_standing[ID_LAYER]	= image("icon" = 'icons/mob/mob.dmi', "icon_state" = "id")
 		else
 			overlays_standing[ID_LAYER]	= null
