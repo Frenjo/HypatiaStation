@@ -77,6 +77,17 @@
 		to_chat(src, SPAN_DANGER(message))
 	show_laws()
 
+// Brings our player back if something has stopped us from controlling our shell. This needs calling from Life().
+/mob/living/silicon/proc/check_deployed_shell()
+	if(isnull(deployed_shell))
+		return
+	if(isnull(deployed_shell.key)) // Our player has ghosted, so this just frees the shell for somebody else.
+		return_from_shell()
+		return
+	var/problem = get_shell_problem()
+	if(isnotnull(problem))
+		return_from_shell(problem)
+
 /mob/living/silicon/ai/proc/deploy_to_shell()
 	set category = PANEL_AI_COMMANDS
 	set name = "Deploy to Shell"

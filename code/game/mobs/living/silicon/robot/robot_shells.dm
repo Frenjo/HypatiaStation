@@ -7,6 +7,10 @@
 	var/is_shell = FALSE // Whether we can be remotely controlled.
 	var/mob/living/silicon/shell_controller = null // Who's currently controlling us.
 
+// Returns TRUE if we're a shell which nobody's using.
+/mob/living/silicon/robot/proc/is_empty_shell()
+	return is_shell && isnull(shell_controller)
+
 // Returns the only silicon which can control us, or null if anyone can.
 /mob/living/silicon/robot/proc/get_shell_owner()
 	RETURN_TYPE(/mob/living/silicon)

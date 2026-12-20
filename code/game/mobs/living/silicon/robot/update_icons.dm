@@ -1,6 +1,6 @@
 // Adds or removes the overlay for our eye lights, depending on whether anybody's awake in here.
 /mob/living/silicon/robot/proc/update_eye_lights()
-	if(stat != CONSCIOUS || (is_shell && isnull(shell_controller))) // Empty shells have their eyes turned off.
+	if(stat != CONSCIOUS || is_empty_shell()) // Empty shells have their eyes turned off.
 		remove_overlay(eye_lights)
 		return
 
@@ -35,11 +35,11 @@
 
 	if(opened)
 		if(wiresexposed)
-			add_overlay(image('icons/mob/silicon/robot/overlays.dmi', "ov-openpanel +w"))
+			add_overlay(image(panel_icon, "ov-openpanel +w"))
 		else if(cell)
-			add_overlay(image('icons/mob/silicon/robot/overlays.dmi', "ov-openpanel +c"))
+			add_overlay(image(panel_icon, "ov-openpanel +c"))
 		else
-			add_overlay(image('icons/mob/silicon/robot/overlays.dmi', "ov-openpanel -c"))
+			add_overlay(image(panel_icon, "ov-openpanel -c"))
 
 	if(module_active && istype(module_active, /obj/item/robot_module/combat_shield))
 		add_overlay("[icon_state]-shield")

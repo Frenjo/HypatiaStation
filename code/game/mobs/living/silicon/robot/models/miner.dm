@@ -33,12 +33,7 @@
 
 /obj/item/robot_model/miner/on_move(mob/living/silicon/robot/robby)
 	. = ..()
-	var/turf/open/floor/plating/asteroid/new_loc = robby.loc
-	if(!istype(new_loc))
-		return
-	var/obj/item/bag/ore/satchel = locate() in robby.module_slots
-	if(isnotnull(satchel))
-		new_loc.attack_by(satchel, robby)
+	pick_up_ore(robby)
 
 /obj/item/robot_model/miner/on_emag(mob/living/silicon/robot/robby)
 	var/obj/item/pickaxe/drill/robot/drill = locate() in modules // Removes the regular drill.

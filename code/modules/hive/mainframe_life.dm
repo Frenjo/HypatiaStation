@@ -5,9 +5,19 @@
 		if(health <= get_death_health())
 			death()
 		else
+			check_for_attacks()
 			handle_stuns()
+			check_deployed_shell()
+			recharge_hivebots()
 			updateicon() // Our player might have left.
 	hud_used?.update_elements()
+
+/mob/living/silicon/hive_mainframe/death(gibbed)
+	if(stat == DEAD)
+		return
+	move_to_hivebot()
+	hive.mainframe = null
+	return ..()
 
 /mob/living/silicon/hive_mainframe/proc/handle_stuns()
 	blinded = paralysis > 0

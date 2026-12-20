@@ -24,22 +24,39 @@
 	default_law_type = /datum/ai_laws/hive
 	hud_type = /datum/hud/hive_mainframe
 
-	var/has_awoken = FALSE // Whether we've ever had a player.
+	var/datum/hive/hive = null
+	var/last_player = null // The ckey of our most recent player.
+
+	var/hivebot_recharge_rate = 25 // How much charge we give to every hivebot next to us.
+	var/last_health = 200
+	var/next_attack_warning = 0
 
 /mob/living/silicon/hive_mainframe/New()
 	. = ..()
 	real_name = name
 	laws = new default_law_type()
 	create_hud_images()
+	hive = new /datum/hive(src)
+	create_starting_hivebot()
+
+/mob/living/silicon/hive_mainframe/Destroy()
+	if(stat != DEAD)
+		move_to_hivebot()
+	hive?.mainframe = null
+	hive = null
+	return ..()
 
 /mob/living/silicon/hive_mainframe/Login()
 	. = ..()
 	updateicon()
-	if(has_awoken)
+	var/is_first_player = isnull(last_player)
+	if(last_player == ckey) // They've just come back from a hivebot, or reconnected.
+		return
+	last_player = ckey
+	if(!is_first_player)
 		show_laws()
 		return
 
-	has_awoken = TRUE
 	to_chat(src, "<b>You are a hive mainframe. You don't know how long you've been asleep. Your last order was to build, and to wait for contact. Nobody has contacted you.</b>")
 	show_laws()
 	rename_self("hive mainframe", TRUE)
@@ -85,6 +102,10 @@
 
 /mob/living/silicon/hive_mainframe/show_emergency_shuttle_eta()
 	return
+
+/mob/living/silicon/hive_mainframe/emp_act(severity)
+	return_from_shell("Your connection to your hivebot has been lost due to electromagnetic interference!")
+	..()
 
 /mob/living/silicon/hive_mainframe/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
@@ -136,5 +157,7 @@
 		. += SPAN_INFO("It appears to be dormant.")
 	else if(stat == UNCONSCIOUS)
 		. += SPAN_WARNING("It doesn't seem to be responding.")
+	else if(isnotnull(deployed_shell))
+		. += SPAN_INFO("It appears to be controlling a hivebot.")
 
 	. += SPAN_INFO_B("*---------*")

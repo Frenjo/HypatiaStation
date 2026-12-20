@@ -31,7 +31,7 @@
 		. += SPAN_WARNING("It appears to be running on backup power.")
 
 	if(is_shell && stat != DEAD)
-		. += SPAN_INFO("It appears to be an [isnotnull(shell_controller) ? "active" : "empty"] shell.")
+		. += SPAN_INFO("It appears to be an [is_empty_shell() ? "empty" : "active"] shell.")
 
 	switch(stat)
 		if(CONSCIOUS)

@@ -18,6 +18,7 @@
 
 	// The overlay for the robot's "eye" lights.
 	var/mutable_appearance/eye_lights = null
+	var/panel_icon = 'icons/mob/silicon/robot/overlays.dmi' // The file that our open panel's overlays are in.
 
 	var/datum/wires/robot/wires
 

@@ -74,6 +74,15 @@
 /obj/item/robot_model/proc/on_move(mob/living/silicon/robot/robby)
 	return
 
+// Puts any ore that we're standing on into our satchel, if it's equipped.
+/obj/item/robot_model/proc/pick_up_ore(mob/living/silicon/robot/robby)
+	var/turf/open/floor/plating/asteroid/new_loc = robby.loc
+	if(!istype(new_loc))
+		return
+	var/obj/item/bag/ore/satchel = locate() in robby.module_slots
+	if(isnotnull(satchel))
+		new_loc.attack_by(satchel, robby)
+
 /obj/item/robot_model/proc/respawn_consumable(mob/living/silicon/robot/robby)
 	SHOULD_CALL_PARENT(TRUE)
 

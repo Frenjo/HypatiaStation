@@ -56,7 +56,7 @@
 	if(!toggled)
 		powered = FALSE
 		return
-	if(owner.cell?.charge >= energy_consumption)
+	if(isnotnull(owner.cell) && owner.cell.charge >= energy_consumption)
 		owner.cell.use(energy_consumption)
 		powered = TRUE
 	else
