@@ -128,6 +128,11 @@
 	var/carved = FALSE	 // Has the book been hollowed out for use as a secret storage item?
 	var/obj/item/store	//What's in the book?
 
+/obj/item/book/get_examine_text(mob/user)
+	. = ..()
+	if(!unique && !carved)
+		. += SPAN_INFO("Its title, contents and author can be changed with a pen.")
+
 /obj/item/book/attack_self(mob/user)
 	if(carved)
 		if(store)

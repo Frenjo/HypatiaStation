@@ -355,16 +355,11 @@ Weird button pressed: ["<A href='byond://?src=\ref[src];operation=oddbutton'>[od
 
 	var/created_name = "Cleanbot"
 
-/obj/item/cleanbot_assembly/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/pen))
-		var/t = copytext(stripped_input(user, "Enter new robot name", name, created_name), 1, MAX_NAME_LEN)
-		if(isnull(t))
-			return
-		if(!in_range(src, usr) && loc != usr)
-			return
-		created_name = t
-		return TRUE
+/obj/item/cleanbot_assembly/initialise()
+	. = ..()
+	add_component(/datum/component/renameable/unfinished, nameof(created_name))
 
+/obj/item/cleanbot_assembly/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/robot_part/l_arm) || istype(I, /obj/item/robot_part/r_arm))
 		user.drop_item()
 		qdel(I)

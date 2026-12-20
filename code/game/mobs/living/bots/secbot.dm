@@ -731,16 +731,11 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 	var/build_step = 0
 	var/created_name = "Securitron" // To preserve the name if it's a unique securitron I guess
 
-/obj/item/secbot_assembly/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/pen))
-		var/t = copytext(stripped_input(user, "Enter new robot name", name, created_name), 1, MAX_NAME_LEN)
-		if(isnull(t))
-			return
-		if(!in_range(src, usr) && loc != usr)
-			return
-		created_name = t
-		return TRUE
+/obj/item/secbot_assembly/initialise()
+	. = ..()
+	add_component(/datum/component/renameable/unfinished, nameof(created_name))
 
+/obj/item/secbot_assembly/attack_by(obj/item/I, mob/user)
 	if(iswelder(I) && !build_step)
 		var/obj/item/welding_torch/WT = I
 		if(WT.remove_fuel(0, user))

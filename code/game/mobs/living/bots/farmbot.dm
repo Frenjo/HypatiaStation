@@ -566,22 +566,13 @@
 
 /obj/item/farmbot_assembly/initialise()
 	. = ..()
+	add_component(/datum/component/renameable/unfinished, nameof(created_name))
 	// If an admin spawned it, it won't have a watertank in it, so lets make one for em!
 	var/tank = locate(/obj/structure/reagent_dispenser/watertank) in contents
 	if(isnull(tank))
 		new /obj/structure/reagent_dispenser/watertank(src)
 
 /obj/item/farmbot_assembly/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/pen))
-		var/t = input(user, "Enter new robot name", name, created_name) as text
-		t = copytext(sanitize(t), 1, MAX_NAME_LEN)
-		if(isnull(t))
-			return
-		if(!in_range(src, usr) && loc != usr)
-			return
-		created_name = t
-		return TRUE
-
 	if(istype(I, /obj/item/plant_analyser) && !build_step)
 		build_step++
 		to_chat(user, SPAN_INFO("You add the plant analyser to \the [src]!"))

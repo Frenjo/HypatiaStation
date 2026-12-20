@@ -42,6 +42,7 @@
 
 /obj/item/photo/get_examine_text(mob/user)
 	. = ..()
+	. += SPAN_INFO("The back can be written on with a pen, and it can be renamed by right-clicking it.")
 	if(!in_range(src, user))
 		. += SPAN_WARNING("It is too far away.")
 		return

@@ -425,16 +425,11 @@
 	var/created_name = "Floorbot"
 	var/has_sensor = FALSE
 
-/obj/item/floorbot_assembly/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/pen))
-		var/t = copytext(stripped_input(user, "Enter new robot name", name, created_name), 1, MAX_NAME_LEN)
-		if(isnull(t))
-			return
-		if(!in_range(src, usr) && loc != usr)
-			return
-		created_name = t
-		return TRUE
+/obj/item/floorbot_assembly/initialise()
+	. = ..()
+	add_component(/datum/component/renameable/unfinished, nameof(created_name))
 
+/obj/item/floorbot_assembly/attack_by(obj/item/I, mob/user)
 	if(!has_sensor && isprox(I))
 		qdel(I)
 		has_sensor = TRUE

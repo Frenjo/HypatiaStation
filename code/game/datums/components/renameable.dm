@@ -6,8 +6,9 @@
  * The parent's on_labelled() is called whenever its label changes.
  */
 /datum/component/renameable
+	VAR_PROTECTED/noun = "label"		// What to call the text that's being written.
 	VAR_PRIVATE/label_format		// What the name becomes, where %NAME% is the original name and %LABEL% is the label.
-	VAR_PRIVATE/max_label_length
+	VAR_PROTECTED/max_label_length
 
 	VAR_PRIVATE/label = null
 	VAR_PRIVATE/original_name = null
@@ -33,7 +34,7 @@
 
 /datum/component/renameable/proc/ask_for_label(obj/item/pen, mob/user)
 	var/obj/parent = parent_datum
-	var/new_label = input(user, "What would you like the label to be? Leave it blank to remove it.", "Label \the [parent]", html_decode(label)) as null | text
+	var/new_label = input(user, "What would you like the [noun] to be? Leave it blank to remove it.", "[capitalize(noun)] \the [parent]", html_decode(get_label())) as null | text
 	if(isnull(new_label)) // They cancelled it.
 		return
 	if(GC_DESTROYED(src) || GC_DESTROYED(parent)) // We might have been destroyed while they were typing.
@@ -42,7 +43,7 @@
 		return
 
 	if(length(new_label) > max_label_length)
-		to_chat(user, SPAN_WARNING("The label can be at most [max_label_length] characters long."))
+		to_chat(user, SPAN_WARNING("The [noun] can be at most [max_label_length] characters long."))
 		return
 
 	new_label = sanitize(new_label)
@@ -50,16 +51,20 @@
 	if(!length(new_label))
 		if(remove_label())
 			user.visible_message(
-				SPAN_INFO("[user] removes the label from \the [parent]."),
-				SPAN_INFO("You remove the label from \the [parent].")
+				SPAN_INFO("[user] removes the [noun] from \the [parent]."),
+				SPAN_INFO("You remove the [noun] from \the [parent].")
 			)
 		return
 
 	user.visible_message(
-		SPAN_INFO("[user] labels \the [parent] as \"[new_label]\"."),
-		SPAN_INFO("You label \the [parent] as \"[new_label]\".")
+		SPAN_INFO("[user] [noun]s \the [parent] \"[new_label]\"."),
+		SPAN_INFO("You [noun] \the [parent] \"[new_label]\".")
 	)
 	set_label(new_label)
+
+// Returns the current label, or null if there isn't one.
+/datum/component/renameable/proc/get_label()
+	return label
 
 // Labels the parent, which replaces any label that it already has.
 /datum/component/renameable/proc/set_label(new_label)
@@ -79,4 +84,37 @@
 	label = null
 	parent.name = original_name
 	parent.on_labelled(null)
+	return TRUE
+
+/*
+ * Renameable (Unfinished)
+ *
+ * Lets something that's still being built be given a name for when it's finished.
+ * The name is kept in one of the parent's own vars, as that's also set when something is taken apart.
+ */
+/datum/component/renameable/unfinished
+	noun = "name"
+
+	VAR_PRIVATE/name_var // The name of the parent's var, use nameof() for this.
+
+/datum/component/renameable/unfinished/initialise(name_var, max_label_length = MAX_NAME_LEN)
+	. = ..(null, max_label_length)
+	src.name_var = name_var
+
+/datum/component/renameable/unfinished/get_examine_text(mob/user)
+	return SPAN_INFO("It can be named with a pen.")
+
+/datum/component/renameable/unfinished/get_label()
+	return parent_datum.vars[name_var]
+
+/datum/component/renameable/unfinished/set_label(new_label)
+	parent_datum.vars[name_var] = new_label
+
+// This goes back to the default name, if it has one.
+/datum/component/renameable/unfinished/remove_label()
+	var/default_name = initial(parent_datum.vars[name_var])
+	if(parent_datum.vars[name_var] == default_name)
+		return FALSE
+
+	parent_datum.vars[name_var] = default_name
 	return TRUE

@@ -61,6 +61,7 @@
 // Now you need to be next to the paper in order to read it.
 /obj/item/paper/get_examine_text(mob/user)
 	. = ..()
+	. += SPAN_INFO("It can be renamed by right-clicking it.")
 	if(!in_range(src, user))
 		. += SPAN_WARNING("It is too far away to read.")
 		return

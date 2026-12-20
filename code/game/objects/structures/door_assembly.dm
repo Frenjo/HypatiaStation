@@ -16,6 +16,7 @@
 
 /obj/structure/door_assembly/initialise()
 	. = ..()
+	add_component(/datum/component/renameable/unfinished, nameof(created_name))
 	update_state()
 
 /obj/structure/door_assembly/door_assembly_com
@@ -134,13 +135,6 @@
 		bound_height = width * world.icon_size
 
 /obj/structure/door_assembly/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/pen))
-		var/t = copytext(stripped_input(user, "Enter the name for the door.", src.name, src.created_name),1,MAX_NAME_LEN)
-		if(!t)	return
-		if(!in_range(src, usr) && src.loc != usr)	return
-		created_name = t
-		return
-
 	if(iswelder(W) && ( (istext(glass)) || (glass == 1) || (!anchored) ))
 		var/obj/item/welding_torch/WT = W
 		if(WT.remove_fuel(0, user))

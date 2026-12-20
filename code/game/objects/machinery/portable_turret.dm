@@ -684,6 +684,10 @@ Status: []<BR>"},
 
 
 
+/obj/machinery/porta_turret_construct/initialise()
+	. = ..()
+	add_component(/datum/component/renameable/unfinished, nameof(finish_name), MAX_MESSAGE_LEN) // you can rename turrets like bots!
+
 /obj/machinery/porta_turret_construct/attackby(obj/item/W, mob/user)
 
 	// this is a bit unweildy but self-explanitory
@@ -831,16 +835,6 @@ Status: []<BR>"},
 				build_step = 6
 				return
 
-	if (istype(W, /obj/item/pen)) // you can rename turrets like bots!
-		var/t = input(user, "Enter new turret name", src.name, src.finish_name) as text
-		t = copytext(sanitize(t), 1, MAX_MESSAGE_LEN)
-		if (!t)
-			return
-		if (!in_range(src, usr) && src.loc != usr)
-			return
-
-		src.finish_name = t
-		return
 	..()
 
 
