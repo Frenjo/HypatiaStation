@@ -83,7 +83,7 @@
 	if(!.)
 		return FALSE
 	var/mob/living/silicon/robot/robby = usr
-	if(istype(robby.model, /obj/item/robot_model/default))
+	if(!robby.has_picked_model())
 		robby.pick_model()
 	else
 		robby.toggle_module_inventory()

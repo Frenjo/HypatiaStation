@@ -82,7 +82,7 @@
 
 /obj/machinery/hive/fabricator/proc/finish_hivebot()
 	stop_building()
-	var/mob/living/silicon/robot/hivebot/hivebot = new /mob/living/silicon/robot/hivebot(get_open_turf_beside(src))
+	var/mob/living/silicon/robot/hivebot/hivebot = new /mob/living/silicon/robot/hivebot/unformatted(get_open_turf_beside(src))
 	visible_message(SPAN_INFO("\The [src] finishes building [hivebot]."))
 	if(isnull(hive))
 		return

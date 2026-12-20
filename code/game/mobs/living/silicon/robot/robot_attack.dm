@@ -216,7 +216,7 @@
 		if(!opened)
 			to_chat(usr, SPAN_WARNING("You must access [src]'s internals!"))
 			return TRUE
-		if(istype(model, /obj/item/robot_model/default) && U.require_model)
+		if(!has_picked_model() && U.require_model)
 			to_chat(usr, SPAN_WARNING("[src] must choose a model before it can be upgraded!"))
 			return TRUE
 		if(U.locked)

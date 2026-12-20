@@ -68,9 +68,6 @@
 		if(S?.amount < 15)
 			S.amount++
 
-	var/obj/item/lightreplacer/replacer = locate() in modules
-	replacer?.Charge(R)
-
 /obj/item/robot_model/drone/add_languages(mob/living/silicon/robot/robby)
 	. = ..()
 	robby.remove_language(/decl/language/binary)

@@ -93,6 +93,9 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 							<h3>Cover</h3>
 							<div class="fabButtons">{{:~link(hivebot.locked ? 'Unlock Cover' : 'Lock Cover', hivebot.locked ? 'unlocked' : 'locked', {'cover' : hivebot.id}, hivebot.cover_problem ? 'disabled' : null)}}</div>
 							<div class="hiveReason fabMuted">{{:hivebot.cover_problem || 'It has to be unlocked before anybody can open it and reach the power cell.'}}</div>
+							<h3>Model</h3>
+							<div class="fabButtons">{{:~link('Reset Model', 'refresh', {'reset_model' : hivebot.id}, hivebot.reset_problem ? 'disabled' : null)}}</div>
+							<div class="hiveReason fabMuted">{{:hivebot.reset_problem || 'It picks a new one afterwards.'}}</div>
 							{{if hivebot.can_warp}}
 								<h3>Warp Home</h3>
 								<div class="fabButtons">{{:~link('Warp Home', 'arrowreturnthick-1-w', {'warp' : hivebot.id}, hivebot.warp_problem ? 'disabled' : null)}}</div>

@@ -410,6 +410,7 @@
 		"locked" = !!locked,
 		"in_range" = hive.is_in_range(src),
 		"viewed" = mainframe.viewed_thing == src,
+		"reset_problem" = get_reset_problem(mainframe),
 		"can_warp" = isnotnull(hive.get_structure(/obj/machinery/hive/warp_beacon)),
 		"warp_problem" = get_mainframe_warp_problem(mainframe)
 	)
@@ -503,6 +504,12 @@
 		if(isnotnull(hivebot) && isnull(hivebot.get_cover_problem()))
 			hivebot.locked = !hivebot.locked
 			to_chat(src, SPAN_INFO("You [hivebot.locked ? "lock" : "unlock"] [hivebot]'s cover."))
+
+	else if(topic.has("reset_model"))
+		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("reset_model")) in hive.hivebots
+		if(isnotnull(hivebot) && isnull(hivebot.get_reset_problem(src)))
+			hivebot.reset_model()
+			to_chat(hivebot, SPAN_NOTICE("Your model has been reset. Use your model button to pick another."))
 
 	else if(topic.has("warp"))
 		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("warp")) in hive.hivebots

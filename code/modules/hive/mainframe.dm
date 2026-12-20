@@ -23,6 +23,7 @@
 
 	default_law_type = /datum/ai_laws/hive
 	on_station_network = FALSE
+	factions = list("neutral", "hivebot") // The old hostile hivebots leave us alone.
 	hud_type = /datum/hud/hive_mainframe
 
 	var/datum/hive/hive = null

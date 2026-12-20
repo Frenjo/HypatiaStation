@@ -22,12 +22,17 @@
 	default_law_type = /datum/ai_laws/hive
 	on_station_network = FALSE
 	starting_model_type = /obj/item/robot_model/hivebot
+	factions = list("neutral", "hivebot") // The old hostile hivebots leave us alone.
 
 	var/datum/hive/hive = null
 
 /mob/living/silicon/robot/hivebot/engineering
 	icon_state = "engineering"
 	starting_model_type = /obj/item/robot_model/hivebot/engineering
+
+// These pick a model when they're first used, like new cyborgs.
+/mob/living/silicon/robot/hivebot/unformatted
+	starting_model_type = /obj/item/robot_model/hivebot/unformatted
 
 /mob/living/silicon/robot/hivebot/New()
 	radio = new /obj/item/radio/borg/hive(src)
@@ -87,12 +92,29 @@
 	icon_state = model_sprites[model_sprites[1]]
 	updateicon()
 
-/mob/living/silicon/robot/hivebot/pick_model()
-	return
+/mob/living/silicon/robot/hivebot/get_available_models()
+	if(isnull(hive))
+		return list("Basic" = /obj/item/robot_model/hivebot, "Engineering" = /obj/item/robot_model/hivebot/engineering)
+	return hive.get_hivebot_models()
 
-// Our models are built in, so we go back to the one that we were made with.
-/mob/living/silicon/robot/hivebot/reset_model()
-	return ..(starting_model_type)
+/mob/living/silicon/robot/hivebot/has_picked_model()
+	return !istype(model, /obj/item/robot_model/hivebot/unformatted)
+
+// Our models are built in, so being reset lets us pick another of them.
+/mob/living/silicon/robot/hivebot/reset_model(model_type = /obj/item/robot_model/hivebot/unformatted)
+	return ..(model_type)
+
+// Returns why our mainframe can't reset our model, or null if it can.
+/mob/living/silicon/robot/hivebot/proc/get_reset_problem(mob/living/silicon/hive_mainframe/mainframe)
+	if(!has_picked_model())
+		return "It hasn't picked one yet."
+	if(isnotnull(key) && mainframe.deployed_shell != src)
+		return "Somebody else is inside it."
+	if(stat == DEAD)
+		return "It's been destroyed."
+	if(!Adjacent(mainframe) && !(locate(/obj/machinery/hive/fabricator) in orange(1, src)))
+		return "It has to be next to the mainframe or fabricator."
+	return null
 
 /*
  * Control

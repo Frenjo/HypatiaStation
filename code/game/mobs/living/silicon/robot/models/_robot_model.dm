@@ -97,6 +97,53 @@
 		else if(flasher.times_used)
 			flasher.times_used--
 
+	var/obj/item/gun/energy/taser/robot/taser = locate() in modules
+	if(isnotnull(taser) && taser.power_supply.charge < taser.power_supply.maxcharge)
+		taser.power_supply.give(taser.charge_cost)
+
+	var/obj/item/lightreplacer/replacer = locate() in modules
+	replacer?.Charge(robby)
+
+// Cleans the floor that a cyborg's standing on, and anything lying there.
+/obj/item/robot_model/proc/clean_floor(mob/living/silicon/robot/robby)
+	var/turf/tile = robby.loc
+	if(!isturf(tile))
+		return
+
+	tile.clean_blood()
+	if(isopenturf(tile))
+		var/turf/open/S = tile
+		S.dirt = 0
+
+	for_no_type_check(var/atom/movable/A, tile)
+		if(istype(A, /obj/effect))
+			if(isrune(A) || istype(A, /obj/effect/decal/cleanable) || istype(A, /obj/effect/overlay))
+				qdel(A)
+			continue
+
+		if(isitem(A))
+			var/obj/item/cleaned_item = A
+			cleaned_item.clean_blood()
+			continue
+
+		if(ishuman(A))
+			var/mob/living/carbon/human/cleaned_human = A
+			if(cleaned_human.lying)
+				if(isnotnull(cleaned_human.head))
+					cleaned_human.head.clean_blood()
+					cleaned_human.update_inv_head(FALSE)
+				if(isnotnull(cleaned_human.wear_suit))
+					cleaned_human.wear_suit.clean_blood()
+					cleaned_human.update_inv_wear_suit(FALSE)
+				else if(isnotnull(cleaned_human.wear_uniform))
+					cleaned_human.wear_uniform.clean_blood()
+					cleaned_human.update_inv_wear_uniform(FALSE)
+				if(isnotnull(cleaned_human.shoes))
+					cleaned_human.shoes.clean_blood()
+					cleaned_human.update_inv_shoes(FALSE)
+				cleaned_human.clean_blood(TRUE)
+				to_chat(cleaned_human, SPAN_WARNING("[robby] cleans your face!"))
+
 // Adds one to a stack of materials, up to the provided maximum. This makes a new one if it's been used up.
 /obj/item/robot_model/proc/refill_stack(stack_type, maximum)
 	var/obj/item/stack/stack = locate(stack_type) in modules

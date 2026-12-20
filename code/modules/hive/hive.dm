@@ -71,6 +71,16 @@
 		if(fabricator.is_building())
 			.++
 
+// Returns the models that our hivebots can use, with their names as the keys.
+/datum/hive/proc/get_hivebot_models()
+	RETURN_TYPE(/list)
+
+	. = list("Basic" = /obj/item/robot_model/hivebot, "Engineering" = /obj/item/robot_model/hivebot/engineering)
+	if(has_system(/decl/hive_system/sanitation))
+		.["Janitor"] = /obj/item/robot_model/hivebot/janitor
+	if(has_system(/decl/hive_system/defence))
+		.["Security"] = /obj/item/robot_model/hivebot/security
+
 // Returns one of our structures, or null if we haven't built any of that type.
 /datum/hive/proc/get_structure(structure_type)
 	RETURN_TYPE(/obj/machinery/hive)

@@ -16,8 +16,12 @@
 	if(crisis && IS_SEC_LEVEL(/decl/security_level/red)) // Leaving this in until it's balanced appropriately.
 		.["Combat"] = /obj/item/robot_model/combat
 
+// Returns TRUE if we've picked a model, rather than waiting to pick one.
+/mob/living/silicon/robot/proc/has_picked_model()
+	return !istype(model, /obj/item/robot_model/default)
+
 /mob/living/silicon/robot/proc/pick_model()
-	if(!istype(model, /obj/item/robot_model/default))
+	if(has_picked_model())
 		return
 
 	var/list/models = get_available_models()
@@ -36,10 +40,10 @@
 			radial_buttons[temp_model] = radial_button
 		radial_models[model_name] = radial_buttons[temp_model]
 	var/input_model = show_radial_menu(src, src, radial_models, 48)
-	if(isnull(input_model))
+	if(isnull(input_model) || has_picked_model())
 		return
 
-	transform_to_model(models[input_model])
+	reset_model(models[input_model])
 
 // Returns us to the default model, so that another one can be chosen.
 /mob/living/silicon/robot/proc/reset_model(model_type = /obj/item/robot_model/default)
