@@ -122,15 +122,15 @@
 		severity++
 		log_append_to_last("Armor saved, changing severity to [severity].")
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			wreck()
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(30))
 				wreck()
 			else
 				take_damage(initial(health) / 2)
 				check_for_internal_damage(list(MECHA_INT_FIRE, MECHA_INT_TEMP_CONTROL, MECHA_INT_TANK_BREACH, MECHA_INT_CONTROL_LOST, MECHA_INT_SHORT_CIRCUIT), 1)
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(5))
 				wreck()
 			else

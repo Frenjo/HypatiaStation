@@ -212,12 +212,12 @@
 
 /obj/machinery/door/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(25))
 				qdel(src)
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(80))
 				make_sparks(2, TRUE, src)
 

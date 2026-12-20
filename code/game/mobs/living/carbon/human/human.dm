@@ -99,7 +99,7 @@
 	var/b_loss = null
 	var/f_loss = null
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			b_loss += 500
 			if(!prob(getarmor(null, "bomb")))
 				gib()

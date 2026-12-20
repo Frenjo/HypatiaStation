@@ -38,7 +38,7 @@
 				else
 					if(do_after_cooldown(target))//To slow down how fast mechs can drill through the station
 						log_message("Drilled through [target]")
-						target.ex_act(3)
+						target.ex_act(EX_ACT_LIGHT)
 			else if(istype(target, /turf/closed/rock))
 				for(var/turf/closed/rock/M in RANGE_TURFS(chassis, 1))
 					if(get_dir(chassis, M) & chassis.dir)
@@ -51,7 +51,7 @@
 				log_message("Drilled through [target]")
 			else if(target.loc == C)
 				log_message("Drilled through [target]")
-				target.ex_act(2)
+				target.ex_act(EX_ACT_HEAVY)
 	return TRUE
 
 // Diamond Drill

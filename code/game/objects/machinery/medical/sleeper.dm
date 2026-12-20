@@ -24,10 +24,10 @@
 
 /obj/machinery/sleep_console/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				qdel(src)
 				return
@@ -231,20 +231,20 @@
 	if(filtering)
 		toggle_filter()
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			for_no_type_check(var/atom/movable/mover, src)
 				mover.forceMove(loc)
 				ex_act(severity)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				for_no_type_check(var/atom/movable/mover, src)
 					mover.forceMove(loc)
 					ex_act(severity)
 				qdel(src)
 				return
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(25))
 				for_no_type_check(var/atom/movable/mover, src)
 					mover.forceMove(loc)

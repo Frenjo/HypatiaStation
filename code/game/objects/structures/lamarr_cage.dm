@@ -13,15 +13,15 @@
 
 /obj/structure/lamarr/ex_act(severity)
 	switch(severity)
-		if(1)
+		if(EX_ACT_DEVASTATING)
 			new /obj/item/shard(src.loc)
 			Break()
 			qdel(src)
-		if(2)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				src.health -= 15
 				src.healthcheck()
-		if(3)
+		if(EX_ACT_LIGHT)
 			if(prob(50))
 				src.health -= 5
 				src.healthcheck()

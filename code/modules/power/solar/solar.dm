@@ -70,19 +70,19 @@
 
 /obj/machinery/power/solar/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
 			if(prob(15))
 				new /obj/item/shard(src.loc)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(25))
 				new /obj/item/shard(src.loc)
 				qdel(src)
 				return
 			if(prob(50))
 				broken()
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(25))
 				broken()
 	return

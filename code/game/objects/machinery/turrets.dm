@@ -322,7 +322,7 @@
 	..()
 
 /obj/machinery/turret/ex_act(severity)
-	if(severity < 3)
+	if(severity < EX_ACT_LIGHT)
 		src.die()
 
 /obj/machinery/turret/proc/die()

@@ -68,21 +68,21 @@
 		return
 	var/obj/machinery/shieldwallgen/G
 	switch(severity)
-		if(1.0) //big boom
+		if(EX_ACT_DEVASTATING) //big boom
 			if(prob(50))
 				G = gen_primary
 			else
 				G = gen_secondary
 			G.storedpower -= 200
 
-		if(2.0) //medium boom
+		if(EX_ACT_HEAVY) //medium boom
 			if(prob(50))
 				G = gen_primary
 			else
 				G = gen_secondary
 			G.storedpower -= 50
 
-		if(3.0) //lil boom
+		if(EX_ACT_LIGHT) //lil boom
 			if(prob(50))
 				G = gen_primary
 			else

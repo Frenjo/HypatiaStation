@@ -402,7 +402,7 @@ Status: []<BR>"},
 	..()
 
 /obj/machinery/porta_turret/ex_act(severity)
-	if(severity >= 3) // turret dies if an explosion touches it!
+	if(severity >= EX_ACT_LIGHT) // turret dies if an explosion touches it!
 		qdel(src)
 	else
 		src.die()

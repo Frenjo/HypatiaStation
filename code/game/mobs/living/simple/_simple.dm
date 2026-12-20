@@ -288,15 +288,15 @@
 	if(!blinded)
 		flash_screen()
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			adjustBruteLoss(500)
 			gib()
 			return
 
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			adjustBruteLoss(60)
 
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			adjustBruteLoss(30)
 
 /mob/living/simple/adjustBruteLoss(damage)

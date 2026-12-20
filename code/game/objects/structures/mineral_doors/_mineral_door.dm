@@ -144,17 +144,17 @@
 				new material.sheet_path(T)
 	qdel(src)
 
-/obj/structure/mineral_door/ex_act(severity = 1)
+/obj/structure/mineral_door/ex_act(severity = EX_ACT_DEVASTATING)
 	switch(severity)
-		if(1)
+		if(EX_ACT_DEVASTATING)
 			Dismantle(1)
-		if(2)
+		if(EX_ACT_HEAVY)
 			if(prob(20))
 				Dismantle(1)
 			else
 				hardness--
 				CheckHardness()
-		if(3)
+		if(EX_ACT_LIGHT)
 			hardness -= 0.1
 			CheckHardness()
 	return

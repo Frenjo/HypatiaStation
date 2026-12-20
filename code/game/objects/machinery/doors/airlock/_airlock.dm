@@ -257,7 +257,7 @@
 	for_no_type_check(var/turf/turf, locs)
 		var/obj/structure/window/killthis = (locate(/obj/structure/window) in turf)
 		if(isnotnull(killthis))
-			killthis.ex_act(2)//Smashin windows
+			killthis.ex_act(EX_ACT_HEAVY)//Smashin windows
 	. = ..()
 
 /obj/machinery/door/airlock/proc/prison_open()

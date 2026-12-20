@@ -70,12 +70,12 @@
 
 /obj/machinery/suit_storage_unit/ex_act(severity)
 	switch(severity)
-		if(1)
+		if(EX_ACT_DEVASTATING)
 			if(prob(50))
 				dump_everything() //So suits dont survive all the time
 			qdel(src)
 			return
-		if(2)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				dump_everything()
 				qdel(src)

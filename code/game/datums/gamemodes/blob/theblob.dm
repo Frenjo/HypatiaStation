@@ -119,11 +119,11 @@
 /obj/effect/blob/ex_act(severity)
 	var/damage = 50
 	switch(severity)
-		if(1)
+		if(EX_ACT_DEVASTATING)
 			health -= rand(100, 120)
-		if(2)
+		if(EX_ACT_HEAVY)
 			health -= rand(60, 100)
-		if(3)
+		if(EX_ACT_LIGHT)
 			health -= rand(20, 60)
 
 	health -= (damage / brute_resist)

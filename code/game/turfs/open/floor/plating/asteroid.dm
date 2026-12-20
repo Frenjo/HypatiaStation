@@ -19,12 +19,12 @@
 
 /turf/open/floor/plating/asteroid/ex_act(severity)
 	switch(severity)
-		if(3)
+		if(EX_ACT_LIGHT)
 			return
-		if(2)
+		if(EX_ACT_HEAVY)
 			if(prob(70))
 				get_dug()
-		if(1)
+		if(EX_ACT_DEVASTATING)
 			get_dug()
 	return
 

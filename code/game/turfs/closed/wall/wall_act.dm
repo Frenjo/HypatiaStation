@@ -5,15 +5,15 @@
 
 /turf/closed/wall/ex_act(severity)
 	switch(severity)
-		if(1)
+		if(EX_ACT_DEVASTATING)
 			ChangeTurf(get_base_turf_by_area(GET_AREA(src)))
 			return
-		if(2)
+		if(EX_ACT_HEAVY)
 			if(prob(75))
 				take_damage(rand(150, 250))
 			else
 				dismantle_wall(1, 1)
-		if(3)
+		if(EX_ACT_LIGHT)
 			take_damage(rand(0, 250))
 
 /turf/closed/wall/blob_act()

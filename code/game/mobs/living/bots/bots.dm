@@ -185,15 +185,15 @@
 
 /mob/living/bot/ex_act(severity)
 	switch(severity)
-		if(1)
+		if(EX_ACT_DEVASTATING)
 			explode()
 			return
-		if(2)
+		if(EX_ACT_HEAVY)
 			apply_damage(rand(5, 10) * fire_dam_coeff, BURN)
 			apply_damage(rand(10, 20) * brute_dam_coeff, BRUTE)
 			return
 
-		if(3)
+		if(EX_ACT_LIGHT)
 			if(!prob(50))
 				return
 			apply_damage(rand(1, 5) * fire_dam_coeff, BURN)

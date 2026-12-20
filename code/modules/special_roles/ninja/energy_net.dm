@@ -127,7 +127,7 @@ It is possible to destroy the net by the occupant or someone else.
 	return 0
 
 /obj/effect/energy_net/ex_act(severity)
-	if(severity == 3 && prob(50))
+	if(severity == EX_ACT_LIGHT && prob(50))
 		take_damage(25)
 		return
 	take_damage(50)
