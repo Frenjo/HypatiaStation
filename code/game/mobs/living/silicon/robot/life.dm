@@ -56,10 +56,10 @@
 	if(resting)
 		Weaken(5)
 
-	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) && stat != DEAD) //die only once
+	if(health < get_death_health() && stat != DEAD) //die only once
 		death()
 
-	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_crit)) // Robot enters 'critically damaged' state.
+	if(health < get_critical_health()) // Robot enters 'critically damaged' state.
 		if(length(get_equipped_modules()))
 			uneq_all()
 			to_chat(src, SPAN_DANGER("SYSTEM ERROR: Critical damage sustained! All modules unresponsive!"))

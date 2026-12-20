@@ -5,9 +5,17 @@
 		return
 	health = maxHealth - (getBruteLoss() + getFireLoss())
 
+// Returns the health that we have to be below to lose the use of our modules.
+/mob/living/silicon/robot/proc/get_critical_health()
+	return CONFIG_GET(/decl/configuration_entry/health_threshold_crit)
+
+// Returns the health that we have to be below to die.
+/mob/living/silicon/robot/proc/get_death_health()
+	return CONFIG_GET(/decl/configuration_entry/health_threshold_dead)
+
 // Returns the icon state that our HUD's health display uses while we're alive.
 /mob/living/silicon/robot/proc/get_health_icon_state()
-	switch(health)
+	switch(health / maxHealth * 100) // As a percentage, because not everything has 100 health.
 		if(100 to INFINITY)
 			return "health0"
 		if(75 to 100)
@@ -18,7 +26,7 @@
 			return "health3"
 		if(0 to 25)
 			return "health4"
-	return health > CONFIG_GET(/decl/configuration_entry/health_threshold_dead) ? "health5" : "health6"
+	return health > get_death_health() ? "health5" : "health6"
 
 /mob/living/silicon/robot/getBruteLoss()
 	. = 0

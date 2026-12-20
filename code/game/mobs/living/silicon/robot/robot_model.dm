@@ -1,8 +1,8 @@
-/mob/living/silicon/robot/proc/pick_model()
-	if(!istype(model, /obj/item/robot_model/default))
-		return
+// Returns a list of the models which we can choose from, with their names as the keys.
+/mob/living/silicon/robot/proc/get_available_models()
+	RETURN_TYPE(/list)
 
-	var/static/list/models = list(
+	. = list(
 		"Standard" = /obj/item/robot_model/standard,
 		"Engineering" = /obj/item/robot_model/engineering,
 		"Medical" = /obj/item/robot_model/medical,
@@ -14,19 +14,27 @@
 		"Cargo" = /obj/item/robot_model/cargo
 	)
 	if(crisis && IS_SEC_LEVEL(/decl/security_level/red)) // Leaving this in until it's balanced appropriately.
-		to_chat(src, SPAN_WARNING("Crisis mode active. Combat model available."))
-		models["Combat"] = /obj/item/robot_model/combat
+		.["Combat"] = /obj/item/robot_model/combat
 
-	var/static/list/radial_models = null
-	if(isnull(radial_models))
-		radial_models = list()
-		for(var/model_type in models)
-			var/obj/item/robot_model/temp_model = models[model_type]
+/mob/living/silicon/robot/proc/pick_model()
+	if(!istype(model, /obj/item/robot_model/default))
+		return
+
+	var/list/models = get_available_models()
+	if(isnotnull(models["Combat"]))
+		to_chat(src, SPAN_WARNING("Crisis mode active. Combat model available."))
+
+	var/static/list/radial_buttons = list() // Every button that's been made so far, with their models' types as the keys.
+	var/list/radial_models = list()
+	for(var/model_name in models)
+		var/obj/item/robot_model/temp_model = models[model_name]
+		if(isnull(radial_buttons[temp_model]))
 			var/temp_sprite_path = temp_model::sprite_path
 			var/temp_state = temp_model::model_select_sprite
 			var/image/radial_button = image(icon = temp_sprite_path, icon_state = temp_state)
 			radial_button.add_overlay(image(icon = temp_sprite_path, icon_state = "eyes-[temp_state]"))
-			radial_models[model_type] = radial_button
+			radial_buttons[temp_model] = radial_button
+		radial_models[model_name] = radial_buttons[temp_model]
 	var/input_model = show_radial_menu(src, src, radial_models, 48)
 	if(isnull(input_model))
 		return

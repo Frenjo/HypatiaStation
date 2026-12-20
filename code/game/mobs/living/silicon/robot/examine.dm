@@ -19,7 +19,7 @@
 		else
 			. += SPAN_DANGER("It looks severely burnt and heat-warped!")
 
-	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_crit)) // If it's in the "critically damaged" state.
+	if(health < get_critical_health()) // If it's in the "critically damaged" state.
 		. += SPAN_WARNING("It looks barely operational.")
 
 	if(opened)

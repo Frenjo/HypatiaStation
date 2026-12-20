@@ -1,3 +1,19 @@
+// Adds or removes the overlay for our eye lights, depending on whether anybody's awake in here.
+/mob/living/silicon/robot/proc/update_eye_lights()
+	if(stat != CONSCIOUS || (is_shell && isnull(shell_controller))) // Empty shells have their eyes turned off.
+		remove_overlay(eye_lights)
+		return
+
+	// Sets up the robot's eye overlay appearance if not done already.
+	if(isnull(eye_lights))
+		eye_lights = new /mutable_appearance()
+	eye_lights.icon = icon
+	eye_lights.icon_state = "eyes-[icon_state]"
+	eye_lights.plane = ABOVE_DEFAULT_PLANE
+	eye_lights.color = COLOR_WHITE
+	eye_lights.appearance_flags = PIXEL_SCALE
+	add_overlay(eye_lights)
+
 // The monolithic updateicon() method.
 /mob/living/silicon/robot/updateicon()
 	cut_overlays()
@@ -7,18 +23,7 @@
 		else
 			icon = initial(icon)
 
-	if(stat == CONSCIOUS && (!is_shell || isnotnull(shell_controller))) // Empty shells have their eyes turned off.
-		// Sets up the robot's eye overlay appearance if not done already.
-		if(isnull(eye_lights))
-			eye_lights = new /mutable_appearance()
-		eye_lights.icon = icon
-		eye_lights.icon_state = "eyes-[icon_state]"
-		eye_lights.plane = ABOVE_DEFAULT_PLANE
-		eye_lights.color = COLOR_WHITE
-		eye_lights.appearance_flags = PIXEL_SCALE
-		add_overlay(eye_lights)
-	else
-		remove_overlay(eye_lights)
+	update_eye_lights()
 
 	if(opened && custom_sprite) // Custom borgs also have custom panels, heh.
 		if(wiresexposed)
