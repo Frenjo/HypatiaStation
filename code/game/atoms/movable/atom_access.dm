@@ -9,8 +9,8 @@
 	if(check_access(null))
 		return TRUE
 	if(issilicon(M))
-		//AI can do whatever he wants
-		return TRUE
+		var/mob/living/silicon/robo = M
+		return robo.can_access(src)
 	else if(ishuman(M))
 		var/mob/living/carbon/human/H = M
 		//if they are holding or wearing a card that has access, that works

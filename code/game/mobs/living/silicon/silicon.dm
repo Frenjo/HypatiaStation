@@ -36,6 +36,11 @@
 
 	return deployed_shell || src
 
+// Returns TRUE if we're allowed to use something that requires access.
+// This is only called by /atom/movable/proc/allowed(), so use that to check somebody's access instead.
+/mob/living/silicon/proc/can_access(atom/movable/thing)
+	return TRUE // Most silicons are trusted with the whole station.
+
 // Returns TRUE if we have a player, whether they're in this body or controlling a shell.
 /mob/living/silicon/proc/has_player()
 	return isnotnull(get_active_body().client)
