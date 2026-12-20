@@ -35,7 +35,7 @@
 	var/found_type = get_item_type(item)
 	var/is_engraved = prob(engraving_chance)
 
-	item.name = has_prefix ? "[pick("Strange", "Ancient", "Alien", "")] [found_type]" : found_type
+	item.name = has_prefix ? "[pick("Strange ", "Ancient ", "Alien ", "")][found_type]" : found_type
 	item.desc = get_description(found_type, is_engraved)
 	if(isnotnull(new_icon))
 		item.icon = new_icon

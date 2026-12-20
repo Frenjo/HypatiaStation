@@ -84,6 +84,7 @@
 
 // Pen
 /decl/archaeological_find/pen
+	uses_item_name = TRUE
 	possible_items = list(
 		/obj/item/pen = 3,
 		/obj/item/pen/sleepypen = 1

@@ -43,9 +43,8 @@
 
 	//method = rand(0,2)
 	if(inside_item_type)
-		inside = new/obj/item/archaeological_find(src, new_item_type = inside_item_type)
-		if(!inside)
-			inside = locate() in contents
+		new /obj/item/archaeological_find(src, new_item_type = inside_item_type)
+		inside = locate(/obj/item) in src // Most finds replace themselves with a different item.
 
 /*/obj/item/ore/strangerock/ex_act(var/severity)
 	if(severity && prob(30))

@@ -1,5 +1,6 @@
 // Bone/skull
 /decl/archaeological_find/fossil
+	uses_item_name = TRUE
 	has_prefix = FALSE
 	has_material = FALSE
 	possible_items = list(
@@ -18,6 +19,5 @@
 
 // Plant
 /decl/archaeological_find/fossil/plant
-	uses_item_name = TRUE
 	possible_items = list(/obj/item/fossil/plant = 1)
 	additional_desc = "A fossilised shred of alien plant matter."

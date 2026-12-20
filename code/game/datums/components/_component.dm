@@ -31,6 +31,11 @@
 /datum/component/proc/on_crossed(atom/movable/mover)
 	return
 
+// Called when somebody speaks near the parent, if the parent is an /obj.
+// If the parent has its own hear_talk(), that has to call ..() for this to work.
+/datum/component/proc/on_hear_talk(mob/speaker, message)
+	return
+
 /datum/component/Destroy()
 	// Ensures that components remove themselves from their parents when Destroy()'d.
 	if(isnotnull(parent_datum))

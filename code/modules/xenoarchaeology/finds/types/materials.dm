@@ -1,5 +1,6 @@
 // Sheets of material
 /decl/archaeological_find/sheets
+	uses_item_name = TRUE
 	has_material = FALSE
 	possible_items = list(
 		/obj/item/stack/sheet/steel = 1,
@@ -22,6 +23,7 @@
 
 // Rods
 /decl/archaeological_find/rods
+	uses_item_name = TRUE
 	has_prefix = FALSE
 	has_material = FALSE
 	possible_items = list(/obj/item/stack/rods = 1)
@@ -29,6 +31,7 @@
 
 // Shard
 /decl/archaeological_find/shard
+	uses_item_name = TRUE
 	has_prefix = FALSE
 	has_material = FALSE
 	possible_items = list(

@@ -1,5 +1,6 @@
 // Cult blade
 /decl/archaeological_find/cult_blade
+	uses_item_name = TRUE
 	has_prefix = FALSE
 	has_material = FALSE
 	possible_items = list(/obj/item/melee/cultblade = 1)
@@ -7,6 +8,7 @@
 
 // Arcane clothing
 /decl/archaeological_find/cult_robes
+	uses_item_name = TRUE
 	has_prefix = FALSE
 	possible_items = list(
 		/obj/item/clothing/head/culthood = 1,

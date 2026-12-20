@@ -164,8 +164,9 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 	//some find types delete the /obj/item/archaeological_find and replace it with something else, this handles when that happens
 	//yuck
 	var/display_name = "something"
-	if(isnull(X))
+	if(GC_DESTROYED(X))
 		X = last_find
+	last_find = null
 	if(isnotnull(X))
 		display_name = X.name
 
