@@ -14,7 +14,7 @@
 	var/list/alarms_to_clear = list()
 	var/list/alarm_types_show = list("Motion" = 0, "Fire" = 0, "Atmosphere" = 0, "Power" = 0, "Camera" = 0)
 	var/list/alarm_types_clear = list("Motion" = 0, "Fire" = 0, "Atmosphere" = 0, "Power" = 0, "Camera" = 0)
-	var/viewalerts = FALSE // Whether we've opened the alerts window.
+	var/viewalerts = FALSE // Whether we've got the alerts window open.
 
 /mob/living/silicon/proc/triggerAlarm(class, area/A, list/cameralist, source)
 	var/list/alarmlist = alarms[class]
@@ -58,7 +58,9 @@
 		dat += "<BR>\n"
 
 	viewalerts = TRUE
-	SHOW_BROWSER(get_active_body(), dat, "window=silicon_alerts")
+	var/mob/living/silicon/viewer = get_active_body()
+	SHOW_BROWSER(viewer, dat, "window=silicon_alerts")
+	onclose(viewer, "silicon_alerts", src)
 
 // Shells show the alarms of whoever is controlling them.
 /mob/living/silicon/robot/show_alerts()
@@ -99,20 +101,9 @@
 			else if(length(alarms_to_show))
 				var/msg = "--- "
 
-				if(alarm_types_show["Motion"])
-					msg += "MOTION: [alarm_types_show["Motion"]] alarms detected. - "
-
-				if(alarm_types_show["Fire"])
-					msg += "FIRE: [alarm_types_show["Fire"]] alarms detected. - "
-
-				if(alarm_types_show["Atmosphere"])
-					msg += "ATMOSPHERE: [alarm_types_show["Atmosphere"]] alarms detected. - "
-
-				if(alarm_types_show["Power"])
-					msg += "POWER: [alarm_types_show["Power"]] alarms detected. - "
-
-				if(alarm_types_show["Camera"])
-					msg += "CAMERA: [alarm_types_show["Power"]] alarms detected. - "
+				for(var/class, count in alarm_types_show)
+					if(count)
+						msg += "[uppertext(class)]: [count] alarms detected. - "
 
 				msg += "<A href='byond://?src=\ref[src];showalerts=1'>\[Show Alerts\]</a>"
 				to_chat(get_active_body(), msg)
@@ -124,27 +115,16 @@
 			else if(length(alarms_to_clear))
 				var/msg = "--- "
 
-				if(alarm_types_clear["Motion"])
-					msg += "MOTION: [alarm_types_clear["Motion"]] alarms cleared. - "
-
-				if(alarm_types_clear["Fire"])
-					msg += "FIRE: [alarm_types_clear["Fire"]] alarms cleared. - "
-
-				if(alarm_types_clear["Atmosphere"])
-					msg += "ATMOSPHERE: [alarm_types_clear["Atmosphere"]] alarms cleared. - "
-
-				if(alarm_types_clear["Power"])
-					msg += "POWER: [alarm_types_clear["Power"]] alarms cleared. - "
-
-				if(alarm_types_show["Camera"])
-					msg += "CAMERA: [alarm_types_show["Power"]] alarms detected. - "
+				for(var/class, count in alarm_types_clear)
+					if(count)
+						msg += "[uppertext(class)]: [count] alarms cleared. - "
 
 				msg += "<A href='byond://?src=\ref[src];showalerts=1'>\[Show Alerts\]</a>"
 				to_chat(get_active_body(), msg)
 
 			alarms_to_show = list()
 			alarms_to_clear = list()
-			for(var/i = 1; i < length(alarm_types_show); i++)
-				alarm_types_show[i] = 0
-			for(var/i = 1; i < length(alarm_types_clear); i++)
-				alarm_types_clear[i] = 0
+			for(var/class in alarm_types_show)
+				alarm_types_show[class] = 0
+			for(var/class in alarm_types_clear)
+				alarm_types_clear[class] = 0

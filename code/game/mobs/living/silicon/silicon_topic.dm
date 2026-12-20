@@ -17,3 +17,6 @@
 
 	else if(topic.has("showalerts"))
 		show_alerts()
+
+	else if(topic.has("close")) // The alerts window was closed, so new alarms shouldn't open it again.
+		viewalerts = FALSE

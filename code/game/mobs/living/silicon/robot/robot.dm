@@ -10,10 +10,11 @@
 	ident = rand(1, 999)
 
 	laws = new default_law_type()
-	connected_ai = select_active_ai_with_fewest_borgs()
-	if(isnotnull(connected_ai) && should_link_to_ai())
-		connected_ai.connected_robots.Add(src)
-		lawsync()
+	if(should_link_to_ai())
+		connected_ai = select_active_ai_with_fewest_borgs()
+		if(isnotnull(connected_ai))
+			connected_ai.connected_robots.Add(src)
+			lawsync()
 
 	if(isnull(radio))
 		radio = new /obj/item/radio/borg(src)
@@ -194,14 +195,21 @@
 /mob/living/silicon/robot/proc/self_destruct()
 	gib()
 
+// Tells our AI about something that's happened to us.
 /mob/living/silicon/robot/proc/notify_ai(notify_type, old_name = "", new_name = "")
-	if(isnotnull(connected_ai))
+	if(isnull(connected_ai) || is_shell || !is_on_robotics_console())
 		return
+	if(notify_type != 1 && isnull(mind)) // We're still being set up, so it'll be told about us once we're finished.
+		return
+	if(notify_type == 3 && old_name == new_name)
+		return
+
+	var/mob/living/silicon/listener = connected_ai.get_active_body()
 
 	switch(notify_type)
 		if(1) // New Cyborg
-			to_chat(connected_ai, "<br><br>[SPAN_NOTICE("NOTICE - New cyborg connection detected: <a href='byond://?src=\ref[connected_ai];track2=\ref[connected_ai];track=\ref[src]'>[name]</a>")]<br>")
+			to_chat(listener, "<br><br>[SPAN_NOTICE("NOTICE - New cyborg connection detected: <a href='byond://?src=\ref[connected_ai];track2=\ref[connected_ai];track=\ref[src]'>[name]</a>")]<br>")
 		if(2) // New Module
-			to_chat(connected_ai, "<br><br>[SPAN_NOTICE("NOTICE - Cyborg module change detected: [name] has loaded the [model.display_name] model.")]<br>")
+			to_chat(listener, "<br><br>[SPAN_NOTICE("NOTICE - Cyborg module change detected: [name] has loaded the [model.display_name] model.")]<br>")
 		if(3) // New Name
-			to_chat(connected_ai, "<br><br>[SPAN_NOTICE("NOTICE - Cyborg reclassification detected: [old_name] is now designated as [new_name].")]<br>")
+			to_chat(listener, "<br><br>[SPAN_NOTICE("NOTICE - Cyborg reclassification detected: [old_name] is now designated as [new_name].")]<br>")

@@ -116,7 +116,7 @@
 	to_chat(O, "<B>To look at other parts of the station, click on yourself to get a camera menu.</B>")
 	to_chat(O, "<B>While observing through a camera, you can use most (networked) devices which you can see, such as computers, APCs, intercoms, doors, etc.</B>")
 	to_chat(O, "To use something, simply click on it.")
-	to_chat(O, {"Use say ":b to speak to your cyborgs through binary."})
+	to_chat(O, "Use say \"[LANGUAGE_PREFIX_KEY]b message\" to speak to your cyborgs through binary.")
 	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	if(!malf_role.is_chosen(O.mind))
 		O.show_laws()

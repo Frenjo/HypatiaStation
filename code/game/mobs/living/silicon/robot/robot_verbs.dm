@@ -30,6 +30,7 @@
 
 	if(!is_component_functioning("diagnosis unit"))
 		to_chat(src, SPAN_WARNING("Your self-diagnosis component isn't functioning."))
+		return
 
 	var/dat = "<HEAD><TITLE>[name] Self-Diagnosis Report</TITLE></HEAD><BODY>\n"
 	for(var/V in components)

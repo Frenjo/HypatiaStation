@@ -400,6 +400,8 @@ PROCESS_DEF(ticker)
 			continue
 		if(isnotnull(robo.connected_ai))
 			continue
+		if(isdrone(robo) && !robo.emagged) // Drones never have an AI, so they're only worth mentioning if somebody subverted them.
+			continue
 
 		if(robo.stat != DEAD)
 			to_world("<b>[robo.name] (Played by: [robo.key]) survived as an AI-less borg! Its laws were:</b>")

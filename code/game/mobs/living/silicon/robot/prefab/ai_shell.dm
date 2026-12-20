@@ -10,7 +10,6 @@
 
 /mob/living/silicon/robot/ai_shell/New()
 	. = ..()
-	connected_ai = null // The first AI to control us becomes our owner.
 	shell_interface = new /obj/item/shell_interface(src)
 	verbs.Remove(/mob/living/silicon/robot/verb/namepick)
 
@@ -29,6 +28,7 @@
 	QDEL_NULL(shell_interface)
 	..()
 
+// The first AI to control us becomes our owner.
 /mob/living/silicon/robot/ai_shell/should_link_to_ai()
 	return FALSE
 

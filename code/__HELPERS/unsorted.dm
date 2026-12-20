@@ -181,7 +181,7 @@
 	var/mob/living/silicon/ai/selected = null
 	var/list/active = active_ais()
 	for_no_type_check(var/mob/living/silicon/ai/A, active)
-		if(isnull(selected) || (selected.connected_robots > A.connected_robots))
+		if(isnull(selected) || length(selected.connected_robots) > length(A.connected_robots))
 			selected = A
 
 	return selected

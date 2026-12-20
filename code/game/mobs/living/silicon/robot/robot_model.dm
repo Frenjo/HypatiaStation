@@ -39,7 +39,7 @@
 	for(var/camera_network in model.camera_networks)
 		camera?.network.Remove(camera_network)
 	QDEL_NULL(model)
-	status_flags &= CANPUSH
+	status_flags |= CANPUSH
 	transform_to_model(/obj/item/robot_model/default)
 
 /mob/living/silicon/robot/proc/transform_to_model(model_path)

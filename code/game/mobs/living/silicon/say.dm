@@ -80,7 +80,7 @@
 	if(message_mode && handle_message_mode(message, message_mode, verbage, speaking))
 		return
 
-	return ..(message, null, verbage)
+	return ..(message, speaking, verbage)
 
 // Sends a message to wherever its radio key says that it should go.
 // Returns TRUE if it's been handled, or FALSE if it should just be said out loud.

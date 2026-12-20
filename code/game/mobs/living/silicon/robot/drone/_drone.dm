@@ -53,10 +53,6 @@
 		selected_icon = TRUE
 
 // Redefining some robot procs...
-// Drones get their first laws from an AI if there is one, even though they don't stay synced with it.
-/mob/living/silicon/robot/drone/should_link_to_ai()
-	return TRUE
-
 // There's a specific console for drones.
 /mob/living/silicon/robot/drone/is_on_robotics_console()
 	return FALSE
@@ -77,13 +73,13 @@
 	switch(health)
 		if(35 to INFINITY)
 			return "health0"
-		if(25 to 34)
+		if(25 to 35)
 			return "health1"
-		if(15 to 24)
+		if(15 to 25)
 			return "health2"
-		if(5 to 14)
+		if(5 to 15)
 			return "health3"
-		if(0 to 4)
+		if(0 to 5)
 			return "health4"
 		if(-35 to 0)
 			return "health5"

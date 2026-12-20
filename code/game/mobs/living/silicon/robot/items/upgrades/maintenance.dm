@@ -36,10 +36,11 @@
 	if(!..())
 		return FALSE
 
+	var/old_name = robby.name
 	robby.name = heldname
 	robby.custom_name = heldname
 	robby.real_name = heldname
-	robby.notify_ai(3, robby.name, heldname)
+	robby.notify_ai(3, old_name, heldname)
 	return TRUE
 
 /*
