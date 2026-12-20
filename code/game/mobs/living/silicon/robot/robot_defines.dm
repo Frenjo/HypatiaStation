@@ -23,7 +23,6 @@
 
 	var/sight_mode = 0
 	var/custom_name = ""
-	var/custom_sprite = FALSE // Due to all the sprites involved, a var for our custom borgs may be best.
 	var/crisis //Admin-settable for combat module use.
 
 	var/obj/item/tank/jetpack/installed_jetpack = null // Added by the mining jetpack upgrade.
@@ -53,7 +52,6 @@
 	var/has_power = 1
 	var/ident = 0
 	//var/list/laws = list()
-	var/viewalerts = 0
 	var/lower_mod = 0
 	var/datum/effect/system/ion_trail_follow/ion_trail = null
 	var/datum/effect/system/spark_spread/spark_system //So they can initialize sparks whenever/N

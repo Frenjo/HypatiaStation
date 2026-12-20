@@ -29,22 +29,8 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 	if(stat || aiRestorePowerRoutine)
 		return
 
-	if(!custom_sprite) //Check to see if custom sprite time, checking the appopriate file to change a var
-		var/file = file2text("config/custom_sprites.txt")
-		var/lines = splittext(file, "\n")
-
-		for(var/line in lines)
-		// split & clean up
-			var/list/Entry = splittext(line, ":")
-			for(var/i in 1 to length(Entry))
-				Entry[i] = trim(Entry[i])
-
-			if(length(Entry) < 2)
-				continue;
-
-			if(Entry[1] == ckey && Entry[2] == real_name)
-				custom_sprite = TRUE //They're in the list? Custom sprite time
-				icon = 'icons/mob/silicon/custom-synthetic.dmi'
+	if(!custom_sprite)
+		check_custom_sprite(":")
 
 		//if(icon_state == initial(icon_state))
 	var/icontype = ""

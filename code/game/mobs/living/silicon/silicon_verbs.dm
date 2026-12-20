@@ -23,53 +23,14 @@ GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
 	set category = PANEL_SILICON_COMMANDS
 	set name = "Show Alerts"
 
-	var/dat = "<HEAD><TITLE>Current Station Alerts</TITLE><META HTTP-EQUIV='Refresh' CONTENT='10'></HEAD><BODY>\n"
-	for(var/cat in alarms)
-		dat += "<B>[cat]</B><BR>\n"
-		var/list/alarmlist = alarms[cat]
-		if(length(alarmlist))
-			for(var/area_name in alarmlist)
-				var/datum/alarm/alarm = alarmlist[area_name]
-				dat += "<NOBR>"
-				var/cameratext = ""
-				if(alarm.cameras)
-					for(var/obj/machinery/camera/I in alarm.cameras)
-						cameratext += "[cameratext == "" ? "" : " | "]<A href='byond://?src=\ref[src];switchcamera=\ref[I]'>[I.c_tag]</A>"
-				dat += "-- [alarm.area.name] ([cameratext ? cameratext : "No Camera"])"
-
-				if(length(alarm.sources) > 1)
-					dat += " - [length(alarm.sources)] sources"
-				dat += "</NOBR><BR>\n"
-		else
-			dat += "-- All Systems Nominal<BR>\n"
-		dat += "<BR>\n"
-
-	viewalerts = 1
-	SHOW_BROWSER(src, dat, "window=aialerts")
+	show_alerts()
 
 // Robot
 /mob/living/silicon/robot/verb/robot_alerts()
 	set category = PANEL_SILICON_COMMANDS
 	set name = "Show Alerts"
 
-	var/dat = "<HEAD><TITLE>Current Station Alerts</TITLE><META HTTP-EQUIV='Refresh' CONTENT='10'></HEAD><BODY>\n"
-	for(var/cat in alarms)
-		dat += "<B>[cat]</B><BR>\n"
-		var/list/alarmlist = alarms[cat]
-		if(length(alarmlist))
-			for(var/area_name in alarmlist)
-				var/datum/alarm/alarm = alarmlist[area_name]
-				dat += "<NOBR>"
-				dat += "-- [area_name]"
-				if(length(alarm.sources) > 1)
-					dat += "- [length(alarm.sources)] sources"
-				dat += "</NOBR><BR>\n"
-		else
-			dat += "-- All Systems Nominal<BR>\n"
-		dat += "<BR>\n"
-
-	viewalerts = 1
-	SHOW_BROWSER(src, dat, "window=robotalerts")
+	show_alerts()
 
 /*
  * Show Station Manifest

@@ -14,6 +14,7 @@
 	var/list/alarms_to_clear = list()
 	var/list/alarm_types_show = list("Motion" = 0, "Fire" = 0, "Atmosphere" = 0, "Power" = 0, "Camera" = 0)
 	var/list/alarm_types_clear = list("Motion" = 0, "Fire" = 0, "Atmosphere" = 0, "Power" = 0, "Camera" = 0)
+	var/viewalerts = FALSE // Whether we've opened the alerts window.
 
 /mob/living/silicon/proc/triggerAlarm(class, area/A, list/cameralist, source)
 	var/list/alarmlist = alarms[class]
@@ -39,6 +40,36 @@
 			alarmlist -= A.name
 
 	return !cleared
+
+// Opens a window which lists every current alarm.
+/mob/living/silicon/proc/show_alerts()
+	var/dat = "<HEAD><TITLE>Current Station Alerts</TITLE><META HTTP-EQUIV='Refresh' CONTENT='10'></HEAD><BODY>\n"
+	for(var/class in alarms)
+		dat += "<B>[class]</B><BR>\n"
+		var/list/alarmlist = alarms[class]
+		for(var/area_name in alarmlist)
+			var/datum/alarm/alarm = alarmlist[area_name]
+			dat += "<NOBR>-- [get_alarm_text(alarm)]"
+			if(length(alarm.sources) > 1)
+				dat += " - [length(alarm.sources)] sources"
+			dat += "</NOBR><BR>\n"
+		if(!length(alarmlist))
+			dat += "-- All Systems Nominal<BR>\n"
+		dat += "<BR>\n"
+
+	viewalerts = TRUE
+	SHOW_BROWSER(src, dat, "window=silicon_alerts")
+
+// Returns how an alarm is described in the alerts window.
+/mob/living/silicon/proc/get_alarm_text(datum/alarm/alarm)
+	return alarm.area.name
+
+// AIs can also jump to any cameras which can see it.
+/mob/living/silicon/ai/get_alarm_text(datum/alarm/alarm)
+	var/list/camera_links = list()
+	for(var/obj/machinery/camera/camera in alarm.cameras)
+		camera_links += "<A href='byond://?src=\ref[src];switchcamera=\ref[camera]'>[camera.c_tag]</A>"
+	return "[alarm.area.name] ([length(camera_links) ? jointext(camera_links, " | ") : "No Camera"])"
 
 /mob/living/silicon/proc/queueAlarm(message, type, incoming = 1)
 	var/in_cooldown = length(alarms_to_show) || length(alarms_to_clear)

@@ -14,3 +14,6 @@
 
 	else if(topic.has("laws")) // With how my law selection code works, I changed statelaws from a verb to a proc, and call it through my law selection panel. --NeoFite
 		state_laws()
+
+	else if(topic.has("showalerts"))
+		show_alerts()

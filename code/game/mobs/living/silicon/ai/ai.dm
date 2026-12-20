@@ -24,11 +24,9 @@
 	var/list/connected_robots = list()
 	var/aiRestorePowerRoutine = 0
 	//var/list/laws = list()
-	var/viewalerts = 0
 	var/icon/holo_icon //Default is assigned when AI is created.
 	var/obj/item/pda/ai/aiPDA = null
 	var/obj/item/multitool/aiMulti = null
-	var/custom_sprite = FALSE //For our custom sprites
 //Hud stuff
 
 	//MALFUNCTION
@@ -116,15 +114,7 @@
 
 			job = "AI"
 
-	hud_list[HEALTH_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[STATUS_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[ID_HUD]			= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[WANTED_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPSHIELD_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPLOYAL_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPCHEM_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPTRACK_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[SPECIALROLE_HUD]	= image('icons/hud/hud.dmi', src, "hudblank")
+	create_hud_images()
 
 	GLOBL.ai_list.Add(src)
 
@@ -167,8 +157,6 @@
 	. = ..()
 	if(topic.has("switchcamera"))
 		switchCamera(topic.get_and_locate("switchcamera")) in global.CTcameranet.cameras
-	else if(topic.has("showalerts"))
-		ai_alerts()
 	//Carn: holopad requests
 	else if(topic.has("jumptoholopad"))
 		var/obj/machinery/hologram/holopad/H = topic.get_and_locate("jumptoholopad")
@@ -240,7 +228,7 @@
 	queueAlarm("--- [class] alarm detected in [A.name]! ([cameratext ? cameratext : "No Camera"])", class)
 
 	if(viewalerts)
-		ai_alerts()
+		show_alerts()
 
 /mob/living/silicon/ai/cancelAlarm(class, area/A, source)
 	var/has_alarm = ..()
@@ -248,7 +236,7 @@
 	if(!has_alarm)
 		queueAlarm("--- [class] alarm in [A.name] has been cleared.", class, 0)
 		if(viewalerts)
-			ai_alerts()
+			show_alerts()
 
 	return has_alarm
 

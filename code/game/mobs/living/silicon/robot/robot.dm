@@ -43,15 +43,7 @@
 		cell_component.wrapped = cell
 		cell_component.installed = ROBOT_COMPONENT_INSTALLED
 
-	hud_list[HEALTH_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[STATUS_HUD]		= image('icons/hud/hud.dmi', src, "hudhealth100")
-	hud_list[ID_HUD]			= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[WANTED_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPSHIELD_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPLOYAL_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPCHEM_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPTRACK_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[SPECIALROLE_HUD]	= image('icons/hud/hud.dmi', src, "hudblank")
+	create_hud_images("hudhealth100")
 
 	if(isdrone(src))
 		playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
@@ -118,7 +110,7 @@
 
 	if(!has_alarm)
 		queueAlarm("--- [class] alarm in [A.name] has been cleared.", class, 0)
-//		if (viewalerts) robot_alerts()
+//		if (viewalerts) show_alerts()
 	return has_alarm
 
 // Call when target overlay should be added/removed.
@@ -159,24 +151,8 @@
 	if(isnotnull(camera))
 		camera.c_tag = changed_name
 
-	if(!custom_sprite) //Check for custom sprite
-		var/file = file2text("config/custom_sprites.txt")
-		var/lines = splittext(file, "\n")
-
-		for(var/line in lines)
-		// split & clean up
-			var/list/Entry = splittext(line, "-")
-			for(var/i in 1 to length(Entry))
-				Entry[i] = trim(Entry[i])
-
-			if(length(Entry) < 2)
-				continue;
-
-			if(Entry[1] == ckey && Entry[2] == real_name) // They're in the list? Custom sprite time, var and icon change required.
-				custom_sprite = TRUE
-				icon = 'icons/mob/silicon/custom-synthetic.dmi'
-				if(icon_state == "robot")
-					icon_state = "[ckey]-Standard"
+	if(!custom_sprite && check_custom_sprite("-") && icon_state == "robot")
+		icon_state = "[ckey]-Standard"
 
 // this function displays jetpack pressure in the stat panel
 /mob/living/silicon/robot/proc/show_jetpack_pressure()
@@ -198,12 +174,6 @@
 		stat(null, "Charge Left: [cell.charge]/[cell.maxcharge]")
 	else
 		stat(null, "No Cell Inserted!")
-
-/mob/living/silicon/robot/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("showalerts"))
-		robot_alerts()
-		return
 
 /mob/living/silicon/robot/proc/radio_menu()
 	radio.interact(src) // Just use the radio's Topic() instead of bullshit special-snowflake code.

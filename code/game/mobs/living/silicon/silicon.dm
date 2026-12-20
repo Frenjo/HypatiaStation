@@ -14,6 +14,8 @@
 	var/obj/item/radio/radio = null // What we talk into when using a radio key.
 	var/local_transmit //If set, can only speak to others of the same type within a short range.
 
+	var/custom_sprite = FALSE // Whether we're using a sprite from config/custom_sprites.txt.
+
 	var/sensor_mode = 0 //Determines the current HUD.
 
 	// Whether each law is "Yes" or "No" for being stated, which is read with get_law_check().
@@ -25,6 +27,28 @@
 	speech_synthesizer_langs = list()
 	. = ..()
 	add_silicon_verbs()
+
+// Creates all of the images which are shown to people with HUDs.
+/mob/living/silicon/proc/create_hud_images(status_icon_state = "hudblank")
+	var/static/list/blank_huds = list(
+		HEALTH_HUD, ID_HUD, WANTED_HUD, IMPSHIELD_HUD, IMPLOYAL_HUD,
+		IMPCHEM_HUD, IMPTRACK_HUD, SPECIALROLE_HUD
+	)
+	for(var/hud_index in blank_huds)
+		hud_list[hud_index] = image('icons/hud/hud.dmi', src, "hudblank")
+	hud_list[STATUS_HUD] = image('icons/hud/hud.dmi', src, status_icon_state)
+
+// Switches us to the custom sprites if our player has one for our current name.
+// Every line in the file is a ckey and then a name, with a separator between them.
+/mob/living/silicon/proc/check_custom_sprite(separator)
+	for(var/line in splittext(file2text("config/custom_sprites.txt"), "\n"))
+		var/list/entry = splittext(line, separator)
+		if(length(entry) < 2)
+			continue
+		if(trim(entry[1]) == ckey && trim(entry[2]) == real_name)
+			custom_sprite = TRUE
+			icon = 'icons/mob/silicon/custom-synthetic.dmi'
+	return custom_sprite
 
 /mob/living/silicon/drop_item()
 	return
