@@ -1,0 +1,86 @@
+/*
+ * Hive Silo
+ *
+ * Stores most of a hive's materials, and smelts its ore. Anybody can put sheets in, or take them out by hand.
+ */
+/obj/machinery/hive/silo
+	name = "hive silo"
+	desc = "A large tank full of neatly stacked sheets of metal."
+	icon_state = "hive_silo"
+
+	kit_cost = alist(/decl/material/steel = 15 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
+
+/obj/machinery/hive/silo/New()
+	. = ..()
+	var/datum/component/material_container/container = add_component(/datum/component/material_container, /datum/hive::accepted_materials)
+	container.set_max_capacity(100 MATERIAL_SHEETS)
+
+/obj/machinery/hive/silo/update_icon()
+	icon_state = is_working() ? "hive_silo" : "hive_silo-off"
+
+/obj/machinery/hive/silo/get_examine_text(mob/user)
+	. = ..()
+	GET_COMPONENT(container, /datum/component/material_container)
+	var/list/descriptions = list()
+	for_no_type_check_assoc(var/decl/material/material_type, amount, container.get_all_materials())
+		if(amount)
+			descriptions += get_material_text(material_type, amount)
+	. += SPAN_INFO("It contains [english_list(descriptions, "nothing")].")
+
+/obj/machinery/hive/silo/attack_by(obj/item/I, mob/user)
+	if(user.a_intent != INTENT_HARM && hive?.insert_materials(I, user, src))
+		add_fingerprint(user)
+		return TRUE
+	return ..()
+
+/obj/machinery/hive/silo/attack_hand(mob/user)
+	. = ..()
+	if(.)
+		return
+	take_sheets(user)
+
+// Lets anybody next to us take some sheets out.
+/obj/machinery/hive/silo/proc/take_sheets(mob/user)
+	if(!can_take_sheets(user))
+		to_chat(user, SPAN_WARNING("You need to be next to \the [src] to take anything out."))
+		return
+
+	GET_COMPONENT(container, /datum/component/material_container)
+	var/list/choices = list()
+	for_no_type_check_assoc(var/decl/material/material_type, amount, container.get_all_materials())
+		var/sheets = floor(amount / material_type::per_unit)
+		if(sheets)
+			choices["[material_type::name] ([sheets])"] = material_type
+	if(!length(choices))
+		to_chat(user, SPAN_WARNING("\The [src] is empty."))
+		return
+
+	var/choice = input(user, "What do you want to take out?", name) as null | anything in choices
+	if(isnull(choice))
+		return
+	var/sheets = input(user, "How many sheets do you want to take out?", name, 10) as null | num
+	if(isnull(sheets) || GC_DESTROYED(src) || !can_take_sheets(user))
+		return
+	var/decl/material/material_type = choices[choice]
+	var/taken = container.eject_sheets(material_type, clamp(round(sheets), 0, /obj/item/stack/sheet::max_amount))
+	if(!taken)
+		return
+
+	var/description = "[taken] [lowertext(material_type::name)]"
+	user.visible_message(
+		SPAN_INFO("[user] takes some materials out of \the [src]."),
+		SPAN_INFO("You take [description] out of \the [src].")
+	)
+	hive?.report_outsider(user, SPAN_WARNING("[user] has taken [description] out of your [name]."))
+
+/obj/machinery/hive/silo/proc/can_take_sheets(mob/user)
+	return Adjacent(user) && !user.incapacitated()
+
+/obj/machinery/hive/silo/on_destroyed()
+	. = ..()
+	drop_half_materials(src)
+
+/obj/machinery/hive/silo/pack_up()
+	GET_COMPONENT(container, /datum/component/material_container)
+	container.eject_all_sheets()
+	. = ..()

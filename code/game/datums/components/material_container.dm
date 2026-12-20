@@ -123,8 +123,11 @@
 	var/total_amount = round(_stored_materials[material_type] / per_unit)
 	var/sheet_amount = min(total_amount, number)
 	if(sheet_amount > 0 && remove_amount(material_type, sheet_amount * per_unit))
-		new sheet_path(GET_TURF(parent_datum), sheet_amount)
 		. = sheet_amount
+		while(sheet_amount > 0) // This might be more than what fits in one stack.
+			var/stack_amount = min(sheet_amount, /obj/item/stack/sheet::max_amount)
+			new sheet_path(GET_TURF(parent_datum), stack_amount)
+			sheet_amount -= stack_amount
 
 // Adds the provided material amounts to the container's stored materials.
 // Returns the total amount of materials added.

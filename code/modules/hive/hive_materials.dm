@@ -1,0 +1,173 @@
+/*
+ * Hive Materials
+ *
+ * These are kept in the mainframe's own small store and the hive silo, see structures/silo.dm.
+ * Anything that's added fills the mainframe first, while anything that's spent comes out of the silo first.
+ */
+/datum/hive
+	// Every material that we can store.
+	var/static/list/accepted_materials = list(
+		/decl/material/steel, /decl/material/glass, /decl/material/gold,
+		/decl/material/silver, /decl/material/plasma
+	)
+	// What each type of ore is smelted into.
+	var/static/list/ore_materials = list(
+		/obj/item/ore/iron = /decl/material/steel,
+		/obj/item/ore/glass = /decl/material/glass,
+		/obj/item/ore/gold = /decl/material/gold,
+		/obj/item/ore/silver = /decl/material/silver,
+		/obj/item/ore/plasma = /decl/material/plasma
+	)
+
+// Returns our silo if it can be used, or null if there isn't one.
+/datum/hive/proc/get_working_silo()
+	RETURN_TYPE(/obj/machinery/hive/silo)
+
+	var/obj/machinery/hive/silo/silo = locate() in structures
+	return silo?.is_working() ? silo : null
+
+// Returns everything that we can spend materials from, in the order that they're used.
+/datum/hive/proc/get_material_containers()
+	RETURN_TYPE(/list/datum/component/material_container)
+
+	. = list()
+	var/obj/machinery/hive/silo/silo = get_working_silo()
+	if(isnotnull(silo))
+		. += silo.get_component(/datum/component/material_container)
+	if(isnotnull(mainframe))
+		. += mainframe.get_component(/datum/component/material_container)
+
+// Returns how much of a material we can spend, in cm3.
+// When checking several materials, get the containers once and provide them each time.
+/datum/hive/proc/get_material_amount(material_type, list/datum/component/material_container/containers = get_material_containers())
+	. = 0
+	for_no_type_check(var/datum/component/material_container/container, containers)
+		. += container.get_type_amount(material_type)
+
+/datum/hive/proc/has_materials(alist/cost, list/datum/component/material_container/containers = get_material_containers())
+	for(var/material_type, amount in cost)
+		if(get_material_amount(material_type, containers) < amount)
+			return FALSE
+	return TRUE
+
+// Spends some materials. Returns TRUE if we had enough, otherwise nothing is spent.
+/datum/hive/proc/use_materials(alist/cost)
+	var/list/datum/component/material_container/containers = get_material_containers()
+	if(!has_materials(cost, containers))
+		return FALSE
+	for(var/material_type, amount in cost)
+		var/amount_left = amount
+		for_no_type_check(var/datum/component/material_container/container, containers)
+			var/used = min(amount_left, container.get_type_amount(material_type))
+			container.remove_amount(material_type, used)
+			amount_left -= used
+	return TRUE
+
+// Drops some sheets for a hivebot or the crew to pick up. Returns how many there were.
+/datum/hive/proc/drop_materials(material_type, sheets)
+	. = 0
+	for_no_type_check(var/datum/component/material_container/container, get_material_containers())
+		. += container.eject_sheets(material_type, sheets - .)
+
+// Returns the material that we'd get from some ore or sheets, or null if we can't use them.
+/datum/hive/proc/get_accepted_material(obj/item/thing)
+	var/obj/item/stack/sheet/sheets = thing
+	if(!istype(sheets))
+		return ore_materials[thing.type]
+	if(isnull(sheets.matter_amounts)) // Cyborg sheets refill for free.
+		return null
+	var/material_type = sheets.material?.type
+	return (material_type in accepted_materials) ? material_type : null
+
+// Adds sheets, ore, or a bag of either to one of our stores. Returns FALSE if it isn't any of those.
+/datum/hive/proc/insert_materials(obj/item/I, mob/user, atom/movable/store)
+	var/list/obj/item/things = list(I)
+	if(istype(I, /obj/item/bag/ore) || istype(I, /obj/item/bag/sheetsnatcher))
+		I.storage.hide_from(user)
+		things = I.contents.Copy()
+		if(!length(things))
+			to_chat(user, SPAN_WARNING("\The [I] is empty."))
+			return TRUE
+	else if(!istype(I, /obj/item/stack/sheet) && !istype(I, /obj/item/ore))
+		return FALSE
+
+	// A structure without any power can still hold sheets, but it isn't connected to anything else.
+	var/obj/machinery/hive/structure = store
+	var/can_smelt = !istype(structure) || structure.is_working()
+	var/list/datum/component/material_container/containers = list()
+	if(can_smelt)
+		for_no_type_check(var/datum/component/material_container/container, get_material_containers())
+			containers.Insert(1, container) // The other way around from how they're spent.
+	else
+		containers += store.get_component(/datum/component/material_container)
+
+	var/alist/added = alist()
+	var/problem = null // Why we couldn't use the last thing that we tried.
+	for_no_type_check(var/obj/item/thing, things)
+		var/material_type = get_accepted_material(thing)
+		if(isnull(material_type))
+			problem = "\The [store] can't use \the [thing]."
+			continue
+		var/is_sheets = istype(thing, /obj/item/stack/sheet)
+		if(!is_sheets && !can_smelt)
+			problem = "\The [store] needs power to smelt ore."
+			continue
+
+		var/added_sheets = 0
+		for_no_type_check(var/datum/component/material_container/container, containers)
+			if(is_sheets)
+				added_sheets += container.add_sheets(thing)
+			else if(container.add_amount(material_type, 1 MATERIAL_SHEET))
+				added_sheets++
+				qdel(thing)
+			if(GC_DESTROYED(thing))
+				break
+		if(added_sheets)
+			added[material_type] += added_sheets
+		else
+			problem = "\The [store] can't hold any more of that."
+
+	if(!length(added))
+		to_chat(user, SPAN_WARNING(problem))
+		return TRUE
+
+	var/list/descriptions = list()
+	for_no_type_check_assoc(var/decl/material/material_type, amount, added)
+		descriptions += "[amount] [lowertext(material_type::name)]"
+	var/description = english_list(descriptions)
+	user.visible_message(
+		SPAN_INFO("[user] adds some materials to \the [store]."),
+		SPAN_INFO("You add [description] to \the [store].")
+	)
+	report_outsider(user, SPAN_NOTICE("[user] has added [description] to \the [store]."))
+	return TRUE
+
+// Makes a kit, which a hivebot can unpack into a structure. Returns the kit, or null if we can't make it.
+/datum/hive/proc/make_kit(obj/machinery/hive/structure_type)
+	RETURN_TYPE(/obj/item/hive_kit)
+
+	var/atom/movable/source = get_working_silo() || mainframe
+	if(isnull(source) || !can_have_more(structure_type))
+		return null
+	var/alist/cost = get_kit_cost(structure_type)
+	if(!use_materials(cost))
+		return null
+	. = new /obj/item/hive_kit(get_open_turf_beside(source), structure_type)
+	source.visible_message(SPAN_INFO("\The [source] dispenses \a [.]."))
+
+// Returns what a structure's kit costs.
+/datum/hive/proc/get_kit_cost(structure_type)
+	RETURN_TYPE(/alist)
+
+	var/static/alist/costs = alist()
+	if(isnull(costs[structure_type])) // Lists can't be read from a typepath.
+		var/obj/machinery/hive/structure = new structure_type(null)
+		costs[structure_type] = structure.kit_cost
+		qdel(structure)
+	return costs[structure_type]
+
+// Drops half of everything in a store which has been destroyed. The rest is lost.
+/proc/drop_half_materials(atom/movable/store)
+	var/datum/component/material_container/container = store.get_component(/datum/component/material_container)
+	for_no_type_check_assoc(var/decl/material/material_type, amount, container.get_all_materials())
+		container.eject_sheets(material_type, floor(amount / material_type::per_unit / 2))

@@ -19,14 +19,9 @@
 
 // Creates a basic hivebot next to us.
 /mob/living/silicon/hive_mainframe/proc/create_hivebot()
-	var/turf/location = GET_TURF(src)
-	if(isnull(location))
-		return
-	for(var/turf/open/place in orange(1, location))
-		if(!isspace(place) && !is_blocked_turf(place))
-			location = place
-			break
-	hive.add_hivebot(new /mob/living/silicon/robot/hivebot(location))
+	var/turf/location = get_open_turf_beside(src)
+	if(isnotnull(location))
+		hive.add_hivebot(new /mob/living/silicon/robot/hivebot(location))
 
 // Returns TRUE if we're controlling a hivebot, or there's one that we could be. Any which are out of power or range don't count, as
 // we'd have no way of getting them back.

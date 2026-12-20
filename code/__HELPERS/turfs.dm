@@ -67,3 +67,11 @@
 		M.forceMove(new_turf)
 
 	return new_turf
+
+// Returns an unblocked open turf next to something, or the turf that it's on if there aren't any.
+/proc/get_open_turf_beside(atom/thing)
+	var/turf/location = GET_TURF(thing)
+	for(var/turf/open/place in orange(1, location))
+		if(!isspace(place) && !is_blocked_turf(place))
+			return place
+	return location

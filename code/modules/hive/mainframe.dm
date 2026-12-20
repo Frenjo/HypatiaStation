@@ -40,6 +40,7 @@
 	create_hud_images()
 	add_language(/decl/language/binary/trinary)
 	hive = new /datum/hive(src)
+	create_material_store()
 	create_hivebot() // Every mainframe starts with one.
 
 /mob/living/silicon/hive_mainframe/Destroy()
@@ -75,7 +76,10 @@
 
 /mob/living/silicon/hive_mainframe/Stat()
 	. = ..()
-	if(client.statpanel == PANEL_STATUS && isnotnull(replacement_finish_time))
+	if(client.statpanel != PANEL_STATUS)
+		return
+	show_materials()
+	if(isnotnull(replacement_finish_time))
 		stat("Assembling Hivebot", "[max(0, round((replacement_finish_time - world.time) / (1 SECOND)))] seconds left")
 
 // Returns TRUE if we have a player, even if they've disconnected or are controlling a shell.

@@ -17,6 +17,7 @@
 	if(stat == DEAD)
 		return
 	move_to_hivebot()
+	drop_half_materials(src)
 	hive.mainframe = null
 	return ..()
 
