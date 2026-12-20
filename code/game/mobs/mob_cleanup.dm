@@ -162,7 +162,7 @@ Put (mob/proc)s here that are in dire need of a code cleanup.
 					passed = prob((Cl.permeability_coefficient * 100) - 1)
 					//to_world("Mask pass [passed]")
 
-	if(!passed && spread_type == AIRBORNE && isnull(hud_used?.internals_icon))
+	if(!passed && spread_type == AIRBORNE && isnull(internal)) // Breathing from a tank protects us.
 		passed = (prob((50 * virus.permeability_mod) - 1))
 
 	if(passed)
