@@ -236,7 +236,6 @@
 /mob/living/silicon/robot/attack_weapon(obj/item/W, mob/user)
 	if(!istype(W, /obj/item/robot_analyser) && !istype(W, /obj/item/health_analyser))
 		spark_system.start()
-		return TRUE
 	return ..()
 
 /mob/living/silicon/robot/attack_slime(mob/living/simple/slime/M)
