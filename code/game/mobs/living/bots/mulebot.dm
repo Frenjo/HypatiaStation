@@ -220,7 +220,7 @@
 		else
 			dat += "<HR>Controls are unlocked <A href='byond://?src=\ref[src];op=lock'><I>(lock)</I></A><BR><BR>"
 
-			dat += "<A href='byond://?src=\ref[src];op=power'>Toggle Power</A><BR>"
+			dat += "<A href='byond://?src=\ref[src];power=1'>Toggle Power</A><BR>"
 			dat += "<A href='byond://?src=\ref[src];op=stop'>Stop</A><BR>"
 			dat += "<A href='byond://?src=\ref[src];op=go'>Proceed</A><BR>"
 			dat += "<A href='byond://?src=\ref[src];op=home'>Return to Home</A><BR>"
@@ -249,13 +249,6 @@
 
 	SHOW_BROWSER(user, "<HEAD><TITLE>MULEbot [suffix ? "([suffix])" : ""]</TITLE></HEAD>[dat]", "window=mulebot;size=350x500")
 	onclose(user, "mulebot")
-
-/mob/living/bot/mulebot/can_handle_topic(mob/user)
-	. = ..()
-	if(!.)
-		return
-	if(!issilicon(user) || (!in_range(src, user) || !isturf(loc)))
-		return FALSE
 
 /mob/living/bot/mulebot/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
@@ -345,6 +338,11 @@
 				CLOSE_BROWSER(user, "window=mulebot")
 
 		updateDialog()
+
+/mob/living/bot/mulebot/turn_on()
+	if(open || isnull(cell))
+		return FALSE
+	return ..()
 
 // returns true if the bot has power
 /mob/living/bot/mulebot/proc/has_power()

@@ -553,17 +553,11 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 			if(mob_eye == client.mob || client.eye == client.mob)
 				client.adminobs = FALSE
 
-/mob/can_handle_topic(mob/user)
-	. = ..()
-	if(!.)
-		return
-	if(isnull(client))
-		return FALSE
-
 /mob/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("flavor_change"))
-		update_flavor_text()
+		if(user == src)
+			update_flavor_text()
 	else if(topic.has("flavor_more"))
 		SHOW_BROWSER(user, "<HTML><HEAD><TITLE>[name]</TITLE></HEAD><BODY><TT>[replacetext(flavor_text, "\n", "<BR>")]</TT></BODY></HTML>", "window=[name];size=500x200")
 		onclose(user, "[name]")
