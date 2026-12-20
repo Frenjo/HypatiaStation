@@ -26,6 +26,28 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 				</div>
 			{{/for}}
 		</div>
+		<div class="fabPanel hiveCall">
+			<h3>{{:call.title}}</h3>
+			{{if call.state == 1}}{{:~displayBar(call.percent, 0, 100, call.bar_class, call.bar_text)}}{{/if}}
+			{{if call.state == 0}}
+				<div class="fabButtons">
+					{{if call.confirming && !call.problem}}
+						{{:~link('Start the Call', 'signal', {'start_call' : 1}, null, 'selected')}}{{:~link('Cancel', 'cancel', {'cancel_call' : 1})}}
+					{{else}}
+						{{:~link('Call Home', 'signal', {'ask_call' : 1}, call.problem ? 'disabled' : null)}}
+					{{/if}}
+				</div>
+			{{else call.state == 1}}
+				<div class="fabButtons">
+					{{if call.confirming}}
+						{{:~link('Give Up', 'cancel', {'stop_call' : 1}, null, 'redButton')}}{{:~link('Carry On', 'signal', {'cancel_call' : 1})}}
+					{{else}}
+						{{:~link('Stop Calling', 'cancel', {'ask_call' : 1})}}
+					{{/if}}
+				</div>
+			{{/if}}
+			<div class="hiveReason fabMuted">{{:call.text}}</div>
+		</div>
 		<div class="fabPanel hiveLawPanel">
 			<h3>Laws</h3>
 			<div class="hiveLaws" data-scroll="laws">{{for laws}}<div>{{:number}}. {{:text}}</div>{{/for}}</div>

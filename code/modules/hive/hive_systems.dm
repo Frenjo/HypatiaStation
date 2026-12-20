@@ -3,7 +3,7 @@
  *
  * Everything that a mainframe has forgotten how to do. Each one becomes available once it's been awake for long enough, and is then
  * recovered while the mainframe has power. Only one can be recovered at a time, but the others keep their progress.
- * TODO: Only Self-Repair, Network Relay, Solar Power and Power Tapping do anything so far, apart from each one's circuit.
+ * TODO: Only Self-Repair, Network Relay, Long Range Signals, Solar Power and Power Tapping do anything so far, apart from each one's circuit.
  */
 #define HIVE_REPAIR_RATE (10 / (1 MINUTE)) // How much damage Self-Repair fixes.
 #define HIVE_RECOVERY_POWER (4 KILOWATTS) // How many watts recovering a system uses.
@@ -112,6 +112,7 @@
 /datum/hive/proc/update_systems()
 	var/elapsed = world.time - last_systems_update
 	last_systems_update = world.time
+	update_call(elapsed)
 	var/has_power = has_full_power()
 	if(has_power && has_system(/decl/hive_system/self_repair))
 		repair_silicon(mainframe, elapsed)

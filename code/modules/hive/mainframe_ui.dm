@@ -58,6 +58,7 @@
 		"materials" = list(),
 		"laws" = get_law_ui_data(),
 		"notice" = get_ui_notice(),
+		"call" = get_call_ui_data(),
 		"tab" = ui_tab,
 		"tabs" = get_tab_ui_data()
 	)
@@ -412,6 +413,20 @@
 
 	else if(topic.has("pick_number"))
 		picked_structure = (locate(topic.get("pick_number")) in hive.structures) || picked_structure
+
+	else if(topic.has("ask_call"))
+		is_confirming_call = TRUE
+
+	else if(topic.has("cancel_call"))
+		is_confirming_call = FALSE
+
+	else if(topic.has("start_call"))
+		is_confirming_call = FALSE
+		hive.start_call()
+
+	else if(topic.has("stop_call"))
+		is_confirming_call = FALSE
+		hive.stop_call()
 
 	else if(topic.has("decrypt"))
 		var/obj/machinery/hive/relay/relay = hive.get_structure(/obj/machinery/hive/relay)

@@ -21,7 +21,7 @@
 .exoDetail h2 { clear: none; }
 .exoDetail h3 { padding: 10px 0 2px; }
 .exoDetail .exoLabel { width: 66px; }
-.exoDetail .displayBar { float: none; box-sizing: border-box; width: auto; height: 18px; margin: 0 0 4px; }
+.exoDetail .displayBar, .hiveCall .displayBar { float: none; box-sizing: border-box; width: auto; height: 18px; margin: 0 0 4px; }
 .displayBarText { white-space: nowrap; }
 .hiveStatus { display: inline-block; padding: 0 6px; margin-bottom: 2px; border: 1px solid currentColor; font-weight: bold; line-height: 16px; }
 .hiveReason { clear: both; padding: 4px 0; line-height: 15px; font-size: 11px; }

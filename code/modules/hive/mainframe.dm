@@ -50,6 +50,7 @@
 /mob/living/silicon/hive_mainframe/Destroy()
 	if(stat != DEAD)
 		move_to_hivebot()
+		hive?.end_call_early()
 	hive?.mainframe = null
 	hive = null
 	picked_hivebot = null
