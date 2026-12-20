@@ -26,7 +26,7 @@
 	if(E.internal_organs == null)
 		E.internal_organs = list()
 	E.internal_organs += src
-	H.internal_organs[src.name] = src
+	H.internal_organs += src
 	src.owner = H
 
 /datum/organ/internal/process()
@@ -145,8 +145,7 @@
 				src.damage += 0.2 * process_accuracy
 			//Damaged one shares the fun
 			else
-				var/victim = pick(owner.internal_organs)
-				var/datum/organ/internal/O = owner.internal_organs[victim]
+				var/datum/organ/internal/O = pick(owner.internal_organs)
 				O.damage += 0.2  * process_accuracy
 
 		//Detox can heal small amounts of damage

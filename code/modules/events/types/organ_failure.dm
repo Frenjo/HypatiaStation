@@ -31,8 +31,7 @@
 		var/acute = prob(15)
 		if(prob(75))
 			//internal organ infection
-			var/O = pick(C.internal_organs)
-			var/datum/organ/internal/I = C.internal_organs[O]
+			var/datum/organ/internal/I = pick(C.internal_organs)
 
 			if(acute)
 				I.germ_level = max(INFECTION_LEVEL_TWO, I.germ_level)

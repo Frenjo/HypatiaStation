@@ -204,7 +204,7 @@
 		SPAN_INFO_B("[user] mends hematoma in [target]'s brain with \the [tool]."),
 		SPAN_INFO_B("You mend hematoma in [target]'s brain with \the [tool].")
 	)
-	var/datum/organ/internal/brain/sponge = target.internal_organs["brain"]
+	var/datum/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]
 	if(sponge)
 		sponge.damage = 0
 

@@ -155,8 +155,9 @@
 			if(E.status & ORGAN_CUT_AWAY || E.status & ORGAN_DESTROYED)
 				continue
 			E.status |= ORGAN_ROBOT
-		for(var/datum/organ/internal/I in H.internal_organs)
-			I.mechanize()
+		// This is off for now, as it makes EMPs damage their brains.
+		//for(var/datum/organ/internal/I in H.internal_organs)
+		//	I.mechanize()
 
 /decl/species/proc/add_inherent_verbs(mob/living/carbon/human/H)
 	if(isnotnull(inherent_verbs))

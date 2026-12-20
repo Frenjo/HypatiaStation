@@ -59,7 +59,7 @@
 		C.drowsyness = max(C.drowsyness, 30)
 		if(ishuman(C))
 			var/mob/living/carbon/human/H = C
-			var/datum/organ/internal/liver/L = H.internal_organs["liver"]
+			var/datum/organ/internal/liver/L = H.internal_organs_by_name["liver"]
 			if(istype(L))
 				L.take_damage(0.1, 1)
 			H.adjustToxLoss(0.1)
@@ -392,13 +392,13 @@
 			if(prob(5))
 				if(ishuman(C))
 					var/mob/living/carbon/human/H = C
-					var/datum/organ/internal/heart/L = H.internal_organs["heart"]
+					var/datum/organ/internal/heart/L = H.internal_organs_by_name["heart"]
 					if(istype(L))
 						L.take_damage(5, 0)
 		if(300 to INFINITY)
 			if(ishuman(C))
 				var/mob/living/carbon/human/H = C
-				var/datum/organ/internal/heart/L = H.internal_organs["heart"]
+				var/datum/organ/internal/heart/L = H.internal_organs_by_name["heart"]
 				if(istype(L))
 					L.take_damage(100, 0)
 	. = ..()

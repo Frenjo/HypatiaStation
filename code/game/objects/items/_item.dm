@@ -508,7 +508,7 @@
 		to_chat(user, SPAN_WARNING("You're going to need to remove the eye covering first."))
 		return
 
-	if(isalien(M) || isslime(M))//Aliens don't have eyes./N     slimes also don't have eyes!
+	if(isalien(M) || isslime(M) || (istype(H) && isnull(H.internal_organs_by_name["eyes"])))//Aliens don't have eyes./N     slimes also don't have eyes!
 		to_chat(user, SPAN_WARNING("You cannot locate any eyes on this creature!"))
 		return
 
@@ -537,7 +537,7 @@
 		)
 
 	if(ishuman(M))
-		var/datum/organ/internal/eyes/eyes = H.internal_organs["eyes"]
+		var/datum/organ/internal/eyes/eyes = H.internal_organs_by_name["eyes"]
 		eyes.damage += rand(3, 4)
 		if(eyes.damage >= eyes.min_bruised_damage)
 			if(M.stat != DEAD)

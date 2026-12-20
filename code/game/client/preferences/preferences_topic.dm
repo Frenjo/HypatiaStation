@@ -322,6 +322,8 @@
 					switch(new_state)
 						if("Normal")
 							organ_data[limb] = null
+							if(second_limb)
+								organ_data[second_limb] = null
 							if(third_limb)
 								organ_data[third_limb] = null
 						if("Amputated")

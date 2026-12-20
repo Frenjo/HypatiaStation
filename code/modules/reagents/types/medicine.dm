@@ -381,7 +381,7 @@
 	C.eye_blind = max(C.eye_blind - 5 , 0)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
-		var/datum/organ/internal/eyes/E = H.internal_organs["eyes"]
+		var/datum/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
 		if(istype(E))
 			if(E.damage > 0)
 				E.damage -= 1

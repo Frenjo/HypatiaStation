@@ -66,8 +66,9 @@
 			bad_external_organs += Ex
 
 	//processing internal organs is pretty cheap, do that first.
-	for(var/datum/organ/internal/I in internal_organs)
-		I.process()
+	// This is off for now, as it makes infections and damage to internal organs matter for everybody.
+	//for(var/datum/organ/internal/I in internal_organs)
+	//	I.process()
 
 	if(!force_process && !length(bad_external_organs))
 		return
