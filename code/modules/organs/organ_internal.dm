@@ -119,12 +119,13 @@
 	parent_organ = "chest"
 
 /datum/organ/internal/lungs/process()
+	. = ..()
 	if(is_bruised())
 		if(prob(2))
-			spawn owner.emote("me", 1, "coughs up blood!")
+			spawn owner?.emote("me", 1, "coughs up blood!")
 			owner.drip(10)
 		if(prob(4))
-			spawn owner.emote("me", 1, "gasps for air!")
+			spawn owner?.emote("me", 1, "gasps for air!")
 			owner.losebreath += 15
 
 
@@ -134,6 +135,7 @@
 	var/process_accuracy = 10
 
 /datum/organ/internal/liver/process()
+	. = ..()
 	if(owner.life_tick % process_accuracy == 0)
 		if(src.damage < 0)
 			src.damage = 0
@@ -179,6 +181,7 @@
 	parent_organ = "head"
 
 /datum/organ/internal/eyes/process() //Eye damage replaces the old eye_stat var.
+	. = ..()
 	if(is_bruised())
 		owner.eye_blurry = 20
 	if(is_broken())
