@@ -33,6 +33,7 @@ var/const/BORG_WIRE_CAMERA = 16
 
 		if(BORG_WIRE_AI_CONTROL) // Cut the AI wire to reset AI control.
 			if(!mended)
+				robby.reset_shell_owner()
 				if(isnotnull(robby.connected_ai))
 					robby.connected_ai = null
 
@@ -49,7 +50,9 @@ var/const/BORG_WIRE_CAMERA = 16
 				robby.lawsync()
 
 		if(BORG_WIRE_AI_CONTROL)
-			if(!robby.emagged)
+			if(robby.is_shell)
+				robby.reset_shell_owner()
+			else if(!robby.emagged)
 				robby.connected_ai = select_active_ai()
 				robby.notify_ai(1)
 

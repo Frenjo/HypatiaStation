@@ -30,9 +30,12 @@
 	if(!has_power)
 		. += SPAN_WARNING("It appears to be running on backup power.")
 
+	if(is_shell && stat != DEAD)
+		. += SPAN_INFO("It appears to be an [isnotnull(shell_controller) ? "active" : "empty"] shell.")
+
 	switch(stat)
 		if(CONSCIOUS)
-			if(isnull(client))
+			if(isnull(client) && !is_shell)
 				. += "It appears to be in stand-by mode." // AFK
 		if(UNCONSCIOUS)
 			. += SPAN_WARNING("It doesn't seem to be responding.")

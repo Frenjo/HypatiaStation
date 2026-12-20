@@ -7,7 +7,7 @@
 		else
 			icon = initial(icon)
 
-	if(stat == CONSCIOUS)
+	if(stat == CONSCIOUS && (!is_shell || isnotnull(shell_controller))) // Empty shells have their eyes turned off.
 		// Sets up the robot's eye overlay appearance if not done already.
 		if(isnull(eye_lights))
 			eye_lights = new /mutable_appearance()

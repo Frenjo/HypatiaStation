@@ -25,6 +25,12 @@
 	if(wiresexposed) // ... and the wires are exposed.
 		to_chat(user, SPAN_WARNING("You must close the panel first."))
 		return FALSE
+	if(is_shell) // There's no brain in here to hack.
+		to_chat(user, SPAN_WARNING("[src] is remotely controlled! Your hack attempt has triggered a system reset instead!"))
+		to_chat(src, SPAN_WARNING("Hack attempt detected. Resetting model."))
+		log_game("[key_name(user)] attempted to emag a shell [key_name(src)], which has been reset as a result.")
+		reset_model()
+		return TRUE
 	if(!do_after(user, 0.5 SECONDS) || !prob(50)) // 50% chance to fail.
 		to_chat(user, SPAN_WARNING("You fail to hack [src]'s interface."))
 		to_chat(src, SPAN_WARNING("Hack attempt detected."))
@@ -33,6 +39,12 @@
 	to_chat(user, SPAN_WARNING("You emag [src]'s interface."))
 	emag(user)
 	return TRUE
+
+// Returns whatever we're using as a brain, which can be levered out of us.
+/mob/living/silicon/robot/proc/get_brain_item()
+	RETURN_TYPE(/obj/item)
+
+	return mmi
 
 /mob/living/silicon/robot/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
 	to_chat(src, SPAN_WARNING("Warning: Unauthorized access through sub-route 12, block C, detected."))
@@ -86,11 +98,12 @@
 				updateicon()
 				return TRUE
 
-			if(mmi && wiresexposed && wires.IsAllCut())
-				// Cell is out, wires are exposed, remove MMI, produce damaged chassis, baleet original mob.
-				to_chat(user, SPAN_NOTICE("You jam the crowbar into the robot and begin levering [mmi]."))
+			var/obj/item/brain_item = get_brain_item()
+			if(isnotnull(brain_item) && wiresexposed && wires.IsAllCut())
+				// Cell is out, wires are exposed, remove brain item, produce damaged chassis, baleet original mob.
+				to_chat(user, SPAN_NOTICE("You jam the crowbar into the robot and begin levering [brain_item]."))
 				if(do_after(user, 30, src))
-					to_chat(user, SPAN_NOTICE("You damage some parts of the chassis, but eventually manage to rip out [mmi]!"))
+					to_chat(user, SPAN_NOTICE("You damage some parts of the chassis, but eventually manage to rip out [brain_item]!"))
 					var/obj/item/robot_part/chassis/C = new /obj/item/robot_part/chassis(loc)
 					C.l_leg = new /obj/item/robot_part/l_leg(C)
 					C.r_leg = new /obj/item/robot_part/r_leg(C)

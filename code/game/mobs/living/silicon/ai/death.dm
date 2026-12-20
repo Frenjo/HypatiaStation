@@ -2,6 +2,8 @@
 	if(stat == DEAD)
 		return
 
+	return_from_shell("Your connection to your shell has been lost due to critical system failure!")
+
 	if(custom_sprite)//check for custom AI sprite, defaulting to blue screen if no.
 		icon_state = "[ckey]-ai-crash"
 

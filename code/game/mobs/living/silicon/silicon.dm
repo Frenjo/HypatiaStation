@@ -46,10 +46,13 @@
 
 	. = list()
 	for(var/mob/living/silicon/player in GLOBL.player_list)
+		var/mob/living/silicon/robot/shell = player
+		if(istype(shell) && isnotnull(shell.shell_controller)) // Their controller is used instead.
+			continue
 		. += player
 	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
-		if(ai.has_player())
-			. |= ai
+		if(isnotnull(ai.deployed_shell) && ai.has_player())
+			. += ai
 
 // Creates all of the images which are shown to people with HUDs.
 /mob/living/silicon/proc/create_hud_images(status_icon_state = "hudblank")

@@ -119,6 +119,7 @@
 	GLOBL.ai_list.Add(src)
 
 /mob/living/silicon/ai/Destroy()
+	return_from_shell()
 	GLOBL.ai_list.Remove(src)
 	return ..()
 
@@ -138,6 +139,7 @@
 	return 1
 
 /mob/living/silicon/ai/emp_act(severity)
+	return_from_shell("Your connection to your shell has been lost due to electromagnetic interference!")
 	if(prob(30))
 		switch(pick(1, 2))
 			if(1)
@@ -148,6 +150,8 @@
 
 /mob/living/silicon/ai/can_handle_topic(mob/user)
 	. = ..()
+	if(isnotnull(deployed_shell)) // We don't have a client of our own while our player is controlling a shell.
+		return user == deployed_shell
 	if(!.)
 		return
 	if(user != src)
@@ -155,6 +159,8 @@
 
 /mob/living/silicon/ai/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
+	if(user != src) // Everything else needs our player to be in our own body.
+		return
 	if(topic.has("switchcamera"))
 		switchCamera(topic.get_and_locate("switchcamera")) in global.CTcameranet.cameras
 	//Carn: holopad requests

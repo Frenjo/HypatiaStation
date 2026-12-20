@@ -108,6 +108,18 @@
 				return TRUE
 	return FALSE
 
+// Moves the torso's power cell into the provided robot.
+/obj/item/robot_part/chassis/proc/install_cell(mob/living/silicon/robot/robby)
+	if(isnull(torso.cell))
+		return
+	robby.cell = torso.cell
+	robby.cell.forceMove(robby)
+
+	// Since we "magically" installed a cell, we also have to update the correct component.
+	var/datum/robot_component/cell_component = robby.components["power cell"]
+	cell_component.wrapped = robby.cell
+	cell_component.installed = ROBOT_COMPONENT_INSTALLED
+
 /obj/item/robot_part/chassis/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/stack/sheet/steel) && isnull(l_arm) && isnull(r_arm) && isnull(l_leg) && isnull(r_leg) && isnull(torso) && isnull(head))
 		var/obj/item/stack/sheet/steel/M = I
@@ -230,15 +242,8 @@
 
 			O.job = "Robot"
 
-			O.cell = torso.cell
-			O.cell.forceMove(O)
+			install_cell(O)
 			I.forceMove(O) // Should fix cybros run time erroring when blown up. It got deleted before, along with the frame.
-
-			// Since we "magically" installed a cell, we also have to update the correct component.
-			if(isnotnull(O.cell))
-				var/datum/robot_component/cell_component = O.components["power cell"]
-				cell_component.wrapped = O.cell
-				cell_component.installed = ROBOT_COMPONENT_INSTALLED
 
 			feedback_inc("robot_birth", 1)
 			O.notify_ai(1)
@@ -247,6 +252,26 @@
 			qdel(src)
 		else
 			to_chat(user, SPAN_INFO("The MMI must go in after everything else!"))
+		return TRUE
+
+	if(istype(I, /obj/item/shell_interface))
+		if(!CONFIG_GET(/decl/configuration_entry/allow_ai_shells))
+			to_chat(user, SPAN_WARNING("\The [I] can't find a network to connect to."))
+			return TRUE
+		if(!check_completion())
+			to_chat(user, SPAN_INFO("\The [I] must go in after everything else!"))
+			return TRUE
+		if(!isturf(loc))
+			to_chat(user, SPAN_WARNING("You can't put \the [I] in, the frame has to be standing on the ground to be perfectly precise."))
+			return TRUE
+
+		user.drop_item()
+		var/mob/living/silicon/robot/ai_shell/shell = new /mob/living/silicon/robot/ai_shell(GET_TURF(src))
+		shell.custom_name = created_name
+		shell.updatename()
+		install_cell(shell)
+		qdel(I) // The shell already has its own.
+		qdel(src)
 		return TRUE
 
 	if(istype(I, /obj/item/pen))

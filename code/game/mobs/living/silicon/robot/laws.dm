@@ -6,6 +6,13 @@
 	else
 		who = src
 
+	if(isnotnull(shell_controller))
+		lawsync()
+		to_chat(who, "<b>Obey these laws:</b>")
+		laws.show_laws(who)
+		to_chat(who, "<b>Remember, you are [shell_controller.real_name] and are remotely controlling a shell, so your own laws still apply.</b>")
+		return
+
 	if(lawupdate)
 		if(isnotnull(connected_ai))
 			if(connected_ai.stat || connected_ai.control_disabled)
@@ -32,6 +39,11 @@
 
 // Copies our AI's laws over ours.
 /mob/living/silicon/robot/proc/lawsync()
+	if(isnotnull(shell_controller)) // We share these, so that any changes to them apply to us too.
+		shell_controller.laws_sanity_check()
+		laws = shell_controller.laws
+		return
+
 	laws_sanity_check()
 	if(isnull(connected_ai?.laws))
 		return

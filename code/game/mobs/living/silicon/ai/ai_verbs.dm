@@ -15,9 +15,11 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 
 /mob/living/silicon/ai/proc/add_ai_verbs()
 	verbs |= GLOBL.ai_verbs_default
+	if(CONFIG_GET(/decl/configuration_entry/allow_ai_shells))
+		verbs |= /mob/living/silicon/ai/proc/deploy_to_shell
 
 /mob/living/silicon/ai/proc/remove_ai_verbs()
-	verbs.Remove(GLOBL.ai_verbs_default)
+	verbs.Remove(GLOBL.ai_verbs_default, /mob/living/silicon/ai/proc/deploy_to_shell)
 
 /*
  * Set AI Core Display

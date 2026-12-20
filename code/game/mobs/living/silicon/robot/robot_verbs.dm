@@ -75,6 +75,7 @@
 		verbs.Remove(/mob/living/silicon/robot/proc/reset_identity_codes)
 
 /mob/living/silicon/robot/proc/unlink_self()
+	reset_shell_owner()
 	if(isnotnull(connected_ai))
 		connected_ai = null
 	lawupdate = FALSE

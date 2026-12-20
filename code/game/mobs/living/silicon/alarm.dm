@@ -58,7 +58,14 @@
 		dat += "<BR>\n"
 
 	viewalerts = TRUE
-	SHOW_BROWSER(src, dat, "window=silicon_alerts")
+	SHOW_BROWSER(get_active_body(), dat, "window=silicon_alerts")
+
+// Shells show the alarms of whoever is controlling them.
+/mob/living/silicon/robot/show_alerts()
+	if(isnotnull(shell_controller))
+		shell_controller.show_alerts()
+		return
+	..()
 
 // Returns how an alarm is described in the alerts window.
 /mob/living/silicon/proc/get_alarm_text(datum/alarm/alarm)
@@ -66,6 +73,9 @@
 
 // AIs can also jump to any cameras which can see it.
 /mob/living/silicon/ai/get_alarm_text(datum/alarm/alarm)
+	if(isnotnull(deployed_shell)) // Shells can't look through cameras.
+		return ..()
+
 	var/list/camera_links = list()
 	for(var/obj/machinery/camera/camera in alarm.cameras)
 		camera_links += "<A href='byond://?src=\ref[src];switchcamera=\ref[camera]'>[camera.c_tag]</A>"

@@ -224,3 +224,18 @@
 		/decl/material/diamond = 3 MATERIAL_SHEETS
 	)
 	build_path = /obj/item/robot_upgrade/flashproof
+
+/datum/design/robofab/shell_interface
+	name = "Remote Shell Interface"
+	desc = "Allows for the construction of circuit boards which let an AI remotely control a robot."
+	req_tech = alist(
+		/decl/tech/materials = 4, /decl/tech/engineering = 4,
+		/decl/tech/programming = 4, /decl/tech/bluespace = 2
+	)
+	materials = alist(
+		/decl/material/steel = 1 MATERIAL_SHEET, /decl/material/glass = 0.5 MATERIAL_SHEETS,
+		/decl/material/gold = 0.25 MATERIAL_SHEETS
+	)
+	build_time = 7.5 SECONDS
+	build_path = /obj/item/shell_interface
+	categories = list("Robot Internal Components")

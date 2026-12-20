@@ -5,6 +5,7 @@
 	..()
 
 /mob/living/silicon/robot/death(gibbed)
+	shell_controller?.return_from_shell("The connection to your shell has been lost!")
 	if(camera)
 		camera.status = 0
 

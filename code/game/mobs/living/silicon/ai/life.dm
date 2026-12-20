@@ -31,6 +31,10 @@
 		adjustOxyLoss(-1)
 
 	check_power_status()
+	if(isnotnull(deployed_shell))
+		var/problem = get_shell_problem()
+		if(isnotnull(problem))
+			return_from_shell(problem)
 
 	regular_hud_updates()
 	switch(sensor_mode)

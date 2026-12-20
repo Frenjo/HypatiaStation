@@ -80,7 +80,7 @@
 /mob/living/silicon/robot/show_malf_ai()
 	. = ..()
 	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	if(connected_ai?.mind?.has_special_role(/decl/special_role/malf_ai))
+	if(connected_ai?.get_active_body().mind?.has_special_role(/decl/special_role/malf_ai))
 		if(length(malf_role.hacked_apcs) >= malf_role.apcs_needed)
 			stat(null, "Time until station control secured: [malf_role.get_takeover_time()] seconds")
 	else if(malf_role.takeover_declared)
@@ -137,7 +137,9 @@
 	rbPDA.set_name_and_job(custom_name, "[model.display_name] [braintype]")
 
 /mob/living/silicon/robot/proc/updatename()
-	if(istype(mmi, /obj/item/mmi/digital/positronic))
+	if(is_shell)
+		braintype = initial(braintype)
+	else if(istype(mmi, /obj/item/mmi/digital/positronic))
 		braintype = "Android"
 	else if(istype(mmi, /obj/item/mmi/digital/robot))
 		braintype = "Robot"
@@ -147,6 +149,8 @@
 	var/changed_name = ""
 	if(custom_name)
 		changed_name = custom_name
+	else if(isnotnull(shell_controller))
+		changed_name = "[shell_controller.real_name] Shell-[num2text(ident)]"
 	else
 		changed_name = "[model.display_name] [braintype]-[num2text(ident)]"
 	notify_ai(3, real_name, changed_name)

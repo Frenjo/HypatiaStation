@@ -173,6 +173,7 @@ CONFIG_ENTRY(del_new_on_log, TRUE, list("If set, calls del() on new players if t
 CONFIG_ENTRY(ghost_interaction, FALSE, list("If enabled, allows ghosts to spin chairs."), CATEGORY_MOBS, TYPE_BOOLEAN)
 CONFIG_ENTRY(respawn, TRUE, list("If true, allows respawning."), CATEGORY_MOBS, TYPE_BOOLEAN)
 CONFIG_ENTRY(allow_ai, TRUE, list("Allow ai job?"), CATEGORY_MOBS, TYPE_BOOLEAN)
+CONFIG_ENTRY(allow_ai_shells, FALSE, list("If enabled, allows AIs to remotely control shells, which are robots built with a remote shell interface."), CATEGORY_MOBS, TYPE_BOOLEAN)
 CONFIG_ENTRY(allow_drone_spawn, TRUE, list("If enabled, allows the spawning of maintenance drones."), CATEGORY_MOBS, TYPE_BOOLEAN)
 CONFIG_ENTRY(max_maint_drones, 5, list("The maximum number of maintenance drones that can spawn, assuming they're allowed to."), CATEGORY_MOBS, TYPE_NUMERIC)
 CONFIG_ENTRY(drone_build_time, 1200, list("The time in deciseconds between new maintenance drones becoming available.",\

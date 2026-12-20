@@ -14,12 +14,7 @@
 	if(!..())
 		return FALSE
 
-	robby.uneq_all()
-	for(var/camera_network in robby.model.camera_networks)
-		robby.camera.network.Remove(camera_network)
-	QDEL_NULL(robby.model)
-	robby.status_flags &= CANPUSH
-	robby.transform_to_model(/obj/item/robot_model/default)
+	robby.reset_model()
 	return TRUE
 
 /*

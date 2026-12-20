@@ -196,6 +196,7 @@ That prevents a few funky behaviors.
 		switch(choice)
 			if("AICORE") //AI mob.
 				var/mob/living/silicon/ai/target_ai = target
+				target_ai.return_from_shell("Your connection to your shell has been lost due to somebody accessing your core!")
 				switch(interaction)
 					if("AICARD")
 						var/obj/item/aicard/card = src
