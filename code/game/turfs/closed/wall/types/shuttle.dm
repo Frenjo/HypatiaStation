@@ -6,6 +6,8 @@
 	thermal_conductivity = 0.05
 	heat_capacity = 0
 
+	material = /decl/material/steel
+
 /turf/closed/wall/shuttle/relativewall()
 	return //or else we'd have wacky shuttle merging with walls action
 

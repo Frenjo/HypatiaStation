@@ -26,6 +26,7 @@
 // Vault
 /turf/closed/wall/vault
 	icon_state = "rockvault"
+	material = /decl/material/steel
 
 /turf/closed/wall/vault/New(location, type)
 	. = ..()
