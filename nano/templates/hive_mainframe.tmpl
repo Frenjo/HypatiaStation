@@ -93,6 +93,11 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 							<h3>Cover</h3>
 							<div class="fabButtons">{{:~link(hivebot.locked ? 'Unlock Cover' : 'Lock Cover', hivebot.locked ? 'unlocked' : 'locked', {'cover' : hivebot.id}, hivebot.cover_problem ? 'disabled' : null)}}</div>
 							<div class="hiveReason fabMuted">{{:hivebot.cover_problem || 'It has to be unlocked before anybody can open it and reach the power cell.'}}</div>
+							{{if hivebot.can_warp}}
+								<h3>Warp Home</h3>
+								<div class="fabButtons">{{:~link('Warp Home', 'arrowreturnthick-1-w', {'warp' : hivebot.id}, hivebot.warp_problem ? 'disabled' : null)}}</div>
+								<div class="hiveReason fabMuted">{{:hivebot.warp_problem || 'It has to stay still while it warps.'}}</div>
+							{{/if}}
 						{{else}}
 							<div class="fabMuted">We don't have any hivebots.</div>
 						{{/if}}
@@ -125,6 +130,16 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 									{{:~link('View', 'video', {'view' : structure.id}, structure.in_range ? null : 'disabled')}}
 								{{/if}}
 							</div>
+							{{if structure.fabricator}}
+								<div class="exoHead"><h3>Hivebots</h3><span class="fabMuted">{{:structure.fabricator.count}}</span></div>
+								{{if structure.fabricator.building}}
+									<div class="fabButtons">{{:~link('Cancel', 'cancel', {'cancel_hivebot' : structure.id})}}</div>
+								{{else}}
+									{{for structure.fabricator.cost}}<span class="hiveCost {{:enough ? '' : 'fabMissing'}}"><span class="hiveSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
+									<div class="fabButtons">{{:~link('Build Hivebot', 'gear', {'build_hivebot' : structure.id}, structure.fabricator.problem ? 'disabled' : null)}}</div>
+									{{if structure.fabricator.problem}}<div class="hiveReason fabMuted">{{:structure.fabricator.problem}}</div>{{/if}}
+								{{/if}}
+							{{/if}}
 							{{if structure.channels}}
 								<div class="exoHead"><h3>Channels</h3><span class="fabMuted">{{:structure.channel_count}}</span></div>
 								{{for structure.channels}}

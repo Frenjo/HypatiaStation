@@ -286,6 +286,14 @@
 /proc/get_seconds_or_minutes_text(time)
 	return time < 1 MINUTE ? "[round(time / (1 SECOND))] second\s" : get_minutes_text(round(time / (1 MINUTE), 0.1))
 
+// Returns a description of what something costs, such as "10 steel and 5 glass".
+/proc/get_cost_text(alist/cost)
+	var/list/descriptions = list()
+	for_no_type_check(var/decl/material/material_type, /datum/hive::accepted_materials) // Alists aren't in order.
+		if(cost[material_type])
+			descriptions += get_material_text(material_type, cost[material_type])
+	return english_list(descriptions)
+
 // Returns a description of some tech levels, such as "Magnets 5 and Programming 5".
 /proc/get_research_text(alist/tech_levels)
 	var/list/descriptions = list()
@@ -401,8 +409,16 @@
 		"cover_problem" = get_cover_problem(),
 		"locked" = !!locked,
 		"in_range" = hive.is_in_range(src),
-		"viewed" = mainframe.viewed_thing == src
+		"viewed" = mainframe.viewed_thing == src,
+		"can_warp" = isnotnull(hive.get_structure(/obj/machinery/hive/warp_beacon)),
+		"warp_problem" = get_mainframe_warp_problem(mainframe)
 	)
+
+// Returns why our mainframe can't warp us home, or null if it can.
+/mob/living/silicon/robot/hivebot/proc/get_mainframe_warp_problem(mob/living/silicon/hive_mainframe/mainframe)
+	if(isnotnull(key) && mainframe.deployed_shell != src)
+		return "Somebody else is inside it."
+	return get_warp_problem()
 
 /*
  * Buttons
@@ -487,6 +503,23 @@
 		if(isnotnull(hivebot) && isnull(hivebot.get_cover_problem()))
 			hivebot.locked = !hivebot.locked
 			to_chat(src, SPAN_INFO("You [hivebot.locked ? "lock" : "unlock"] [hivebot]'s cover."))
+
+	else if(topic.has("warp"))
+		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("warp")) in hive.hivebots
+		if(isnotnull(hivebot) && isnull(hivebot.get_mainframe_warp_problem(src)))
+			var/obj/machinery/hive/warp_beacon/beacon = hive.get_structure(/obj/machinery/hive/warp_beacon)
+			spawn(0)
+				beacon.warp(hivebot)
+
+	else if(topic.has("build_hivebot"))
+		var/obj/machinery/hive/fabricator/fabricator = locate(topic.get("build_hivebot")) in hive.structures
+		if(istype(fabricator))
+			fabricator.start_building()
+
+	else if(topic.has("cancel_hivebot"))
+		var/obj/machinery/hive/fabricator/fabricator = locate(topic.get("cancel_hivebot")) in hive.structures
+		if(istype(fabricator))
+			fabricator.cancel_building()
 
 	else if(topic.has("make_kit"))
 		var/decl/hive_blueprint/blueprint = topic.get_decl("make_kit", /decl/hive_blueprint)

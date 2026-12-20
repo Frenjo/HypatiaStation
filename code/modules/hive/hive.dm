@@ -64,6 +64,13 @@
 	if(mainframe?.picked_structure == structure)
 		mainframe.picked_structure = null
 
+// Returns how many hivebots we have, including any that are being built.
+/datum/hive/proc/count_hivebots()
+	. = length(hivebots)
+	for(var/obj/machinery/hive/fabricator/fabricator in structures)
+		if(fabricator.is_building())
+			.++
+
 // Returns one of our structures, or null if we haven't built any of that type.
 /datum/hive/proc/get_structure(structure_type)
 	RETURN_TYPE(/obj/machinery/hive)

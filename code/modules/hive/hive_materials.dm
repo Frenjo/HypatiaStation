@@ -69,6 +69,20 @@
 	for_no_type_check(var/datum/component/material_container/container, get_material_containers())
 		. += container.eject_sheets(material_type, sheets - .)
 
+// Puts some materials back into our stores, or drops them beside a place if there isn't room.
+/datum/hive/proc/refund_materials(alist/cost, atom/place)
+	var/list/datum/component/material_container/containers = get_material_containers()
+	for(var/material_type, amount in cost)
+		var/added = FALSE
+		for_no_type_check(var/datum/component/material_container/container, containers)
+			if(container.add_amount(material_type, amount))
+				added = TRUE
+				break
+		var/decl/material/material = material_type
+		var/sheet_path = material::sheet_path
+		if(!added && isnotnull(sheet_path))
+			new sheet_path(GET_TURF(place), floor(amount / material::per_unit))
+
 // Returns the material that we'd get from some ore or sheets, or null if we can't use them.
 /datum/hive/proc/get_accepted_material(obj/item/thing)
 	var/obj/item/stack/sheet/sheets = thing

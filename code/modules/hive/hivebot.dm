@@ -33,6 +33,7 @@
 	radio = new /obj/item/radio/borg/hive(src)
 	. = ..()
 	verbs.Remove(/mob/living/silicon/robot/verb/namepick)
+	verbs.Add(/mob/living/silicon/robot/hivebot/proc/warp_home_verb)
 
 /mob/living/silicon/robot/hivebot/Destroy()
 	hive?.lose_hivebot(src)

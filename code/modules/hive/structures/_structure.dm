@@ -377,12 +377,16 @@
 	if(isnotnull(cell))
 		. += list(alist(
 			"name" = capitalize(cell.name),
-			"effect" = "Lasts [get_seconds_or_minutes_text(cell.maxcharge / HIVE_CELL_USE * HIVE_PROCESS_TIME)] without power"
+			"effect" = get_cell_effect()
 		))
 	for(var/part_type in part_types)
 		var/obj/item/stock_part/part = locate(part_type) in component_parts
 		if(isnotnull(part))
 			. += list(alist("name" = capitalize(part.name), "effect" = get_part_effect(part_type, part.rating)))
+
+// Returns a description of what our power cell does.
+/obj/machinery/hive/proc/get_cell_effect()
+	return "Lasts [get_seconds_or_minutes_text(cell.maxcharge / HIVE_CELL_USE * HIVE_PROCESS_TIME)] without power"
 
 // Returns a description of what one of our parts does.
 /obj/machinery/hive/proc/get_part_effect(part_type, rating)
