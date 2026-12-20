@@ -125,7 +125,8 @@
 		B = new(target.loc)
 		B.transfer_identity(target)
 
-	target.internal_organs -= B
+	var/datum/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]
+	sponge?.remove()
 
 	target.brain_op_stage = 4.0
 	target.death()//You want them to die after the brain was transferred, so not to trigger client death() twice.

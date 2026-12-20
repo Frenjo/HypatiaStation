@@ -29,6 +29,19 @@
 	H.internal_organs += src
 	src.owner = H
 
+// Takes us out of our owner, such as when a brain is removed in surgery.
+/datum/organ/internal/proc/remove()
+	if(isnull(owner))
+		return
+	var/datum/organ/external/E = owner.organs_by_name[parent_organ]
+	E?.internal_organs -= src
+	owner.internal_organs -= src
+	for(var/organ_name in owner.internal_organs_by_name)
+		if(owner.internal_organs_by_name[organ_name] == src)
+			owner.internal_organs_by_name -= organ_name
+			break
+	owner = null
+
 /datum/organ/internal/process()
 	//Process infections
 	if(!germ_level)

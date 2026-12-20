@@ -899,6 +899,7 @@
 					H.brainmob.mind.transfer_to(src)
 					qdel(H)
 
+	restore_internal_organs()
 	for(var/datum/organ/internal/I in internal_organs)
 		I.damage = 0
 
@@ -1148,6 +1149,13 @@
 	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_SCAN))
 		return
 	..()
+
+// Gives us back any internal organs that our species should have but we've lost, such as a removed brain.
+/mob/living/carbon/human/proc/restore_internal_organs()
+	for(var/organ_name in species.has_organ)
+		if(isnull(internal_organs_by_name[organ_name]))
+			var/organ_type = species.has_organ[organ_name]
+			internal_organs_by_name[organ_name] = new organ_type(src)
 
 /mob/living/carbon/human/has_brain()
 	if(internal_organs_by_name["brain"])

@@ -84,7 +84,7 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 		contaminate()
 
 	//Anything else requires them to not be dead.
-	if(stat != DEAD)
+	if(stat == DEAD)
 		return
 
 	//Burn skin if exposed.
