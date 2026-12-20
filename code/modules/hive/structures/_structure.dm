@@ -1,7 +1,7 @@
 /*
  * Hive Structures
  *
- * These come in kits, which a hivebot unpacks. They're powered by the hive's generator through conduit, see power/powernet.dm.
+ * These come in kits, which a hivebot unpacks. They're powered through conduit, see power/powernet.dm.
  * Without it they run from their own power cells, until those are empty.
  */
 #define HIVE_CELL_USE (5000 / 30) // How much charge we use or gain each time that we process, which is 5,000 a minute.
@@ -21,6 +21,8 @@
 	var/unpack_time = 20 SECONDS
 	var/ui_desc = null // How the mainframe's window describes this.
 	var/max_count = 1 // How many of these a hive can have.
+	var/decl/hive_system/required_system = null // The type of system that a hive has to recover before it can make these.
+	var/needs_cable = FALSE // Whether this has to be unpacked on top of one of the crew's cables.
 
 	var/max_health = 100
 	var/health = 100
@@ -33,6 +35,7 @@
 	var/cell_type = /obj/item/cell // The power cell that we're made with, or null if we don't use one.
 	var/datum/component/hive_node/power_node = null
 	var/power_use = 2 KILOWATTS // How many watts we use while we're running.
+	var/power_gen = 0 // The most watts that we can make, if we're a source of power. These don't use any themselves.
 
 /obj/machinery/hive/New()
 	. = ..()
@@ -68,7 +71,10 @@
 			cell.use(min(HIVE_CELL_USE, cell.charge))
 		else if(power_node.cell_demand)
 			cell.give(HIVE_CELL_USE * power_node.powernet?.cell_share)
-	update_demand()
+	if(power_gen)
+		update_supply()
+	else
+		update_demand()
 	update_icon()
 
 // Works out how much power we need, which our powernet shares out when it next updates.
@@ -80,7 +86,7 @@
 /obj/machinery/hive/proc/is_working()
 	if(stat & (BROKEN | EMPED))
 		return FALSE
-	return power_node.has_power || cell?.charge >= 1
+	return power_gen ? power_node.supply > 0 : (power_node.has_power || cell?.charge >= 1)
 
 // Returns TRUE if somebody's close enough to use us by hand.
 /obj/machinery/hive/proc/can_operate_by_hand(mob/user)
@@ -88,7 +94,14 @@
 
 // Returns TRUE if we should be using any power, which comes from our power cell when there's nothing else powering us.
 /obj/machinery/hive/proc/needs_power()
-	return TRUE
+	return !power_gen
+
+// Returns how many watts we can make at the moment.
+/obj/machinery/hive/proc/get_supply()
+	return 0
+
+/obj/machinery/hive/proc/update_supply()
+	power_node.set_supply(get_supply())
 
 /datum/component/hive_node/structure/on_update(had_power)
 	. = ..()
@@ -96,8 +109,8 @@
 	if(had_power && !has_power)
 		if(is_connected())
 			structure.hive?.tell_player(SPAN_WARNING("There isn't enough power for your [structure.name]!"))
-		else if(structure.hive?.has_running_generator())
-			structure.hive.tell_player(SPAN_WARNING("Your [structure.name] has been cut off from the generator!"))
+		else if(isnotnull(structure.hive?.get_powernet()))
+			structure.hive.tell_player(SPAN_WARNING("Your [structure.name] has been cut off from the rest of your power!"))
 	structure.update_icon()
 
 // We aren't connected to the area's power.
@@ -121,7 +134,7 @@
 	var/charge_text = isnull(cell) ? "doesn't have a power cell" : "has \a [cell] at [round(cell.percent())]%"
 	if(power_node.has_power)
 		return SPAN_INFO("It has power, and [charge_text].")
-	return SPAN_WARNING("It [power_node.is_connected() ? "isn't getting enough power" : "isn't connected to a running generator"], and [charge_text].")
+	return SPAN_WARNING("It [power_node.is_connected() ? "isn't getting enough power" : "isn't connected to any power"], and [charge_text].")
 
 /*
  * Damage
@@ -347,10 +360,12 @@
 		return "Not Working"
 	if(power_node.is_connected())
 		return "Not Enough Power"
-	return hive.has_running_generator() ? "Disconnected" : "No Power"
+	return isnotnull(hive.get_powernet()) ? "Disconnected" : "No Power"
 
 // Returns a description of how much power we're using, or null if we don't use any.
 /obj/machinery/hive/proc/get_ui_power()
+	if(power_gen)
+		return null
 	if(!power_node.is_connected())
 		return "None"
 	return get_kilowatt_text((power_node.has_power ? power_node.demand : 0) + power_node.cell_demand * power_node.powernet.cell_share)

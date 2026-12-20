@@ -128,7 +128,7 @@
 	// Finds the smaller angle between the panel and the sun.
 	var/sun_offset = abs(angle - global.PCsun.angle)
 	sun_offset = min(sun_offset, 360 - sun_offset)
-	if(sun_offset > 90 || is_shaded()) // It's facing away from the sun, or something's in the way.
+	if(sun_offset > 90 || global.PCsun.is_shaded(src)) // It's facing away from the sun, or something's in the way.
 		return 0
 	return SOLARGENRATE * cos(sun_offset) ** 2
 
@@ -137,22 +137,6 @@
 	unset_control()
 	update_icon()
 	return
-
-// Returns TRUE if there's a solid turf between the panel and the sun.
-/obj/machinery/power/solar/proc/is_shaded()
-	var/ax = x // Starts at the panel.
-	var/ay = y
-	var/dx = global.PCsun.dx
-	var/dy = global.PCsun.dy
-	for(var/i in 1 to 20) // 20 steps is enough.
-		ax += dx
-		ay += dy
-		var/turf/T = locate(round(ax, 0.5), round(ay, 0.5), z)
-		if(isnull(T) || T.x == 1 || T.x == world.maxx || T.y == 1 || T.y == world.maxy) // It reached the edge of the map.
-			return FALSE
-		if(T.density)
-			return TRUE
-	return FALSE
 
 // Fake variant.
 /obj/machinery/power/solar/fake/get_generated_power()

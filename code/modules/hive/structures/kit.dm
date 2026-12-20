@@ -43,6 +43,11 @@
 	if(!isopenturf(loc) || isspace(loc) || is_blocked_turf(loc))
 		to_chat(hivebot, SPAN_WARNING("There isn't enough room to unpack \the [src] here."))
 		return FALSE
+	if(structure_type::needs_cable)
+		var/obj/structure/cable/cable = locate() in loc
+		if(isnull(cable) || cable.is_under_floor())
+			to_chat(hivebot, SPAN_WARNING("\The [src] has to be unpacked on top of an exposed cable."))
+			return FALSE
 	if(!hivebot.hive.can_have_more(structure_type))
 		to_chat(hivebot, SPAN_WARNING("Your hive can't have any more of these."))
 		return FALSE

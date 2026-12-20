@@ -15,10 +15,10 @@
 	kit_cost = alist(/decl/material/steel = 20 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
 	part_types = list(/obj/item/stock_part/matter_bin, /obj/item/stock_part/micro_laser, /obj/item/stock_part/capacitor)
 	cell_type = null
+	power_gen = 20 KILOWATTS
 
 	var/is_on = TRUE
 	var/datum/component/material_container/fuel_tank = null
-	var/power_gen = 20 KILOWATTS // The most that we can make.
 	var/burn_time = 1 MINUTE // How long each sheet lasts while we're making 10 kW.
 	var/burn_time_left = 0 // How much is left of the sheet that we're burning.
 
@@ -53,9 +53,6 @@
 			hive?.tell_player(SPAN_DANGER("Your [name] has run out of fuel!"))
 	update_supply()
 
-/obj/machinery/hive/generator/needs_power()
-	return FALSE
-
 // Returns how many watts we're making, which is only as many as are being used.
 /obj/machinery/hive/generator/proc/get_output()
 	return power_node.supply * power_node.powernet?.generator_share
@@ -70,8 +67,8 @@
 /obj/machinery/hive/generator/is_working()
 	return is_on && !(stat & (BROKEN | EMPED)) && (burn_time_left > 0 || get_fuel() > 0)
 
-/obj/machinery/hive/generator/proc/update_supply()
-	power_node.set_supply(is_working() ? power_gen : 0)
+/obj/machinery/hive/generator/get_supply()
+	return is_working() ? power_gen : 0
 
 /obj/machinery/hive/generator/get_power_text()
 	. = SPAN_INFO("[get_fuel_text()], and is [is_working() ? "running" : "not running"].")
@@ -86,7 +83,9 @@
 /obj/machinery/hive/generator/get_ui_status()
 	if(!is_on)
 		return "Switched Off"
-	return is_working() ? "Running" : "No Fuel"
+	if(!is_working())
+		return "No Fuel"
+	return get_output() ? "Running" : "Standing By"
 
 /obj/machinery/hive/generator/get_ui_bars()
 	. = ..()
@@ -96,9 +95,6 @@
 		get_fuel_bar("Fuel", is_working() ? null : get_ui_status())
 	)
 
-/obj/machinery/hive/generator/get_ui_power()
-	return null
-
 // Returns the data for a bar which shows our fuel, and how long it'll last unless it's given some other text.
 /obj/machinery/hive/generator/proc/get_fuel_bar(label, text = null)
 	RETURN_TYPE(/alist)
@@ -107,7 +103,7 @@
 	var/max_fuel = fuel_tank.get_total_capacity() / (1 MATERIAL_SHEET)
 	if(isnull(text))
 		var/output = get_output()
-		text = output ? "[get_minutes_text(ceil((fuel * burn_time + burn_time_left) * GENERATOR_BURN_POWER / output / (1 MINUTE)))] left" : "Nothing using it"
+		text = output ? "[get_minutes_text(ceil((fuel * burn_time + burn_time_left) * GENERATOR_BURN_POWER / output / (1 MINUTE)))] left" : "Not needed"
 	var/bar_class = fuel > 7 ? "good" : (fuel > 3 ? "average" : "bad")
 	return get_hive_bar(label, fuel / max_fuel * 100, text, "[fuel] / [max_fuel]", bar_class)
 
@@ -180,12 +176,5 @@
 /obj/machinery/hive/generator/pack_up()
 	fuel_tank.eject_all_sheets()
 	. = ..()
-
-// Returns TRUE if any of our generators are running.
-/datum/hive/proc/has_running_generator()
-	for(var/obj/machinery/hive/generator/generator in structures)
-		if(generator.is_working())
-			return TRUE
-	return FALSE
 
 #undef GENERATOR_BURN_POWER

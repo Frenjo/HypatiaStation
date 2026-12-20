@@ -68,10 +68,13 @@
 			return structure
 	return null
 
-// Returns the powernet that our generator is running, or null if it isn't.
+// Returns the powernet that's keeping us running, or null if nothing's making any power. The mainframe's comes first, in case there are several.
 /datum/hive/proc/get_powernet()
 	RETURN_TYPE(/datum/powernet/hive)
 
+	var/datum/component/hive_node/node = mainframe?.get_component(/datum/component/hive_node)
+	if(node?.is_connected())
+		return node.powernet
 	for_no_type_check(var/obj/machinery/hive/structure, structures)
 		if(structure.power_node?.supply > 0)
 			return structure.power_node.powernet
@@ -87,13 +90,21 @@
 			return "On Power Cells"
 	return "No Power"
 
-// Returns TRUE if we haven't reached the limit for a type of structure.
-/datum/hive/proc/can_have_more(obj/machinery/hive/structure_type)
-	var/count = 0
+// Returns how many of a type of structure we have.
+/datum/hive/proc/count_structures(structure_type)
+	. = 0
 	for_no_type_check(var/obj/machinery/hive/structure, structures)
 		if(istype(structure, structure_type))
-			count++
-	return count < structure_type::max_count
+			.++
+
+// Returns TRUE if we haven't reached the limit for a type of structure.
+/datum/hive/proc/can_have_more(obj/machinery/hive/structure_type)
+	return count_structures(structure_type) < structure_type::max_count
+
+// Returns TRUE if we've recovered whatever we need to make a type of structure.
+/datum/hive/proc/can_make_structure(obj/machinery/hive/structure_type)
+	var/system_type = structure_type::required_system
+	return isnull(system_type) || has_system(system_type)
 
 // Returns TRUE if the mainframe can reach something, which has to be on the same level as it.
 // Hivebots which have outlived their mainframe don't need one, so they're always in range.

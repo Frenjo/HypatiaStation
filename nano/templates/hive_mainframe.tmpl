@@ -103,10 +103,18 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 							</div>
 							<h3>Parts</h3>
 							{{for structure.parts}}<div class="hivePart">{{:name}}<div class="fabMuted">{{:effect}}</div></div>{{/for}}
-						{{else}}
-							<h3>Cost</h3>
-							{{for structure.cost}}<span class="hiveCost {{:enough ? '' : 'fabMissing'}}"><span class="hiveSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
-							<div class="fabButtons">{{:~link('Make Kit', 'suitcase', {'make_kit' : structure.type}, structure.affordable ? null : 'disabled')}}</div>
+							{{if structure.several}}
+								<h3>Built</h3>
+								{{for structure.several}}
+									{{:~link('<b class="hiveName">' + name + '</b><i>' + status + '</i>', null, {'pick_number' : id}, null, 'exoItem hiveShort' + (picked ? ' viewed' : ''))}}
+								{{/for}}
+							{{/if}}
+						{{/if}}
+						{{if structure.kit}}
+							<h3>{{:structure.built ? 'Build Another' : 'Cost'}}</h3>
+							{{for structure.kit.cost}}<span class="hiveCost {{:enough ? '' : 'fabMissing'}}"><span class="hiveSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
+							<div class="fabButtons">{{:~link('Make Kit', 'suitcase', {'make_kit' : structure.kit.type}, structure.kit.available ? null : 'disabled')}}</div>
+							{{if structure.kit.reason}}<div class="hiveReason fabMuted">{{:structure.kit.reason}}</div>{{/if}}
 						{{/if}}
 					</div>
 				</div>

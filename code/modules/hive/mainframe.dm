@@ -52,6 +52,7 @@
 	hive?.mainframe = null
 	hive = null
 	picked_hivebot = null
+	picked_structure = null
 	viewed_thing = null
 	return ..()
 

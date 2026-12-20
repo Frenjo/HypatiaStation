@@ -36,3 +36,17 @@ PROCESS_DEF(sun)
 		if(!GC_DESTROYED(computer))
 			computer.update()
 		SCHECK
+
+// Returns TRUE if there's a solid turf between something and the sun.
+/datum/process/sun/proc/is_shaded(atom/thing)
+	var/ax = thing.x
+	var/ay = thing.y
+	for(var/i in 1 to 20) // 20 steps is enough.
+		ax += dx
+		ay += dy
+		var/turf/T = locate(round(ax, 0.5), round(ay, 0.5), thing.z)
+		if(isnull(T) || T.x == 1 || T.x == world.maxx || T.y == 1 || T.y == world.maxy) // It reached the edge of the map.
+			return FALSE
+		if(T.density)
+			return TRUE
+	return FALSE

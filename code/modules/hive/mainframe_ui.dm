@@ -8,6 +8,7 @@
 	var/ui_tab = "hivebots"
 	var/mob/living/silicon/robot/hivebot/picked_hivebot = null
 	var/obj/machinery/hive/picked_structure_type = /obj/machinery/hive/generator
+	var/obj/machinery/hive/picked_structure = null // Which one we're looking at, for anything that we can have several of.
 	var/decl/hive_system/picked_system = null
 
 	var/atom/movable/viewed_thing = null // The hivebot or structure that we're looking through, if there is one.
@@ -123,28 +124,68 @@
 			"id" = "[structure_type]",
 			"name" = structure_type::name,
 			"icon" = isnull(structure) ? get_type_icon_css(structure_type) : get_icon_css(structure.icon, structure.icon_state),
-			"status" = isnull(structure) ? "Not Built" : structure.get_ui_status(),
+			"status" = get_structure_status(structure_type),
 			"built" = isnotnull(structure),
 			"picked" = structure_type == picked_structure_type
 		))
 
-	var/obj/machinery/hive/picked_structure = hive.get_structure(picked_structure_type)
-	data["structure"] = isnull(picked_structure) ? get_unbuilt_ui_data(picked_structure_type) : picked_structure.get_ui_data(src)
+	if(!(picked_structure in hive.structures) || !istype(picked_structure, picked_structure_type))
+		picked_structure = hive.get_structure(picked_structure_type)
+	if(isnull(picked_structure))
+		data["structure"] = get_unbuilt_ui_data(picked_structure_type)
+		return
+	data["structure"] = picked_structure.get_ui_data(src)
+	if(picked_structure_type::max_count > 1)
+		add_several_ui_data(data["structure"])
+
+// Returns the status of a type of structure, for the list of everything that we can build.
+/mob/living/silicon/hive_mainframe/proc/get_structure_status(obj/machinery/hive/structure_type)
+	var/obj/machinery/hive/structure = hive.get_structure(structure_type)
+	if(isnull(structure))
+		return hive.can_make_structure(structure_type) ? "Not Built" : "Not Recovered"
+	if(structure_type::max_count > 1)
+		return "[hive.count_structures(structure_type)] / [structure_type::max_count] Built"
+	return structure.get_ui_status()
+
+// Adds everything that's needed to look at and build more than one of a type of structure.
+/mob/living/silicon/hive_mainframe/proc/add_several_ui_data(alist/data)
+	data["several"] = list()
+	var/number = 1
+	for_no_type_check(var/obj/machinery/hive/structure, hive.structures)
+		if(istype(structure, picked_structure_type))
+			data["several"] += list(alist(
+				"id" = "\ref[structure]",
+				"name" = "[structure.name] [number++]",
+				"status" = structure.get_ui_status(),
+				"picked" = structure == picked_structure
+			))
+	if(hive.can_have_more(picked_structure_type))
+		data["kit"] = get_kit_ui_data(picked_structure_type)
 
 // Returns the page for a structure that we haven't built yet.
 /mob/living/silicon/hive_mainframe/proc/get_unbuilt_ui_data(obj/machinery/hive/structure_type)
 	RETURN_TYPE(/alist)
 
-	var/alist/cost = hive.get_kit_cost(structure_type)
 	return alist(
-		"type" = "[structure_type]",
 		"name" = structure_type::name,
 		"desc" = structure_type::ui_desc,
 		"icon" = get_type_icon_css(structure_type),
-		"status" = "Not Built",
+		"status" = get_structure_status(structure_type),
 		"built" = FALSE,
+		"kit" = get_kit_ui_data(structure_type)
+	)
+
+// Returns the button and cost for making a structure's kit.
+/mob/living/silicon/hive_mainframe/proc/get_kit_ui_data(obj/machinery/hive/structure_type)
+	RETURN_TYPE(/alist)
+
+	var/alist/cost = hive.get_kit_cost(structure_type)
+	var/can_make = hive.can_make_structure(structure_type)
+	return alist(
+		"type" = "[structure_type]",
 		"cost" = get_cost_ui_data(cost),
-		"affordable" = hive.has_materials(cost)
+		"available" = can_make && hive.has_materials(cost),
+		"reason" = can_make ? null : "Recover [structure_type::required_system::name] first."
 	)
 
 /mob/living/silicon/hive_mainframe/proc/get_cost_ui_data(alist/cost)
@@ -187,7 +228,7 @@
 		reason = "This comes back to you the longer that you're awake, even without power."
 	else if(!hive.has_full_power())
 		GET_COMPONENT(node, /datum/component/hive_node)
-		reason = node.is_connected() ? "There isn't enough power to make any progress." : "This only makes progress while the mainframe is connected to a running generator."
+		reason = node.is_connected() ? "There isn't enough power to make any progress." : "This only makes progress while the mainframe is connected to some power."
 	else if(!is_recovering && isnotnull(hive.recovering_system))
 		reason = "Only one can be recovered at a time. [hive.recovering_system.name] would stop, but keep its progress."
 	data["system"] = alist(
@@ -243,6 +284,15 @@
 
 	GET_COMPONENT(node, /datum/component/hive_node)
 	var/obj/machinery/hive/generator/generator = hive.get_structure(/obj/machinery/hive/generator)
+	if(node.is_connected() && !node.powernet.generator_share)
+		var/obj/machinery/hive/source = null
+		for_no_type_check(var/obj/machinery/hive/structure, hive.structures)
+			if(!structure.power_node.supply || structure.power_node.burns_fuel || structure.power_node.powernet != node.powernet)
+				continue
+			if(isnull(source) || istype(structure, /obj/machinery/hive/power_tap)) // The tap's used first.
+				source = structure
+		if(isnotnull(source))
+			return get_hive_bar("Power", 100, "<span class='hiveName'>[source.name]</span>", get_kilowatt_text(node.powernet.avail))
 	if(isnull(generator))
 		return get_hive_bar("Power", 0, "Emergency")
 	if(generator.is_working() && !node.is_connected())
@@ -251,17 +301,19 @@
 
 // Returns a warning about our power to show above everything else, or null if it's fine.
 /mob/living/silicon/hive_mainframe/proc/get_ui_notice()
-	var/obj/machinery/hive/generator/generator = hive.get_structure(/obj/machinery/hive/generator)
-	if(isnull(generator))
-		return null
-	if(!generator.is_on)
-		return "The generator is switched off!"
-	if(!generator.is_working())
-		return "The generator is out of fuel!"
 	GET_COMPONENT(node, /datum/component/hive_node)
-	if(!node.is_connected())
-		return "We aren't connected to the generator!"
-	return node.powernet.missing_power ? "There isn't enough power! We need another [get_kilowatt_text(node.powernet.missing_power)]." : null
+	if(node.is_connected())
+		return node.powernet.missing_power ? "There isn't enough power! We need another [get_kilowatt_text(node.powernet.missing_power)]." : null
+	if(isnotnull(hive.get_powernet()))
+		return "We aren't connected to any power!"
+
+	var/obj/machinery/hive/power_tap/tap = hive.get_structure(/obj/machinery/hive/power_tap)
+	if(isnotnull(tap) && isnull(tap.get_crew_powernet()))
+		return "The power tap has been cut off!"
+	var/obj/machinery/hive/generator/generator = hive.get_structure(/obj/machinery/hive/generator)
+	if(isnotnull(generator))
+		return generator.is_on ? "The generator is out of fuel!" : "The generator is switched off!"
+	return isnull(hive.get_structure(/obj/machinery/hive/solar)) ? null : "The solar panels aren't getting any sunlight!"
 
 /mob/living/silicon/hive_mainframe/proc/get_law_ui_data()
 	RETURN_TYPE(/list)
@@ -355,6 +407,9 @@
 		var/structure_type = topic.get_path("pick_structure")
 		if(structure_type in subtypesof(/obj/machinery/hive))
 			picked_structure_type = structure_type
+
+	else if(topic.has("pick_number"))
+		picked_structure = (locate(topic.get("pick_number")) in hive.structures) || picked_structure
 
 	else if(topic.has("pick_system"))
 		picked_system = get_system_from_topic(topic, "pick_system") || picked_system

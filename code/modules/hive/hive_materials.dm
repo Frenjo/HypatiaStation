@@ -145,7 +145,7 @@
 	RETURN_TYPE(/obj/item/hive_kit)
 
 	var/atom/movable/source = get_working_silo() || mainframe
-	if(isnull(source) || !can_have_more(structure_type))
+	if(isnull(source) || !can_make_structure(structure_type) || !can_have_more(structure_type))
 		return null
 	var/alist/cost = get_kit_cost(structure_type)
 	if(!use_materials(cost))
