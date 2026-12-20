@@ -212,7 +212,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 	return target
 
 /datum/objective/anti_revolution/demote/check_completion()
-	if(isnotnull(target?.current) && ishuman(target))
+	if(ishuman(target?.current))
 		var/mob/living/carbon/human/H = target.current
 		var/obj/item/card/id/I = H.id_store
 		if(istype(I, /obj/item/pda))
