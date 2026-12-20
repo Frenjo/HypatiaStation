@@ -4,9 +4,9 @@ GLOBAL_GLOBL_INIT(account_hack_attempted, FALSE)
 	event_type = /datum/round_event/money_hacker
 	base_weight = 200
 
-// TODO: This is only set by the event itself, so it can't happen until an admin has triggered it once.
+// This can only happen once each round.
 /decl/random_event/money_hacker/can_occur(list/active_roles)
-	return ..() && GLOBL.account_hack_attempted
+	return ..() && !GLOBL.account_hack_attempted
 
 /datum/round_event/money_hacker
 	end_when = 100
@@ -62,12 +62,12 @@ GLOBAL_GLOBL_INIT(account_hack_attempted, FALSE)
 
 /datum/round_event/money_hacker/end()
 	var/message
-	if(affected_account && !affected_account)
+	if(isnotnull(affected_account) && !affected_account.suspended)
 		//hacker wins
 		message = "The hack attempt has succeeded."
 
 		//subtract the money
-		var/lost = affected_account.money * 0.8 + (rand(2,4) - 2) / 10
+		var/lost = round(affected_account.money * (rand(8, 10) / 10))
 		affected_account.money -= lost
 
 		//create a taunting log entry

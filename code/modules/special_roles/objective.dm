@@ -119,19 +119,19 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 // less violent rev objectives
 /datum/objective/mutiny/rp/check_completion()
-	var/rval = 1
 	if(isnotnull(target?.current))
 		//assume that only carbon mobs can become rev heads for now
-		if(target.current.stat == DEAD || target.current:handcuffed || !ishuman(target.current))
+		var/mob/living/carbon/human/head_of_staff = target.current
+		if(!ishuman(head_of_staff) || head_of_staff.stat == DEAD || isnotnull(head_of_staff.handcuffed))
 			return 1
 		// Check if they're converted
 		if(target.has_special_role(/decl/special_role/revolutionary/head))
 			return 1
 		var/turf/T = GET_TURF(target.current)
 		if(isnotnull(T) && isnotstationlevel(T.z)) // If they leave the station they count as dead for this.
-			rval = 2
+			return 2
 		return 0
-	return rval
+	return 1
 
 
 /datum/objective/anti_revolution/execute

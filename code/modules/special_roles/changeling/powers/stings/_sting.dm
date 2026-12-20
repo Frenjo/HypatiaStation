@@ -32,7 +32,7 @@
 		return TRUE //target and source are in the same thing
 	if(!isturf(user.loc) || !isturf(victim.loc))
 		return FALSE //One is inside, the other is outside something.
-	return !!AStar(user.loc, victim.loc, /turf/proc/AdjacentTurfs, /turf/proc/Distance, sting_range) //If a path exists, good!
+	return !!AStar(user.loc, victim.loc, /turf/proc/AdjacentTurfs, /turf/proc/Distance, maxnodedepth = sting_range) //If a path exists, good!
 
 /decl/changeling_power/sting/choose_target(mob/living/carbon/user, datum/changeling/changeling)
 	return choose_victim(user, changeling)
