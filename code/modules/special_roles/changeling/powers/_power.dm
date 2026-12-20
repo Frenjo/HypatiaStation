@@ -51,6 +51,8 @@
 	var/chosen = choose_target(user, changeling)
 	if(isnull(chosen))
 		return FALSE
+	if(get_usable_changeling(user) != changeling) // Choosing can take a while, so they might not be able to use this any more.
+		return FALSE
 
 	pay_costs(user, changeling)
 	if(!apply_power(user, changeling, chosen))
@@ -71,6 +73,9 @@
 		TO_WORLD_LOG("[user] has the [type] verb but is not a changeling.")
 		return null
 
+	if(changeling.in_stasis)
+		to_chat(user, SPAN_WARNING("We are regenerating."))
+		return null
 	if(user.stat > max_stat)
 		to_chat(user, SPAN_WARNING("We are incapacitated."))
 		return null

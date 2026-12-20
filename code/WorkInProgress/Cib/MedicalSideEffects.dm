@@ -40,27 +40,24 @@
 			M.start = life_tick
 			return
 
-
-	var/T = side_effects[name]
-	if (!T)
+	var/datum/medical_effect/template = GLOBL.side_effects[name]
+	if(isnull(template))
 		return
 
-	var/datum/medical_effect/M = new T
-	if(M.name == name)
-		M.strength = strength
-		M.start = life_tick
-		side_effects += M
+	var/datum/medical_effect/M = new template.type()
+	M.strength = strength
+	M.start = life_tick
+	side_effects += M
 
 /mob/living/carbon/human/proc/handle_medical_side_effects()
 	//Going to handle those things only every few ticks.
 	if(life_tick % 15 != 0)
 		return 0
 
-	var/list/L = typesof(/datum/medical_effect)-/datum/medical_effect
-	for(var/T in L)
-		var/datum/medical_effect/M = new T
-		if (M.manifest(src))
-			src.add_side_effect(M.name)
+	for(var/effect_name in GLOBL.side_effects)
+		var/datum/medical_effect/template = GLOBL.side_effects[effect_name]
+		if(template.manifest(src))
+			add_side_effect(effect_name)
 
 	// One full cycle(in terms of strength) every 10 minutes
 	for (var/datum/medical_effect/M in side_effects)
@@ -90,9 +87,9 @@
 	switch(strength)
 		if(1 to 10)
 			H.custom_pain("You feel a light pain in your head.",0)
-		if(11 to 30)
+		if(10 to 30)
 			H.custom_pain("You feel a throbbing pain in your head!",1)
-		if(31 to INFINITY)
+		if(30 to INFINITY)
 			H.custom_pain("You feel an excrutiating pain in your head!",1)
 
 // BAD STOMACH
@@ -107,9 +104,9 @@
 	switch(strength)
 		if(1 to 10)
 			H.custom_pain("You feel a bit light around the stomach.",0)
-		if(11 to 30)
+		if(10 to 30)
 			H.custom_pain("Your stomach hurts.",0)
-		if(31 to INFINITY)
+		if(30 to INFINITY)
 			H.custom_pain("You feel sick.",1)
 
 // CRAMPS
@@ -124,9 +121,9 @@
 	switch(strength)
 		if(1 to 10)
 			H.custom_pain("The muscles in your body hurt a little.",0)
-		if(11 to 30)
+		if(10 to 30)
 			H.custom_pain("The muscles in your body cramp up painfully.",0)
-		if(31 to INFINITY)
+		if(30 to INFINITY)
 			H.emote("me",1,"flinches as all the muscles in their body cramp up.")
 			H.custom_pain("There's pain all over your body.",1)
 
@@ -142,8 +139,8 @@
 	switch(strength)
 		if(1 to 10)
 			H.custom_pain("You feel a slight itch.",0)
-		if(11 to 30)
+		if(10 to 30)
 			H.custom_pain("You want to scratch your itch badly.",0)
-		if(31 to INFINITY)
+		if(30 to INFINITY)
 			H.emote("me",1,"shivers slightly.")
 			H.custom_pain("This itch makes it really hard to concentrate.",1)

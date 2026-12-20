@@ -287,19 +287,14 @@
 		//work out data
 		var/data = " - Mundane object: [scanned_item.desc ? scanned_item.desc : "No information on record."]<br>"
 		var/datum/geosample/G
-		switch(scanned_item.type)
-			if(/obj/item/ore)
-				var/obj/item/ore/O = scanned_item
-				if(O.geologic_data)
-					G = O.geologic_data
-
-			if(/obj/item/rocksliver)
-				var/obj/item/rocksliver/O = scanned_item
-				if(O.geological_data)
-					G = O.geological_data
-
-			if(/obj/item/archaeological_find)
-				data = " - Mundane object (archaic xenos origins)<br>"
+		if(istype(scanned_item, /obj/item/ore))
+			var/obj/item/ore/ore = scanned_item
+			G = ore.geologic_data
+		else if(istype(scanned_item, /obj/item/rocksliver))
+			var/obj/item/rocksliver/sliver = scanned_item
+			G = sliver.geological_data
+		else if(istype(scanned_item, /obj/item/archaeological_find))
+			data = " - Mundane object (archaic xenos origins)<br>"
 
 		// Most finds have been replaced by a different item, so this can't go by type.
 		var/datum/component/listen_and_repeat/repeater = scanned_item.get_component(/datum/component/listen_and_repeat)

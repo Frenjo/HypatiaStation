@@ -47,7 +47,7 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 
 /turf/closed/rock/Destroy()
 	GLOBL.all_rock_turfs.Remove(src)
-	QDEL_NULL(geologic_data)
+	geologic_data = null // This is shared with any ore and samples that came from us, so it can't be deleted.
 	LAZYCLEARLIST(finds)
 	last_find = null
 	QDEL_NULL(artifact_find)

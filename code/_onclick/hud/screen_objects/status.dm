@@ -46,7 +46,7 @@
 			return
 
 	var/temp_shock = owner.traumatic_shock
-	if(isnotnull(owner.species) && HAS_SPECIES_FLAGS(owner.species, (SPECIES_FLAG_NO_PAIN & !SPECIES_FLAG_IS_SYNTHETIC)))
+	if(isnotnull(owner.species) && HAS_SPECIES_FLAGS(owner.species, SPECIES_FLAG_NO_PAIN) && !HAS_SPECIES_FLAGS(owner.species, SPECIES_FLAG_IS_SYNTHETIC))
 		temp_shock = 0
 	switch(100 - temp_shock)
 		if(100 to INFINITY)

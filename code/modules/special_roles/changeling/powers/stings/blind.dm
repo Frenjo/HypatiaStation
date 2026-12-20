@@ -20,10 +20,7 @@
 
 /decl/changeling_power/sting/blind/affect_victim(mob/living/carbon/user, datum/changeling/changeling, mob/living/carbon/victim)
 	to_chat(victim, SPAN_DANGER("Your eyes burn horrifically!"))
-	if(!(victim.disabilities & NEARSIGHTED)) // Don't cure them of it if they already were.
-		victim.disabilities |= NEARSIGHTED
-		spawn(300)
-			victim?.disabilities &= ~NEARSIGHTED
+	victim.make_temporarily_nearsighted(30 SECONDS)
 	victim.eye_blind = 10
 	victim.eye_blurry = 20
 	return TRUE

@@ -395,9 +395,7 @@
 				to_chat(H, SPAN_WARNING("You go blind!"))
 				H.eye_blind = 5
 				H.eye_blurry = 5
-				H.disabilities |= NEARSIGHTED
-				spawn(100)
-					H.disabilities &= ~NEARSIGHTED
+				H.make_temporarily_nearsighted(10 SECONDS)
 	return
 
 /obj/item/welding_torch/attack(mob/M, mob/user)

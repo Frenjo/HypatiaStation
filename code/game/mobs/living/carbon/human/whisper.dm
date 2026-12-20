@@ -68,11 +68,6 @@
 	if(src.stuttering)
 		message = stutter(message)
 
-	for(var/obj/O in view(message_range, src))
-		spawn(0)
-			if(O)
-				O.hear_talk(src, message)
-
 	var/list/listening = hearers(message_range, src)
 	listening |= src
 

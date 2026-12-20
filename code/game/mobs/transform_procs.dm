@@ -11,8 +11,9 @@
 	stunned = 1
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
-	for(var/t in organs)
-		qdel(t)
+	if(species.primitive) // Anything without one still needs these to be gibbed.
+		for(var/t in organs)
+			qdel(t)
 	var/atom/movable/overlay/animation = new /atom/movable/overlay(loc)
 	animation.icon_state = "blank"
 	animation.icon = 'icons/mob/mob.dmi'
@@ -22,6 +23,7 @@
 	//animation = null
 
 	if(!species.primitive) //If the creature in question has no primitive set, this is going to be messy.
+		qdel(animation)
 		gib()
 		return
 
