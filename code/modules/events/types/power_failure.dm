@@ -9,7 +9,7 @@
 
 	FOR_MACHINES_SUBTYPED(smes, /obj/machinery/power/smes)
 		var/area/current_area = GET_AREA(smes)
-		if(current_area.type in skipped_areas || isnotstationlevel(smes.z))
+		if((current_area.type in skipped_areas) || isnotstationlevel(smes.z))
 			continue
 		smes.last_charge = smes.charge
 		smes.last_output_attempt = smes.output_attempt
@@ -47,7 +47,7 @@
 
 	FOR_MACHINES_SUBTYPED(smes, /obj/machinery/power/smes)
 		var/area/current_area = GET_AREA(smes)
-		if(current_area.type in skipped_areas || isnotstationlevel(smes.z))
+		if((current_area.type in skipped_areas) || isnotstationlevel(smes.z))
 			continue
 		smes.charge = smes.last_charge
 		smes.output_attempt = smes.last_output_attempt
