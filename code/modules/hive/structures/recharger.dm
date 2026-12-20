@@ -17,7 +17,7 @@
 	part_types = list(/obj/item/stock_part/capacitor, /obj/item/stock_part/manipulator)
 
 	var/mob/living/silicon/robot/occupant = null
-	var/recharge_rate = 150 // The same as a cyborg recharging station.
+	var/recharge_rate = HIVE_RECHARGE_RATE
 
 /obj/machinery/hive/recharger/Destroy()
 	go_out()

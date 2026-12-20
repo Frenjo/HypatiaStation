@@ -28,7 +28,7 @@
 	var/datum/hive/hive = null
 	var/last_player = null // The ckey of our most recent player.
 
-	var/hivebot_recharge_rate = 25 // How much charge we give to every hivebot next to us.
+	var/hivebot_recharge_rate = HIVE_RECHARGE_RATE / 3 // How much charge we give to every hivebot next to us, which is slower than a recharger.
 	var/replacement_time = 3 MINUTES // How long it takes us to build a free hivebot if we don't have any.
 	var/replacement_finish_time = null // When we'll finish building one, or null if we aren't.
 	var/last_health = 200

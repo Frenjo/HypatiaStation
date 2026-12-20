@@ -55,7 +55,7 @@
 /mob/living/silicon/hive_mainframe/proc/get_replacement_text()
 	return "[max(0, round((replacement_finish_time - world.time) / (1 SECOND)))] seconds left"
 
-// Slowly recharges and restocks any of our hivebots which are next to us.
+// Recharges and restocks any of our hivebots which are next to us.
 /mob/living/silicon/hive_mainframe/proc/recharge_hivebots()
 	for(var/mob/living/silicon/robot/hivebot/hivebot in range(1, src))
 		if(hivebot.hive == hive && hivebot.stat != DEAD)

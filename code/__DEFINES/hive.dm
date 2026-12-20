@@ -5,6 +5,7 @@
 #define HIVE_CALL_UNANSWERED	3
 
 #define HIVE_PROCESS_TIME (2 SECONDS) // How often machinery processes.
+#define HIVE_RECHARGE_RATE (75 KILOWATTS * CELLRATE) // How much charge a hivebot gets each time, the same as a cyborg recharging station.
 
 // The law that's replaced when a hive chooses its purpose.
 #define HIVE_CONTACT_LAW "Contact home."
