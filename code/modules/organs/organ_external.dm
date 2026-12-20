@@ -76,18 +76,12 @@
 
 	if(status & ORGAN_DESTROYED)
 		return 0
-	if(status & ORGAN_ROBOT)
-		var/brmod = 0.66
-		var/bumod = 0.66
-
-		if(ishuman(owner))
-			var/mob/living/carbon/human/H = owner
-			if(isnotnull(H.species) && HAS_SPECIES_FLAGS(H.species, SPECIES_FLAG_IS_SYNTHETIC))
-				brmod = H.species.brute_mod
-				bumod = H.species.burn_mod
-
-		brute *= brmod //~2/3 damage for ROBOLIMBS
-		burn *= bumod //~2/3 damage for ROBOLIMBS
+	if(owner?.limbs_modify_damage())
+		brute *= owner.species.brute_mod || 1
+		burn *= owner.species.burn_mod || 1
+	else if(status & ORGAN_ROBOT)
+		brute *= 0.66 //~2/3 damage for ROBOLIMBS
+		burn *= 0.66 //~2/3 damage for ROBOLIMBS
 
 	//If limb took enough damage, try to cut or tear it off
 	if(body_part != UPPER_TORSO && body_part != LOWER_TORSO) //as hilarious as it is, getting hit on the chest too much shouldn't effectively gib you.

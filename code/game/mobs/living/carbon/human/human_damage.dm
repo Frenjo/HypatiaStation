@@ -43,9 +43,23 @@
 		amount += O.burn_dam
 	return amount
 
+// Returns TRUE if our limbs apply our species' damage modifiers by themselves, so that nothing else applies them too.
+/mob/living/carbon/human/proc/limbs_modify_damage()
+	return isnotnull(species) && HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC)
+
+// These both return the provided amount of damage, or healing if it's negative, after our species has changed it.
+/mob/living/carbon/human/proc/modify_brute(amount)
+	if(amount > 0 && limbs_modify_damage())
+		return amount
+	return amount * (species?.brute_mod || 1)
+
+/mob/living/carbon/human/proc/modify_burn(amount)
+	if(amount > 0 && limbs_modify_damage())
+		return amount
+	return amount * (species?.burn_mod || 1)
+
 /mob/living/carbon/human/adjustBruteLoss(amount)
-	if(species && species.brute_mod)
-		amount = amount*species.brute_mod
+	amount = modify_brute(amount)
 
 	if(amount > 0)
 		take_overall_damage(amount, 0)
@@ -55,8 +69,7 @@
 	BITSET(hud_updateflag, HEALTH_HUD)
 
 /mob/living/carbon/human/adjustFireLoss(amount)
-	if(species && species.burn_mod)
-		amount = amount*species.burn_mod
+	amount = modify_burn(amount)
 
 	if(amount > 0)
 		take_overall_damage(0, amount)
@@ -66,8 +79,7 @@
 	BITSET(hud_updateflag, HEALTH_HUD)
 
 /mob/living/carbon/human/proc/adjustBruteLossByPart(amount, organ_name, obj/damage_source = null)
-	if(species && species.brute_mod)
-		amount = amount * species.brute_mod
+	amount = modify_brute(amount)
 
 	if(organ_name in organs_by_name)
 		var/datum/organ/external/O = get_organ(organ_name)
@@ -81,8 +93,7 @@
 	BITSET(hud_updateflag, HEALTH_HUD)
 
 /mob/living/carbon/human/proc/adjustFireLossByPart(amount, organ_name, obj/damage_source = null)
-	if(species && species.burn_mod)
-		amount = amount * species.burn_mod
+	amount = modify_burn(amount)
 
 	if (organ_name in organs_by_name)
 		var/datum/organ/external/O = get_organ(organ_name)
@@ -220,6 +231,9 @@
 		return	//godmode
 	var/list/datum/organ/external/parts = get_damageable_organs()
 	var/update = 0
+	// Damage that a limb stops still counts as used up, otherwise all of it would end up going through on the other limbs.
+	var/brute_mod = limbs_modify_damage() ? (species.brute_mod || 1) : 1
+	var/burn_mod = limbs_modify_damage() ? (species.burn_mod || 1) : 1
 	while(length(parts) && (brute > 0 || burn > 0))
 		var/datum/organ/external/picked = pick(parts)
 
@@ -227,8 +241,8 @@
 		var/burn_was = picked.burn_dam
 
 		update |= picked.take_damage(brute, burn, sharp, edge, used_weapon)
-		brute	-= (picked.brute_dam - brute_was)
-		burn	-= (picked.burn_dam - burn_was)
+		brute	-= (picked.brute_dam - brute_was) / brute_mod
+		burn	-= (picked.burn_dam - burn_was) / burn_mod
 
 		parts -= picked
 	updatehealth()
@@ -299,14 +313,12 @@ This function restores all organs.
 	switch(damagetype)
 		if(BRUTE)
 			damageoverlaytemp = 20
-			if(species && species.brute_mod)
-				damage = damage * species.brute_mod
+			damage = modify_brute(damage)
 			if(organ.take_damage(damage, 0, sharp, edge, used_weapon))
 				UpdateDamageIcon()
 		if(BURN)
 			damageoverlaytemp = 20
-			if(species && species.burn_mod)
-				damage = damage * species.burn_mod
+			damage = modify_burn(damage)
 			if(organ.take_damage(0, damage, sharp, edge, used_weapon))
 				UpdateDamageIcon()
 

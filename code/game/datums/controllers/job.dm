@@ -408,7 +408,7 @@ CONTROLLER_DEF(jobs)
 			H.equip_to_slot_or_del(new job.special_survival_kit(H.back), SLOT_ID_IN_BACKPACK)
 		else
 			H.equip_to_slot_or_del(new job.special_survival_kit(H), SLOT_ID_R_HAND)
-	else
+	else if(isnotnull(H.species.survival_kit))
 		if(isnotnull(H.back))
 			H.equip_to_slot_or_del(new H.species.survival_kit(H.back), SLOT_ID_IN_BACKPACK)
 		else
