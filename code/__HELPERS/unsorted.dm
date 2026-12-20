@@ -157,7 +157,7 @@
 	var/select = null
 	var/list/borgs = list()
 	for(var/mob/living/silicon/robot/A in GLOBL.player_list)
-		if(A.stat == DEAD || isnotnull(A.connected_ai) || A.scrambledcodes || isdrone(A))
+		if(A.stat == DEAD || isnotnull(A.connected_ai) || !A.is_on_robotics_console())
 			continue
 		var/name = "[A.real_name] ([A.model.display_name] [A.braintype])"
 		borgs[name] = A

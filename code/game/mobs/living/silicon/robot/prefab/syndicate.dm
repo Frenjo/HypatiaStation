@@ -9,13 +9,10 @@
 
 	default_law_type = /datum/ai_laws/syndicate_override
 
-	var/selected_icon = FALSE
+	starting_model_type = /obj/item/robot_model/syndicate
+	starting_cell_type = /obj/item/cell/hyper
 
-/mob/living/silicon/robot/syndicate/New()
-	cell = new /obj/item/cell/hyper(src)
-	. = ..()
-	transform_to_model(/obj/item/robot_model/syndicate)
-	updatename()
+	var/selected_icon = FALSE
 
 /mob/living/silicon/robot/syndicate/Login()
 	. = ..()

@@ -5,6 +5,21 @@
 		return
 	health = maxHealth - (getBruteLoss() + getFireLoss())
 
+// Returns the icon state that our HUD's health display uses while we're alive.
+/mob/living/silicon/robot/proc/get_health_icon_state()
+	switch(health)
+		if(100 to INFINITY)
+			return "health0"
+		if(75 to 100)
+			return "health1"
+		if(50 to 75)
+			return "health2"
+		if(25 to 50)
+			return "health3"
+		if(0 to 25)
+			return "health4"
+	return health > CONFIG_GET(/decl/configuration_entry/health_threshold_dead) ? "health5" : "health6"
+
 /mob/living/silicon/robot/getBruteLoss()
 	. = 0
 	for(var/V in components)

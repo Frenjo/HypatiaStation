@@ -41,6 +41,9 @@
 	// Components are basically robot organs.
 	var/list/components
 
+	var/starting_model_type = /obj/item/robot_model/default // The type of model that we're created with.
+	var/starting_cell_type = /obj/item/cell/apc // The type of power cell that we're created with.
+
 	var/obj/item/mmi/mmi = null
 
 	var/obj/item/pda/ai/rbPDA = null

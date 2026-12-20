@@ -11,44 +11,53 @@
 
 	laws = new default_law_type()
 	connected_ai = select_active_ai_with_fewest_borgs()
-	if(isnotnull(connected_ai) && (isdrone(src) || lawupdate))
+	if(isnotnull(connected_ai) && should_link_to_ai())
 		connected_ai.connected_robots.Add(src)
 		lawsync()
 
 	if(isnull(radio))
 		radio = new /obj/item/radio/borg(src)
 	if(!scrambledcodes && isnull(camera))
-		camera = new /obj/machinery/camera(src)
-		camera.c_tag = real_name
-		camera.network = list("SS13","Robots")
-		if(wires.IsIndexCut(BORG_WIRE_CAMERA))
-			camera.status = 0
+		create_camera()
 
-	transform_to_model(/obj/item/robot_model/default)
-	updatename()
+	transform_to_model(starting_model_type)
 	updateicon()
 
-	initialize_components()
-	// Create all the robot parts.
-	for(var/V in components)
-		if(V != "power cell")
-			var/datum/robot_component/C = components[V]
-			C.installed = ROBOT_COMPONENT_INSTALLED
-			C.wrapped = new C.external_type()
-
 	if(isnull(cell))
-		cell = new /obj/item/cell/apc(src)
-	if(isnotnull(cell))
-		var/datum/robot_component/cell_component = components["power cell"]
-		cell_component.wrapped = cell
-		cell_component.installed = ROBOT_COMPONENT_INSTALLED
+		cell = new starting_cell_type(src)
+	create_components()
 
 	create_hud_images("hudhealth100")
 
-	if(isdrone(src))
-		playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
-	else
-		playsound(loc, 'sound/voice/liveagain.ogg', 75, 1)
+	play_startup_sound()
+
+// Returns TRUE if we should be linked to an AI when we're created.
+/mob/living/silicon/robot/proc/should_link_to_ai()
+	return lawupdate
+
+// Returns TRUE if we're shown on, and can be controlled by, robotics consoles.
+/mob/living/silicon/robot/proc/is_on_robotics_console()
+	return !scrambledcodes
+
+// Creates the camera which lets other people see what we're seeing.
+/mob/living/silicon/robot/proc/create_camera()
+	camera = new /obj/machinery/camera(src)
+	camera.c_tag = real_name
+	camera.network = list("SS13", "Robots")
+	if(wires.IsIndexCut(BORG_WIRE_CAMERA))
+		camera.status = 0
+
+// Creates all of our components and installs their parts.
+/mob/living/silicon/robot/proc/create_components()
+	initialize_components()
+	for(var/component_name in components)
+		var/datum/robot_component/component = components[component_name]
+		component.installed = ROBOT_COMPONENT_INSTALLED
+		component.wrapped = isnotnull(component.external_type) ? new component.external_type() : cell // Only the power cell has no external type.
+
+// Plays the sound which is heard when we're created.
+/mob/living/silicon/robot/proc/play_startup_sound()
+	playsound(loc, 'sound/voice/liveagain.ogg', 75, 1)
 
 //If there's an MMI in the robot, have it ejected when the mob goes away. --NEO
 //Improved /N

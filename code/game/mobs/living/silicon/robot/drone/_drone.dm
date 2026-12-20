@@ -21,6 +21,9 @@
 
 	default_law_type = /datum/ai_laws/drone
 
+	starting_model_type = /obj/item/robot_model/drone
+	starting_cell_type = /obj/item/cell/high // They are unable to be upgraded, so let's give them a bit of a better battery.
+
 	// We need to keep track of this so we don't need to look for it every time that we need it.
 	// This gets set in New() after the module is chosen.
 	var/obj/item/matter_decompiler/decompiler = null
@@ -35,29 +38,13 @@
 
 	verbs.Add(/mob/living/proc/ventcrawl)
 	verbs.Add(/mob/living/proc/hide)
-
-	// They are unable to be upgraded, so let's give them a bit of a better battery.
-	cell = new /obj/item/cell/high(src)
-
-	// NO BRAIN.
-	mmi = null
-
-	// We need to screw with their HP a bit. They have around one fifth as much HP as a full borg.
-	for(var/V in components)
-		if(V != "power cell")
-			var/datum/robot_component/C = components[V]
-			C.max_damage = 10
-
 	verbs.Remove(/mob/living/silicon/robot/verb/namepick)
-	transform_to_model(/obj/item/robot_model/drone)
 
 	// Grab decompiler.
 	decompiler = locate(/obj/item/matter_decompiler) in model
 
 	// Some tidying-up.
 	flavor_text = "It's a tiny little repair drone. The casing is stamped with an NT log and the subscript: 'NanoTrasen Recursive Repair Systems: Fixing Tomorrow's Problem, Today!'"
-	updatename()
-	updateicon()
 
 /mob/living/silicon/robot/drone/Login()
 	. = ..()
@@ -66,6 +53,42 @@
 		selected_icon = TRUE
 
 // Redefining some robot procs...
+// Drones get their first laws from an AI if there is one, even though they don't stay synced with it.
+/mob/living/silicon/robot/drone/should_link_to_ai()
+	return TRUE
+
+// There's a specific console for drones.
+/mob/living/silicon/robot/drone/is_on_robotics_console()
+	return FALSE
+
+// We need to screw with their HP a bit. They have around one fifth as much HP as a full borg.
+/mob/living/silicon/robot/drone/initialize_components()
+	. = ..()
+	for(var/component_name in components)
+		if(component_name == "power cell")
+			continue
+		var/datum/robot_component/component = components[component_name]
+		component.max_damage = 10
+
+/mob/living/silicon/robot/drone/play_startup_sound()
+	playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
+
+/mob/living/silicon/robot/drone/get_health_icon_state()
+	switch(health)
+		if(35 to INFINITY)
+			return "health0"
+		if(25 to 34)
+			return "health1"
+		if(15 to 24)
+			return "health2"
+		if(5 to 14)
+			return "health3"
+		if(0 to 4)
+			return "health4"
+		if(-35 to 0)
+			return "health5"
+	return "health6"
+
 /mob/living/silicon/robot/drone/updatename()
 	real_name = "maintenance drone ([rand(100, 999)])"
 	name = real_name

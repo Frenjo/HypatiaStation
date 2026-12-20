@@ -35,16 +35,14 @@
 			dat += "<A href='byond://?src=\ref[src];screen=2'>2. Emergency Full Destruct</A><BR>"
 		if(screen == 1)
 			for(var/mob/living/silicon/robot/R in GLOBL.mob_list)
-				if(isdrone(R))
-					continue //There's a specific console for drones.
+				if(!R.is_on_robotics_console())
+					continue
 				if(isAI(user))
 					if (R.connected_ai != user)
 						continue
 				if(isrobot(user))
 					if (R != user)
 						continue
-				if(R.scrambledcodes)
-					continue
 
 				dat += "[R.name] |"
 				if(R.stat)
@@ -211,7 +209,7 @@
 	while(src.timeleft)
 
 	for(var/mob/living/silicon/robot/R in GLOBL.mob_list)
-		if(!R.scrambledcodes && !isdrone(R))
+		if(R.is_on_robotics_console())
 			R.self_destruct()
 
 	return
