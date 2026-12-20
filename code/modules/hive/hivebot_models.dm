@@ -26,6 +26,7 @@
 	. = ..()
 	robby.remove_language(/decl/language/binary)
 	robby.remove_language(/decl/language/binary/drone)
+	robby.add_language(/decl/language/binary/trinary)
 
 /obj/item/robot_model/hivebot/on_move(mob/living/silicon/robot/robby)
 	. = ..()

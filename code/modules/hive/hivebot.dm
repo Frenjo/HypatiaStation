@@ -31,17 +31,26 @@
 /mob/living/silicon/robot/hivebot/Destroy()
 	shell_controller?.return_from_shell("The connection to your hivebot has been lost!")
 	hive?.remove_hivebot(src)
+	cancel_override()
+	overridden_thing = null
 	return ..()
 
 /mob/living/silicon/robot/hivebot/death(gibbed)
 	shell_controller?.return_from_shell("The connection to your hivebot has been lost!")
 	hive?.remove_hivebot(src)
+	cancel_override()
+	stop_using_override()
 	return ..()
 
 /mob/living/silicon/robot/hivebot/Life()
 	. = ..()
-	if(stat != DEAD && !has_power)
+	check_override()
+	if(stat == DEAD)
+		return
+	if(!has_power)
 		shell_controller?.return_from_shell("Your hivebot has run out of power!")
+	else if(isnotnull(hive) && !hive.is_in_range(src))
+		shell_controller?.return_from_shell("Your hivebot has gone out of range!")
 
 // Damage works in the same way as a cyborg's, but with everything in proportion to our own health.
 /mob/living/silicon/robot/hivebot/initialize_components()
@@ -95,10 +104,16 @@
 	return owner?.stat == DEAD ? null : owner // Another mainframe can take us over if ours is destroyed.
 
 /mob/living/silicon/robot/hivebot/can_be_controlled_by(mob/living/silicon/controller)
-	return istype(controller, /mob/living/silicon/hive_mainframe) && has_power && ..()
+	var/mob/living/silicon/hive_mainframe/mainframe = controller
+	return istype(mainframe) && has_power && mainframe.hive.is_in_range(src) && ..()
 
 /mob/living/silicon/robot/hivebot/start_shell_control(mob/living/silicon/hive_mainframe/controller)
 	controller.hive.add_hivebot(src)
+	. = ..()
+
+/mob/living/silicon/robot/hivebot/stop_shell_control()
+	cancel_override()
+	stop_using_override()
 	. = ..()
 
 // Makes us into the only body of a player whose mainframe has been destroyed.

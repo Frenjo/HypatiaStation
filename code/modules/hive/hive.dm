@@ -31,6 +31,15 @@
 	if(hivebot.hive == src)
 		hivebot.hive = null
 
+// Returns TRUE if the mainframe can reach something, which has to be on the same level as it.
+// Hivebots which have outlived their mainframe don't need one, so they're always in range.
+/datum/hive/proc/is_in_range(atom/thing)
+	if(isnull(mainframe))
+		return TRUE
+	var/turf/mainframe_turf = GET_TURF(mainframe)
+	var/turf/place = GET_TURF(thing)
+	return isnotnull(place) && mainframe_turf?.z == place.z
+
 // Returns the closest hivebot that nobody's using, or null if there aren't any.
 /datum/hive/proc/get_nearest_empty_hivebot(atom/location)
 	RETURN_TYPE(/mob/living/silicon/robot/hivebot)

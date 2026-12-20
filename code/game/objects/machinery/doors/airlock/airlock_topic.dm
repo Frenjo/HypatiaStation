@@ -6,6 +6,9 @@
 	// Only the AI panel uses this now, wires are handled by /datum/wires/airlock.
 	if(!issilicon(usr) || !canAIControl())
 		return
+	var/mob/living/silicon/controller = usr
+	if(!controller.can_control_airlock(src))
+		return
 
 	//AI
 	//aiDisable - 1 idscan, 2 disrupt main power, 3 disrupt backup power, 4 drop door bolts, 5 un-electrify door, 7 close door, 8 door safties, 9 door speed

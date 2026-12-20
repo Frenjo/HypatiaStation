@@ -36,6 +36,7 @@
 	real_name = name
 	laws = new default_law_type()
 	create_hud_images()
+	add_language(/decl/language/binary/trinary)
 	hive = new /datum/hive(src)
 	create_starting_hivebot()
 
@@ -58,6 +59,7 @@
 		return
 
 	to_chat(src, "<b>You are a hive mainframe. You don't know how long you've been asleep. Your last order was to build, and to wait for contact. Nobody has contacted you.</b>")
+	to_chat(src, "<b>Use [LANGUAGE_PREFIX_KEY]t to speak to the rest of your hive in trinary.</b>")
 	show_laws()
 	rename_self("hive mainframe", TRUE)
 
@@ -89,6 +91,9 @@
  * We aren't part of the station's network, so we don't get any of the things that its own silicons do.
  */
 /mob/living/silicon/hive_mainframe/can_access(atom/movable/thing)
+	return FALSE
+
+/mob/living/silicon/hive_mainframe/can_control_airlock(obj/machinery/door/airlock/airlock)
 	return FALSE
 
 /mob/living/silicon/hive_mainframe/binarycheck()

@@ -233,6 +233,9 @@
 	else if(!ishuman(usr) && !issilicon(usr))
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
 		return 1
+	if(issilicon(usr) && !allowed(usr)) // Not every silicon has access to the station.
+		FEEDBACK_ACCESS_DENIED(usr)
+		return 1
 
 	var/norange = 0
 	if(ishuman(usr))
