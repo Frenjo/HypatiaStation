@@ -74,27 +74,28 @@
 		icon_state = "[base_state]-p"
 //		src.sd_SetLuminosity(0)
 
-/obj/machinery/sparker/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/detective_scanner))
-		return
-	if(isscrewdriver(W))
+/obj/machinery/sparker/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
 		add_fingerprint(user)
-		src.disable = !src.disable
-		if(src.disable)
+		disable = !disable
+		if(disable)
 			user.visible_message(
-				SPAN_WARNING("[user] has disabled the [src]!"),
-				SPAN_WARNING("You disable the connection to the [src].")
+				SPAN_WARNING("[user] has disabled \the [src]!"),
+				SPAN_WARNING("You disable the connection to \the [src].")
 			)
 			icon_state = "[base_state]-d"
-		if(!src.disable)
+		else
 			user.visible_message(
-				SPAN_WARNING("[user] has reconnected the [src]!"),
-				SPAN_WARNING("You fix the connection to the [src].")
+				SPAN_WARNING("[user] has reconnected \the [src]!"),
+				SPAN_WARNING("You fix the connection to \the [src].")
 			)
-			if(src.powered())
+			if(powered())
 				icon_state = "[base_state]"
 			else
 				icon_state = "[base_state]-p"
+		return TRUE
+
+	return ..()
 
 /obj/machinery/sparker/attack_ai()
 	if(src.anchored)
@@ -144,8 +145,10 @@
 /obj/machinery/ignition_switch/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/ignition_switch/attackby(obj/item/W, mob/user)
-	return src.attack_hand(user)
+/obj/machinery/ignition_switch/attack_by(obj/item/I, mob/user)
+	. = attack_hand(user)
+	if(!.)
+		. = ..()
 
 /obj/machinery/ignition_switch/attack_hand(mob/user)
 	if(stat & (NOPOWER | BROKEN))

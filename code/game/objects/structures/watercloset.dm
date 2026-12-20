@@ -175,11 +175,9 @@
 		for_no_type_check(var/atom/movable/mover, GET_TURF(src))
 			mover.clean_blood()
 
-/obj/machinery/shower/attackby(obj/item/I, mob/user)
-	if(I.type == /obj/item/gas_analyser)
-		to_chat(user, SPAN_NOTICE("The water temperature seems to be [watertemp]."))
-	if(iswrench(I))
-		to_chat(user, SPAN_NOTICE("You begin to adjust the temperature valve with \the [I]."))
+/obj/machinery/shower/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		to_chat(user, SPAN_NOTICE("You begin to adjust the temperature valve with \the [tool]."))
 		if(do_after(user, 50))
 			switch(watertemp)
 				if("normal")
@@ -189,10 +187,20 @@
 				if("boiling")
 					watertemp = "normal"
 			user.visible_message(
-				SPAN_NOTICE("[user] adjusts the shower with \the [I]."),
-				SPAN_NOTICE("You adjust the shower with \the [I].")
+				SPAN_NOTICE("[user] adjusts the shower with \the [tool]."),
+				SPAN_NOTICE("You adjust the shower with \the [tool].")
 			)
 			add_fingerprint(user)
+		return TRUE
+
+	return ..()
+
+/obj/machinery/shower/attack_by(obj/item/I, mob/user)
+	if(I.type == /obj/item/gas_analyser)
+		to_chat(user, SPAN_NOTICE("The water temperature seems to be [watertemp]."))
+		return TRUE
+
+	return ..()
 
 /obj/machinery/shower/update_icon()	//this is terribly unreadable, but basically it makes the shower mist up
 	cut_overlays()					//once it's been on for a while, in addition to handling the water overlay.

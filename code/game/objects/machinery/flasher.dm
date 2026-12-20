@@ -144,8 +144,10 @@
 /obj/machinery/flasher_button/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/flasher_button/attackby(obj/item/W, mob/user)
-	return src.attack_hand(user)
+/obj/machinery/flasher_button/attack_by(obj/item/I, mob/user)
+	. = attack_hand(user)
+	if(!.)
+		. = ..()
 
 /obj/machinery/flasher_button/attack_hand(mob/user)
 	if(stat & (NOPOWER | BROKEN))

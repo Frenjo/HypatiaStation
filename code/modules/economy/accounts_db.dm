@@ -84,11 +84,11 @@
 	else
 		CLOSE_BROWSER(user, "window=account_db")
 
-/obj/machinery/account_database/attackby(obj/item/O, mob/user)//TODO:SANITY
-	if(istype(O, /obj/item/card))
-		var/obj/item/card/id/idcard = O
-		if(!held_card)
-			usr.drop_item()
+/obj/machinery/account_database/attack_by(obj/item/I, mob/user)//TODO:SANITY
+	if(istype(I, /obj/item/card/id))
+		var/obj/item/card/id/idcard = I
+		if(isnull(held_card))
+			user.drop_item()
 			idcard.forceMove(src)
 			held_card = idcard
 
@@ -96,8 +96,9 @@
 				access_level = 2
 			else if((ACCESS_HOP in idcard.access) || (ACCESS_CAPTAIN in idcard.access))
 				access_level = 1
-	else
-		..()
+		return TRUE
+
+	return ..()
 
 /obj/machinery/account_database/Topic(href, href_list)
 	. = ..()

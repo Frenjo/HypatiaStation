@@ -24,8 +24,11 @@
 	to_chat(user, "You are too primitive to use this device.")
 	return
 
-/obj/machinery/readybutton/attackby(obj/item/W, mob/user)
-	to_chat(user, "The device is a solid button, there's nothing you can do with it!")
+/obj/machinery/readybutton/attack_by(obj/item/I, mob/user)
+	. = ..()
+	if(!.)
+		to_chat(user, "The device is a solid button, there's nothing you can do with it!")
+		return TRUE
 
 /obj/machinery/readybutton/attack_hand(mob/user)
 	if(user.stat || stat & (NOPOWER | BROKEN))

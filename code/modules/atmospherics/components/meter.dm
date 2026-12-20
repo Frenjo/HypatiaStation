@@ -84,19 +84,21 @@
 	to_chat(usr, t)
 	return 1
 
-/obj/machinery/meter/attackby(obj/item/W, mob/user)
-	if(!iswrench(W))
-		return ..()
-	playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-	to_chat(user, SPAN_INFO("You begin to unfasten \the [src]..."))
-	if(do_after(user, 40))
-		user.visible_message(
-			"[user] unfastens \the [src].",
-			SPAN_INFO("You have unfastened \the [src]."),
-			"You hear a ratchet."
-		)
-		new /obj/item/pipe_meter(src.loc)
-		qdel(src)
+/obj/machinery/meter/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
+		to_chat(user, SPAN_INFO("You begin to unfasten \the [src]..."))
+		if(do_after(user, 40))
+			user.visible_message(
+				"[user] unfastens \the [src].",
+				SPAN_INFO("You have unfastened \the [src]."),
+				"You hear a ratchet."
+			)
+			new /obj/item/pipe_meter(loc)
+			qdel(src)
+		return TRUE
+
+	return ..()
 
 /obj/machinery/meter/proc/status()
 	var/t = ""
@@ -117,5 +119,7 @@
 /obj/machinery/meter/turf/get_target()
 	return loc
 
-/obj/machinery/meter/turf/attackby(obj/item/W, mob/user)
-	return
+/obj/machinery/meter/turf/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool)) // Turf meters can't be unfastened.
+		return FALSE
+	return ..()

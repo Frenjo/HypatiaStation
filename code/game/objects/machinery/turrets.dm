@@ -304,14 +304,13 @@
 		if(health <= 0)
 			die()
 
-/obj/machinery/turret/attackby(obj/item/W, mob/user)	//I can't believe no one added this before/N
-	..()
+/obj/machinery/turret/attack_weapon(obj/item/W, mob/user)	//I can't believe no one added this before/N
+	. = ..()
 	playsound(src, 'sound/weapons/melee/smash.ogg', 60, 1)
-	src.spark_system.start()
-	src.health -= W.force * 0.5
-	if(src.health <= 0)
-		src.die()
-	return
+	spark_system.start()
+	health -= W.force * 0.5
+	if(health <= 0)
+		die()
 
 /obj/machinery/turret/emp_act(severity)
 	switch(severity)

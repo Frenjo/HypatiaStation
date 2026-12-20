@@ -62,10 +62,12 @@
 /obj/machinery/holosign_switch/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/holosign_switch/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/detective_scanner))
-		return
-	return src.attack_hand(user)
+/obj/machinery/holosign_switch/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/detective_scanner))
+		return ..()
+	. = attack_hand(user)
+	if(!.)
+		. = ..()
 
 /obj/machinery/holosign_switch/attack_hand(mob/user)
 	src.add_fingerprint(usr)
