@@ -179,10 +179,11 @@ CONTROLLER_DEF(master)
 	//timeAllowance = world.tick_lag * min(1, 0.5 * ((200/max(1,cpuAverage)) - 1))
 	time_allowance = min(time_allowance_max, max(0, time_allowance + time_allowance_delta))
 
+// Makes each process that has a start delay first run once it's passed, instead of straight away.
 /datum/controller/master/proc/update_start_delays()
 	for_no_type_check(var/datum/process/p, processes)
 		if(p.start_delay)
-			last_queued[p] = world.time - p.start_delay
+			last_queued[p] = world.time + p.start_delay - p.schedule_interval
 
 /*
  * Status Panel Information
