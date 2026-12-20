@@ -67,13 +67,10 @@
 	if(!iscarbon(M))
 		return
 
-	if(hasorgans(M))
-		var/datum/organ/external/temp = M:organs_by_name["r_hand"]
-		if(M.hand)
-			temp = M:organs_by_name["l_hand"]
-		if(temp && !temp.is_usable())
-			to_chat(M, SPAN_WARNING("You can't use your [temp.display_name]!"))
-			return
+	var/datum/organ/external/temp = M.get_active_hand_organ()
+	if(temp && !temp.is_usable())
+		to_chat(M, SPAN_WARNING("You can't use your [temp.display_name]!"))
+		return
 
 	for(var/datum/disease/D in viruses)
 		if(D.spread_by_touch())

@@ -151,7 +151,7 @@
 		updatehealth()
 
 /mob/living/silicon/pai/proc/switchCamera(obj/machinery/camera/C)
-	usr:cameraFollow = null
+	cameraFollow = null
 	if(isnull(C))
 		unset_machine()
 		reset_view(null)
@@ -162,7 +162,7 @@
 	// ok, we're alive, camera is good and in our network...
 
 	set_machine(src)
-	src:current = C
+	current = C
 	reset_view(C)
 	return 1
 
@@ -172,7 +172,7 @@
 
 	reset_view(null)
 	unset_machine()
-	src:cameraFollow = null
+	cameraFollow = null
 
 //Addition by Mord_Sith to define AI's network change ability
 /*

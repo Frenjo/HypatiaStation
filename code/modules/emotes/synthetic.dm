@@ -51,7 +51,7 @@
 	sound_volume = 50
 
 /decl/emote/synthetic/halt/can_use_emote(mob/user)
-	return ..() && (isrobot(user) && istype(user:model, /obj/item/robot_model/security))
+	return ..() && istype(astype(user, /mob/living/silicon/robot)?.model, /obj/item/robot_model/security)
 
 /decl/emote/synthetic/honk
 	key = "honk"
@@ -71,7 +71,7 @@
 	sound_volume = 50
 
 /decl/emote/synthetic/law/can_use_emote(mob/user)
-	return ..() && (isrobot(user) && istype(user:model, /obj/item/robot_model/security))
+	return ..() && istype(astype(user, /mob/living/silicon/robot)?.model, /obj/item/robot_model/security)
 
 /decl/emote/synthetic/ping
 	key = "ping"

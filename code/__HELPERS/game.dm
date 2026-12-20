@@ -1,12 +1,5 @@
 //This file was auto-corrected by findeclaration.exe on 25.5.2012 20:42:31
 
-/proc/dopage(src, target)
-	var/href_list = params2list("src=\ref[src]&[target]=1")
-	var/href = "src=\ref[src];[target]=1"
-	src:temphtml = null
-	src:Topic(href, href_list)
-	return null
-
 /proc/get_area_name(N) //get area by its name
 	for_no_type_check(var/area/A, GLOBL.area_list)
 		if(A.name == N)

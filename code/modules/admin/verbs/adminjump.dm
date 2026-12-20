@@ -86,11 +86,11 @@
 		var/list/keys = list()
 		for_no_type_check(var/mob/M, GLOBL.player_list)
 			keys += M.client
-		var/selection = input("Please, select a player!", "Admin Jumping", null, null) as null | anything in sortKey(keys)
+		var/client/selection = input("Please, select a player!", "Admin Jumping", null, null) as null | anything in sortKey(keys)
 		if(!selection)
 			to_chat(src, SPAN_WARNING("No keys found."))
 			return
-		var/mob/M = selection:mob
+		var/mob/M = selection.mob
 		log_admin("[key_name(usr)] jumped to [key_name(M)]")
 		message_admins("[key_name_admin(usr)] jumped to [key_name_admin(M)]", 1)
 		usr.forceMove(M.loc)
@@ -128,11 +128,11 @@
 		var/list/keys = list()
 		for_no_type_check(var/mob/M, GLOBL.player_list)
 			keys += M.client
-		var/selection = input("Please, select a player!", "Admin Jumping", null, null) as null | anything in sortKey(keys)
+		var/client/selection = input("Please, select a player!", "Admin Jumping", null, null) as null | anything in sortKey(keys)
 		if(!selection)
 			return
 
-		var/mob/M = selection:mob
+		var/mob/M = selection.mob
 		if(!M)
 			return
 		log_admin("[key_name(usr)] teleported [key_name(M)]")

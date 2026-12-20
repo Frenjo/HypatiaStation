@@ -9,8 +9,7 @@
 	var/has_prefix = TRUE // Whether a word like "Ancient" goes in front of its name.
 
 	// The items that this could be, along with how likely each one is.
-	// Anything without these stays as an /obj/item/archaeological_find.
-	var/list/possible_items = null
+	var/list/possible_items = list(/obj/item/archaeological_find = 1)
 	var/new_icon = null
 	var/new_icon_state = null
 
@@ -23,15 +22,15 @@
 	var/responsive_reagent = "mercury" // The type of suspension field that stops this from crumbling.
 
 /*
- * setup_find()
+ * create_find()
  *
- * Turns the provided placeholder into this find.
- * Returns the finished item, which is either the placeholder itself or whatever replaced it.
+ * Creates this find at the provided location, then names and describes it.
+ * Returns the finished item.
  */
-/decl/archaeological_find/proc/setup_find(obj/item/archaeological_find/placeholder)
+/decl/archaeological_find/proc/create_find(atom/location)
 	RETURN_TYPE(/obj/item)
 
-	var/obj/item/item = create_item(placeholder.loc) || placeholder
+	var/obj/item/item = create_item(location)
 	var/found_type = get_item_type(item)
 	var/is_engraved = prob(engraving_chance)
 
@@ -47,12 +46,10 @@
 		item.add_component(/datum/component/listen_and_repeat, prob(25))
 	return item
 
-// Creates the item that this find really is, or returns null if it's only a placeholder.
+// Creates the item that this find really is.
 /decl/archaeological_find/proc/create_item(atom/location)
 	RETURN_TYPE(/obj/item)
 
-	if(!length(possible_items))
-		return null
 	var/item_path = pickweight(possible_items)
 	return new item_path(location)
 

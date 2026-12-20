@@ -760,8 +760,8 @@
 				I.forceMove(src)
 				id = I
 	else
-		var/obj/item/card/I = user.get_active_hand()
-		if(istype(I, /obj/item/card/id) && I:registered_name)
+		var/obj/item/card/id/I = user.get_active_hand()
+		if(istype(I) && I.registered_name)
 			var/obj/old_id = id
 			user.drop_item()
 			I.forceMove(src)

@@ -351,15 +351,15 @@
 	return reverselist(out)
 
 // Insert an object into a sorted list, preserving sortedness
-/proc/dd_insertObjectList(list/L, O)
+/proc/dd_insertObjectList(list/L, datum/O)
 	var/min = 1
 	var/max = length(L) + 1 // One past the end, so that it can also go after everything else.
-	var/Oval = O:dd_SortValue()
+	var/Oval = O.dd_SortValue()
 
 	while(min < max)
 		var/mid = min + round((max - min) / 2)
-		var/Lmid = L[mid]
-		if(Oval > Lmid:dd_SortValue())
+		var/datum/Lmid = L[mid]
+		if(Oval > Lmid.dd_SortValue())
 			min = mid + 1
 		else
 			max = mid

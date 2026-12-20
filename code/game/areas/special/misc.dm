@@ -32,14 +32,16 @@
 
 /area/special/beach/Entered(atom/movable/Obj, atom/OldLoc)
 	if(ismob(Obj))
-		if(Obj:client)
+		var/mob/M = Obj
+		if(M.client)
 			mysound.status = SOUND_UPDATE
 			SOUND_TO(Obj, mysound)
 	return
 
 /area/special/beach/Exited(atom/movable/Obj)
 	if(ismob(Obj))
-		if(Obj:client)
+		var/mob/M = Obj
+		if(M.client)
 			mysound.status = SOUND_PAUSED | SOUND_UPDATE
 			SOUND_TO(Obj, mysound)
 

@@ -7,7 +7,7 @@
 
 	var/datum/disease2/disease/virus2 = null
 	var/isolating = 0
-	var/beaker = null
+	var/obj/item/reagent_holder/beaker = null
 
 /obj/machinery/disease_isolator/attack_by(obj/item/I, mob/user)
 	if(!istype(I, /obj/item/reagent_holder/syringe))
@@ -31,7 +31,7 @@
 
 	usr.machine = src
 	if(!beaker) return
-	var/datum/reagents/R = beaker:reagents
+	var/datum/reagents/R = beaker.reagents
 
 	if (href_list["isolate"])
 		var/datum/reagent/blood/Blood
@@ -53,7 +53,7 @@
 		attack_hand(usr)
 		return
 	else if (href_list["eject"])
-		beaker:loc = src.loc
+		beaker.forceMove(loc)
 		beaker = null
 		icon_state = "isolator"
 		src.updateUsrDialog()
@@ -69,7 +69,7 @@
 	else if(isolating)
 		dat = "Isolating"
 	else
-		var/datum/reagents/R = beaker:reagents
+		var/datum/reagents/R = beaker.reagents
 		dat += "<A href='byond://?src=\ref[src];eject=1'>Eject</A><BR><BR>"
 		if(!R.total_volume)
 			dat += "[beaker] is empty."

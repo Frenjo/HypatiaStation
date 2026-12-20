@@ -61,7 +61,7 @@
 
 //since these people will be dead M != usr
 
-	if(M:brain_op_stage == 4.0)
+	if(M.brain_op_stage == 4.0)
 		for(var/mob/O in viewers(M, null))
 			if(O == (user || M))
 				continue
@@ -85,7 +85,7 @@
 		else
 			M.key = brainmob.key
 
-		M:brain_op_stage = 3.0
+		M.brain_op_stage = 3.0
 
 		qdel(src)
 	else

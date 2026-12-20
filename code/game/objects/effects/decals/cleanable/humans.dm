@@ -60,7 +60,7 @@
 
 	if(perp.shoes)//Adding blood to shoes
 		perp.shoes.blood_color = basecolor
-		perp.shoes:track_blood = max(amount, perp.shoes:track_blood)
+		perp.shoes.track_blood = max(amount, perp.shoes.track_blood)
 		if(!perp.shoes.blood_overlay)
 			perp.shoes.generate_blood_overlay()
 		if(!perp.shoes.blood_DNA)

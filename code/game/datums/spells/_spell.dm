@@ -73,13 +73,14 @@ var/list/spells = typesof(/obj/effect/proc_holder/spell) //needed for the badmin
 		if(!ishuman(usr))
 			to_chat(usr, "You aren't a human, Why are you trying to cast a human spell, silly non-human? Casting human spells is for humans.")
 			return 0
-		if(!istype(usr:wear_suit, /obj/item/clothing/suit/wizrobe) && !istype(user:wear_suit, /obj/item/clothing/suit/space/rig/wizard))
+		var/mob/living/carbon/human/caster = usr
+		if(!istype(caster.wear_suit, /obj/item/clothing/suit/wizrobe) && !istype(caster.wear_suit, /obj/item/clothing/suit/space/rig/wizard))
 			to_chat(usr, "I don't feel strong enough without my robe.")
 			return 0
-		if(!istype(usr:shoes, /obj/item/clothing/shoes/sandal))
+		if(!istype(caster.shoes, /obj/item/clothing/shoes/sandal))
 			to_chat(usr, "I don't feel strong enough without my sandals.")
 			return 0
-		if(!istype(usr:head, /obj/item/clothing/head/wizard) && !istype(user:head, /obj/item/clothing/head/helmet/space/rig/wizard))
+		if(!istype(caster.head, /obj/item/clothing/head/wizard) && !istype(caster.head, /obj/item/clothing/head/helmet/space/rig/wizard))
 			to_chat(usr, "I don't feel strong enough without my hat.")
 			return 0
 

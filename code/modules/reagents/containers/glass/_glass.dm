@@ -105,7 +105,8 @@
 			to_chat(user, SPAN_WARNING("[src] is full."))
 			return
 
-		var/trans = target.reagents.trans_to(src, target:amount_per_transfer_from_this)
+		var/obj/structure/reagent_dispenser/dispenser = target
+		var/trans = dispenser.reagents.trans_to(src, dispenser.amount_per_transfer_from_this)
 		to_chat(user, SPAN_INFO("You fill [src] with [trans] units of the contents of [target]."))
 
 	else if(target.is_open_container() && target.reagents) //Something like a glass. Player probably wants to transfer TO it.

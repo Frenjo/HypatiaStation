@@ -14,6 +14,7 @@
 		for(var/obj/machinery/door/door in T.contents)
 			spawn(1)
 				if(istype(door, /obj/machinery/door/airlock))
-					door:locked = 0
+					var/obj/machinery/door/airlock/airlock = door
+					airlock.locked = 0
 				door.open()
 	return

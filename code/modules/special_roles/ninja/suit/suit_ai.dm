@@ -20,6 +20,9 @@ The AI stored in the suit, its hologram and taking control.
 
 //=======//MOVING THE AI//=======//
 
+/obj/item/clothing/suit/space/ninja/is_wiping_ai()
+	return flush
+
 // Moves an AI between the suit and whatever the gloves touched, see transfer_ai() for the choices.
 /obj/item/clothing/suit/space/ninja/proc/move_ai(choice, atom/target, mob/living/carbon/human/ninja)
 	if(controller != NINJA_WEARER_CONTROL)

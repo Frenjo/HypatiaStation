@@ -165,7 +165,8 @@ Class Procs:
 		else
 			space_edges++
 			space_coefficient += E.coefficient
-			to_chat(M, "[E:air:return_pressure()]kPa")
+			var/connection_edge/unsimulated/space_edge = E
+			to_chat(M, "[space_edge.air.return_pressure()]kPa")
 
 	to_chat(M, "Zone Edges: [zone_edges]")
 	to_chat(M, "Space Edges: [space_edges] ([space_coefficient] connections)")

@@ -23,7 +23,6 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 	var/next_rock = 0
 	var/archaeo_overlay = ""
 	var/excav_overlay = ""
-	var/obj/item/last_find
 	var/datum/artifact_find/artifact_find = null
 
 /turf/closed/rock/initialise()
@@ -49,7 +48,6 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 	GLOBL.all_rock_turfs.Remove(src)
 	geologic_data = null // This is shared with any ore and samples that came from us, so it can't be deleted.
 	LAZYCLEARLIST(finds)
-	last_find = null
 	QDEL_NULL(artifact_find)
 	return ..()
 
@@ -155,28 +153,19 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 	//otherwise, they come out inside a chunk of rock
 	var/obj/item/X
 	if(prob_clean)
-		X = new /obj/item/archaeological_find(src, new_item_type = F.find_type)
+		X = F.create_find(src)
 	else
-		X = new /obj/item/ore/strangerock(src, inside_item_type = F.find_type)
+		var/obj/item/ore/strangerock/strange_rock = new(src, inside_item_type = F.find_type)
 		geologic_data.UpdateNearbyArtifactInfo(src)
-		X:geologic_data = geologic_data
-
-	//some find types delete the /obj/item/archaeological_find and replace it with something else, this handles when that happens
-	//yuck
-	var/display_name = "something"
-	if(GC_DESTROYED(X))
-		X = last_find
-	last_find = null
-	if(isnotnull(X))
-		display_name = X.name
+		strange_rock.geologic_data = geologic_data
+		X = strange_rock
 
 	//many finds are ancient and thus very delicate - luckily there is a specialised energy suspension field which protects them when they're being extracted
 	if(prob(F.prob_delicate))
 		var/obj/effect/suspension_field/S = locate() in src
 		if(isnull(S) || S.field_type != F.get_responsive_reagent())
-			if(isnotnull(X))
-				visible_message(SPAN_DANGER("[pick("[display_name] crumbles away into dust", "[display_name] breaks apart")]."))
-				qdel(X)
+			visible_message(SPAN_DANGER("[pick("[X.name] crumbles away into dust", "[X.name] breaks apart")]."))
+			qdel(X)
 
 	finds.Remove(F)
 

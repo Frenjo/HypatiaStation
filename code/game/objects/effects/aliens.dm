@@ -95,7 +95,8 @@
 	if(ismob(AM))
 		tforce = 10
 	else
-		tforce = AM:throwforce
+		var/obj/thrown_object = AM
+		tforce = thrown_object.throwforce
 	playsound(loc, 'sound/effects/attackblob.ogg', 100, 1)
 	health = max(0, health - tforce)
 	healthcheck()

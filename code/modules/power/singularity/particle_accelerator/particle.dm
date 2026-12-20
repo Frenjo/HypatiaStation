@@ -39,8 +39,12 @@
 	if(A)
 		if(ismob(A))
 			toxmob(A)
-		if(istype(A, /obj/machinery/singularity_generator) || istype(A, /obj/singularity))
-			A:energy += energy
+		if(istype(A, /obj/machinery/singularity_generator))
+			var/obj/machinery/singularity_generator/generator = A
+			generator.energy += energy
+		else if(istype(A, /obj/singularity))
+			var/obj/singularity/singularity = A
+			singularity.energy += energy
 		else if(istype(A, /obj/effect/rust_particle_catcher))
 			var/obj/effect/rust_particle_catcher/collided_catcher = A
 			if(particle_type && particle_type != "neutron")

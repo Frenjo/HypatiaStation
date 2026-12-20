@@ -114,7 +114,8 @@
 
 /obj/item/fancy/crayons/attackby(obj/item/W, mob/user)
 	if(istype(W, /obj/item/toy/crayon))
-		switch(W:colourName)
+		var/obj/item/toy/crayon/crayon = W
+		switch(crayon.colourName)
 			if("mime")
 				to_chat(user, SPAN_WARNING("This crayon is too sad to be contained in this box."))
 				return

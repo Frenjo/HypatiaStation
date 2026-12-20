@@ -13,8 +13,9 @@
 	set category = PANEL_DEBUG
 
 	if(T)
-		if(isopenturf(T) && T:zone)
-			T:zone:dbg_data(src)
+		var/turf/open/open_turf = T
+		if(istype(open_turf) && open_turf.zone)
+			open_turf.zone.dbg_data(src)
 		else
 			to_chat(mob, "No zone here.")
 			var/datum/gas_mixture/mix = T.return_air()

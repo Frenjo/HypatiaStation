@@ -212,8 +212,9 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 	return target
 
 /datum/objective/anti_revolution/demote/check_completion()
-	if(isnotnull(target?.current) && ishuman(target))
-		var/obj/item/card/id/I = target.current:id_store
+	if(ishuman(target?.current))
+		var/mob/living/carbon/human/H = target.current
+		var/obj/item/card/id/I = H.id_store
 		if(istype(I, /obj/item/pda))
 			var/obj/item/pda/P = I
 			I = P.id
@@ -563,7 +564,12 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 			for(var/obj/item/I in all_items) //Check for plasma tanks
 				if(istype(I, steal_target))
-					found_amount += (target_name == "28 moles of plasma (full tank)") ? I:air_contents:gas[/decl/xgm_gas/plasma] : I:amount
+					if(target_name == "28 moles of plasma (full tank)")
+						var/obj/item/tank/tank = I
+						found_amount += tank.air_contents.gas[/decl/xgm_gas/plasma]
+					else
+						var/obj/item/stack/stack = I
+						found_amount += stack.amount
 			return found_amount >= target_amount
 
 		if("50 coins (in bag)")
@@ -610,10 +616,11 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 		return 0
 	if(isnull(owner.current) || owner.current.stat == DEAD)
 		return 0
-	if(!(istype(owner.current:wear_suit, /obj/item/clothing/suit/space/ninja) && owner.current:wear_suit:is_suit_initialized))
+	var/mob/living/carbon/human/H = owner.current
+	var/obj/item/clothing/suit/space/ninja/S = H.wear_suit
+	if(!istype(S) || !S.is_suit_initialized)
 		return 0
 	var/current_amount
-	var/obj/item/clothing/suit/space/ninja/S = owner.current:wear_suit
 	if(!length(S.stored_research))
 		return 0
 	else

@@ -193,8 +193,8 @@
 // This is very bad and definitely needs properly fixing later.
 #define ADD_IF_SLOT_EXISTS(NAME) \
 	if(hasvar(src, #NAME)) \
-		if(isnotnull(src:NAME)) \
-			items.Add(src:NAME)
+		if(isnotnull(vars[#NAME])) \
+			items.Add(vars[#NAME])
 // Outdated but still in use apparently.
 // This should at least be a human proc.
 /mob/proc/get_equipped_items()

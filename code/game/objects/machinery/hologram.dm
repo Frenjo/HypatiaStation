@@ -37,6 +37,11 @@ var/const/HOLOPAD_MODE = 0
 	var/last_request = 0 //to prevent request spam. ~Carn
 	var/holo_range = 5 // Change to change how far the AI can move away from the holopad before deactivating.
 
+/obj/machinery/hologram/holopad/Destroy()
+	if(isnotnull(hologram))
+		clear_holo()
+	return ..()
+
 /obj/machinery/hologram/holopad/attack_hand(mob/living/carbon/human/user) //Carn: Hologram requests.
 	if(!istype(user))
 		return
@@ -152,11 +157,6 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 	)
 
 	var/obj/effect/overlay/hologram //The projection itself. If there is one, the instrument is on, off otherwise.
-
-/obj/machinery/hologram/Destroy()
-	if(isnotnull(hologram))
-		src:clear_holo()
-	return ..()
 
 /obj/machinery/hologram/power_change()
 	if(powered())

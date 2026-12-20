@@ -100,9 +100,10 @@ Class Procs:
 
 		//Check for knocking people over
 		if(ismob(M) && differential > global.vsc.airflow_stun_pressure)
-			if(M:status_flags & GODMODE)
+			var/mob/victim = M
+			if(victim.status_flags & GODMODE)
 				continue
-			M:airflow_stun()
+			victim.airflow_stun()
 
 		if(M.check_airflow_movable(differential))
 			//Check for things that are in range of the midpoint turfs.

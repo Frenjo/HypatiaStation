@@ -73,6 +73,7 @@
 		if(prob(chance))
 			return new coin_path(location)
 		chance += 10
+	return ..()
 
 // Box
 /decl/archaeological_find/box

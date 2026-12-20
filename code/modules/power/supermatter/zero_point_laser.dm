@@ -34,7 +34,7 @@
 	set name = "Rotate"
 	set src in oview(1)
 
-	if(anchored || usr:stat)
+	if(anchored || usr.stat)
 		to_chat(usr, "It is fastened to the floor!")
 		return 0
 	set_dir(turn(dir, 90))

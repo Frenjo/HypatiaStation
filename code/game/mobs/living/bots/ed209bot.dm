@@ -295,7 +295,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 				anchored = FALSE
 				return
 			// see if he got away
-			if((get_dist(src, target) > 1) || ((target:loc != target_lastloc) && target:weakened < 2))
+			if((get_dist(src, target) > 1) || ((target.loc != target_lastloc) && target.weakened < 2))
 				anchored = FALSE
 				mode = SECBOT_HUNT
 				return
@@ -630,13 +630,13 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 			&& !istype(perp.r_hand, /obj/item/gun/energy/laser/practice))
 				threatcount += 4
 
-		if(istype(perp:belt, /obj/item/gun) || istype(perp:belt, /obj/item/melee))
-			if(!istype(perp:belt, /obj/item/gun/energy/laser/tag/blue) \
-			&& !istype(perp:belt, /obj/item/gun/energy/laser/tag/red) \
-			&& !istype(perp:belt, /obj/item/gun/energy/laser/practice))
+		if(istype(perp.belt, /obj/item/gun) || istype(perp.belt, /obj/item/melee))
+			if(!istype(perp.belt, /obj/item/gun/energy/laser/tag/blue) \
+			&& !istype(perp.belt, /obj/item/gun/energy/laser/tag/red) \
+			&& !istype(perp.belt, /obj/item/gun/energy/laser/practice))
 				threatcount += 2
 
-		if(istype(perp:wear_suit, /obj/item/clothing/suit/wizrobe))
+		if(istype(perp.wear_suit, /obj/item/clothing/suit/wizrobe))
 			threatcount += 2
 
 		if(perp.dna && perp.dna.mutantrace && perp.dna.mutantrace != "none")
@@ -650,18 +650,18 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 		threatcount = 0//They will not, however shoot at people who have guns, because it gets really fucking annoying
 		if(istype(perp.wear_suit, /obj/item/clothing/suit/laser_tag/red))
 			threatcount += 4
-		if((istype(perp:r_hand,/obj/item/gun/energy/laser/tag/red)) || (istype(perp:l_hand,/obj/item/gun/energy/laser/tag/red)))
+		if((istype(perp.r_hand,/obj/item/gun/energy/laser/tag/red)) || (istype(perp.l_hand,/obj/item/gun/energy/laser/tag/red)))
 			threatcount += 4
-		if(istype(perp:belt, /obj/item/gun/energy/laser/tag/red))
+		if(istype(perp.belt, /obj/item/gun/energy/laser/tag/red))
 			threatcount += 2
 
 	if(lasercolor == "r")
 		threatcount = 0
 		if(istype(perp.wear_suit, /obj/item/clothing/suit/laser_tag/blue))
 			threatcount += 4
-		if((istype(perp:r_hand,/obj/item/gun/energy/laser/tag/blue)) || (istype(perp:l_hand,/obj/item/gun/energy/laser/tag/blue)))
+		if((istype(perp.r_hand,/obj/item/gun/energy/laser/tag/blue)) || (istype(perp.l_hand,/obj/item/gun/energy/laser/tag/blue)))
 			threatcount += 4
-		if(istype(perp:belt, /obj/item/gun/energy/laser/tag/blue))
+		if(istype(perp.belt, /obj/item/gun/energy/laser/tag/blue))
 			threatcount += 2
 
 	if(check_records)
@@ -690,7 +690,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 			D.open()
 			frustration = 0
 	else if(isliving(M) && !anchored)
-		loc = M:loc
+		loc = M.loc
 		frustration = 0
 
 /* terrible

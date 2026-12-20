@@ -143,7 +143,8 @@
 					RaiseError(new/runtimeError/UnexpectedReturn())
 					continue
 				status |= RETURNING
-				returnVal=Eval(S:value)
+				var/node/statement/ReturnStatement/return_statement = S
+				returnVal = Eval(return_statement.value)
 				break
 			else if(istype(S, /node/statement/BreakStatement))
 				status |= BREAKING

@@ -119,7 +119,7 @@
 	if(length(contents)) //TODO: several items at once? several different items?
 		to_chat(user, SPAN_WARNING("Something is already in the processing chamber."))
 		return 1
-	var/what = O
+	var/atom/movable/what = O
 	if(istype(O, /obj/item/grab))
 		var/obj/item/grab/G = O
 		what = G.affecting
@@ -133,7 +133,7 @@
 		"You put the [what] into [src]."
 	)
 	user.drop_item()
-	what:loc = src
+	what.loc = src
 	return
 
 /obj/machinery/processor/attack_hand(mob/user)

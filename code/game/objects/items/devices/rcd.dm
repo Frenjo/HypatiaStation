@@ -97,7 +97,8 @@ RCD
 				if(useResource(1, user))
 					to_chat(user, "Building Floor...")
 					activate()
-					A:ChangeTurf(/turf/open/floor/plating/metal/airless)
+					var/turf/T = A
+					T.ChangeTurf(/turf/open/floor/plating/metal/airless)
 					return 1
 				return 0
 
@@ -109,7 +110,8 @@ RCD
 						if(!useResource(3, user))
 							return 0
 						activate()
-						A:ChangeTurf(/turf/closed/wall/steel)
+						var/turf/T = A
+						T.ChangeTurf(/turf/closed/wall/steel)
 						return 1
 				return 0
 
@@ -139,7 +141,8 @@ RCD
 						if(!useResource(5, user))
 							return 0
 						activate()
-						A:ChangeTurf(/turf/open/floor/plating/metal/airless)
+						var/turf/T = A
+						T.ChangeTurf(/turf/open/floor/plating/metal/airless)
 						return 1
 				return 0
 
@@ -151,7 +154,8 @@ RCD
 						if(!useResource(5, user))
 							return 0
 						activate()
-						A:ChangeTurf(/turf/space)
+						var/turf/T = A
+						T.ChangeTurf(/turf/space)
 						return 1
 				return 0
 
@@ -187,12 +191,14 @@ RCD
 /obj/item/rcd/robot/useResource(amount, mob/user)
 	if(!isrobot(user))
 		return 0
-	return user:cell:use(amount * 30)
+	var/mob/living/silicon/robot/robby = user
+	return robby.cell.use(amount * 30)
 
 /obj/item/rcd/robot/checkResource(amount, mob/user)
 	if(!isrobot(user))
 		return 0
-	return user:cell:charge >= (amount * 30)
+	var/mob/living/silicon/robot/robby = user
+	return robby.cell.charge >= (amount * 30)
 
 /obj/item/rcd/robot/New()
 	..()

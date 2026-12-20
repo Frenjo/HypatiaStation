@@ -38,7 +38,8 @@
 			to_chat(user, SPAN_NOTICE("\The [src] is full."))
 			return
 
-		var/trans = A.reagents.trans_to(src, A:amount_per_transfer_from_this)
+		var/obj/structure/reagent_dispenser/dispenser = A
+		var/trans = dispenser.reagents.trans_to(src, dispenser.amount_per_transfer_from_this)
 		to_chat(user, SPAN_NOTICE("You fill \the [src] with [trans] units of the contents of \the [A]."))
 		return
 

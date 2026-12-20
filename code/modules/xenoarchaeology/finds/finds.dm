@@ -19,6 +19,13 @@
 	clearance_range = rand(2, 6)
 	dissonance_spread = rand(1500, 2500) / 100
 
+// Digs up whatever this is, and returns the finished item.
+/datum/find/proc/create_find(atom/location)
+	RETURN_TYPE(/obj/item)
+
+	var/decl/archaeological_find/find = GET_DECL_INSTANCE(find_type)
+	return find.create_find(location)
+
 // Returns the type of suspension field that's needed to stop this from crumbling.
 /datum/find/proc/get_responsive_reagent()
 	var/decl/archaeological_find/find = GET_DECL_INSTANCE(find_type)
@@ -43,8 +50,8 @@
 
 	//method = rand(0,2)
 	if(inside_item_type)
-		new /obj/item/archaeological_find(src, new_item_type = inside_item_type)
-		inside = locate(/obj/item) in src // Most finds replace themselves with a different item.
+		var/decl/archaeological_find/find = GET_DECL_INSTANCE(inside_item_type)
+		inside = find.create_find(src)
 
 /*/obj/item/ore/strangerock/ex_act(var/severity)
 	if(severity && prob(30))
@@ -83,23 +90,12 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Archaeological finds
 
-// Finds start off as one of these, but most of them are replaced by a different item.
+// An object that nobody recognises, which is what finds are if they don't have an item of their own.
 /obj/item/archaeological_find
 	name = "object"
 	icon = 'icons/obj/xenoarchaeology.dmi'
 	icon_state = "ano01"
 
-/obj/item/archaeological_find/New(loc, new_item_type)
+/obj/item/archaeological_find/New()
 	. = ..()
 	icon_state = "unknown[rand(1, 4)]"
-
-	var/decl/archaeological_find/find = isnotnull(new_item_type) ? GET_DECL_INSTANCE(new_item_type) : pick(GET_DECL_SUBTYPE_INSTANCES(/decl/archaeological_find))
-	var/obj/item/found_item = find.setup_find(src)
-	if(found_item == src)
-		return
-	name = found_item.name // Whatever dug this up still shows our name.
-
-	var/turf/closed/rock/rock = GET_TURF(src)
-	if(istype(rock))
-		rock.last_find = found_item
-	qdel(src)

@@ -34,7 +34,7 @@
 	if(istype(top))
 		top = top.precedence
 	if(istype(input))
-		input = input:precedence
+		input = input.precedence
 	if(top >= input)
 		return REDUCE
 	return SHIFT
@@ -93,7 +93,8 @@
 	if(istype(O, type))
 		return O		//O is already the desired type
 	if(istype(O, /token))
-		O = O:value //sets O to text
+		var/token/token = O
+		O = token.value //sets O to text
 	if(istext(O))										//sets O to path
 		if(L.Find(O))
 			O = L[O]

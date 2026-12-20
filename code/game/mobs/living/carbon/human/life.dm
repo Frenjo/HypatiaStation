@@ -57,9 +57,10 @@
 	// update the current life tick, can be used to e.g. only do something every 4 ticks
 	life_tick++
 
-	in_stasis = istype(loc, /obj/structure/closet/body_bag/cryo) && loc:opened == 0
+	var/obj/structure/closet/body_bag/cryo/stasis_bag = loc
+	in_stasis = istype(stasis_bag) && !stasis_bag.opened
 	if(in_stasis)
-		loc:used++
+		stasis_bag.used++
 
 	// This is here due to the wonky way that blinded, fire_alert and in_stasis are set.
 	. = ..()

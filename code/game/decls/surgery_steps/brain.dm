@@ -127,7 +127,7 @@
 
 	target.internal_organs -= B
 
-	target:brain_op_stage = 4.0
+	target.brain_op_stage = 4.0
 	target.death()//You want them to die after the brain was transferred, so not to trigger client death() twice.
 
 /decl/surgery_step/brain/saw_spine/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -137,8 +137,9 @@
 	)
 	target.apply_damage(30, BRUTE, "head", 1, sharp = 1)
 	if(ishuman(user))
-		user:bloody_body(target)
-		user:bloody_hands(target, 0)
+		var/mob/living/carbon/human/H = user
+		H.bloody_body(target)
+		H.bloody_hands(target, 0)
 
 
 //////////////////////////////////////////////////////////////////

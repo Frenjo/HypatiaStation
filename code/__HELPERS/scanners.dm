@@ -121,7 +121,7 @@
 		output.Add(SPAN_WARNING("Subject suffering from aberrant brain activity. Recommend further scanning."))
 	else
 		var/brain_loss = target.getBrainLoss()
-		if(brain_loss >= 100 || ishuman(target) && target:brain_op_stage == 4)
+		if(brain_loss >= 100 || astype(target, /mob/living/carbon/human)?.brain_op_stage == 4)
 			output.Add(SPAN_WARNING("Subject is brain dead."))
 		else if(brain_loss >= 60)
 			output.Add(SPAN_WARNING("Severe brain damage detected. Subject likely to have mental impairment."))

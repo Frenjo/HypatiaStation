@@ -20,12 +20,8 @@
 
 	origin_tech = alist(/decl/tech/programming = 2)
 
-	var/id = null
-	var/frequency = null
 	var/build_path = null
 	var/board_type = "computer"
 	var/list/req_components = null
-	var/powernet = null
-	var/list/records = null
 	var/frame_desc = null
 	var/contain_parts = TRUE

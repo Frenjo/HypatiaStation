@@ -146,13 +146,10 @@
 		return
 	if(storage?.handle_attack_hand(user))
 		return
-	if(hasorgans(user))
-		var/datum/organ/external/temp = user:organs_by_name["r_hand"]
-		if(user.hand)
-			temp = user:organs_by_name["l_hand"]
-		if(temp && !temp.is_usable())
-			to_chat(user, SPAN_NOTICE("You try to move your [temp.display_name], but cannot!"))
-			return
+	var/datum/organ/external/temp = user.get_active_hand_organ()
+	if(temp && !temp.is_usable())
+		to_chat(user, SPAN_NOTICE("You try to move your [temp.display_name], but cannot!"))
+		return
 
 	get_containing_storage()?.remove_from_storage(src)
 
@@ -556,9 +553,9 @@
 			if(eyes.damage >= eyes.min_broken_damage)
 				if(M.stat != DEAD)
 					to_chat(M, SPAN_WARNING("You go blind!"))
-		var/datum/organ/external/affecting = M:get_organ("head")
+		var/datum/organ/external/affecting = H.get_organ("head")
 		if(affecting.take_damage(7))
-			M:UpdateDamageIcon()
+			H.UpdateDamageIcon()
 	else
 		M.take_organ_damage(7)
 	M.eye_blurry += rand(3, 4)

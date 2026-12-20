@@ -57,7 +57,7 @@
 
 				var/mob/def_target = null
 				var/list/objective_list = list(/datum/objective/assassinate, /datum/objective/protect, /datum/objective/debrain)
-				if(objective && (objective.type in objective_list) && objective:target)
+				if(objective && (objective.type in objective_list) && objective.target)
 					var/datum/objective/objec = objective
 					def_target = objec.target.current
 
@@ -69,15 +69,17 @@
 				if(new_target == "Free objective")
 					new_objective = new objective_path()
 					new_objective.owner = src
-					new_objective:target = null
+					new_objective.target = null
 					new_objective.explanation_text = "Free objective"
 				else
 					new_objective = new objective_path
 					new_objective.owner = src
-					new_objective:target = new_target:mind
+					var/mob/target_mob = new_target
+					var/datum/mind/target_mind = target_mob.mind
+					new_objective.target = target_mind
 					// Will display as special role if the target is set as MODE. Ninjas/commandos/nuke ops.
-					var/displayed_role = isnull(new_target:mind:assigned_job) ? new_target:mind:get_special_role_name() : new_target:mind:assigned_job:title
-					new_objective.explanation_text = "[objective_type] [new_target:real_name], the [displayed_role]."
+					var/displayed_role = isnull(target_mind.assigned_job) ? target_mind.get_special_role_name() : target_mind.assigned_job.title
+					new_objective.explanation_text = "[objective_type] [target_mob.real_name], the [displayed_role]."
 
 			if("prevent")
 				new_objective = new /datum/objective/block()
@@ -255,7 +257,8 @@
 					var/obj/item/implant/mobfinder = new(M) //hack because humanizing deletes mind --rastaf0
 					qdel(src)
 					m2h.inject(M)
-					src = mobfinder.loc:mind
+					var/mob/new_body = mobfinder.loc
+					src = new_body.mind
 					qdel(mobfinder)
 					current.radiation -= 50
 		ui_interact(user) // Changing species replaces the mind, which closes the old window.

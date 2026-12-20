@@ -19,7 +19,8 @@
 		else
 			var/datum/D
 			if(istype(v.object, /node/identifier))
-				D = GetVariable(v.object:id_name)
+				var/node/identifier/identifier = v.object
+				D = GetVariable(identifier.id_name)
 			else
 				D = v.object
 			D = Eval(D)

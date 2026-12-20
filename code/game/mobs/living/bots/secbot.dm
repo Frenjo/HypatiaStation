@@ -270,7 +270,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 
 		if(SECBOT_PREP_ARREST)		// preparing to arrest target
 			// see if he got away
-			if((get_dist(src, target) > 1) || ((target:loc != target_lastloc) && target:weakened < 2))
+			if((get_dist(src, target) > 1) || ((target.loc != target_lastloc) && target.weakened < 2))
 				anchored = FALSE
 				mode = SECBOT_HUNT
 				return
@@ -624,13 +624,13 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 			&& !istype(perp.r_hand, /obj/item/gun/energy/laser/practice))
 				threatcount += 4
 
-		if(istype(perp:belt, /obj/item/gun) || istype(perp:belt, /obj/item/melee))
-			if(!istype(perp:belt, /obj/item/gun/energy/laser/tag/blue) \
-			&& !istype(perp:belt, /obj/item/gun/energy/laser/tag/red) \
-			&& !istype(perp:belt, /obj/item/gun/energy/laser/practice))
+		if(istype(perp.belt, /obj/item/gun) || istype(perp.belt, /obj/item/melee))
+			if(!istype(perp.belt, /obj/item/gun/energy/laser/tag/blue) \
+			&& !istype(perp.belt, /obj/item/gun/energy/laser/tag/red) \
+			&& !istype(perp.belt, /obj/item/gun/energy/laser/practice))
 				threatcount += 2
 
-		if(istype(perp:wear_suit, /obj/item/clothing/suit/wizrobe))
+		if(istype(perp.wear_suit, /obj/item/clothing/suit/wizrobe))
 			threatcount += 2
 
 		if(perp.dna && perp.dna.mutantrace && perp.dna.mutantrace != "none")
@@ -664,7 +664,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 			frustration = 0
 		return
 	if(isliving(M) && !anchored)
-		loc = M:loc
+		loc = M.loc
 		frustration = 0
 
 /* terrible

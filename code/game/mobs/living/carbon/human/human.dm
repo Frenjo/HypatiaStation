@@ -86,8 +86,9 @@
 			if(mind.changeling)
 				stat("Chemical Storage", mind.changeling.chem_charges)
 				stat("Genetic Damage Time", mind.changeling.geneticdamage)
-		if(istype(wear_suit, /obj/item/clothing/suit/space/ninja) && wear_suit:is_suit_initialized)
-			stat("Energy Charge", round(wear_suit:cell:charge / 100))
+		var/obj/item/clothing/suit/space/ninja/ninja_suit = wear_suit
+		if(istype(ninja_suit) && ninja_suit.is_suit_initialized)
+			stat("Energy Charge", round(ninja_suit.cell.charge / 100))
 
 
 /mob/living/carbon/human/ex_act(severity)
@@ -389,6 +390,18 @@
 		if(isnotnull(I))
 			return I.registered_name
 
+// Returns the name which security and medical HUDs look up this human's records under.
+/mob/living/carbon/human/proc/get_record_name()
+	if(isnull(id_store))
+		return name
+	if(istype(id_store, /obj/item/card/id))
+		var/obj/item/card/id/card = id_store
+		return card.registered_name
+	if(istype(id_store, /obj/item/pda))
+		var/obj/item/pda/pda = id_store
+		return pda.owner
+	return "wot"
+
 //gets ID card object from special clothes slot or null.
 /mob/living/carbon/human/proc/get_idcard()
 	if(isnotnull(id_store))
@@ -454,16 +467,8 @@
 
 	else if(topic.has("secrecord"))
 		if(hasHUD(user, "security"))
-			var/perpname = "wot"
+			var/perpname = get_record_name()
 			var/read = 0
-			if(id_store)
-				if(istype(id_store, /obj/item/card/id))
-					perpname = id_store:registered_name
-				else if(istype(id_store, /obj/item/pda))
-					var/obj/item/pda/tempPda = id_store
-					perpname = tempPda.owner
-			else
-				perpname = src.name
 			for_no_type_check(var/datum/record/E, GLOBL.data_core.general)
 				if(E.fields["name"] == perpname)
 					for_no_type_check(var/datum/record/R, GLOBL.data_core.security)
@@ -483,16 +488,8 @@
 
 	else if(topic.has("secrecordComment"))
 		if(hasHUD(user, "security"))
-			var/perpname = "wot"
+			var/perpname = get_record_name()
 			var/read = 0
-			if(id_store)
-				if(istype(id_store, /obj/item/card/id))
-					perpname = id_store:registered_name
-				else if(istype(id_store, /obj/item/pda))
-					var/obj/item/pda/tempPda = id_store
-					perpname = tempPda.owner
-			else
-				perpname = src.name
 			for_no_type_check(var/datum/record/E, GLOBL.data_core.general)
 				if(E.fields["name"] == perpname)
 					for_no_type_check(var/datum/record/R, GLOBL.data_core.security)
@@ -512,15 +509,7 @@
 
 	else if(topic.has("secrecordadd"))
 		if(hasHUD(user, "security"))
-			var/perpname = "wot"
-			if(id_store)
-				if(istype(id_store, /obj/item/card/id))
-					perpname = id_store:registered_name
-				else if(istype(id_store, /obj/item/pda))
-					var/obj/item/pda/tempPda = id_store
-					perpname = tempPda.owner
-			else
-				perpname = src.name
+			var/perpname = get_record_name()
 			for_no_type_check(var/datum/record/E, GLOBL.data_core.general)
 				if(E.fields["name"] == perpname)
 					for_no_type_check(var/datum/record/R, GLOBL.data_core.security)
@@ -541,16 +530,8 @@
 
 	else if(topic.has("medical"))
 		if(hasHUD(user, "medical"))
-			var/perpname = "wot"
+			var/perpname = get_record_name()
 			var/modified = 0
-			if(id_store)
-				if(istype(id_store,/obj/item/card/id))
-					perpname = id_store:registered_name
-				else if(istype(id_store,/obj/item/pda))
-					var/obj/item/pda/tempPda = id_store
-					perpname = tempPda.owner
-			else
-				perpname = src.name
 			for_no_type_check(var/datum/record/E, GLOBL.data_core.general)
 				if(E.fields["name"] == perpname)
 					for_no_type_check(var/datum/record/R, GLOBL.data_core.general)
@@ -576,16 +557,8 @@
 
 	else if(topic.has("medrecord"))
 		if(hasHUD(user, "medical"))
-			var/perpname = "wot"
+			var/perpname = get_record_name()
 			var/read = 0
-			if(id_store)
-				if(istype(id_store,/obj/item/card/id))
-					perpname = id_store:registered_name
-				else if(istype(id_store,/obj/item/pda))
-					var/obj/item/pda/tempPda = id_store
-					perpname = tempPda.owner
-			else
-				perpname = src.name
 			for_no_type_check(var/datum/record/E, GLOBL.data_core.general)
 				if(E.fields["name"] == perpname)
 					for_no_type_check(var/datum/record/R, GLOBL.data_core.medical)
@@ -606,16 +579,8 @@
 
 	else if(topic.has("medrecordComment"))
 		if(hasHUD(user, "medical"))
-			var/perpname = "wot"
+			var/perpname = get_record_name()
 			var/read = 0
-			if(id_store)
-				if(istype(id_store,/obj/item/card/id))
-					perpname = id_store:registered_name
-				else if(istype(id_store,/obj/item/pda))
-					var/obj/item/pda/tempPda = id_store
-					perpname = tempPda.owner
-			else
-				perpname = src.name
 			for_no_type_check(var/datum/record/E, GLOBL.data_core.general)
 				if(E.fields["name"] == perpname)
 					for_no_type_check(var/datum/record/R, GLOBL.data_core.medical)
@@ -635,15 +600,7 @@
 
 	else if(topic.has("medrecordadd"))
 		if(hasHUD(user, "medical"))
-			var/perpname = "wot"
-			if(id_store)
-				if(istype(id_store,/obj/item/card/id))
-					perpname = id_store:registered_name
-				else if(istype(id_store,/obj/item/pda))
-					var/obj/item/pda/tempPda = id_store
-					perpname = tempPda.owner
-			else
-				perpname = src.name
+			var/perpname = get_record_name()
 			for_no_type_check(var/datum/record/E, GLOBL.data_core.general)
 				if(E.fields["name"] == perpname)
 					for_no_type_check(var/datum/record/R, GLOBL.data_core.medical)

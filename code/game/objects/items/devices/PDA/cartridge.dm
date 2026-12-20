@@ -381,11 +381,13 @@
 
 /obj/item/cartridge/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
+	var/obj/item/pda/pda = loc
+	var/obj/item/radio/integrated/signal/signaller = radio
 	switch(topic.get_str("choice"))
 		if("Medical Records")
 			var/datum/record/R = topic.get_and_locate("target")
 			var/datum/record/M = R
-			loc:mode = 441
+			pda.mode = 441
 			mode = 441
 			if(R in GLOBL.data_core.general)
 				for_no_type_check(var/datum/record/E, GLOBL.data_core.medical)
@@ -398,7 +400,7 @@
 		if("Security Records")
 			var/datum/record/R = topic.get_and_locate("target")
 			var/datum/record/S = R
-			loc:mode = 451
+			pda.mode = 451
 			mode = 451
 			if(R in GLOBL.data_core.general)
 				for_no_type_check(var/datum/record/E, GLOBL.data_core.security)
@@ -410,18 +412,18 @@
 
 		if("Send Signal")
 			spawn(0)
-				radio:send_signal("ACTIVATE")
+				signaller.send_signal("ACTIVATE")
 				return
 
 		if("Signal Frequency")
-			var/new_frequency = sanitize_frequency(radio:frequency + topic.get_num("sfreq"))
-			radio:set_frequency(new_frequency)
+			var/new_frequency = sanitize_frequency(signaller.frequency + topic.get_num("sfreq"))
+			signaller.set_frequency(new_frequency)
 
 		if("Signal Code")
-			radio:code += topic.get_num("scode")
-			radio:code = round(radio:code)
-			radio:code = min(100, radio:code)
-			radio:code = max(1, radio:code)
+			signaller.code += topic.get_num("scode")
+			signaller.code = round(signaller.code)
+			signaller.code = min(100, signaller.code)
+			signaller.code = max(1, signaller.code)
 
 		if("Status")
 			switch(topic.get_str("statdisp"))
@@ -440,5 +442,5 @@
 
 		if("Power Select")
 			powmonitor = topic.get_and_locate("target")
-			loc:mode = 433
+			pda.mode = 433
 			mode = 433

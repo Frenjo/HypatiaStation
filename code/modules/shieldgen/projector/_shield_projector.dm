@@ -16,6 +16,10 @@
 	var/list/obj/effect/directional_shield/active_shields = list() // Shields that are active and deployed.
 	var/always_on = FALSE // If true, will always try to reactivate if disabled for whatever reason, ideal if AI mobs are holding this.
 
+	// These are only used by the exosuit variants.
+	var/obj/mecha/my_mecha = null
+	var/obj/item/mecha_equipment/shield_droid/my_tool = null
+
 	var/high_colour = "#0099FF" // Colour the shield will be when at max health. A light blue.
 	var/low_colour = "#FF0000" // Colour the shield will drift towards as health is lowered. Deep red.
 
@@ -234,9 +238,6 @@
 	size_x = 1
 	size_y = 1
 
-	var/obj/mecha/my_mecha = null
-	var/obj/item/mecha_equipment/shield_droid/my_tool = null
-
 /obj/item/shield_projector/rectangle/weak/exosuit/process()
 	. = ..()
 	if((isnotnull(my_tool) && loc != my_tool) && (isnotnull(my_mecha) && loc != my_mecha))
@@ -323,9 +324,6 @@
 	shield_health = 200
 	max_shield_health = 200 // Half as strong as the default.
 	offset_from_center = 1 // Snug against the exosuit.
-
-	var/obj/mecha/my_mecha = null
-	var/obj/item/mecha_equipment/shield_droid/my_tool = null
 
 /obj/item/shield_projector/line/exosuit/process()
 	. = ..()

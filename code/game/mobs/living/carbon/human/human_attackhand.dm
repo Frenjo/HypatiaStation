@@ -1,7 +1,5 @@
 /mob/living/carbon/human/attack_hand(mob/living/carbon/human/M)
-	var/datum/organ/external/temp = M:organs_by_name["r_hand"]
-	if(M.hand)
-		temp = M:organs_by_name["l_hand"]
+	var/datum/organ/external/temp = M.get_active_hand_organ()
 	if(temp && !temp.is_usable())
 		to_chat(M, SPAN_WARNING("You can't use your [temp.display_name]."))
 		return
