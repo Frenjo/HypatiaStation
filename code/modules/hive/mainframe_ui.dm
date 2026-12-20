@@ -298,14 +298,15 @@
 	RETURN_TYPE(/alist)
 
 	GET_COMPONENT(node, /datum/component/hive_node)
-	var/obj/machinery/hive/generator/generator = hive.get_structure(/obj/machinery/hive/generator)
+	var/obj/machinery/hive/power_source/generator/generator = hive.get_structure(/obj/machinery/hive/power_source/generator)
 	if(node.is_connected() && !node.powernet.generator_share)
-		var/obj/machinery/hive/source = null
-		for_no_type_check(var/obj/machinery/hive/structure, hive.structures)
-			if(!structure.power_node.supply || structure.power_node.burns_fuel || structure.power_node.powernet != node.powernet)
+		var/obj/machinery/hive/power_source/source = null
+		for(var/obj/machinery/hive/power_source/possible_source in hive.structures)
+			var/datum/component/hive_node/source_node = possible_source.power_node
+			if(!source_node.supply || source_node.burns_fuel || source_node.powernet != node.powernet)
 				continue
-			if(isnull(source) || istype(structure, /obj/machinery/hive/power_tap)) // The tap's used first.
-				source = structure
+			if(isnull(source) || possible_source.ui_priority > source.ui_priority)
+				source = possible_source
 		if(isnotnull(source))
 			return get_hive_bar("Power", 100, "<span class='hiveName'>[source.name]</span>", get_kilowatt_text(node.powernet.avail))
 	if(isnull(generator))
@@ -322,13 +323,12 @@
 	if(isnotnull(hive.get_powernet()))
 		return "We aren't connected to any power!"
 
-	var/obj/machinery/hive/power_tap/tap = hive.get_structure(/obj/machinery/hive/power_tap)
-	if(isnotnull(tap) && isnull(tap.get_crew_powernet()))
-		return "The power tap has been cut off!"
-	var/obj/machinery/hive/generator/generator = hive.get_structure(/obj/machinery/hive/generator)
-	if(isnotnull(generator))
-		return generator.is_on ? "The generator is out of fuel!" : "The generator is switched off!"
-	return isnull(hive.get_structure(/obj/machinery/hive/solar)) ? null : "The solar panels aren't getting any sunlight!"
+	var/highest_priority = -1
+	for(var/obj/machinery/hive/power_source/source in hive.structures)
+		var/problem = source.get_supply_problem()
+		if(isnotnull(problem) && source.ui_priority > highest_priority)
+			. = problem
+			highest_priority = source.ui_priority
 
 /mob/living/silicon/hive_mainframe/proc/get_law_ui_data()
 	RETURN_TYPE(/list)

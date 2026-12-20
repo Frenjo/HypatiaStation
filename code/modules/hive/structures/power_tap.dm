@@ -6,7 +6,7 @@
 #define TAP_SOUND_INTERVAL (10 SECONDS)
 
 /decl/hive_blueprint/power_tap
-	structure_type = /obj/machinery/hive/power_tap
+	structure_type = /obj/machinery/hive/power_source/power_tap
 	description = "Draws power from the crew's cables, so the generator burns less plasma. They can see it, and cut us off."
 
 	kit_cost = alist(/decl/material/steel = 20 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS, /decl/material/gold = 5 MATERIAL_SHEETS)
@@ -14,7 +14,7 @@
 	required_system = /decl/hive_system/power_tapping
 	needs_cable = TRUE
 
-/obj/machinery/hive/power_tap
+/obj/machinery/hive/power_source/power_tap
 	name = "hive power tap"
 	desc = "A tall coil, with clamps around its base to grip a cable."
 	icon_state = "hive_tap"
@@ -22,19 +22,14 @@
 	max_health = 75
 	health = 75
 	part_types = list(/obj/item/stock_part/capacitor)
-	cell_type = null
 	power_gen = 20 KILOWATTS
+	ui_priority = 2 // We're used before anything else.
 
 	var/drawn_power = 0 // How many watts we last took from the crew.
 	var/had_cable = FALSE
 	var/next_sound = 0
 
-/obj/machinery/hive/power_tap/refresh_parts()
-	. = ..()
-	power_gen = initial(power_gen) * get_part_rating(/obj/item/stock_part/capacitor)
-	update_supply()
-
-/obj/machinery/hive/power_tap/process()
+/obj/machinery/hive/power_source/power_tap/process()
 	var/datum/powernet/crew_powernet = get_crew_powernet()
 	if(had_cable && isnull(crew_powernet))
 		hive?.tell_player(SPAN_DANGER("The cable underneath your [name] has been cut!"))
@@ -48,14 +43,15 @@
 		next_sound = world.time + TAP_SOUND_INTERVAL
 		playsound(src, 'sound/effects/sparks/sparks1.ogg', 25, 1)
 
-/obj/machinery/hive/power_tap/get_supply()
-	if(stat & (BROKEN | EMPED))
-		return 0
+/obj/machinery/hive/power_source/power_tap/get_supply()
 	var/datum/powernet/crew_powernet = get_crew_powernet()
 	return isnull(crew_powernet) ? 0 : clamp(crew_powernet.last_surplus() + drawn_power, 0, power_gen)
 
+/obj/machinery/hive/power_source/power_tap/get_supply_problem()
+	return isnull(get_crew_powernet()) ? "The power tap has been cut off!" : null
+
 // Returns the powernet of the cable underneath us, or whichever has the most spare power if there are several.
-/obj/machinery/hive/power_tap/proc/get_crew_powernet()
+/obj/machinery/hive/power_source/power_tap/proc/get_crew_powernet()
 	RETURN_TYPE(/datum/powernet)
 
 	if(!isturf(loc))
@@ -66,24 +62,24 @@
 			. = cable.powernet
 			most_power = cable.powernet.last_surplus()
 
-/obj/machinery/hive/power_tap/update_icon()
+/obj/machinery/hive/power_source/power_tap/update_icon()
 	icon_state = is_working() ? "hive_tap" : "hive_tap-off"
 
-/obj/machinery/hive/power_tap/get_power_text()
+/obj/machinery/hive/power_source/power_tap/get_power_text()
 	if(is_working())
 		return SPAN_WARNING("It's drawing power from the cable underneath it.")
 	return SPAN_INFO("It isn't getting any power.")
 
-/obj/machinery/hive/power_tap/get_ui_status()
+/obj/machinery/hive/power_source/power_tap/get_ui_status()
 	if(is_working())
 		return "Running"
 	return isnull(get_crew_powernet()) ? "Disconnected" : "No Spare Power"
 
-/obj/machinery/hive/power_tap/get_ui_bars()
+/obj/machinery/hive/power_source/power_tap/get_ui_bars()
 	. = ..()
 	. += list(get_hive_bar("Drawing", drawn_power / power_gen * 100, get_kilowatt_text(drawn_power), "of [get_kilowatt_text(power_gen)]", "good"))
 
-/obj/machinery/hive/power_tap/get_part_effect(part_type, rating)
+/obj/machinery/hive/power_source/power_tap/get_part_effect(part_type, rating)
 	return "Draws up to [get_kilowatt_text(power_gen)]"
 
 #undef TAP_SOUND_INTERVAL
