@@ -48,11 +48,4 @@
 		/obj/item/stack/cable_coil
 	)
 	for(var/path in stacks)
-		var/obj/item/stack/stack = locate(path) in modules
-		if(isnotnull(stack))
-			if(stack.amount < 50)
-				stack.amount++
-		else
-			modules.Remove(null)
-			stack = new path(src, 1)
-			modules.Add(stack)
+		refill_stack(path, 50)

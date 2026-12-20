@@ -17,8 +17,8 @@
 	if(istype(A, /mob/living/silicon/robot/hivebot))
 		control_shell(A)
 
-// Creates the hivebot that every mainframe starts with.
-/mob/living/silicon/hive_mainframe/proc/create_starting_hivebot()
+// Creates a basic hivebot next to us.
+/mob/living/silicon/hive_mainframe/proc/create_hivebot()
 	var/turf/location = GET_TURF(src)
 	if(isnull(location))
 		return
@@ -28,11 +28,33 @@
 			break
 	hive.add_hivebot(new /mob/living/silicon/robot/hivebot(location))
 
-// Slowly recharges any of our hivebots which are next to us.
+// Returns TRUE if we're controlling a hivebot, or there's one that we could be. Any which are out of power or range don't count, as
+// we'd have no way of getting them back.
+/mob/living/silicon/hive_mainframe/proc/has_usable_hivebot()
+	return isnotnull(deployed_shell) || length(get_available_shells())
+
+// Slowly builds a free hivebot if we don't have any that we can use, so that we're never stuck without one.
+/mob/living/silicon/hive_mainframe/proc/handle_replacement_hivebot()
+	if(!is_awake() || has_usable_hivebot())
+		if(isnotnull(replacement_finish_time))
+			replacement_finish_time = null
+			to_chat(src, SPAN_NOTICE("You have a working hivebot again, so you stop assembling another."))
+		return
+
+	if(isnull(replacement_finish_time))
+		replacement_finish_time = world.time + replacement_time
+		to_chat(src, SPAN_WARNING("You don't have any working hivebots, so you start to assemble another. This will take [replacement_time / (1 MINUTE)] minutes."))
+	else if(world.time >= replacement_finish_time)
+		replacement_finish_time = null
+		create_hivebot()
+		visible_message(SPAN_INFO("\The [src] finishes assembling a hivebot."), SPAN_NOTICE("You finish assembling a new hivebot."))
+
+// Slowly recharges and restocks any of our hivebots which are next to us.
 /mob/living/silicon/hive_mainframe/proc/recharge_hivebots()
 	for(var/mob/living/silicon/robot/hivebot/hivebot in range(1, src))
 		if(hivebot.hive == hive && hivebot.stat != DEAD)
 			hivebot.cell?.give(hivebot_recharge_rate)
+			hivebot.model?.respawn_consumable(hivebot)
 
 // Warns our player if we're attacked while they're away.
 /mob/living/silicon/hive_mainframe/proc/check_for_attacks()

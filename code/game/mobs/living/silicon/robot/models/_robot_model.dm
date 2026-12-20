@@ -97,6 +97,14 @@
 		else if(flasher.times_used)
 			flasher.times_used--
 
+// Adds one to a stack of materials, up to the provided maximum. This makes a new one if it's been used up.
+/obj/item/robot_model/proc/refill_stack(stack_type, maximum)
+	var/obj/item/stack/stack = locate(stack_type) in modules
+	if(isnull(stack))
+		modules.Add(new stack_type(src, 1))
+	else if(stack.amount < maximum)
+		stack.amount++
+
 /obj/item/robot_model/proc/rebuild() // Rebuilds the list so it's possible to add/remove items from the module.
 	var/list/temp_list = modules
 	modules = list()

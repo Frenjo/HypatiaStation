@@ -28,6 +28,8 @@
 	var/last_player = null // The ckey of our most recent player.
 
 	var/hivebot_recharge_rate = 25 // How much charge we give to every hivebot next to us.
+	var/replacement_time = 3 MINUTES // How long it takes us to build a free hivebot if we don't have any.
+	var/replacement_finish_time = null // When we'll finish building one, or null if we aren't.
 	var/last_health = 200
 	var/next_attack_warning = 0
 
@@ -38,7 +40,7 @@
 	create_hud_images()
 	add_language(/decl/language/binary/trinary)
 	hive = new /datum/hive(src)
-	create_starting_hivebot()
+	create_hivebot() // Every mainframe starts with one.
 
 /mob/living/silicon/hive_mainframe/Destroy()
 	if(stat != DEAD)
@@ -70,6 +72,11 @@
 		/mob/living/silicon/verb/show_station_manifest,
 		/mob/living/silicon/verb/set_sensor_augmentation
 	)
+
+/mob/living/silicon/hive_mainframe/Stat()
+	. = ..()
+	if(client.statpanel == PANEL_STATUS && isnotnull(replacement_finish_time))
+		stat("Assembling Hivebot", "[max(0, round((replacement_finish_time - world.time) / (1 SECOND)))] seconds left")
 
 // Returns TRUE if we have a player, even if they've disconnected or are controlling a shell.
 /mob/living/silicon/hive_mainframe/proc/is_awake()

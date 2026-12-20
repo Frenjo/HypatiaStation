@@ -9,6 +9,7 @@
 			handle_stuns()
 			check_deployed_shell()
 			recharge_hivebots()
+			handle_replacement_hivebot()
 			updateicon() // Our player might have left.
 	hud_used?.update_elements()
 

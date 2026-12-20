@@ -23,6 +23,10 @@
 
 	var/datum/hive/hive = null
 
+/mob/living/silicon/robot/hivebot/engineering
+	icon_state = "engineering"
+	starting_model_type = /obj/item/robot_model/hivebot/engineering
+
 /mob/living/silicon/robot/hivebot/New()
 	radio = new /obj/item/radio/borg/hivebot(src)
 	. = ..()
