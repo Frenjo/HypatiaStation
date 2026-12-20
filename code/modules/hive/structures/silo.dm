@@ -2,6 +2,7 @@
  * Hive Silo
  *
  * Stores most of a hive's materials, and smelts its ore. Anybody can put sheets in, or take them out by hand.
+ * Without any power it only holds sheets.
  */
 /obj/machinery/hive/silo
 	name = "hive silo"
@@ -9,11 +10,20 @@
 	icon_state = "hive_silo"
 
 	kit_cost = alist(/decl/material/steel = 15 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
+	part_types = list(/obj/item/stock_part/matter_bin, /obj/item/stock_part/micro_laser)
 
-/obj/machinery/hive/silo/New()
+	var/ore_yield = 1 // How many sheets we get from each piece of ore.
+
+/obj/machinery/hive/silo/setup()
 	. = ..()
-	var/datum/component/material_container/container = add_component(/datum/component/material_container, /datum/hive::accepted_materials)
-	container.set_max_capacity(100 MATERIAL_SHEETS)
+	add_component(/datum/component/material_container, /datum/hive::accepted_materials)
+
+/obj/machinery/hive/silo/refresh_parts()
+	. = ..()
+	ore_yield = 0.9 + get_part_rating(/obj/item/stock_part/micro_laser) * 0.1
+	GET_COMPONENT(container, /datum/component/material_container)
+	container.set_max_capacity(100 * get_part_rating(/obj/item/stock_part/matter_bin) MATERIAL_SHEETS)
+	container.eject_excess()
 
 /obj/machinery/hive/silo/update_icon()
 	icon_state = is_working() ? "hive_silo" : "hive_silo-off"
@@ -28,7 +38,7 @@
 	. += SPAN_INFO("It contains [english_list(descriptions, "nothing")].")
 
 /obj/machinery/hive/silo/attack_by(obj/item/I, mob/user)
-	if(user.a_intent != INTENT_HARM && hive?.insert_materials(I, user, src))
+	if(user.a_intent != INTENT_HARM && hive?.insert_materials(I, user, src, is_working(), ore_yield))
 		add_fingerprint(user)
 		return TRUE
 	return ..()
@@ -41,7 +51,7 @@
 
 // Lets anybody next to us take some sheets out.
 /obj/machinery/hive/silo/proc/take_sheets(mob/user)
-	if(!can_take_sheets(user))
+	if(!can_operate_by_hand(user))
 		to_chat(user, SPAN_WARNING("You need to be next to \the [src] to take anything out."))
 		return
 
@@ -59,7 +69,7 @@
 	if(isnull(choice))
 		return
 	var/sheets = input(user, "How many sheets do you want to take out?", name, 10) as null | num
-	if(isnull(sheets) || GC_DESTROYED(src) || !can_take_sheets(user))
+	if(isnull(sheets) || GC_DESTROYED(src) || !can_operate_by_hand(user))
 		return
 	var/decl/material/material_type = choices[choice]
 	var/taken = container.eject_sheets(material_type, clamp(round(sheets), 0, /obj/item/stack/sheet::max_amount))
@@ -72,9 +82,6 @@
 		SPAN_INFO("You take [description] out of \the [src].")
 	)
 	hive?.report_outsider(user, SPAN_WARNING("[user] has taken [description] out of your [name]."))
-
-/obj/machinery/hive/silo/proc/can_take_sheets(mob/user)
-	return Adjacent(user) && !user.incapacitated()
 
 /obj/machinery/hive/silo/on_destroyed()
 	. = ..()

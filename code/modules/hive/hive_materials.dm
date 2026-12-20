@@ -80,7 +80,8 @@
 	return (material_type in accepted_materials) ? material_type : null
 
 // Adds sheets, ore, or a bag of either to one of our stores. Returns FALSE if it isn't any of those.
-/datum/hive/proc/insert_materials(obj/item/I, mob/user, atom/movable/store)
+// A store that can't smelt only holds sheets, and isn't connected to our other one. ore_yield is how many sheets each piece of ore makes.
+/datum/hive/proc/insert_materials(obj/item/I, mob/user, atom/movable/store, can_smelt = TRUE, ore_yield = 1)
 	var/list/obj/item/things = list(I)
 	if(istype(I, /obj/item/bag/ore) || istype(I, /obj/item/bag/sheetsnatcher))
 		I.storage.hide_from(user)
@@ -91,9 +92,6 @@
 	else if(!istype(I, /obj/item/stack/sheet) && !istype(I, /obj/item/ore))
 		return FALSE
 
-	// A structure without any power can still hold sheets, but it isn't connected to anything else.
-	var/obj/machinery/hive/structure = store
-	var/can_smelt = !istype(structure) || structure.is_working()
 	var/list/datum/component/material_container/containers = list()
 	if(can_smelt)
 		for_no_type_check(var/datum/component/material_container/container, get_material_containers())
@@ -117,8 +115,8 @@
 		for_no_type_check(var/datum/component/material_container/container, containers)
 			if(is_sheets)
 				added_sheets += container.add_sheets(thing)
-			else if(container.add_amount(material_type, 1 MATERIAL_SHEET))
-				added_sheets++
+			else if(container.add_amount(material_type, ore_yield MATERIAL_SHEETS))
+				added_sheets += ore_yield
 				qdel(thing)
 			if(GC_DESTROYED(thing))
 				break
@@ -133,7 +131,7 @@
 
 	var/list/descriptions = list()
 	for_no_type_check_assoc(var/decl/material/material_type, amount, added)
-		descriptions += "[amount] [lowertext(material_type::name)]"
+		descriptions += "[round(amount, 0.01)] [lowertext(material_type::name)]"
 	var/description = english_list(descriptions)
 	user.visible_message(
 		SPAN_INFO("[user] adds some materials to \the [store]."),

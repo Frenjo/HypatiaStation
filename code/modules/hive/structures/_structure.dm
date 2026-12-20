@@ -1,8 +1,11 @@
 /*
  * Hive Structures
  *
- * These come in kits, which a hivebot unpacks. They don't use the station's power.
+ * These come in kits, which a hivebot unpacks. They're powered by the hive's generator through conduit, see power/grid.dm.
+ * Without it they run from their own power cells, until those are empty.
  */
+#define HIVE_CELL_USE (5000 / 30) // How much charge we use or gain each time that we process, which is 5,000 a minute.
+
 /obj/machinery/hive
 	name = "hive structure"
 	icon = 'icons/mob/silicon/hivebot.dmi'
@@ -21,17 +24,68 @@
 	var/health = 100
 	var/next_attack_warning = 0
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+
+	var/list/part_types = list() // The stock parts that we're made with.
+	var/obj/item/cell/cell = null
+	var/cell_type = /obj/item/cell // The power cell that we're made with, or null if we don't use one.
+	var/datum/component/hive_node/power_node = null
+
+/obj/machinery/hive/New()
+	. = ..()
+	setup()
+	refresh_parts()
+
 /obj/machinery/hive/initialise()
 	. = ..()
 	update_icon()
 
 /obj/machinery/hive/Destroy()
 	hive?.remove_structure(src)
+	power_node = null
+	cell = null
 	return ..()
+
+// Sets up anything that needs to exist before our parts are checked.
+/obj/machinery/hive/proc/setup()
+	SHOULD_CALL_PARENT(TRUE)
+
+	if(isnotnull(cell_type))
+		cell = new cell_type(src)
+	power_node = add_component(/datum/component/hive_node/structure)
+	power_node.connect()
+
+/*
+ * Power
+ */
+/obj/machinery/hive/process()
+	if(isnotnull(cell))
+		if(power_node.has_power)
+			cell.give(HIVE_CELL_USE * power_node.grid.charge_multiplier)
+		else if(needs_power())
+			cell.use(min(HIVE_CELL_USE, cell.charge))
+	update_icon()
 
 // Returns TRUE if this can be used at the moment.
 /obj/machinery/hive/proc/is_working()
-	return !(stat & (BROKEN | EMPED))
+	if(stat & (BROKEN | EMPED))
+		return FALSE
+	return power_node.has_power || cell?.charge >= 1
+
+// Returns TRUE if somebody's close enough to use us by hand.
+/obj/machinery/hive/proc/can_operate_by_hand(mob/user)
+	return Adjacent(user) && !user.incapacitated()
+
+// Returns TRUE if we should be using our power cell when there's nothing else powering us.
+/obj/machinery/hive/proc/needs_power()
+	return TRUE
+
+/datum/component/hive_node/structure/on_update(had_power)
+	. = ..()
+	var/obj/machinery/hive/structure = parent_datum
+	if(had_power && !has_power && structure.hive?.has_running_generator())
+		structure.hive.tell_player(SPAN_WARNING("Your [structure.name] has been cut off from the generator!"))
+	structure.update_icon()
 
 // We aren't connected to the area's power.
 /obj/machinery/hive/power_change()
@@ -43,6 +97,18 @@
 		. += SPAN_DANGER("It looks severely damaged!")
 	else if(health < max_health)
 		. += SPAN_WARNING("It looks slightly damaged.")
+	. += get_power_text()
+	if(panel_open)
+		var/list/part_names = list()
+		for_no_type_check(var/obj/item/part, component_parts)
+			part_names += part.name
+		. += SPAN_INFO("Its panel is open, showing its [english_list(part_names)].")
+
+/obj/machinery/hive/proc/get_power_text()
+	var/charge_text = isnull(cell) ? "doesn't have a power cell" : "has \a [cell] at [round(cell.percent())]%"
+	if(power_node.has_power)
+		return SPAN_INFO("It has power, and [charge_text].")
+	return SPAN_WARNING("It isn't connected to a running generator, and [charge_text].")
 
 /*
  * Damage
@@ -63,7 +129,10 @@
 
 // Called when we run out of health, before we're deleted.
 /obj/machinery/hive/proc/on_destroyed()
+	SHOULD_CALL_PARENT(TRUE)
+
 	make_sparks(5, FALSE, src)
+	move_parts_to(loc)
 
 /obj/machinery/hive/bullet_act(obj/projectile/bullet)
 	if(bullet.damage_type == BRUTE || bullet.damage_type == BURN)
@@ -132,5 +201,109 @@
 	SHOULD_CALL_PARENT(TRUE)
 
 	var/obj/item/hive_kit/kit = new /obj/item/hive_kit(loc, type)
+	kit.has_parts = TRUE
+	move_parts_to(kit)
 	transfer_fingerprints_to(kit)
 	qdel(src)
+
+/*
+ * Parts
+ *
+ * Better stock parts and power cells can be swapped in while our panel is open. The hive can't make its own.
+ */
+/obj/machinery/hive/add_parts()
+	component_parts = list()
+	for(var/part_type in part_types)
+		component_parts.Add(new part_type(src))
+	return TRUE
+
+// Returns the rating of one of our parts.
+/obj/machinery/hive/proc/get_part_rating(part_type)
+	var/obj/item/stock_part/part = locate(part_type) in component_parts
+	return isnull(part) ? 1 : part.rating
+
+/obj/machinery/hive/proc/move_parts_to(atom/destination)
+	for_no_type_check(var/obj/item/part, component_parts)
+		part.forceMove(destination)
+	component_parts = list()
+	cell?.forceMove(destination)
+	cell = null
+
+// Replaces our parts with whatever was packed into our kit.
+/obj/machinery/hive/proc/take_parts_from(obj/item/hive_kit/kit)
+	QDEL_LIST(component_parts)
+	QDEL_NULL(cell)
+	for(var/obj/item/stock_part/part in kit)
+		part.forceMove(src)
+		component_parts.Add(part)
+	for(var/obj/item/cell/packed_cell in kit)
+		packed_cell.forceMove(src)
+		cell = packed_cell
+	refresh_parts()
+	update_icon()
+
+/obj/machinery/hive/attack_by(obj/item/I, mob/user)
+	if(!isrobot(user) && swap_part(I, user)) // Their modules can't be taken out.
+		return TRUE
+	return ..()
+
+// Hivebots can't hold parts, so they drag them onto us from the floor instead.
+/obj/machinery/hive/MouseDrop_T(atom/movable/dropping, mob/user)
+	if(!isitem(dropping) || !isturf(dropping.loc) || !can_operate_by_hand(user) || !dropping.Adjacent(user))
+		return
+	swap_part(dropping, user)
+
+// Swaps a stock part or power cell for the one of the same kind that we already have. Returns TRUE if we use that kind.
+/obj/machinery/hive/proc/swap_part(obj/item/new_part, mob/user)
+	if(!panel_open)
+		return FALSE
+
+	var/obj/item/old_part = null
+	if(istype(new_part, /obj/item/cell) && isnotnull(cell_type))
+		old_part = cell
+		cell = new_part
+	else
+		var/kind = null
+		for(var/part_type in part_types)
+			if(istype(new_part, part_type))
+				kind = part_type
+				break
+		if(isnull(kind))
+			return FALSE
+		old_part = locate(kind) in component_parts
+		component_parts.Remove(old_part)
+		component_parts.Add(new_part)
+
+	if(new_part.loc == user)
+		user.drop_item()
+	new_part.forceMove(src)
+	old_part?.forceMove(loc)
+	refresh_parts()
+	update_icon()
+	add_fingerprint(user)
+	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
+	user.visible_message(
+		SPAN_INFO("[user] installs \a [new_part] in \the [src]."),
+		SPAN_INFO("You install \the [new_part] in \the [src].")
+	)
+	return TRUE
+
+// The power cell can be taken out while the panel's open.
+/obj/machinery/hive/attack_hand(mob/user)
+	. = ..()
+	if(. || !panel_open || isnull(cell) || !Adjacent(user))
+		return
+	var/obj/item/cell/old_cell = cell
+	cell = null
+	old_cell.forceMove(loc)
+	if(ishuman(user))
+		user.put_in_hands(old_cell)
+	user.visible_message(
+		SPAN_INFO("[user] takes \the [old_cell] out of \the [src]."),
+		SPAN_INFO("You take \the [old_cell] out of \the [src].")
+	)
+	hive?.report_outsider(user, SPAN_WARNING("[user] has taken the power cell out of your [name]."))
+	update_icon()
+	return TRUE
+
+#undef HIVE_CELL_USE

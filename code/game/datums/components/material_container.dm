@@ -129,6 +129,11 @@
 			new sheet_path(GET_TURF(parent_datum), stack_amount)
 			sheet_amount -= stack_amount
 
+// Ejects any sheets that no longer fit, for after the maximum capacity has been lowered.
+/datum/component/material_container/proc/eject_excess()
+	for_no_type_check(var/decl/material/material_type, _stored_materials)
+		eject_sheets(material_type, ceil(-get_remaining_type_capacity(material_type) / material_type::per_unit))
+
 // Adds the provided material amounts to the container's stored materials.
 // Returns the total amount of materials added.
 /datum/component/material_container/proc/add_materials(list/added_materials, multiplier = 1)

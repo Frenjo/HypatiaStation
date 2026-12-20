@@ -15,7 +15,8 @@
 		/obj/item/fire_extinguisher,
 		/obj/item/pickaxe/drill/robot,
 		/obj/item/bag/ore,
-		/obj/item/bag/sheetsnatcher/robot
+		/obj/item/bag/sheetsnatcher/robot,
+		/obj/item/hive_conduit_layer
 	)
 	emag_modules = list()
 
@@ -55,7 +56,8 @@
 		/obj/item/gas_analyser,
 		/obj/item/pickaxe/drill/robot,
 		/obj/item/bag/ore,
-		/obj/item/bag/sheetsnatcher/robot
+		/obj/item/bag/sheetsnatcher/robot,
+		/obj/item/hive_conduit_layer
 	)
 
 	sprites = list("Default" = "engineering")

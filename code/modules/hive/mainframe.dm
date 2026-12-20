@@ -41,6 +41,8 @@
 	add_language(/decl/language/binary/trinary)
 	hive = new /datum/hive(src)
 	create_material_store()
+	var/datum/component/hive_node/node = add_component(/datum/component/hive_node)
+	node.connect()
 	create_hivebot() // Every mainframe starts with one.
 
 /mob/living/silicon/hive_mainframe/Destroy()

@@ -15,6 +15,7 @@
 	throw_range = 2
 
 	var/obj/machinery/hive/structure_type = null
+	var/has_parts = FALSE // Whether we were packed up from a structure, so its own parts are inside.
 
 /obj/item/hive_kit/New(loc, new_structure_type)
 	. = ..()
@@ -58,6 +59,8 @@
 		return
 
 	var/obj/machinery/hive/structure = new structure_type(loc)
+	if(has_parts)
+		structure.take_parts_from(src)
 	hivebot.hive.add_structure(structure)
 	transfer_fingerprints_to(structure)
 	hivebot.visible_message(
