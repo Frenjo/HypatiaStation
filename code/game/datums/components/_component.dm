@@ -36,6 +36,17 @@
 /datum/component/proc/on_hear_talk(mob/speaker, message)
 	return
 
+// Called when somebody uses an item on the parent, if the parent is an /atom.
+// If the parent has its own attack_by(), that has to call ..() for this to work.
+// Returns TRUE if the interaction was handled, FALSE if not.
+/datum/component/proc/on_attack_by(obj/item/I, mob/user)
+	return FALSE
+
+// Called when somebody examines the parent, if the parent is an /atom.
+// Returns a line to show after everything else, or null.
+/datum/component/proc/get_examine_text(mob/user)
+	return null
+
 /datum/component/Destroy()
 	// Ensures that components remove themselves from their parents when Destroy()'d.
 	if(isnotnull(parent_datum))

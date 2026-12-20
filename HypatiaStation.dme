@@ -285,6 +285,7 @@
 #include "code\game\datums\components\listen_and_repeat.dm"
 #include "code\game\datums\components\material_container.dm"
 #include "code\game\datums\components\musical_instrument.dm"
+#include "code\game\datums\components\renameable.dm"
 #include "code\game\datums\components\slippery.dm"
 #include "code\game\datums\components\toggleable_light.dm"
 #include "code\game\datums\components\two_handed.dm"

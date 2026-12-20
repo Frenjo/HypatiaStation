@@ -19,6 +19,7 @@
 
 /obj/structure/bookcase/initialise()
 	. = ..()
+	add_component(/datum/component/renameable, "%NAME% (%LABEL%)", MAX_MESSAGE_LEN)
 	for(var/obj/item/I in loc)
 		if(istype(I, /obj/item/book))
 			I.forceMove(src)
@@ -29,12 +30,6 @@
 		user.drop_item()
 		O.forceMove(src)
 		update_icon()
-	else if(istype(O, /obj/item/pen))
-		var/newname = stripped_input(usr, "What would you like to title this bookshelf?")
-		if(!newname)
-			return
-		else
-			name = ("bookcase ([sanitize(newname)])")
 	else
 		..()
 

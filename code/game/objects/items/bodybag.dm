@@ -33,30 +33,27 @@
 	var/item_path = /obj/item/bodybag
 	density = FALSE
 
+/obj/structure/closet/body_bag/initialise()
+	. = ..()
+	add_component(/datum/component/renameable, "%NAME% - %LABEL%", MAX_MESSAGE_LEN)
+
+/obj/structure/closet/body_bag/on_labelled(label)
+	cut_overlays()
+	if(isnotnull(label))
+		add_overlay("bodybag_label")
+
 /obj/structure/closet/body_bag/attack_tool(obj/item/tool, mob/user)
-	if(iswirecutter(tool) && name != "body bag")
-		to_chat(user, SPAN_NOTICE("You cut the tag off the body bag."))
-		name = "body bag"
-		cut_overlays()
+	if(iswirecutter(tool) && name != initial(name))
+		GET_COMPONENT(tag, /datum/component/renameable)
+		tag.remove_label()
+		name = initial(name) // This also removes anything added by a hand labeler.
+		to_chat(user, SPAN_NOTICE("You cut the tag off \the [src]."))
 		return TRUE
 
 	return ..()
 
 /obj/structure/closet/body_bag/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/pen))
-		var/t = input(user, "What would you like the label to be?", name, null) as text
-		if(user.get_active_hand() != W)
-			return
-		if(!in_range(src, user) && loc != user)
-			return
-		t = copytext(sanitize(t), 1, MAX_MESSAGE_LEN)
-		if(isnotnull(t))
-			name = "body bag - [t]"
-			add_overlay("bodybag_label")
-		else
-			name = "body bag"
-	//..() //Doesn't need to run the parent. Since when can fucking bodybags be welded shut? -Agouri
-		return
+	return //Doesn't need to run the parent. Since when can fucking bodybags be welded shut? -Agouri
 
 /obj/structure/closet/body_bag/close()
 	if(..())

@@ -4,7 +4,6 @@
 ////////////////////////////////////////////////////////////////////////////////
 /obj/item/reagent_holder/glass
 	name = " "
-	var/base_name = " "
 	desc = " "
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "null"
@@ -14,7 +13,8 @@
 	possible_transfer_amounts = list(5, 10, 15, 25, 30, 50)
 	volume = 50
 
-	var/label_text = ""
+	var/label_text = null
+	var/max_label_length = 10
 
 	var/list/can_be_placed_into = list(
 		/obj/machinery/chem_master,
@@ -44,7 +44,7 @@
 
 /obj/item/reagent_holder/glass/initialise()
 	. = ..()
-	base_name = name
+	add_component(/datum/component/renameable, "%NAME% (%LABEL%)", max_label_length)
 
 /obj/item/reagent_holder/glass/get_examine_text(mob/user)
 	. = ..()
@@ -142,20 +142,10 @@
 		return
 
 /obj/item/reagent_holder/glass/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/pen) || istype(W, /obj/item/flashlight/pen))
-		var/tmp_label = sanitize(input(user, "Enter a label for [src.name]", "Label", src.label_text))
-		if(length(tmp_label) > 10)
-			to_chat(user, SPAN_WARNING("The label can be at most 10 characters long."))
-		else
-			to_chat(user, SPAN_INFO("You set the label to \"[tmp_label]\"."))
-			src.label_text = tmp_label
-			src.update_name_label()
+	return
 
-/obj/item/reagent_holder/glass/proc/update_name_label()
-	if(src.label_text == "")
-		src.name = src.base_name
-	else
-		src.name = "[src.base_name] ([src.label_text])"
+/obj/item/reagent_holder/glass/on_labelled(label)
+	label_text = label
 
 // vials are defined twice, what?
 /*

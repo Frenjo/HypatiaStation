@@ -22,6 +22,10 @@
 	desc = "A white folder."
 	icon_state = "folder_white"
 
+/obj/item/folder/initialise()
+	. = ..()
+	add_component(/datum/component/renameable, "%NAME% - '%LABEL%'")
+
 /obj/item/folder/update_icon()
 	cut_overlays()
 	if(length(contents))
@@ -34,10 +38,6 @@
 		W.forceMove(src)
 		to_chat(user, SPAN_NOTICE("You put the [W] into \the [src]."))
 		update_icon()
-	else if(istype(W, /obj/item/pen))
-		var/n_name = copytext(sanitize(input(usr, "What would you like to label the folder?", "Folder Labelling", null)  as text), 1, MAX_NAME_LEN)
-		if((loc == usr && usr.stat == CONSCIOUS))
-			name = "folder[(n_name ? text("- '[n_name]'") : null)]"
 	return
 
 /obj/item/folder/attack_self(mob/user)
