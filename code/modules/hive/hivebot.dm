@@ -34,14 +34,14 @@
 
 /mob/living/silicon/robot/hivebot/Destroy()
 	shell_controller?.return_from_shell("The connection to your hivebot has been lost!")
-	hive?.remove_hivebot(src)
+	hive?.lose_hivebot(src)
 	cancel_override()
 	overridden_thing = null
 	return ..()
 
 /mob/living/silicon/robot/hivebot/death(gibbed)
 	shell_controller?.return_from_shell("The connection to your hivebot has been lost!")
-	hive?.remove_hivebot(src)
+	hive?.lose_hivebot(src)
 	cancel_override()
 	stop_using_override()
 	return ..()

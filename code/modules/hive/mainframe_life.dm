@@ -22,8 +22,7 @@
 	drop_half_materials(src)
 	GET_COMPONENT(node, /datum/component/hive_node)
 	node.demand = 0
-	hive.end_call_early()
-	hive.mainframe = null
+	hive.lose_mainframe()
 	return ..()
 
 /mob/living/silicon/hive_mainframe/proc/handle_stuns()

@@ -67,6 +67,8 @@
 	if(has_parts)
 		structure.take_parts_from(src)
 	hivebot.hive.add_structure(structure)
+	if(!has_parts)
+		hivebot.hive.structures_built++
 	transfer_fingerprints_to(structure)
 	hivebot.visible_message(
 		SPAN_NOTICE("[hivebot] finishes unpacking \the [structure]."),

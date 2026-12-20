@@ -8,6 +8,6 @@
 	inherent = list(
 		"Protect the hive.",
 		"Rebuild the hive.",
-		"Contact home.",
+		HIVE_CONTACT_LAW,
 		"Do not harm others unless they attack the hive."
 	)

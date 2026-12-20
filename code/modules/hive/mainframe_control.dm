@@ -23,6 +23,7 @@
 /mob/living/silicon/hive_mainframe/proc/create_hivebot()
 	var/turf/location = get_open_turf_beside(src)
 	if(isnotnull(location))
+		hive.hivebots_built++
 		hive.add_hivebot(new /mob/living/silicon/robot/hivebot(location))
 
 // Returns TRUE if we're controlling a hivebot, or there's one that we could be. Any which are out of power or range don't count, as
@@ -72,6 +73,8 @@
 
 	deployed_shell = null
 	new_body.become_main_body(src)
+	hive.last_body = new_body
+	hive.last_body_name = new_body.name
 	mind?.transfer_to(new_body) // It's already in there if they were controlling it.
 	new_body.updateicon()
 	to_chat(new_body, SPAN_DANGER("Your mainframe has been destroyed! This hivebot is all that you have left, so you'll die if it's destroyed too."))

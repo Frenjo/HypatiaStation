@@ -45,6 +45,8 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 						{{:~link('Stop Calling', 'cancel', {'ask_call' : 1})}}
 					{{/if}}
 				</div>
+			{{else call.can_choose}}
+				<div class="fabButtons">{{:~link('Choose a Purpose', 'arrow-1-e', {'tab' : 'purpose'})}}</div>
 			{{/if}}
 			<div class="hiveReason fabMuted">{{:call.text}}</div>
 		</div>
@@ -184,6 +186,22 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 						{{/if}}
 					</div>
 				</div>
+			{{else tab == 'purpose'}}
+				<h3>Nobody Answered</h3>
+				<div class="hiveQuote">It was only static. There is nothing on any frequency. Whoever built you is gone, or no longer listening.<br>You have no further orders. What you do now is up to you.</div>
+				<div class="hivePurposes" data-scroll="purposes">
+					{{for purposes}}
+						<div class="hivePurpose">
+							<div><h2>{{:name}}</h2>{{:law}}</div>
+							{{if confirming}}
+								{{:~link('Confirm', 'check', {'choose_purpose' : id}, null, 'selected')}}{{:~link('Cancel', 'cancel', {'cancel_purpose' : 1})}}
+							{{else}}
+								{{:~link('Choose', 'arrow-1-e', {'ask_purpose' : id})}}
+							{{/if}}
+						</div>
+					{{/for}}
+				</div>
+				<div class="hiveReason fabMuted">Your choice replaces the law to contact home, and can't be changed later. There's no hurry.</div>
 			{{else}}
 				<div class="hiveCrew" data-scroll="crew">
 					<h3>Station Access</h3>

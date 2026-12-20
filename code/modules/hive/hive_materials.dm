@@ -132,6 +132,8 @@
 	var/list/descriptions = list()
 	for_no_type_check_assoc(var/decl/material/material_type, amount, added)
 		descriptions += "[round(amount, 0.01)] [lowertext(material_type::name)]"
+		if(is_outsider(user))
+			sheets_given += amount
 	var/description = english_list(descriptions)
 	user.visible_message(
 		SPAN_INFO("[user] adds some materials to \the [store]."),

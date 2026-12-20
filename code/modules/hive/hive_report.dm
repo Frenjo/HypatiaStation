@@ -1,0 +1,80 @@
+/*
+ * Hive Report
+ *
+ * Every hive that woke up is described at the end of the round, whatever it did.
+ */
+GLOBAL_GLOBL_LIST_NEW(datum/hive/awakened_hives)
+
+/datum/hive
+	var/mainframe_name = null // What our mainframe was called when it was destroyed.
+	var/awakened_place = null
+	var/list/player_keys = list() // Everybody who's played our mainframe.
+
+	var/mob/living/silicon/robot/hivebot/last_body = null // The hivebot that our player escaped to when our mainframe was destroyed.
+	var/last_body_name = null
+
+	var/hivebots_built = 0
+	var/hivebots_lost = 0
+	var/structures_built = 0
+	var/sheets_given = 0 // How many sheets of materials the crew has put in our stores.
+
+// Called whenever somebody new takes over our mainframe.
+/datum/hive/proc/add_player(mob/player)
+	if(isnull(awakened_place))
+		awakened_place = get_rough_location(mainframe)
+		GLOBL.awakened_hives.Add(src)
+	player_keys |= player.key
+
+/datum/hive/proc/lose_mainframe()
+	end_call_early()
+	mainframe_name = mainframe.name
+	mainframe = null
+
+/datum/hive/proc/lose_hivebot(mob/living/silicon/robot/hivebot/hivebot)
+	hivebots_lost++
+	if(hivebot == last_body)
+		last_body = null
+	remove_hivebot(hivebot)
+
+// Returns where something is, as roughly as the station can tell.
+/datum/hive/proc/get_rough_place(atom/thing)
+	var/turf/place = GET_TURF(thing)
+	return isnotnull(place) && isstationlevel(place.z) ? station_name() : "the asteroid"
+
+/datum/hive/proc/get_rough_location(atom/thing)
+	var/place = get_rough_place(thing)
+	return place == "the asteroid" ? "on [place]" : "aboard [place]"
+
+/datum/hive/proc/get_report()
+	var/list/lines = list("<FONT size = 2><B>A hive awoke [awakened_place]:</B></FONT>")
+	lines += "The mainframe was <b>[mainframe?.name || mainframe_name]</b> (played by [english_list(player_keys)]), [get_mainframe_fate()]."
+	lines += get_call_report()
+	if(isnotnull(purpose))
+		lines += "Its purpose was to <b>[lowertext(purpose.name)]</b>. [purpose.law]"
+	else if(call_state == HIVE_CALL_UNANSWERED)
+		lines += "It never found a new purpose."
+
+	var/list/things_built = list("[hivebots_built] hivebot\s")
+	if(structures_built)
+		things_built += "[structures_built] structure\s"
+	lines += "It built [english_list(things_built)][hivebots_lost ? ", and lost [hivebots_lost] hivebot\s" : ""]."
+	if(length(made_circuits))
+		lines += "It made [length(made_circuits)] hive circuit\s."
+	if(round(sheets_given))
+		lines += "The crew gave it [round(sheets_given)] sheet\s of materials."
+	return jointext(lines, "<br>")
+
+/datum/hive/proc/get_mainframe_fate()
+	if(isnotnull(mainframe))
+		return "which survived"
+	if(isnull(last_body_name))
+		return "which was destroyed"
+	return "which was destroyed. Its player escaped in [last_body_name], which [isnull(last_body) ? "was destroyed as well" : "survived"]"
+
+/datum/hive/proc/get_call_report()
+	switch(call_state)
+		if(HIVE_CALL_UNANSWERED)
+			return "It called home. Nobody answered."
+		if(HIVE_CALL_SILENCE)
+			return "It called home, and was still waiting for an answer."
+	return has_tried_calling ? "It tried to call home, but never finished." : "It never called home."

@@ -420,6 +420,9 @@ PROCESS_DEF(ticker)
 		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
 		role.declare_report()
 
+	for_no_type_check(var/datum/hive/hive, GLOBL.awakened_hives)
+		to_world(hive.get_report())
+
 	//Print a list of antagonists to the server log
 	var/list/total_antagonists = list()
 	//Look into all mobs in world, dead or alive

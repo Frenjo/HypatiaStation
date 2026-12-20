@@ -14,6 +14,8 @@
 	last_systems_update = world.time
 
 /datum/hive/Destroy()
+	GLOBL.awakened_hives.Remove(src)
+	last_body = null
 	for_no_type_check(var/mob/living/silicon/robot/hivebot/hivebot, hivebots)
 		hivebot.hive = null
 	hivebots.Cut()
@@ -28,9 +30,12 @@
 	if(isnotnull(mainframe))
 		to_chat(mainframe.get_active_body(), message)
 
+/datum/hive/proc/is_outsider(mob/living/user)
+	return !istype(user) || user.get_hive() != src
+
 // Tells our player about something that somebody's done, unless they're part of the hive.
 /datum/hive/proc/report_outsider(mob/living/user, message)
-	if(!istype(user) || user.get_hive() != src)
+	if(is_outsider(user))
 		tell_player(message)
 
 // Adds a hivebot to this hive, and removes it from any other.

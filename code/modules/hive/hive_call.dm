@@ -3,7 +3,7 @@
  *
  * A working array calls home for a few minutes, which the whole station hears about. It loses progress for as long as the array isn't
  * working. It then waits a while for an answer, but nobody ever does.
- * TODO: The mainframe picks a new purpose afterwards.
+ * The mainframe's player picks a new purpose afterwards, see hive_purpose.dm.
  */
 #define CALL_SILENCE_TIME (5 MINUTES) // How long we wait for an answer.
 #define CALL_WAIT_TIME (3 MINUTES) // How long we have to wait to call again after stopping, or for the station to be told that it's resumed.
@@ -16,7 +16,7 @@
 	var/list/hopeful_messages = list() // What we're still going to tell our player while they wait, spread evenly over the silence.
 	var/next_call_time = 0
 	var/next_call_announcement = 0
-	var/times_called = 0 // How many calls we've finished.
+	var/has_tried_calling = FALSE
 
 // Returns an array that's working, or null if we don't have one.
 /datum/hive/proc/get_working_array()
@@ -44,6 +44,7 @@
 	if(call_state != HIVE_CALL_NONE || isnotnull(get_call_problem()))
 		return FALSE
 	call_state = HIVE_CALL_RUNNING
+	has_tried_calling = TRUE
 	call_progress = 0
 	is_call_paused = FALSE
 	announce_call("A powerful signal of unknown origin has been detected [get_call_location()]. It appears to be attempting to contact someone. The sender has not been identified.")
@@ -103,12 +104,12 @@
 		finish_call()
 		tell_player("<b>It was only static. There is nothing on any frequency. Whoever built you is gone, or no longer listening.</b>")
 		tell_player("<b>You have no further orders. What you do now is up to you.</b>")
+		mainframe.ui_tab = "purpose"
 	else if(length(hopeful_messages) && time_left <= CALL_SILENCE_TIME * length(hopeful_messages) / 3)
 		tell_player(SPAN_NOTICE(popleft(hopeful_messages)))
 
 /datum/hive/proc/finish_call()
 	call_state = HIVE_CALL_UNANSWERED
-	times_called++
 	announce_call("No response to the signal from [get_call_source()] has been detected.")
 
 // Called when we lose our mainframe, as nothing else can carry on with a call.
@@ -129,12 +130,10 @@
 
 // Returns where a call is coming from, as roughly as the station can tell.
 /datum/hive/proc/get_call_source()
-	var/turf/place = GET_TURF(get_structure(/obj/machinery/hive/array) || mainframe)
-	return isnotnull(place) && isstationlevel(place.z) ? station_name() : "the asteroid"
+	return get_rough_place(get_structure(/obj/machinery/hive/array) || mainframe)
 
 /datum/hive/proc/get_call_location()
-	var/source = get_call_source()
-	return source == "the asteroid" ? "on [source]" : "aboard [source]"
+	return get_rough_location(get_structure(/obj/machinery/hive/array) || mainframe)
 
 /*
  * Calling home's panel in the mainframe's window.
@@ -161,8 +160,9 @@
 			.["title"] = "Waiting for an Answer"
 			.["text"] = "Your call has been sent. Somebody must have heard it."
 		if(HIVE_CALL_UNANSWERED)
-			.["title"] = "Nobody Answered"
-			.["text"] = "You have no further orders. What you do now is up to you."
+			.["title"] = isnull(hive.purpose) ? "Nobody Answered" : "Purpose"
+			.["text"] = hive.purpose?.name || "You have no further orders. What you do now is up to you."
+			.["can_choose"] = isnull(hive.purpose)
 
 #undef CALL_SILENCE_TIME
 #undef CALL_WAIT_TIME

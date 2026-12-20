@@ -50,8 +50,7 @@
 /mob/living/silicon/hive_mainframe/Destroy()
 	if(stat != DEAD)
 		move_to_hivebot()
-		hive?.end_call_early()
-	hive?.mainframe = null
+		hive?.lose_mainframe()
 	hive = null
 	picked_hivebot = null
 	picked_structure = null
@@ -65,6 +64,7 @@
 	if(last_player == ckey) // They've just come back from a hivebot, or reconnected.
 		return
 	last_player = ckey
+	hive.add_player(src)
 	if(!is_first_player)
 		show_laws()
 		return

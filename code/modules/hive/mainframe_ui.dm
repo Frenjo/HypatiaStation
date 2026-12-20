@@ -72,6 +72,9 @@
 			"icon" = get_type_icon_css(material_type::sheet_path),
 			"sheets" = floor(hive.get_material_amount(material_type, containers) / material_type::per_unit)
 		))
+	if(ui_tab == "purpose" && !hive.can_choose_purpose())
+		ui_tab = "hivebots"
+		.["tab"] = ui_tab
 	switch(ui_tab)
 		if("hivebots")
 			add_hivebot_ui_data(.)
@@ -81,6 +84,8 @@
 			add_system_ui_data(.)
 		if("crew")
 			add_crew_ui_data(.)
+		if("purpose")
+			add_purpose_ui_data(.)
 
 /mob/living/silicon/hive_mainframe/proc/get_tab_ui_data()
 	RETURN_TYPE(/list)
@@ -90,12 +95,14 @@
 		for_no_type_check(var/decl/hive_system/system, GET_DECL_SUBTYPE_INSTANCES(/decl/hive_system))
 			if(!hive.has_system(system.type) && hive.awake_time >= system.available_time)
 				ready++
-	return list(
+	. = list(
 		alist("id" = "hivebots", "name" = "Hivebots"),
 		alist("id" = "base", "name" = "Base"),
 		alist("id" = "systems", "name" = ready ? "Systems ([ready])" : "Systems"),
 		alist("id" = "crew", "name" = "Crew")
 	)
+	if(hive.can_choose_purpose())
+		. += list(alist("id" = "purpose", "name" = "Purpose"))
 
 /mob/living/silicon/hive_mainframe/proc/add_hivebot_ui_data(alist/data)
 	if(!(picked_hivebot in hive.hivebots))
@@ -400,7 +407,7 @@
 
 	if(topic.has("tab"))
 		var/tab = topic.get("tab")
-		if(tab in list("hivebots", "base", "systems", "crew"))
+		if(tab in list("hivebots", "base", "systems", "crew", "purpose"))
 			ui_tab = tab
 
 	else if(topic.has("pick_hivebot"))
@@ -427,6 +434,16 @@
 	else if(topic.has("stop_call"))
 		is_confirming_call = FALSE
 		hive.stop_call()
+
+	else if(topic.has("ask_purpose"))
+		confirming_purpose = get_purpose_from_topic(topic, "ask_purpose")
+
+	else if(topic.has("cancel_purpose"))
+		confirming_purpose = null
+
+	else if(topic.has("choose_purpose"))
+		confirming_purpose = null
+		hive.choose_purpose(get_purpose_from_topic(topic, "choose_purpose"))
 
 	else if(topic.has("decrypt"))
 		var/obj/machinery/hive/relay/relay = hive.get_structure(/obj/machinery/hive/relay)
