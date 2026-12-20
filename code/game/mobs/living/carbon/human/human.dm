@@ -659,8 +659,8 @@
 	return number
 
 
-/mob/living/carbon/human/IsAdvancedToolUser()
-	return species.has_fine_manipulation
+/mob/living/carbon/human/get_innate_traits()
+	return species?.traits
 
 
 /mob/living/carbon/human/abiotic(full_body = 0)
@@ -1059,7 +1059,10 @@
 		if(isnotnull(species.language))
 			remove_language(species.language)
 
+	var/decl/species/old_species = species
 	species = GET_DECL_INSTANCE(new_species)
+	if(isnotnull(old_species))
+		on_innate_traits_changed(old_species.traits)
 
 	if(force_organs || !length(organs))
 		species.create_organs(src)

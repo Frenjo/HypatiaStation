@@ -22,8 +22,8 @@
 /obj/item/gas_analyser/attack_self(mob/user)
 	if(user.stat)
 		return
-	if(!ishuman(usr) && !IS_GAME_MODE(/datum/game_mode/monkey))
-		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
+	if(!user.is_advanced_tool_user())
+		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
 	var/turf/location = user.loc
 	if(!isturf(location))

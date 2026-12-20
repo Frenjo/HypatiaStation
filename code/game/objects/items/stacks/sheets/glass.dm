@@ -65,7 +65,7 @@
 		return 0
 	if(!isturf(user.loc))
 		return 0
-	if(!user.IsAdvancedToolUser())
+	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return 0
 
@@ -156,7 +156,7 @@
 		return 0
 	if(!isturf(user.loc))
 		return 0
-	if(!user.IsAdvancedToolUser())
+	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return 0
 

@@ -208,7 +208,7 @@ var/bomb_set
 
 /obj/machinery/nuclearbomb/attack_hand(mob/user)
 	if(src.extended)
-		if(!ishuman(user))
+		if(!ishuman(user) || !user.is_advanced_tool_user())
 			FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 			return 1
 
@@ -262,7 +262,7 @@ var/bomb_set
 
 	if(!usr.canmove || usr.stat || usr.restrained())
 		return
-	if(!ishuman(usr))
+	if(!ishuman(usr) || !usr.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
 		return 1
 

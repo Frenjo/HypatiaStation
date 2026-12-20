@@ -25,7 +25,7 @@
 	)
 
 	var/mutantrace								// Safeguard due to old code.
-	var/has_fine_manipulation = 1				// Can use small items.
+	var/list/traits = list(/decl/trait/advanced_tool_user)	// The traits that everybody of this species is born with.
 	var/insulated								// Immune to electrocution.
 
 	// Some species-specific gibbing data.

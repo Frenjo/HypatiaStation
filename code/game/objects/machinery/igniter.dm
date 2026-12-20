@@ -17,7 +17,7 @@
 	return src.attack_hand(user)
 
 /obj/machinery/igniter/attack_paw(mob/user)
-	if(IS_GAME_MODE(/datum/game_mode/monkey))
+	if(user.is_advanced_tool_user())
 		return src.attack_hand(user)
 	return
 

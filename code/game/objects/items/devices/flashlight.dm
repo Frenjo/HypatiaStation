@@ -35,7 +35,7 @@
 		if(((MUTATION_CLUMSY in user.mutations) || user.getBrainLoss() >= 60) && prob(50))	//too dumb to use flashlight properly
 			return ..()	//just hit them in the head
 
-		if(!ishuman(user) && !IS_GAME_MODE(/datum/game_mode/monkey)) //don't have dexterity
+		if(!user.is_advanced_tool_user())
 			FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 			return
 

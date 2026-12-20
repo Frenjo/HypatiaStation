@@ -769,9 +769,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	set_dir(SOUTH)
 	client.move_delay += movement_delay()
 
-/mob/proc/IsAdvancedToolUser()//This might need a rename but it should replace the can this mob use things check
-	return 0
-
 /mob/proc/Stun(amount)
 	if(status_flags & CANSTUN)
 		stunned = max(max(stunned, amount), 0) //can't go below 0, getting a low amount of stun doesn't lower your current stun

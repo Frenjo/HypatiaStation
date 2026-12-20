@@ -34,7 +34,7 @@
 	ui_interact(user)
 
 /obj/machinery/embedded_controller/attack_hand(mob/user)
-	if(!user.IsAdvancedToolUser())
+	if(!user.is_advanced_tool_user())
 		return 0
 
 	ui_interact(user)

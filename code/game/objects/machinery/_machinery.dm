@@ -227,10 +227,7 @@
 		return 1
 	if(usr.restrained() || usr.lying || usr.stat)
 		return 1
-	if(isprimitive(usr) && !IS_GAME_MODE(/datum/game_mode/monkey))
-		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
-		return 1
-	else if(!ishuman(usr) && !issilicon(usr))
+	if(!usr.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
 		return 1
 	if(issilicon(usr) && !allowed(usr)) // Not every silicon has access to the station.
@@ -265,10 +262,7 @@
 	if(!can_access_topic(user))
 		FEEDBACK_ACCESS_DENIED(user)
 		return FALSE
-	if(isprimitive(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
-		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
-		return FALSE
-	else if(!ishuman(user) && !issilicon(user))
+	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return FALSE
 
@@ -313,11 +307,8 @@
 		return TRUE
 	if(user.lying || user.stat)
 		return TRUE
-	if(isprimitive(usr) && !IS_GAME_MODE(/datum/game_mode/monkey))
-		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
-		return TRUE
-	else if(!ishuman(usr) && !issilicon(usr))
-		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
+	if(!user.is_advanced_tool_user())
+		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return TRUE
 /*
 	//distance checks are made by atom/proc/DblClick

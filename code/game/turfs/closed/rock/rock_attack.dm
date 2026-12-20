@@ -1,5 +1,5 @@
 /turf/closed/rock/attack_tool(obj/item/tool, mob/user)
-	if(!ishuman(user) && !IS_GAME_MODE(/datum/game_mode/monkey)) // If there's ever something pre-attack_tool(), then this should be moved there.
+	if(!user.is_advanced_tool_user()) // If there's ever something pre-attack_tool(), then this should be moved there.
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return TRUE
 

@@ -27,8 +27,8 @@
 /obj/item/health_analyser/attack(mob/living/M, mob/living/user)
 	if(user.stat)
 		return
-	if(!ishuman(usr) && !IS_GAME_MODE(/datum/game_mode/monkey))
-		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
+	if(!user.is_advanced_tool_user())
+		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
 
 	if(((MUTATION_CLUMSY in user.mutations) || user.getBrainLoss() >= 60) && prob(50))

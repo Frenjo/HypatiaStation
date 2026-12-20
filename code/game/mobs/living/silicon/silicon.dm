@@ -111,8 +111,9 @@
 	to_chat(src, SPAN_WARNING("Warning: Electromagnetic pulse detected."))
 	..()
 
-/mob/living/silicon/IsAdvancedToolUser()
-	return 1
+/mob/living/silicon/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/advanced_tool_user)
+	return innate_traits
 
 /mob/living/silicon/blob_act()
 	if(stat != DEAD)
