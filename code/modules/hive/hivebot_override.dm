@@ -1,7 +1,7 @@
 /*
  * Overriding
  *
- * Hivebots don't have any access to the station, so they have to override anything which needs some before they can use it.
+ * Hivebots only have whatever access has been shared with their hive, so they have to override anything else before they can use it.
  * This takes ten seconds for machines and bots, which works from a distance. Airlocks take two minutes from right next to them, but
  * then give us the same control over them as an AI has. Either way, it only lasts until we move away or use something else.
  */
@@ -17,10 +17,13 @@
 	var/turf/overridden_from = null // Where we were when we overrode it.
 
 /mob/living/silicon/robot/hivebot/can_access(atom/movable/thing)
-	return isnotnull(thing) && thing == overridden_thing && is_near_override()
+	return has_overridden(thing) || hive?.has_access(thing)
 
 /mob/living/silicon/robot/hivebot/can_control_airlock(obj/machinery/door/airlock/airlock)
-	return can_access(airlock)
+	return has_overridden(airlock)
+
+/mob/living/silicon/robot/hivebot/proc/has_overridden(atom/movable/thing)
+	return isnotnull(thing) && thing == overridden_thing && is_near_override()
 
 /mob/living/silicon/robot/hivebot/Move()
 	. = ..()
@@ -29,6 +32,9 @@
 /mob/living/silicon/robot/hivebot/interface_with(atom/A)
 	if(A != overridden_thing)
 		stop_using_override()
+
+	if(try_scan(A))
+		return
 
 	if(istype(A, /obj/machinery/door/airlock))
 		interface_with_airlock(A)

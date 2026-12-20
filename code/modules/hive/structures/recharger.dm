@@ -7,10 +7,10 @@
 	name = "hive recharger"
 	desc = "An old recharging station. It looks like it was made for something smaller than a cyborg."
 	icon_state = "hive_recharger"
-	ui_desc = "Recharges whoever is inside."
+	ui_desc = "Recharges whoever is inside, and slowly repairs them too once we've recovered Self-Repair."
 
 	kit_cost = alist(/decl/material/steel = 15 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
-	part_types = list(/obj/item/stock_part/capacitor, /obj/item/stock_part/manipulator) // TODO: The manipulator repairs them with Self-Repair.
+	part_types = list(/obj/item/stock_part/capacitor, /obj/item/stock_part/manipulator)
 
 	var/mob/living/silicon/robot/occupant = null
 	var/recharge_rate = 150 // The same as a cyborg recharging station.
@@ -36,6 +36,8 @@
 	if(isnotnull(occupant) && is_working())
 		occupant.cell?.give(recharge_rate)
 		occupant.model?.respawn_consumable(occupant)
+		if(hive?.has_system(/decl/hive_system/self_repair))
+			hive.repair_silicon(occupant, 2 SECONDS, get_part_rating(/obj/item/stock_part/manipulator)) // How often machinery processes.
 	..()
 
 /obj/machinery/hive/recharger/get_examine_text(mob/user)
@@ -58,7 +60,7 @@
 		if(/obj/item/stock_part/capacitor)
 			return get_speed_text("Recharges", rating)
 		if(/obj/item/stock_part/manipulator)
-			return "Not in use yet"
+			return hive?.has_system(/decl/hive_system/self_repair) ? get_speed_text("Repairs", rating) : "Needs Self-Repair"
 
 /obj/machinery/hive/recharger/allow_drop()
 	return FALSE

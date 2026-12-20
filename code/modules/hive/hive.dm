@@ -11,6 +11,7 @@
 /datum/hive/New(mob/living/silicon/hive_mainframe/new_mainframe)
 	. = ..()
 	mainframe = new_mainframe
+	last_systems_update = world.time
 
 /datum/hive/Destroy()
 	for_no_type_check(var/mob/living/silicon/robot/hivebot/hivebot, hivebots)

@@ -8,13 +8,14 @@
 	var/ui_tab = "hivebots"
 	var/mob/living/silicon/robot/hivebot/picked_hivebot = null
 	var/obj/machinery/hive/picked_structure_type = /obj/machinery/hive/generator
+	var/decl/hive_system/picked_system = null
 
 	var/atom/movable/viewed_thing = null // The hivebot or structure that we're looking through, if there is one.
 
 /mob/living/silicon/hive_mainframe/verb/open_window()
 	set category = PANEL_SILICON_COMMANDS
 	set name = "Open Window"
-	set desc = "Manage your hivebots and base."
+	set desc = "Manage your hivebots, base and systems."
 
 	ui_interact(src)
 
@@ -56,7 +57,8 @@
 		"materials" = list(),
 		"laws" = get_law_ui_data(),
 		"notice" = get_ui_notice(),
-		"tab" = ui_tab
+		"tab" = ui_tab,
+		"tabs" = get_tab_ui_data()
 	)
 	var/list/datum/component/material_container/containers = hive.get_material_containers()
 	for_no_type_check(var/datum/component/material_container/container, containers)
@@ -68,10 +70,30 @@
 			"icon" = get_type_icon_css(material_type::sheet_path),
 			"sheets" = floor(hive.get_material_amount(material_type, containers) / material_type::per_unit)
 		))
-	if(ui_tab == "hivebots")
-		add_hivebot_ui_data(.)
-	else
-		add_base_ui_data(.)
+	switch(ui_tab)
+		if("hivebots")
+			add_hivebot_ui_data(.)
+		if("base")
+			add_base_ui_data(.)
+		if("systems")
+			add_system_ui_data(.)
+		if("crew")
+			add_crew_ui_data(.)
+
+/mob/living/silicon/hive_mainframe/proc/get_tab_ui_data()
+	RETURN_TYPE(/list)
+
+	var/ready = 0 // How many systems are waiting to be picked.
+	if(isnull(hive.recovering_system))
+		for_no_type_check(var/decl/hive_system/system, GET_DECL_SUBTYPE_INSTANCES(/decl/hive_system))
+			if(!hive.has_system(system.type) && hive.awake_time >= system.available_time)
+				ready++
+	return list(
+		alist("id" = "hivebots", "name" = "Hivebots"),
+		alist("id" = "base", "name" = "Base"),
+		alist("id" = "systems", "name" = ready ? "Systems ([ready])" : "Systems"),
+		alist("id" = "crew", "name" = "Crew")
+	)
 
 /mob/living/silicon/hive_mainframe/proc/add_hivebot_ui_data(alist/data)
 	if(!(picked_hivebot in hive.hivebots))
@@ -114,26 +136,106 @@
 	RETURN_TYPE(/alist)
 
 	var/alist/cost = hive.get_kit_cost(structure_type)
-	var/list/datum/component/material_container/containers = hive.get_material_containers()
-	. = alist(
+	return alist(
 		"type" = "[structure_type]",
 		"name" = structure_type::name,
 		"desc" = structure_type::ui_desc,
 		"icon" = get_type_icon_css(structure_type),
 		"status" = "Not Built",
 		"built" = FALSE,
-		"cost" = list(),
-		"affordable" = hive.has_materials(cost, containers)
+		"cost" = get_cost_ui_data(cost),
+		"affordable" = hive.has_materials(cost)
 	)
+
+/mob/living/silicon/hive_mainframe/proc/get_cost_ui_data(alist/cost)
+	RETURN_TYPE(/list)
+
+	. = list()
+	var/list/datum/component/material_container/containers = hive.get_material_containers()
 	for_no_type_check(var/decl/material/material_type, hive.accepted_materials) // Alists aren't in order.
 		var/amount = cost[material_type]
 		if(isnull(amount))
 			continue
-		.["cost"] += list(alist(
+		. += list(alist(
 			"text" = get_material_text(material_type, amount),
 			"icon" = get_type_icon_css(material_type::sheet_path),
 			"enough" = hive.get_material_amount(material_type, containers) >= amount
 		))
+
+/mob/living/silicon/hive_mainframe/proc/add_system_ui_data(alist/data)
+	var/list/decl/hive_system/systems = GET_DECL_SUBTYPE_INSTANCES(/decl/hive_system)
+	if(isnull(picked_system))
+		picked_system = hive.recovering_system || systems[1]
+
+	data["awake"] = "Awake for [get_minutes_text(floor(hive.awake_time / (1 MINUTE)))]"
+	data["systems"] = list()
+	for_no_type_check(var/decl/hive_system/system, systems)
+		data["systems"] += list(alist(
+			"id" = "[system.type]",
+			"name" = system.name,
+			"status" = get_system_status(system),
+			"available" = hive.awake_time >= system.available_time,
+			"picked" = system == picked_system
+		))
+
+	var/progress = hive.system_progress[picked_system.type] || 0
+	var/is_recovered = hive.has_system(picked_system.type)
+	var/is_recovering = hive.recovering_system == picked_system
+	var/is_available = hive.awake_time >= picked_system.available_time
+	var/reason = null
+	if(!is_available)
+		reason = "This comes back to you the longer that you're awake, even without power."
+	else if(!hive.has_full_power())
+		reason = "This only makes progress while the mainframe is connected to a running generator."
+	else if(!is_recovering && isnotnull(hive.recovering_system))
+		reason = "Only one can be recovered at a time. [hive.recovering_system.name] would stop, but keep its progress."
+	data["system"] = alist(
+		"id" = "[picked_system.type]",
+		"name" = picked_system.name,
+		"desc" = picked_system.description,
+		"status" = get_system_status(picked_system),
+		"recovered" = is_recovered,
+		"recovering" = is_recovering,
+		"available" = is_available,
+		"started" = progress > 0,
+		"progress" = progress / picked_system.recovery_time * 100,
+		"progress_text" = "[round(progress / (1 MINUTE), 0.1)] of [get_minutes_text(picked_system.recovery_time / (1 MINUTE))] of power",
+		"progress_class" = is_recovering && !hive.has_full_power() ? "average" : "good",
+		"reason" = reason,
+		"research" = get_research_text(picked_system.circuit_tech),
+		"made_circuit" = (picked_system.type in hive.made_circuits),
+		"cost" = get_cost_ui_data(hive.circuit_cost),
+		"affordable" = hive.has_materials(hive.circuit_cost)
+	)
+
+/mob/living/silicon/hive_mainframe/proc/get_system_status(decl/hive_system/system)
+	if(hive.has_system(system.type))
+		return "Recovered"
+	if(hive.recovering_system == system)
+		return hive.has_full_power() ? "Recovering" : "Paused"
+	if(hive.awake_time < system.available_time)
+		return "In [get_minutes_text(ceil((system.available_time - hive.awake_time) / (1 MINUTE)))]"
+	return hive.system_progress[system.type] ? "Started" : "Available"
+
+/mob/living/silicon/hive_mainframe/proc/add_crew_ui_data(alist/data)
+	data["shared_ids"] = list()
+	for_no_type_check(var/obj/item/card/id/id_card, hive.get_shared_ids())
+		data["shared_ids"] += list(alist(
+			"name" = id_card.registered_name,
+			"job" = id_card.assignment,
+			"access" = english_list(get_id_departments(id_card), "Nothing")
+		))
+
+/proc/get_minutes_text(minutes)
+	return "[minutes] minute\s"
+
+// Returns a description of some tech levels, such as "Magnets 5 and Programming 5".
+/proc/get_research_text(alist/tech_levels)
+	var/list/descriptions = list()
+	for_no_type_check(var/decl/tech/tech, GET_DECL_SUBTYPE_INSTANCES(/decl/tech)) // Alists aren't in order.
+		if(tech_levels[tech.type])
+			descriptions += "[tech.short_name] [tech_levels[tech.type]]"
+	return english_list(descriptions)
 
 /mob/living/silicon/hive_mainframe/proc/get_power_ui_bar()
 	RETURN_TYPE(/alist)
@@ -239,7 +341,9 @@
 		return
 
 	if(topic.has("tab"))
-		ui_tab = topic.get("tab") == "base" ? "base" : "hivebots"
+		var/tab = topic.get("tab")
+		if(tab in list("hivebots", "base", "systems", "crew"))
+			ui_tab = tab
 
 	else if(topic.has("pick_hivebot"))
 		picked_hivebot = locate(topic.get("pick_hivebot")) in hive.hivebots
@@ -248,6 +352,20 @@
 		var/structure_type = topic.get_path("pick_structure")
 		if(structure_type in subtypesof(/obj/machinery/hive))
 			picked_structure_type = structure_type
+
+	else if(topic.has("pick_system"))
+		picked_system = get_system_from_topic(topic, "pick_system") || picked_system
+
+	else if(topic.has("recover"))
+		var/decl/hive_system/system = get_system_from_topic(topic, "recover")
+		if(isnotnull(system))
+			hive.recover_system(system)
+
+	else if(topic.has("make_circuit"))
+		var/decl/hive_system/system = get_system_from_topic(topic, "make_circuit")
+		var/obj/item/hive_circuit/circuit = isnull(system) ? null : hive.make_circuit(system)
+		if(isnotnull(circuit))
+			to_chat(src, SPAN_INFO("You make \a [circuit]."))
 
 	else if(topic.has("control"))
 		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("control")) in hive.hivebots
@@ -280,6 +398,12 @@
 			var/dropped = hive.drop_materials(material_type, sheets)
 			if(dropped)
 				to_chat(src, SPAN_INFO("You drop [dropped] [lowertext(material_type::name)]."))
+
+/mob/living/silicon/hive_mainframe/proc/get_system_from_topic(datum/topic_input/topic, key)
+	RETURN_TYPE(/decl/hive_system)
+
+	var/system_type = topic.get_path(key)
+	return (system_type in subtypesof(/decl/hive_system)) ? GET_DECL_INSTANCE(system_type) : null
 
 /*
  * Viewing

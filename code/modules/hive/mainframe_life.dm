@@ -11,6 +11,7 @@
 			check_viewed_thing()
 			recharge_hivebots()
 			handle_replacement_hivebot()
+			hive.update_systems()
 			updateicon() // Our player might have left.
 	hud_used?.update_elements()
 

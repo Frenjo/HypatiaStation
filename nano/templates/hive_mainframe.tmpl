@@ -34,8 +34,7 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 	<div class="exoRight">
 		{{if notice}}<div class="notice">{{:notice}}</div>{{/if}}
 		<div class="hiveTabs">
-			{{:~link('Hivebots', null, {'tab' : 'hivebots'}, null, tab == 'hivebots' ? 'selected' : '')}}
-			{{:~link('Base', null, {'tab' : 'base'}, null, tab == 'base' ? 'selected' : '')}}
+			{{for tabs}}{{:~link(name, null, {'tab' : id}, null, ~root.tab == id ? 'selected' : '')}}{{/for}}
 		</div>
 		<div class="fabPanel hivePage">
 			{{if tab == 'hivebots'}}
@@ -75,7 +74,7 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 						{{/if}}
 					</div>
 				</div>
-			{{else}}
+			{{else tab == 'base'}}
 				<div class="exoHead"><h3>Base</h3><span class="fabMuted">{{:base_power}}</span></div>
 				<div class="exoBody">
 					<div class="exoList" data-scroll="base">
@@ -109,6 +108,44 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 							<div class="fabButtons">{{:~link('Make Kit', 'suitcase', {'make_kit' : structure.type}, structure.affordable ? null : 'disabled')}}</div>
 						{{/if}}
 					</div>
+				</div>
+			{{else tab == 'systems'}}
+				<div class="exoHead"><h3>Systems</h3><span class="fabMuted">{{:awake}}</span></div>
+				<div class="exoBody">
+					<div class="exoList hiveSystems" data-scroll="systems">
+						{{for systems}}
+							{{:~link('<b>' + name + '</b><i>' + status + '</i>', null, {'pick_system' : id}, null, 'exoItem hiveShort' + (picked ? ' viewed' : '') + (available ? '' : ' hiveDim'))}}
+						{{/for}}
+					</div>
+					<div class="exoDetail" data-scroll="system">
+						<h2>{{:system.name}}</h2>
+						<div class="fabDesc">{{:system.desc}}</div>
+						<div class="exoRow"><div class="exoLabel fabMuted">Status</div><div class="exoValue">{{:system.status}}</div></div>
+						{{if !system.recovered}}
+							{{:~displayBar(system.progress, 0, 100, system.progress_class, system.progress_text)}}
+							<div class="fabButtons">{{:~link(system.recovering ? 'Recovering' : (system.started ? 'Carry On' : 'Recover'), 'gear', {'recover' : system.id}, system.recovering || !system.available ? 'disabled' : null)}}</div>
+							{{if system.reason}}<div class="hiveReason fabMuted">{{:system.reason}}</div>{{/if}}
+						{{/if}}
+						<h3>Hive Circuit</h3>
+						<div class="exoRow"><div class="exoLabel fabMuted">Research</div><div class="exoValue">{{:system.research}}</div></div>
+						{{if system.made_circuit}}
+							<div class="hiveReason fabMuted">Already made. There's only one for each system.</div>
+						{{else}}
+							{{for system.cost}}<span class="hiveCost {{:enough ? '' : 'fabMissing'}}"><span class="hiveSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
+							<div class="fabButtons">{{:~link('Make Circuit', 'disk', {'make_circuit' : system.id}, system.recovered && system.affordable ? null : 'disabled')}}</div>
+							<div class="hiveReason fabMuted">{{if system.recovered}}The station's scientists can analyse this to raise their research levels.{{else}}Recover the system first.{{/if}}</div>
+						{{/if}}
+					</div>
+				</div>
+			{{else}}
+				<div class="hiveCrew" data-scroll="crew">
+					<h3>Station Access</h3>
+					{{for shared_ids}}
+						<div class="exoRow"><div class="exoValue">{{:name}}{{if job}}, {{:job}}{{/if}}</div><div class="exoValue fabMuted">{{:access}}</div></div>
+					{{else}}
+						<div class="exoRow fabMuted">We haven't scanned any IDs.</div>
+					{{/for}}
+					<div class="hiveReason fabMuted">Hivebots can scan somebody's ID to get the same access, or one that's been left lying around. Using it on a hivebot takes it away.</div>
 				</div>
 			{{/if}}
 		</div>
