@@ -186,7 +186,8 @@
 	if(!is_available)
 		reason = "This comes back to you the longer that you're awake, even without power."
 	else if(!hive.has_full_power())
-		reason = "This only makes progress while the mainframe is connected to a running generator."
+		GET_COMPONENT(node, /datum/component/hive_node)
+		reason = node.is_connected() ? "There isn't enough power to make any progress." : "This only makes progress while the mainframe is connected to a running generator."
 	else if(!is_recovering && isnotnull(hive.recovering_system))
 		reason = "Only one can be recovered at a time. [hive.recovering_system.name] would stop, but keep its progress."
 	data["system"] = alist(
@@ -244,9 +245,9 @@
 	var/obj/machinery/hive/generator/generator = hive.get_structure(/obj/machinery/hive/generator)
 	if(isnull(generator))
 		return get_hive_bar("Power", 0, "Emergency")
-	if(generator.is_working() && !node.has_power)
+	if(generator.is_working() && !node.is_connected())
 		return generator.get_fuel_bar("Power", "Disconnected")
-	return generator.get_fuel_bar("Power", node.has_power ? null : "Emergency")
+	return generator.get_fuel_bar("Power", node.is_connected() ? null : "Emergency")
 
 // Returns a warning about our power to show above everything else, or null if it's fine.
 /mob/living/silicon/hive_mainframe/proc/get_ui_notice()
@@ -258,7 +259,9 @@
 	if(!generator.is_working())
 		return "The generator is out of fuel!"
 	GET_COMPONENT(node, /datum/component/hive_node)
-	return node.has_power ? null : "We aren't connected to the generator!"
+	if(!node.is_connected())
+		return "We aren't connected to the generator!"
+	return node.powernet.missing_power ? "There isn't enough power! We need another [get_kilowatt_text(node.powernet.missing_power)]." : null
 
 /mob/living/silicon/hive_mainframe/proc/get_law_ui_data()
 	RETURN_TYPE(/list)

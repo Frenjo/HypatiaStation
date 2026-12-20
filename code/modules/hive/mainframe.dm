@@ -42,6 +42,7 @@
 	hive = new /datum/hive(src)
 	create_material_store()
 	var/datum/component/hive_node/node = add_component(/datum/component/hive_node)
+	node.is_low_priority = TRUE
 	node.connect()
 	create_hivebot() // Every mainframe starts with one.
 

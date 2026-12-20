@@ -1660,7 +1660,7 @@
 #include "code\modules\hive\mainframe_materials.dm"
 #include "code\modules\hive\mainframe_ui.dm"
 #include "code\modules\hive\power\conduit.dm"
-#include "code\modules\hive\power\grid.dm"
+#include "code\modules\hive\power\powernet.dm"
 #include "code\modules\hive\structures\_structure.dm"
 #include "code\modules\hive\structures\generator.dm"
 #include "code\modules\hive\structures\kit.dm"

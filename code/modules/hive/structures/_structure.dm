@@ -1,10 +1,11 @@
 /*
  * Hive Structures
  *
- * These come in kits, which a hivebot unpacks. They're powered by the hive's generator through conduit, see power/grid.dm.
+ * These come in kits, which a hivebot unpacks. They're powered by the hive's generator through conduit, see power/powernet.dm.
  * Without it they run from their own power cells, until those are empty.
  */
 #define HIVE_CELL_USE (5000 / 30) // How much charge we use or gain each time that we process, which is 5,000 a minute.
+#define HIVE_CELL_POWER (2 KILOWATTS) // How many watts refilling a power cell at that speed uses.
 
 /obj/machinery/hive
 	name = "hive structure"
@@ -31,6 +32,7 @@
 	var/obj/item/cell/cell = null
 	var/cell_type = /obj/item/cell // The power cell that we're made with, or null if we don't use one.
 	var/datum/component/hive_node/power_node = null
+	var/power_use = 2 KILOWATTS // How many watts we use while we're running.
 
 /obj/machinery/hive/New()
 	. = ..()
@@ -54,6 +56,7 @@
 	if(isnotnull(cell_type))
 		cell = new cell_type(src)
 	power_node = add_component(/datum/component/hive_node/structure)
+	update_demand()
 	power_node.connect()
 
 /*
@@ -61,11 +64,17 @@
  */
 /obj/machinery/hive/process()
 	if(isnotnull(cell))
-		if(power_node.has_power)
-			cell.give(HIVE_CELL_USE * power_node.grid.charge_multiplier)
-		else if(needs_power())
+		if(!power_node.has_power && needs_power())
 			cell.use(min(HIVE_CELL_USE, cell.charge))
+		else if(power_node.cell_demand)
+			cell.give(HIVE_CELL_USE * power_node.powernet?.cell_share)
+	update_demand()
 	update_icon()
+
+// Works out how much power we need, which our powernet shares out when it next updates.
+/obj/machinery/hive/proc/update_demand()
+	power_node.demand = needs_power() ? power_use : 0
+	power_node.cell_demand = (isnotnull(cell) && cell.charge < cell.maxcharge) ? HIVE_CELL_POWER : 0
 
 // Returns TRUE if this can be used at the moment.
 /obj/machinery/hive/proc/is_working()
@@ -77,15 +86,18 @@
 /obj/machinery/hive/proc/can_operate_by_hand(mob/user)
 	return Adjacent(user) && !user.incapacitated()
 
-// Returns TRUE if we should be using our power cell when there's nothing else powering us.
+// Returns TRUE if we should be using any power, which comes from our power cell when there's nothing else powering us.
 /obj/machinery/hive/proc/needs_power()
 	return TRUE
 
 /datum/component/hive_node/structure/on_update(had_power)
 	. = ..()
 	var/obj/machinery/hive/structure = parent_datum
-	if(had_power && !has_power && structure.hive?.has_running_generator())
-		structure.hive.tell_player(SPAN_WARNING("Your [structure.name] has been cut off from the generator!"))
+	if(had_power && !has_power)
+		if(is_connected())
+			structure.hive?.tell_player(SPAN_WARNING("There isn't enough power for your [structure.name]!"))
+		else if(structure.hive?.has_running_generator())
+			structure.hive.tell_player(SPAN_WARNING("Your [structure.name] has been cut off from the generator!"))
 	structure.update_icon()
 
 // We aren't connected to the area's power.
@@ -109,7 +121,7 @@
 	var/charge_text = isnull(cell) ? "doesn't have a power cell" : "has \a [cell] at [round(cell.percent())]%"
 	if(power_node.has_power)
 		return SPAN_INFO("It has power, and [charge_text].")
-	return SPAN_WARNING("It isn't connected to a running generator, and [charge_text].")
+	return SPAN_WARNING("It [power_node.is_connected() ? "isn't getting enough power" : "isn't connected to a running generator"], and [charge_text].")
 
 /*
  * Damage
@@ -322,6 +334,7 @@
 		"built" = TRUE,
 		"working" = is_working(),
 		"bars" = get_ui_bars(),
+		"power" = get_ui_power(),
 		"parts" = get_part_ui_data(),
 		"in_range" = hive.is_in_range(src),
 		"viewed" = mainframe.viewed_thing == src
@@ -330,7 +343,17 @@
 /obj/machinery/hive/proc/get_ui_status()
 	if(is_working())
 		return power_node.has_power ? "Running" : "On Power Cell"
-	return hive.has_running_generator() && !power_node.has_power ? "Disconnected" : "No Power"
+	if(power_node.has_power)
+		return "Not Working"
+	if(power_node.is_connected())
+		return "Not Enough Power"
+	return hive.has_running_generator() ? "Disconnected" : "No Power"
+
+// Returns a description of how much power we're using, or null if we don't use any.
+/obj/machinery/hive/proc/get_ui_power()
+	if(!power_node.is_connected())
+		return "None"
+	return get_kilowatt_text((power_node.has_power ? power_node.demand : 0) + power_node.cell_demand * power_node.powernet.cell_share)
 
 /obj/machinery/hive/proc/get_ui_bars()
 	RETURN_TYPE(/list)
@@ -364,4 +387,9 @@
 /obj/machinery/hive/proc/get_speed_text(action, rating)
 	return rating > 1 ? "[action] [rating] times as fast" : "[action] at normal speed"
 
+// Returns a number of watts as kilowatts, such as "2.5 kW".
+/proc/get_kilowatt_text(watts)
+	return "[round(watts / (1 KILOWATTS), 0.1)] kW"
+
 #undef HIVE_CELL_USE
+#undef HIVE_CELL_POWER

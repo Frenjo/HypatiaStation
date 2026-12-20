@@ -1,7 +1,8 @@
 /*
  * Hive Conduit
  *
- * Connects a hive's structures to its generator. Pieces connect to anything next to them by themselves.
+ * Connects a hive's structures to its generator. Pieces connect to anything next to them by themselves. Like the station's cables,
+ * cutting one while it's live can give somebody a shock.
  */
 #define CONDUIT_PER_SHEET 5
 
@@ -29,6 +30,8 @@
 
 /obj/structure/hive_conduit/attack_tool(obj/item/tool, mob/user)
 	if(iswirecutter(tool))
+		if(try_shock(user))
+			return TRUE
 		user.visible_message(
 			SPAN_WARNING("[user] cuts \the [src]."),
 			SPAN_NOTICE("You cut \the [src].")
@@ -37,6 +40,16 @@
 		qdel(src)
 		return TRUE
 	return ..()
+
+// Might shock somebody who's touching us. Returns TRUE if it does.
+/obj/structure/hive_conduit/proc/try_shock(mob/user)
+	GET_COMPONENT(node, /datum/component/hive_node)
+	if(!iscarbon(user) || !node.is_connected() || prob(50))
+		return FALSE
+	if(!electrocute_mob(user, node.powernet, src))
+		return FALSE
+	make_sparks(5, TRUE, src)
+	return TRUE
 
 /obj/structure/hive_conduit/ex_act(severity)
 	if(severity < 3 || prob(50))

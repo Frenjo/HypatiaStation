@@ -6,6 +6,7 @@
  * TODO: Only Self-Repair does anything so far, apart from each one's circuit.
  */
 #define HIVE_REPAIR_RATE (10 / (1 MINUTE)) // How much damage Self-Repair fixes.
+#define HIVE_RECOVERY_POWER (4 KILOWATTS) // How many watts recovering a system uses.
 
 /decl/hive_system
 	var/name = "System"
@@ -102,7 +103,7 @@
 	var/decl/hive_system/system = GET_DECL_INSTANCE(system_type)
 	return system_progress[system_type] >= system.recovery_time
 
-// Returns TRUE if our mainframe is connected to a running generator.
+// Returns TRUE if our mainframe is getting all of the power that it needs.
 /datum/hive/proc/has_full_power()
 	var/datum/component/hive_node/node = mainframe?.get_component(/datum/component/hive_node)
 	return !!node?.has_power
@@ -115,6 +116,7 @@
 	if(has_power && has_system(/decl/hive_system/self_repair))
 		repair_silicon(mainframe, elapsed)
 
+	update_recovery_power()
 	if(!mainframe.is_awake())
 		return
 	awake_time += elapsed
@@ -125,6 +127,7 @@
 		system_progress[recovering_system.type] = recovering_system.recovery_time
 		tell_player(SPAN_NOTICE("You remember something: <b>[recovering_system.name]</b>. [recovering_system.description]"))
 		recovering_system = null
+		update_recovery_power()
 
 // Starts recovering a system, which stops any other. Returns TRUE if successful.
 /datum/hive/proc/recover_system(decl/hive_system/system)
@@ -132,6 +135,11 @@
 		return FALSE
 	recovering_system = system
 	return TRUE
+
+// Recovering a system is the only thing that the mainframe needs any more power for.
+/datum/hive/proc/update_recovery_power()
+	var/datum/component/hive_node/node = mainframe.get_component(/datum/component/hive_node)
+	node.demand = (isnotnull(recovering_system) && mainframe.is_awake()) ? HIVE_RECOVERY_POWER : 0
 
 // Repairs something with Self-Repair, dents first and then burns.
 /datum/hive/proc/repair_silicon(mob/living/silicon/target, elapsed, multiplier = 1)
@@ -177,3 +185,4 @@
 	source.visible_message(SPAN_INFO("\The [source] dispenses \a [.]."))
 
 #undef HIVE_REPAIR_RATE
+#undef HIVE_RECOVERY_POWER

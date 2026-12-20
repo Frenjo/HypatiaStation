@@ -93,6 +93,7 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 								<div class="fabMuted">{{:label}}</div>
 								{{:~displayBar(percent, 0, 100, bar_class, text + (amount ? '<span class="exoAmount">' + amount + '</span>' : ''))}}
 							{{/for}}
+							{{if structure.power}}<div class="exoRow"><div class="exoLabel fabMuted">Using</div><div class="exoValue">{{:structure.power}}</div></div>{{/if}}
 							<div class="fabButtons">
 								{{if structure.viewed}}
 									{{:~link('Viewing', 'video', {'stop_viewing' : 1}, null, 'selected')}}

@@ -68,10 +68,20 @@
 			return structure
 	return null
 
+// Returns the powernet that our generator is running, or null if it isn't.
+/datum/hive/proc/get_powernet()
+	RETURN_TYPE(/datum/powernet/hive)
+
+	for_no_type_check(var/obj/machinery/hive/structure, structures)
+		if(structure.power_node?.supply > 0)
+			return structure.power_node.powernet
+	return null
+
 // Returns a short description of what our structures are running from.
 /datum/hive/proc/get_power_status()
-	if(has_running_generator())
-		return "Powered"
+	var/datum/powernet/hive/powernet = get_powernet()
+	if(isnotnull(powernet))
+		return "Using [get_kilowatt_text(powernet.load)] of [get_kilowatt_text(powernet.avail)]"
 	for_no_type_check(var/obj/machinery/hive/structure, structures)
 		if(structure.is_working())
 			return "On Power Cells"

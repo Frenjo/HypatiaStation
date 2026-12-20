@@ -20,6 +20,8 @@
 		return
 	move_to_hivebot()
 	drop_half_materials(src)
+	GET_COMPONENT(node, /datum/component/hive_node)
+	node.demand = 0
 	hive.mainframe = null
 	return ..()
 

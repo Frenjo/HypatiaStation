@@ -3,6 +3,8 @@
 
 #define SMESRATE 0.05			// rate of internal charge to external power
 
+#define KILOWATTS * 1000
+
 // Doors!
 #define DOOR_CRUSH_DAMAGE 10
 #define DOOR_OPEN 1

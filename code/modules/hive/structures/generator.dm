@@ -2,7 +2,10 @@
  * Hive Generator
  *
  * Burns plasma to power everything that it's connected to. Somebody has to carry the plasma here by hand.
+ * It only burns as much as it needs to for the power that's being used.
  */
+#define GENERATOR_BURN_POWER (10 KILOWATTS) // How many watts each sheet makes for as long as our burn time.
+
 /obj/machinery/hive/generator
 	name = "hive generator"
 	desc = "A sturdy old generator. There's a hatch on the side for sheets of plasma."
@@ -15,7 +18,8 @@
 
 	var/is_on = TRUE
 	var/datum/component/material_container/fuel_tank = null
-	var/burn_time = 1 MINUTE // How long each sheet lasts.
+	var/power_gen = 20 KILOWATTS // The most that we can make.
+	var/burn_time = 1 MINUTE // How long each sheet lasts while we're making 10 kW.
 	var/burn_time_left = 0 // How much is left of the sheet that we're burning.
 
 /obj/machinery/hive/generator/Destroy()
@@ -25,6 +29,7 @@
 /obj/machinery/hive/generator/setup()
 	. = ..()
 	fuel_tank = add_component(/datum/component/material_container, list(/decl/material/plasma))
+	power_node.burns_fuel = TRUE
 
 /obj/machinery/hive/generator/refresh_parts()
 	. = ..()
@@ -32,19 +37,28 @@
 	fuel_tank.set_max_capacity(bin_rating * bin_rating * 50 MATERIAL_SHEETS) // The same as a P.A.C.M.A.N.
 	fuel_tank.eject_excess()
 	burn_time = (45 + 15 * get_part_rating(/obj/item/stock_part/micro_laser)) SECONDS
+	power_gen = initial(power_gen) * get_part_rating(/obj/item/stock_part/capacitor)
 	update_supply()
 
 /obj/machinery/hive/generator/process()
-	if(is_working())
+	var/output = get_output()
+	if(is_working() && output)
 		if(burn_time_left <= 0)
 			fuel_tank.remove_amount(/decl/material/plasma, 1 MATERIAL_SHEET)
 			burn_time_left += burn_time
 			if(get_fuel() == 5)
 				hive?.tell_player(SPAN_WARNING("Your [name] is running low on fuel."))
-		burn_time_left -= 2 SECONDS // How often machinery processes.
+		burn_time_left -= 2 SECONDS * output / GENERATOR_BURN_POWER // How often machinery processes.
 		if(burn_time_left <= 0 && !get_fuel())
 			hive?.tell_player(SPAN_DANGER("Your [name] has run out of fuel!"))
 	update_supply()
+
+/obj/machinery/hive/generator/needs_power()
+	return FALSE
+
+// Returns how many watts we're making, which is only as many as are being used.
+/obj/machinery/hive/generator/proc/get_output()
+	return power_node.supply * power_node.powernet?.generator_share
 
 // Returns how many sheets of plasma we have left, not including the one that we're burning.
 /obj/machinery/hive/generator/proc/get_fuel()
@@ -57,7 +71,7 @@
 	return is_on && !(stat & (BROKEN | EMPED)) && (burn_time_left > 0 || get_fuel() > 0)
 
 /obj/machinery/hive/generator/proc/update_supply()
-	power_node.set_supplying(is_working(), get_part_rating(/obj/item/stock_part/capacitor))
+	power_node.set_supply(is_working() ? power_gen : 0)
 
 /obj/machinery/hive/generator/get_power_text()
 	. = SPAN_INFO("[get_fuel_text()], and is [is_working() ? "running" : "not running"].")
@@ -76,7 +90,14 @@
 
 /obj/machinery/hive/generator/get_ui_bars()
 	. = ..()
-	. += list(get_fuel_bar("Fuel", is_working() ? null : get_ui_status()))
+	var/output = get_output()
+	. += list(
+		get_hive_bar("Output", output / power_gen * 100, get_kilowatt_text(output), "of [get_kilowatt_text(power_gen)]", "good"),
+		get_fuel_bar("Fuel", is_working() ? null : get_ui_status())
+	)
+
+/obj/machinery/hive/generator/get_ui_power()
+	return null
 
 // Returns the data for a bar which shows our fuel, and how long it'll last unless it's given some other text.
 /obj/machinery/hive/generator/proc/get_fuel_bar(label, text = null)
@@ -85,7 +106,8 @@
 	var/fuel = get_fuel()
 	var/max_fuel = fuel_tank.get_total_capacity() / (1 MATERIAL_SHEET)
 	if(isnull(text))
-		text = "[ceil((fuel * burn_time + burn_time_left) / (1 MINUTE))] minute\s left"
+		var/output = get_output()
+		text = output ? "[get_minutes_text(ceil((fuel * burn_time + burn_time_left) * GENERATOR_BURN_POWER / output / (1 MINUTE)))] left" : "Nothing using it"
 	var/bar_class = fuel > 7 ? "good" : (fuel > 3 ? "average" : "bad")
 	return get_hive_bar(label, fuel / max_fuel * 100, text, "[fuel] / [max_fuel]", bar_class)
 
@@ -94,9 +116,9 @@
 		if(/obj/item/stock_part/matter_bin)
 			return "Holds [fuel_tank.get_total_capacity() / (1 MATERIAL_SHEET)] sheets"
 		if(/obj/item/stock_part/micro_laser)
-			return "Burns a sheet every [burn_time / (1 SECOND)] seconds"
+			return "Makes [get_kilowatt_text(GENERATOR_BURN_POWER)] for [burn_time / (1 SECOND)] seconds from each sheet"
 		if(/obj/item/stock_part/capacitor)
-			return get_speed_text("Refills power cells", rating)
+			return "Makes up to [get_kilowatt_text(power_gen)]"
 
 // Adds plasma from a stack of sheets, or a sheet snatcher.
 /obj/machinery/hive/generator/proc/add_fuel(obj/item/I, mob/user)
@@ -165,3 +187,5 @@
 		if(generator.is_working())
 			return TRUE
 	return FALSE
+
+#undef GENERATOR_BURN_POWER
