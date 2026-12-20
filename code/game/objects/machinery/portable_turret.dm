@@ -194,26 +194,18 @@
 
 	// The browse() text, similar to ED-209s and beepskies.
 	if(!(src.lasercolor))//Lasertag turrets have less options
-		dat += text({"
+		dat += {"
 <TT><B>Automatic Portable Turret Installation</B></TT><BR><BR>
-Status: []<BR>
-Behaviour controls are [src.locked ? "locked" : "unlocked"]"},
-
-"<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>" )
+Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]<BR>
+Behaviour controls are [src.locked ? "locked" : "unlocked"]"}
 
 		if(!src.locked)
-			dat += text({"<BR>
-Check for Weapon Authorisation: []<BR>
-Check Security Records: []<BR>
-Neutralize Identified Criminals: []<BR>
-Neutralize All Non-Security and Non-Command Personnel: []<BR>
-Neutralize All Unidentified Life Signs: []<BR>"},
-
-"<A href='byond://?src=\ref[src];operation=authweapon'>[src.auth_weapons ? "Yes" : "No"]</A>",
-"<A href='byond://?src=\ref[src];operation=checkrecords'>[src.check_records ? "Yes" : "No"]</A>",
-"<A href='byond://?src=\ref[src];operation=shootcrooks'>[src.criminals ? "Yes" : "No"]</A>",
-"<A href='byond://?src=\ref[src];operation=shootall'>[stun_all ? "Yes" : "No"]</A>",
-"<A href='byond://?src=\ref[src];operation=checkxenos'>[check_anomalies ? "Yes" : "No"]</A>" )
+			dat += {"<BR>
+Check for Weapon Authorisation: ["<A href='byond://?src=\ref[src];operation=authweapon'>[src.auth_weapons ? "Yes" : "No"]</A>"]<BR>
+Check Security Records: ["<A href='byond://?src=\ref[src];operation=checkrecords'>[src.check_records ? "Yes" : "No"]</A>"]<BR>
+Neutralize Identified Criminals: ["<A href='byond://?src=\ref[src];operation=shootcrooks'>[src.criminals ? "Yes" : "No"]</A>"]<BR>
+Neutralize All Non-Security and Non-Command Personnel: ["<A href='byond://?src=\ref[src];operation=shootall'>[stun_all ? "Yes" : "No"]</A>"]<BR>
+Neutralize All Unidentified Life Signs: ["<A href='byond://?src=\ref[src];operation=checkxenos'>[check_anomalies ? "Yes" : "No"]</A>"]<BR>"}
 	else
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
@@ -221,11 +213,9 @@ Neutralize All Unidentified Life Signs: []<BR>"},
 				return
 			if(((src.lasercolor) == "r") && (istype(H.wear_suit, /obj/item/clothing/suit/laser_tag/blue)))
 				return
-		dat += text({"
+		dat += {"
 <TT><B>Automatic Portable Turret Installation</B></TT><BR><BR>
-Status: []<BR>"},
-
-"<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>" )
+Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]<BR>"}
 
 
 	SHOW_BROWSER(user, "<HEAD><TITLE>Automatic Portable Turret Installation</TITLE></HEAD>[dat]", "window=autosec")
@@ -879,32 +869,22 @@ Status: []<BR>"},
 		return
 	var/dat
 	if(!(Parent_Turret.lasercolor))
-		dat += text({"
+		dat += {"
 <TT><B>Automatic Portable Turret Installation</B></TT><BR><BR>
-Status: []<BR>
-Behaviour controls are [Parent_Turret.locked ? "locked" : "unlocked"]"},
-
-"<A href='byond://?src=\ref[src];power=1'>[Parent_Turret.on ? "On" : "Off"]</A>" )
+Status: ["<A href='byond://?src=\ref[src];power=1'>[Parent_Turret.on ? "On" : "Off"]</A>"]<BR>
+Behaviour controls are [Parent_Turret.locked ? "locked" : "unlocked"]"}
 
 
-		dat += text({"<BR>
-Check for Weapon Authorisation: []<BR>
-Check Security Records: []<BR>
-Neutralize Identified Criminals: []<BR>
-Neutralize All Non-Security and Non-Command Personnel: []<BR>
-Neutralize All Unidentified Life Signs: []<BR>"},
-
-"<A href='byond://?src=\ref[src];operation=authweapon'>[Parent_Turret.auth_weapons ? "Yes" : "No"]</A>",
-"<A href='byond://?src=\ref[src];operation=checkrecords'>[Parent_Turret.check_records ? "Yes" : "No"]</A>",
-"<A href='byond://?src=\ref[src];operation=shootcrooks'>[Parent_Turret.criminals ? "Yes" : "No"]</A>",
-"<A href='byond://?src=\ref[src];operation=shootall'>[Parent_Turret.stun_all ? "Yes" : "No"]</A>" ,
-"<A href='byond://?src=\ref[src];operation=checkxenos'>[Parent_Turret.check_anomalies ? "Yes" : "No"]</A>" )
+		dat += {"<BR>
+Check for Weapon Authorisation: ["<A href='byond://?src=\ref[src];operation=authweapon'>[Parent_Turret.auth_weapons ? "Yes" : "No"]</A>"]<BR>
+Check Security Records: ["<A href='byond://?src=\ref[src];operation=checkrecords'>[Parent_Turret.check_records ? "Yes" : "No"]</A>"]<BR>
+Neutralize Identified Criminals: ["<A href='byond://?src=\ref[src];operation=shootcrooks'>[Parent_Turret.criminals ? "Yes" : "No"]</A>"]<BR>
+Neutralize All Non-Security and Non-Command Personnel: ["<A href='byond://?src=\ref[src];operation=shootall'>[Parent_Turret.stun_all ? "Yes" : "No"]</A>"]<BR>
+Neutralize All Unidentified Life Signs: ["<A href='byond://?src=\ref[src];operation=checkxenos'>[Parent_Turret.check_anomalies ? "Yes" : "No"]</A>"]<BR>"}
 	else
-		dat += text({"
+		dat += {"
 <TT><B>Automatic Portable Turret Installation</B></TT><BR><BR>
-Status: []<BR>"},
-
-"<A href='byond://?src=\ref[src];power=1'>[Parent_Turret.on ? "On" : "Off"]</A>" )
+Status: ["<A href='byond://?src=\ref[src];power=1'>[Parent_Turret.on ? "On" : "Off"]</A>"]<BR>"}
 
 	SHOW_BROWSER(user, "<HEAD><TITLE>Automatic Portable Turret Installation</TITLE></HEAD>[dat]", "window=autosec")
 	onclose(user, "autosec")
@@ -916,26 +896,18 @@ Status: []<BR>"},
 		return
 	var/dat
 	if(!(Parent_Turret.lasercolor))
-		dat += text({"
+		dat += {"
 <TT><B>Automatic Portable Turret Installation</B></TT><BR><BR>
-Status: []<BR>
-Behaviour controls are [Parent_Turret.locked ? "locked" : "unlocked"]"},
-
-"<A href='byond://?src=\ref[src];power=1'>[Parent_Turret.on ? "On" : "Off"]</A>" )
+Status: ["<A href='byond://?src=\ref[src];power=1'>[Parent_Turret.on ? "On" : "Off"]</A>"]<BR>
+Behaviour controls are [Parent_Turret.locked ? "locked" : "unlocked"]"}
 
 		if(!Parent_Turret.locked)
-			dat += text({"<BR>
-Check for Weapon Authorisation: []<BR>
-Check Security Records: []<BR>
-Neutralize Identified Criminals: []<BR>
-Neutralize All Non-Security and Non-Command Personnel: []<BR>
-Neutralize All Unidentified Life Signs: []<BR>"},
-
-"<A href='byond://?src=\ref[src];operation=authweapon'>[Parent_Turret.auth_weapons ? "Yes" : "No"]</A>",
-"<A href='byond://?src=\ref[src];operation=checkrecords'>[Parent_Turret.check_records ? "Yes" : "No"]</A>",
-"<A href='byond://?src=\ref[src];operation=shootcrooks'>[Parent_Turret.criminals ? "Yes" : "No"]</A>",
-"<A href='byond://?src=\ref[src];operation=shootall'>[Parent_Turret.stun_all ? "Yes" : "No"]</A>" ,
-"<A href='byond://?src=\ref[src];operation=checkxenos'>[Parent_Turret.check_anomalies ? "Yes" : "No"]</A>" )
+			dat += {"<BR>
+Check for Weapon Authorisation: ["<A href='byond://?src=\ref[src];operation=authweapon'>[Parent_Turret.auth_weapons ? "Yes" : "No"]</A>"]<BR>
+Check Security Records: ["<A href='byond://?src=\ref[src];operation=checkrecords'>[Parent_Turret.check_records ? "Yes" : "No"]</A>"]<BR>
+Neutralize Identified Criminals: ["<A href='byond://?src=\ref[src];operation=shootcrooks'>[Parent_Turret.criminals ? "Yes" : "No"]</A>"]<BR>
+Neutralize All Non-Security and Non-Command Personnel: ["<A href='byond://?src=\ref[src];operation=shootall'>[Parent_Turret.stun_all ? "Yes" : "No"]</A>"]<BR>
+Neutralize All Unidentified Life Signs: ["<A href='byond://?src=\ref[src];operation=checkxenos'>[Parent_Turret.check_anomalies ? "Yes" : "No"]</A>"]<BR>"}
 	else
 		if(ishuman(user))
 			var/mob/living/carbon/human/H = user
@@ -943,11 +915,9 @@ Neutralize All Unidentified Life Signs: []<BR>"},
 				return
 			if(((Parent_Turret.lasercolor) == "r") && (istype(H.wear_suit, /obj/item/clothing/suit/laser_tag/blue)))
 				return
-		dat += text({"
+		dat += {"
 <TT><B>Automatic Portable Turret Installation</B></TT><BR><BR>
-Status: []<BR>"},
-
-"<A href='byond://?src=\ref[src];power=1'>[Parent_Turret.on ? "On" : "Off"]</A>" )
+Status: ["<A href='byond://?src=\ref[src];power=1'>[Parent_Turret.on ? "On" : "Off"]</A>"]<BR>"}
 
 
 

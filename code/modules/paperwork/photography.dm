@@ -65,7 +65,7 @@
 	var/n_name = copytext(sanitize(input(usr, "What would you like to label the photo?", "Photo Labelling", null) as text), 1, MAX_NAME_LEN)
 	//loc.loc check is for making possible renaming photos in clipboards
 	if(((loc == usr || (loc.loc && loc.loc == usr)) && usr.stat == CONSCIOUS))
-		name = "photo[(n_name ? text("- '[n_name]'") : null)]"
+		name = "photo[(n_name ? "- '[n_name]'" : null)]"
 	add_fingerprint(usr)
 	return
 

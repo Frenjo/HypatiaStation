@@ -435,8 +435,8 @@
 	if(src.locked && (!issilicon(user)))
 		t += "<I>(Swipe ID card to unlock control panel.)</I><BR>"
 	else
-		t += text("Turrets [] - <A href='byond://?src=\ref[];toggleOn=1'>[]?</a><br>\n", src.enabled?"activated":"deactivated", src, src.enabled?"Disable":"Enable")
-		t += text("Currently set for [] - <A href='byond://?src=\ref[];toggleLethal=1'>Change to []?</a><br>\n", src.lethal?"lethal":"stun repeatedly", src,  src.lethal?"Stun repeatedly":"Lethal")
+		t += "Turrets [src.enabled?"activated":"deactivated"] - <A href='byond://?src=\ref[src];toggleOn=1'>[src.enabled?"Disable":"Enable"]?</a><br>\n"
+		t += "Currently set for [src.lethal?"lethal":"stun repeatedly"] - <A href='byond://?src=\ref[src];toggleLethal=1'>Change to [src.lethal?"Stun repeatedly":"Lethal"]?</a><br>\n"
 
 	t += "</body></html>"
 	SHOW_BROWSER(user, t, "window=turretid")

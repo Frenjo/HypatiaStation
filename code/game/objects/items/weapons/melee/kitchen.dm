@@ -65,11 +65,11 @@
 	if (src.icon_state == "forkloaded") //This is a poor way of handling it, but a proper rewrite of the fork to allow for a more varied foodening can happen when I'm in the mood. --NEO
 		if(M == user)
 			for(var/mob/O in viewers(M, null))
-				O.show_message(text("\blue [] eats a delicious forkful of omelette!", user), 1)
+				O.show_message("\blue [user] eats a delicious forkful of omelette!", 1)
 				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
 		else
 			for(var/mob/O in viewers(M, null))
-				O.show_message(text("\blue [] feeds [] a delicious forkful of omelette!", user, M), 1)
+				O.show_message("\blue [user] feeds [M] a delicious forkful of omelette!", 1)
 				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
 		src.icon_state = "fork"
 		return
@@ -93,11 +93,11 @@
 	if (src.icon_state == "forkloaded") //This is a poor way of handling it, but a proper rewrite of the fork to allow for a more varied foodening can happen when I'm in the mood. --NEO
 		if(M == user)
 			for(var/mob/O in viewers(M, null))
-				O.show_message(text("\blue [] eats a delicious forkful of omelette!", user), 1)
+				O.show_message("\blue [user] eats a delicious forkful of omelette!", 1)
 				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
 		else
 			for(var/mob/O in viewers(M, null))
-				O.show_message(text("\blue [] feeds [] a delicious forkful of omelette!", user, M), 1)
+				O.show_message("\blue [user] feeds [M] a delicious forkful of omelette!", 1)
 				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
 		src.icon_state = "fork"
 		return

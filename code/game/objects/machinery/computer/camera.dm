@@ -42,7 +42,7 @@
 	D["Cancel"] = "Cancel"
 	for(var/obj/machinery/camera/C in L)
 		if(can_access_camera(C))
-			D[text("[][]", C.c_tag, (C.status ? null : " (Deactivated)"))] = C
+			D["[C.c_tag][(C.status ? null : " (Deactivated)")]"] = C
 
 	var/t = input(user, "Which camera should you change to?") as null|anything in D
 	if(!t)
