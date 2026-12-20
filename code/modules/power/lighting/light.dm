@@ -107,65 +107,70 @@
 			. += SPAN_INFO("The [fitting] has been smashed.")
 
 // attack with item - insert light (if right type), otherwise try to break the light
-/obj/machinery/light/attackby(obj/item/W, mob/user)
+/obj/machinery/light/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool) && status == LIGHT_EMPTY) //If it's a screwdriver open it.
+		playsound(src, 'sound/items/Screwdriver.ogg', 75, 1)
+		user.visible_message(
+			"[user.name] opens [src]'s casing.",
+			"You open [src]'s casing.",
+			"You hear a noise."
+		)
+		new construct_type(loc, src)
+		qdel(src)
+		return TRUE
+
+	return ..()
+
+/obj/machinery/light/attack_by(obj/item/I, mob/user)
 	//Light replacer code
-	if(istype(W, /obj/item/lightreplacer))
-		var/obj/item/lightreplacer/LR = W
-		if(isliving(user))
-			var/mob/living/U = user
-			LR.ReplaceLight(src, U)
-			return
+	if(istype(I, /obj/item/lightreplacer) && isliving(user))
+		var/obj/item/lightreplacer/LR = I
+		LR.ReplaceLight(src, user)
+		return TRUE
 
 	// attempt to insert light
-	if(istype(W, /obj/item/light))
+	if(istype(I, /obj/item/light))
 		if(status != LIGHT_EMPTY)
 			to_chat(user, "There is a [get_fitting_name()] already inserted.")
-			return
-		if(!istype(W, light_type))
+			return TRUE
+		if(!istype(I, light_type))
 			to_chat(user, "This type of light requires a [get_fitting_name()].")
-			return
+			return TRUE
 
-		to_chat(user, "You insert [W].")
-		insert_bulb(W)
+		to_chat(user, "You insert [I].")
+		insert_bulb(I)
 		add_fingerprint(user)
+		return TRUE
 
 	// attempt to break the light
 	//If xenos decide they want to smash a light bulb with a toolbox, who am I to stop them? /N
-	else if(status != LIGHT_BROKEN && status != LIGHT_EMPTY)
-		if(prob(1 + W.force * 5))
+	if(status != LIGHT_BROKEN && status != LIGHT_EMPTY)
+		if(prob(1 + I.force * 5))
 			user.visible_message(
 				SPAN_WARNING("[user.name] smashed the light!"),
 				"You hit the light, and it smashes!",
 				"You hear the tinkle of breaking glass."
 			)
-			if(on && HAS_OBJ_FLAGS(W, OBJ_FLAG_CONDUCT))
+			if(on && HAS_OBJ_FLAGS(I, OBJ_FLAG_CONDUCT))
 				//if(!user.mutations & MUTATION_COLD_RESISTANCE)
 				if(prob(12))
 					electrocute_mob(user, GET_AREA(src), src, 0.3)
 			broken()
-
 		else
 			to_chat(user, "You hit the light!")
+		return TRUE
 
 	// attempt to stick weapon into light socket
-	else if(status == LIGHT_EMPTY)
-		if(isscrewdriver(W)) //If it's a screwdriver open it.
-			playsound(src, 'sound/items/Screwdriver.ogg', 75, 1)
-			user.visible_message(
-				"[user.name] opens [src]'s casing.",
-				"You open [src]'s casing.",
-				"You hear a noise."
-			)
-			new construct_type(loc, src)
-			qdel(src)
-			return
-
-		to_chat(user, "You stick \the [W] into the light socket!")
-		if(powered() && HAS_OBJ_FLAGS(W, OBJ_FLAG_CONDUCT))
+	if(status == LIGHT_EMPTY)
+		to_chat(user, "You stick \the [I] into the light socket!")
+		if(powered() && HAS_OBJ_FLAGS(I, OBJ_FLAG_CONDUCT))
 			make_sparks(3, TRUE, src)
 			//if(!user.mutations & MUTATION_COLD_RESISTANCE)
 			if(prob(75))
 				electrocute_mob(user, GET_AREA(src), src, rand(0.7, 1.0))
+		return TRUE
+
+	return ..()
 
 // returns whether this light has power
 // true if area has power and lightswitch is on

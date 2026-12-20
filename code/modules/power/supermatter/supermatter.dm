@@ -240,7 +240,9 @@
 		if(get_dist(R, src) <= 15) // Better than using orange() every process
 			R.receive_pulse(power)
 
-/obj/machinery/power/supermatter/attackby(obj/item/W, mob/living/user)
+/obj/machinery/power/supermatter/attack_by(obj/item/W, mob/living/user)
+	SHOULD_CALL_PARENT(FALSE) // Everything touched to it is consumed, even cables.
+
 	user.visible_message(
 		SPAN_WARNING("\The [user] touches \a [W] to \the [src] as a silence fills the room..."),
 		//"<span class=\"danger\">You touch \the [W] to \the [src] when everything suddenly goes silent.\"</span><br><span class=\"notice\">\The [W] flashes into dust as you flinch away from \the [src].</span>"
@@ -253,6 +255,7 @@
 	Consume(W)
 
 	user.apply_effect(150, IRRADIATE)
+	return TRUE
 
 /obj/machinery/power/supermatter/Bumped(atom/movable/AM)
 	if(isliving(AM))

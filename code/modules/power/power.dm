@@ -95,24 +95,20 @@
 	powernet.remove_machine(src)
 	return 1
 
-// attach a wire to a power machine - leads from the turf you are standing on
+// Lays a cable from the turf the user is standing on.
 //almost never called, overwritten by all power machines but terminal and generator
-/obj/machinery/power/attackby(obj/item/W, mob/user)
-	if(iscable(W))
-		var/obj/item/stack/cable_coil/coil = W
+/obj/machinery/power/attack_by(obj/item/I, mob/user)
+	if(iscable(I))
+		var/obj/item/stack/cable_coil/coil = I
 		var/turf/T = user.loc
-
 		if(T.intact || !isfloorturf(T))
-			return
-
+			return ..()
 		if(!in_range(src, user))
-			return
-
+			return ..()
 		coil.turf_place(T, user)
-		return
-	else
-		..()
-	return
+		return TRUE
+
+	return ..()
 
 ///////////////////////////////////////////
 // Powernet handling helpers

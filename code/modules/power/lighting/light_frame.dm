@@ -42,14 +42,14 @@
 		if(LIGHT_STAGE_THREE)
 			. += SPAN_INFO("The casing is closed.")
 
-/obj/machinery/light_frame/attackby(obj/item/W, mob/user)
+/obj/machinery/light_frame/attack_tool(obj/item/tool, mob/user)
 	add_fingerprint(user)
-	if(iswrench(W))
+	if(iswrench(tool))
 		if(stage == LIGHT_STAGE_ONE)
 			playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-			to_chat(usr, "You begin deconstructing [src].")
-			if(!do_after(usr, 30))
-				return
+			to_chat(user, "You begin deconstructing [src].")
+			if(!do_after(user, 30))
+				return TRUE
 			new /obj/item/stack/sheet/steel(GET_TURF(src), sheets_refunded)
 			user.visible_message(
 				"[user.name] deconstructs [src].",
@@ -58,17 +58,13 @@
 			)
 			playsound(src, 'sound/items/Deconstruct.ogg', 75, 1)
 			qdel(src)
-		if(stage == LIGHT_STAGE_TWO)
-			to_chat(usr, "You have to remove the wires first.")
-			return
+		else if(stage == LIGHT_STAGE_TWO)
+			to_chat(user, "You have to remove the wires first.")
+		else if(stage == LIGHT_STAGE_THREE)
+			to_chat(user, "You have to unscrew the case first.")
+		return TRUE
 
-		if(stage == LIGHT_STAGE_THREE)
-			to_chat(usr, "You have to unscrew the case first.")
-			return
-
-	if(iswirecutter(W))
-		if(stage != LIGHT_STAGE_TWO)
-			return
+	if(iswirecutter(tool) && stage == LIGHT_STAGE_TWO)
 		stage = LIGHT_STAGE_ONE
 		update_icon()
 		new /obj/item/stack/cable_coil(GET_TURF(src), 1, "red")
@@ -78,12 +74,30 @@
 			"You hear a noise."
 		)
 		playsound(src, 'sound/items/Wirecutter.ogg', 100, 1)
-		return
+		return TRUE
 
-	if(iscable(W))
-		if(stage != LIGHT_STAGE_ONE)
-			return
-		var/obj/item/stack/cable_coil/coil = W
+	if(isscrewdriver(tool) && stage == LIGHT_STAGE_TWO)
+		update_icon()
+		stage = LIGHT_STAGE_THREE
+		user.visible_message(
+			"[user.name] closes [src]'s casing.",
+			"You close [src]'s casing.",
+			"You hear a noise."
+		)
+		playsound(src, 'sound/items/Screwdriver.ogg', 75, 1)
+
+		var/obj/machinery/light/newlight = new fixture_type(loc, src)
+		newlight.set_dir(dir)
+		transfer_fingerprints_to(newlight)
+		qdel(src)
+		return TRUE
+
+	return ..()
+
+/obj/machinery/light_frame/attack_by(obj/item/I, mob/user)
+	add_fingerprint(user)
+	if(iscable(I) && stage == LIGHT_STAGE_ONE)
+		var/obj/item/stack/cable_coil/coil = I
 		coil.use(1)
 		update_icon()
 		stage = LIGHT_STAGE_TWO
@@ -91,24 +105,8 @@
 			"[user.name] adds wires to [src].",
 			"You add wires to [src]."
 		)
-		return
+		return TRUE
 
-	if(isscrewdriver(W))
-		if(stage == LIGHT_STAGE_TWO)
-			update_icon()
-			stage = LIGHT_STAGE_THREE
-			user.visible_message(
-				"[user.name] closes [src]'s casing.",
-				"You close [src]'s casing.",
-				"You hear a noise."
-			)
-			playsound(src, 'sound/items/Screwdriver.ogg', 75, 1)
-
-			var/obj/machinery/light/newlight = new fixture_type(loc, src)
-			newlight.set_dir(dir)
-			transfer_fingerprints_to(newlight)
-			qdel(src)
-			return
 	return ..()
 
 /obj/machinery/light_frame/small

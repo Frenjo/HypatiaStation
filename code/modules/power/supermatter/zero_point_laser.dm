@@ -124,11 +124,11 @@
 	locked = FALSE
 	return TRUE
 
-/obj/machinery/zero_point_emitter/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
+/obj/machinery/zero_point_emitter/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
 		if(active)
 			FEEDBACK_TURN_OFF_FIRST(user)
-			return
+			return TRUE
 		switch(state)
 			if(0)
 				state = 1
@@ -150,13 +150,13 @@
 				anchored = FALSE
 			if(2)
 				to_chat(user, SPAN_WARNING("\The [src] needs to be unwelded from the floor."))
-		return
+		return TRUE
 
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
+	if(iswelder(tool))
+		var/obj/item/welding_torch/WT = tool
 		if(active)
 			FEEDBACK_TURN_OFF_FIRST(user)
-			return
+			return TRUE
 		switch(state)
 			if(0)
 				to_chat(user, SPAN_WARNING("\The [src] needs to be wrenched to the floor."))
@@ -170,11 +170,11 @@
 					)
 					if(do_after(user, 20))
 						if(isnull(src) || !WT.isOn())
-							return
+							return TRUE
 						state = 2
 						to_chat(user, SPAN_NOTICE("You weld \the [src] to the floor."))
 				else
-					return
+					return TRUE
 			if(2)
 				if(WT.remove_fuel(0, user))
 					playsound(src, 'sound/items/Welder2.ogg', 50, 1)
@@ -185,17 +185,20 @@
 					)
 					if(do_after(user, 20))
 						if(isnull(src) || !WT.isOn())
-							return
+							return TRUE
 						state = 1
 						to_chat(user, SPAN_NOTICE("You cut \the [src] free from the floor."))
 				else
-					return
-		return
+					return TRUE
+		return TRUE
 
-	if(istype(W, /obj/item/card/id) || istype(W, /obj/item/pda))
+	return ..()
+
+/obj/machinery/zero_point_emitter/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
 		if(emagged)
 			FEEDBACK_LOCK_SEEMS_BROKEN(user)
-			return
+			return TRUE
 		if(allowed(user))
 			if(active)
 				locked = !locked
@@ -205,9 +208,9 @@
 				FEEDBACK_ONLY_LOCK_CONTROLS_WHEN_ACTIVE(user)
 		else
 			FEEDBACK_ACCESS_DENIED(user)
-		return
+		return TRUE
 
-	..()
+	return ..()
 
 /obj/machinery/zero_point_emitter/power_change()
 	..()

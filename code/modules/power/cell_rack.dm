@@ -68,26 +68,26 @@
 		return FALSE
 	return ..()
 
-/obj/machinery/power/smes/cell_rack/attackby(obj/item/I, mob/user) //these can only be moved by being reconstructed, solves having to remake the powernet.
-	. = ..() // SMES attackby for now handles cable coils and wirecutters, no need to repeat that here
-	if(panel_open)
-		if((istype(I, /obj/item/stock_part/capacitor) && capacitors_amount < 5) || (istype(I, /obj/item/cell) && cells_amount < 5))
-			if(charge >= (capacity / 100))
-				to_chat(user, SPAN_WARNING("Better let \the [src] discharge before putting your hand inside it."))
-				return
-			if(output_attempt || input_attempt)
-				to_chat(user, SPAN_WARNING("Turn off \the [src] before dismantling it."))
-				return
-			user.drop_item()
-			component_parts.Add(I)
-			I.forceMove(src)
-			refresh_parts()
-			to_chat(user, SPAN_NOTICE("You upgrade \the [src] with \the [I]."))
-		else
-			user.set_machine(src)
-			interact(user)
-			return 1
-	return
+/obj/machinery/power/smes/cell_rack/attack_by(obj/item/I, mob/user) //these can only be moved by being reconstructed, solves having to remake the powernet.
+	. = ..() // The SMES handles cable coils, no need to repeat that here.
+	if(. || !panel_open)
+		return
+	if((istype(I, /obj/item/stock_part/capacitor) && capacitors_amount < 5) || (istype(I, /obj/item/cell) && cells_amount < 5))
+		if(charge >= (capacity / 100))
+			to_chat(user, SPAN_WARNING("Better let \the [src] discharge before putting your hand inside it."))
+			return TRUE
+		if(output_attempt || input_attempt)
+			to_chat(user, SPAN_WARNING("Turn off \the [src] before dismantling it."))
+			return TRUE
+		user.drop_item()
+		component_parts.Add(I)
+		I.forceMove(src)
+		refresh_parts()
+		to_chat(user, SPAN_NOTICE("You upgrade \the [src] with \the [I]."))
+		return TRUE
+	user.set_machine(src)
+	interact(user)
+	return TRUE
 
 // The shitty one that will blow up.
 /obj/machinery/power/smes/cell_rack/makeshift

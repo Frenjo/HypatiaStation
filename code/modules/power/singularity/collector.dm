@@ -49,31 +49,17 @@ GLOBAL_GLOBL_LIST_NEW(rad_collectors)
 			return
 	..()
 
-/obj/machinery/power/rad_collector/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/gas_analyser))
-		to_chat(user, SPAN_INFO("\The [W] detects that [last_power]W were recently produced."))
-		return 1
-	else if(istype(W, /obj/item/tank/plasma))
-		if(!src.anchored)
-			to_chat(user, SPAN_WARNING("\The [src] needs to be secured to the floor first."))
-			return 1
-		if(src.P)
-			to_chat(user, SPAN_WARNING("There's already a plasma tank loaded."))
-			return 1
-		user.drop_item()
-		src.P = W
-		W.forceMove(src)
-		update_icons()
-	else if(iscrowbar(W))
-		if(P && !src.locked)
-			eject()
-			return 1
-	else if(iswrench(W))
-		if(P)
+/obj/machinery/power/rad_collector/attack_tool(obj/item/tool, mob/user)
+	if(iscrowbar(tool) && isnotnull(P) && !locked)
+		eject()
+		return TRUE
+
+	if(iswrench(tool))
+		if(isnotnull(P))
 			to_chat(user, SPAN_INFO("Remove the plasma tank first."))
-			return 1
+			return TRUE
 		playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-		src.anchored = !src.anchored
+		anchored = !anchored
 		user.visible_message(
 			SPAN_NOTICE("[user] [anchored ? "secures" : "unsecures"] \the [src]."),
 			SPAN_NOTICE("You [anchored ? "secure" : "undo"] the external bolts."),
@@ -83,20 +69,41 @@ GLOBAL_GLOBL_LIST_NEW(rad_collectors)
 			connect_to_network()
 		else
 			disconnect_from_network()
-	else if(istype(W, /obj/item/card/id)||istype(W, /obj/item/pda))
-		if(src.allowed(user))
+		return TRUE
+
+	return ..()
+
+/obj/machinery/power/rad_collector/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/gas_analyser))
+		to_chat(user, SPAN_INFO("\The [I] detects that [last_power]W were recently produced."))
+		return TRUE
+
+	if(istype(I, /obj/item/tank/plasma))
+		if(!anchored)
+			to_chat(user, SPAN_WARNING("\The [src] needs to be secured to the floor first."))
+			return TRUE
+		if(isnotnull(P))
+			to_chat(user, SPAN_WARNING("There's already a plasma tank loaded."))
+			return TRUE
+		user.drop_item()
+		P = I
+		I.forceMove(src)
+		update_icons()
+		return TRUE
+
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
+		if(allowed(user))
 			if(active)
-				src.locked = !src.locked
+				locked = !locked
 				FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
 			else
-				src.locked = 0 //just in case it somehow gets locked
+				locked = 0 //just in case it somehow gets locked
 				FEEDBACK_ONLY_LOCK_CONTROLS_WHEN_ACTIVE(user)
 		else
 			FEEDBACK_ACCESS_DENIED(user)
-			return 1
-	else
-		..()
-		return 1
+		return TRUE
+
+	return ..()
 
 /obj/machinery/power/rad_collector/ex_act(severity)
 	switch(severity)

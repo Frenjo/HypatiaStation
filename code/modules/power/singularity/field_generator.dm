@@ -96,14 +96,15 @@ field_generator power level display
 
 				src.add_fingerprint(user)
 	else
-		to_chat(user, "The [src] needs to be firmly secured to the floor first.")
+		to_chat(user, "\The [src] needs to be firmly secured to the floor first.")
 		return
 
-/obj/machinery/field_generator/attackby(obj/item/W, mob/user)
-	if(active)
-		to_chat(user, "The [src] needs to be off.")
-		return
-	else if(iswrench(W))
+/obj/machinery/field_generator/attack_tool(obj/item/tool, mob/user)
+	if(active && (iswrench(tool) || iswelder(tool)))
+		to_chat(user, "\The [src] needs to be off.")
+		return TRUE
+
+	if(iswrench(tool))
 		switch(state)
 			if(0)
 				state = 1
@@ -125,13 +126,15 @@ field_generator power level display
 				src.anchored = FALSE
 			if(2)
 				to_chat(user, SPAN_WARNING("The [src.name] needs to be unwelded from the floor."))
-				return
-	else if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
+				return TRUE
+		return TRUE
+
+	if(iswelder(tool))
+		var/obj/item/welding_torch/WT = tool
 		switch(state)
 			if(0)
 				to_chat(user, SPAN_WARNING("The [src.name] needs to be wrenched to the floor."))
-				return
+				return TRUE
 			if(1)
 				if(WT.remove_fuel(0, user))
 					playsound(src, 'sound/items/Welder2.ogg', 50, 1)
@@ -142,11 +145,11 @@ field_generator power level display
 					)
 					if(do_after(user, 20))
 						if(!src || !WT.isOn())
-							return
+							return TRUE
 						state = 2
 						to_chat(user, "You weld the field generator to the floor.")
 				else
-					return
+					return TRUE
 			if(2)
 				if(WT.remove_fuel(0, user))
 					playsound(src, 'sound/items/Welder2.ogg', 50, 1)
@@ -157,14 +160,21 @@ field_generator power level display
 					)
 					if(do_after(user, 20))
 						if(!src || !WT.isOn())
-							return
+							return TRUE
 						state = 1
 						to_chat(user, "You cut the [src] free from the floor.")
 				else
-					return
-	else
-		..()
-		return
+					return TRUE
+		return TRUE
+
+	return ..()
+
+/obj/machinery/field_generator/attack_by(obj/item/I, mob/user)
+	if(active)
+		to_chat(user, "\The [src] needs to be off.")
+		return TRUE
+
+	return ..()
 
 /obj/machinery/field_generator/emp_act()
 	return 0
