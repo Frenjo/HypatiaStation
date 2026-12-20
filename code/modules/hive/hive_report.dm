@@ -50,6 +50,8 @@ GLOBAL_GLOBL_LIST_NEW(datum/hive/awakened_hives)
 /datum/hive/proc/get_report()
 	var/list/lines = list("<FONT size = 2><B>A hive awoke [awakened_place]:</B></FONT>")
 	lines += "The mainframe was <b>[mainframe?.name || mainframe_name]</b> (played by [english_list(player_keys)]), [get_mainframe_fate()]."
+	if(length(autonomous_keys))
+		lines += "Its autonomous hivebots were played by [english_list(autonomous_keys)]."
 	lines += get_call_report()
 	if(isnotnull(purpose))
 		lines += "Its purpose was to <b>[lowertext(purpose.name)]</b>. [purpose.law]"

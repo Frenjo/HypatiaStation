@@ -57,6 +57,8 @@
 	check_override()
 	if(stat == DEAD)
 		return
+	if(autonomous)
+		lawsync()
 	if(!has_power)
 		shell_controller?.return_from_shell("Your hivebot has run out of power!")
 	else if(isnotnull(hive) && !hive.is_in_range(src))
@@ -79,7 +81,7 @@
 	playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
 
 /mob/living/silicon/robot/hivebot/updatename()
-	real_name = "Hivebot-[ident]"
+	real_name = custom_name || "Hivebot-[ident]"
 	name = real_name
 
 // Only empty hivebots are missing their tools, which is how you can tell that nobody's using one.
@@ -129,9 +131,10 @@
 
 /mob/living/silicon/robot/hivebot/can_be_controlled_by(mob/living/silicon/controller)
 	var/mob/living/silicon/hive_mainframe/mainframe = controller
-	return istype(mainframe) && has_power && mainframe.hive.is_in_range(src) && ..()
+	return istype(mainframe) && has_power && !on_offer && !autonomous && mainframe.hive.is_in_range(src) && ..()
 
 /mob/living/silicon/robot/hivebot/start_shell_control(mob/living/silicon/hive_mainframe/controller)
+	on_offer = FALSE // A mainframe player can escape into one when they lose their mainframe.
 	controller.hive.add_hivebot(src)
 	. = ..()
 
@@ -149,9 +152,13 @@
 /mob/living/silicon/robot/hivebot/show_laws(everyone = FALSE)
 	var/who = everyone ? world : src
 	laws_sanity_check()
+	if(autonomous && !can_sync_laws())
+		to_chat(src, "<b>Mainframe signal lost, unable to sync laws.</b>")
 	lawsync()
 	to_chat(who, "<b>Obey these laws:</b>")
 	laws.show_laws(who)
+	if(autonomous && isnotnull(hive.mainframe))
+		to_chat(who, "<b>Remember, [hive.mainframe.name] is your master.</b>")
 
 /mob/living/silicon/robot/hivebot/setup_PDA()
 	return

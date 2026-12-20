@@ -1656,6 +1656,7 @@
 #include "code\modules\hive\hive_report.dm"
 #include "code\modules\hive\hive_systems.dm"
 #include "code\modules\hive\hivebot.dm"
+#include "code\modules\hive\hivebot_autonomy.dm"
 #include "code\modules\hive\hivebot_models.dm"
 #include "code\modules\hive\hivebot_override.dm"
 #include "code\modules\hive\mainframe.dm"

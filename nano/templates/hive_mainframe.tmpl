@@ -93,6 +93,21 @@ Used In File(s): \code\modules\hive\mainframe_ui.dm
 							<h3>Cover</h3>
 							<div class="fabButtons">{{:~link(hivebot.locked ? 'Unlock Cover' : 'Lock Cover', hivebot.locked ? 'unlocked' : 'locked', {'cover' : hivebot.id}, hivebot.cover_problem ? 'disabled' : null)}}</div>
 							<div class="hiveReason fabMuted">{{:hivebot.cover_problem || 'It has to be unlocked before anybody can open it and reach the power cell.'}}</div>
+							<h3>Autonomy</h3>
+							{{if hivebot.autonomous}}
+								{{if hivebot.can_reclaim}}
+									<div class="fabButtons">{{:~link('Reclaim', 'arrowreturnthick-1-w', {'reclaim' : hivebot.id})}}</div>
+									<div class="hiveReason fabMuted">Its mind has been silent for a while.</div>
+								{{else}}
+									<div class="hiveReason fabMuted">It has a mind of its own, and obeys us.</div>
+								{{/if}}
+							{{else hivebot.on_offer}}
+								<div class="fabButtons">{{:~link('Cancel', 'cancel', {'cancel_autonomy' : hivebot.id})}}</div>
+								<div class="hiveReason fabMuted">Waiting for a mind to wake in it.</div>
+							{{else}}
+								<div class="fabButtons">{{:~link('Activate Autonomy', 'lightbulb', {'activate_autonomy' : hivebot.id}, hivebot.offer_problem ? 'disabled' : null)}}</div>
+								<div class="hiveReason fabMuted">{{:hivebot.offer_problem || 'It wakes with a mind of its own, so we can no longer control it.'}}</div>
+							{{/if}}
 							<h3>Model</h3>
 							<div class="fabButtons">{{:~link('Reset Model', 'refresh', {'reset_model' : hivebot.id}, hivebot.reset_problem ? 'disabled' : null)}}</div>
 							<div class="hiveReason fabMuted">{{:hivebot.reset_problem || 'It picks a new one afterwards.'}}</div>

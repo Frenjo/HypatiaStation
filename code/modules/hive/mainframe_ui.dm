@@ -378,6 +378,10 @@
 
 // Returns why our mainframe can't take control of us, or null if it can.
 /mob/living/silicon/robot/hivebot/proc/get_control_problem(mob/living/silicon/hive_mainframe/mainframe)
+	if(autonomous)
+		return "It has a mind of its own."
+	if(on_offer)
+		return "Its autonomy is being activated."
 	if(!mainframe.hive.is_in_range(src))
 		return "It's out of range."
 	if(!has_power)
@@ -411,6 +415,10 @@
 		"in_range" = hive.is_in_range(src),
 		"viewed" = mainframe.viewed_thing == src,
 		"reset_problem" = get_reset_problem(mainframe),
+		"autonomous" = autonomous,
+		"on_offer" = on_offer,
+		"can_reclaim" = can_reclaim(),
+		"offer_problem" = get_offer_problem(mainframe),
 		"can_warp" = isnotnull(hive.get_structure(/obj/machinery/hive/warp_beacon)),
 		"warp_problem" = get_mainframe_warp_problem(mainframe)
 	)
@@ -510,6 +518,20 @@
 		if(isnotnull(hivebot) && isnull(hivebot.get_reset_problem(src)))
 			hivebot.reset_model()
 			to_chat(hivebot, SPAN_NOTICE("Your model has been reset. Use your model button to pick another."))
+
+	else if(topic.has("activate_autonomy"))
+		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("activate_autonomy")) in hive.hivebots
+		if(isnotnull(hivebot) && !hivebot.on_offer && !hivebot.autonomous && isnull(hivebot.get_offer_problem(src)))
+			hivebot.offer_to_ghosts()
+
+	else if(topic.has("cancel_autonomy"))
+		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("cancel_autonomy")) in hive.hivebots
+		if(isnotnull(hivebot))
+			hivebot.on_offer = FALSE
+
+	else if(topic.has("reclaim"))
+		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("reclaim")) in hive.hivebots
+		hivebot?.reclaim()
 
 	else if(topic.has("warp"))
 		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("warp")) in hive.hivebots
