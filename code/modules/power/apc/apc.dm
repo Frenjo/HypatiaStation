@@ -230,9 +230,6 @@
 		return 0
 	if(!user.client)
 		return 0
-	if(!user.is_advanced_tool_user())
-		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
-		return 1
 	if(user.restrained())
 		to_chat(user, SPAN_WARNING("You must have free hands to use [src]."))
 		return 0
