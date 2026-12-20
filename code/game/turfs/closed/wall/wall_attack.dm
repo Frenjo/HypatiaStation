@@ -54,7 +54,7 @@
 	add_fingerprint(user)
 
 /turf/closed/wall/attackby(obj/item/W, mob/user)
-	if(!ishuman(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
+	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
 

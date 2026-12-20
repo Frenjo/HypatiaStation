@@ -102,7 +102,7 @@
 /obj/item/dnainjector/attack(mob/M, mob/user)
 	if(!ismob(M))
 		return
-	if(!ishuman(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
+	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
 

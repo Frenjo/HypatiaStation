@@ -23,7 +23,7 @@
 /obj/item/robot_analyser/attack(mob/living/M, mob/living/user)
 	if(user.stat)
 		return
-	if(!ishuman(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
+	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
 

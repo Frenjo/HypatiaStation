@@ -36,8 +36,8 @@
 /obj/item/mass_spectrometer/attack_self(mob/user)
 	if(user.stat)
 		return
-	if(!ishuman(user) && !IS_GAME_MODE(/datum/game_mode/monkey))
-		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
+	if(!user.is_advanced_tool_user())
+		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
 	if(crit_fail)
 		to_chat(user, SPAN_WARNING("This device has critically failed and is no longer functional!"))

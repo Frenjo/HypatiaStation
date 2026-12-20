@@ -318,13 +318,6 @@
 		qdel(src)
 		return
 
-/mob/living/carbon/primitive/IsAdvancedToolUser()//Unless its monkey mode monkeys cant use advanced tools
-	if(!global.PCticker)
-		return 0
-	if(!IS_GAME_MODE(/datum/game_mode/monkey))
-		return 0
-	return 1
-
 /mob/living/carbon/primitive/say(message, decl/language/speaking = null, verbage = "says", alt_name = "", italics = 0, message_range = world.view, list/used_radios = list())
 	if(stat)
 		return

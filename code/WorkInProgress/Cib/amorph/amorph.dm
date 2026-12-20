@@ -549,7 +549,7 @@
 	return 1
 
 
-/mob/living/carbon/amorph/IsAdvancedToolUser()
+/mob/living/carbon/amorph/is_advanced_tool_user()
 	return 1//Amorphs can use guns and such
 
 

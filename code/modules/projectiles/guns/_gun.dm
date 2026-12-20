@@ -48,7 +48,7 @@
 	return 0
 
 /obj/item/gun/proc/special_check(mob/living/user) // Any special checks, like detective's revolver.
-	if(!user.IsAdvancedToolUser())
+	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return FALSE
 
