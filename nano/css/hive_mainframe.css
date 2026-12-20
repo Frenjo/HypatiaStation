@@ -28,6 +28,7 @@
 .hivePart { margin-bottom: 3px; line-height: 16px; }
 
 .hiveCrew { flex: 1; min-height: 0; overflow-y: auto; }
+.hiveCrew .hiveReason + h3 { padding-top: 12px; }
 
 /* Materials and laws */
 .hiveSheet { flex: none; width: 24px; height: 24px; margin-right: 3px; background: center/24px no-repeat; image-rendering: pixelated; }

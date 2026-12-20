@@ -40,11 +40,13 @@
 	hivebot.hive?.remove_hivebot(hivebot)
 	hivebot.hive = src
 	hivebots.Add(hivebot)
+	update_radio(hivebot)
 
 /datum/hive/proc/remove_hivebot(mob/living/silicon/robot/hivebot/hivebot)
 	hivebots.Remove(hivebot)
 	if(hivebot.hive == src)
 		hivebot.hive = null
+		update_radio(hivebot)
 
 // Adds a structure to this hive, and removes it from any other.
 /datum/hive/proc/add_structure(obj/machinery/hive/structure)

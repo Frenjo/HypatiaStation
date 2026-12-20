@@ -28,7 +28,7 @@
 	starting_model_type = /obj/item/robot_model/hivebot/engineering
 
 /mob/living/silicon/robot/hivebot/New()
-	radio = new /obj/item/radio/borg/hivebot(src)
+	radio = new /obj/item/radio/borg/hive(src)
 	. = ..()
 	verbs.Remove(/mob/living/silicon/robot/verb/namepick)
 
@@ -160,17 +160,3 @@
 
 /mob/living/silicon/robot/hivebot/setup_PDA()
 	return
-
-/*
- * Radio
- *
- * This doesn't hear or send anything.
- */
-/obj/item/radio/borg/hivebot
-	name = "hivebot radio"
-
-/obj/item/radio/borg/hivebot/talk_into(mob/living/M, message, channel, verbage = "says", decl/language/speaking = null)
-	to_chat(M, SPAN_WARNING("You aren't connected to any radio channels."))
-
-/obj/item/radio/borg/hivebot/receive_range(freq, level)
-	return -1

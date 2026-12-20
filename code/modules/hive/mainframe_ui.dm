@@ -260,6 +260,7 @@
 	return hive.system_progress[system.type] ? "Started" : "Available"
 
 /mob/living/silicon/hive_mainframe/proc/add_crew_ui_data(alist/data)
+	data["heard_channels"] = jointext(list(CHANNEL_COMMON) + (hive.department_channels & hive.heard_channels), ", ")
 	data["shared_ids"] = list()
 	for_no_type_check(var/obj/item/card/id/id_card, hive.get_shared_ids())
 		data["shared_ids"] += list(alist(

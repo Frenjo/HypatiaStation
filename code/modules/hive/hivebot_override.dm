@@ -4,6 +4,7 @@
  * Hivebots only have whatever access has been shared with their hive, so they have to override anything else before they can use it.
  * This takes ten seconds for machines and bots, which works from a distance. Airlocks take two minutes from right next to them, but
  * then give us the same control over them as an AI has. Either way, it only lasts until we move away or use something else.
+ * Headsets can be overridden too, see hive_radio.dm.
  */
 #define MACHINE_OVERRIDE_TIME (10 SECONDS)
 #define AIRLOCK_OVERRIDE_TIME (2 MINUTES)
@@ -34,6 +35,10 @@
 		stop_using_override()
 
 	if(try_scan(A))
+		return
+
+	if(istype(A, /obj/item/radio/headset))
+		override_headset(A)
 		return
 
 	if(istype(A, /obj/machinery/door/airlock))
@@ -74,6 +79,15 @@
 
 // Tries to override something. Returns TRUE if we can now use it.
 /mob/living/silicon/robot/hivebot/proc/try_override(atom/movable/thing, time)
+	if(!run_override(thing, time))
+		return FALSE
+	overridden_thing = thing
+	overridden_from = loc
+	to_chat(src, SPAN_NOTICE("You have overridden \the [thing]. This will last until you move away or use something else."))
+	return TRUE
+
+// Spends some time overriding something. Returns TRUE if we finish.
+/mob/living/silicon/robot/hivebot/proc/run_override(atom/movable/thing, time)
 	if(isnotnull(overriding_thing))
 		to_chat(src, SPAN_WARNING("You're already overriding \the [overriding_thing]."))
 		return FALSE
@@ -102,10 +116,6 @@
 	if(!finished)
 		to_chat(src, SPAN_WARNING("The override has failed."))
 		return FALSE
-
-	overridden_thing = thing
-	overridden_from = loc
-	to_chat(src, SPAN_NOTICE("You have overridden \the [thing]. This will last until you move away or use something else."))
 	return TRUE
 
 // Lets anybody nearby see what we're doing.

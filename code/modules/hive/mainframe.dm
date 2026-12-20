@@ -40,6 +40,7 @@
 	create_hud_images()
 	add_language(/decl/language/binary/trinary)
 	hive = new /datum/hive(src)
+	radio = new /obj/item/radio/borg/hive(src)
 	create_material_store()
 	var/datum/component/hive_node/node = add_component(/datum/component/hive_node)
 	node.is_low_priority = TRUE

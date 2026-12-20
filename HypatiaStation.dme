@@ -1649,6 +1649,7 @@
 #include "code\modules\hive\hive_language.dm"
 #include "code\modules\hive\hive_laws.dm"
 #include "code\modules\hive\hive_materials.dm"
+#include "code\modules\hive\hive_radio.dm"
 #include "code\modules\hive\hive_systems.dm"
 #include "code\modules\hive\hivebot.dm"
 #include "code\modules\hive\hivebot_models.dm"
