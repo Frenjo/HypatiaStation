@@ -103,6 +103,10 @@
 	var/decl/hive_system/system = GET_DECL_INSTANCE(system_type)
 	return system_progress[system_type] >= system.recovery_time
 
+// Returns TRUE if we've been awake for long enough to recover a system.
+/datum/hive/proc/is_system_available(decl/hive_system/system)
+	return awake_time >= system.available_time
+
 // Returns TRUE if our mainframe is getting all of the power that it needs.
 /datum/hive/proc/has_full_power()
 	var/datum/component/hive_node/node = mainframe?.get_component(/datum/component/hive_node)
@@ -132,7 +136,7 @@
 
 // Starts recovering a system, which stops any other. Returns TRUE if successful.
 /datum/hive/proc/recover_system(decl/hive_system/system)
-	if(has_system(system.type) || awake_time < system.available_time)
+	if(has_system(system.type) || !is_system_available(system))
 		return FALSE
 	recovering_system = system
 	return TRUE
@@ -178,12 +182,10 @@
 /datum/hive/proc/make_circuit(decl/hive_system/system)
 	RETURN_TYPE(/obj/item/hive_circuit)
 
-	var/atom/movable/source = get_working_silo() || mainframe
-	if(isnull(source) || !has_system(system.type) || (system.type in made_circuits) || !use_materials(circuit_cost))
+	if(isnull(get_dispenser()) || !has_system(system.type) || (system.type in made_circuits) || !use_materials(circuit_cost))
 		return null
 	made_circuits.Add(system.type)
-	. = new /obj/item/hive_circuit(get_open_turf_beside(source), system)
-	source.visible_message(SPAN_INFO("\The [source] dispenses \a [.]."))
+	return dispense(/obj/item/hive_circuit, system)
 
 #undef HIVE_REPAIR_RATE
 #undef HIVE_RECOVERY_POWER

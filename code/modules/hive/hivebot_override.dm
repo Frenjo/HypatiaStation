@@ -99,7 +99,7 @@
 	var/is_airlock = istype(thing, /obj/machinery/door/airlock)
 	var/current_id = ++override_id
 	overriding_thing = thing
-	to_chat(src, SPAN_NOTICE("You start to override \the [thing]. This will take [is_airlock ? "two minutes" : "ten seconds"], and you need to stay still."))
+	to_chat(src, SPAN_NOTICE("You start to override \the [thing]. This will take [get_seconds_or_minutes_text(time)], and you need to stay still."))
 	if(is_airlock)
 		warn_ais_of_hacking(thing)
 	spawn(0)

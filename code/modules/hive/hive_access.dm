@@ -43,7 +43,7 @@
 // Scans an ID that's been left lying around, or asks somebody if we can scan theirs. Returns TRUE if there was anything to scan.
 /mob/living/silicon/robot/hivebot/proc/try_scan(atom/A)
 	var/mob/living/carbon/person = iscarbon(A) ? A : null
-	var/obj/item/card/id/id_card = isnull(person) ? get_loose_id(A) : get_persons_id(person)
+	var/obj/item/card/id/id_card = get_scannable_id(A)
 	if(isnull(id_card) || isnull(hive))
 		return FALSE
 	if(!A.Adjacent(src))
@@ -81,12 +81,17 @@
 	var/finished = do_after(src, ID_SCAN_TIME, A)
 	if(GC_DESTROYED(src) || isnull(hive))
 		return
-	if(!finished || GC_DESTROYED(id_card) || id_card != (iscarbon(A) ? get_persons_id(A) : get_loose_id(A)))
+	if(!finished || GC_DESTROYED(id_card) || id_card != get_scannable_id(A))
 		to_chat(src, SPAN_WARNING("The scan has failed."))
 		return
 	hive.share_id(id_card, src)
 	if(iscarbon(A))
 		to_chat(A, SPAN_NOTICE("[src] has scanned your ID. Use it on any hivebot to take your access away again."))
+
+/mob/living/silicon/robot/hivebot/proc/get_scannable_id(atom/A)
+	RETURN_TYPE(/obj/item/card/id)
+
+	return iscarbon(A) ? get_persons_id(A) : get_loose_id(A)
 
 // Returns the ID that somebody is holding, or otherwise the one that they're wearing.
 /mob/living/silicon/robot/hivebot/proc/get_persons_id(mob/living/carbon/person)
@@ -95,7 +100,7 @@
 	. = person.get_active_hand()?.get_id()
 	if(isnull(.) && ishuman(person))
 		var/mob/living/carbon/human/human = person
-		. = human.id_store?.get_id()
+		. = human.get_idcard()
 
 // Returns the ID from something that's been left lying around, including a PDA with one inside.
 /mob/living/silicon/robot/hivebot/proc/get_loose_id(atom/movable/thing)

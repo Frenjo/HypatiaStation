@@ -39,10 +39,7 @@
 /datum/hive/proc/drop_channel(channel_name)
 	headset_channels.Remove(channel_name)
 	var/obj/machinery/hive/relay/relay = get_structure(/obj/machinery/hive/relay)
-	if(isnotnull(relay))
-		relay.decrypted_channels.Remove(channel_name)
-		if(relay.decrypting_channel == channel_name)
-			relay.stop_decrypting()
+	relay?.drop_channel(channel_name)
 	update_radios()
 
 // Tells station AIs about our relay the first time that it joins their network, but not where it is.

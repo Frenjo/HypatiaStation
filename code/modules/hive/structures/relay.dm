@@ -55,7 +55,7 @@
 	was_powered = power_node.has_power
 	if(!is_online || isnull(decrypting_channel))
 		return
-	decryption_progress += 2 SECONDS // How often machinery processes.
+	decryption_progress += HIVE_PROCESS_TIME
 	if(decryption_progress >= DECRYPTION_TIME)
 		decrypted_channels.Add(decrypting_channel)
 		hive?.tell_player(SPAN_NOTICE("Your [name] has decrypted the station's [lowertext(decrypting_channel)] channel."))
@@ -109,6 +109,11 @@
 /obj/machinery/hive/relay/proc/stop_decrypting()
 	decrypting_channel = null
 	decryption_progress = 0
+
+/obj/machinery/hive/relay/proc/drop_channel(channel_name)
+	decrypted_channels.Remove(channel_name)
+	if(decrypting_channel == channel_name)
+		stop_decrypting()
 
 /obj/machinery/hive/relay/get_part_effect(part_type, rating)
 	return "Decrypts up to [rating] channel\s"

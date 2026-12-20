@@ -22,7 +22,7 @@
 /obj/machinery/hive/solar/refresh_parts()
 	. = ..()
 	var/static/list/power_by_rating = list(5 KILOWATTS, 6 KILOWATTS, 8 KILOWATTS, 10 KILOWATTS)
-	power_gen = power_by_rating[clamp(get_part_rating(/obj/item/stock_part/capacitor), 1, length(power_by_rating))]
+	power_gen = get_value_by_rating(/obj/item/stock_part/capacitor, power_by_rating)
 	update_supply()
 
 /obj/machinery/hive/solar/process()

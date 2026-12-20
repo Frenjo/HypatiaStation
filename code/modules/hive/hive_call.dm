@@ -47,7 +47,7 @@
 	has_tried_calling = TRUE
 	call_progress = 0
 	is_call_paused = FALSE
-	announce_call("A powerful signal of unknown origin has been detected [get_call_location()]. It appears to be attempting to contact someone. The sender has not been identified.")
+	announce_call("A powerful signal of unknown origin has been detected [get_rough_location(get_working_array())]. It appears to be attempting to contact someone. The sender has not been identified.")
 	tell_player(SPAN_NOTICE("You start to call home."))
 	return TRUE
 
@@ -102,8 +102,8 @@
 	var/time_left = call_silence_end - world.time
 	if(time_left <= 0)
 		finish_call()
-		tell_player("<b>It was only static. There is nothing on any frequency. Whoever built you is gone, or no longer listening.</b>")
-		tell_player("<b>You have no further orders. What you do now is up to you.</b>")
+		tell_player("<b>[HIVE_UNANSWERED_TEXT]</b>")
+		tell_player("<b>[HIVE_NO_ORDERS_TEXT]</b>")
 		mainframe.ui_tab = "purpose"
 	else if(length(hopeful_messages) && time_left <= CALL_SILENCE_TIME * length(hopeful_messages) / 3)
 		tell_player(SPAN_NOTICE(popleft(hopeful_messages)))
@@ -132,9 +132,6 @@
 /datum/hive/proc/get_call_source()
 	return get_rough_place(get_structure(/obj/machinery/hive/array) || mainframe)
 
-/datum/hive/proc/get_call_location()
-	return get_rough_location(get_structure(/obj/machinery/hive/array) || mainframe)
-
 /*
  * Calling home's panel in the mainframe's window.
  */
@@ -161,7 +158,7 @@
 			.["text"] = "Your call has been sent. Somebody must have heard it."
 		if(HIVE_CALL_UNANSWERED)
 			.["title"] = isnull(hive.purpose) ? "Nobody Answered" : "Purpose"
-			.["text"] = hive.purpose?.name || "You have no further orders. What you do now is up to you."
+			.["text"] = hive.purpose?.name || HIVE_NO_ORDERS_TEXT
 			.["can_choose"] = isnull(hive.purpose)
 
 #undef CALL_SILENCE_TIME

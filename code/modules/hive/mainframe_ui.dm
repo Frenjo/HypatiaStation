@@ -93,7 +93,7 @@
 	var/ready = 0 // How many systems are waiting to be picked.
 	if(isnull(hive.recovering_system))
 		for_no_type_check(var/decl/hive_system/system, GET_DECL_SUBTYPE_INSTANCES(/decl/hive_system))
-			if(!hive.has_system(system.type) && hive.awake_time >= system.available_time)
+			if(!hive.has_system(system.type) && hive.is_system_available(system))
 				ready++
 	. = list(
 		alist("id" = "hivebots", "name" = "Hivebots"),
@@ -121,7 +121,7 @@
 	data["hivebot"] = picked_hivebot?.get_ui_data(src)
 	data["assembling"] = null
 	if(isnotnull(replacement_finish_time))
-		data["assembling"] = "[max(0, round((replacement_finish_time - world.time) / (1 SECOND)))] seconds left"
+		data["assembling"] = get_replacement_text()
 
 /mob/living/silicon/hive_mainframe/proc/add_base_ui_data(alist/data)
 	data["base_power"] = hive.get_power_status()
@@ -223,14 +223,14 @@
 			"id" = "[system.type]",
 			"name" = system.name,
 			"status" = get_system_status(system),
-			"available" = hive.awake_time >= system.available_time,
+			"available" = hive.is_system_available(system),
 			"picked" = system == picked_system
 		))
 
 	var/progress = hive.system_progress[picked_system.type] || 0
 	var/is_recovered = hive.has_system(picked_system.type)
 	var/is_recovering = hive.recovering_system == picked_system
-	var/is_available = hive.awake_time >= picked_system.available_time
+	var/is_available = hive.is_system_available(picked_system)
 	var/reason = null
 	if(!is_available)
 		reason = "This comes back to you the longer that you're awake, even without power."
@@ -263,7 +263,7 @@
 		return "Recovered"
 	if(hive.recovering_system == system)
 		return hive.has_full_power() ? "Recovering" : "Paused"
-	if(hive.awake_time < system.available_time)
+	if(!hive.is_system_available(system))
 		return "In [get_minutes_text(ceil((system.available_time - hive.awake_time) / (1 MINUTE)))]"
 	return hive.system_progress[system.type] ? "Started" : "Available"
 
@@ -280,6 +280,10 @@
 
 /proc/get_minutes_text(minutes)
 	return "[minutes] minute\s"
+
+// Returns a time in seconds, or in minutes if there's at least one.
+/proc/get_seconds_or_minutes_text(time)
+	return time < 1 MINUTE ? "[round(time / (1 SECOND))] second\s" : get_minutes_text(round(time / (1 MINUTE), 0.1))
 
 // Returns a description of some tech levels, such as "Magnets 5 and Programming 5".
 /proc/get_research_text(alist/tech_levels)
@@ -338,18 +342,20 @@
 		if(length(law))
 			. += list(alist("number" = "[number++]", "text" = law))
 
-// Returns the data for one of the window's bars, which show a percentage unless they're given some text.
+// Returns the data for one of the window's bars, which show a percentage unless they're given some text. The amount goes on the right.
 /proc/get_hive_bar(label, percent, text = null, amount = null, bar_class = null)
 	RETURN_TYPE(/alist)
 
 	percent = clamp(round(percent), 0, 100)
 	if(isnull(bar_class))
 		bar_class = percent > 60 ? "good" : (percent > 25 ? "average" : "bad")
+	text ||= "[percent]%"
+	if(isnotnull(amount))
+		text += "<span class='exoAmount'>[amount]</span>"
 	return alist(
 		"label" = label,
 		"percent" = percent,
-		"text" = text || "[percent]%",
-		"amount" = amount,
+		"text" = text,
 		"bar_class" = bar_class
 	)
 
@@ -436,14 +442,14 @@
 		hive.stop_call()
 
 	else if(topic.has("ask_purpose"))
-		confirming_purpose = get_purpose_from_topic(topic, "ask_purpose")
+		confirming_purpose = topic.get_decl("ask_purpose", /decl/hive_purpose)
 
 	else if(topic.has("cancel_purpose"))
 		confirming_purpose = null
 
 	else if(topic.has("choose_purpose"))
 		confirming_purpose = null
-		hive.choose_purpose(get_purpose_from_topic(topic, "choose_purpose"))
+		hive.choose_purpose(topic.get_decl("choose_purpose", /decl/hive_purpose))
 
 	else if(topic.has("decrypt"))
 		var/obj/machinery/hive/relay/relay = hive.get_structure(/obj/machinery/hive/relay)
@@ -453,15 +459,15 @@
 		hive.drop_channel(topic.get("drop_channel"))
 
 	else if(topic.has("pick_system"))
-		picked_system = get_system_from_topic(topic, "pick_system") || picked_system
+		picked_system = topic.get_decl("pick_system", /decl/hive_system) || picked_system
 
 	else if(topic.has("recover"))
-		var/decl/hive_system/system = get_system_from_topic(topic, "recover")
+		var/decl/hive_system/system = topic.get_decl("recover", /decl/hive_system)
 		if(isnotnull(system))
 			hive.recover_system(system)
 
 	else if(topic.has("make_circuit"))
-		var/decl/hive_system/system = get_system_from_topic(topic, "make_circuit")
+		var/decl/hive_system/system = topic.get_decl("make_circuit", /decl/hive_system)
 		var/obj/item/hive_circuit/circuit = isnull(system) ? null : hive.make_circuit(system)
 		if(isnotnull(circuit))
 			to_chat(src, SPAN_INFO("You make \a [circuit]."))
@@ -497,12 +503,6 @@
 			var/dropped = hive.drop_materials(material_type, sheets)
 			if(dropped)
 				to_chat(src, SPAN_INFO("You drop [dropped] [lowertext(material_type::name)]."))
-
-/mob/living/silicon/hive_mainframe/proc/get_system_from_topic(datum/topic_input/topic, key)
-	RETURN_TYPE(/decl/hive_system)
-
-	var/system_type = topic.get_path(key)
-	return (system_type in subtypesof(/decl/hive_system)) ? GET_DECL_INSTANCE(system_type) : null
 
 /*
  * Viewing

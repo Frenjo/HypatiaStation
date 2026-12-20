@@ -37,7 +37,7 @@
 		occupant.cell?.give(recharge_rate)
 		occupant.model?.respawn_consumable(occupant)
 		if(hive?.has_system(/decl/hive_system/self_repair))
-			hive.repair_silicon(occupant, 2 SECONDS, get_part_rating(/obj/item/stock_part/manipulator)) // How often machinery processes.
+			hive.repair_silicon(occupant, HIVE_PROCESS_TIME, get_part_rating(/obj/item/stock_part/manipulator))
 	..()
 
 /obj/machinery/hive/recharger/get_examine_text(mob/user)

@@ -48,7 +48,7 @@
 			burn_time_left += burn_time
 			if(get_fuel() == 5)
 				hive?.tell_player(SPAN_WARNING("Your [name] is running low on fuel."))
-		burn_time_left -= 2 SECONDS * output / GENERATOR_BURN_POWER // How often machinery processes.
+		burn_time_left -= HIVE_PROCESS_TIME * output / GENERATOR_BURN_POWER
 		if(burn_time_left <= 0 && !get_fuel())
 			hive?.tell_player(SPAN_DANGER("Your [name] has run out of fuel!"))
 	update_supply()
@@ -61,8 +61,11 @@
 /obj/machinery/hive/generator/proc/get_fuel()
 	return fuel_tank.get_type_amount(/decl/material/plasma) / (1 MATERIAL_SHEET)
 
+/obj/machinery/hive/generator/proc/get_max_fuel()
+	return fuel_tank.get_total_capacity() / (1 MATERIAL_SHEET)
+
 /obj/machinery/hive/generator/proc/get_fuel_text()
-	return "It has [get_fuel()] of [fuel_tank.get_total_capacity() / (1 MATERIAL_SHEET)] sheets of plasma left"
+	return "It has [get_fuel()] of [get_max_fuel()] sheets of plasma left"
 
 /obj/machinery/hive/generator/is_working()
 	return is_on && !(stat & (BROKEN | EMPED)) && (burn_time_left > 0 || get_fuel() > 0)
@@ -100,7 +103,7 @@
 	RETURN_TYPE(/alist)
 
 	var/fuel = get_fuel()
-	var/max_fuel = fuel_tank.get_total_capacity() / (1 MATERIAL_SHEET)
+	var/max_fuel = get_max_fuel()
 	if(isnull(text))
 		var/output = get_output()
 		text = output ? "[get_minutes_text(ceil((fuel * burn_time + burn_time_left) * GENERATOR_BURN_POWER / output / (1 MINUTE)))] left" : "Not needed"
@@ -110,7 +113,7 @@
 /obj/machinery/hive/generator/get_part_effect(part_type, rating)
 	switch(part_type)
 		if(/obj/item/stock_part/matter_bin)
-			return "Holds [fuel_tank.get_total_capacity() / (1 MATERIAL_SHEET)] sheets"
+			return "Holds [get_max_fuel()] sheets"
 		if(/obj/item/stock_part/micro_laser)
 			return "Makes [get_kilowatt_text(GENERATOR_BURN_POWER)] for [burn_time / (1 SECOND)] seconds from each sheet"
 		if(/obj/item/stock_part/capacitor)

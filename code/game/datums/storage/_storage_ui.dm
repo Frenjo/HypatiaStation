@@ -33,12 +33,13 @@
 	return ..()
 
 /datum/storage_ui/proc/show_to(mob/user)
+	var/list/contents = storage.get_displayed_contents()
 	user.client.screen.Remove(boxes)
 	user.client.screen.Remove(closer)
-	user.client.screen.Remove(storage.get_displayed_contents())
+	user.client.screen.Remove(contents)
 	user.client.screen.Add(boxes)
 	user.client.screen.Add(closer)
-	user.client.screen.Add(storage.get_displayed_contents())
+	user.client.screen.Add(contents)
 	user.s_active = storage
 	is_seeing |= user
 

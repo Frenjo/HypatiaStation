@@ -48,6 +48,8 @@
 	var/decl/hive_purpose/confirming_purpose = null
 
 /mob/living/silicon/hive_mainframe/proc/add_purpose_ui_data(alist/data)
+	data["unanswered_text"] = HIVE_UNANSWERED_TEXT
+	data["orders_text"] = HIVE_NO_ORDERS_TEXT
 	data["purposes"] = list()
 	for_no_type_check(var/decl/hive_purpose/purpose, GET_DECL_SUBTYPE_INSTANCES(/decl/hive_purpose))
 		data["purposes"] += list(alist(
@@ -56,10 +58,3 @@
 			"law" = purpose.law,
 			"confirming" = purpose == confirming_purpose
 		))
-
-// Returns the purpose that was picked in our window, or null if it isn't one.
-/mob/living/silicon/hive_mainframe/proc/get_purpose_from_topic(datum/topic_input/topic, key)
-	RETURN_TYPE(/decl/hive_purpose)
-
-	var/purpose_type = topic.get_path(key)
-	return (purpose_type in subtypesof(/decl/hive_purpose)) ? GET_DECL_INSTANCE(purpose_type) : null

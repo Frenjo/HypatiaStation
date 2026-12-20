@@ -204,8 +204,4 @@
 		decompiler.stored_comms[material_type]--
 
 		model.rebuild() // Clears out any stacks which have been used up.
-		var/obj/item/stack/sheet/stack = locate(sheet_type) in model.modules
-		if(isnull(stack))
-			model.modules.Add(new sheet_type(model, 1))
-		else
-			stack.amount++
+		model.refill_stack(sheet_type, INFINITY)

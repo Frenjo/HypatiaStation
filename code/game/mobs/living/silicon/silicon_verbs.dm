@@ -11,6 +11,8 @@ GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
 
 /mob/living/silicon/proc/add_silicon_verbs()
 	verbs |= GLOBL.silicon_verbs_default
+	if(!on_station_network) // These use the station's own records.
+		verbs.Remove(/mob/living/silicon/verb/show_station_manifest, /mob/living/silicon/verb/set_sensor_augmentation)
 
 /mob/living/silicon/proc/remove_silicon_verbs()
 	verbs.Remove(GLOBL.silicon_verbs_default)

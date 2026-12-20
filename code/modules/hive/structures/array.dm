@@ -26,7 +26,7 @@
 /obj/machinery/hive/array/refresh_parts()
 	. = ..()
 	var/static/list/time_by_rating = list(5 MINUTES, 4.5 MINUTES, 4 MINUTES, 3.5 MINUTES)
-	call_time = time_by_rating[clamp(get_part_rating(/obj/item/stock_part/capacitor), 1, length(time_by_rating))]
+	call_time = get_value_by_rating(/obj/item/stock_part/capacitor, time_by_rating)
 
 /obj/machinery/hive/array/proc/is_calling()
 	return hive?.call_state == HIVE_CALL_RUNNING && is_working()

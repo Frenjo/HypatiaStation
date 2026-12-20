@@ -4,7 +4,7 @@
  * These come in kits, which a hivebot unpacks. They're powered through conduit, see power/powernet.dm.
  * Without it they run from their own power cells, until those are empty.
  */
-#define HIVE_CELL_USE (5000 / 30) // How much charge we use or gain each time that we process, which is 5,000 a minute.
+#define HIVE_CELL_USE (5000 * HIVE_PROCESS_TIME / (1 MINUTE)) // How much charge we use or gain each time that we process, which is 5,000 a minute.
 #define HIVE_CELL_POWER (2 KILOWATTS) // How many watts refilling a power cell at that speed uses.
 
 /obj/machinery/hive
@@ -248,6 +248,10 @@
 	var/obj/item/stock_part/part = locate(part_type) in component_parts
 	return isnull(part) ? 1 : part.rating
 
+// Returns the entry in a list which matches the rating of one of our parts.
+/obj/machinery/hive/proc/get_value_by_rating(part_type, list/values)
+	return values[clamp(get_part_rating(part_type), 1, length(values))]
+
 /obj/machinery/hive/proc/move_parts_to(atom/destination)
 	for_no_type_check(var/obj/item/part, component_parts)
 		part.forceMove(destination)
@@ -384,10 +388,9 @@
 
 	. = list()
 	if(isnotnull(cell))
-		var/seconds = round(cell.maxcharge / HIVE_CELL_USE * 2) // Machinery processes every two seconds.
 		. += list(alist(
 			"name" = capitalize(cell.name),
-			"effect" = "Lasts [seconds < 60 ? "[seconds] second\s" : "[round(seconds / 60, 0.1)] minute\s"] without power"
+			"effect" = "Lasts [get_seconds_or_minutes_text(cell.maxcharge / HIVE_CELL_USE * HIVE_PROCESS_TIME)] without power"
 		))
 	for(var/part_type in part_types)
 		var/obj/item/stock_part/part = locate(part_type) in component_parts

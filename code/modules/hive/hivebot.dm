@@ -15,10 +15,12 @@
 	health = 80
 
 	is_shell = TRUE
+	shell_noun = "hivebot"
 	lawupdate = FALSE
 	scrambledcodes = TRUE
 
 	default_law_type = /datum/ai_laws/hive
+	on_station_network = FALSE
 	starting_model_type = /obj/item/robot_model/hivebot
 
 	var/datum/hive/hive = null
@@ -33,14 +35,12 @@
 	verbs.Remove(/mob/living/silicon/robot/verb/namepick)
 
 /mob/living/silicon/robot/hivebot/Destroy()
-	shell_controller?.return_from_shell("The connection to your hivebot has been lost!")
 	hive?.lose_hivebot(src)
 	cancel_override()
-	overridden_thing = null
+	stop_using_override()
 	return ..()
 
 /mob/living/silicon/robot/hivebot/death(gibbed)
-	shell_controller?.return_from_shell("The connection to your hivebot has been lost!")
 	hive?.lose_hivebot(src)
 	cancel_override()
 	stop_using_override()
@@ -91,10 +91,7 @@
 
 // Our models are built in, so we go back to the one that we were made with.
 /mob/living/silicon/robot/hivebot/reset_model()
-	uneq_all()
-	QDEL_NULL(model)
-	status_flags |= CANPUSH
-	transform_to_model(starting_model_type)
+	return ..(starting_model_type)
 
 /*
  * Control
@@ -132,31 +129,6 @@
 	lawsync()
 	to_chat(who, "<b>Obey these laws:</b>")
 	laws.show_laws(who)
-
-/*
- * Like our mainframe, we aren't part of the station's network.
- */
-/mob/living/silicon/robot/hivebot/add_silicon_verbs()
-	. = ..()
-	verbs.Remove(
-		/mob/living/silicon/verb/show_station_manifest,
-		/mob/living/silicon/verb/set_sensor_augmentation
-	)
-
-/mob/living/silicon/robot/hivebot/binarycheck()
-	return FALSE
-
-/mob/living/silicon/robot/hivebot/triggerAlarm(class, area/A, list/cameralist, source)
-	return
-
-/mob/living/silicon/robot/hivebot/cancelAlarm(class, area/A, source)
-	return FALSE
-
-/mob/living/silicon/robot/hivebot/show_emergency_shuttle_eta()
-	return
-
-/mob/living/silicon/robot/hivebot/show_malf_ai()
-	return
 
 /mob/living/silicon/robot/hivebot/setup_PDA()
 	return

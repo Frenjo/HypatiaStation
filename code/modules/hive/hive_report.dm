@@ -36,14 +36,16 @@ GLOBAL_GLOBL_LIST_NEW(datum/hive/awakened_hives)
 		last_body = null
 	remove_hivebot(hivebot)
 
-// Returns where something is, as roughly as the station can tell.
-/datum/hive/proc/get_rough_place(atom/thing)
+/datum/hive/proc/is_on_station(atom/thing)
 	var/turf/place = GET_TURF(thing)
-	return isnotnull(place) && isstationlevel(place.z) ? station_name() : "the asteroid"
+	return isnotnull(place) && isstationlevel(place.z)
+
+// These return where something is, as roughly as the station can tell.
+/datum/hive/proc/get_rough_place(atom/thing)
+	return is_on_station(thing) ? station_name() : "the asteroid"
 
 /datum/hive/proc/get_rough_location(atom/thing)
-	var/place = get_rough_place(thing)
-	return place == "the asteroid" ? "on [place]" : "aboard [place]"
+	return "[is_on_station(thing) ? "aboard" : "on"] [get_rough_place(thing)]"
 
 /datum/hive/proc/get_report()
 	var/list/lines = list("<FONT size = 2><B>A hive awoke [awakened_place]:</B></FONT>")

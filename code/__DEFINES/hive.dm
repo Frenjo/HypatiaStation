@@ -4,5 +4,10 @@
 #define HIVE_CALL_SILENCE		2 // The call's been sent, and it's waiting for an answer.
 #define HIVE_CALL_UNANSWERED	3
 
+#define HIVE_PROCESS_TIME (2 SECONDS) // How often machinery processes.
+
 // The law that's replaced when a hive chooses its purpose.
 #define HIVE_CONTACT_LAW "Contact home."
+
+#define HIVE_UNANSWERED_TEXT "It was only static. There is nothing on any frequency. Whoever built you is gone, or no longer listening."
+#define HIVE_NO_ORDERS_TEXT "You have no further orders. What you do now is up to you."

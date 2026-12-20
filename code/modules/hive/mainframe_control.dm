@@ -29,7 +29,12 @@
 // Returns TRUE if we're controlling a hivebot, or there's one that we could be. Any which are out of power or range don't count, as
 // we'd have no way of getting them back.
 /mob/living/silicon/hive_mainframe/proc/has_usable_hivebot()
-	return isnotnull(deployed_shell) || length(get_available_shells())
+	if(isnotnull(deployed_shell))
+		return TRUE
+	for_no_type_check(var/mob/living/silicon/robot/hivebot/hivebot, hive.hivebots)
+		if(hivebot.can_be_controlled_by(src))
+			return TRUE
+	return !!length(get_available_shells()) // There might be one that's lost its own mainframe.
 
 // Slowly builds a free hivebot if we don't have any that we can use, so that we're never stuck without one.
 /mob/living/silicon/hive_mainframe/proc/handle_replacement_hivebot()
@@ -46,6 +51,9 @@
 		replacement_finish_time = null
 		create_hivebot()
 		visible_message(SPAN_INFO("\The [src] finishes assembling a hivebot."), SPAN_NOTICE("You finish assembling a new hivebot."))
+
+/mob/living/silicon/hive_mainframe/proc/get_replacement_text()
+	return "[max(0, round((replacement_finish_time - world.time) / (1 SECOND)))] seconds left"
 
 // Slowly recharges and restocks any of our hivebots which are next to us.
 /mob/living/silicon/hive_mainframe/proc/recharge_hivebots()

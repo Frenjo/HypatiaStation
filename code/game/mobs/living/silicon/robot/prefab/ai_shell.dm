@@ -17,7 +17,6 @@
 		to_chat(ai.get_active_body(), SPAN_NOTICE("NOTICE - New shell detected: [name]."))
 
 /mob/living/silicon/robot/ai_shell/Destroy()
-	shell_controller?.return_from_shell("The connection to your shell has been lost!")
 	var/turf/location = GET_TURF(src)
 	if(isnotnull(location))
 		shell_interface?.forceMove(location)

@@ -216,12 +216,14 @@
 /obj/machinery/camera/proc/triggerCameraAlarm()
 	alarm_on = TRUE
 	for(var/mob/living/silicon/S in GLOBL.mob_list)
-		S.triggerAlarm("Camera", GET_AREA(src), list(src), src)
+		if(S.on_station_network)
+			S.triggerAlarm("Camera", GET_AREA(src), list(src), src)
 
 /obj/machinery/camera/proc/cancelCameraAlarm()
 	alarm_on = FALSE
 	for(var/mob/living/silicon/S in GLOBL.mob_list)
-		S.cancelAlarm("Camera", GET_AREA(src), src)
+		if(S.on_station_network)
+			S.cancelAlarm("Camera", GET_AREA(src), src)
 
 /obj/machinery/camera/proc/can_use()
 	if(!status)

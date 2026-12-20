@@ -42,13 +42,13 @@
 	transform_to_model(models[input_model])
 
 // Returns us to the default model, so that another one can be chosen.
-/mob/living/silicon/robot/proc/reset_model()
+/mob/living/silicon/robot/proc/reset_model(model_type = /obj/item/robot_model/default)
 	uneq_all()
 	for(var/camera_network in model.camera_networks)
 		camera?.network.Remove(camera_network)
 	QDEL_NULL(model)
 	status_flags |= CANPUSH
-	transform_to_model(/obj/item/robot_model/default)
+	transform_to_model(model_type)
 
 /mob/living/silicon/robot/proc/transform_to_model(model_path)
 	model = new model_path(src)

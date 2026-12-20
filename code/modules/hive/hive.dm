@@ -49,22 +49,20 @@
 
 /datum/hive/proc/remove_hivebot(mob/living/silicon/robot/hivebot/hivebot)
 	hivebots.Remove(hivebot)
-	if(hivebot.hive == src)
-		hivebot.hive = null
-		update_radio(hivebot)
+	hivebot.hive = null
+	update_radio(hivebot)
+	if(mainframe?.picked_hivebot == hivebot)
+		mainframe.picked_hivebot = null
 
-// Adds a structure to this hive, and removes it from any other.
 /datum/hive/proc/add_structure(obj/machinery/hive/structure)
-	if(structure.hive == src)
-		return
-	structure.hive?.remove_structure(structure)
 	structure.hive = src
 	structures.Add(structure)
 
 /datum/hive/proc/remove_structure(obj/machinery/hive/structure)
 	structures.Remove(structure)
-	if(structure.hive == src)
-		structure.hive = null
+	structure.hive = null
+	if(mainframe?.picked_structure == structure)
+		mainframe.picked_structure = null
 
 // Returns one of our structures, or null if we haven't built any of that type.
 /datum/hive/proc/get_structure(structure_type)
@@ -122,8 +120,10 @@
 	var/turf/place = GET_TURF(thing)
 	if(isnull(mainframe_turf) || isnull(place))
 		return FALSE
+	if(mainframe_turf.z == place.z)
+		return TRUE
 	var/obj/machinery/hive/relay/relay = get_online_relay()
-	return mainframe_turf.z == place.z || relay?.can_reach_level(place.z)
+	return relay?.can_reach_level(place.z)
 
 // Returns the closest hivebot that nobody's using, or null if there aren't any.
 /datum/hive/proc/get_nearest_empty_hivebot(atom/location)

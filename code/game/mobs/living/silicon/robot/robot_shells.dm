@@ -5,6 +5,7 @@
  */
 /mob/living/silicon/robot
 	var/is_shell = FALSE // Whether we can be remotely controlled.
+	var/shell_noun = "shell" // What our controller calls us.
 	var/mob/living/silicon/shell_controller = null // Who's currently controlling us.
 
 // Returns TRUE if we're a shell which nobody's using.
@@ -48,7 +49,7 @@
 /mob/living/silicon/robot/proc/reset_shell_owner()
 	if(!is_shell)
 		return
-	shell_controller?.return_from_shell("The connection to your shell has been severed!")
+	shell_controller?.return_from_shell("The connection to your [shell_noun] has been severed!")
 	connected_ai?.connected_robots.Remove(src)
 	connected_ai = null
 

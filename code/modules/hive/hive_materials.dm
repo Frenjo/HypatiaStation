@@ -142,18 +142,30 @@
 	report_outsider(user, SPAN_NOTICE("[user] has added [description] to \the [store]."))
 	return TRUE
 
+// Returns what anything that we make comes out of, or null if there's nothing left.
+/datum/hive/proc/get_dispenser()
+	RETURN_TYPE(/atom/movable)
+
+	return get_working_silo() || mainframe
+
+// Creates something next to our dispenser, which is given the provided argument. Returns the new item.
+/datum/hive/proc/dispense(item_type, argument)
+	RETURN_TYPE(/obj/item)
+
+	var/atom/movable/source = get_dispenser()
+	. = new item_type(get_open_turf_beside(source), argument)
+	source.visible_message(SPAN_INFO("\The [source] dispenses \a [.]."))
+
 // Makes a kit, which a hivebot can unpack into a structure. Returns the kit, or null if we can't make it.
 /datum/hive/proc/make_kit(obj/machinery/hive/structure_type)
 	RETURN_TYPE(/obj/item/hive_kit)
 
-	var/atom/movable/source = get_working_silo() || mainframe
-	if(isnull(source) || !can_make_structure(structure_type) || !can_have_more(structure_type))
+	if(isnull(get_dispenser()) || !can_make_structure(structure_type) || !can_have_more(structure_type))
 		return null
 	var/alist/cost = get_kit_cost(structure_type)
 	if(!use_materials(cost))
 		return null
-	. = new /obj/item/hive_kit(get_open_turf_beside(source), structure_type)
-	source.visible_message(SPAN_INFO("\The [source] dispenses \a [.]."))
+	return dispense(/obj/item/hive_kit, structure_type)
 
 // Returns what a structure's kit costs.
 /datum/hive/proc/get_kit_cost(structure_type)

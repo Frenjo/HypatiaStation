@@ -22,6 +22,7 @@
 	see_invisible = SEE_INVISIBLE_LEVEL_TWO
 
 	default_law_type = /datum/ai_laws/hive
+	on_station_network = FALSE
 	hud_type = /datum/hud/hive_mainframe
 
 	var/datum/hive/hive = null
@@ -75,21 +76,13 @@
 	show_laws()
 	rename_self("hive mainframe", TRUE)
 
-// These use the station's own records, which we don't have.
-/mob/living/silicon/hive_mainframe/add_silicon_verbs()
-	. = ..()
-	verbs.Remove(
-		/mob/living/silicon/verb/show_station_manifest,
-		/mob/living/silicon/verb/set_sensor_augmentation
-	)
-
 /mob/living/silicon/hive_mainframe/Stat()
 	. = ..()
 	if(client.statpanel != PANEL_STATUS)
 		return
 	show_materials()
 	if(isnotnull(replacement_finish_time))
-		stat("Assembling Hivebot", "[max(0, round((replacement_finish_time - world.time) / (1 SECOND)))] seconds left")
+		stat("Assembling Hivebot", get_replacement_text())
 
 // Returns TRUE if we have a player, even if they've disconnected or are controlling a shell.
 /mob/living/silicon/hive_mainframe/proc/is_awake()
@@ -108,25 +101,13 @@
 	laws.show_laws(who)
 
 /*
- * We aren't part of the station's network, so we don't get any of the things that its own silicons do.
+ * We don't have any access to the station.
  */
 /mob/living/silicon/hive_mainframe/can_access(atom/movable/thing)
 	return FALSE
 
 /mob/living/silicon/hive_mainframe/can_control_airlock(obj/machinery/door/airlock/airlock)
 	return FALSE
-
-/mob/living/silicon/hive_mainframe/binarycheck()
-	return FALSE
-
-/mob/living/silicon/hive_mainframe/triggerAlarm(class, area/A, list/cameralist, source)
-	return
-
-/mob/living/silicon/hive_mainframe/cancelAlarm(class, area/A, source)
-	return FALSE
-
-/mob/living/silicon/hive_mainframe/show_emergency_shuttle_eta()
-	return
 
 /mob/living/silicon/hive_mainframe/emp_act(severity)
 	return_from_shell("Your connection to your hivebot has been lost due to electromagnetic interference!")

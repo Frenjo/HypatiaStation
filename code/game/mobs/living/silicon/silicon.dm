@@ -16,6 +16,8 @@
 
 	var/custom_sprite = FALSE // Whether we're using a sprite from config/custom_sprites.txt.
 
+	var/on_station_network = TRUE // Whether we get the station's alarms, records and shuttle times, and can use robot talk.
+
 	var/mob/living/silicon/robot/deployed_shell = null // The shell that our player is remotely controlling, if any.
 
 	var/sensor_mode = 0 //Determines the current HUD.
@@ -58,12 +60,14 @@
 /mob/living/silicon/proc/has_player()
 	return isnotnull(get_active_body().client)
 
-// Returns every silicon which has a player, including those whose player is controlling a shell.
+// Returns every silicon on the station's network which has a player, including those whose player is controlling a shell.
 /proc/get_player_silicons()
 	RETURN_TYPE(/list/mob/living/silicon)
 
 	. = list()
 	for(var/mob/living/silicon/player in GLOBL.player_list)
+		if(!player.on_station_network)
+			continue
 		var/mob/living/silicon/robot/shell = player
 		if(istype(shell) && isnotnull(shell.shell_controller))
 			. += shell.shell_controller // This is the player's own body.
@@ -182,9 +186,11 @@
 	statpanel(PANEL_STATUS)
 	if(client.statpanel == PANEL_STATUS)
 		show_station_time()
-		show_emergency_shuttle_eta()
+		if(on_station_network)
+			show_emergency_shuttle_eta()
 		show_system_integrity()
-		show_malf_ai()
+		if(on_station_network)
+			show_malf_ai()
 
 //Silicon mob language procs
 /mob/living/silicon/can_speak(decl/language/speaking)
@@ -212,7 +218,7 @@
 	SHOW_BROWSER(src, dat, "window=checklanguage")
 
 /mob/living/silicon/binarycheck()
-	return 1
+	return on_station_network
 
 /proc/islinked(mob/living/silicon/robot/bot, mob/living/silicon/ai/ai)
 	if(!istype(bot) || !istype(ai))

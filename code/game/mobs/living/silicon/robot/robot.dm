@@ -63,6 +63,7 @@
 //If there's an MMI in the robot, have it ejected when the mob goes away. --NEO
 //Improved /N
 /mob/living/silicon/robot/Destroy()
+	shell_controller?.return_from_shell("The connection to your [shell_noun] has been lost!")
 	if(isnotnull(mmi) && isnotnull(mind)) // Safety for when a cyborg gets dust()ed. Or there is no MMI inside.
 		var/turf/T = GET_TURF(src) // To hopefully prevent run time errors.
 		if(isnotnull(T))
