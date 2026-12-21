@@ -1,6 +1,15 @@
 /obj/machinery/door/airlock/external
 	name = "External Airlock"
-	icon = 'icons/obj/doors/exterior.dmi'
+	icon = 'icons/obj/doors/station/external_base.dmi'
+	door_colour = "#cc3331"
+	trim_colour = "#da9205"
+	stripe_base = null
+	symbol_state = "symbol_airlock"
+	symbol_colour = "#cb5454"
+	overlays_file = 'icons/obj/doors/station/external_overlays.dmi'
+	deny_light_colour = "#fb6f00"
+	bolts_light_colour = "#fb6f00"
+	has_control_light = FALSE
 	assembly_type = /obj/structure/door_assembly/door_assembly_ext
 
 /obj/machinery/door/airlock/vault

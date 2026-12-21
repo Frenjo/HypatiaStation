@@ -63,6 +63,13 @@
 	var/symbol_colour = null
 	var/overlays_file = 'icons/obj/doors/station/door_overlays.dmi'
 
+	// A layered airlock's lights are colourless sprites, tinted these colours.
+	var/opening_light_colour = "#45ff24"
+	var/deny_light_colour = "#ff2600"
+	var/bolts_light_colour = "#ff2600"
+	var/emergency_light_colour = "#ffbe1b"
+	var/has_control_light = TRUE // If TRUE, the control box on the door lights up too.
+
 	var/sound_path = 'sound/machines/airlock.ogg'
 	var/sound_volume = 30
 	var/additional_sound_path = null
@@ -216,23 +223,29 @@
 
 	if(!arePowerSystemsOn())
 		return
+	if(state == AIRLOCK_STATE_SPARK)
+		add_overlay(get_airlock_overlay("sparks"))
+		return
+	if(!lights)
+		return
 	switch(state)
 		if(AIRLOCK_STATE_CLOSED)
-			if(lights && has_emergency_access())
-				add_overlay(get_airlock_overlay(locked ? "lights_maint_bolts" : "lights_maint"))
-			else if(lights && locked)
-				add_overlay(get_airlock_overlay("lights_bolts"))
+			if(has_emergency_access())
+				add_overlay(get_airlock_overlay("lights_blink", emergency_light_colour))
+				if(locked)
+					add_overlay(get_airlock_overlay("lights_blink_between", bolts_light_colour))
+			else if(locked)
+				add_overlay(get_airlock_overlay("lights_closed", bolts_light_colour))
 		if(AIRLOCK_STATE_DENY)
-			if(lights)
-				add_overlay(get_airlock_overlay(has_emergency_access() ? "lights_maint_deny" : "lights_deny"))
-		if(AIRLOCK_STATE_SPARK)
-			add_overlay(get_airlock_overlay("sparks"))
-		if(AIRLOCK_STATE_OPENING)
-			if(lights)
-				add_overlay(get_airlock_overlay("lights_opening"))
-		if(AIRLOCK_STATE_CLOSING)
-			if(lights)
-				add_overlay(get_airlock_overlay("lights_closing"))
+			add_overlay(get_airlock_overlay("lights_deny", deny_light_colour))
+			if(has_emergency_access())
+				add_overlay(get_airlock_overlay("lights_deny_between", emergency_light_colour))
+			if(has_control_light)
+				add_overlay(get_airlock_overlay("control_deny", deny_light_colour))
+		if(AIRLOCK_STATE_OPENING, AIRLOCK_STATE_CLOSING)
+			add_overlay(get_airlock_overlay("lights_[suffix]", opening_light_colour))
+			if(has_control_light)
+				add_overlay(get_airlock_overlay("control_[suffix]", opening_light_colour))
 
 // Returns TRUE if the airlock is open to everyone during an emergency, which its lights show.
 /obj/machinery/door/airlock/proc/has_emergency_access()
