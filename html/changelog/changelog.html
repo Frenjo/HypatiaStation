@@ -119,6 +119,38 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='bugfix'>Fixed RCDs building walls over open space instead of floors.</li>
 		<li class='bugfix'>Fixed RCDs not saying anything when they're out of matter, or when a cyborg is out of power.</li>
 		<li class='bugfix'>Fixed RCDs finishing what they were building after a malfunctioning AI had disabled them.</li>
+		<li class='rscadd'>Added the groundwork for playable hivebots, which only admins can spawn for now.</li>
+		<li class='imageadd'>Added new hivebot sprites, edited from ones by Constellado and from Pentest.</li>
+		<li class='rscadd'>Added AI shells, which are robots that an AI can remotely control. They're built by using a remote shell interface from the robotic fabricator instead of an MMI, and servers have to enable them in the config.</li>
+		<li class='rscadd'>Added buttons for AIs to take control of a shell, and to return to their core.</li>
+		<li class='tweak'>Replaced the cyborg module panel with an inventory, which is opened by clicking on the model icon.</li>
+		<li class='tweak'>Maintenance drones now always start with their own laws, instead of being linked to an AI and copying its laws.</li>
+		<li class='bugfix'>Fixed cyborg module slots getting stuck after using up a stack, rechargers not replacing it, and modules sometimes not being selectable when none were selected.</li>
+		<li class='bugfix'>Fixed mining cyborgs' ore satchels not picking up ore from the ground, and janitor cyborgs not cleaning the floor as they move.</li>
+		<li class='bugfix'>Fixed cyborgs not being hurt by melee weapons or affected by flashes, and becoming immune to stuns and flashes after their model is reset.</li>
+		<li class='bugfix'>Fixed cyborgs' cameras only working while they're dead or have their camera wire cut.</li>
+		<li class='bugfix'>Fixed cyborgs still getting law changes from their AI after their law wire is cut.</li>
+		<li class='bugfix'>Fixed cyborgs still being treated as dead, and missing commands such as Show Laws, after using an emergency restart module on them.</li>
+		<li class='bugfix'>Fixed replacement cyborg components and power cells not working until they're repaired, and the Self Diagnosis report still showing when the diagnosis unit is broken.</li>
+		<li class='bugfix'>Fixed the messages about a missing cell and missing wires being swapped when building a cyborg.</li>
+		<li class='bugfix'>Fixed the combat model being offered to every cyborg after one had been allowed to use it, or not being offered at all.</li>
+		<li class='bugfix'>Fixed the scrambled equipment module, and hacking a cyborg from the robotics console, not unlocking its hidden modules.</li>
+		<li class='bugfix'>Fixed the robotics console not being able to destroy cyborgs without a mind, such as unused AI shells.</li>
+		<li class='bugfix'>Fixed syndicate cyborgs being told that the station's AI is their master.</li>
+		<li class='bugfix'>Fixed new cyborgs all being linked to the same AI when there's more than one, and AIs still being treated as having cyborgs which have been emagged, disconnected or moved to another AI.</li>
+		<li class='bugfix'>Fixed AIs never being told about new cyborgs, or when their cyborgs change model or name.</li>
+		<li class='bugfix'>Fixed new AIs being told the wrong key for Robot Talk, the names in it not being trackable by AIs, and people nearby not hearing the beeping.</li>
+		<li class='bugfix'>Fixed cyborgs, AIs and pAIs speaking out loud in another language being understood by everybody.</li>
+		<li class='bugfix'>Fixed the State Laws window not opening for AIs and cyborgs the first time that it was used, or at all if they had a law zero.</li>
+		<li class='bugfix'>Fixed alarm summaries showing the wrong number of alarms, and the AI's alerts window opening again on every alarm after it's been closed.</li>
+		<li class='bugfix'>Fixed ion storms not affecting every AI if one of them had no mind.</li>
+		<li class='bugfix'>Fixed the malfunctioning AI's turret upgrade not doing anything.</li>
+		<li class='bugfix'>Fixed several problems once every communications console has been destroyed, including AIs not being able to die and the emergency shuttle not being called automatically.</li>
+		<li class='bugfix'>Fixed maintenance drones staying dead after being rebooted, and 'Never for this round' not doing anything when asked to play one.</li>
+		<li class='bugfix'>Fixed drones losing recycled materials after using up a stack of sheets.</li>
+		<li class='bugfix'>Fixed drones' health display sometimes showing the wrong amount of damage.</li>
+		<li class='bugfix'>Fixed the buttons in the control windows of station bots, such as Medibots and MULEbots.</li>
+		<li class='bugfix'>Fixed not being able to undress monkeys and disconnected people.</li>
 	</ul>
 </div>
 
