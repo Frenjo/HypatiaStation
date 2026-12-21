@@ -8,6 +8,10 @@
 	var/stored_charge = 0
 	var/effect_id = ""
 
+/obj/item/anobattery/Destroy()
+	QDEL_NULL(battery_effect)
+	return ..()
+
 /obj/item/anobattery/proc/UpdateSprite()
 	var/p = (stored_charge/capacity) * 100
 	p = min(p, 100)
@@ -61,9 +65,9 @@
 			dat += "Cooldown in progress, please wait.<br>"
 		else if(activated)
 			if(timing)
-				dat += "Device active.<br>"
-			else
 				dat += "Device active in timed mode.<br>"
+			else
+				dat += "Device active.<br>"
 
 		dat += "[inserted_battery] inserted, anomaly ID: [inserted_battery.battery_effect.artifact_id ? inserted_battery.battery_effect.artifact_id : "NA"]<BR>"
 		dat += "<b>Total Power:</b> [inserted_battery.stored_charge]/[inserted_battery.capacity]<BR><BR>"
@@ -134,12 +138,14 @@
 				if(time <= 0)
 					shutdown_emission()
 		else
-			shutdown()
+			shutdown_emission()
 
 /obj/item/anodevice/proc/shutdown_emission()
 	if(activated)
 		activated = 0
-		timing = 0
+		if(timing)
+			timing = 0
+			time = archived_time // Puts the timer back to what it was set to.
 		var/viewing = viewers(GET_TURF(src))
 		visible_message(
 			SPAN_INFO("[icon2html(src, viewing)] [src] buzzes."),
@@ -148,11 +154,15 @@
 
 		cooldown = archived_time / 2
 
-		if(inserted_battery.battery_effect.activated)
+		if(inserted_battery?.battery_effect?.activated)
 			inserted_battery.battery_effect.ToggleActivate(1)
 
 /obj/item/anodevice/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
+	if(isnull(inserted_battery)) // Everything here needs one, but an old window can still have the links.
+		updateDialog()
+		return
+
 	if(topic.has("neg_changetime_max"))
 		time += -100
 		if(time > inserted_battery.capacity)
@@ -177,15 +187,15 @@
 			time = inserted_battery.capacity
 		else if(time < 0)
 			time = 0
-	if(topic.has("startup"))
+	if(topic.has("startup") && !activated && !cooldown)
 		activated = 1
+		if(topic.has("starttimer"))
+			timing = 1
+			archived_time = time
 		if(!inserted_battery.battery_effect.activated)
 			inserted_battery.battery_effect.ToggleActivate(1)
 	if(topic.has("shutdown"))
-		activated = 0
-	if(topic.has("starttimer"))
-		timing = 1
-		archived_time = time
+		shutdown_emission()
 	if(topic.has("ejectbattery"))
 		shutdown_emission()
 		inserted_battery.forceMove(GET_TURF(src))

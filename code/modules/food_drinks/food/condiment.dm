@@ -54,9 +54,6 @@
 		return 1
 	return 0
 
-/obj/item/reagent_holder/food/condiment/attackby(obj/item/I, mob/user)
-		return
-
 /obj/item/reagent_holder/food/condiment/afterattack(obj/target, mob/user, flag)
 	if(istype(target, /obj/structure/reagent_dispenser)) //A dispenser. Transfer FROM it TO us.
 		if(!target.reagents.total_volume)

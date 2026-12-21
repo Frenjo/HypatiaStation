@@ -5,7 +5,7 @@
 Putting cells, disks, beakers, AIs and pAIs into the suit.
 */
 
-/obj/item/clothing/suit/space/ninja/attackby(obj/item/I, mob/user)
+/obj/item/clothing/suit/space/ninja/attack_by(obj/item/I, mob/user)
 	if(user != affecting) // Only the wearer can put things into the suit.
 		return ..()
 

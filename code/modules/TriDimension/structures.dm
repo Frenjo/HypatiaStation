@@ -29,8 +29,8 @@
 /obj/structure/multiz/ladder/attack_paw(mob/M)
 	return attack_hand(M)
 
-/obj/structure/multiz/ladder/attackby(obj/item/C, mob/user)
-	..(C, user)
+/obj/structure/multiz/ladder/attack_by(obj/item/C, mob/user)
+	. = ..()
 // construction commented out for balance concerns
 /*	if (!target && istype(C, /obj/item/stack/rods))
 		var/turf/controllerlocation = locate(1, 1, z)
@@ -95,8 +95,7 @@
 	else
 		src.attack_hand(user)
 		return*/
-	src.attack_hand(user)
-	return
+	attack_hand(user)
 
 /obj/structure/multiz/ladder/attack_hand(mob/M)
 	if(!target || !isturf(target.loc))

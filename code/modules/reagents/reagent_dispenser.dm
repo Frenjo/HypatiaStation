@@ -10,9 +10,6 @@
 	var/amount_per_transfer_from_this = 10
 	var/possible_transfer_amounts = list(10, 25, 50, 100)
 
-/obj/structure/reagent_dispenser/attackby(obj/item/W, mob/user)
-	return
-
 /obj/structure/reagent_dispenser/initialise()
 	. = ..()
 	create_reagents(1000)
@@ -113,42 +110,48 @@
 			rig = null
 			overlays = list()
 
-/obj/structure/reagent_dispenser/fueltank/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
+/obj/structure/reagent_dispenser/fueltank/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
 		user.visible_message(
 			"[user] wrenches [src]'s faucet [modded ? "closed" : "open"].",
 			"You wrench [src]'s faucet [modded ? "closed" : "open"]."
 		)
-		modded = modded ? 0 : 1
+		modded = !modded
 		if(modded)
 			leak_fuel(amount_per_transfer_from_this)
-	if(istype(W, /obj/item/assembly_holder))
-		if(rig)
+		return TRUE
+
+	return ..()
+
+/obj/structure/reagent_dispenser/fueltank/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/assembly_holder))
+		if(isnotnull(rig))
 			to_chat(user, SPAN_WARNING("There is another device in the way."))
-			return ..()
+			return TRUE
 		user.visible_message(
-			"[user] begins rigging [W] to \the [src].",
-			"You begin rigging [W] to \the [src]."
+			"[user] begins rigging [I] to \the [src].",
+			"You begin rigging [I] to \the [src]."
 		)
-		if(do_after(user, 20))
+		if(do_after(user, 2 SECONDS) && isnull(rig))
 			user.visible_message(
-				SPAN_INFO("[user] rigs [W] to \the [src]."),
-				SPAN_INFO("You rig [W] to \the [src].")
+				SPAN_INFO("[user] rigs [I] to \the [src]."),
+				SPAN_INFO("You rig [I] to \the [src].")
 			)
 
-			var/obj/item/assembly_holder/H = W
+			var/obj/item/assembly_holder/H = I
 			if(istype(H.a_left, /obj/item/assembly/igniter) || istype(H.a_right, /obj/item/assembly/igniter))
 				message_admins("[key_name_admin(user)] rigged fueltank at ([loc.x],[loc.y],[loc.z]) for explosion.")
 				log_game("[key_name(user)] rigged fueltank at ([loc.x],[loc.y],[loc.z]) for explosion.")
 
-			rig = W
+			rig = I
 			user.drop_item()
-			W.forceMove(src)
+			I.forceMove(src)
 
-			var/icon/test = getFlatIcon(W)
+			var/icon/test = getFlatIcon(I)
 			test.Shift(NORTH, 1)
 			test.Shift(EAST, 6)
 			add_overlay(test)
+		return TRUE
 
 	return ..()
 

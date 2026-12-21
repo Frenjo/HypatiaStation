@@ -32,47 +32,53 @@
 		icon_state = "biogen-work"
 	return
 
-/obj/machinery/biogenerator/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/reagent_holder/glass))
-		if(beaker)
+/obj/machinery/biogenerator/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/glass))
+		if(isnotnull(beaker))
 			to_chat(user, SPAN_WARNING("The biogenerator is already loaded."))
-		else
-			user.before_take_item(O)
-			O.forceMove(src)
-			beaker = O
-			updateUsrDialog()
-	else if(processing)
+			return TRUE
+		user.before_take_item(I)
+		I.forceMove(src)
+		beaker = I
+		updateUsrDialog()
+		update_icon()
+		return TRUE
+
+	if(processing)
 		to_chat(user, SPAN_WARNING("The biogenerator is currently processing."))
-	else if(istype(O, /obj/item/bag/plants))
+		return TRUE
+
+	if(istype(I, /obj/item/bag/plants))
 		var/i = 0
 		for(var/obj/item/reagent_holder/food/snacks/grown/G in contents)
 			i++
 		if(i >= 10)
 			to_chat(user, SPAN_WARNING("The biogenerator is already full! Activate it."))
-		else
-			for(var/obj/item/reagent_holder/food/snacks/grown/G in O.contents)
-				G.forceMove(src)
-				i++
-				if(i >= 10)
-					to_chat(user, SPAN_INFO("You fill the biogenerator to its capacity."))
-					break
-			if(i < 10)
-				to_chat(user, SPAN_INFO("You empty the plant bag into the biogenerator."))
+			return TRUE
+		for(var/obj/item/reagent_holder/food/snacks/grown/G in I.contents)
+			G.forceMove(src)
+			i++
+			if(i >= 10)
+				to_chat(user, SPAN_INFO("You fill the biogenerator to its capacity."))
+				break
+		if(i < 10)
+			to_chat(user, SPAN_INFO("You empty the plant bag into the biogenerator."))
+		return TRUE
 
-	else if(!istype(O, /obj/item/reagent_holder/food/snacks/grown))
-		to_chat(user, SPAN_WARNING("You cannot put this in [src.name]."))
-	else
+	if(istype(I, /obj/item/reagent_holder/food/snacks/grown))
 		var/i = 0
 		for(var/obj/item/reagent_holder/food/snacks/grown/G in contents)
 			i++
 		if(i >= 10)
 			to_chat(user, SPAN_WARNING("The biogenerator is full! Activate it."))
-		else
-			user.before_take_item(O)
-			O.forceMove(src)
-			to_chat(user, SPAN_INFO("You put [O.name] in [src.name]."))
-	update_icon()
-	return
+			return TRUE
+		user.before_take_item(I)
+		I.forceMove(src)
+		to_chat(user, SPAN_INFO("You put [I.name] in [name]."))
+		return TRUE
+
+	to_chat(user, SPAN_WARNING("You cannot put this in [name]."))
+	return ..()
 
 /obj/machinery/biogenerator/interact(mob/user)
 	if(stat & BROKEN)

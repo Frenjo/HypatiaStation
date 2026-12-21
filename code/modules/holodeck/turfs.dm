@@ -3,8 +3,16 @@
 /turf/open/floor/holo
 	thermal_conductivity = 0
 
-/turf/open/floor/holo/attackby(obj/item/W, mob/user)
-	return	// HOLOFLOOR DOES NOT GIVE A FUCK
+// HOLOFLOOR DOES NOT GIVE A FUCK
+/turf/open/floor/holo/attack_tool(obj/item/tool, mob/user)
+	SHOULD_CALL_PARENT(FALSE)
+
+	return FALSE
+
+/turf/open/floor/holo/attack_by(obj/item/I, mob/user)
+	SHOULD_CALL_PARENT(FALSE)
+
+	return FALSE
 
 /turf/open/floor/holo/burnmix
 	name = "burn-mix floor"

@@ -43,62 +43,73 @@
 		..()
 		return
 
-/obj/machinery/apiary/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/queen_bee))
-		if(health > 0)
-			to_chat(user, SPAN_WARNING("There is already a queen in \the [src]."))
-		else
-			health = 10
-			nutrilevel += 10
-			user.drop_item()
-			qdel(O)
-			to_chat(user, SPAN_INFO("You carefully insert the queen into \the [src], she gets busy making a hive."))
-			bees_in_hive = 0
-	else if(istype(O, /obj/item/beezeez))
-		beezeez += 100
-		nutrilevel += 10
-		user.drop_item()
-		if(health > 0)
-			to_chat(user, SPAN_INFO("You insert \the [O] into \the [src]. A relaxed humming appears to pick up."))
-		else
-			to_chat(user, SPAN_INFO("You insert \the [O] into \the [src]. Now it just needs some bees."))
-		qdel(O)
-	else if(istype(O, /obj/item/minihoe))
+/obj/machinery/apiary/attack_tool(obj/item/tool, mob/user)
+	if(istype(tool, /obj/item/minihoe))
 		if(health > 0)
 			to_chat(user, SPAN_DANGER("You begin to dislodge the apiary from the tray, the bees don't like that."))
 			angry_swarm(user)
 		else
 			to_chat(user, SPAN_INFO("You begin to dislodge the dead apiary from the tray."))
-		if(do_after(user, 50))
-			new hydrotray_type(src.loc)
-			new /obj/item/apiary(src.loc)
+		if(do_after(user, 5 SECONDS) && !GC_DESTROYED(src))
+			new hydrotray_type(loc)
+			new /obj/item/apiary(loc)
 			to_chat(user, SPAN_WARNING("You dislodge the apiary from the tray."))
 			qdel(src)
-	else if(istype(O, /obj/item/bee_net))
-		var/obj/item/bee_net/N = O
+		return TRUE
+
+	return ..()
+
+/obj/machinery/apiary/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/queen_bee))
+		if(health > 0)
+			to_chat(user, SPAN_WARNING("There is already a queen in \the [src]."))
+			return TRUE
+		health = 10
+		nutrilevel += 10
+		user.drop_item()
+		qdel(I)
+		to_chat(user, SPAN_INFO("You carefully insert the queen into \the [src], she gets busy making a hive."))
+		bees_in_hive = 0
+		return TRUE
+
+	if(istype(I, /obj/item/beezeez))
+		beezeez += 100
+		nutrilevel += 10
+		user.drop_item()
+		if(health > 0)
+			to_chat(user, SPAN_INFO("You insert \the [I] into \the [src]. A relaxed humming appears to pick up."))
+		else
+			to_chat(user, SPAN_INFO("You insert \the [I] into \the [src]. Now it just needs some bees."))
+		qdel(I)
+		return TRUE
+
+	if(istype(I, /obj/item/bee_net))
+		var/obj/item/bee_net/N = I
 		if(N.caught_bees > 0)
 			to_chat(user, SPAN_INFO("You empty the bees into the apiary."))
 			bees_in_hive += N.caught_bees
 			N.caught_bees = 0
 		else
 			to_chat(user, SPAN_WARNING("There are no more bees in the net."))
-	else if(istype(O, /obj/item/reagent_holder/glass))
-		var/obj/item/reagent_holder/glass/G = O
-		if(harvestable_honey > 0)
-			if(health > 0)
-				to_chat(user, SPAN_WARNING("You begin to harvest the honey. The bees don't seem to like it."))
-				angry_swarm(user)
-			else
-				to_chat(user, SPAN_INFO("You begin to harvest the honey."))
-			if(do_after(user, 5 SECONDS))
-				G.reagents.add_reagent(/datum/reagent/honey, harvestable_honey)
-				harvestable_honey = 0
-				to_chat(user, SPAN_INFO("You successfully harvest the honey."))
-		else
+		return TRUE
+
+	if(istype(I, /obj/item/reagent_holder/glass))
+		if(harvestable_honey <= 0)
 			to_chat(user, SPAN_WARNING("There is no honey left to harvest."))
-	else
-		angry_swarm(user)
-		..()
+			return TRUE
+		if(health > 0)
+			to_chat(user, SPAN_WARNING("You begin to harvest the honey. The bees don't seem to like it."))
+			angry_swarm(user)
+		else
+			to_chat(user, SPAN_INFO("You begin to harvest the honey."))
+		if(do_after(user, 5 SECONDS))
+			I.reagents.add_reagent(/datum/reagent/honey, harvestable_honey)
+			harvestable_honey = 0
+			to_chat(user, SPAN_INFO("You successfully harvest the honey."))
+		return TRUE
+
+	angry_swarm(user)
+	return ..()
 
 /obj/machinery/apiary/CanPass(atom/movable/mover, turf/target, height = 0, air_group = 0)
 	if(air_group || height == 0)

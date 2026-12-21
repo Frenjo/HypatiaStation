@@ -112,29 +112,32 @@
 		return P
 	return 0
 
-/obj/machinery/processor/attackby(obj/item/O, mob/user)
-	if(src.processing)
+/obj/machinery/processor/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
+	insert(grabbed, user)
+	return TRUE
+
+/obj/machinery/processor/attack_by(obj/item/I, mob/user)
+	insert(I, user)
+	return TRUE
+
+// Puts something into the processing chamber, which is either the held item or whoever the user is grabbing.
+/obj/machinery/processor/proc/insert(atom/movable/what, mob/user)
+	if(processing)
 		to_chat(user, SPAN_WARNING("The processor is in the process of processing."))
-		return 1
+		return
 	if(length(contents)) //TODO: several items at once? several different items?
 		to_chat(user, SPAN_WARNING("Something is already in the processing chamber."))
-		return 1
-	var/atom/movable/what = O
-	if(istype(O, /obj/item/grab))
-		var/obj/item/grab/G = O
-		what = G.affecting
-
-	var/datum/food_processor_process/P = select_recipe(what)
-	if(!P)
+		return
+	if(!select_recipe(what))
 		to_chat(user, SPAN_WARNING("That probably won't blend."))
-		return 1
+		return
+
 	user.visible_message(
 		"[user] put [what] into [src].",
-		"You put the [what] into [src]."
+		"You put \the [what] into \the [src]."
 	)
 	user.drop_item()
-	what.loc = src
-	return
+	what.forceMove(src)
 
 /obj/machinery/processor/attack_hand(mob/user)
 	if(src.stat != 0) //NOPOWER etc

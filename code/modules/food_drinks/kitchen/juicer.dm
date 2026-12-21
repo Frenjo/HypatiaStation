@@ -35,26 +35,26 @@
 	return
 
 
-/obj/machinery/juicer/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/reagent_holder/glass) || \
-		istype(O, /obj/item/reagent_holder/food/drinks/drinkingglass))
-		if(beaker)
-			return 1
-		else
-			user.before_take_item(O)
-			O.forceMove(src)
-			beaker = O
-			src.verbs += /obj/machinery/juicer/verb/detach
-			update_icon()
-			src.updateUsrDialog()
-			return 0
-	if(!is_type_in_list(O, allowed_items))
-		to_chat(user, SPAN_WARNING("\The [O] does not contain any juice."))
-		return 1
-	user.before_take_item(O)
-	O.forceMove(src)
-	src.updateUsrDialog()
-	return 0
+/obj/machinery/juicer/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/glass) || istype(I, /obj/item/reagent_holder/food/drinks/drinkingglass))
+		if(isnotnull(beaker))
+			return TRUE
+		user.before_take_item(I)
+		I.forceMove(src)
+		beaker = I
+		verbs += /obj/machinery/juicer/verb/detach
+		update_icon()
+		updateUsrDialog()
+		return TRUE
+
+	if(!is_type_in_list(I, allowed_items))
+		to_chat(user, SPAN_WARNING("\The [I] does not contain any juice."))
+		return TRUE
+
+	user.before_take_item(I)
+	I.forceMove(src)
+	updateUsrDialog()
+	return TRUE
 
 /obj/machinery/juicer/attack_ai(mob/user)
 	return 0

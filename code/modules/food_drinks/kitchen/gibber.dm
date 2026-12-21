@@ -46,39 +46,42 @@
 	else
 		src.startgibbing(user)
 
-/obj/machinery/gibber/attackby(obj/item/grab/G, mob/user)
-	if(src.occupant)
+/obj/machinery/gibber/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
+	if(isnotnull(occupant))
 		to_chat(user, SPAN_WARNING("The gibber is full, empty it first!"))
-		return
+		return TRUE
 
-	if(!istype(G, /obj/item/grab))
+	if(!iscarbon(grabbed) && !issimple(grabbed))
 		to_chat(user, SPAN_WARNING("This item is not suitable for the gibber!"))
-		return
+		return TRUE
 
-	if(!iscarbon(G.affecting) && !issimple(G.affecting))
-		to_chat(user, SPAN_WARNING("This item is not suitable for the gibber!"))
-		return
-
-	if(G.state < 2)
+	if(grab.state < GRAB_AGGRESSIVE)
 		to_chat(user, SPAN_WARNING("You need a better grip to do that!"))
-		return
+		return TRUE
 
-	if(G.affecting.abiotic(TRUE))
+	if(grabbed.abiotic(TRUE))
 		to_chat(user, SPAN_WARNING("Subject may not have abiotic items on."))
-		return
+		return TRUE
 
-	user.visible_message(SPAN_WARNING("[user] starts to put [G.affecting] into the gibber!"))
-	src.add_fingerprint(user)
-	if(do_after(user, 30) && G && G.affecting && !occupant)
-		user.visible_message(SPAN_WARNING("[user] stuffs [G.affecting] into the gibber!"))
-		var/mob/M = G.affecting
-		if(M.client)
-			M.client.perspective = EYE_PERSPECTIVE
-			M.client.eye = src
-		M.forceMove(src)
-		src.occupant = M
-		qdel(G)
+	user.visible_message(SPAN_WARNING("[user] starts to put [grabbed] into the gibber!"))
+	add_fingerprint(user)
+	if(do_after(user, 3 SECONDS) && !GC_DESTROYED(grab) && grab.affecting == grabbed && isnull(occupant))
+		user.visible_message(SPAN_WARNING("[user] stuffs [grabbed] into the gibber!"))
+		if(isnotnull(grabbed.client))
+			grabbed.client.perspective = EYE_PERSPECTIVE
+			grabbed.client.eye = src
+		grabbed.forceMove(src)
+		occupant = grabbed
+		qdel(grab)
 		update_icon()
+	return TRUE
+
+/obj/machinery/gibber/attack_by(obj/item/I, mob/user)
+	if(isnotnull(occupant))
+		to_chat(user, SPAN_WARNING("The gibber is full, empty it first!"))
+	else
+		to_chat(user, SPAN_WARNING("This item is not suitable for the gibber!"))
+	return ..()
 
 /obj/machinery/gibber/verb/eject()
 	set category = null

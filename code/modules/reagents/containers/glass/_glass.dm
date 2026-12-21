@@ -121,7 +121,7 @@
 		var/trans = src.reagents.trans_to(target, amount_per_transfer_from_this)
 		to_chat(user, SPAN_INFO("You transfer [trans] units of the solution to [target]."))
 
-	//Safety for dumping stuff into a ninja suit. It handles everything through attackby() and this is unnecessary.
+	//Safety for dumping stuff into a ninja suit. It handles everything through attack_by() and this is unnecessary.
 	else if(istype(target, /obj/item/clothing/suit/space/ninja))
 		return
 

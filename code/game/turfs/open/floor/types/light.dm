@@ -25,7 +25,7 @@
 	toggle_on()
 	update_icon()
 
-/turf/open/floor/light/attackby(obj/item/I, mob/user)
+/turf/open/floor/light/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/light/bulb)) //only for light tiles
 		if(get_state())
 			user.drop_item(I)

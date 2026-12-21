@@ -8,6 +8,10 @@
 	..()
 	trigger = TRIGGER_TOUCH
 
+/datum/artifact_effect/forcefield/Destroy()
+	QDEL_LIST(created_field)
+	return ..()
+
 /datum/artifact_effect/forcefield/ToggleActivate()
 	..()
 	if(length(created_field))

@@ -24,7 +24,6 @@
 	w_class = WEIGHT_CLASS_TINY
 	//slot_flags = SLOT_BELT
 
-	var/sampled_turf = ""
 	var/num_stored_bags = 10
 	var/obj/item/evidencebag/sample/filled_bag
 
@@ -32,7 +31,7 @@
 	. = ..()
 	if(get_dist(src, user) > 2)
 		return
-	. += SPAN_INFO("This one is <em>[sampled_turf ? "full" : "empty"]</em>, and has <em>[num_stored_bags]</em> bag\s remaining.")
+	. += SPAN_INFO("This one is <em>[isnotnull(filled_bag) ? "full" : "empty"]</em>, and has <em>[num_stored_bags]</em> bag\s remaining.")
 
 /obj/item/core_sampler/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/evidencebag/sample))

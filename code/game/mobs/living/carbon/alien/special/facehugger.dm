@@ -63,7 +63,9 @@ var/const/MAX_ACTIVE_TIME = 400
 	if(sterile)
 		. += SPAN_DANGER("It looks like the proboscis has been removed.")
 
-/obj/item/clothing/mask/facehugger/attackby()
+/obj/item/clothing/mask/facehugger/attack_by(obj/item/I, mob/user)
+	SHOULD_CALL_PARENT(FALSE)
+
 	Die()
 	return TRUE
 
