@@ -16,20 +16,22 @@
 		return
 	. += SPAN_INFO("It has <em>[length(syringes)]/[max_syringes]</em> syringes.")
 
-/obj/item/gun/syringe/attackby(obj/item/I, mob/user)
-	if(istype(I, /obj/item/reagent_holder/syringe))
-		var/obj/item/reagent_holder/syringe/S = I
-		if(S.mode != 2) //SYRINGE_BROKEN in syringes.dm
-			if(length(syringes) < max_syringes)
-				user.drop_item()
-				I.forceMove(src)
-				syringes += I
-				to_chat(user, SPAN_INFO("You put the syringe in [src]."))
-				to_chat(user, SPAN_INFO("[length(syringes)] / [max_syringes] syringes."))
-			else
-				to_chat(usr, SPAN_WARNING("[src] cannot hold more syringes."))
+/obj/item/gun/syringe/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/syringe) && !isrobot(user)) // Cyborgs can't let go of their modules.
+		var/obj/item/reagent_holder/syringe/syringe = I
+		if(syringe.mode == 2) //SYRINGE_BROKEN in syringes.dm
+			to_chat(user, SPAN_WARNING("This syringe is broken!"))
+		else if(length(syringes) < max_syringes)
+			user.drop_item()
+			syringe.forceMove(src)
+			syringes += syringe
+			to_chat(user, SPAN_INFO("You put the syringe in [src]."))
+			to_chat(user, SPAN_INFO("[length(syringes)] / [max_syringes] syringes."))
 		else
-			to_chat(usr, SPAN_WARNING("This syringe is broken!"))
+			to_chat(user, SPAN_WARNING("[src] cannot hold more syringes."))
+		return TRUE
+
+	return ..()
 
 /obj/item/gun/syringe/afterattack(obj/target, mob/user , flag)
 	if(!isturf(target.loc) || target == user)

@@ -16,8 +16,8 @@
 		return
 	. += SPAN_INFO("It contains <em>[grenades]/[max_grenades]</em> grenades.")
 
-/obj/item/gun/grenadelauncher/attackby(obj/item/I, mob/user)
-	if((istype(I, /obj/item/grenade)))
+/obj/item/gun/grenadelauncher/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/grenade))
 		if(length(grenades) < max_grenades)
 			user.drop_item()
 			I.forceMove(src)
@@ -25,7 +25,10 @@
 			to_chat(user, SPAN_INFO("You put the grenade in the grenade launcher."))
 			to_chat(user, SPAN_INFO("[length(grenades)] / [max_grenades] Grenades."))
 		else
-			to_chat(usr, SPAN_WARNING("The grenade launcher cannot hold more grenades."))
+			to_chat(user, SPAN_WARNING("The grenade launcher cannot hold more grenades."))
+		return TRUE
+
+	return ..()
 
 /obj/item/gun/grenadelauncher/afterattack(obj/target, mob/user , flag)
 	if(istype(target, /obj/item/backpack))

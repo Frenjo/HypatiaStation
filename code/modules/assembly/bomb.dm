@@ -24,37 +24,41 @@
 		add_overlay(bombassembly.overlays)
 		add_overlay("bomb_assembly")
 
-/obj/item/onetankbomb/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/gas_analyser))
-		W.handle_attack(bombtank, user)
-		return
+/obj/item/onetankbomb/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool) && !status)	//This is basically bomb assembly code inverted. apparently it works.
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, message = SPAN_NOTICE("You disassemble [src].")))
+			bombassembly.forceMove(user.loc)
+			bombassembly.master = null
+			bombassembly = null
 
-	if(iswrench(W) && !status)	//This is basically bomb assembly code inverted. apparently it works.
-		to_chat(user, SPAN_NOTICE("You disassemble [src]."))
+			bombtank.forceMove(user.loc)
+			bombtank.master = null
+			bombtank = null
 
-		bombassembly.forceMove(user.loc)
-		bombassembly.master = null
-		bombassembly = null
+			qdel(src)
+		return TRUE
 
-		bombtank.forceMove(user.loc)
-		bombtank.master = null
-		bombtank = null
+	if(iswelder(tool))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, message = SPAN_NOTICE(status ? "The hole has been closed." : "A pressure hole has been bored to [bombtank] valve. \The [bombtank] can now be ignited.")))
+			status = !status
+			var/details = "[status ? "welded" : "unwelded"] a single tank bomb. Temp: [bombtank.air_contents.temperature-T0C]"
+			GLOBL.bombers += "[key_name(user)] [details]"
+			if(status)
+				message_admins("[key_name_admin(user)] [details]")
+			add_fingerprint(user)
+		return TRUE
 
-		qdel(src)
-		return
+	return ..()
 
-	if(iswelder(W) && astype(W, /obj/item/welding_torch)?.welding)
-		if(!status)
-			status = 1
-			GLOBL.bombers += "[key_name(user)] welded a single tank bomb. Temp: [bombtank.air_contents.temperature-T0C]"
-			message_admins("[key_name_admin(user)] welded a single tank bomb. Temp: [bombtank.air_contents.temperature-T0C]")
-			to_chat(user, SPAN_NOTICE("A pressure hole has been bored to [bombtank] valve. \The [bombtank] can now be ignited."))
-		else
-			status = 0
-			GLOBL.bombers += "[key_name(user)] unwelded a single tank bomb. Temp: [bombtank.air_contents.temperature-T0C]"
-			to_chat(user, SPAN_NOTICE("The hole has been closed."))
+/obj/item/onetankbomb/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/gas_analyser))
+		I.handle_attack(bombtank, user)
+		return TRUE
+
 	add_fingerprint(user)
-	..()
+	return ..()
 
 /obj/item/onetankbomb/attack_self(mob/user) //pressing the bomb accesses its assembly
 	bombassembly.attack_self(user, 1)

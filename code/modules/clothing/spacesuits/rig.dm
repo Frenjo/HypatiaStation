@@ -187,65 +187,31 @@
 		helmet.can_remove = FALSE
 		to_chat(H, SPAN_INFO("You deploy your hardsuit helmet, sealing you off from the world."))
 
-/obj/item/clothing/suit/space/rig/attackby(obj/item/W, mob/user)
-	if(!isliving(user))
-		return
-	if(user.a_intent == INTENT_HELP)
-		if(isliving(src.loc))
-			to_chat(user, "How do you propose to modify a hardsuit while it is being worn?")
-			return
+/obj/item/clothing/suit/space/rig/attack_tool(obj/item/tool, mob/user)
+	if(!isscrewdriver(tool) || user.a_intent != INTENT_HELP)
+		return ..()
 
-		var/target_zone = user.get_target_zone()
-		if(target_zone == "head")
-			//Installing a component into or modifying the contents of the helmet.
-			if(!attached_helmet)
-				to_chat(user, "\The [src] does not have a helmet mount.")
-				return
+	var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	switch(user.get_target_zone())
+		if("head") //Modifying the contents of the helmet.
+			if(!can_modify(user, attached_helmet, "a helmet mount"))
+				return TRUE
+			if(isnull(helmet))
+				to_chat(user, "\The [src] does not have a helmet installed.")
+			else if(screwdriver.do_job(tool, user, src, message = "You detach \the [helmet] from \the [src]'s helmet mount."))
+				helmet.forceMove(GET_TURF(src))
+				helmet = null
+			return TRUE
 
-			if(isscrewdriver(W))
-				if(!helmet)
-					to_chat(user, "\The [src] does not have a helmet installed.")
-				else
-					to_chat(user, "You detatch \the [helmet] from \the [src]'s helmet mount.")
-					helmet.forceMove(GET_TURF(src))
-					src.helmet = null
-				return
-			else if(istype(W, /obj/item/clothing/head/helmet/space))
-				if(helmet)
-					to_chat(user, "\The [src] already has a helmet installed.")
-				else
-					to_chat(user, "You attach \the [W] to \the [src]'s helmet mount.")
-					user.drop_item()
-					W.forceMove(src)
-					src.helmet = W
-				return
-			else
-				return ..()
-
-		else if(target_zone == "l_leg" || target_zone == "r_leg" || target_zone == "l_foot" || target_zone == "r_foot")
-			//Installing a component into or modifying the contents of the feet.
-			if(!attached_boots)
-				to_chat(user, "\The [src] does not have boot mounts.")
-				return
-
-			if(isscrewdriver(W))
-				if(!boots)
-					to_chat(user, "\The [src] does not have any boots installed.")
-				else
-					to_chat(user, "You detatch \the [boots] from \the [src]'s boot mounts.")
-					boots.forceMove(GET_TURF(src))
-					boots = null
-				return
-			else if(istype(W, /obj/item/clothing/shoes/magboots))
-				if(boots)
-					to_chat(user, "\The [src] already has magboots installed.")
-				else
-					to_chat(user, "You attach \the [W] to \the [src]'s boot mounts.")
-					user.drop_item()
-					W.forceMove(src)
-					boots = W
-			else
-				return ..()
+		if("l_leg", "r_leg", "l_foot", "r_foot") //Modifying the contents of the feet.
+			if(!can_modify(user, attached_boots, "boot mounts"))
+				return TRUE
+			if(isnull(boots))
+				to_chat(user, "\The [src] does not have any boots installed.")
+			else if(screwdriver.do_job(tool, user, src, message = "You detach \the [boots] from \the [src]'s boot mounts."))
+				boots.forceMove(GET_TURF(src))
+				boots = null
+			return TRUE
 
 		/*
 		else if(target_zone == "l_arm" || target_zone == "r_arm" || target_zone == "l_hand" || target_zone == "r_hand")
@@ -256,9 +222,50 @@
 				return
 		*/
 
-		else //wat
-			return ..()
-	..()
+	return ..()
+
+/obj/item/clothing/suit/space/rig/attack_by(obj/item/I, mob/user)
+	if(user.a_intent != INTENT_HELP)
+		return ..()
+
+	var/target_zone = user.get_target_zone()
+	//Installing a component into the helmet.
+	if(target_zone == "head" && istype(I, /obj/item/clothing/head/helmet/space))
+		if(!can_modify(user, attached_helmet, "a helmet mount"))
+			return TRUE
+		if(isnotnull(helmet))
+			to_chat(user, "\The [src] already has a helmet installed.")
+			return TRUE
+		to_chat(user, "You attach \the [I] to \the [src]'s helmet mount.")
+		user.drop_item()
+		I.forceMove(src)
+		helmet = I
+		return TRUE
+
+	//Installing a component into the feet.
+	if((target_zone in list("l_leg", "r_leg", "l_foot", "r_foot")) && istype(I, /obj/item/clothing/shoes/magboots))
+		if(!can_modify(user, attached_boots, "boot mounts"))
+			return TRUE
+		if(isnotnull(boots))
+			to_chat(user, "\The [src] already has magboots installed.")
+			return TRUE
+		to_chat(user, "You attach \the [I] to \the [src]'s boot mounts.")
+		user.drop_item()
+		I.forceMove(src)
+		boots = I
+		return TRUE
+
+	return ..()
+
+// Returns TRUE if nobody is wearing this and it has the right mount, otherwise tells the user why not.
+/obj/item/clothing/suit/space/rig/proc/can_modify(mob/user, has_mount, mount_name)
+	if(isliving(loc))
+		to_chat(user, "How do you propose to modify a hardsuit while it is being worn?")
+		return FALSE
+	if(!has_mount)
+		to_chat(user, "\The [src] does not have [mount_name].")
+		return FALSE
+	return TRUE
 
 //Chief Engineer's rig
 /obj/item/clothing/head/helmet/space/rig/elite

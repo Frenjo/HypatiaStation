@@ -100,14 +100,12 @@
 		icon_state = "orange"
 	return
 
-/obj/item/clothing/shoes/orange/attackby(obj/item/H, loc)
-	..()
-	if(istype(H, /obj/item/handcuffs) && !chained)
-		//H = null
-		if(icon_state != "orange")
-			return
-		qdel(H)
+/obj/item/clothing/shoes/orange/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/handcuffs) && !chained && icon_state == "orange" && !isrobot(user)) // Cyborgs can't let go of their modules.
+		qdel(I)
 		chained = 1
 		slowdown = 15
 		icon_state = "orange1"
-	return
+		return TRUE
+
+	return ..()

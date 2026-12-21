@@ -20,12 +20,14 @@
 	var/obj/item/clothing/tie/hastie = null
 	var/displays_id = 1
 
-/obj/item/clothing/under/attackby(obj/item/I, mob/user)
-	if(isnotnull(hastie))
-		I.handle_attack(hastie, user)
-		return
+/obj/item/clothing/under/attack_by(obj/item/I, mob/user)
+	if(I.storage?.use_to_pickup) // Lets bags pick this up, instead of just the accessory.
+		return ..()
 
-	if(isnull(hastie) && istype(I, /obj/item/clothing/tie))
+	if(isnotnull(hastie))
+		return I.handle_attack(hastie, user) || I.loc == hastie
+
+	if(istype(I, /obj/item/clothing/tie))
 		user.drop_item()
 		hastie = I
 		hastie.on_attached(src, user)
@@ -33,9 +35,9 @@
 		if(ishuman(loc))
 			var/mob/living/carbon/human/H = loc
 			H.update_inv_wear_uniform()
-		return
+		return TRUE
 
-	..()
+	return ..()
 
 /obj/item/clothing/under/attack_hand(mob/user)
 	// Only forward to the attached accessory if the clothing is equipped (not in a storage).

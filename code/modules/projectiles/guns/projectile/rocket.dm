@@ -26,7 +26,7 @@
 		return
 	. += SPAN_INFO("It has [length(rockets)]/[max_rockets] rockets.")
 
-/obj/item/gun/rocketlauncher/attackby(obj/item/I, mob/user)
+/obj/item/gun/rocketlauncher/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/ammo_casing/rocket))
 		if(length(rockets) < max_rockets)
 			user.drop_item()
@@ -35,7 +35,10 @@
 			to_chat(user, SPAN_INFO("You put the rocket in [src]."))
 			to_chat(user, SPAN_INFO("[length(rockets)] / [max_rockets] rockets."))
 		else
-			to_chat(usr, SPAN_WARNING("[src] cannot hold more rockets."))
+			to_chat(user, SPAN_WARNING("[src] cannot hold more rockets."))
+		return TRUE
+
+	return ..()
 
 /obj/item/gun/rocketlauncher/can_fire()
 	return length(rockets)

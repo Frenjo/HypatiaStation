@@ -67,40 +67,41 @@
 			for_no_type_check(var/datum/reagent/R, B.reagents.reagent_list)
 				. += SPAN_INFO("<em>[R.volume]</em> units of <em>[R.name]</em>")
 
-/obj/item/gun/dartgun/attackby(obj/item/I, mob/user)
+/obj/item/gun/dartgun/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/dart_cartridge))
-		var/obj/item/dart_cartridge/D = I
+		var/obj/item/dart_cartridge/new_cartridge = I
+		if(!new_cartridge.darts)
+			to_chat(user, SPAN_INFO("[new_cartridge] is empty."))
+			return TRUE
 
-		if(!D.darts)
-			to_chat(user, SPAN_INFO("[D] is empty."))
-			return FALSE
-
-		if(cartridge)
-			if(cartridge.darts <= 0)
-				src.remove_cartridge()
-			else
+		if(isnotnull(cartridge))
+			if(cartridge.darts > 0)
 				to_chat(user, SPAN_INFO("There's already a cartridge in [src]."))
-				return FALSE
+				return TRUE
+			remove_cartridge()
 
 		user.drop_item()
-		cartridge = D
-		D.forceMove(src)
-		to_chat(user, SPAN_INFO("You slot [D] into [src]."))
+		cartridge = new_cartridge
+		new_cartridge.forceMove(src)
+		to_chat(user, SPAN_INFO("You slot [new_cartridge] into [src]."))
 		update_icon()
-		return
-	if(istype(I, /obj/item/reagent_holder/glass))
+		return TRUE
+
+	if(istype(I, /obj/item/reagent_holder/glass) && !isrobot(user)) // Cyborgs can't let go of their modules.
 		if(!istype(I, container_type))
 			to_chat(user, SPAN_INFO("[I] doesn't seem to fit into [src]."))
-			return
+			return TRUE
 		if(length(beakers) >= max_beakers)
 			to_chat(user, SPAN_INFO("[src] already has [max_beakers] beakers in it - another one isn't going to fit!"))
-			return
-		var/obj/item/reagent_holder/glass/beaker/B = I
+			return TRUE
 		user.drop_item()
-		B.forceMove(src)
-		beakers += B
-		to_chat(user, SPAN_INFO("You slot [B] into [src]."))
-		src.updateUsrDialog()
+		I.forceMove(src)
+		beakers += I
+		to_chat(user, SPAN_INFO("You slot [I] into [src]."))
+		updateUsrDialog()
+		return TRUE
+
+	return ..()
 
 /obj/item/gun/dartgun/can_fire()
 	if(!cartridge)

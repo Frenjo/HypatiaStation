@@ -208,8 +208,14 @@
 
 	..(user)
 
-/obj/item/clothing/tie/holster/attackby(obj/item/W, mob/user)
-	get_holster()?.holster(W, user)
+/obj/item/clothing/tie/holster/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+	if(I.storage?.use_to_pickup) // Lets bags pick this up.
+		return FALSE
+
+	get_holster()?.holster(I, user)
+	return I.loc == src || I.would_hit(user)
 
 /obj/item/clothing/tie/holster/emp_act(severity)
 	// Whoever is carrying this handles everything that they have, including what's inside of their bags.
