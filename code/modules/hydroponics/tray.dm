@@ -400,7 +400,7 @@
 		updateicon()
 		visible_message("\red The mutated weeds in [src] spawned a \blue [myseed.plantname]!")
 	else
-		to_chat(usr, "The few weeds in the [src] seem to react, but only for a moment...")
+		to_chat(usr, "The few weeds in \the [src] seem to react, but only for a moment...")
 	return
 
 /obj/machinery/hydroponics/proc/plantdies() // OH NOES!!!!! I put this all in one function to make things easier
@@ -449,16 +449,34 @@
 		var/joined_output = jointext(output, "<br>")
 		user.show_message("<div class='examine'>[joined_output]</div>", 1)
 		return TRUE
+
+	if(istype(tool, /obj/item/minihoe))
+		if(weedlevel > 0)
+			user.visible_message(
+				SPAN_WARNING("[user] starts uprooting the weeds."),
+				SPAN_WARNING("You remove the weeds from \the [src].")
+			)
+			weedlevel = 0
+			updateicon()
+		else
+			to_chat(user, SPAN_WARNING("This plot is completely devoid of weeds. It doesn't need uprooting."))
+		return TRUE
+
+	if(iswrench(tool))
+		playsound(loc, 'sound/items/Ratchet.ogg', 50, 1)
+		anchored = !anchored
+		to_chat(user, "You [anchored ? "wrench" : "unwrench"] \the [src].")
+		return TRUE
+
 	return ..()
 
-/obj/machinery/hydroponics/attackby(obj/item/O, mob/user)
-	//Called when mob user "attacks" it with object O
-	if(istype(O, /obj/item/reagent_holder/glass))
-		var/b_amount = O.reagents.get_reagent_amount(/datum/reagent/water)
+/obj/machinery/hydroponics/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/glass))
+		var/b_amount = I.reagents.get_reagent_amount(/datum/reagent/water)
 		if(b_amount > 0 && waterlevel < 100)
 			if(b_amount + waterlevel > 100)
 				b_amount = 100 - waterlevel
-			O.reagents.remove_reagent(/datum/reagent/water, b_amount)
+			I.reagents.remove_reagent(/datum/reagent/water, b_amount)
 			waterlevel += b_amount
 			playsound(loc, 'sound/effects/slosh.ogg', 25, 1)
 			to_chat(user, "You fill \the [src] with [b_amount] units of water.")
@@ -471,232 +489,53 @@
 		else if(waterlevel >= 100)
 			to_chat(user, SPAN_WARNING("\The [src] is already full."))
 		else
-			to_chat(user, SPAN_WARNING("\The [O] is not filled with water."))
+			to_chat(user, SPAN_WARNING("\The [I] is not filled with water."))
 		updateicon()
+		return TRUE
 
-	else if(istype(O, /obj/item/nutrient))
-		var/obj/item/nutrient/myNut = O
-		user.u_equip(O)
+	if(istype(I, /obj/item/nutrient))
+		var/obj/item/nutrient/myNut = I
+		user.u_equip(I)
 		nutrilevel = 10
 		yieldmod = myNut.yieldmod
 		mutmod = myNut.mutmod
-		to_chat(user, "You replace the nutrient solution in the [src].")
-		qdel(O)
+		to_chat(user, "You replace the nutrient solution in \the [src].")
+		qdel(I)
 		updateicon()
+		return TRUE
 
-	else if(istype(O, /obj/item/reagent_holder/syringe))  // Syringe stuff
-		var/obj/item/reagent_holder/syringe/S = O
-		if(planted)
-			if(S.mode == 1)
-				if(!S.reagents.total_volume)
-					to_chat(user, SPAN_WARNING("\The [O] is empty."))
-					return
-				to_chat(user, SPAN_WARNING("You inject the [myseed.plantname] with a chemical solution."))
-
-				// There needs to be a good amount of mutagen to actually work
-				if(S.reagents.has_reagent(/datum/reagent/toxin/mutagen, 5))
-					switch(rand(100))
-						if(91 to 100)
-							plantdies()
-						if(81 to 90)
-							mutatespecie()
-						if(66 to 80)
-							hardmutate()
-						if(41 to 65)
-							mutate()
-						if(21 to 41)
-							to_chat(user, "The plants don't seem to react...")
-						if(11 to 20)
-							mutateweed()
-						if(1 to 10)
-							mutatepest()
-						else
-							to_chat(user, "Nothing happens...")
-
-				// Antitoxin binds shit pretty well. So the tox goes significantly down
-				if(S.reagents.has_reagent(/datum/reagent/dylovene, 1))
-					toxic -= round(S.reagents.get_reagent_amount(/datum/reagent/dylovene) * 2)
-
-				// NIGGA, YOU JUST WENT ON FULL RETARD.
-				if(S.reagents.has_reagent(/datum/reagent/toxin, 1))
-					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/toxin) * 2)
-
-				// Milk is good for humans, but bad for plants. The sugars canot be used by plants, and the milk fat fucks up growth. Not shrooms though. I can't deal with this now...
-				if(S.reagents.has_reagent(/datum/reagent/drink/milk, 1))
-					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/milk) * 0.1)
-					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/milk) * 0.9)
-
-				// Beer is a chemical composition of alcohol and various other things. It's a shitty nutrient but hey, it's still one. Also alcohol is bad, mmmkay?
-				if(S.reagents.has_reagent(/datum/reagent/ethanol/beer, 1))
-					health -= round(S.reagents.get_reagent_amount(/datum/reagent/ethanol/beer) * 0.05)
-					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/ethanol/beer) * 0.25)
-					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/ethanol/beer) * 0.7)
-
-				// You're an idiot of thinking that one of the most corrosive and deadly gasses would be beneficial
-				if(S.reagents.has_reagent(/datum/reagent/fluorine, 1))
-					health -= round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 2)
-					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 2.5)
-					waterlevel -= round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 0.5)
-					weedlevel -= rand(1, 4)
-
-				// You're an idiot of thinking that one of the most corrosive and deadly gasses would be beneficial
-				if(S.reagents.has_reagent(/datum/reagent/chlorine, 1))
-					health -= round(S.reagents.get_reagent_amount(/datum/reagent/chlorine) * 1)
-					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/chlorine) * 1.5)
-					waterlevel -= round(S.reagents.get_reagent_amount(/datum/reagent/chlorine) * 0.5)
-					weedlevel -= rand(1, 3)
-
-				// White Phosphorous + water -> phosphoric acid. That's not a good thing really. Phosphoric salts are beneficial though. And even if the plant suffers, in the long run the tray gets some nutrients. The benefit isn't worth that much.
-				if(S.reagents.has_reagent(/datum/reagent/phosphorus, 1))
-					health -= round(S.reagents.get_reagent_amount(/datum/reagent/phosphorus) * 0.75)
-					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/phosphorus) * 0.1)
-					waterlevel -= round(S.reagents.get_reagent_amount(/datum/reagent/phosphorus) * 0.5)
-					weedlevel -= rand(1, 2)
-
-				// Plants should not have sugar, they can't use it and it prevents them getting water/ nutients, it is good for mold though...
-				if(S.reagents.has_reagent(/datum/reagent/sugar, 1))
-					weedlevel += rand(1, 2)
-					pestlevel += rand(1, 2)
-					nutrilevel+= round(S.reagents.get_reagent_amount(/datum/reagent/sugar) * 0.1)
-
-				// It is water!
-				if(S.reagents.has_reagent(/datum/reagent/water, 1))
-					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/water) * 1)
-
-				// Holy water. Mostly the same as water, it also heals the plant a little with the power of the spirits~
-				if(S.reagents.has_reagent(/datum/reagent/water/holy, 1))
-					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/water/holy) * 1)
-					health += round(S.reagents.get_reagent_amount(/datum/reagent/water/holy) * 0.1)
-
-				// A variety of nutrients are dissolved in club soda, without sugar. These nutrients include carbon, oxygen, hydrogen, phosphorous, potassium, sulfur and sodium, all of which are needed for healthy plant growth.
-				if(S.reagents.has_reagent(/datum/reagent/drink/cold/sodawater, 1))
-					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/cold/sodawater) * 1)
-					health += round(S.reagents.get_reagent_amount(/datum/reagent/drink/cold/sodawater) * 0.1)
-					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/cold/sodawater) * 0.1)
-
-				// Man, you guys are retards
-				if(S.reagents.has_reagent(/datum/reagent/toxin/acid, 1))
-					health -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid) * 1)
-					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid) * 1.5)
-					weedlevel -= rand(1, 2)
-
-				// SERIOUSLY
-				if(S.reagents.has_reagent(/datum/reagent/toxin/acid/polyacid, 1))
-					health -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid/polyacid) * 2)
-					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid/polyacid) * 3)
-					weedlevel -= rand(1, 4)
-
-				// Plant-B-Gone is just as bad
-				if(S.reagents.has_reagent(/datum/reagent/toxin/plantbgone, 1))
-					health -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/plantbgone)*2)
-					toxic -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/plantbgone)*3)
-					weedlevel -= rand(4, 8)
-
-				// Healing
-				if(S.reagents.has_reagent(/datum/reagent/cryoxadone, 1))
-					health += round(S.reagents.get_reagent_amount(/datum/reagent/cryoxadone) * 3)
-					toxic -= round(S.reagents.get_reagent_amount(/datum/reagent/cryoxadone) * 3)
-
-				// FINALLY IMPLEMENTED, Ammonia is bad ass.
-				if(S.reagents.has_reagent(/datum/reagent/ammonia, 1))
-					health += round(S.reagents.get_reagent_amount(/datum/reagent/ammonia) * 0.5)
-					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/ammonia) * 1)
-
-				// FINALLY IMPLEMENTED, This is more bad ass, and pests get hurt by the corrosive nature of it, not the plant.
-				if(S.reagents.has_reagent(/datum/reagent/diethylamine, 1))
-					health += round(S.reagents.get_reagent_amount(/datum/reagent/diethylamine) * 1)
-					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/diethylamine) * 2)
-					pestlevel -= rand(1, 2)
-
-				// Compost, effectively
-				if(S.reagents.has_reagent(/datum/reagent/nutriment, 1))
-					health += round(S.reagents.get_reagent_amount(/datum/reagent/nutriment) * 0.5)
-					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/nutriment) * 1)
-
-				// Poor man's mutagen.
-				if(S.reagents.has_reagent(/datum/reagent/radium, 1))
-					health -= round(S.reagents.get_reagent_amount(/datum/reagent/radium) * 1.5)
-					toxic += round(S.reagents.get_reagent_amount(/datum/reagent/radium) * 2)
-				if(S.reagents.has_reagent(/datum/reagent/radium, 10))
-					switch(rand(100))
-						if(91 to 100)
-							plantdies()
-						if(81 to 90)
-							mutatespecie()
-						if(66 to 80)
-							hardmutate()
-						if(41 to 65)
-							mutate()
-						if(21 to 41)
-							to_chat(user, "The plants don't seem to react...")
-						if(11 to 20)
-							mutateweed()
-						if(1 to 10)
-							mutatepest()
-						else
-							to_chat(user, "Nothing happens...")
-
-				// The best stuff there is. For testing/debugging.
-				if(S.reagents.has_reagent(/datum/reagent/adminordrazine, 1))
-					waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/adminordrazine) * 1)
-					health += round(S.reagents.get_reagent_amount(/datum/reagent/adminordrazine) * 1)
-					nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/adminordrazine) * 1)
-					pestlevel -= rand(1, 5)
-					weedlevel -= rand(1, 5)
-				if(S.reagents.has_reagent(/datum/reagent/adminordrazine, 5))
-					switch(rand(100))
-						if(66 to 100)
-							mutatespecie()
-						if(33 to 65)
-							mutateweed()
-						if(1 to 32)
-							mutatepest()
-						else
-							to_chat(user, "Nothing happens...")
-
-				S.reagents.clear_reagents()
-				if(weedlevel < 0) // The following checks are to prevent the stats from going out of bounds.
-					weedlevel = 0
-				if(health < 0)
-					health = 0
-				if(waterlevel > 100)
-					waterlevel = 100
-				if(waterlevel < 0)
-					waterlevel = 0
-				if(toxic < 0)
-					toxic = 0
-				if(toxic > 100)
-					toxic = 100
-				if(pestlevel < 0)
-					pestlevel = 0
-				if(nutrilevel > 10)
-					nutrilevel = 10
-			else
-				to_chat(user, "You can't get any extract out of this plant.")
-		else
-			to_chat(user, "There's nothing to apply the solution into.")
-		updateicon()
-
-	else if(istype(O, /obj/item/seeds))
+	if(istype(I, /obj/item/reagent_holder/syringe))  // Syringe stuff
+		var/obj/item/reagent_holder/syringe/S = I
 		if(!planted)
-			user.u_equip(O)
-			to_chat(user, SPAN_INFO("You plant \the [O]."))
-			dead = 0
-			myseed = O
-			planted = 1
-			age = 1
-			health = myseed.endurance
-			lastcycle = world.time
-			O.forceMove(src)
-			if(user.client  && user.s_active != src)
-				user.client.screen -= O
-			O.dropped(user)
-			updateicon()
+			to_chat(user, "There's nothing to apply the solution into.")
+		else if(S.mode == 1)
+			inject_plant(S, user)
 		else
-			to_chat(user, SPAN_WARNING("The [src] already has seeds in it!"))
+			to_chat(user, "You can't get any extract out of this plant.")
+		updateicon()
+		return TRUE
 
-	else if(istype(O, /obj/item/reagent_holder/spray/plantbgone))
-		if(planted && myseed)
+	if(istype(I, /obj/item/seeds))
+		if(planted)
+			to_chat(user, SPAN_WARNING("\The [src] already has seeds in it!"))
+			return TRUE
+		user.u_equip(I)
+		to_chat(user, SPAN_INFO("You plant \the [I]."))
+		dead = 0
+		myseed = I
+		planted = 1
+		age = 1
+		health = myseed.endurance
+		lastcycle = world.time
+		I.forceMove(src)
+		if(isnotnull(user.client) && user.s_active != src)
+			user.client.screen -= I
+		I.dropped(user)
+		updateicon()
+		return TRUE
+
+	if(istype(I, /obj/item/reagent_holder/spray/plantbgone))
+		if(planted && isnotnull(myseed))
 			health -= rand(5, 20)
 
 			if(pestlevel > 0)
@@ -709,79 +548,251 @@
 			else
 				weedlevel = 0
 			toxic += 4 // Oops
-			visible_message(SPAN_DANGER("\The [src] has been sprayed with \the [O][(user ? " by [user]." : ".")]"))
+			visible_message(SPAN_DANGER("\The [src] has been sprayed with \the [I] by [user]."))
 			playsound(loc, 'sound/effects/spray3.ogg', 50, 1, -6)
 			updateicon()
+		return TRUE
 
-	else if(istype(O, /obj/item/minihoe))  // The minihoe
-		//var/deweeding
-		if(weedlevel > 0)
-			user.visible_message(
-				SPAN_WARNING("[user] starts uprooting the weeds."),
-				SPAN_WARNING("You remove the weeds from the [src].")
-			)
-			weedlevel = 0
-			updateicon()
-			src.updateicon()
-		else
-			to_chat(user, SPAN_WARNING("This plot is completely devoid of weeds. It doesn't need uprooting."))
-
-	else if(istype(O, /obj/item/weedspray))
-		var/obj/item/weedkiller/myWKiller = O
-		user.u_equip(O)
+	if(istype(I, /obj/item/weedspray))
+		var/obj/item/weedspray/myWKiller = I
+		user.u_equip(I)
 		toxic += myWKiller.toxicity
 		weedlevel -= myWKiller.strength
 		if(weedlevel < 0) // Make sure it won't go overoboard
 			weedlevel = 0
 		if(toxic > 100) // Make sure it won't go overoboard
 			toxic = 100
-		to_chat(user, "You apply the weedkiller solution into the [src].")
+		to_chat(user, "You apply the weedkiller solution into \the [src].")
 		playsound(loc, 'sound/effects/spray3.ogg', 50, 1, -6)
-		qdel(O)
+		qdel(I)
 		updateicon()
+		return TRUE
 
-	else if(istype(O, /obj/item/bag/plants))
-		attack_hand(user)
-		var/obj/item/bag/plants/S = O
-		for(var/obj/item/reagent_holder/food/snacks/grown/G in locate(user.x, user.y, user.z))
-			if(!S.storage.can_be_inserted(G))
-				return
-			S.storage.handle_item_insertion(G, 1)
-
-	else if(istype(O, /obj/item/pestspray))
-		var/obj/item/pestkiller/myPKiller = O
-		user.u_equip(O)
+	if(istype(I, /obj/item/pestspray))
+		var/obj/item/pestspray/myPKiller = I
+		user.u_equip(I)
 		toxic += myPKiller.toxicity
 		pestlevel -= myPKiller.strength
 		if(pestlevel < 0) // Make sure it won't go overoboard
 			pestlevel = 0
 		if(toxic > 100) // Make sure it won't go overoboard
 			toxic = 100
-		to_chat(user, "You apply the pestkiller solution into the [src].")
+		to_chat(user, "You apply the pestkiller solution into \the [src].")
 		playsound(loc, 'sound/effects/spray3.ogg', 50, 1, -6)
-		qdel(O)
+		qdel(I)
 		updateicon()
-	else if(iswrench(O))
-		playsound(loc, 'sound/items/Ratchet.ogg', 50, 1)
-		anchored = !anchored
-		to_chat(user, "You [anchored ? "wrench" : "unwrench"] \the [src].")
-	else if(istype(O, /obj/item/shovel))
-		if(istype(src, /obj/machinery/hydroponics/soil))
-			to_chat(user, "You clear up the [src]!")
-			qdel(src)
-	else if(istype(O, /obj/item/apiary))
+		return TRUE
+
+	if(istype(I, /obj/item/bag/plants))
+		attack_hand(user)
+		var/obj/item/bag/plants/S = I
+		for(var/obj/item/reagent_holder/food/snacks/grown/G in locate(user.x, user.y, user.z))
+			if(!S.storage.can_be_inserted(G))
+				break
+			S.storage.handle_item_insertion(G, 1)
+		return TRUE
+
+	if(istype(I, /obj/item/apiary))
 		if(planted)
 			to_chat(user, SPAN_WARNING("The hydroponics tray is already occupied!"))
-		else
-			user.drop_item()
-			qdel(O)
+			return TRUE
+		user.drop_item()
+		qdel(I)
 
-			var/obj/machinery/apiary/A = new(src.loc)
-			A.icon = src.icon
-			A.icon_state = src.icon_state
-			A.hydrotray_type = src.type
-			qdel(src)
-	return
+		var/obj/machinery/apiary/A = new(loc)
+		A.icon = icon
+		A.icon_state = icon_state
+		A.hydrotray_type = type
+		qdel(src)
+		return TRUE
+
+	return ..()
+
+// Injects the plant with everything in a syringe.
+/obj/machinery/hydroponics/proc/inject_plant(obj/item/reagent_holder/syringe/S, mob/user)
+	if(!S.reagents.total_volume)
+		to_chat(user, SPAN_WARNING("\The [S] is empty."))
+		return
+	to_chat(user, SPAN_WARNING("You inject the [myseed.plantname] with a chemical solution."))
+
+	// There needs to be a good amount of mutagen to actually work
+	if(S.reagents.has_reagent(/datum/reagent/toxin/mutagen, 5))
+		switch(rand(100))
+			if(91 to 100)
+				plantdies()
+			if(81 to 90)
+				mutatespecie()
+			if(66 to 80)
+				hardmutate()
+			if(41 to 65)
+				mutate()
+			if(21 to 41)
+				to_chat(user, "The plants don't seem to react...")
+			if(11 to 20)
+				mutateweed()
+			if(1 to 10)
+				mutatepest()
+			else
+				to_chat(user, "Nothing happens...")
+
+	// Antitoxin binds shit pretty well. So the tox goes significantly down
+	if(S.reagents.has_reagent(/datum/reagent/dylovene, 1))
+		toxic -= round(S.reagents.get_reagent_amount(/datum/reagent/dylovene) * 2)
+
+	// Toxins are, unsurprisingly, toxic.
+	if(S.reagents.has_reagent(/datum/reagent/toxin, 1))
+		toxic += round(S.reagents.get_reagent_amount(/datum/reagent/toxin) * 2)
+
+	// Milk is good for humans, but bad for plants. The sugars canot be used by plants, and the milk fat fucks up growth. Not shrooms though. I can't deal with this now...
+	if(S.reagents.has_reagent(/datum/reagent/drink/milk, 1))
+		nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/milk) * 0.1)
+		waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/milk) * 0.9)
+
+	// Beer is a chemical composition of alcohol and various other things. It's a shitty nutrient but hey, it's still one. Also alcohol is bad, mmmkay?
+	if(S.reagents.has_reagent(/datum/reagent/ethanol/beer, 1))
+		health -= round(S.reagents.get_reagent_amount(/datum/reagent/ethanol/beer) * 0.05)
+		nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/ethanol/beer) * 0.25)
+		waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/ethanol/beer) * 0.7)
+
+	// You're an idiot of thinking that one of the most corrosive and deadly gasses would be beneficial
+	if(S.reagents.has_reagent(/datum/reagent/fluorine, 1))
+		health -= round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 2)
+		toxic += round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 2.5)
+		waterlevel -= round(S.reagents.get_reagent_amount(/datum/reagent/fluorine) * 0.5)
+		weedlevel -= rand(1, 4)
+
+	// You're an idiot of thinking that one of the most corrosive and deadly gasses would be beneficial
+	if(S.reagents.has_reagent(/datum/reagent/chlorine, 1))
+		health -= round(S.reagents.get_reagent_amount(/datum/reagent/chlorine) * 1)
+		toxic += round(S.reagents.get_reagent_amount(/datum/reagent/chlorine) * 1.5)
+		waterlevel -= round(S.reagents.get_reagent_amount(/datum/reagent/chlorine) * 0.5)
+		weedlevel -= rand(1, 3)
+
+	// White Phosphorous + water -> phosphoric acid. That's not a good thing really. Phosphoric salts are beneficial though. And even if the plant suffers, in the long run the tray gets some nutrients. The benefit isn't worth that much.
+	if(S.reagents.has_reagent(/datum/reagent/phosphorus, 1))
+		health -= round(S.reagents.get_reagent_amount(/datum/reagent/phosphorus) * 0.75)
+		nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/phosphorus) * 0.1)
+		waterlevel -= round(S.reagents.get_reagent_amount(/datum/reagent/phosphorus) * 0.5)
+		weedlevel -= rand(1, 2)
+
+	// Plants should not have sugar, they can't use it and it prevents them getting water/ nutients, it is good for mold though...
+	if(S.reagents.has_reagent(/datum/reagent/sugar, 1))
+		weedlevel += rand(1, 2)
+		pestlevel += rand(1, 2)
+		nutrilevel+= round(S.reagents.get_reagent_amount(/datum/reagent/sugar) * 0.1)
+
+	// It is water!
+	if(S.reagents.has_reagent(/datum/reagent/water, 1))
+		waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/water) * 1)
+
+	// Holy water. Mostly the same as water, it also heals the plant a little with the power of the spirits~
+	if(S.reagents.has_reagent(/datum/reagent/water/holy, 1))
+		waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/water/holy) * 1)
+		health += round(S.reagents.get_reagent_amount(/datum/reagent/water/holy) * 0.1)
+
+	// A variety of nutrients are dissolved in club soda, without sugar. These nutrients include carbon, oxygen, hydrogen, phosphorous, potassium, sulfur and sodium, all of which are needed for healthy plant growth.
+	if(S.reagents.has_reagent(/datum/reagent/drink/cold/sodawater, 1))
+		waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/cold/sodawater) * 1)
+		health += round(S.reagents.get_reagent_amount(/datum/reagent/drink/cold/sodawater) * 0.1)
+		nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/drink/cold/sodawater) * 0.1)
+
+	// Acid isn't good for plants either.
+	if(S.reagents.has_reagent(/datum/reagent/toxin/acid, 1))
+		health -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid) * 1)
+		toxic += round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid) * 1.5)
+		weedlevel -= rand(1, 2)
+
+	// SERIOUSLY
+	if(S.reagents.has_reagent(/datum/reagent/toxin/acid/polyacid, 1))
+		health -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid/polyacid) * 2)
+		toxic += round(S.reagents.get_reagent_amount(/datum/reagent/toxin/acid/polyacid) * 3)
+		weedlevel -= rand(1, 4)
+
+	// Plant-B-Gone is just as bad
+	if(S.reagents.has_reagent(/datum/reagent/toxin/plantbgone, 1))
+		health -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/plantbgone)*2)
+		toxic -= round(S.reagents.get_reagent_amount(/datum/reagent/toxin/plantbgone)*3)
+		weedlevel -= rand(4, 8)
+
+	// Healing
+	if(S.reagents.has_reagent(/datum/reagent/cryoxadone, 1))
+		health += round(S.reagents.get_reagent_amount(/datum/reagent/cryoxadone) * 3)
+		toxic -= round(S.reagents.get_reagent_amount(/datum/reagent/cryoxadone) * 3)
+
+	// FINALLY IMPLEMENTED, Ammonia is bad ass.
+	if(S.reagents.has_reagent(/datum/reagent/ammonia, 1))
+		health += round(S.reagents.get_reagent_amount(/datum/reagent/ammonia) * 0.5)
+		nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/ammonia) * 1)
+
+	// FINALLY IMPLEMENTED, This is more bad ass, and pests get hurt by the corrosive nature of it, not the plant.
+	if(S.reagents.has_reagent(/datum/reagent/diethylamine, 1))
+		health += round(S.reagents.get_reagent_amount(/datum/reagent/diethylamine) * 1)
+		nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/diethylamine) * 2)
+		pestlevel -= rand(1, 2)
+
+	// Compost, effectively
+	if(S.reagents.has_reagent(/datum/reagent/nutriment, 1))
+		health += round(S.reagents.get_reagent_amount(/datum/reagent/nutriment) * 0.5)
+		nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/nutriment) * 1)
+
+	// Poor man's mutagen.
+	if(S.reagents.has_reagent(/datum/reagent/radium, 1))
+		health -= round(S.reagents.get_reagent_amount(/datum/reagent/radium) * 1.5)
+		toxic += round(S.reagents.get_reagent_amount(/datum/reagent/radium) * 2)
+	if(S.reagents.has_reagent(/datum/reagent/radium, 10))
+		switch(rand(100))
+			if(91 to 100)
+				plantdies()
+			if(81 to 90)
+				mutatespecie()
+			if(66 to 80)
+				hardmutate()
+			if(41 to 65)
+				mutate()
+			if(21 to 41)
+				to_chat(user, "The plants don't seem to react...")
+			if(11 to 20)
+				mutateweed()
+			if(1 to 10)
+				mutatepest()
+			else
+				to_chat(user, "Nothing happens...")
+
+	// The best stuff there is. For testing/debugging.
+	if(S.reagents.has_reagent(/datum/reagent/adminordrazine, 1))
+		waterlevel += round(S.reagents.get_reagent_amount(/datum/reagent/adminordrazine) * 1)
+		health += round(S.reagents.get_reagent_amount(/datum/reagent/adminordrazine) * 1)
+		nutrilevel += round(S.reagents.get_reagent_amount(/datum/reagent/adminordrazine) * 1)
+		pestlevel -= rand(1, 5)
+		weedlevel -= rand(1, 5)
+	if(S.reagents.has_reagent(/datum/reagent/adminordrazine, 5))
+		switch(rand(100))
+			if(66 to 100)
+				mutatespecie()
+			if(33 to 65)
+				mutateweed()
+			if(1 to 32)
+				mutatepest()
+			else
+				to_chat(user, "Nothing happens...")
+
+	S.reagents.clear_reagents()
+	if(weedlevel < 0) // The following checks are to prevent the stats from going out of bounds.
+		weedlevel = 0
+	if(health < 0)
+		health = 0
+	if(waterlevel > 100)
+		waterlevel = 100
+	if(waterlevel < 0)
+		waterlevel = 0
+	if(toxic < 0)
+		toxic = 0
+	if(toxic > 100)
+		toxic = 100
+	if(pestlevel < 0)
+		pestlevel = 0
+	if(nutrilevel > 10)
+		nutrilevel = 10
 
 /obj/machinery/hydroponics/attack_tk(mob/user)
 	if(harvest)
@@ -789,7 +800,7 @@
 	else if(dead)
 		planted = 0
 		dead = 0
-		to_chat(user, "You remove the dead plant from the [src].")
+		to_chat(user, "You remove the dead plant from \the [src].")
 		qdel(myseed)
 		updateicon()
 
@@ -803,22 +814,22 @@
 	else if(dead)
 		planted = 0
 		dead = 0
-		to_chat(user, "You remove the dead plant from the [src].")
+		to_chat(user, "You remove the dead plant from \the [src].")
 		qdel(myseed)
 		updateicon()
 	else
 		if(planted && !dead)
-			to_chat(user, "The [src] has \blue [myseed.plantname] \black planted.")
+			to_chat(user, "\The [src] has \blue [myseed.plantname] \black planted.")
 			if(health <= (myseed.endurance / 2))
 				to_chat(user, "The plant looks unhealthy.")
 		else
-			to_chat(user, "The [src] is empty.")
+			to_chat(user, "\The [src] is empty.")
 		to_chat(user, "Water: [waterlevel]/100")
 		to_chat(user, "Nutrient: [nutrilevel]/10")
 		if(weedlevel >= 5) // Visual aid for those blind
-			to_chat(user, "The [src] is filled with weeds!")
+			to_chat(user, "\The [src] is filled with weeds!")
 		if(pestlevel >= 5) // Visual aid for those blind
-			to_chat(user, "The [src] is filled with tiny worms!")
+			to_chat(user, "\The [src] is filled with tiny worms!")
 		to_chat(user, "") // Empty line for readability.
 
 /obj/item/seeds/proc/harvest(mob/user = usr)
@@ -945,6 +956,14 @@
 	density = FALSE
 
 	power_state = USE_POWER_OFF
+
+/obj/machinery/hydroponics/soil/attack_tool(obj/item/tool, mob/user)
+	if(istype(tool, /obj/item/shovel))
+		to_chat(user, "You clear up \the [src]!")
+		qdel(src)
+		return TRUE
+
+	return ..()
 
 /obj/machinery/hydroponics/soil/updateicon() // Same as normal but with the overlays removed - Cheridan.
 	cut_overlays()

@@ -196,34 +196,38 @@
 	add_fingerprint(usr)
 	return 1 // update UIs attached to this object
 
-/obj/machinery/chem_dispenser/attackby(obj/item/reagent_holder/B, mob/user)
+/obj/machinery/chem_dispenser/attack_by(obj/item/I, mob/user)
 	if(isrobot(user))
-		return
+		return ..()
 
-	if(length(broken_requirements) && B.type == broken_requirements[1])
+	if(length(broken_requirements) && I.type == broken_requirements[1])
 		broken_requirements -= broken_requirements[1]
 		to_chat(user, SPAN_NOTICE("You fix [src]."))
-		if(istype(B, /obj/item/stack))
-			var/obj/item/stack/S = B
+		if(istype(I, /obj/item/stack))
+			var/obj/item/stack/S = I
 			S.use(1)
 		else
 			user.drop_item()
-			qdel(B)
+			qdel(I)
 		if(!length(broken_requirements))
 			stat ^= BROKEN
-		return
-	if(src.beaker)
-		to_chat(user, "Something is already loaded into the machine.")
-		return
-	if(istype(B, /obj/item/reagent_holder/glass) || istype(B, /obj/item/reagent_holder/food))
-		if(!accept_glass && istype(B, /obj/item/reagent_holder/food))
+		return TRUE
+
+	if(istype(I, /obj/item/reagent_holder/glass) || istype(I, /obj/item/reagent_holder/food))
+		if(isnotnull(beaker))
+			to_chat(user, "Something is already loaded into the machine.")
+			return TRUE
+		if(!accept_glass && istype(I, /obj/item/reagent_holder/food))
 			to_chat(user, SPAN_NOTICE("This machine only accepts beakers."))
-		src.beaker =  B
+			return TRUE
+		beaker = I
 		user.drop_item()
-		B.forceMove(src)
-		to_chat(user, "You set [B] on the machine.")
+		I.forceMove(src)
+		to_chat(user, "You set [I] on the machine.")
 		global.PCnanoui.update_uis(src) // update all UIs attached to src
-		return
+		return TRUE
+
+	return ..()
 
 /obj/machinery/chem_dispenser/attack_ai(mob/user)
 	return src.attack_hand(user)
@@ -251,19 +255,18 @@
 		/datum/reagent/water, /datum/reagent/drink/watermelonjuice
 	)
 
-/obj/machinery/chem_dispenser/soda/attackby(obj/item/B, mob/user)
-	..()
-	if(ismultitool(B))
-		if(hackedcheck == 0)
+/obj/machinery/chem_dispenser/soda/attack_tool(obj/item/tool, mob/user)
+	if(ismultitool(tool))
+		if(!hackedcheck)
 			to_chat(user, "You change the mode from 'McNano' to 'Pizza King'.")
 			dispensable_reagents += list(/datum/reagent/drink/grapesoda, /datum/reagent/ethanol/thirteenloko)
-			hackedcheck = 1
-			return
 		else
 			to_chat(user, "You change the mode from 'Pizza King' to 'McNano'.")
-			dispensable_reagents -= list(/datum/reagent/ethanol/thirteenloko)
-			hackedcheck = 0
-			return
+			dispensable_reagents -= list(/datum/reagent/drink/grapesoda, /datum/reagent/ethanol/thirteenloko)
+		hackedcheck = !hackedcheck
+		return TRUE
+
+	return ..()
 
 /obj/machinery/chem_dispenser/beer
 	icon_state = "booze_dispenser"
@@ -281,25 +284,24 @@
 		/datum/reagent/ethanol/vodka, /datum/reagent/ethanol/whiskey, /datum/reagent/ethanol/wine
 	)
 
-/obj/machinery/chem_dispenser/beer/attackby(obj/item/B, mob/user)
-	..()
-	if(ismultitool(B))
-		if(hackedcheck == 0)
+/obj/machinery/chem_dispenser/beer/attack_tool(obj/item/tool, mob/user)
+	if(ismultitool(tool))
+		if(!hackedcheck)
 			to_chat(user, "You disable the 'nanotrasen-are-cheap-bastards' lock, enabling hidden and very expensive boozes.")
 			dispensable_reagents += list(
 				/datum/reagent/drink/berryjuice, /datum/reagent/ethanol/goldschlager, /datum/reagent/ethanol/patron,
 				/datum/reagent/drink/watermelonjuice
 			)
-			hackedcheck = 1
-			return
 		else
 			to_chat(user, "You re-enable the 'nanotrasen-are-cheap-bastards' lock, disabling hidden and very expensive boozes.")
 			dispensable_reagents -= list(
 				/datum/reagent/drink/berryjuice, /datum/reagent/ethanol/goldschlager, /datum/reagent/ethanol/patron,
 				/datum/reagent/drink/watermelonjuice
 			)
-			hackedcheck = 0
-			return
+		hackedcheck = !hackedcheck
+		return TRUE
+
+	return ..()
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -357,29 +359,31 @@
 				return
 			stat |= NOPOWER
 
-/obj/machinery/chem_master/attackby(obj/item/B, mob/user)
-	if(istype(B, /obj/item/reagent_holder/glass))
-		if(src.beaker)
+/obj/machinery/chem_master/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/glass))
+		if(isnotnull(beaker))
 			to_chat(user, "A beaker is already loaded into the machine.")
-			return
-		src.beaker = B
+			return TRUE
+		beaker = I
 		user.drop_item()
-		B.forceMove(src)
+		I.forceMove(src)
 		to_chat(user, "You add the beaker to the machine!")
-		src.updateUsrDialog()
+		updateUsrDialog()
 		icon_state = "mixer1"
+		return TRUE
 
-	else if(istype(B, /obj/item/pill_bottle))
-		if(src.loaded_pill_bottle)
+	if(istype(I, /obj/item/pill_bottle))
+		if(isnotnull(loaded_pill_bottle))
 			to_chat(user, "A pill bottle is already loaded into the machine.")
-			return
-
-		src.loaded_pill_bottle = B
+			return TRUE
+		loaded_pill_bottle = I
 		user.drop_item()
-		B.forceMove(src)
+		I.forceMove(src)
 		to_chat(user, "You add the pill bottle into the dispenser slot!")
-		src.updateUsrDialog()
-	return
+		updateUsrDialog()
+		return TRUE
+
+	return ..()
 
 /obj/machinery/chem_master/Topic(href, href_list)
 	. = ..()
@@ -853,7 +857,7 @@
 	onclose(user, "pandemic")
 	return
 
-/obj/machinery/computer/pandemic/attackby(obj/item/I, mob/user)
+/obj/machinery/computer/pandemic/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/reagent_holder/glass))
 		if(stat & (NOPOWER | BROKEN))
 			return TRUE
@@ -941,51 +945,48 @@
 	return
 
 
-/obj/machinery/reagentgrinder/attackby(obj/item/O, mob/user)
-
-	if(istype(O, /obj/item/reagent_holder/glass) || \
-		istype(O, /obj/item/reagent_holder/food/drinks/drinkingglass) || \
-		istype(O, /obj/item/reagent_holder/food/drinks/shaker))
-
-		if(beaker)
-			return 1
-		else
-			src.beaker =  O
-			user.drop_item()
-			O.forceMove(src)
-			update_icon()
-			src.updateUsrDialog()
-			return 0
+/obj/machinery/reagentgrinder/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/glass) || \
+		istype(I, /obj/item/reagent_holder/food/drinks/drinkingglass) || \
+		istype(I, /obj/item/reagent_holder/food/drinks/shaker))
+		if(isnotnull(beaker))
+			return TRUE
+		beaker = I
+		user.drop_item()
+		I.forceMove(src)
+		update_icon()
+		updateUsrDialog()
+		return TRUE
 
 	if(length(holdingitems) >= limit)
-		to_chat(usr, "The machine cannot hold anymore items.")
-		return 1
+		to_chat(user, "The machine cannot hold anymore items.")
+		return TRUE
 
 	//Fill machine with the plantbag!
-	if(istype(O, /obj/item/bag/plants))
-		for(var/obj/item/reagent_holder/food/snacks/grown/G in O.contents)
-			O.contents -= G
+	if(istype(I, /obj/item/bag/plants))
+		for(var/obj/item/reagent_holder/food/snacks/grown/G in I.contents)
+			I.contents -= G
 			G.forceMove(src)
 			holdingitems += G
 			if(length(holdingitems) >= limit) //Sanity checking so the blender doesn't overfill
 				to_chat(user, "You fill the All-In-One grinder to the brim.")
 				break
 
-		if(!length(O.contents))
+		if(!length(I.contents))
 			to_chat(user, "You empty the plant bag into the All-In-One grinder.")
 
-		src.updateUsrDialog()
-		return 0
+		updateUsrDialog()
+		return TRUE
 
-	if(!is_type_in_list(O, blend_items) && !is_type_in_list(O, juice_items))
+	if(!is_type_in_list(I, blend_items) && !is_type_in_list(I, juice_items))
 		to_chat(user, "Cannot refine into a reagent.")
-		return 1
+		return TRUE
 
-	user.before_take_item(O)
-	O.forceMove(src)
-	holdingitems += O
-	src.updateUsrDialog()
-	return 0
+	user.before_take_item(I)
+	I.forceMove(src)
+	holdingitems += I
+	updateUsrDialog()
+	return TRUE
 
 /obj/machinery/reagentgrinder/attack_ai(mob/user)
 	return 0

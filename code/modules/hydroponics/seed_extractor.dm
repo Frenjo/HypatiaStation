@@ -6,15 +6,16 @@
 	density = TRUE
 	anchored = TRUE
 
-/obj/machinery/seed_extractor/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/reagent_holder/food/snacks/grown))
-		var/obj/item/reagent_holder/food/snacks/grown/F = O
+/obj/machinery/seed_extractor/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/food/snacks/grown) || istype(I, /obj/item/grown))
+		var/obj/item/grown/F = I // Edible produce isn't a subtype of this, but it has all of the same vars.
+		if(isnull(F.seed))
+			to_chat(user, SPAN_WARNING("\The [F] doesn't have any seeds."))
+			return TRUE
 		user.drop_item()
 		to_chat(user, SPAN_NOTICE("You extract some seeds from the [F.name]."))
 		var/seed = F.seed
-		var/t_amount = 0
-		var/t_max = rand(1, 4)
-		while(t_amount < t_max)
+		for(var/i in 1 to rand(1, 4))
 			var/obj/item/seeds/t_prod = new seed(loc)
 			t_prod.species = F.species
 			t_prod.lifespan = F.lifespan
@@ -23,32 +24,14 @@
 			t_prod.production = F.production
 			t_prod.yield = F.yield
 			t_prod.potency = F.potency
-			t_amount++
-		qdel(O)
+		qdel(I)
+		return TRUE
 
-	else if(istype(O, /obj/item/grown))
-		var/obj/item/grown/F = O
-		user.drop_item()
-		to_chat(user, SPAN_NOTICE("You extract some seeds from the [F.name]."))
-		var/seed = F.seed
-		var/t_amount = 0
-		var/t_max = rand(1, 4)
-		while(t_amount < t_max)
-			var/obj/item/seeds/t_prod = new seed(loc)
-			t_prod.species = F.species
-			t_prod.lifespan = F.lifespan
-			t_prod.endurance = F.endurance
-			t_prod.maturation = F.maturation
-			t_prod.production = F.production
-			t_prod.yield = F.yield
-			t_prod.potency = F.potency
-			t_amount++
-		qdel(O)
-
-	else if(istype(O, /obj/item/stack/tile/grass))
-		var/obj/item/stack/tile/grass/S = O
+	if(istype(I, /obj/item/stack/tile/grass))
+		var/obj/item/stack/tile/grass/S = I
 		to_chat(user, SPAN_NOTICE("You extract some seeds from the [S.name]."))
 		S.use(1)
 		new /obj/item/seeds/grass(loc)
+		return TRUE
 
-	return
+	return ..()
