@@ -11,6 +11,7 @@
 	name = "Hostile Hive"
 
 	role_type = SPECIAL_ROLE_HIVE
+	ban_name = "hostile hive"
 
 	report_name = "hostile hivebots"
 	report_objectives = TRUE
