@@ -880,7 +880,7 @@ default behaviour is:
 		to_chat(src, SPAN_WARNING("There are no available vents to travel to, they could be welded."))
 		return
 
-	var/obj/selection = input("Select a destination.", "Duct System") as null | anything in sortAssoc(vents)
+	var/obj/selection = input(src, "Select a destination.", "Duct System") as null | anything in sortAssoc(vents)
 	if(!selection)
 		return
 

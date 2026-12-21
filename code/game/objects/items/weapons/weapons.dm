@@ -274,7 +274,7 @@
 	for(var/obj/machinery/camera/C in cameras)
 		friendly_cameras.Add(C.c_tag)
 
-	var/target = input("Select the camera to observe", null) as null | anything in friendly_cameras
+	var/target = input(user, "Select the camera to observe", null) as null | anything in friendly_cameras
 	if(!target)
 		return
 	for(var/obj/machinery/camera/C in cameras)

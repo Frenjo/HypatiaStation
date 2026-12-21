@@ -272,7 +272,7 @@
 		"hyperzine" = /datum/reagent/hyperzine,
 		"alkysine" = /datum/reagent/alkysine
 	)
-	var/chem = input("Select a chemical to secrete.", "Chemicals") in secretable_chemicals
+	var/chem = input(src, "Select a chemical to secrete.", "Chemicals") in secretable_chemicals
 
 	if(chemicals < 50 || !host || controlling || !src || stat) //Sanity check.
 		return

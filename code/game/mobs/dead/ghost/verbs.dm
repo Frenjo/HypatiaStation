@@ -74,7 +74,7 @@ GLOBAL_GLOBL_INIT(mouse_respawn_time, 5 MINUTES) // Amount of time that must pas
 	set desc = "Follow and haunt a mob."
 
 	var/list/mobs = getmobs()
-	var/input = input("Please, select a mob!", "Haunt", null, null) as null|anything in mobs
+	var/input = input(src, "Please, select a mob!", "Haunt", null) as null|anything in mobs
 	var/mob/target = mobs[input]
 	ManualFollow(target)
 
@@ -88,7 +88,7 @@ GLOBAL_GLOBL_INIT(mouse_respawn_time, 5 MINUTES) // Amount of time that must pas
 		var/target = null // Chosen target.
 
 		dest.Add(getmobs()) // Fill list, prompt user with list
-		target = input("Please, select a player!", "Jump to Mob", null, null) as null|anything in dest
+		target = input(src, "Please, select a player!", "Jump to Mob", null) as null|anything in dest
 
 		if(isnull(target)) // Make sure we actually have a target
 			return

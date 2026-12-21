@@ -99,7 +99,7 @@
 				areaindex[tmpname] = 1
 			L[tmpname] = I
 
-	var/desc = input("Please select a location to lock in.", "Locking Computer") in L
+	var/desc = input(usr, "Please select a location to lock in.", "Locking Computer") in L
 	src.locked = L[desc]
 	for(var/mob/O in hearers(src, null))
 		O.show_message(SPAN_INFO("Locked In"), 2)

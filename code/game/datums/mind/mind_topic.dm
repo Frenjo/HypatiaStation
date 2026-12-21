@@ -15,7 +15,7 @@
 		log_admin("[key_name(user)] has changed [key_name(current)]'s assigned role to [new_job].")
 
 	else if(topic.has("memory_edit"))
-		var/new_memo = copytext(sanitize(input("Write new memory", "Memory", memory) as null | message), 1, MAX_MESSAGE_LEN)
+		var/new_memo = copytext(sanitize(input(user, "Write new memory", "Memory", memory) as null | message), 1, MAX_MESSAGE_LEN)
 		if(isnull(new_memo))
 			return FALSE
 		memory = new_memo
@@ -37,7 +37,7 @@
 			if(!def_value) // If it's a custom objective, it will be an empty string.
 				def_value = "custom"
 
-		var/new_obj_type = input("Select objective type:", "Objective type", def_value) as null | anything in list("assassinate", "debrain", "protect", "prevent", "harm", "brig", "hijack", "escape", "survive", "steal", "download", "nuclear", "capture", "absorb", "custom")
+		var/new_obj_type = input(user, "Select objective type:", "Objective type", def_value) as null | anything in list("assassinate", "debrain", "protect", "prevent", "harm", "brig", "hijack", "escape", "survive", "steal", "download", "nuclear", "capture", "absorb", "custom")
 		if(isnull(new_obj_type))
 			return FALSE
 
@@ -61,7 +61,7 @@
 					var/datum/objective/objec = objective
 					def_target = objec.target.current
 
-				var/new_target = input("Select target:", "Objective target", def_target) as null|anything in possible_targets
+				var/new_target = input(user, "Select target:", "Objective target", def_target) as null|anything in possible_targets
 				if(isnull(new_target))
 					return FALSE
 
@@ -116,7 +116,7 @@
 				if(objective?.type == text2path("/datum/objective/[new_obj_type]"))
 					def_num = objective.target_amount
 
-				var/target_number = input("Input target number:", "Objective", def_num) as num | null
+				var/target_number = input(user, "Input target number:", "Objective", def_num) as num | null
 				if(isnull(target_number)) // Ordinarily, you wouldn't need isnull. In this case, the value may already exist.
 					return FALSE
 
@@ -134,7 +134,7 @@
 				new_objective.target_amount = target_number
 
 			if("custom")
-				var/expl = copytext(sanitize(input("Custom objective:", "Objective", objective ? objective.explanation_text : "") as text | null), 1, MAX_MESSAGE_LEN)
+				var/expl = copytext(sanitize(input(user, "Custom objective:", "Objective", objective ? objective.explanation_text : "") as text | null), 1, MAX_MESSAGE_LEN)
 				if(isnull(expl))
 					return FALSE
 				new_objective = new /datum/objective()
@@ -272,7 +272,7 @@
 				if(user.client.holder.rights & R_FUN)
 					var/obj/item/uplink/suplink = find_syndicate_uplink()
 					var/crystals = suplink?.uses
-					crystals = input("Amount of telecrystals for [key]", "Syndicate uplink", crystals) as null | num
+					crystals = input(user, "Amount of telecrystals for [key]", "Syndicate uplink", crystals) as null | num
 					if(isnotnull(crystals))
 						suplink?.uses = crystals
 			if("uplink")

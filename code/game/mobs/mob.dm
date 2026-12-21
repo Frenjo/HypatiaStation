@@ -539,7 +539,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	var/eye_name = null
 
 	var/ok = "[is_admin ? "Admin Observe" : "Observe"]"
-	eye_name = input("Please, select a player!", ok, null, null) as null | anything in creatures
+	eye_name = input(src, "Please, select a player!", ok, null) as null | anything in creatures
 
 	if(isnull(eye_name))
 		return
@@ -909,7 +909,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 			to_chat(U, "[src] has nothing stuck in their wounds that is large enough to remove.")
 		return
 
-	var/obj/item/selection = input("What do you want to yank out?", "Embedded objects") in valid_objects
+	var/obj/item/selection = input(usr, "What do you want to yank out?", "Embedded objects") in valid_objects
 
 	if(self)
 		to_chat(src, SPAN_WARNING("You attempt to get a good grip on the [selection] in your body."))

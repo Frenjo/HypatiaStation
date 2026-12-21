@@ -24,10 +24,10 @@ GLOBAL_GLOBL(can_call_ert)
 	if(GLOBL.send_emergency_team)
 		to_chat(usr, SPAN_WARNING("Central Command has already dispatched an emergency response team!"))
 		return
-	if(alert("Do you want to dispatch an Emergency Response Team?", , "Yes", "No") != "Yes")
+	if(alert(src, "Do you want to dispatch an Emergency Response Team?", , "Yes", "No") != "Yes")
 		return
 	if(!IS_SEC_LEVEL(/decl/security_level/red)) // Allow admins to reconsider if the alert level isn't Red
-		switch(alert("The station is not in red alert. Do you still want to dispatch a response team?", , "Yes", "No"))
+		switch(alert(src, "The station is not in red alert. Do you still want to dispatch a response team?", , "Yes", "No"))
 			if("No")
 				return
 	if(GLOBL.send_emergency_team)
@@ -130,25 +130,25 @@ GLOBAL_GLOBL(can_call_ert)
 
 	//todo: god damn this.
 	//make it a panel, like in character creation
-	var/new_facial = input("Please select facial hair color.", "Character Generation") as color
+	var/new_facial = input(src, "Please select facial hair color.", "Character Generation") as color
 	if(new_facial)
 		M.r_facial = hex2num(copytext(new_facial, 2, 4))
 		M.g_facial = hex2num(copytext(new_facial, 4, 6))
 		M.b_facial = hex2num(copytext(new_facial, 6, 8))
 
-	var/new_hair = input("Please select hair color.", "Character Generation") as color
+	var/new_hair = input(src, "Please select hair color.", "Character Generation") as color
 	if(new_facial)
 		M.r_hair = hex2num(copytext(new_hair, 2, 4))
 		M.g_hair = hex2num(copytext(new_hair, 4, 6))
 		M.b_hair = hex2num(copytext(new_hair, 6, 8))
 
-	var/new_eyes = input("Please select eye color.", "Character Generation") as color
+	var/new_eyes = input(src, "Please select eye color.", "Character Generation") as color
 	if(new_eyes)
 		M.r_eyes = hex2num(copytext(new_eyes, 2, 4))
 		M.g_eyes = hex2num(copytext(new_eyes, 4, 6))
 		M.b_eyes = hex2num(copytext(new_eyes, 6, 8))
 
-	var/new_tone = input("Please select skin tone level: 1-220 (1=albino, 35=caucasian, 150=black, 220='very' black)", "Character Generation") as text
+	var/new_tone = input(src, "Please select skin tone level: 1-220 (1=albino, 35=caucasian, 150=black, 220='very' black)", "Character Generation") as text
 
 	if(!new_tone)
 		new_tone = 35

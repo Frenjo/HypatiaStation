@@ -72,7 +72,7 @@
 	icon_state = "pinoff"
 	thing_to_find = null
 
-	switch(alert("Please select the mode you want to put the pinpointer in.", "Pinpointer Mode Select", "Location", "Disk Recovery", "Other Signature"))
+	switch(alert(usr, "Please select the mode you want to put the pinpointer in.", "Pinpointer Mode Select", "Location", "Disk Recovery", "Other Signature"))
 		if("Location")
 			var/targetX = input(usr, "Please input the x coordinate to search for.", "Location?", "") as num
 			if(!targetX || !(usr in view(1, src)))
@@ -90,11 +90,11 @@
 			return attack_self()
 
 		if("Other Signature")
-			switch(alert("Search for item signature or DNA fragment?", "Signature Mode Select", "", "Item", "DNA"))
+			switch(alert(usr, "Search for item signature or DNA fragment?", "Signature Mode Select", "", "Item", "DNA"))
 				if("Item")
 					var/datum/objective/steal/temp_objective
 					temp_objective = temp_objective // To suppress a 'variable defined but not used' error.
-					var/target_item = input("Select item to search for.", "Item Mode Select","") as null | anything in temp_objective.possible_items
+					var/target_item = input(usr, "Select item to search for.", "Item Mode Select","") as null | anything in temp_objective.possible_items
 					if(!target_item)
 						return
 					thing_to_find = locate(temp_objective.possible_items[target_item])
@@ -103,7 +103,7 @@
 						return
 					to_chat(usr, SPAN_INFO("You set the pinpointer to locate [target_item]."))
 				if("DNA")
-					var/dna_string = input("Input DNA string to search for.", "Please Enter String.", "")
+					var/dna_string = input(usr, "Input DNA string to search for.", "Please Enter String.", "")
 					if(!dna_string)
 						return
 					for(var/mob/living/carbon/M in GLOBL.mob_list)

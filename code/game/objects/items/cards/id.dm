@@ -136,13 +136,13 @@
 		//Stop giving the players unsanitized unputs! You are giving ways for players to intentionally crash clients! -Nodrak
 		var/t = reject_bad_name(input(user, "What name would you like to put on this card?", "Agent card name", ishuman(user) ? user.real_name : user.name))
 		if(!t) //Same as mobs/dead/new_player/preferences.dm
-			alert("Invalid name.")
+			alert(user, "Invalid name.")
 			return
 		registered_name = t
 
 		var/u = copytext(sanitize(input(user, "What occupation would you like to put on this card?\nNote: This will not grant any access levels other than Maintenance.", "Agent card job assignment", "Agent")),1,MAX_MESSAGE_LEN)
 		if(!u)
-			alert("Invalid assignment.")
+			alert(user, "Invalid assignment.")
 			registered_name = ""
 			return
 		assignment = u
@@ -153,17 +153,17 @@
 		if(isnull(registered_user))
 			registered_user = user  //
 
-		switch(alert("Would you like to display the ID, or retitle it?", "Choose.", "Rename", "Show"))
+		switch(alert(user, "Would you like to display the ID, or retitle it?", "Choose.", "Rename", "Show"))
 			if("Rename")
 				var/t = copytext(sanitize(input(user, "What name would you like to put on this card?", "Agent card name", ishuman(user) ? user.real_name : user.name)),1,26)
 				if(!t || t == "Unknown" || t == "floor" || t == "wall" || t == "r-wall") //Same as mobs/dead/new_player/preferences.dm
-					alert("Invalid name.")
+					alert(user, "Invalid name.")
 					return
 				registered_name = t
 
 				var/u = copytext(sanitize(input(user, "What occupation would you like to put on this card?\nNote: This will not grant any access levels other than Maintenance.", "Agent card job assignment", "Assistant")),1,MAX_MESSAGE_LEN)
 				if(!u)
-					alert("Invalid assignment.")
+					alert(user, "Invalid assignment.")
 					return
 				assignment = u
 				update_name()

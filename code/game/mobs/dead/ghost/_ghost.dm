@@ -212,7 +212,7 @@ Works together with spawning an observer, noted above.
 	spawn(30)
 		usr.verbs.Add(/mob/dead/ghost/proc/dead_tele)
 	var/A
-	A = input("Area to jump to", "BOOYEA", A) as null|anything in GLOBL.ghostteleportlocs
+	A = input(src, "Area to jump to", "BOOYEA", A) as null|anything in GLOBL.ghostteleportlocs
 	var/area/thearea = GLOBL.ghostteleportlocs[A]
 	if(isnull(thearea))
 		return

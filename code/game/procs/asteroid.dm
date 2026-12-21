@@ -129,20 +129,20 @@ GLOBAL_GLOBL_LIST_NEW(spawned_surprises)
 /proc/admin_spawn_room_at_pos()
 	var/wall
 	var/floor
-	var/x = input("X position", "X pos", usr.x)
-	var/y = input("Y position", "Y pos", usr.y)
-	var/z = input("Z position", "Z pos", usr.z)
-	var/x_len = input("Desired length.", "Length", 5)
-	var/y_len = input("Desired width.", "Width", 5)
-	var/clean = input("Delete existing items in area?", "Clean area?", 0)
-	switch(alert("Wall type", null, "Reinforced wall", "Regular wall", "Resin wall"))
+	var/x = input(usr, "X position", "X pos", usr.x)
+	var/y = input(usr, "Y position", "Y pos", usr.y)
+	var/z = input(usr, "Z position", "Z pos", usr.z)
+	var/x_len = input(usr, "Desired length.", "Length", 5)
+	var/y_len = input(usr, "Desired width.", "Width", 5)
+	var/clean = input(usr, "Delete existing items in area?", "Clean area?", 0)
+	switch(alert(usr, "Wall type", null, "Reinforced wall", "Regular wall", "Resin wall"))
 		if("Reinforced wall")
 			wall = /turf/closed/wall/reinforced
 		if("Regular wall")
 			wall = /turf/closed/wall
 		if("Resin wall")
 			wall = /obj/effect/alien/resin
-	switch(alert("Floor type", null, "Regular floor", "Reinforced floor"))
+	switch(alert(usr, "Floor type", null, "Regular floor", "Reinforced floor"))
 		if("Regular floor")
 			floor = /turf/open/floor/tiled
 		if("Reinforced floor")

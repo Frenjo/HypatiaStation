@@ -238,18 +238,18 @@
 		helmet.forceMove(GET_TURF(src))
 		helmet = null
 	else if(href_list["select_department"])
-		target_department = input("Please select the target department paintjob.", "Suit cycler", null) as null|anything in departments
+		target_department = input(usr, "Please select the target department paintjob.", "Suit cycler", null) as null|anything in departments
 	else if(href_list["select_species"])
 		var/list/species_names = list()
 		for(var/path in species)
 			var/decl/species/species_decl = GET_DECL_INSTANCE(path)
 			species_names.Add(species_decl.name)
-		target_species = GLOBL.all_species[input("Please select the target species configuration.", "Suit cycler", null) as null|anything in species_names]
+		target_species = GLOBL.all_species[input(usr, "Please select the target species configuration.", "Suit cycler", null) as null|anything in species_names]
 	else if(href_list["select_rad_level"])
 		var/choices = list(1, 2, 3)
 		if(emagged)
 			choices = list(1, 2, 3, 4, 5)
-		radiation_level = input("Please select the desired radiation level.", "Suit cycler", null) as null|anything in choices
+		radiation_level = input(usr, "Please select the desired radiation level.", "Suit cycler", null) as null|anything in choices
 	else if(href_list["repair_suit"])
 		if(!suit)
 			return

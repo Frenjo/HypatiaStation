@@ -8,7 +8,7 @@
 	return attack_hand(user)
 
 /obj/structure/signpost/attack_hand(mob/user)
-	switch(alert("Travel back to ss13?", , "Yes", "No"))
+	switch(alert(user, "Travel back to ss13?", , "Yes", "No"))
 		if("Yes")
 			if(user.z != src.z)
 				return

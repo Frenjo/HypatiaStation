@@ -101,7 +101,7 @@ var/engwords = list(
 		if("clear")
 			words[words[number]] = words[number]
 		if("change")
-			words[words[number]] = input("Enter the translation for [words[number]]", "Word notes") in engwords
+			words[words[number]] = input(user, "Enter the translation for [words[number]]", "Word notes") in engwords
 			for (var/w in words)
 				if((words[w] == words[words[number]]) && (w != words[number]))
 					words[w] = w

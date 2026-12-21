@@ -160,11 +160,11 @@
 	var/text = null
 
 	targets += getmobs() //Fill list, prompt user with list
-	target = input("Select a creature!", "Speak to creature", null, null) as null|anything in targets
+	target = input(src, "Select a creature!", "Speak to creature", null) as null|anything in targets
 
 	if(!target) return
 
-	text = input("What would you like to say?", "Speak to creature", null, null)
+	text = input(src, "What would you like to say?", "Speak to creature", null, null)
 
 	text = trim(copytext(sanitize(text), 1, MAX_MESSAGE_LEN))
 
@@ -204,7 +204,7 @@
 	set desc = "Whisper silently to someone over a distance."
 	set category = "Abilities"
 
-	var/msg = sanitize(input("Message:", "Psychic Whisper") as text | null)
+	var/msg = sanitize(input(src, "Message:", "Psychic Whisper") as text | null)
 	if(msg)
 		log_say("PsychicWhisper: [key_name(src)]->[M.key] : [msg]")
 		to_chat(M, SPAN_ALIUM("You hear a strange, alien voice in your head... \italic [msg]"))

@@ -96,7 +96,7 @@
 	. = ..()
 	lawpos = 0
 	while(lawpos < 15)
-		lawpos = input("Please enter the priority for your new law. Can only write to law sectors 15 and above.", "Law Priority (15+)", lawpos) as num
+		lawpos = input(user, "Please enter the priority for your new law. Can only write to law sectors 15 and above.", "Law Priority (15+)", lawpos) as num
 	lawpos = min(lawpos, 50)
 	newFreeFormLaw = copytext(sanitize(input(usr, "Please enter a new law for the AI.", "Freeform Law Entry", null)), 1, MAX_MESSAGE_LEN)
 	desc = "A 'freeform' AI module: ([lawpos]) '[newFreeFormLaw]'"

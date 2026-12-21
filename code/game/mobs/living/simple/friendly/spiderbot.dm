@@ -246,7 +246,7 @@
 		if(I.loc != src && I.w_class <= 2)
 			items.Add(I)
 
-	var/obj/selection = input("Select an item.", "Pickup") in items
+	var/obj/selection = input(src, "Select an item.", "Pickup") in items
 
 	if(selection)
 		for(var/obj/item/I in view(1, src))

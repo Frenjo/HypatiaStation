@@ -251,7 +251,7 @@
 
 /mob/living/carbon/human/Animalize()
 	var/list/mobtypes = typesof(/mob/living/simple)
-	var/mobpath = input("Which type of mob should [src] turn into?", "Choose a type") in mobtypes
+	var/mobpath = input(usr, "Which type of mob should [src] turn into?", "Choose a type") in mobtypes
 
 	if(!safe_animal(mobpath))
 		to_chat(usr, SPAN_WARNING("Sorry but this mob type is currently unavailable."))
@@ -282,7 +282,7 @@
 
 /mob/proc/Animalize()
 	var/list/mobtypes = typesof(/mob/living/simple)
-	var/mobpath = input("Which type of mob should [src] turn into?", "Choose a type") in mobtypes
+	var/mobpath = input(usr, "Which type of mob should [src] turn into?", "Choose a type") in mobtypes
 
 	if(!safe_animal(mobpath))
 		to_chat(usr, SPAN_WARNING("Sorry but this mob type is currently unavailable."))

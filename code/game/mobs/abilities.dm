@@ -48,7 +48,7 @@ Creature-level abilities.
 		if(!isnull(C.client))
 			creatures.Add(C)
 
-	var/mob/target = input("Who do you want to project your words to?") as null | anything in creatures
+	var/mob/target = input(src, "Who do you want to project your words to?") as null | anything in creatures
 	if(isnull(target))
 		return
 
@@ -57,8 +57,8 @@ Creature-level abilities.
 		SPAN_INFO("You focus intently on [target].")
 	)
 
-	var/intensity = input("How intense do you want the projection to be?") in list(1, 2, 3)
-	var/say = input("What do you wish to say?")
+	var/intensity = input(src, "How intense do you want the projection to be?") in list(1, 2, 3)
+	var/say = input(src, "What do you wish to say?")
 
 	var/decl/species/target_species = target.get_species_instance()
 	if(target_species?.is_telepathic)

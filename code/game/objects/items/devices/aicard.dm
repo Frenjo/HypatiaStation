@@ -99,7 +99,7 @@
 			return
 
 		if("Wipe")
-			var/confirm = alert("Are you sure you want to wipe this card's memory? This cannot be undone once started.", "Confirm Wipe", "Yes", "No")
+			var/confirm = alert(user, "Are you sure you want to wipe this card's memory? This cannot be undone once started.", "Confirm Wipe", "Yes", "No")
 			if(confirm == "Yes")
 				if(isnull(src) || !in_range(src, user) || user.machine != src)
 					CLOSE_BROWSER(user, "window=aicard")

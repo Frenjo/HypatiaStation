@@ -8,7 +8,7 @@
 		if(tray.nutrilevel < 10 && src.Adjacent(tray))
 			trays += tray
 
-	var/obj/machinery/hydroponics/target = input("Select a tray:") as null|anything in trays
+	var/obj/machinery/hydroponics/target = input(src, "Select a tray:") as null|anything in trays
 
 	if(!src || !target || target.nutrilevel == 10) return //Sanity check.
 
@@ -26,7 +26,7 @@
 		if(tray.weedlevel > 0 && src.Adjacent(tray))
 			trays += tray
 
-	var/obj/machinery/hydroponics/target = input("Select a tray:") as null|anything in trays
+	var/obj/machinery/hydroponics/target = input(src, "Select a tray:") as null|anything in trays
 
 	if(!src || !target || target.weedlevel == 0) return //Sanity check.
 

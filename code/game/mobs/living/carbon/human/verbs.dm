@@ -28,7 +28,7 @@
 			I.color = UI_style_color_new
 			I.alpha = UI_style_alpha_new
 
-	if(alert("Like it? Save changes?", ,"Yes", "No") == "Yes")
+	if(alert(src, "Like it? Save changes?", ,"Yes", "No") == "Yes")
 		client.prefs.UI_style = UI_style_new
 		client.prefs.UI_style_alpha = UI_style_alpha_new
 		client.prefs.UI_style_color = UI_style_color_new

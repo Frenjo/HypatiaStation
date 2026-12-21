@@ -127,7 +127,7 @@
 			var/datum/job/job = topic.get_and_locate("job")
 			if(isnotnull(job))
 				var/choices = list(job.title) + job.alt_titles
-				var/choice = input("Pick a title for [job.title].", "Character Generation", GetPlayerAltTitle(job)) as anything in choices | null
+				var/choice = input(user, "Pick a title for [job.title].", "Character Generation", GetPlayerAltTitle(job)) as anything in choices | null
 				if(choice)
 					SetPlayerAltTitle(job, choice)
 
