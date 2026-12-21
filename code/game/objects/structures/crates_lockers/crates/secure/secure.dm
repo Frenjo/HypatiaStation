@@ -62,24 +62,34 @@
 	else
 		src.toggle(user)
 
-/obj/structure/closet/crate/secure/attackby(obj/item/W, mob/user)
-	if(is_type_in_list(W, list(/obj/item/package_wrap, /obj/item/stack/cable_coil, /obj/item/radio/electropack, /obj/item/wirecutters)))
+/obj/structure/closet/crate/secure/attack_emag(obj/item/card/emag/emag, mob/user, uses)
+	if(!locked)
+		return FALSE
+
+	break_lock(user)
+	return TRUE
+
+/obj/structure/closet/crate/secure/use_on_closed(obj/item/I, mob/user)
+	if(istype(I, /obj/item/package_wrap) || istype(I, /obj/item/radio/electropack) || iswirecutter(I))
 		return ..()
-	if(locked && (istype(W, /obj/item/card/emag) || istype(W, /obj/item/melee/energy/blade)))
-		cut_overlays()
-		add_overlay(emag)
-		add_overlay(sparks)
-		spawn(6)
-			remove_overlay(sparks) //Tried lots of stuff but nothing works right. so i have to use this *sadface*
-		playsound(src, "sparks", 60, 1)
-		src.locked = 0
-		src.broken = 1
-		to_chat(user, SPAN_NOTICE("You unlock \the [src]."))
-		return
-	if(!opened)
-		src.togglelock(user)
-		return
-	return ..()
+
+	if(locked && istype(I, /obj/item/melee/energy/blade))
+		break_lock(user)
+		return TRUE
+
+	togglelock(user)
+	return I.would_hit(user)
+
+/obj/structure/closet/crate/secure/proc/break_lock(mob/user)
+	cut_overlays()
+	add_overlay(emag)
+	add_overlay(sparks)
+	spawn(6)
+		remove_overlay(sparks) //Tried lots of stuff but nothing works right. so i have to use this *sadface*
+	playsound(src, "sparks", 60, 1)
+	locked = 0
+	broken = 1
+	to_chat(user, SPAN_NOTICE("You unlock \the [src]."))
 
 /obj/structure/closet/crate/secure/emp_act(severity)
 	for(var/obj/O in src)

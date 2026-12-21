@@ -27,18 +27,15 @@
 
 /obj/item/stack/sheet/glass/attack_tool(obj/item/tool, mob/user)
 	if(iscable(tool))
-		var/obj/item/stack/cable_coil/cable = tool
-		if(!cable.use(5))
-			to_chat(user, SPAN_WARNING("There is not enough wire in this coil, you need 5 lengths!"))
-			return TRUE
-		if(!use(1))
-			to_chat(user, SPAN_WARNING("There is not enough glass in the stack."))
-			return TRUE
-		user.visible_message(
-			SPAN_NOTICE("[user] attaches some wire to \the [src]."),
-			SPAN_NOTICE("You attach some wire to \the [src].")
-		)
-		new /obj/item/stack/light_w(GET_TURF(src))
+		var/turf/drop_turf = GET_TURF(src) // This might be the last sheet.
+		var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(cable.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You attach some wire to \the [src]."),
+			others_message = SPAN_NOTICE("[user] attaches some wire to \the [src]."),
+			amount = 5
+		) && cable.use_up(tool, 5) && use(1))
+			new /obj/item/stack/light_w(drop_turf)
 		return TRUE
 
 	return ..()
@@ -50,12 +47,7 @@
 		new_glass.add_fingerprint(user)
 		new_glass.add_to_stacks(user)
 		rods.use(1)
-		var/obj/item/stack/sheet/glass/glass = src
-		qdel(src)
-		var/replace = (user.get_inactive_hand() == glass)
-		glass.use(1)
-		if(isnull(glass) && isnull(new_glass) && replace)
-			user.put_in_hands(new_glass)
+		use_for(1, new_glass, user)
 		return TRUE
 
 	return ..()
@@ -276,12 +268,7 @@
 		new_glass.add_fingerprint(user)
 		new_glass.add_to_stacks(user)
 		rods.use(1)
-		var/obj/item/stack/sheet/glass/glass = src
-		qdel(src)
-		var/replace = (user.get_inactive_hand() == glass)
-		glass.use(1)
-		if(isnull(glass) && isnull(new_glass) && replace)
-			user.put_in_hands(new_glass)
+		use_for(1, new_glass, user)
 		return TRUE
 	return ..()
 
@@ -332,8 +319,8 @@
 
 /obj/item/shard/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
-		var/obj/item/welding_torch/welder = tool
-		if(!welder.remove_fuel(0, user))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!welder.do_job(tool, user, src))
 			return TRUE
 		var/turf/T = GET_TURF(src)
 		var/obj/item/stack/sheet/glass/new_glass = new /obj/item/stack/sheet/glass(T)

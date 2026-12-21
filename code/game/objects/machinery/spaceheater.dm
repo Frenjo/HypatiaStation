@@ -43,15 +43,17 @@
 
 /obj/machinery/space_heater/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		open = !open
-		user.visible_message(
-			SPAN_INFO("[user] [open ? "opens" : "closes"] the hatch on the [src]."),
-			SPAN_INFO("You [open ? "open" : "close"] the hatch on the [src].")
-		)
-		update_icon()
-		if(!open && user.machine == src)
-			CLOSE_BROWSER(user, "window=spaceheater")
-			user.unset_machine()
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = SPAN_INFO("You [open ? "close" : "open"] the hatch on \the [src]."),
+			others_message = SPAN_INFO("[user] [open ? "closes" : "opens"] the hatch on \the [src].")
+		))
+			open = !open
+			update_icon()
+			if(!open && user.machine == src)
+				CLOSE_BROWSER(user, "window=spaceheater")
+				user.unset_machine()
 		return TRUE
 
 	return ..()

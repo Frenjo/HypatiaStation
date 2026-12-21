@@ -83,9 +83,10 @@
 
 /obj/structure/toilet/attack_tool(obj/item/tool, mob/user)
 	if(iscrowbar(tool))
-		to_chat(user, SPAN_NOTICE("You start to [cistern ? "replace the lid on" : "lift the lid off"] the cistern."))
+		var/was_open = cistern
 		playsound(loc, 'sound/effects/stonedoor_openclose.ogg', 50, 1)
-		if(do_after(user, 3 SECONDS))
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(tool, user, src, 3 SECONDS, SPAN_NOTICE("You start to [cistern ? "replace the lid on" : "lift the lid off"] the cistern.")) && cistern == was_open)
 			user.visible_message(
 				SPAN_NOTICE("[user] [cistern ? "replaces the lid on" : "lifts the lid off"] the cistern!"),
 				SPAN_NOTICE("You [cistern ? "replace the lid on" : "lift the lid off"] the cistern!"),
@@ -177,8 +178,8 @@
 
 /obj/machinery/shower/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		to_chat(user, SPAN_NOTICE("You begin to adjust the temperature valve with \the [tool]."))
-		if(do_after(user, 50))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, 5 SECONDS, SPAN_NOTICE("You begin to adjust the temperature valve with \the [tool].")))
 			switch(watertemp)
 				if("normal")
 					watertemp = "freezing"

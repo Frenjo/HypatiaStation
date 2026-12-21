@@ -66,19 +66,15 @@
 		if(health >= maxHealth)
 			to_chat(user, SPAN_INFO("\The [src] is undamaged!"))
 			return TRUE
-		var/obj/item/welding_torch/WT = tool
-		if(!WT.remove_fuel(0, user))
-			return TRUE
-
-		health += pick(1, 1, 1, 2, 2, 3)
-		add_fingerprint(user)
-		user.visible_message(
-			SPAN_INFO("[user] spot-welds some of the damage on \the [src]!"),
-			SPAN_INFO("You spot-weld some of the damage on \the [src]!"),
-			SPAN_WARNING("You hear welding.")
-		)
-		if(health > maxHealth)
-			health = maxHealth
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(
+			tool, user, src,
+			message = SPAN_INFO("You spot-weld some of the damage on \the [src]!"),
+			others_message = SPAN_INFO("[user] spot-welds some of the damage on \the [src]!"),
+			heard_message = SPAN_WARNING("You hear welding.")
+		))
+			health = min(maxHealth, health + pick(1, 1, 1, 2, 2, 3))
+			add_fingerprint(user)
 		return TRUE
 
 	return ..()

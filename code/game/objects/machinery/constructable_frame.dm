@@ -73,7 +73,7 @@
 				return TRUE
 
 			if(isscrewdriver(tool))
-				finish_machine()
+				finish_machine(tool, user)
 				return TRUE
 
 	return ..()
@@ -151,12 +151,15 @@
 		to_chat(user, SPAN_WARNING("You cannot add that component to the machine!"))
 
 // Turns the frame into the finished machine, if it has everything it needs.
-/obj/machinery/constructable_frame/machine_frame/proc/finish_machine()
+/obj/machinery/constructable_frame/machine_frame/proc/finish_machine(obj/item/tool, mob/user)
 	for(var/component_path in req_components)
 		if(req_components[component_path] > 0)
 			return
 
-	playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
+	var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!screwdriver.do_job(tool, user, src))
+		return
+
 	var/obj/machinery/new_machine = new circuit.build_path(loc)
 	for_no_type_check(var/obj/item/part, new_machine.component_parts)
 		qdel(part)

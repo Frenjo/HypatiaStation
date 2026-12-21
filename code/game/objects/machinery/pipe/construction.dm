@@ -55,12 +55,12 @@
 /obj/item/pipe/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
 		if(isturf(loc))
-			fasten(user)
+			fasten(tool, user)
 		return TRUE
 	return ..()
 
 // Turns this into the machine that it's for, unless there's already something in the way.
-/obj/item/pipe/proc/fasten(mob/user)
+/obj/item/pipe/proc/fasten(obj/item/tool, mob/user)
 	set_dir(fitting.get_allowed_dir(dir))
 	var/pipe_directions = get_pipe_end_directions(dir, fitting.ends | fitting.heat_ends)
 	for(var/obj/machinery/atmospherics/machine in loc)
@@ -68,11 +68,13 @@
 			to_chat(user, SPAN_WARNING("There is already a pipe at that location."))
 			return
 
+	var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!wrench.do_job(tool, user, src))
+		return
 	if(!fitting.build(loc, dir, color, pipename))
 		to_chat(user, SPAN_WARNING("There's nothing to connect \the [src] to!"))
 		return
 
-	playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
 	user.visible_message(
 		"[user] fastens \the [src].",
 		SPAN_INFO("You have fastened \the [src]."),
@@ -96,9 +98,9 @@
 		if(!locate(/obj/machinery/atmospherics/pipe, loc))
 			to_chat(user, SPAN_WARNING("You need to fasten it to a pipe."))
 			return TRUE
-		new /obj/machinery/meter(loc)
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-		to_chat(user, SPAN_NOTICE("You fasten the meter to the pipe."))
-		qdel(src)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, message = SPAN_NOTICE("You fasten the meter to the pipe.")))
+			new /obj/machinery/meter(loc)
+			qdel(src)
 		return TRUE
 	return ..()

@@ -13,9 +13,9 @@
 	var/min = 1
 	var/max = 10
 
-/obj/structure/closet/crate/secure/loot/initialise()
+/obj/structure/closet/crate/secure/loot/New()
 	code = rand(min, max)
-	create_loot()
+	create_loot() // The parent spawns these, so they have to be chosen first.
 	. = ..()
 
 /obj/structure/closet/crate/secure/loot/togglelock(mob/user)
@@ -74,8 +74,8 @@
 	return ..()
 
 /obj/structure/closet/crate/secure/loot/proc/create_loot()
-	var/loot = rand(1, 30)
-	switch(loot)
+	starts_with = list()
+	switch(rand(1, 30))
 		if(1)
 			starts_with = list(
 				/obj/item/reagent_holder/food/drinks/bottle/rum,

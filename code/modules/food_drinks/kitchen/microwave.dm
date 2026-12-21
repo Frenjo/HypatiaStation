@@ -56,15 +56,23 @@
 
 /obj/machinery/microwave/attack_tool(obj/item/tool, mob/user)
 	if(broken == 2 && isscrewdriver(tool)) // If it's broken and they're using a screwdriver.
-		user.visible_message(SPAN_INFO("[user] starts to fix part of the microwave."), SPAN_INFO("You start to fix part of the microwave."))
-		if(do_after(user, 2 SECONDS))
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src, 2 SECONDS,
+			message = SPAN_INFO("You start to fix part of the microwave."),
+			others_message = SPAN_INFO("[user] starts to fix part of the microwave.")
+		) && broken == 2)
 			user.visible_message(SPAN_INFO("[user] fixes part of the microwave."), SPAN_INFO("You have fixed part of the microwave."))
 			broken = 1 // Fix it a bit.
 		return TRUE
 
 	if(broken == 1 && iswrench(tool)) // If it's broken and they're doing the wrench.
-		user.visible_message(SPAN_INFO("[user] starts to fix part of the microwave."), SPAN_INFO("You start to fix part of the microwave."))
-		if(do_after(user, 2 SECONDS))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src, 2 SECONDS,
+			message = SPAN_INFO("You start to fix part of the microwave."),
+			others_message = SPAN_INFO("[user] starts to fix part of the microwave.")
+		) && broken == 1)
 			user.visible_message(SPAN_INFO("[user] fixes the microwave."), SPAN_INFO("You have fixed the microwave."))
 			icon_state = "mw"
 			broken = 0 // Fix it!

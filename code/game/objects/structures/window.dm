@@ -209,24 +209,21 @@
 
 /obj/structure/window/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		playsound(loc, 'sound/items/Screwdriver.ogg', 75, 1)
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(reinf && state >= 1) // Fastens or unfastens the window from its frame.
-			state = 3 - state
-			to_chat(user, SPAN_NOTICE("[state == 1 ? "You have unfastened the window from the frame" : "You have fastened the window to the frame"]."))
+			if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("You have [state == 1 ? "fastened the window to" : "unfastened the window from"] the frame."), volume = 75))
+				state = 3 - state
 			return TRUE
 
-		anchored = !anchored
-		update_nearby_icons()
-		if(reinf)
-			to_chat(user, SPAN_NOTICE("[anchored ? "You have fastened the frame to the floor" : "You have unfastened the frame from the floor"]."))
-		else
-			to_chat(user, SPAN_NOTICE("[anchored ? "You have fastened the window to the floor" : "You have unfastened the window"]."))
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("You have [anchored ? "unfastened" : "fastened"] the [reinf ? "frame" : "window"] [anchored ? "from" : "to"] the floor."), volume = 75))
+			anchored = !anchored
+			update_nearby_icons()
 		return TRUE
 
 	if(iscrowbar(tool) && reinf && state <= 1)
-		state = 1 - state
-		playsound(loc, 'sound/items/Crowbar.ogg', 75, 1)
-		to_chat(user, SPAN_NOTICE("[state ? "You have pried the window into the frame" : "You have pried the window out of the frame"]."))
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(tool, user, src, message = SPAN_NOTICE("You have pried the window [state ? "out of" : "into"] the frame."), volume = 75))
+			state = 1 - state
 		return TRUE
 
 	return ..()

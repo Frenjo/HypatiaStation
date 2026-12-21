@@ -133,11 +133,12 @@
 			to_chat(user, SPAN_WARNING("You need to deactivate the beacon first!"))
 			return TRUE
 
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(stat & SCREWED)
-			stat &= ~SCREWED
-			anchored = FALSE
-			to_chat(user, SPAN_INFO("You unscrew the beacon from the floor."))
-			attached = null
+			if(screwdriver.do_job(tool, user, src, message = SPAN_INFO("You unscrew the beacon from the floor.")))
+				stat &= ~SCREWED
+				anchored = FALSE
+				attached = null
 			return TRUE
 
 		var/turf/T = loc
@@ -147,9 +148,9 @@
 			to_chat(user, SPAN_WARNING("This device must be placed over an exposed cable."))
 			return TRUE
 
-		stat |= SCREWED
-		anchored = TRUE
-		to_chat(user, SPAN_INFO("You screw the beacon to the floor and attach the cable."))
+		if(screwdriver.do_job(tool, user, src, message = SPAN_INFO("You screw the beacon to the floor and attach the cable.")))
+			stat |= SCREWED
+			anchored = TRUE
 		return TRUE
 
 	return ..()

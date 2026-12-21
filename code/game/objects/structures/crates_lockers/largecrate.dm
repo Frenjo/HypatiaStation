@@ -12,20 +12,34 @@
 	to_chat(user, SPAN_NOTICE("You need a crowbar to pry this open!"))
 	return
 
-/obj/structure/largecrate/attackby(obj/item/W, mob/user)
-	if(iscrowbar(W))
-		new /obj/item/stack/sheet/wood(src)
-		var/turf/T = GET_TURF(src)
-		for_no_type_check(var/atom/movable/mover, src)
-			mover.forceMove(T)
-		user.visible_message(
-			SPAN_NOTICE("[user] pries \the [src] open."),
-			SPAN_NOTICE("You pry open \the [src]."),
-			SPAN_NOTICE("You hear splitting wood.")
-		)
-		qdel(src)
-	else
-		return attack_hand(user)
+/obj/structure/largecrate/attack_tool(obj/item/tool, mob/user)
+	if(iscrowbar(tool))
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You pry open \the [src]."),
+			others_message = SPAN_NOTICE("[user] pries \the [src] open."),
+			heard_message = SPAN_NOTICE("You hear splitting wood.")
+		))
+			var/turf/T = GET_TURF(src)
+			unpack(T)
+			new /obj/item/stack/sheet/wood(T)
+			qdel(src)
+		return TRUE
+
+	return ..()
+
+/obj/structure/largecrate/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
+	attack_hand(user)
+	return I.would_hit(user)
+
+// Puts whatever is inside this onto the turf when it's opened.
+/obj/structure/largecrate/proc/unpack(turf/T)
+	for_no_type_check(var/atom/movable/mover, src)
+		mover.forceMove(T)
 
 /*
  * Mule Crate
@@ -39,10 +53,9 @@
 /obj/structure/largecrate/lisa
 	icon_state = "lisacrate"
 
-/obj/structure/largecrate/lisa/attackby(obj/item/W, mob/user)	//ugly but oh well
-	if(iscrowbar(W))
-		new /mob/living/simple/corgi/Lisa(loc)
-	..()
+/obj/structure/largecrate/lisa/unpack(turf/T)
+	. = ..()
+	new /mob/living/simple/corgi/Lisa(T)
 
 /*
  * Cow Crate
@@ -51,10 +64,9 @@
 	name = "cow crate"
 	icon_state = "lisacrate"
 
-/obj/structure/largecrate/cow/attackby(obj/item/W, mob/user)
-	if(iscrowbar(W))
-		new /mob/living/simple/cow(loc)
-	..()
+/obj/structure/largecrate/cow/unpack(turf/T)
+	. = ..()
+	new /mob/living/simple/cow(T)
 
 /*
  * Goat Crate
@@ -63,10 +75,9 @@
 	name = "goat crate"
 	icon_state = "lisacrate"
 
-/obj/structure/largecrate/goat/attackby(obj/item/W, mob/user)
-	if(iscrowbar(W))
-		new /mob/living/simple/hostile/retaliate/goat(loc)
-	..()
+/obj/structure/largecrate/goat/unpack(turf/T)
+	. = ..()
+	new /mob/living/simple/hostile/retaliate/goat(T)
 
 /*
  * Chicken Crate
@@ -75,12 +86,10 @@
 	name = "chicken crate"
 	icon_state = "lisacrate"
 
-/obj/structure/largecrate/chick/attackby(obj/item/W, mob/user)
-	if(iscrowbar(W))
-		var/num = rand(4, 6)
-		for(var/i = 0, i < num, i++)
-			new /mob/living/simple/chick(loc)
-	..()
+/obj/structure/largecrate/chick/unpack(turf/T)
+	. = ..()
+	for(var/i in 1 to rand(4, 6))
+		new /mob/living/simple/chick(T)
 
 /*
  * Hoverpod Crate
@@ -91,13 +100,12 @@
 	desc = "It comes in a box for the fabricator's sake. Where does the wood come from? ... And why is it lighter?"
 	icon_state = "mulecrate"
 
-/obj/structure/largecrate/hoverpod/attackby(obj/item/W, mob/user)
-	if(iscrowbar(W))
-		var/obj/item/mecha_equipment/ME
-		var/obj/mecha/working/hoverpod/H = new (loc)
+/obj/structure/largecrate/hoverpod/unpack(turf/T)
+	. = ..()
+	var/obj/item/mecha_equipment/ME
+	var/obj/mecha/working/hoverpod/H = new /obj/mecha/working/hoverpod(T)
 
-		ME = new /obj/item/mecha_equipment/tool/hydraulic_clamp
-		ME.attach(H)
-		ME = new /obj/item/mecha_equipment/passenger
-		ME.attach(H)
-	..()
+	ME = new /obj/item/mecha_equipment/tool/hydraulic_clamp
+	ME.attach(H)
+	ME = new /obj/item/mecha_equipment/passenger
+	ME.attach(H)

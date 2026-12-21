@@ -8,8 +8,10 @@
 
 /obj/item/apc_frame/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		new /obj/item/stack/sheet/steel(GET_TURF(src), 2)
-		qdel(src)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			new /obj/item/stack/sheet/steel(GET_TURF(src), 2)
+			qdel(src)
 		return TRUE
 
 	return ..()

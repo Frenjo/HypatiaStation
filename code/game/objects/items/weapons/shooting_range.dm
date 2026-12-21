@@ -32,13 +32,13 @@
 
 /obj/item/target/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
-		var/obj/item/welding_torch/welder = tool
-		if(welder.remove_fuel(0, user))
-			user.visible_message(
-				SPAN_NOTICE("[user] slices uneven and scorched chunks of aluminium off \the [src]."),
-				SPAN_NOTICE("You slice uneven and scorched chunks of aluminium off \the [src]."),
-				SPAN_WARNING("You hear welding.")
-			)
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You slice uneven and scorched chunks of aluminium off \the [src]."),
+			others_message = SPAN_NOTICE("[user] slices uneven and scorched chunks of aluminium off \the [src]."),
+			heard_message = SPAN_WARNING("You hear welding.")
+		))
 			cut_overlays()
 		return TRUE
 

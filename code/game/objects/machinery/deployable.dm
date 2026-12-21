@@ -135,10 +135,11 @@
 /obj/machinery/deployable/barrier/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
 		if(health < maxhealth || emagged > 0)
-			health = maxhealth
-			emagged = 0
-			req_access = list(ACCESS_SECURITY)
-			visible_message(SPAN_WARNING("[user] repairs \the [src]!"))
+			var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			if(wrench.do_job(tool, user, src, others_message = SPAN_WARNING("[user] repairs \the [src]!")))
+				health = maxhealth
+				emagged = 0
+				req_access = list(ACCESS_SECURITY)
 		return TRUE
 
 	return ..()

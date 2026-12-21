@@ -32,14 +32,12 @@
 
 /obj/item/reagent_holder/food/snacks/grown/potato/attack_tool(obj/item/tool, mob/user)
 	if(iscable(tool))
-		var/obj/item/stack/cable_coil/coil = tool
-		if(!coil.use(5))
-			return TRUE
-		to_chat(user, SPAN_NOTICE("You add some cable to the potato and slide it inside the battery casing."))
-		var/obj/item/cell/potato/pocell = new /obj/item/cell/potato(user.loc)
-		pocell.maxcharge = potency * 10
-		pocell.charge = pocell.maxcharge
-		qdel(src)
+		var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(cable.do_job(tool, user, src, message = SPAN_NOTICE("You add some cable to the potato and slide it inside the battery casing."), amount = 5) && cable.use_up(tool, 5))
+			var/obj/item/cell/potato/pocell = new /obj/item/cell/potato(user.loc)
+			pocell.maxcharge = potency * 10
+			pocell.charge = pocell.maxcharge
+			qdel(src)
 		return TRUE
 
 	return ..()

@@ -161,9 +161,9 @@ Power regulator: <A href='byond://?src=\ref[src];volume_adj=-1000'>-</A> <A href
 			to_chat(user, SPAN_INFO("Turn it off first!"))
 			return TRUE
 
-		anchored = !anchored
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-		to_chat(user, SPAN_INFO("You [anchored ? "wrench" : "unwrench"] \the [src]."))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, message = SPAN_INFO("You [anchored ? "unwrench" : "wrench"] \the [src].")))
+			anchored = !anchored
 		return TRUE
 
 	return ..()

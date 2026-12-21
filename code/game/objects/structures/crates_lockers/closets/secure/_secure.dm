@@ -48,38 +48,46 @@
 				src.req_access.Add(pick(get_all_station_access()))
 	..()
 
-/obj/structure/closet/secure/attackby(obj/item/W, mob/user)
-	if(src.opened)
-		if(istype(W, /obj/item/grab))
-			var/obj/item/grab/grab = W
-			if(src.large)
-				src.MouseDrop_T(grab.affecting, user)	//act like they were dragged onto the closet
-			else
-				to_chat(user, SPAN_NOTICE("The locker is too small to stuff [grab.affecting] into!"))
-		if(isrobot(user))
-			return
-		user.drop_item()
-		if(W)
-			W.forceMove(loc)
-	else if((istype(W, /obj/item/card/emag)||istype(W, /obj/item/melee/energy/blade)) && !src.broken)
-		broken = 1
-		locked = 0
-		desc = "It appears to be broken."
-		icon_state = icon_off
-		flick(icon_broken, src)
-		if(istype(W, /obj/item/melee/energy/blade))
-			make_sparks(5, FALSE, loc)
-			playsound(src, 'sound/weapons/melee/blade1.ogg', 50, 1)
-			playsound(src, "sparks", 50, 1)
-			for(var/mob/O in viewers(user, 3))
-				O.show_message(SPAN_WARNING("The locker has been sliced open by [user] with an energy blade!"), 1, "You hear metal being sliced and sparks flying.", 2)
-		else
-			for(var/mob/O in viewers(user, 3))
-				O.show_message(SPAN_WARNING("The locker has been broken by [user] with an electromagnetic card!"), 1, "You hear a faint electrical spark.", 2)
-	else if(istype(W, /obj/item/package_wrap) || iswelder(W))
-		return ..(W, user)
-	else
-		togglelock(user)
+/obj/structure/closet/secure/can_weld()
+	return !opened // These can't be cut apart.
+
+/obj/structure/closet/secure/attack_emag(obj/item/card/emag/emag, mob/user, uses)
+	if(opened || broken)
+		return FALSE
+
+	break_lock()
+	for(var/mob/O in viewers(user, 3))
+		O.show_message(SPAN_WARNING("The locker has been broken by [user] with an electromagnetic card!"), 1, "You hear a faint electrical spark.", 2)
+	return TRUE
+
+/obj/structure/closet/secure/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
+	if(opened && !large)
+		to_chat(user, SPAN_NOTICE("The locker is too small to stuff [grabbed] into!"))
+		return TRUE
+	return ..()
+
+/obj/structure/closet/secure/use_on_closed(obj/item/I, mob/user)
+	if(istype(I, /obj/item/package_wrap))
+		return ..()
+
+	if(istype(I, /obj/item/melee/energy/blade) && !broken)
+		break_lock()
+		make_sparks(5, FALSE, loc)
+		playsound(src, 'sound/weapons/melee/blade1.ogg', 50, 1)
+		playsound(src, "sparks", 50, 1)
+		for(var/mob/O in viewers(user, 3))
+			O.show_message(SPAN_WARNING("The locker has been sliced open by [user] with an energy blade!"), 1, "You hear metal being sliced and sparks flying.", 2)
+		return TRUE
+
+	togglelock(user)
+	return I.would_hit(user)
+
+/obj/structure/closet/secure/proc/break_lock()
+	broken = 1
+	locked = 0
+	desc = "It appears to be broken."
+	icon_state = icon_off
+	flick(icon_broken, src)
 
 /obj/structure/closet/secure/attack_hand(mob/user)
 	src.add_fingerprint(user)

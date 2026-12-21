@@ -77,19 +77,16 @@
 /obj/machinery/sparker/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
 		add_fingerprint(user)
-		disable = !disable
-		if(disable)
-			user.visible_message(
-				SPAN_WARNING("[user] has disabled \the [src]!"),
-				SPAN_WARNING("You disable the connection to \the [src].")
-			)
-			icon_state = "[base_state]-d"
-		else
-			user.visible_message(
-				SPAN_WARNING("[user] has reconnected \the [src]!"),
-				SPAN_WARNING("You fix the connection to \the [src].")
-			)
-			if(powered())
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = SPAN_WARNING("You [disable ? "fix" : "disable"] the connection to \the [src]."),
+			others_message = SPAN_WARNING("[user] has [disable ? "reconnected" : "disabled"] \the [src]!")
+		))
+			disable = !disable
+			if(disable)
+				icon_state = "[base_state]-d"
+			else if(powered())
 				icon_state = "[base_state]"
 			else
 				icon_state = "[base_state]-p"

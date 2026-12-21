@@ -14,25 +14,19 @@
 
 /obj/item/stack/rods/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
-		var/obj/item/welding_torch/welder = tool
 		if(amount < 2)
 			to_chat(user, SPAN_WARNING("You need at least two rods to do this."))
 			return TRUE
-		if(!welder.remove_fuel(0, user))
-			return TRUE
-		var/obj/item/stack/sheet/steel/new_item = new /obj/item/stack/sheet/steel(GET_TURF(src))
-		new_item.add_to_stacks(user)
-		visible_message(
-			SPAN_NOTICE("[user] shapes \the [src] into sheets with \the [welder]."),
-			SPAN_NOTICE("You shape \the [src] into sheets with \the [welder]."),
-			SPAN_WARNING("You hear welding.")
-		)
-		var/obj/item/stack/rods/R = src
-		qdel(src)
-		var/replace = (user.get_inactive_hand() == R)
-		R.use(2)
-		if(isnull(R) && replace)
-			user.put_in_hands(new_item)
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You shape \the [src] into sheets with \the [tool]."),
+			others_message = SPAN_NOTICE("[user] shapes \the [src] into sheets with \the [tool]."),
+			heard_message = SPAN_WARNING("You hear welding.")
+		))
+			var/obj/item/stack/sheet/steel/new_item = new /obj/item/stack/sheet/steel(GET_TURF(src))
+			new_item.add_to_stacks(user)
+			use_for(2, new_item, user)
 		return TRUE
 
 	return ..()

@@ -43,11 +43,13 @@
 /obj/machinery/flasher/attack_tool(obj/item/tool, mob/user)
 	if(iswirecutter(tool))
 		add_fingerprint(user)
-		disable = !disable
-		user.visible_message(
-			SPAN_NOTICE("[user] has [disable ? "disconnected" : "connected"] \the [src]'s flashbulb!"),
-			SPAN_NOTICE("You [disable ? "disconnect" : "connect"] \the [src]'s flashbulb!")
-		)
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [disable ? "connect" : "disconnect"] \the [src]'s flashbulb!"),
+			others_message = SPAN_NOTICE("[user] has [disable ? "connected" : "disconnected"] \the [src]'s flashbulb!")
+		))
+			disable = !disable
 		return TRUE
 
 	return ..()
@@ -115,13 +117,13 @@
 /obj/machinery/flasher/portable/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
 		add_fingerprint(user)
-		anchored = !anchored
-		if(!anchored)
-			to_chat(user, SPAN_NOTICE("\The [src] can now be moved."))
-			cut_overlays()
-		else
-			to_chat(user, SPAN_NOTICE("\The [src] is now secured."))
-			add_overlay("[base_state]-s")
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, message = SPAN_NOTICE("\The [src] [anchored ? "can now be moved" : "is now secured"].")))
+			anchored = !anchored
+			if(!anchored)
+				cut_overlays()
+			else
+				add_overlay("[base_state]-s")
 		return TRUE
 
 	return ..()

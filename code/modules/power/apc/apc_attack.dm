@@ -101,14 +101,14 @@
 
 	if(iscrowbar(tool))
 		if(opened && has_electronics == 1)
-			remove_board(user)
+			remove_board(tool, user)
 			return TRUE
 		if(opened || !is_frame_damaged())
-			pry_cover(user)
+			pry_cover(tool, user)
 			return TRUE
 
 	if(isscrewdriver(tool))
-		use_screwdriver(user)
+		use_screwdriver(tool, user)
 		return TRUE
 
 	// This has to handle every cable, otherwise /obj/machinery/power would lay it on the floor instead.
@@ -117,7 +117,7 @@
 		return TRUE
 
 	if(iswirecutter(tool) && isnotnull(terminal) && can_access_wiring())
-		cut_terminal(user)
+		cut_terminal(tool, user)
 		return TRUE
 
 	if(iswelder(tool) && opened && has_electronics == 0 && isnull(terminal))
@@ -179,25 +179,26 @@
 	return (stat & BROKEN) || malfhack
 
 // Opens or closes the cover.
-/obj/machinery/power/apc/proc/pry_cover(mob/user)
-	if(opened)
-		if(opened == 2) // Cover is removed.
-			return
-		opened = 0
-	else
-		if(coverlocked && !(stat & MAINT))
-			to_chat(user, SPAN_WARNING("The cover is locked and cannot be opened."))
-			return
-		opened = 1
-	update_icon()
+/obj/machinery/power/apc/proc/pry_cover(obj/item/tool, mob/user)
+	if(opened == 2) // Cover is removed.
+		return
+	if(!opened && coverlocked && !(stat & MAINT))
+		to_chat(user, SPAN_WARNING("The cover is locked and cannot be opened."))
+		return
 
-/obj/machinery/power/apc/proc/remove_board(mob/user)
+	var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(crowbar.do_job(tool, user, src))
+		opened = !opened
+		update_icon()
+
+/obj/machinery/power/apc/proc/remove_board(obj/item/tool, mob/user)
 	if(isnotnull(terminal))
 		to_chat(user, SPAN_WARNING("Disconnect wires first."))
 		return
-	playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-	to_chat(user, "You are trying to remove the power control board...")
-	if(!do_after(user, 5 SECONDS) || has_electronics != 1)
+	var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!crowbar.do_job(tool, user, src, 5 SECONDS, "You are trying to remove the power control board..."))
+		return
+	if(!opened || has_electronics != 1 || isnotnull(terminal))
 		return
 
 	has_electronics = 0
@@ -215,14 +216,15 @@
 		new /obj/item/module/power_control(loc)
 
 // Exposes the wires, or secures the electronics if the cover is open.
-/obj/machinery/power/apc/proc/use_screwdriver(mob/user)
+/obj/machinery/power/apc/proc/use_screwdriver(obj/item/tool, mob/user)
+	var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	if(!opened)
 		if(emagged)
 			to_chat(user, "The interface is broken.")
 			return
-		wiresexposed = !wiresexposed
-		to_chat(user, "The wires have been [wiresexposed ? "exposed" : "unexposed"].")
-		update_icon()
+		if(screwdriver.do_job(tool, user, src, message = "The wires have been [wiresexposed ? "unexposed" : "exposed"]."))
+			wiresexposed = !wiresexposed
+			update_icon()
 		return
 
 	if(isnotnull(cell))
@@ -230,18 +232,17 @@
 		return
 
 	if(has_electronics == 1 && isnotnull(terminal))
-		has_electronics = 2
-		stat &= ~MAINT
-		to_chat(user, "You screw the circuit electronics into place.")
+		if(screwdriver.do_job(tool, user, src, message = "You screw the circuit electronics into place."))
+			has_electronics = 2
+			stat &= ~MAINT
+			update_icon()
 	else if(has_electronics == 2)
-		has_electronics = 1
-		stat |= MAINT
-		to_chat(user, "You unfasten the electronics.")
+		if(screwdriver.do_job(tool, user, src, message = "You unfasten the electronics."))
+			has_electronics = 1
+			stat |= MAINT
+			update_icon()
 	else
 		to_chat(user, SPAN_WARNING("There is nothing to secure."))
-		return
-	playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-	update_icon()
 
 // Returns TRUE if the terminal can be wired or cut, IE the cover is open and the electronics aren't secured.
 /obj/machinery/power/apc/proc/can_access_wiring()
@@ -260,15 +261,11 @@
 		return
 	if(check_floor_blocking(user))
 		return
-	if(coil.amount < 10)
-		to_chat(user, SPAN_WARNING("You need ten lengths of cable for APC."))
-		return
 
-	to_chat(user, "You start adding cables to the APC frame...")
-	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-	if(!do_after(user, 2 SECONDS))
+	var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!cable.do_job(coil, user, src, 2 SECONDS, "You start adding cables to the APC frame...", amount = 10))
 		return
-	if(isnotnull(terminal) || !can_access_wiring() || coil.amount < 10)
+	if(isnotnull(terminal) || !can_access_wiring())
 		return
 
 	var/turf/T = GET_TURF(src)
@@ -276,7 +273,7 @@
 	if(prob(50) && electrocute_mob(user, N, N))
 		make_sparks(5, TRUE, src)
 		return
-	coil.use(10)
+	cable.use_up(coil, 10)
 	user.visible_message(
 		SPAN_WARNING("[user.name] adds cables to the APC frame."),
 		SPAN_NOTICE("You add cables to the APC frame.")
@@ -284,13 +281,12 @@
 	make_terminal()
 	terminal.connect_to_network()
 
-/obj/machinery/power/apc/proc/cut_terminal(mob/user)
+/obj/machinery/power/apc/proc/cut_terminal(obj/item/tool, mob/user)
 	if(check_floor_blocking(user))
 		return
 
-	to_chat(user, "You begin to cut the cables...")
-	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-	if(!do_after(user, 5 SECONDS))
+	var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!wirecutters.do_job(tool, user, src, 5 SECONDS, "You begin to cut the cables..."))
 		return
 	if(isnull(terminal) || !can_access_wiring())
 		return
@@ -303,17 +299,17 @@
 	qdel(terminal)
 
 // Cuts the empty frame from the wall.
-/obj/machinery/power/apc/proc/weld_frame(obj/item/welding_torch/welder, mob/user)
-	if(welder.get_fuel() < 3)
-		FEEDBACK_NOT_ENOUGH_WELDING_FUEL(user)
+/obj/machinery/power/apc/proc/weld_frame(obj/item/tool, mob/user)
+	var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!welder.do_job(
+		tool, user, src, 5 SECONDS,
+		message = "You start welding the APC frame...",
+		others_message = SPAN_WARNING("[user.name] welds [src]."),
+		heard_message = SPAN_WARNING("You hear welding."),
+		amount = 3
+	))
 		return
-	user.visible_message(
-		SPAN_WARNING("[user.name] welds [src]."),
-		"You start welding the APC frame...",
-		SPAN_WARNING("You hear welding.")
-	)
-	playsound(src, 'sound/items/Welder.ogg', 50, 1)
-	if(!do_after(user, 5 SECONDS) || GC_DESTROYED(src) || !welder.remove_fuel(3, user))
+	if(!opened || has_electronics != 0 || isnotnull(terminal) || !welder.use_up(tool, 3))
 		return
 
 	if(emagged || is_frame_damaged() || opened == 2)

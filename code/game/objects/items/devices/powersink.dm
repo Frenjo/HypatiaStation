@@ -28,6 +28,7 @@
 
 /obj/item/powersink/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		switch(mode)
 			if(0)
 				var/turf/T = loc
@@ -36,29 +37,31 @@
 					if(isnull(attached))
 						to_chat(user, SPAN_WARNING("No exposed cable here to attach to."))
 						return TRUE
-					anchored = TRUE
-					mode = 1
-					user.visible_message(
-						SPAN_NOTICE("[user] attaches \the [src] to \the [attached]."),
-						SPAN_NOTICE("You attach \the [src] to \the [attached]."),
-						SPAN_INFO("You hear someone using a screwdriver.")
-					)
+					if(screwdriver.do_job(
+						tool, user, src,
+						message = SPAN_NOTICE("You attach \the [src] to \the [attached]."),
+						others_message = SPAN_NOTICE("[user] attaches \the [src] to \the [attached]."),
+						heard_message = SPAN_INFO("You hear someone using a screwdriver.")
+					))
+						anchored = TRUE
+						mode = 1
 					return TRUE
 				to_chat(user, SPAN_WARNING("\The [src] must be placed over an exposed cable to attach to it."))
 				return TRUE
 
 			if(2)
-				STOP_PROCESSING(PCobj, src) // Now the power sink actually stops draining the station's power if you unhook it. --NeoFite
-				UNREGISTER_POWER_ITEM(src)
-				anchored = FALSE
-				mode = 0
-				user.visible_message(
-					SPAN_NOTICE("[user] detaches \the [src] from \the [attached]."),
-					SPAN_NOTICE("You detach \the [src] from \the [attached]."),
-					SPAN_INFO("You hear someone using a screwdriver.")
-				)
-				set_light(0)
-				icon_state = "powersink0"
+				if(screwdriver.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You detach \the [src] from \the [attached]."),
+					others_message = SPAN_NOTICE("[user] detaches \the [src] from \the [attached]."),
+					heard_message = SPAN_INFO("You hear someone using a screwdriver.")
+				))
+					STOP_PROCESSING(PCobj, src) // Now the power sink actually stops draining the station's power if you unhook it. --NeoFite
+					UNREGISTER_POWER_ITEM(src)
+					anchored = FALSE
+					mode = 0
+					set_light(0)
+					icon_state = "powersink0"
 				return TRUE
 
 	return ..()

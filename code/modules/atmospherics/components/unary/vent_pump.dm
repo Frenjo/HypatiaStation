@@ -234,32 +234,19 @@
 
 /obj/machinery/atmospherics/unary/vent_pump/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
-		var/obj/item/welding_torch/torch = tool
-		if(!torch.remove_fuel(0, user))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!welder.can_use(tool, user))
 			return TRUE
 
-		to_chat(user, SPAN_INFO("You begin to weld the vent."))
-		if(!do_after(user, 20))
-			to_chat(user, SPAN_INFO("\The [torch] needs to be on to start this task."))
-			return FALSE
-		if(!torch.isOn())
-			return FALSE
-
-		playsound(src, 'sound/items/Welder2.ogg', 50, 1)
-		if(!welded)
+		var/was_welded = welded
+		if(welder.do_job(tool, user, src, 2 SECONDS, SPAN_INFO("You begin to [welded ? "unweld" : "weld"] the vent.")) && welded == was_welded)
 			user.visible_message(
-				"[user] welds the vent shut.",
-				"You weld the vent shut.",
+				"[user] [welded ? "unwelds the vent" : "welds the vent shut"].",
+				"You [welded ? "unweld the vent" : "weld the vent shut"].",
 				SPAN_WARNING("You hear welding.")
 			)
-		else
-			user.visible_message(
-				"[user] unwelds the vent.",
-				"You unweld the vent.",
-				SPAN_WARNING("You hear welding.")
-			)
-		welded = !welded
-		update_icon()
+			welded = !welded
+			update_icon()
 		return FALSE // This lets the torch's afterattack() use fuel and ignite the surrounding air.
 
 	return ..()

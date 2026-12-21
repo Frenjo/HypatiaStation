@@ -819,31 +819,24 @@
 		broken(1)
 	return
 
-//attack by item
-//weldingtool: unfasten and convert to obj/disposalconstruct
-/obj/structure/disposalpipe/attackby(obj/item/I, mob/user)
-	var/turf/T = src.loc
-	if(T.intact)
-		return		// prevent interaction with T-scanner revealed pipes
-	src.add_fingerprint(user)
-	if(iswelder(I))
-		var/obj/item/welding_torch/W = I
+// Welders unfasten these, and turn them into an /obj/structure/disposalconstruct.
+/obj/structure/disposalpipe/attack_tool(obj/item/tool, mob/user)
+	if(!can_reach())
+		return ..()
 
-		if(W.remove_fuel(0, user))
-			playsound(src, 'sound/items/Welder2.ogg', 100, 1)
-			// check if anything changed over 2 seconds
-			var/turf/uloc = user.loc
-			var/atom/wloc = W.loc
-			to_chat(user, "Slicing the disposal pipe.")
-			sleep(30)
-			if(!W.isOn())
-				return
-			if(user.loc == uloc && wloc == W.loc)
-				welded()
-			else
-				to_chat(user, "You must stay still while welding the pipe.")
-		else
-			return
+	add_fingerprint(user)
+	if(iswelder(tool))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, 3 SECONDS, "Slicing the disposal pipe.", volume = 100) && can_reach())
+			welded()
+		return TRUE
+
+	return ..()
+
+// Returns TRUE if nothing is covering this. T-ray scanners can reveal pipes which can't be reached.
+/obj/structure/disposalpipe/proc/can_reach()
+	var/turf/T = loc
+	return !T.intact
 
 // called when pipe is cut with welder
 /obj/structure/disposalpipe/proc/welded()
@@ -1048,19 +1041,17 @@
 	updatedesc()
 	update()
 
-/obj/structure/disposalpipe/sortjunction/attackby(obj/item/I, mob/user)
-	if(..())
-		return
-
+/obj/structure/disposalpipe/sortjunction/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/dest_tagger))
-		var/obj/item/dest_tagger/O = I
-
-		if(O.currTag > 0)// Tag set
-			sortType = O.currTag
+		var/obj/item/dest_tagger/tagger = I
+		if(tagger.currTag > 0) // Tag set
+			sortType = tagger.currTag
 			playsound(src, 'sound/machines/twobeep.ogg', 100, 1)
-			var/tag = uppertext(GLOBL.tagger_locations[O.currTag])
-			to_chat(user, SPAN_INFO("Changed filter to [tag]."))
+			to_chat(user, SPAN_INFO("Changed filter to [uppertext(GLOBL.tagger_locations[sortType])]."))
 			updatedesc()
+		return TRUE
+
+	return ..()
 
 
 // next direction to move
@@ -1184,8 +1175,8 @@
 	update()
 	return
 
-// Override attackby so we disallow trunkremoval when somethings ontop
-/obj/structure/disposalpipe/trunk/attackby(obj/item/I, mob/user)
+// Trunks can't be removed while something is on top of them.
+/obj/structure/disposalpipe/trunk/can_reach()
 	//Disposal bins or chutes
 	/*
 	These shouldn't be required
@@ -1201,31 +1192,9 @@
 
 	//Disposal constructors
 	var/obj/structure/disposalconstruct/C = locate() in src.loc
-	if(C && C.anchored)
-		return
-
-	var/turf/T = src.loc
-	if(T.intact)
-		return		// prevent interaction with T-scanner revealed pipes
-	src.add_fingerprint(user)
-	if(iswelder(I))
-		var/obj/item/welding_torch/W = I
-
-		if(W.remove_fuel(0, user))
-			playsound(src, 'sound/items/Welder2.ogg', 100, 1)
-			// check if anything changed over 2 seconds
-			var/turf/uloc = user.loc
-			var/atom/wloc = W.loc
-			to_chat(user, "Slicing the disposal pipe.")
-			sleep(30)
-			if(!W.isOn())
-				return
-			if(user.loc == uloc && wloc == W.loc)
-				welded()
-			else
-				to_chat(user, "You must stay still while welding the pipe.")
-		else
-			return
+	if(C?.anchored)
+		return FALSE
+	return ..()
 
 // would transfer to next pipe segment, but we are in a trunk
 // if not entering from disposal bin,
@@ -1314,36 +1283,24 @@
 
 	return
 
-/obj/structure/disposaloutlet/attackby(obj/item/I, mob/user)
-	if(!I || !user)
-		return
-	src.add_fingerprint(user)
-	if(isscrewdriver(I))
-		if(mode == 0)
-			mode = 1
-			playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-			to_chat(user, "You remove the screws around the power connection.")
-			return
-		else if(mode == 1)
-			mode = 0
-			playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-			to_chat(user, "You attach the screws around the power connection.")
-			return
-	else if(iswelder(I) && mode == 1)
-		var/obj/item/welding_torch/W = I
-		if(W.remove_fuel(0, user))
-			playsound(src, 'sound/items/Welder2.ogg', 100, 1)
-			to_chat(user, "You start slicing the floorweld off the disposal outlet.")
-			if(do_after(user, 20))
-				if(!src || !W.isOn())
-					return
-				to_chat(user, "You sliced the floorweld off the disposal outlet.")
-				var/obj/structure/disposalconstruct/C = new(src.loc, /decl/disposal_fitting/outlet, dir, TRUE)
-				src.transfer_fingerprints_to(C)
-				qdel(src)
-			return
-		else
-			return
+/obj/structure/disposaloutlet/attack_tool(obj/item/tool, mob/user)
+	add_fingerprint(user)
+	if(isscrewdriver(tool))
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = "You [mode ? "attach" : "remove"] the screws around the power connection."))
+			mode = !mode
+		return TRUE
+
+	if(iswelder(tool) && mode == 1)
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, 2 SECONDS, "You start slicing the floorweld off the disposal outlet.", volume = 100) && mode == 1)
+			to_chat(user, "You sliced the floorweld off the disposal outlet.")
+			var/obj/structure/disposalconstruct/C = new /obj/structure/disposalconstruct(loc, /decl/disposal_fitting/outlet, dir, TRUE)
+			transfer_fingerprints_to(C)
+			qdel(src)
+		return TRUE
+
+	return ..()
 
 // called when movable is expelled from a disposal pipe or outlet
 // by default does nothing, override for special behaviour

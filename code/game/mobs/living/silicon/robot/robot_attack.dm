@@ -81,25 +81,21 @@
 		if(!getBruteLoss())
 			to_chat(user, SPAN_WARNING("Nothing to fix here!"))
 			return TRUE
-		var/obj/item/welding_torch/welder = tool
-		if(welder.remove_fuel(0, user))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, others_message = SPAN_NOTICE("[user] has fixed some of the dents on [src]!")))
 			adjustBruteLoss(-30)
 			updatehealth()
 			add_fingerprint(user)
-			visible_message(SPAN_NOTICE("[user] has fixed some of the dents on [src]!"))
-		else
-			FEEDBACK_NOT_ENOUGH_WELDING_FUEL(user)
 		return TRUE
 
 	if(iscable(tool) && wiresexposed)
 		if(!getFireLoss())
 			to_chat(user, SPAN_WARNING("Nothing to fix here!"))
 			return TRUE
-		var/obj/item/stack/cable_coil/wire = tool
-		if(wire.use(1))
+		var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(cable.do_job(tool, user, src, others_message = SPAN_NOTICE("[user] has fixed some of the burnt wires in [src]!"), amount = 1) && cable.use_up(tool, 1))
 			adjustFireLoss(-30)
 			updatehealth()
-			visible_message(SPAN_NOTICE("[user] has fixed some of the burnt wires in [src]!"))
 		return TRUE
 
 	if(iswirecutter(tool) || ismultitool(tool))
@@ -110,18 +106,18 @@
 		return TRUE
 
 	if(iscrowbar(tool)) // Crowbar means open or close the cover.
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(opened)
 			if(isnotnull(cell))
-				to_chat(user, SPAN_NOTICE("You close [src]'s cover."))
-				opened = 0
-				updateicon()
+				if(crowbar.do_job(tool, user, src, message = SPAN_NOTICE("You close [src]'s cover.")))
+					opened = 0
+					updateicon()
 				return TRUE
 
 			var/obj/item/brain_item = get_brain_item()
 			if(isnotnull(brain_item) && wiresexposed && wires.IsAllCut())
 				// Cell is out, wires are exposed, remove brain item, produce damaged chassis, baleet original mob.
-				to_chat(user, SPAN_NOTICE("You jam the crowbar into the robot and begin levering [brain_item]."))
-				if(do_after(user, 30, src))
+				if(crowbar.do_job(tool, user, src, 3 SECONDS, SPAN_NOTICE("You jam the crowbar into the robot and begin levering [brain_item].")) && isnull(cell) && get_brain_item() == brain_item)
 					to_chat(user, SPAN_NOTICE("You damage some parts of the chassis, but eventually manage to rip out [brain_item]!"))
 					var/obj/item/robot_part/chassis/C = new /obj/item/robot_part/chassis(loc)
 					C.l_leg = new /obj/item/robot_part/l_leg(C)
@@ -131,28 +127,29 @@
 					C.updateicon()
 					new /obj/item/robot_part/torso(loc)
 					qdel(src)
-					return TRUE
+				return TRUE
 
 			// Okay we're not removing the cell or an MMI, but maybe something else?
 			var/remove = input(user, "Which component do you want to pry out?", "Remove Component") as null | anything in get_removable_components()
-			if(!remove)
+			if(!remove || !(remove in get_removable_components())) // Somebody else might have got here first.
 				return TRUE
-			pry_out_component(remove, user)
+			if(crowbar.do_job(tool, user, src))
+				pry_out_component(remove, user)
 			return TRUE
 
 		if(locked)
 			to_chat(user, SPAN_WARNING("[src]'s cover is locked and cannot be opened."))
-		else
-			to_chat(user, SPAN_NOTICE("You open [src]'s cover."))
+		else if(crowbar.do_job(tool, user, src, message = SPAN_NOTICE("You open [src]'s cover.")))
 			opened = TRUE
 			updateicon()
 		return TRUE
 
 	if(isscrewdriver(tool) && opened)
 		if(isnull(cell)) // Hacking.
-			wiresexposed = !wiresexposed
-			to_chat(user, SPAN_NOTICE("The wires have been [wiresexposed ? "exposed" : "unexposed"]."))
-			updateicon()
+			var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("The wires have been [wiresexposed ? "unexposed" : "exposed"].")))
+				wiresexposed = !wiresexposed
+				updateicon()
 			return TRUE
 		if(isnotnull(cell)) // Radio.
 			if(isnotnull(radio))

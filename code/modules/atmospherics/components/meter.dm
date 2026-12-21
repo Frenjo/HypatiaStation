@@ -86,9 +86,8 @@
 
 /obj/machinery/meter/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-		to_chat(user, SPAN_INFO("You begin to unfasten \the [src]..."))
-		if(do_after(user, 40))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, 4 SECONDS, SPAN_INFO("You begin to unfasten \the [src]...")))
 			user.visible_message(
 				"[user] unfastens \the [src].",
 				SPAN_INFO("You have unfastened \the [src]."),

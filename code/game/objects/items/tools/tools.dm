@@ -189,12 +189,10 @@
 		if(welding)
 			FEEDBACK_TURN_OFF_FIRST(user)
 			return TRUE
-		status = !status
-		if(status)
-			to_chat(user, SPAN_NOTICE("You resecure the welder."))
-		else
-			to_chat(user, SPAN_NOTICE("The welder can now be attached and modified."))
-		add_fingerprint(user)
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("[status ? "The welder can now be attached and modified" : "You resecure the welder"].")))
+			status = !status
+			add_fingerprint(user)
 		return TRUE
 
 	return ..()

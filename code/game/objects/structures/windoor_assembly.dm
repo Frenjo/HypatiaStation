@@ -57,230 +57,162 @@
 	else
 		return TRUE
 
-/obj/structure/windoor_assembly/attackby(obj/item/W, mob/user)
-	//I really should have spread this out across more states but thin little windoors are hard to sprite.
+//I really should have spread this out across more states but thin little windoors are hard to sprite.
+/obj/structure/windoor_assembly/attack_tool(obj/item/tool, mob/user)
 	switch(state)
 		if("01")
-			if(iswelder(W) && !anchored)
-				var/obj/item/welding_torch/WT = W
-				if(WT.remove_fuel(0, user))
-					user.visible_message(
-						"[user] dissassembles the windoor assembly.",
-						"You start to dissassemble the windoor assembly."
-					)
-					playsound(src, 'sound/items/Welder2.ogg', 50, 1)
+			if(iswelder(tool) && !anchored)
+				var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(welder.do_job(
+					tool, user, src, 4 SECONDS,
+					message = "You start to disassemble the windoor assembly.",
+					others_message = "[user] disassembles the windoor assembly."
+				) && !anchored)
+					to_chat(user, SPAN_INFO("You disassembled the windoor assembly!"))
+					new /obj/item/stack/sheet/glass/reinforced(GET_TURF(src), 5)
+					if(secure)
+						new /obj/item/stack/rods(GET_TURF(src), 4)
+					qdel(src)
+				return TRUE
 
-					if(do_after(user, 40))
-						if(!src || !WT.isOn())
-							return
-						to_chat(user, SPAN_INFO("You dissasembled the windoor assembly!"))
-						new /obj/item/stack/sheet/glass/reinforced(GET_TURF(src), 5)
-						if(secure)
-							new /obj/item/stack/rods(GET_TURF(src), 4)
-						qdel(src)
-				else
-					return
-
-			//Wrenching an unsecure assembly anchors it in place. Step 4 complete
-			if(iswrench(W) && !anchored)
-				playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-				user.visible_message(
-					"[user] secures the windoor assembly to the floor.",
-					"You start to secure the windoor assembly to the floor."
-				)
-
-				if(do_after(user, 40))
-					if(!src)
-						return
-					to_chat(user, SPAN_INFO("You've secured the windoor assembly!"))
-					src.anchored = TRUE
-					if(src.secure)
-						src.name = "Secure Anchored Windoor Assembly"
-					else
-						src.name = "Anchored Windoor Assembly"
-
-			//Unwrenching an unsecure assembly un-anchors it. Step 4 undone
-			else if(iswrench(W) && anchored)
-				playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-				user.visible_message(
-					"[user] unsecures the windoor assembly to the floor.",
-					"You start to unsecure the windoor assembly to the floor."
-				)
-
-				if(do_after(user, 40))
-					if(!src)
-						return
-					to_chat(user, SPAN_INFO("You've unsecured the windoor assembly!"))
-					src.anchored = FALSE
-					if(src.secure)
-						src.name = "Secure Windoor Assembly"
-					else
-						src.name = "Windoor Assembly"
-
-			//Adding plasteel makes the assembly a secure windoor assembly. Step 2 (optional) complete.
-			else if(istype(W, /obj/item/stack/rods) && !secure)
-				var/obj/item/stack/rods/R = W
-				if(R.amount < 4)
-					to_chat(user, SPAN_WARNING("You need more rods to do this."))
-					return
-				to_chat(user, SPAN_INFO("You start to reinforce the windoor with rods."))
-
-				if(do_after(user, 40))
-					if(!src)
-						return
-
-					R.use(4)
-					to_chat(user, SPAN_INFO("You reinforce the windoor."))
-					src.secure = "secure_"
-					if(src.anchored)
-						src.name = "Secure Anchored Windoor Assembly"
-					else
-						src.name = "Secure Windoor Assembly"
+			//Wrenching an unsecure assembly anchors it in place, and the other way around. Step 4 complete or undone.
+			if(iswrench(tool))
+				var/was_anchored = anchored
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(
+					tool, user, src, 4 SECONDS,
+					message = "You start to [anchored ? "unsecure the windoor assembly from" : "secure the windoor assembly to"] the floor.",
+					others_message = "[user] [anchored ? "unsecures the windoor assembly from" : "secures the windoor assembly to"] the floor.",
+					volume = 100
+				) && state == "01" && anchored == was_anchored)
+					anchored = !anchored
+					to_chat(user, SPAN_INFO("You've [anchored ? "" : "un"]secured the windoor assembly!"))
+					update_name()
+				return TRUE
 
 			//Adding cable to the assembly. Step 5 complete.
-			else if(iscable(W) && anchored)
-				user.visible_message(
-					"[user] wires the windoor assembly.",
-					"You start to wire the windoor assembly."
-				)
-
-				if(do_after(user, 40))
-					if(!src)
-						return
-					var/obj/item/stack/cable_coil/CC = W
-					CC.use(1)
+			if(iscable(tool) && anchored)
+				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(cable.do_job(
+					tool, user, src, 4 SECONDS,
+					message = "You start to wire the windoor assembly.",
+					others_message = "[user] wires the windoor assembly.",
+					amount = 1
+				) && state == "01" && anchored && cable.use_up(tool, 1))
 					to_chat(user, SPAN_INFO("You wire the windoor!"))
-					src.state = "02"
-					if(src.secure)
-						src.name = "Secure Wired Windoor Assembly"
-					else
-						src.name = "Wired Windoor Assembly"
-			else
-				..()
+					state = "02"
+					update_name()
+					update_icon()
+				return TRUE
 
 		if("02")
 			//Removing wire from the assembly. Step 5 undone.
-			if(iswirecutter(W) && !src.electronics)
-				playsound(src, 'sound/items/Wirecutter.ogg', 100, 1)
-				user.visible_message(
-					"[user] cuts the wires from the airlock assembly.",
-					"You start to cut the wires from airlock assembly."
-				)
-
-				if(do_after(user, 40))
-					if(!src)
-						return
-
+			if(iswirecutter(tool) && isnull(electronics))
+				var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wirecutters.do_job(
+					tool, user, src, 4 SECONDS,
+					message = "You start to cut the wires from the windoor assembly.",
+					others_message = "[user] cuts the wires from the windoor assembly.",
+					volume = 100
+				) && state == "02" && isnull(electronics))
 					to_chat(user, SPAN_INFO("You cut the windoor wires!"))
-					new/obj/item/stack/cable_coil(GET_TURF(user), 1)
-					src.state = "01"
-					if(src.secure)
-						src.name = "Secure Anchored Windoor Assembly"
-					else
-						src.name = "Anchored Windoor Assembly"
-
-			//Adding airlock electronics for access. Step 6 complete.
-			else if(istype(W, /obj/item/airlock_electronics) && W.icon_state != "door_electronics_smoked")
-				playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-				user.visible_message(
-					"[user] installs the electronics into the airlock assembly.",
-					"You start to install electronics into the airlock assembly."
-				)
-
-				if(do_after(user, 40))
-					if(!src) return
-
-					user.drop_item()
-					W.forceMove(src)
-					to_chat(user, SPAN_INFO("You've installed the airlock electronics!"))
-					src.name = "Near finished Windoor Assembly"
-					src.electronics = W
-				else
-					W.forceMove(loc)
+					new /obj/item/stack/cable_coil(GET_TURF(user), 1)
+					state = "01"
+					update_name()
+					update_icon()
+				return TRUE
 
 			//Screwdriver to remove airlock electronics. Step 6 undone.
-			else if(isscrewdriver(W) && src.electronics)
-				playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-				user.visible_message(
-					"[user] removes the electronics from the airlock assembly.",
-					"You start to uninstall electronics from the airlock assembly."
-				)
-
-				if(do_after(user, 40))
-					if(!src || !src.electronics)
-						return
+			if(isscrewdriver(tool) && isnotnull(electronics))
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(
+					tool, user, src, 4 SECONDS,
+					message = "You start to uninstall electronics from the windoor assembly.",
+					others_message = "[user] removes the electronics from the windoor assembly.",
+					volume = 100
+				) && isnotnull(electronics))
 					to_chat(user, SPAN_INFO("You've removed the airlock electronics!"))
-					if(src.secure)
-						src.name = "Secure Wired Windoor Assembly"
-					else
-						src.name = "Wired Windoor Assembly"
-					var/obj/item/airlock_electronics/ae = electronics
+					electronics.forceMove(loc)
 					electronics = null
-					ae.forceMove(loc)
+					update_name()
+				return TRUE
 
 			//Crowbar to complete the assembly, Step 7 complete.
-			else if(iscrowbar(W))
-				if(!src.electronics)
+			if(iscrowbar(tool))
+				if(isnull(electronics))
 					to_chat(user, SPAN_WARNING("The assembly is missing electronics."))
-					return
-				CLOSE_BROWSER(usr, "window=windoor_access")
-				playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
-				user.visible_message(
-					"[user] pries the windoor into the frame.",
-					"You start prying the windoor into the frame."
-				)
-
-				if(do_after(user, 40))
-					if(!src)
-						return
-
-					density = TRUE //Shouldn't matter but just incase
+					return TRUE
+				CLOSE_BROWSER(user, "window=windoor_access")
+				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(crowbar.do_job(
+					tool, user, src, 4 SECONDS,
+					message = "You start prying the windoor into the frame.",
+					others_message = "[user] pries the windoor into the frame.",
+					volume = 100
+				) && isnotnull(electronics))
 					to_chat(user, SPAN_INFO("You finish the windoor!"))
+					finish()
+				return TRUE
 
-					if(secure)
-						var/obj/machinery/door/window/brigdoor/windoor = new /obj/machinery/door/window/brigdoor(src.loc)
-						if(src.facing == "l")
-							windoor.icon_state = "leftsecureopen"
-							windoor.base_state = "leftsecure"
-						else
-							windoor.icon_state = "rightsecureopen"
-							windoor.base_state = "rightsecure"
-						windoor.set_dir(src.dir)
-						windoor.density = FALSE
+	return ..()
 
-						if(src.electronics.one_access)
-							windoor.req_access = null
-							windoor.req_one_access = src.electronics.conf_access
-						else
-							windoor.req_access = src.electronics.conf_access
-						windoor.electronics = src.electronics
-						electronics.forceMove(windoor)
-					else
-						var/obj/machinery/door/window/windoor = new /obj/machinery/door/window(src.loc)
-						if(src.facing == "l")
-							windoor.icon_state = "leftopen"
-							windoor.base_state = "left"
-						else
-							windoor.icon_state = "rightopen"
-							windoor.base_state = "right"
-						windoor.set_dir(src.dir)
-						windoor.density = FALSE
+/obj/structure/windoor_assembly/attack_by(obj/item/I, mob/user)
+	//Adding rods makes the assembly a secure windoor assembly. Step 2 (optional) complete.
+	if(state == "01" && istype(I, /obj/item/stack/rods) && !secure)
+		var/obj/item/stack/rods/rods = I
+		if(rods.amount < 4)
+			to_chat(user, SPAN_WARNING("You need more rods to do this."))
+			return TRUE
+		to_chat(user, SPAN_INFO("You start to reinforce the windoor with rods."))
+		if(do_after(user, 4 SECONDS, src, bar_over_user = TRUE) && !GC_DESTROYED(src) && state == "01" && !secure && rods.use(4))
+			to_chat(user, SPAN_INFO("You reinforce the windoor."))
+			secure = "secure_"
+			update_name()
+			update_icon()
+		return TRUE
 
-						if(src.electronics.one_access)
-							windoor.req_access = null
-							windoor.req_one_access = src.electronics.conf_access
-						else
-							windoor.req_access = src.electronics.conf_access
-						windoor.electronics = src.electronics
-						electronics.forceMove(windoor)
+	//Adding airlock electronics for access. Step 6 complete.
+	if(state == "02" && istype(I, /obj/item/airlock_electronics) && isnull(electronics) && I.icon_state != "door_electronics_smoked")
+		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
+		user.visible_message(
+			"[user] installs the electronics into the windoor assembly.",
+			"You start to install electronics into the windoor assembly."
+		)
+		if(do_after(user, 4 SECONDS, src, bar_over_user = TRUE) && !GC_DESTROYED(src) && !GC_DESTROYED(I) && state == "02" && isnull(electronics))
+			user.drop_item()
+			I.forceMove(src)
+			to_chat(user, SPAN_INFO("You've installed the airlock electronics!"))
+			electronics = I
+			update_name()
+		return TRUE
 
-					qdel(src)
+	return ..()
 
-			else
-				..()
+/obj/structure/windoor_assembly/proc/update_name()
+	if(isnotnull(electronics))
+		name = "Near finished Windoor Assembly"
+		return
+	var/progress = state == "02" ? "Wired " : (anchored ? "Anchored " : "")
+	name = "[secure ? "Secure " : ""][progress]Windoor Assembly"
 
-	//Update to reflect changes(if applicable)
-	update_icon()
+// Replaces this with the finished windoor.
+/obj/structure/windoor_assembly/proc/finish()
+	var/windoor_path = secure ? /obj/machinery/door/window/brigdoor : /obj/machinery/door/window
+	var/obj/machinery/door/window/windoor = new windoor_path(loc)
+	windoor.base_state = "[facing == "l" ? "left" : "right"][secure ? "secure" : ""]"
+	windoor.icon_state = "[windoor.base_state]open"
+	windoor.set_dir(dir)
+	windoor.density = FALSE
+
+	if(electronics.one_access)
+		windoor.req_access = null
+		windoor.req_one_access = electronics.conf_access
+	else
+		windoor.req_access = electronics.conf_access
+	windoor.electronics = electronics
+	electronics.forceMove(windoor)
+	electronics = null // Otherwise this would delete them.
+	qdel(src)
 
 
 //Rotates the windoor assembly clockwise

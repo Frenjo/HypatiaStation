@@ -329,13 +329,16 @@
 
 /obj/machinery/attack_tool(obj/item/tool, mob/user)
 	if(HAS_MACHINERY_FLAGS(src, MACHINERY_FLAG_HAS_PANEL) && isscrewdriver(tool))
-		toggle_panel(user)
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, volume = 100))
+			toggle_panel(user)
 		return TRUE
 
 	if(HAS_MACHINERY_FLAGS(src, MACHINERY_FLAG_CAN_DISMANTLE) && panel_open && iscrowbar(tool))
 		if(can_dismantle(user))
-			playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-			dismantle()
+			var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			if(crowbar.do_job(tool, user, src))
+				dismantle()
 		return TRUE
 
 	return ..()
@@ -348,7 +351,6 @@
  */
 /obj/machinery/proc/toggle_panel(mob/user)
 	panel_open = !panel_open
-	playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 	FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, panel_open)
 	on_panel_toggled(user)
 

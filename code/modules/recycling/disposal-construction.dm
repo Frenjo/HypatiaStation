@@ -73,7 +73,7 @@
 	if(iswrench(tool))
 		add_fingerprint(user)
 		if(can_attach(user))
-			toggle_anchored(user)
+			toggle_anchored(tool, user)
 		return TRUE
 	if(iswelder(tool))
 		add_fingerprint(user)
@@ -105,26 +105,27 @@
 	return TRUE
 
 // Attaches this to the floor, or detaches it if it already is.
-/obj/structure/disposalconstruct/proc/toggle_anchored(mob/user)
+/obj/structure/disposalconstruct/proc/toggle_anchored(obj/item/tool, mob/user)
+	var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!wrench.do_job(tool, user, src, message = "You [anchored ? "detach" : "attach"] the [fitting.name] [anchored ? "from" : "to"] the underfloor.", volume = 100))
+		return
+
 	anchored = !anchored
 	density = !fitting.under_floor
 	if(fitting.under_floor) // Disposal bins shouldn't disappear under the floor.
 		level = anchored ? 1 : 2
-	to_chat(user, "You [anchored ? "attach" : "detach"] the [fitting.name] [anchored ? "to" : "from"] the underfloor.")
-	playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
 	update()
 
 // Turns this into the finished pipe or machine.
-/obj/structure/disposalconstruct/proc/weld_in_place(obj/item/welding_torch/torch, mob/user)
+/obj/structure/disposalconstruct/proc/weld_in_place(obj/item/tool, mob/user)
 	if(!anchored)
 		to_chat(user, "You need to attach it to the plating first!")
 		return
-	if(!torch.remove_fuel(0, user))
-		return
 
-	playsound(src, 'sound/items/Welder2.ogg', 100, 1)
-	to_chat(user, "Welding the [fitting.name] in place.")
-	if(!do_after(user, 20) || GC_DESTROYED(src) || !torch.isOn())
+	var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!welder.do_job(tool, user, src, 2 SECONDS, "Welding the [fitting.name] in place.", volume = 100))
+		return
+	if(!anchored || !can_attach(user))
 		return
 
 	to_chat(user, "The [fitting.name] has been welded in place!")

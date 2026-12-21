@@ -7,16 +7,16 @@
 
 /turf/open/floor/circuit_grid/attack_tool(obj/item/tool, mob/user)
 	if(iscrowbar(tool))
-		to_chat(user, SPAN_WARNING("You forcefully pry off the circuit grid, destroying it in the process."))
-		playsound(src, 'sound/items/Crowbar.ogg', 80, 1)
-		make_plating()
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(tool, user, src, message = SPAN_WARNING("You forcefully pry off the circuit grid, destroying it in the process."), volume = 80))
+			make_plating()
 		return TRUE
 
 	if(isscrewdriver(tool))
-		to_chat(user, SPAN_INFO("You unscrew the circuit grid."))
-		playsound(src, 'sound/items/Screwdriver.ogg', 80, 1)
-		new tile_path(src)
-		make_plating()
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_INFO("You unscrew the circuit grid."), volume = 80))
+			new tile_path(src)
+			make_plating()
 		return TRUE
 
 	return ..()

@@ -72,33 +72,33 @@
 
 /obj/machinery/atmospherics/binary/circulator/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		anchored = !anchored
-		to_chat(user, SPAN_INFO("You [anchored ? "secure" : "unsecure"] the bolts holding [src] to the floor."))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, message = SPAN_INFO("You [anchored ? "unsecure" : "secure"] the bolts holding [src] to the floor.")))
+			anchored = !anchored
+			if(anchored)
+				if(dir & (NORTH | SOUTH))
+					initialize_directions = NORTH | SOUTH
+				else if(dir & (EAST|WEST))
+					initialize_directions = EAST | WEST
 
-		if(anchored)
-			if(dir & (NORTH | SOUTH))
-				initialize_directions = NORTH | SOUTH
-			else if(dir & (EAST|WEST))
-				initialize_directions = EAST | WEST
+				atmos_initialise()
+				build_network()
+				if(isnotnull(node1))
+					node1.atmos_initialise()
+					node1.build_network()
+				if(isnotnull(node2))
+					node2.atmos_initialise()
+					node2.build_network()
+			else
+				if(isnotnull(node1))
+					node1.disconnect(src)
+					qdel(network1)
+				if(isnotnull(node2))
+					node2.disconnect(src)
+					qdel(network2)
 
-			atmos_initialise()
-			build_network()
-			if(isnotnull(node1))
-				node1.atmos_initialise()
-				node1.build_network()
-			if(isnotnull(node2))
-				node2.atmos_initialise()
-				node2.build_network()
-		else
-			if(isnotnull(node1))
-				node1.disconnect(src)
-				qdel(network1)
-			if(isnotnull(node2))
-				node2.disconnect(src)
-				qdel(network2)
-
-			node1 = null
-			node2 = null
+				node1 = null
+				node2 = null
 		return TRUE
 
 	return ..()

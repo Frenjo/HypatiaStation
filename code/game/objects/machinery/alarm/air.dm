@@ -869,9 +869,10 @@ table tr:first-child th:first-child { border: none;}
 		if(2)
 			if(isscrewdriver(tool)) // Opening that Air Alarm up.
 				add_fingerprint(user)
-				wiresexposed = !wiresexposed
-				to_chat(user, "The wires have been [wiresexposed ? "exposed" : "unexposed"].")
-				update_icon()
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(tool, user, src, message = "The wires have been [wiresexposed ? "unexposed" : "exposed"]."))
+					wiresexposed = !wiresexposed
+					update_icon()
 				return TRUE
 
 			if(wiresexposed && (ismultitool(tool) || iswirecutter(tool)))
@@ -882,25 +883,20 @@ table tr:first-child th:first-child { border: none;}
 		if(1)
 			if(iscable(tool))
 				add_fingerprint(user)
-				var/obj/item/stack/cable_coil/coil = tool
-				if(!coil.use(5))
-					to_chat(user, "You need more cable for this!")
-					return TRUE
-
-				to_chat(user, "You wire \the [src]!")
-				wires.wires_status = 0
-				shorted = FALSE
-				aidisabled = FALSE
-				buildstage = 2
-				update_icon()
-				first_run()
+				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(cable.do_job(tool, user, src, message = "You wire \the [src]!", amount = 5) && cable.use_up(tool, 5))
+					wires.wires_status = 0
+					shorted = FALSE
+					aidisabled = FALSE
+					buildstage = 2
+					update_icon()
+					first_run()
 				return TRUE
 
 			if(iscrowbar(tool))
 				add_fingerprint(user)
-				to_chat(user, "You start prying out the circuit.")
-				playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-				if(do_after(user, 20) && buildstage == 1)
+				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(crowbar.do_job(tool, user, src, 2 SECONDS, "You start prying out the circuit.") && buildstage == 1)
 					to_chat(user, "You pry out the circuit!")
 					new /obj/item/airalarm_electronics(user.loc)
 					buildstage = 0
@@ -909,10 +905,10 @@ table tr:first-child th:first-child { border: none;}
 
 		if(0)
 			if(iswrench(tool))
-				to_chat(user, "You remove the air alarm assembly from the wall!")
-				new /obj/item/frame/alarm(user.loc)
-				playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-				qdel(src)
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = "You remove the air alarm assembly from the wall!"))
+					new /obj/item/frame/alarm(user.loc)
+					qdel(src)
 				return TRUE
 
 	return ..()

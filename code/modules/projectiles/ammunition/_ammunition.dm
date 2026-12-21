@@ -43,13 +43,16 @@
 		var/label_text = sanitize(input(user, "Inscribe some text into \the [initial(loaded_bullet.name)]", "Inscription", tmp_label))
 		if(length(label_text) > 20)
 			to_chat(user, SPAN_WARNING("The inscription can be at most 20 characters long."))
-		else
-			if(label_text == "")
-				to_chat(user, SPAN_INFO("You scratch the inscription off of [initial(loaded_bullet)]."))
+			return TRUE
+		if(isnull(loaded_bullet)) // Somebody could have fired it in the meantime.
+			return TRUE
+
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(label_text == "")
+			if(screwdriver.do_job(tool, user, src, message = SPAN_INFO("You scratch the inscription off of \the [initial(loaded_bullet.name)].")))
 				loaded_bullet.name = initial(loaded_bullet.name)
-			else
-				to_chat(user, SPAN_INFO("You inscribe \"[label_text]\" into \the [initial(loaded_bullet.name)]."))
-				loaded_bullet.name = "[initial(loaded_bullet.name)] \"[label_text]\""
+		else if(screwdriver.do_job(tool, user, src, message = SPAN_INFO("You inscribe \"[label_text]\" into \the [initial(loaded_bullet.name)].")))
+			loaded_bullet.name = "[initial(loaded_bullet.name)] \"[label_text]\""
 		return TRUE
 
 	return ..()

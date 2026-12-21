@@ -196,19 +196,23 @@
 	return TRUE
 
 /obj/item/stack/proc/add_to_stacks(mob/user)
-	var/obj/item/stack/oldsrc = src
-	qdel(src)
 	for(var/obj/item/stack/item in user.loc)
-		if(item == oldsrc)
+		if(item == src)
 			continue
-		if(!istype(item, oldsrc.type))
+		if(!istype(item, type))
 			continue
 		if(item.amount >= item.max_amount)
 			continue
-		item.handle_attack(oldsrc, user)
+		item.handle_attack(src, user)
 		to_chat(user, "You add new [item.singular_name] to the stack. It now contains [item.amount] [item.singular_name]\s.")
-		if(!oldsrc)
+		if(GC_DESTROYED(src)) // All of it's been added.
 			break
+
+// Uses up some of this to make something else, which takes its place in the user's hand if it was the last of it.
+/obj/item/stack/proc/use_for(used, obj/item/new_item, mob/user)
+	var/was_held = user.get_inactive_hand() == src
+	if(use(used) && was_held && GC_DESTROYED(src) && !GC_DESTROYED(new_item))
+		user.put_in_hands(new_item)
 
 /obj/item/stack/attack_hand(mob/user)
 	if(user.get_inactive_hand() == src)

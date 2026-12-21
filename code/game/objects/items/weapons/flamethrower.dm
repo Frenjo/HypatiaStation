@@ -74,24 +74,27 @@
 		return TRUE
 
 	if(iswrench(tool) && !status) // Taking this apart.
-		var/turf/T = GET_TURF(src)
-		if(weldtool)
-			weldtool.forceMove(T)
-			weldtool = null
-		if(igniter)
-			igniter.forceMove(T)
-			igniter = null
-		if(ptank)
-			ptank.forceMove(T)
-			ptank = null
-		new /obj/item/stack/rods(T)
-		qdel(src)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			var/turf/T = GET_TURF(src)
+			if(weldtool)
+				weldtool.forceMove(T)
+				weldtool = null
+			if(igniter)
+				igniter.forceMove(T)
+				igniter = null
+			if(ptank)
+				ptank.forceMove(T)
+				ptank = null
+			new /obj/item/stack/rods(T)
+			qdel(src)
 		return TRUE
 
 	if(isscrewdriver(tool) && igniter && !lit)
-		status = !status
-		to_chat(user, SPAN_NOTICE("[igniter] is now [status ? "secured" : "unsecured"]!"))
-		update_icon()
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("[igniter] is now [status ? "unsecured" : "secured"]!")))
+			status = !status
+			update_icon()
 		return TRUE
 
 	return ..()

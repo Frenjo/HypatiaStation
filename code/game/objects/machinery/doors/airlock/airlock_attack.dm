@@ -195,16 +195,14 @@
 				return TRUE
 
 	if(iswelder(tool) && !(operating > 0) && density)
-		var/obj/item/welding_torch/welder = tool
-		if(!welder.remove_fuel(0, user))
-			return TRUE
-		user.visible_message(
-			SPAN_NOTICE("[user] starts to [welded ? "un" : ""]weld \the [src][welded ? "" : " shut"]."),
-			SPAN_NOTICE("You start to [welded ? "un" : ""]weld \the [src][welded ? "" : " shut"]."),
-			SPAN_WARNING("You hear welding.")
-		)
-		playsound(src, 'sound/items/Welder2.ogg', 50, 1)
-		if(do_after(user, 2 SECONDS))
+		var/was_welded = welded
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(
+			tool, user, src, 2 SECONDS,
+			message = SPAN_NOTICE("You start to [welded ? "un" : ""]weld \the [src][welded ? "" : " shut"]."),
+			others_message = SPAN_NOTICE("[user] starts to [welded ? "un" : ""]weld \the [src][welded ? "" : " shut"]."),
+			heard_message = SPAN_WARNING("You hear welding.")
+		) && welded == was_welded && !(operating > 0) && density)
 			welded = !welded
 			user.visible_message(
 				SPAN_NOTICE("[user] [welded ? "" : "un"]welds \the [src][welded ? " shut" : ""]."),
@@ -236,8 +234,8 @@
 
 // Called when a crowbar or fire axe is used on the airlock, to either remove its electronics or force it open or closed.
 /obj/machinery/door/airlock/proc/pry(obj/item/tool, mob/user)
-	if(iscrowbar(tool) && (operating == -1 || (density && welded && operating != 1 && panel_open && !has_power() && !locked)))
-		remove_electronics(user)
+	if(iscrowbar(tool) && can_remove_electronics())
+		remove_electronics(tool, user)
 		return
 
 	if(has_power())
@@ -258,13 +256,18 @@
 		else
 			close(TRUE)
 
-/obj/machinery/door/airlock/proc/remove_electronics(mob/user)
-	playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
-	user.visible_message(
-		SPAN_NOTICE("[user] starts to remove the electronics from the airlock assembly."),
-		SPAN_NOTICE("You start to remove the electronics from the airlock assembly.")
-	)
-	if(!do_after(user, 4 SECONDS))
+// Returns TRUE if the electronics can be pried out, IE it's emagged or has been welded shut and turned off.
+/obj/machinery/door/airlock/proc/can_remove_electronics()
+	return operating == -1 || (density && welded && operating != 1 && panel_open && !has_power() && !locked)
+
+/obj/machinery/door/airlock/proc/remove_electronics(obj/item/tool, mob/user)
+	var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!crowbar.do_job(
+		tool, user, src, 4 SECONDS,
+		message = SPAN_NOTICE("You start to remove the electronics from the airlock assembly."),
+		others_message = SPAN_NOTICE("[user] starts to remove the electronics from the airlock assembly."),
+		volume = 100
+	) || !can_remove_electronics())
 		return
 	user.visible_message(
 		SPAN_NOTICE("[user] removes the electronics from the airlock assembly."),

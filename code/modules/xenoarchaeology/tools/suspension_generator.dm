@@ -170,14 +170,16 @@
 
 /obj/machinery/suspension_gen/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		if(!open)
+		if(open)
+			return TRUE
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [screwed ? "unscrew" : "screw in"] the battery panel on \the [src]."),
+			others_message = SPAN_NOTICE("[user] [screwed ? "unscrews" : "screws in"] the battery panel on \the [src]."),
+			heard_message = SPAN_INFO("You hear someone using a screwdriver.")
+		))
 			screwed = !screwed
-			playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-			user.visible_message(
-				SPAN_NOTICE("[user] [screwed ? "screws in" : "unscrews"] the battery panel on \the [src]."),
-				SPAN_NOTICE("You [screwed ? "screw in" : "unscrew"] the battery panel on \the [src]."),
-				SPAN_INFO("You hear someone using a screwdriver.")
-			)
 		return TRUE
 
 	if(iscrowbar(tool))
@@ -190,27 +192,29 @@
 		if(isnotnull(suspension_field))
 			to_chat(user, SPAN_WARNING("\The [src]'s safety locks are engaged, shut it down first."))
 			return TRUE
-		open = !open
-		playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-		user.visible_message(
-			SPAN_NOTICE("[user] crowbars \the [src]'s battery panel [open ? "open" : "into place"]."),
-			SPAN_NOTICE("You crowbar \the [src]'s battery panel [open ? "open" : "into place"]."),
-			SPAN_INFO("You hear someone using a crowbar.")
-		)
-		icon_state = "suspension[open ? (isnotnull(cell) ? "1" : "0") : "2"]"
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You crowbar \the [src]'s battery panel [open ? "into place" : "open"]."),
+			others_message = SPAN_NOTICE("[user] crowbars \the [src]'s battery panel [open ? "into place" : "open"]."),
+			heard_message = SPAN_INFO("You hear someone using a crowbar.")
+		))
+			open = !open
+			icon_state = "suspension[open ? (isnotnull(cell) ? "1" : "0") : "2"]"
 		return TRUE
 
 	if(iswrench(tool))
 		if(isnotnull(suspension_field))
 			to_chat(user, SPAN_WARNING("\The [src]'s safety locks are engaged, shut it down first."))
 			return TRUE
-		anchored = !anchored
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-		user.visible_message(
-			SPAN_NOTICE("[user] wrenches \the [src]'s stabilising legs [anchored ? "into place" : "up against its body"]."),
-			SPAN_NOTICE("You wrench \the [src]'s stabilising legs [anchored ? "into place" : "up against its body"]."),
-			SPAN_INFO("You hear a ratchet.")
-		)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You wrench \the [src]'s stabilising legs [anchored ? "up against its body" : "into place"]."),
+			others_message = SPAN_NOTICE("[user] wrenches \the [src]'s stabilising legs [anchored ? "up against its body" : "into place"]."),
+			heard_message = SPAN_INFO("You hear a ratchet.")
+		))
+			anchored = !anchored
 		return TRUE
 
 	return ..()

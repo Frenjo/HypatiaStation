@@ -100,8 +100,10 @@
 /obj/machinery/fire_alarm/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool) && buildstage == 2)
 		add_fingerprint(user)
-		wiresexposed = !wiresexposed
-		update_icon()
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src))
+			wiresexposed = !wiresexposed
+			update_icon()
 		return TRUE
 
 	if(!wiresexposed)
@@ -111,51 +113,40 @@
 		if(2)
 			if(ismultitool(tool))
 				add_fingerprint(user)
-				detecting = !detecting
-				if(detecting)
-					user.visible_message(
-						SPAN_WARNING("[user] has reconnected [src]'s detecting unit!"),
-						"You have reconnected [src]'s detecting unit."
-					)
-				else
-					user.visible_message(
-						SPAN_WARNING("[user] has disconnected [src]'s detecting unit!"),
-						"You have disconnected [src]'s detecting unit."
-					)
+				var/decl/tool/multitool/multitool = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(multitool.do_job(
+					tool, user, src,
+					message = "You have [detecting ? "disconnected" : "reconnected"] [src]'s detecting unit.",
+					others_message = SPAN_WARNING("[user] has [detecting ? "disconnected" : "reconnected"] [src]'s detecting unit!")
+				))
+					detecting = !detecting
 				return TRUE
 
 		if(1)
 			if(iscable(tool))
 				add_fingerprint(user)
-				var/obj/item/stack/cable_coil/coil = tool
-				if(!coil.use(5))
-					to_chat(user, "You need more cable for this!")
-					return TRUE
-
-				buildstage = 2
-				to_chat(user, "You wire \the [src]!")
-				update_icon()
+				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(cable.do_job(tool, user, src, message = "You wire \the [src]!", amount = 5) && cable.use_up(tool, 5))
+					buildstage = 2
+					update_icon()
 				return TRUE
 
 			if(iscrowbar(tool))
 				add_fingerprint(user)
-				to_chat(user, "You pry out the circuit!")
-				playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-				var/turf/drop_turf = GET_TURF(user)
-				spawn(20)
-					if(buildstage != 1) // Somebody could have changed it in the meantime.
-						return
-					new /obj/item/firealarm_electronics(drop_turf)
+				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(crowbar.do_job(tool, user, src, 2 SECONDS, "You start prying out the circuit.") && buildstage == 1)
+					to_chat(user, "You pry out the circuit!")
+					new /obj/item/firealarm_electronics(user.loc)
 					buildstage = 0
 					update_icon()
 				return TRUE
 
 		if(0)
 			if(iswrench(tool))
-				to_chat(user, "You remove the fire alarm assembly from the wall!")
-				new /obj/item/frame/firealarm(user.loc)
-				playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-				qdel(src)
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = "You remove the fire alarm assembly from the wall!"))
+					new /obj/item/frame/firealarm(user.loc)
+					qdel(src)
 				return TRUE
 
 	return ..()

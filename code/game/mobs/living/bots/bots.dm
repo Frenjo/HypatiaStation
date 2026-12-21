@@ -120,9 +120,10 @@
 	if(isscrewdriver(tool))
 		if(locked)
 			return TRUE
-		open = !open
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, open)
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, volume = 100))
+			open = !open
+			FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, open)
 		return TRUE
 
 	if(iswelder(tool))
@@ -132,11 +133,13 @@
 		if(!open)
 			to_chat(user, SPAN_WARNING("You must open the maintenance panel first."))
 			return TRUE
-		health = min(maxHealth, health + 10)
-		user.visible_message(
-			SPAN_WARNING("[user] repairs [src]!"),
-			SPAN_INFO("You repair [src]!")
-		)
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(
+			tool, user, src,
+			message = SPAN_INFO("You repair [src]!"),
+			others_message = SPAN_WARNING("[user] repairs [src]!")
+		))
+			health = min(maxHealth, health + 10)
 		return TRUE
 
 	return ..()

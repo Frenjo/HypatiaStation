@@ -28,7 +28,7 @@ Pipelines + Other Objects -> Pipe network
 
 /obj/machinery/atmospherics/attack_tool(obj/item/tool, mob/user)
 	if(unwrenchable && iswrench(tool))
-		unwrench(user)
+		unwrench(tool, user)
 		return TRUE
 	return ..()
 
@@ -60,13 +60,12 @@ Pipelines + Other Objects -> Pipe network
  * unwrench()
  * Called when a user tries to unfasten this with a wrench, turning it into a pipe item if they succeed.
  */
-/obj/machinery/atmospherics/proc/unwrench(mob/user)
+/obj/machinery/atmospherics/proc/unwrench(obj/item/tool, mob/user)
 	if(!can_unwrench(user))
 		return
 
-	playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-	to_chat(user, SPAN_INFO("You begin to unfasten \the [src]..."))
-	if(!do_after(user, 40))
+	var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!wrench.do_job(tool, user, src, 4 SECONDS, SPAN_INFO("You begin to unfasten \the [src]...")))
 		return
 
 	user.visible_message(

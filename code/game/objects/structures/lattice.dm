@@ -53,19 +53,23 @@
 		else
 	return
 
-/obj/structure/lattice/attackby(obj/item/C, mob/user)
-	if(istype(C, /obj/item/stack/tile/metal/grey))
-		var/turf/T = GET_TURF(src)
-		C.handle_attack(T, user) //BubbleWrap - hand this off to the underlying turf instead
-		return
-	if(iswelder(C))
-		var/obj/item/welding_torch/WT = C
-		if(WT.remove_fuel(0, user))
-			to_chat(user, SPAN_INFO("Slicing lattice joints..."))
-		new /obj/item/stack/rods(src.loc)
-		qdel(src)
+/obj/structure/lattice/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, message = SPAN_INFO("Slicing lattice joints...")))
+			new /obj/item/stack/rods(loc)
+			qdel(src)
+		return TRUE
 
-	return
+	return ..()
+
+/obj/structure/lattice/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/stack/tile/metal/grey))
+		var/turf/T = GET_TURF(src)
+		I.handle_attack(T, user) //BubbleWrap - hand this off to the underlying turf instead
+		return TRUE
+
+	return ..()
 
 /obj/structure/lattice/proc/updateOverlays()
 	//if(!(isspace(src.loc)))

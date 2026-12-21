@@ -75,55 +75,67 @@
 	else
 		icon_state = "[material.icon_prefix]fwall_open"
 
-/obj/structure/falsewall/attackby(obj/item/W, mob/user)
+/obj/structure/falsewall/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
+		if(!can_use_on(user))
+			return TRUE
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = "You tighten the bolts on the wall.",
+			others_message = "[user] tightens some bolts on the wall."
+		))
+			become_wall()
+		return TRUE
+
+	if(iswelder(tool))
+		if(!can_use_on(user))
+			return TRUE
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.can_use(tool, user))
+			become_wall(tool, user)
+		return TRUE
+
+	return ..()
+
+/obj/structure/falsewall/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+	if(!can_use_on(user))
+		return I.would_hit(user)
+
+	if(istype(I, /obj/item/pickaxe/plasmacutter) || istype(I, /obj/item/pickaxe/drill/diamond) || istype(I, /obj/item/melee/energy/blade))
+		become_wall(I, user)
+		return TRUE
+	return FALSE
+
+// Returns TRUE if items can be used on this at the moment, otherwise tells the user why not.
+/obj/structure/falsewall/proc/can_use_on(mob/user)
 	if(opening)
 		to_chat(user, SPAN_WARNING("You must wait until the door has stopped moving."))
-		return
-
-	if(density)
-		var/turf/T = GET_TURF(src)
-		if(T.density)
-			to_chat(user, SPAN_WARNING("The wall is blocked!"))
-			return
-		if(isscrewdriver(W))
-			user.visible_message("[user] tightens some bolts on the wall.", "You tighten the bolts on the wall.")
-			T.ChangeTurf(material.wall_path)
-			qdel(src)
-
-		if(iswelder(W))
-			var/obj/item/welding_torch/WT = W
-			if(WT.welding)
-				T.ChangeTurf(material.wall_path)
-				if(!istype(material, /decl/material/plasma)) // Stupid shit keeps me from pushing the attackby() to plasma walls -Sieve
-					T = GET_TURF(src)
-					W.handle_attack(T, user)
-				qdel(src)
-	else
+		return FALSE
+	if(!density)
 		to_chat(user, SPAN_WARNING("You can't reach, close it first!"))
+		return FALSE
 
-	if(istype(W, /obj/item/pickaxe/plasmacutter))
-		var/turf/T = GET_TURF(src)
-		T.ChangeTurf(material.wall_path)
-		if(!istype(material, /decl/material/plasma))
-			T = GET_TURF(src)
-			W.handle_attack(T, user)
-		qdel(src)
+	var/turf/T = GET_TURF(src)
+	if(T.density)
+		to_chat(user, SPAN_WARNING("The wall is blocked!"))
+		return FALSE
+	return TRUE
 
-	//DRILLING
-	else if(istype(W, /obj/item/pickaxe/drill/diamond))
-		var/turf/T = GET_TURF(src)
-		T.ChangeTurf(material.wall_path)
-		T = GET_TURF(src)
-		W.handle_attack(T, user)
-		qdel(src)
+// The type of wall that this turns into.
+/obj/structure/falsewall/proc/get_wall_path()
+	return material.wall_path
 
-	else if(istype(W, /obj/item/melee/energy/blade))
-		var/turf/T = GET_TURF(src)
-		T.ChangeTurf(material.wall_path)
-		if(!istype(material, /decl/material/plasma))
-			T = GET_TURF(src)
-			W.handle_attack(T, user)
-		qdel(src)
+// Turns this into a real wall. If an item is provided then it's used on the new wall afterwards.
+/obj/structure/falsewall/proc/become_wall(obj/item/used_item, mob/user)
+	var/turf/T = GET_TURF(src)
+	var/is_plasma = istype(material, /decl/material/plasma)
+	T.ChangeTurf(get_wall_path())
+	qdel(src)
+	if(isnotnull(used_item) && !is_plasma) // Stupid shit keeps me from pushing the attack to plasma walls -Sieve
+		used_item.handle_attack(T, user)
 
 /obj/structure/falsewall/update_icon()//Calling icon_update will refresh the smoothwalls if it's closed, otherwise it will make sure the icon is correct if it's open
 	..()
@@ -156,47 +168,8 @@
 	anchored = TRUE
 	material = /decl/material/plasteel
 
-/obj/structure/falsewall/reinforced/attackby(obj/item/W, mob/user)
-	if(opening)
-		to_chat(user, SPAN_WARNING("You must wait until the door has stopped moving."))
-		return
-
-	if(isscrewdriver(W))
-		var/turf/T = GET_TURF(src)
-		user.visible_message("[user] tightens some bolts on the r wall.", "You tighten the bolts on the wall.")
-		T.ChangeTurf(/turf/closed/wall/steel) //Intentionally makes a regular wall instead of an r-wall (no cheap r-walls for you).
-		qdel(src)
-
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-		if(WT.remove_fuel(0, user))
-			var/turf/T = GET_TURF(src)
-			T.ChangeTurf(/turf/closed/wall/steel)
-			T = GET_TURF(src)
-			W.handle_attack(T, user)
-			qdel(src)
-
-	else if(istype(W, /obj/item/pickaxe/plasmacutter))
-		var/turf/T = GET_TURF(src)
-		T.ChangeTurf(/turf/closed/wall/steel)
-		T = GET_TURF(src)
-		W.handle_attack(T, user)
-		qdel(src)
-
-	//DRILLING
-	else if(istype(W, /obj/item/pickaxe/drill/diamond))
-		var/turf/T = GET_TURF(src)
-		T.ChangeTurf(/turf/closed/wall/steel)
-		T = GET_TURF(src)
-		W.handle_attack(T, user)
-		qdel(src)
-
-	else if(istype(W, /obj/item/melee/energy/blade))
-		var/turf/T = GET_TURF(src)
-		T.ChangeTurf(/turf/closed/wall/steel)
-		T = GET_TURF(src)
-		W.handle_attack(T, user)
-		qdel(src)
+/obj/structure/falsewall/reinforced/get_wall_path()
+	return /turf/closed/wall/steel //Intentionally makes a regular wall instead of an r-wall (no cheap r-walls for you).
 
 /*
  * Uranium Falsewalls
@@ -210,9 +183,9 @@
 	var/active = null
 	var/last_event = 0
 
-/obj/structure/falsewall/uranium/attackby(obj/item/W, mob/user)
-	radiate()
-	..()
+/obj/structure/falsewall/uranium/attack_tool(obj/item/tool, mob/user)
+	radiate() // This is called for every item, not just for tools.
+	return ..()
 
 /obj/structure/falsewall/uranium/attack_hand(mob/user)
 	radiate()
