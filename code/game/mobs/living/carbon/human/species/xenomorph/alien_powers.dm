@@ -6,8 +6,8 @@
 			continue
 		if(isnull(Q.key) || isnull(Q.client) || Q.stat)
 			continue
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /mob/living/carbon/human/proc/gain_plasma(amount)
 	var/datum/organ/internal/xenos/plasmavessel/I = internal_organs_by_name["plasma vessel"]
@@ -35,7 +35,7 @@
 
 	if(P.stored_plasma < cost)
 		to_chat(src, SPAN_WARNING("You don't have enough plasma stored to do that."))
-		return 0
+		return FALSE
 
 	if(needs_foundation)
 		var/turf/T = GET_TURF(src)
@@ -46,10 +46,10 @@
 				has_foundation = 1
 		if(!has_foundation)
 			to_chat(src, SPAN_WARNING("You need a solid foundation to do that on."))
-			return 0
+			return FALSE
 
 	P.stored_plasma -= cost
-	return 1
+	return TRUE
 
 // Free abilities.
 /mob/living/carbon/human/proc/transfer_plasma(mob/living/carbon/human/M as mob in oview())

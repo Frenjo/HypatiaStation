@@ -58,7 +58,7 @@
 	ion_trail.start()
 
 /mob/living/simple/hostile/retaliate/malf_drone/Process_Spacemove(check_drift = 0)
-	return 1
+	return TRUE
 
 /*
 // This did literally exactly the same thing as the new parent proc does.

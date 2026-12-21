@@ -85,13 +85,13 @@
 	stop_automated_movement = 1
 	if(isnull(target) || !can_attack(target))
 		LoseTarget()
-		return 0
+		return FALSE
 	if(!(target in list_targets()))
 		LostTarget()
-		return 0
+		return FALSE
 	if(get_dist(src, target) <= 1)	//Attacking
 		AttackingTarget()
-		return 1
+		return TRUE
 
 /mob/living/simple/hostile/proc/AttackingTarget()
 	if(!Adjacent(target))
@@ -134,9 +134,9 @@
 	. = ..()
 	if(!.)
 		walk(src, 0)
-		return 0
+		return FALSE
 	if(client)
-		return 0
+		return FALSE
 
 	if(!stat)
 		switch(stance)

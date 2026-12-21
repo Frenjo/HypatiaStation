@@ -176,7 +176,7 @@
 			stuttering = max(10, stuttering)
 
 /mob/living/carbon/primitive/proc/handle_virus_updates()
-	if(has_trait(/decl/trait/godmode))	return 0	//godmode
+	if(has_trait(/decl/trait/godmode))	return FALSE	//godmode
 	if(bodytemperature > 406)
 		for(var/datum/disease/D in viruses)
 			D.cure()
@@ -259,7 +259,7 @@
 			blinded = 1
 			stat = DEAD
 			silent = 0
-			return 1
+			return TRUE
 
 		//UNCONSCIOUS. NO-ONE IS HOME
 		if(getOxyLoss() > 25 || CONFIG_GET(/decl/configuration_entry/health_threshold_crit) > health)
@@ -332,7 +332,7 @@
 
 		if(druggy)
 			druggy = max(druggy-1, 0)
-	return 1
+	return TRUE
 
 /mob/living/carbon/primitive/proc/handle_regular_hud_updates()
 	if(stat == DEAD || (MUTATION_XRAY in mutations))
@@ -370,7 +370,7 @@
 			if(client && !client.adminobs)
 				reset_view(null)
 
-	return 1
+	return TRUE
 
 /mob/living/carbon/primitive/proc/handle_random_events()
 	if(prob(1) && prob(2))

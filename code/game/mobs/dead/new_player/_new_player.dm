@@ -152,7 +152,7 @@
 		var/decl/species/chosen_species = GET_DECL_INSTANCE(client.prefs.species)
 		if(!is_alien_whitelisted(src, chosen_species.name) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
 			alert(src, "You are currently not whitelisted to play [chosen_species.name].")
-			return 0
+			return FALSE
 
 		attempt_late_spawn(topic.get("SelectedJob"), client.prefs.spawnpoint)
 
@@ -259,16 +259,16 @@
 
 /mob/dead/new_player/proc/attempt_late_spawn(rank, spawning_at)
 	if(src != usr)
-		return 0
+		return FALSE
 	if(global.PCticker?.current_state != GAME_STATE_PLAYING)
 		to_chat(usr, SPAN_WARNING("The round is either not ready, or has already finished..."))
-		return 0
+		return FALSE
 	if(!GLOBL.enter_allowed)
 		to_chat(usr, SPAN_INFO("There is an administrative lock on entering the game!"))
-		return 0
+		return FALSE
 	if(!is_job_available(rank))
 		alert(src, "[rank] is not available. Please try another.")
-		return 0
+		return FALSE
 
 	spawning = TRUE
 	close_spawn_windows()
@@ -417,7 +417,7 @@
 	return new_character
 
 /mob/dead/new_player/Move()
-	return 0
+	return FALSE
 
 /mob/dead/new_player/proc/close_spawn_windows()
 	CLOSE_BROWSER(src, "window=latechoices") //closes late choices window

@@ -304,44 +304,44 @@
 /mob/proc/safe_animal(MP)
 //Bad mobs! - Remember to add a comment explaining what's wrong with the mob
 	if(!MP)
-		return 0	//Sanity, this should never happen.
+		return FALSE	//Sanity, this should never happen.
 
 	if(ispath(MP, /mob/living/simple/space_worm))
-		return 0 //Unfinished. Very buggy, they seem to just spawn additional space worms everywhere and eating your own tail results in new worms spawning.
+		return FALSE //Unfinished. Very buggy, they seem to just spawn additional space worms everywhere and eating your own tail results in new worms spawning.
 
 	if(ispath(MP, /mob/living/simple/construct/behemoth))
-		return 0 //I think this may have been an unfinished WiP or something. These constructs should really have their own class simple_animal/construct/subtype
+		return FALSE //I think this may have been an unfinished WiP or something. These constructs should really have their own class simple_animal/construct/subtype
 
 	if(ispath(MP, /mob/living/simple/construct/armoured))
-		return 0 //Verbs do not appear for players. These constructs should really have their own class simple_animal/construct/subtype
+		return FALSE //Verbs do not appear for players. These constructs should really have their own class simple_animal/construct/subtype
 
 	if(ispath(MP, /mob/living/simple/construct/wraith))
-		return 0 //Verbs do not appear for players. These constructs should really have their own class simple_animal/construct/subtype
+		return FALSE //Verbs do not appear for players. These constructs should really have their own class simple_animal/construct/subtype
 
 	if(ispath(MP, /mob/living/simple/construct/builder))
-		return 0 //Verbs do not appear for players. These constructs should really have their own class simple_animal/construct/subtype
+		return FALSE //Verbs do not appear for players. These constructs should really have their own class simple_animal/construct/subtype
 
 //Good mobs!
 	if(ispath(MP, /mob/living/simple/cat))
-		return 1
+		return TRUE
 	if(ispath(MP, /mob/living/simple/corgi))
-		return 1
+		return TRUE
 	if(ispath(MP, /mob/living/simple/crab))
-		return 1
+		return TRUE
 	if(ispath(MP, /mob/living/simple/hostile/carp))
-		return 1
+		return TRUE
 	if(ispath(MP, /mob/living/simple/mushroom))
-		return 1
+		return TRUE
 	if(ispath(MP, /mob/living/simple/shade))
-		return 1
+		return TRUE
 	if(ispath(MP, /mob/living/simple/tomato))
-		return 1
+		return TRUE
 	if(ispath(MP, /mob/living/simple/mouse))
-		return 1 //It is impossible to pull up the player panel for mice (Fixed! - Nodrak)
+		return TRUE //It is impossible to pull up the player panel for mice (Fixed! - Nodrak)
 	if(ispath(MP, /mob/living/simple/hostile/bear))
-		return 1 //Bears will auto-attack mobs, even if they're player controlled (Fixed! - Nodrak)
+		return TRUE //Bears will auto-attack mobs, even if they're player controlled (Fixed! - Nodrak)
 	if(ispath(MP, /mob/living/simple/parrot))
-		return 1 //Parrots are no longer unfinished! -Nodrak
+		return TRUE //Parrots are no longer unfinished! -Nodrak
 
 	//Not in here? Must be untested!
-	return 0
+	return FALSE

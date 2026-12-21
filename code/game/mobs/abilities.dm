@@ -41,7 +41,7 @@ Creature-level abilities.
 
 	if(!mob || !isliving(mob) || mob.stat)
 		to_chat(src, SPAN_WARNING("You must be corporeal and alive to do that."))
-		return 0
+		return FALSE
 
 	var/list/creatures = list()
 	for(var/mob/living/carbon/C in view(src))

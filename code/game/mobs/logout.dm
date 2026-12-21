@@ -11,4 +11,4 @@
 				send2adminirc("[key_name(src)] logged out - no more admins online.")
 	..()
 
-	return 1
+	return TRUE

@@ -4,7 +4,7 @@
 
 /mob/living/proc/death(gibbed)
 	if(stat == DEAD)
-		return 0
+		return FALSE
 
 	if(!gibbed)
 		visible_message("<b>\The [name]</b> [get_death_message()]")
@@ -40,7 +40,7 @@
 
 	global.PCticker?.mode?.check_win()
 
-	return 1
+	return TRUE
 
 // This is the proc for gibbing a mob.
 // added different sort of gibs and animations. N

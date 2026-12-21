@@ -175,7 +175,7 @@
 
 	if(!is_alien_whitelisted(src, /decl/species/diona::name) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
 		alert(src, "You are currently not whitelisted to play as a full diona.")
-		return 0
+		return FALSE
 
 	if(length(donors) < 5)
 		to_chat(src, SPAN_WARNING("You are not yet ready for your growth..."))

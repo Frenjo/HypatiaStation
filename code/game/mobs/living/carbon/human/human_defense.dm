@@ -145,20 +145,20 @@ emp_act
 		if(bp && istype(bp, /obj/item/clothing))
 			var/obj/item/clothing/C = bp
 			if(C.body_parts_covered & HEAD)
-				return 1
-	return 0
+				return TRUE
+	return FALSE
 
 /mob/living/carbon/human/proc/check_shields(damage = 0, attack_text = "the attack")
 	if(l_hand && isitem(l_hand))//Current base is the prob(50-d/3)
 		var/obj/item/I = l_hand
 		if(I.IsShield() && (prob(50 - round(damage / 3))))
 			visible_message(SPAN_DANGER("[src] blocks [attack_text] with the [l_hand.name]!"))
-			return 1
+			return TRUE
 	if(r_hand && isitem(r_hand))
 		var/obj/item/I = r_hand
 		if(I.IsShield() && (prob(50 - round(damage / 3))))
 			visible_message(SPAN_DANGER("[src] blocks [attack_text] with the [r_hand.name]!"))
-			return 1
+			return TRUE
 	if(wear_suit && isitem(wear_suit))
 		var/obj/item/I = wear_suit
 		if(I.IsShield() && (prob(35)))
@@ -180,8 +180,8 @@ emp_act
 			if(!isturf(picked))
 				return
 			forceMove(picked)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /mob/living/carbon/human/emp_act(severity)
 	for(var/obj/O in src)
@@ -200,25 +200,25 @@ emp_act
 
 /mob/living/carbon/human/attacked_by(obj/item/I, mob/living/user, def_zone)
 	if(!I || !user)
-		return 0
+		return FALSE
 
 	var/target_zone = get_zone_with_miss_chance(user.get_target_zone(), src)
 	if(user == src) // Attacking yourself can't miss
 		target_zone = user.get_target_zone()
 	if(!target_zone)
 		visible_message(SPAN_DANGER("[user] misses [src] with \the [I]!"))
-		return 0
+		return FALSE
 
 	var/datum/organ/external/affecting = get_organ(target_zone)
 	if(!affecting)
-		return 0
+		return FALSE
 	if(affecting.status & ORGAN_DESTROYED)
 		to_chat(user, "What [affecting.display_name]?")
-		return 0
+		return FALSE
 	var/hit_area = affecting.display_name
 
 	if((user != src) && check_shields(I.force, "the [I.name]"))
-		return 0
+		return FALSE
 
 	if(istype(I,/obj/item/card/emag))
 		if(!(affecting.status & ORGAN_ROBOT))
@@ -231,7 +231,7 @@ emp_act
 			var/obj/item/card/emag/emag = I
 			emag.uses--
 			affecting.sabotaged = 1
-		return 1
+		return TRUE
 
 	if(length(I.attack_verb))
 		visible_message(SPAN_DANGER("[src] has been [pick(I.attack_verb)] in the [hit_area] with [I.name] by [user]!"))
@@ -240,9 +240,9 @@ emp_act
 
 	var/armor = run_armor_check(affecting, "melee", "Your armor has protected your [hit_area].", "Your armor has softened hit to your [hit_area].")
 	if(armor >= 2)
-		return 0
+		return FALSE
 	if(!I.force)
-		return 0
+		return FALSE
 
 	apply_damage(I.force, I.damtype, affecting, armor, is_sharp(I), has_edge(I), I)
 
@@ -290,7 +290,7 @@ emp_act
 
 				if(bloody)
 					bloody_body(src)
-	return 1
+	return TRUE
 
 /mob/living/carbon/human/proc/bloody_hands(mob/living/source, amount = 2)
 	if(gloves)

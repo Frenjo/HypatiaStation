@@ -255,7 +255,7 @@
 		//Body temperature is too hot.
 		fire_alert = max(fire_alert, 1)
 		if(has_trait(/decl/trait/godmode))
-			return 1	//godmode
+			return TRUE	//godmode
 
 		var/burn_damage = 0
 		if(bodytemperature < species.heat_level_2)
@@ -270,7 +270,7 @@
 	else if(bodytemperature < BODYTEMP_COLD_DAMAGE_LIMIT)
 		fire_alert = max(fire_alert, 1)
 		if(has_trait(/decl/trait/godmode))
-			return 1	//godmode
+			return TRUE	//godmode
 
 		if(!istype(loc, /obj/machinery/atmospherics/unary/cryo_cell))
 			var/burn_damage = 0
@@ -286,7 +286,7 @@
 	// Account for massive pressure differences.  Done by Polymorph
 	// Made it possible to actually have something that can protect against high pressure... Done by Errorage. Polymorph now has an axe sticking from his head for his previous hardcoded nonsense!
 	if(has_trait(/decl/trait/godmode))
-		return 1	//godmode
+		return TRUE	//godmode
 
 	if(adjusted_pressure >= species.hazard_high_pressure)
 		var/pressure_damage = min(((adjusted_pressure / species.hazard_high_pressure) - 1) * PRESSURE_DAMAGE_COEFFICIENT , MAX_HIGH_PRESSURE_DAMAGE)
@@ -533,7 +533,7 @@
 			adjustOxyLoss(2)//If you are suiciding, you should die a little bit faster
 			failed_last_breath = TRUE
 			oxygen_alert = max(oxygen_alert, 1)
-			return 0
+			return FALSE
 
 		if(health > CONFIG_GET(/decl/configuration_entry/health_threshold_crit))
 			adjustOxyLoss(HUMAN_MAX_OXYLOSS)
@@ -544,7 +544,7 @@
 
 		oxygen_alert = max(oxygen_alert, 1)
 
-		return 0
+		return FALSE
 
 	var/safe_pressure_min = 16 // Minimum safe partial pressure of breathable gas (usually O2), in kPa
 	//var/safe_oxygen_max = 140 // Maximum safe partial pressure of O2, in kPa (Not used for now)
@@ -686,7 +686,7 @@
 	// Hot air hurts :(
 	if((breath.temperature < species.cold_level_1 || breath.temperature > species.heat_level_1) && !(MUTATION_COLD_RESISTANCE in mutations))
 		if(has_trait(/decl/trait/godmode))
-			return 1
+			return TRUE
 
 		var/damage = 0
 		if(breath.temperature < species.cold_level_1)
@@ -728,7 +728,7 @@
 			temp_adj = BODYTEMP_COOLING_MAX
 		//to_world("Breath: [breath.temperature], [src]: [bodytemperature], Adjusting: [temp_adj]")
 		bodytemperature += temp_adj
-	return 1
+	return TRUE
 
 /*
 /mob/living/carbon/human/proc/adjust_body_temperature(current, loc_temp, boost)
@@ -963,7 +963,7 @@
 			if(I.contaminated)
 				total_plasmaloss += global.vsc.plc.CONTAMINATION_LOSS
 		if(has_trait(/decl/trait/godmode))
-			return 0	//godmode
+			return FALSE	//godmode
 		adjustToxLoss(total_plasmaloss)
 
 	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_REQUIRE_LIGHT))
@@ -1073,7 +1073,7 @@
 			death()
 			blinded = 1
 			silent = 0
-			return 1
+			return TRUE
 
 		// the analgesic effect wears off slowly
 		analgesic = max(0, analgesic - 1)
@@ -1194,14 +1194,14 @@
 		if(isnotnull(gloves) && germ_level > gloves.germ_level && prob(10))
 			gloves.germ_level += 1
 
-	return 1
+	return TRUE
 
 /mob/living/carbon/human/proc/handle_regular_hud_updates()
 	if(hud_updateflag)
 		handle_hud_list()
 
 	if(isnull(client))
-		return 0
+		return FALSE
 
 	for_no_type_check(var/image/hud, client.images)
 		if(copytext(hud.icon_state, 1, 4) == "hud") //ugly, but icon comparison is worse, I believe
@@ -1304,7 +1304,7 @@
 			if(!isRemoteObserve && isnotnull(client) && !client.adminobs)
 				remoteview_target = null
 				reset_view(null)
-	return 1
+	return TRUE
 
 /mob/living/carbon/human/proc/process_glasses(obj/item/clothing/glasses/G)
 	if(G?.active)
@@ -1344,7 +1344,7 @@
 
 /mob/living/carbon/human/proc/handle_virus_updates()
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	if(bodytemperature > 406)
 		for(var/datum/disease/D in viruses)
 			D.cure()
@@ -1408,7 +1408,7 @@
 /mob/living/carbon/human/handle_shock()
 	..()
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	if(analgesic || HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_PAIN))
 		return // analgesic avoids all traumatic shock temporarily
 

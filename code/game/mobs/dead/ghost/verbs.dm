@@ -29,7 +29,7 @@ GLOBAL_GLOBL_INIT(mouse_respawn_time, 5 MINUTES) // Amount of time that must pas
 	if(ghost_area != mind_area)
 		mind.current.client.set_parallax_space(mind_area.parallax_type)
 
-	return 1
+	return TRUE
 
 /mob/dead/ghost/verb/toggle_medHUD()
 	set category = PANEL_GHOST
@@ -198,7 +198,7 @@ GLOBAL_GLOBL_INIT(mouse_respawn_time, 5 MINUTES) // Amount of time that must pas
 		return
 
 	if(usr != src)
-		return 0 //something is terribly wrong
+		return FALSE //something is terribly wrong
 
 	var/ghosts_can_write
 	if(length(get_antagonists(/decl/special_role/cultist)) > CONFIG_GET(/decl/configuration_entry/cult_ghostwriter_req_cultists))

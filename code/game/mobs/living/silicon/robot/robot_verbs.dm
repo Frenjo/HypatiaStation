@@ -10,7 +10,7 @@
 	set name = "Namepick"
 
 	if(custom_name)
-		return 0
+		return FALSE
 
 	spawn(0)
 		var/newname

@@ -84,7 +84,7 @@
 			GLOBL.living_mob_list.Add(src)
 			stat = CONSCIOUS
 			density = TRUE
-		return 0
+		return FALSE
 
 	if(health < 1)
 		Die()
@@ -170,7 +170,7 @@
 
 	if(!atmos_suitable)
 		adjustBruteLoss(unsuitable_atoms_damage)
-	return 1
+	return TRUE
 
 /mob/living/simple/gib()
 	if(meat_amount && meat_type)

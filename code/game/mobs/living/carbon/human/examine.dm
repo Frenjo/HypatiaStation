@@ -460,7 +460,7 @@
 			if("medical")
 				return istype(H.glasses, /obj/item/clothing/glasses/hud/health)
 			else
-				return 0
+				return FALSE
 	else if(isrobot(M))
 		var/mob/living/silicon/robot/R = M
 		switch(hudtype)
@@ -469,6 +469,6 @@
 			if("medical")
 				return R.sensor_mode == SILICON_HUD_MEDICAL && istype(R.model, /obj/item/robot_model/medical)
 			else
-				return 0
+				return FALSE
 	else
-		return 0
+		return FALSE

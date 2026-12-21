@@ -48,7 +48,7 @@
 			return has_organ("chest")
 		if(SLOT_ID_ID_STORE)
 			// the only relevant check for this is the uniform check
-			return 1
+			return TRUE
 		if(SLOT_ID_L_EAR)
 			return has_organ("head")
 		if(SLOT_ID_R_EAR)
@@ -72,7 +72,7 @@
 		if(SLOT_ID_SUIT_STORE)
 			return has_organ("chest")
 		if(SLOT_ID_IN_BACKPACK)
-			return 1
+			return TRUE
 
 /mob/living/carbon/human/get_item_by_slot(slot)
 	switch(slot)
@@ -119,7 +119,7 @@
 
 /mob/living/carbon/human/u_equip(obj/item/W)
 	if(!W)
-		return 0
+		return FALSE
 
 	var/success
 
@@ -217,7 +217,7 @@
 		success = 1
 		update_inv_l_hand()
 	else
-		return 0
+		return FALSE
 
 	if(success)
 		if(W)
@@ -227,7 +227,7 @@
 			W.dropped(src)
 			//if(W)
 				//W.reset_plane_and_layer()
-	return 1
+	return TRUE
 
 //This is an UNSAFE proc. Use mob_can_equip() before calling this one! Or rather use equip_to_slot_if_possible() or advanced_equip_to_slot_if_possible()
 //set redraw_mob to 0 if you don't wish the hud to be updated - if you're doing it manually in your own proc.

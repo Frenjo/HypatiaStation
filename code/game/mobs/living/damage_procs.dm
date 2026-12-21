@@ -10,7 +10,7 @@
 */
 /mob/living/proc/apply_damage(damage = 0, damagetype = BRUTE, def_zone = null, blocked = 0, used_weapon = null, sharp = 0, edge = 0)
 	if(!damage || blocked >= 2)
-		return 0
+		return FALSE
 	switch(damagetype)
 		if(BRUTE)
 			adjustBruteLoss(damage / (blocked + 1))
@@ -27,12 +27,12 @@
 		if(HALLOSS)
 			adjustHalLoss(damage / (blocked + 1))
 	updatehealth()
-	return 1
+	return TRUE
 
 
 /mob/living/proc/apply_damages(brute = 0, burn = 0, tox = 0, oxy = 0, clone = 0, halloss = 0, def_zone = null, blocked = 0)
 	if(blocked >= 2)
-		return 0
+		return FALSE
 	if(brute)
 		apply_damage(brute, BRUTE, def_zone, blocked)
 	if(burn)
@@ -45,13 +45,13 @@
 		apply_damage(clone, CLONE, def_zone, blocked)
 	if(halloss)
 		apply_damage(halloss, HALLOSS, def_zone, blocked)
-	return 1
+	return TRUE
 
 
 
 /mob/living/proc/apply_effect(effect = 0, effecttype = STUN, blocked = 0)
 	if(!effect || blocked >= 2)
-		return 0
+		return FALSE
 	switch(effecttype)
 		if(STUN)
 			Stun(effect / (blocked + 1))
@@ -71,12 +71,12 @@
 		if(DROWSY)
 			drowsyness = max(drowsyness, (effect / (blocked + 1)))
 	updatehealth()
-	return 1
+	return TRUE
 
 
 /mob/living/proc/apply_effects(stun = 0, weaken = 0, paralyze = 0, irradiate = 0, stutter = 0, eyeblur = 0, drowsy = 0, agony = 0, blocked = 0)
 	if(blocked >= 2)
-		return 0
+		return FALSE
 	if(stun)
 		apply_effect(stun, STUN, blocked)
 	if(weaken)
@@ -93,4 +93,4 @@
 		apply_effect(drowsy, DROWSY, blocked)
 	if(agony)
 		apply_effect(agony, AGONY, blocked)
-	return 1
+	return TRUE

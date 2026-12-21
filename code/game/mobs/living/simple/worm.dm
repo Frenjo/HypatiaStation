@@ -140,14 +140,14 @@
 			var/turf/closed/wall/wall = target
 			wall.ChangeTurf(/turf/open/floor)
 			new /obj/item/stack/sheet/steel(src, flatPlasmaValue)
-			return 1
+			return TRUE
 	else if(ismovable(target))
 		if(ismob(target) || eatingDuration >= 50) //5 ticks to eat stuff like airlocks
 			var/atom/movable/objectOrMob = target
 			contents += objectOrMob
-			return 1
+			return TRUE
 
-	return 0
+	return FALSE
 
 /mob/living/simple/space_worm/proc/Attach(mob/living/simple/space_worm/attachement)
 	if(!attachement)
