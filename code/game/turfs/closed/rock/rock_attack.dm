@@ -59,7 +59,7 @@
 			if(prob(50))
 				artifact_debris()
 
-	if(!do_after(user, P.dig_time, src))
+	if(!do_after(user, user.start_work(P.dig_time), src))
 		to_chat(user, SPAN_WARNING("You must stand still to finish [P.drill_verb] \the [src]!"))
 		return TRUE
 

@@ -80,10 +80,14 @@
 	RETURN_TYPE(/list)
 
 	. = list("Basic" = /obj/item/robot_model/hivebot, "Engineering" = /obj/item/robot_model/hivebot/engineering)
+	if(has_system(/decl/hivebot_system/fortification))
+		.["Strong"] = /obj/item/robot_model/hivebot/strong
 	if(has_system(/decl/hivebot_system/sanitation))
 		.["Janitor"] = /obj/item/robot_model/hivebot/janitor
 	if(has_system(/decl/hivebot_system/defence))
 		.["Security"] = /obj/item/robot_model/hivebot/security
+	if(has_system(/decl/hivebot_system/wider_control))
+		.["Coordinator"] = /obj/item/robot_model/hivebot/coordinator
 
 // Returns one of our structures, or null if we haven't built any of that type.
 /datum/hivebot_hive/proc/get_structure(structure_type, only_working = FALSE)

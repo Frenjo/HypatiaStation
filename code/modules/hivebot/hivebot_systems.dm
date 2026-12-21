@@ -62,7 +62,7 @@
 
 /decl/hivebot_system/fortification
 	name = "Fortification"
-	description = "Engineering hivebots can lay hivebot plating, and build hivebot walls and doors."
+	description = "Engineering hivebots can lay hivebot plating, and build hivebot walls and doors. Hivebots can pick the strong model."
 	available_time = 15 MINUTES
 	circuit_tech = alist(/decl/tech/materials = 4, /decl/tech/engineering = 4)
 
@@ -89,7 +89,7 @@
 
 /decl/hivebot_system/wider_control
 	name = "Wider Control"
-	description = "The hive can have one more hivebot."
+	description = "The hive can have one more hivebot, and hivebots can pick the coordinator model."
 	available_time = 20 MINUTES
 	recovery_time = 8 MINUTES
 	circuit_tech = alist(/decl/tech/magnets = 5, /decl/tech/programming = 5)

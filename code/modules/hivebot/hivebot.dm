@@ -49,6 +49,8 @@
 	return ..()
 
 /mob/living/silicon/robot/hivebot/death(gibbed)
+	var/obj/item/hivebot_kit_carrier/carrier = locate() in model?.modules
+	carrier?.drop_kit()
 	hivebot_hive?.lose_hivebot(src)
 	cancel_override()
 	stop_using_override()
@@ -75,9 +77,20 @@
 // Damage works in the same way as a cyborg's, but with everything in proportion to our own health.
 /mob/living/silicon/robot/hivebot/initialize_components()
 	. = ..()
+	set_max_health(maxHealth)
+
+// Changes our health for our model, along with our components' health.
+/mob/living/silicon/robot/hivebot/proc/set_max_health(new_max_health)
+	maxHealth = new_max_health
 	for(var/component_name in components)
 		var/datum/robot_component/component = components[component_name]
-		component.max_damage *= maxHealth / 100
+		component.max_damage = initial(component.max_damage) * maxHealth / 100
+	updatehealth()
+
+/mob/living/silicon/robot/hivebot/movement_delay()
+	. = ..()
+	var/obj/item/robot_model/hivebot/hivebot_model = model
+	. += hivebot_model?.movement_delay
 
 /mob/living/silicon/robot/hivebot/get_critical_health()
 	return -maxHealth / 2

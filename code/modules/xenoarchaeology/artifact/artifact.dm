@@ -83,7 +83,7 @@
 
 		to_chat(user, SPAN_INFO("You start [P.drill_verb] \the [src]."))
 
-		if(!do_after(user, P.dig_time))
+		if(!do_after(user, user.start_work(P.dig_time)))
 			return
 
 		to_chat(user, SPAN_INFO("You finish [P.drill_verb] \the [src]."))

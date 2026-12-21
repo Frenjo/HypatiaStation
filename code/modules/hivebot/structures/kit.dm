@@ -59,7 +59,7 @@
 		SPAN_NOTICE("[hivebot] starts to unpack \the [src]."),
 		SPAN_NOTICE("You start to unpack \the [src].")
 	)
-	if(!do_after(hivebot, blueprint.unpack_time, src) || GC_DESTROYED(src) || !can_unpack(hivebot))
+	if(!do_after(hivebot, hivebot.start_work(blueprint.unpack_time), src) || GC_DESTROYED(src) || !can_unpack(hivebot))
 		return
 
 	var/obj/machinery/hivebot/structure = new blueprint.structure_type(loc)
@@ -74,3 +74,70 @@
 		SPAN_NOTICE("You finish unpacking \the [structure].")
 	)
 	qdel(src)
+
+/*
+ * Kit Carrier
+ *
+ * Strong hivebots can carry one kit with this, while others have to drag them.
+ */
+/obj/item/hivebot_kit_carrier
+	name = "kit carrier"
+	desc = "A pair of heavy clamps, sized to hold a hivebot kit."
+	icon = 'icons/obj/items/devices/device.dmi'
+	icon_state = "gripper"
+
+	var/obj/item/hivebot_kit/carried = null
+
+/obj/item/hivebot_kit_carrier/Destroy()
+	drop_kit()
+	return ..()
+
+// Lets go of the kit wherever we are, such as when our hivebot is destroyed.
+/obj/item/hivebot_kit_carrier/proc/drop_kit()
+	carried?.forceMove(GET_TURF(src))
+	carried = null
+
+/obj/item/hivebot_kit_carrier/get_examine_text(mob/user, distance)
+	. = ..()
+	if(isnotnull(carried))
+		. += SPAN_INFO("It's holding \a [carried].")
+
+/obj/item/hivebot_kit_carrier/attack_self(mob/user)
+	put_down(GET_TURF(user), user)
+
+/obj/item/hivebot_kit_carrier/afterattack(atom/target, mob/user, proximity)
+	if(!proximity)
+		return
+	if(isnotnull(carried))
+		put_down(GET_TURF(target), user)
+	else if(istype(target, /obj/item/hivebot_kit) && isturf(target.loc))
+		pick_up(target, user)
+
+/obj/item/hivebot_kit_carrier/proc/pick_up(obj/item/hivebot_kit/kit, mob/user)
+	if(user.pulling == kit)
+		user.stop_pulling()
+	kit.forceMove(src)
+	carried = kit
+	user.visible_message(
+		SPAN_NOTICE("[user] lifts \the [kit]."),
+		SPAN_NOTICE("You lift \the [kit].")
+	)
+
+/obj/item/hivebot_kit_carrier/proc/put_down(turf/turf, mob/user)
+	if(isnull(carried))
+		to_chat(user, SPAN_WARNING("You aren't carrying anything."))
+		return
+	var/blocked = !isopenturf(turf) || turf.density
+	for(var/obj/thing in turf) // People and hivebots don't get in the way, as it can go down under them.
+		if(thing.density)
+			blocked = TRUE
+			break
+	if(blocked)
+		to_chat(user, SPAN_WARNING("There isn't enough room to put \the [carried] down there."))
+		return
+	carried.forceMove(turf)
+	user.visible_message(
+		SPAN_NOTICE("[user] puts \the [carried] down."),
+		SPAN_NOTICE("You put \the [carried] down.")
+	)
+	carried = null
