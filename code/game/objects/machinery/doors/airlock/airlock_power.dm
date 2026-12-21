@@ -13,6 +13,8 @@
 			var/cont = 1
 			while(cont)
 				sleep(10)
+				if(GC_DESTROYED(src))
+					return
 				cont = 0
 				if(secondsMainPowerLost > 0)
 					if(!wires.IsIndexCut(AIRLOCK_WIRE_MAIN_POWER1) && !wires.IsIndexCut(AIRLOCK_WIRE_MAIN_POWER2))

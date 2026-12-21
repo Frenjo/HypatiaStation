@@ -1,8 +1,9 @@
 /obj/machinery/door/airlock/maintenance
 	name = "Maintenance Access" // I debated standardising these as "Maintenance Airlock" like the others but decided against it.
 	icon = 'icons/obj/doors/station/door_base.dmi'
-	door_colour = "#737373"
-	stripe_colour = "#c9b143"
+	door_colour = "#777777"
+	stripe_colour = "#c0a940"
+	stripe_base = "stripe_light"
 	assembly_type = /obj/structure/door_assembly/door_assembly_mai
 
 /obj/machinery/door/airlock/maintenance/New()
