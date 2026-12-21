@@ -21,42 +21,44 @@
 		master.growth_queue.Remove(src)
 	return ..()
 
-/obj/effect/biomass/attackby(obj/item/W, mob/user)
-	if(!W || !user || !W.type)
-		return
+/obj/effect/biomass/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src))
+			qdel(src)
+		return TRUE
 
-	switch(W.type)
-		if(/obj/item/circular_saw)
+	if(iswirecutter(tool))
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(tool, user, src) && prob(25))
 			qdel(src)
-		if(/obj/item/kitchen/utensil/knife)
-			qdel(src)
-		if(/obj/item/scalpel)
-			qdel(src)
-		if(/obj/item/twohanded/fireaxe)
-			qdel(src)
-		if(/obj/item/hatchet)
-			qdel(src)
-		if(/obj/item/melee/energy)
-			qdel(src)
+		return TRUE
 
-		//less effective weapons
-		if(/obj/item/wirecutters)
-			if(prob(25))
-				qdel(src)
-		if(/obj/item/shard)
-			if(prob(25))
-				qdel(src)
+	return ..()
 
-		else //weapons with subtypes
-			if(istype(W, /obj/item/melee/energy/sword))
-				qdel(src)
-			else if(iswelder(W))
-				var/obj/item/welding_torch/WT = W
-				if(WT.remove_fuel(0, user))
-					qdel(src)
-			else
-				return
-	..()
+/obj/effect/biomass/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
+	var/chance = cut_chance(I)
+	if(chance)
+		if(prob(chance))
+			qdel(src)
+		return TRUE
+
+	return FALSE
+
+// Returns how likely the provided item is to cut through this, as a percentage.
+/obj/effect/biomass/proc/cut_chance(obj/item/I)
+	if(istype(I, /obj/item/melee/energy/sword))
+		return 100
+
+	switch(I.type)
+		if(/obj/item/circular_saw, /obj/item/kitchen/utensil/knife, /obj/item/scalpel, /obj/item/twohanded/fireaxe, /obj/item/hatchet, /obj/item/melee/energy)
+			return 100
+		if(/obj/item/shard) // Less effective.
+			return 25
+	return 0
 
 /obj/effect/biomass_controller
 	var/list/obj/effect/biomass/vines = list()
