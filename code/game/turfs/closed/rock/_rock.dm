@@ -48,6 +48,7 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 	GLOBL.all_rock_turfs.Remove(src)
 	geologic_data = null // This is shared with any ore and samples that came from us, so it can't be deleted.
 	LAZYCLEARLIST(finds)
+	GLOBL.artifact_spawning_turfs.Remove(src)
 	QDEL_NULL(artifact_find)
 	return ..()
 
@@ -104,6 +105,11 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 				target_turf.ore = ore
 				target_turf.update_and_spread_mineral()
 
+// Buries a large artifact inside of us, which anomaly counters and samples can then detect.
+/turf/closed/rock/proc/set_artifact(datum/artifact_find/new_artifact)
+	artifact_find = new_artifact
+	GLOBL.artifact_spawning_turfs.Add(src)
+
 /turf/closed/rock/proc/drop_ore()
 	if(isnull(ore))
 		return
@@ -125,7 +131,8 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 
 	//destroyed artifacts have weird, unpleasant effects
 	//make sure to destroy them before changing the turf though
-	if(artifact_find && artifact_fail)
+	var/sturdy_artifact_type = artifact_find?.is_sturdy ? artifact_find.artifact_find_type : null
+	if(artifact_find && artifact_fail && isnull(sturdy_artifact_type))
 		var/pain = FALSE
 		if(prob(50))
 			pain = TRUE
@@ -143,6 +150,9 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 
 	var/turf/open/floor/plating/asteroid/airless/N = ChangeTurf(/turf/open/floor/plating/asteroid/airless)
 	N.full_update_mineral_overlays()
+	if(isnotnull(sturdy_artifact_type))
+		var/atom/movable/artifact = new sturdy_artifact_type(N)
+		N.visible_message(SPAN_NOTICE("\A [artifact] was buried within!"))
 
 	if(rand(1, 500) == 1)
 		visible_message(SPAN_NOTICE("An old dusty crate was buried within!"))

@@ -5,6 +5,7 @@
 		if(health <= get_death_health())
 			death()
 		else
+			check_waking()
 			check_for_attacks()
 			handle_stuns()
 			check_deployed_shell()

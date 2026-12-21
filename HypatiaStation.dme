@@ -1671,6 +1671,7 @@
 #include "code\modules\hivebot\mainframe_life.dm"
 #include "code\modules\hivebot\mainframe_materials.dm"
 #include "code\modules\hivebot\mainframe_ui.dm"
+#include "code\modules\hivebot\mainframe_waking.dm"
 #include "code\modules\hivebot\power\conduit.dm"
 #include "code\modules\hivebot\power\powernet.dm"
 #include "code\modules\hivebot\structures\_blueprint.dm"

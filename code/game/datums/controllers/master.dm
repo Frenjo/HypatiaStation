@@ -306,7 +306,10 @@ CONTROLLER_DEF(master)
 					archeo_turf.add_overlay(archeo_turf.archaeo_overlay)
 
 		if(isnull(turf.artifact_find) && digsite.can_have_artifacts && prob(ARTIFACT_SPAWN_CHANCE))
-			turf.artifact_find = new /datum/artifact_find()
+			turf.set_artifact(new /datum/artifact_find())
+
+	if(CONFIG_GET(/decl/configuration_entry/allow_hivebot_mainframes))
+		bury_hivebot_mainframe()
 
 	WAIT_FOR_BACKLOG
 #undef XENOARCH_SPAWN_CHANCE

@@ -5,6 +5,7 @@
 	var/artifact_id
 	var/artifact_find_type
 	var/artifact_detect_range
+	var/is_sturdy = FALSE // Whether we're safely uncovered by anything that destroys the rock that we're in.
 
 /datum/artifact_find/New()
 	artifact_detect_range = rand(5,300)

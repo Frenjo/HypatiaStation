@@ -9,10 +9,9 @@
 	icon = 'icons/mob/silicon/hivebot.dmi'
 	icon_state = "hivebot_main-dormant"
 
-	anchored = TRUE
 	canmove = FALSE
 	density = TRUE
-	status_flags = CANSTUN | CANPARALYSE
+	status_flags = CANSTUN | CANPARALYSE | CANPUSH // Nobody can push us once we're anchored, but they couldn't bump into us without this.
 
 	health = 200
 	maxHealth = 200
@@ -47,8 +46,6 @@
 	create_material_store()
 	var/datum/component/hivebot_node/node = add_component(/datum/component/hivebot_node)
 	node.is_low_priority = TRUE
-	node.connect()
-	create_hivebot() // Every mainframe starts with one.
 	for(var/action_type in list(/datum/action/open_hivebot_window, /datum/action/deploy_to_shell/hivebot))
 		var/datum/action/action = new action_type(src)
 		action.grant(src)
@@ -65,21 +62,26 @@
 
 /mob/living/silicon/hivebot_mainframe/Login()
 	. = ..()
+	var/was_waking = isnotnull(waking_finish_time)
+	waking_finish_time = null
 	updateicon()
 	var/is_first_player = isnull(last_player)
-	if(last_player == ckey) // They've just come back from a hivebot, or reconnected.
+	if(last_player == ckey && !was_waking) // They've just come back from a hivebot, or reconnected.
 		return
 	last_player = ckey
 	hivebot_hive.add_player(src)
-	if(!is_first_player)
-		show_laws()
-		return
+	visible_message(SPAN_WARNING("\The [src] lets out a long, rising tone as its lights come on."))
 
-	to_chat(src, "<b>You are a hivebot mainframe. You don't know how long you've been asleep. Your last order was to build, and to wait for contact. Nobody has contacted you.</b>")
+	if(is_first_player)
+		settle()
+		to_chat(src, "<b>You are a hivebot mainframe. You don't know how long you've been asleep. Your last order was to build, and to wait for contact. Nobody has contacted you.</b>")
+	else
+		to_chat(src, "<b>You are a hivebot mainframe. You fell dormant for a while, but your hive is still here.</b>")
 	to_chat(src, "<b>Click on yourself to open your window, where you can manage your hivebots and base.</b>")
 	to_chat(src, "<b>Use [LANGUAGE_PREFIX_KEY]t to speak to the rest of your hive in trinary.</b>")
 	show_laws()
-	rename_self("hivebot mainframe", TRUE)
+	if(is_first_player)
+		rename_self("hivebot mainframe", TRUE)
 
 /mob/living/silicon/hivebot_mainframe/Stat()
 	. = ..()
@@ -97,7 +99,8 @@
 	if(stat == DEAD)
 		icon_state = "hivebot_main-crash"
 	else
-		icon_state = is_awake() ? "hivebot_main" : "hivebot_main-dormant"
+		var/is_lit = is_awake() || (is_waking() && prob(50)) // Our lights flicker while we're waking up.
+		icon_state = is_lit ? "hivebot_main" : "hivebot_main-dormant"
 
 /mob/living/silicon/hivebot_mainframe/show_laws(everyone = FALSE)
 	var/who = everyone ? world : src
@@ -165,7 +168,7 @@
 	if(stat == DEAD)
 		. += SPAN_DEADSAY("It looks completely unsalvageable.")
 	else if(!is_awake())
-		. += SPAN_INFO("It appears to be dormant.")
+		. += SPAN_INFO(is_waking() ? "Its lights are flickering." : "It appears to be dormant.")
 	else if(stat == UNCONSCIOUS)
 		. += SPAN_WARNING("It doesn't seem to be responding.")
 	else if(isnotnull(deployed_shell))
