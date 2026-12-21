@@ -22,53 +22,51 @@
 	switch(construct_op)
 		if(0)
 			if(isscrewdriver(tool))
-				to_chat(user, "You unfasten the bolts.")
-				playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-				construct_op++
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(tool, user, src, message = "You unfasten the bolts."))
+					construct_op++
 				return TRUE
 
 		if(1)
 			if(isscrewdriver(tool))
-				to_chat(user, "You fasten the bolts.")
-				playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-				construct_op--
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(tool, user, src, message = "You fasten the bolts."))
+					construct_op--
 				return TRUE
 
 			if(iswrench(tool))
-				to_chat(user, "You dislodge the external plating.")
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				construct_op++
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = "You dislodge the external plating.", volume = 75))
+					construct_op++
 				return TRUE
 
 		if(2)
 			if(iswrench(tool))
-				to_chat(user, "You secure the external plating.")
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				construct_op--
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = "You secure the external plating.", volume = 75))
+					construct_op--
 				return TRUE
 
 			if(iswirecutter(tool))
-				playsound(src, 'sound/items/Wirecutter.ogg', 50, 1)
-				to_chat(user, "You remove the cables.")
-				construct_op++
-				var/obj/item/stack/cable_coil/A = new /obj/item/stack/cable_coil(user.loc)
-				A.amount = 5
-				stat |= BROKEN // the machine's been borked!
+				var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wirecutters.do_job(tool, user, src, message = "You remove the cables."))
+					construct_op++
+					var/obj/item/stack/cable_coil/A = new /obj/item/stack/cable_coil(user.loc)
+					A.amount = 5
+					stat |= BROKEN // the machine's been borked!
 				return TRUE
 
 		if(3)
 			if(iscable(tool))
-				var/obj/item/stack/cable_coil/coil = tool
-				if(coil.use(5))
-					to_chat(user, "You insert the cables.")
+				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(cable.do_job(tool, user, src, message = "You insert the cables.", amount = 5) && cable.use_up(tool, 5))
 					construct_op--
 					stat &= ~BROKEN // the machine's not borked anymore!
-					return TRUE
+				return TRUE
 
 			if(iscrowbar(tool))
-				to_chat(user, "You begin prying out the circuit board and other components...")
-				playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-				if(do_after(user, 60) && !GC_DESTROYED(src) && construct_op == 3)
+				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(crowbar.do_job(tool, user, src, 6 SECONDS, "You begin prying out the circuit board and other components...") && construct_op == 3)
 					to_chat(user, "You finish prying out the components.")
 					remove_components(user)
 				return TRUE

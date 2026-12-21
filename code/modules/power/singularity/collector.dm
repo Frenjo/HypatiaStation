@@ -51,24 +51,28 @@ GLOBAL_GLOBL_LIST_NEW(rad_collectors)
 
 /obj/machinery/power/rad_collector/attack_tool(obj/item/tool, mob/user)
 	if(iscrowbar(tool) && isnotnull(P) && !locked)
-		eject()
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(tool, user, src))
+			eject()
 		return TRUE
 
 	if(iswrench(tool))
 		if(isnotnull(P))
 			to_chat(user, SPAN_INFO("Remove the plasma tank first."))
 			return TRUE
-		playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-		anchored = !anchored
-		user.visible_message(
-			SPAN_NOTICE("[user] [anchored ? "secures" : "unsecures"] \the [src]."),
-			SPAN_NOTICE("You [anchored ? "secure" : "undo"] the external bolts."),
-			SPAN_INFO("You hear a ratchet.")
-		)
-		if(anchored)
-			connect_to_network()
-		else
-			disconnect_from_network()
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [anchored ? "undo" : "secure"] the external bolts."),
+			others_message = SPAN_NOTICE("[user] [anchored ? "unsecures" : "secures"] \the [src]."),
+			heard_message = SPAN_INFO("You hear a ratchet."),
+			volume = 75
+		))
+			anchored = !anchored
+			if(anchored)
+				connect_to_network()
+			else
+				disconnect_from_network()
 		return TRUE
 
 	return ..()

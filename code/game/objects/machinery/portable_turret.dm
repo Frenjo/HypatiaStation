@@ -696,36 +696,37 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 	switch(build_step)
 		if(0) // first step
 			if(iswrench(tool) && !anchored)
-				playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-				to_chat(user, SPAN_INFO("You secure the external bolts."))
-				anchored = TRUE
-				build_step = 1
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = SPAN_INFO("You secure the external bolts."), volume = 100))
+					anchored = TRUE
+					build_step = 1
 				return TRUE
 
 			if(iscrowbar(tool) && !anchored)
-				playsound(src, 'sound/items/Crowbar.ogg', 75, 1)
-				to_chat(user, "You dismantle the turret construction.")
-				new /obj/item/stack/sheet/steel(loc, 5)
-				qdel(src)
+				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(crowbar.do_job(tool, user, src, message = "You dismantle the turret construction.", volume = 75))
+					new /obj/item/stack/sheet/steel(loc, 5)
+					qdel(src)
 				return TRUE
 
 		if(1)
 			if(iswrench(tool))
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				to_chat(user, "You unfasten the external bolts.")
-				anchored = FALSE
-				build_step = 0
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = "You unfasten the external bolts.", volume = 75))
+					anchored = FALSE
+					build_step = 0
 				return TRUE
 
 		if(2)
 			if(iswrench(tool))
-				playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-				to_chat(user, SPAN_INFO("You bolt the metal armor into place."))
-				build_step = 3
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = SPAN_INFO("You bolt the metal armor into place."), volume = 100))
+					build_step = 3
 				return TRUE
 
 			if(iswelder(tool))
-				if(weld_armour(tool, user, 20))
+				var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(welder.do_job(tool, user, src, 2 SECONDS, amount = 5) && build_step == 2 && welder.use_up(tool, 5))
 					build_step = 1
 					to_chat(user, "You remove the turret's interior steel armor.")
 					new /obj/item/stack/sheet/steel(loc, 2)
@@ -733,30 +734,31 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 
 		if(3)
 			if(iswrench(tool))
-				playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-				to_chat(user, "You remove the turret's metal armor bolts.")
-				build_step = 2
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = "You remove the turret's metal armor bolts.", volume = 100))
+					build_step = 2
 				return TRUE
 
 		if(5)
 			if(isscrewdriver(tool))
-				playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-				build_step = 6
-				to_chat(user, SPAN_INFO("You close the internal access hatch."))
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(tool, user, src, message = SPAN_INFO("You close the internal access hatch."), volume = 100))
+					build_step = 6
 				return TRUE
 
 			// attack_hand() removes the prox sensor
 
 		if(6)
 			if(isscrewdriver(tool))
-				playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-				build_step = 5
-				to_chat(user, "You open the internal access hatch.")
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(tool, user, src, message = "You open the internal access hatch.", volume = 100))
+					build_step = 5
 				return TRUE
 
 		if(7)
 			if(iswelder(tool))
-				if(weld_armour(tool, user, 30))
+				var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(welder.do_job(tool, user, src, 3 SECONDS, amount = 5) && build_step == 7 && welder.use_up(tool, 5))
 					build_step = 8
 					to_chat(user, SPAN_INFO("You weld the turret's armor down."))
 
@@ -774,25 +776,13 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 				return TRUE
 
 			if(iscrowbar(tool))
-				playsound(src, 'sound/items/Crowbar.ogg', 75, 1)
-				to_chat(user, "You pry off the turret's exterior armor.")
-				new /obj/item/stack/sheet/steel(loc, 2)
-				build_step = 6
+				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(crowbar.do_job(tool, user, src, message = "You pry off the turret's exterior armor.", volume = 75))
+					new /obj/item/stack/sheet/steel(loc, 2)
+					build_step = 6
 				return TRUE
 
 	return ..()
-
-// Welds the armour on or off, which uses up 5 fuel. Returns TRUE if it was finished.
-/obj/machinery/porta_turret_construct/proc/weld_armour(obj/item/welding_torch/torch, mob/user, delay)
-	if(!torch.isOn())
-		return FALSE
-	if(torch.get_fuel() < 5)
-		to_chat(user, SPAN_WARNING("You need more fuel to complete this task."))
-		return FALSE
-
-	var/starting_step = build_step
-	playsound(src, pick('sound/items/Welder.ogg', 'sound/items/Welder2.ogg'), 50, 1)
-	return do_after(user, delay) && !GC_DESTROYED(src) && build_step == starting_step && torch.remove_fuel(5, user)
 
 /obj/machinery/porta_turret_construct/attack_by(obj/item/I, mob/user)
 	switch(build_step)

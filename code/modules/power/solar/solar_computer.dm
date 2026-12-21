@@ -98,8 +98,8 @@
 
 /obj/machinery/power/solar_control/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-		if(do_after(user, 2 SECONDS))
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, 2 SECONDS))
 			if(stat & BROKEN)
 				FEEDBACK_BROKEN_GLASS_FALLS(user)
 				var/obj/structure/computerframe/frame = new /obj/structure/computerframe(GET_TURF(src))
@@ -121,7 +121,8 @@
 				for(var/obj/C in src)
 					C.forceMove(loc)
 				qdel(src)
-			return TRUE
+		return TRUE
+
 	return ..()
 
 /obj/machinery/power/solar_control/process()

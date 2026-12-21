@@ -25,12 +25,12 @@
 
 /obj/machinery/power/tracker/attack_tool(obj/item/tool, mob/user)
 	if(iscrowbar(tool))
-		user.visible_message(
-			SPAN_NOTICE("[user] begins to take the glass off of \the [src]."),
-			SPAN_NOTICE("You begin to take the glass off of \the [src].")
-		)
-		playsound(src, 'sound/machines/click.ogg', 50, 1)
-		if(do_after(user, 5 SECONDS))
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(
+			tool, user, src, 5 SECONDS,
+			message = SPAN_NOTICE("You begin to take the glass off of \the [src]."),
+			others_message = SPAN_NOTICE("[user] begins to take the glass off of \the [src].")
+		))
 			var/obj/item/solar_assembly/assembly = locate() in src
 			if(isnotnull(assembly))
 				assembly.forceMove(GET_TURF(src))
@@ -39,6 +39,7 @@
 			user.visible_message(SPAN_NOTICE("[user] takes the glass off of \the [src]."))
 			qdel(src)
 		return TRUE
+
 	return ..()
 
 //set the control of the tracker to null and removes it from the previous control computer if needed

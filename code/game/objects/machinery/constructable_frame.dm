@@ -33,49 +33,43 @@
 	switch(state)
 		if(1)
 			if(iscable(tool))
-				var/obj/item/stack/cable_coil/coil = tool
-				if(coil.amount >= 5)
-					playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-					to_chat(user, SPAN_INFO("You start to add cables to the frame."))
-					if(do_after(user, 20) && state == 1 && coil.use(5))
-						to_chat(user, SPAN_INFO("You add cables to the frame."))
-						state = 2
-						icon_state = "box_1"
+				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(cable.do_job(tool, user, src, 2 SECONDS, SPAN_INFO("You start to add cables to the frame."), amount = 5) && state == 1 && cable.use_up(tool, 5))
+					to_chat(user, SPAN_INFO("You add cables to the frame."))
+					state = 2
+					icon_state = "box_1"
 				return TRUE
 
 			if(iswrench(tool))
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				to_chat(user, SPAN_INFO("You dismantle the frame."))
-				new /obj/item/stack/sheet/steel(loc, 5)
-				qdel(src)
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = SPAN_INFO("You dismantle the frame."), volume = 75))
+					new /obj/item/stack/sheet/steel(loc, 5)
+					qdel(src)
 				return TRUE
 
 		if(2)
 			if(iswirecutter(tool))
-				playsound(src, 'sound/items/Wirecutter.ogg', 50, 1)
-				to_chat(user, SPAN_INFO("You remove the cables."))
-				state = 1
-				icon_state = "box_0"
-				var/obj/item/stack/cable_coil/A = new /obj/item/stack/cable_coil(loc)
-				A.amount = 5
+				var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wirecutters.do_job(tool, user, src, message = SPAN_INFO("You remove the cables.")))
+					state = 1
+					icon_state = "box_0"
+					var/obj/item/stack/cable_coil/A = new /obj/item/stack/cable_coil(loc)
+					A.amount = 5
 				return TRUE
 
 		if(3)
 			if(iscrowbar(tool))
-				playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-				state = 2
-				circuit.forceMove(loc)
-				circuit = null
-				if(!length(components))
-					to_chat(user, SPAN_INFO("You remove the circuit board."))
-				else
-					to_chat(user, SPAN_INFO("You remove the circuit board and other components."))
+				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(crowbar.do_job(tool, user, src, message = SPAN_INFO("You remove the circuit board[length(components) ? " and other components" : ""].")))
+					state = 2
+					circuit.forceMove(loc)
+					circuit = null
 					for(var/obj/item/W in components)
 						W.forceMove(loc)
-				desc = initial(desc)
-				req_components = null
-				components = null
-				icon_state = "box_1"
+					desc = initial(desc)
+					req_components = null
+					components = null
+					icon_state = "box_1"
 				return TRUE
 
 			if(isscrewdriver(tool))

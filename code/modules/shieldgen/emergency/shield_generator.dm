@@ -132,13 +132,9 @@
 
 /obj/machinery/shieldgen/attack_tool(obj/item/tool, mob/user)
 	if(iscable(tool) && malfunction && panel_open)
-		var/obj/item/stack/cable_coil/coil = tool
-		to_chat(user, SPAN_INFO("You begin to replace the wires..."))
+		var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		//if(do_after(user, min(60, round( ((maxhealth/health)*10)+(malfunction*10) ))) //Take longer to repair heavier damage
-		if(do_after(user, 3 SECONDS))
-			if(GC_DESTROYED(src) || GC_DESTROYED(coil))
-				return TRUE
-			coil.use(1)
+		if(cable.do_job(tool, user, src, 3 SECONDS, SPAN_INFO("You begin to replace the wires..."), amount = 1) && malfunction && cable.use_up(tool, 1))
 			health = max_health
 			malfunction = 0
 			to_chat(user, SPAN_INFO("You repair \the [src]!"))
@@ -149,19 +145,14 @@
 		if(locked)
 			to_chat(user, SPAN_WARNING("The bolts are covered, unlocking this would retract the covers."))
 			return TRUE
-		if(anchored)
-			playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-			to_chat(user, SPAN_INFO("You unsecure \the [src] from the floor!"))
-			if(active)
+		if(!anchored && isspace(GET_TURF(src)))
+			return TRUE // No wrenching these in space!
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, message = SPAN_INFO("You [anchored ? "unsecure" : "secure"] \the [src] [anchored ? "from" : "to"] the floor!"), volume = 100))
+			if(anchored && active)
 				to_chat(user, SPAN_WARNING("\The [src] shuts off!"))
 				shields_down()
-			anchored = FALSE
-		else
-			if(isspace(GET_TURF(src)))
-				return TRUE // No wrenching these in space!
-			playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-			to_chat(user, SPAN_INFO("You secure \the [src] to the floor!"))
-			anchored = TRUE
+			anchored = !anchored
 		return TRUE
 
 	return ..()

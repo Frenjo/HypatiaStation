@@ -105,66 +105,55 @@ field_generator power level display
 		return TRUE
 
 	if(iswrench(tool))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		switch(state)
 			if(0)
-				state = 1
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				user.visible_message(
-					"[user.name] secures [src.name] to the floor.",
-					"You secure the external reinforcing bolts to the floor.",
-					"You hear a ratchet."
-				)
-				src.anchored = TRUE
+				if(wrench.do_job(
+					tool, user, src,
+					message = "You secure the external reinforcing bolts to the floor.",
+					others_message = "[user.name] secures [src.name] to the floor.",
+					heard_message = "You hear a ratchet.",
+					volume = 75
+				))
+					anchored = TRUE
+					state = 1
 			if(1)
-				state = 0
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				user.visible_message(
-					"[user.name] unsecures [src.name] reinforcing bolts from the floor.",
-					"You undo the external reinforcing bolts.",
-					"You hear a ratchet."
-				)
-				src.anchored = FALSE
+				if(wrench.do_job(
+					tool, user, src,
+					message = "You undo the external reinforcing bolts.",
+					others_message = "[user.name] unsecures [src.name] reinforcing bolts from the floor.",
+					heard_message = "You hear a ratchet.",
+					volume = 75
+				))
+					anchored = FALSE
+					state = 0
 			if(2)
 				to_chat(user, SPAN_WARNING("The [src.name] needs to be unwelded from the floor."))
-				return TRUE
 		return TRUE
 
 	if(iswelder(tool))
-		var/obj/item/welding_torch/WT = tool
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		switch(state)
 			if(0)
 				to_chat(user, SPAN_WARNING("The [src.name] needs to be wrenched to the floor."))
-				return TRUE
 			if(1)
-				if(WT.remove_fuel(0, user))
-					playsound(src, 'sound/items/Welder2.ogg', 50, 1)
-					user.visible_message(
-						"[user.name] starts to weld the [src.name] to the floor.",
-						"You start to weld the [src] to the floor.",
-						SPAN_WARNING("You hear welding.")
-					)
-					if(do_after(user, 20))
-						if(!src || !WT.isOn())
-							return TRUE
-						state = 2
-						to_chat(user, "You weld the field generator to the floor.")
-				else
-					return TRUE
+				if(welder.do_job(
+					tool, user, src, 2 SECONDS,
+					message = "You start to weld the [src] to the floor.",
+					others_message = "[user.name] starts to weld the [src.name] to the floor.",
+					heard_message = SPAN_WARNING("You hear welding.")
+				) && state == 1)
+					state = 2
+					to_chat(user, "You weld the field generator to the floor.")
 			if(2)
-				if(WT.remove_fuel(0, user))
-					playsound(src, 'sound/items/Welder2.ogg', 50, 1)
-					user.visible_message(
-						"[user.name] starts to cut the [src.name] free from the floor.",
-						"You start to cut the [src] free from the floor.",
-						SPAN_WARNING("You hear welding.")
-					)
-					if(do_after(user, 20))
-						if(!src || !WT.isOn())
-							return TRUE
-						state = 1
-						to_chat(user, "You cut the [src] free from the floor.")
-				else
-					return TRUE
+				if(welder.do_job(
+					tool, user, src, 2 SECONDS,
+					message = "You start to cut the [src] free from the floor.",
+					others_message = "[user.name] starts to cut the [src.name] free from the floor.",
+					heard_message = SPAN_WARNING("You hear welding.")
+				) && state == 2 && !active)
+					state = 1
+					to_chat(user, "You cut the [src] free from the floor.")
 		return TRUE
 
 	return ..()

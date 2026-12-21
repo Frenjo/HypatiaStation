@@ -177,26 +177,29 @@
 			FEEDBACK_TURN_OFF_FIRST(user)
 			return TRUE
 
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(state == 0)
-			state = 1
-			playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-			user.visible_message(
-				SPAN_NOTICE("[user.name] secures \the [src]'s reinforcing bolts to the floor."),
-				SPAN_NOTICE("You secure the external reinforcing bolts to the floor."),
-				SPAN_INFO("You hear a ratchet.")
-			)
-			anchored = TRUE
+			if(wrench.do_job(
+				tool, user, src,
+				message = SPAN_NOTICE("You secure the external reinforcing bolts to the floor."),
+				others_message = SPAN_NOTICE("[user.name] secures \the [src]'s reinforcing bolts to the floor."),
+				heard_message = SPAN_INFO("You hear a ratchet."),
+				volume = 75
+			))
+				state = 1
+				anchored = TRUE
 			return TRUE
 
 		if(state == 1)
-			state = 0
-			playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-			user.visible_message(
-				SPAN_NOTICE("[user.name] unsecures \the [src]'s reinforcing bolts from the floor."),
-				SPAN_NOTICE("You undo the external reinforcing bolts."),
-				SPAN_INFO("You hear a ratchet.")
-			)
-			anchored = FALSE
+			if(wrench.do_job(
+				tool, user, src,
+				message = SPAN_NOTICE("You undo the external reinforcing bolts."),
+				others_message = SPAN_NOTICE("[user.name] unsecures \the [src]'s reinforcing bolts from the floor."),
+				heard_message = SPAN_INFO("You hear a ratchet."),
+				volume = 75
+			))
+				state = 0
+				anchored = FALSE
 			return TRUE
 
 	return ..()

@@ -15,13 +15,14 @@
 
 // Does a job on something with this type of tool. Returns TRUE if it was finished.
 // The delay is multiplied by the tool's speed. The messages are only shown if the job can be started.
+// heard_message is for anybody who can't see it, and needs an others_message as well.
 // This doesn't use anything up. If the job needs some fuel or cable then provide the amount here, and call use_up() once it's finished.
-/decl/tool/proc/do_job(obj/item/tool, mob/user, atom/target, delay = 0, message = null, others_message = null, volume = 50, amount = 0)
+/decl/tool/proc/do_job(obj/item/tool, mob/user, atom/target, delay = 0, message = null, others_message = null, heard_message = null, volume = 50, amount = 0)
 	if(!can_use(tool, user, amount))
 		return FALSE
 
 	if(isnotnull(others_message))
-		user.visible_message(others_message, message)
+		user.visible_message(others_message, message, heard_message)
 	else if(isnotnull(message))
 		to_chat(user, message)
 	if(isnotnull(use_sound))
