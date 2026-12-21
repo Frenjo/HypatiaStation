@@ -1,6 +1,6 @@
 /client/proc/only_one()
 	if(!global.PCticker)
-		alert("The game hasn't started yet!")
+		alert(src, "The game hasn't started yet!")
 		return
 
 	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)

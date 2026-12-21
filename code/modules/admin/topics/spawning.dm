@@ -73,13 +73,13 @@
 		paths += path
 
 	if(!paths)
-		alert("The path list you sent is empty")
+		alert(user, "The path list you sent is empty")
 		return
 	if(length(paths) > 5)
-		alert("Select fewer object types, (max 5)")
+		alert(user, "Select fewer object types, (max 5)")
 		return
 	else if(length(removed_paths))
-		alert("Removed:\n" + jointext(removed_paths, "\n"))
+		alert(user, "Removed:\n" + jointext(removed_paths, "\n"))
 
 	var/list/offset = splittext(href_list["offset"],",")
 	var/number = dd_range(1, 100, text2num(href_list["object_count"]))

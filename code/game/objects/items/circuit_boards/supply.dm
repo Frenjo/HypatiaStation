@@ -23,7 +23,7 @@
 			opposite_catastasis = "BROAD"
 			catastasis = "STANDARD"
 
-		var/result = alert("Current receiver spectrum is set to: [catastasis]", "Multitool-Circuitboard Interface", "Switch to [opposite_catastasis]", "Cancel")
+		var/result = alert(user, "Current receiver spectrum is set to: [catastasis]", "Multitool-Circuitboard Interface", "Switch to [opposite_catastasis]", "Cancel")
 		if(isnotnull(result))
 			switch(result)
 				if("Switch to STANDARD", "Switch to BROAD")

@@ -309,7 +309,7 @@
 
 	else if(topic.has("relabel"))
 		if(can_label)
-			var/label = input("Choose canister label", "Gas Canister") as null | anything in all_colours
+			var/label = input(user, "Choose canister label", "Gas Canister") as null | anything in all_colours
 			if(isnotnull(label))
 				canister_color = all_colours[label]
 				icon_state = all_colours[label]

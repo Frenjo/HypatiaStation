@@ -247,7 +247,7 @@
 			temp_server.id_with_download += num
 
 	else if(href_list["reset_tech"])
-		var/choice = alert("Technology Data Rest", "Are you sure you want to reset this technology to its default data? Data lost cannot be recovered.", "Continue", "Cancel")
+		var/choice = alert(usr, "Are you sure you want to reset this technology to its default data? Data lost cannot be recovered.", "Technology Data Reset", "Continue", "Cancel")
 		if(choice == "Continue")
 			var/decl/tech/tech_type = text2path(href_list["reset_tech"])
 			if(ispath(tech_type, /decl/tech))
@@ -255,13 +255,13 @@
 		temp_server.files.refresh_research()
 
 	else if(href_list["reset_node"])
-		var/choice = alert("Technology Node Reset", "Are you sure you want to reset this node? Its designs will be deleted, along with every node that needs it. Data lost cannot be recovered.", "Continue", "Cancel")
+		var/choice = alert(usr, "Are you sure you want to reset this node? Its designs will be deleted, along with every node that needs it. Data lost cannot be recovered.", "Technology Node Reset", "Continue", "Cancel")
 		var/node_type = text2path(href_list["reset_node"])
 		if(choice == "Continue" && isnotnull(temp_server) && (node_type in temp_server.files.unlocked_nodes))
 			temp_server.files.lock_node(GET_DECL_INSTANCE(node_type))
 
 	else if(href_list["reset_design"])
-		var/choice = alert("Design Data Deletion", "Are you sure you want to delete this design? If its node is still researched, it'll reset to its base reliability. Data lost cannot be recovered.", "Continue", "Cancel")
+		var/choice = alert(usr, "Are you sure you want to delete this design? If its node is still researched, it'll reset to its base reliability. Data lost cannot be recovered.", "Design Data Deletion", "Continue", "Cancel")
 		if(choice == "Continue")
 			temp_server.files.reset_design(text2path(href_list["reset_design"]))
 

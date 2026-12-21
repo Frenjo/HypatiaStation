@@ -118,7 +118,7 @@ Weird button pressed: ["<A href='byond://?src=\ref[src];operation=oddbutton'>[od
 				should_patrol =!should_patrol
 				patrol_path = null
 			if("freq")
-				var/freq = text2num(input("Select frequency for navigation beacons", "Frequency", num2text(beacon_freq / 10))) * 10
+				var/freq = text2num(input(user, "Select frequency for navigation beacons", "Frequency", num2text(beacon_freq / 10))) * 10
 				if(freq > 0)
 					beacon_freq = freq
 			if("screw")

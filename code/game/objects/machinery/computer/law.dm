@@ -90,7 +90,7 @@
 	if(!.)
 		return FALSE
 
-	current = freeborg()
+	current = freeborg(user)
 	if(isnull(current))
 		to_chat(user, SPAN_WARNING("No free cyborgs detected."))
 	else

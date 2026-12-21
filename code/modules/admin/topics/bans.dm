@@ -104,7 +104,7 @@
 
 	var/duration
 
-	switch(alert("Temporary Ban?", , "Yes", "No"))
+	switch(alert(user, "Temporary Ban?", , "Yes", "No"))
 		if("Yes")
 			temp = 1
 			var/mins = 0
@@ -145,7 +145,7 @@
 
 	if(M.client && M.client.holder)	return	//admins cannot be banned. Even if they could, the ban doesn't affect them anyway
 
-	switch(alert("Temporary Ban?",,"Yes","No", "Cancel"))
+	switch(alert(user, "Temporary Ban?",,"Yes","No", "Cancel"))
 		if("Yes")
 			var/mins = input(user,"How long (in minutes)?","Ban time",1440) as num|null
 			if(!mins)
@@ -247,7 +247,7 @@
 /decl/admin_topic/remove_job_ban/execute(mob/user, datum/admins/admin, list/href_list)
 	var/t = href_list["removejobban"]
 	if(t)
-		if((alert("Do you want to unjobban [t]?","Unjobban confirmation", "Yes", "No") == "Yes") && t) //No more misclicks! Unless you do it twice.
+		if((alert(user, "Do you want to unjobban [t]?","Unjobban confirmation", "Yes", "No") == "Yes") && t) //No more misclicks! Unless you do it twice.
 			log_admin("[key_name(user)] removed [t]")
 			message_admins("\blue [key_name_admin(user)] removed [t]", 1)
 			jobban_remove(t)

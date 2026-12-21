@@ -25,7 +25,7 @@
 		return
 	if (ismob(M))
 		if(isAI(M))
-			alert("The AI can't be sent to prison you jerk!", null, null, null, null, null)
+			alert(src, "The AI can't be sent to prison you jerk!")
 			return
 		//strip their stuff before they teleport into a cell :downs:
 		for(var/obj/item/W in M)
@@ -53,7 +53,7 @@
 		FEEDBACK_COMMAND_ADMIN_ONLY(src)
 		return
 
-	var/msg = input("Message:", "Subtle PM to [M.key]") as text
+	var/msg = input(src, "Message:", "Subtle PM to [M.key]") as text
 
 	if (!msg)
 		return
@@ -74,7 +74,7 @@
 		FEEDBACK_COMMAND_ADMIN_ONLY(src)
 		return
 
-	var/msg = input("Message:", "Enter the text you wish to appear to everyone:") as text
+	var/msg = input(src, "Message:", "Enter the text you wish to appear to everyone:") as text
 
 	if (!msg)
 		return
@@ -92,12 +92,12 @@
 		return
 
 	if(!M)
-		M = input("Direct narrate to who?", "Active Players") as null|anything in get_mob_with_client_list()
+		M = input(src, "Direct narrate to who?", "Active Players") as null|anything in get_mob_with_client_list()
 
 	if(!M)
 		return
 
-	var/msg = input("Message:", "Enter the text you wish to appear to your target:") as text
+	var/msg = input(src, "Message:", "Enter the text you wish to appear to your target:") as text
 
 	if( !msg )
 		return
@@ -247,7 +247,7 @@ Ccomp's first proc.
 		FEEDBACK_COMMAND_ADMIN_ONLY(src)
 	var/list/ghosts= get_ghosts(1,1)
 
-	var/target = input("Please, select a ghost!", "COME BACK TO LIFE!", null, null) as null|anything in ghosts
+	var/target = input(src, "Please, select a ghost!", "COME BACK TO LIFE!", null) as null|anything in ghosts
 	if(!target)
 		to_chat(src, SPAN_WARNING("Hrm, appears you didn't select a ghost.")) // Sanity check, if no ghosts in the list we don't want to edit a null variable and cause a runtime error.
 		return
@@ -361,7 +361,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(G_found.mind && !G_found.mind.active)	//mind isn't currently in use by someone/something
 		//check if they were a monkey
 		if(findtext(G_found.real_name,"monkey"))
-			if(alert("This character appears to have been a monkey. Would you like to respawn them as such?",,"Yes","No")=="Yes")
+			if(alert(src, "This character appears to have been a monkey. Would you like to respawn them as such?",,"Yes","No")=="Yes")
 				var/mob/living/carbon/primitive/monkey/new_monkey = new(pick(GLOBL.latejoin))
 				G_found.mind.transfer_to(new_monkey)	//be careful when doing stuff like this! I've already checked the mind isn't in use
 				new_monkey.key = G_found.key
@@ -533,7 +533,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!mob)
 		return
 	if(!istype(M))
-		alert("Cannot revive a ghost")
+		alert(src, "Cannot revive a ghost")
 		return
 	if(CONFIG_GET(/decl/configuration_entry/allow_admin_rev))
 		M.revive()
@@ -541,7 +541,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		log_admin("[key_name(usr)] healed / revived [key_name(M)]")
 		message_admins("\red Admin [key_name_admin(usr)] healed / revived [key_name_admin(M)]!", 1)
 	else
-		alert("Admin revive disabled")
+		alert(src, "Admin revive disabled")
 	feedback_add_details("admin_verb","REJU") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/proc/cmd_admin_create_centcom_report()
@@ -566,7 +566,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 			comms.messagetitle.Add("[command_name()] Update")
 			comms.messagetext.Add(P.info)
 
-	switch(alert("Should this be announced to the general population?",,"Yes","No"))
+	switch(alert(src, "Should this be announced to the general population?",,"Yes","No"))
 		if("Yes")
 			priority_announce(input, customname)
 		if("No")
@@ -609,13 +609,13 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 	if(!check_rights(R_DEBUG|R_FUN))	return
 
-	var/devastation = input("Range of total devastation. -1 to none", "Input")  as num|null
+	var/devastation = input(src, "Range of total devastation. -1 to none", "Input")  as num|null
 	if(devastation == null) return
-	var/heavy = input("Range of heavy impact. -1 to none", "Input")  as num|null
+	var/heavy = input(src, "Range of heavy impact. -1 to none", "Input")  as num|null
 	if(heavy == null) return
-	var/light = input("Range of light impact. -1 to none", "Input")  as num|null
+	var/light = input(src, "Range of light impact. -1 to none", "Input")  as num|null
 	if(light == null) return
-	var/flash = input("Range of flash. -1 to none", "Input")  as num|null
+	var/flash = input(src, "Range of flash. -1 to none", "Input")  as num|null
 	if(flash == null) return
 
 	if ((devastation != -1) || (heavy != -1) || (light != -1) || (flash != -1))
@@ -637,9 +637,9 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 	if(!check_rights(R_DEBUG|R_FUN))	return
 
-	var/heavy = input("Range of heavy pulse.", "Input")  as num|null
+	var/heavy = input(src, "Range of heavy pulse.", "Input")  as num|null
 	if(heavy == null) return
-	var/light = input("Range of light pulse.", "Input")  as num|null
+	var/light = input(src, "Range of light pulse.", "Input")  as num|null
 	if(light == null) return
 
 	if (heavy || light)
@@ -804,7 +804,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set desc = "switches between 1x and custom views"
 
 	if(view == world.view)
-		view = input("Select view range:", "FUCK YE", 7) in list(1,2,3,4,5,6,7,8,9,10,11,12,13,14,128)
+		view = input(src, "Select view range:", "FUCK YE", 7) in list(1,2,3,4,5,6,7,8,9,10,11,12,13,14,128)
 	else
 		view = world.view
 

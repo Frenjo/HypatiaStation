@@ -188,10 +188,10 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 					post_status(href_list["statdisp"])
 
 		if("setmsg1")
-			stat_msg1 = input("Line 1", "Enter Message Text", stat_msg1) as text|null
+			stat_msg1 = input(usr, "Line 1", "Enter Message Text", stat_msg1) as text|null
 			src.updateDialog()
 		if("setmsg2")
-			stat_msg2 = input("Line 2", "Enter Message Text", stat_msg2) as text|null
+			stat_msg2 = input(usr, "Line 2", "Enter Message Text", stat_msg2) as text|null
 			src.updateDialog()
 
 		// OMG CENTCOM LETTERHEAD

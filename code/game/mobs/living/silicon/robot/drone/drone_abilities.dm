@@ -4,7 +4,7 @@
 	set desc = "Tag yourself for delivery through the disposals system."
 	set category = "Drone"
 
-	var/tag = input("Select the desired destination.", "Set Mail Tag", null) as null|anything in GLOBL.tagger_locations
+	var/tag = input(src, "Select the desired destination.", "Set Mail Tag", null) as null|anything in GLOBL.tagger_locations
 	if(isnull(tag) || GLOBL.tagger_locations[tag])
 		mail_destination = 0
 		return

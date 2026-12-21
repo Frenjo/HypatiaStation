@@ -7,7 +7,7 @@
 
 /decl/admin_topic/call_shuttle/execute(mob/user, datum/admins/admin, list/href_list)
 	if(global.PCticker.mode.name == "blob")
-		alert("You can't call the shuttle during blob!")
+		alert(user, "You can't call the shuttle during blob!")
 		return
 
 	switch(href_list["call_shuttle"])

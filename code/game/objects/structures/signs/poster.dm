@@ -38,7 +38,7 @@
 	if(ruined)
 		return
 	var/temp_loc = user.loc
-	switch(alert("Do I want to rip the poster from the wall?", "You think...", "Yes", "No"))
+	switch(alert(user, "Do I want to rip the poster from the wall?", "You think...", "Yes", "No"))
 		if("Yes")
 			if(user.loc != temp_loc)
 				return

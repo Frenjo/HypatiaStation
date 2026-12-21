@@ -151,36 +151,36 @@
 	if(topic.has("choice"))
 		switch(topic.get_str("choice"))
 			if("change_code")
-				var/attempt_code = input("Re-enter the current EFTPOS access code", "Confirm old EFTPOS code") as num
+				var/attempt_code = input(user, "Re-enter the current EFTPOS access code", "Confirm old EFTPOS code") as num
 				if(attempt_code == access_code)
-					var/trycode = input("Enter a new access code for this device (4-6 digits, numbers only)", "Enter new EFTPOS code") as num
+					var/trycode = input(user, "Enter a new access code for this device (4-6 digits, numbers only)", "Enter new EFTPOS code") as num
 					if(trycode >= 1000 && trycode <= 999999)
 						access_code = trycode
 					else
-						alert("That is not a valid code!")
+						alert(user, "That is not a valid code!")
 					print_reference()
 				else
 					to_chat(user, SPAN_WARNING("[icon2html(src, user)] Incorrect code entered."))
 			if("change_id")
-				var/attempt_code = text2num(input("Re-enter the current EFTPOS access code", "Confirm EFTPOS code"))
+				var/attempt_code = text2num(input(user, "Re-enter the current EFTPOS access code", "Confirm EFTPOS code"))
 				if(attempt_code == access_code)
-					eftpos_name = input("Enter a new terminal ID for this device", "Enter new EFTPOS ID") + " EFTPOS scanner"
+					eftpos_name = input(user, "Enter a new terminal ID for this device", "Enter new EFTPOS ID") + " EFTPOS scanner"
 					print_reference()
 				else
 					to_chat(user, SPAN_WARNING("[icon2html(src, user)] Incorrect code entered."))
 			if("link_account")
-				var/attempt_account_num = input("Enter account number to pay EFTPOS charges into", "New account number") as num
-				var/attempt_pin = input("Enter pin code", "Account pin") as num
+				var/attempt_account_num = input(user, "Enter account number to pay EFTPOS charges into", "New account number") as num
+				var/attempt_pin = input(user, "Enter pin code", "Account pin") as num
 				linked_account = attempt_account_access(attempt_account_num, attempt_pin, 1)
 				if(linked_account.suspended)
 					linked_account = null
 					to_chat(user, SPAN_WARNING("[icon2html(src, user)] Account has been suspended."))
 			if("trans_purpose")
-				transaction_purpose = input("Enter reason for EFTPOS transaction", "Transaction purpose")
+				transaction_purpose = input(user, "Enter reason for EFTPOS transaction", "Transaction purpose")
 			if("trans_value")
-				var/try_num = input("Enter amount for EFTPOS transaction", "Transaction amount") as num
+				var/try_num = input(user, "Enter amount for EFTPOS transaction", "Transaction amount") as num
 				if(try_num < 0)
-					alert("That is not a valid amount!")
+					alert(user, "That is not a valid amount!")
 				else
 					transaction_amount = try_num
 			if("toggle_lock")
@@ -189,7 +189,7 @@
 						transaction_locked = 0
 						transaction_paid = 0
 					else
-						var/attempt_code = input("Enter EFTPOS access code", "Reset Transaction") as num
+						var/attempt_code = input(user, "Enter EFTPOS access code", "Reset Transaction") as num
 						if(attempt_code == access_code)
 							transaction_locked = 0
 							transaction_paid = 0
@@ -225,7 +225,7 @@
 		if(transaction_locked && !transaction_paid)
 			if(linked_account)
 				if(!linked_account.suspended)
-					var/attempt_pin = input("Enter pin code", "EFTPOS transaction") as num
+					var/attempt_pin = input(usr, "Enter pin code", "EFTPOS transaction") as num
 					var/datum/money_account/D = attempt_account_access(C.associated_account_number, attempt_pin, 2)
 					if(D)
 						if(!D.suspended)

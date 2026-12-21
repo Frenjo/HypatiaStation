@@ -82,7 +82,7 @@
 					else //Not using the whitelist? Aliens for everyone!
 						new_species = GLOBL.whitelisted_species
 
-					var/chosen_name = input("Please select a species", "Character Generation", null) in new_species
+					var/chosen_name = input(user, "Please select a species", "Character Generation", null) in new_species
 					if(isnull(chosen_name))
 						return
 					species = GLOBL.all_species[chosen_name]
@@ -151,7 +151,7 @@
 							if(!HAS_LANGUAGE_FLAGS(L, LANGUAGE_FLAG_RESTRICTED))
 								new_languages += L.name
 
-					secondary_language = input("Please select a secondary language", "Character Generation", null) in new_languages
+					secondary_language = input(user, "Please select a secondary language", "Character Generation", null) in new_languages
 
 				if("metadata")
 					var/new_metadata = input(user, "Enter any information you'd like others to see, such as Roleplay-preferences:", "Game Preference", metadata) as message | null

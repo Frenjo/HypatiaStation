@@ -47,7 +47,7 @@
 	if(admin.admincaster_feed_channel.channel_name == "" || admin.admincaster_feed_channel.channel_name == "\[REDACTED\]" || check )
 		admin.admincaster_screen=7
 	else
-		var/choice = alert("Please confirm Feed channel creation","Network Channel Handler","Confirm","Cancel")
+		var/choice = alert(user, "Please confirm Feed channel creation","Network Channel Handler","Confirm","Cancel")
 		if(choice=="Confirm")
 			var/datum/feed_channel/newChannel = new /datum/feed_channel
 			newChannel.channel_name = admin.admincaster_feed_channel.channel_name
@@ -147,7 +147,7 @@
 	if(admin.admincaster_feed_message.author == "" || admin.admincaster_feed_message.body == "")
 		admin.admincaster_screen = 16
 	else
-		var/choice = alert("Please confirm Wanted Issue [(input_param==1) ? ("creation.") : ("edit.")]","Network Security Handler","Confirm","Cancel")
+		var/choice = alert(user, "Please confirm Wanted Issue [(input_param==1) ? ("creation.") : ("edit.")]","Network Security Handler","Confirm","Cancel")
 		if(choice=="Confirm")
 			if(input_param == 1) // If input_param == 1 we're submitting a new wanted issue. At 2 we're just editing an existing one. See the else below
 				global.CTeconomy.news_network.submit_wanted_issue(
@@ -165,7 +165,7 @@
 	href_key = "ac_cancel_wanted"
 
 /decl/admin_topic/newscaster/cancel_wanted/update(mob/user, datum/admins/admin, list/href_list)
-	var/choice = alert("Please confirm Wanted Issue removal","Network Security Handler","Confirm","Cancel")
+	var/choice = alert(user, "Please confirm Wanted Issue removal","Network Security Handler","Confirm","Cancel")
 	if(choice=="Confirm")
 		global.CTeconomy.news_network.wanted_issue = null
 		for_no_type_check(var/obj/machinery/newscaster/caster, GLOBL.all_newscasters)

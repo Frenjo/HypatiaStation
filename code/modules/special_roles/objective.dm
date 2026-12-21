@@ -529,19 +529,19 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 	return set_target(pick(possible_items))
 
 
-/datum/objective/steal/proc/select_target()
+/datum/objective/steal/proc/select_target(mob/user)
 	var/list/possible_items_all = possible_items + possible_items_special + "custom"
-	var/new_target = input("Select target:", "Objective target", steal_target) as null|anything in possible_items_all
+	var/new_target = input(user, "Select target:", "Objective target", steal_target) as null|anything in possible_items_all
 	if(isnull(new_target))
 		return
 	if(new_target == "custom")
-		var/obj/item/custom_target = input("Select type:", "Type") as null|anything in typesof(/obj/item)
+		var/obj/item/custom_target = input(user, "Select type:", "Type") as null|anything in typesof(/obj/item)
 		if(isnull(custom_target))
 			return
 		var/obj/tmp_obj = new custom_target()
 		var/custom_name = tmp_obj.name
 		qdel(tmp_obj)
-		custom_name = copytext(sanitize(input("Enter target name:", "Objective target", custom_name) as text|null), 1, MAX_MESSAGE_LEN)
+		custom_name = copytext(sanitize(input(user, "Enter target name:", "Objective target", custom_name) as text|null), 1, MAX_MESSAGE_LEN)
 		if(isnull(custom_name))
 			return
 		target_name = custom_name

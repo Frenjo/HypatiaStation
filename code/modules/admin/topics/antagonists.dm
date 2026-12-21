@@ -20,7 +20,7 @@
 
 /decl/admin_topic/traitor_panel/execute(mob/user, datum/admins/admin, list/href_list, mob/M)
 	if(!global.PCticker || !global.PCticker.mode)
-		alert("The game hasn't started yet!")
+		alert(user, "The game hasn't started yet!")
 		return
 
 	admin.show_traitor_panel(M)

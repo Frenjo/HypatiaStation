@@ -21,7 +21,7 @@
 	var/A = null
 
 	if(!randomise_selection)
-		A = input("Area to teleport to", "Teleport", A) in GLOBL.teleportlocs
+		A = input(usr, "Area to teleport to", "Teleport", A) in GLOBL.teleportlocs
 	else
 		A = pick(GLOBL.teleportlocs)
 

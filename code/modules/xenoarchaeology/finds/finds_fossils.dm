@@ -86,7 +86,7 @@
 		else
 			..()
 	else if(bstate && istype(W, /obj/item/pen))
-		plaque_contents = input("What would you like to write on the plaque:", "Skeleton plaque", "")
+		plaque_contents = input(user, "What would you like to write on the plaque:", "Skeleton plaque", "")
 		user.visible_message(
 			"[user] writes something on the base of [src].",
 			"You relabel the plaque on the base of [icon2html(src, viewers(src))] [src]."

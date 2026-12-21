@@ -36,7 +36,7 @@
 		return
 
 	var/delmob = 0
-	switch(alert("Delete old mob?","Message","Yes","No","Cancel"))
+	switch(alert(user, "Delete old mob?","Message","Yes","No","Cancel"))
 		if("Cancel")	return
 		if("Yes")		delmob = 1
 

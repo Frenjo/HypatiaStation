@@ -10,7 +10,7 @@
 	set category = null
 	set name = "Set Shield Level"
 
-	var/N = input("How much damage should the shield absorb?") in list("5", "10", "25", "50", "75", "100")
+	var/N = input(usr, "How much damage should the shield absorb?") in list("5", "10", "25", "50", "75", "100")
 	if (N)
 		shield_level = text2num(N)/100
 

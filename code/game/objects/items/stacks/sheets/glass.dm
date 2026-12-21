@@ -71,7 +71,7 @@
 
 	var/title = "Sheet-Glass"
 	title += " ([src.amount] sheet\s left)"
-	switch(alert(title, "Would you like full tile glass or one direction?", "One Direction", "Full Window", "Cancel", null))
+	switch(alert(user, title, "Would you like full tile glass or one direction?", "One Direction", "Full Window", "Cancel"))
 		if("One Direction")
 			if(!src)
 				return 1
@@ -162,7 +162,7 @@
 
 	var/title = "Sheet Reinf. Glass"
 	title += " ([src.amount] sheet\s left)"
-	switch(input(title, "Would you like full tile glass, a one direction glass pane or a windoor?") in list("One Direction", "Full Window", "Windoor", "Cancel"))
+	switch(input(user, title, "Would you like full tile glass, a one direction glass pane or a windoor?") in list("One Direction", "Full Window", "Windoor", "Cancel"))
 		if("One Direction")
 			if(!src)
 				return 1

@@ -432,7 +432,7 @@
 
 		else if(href_list["addcustom"])
 			var/reagent_type = href_list["addcustom"]
-			useramount = input("Select the amount to transfer.", 30, useramount) as num
+			useramount = input(usr, "Select the amount to transfer.", name, useramount) as num
 			useramount = isgoodnumber(useramount)
 			src.Topic(null, list("amount" = "[useramount]", "add" = "[reagent_type]"))
 
@@ -447,7 +447,7 @@
 
 		else if(href_list["removecustom"])
 			var/reagent_type = href_list["removecustom"]
-			useramount = input("Select the amount to transfer.", 30, useramount) as num
+			useramount = input(usr, "Select the amount to transfer.", name, useramount) as num
 			useramount = isgoodnumber(useramount)
 			src.Topic(null, list("amount" = "[useramount]", "remove" = "[reagent_type]"))
 
@@ -472,7 +472,7 @@
 				return
 
 			if(href_list["createpill_multiple"])
-				count = clamp(isgoodnumber(input("Select the number of pills to make.", 10, pillamount) as num), 1, max_pill_count)
+				count = clamp(isgoodnumber(input(usr, "Select the number of pills to make.", src.name, pillamount) as num), 1, max_pill_count)
 
 			if(reagents.total_volume/count < 1) //Sanity checking.
 				return

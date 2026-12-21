@@ -110,10 +110,10 @@ GLOBAL_GLOBL_INIT(sent_ninja_to_station, FALSE)	//If a ninja is already on the s
 	set name = "Make Space Ninja"
 
 	if(!global.PCticker)
-		alert("Wait until the game starts")
+		alert(src, "Wait until the game starts")
 		return
 	if(!GLOBL.toggle_space_ninja)
-		alert("Space Ninjas spawning is disabled.")
+		alert(src, "Space Ninjas spawning is disabled.")
 		return
 
 	var/confirm = alert(src, "You sure?", "Confirm", "Yes", "No")
@@ -136,7 +136,7 @@ GLOBAL_GLOBL_INIT(sent_ninja_to_station, FALSE)	//If a ninja is already on the s
 			ninja_role.setup(new_ninja)
 
 	else
-		alert("Invalid mob")
+		alert(src, "Invalid mob")
 
 //=======//CURRENT GHOST VERB//=======//
 
@@ -150,22 +150,22 @@ GLOBAL_GLOBL_INIT(sent_ninja_to_station, FALSE)	//If a ninja is already on the s
 		FEEDBACK_COMMAND_ADMIN_ONLY(src)
 		return
 	if(!global.PCticker.mode)
-		alert("The game hasn't started yet!")
+		alert(src, "The game hasn't started yet!")
 		return
 	if(!GLOBL.toggle_space_ninja)
-		alert("Space Ninjas spawning is disabled.")
+		alert(src, "Space Ninjas spawning is disabled.")
 		return
-	if(alert("Are you sure you want to send in a space ninja?", , "Yes", "No") == "No")
+	if(alert(src, "Are you sure you want to send in a space ninja?", , "Yes", "No") == "No")
 		return
 
 	var/mission
 	while(!mission)
 		mission = copytext(sanitize(input(src, "Please specify which mission the space ninja shall undertake.", "Specify Mission", "")), 1, MAX_MESSAGE_LEN)
 		if(!mission)
-			if(alert("Error, no mission set. Do you want to exit the setup process?",,"Yes","No")=="Yes")
+			if(alert(src, "Error, no mission set. Do you want to exit the setup process?",,"Yes","No")=="Yes")
 				return
 
-	var/input = ckey(input("Pick character to spawn as the Space Ninja", "Key", ""))
+	var/input = ckey(input(src, "Pick character to spawn as the Space Ninja", "Key", ""))
 	if(!input)
 		return
 

@@ -71,7 +71,7 @@
 			to_chat(usr, SPAN_WARNING("The ship's drive is inoperable while the engines are charging."))
 			return
 
-		var/choice = input("Select a destination.") as null | anything in shuttle.destinations
+		var/choice = input(usr, "Select a destination.") as null | anything in shuttle.destinations
 		if(isnull(choice))
 			return
 

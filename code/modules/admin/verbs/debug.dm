@@ -39,33 +39,33 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		var/returnval = null
 		var/class = null
 
-		switch(alert("Proc owned by something?", , "Yes", "No"))
+		switch(alert(src, "Proc owned by something?", , "Yes", "No"))
 			if("Yes")
 				targetselected = 1
-				class = input("Proc owned by...", "Owner", null) as null | anything in list("Obj", "Mob", "Area or Turf", "Client")
+				class = input(src, "Proc owned by...", "Owner", null) as null | anything in list("Obj", "Mob", "Area or Turf", "Client")
 				switch(class)
 					if("Obj")
-						target = input("Enter target:", "Target", usr) as obj in GLOBL.movable_atom_list
+						target = input(src, "Enter target:", "Target", usr) as obj in GLOBL.movable_atom_list
 					if("Mob")
-						target = input("Enter target:", "Target", usr) as mob in GLOBL.mob_list
+						target = input(src, "Enter target:", "Target", usr) as mob in GLOBL.mob_list
 					if("Area or Turf")
-						target = input("Enter target:", "Target", usr.loc) as area | turf in world
+						target = input(src, "Enter target:", "Target", usr.loc) as area | turf in world
 					if("Client")
 						var/list/keys = list()
 						for(var/client/C)
 							keys += C
-						target = input("Please, select a player!", "Selection", null, null) as null | anything in keys
+						target = input(src, "Please, select a player!", "Selection", null) as null | anything in keys
 					else
 						return
 			if("No")
 				target = null
 				targetselected = 0
 
-		var/procname = input("Proc path, eg: /proc/fake_blood", "Path:", null) as text | null
+		var/procname = input(src, "Proc path, eg: /proc/fake_blood", "Path:", null) as text | null
 		if(!procname)
 			return
 
-		var/argnum = input("Number of arguments", "Number:", 0) as num | null
+		var/argnum = input(src, "Number of arguments", "Number:", 0) as num | null
 		if(!argnum && (argnum != 0))
 			return
 
@@ -76,40 +76,40 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 
 		for(var/i = 1, i < argnum + 1, i++) // Lists indexed from 1 forwards in byond
 			// Make a list with each index containing one variable, to be given to the proc
-			class = input("What kind of variable?", "Variable Type") in list("text", "num", "type", "reference", "mob reference", "icon", "file", "client", "mob's area", "CANCEL")
+			class = input(src, "What kind of variable?", "Variable Type") in list("text", "num", "type", "reference", "mob reference", "icon", "file", "client", "mob's area", "CANCEL")
 			switch(class)
 				if("CANCEL")
 					return
 
 				if("text")
-					lst[i] = input("Enter new text:", "Text", null) as text
+					lst[i] = input(src, "Enter new text:", "Text", null) as text
 
 				if("num")
-					lst[i] = input("Enter new number:", "Num", 0) as num
+					lst[i] = input(src, "Enter new number:", "Num", 0) as num
 
 				if("type")
-					lst[i] = input("Enter type:", "Type") in typesof(/obj, /mob, /area, /turf)
+					lst[i] = input(src, "Enter type:", "Type") in typesof(/obj, /mob, /area, /turf)
 
 				if("reference")
-					lst[i] = input("Select reference:", "Reference", src) as mob | obj | turf | area in world
+					lst[i] = input(src, "Select reference:", "Reference", src) as mob | obj | turf | area in world
 
 				if("mob reference")
-					lst[i] = input("Select reference:", "Reference", usr) as mob in GLOBL.mob_list
+					lst[i] = input(src, "Select reference:", "Reference", usr) as mob in GLOBL.mob_list
 
 				if("file")
-					lst[i] = input("Pick file:", "File") as file
+					lst[i] = input(src, "Pick file:", "File") as file
 
 				if("icon")
-					lst[i] = input("Pick icon:", "Icon") as icon
+					lst[i] = input(src, "Pick icon:", "Icon") as icon
 
 				if("client")
 					var/list/keys = list()
 					for_no_type_check(var/mob/M, GLOBL.mob_list)
 						keys += M.client
-					lst[i] = input("Please, select a player!", "Selection", null, null) as null | anything in keys
+					lst[i] = input(src, "Please, select a player!", "Selection", null) as null | anything in keys
 
 				if("mob's area")
-					var/mob/temp = input("Select mob", "Selection", usr) as mob in GLOBL.mob_list
+					var/mob/temp = input(src, "Select mob", "Selection", usr) as mob in GLOBL.mob_list
 					lst[i] = temp.loc
 
 		if(targetselected)
@@ -157,7 +157,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 	set name = "Make Robot"
 
 	if(!global.PCticker)
-		alert("Wait until the game starts")
+		alert(src, "Wait until the game starts")
 		return
 	if(ishuman(M))
 		log_admin("[key_name(src)] has robotized [M.key].")
@@ -166,22 +166,22 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 			H.Robotize()
 
 	else
-		alert("Invalid mob")
+		alert(src, "Invalid mob")
 
 /client/proc/cmd_admin_animalize(mob/M in GLOBL.mob_list)
 	set category = PANEL_FUN
 	set name = "Make Simple Animal"
 
 	if(!global.PCticker)
-		alert("Wait until the game starts")
+		alert(src, "Wait until the game starts")
 		return
 
 	if(!M)
-		alert("That mob doesn't seem to exist, close the panel and try again.")
+		alert(src, "That mob doesn't seem to exist, close the panel and try again.")
 		return
 
 	if(isnewplayer(M))
-		alert("The mob must not be a new_player.")
+		alert(src, "The mob must not be a new_player.")
 		return
 
 	log_admin("[key_name(src)] has animalized [M.key].")
@@ -197,11 +197,11 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 	for(var/mob/C in GLOBL.mob_list)
 		if(C.key)
 			available.Add(C)
-	var/mob/choice = input("Choose a player to play the pAI", "Spawn pAI") in available
+	var/mob/choice = input(src, "Choose a player to play the pAI", "Spawn pAI") in available
 	if(!choice)
 		return 0
 	if(!isghost(choice))
-		var/confirm = input("[choice.key] isn't ghosting right now. Are you sure you want to yank them out of them out of their body and place them in this pAI?", "Spawn pAI Confirmation", "No") in list("Yes", "No")
+		var/confirm = input(src, "[choice.key] isn't ghosting right now. Are you sure you want to yank them out of them out of their body and place them in this pAI?", "Spawn pAI Confirmation", "No") in list("Yes", "No")
 		if(confirm != "Yes")
 			return 0
 	var/obj/item/paicard/card = new(T)
@@ -220,7 +220,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 	set name = "Make Alien"
 
 	if(!global.PCticker)
-		alert("Wait until the game starts")
+		alert(src, "Wait until the game starts")
 		return
 	if(ishuman(M))
 		log_admin("[key_name(src)] has alienized [M.key].")
@@ -231,14 +231,14 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		log_admin("[key_name(usr)] made [key_name(M)] into an alien.")
 		message_admins(SPAN_INFO("[key_name_admin(usr)] made [key_name(M)] into an alien."), 1)
 	else
-		alert("Invalid mob")
+		alert(src, "Invalid mob")
 
 /client/proc/cmd_admin_slimeize(mob/M in GLOBL.mob_list)
 	set category = PANEL_FUN
 	set name = "Make slime"
 
 	if(!global.PCticker)
-		alert("Wait until the game starts")
+		alert(src, "Wait until the game starts")
 		return
 	if(ishuman(M))
 		log_admin("[key_name(src)] has slimeized [M.key].")
@@ -249,7 +249,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		log_admin("[key_name(usr)] made [key_name(M)] into a slime.")
 		message_admins(SPAN_INFO("[key_name_admin(usr)] made [key_name(M)] into a slime."), 1)
 	else
-		alert("Invalid mob")
+		alert(src, "Invalid mob")
 
 /*
 /client/proc/cmd_admin_monkeyize(var/mob/M in GLOBL.mob_list)
@@ -387,7 +387,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 	set name = "Grant Full Access"
 
 	if(!global.PCticker)
-		alert("Wait until the game starts")
+		alert(src, "Wait until the game starts")
 		return
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
@@ -408,7 +408,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 			H.equip_to_slot_or_del(id, SLOT_ID_ID_STORE)
 			H.update_inv_id_store()
 	else
-		alert("Invalid mob")
+		alert(src, "Invalid mob")
 	feedback_add_details("admin_verb", "GFA") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	log_admin("[key_name(src)] has granted [M.key] full access.")
 	message_admins(SPAN_INFO("[key_name_admin(usr)] has granted [M.key] full access."), 1)
@@ -421,7 +421,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 	if(!check_rights(R_DEBUG|R_ADMIN))
 		return
 	if(M.ckey)
-		if(alert("This mob is being controlled by [M.ckey]. Are you sure you wish to assume control of it? [M.ckey] will be made a ghost.", , "Yes", "No") != "Yes")
+		if(alert(src, "This mob is being controlled by [M.ckey]. Are you sure you wish to assume control of it? [M.ckey] will be made a ghost.", , "Yes", "No") != "Yes")
 			return
 		else
 			var/mob/dead/ghost/ghost = new/mob/dead/ghost(M, 1)
@@ -540,11 +540,11 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		return
 
 	if(!ishuman(target))
-		alert("Invalid mob")
+		alert(src, "Invalid mob")
 		return
 
 	var/list/dress_list = list("Naked") + GLOBL.all_outfits
-	var/dresscode = input("Select dress for [target]:", "Robust Quick Dress Shop") as null | anything in dress_list
+	var/dresscode = input(src, "Select dress for [target]:", "Robust Quick Dress Shop") as null | anything in dress_list
 	if(isnull(dresscode))
 		return
 
@@ -565,7 +565,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 	set name = "Start Singularity"
 	set desc = "Sets up the singularity and all machines to get power flowing through the station"
 
-	if(alert("Are you sure? This will start up the engine. Should only be used during debug!", , "Yes", "No") != "Yes")
+	if(alert(src, "Are you sure? This will start up the engine. Should only be used during debug!", , "Yes", "No") != "Yes")
 		return
 
 	FOR_MACHINES_TYPED(laser, /obj/machinery/power/emitter)
@@ -615,7 +615,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 	set name = "Debug Mob Lists"
 	set desc = "For when you just gotta know"
 
-	switch(input("Which list?") in list("Players", "Admins", "Mobs", "Living Mobs", "Dead Mobs", "Clients"))
+	switch(input(src, "Which list?") in list("Players", "Admins", "Mobs", "Living Mobs", "Dead Mobs", "Clients"))
 		if("Players")
 			to_chat(usr, jointext(GLOBL.player_list, ","))
 		if("Admins")
@@ -632,7 +632,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 // DNA2 - Admin Hax
 /client/proc/cmd_admin_toggle_block(mob/M, block)
 	if(!global.PCticker)
-		alert("Wait until the game starts")
+		alert(src, "Wait until the game starts")
 		return
 	if(iscarbon(M))
 		M.dna.SetSEState(block, !M.dna.GetSEState(block))
@@ -643,4 +643,4 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		message_admins("[key_name_admin(src)] has toggled [M.key]'s [blockname] block [state]!")
 		log_admin("[key_name(src)] has toggled [M.key]'s [blockname] block [state]!")
 	else
-		alert("Invalid mob")
+		alert(src, "Invalid mob")

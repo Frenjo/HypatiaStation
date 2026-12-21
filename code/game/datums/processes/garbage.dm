@@ -166,7 +166,7 @@ PROCESS_DEF(garbage)
 	set category = PANEL_DEBUG
 	set name = "Create Thing"
 
-	var/path = input("Enter path")
+	var/path = input(src, "Enter path")
 	var/atom/thing = new path(loc)
 	thing.find_references()
 
@@ -184,7 +184,7 @@ PROCESS_DEF(garbage)
 		usr.client.running_find_references = null
 		return
 
-	if(alert("Running this will create a lot of lag until it finishes. You can cancel it by running it again. Would you like to begin the search?", "Find References", "Yes", "No") == "No")
+	if(alert(usr, "Running this will create a lot of lag until it finishes. You can cancel it by running it again. Would you like to begin the search?", "Find References", "Yes", "No") == "No")
 		return
 
 	// Remove this object from the list of things to be auto-deleted.

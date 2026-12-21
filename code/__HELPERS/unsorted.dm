@@ -153,7 +153,7 @@
 	return "[pick("!","@","#","$","%","^","&","*")][pick("!","@","#","$","%","^","&","*")][pick("!","@","#","$","%","^","&","*")][pick("!","@","#","$","%","^","&","*")]"
 
 //When an AI is activated, it can choose from a list of non-slaved borgs to have as a slave.
-/proc/freeborg()
+/proc/freeborg(mob/user)
 	var/select = null
 	var/list/borgs = list()
 	for(var/mob/living/silicon/robot/A in GLOBL.player_list)
@@ -163,7 +163,7 @@
 		borgs[name] = A
 
 	if(length(borgs))
-		select = input("Unshackled borg signals detected:", "Borg selection", null, null) as null | anything in borgs
+		select = input(user, "Unshackled borg signals detected:", "Borg selection", null) as null | anything in borgs
 		return borgs[select]
 
 //When a borg is activated, it can choose which AI it wants to be slaved to

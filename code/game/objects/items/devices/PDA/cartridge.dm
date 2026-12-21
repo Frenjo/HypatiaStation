@@ -432,10 +432,10 @@
 				if("alert")
 					post_status("alert", topic.get_str("alert"))
 				if("setmsg1")
-					message1 = input("Line 1", "Enter Message Text", message1) as text | null
+					message1 = input(user, "Line 1", "Enter Message Text", message1) as text | null
 					updateSelfDialog()
 				if("setmsg2")
-					message2 = input("Line 2", "Enter Message Text", message2) as text | null
+					message2 = input(user, "Line 2", "Enter Message Text", message2) as text | null
 					updateSelfDialog()
 				else
 					post_status(topic.get_str("statdisp"))

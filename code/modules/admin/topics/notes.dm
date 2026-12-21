@@ -22,7 +22,7 @@
 
 /decl/admin_topic/add_note/execute(mob/user, datum/admins/admin, list/href_list)
 	var/key = href_list["add_player_info"]
-	var/add = input("Add Player Info") as null|text
+	var/add = input(user, "Add Player Info") as null|text
 	if(!add) return
 
 	notes_add(key,add,user)

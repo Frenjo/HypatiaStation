@@ -19,11 +19,11 @@
 	if(isnull(holder))
 		return
 
-	var/choice = input("Which Z-level do you wish to set the base turf for?") as num | null
+	var/choice = input(src, "Which Z-level do you wish to set the base turf for?") as num | null
 	if(isnull(choice))
 		return
 
-	var/new_base_path = input("Please select a turf path or cancel to reset to [world.turf].") as null | anything in typesof(/turf)
+	var/new_base_path = input(src, "Please select a turf path or cancel to reset to [world.turf].") as null | anything in typesof(/turf)
 	if(isnull(new_base_path))
 		new_base_path = world.turf
 	GLOBL.current_map.base_turf_by_z[choice] = new_base_path

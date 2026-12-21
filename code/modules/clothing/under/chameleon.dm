@@ -55,7 +55,7 @@
 		return
 
 	var/obj/item/clothing/under/A
-	A = input("Select Colour to change it to", "BOOYEA", A) in clothing_choices
+	A = input(usr, "Select Colour to change it to", "BOOYEA", A) in clothing_choices
 	if(!A)
 		return
 

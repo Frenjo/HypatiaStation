@@ -30,7 +30,7 @@
 	var/datum/admins/D = GLOBL.admin_datums[adm_ckey]
 
 	if(task == "remove")
-		if(alert("Are you sure you want to remove [adm_ckey]?","Message","Yes","Cancel") == "Yes")
+		if(alert(user, "Are you sure you want to remove [adm_ckey]?","Message","Yes","Cancel") == "Yes")
 			if(!D)	return
 			GLOBL.admin_datums -= adm_ckey
 			D.disassociate()
@@ -42,9 +42,9 @@
 	else if(task == "rank")
 		var/new_rank
 		if(length(GLOBL.admin_ranks))
-			new_rank = input("Please select a rank", "New rank", null, null) as null|anything in (GLOBL.admin_ranks|"*New Rank*")
+			new_rank = input(user, "Please select a rank", "New rank", null) as null|anything in (GLOBL.admin_ranks|"*New Rank*")
 		else
-			new_rank = input("Please select a rank", "New rank", null, null) as null|anything in list("Game Master","Game Admin", "Trial Admin", "Admin Observer","*New Rank*")
+			new_rank = input(user, "Please select a rank", "New rank", null) as null|anything in list("Game Master","Game Admin", "Trial Admin", "Admin Observer","*New Rank*")
 
 		var/rights = 0
 		if(D)
@@ -52,7 +52,7 @@
 		switch(new_rank)
 			if(null,"") return
 			if("*New Rank*")
-				new_rank = input("Please input a new rank", "New custom rank", null, null) as null|text
+				new_rank = input(user, "Please input a new rank", "New custom rank", null, null) as null|text
 				if(CONFIG_GET(/decl/configuration_entry/admin_legacy_system))
 					new_rank = ckeyEx(new_rank)
 				if(!new_rank)
@@ -88,7 +88,7 @@
 		var/list/permissionlist = list()
 		for(var/i=1, i<=R_MAXPERMISSION, i<<=1)		//that <<= is shorthand for i = i << 1. Which is a left bitshift
 			permissionlist[rights2text(i)] = i
-		var/new_permission = input("Select a permission to turn on/off", "Permission toggle", null, null) as null|anything in permissionlist
+		var/new_permission = input(user, "Select a permission to turn on/off", "Permission toggle", null) as null|anything in permissionlist
 		if(!new_permission)	return
 		D.rights ^= permissionlist[new_permission]
 

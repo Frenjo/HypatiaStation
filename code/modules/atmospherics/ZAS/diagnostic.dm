@@ -43,7 +43,7 @@
 		"West" = WEST,
 		"N/A" = null
 	)
-	var/direction = input("What direction do you wish to test?", "Set direction") as null | anything in direction_list
+	var/direction = input(src, "What direction do you wish to test?", "Set direction") as null | anything in direction_list
 	if(!direction)
 		return
 

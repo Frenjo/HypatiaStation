@@ -38,7 +38,7 @@
 
 /obj/structure/ladder/attack_hand(mob/user)
 	if(up && down)
-		switch( alert("Go up or down the ladder?", "Ladder", "Up", "Down", "Cancel") )
+		switch( alert(user, "Go up or down the ladder?", "Ladder", "Up", "Down", "Cancel") )
 			if("Up")
 				user.visible_message(
 					SPAN_NOTICE("[user] climbs up \the [src]!"),

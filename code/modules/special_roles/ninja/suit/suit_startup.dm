@@ -94,7 +94,7 @@ Switching the suit on and off, and locking it onto the wearer.
 	if(!is_suit_initialized)
 		to_chat(affecting, SPAN_WARNING("The suit is not initialized. <b>Please report this bug.</b>"))
 		return
-	if(alert("Are you certain you wish to remove the suit? This will take time and remove all abilities.", , "Yes", "No") == "No")
+	if(alert(affecting, "Are you certain you wish to remove the suit? This will take time and remove all abilities.", , "Yes", "No") == "No")
 		return
 	if(!is_suit_initialized || suit_busy || flush)
 		to_chat(affecting, SPAN_WARNING("<B>ERROR</B>: You cannot use this function at this time."))

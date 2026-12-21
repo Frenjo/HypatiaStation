@@ -183,7 +183,7 @@
 	set name = "Search Jobban Log"
 	set desc = "This searches all the active jobban entries for the current round and outputs the results to standard output."
 
-	var/filter = input("Contains what?", "Filter") as text | null
+	var/filter = input(src, "Contains what?", "Filter") as text | null
 	if(!filter)
 		return
 

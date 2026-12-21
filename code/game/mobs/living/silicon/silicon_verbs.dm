@@ -55,7 +55,7 @@ GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
 	set name = "Set Sensor Augmentation"
 	set desc = "Augment visual feed with internal sensor overlays."
 
-	var/sensor_type = input("Please select sensor type.", "Sensor Integration", null) in list("Security", "Medical", "Disable")
+	var/sensor_type = input(src, "Please select sensor type.", "Sensor Integration", null) in list("Security", "Medical", "Disable")
 	switch(sensor_type)
 		if("Security")
 			sensor_mode = SILICON_HUD_SECURITY

@@ -42,7 +42,7 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 	if(custom_sprite)
 		icontype = ("Custom")//automagically selects custom sprite if one is available
 	else
-		icontype = input("Select an icon!", "AI", null, null) in list("Monochrome", "Blue", "Inverted", "Text", "Smiley", "Angry", "Dorf", "Matrix", "Bliss", "Firewall", "Green", "Red", "Static", "Triumvirate", "Triumvirate Static")
+		icontype = input(src, "Select an icon!", "AI", null, null) in list("Monochrome", "Blue", "Inverted", "Text", "Smiley", "Angry", "Dorf", "Matrix", "Bliss", "Firewall", "Green", "Red", "Static", "Triumvirate", "Triumvirate Static")
 
 	switch(icontype)
 		if("Custom") icon_state = "[ckey]-ai"
@@ -74,13 +74,11 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 		to_chat(src, "You can't call the shuttle because you are dead!")
 		return
 
-	if(isAI(usr))
-		var/mob/living/silicon/ai/AI = src
-		if(AI.control_disabled)
-			to_chat(usr, SPAN_WARNING("Wireless control is disabled!"))
-			return
+	if(control_disabled)
+		to_chat(src, SPAN_WARNING("Wireless control is disabled!"))
+		return
 
-	var/confirm = alert("Are you sure you want to call the shuttle?", "Confirm Shuttle Call", "Yes", "No")
+	var/confirm = alert(src, "Are you sure you want to call the shuttle?", "Confirm Shuttle Call", "Yes", "No")
 
 	if(confirm == "Yes")
 		call_shuttle_proc(src)
@@ -190,7 +188,7 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 	)
 	if(ckey == "serithi")
 		ai_emotions.Add("Tribunal", "Tribunal Malfunctioning")
-	var/emote = input("Please, select a status!", "AI Status", null, null) in ai_emotions
+	var/emote = input(src, "Please, select a status!", "AI Status", null, null) in ai_emotions
 
 	if(emote == "Friend Computer")
 		update_status_displays("friend_computer")
@@ -207,27 +205,27 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 	set desc = "Change the default hologram available to AI to something else."
 
 	var/input
-	if(alert("Would you like to select a hologram based on a crew member or switch to unique avatar?", , "Crew Member", "Unique") == "Crew Member")
+	if(alert(src, "Would you like to select a hologram based on a crew member or switch to unique avatar?", , "Crew Member", "Unique") == "Crew Member")
 		var/list/personnel_list = list()
 
 		for_no_type_check(var/datum/record/t, GLOBL.data_core.locked) // Look in data core locked.
 			personnel_list["[t.fields["name"]]: [t.fields["rank"]]"] = t.fields["image"] // Pull names, rank, and image.
 
 		if(length(personnel_list))
-			input = input("Select a crew member:") as null|anything in personnel_list
+			input = input(src, "Select a crew member:") as null|anything in personnel_list
 			var/icon/character_icon = personnel_list[input]
 			if(isnotnull(character_icon))
 				qdel(holo_icon) // Clear old icon so we're not storing it in memory.
 				holo_icon = getHologramIcon(icon(character_icon))
 		else
-			alert("No suitable records found. Aborting.")
+			alert(src, "No suitable records found. Aborting.")
 
 	else
 		var/list/icon_list = list(
 			"default",
 			"floating face"
 		)
-		input = input("Please select a hologram:") as null | anything in icon_list
+		input = input(src, "Please select a hologram:") as null | anything in icon_list
 		if(isnotnull(input))
 			qdel(holo_icon)
 			switch(input)

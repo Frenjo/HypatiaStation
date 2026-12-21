@@ -15,7 +15,7 @@
 	if (ismob(M))
 		if(!check_if_greater_rights_than(M.client))
 			return
-		var/reason = input("Please enter reason")
+		var/reason = input(user, "Please enter reason")
 		if(!reason)
 			to_chat(M, SPAN_WARNING("You have been kicked from the server."))
 		else

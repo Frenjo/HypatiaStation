@@ -107,11 +107,11 @@
 			if("create_account")
 				creating_new_account = 1
 			if("add_funds")
-				var/amount = input("Enter the amount you wish to add", "Silently add funds") as num
+				var/amount = input(usr, "Enter the amount you wish to add", "Silently add funds") as num
 				if(detailed_account_view)
 					detailed_account_view.money += amount
 			if("remove_funds")
-				var/amount = input("Enter the amount you wish to remove", "Silently remove funds") as num
+				var/amount = input(usr, "Enter the amount you wish to remove", "Silently remove funds") as num
 				if(detailed_account_view)
 					detailed_account_view.money -= amount
 			if("toggle_suspension")

@@ -51,7 +51,7 @@
 	if(!length(Possible))
 		to_chat(src, SPAN_WARNING("There doesn't appear to be anyone available for you to convert here."))
 		return
-	var/mob/living/carbon/human/M = input("Select a person to convert", "Viva la revolution!", null) as mob in Possible
+	var/mob/living/carbon/human/M = input(src, "Select a person to convert", "Viva la revolution!", null) as mob in Possible
 	var/decl/special_role/revolutionary/rev_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	if(mind.has_special_role(/decl/special_role/revolutionary/head) || mind.has_special_role(/decl/special_role/revolutionary))
 		if(M.mind.has_special_role(/decl/special_role/revolutionary/head) || M.mind.has_special_role(/decl/special_role/revolutionary))

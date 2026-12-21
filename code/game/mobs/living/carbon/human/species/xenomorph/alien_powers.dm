@@ -66,7 +66,7 @@
 		to_chat(src, SPAN_ALIUM("Their plasma vessel is missing."))
 		return
 
-	var/amount = input("Amount:", "Transfer Plasma to [M]") as num
+	var/amount = input(src, "Amount:", "Transfer Plasma to [M]") as num
 	if(amount)
 		amount = abs(round(amount))
 		if(check_alien_ability(amount, 0, "plasma vessel"))
@@ -200,7 +200,7 @@
 	set desc = "Secrete tough malleable resin."
 	set category = "Abilities"
 
-	var/choice = input("Choose what you wish to shape.", "Resin building") as null | anything in list("resin door", "resin wall", "resin membrane", "resin nest") //would do it through typesof but then the player choice would have the type path and we don't want the internal workings to be exposed ICly - Urist
+	var/choice = input(src, "Choose what you wish to shape.", "Resin building") as null | anything in list("resin door", "resin wall", "resin membrane", "resin nest") //would do it through typesof but then the player choice would have the type path and we don't want the internal workings to be exposed ICly - Urist
 	if(isnull(choice))
 		return
 

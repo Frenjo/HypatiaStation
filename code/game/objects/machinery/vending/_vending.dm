@@ -366,7 +366,7 @@
 		visible_message(SPAN_INFO("[usr] swipes a card through [src]."))
 		if(check_accounts)
 			if(isnotnull(global.CTeconomy.vendor_account))
-				var/attempt_pin = input("Enter pin code", "Vendor transaction") as num
+				var/attempt_pin = input(usr, "Enter pin code", "Vendor transaction") as num
 				var/datum/money_account/D = attempt_account_access(C.associated_account_number, attempt_pin, 2)
 				if(isnotnull(D))
 					var/transaction_amount = currently_vending.price

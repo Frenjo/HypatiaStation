@@ -300,14 +300,14 @@
 
 			if("destination")
 				refresh = 0
-				var/new_dest = input("Enter new destination tag", "MULEbot [suffix ? "([suffix])" : ""]", destination) as text | null
+				var/new_dest = input(user, "Enter new destination tag", "MULEbot [suffix ? "([suffix])" : ""]", destination) as text | null
 				refresh = 1
 				if(new_dest)
 					set_destination(new_dest)
 
 			if("setid")
 				refresh = 0
-				var/new_id = copytext(sanitize(input("Enter new bot ID", "MULEbot [suffix ? "([suffix])" : ""]", suffix) as text | null), 1, MAX_NAME_LEN)
+				var/new_id = copytext(sanitize(input(user, "Enter new bot ID", "MULEbot [suffix ? "([suffix])" : ""]", suffix) as text | null), 1, MAX_NAME_LEN)
 				refresh = 1
 				if(new_id)
 					suffix = new_id
@@ -315,7 +315,7 @@
 
 			if("sethome")
 				refresh = 0
-				var/new_home = input("Enter new home tag", "MULEbot [suffix ? "([suffix])" : ""]", home_destination) as text | null
+				var/new_home = input(user, "Enter new home tag", "MULEbot [suffix ? "([suffix])" : ""]", home_destination) as text | null
 				refresh = 1
 				if(new_home)
 					home_destination = new_home

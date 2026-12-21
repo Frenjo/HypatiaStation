@@ -15,7 +15,7 @@
 	P.update_icon()
 
 /obj/item/pipe_painter/attack_self(mob/user)
-	mode = input("Which colour do you want to use?", "Pipe painter") in modes
+	mode = input(user, "Which colour do you want to use?", "Pipe painter") in modes
 
 /obj/item/pipe_painter/get_examine_text()
 	. = ..()

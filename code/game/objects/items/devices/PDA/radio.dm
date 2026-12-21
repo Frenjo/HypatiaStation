@@ -178,7 +178,7 @@
 			post_signal(control_freq, cmd, "bot_status", s_filter = RADIO_MULEBOT)
 		if("setdest")
 			if(beacons)
-				var/dest = input("Select Bot Destination", "Mulebot [active.suffix] Interlink", active.destination) as null|anything in beacons
+				var/dest = input(user, "Select Bot Destination", "Mulebot [active.suffix] Interlink", active.destination) as null|anything in beacons
 				if(dest)
 					post_signal(control_freq, cmd, "target", "destination", dest, s_filter = RADIO_MULEBOT)
 					post_signal(control_freq, cmd, "bot_status", s_filter = RADIO_MULEBOT)

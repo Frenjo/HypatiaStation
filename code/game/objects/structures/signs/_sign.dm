@@ -45,7 +45,7 @@
 
 /obj/item/sign/attackby(obj/item/tool, mob/user)	//construction
 	if(isscrewdriver(tool) && isturf(user.loc))
-		var/direction = input("In which direction?", "Select direction.") in list("North", "East", "South", "West", "Cancel")
+		var/direction = input(user, "In which direction?", "Select direction.") in list("North", "East", "South", "West", "Cancel")
 		if(direction == "Cancel")
 			return
 		var/obj/structure/sign/S = new(user.loc)
