@@ -178,7 +178,7 @@
 
 	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
 		if(add_req_access || maint_access)
-			if(internals_access_allowed(usr))
+			if(internals_access_allowed(user))
 				var/obj/item/card/id/id_card
 				if(istype(I, /obj/item/card/id))
 					id_card = I
@@ -231,9 +231,13 @@
 
 	return ..()
 
-/obj/mecha/attackby(obj/item/W, mob/user)
-	if(!HAS_ITEM_FLAGS(W, ITEM_FLAG_NO_BLUDGEON))
-		take_hit(W, W.force, W.damtype, user)
+// This shows its own messages, so it only calls the parent for items which can't hit things.
+/obj/mecha/attack_weapon(obj/item/W, mob/user)
+	if(HAS_ITEM_FLAGS(W, ITEM_FLAG_NO_BLUDGEON))
+		return ..()
+
+	take_hit(W, W.force, W.damtype, user)
+	return TRUE
 
 /obj/mecha/attack_mecha(obj/mecha/mecha, mob/user)
 	take_hit(mecha, mecha.force, mecha.damtype, user)
