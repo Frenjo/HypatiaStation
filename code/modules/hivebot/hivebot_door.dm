@@ -76,6 +76,9 @@
 /obj/machinery/door/airlock/hivebot/power_change()
 	return
 
+/obj/machinery/door/airlock/hivebot/use_power(amount, chan = -1)
+	return
+
 /obj/machinery/door/airlock/hivebot/emp_act(severity)
 	return
 
