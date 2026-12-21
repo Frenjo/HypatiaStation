@@ -152,7 +152,7 @@
 					var/choice = input("Are you certain you wish to detonate [robby.name]?") in list("Confirm", "Abort")
 					if(choice == "Confirm")
 						if(istype(robby))
-							if(robby.mind.has_special_role() && robby.emagged)
+							if(robby.mind?.has_special_role() && robby.emagged)
 								to_chat(robby, SPAN_DANGER("Extreme danger. Termination codes detected. Automatic security code scrambling and AI unlink triggered."))
 								robby.reset_identity_codes()
 
@@ -194,8 +194,8 @@
 						if(istype(robby))
 //							message_admins("\blue [key_name_admin(usr)] emagged [robby.name] using robotic console!")
 							log_game("[key_name(usr)] emagged [robby.name] using robotic console!")
-							robby.emagged = TRUE
-							if(robby.mind.has_special_role())
+							robby.unlock_hidden_modules()
+							if(robby.mind?.has_special_role())
 								robby.verbs.Add(/mob/living/silicon/robot/proc/reset_identity_codes)
 
 		src.add_fingerprint(usr)

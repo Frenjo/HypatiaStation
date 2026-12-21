@@ -45,7 +45,7 @@
 		return
 
 	laws_sanity_check()
-	if(isnull(connected_ai?.laws))
+	if(!lawupdate || isnull(connected_ai?.laws))
 		return
 
 	// Anyone who started out as a special role keeps their own law zero.

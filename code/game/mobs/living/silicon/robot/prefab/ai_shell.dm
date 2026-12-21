@@ -37,8 +37,6 @@
 	return isAI(controller) ? ..() : "Only an AI can control it."
 
 /mob/living/silicon/robot/ai_shell/start_shell_control(mob/living/silicon/ai/controller)
-	connected_ai?.connected_robots.Remove(src)
-	connected_ai = controller
-	connected_ai.connected_robots |= src
+	set_connected_ai(controller)
 	lawupdate = TRUE
 	. = ..()

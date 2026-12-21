@@ -176,9 +176,7 @@
 				if(isnotnull(tra.current))
 					// Anything from this file is cleared by regular_hud_updates(), so these don't build up.
 					client.images.Add(image('icons/hud/hud.dmi', tra.current, "hudtraitor"))
-		if(isnotnull(connected_ai))
-			connected_ai.connected_robots.Remove(src)
-			connected_ai = null
+		set_connected_ai(null)
 		if(isnotnull(mind))
 			mind.assign_special_role(/decl/special_role/traitor)
 

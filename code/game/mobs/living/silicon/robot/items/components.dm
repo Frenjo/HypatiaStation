@@ -18,6 +18,29 @@
 /datum/robot_component/New(mob/living/silicon/robot/robby)
 	owner = robby
 
+// Puts a part into us, which brings any damage that it already has.
+/datum/robot_component/proc/insert(obj/item/part)
+	installed = ROBOT_COMPONENT_INSTALLED
+	wrapped = part
+	var/obj/item/robot_part/component/component_part = part
+	if(istype(component_part))
+		brute_damage = component_part.brute_damage
+		electronics_damage = component_part.electronics_damage
+	else if(brute_damage + electronics_damage >= max_damage) // Power cells don't have their own damage, but this has replaced a broken one.
+		brute_damage = 0
+		electronics_damage = 0
+	install()
+
+// Leaves our damage on the part that's being taken out of us.
+/datum/robot_component/proc/remove()
+	var/obj/item/robot_part/component/component_part = wrapped
+	if(istype(component_part))
+		component_part.brute_damage = brute_damage
+		component_part.electronics_damage = electronics_damage
+	if(installed == ROBOT_COMPONENT_INSTALLED)
+		uninstall()
+	installed = ROBOT_COMPONENT_UNINSTALLED
+
 /datum/robot_component/proc/install()
 /datum/robot_component/proc/uninstall()
 
@@ -135,6 +158,9 @@
 	icon = 'icons/obj/items/robot_component.dmi'
 	icon_state = "working"
 	matter_amounts = /datum/design/robofab/robot_component::materials
+
+	var/brute_damage = 0 // How damaged we were when we were taken out of a robot.
+	var/electronics_damage = 0
 
 // TODO: actual icons ;)
 /obj/item/robot_part/component/binary_communication_device

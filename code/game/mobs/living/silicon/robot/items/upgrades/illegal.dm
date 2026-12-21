@@ -20,7 +20,7 @@
 	if(robby.emagged)
 		return FALSE
 
-	robby.emagged = TRUE
+	robby.unlock_hidden_modules()
 	return TRUE
 
 /*

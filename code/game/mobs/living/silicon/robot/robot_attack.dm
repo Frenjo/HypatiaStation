@@ -74,10 +74,7 @@
 	var/obj/item/part = component.wrapped
 	to_chat(user, SPAN_NOTICE("You remove \the [part]."))
 	part.forceMove(loc)
-
-	if(component.installed == ROBOT_COMPONENT_INSTALLED)
-		component.uninstall()
-	component.installed = ROBOT_COMPONENT_UNINSTALLED
+	component.remove()
 
 /mob/living/silicon/robot/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
@@ -172,9 +169,7 @@
 		for(var/V in components)
 			var/datum/robot_component/C = components[V]
 			if(C.installed == ROBOT_COMPONENT_UNINSTALLED && istype(I, C.external_type))
-				C.installed = ROBOT_COMPONENT_INSTALLED
-				C.wrapped = I
-				C.install()
+				C.insert(I)
 				user.drop_item()
 				I.forceMove(null)
 				to_chat(user, SPAN_NOTICE("You install \the [I]."))
@@ -192,9 +187,7 @@
 				cell = I
 				to_chat(user, SPAN_NOTICE("You insert \the [I]."))
 
-				C.installed = ROBOT_COMPONENT_INSTALLED
-				C.wrapped = I
-				C.install()
+				C.insert(I)
 			return TRUE
 
 		if(istype(I, /obj/item/encryptionkey))

@@ -121,7 +121,7 @@
 
 	emagged = TRUE
 	lawupdate = FALSE
-	connected_ai = null
+	set_connected_ai(null)
 	clear_supplied_laws()
 	clear_inherent_laws()
 	laws = new /datum/ai_laws/syndicate_override()

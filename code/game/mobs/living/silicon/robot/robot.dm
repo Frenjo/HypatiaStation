@@ -11,10 +11,8 @@
 
 	laws = new default_law_type()
 	if(should_link_to_ai())
-		connected_ai = select_active_ai_with_fewest_borgs()
-		if(isnotnull(connected_ai))
-			connected_ai.connected_robots.Add(src)
-			lawsync()
+		set_connected_ai(select_active_ai_with_fewest_borgs())
+		lawsync()
 
 	if(isnull(radio))
 		radio = new /obj/item/radio/borg(src)
@@ -35,6 +33,12 @@
 // Returns TRUE if we should be linked to an AI when we're created.
 /mob/living/silicon/robot/proc/should_link_to_ai()
 	return lawupdate
+
+// Links us to an AI instead of any that we already have, or just unlinks us if it's null.
+/mob/living/silicon/robot/proc/set_connected_ai(mob/living/silicon/ai/new_ai)
+	connected_ai?.connected_robots.Remove(src)
+	connected_ai = new_ai
+	connected_ai?.connected_robots.Add(src)
 
 // Returns TRUE if we're shown on, and can be controlled by, robotics consoles.
 /mob/living/silicon/robot/proc/is_on_robotics_console()
@@ -79,7 +83,7 @@
 			ghostize()
 			// ERROR("A borg has been destroyed, but its MMI lacked a brainmob, so the mind could not be transferred. Player: [ckey].")
 		mmi = null
-	connected_ai?.connected_robots.Remove(src)
+	set_connected_ai(null)
 	return ..()
 
 // this function shows information about the malf_ai gameplay type in the status screen

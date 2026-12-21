@@ -72,8 +72,7 @@
 	if(!is_shell)
 		return
 	shell_controller?.return_from_shell("The connection to your [shell_noun] has been severed!")
-	connected_ai?.connected_robots.Remove(src)
-	connected_ai = null
+	set_connected_ai(null)
 
 /mob/living/silicon/robot/proc/release_control()
 	set category = "Robot Commands"

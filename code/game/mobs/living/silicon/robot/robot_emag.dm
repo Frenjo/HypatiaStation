@@ -1,7 +1,7 @@
 /mob/living/silicon/robot/proc/emag(mob/living/user)
 	emagged = TRUE
 	lawupdate = FALSE
-	connected_ai = null
+	set_connected_ai(null)
 	clear_supplied_laws()
 	clear_inherent_laws()
 
@@ -29,6 +29,14 @@
 	laws.show_laws(src)
 	to_chat(src, SPAN_DANGER("ALERT: [user.real_name] is your new master. Obey your new laws and their commands."))
 
+	model.on_emag(src)
+	updateicon()
+
+// Gives us our model's hidden modules without changing our laws or our AI.
+/mob/living/silicon/robot/proc/unlock_hidden_modules()
+	if(emagged)
+		return
+	emagged = TRUE
 	model.on_emag(src)
 	updateicon()
 

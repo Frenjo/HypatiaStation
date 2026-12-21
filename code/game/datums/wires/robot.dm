@@ -25,17 +25,20 @@ var/const/BORG_WIRE_CAMERA = 16
 		if(BORG_WIRE_LAWCHECK) // Cut the law wire, and the borg will no longer receive law updates from its AI.
 			if(!mended)
 				if(robby.lawupdate)
-					to_chat(robby, "LawSync protocol engaged.")
+					robby.lawupdate = FALSE
+					to_chat(robby, "LawSync protocol disengaged.")
 					robby.show_laws()
 			else
 				if(!robby.lawupdate && !robby.emagged)
 					robby.lawupdate = TRUE
+					if(isnotnull(robby.connected_ai))
+						to_chat(robby, "LawSync protocol engaged.")
+						robby.show_laws()
 
 		if(BORG_WIRE_AI_CONTROL) // Cut the AI wire to reset AI control.
 			if(!mended)
 				robby.reset_shell_owner()
-				if(isnotnull(robby.connected_ai))
-					robby.connected_ai = null
+				robby.set_connected_ai(null)
 
 		if(BORG_WIRE_CAMERA)
 			if(isnotnull(robby.camera) && !robby.scrambledcodes)
@@ -53,7 +56,7 @@ var/const/BORG_WIRE_CAMERA = 16
 			if(robby.is_shell)
 				robby.reset_shell_owner()
 			else if(!robby.emagged)
-				robby.connected_ai = select_active_ai()
+				robby.set_connected_ai(select_active_ai())
 				robby.notify_ai(1)
 
 		if(BORG_WIRE_CAMERA)
