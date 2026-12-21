@@ -26,6 +26,7 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 
 	var/obj/machinery/hydroponics/parent = null
 	var/found_player = 0
+	var/being_opened = FALSE // TRUE once somebody starts harvesting this.
 
 /obj/item/seeds/replicapod/attackby(obj/item/W, mob/user)
 	if(istype(W, /obj/item/reagent_holder))
@@ -64,8 +65,11 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 	return ..()
 
 /obj/item/seeds/replicapod/harvest(mob/user = usr)
+	if(being_opened)
+		to_chat(user, SPAN_WARNING("The pod is already being opened."))
+		return
+	being_opened = TRUE
 	parent = loc
-	var/found_player = 0
 
 	user.visible_message(
 		SPAN_INFO("[user] carefully begins to open the pod..."),
@@ -104,19 +108,26 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 	spawn(0)
 		if(!C)
 			return
-		var/response = alert(C, "Someone is harvesting a replica pod. Would you like to play as a Dionaea?", "Replica pod harvest", "Yes", "No", "Never for this round.")
-		if(!C || ckey)
+		var/response = alert(C, "Someone is harvesting a replica pod. Would you like to play as a Dionaea?", "Replica pod harvest", "Yes", "No", "Never for this round")
+		if(!C)
 			return
 		if(response == "Yes")
 			transfer_personality(C)
-		else if (response == "Never for this round")
-			C.prefs.be_special ^= BE_PLANT
+		else if(response == "Never for this round")
+			C.prefs.be_special &= ~BE_PLANT
 
 /obj/item/seeds/replicapod/proc/transfer_personality(client/player)
 	if(!player)
 		return
+	// Every willing ghost is asked at once, so somebody else may have joined already, or the pod may have been emptied.
+	if(found_player || GC_DESTROYED(src))
+		to_chat(player, SPAN_WARNING("You're too late, the replica pod has already been harvested."))
+		return
 
 	found_player = 1
+
+	// Only the blood's donor keeps their old identity, anyone else is a new person.
+	var/is_donor = ckey && player.ckey == ckey && CONFIG_GET(/decl/configuration_entry/revival_pod_plants)
 
 	var/mob/living/carbon/primitive/nymph/podman = new(parent.loc)
 	podman.ckey = player.ckey
@@ -124,20 +135,27 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 	if(player.mob && player.mob.mind)
 		player.mob.mind.transfer_to(podman)
 
-	if(realName)
+	if(is_donor && realName)
 		podman.real_name = realName
 
 	podman.dna.real_name = podman.real_name
 
 	to_chat(podman, SPAN_RADIOACTIVE("You awaken slowly, feeling your sap stir into sluggish motion as the warm air caresses your bark."))
-	if(source && ckey && podman.ckey == ckey)
+	if(source && is_donor)
 		to_chat(podman, "<B>Memories of a life as [source] drift oddly through a mind unsuited for them, like a skin of oil over a fathomless lake.</B>")
 	to_chat(podman, "<B>You are now one of the Dionaea, a race of drifting interstellar plantlike creatures that sometimes share their seeds with human traders.</B>")
 	to_chat(podman, "<B>Too much darkness will send you into shock and starve you, but light will help you heal.</B>")
-	if(!realName)
-		var/newname = input(podman, "Enter a name, or leave blank for the default name.", "Name change", "") as text
-		if(newname != "")
-			podman.real_name = newname
 
 	parent.visible_message(SPAN_INFO("The pod disgorges a fully-formed plant creature!"))
 	parent.update_tray()
+
+	// This is last and belongs to the podman, as the seeds get deleted and the player can take as long as they like.
+	if(!is_donor || !realName)
+		podman.choose_podman_name()
+
+/mob/living/carbon/primitive/nymph/proc/choose_podman_name()
+	set waitfor = FALSE
+
+	var/newname = input(src, "Enter a name, or leave blank for the default name.", "Name change", "") as text
+	if(newname)
+		real_name = newname
