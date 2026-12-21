@@ -7,7 +7,7 @@
 
 #define HIVEBOT_MAX_CALLS 3 // How many times a hive can call home, including its first call.
 #define HIVEBOT_PROCESS_TIME (2 SECONDS) // How often machinery processes.
-#define HIVEBOT_MAX_HIVEBOTS 4 // Including any that are being built.
+#define HIVEBOT_MAX_HIVEBOTS 4 // Including any that are being built. Some things raise this, see get_max_hivebots().
 #define HIVEBOT_RECHARGE_RATE (75 KILOWATTS * CELLRATE) // How much charge a hivebot gets each time, the same as a cyborg recharging station.
 
 // The law that's replaced when a hive chooses its purpose.

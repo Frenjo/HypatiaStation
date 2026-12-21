@@ -27,12 +27,12 @@
 		hivebot_hive.add_hivebot(new /mob/living/silicon/robot/hivebot(location))
 
 // Returns TRUE if we're controlling a hivebot, or there's one that we could be. Any which are out of power or range don't count, as
-// we'd have no way of getting them back.
+// we'd have no way of getting them back. One with an AI inside does, as we can cut its link.
 /mob/living/silicon/hivebot_mainframe/proc/has_usable_hivebot()
 	if(isnotnull(deployed_shell))
 		return TRUE
 	for_no_type_check(var/mob/living/silicon/robot/hivebot/hivebot, hivebot_hive.hivebots)
-		if(hivebot.can_be_controlled_by(src))
+		if(hivebot.has_ai_inside() || hivebot.can_be_controlled_by(src))
 			return TRUE
 	return !!length(get_available_shells()) // There might be one that's lost its own mainframe.
 
@@ -71,6 +71,7 @@
 
 // Moves our player into a hivebot when we're destroyed, so they only die if there are none left.
 /mob/living/silicon/hivebot_mainframe/proc/move_to_hivebot()
+	hivebot_hive?.send_ais_back() // This is first, as it empties hivebots that we could move to.
 	var/mob/living/silicon/robot/hivebot/new_body = deployed_shell
 	if(isnull(new_body))
 		if(isnull(mind) || isnull(key))

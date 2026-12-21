@@ -376,18 +376,6 @@
 	var/death_health = get_death_health()
 	return clamp(round((health - death_health) / (maxHealth - death_health) * 100), 0, 100)
 
-// Returns why our mainframe can't take control of us, or null if it can.
-/mob/living/silicon/robot/hivebot/proc/get_control_problem(mob/living/silicon/hivebot_mainframe/mainframe)
-	if(autonomous)
-		return "It has a mind of its own."
-	if(on_offer)
-		return "Its autonomy is being activated."
-	if(!mainframe.hivebot_hive.is_in_range(src))
-		return "It's out of range."
-	if(!has_power)
-		return "It's out of power."
-	return can_be_controlled_by(mainframe) ? null : "It isn't responding."
-
 // Returns why our cover can't be locked or unlocked, or null if it can.
 /mob/living/silicon/robot/hivebot/proc/get_cover_problem()
 	if(!hivebot_hive.is_in_range(src))
@@ -419,6 +407,9 @@
 		"on_offer" = on_offer,
 		"can_reclaim" = can_reclaim(),
 		"offer_problem" = get_offer_problem(mainframe),
+		"has_interface" = isnotnull(shell_interface),
+		"is_link_cut" = is_link_cut,
+		"link_text" = get_link_text(),
 		"can_warp" = isnotnull(hivebot_hive.get_structure(/obj/machinery/hivebot/warp_beacon)),
 		"warp_problem" = get_mainframe_warp_problem(mainframe)
 	)
@@ -518,6 +509,10 @@
 		if(isnotnull(hivebot) && isnull(hivebot.get_reset_problem(src)))
 			hivebot.reset_model()
 			to_chat(hivebot, SPAN_NOTICE("Your model has been reset. Use your model button to pick another."))
+
+	else if(topic.has("ai_link"))
+		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("ai_link")) in hivebot_hive.hivebots
+		hivebot?.toggle_link()
 
 	else if(topic.has("activate_autonomy"))
 		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("activate_autonomy")) in hivebot_hive.hivebots

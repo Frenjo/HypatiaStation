@@ -2,6 +2,7 @@
  * Hivebot
  *
  * A shell which is remotely controlled by a hivebot mainframe, see robot/robot_shells.dm for how those work.
+ * Station AIs can control one too if somebody's fitted an interface to it, see hivebot_ai_link.dm.
  */
 /mob/living/silicon/robot/hivebot
 	name = "hivebot"
@@ -44,12 +45,14 @@
 	hivebot_hive?.lose_hivebot(src)
 	cancel_override()
 	stop_using_override()
+	drop_interface()
 	return ..()
 
 /mob/living/silicon/robot/hivebot/death(gibbed)
 	hivebot_hive?.lose_hivebot(src)
 	cancel_override()
 	stop_using_override()
+	drop_interface()
 	return ..()
 
 /mob/living/silicon/robot/hivebot/Life()
@@ -59,10 +62,15 @@
 		return
 	if(autonomous)
 		lawsync()
-	if(!has_power)
-		shell_controller?.return_from_shell("Your hivebot has run out of power!")
+	get_linked_ai() // This forgets an AI that's been destroyed.
+	if(isnull(shell_controller))
+		return
+	if(has_ai_inside() && !hivebot_hive?.mainframe?.is_awake())
+		shell_controller.return_from_shell("Your hivebot has stopped responding, as its hive has gone dormant!")
+	else if(!has_power)
+		shell_controller.return_from_shell("Your hivebot has run out of power!")
 	else if(isnotnull(hivebot_hive) && !hivebot_hive.is_in_range(src))
-		shell_controller?.return_from_shell("Your hivebot has gone out of range!")
+		shell_controller.return_from_shell("Your hivebot has gone out of range!")
 
 // Damage works in the same way as a cyborg's, but with everything in proportion to our own health.
 /mob/living/silicon/robot/hivebot/initialize_components()
@@ -81,7 +89,7 @@
 	playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
 
 /mob/living/silicon/robot/hivebot/updatename()
-	real_name = custom_name || "Hivebot-[ident]"
+	real_name = has_ai_inside() ? "[shell_controller.real_name] Hivebot-[ident]" : (custom_name || "Hivebot-[ident]")
 	name = real_name
 
 // Only empty hivebots are missing their tools, which is how you can tell that nobody's using one.
@@ -125,17 +133,42 @@
 /mob/living/silicon/robot/hivebot/is_empty_shell()
 	return ..() && isnull(key)
 
-/mob/living/silicon/robot/hivebot/get_shell_owner()
+/mob/living/silicon/robot/hivebot/get_shell_owner(mob/living/silicon/controller)
+	if(isAI(controller))
+		return get_linked_ai()
 	var/mob/living/silicon/hivebot_mainframe/owner = hivebot_hive?.mainframe
 	return owner?.stat == DEAD ? null : owner // Another mainframe can take us over if ours is destroyed.
 
-/mob/living/silicon/robot/hivebot/can_be_controlled_by(mob/living/silicon/controller)
-	var/mob/living/silicon/hivebot_mainframe/mainframe = controller
-	return istype(mainframe) && has_power && !on_offer && !autonomous && mainframe.hivebot_hive.is_in_range(src) && ..()
+/mob/living/silicon/robot/hivebot/get_control_problem(mob/living/silicon/controller)
+	if(shell_controller == controller)
+		return "We're controlling it."
+	if(autonomous)
+		return "It has a mind of its own."
+	if(on_offer)
+		return "Its autonomy is being activated."
+	if(has_ai_inside())
+		return "[shell_controller.real_name] is controlling it."
+	if(isAI(controller))
+		. = get_link_problem()
+		if(isnotnull(.))
+			return
+	else
+		var/mob/living/silicon/hivebot_mainframe/mainframe = controller
+		if(!istype(mainframe))
+			return "Only its hive can control it."
+		if(!mainframe.hivebot_hive.is_in_range(src))
+			return "It's out of range."
+	if(!has_power)
+		return "It's out of power."
+	return ..()
 
-/mob/living/silicon/robot/hivebot/start_shell_control(mob/living/silicon/hivebot_mainframe/controller)
+/mob/living/silicon/robot/hivebot/start_shell_control(mob/living/silicon/controller)
 	on_offer = FALSE // A mainframe player can escape into one when they lose their mainframe.
-	controller.hivebot_hive.add_hivebot(src)
+	if(isAI(controller))
+		link_to_ai(controller)
+	else
+		var/mob/living/silicon/hivebot_mainframe/mainframe = controller
+		mainframe.hivebot_hive.add_hivebot(src)
 	. = ..()
 
 /mob/living/silicon/robot/hivebot/stop_shell_control()
@@ -150,6 +183,8 @@
 	verbs.Remove(/mob/living/silicon/robot/proc/release_control)
 
 /mob/living/silicon/robot/hivebot/show_laws(everyone = FALSE)
+	if(has_ai_inside()) // It keeps its own laws.
+		return ..()
 	var/who = everyone ? world : src
 	laws_sanity_check()
 	if(autonomous && !can_sync_laws())

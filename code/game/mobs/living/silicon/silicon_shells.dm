@@ -54,8 +54,11 @@
 	if(isnotnull(problem))
 		to_chat(src, SPAN_WARNING(problem))
 		return FALSE
-	if(GC_DESTROYED(shell) || !shell.can_be_controlled_by(src))
-		to_chat(src, SPAN_WARNING("You can't take control of \the [shell]."))
+	if(GC_DESTROYED(shell))
+		return FALSE
+	problem = shell.get_control_problem(src)
+	if(isnotnull(problem))
+		to_chat(src, SPAN_WARNING("You can't take control of \the [shell]. [problem]"))
 		return FALSE
 
 	deployed_shell = shell // This needs to be set first, so that we aren't treated as having lost our player.

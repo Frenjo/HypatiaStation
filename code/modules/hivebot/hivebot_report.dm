@@ -53,6 +53,8 @@ GLOBAL_GLOBL_LIST_NEW(datum/hivebot_hive/awakened_hivebot_hives)
 	lines += "The mainframe was <b>[mainframe?.name || mainframe_name]</b> (played by [english_list(player_keys)]), [get_mainframe_fate()]."
 	if(length(autonomous_keys))
 		lines += "Its autonomous hivebots were played by [english_list(autonomous_keys)]."
+	if(length(linked_ai_names))
+		lines += "Its hivebots were also controlled by [english_list(linked_ai_names)]."
 	lines += get_call_report()
 	if(call_state == HIVEBOT_CALL_ECHOED && !istype(purpose, /decl/hivebot_purpose/keep_calling))
 		var/decl/hivebot_purpose/keep_calling/keep_calling = GET_DECL_INSTANCE(/decl/hivebot_purpose/keep_calling)

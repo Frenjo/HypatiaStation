@@ -18,10 +18,10 @@
 	var/turf/overridden_from = null // Where we were when we overrode it.
 
 /mob/living/silicon/robot/hivebot/can_access(atom/movable/thing)
-	return has_overridden(thing) || hivebot_hive?.has_access(thing)
+	return shell_controller?.can_access(thing) || has_overridden(thing) || hivebot_hive?.has_access(thing)
 
 /mob/living/silicon/robot/hivebot/can_control_airlock(obj/machinery/door/airlock/airlock)
-	return has_overridden(airlock)
+	return shell_controller?.can_control_airlock(airlock) || has_overridden(airlock)
 
 /mob/living/silicon/robot/hivebot/proc/has_overridden(atom/movable/thing)
 	return isnotnull(thing) && thing == overridden_thing && is_near_override()
@@ -37,7 +37,7 @@
 	if(try_scan(A))
 		return
 
-	if(try_read_records(A))
+	if(!has_ai_inside() && try_read_records(A)) // An AI would rather use them.
 		return
 
 	if(istype(A, /obj/item/radio/headset))

@@ -5,6 +5,14 @@
 	if(desc)
 		. += SPAN_INFO(desc)
 
+// Returns any lines about how we can be remotely controlled.
+/mob/living/silicon/robot/proc/get_shell_examine_text()
+	RETURN_TYPE(/list)
+
+	. = list()
+	if(is_shell && stat != DEAD)
+		. += SPAN_INFO("It appears to be an [is_empty_shell() ? "empty" : "active"] shell.")
+
 /mob/living/silicon/robot/get_examine_text()
 	. = ..()
 	if(getBruteLoss())
@@ -30,8 +38,7 @@
 	if(!has_power)
 		. += SPAN_WARNING("It appears to be running on backup power.")
 
-	if(is_shell && stat != DEAD)
-		. += SPAN_INFO("It appears to be an [is_empty_shell() ? "empty" : "active"] shell.")
+	. += get_shell_examine_text()
 
 	switch(stat)
 		if(CONSCIOUS)

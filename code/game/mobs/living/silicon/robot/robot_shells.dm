@@ -12,17 +12,39 @@
 /mob/living/silicon/robot/proc/is_empty_shell()
 	return is_shell && isnull(shell_controller)
 
-// Returns the only silicon which can control us, or null if anyone can.
-/mob/living/silicon/robot/proc/get_shell_owner()
+// Returns the AI that we're linked to, or null if there isn't one.
+/mob/living/silicon/robot/proc/get_linked_ai()
+	RETURN_TYPE(/mob/living/silicon/ai)
+
+	return connected_ai
+
+// Returns the only silicon of a controller's kind which can control us, or null if any can.
+/mob/living/silicon/robot/proc/get_shell_owner(mob/living/silicon/controller)
 	RETURN_TYPE(/mob/living/silicon)
 
 	return connected_ai?.stat == DEAD ? null : connected_ai // Somebody else can take over if our owner dies.
 
+// Returns why a silicon can't control us, or null if it can.
+/mob/living/silicon/robot/proc/get_control_problem(mob/living/silicon/controller)
+	if(!is_shell)
+		return "It can't be remotely controlled."
+	if(stat == DEAD)
+		return "It's been destroyed."
+	if(isnotnull(shell_controller) || isnotnull(key))
+		return "Somebody else is inside it."
+	var/mob/living/silicon/owner = get_shell_owner(controller)
+	if(isnotnull(owner) && owner != controller)
+		return "It's linked to somebody else."
+	return null
+
 /mob/living/silicon/robot/proc/can_be_controlled_by(mob/living/silicon/controller)
-	if(!is_shell || stat == DEAD || isnotnull(shell_controller) || isnotnull(key))
-		return FALSE
-	var/mob/living/silicon/owner = get_shell_owner()
-	return isnull(owner) || owner == controller
+	return isnull(get_control_problem(controller))
+
+// AIs can take control of shells by clicking on them.
+/mob/living/silicon/robot/attack_ai(mob/living/silicon/ai/user)
+	if(!isAI(user) || !is_shell)
+		return ..()
+	user.control_shell(src)
 
 // Called before our new controller's player is moved into us.
 /mob/living/silicon/robot/proc/start_shell_control(mob/living/silicon/controller)

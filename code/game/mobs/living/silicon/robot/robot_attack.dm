@@ -57,6 +57,28 @@
 	. = min(amount, cell.charge)
 	cell.charge -= .
 
+// Returns the names of everything that can be pried out of us while our cover's open and our power cell's out.
+/mob/living/silicon/robot/proc/get_removable_components()
+	RETURN_TYPE(/list)
+
+	. = list()
+	for(var/component_name in components)
+		if(component_name == "power cell")
+			continue
+		var/datum/robot_component/component = components[component_name]
+		if(component.installed != ROBOT_COMPONENT_UNINSTALLED)
+			. += component_name
+
+/mob/living/silicon/robot/proc/pry_out_component(component_name, mob/user)
+	var/datum/robot_component/component = components[component_name]
+	var/obj/item/part = component.wrapped
+	to_chat(user, SPAN_NOTICE("You remove \the [part]."))
+	part.forceMove(loc)
+
+	if(component.installed == ROBOT_COMPONENT_INSTALLED)
+		component.uninstall()
+	component.installed = ROBOT_COMPONENT_UNINSTALLED
+
 /mob/living/silicon/robot/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
 		if(!getBruteLoss())
@@ -115,25 +137,10 @@
 					return TRUE
 
 			// Okay we're not removing the cell or an MMI, but maybe something else?
-			var/list/removable_components = list()
-			for(var/V in components)
-				if(V == "power cell")
-					continue
-				var/datum/robot_component/C = components[V]
-				if(C.installed != ROBOT_COMPONENT_UNINSTALLED)
-					removable_components.Add(V)
-
-			var/remove = input(user, "Which component do you want to pry out?", "Remove Component") as null | anything in removable_components
+			var/remove = input(user, "Which component do you want to pry out?", "Remove Component") as null | anything in get_removable_components()
 			if(!remove)
 				return TRUE
-			var/datum/robot_component/C = components[remove]
-			var/obj/item/I = C.wrapped
-			to_chat(user, SPAN_NOTICE("You remove \the [I]."))
-			I.forceMove(loc)
-
-			if(C.installed == ROBOT_COMPONENT_INSTALLED)
-				C.uninstall()
-			C.installed = ROBOT_COMPONENT_UNINSTALLED
+			pry_out_component(remove, user)
 			return TRUE
 
 		if(locked)

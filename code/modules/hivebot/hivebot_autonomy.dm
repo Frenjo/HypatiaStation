@@ -26,6 +26,8 @@
 		return "Only hivebots from the fabricator can have minds of their own."
 	if(stat == DEAD)
 		return "It's been destroyed."
+	if(isnotnull(shell_interface))
+		return "It has a remote shell interface."
 	if(mainframe.deployed_shell == src)
 		return "We're controlling it."
 	if(!is_empty_shell())

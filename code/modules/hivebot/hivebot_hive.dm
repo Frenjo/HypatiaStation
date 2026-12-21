@@ -127,7 +127,7 @@
 /datum/hivebot_hive/proc/can_make_structure(decl/hivebot_blueprint/blueprint)
 	return isnull(blueprint.required_system) || has_system(blueprint.required_system)
 
-// Returns TRUE if the mainframe can reach something, which has to be on the same level unless our relay connects us to the one that it's on.
+// Returns TRUE if the mainframe can reach something, which has to be on the same level unless our relay or a linked AI connects us to the one that it's on.
 // Hivebots which have outlived their mainframe don't need one, so they're always in range.
 /datum/hivebot_hive/proc/is_in_range(atom/thing)
 	if(isnull(mainframe))
@@ -139,7 +139,7 @@
 	if(mainframe_turf.z == place.z)
 		return TRUE
 	var/obj/machinery/hivebot/relay/relay = get_online_relay()
-	return relay?.can_reach_level(place.z)
+	return relay?.can_reach_level(place.z) || (isstationlevel(place.z) && has_ai_network())
 
 // Returns the closest hivebot that nobody's using, or null if there aren't any. Any with power come first, as one without can't move.
 /datum/hivebot_hive/proc/get_nearest_empty_hivebot(atom/location)

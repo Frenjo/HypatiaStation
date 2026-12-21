@@ -1648,6 +1648,7 @@
 #include "code\modules\hivebot\fortification.dm"
 #include "code\modules\hivebot\hivebot.dm"
 #include "code\modules\hivebot\hivebot_access.dm"
+#include "code\modules\hivebot\hivebot_ai_link.dm"
 #include "code\modules\hivebot\hivebot_autonomy.dm"
 #include "code\modules\hivebot\hivebot_call.dm"
 #include "code\modules\hivebot\hivebot_hive.dm"

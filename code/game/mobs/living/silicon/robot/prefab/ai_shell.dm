@@ -13,8 +13,7 @@
 	shell_interface = new /obj/item/shell_interface(src)
 	verbs.Remove(/mob/living/silicon/robot/verb/namepick)
 
-	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
-		to_chat(ai.get_active_body(), SPAN_NOTICE("NOTICE - New shell detected: [name]."))
+	alert_ais(SPAN_NOTICE("NOTICE - New shell detected: [name]."))
 
 /mob/living/silicon/robot/ai_shell/Destroy()
 	var/turf/location = GET_TURF(src)
@@ -34,8 +33,8 @@
 /mob/living/silicon/robot/ai_shell/get_brain_item()
 	return shell_interface
 
-/mob/living/silicon/robot/ai_shell/can_be_controlled_by(mob/living/silicon/controller)
-	return isAI(controller) && ..()
+/mob/living/silicon/robot/ai_shell/get_control_problem(mob/living/silicon/controller)
+	return isAI(controller) ? ..() : "Only an AI can control it."
 
 /mob/living/silicon/robot/ai_shell/start_shell_control(mob/living/silicon/ai/controller)
 	connected_ai?.connected_robots.Remove(src)
@@ -43,9 +42,3 @@
 	connected_ai.connected_robots |= src
 	lawupdate = TRUE
 	. = ..()
-
-// AIs can take control of us by clicking on us.
-/mob/living/silicon/robot/ai_shell/attack_ai(mob/living/silicon/ai/user)
-	if(!isAI(user))
-		return ..()
-	user.control_shell(src)

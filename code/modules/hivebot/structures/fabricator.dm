@@ -51,7 +51,7 @@
 /obj/machinery/hivebot/fabricator/proc/get_build_problem()
 	if(is_building())
 		return "It's already building one."
-	if(hivebot_hive.count_hivebots() >= HIVEBOT_MAX_HIVEBOTS)
+	if(hivebot_hive.count_hivebots() >= hivebot_hive.get_max_hivebots())
 		return "We can't have any more hivebots."
 	if(!is_working())
 		return "It needs power."
@@ -115,7 +115,7 @@
 	.["fabricator"] = alist(
 		"building" = is_building(),
 		"cost" = mainframe.get_cost_ui_data(hivebot_cost),
-		"count" = "[hivebot_hive.count_hivebots()] / [HIVEBOT_MAX_HIVEBOTS]",
+		"count" = "[hivebot_hive.count_hivebots()] / [hivebot_hive.get_max_hivebots()]",
 		"problem" = get_build_problem()
 	)
 

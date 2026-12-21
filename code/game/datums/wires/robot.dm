@@ -12,7 +12,7 @@ var/const/BORG_WIRE_CAMERA = 16
 	var/mob/living/silicon/robot/robby = holder
 	. += ..()
 	. += "<br>The LawSync light is [robby.lawupdate ? "on" : "off"]."
-	. += "<br>The AI link light is [isnotnull(robby.connected_ai) ? "on" : "off"]."
+	. += "<br>The AI link light is [isnotnull(robby.get_linked_ai()) ? "on" : "off"]."
 	. += "<br>The Camera light is [robby.camera?.status ? "on" : "off"]."
 
 /datum/wires/robot/CanUse(mob/living/L)

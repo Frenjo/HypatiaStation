@@ -93,6 +93,11 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 							<h3>Cover</h3>
 							<div class="fabButtons">{{:~link(hivebot.locked ? 'Unlock Cover' : 'Lock Cover', hivebot.locked ? 'unlocked' : 'locked', {'cover' : hivebot.id}, hivebot.cover_problem ? 'disabled' : null)}}</div>
 							<div class="hivebotReason fabMuted">{{:hivebot.cover_problem || 'It has to be unlocked before anybody can open it and reach the power cell.'}}</div>
+							{{if hivebot.has_interface}}
+								<h3>AI Link</h3>
+								<div class="fabButtons">{{:~link(hivebot.is_link_cut ? 'Restore Link' : 'Cut Link', hivebot.is_link_cut ? 'link' : 'scissors', {'ai_link' : hivebot.id})}}</div>
+								<div class="hivebotReason fabMuted">{{:hivebot.link_text}}</div>
+							{{/if}}
 							<h3>Autonomy</h3>
 							{{if hivebot.autonomous}}
 								{{if hivebot.can_reclaim}}
