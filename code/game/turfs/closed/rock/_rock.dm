@@ -110,6 +110,14 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 	artifact_find = new_artifact
 	GLOBL.artifact_spawning_turfs.Add(src)
 
+// Leaves a boulder behind, which takes any artifact that's inside of us.
+/turf/closed/rock/proc/create_boulder()
+	geologic_data?.UpdateNearbyArtifactInfo(src)
+	var/obj/structure/boulder/boulder = new /obj/structure/boulder(src)
+	boulder.geological_data = geologic_data
+	boulder.artifact_find = artifact_find
+	artifact_find = null // Otherwise it'd be deleted along with us.
+
 /turf/closed/rock/proc/drop_ore()
 	if(isnull(ore))
 		return

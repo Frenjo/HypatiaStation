@@ -48,11 +48,13 @@
 	icon_state = "boulder[rand(1, 4)]"
 	excavation_level = rand(5, 50)
 
+/obj/structure/boulder/Destroy()
+	geological_data = null // This is shared with any ore and samples that came from the same rock.
+	QDEL_NULL(artifact_find)
+	return ..()
+
 /obj/structure/boulder/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/core_sampler))
-		geological_data.artifact_distance = rand(-100, 100) / 100
-		geological_data.artifact_id = artifact_find.artifact_id
-
 		var/obj/item/core_sampler/C = I
 		C.sample_item(src, user)
 		return TRUE

@@ -54,6 +54,9 @@
 	else if(istype(item_to_sample, /obj/item/ore))
 		var/obj/item/ore/O = item_to_sample
 		geo_data = O.geologic_data
+	else if(istype(item_to_sample, /obj/structure/boulder))
+		var/obj/structure/boulder/boulder = item_to_sample
+		geo_data = boulder.geological_data
 
 	if(geo_data)
 		if(isnotnull(filled_bag))

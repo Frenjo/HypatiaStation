@@ -80,23 +80,18 @@
 
 	if(excavation_level + P.excavation_amount >= 100)
 		//if players have been excavating this turf, leave some rocky debris behind
-		var/obj/structure/boulder/B
 		if(isnull(artifact_find))
 			if(prob(15))
 				//empty boulder
-				B = new /obj/structure/boulder(src)
+				create_boulder()
 		else if(!artifact_find.is_sturdy)
 			if(excavation_level > 0 || prob(15))
 				//boulder with an artifact inside
-				B = new /obj/structure/boulder(src)
-				B.artifact_find = artifact_find
+				create_boulder()
 			else
 				artifact_debris(1)
 
-		if(isnotnull(B))
-			get_drilled(FALSE)
-		else
-			get_drilled(TRUE)
+		get_drilled(TRUE)
 		return TRUE
 
 	excavation_level += P.excavation_amount
