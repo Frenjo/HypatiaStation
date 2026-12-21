@@ -8,7 +8,7 @@ GLOBAL_GLOBL_INIT(create_object_html, null)
 
 /datum/admins/proc/quick_create_object(mob/user)
 	var/list/quick_create_types = list(/obj, /obj/effect, /obj/item, /obj/item/stack, /obj/machinery, /obj/mecha, /obj/structure)
-	var/path = input("Select the path of the object you wish to create.", "Path", "/obj") in quick_create_types
+	var/path = input(user, "Select the path of the object you wish to create.", "Path", "/obj") in quick_create_types
 
 	var/quick_create_object_html = file2text('html/misc/create_object.html')
 	quick_create_object_html = replacetext(quick_create_object_html, "null /* object types */", "\"[jointext(typesof(path), ";")]\"")

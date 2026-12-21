@@ -23,7 +23,7 @@
 	target_type = /mob
 
 /decl/admin_topic/force_speech/execute(mob/user, datum/admins/admin, list/href_list, mob/M)
-	var/speech = input("What will [key_name(M)] say?.", "Force speech", "")// Don't need to sanitize, since it does that in say(), we also trust our admins.
+	var/speech = input(user, "What will [key_name(M)] say?.", "Force speech", "")// Don't need to sanitize, since it does that in say(), we also trust our admins.
 	if(!speech)	return
 	M.say(speech)
 	speech = sanitize(speech) // Nah, we don't trust them

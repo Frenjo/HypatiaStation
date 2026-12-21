@@ -13,7 +13,7 @@
 
 	if(M != usr) //we can jobban ourselves
 		if(M.client?.holder?.rights & R_BAN) //they can ban too. So we can't ban them
-			alert("You cannot perform this action. You must be of a higher administrative rank!")
+			alert(usr, "You cannot perform this action. You must be of a higher administrative rank!")
 			return
 
 	if(!global.CTjobs)
@@ -28,7 +28,7 @@
 
 	//Banning comes first
 	if(length(new_bans))
-		switch(alert("Temporary Ban?", null, "Yes", "No", "Cancel"))
+		switch(alert(usr, "Temporary Ban?", null, "Yes", "No", "Cancel"))
 			if("Yes")
 				if(!check_rights(R_MOD, 0) && !check_rights(R_BAN))
 					return
@@ -93,7 +93,7 @@
 		var/reason = jobban_isbanned(M, ban)
 		if(!reason) //skip if it isn't jobbanned anyway
 			continue
-		if(alert("Job: '[ban]' Reason: '[reason]' Un-jobban?", "Please Confirm", "Yes", "No") != "Yes")
+		if(alert(usr, "Job: '[ban]' Reason: '[reason]' Un-jobban?", "Please Confirm", "Yes", "No") != "Yes")
 			continue
 
 		ban_unban_log_save("[key_name(usr)] unjobbanned [key_name(M)] from [ban]")

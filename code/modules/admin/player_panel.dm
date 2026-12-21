@@ -525,4 +525,4 @@
 		dat += "</body></html>"
 		SHOW_BROWSER(usr, dat, "window=roundstatus;size=400x500")
 	else
-		alert("The game hasn't started yet!")
+		alert(usr, "The game hasn't started yet!")

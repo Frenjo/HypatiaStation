@@ -465,7 +465,7 @@ var/list/admin_verbs_mod = list(
 		if(holder.fakekey)
 			holder.fakekey = null
 		else
-			var/new_key = ckeyEx(input("Enter your desired display name.", "Fake Key", key) as text|null)
+			var/new_key = ckeyEx(input(src, "Enter your desired display name.", "Fake Key", key) as text|null)
 			if(!new_key)	return
 			if(length(new_key) >= 26)
 				new_key = copytext(new_key, 1, 26)
@@ -523,7 +523,7 @@ var/list/admin_verbs_mod = list(
 
 	var/turf/epicenter = mob.loc
 	var/list/choices = list("Small Bomb", "Medium Bomb", "Big Bomb", "Custom Bomb")
-	var/choice = input("What size explosion would you like to produce?") in choices
+	var/choice = input(src, "What size explosion would you like to produce?") in choices
 	switch(choice)
 		if(null)
 			return 0
@@ -534,10 +534,10 @@ var/list/admin_verbs_mod = list(
 		if("Big Bomb")
 			explosion(epicenter, 3, 5, 7, 5)
 		if("Custom Bomb")
-			var/devastation_range = input("Devastation range (in tiles):") as num
-			var/heavy_impact_range = input("Heavy impact range (in tiles):") as num
-			var/light_impact_range = input("Light impact range (in tiles):") as num
-			var/flash_range = input("Flash range (in tiles):") as num
+			var/devastation_range = input(src, "Devastation range (in tiles):") as num
+			var/heavy_impact_range = input(src, "Heavy impact range (in tiles):") as num
+			var/light_impact_range = input(src, "Light impact range (in tiles):") as num
+			var/flash_range = input(src, "Flash range (in tiles):") as num
 			explosion(epicenter, devastation_range, heavy_impact_range, light_impact_range, flash_range)
 	message_admins("\blue [ckey] creating an admin explosion at [epicenter.loc].")
 	feedback_add_details("admin_verb","DB") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
@@ -547,7 +547,7 @@ var/list/admin_verbs_mod = list(
 	set name = "Give Spell"
 	set desc = "Gives a spell to a mob."
 
-	var/obj/effect/proc_holder/spell/S = input("Choose the spell to give to that guy", "ABRAKADABRA") as null|anything in spells
+	var/obj/effect/proc_holder/spell/S = input(src, "Choose the spell to give to that guy", "ABRAKADABRA") as null|anything in spells
 	if(!S) return
 	T.spell_list += new S
 	feedback_add_details("admin_verb","GS") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
@@ -559,7 +559,7 @@ var/list/admin_verbs_mod = list(
 	set name = "Give Disease"
 	set desc = "Gives a Disease to a mob."
 
-	var/datum/disease/D = input("Choose the disease to give to that guy", "ACHOO") as null | anything in GLOBL.diseases
+	var/datum/disease/D = input(src, "Choose the disease to give to that guy", "ACHOO") as null | anything in GLOBL.diseases
 	if(!D) return
 	T.contract_disease(new D, 1)
 	feedback_add_details("admin_verb","GD") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
@@ -572,7 +572,7 @@ var/list/admin_verbs_mod = list(
 	set desc = "Display a message to everyone who can hear the target"
 
 	if(O)
-		var/message = input("What do you want the message to be?", "Make Sound") as text|null
+		var/message = input(src, "What do you want the message to be?", "Make Sound") as text|null
 		if(!message)
 			return
 		for (var/mob/V in hearers(O))
@@ -619,7 +619,7 @@ var/list/admin_verbs_mod = list(
 	set name = "De-admin self"
 
 	if(holder)
-		if(alert("Confirm self-deadmin for the round? You can't re-admin yourself without someont promoting you.",,"Yes","No") == "Yes")
+		if(alert(src, "Confirm self-deadmin for the round? You can't re-admin yourself without someont promoting you.",,"Yes","No") == "Yes")
 			log_admin("[src] deadmined themself.")
 			message_admins("[src] deadmined themself.", 1)
 			deadmin()
@@ -666,34 +666,34 @@ var/list/admin_verbs_mod = list(
 	if(!ishuman(M))
 		to_chat(usr, SPAN_WARNING("You can only do this to humans!"))
 		return
-	switch(alert("Are you sure you wish to edit this mob's appearance? Skrell, Soghun, Vox and Tajaran can result in unintended consequences.",,"Yes","No"))
+	switch(alert(src, "Are you sure you wish to edit this mob's appearance? Skrell, Soghun, Vox and Tajaran can result in unintended consequences.",,"Yes","No"))
 		if("No")
 			return
-	var/new_facial = input("Please select facial hair color.", "Character Generation") as color
+	var/new_facial = input(src, "Please select facial hair color.", "Character Generation") as color
 	if(new_facial)
 		M.r_facial = hex2num(copytext(new_facial, 2, 4))
 		M.g_facial = hex2num(copytext(new_facial, 4, 6))
 		M.b_facial = hex2num(copytext(new_facial, 6, 8))
 
-	var/new_hair = input("Please select hair color.", "Character Generation") as color
+	var/new_hair = input(src, "Please select hair color.", "Character Generation") as color
 	if(new_facial)
 		M.r_hair = hex2num(copytext(new_hair, 2, 4))
 		M.g_hair = hex2num(copytext(new_hair, 4, 6))
 		M.b_hair = hex2num(copytext(new_hair, 6, 8))
 
-	var/new_eyes = input("Please select eye color.", "Character Generation") as color
+	var/new_eyes = input(src, "Please select eye color.", "Character Generation") as color
 	if(new_eyes)
 		M.r_eyes = hex2num(copytext(new_eyes, 2, 4))
 		M.g_eyes = hex2num(copytext(new_eyes, 4, 6))
 		M.b_eyes = hex2num(copytext(new_eyes, 6, 8))
 
-	var/new_skin = input("Please select body color. This is for Tajaran, Soghun, and Skrell only!", "Character Generation") as color
+	var/new_skin = input(src, "Please select body color. This is for Tajaran, Soghun, and Skrell only!", "Character Generation") as color
 	if(new_skin)
 		M.r_skin = hex2num(copytext(new_skin, 2, 4))
 		M.g_skin = hex2num(copytext(new_skin, 4, 6))
 		M.b_skin = hex2num(copytext(new_skin, 6, 8))
 
-	var/new_tone = input("Please select skin tone level: 1-220 (1=albino, 35=caucasian, 150=black, 220='very' black)", "Character Generation")  as text
+	var/new_tone = input(src, "Please select skin tone level: 1-220 (1=albino, 35=caucasian, 150=black, 220='very' black)", "Character Generation")  as text
 
 	if (new_tone)
 		M.s_tone = max(min(round(text2num(new_tone)), 220), 1)
@@ -739,7 +739,7 @@ var/list/admin_verbs_mod = list(
 		if(!length(jobs))
 			to_chat(usr, SPAN_WARNING("There are no fully staffed jobs."))
 			return
-		var/job = input("Please select job slot to free", "Free job slot") as null|anything in jobs
+		var/job = input(src, "Please select job slot to free", "Free job slot") as null|anything in jobs
 		if(job)
 			global.CTjobs.free_role(job)
 	return

@@ -26,12 +26,12 @@ var/list/forbidden_varedit_object_types = list(
 /client/proc/mod_list_add_ass() //haha
 	var/class = "text"
 	if(src.holder && src.holder.marked_datum)
-		class = input("What kind of variable?", "Variable Type") as null | anything in list(
+		class = input(src, "What kind of variable?", "Variable Type") as null | anything in list(
 			"text", "num", "type", "reference", "mob reference", "icon", "file", "list", "edit referenced object",
 			"restore to default", "marked datum ([holder.marked_datum.type])"
 		)
 	else
-		class = input("What kind of variable?", "Variable Type") as null | anything in list(
+		class = input(src, "What kind of variable?", "Variable Type") as null | anything in list(
 			"text", "num", "type", "reference", "mob reference", "icon", "file", "list", "edit referenced object", "restore to default"
 		)
 
@@ -45,25 +45,25 @@ var/list/forbidden_varedit_object_types = list(
 
 	switch(class)
 		if("text")
-			var_value = input("Enter new text:", "Text") as null | text
+			var_value = input(src, "Enter new text:", "Text") as null | text
 
 		if("num")
-			var_value = input("Enter new number:", "Num") as null | num
+			var_value = input(src, "Enter new number:", "Num") as null | num
 
 		if("type")
-			var_value = input("Enter type:", "Type") as null | anything in typesof(/obj, /mob, /area, /turf)
+			var_value = input(src, "Enter type:", "Type") as null | anything in typesof(/obj, /mob, /area, /turf)
 
 		if("reference")
-			var_value = input("Select reference:", "Reference") as null | mob | obj | turf | area in world
+			var_value = input(src, "Select reference:", "Reference") as null | mob | obj | turf | area in world
 
 		if("mob reference")
-			var_value = input("Select reference:", "Reference") as null | mob in GLOBL.mob_list
+			var_value = input(src, "Select reference:", "Reference") as null | mob in GLOBL.mob_list
 
 		if("file")
-			var_value = input("Pick file:","File") as null | file
+			var_value = input(src, "Pick file:","File") as null | file
 
 		if("icon")
-			var_value = input("Pick icon:","Icon") as null | icon
+			var_value = input(src, "Pick icon:","Icon") as null | icon
 
 		if("marked datum")
 			var_value = holder.marked_datum
@@ -76,12 +76,12 @@ var/list/forbidden_varedit_object_types = list(
 /client/proc/mod_list_add(list/L)
 	var/class = "text"
 	if(src.holder && src.holder.marked_datum)
-		class = input("What kind of variable?","Variable Type") as null | anything in list(
+		class = input(src, "What kind of variable?","Variable Type") as null | anything in list(
 			"text", "num", "type", "reference", "mob reference", "icon", "file", "list", "edit referenced object",
 			"restore to default", "marked datum ([holder.marked_datum.type])"
 		)
 	else
-		class = input("What kind of variable?","Variable Type") as null|anything in list(
+		class = input(src, "What kind of variable?","Variable Type") as null|anything in list(
 			"text", "num", "type", "reference", "mob reference", "icon", "file", "list", "edit referenced object", "restore to default"
 		)
 
@@ -95,25 +95,25 @@ var/list/forbidden_varedit_object_types = list(
 
 	switch(class)
 		if("text")
-			var_value = input("Enter new text:", "Text") as text
+			var_value = input(src, "Enter new text:", "Text") as text
 
 		if("num")
-			var_value = input("Enter new number:", "Num") as num
+			var_value = input(src, "Enter new number:", "Num") as num
 
 		if("type")
-			var_value = input("Enter type:", "Type") in typesof(/obj, /mob, /area, /turf)
+			var_value = input(src, "Enter type:", "Type") in typesof(/obj, /mob, /area, /turf)
 
 		if("reference")
-			var_value = input("Select reference:", "Reference") as mob | obj | turf | area in world
+			var_value = input(src, "Select reference:", "Reference") as mob | obj | turf | area in world
 
 		if("mob reference")
-			var_value = input("Select reference:", "Reference") as mob in GLOBL.mob_list
+			var_value = input(src, "Select reference:", "Reference") as mob in GLOBL.mob_list
 
 		if("file")
-			var_value = input("Pick file:", "File") as file
+			var_value = input(src, "Pick file:", "File") as file
 
 		if("icon")
-			var_value = input("Pick icon:", "Icon") as icon
+			var_value = input(src, "Pick icon:", "Icon") as icon
 
 		if("marked datum")
 			var_value = holder.marked_datum
@@ -121,7 +121,7 @@ var/list/forbidden_varedit_object_types = list(
 	if(!var_value)
 		return
 
-	switch(alert("Would you like to associate a var with the list entry?",, "Yes", "No"))
+	switch(alert(src, "Would you like to associate a var with the list entry?",, "Yes", "No"))
 		if("Yes")
 			L += var_value
 			L[var_value] = mod_list_add_ass() //haha
@@ -142,7 +142,7 @@ var/list/forbidden_varedit_object_types = list(
 	)
 	var/list/names = sortList(L)
 
-	var/variable = input("Which var?","Var") as null | anything in names + "(ADD VAR)"
+	var/variable = input(src, "Which var?","Var") as null | anything in names + "(ADD VAR)"
 
 	if(variable == "(ADD VAR)")
 		mod_list_add(L)
@@ -223,12 +223,12 @@ var/list/forbidden_varedit_object_types = list(
 
 	var/class = "text"
 	if(src.holder && src.holder.marked_datum)
-		class = input("What kind of variable?","Variable Type",default) as null | anything in list(
+		class = input(src, "What kind of variable?","Variable Type",default) as null | anything in list(
 			"text", "num", "type", "reference", "mob reference", "icon", "file", "list", "edit referenced object",
 			"restore to default", "marked datum ([holder.marked_datum.type])", "DELETE FROM LIST"
 		)
 	else
-		class = input("What kind of variable?","Variable Type",default) as null | anything in list(
+		class = input(src, "What kind of variable?","Variable Type",default) as null | anything in list(
 			"text", "num", "type", "reference", "mob reference", "icon", "file", "list", "edit referenced object",
 			"restore to default", "DELETE FROM LIST"
 		)
@@ -254,25 +254,25 @@ var/list/forbidden_varedit_object_types = list(
 			return
 
 		if("text")
-			L[L.Find(variable)] = input("Enter new text:", "Text") as text
+			L[L.Find(variable)] = input(src, "Enter new text:", "Text") as text
 
 		if("num")
-			L[L.Find(variable)] = input("Enter new number:", "Num") as num
+			L[L.Find(variable)] = input(src, "Enter new number:", "Num") as num
 
 		if("type")
-			L[L.Find(variable)] = input("Enter type:", "Type") in typesof(/obj, /mob, /area, /turf)
+			L[L.Find(variable)] = input(src, "Enter type:", "Type") in typesof(/obj, /mob, /area, /turf)
 
 		if("reference")
-			L[L.Find(variable)] = input("Select reference:", "Reference") as mob | obj | turf | area in world
+			L[L.Find(variable)] = input(src, "Select reference:", "Reference") as mob | obj | turf | area in world
 
 		if("mob reference")
-			L[L.Find(variable)] = input("Select reference:", "Reference") as mob in GLOBL.mob_list
+			L[L.Find(variable)] = input(src, "Select reference:", "Reference") as mob in GLOBL.mob_list
 
 		if("file")
-			L[L.Find(variable)] = input("Pick file:", "File") as file
+			L[L.Find(variable)] = input(src, "Pick file:", "File") as file
 
 		if("icon")
-			L[L.Find(variable)] = input("Pick icon:", "Icon") as icon
+			L[L.Find(variable)] = input(src, "Pick icon:", "Icon") as icon
 
 		if("marked datum")
 			L[L.Find(variable)] = holder.marked_datum
@@ -356,7 +356,7 @@ var/list/forbidden_varedit_object_types = list(
 
 		names = sortList(names)
 
-		variable = input("Which var?", "Var") as null | anything in names
+		variable = input(src, "Which var?", "Var") as null | anything in names
 		if(!variable)
 			return
 		var_value = O.vars[variable]
@@ -430,12 +430,12 @@ var/list/forbidden_varedit_object_types = list(
 				to_chat(usr, "If a direction, direction is: [dir]")
 
 		if(src.holder && src.holder.marked_datum)
-			class = input("What kind of variable?", "Variable Type", default) as null | anything in list(
+			class = input(src, "What kind of variable?", "Variable Type", default) as null | anything in list(
 				"text", "num", "type", "reference", "mob reference", "icon", "file", "list", "edit referenced object",
 				"restore to default", "marked datum ([holder.marked_datum.type])"
 			)
 		else
-			class = input("What kind of variable?", "Variable Type", default) as null | anything in list(
+			class = input(src, "What kind of variable?", "Variable Type", default) as null | anything in list(
 				"text", "num", "type", "reference", "mob reference", "icon", "file", "list", "edit referenced object", "restore to default"
 			)
 
@@ -464,18 +464,18 @@ var/list/forbidden_varedit_object_types = list(
 			return .(O.vars[variable])
 
 		if("text")
-			var/var_new = input("Enter new text:", "Text", O.vars[variable]) as null | text
+			var/var_new = input(src, "Enter new text:", "Text", O.vars[variable]) as null | text
 			if(var_new==null) return
 			O.vars[variable] = var_new
 
 		if("num")
 			if(variable == "light_range")
-				var/var_new = input("Enter new number:", "Num", O.vars[variable]) as null | num
+				var/var_new = input(src, "Enter new number:", "Num", O.vars[variable]) as null | num
 				if(var_new == null)
 					return
 				O.set_light(var_new)
 			else if(variable == "stat")
-				var/var_new = input("Enter new number:", "Num", O.vars[variable]) as null | num
+				var/var_new = input(src, "Enter new number:", "Num", O.vars[variable]) as null | num
 				if(var_new == null)
 					return
 				if(O.vars[variable] == DEAD && var_new < DEAD)//Bringing the dead back to life
@@ -486,37 +486,37 @@ var/list/forbidden_varedit_object_types = list(
 					GLOBL.dead_mob_list.Add(O)
 				O.vars[variable] = var_new
 			else
-				var/var_new = input("Enter new number:", "Num", O.vars[variable]) as null | num
+				var/var_new = input(src, "Enter new number:", "Num", O.vars[variable]) as null | num
 				if(var_new == null)
 					return
 				O.vars[variable] = var_new
 
 		if("type")
-			var/var_new = input("Enter type:", "Type", O.vars[variable]) as null | anything in typesof(/obj, /mob, /area, /turf)
+			var/var_new = input(src, "Enter type:", "Type", O.vars[variable]) as null | anything in typesof(/obj, /mob, /area, /turf)
 			if(var_new == null)
 				return
 			O.vars[variable] = var_new
 
 		if("reference")
-			var/var_new = input("Select reference:", "Reference", O.vars[variable]) as null | mob | obj | turf | area in world
+			var/var_new = input(src, "Select reference:", "Reference", O.vars[variable]) as null | mob | obj | turf | area in world
 			if(var_new == null)
 				return
 			O.vars[variable] = var_new
 
 		if("mob reference")
-			var/var_new = input("Select reference:", "Reference", O.vars[variable]) as null | mob in world
+			var/var_new = input(src, "Select reference:", "Reference", O.vars[variable]) as null | mob in world
 			if(var_new == null)
 				return
 			O.vars[variable] = var_new
 
 		if("file")
-			var/var_new = input("Pick file:", "File", O.vars[variable]) as null | file
+			var/var_new = input(src, "Pick file:", "File", O.vars[variable]) as null | file
 			if(var_new == null)
 				return
 			O.vars[variable] = var_new
 
 		if("icon")
-			var/var_new = input("Pick icon:", "Icon", O.vars[variable]) as null | icon
+			var/var_new = input(src, "Pick icon:", "Icon", O.vars[variable]) as null | icon
 			if(var_new == null)
 				return
 			O.vars[variable] = var_new

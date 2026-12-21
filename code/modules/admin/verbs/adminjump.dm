@@ -14,7 +14,7 @@
 		message_admins("[key_name_admin(usr)] jumped to [A]", 1)
 		feedback_add_details("admin_verb", "JA") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	else
-		alert("Admin jumping disabled")
+		alert(src, "Admin jumping disabled")
 
 /client/proc/jumptoturf(turf/T in world)
 	set category = PANEL_ADMIN
@@ -30,7 +30,7 @@
 		usr.forceMove(T)
 		feedback_add_details("admin_verb", "JT") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	else
-		alert("Admin jumping disabled")
+		alert(src, "Admin jumping disabled")
 	return
 
 /client/proc/jumptomob(mob/M in GLOBL.mob_list)
@@ -53,7 +53,7 @@
 			else
 				to_chat(A, "This mob is not located in the game world.")
 	else
-		alert("Admin jumping disabled")
+		alert(src, "Admin jumping disabled")
 
 /client/proc/jumptocoord(tx as num, ty as num, tz as num)
 	set category = PANEL_ADMIN
@@ -72,7 +72,7 @@
 		message_admins("[key_name_admin(usr)] jumped to coordinates [tx], [ty], [tz]")
 
 	else
-		alert("Admin jumping disabled")
+		alert(src, "Admin jumping disabled")
 
 /client/proc/jumptokey()
 	set category = PANEL_ADMIN
@@ -86,7 +86,7 @@
 		var/list/keys = list()
 		for_no_type_check(var/mob/M, GLOBL.player_list)
 			keys += M.client
-		var/client/selection = input("Please, select a player!", "Admin Jumping", null, null) as null | anything in sortKey(keys)
+		var/client/selection = input(src, "Please, select a player!", "Admin Jumping", null) as null | anything in sortKey(keys)
 		if(!selection)
 			to_chat(src, SPAN_WARNING("No keys found."))
 			return
@@ -96,7 +96,7 @@
 		usr.forceMove(M.loc)
 		feedback_add_details("admin_verb", "JK") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	else
-		alert("Admin jumping disabled")
+		alert(src, "Admin jumping disabled")
 
 /client/proc/Getmob(mob/M in GLOBL.mob_list)
 	set category = PANEL_ADMIN
@@ -113,7 +113,7 @@
 		M.forceMove(GET_TURF(usr))
 		feedback_add_details("admin_verb", "GM") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	else
-		alert("Admin jumping disabled")
+		alert(src, "Admin jumping disabled")
 
 /client/proc/Getkey()
 	set category = PANEL_ADMIN
@@ -128,7 +128,7 @@
 		var/list/keys = list()
 		for_no_type_check(var/mob/M, GLOBL.player_list)
 			keys += M.client
-		var/client/selection = input("Please, select a player!", "Admin Jumping", null, null) as null | anything in sortKey(keys)
+		var/client/selection = input(src, "Please, select a player!", "Admin Jumping", null) as null | anything in sortKey(keys)
 		if(!selection)
 			return
 
@@ -141,7 +141,7 @@
 			M.forceMove(GET_TURF(usr))
 			feedback_add_details("admin_verb", "GK") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	else
-		alert("Admin jumping disabled")
+		alert(src, "Admin jumping disabled")
 
 /client/proc/sendmob(mob/M in sortmobs())
 	set category = PANEL_ADMIN
@@ -160,4 +160,4 @@
 			log_admin("[key_name(usr)] teleported [key_name(M)] to [A]")
 			message_admins("[key_name_admin(usr)] teleported [key_name_admin(M)] to [A]", 1)
 		else
-			alert("Admin jumping disabled")
+			alert(src, "Admin jumping disabled")

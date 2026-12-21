@@ -600,7 +600,7 @@ var/global/floorIsLava = 0
 
 	if (!usr.client.holder)
 		return
-	var/confirm = alert("Restart the game world?", "Restart", "Yes", "Cancel")
+	var/confirm = alert(usr, "Restart the game world?", "Restart", "Yes", "Cancel")
 	if(confirm == "Cancel")
 		return
 	if(confirm == "Yes")
@@ -624,7 +624,7 @@ var/global/floorIsLava = 0
 
 	if(!check_rights(0))	return
 
-	var/message = input("Global message to send:", "Admin Announce", null, null)  as message
+	var/message = input(usr, "Global message to send:", "Admin Announce", null, null)  as message
 	if(message)
 		if(!check_rights(R_SERVER,0))
 			message = adminscrub(message,500)
@@ -681,7 +681,7 @@ var/global/floorIsLava = 0
 	set desc = "Start the round RIGHT NOW"
 
 	if(!global.PCticker)
-		alert("Unable to start the game as it is not set up.")
+		alert(usr, "Unable to start the game as it is not set up.")
 		return
 	if(global.PCticker.current_state == GAME_STATE_PREGAME)
 		global.PCticker.current_state = GAME_STATE_SETTING_UP
@@ -811,7 +811,7 @@ var/global/floorIsLava = 0
 	set name="Immediate Reboot"
 
 	if(!usr.client.holder)	return
-	if( alert("Reboot server?",,"Yes","No") == "No")
+	if( alert(usr, "Reboot server?",,"Yes","No") == "No")
 		return
 	to_world("\red <b>Rebooting world!</b> \blue Initiated by [usr.client.holder.fakekey ? "Admin" : usr.key]!")
 	log_admin("[key_name(usr)] initiated an immediate reboot.")
@@ -834,9 +834,9 @@ var/global/floorIsLava = 0
 			message_admins("[key_name_admin(usr)] has unprisoned [key_name_admin(M)]", 1)
 			log_admin("[key_name(usr)] has unprisoned [key_name(M)]")
 		else
-			alert("Admin jumping disabled")
+			alert(usr, "Admin jumping disabled")
 	else
-		alert("[M.name] is not prisoned.")
+		alert(usr, "[M.name] is not prisoned.")
 	feedback_add_details("admin_verb","UP") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 ////////////////////////////////////////////////////////////////////////////////////////////////ADMIN HELPER PROCS
@@ -925,7 +925,7 @@ var/global/floorIsLava = 0
 	if(length(matches) == 1)
 		chosen = matches[1]
 	else
-		chosen = input("Select an atom type", "Spawn Atom", matches[1]) as null|anything in matches
+		chosen = input(usr, "Select an atom type", "Spawn Atom", matches[1]) as null|anything in matches
 		if(!chosen)
 			return
 

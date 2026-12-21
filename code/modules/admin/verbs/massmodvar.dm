@@ -10,7 +10,7 @@
 
 	if(A && A.type)
 		if(typesof(A.type))
-			switch(input("Strict object type detection?") as null | anything in list("Strictly this type", "This type and subtypes", "Cancel"))
+			switch(input(src, "Strict object type detection?") as null | anything in list("Strictly this type", "This type and subtypes", "Cancel"))
 				if("Strictly this type")
 					method = 0
 				if("This type and subtypes")
@@ -43,7 +43,7 @@
 	var/variable = ""
 
 	if(!var_name)
-		variable = input("Which var?", "Var") as null | anything in names
+		variable = input(src, "Which var?", "Var") as null | anything in names
 	else
 		variable = var_name
 
@@ -118,7 +118,7 @@
 		if(dir)
 			to_chat(usr, "If a direction, direction is: [dir]")
 
-	var/class = input("What kind of variable?", "Variable Type", default) as null | anything in list(
+	var/class = input(src, "What kind of variable?", "Variable Type", default) as null | anything in list(
 		"text", "num", "type", "icon", "file", "edit referenced object", "restore to default"
 	)
 
@@ -166,7 +166,7 @@
 			return .(O.vars[variable])
 
 		if("text")
-			var/new_value = input("Enter new text:", "Text", O.vars[variable]) as text | null
+			var/new_value = input(src, "Enter new text:", "Text", O.vars[variable]) as text | null
 			if(new_value == null)
 				return
 			O.vars[variable] = new_value
@@ -199,7 +199,7 @@
 							A.vars[variable] = O.vars[variable]
 
 		if("num")
-			var/new_value = input("Enter new number:", "Num", O.vars[variable]) as num | null
+			var/new_value = input(src, "Enter new number:", "Num", O.vars[variable]) as num | null
 			if(new_value == null)
 				return
 
@@ -255,7 +255,7 @@
 
 		if("type")
 			var/new_value
-			new_value = input("Enter type:", "Type", O.vars[variable]) as null | anything in typesof(/obj, /mob, /area, /turf)
+			new_value = input(src, "Enter type:", "Type", O.vars[variable]) as null | anything in typesof(/obj, /mob, /area, /turf)
 			if(new_value == null)
 				return
 			O.vars[variable] = new_value
@@ -287,7 +287,7 @@
 							A.vars[variable] = O.vars[variable]
 
 		if("file")
-			var/new_value = input("Pick file:", "File", O.vars[variable]) as null | file
+			var/new_value = input(src, "Pick file:", "File", O.vars[variable]) as null | file
 			if(new_value == null)
 				return
 			O.vars[variable] = new_value
@@ -320,7 +320,7 @@
 							A.vars[variable] = O.vars[variable]
 
 		if("icon")
-			var/new_value = input("Pick icon:", "Icon", O.vars[variable]) as null | icon
+			var/new_value = input(src, "Pick icon:", "Icon", O.vars[variable]) as null | icon
 			if(new_value == null)
 				return
 			O.vars[variable] = new_value
