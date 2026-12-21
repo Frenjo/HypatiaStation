@@ -1,0 +1,155 @@
+/*
+ * Basic Hivebot Model
+ *
+ * Every other hivebot model is a subtype of this one.
+ */
+/obj/item/robot_model/hivebot
+	name = "basic hivebot model"
+	display_name = "Basic"
+
+	model_icon = "standard"
+
+	basic_modules = list(
+		/obj/item/flash,
+		/obj/item/melee/baton/loaded,
+		/obj/item/fire_extinguisher
+	)
+	emag_modules = list()
+
+	sprite_path = 'icons/mob/silicon/hivebot.dmi'
+	sprites = list("Default" = "basic")
+	model_select_sprite = "basic"
+
+	// Every model has these too, so that any hivebot can gather materials and lay conduit.
+	var/static/list/gathering_modules = list(
+		/obj/item/pickaxe/drill/robot,
+		/obj/item/bag/ore,
+		/obj/item/bag/sheetsnatcher/robot,
+		/obj/item/hivebot_conduit_layer
+	)
+
+/obj/item/robot_model/hivebot/New()
+	. = ..()
+	for(var/path in gathering_modules)
+		modules.Add(new path(src))
+
+/obj/item/robot_model/hivebot/add_languages(mob/living/silicon/robot/robby)
+	. = ..()
+	robby.remove_language(/decl/language/binary)
+	robby.remove_language(/decl/language/binary/drone)
+	robby.add_language(/decl/language/binary/trinary)
+
+/obj/item/robot_model/hivebot/on_move(mob/living/silicon/robot/robby)
+	. = ..()
+	pick_up_ore(robby)
+
+/*
+ * Unformatted Hivebot Model
+ *
+ * New and reset hivebots have this until they pick a model.
+ */
+/obj/item/robot_model/hivebot/unformatted
+	name = "unformatted hivebot model"
+	display_name = "Unformatted"
+
+	model_icon = "nomod"
+
+	basic_modules = list(
+		/obj/item/flash,
+		/obj/item/fire_extinguisher
+	)
+
+/*
+ * Engineering Hivebot Model
+ */
+/obj/item/robot_model/hivebot/engineering
+	name = "engineering hivebot model"
+	display_name = "Engineering"
+
+	model_icon = "engineering"
+
+	basic_modules = list(
+		/obj/item/flash,
+		/obj/item/fire_extinguisher,
+		/obj/item/robot_module/sight/meson,
+		/obj/item/welding_torch/industrial,
+		/obj/item/screwdriver,
+		/obj/item/wrench,
+		/obj/item/crowbar,
+		/obj/item/wirecutters,
+		/obj/item/multitool,
+		/obj/item/t_scanner,
+		/obj/item/gas_analyser,
+		/obj/item/hivebot_builder
+	)
+
+	sprites = list("Default" = "engineering")
+	model_select_sprite = "engineering"
+
+	var/list/stack_types = list(
+		/obj/item/stack/sheet/steel/cyborg,
+		/obj/item/stack/sheet/glass/reinforced/cyborg,
+		/obj/item/stack/cable_coil
+	)
+
+/obj/item/robot_model/hivebot/engineering/New()
+	. = ..()
+	for(var/path in stack_types)
+		modules.Add(new path(src, 50))
+
+/obj/item/robot_model/hivebot/engineering/respawn_consumable(mob/living/silicon/robot/robby)
+	. = ..()
+	for(var/path in stack_types)
+		refill_stack(path, 50)
+
+/*
+ * Security Hivebot Model
+ *
+ * Recovering Defence lets hivebots pick this.
+ */
+/obj/item/robot_model/hivebot/security
+	name = "security hivebot model"
+	display_name = "Security"
+
+	model_icon = "security"
+
+	basic_modules = list(
+		/obj/item/flash,
+		/obj/item/fire_extinguisher/mini,
+		/obj/item/handcuffs/robot,
+		/obj/item/melee/baton/loaded,
+		/obj/item/gun/energy/taser/robot,
+		/obj/item/crowbar
+	)
+
+	sprites = list("Default" = "security")
+	model_select_sprite = "security"
+
+	can_be_pushed = FALSE
+
+/*
+ * Janitor Hivebot Model
+ *
+ * Recovering Sanitation lets hivebots pick this.
+ */
+/obj/item/robot_model/hivebot/janitor
+	name = "janitor hivebot model"
+	display_name = "Janitor"
+
+	model_icon = "janitorial"
+
+	basic_modules = list(
+		/obj/item/flash,
+		/obj/item/fire_extinguisher/mini,
+		/obj/item/soap/nanotrasen,
+		/obj/item/bag/trash,
+		/obj/item/mop,
+		/obj/item/lightreplacer
+	)
+
+	sprites = list("Default" = "janitor")
+	model_select_sprite = "janitor"
+
+/obj/item/robot_model/hivebot/janitor/on_move(mob/living/silicon/robot/robby)
+	. = ..()
+	clean_floor(robby)
