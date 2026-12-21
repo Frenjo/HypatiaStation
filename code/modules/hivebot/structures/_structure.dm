@@ -178,22 +178,15 @@
 		if(health >= max_health)
 			to_chat(user, SPAN_WARNING("Nothing to fix here!"))
 			return TRUE
-		var/obj/item/welding_torch/welder = tool
-		if(!welder.remove_fuel(0, user))
-			FEEDBACK_NOT_ENOUGH_WELDING_FUEL(user)
-			return TRUE
-		health = min(health + 30, max_health)
-		add_fingerprint(user)
-		visible_message(SPAN_NOTICE("[user] has fixed some of the damage to \the [src]!"))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, others_message = SPAN_NOTICE("[user] has fixed some of the damage to \the [src]!")))
+			health = min(health + 30, max_health)
+			add_fingerprint(user)
 		return TRUE
 
 	if(iswrench(tool))
-		user.visible_message(
-			SPAN_NOTICE("[user] starts to take down \the [src]."),
-			SPAN_NOTICE("You start to take down \the [src].")
-		)
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-		if(do_after(user, 10 SECONDS, src) && !GC_DESTROYED(src))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, 10 SECONDS, SPAN_NOTICE("You start to take down \the [src]."), SPAN_NOTICE("[user] starts to take down \the [src].")))
 			user.visible_message(
 				SPAN_NOTICE("[user] packs \the [src] into its kit."),
 				SPAN_NOTICE("You pack \the [src] into its kit.")

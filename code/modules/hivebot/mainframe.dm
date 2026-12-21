@@ -132,17 +132,13 @@
 			to_chat(user, SPAN_WARNING("Nothing to fix here!"))
 			return TRUE
 
-		var/obj/item/welding_torch/welder = tool
-		if(!welder.remove_fuel(0, user))
-			FEEDBACK_NOT_ENOUGH_WELDING_FUEL(user)
-			return TRUE
-
-		if(getBruteLoss())
-			heal_organ_damage(30, 0)
-		else // We don't have any wiring to replace, so burns are fixed in the same way.
-			heal_organ_damage(0, 30)
-		add_fingerprint(user)
-		visible_message(SPAN_NOTICE("[user] has fixed some of the damage to \the [src]!"))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, others_message = SPAN_NOTICE("[user] has fixed some of the damage to \the [src]!")))
+			if(getBruteLoss())
+				heal_organ_damage(30, 0)
+			else // We don't have any wiring to replace, so burns are fixed in the same way.
+				heal_organ_damage(0, 30)
+			add_fingerprint(user)
 		return TRUE
 
 	return ..()
