@@ -203,12 +203,10 @@
 /mob/living/silicon/hivebot_mainframe/proc/get_kit_ui_data(decl/hivebot_blueprint/blueprint)
 	RETURN_TYPE(/alist)
 
-	var/can_make = hivebot_hive.can_make_structure(blueprint)
 	return alist(
 		"type" = "[blueprint.type]",
 		"cost" = get_cost_ui_data(blueprint.kit_cost),
-		"available" = can_make && hivebot_hive.has_materials(blueprint.kit_cost),
-		"reason" = can_make ? null : "Recover [blueprint.required_system::name] first."
+		"available" = hivebot_hive.can_make_structure(blueprint) && hivebot_hive.has_materials(blueprint.kit_cost)
 	)
 
 /mob/living/silicon/hivebot_mainframe/proc/get_cost_ui_data(alist/cost)

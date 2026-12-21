@@ -361,7 +361,7 @@
 	if(isnotnull(cell))
 		. += list(get_hivebot_bar("Power cell", cell.percent()))
 	else if(isnotnull(cell_type))
-		. += list(get_hivebot_bar("Power cell", 0, "No Power Cell"))
+		. += list(get_hivebot_bar("Power cell", 0, "None"))
 
 /obj/machinery/hivebot/proc/get_part_ui_data()
 	RETURN_TYPE(/list)

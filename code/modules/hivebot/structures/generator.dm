@@ -102,7 +102,7 @@
 	var/output = get_output()
 	. += list(
 		get_hivebot_bar("Output", output / power_gen * 100, get_kilowatt_text(output), "of [get_kilowatt_text(power_gen)]", "good"),
-		get_fuel_bar("Fuel", is_working() ? null : get_ui_status())
+		get_fuel_bar("Fuel", is_working() && output ? null : "") // Without any text it shows a percentage.
 	)
 
 // Returns the data for a bar which shows our fuel, and how long it'll last unless it's given some other text.

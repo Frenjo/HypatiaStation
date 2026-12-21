@@ -159,8 +159,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 									<div class="fabButtons">{{:~link('Cancel', 'cancel', {'cancel_hivebot' : structure.id})}}</div>
 								{{else}}
 									{{for structure.fabricator.cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
-									<div class="fabButtons">{{:~link('Build Hivebot', 'gear', {'build_hivebot' : structure.id}, structure.fabricator.problem ? 'disabled' : null)}}</div>
-									{{if structure.fabricator.problem}}<div class="hivebotReason fabMuted">{{:structure.fabricator.problem}}</div>{{/if}}
+									<div class="fabButtons">{{:~link('Build Hivebot', 'gear', {'build_hivebot' : structure.id}, structure.fabricator.available ? null : 'disabled')}}</div>
 								{{/if}}
 							{{/if}}
 							{{if structure.channels}}
@@ -175,7 +174,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 												{{:~link(button, 'cancel', {'drop_channel' : name})}}
 											{{/if}}
 										</div>
-										<span class="fabMuted">{{:status || ''}}</span>
+										<span class="fabMuted">{{:text || ''}}</span>
 									</div>
 								{{/for}}
 							{{/if}}
@@ -192,7 +191,6 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 							<h3>{{:structure.built ? 'Build Another' : 'Cost'}}</h3>
 							{{for structure.kit.cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
 							<div class="fabButtons">{{:~link('Make Kit', 'suitcase', {'make_kit' : structure.kit.type}, structure.kit.available ? null : 'disabled')}}</div>
-							{{if structure.kit.reason}}<div class="hivebotReason fabMuted">{{:structure.kit.reason}}</div>{{/if}}
 						{{/if}}
 					</div>
 				</div>
