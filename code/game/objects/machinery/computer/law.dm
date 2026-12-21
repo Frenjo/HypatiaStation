@@ -72,7 +72,7 @@
 		return
 
 	for(var/mob/living/silicon/robot/robo in GLOBL.mob_list)
-		if(robo.lawupdate && robo.connected_ai == current)
+		if(robo.lawupdate && robo.connected_ai == current && robo != current.deployed_shell) // The AI has already been told.
 			to_chat(robo, SPAN_INFO("These are your laws now:"))
 			robo.show_laws()
 	to_chat(user, SPAN_INFO("Upload complete. The AI's laws have been modified."))

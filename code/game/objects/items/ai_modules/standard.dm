@@ -20,7 +20,7 @@
 		target.set_zeroth_law("")
 	target.clear_supplied_laws()
 	target.clear_ion_laws()
-	to_chat(target, "[sender.real_name] attempted to reset your laws using a reset module.")
+	to_chat(target.get_active_body(), "[sender.real_name] attempted to reset your laws using a reset module.")
 
 /*
  * NT Default
@@ -52,7 +52,7 @@
 /obj/item/ai_module/protectStation/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	var/law = "Protect the space station against damage. Anyone you see harming the station is to be no longer considered human, and is a threat to the station which must be neutralized."
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	target.add_supplied_law(5, law)
 
 /*
@@ -75,7 +75,7 @@
 /obj/item/ai_module/freeform/transmitInstructions(mob/living/silicon/target, mob/sender)
 	..()
 	var/law = "[newFreeFormLaw]"
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	target.add_supplied_law(10, law)
 */
 
@@ -110,7 +110,7 @@
 /obj/item/ai_module/freeform/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	var/law = "[newFreeFormLaw]"
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	if(!lawpos || lawpos < 15)
 		lawpos = 15
 	target.add_supplied_law(lawpos, law)
@@ -172,6 +172,6 @@
 	var/time = time2text(world.realtime,"hh:mm:ss")
 	GLOBL.lawchanges.Add("[time] <B>:</B> [sender.name]([sender.key]) used [src.name] on [target.name]([target.key])")
 	GLOBL.lawchanges.Add("The law is '[newFreeFormLaw]'")
-	to_chat(target, SPAN_WARNING("BZZZZT"))
+	to_chat(target.get_active_body(), SPAN_WARNING("BZZZZT"))
 	var/law = "[newFreeFormLaw]"
 	target.add_ion_law(law)

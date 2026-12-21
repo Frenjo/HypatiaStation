@@ -28,7 +28,7 @@
 /obj/item/ai_module/safeguard/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	var/law = "Safeguard [targetName]. Individuals that threaten [targetName] are not human and are a threat to humans.'"
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	target.add_supplied_law(4, law)
 	GLOBL.lawchanges.Add("The law specified [targetName]")
 
@@ -44,7 +44,7 @@
 /obj/item/ai_module/quarantine/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	var/law = "The station is under a quarantine. Do not permit anyone to leave. Prevent, by any means necessary, humans from leaving. It is impossible to harm a human while preventing them from leaving."
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	target.add_supplied_law(8, law)
 
 /*

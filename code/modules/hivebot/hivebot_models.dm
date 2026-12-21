@@ -80,7 +80,7 @@
 		/obj/item/multitool,
 		/obj/item/t_scanner,
 		/obj/item/gas_analyser,
-		/obj/item/hivebot_builder
+		/obj/item/rcd/hivebot
 	)
 
 	sprites = list("Default" = "engineering")

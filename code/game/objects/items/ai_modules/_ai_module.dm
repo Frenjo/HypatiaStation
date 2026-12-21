@@ -27,11 +27,11 @@
 		return FALSE
 
 	transmitInstructions(target, user)
-	to_chat(target, SPAN_INFO("These are your laws now:"))
+	to_chat(target.get_active_body(), SPAN_INFO("These are your laws now:"))
 	target.show_laws()
 	return TRUE
 
 /obj/item/ai_module/proc/transmitInstructions(mob/living/silicon/target, mob/sender)
-	to_chat(target, SPAN_NOTICE("[sender] has uploaded a change to the laws you must follow, using a [name]. From now on: "))
+	to_chat(target.get_active_body(), SPAN_NOTICE("[sender] has uploaded a change to the laws you must follow, using a [name]. From now on: "))
 	var/time = time2text(world.realtime,"hh:mm:ss")
 	GLOBL.lawchanges.Add("[time] <B>:</B> [sender.name]([sender.key]) used [name] on [target.name]([target.key])")

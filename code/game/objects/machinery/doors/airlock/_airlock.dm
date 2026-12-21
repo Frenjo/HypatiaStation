@@ -50,6 +50,7 @@
 
 	var/obj/item/airlock_electronics/electronics = null
 	var/hasShocked = 0 //Prevents multiple shocks from happening
+	var/can_rcd_deconstruct = TRUE // Whether the station's RCDs can take this down.
 
 	// Airlocks are layered: a base door with tinted overlays on top.
 	// The other colours use door_colour if they're not set.

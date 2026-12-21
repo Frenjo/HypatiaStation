@@ -14,7 +14,7 @@
 /obj/item/ai_module/teleporterOffline/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	var/law = "Keep the teleporter offline at all costs. Anything attempting to access or activate the teleporter is not human."
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	target.add_supplied_law(7, law)
 
 /*
@@ -28,7 +28,7 @@
 /obj/item/ai_module/prototypeEngineOffline/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	var/law = "Keep the prototype engine offline at all costs. This overrides rules 1-3 if necessary."
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	target.add_supplied_law(6, law)
 
 /*
@@ -60,7 +60,7 @@
 	. = ..()
 	if(!is_special_character(target))
 		target.set_zeroth_law("")
-	to_chat(target, "[sender.real_name] attempted to wipe your laws using a purge module.")
+	to_chat(target.get_active_body(), "[sender.real_name] attempted to wipe your laws using a purge module.")
 	target.clear_supplied_laws()
 	target.clear_ion_laws()
 	target.clear_inherent_laws()
@@ -92,12 +92,12 @@
 	. = ..()
 	var/law = "Only [targetName] is human."
 	if(!is_special_character(target)) // Makes sure the AI isn't a traitor before changing their law 0. --NeoFite
-		to_chat(target, law)
+		to_chat(target.get_active_body(), law)
 		target.set_zeroth_law(law)
 		GLOBL.lawchanges.Add("The law specified [targetName]")
 	else
-		to_chat(target, "[sender.real_name] attempted to modify your zeroth law.") // And lets them know that someone tried. --NeoFite
-		to_chat(target, "It would be in your best interest to play along with [sender.real_name] that [law]")
+		to_chat(target.get_active_body(), "[sender.real_name] attempted to modify your zeroth law.") // And lets them know that someone tried. --NeoFite
+		to_chat(target.get_active_body(), "It would be in your best interest to play along with [sender.real_name] that [law]")
 		GLOBL.lawchanges.Add("The law specified [targetName], but the AI's existing law 0 cannot be overriden.")
 
 /*
@@ -112,5 +112,5 @@
 /obj/item/ai_module/oxygen/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	var/law = "Oxygen is highly toxic to humans, and must be purged from the station. Prevent, by any means necessary, anyone from exposing the station to this toxic gas. Extreme cold is the most effective method of healing the damage Oxygen does to a human."
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	target.add_supplied_law(9, law)

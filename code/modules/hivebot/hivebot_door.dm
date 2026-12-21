@@ -20,6 +20,7 @@
 	power_state = USE_POWER_OFF
 	machinery_flags = 0
 	can_short_out = FALSE
+	can_rcd_deconstruct = FALSE // Only a hivebot builder can take these down.
 
 	var/datum/hivebot_hive/hivebot_hive = null
 	var/max_health = 300

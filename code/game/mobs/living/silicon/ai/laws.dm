@@ -4,7 +4,7 @@
 	if(everyone)
 		who = world
 	else
-		who = src
+		who = get_active_body()
 		to_chat(who, "<b>Obey these laws:</b>")
 
 	laws_sanity_check()
