@@ -75,16 +75,17 @@
 	qdel(src)
 	return
 
-/obj/item/small_delivery/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/dest_tagger))
-		var/obj/item/dest_tagger/O = W
-
-		if(src.sortTag != O.currTag)
-			var/tag = uppertext(GLOBL.tagger_locations[O.currTag])
+/obj/item/small_delivery/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/dest_tagger))
+		var/obj/item/dest_tagger/tagger = I
+		if(sortTag != tagger.currTag)
+			var/tag = uppertext(GLOBL.tagger_locations[tagger.currTag])
 			to_chat(user, SPAN_INFO("*[tag]*"))
-			src.sortTag = O.currTag
+			sortTag = tagger.currTag
 			playsound(src, 'sound/machines/twobeep.ogg', 100, 1)
-	return
+		return TRUE
+
+	return ..()
 
 
 /obj/item/package_wrap

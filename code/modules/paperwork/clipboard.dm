@@ -43,18 +43,22 @@
 	add_overlay("clipboard_over")
 	return
 
-/obj/item/clipboard/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/paper) || istype(W, /obj/item/photo))
+/obj/item/clipboard/attack_by(obj/item/I, mob/user)
+	if((istype(I, /obj/item/paper) || istype(I, /obj/item/photo)) && !isrobot(user)) // Cyborgs can't let go of their modules.
 		user.drop_item()
-		W.forceMove(src)
-		if(istype(W, /obj/item/paper))
-			toppaper = W
-		to_chat(user, SPAN_NOTICE("You clip the [W] onto \the [src]."))
+		I.forceMove(src)
+		if(istype(I, /obj/item/paper))
+			toppaper = I
+		to_chat(user, SPAN_NOTICE("You clip \the [I] onto \the [src]."))
 		update_icon()
-	else if(toppaper)
-		W.handle_attack(toppaper, user)
+		return TRUE
+
+	if(isnotnull(toppaper) && !I.storage?.use_to_pickup) // Lets bags pick this up, instead of just the paper.
+		. = I.handle_attack(toppaper, user)
 		update_icon()
-	return
+		return
+
+	return ..()
 
 /obj/item/clipboard/attack_self(mob/user)
 	var/dat = "<title>Clipboard</title>"

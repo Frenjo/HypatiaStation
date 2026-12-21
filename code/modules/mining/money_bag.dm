@@ -22,18 +22,20 @@
 		dat += "[material.name] coins: [num_coins_by_material[material_type]] <A href='byond://?src=\ref[src];remove=[material_type]'>Remove one</A><br>"
 	SHOW_BROWSER(user, dat, "window=moneybag")
 
-/obj/item/moneybag/attackby(obj/item/W, mob/user)
-	. = ..()
-	if(istype(W, /obj/item/coin))
-		var/obj/item/coin/C = W
-		to_chat(user, SPAN_INFO("You add the [C.name] into the bag."))
-		usr.drop_item()
-		contents += C
-	if(istype(W, /obj/item/moneybag))
-		var/obj/item/moneybag/C = W
-		for(var/obj/O in C.contents)
-			contents += O
-		to_chat(user, SPAN_INFO("You empty the [C.name] into the bag."))
+/obj/item/moneybag/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/coin) && !isrobot(user)) // Cyborgs can't let go of their modules.
+		to_chat(user, SPAN_INFO("You add \the [I] into the bag."))
+		user.drop_item()
+		I.forceMove(src)
+		return TRUE
+
+	if(istype(I, /obj/item/moneybag))
+		for(var/obj/O in I)
+			O.forceMove(src)
+		to_chat(user, SPAN_INFO("You empty \the [I] into the bag."))
+		return TRUE
+
+	return ..()
 
 /obj/item/moneybag/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()

@@ -56,15 +56,16 @@
 	return
 
 
-/obj/item/paper_bin/attackby(obj/item/paper/i, mob/user)
-	if(!istype(i))
-		return
+/obj/item/paper_bin/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/paper) || isrobot(user)) // Cyborgs can't let go of their modules.
+		return ..()
 
 	user.drop_item()
-	i.forceMove(src)
-	to_chat(user, SPAN_NOTICE("You put [i] in [src]."))
-	papers.Add(i)
+	I.forceMove(src)
+	to_chat(user, SPAN_NOTICE("You put [I] in [src]."))
+	papers.Add(I)
 	amount++
+	return TRUE
 
 /obj/item/paper_bin/get_examine_text(mob/user)
 	. = ..()

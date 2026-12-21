@@ -52,27 +52,23 @@
 	icon = 'icons/obj/effects/decals.dmi'
 	var/sign_state = ""
 
-/obj/item/sign/attackby(obj/item/tool, mob/user)	//construction
-	if(isscrewdriver(tool) && isturf(user.loc))
-		var/direction = input(user, "In which direction?", "Select direction.") in list("North", "East", "South", "West", "Cancel")
-		if(direction == "Cancel")
-			return
+/obj/item/sign/attack_tool(obj/item/tool, mob/user)	//construction
+	if(!isscrewdriver(tool) || !isturf(user.loc))
+		return ..()
+
+	var/list/offsets = list("North" = list(0, 32), "East" = list(32, 0), "South" = list(0, -32), "West" = list(-32, 0))
+	var/direction = input(user, "In which direction?", "Select direction.") in (offsets + "Cancel")
+	if(direction == "Cancel" || GC_DESTROYED(src) || user.get_active_hand() != tool || !isturf(user.loc) || !in_range(src, user))
+		return TRUE
+
+	var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(screwdriver.do_job(tool, user, src, message = "You fasten \the [src] with your [tool]."))
 		var/obj/structure/sign/S = new(user.loc)
-		switch(direction)
-			if("North")
-				S.pixel_y = 32
-			if("East")
-				S.pixel_x = 32
-			if("South")
-				S.pixel_y = -32
-			if("West")
-				S.pixel_x = -32
-			else
-				return
+		var/list/offset = offsets[direction]
+		S.pixel_x = offset[1]
+		S.pixel_y = offset[2]
 		S.name = name
 		S.desc = desc
 		S.icon_state = sign_state
-		to_chat(user, "You fasten \the [S] with your [tool].")
 		qdel(src)
-	else
-		..()
+	return TRUE

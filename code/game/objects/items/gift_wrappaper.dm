@@ -134,40 +134,41 @@
 	icon_state = "wrap_paper"
 	var/amount = 20.0
 
-/obj/item/wrapping_paper/attackby(obj/item/W, mob/user)
-	..()
-	if(!locate(/obj/structure/table, src.loc))
-		to_chat(user, SPAN_INFO("You MUST put the paper on a table!"))
-	if(W.w_class < 4)
-		if(iswirecutter(user.l_hand) || iswirecutter(user.r_hand))
-			var/a_used = 2 ** (src.w_class - 1)
-			if(src.amount < a_used)
-				to_chat(user, SPAN_INFO("You need more paper!"))
-				return
-			else
-				if(istype(W, /obj/item/small_delivery) || istype(W, /obj/item/gift)) //No gift wrapping gifts!
-					return
+/obj/item/wrapping_paper/attack_by(obj/item/I, mob/user)
+	if(I.storage?.use_to_pickup || isrobot(user) || ..()) // Cyborgs can't let go of their modules.
+		return FALSE
 
-				src.amount -= a_used
-				user.drop_item()
-				var/obj/item/gift/G = new /obj/item/gift(src.loc)
-				G.size = W.w_class
-				G.w_class = G.size + 1
-				G.icon_state = "gift[G.size]"
-				G.gift = W
-				W.forceMove(G)
-				G.add_fingerprint(user)
-				W.add_fingerprint(user)
-				src.add_fingerprint(user)
-			if(src.amount <= 0)
-				new /obj/item/c_tube(src.loc)
-				qdel(src)
-				return
-		else
-			to_chat(user, SPAN_INFO("You need scissors!"))
-	else
+	if(!(locate(/obj/structure/table) in loc))
+		to_chat(user, SPAN_INFO("You MUST put the paper on a table!"))
+		return TRUE
+	if(I.w_class >= 4)
 		to_chat(user, SPAN_INFO("The object is FAR too large!"))
-	return
+		return TRUE
+	if(!iswirecutter(user.l_hand) && !iswirecutter(user.r_hand))
+		to_chat(user, SPAN_INFO("You need scissors!"))
+		return TRUE
+	var/amount_used = 2 ** (w_class - 1)
+	if(amount < amount_used)
+		to_chat(user, SPAN_INFO("You need more paper!"))
+		return TRUE
+	if(istype(I, /obj/item/small_delivery) || istype(I, /obj/item/gift)) //No gift wrapping gifts!
+		return TRUE
+
+	amount -= amount_used
+	user.drop_item()
+	var/obj/item/gift/G = new /obj/item/gift(loc)
+	G.size = I.w_class
+	G.w_class = G.size + 1
+	G.icon_state = "gift[G.size]"
+	G.gift = I
+	I.forceMove(G)
+	G.add_fingerprint(user)
+	I.add_fingerprint(user)
+	add_fingerprint(user)
+	if(amount <= 0)
+		new /obj/item/c_tube(loc)
+		qdel(src)
+	return TRUE
 
 /obj/item/wrapping_paper/get_examine_text(mob/user)
 	. = ..()

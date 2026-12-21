@@ -261,15 +261,15 @@
 	throw_speed = 4
 	throw_range = 20
 
-/obj/item/corncob/attackby(obj/item/W, mob/user)
-	..()
-	if(istype(W, /obj/item/circular_saw) || istype(W, /obj/item/hatchet) \
-	|| istype(W, /obj/item/kitchen/utensil/knife) || istype(W, /obj/item/kitchenknife) \
-	|| istype(W, /obj/item/kitchenknife/ritual))
-		to_chat(user, SPAN_NOTICE("You use [W] to fashion a pipe out of the corn cob!"))
+/obj/item/corncob/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/circular_saw) || istype(I, /obj/item/hatchet) \
+	|| istype(I, /obj/item/kitchen/utensil/knife) || istype(I, /obj/item/kitchenknife))
+		to_chat(user, SPAN_NOTICE("You use [I] to fashion a pipe out of the corn cob!"))
 		new /obj/item/clothing/mask/cigarette/pipe/cobpipe(user.loc)
 		qdel(src)
-		return
+		return TRUE
+
+	return ..()
 
 /*
  * SeedBag

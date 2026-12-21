@@ -12,43 +12,48 @@
 	pixel_y = rand(-5, 5)
 	pixel_x = rand(-6, 6)
 
-/obj/item/ashtray/attackby(obj/item/W as obj, mob/user as mob)
+/obj/item/ashtray/attack_by(obj/item/I, mob/user)
+	if(health < 1 || !(istype(I, /obj/item/cigbutt) || istype(I, /obj/item/clothing/mask/cigarette) || istype(I, /obj/item/match)))
+		return ..()
+
+	if(length(contents) >= max_butts)
+		to_chat(user, "This ashtray is full.")
+		return TRUE
+	user.u_equip(I)
+	I.forceMove(src)
+
+	if(istype(I, /obj/item/clothing/mask/cigarette))
+		var/obj/item/clothing/mask/cigarette/cig = I
+		if(cig.lit == 1)
+			visible_message("[user] crushes [cig] in [src], putting it out.")
+			STOP_PROCESSING(PCobj, cig)
+			var/obj/item/butt = new cig.type_butt(src)
+			cig.transfer_fingerprints_to(butt)
+			qdel(cig)
+		else if(cig.lit == 0)
+			to_chat(user, "You place [cig] in [src] without even smoking it. Why would you do that?")
+
+	visible_message("[user] places [I] in [src].")
+	user.update_inv_l_hand()
+	user.update_inv_r_hand()
+	add_fingerprint(user)
+	if(length(contents) == max_butts)
+		icon_state = icon_full
+		desc = empty_desc + " It's stuffed full."
+	else if(length(contents) > max_butts / 2)
+		icon_state = icon_half
+		desc = empty_desc + " It's half-filled."
+	return TRUE
+
+/obj/item/ashtray/attack_weapon(obj/item/W, mob/user)
 	if(health < 1)
+		return FALSE
+	. = ..()
+	if(!.)
 		return
-	if(istype(W, /obj/item/cigbutt) || istype(W, /obj/item/clothing/mask/cigarette) || istype(W, /obj/item/match))
-		if(contents.len >= max_butts)
-			to_chat(user, "This ashtray is full.")
-			return
-		user.u_equip(W)
-		W.forceMove(src)
-
-		if(istype(W, /obj/item/clothing/mask/cigarette))
-			var/obj/item/clothing/mask/cigarette/cig = W
-			if(cig.lit == 1)
-				src.visible_message("[user] crushes [cig] in [src], putting it out.")
-				STOP_PROCESSING(PCobj, cig)
-				var/obj/item/butt = new cig.type_butt(src)
-				cig.transfer_fingerprints_to(butt)
-				qdel(cig)
-			else if(cig.lit == 0)
-				to_chat(user, "You place [cig] in [src] without even smoking it. Why would you do that?")
-
-		src.visible_message("[user] places [W] in [src].")
-		user.update_inv_l_hand()
-		user.update_inv_r_hand()
-		add_fingerprint(user)
-		if(contents.len == max_butts)
-			icon_state = icon_full
-			desc = empty_desc + " It's stuffed full."
-		else if(contents.len > max_butts / 2)
-			icon_state = icon_half
-			desc = empty_desc + " It's half-filled."
-	else
-		health = max(0, health - W.force)
-		to_chat(user, "You hit [src] with [W].")
-		if(health < 1)
-			die()
-	return
+	health = max(0, health - W.force)
+	if(health < 1)
+		die()
 
 /obj/item/ashtray/throw_impact(atom/hit_atom)
 	if(health > 0)

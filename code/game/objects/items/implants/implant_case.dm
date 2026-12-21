@@ -29,36 +29,33 @@
 		src.icon_state = "implantcase-0"
 	return
 
-/obj/item/implantcase/attackby(obj/item/I, mob/user)
-	..()
+/obj/item/implantcase/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/reagent_holder/syringe))
-		if(!src.imp)
-			return
-		if(!src.imp.allow_reagents)
-			return
-		if(src.imp.reagents.total_volume >= src.imp.reagents.maximum_volume)
+		if(isnull(imp) || !imp.allow_reagents)
+			return TRUE
+		if(imp.reagents.total_volume >= imp.reagents.maximum_volume)
 			to_chat(user, SPAN_WARNING("[src] is full."))
 		else
 			spawn(5)
-				I.reagents.trans_to(src.imp, 5)
+				I.reagents.trans_to(imp, 5)
 				to_chat(user, SPAN_INFO("You inject 5 units of the solution. The syringe now contains [I.reagents.total_volume] units."))
-	else if(istype(I, /obj/item/implanter))
+		return TRUE
+
+	if(istype(I, /obj/item/implanter))
 		var/obj/item/implanter/implanter = I
-		if(implanter.imp)
-			if(src.imp || implanter.imp.implanted)
-				return
-			implanter.imp.forceMove(src)
-			src.imp = implanter.imp
-			implanter.imp = null
-			src.update()
-			implanter.update()
-		else
-			if(src.imp)
-				if(implanter.imp)
-					return
-				imp.forceMove(implanter)
-				implanter.imp = src.imp
-				src.imp = null
+		if(isnotnull(implanter.imp))
+			if(isnull(imp) && !implanter.imp.implanted)
+				implanter.imp.forceMove(src)
+				imp = implanter.imp
+				implanter.imp = null
 				update()
+				implanter.update()
+		else if(isnotnull(imp))
+			imp.forceMove(implanter)
+			implanter.imp = imp
+			imp = null
+			update()
 			implanter.update()
-	return
+		return TRUE
+
+	return ..()
