@@ -237,7 +237,7 @@
 				TO_FILE(debug_file, return_data)
 
 		sleep(-1)
-	return 1
+	return TRUE
 
 /dmm_suite/proc/trim_text(what as text)
 	while(length(what) && findtext(what, " ", 1, 2))

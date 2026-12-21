@@ -582,7 +582,7 @@ var/const/FINGERPRINT_COMPLETE = 6	//This is the output of the stringpercent(pri
 			new_file[2] = "Dossier [length(files) + 1]"
 			new_file[atom_reference] = data_point
 			files[main_print] = new_file
-	return 1
+	return TRUE
 /********************************
 ***END DO NOT DIRECTLY CALL ME***
 ********************************/

@@ -92,7 +92,7 @@
 			network1 = new_network
 
 	if(new_network.normal_members.Find(src))
-		return 0
+		return FALSE
 
 	new_network.normal_members.Add(src)
 
@@ -108,7 +108,7 @@
 
 /obj/machinery/atmospherics/binary/valve/proc/open()
 	if(open)
-		return 0
+		return FALSE
 
 	open = TRUE
 	update_icon()
@@ -122,11 +122,11 @@
 	else if(isnotnull(network2))
 		network2.update = TRUE
 
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/binary/valve/proc/close()
 	if(!open)
-		return 0
+		return FALSE
 
 	open = FALSE
 	update_icon()
@@ -138,7 +138,7 @@
 
 	build_network()
 
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/binary/valve/proc/normalize_dir()
 	if(dir == 3)

@@ -17,10 +17,10 @@
 
 /obj/item/assembly/infra/activate()
 	if(!..())
-		return 0 //Cooldown check
+		return FALSE //Cooldown check
 	on = !on
 	update_icon()
-	return 1
+	return TRUE
 
 /obj/item/assembly/infra/toggle_secure()
 	secured = !secured
@@ -84,14 +84,14 @@
 
 /obj/item/assembly/infra/holder_movement()
 	if(!holder)
-		return 0
+		return FALSE
 //	dir = holder.dir
 	qdel(first)
-	return 1
+	return TRUE
 
 /obj/item/assembly/infra/proc/trigger_beam()
 	if(!secured || !on || cooldown > 0)
-		return 0
+		return FALSE
 	pulse(0)
 	if(!holder)
 		visible_message("[icon2html(src, viewers(src))] *beep* *beep*")

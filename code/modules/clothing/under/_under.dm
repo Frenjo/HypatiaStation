@@ -94,10 +94,10 @@
 		return
 	if(has_sensor >= 2)
 		FEEDBACK_CONTROLS_LOCKED(usr)
-		return 0
+		return FALSE
 	if(has_sensor <= 0)
 		to_chat(usr, "This suit does not have any sensors.")
-		return 0
+		return FALSE
 
 	var/list/modes = list("Off", "Binary sensors", "Vitals tracker", "Tracking beacon")
 	var/switchMode = input(usr, "Select a sensor mode:", "Suit Sensor Mode", modes[sensor_mode + 1]) in modes

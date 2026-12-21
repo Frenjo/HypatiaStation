@@ -207,7 +207,7 @@
 
 /obj/item/mecha_equipment/medical/sleeper/proc/inject_reagent(datum/reagent/R, obj/item/mecha_equipment/medical/syringe_gun/SG)
 	if(isnull(R) || isnull(patient) || isnull(SG) || !(SG in chassis.equipment))
-		return 0
+		return FALSE
 	var/to_inject = min(R.volume, inject_amount)
 	if(to_inject && patient.reagents.get_reagent_amount(R.type) + to_inject <= inject_amount * 2)
 		occupant_message("Injecting [patient] with [to_inject] units of [R.name].")

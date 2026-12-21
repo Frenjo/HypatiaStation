@@ -35,11 +35,11 @@
 	if(!ishuman(M))
 		to_chat(user, SPAN_WARNING("[M] is not human and cannot have fingerprints."))
 		flick("forensic0", src)
-		return 0
+		return FALSE
 	if(!istype(M.dna, /datum/dna) || M.gloves)
 		to_chat(user, SPAN_INFO("No fingerprints found on [M]."))
 		flick("forensic0", src)
-		return 0
+		return FALSE
 	else
 		if(src.amount < 1)
 			to_chat(user, SPAN_INFO("Fingerprints scanned on [M]. Need more cards to print."))
@@ -95,7 +95,7 @@
 			"You hear a faint hum of electrical equipment."
 		)
 		flick("forensic0", src)
-		return 0
+		return FALSE
 
 	if(add_data(A))
 		to_chat(user, SPAN_INFO("Object already in internal memory. Consolidating data..."))
@@ -138,7 +138,7 @@
 			"You hear a faint hum of electrical equipment."
 		)
 		flick("forensic2", src)
-		return 0
+		return FALSE
 	else
 		user.visible_message(
 			"\The [user] scans \the [A] with \a [src], the air around [user.gender == MALE ? "him" : "her"] humming[prob(70) ? " gently." : "."]<br>[user.gender == MALE ? "He" : "She"] seems to perk up slightly at the readout.",
@@ -146,7 +146,7 @@
 			"You hear a faint hum of electrical equipment, and someone making a thoughtful noise."
 		)
 		flick("forensic2", src)
-		return 0
+		return FALSE
 
 /obj/item/detective_scanner/proc/add_data(atom/A)
 	//I love associative lists.
@@ -176,11 +176,11 @@
 			for(var/main_blood in A.blood_DNA)
 				if(!blood[main_blood])
 					blood[main_blood] = A.blood_DNA[blood]
-		return 1
+		return TRUE
 	var/list/sum_list[4]	//Pack it back up!
 	sum_list[1] = A.fingerprints ? A.fingerprints.Copy() : null
 	sum_list[2] = A.suit_fibers ? A.suit_fibers.Copy() : null
 	sum_list[3] = A.blood_DNA ? A.blood_DNA.Copy() : null
 	sum_list[4] = "\The [A] in \the [GET_AREA(A)]"
 	stored["\ref [A]"] = sum_list
-	return 0
+	return FALSE

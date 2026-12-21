@@ -17,7 +17,7 @@
 	var/block = c_airblock(src)
 	if(block & AIR_BLOCKED)
 		//dbg(blocked)
-		return 1
+		return TRUE
 
 	#ifdef ZLEVELS
 	for(var/d = 1, d < 64, d *= 2)
@@ -65,7 +65,7 @@
 			else
 				z.rebuild()
 
-		return 1
+		return TRUE
 
 	var/previously_open = open_directions
 	open_directions = 0
@@ -182,10 +182,10 @@
 	connections?.update_all()
 
 /turf/assume_air(datum/gas_mixture/giver) //use this for machines to adjust air
-	return 0
+	return FALSE
 
 /turf/proc/assume_gas(gas_type, moles, temp = 0)
-	return 0
+	return FALSE
 
 /turf/return_air()
 	// Create gas mixture to hold data for passing.
@@ -217,7 +217,7 @@
 	else
 		my_air.adjust_gas_temp(gas_type, moles, temp)
 
-	return 1
+	return TRUE
 
 /turf/open/remove_air(amount as num)
 	var/datum/gas_mixture/my_air = return_air()

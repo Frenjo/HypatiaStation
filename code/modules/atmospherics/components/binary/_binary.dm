@@ -72,7 +72,7 @@
 		network2 = new_network
 
 	if(new_network.normal_members.Find(src))
-		return 0
+		return FALSE
 
 	new_network.normal_members.Add(src)
 
@@ -106,7 +106,7 @@
 	if(network2 == old_network)
 		network2 = new_network
 
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/binary/return_network_air(datum/pipe_network/reference)
 	var/list/results = list()

@@ -30,7 +30,7 @@
 			mains_burst()
 
 	else
-		return 1
+		return TRUE
 
 // Splitters include themselves so that networks can expand through them to whatever is on the other side.
 /obj/machinery/atmospherics/pipe/mains_component/pipeline_expansion()
@@ -127,7 +127,7 @@
 			burst()
 
 	else
-		return 1
+		return TRUE
 
 /obj/machinery/atmospherics/mains_pipe/disconnect(obj/machinery/atmospherics/reference)
 	var/index = nodes.Find(reference)

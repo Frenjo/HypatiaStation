@@ -14,12 +14,12 @@
 
 /obj/item/assembly/timer/activate()
 	if(!..())
-		return 0 //Cooldown check
+		return FALSE //Cooldown check
 
 	timing = !timing
 
 	update_icon()
-	return 0
+	return FALSE
 
 /obj/item/assembly/timer/toggle_secure()
 	secured = !secured
@@ -33,7 +33,7 @@
 
 /obj/item/assembly/timer/proc/timer_end()
 	if(!secured)
-		return 0
+		return FALSE
 	pulse(0)
 	if(!holder)
 		visible_message("[icon2html(src, viewers(src))] *beep* *beep*", "*beep* *beep*")
@@ -64,7 +64,7 @@
 /obj/item/assembly/timer/interact(mob/user) //TODO: Have this use the wires
 	if(!secured)
 		to_chat(user, SPAN_WARNING("The [name] is unsecured!"))
-		return 0
+		return FALSE
 	var/second = time % 60
 	var/minute = (time - second) / 60
 	var/dat = "<TT><B>Timing Unit</B>\n[(timing ? "<A href='byond://?src=\ref[src];time=0'>Timing</A>" : "<A href='byond://?src=\ref[src];time=1'>Not Timing</A>")] [minute]:[second]\n<A href='byond://?src=\ref[src];tp=-30'>-</A> <A href='byond://?src=\ref[src];tp=-1'>-</A> <A href='byond://?src=\ref[src];tp=1'>+</A> <A href='byond://?src=\ref[src];tp=30'>+</A>\n</TT>"

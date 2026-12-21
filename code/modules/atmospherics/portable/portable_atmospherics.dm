@@ -47,11 +47,11 @@
 /obj/machinery/portable_atmospherics/proc/connect(obj/machinery/atmospherics/unary/portables_connector/new_port)
 	//Make sure not already connected to something else
 	if(isnotnull(connected_port) || isnull(new_port) || isnotnull(new_port.connected_device))
-		return 0
+		return FALSE
 
 	//Make sure are close enough for a valid connection
 	if(new_port.loc != loc)
-		return 0
+		return FALSE
 
 	//Perform the connection
 	connected_port = new_port
@@ -65,11 +65,11 @@
 		network.gases.Add(air_contents)
 		network.update = TRUE
 
-	return 1
+	return TRUE
 
 /obj/machinery/portable_atmospherics/proc/disconnect()
 	if(isnull(connected_port))
-		return 0
+		return FALSE
 
 	var/datum/pipe_network/network = connected_port.return_network(src)
 	if(isnotnull(network))
@@ -80,7 +80,7 @@
 	connected_port.connected_device = null
 	connected_port = null
 
-	return 1
+	return TRUE
 
 /obj/machinery/portable_atmospherics/attack_tool(obj/item/tool, mob/user)
 	if(istype(tool, /obj/item/gas_analyser))

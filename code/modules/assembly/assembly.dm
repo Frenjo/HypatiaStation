@@ -52,17 +52,17 @@
 /obj/item/assembly/process_cooldown()
 	cooldown--
 	if(cooldown <= 0)
-		return 0
+		return FALSE
 	spawn(10)
 		process_cooldown()
-	return 1
+	return TRUE
 
 /obj/item/assembly/pulsed(radio = 0)
 	if(holder && (wires & WIRE_RECEIVE))
 		activate()
 	if(radio && (wires & WIRE_RADIO_RECEIVE))
 		activate()
-	return 1
+	return TRUE
 
 /obj/item/assembly/pulse(radio = 0)
 	if(holder && (wires & WIRE_PULSE))
@@ -71,15 +71,15 @@
 		holder.process_activation(src, 0, 1)
 //	if(radio && (wires & WIRE_RADIO_PULSE))
 		//Not sure what goes here quite yet send signal?
-	return 1
+	return TRUE
 
 /obj/item/assembly/activate()
 	if(!secured || (cooldown > 0))
-		return 0
+		return FALSE
 	cooldown = 2
 	spawn(10)
 		process_cooldown()
-	return 1
+	return TRUE
 
 /obj/item/assembly/toggle_secure()
 	secured = !secured
@@ -90,8 +90,8 @@
 	holder = new/obj/item/assembly_holder(GET_TURF(src))
 	if(holder.attach(A, src, user))
 		to_chat(user, SPAN_INFO("You attach \the [A] to \the [src]!"))
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/item/assembly/attackby(obj/item/W, mob/user)
 	if(isassembly(W))
@@ -123,10 +123,10 @@
 
 /obj/item/assembly/attack_self(mob/user)
 	if(!user)
-		return 0
+		return FALSE
 	user.set_machine(src)
 	interact(user)
-	return 1
+	return TRUE
 
 /obj/item/assembly/interact(mob/user)
 	return //HTML MENU FOR WIRES GOES HERE

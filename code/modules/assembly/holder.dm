@@ -28,15 +28,15 @@
 	return
 
 /obj/item/assembly_holder/IsAssemblyHolder()
-	return 1
+	return TRUE
 
 /obj/item/assembly_holder/attach(obj/item/assembly/D, obj/item/assembly/D2, mob/user)
 	if(!D || !D2)
-		return 0
+		return FALSE
 	if(!isassembly(D) || !isassembly(D2))
-		return 0
+		return FALSE
 	if(D.secured || D2.secured)
-		return 0
+		return FALSE
 	if(user)
 		user.remove_from_mob(D)
 		user.remove_from_mob(D2)
@@ -50,13 +50,13 @@
 	update_icon()
 	usr.put_in_hands(src)
 
-	return 1
+	return TRUE
 
 /obj/item/assembly_holder/attach_special(obj/O, mob/user)
 	if(!O)
 		return
 	if(!O.IsSpecialAssembly())
-		return 0
+		return FALSE
 
 /*	if(O:Attach_Holder())
 		special_assembly = O
@@ -180,7 +180,7 @@
 	else
 		var/turf/T = GET_TURF(src)
 		if(isnull(T))
-			return 0
+			return FALSE
 		if(a_left)
 			a_left.holder = null
 			a_left.forceMove(T)
@@ -192,7 +192,7 @@
 
 /obj/item/assembly_holder/process_activation(obj/D, normal = 1, special = 1)
 	if(!D)
-		return 0
+		return FALSE
 	if(!secured)
 		visible_message("[icon2html(src, viewers(src))] *beep* *beep*", "*beep* *beep*")
 	if(normal && a_right && a_left)
@@ -205,7 +205,7 @@
 //	if(special && special_assembly)
 //		if(!special_assembly == D)
 //			special_assembly.dothings()
-	return 1
+	return TRUE
 
 
 /obj/item/assembly_holder/timer_igniter

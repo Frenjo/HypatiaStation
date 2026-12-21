@@ -10,7 +10,7 @@
 
 /obj/mecha/working/Exit(atom/movable/O)
 	if(isnotnull(O) && (O in cargo))
-		return 0
+		return FALSE
 	return ..()
 
 /obj/mecha/working/get_ui_data()

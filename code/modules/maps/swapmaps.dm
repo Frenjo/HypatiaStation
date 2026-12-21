@@ -399,7 +399,7 @@
 
 /swapmap/proc/Save()
 	if(id == src)
-		return 0
+		return FALSE
 	var/savefile/S = mode ? (new) : new("map_[id].sav")
 	S << src
 	while(locked)
@@ -407,7 +407,7 @@
 	if(mode)
 		fdel("map_[id].txt")
 		S.ExportText("/", "map_[id].txt")
-	return 1
+	return TRUE
 
 // this will not delete existing savefiles for this map
 /swapmap/proc/SetID(newid)
@@ -431,7 +431,7 @@
 	for_no_type_check(var/turf/T, AllTurfs())
 		for(var/mob/M in T)
 			if(M.key)
-				return 1
+				return TRUE
 
 /*
 	Build procs: Take 2 turfs as corners, plus an item type.
@@ -616,7 +616,7 @@ var/swapmaps_byname
 	if(!M)
 		return	// return silently from an error
 	M.Unload()
-	return 1
+	return TRUE
 
 /proc/SwapMaps_DeleteFile(id)
 	fdel("map_[id].sav")
@@ -676,7 +676,7 @@ var/swapmaps_byname
 	while(M.locked)
 		sleep(1)
 	qdel(M)
-	return 1
+	return TRUE
 
 /proc/SwapMaps_SaveChunk(chunk_id, turf/corner1, turf/corner2)
 	if(!corner1 || !corner2)
@@ -700,7 +700,7 @@ var/swapmaps_byname
 	while(M.locked)
 		sleep(1)
 	qdel(M)
-	return 1
+	return TRUE
 
 /proc/SwapMaps_GetSize(id)
 	var/savefile/S

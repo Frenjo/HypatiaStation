@@ -55,7 +55,7 @@ var/savefile/Banlist
 
 /proc/UpdateTime() //No idea why i made this a proc.
 	CMinutes = (world.realtime / 10) / 60
-	return 1
+	return TRUE
 
 /hook/startup/proc/load_bans()
 	. = LoadBans()
@@ -94,7 +94,7 @@ var/savefile/Banlist
 		if(CMinutes >= Banlist["minutes"])
 			RemoveBan(A)
 
-	return 1
+	return TRUE
 
 /proc/AddBan(ckey, computerid, reason, bannedby, temp, minutes, address)
 	var/bantimestamp
@@ -106,7 +106,7 @@ var/savefile/Banlist
 	Banlist.cd = "/base"
 	if(Banlist.dir.Find("[ckey][computerid]"))
 		to_chat(usr, SPAN_WARNING("Ban already exists."))
-		return 0
+		return FALSE
 	else
 		Banlist.dir.Add("[ckey][computerid]")
 		Banlist.cd = "/base/[ckey][computerid]"
@@ -118,7 +118,7 @@ var/savefile/Banlist
 		Banlist["temp"] << temp
 		if(temp)
 			Banlist["minutes"] << bantimestamp
-	return 1
+	return TRUE
 
 /proc/RemoveBan(foldername)
 	var/key
@@ -130,7 +130,7 @@ var/savefile/Banlist
 	Banlist.cd = "/base"
 
 	if(!Banlist.dir.Remove(foldername))
-		return 0
+		return FALSE
 
 	if(!usr)
 		log_admin("Ban Expired: [key]")
@@ -148,7 +148,7 @@ var/savefile/Banlist
 			Banlist.dir.Remove(A)
 			continue
 
-	return 1
+	return TRUE
 
 /proc/GetExp(minutes as num)
 	UpdateTime()

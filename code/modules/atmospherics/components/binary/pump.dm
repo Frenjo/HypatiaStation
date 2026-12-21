@@ -95,7 +95,7 @@ Thus, the two variables affect pump operation are set in New():
 
 /obj/machinery/atmospherics/binary/pump/proc/broadcast_status()
 	if(isnull(radio_connection))
-		return 0
+		return FALSE
 
 	var/datum/signal/signal = new /datum/signal()
 	signal.transmission_method = TRANSMISSION_RADIO
@@ -109,7 +109,7 @@ Thus, the two variables affect pump operation are set in New():
 	)
 
 	radio_connection.post_signal(src, signal, filter = RADIO_ATMOSIA)
-	return 1
+	return TRUE
 
 	// Commented this out due to NanoUI port. -Frenjo
 	/*interact(mob/user as mob)

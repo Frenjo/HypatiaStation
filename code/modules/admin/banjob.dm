@@ -110,5 +110,5 @@ DEBUG
 		if( findtext(jobban_keylist[i], "[X]") )
 			jobban_keylist.Remove(jobban_keylist[i])
 			jobban_savebanfile()
-			return 1
-	return 0
+			return TRUE
+	return FALSE

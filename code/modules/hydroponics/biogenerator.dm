@@ -159,7 +159,7 @@
 /obj/machinery/biogenerator/proc/create_product(item, cost)
 	if(cost > points)
 		menustat = "nopoints"
-		return 0
+		return FALSE
 	processing = 1
 	update_icon()
 	updateUsrDialog()
@@ -209,7 +209,7 @@
 	processing = 0
 	menustat = "complete"
 	update_icon()
-	return 1
+	return TRUE
 
 /obj/machinery/biogenerator/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()

@@ -35,7 +35,7 @@ GLOBAL_GLOBL_INIT(intercom_range_display_status, 0)
 	icon_state = "yellow"
 
 /obj/effect/debugging/marker/Move()
-	return 0
+	return FALSE
 
 /client/proc/do_not_use_these()
 	set category = PANEL_MAPPING
@@ -66,7 +66,7 @@ GLOBAL_GLOBL_INIT(intercom_range_display_status, 0)
 
 	if(!global.CTmaster)
 		alert(usr, "Master_controller not found.", "Sec Camera Report")
-		return 0
+		return FALSE
 
 	var/list/obj/machinery/camera/CL = list()
 

@@ -10,7 +10,7 @@
 
 /obj/item/assembly/igniter/activate()
 	if(!..())
-		return 0 //Cooldown check
+		return FALSE //Cooldown check
 
 	if(holder && istype(holder.loc, /obj/item/grenade/chemical))
 		var/obj/item/grenade/chemical/grenade = holder.loc
@@ -26,7 +26,7 @@
 
 		make_sparks(3, TRUE, src)
 
-	return 1
+	return TRUE
 
 /obj/item/assembly/igniter/attack_self(mob/user)
 	activate()

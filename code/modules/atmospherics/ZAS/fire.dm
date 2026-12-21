@@ -20,12 +20,12 @@ Attach to transfer valve and open. BOOM.
 
 /turf/open/hotspot_expose(exposed_temperature, exposed_volume, soh)
 	if(fire_protection > world.time - 300)
-		return 0
+		return FALSE
 	if(locate(/obj/effect/fire) in src)
-		return 1
+		return TRUE
 	var/datum/gas_mixture/air_contents = return_air()
 	if(!air_contents || exposed_temperature < PLASMA_MINIMUM_BURN_TEMPERATURE)
-		return 0
+		return FALSE
 
 	var/igniting = 0
 	var/obj/effect/decal/cleanable/liquid_fuel/liquid = locate() in src
@@ -66,20 +66,20 @@ Attach to transfer valve and open. BOOM.
 			fire_tiles.Remove(T)
 
 /turf/proc/create_fire(fl)
-	return 0
+	return FALSE
 
 /turf/open/create_fire(fl)
 	if(fire)
 		fire.firelevel = max(fl, fire.firelevel)
-		return 1
+		return TRUE
 
 	if(!zone)
-		return 1
+		return TRUE
 
 	fire = new(src, fl)
 	zone.fire_tiles |= src
 	global.PCair.active_fire_zones |= zone
-	return 0
+	return FALSE
 
 /obj/effect/fire
 	//Icon for fire on turfs.
@@ -250,43 +250,43 @@ Attach to transfer valve and open. BOOM.
 		. = total_reactants * used_reactants_ratio
 
 /datum/gas_mixture/proc/check_recombustability(obj/effect/decal/cleanable/liquid_fuel/liquid)
-	. = 0
+	. = FALSE
 	var/decl/xgm_gas_data/gas_data = GET_DECL_INSTANCE(/decl/xgm_gas_data)
 	for(var/gas_type, gas_moles in gas)
 		if(gas_data.flags[gas_type] & XGM_GAS_OXIDIZER && gas_moles >= 0.1)
-			. = 1
+			. = TRUE
 			break
 
 	if(!.)
-		return 0
+		return FALSE
 
 	if(liquid)
-		return 1
+		return TRUE
 
-	. = 0
+	. = FALSE
 	for(var/gas_type, gas_moles in gas)
 		if(gas_data.flags[gas_type] & XGM_GAS_FUEL && gas_moles >= 0.1)
-			. = 1
+			. = TRUE
 			break
 
 /datum/gas_mixture/proc/check_combustability(obj/effect/decal/cleanable/liquid_fuel/liquid)
-	. = 0
+	. = FALSE
 	var/decl/xgm_gas_data/gas_data = GET_DECL_INSTANCE(/decl/xgm_gas_data)
 	for(var/gas_type, gas_moles in gas)
 		if(gas_data.flags[gas_type] & XGM_GAS_OXIDIZER && QUANTIZE(gas_moles * global.vsc.fire_consuption_rate) >= 0.1)
-			. = 1
+			. = TRUE
 			break
 
 	if(!.)
-		return 0
+		return FALSE
 
 	if(liquid)
-		return 1
+		return TRUE
 
-	. = 0
+	. = FALSE
 	for(var/gas_type, gas_moles in gas)
 		if(gas_data.flags[gas_moles] & XGM_GAS_FUEL && QUANTIZE(gas_moles * global.vsc.fire_consuption_rate) >= 0.1)
-			. = 1
+			. = TRUE
 			break
 
 /datum/gas_mixture/proc/calculate_firelevel(obj/effect/decal/cleanable/liquid_fuel/liquid, total_fuel = null, total_oxidizers = null, force = 0)

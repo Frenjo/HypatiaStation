@@ -38,7 +38,7 @@
 		to_chat(user, SPAN_WARNING("None of [src] left, oh no!"))
 		M.drop_from_inventory(src) //so icons update :[
 		qdel(src)
-		return 0
+		return FALSE
 	if(iscarbon(M))
 		var/mob/living/carbon/C = M
 		if(C == user)								//If you're eating it yourself.
@@ -53,7 +53,7 @@
 				to_chat(C, SPAN_INFO("You unwillingly chew a bit of [src]."))
 			if(fullness > (550 * (1 + C.overeatduration / 2000)))	// The more you eat - the more you can eat
 				to_chat(C, SPAN_WARNING("You cannot force any more of [src] to go down your throat."))
-				return 0
+				return FALSE
 		else
 			if(!isslime(C))		//If you're feeding it to someone else.
 				var/fullness = C.nutrition + (C.reagents.get_reagent_amount(/datum/reagent/nutriment) * 25)
@@ -63,7 +63,7 @@
 				else
 					for(var/mob/O in viewers(world.view, user))
 						O.show_message(SPAN_WARNING("[user] cannot force anymore of [src] down [C]'s throat."), 1)
-						return 0
+						return FALSE
 
 				if(!do_mob(user, C))
 					return
@@ -94,9 +94,9 @@
 					reagents.trans_to_ingest(C, reagents.total_volume)
 				bitecount++
 				On_Consume(C)
-			return 1
+			return TRUE
 
-	return 0
+	return FALSE
 
 /obj/item/reagent_holder/food/snacks/afterattack(obj/target, mob/user, proximity)
 	return
@@ -119,7 +119,7 @@
 	if(isnotnull(W.storage))
 		..() // -> item/attackby()
 	if((slices_num <= 0 || !slices_num) || !slice_path)
-		return 0
+		return FALSE
 	var/inaccurate = 0
 	if( \
 			istype(W, /obj/item/kitchenknife) || \
@@ -137,7 +137,7 @@
 		inaccurate = 1
 	else if(W.w_class <= 2 && istype(src, /obj/item/reagent_holder/food/snacks/sliceable))
 		if(!iscarbon(user))
-			return 1
+			return TRUE
 		to_chat(user, SPAN_WARNING("You slip [W] inside [src]."))
 		user.u_equip(W)
 		if((user.client && user.s_active != src))
@@ -147,7 +147,7 @@
 		contents += W
 		return
 	else
-		return 1
+		return TRUE
 	if ( \
 			!isturf(src.loc) || \
 			!(locate(/obj/structure/table) in src.loc) && \
@@ -155,7 +155,7 @@
 			!(locate(/obj/item/tray) in src.loc) \
 		)
 		to_chat(user, SPAN_WARNING("You cannot slice [src] here! You need a table or at least a tray to do it."))
-		return 1
+		return TRUE
 	var/slices_lost = 0
 
 	if(!inaccurate)

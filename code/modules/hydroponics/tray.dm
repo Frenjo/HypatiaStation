@@ -40,12 +40,12 @@
 
 /obj/machinery/hydroponics/CanPass(atom/movable/mover, turf/target, height = 0, air_group = 0)
 	if(air_group || height == 0)
-		return 1
+		return TRUE
 
 	if(istype(mover) && HAS_PASS_FLAGS(mover, PASS_FLAG_TABLE))
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 /obj/machinery/hydroponics/process()
 	if(myseed && myseed.loc != src)

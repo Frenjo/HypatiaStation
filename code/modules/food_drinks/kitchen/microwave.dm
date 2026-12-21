@@ -124,7 +124,7 @@
 	return TRUE
 
 /obj/machinery/microwave/attack_ai(mob/user)
-	return 0
+	return FALSE
 
 /obj/machinery/microwave/attack_hand(mob/user)
 	user.set_machine(src)
@@ -258,16 +258,16 @@
 /obj/machinery/microwave/proc/wzhzhzh(seconds as num)
 	for(var/i in 1 to seconds)
 		if(stat & (NOPOWER | BROKEN))
-			return 0
+			return FALSE
 		use_power(500)
 		sleep(10)
-	return 1
+	return TRUE
 
 /obj/machinery/microwave/proc/has_extra_item()
 	for(var/obj/O in contents)
 		if(!istype(O, /obj/item/reagent_holder/food) && !istype(O, /obj/item/grown))
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /obj/machinery/microwave/proc/start()
 	src.visible_message(SPAN_INFO("The microwave turns on."), SPAN_INFO("You hear a microwave."))

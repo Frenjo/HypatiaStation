@@ -68,7 +68,7 @@
 	else
 		icon_state = "circ-off"
 
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/binary/circulator/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))

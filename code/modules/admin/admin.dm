@@ -241,8 +241,8 @@ var/global/floorIsLava = 0
 	var/list/infos
 	info >> infos
 	if(!length(infos))
-		return 0
-	else return 1
+		return FALSE
+	else return TRUE
 
 
 /datum/admins/proc/show_player_info(var/key as text)
@@ -688,10 +688,10 @@ var/global/floorIsLava = 0
 		log_admin("[usr.key] has started the game.")
 		message_admins("<font color='blue'>[usr.key] has started the game.</font>")
 		feedback_add_details("admin_verb","SN") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
-		return 1
+		return TRUE
 	else
 		to_chat(usr, SPAN_WARNING("ERROR: Start Now: Game has already started."))
-		return 0
+		return FALSE
 
 /datum/admins/proc/toggleenter()
 	set category = PANEL_SERVER

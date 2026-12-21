@@ -96,7 +96,7 @@ GLOBAL_GLOBL_INIT(sent_strike_team, 0)
 
 	message_admins("\blue [key_name_admin(usr)] has spawned a CentCom strike squad.", 1)
 	log_admin("[key_name(usr)] used Spawn Death Squad.")
-	return 1
+	return TRUE
 
 /client/proc/create_death_commando(obj/spawn_location, leader_selected = 0)
 	var/mob/living/carbon/human/new_commando = new(spawn_location.loc)

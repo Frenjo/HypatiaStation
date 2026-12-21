@@ -103,8 +103,8 @@
 			SPAN_WARNING("You accidentally trigger [src]!")
 		)
 		triggered(finder, finder.hand ? "l_hand" : "r_hand")
-		return 1	//end the search!
-	return 0
+		return TRUE	//end the search!
+	return FALSE
 
 /obj/item/assembly/mousetrap/hitby(atom/movable/AM)
 	if(!armed)

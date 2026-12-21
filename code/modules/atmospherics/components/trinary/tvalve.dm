@@ -20,7 +20,7 @@
 
 /obj/machinery/atmospherics/trinary/tvalve/proc/go_to_side()
 	if(state)
-		return 0
+		return FALSE
 
 	state = 1
 	update_icon()
@@ -40,11 +40,11 @@
 	else if(isnotnull(network2))
 		network2.update = TRUE
 
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/trinary/tvalve/proc/go_straight()
 	if(!state)
-		return 0
+		return FALSE
 
 	state = 0
 	update_icon()
@@ -64,7 +64,7 @@
 	else if(isnotnull(network3))
 		network3.update = TRUE
 
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/trinary/tvalve/attack_ai(mob/user)
 	return

@@ -90,7 +90,7 @@
 		network3 = new_network
 
 	if(new_network.normal_members.Find(src))
-		return 0
+		return FALSE
 
 	new_network.normal_members.Add(src)
 
@@ -134,7 +134,7 @@
 	if(network3 == old_network)
 		network3 = new_network
 
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/trinary/return_network_air(datum/pipe_network/reference)
 	var/list/results = list()
