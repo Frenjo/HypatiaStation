@@ -16,7 +16,7 @@
 	var/reliability = 100	//Used by SOME devices to determine how reliable they are.
 	var/crit_fail = FALSE
 	var/throwforce = 1
-	var/list/attack_verb //Used in attackby() to say how something was attacked "[x] has been [z.attack_verb] by [y] with [z]"
+	var/list/attack_verb //Used in attack() to say how something was attacked "[x] has been [z.attack_verb] by [y] with [z]"
 	var/sharp = 0	// whether this object cuts
 	var/edge = 0	// whether this object is more likely to dismember
 
@@ -50,9 +50,10 @@
 		return
 	return ..()
 
-/obj/attackby(obj/item/W, mob/user)
-	storage?.handle_attackby(W, user)
-	return ..()
+/obj/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+	return isnotnull(storage) ? storage.handle_attack_by(I, user) : FALSE
 
 /obj/MouseDrop(atom/over)
 	if(isnotnull(storage) && !storage.handle_mouse_drop(usr, over))

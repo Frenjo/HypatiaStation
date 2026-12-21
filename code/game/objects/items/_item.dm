@@ -194,38 +194,44 @@
 	user.put_in_active_hand(src)
 	return
 
-// Due to storage type consolidation this should get used more now.
-// I have cleaned it up a little, but it could probably use more.  -Sayu
-/obj/item/attackby(obj/item/W, mob/user)
-	var/datum/storage/S = W.storage
-	if(isnotnull(S))
-		if(S.use_to_pickup)
-			if(S.collection_mode) //Mode is set to collect all items on a tile and we clicked on a valid one.
-				if(isturf(src.loc))
-					var/list/rejections = list()
-					var/success = 0
-					var/failure = 0
+/obj/item/attack_by(obj/item/I, mob/user)
+	if(pick_up_with(I, user))
+		return TRUE
+	return ..()
 
-					for(var/obj/item/I in src.loc)
-						if(I.type in rejections) // To limit bag spamming: any given type only complains once
-							continue
-						if(!S.can_be_inserted(I))	// Note can_be_inserted still makes noise when the answer is no
-							rejections += I.type	// therefore full bags are still a little spammy
-							failure = 1
-							continue
-						success = 1
-						S.handle_item_insertion(I, 1)	//The 1 stops the "You put the [src] into [S]" insertion message from being displayed.
-					if(success && !failure)
-						to_chat(user, SPAN_NOTICE("You put everything in [W]."))
-					else if(success)
-						to_chat(user, SPAN_NOTICE("You put some things in [W]."))
-					else
-						to_chat(user, SPAN_NOTICE("You fail to pick anything up with [W]."))
+// Tries to pick this up with a bag, or everything on the same tile if the bag is set to do that.
+// Returns TRUE if anything was picked up.
+/obj/item/proc/pick_up_with(obj/item/bag, mob/user)
+	var/datum/storage/bag_storage = bag.storage
+	if(!bag_storage?.use_to_pickup)
+		return FALSE
 
-			else if(S.can_be_inserted(src))
-				S.handle_item_insertion(src)
+	if(!bag_storage.collection_mode)
+		return bag_storage.can_be_inserted(src) && bag_storage.handle_item_insertion(src)
 
-	storage?.handle_attackby(W, user)
+	if(!isturf(loc))
+		return FALSE
+
+	var/list/rejections = list()
+	var/success = FALSE
+	var/failure = FALSE
+	for(var/obj/item/I in loc)
+		if(I.type in rejections) // To limit bag spamming: any given type only complains once.
+			continue
+		if(!bag_storage.can_be_inserted(I)) // This still makes noise when the answer is no, so full bags are still a little spammy.
+			rejections.Add(I.type)
+			failure = TRUE
+			continue
+		success = TRUE
+		bag_storage.handle_item_insertion(I, TRUE) // The TRUE stops the "You put \the [src] into [bag]" message from being shown.
+
+	if(success && !failure)
+		to_chat(user, SPAN_NOTICE("You put everything in [bag]."))
+	else if(success)
+		to_chat(user, SPAN_NOTICE("You put some things in [bag]."))
+	else
+		to_chat(user, SPAN_NOTICE("You fail to pick anything up with [bag]."))
+	return success
 
 /obj/item/proc/is_used_on(obj/O, mob/user)
 	return

@@ -61,7 +61,7 @@
 		if(O.level == 1)
 			O.hide(0)
 
-//overwrite the attackby of space to transform it to openspace if necessary
+//overwrite the attack_tool of space to transform it to openspace if necessary
 /turf/space/attack_tool(obj/item/tool, mob/user)
 	if(iscable(tool) && can_build_on && hasbelow())
 		var/turf/open/floor/open/W = ChangeTurf(/turf/open/floor/open)

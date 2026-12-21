@@ -41,14 +41,12 @@
  */
 /obj/item/proc/handle_attack(atom/thing, mob/source)
 	// I think the general order of checks in this proc will be something like...
-	// attack_tool() -> attack_by() -> old-style attackby() -> whack someone with it.
+	// attack_tool() -> attack_by() -> whack someone with it.
 	. = thing.attack_tool(src, source) // First, checks for tool attacks.
 	if(!.)
-		. = thing.attack_by(src, source) // Secondly, checks the new-style attack_by().
-	if(!.)
-		. = thing.attackby(src, source) // Thirdly, checks the old-style attackby().
+		. = thing.attack_by(src, source) // Secondly, checks for any other item interactions.
 	if(!. && (source.a_intent == INTENT_DISARM || source.a_intent == INTENT_HARM))
-		. = thing.attack_weapon(src, source) // Fourthly, checks for actual weapon attacks.
+		. = thing.attack_weapon(src, source) // Thirdly, checks for actual weapon attacks.
 
 	thing.after_attack(src, source, .) // Runs post-attack behaviour.
 
@@ -84,7 +82,7 @@
  * attack_by()
  *
  * Called as the second part of handle_attack()'s attack chain.
- * This is basically the replacement for the old attackby().
+ * Overridden on subtypes which have interactions with any other type of item.
  * Returns TRUE if the interaction was handled, FALSE if not.
  */
 /atom/proc/attack_by(obj/item/I, mob/user)
@@ -96,18 +94,9 @@
 	return FALSE
 
 /*
- * attackby()
- *
- * Called as the third part of handle_attack()'s attack chain.
- * This is deprecated and should not be used going forward as it's been replaced by attack_by()!
- */
-/atom/proc/attackby(obj/item/W, mob/user)
-	return FALSE
-
-/*
  * attack_weapon()
  *
- * Called as the fourth part of handle_attack()'s attack chain IF the attacking mob is on disarm or harm intent.
+ * Called as the third part of handle_attack()'s attack chain IF the attacking mob is on disarm or harm intent.
  * This is for actual weapon attacks, IE things that are intending to do damage.
  * Returns TRUE if the interaction was handled, FALSE if not.
  */

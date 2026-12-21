@@ -25,7 +25,7 @@
 		return ..()
 
 	if(isnotnull(hastie))
-		return I.handle_attack(hastie, user) || I.loc == hastie
+		return I.handle_attack(hastie, user)
 
 	if(istype(I, /obj/item/clothing/tie))
 		user.drop_item()

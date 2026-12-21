@@ -48,8 +48,9 @@
 			O.show_message("\blue The locker has been sliced open by [user] with an energy blade!", 1, "\red You hear metal being sliced and sparks flying.", 2)
 		return TRUE
 
-	if(locked && !I.storage?.use_to_pickup) // Bags can still pick this up while it's locked.
-		to_chat(user, SPAN_WARNING("It's locked!"))
+	if(locked)
+		if(!pick_up_with(I, user)) // Bags can still pick this up while it's locked.
+			to_chat(user, SPAN_WARNING("It's locked!"))
 		return TRUE
 
 	return ..()

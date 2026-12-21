@@ -23,13 +23,6 @@
 		return master.attack_tool(tool, user)
 	return FALSE
 
-/atom/movable/overlay/attackby(obj/item/I, mob/user)
-	SHOULD_CALL_PARENT(FALSE)
-
-	if(isnotnull(master))
-		return master.attackby(I, user)
-	return FALSE
-
 /atom/movable/overlay/attack_by(obj/item/I, mob/user)
 	SHOULD_CALL_PARENT(FALSE)
 

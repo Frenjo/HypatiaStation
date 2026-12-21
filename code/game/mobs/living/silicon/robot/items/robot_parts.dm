@@ -301,7 +301,6 @@
 	return ..()
 
 /obj/item/robot_part/head/attack_by(obj/item/I, mob/user)
-	. = ..()
 	if(istype(I, /obj/item/flash))
 		if(isnotnull(flash1) && isnotnull(flash2))
 			to_chat(user, SPAN_INFO("You have already inserted the eyes!"))

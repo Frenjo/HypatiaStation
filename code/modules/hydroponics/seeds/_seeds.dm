@@ -29,4 +29,4 @@
 			to_chat(user, "-Plant Potency: \blue [potency]")
 		return TRUE
 
-	return ..() // Fallthrough to item/attackby() so that bags can pick seeds up
+	return ..() // Fallthrough to item/attack_by() so that bags can pick seeds up
