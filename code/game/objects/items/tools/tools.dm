@@ -447,13 +447,21 @@
 	matter_amounts = /datum/design/experimental_welder::materials
 	origin_tech = /datum/design/experimental_welder::req_tech
 
-	var/last_gen = 0
+	var/last_gen = 0 // The time that fuel has been generated up to.
+	var/gen_delay = 2.5 SECONDS // How long it takes to generate a unit of fuel.
 
-/obj/item/welding_torch/experimental/proc/fuel_gen()//Proc to make the experimental welder generate fuel, optimized as fuck -Sieve
-	var/gen_amount = (world.time - last_gen) / 25
-	reagents += gen_amount
-	if(reagents > max_fuel)
-		reagents = max_fuel
+/obj/item/welding_torch/experimental/get_fuel()
+	fuel_gen()
+	return ..()
+
+// Generates the fuel for however long it's been since this was last called, so that it doesn't need to process.
+/obj/item/welding_torch/experimental/proc/fuel_gen()
+	var/gen_amount = round((world.time - last_gen) / gen_delay)
+	if(gen_amount < 1)
+		return
+
+	last_gen += gen_amount * gen_delay
+	reagents.add_reagent(/datum/reagent/fuel, min(gen_amount, max_fuel - reagents.total_volume))
 
 /*
  * Crowbar
