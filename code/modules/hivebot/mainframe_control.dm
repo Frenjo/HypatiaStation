@@ -8,6 +8,11 @@
 
 	select_shell()
 
+// The button which does the same thing.
+/datum/action/deploy_to_shell/hivebot
+	name = "Take Control"
+	button_icon_state = "hivebot_main_control"
+
 // We can also take control of a hivebot by clicking on it, or open our window by clicking on ourselves.
 /mob/living/silicon/hivebot_mainframe/UnarmedAttack(atom/A, proximity_flag)
 	if(A == src)

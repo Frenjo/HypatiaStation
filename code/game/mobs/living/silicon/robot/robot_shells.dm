@@ -7,6 +7,7 @@
 	var/is_shell = FALSE // Whether we can be remotely controlled.
 	var/shell_noun = "shell" // What our controller calls us.
 	var/mob/living/silicon/shell_controller = null // Who's currently controlling us.
+	var/datum/action/release_control/release_action = null
 
 // Returns TRUE if we're a shell which nobody's using.
 /mob/living/silicon/robot/proc/is_empty_shell()
@@ -54,7 +55,7 @@
 	lawsync()
 	updatename()
 	updateicon()
-	verbs.Add(/mob/living/silicon/robot/proc/release_control)
+	add_release_control()
 
 // Called after our controller's player has left us.
 /mob/living/silicon/robot/proc/stop_shell_control()
@@ -65,7 +66,7 @@
 	lawsync()
 	updatename()
 	updateicon()
-	verbs.Remove(/mob/living/silicon/robot/proc/release_control)
+	remove_release_control()
 
 // Cuts the link between us and whoever controls us, so that somebody else can.
 /mob/living/silicon/robot/proc/reset_shell_owner()
@@ -74,9 +75,34 @@
 	shell_controller?.return_from_shell("The connection to your [shell_noun] has been severed!")
 	set_connected_ai(null)
 
+// Lets our controller go back to their own body, with either a verb or a button.
+/mob/living/silicon/robot/proc/add_release_control()
+	verbs.Add(/mob/living/silicon/robot/proc/release_control)
+	release_action = new /datum/action/release_control(shell_controller)
+	release_action.grant(src)
+
+/mob/living/silicon/robot/proc/remove_release_control()
+	verbs.Remove(/mob/living/silicon/robot/proc/release_control)
+	QDEL_NULL(release_action)
+
 /mob/living/silicon/robot/proc/release_control()
 	set category = "Robot Commands"
 	set name = "Release Control"
 	set desc = "Stop controlling this shell and return to your own body."
 
 	shell_controller?.return_from_shell()
+
+/datum/action/release_control
+	name = "Release Control"
+	button_icon = 'icons/hud/silicon_action.dmi'
+
+/datum/action/release_control/New(mob/living/silicon/controller)
+	. = ..()
+	button_icon_state = controller.release_icon_state
+
+/datum/action/release_control/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/mob/living/silicon/robot/shell = owner
+	shell.release_control()

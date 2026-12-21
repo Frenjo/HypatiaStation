@@ -180,7 +180,7 @@
 /mob/living/silicon/robot/hivebot/proc/become_main_body(mob/living/silicon/hivebot_mainframe/mainframe)
 	shell_controller = null
 	laws = mainframe.laws // They keep whatever laws they had.
-	verbs.Remove(/mob/living/silicon/robot/proc/release_control)
+	remove_release_control()
 
 /mob/living/silicon/robot/hivebot/show_laws(everyone = FALSE)
 	if(has_ai_inside()) // It keeps its own laws.

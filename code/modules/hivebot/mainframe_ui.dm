@@ -20,6 +20,20 @@
 
 	ui_interact(src)
 
+// The button which does the same thing.
+/datum/action/open_hivebot_window
+	name = "Open Window"
+	check_flags = ACTION_CHECK_CONSCIOUS
+	button_icon = 'icons/hud/silicon_action.dmi'
+	button_icon_state = "hivebot_main"
+
+/datum/action/open_hivebot_window/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/mob/living/silicon/hivebot_mainframe/mainframe = owner
+	mainframe.ui_interact(mainframe)
+
 /mob/living/silicon/hivebot_mainframe/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
 	if(user != src) // They've taken control of a hivebot.
 		ui?.close()

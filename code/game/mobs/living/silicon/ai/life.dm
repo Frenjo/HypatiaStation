@@ -1,4 +1,6 @@
 /mob/living/silicon/ai/Life()
+	refresh_action_buttons()
+
 	if(stat == DEAD)
 		return
 

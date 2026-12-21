@@ -19,6 +19,7 @@
 	var/on_station_network = TRUE // Whether we get the station's alarms, records and shuttle times, and can use robot talk.
 
 	var/mob/living/silicon/robot/deployed_shell = null // The shell that our player is remotely controlling, if any.
+	var/release_icon_state = "ai_core" // The picture on the button which brings our player back from a shell.
 
 	var/sensor_mode = 0 //Determines the current HUD.
 

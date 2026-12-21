@@ -96,3 +96,20 @@
 	set name = "Deploy to Shell"
 
 	select_shell()
+
+// The button which does the same thing. It's red whenever we can't control any shells.
+/datum/action/deploy_to_shell
+	name = "Deploy to Shell"
+	button_icon = 'icons/hud/silicon_action.dmi'
+	button_icon_state = "ai_shell"
+
+/datum/action/deploy_to_shell/get_problem()
+	var/mob/living/silicon/controller = owner
+	return controller.get_shell_problem()
+
+/datum/action/deploy_to_shell/trigger()
+	. = ..()
+	if(!.)
+		return
+	var/mob/living/silicon/controller = owner
+	controller.select_shell()

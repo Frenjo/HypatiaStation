@@ -46,6 +46,7 @@
 	var/camera_light_on = FALSE	//Defines if the AI toggled the light on the camera it's looking through.
 	var/datum/trackable/track = null
 	var/last_announcement = ""
+	var/datum/action/deploy_to_shell/shell_action = null
 
 /mob/living/silicon/ai/New(newloc, datum/ai_laws/L, obj/item/mmi/B, safety = 0)
 	. = ..()

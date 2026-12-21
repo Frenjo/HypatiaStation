@@ -25,6 +25,7 @@
 	on_station_network = FALSE
 	factions = list("neutral", "hivebot") // The old hostile hivebots leave us alone.
 	hud_type = /datum/hud/hivebot_mainframe
+	release_icon_state = "hivebot_main_release"
 
 	var/datum/hivebot_hive/hivebot_hive = null
 	var/last_player = null // The ckey of our most recent player.
@@ -48,6 +49,9 @@
 	node.is_low_priority = TRUE
 	node.connect()
 	create_hivebot() // Every mainframe starts with one.
+	for(var/action_type in list(/datum/action/open_hivebot_window, /datum/action/deploy_to_shell/hivebot))
+		var/datum/action/action = new action_type(src)
+		action.grant(src)
 
 /mob/living/silicon/hivebot_mainframe/Destroy()
 	if(stat != DEAD)

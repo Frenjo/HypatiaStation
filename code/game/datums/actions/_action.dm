@@ -71,11 +71,17 @@
  *
  * Called when the button is clicked.
  * Overrides should call the parent first and stop if it returns FALSE.
+ * If there's a problem then the owner is told what it is.
  */
 /datum/action/proc/trigger()
 	SHOULD_CALL_PARENT(TRUE)
 
-	return is_available()
+	. = is_available()
+	if(. || isnull(owner))
+		return
+	var/problem = get_problem()
+	if(isnotnull(problem))
+		to_chat(owner, SPAN_WARNING(problem))
 
 /*
  * is_available()
@@ -93,7 +99,11 @@
 		return FALSE
 	if(HAS_ACTION_CHECK_FLAGS(src, ACTION_CHECK_LYING) && owner.lying)
 		return FALSE
-	return TRUE
+	return isnull(get_problem())
+
+// Returns the reason why this can't be used at the moment, or null if it can.
+/datum/action/proc/get_problem()
+	return null
 
 // Returns the name which is shown on the button.
 /datum/action/proc/get_button_name()

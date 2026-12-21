@@ -1,6 +1,9 @@
 /mob/living/Destroy()
 	for_no_type_check(var/datum/action/action, actions?.Copy())
-		action.remove()
+		if(action.target == src) // Nothing else is going to delete our own actions.
+			qdel(action)
+		else
+			action.remove()
 	return ..()
 
 /mob/living/Exited(atom/movable/mover)
