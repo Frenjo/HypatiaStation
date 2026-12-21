@@ -16,14 +16,12 @@
 /obj/item/robot_upgrade/jetpack/action(mob/living/silicon/robot/robby, mob/living/user)
 	if(!..())
 		return FALSE
-	if(isnotnull(robby.installed_jetpack))
+	if(isnotnull(robby.installed_jetpack()))
 		to_chat(user, SPAN_WARNING("\The [robby] already has a jetpack installed!"))
 		return FALSE
 
 	var/obj/item/robot_model/model = robby.model
 	model.modules.Add(new /obj/item/tank/jetpack/carbon_dioxide(model))
-	for(var/obj/item/tank/jetpack/carbon_dioxide/jetpack in model.modules)
-		robby.installed_jetpack = jetpack
 	robby.updateicon()
 	return TRUE
 

@@ -52,5 +52,5 @@
 		else
 			icon_state = base_icon
 
-	if(istype(model, /obj/item/robot_model/miner) && isnotnull(installed_jetpack))
+	if(istype(model, /obj/item/robot_model/miner) && isnotnull(installed_jetpack()))
 		add_overlay("jetpack-[icon_state]")

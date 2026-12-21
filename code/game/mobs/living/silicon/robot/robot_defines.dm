@@ -26,8 +26,6 @@
 	var/custom_name = ""
 	var/crisis //Admin-settable for combat module use.
 
-	var/obj/item/tank/jetpack/installed_jetpack = null // Added by the mining jetpack upgrade.
-
 	//3 Modules can be activated at any one time.
 	var/obj/item/robot_model/model = null
 	var/obj/item/module_active = null // The selected module, which is always in one of the slots.
