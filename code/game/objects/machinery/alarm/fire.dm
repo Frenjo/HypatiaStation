@@ -97,66 +97,84 @@
 		alarm()
 	..()
 
-/obj/machinery/fire_alarm/attackby(obj/item/W, mob/user)
-	add_fingerprint(user)
-
-	if(isscrewdriver(W) && buildstage == 2)
+/obj/machinery/fire_alarm/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool) && buildstage == 2)
+		add_fingerprint(user)
 		wiresexposed = !wiresexposed
 		update_icon()
-		return
+		return TRUE
 
-	if(wiresexposed)
-		switch(buildstage)
-			if(2)
-				if(ismultitool(W))
-					detecting = !detecting
-					if(detecting)
-						user.visible_message(
-							SPAN_WARNING("[user] has reconnected [src]'s detecting unit!"),
-							"You have reconnected [src]'s detecting unit."
-						)
-					else
-						user.visible_message(
-							SPAN_WARNING("[user] has disconnected [src]'s detecting unit!"),
-							"You have disconnected [src]'s detecting unit."
-						)
-			if(1)
-				if(iscable(W))
-					var/obj/item/stack/cable_coil/coil = W
-					if(coil.amount < 5)
-						to_chat(user, "You need more cable for this!")
+	if(!wiresexposed)
+		return ..()
+
+	switch(buildstage)
+		if(2)
+			if(ismultitool(tool))
+				add_fingerprint(user)
+				detecting = !detecting
+				if(detecting)
+					user.visible_message(
+						SPAN_WARNING("[user] has reconnected [src]'s detecting unit!"),
+						"You have reconnected [src]'s detecting unit."
+					)
+				else
+					user.visible_message(
+						SPAN_WARNING("[user] has disconnected [src]'s detecting unit!"),
+						"You have disconnected [src]'s detecting unit."
+					)
+				return TRUE
+
+		if(1)
+			if(iscable(tool))
+				add_fingerprint(user)
+				var/obj/item/stack/cable_coil/coil = tool
+				if(!coil.use(5))
+					to_chat(user, "You need more cable for this!")
+					return TRUE
+
+				buildstage = 2
+				to_chat(user, "You wire \the [src]!")
+				update_icon()
+				return TRUE
+
+			if(iscrowbar(tool))
+				add_fingerprint(user)
+				to_chat(user, "You pry out the circuit!")
+				playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
+				var/turf/drop_turf = GET_TURF(user)
+				spawn(20)
+					if(buildstage != 1) // Somebody could have changed it in the meantime.
 						return
-
-					coil.use(5)
-
-					buildstage = 2
-					to_chat(user, "You wire \the [src]!")
+					new /obj/item/firealarm_electronics(drop_turf)
+					buildstage = 0
 					update_icon()
+				return TRUE
 
-				else if(iscrowbar(W))
-					to_chat(user, "You pry out the circuit!")
-					playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-					spawn(20)
-						var/obj/item/firealarm_electronics/circuit = new /obj/item/firealarm_electronics()
-						circuit.forceMove(user.loc)
-						buildstage = 0
-						update_icon()
-			if(0)
-				if(istype(W, /obj/item/firealarm_electronics))
-					to_chat(user, "You insert the circuit!")
-					qdel(W)
-					buildstage = 1
-					update_icon()
+		if(0)
+			if(iswrench(tool))
+				to_chat(user, "You remove the fire alarm assembly from the wall!")
+				new /obj/item/frame/firealarm(user.loc)
+				playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
+				qdel(src)
+				return TRUE
 
-				else if(iswrench(W))
-					to_chat(user, "You remove the fire alarm assembly from the wall!")
-					var/obj/item/frame/firealarm/frame = new /obj/item/frame/firealarm()
-					frame.forceMove(user.loc)
-					playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-					qdel(src)
-		return
+	return ..()
 
-	alarm()
+/obj/machinery/fire_alarm/attack_by(obj/item/I, mob/user)
+	add_fingerprint(user)
+
+	if(!wiresexposed)
+		alarm() // Touching it with anything else sets it off, but the item can still be used as normal.
+		return ..()
+
+	if(buildstage == 0 && istype(I, /obj/item/firealarm_electronics))
+		to_chat(user, "You insert the circuit!")
+		qdel(I)
+		buildstage = 1
+		update_icon()
+		return TRUE
+
+	return ..()
 
 /obj/machinery/fire_alarm/process()
 	if(stat & (NOPOWER|BROKEN))

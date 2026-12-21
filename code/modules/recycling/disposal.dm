@@ -49,88 +49,96 @@
 	return ..()
 
 // attack by item places it in to disposal
-/obj/machinery/disposal/attackby(obj/item/I, mob/user)
-	if(stat & BROKEN || !I || !user)
-		return
+/obj/machinery/disposal/attack_tool(obj/item/tool, mob/user)
+	if(!can_put_items_in(tool, user))
+		return ..()
 
-	if(isrobot(user) && !istype(I, /obj/item/bag/trash))
-		return
-	src.add_fingerprint(user)
-	if(mode <= 0) // It's off
-		if(isscrewdriver(I))
-			if(length(contents))
-				to_chat(user, "Eject the items first!")
-				return
-			if(mode == 0) // It's off but still not unscrewed
-				mode = -1 // Set it to doubleoff l0l
-				playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-				to_chat(user, "You remove the screws around the power connection.")
-				return
-			else if(mode == -1)
-				mode = 0
-				playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-				to_chat(user, "You attach the screws around the power connection.")
-				return
-		else if(iswelder(I) && mode == -1)
-			if(length(contents))
-				to_chat(user, "Eject the items first!")
-				return
-			var/obj/item/welding_torch/W = I
-			if(W.remove_fuel(0, user))
-				playsound(src, 'sound/items/Welder2.ogg', 100, 1)
-				to_chat(user, "You start slicing the floorweld off the disposal unit.")
+	if(isscrewdriver(tool) && mode <= 0) // It's off
+		add_fingerprint(user)
+		if(length(contents))
+			to_chat(user, "Eject the items first!")
+			return TRUE
 
-				if(do_after(user, 20))
-					if(!src || !W.isOn())
-						return
-					to_chat(user, "You sliced the floorweld off the disposal unit.")
-					var/obj/structure/disposalconstruct/C = new(src.loc, /decl/disposal_fitting/bin, is_anchored = TRUE)
-					src.transfer_fingerprints_to(C)
-					qdel(src)
-				return
-			else
-				return
+		playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
+		if(mode == 0) // It's off but still not unscrewed
+			mode = -1 // Set it to doubleoff l0l
+			to_chat(user, "You remove the screws around the power connection.")
+		else
+			mode = 0
+			to_chat(user, "You attach the screws around the power connection.")
+		return TRUE
 
+	if(iswelder(tool) && mode == -1)
+		add_fingerprint(user)
+		if(length(contents))
+			to_chat(user, "Eject the items first!")
+			return TRUE
+
+		var/obj/item/welding_torch/torch = tool
+		if(torch.remove_fuel(0, user))
+			playsound(src, 'sound/items/Welder2.ogg', 100, 1)
+			to_chat(user, "You start slicing the floorweld off the disposal unit.")
+			if(do_after(user, 20) && torch.isOn() && !GC_DESTROYED(src) && mode == -1)
+				to_chat(user, "You sliced the floorweld off the disposal unit.")
+				var/obj/structure/disposalconstruct/C = new(loc, /decl/disposal_fitting/bin, is_anchored = TRUE)
+				transfer_fingerprints_to(C)
+				qdel(src)
+		return TRUE
+
+	return ..()
+
+/obj/machinery/disposal/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
+	if(!can_put_items_in(grab, user))
+		return ..()
+
+	add_fingerprint(user)
+	if(!ismob(grabbed))
+		return TRUE
+
+	user.visible_message(SPAN_WARNING("[user] starts putting [grabbed] into \the [src]..."))
+	if(do_after(user, 20) && !GC_DESTROYED(grab) && !GC_DESTROYED(src))
+		if(grabbed.client)
+			grabbed.client.perspective = EYE_PERSPECTIVE
+			grabbed.client.eye = src
+		grabbed.forceMove(src)
+		user.visible_message(SPAN_WARNING("[grabbed] has been placed in \the [src] by [user]!"))
+		qdel(grab)
+		user.attack_log += "\[[time_stamp()]\] <font color='red'>Has placed [grabbed.name] ([grabbed.ckey]) in disposals.</font>"
+		grabbed.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been placed in disposals by [user.name] ([user.ckey])</font>"
+		msg_admin_attack("[user] ([user.ckey]) placed [grabbed] ([grabbed.ckey]) in a disposals unit. (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)")
+	return TRUE
+
+/obj/machinery/disposal/attack_by(obj/item/I, mob/user)
+	if(!can_put_items_in(I, user))
+		return ..()
+
+	add_fingerprint(user)
 	if(istype(I, /obj/item/melee/energy/blade))
 		to_chat(user, "You can't place that item inside the disposal unit.")
-		return
+		return TRUE
 
 	if(istype(I, /obj/item/bag/trash))
-		var/obj/item/bag/trash/T = I
 		to_chat(user, SPAN_INFO("You empty the bag."))
-		for(var/obj/item/O in T.contents)
-			T.storage.remove_from_storage(O, src)
-		T.update_icon()
+		for(var/obj/item/O in I.contents)
+			I.storage.remove_from_storage(O, src)
+		I.update_icon()
 		update()
-		return
-
-	var/obj/item/grab/G = I
-	if(istype(G))	// handle grabbed mob
-		if(ismob(G.affecting))
-			var/mob/GM = G.affecting
-			user.visible_message(SPAN_WARNING("[user] starts putting [GM] into \the [src]..."))
-			if(do_after(usr, 20))
-				if(GM.client)
-					GM.client.perspective = EYE_PERSPECTIVE
-					GM.client.eye = src
-				GM.forceMove(src)
-				user.visible_message(SPAN_WARNING("[GM] has been placed in \the [src] by [user]!"))
-				qdel(G)
-				usr.attack_log += "\[[time_stamp()]\] <font color='red'>Has placed [GM.name] ([GM.ckey]) in disposals.</font>"
-				GM.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been placed in disposals by [usr.name] ([usr.ckey])</font>"
-				msg_admin_attack("[usr] ([usr.ckey]) placed [GM] ([GM.ckey]) in a disposals unit. (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[usr.x];Y=[usr.y];Z=[usr.z]'>JMP</a>)")
-		return
-
-	if(!I)
-		return
+		return TRUE
 
 	user.drop_item()
-	I?.forceMove(src)
+	I.forceMove(src)
 	user.visible_message(
 		SPAN_INFO("[user] places \the [I] into \the [src]."),
 		SPAN_INFO("You place \the [I] into \the [src].")
 	)
 	update()
+	return TRUE
+
+// Returns TRUE if the user can put the item in, or use it on the unit at all.
+/obj/machinery/disposal/proc/can_put_items_in(obj/item/I, mob/user)
+	if(stat & BROKEN)
+		return FALSE
+	return !isrobot(user) || istype(I, /obj/item/bag/trash) // Cyborgs can only empty trash bags.
 
 // mouse drop another mob or self
 /obj/machinery/disposal/MouseDrop_T(mob/target, mob/user)

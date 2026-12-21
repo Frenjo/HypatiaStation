@@ -369,7 +369,7 @@ var/list/obj/machinery/requests_console/allConsoles = list()
 	return
 
 					//err... hacking code, which has no reason for existing... but anyway... it's supposed to unlock priority 3 messanging on that console (EXTREME priority...) the code for that actually exists.
-/obj/machinery/requests_console/attackby(obj/item/O, mob/user)
+/obj/machinery/requests_console/attack_by(obj/item/I, mob/user)
 	/*
 	if(iscrowbar(O))
 		if(open)
@@ -392,22 +392,24 @@ var/list/obj/machinery/requests_console/allConsoles = list()
 		else
 			to_chat(user, "You can't do much with that.")*/
 
-	if (istype(O, /obj/item/card/id))
+	if(istype(I, /obj/item/card/id))
+		var/obj/item/card/id/id_card = I
 		if(screen == 9)
-			var/obj/item/card/id/T = O
-			msgVerified = "<font color='green'><b>Verified by [T.registered_name] ([T.assignment])</b></font>"
+			msgVerified = "<font color='green'><b>Verified by [id_card.registered_name] ([id_card.assignment])</b></font>"
 			updateUsrDialog()
+			return TRUE
 		if(screen == 10)
-			var/obj/item/card/id/ID = O
-			if(ACCESS_RC_ANNOUNCE in ID.get_access())
+			if(ACCESS_RC_ANNOUNCE in id_card.get_access())
 				announceAuth = 1
 			else
 				announceAuth = 0
 				to_chat(user, SPAN_WARNING("You are not authorized to send announcements."))
 			updateUsrDialog()
-	if (istype(O, /obj/item/stamp))
-		if(screen == 9)
-			var/obj/item/stamp/T = O
-			msgStamped = "<font color='blue'><b>Stamped with the [T.name]</b></font>"
-			updateUsrDialog()
-	return
+			return TRUE
+
+	if(istype(I, /obj/item/stamp) && screen == 9)
+		msgStamped = "<font color='blue'><b>Stamped with the [I.name]</b></font>"
+		updateUsrDialog()
+		return TRUE
+
+	return ..()

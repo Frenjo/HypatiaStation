@@ -56,21 +56,20 @@
 		src.update_icon()
 
 
-/obj/machinery/iv_drip/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/reagent_holder))
+/obj/machinery/iv_drip/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder))
 		if(isnotnull(beaker))
 			to_chat(user, SPAN_WARNING("There is already a reagent container loaded!"))
-			return
+			return TRUE
 
 		user.drop_item()
-		W.forceMove(src)
-		src.beaker = W
-		to_chat(user, SPAN_INFO("You attach \the [W] to \the [src]."))
-		src.update_icon()
-		return
-	else
-		return ..()
+		I.forceMove(src)
+		beaker = I
+		to_chat(user, SPAN_INFO("You attach \the [I] to \the [src]."))
+		update_icon()
+		return TRUE
 
+	return ..()
 
 /obj/machinery/iv_drip/process()
 	set background = BACKGROUND_ENABLED

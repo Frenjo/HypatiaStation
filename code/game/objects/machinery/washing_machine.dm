@@ -193,85 +193,86 @@
 /obj/machinery/washing_machine/update_icon()
 	icon_state = "wm_[state][panel]"
 
-/obj/machinery/washing_machine/attackby(obj/item/W, mob/user)
-	/*if(isscrewdriver(W))
+/obj/machinery/washing_machine/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
+	if(state == 1 && hacked && ishuman(grab.assailant) && iscorgi(grabbed))
+		grabbed.forceMove(src)
+		qdel(grab)
+		state = 3
+		update_icon()
+		return TRUE
+
+	return ..()
+
+/obj/machinery/washing_machine/attack_by(obj/item/I, mob/user)
+	/*if(isscrewdriver(I))
 		panel = !panel
 		to_chat(user, "\blue you [panel ? "open" : "close"] the [src]'s maintenance panel")*/
-	if(istype(W, /obj/item/toy/crayon) ||istype(W, /obj/item/stamp))
-		if(state in list(1, 3, 6))
-			if(!crayon)
-				user.drop_item()
-				crayon = W
-				crayon.forceMove(src)
-			else
-				..()
-		else
-			..()
-	else if(istype(W,/obj/item/grab))
-		if((state == 1) && hacked)
-			var/obj/item/grab/G = W
-			if(ishuman(G.assailant) && iscorgi(G.affecting))
-				G.affecting.forceMove(src)
-				qdel(G)
-				state = 3
-		else
-			..()
-	else if(istype(W, /obj/item/stack/sheet/hairlesshide) || \
-		istype(W, /obj/item/clothing/under) || \
-		istype(W, /obj/item/clothing/mask) || \
-		istype(W, /obj/item/clothing/head) || \
-		istype(W, /obj/item/clothing/gloves) || \
-		istype(W, /obj/item/clothing/shoes) || \
-		istype(W, /obj/item/clothing/suit) || \
-		istype(W, /obj/item/bedsheet))
+	if(istype(I, /obj/item/toy/crayon) || istype(I, /obj/item/stamp))
+		if((state in list(1, 3, 6)) && isnull(crayon))
+			user.drop_item()
+			crayon = I
+			crayon.forceMove(src)
+			update_icon()
+			return TRUE
+		return ..()
+
+	if(istype(I, /obj/item/stack/sheet/hairlesshide) || \
+		istype(I, /obj/item/clothing/under) || \
+		istype(I, /obj/item/clothing/mask) || \
+		istype(I, /obj/item/clothing/head) || \
+		istype(I, /obj/item/clothing/gloves) || \
+		istype(I, /obj/item/clothing/shoes) || \
+		istype(I, /obj/item/clothing/suit) || \
+		istype(I, /obj/item/bedsheet))
 
 		//YES, it's hardcoded... saves a var/can_be_washed for every single clothing item.
-		if(istype(W, /obj/item/clothing/suit/space))
+		if(istype(I, /obj/item/clothing/suit/space))
 			to_chat(user, SPAN_WARNING("This item does not fit."))
-			return
-		if(istype(W, /obj/item/clothing/suit/syndicatefake))
+			return TRUE
+		if(istype(I, /obj/item/clothing/suit/syndicatefake))
 			to_chat(user, SPAN_WARNING("This item does not fit."))
-			return
-//		if(istype(W, /obj/item/clothing/suit/powered))
+			return TRUE
+//		if(istype(I, /obj/item/clothing/suit/powered))
 //			to_chat(user, SPAN_WARNING("This item does not fit."))
 //			return
-		if(istype(W, /obj/item/clothing/suit/cyborg_suit))
+		if(istype(I, /obj/item/clothing/suit/cyborg_suit))
 			to_chat(user, SPAN_WARNING("This item does not fit."))
-			return
-		if(istype(W, /obj/item/clothing/suit/bomb_suit))
+			return TRUE
+		if(istype(I, /obj/item/clothing/suit/bomb_suit))
 			to_chat(user, SPAN_WARNING("This item does not fit."))
-			return
-		if(istype(W, /obj/item/clothing/suit/armor))
+			return TRUE
+		if(istype(I, /obj/item/clothing/suit/armor))
 			to_chat(user, SPAN_WARNING("This item does not fit."))
-			return
-		if(istype(W, /obj/item/clothing/mask/gas))
+			return TRUE
+		if(istype(I, /obj/item/clothing/mask/gas))
 			to_chat(user, SPAN_WARNING("This item does not fit."))
-			return
-		if(istype(W, /obj/item/clothing/mask/cigarette))
+			return TRUE
+		if(istype(I, /obj/item/clothing/mask/cigarette))
 			to_chat(user, SPAN_WARNING("This item does not fit."))
-			return
-		if(istype(W, /obj/item/clothing/head/syndicatefake))
+			return TRUE
+		if(istype(I, /obj/item/clothing/head/syndicatefake))
 			to_chat(user, SPAN_WARNING("This item does not fit."))
-			return
-//		if(istype(W, /obj/item/clothing/head/powered))
+			return TRUE
+//		if(istype(I, /obj/item/clothing/head/powered))
 //			to_chat(user, SPAN_WARNING("This item does not fit."))
 //			return
-		if(istype(W, /obj/item/clothing/head/helmet))
+		if(istype(I, /obj/item/clothing/head/helmet))
 			to_chat(user, SPAN_WARNING("This item does not fit."))
-			return
+			return TRUE
 
 		if(length(contents) < 5)
 			if(state in list(1, 3))
 				user.drop_item()
-				W.forceMove(src)
+				I.forceMove(src)
 				state = 3
 			else
-				to_chat(user, SPAN_WARNING("You can't put \the [W] in right now."))
+				to_chat(user, SPAN_WARNING("You can't put \the [I] in right now."))
 		else
 			to_chat(user, SPAN_WARNING("\The [src] is full."))
-	else
-		..()
-	update_icon()
+		update_icon()
+		return TRUE
+
+	return ..()
 
 /obj/machinery/washing_machine/attack_hand(mob/user)
 	switch(state)

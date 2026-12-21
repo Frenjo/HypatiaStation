@@ -117,51 +117,40 @@
 	if(secondary_effect && secondary_effect.effect == EFFECT_TOUCH && secondary_effect.activated)
 		secondary_effect.DoEffectTouch(user)
 
-/obj/machinery/artifact/attackby(obj/item/W, mob/living/user)
-	if(istype(W, /obj/item/reagent_holder))
-		if(W.reagents.has_reagent(/datum/reagent/hydrogen, 1) || W.reagents.has_reagent(/datum/reagent/water, 1))
-			if(my_effect.trigger == TRIGGER_WATER)
-				my_effect.ToggleActivate()
-			if(secondary_effect && secondary_effect.trigger == TRIGGER_WATER && prob(25))
-				secondary_effect.ToggleActivate(0)
-		else if(W.reagents.has_reagent(/datum/reagent/toxin/acid, 1) || W.reagents.has_reagent(/datum/reagent/toxin/acid/polyacid, 1) || W.reagents.has_reagent(/datum/reagent/diethylamine, 1))
-			if(my_effect.trigger == TRIGGER_ACID)
-				my_effect.ToggleActivate()
-			if(secondary_effect && secondary_effect.trigger == TRIGGER_ACID && prob(25))
-				secondary_effect.ToggleActivate(0)
-		else if(W.reagents.has_reagent(/datum/reagent/plasma, 1) || W.reagents.has_reagent(/datum/reagent/thermite, 1))
-			if(my_effect.trigger == TRIGGER_VOLATILE)
-				my_effect.ToggleActivate()
-			if(secondary_effect && secondary_effect.trigger == TRIGGER_VOLATILE && prob(25))
-				secondary_effect.ToggleActivate(0)
-		else if(W.reagents.has_reagent(/datum/reagent/toxin, 1) || W.reagents.has_reagent(/datum/reagent/toxin/cyanide, 1) || W.reagents.has_reagent(/datum/reagent/toxin/amatoxin, 1) || W.reagents.has_reagent(/datum/reagent/neurotoxin, 1))
-			if(my_effect.trigger == TRIGGER_TOXIN)
-				my_effect.ToggleActivate()
-			if(secondary_effect && secondary_effect.trigger == TRIGGER_TOXIN && prob(25))
-				secondary_effect.ToggleActivate(0)
-	else if(astype(W, /obj/item/melee/baton)?.status ||\
-			istype(W,/obj/item/melee/energy) ||\
-			istype(W,/obj/item/melee/cultblade) ||\
-			istype(W,/obj/item/card/emag) ||\
-			ismultitool(W))
-		if(my_effect.trigger == TRIGGER_ENERGY)
-			my_effect.ToggleActivate()
-		if(secondary_effect && secondary_effect.trigger == TRIGGER_ENERGY && prob(25))
-			secondary_effect.ToggleActivate(0)
+// Toggles any effects which rely on the given trigger, the secondary one only has a chance to.
+/obj/machinery/artifact/proc/activate_trigger(trigger)
+	if(my_effect.trigger == trigger)
+		my_effect.ToggleActivate()
+	if(secondary_effect?.trigger == trigger && prob(25))
+		secondary_effect.ToggleActivate(0)
 
-	else if(astype(W, /obj/item/match)?.lit ||\
-			astype(W, /obj/item/welding_torch)?.welding ||\
-			astype(W, /obj/item/lighter)?.lit)
-		if(my_effect.trigger == TRIGGER_HEAT)
-			my_effect.ToggleActivate()
-		if(secondary_effect && secondary_effect.trigger == TRIGGER_HEAT && prob(25))
-			secondary_effect.ToggleActivate(0)
-	else
-		..()
-		if(my_effect.trigger == TRIGGER_FORCE && W.force >= 10)
-			my_effect.ToggleActivate()
-		if(secondary_effect && secondary_effect.trigger == TRIGGER_FORCE && prob(25))
-			secondary_effect.ToggleActivate(0)
+// This never counts as handled, as the item can still be used on the artifact as normal.
+/obj/machinery/artifact/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder))
+		if(I.reagents.has_reagent(/datum/reagent/hydrogen, 1) || I.reagents.has_reagent(/datum/reagent/water, 1))
+			activate_trigger(TRIGGER_WATER)
+		else if(I.reagents.has_reagent(/datum/reagent/toxin/acid, 1) || I.reagents.has_reagent(/datum/reagent/toxin/acid/polyacid, 1) || I.reagents.has_reagent(/datum/reagent/diethylamine, 1))
+			activate_trigger(TRIGGER_ACID)
+		else if(I.reagents.has_reagent(/datum/reagent/plasma, 1) || I.reagents.has_reagent(/datum/reagent/thermite, 1))
+			activate_trigger(TRIGGER_VOLATILE)
+		else if(I.reagents.has_reagent(/datum/reagent/toxin, 1) || I.reagents.has_reagent(/datum/reagent/toxin/cyanide, 1) || I.reagents.has_reagent(/datum/reagent/toxin/amatoxin, 1) || I.reagents.has_reagent(/datum/reagent/neurotoxin, 1))
+			activate_trigger(TRIGGER_TOXIN)
+	else if(is_energy_item(I))
+		activate_trigger(TRIGGER_ENERGY)
+	else if(is_hot_item(I))
+		activate_trigger(TRIGGER_HEAT)
+	return ..()
+
+/obj/machinery/artifact/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(. && W.force >= 10 && !istype(W, /obj/item/reagent_holder) && !is_energy_item(W) && !is_hot_item(W)) // These have already set off another trigger.
+		activate_trigger(TRIGGER_FORCE)
+
+/obj/machinery/artifact/proc/is_energy_item(obj/item/I)
+	return astype(I, /obj/item/melee/baton)?.status || istype(I, /obj/item/melee/energy) || istype(I, /obj/item/melee/cultblade) || istype(I, /obj/item/card/emag) || ismultitool(I)
+
+/obj/machinery/artifact/proc/is_hot_item(obj/item/I)
+	return astype(I, /obj/item/match)?.lit || astype(I, /obj/item/welding_torch)?.welding || astype(I, /obj/item/lighter)?.lit
 
 /obj/machinery/artifact/Bumped(atom/movable/M)
 	..()

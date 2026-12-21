@@ -127,31 +127,32 @@
 		to_chat(user, SPAN_WARNING("You need to screw the beacon to the floor first!"))
 		return
 
-/obj/machinery/singularity_beacon/attackby(obj/item/W, mob/user)
-	if(isscrewdriver(W))
+/obj/machinery/singularity_beacon/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
 		if(active)
 			to_chat(user, SPAN_WARNING("You need to deactivate the beacon first!"))
-			return
+			return TRUE
 
 		if(stat & SCREWED)
 			stat &= ~SCREWED
 			anchored = FALSE
 			to_chat(user, SPAN_INFO("You unscrew the beacon from the floor."))
 			attached = null
-			return
-		else
-			var/turf/T = loc
-			if(isturf(T) && !T.intact)
-				attached = locate() in T
-			if(!attached)
-				to_chat(user, SPAN_WARNING("This device must be placed over an exposed cable."))
-				return
-			stat |= SCREWED
-			anchored = TRUE
-			to_chat(user, SPAN_INFO("You screw the beacon to the floor and attach the cable."))
-			return
-	..()
-	return
+			return TRUE
+
+		var/turf/T = loc
+		if(isturf(T) && !T.intact)
+			attached = locate() in T
+		if(isnull(attached))
+			to_chat(user, SPAN_WARNING("This device must be placed over an exposed cable."))
+			return TRUE
+
+		stat |= SCREWED
+		anchored = TRUE
+		to_chat(user, SPAN_INFO("You screw the beacon to the floor and attach the cable."))
+		return TRUE
+
+	return ..()
 
 /*
 * Added for a simple way to check power. Verifies that the beacon

@@ -19,7 +19,82 @@
 		attack_hand(user)
 		return TRUE
 
+	switch(construct_op)
+		if(0)
+			if(isscrewdriver(tool))
+				to_chat(user, "You unfasten the bolts.")
+				playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
+				construct_op++
+				return TRUE
+
+		if(1)
+			if(isscrewdriver(tool))
+				to_chat(user, "You fasten the bolts.")
+				playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
+				construct_op--
+				return TRUE
+
+			if(iswrench(tool))
+				to_chat(user, "You dislodge the external plating.")
+				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
+				construct_op++
+				return TRUE
+
+		if(2)
+			if(iswrench(tool))
+				to_chat(user, "You secure the external plating.")
+				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
+				construct_op--
+				return TRUE
+
+			if(iswirecutter(tool))
+				playsound(src, 'sound/items/Wirecutter.ogg', 50, 1)
+				to_chat(user, "You remove the cables.")
+				construct_op++
+				var/obj/item/stack/cable_coil/A = new /obj/item/stack/cable_coil(user.loc)
+				A.amount = 5
+				stat |= BROKEN // the machine's been borked!
+				return TRUE
+
+		if(3)
+			if(iscable(tool))
+				var/obj/item/stack/cable_coil/coil = tool
+				if(coil.use(5))
+					to_chat(user, "You insert the cables.")
+					construct_op--
+					stat &= ~BROKEN // the machine's not borked anymore!
+					return TRUE
+
+			if(iscrowbar(tool))
+				to_chat(user, "You begin prying out the circuit board and other components...")
+				playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
+				if(do_after(user, 60) && !GC_DESTROYED(src) && construct_op == 3)
+					to_chat(user, "You finish prying out the components.")
+					remove_components(user)
+				return TRUE
+
 	return ..()
+
+// Drops everything inside, and turns the machine back into a frame.
+/obj/machinery/telecoms/proc/remove_components(mob/user)
+	// Drop all the component stuff
+	if(length(contents))
+		for_no_type_check(var/atom/movable/mover, src)
+			mover.forceMove(user.loc)
+	else
+		// If the machine wasn't made during runtime, probably doesn't have components:
+		// manually find the components and drop them!
+		var/obj/item/circuitboard/C = new circuitboard(user.loc)
+		for(var/component_path in C.req_components)
+			for(var/i in 1 to C.req_components[component_path])
+				var/obj/item/component = new component_path(user.loc)
+				if(iscable(component))
+					var/obj/item/stack/cable_coil/coil = component
+					coil.amount = 1
+
+	// Create a machine frame and delete the current machine
+	new /obj/machinery/constructable_frame/machine_frame(loc)
+	qdel(src)
 
 /obj/machinery/telecoms/attack_by(obj/item/I, mob/user)
 	// REPAIRING: Use nanopaste to repair 10-20 integrity points.
@@ -34,77 +109,6 @@
 		return TRUE
 
 	return ..()
-
-/obj/machinery/telecoms/attackby(obj/item/P, mob/user)
-	switch(construct_op)
-		if(0)
-			if(isscrewdriver(P))
-				to_chat(user, "You unfasten the bolts.")
-				playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-				construct_op ++
-		if(1)
-			if(isscrewdriver(P))
-				to_chat(user, "You fasten the bolts.")
-				playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-				construct_op --
-			if(iswrench(P))
-				to_chat(user, "You dislodge the external plating.")
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				construct_op ++
-		if(2)
-			if(iswrench(P))
-				to_chat(user, "You secure the external plating.")
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				construct_op --
-			if(iswirecutter(P))
-				playsound(src, 'sound/items/Wirecutter.ogg', 50, 1)
-				to_chat(user, "You remove the cables.")
-				construct_op ++
-				var/obj/item/stack/cable_coil/A = new /obj/item/stack/cable_coil(user.loc)
-				A.amount = 5
-				stat |= BROKEN // the machine's been borked!
-		if(3)
-			if(iscable(P))
-				var/obj/item/stack/cable_coil/A = P
-				if(A.amount >= 5)
-					to_chat(user, "You insert the cables.")
-					A.amount -= 5
-					if(A.amount <= 0)
-						user.drop_item()
-						qdel(A)
-					construct_op --
-					stat &= ~BROKEN // the machine's not borked anymore!
-			if(iscrowbar(P))
-				to_chat(user, "You begin prying out the circuit board and other components...")
-				playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-				if(do_after(user, 60))
-					to_chat(user, "You finish prying out the components.")
-
-					// Drop all the component stuff
-					if(length(contents))
-						for_no_type_check(var/atom/movable/mover, src)
-							mover.forceMove(user.loc)
-					else
-						// If the machine wasn't made during runtime, probably doesn't have components:
-						// manually find the components and drop them!
-						var/newpath = circuitboard
-						var/obj/item/circuitboard/C = new newpath
-						for(var/I in C.req_components)
-							for(var/i in 1 to C.req_components[I])
-								newpath = I
-								var/obj/item/s = new newpath
-								s.forceMove(user.loc)
-								if(iscable(P))
-									var/obj/item/stack/cable_coil/A = P
-									A.amount = 1
-
-						// Drop a circuit board too
-						C.forceMove(user.loc)
-
-					// Create a machine frame and delete the current machine
-					var/obj/machinery/constructable_frame/machine_frame/F = new
-					F.forceMove(loc)
-					qdel(src)
 
 /obj/machinery/telecoms/attack_ai(mob/user)
 	attack_hand(user)

@@ -856,7 +856,7 @@ table tr:first-child th:first-child { border: none;}
 
 	updateUsrDialog()
 
-/obj/machinery/air_alarm/attackby(obj/item/W, mob/user)
+/obj/machinery/air_alarm/attack_tool(obj/item/tool, mob/user)
 /*	if(iswirecutter(W))
 		stat ^= BROKEN
 		add_fingerprint(user)
@@ -865,75 +865,78 @@ table tr:first-child th:first-child { border: none;}
 		update_icon()
 		return
 */
-	add_fingerprint(user)
-
 	switch(buildstage)
 		if(2)
-			if(isscrewdriver(W))  // Opening that Air Alarm up.
-				//user << "You pop the Air Alarm's maintence panel open."
+			if(isscrewdriver(tool)) // Opening that Air Alarm up.
+				add_fingerprint(user)
 				wiresexposed = !wiresexposed
 				to_chat(user, "The wires have been [wiresexposed ? "exposed" : "unexposed"].")
 				update_icon()
-				return
+				return TRUE
 
-			if(wiresexposed && (ismultitool(W) || iswirecutter(W)))
-				return attack_hand(user)
-
-			if(istype(W, /obj/item/card/id) || istype(W, /obj/item/pda))// trying to unlock the interface with an ID card
-				if(stat & (NOPOWER|BROKEN))
-					to_chat(user, "It does nothing.")
-					return
-				else
-					if(allowed(user) && !wires.IsIndexCut(AIR_ALARM_WIRE_IDSCAN))
-						locked = !locked
-						to_chat(user, SPAN_INFO("You [locked ? "lock" : "unlock"] the Air Alarm interface."))
-						updateUsrDialog()
-					else
-						FEEDBACK_ACCESS_DENIED(user)
-			return
+			if(wiresexposed && (ismultitool(tool) || iswirecutter(tool)))
+				add_fingerprint(user)
+				attack_hand(user)
+				return TRUE
 
 		if(1)
-			if(iscable(W))
-				var/obj/item/stack/cable_coil/coil = W
-				if(coil.amount < 5)
+			if(iscable(tool))
+				add_fingerprint(user)
+				var/obj/item/stack/cable_coil/coil = tool
+				if(!coil.use(5))
 					to_chat(user, "You need more cable for this!")
-					return
+					return TRUE
 
 				to_chat(user, "You wire \the [src]!")
-				coil.use(5)
-
 				wires.wires_status = 0
 				shorted = FALSE
 				aidisabled = FALSE
 				buildstage = 2
 				update_icon()
 				first_run()
-				return
+				return TRUE
 
-			else if(iscrowbar(W))
+			if(iscrowbar(tool))
+				add_fingerprint(user)
 				to_chat(user, "You start prying out the circuit.")
 				playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-				if(do_after(user, 20))
+				if(do_after(user, 20) && buildstage == 1)
 					to_chat(user, "You pry out the circuit!")
-					var/obj/item/airalarm_electronics/circuit = new /obj/item/airalarm_electronics()
-					circuit.forceMove(user.loc)
+					new /obj/item/airalarm_electronics(user.loc)
 					buildstage = 0
 					update_icon()
-				return
-		if(0)
-			if(istype(W, /obj/item/airalarm_electronics))
-				to_chat(user, "You insert the circuit!")
-				qdel(W)
-				buildstage = 1
-				update_icon()
-				return
+				return TRUE
 
-			else if(iswrench(W))
-				to_chat(user, "You remove the fire alarm assembly from the wall!")
-				var/obj/item/frame/alarm/frame = new /obj/item/frame/alarm()
-				frame.forceMove(user.loc)
+		if(0)
+			if(iswrench(tool))
+				to_chat(user, "You remove the air alarm assembly from the wall!")
+				new /obj/item/frame/alarm(user.loc)
 				playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
 				qdel(src)
+				return TRUE
+
+	return ..()
+
+/obj/machinery/air_alarm/attack_by(obj/item/I, mob/user)
+	if(buildstage == 2 && (istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))) // trying to unlock the interface with an ID card
+		add_fingerprint(user)
+		if(stat & (NOPOWER | BROKEN))
+			to_chat(user, "It does nothing.")
+		else if(allowed(user) && !wires.IsIndexCut(AIR_ALARM_WIRE_IDSCAN))
+			locked = !locked
+			to_chat(user, SPAN_INFO("You [locked ? "lock" : "unlock"] the Air Alarm interface."))
+			updateUsrDialog()
+		else
+			FEEDBACK_ACCESS_DENIED(user)
+		return TRUE
+
+	if(buildstage == 0 && istype(I, /obj/item/airalarm_electronics))
+		add_fingerprint(user)
+		to_chat(user, "You insert the circuit!")
+		qdel(I)
+		buildstage = 1
+		update_icon()
+		return TRUE
 
 	return ..()
 
