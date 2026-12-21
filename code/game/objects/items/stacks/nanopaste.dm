@@ -12,7 +12,7 @@
 
 /obj/item/stack/nanopaste/attack(mob/living/M, mob/user)
 	if(!istype(M) || !istype(user))
-		return 0
+		return FALSE
 
 	if(isrobot(M))	//Repairing cyborgs
 		var/mob/living/silicon/robot/R = M

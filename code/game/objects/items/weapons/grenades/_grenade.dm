@@ -21,8 +21,8 @@
 		add_fingerprint(user)
 		spawn(5)
 			prime()
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 
 /*/obj/item/grenade/afterattack(atom/target, mob/user)

@@ -34,11 +34,11 @@
 /obj/item/melee/baton/proc/deductcharge(chrgdeductamt)
 	if(bcell)
 		if(bcell.use(chrgdeductamt))
-			return 1
+			return TRUE
 		else
 			status = 0
 			update_icon()
-			return 0
+			return FALSE
 
 /obj/item/melee/baton/update_icon()
 	if(status)

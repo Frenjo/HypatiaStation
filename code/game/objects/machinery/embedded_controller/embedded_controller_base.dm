@@ -15,7 +15,7 @@
 	var/on = 1
 
 /obj/machinery/embedded_controller/proc/post_signal(datum/signal/signal, comm_line)
-	return 0
+	return FALSE
 
 /obj/machinery/embedded_controller/receive_signal(datum/signal/signal, receive_method, receive_param)
 	if(!..() || signal.encryption)
@@ -35,7 +35,7 @@
 
 /obj/machinery/embedded_controller/attack_hand(mob/user)
 	if(!user.is_advanced_tool_user())
-		return 0
+		return FALSE
 
 	ui_interact(user)
 

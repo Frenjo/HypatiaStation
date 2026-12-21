@@ -83,22 +83,22 @@
 //Start growing a human clone in the pod!
 /obj/machinery/clonepod/proc/growclone(datum/dna2/record/R)
 	if(mess || attempting)
-		return 0
+		return FALSE
 	var/datum/mind/clonemind = locate(R.mind)
 	if(!istype(clonemind, /datum/mind))	//not a mind
-		return 0
+		return FALSE
 	if(clonemind.current && clonemind.current.stat != DEAD)	//mind is associated with a non-dead body
-		return 0
+		return FALSE
 	if(clonemind.active)	//somebody is using that mind
 		if(ckey(clonemind.key) != R.ckey)
-			return 0
+			return FALSE
 	else
 		for(var/mob/dead/ghost/G in GLOBL.player_list)
 			if(G.ckey == R.ckey)
 				if(G.can_reenter_corpse)
 					break
 				else
-					return 0
+					return FALSE
 
 
 	src.heal_level = rand(10,40) //Randomizes what health the clone is when ejected
@@ -150,7 +150,7 @@
 	//	H.add_language(L.type)
 	H.suiciding = 0
 	src.attempting = 0
-	return 1
+	return TRUE
 
 //Grow clones to maturity then kick them out.  FREELOADERS
 /obj/machinery/clonepod/process()
@@ -249,13 +249,13 @@
 //Put messages in the connected computer's temp var for display.
 /obj/machinery/clonepod/proc/connected_message(message)
 	if((isnull(src.connected)) || (!istype(src.connected, /obj/machinery/computer/cloning)))
-		return 0
+		return FALSE
 	if(!message)
-		return 0
+		return FALSE
 
 	src.connected.temp = message
 	src.connected.updateUsrDialog()
-	return 1
+	return TRUE
 
 /obj/machinery/clonepod/verb/eject()
 	set category = null

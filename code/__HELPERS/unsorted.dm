@@ -454,7 +454,7 @@
 		return TRUE
 	return FALSE
 
-//Returns 1 if the given item is capable of popping things like balloons, inflatable barriers, or cutting police tape.
+//Returns TRUE if the given item is capable of popping things like balloons, inflatable barriers, or cutting police tape.
 /proc/can_puncture(obj/item/W)		// For the record, WHAT THE HELL IS THIS METHOD OF DOING IT?
 	if(isnull(W))
 		return FALSE

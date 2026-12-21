@@ -30,7 +30,7 @@
 
 /obj/machinery/embedded_controller/radio/simple_docking_controller/Topic(href, href_list)
 	if(..())
-		return 1
+		return TRUE
 
 	usr.set_machine(src)
 	src.add_fingerprint(usr)
@@ -45,7 +45,7 @@
 	if(clean)
 		program.receive_user_command(href_list["command"])
 
-	return 0
+	return FALSE
 
 
 //A docking controller program for a simple door based docking port
@@ -123,7 +123,7 @@
 
 //are we ready for docking?
 /datum/computer/file/embedded_program/docking/simple/ready_for_docking()
-	return 1	//don't need to do anything
+	return TRUE	//don't need to do anything
 
 //we are docked, open the doors or whatever.
 /datum/computer/file/embedded_program/docking/simple/finish_docking()

@@ -207,7 +207,7 @@
 
 //are we ready for docking?
 /datum/computer/file/embedded_program/docking/proc/ready_for_docking()
-	return 1
+	return TRUE
 
 //we are docked, open the doors or whatever.
 /datum/computer/file/embedded_program/docking/proc/finish_docking()
@@ -223,7 +223,7 @@
 
 //are we ready for undocking?
 /datum/computer/file/embedded_program/docking/proc/ready_for_undocking()
-	return 1
+	return TRUE
 
 /datum/computer/file/embedded_program/docking/proc/enable_override()
 	override_enabled = 1
@@ -252,7 +252,7 @@
 /datum/computer/file/embedded_program/docking/proc/undocked()
 	return (dock_state == STATE_UNDOCKED)
 
-//returns 1 if we are saftely undocked (and the shuttle can leave)
+//returns TRUE if we are saftely undocked (and the shuttle can leave)
 /datum/computer/file/embedded_program/docking/proc/can_launch()
 	return undocked()
 

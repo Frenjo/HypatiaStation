@@ -24,10 +24,10 @@
 	return
 
 // What does the implant do upon injection?
-// return 0 if the implant fails (ex. Revhead and loyalty implant.)
-// return 1 if the implant succeeds (ex. Nonrevhead and loyalty implant.)
+// return FALSE if the implant fails (ex. Revhead and loyalty implant.)
+// return TRUE if the implant succeeds (ex. Nonrevhead and loyalty implant.)
 /obj/item/implant/proc/implanted(mob/source)
-	return 1
+	return TRUE
 
 /obj/item/implant/proc/get_data()
 	return "No information available"

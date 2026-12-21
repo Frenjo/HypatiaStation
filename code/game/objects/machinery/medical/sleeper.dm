@@ -160,7 +160,7 @@
 	beaker = new /obj/item/reagent_holder/glass/beaker/large(src)
 
 /obj/machinery/sleeper/allow_drop()
-		return 0
+		return FALSE
 
 /obj/machinery/sleeper/process()
 	if(filtering > 0)

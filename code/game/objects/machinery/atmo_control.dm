@@ -264,7 +264,7 @@ Max Output Pressure: [output_pressure] kPa<BR>"}
 		return
 
 	if(!radio_connection)
-		return 0
+		return FALSE
 	var/datum/signal/signal = new /datum/signal()
 	signal.transmission_method = TRANSMISSION_RADIO
 	signal.source = src
@@ -374,7 +374,7 @@ Rate: [volume_rate] L/sec<BR>"}
 	if(href_list["refresh_status"])
 		device_info = null
 		if(!radio_connection)
-			return 0
+			return FALSE
 
 		var/datum/signal/signal = new /datum/signal()
 		signal.transmission_method = TRANSMISSION_RADIO
@@ -392,7 +392,7 @@ Rate: [volume_rate] L/sec<BR>"}
 	if(href_list["toggle_injector"])
 		device_info = null
 		if(!radio_connection)
-			return 0
+			return FALSE
 
 		var/datum/signal/signal = new /datum/signal()
 		signal.transmission_method = TRANSMISSION_RADIO
@@ -407,7 +407,7 @@ Rate: [volume_rate] L/sec<BR>"}
 
 	if(href_list["injection"])
 		if(!radio_connection)
-			return 0
+			return FALSE
 
 		var/datum/signal/signal = new /datum/signal()
 		signal.transmission_method = TRANSMISSION_RADIO

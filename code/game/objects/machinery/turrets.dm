@@ -23,7 +23,7 @@
 			turretTargets |= Mech
 	else if(issimple(O))
 		turretTargets |= O
-	return 1
+	return TRUE
 
 /area/turret_protected/Exited(O)
 	//if( master && master != src )
@@ -34,7 +34,7 @@
 	else if(ismecha(O))
 		turretTargets -= O
 	..()
-	return 1
+	return TRUE
 
 
 /obj/machinery/turret
@@ -152,22 +152,22 @@
 		var/area/area_T = GET_AREA(T)
 		if(isnull(area_T) || (area_T.type != protected_area.type))
 			protected_area.Exited(T)
-			return 0 //If the guy is somehow not in the turret's area (teleportation), get them out the damn list. --NEO
+			return FALSE //If the guy is somehow not in the turret's area (teleportation), get them out the damn list. --NEO
 		if(iscarbon(T) )
 			var/mob/living/carbon/MC = T
 			if(!MC.stat)
 				if(!MC.lying || lasers)
-					return 1
+					return TRUE
 		else if(ismecha(T))
 			var/obj/mecha/ME = T
 			if(ME.occupant)
-				return 1
+				return TRUE
 		else if(issimple(T))
 			var/mob/living/simple/A = T
 			if(!A.stat)
 				if(lasers)
-					return 1
-	return 0
+					return TRUE
+	return FALSE
 
 /obj/machinery/turret/proc/get_new_target()
 	var/list/new_targets = new
@@ -574,14 +574,14 @@
 
 /obj/structure/turret/gun_turret/proc/validate_target(atom/target)
 	if(get_dist(target, src) > scan_range)
-		return 0
+		return FALSE
 	if(ismob(target))
 		var/mob/M = target
 		if(!M.stat && !M.lying)	//ninjas can't catch you if you're lying
-			return 1
+			return TRUE
 	else if(ismecha(target))
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/structure/turret/gun_turret/process()
 	spawn()

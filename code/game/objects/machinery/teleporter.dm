@@ -360,4 +360,4 @@
 	return
 
 /atom/proc/laserhit(obj/L)
-	return 1
+	return TRUE

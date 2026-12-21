@@ -108,9 +108,9 @@
 
 /obj/machinery/computer/area_atmos/proc/validscrubber(obj/machinery/portable_atmospherics/scrubber/huge/scrubber)
 	if(!isobj(scrubber) || get_dist(scrubber.loc, src.loc) > src.range || scrubber.loc.z != src.loc.z)
-		return 0
+		return FALSE
 
-	return 1
+	return TRUE
 
 /obj/machinery/computer/area_atmos/proc/scanscrubbers()
 	connectedscrubbers = list()
@@ -132,23 +132,23 @@
 
 /obj/machinery/computer/area_atmos/area/validscrubber(obj/machinery/portable_atmospherics/scrubber/huge/scrubber)
 	if(!isobj(scrubber))
-		return 0
+		return FALSE
 
 	/*
 	wow this is stupid, someone help me
 	*/
 	var/area/A_src = GET_AREA(src)
 	if(isnull(A_src))
-		return 0
+		return FALSE
 
 	var/area/A_scrub = GET_AREA(scrubber)
 	if(isnull(A_scrub))
-		return 0
+		return FALSE
 
 	if(A_scrub != A_src)
-		return 0
+		return FALSE
 
-	return 1
+	return TRUE
 
 /obj/machinery/computer/area_atmos/area/scanscrubbers()
 	connectedscrubbers = list()

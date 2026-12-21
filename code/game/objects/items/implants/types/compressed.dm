@@ -23,7 +23,7 @@
 
 /obj/item/implant/compressed/trigger(emote, mob/source)
 	if(src.scanned == null)
-		return 0
+		return FALSE
 
 	if(emote == src.activation_emote)
 		to_chat(source, "The air glows as \the [src.scanned.name] uncompresses.")
@@ -42,7 +42,7 @@
 	if(source.mind)
 		source.mind.store_memory("Compressed matter implant can be activated by using the [src.activation_emote] emote, <B>say *[src.activation_emote]</B> to attempt to activate.", 0, 0)
 	to_chat(source, "The implanted compressed matter implant can be activated by using the [src.activation_emote] emote, <B>say *[src.activation_emote]</B> to attempt to activate.")
-	return 1
+	return TRUE
 
 // Implanter
 /obj/item/implanter/compressed

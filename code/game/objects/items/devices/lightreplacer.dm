@@ -124,7 +124,7 @@
 /obj/item/lightreplacer/proc/Use(mob/user)
 	playsound(src, 'sound/machines/click.ogg', 50, 1)
 	AddUses(-1)
-	return 1
+	return TRUE
 
 // Negative numbers will subtract
 /obj/item/lightreplacer/proc/AddUses(amount = 1)
@@ -154,9 +154,9 @@
 	src.add_fingerprint(user)
 	//Not sure what else to check for. Maybe if clumsy?
 	if(uses > 0)
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 #undef LIGHT_OK
 #undef LIGHT_EMPTY

@@ -34,7 +34,7 @@ the implant may become unstable and either pre-maturely inject the subject or si
 
 /obj/item/implant/chem/activate(cause)
 	if(!cause || !src.imp_in)
-		return 0
+		return FALSE
 	var/mob/living/carbon/R = src.imp_in
 	src.reagents.trans_to(R, cause)
 	to_chat(R, "You hear a faint *beep*.")
@@ -88,7 +88,7 @@ the implant may become unstable and either pre-maturely inject the subject or si
 
 /obj/item/implant/adrenalin/trigger(emote, mob/source)
 	if(src.uses < 1)
-		return 0
+		return FALSE
 	if(emote == "pale")
 		src.uses--
 		to_chat(source, SPAN_INFO("You feel a sudden surge of energy!"))
@@ -100,7 +100,7 @@ the implant may become unstable and either pre-maturely inject the subject or si
 /obj/item/implant/adrenalin/implanted(mob/source)
 	source.mind.store_memory("A implant can be activated by using the pale emote, <B>say *pale</B> to attempt to activate.", 0, 0)
 	to_chat(source, "The implanted freedom implant can be activated by using the pale emote, <B>say *pale</B> to attempt to activate.")
-	return 1
+	return TRUE
 
 // Implanter
 /obj/item/implanter/adrenalin

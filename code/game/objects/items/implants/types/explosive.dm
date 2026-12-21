@@ -25,7 +25,7 @@
 
 /obj/item/implant/dexplosive/activate(cause)
 	if((!cause) || (!src.imp_in))
-		return 0
+		return FALSE
 	explosion(src, -1, 0, 2, 3, 0)//This might be a bit much, dono will have to see.
 	if(isnotnull(imp_in) && isliving(imp_in))
 		var/mob/living/L = imp_in
@@ -120,7 +120,7 @@
 	phrase = replace_characters(phrase, replacechars)
 	usr.mind.store_memory("Explosive implant in [source] can be activated by saying something containing the phrase ''[src.phrase]'', <B>say [src.phrase]</B> to attempt to activate.", 0, 0)
 	to_chat(usr, "The implanted explosive implant in [source] can be activated by saying something containing the phrase ''[src.phrase]'', <B>say [src.phrase]</B> to attempt to activate.")
-	return 1
+	return TRUE
 
 /obj/item/implant/explosive/emp_act(severity)
 	if(malfunction)

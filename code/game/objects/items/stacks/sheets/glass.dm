@@ -62,21 +62,21 @@
 
 /obj/item/stack/sheet/glass/proc/construct_window(mob/user)
 	if(!user || !src)
-		return 0
+		return FALSE
 	if(!isturf(user.loc))
-		return 0
+		return FALSE
 	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
-		return 0
+		return FALSE
 
 	var/title = "Sheet-Glass"
 	title += " ([src.amount] sheet\s left)"
 	switch(alert(user, title, "Would you like full tile glass or one direction?", "One Direction", "Full Window", "Cancel"))
 		if("One Direction")
 			if(!src)
-				return 1
+				return TRUE
 			if(src.loc != user)
-				return 1
+				return TRUE
 
 			var/list/directions = list(GLOBL.cardinal)
 			var/i = 0
@@ -84,11 +84,11 @@
 				i++
 				if(i >= 4)
 					to_chat(user, SPAN_WARNING("There are too many windows in this location."))
-					return 1
+					return TRUE
 				directions -= win.dir
 				if(!(win.ini_dir in GLOBL.cardinal))
 					to_chat(user, SPAN_WARNING("Can't let you do that."))
-					return 1
+					return TRUE
 
 			//Determine the direction. It will first check in the direction the person making the window is facing, if it finds an already made window it will try looking at the next cardinal direction, etc.
 			var/dir_to_set = 2
@@ -109,15 +109,15 @@
 
 		if("Full Window")
 			if(!src)
-				return 1
+				return TRUE
 			if(src.loc != user)
-				return 1
+				return TRUE
 			if(src.amount < 2)
 				to_chat(user, SPAN_WARNING("You need more glass to do that."))
-				return 1
+				return TRUE
 			if(locate(/obj/structure/window) in user.loc)
 				to_chat(user, SPAN_WARNING("There is a window in the way."))
-				return 1
+				return TRUE
 
 			var/obj/structure/window/W
 			W = new created_window(user.loc, 0)
@@ -125,7 +125,7 @@
 			W.ini_dir = SOUTHWEST
 			W.anchored = FALSE
 			src.use(2)
-	return 0
+	return FALSE
 
 // Reinforced Glass
 /obj/item/stack/sheet/glass/reinforced
@@ -153,21 +153,21 @@
 
 /obj/item/stack/sheet/glass/reinforced/construct_window(mob/user)
 	if(!user || !src)
-		return 0
+		return FALSE
 	if(!isturf(user.loc))
-		return 0
+		return FALSE
 	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
-		return 0
+		return FALSE
 
 	var/title = "Sheet Reinf. Glass"
 	title += " ([src.amount] sheet\s left)"
 	switch(input(user, title, "Would you like full tile glass, a one direction glass pane or a windoor?") in list("One Direction", "Full Window", "Windoor", "Cancel"))
 		if("One Direction")
 			if(!src)
-				return 1
+				return TRUE
 			if(src.loc != user)
-				return 1
+				return TRUE
 
 			var/list/directions = list(GLOBL.cardinal)
 			var/i = 0
@@ -175,11 +175,11 @@
 				i++
 				if(i >= 4)
 					to_chat(user, SPAN_WARNING("There are too many windows in this location."))
-					return 1
+					return TRUE
 				directions -= win.dir
 				if(!(win.ini_dir in GLOBL.cardinal))
 					to_chat(user, SPAN_WARNING("Can't let you do that."))
-					return 1
+					return TRUE
 
 			//Determine the direction. It will first check in the direction the person making the window is facing, if it finds an already made window it will try looking at the next cardinal direction, etc.
 			var/dir_to_set = 2
@@ -202,15 +202,15 @@
 
 		if("Full Window")
 			if(!src)
-				return 1
+				return TRUE
 			if(src.loc != user)
-				return 1
+				return TRUE
 			if(src.amount < 2)
 				to_chat(user, SPAN_WARNING("You need more glass to do that."))
-				return 1
+				return TRUE
 			if(locate(/obj/structure/window) in user.loc)
 				to_chat(user, SPAN_WARNING("There is a window in the way."))
-				return 1
+				return TRUE
 			var/obj/structure/window/W
 			W = new /obj/structure/window/reinforced(user.loc, 1)
 			W.state = 0
@@ -221,19 +221,19 @@
 
 		if("Windoor")
 			if(!src || src.loc != user)
-				return 1
+				return TRUE
 
 			if(isturf(user.loc) && locate(/obj/structure/windoor_assembly, user.loc))
 				to_chat(user, SPAN_WARNING("There is already a windoor assembly in that location."))
-				return 1
+				return TRUE
 
 			if(isturf(user.loc) && locate(/obj/machinery/door/window, user.loc))
 				to_chat(user, SPAN_WARNING("There is already a windoor in that location."))
-				return 1
+				return TRUE
 
 			if(src.amount < 5)
 				to_chat(user, SPAN_WARNING("You need more glass to do that."))
-				return 1
+				return TRUE
 
 			var/obj/structure/windoor_assembly/WD
 			WD = new /obj/structure/windoor_assembly(user.loc)
@@ -254,8 +254,8 @@
 					WD.set_dir(NORTH)
 					WD.ini_dir = NORTH
 		else
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 // Plasma Glass
 /obj/item/stack/sheet/glass/plasma

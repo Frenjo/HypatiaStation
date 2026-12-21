@@ -108,10 +108,10 @@
 
 /obj/structure/window/CheckExit(atom/movable/mover, turf/target)
 	if(istype(mover) && HAS_PASS_FLAGS(mover, PASS_FLAG_GLASS))
-		return 1
+		return TRUE
 	if(get_dir(mover.loc, target) == dir)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 /obj/structure/window/hitby(atom/movable/AM)
 	..()
@@ -258,7 +258,7 @@
 
 	if(anchored)
 		to_chat(usr, "It is fastened to the floor therefore you can't rotate it!")
-		return 0
+		return FALSE
 
 	update_nearby_tiles(need_rebuild = 1) //Compel updates before
 	set_dir(turn(dir, 90))
@@ -274,7 +274,7 @@
 
 	if(anchored)
 		to_chat(usr, "It is fastened to the floor therefore you can't rotate it!")
-		return 0
+		return FALSE
 
 	update_nearby_tiles(need_rebuild = 1) //Compel updates before
 	set_dir(turn(dir, 270))
@@ -311,8 +311,8 @@
 //checks if this window is full-tile one
 /obj/structure/window/proc/is_fulltile()
 	if(dir & (dir - 1))
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 //This proc is used to update the icons of nearby windows. It should not be confused with update_nearby_tiles(), which is an atmos proc!
 /obj/structure/window/proc/update_nearby_icons()

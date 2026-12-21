@@ -67,7 +67,7 @@
 				return //Can bump-open one airlock per second. This is to prevent popup message spam.
 			M.last_bumped = world.time
 			attack_hand(M)
-	return 0
+	return FALSE
 
 /obj/machinery/door/firedoor/power_change()
 	if(powered(ENVIRON))

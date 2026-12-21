@@ -289,17 +289,17 @@
 //Removes fuel from the welding torch. If a mob is passed, it will perform an eyecheck on the mob. This should probably be renamed to use()
 /obj/item/welding_torch/proc/remove_fuel(amount = 1, mob/M = null)
 	if(!welding || !check_fuel())
-		return 0
+		return FALSE
 	if(get_fuel() >= amount)
 		reagents.remove_reagent(/datum/reagent/fuel, amount)
 		check_fuel()
 		if(isnotnull(M))
 			eyecheck(M)
-		return 1
+		return TRUE
 	else
 		if(isnotnull(M))
 			FEEDBACK_NOT_ENOUGH_WELDING_FUEL(M)
-		return 0
+		return FALSE
 
 //Returns whether or not the welding torch is currently on.
 /obj/item/welding_torch/proc/isOn()
@@ -332,8 +332,8 @@
 /obj/item/welding_torch/proc/check_fuel()
 	if(get_fuel() <= 0 && welding)
 		toggle(1)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 //Toggles the welder off and on
 /obj/item/welding_torch/proc/toggle(message = 0)

@@ -227,10 +227,10 @@
 
 /obj/machinery/camera/proc/can_use()
 	if(!status)
-		return 0
+		return FALSE
 	if(stat & EMPED)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 /obj/machinery/camera/proc/can_see()
 	var/list/see = null
@@ -275,9 +275,9 @@
 
 /obj/machinery/camera/proc/weld(obj/item/welding_torch/WT, mob/user)
 	if(busy)
-		return 0
+		return FALSE
 	if(!WT.isOn())
-		return 0
+		return FALSE
 
 	// Do after stuff here
 	to_chat(user, SPAN_NOTICE("You start to weld the [src]..."))
@@ -287,10 +287,10 @@
 	if(do_after(user, 100))
 		busy = FALSE
 		if(!WT.isOn())
-			return 0
-		return 1
+			return FALSE
+		return TRUE
 	busy = FALSE
-	return 0
+	return FALSE
 
 /obj/machinery/camera/interact(mob/living/user)
 	if(!panel_open || isAI(user))

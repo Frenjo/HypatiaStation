@@ -69,8 +69,8 @@
 	//check children ready status
 	for (var/child_tag in children_tags)
 		if (!children_ready[child_tag])
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /datum/computer/file/embedded_program/docking/multi/finish_docking()
 	//tell children to finish docking
@@ -92,8 +92,8 @@
 	//check children ready status
 	for (var/child_tag in children_tags)
 		if (!children_ready[child_tag])
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /datum/computer/file/embedded_program/docking/multi/finish_undocking()
 	//tell children to finish undocking

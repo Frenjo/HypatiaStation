@@ -7,7 +7,7 @@
 
 /obj/item/stack/medical/bruise_pack/attack(mob/living/carbon/M, mob/user)
 	if(..())
-		return 1
+		return TRUE
 
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
@@ -16,7 +16,7 @@
 		if(affecting.open == 0)
 			if(!affecting.bandage())
 				to_chat(user, SPAN_WARNING("The wounds on [M]'s [affecting.display_name] have already been bandaged."))
-				return 1
+				return TRUE
 			else
 				for(var/datum/wound/W in affecting.wounds)
 					if(W.internal)

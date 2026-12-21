@@ -15,7 +15,7 @@
 /obj/item/transfer_valve/proc/process_activation(obj/item/D)
 
 /obj/item/transfer_valve/IsAssemblyHolder()
-	return 1
+	return TRUE
 
 /obj/item/transfer_valve/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/tank))

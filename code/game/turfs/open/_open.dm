@@ -149,7 +149,7 @@
 
 	. = ..()
 
-//returns 1 if made bloody, returns 0 otherwise
+//returns TRUE if made bloody, returns FALSE otherwise
 /turf/open/add_blood(mob/living/carbon/human/M)
 	if(!..())
 		return FALSE

@@ -278,11 +278,11 @@
 	// Toggle on/off getting signals from the station or the current Z level
 	if(src.listening_level == STATION_Z) // equals the station
 		src.listening_level = position_z
-		return 1
+		return TRUE
 	else if(position_z == TELECOMM_Z)
 		src.listening_level = STATION_Z
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 // Returns a multitool from a user depending on their mobtype.
 /obj/machinery/telecoms/proc/get_multitool(mob/user)

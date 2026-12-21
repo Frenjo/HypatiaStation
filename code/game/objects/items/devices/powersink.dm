@@ -97,10 +97,10 @@
 
 /obj/item/powersink/pwr_drain()
 	if(!attached)
-		return 0
+		return FALSE
 	var/datum/powernet/attached_powernet = attached.get_powernet()
 	if(isnotnull(attached_powernet))
-		return 1
+		return TRUE
 
 	set_light(12)
 
@@ -117,7 +117,7 @@
 					A.cell.charge = max(0, A.cell.charge - 50)
 					power_drained += 50
 
-	return 1
+	return TRUE
 
 /obj/item/powersink/process()
 	if(power_drained > max_power * 0.95)

@@ -107,7 +107,7 @@
 	src.occupant = M
 	src.add_fingerprint(usr)
 	icon_state = "implantchair_on"
-	return 1
+	return TRUE
 
 /obj/machinery/implantchair/proc/implant(mob/M)
 	if(!iscarbon(M))

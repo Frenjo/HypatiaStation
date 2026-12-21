@@ -487,7 +487,7 @@
 	var/obj/throw_item = null
 	var/mob/living/target = locate() in view(7, src)
 	if(isnull(target))
-		return 0
+		return FALSE
 
 	for_no_type_check(var/datum/data/vending_product/R, product_records)
 		if(R.amount <= 0) //Try to use a record that actually has something to dump.
@@ -501,23 +501,23 @@
 		break
 
 	if(isnull(throw_item))
-		return 0
+		return FALSE
 	spawn(0)
 		throw_item.throw_at(target, 16, 3)
 	visible_message(SPAN_DANGER("\The [src] launches [throw_item.name] at [target.name]!"))
-	return 1
+	return TRUE
 
 /obj/machinery/vending/proc/shock(mob/user, prb)
 	if(stat & (BROKEN | NOPOWER))	// unpowered, no shock
-		return 0
+		return FALSE
 	if(!prob(prb))
-		return 0
+		return FALSE
 
 	make_sparks(5, TRUE, src)
 	if(electrocute_mob(user, GET_AREA(src), src, 0.7))
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 /*
 /obj/machinery/vending/[vendors name here]   // --vending machine template   :)

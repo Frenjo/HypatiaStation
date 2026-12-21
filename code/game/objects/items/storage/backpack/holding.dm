@@ -42,7 +42,7 @@
 
 /obj/item/backpack/holding/proc/failcheck(mob/user)
 	if(prob(reliability))
-		return 1 // No failure!
+		return TRUE // No failure!
 	if(prob(reliability))
 		to_chat(user, SPAN_WARNING("The bluespace portal resists your attempt to add another item.")) // Light failure!
 	else

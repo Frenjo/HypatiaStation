@@ -27,18 +27,18 @@
 			to_chat(user, SPAN_WARNING("There is a software error with the device."))
 		else
 			to_chat(user, SPAN_INFO("The device's software appears to be fine."))
-		return 1
+		return TRUE
 	if(istype(O, /obj/machinery/door))
 		var/obj/machinery/door/D = O
 		if(D.operating == -1)
 			to_chat(user, SPAN_WARNING("There is a software error with the device."))
 		else
 			to_chat(user, SPAN_INFO("The device's software appears to be fine."))
-		return 1
+		return TRUE
 	else if(istype(O, /obj/machinery))
 		var/obj/machinery/A = O
 		if(A.emagged)
 			to_chat(user, SPAN_WARNING("There is a software error with the device."))
 		else
 			to_chat(user, SPAN_INFO("The device's software appears to be fine."))
-		return 1
+		return TRUE

@@ -122,8 +122,8 @@
 
 /obj/machinery/door/airlock/proc/isElectrified()
 	if(secondsElectrified != 0)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/machinery/door/airlock/proc/canAIControl()
 	return (aiControlDisabled != AIRLOCK_AI_CONTROL_HACK_REQUIRED && !isAllPowerCut());
@@ -291,10 +291,10 @@
 
 /obj/machinery/door/airlock/open(forced = FALSE)
 	if(operating || welded || locked)
-		return 0
+		return FALSE
 	if(!forced)
 		if(!has_power() || wires.IsIndexCut(AIRLOCK_WIRE_OPEN_DOOR))
-			return 0
+			return FALSE
 
 	use_power(360) // 360W seems much more appropriate for an actuator moving an industrial door capable of crushing people.
 	playsound(src, sound_path, sound_volume, TRUE)

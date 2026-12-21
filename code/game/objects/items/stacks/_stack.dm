@@ -190,10 +190,10 @@
 
 /obj/item/stack/proc/add(extra)
 	if(amount + extra > max_amount)
-		return 0
+		return FALSE
 	else
 		amount += extra
-	return 1
+	return TRUE
 
 /obj/item/stack/proc/add_to_stacks(mob/user)
 	var/obj/item/stack/oldsrc = src
@@ -229,7 +229,7 @@
 	if(istype(W, src.type))
 		var/obj/item/stack/S = W
 		if(S.amount >= max_amount)
-			return 1
+			return TRUE
 
 		var/to_transfer
 		if(user.get_inactive_hand()==src)

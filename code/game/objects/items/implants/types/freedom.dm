@@ -17,7 +17,7 @@
 
 /obj/item/implant/freedom/trigger(emote, mob/living/carbon/source)
 	if(src.uses < 1)
-		return 0
+		return FALSE
 	if(emote == src.activation_emote)
 		src.uses--
 		to_chat(source, "You feel a faint click.")
@@ -48,7 +48,7 @@
 /obj/item/implant/freedom/implanted(mob/living/carbon/source)
 	source.mind.store_memory("Freedom implant can be activated by using the [src.activation_emote] emote, <B>say *[src.activation_emote]</B> to attempt to activate.", 0, 0)
 	to_chat(source, "The implanted freedom implant can be activated by using the [src.activation_emote] emote, <B>say *[src.activation_emote]</B> to attempt to activate.")
-	return 1
+	return TRUE
 
 /obj/item/implant/freedom/get_data()
 	var/dat = {"

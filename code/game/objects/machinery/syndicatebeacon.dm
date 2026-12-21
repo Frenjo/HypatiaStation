@@ -163,13 +163,13 @@
 */
 /obj/machinery/singularity_beacon/proc/checkWirePower()
 	if(!attached)
-		return 0
+		return FALSE
 	var/datum/powernet/PN = attached.get_powernet()
 	if(!PN)
-		return 0
+		return FALSE
 	if(PN.avail < 1500)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 /obj/machinery/singularity_beacon/process()
 	if(!active)

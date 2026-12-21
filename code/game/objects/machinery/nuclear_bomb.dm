@@ -210,7 +210,7 @@ var/bomb_set
 	if(src.extended)
 		if(!ishuman(user) || !user.is_advanced_tool_user())
 			FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
-			return 1
+			return TRUE
 
 		user.set_machine(src)
 		var/dat = "<TT><B>Nuclear Fission Explosive</B><BR>\nAuth. Disk: <A href='byond://?src=\ref[src];auth=1'>[(src.auth ? "++++++++++" : "----------")]</A><HR>"
@@ -264,7 +264,7 @@ var/bomb_set
 		return
 	if(!ishuman(usr) || !usr.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
-		return 1
+		return TRUE
 
 	if(src.deployable)
 		to_chat(usr, SPAN_WARNING("You close several panels to make [src] undeployable."))

@@ -89,10 +89,10 @@
 		if(M.resting)
 			src.victim = M
 			icon_state = M.pulse ? "table2-active" : "table2-idle"
-			return 1
+			return TRUE
 	src.victim = null
 	icon_state = "table2-idle"
-	return 0
+	return FALSE
 
 /obj/machinery/optable/process()
 	check_victim()

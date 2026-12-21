@@ -68,7 +68,7 @@
 	if(clean)
 		program.receive_user_command(href_list["command"])
 
-	return 1
+	return TRUE
 
 
 //Airlock controller for airlock control - most airlocks on the station use this
@@ -114,7 +114,7 @@
 	if(clean)
 		program.receive_user_command(href_list["command"])
 
-	return 1
+	return TRUE
 
 
 //Access controller for door control - used in virology and the like
@@ -172,4 +172,4 @@
 	if(clean)
 		program.receive_user_command(href_list["command"])
 
-	return 1
+	return TRUE

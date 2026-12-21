@@ -428,7 +428,7 @@
 	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
 
 /obj/item/claymore/IsShield()
-	return 1
+	return TRUE
 
 /obj/item/claymore/suicide_act(mob/user)
 	user.visible_message(SPAN_DANGER("[user] is falling on \the [src]! It looks like \he's trying to commit suicide."))
@@ -456,7 +456,7 @@
 	return(BRUTELOSS)
 
 /obj/item/katana/IsShield()
-	return 1
+	return TRUE
 
 /obj/item/katana/attack(mob/living/carbon/M, mob/living/carbon/user)
 	playsound(loc, 'sound/weapons/melee/bladeslice.ogg', 50, 1, -1)

@@ -59,7 +59,7 @@
 	if(on != connected_area.lightswitch)
 		on = connected_area.lightswitch
 		update_icon()
-		return 1
+		return TRUE
 
 /obj/machinery/light_switch/emp_act(severity)
 	if(stat & (BROKEN | NOPOWER))

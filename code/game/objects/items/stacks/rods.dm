@@ -41,7 +41,7 @@
 	src.add_fingerprint(user)
 
 	if(!isturf(user.loc))
-		return 0
+		return FALSE
 
 	if(locate(/obj/structure/grille, user.loc))
 		for(var/obj/structure/grille/G in user.loc)
@@ -52,7 +52,7 @@
 				G.icon_state = "grille"
 				use(1)
 			else
-				return 1
+				return TRUE
 	else
 		if(amount < 2)
 			to_chat(user, SPAN_INFO("You need at least two rods to do this."))

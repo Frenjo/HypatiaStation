@@ -45,7 +45,7 @@
  *		air is returned from a simulated turf.
  *
  *	equivalent_pressure(zone/A, zone/B)
- *		Currently identical to A.air.compare(B.air). Returns 1 when directly connected zones are ready to be merged.
+ *		Currently identical to A.air.compare(B.air). Returns TRUE when directly connected zones are ready to be merged.
  *
  *	get_edge(zone/A, zone/B)
  *	get_edge(zone/A, turf/B)
@@ -54,7 +54,7 @@
  *	has_same_air(turf/A, turf/B)
  *		Used to determine if an unsimulated edge represents a specific turf.
  *		Simulated edges use connection_edge/contains_zone() for the same purpose.
- *		Returns 1 if A has identical gases and temperature to B.
+ *		Returns TRUE if A has identical gases and temperature to B.
  *
  *	remove_edge(connection_edge/edge)
  *	Called when an edge is erased. Removes it from processing.

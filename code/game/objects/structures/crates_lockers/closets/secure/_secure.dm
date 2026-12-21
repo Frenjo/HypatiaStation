@@ -22,16 +22,16 @@
 
 /obj/structure/closet/secure/can_open()
 	if(src.locked)
-		return 0
+		return FALSE
 	return ..()
 
 /obj/structure/closet/secure/close()
 	if(..())
 		if(broken)
 			icon_state = src.icon_off
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 /obj/structure/closet/secure/emp_act(severity)
 	for(var/obj/O in src)

@@ -255,11 +255,11 @@
 			return TRUE
 	return FALSE
 
-//checks if projectile 'P' from turf 'from' can hit whatever is behind the table. Returns 1 if it can, 0 if bullet stops.
+//checks if projectile 'P' from turf 'from' can hit whatever is behind the table. Returns TRUE if it can, FALSE if bullet stops.
 /obj/structure/table/proc/check_cover(obj/projectile/P, turf/from)
 	var/turf/cover = flipped ? GET_TURF(src) : get_step(loc, get_dir(from, loc))
 	if(get_dist(P.starting, loc) <= 1) //Tables won't help you if people are THIS close
-		return 1
+		return TRUE
 	if(GET_TURF(P.original) == cover)
 		var/chance = 20
 		if(ismob(P.original))
@@ -270,27 +270,27 @@
 			if(get_dir(loc, from) == dir)	//Flipped tables catch mroe bullets
 				chance += 20
 			else
-				return 1					//But only from one side
+				return TRUE					//But only from one side
 		if(prob(chance))
 			health -= P.damage / 2
 			if(health > 0)
 				visible_message(SPAN_WARNING("[P] hits \the [src]!"))
-				return 0
+				return FALSE
 			else
 				visible_message(SPAN_WARNING("[src] breaks down!"))
 				qdel(src)
-				return 1
-	return 1
+				return TRUE
+	return TRUE
 
 /obj/structure/table/CheckExit(atom/movable/mover, turf/target)
 	if(istype(mover) && HAS_PASS_FLAGS(mover, PASS_FLAG_TABLE))
-		return 1
+		return TRUE
 	if(flipped)
 		if(get_dir(loc, target) == dir)
 			return !density
 		else
-			return 1
-	return 1
+			return TRUE
+	return TRUE
 
 /obj/structure/table/MouseDrop_T(obj/O, mob/user)
 	if(!isitem(O) || user.get_active_hand() != O)
@@ -357,14 +357,14 @@
 	for(var/angle in list(-90, 90))
 		T = locate() in get_step(src.loc, turn(direction, angle))
 		if(T && !T.flipped)
-			return 0
+			return FALSE
 	T = locate() in get_step(src.loc, direction)
 	if(!T || T.flipped)
-		return 1
+		return TRUE
 	if(istype(T, /obj/structure/table/reinforced))
 		var/obj/structure/table/reinforced/R = T
 		if(R.status == 2)
-			return 0
+			return FALSE
 	return T.straight_table_check(direction)
 
 /obj/structure/table/verb/do_flip()
@@ -389,7 +389,7 @@
 
 /obj/structure/table/proc/unflipping_check(direction)
 	for(var/mob/M in oview(src,0))
-		return 0
+		return FALSE
 
 	var/list/L = list()
 	if(direction)
@@ -401,8 +401,8 @@
 		var/obj/structure/table/T = locate() in get_step(src.loc,new_dir)
 		if(T)
 			if(T.flipped && T.dir == src.dir && !T.unflipping_check(new_dir))
-				return 0
-	return 1
+				return FALSE
+	return TRUE
 
 /obj/structure/table/proc/do_put()
 	set category = null
@@ -420,7 +420,7 @@
 
 /obj/structure/table/proc/flip(direction)
 	if(!straight_table_check(turn(direction, 90)) || !straight_table_check(turn(direction, -90)))
-		return 0
+		return FALSE
 
 	verbs -=/obj/structure/table/verb/do_flip
 	verbs +=/obj/structure/table/proc/do_put
@@ -443,7 +443,7 @@
 	update_icon()
 	update_adjacent()
 
-	return 1
+	return TRUE
 
 /obj/structure/table/proc/unflip()
 	verbs -=/obj/structure/table/proc/do_put
@@ -459,7 +459,7 @@
 	update_icon()
 	update_adjacent()
 
-	return 1
+	return TRUE
 
 /*
  * Wooden tables
@@ -484,7 +484,7 @@
 
 /obj/structure/table/reinforced/flip(direction)
 	if(status == 2)
-		return 0
+		return FALSE
 	else
 		return ..()
 

@@ -22,7 +22,7 @@
 	if(operating == 1) //doors can still open when emag-disabled
 		return
 	if(!global.PCticker)
-		return 0
+		return FALSE
 	if(!operating) //in case of emag
 		operating = 1
 	flick("shutterc0", src)
@@ -37,7 +37,7 @@
 	if(autoclose)
 		spawn(150)
 			autoclose()		//TODO: note to self: look into this ~Carn
-	return 1
+	return TRUE
 
 /obj/machinery/door/poddoor/shutters/close()
 	if(operating)

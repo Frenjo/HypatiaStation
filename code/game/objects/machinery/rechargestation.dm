@@ -24,7 +24,7 @@
 	return 1
 
 /obj/machinery/recharge_station/allow_drop()
-	return 0
+	return FALSE
 
 /obj/machinery/recharge_station/relaymove(mob/user)
 	if(user.stat)

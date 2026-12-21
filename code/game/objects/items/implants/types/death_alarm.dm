@@ -69,7 +69,7 @@
 /obj/item/implant/death_alarm/implanted(mob/source)
 	mobname = source.real_name
 	START_PROCESSING(PCobj, src)
-	return 1
+	return TRUE
 
 // Case
 /obj/item/implantcase/death_alarm

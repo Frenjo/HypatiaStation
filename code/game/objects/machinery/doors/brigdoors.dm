@@ -90,7 +90,7 @@
 // Closes and locks doors, power check
 /obj/machinery/door_timer/proc/timer_start()
 	if(stat & (NOPOWER|BROKEN))
-		return 0
+		return FALSE
 
 	// Set releasetime
 	releasetime = world.timeofday + timetoset
@@ -108,12 +108,12 @@
 			continue
 		C.locked = 1
 		C.icon_state = C.icon_locked
-	return 1
+	return TRUE
 
 // Opens and unlocks doors, power check
 /obj/machinery/door_timer/proc/timer_end()
 	if(stat & (NOPOWER|BROKEN))
-		return 0
+		return FALSE
 
 	// Reset releasetime
 	releasetime = 0
@@ -132,7 +132,7 @@
 		C.locked = 0
 		C.icon_state = C.icon_closed
 
-	return 1
+	return TRUE
 
 // Check for releasetime timeleft
 /obj/machinery/door_timer/proc/timeleft()

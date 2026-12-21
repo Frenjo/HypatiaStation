@@ -43,10 +43,10 @@
 		return
 	if(src.z > 6)
 		to_chat(usr, SPAN_WARNING("<b>Unable to establish a connection</b>: ") + "\black You're too far away from the station!")
-		return 0
+		return FALSE
 	if(href_list["update"])
 		src.updateDialog()
-		return 1
+		return TRUE
 
 /obj/machinery/computer/crew/interact(mob/user)
 	ui_interact(user)
@@ -98,4 +98,4 @@
 		var/obj/item/clothing/under/C = H.wear_uniform
 		if(C?.has_sensor)
 			tracked |= C
-	return 1
+	return TRUE

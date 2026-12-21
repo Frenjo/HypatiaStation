@@ -437,14 +437,14 @@
 
 /obj/machinery/air_alarm/proc/shock(mob/user, prb)
 	if((stat & NOPOWER))		// unpowered, no shock
-		return 0
+		return FALSE
 	if(!prob(prb))
-		return 0 //you lucked out, no shock for you
+		return FALSE //you lucked out, no shock for you
 	make_sparks(5, TRUE, src)
 	if(electrocute_mob(user, alarm_area, src))
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 /obj/machinery/air_alarm/attack_ai(mob/user)
 	return interact(user)
