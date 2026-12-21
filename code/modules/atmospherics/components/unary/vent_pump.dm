@@ -234,12 +234,11 @@
 
 /obj/machinery/atmospherics/unary/vent_pump/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
-		var/obj/item/welding_torch/torch = tool
-		if(!torch.isOn())
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!welder.can_use(tool, user))
 			return TRUE
 
 		var/was_welded = welded
-		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(welder.do_job(tool, user, src, 2 SECONDS, SPAN_INFO("You begin to [welded ? "unweld" : "weld"] the vent.")) && welded == was_welded)
 			user.visible_message(
 				"[user] [welded ? "unwelds the vent" : "welds the vent shut"].",

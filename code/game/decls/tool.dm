@@ -79,7 +79,10 @@
 
 // Welders have to be lit, and flash the user's eyes.
 /decl/tool/welder/can_use(obj/item/welding_torch/torch, mob/user, amount = 0)
-	if(!..() || !torch.isOn())
+	if(!..())
+		return FALSE
+	if(!torch.isOn())
+		to_chat(user, SPAN_WARNING("\The [torch] needs to be lit to do this."))
 		return FALSE
 	if(torch.get_fuel() < amount)
 		FEEDBACK_NOT_ENOUGH_WELDING_FUEL(user)
