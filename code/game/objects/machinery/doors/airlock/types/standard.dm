@@ -34,7 +34,11 @@
 
 /obj/machinery/door/airlock/centcom
 	name = "CentCom Airlock"
-	icon = 'icons/obj/doors/ele.dmi'
+	icon = 'icons/obj/doors/station/centcom_base.dmi'
+	door_colour = "#595960"
+	trim_colour = "#585860"
+	stripe_base = null
+	overlays_file = 'icons/obj/doors/station/centcom_overlays.dmi'
 
 /obj/machinery/door/airlock/freezer
 	name = "Freezer Airlock"
