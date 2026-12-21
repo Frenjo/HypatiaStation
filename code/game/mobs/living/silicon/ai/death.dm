@@ -15,8 +15,7 @@
 		spawn(10)
 			explosion(src.loc, 3, 6, 12, 15)
 
-	var/obj/machinery/computer/communications/comms = pick(GLOBL.communications_consoles) // Change status.
-	comms?.post_status("ai_emotion", "BSOD")
+	update_status_displays("ai_emotion", "BSOD")
 	if(istype(loc, /obj/item/aicard))
 		loc.icon_state = "aicard-404"
 

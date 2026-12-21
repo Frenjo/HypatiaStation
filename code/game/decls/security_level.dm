@@ -32,8 +32,7 @@
 	SHOULD_CALL_PARENT(TRUE)
 
 	// Updates all status displays.
-	var/obj/machinery/computer/communications/comms = pick(GLOBL.communications_consoles)
-	comms?.post_status("alert", status_post)
+	update_status_displays("alert", status_post)
 
 	// Updates all fire alarms to display the corresponding alert light.
 	FOR_MACHINES_TYPED(alarm, /obj/machinery/fire_alarm)

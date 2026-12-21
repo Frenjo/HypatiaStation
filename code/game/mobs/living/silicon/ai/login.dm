@@ -8,6 +8,5 @@
 	regenerate_icons()
 
 	if(stat != DEAD)
-		var/obj/machinery/computer/communications/comms = pick(GLOBL.communications_consoles) // Change status.
-		comms?.post_status("ai_emotion", "Neutral")
+		update_status_displays("ai_emotion", "Neutral")
 	view_core()

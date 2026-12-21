@@ -189,11 +189,10 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 		ai_emotions.Add("Tribunal", "Tribunal Malfunctioning")
 	var/emote = input("Please, select a status!", "AI Status", null, null) in ai_emotions
 
-	var/obj/machinery/computer/communications/comms = pick(GLOBL.communications_consoles)
 	if(emote == "Friend Computer")
-		comms?.post_status("friend_computer")
+		update_status_displays("friend_computer")
 	else
-		comms?.post_status("ai_emotion", emote)
+		update_status_displays("ai_emotion", emote)
 
 /*
  * Change Hologram

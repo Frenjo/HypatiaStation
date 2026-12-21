@@ -532,6 +532,13 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 		message_admins("[key_name_admin(user)] has recalled the shuttle.", 1)
 	return
 
+// Updates the station's status displays through one of its communications consoles, if there are any left.
+/proc/update_status_displays(command, data1, data2)
+	if(!length(GLOBL.communications_consoles)) // Picking from an empty list is an error.
+		return
+	var/obj/machinery/computer/communications/console = pick(GLOBL.communications_consoles)
+	console.post_status(command, data1, data2)
+
 /obj/machinery/computer/communications/proc/post_status(command, data1, data2)
 	var/datum/radio_frequency/frequency = global.CTradio.return_frequency(status_display_freq)
 	if(isnull(frequency))
