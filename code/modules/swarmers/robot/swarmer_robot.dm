@@ -10,13 +10,10 @@
 
 	default_law_type = /datum/ai_laws/swarmer
 
-	var/selected_icon = FALSE
+	starting_model_type = /obj/item/robot_model/swarmer
+	starting_cell_type = /obj/item/cell/hyper
 
-/mob/living/silicon/robot/swarmer/New()
-	cell = new /obj/item/cell/hyper(src)
-	. = ..()
-	transform_to_model(/obj/item/robot_model/swarmer)
-	updatename()
+	var/selected_icon = FALSE
 
 /mob/living/silicon/robot/swarmer/Login()
 	. = ..()

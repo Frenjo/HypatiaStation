@@ -11,6 +11,8 @@ GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
 
 /mob/living/silicon/proc/add_silicon_verbs()
 	verbs |= GLOBL.silicon_verbs_default
+	if(!on_station_network) // These use the station's own records.
+		verbs.Remove(/mob/living/silicon/verb/show_station_manifest, /mob/living/silicon/verb/set_sensor_augmentation)
 
 /mob/living/silicon/proc/remove_silicon_verbs()
 	verbs.Remove(GLOBL.silicon_verbs_default)
@@ -23,53 +25,14 @@ GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
 	set category = PANEL_SILICON_COMMANDS
 	set name = "Show Alerts"
 
-	var/dat = "<HEAD><TITLE>Current Station Alerts</TITLE><META HTTP-EQUIV='Refresh' CONTENT='10'></HEAD><BODY>\n"
-	for(var/cat in alarms)
-		dat += "<B>[cat]</B><BR>\n"
-		var/list/alarmlist = alarms[cat]
-		if(length(alarmlist))
-			for(var/area_name in alarmlist)
-				var/datum/alarm/alarm = alarmlist[area_name]
-				dat += "<NOBR>"
-				var/cameratext = ""
-				if(alarm.cameras)
-					for(var/obj/machinery/camera/I in alarm.cameras)
-						cameratext += "[cameratext == "" ? "" : " | "]<A href='byond://?src=\ref[src];switchcamera=\ref[I]'>[I.c_tag]</A>"
-				dat += "-- [alarm.area.name] ([cameratext ? cameratext : "No Camera"])"
-
-				if(length(alarm.sources) > 1)
-					dat += " - [length(alarm.sources)] sources"
-				dat += "</NOBR><BR>\n"
-		else
-			dat += "-- All Systems Nominal<BR>\n"
-		dat += "<BR>\n"
-
-	viewalerts = 1
-	SHOW_BROWSER(src, dat, "window=aialerts")
+	show_alerts()
 
 // Robot
 /mob/living/silicon/robot/verb/robot_alerts()
 	set category = PANEL_SILICON_COMMANDS
 	set name = "Show Alerts"
 
-	var/dat = "<HEAD><TITLE>Current Station Alerts</TITLE><META HTTP-EQUIV='Refresh' CONTENT='10'></HEAD><BODY>\n"
-	for(var/cat in alarms)
-		dat += "<B>[cat]</B><BR>\n"
-		var/list/alarmlist = alarms[cat]
-		if(length(alarmlist))
-			for(var/area_name in alarmlist)
-				var/datum/alarm/alarm = alarmlist[area_name]
-				dat += "<NOBR>"
-				dat += "-- [area_name]"
-				if(length(alarm.sources) > 1)
-					dat += "- [length(alarm.sources)] sources"
-				dat += "</NOBR><BR>\n"
-		else
-			dat += "-- All Systems Nominal<BR>\n"
-		dat += "<BR>\n"
-
-	viewalerts = 1
-	SHOW_BROWSER(src, dat, "window=robotalerts")
+	show_alerts()
 
 /*
  * Show Station Manifest
@@ -123,35 +86,25 @@ GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
 	var/list = "<b>Which laws do you want to include when stating them for the crew?</b><br><br>"
 
 	if(isnotnull(laws.zeroth))
-		if(!lawcheck[1])
-			lawcheck[1] = "No" // Given Law 0's usual nature, it defaults to NOT getting reported. --NeoFite
-		list += {"<A href='byond://?src=\ref[src];lawc=0'>[lawcheck[1]] 0:</A> [laws.zeroth]<BR>"}
+		// Given Law 0's usual nature, it defaults to NOT getting reported. --NeoFite
+		list += {"<A href='byond://?src=\ref[src];lawc=0'>[get_law_check(lawcheck, 1, "No")] 0:</A> [laws.zeroth]<BR>"}
 
 	for(var/index in 1 to length(laws.ion))
 		var/law = laws.ion[index]
 		if(length(law) > 0)
-			if(!ioncheck[index])
-				ioncheck[index] = "Yes"
-			list += {"<A href='byond://?src=\ref[src];lawi=[index]'>[ioncheck[index]] [ionnum()]:</A> [law]<BR>"}
-			ioncheck.len += 1
+			list += {"<A href='byond://?src=\ref[src];lawi=[index]'>[get_law_check(ioncheck, index)] [ionnum()]:</A> [law]<BR>"}
 
 	var/number = 1
 	for(var/index in 1 to length(laws.inherent))
 		var/law = laws.inherent[index]
 		if(length(law) > 0)
-			lawcheck.len += 1
-			if(!lawcheck[number + 1])
-				lawcheck[number + 1] = "Yes"
-			list += {"<A href='byond://?src=\ref[src];lawc=[number]'>[lawcheck[number + 1]] [number]:</A> [law]<BR>"}
+			list += {"<A href='byond://?src=\ref[src];lawc=[number]'>[get_law_check(lawcheck, number + 1)] [number]:</A> [law]<BR>"}
 			number++
 
 	for(var/index in 1 to length(laws.supplied))
 		var/law = laws.supplied[index]
 		if(length(law) > 0)
-			lawcheck.len += 1
-			if(!lawcheck[number + 1])
-				lawcheck[number + 1] = "Yes"
-			list += {"<A href='byond://?src=\ref[src];lawc=[number]'>[lawcheck[number + 1]] [number]:</A> [law]<BR>"}
+			list += {"<A href='byond://?src=\ref[src];lawc=[number]'>[get_law_check(lawcheck, number + 1)] [number]:</A> [law]<BR>"}
 			number++
 	list += {"<br><br><A href='byond://?src=\ref[src];laws=1'>State Laws</A>"}
 	SHOW_BROWSER(usr, list, "window=laws")

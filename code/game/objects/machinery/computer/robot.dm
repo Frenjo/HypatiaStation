@@ -35,16 +35,14 @@
 			dat += "<A href='byond://?src=\ref[src];screen=2'>2. Emergency Full Destruct</A><BR>"
 		if(screen == 1)
 			for(var/mob/living/silicon/robot/R in GLOBL.mob_list)
-				if(isdrone(R))
-					continue //There's a specific console for drones.
+				if(!R.is_listed_on_robotics_console())
+					continue
 				if(isAI(user))
 					if (R.connected_ai != user)
 						continue
 				if(isrobot(user))
 					if (R != user)
 						continue
-				if(R.scrambledcodes)
-					continue
 
 				dat += "[R.name] |"
 				if(R.stat)
@@ -66,8 +64,11 @@
 					dat += " Slaved to [R.connected_ai.name] |"
 				else
 					dat += " Independent from AI |"
+				if(!R.is_on_robotics_console()) // Listed, but not controllable.
+					dat += " [R.braintype] Unit |<BR>"
+					continue
 				if (issilicon(user))
-					if((user.mind.has_special_role() && user.mind.original == user) && !R.emagged)
+					if((user.mind.has_special_role() && user.mind.original == user) && !R.emagged && !R.is_shell)
 						dat += "<A href='byond://?src=\ref[src];magbot=\ref[R]'>(<font color=blue><i>Hack</i></font>)</A> "
 				dat += "<A href='byond://?src=\ref[src];stopbot=\ref[R]'>(<font color=green><i>[R.canmove ? "Lockdown" : "Release"]</i></font>)</A> "
 				dat += "<A href='byond://?src=\ref[src];killbot=\ref[R]'>(<font color=red><i>Destroy</i></font>)</A>"
@@ -147,11 +148,11 @@
 		else if(href_list["killbot"])
 			if(allowed(usr))
 				var/mob/living/silicon/robot/robby = locate(href_list["killbot"])
-				if(isnotnull(robby))
+				if(isnotnull(robby) && robby.is_on_robotics_console())
 					var/choice = input("Are you certain you wish to detonate [robby.name]?") in list("Confirm", "Abort")
 					if(choice == "Confirm")
 						if(istype(robby))
-							if(robby.mind.has_special_role() && robby.emagged)
+							if(robby.mind?.has_special_role() && robby.emagged)
 								to_chat(robby, SPAN_DANGER("Extreme danger. Termination codes detected. Automatic security code scrambling and AI unlink triggered."))
 								robby.reset_identity_codes()
 
@@ -165,7 +166,7 @@
 		else if(href_list["stopbot"])
 			if(allowed(usr))
 				var/mob/living/silicon/robot/robby = locate(href_list["stopbot"])
-				if(isnotnull(robby)) // Extra sancheck because of input var references
+				if(isnotnull(robby) && robby.is_on_robotics_console()) // Extra sancheck because of input var references
 					var/choice = input("Are you certain you wish to [robby.canmove ? "lock down" : "release"] [robby.name]?") in list("Confirm", "Abort")
 					if(choice == "Confirm")
 						if(istype(robby))
@@ -187,14 +188,14 @@
 		else if(href_list["magbot"])
 			if(allowed(usr))
 				var/mob/living/silicon/robot/robby = locate(href_list["magbot"])
-				if(isnotnull(robby))
+				if(isnotnull(robby) && robby.is_on_robotics_console())
 					var/choice = input("Are you certain you wish to hack [robby.name]?") in list("Confirm", "Abort")
 					if(choice == "Confirm")
 						if(istype(robby))
 //							message_admins("\blue [key_name_admin(usr)] emagged [robby.name] using robotic console!")
 							log_game("[key_name(usr)] emagged [robby.name] using robotic console!")
-							robby.emagged = TRUE
-							if(robby.mind.has_special_role())
+							robby.unlock_hidden_modules()
+							if(robby.mind?.has_special_role())
 								robby.verbs.Add(/mob/living/silicon/robot/proc/reset_identity_codes)
 
 		src.add_fingerprint(usr)
@@ -211,7 +212,7 @@
 	while(src.timeleft)
 
 	for(var/mob/living/silicon/robot/R in GLOBL.mob_list)
-		if(!R.scrambledcodes && !isdrone(R))
+		if(R.is_on_robotics_console())
 			R.self_destruct()
 
 	return

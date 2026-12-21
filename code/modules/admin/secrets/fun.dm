@@ -299,8 +299,7 @@
 /decl/hierarchy/admin_secret/fun/friend_ai/execute(mob/user, datum/admins/admin)
 	for(var/mob/dead/ai_eye/aE in GLOBL.mob_list)
 		aE.icon_state = "ai_friend"
-	var/obj/machinery/computer/communications/comms = pick(GLOBL.communications_consoles)
-	comms?.post_status("friend_computer")
+	update_status_displays("friend_computer")
 	message_admins("[key_name_admin(user)] turned all AIs into best friends.")
 	return TRUE
 

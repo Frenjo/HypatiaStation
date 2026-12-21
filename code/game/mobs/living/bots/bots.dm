@@ -62,9 +62,22 @@
 		emagged = 2
 	locked = FALSE
 
+/mob/living/bot/can_handle_topic(mob/user)
+	. = ..()
+	if(!.)
+		return
+	if(issilicon(user) && !allowed(user)) // Not every silicon has access to the station.
+		FEEDBACK_ACCESS_DENIED(user)
+		return FALSE
+	if(user.stat || user.restrained())
+		return FALSE
+	if(!issilicon(user) && (!in_range(src, user) || !isturf(loc)))
+		return FALSE
+
 /mob/living/bot/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	add_fingerprint(user)
+	user.set_machine(src)
 	if(topic.has("power") && allowed(user))
 		if(on)
 			turn_off()

@@ -22,6 +22,6 @@
 		to_chat(user, SPAN_WARNING("\The [robby] already has a floral somatoray installed!")) // Can only have one!
 		return FALSE
 
-	model.modules.Add(new /obj/item/gun/energy/floragun(src)) // Adds a floral somatoray.
+	model.modules.Add(new /obj/item/gun/energy/floragun(model)) // Adds a floral somatoray.
 	model.rebuild()
 	return TRUE

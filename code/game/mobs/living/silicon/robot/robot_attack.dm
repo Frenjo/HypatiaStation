@@ -25,6 +25,12 @@
 	if(wiresexposed) // ... and the wires are exposed.
 		to_chat(user, SPAN_WARNING("You must close the panel first."))
 		return FALSE
+	if(is_shell) // There's no brain in here to hack.
+		to_chat(user, SPAN_WARNING("[src] is remotely controlled! Your hack attempt has triggered a system reset instead!"))
+		to_chat(src, SPAN_WARNING("Hack attempt detected. Resetting model."))
+		log_game("[key_name(user)] attempted to emag a shell [key_name(src)], which has been reset as a result.")
+		reset_model()
+		return TRUE
 	if(!do_after(user, 0.5 SECONDS) || !prob(50)) // 50% chance to fail.
 		to_chat(user, SPAN_WARNING("You fail to hack [src]'s interface."))
 		to_chat(src, SPAN_WARNING("Hack attempt detected."))
@@ -33,6 +39,12 @@
 	to_chat(user, SPAN_WARNING("You emag [src]'s interface."))
 	emag(user)
 	return TRUE
+
+// Returns whatever we're using as a brain, which can be levered out of us.
+/mob/living/silicon/robot/proc/get_brain_item()
+	RETURN_TYPE(/obj/item)
+
+	return mmi
 
 /mob/living/silicon/robot/attack_ninja(obj/item/clothing/gloves/ninja/gloves, mob/living/carbon/human/ninja, obj/item/clothing/suit/space/ninja/suit)
 	to_chat(src, SPAN_WARNING("Warning: Unauthorized access through sub-route 12, block C, detected."))
@@ -44,6 +56,25 @@
 		return 0
 	. = min(amount, cell.charge)
 	cell.charge -= .
+
+// Returns the names of everything that can be pried out of us while our cover's open and our power cell's out.
+/mob/living/silicon/robot/proc/get_removable_components()
+	RETURN_TYPE(/list)
+
+	. = list()
+	for(var/component_name in components)
+		if(component_name == "power cell")
+			continue
+		var/datum/robot_component/component = components[component_name]
+		if(component.installed != ROBOT_COMPONENT_UNINSTALLED)
+			. += component_name
+
+/mob/living/silicon/robot/proc/pry_out_component(component_name, mob/user)
+	var/datum/robot_component/component = components[component_name]
+	var/obj/item/part = component.wrapped
+	to_chat(user, SPAN_NOTICE("You remove \the [part]."))
+	part.forceMove(loc)
+	component.remove()
 
 /mob/living/silicon/robot/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
@@ -86,11 +117,12 @@
 				updateicon()
 				return TRUE
 
-			if(mmi && wiresexposed && wires.IsAllCut())
-				// Cell is out, wires are exposed, remove MMI, produce damaged chassis, baleet original mob.
-				to_chat(user, SPAN_NOTICE("You jam the crowbar into the robot and begin levering [mmi]."))
+			var/obj/item/brain_item = get_brain_item()
+			if(isnotnull(brain_item) && wiresexposed && wires.IsAllCut())
+				// Cell is out, wires are exposed, remove brain item, produce damaged chassis, baleet original mob.
+				to_chat(user, SPAN_NOTICE("You jam the crowbar into the robot and begin levering [brain_item]."))
 				if(do_after(user, 30, src))
-					to_chat(user, SPAN_NOTICE("You damage some parts of the chassis, but eventually manage to rip out [mmi]!"))
+					to_chat(user, SPAN_NOTICE("You damage some parts of the chassis, but eventually manage to rip out [brain_item]!"))
 					var/obj/item/robot_part/chassis/C = new /obj/item/robot_part/chassis(loc)
 					C.l_leg = new /obj/item/robot_part/l_leg(C)
 					C.r_leg = new /obj/item/robot_part/r_leg(C)
@@ -102,25 +134,10 @@
 					return TRUE
 
 			// Okay we're not removing the cell or an MMI, but maybe something else?
-			var/list/removable_components = list()
-			for(var/V in components)
-				if(V == "power cell")
-					continue
-				var/datum/robot_component/C = components[V]
-				if(C.installed != ROBOT_COMPONENT_UNINSTALLED)
-					removable_components.Add(V)
-
-			var/remove = input(user, "Which component do you want to pry out?", "Remove Component") as null | anything in removable_components
+			var/remove = input(user, "Which component do you want to pry out?", "Remove Component") as null | anything in get_removable_components()
 			if(!remove)
 				return TRUE
-			var/datum/robot_component/C = components[remove]
-			var/obj/item/I = C.wrapped
-			to_chat(user, SPAN_NOTICE("You remove \the [I]."))
-			I.forceMove(loc)
-
-			if(C.installed == ROBOT_COMPONENT_INSTALLED)
-				C.uninstall()
-			C.installed = ROBOT_COMPONENT_UNINSTALLED
+			pry_out_component(remove, user)
 			return TRUE
 
 		if(locked)
@@ -152,9 +169,7 @@
 		for(var/V in components)
 			var/datum/robot_component/C = components[V]
 			if(C.installed == ROBOT_COMPONENT_UNINSTALLED && istype(I, C.external_type))
-				C.installed = ROBOT_COMPONENT_INSTALLED
-				C.wrapped = I
-				C.install()
+				C.insert(I)
 				user.drop_item()
 				I.forceMove(null)
 				to_chat(user, SPAN_NOTICE("You install \the [I]."))
@@ -172,9 +187,7 @@
 				cell = I
 				to_chat(user, SPAN_NOTICE("You insert \the [I]."))
 
-				C.installed = ROBOT_COMPONENT_INSTALLED
-				C.wrapped = I
-				C.install()
+				C.insert(I)
 			return TRUE
 
 		if(istype(I, /obj/item/encryptionkey))
@@ -203,7 +216,7 @@
 		if(!opened)
 			to_chat(usr, SPAN_WARNING("You must access [src]'s internals!"))
 			return TRUE
-		if(istype(model, /obj/item/robot_model/default) && U.require_model)
+		if(!has_picked_model() && U.require_model)
 			to_chat(usr, SPAN_WARNING("[src] must choose a model before it can be upgraded!"))
 			return TRUE
 		if(U.locked)
@@ -223,7 +236,6 @@
 /mob/living/silicon/robot/attack_weapon(obj/item/W, mob/user)
 	if(!istype(W, /obj/item/robot_analyser) && !istype(W, /obj/item/health_analyser))
 		spark_system.start()
-		return TRUE
 	return ..()
 
 /mob/living/silicon/robot/attack_slime(mob/living/simple/slime/M)

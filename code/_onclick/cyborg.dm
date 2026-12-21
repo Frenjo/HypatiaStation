@@ -31,6 +31,11 @@
 	if(stat || lockcharge || weakened || stunned || paralysis)
 		return
 
+	// Clicking on something in our model's inventory equips it.
+	if(isnotnull(s_active) && s_active == model.storage && (A in model.get_stored_modules()))
+		equip_module(A)
+		return
+
 	if(next_move >= world.time)
 		return
 
@@ -47,8 +52,11 @@
 
 	// Cyborgs have no range-checking unless there is item use
 	if(isnull(W))
-		A.add_hiddenprint(src)
-		A.attack_robot(src)
+		var/slot = module_slots.Find(A)
+		if(slot)
+			select_module(slot)
+			return
+		interface_with(A)
 		return
 
 	// buckled cannot prevent machine interlinking but stops arm movement
@@ -94,6 +102,11 @@
 			W.afterattack(A, src, 0, params)
 			return
 	return
+
+// Called when we click on something without a module selected. There's no range check, as it's basically an AI click.
+/mob/living/silicon/robot/proc/interface_with(atom/A)
+	A.add_hiddenprint(src)
+	A.attack_robot(src)
 
 //Middle click cycles through selected modules.
 /mob/living/silicon/robot/MiddleClickOn(atom/A)

@@ -26,6 +26,14 @@
 	minbodytemp = 0
 	speed = 4
 
+/mob/living/simple/hostile/hivebot/New()
+	. = ..()
+	add_hivebot_overlays()
+
+// Our eyes and tools are separate from the rest of our sprite, as playable hivebots don't have them while they're empty.
+/mob/living/simple/hostile/hivebot/proc/add_hivebot_overlays()
+	add_overlay(list("eyes-basic", "tools-basic"))
+
 /mob/living/simple/hostile/hivebot/range
 	name = "Hivebot"
 	desc = "A smallish robot, this one is armed!"
@@ -73,6 +81,9 @@
 	make_smoke(5, FALSE, loc)
 	visible_message("\red <B>The [src] warps in!</B>")
 	playsound(src, 'sound/effects/EMPulse.ogg', 25, 1)
+
+/mob/living/simple/hostile/hivebot/tele/add_hivebot_overlays()
+	return
 
 /mob/living/simple/hostile/hivebot/tele/Life()
 	..()

@@ -16,28 +16,23 @@
 
 	req_access = list(ACCESS_ROBOTICS)
 
-	var/default_law_type = BASE_LAW_TYPE
-
 	// The overlay for the robot's "eye" lights.
 	var/mutable_appearance/eye_lights = null
+	var/panel_icon = 'icons/mob/silicon/robot/overlays.dmi' // The file that our open panel's overlays are in.
 
 	var/datum/wires/robot/wires
 
 	var/sight_mode = 0
 	var/custom_name = ""
-	var/custom_sprite = FALSE // Due to all the sprites involved, a var for our custom borgs may be best.
 	var/crisis //Admin-settable for combat module use.
 
 	var/obj/item/tank/jetpack/installed_jetpack = null // Added by the mining jetpack upgrade.
 
 	//3 Modules can be activated at any one time.
 	var/obj/item/robot_model/model = null
-	var/module_active = null
-	var/module_state_1 = null
-	var/module_state_2 = null
-	var/module_state_3 = null
+	var/obj/item/module_active = null // The selected module, which is always in one of the slots.
+	var/list/obj/item/module_slots = list(null, null, null)
 
-	var/obj/item/radio/borg/radio = null
 	var/mob/living/silicon/ai/connected_ai = null
 	var/obj/item/cell/cell = null
 	var/obj/machinery/camera/camera = null
@@ -46,6 +41,9 @@
 
 	// Components are basically robot organs.
 	var/list/components
+
+	var/starting_model_type = /obj/item/robot_model/default // The type of model that we're created with.
+	var/starting_cell_type = /obj/item/cell/apc // The type of power cell that we're created with.
 
 	var/obj/item/mmi/mmi = null
 
@@ -58,7 +56,6 @@
 	var/has_power = 1
 	var/ident = 0
 	//var/list/laws = list()
-	var/viewalerts = 0
 	var/lower_mod = 0
 	var/datum/effect/system/ion_trail_follow/ion_trail = null
 	var/datum/effect/system/spark_spread/spark_system //So they can initialize sparks whenever/N

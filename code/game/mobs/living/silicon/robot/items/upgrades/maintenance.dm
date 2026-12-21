@@ -14,12 +14,7 @@
 	if(!..())
 		return FALSE
 
-	robby.uneq_all()
-	for(var/camera_network in robby.model.camera_networks)
-		robby.camera.network.Remove(camera_network)
-	QDEL_NULL(robby.model)
-	robby.status_flags &= CANPUSH
-	robby.transform_to_model(/obj/item/robot_model/default)
+	robby.reset_model()
 	return TRUE
 
 /*
@@ -41,10 +36,11 @@
 	if(!..())
 		return FALSE
 
+	var/old_name = robby.name
 	robby.name = heldname
 	robby.custom_name = heldname
 	robby.real_name = heldname
-	robby.notify_ai(3, robby.name, heldname)
+	robby.notify_ai(3, old_name, heldname)
 	return TRUE
 
 /*
@@ -66,6 +62,6 @@
 		for(var/mob/dead/ghost/ghost in GLOBL.player_list)
 			if(ghost.mind?.current == robby)
 				robby.key = ghost.key
-	robby.stat = CONSCIOUS
+	robby.reboot()
 	robby.notify_ai(1)
 	return TRUE

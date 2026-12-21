@@ -33,8 +33,16 @@
 
 	var/drone_only
 
+// Returns TRUE if the provided mob can speak on this channel.
+/decl/language/binary/proc/can_transmit(mob/living/speaker)
+	return speaker.binarycheck()
+
+// Returns TRUE if the listener can hear the speaker on this channel.
+/decl/language/binary/proc/can_receive(mob/living/listener, mob/living/speaker)
+	return isAI(listener) || listener.binarycheck()
+
 /decl/language/binary/broadcast(mob/living/speaker, message, speaker_mask)
-	if(!speaker.binarycheck())
+	if(!can_transmit(speaker))
 		return
 	if(isnull(message))
 		return
@@ -49,15 +57,16 @@
 	for_no_type_check(var/mob/living/S, GLOBL.living_mob_list)
 		if(drone_only && !isdrone(S))
 			continue
-		if(isAI(S))
-			message_start = "<i><span class='game say'>[name], <a href='byond://?src=\ref[S];track2=\ref[S];track=\ref[src];trackname=[html_encode(speaker.name)]'><span class='name'>[speaker.name]</span></a>"
-		else if(!S.binarycheck())
+		if(!can_receive(S, speaker))
 			continue
+		var/listener_message_start = message_start
+		if(isAI(S))
+			listener_message_start = "<i><span class='game say'>[name], <a href='byond://?src=\ref[S];track2=\ref[S];track=\ref[speaker];trackname=[html_encode(speaker.name)]'><span class='name'>[speaker.name]</span></a>"
 
-		S.show_message("[message_start] [message_body]", 2)
+		S.show_message("[listener_message_start] [message_body]", 2)
 
-	var/list/listening = hearers(1, src)
-	listening.Remove(src)
+	var/list/listening = hearers(1, speaker)
+	listening.Remove(speaker)
 
 	for(var/mob/living/M in listening)
 		if(issilicon(M) || M.binarycheck())

@@ -323,6 +323,9 @@ RESPAWN 1
 ## Allow ai job?
 ALLOW_AI 1
 
+## If enabled, allows AIs to remotely control shells, which are robots built with a remote shell interface.
+ALLOW_AI_SHELLS 0
+
 ## If enabled, allows the spawning of maintenance drones.
 ALLOW_DRONE_SPAWN 1
 

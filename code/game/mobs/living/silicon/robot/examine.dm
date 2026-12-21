@@ -5,6 +5,14 @@
 	if(desc)
 		. += SPAN_INFO(desc)
 
+// Returns any lines about how we can be remotely controlled.
+/mob/living/silicon/robot/proc/get_shell_examine_text()
+	RETURN_TYPE(/list)
+
+	. = list()
+	if(is_shell && stat != DEAD)
+		. += SPAN_INFO("It appears to be an [is_empty_shell() ? "empty" : "active"] shell.")
+
 /mob/living/silicon/robot/get_examine_text()
 	. = ..()
 	if(getBruteLoss())
@@ -19,7 +27,7 @@
 		else
 			. += SPAN_DANGER("It looks severely burnt and heat-warped!")
 
-	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_crit)) // If it's in the "critically damaged" state.
+	if(health < get_critical_health()) // If it's in the "critically damaged" state.
 		. += SPAN_WARNING("It looks barely operational.")
 
 	if(opened)
@@ -30,9 +38,11 @@
 	if(!has_power)
 		. += SPAN_WARNING("It appears to be running on backup power.")
 
+	. += get_shell_examine_text()
+
 	switch(stat)
 		if(CONSCIOUS)
-			if(isnull(client))
+			if(isnull(client) && !is_shell)
 				. += "It appears to be in stand-by mode." // AFK
 		if(UNCONSCIOUS)
 			. += SPAN_WARNING("It doesn't seem to be responding.")

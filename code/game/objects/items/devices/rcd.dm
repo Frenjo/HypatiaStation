@@ -101,7 +101,7 @@
 		to_chat(user, SPAN_WARNING("There's something in the way."))
 		return
 	if(!has_matter(job.cost, user))
-		warn_no_matter(user)
+		warn_no_matter(user, job.cost)
 		return
 
 	to_chat(user, job.message)
@@ -115,19 +115,20 @@
 			to_chat(user, SPAN_WARNING("\The [src] can't finish, as something has changed there."))
 			return
 	if(!use_matter(job.cost, user))
-		warn_no_matter(user)
+		warn_no_matter(user, job.cost)
 		return
 	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-	job.finish(A)
+	job.finish(A, user)
 
 /obj/item/rcd/proc/update_matter_desc()
 	desc = "An RCD. It currently holds [matter]/[max_matter] matter-units."
 
-/obj/item/rcd/proc/warn_no_matter(mob/user)
+/obj/item/rcd/proc/warn_no_matter(mob/user, amount)
 	to_chat(user, SPAN_WARNING("\The [src] doesn't have enough matter."))
 
+// Negative amounts give matter back, which we need to have room for.
 /obj/item/rcd/proc/has_matter(amount, mob/user)
-	return matter >= amount
+	return matter >= amount && matter - amount <= max_matter
 
 // Returns TRUE if there was enough matter to use.
 /obj/item/rcd/proc/use_matter(amount, mob/user)
@@ -148,7 +149,7 @@
 /obj/item/rcd/robot/update_matter_desc()
 	return
 
-/obj/item/rcd/robot/warn_no_matter(mob/user)
+/obj/item/rcd/robot/warn_no_matter(mob/user, amount)
 	to_chat(user, SPAN_WARNING("You don't have enough power to use \the [src]."))
 
 /obj/item/rcd/robot/has_matter(amount, mob/user)

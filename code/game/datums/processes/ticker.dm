@@ -384,21 +384,26 @@ PROCESS_DEF(ticker)
 	set waitfor = FALSE
 	for(var/mob/living/silicon/ai/aiPlayer in GLOBL.mob_list)
 		if(aiPlayer.stat != DEAD)
-			to_world("<b>[aiPlayer.name] (Played by: [aiPlayer.key])'s laws at the end of the game were:</b>")
+			to_world("<b>[aiPlayer.name] (Played by: [aiPlayer.get_active_body().key])'s laws at the end of the game were:</b>")
 		else
-			to_world("<b>[aiPlayer.name] (Played by: [aiPlayer.key])'s laws when it was deactivated were:</b>")
+			to_world("<b>[aiPlayer.name] (Played by: [aiPlayer.get_active_body().key])'s laws when it was deactivated were:</b>")
 		aiPlayer.show_laws(1)
 
 		if(length(aiPlayer.connected_robots))
-			var/robolist = "<b>The AI's loyal minions were:</b> "
+			var/list/minions = list()
 			for(var/mob/living/silicon/robot/robo in aiPlayer.connected_robots)
-				robolist += "[robo.name][robo.stat ?" (Deactivated) (Played by: [robo.key]), " : " (Played by: [robo.key]), "]"
-			to_world(robolist)
+				if(robo.is_shell) // Nobody's really in these, and whoever was controlling one is listed under their own body.
+					continue
+				minions += "[robo.name][robo.stat ? " (Deactivated)" : ""] (Played by: [robo.key])"
+			if(length(minions))
+				to_world("<b>The AI's loyal minions were:</b> [jointext(minions, ", ")]")
 
 	for(var/mob/living/silicon/robot/robo in GLOBL.mob_list)
 		if(isnull(robo))
 			continue
-		if(isnotnull(robo.connected_ai))
+		if(isnotnull(robo.connected_ai) || robo.is_shell)
+			continue
+		if(isdrone(robo) && !robo.emagged) // Drones never have an AI, so they're only worth mentioning if somebody subverted them.
 			continue
 
 		if(robo.stat != DEAD)
@@ -414,6 +419,9 @@ PROCESS_DEF(ticker)
 	for(var/role_path in subtypesof(/decl/special_role))
 		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
 		role.declare_report()
+
+	for_no_type_check(var/datum/hivebot_hive/hivebot_hive, GLOBL.awakened_hivebot_hives)
+		to_world(hivebot_hive.get_report())
 
 	//Print a list of antagonists to the server log
 	var/list/total_antagonists = list()

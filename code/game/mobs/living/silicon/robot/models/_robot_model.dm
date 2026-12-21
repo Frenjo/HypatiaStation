@@ -7,6 +7,7 @@
 	icon_state = "std_module"
 	w_class = 100
 	item_state = "electronic"
+	storage_type = /datum/storage/robot_modules
 	obj_flags = OBJ_FLAG_CONDUCT
 
 	// The visible display name of the model.
@@ -56,14 +57,36 @@
 			O.emp_act(severity)
 	. = ..()
 
+// Returns every module which can be equipped, in the order that they're listed in.
+/obj/item/robot_model/proc/get_stored_modules()
+	RETURN_TYPE(/list/obj/item)
+
+	. = list()
+	var/mob/living/silicon/robot/robby = loc
+	for(var/obj/item/module in modules)
+		if(GC_DESTROYED(module) || (istype(robby) && (module in robby.module_slots)))
+			continue
+		. += module
+
 /obj/item/robot_model/proc/on_transform_to(mob/living/silicon/robot/robby)
 	return
 
 /obj/item/robot_model/proc/on_move(mob/living/silicon/robot/robby)
 	return
 
+// Puts any ore that we're standing on into our satchel, if it's equipped.
+/obj/item/robot_model/proc/pick_up_ore(mob/living/silicon/robot/robby)
+	var/turf/open/floor/plating/asteroid/new_loc = robby.loc
+	if(!istype(new_loc))
+		return
+	var/obj/item/bag/ore/satchel = locate() in robby.module_slots
+	if(isnotnull(satchel))
+		new_loc.attack_by(satchel, robby)
+
 /obj/item/robot_model/proc/respawn_consumable(mob/living/silicon/robot/robby)
 	SHOULD_CALL_PARENT(TRUE)
+
+	rebuild() // Clears out anything that's been used up, so that it can be replaced.
 
 	var/obj/item/flash/flasher = locate() in modules
 	if(isnotnull(flasher))
@@ -74,11 +97,66 @@
 		else if(flasher.times_used)
 			flasher.times_used--
 
+	var/obj/item/gun/energy/taser/robot/taser = locate() in modules
+	if(isnotnull(taser) && taser.power_supply.charge < taser.power_supply.maxcharge)
+		taser.power_supply.give(taser.charge_cost)
+
+	var/obj/item/lightreplacer/replacer = locate() in modules
+	replacer?.Charge(robby)
+
+// Cleans the floor that a cyborg's standing on, and anything lying there.
+/obj/item/robot_model/proc/clean_floor(mob/living/silicon/robot/robby)
+	var/turf/tile = robby.loc
+	if(!isturf(tile))
+		return
+
+	tile.clean_blood()
+	if(isopenturf(tile))
+		var/turf/open/S = tile
+		S.dirt = 0
+
+	for_no_type_check(var/atom/movable/A, tile)
+		if(istype(A, /obj/effect))
+			if(isrune(A) || istype(A, /obj/effect/decal/cleanable) || istype(A, /obj/effect/overlay))
+				qdel(A)
+			continue
+
+		if(isitem(A))
+			var/obj/item/cleaned_item = A
+			cleaned_item.clean_blood()
+			continue
+
+		if(ishuman(A))
+			var/mob/living/carbon/human/cleaned_human = A
+			if(cleaned_human.lying)
+				if(isnotnull(cleaned_human.head))
+					cleaned_human.head.clean_blood()
+					cleaned_human.update_inv_head(FALSE)
+				if(isnotnull(cleaned_human.wear_suit))
+					cleaned_human.wear_suit.clean_blood()
+					cleaned_human.update_inv_wear_suit(FALSE)
+				else if(isnotnull(cleaned_human.wear_uniform))
+					cleaned_human.wear_uniform.clean_blood()
+					cleaned_human.update_inv_wear_uniform(FALSE)
+				if(isnotnull(cleaned_human.shoes))
+					cleaned_human.shoes.clean_blood()
+					cleaned_human.update_inv_shoes(FALSE)
+				cleaned_human.clean_blood(TRUE)
+				to_chat(cleaned_human, SPAN_WARNING("[robby] cleans your face!"))
+
+// Adds one to a stack of materials, up to the provided maximum. This makes a new one if it's been used up.
+/obj/item/robot_model/proc/refill_stack(stack_type, maximum)
+	var/obj/item/stack/stack = locate(stack_type) in modules
+	if(isnull(stack))
+		modules.Add(new stack_type(src, 1))
+	else if(stack.amount < maximum)
+		stack.amount++
+
 /obj/item/robot_model/proc/rebuild() // Rebuilds the list so it's possible to add/remove items from the module.
 	var/list/temp_list = modules
 	modules = list()
 	for(var/obj/O in temp_list)
-		if(isnotnull(O))
+		if(!GC_DESTROYED(O))
 			modules.Add(O)
 
 /obj/item/robot_model/proc/add_languages(mob/living/silicon/robot/robby)
@@ -108,14 +186,7 @@
 	for(var/obj/module in modules)
 		if(!(module.type in emag_modules))
 			continue
-		if(robby.activated(module))
-			robby.module_active = null
-		if(robby.module_state_1 == module)
-			robby.module_state_1 = null
-		else if(robby.module_state_2 == module)
-			robby.module_state_2 = null
-		else if(robby.module_state_3 == module)
-			robby.module_state_3 = null
+		robby.u_equip(module)
 		modules.Remove(module)
 		qdel(module)
 	rebuild()

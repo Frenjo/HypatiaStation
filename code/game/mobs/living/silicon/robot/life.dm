@@ -11,6 +11,7 @@
 	if(isnotnull(client))
 		handle_regular_hud_updates()
 		update_items()
+		refresh_module_inventory()
 	if(stat != DEAD) //still using power
 		use_power()
 		process_killswitch()
@@ -33,11 +34,7 @@
 		C.update_power_state()
 
 	if(isnotnull(cell) && is_component_functioning("power cell") && cell.charge > 0)
-		if(isnotnull(module_state_1))
-			cell.use(3)
-		if(isnotnull(module_state_2))
-			cell.use(3)
-		if(isnotnull(module_state_3))
+		for(var/i in 1 to length(get_equipped_modules()))
 			cell.use(3)
 
 		has_power = TRUE
@@ -48,7 +45,7 @@
 
 /mob/living/silicon/robot/proc/handle_regular_status_updates()
 	if(isnotnull(camera) && !scrambledcodes)
-		camera.status = (stat == DEAD || wires.IsIndexCut(BORG_WIRE_CAMERA))
+		camera.status = stat != DEAD && !wires.IsIndexCut(BORG_WIRE_CAMERA)
 
 	updatehealth()
 
@@ -59,11 +56,11 @@
 	if(resting)
 		Weaken(5)
 
-	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) && stat != DEAD) //die only once
+	if(health < get_death_health() && stat != DEAD) //die only once
 		death()
 
-	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_crit)) // Robot enters 'critically damaged' state.
-		if(isnotnull(module_state_1) || isnotnull(module_state_2) || isnotnull(module_state_3))
+	if(health < get_critical_health()) // Robot enters 'critically damaged' state.
+		if(length(get_equipped_modules()))
 			uneq_all()
 			to_chat(src, SPAN_DANGER("SYSTEM ERROR: Critical damage sustained! All modules unresponsive!"))
 
@@ -179,9 +176,7 @@
 				if(isnotnull(tra.current))
 					// Anything from this file is cleared by regular_hud_updates(), so these don't build up.
 					client.images.Add(image('icons/hud/hud.dmi', tra.current, "hudtraitor"))
-		if(isnotnull(connected_ai))
-			connected_ai.connected_robots.Remove(src)
-			connected_ai = null
+		set_connected_ai(null)
 		if(isnotnull(mind))
 			mind.assign_special_role(/decl/special_role/traitor)
 
@@ -213,12 +208,15 @@
 		for(var/obj/I in contents)
 			if(isnotnull(I) && !(istype(I, /obj/item/cell) || isradio(I) || istype(I, /obj/machinery/camera) || istype(I, /obj/item/mmi)))
 				client.screen.Add(I)
-	if(isnotnull(module_state_1))
-		module_state_1:screen_loc = UI_INV1
-	if(isnotnull(module_state_2))
-		module_state_2:screen_loc = UI_INV2
-	if(isnotnull(module_state_3))
-		module_state_3:screen_loc = UI_INV3
+	var/static/list/slot_locations = list(UI_INV1, UI_INV2, UI_INV3)
+	for(var/slot in 1 to length(module_slots))
+		var/obj/item/module = module_slots[slot]
+		if(isnull(module))
+			continue
+		module.screen_loc = slot_locations[slot]
+		if(istype(module, /obj/item/stack))
+			var/obj/item/stack/stack = module
+			stack.show_amount()
 	updateicon()
 
 /mob/living/silicon/robot/proc/process_killswitch()

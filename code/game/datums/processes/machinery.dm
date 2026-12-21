@@ -106,9 +106,9 @@ PROCESS_DEF(machinery)
 
 // rebuild all power networks from scratch - only called at world creation or by the admin verb
 /datum/process/machinery/proc/makepowernets()
-	for_no_type_check(var/datum/powernet/power_network, powernets)
-		qdel(power_network)
-	powernets.Cut()
+	for_no_type_check(var/datum/powernet/power_network, powernets.Copy())
+		if(power_network.made_of_cables)
+			qdel(power_network)
 
 	for_no_type_check(var/obj/structure/cable/power_cable, GLOBL.cable_list)
 		if(isnull(power_cable.powernet))

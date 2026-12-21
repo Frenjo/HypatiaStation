@@ -136,7 +136,7 @@
 /mob/proc/unset_machine()
 	machine = null
 
-/mob/proc/set_machine(obj/O)
+/mob/proc/set_machine(atom/movable/O)
 	if(isnotnull(machine))
 		unset_machine()
 	machine = O

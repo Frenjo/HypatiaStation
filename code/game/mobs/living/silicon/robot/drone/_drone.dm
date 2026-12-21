@@ -21,13 +21,11 @@
 
 	default_law_type = /datum/ai_laws/drone
 
-	// We need to keep track of a few module items so we don't need to do list operations
-	// every time we need them. These get set in New() after the module is chosen.
+	starting_model_type = /obj/item/robot_model/drone
+	starting_cell_type = /obj/item/cell/high // They are unable to be upgraded, so let's give them a bit of a better battery.
 
-	var/obj/item/stack/sheet/steel/cyborg/stack_metal = null
-	var/obj/item/stack/sheet/wood/cyborg/stack_wood = null
-	var/obj/item/stack/sheet/glass/cyborg/stack_glass = null
-	var/obj/item/stack/sheet/plastic/cyborg/stack_plastic = null
+	// We need to keep track of this so we don't need to look for it every time that we need it.
+	// This gets set in New() after the module is chosen.
 	var/obj/item/matter_decompiler/decompiler = null
 
 	// Used for self-mailing.
@@ -40,35 +38,13 @@
 
 	verbs.Add(/mob/living/proc/ventcrawl)
 	verbs.Add(/mob/living/proc/hide)
-
-	// They are unable to be upgraded, so let's give them a bit of a better battery.
-	cell = new /obj/item/cell/high(src)
-
-	// NO BRAIN.
-	mmi = null
-
-	// We need to screw with their HP a bit. They have around one fifth as much HP as a full borg.
-	for(var/V in components)
-		if(V != "power cell")
-			var/datum/robot_component/C = components[V]
-			C.max_damage = 10
-
 	verbs.Remove(/mob/living/silicon/robot/verb/namepick)
-	transform_to_model(/obj/item/robot_model/drone)
-
-	// Grab stacks.
-	stack_metal = locate(/obj/item/stack/sheet/steel/cyborg) in model
-	stack_wood = locate(/obj/item/stack/sheet/wood/cyborg) in model
-	stack_glass = locate(/obj/item/stack/sheet/glass/cyborg) in model
-	stack_plastic = locate(/obj/item/stack/sheet/plastic/cyborg) in model
 
 	// Grab decompiler.
 	decompiler = locate(/obj/item/matter_decompiler) in model
 
 	// Some tidying-up.
 	flavor_text = "It's a tiny little repair drone. The casing is stamped with an NT log and the subscript: 'NanoTrasen Recursive Repair Systems: Fixing Tomorrow's Problem, Today!'"
-	updatename()
-	updateicon()
 
 /mob/living/silicon/robot/drone/Login()
 	. = ..()
@@ -77,6 +53,38 @@
 		selected_icon = TRUE
 
 // Redefining some robot procs...
+// There's a specific console for drones.
+/mob/living/silicon/robot/drone/is_on_robotics_console()
+	return FALSE
+
+// We need to screw with their HP a bit. They have around one fifth as much HP as a full borg.
+/mob/living/silicon/robot/drone/initialize_components()
+	. = ..()
+	for(var/component_name in components)
+		if(component_name == "power cell")
+			continue
+		var/datum/robot_component/component = components[component_name]
+		component.max_damage = 10
+
+/mob/living/silicon/robot/drone/play_startup_sound()
+	playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
+
+/mob/living/silicon/robot/drone/get_health_icon_state()
+	switch(health)
+		if(35 to INFINITY)
+			return "health0"
+		if(25 to 35)
+			return "health1"
+		if(15 to 25)
+			return "health2"
+		if(5 to 15)
+			return "health3"
+		if(0 to 5)
+			return "health4"
+		if(-35 to 0)
+			return "health5"
+	return "health6"
+
 /mob/living/silicon/robot/drone/updatename()
 	real_name = "maintenance drone ([rand(100, 999)])"
 	name = real_name
@@ -113,7 +121,7 @@
 
 	emagged = TRUE
 	lawupdate = FALSE
-	connected_ai = null
+	set_connected_ai(null)
 	clear_supplied_laws()
 	clear_inherent_laws()
 	laws = new /datum/ai_laws/syndicate_override()
@@ -229,18 +237,25 @@
 	spawn(0)
 		if(isnull(C))
 			return
-		var/response = alert(C, "Someone is attempting to reboot a maintenance drone. Would you like to play as one?", "Maintenance drone reboot", "Yes", "No", "Never for this round.")
+		var/response = alert(C, "Someone is attempting to reboot a maintenance drone. Would you like to play as one?", "Maintenance drone reboot", "Yes", "No", "Never for this round")
 		if(isnull(C) || ckey)
 			return
 		if(response == "Yes")
 			transfer_personality(C)
 		else if(response == "Never for this round")
-			C.prefs.be_special ^= BE_PAI
+			C.prefs.be_special &= ~BE_PAI
+
+/mob/living/silicon/robot/drone/reboot()
+	icon_state = replacetext(icon_state, "-dead", "")
+	. = ..()
 
 /mob/living/silicon/robot/drone/proc/transfer_personality(client/player)
 	if(isnull(player))
 		return
 
+	reboot()
+	if(mind != player.mob?.mind) // This belongs to whoever played us before.
+		mind = null
 	ckey = player.ckey
 
 	if(isnotnull(player.mob?.mind))

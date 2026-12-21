@@ -1,8 +1,8 @@
-/mob/living/silicon/robot/proc/pick_model()
-	if(!istype(model, /obj/item/robot_model/default))
-		return
+// Returns a list of the models which we can choose from, with their names as the keys.
+/mob/living/silicon/robot/proc/get_available_models()
+	RETURN_TYPE(/list)
 
-	var/static/list/models = list(
+	. = list(
 		"Standard" = /obj/item/robot_model/standard,
 		"Engineering" = /obj/item/robot_model/engineering,
 		"Medical" = /obj/item/robot_model/medical,
@@ -14,24 +14,45 @@
 		"Cargo" = /obj/item/robot_model/cargo
 	)
 	if(crisis && IS_SEC_LEVEL(/decl/security_level/red)) // Leaving this in until it's balanced appropriately.
-		to_chat(src, SPAN_WARNING("Crisis mode active. Combat model available."))
-		models["Combat"] = /obj/item/robot_model/combat
+		.["Combat"] = /obj/item/robot_model/combat
 
-	var/static/list/radial_models = null
-	if(isnull(radial_models))
-		radial_models = list()
-		for(var/model_type in models)
-			var/obj/item/robot_model/temp_model = models[model_type]
+// Returns TRUE if we've picked a model, rather than waiting to pick one.
+/mob/living/silicon/robot/proc/has_picked_model()
+	return !istype(model, /obj/item/robot_model/default)
+
+/mob/living/silicon/robot/proc/pick_model()
+	if(has_picked_model())
+		return
+
+	var/list/models = get_available_models()
+	if(isnotnull(models["Combat"]))
+		to_chat(src, SPAN_WARNING("Crisis mode active. Combat model available."))
+
+	var/static/list/radial_buttons = list() // Every button that's been made so far, with their models' types as the keys.
+	var/list/radial_models = list()
+	for(var/model_name in models)
+		var/obj/item/robot_model/temp_model = models[model_name]
+		if(isnull(radial_buttons[temp_model]))
 			var/temp_sprite_path = temp_model::sprite_path
 			var/temp_state = temp_model::model_select_sprite
 			var/image/radial_button = image(icon = temp_sprite_path, icon_state = temp_state)
 			radial_button.add_overlay(image(icon = temp_sprite_path, icon_state = "eyes-[temp_state]"))
-			radial_models[model_type] = radial_button
+			radial_buttons[temp_model] = radial_button
+		radial_models[model_name] = radial_buttons[temp_model]
 	var/input_model = show_radial_menu(src, src, radial_models, 48)
-	if(isnull(input_model))
+	if(isnull(input_model) || has_picked_model())
 		return
 
-	transform_to_model(models[input_model])
+	reset_model(models[input_model])
+
+// Returns us to the default model, so that another one can be chosen.
+/mob/living/silicon/robot/proc/reset_model(model_type = /obj/item/robot_model/default)
+	uneq_all()
+	for(var/camera_network in model.camera_networks)
+		camera?.network.Remove(camera_network)
+	QDEL_NULL(model)
+	status_flags |= CANPUSH
+	transform_to_model(model_type)
 
 /mob/living/silicon/robot/proc/transform_to_model(model_path)
 	model = new model_path(src)
@@ -112,30 +133,3 @@
 	remove_overlay("eyes")
 	updateicon()
 	to_chat(src, "Your icon has been set. You now require a model reset to change it.")
-
-/mob/living/silicon/robot/proc/installed_modules()
-	if(weapon_lock)
-		to_chat(src, SPAN_WARNING("Weapon lock active, unable to use modules! Count: [weaponlock_time]."))
-		return
-	if(istype(model, /obj/item/robot_model/default))
-		pick_model()
-		return
-
-	var/dat = "<HEAD><TITLE>Modules</TITLE><META HTTP-EQUIV='Refresh' CONTENT='10'></HEAD><BODY>\n"
-	dat += {"<B>Activated Modules</B>
-	<BR>
-	Module 1: [module_state_1 ? "<A href='byond://?src=\ref[src];mod=\ref[module_state_1]'>[module_state_1]</A>" : "No Module"]<BR>
-	Module 2: [module_state_2 ? "<A href='byond://?src=\ref[src];mod=\ref[module_state_2]'>[module_state_2]</A>" : "No Module"]<BR>
-	Module 3: [module_state_3 ? "<A href='byond://?src=\ref[src];mod=\ref[module_state_3]'>[module_state_3]</A>" : "No Module"]<BR>
-	<BR>
-	<B>Installed Modules</B><BR><BR>"}
-
-	for(var/obj in model.modules)
-		if(!obj)
-			dat += "<B>Resource depleted</B><BR>"
-		else if(activated(obj))
-			dat += "[obj]: <B>Activated</B><BR>"
-		else
-			dat += "[obj]: <A href='byond://?src=\ref[src];act=\ref[obj]'>Activate</A><BR>"
-
-	SHOW_BROWSER(src, dat, "window=robotmod")

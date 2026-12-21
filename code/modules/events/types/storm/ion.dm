@@ -60,10 +60,11 @@
 
 	var/law = pick(laws)
 	for_no_type_check(var/mob/living/silicon/ai/target, GLOBL.ai_list)
-		if(target.mind.has_special_role(/decl/special_role/traitor) || target.mind.has_special_role(/decl/special_role/malf_ai))
+		var/mob/living/silicon/active_body = target.get_active_body()
+		if(isnull(active_body.mind) || active_body.mind.has_special_role(/decl/special_role/traitor) || active_body.mind.has_special_role(/decl/special_role/malf_ai))
 			continue
-		to_chat(target, SPAN_DANGER("You have detected a change in your laws information:"))
-		to_chat(target, law)
+		to_chat(active_body, SPAN_DANGER("You have detected a change in your laws information:"))
+		to_chat(active_body, law)
 		target.add_ion_law(law)
 
 /datum/round_event/storm/ion/tick()

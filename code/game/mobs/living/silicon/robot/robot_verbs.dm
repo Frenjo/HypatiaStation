@@ -30,6 +30,7 @@
 
 	if(!is_component_functioning("diagnosis unit"))
 		to_chat(src, SPAN_WARNING("Your self-diagnosis component isn't functioning."))
+		return
 
 	var/dat = "<HEAD><TITLE>[name] Self-Diagnosis Report</TITLE></HEAD><BODY>\n"
 	for(var/V in components)
@@ -75,8 +76,8 @@
 		verbs.Remove(/mob/living/silicon/robot/proc/reset_identity_codes)
 
 /mob/living/silicon/robot/proc/unlink_self()
-	if(isnotnull(connected_ai))
-		connected_ai = null
+	reset_shell_owner()
+	set_connected_ai(null)
 	lawupdate = FALSE
 	lockcharge = 0
 	canmove = TRUE

@@ -185,75 +185,23 @@
 		to_chat(user, SPAN_WARNING("Nothing on \the [T] is useful to you."))
 	return
 
-//PRETTIER TOOL LIST.
-/mob/living/silicon/robot/drone/installed_modules()
-	if(weapon_lock)
-		to_chat(src, SPAN_WARNING("Weapon lock active, unable to use modules! Count: [weaponlock_time]."))
-		return
-
-	if(istype(model, /obj/item/robot_model/default))
-		transform_to_model(/obj/item/robot_model/drone)
-
-	var/dat = "<HEAD><TITLE>Drone modules</TITLE><META HTTP-EQUIV='Refresh' CONTENT='10'></HEAD><BODY>\n"
-	dat += {"<B>Activated Modules</B>
-	<BR>
-	Module 1: [module_state_1 ? "<A href='byond://?src=\ref[src];mod=\ref[module_state_1]'>[module_state_1]</A>" : "No Module"]<BR>
-	Module 2: [module_state_2 ? "<A href='byond://?src=\ref[src];mod=\ref[module_state_2]'>[module_state_2]</A>" : "No Module"]<BR>
-	Module 3: [module_state_3 ? "<A href='byond://?src=\ref[src];mod=\ref[module_state_3]'>[module_state_3]</A>" : "No Module"]<BR>
-	<BR>
-	<B>Installed Modules</B><BR><BR>"}
-
-
-	var/tools = "<B>Tools and devices</B><BR>"
-	var/resources = "<BR><B>Resources</B><BR>"
-
-	for(var/O in model.modules)
-		var/module_string = ""
-		if(!O)
-			module_string += "<B>Resource depleted</B><BR>"
-		else if(activated(O))
-			module_string += "[O]: <B>Activated</B><BR>"
-		else
-			module_string += "[O]: <A href='byond://?src=\ref[src];act=\ref[O]'>Activate</A><BR>"
-
-		if(isitem(O) && !iscable(O))
-			tools += module_string
-		else
-			resources += module_string
-
-	dat += tools
-
-	dat += resources
-
-	SHOW_BROWSER(src, dat, "window=robotmod")
-
 //Putting the decompiler here to avoid doing list checks every tick.
 /mob/living/silicon/robot/drone/use_power()
 	..()
 	if(!src.cell.charge > 0 || !decompiler)
 		return
 
-	//The decompiler replenishes drone stores from hoovered-up junk each tick.
-	for(var/type in decompiler.stored_comms)
-		if(decompiler.stored_comms[type] > 0)
-			var/obj/item/stack/sheet/stack
-			switch(type)
-				if(/decl/material/steel)
-					if(isnull(stack_metal))
-						stack_metal = new /obj/item/stack/sheet/steel/cyborg(model, 1)
-					stack = stack_metal
-				if(/decl/material/glass)
-					if(isnull(stack_glass))
-						stack_glass = new /obj/item/stack/sheet/glass/cyborg(model, 1)
-					stack = stack_glass
-				if(/decl/material/plastic)
-					if(isnull(stack_plastic))
-						stack_plastic = new /obj/item/stack/sheet/plastic/cyborg(model, 1)
-					stack = stack_plastic
-				if(/decl/material/wood)
-					if(isnull(stack_wood))
-						stack_wood = new /obj/item/stack/sheet/wood/cyborg(model, 1)
-					stack = stack_wood
+	// The decompiler replenishes drone stores from hoovered-up junk each tick.
+	var/static/alist/sheet_types = alist(
+		/decl/material/steel = /obj/item/stack/sheet/steel/cyborg,
+		/decl/material/glass = /obj/item/stack/sheet/glass/cyborg,
+		/decl/material/plastic = /obj/item/stack/sheet/plastic/cyborg,
+		/decl/material/wood = /obj/item/stack/sheet/wood/cyborg
+	)
+	for(var/material_type, sheet_type in sheet_types)
+		if(decompiler.stored_comms[material_type] <= 0)
+			continue
+		decompiler.stored_comms[material_type]--
 
-			stack.amount++
-			decompiler.stored_comms[type]--;
+		model.rebuild() // Clears out any stacks which have been used up.
+		model.refill_stack(sheet_type, INFINITY)

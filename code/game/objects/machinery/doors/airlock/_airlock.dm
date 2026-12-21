@@ -50,11 +50,14 @@
 
 	var/obj/item/airlock_electronics/electronics = null
 	var/hasShocked = 0 //Prevents multiple shocks from happening
+	var/can_rcd_deconstruct = TRUE // Whether the station's RCDs can take this down.
 
 	// Airlocks are layered: a base door with tinted overlays on top.
 	// The other colours use door_colour if they're not set.
 	var/door_colour = "#777777"
 	var/trim_colour = null // The panel outlines.
+	var/rim_colour = null // The bright edge around each panel's window.
+	var/window_colour = null // Tints the glass of glass airlocks, which is plain if this isn't set.
 	var/stripe_colour = "#86a85c"
 	var/stripe_right_colour = null // The right panel's stripe, if it's different from the left's.
 	var/stripe_highlight_colour = null // The line along the middle of the stripe.
@@ -203,13 +206,15 @@
 	var/prefix = glass ? "glass_" : "" // Glass airlocks' layers have holes for their windows.
 	add_overlay(get_airlock_overlay("[prefix]color_[suffix]", door_colour))
 	add_overlay(get_airlock_overlay("[prefix]trim_[suffix]", trim_colour || door_colour))
+	if(isnotnull(rim_colour))
+		add_overlay(get_airlock_overlay("rim_[suffix]", rim_colour))
 	if(isnotnull(stripe_base))
 		add_overlay(get_airlock_overlay("[prefix][stripe_base]_[suffix]", stripe_colour || door_colour))
 		if(isnotnull(stripe_right_colour))
 			add_overlay(get_airlock_overlay("[prefix][stripe_base]_right_[suffix]", stripe_right_colour))
 		add_overlay(get_airlock_overlay("[prefix]highlight_[suffix]", stripe_highlight_colour || door_colour))
 	if(glass)
-		add_overlay(get_airlock_overlay("glass_window_[suffix]"))
+		add_overlay(get_airlock_overlay("glass_window_[suffix]", window_colour))
 	if(isnotnull(symbol_state))
 		add_overlay(get_airlock_overlay("[symbol_state]_[suffix]", symbol_colour))
 	if(panel_open)

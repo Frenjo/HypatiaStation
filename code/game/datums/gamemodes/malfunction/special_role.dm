@@ -39,8 +39,8 @@
 
 /decl/special_role/malf_ai/on_removal(datum/mind/malf)
 	. = ..()
-	var/mob/living/silicon/ai/body = malf.current
-	if(!istype(body))
+	var/mob/living/silicon/ai/body = get_ai_body(malf)
+	if(isnull(body))
 		return
 
 	revoke_malf_powers(body)
@@ -48,8 +48,21 @@
 		revoke_malf_powers(body.parent)
 	body.show_laws()
 
+// Returns the AI that the provided mind belongs to, even if its player is controlling a shell.
+/decl/special_role/malf_ai/proc/get_ai_body(datum/mind/malf)
+	RETURN_TYPE(/mob/living/silicon/ai)
+
+	if(isnull(malf.current))
+		return null
+	if(isAI(malf.current))
+		return malf.current
+	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
+		if(ai.deployed_shell == malf.current)
+			return ai
+
 /decl/special_role/malf_ai/is_alive(datum/mind/malf)
-	return isAI(malf.current) && ..()
+	var/mob/living/silicon/ai/body = get_ai_body(malf)
+	return isnotnull(body) && body.stat != DEAD
 
 /decl/special_role/malf_ai/get_fate(datum/mind/malf)
 	if(isnull(malf.current))
@@ -136,7 +149,8 @@
 		to_chat(malf.current, "Congratulations you have taken control of the station.")
 		to_chat(malf.current, "You may decide to blow up the station. You have 60 seconds to choose.")
 		to_chat(malf.current, "You should have a new verb in the Malfunction tab. If you dont - rejoin the game.")
-		malf.current.verbs.Add(/mob/living/silicon/ai/proc/explode_station)
+		var/mob/living/silicon/ai/body = get_ai_body(malf)
+		body?.verbs.Add(/mob/living/silicon/ai/proc/explode_station)
 	spawn(60 SECONDS)
 		remove_verb_from_all(/mob/living/silicon/ai/proc/explode_station)
 		deciding_explosion = FALSE
@@ -162,7 +176,8 @@
 
 /decl/special_role/malf_ai/proc/remove_verb_from_all(verb_path)
 	for_no_type_check(var/datum/mind/malf, current_antagonists)
-		malf.current?.verbs.Remove(verb_path)
+		var/mob/living/silicon/ai/body = get_ai_body(malf)
+		body?.verbs.Remove(verb_path)
 
 /*
  * Round Ending
@@ -227,8 +242,8 @@
 		. += list(list(get_antagonist_panel_note("Cyborg is emagged!"), get_panel_button("Unemag", "unemag")))
 		. += list(list(get_antagonist_panel_note("0th Law: [robot.laws.zeroth]")))
 
-	var/mob/living/silicon/ai/ai = malf.current
-	if(istype(ai) && length(ai.connected_robots))
+	var/mob/living/silicon/ai/ai = get_ai_body(malf)
+	if(length(ai?.connected_robots))
 		var/emagged_robots = 0
 		for(var/mob/living/silicon/robot/R in ai.connected_robots)
 			if(R.emagged)
@@ -246,8 +261,8 @@
 				robby.unemag()
 				log_admin("[key_name_admin(user)] has unemag'ed [robby].")
 		if("unemagcyborgs")
-			if(isAI(malf.current))
-				var/mob/living/silicon/ai/ai = malf.current
+			var/mob/living/silicon/ai/ai = get_ai_body(malf)
+			if(isnotnull(ai))
 				for(var/mob/living/silicon/robot/robby in ai.connected_robots)
 					robby.unemag()
 				log_admin("[key_name_admin(user)] has unemag'ed [ai]'s Cyborgs.")

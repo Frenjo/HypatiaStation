@@ -64,40 +64,11 @@
 		else
 			icon_state = "health6"
 
-/atom/movable/screen/status/health/robot/update_status(mob/living/silicon/robot/owner)
+/atom/movable/screen/status/health/robot/update_status(mob/living/silicon/owner)
 	if(owner.stat == DEAD)
 		icon_state = "health7"
 		return
-	if(isdrone(owner))
-		switch(owner.health)
-			if(35 to INFINITY)
-				icon_state = "health0"
-			if(25 to 34)
-				icon_state = "health1"
-			if(15 to 24)
-				icon_state = "health2"
-			if(5 to 14)
-				icon_state = "health3"
-			if(0 to 4)
-				icon_state = "health4"
-			if(-35 to 0)
-				icon_state = "health5"
-			else
-				icon_state = "health6"
-		return
-	switch(owner.health)
-		if(100 to INFINITY)
-			icon_state = "health0"
-		if(75 to 100)
-			icon_state = "health1"
-		if(50 to 75)
-			icon_state = "health2"
-		if(25 to 50)
-			icon_state = "health3"
-		if(0 to 25)
-			icon_state = "health4"
-		else
-			icon_state = owner.health > CONFIG_GET(/decl/configuration_entry/health_threshold_dead) ? "health5" : "health6"
+	icon_state = owner.get_health_icon_state()
 
 /atom/movable/screen/status/oxygen
 	name = "oxygen"

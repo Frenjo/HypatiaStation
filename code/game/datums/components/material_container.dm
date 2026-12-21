@@ -123,8 +123,16 @@
 	var/total_amount = round(_stored_materials[material_type] / per_unit)
 	var/sheet_amount = min(total_amount, number)
 	if(sheet_amount > 0 && remove_amount(material_type, sheet_amount * per_unit))
-		new sheet_path(GET_TURF(parent_datum), sheet_amount)
 		. = sheet_amount
+		while(sheet_amount > 0) // This might be more than what fits in one stack.
+			var/stack_amount = min(sheet_amount, /obj/item/stack/sheet::max_amount)
+			new sheet_path(GET_TURF(parent_datum), stack_amount)
+			sheet_amount -= stack_amount
+
+// Ejects any sheets that no longer fit, for after the maximum capacity has been lowered.
+/datum/component/material_container/proc/eject_excess()
+	for_no_type_check(var/decl/material/material_type, _stored_materials)
+		eject_sheets(material_type, ceil(-get_remaining_type_capacity(material_type) / material_type::per_unit))
 
 // Adds the provided material amounts to the container's stored materials.
 // Returns the total amount of materials added.

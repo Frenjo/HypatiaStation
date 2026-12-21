@@ -31,16 +31,3 @@
 	can_be_pushed = FALSE
 
 	advanced_huds = list(SILICON_HUD_SECURITY)
-
-/obj/item/robot_model/security/respawn_consumable(mob/living/silicon/robot/robby)
-	. = ..()
-	var/obj/item/gun/energy/taser/robot/taser = locate() in modules
-	if(isnotnull(taser))
-		if(taser.power_supply.charge < taser.power_supply.maxcharge)
-			taser.power_supply.give(taser.charge_cost)
-			taser.update_icon()
-		else
-			taser.charge_tick = 0
-
-/obj/item/robot_model/security/get_playstyle_string()
-	. = SPAN_DANGER("Remember: While you have selected the security model and CAN act in that capacity, you MUST follow your LAWS above all else.")

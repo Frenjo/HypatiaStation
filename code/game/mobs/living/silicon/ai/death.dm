@@ -2,48 +2,20 @@
 	if(stat == DEAD)
 		return
 
+	return_from_shell("Your connection to your shell has been lost due to critical system failure!")
+
 	if(custom_sprite)//check for custom AI sprite, defaulting to blue screen if no.
 		icon_state = "[ckey]-ai-crash"
 
 	eyeobj?.setLoc(GET_TURF(src))
 
-	var/callshuttle = 0
-
-	for_no_type_check(var/obj/machinery/computer/communications/commconsole, GLOBL.communications_consoles)
-		if(commconsole.z == 2)
-			continue
-		if(isturf(commconsole.loc))
-			break
-		callshuttle++
-
-	for(var/obj/item/circuitboard/communications/commboard in GLOBL.movable_atom_list)
-		if(commboard.z == 2)
-			continue
-		if(isturf(commboard.loc) || isnotnull(commboard.get_containing_storage()))
-			break
-		callshuttle++
-
-	for(var/mob/living/silicon/ai/shuttlecaller in GLOBL.player_list)
-		if(shuttlecaller.z == 2)
-			continue
-		if(!shuttlecaller.stat && isnotnull(shuttlecaller.client) && isturf(shuttlecaller.loc))
-			break
-		callshuttle++
-
-	if(GLOBL.sent_strike_team)
-		callshuttle = 0
-
-	if(callshuttle == 3) //if all three conditions are met
-		log_game("All the AIs, comm consoles and boards are destroyed. Shuttle called.")
-		message_admins("All the AIs, comm consoles and boards are destroyed. Shuttle called.", 1)
-		global.PCemergency.call_evac()
+	global.PCemergency?.check_communications(src)
 
 	if(explosive)
 		spawn(10)
 			explosion(src.loc, 3, 6, 12, 15)
 
-	var/obj/machinery/computer/communications/comms = pick(GLOBL.communications_consoles) // Change status.
-	comms?.post_status("ai_emotion", "BSOD")
+	update_status_displays("ai_emotion", "BSOD")
 	if(istype(loc, /obj/item/aicard))
 		loc.icon_state = "aicard-404"
 

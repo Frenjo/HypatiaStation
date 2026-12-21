@@ -5,14 +5,50 @@
 		//If there is a defined "parent" AI, it is actually an AI, and it is alive, anything the AI tries to say is said by the parent instead.
 	..(message)
 
-/mob/living/silicon/say_understands(other)
-	if(ishuman(other))
-		return 1
-	if(issilicon(other))
-		return 1
-	if(isbrain(other))
-		return 1
-	return ..()
+// AIs talk through holopads, they can't use the radio like this yet.
+/mob/living/silicon/ai/handle_message_mode(message, message_mode, verbage, decl/language/speaking)
+	if(message_mode == "department")
+		holopad_talk(message)
+		return TRUE
+	if(message_mode == "general")
+		to_chat(src, "Yeah, not yet, sorry...")
+		return TRUE
+	if(message_mode in GLOBL.radio_channels)
+		to_chat(src, "You don't have this function yet, I'm working on it...")
+		return TRUE
+	return FALSE
+
+//For holopads only. Usable by AI.
+/mob/living/silicon/ai/proc/holopad_talk(message)
+	log_say("[key_name(src)] : [message]")
+
+	message = trim(message)
+
+	if(!message)
+		return
+
+	var/obj/machinery/hologram/holopad/T = current
+	if(istype(T) && T.hologram && T.master == src)//If there is a hologram and its master is the user.
+		var/verbage = say_quote(message)
+
+		//Human-like, sorta, heard by those who understand humans.
+		var/rendered_a = "<span class='game say'><span class='name'>[verbage]</span> <span class='message'>[message]</span></span>"
+
+		//Speach distorted, heard by those who do not understand AIs.
+		var/message_stars = stars(message)
+		var/rendered_b = "<span class='game say'><span class='name'>[voice_name]</span> [verbage], <span class='message'>\"[message_stars]\"</span></span>"
+
+		to_chat(src, "<i><span class='game say'>Holopad transmitted, <span class='name'>[real_name]</span> [verbage], <span class='message'>[message]</span></span></i>") // The AI can "hear" its own message.
+
+		for(var/mob/M in hearers(T.loc))//The location is the object, default distance.
+			if(M.say_understands(src))//If they understand AI speak. Humans and the like will be able to.
+				M.show_message(rendered_a, 2)
+			else//If they do not.
+				M.show_message(rendered_b, 2)
+		/*Radios "filter out" this conversation channel so we don't need to account for them.
+		This is another way of saying that we won't bother dealing with them.*/
+	else
+		to_chat(src, "No holopad connected.")
 
 var/announcing_vox = 0 // Stores the time of the last announcement
 var/const/VOX_CHANNEL = 200

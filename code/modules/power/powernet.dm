@@ -12,6 +12,8 @@
 	var/perapc_excess = 0
 	var/netexcess = 0			// excess power on the powernet (typically avail-load)
 
+	var/made_of_cables = TRUE	// Whether we're one of the station's, which are all remade from its cables at the start of the round.
+
 	var/problem = 0				// If this is not 0 there is some sort of issue in the powernet. Monitors will display warnings.
 
 /datum/powernet/New()

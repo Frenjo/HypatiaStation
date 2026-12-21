@@ -18,6 +18,6 @@
 		to_chat(user, SPAN_WARNING("\The [robby] already has a shield projector installed!")) // Can only have one!
 		return FALSE
 
-	model.modules.Add(new /obj/item/shield_projector/rectangle/peacekeeper(src)) // Adds the shield projector.
+	model.modules.Add(new /obj/item/shield_projector/rectangle/peacekeeper(model)) // Adds the shield projector.
 	model.rebuild()
 	return TRUE

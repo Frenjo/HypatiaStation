@@ -157,7 +157,7 @@
 	var/select = null
 	var/list/borgs = list()
 	for(var/mob/living/silicon/robot/A in GLOBL.player_list)
-		if(A.stat == DEAD || isnotnull(A.connected_ai) || A.scrambledcodes || isdrone(A))
+		if(A.stat == DEAD || isnotnull(A.connected_ai) || !A.is_on_robotics_console())
 			continue
 		var/name = "[A.real_name] ([A.model.display_name] [A.braintype])"
 		borgs[name] = A
@@ -181,7 +181,7 @@
 	var/mob/living/silicon/ai/selected = null
 	var/list/active = active_ais()
 	for_no_type_check(var/mob/living/silicon/ai/A, active)
-		if(isnull(selected) || (selected.connected_robots > A.connected_robots))
+		if(isnull(selected) || length(selected.connected_robots) > length(A.connected_robots))
 			selected = A
 
 	return selected

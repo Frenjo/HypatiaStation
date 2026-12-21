@@ -33,15 +33,7 @@
 
 /obj/item/robot_model/miner/on_move(mob/living/silicon/robot/robby)
 	. = ..()
-	var/turf/open/floor/plating/asteroid/new_loc = robby.loc
-	if(!istype(new_loc))
-		return
-	if(istype(robby.module_state_1, /obj/item/bag/ore))
-		new_loc.attack_by(robby.module_state_1, robby)
-	else if(istype(robby.module_state_2, /obj/item/bag/ore))
-		new_loc.attack_by(robby.module_state_2, robby)
-	else if(istype(robby.module_state_3, /obj/item/bag/ore))
-		new_loc.attack_by(robby.module_state_3, robby)
+	pick_up_ore(robby)
 
 /obj/item/robot_model/miner/on_emag(mob/living/silicon/robot/robby)
 	var/obj/item/pickaxe/drill/robot/drill = locate() in modules // Removes the regular drill.

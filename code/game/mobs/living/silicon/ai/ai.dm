@@ -24,11 +24,9 @@
 	var/list/connected_robots = list()
 	var/aiRestorePowerRoutine = 0
 	//var/list/laws = list()
-	var/viewalerts = 0
 	var/icon/holo_icon //Default is assigned when AI is created.
 	var/obj/item/pda/ai/aiPDA = null
 	var/obj/item/multitool/aiMulti = null
-	var/custom_sprite = FALSE //For our custom sprites
 //Hud stuff
 
 	//MALFUNCTION
@@ -48,6 +46,7 @@
 	var/camera_light_on = FALSE	//Defines if the AI toggled the light on the camera it's looking through.
 	var/datum/trackable/track = null
 	var/last_announcement = ""
+	var/datum/action/deploy_to_shell/shell_action = null
 
 /mob/living/silicon/ai/New(newloc, datum/ai_laws/L, obj/item/mmi/B, safety = 0)
 	. = ..()
@@ -71,7 +70,7 @@
 	if(istype(L))
 		laws = L
 	else
-		laws = new BASE_LAW_TYPE()
+		laws = new default_law_type()
 
 	aiPDA = new /obj/item/pda/ai(src)
 	aiPDA.set_name_and_job(name, "AI")
@@ -109,26 +108,19 @@
 			to_chat(src, "<B>To look at other parts of the station, click on yourself to get a camera menu.</B>")
 			to_chat(src, "<B>While observing through a camera, you can use most (networked) devices which you can see, such as computers, APCs, intercoms, doors, etc.</B>")
 			to_chat(src, "To use something, simply click on it.")
-			to_chat(src, "Use say :b to speak to your cyborgs through binary.")
+			to_chat(src, "Use say \"[LANGUAGE_PREFIX_KEY]b message\" to speak to your cyborgs through binary.")
 			if(isnull(global.PCticker?.mode) || !mind.has_special_role(/decl/special_role/malf_ai))
 				show_laws()
 				to_chat(src, "<b>These laws may be changed by other players, or by you being the traitor.</b>")
 
 			job = "AI"
 
-	hud_list[HEALTH_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[STATUS_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[ID_HUD]			= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[WANTED_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPSHIELD_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPLOYAL_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPCHEM_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPTRACK_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[SPECIALROLE_HUD]	= image('icons/hud/hud.dmi', src, "hudblank")
+	create_hud_images()
 
 	GLOBL.ai_list.Add(src)
 
 /mob/living/silicon/ai/Destroy()
+	return_from_shell()
 	GLOBL.ai_list.Remove(src)
 	return ..()
 
@@ -148,6 +140,7 @@
 	return 1
 
 /mob/living/silicon/ai/emp_act(severity)
+	return_from_shell("Your connection to your shell has been lost due to electromagnetic interference!")
 	if(prob(30))
 		switch(pick(1, 2))
 			if(1)
@@ -158,6 +151,8 @@
 
 /mob/living/silicon/ai/can_handle_topic(mob/user)
 	. = ..()
+	if(isnotnull(deployed_shell)) // We don't have a client of our own while our player is controlling a shell.
+		return user == deployed_shell
 	if(!.)
 		return
 	if(user != src)
@@ -165,10 +160,10 @@
 
 /mob/living/silicon/ai/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
+	if(user != src) // Everything else needs our player to be in our own body.
+		return
 	if(topic.has("switchcamera"))
 		switchCamera(topic.get_and_locate("switchcamera")) in global.CTcameranet.cameras
-	else if(topic.has("showalerts"))
-		ai_alerts()
 	//Carn: holopad requests
 	else if(topic.has("jumptoholopad"))
 		var/obj/machinery/hologram/holopad/H = topic.get_and_locate("jumptoholopad")
@@ -240,7 +235,7 @@
 	queueAlarm("--- [class] alarm detected in [A.name]! ([cameratext ? cameratext : "No Camera"])", class)
 
 	if(viewalerts)
-		ai_alerts()
+		show_alerts()
 
 /mob/living/silicon/ai/cancelAlarm(class, area/A, source)
 	var/has_alarm = ..()
@@ -248,7 +243,7 @@
 	if(!has_alarm)
 		queueAlarm("--- [class] alarm in [A.name] has been cleared.", class, 0)
 		if(viewalerts)
-			ai_alerts()
+			show_alerts()
 
 	return has_alarm
 

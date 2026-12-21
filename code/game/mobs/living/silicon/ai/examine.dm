@@ -22,5 +22,7 @@
 		. += SPAN_DEADSAY("It appears to be powered-down.")
 	else if(stat == UNCONSCIOUS)
 		. += SPAN_WARNING("It is non-responsive and displaying the text: \"RUNTIME: Sensory Overload, stack 26/3\".")
+	else if(isnotnull(deployed_shell))
+		. += SPAN_INFO("It appears to be controlling a shell.")
 
 	. += SPAN_INFO_B("*---------*")

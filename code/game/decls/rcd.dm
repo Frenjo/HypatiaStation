@@ -65,7 +65,7 @@
 	var/message = null // Shown to the user when they start.
 	var/target_type = null // The type of thing that this works on.
 	var/result_type = null // A turf replaces the target and an object is built on top of it. Null removes the target.
-	var/cost = 0 // In matter units.
+	var/cost = 0 // In matter units. This gives them back instead if it's negative.
 	var/delay = 0 // This happens straight away if it's zero.
 	var/needs_clear_tile = FALSE // Whether this can't be built on top of people, airlocks and other dense things.
 	var/exosuit_power_multiplier = 1 // Exosuit RCDs use power instead of matter, and their own cooldown as the delay.
@@ -84,7 +84,7 @@
 /decl/rcd_job/proc/can_finish(atom/target, obj/item/device)
 	return !GC_DESTROYED(target) && can_work_on(target, device) && !is_blocked(target)
 
-/decl/rcd_job/proc/finish(atom/target)
+/decl/rcd_job/proc/finish(atom/target, mob/user)
 	if(isnull(result_type))
 		qdel(target)
 	else if(ispath(result_type, /turf))
@@ -160,3 +160,6 @@
 	target_type = /obj/machinery/door/airlock
 	cost = 10
 	delay = 5 SECONDS
+
+/decl/rcd_job/deconstruct_airlock/can_work_on(obj/machinery/door/airlock/target, obj/item/device)
+	return ..() && target.can_rcd_deconstruct

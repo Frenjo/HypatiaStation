@@ -12,17 +12,6 @@ Each one is in the same file as whatever it controls, the abilities are in the a
 	/// The button's background while this is turned on.
 	var/active_background_icon_state = "blank_on"
 
-/datum/action/ninja/trigger()
-	. = ..()
-	if(.)
-		return
-	var/problem = get_problem()
-	if(isnotnull(problem) && isnotnull(owner))
-		to_chat(owner, SPAN_WARNING(problem))
-
-/datum/action/ninja/is_available()
-	return ..() && isnull(get_problem())
-
 /datum/action/ninja/update_button()
 	if(is_active())
 		background_icon = 'icons/hud/ninja_action.dmi'
@@ -35,10 +24,6 @@ Each one is in the same file as whatever it controls, the abilities are in the a
 // Returns TRUE if this is currently turned on, or waiting for a target.
 /datum/action/ninja/proc/is_active()
 	return FALSE
-
-// Returns the reason why this can't be used at the moment, or null if it can.
-/datum/action/ninja/proc/get_problem()
-	return null
 
 //=======//THE SUIT'S ACTIONS//=======//
 

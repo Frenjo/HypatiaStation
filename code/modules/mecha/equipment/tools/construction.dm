@@ -48,7 +48,7 @@
 	if(!job.can_finish(target, src))
 		occupant_message(SPAN_WARNING("The RCD can't finish, as something has changed there."))
 		return FALSE
-	job.finish(target)
+	job.finish(target, chassis.occupant)
 	playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
 	chassis.spark_system.start()
 	return TRUE

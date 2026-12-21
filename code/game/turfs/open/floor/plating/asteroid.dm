@@ -47,8 +47,9 @@
 	if(istype(I, /obj/item/bag/ore))
 		var/obj/item/bag/ore/S = I
 		if(S.storage.collection_mode)
-			for(var/obj/item/ore/O in src)
-				O.handle_attack(I, user)
+			var/obj/item/ore/O = locate() in src
+			if(isnotnull(O))
+				S.handle_attack(O, user) // This collects everything on the tile.
 		return TRUE
 
 	return ..()

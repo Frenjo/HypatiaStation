@@ -532,6 +532,13 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 		message_admins("[key_name_admin(user)] has recalled the shuttle.", 1)
 	return
 
+// Updates the station's status displays through one of its communications consoles, if there are any left.
+/proc/update_status_displays(command, data1, data2)
+	if(!length(GLOBL.communications_consoles)) // Picking from an empty list is an error.
+		return
+	var/obj/machinery/computer/communications/console = pick(GLOBL.communications_consoles)
+	console.post_status(command, data1, data2)
+
 /obj/machinery/computer/communications/proc/post_status(command, data1, data2)
 	var/datum/radio_frequency/frequency = global.CTradio.return_frequency(status_display_freq)
 	if(isnull(frequency))
@@ -556,25 +563,7 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 	frequency.post_signal(src, status_signal)
 
 /obj/machinery/computer/communications/Destroy()
-	for_no_type_check(var/obj/machinery/computer/communications/commconsole, GLOBL.communications_consoles)
-		if(isturf(commconsole.loc) && commconsole != src)
-			return ..()
-
-	for(var/obj/item/circuitboard/communications/commboard in GLOBL.movable_atom_list)
-		if(isturf(commboard.loc) || isnotnull(commboard.get_containing_storage()))
-			return ..()
-
-	for(var/mob/living/silicon/ai/shuttlecaller in GLOBL.player_list)
-		if(!shuttlecaller.stat && shuttlecaller.client && isturf(shuttlecaller.loc))
-			return ..()
-
-	if(GLOBL.sent_strike_team)
-		return ..()
-
-	global.PCemergency.call_evac()
-	log_game("All the AIs, comm consoles and boards are destroyed. Shuttle called.")
-	message_admins("All the AIs, comm consoles and boards are destroyed. Shuttle called.", 1)
-
+	global.PCemergency?.check_communications(src)
 	return ..()
 
 #undef AUTH_NONE

@@ -15,9 +15,14 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 
 /mob/living/silicon/ai/proc/add_ai_verbs()
 	verbs |= GLOBL.ai_verbs_default
+	if(CONFIG_GET(/decl/configuration_entry/allow_ai_shells))
+		verbs |= /mob/living/silicon/ai/proc/deploy_to_shell
+		shell_action = new /datum/action/deploy_to_shell(src)
+		shell_action.grant(src)
 
 /mob/living/silicon/ai/proc/remove_ai_verbs()
-	verbs.Remove(GLOBL.ai_verbs_default)
+	verbs.Remove(GLOBL.ai_verbs_default, /mob/living/silicon/ai/proc/deploy_to_shell)
+	QDEL_NULL(shell_action)
 
 /*
  * Set AI Core Display
@@ -29,22 +34,8 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 	if(stat || aiRestorePowerRoutine)
 		return
 
-	if(!custom_sprite) //Check to see if custom sprite time, checking the appopriate file to change a var
-		var/file = file2text("config/custom_sprites.txt")
-		var/lines = splittext(file, "\n")
-
-		for(var/line in lines)
-		// split & clean up
-			var/list/Entry = splittext(line, ":")
-			for(var/i in 1 to length(Entry))
-				Entry[i] = trim(Entry[i])
-
-			if(length(Entry) < 2)
-				continue;
-
-			if(Entry[1] == ckey && Entry[2] == real_name)
-				custom_sprite = TRUE //They're in the list? Custom sprite time
-				icon = 'icons/mob/silicon/custom-synthetic.dmi'
+	if(!custom_sprite)
+		check_custom_sprite(":")
 
 		//if(icon_state == initial(icon_state))
 	var/icontype = ""
@@ -201,11 +192,10 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 		ai_emotions.Add("Tribunal", "Tribunal Malfunctioning")
 	var/emote = input("Please, select a status!", "AI Status", null, null) in ai_emotions
 
-	var/obj/machinery/computer/communications/comms = pick(GLOBL.communications_consoles)
 	if(emote == "Friend Computer")
-		comms?.post_status("friend_computer")
+		update_status_displays("friend_computer")
 	else
-		comms?.post_status("ai_emotion", emote)
+		update_status_displays("ai_emotion", emote)
 
 /*
  * Change Hologram

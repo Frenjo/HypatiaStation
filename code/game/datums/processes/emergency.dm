@@ -140,6 +140,36 @@ PROCESS_DEF(emergency)
 
 	set_status_displays()
 
+// Calls the shuttle if there's nothing left on the station which could be used to call it.
+// This should be called when an AI, communications console or communications circuit board is destroyed.
+/datum/process/emergency/proc/check_communications(atom/movable/destroyed)
+	if(GLOBL.sent_strike_team || has_communications(destroyed) || !can_call())
+		return
+
+	call_evac()
+	log_game("All the AIs, comm consoles and boards are destroyed. Shuttle called.")
+	message_admins("All the AIs, comm consoles and boards are destroyed. Shuttle called.", 1)
+
+// Returns TRUE if there's a way of calling the shuttle other than the provided object.
+// Anything at Central Command doesn't count, as nobody on the station can use it.
+/datum/process/emergency/proc/has_communications(atom/movable/ignored)
+	for_no_type_check(var/obj/machinery/computer/communications/console, GLOBL.communications_consoles)
+		if(console != ignored && isturf(console.loc) && isnotadminlevel(console.z))
+			return TRUE
+
+	for(var/obj/item/circuitboard/communications/board in GLOBL.movable_atom_list)
+		if(board == ignored)
+			continue
+		var/turf/location = GET_TURF(board)
+		if(isnotnull(location) && isnotadminlevel(location.z))
+			return TRUE
+
+	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
+		if(ai != ignored && ai.stat == CONSCIOUS && ai.has_player() && isturf(ai.loc) && isnotadminlevel(ai.z))
+			return TRUE
+
+	return FALSE
+
 // Calls the shuttle for a routine crew transfer.
 /datum/process/emergency/proc/call_transfer()
 	if(!can_call())
@@ -179,8 +209,7 @@ PROCESS_DEF(emergency)
 
 // Sets the status displays.
 /datum/process/emergency/proc/set_status_displays(recalled = FALSE)
-	var/obj/machinery/computer/communications/comms = pick(GLOBL.communications_consoles)
-	comms?.post_status(recalled ? "blank" : "shuttle")
+	update_status_displays(recalled ? "blank" : "shuttle")
 
 /datum/process/emergency/proc/can_call()
 	if(deny_shuttle)

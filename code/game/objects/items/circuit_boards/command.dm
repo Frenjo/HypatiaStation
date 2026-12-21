@@ -11,25 +11,8 @@
 	origin_tech = alist(/decl/tech/magnets = 2, /decl/tech/programming = 2)
 
 /obj/item/circuitboard/communications/Destroy()
-	. = ..()
-	for_no_type_check(var/obj/machinery/computer/communications/commconsole, GLOBL.communications_consoles)
-		if(isturf(commconsole.loc))
-			return
-
-	for(var/obj/item/circuitboard/communications/commboard in GLOBL.movable_atom_list)
-		if((isturf(commboard.loc) || isnotnull(commboard.get_containing_storage())) && commboard != src)
-			return
-
-	for(var/mob/living/silicon/ai/shuttlecaller in GLOBL.player_list)
-		if(!shuttlecaller.stat && isnotnull(shuttlecaller.client) && isturf(shuttlecaller.loc))
-			return
-
-	if(GLOBL.sent_strike_team)
-		return
-
-	global.PCemergency.call_evac()
-	log_game("All the AIs, comm consoles and boards are destroyed. Shuttle called.")
-	message_admins("All the AIs, comm consoles and boards are destroyed. Shuttle called.", 1)
+	global.PCemergency?.check_communications(src)
+	return ..()
 
 /obj/item/circuitboard/card
 	name = "circuit board (id computer)"

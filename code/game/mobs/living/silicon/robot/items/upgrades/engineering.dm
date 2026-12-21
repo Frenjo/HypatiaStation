@@ -27,6 +27,6 @@
 	var/obj/item/welding_torch/industrial/welder = locate() in model.modules
 	qdel(welder)
 
-	model.modules.Add(new /obj/item/welding_torch/experimental(src)) // Adds an experimental welding torch.
+	model.modules.Add(new /obj/item/welding_torch/experimental(model)) // Adds an experimental welding torch.
 	model.rebuild()
 	return TRUE

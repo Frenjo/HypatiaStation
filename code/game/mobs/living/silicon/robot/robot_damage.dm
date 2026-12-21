@@ -5,6 +5,10 @@
 		return
 	health = maxHealth - (getBruteLoss() + getFireLoss())
 
+// Returns the health that we have to be below to lose the use of our modules.
+/mob/living/silicon/robot/proc/get_critical_health()
+	return CONFIG_GET(/decl/configuration_entry/health_threshold_crit)
+
 /mob/living/silicon/robot/getBruteLoss()
 	. = 0
 	for(var/V in components)

@@ -35,7 +35,9 @@ rcd light flash thingy on matter drain
 	set category = PANEL_MALFUNCTION
 	set name = "Fireproof Core"
 
-	for(var/mob/living/silicon/ai/ai in GLOBL.player_list)
+	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
+		if(!ai.has_player())
+			continue
 		ai.fire_res_on_core = TRUE
 	usr.verbs.Remove(/client/proc/fireproof_core)
 	to_chat(usr, SPAN_WARNING("Core fireproofed."))
@@ -52,7 +54,7 @@ rcd light flash thingy on matter drain
 	set name = "Upgrade Turrets"
 
 	usr.verbs -= /client/proc/upgrade_turrets
-	for(var/obj/machinery/turret/turret in GLOBL.player_list)
+	FOR_MACHINES_SUBTYPED(turret, /obj/machinery/turret)
 		turret.health += 30
 		turret.shot_delay = 20
 

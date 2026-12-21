@@ -9,6 +9,8 @@
 	explosion_resistance = 5
 
 	var/decl/material/material
+	// The start of our joined icon states. Our material's is used if this isn't set.
+	var/icon_prefix = null
 	var/rotting = FALSE
 	var/thermite = FALSE
 
@@ -24,6 +26,8 @@
 	. = ..()
 	if(isnotnull(material))
 		material = GET_DECL_INSTANCE(material)
+	if(isnull(icon_prefix))
+		icon_prefix = material?.icon_prefix
 
 /turf/closed/wall/Destroy()
 	for(var/obj/effect/E in src)

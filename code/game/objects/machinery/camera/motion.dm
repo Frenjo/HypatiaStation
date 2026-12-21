@@ -41,7 +41,7 @@
 
 /obj/machinery/camera/proc/cancelAlarm()
 	if(detectTime == -1)
-		for(var/mob/living/silicon/aiPlayer in GLOBL.player_list)
+		for_no_type_check(var/mob/living/silicon/aiPlayer, get_player_silicons())
 			if(status)
 				aiPlayer.cancelAlarm("Motion", GET_AREA(src), src)
 	detectTime = 0
@@ -50,7 +50,7 @@
 /obj/machinery/camera/proc/triggerAlarm()
 	if(!detectTime)
 		return 0
-	for(var/mob/living/silicon/aiPlayer in GLOBL.player_list)
+	for_no_type_check(var/mob/living/silicon/aiPlayer, get_player_silicons())
 		if(status)
 			aiPlayer.triggerAlarm("Motion", GET_AREA(src), list(src), src)
 	detectTime = -1

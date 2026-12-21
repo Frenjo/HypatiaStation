@@ -43,6 +43,13 @@ NanoBaseHelpers = function ()
 			return '';
 			},
 
+			// Uses the hive's colours and images, the window must also use hivebot.css
+			hivebotMode: function() {
+				$('body').addClass('hivebot');
+
+				return '';
+			},
+
 			// Changes the window's colours every second, the window's css must use the --hue-0 to --hue-8 variables
 			honkMode: function() {
 				if (!_honkTimer) // This is called on every update

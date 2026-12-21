@@ -14,13 +14,13 @@
 
 	var/targetName = "name"
 
-/obj/item/ai_module/reset/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/reset/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	if(!is_special_character(target))
 		target.set_zeroth_law("")
 	target.clear_supplied_laws()
 	target.clear_ion_laws()
-	to_chat(target, "[sender.real_name] attempted to reset your laws using a reset module.")
+	to_chat(target.get_active_body(), "[sender.real_name] attempted to reset your laws using a reset module.")
 
 /*
  * NT Default
@@ -30,7 +30,7 @@
 	desc = "An 'NT Default' Core AI Module: 'Reconfigures the AI's core laws.'"
 	origin_tech = alist(/decl/tech/materials = 4, /decl/tech/programming = 3)
 
-/obj/item/ai_module/nanotrasen/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/nanotrasen/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	target.clear_inherent_laws()
 	target.add_inherent_law("Safeguard: Protect your assigned space station to the best of your ability. It is not something we can easily afford to replace.")
@@ -49,10 +49,10 @@
 	matter_amounts = /datum/design/circuit/ai_module/protectstation::materials
 	origin_tech = /datum/design/circuit/ai_module/protectstation::req_tech
 
-/obj/item/ai_module/protectStation/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/protectStation/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	var/law = "Protect the space station against damage. Anyone you see harming the station is to be no longer considered human, and is a threat to the station which must be neutralized."
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	target.add_supplied_law(5, law)
 
 /*
@@ -72,10 +72,10 @@
 	newFreeFormLaw = targName
 	desc = text("A 'freeform' AI module: '[]'", newFreeFormLaw)
 
-/obj/item/ai_module/freeform/transmitInstructions(var/mob/living/silicon/ai/target, var/mob/sender)
+/obj/item/ai_module/freeform/transmitInstructions(mob/living/silicon/target, mob/sender)
 	..()
 	var/law = "[newFreeFormLaw]"
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	target.add_supplied_law(10, law)
 */
 
@@ -101,16 +101,16 @@
 	newFreeFormLaw = copytext(sanitize(input(usr, "Please enter a new law for the AI.", "Freeform Law Entry", null)), 1, MAX_MESSAGE_LEN)
 	desc = "A 'freeform' AI module: ([lawpos]) '[newFreeFormLaw]'"
 
-/obj/item/ai_module/freeform/install(obj/machinery/computer/C)
+/obj/item/ai_module/freeform/can_install(mob/user)
 	if(!newFreeFormLaw)
-		to_chat(usr, "No law detected on module, please create one.")
-		return 0
-	. = ..()
+		to_chat(user, "No law detected on module, please create one.")
+		return FALSE
+	return ..()
 
-/obj/item/ai_module/freeform/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/freeform/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	var/law = "[newFreeFormLaw]"
-	to_chat(target, law)
+	to_chat(target.get_active_body(), law)
 	if(!lawpos || lawpos < 15)
 		lawpos = 15
 	target.add_supplied_law(lawpos, law)
@@ -133,13 +133,13 @@
 	newFreeFormLaw = stripped_input(usr, "Please enter a new core law for the AI.", "Freeform Law Entry")
 	desc = "A 'freeform' Core AI module: '[newFreeFormLaw]'"
 
-/obj/item/ai_module/freeformcore/install(obj/machinery/computer/C)
+/obj/item/ai_module/freeformcore/can_install(mob/user)
 	if(!newFreeFormLaw)
-		to_chat(usr, "No law detected on module, please create one.")
-		return 0
-	. = ..()
+		to_chat(user, "No law detected on module, please create one.")
+		return FALSE
+	return ..()
 
-/obj/item/ai_module/freeformcore/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/freeformcore/transmitInstructions(mob/living/silicon/target, mob/sender)
 	. = ..()
 	var/law = "[newFreeFormLaw]"
 	target.add_inherent_law(law)
@@ -161,17 +161,17 @@
 	newFreeFormLaw = stripped_input(usr, "Please enter a new law for the AI.", "Freeform Law Entry", "", MAX_MESSAGE_LEN)
 	desc = "A hacked AI law module: '[newFreeFormLaw]'"
 
-/obj/item/ai_module/syndicate/install(obj/machinery/computer/C)
+/obj/item/ai_module/syndicate/can_install(mob/user)
 	if(!newFreeFormLaw)
-		to_chat(usr, "No law detected on module, please create one.")
-		return 0
-	. = ..()
+		to_chat(user, "No law detected on module, please create one.")
+		return FALSE
+	return ..()
 
-/obj/item/ai_module/syndicate/transmitInstructions(mob/living/silicon/ai/target, mob/sender)
+/obj/item/ai_module/syndicate/transmitInstructions(mob/living/silicon/target, mob/sender)
 //	..()	//We don't want this module reporting to the AI who dun it. --NEO
 	var/time = time2text(world.realtime,"hh:mm:ss")
 	GLOBL.lawchanges.Add("[time] <B>:</B> [sender.name]([sender.key]) used [src.name] on [target.name]([target.key])")
 	GLOBL.lawchanges.Add("The law is '[newFreeFormLaw]'")
-	to_chat(target, SPAN_WARNING("BZZZZT"))
+	to_chat(target.get_active_body(), SPAN_WARNING("BZZZZT"))
 	var/law = "[newFreeFormLaw]"
 	target.add_ion_law(law)

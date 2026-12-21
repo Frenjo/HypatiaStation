@@ -1,4 +1,6 @@
 /mob/living/silicon/ai/Life()
+	refresh_action_buttons()
+
 	if(stat == DEAD)
 		return
 
@@ -31,6 +33,7 @@
 		adjustOxyLoss(-1)
 
 	check_power_status()
+	check_deployed_shell()
 
 	regular_hud_updates()
 	switch(sensor_mode)
@@ -93,23 +96,23 @@
 	if(!aiRestorePowerRoutine)
 		aiRestorePowerRoutine = AI_POWER_RESTORATION_START
 
-		to_chat(src, "You've lost power!")
-		to_chat(src, "Backup battery online. Scanners, camera, and radio interface offline. Beginning fault-detection.")
+		to_chat(get_active_body(), "You've lost power!")
+		to_chat(get_active_body(), "Backup battery online. Scanners, camera, and radio interface offline. Beginning fault-detection.")
 		sleep(5 SECONDS)
 		if(current_area.powered(EQUIP))
 			restore_power()
 			return
 
-		to_chat(src, "Fault confirmed: missing external power. Shutting down main control system to save power.")
+		to_chat(get_active_body(), "Fault confirmed: missing external power. Shutting down main control system to save power.")
 		sleep(2 SECONDS)
-		to_chat(src, "Emergency control system online. Verifying connection to power network.")
+		to_chat(get_active_body(), "Emergency control system online. Verifying connection to power network.")
 		sleep(5 SECONDS)
 		if(isspace(current_turf))
-			to_chat(src, "Unable to verify! No power connection detected!")
+			to_chat(get_active_body(), "Unable to verify! No power connection detected!")
 			aiRestorePowerRoutine = AI_POWER_RESTORATION_SEARCH
 			return
 
-		to_chat(src, "Connection verified. Searching for APC in power network.")
+		to_chat(get_active_body(), "Connection verified. Searching for APC in power network.")
 		sleep(5 SECONDS)
 
 		var/obj/machinery/power/apc/target_apc = null
@@ -122,9 +125,9 @@
 			if(isnull(target_apc))
 				switch(PRP)
 					if(1)
-						to_chat(src, "Unable to locate APC!")
+						to_chat(get_active_body(), "Unable to locate APC!")
 					else
-						to_chat(src, "Lost connection with the APC!")
+						to_chat(get_active_body(), "Lost connection with the APC!")
 				aiRestorePowerRoutine = AI_POWER_RESTORATION_SEARCH
 				return
 
@@ -134,20 +137,20 @@
 
 			switch(PRP)
 				if(1)
-					to_chat(src, SPAN_INFO_B("APC located. Optimising route to APC to avoid needless power waste."))
+					to_chat(get_active_body(), SPAN_INFO_B("APC located. Optimising route to APC to avoid needless power waste."))
 				if(2)
-					to_chat(src, SPAN_INFO_B("Best route identified. Hacking offline APC power port."))
+					to_chat(get_active_body(), SPAN_INFO_B("Best route identified. Hacking offline APC power port."))
 				if(3)
-					to_chat(src, SPAN_INFO_B("Power port upload access confirmed. Loading control program into APC power port software."))
+					to_chat(get_active_body(), SPAN_INFO_B("Power port upload access confirmed. Loading control program into APC power port software."))
 				if(4)
-					to_chat(src, SPAN_INFO_B("Transfer complete. Forcing APC to execute program."))
+					to_chat(get_active_body(), SPAN_INFO_B("Transfer complete. Forcing APC to execute program."))
 					sleep(5 SECONDS)
-					to_chat(src, SPAN_INFO_B("Receiving control information from APC."))
+					to_chat(get_active_body(), SPAN_INFO_B("Receiving control information from APC."))
 					sleep(0.2 SECONDS)
 					//bring up APC dialog
 					target_apc.attack_ai(src)
 					aiRestorePowerRoutine = AI_POWER_RESTORATION_FOUND
-					to_chat(src, SPAN_INFO("Here are your current laws:"))
+					to_chat(get_active_body(), SPAN_INFO("Here are your current laws:"))
 					show_laws()
 			sleep(5 SECONDS)
 			target_apc = null
@@ -159,9 +162,9 @@
 		return
 
 	if(aiRestorePowerRoutine == AI_POWER_RESTORATION_FOUND)
-		to_chat(src, "Alert cancelled. Power has been restored.")
+		to_chat(get_active_body(), "Alert cancelled. Power has been restored.")
 	else
-		to_chat(src, "Alert cancelled. Power has been restored without our assistance.")
+		to_chat(get_active_body(), "Alert cancelled. Power has been restored without our assistance.")
 
 	aiRestorePowerRoutine = AI_POWER_RESTORATION_OFF
 	hud_used?.blind?.invisibility = INVISIBILITY_MAXIMUM // This, too, is a fix to issue 603.

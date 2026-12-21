@@ -10,57 +10,68 @@
 	ident = rand(1, 999)
 
 	laws = new default_law_type()
-	connected_ai = select_active_ai_with_fewest_borgs()
-	if(isnotnull(connected_ai) && (isdrone(src) || lawupdate))
-		connected_ai.connected_robots.Add(src)
+	if(should_link_to_ai())
+		set_connected_ai(select_active_ai_with_fewest_borgs())
 		lawsync()
 
 	if(isnull(radio))
 		radio = new /obj/item/radio/borg(src)
 	if(!scrambledcodes && isnull(camera))
-		camera = new /obj/machinery/camera(src)
-		camera.c_tag = real_name
-		camera.network = list("SS13","Robots")
-		if(wires.IsIndexCut(BORG_WIRE_CAMERA))
-			camera.status = 0
+		create_camera()
 
-	transform_to_model(/obj/item/robot_model/default)
-	updatename()
+	transform_to_model(starting_model_type)
 	updateicon()
 
-	initialize_components()
-	// Create all the robot parts.
-	for(var/V in components)
-		if(V != "power cell")
-			var/datum/robot_component/C = components[V]
-			C.installed = ROBOT_COMPONENT_INSTALLED
-			C.wrapped = new C.external_type()
-
 	if(isnull(cell))
-		cell = new /obj/item/cell/apc(src)
-	if(isnotnull(cell))
-		var/datum/robot_component/cell_component = components["power cell"]
-		cell_component.wrapped = cell
-		cell_component.installed = ROBOT_COMPONENT_INSTALLED
+		cell = new starting_cell_type(src)
+	create_components()
 
-	hud_list[HEALTH_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[STATUS_HUD]		= image('icons/hud/hud.dmi', src, "hudhealth100")
-	hud_list[ID_HUD]			= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[WANTED_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPSHIELD_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPLOYAL_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPCHEM_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[IMPTRACK_HUD]		= image('icons/hud/hud.dmi', src, "hudblank")
-	hud_list[SPECIALROLE_HUD]	= image('icons/hud/hud.dmi', src, "hudblank")
+	create_hud_images("hudhealth100")
 
-	if(isdrone(src))
-		playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
-	else
-		playsound(loc, 'sound/voice/liveagain.ogg', 75, 1)
+	play_startup_sound()
+
+// Returns TRUE if we should be linked to an AI when we're created.
+/mob/living/silicon/robot/proc/should_link_to_ai()
+	return lawupdate
+
+// Links us to an AI instead of any that we already have, or just unlinks us if it's null.
+/mob/living/silicon/robot/proc/set_connected_ai(mob/living/silicon/ai/new_ai)
+	connected_ai?.connected_robots.Remove(src)
+	connected_ai = new_ai
+	connected_ai?.connected_robots.Add(src)
+
+// Returns TRUE if we're shown on, and can be controlled by, robotics consoles.
+/mob/living/silicon/robot/proc/is_on_robotics_console()
+	return !scrambledcodes
+
+// Returns TRUE if the robotics console shows us. It can only control us if we're on it too.
+/mob/living/silicon/robot/proc/is_listed_on_robotics_console()
+	return is_on_robotics_console()
+
+// Creates the camera which lets other people see what we're seeing.
+/mob/living/silicon/robot/proc/create_camera()
+	camera = new /obj/machinery/camera(src)
+	camera.c_tag = real_name
+	camera.network = list("SS13", "Robots")
+	if(wires.IsIndexCut(BORG_WIRE_CAMERA))
+		camera.status = 0
+
+// Creates all of our components and installs their parts.
+/mob/living/silicon/robot/proc/create_components()
+	initialize_components()
+	for(var/component_name in components)
+		var/datum/robot_component/component = components[component_name]
+		component.installed = ROBOT_COMPONENT_INSTALLED
+		component.wrapped = isnotnull(component.external_type) ? new component.external_type() : cell // Only the power cell has no external type.
+
+// Plays the sound which is heard when we're created.
+/mob/living/silicon/robot/proc/play_startup_sound()
+	playsound(loc, 'sound/voice/liveagain.ogg', 75, 1)
 
 //If there's an MMI in the robot, have it ejected when the mob goes away. --NEO
 //Improved /N
 /mob/living/silicon/robot/Destroy()
+	shell_controller?.return_from_shell("The connection to your [shell_noun] has been lost!")
 	if(isnotnull(mmi) && isnotnull(mind)) // Safety for when a cyborg gets dust()ed. Or there is no MMI inside.
 		var/turf/T = GET_TURF(src) // To hopefully prevent run time errors.
 		if(isnotnull(T))
@@ -72,14 +83,14 @@
 			ghostize()
 			// ERROR("A borg has been destroyed, but its MMI lacked a brainmob, so the mind could not be transferred. Player: [ckey].")
 		mmi = null
-	connected_ai?.connected_robots.Remove(src)
+	set_connected_ai(null)
 	return ..()
 
 // this function shows information about the malf_ai gameplay type in the status screen
 /mob/living/silicon/robot/show_malf_ai()
 	. = ..()
 	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	if(connected_ai?.mind?.has_special_role(/decl/special_role/malf_ai))
+	if(connected_ai?.get_active_body().mind?.has_special_role(/decl/special_role/malf_ai))
 		if(length(malf_role.hacked_apcs) >= malf_role.apcs_needed)
 			stat(null, "Time until station control secured: [malf_role.get_takeover_time()] seconds")
 	else if(malf_role.takeover_declared)
@@ -118,7 +129,7 @@
 
 	if(!has_alarm)
 		queueAlarm("--- [class] alarm in [A.name] has been cleared.", class, 0)
-//		if (viewalerts) robot_alerts()
+//		if (viewalerts) show_alerts()
 	return has_alarm
 
 // Call when target overlay should be added/removed.
@@ -136,7 +147,9 @@
 	rbPDA.set_name_and_job(custom_name, "[model.display_name] [braintype]")
 
 /mob/living/silicon/robot/proc/updatename()
-	if(istype(mmi, /obj/item/mmi/digital/positronic))
+	if(is_shell)
+		braintype = initial(braintype)
+	else if(istype(mmi, /obj/item/mmi/digital/positronic))
 		braintype = "Android"
 	else if(istype(mmi, /obj/item/mmi/digital/robot))
 		braintype = "Robot"
@@ -146,6 +159,8 @@
 	var/changed_name = ""
 	if(custom_name)
 		changed_name = custom_name
+	else if(isnotnull(shell_controller))
+		changed_name = "[shell_controller.real_name] Shell-[num2text(ident)]"
 	else
 		changed_name = "[model.display_name] [braintype]-[num2text(ident)]"
 	notify_ai(3, real_name, changed_name)
@@ -159,24 +174,8 @@
 	if(isnotnull(camera))
 		camera.c_tag = changed_name
 
-	if(!custom_sprite) //Check for custom sprite
-		var/file = file2text("config/custom_sprites.txt")
-		var/lines = splittext(file, "\n")
-
-		for(var/line in lines)
-		// split & clean up
-			var/list/Entry = splittext(line, "-")
-			for(var/i in 1 to length(Entry))
-				Entry[i] = trim(Entry[i])
-
-			if(length(Entry) < 2)
-				continue;
-
-			if(Entry[1] == ckey && Entry[2] == real_name) // They're in the list? Custom sprite time, var and icon change required.
-				custom_sprite = TRUE
-				icon = 'icons/mob/silicon/custom-synthetic.dmi'
-				if(icon_state == "robot")
-					icon_state = "[ckey]-Standard"
+	if(!custom_sprite && check_custom_sprite("-") && icon_state == "robot")
+		icon_state = "[ckey]-Standard"
 
 // this function displays jetpack pressure in the stat panel
 /mob/living/silicon/robot/proc/show_jetpack_pressure()
@@ -199,79 +198,27 @@
 	else
 		stat(null, "No Cell Inserted!")
 
-/mob/living/silicon/robot/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("showalerts"))
-		robot_alerts()
-		return
-
-	else if(topic.has("mod"))
-		var/obj/item/O = topic.get_and_locate("mod")
-		if(isnotnull(O))
-			O.attack_self(user)
-
-	else if(topic.has("act"))
-		var/obj/item/O = topic.get_and_locate("act")
-		if(activated(O))
-			to_chat(user, SPAN_WARNING("Module already activated."))
-			return
-		if(isnull(module_state_1))
-			module_state_1 = O
-			O.layer_to_hud()
-			contents.Add(O)
-			if(istype(module_state_1, /obj/item/robot_module/sight))
-				var/obj/item/robot_module/sight/sight = module_state_1
-				sight_mode |= sight.sight_mode
-		else if(isnull(module_state_2))
-			module_state_2 = O
-			O.layer_to_hud()
-			contents.Add(O)
-			if(istype(module_state_2, /obj/item/robot_module/sight))
-				var/obj/item/robot_module/sight/sight = module_state_2
-				sight_mode |= sight.sight_mode
-		else if(isnull(module_state_3))
-			module_state_3 = O
-			O.layer_to_hud()
-			contents.Add(O)
-			if(istype(module_state_3, /obj/item/robot_module/sight))
-				var/obj/item/robot_module/sight/sight = module_state_3
-				sight_mode |= sight.sight_mode
-		else
-			to_chat(user, SPAN_WARNING("You need to disable a module first!"))
-		installed_modules()
-
-	else if(topic.has("deact"))
-		var/obj/item/O = topic.get_and_locate("deact")
-		if(activated(O))
-			if(module_state_1 == O)
-				module_state_1 = null
-				contents.Remove(O)
-			else if(module_state_2 == O)
-				module_state_2 = null
-				contents.Remove(O)
-			else if(module_state_3 == O)
-				module_state_3 = null
-				contents.Remove(O)
-			else
-				to_chat(user, SPAN_WARNING("Module isn't activated."))
-		else
-			to_chat(user, SPAN_WARNING("Module isn't activated."))
-		installed_modules()
-
 /mob/living/silicon/robot/proc/radio_menu()
 	radio.interact(src) // Just use the radio's Topic() instead of bullshit special-snowflake code.
 
 /mob/living/silicon/robot/proc/self_destruct()
 	gib()
 
+// Tells our AI about something that's happened to us.
 /mob/living/silicon/robot/proc/notify_ai(notify_type, old_name = "", new_name = "")
-	if(isnotnull(connected_ai))
+	if(isnull(connected_ai) || is_shell || !is_on_robotics_console())
 		return
+	if(notify_type != 1 && isnull(mind)) // We're still being set up, so it'll be told about us once we're finished.
+		return
+	if(notify_type == 3 && old_name == new_name)
+		return
+
+	var/mob/living/silicon/listener = connected_ai.get_active_body()
 
 	switch(notify_type)
 		if(1) // New Cyborg
-			to_chat(connected_ai, "<br><br>[SPAN_NOTICE("NOTICE - New cyborg connection detected: <a href='byond://?src=\ref[connected_ai];track2=\ref[connected_ai];track=\ref[src]'>[name]</a>")]<br>")
+			to_chat(listener, "<br><br>[SPAN_NOTICE("NOTICE - New cyborg connection detected: <a href='byond://?src=\ref[connected_ai];track2=\ref[connected_ai];track=\ref[src]'>[name]</a>")]<br>")
 		if(2) // New Module
-			to_chat(connected_ai, "<br><br>[SPAN_NOTICE("NOTICE - Cyborg module change detected: [name] has loaded the [model.display_name] model.")]<br>")
+			to_chat(listener, "<br><br>[SPAN_NOTICE("NOTICE - Cyborg module change detected: [name] has loaded the [model.display_name] model.")]<br>")
 		if(3) // New Name
-			to_chat(connected_ai, "<br><br>[SPAN_NOTICE("NOTICE - Cyborg reclassification detected: [old_name] is now designated as [new_name].")]<br>")
+			to_chat(listener, "<br><br>[SPAN_NOTICE("NOTICE - Cyborg reclassification detected: [old_name] is now designated as [new_name].")]<br>")
