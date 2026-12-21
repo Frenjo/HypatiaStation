@@ -136,7 +136,7 @@ PROCESS_DEF(air)
 			failed_ticks = 0
 
 /datum/process/air/proc/process_internal()
-	. = 1 // Set the default return value, for runtime detection.
+	. = TRUE // Set the default return value, for runtime detection.
 
 	current_cycle++
 
@@ -166,7 +166,7 @@ PROCESS_DEF(air)
 		if(updated != length(updating))
 			tick_progress = "[length(updating) - updated] tiles left unupdated."
 			to_world(SPAN_WARNING("[tick_progress]"))
-			. = 0
+			. = FALSE
 		#endif
 
 	// Where gas exchange happens.

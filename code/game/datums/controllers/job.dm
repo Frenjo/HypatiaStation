@@ -16,19 +16,19 @@ CONTROLLER_DEF(jobs)
 	var/list/all_jobs = subtypesof(/datum/job)
 	if(!length(all_jobs))
 		to_world(SPAN_DANGER("Error setting up jobs, no job datums found!"))
-		return 0
+		return FALSE
 	for(var/J in all_jobs)
 		var/datum/job/job = new J()
 		if(isnull(job))
 			continue
 		occupations.Add(job)
-	return 1
+	return TRUE
 
 /datum/controller/jobs/proc/debug(text)
 	if(!GLOBL.debug2)
-		return 0
+		return FALSE
 	job_debug.Add(text)
-	return 1
+	return TRUE
 
 /datum/controller/jobs/proc/get_job(rank)
 	if(isnull(rank))
@@ -48,11 +48,11 @@ CONTROLLER_DEF(jobs)
 	if(isnotnull(player?.mind) && isnotnull(rank))
 		var/datum/job/job = get_job(rank)
 		if(isnull(job))
-			return 0
+			return FALSE
 		if(jobban_isbanned(player, rank))
-			return 0
+			return FALSE
 		if(!job.player_old_enough(player.client))
-			return 0
+			return FALSE
 		var/position_limit = job.total_positions
 		if(!latejoin)
 			position_limit = job.spawn_positions
@@ -62,16 +62,16 @@ CONTROLLER_DEF(jobs)
 			player.mind.job_alt_title = get_player_alt_title(player, rank)
 			unassigned.Remove(player)
 			job.current_positions++
-			return 1
+			return TRUE
 	debug("AR has failed, Player: [player], Rank: [rank]")
-	return 0
+	return FALSE
 
 /datum/controller/jobs/proc/free_role(rank)	//making additional slot on the fly
 	var/datum/job/job = get_job(rank)
 	if(isnotnull(job) && job.current_positions >= job.total_positions && job.total_positions != -1)
 		job.total_positions++
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/controller/jobs/proc/find_occupation_candidates(datum/job/job, level, flag)
 	debug("Running FOC, Job: [job], Level: [level], Flag: [flag]")
@@ -172,8 +172,8 @@ CONTROLLER_DEF(jobs)
 
 				var/mob/dead/new_player/candidate = pickweight(weightedCandidates)
 				if(assign_role(candidate, command_position))
-					return 1
-		return 0
+					return TRUE
+		return FALSE
 
 //This proc is called at the start of the level loop of DivideOccupations() and will cause head jobs to be checked before any other jobs of the same level
 /datum/controller/jobs/proc/check_head_positions(level)
@@ -191,9 +191,9 @@ CONTROLLER_DEF(jobs)
 	var/ai_selected = 0
 	var/datum/job/job = get_job("AI")
 	if(isnull(job))
-		return 0
+		return FALSE
 	if(job.title == "AI" && !CONFIG_GET(/decl/configuration_entry/allow_ai))
-		return 0
+		return FALSE
 
 	for(var/i = job.total_positions, i > 0, i--)
 		for(var/level in 1 to 3)
@@ -217,8 +217,8 @@ CONTROLLER_DEF(jobs)
 					ai_selected++
 					break
 		if(ai_selected)
-			return 1
-		return 0
+			return TRUE
+		return FALSE
 
 /** Proc DivideOccupations
  *  fills var "assigned_role" for all ready players.
@@ -241,7 +241,7 @@ CONTROLLER_DEF(jobs)
 
 	debug("DO, Len: [length(unassigned)]")
 	if(!length(unassigned))
-		return 0
+		return FALSE
 
 	//Shuffle players and jobs
 	unassigned = shuffle(unassigned)
@@ -326,11 +326,11 @@ CONTROLLER_DEF(jobs)
 		if(player.client.prefs.alternate_option == RETURN_TO_LOBBY)
 			player.ready = FALSE
 			unassigned.Remove(player)
-	return 1
+	return TRUE
 
 /datum/controller/jobs/proc/equip_rank(mob/living/carbon/human/H, rank, joined_late = FALSE)
 	if(isnull(H))
-		return 0
+		return FALSE
 
 	var/datum/job/job = get_job(rank)
 	if(!istype(job, /datum/job/ai) && !istype(job, /datum/job/robot)) // AI/Robot checking is a temporary fix.
@@ -426,11 +426,11 @@ CONTROLLER_DEF(jobs)
 	BITSET(H.hud_updateflag, IMPSHIELD_HUD)
 	BITSET(H.hud_updateflag, IMPLOYAL_HUD)
 	BITSET(H.hud_updateflag, SPECIALROLE_HUD)
-	return 1
+	return TRUE
 
 /datum/controller/jobs/proc/load_jobs(jobsfile) //ran during round setup, reads info from jobs.txt -- Urist
 	if(!CONFIG_GET(/decl/configuration_entry/load_jobs_from_txt))
-		return 0
+		return FALSE
 
 	var/list/jobEntries = file2list(jobsfile)
 
@@ -460,7 +460,7 @@ CONTROLLER_DEF(jobs)
 			J.spawn_positions = text2num(value)
 			if(name == "AI" || name == "Robot")	//I dont like this here but it will do for now
 				J.total_positions = 0
-	return 1
+	return TRUE
 
 /datum/controller/jobs/proc/handle_feedback_gathering()
 	for_no_type_check(var/datum/job/job, occupations)

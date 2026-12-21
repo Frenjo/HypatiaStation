@@ -54,7 +54,7 @@ CONTROLLER_DEF(radio)
 		if(!length(frequency.devices))
 			qdel(frequency)
 			frequencies.Remove(f_text)
-	return 1
+	return TRUE
 
 /datum/controller/radio/proc/return_frequency(new_frequency)
 	RETURN_TYPE(/datum/radio_frequency)

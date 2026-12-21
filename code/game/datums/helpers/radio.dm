@@ -27,7 +27,7 @@
 		start_point = GET_TURF(source)
 		if(isnull(start_point))
 			qdel(signal)
-			return 0
+			return FALSE
 
 	if(isnotnull(filter)) //here goes some copypasta. It is for optimisation. -rastaf0
 		for_no_type_check(var/obj/device, devices[filter])

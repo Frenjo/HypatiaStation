@@ -11,8 +11,8 @@ var/const/PARTICLE_LIMIT_POWER_WIRE = 8 // Determines how strong the PA can be.
 /datum/wires/particle_acc/control_box/CanUse(mob/living/L)
 	var/obj/machinery/particle_accelerator/control_box/C = holder
 	if(C.construction_state == 2)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/wires/particle_acc/control_box/UpdatePulsed(index)
 	var/obj/machinery/particle_accelerator/control_box/C = holder

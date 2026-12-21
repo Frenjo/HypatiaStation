@@ -35,10 +35,10 @@
 //Returns whether or not A is the middle most value
 /proc/InRange(A, lower, upper)
 	if(A < lower)
-		return 0
+		return FALSE
 	if(A > upper)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 /proc/Get_Angle(atom/movable/start, atom/movable/end) // For beams.
 	if(isnull(start) || isnull(end))
@@ -58,51 +58,51 @@
 
 /proc/LinkBlocked(turf/A, turf/B)
 	if(isnull(A) || isnull(B))
-		return 1
+		return TRUE
 	var/adir = get_dir(A, B)
 	var/rdir = get_dir(B, A)
 	if((adir & (NORTH | SOUTH)) && (adir & (EAST | WEST)))	//	diagonal
 		var/iStep = get_step(A, adir & (NORTH | SOUTH))
 		if(!LinkBlocked(A, iStep) && !LinkBlocked(iStep, B))
-			return 0
+			return FALSE
 
 		var/pStep = get_step(A, adir & (EAST | WEST))
 		if(!LinkBlocked(A, pStep) && !LinkBlocked(pStep, B))
-			return 0
-		return 1
+			return FALSE
+		return TRUE
 
 	if(DirBlocked(A, adir))
-		return 1
+		return TRUE
 	if(DirBlocked(B, rdir))
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /proc/DirBlocked(turf/loc, dir)
 	for(var/obj/structure/window/D in loc)
 		if(!D.density)
 			continue
 		if(D.dir == SOUTHWEST)
-			return 1
+			return TRUE
 		if(D.dir == dir)
-			return 1
+			return TRUE
 
 	for(var/obj/machinery/door/D in loc)
 		if(!D.density)
 			continue
 		if(istype(D, /obj/machinery/door/window))
 			if((dir & SOUTH) && (D.dir & (EAST | WEST)))
-				return 1
+				return TRUE
 			if((dir & EAST) && (D.dir & (NORTH | SOUTH)))
-				return 1
+				return TRUE
 		else
-			return 1	// it's a real, air blocking door
-	return 0
+			return TRUE	// it's a real, air blocking door
+	return FALSE
 
 /proc/TurfBlockedNonWindow(turf/loc)
 	for(var/obj/O in loc)
 		if(O.density && !istype(O, /obj/structure/window))
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /proc/getline(atom/M, atom/N)//Ultra-Fast Bresenham Line-Drawing Algorithm
 	var/px = M.x		//starting x
@@ -138,15 +138,15 @@
 //Returns whether or not a player is a guest using their ckey as an input
 /proc/IsGuestKey(key)
 	if(findtext(key, "Guest-", 1, 7) != 1) //was findtextEx
-		return 0
+		return FALSE
 
 	var/i, ch, len = length(key)
 
 	for(i = 7, i <= len, ++i)
 		ch = text2ascii(key, i)
 		if(ch < 48 || ch > 57)
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 //Picks a string of symbols to display as the law number for hacked or ion laws
 /proc/ionnum()
@@ -322,8 +322,8 @@
 //Returns: 1 if found, 0 if not.
 /proc/hasvar(datum/A, varname)
 	if(A.vars.Find(lowertext(varname)))
-		return 1
-	else return 0
+		return TRUE
+	else return FALSE
 
 /proc/DuplicateObject(obj/original, perfectcopy = 0 , sameloc = 0)
 	if(isnull(original))

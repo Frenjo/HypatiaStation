@@ -85,22 +85,22 @@ GLOBAL_GLOBL_LIST_INIT(diseases, subtypesof(/datum/disease))
 
 /datum/disease/proc/has_cure()//check if affected_mob has required reagents.
 	if(!cure_id || isnull(affected_mob?.reagents))
-		return 0
+		return FALSE
 	// Every reagent in cure_list is required, and entries can be lists of reagents.
 	for(var/cure in cure_list)
 		if(islist(cure))
 			for(var/sub_cure in cure)
 				if(!affected_mob.reagents.has_reagent(sub_cure))
-					return 0
+					return FALSE
 		else if(!affected_mob.reagents.has_reagent(cure))
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /datum/disease/proc/spread_by_touch()
 	switch(spread_type)
 		if(CONTACT_FEET, CONTACT_HANDS, CONTACT_GENERAL)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /datum/disease/proc/spread(atom/source = null, airborne_range = 2, force_spread)
 	//to_world("Disease [src] proc spread was called from holder [source]")
@@ -177,8 +177,8 @@ GLOBAL_GLOBL_LIST_INIT(diseases, subtypesof(/datum/disease))
 
 /datum/disease/proc/IsSame(datum/disease/D)
 	if(istype(src, D.type))
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/disease/proc/Copy(process = 0)
 	return new type(process, src)

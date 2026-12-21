@@ -16,8 +16,8 @@ var/const/AUTOLATHE_DISABLE_WIRE = 4
 /datum/wires/autolathe/CanUse()
 	var/obj/machinery/autolathe/A = holder
 	if(A.panel_open)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/wires/autolathe/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	var/obj/machinery/autolathe/A = holder

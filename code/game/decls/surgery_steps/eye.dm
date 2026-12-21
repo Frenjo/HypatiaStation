@@ -8,10 +8,10 @@
 
 /decl/surgery_step/eye/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!hasorgans(target))
-		return 0
+		return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
-		return 0
+		return FALSE
 	return target_zone == "eyes" && isnotnull(target.internal_organs_by_name["eyes"])
 
 

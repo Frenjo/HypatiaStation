@@ -7,15 +7,15 @@
 
 /decl/surgery_step/limb/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!hasorgans(target))
-		return 0
+		return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
-		return 0
+		return FALSE
 	if(!(affected.status & ORGAN_DESTROYED))
-		return 0
+		return FALSE
 	if(affected.parent)
 		if(affected.parent.status & ORGAN_DESTROYED)
-			return 0
+			return FALSE
 	return affected.name != "head"
 
 
@@ -156,7 +156,7 @@
 	var/obj/item/robot_part/p = tool
 	if(p.part)
 		if(!(target_zone in p.part))
-			return 0
+			return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.status & ORGAN_ATTACHABLE
 

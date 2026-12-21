@@ -9,8 +9,8 @@ var/const/WIRE_TRANSMIT = 4
 /datum/wires/radio/CanUse(mob/living/L)
 	var/obj/item/radio/R = holder
 	if(R.b_stat)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/wires/radio/Interact(mob/living/user)
 	if(CanUse(user))

@@ -180,7 +180,7 @@
 /decl/gene/basic/hulk/can_activate(mob/M, flags)
 	// Can't be big and small.
 	if(MUTATION_SMALL_SIZE in M.mutations)
-		return 0
+		return FALSE
 	return ..(M, flags)
 
 /decl/gene/basic/hulk/OnDrawUnderlays(mob/M, g, fat)

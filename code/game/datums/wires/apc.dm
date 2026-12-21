@@ -17,8 +17,8 @@ var/const/APC_WIRE_AI_CONTROL = 8
 /datum/wires/apc/CanUse(mob/living/L)
 	var/obj/machinery/power/apc/A = holder
 	if(A.wiresexposed)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/wires/apc/UpdatePulsed(index)
 	var/obj/machinery/power/apc/A = holder

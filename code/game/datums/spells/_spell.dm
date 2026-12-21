@@ -43,46 +43,46 @@ var/list/spells = typesof(/obj/effect/proc_holder/spell) //needed for the badmin
 /obj/effect/proc_holder/spell/proc/cast_check(skipcharge = 0, mob/user = usr) //checks if the spell can be cast based on its settings; skipcharge is used when an additional cast_check is called inside the spell
 	if(!(src in usr.spell_list))
 		to_chat(usr, SPAN_WARNING("You shouldn't have this spell! Something's wrong."))
-		return 0
+		return FALSE
 
 	if(usr.z == 2 && !centcom_cancast) //Certain spells are not allowed on the centcom zlevel
-		return 0
+		return FALSE
 
 	if(!skipcharge)
 		switch(charge_type)
 			if("recharge")
 				if(charge_counter < charge_max)
 					to_chat(usr, "[name] is still recharging.")
-					return 0
+					return FALSE
 			if("charges")
 				if(!charge_counter)
 					to_chat(usr, "[name] has no charges left.")
-					return 0
+					return FALSE
 
 	if(usr.stat && !stat_allowed)
 		to_chat(usr, "Not when you're incapacitated.")
-		return 0
+		return FALSE
 
 	if(ishuman(usr) || isprimitive(usr))
 		var/mob/living/carbon/C = usr
 		if(istype(C.wear_mask, /obj/item/clothing/mask/muzzle))
 			to_chat(C, "Mmmf mrrfff!")
-			return 0
+			return FALSE
 
 	if(clothes_req) //clothes check
 		if(!ishuman(usr))
 			to_chat(usr, "You aren't a human, Why are you trying to cast a human spell, silly non-human? Casting human spells is for humans.")
-			return 0
+			return FALSE
 		var/mob/living/carbon/human/caster = usr
 		if(!istype(caster.wear_suit, /obj/item/clothing/suit/wizrobe) && !istype(caster.wear_suit, /obj/item/clothing/suit/space/rig/wizard))
 			to_chat(usr, "I don't feel strong enough without my robe.")
-			return 0
+			return FALSE
 		if(!istype(caster.shoes, /obj/item/clothing/shoes/sandal))
 			to_chat(usr, "I don't feel strong enough without my sandals.")
-			return 0
+			return FALSE
 		if(!istype(caster.head, /obj/item/clothing/head/wizard) && !istype(caster.head, /obj/item/clothing/head/helmet/space/rig/wizard))
 			to_chat(usr, "I don't feel strong enough without my hat.")
-			return 0
+			return FALSE
 
 	if(!skipcharge)
 		switch(charge_type)
@@ -93,7 +93,7 @@ var/list/spells = typesof(/obj/effect/proc_holder/spell) //needed for the badmin
 			if("holdervar")
 				adjust_var(user, holder_var_type, holder_var_amount)
 
-	return 1
+	return TRUE
 
 /obj/effect/proc_holder/spell/proc/invocation(mob/user = usr) //spelling the spell out and setting it on recharge/reducing charges amount
 	switch(invocation_type)
@@ -119,7 +119,7 @@ var/list/spells = typesof(/obj/effect/proc_holder/spell) //needed for the badmin
 /obj/effect/proc_holder/spell/Click()
 	if(cast_check())
 		choose_targets()
-	return 1
+	return TRUE
 
 /obj/effect/proc_holder/spell/proc/choose_targets(mob/user = usr) //depends on subtype - /targeted or /aoe_turf
 	return

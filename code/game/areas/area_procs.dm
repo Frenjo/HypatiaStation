@@ -16,13 +16,13 @@
 	//		Movement based on lower left corner. Tiles that do not fit
 	//		into the new area will not be moved.
 	if(isnull(A) || isnull(src))
-		return 0
+		return FALSE
 
 	var/list/turf/turfs_src = get_area_turfs(src.type)
 	var/list/turf/turfs_trg = get_area_turfs(A.type)
 
 	if(!length(turfs_src) || !length(turfs_trg))
-		return 0
+		return FALSE
 
 	//figure out a suitable origin - this assumes the shuttle areas are the exact same size and shape
 	//might be worth doing this with a shuttle core object instead of areas, in the future

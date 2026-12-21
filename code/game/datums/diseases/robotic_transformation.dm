@@ -53,7 +53,7 @@
 			affected_mob.updatehealth()
 			if(prob(40)) //So everyone can feel like robot Seth Brundle
 				if(src.gibbed != 0)
-					return 0
+					return FALSE
 				var/turf/T = find_loc(affected_mob)
 				gibs(T)
 				src.cure(0)

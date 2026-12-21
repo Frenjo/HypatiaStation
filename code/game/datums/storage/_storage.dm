@@ -80,7 +80,7 @@
 /datum/storage/proc/close_all()
 	for(var/mob/M in ui?.get_viewers())
 		close(M)
-		. = 1
+		. = TRUE
 
 // Updates the window after something has been moved in or out, then refreshes whatever the user has open.
 /datum/storage/proc/refresh_ui(mob/user)
@@ -94,11 +94,11 @@
 		return //Not an item
 
 	if(holder.loc == W)
-		return 0 //Means the item is already in the storage item
+		return FALSE //Means the item is already in the storage item
 	if(length(holder.contents) >= storage_slots)
 		if(!stop_messages)
 			to_chat(usr, SPAN_NOTICE("[holder] is full, make some space."))
-		return 0 //Storage item is full
+		return FALSE //Storage item is full
 
 	if(length(can_hold))
 		var/ok = FALSE
@@ -109,20 +109,20 @@
 		if(!ok)
 			if(!stop_messages)
 				if(istype(W, /obj/item/hand_labeler))
-					return 0
+					return FALSE
 				to_chat(usr, SPAN_NOTICE("[holder] cannot hold [W]."))
-			return 0
+			return FALSE
 
 	for(var/A in cant_hold) //Check for specific items which this container can't hold.
 		if(istype(W, A))
 			if(!stop_messages)
 				to_chat(usr, SPAN_NOTICE("[holder] cannot hold [W]."))
-			return 0
+			return FALSE
 
 	if(W.w_class > max_w_class)
 		if(!stop_messages)
 			to_chat(usr, SPAN_NOTICE("[W] is too big for this [holder]."))
-		return 0
+		return FALSE
 
 	var/sum_w_class = W.w_class
 	for(var/obj/item/I in holder.contents)
@@ -131,14 +131,14 @@
 	if(sum_w_class > max_combined_w_class)
 		if(!stop_messages)
 			to_chat(usr, SPAN_NOTICE("[holder] is full, make some space."))
-		return 0
+		return FALSE
 
 	if(isnotnull(W.storage) && !can_hold_storage_item(W))
 		if(!stop_messages)
 			to_chat(usr, SPAN_NOTICE("[holder] cannot hold [W] as it's a storage item of the same size."))
-		return 0 //To prevent the stacking of same sized storage items.
+		return FALSE //To prevent the stacking of same sized storage items.
 
-	return 1
+	return TRUE
 
 // Returns TRUE if another storage item is small enough to fit in this, separately from the usual size limits.
 /datum/storage/proc/can_hold_storage_item(obj/item/W)
@@ -150,7 +150,7 @@
 //such as when picking up all the items on a tile with one click.
 /datum/storage/proc/handle_item_insertion(obj/item/W, prevent_warning = 0)
 	if(!istype(W))
-		return 0
+		return FALSE
 	if(isnotnull(usr))
 		usr.u_equip(W)
 		usr.update_icons()	//update our overlays
@@ -173,12 +173,12 @@
 
 		refresh_ui(usr)
 	holder.update_icon()
-	return 1
+	return TRUE
 
 //Call this proc to handle the removal of an item from the storage item. The item will be moved to the atom sent as new_target
 /datum/storage/proc/remove_from_storage(obj/item/W, atom/new_location)
 	if(!istype(W))
-		return 0
+		return FALSE
 
 	for(var/mob/M in range(1, holder.loc))
 		if(M.s_active == src)
@@ -201,7 +201,7 @@
 		W.maptext = ""
 	W.on_exit_storage(src)
 	holder.update_icon()
-	return 1
+	return TRUE
 
 // Returns TRUE if the user is able to empty this with the "Empty Contents" verb.
 /datum/storage/proc/can_quick_empty(mob/user)

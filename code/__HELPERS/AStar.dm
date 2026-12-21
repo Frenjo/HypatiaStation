@@ -66,7 +66,7 @@ length to avoid portals or something i guess?? Not that they're counted right no
 
 /PriorityQueue/proc/Remove(i)
 	if(i > length(L))
-		return 0
+		return FALSE
 	L.Swap(i, length(L))
 	L.Cut(length(L))
 	if(i < length(L))

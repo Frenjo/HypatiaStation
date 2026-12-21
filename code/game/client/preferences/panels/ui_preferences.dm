@@ -94,4 +94,4 @@
 
 	ui_preferences_panel(user) // Refreshes the panel so things update.
 
-	return 1
+	return TRUE

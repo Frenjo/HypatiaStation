@@ -16,9 +16,9 @@
 
 /obj/effect/blob/factory/run_action()
 	if(length(spores) >= max_spores)
-		return 0
+		return FALSE
 	new /mob/living/simple/hostile/blobspore(src.loc, src)
-	return 1
+	return TRUE
 
 /obj/effect/blob/factory/Destroy()
 	for_no_type_check(var/mob/living/simple/hostile/blobspore/spore, spores)

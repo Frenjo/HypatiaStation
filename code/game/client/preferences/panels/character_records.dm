@@ -67,4 +67,4 @@
 				gen_record = genmsg
 
 	character_records_panel(user) // Refreshes the panel so things update.
-	return 1
+	return TRUE

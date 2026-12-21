@@ -16,8 +16,8 @@ var/const/WIRE_BEACON_RX = 256	// beacon ping recv
 /datum/wires/mulebot/CanUse(mob/living/L)
 	var/mob/living/bot/mulebot/M = holder
 	if(M.open)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 // So the wires do not open a new window, handle the interaction ourselves.
 /datum/wires/mulebot/Interact(mob/living/user)

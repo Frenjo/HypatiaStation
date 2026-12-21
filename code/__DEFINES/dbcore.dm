@@ -57,9 +57,9 @@ var/DB_PORT = 3306 // This is the port your MySQL server is running on (3306 is 
 
 /DBConnection/proc/Connect(dbi_handler = src.dbi, user_handler = src.user, password_handler = src.password, cursor_handler)
 	if(!CONFIG_GET(/decl/configuration_entry/sql_logging))
-		return 0
+		return FALSE
 	if(!src)
-		return 0
+		return FALSE
 	cursor_handler = src.default_cursor
 	if(!cursor_handler)
 		cursor_handler = Default_Cursor
@@ -70,7 +70,7 @@ var/DB_PORT = 3306 // This is the port your MySQL server is running on (3306 is 
 
 /DBConnection/proc/IsConnected()
 	if(!CONFIG_GET(/decl/configuration_entry/sql_logging))
-		return 0
+		return FALSE
 	var/success = _dm_db_is_connected(_db_con)
 	return success
 

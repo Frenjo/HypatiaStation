@@ -10,17 +10,17 @@
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
 		if(!istype(H.dna, /datum/dna))
-			return 0
+			return FALSE
 		if(isnotnull(H.gloves))
 			if(last_fingerprints != H.key)
 				hidden_fingerprints.Add("\[[time_stamp()]\] (Wearing gloves). Real name: [H.real_name], Key: [H.key]")
 				last_fingerprints = H.key
-			return 0
+			return FALSE
 		if(isnull(fingerprints))
 			if(last_fingerprints != H.key)
 				hidden_fingerprints.Add("\[[time_stamp()]\] Real name: [H.real_name], Key: [H.key]")
 				last_fingerprints = H.key
-			return 1
+			return TRUE
 	else
 		if(last_fingerprints != M.key)
 			hidden_fingerprints.Add("\[[time_stamp()]\] Real name: [M.real_name], Key: [M.key]")
@@ -46,7 +46,7 @@
 			if(last_fingerprints != M.key)
 				hidden_fingerprints.Add("(Has no fingerprints) Real name: [M.real_name], Key: [M.key]")
 				last_fingerprints = M.key
-			return 0 // Now, lets get to the dirty work.
+			return FALSE // Now, lets get to the dirty work.
 
 		// First, make sure their DNA makes sense.
 		var/mob/living/carbon/human/H = M
@@ -66,9 +66,9 @@
 		// Deal with gloves the pass finger/palm prints.
 		if(H.gloves != src)
 			if(prob(75) && istype(H.gloves, /obj/item/clothing/gloves/latex))
-				return 0
+				return FALSE
 			else if(H.gloves && !istype(H.gloves, /obj/item/clothing/gloves/latex))
-				return 0
+				return FALSE
 
 		// More adminstuffz.
 		if(last_fingerprints != H.key)
@@ -116,7 +116,7 @@
 		else
 			fingerprints[full_print] = stars(full_print, rand(0, 20)) // Initial touch, not leaving much evidence the first time.
 
-		return 1
+		return TRUE
 	else
 		// Smudge up dem prints some.
 		if(last_fingerprints != M.key)

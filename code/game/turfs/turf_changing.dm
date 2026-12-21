@@ -71,26 +71,26 @@
 
 /turf/proc/transport_properties_from(turf/other)
 	if(!istype(other, src.type))
-		return 0
+		return FALSE
 
 	set_dir(other.dir)
 	icon_state = other.icon_state
 	icon = other.icon
 	overlays = other.overlays.Copy()
 	underlays = other.underlays.Copy()
-	return 1
+	return TRUE
 
 //I would name this copy_from() but we remove the other turf from their air zone for some reason
 /turf/open/transport_properties_from(turf/open/other)
 	if(!..())
-		return 0
+		return FALSE
 
 	if(other.zone)
 		if(isnull(air))
 			make_air()
 		air.copy_from(other.zone.air)
 		other.zone.remove(other)
-	return 1
+	return TRUE
 
 //No idea why resetting the base appearence from New() isn't enough, but without this it doesn't work
 /turf/closed/wall/shuttle/corner/exterior/transport_properties_from(turf/open/other)

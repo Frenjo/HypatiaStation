@@ -162,7 +162,7 @@ GLOBAL_GLOBL_LIST_INIT(wire_colours, list("red", "blue", "green", "white", "oran
 	return
 
 /datum/wires/proc/CanUse(mob/living/L)
-	return 1
+	return TRUE
 
 // Example of use:
 /*
@@ -215,8 +215,8 @@ var/const/POWER = 8
 //
 /datum/wires/proc/IsAttached(colour)
 	if(signallers[colour])
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/wires/proc/GetAttached(colour)
 	if(signallers[colour])
@@ -271,8 +271,8 @@ var/const/POWER = 8
 
 /datum/wires/proc/IsAllCut()
 	if(wires_status == (1 << wire_count) - 1)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 //
 //Shuffle and Mend

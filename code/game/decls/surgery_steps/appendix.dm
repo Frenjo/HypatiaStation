@@ -9,13 +9,13 @@
 
 /decl/surgery_step/appendectomy/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(target_zone != "groin")
-		return 0
+		return FALSE
 	var/datum/organ/external/groin = target.get_organ("groin")
 	if(!groin)
-		return 0
+		return FALSE
 	if(groin.open < 2)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 
 /decl/surgery_step/appendectomy/cut_appendix

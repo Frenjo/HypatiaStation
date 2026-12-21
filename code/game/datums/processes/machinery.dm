@@ -114,4 +114,4 @@ PROCESS_DEF(machinery)
 		if(isnull(power_cable.powernet))
 			var/datum/powernet/new_powernet = new /datum/powernet()
 			propagate_network(power_cable, new_powernet)
-	return 1
+	return TRUE

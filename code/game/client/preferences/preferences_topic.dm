@@ -404,4 +404,4 @@
 					load_character()
 
 	character_setup_panel(user)
-	return 1
+	return TRUE

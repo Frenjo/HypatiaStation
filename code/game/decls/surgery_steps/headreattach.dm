@@ -4,15 +4,15 @@
 
 /decl/surgery_step/head/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!hasorgans(target))
-		return 0
+		return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
-		return 0
+		return FALSE
 	if(!(affected.status & ORGAN_DESTROYED))
-		return 0
+		return FALSE
 	if(affected.parent)
 		if(affected.parent.status & ORGAN_DESTROYED)
-			return 0
+			return FALSE
 	return affected.name == "head"
 
 

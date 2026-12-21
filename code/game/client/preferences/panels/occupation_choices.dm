@@ -132,4 +132,4 @@
 					SetPlayerAltTitle(job, choice)
 
 	occupation_choices_panel(user) // Refreshes the panel so things update.
-	return 1
+	return TRUE

@@ -23,7 +23,7 @@
 				if(17 to 22)
 					selecting = "l_foot"
 				else
-					return 1
+					return TRUE
 		if(4 to 9) //Legs
 			switch(icon_x)
 				if(10 to 15)
@@ -31,7 +31,7 @@
 				if(17 to 22)
 					selecting = "l_leg"
 				else
-					return 1
+					return TRUE
 		if(10 to 13) //Hands and groin
 			switch(icon_x)
 				if(8 to 11)
@@ -41,7 +41,7 @@
 				if(21 to 24)
 					selecting = "l_hand"
 				else
-					return 1
+					return TRUE
 		if(14 to 22) //Chest and arms to shoulders
 			switch(icon_x)
 				if(8 to 11)
@@ -51,7 +51,7 @@
 				if(21 to 24)
 					selecting = "l_arm"
 				else
-					return 1
+					return TRUE
 		if(23 to 30) //Head, but we need to check for eye or mouth
 			if(icon_x in 12 to 20)
 				selecting = "head"
@@ -68,7 +68,7 @@
 
 	if(old_selecting != selecting)
 		update_icon()
-	return 1
+	return TRUE
 
 /atom/movable/screen/zone_sel/proc/update_icon()
 	cut_overlays()

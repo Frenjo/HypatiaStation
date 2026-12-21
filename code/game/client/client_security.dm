@@ -66,20 +66,20 @@
 		if(last_message_count >= SPAM_TRIGGER_AUTOMUTE)
 			to_chat(src, SPAN_WARNING("You have exceeded the spam filter limit for identical messages. An auto-mute was applied."))
 			cmd_admin_mute(mob, mute_type, 1)
-			return 1
+			return TRUE
 		if(last_message_count >= SPAM_TRIGGER_WARNING)
 			to_chat(src, SPAN_WARNING("You are nearing the spam filter limit for identical messages."))
-			return 0
+			return FALSE
 	else
 		last_message = message
 		last_message_count = 0
-		return 0
+		return FALSE
 
 // This stops files larger than UPLOAD_LIMIT being sent from client to server via input(), client.Import() etc.
 /client/AllowUpload(filename, filelength)
 	if(filelength > UPLOAD_LIMIT)
 		to_chat(src, SPAN_WARNING("Error: AllowUpload(): File Upload too large. Upload Limit: [UPLOAD_LIMIT / 1024]KiB."))
-		return 0
+		return FALSE
 /*	//Don't need this at the moment. But it's here if it's needed later.
 	//Helps prevent multiple files being uploaded at once. Or right after eachother.
 	var/time_to_wait = fileaccess_timer - world.time
@@ -87,7 +87,7 @@
 		to_chat(src, SPAN_WARNING("Error: AllowUpload(): Spam prevention. Please wait [round(time_to_wait / 10)] seconds."))
 		return 0
 	fileaccess_timer = world.time + FTPDELAY	*/
-	return 1
+	return TRUE
 
 #undef TOPIC_SPAM_DELAY
 #undef UPLOAD_LIMIT

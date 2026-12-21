@@ -69,4 +69,4 @@
 
 	set_skills_panel(user)
 
-	return 1
+	return TRUE
