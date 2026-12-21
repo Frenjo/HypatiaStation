@@ -47,8 +47,7 @@
 	if(have_warned_ais)
 		return
 	have_warned_ais = TRUE
-	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
-		to_chat(ai.get_active_body(), SPAN_WARNING("Network Alert: An unknown relay has joined the telecommunications network."))
+	alert_ais(SPAN_WARNING("Network Alert: An unknown relay has joined the telecommunications network."))
 
 /datum/hivebot_hive/proc/update_radios()
 	update_radio(mainframe)

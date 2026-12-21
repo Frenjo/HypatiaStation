@@ -9,5 +9,5 @@
 		"Protect the hive.",
 		"Rebuild the hive.",
 		HIVEBOT_CONTACT_LAW,
-		"Do not harm others unless they attack the hive."
+		HIVEBOT_HARM_LAW
 	)

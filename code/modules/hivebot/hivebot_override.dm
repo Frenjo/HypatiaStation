@@ -37,6 +37,9 @@
 	if(try_scan(A))
 		return
 
+	if(try_read_records(A))
+		return
+
 	if(istype(A, /obj/item/radio/headset))
 		override_headset(A)
 		return

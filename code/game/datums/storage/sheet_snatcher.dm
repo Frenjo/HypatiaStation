@@ -11,6 +11,11 @@
 /datum/storage/bag/sheet_snatcher/robot
 	capacity = 500//Borgs get more because >specialization
 
+/datum/storage/bag/sheet_snatcher/proc/get_sheet_count()
+	. = 0
+	for(var/obj/item/stack/sheet/sheets in holder.contents)
+		. += sheets.amount
+
 // This doesn't have the usual checks.
 /datum/storage/bag/sheet_snatcher/can_quick_empty(mob/user)
 	return TRUE
@@ -20,10 +25,7 @@
 		if(!stop_messages)
 			to_chat(usr, "The snatcher does not accept [W].")
 		return 0 //I don't care, but the existing code rejects them for not being "sheets" *shrug* -Sayu
-	var/current = 0
-	for(var/obj/item/stack/sheet/S in holder.contents)
-		current += S.amount
-	if(capacity == current)//If it's full, you're done
+	if(capacity == get_sheet_count())//If it's full, you're done
 		if(!stop_messages)
 			to_chat(usr, SPAN_WARNING("The snatcher is full."))
 		return 0
@@ -37,9 +39,7 @@
 
 	var/amount
 	var/inserted = 0
-	var/current = 0
-	for(var/obj/item/stack/sheet/S2 in holder.contents)
-		current += S2.amount
+	var/current = get_sheet_count()
 	if(capacity < current + S.amount)//If the stack will fill it up
 		amount = capacity - current
 	else

@@ -82,11 +82,11 @@
 		.["Security"] = /obj/item/robot_model/hivebot/security
 
 // Returns one of our structures, or null if we haven't built any of that type.
-/datum/hivebot_hive/proc/get_structure(structure_type)
+/datum/hivebot_hive/proc/get_structure(structure_type, only_working = FALSE)
 	RETURN_TYPE(/obj/machinery/hivebot)
 
 	for_no_type_check(var/obj/machinery/hivebot/structure, structures)
-		if(istype(structure, structure_type))
+		if(istype(structure, structure_type) && (!only_working || structure.is_working()))
 			return structure
 	return null
 
@@ -113,10 +113,10 @@
 	return "No Power"
 
 // Returns how many of a type of structure we have.
-/datum/hivebot_hive/proc/count_structures(structure_type)
+/datum/hivebot_hive/proc/count_structures(structure_type, only_working = FALSE)
 	. = 0
 	for_no_type_check(var/obj/machinery/hivebot/structure, structures)
-		if(istype(structure, structure_type))
+		if(istype(structure, structure_type) && (!only_working || structure.is_working()))
 			.++
 
 // Returns TRUE if we haven't reached the limit for a type of structure.

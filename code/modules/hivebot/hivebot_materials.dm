@@ -201,3 +201,33 @@
 	var/datum/component/material_container/container = store.get_component(/datum/component/material_container)
 	for_no_type_check_assoc(var/decl/material/material_type, amount, container.get_all_materials())
 		container.eject_sheets(material_type, floor(amount / material_type::per_unit / 2))
+
+/*
+ * Giving the station materials
+ *
+ * Hivebots can empty their sheet snatchers into the station's machines, which load each stack in their own way.
+ */
+/obj/item/bag/sheetsnatcher/robot/hivebot/handle_attack(atom/thing, mob/source)
+	var/mob/living/silicon/robot/hivebot/hivebot = source
+	if(!istype(hivebot) || !istype(thing, /obj/machinery) || istype(thing, /obj/machinery/hivebot) || isnull(thing.get_component(/datum/component/material_container)))
+		return ..()
+	hivebot.give_sheets(src, thing)
+	return TRUE
+
+/mob/living/silicon/robot/hivebot/proc/give_sheets(obj/item/bag/sheetsnatcher/bag, obj/machinery/machine)
+	var/datum/storage/bag/sheet_snatcher/storage = bag.storage
+	var/sheets_before = storage.get_sheet_count()
+	if(!sheets_before)
+		to_chat(src, SPAN_WARNING("\The [bag] is empty."))
+		return
+	storage.hide_from(src)
+	for(var/obj/item/stack/sheet/sheets in bag.contents.Copy())
+		machine.attack_by(sheets, src)
+		if(stat != CONSCIOUS || !Adjacent(machine))
+			break
+	var/sheets_given = sheets_before - storage.get_sheet_count()
+	if(sheets_given)
+		hivebot_hive?.purpose?.on_sheets_given(hivebot_hive, sheets_given)
+
+/mob/living/silicon/robot/hivebot/is_listed_on_robotics_console()
+	return !!hivebot_hive?.purpose?.is_on_robotics_console

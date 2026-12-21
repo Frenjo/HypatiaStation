@@ -123,6 +123,7 @@
 	var/elapsed = world.time - last_systems_update
 	last_systems_update = world.time
 	update_call(elapsed)
+	purpose?.update(src, elapsed)
 	var/has_power = has_full_power()
 	if(has_power && has_system(/decl/hivebot_system/self_repair))
 		repair_silicon(mainframe, elapsed)

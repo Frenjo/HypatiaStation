@@ -35,7 +35,7 @@
 			dat += "<A href='byond://?src=\ref[src];screen=2'>2. Emergency Full Destruct</A><BR>"
 		if(screen == 1)
 			for(var/mob/living/silicon/robot/R in GLOBL.mob_list)
-				if(!R.is_on_robotics_console())
+				if(!R.is_listed_on_robotics_console())
 					continue
 				if(isAI(user))
 					if (R.connected_ai != user)
@@ -64,6 +64,9 @@
 					dat += " Slaved to [R.connected_ai.name] |"
 				else
 					dat += " Independent from AI |"
+				if(!R.is_on_robotics_console()) // Listed, but not controllable.
+					dat += " [R.braintype] Unit |<BR>"
+					continue
 				if (issilicon(user))
 					if((user.mind.has_special_role() && user.mind.original == user) && !R.emagged && !R.is_shell)
 						dat += "<A href='byond://?src=\ref[src];magbot=\ref[R]'>(<font color=blue><i>Hack</i></font>)</A> "
@@ -145,7 +148,7 @@
 		else if(href_list["killbot"])
 			if(allowed(usr))
 				var/mob/living/silicon/robot/robby = locate(href_list["killbot"])
-				if(isnotnull(robby))
+				if(isnotnull(robby) && robby.is_on_robotics_console())
 					var/choice = input("Are you certain you wish to detonate [robby.name]?") in list("Confirm", "Abort")
 					if(choice == "Confirm")
 						if(istype(robby))
@@ -163,7 +166,7 @@
 		else if(href_list["stopbot"])
 			if(allowed(usr))
 				var/mob/living/silicon/robot/robby = locate(href_list["stopbot"])
-				if(isnotnull(robby)) // Extra sancheck because of input var references
+				if(isnotnull(robby) && robby.is_on_robotics_console()) // Extra sancheck because of input var references
 					var/choice = input("Are you certain you wish to [robby.canmove ? "lock down" : "release"] [robby.name]?") in list("Confirm", "Abort")
 					if(choice == "Confirm")
 						if(istype(robby))
@@ -185,7 +188,7 @@
 		else if(href_list["magbot"])
 			if(allowed(usr))
 				var/mob/living/silicon/robot/robby = locate(href_list["magbot"])
-				if(isnotnull(robby))
+				if(isnotnull(robby) && robby.is_on_robotics_console())
 					var/choice = input("Are you certain you wish to hack [robby.name]?") in list("Confirm", "Abort")
 					if(choice == "Confirm")
 						if(istype(robby))

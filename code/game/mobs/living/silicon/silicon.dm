@@ -50,11 +50,15 @@
 // Warns every AI that something's being hacked, and which area it's in.
 /proc/warn_ais_of_hacking(atom/location)
 	var/turf/place = GET_TURF(location)
+	if(isnotnull(place?.loc))
+		alert_ais(SPAN_DANGER("Network Alert: Brute-force encryption crack in progress in [place.loc]."))
+	else
+		alert_ais(SPAN_DANGER("Network Alert: Brute-force encryption crack in progress. Unable to pinpoint location."))
+
+// Tells every AI something, in whichever body it's using.
+/proc/alert_ais(message)
 	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
-		if(isnotnull(place?.loc))
-			to_chat(ai.get_active_body(), SPAN_DANGER("Network Alert: Brute-force encryption crack in progress in [place.loc]."))
-		else
-			to_chat(ai.get_active_body(), SPAN_DANGER("Network Alert: Brute-force encryption crack in progress. Unable to pinpoint location."))
+		to_chat(ai.get_active_body(), message)
 
 // Returns TRUE if we have a player, whether they're in this body or controlling a shell.
 /mob/living/silicon/proc/has_player()

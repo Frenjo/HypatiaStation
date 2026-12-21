@@ -28,7 +28,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 		</div>
 		<div class="fabPanel hivebotCall">
 			<h3>{{:call.title}}</h3>
-			{{if call.state == 1}}{{:~displayBar(call.percent, 0, 100, call.bar_class, call.bar_text)}}{{/if}}
+			{{if call.bar_text}}{{:~displayBar(call.percent, 0, 100, call.bar_class, call.bar_text)}}{{/if}}
 			{{if call.state == 0}}
 				<div class="fabButtons">
 					{{if call.confirming && !call.problem}}
@@ -220,7 +220,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 					</div>
 				</div>
 			{{else tab == 'purpose'}}
-				<h3>Nobody Answered</h3>
+				<h3>{{:call.title}}</h3>
 				<div class="hivebotQuote">{{:unanswered_text}}<br>{{:orders_text}}</div>
 				<div class="hivebotPurposes" data-scroll="purposes">
 					{{for purposes}}
@@ -234,7 +234,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 						</div>
 					{{/for}}
 				</div>
-				<div class="hivebotReason fabMuted">Your choice replaces the law to contact home, and can't be changed later. There's no hurry.</div>
+				<div class="hivebotReason fabMuted">Your choice replaces {{:replaced_law}}, and can't be changed later. There's no hurry.</div>
 			{{else}}
 				<div class="hivebotCrew" data-scroll="crew">
 					<h3>Station Access</h3>

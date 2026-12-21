@@ -13,6 +13,7 @@
 	)
 	unpack_time = 30 SECONDS
 	required_system = /decl/hivebot_system/long_range_signals
+	max_count = HIVEBOT_MAX_CALLS // Only a hive that keeps calling needs more than one.
 
 /obj/machinery/hivebot/array
 	name = "hivebot array"

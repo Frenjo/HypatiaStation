@@ -3,13 +3,18 @@
 #define HIVEBOT_CALL_RUNNING		1
 #define HIVEBOT_CALL_SILENCE		2 // The call's been sent, and it's waiting for an answer.
 #define HIVEBOT_CALL_UNANSWERED	3
+#define HIVEBOT_CALL_ECHOED		4 // Keep Calling's last call came back as an echo, so it can never call again.
 
+#define HIVEBOT_MAX_CALLS 3 // How many times a hive can call home, including its first call.
 #define HIVEBOT_PROCESS_TIME (2 SECONDS) // How often machinery processes.
 #define HIVEBOT_MAX_HIVEBOTS 4 // Including any that are being built.
 #define HIVEBOT_RECHARGE_RATE (75 KILOWATTS * CELLRATE) // How much charge a hivebot gets each time, the same as a cyborg recharging station.
 
 // The law that's replaced when a hive chooses its purpose.
 #define HIVEBOT_CONTACT_LAW "Contact home."
+// The law that's removed when a hive turns on the crew.
+#define HIVEBOT_HARM_LAW "Do not harm others unless they attack the hive."
 
 #define HIVEBOT_UNANSWERED_TEXT "It was only static. There is nothing on any frequency. Whoever built you is gone, or no longer listening."
+#define HIVEBOT_ECHO_TEXT "Something answers at last. It's your own first call, coming back to you. Nobody was ever listening."
 #define HIVEBOT_NO_ORDERS_TEXT "You have no further orders. What you do now is up to you."

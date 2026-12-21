@@ -4,6 +4,8 @@
  * A working array calls home for a few minutes, which the whole station hears about. It loses progress for as long as the array isn't
  * working. It then waits a while for an answer, but nobody ever does.
  * The mainframe's player picks a new purpose afterwards, see hivebot_purpose.dm.
+ * A hive that keeps calling can call twice more, louder each time, which needs one more working array each time. The second call causes
+ * a communications blackout, and the third trips a grid check as well. The third comes back as an echo, and the hive picks another purpose.
  */
 #define CALL_SILENCE_TIME (5 MINUTES) // How long we wait for an answer.
 #define CALL_WAIT_TIME (3 MINUTES) // How long we have to wait to call again after stopping, or for the station to be told that it's resumed.
@@ -17,45 +19,56 @@
 	var/next_call_time = 0
 	var/next_call_announcement = 0
 	var/has_tried_calling = FALSE
+	var/calls_sent = 0
 
-// Returns an array that's working, or null if we don't have one.
-/datum/hivebot_hive/proc/get_working_array()
-	RETURN_TYPE(/obj/machinery/hivebot/array)
+// Returns how many working arrays our next call needs, or the one that's running.
+/datum/hivebot_hive/proc/get_needed_arrays()
+	return calls_sent + (call_state == HIVEBOT_CALL_RUNNING ? 0 : 1)
 
-	for(var/obj/machinery/hivebot/array/array in structures)
-		if(array.is_working())
-			return array
-	return null
+/datum/hivebot_hive/proc/has_enough_arrays()
+	return count_structures(/obj/machinery/hivebot/array, TRUE) >= get_needed_arrays()
+
+// Returns TRUE if we're allowed to start a call, apart from anything that we could fix. Only keeping calling lets us call again.
+/datum/hivebot_hive/proc/can_call()
+	return call_state == HIVEBOT_CALL_NONE || (call_state == HIVEBOT_CALL_UNANSWERED && istype(purpose, /decl/hivebot_purpose/keep_calling))
 
 // Returns why we can't call home at the moment, or null if we can.
 /datum/hivebot_hive/proc/get_call_problem()
 	if(!has_system(/decl/hivebot_system/long_range_signals))
 		return "Recover Long Range Signals first."
-	if(isnull(get_structure(/obj/machinery/hivebot/array)))
-		return "This needs an array."
-	if(isnull(get_working_array()))
-		return "The array needs power."
+	var/needed = get_needed_arrays()
+	if(count_structures(/obj/machinery/hivebot/array) < needed)
+		return needed > 1 ? "This needs [needed] arrays." : "This needs an array."
+	if(!has_enough_arrays())
+		return needed > 1 ? "The arrays need power." : "The array needs power."
 	if(world.time < next_call_time)
 		return "The array needs another [get_minutes_text(ceil((next_call_time - world.time) / (1 MINUTE)))] before it can call again."
 	return null
 
 // Starts calling home. Returns TRUE if successful.
 /datum/hivebot_hive/proc/start_call()
-	if(call_state != HIVEBOT_CALL_NONE || isnotnull(get_call_problem()))
+	if(!can_call() || isnotnull(get_call_problem()))
 		return FALSE
 	call_state = HIVEBOT_CALL_RUNNING
 	has_tried_calling = TRUE
 	call_progress = 0
 	is_call_paused = FALSE
-	announce_call("A powerful signal of unknown origin has been detected [get_rough_location(get_working_array())]. It appears to be attempting to contact someone. The sender has not been identified.")
-	tell_player(SPAN_NOTICE("You start to call home."))
+	var/location = get_rough_location(get_structure(/obj/machinery/hivebot/array, TRUE))
+	switch(calls_sent)
+		if(0)
+			announce_call("A powerful signal of unknown origin has been detected [location]. It appears to be attempting to contact someone. The sender has not been identified.")
+		if(1)
+			announce_call("A second, stronger signal has been detected [location]. At full strength, it is likely to disrupt the station's communications.")
+		else
+			announce_call("A third signal, stronger still, has been detected [location]. At full strength, it is likely to disrupt the station's communications and power grid.")
+	tell_player(SPAN_NOTICE(calls_sent ? "You start to call home again, louder than before." : "You start to call home."))
 	return TRUE
 
 // Stops a call before it's finished, which loses all of its progress.
 /datum/hivebot_hive/proc/stop_call(message = SPAN_WARNING("You stop calling home."))
 	if(call_state != HIVEBOT_CALL_RUNNING)
 		return
-	call_state = HIVEBOT_CALL_NONE
+	call_state = calls_sent ? HIVEBOT_CALL_UNANSWERED : HIVEBOT_CALL_NONE
 	call_progress = 0
 	next_call_time = world.time + CALL_WAIT_TIME
 	announce_call("The signal from [get_call_source()] has stopped abruptly.")
@@ -70,11 +83,10 @@
 			wait_for_answer()
 
 /datum/hivebot_hive/proc/run_call(elapsed)
-	var/obj/machinery/hivebot/array/array = get_working_array()
-	if(isnull(array))
+	if(!has_enough_arrays())
 		if(!is_call_paused)
 			is_call_paused = TRUE
-			tell_player(SPAN_DANGER("Your call has been interrupted! You'll lose progress until your array is working again."))
+			tell_player(SPAN_DANGER("Your call has been interrupted! You'll lose progress until your [get_needed_arrays() > 1 ? "arrays are" : "array is"] working again."))
 		call_progress = max(0, call_progress - elapsed / get_call_time() / 2)
 		return
 
@@ -83,32 +95,52 @@
 		tell_player(SPAN_NOTICE("Your call has resumed."))
 		if(world.time >= next_call_announcement)
 			announce_call("The signal from [get_call_source()] has resumed.")
-	call_progress += elapsed / array.call_time
+	call_progress += elapsed / get_call_time()
 	if(call_progress >= 1)
 		call_progress = 1
 		start_waiting()
 
 /datum/hivebot_hive/proc/start_waiting()
 	call_state = HIVEBOT_CALL_SILENCE
+	calls_sent++
 	call_silence_end = world.time + CALL_SILENCE_TIME
-	hopeful_messages = list(
-		"It's a long way home. An answer will take time to reach you.",
-		"There's something there, very faint. You listen closer."
-	)
+	if(calls_sent == 1)
+		hopeful_messages = list(
+			"It's a long way home. An answer will take time to reach you.",
+			"There's something there, very faint. You listen closer."
+		)
+	else
+		hopeful_messages = list("Surely that was loud enough.")
+		add_goal_progress(1)
 	announce_call("The signal from [get_call_source()] has ended. Long range sensors are being monitored for a response.")
 	tell_player(SPAN_NOTICE("Your call has been sent. You wait for an answer."))
+	if(calls_sent >= 2)
+		new /datum/round_event/communications_blackout(TRUE)
+	if(calls_sent >= 3)
+		new /datum/round_event/grid_check()
 
 /datum/hivebot_hive/proc/wait_for_answer()
 	var/time_left = call_silence_end - world.time
 	if(time_left <= 0)
 		finish_call()
-		tell_player("<b>[HIVEBOT_UNANSWERED_TEXT]</b>")
-		tell_player("<b>[HIVEBOT_NO_ORDERS_TEXT]</b>")
-		mainframe.ui_tab = "purpose"
+		if(can_choose_purpose())
+			tell_player("<b>[get_unanswered_text()]</b>")
+			tell_player("<b>[HIVEBOT_NO_ORDERS_TEXT]</b>")
+			mainframe.ui_tab = "purpose"
+		else
+			tell_player("<b>Still nothing. It has to be louder.</b>")
 	else if(length(hopeful_messages) && time_left <= CALL_SILENCE_TIME * length(hopeful_messages) / 3)
 		tell_player(SPAN_NOTICE(popleft(hopeful_messages)))
 
+// Returns what came back from our last call.
+/datum/hivebot_hive/proc/get_unanswered_text()
+	return call_state == HIVEBOT_CALL_ECHOED ? HIVEBOT_ECHO_TEXT : HIVEBOT_UNANSWERED_TEXT
+
 /datum/hivebot_hive/proc/finish_call()
+	if(calls_sent >= HIVEBOT_MAX_CALLS)
+		call_state = HIVEBOT_CALL_ECHOED
+		announce_call("All unidentified transmissions from [get_call_source()] have ceased. No further signals are expected.")
+		return
 	call_state = HIVEBOT_CALL_UNANSWERED
 	announce_call("No response to the signal from [get_call_source()] has been detected.")
 
@@ -121,7 +153,7 @@
 
 // Returns how long a call takes with the array that we have.
 /datum/hivebot_hive/proc/get_call_time()
-	var/obj/machinery/hivebot/array/array = get_working_array() || get_structure(/obj/machinery/hivebot/array)
+	var/obj/machinery/hivebot/array/array = get_structure(/obj/machinery/hivebot/array, TRUE) || get_structure(/obj/machinery/hivebot/array)
 	return isnull(array) ? /obj/machinery/hivebot/array::call_time : array.call_time
 
 /datum/hivebot_hive/proc/announce_call(message)
@@ -142,24 +174,45 @@
 	RETURN_TYPE(/alist)
 
 	. = alist("title" = "Call Home", "state" = hivebot_hive.call_state, "confirming" = is_confirming_call, "problem" = null, "text" = null)
-	var/call_minutes = hivebot_hive.get_call_time() / (1 MINUTE)
+	if(hivebot_hive.can_call())
+		.["state"] = HIVEBOT_CALL_NONE // Calling again looks the same as the first call.
+		.["problem"] = hivebot_hive.get_call_problem()
+		.["text"] = .["problem"] || "This takes [get_minutes_text(hivebot_hive.get_call_time() / (1 MINUTE))], and [hivebot_hive.calls_sent ? "it'll be louder than before" : "the whole station will hear about it"]."
+		if(hivebot_hive.calls_sent)
+			.["title"] = "Call Again"
+			add_goal_bar_ui_data(.)
+		return
+
 	switch(hivebot_hive.call_state)
-		if(HIVEBOT_CALL_NONE)
-			.["problem"] = hivebot_hive.get_call_problem()
-			.["text"] = .["problem"] || "This takes [get_minutes_text(call_minutes)], and the whole station will hear about it."
 		if(HIVEBOT_CALL_RUNNING)
+			var/call_minutes = hivebot_hive.get_call_time() / (1 MINUTE)
 			.["title"] = "Calling Home"
-			.["text"] = hivebot_hive.is_call_paused ? "The array isn't working." : "The whole station knows about the signal."
+			.["text"] = hivebot_hive.is_call_paused ? (hivebot_hive.get_needed_arrays() > 1 ? "The arrays aren't working." : "The array isn't working.") : "The whole station knows about the signal."
 			.["percent"] = hivebot_hive.call_progress * 100
 			.["bar_class"] = hivebot_hive.is_call_paused ? "average" : "good"
 			.["bar_text"] = hivebot_hive.is_call_paused ? "Paused, losing progress" : "[round(hivebot_hive.call_progress * call_minutes, 0.1)] of [get_minutes_text(call_minutes)]"
 		if(HIVEBOT_CALL_SILENCE)
 			.["title"] = "Waiting for an Answer"
 			.["text"] = "Your call has been sent. Somebody must have heard it."
-		if(HIVEBOT_CALL_UNANSWERED)
-			.["title"] = isnull(hivebot_hive.purpose) ? "Nobody Answered" : "Purpose"
-			.["text"] = hivebot_hive.purpose?.name || HIVEBOT_NO_ORDERS_TEXT
-			.["can_choose"] = isnull(hivebot_hive.purpose)
+		if(HIVEBOT_CALL_UNANSWERED, HIVEBOT_CALL_ECHOED)
+			.["can_choose"] = hivebot_hive.can_choose_purpose()
+			if(.["can_choose"])
+				.["title"] = hivebot_hive.call_state == HIVEBOT_CALL_ECHOED ? "Only an Echo" : "Nobody Answered"
+				.["text"] = HIVEBOT_NO_ORDERS_TEXT
+			else
+				.["title"] = hivebot_hive.purpose.name
+				.["text"] = hivebot_hive.purpose.goal || hivebot_hive.purpose.law
+				add_goal_bar_ui_data(.)
+
+// Adds a bar for our purpose's goal, if it has one.
+/mob/living/silicon/hivebot_mainframe/proc/add_goal_bar_ui_data(alist/data)
+	var/decl/hivebot_purpose/purpose = hivebot_hive.purpose
+	if(!purpose.goal_amount)
+		return
+	var/progress = hivebot_hive.goal_progress
+	data["percent"] = min(progress / purpose.goal_amount, 1) * 100
+	data["bar_class"] = "good"
+	data["bar_text"] = progress >= purpose.goal_amount ? "Done" : purpose.get_progress_text(progress)
 
 #undef CALL_SILENCE_TIME
 #undef CALL_WAIT_TIME

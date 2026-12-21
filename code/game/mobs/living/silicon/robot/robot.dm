@@ -40,6 +40,10 @@
 /mob/living/silicon/robot/proc/is_on_robotics_console()
 	return !scrambledcodes
 
+// Returns TRUE if the robotics console shows us. It can only control us if we're on it too.
+/mob/living/silicon/robot/proc/is_listed_on_robotics_console()
+	return is_on_robotics_console()
+
 // Creates the camera which lets other people see what we're seeing.
 /mob/living/silicon/robot/proc/create_camera()
 	camera = new /obj/machinery/camera(src)

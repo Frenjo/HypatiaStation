@@ -27,6 +27,7 @@ GLOBAL_GLOBL_LIST_NEW(datum/hivebot_hive/awakened_hivebot_hives)
 
 /datum/hivebot_hive/proc/lose_mainframe()
 	end_call_early()
+	QDEL_NULL(gps)
 	mainframe_name = mainframe.name
 	mainframe = null
 
@@ -53,8 +54,14 @@ GLOBAL_GLOBL_LIST_NEW(datum/hivebot_hive/awakened_hivebot_hives)
 	if(length(autonomous_keys))
 		lines += "Its autonomous hivebots were played by [english_list(autonomous_keys)]."
 	lines += get_call_report()
-	if(isnotnull(purpose))
-		lines += "Its purpose was to <b>[lowertext(purpose.name)]</b>. [purpose.law]"
+	if(call_state == HIVEBOT_CALL_ECHOED && !istype(purpose, /decl/hivebot_purpose/keep_calling))
+		var/decl/hivebot_purpose/keep_calling/keep_calling = GET_DECL_INSTANCE(/decl/hivebot_purpose/keep_calling)
+		lines += get_purpose_report("At first, its purpose was to", keep_calling, keep_calling.goal_amount)
+		lines += get_purpose_report("After the echo, its purpose was to", purpose, goal_progress)
+	else if(isnotnull(purpose))
+		lines += get_purpose_report("Its purpose was to", purpose, goal_progress)
+		if(call_state == HIVEBOT_CALL_ECHOED)
+			lines += "After the echo, it never found a new purpose."
 	else if(call_state == HIVEBOT_CALL_UNANSWERED)
 		lines += "It never found a new purpose."
 
@@ -68,6 +75,11 @@ GLOBAL_GLOBL_LIST_NEW(datum/hivebot_hive/awakened_hivebot_hives)
 		lines += "The crew gave it [round(sheets_given)] sheet\s of materials."
 	return jointext(lines, "<br>")
 
+// Describes a purpose that we had, and how far we got with its goal.
+/datum/hivebot_hive/proc/get_purpose_report(intro, decl/hivebot_purpose/reported, progress)
+	var/goal_report = reported.get_report(progress)
+	return "[intro] <b>[lowertext(reported.name)]</b>. [reported.law][isnotnull(goal_report) ? "<br>[goal_report]" : ""]"
+
 /datum/hivebot_hive/proc/get_mainframe_fate()
 	if(isnotnull(mainframe))
 		return "which survived"
@@ -76,9 +88,17 @@ GLOBAL_GLOBL_LIST_NEW(datum/hivebot_hive/awakened_hivebot_hives)
 	return "which was destroyed. Its player escaped in [last_body_name], which [isnull(last_body) ? "was destroyed as well" : "survived"]"
 
 /datum/hivebot_hive/proc/get_call_report()
+	var/called = "It called home"
+	if(calls_sent > 1)
+		called += calls_sent == 2 ? " twice" : " three times"
 	switch(call_state)
+		if(HIVEBOT_CALL_ECHOED)
+			return "[called]. Only an echo came back."
 		if(HIVEBOT_CALL_UNANSWERED)
-			return "It called home. Nobody answered."
+			return "[called]. Nobody answered."
 		if(HIVEBOT_CALL_SILENCE)
-			return "It called home, and was still waiting for an answer."
+			return "[called], and was still waiting for an answer."
+		if(HIVEBOT_CALL_RUNNING)
+			if(calls_sent)
+				return "[called], and was calling again."
 	return has_tried_calling ? "It tried to call home, but never finished." : "It never called home."

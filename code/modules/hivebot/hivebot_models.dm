@@ -24,7 +24,7 @@
 	var/static/list/gathering_modules = list(
 		/obj/item/pickaxe/drill/robot,
 		/obj/item/bag/ore,
-		/obj/item/bag/sheetsnatcher/robot,
+		/obj/item/bag/sheetsnatcher/robot/hivebot,
 		/obj/item/hivebot_conduit_layer
 	)
 
