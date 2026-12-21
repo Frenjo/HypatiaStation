@@ -1047,43 +1047,43 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		H.mind.transfer_to(brainmob)
 	brainmob.container = src
 
-/obj/item/organ/head/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/scalpel))
+/obj/item/organ/head/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/scalpel))
 		switch(brain_op_stage)
 			if(0)
 				for(var/mob/O in (oviewers(brainmob) - user))
-					O.show_message(SPAN_WARNING("[brainmob] is beginning to have \his head cut open with [W] by [user]."), 1)
-				to_chat(brainmob, SPAN_WARNING("[user] begins to cut open your head with [W]!"))
-				to_chat(user, SPAN_WARNING("You cut [brainmob]'s head open with [W]!"))
-
+					O.show_message(SPAN_WARNING("[brainmob] is beginning to have \his head cut open with [I] by [user]."), 1)
+				to_chat(brainmob, SPAN_WARNING("[user] begins to cut open your head with [I]!"))
+				to_chat(user, SPAN_WARNING("You cut [brainmob]'s head open with [I]!"))
 				brain_op_stage = 1
+				return TRUE
 
 			if(2)
 				for(var/mob/O in (oviewers(brainmob) - user))
-					O.show_message(SPAN_WARNING("[brainmob] is having \his connections to the brain delicately severed with [W] by [user]."), 1)
-				to_chat(brainmob, SPAN_WARNING("[user] begins to cut open your head with [W]!"))
-				to_chat(user, SPAN_WARNING("You cut [brainmob]'s head open with [W]!"))
-
+					O.show_message(SPAN_WARNING("[brainmob] is having \his connections to the brain delicately severed with [I] by [user]."), 1)
+				to_chat(brainmob, SPAN_WARNING("[user] begins to cut open your head with [I]!"))
+				to_chat(user, SPAN_WARNING("You cut [brainmob]'s head open with [I]!"))
 				brain_op_stage = 3.0
-			else
-				..()
-	else if(istype(W, /obj/item/circular_saw))
+				return TRUE
+
+	else if(istype(I, /obj/item/circular_saw))
 		switch(brain_op_stage)
 			if(1)
 				for(var/mob/O in (oviewers(brainmob) - user))
-					O.show_message(SPAN_WARNING("[brainmob] has \his head sawed open with [W] by [user]."), 1)
-				to_chat(brainmob, SPAN_WARNING("[user] begins to saw open your head with [W]!"))
-				to_chat(user, SPAN_WARNING("You saw [brainmob]'s head open with [W]!"))
-
+					O.show_message(SPAN_WARNING("[brainmob] has \his head sawed open with [I] by [user]."), 1)
+				to_chat(brainmob, SPAN_WARNING("[user] begins to saw open your head with [I]!"))
+				to_chat(user, SPAN_WARNING("You saw [brainmob]'s head open with [I]!"))
 				brain_op_stage = 2
+				return TRUE
+
 			if(3)
 				for(var/mob/O in (oviewers(brainmob) - user))
-					O.show_message(SPAN_WARNING("[brainmob] has \his spine's connection to the brain severed with [W] by [user]."), 1)
-				to_chat(brainmob, SPAN_WARNING("[user] severs your brain's connection to the spine with [W]!"))
-				to_chat(user, SPAN_WARNING("You sever [brainmob]'s brain's connection to the spine with [W]!"))
+					O.show_message(SPAN_WARNING("[brainmob] has \his spine's connection to the brain severed with [I] by [user]."), 1)
+				to_chat(brainmob, SPAN_WARNING("[user] severs your brain's connection to the spine with [I]!"))
+				to_chat(user, SPAN_WARNING("You sever [brainmob]'s brain's connection to the spine with [I]!"))
 
-				user.attack_log += "\[[time_stamp()]\]<font color='red'> Debrained [brainmob.name] ([brainmob.ckey]) with [W.name] (INTENT: [uppertext(user.a_intent)])</font>"
-				brainmob.attack_log += "\[[time_stamp()]\]<font color='orange'> Debrained by [user.name] ([user.ckey]) with [W.name] (INTENT: [uppertext(user.a_intent)])</font>"
+				user.attack_log += "\[[time_stamp()]\]<font color='red'> Debrained [brainmob.name] ([brainmob.ckey]) with [I.name] (INTENT: [uppertext(user.a_intent)])</font>"
+				brainmob.attack_log += "\[[time_stamp()]\]<font color='orange'> Debrained by [user.name] ([user.ckey]) with [I.name] (INTENT: [uppertext(user.a_intent)])</font>"
 				msg_admin_attack("[user] ([user.ckey]) debrained [brainmob] ([brainmob.ckey]) (INTENT: [uppertext(user.a_intent)]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)")
 
 				if(istype(src, /obj/item/organ/head/posi))
@@ -1096,7 +1096,6 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 					B.transfer_identity(brainmob)
 
 				brain_op_stage = 4.0
-			else
-				..()
-	else
-		..()
+				return TRUE
+
+	return ..()

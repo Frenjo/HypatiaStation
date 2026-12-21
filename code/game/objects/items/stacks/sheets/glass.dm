@@ -323,14 +323,14 @@
 		if(!welder.do_job(tool, user, src))
 			return TRUE
 		var/turf/T = GET_TURF(src)
-		var/obj/item/stack/sheet/glass/new_glass = new /obj/item/stack/sheet/glass(T)
-		for(var/obj/item/stack/sheet/glass/glass in T)
-			if(glass == new_glass)
+		var/obj/item/stack/sheet/new_glass = new glass_type(T)
+		for(var/obj/item/stack/sheet/glass in T)
+			if(glass == new_glass || glass.type != glass_type)
 				continue
 			if(glass.amount >= glass.max_amount)
 				continue
 			new_glass.handle_attack(glass, user)
-			to_chat(usr, SPAN_INFO("You add the newly-formed glass to the stack. It now contains [new_glass.amount] sheets."))
+			to_chat(user, SPAN_INFO("You add the newly-formed [new_glass.name] to the stack. It now contains [new_glass.amount] sheets."))
 		qdel(src)
 		return TRUE
 

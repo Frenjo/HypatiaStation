@@ -48,20 +48,21 @@
 	else
 		to_chat(usr, "There's no tank in [src].")
 
-/obj/item/pneumatic_cannon/attackby(obj/item/W, mob/user)
-	if(isnull(tank) && istype(W, /obj/item/tank))
+/obj/item/pneumatic_cannon/attack_by(obj/item/I, mob/user)
+	if(isnull(tank) && istype(I, /obj/item/tank))
 		user.drop_item()
-		tank = W
+		tank = I
 		tank.forceMove(null)
 		user.visible_message(
-			"[user] jams [W] into [src]'s valve and twists it closed.",
-			"You jam [W] into [src]'s valve and twist it closed."
+			"[user] jams [I] into [src]'s valve and twists it closed.",
+			"You jam [I] into [src]'s valve and twist it closed."
 		)
 		icon_state = "pneumatic-tank"
 		item_state = "pneumatic-tank"
 		user.update_icons()
-	else
-		. = ..()
+		return TRUE
+
+	return ..()
 
 /obj/item/pneumatic_cannon/get_examine_text(mob/user)
 	. = ..()

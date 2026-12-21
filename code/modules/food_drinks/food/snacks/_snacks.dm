@@ -2188,63 +2188,52 @@
 
 	update_icon()
 
-/obj/item/pizzabox/attackby(obj/item/I, mob/user)
+/obj/item/pizzabox/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/pizzabox))
 		var/obj/item/pizzabox/box = I
-
-		if(!box.open && !src.open)
-			// Make a list of all boxes to be added
-			var/list/boxestoadd = list()
-			boxestoadd += box
-			for(var/obj/item/pizzabox/i in box.boxes)
-				boxestoadd += i
-
-			if((length(boxes) + 1) + length(boxestoadd) <= 5)
-				user.drop_item()
-
-				box.forceMove(src)
-				box.boxes = list() // Clear the box boxes so we don't have boxes inside boxes. - Xzibit
-				src.boxes.Add(boxestoadd)
-
-				box.update_icon()
-				update_icon()
-
-				to_chat(user, SPAN_INFO("You put \the [box] ontop of \the [src]!"))
-			else
-				to_chat(user, SPAN_WARNING("The stack is too high!"))
-		else
+		if(box.open || open)
 			to_chat(user, SPAN_WARNING("Close \the [box] first!"))
+			return TRUE
 
-		return
+		// Make a list of all boxes to be added
+		var/list/boxestoadd = list(box) + box.boxes
+		if((length(boxes) + 1) + length(boxestoadd) > 5)
+			to_chat(user, SPAN_WARNING("The stack is too high!"))
+			return TRUE
+
+		user.drop_item()
+		box.forceMove(src)
+		box.boxes = list() // Clear the box boxes so we don't have boxes inside boxes. - Xzibit
+		boxes.Add(boxestoadd)
+		box.update_icon()
+		update_icon()
+		to_chat(user, SPAN_INFO("You put \the [box] ontop of \the [src]!"))
+		return TRUE
 
 	if(istype(I, /obj/item/reagent_holder/food/snacks/sliceable/pizza)) // Long ass fucking object name
-		if(src.open)
+		if(open)
 			user.drop_item()
 			I.forceMove(src)
-			src.pizza = I
-
+			pizza = I
 			update_icon()
-
-			to_chat(user, SPAN_WARNING("You put the [I] in the [src]!"))
+			to_chat(user, SPAN_WARNING("You put \the [I] in \the [src]!"))
 		else
 			to_chat(user, SPAN_WARNING("You try to push \the [I] through the lid but it doesn't work!"))
-		return
+		return TRUE
 
 	if(istype(I, /obj/item/pen))
-		if(src.open)
-			return
+		if(open)
+			return TRUE
 
 		var/t = input(user, "Enter what you want to add to the tag:", "Write", null, null) as text
-
 		var/obj/item/pizzabox/boxtotagto = src
 		if(length(boxes))
 			boxtotagto = boxes[length(boxes)]
-
 		boxtotagto.boxtag = copytext("[boxtotagto.boxtag][t]", 1, 30)
-
 		update_icon()
-		return
-	..()
+		return TRUE
+
+	return ..()
 
 /obj/item/pizzabox/margherita/initialise()
 	. = ..()

@@ -87,20 +87,17 @@
 
 // attack bulb/tube with object
 // if a syringe, can inject plasma to make it explode
-/obj/item/light/attackby(obj/item/I, mob/user)
-	if(istype(I, /obj/item/reagent_holder/syringe))
-		var/obj/item/reagent_holder/syringe/S = I
-
-		to_chat(user, SPAN_INFO("You inject the solution into \the [src]."))
-
-		if(S.reagents.has_reagent(/datum/reagent/plasma, 5))
-			log_admin("LOG: [user.name] ([user.ckey]) injected a light with plasma, rigging it to explode.")
-			message_admins("LOG: [user.name] ([user.ckey]) injected a light with plasma, rigging it to explode.")
-			rigged = TRUE
-
-		S.reagents.clear_reagents()
-	else
+/obj/item/light/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/reagent_holder/syringe))
 		return ..()
+
+	to_chat(user, SPAN_INFO("You inject the solution into \the [src]."))
+	if(I.reagents.has_reagent(/datum/reagent/plasma, 5))
+		log_admin("LOG: [user.name] ([user.ckey]) injected a light with plasma, rigging it to explode.")
+		message_admins("LOG: [user.name] ([user.ckey]) injected a light with plasma, rigging it to explode.")
+		rigged = TRUE
+	I.reagents.clear_reagents()
+	return TRUE
 
 // called after an attack with a light item
 // shatter light, unless it was an attempt to put it in a light socket

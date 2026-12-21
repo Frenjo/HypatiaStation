@@ -37,9 +37,13 @@
 			M.forceMove(GET_TURF(src))
 		qdel(src)
 
-/obj/item/holder/attackby(obj/item/W, mob/user)
-	for(var/mob/M in src.contents)
-		W.handle_attack(M, user)
+/obj/item/holder/attack_by(obj/item/I, mob/user)
+	// Anything used on this is used on whoever's being held instead.
+	var/mob/held = locate() in src
+	if(isnull(held))
+		return ..()
+	I.handle_attack(held, user)
+	return TRUE
 
 //Mob defines.
 /mob/living/carbon/primitive/nymph

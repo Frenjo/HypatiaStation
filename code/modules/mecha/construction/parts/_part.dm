@@ -24,10 +24,11 @@
 	if(isnotnull(construct_type))
 		add_component(construct_type)
 
-/obj/item/mecha_part/chassis/attackby(obj/item/W, mob/user)
+/obj/item/mecha_part/chassis/attack_by(obj/item/I, mob/user)
 	GET_COMPONENT(construct, /datum/component/construction/reversible/mecha)
-	if(!construct || !construct.action(W, user))
-		. = ..()
+	if(construct?.action(I, user))
+		return TRUE
+	return ..()
 
 /obj/item/mecha_part/chassis/attack_hand()
 	return

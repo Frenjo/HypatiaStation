@@ -878,122 +878,124 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 	. = ..()
 	add_component(/datum/component/renameable/unfinished, nameof(created_name))
 
-/obj/item/ed209_assembly/attackby(obj/item/W, mob/user)
-	. = ..()
+/obj/item/ed209_assembly/attack_tool(obj/item/tool, mob/user)
 	switch(build_step)
-		if(0)
-			if(istype(W, /obj/item/robot_part/r_leg))
-				user.drop_item()
-				qdel(W)
-				build_step++
-				to_chat(user, SPAN_INFO("You add the robot right leg to the [src]."))
-				name = "legs/frame assembly"
-				item_state = "ed209_leg"
-				icon_state = "ed209_leg"
-
-		if(1)
-			if(istype(W, /obj/item/robot_part/l_leg))
-				user.drop_item()
-				qdel(W)
-				build_step++
-				to_chat(user, SPAN_INFO("You add the robot left leg to [src]."))
-				item_state = "ed209_legs"
-				icon_state = "ed209_legs"
-
-		if(2)
-			if(istype(W, /obj/item/clothing/suit/laser_tag/red))
-				lasercolor = "r"
-			else if(istype(W, /obj/item/clothing/suit/laser_tag/blue))
-				lasercolor = "b"
-			if(lasercolor || istype(W, /obj/item/clothing/suit/armor/vest))
-				user.drop_item()
-				qdel(W)
-				build_step++
-				to_chat(user, SPAN_INFO("You add the armour to [src]."))
-				name = "vest/legs/frame assembly"
-				item_state = "[lasercolor]ed209_shell"
-				icon_state = "[lasercolor]ed209_shell"
-
 		if(3)
-			if(iswelder(W))
-				var/obj/item/welding_torch/WT = W
-				if(WT.remove_fuel(0, user))
+			if(iswelder(tool))
+				var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(welder.do_job(tool, user, src, message = SPAN_INFO("You weld the armour to [src]."), volume = 100))
 					build_step++
-					playsound(src, 'sound/items/Welder.ogg', 100, 1)
-					to_chat(user, SPAN_INFO("You weld the armour to [src]."))
 					name = "shielded frame assembly"
-		if(4)
-			if(istype(W, /obj/item/clothing/head/helmet))
-				user.drop_item()
-				qdel(W)
-				build_step++
-				to_chat(user, SPAN_INFO("You add the helmet to [src]."))
-				name = "covered and shielded frame assembly"
-				item_state = "[lasercolor]ed209_hat"
-				icon_state = "[lasercolor]ed209_hat"
-
-		if(5)
-			if(isprox(W))
-				user.drop_item()
-				qdel(W)
-				build_step++
-				to_chat(user, SPAN_INFO("You add the prox sensor to [src]."))
-				name = "covered, shielded and sensored frame assembly"
-				item_state = "[lasercolor]ed209_prox"
-				icon_state = "[lasercolor]ed209_prox"
+				return TRUE
 
 		if(6)
-			if(iscable(W))
-				var/obj/item/stack/cable_coil/coil = W
-				to_chat(user, SPAN_INFO("You start to wire [src]..."))
-				if(do_after(user, 40))
-					coil.use(1)
+			if(iscable(tool))
+				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(cable.do_job(tool, user, src, 4 SECONDS, SPAN_INFO("You start to wire [src]..."), amount = 1) && build_step == 6 && cable.use_up(tool, 1))
 					build_step++
-					to_chat(user, SPAN_NOTICE("You wire the [src]."))
+					to_chat(user, SPAN_NOTICE("You wire \the [src]."))
 					name = "wired ED-209 assembly"
 				else
-					to_chat(user, SPAN_WARNING("You fail to wire the [src]."))
-
-		if(7)
-			switch(lasercolor)
-				if("b")
-					if(!istype(W, /obj/item/gun/energy/laser/tag/blue))
-						return
-					name = "bluetag ED-209 assembly"
-				if("r")
-					if(!istype(W, /obj/item/gun/energy/laser/tag/red))
-						return
-					name = "redtag ED-209 assembly"
-				if("")
-					if(!istype(W, /obj/item/gun/energy/taser))
-						return
-					name = "taser ED-209 assembly"
-				else
-					return
-			build_step++
-			to_chat(user, SPAN_INFO("You add [W] to [src]."))
-			item_state = "[lasercolor]ed209_taser"
-			icon_state = "[lasercolor]ed209_taser"
-			user.drop_item()
-			qdel(W)
+					to_chat(user, SPAN_WARNING("You fail to wire \the [src]."))
+				return TRUE
 
 		if(8)
-			if(isscrewdriver(W))
-				playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-				to_chat(user, SPAN_INFO("You start attaching the gun to [src]..."))
-				if(do_after(user, 40))
+			if(isscrewdriver(tool))
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(tool, user, src, 4 SECONDS, SPAN_INFO("You start attaching the gun to [src]..."), volume = 100) && build_step == 8)
 					build_step++
 					name = "armed [name]"
 					to_chat(user, SPAN_NOTICE("You attach the gun to [src]."))
 				else
 					to_chat(user, SPAN_WARNING("You fail to attach the gun to [src]."))
+				return TRUE
+
+	return ..()
+
+/obj/item/ed209_assembly/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
+	switch(build_step)
+		if(0)
+			if(istype(I, /obj/item/robot_part/r_leg))
+				user.drop_item()
+				qdel(I)
+				build_step++
+				to_chat(user, SPAN_INFO("You add the robot right leg to [src]."))
+				name = "legs/frame assembly"
+				item_state = "ed209_leg"
+				icon_state = "ed209_leg"
+				return TRUE
+
+		if(1)
+			if(istype(I, /obj/item/robot_part/l_leg))
+				user.drop_item()
+				qdel(I)
+				build_step++
+				to_chat(user, SPAN_INFO("You add the robot left leg to [src]."))
+				item_state = "ed209_legs"
+				icon_state = "ed209_legs"
+				return TRUE
+
+		if(2)
+			if(istype(I, /obj/item/clothing/suit/laser_tag/red))
+				lasercolor = "r"
+			else if(istype(I, /obj/item/clothing/suit/laser_tag/blue))
+				lasercolor = "b"
+			if(lasercolor || istype(I, /obj/item/clothing/suit/armor/vest))
+				user.drop_item()
+				qdel(I)
+				build_step++
+				to_chat(user, SPAN_INFO("You add the armour to [src]."))
+				name = "vest/legs/frame assembly"
+				item_state = "[lasercolor]ed209_shell"
+				icon_state = "[lasercolor]ed209_shell"
+				return TRUE
+
+		if(4)
+			if(istype(I, /obj/item/clothing/head/helmet))
+				user.drop_item()
+				qdel(I)
+				build_step++
+				to_chat(user, SPAN_INFO("You add the helmet to [src]."))
+				name = "covered and shielded frame assembly"
+				item_state = "[lasercolor]ed209_hat"
+				icon_state = "[lasercolor]ed209_hat"
+				return TRUE
+
+		if(5)
+			if(isprox(I))
+				user.drop_item()
+				qdel(I)
+				build_step++
+				to_chat(user, SPAN_INFO("You add the prox sensor to [src]."))
+				name = "covered, shielded and sensored frame assembly"
+				item_state = "[lasercolor]ed209_prox"
+				icon_state = "[lasercolor]ed209_prox"
+				return TRUE
+
+		if(7)
+			var/gun_type = list("b" = /obj/item/gun/energy/laser/tag/blue, "r" = /obj/item/gun/energy/laser/tag/red, "" = /obj/item/gun/energy/taser)[lasercolor]
+			if(isnotnull(gun_type) && istype(I, gun_type))
+				name = "[list("b" = "bluetag", "r" = "redtag", "" = "taser")[lasercolor]] ED-209 assembly"
+				build_step++
+				to_chat(user, SPAN_INFO("You add [I] to [src]."))
+				item_state = "[lasercolor]ed209_taser"
+				icon_state = "[lasercolor]ed209_taser"
+				user.drop_item()
+				qdel(I)
+				return TRUE
 
 		if(9)
-			if(istype(W, /obj/item/cell))
+			if(istype(I, /obj/item/cell))
 				build_step++
 				to_chat(user, SPAN_INFO("You complete the ED-209."))
 				new /mob/living/bot/ed209(GET_TURF(src), created_name, lasercolor)
 				user.drop_item()
-				qdel(W)
+				qdel(I)
 				user.drop_from_inventory(src)
 				qdel(src)
+				return TRUE
+
+	return FALSE

@@ -28,41 +28,40 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 	var/found_player = 0
 	var/being_opened = FALSE // TRUE once somebody starts harvesting this.
 
-/obj/item/seeds/replicapod/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/reagent_holder))
-		var/obj/item/reagent_holder/container = W
-		to_chat(user, "You inject the contents of the syringe into the seeds.")
+/obj/item/seeds/replicapod/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/reagent_holder))
+		return ..()
 
-		var/datum/reagent/blood/B
+	var/obj/item/reagent_holder/container = I
+	to_chat(user, "You inject the contents of the syringe into the seeds.")
 
-		//Find a blood sample to inject.
-		for_no_type_check(var/datum/reagent/R, container.reagents.reagent_list)
-			if(istype(R, /datum/reagent/blood))
-				B = R
+	var/datum/reagent/blood/B
+	//Find a blood sample to inject.
+	for_no_type_check(var/datum/reagent/R, container.reagents.reagent_list)
+		if(istype(R, /datum/reagent/blood))
+			B = R
+			break
+	if(isnull(B))
+		to_chat(user, "Nothing happens.")
+		return TRUE
+
+	source = B.data["donor"]
+	to_chat(user, "The strange, sluglike seeds quiver gently and swell with blood.")
+	if(!source.client && source.mind)
+		for(var/mob/dead/ghost/O in GLOBL.player_list)
+			if(O.mind == source.mind && CONFIG_GET(/decl/configuration_entry/revival_pod_plants))
+				to_chat(O, "<b><font color = #330033><font size = 3>Your blood has been placed into a replica pod seed. Return to your body if you want to be returned to life as a pod person!</b> (Verbs -> Ghost -> Re-enter corpse)</font color>")
 				break
-		if(B)
-			source = B.data["donor"]
-			to_chat(user, "The strange, sluglike seeds quiver gently and swell with blood.")
-			if(!source.client && source.mind)
-				for(var/mob/dead/ghost/O in GLOBL.player_list)
-					if(O.mind == source.mind && CONFIG_GET(/decl/configuration_entry/revival_pod_plants))
-						to_chat(O, "<b><font color = #330033><font size = 3>Your blood has been placed into a replica pod seed. Return to your body if you want to be returned to life as a pod person!</b> (Verbs -> Ghost -> Re-enter corpse)</font color>")
-						break
-		else
-			to_chat(user, "Nothing happens.")
-			return
 
-		if(!istype(source))
-			return
+	if(!istype(source))
+		return TRUE
 
-		if(source.ckey)
-			realName = source.real_name
-			ckey = source.ckey
+	if(source.ckey)
+		realName = source.real_name
+		ckey = source.ckey
 
-		container.reagents.clear_reagents()
-		return
-
-	return ..()
+	container.reagents.clear_reagents()
+	return TRUE
 
 /obj/item/seeds/replicapod/harvest(mob/user = usr)
 	if(being_opened)

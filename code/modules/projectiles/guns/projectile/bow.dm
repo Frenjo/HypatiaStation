@@ -50,60 +50,64 @@
 	var/obj/item/arrow = null			// Nocked arrow.
 	var/obj/item/cell/cell = null		// Used for firing special projectiles like rods.
 
-/obj/item/crossbow/attackby(obj/item/W, mob/user)
+/obj/item/crossbow/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
+		if(isnull(cell))
+			to_chat(user, SPAN_NOTICE("[src] doesn't have a cell installed."))
+			return TRUE
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("You jimmy [cell] out of [src] with [tool].")))
+			cell.forceMove(GET_TURF(user))
+			cell = null
+		return TRUE
+
+	return ..()
+
+/obj/item/crossbow/attack_by(obj/item/I, mob/user)
 	if(isnull(arrow))
-		if(istype(W, /obj/item/arrow))
+		if(istype(I, /obj/item/arrow))
 			user.drop_item()
-			arrow = W
+			arrow = I
 			arrow.forceMove(src)
 			user.visible_message(
 				"[user] slides [arrow] into [src].",
 				"You slide [arrow] into [src]."
 			)
 			icon_state = "crossbow-nocked"
-			return
-		else if(istype(W, /obj/item/stack/rods))
-			var/obj/item/stack/rods/R = W
-			R.use(1)
+			return TRUE
+
+		if(istype(I, /obj/item/stack/rods))
+			var/obj/item/stack/rods/R = I
+			if(!R.use(1))
+				return TRUE
 			arrow = new /obj/item/arrow/rod(src)
 			arrow.last_fingerprints = last_fingerprints
-			arrow.forceMove(src)
 			icon_state = "crossbow-nocked"
 			user.visible_message("[user] haphazardly jams [arrow] into [src].", "You jam [arrow] into [src].")
-			if(isnotnull(cell))
-				if(cell.charge >= 500)
-					to_chat(user, SPAN_NOTICE("[arrow] plinks and crackles as it begins to glow red-hot."))
-					arrow.throwforce = 15
-					arrow.icon_state = "metal-rod-superheated"
-					cell.use(500)
-			return
+			heat_rod(user)
+			return TRUE
 
-	if(istype(W, /obj/item/cell))
-		if(isnull(cell))
-			user.drop_item()
-			W.forceMove(src)
-			cell = W
-			to_chat(user, SPAN_NOTICE("You jam [cell] into [src] and wire it to the firing coil."))
-			if(isnotnull(arrow))
-				if(istype(arrow, /obj/item/arrow/rod) && arrow.throwforce < 15 && cell.charge >= 500)
-					to_chat(user, SPAN_NOTICE("[arrow] plinks and crackles as it begins to glow red-hot."))
-					arrow.throwforce = 15
-					arrow.icon_state = "metal-rod-superheated"
-					cell.use(500)
-		else
-			to_chat(user, SPAN_NOTICE("[src] already has a cell installed."))
-
-	else if(isscrewdriver(W))
+	if(istype(I, /obj/item/cell))
 		if(isnotnull(cell))
-			var/obj/item/C = cell
-			C.forceMove(GET_TURF(user))
-			cell = null
-			to_chat(user, SPAN_NOTICE("You jimmy [cell] out of [src] with [W]."))
-		else
-			to_chat(user, SPAN_NOTICE("[src] doesn't have a cell installed."))
+			to_chat(user, SPAN_NOTICE("[src] already has a cell installed."))
+			return TRUE
+		user.drop_item()
+		I.forceMove(src)
+		cell = I
+		to_chat(user, SPAN_NOTICE("You jam [cell] into [src] and wire it to the firing coil."))
+		heat_rod(user)
+		return TRUE
 
-	else
-		. = ..()
+	return ..()
+
+// Uses the cell to superheat a nocked metal rod.
+/obj/item/crossbow/proc/heat_rod(mob/user)
+	if(!istype(arrow, /obj/item/arrow/rod) || arrow.throwforce >= 15 || isnull(cell) || cell.charge < 500)
+		return
+	to_chat(user, SPAN_NOTICE("[arrow] plinks and crackles as it begins to glow red-hot."))
+	arrow.throwforce = 15
+	arrow.icon_state = "metal-rod-superheated"
+	cell.use(500)
 
 /obj/item/crossbow/attack_self(mob/living/user)
 	if(tension)

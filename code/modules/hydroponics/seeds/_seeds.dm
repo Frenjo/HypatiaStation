@@ -17,8 +17,8 @@
 	var/growthstages = 0
 	var/plant_type = 0 // 0 = 'normal plant'; 1 = weed; 2 = shroom
 
-/obj/item/seeds/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/plant_analyser))
+/obj/item/seeds/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/plant_analyser))
 		to_chat(user, "*** <B>[plantname]</B> ***")
 		to_chat(user, "-Plant Endurance: \blue [endurance]")
 		to_chat(user, "-Plant Lifespan: \blue [lifespan]")
@@ -27,5 +27,6 @@
 		to_chat(user, "-Plant Production: \blue [production]")
 		if(potency != -1)
 			to_chat(user, "-Plant Potency: \blue [potency]")
-		return
-	..() // Fallthrough to item/attackby() so that bags can pick seeds up
+		return TRUE
+
+	return ..() // Fallthrough to item/attackby() so that bags can pick seeds up

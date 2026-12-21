@@ -770,48 +770,54 @@
 	return
 
 // access to status display signals
-/obj/item/pda/attackby(obj/item/C, mob/user)
-	..()
-	if(istype(C, /obj/item/cartridge) && !cartridge)
-		cartridge = C
+/obj/item/pda/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
+	if(istype(I, /obj/item/cartridge) && isnull(cartridge))
+		cartridge = I
 		user.drop_item()
 		cartridge.forceMove(src)
 		to_chat(user, SPAN_NOTICE("You insert \the [cartridge] into \the [src]."))
 		global.PCnanoui.update_uis(src) // update all UIs attached to src
 		if(cartridge.radio)
 			cartridge.radio.hostpda = src
+		return TRUE
 
-	else if(istype(C, /obj/item/card/id))
-		var/obj/item/card/id/idcard = C
+	if(istype(I, /obj/item/card/id))
+		var/obj/item/card/id/idcard = I
 		if(!idcard.registered_name)
 			to_chat(user, SPAN_NOTICE("\The [src] rejects the ID."))
-			return
+			return TRUE
 		if(!owner)
 			set_owner_and_job(idcard.registered_name, idcard.assignment)
 			to_chat(user, SPAN_NOTICE("Card scanned."))
-		else
-			//Basic safety check. If either both objects are held by user or PDA is on ground and card is in hand.
-			if(((src in user.contents) && (C in user.contents)) || (isturf(loc) && in_range(src, user) && (C in user.contents)))
-				id_check(user, 2)
-				to_chat(user, SPAN_NOTICE("You put the ID into \the [src]'s slot."))
-				updateSelfDialog()//Update self dialog on success.
-			return	//Return in case of failed check or when successful.
-		updateSelfDialog()//For the non-input related code.
-	else if(istype(C, /obj/item/paicard) && !src.pai)
+			updateSelfDialog()//For the non-input related code.
+		//Basic safety check. If either both objects are held by user or PDA is on ground and card is in hand.
+		else if(((src in user.contents) && (I in user.contents)) || (isturf(loc) && in_range(src, user) && (I in user.contents)))
+			id_check(user, 2)
+			to_chat(user, SPAN_NOTICE("You put the ID into \the [src]'s slot."))
+			updateSelfDialog()//Update self dialog on success.
+		return TRUE
+
+	if(istype(I, /obj/item/paicard) && isnull(pai))
 		user.drop_item()
-		C.forceMove(src)
-		pai = C
-		to_chat(user, SPAN_NOTICE("You slot \the [C] into [src]."))
+		I.forceMove(src)
+		pai = I
+		to_chat(user, SPAN_NOTICE("You slot \the [I] into [src]."))
 		global.PCnanoui.update_uis(src) // update all UIs attached to src
-	else if(istype(C, /obj/item/pen))
-		var/obj/item/pen/O = locate() in src
-		if(O)
+		return TRUE
+
+	if(istype(I, /obj/item/pen) && !isrobot(user)) // Cyborgs can't let go of their modules.
+		if(locate(/obj/item/pen) in src)
 			to_chat(user, SPAN_NOTICE("There is already a pen in \the [src]."))
 		else
 			user.drop_item()
-			C.forceMove(src)
-			to_chat(user, SPAN_NOTICE("You slide \the [C] into \the [src]."))
-	return
+			I.forceMove(src)
+			to_chat(user, SPAN_NOTICE("You slide \the [I] into \the [src]."))
+		return TRUE
+
+	return FALSE
 
 /obj/item/pda/attack(mob/living/M, mob/living/user)
 	if(iscarbon(M))

@@ -105,18 +105,17 @@
 	gloves.drain_cell(src, ninja, suit)
 	return TRUE
 
-/obj/item/cell/attackby(obj/item/W, mob/user)
-	..()
-	if(istype(W, /obj/item/reagent_holder/syringe))
-		var/obj/item/reagent_holder/syringe/S = W
-		to_chat(user, "You inject the solution into the power cell.")
-		if(S.reagents.has_reagent(/datum/reagent/plasma, 5))
-			rigged = 1
+/obj/item/cell/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/reagent_holder/syringe))
+		return ..()
 
-			log_admin("LOG: [user.name] ([user.ckey]) injected a power cell with plasma, rigging it to explode.")
-			message_admins("LOG: [user.name] ([user.ckey]) injected a power cell with plasma, rigging it to explode.")
-
-		S.reagents.clear_reagents()
+	to_chat(user, "You inject the solution into the power cell.")
+	if(I.reagents.has_reagent(/datum/reagent/plasma, 5))
+		rigged = 1
+		log_admin("LOG: [user.name] ([user.ckey]) injected a power cell with plasma, rigging it to explode.")
+		message_admins("LOG: [user.name] ([user.ckey]) injected a power cell with plasma, rigging it to explode.")
+	I.reagents.clear_reagents()
+	return TRUE
 
 /obj/item/cell/proc/explode()
 	var/turf/T = GET_TURF(src)
