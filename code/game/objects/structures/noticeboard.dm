@@ -18,18 +18,21 @@
 	icon_state = "nboard0[notices]"
 
 //attaching papers!!
-/obj/structure/noticeboard/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/paper))
+/obj/structure/noticeboard/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/paper))
 		if(notices < 5)
-			O.add_fingerprint(user)
+			I.add_fingerprint(user)
 			add_fingerprint(user)
 			user.drop_item()
-			O.forceMove(src)
+			I.forceMove(src)
 			notices++
 			icon_state = "nboard0[notices]"	//update sprite
 			to_chat(user, SPAN_NOTICE("You pin the paper to the noticeboard."))
 		else
 			to_chat(user, SPAN_NOTICE("You reach to pin your paper to the board but hesitate. You are certain your paper will not be seen among the many others already attached."))
+		return TRUE
+
+	return ..()
 
 /obj/structure/noticeboard/attack_hand(mob/user)
 	var/dat = "<B>Noticeboard</B><BR>"

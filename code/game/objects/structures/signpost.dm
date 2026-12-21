@@ -4,8 +4,12 @@
 	anchored = TRUE
 	density = TRUE
 
-/obj/structure/signpost/attackby(obj/item/W, mob/user)
-	return attack_hand(user)
+/obj/structure/signpost/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
+	attack_hand(user)
+	return I.would_hit(user)
 
 /obj/structure/signpost/attack_hand(mob/user)
 	switch(alert(user, "Travel back to ss13?", , "Yes", "No"))

@@ -77,5 +77,9 @@
 /obj/structure/ladder/attack_paw(mob/user)
 	return attack_hand(user)
 
-/obj/structure/ladder/attackby(obj/item/W, mob/user)
-	return attack_hand(user)
+/obj/structure/ladder/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
+	attack_hand(user)
+	return I.would_hit(user)

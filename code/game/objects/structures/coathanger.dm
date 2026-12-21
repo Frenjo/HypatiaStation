@@ -7,41 +7,47 @@
 	var/list/allowed = list(/obj/item/clothing/suit/storage/labcoat, /obj/item/clothing/suit/storage/det_suit)
 
 /obj/structure/coatrack/attack_hand(mob/user)
-	user.visible_message("[user] takes [coat] off \the [src].", "You take [coat] off the \the [src]")
+	if(isnull(coat))
+		return
+	user.visible_message("[user] takes [coat] off \the [src].", "You take [coat] off \the [src].")
 	if(!user.put_in_active_hand(coat))
 		coat.forceMove(GET_TURF(user))
 	coat = null
 	update_icon()
 
-/obj/structure/coatrack/attackby(obj/item/W, mob/user)
-	var/can_hang = 0
-	for (var/T in allowed)
-		if(istype(W,T))
-			can_hang = 1
-	if (can_hang && !coat)
-		user.visible_message("[user] hangs [W] on \the [src].", "You hang [W] on the \the [src]")
-		coat = W
+/obj/structure/coatrack/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
+	if(can_hang(I))
+		user.visible_message("[user] hangs [I] on \the [src].", "You hang [I] on \the [src].")
+		coat = I
 		user.drop_item(src)
 		coat.forceMove(src)
 		update_icon()
-	else
-		to_chat(user, SPAN_NOTICE("You cannot hang [W] on [src]"))
-		return ..()
+		return TRUE
+
+	to_chat(user, SPAN_NOTICE("You cannot hang [I] on [src]."))
+	return I.would_hit(user)
+
+// Returns TRUE if there's room for the provided thing, and it's something which can be hung on this.
+/obj/structure/coatrack/proc/can_hang(atom/movable/thing)
+	if(isnotnull(coat))
+		return FALSE
+	for(var/coat_type in allowed)
+		if(istype(thing, coat_type))
+			return TRUE
+	return FALSE
 
 /obj/structure/coatrack/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
-	var/can_hang = 0
-	for(var/T in allowed)
-		if(istype(mover, T))
-			can_hang = 1
-
-	if(can_hang && !coat)
-		visible_message("[mover] lands on \the [src].")
-		coat = mover
-		coat.forceMove(src)
-		update_icon()
-		return FALSE
-	else
+	if(!can_hang(mover))
 		return TRUE
+
+	visible_message("[mover] lands on \the [src].")
+	coat = mover
+	coat.forceMove(src)
+	update_icon()
+	return FALSE
 
 /obj/structure/coatrack/update_icon()
 	cut_overlays()

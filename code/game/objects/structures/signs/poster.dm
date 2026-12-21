@@ -5,6 +5,7 @@
 	icon = 'icons/obj/posters/poster.dmi'
 	icon_state = "random"
 	anchored = TRUE
+	can_unfasten = FALSE
 
 	var/serial_number	//Will hold the value of src.loc if nobody initialises it
 	var/ruined = FALSE
@@ -23,16 +24,18 @@
 	icon_state = design.icon_state // poster[serial_number]
 	. = ..()
 
-/obj/structure/sign/poster/attackby(obj/item/W, mob/user)
-	if(iswirecutter(W))
-		playsound(loc, 'sound/items/Wirecutter.ogg', 100, 1)
+/obj/structure/sign/poster/attack_tool(obj/item/tool, mob/user)
+	if(iswirecutter(tool))
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!wirecutters.do_job(tool, user, src, message = SPAN_NOTICE(ruined ? "You remove the remnants of the poster." : "You carefully remove the poster from the wall."), volume = 100))
+			return TRUE
 		if(ruined)
-			to_chat(user, SPAN_NOTICE("You remove the remnants of the poster."))
 			qdel(src)
 		else
-			to_chat(usr, SPAN_NOTICE("You carefully remove the poster from the wall."))
 			roll_and_drop(user.loc)
-		return
+		return TRUE
+
+	return ..()
 
 /obj/structure/sign/poster/attack_hand(mob/user)
 	if(ruined)

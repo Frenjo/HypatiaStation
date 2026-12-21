@@ -18,34 +18,40 @@
 	var/health = 100.0
 	var/maxhealth = 100.0
 
-/obj/structure/barricade/wooden/attackby(obj/item/W, mob/user)
-	if (istype(W, /obj/item/stack/sheet/wood))
-		if (src.health < src.maxhealth)
-			visible_message("\red [user] begins to repair \the [src]!")
-			if(do_after(user,20))
-				src.health = src.maxhealth
-				var/obj/item/stack/sheet/wood/planks = W
-				planks.use(1)
-				visible_message("\red [user] repairs \the [src]!")
-				return
-		else
-			return
+/obj/structure/barricade/wooden/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/stack/sheet/wood))
+		if(health >= maxhealth)
+			return TRUE
+		var/obj/item/stack/sheet/wood/planks = I
+		visible_message("\red [user] begins to repair \the [src]!")
+		if(do_after(user, 2 SECONDS, src, bar_over_user = TRUE) && !GC_DESTROYED(src) && health < maxhealth && planks.use(1))
+			health = maxhealth
+			visible_message("\red [user] repairs \the [src]!")
+		return TRUE
+
+	return ..()
+
+/obj/structure/barricade/wooden/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
 		return
-	else
-		switch(W.damtype)
-			if("fire")
-				src.health -= W.force * 1
-			if("brute")
-				src.health -= W.force * 0.75
-			else
-		if (src.health <= 0)
-			visible_message("\red <B>The barricade is smashed apart!</B>")
-			var/turf/T = GET_TURF(src)
-			new /obj/item/stack/sheet/wood(T)
-			new /obj/item/stack/sheet/wood(T)
-			new /obj/item/stack/sheet/wood(T)
-			qdel(src)
-		..()
+
+	switch(W.damtype)
+		if(BURN)
+			health -= W.force
+		if(BRUTE)
+			health -= W.force * 0.75
+	if(health <= 0)
+		smash()
+
+// Breaks this apart into some of the planks that it was made from.
+/obj/structure/barricade/wooden/proc/smash()
+	visible_message("\red <B>The barricade is smashed apart!</B>")
+	var/turf/T = GET_TURF(src)
+	new /obj/item/stack/sheet/wood(T)
+	new /obj/item/stack/sheet/wood(T)
+	new /obj/item/stack/sheet/wood(T)
+	qdel(src)
 
 /obj/structure/barricade/wooden/ex_act(severity)
 	switch(severity)
@@ -65,13 +71,7 @@
 			return
 
 /obj/structure/barricade/wooden/meteorhit()
-	visible_message("\red <B>The barricade is smashed apart!</B>")
-	var/turf/T = GET_TURF(src)
-	new /obj/item/stack/sheet/wood(T)
-	new /obj/item/stack/sheet/wood(T)
-	new /obj/item/stack/sheet/wood(T)
-	qdel(src)
-	return
+	smash()
 
 /obj/structure/barricade/wooden/blob_act()
 	src.health -= 25

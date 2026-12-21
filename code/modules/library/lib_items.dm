@@ -25,13 +25,14 @@
 			I.forceMove(src)
 	update_icon()
 
-/obj/structure/bookcase/attackby(obj/O, mob/user)
-	if(istype(O, /obj/item/book))
+/obj/structure/bookcase/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/book))
 		user.drop_item()
-		O.forceMove(src)
+		I.forceMove(src)
 		update_icon()
-	else
-		..()
+		return TRUE
+
+	return ..()
 
 /obj/structure/bookcase/attack_hand(mob/user)
 	if(length(contents))

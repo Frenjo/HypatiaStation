@@ -137,70 +137,75 @@ By design, d1 is the smallest direction and d2 is the highest
 		apc.cell.charge = max(0, apc.cell.charge - 5)
 		. += 5
 
-/obj/structure/cable/attackby(obj/item/W, mob/user)
+/obj/structure/cable/attack_tool(obj/item/tool, mob/user)
 	if(is_under_floor())
-		return
-	var/turf/T = loc
+		return ..()
 
-	if(iswirecutter(W))
-///// Z-Level Stuff
-		if(src.d1 == 12 || src.d2 == 12)
-			to_chat(user, SPAN_WARNING("You must cut this cable from above."))
-			return
-///// Z-Level Stuff
+	if(iswirecutter(tool))
+		cut_with(tool, user)
+		return TRUE
 
-//		if(power_switch)
-//			user << "\red This piece of cable is tied to a power switch. Flip the switch to remove it."
-//			return
-
-		if(shock(user, 50))
-			return
-
-		if(src.d1)	// 0-X cables are 1 unit, X-X cables are 2 units long
-			new/obj/item/stack/cable_coil(T, 2, color)
-		else
-			new/obj/item/stack/cable_coil(T, 1, color)
-
-		for(var/mob/O in viewers(src, null))
-			O.show_message(SPAN_WARNING("[user] cuts the cable."), 1)
-
-///// Z-Level Stuff
-		if(src.d1 == 11 || src.d2 == 11)
-			var/turf/controllerlocation = locate(1, 1, z)
-			for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)
-				if(controller.down)
-					var/turf/below = locate(src.x, src.y, controller.down_target)
-					for(var/obj/structure/cable/c in below)
-						if(c.d1 == 12 || c.d2 == 12)
-							qdel(c)
-///// Z-Level Stuff
-		investigate_log("was cut by [key_name(usr, usr.client)] in [user.loc.loc]", "wires")
-
-		qdel(src)
-
-		return	// not needed, but for clarity
-
-
-	else if(iscable(W))
-		var/obj/item/stack/cable_coil/coil = W
-		if(coil.amount < 1)
-			to_chat(user, "Not enough cable.")
-			return
+	if(iscable(tool))
+		var/obj/item/stack/cable_coil/coil = tool
 		coil.cable_join(src, user)
+		add_fingerprint(user)
+		return TRUE
 
-	else if(ismultitool(W))
-		if(powernet && (powernet.avail > 0))		// is it powered?
-			to_chat(user, SPAN_WARNING("[powernet.avail]W in power network."))
-		else
-			to_chat(user, SPAN_WARNING("The cable is not powered."))
+	if(ismultitool(tool))
+		var/decl/tool/multitool/multitool = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(multitool.do_job(tool, user, src, message = SPAN_WARNING(powernet?.avail > 0 ? "[powernet.avail]W in power network." : "The cable is not powered.")))
+			shock(user, 5, 0.2)
+			add_fingerprint(user)
+		return TRUE
 
-		shock(user, 5, 0.2)
+	return ..()
 
-	else
-		if(HAS_OBJ_FLAGS(W, OBJ_FLAG_CONDUCT))
-			shock(user, 50, 0.7)
+// Touching this with anything metal can give you a shock.
+/obj/structure/cable/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+	if(is_under_floor())
+		return FALSE
 
-	src.add_fingerprint(user)
+	if(HAS_OBJ_FLAGS(I, OBJ_FLAG_CONDUCT))
+		shock(user, 50, 0.7)
+	add_fingerprint(user)
+	return FALSE
+
+// Cuts this into a length of cable, unless the user gets shocked first.
+/obj/structure/cable/proc/cut_with(obj/item/tool, mob/user)
+///// Z-Level Stuff
+	if(d1 == 12 || d2 == 12)
+		to_chat(user, SPAN_WARNING("You must cut this cable from above."))
+		return
+///// Z-Level Stuff
+
+//	if(power_switch)
+//		user << "\red This piece of cable is tied to a power switch. Flip the switch to remove it."
+//		return
+
+	if(shock(user, 50))
+		return
+
+	var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	var/message = SPAN_WARNING("[user] cuts the cable.")
+	if(!wirecutters.do_job(tool, user, src, message = message, others_message = message))
+		return
+
+	new /obj/item/stack/cable_coil(loc, d1 ? 2 : 1, color) // 0-X cables are 1 unit, X-X cables are 2 units long
+
+///// Z-Level Stuff
+	if(d1 == 11 || d2 == 11)
+		var/turf/controllerlocation = locate(1, 1, z)
+		for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)
+			if(controller.down)
+				var/turf/below = locate(x, y, controller.down_target)
+				for(var/obj/structure/cable/c in below)
+					if(c.d1 == 12 || c.d2 == 12)
+						qdel(c)
+///// Z-Level Stuff
+	investigate_log("was cut by [key_name(user, user.client)] in [GET_AREA(user)]", "wires")
+	qdel(src)
 
 // shock the user with probability prb
 /obj/structure/cable/proc/shock(mob/user, prb, siemens_coeff = 1.0)

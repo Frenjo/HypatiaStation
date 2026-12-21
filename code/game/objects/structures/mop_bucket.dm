@@ -24,7 +24,7 @@
 	. = ..()
 	. += SPAN_INFO("It contains <em>[reagents.total_volume]</em> unit\s of water!")
 
-/obj/structure/mopbucket/attackby(obj/item/I, mob/user)
+/obj/structure/mopbucket/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/mop))
 		if(reagents.total_volume < 1)
 			to_chat(user, "[src] is out of water!")
@@ -32,3 +32,6 @@
 			reagents.trans_to(I, 5)
 			to_chat(user, SPAN_NOTICE("You wet [I] in [src]."))
 			playsound(loc, 'sound/effects/slosh.ogg', 25, 1)
+		return TRUE
+
+	return ..()
