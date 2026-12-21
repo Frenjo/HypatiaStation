@@ -93,8 +93,9 @@
 	update()
 	return
 
-/obj/structure/morgue/attackby(obj/item/P, mob/user)
+/obj/structure/morgue/attack_by(obj/item/I, mob/user)
 	add_fingerprint(user)
+	return ..()
 
 /obj/structure/morgue/relaymove(mob/user)
 	if(user.stat)
@@ -256,8 +257,9 @@
 	src.add_fingerprint(user)
 	update()
 
-/obj/structure/crematorium/attackby(obj/item/P, mob/user)
+/obj/structure/crematorium/attack_by(obj/item/I, mob/user)
 	add_fingerprint(user)
+	return ..()
 
 /obj/structure/crematorium/relaymove(mob/user)
 	if(user.stat || locked)

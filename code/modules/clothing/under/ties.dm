@@ -32,10 +32,6 @@
 	usr.put_in_hands(src)
 	src.add_fingerprint(user)
 
-//default attackby behaviour
-/obj/item/clothing/tie/attackby(obj/item/I, mob/user)
-	..()
-
 //default attack_hand behaviour
 /obj/item/clothing/tie/attack_hand(mob/user)
 	if(has_suit)

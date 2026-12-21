@@ -79,9 +79,6 @@
 /atom/movable/screen/grab/attack_hand()
 	return
 
-/atom/movable/screen/grab/attackby()
-	return
-
 /*
  * Storage
  */
