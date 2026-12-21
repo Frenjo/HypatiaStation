@@ -18,7 +18,13 @@
 	else
 		step(user.pulling, get_dir(user.pulling.loc, src))
 
-/turf/space/attackby(obj/item/I, mob/user)
+/turf/space
+	var/can_build_on = TRUE // Whether lattices, plating and open space can be built here.
+
+/turf/space/attack_by(obj/item/I, mob/user)
+	if(!can_build_on)
+		return ..()
+
 	if(istype(I, /obj/item/stack/rods))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice, src)
 		if(isnotnull(L))

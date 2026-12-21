@@ -90,9 +90,9 @@
 	radiate(1)
 	. = ..()
 
-/turf/closed/wall/uranium/attackby(obj/item/W, mob/user)
+/turf/closed/wall/uranium/after_attack(obj/item/I, mob/user, attack_handled)
 	radiate(1)
-	. = ..()
+	return ..()
 
 /turf/closed/wall/uranium/Bumped(atom/movable/AM)
 	radiate(1)
@@ -105,11 +105,17 @@
 	icon_state = "plasma0"
 	material = /decl/material/plasma
 
-/turf/closed/wall/plasma/attackby(obj/item/W, mob/user)
-	if(is_hot(W) > 300)//If the temperature of the object is over 300, then ignite
-		ignite(is_hot(W))
-		return
-	. = ..()
+/turf/closed/wall/plasma/attack_tool(obj/item/tool, mob/user)
+	if(is_hot(tool) > 300) //If the temperature of the object is over 300, then ignite
+		ignite(is_hot(tool))
+		return TRUE
+	return ..()
+
+/turf/closed/wall/plasma/attack_by(obj/item/I, mob/user)
+	if(is_hot(I) > 300)
+		ignite(is_hot(I))
+		return TRUE
+	return ..()
 
 /turf/closed/wall/plasma/proc/PlasmaBurn(temperature)
 	spawn(2)

@@ -1,4 +1,6 @@
 /turf/space/transit
+	can_build_on = FALSE // We don't want people building rods on space transit tiles.
+
 	var/pushdirection // push things that get caught in the transit tile this direction
 
 // Space doesn't call the parent New(), so any of these that are created during a round have to be queued here.
@@ -12,8 +14,7 @@
 	toggle_transit(GLOBL.reverse_dir[pushdirection])
 
 // Override because we dont want people building rods on space transit tiles.
-/turf/space/transit/attackby(obj/item/I, mob/user)
-	return
+
 
 /turf/space/transit/north // moving to the north
 	pushdirection = SOUTH // south because the space tile is scrolling south

@@ -126,18 +126,25 @@
 	H.internal_organs_by_name = list()
 
 	// This is a basic humanoid limb setup.
+	// Each limb is made after the one it's attached to, so that it can be given its parent.
+	var/datum/organ/external/chest = new /datum/organ/external/chest()
+	var/datum/organ/external/groin = new /datum/organ/external/groin(chest)
+	var/datum/organ/external/l_arm = new /datum/organ/external/l_arm(chest)
+	var/datum/organ/external/r_arm = new /datum/organ/external/r_arm(chest)
+	var/datum/organ/external/l_leg = new /datum/organ/external/l_leg(groin)
+	var/datum/organ/external/r_leg = new /datum/organ/external/r_leg(groin)
 	H.organs_by_name = list(
-		"chest" = new /datum/organ/external/chest(),
-		"groin" = new /datum/organ/external/groin(H.organs_by_name["chest"]),
-		"head" = new /datum/organ/external/head(H.organs_by_name["chest"]),
-		"l_arm" = new /datum/organ/external/l_arm(H.organs_by_name["chest"]),
-		"r_arm" = new /datum/organ/external/r_arm(H.organs_by_name["chest"]),
-		"r_leg" = new /datum/organ/external/r_leg(H.organs_by_name["groin"]),
-		"l_leg" = new /datum/organ/external/l_leg(H.organs_by_name["groin"]),
-		"l_hand" = new /datum/organ/external/l_hand(H.organs_by_name["l_arm"]),
-		"r_hand" = new /datum/organ/external/r_hand(H.organs_by_name["r_arm"]),
-		"l_foot" = new /datum/organ/external/l_foot(H.organs_by_name["l_leg"]),
-		"r_foot" = new /datum/organ/external/r_foot(H.organs_by_name["r_leg"])
+		"chest" = chest,
+		"groin" = groin,
+		"head" = new /datum/organ/external/head(chest),
+		"l_arm" = l_arm,
+		"r_arm" = r_arm,
+		"r_leg" = r_leg,
+		"l_leg" = l_leg,
+		"l_hand" = new /datum/organ/external/l_hand(l_arm),
+		"r_hand" = new /datum/organ/external/r_hand(r_arm),
+		"l_foot" = new /datum/organ/external/l_foot(l_leg),
+		"r_foot" = new /datum/organ/external/r_foot(r_leg)
 	)
 
 	for(var/organ in has_organ)
