@@ -52,284 +52,145 @@
 	playsound(src, 'sound/weapons/melee/genhit.ogg', 25, 1)
 	add_fingerprint(user)
 
-/turf/closed/wall/reinforced/attackby(obj/item/W, mob/user)
-	if(!user.is_advanced_tool_user())
-		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
-		return
-
-	//get the user's location
-	if(!isturf(user.loc))
-		return	//can't do this stuff whilst inside objects and such
-
-	if(rotting)
-		if(iswelder(W))
-			var/obj/item/welding_torch/WT = W
-			if(WT.remove_fuel(0, user))
-				to_chat(user, SPAN_NOTICE("You burn away the fungi with \the [WT]."))
-				playsound(src, 'sound/items/Welder.ogg', 10, 1)
-				for(var/obj/effect/E in src) if(E.name == "Wallrot")
-					qdel(E)
-				rotting = FALSE
-				return
-		else if(!is_sharp(W) && W.force >= 10 || W.force >= 20)
-			to_chat(user, SPAN_NOTICE("\The [src] crumbles away under the force of your [W.name]."))
-			dismantle_wall()
-			return
-
-	//THERMITE related stuff. Calls thermitemelt() which handles melting simulated walls and the relevant effects
-	if(thermite)
-		if(iswelder(W))
-			var/obj/item/welding_torch/WT = W
-			if(WT.remove_fuel(0, user))
-				thermitemelt(user)
-				return
-
-		else if(istype(W, /obj/item/pickaxe/plasmacutter))
-			thermitemelt(user)
-			return
-
-		else if(istype(W, /obj/item/melee/energy/blade))
-			var/obj/item/melee/energy/blade/EB = W
-
-			EB.spark_system.start()
-			to_chat(user, SPAN_NOTICE("You slash \the [src] with \the [EB]; the thermite ignites!"))
-			playsound(src, "sparks", 50, 1)
-			playsound(src, 'sound/weapons/melee/blade1.ogg', 50, 1)
-
-			thermitemelt(user)
-			return
-
-	else if(istype(W, /obj/item/melee/energy/blade))
-		to_chat(user, SPAN_NOTICE("This wall is too thick to slice through. You will need to find a different path."))
-		return
-
-	if(damage && iswelder(W))
-		var/obj/item/welding_torch/WT = W
-		if(WT.remove_fuel(0, user))
-			to_chat(user, SPAN_NOTICE("You start repairing the damage to [src]."))
-			playsound(src, 'sound/items/Welder.ogg', 100, 1)
-			if(do_after(user, max(5, damage / 5)) && WT && WT.isOn())
-				to_chat(user, SPAN_NOTICE("You finish repairing the damage to [src]."))
-				take_damage(-damage)
-			return
-		else
-			return
-
-	var/turf/T = user.loc	//get user's location for delay checks
+/turf/closed/wall/reinforced/attack_tool(obj/item/tool, mob/user)
+	if(!can_work_on(user, TRUE) || rotting && (!is_sharp(tool) && tool.force >= 10 || tool.force >= 20))
+		return ..()
 
 	//DECONSTRUCTION
 	switch(d_state)
 		if(0)
-			if(iswirecutter(W))
-				playsound(src, 'sound/items/Wirecutter.ogg', 100, 1)
-				d_state = 1
-				icon_state = "r_wall-1"
-				new /obj/item/stack/rods(src)
-				to_chat(user, SPAN_NOTICE("You cut the outer grille."))
-				return
+			if(iswirecutter(tool))
+				var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wirecutters.do_job(tool, user, src, volume = 100) && istype(src, /turf/closed/wall/reinforced) && d_state == 0)
+					d_state = 1
+					icon_state = "r_wall-1"
+					new /obj/item/stack/rods(src)
+					to_chat(user, SPAN_NOTICE("You cut the outer grille."))
+				return TRUE
 
 		if(1)
-			if(isscrewdriver(W))
-				to_chat(user, SPAN_NOTICE("You begin removing the support lines."))
-				playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-
-				sleep(40)
-				if(!istype(src, /turf/closed/wall/reinforced) || !user || !W || !T)
-					return
-
-				if(d_state == 1 && user.loc == T && user.get_active_hand() == W)
+			if(isscrewdriver(tool))
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(tool, user, src, 4 SECONDS, SPAN_NOTICE("You begin removing the support lines."), volume = 100) && istype(src, /turf/closed/wall/reinforced) && d_state == 1)
 					d_state = 2
 					icon_state = "r_wall-2"
 					to_chat(user, SPAN_NOTICE("You remove the support lines."))
-				return
-
-			//REPAIRING (replacing the outer grille for cosmetic damage)
-			else if(istype(W, /obj/item/stack/rods))
-				var/obj/item/stack/O = W
-				d_state = 0
-				icon_state = "r_wall"
-				relativewall_neighbours()	//call smoothwall stuff
-				to_chat(user, SPAN_NOTICE("You replace the outer grille."))
-				if(O.amount > 1)
-					O.amount--
-				else
-					qdel(O)
-				return
-
-		if(2)
-			if(iswelder(W))
-				var/obj/item/welding_torch/WT = W
-				if(WT.remove_fuel(0, user))
-					to_chat(user, SPAN_NOTICE("You begin slicing through the metal cover."))
-					playsound(src, 'sound/items/Welder.ogg', 100, 1)
-
-					sleep(60)
-					if(!istype(src, /turf/closed/wall/reinforced) || !user || !WT || !WT.isOn() || !T)
-						return
-
-					if(d_state == 2 && user.loc == T && user.get_active_hand() == WT)
-						d_state = 3
-						icon_state = "r_wall-3"
-						to_chat(user, SPAN_NOTICE("You press firmly on the cover, dislodging it."))
-				return
-
-			if(istype(W, /obj/item/pickaxe/plasmacutter))
-				to_chat(user, SPAN_NOTICE("You begin slicing through the metal cover."))
-				playsound(src, 'sound/items/Welder.ogg', 100, 1)
-
-				sleep(40)
-				if(!istype(src, /turf/closed/wall/reinforced) || !user || !W || !T)
-					return
-
-				if(d_state == 2 && user.loc == T && user.get_active_hand() == W)
-					d_state = 3
-					icon_state = "r_wall-3"
-					to_chat(user, SPAN_NOTICE("You press firmly on the cover, dislodging it."))
-				return
+				return TRUE
 
 		if(3)
-			if(iscrowbar(W))
-				to_chat(user, SPAN_NOTICE("You struggle to pry off the cover."))
-				playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
-
-				sleep(100)
-				if(!istype(src, /turf/closed/wall/reinforced) || !user || !W || !T)
-					return
-
-				if(d_state == 3 && user.loc == T && user.get_active_hand() == W)
+			if(iscrowbar(tool))
+				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(crowbar.do_job(tool, user, src, 10 SECONDS, SPAN_NOTICE("You struggle to pry off the cover."), volume = 100) && istype(src, /turf/closed/wall/reinforced) && d_state == 3)
 					d_state = 4
 					icon_state = "r_wall-4"
 					to_chat(user, SPAN_NOTICE("You pry off the cover."))
-				return
+				return TRUE
 
 		if(4)
-			if(iswrench(W))
-				to_chat(user, SPAN_NOTICE("You start loosening the anchoring bolts which secure the support rods to their frame."))
-				playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-
-				sleep(40)
-				if(!istype(src, /turf/closed/wall/reinforced) || !user || !W || !T)
-					return
-
-				if(d_state == 4 && user.loc == T && user.get_active_hand() == W)
+			if(iswrench(tool))
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, 4 SECONDS, SPAN_NOTICE("You start loosening the anchoring bolts which secure the support rods to their frame."), volume = 100) && istype(src, /turf/closed/wall/reinforced) && d_state == 4)
 					d_state = 5
 					icon_state = "r_wall-5"
 					to_chat(user, SPAN_NOTICE("You remove the bolts anchoring the support rods."))
-				return
-
-		if(5)
-			if(iswelder(W))
-				var/obj/item/welding_torch/WT = W
-				if(WT.remove_fuel(0, user))
-					to_chat(user, SPAN_NOTICE("You begin slicing through the support rods."))
-					playsound(src, 'sound/items/Welder.ogg', 100, 1)
-
-					sleep(100)
-					if(!istype(src, /turf/closed/wall/reinforced) || !user || !WT || !WT.isOn() || !T)
-						return
-
-					if(d_state == 5 && user.loc == T && user.get_active_hand() == WT)
-						d_state = 6
-						icon_state = "r_wall-6"
-						new /obj/item/stack/rods(src)
-						to_chat(user, SPAN_NOTICE("The support rods drop out as you cut them loose from the frame."))
-				return
-
-			if(istype(W, /obj/item/pickaxe/plasmacutter))
-				to_chat(user, SPAN_NOTICE("You begin slicing through the support rods."))
-				playsound(src, 'sound/items/Welder.ogg', 100, 1)
-
-				sleep(70)
-				if(!istype(src, /turf/closed/wall/reinforced) || !user || !W || !T)
-					return
-
-				if(d_state == 5 && user.loc == T && user.get_active_hand() == W)
-					d_state = 6
-					icon_state = "r_wall-6"
-					new /obj/item/stack/rods(src)
-					to_chat(user, SPAN_NOTICE("The support rods drop out as you cut them loose from the frame."))
-				return
+				return TRUE
 
 		if(6)
-			if(iscrowbar(W))
-				to_chat(user, SPAN_NOTICE("You struggle to pry off the outer sheath."))
-				playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
-
-				sleep(100)
-				if(!istype(src, /turf/closed/wall/reinforced) || !user || !W || !T)
-					return
-
-				if(user.loc == T && user.get_active_hand() == W)
+			if(iscrowbar(tool))
+				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(crowbar.do_job(tool, user, src, 10 SECONDS, SPAN_NOTICE("You struggle to pry off the outer sheath."), volume = 100) && istype(src, /turf/closed/wall/reinforced) && d_state == 6)
 					to_chat(user, SPAN_NOTICE("You pry off the outer sheath."))
 					dismantle_wall()
-				return
+				return TRUE
 
-//vv OK, we weren't performing a valid deconstruction step or igniting thermite,let's check the other possibilities vv
+	return ..()
+
+/turf/closed/wall/reinforced/crumble()
+	dismantle_wall()
+
+/turf/closed/wall/reinforced/weld(obj/item/tool, mob/user)
+	var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(damage)
+		if(welder.do_job(tool, user, src, max(5, damage / 5), SPAN_NOTICE("You start repairing the damage to [src]."), volume = 100))
+			to_chat(user, SPAN_NOTICE("You finish repairing the damage to [src]."))
+			take_damage(-damage)
+		return TRUE
+
+	switch(d_state)
+		if(2)
+			if(welder.do_job(tool, user, src, 6 SECONDS, SPAN_NOTICE("You begin slicing through the metal cover."), volume = 100) && istype(src, /turf/closed/wall/reinforced) && d_state == 2)
+				remove_cover(user)
+			return TRUE
+		if(5)
+			if(welder.do_job(tool, user, src, 10 SECONDS, SPAN_NOTICE("You begin slicing through the support rods."), volume = 100) && istype(src, /turf/closed/wall/reinforced) && d_state == 5)
+				remove_support_rods(user)
+			return TRUE
+	return FALSE
+
+/turf/closed/wall/reinforced/cut_through(obj/item/I, mob/user)
+	if(istype(I, /obj/item/melee/energy/blade))
+		to_chat(user, SPAN_NOTICE("This wall is too thick to slice through. You will need to find a different path."))
+		return TRUE
+
+	if(istype(I, /obj/item/pickaxe/plasmacutter) && (d_state == 2 || d_state == 5))
+		var/state = d_state
+		to_chat(user, SPAN_NOTICE(state == 2 ? "You begin slicing through the metal cover." : "You begin slicing through the support rods."))
+		playsound(src, 'sound/items/Welder.ogg', 100, 1)
+		if(do_after(user, state == 2 ? 4 SECONDS : 7 SECONDS, src, bar_over_user = TRUE) && istype(src, /turf/closed/wall/reinforced) && d_state == state)
+			if(state == 2)
+				remove_cover(user)
+			else
+				remove_support_rods(user)
+		return TRUE
 
 	//DRILLING
-	if(istype(W, /obj/item/pickaxe/drill/diamond))
+	if(istype(I, /obj/item/pickaxe/drill/diamond))
 		to_chat(user, SPAN_NOTICE("You begin to drill though the wall."))
-
-		sleep(200)
-		if(!istype(src, /turf/closed/wall/reinforced) || !user || !W || !T)
-			return
-
-		if(user.loc == T && user.get_active_hand() == W)
+		if(do_after(user, 20 SECONDS, src, bar_over_user = TRUE) && istype(src, /turf/closed/wall/reinforced))
 			to_chat(user, SPAN_NOTICE("Your drill tears though the last of the reinforced plating."))
 			dismantle_wall()
+		return TRUE
+
+	return FALSE
+
+/turf/closed/wall/reinforced/use_other_item(obj/item/I, mob/user)
+	//REPAIRING (replacing the outer grille for cosmetic damage)
+	if(d_state == 1 && istype(I, /obj/item/stack/rods))
+		var/obj/item/stack/rods/rods = I
+		if(rods.use(1))
+			d_state = 0
+			icon_state = "r_wall"
+			relativewall_neighbours()	//call smoothwall stuff
+			to_chat(user, SPAN_NOTICE("You replace the outer grille."))
+		return TRUE
 
 	//REPAIRING
-	else if(istype(W, /obj/item/stack/sheet/steel) && d_state)
-		var/obj/item/stack/sheet/steel/MS = W
-
+	if(istype(I, /obj/item/stack/sheet/steel) && d_state)
+		var/obj/item/stack/sheet/steel/MS = I
 		to_chat(user, SPAN_NOTICE("You begin patching-up the wall with \a [MS]."))
-
-		sleep(max(20 * d_state, 100))	//time taken to repair is proportional to the damage! (max 10 seconds)
-		if(!istype(src, /turf/closed/wall/reinforced) || !user || !MS || !T)
-			return
-
-		if(user.loc == T && user.get_active_hand() == MS && d_state)
+		//time taken to repair is proportional to the damage!
+		if(do_after(user, max(20 * d_state, 100), src, bar_over_user = TRUE) && istype(src, /turf/closed/wall/reinforced) && d_state && MS.use(1))
 			d_state = 0
 			icon_state = "r_wall"
 			relativewall_neighbours()	//call smoothwall stuff
 			to_chat(user, SPAN_NOTICE("You repair the last of the damage."))
-			if (MS.amount > 1)
-				MS.amount--
-			else
-				qdel(MS)
-
-	//APC
-	else if(istype(W, /obj/item/apc_frame))
-		var/obj/item/apc_frame/AH = W
-		AH.try_build(src)
-
-	else if(istype(W, /obj/item/frame/alarm))
-		var/obj/item/frame/alarm/AH = W
-		AH.try_build(src)
-
-	else if(istype(W, /obj/item/frame/firealarm))
-		var/obj/item/frame/firealarm/AH = W
-		AH.try_build(src)
-		return
-
-	else if(istype(W, /obj/item/frame/light_fixture))
-		var/obj/item/frame/light_fixture/AH = W
-		AH.try_build(src)
-		return
-
-	else if(istype(W, /obj/item/frame/light_fixture/small))
-		var/obj/item/frame/light_fixture/small/AH = W
-		AH.try_build(src)
-		return
-
-	//Poster stuff
-	else if(istype(W, /obj/item/poster))
-		place_poster(W,user)
-		return
+		return TRUE
 
 	//Finally, CHECKING FOR FALSE WALLS if it isn't damaged
-	else if(!d_state)
-		return attack_hand(user)
+	if(!d_state)
+		return ..()
+	return FALSE
+
+/turf/closed/wall/reinforced/proc/remove_cover(mob/user)
+	d_state = 3
+	icon_state = "r_wall-3"
+	to_chat(user, SPAN_NOTICE("You press firmly on the cover, dislodging it."))
+
+/turf/closed/wall/reinforced/proc/remove_support_rods(mob/user)
+	d_state = 6
+	icon_state = "r_wall-6"
+	new /obj/item/stack/rods(src)
+	to_chat(user, SPAN_NOTICE("The support rods drop out as you cut them loose from the frame."))
 
 // These replace the old /turf/unsimulated/wall, they're immune to basically everything.
 /turf/closed/wall/reinforced/riveted
@@ -343,5 +204,6 @@
 /turf/closed/wall/reinforced/riveted/attack_hand(mob/user)
 	return
 
-/turf/closed/wall/reinforced/riveted/attackby(obj/item/W, mob/user)
-	return
+// Nothing can be done to these.
+/turf/closed/wall/reinforced/riveted/can_work_on(mob/user, silent = FALSE)
+	return FALSE

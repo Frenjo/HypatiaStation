@@ -62,47 +62,49 @@
 			O.hide(0)
 
 //overwrite the attackby of space to transform it to openspace if necessary
-/turf/space/attackby(obj/item/C, mob/user)
-	if(iscable(C) && src.hasbelow())
+/turf/space/attack_tool(obj/item/tool, mob/user)
+	if(iscable(tool) && can_build_on && hasbelow())
 		var/turf/open/floor/open/W = ChangeTurf(/turf/open/floor/open)
-		C.handle_attack(W, user)
-		return
-	. = ..()
+		tool.handle_attack(W, user)
+		return TRUE
+	return ..()
 
 /turf/open/floor/open/ex_act(severity)
 	// cant destroy empty space with an ordinary bomb
 	return
 
-/turf/open/floor/open/attackby(obj/item/C, mob/user)
-	..(C, user)
-	if(iscable(C))
-		var/obj/item/stack/cable_coil/cable = C
+/turf/open/floor/open/attack_tool(obj/item/tool, mob/user)
+	if(iscable(tool))
+		var/obj/item/stack/cable_coil/cable = tool
 		cable.turf_place(src, user)
-		return
+		return TRUE
+	return ..()
 
-	if(istype(C, /obj/item/stack/rods))
+/turf/open/floor/open/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/stack/rods))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice, src)
-		if(L)
-			return
-		var/obj/item/stack/rods/R = C
+		if(isnotnull(L))
+			return TRUE
+		var/obj/item/stack/rods/R = I
 		to_chat(user, SPAN_INFO("Constructing support lattice..."))
 		playsound(src, 'sound/weapons/melee/genhit.ogg', 50, 1)
 		ReplaceWithLattice()
 		R.use(1)
-		return
+		return TRUE
 
-	if(istype(C, /obj/item/stack/tile/metal/grey))
+	if(istype(I, /obj/item/stack/tile/metal/grey))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice, src)
-		if(L)
-			var/obj/item/stack/tile/metal/grey/S = C
+		if(isnotnull(L))
+			var/obj/item/stack/tile/metal/grey/S = I
 			qdel(L)
 			playsound(src, 'sound/weapons/melee/genhit.ogg', 50, 1)
 			S.build(src)
 			S.use(1)
-			return
 		else
 			to_chat(user, SPAN_WARNING("The plating is going to need some support."))
-	return
+		return TRUE
+
+	return ..()
 
 /turf/open/floor/open/proc/getbelow()
 	var/turf/controllerlocation = locate(1, 1, z)
