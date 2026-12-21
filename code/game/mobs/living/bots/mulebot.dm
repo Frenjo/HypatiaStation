@@ -98,26 +98,29 @@
 			to_chat(user, SPAN_WARNING("The maintenance panel cannot be opened or closed while the controls are locked."))
 			return TRUE
 
-		open = !open
-		if(open)
-			on = FALSE
-			icon_state = "mulebot-hatch"
-		else
-			icon_state = "mulebot0"
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, open)
-		updateDialog()
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, volume = 100))
+			open = !open
+			if(open)
+				on = FALSE
+				icon_state = "mulebot-hatch"
+			else
+				icon_state = "mulebot0"
+			FEEDBACK_TOGGLE_MAINTENANCE_PANEL(user, open)
+			updateDialog()
 		return TRUE
 
 	if(iswrench(tool))
 		if(health >= maxHealth)
 			to_chat(user, SPAN_WARNING("[src] does not need repairs!"))
 			return TRUE
-		health = min(maxHealth, health + 25)
-		user.visible_message(
-			SPAN_NOTICE("[user] repairs [src]!"),
-			SPAN_NOTICE("You repair [src]!")
-		)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You repair [src]!"),
+			others_message = SPAN_NOTICE("[user] repairs [src]!")
+		))
+			health = min(maxHealth, health + 25)
 		return TRUE
 
 	return ..()

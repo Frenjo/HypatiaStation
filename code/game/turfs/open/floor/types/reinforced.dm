@@ -9,13 +9,15 @@
 
 /turf/open/floor/reinforced/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		user.visible_message(
-			SPAN_NOTICE("[user] starts to unwrench the rods from \the [src]..."),
-			SPAN_NOTICE("You start to unwrench the rods from \the [src]..."),
-			SPAN_INFO("You hear a ratchet.")
-		)
-		playsound(src, 'sound/items/Ratchet.ogg', 80, 1)
-		if(do_after(user, 3 SECONDS))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		// Somebody else might have finished this in the meantime, and turfs stay the same reference when they change type.
+		if(wrench.do_job(
+			tool, user, src, 3 SECONDS,
+			message = SPAN_NOTICE("You start to unwrench the rods from \the [src]..."),
+			others_message = SPAN_NOTICE("[user] starts to unwrench the rods from \the [src]..."),
+			heard_message = SPAN_INFO("You hear a ratchet."),
+			volume = 80
+		) && istype(src, /turf/open/floor/reinforced))
 			user.visible_message(
 				SPAN_NOTICE("[user] unwrenches the rods from \the [src]."),
 				SPAN_NOTICE("You unwrench the rods from \the [src]."),

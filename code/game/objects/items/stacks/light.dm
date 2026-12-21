@@ -11,9 +11,11 @@
 	max_amount = 60
 
 /obj/item/stack/light_w/attack_tool(obj/item/tool, mob/user)
-	if(iswirecutter(tool) && use(1))
-		new /obj/item/stack/cable_coil(user.loc, 5)
-		new /obj/item/stack/sheet/glass(user.loc)
+	if(iswirecutter(tool))
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(tool, user, src) && use(1))
+			new /obj/item/stack/cable_coil(user.loc, 5)
+			new /obj/item/stack/sheet/glass(user.loc)
 		return TRUE
 
 	return ..()

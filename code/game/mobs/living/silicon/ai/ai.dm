@@ -252,38 +252,27 @@
 
 /mob/living/silicon/ai/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		if(anchored)
-			user.visible_message(
-				SPAN_NOTICE("\The [user] starts to unbolt [src] from the plating..."),
-				SPAN_NOTICE("You start to unbolt [src] from the plating..."),
-				SPAN_INFO("You hear a ratchet.")
-			)
-			if(!do_after(user, 4 SECONDS))
+		var/was_anchored = anchored
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!wrench.do_job(
+			tool, user, src, 4 SECONDS,
+			message = SPAN_NOTICE("You start to [anchored ? "unbolt [src] from" : "bolt [src] to"] the plating..."),
+			others_message = SPAN_NOTICE("\The [user] starts to [anchored ? "unbolt [src] from" : "bolt [src] to"] the plating..."),
+			heard_message = SPAN_INFO("You hear a ratchet.")
+		))
+			if(!GC_DESTROYED(src))
 				user.visible_message(
-					SPAN_NOTICE("\The [user] decides not to unbolt [src]."),
-					SPAN_NOTICE("You decide not to unbolt [src].")
+					SPAN_NOTICE("\The [user] decides not to [was_anchored ? "unbolt" : "bolt"] [src]."),
+					SPAN_NOTICE("You decide not to [was_anchored ? "unbolt" : "bolt"] [src].")
 				)
-				return TRUE
-			user.visible_message(
-				SPAN_NOTICE("\The [user] finishes unfastening [src]!"),
-				SPAN_NOTICE("You finish unfastening [src]!")
-			)
-		else
-			user.visible_message(
-				SPAN_NOTICE("\The [user] starts to bolt [src] to the plating..."),
-				SPAN_NOTICE("You start to bolt [src] to the plating..."),
-				SPAN_INFO("You hear a ratchet.")
-			)
-			if(!do_after(user, 4 SECONDS))
-				user.visible_message(
-					SPAN_NOTICE("\The [user] decides not to bolt [src]."),
-					SPAN_NOTICE("You decide not to unbolt [src].")
-				)
-				return TRUE
-			user.visible_message(
-				SPAN_NOTICE("\The [user] finishes fastening down [src]!"),
-				SPAN_NOTICE("You finish fastening down [src]!")
-			)
+			return TRUE
+		if(anchored != was_anchored) // Somebody else got there first.
+			return TRUE
+
+		user.visible_message(
+			SPAN_NOTICE("\The [user] finishes [anchored ? "unfastening" : "fastening down"] [src]!"),
+			SPAN_NOTICE("You finish [anchored ? "unfastening" : "fastening down"] [src]!")
+		)
 		anchored = !anchored
 		return TRUE
 

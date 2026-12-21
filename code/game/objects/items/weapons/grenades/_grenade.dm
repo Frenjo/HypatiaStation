@@ -85,20 +85,23 @@
 
 /obj/item/grenade/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
+		var/new_time = null
 		switch(det_time)
 			if(1)
-				det_time = 1 SECOND
-				to_chat(user, SPAN_NOTICE("You set \the [src] for 1 second detonation time."))
+				new_time = 1 SECOND
 			if(1 SECOND)
-				det_time = 3 SECONDS
-				to_chat(user, SPAN_NOTICE("You set \the [src] for 3 second detonation time."))
+				new_time = 3 SECONDS
 			if(3 SECONDS)
-				det_time = 5 SECONDS
-				to_chat(user, SPAN_NOTICE("You set \the [src] for 5 second detonation time."))
+				new_time = 5 SECONDS
 			if(5 SECONDS)
-				det_time = 1
-				to_chat(user, SPAN_NOTICE("You set \the [src] for instant detonation."))
-		add_fingerprint(user)
+				new_time = 1
+		if(isnull(new_time)) // Not every grenade's time can be changed.
+			return TRUE
+
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("You set \the [src] for [new_time == 1 ? "instant detonation" : "[new_time / (1 SECOND)] second detonation time"].")))
+			det_time = new_time
+			add_fingerprint(user)
 		return TRUE
 
 	return ..()

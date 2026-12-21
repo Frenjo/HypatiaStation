@@ -26,9 +26,11 @@
 		state = 0 //fine
 
 /obj/item/stack/tile/light/attack_tool(obj/item/tool, mob/user)
-	if(iscrowbar(tool) && use(1))
-		new /obj/item/stack/sheet/steel(user.loc)
-		new /obj/item/stack/light_w(user.loc)
+	if(iscrowbar(tool))
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(tool, user, src) && use(1))
+			new /obj/item/stack/sheet/steel(user.loc)
+			new /obj/item/stack/light_w(user.loc)
 		return TRUE
 
 	return ..()

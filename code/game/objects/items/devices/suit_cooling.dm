@@ -135,12 +135,10 @@
 
 /obj/item/suit_cooling_unit/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		cover_open = !cover_open
-		if(cover_open)
-			to_chat(user, SPAN_NOTICE("You unscrew the panel."))
-		else
-			to_chat(user, SPAN_NOTICE("You screw the panel into place."))
-		updateicon()
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("You [cover_open ? "screw the panel into place" : "unscrew the panel"].")))
+			cover_open = !cover_open
+			updateicon()
 		return TRUE
 
 	return ..()

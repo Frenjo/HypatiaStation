@@ -35,8 +35,8 @@
 		if(salvage_num <= 0)
 			to_chat(user, SPAN_WARNING("You don't see anything that can be cut with \the [tool]."))
 			return TRUE
-		var/obj/item/welding_torch/welder = tool
-		if(!isemptylist(welder_salvage) && welder.remove_fuel(0, user))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!isemptylist(welder_salvage) && welder.do_job(tool, user, src))
 			var/type = prob(70) ? pick(welder_salvage) : null
 			if(isnotnull(type))
 				var/N = new type(GET_TURF(user))
@@ -56,7 +56,8 @@
 		if(salvage_num <= 0)
 			to_chat(user, SPAN_WARNING("You don't see anything that can be cut with \the [tool]."))
 			return TRUE
-		if(!isemptylist(wirecutters_salvage))
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!isemptylist(wirecutters_salvage) && wirecutters.do_job(tool, user, src))
 			var/type = prob(70) ? pick(wirecutters_salvage) : null
 			if(isnotnull(type))
 				var/N = new type(GET_TURF(user))
@@ -71,8 +72,9 @@
 
 	if(iscrowbar(tool))
 		if(!isemptylist(crowbar_salvage))
+			var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 			var/obj/S = pick(crowbar_salvage)
-			if(isnotnull(S))
+			if(isnotnull(S) && crowbar.do_job(tool, user, src))
 				S.forceMove(GET_TURF(user))
 				crowbar_salvage.Remove(S)
 				user.visible_message(

@@ -112,13 +112,15 @@
 
 /obj/structure/reagent_dispenser/fueltank/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		user.visible_message(
-			"[user] wrenches [src]'s faucet [modded ? "closed" : "open"].",
-			"You wrench [src]'s faucet [modded ? "closed" : "open"]."
-		)
-		modded = !modded
-		if(modded)
-			leak_fuel(amount_per_transfer_from_this)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src,
+			message = "You wrench [src]'s faucet [modded ? "closed" : "open"].",
+			others_message = "[user] wrenches [src]'s faucet [modded ? "closed" : "open"]."
+		))
+			modded = !modded
+			if(modded)
+				leak_fuel(amount_per_transfer_from_this)
 		return TRUE
 
 	return ..()

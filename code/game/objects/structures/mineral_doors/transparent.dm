@@ -12,8 +12,8 @@
 
 /obj/structure/mineral_door/transparent/plasma/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
-		var/obj/item/welding_torch/WT = tool
-		if(WT.remove_fuel(0, user))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src))
 			TemperatureAct(100)
 			return TRUE
 

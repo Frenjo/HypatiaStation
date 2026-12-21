@@ -8,16 +8,15 @@
 
 /turf/open/floor/plating/metal/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))
-		var/obj/item/welding_torch/welder = tool
-		if(welder.isOn())
-			if(broken || burnt)
-				if(welder.remove_fuel(0, user))
-					to_chat(user, SPAN_WARNING("You fix some dents on the broken plating."))
-					playsound(src, 'sound/items/Welder.ogg', 80, 1)
-					icon_state = "plating"
-					burnt = 0
-					broken = 0
+		if(!broken && !burnt)
+			return TRUE
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, message = SPAN_WARNING("You fix some dents on the broken plating."), volume = 80))
+			icon_state = "plating"
+			burnt = 0
+			broken = 0
 		return TRUE
+
 	return ..()
 
 /turf/open/floor/plating/metal/break_tile()

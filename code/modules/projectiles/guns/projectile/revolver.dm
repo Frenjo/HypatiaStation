@@ -24,13 +24,14 @@
 
 /obj/item/gun/projectile/detective/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		switch(calibre)
 			if("38")
-				to_chat(user, SPAN_NOTICE("You begin to reinforce the barrel of [src]."))
 				if(length(loaded))
+					to_chat(user, SPAN_NOTICE("You begin to reinforce the barrel of [src]."))
 					go_off(user)
 					return TRUE
-				if(!do_after(user, 3 SECONDS))
+				if(!screwdriver.do_job(tool, user, src, 3 SECONDS, SPAN_NOTICE("You begin to reinforce the barrel of [src].")) || calibre != "38")
 					return TRUE
 				if(length(loaded))
 					to_chat(user, SPAN_NOTICE("You can't modify it!"))
@@ -40,11 +41,11 @@
 				to_chat(user, SPAN_WARNING("You reinforce the barrel of \the [src]! Now it will fire .357 rounds."))
 
 			if("357")
-				to_chat(user, SPAN_NOTICE("You begin to revert the modifications to \the [src]."))
 				if(length(loaded))
+					to_chat(user, SPAN_NOTICE("You begin to revert the modifications to \the [src]."))
 					go_off(user)
 					return TRUE
-				if(!do_after(user, 3 SECONDS))
+				if(!screwdriver.do_job(tool, user, src, 3 SECONDS, SPAN_NOTICE("You begin to revert the modifications to \the [src].")) || calibre != "357")
 					return TRUE
 				if(length(loaded))
 					to_chat(user, SPAN_NOTICE("You can't modify it!"))

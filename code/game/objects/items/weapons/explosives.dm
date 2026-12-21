@@ -22,12 +22,14 @@
 
 /obj/item/plastique/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		open_panel = !open_panel
-		user.visible_message(
-			SPAN_NOTICE("[user] [open_panel ? "open" : "close"]s the wire panel on \the [src]."),
-			SPAN_NOTICE("You [open_panel ? "open" : "close"] the wire panel on \the [src]."),
-			SPAN_INFO("You hear someone using a screwdriver.")
-		)
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [open_panel ? "close" : "open"] the wire panel on \the [src]."),
+			others_message = SPAN_NOTICE("[user] [open_panel ? "close" : "open"]s the wire panel on \the [src]."),
+			heard_message = SPAN_INFO("You hear someone using a screwdriver.")
+		))
+			open_panel = !open_panel
 		return TRUE
 
 	if(iswirecutter(tool) || ismultitool(tool) || istype(tool, /obj/item/assembly/signaler))

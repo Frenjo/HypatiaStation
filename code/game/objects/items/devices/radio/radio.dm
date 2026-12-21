@@ -661,13 +661,11 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 
 /obj/item/radio/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		b_stat = !b_stat
-		if(b_stat)
-			to_chat(user, SPAN_NOTICE("The radio can now be attached and modified!"))
-		else
-			to_chat(user, SPAN_NOTICE("The radio can no longer be modified or attached!"))
-		add_fingerprint(user)
-		updateDialog()
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("The radio can [b_stat ? "no longer be modified or attached" : "now be attached and modified"]!")))
+			b_stat = !b_stat
+			add_fingerprint(user)
+			updateDialog()
 		return TRUE
 
 	return ..()
@@ -689,21 +687,24 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 
 /obj/item/radio/borg/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		if(isnotnull(keyslot))
+		if(isnull(keyslot))
+			to_chat(user, SPAN_WARNING("This radio doesn't have any encryption keys!"))
+			return TRUE
+
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("You pop out the encryption key from the radio!")))
 			for(var/ch_name in channels)
 				unregister_radio(src, GLOBL.radio_channels[ch_name])
 				secure_radio_connections[ch_name] = null
-
+			
 			var/turf/T = GET_TURF(user)
 			if(isnotnull(T))
 				keyslot.forceMove(T)
 				keyslot = null
-
+			
 			recalculateChannels()
-			to_chat(user, SPAN_NOTICE("You pop out the encryption key from the radio!"))
-		else
-			to_chat(user, SPAN_WARNING("This radio doesn't have any encryption keys!"))
 		return TRUE
+
 	return ..()
 
 /obj/item/radio/borg/attack_by(obj/item/I, mob/user)

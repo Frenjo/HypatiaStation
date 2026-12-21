@@ -326,9 +326,8 @@
 
 /obj/structure/table/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		to_chat(user, SPAN_INFO("Now disassembling \the [src]..."))
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-		if(do_after(user, 5 SECONDS))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, 5 SECONDS, SPAN_INFO("Now disassembling \the [src]...")))
 			qdel(src)
 		return TRUE
 	return ..()

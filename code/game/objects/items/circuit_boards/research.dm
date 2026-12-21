@@ -16,19 +16,21 @@
 
 /obj/item/circuitboard/rdconsole/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		user.visible_message(
-			SPAN_NOTICE("[user] adjusts the jumper on \the [src]'s access protocol pins."),
-			SPAN_NOTICE("You adjust the jumper on the access protocol pins."),
-			SPAN_INFO("You hear someone using a screwdriver.")
-		)
-		if(ispath(build_path, /obj/machinery/computer/rdconsole/core))
-			name = "circuit board (robotics R&D console)"
-			build_path = /obj/machinery/computer/rdconsole/robotics
-			to_chat(user, SPAN_NOTICE("Access protocols set to robotics."))
-		else
-			name = "circuit board (core R&D console)"
-			build_path = /obj/machinery/computer/rdconsole/core
-			to_chat(user, SPAN_NOTICE("Access protocols defaulted."))
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You adjust the jumper on the access protocol pins."),
+			others_message = SPAN_NOTICE("[user] adjusts the jumper on \the [src]'s access protocol pins."),
+			heard_message = SPAN_INFO("You hear someone using a screwdriver.")
+		))
+			if(ispath(build_path, /obj/machinery/computer/rdconsole/core))
+				name = "circuit board (robotics R&D console)"
+				build_path = /obj/machinery/computer/rdconsole/robotics
+				to_chat(user, SPAN_NOTICE("Access protocols set to robotics."))
+			else
+				name = "circuit board (core R&D console)"
+				build_path = /obj/machinery/computer/rdconsole/core
+				to_chat(user, SPAN_NOTICE("Access protocols defaulted."))
 		return TRUE
 
 	return ..()

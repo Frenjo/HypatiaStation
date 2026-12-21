@@ -24,6 +24,10 @@
 
 /turf/open/floor/attack_tool(obj/item/tool, mob/user)
 	if(iscrowbar(tool))
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!crowbar.do_job(tool, user, src, volume = 80))
+			return TRUE
+
 		if(broken || burnt)
 			to_chat(user, SPAN_WARNING("You remove the broken plating."))
 		else
@@ -37,7 +41,6 @@
 				to_chat(user, SPAN_WARNING("You remove \the [I]."))
 
 		make_plating()
-		playsound(src, 'sound/items/Crowbar.ogg', 80, 1)
 		return TRUE
 
 	if(iscable(tool))

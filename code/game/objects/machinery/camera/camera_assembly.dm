@@ -30,26 +30,26 @@
 		if(0)
 			// State 0
 			if(iswrench(tool) && isturf(loc))
-				to_chat(user, SPAN_NOTICE("You wrench the assembly into place."))
-				playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-				anchored = TRUE
-				state = 1
-				update_icon()
-				auto_turn()
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = SPAN_NOTICE("You wrench the assembly into place.")))
+					anchored = TRUE
+					state = 1
+					update_icon()
+					auto_turn()
 				return TRUE
 
 		if(1)
 			// State 1
 			if(iswrench(tool))
-				to_chat(user, SPAN_NOTICE("You unwrench the assembly from its place."))
-				playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-				anchored = FALSE
-				update_icon()
-				state = 0
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(tool, user, src, message = SPAN_NOTICE("You unwrench the assembly from its place.")))
+					anchored = FALSE
+					update_icon()
+					state = 0
 				return TRUE
 
 			if(iswelder(tool))
-				if(weld(tool, user))
+				if(weld(tool, user) && state == 1)
 					to_chat(user, SPAN_NOTICE("You weld the assembly securely into place."))
 					anchored = TRUE
 					state = 2
@@ -58,31 +58,32 @@
 		if(2)
 			// State 2
 			if(iswelder(tool))
-				if(weld(tool, user))
+				if(weld(tool, user) && state == 2)
 					to_chat(user, SPAN_NOTICE("You unweld the assembly from its place."))
 					state = 1
 					anchored = TRUE
 				return TRUE
 
 			if(iscable(tool))
-				var/obj/item/stack/cable_coil/coil = tool
-				if(coil.use(2))
-					to_chat(user, SPAN_NOTICE("You add wires to the assembly."))
-					playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
+				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(cable.do_job(tool, user, src, message = SPAN_NOTICE("You add wires to the assembly."), amount = 2) && cable.use_up(tool, 2))
 					state = 3
 				return TRUE
 
 		if(3)
 			// State 3
 			if(iswirecutter(tool))
-				new /obj/item/stack/cable_coil(GET_TURF(src), 2)
-				playsound(src, 'sound/items/Wirecutter.ogg', 50, 1)
-				to_chat(user, SPAN_NOTICE("You cut the wires from the circuits."))
-				state = 2
+				var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wirecutters.do_job(tool, user, src, message = SPAN_NOTICE("You cut the wires from the circuits.")))
+					new /obj/item/stack/cable_coil(GET_TURF(src), 2)
+					state = 2
 				return TRUE
 
 			if(isscrewdriver(tool))
-				playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(!screwdriver.do_job(tool, user, src))
+					return TRUE
+
 				var/input = strip_html(input(user, "Which networks would you like to connect this camera to? Seperate networks with a comma. No Spaces!\nFor example: SS13,Security,Secret.", "Set Network", "SS13"))
 				if(isnull(input))
 					to_chat(user, SPAN_WARNING("No input found please hang up and try your call again."))
@@ -95,6 +96,8 @@
 
 				var/temptag = "[GET_AREA(src)] ([rand(1, 999)])"
 				input = strip_html(input(user, "How would you like to name the camera?", "Set Camera Name", temptag))
+				if(state != 3) // Somebody else might have finished or taken it apart in the meantime.
+					return TRUE
 
 				state = 4
 				var/obj/machinery/camera/C = new /obj/machinery/camera(loc)
@@ -124,10 +127,10 @@
 	if(iscrowbar(tool) && length(upgrades))
 		var/obj/U = locate(/obj) in upgrades
 		if(isnotnull(U))
-			to_chat(user, SPAN_NOTICE("You unattach an upgrade from the assembly."))
-			playsound(src, 'sound/items/Crowbar.ogg', 50, 1)
-			U.forceMove(GET_TURF(src))
-			upgrades.Remove(U)
+			var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			if(crowbar.do_job(tool, user, src, message = SPAN_NOTICE("You unattach an upgrade from the assembly.")))
+				U.forceMove(GET_TURF(src))
+				upgrades.Remove(U)
 		else
 			to_chat(user, SPAN_WARNING("There are no upgrades to unattach."))
 		return TRUE
@@ -154,24 +157,16 @@
 	if(!anchored)
 		..()
 
-/obj/item/camera_assembly/proc/weld(obj/item/welding_torch/welder, mob/user)
+/obj/item/camera_assembly/proc/weld(obj/item/tool, mob/user)
 	if(busy)
 		return FALSE
-	if(!welder.isOn())
-		return FALSE
 
-	user.visible_message(
-		SPAN_NOTICE("[user] starts to weld \the [src]..."),
-		SPAN_NOTICE("You start to weld \the [src]..."),
-		SPAN_WARNING("You hear welding.")
+	busy = TRUE
+	var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	. = welder.do_job(
+		tool, user, src, 2 SECONDS,
+		message = SPAN_NOTICE("You start to weld \the [src]..."),
+		others_message = SPAN_NOTICE("[user] starts to weld \the [src]..."),
+		heard_message = SPAN_WARNING("You hear welding.")
 	)
-	playsound(src, 'sound/items/Welder.ogg', 50, 1)
-	welder.eyecheck(user)
-	busy = 1
-	if(do_after(user, 20))
-		busy = 0
-		if(!welder.isOn())
-			return FALSE
-		return TRUE
-	busy = 0
-	return FALSE
+	busy = FALSE

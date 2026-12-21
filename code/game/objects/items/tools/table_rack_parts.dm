@@ -17,8 +17,10 @@
 
 /obj/item/table_parts/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		new /obj/item/stack/sheet/steel(user.loc)
-		qdel(src)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			new /obj/item/stack/sheet/steel(user.loc)
+			qdel(src)
 		return TRUE
 
 	return ..()
@@ -47,9 +49,11 @@
 
 /obj/item/table_parts/reinforced/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		new /obj/item/stack/sheet/steel(user.loc)
-		new /obj/item/stack/rods(user.loc)
-		qdel(src)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			new /obj/item/stack/sheet/steel(user.loc)
+			new /obj/item/stack/rods(user.loc)
+			qdel(src)
 		return TRUE
 
 	return ..()
@@ -65,8 +69,10 @@
 
 /obj/item/table_parts/wood/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		new /obj/item/stack/sheet/wood(user.loc)
-		qdel(src)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			new /obj/item/stack/sheet/wood(user.loc)
+			qdel(src)
 		return TRUE
 
 	return ..()
@@ -83,8 +89,10 @@
 
 /obj/item/rack_parts/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		new /obj/item/stack/sheet/steel(user.loc)
-		qdel(src)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			new /obj/item/stack/sheet/steel(user.loc)
+			qdel(src)
 		return TRUE
 
 	return ..()

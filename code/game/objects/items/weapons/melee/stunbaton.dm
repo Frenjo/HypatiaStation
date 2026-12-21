@@ -57,12 +57,13 @@
 
 /obj/item/melee/baton/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool) && isnotnull(bcell))
-		to_chat(user, SPAN_NOTICE("You remove \the [bcell] from \the [src]."))
-		bcell.forceMove(GET_TURF(src))
-		bcell.updateicon()
-		bcell = null
-		status = 0
-		update_icon()
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("You remove \the [bcell] from \the [src].")))
+			bcell.forceMove(GET_TURF(src))
+			bcell.updateicon()
+			bcell = null
+			status = 0
+			update_icon()
 		return TRUE
 
 	return ..()

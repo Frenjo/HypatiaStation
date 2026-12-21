@@ -212,22 +212,24 @@
 
 /obj/item/radio/headset/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		if(isnotnull(keyslot1) || isnotnull(keyslot2))
-			to_chat(user, SPAN_NOTICE("You pop the encryption keys out of the headset!"))
+		if(isnull(keyslot1) && isnull(keyslot2))
+			to_chat(user, SPAN_WARNING("This headset doesn't have any encryption keys! How useless..."))
+			return TRUE
+
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("You pop the encryption keys out of the headset!")))
 			for(var/ch_name in channels)
 				unregister_radio(src, GLOBL.radio_channels[ch_name])
 				secure_radio_connections[ch_name] = null
-
+			
 			if(isnotnull(keyslot1))
 				keyslot1.forceMove(GET_TURF(user))
 				keyslot1 = null
 			if(isnotnull(keyslot2))
 				keyslot2.forceMove(GET_TURF(user))
 				keyslot2 = null
-
+			
 			recalculateChannels()
-		else
-			to_chat(user, SPAN_WARNING("This headset doesn't have any encryption keys! How useless..."))
 		return TRUE
 
 	return ..()

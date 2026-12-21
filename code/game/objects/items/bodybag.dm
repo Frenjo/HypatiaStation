@@ -44,10 +44,11 @@
 
 /obj/structure/closet/body_bag/attack_tool(obj/item/tool, mob/user)
 	if(iswirecutter(tool) && name != initial(name))
-		GET_COMPONENT(tag, /datum/component/renameable)
-		tag.remove_label()
-		name = initial(name) // This also removes anything added by a hand labeler.
-		to_chat(user, SPAN_NOTICE("You cut the tag off \the [src]."))
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(tool, user, src, message = SPAN_NOTICE("You cut the tag off \the [src].")))
+			GET_COMPONENT(tag, /datum/component/renameable)
+			tag.remove_label()
+			name = initial(name) // This also removes anything added by a hand labeler.
 		return TRUE
 
 	return ..()
