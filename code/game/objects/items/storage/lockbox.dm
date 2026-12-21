@@ -15,43 +15,51 @@
 	var/icon_closed = "lockbox"
 	var/icon_broken = "lockbox+b"
 
-/obj/item/lockbox/attackby(obj/item/W, mob/user)
-	if (istype(W, /obj/item/card/id))
+/obj/item/lockbox/attack_emag(obj/item/card/emag/emag, mob/user, uses)
+	if(broken)
+		return FALSE
+
+	break_open()
+	for(var/mob/O in viewers(user, 3))
+		O.show_message("\blue The locker has been broken by [user] with an electromagnetic card!", 1, "You hear a faint electrical spark.", 2)
+	return TRUE
+
+/obj/item/lockbox/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card/id))
 		if(broken)
 			to_chat(user, SPAN_WARNING("It appears to be broken."))
-			return
-		if(allowed(user))
+		else if(allowed(user))
 			locked = !locked
-			if(locked)
-				icon_state = icon_locked
-				to_chat(user, SPAN_WARNING("You lock the [name]!"))
-				return
-			else
-				icon_state = icon_closed
-				to_chat(user, SPAN_WARNING("You unlock the [name]!"))
-				return
+			icon_state = locked ? icon_locked : icon_closed
+			update_icon()
+			to_chat(user, SPAN_WARNING("You [locked ? "lock" : "unlock"] \the [src]!"))
 		else
 			FEEDBACK_ACCESS_DENIED(user)
-	else if((istype(W, /obj/item/card/emag)||istype(W, /obj/item/melee/energy/blade)) && !broken)
-		broken = 1
-		locked = 0
-		desc = "It appears to be broken."
-		icon_state = icon_broken
-		if(istype(W, /obj/item/melee/energy/blade))
-			make_sparks(5, FALSE, loc)
-			playsound(src, 'sound/weapons/melee/blade1.ogg', 50, 1)
-			playsound(src, "sparks", 50, 1)
-			for(var/mob/O in viewers(user, 3))
-				O.show_message("\blue The locker has been sliced open by [user] with an energy blade!", 1, "\red You hear metal being sliced and sparks flying.", 2)
-		else
-			for(var/mob/O in viewers(user, 3))
-				O.show_message("\blue The locker has been broken by [user] with an electromagnetic card!", 1, "You hear a faint electrical spark.", 2)
+			if(!locked) // It can still be put inside.
+				return ..()
+		return TRUE
 
-	if(!locked)
-		..()
-	else
+	if(istype(I, /obj/item/melee/energy/blade) && !broken)
+		break_open()
+		make_sparks(5, FALSE, loc)
+		playsound(src, 'sound/weapons/melee/blade1.ogg', 50, 1)
+		playsound(src, "sparks", 50, 1)
+		for(var/mob/O in viewers(user, 3))
+			O.show_message("\blue The locker has been sliced open by [user] with an energy blade!", 1, "\red You hear metal being sliced and sparks flying.", 2)
+		return TRUE
+
+	if(locked && !I.storage?.use_to_pickup) // Bags can still pick this up while it's locked.
 		to_chat(user, SPAN_WARNING("It's locked!"))
-	return
+		return TRUE
+
+	return ..()
+
+/obj/item/lockbox/proc/break_open()
+	broken = 1
+	locked = 0
+	desc = "It appears to be broken."
+	icon_state = icon_broken
+	update_icon()
 
 // Mindshield implants
 /obj/item/lockbox/mindshield

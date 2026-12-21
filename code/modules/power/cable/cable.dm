@@ -528,33 +528,35 @@ By design, d1 is the smallest direction and d2 is the highest
 // Items usable on a cable coil:
 //	- Wirecutters: cut them duh!
 //	- Cable coil: merge cables
-/obj/item/stack/cable_coil/attackby(obj/item/W, mob/user)
-	if(iswirecutter(W) && src.amount > 1)
-		src.amount--
-		new/obj/item/stack/cable_coil(user.loc, 1, item_color)
-		to_chat(user, SPAN_NOTICE("You cut a piece off the cable coil."))
-		src.update_icon()
-		return
+/obj/item/stack/cable_coil/attack_tool(obj/item/tool, mob/user)
+	if(iswirecutter(tool) && amount > 1)
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(tool, user, src, message = SPAN_NOTICE("You cut a piece off the cable coil.")) && amount > 1)
+			use(1)
+			new /obj/item/stack/cable_coil(user.loc, 1, item_color)
+		return TRUE
 
-	else if(iscable(W))
-		var/obj/item/stack/cable_coil/C = W
+	return ..()
 
-		if(C.amount >= MAXCOIL)
-			to_chat(user, SPAN_NOTICE("The coil is too long, you cannot add any more cable to it."))
-			return
+/obj/item/stack/cable_coil/attack_by(obj/item/I, mob/user)
+	if(!iscable(I))
+		return ..()
 
-		if(C.amount + src.amount <= MAXCOIL)
-			to_chat(user, SPAN_NOTICE("You join the cable coils together."))
-			C.add(src.amount) // give it cable
-			src.use(src.amount) // make sure this one cleans up right
-		else
-			var/amt = MAXCOIL - C.amount
-			to_chat(user, SPAN_NOTICE("You transfer [amt] length\s of cable from one coil to the other."))
-			C.add(amt)
-			src.use(amt)
+	var/obj/item/stack/cable_coil/C = I
+	if(C.amount >= MAXCOIL)
+		to_chat(user, SPAN_NOTICE("The coil is too long, you cannot add any more cable to it."))
+		return TRUE
 
-		return
-	..()
+	if(C.amount + amount <= MAXCOIL)
+		to_chat(user, SPAN_NOTICE("You join the cable coils together."))
+		C.add(amount) // give it cable
+		use(amount) // make sure this one cleans up right
+	else
+		var/amt = MAXCOIL - C.amount
+		to_chat(user, SPAN_NOTICE("You transfer [amt] length\s of cable from one coil to the other."))
+		C.add(amt)
+		use(amt)
+	return TRUE
 
 /obj/item/stack/cable_coil/attack_hand(mob/user)
 	if(user.get_inactive_hand() == src)

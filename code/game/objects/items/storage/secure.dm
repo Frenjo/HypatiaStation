@@ -37,51 +37,64 @@
 /obj/item/secure_storage/attack_paw(mob/user)
 	return attack_hand(user)
 
-/obj/item/secure_storage/attackby(obj/item/W, mob/user)
-	if(locked)
-		if((istype(W, /obj/item/card/emag)||istype(W, /obj/item/melee/energy/blade)) && (!emagged))
-			emagged = 1
-			add_overlay(icon_sparking)
-			sleep(6)
-			cut_overlays()
-			add_overlay(icon_locking)
-			locked = 0
-			if(istype(W, /obj/item/melee/energy/blade))
-				make_sparks(5, FALSE, loc)
-				playsound(src, 'sound/weapons/melee/blade1.ogg', 50, 1)
-				playsound(src, "sparks", 50, 1)
-				to_chat(user, SPAN_WARNING("You slice through the lock on \the [src]."))
-			else
-				to_chat(user, SPAN_WARNING("You short out the lock on \the [src]."))
-			return
+/obj/item/secure_storage/attack_emag(obj/item/card/emag/emag, mob/user, uses)
+	if(!locked || emagged)
+		return FALSE
 
-		if(isscrewdriver(W))
-			if(do_after(user, 20))
-				open = !open
-				to_chat(user, SPAN_INFO("You [open ? "open" : "close"] the service panel."))
-			return
-		if(ismultitool(W) && open == 1 && !l_hacking)
-			user.show_message("\red Now attempting to reset internal memory, please hold.", 1)
-			l_hacking = 1
-			if (do_after(usr, 100))
-				if (prob(40))
-					l_setshort = 1
-					l_set = 0
-					user.show_message("\red Internal memory reset.  Please give it a few seconds to reinitialize.", 1)
-					sleep(80)
-					l_setshort = 0
-					l_hacking = 0
-				else
-					user.show_message("\red Unable to reset internal memory.", 1)
-					l_hacking = 0
-			else	l_hacking = 0
-			return
-		//At this point you have exhausted all the special things to do when locked
-		// ... but it's still locked.
-		return
+	break_lock()
+	to_chat(user, SPAN_WARNING("You short out the lock on \the [src]."))
+	return TRUE
 
-	// -> storage/attackby() what with handle insertion, etc
-	..()
+/obj/item/secure_storage/attack_tool(obj/item/tool, mob/user)
+	if(!locked)
+		return ..()
+
+	if(isscrewdriver(tool))
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, 2 SECONDS) && locked)
+			open = !open
+			to_chat(user, SPAN_INFO("You [open ? "open" : "close"] the service panel."))
+		return TRUE
+
+	if(ismultitool(tool) && open && !l_hacking)
+		l_hacking = 1
+		var/decl/tool/multitool/multitool = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(multitool.do_job(tool, user, src, 10 SECONDS, SPAN_WARNING("Now attempting to reset internal memory, please hold.")) && prob(40))
+			l_setshort = 1
+			l_set = 0
+			to_chat(user, SPAN_WARNING("Internal memory reset. Please give it a few seconds to reinitialise."))
+			sleep(8 SECONDS)
+			l_setshort = 0
+		else
+			to_chat(user, SPAN_WARNING("Unable to reset internal memory."))
+		l_hacking = 0
+		return TRUE
+
+	return ..()
+
+/obj/item/secure_storage/attack_by(obj/item/I, mob/user)
+	if(!locked || I.storage?.use_to_pickup) // -> storage/attackby() what with handle insertion, etc
+		return ..()
+
+	if(istype(I, /obj/item/melee/energy/blade) && !emagged)
+		break_lock()
+		make_sparks(5, FALSE, loc)
+		playsound(src, 'sound/weapons/melee/blade1.ogg', 50, 1)
+		playsound(src, "sparks", 50, 1)
+		to_chat(user, SPAN_WARNING("You slice through the lock on \the [src]."))
+		return TRUE
+
+	//At this point you have exhausted all the special things to do when locked
+	// ... but it's still locked.
+	return TRUE
+
+/obj/item/secure_storage/proc/break_lock()
+	emagged = 1
+	add_overlay(icon_sparking)
+	sleep(6)
+	cut_overlays()
+	add_overlay(icon_locking)
+	locked = 0
 
 /obj/item/secure_storage/MouseDrop(over_object, src_location, over_location)
 	if (locked)
