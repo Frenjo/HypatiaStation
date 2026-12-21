@@ -7,21 +7,21 @@
 
 /decl/surgery_step/generic/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(isslime(target))
-		return 0
+		return FALSE
 	if(target_zone == "eyes")	//there are specific steps for eye surgery
-		return 0
+		return FALSE
 	if(!hasorgans(target))
-		return 0
+		return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	if(affected == null)
-		return 0
+		return FALSE
 	if(affected.status & ORGAN_DESTROYED)
-		return 0
+		return FALSE
 	if(target_zone == "head" && isnotnull(target.species) && HAS_SPECIES_FLAGS(target.species, SPECIES_FLAG_IS_SYNTHETIC))
-		return 1
+		return TRUE
 	if(affected.status & ORGAN_ROBOT)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 
 /decl/surgery_step/generic/cut_with_laser
@@ -130,7 +130,7 @@
 
 /decl/surgery_step/generic/cut_open/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(isslime(target))
-		return 0
+		return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.open == 0 && target_zone != "mouth"
 
@@ -167,7 +167,7 @@
 /decl/surgery_step/generic/clamp_bleeders
 	allowed_tools = list(
 		/obj/item/hemostat = 100,
-		/obj/item/stack/cable_coil = 75,
+		/decl/tool/cable_coil = 75,
 		/obj/item/assembly/mousetrap = 20
 	)
 
@@ -208,7 +208,7 @@
 /decl/surgery_step/generic/retract_skin
 	allowed_tools = list(
 		/obj/item/retractor = 100,
-		/obj/item/crowbar = 75,
+		/decl/tool/crowbar = 75,
 		/obj/item/kitchen/utensil/fork = 50
 	)
 
@@ -265,7 +265,7 @@
 		/obj/item/cautery = 100,
 		/obj/item/clothing/mask/cigarette = 75,
 		/obj/item/lighter = 50,
-		/obj/item/welding_torch = 25
+		/decl/tool/welder = 25
 	)
 
 	min_duration = 70
@@ -314,14 +314,14 @@
 
 /decl/surgery_step/generic/cut_limb/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(target_zone == "eyes")	//there are specific steps for eye surgery
-		return 0
+		return FALSE
 	if(!hasorgans(target))
-		return 0
+		return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	if(affected == null)
-		return 0
+		return FALSE
 	if(affected.status & ORGAN_DESTROYED)
-		return 0
+		return FALSE
 	return target_zone != "chest" && target_zone != "groin" && target_zone != "head"
 
 /decl/surgery_step/generic/cut_limb/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)

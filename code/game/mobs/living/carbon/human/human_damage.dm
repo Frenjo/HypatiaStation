@@ -276,7 +276,7 @@ This function restores all organs.
 			UpdateDamageIcon()
 			BITSET(hud_updateflag, HEALTH_HUD)
 	else
-		return 0
+		return FALSE
 	return
 
 /mob/living/carbon/human/proc/get_organ(zone)
@@ -292,10 +292,10 @@ This function restores all organs.
 	//visible_message("Hit debug. [damage] | [damagetype] | [def_zone] | [blocked] | [sharp] | [used_weapon]")
 	if((damagetype != BRUTE) && (damagetype != BURN))
 		..(damage, damagetype, def_zone, blocked)
-		return 1
+		return TRUE
 
 	if(blocked >= 2)
-		return 0
+		return FALSE
 
 	var/datum/organ/external/organ = null
 	if(isorgan(def_zone))
@@ -305,7 +305,7 @@ This function restores all organs.
 			def_zone = ran_zone(def_zone)
 		organ = get_organ(check_zone(def_zone))
 	if(!organ)
-		return 0
+		return FALSE
 
 	if(blocked)
 		damage = (damage / (blocked + 1))
@@ -356,4 +356,4 @@ This function restores all organs.
 			organ.implants += W
 			visible_message(SPAN_DANGER("\The [W] sticks in the wound!"))
 			embedded_flag = 1
-	return 1
+	return TRUE

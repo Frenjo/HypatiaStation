@@ -67,7 +67,7 @@
 
 	bleed_timer += damage
 
-// returns 1 if there's a next stage, 0 otherwise
+// returns TRUE if there's a next stage, FALSE otherwise
 /datum/wound/proc/init_stage(initial_damage)
 	current_stage = length(stages)
 
@@ -82,10 +82,10 @@
 	return src.damage / src.amount
 
 // checks whether the wound has been appropriately treated
-// always returns 1 for wounds that are too minor to need treatment
+// always returns TRUE for wounds that are too minor to need treatment
 /datum/wound/proc/is_treated()
 	if(src.wound_damage() <= autoheal_cutoff)
-		return 1
+		return TRUE
 
 	if(damage_type == BRUISE || damage_type == CUT)
 		return bandaged
@@ -95,23 +95,23 @@
 // Checks whether other other can be merged into src.
 /datum/wound/proc/can_merge(datum/wound/other)
 	if(other.type != src.type)
-		return 0
+		return FALSE
 	if(other.current_stage != src.current_stage)
-		return 0
+		return FALSE
 	if(other.damage_type != src.damage_type)
-		return 0
+		return FALSE
 	if(!(other.is_treated()) != !(src.is_treated()))
-		return 0
+		return FALSE
 	if(!(other.bandaged) != !(src.bandaged))
-		return 0
+		return FALSE
 	if(!(other.clamped) != !(src.clamped))
-		return 0
+		return FALSE
 	if(!(other.salved) != !(src.salved))
-		return 0
+		return FALSE
 	if(!(other.disinfected) != !(src.disinfected))
-		return 0
+		return FALSE
 	//if (other.germ_level != src.germ_level) return 0
-	return 1
+	return TRUE
 
 /datum/wound/proc/merge_wound(datum/wound/other)
 	src.damage += other.damage
@@ -124,9 +124,9 @@
 // untreated cuts (and bleeding bruises) and burns are possibly infectable, chance higher if wound is bigger
 /datum/wound/proc/infection_check()
 	if(is_treated() && damage < 10)
-		return 0
+		return FALSE
 	if(disinfected)
-		return 0
+		return FALSE
 	var/dam_coef = round(damage/10)
 	switch (damage_type)
 		if(BRUISE)
@@ -136,7 +136,7 @@
 		if(CUT)
 			return prob(dam_coef * 20)
 
-	return 0
+	return FALSE
 	
 // heal the given amount of damage, and if the given amount of damage was more
 // than what needed to be healed, return how much heal was left
@@ -173,19 +173,19 @@
 // this will prevent large amounts of damage being trapped in less severe wound types
 /datum/wound/proc/can_worsen(damage_type, damage)
 	if(src.damage_type != damage_type)
-		return 0	//incompatible damage types
+		return FALSE	//incompatible damage types
 
 	if(src.amount > 1)
-		return 0
+		return FALSE
 
 	//with 1.5*, a shallow cut will be able to carry at most 30 damage,
 	//37.5 for a deep cut
 	//52.5 for a flesh wound, etc.
 	var/max_wound_damage = 1.5 * src.damage_list[1]
 	if(src.damage + damage > max_wound_damage)
-		return 0
+		return FALSE
 
-	return 1
+	return TRUE
 
 /datum/wound/proc/bleeding()
 	// internal wounds don't bleed in the sense of this function

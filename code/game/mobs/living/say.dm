@@ -75,7 +75,7 @@ GLOBAL_GLOBL_ALIST_INIT(department_radio_keys, alist(
 		if(!istype(dongle))
 			return
 		if(dongle.translate_binary)
-			return 1
+			return TRUE
 
 /mob/living/say(message, decl/language/speaking = null, verbage = "says", alt_name = "", italics = 0, message_range = world.view, list/used_radios = list())
 	if(stat)

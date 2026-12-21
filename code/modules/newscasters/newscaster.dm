@@ -621,7 +621,7 @@
 			updateUsrDialog()
 
 
-/obj/machinery/newscaster/attackby(obj/item/I, mob/user)
+/obj/machinery/newscaster/attack_weapon(obj/item/W, mob/user)
 /*	if (istype(I, /obj/item/card/id) || istype(I, /obj/item/pda) ) //Name verification for channels or messages
 		if(screen == 4 || screen == 5)
 			if( istype(I, /obj/item/pda) )
@@ -634,30 +634,27 @@
 				scanned_user = text("[T.registered_name] ([T.assignment])")
 				screen=2*/  //Obsolete after autorecognition
 
+	. = ..()
+	if(!.)
+		return
+
 	if(isbroken)
 		playsound(src, 'sound/effects/glass/hit_on_shattered_glass.ogg', 100, 1)
-		for(var/mob/O in hearers(5, loc))
-			O.show_message("<EM>[user.name]</EM> further abuses the shattered [name].")
+		visible_message("<EM>[user]</EM> further abuses the shattered [name].")
+		return
+
+	if(W.force < 15)
+		playsound(src, 'sound/effects/glass/glass_hit.ogg', 100, 1)
+		visible_message("It has no visible effect.")
+		return
+
+	hitstaken++
+	if(hitstaken >= 3)
+		isbroken = 1
+		playsound(src, 'sound/effects/glass/glass_break3.ogg', 100, 1)
+		visible_message("[user] smashes \the [src]!")
 	else
-		if(isitem(I))
-			var/obj/item/W = I
-			if(W.force < 15)
-				for(var/mob/O in hearers(5, loc))
-					O.show_message("[user.name] hits the [name] with the [W.name] with no visible effect.")
-					playsound(src, 'sound/effects/glass/glass_hit.ogg', 100, 1)
-			else
-				hitstaken++
-				if(hitstaken == 3)
-					for(var/mob/O in hearers(5, loc))
-						O.show_message("[user.name] smashes the [name]!")
-					isbroken = 1
-					playsound(src, 'sound/effects/glass/glass_break3.ogg', 100, 1)
-				else
-					for(var/mob/O in hearers(5, loc))
-						O.show_message("[user.name] forcefully slams the [name] with the [I.name]!")
-					playsound(src, 'sound/effects/glass/glass_hit.ogg', 100, 1)
-		else
-			to_chat(user, SPAN_INFO("This does nothing."))
+		playsound(src, 'sound/effects/glass/glass_hit.ogg', 100, 1)
 	update_icon()
 
 /obj/machinery/newscaster/attack_ai(mob/user)

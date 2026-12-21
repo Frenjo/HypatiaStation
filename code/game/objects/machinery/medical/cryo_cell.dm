@@ -50,7 +50,7 @@
 	return 1
 
 /obj/machinery/atmospherics/unary/cryo_cell/allow_drop()
-	return 0
+	return FALSE
 
 /obj/machinery/atmospherics/unary/cryo_cell/relaymove(mob/user)
 	if(user.stat)
@@ -289,7 +289,7 @@
 //	M.metabslow = 1
 	add_fingerprint(usr)
 	update_icon()
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/unary/cryo_cell/verb/move_eject()
 	set category = null

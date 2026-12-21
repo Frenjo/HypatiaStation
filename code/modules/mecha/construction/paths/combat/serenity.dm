@@ -26,10 +26,10 @@
 		// 20
 		list(
 			"desc" = "The external carapace is wrenched.",
-			"key" = /obj/item/welding_torch,
+			"key" = /decl/tool/welder,
 			"icon_state" = "serenity19",
 			"message" = "welded external carapace",
-			"back_key" = /obj/item/wrench,
+			"back_key" = /decl/tool/wrench,
 			"back_message" = "unfastened external carapace"
 		)
 	)

@@ -25,6 +25,7 @@ GLOBAL_GLOBL_LIST_INIT(engineering_positions, list(
 GLOBAL_GLOBL_LIST_INIT(medical_positions, list(
 	"Chief Medical Officer",
 	"Medical Doctor",
+	"Virologist",
 	"Geneticist",	// Part of both medical and science.
 	"Psychiatrist",
 	"Chemist",

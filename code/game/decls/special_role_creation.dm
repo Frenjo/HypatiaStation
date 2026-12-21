@@ -51,7 +51,7 @@
 	return !is_banned(applicant)
 
 /decl/special_role/proc/is_banned(mob/applicant)
-	return jobban_isbanned(applicant, role_type) || jobban_isbanned(applicant, "Syndicate")
+	return jobban_isbanned(applicant, ban_name) || jobban_isbanned(applicant, "Syndicate")
 
 // Asks every ghost whether they want this special role, then returns everybody who said yes within 30 seconds.
 /decl/special_role/proc/poll_ghosts()

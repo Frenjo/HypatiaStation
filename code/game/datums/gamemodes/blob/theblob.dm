@@ -76,13 +76,13 @@
 		B.Pulse((pulse + 1), get_dir(src.loc, T))
 
 /obj/effect/blob/proc/run_action()
-	return 0
+	return FALSE
 
 /obj/effect/blob/proc/Life()
 	update_icon()
 	if(run_action())
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /*	fire_act(datum/gas_mixture/air, temperature, volume) Blob is currently fireproof
 		if(temperature > T0C+200)
@@ -105,7 +105,7 @@
 				T = null
 
 	if(isnull(T))
-		return 0
+		return FALSE
 	var/obj/effect/blob/B = new /obj/effect/blob(loc, min(health, 30))
 	if(T.Enter(B, src))//Attempt to move into the tile
 		B.forceMove(T)
@@ -114,7 +114,7 @@
 		qdel(B)
 	for_no_type_check(var/atom/movable/mover, T) // Hit everything in the turf.
 		mover.blob_act()
-	return 1
+	return TRUE
 
 /obj/effect/blob/ex_act(severity)
 	var/damage = 50

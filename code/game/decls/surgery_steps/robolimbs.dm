@@ -7,15 +7,15 @@
 
 /decl/surgery_step/limb/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!hasorgans(target))
-		return 0
+		return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
-		return 0
+		return FALSE
 	if(!(affected.status & ORGAN_DESTROYED))
-		return 0
+		return FALSE
 	if(affected.parent)
 		if(affected.parent.status & ORGAN_DESTROYED)
-			return 0
+			return FALSE
 	return affected.name != "head"
 
 
@@ -63,7 +63,7 @@
 /decl/surgery_step/limb/mend
 	allowed_tools = list(
 		/obj/item/retractor = 100,
-		/obj/item/crowbar = 75,
+		/decl/tool/crowbar = 75,
 		/obj/item/kitchen/utensil/fork = 50
 	)
 
@@ -106,7 +106,7 @@
 		/obj/item/cautery = 100,
 		/obj/item/clothing/mask/cigarette = 75,
 		/obj/item/lighter = 50,
-		/obj/item/welding_torch = 25
+		/decl/tool/welder = 25
 	)
 
 	min_duration = 60
@@ -156,7 +156,7 @@
 	var/obj/item/robot_part/p = tool
 	if(p.part)
 		if(!(target_zone in p.part))
-			return 0
+			return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.status & ORGAN_ATTACHABLE
 

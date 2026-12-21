@@ -24,10 +24,10 @@
 	return ..()
 
 /obj/item/mecha_equipment/passenger/allow_drop()
-	return 0
+	return FALSE
 
 /obj/item/mecha_equipment/passenger/Exit(atom/movable/O)
-	return 0
+	return FALSE
 
 /obj/item/mecha_equipment/passenger/proc/move_inside(mob/user)
 	if(isnotnull(chassis))

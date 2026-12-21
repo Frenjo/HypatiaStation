@@ -7,12 +7,12 @@ Contains helper procs for airflow, handled in /connection_group.
 
 /mob/proc/airflow_stun()
 	if(stat == DEAD)
-		return 0
+		return FALSE
 	if(!COOLDOWN_FINISHED(src, airflow_stun_cooldown))
-		return 0
+		return FALSE
 	if(!(status_flags & CANSTUN) && !(status_flags & CANWEAKEN))
 		to_chat(src, SPAN_INFO("You stay upright as the air rushes past you."))
-		return 0
+		return FALSE
 	if(weakened <= 0)
 		to_chat(src, SPAN_WARNING("The sudden rush of air knocks you over!"))
 	weakened = max(weakened, 5)
@@ -26,14 +26,14 @@ Contains helper procs for airflow, handled in /connection_group.
 
 /mob/living/carbon/human/airflow_stun()
 	if(!COOLDOWN_FINISHED(src, airflow_stun_cooldown))
-		return 0
+		return FALSE
 	if(buckled)
-		return 0
+		return FALSE
 	if(isnotnull(shoes) && HAS_ITEM_FLAGS(shoes, ITEM_FLAG_NO_SLIP))
-		return 0
+		return FALSE
 	if(!(status_flags & CANSTUN) && !(status_flags & CANWEAKEN))
 		to_chat(src, SPAN_INFO("You stay upright as the air rushes past you."))
-		return 0
+		return FALSE
 	if(weakened <= 0)
 		to_chat(src, SPAN_WARNING("The sudden rush of air knocks you over!"))
 	apply_effect(rand(1, 5), WEAKEN)
@@ -41,36 +41,36 @@ Contains helper procs for airflow, handled in /connection_group.
 
 /atom/movable/proc/check_airflow_movable(n)
 	if(anchored && !ismob(src))
-		return 0
+		return FALSE
 
 	if(!isitem(src) && n < global.vsc.airflow_dense_pressure)
-		return 0
+		return FALSE
 
-	return 1
+	return TRUE
 
 /mob/check_airflow_movable(n)
 	if(n < global.vsc.airflow_heavy_pressure)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 /mob/dead/ghost/check_airflow_movable()
-	return 0
+	return FALSE
 
 /mob/living/silicon/check_airflow_movable()
-	return 0
+	return FALSE
 
 /obj/item/check_airflow_movable(n)
 	. = ..()
 	switch(w_class)
 		if(2)
 			if(n < global.vsc.airflow_lightest_pressure)
-				return 0
+				return FALSE
 		if(3)
 			if(n < global.vsc.airflow_light_pressure)
-				return 0
+				return FALSE
 		if(4, 5)
 			if(n < global.vsc.airflow_medium_pressure)
-				return 0
+				return FALSE
 
 /atom/movable/var/tmp/turf/airflow_dest
 /atom/movable/var/tmp/airflow_speed = 0

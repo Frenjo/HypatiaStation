@@ -24,18 +24,18 @@
 	if(!istype(W, /obj/item/stack/sheet) || istype(W, /obj/item/stack/sheet/sandstone) || istype(W, /obj/item/stack/sheet/wood))
 		if(!stop_messages)
 			to_chat(usr, "The snatcher does not accept [W].")
-		return 0 //I don't care, but the existing code rejects them for not being "sheets" *shrug* -Sayu
+		return FALSE //I don't care, but the existing code rejects them for not being "sheets" *shrug* -Sayu
 	if(capacity == get_sheet_count())//If it's full, you're done
 		if(!stop_messages)
 			to_chat(usr, SPAN_WARNING("The snatcher is full."))
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 // Modified handle_item_insertion.  Would prefer not to, but...
 /datum/storage/bag/sheet_snatcher/handle_item_insertion(obj/item/W, prevent_warning = 0)
 	var/obj/item/stack/sheet/S = W
 	if(!istype(S))
-		return 0
+		return FALSE
 
 	var/amount
 	var/inserted = 0
@@ -65,7 +65,7 @@
 
 	refresh_ui(usr)
 	holder.update_icon()
-	return 1
+	return TRUE
 
 // Modified quick_empty verb drops appropriate sized stacks
 /datum/storage/bag/sheet_snatcher/quick_empty(mob/user)
@@ -85,7 +85,7 @@
 /datum/storage/bag/sheet_snatcher/remove_from_storage(obj/item/W, atom/new_location)
 	var/obj/item/stack/sheet/S = W
 	if(!istype(S))
-		return 0
+		return FALSE
 
 	//I would prefer to drop a new stack, but the item/attack_hand code
 	// that calls this can't recieve a different object than you clicked on.

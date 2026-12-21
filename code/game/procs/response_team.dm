@@ -238,7 +238,7 @@ GLOBAL_GLOBL(can_call_ert)
 	W.access.Add(get_all_centcom_access())
 	equip_to_slot_or_del(W, SLOT_ID_ID_STORE)
 
-	return 1
+	return TRUE
 
 //debug verb (That is horribly coded, LEAVE THIS OFF UNLESS PRIVATELY TESTING. Seriously.
 /*client/verb/ResponseTeam()

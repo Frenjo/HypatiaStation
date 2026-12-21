@@ -7,7 +7,7 @@
 	var/stopper = TRUE // stops throwers
 
 /obj/effect/step_trigger/proc/Trigger(atom/movable/A)
-	return 0
+	return FALSE
 
 /obj/effect/step_trigger/Crossed(atom/movable/AM)
 	..()

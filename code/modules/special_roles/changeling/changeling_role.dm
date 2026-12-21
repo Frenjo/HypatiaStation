@@ -2,6 +2,7 @@
 	name = "Changeling"
 
 	role_type = SPECIAL_ROLE_CHANGELING
+	ban_name = "changeling"
 	role_flag = BE_CHANGELING
 
 	restricted_jobs = list(/datum/job/ai, /datum/job/robot)

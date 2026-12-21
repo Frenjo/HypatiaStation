@@ -104,7 +104,7 @@
 
 /atom/movable/proc/throw_at(atom/target, range, speed)
 	if(isnull(target) || isnull(src))
-		return 0
+		return FALSE
 	//use a modified version of Bresenham's algorithm to get from the atom's current position to that of the target
 
 	throwing = THROW_WEAK

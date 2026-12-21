@@ -35,16 +35,16 @@
 /datum/objective/heist/kidnap/check_completion()
 	if(isnotnull(target?.current))
 		if(target.current.stat == DEAD)
-			return 0 // They're dead. Fail.
+			return FALSE // They're dead. Fail.
 		//if (!target.current.restrained())
 		//	return 0 // They're loose. Close but no cigar.
 
 		var/area/shuttle/vox/A = locate()
 		for(var/mob/living/carbon/human/M in A)
 			if(target.current == M)
-				return 1 //They're restrained on the shuttle. Success.
+				return TRUE //They're restrained on the shuttle. Success.
 	else
-		return 0
+		return FALSE
 
 /datum/objective/heist/loot
 
@@ -95,7 +95,7 @@
 			if(istype(I, target))
 				total_amount++
 		if(total_amount >= target_amount)
-			return 1
+			return TRUE
 
 	for_no_type_check(var/datum/mind/raider, get_antagonists(/decl/special_role/raider))
 		if(isnotnull(raider.current))
@@ -103,9 +103,9 @@
 				if(istype(O, target))
 					total_amount++
 				if(total_amount >= target_amount)
-					return 1
+					return TRUE
 
-	return 0
+	return FALSE
 
 /datum/objective/heist/salvage
 
@@ -162,8 +162,8 @@
 						total_amount += S.amount
 
 	if(total_amount >= target_amount)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/objective/heist/inviolate_crew
 	explanation_text = "Do not leave any Vox behind, alive or dead."
@@ -181,6 +181,6 @@ GLOBAL_GLOBL_INIT(vox_kills, 0) //Used to check the Inviolate.
 
 /datum/objective/heist/inviolate_death/check_completion()
 	if(GLOBL.vox_kills > MAX_VOX_KILLS)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 #undef MAX_VOX_KILLS

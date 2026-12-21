@@ -60,8 +60,8 @@
 
 /obj/machinery/smartfridge/secure/extract/accept_check(obj/item/O)
 	if(istype(O,/obj/item/slime_extract))
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/machinery/smartfridge/secure/medbay
 	name = "refrigerated medicine storage"
@@ -196,7 +196,7 @@
 	return ..()
 
 /obj/machinery/smartfridge/attack_ai(mob/user)
-	return 0
+	return FALSE
 
 /obj/machinery/smartfridge/attack_hand(mob/user)
 	user.set_machine(src)
@@ -276,7 +276,7 @@
 	var/obj/throw_item = null
 	var/mob/living/target = locate() in view(7,src)
 	if(!target)
-		return 0
+		return FALSE
 
 	for (var/O in item_quants)
 		if(item_quants[O] <= 0) //Try to use a record that actually has something to dump.
@@ -290,22 +290,22 @@
 				break
 		break
 	if(!throw_item)
-		return 0
+		return FALSE
 	spawn(0)
 		throw_item.throw_at(target,16,3)
 	src.visible_message("\red <b>[src] launches [throw_item.name] at [target.name]!</b>")
-	return 1
+	return TRUE
 
 /obj/machinery/smartfridge/secure/proc/shock(mob/user, prb)
 	if(!src.ispowered)		// unpowered, no shock
-		return 0
+		return FALSE
 	if(!prob(prb))
-		return 0
+		return FALSE
 	make_sparks(5, TRUE, src)
 	if(electrocute_mob(user, GET_AREA(src), src, 0.7))
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 /obj/machinery/smartfridge/secure/attack_hand(mob/user)
 	user.set_machine(src)

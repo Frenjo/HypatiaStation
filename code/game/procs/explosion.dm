@@ -109,7 +109,7 @@
 			array.sense_explosion(x0, y0, z0, devastation_range, heavy_impact_range, light_impact_range, took)
 
 		//if(!lighting_controller.processing)	lighting_controller.processing = lighting_controller_was_processing
-	return 1
+	return TRUE
 
 /proc/secondaryexplosion(turf/epicenter, range)
 	for_no_type_check(var/turf/tile, RANGE_TURFS(epicenter, range))

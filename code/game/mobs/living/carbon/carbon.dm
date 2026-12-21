@@ -337,7 +337,7 @@
 
 /mob/living/carbon/u_equip(obj/item/W)
 	if(isnull(W))
-		return 0
+		return FALSE
 
 	else if(W == handcuffed)
 		handcuffed = null

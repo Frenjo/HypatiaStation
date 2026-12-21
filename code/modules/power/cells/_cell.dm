@@ -53,12 +53,12 @@
 /obj/item/cell/proc/use(amount)
 	if(rigged && amount > 0)
 		explode()
-		return 0
+		return FALSE
 
 	if(charge < amount)
-		return 0
+		return FALSE
 	charge = (charge - amount)
-	return 1
+	return TRUE
 
 // recharge the cell
 /obj/item/cell/proc/give(amount)

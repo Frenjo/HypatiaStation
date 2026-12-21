@@ -129,7 +129,7 @@
 	if(!is_component_functioning("actuator"))
 		Paralyse(3)
 
-	return 1
+	return TRUE
 
 /mob/living/silicon/robot/proc/handle_regular_hud_updates()
 	if(stat == DEAD || (MUTATION_XRAY in mutations) || sight_mode & BORGXRAY)
@@ -200,7 +200,7 @@
 			if(client && !client.adminobs)
 				reset_view(null)
 
-	return 1
+	return TRUE
 
 /mob/living/silicon/robot/proc/update_items()
 	if(isnotnull(client))

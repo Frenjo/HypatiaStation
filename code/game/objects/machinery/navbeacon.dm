@@ -100,32 +100,41 @@
 
 	frequency.post_signal(src, signal, filter = RADIO_NAVBEACONS)
 
-/obj/machinery/navbeacon/attackby(obj/item/I, mob/user)
+/obj/machinery/navbeacon/attack_tool(obj/item/tool, mob/user)
 	var/turf/T = loc
-	if(T.intact)
-		return		// prevent intraction when T-scanner revealed
+	if(T.intact) // prevent intraction when T-scanner revealed
+		return ..()
 
-	if(isscrewdriver(I))
+	if(isscrewdriver(tool))
 		open = !open
-
 		user.visible_message(
 			"[user] [open ? "opens" : "closes"] the beacon's cover.",
 			"You [open ? "open" : "close"] the beacon's cover."
 		)
-
 		updateicon()
+		return TRUE
 
-	else if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
-		if(open)
-			if(src.allowed(user))
-				src.locked = !src.locked
-				FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
-			else
-				FEEDBACK_ACCESS_DENIED(user)
-			updateDialog()
-		else
+	return ..()
+
+/obj/machinery/navbeacon/attack_by(obj/item/I, mob/user)
+	var/turf/T = loc
+	if(T.intact) // prevent intraction when T-scanner revealed
+		return ..()
+
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
+		if(!open)
 			to_chat(user, "You must open the cover first!")
-	return
+			return TRUE
+
+		if(allowed(user))
+			locked = !locked
+			FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
+		else
+			FEEDBACK_ACCESS_DENIED(user)
+		updateDialog()
+		return TRUE
+
+	return ..()
 
 /obj/machinery/navbeacon/attack_ai(mob/user)
 	interact(user, 1)

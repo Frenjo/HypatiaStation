@@ -11,12 +11,12 @@
 	//no need to reset emagged status. If they really want to go back to the station they can.
 	authorized = initial(authorized)
 
-//returns 1 if the ID was accepted and a new authorisation was added, 0 otherwise
+//returns TRUE if the ID was accepted and a new authorisation was added, FALSE otherwise
 /obj/machinery/computer/shuttle_control/emergency/proc/read_authorisation(ident)
 	if(!ident)
-		return 0
+		return FALSE
 	if(length(authorized) >= req_authorisations)
-		return 0	//don't need any more
+		return FALSE	//don't need any more
 
 	var/list/access
 	var/auth_name
@@ -35,21 +35,21 @@
 		dna_hash = PDA.id.dna_hash
 
 	if(!access || !istype(access))
-		return 0	//not an ID
+		return FALSE	//not an ID
 
 	if(dna_hash in authorized)
 		src.visible_message("[src] buzzes. That ID has already been scanned.")
-		return 0
+		return FALSE
 
 	if(!(ACCESS_BRIDGE in access))
 		src.visible_message("[src] buzzes, rejecting [ident].")
-		return 0
+		return FALSE
 
 	src.visible_message("[src] beeps as it scans [ident].")
 	authorized[dna_hash] = auth_name
 	if(req_authorisations - length(authorized))
 		to_world(SPAN_INFO_B("Alert: [req_authorisations - length(authorized)] authorisation\s needed to override the shuttle autopilot."))
-	return 1
+	return TRUE
 
 /obj/machinery/computer/shuttle_control/emergency/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	if(stat & (BROKEN | NOPOWER))

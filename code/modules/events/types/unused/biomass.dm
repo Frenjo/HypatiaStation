@@ -152,8 +152,8 @@
 			if(F.Enter(src))
 				if(master)
 					master.spawn_biomass_piece(F)
-					return 1
-	return 0
+					return TRUE
+	return FALSE
 
 /obj/effect/biomass/ex_act(severity)
 	switch(severity)

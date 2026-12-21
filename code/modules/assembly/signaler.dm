@@ -27,13 +27,13 @@
 
 /obj/item/assembly/signaler/activate()
 	if(cooldown > 0)
-		return 0
+		return FALSE
 	cooldown = 2
 	spawn(10)
 		process_cooldown()
 
 	signal()
-	return 1
+	return TRUE
 
 /obj/item/assembly/signaler/update_icon()
 	if(holder)
@@ -124,7 +124,7 @@ Code:
 		holder.process_activation(src, 1, 0)
 	else
 		..(radio)
-	return 1
+	return TRUE
 
 /obj/item/assembly/signaler/receive_signal(datum/signal/signal)
 	if(!..())

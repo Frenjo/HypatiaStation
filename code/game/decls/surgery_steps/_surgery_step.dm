@@ -2,7 +2,7 @@
 /decl/surgery_step
 	var/priority = 0	//steps with higher priority would be attempted first
 
-	// type path referencing tools that can be used for this step, and how well are they suited for it
+	// type paths of the items and /decl/tool types that can be used for this step, and how well they are suited for it
 	var/list/allowed_tools = null
 	// Typepaths of the species that this step applies to.
 	var/list/allowed_species = null
@@ -20,7 +20,7 @@
 //returns how well tool is suited for this step
 /decl/surgery_step/proc/tool_quality(obj/item/tool)
 	for(var/T in allowed_tools)
-		if(istype(tool, T))
+		if(is_tool_or_type(tool, T))
 			return allowed_tools[T]
 	return 0
 
@@ -29,18 +29,18 @@
 	if(allowed_species)
 		for(var/species in allowed_species)
 			if(target.species.type == species)
-				return 1
+				return TRUE
 
 	if(disallowed_species)
 		for(var/species in disallowed_species)
 			if(target.species.type == species)
-				return 0
+				return FALSE
 
-	return 1
+	return TRUE
 
 // checks whether this step can be applied with the given user and target
 /decl/surgery_step/proc/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	return 0
+	return FALSE
 
 // does stuff to begin the step, usually just printing messages. Moved germs transfering and bloodying here too
 /decl/surgery_step/proc/begin_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)

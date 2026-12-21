@@ -70,15 +70,15 @@
 
 /obj/item/pda/proc/can_use()
 	if(!ismob(loc))
-		return 0
+		return FALSE
 
 	var/mob/M = loc
 	if(M.stat || M.restrained() || M.paralysis || M.stunned || M.weakened)
-		return 0
+		return FALSE
 	if((src in M.contents) || (isturf(loc) && in_range(src, M)))
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 /obj/item/pda/get_access()
 	return isnotnull(id) ? id.get_access() : ..()
@@ -251,10 +251,10 @@
 /obj/item/pda/Topic(href, href_list)
 	if(href_list["cartmenu"] && isnotnull(cartridge))
 		cartridge.Topic(href, href_list)
-		return 1
+		return TRUE
 	if(href_list["radiomenu"] && isnotnull(cartridge) && isnotnull(cartridge.radio))
 		cartridge.radio.Topic(href, href_list)
-		return 1
+		return TRUE
 
 	..()
 	var/mob/user = usr
@@ -263,12 +263,12 @@
 	//Looking for master was kind of pointless since PDAs don't appear to have one.
 	//if ((src in U.contents) || ( isturf(loc) && in_range(src, U) ) )
 	if(usr.stat == DEAD)
-		return 0
+		return FALSE
 	if(!can_use()) //Why reinvent the wheel? There's a proc that does exactly that.
 		U.unset_machine()
 		if(ui)
 			ui.close()
-		return 0
+		return FALSE
 
 	add_fingerprint(U)
 	U.set_machine(src)
@@ -280,7 +280,7 @@
 		if("Close")//Self explanatory
 			U.unset_machine()
 			ui.close()
-			return 0
+			return FALSE
 		if("Refresh")//Refresh, goes to the end of the proc.
 		if("Return")//Return
 			if(mode <= 9)
@@ -402,7 +402,7 @@
 						ttone = t
 			else
 				ui.close()
-				return 0
+				return FALSE
 
 		if("Message")
 			var/obj/item/pda/P = locate(href_list["target"])
@@ -431,7 +431,7 @@
 					to_chat(U, "PDA not found.")
 			else
 				ui.close()
-				return 0
+				return FALSE
 
 		if("Send Silence")//Silent virus
 			if(istype(cartridge, /obj/item/cartridge/mime))
@@ -446,7 +446,7 @@
 					to_chat(U, "PDA not found.")
 			else
 				ui.close()
-				return 0
+				return FALSE
 
 //SYNDICATE FUNCTIONS===================================
 
@@ -521,7 +521,7 @@
 			else
 				U.unset_machine()
 				ui.close()
-				return 0
+				return FALSE
 
 //pAI FUNCTIONS===================================
 		if("pai")
@@ -549,7 +549,7 @@
 		honkamt--
 		playsound(loc, 'sound/items/bikehorn.ogg', 30, 1)
 
-	return 1 // return 1 tells it to refresh the UI in NanoUI
+	return TRUE // return TRUE tells it to refresh the UI in NanoUI
 
 /obj/item/pda/proc/detonate_act(obj/item/pda/P)
 	//TODO: sometimes these attacks show up on the message server

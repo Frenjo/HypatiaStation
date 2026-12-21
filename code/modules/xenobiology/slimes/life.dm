@@ -282,7 +282,7 @@
 	if(src.druggy > 0)
 		src.druggy = 0
 
-	return 1
+	return TRUE
 
 
 /mob/living/simple/slime/proc/handle_nutrition()

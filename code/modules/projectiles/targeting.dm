@@ -40,7 +40,7 @@
 		qdel(aim_targets)
 
 //Compute how to fire.....
-//Return 1 if a target was found, 0 otherwise.
+//Return TRUE if a target was found, FALSE otherwise.
 /obj/item/gun/proc/PreFire(atom/A, mob/living/user, params)
 	//Lets not spam it.
 	if(lock_time > world.time - 2)
@@ -49,15 +49,15 @@
 	user.set_dir(get_cardinal_dir(src, A))
 	if(isliving(A) && !(A in aim_targets))
 		Aim(A) 	//Clicked a mob, aim at them
-		return 1
+		return TRUE
 
 	//Didn't click someone, check if there is anyone along that guntrace
 	var/mob/living/M = GunTrace(usr.x, usr.y, A.x, A.y, usr.z, usr)  //Find dat mob.
 	if(isliving(M) && (M in view(user)) && !(M in aim_targets))
 		Aim(M) //Aha!  Aim at them!
-		return 1
+		return TRUE
 
-	return 0
+	return FALSE
 
 //Aiming at the target mob.
 /obj/item/gun/proc/Aim(mob/living/M)
@@ -294,7 +294,7 @@
 /client/proc/remove_gun_icons()
 	var/datum/hud/hud = usr?.hud_used
 	if(isnull(hud))
-		return 1 // Runtime prevention on N00k agents spawning with SMG
+		return TRUE // Runtime prevention on N00k agents spawning with SMG
 	screen.Remove(hud.item_use_icon)
 	screen.Remove(hud.gun_move_icon)
 	screen.Remove(hud.gun_run_icon)

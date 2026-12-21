@@ -25,11 +25,11 @@
 		list("key" = /obj/item/clothing/mask/gas/mime),						//4
 		list("key" = /obj/item/toy/crayon/mime),							//5
 		list("key" = /obj/item/clothing/suit/suspenders),					//6
-		list("key" = /obj/item/screwdriver),								//7
+		list("key" = /decl/tool/screwdriver),								//7
 		list("key" = /obj/item/circuitboard/mecha/reticence/targeting),		//8
-		list("key" = /obj/item/screwdriver),								//9
+		list("key" = /decl/tool/screwdriver),								//9
 		list("key" = /obj/item/circuitboard/mecha/reticence/peripherals),	//10
-		list("key" = /obj/item/screwdriver),								//11
+		list("key" = /decl/tool/screwdriver),								//11
 		list("key" = /obj/item/circuitboard/mecha/reticence/main),			//12
 		list("key" = /obj/item/toy/crayon/mime)								//13
 	)

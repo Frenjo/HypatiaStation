@@ -75,7 +75,7 @@
 		var/mob/living/carbon/human/M = target
 		if(istype(M.wear_suit, /obj/item/clothing/suit/laser_tag/red))
 			M.Weaken(5)
-	return 1
+	return TRUE
 
 /obj/projectile/energy/beam/laser/tag/red
 	muzzle_type = /obj/effect/projectile/laser/muzzle
@@ -87,7 +87,7 @@
 		var/mob/living/carbon/human/M = target
 		if(istype(M.wear_suit, /obj/item/clothing/suit/laser_tag/blue))
 			M.Weaken(5)
-	return 1
+	return TRUE
 
 /obj/projectile/energy/beam/laser/tag/omni // A laser tag bolt that stuns EVERYONE
 	muzzle_type = /obj/effect/projectile/laser_omni/muzzle
@@ -99,4 +99,4 @@
 		var/mob/living/carbon/human/M = target
 		if(istype(M.wear_suit, /obj/item/clothing/suit/laser_tag/blue) || istype(M.wear_suit, /obj/item/clothing/suit/laser_tag/red))
 			M.Weaken(5)
-	return 1
+	return TRUE

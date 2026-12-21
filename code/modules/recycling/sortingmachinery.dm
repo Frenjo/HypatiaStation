@@ -284,32 +284,30 @@
 	update()
 	return
 
-/obj/machinery/disposal/delivery_chute/attackby(obj/item/I, mob/user)
-	if(!I || !user)
-		return
-
-	if(isscrewdriver(I))
+/obj/machinery/disposal/delivery_chute/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
+		playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
 		if(c_mode == 0)
 			c_mode = 1
-			playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
 			to_chat(user, "You remove the screws around the power connection.")
-			return
-		else if(c_mode == 1)
+		else
 			c_mode = 0
-			playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
 			to_chat(user, "You attach the screws around the power connection.")
-			return
-	else if(iswelder(I) && c_mode == 1)
-		var/obj/item/welding_torch/W = I
-		if(W.remove_fuel(0, user))
+		return TRUE
+
+	if(iswelder(tool) && c_mode == 1)
+		var/obj/item/welding_torch/torch = tool
+		if(torch.remove_fuel(0, user))
 			playsound(src, 'sound/items/Welder2.ogg', 100, 1)
 			to_chat(user, "You start slicing the floorweld off the delivery chute.")
-			if(do_after(user, 20))
-				if(!src || !W.isOn())
-					return
+			if(do_after(user, 20) && torch.isOn() && !GC_DESTROYED(src) && c_mode == 1)
 				to_chat(user, "You sliced the floorweld off the delivery chute.")
 				new /obj/structure/disposalconstruct(loc, /decl/disposal_fitting/chute, dir, TRUE)
 				qdel(src)
-			return
-		else
-			return
+		return TRUE
+
+	return ..()
+
+// Things can only be pushed into chutes.
+/obj/machinery/disposal/delivery_chute/can_put_items_in(obj/item/I, mob/user)
+	return FALSE

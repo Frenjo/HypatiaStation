@@ -9,4 +9,4 @@
 /datum/artifact_effect/emp/DoEffectPulse()
 	if(holder)
 		empulse(GET_TURF(holder), effectrange / 2, effectrange)
-		return 1
+		return TRUE

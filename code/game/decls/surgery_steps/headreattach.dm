@@ -4,22 +4,22 @@
 
 /decl/surgery_step/head/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!hasorgans(target))
-		return 0
+		return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
-		return 0
+		return FALSE
 	if(!(affected.status & ORGAN_DESTROYED))
-		return 0
+		return FALSE
 	if(affected.parent)
 		if(affected.parent.status & ORGAN_DESTROYED)
-			return 0
+			return FALSE
 	return affected.name == "head"
 
 
 /decl/surgery_step/head/peel
 	allowed_tools = list(
 		/obj/item/retractor = 100,
-		/obj/item/crowbar = 75,
+		/decl/tool/crowbar = 75,
 		/obj/item/kitchen/utensil/fork = 50,
 	)
 
@@ -59,7 +59,7 @@
 /decl/surgery_step/head/shape
 	allowed_tools = list(
 		/obj/item/FixOVein = 100,
-		/obj/item/stack/cable_coil = 75,
+		/decl/tool/cable_coil = 75,
 		/obj/item/assembly/mousetrap = 10
 	) //ok chinsky
 
@@ -100,7 +100,7 @@
 /decl/surgery_step/head/suture
 	allowed_tools = list(
 		/obj/item/hemostat = 100,
-		/obj/item/stack/cable_coil = 60,
+		/decl/tool/cable_coil = 60,
 		/obj/item/FixOVein = 80
 	)
 
@@ -142,7 +142,7 @@
 		/obj/item/cautery = 100,
 		/obj/item/clothing/mask/cigarette = 75,
 		/obj/item/lighter = 50,
-		/obj/item/welding_torch = 25
+		/decl/tool/welder = 25
 	)
 
 	min_duration = 60

@@ -156,9 +156,9 @@
 
 /obj/item/camera_assembly/proc/weld(obj/item/welding_torch/welder, mob/user)
 	if(busy)
-		return 0
+		return FALSE
 	if(!welder.isOn())
-		return 0
+		return FALSE
 
 	user.visible_message(
 		SPAN_NOTICE("[user] starts to weld \the [src]..."),
@@ -171,7 +171,7 @@
 	if(do_after(user, 20))
 		busy = 0
 		if(!welder.isOn())
-			return 0
-		return 1
+			return FALSE
+		return TRUE
 	busy = 0
-	return 0
+	return FALSE

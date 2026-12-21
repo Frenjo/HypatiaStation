@@ -22,7 +22,7 @@
 
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
-	tool_flags = TOOL_FLAG_WRENCH
+	tool_types = alist(/decl/tool/wrench = 1)
 
 	force = 5.0
 	throwforce = 7.0
@@ -42,7 +42,7 @@
 
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
-	tool_flags = TOOL_FLAG_SCREWDRIVER
+	tool_types = alist(/decl/tool/screwdriver = 1)
 
 	force = 5.0
 	w_class = WEIGHT_CLASS_TINY
@@ -109,7 +109,7 @@
 
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
-	tool_flags = TOOL_FLAG_WIRECUTTER
+	tool_types = alist(/decl/tool/wirecutters = 1)
 
 	force = 6.0
 	throw_speed = 2
@@ -153,7 +153,7 @@
 
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
-	tool_flags = TOOL_FLAG_WELDER
+	tool_types = alist(/decl/tool/welder = 1)
 
 	//Amount of OUCH when it's thrown
 	force = 3.0
@@ -289,17 +289,17 @@
 //Removes fuel from the welding torch. If a mob is passed, it will perform an eyecheck on the mob. This should probably be renamed to use()
 /obj/item/welding_torch/proc/remove_fuel(amount = 1, mob/M = null)
 	if(!welding || !check_fuel())
-		return 0
+		return FALSE
 	if(get_fuel() >= amount)
 		reagents.remove_reagent(/datum/reagent/fuel, amount)
 		check_fuel()
 		if(isnotnull(M))
 			eyecheck(M)
-		return 1
+		return TRUE
 	else
 		if(isnotnull(M))
 			FEEDBACK_NOT_ENOUGH_WELDING_FUEL(M)
-		return 0
+		return FALSE
 
 //Returns whether or not the welding torch is currently on.
 /obj/item/welding_torch/proc/isOn()
@@ -332,8 +332,8 @@
 /obj/item/welding_torch/proc/check_fuel()
 	if(get_fuel() <= 0 && welding)
 		toggle(1)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 //Toggles the welder off and on
 /obj/item/welding_torch/proc/toggle(message = 0)
@@ -468,7 +468,7 @@
 
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
-	tool_flags = TOOL_FLAG_CROWBAR
+	tool_types = alist(/decl/tool/crowbar = 1)
 
 	force = 5.0
 	throwforce = 7.0
@@ -495,7 +495,7 @@
 	icon_state = "multitool"
 
 	obj_flags = OBJ_FLAG_CONDUCT
-	tool_flags = TOOL_FLAG_MULTITOOL
+	tool_types = alist(/decl/tool/multitool = 1)
 
 	force = 5.0
 	w_class = WEIGHT_CLASS_SMALL

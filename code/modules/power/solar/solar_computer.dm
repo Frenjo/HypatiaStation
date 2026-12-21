@@ -180,7 +180,7 @@
 		update()
 
 	interact(usr)
-	return 1
+	return TRUE
 
 /obj/machinery/power/solar_control/power_change()
 	. = ..()

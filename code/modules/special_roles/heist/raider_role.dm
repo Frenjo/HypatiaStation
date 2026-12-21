@@ -2,6 +2,7 @@
 	name = "Vox Raider"
 
 	role_type = SPECIAL_ROLE_VOX_RAIDER
+	ban_name = "vox raider"
 	role_flag = BE_RAIDER
 
 	report_name = "vox raiders"

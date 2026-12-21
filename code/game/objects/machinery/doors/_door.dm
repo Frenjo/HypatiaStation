@@ -244,11 +244,11 @@
 
 /obj/machinery/door/proc/open()
 	if(!density)
-		return 1
+		return TRUE
 	if(operating > 0)
 		return
 	if(!global.PCticker)
-		return 0
+		return FALSE
 	if(!operating)
 		operating = 1
 
@@ -275,11 +275,11 @@
 		spawn(5)
 			autoclose()
 
-	return 1
+	return TRUE
 
 /obj/machinery/door/proc/close()
 	if(density)
-		return 1
+		return TRUE
 	if(operating > 0)
 		return
 	operating = 1
@@ -304,17 +304,17 @@
 		qdel(fire)
 
 /obj/machinery/door/proc/requiresID()
-	return 1
+	return TRUE
 
 /obj/machinery/door/proc/update_nearby_tiles(need_rebuild)
 	if(!global.PCair)
-		return 0
+		return FALSE
 
 	for_no_type_check(var/turf/open/turf, locs)
 		update_heat_protection(turf)
 		global.PCair.mark_for_update(turf)
 
-	return 1
+	return TRUE
 
 /obj/machinery/door/proc/update_heat_protection(turf/open/source)
 	if(istype(source))

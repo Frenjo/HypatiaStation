@@ -68,7 +68,7 @@
 		cur_assembly.forceMove(loc)//get_step(GET_TURF(src), src.dir)
 		cur_assembly = null
 		icon_state = "port0"
-		return 1
+		return TRUE
 
 /obj/machinery/rust_fuel_assembly_port/proc/try_draw_assembly()
 	var/success = 0

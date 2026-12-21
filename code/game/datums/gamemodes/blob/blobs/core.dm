@@ -30,7 +30,7 @@
 	Pulse(0, 4)
 	Pulse(0, 8)
 	//Should have the fragments in here somewhere
-	return 1
+	return TRUE
 
 /obj/effect/blob/core/proc/create_fragments(wave_size = 1)
 	var/list/candidates = list()

@@ -113,7 +113,7 @@
 
 /obj/machinery/atmospherics/binary/dp_vent_pump/proc/broadcast_status()
 	if(isnull(radio_connection))
-		return 0
+		return FALSE
 
 	var/datum/signal/signal = new /datum/signal()
 	signal.transmission_method = TRANSMISSION_RADIO
@@ -133,7 +133,7 @@
 	// This isn't filtered because airlock controllers have to hear it too.
 	radio_connection.post_signal(src, signal)
 
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/binary/dp_vent_pump/receive_signal(datum/signal/signal)
 	if(!..())

@@ -30,7 +30,7 @@
 			C.adjustFireLoss(-25 * weakness)
 			//
 			C.regenerate_icons()
-			return 1
+			return TRUE
 
 /datum/artifact_effect/heal/DoEffectAura()
 	//todo: check over this properly

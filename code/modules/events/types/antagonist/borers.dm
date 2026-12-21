@@ -25,13 +25,14 @@
 			if(length(temp_vent.network.normal_members) > 50)
 				vents.Add(temp_vent)
 
-	var/list/candidates = get_alien_candidates()
+	var/list/candidates = get_alien_candidates(/decl/special_role/cortical_borer)
 	while(spawncount > 0 && length(vents) && length(candidates))
 		var/obj/vent = pick_n_take(vents)
-		var/client/C = pick_n_take(candidates)
+		var/candidate = pick_n_take(candidates)
 
 		var/mob/living/simple/borer/new_borer = new /mob/living/simple/borer(vent.loc)
-		new_borer.key = C.key
+		new_borer.key = candidate
+		new_borer.mind?.assign_special_role(/decl/special_role/cortical_borer)
 
 		spawncount--
 		successSpawn = TRUE

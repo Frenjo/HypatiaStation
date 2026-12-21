@@ -72,17 +72,17 @@
 
 /obj/machinery/meter/Click()
 	if(stat & (NOPOWER | BROKEN))
-		return 1
+		return TRUE
 
 	var/t = null
 	if(get_dist(usr, src) <= 3 || isAI(usr) || istype(usr, /mob/dead))
 		t += status()
 	else
 		to_chat(usr, SPAN_INFO_B("You are too far away."))
-		return 1
+		return TRUE
 
 	to_chat(usr, t)
-	return 1
+	return TRUE
 
 /obj/machinery/meter/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))

@@ -29,6 +29,14 @@
 		if(isnotnull(job))
 			. += job.title
 
+// Returns everything in this section, indexed by what it's banned as and associated with the text to show.
+/decl/job_ban_section/proc/get_bans()
+	. = list()
+	for(var/title in get_job_titles())
+		.[title] = title
+	for(var/ban in other_bans)
+		.[ban] = other_bans[ban]
+
 // Returns everything that pressing this section's title bans.
 /decl/job_ban_section/proc/get_section_bans()
 	return isnotnull(section_ban) ? list(section_ban) : get_job_titles()
@@ -38,10 +46,9 @@
 	var/is_section_banned = isnotnull(section_ban) && jobban_isbanned(M, section_ban)
 
 	var/list/buttons = list()
-	for(var/title in get_job_titles())
-		buttons.Add(get_button(admin, M, title, replacetext(title, " ", "&nbsp;"), is_section_banned))
-	for(var/ban in other_bans)
-		buttons.Add(get_button(admin, M, ban, other_bans[ban], is_section_banned))
+	var/list/bans = get_bans()
+	for(var/ban in bans)
+		buttons.Add(get_button(admin, M, ban, replacetext(bans[ban], " ", "&nbsp;"), is_section_banned))
 
 	. = "<table cellpadding='1' cellspacing='0' width='100%'>"
 	. += "<tr bgcolor='[colour]'><th colspan='[min(length(buttons), row_length)]'>[get_title(admin, M)]</th></tr>"
@@ -129,20 +136,13 @@
 	section_ban = "Syndicate"
 	row_length = 4
 
-	other_bans = list(
-		"traitor" = "Traitor",
-		"changeling" = "Changeling",
-		"operative" = "Nuke&nbsp;Operative",
-		"revolutionary" = "Revolutionary",
-		"cultist" = "Cultist",
-		"wizard" = "Wizard",
-		SPECIAL_ROLE_HIVE = "Hostile&nbsp;Hive",
-		"Emergency Response Team" = "Emergency Response Team"
-		// Removed Malf-bans because they're a pain to impliment
-		//"malf AI" = "Malf&nbsp;AI",
-		//"alien candidate" = "Alien",
-		//"infested monkey" = "Infested&nbsp;Monkey"
-	)
+// Every special role with a ban of its own has a button.
+// Infested monkeys don't have one, as their game mode was removed.
+/decl/job_ban_section/antagonist/get_bans()
+	. = ..()
+	for_no_type_check(var/decl/special_role/role, GET_DECL_SUBTYPE_INSTANCES(/decl/special_role))
+		if(isnotnull(role.ban_name) && isnull(.[role.ban_name])) // Some share their parent's, which always comes first.
+			.[role.ban_name] = role.name
 
 /decl/job_ban_section/other_races
 	name = "Other Races"
@@ -155,3 +155,16 @@
 
 /decl/job_ban_section/other_races/get_section_bans()
 	return list()
+
+// Returns everything that somebody can be banned from.
+/proc/get_all_job_bans()
+	RETURN_TYPE(/list)
+
+	. = list()
+	for(var/title in GLOBL.all_jobs)
+		. += title
+	for_no_type_check(var/decl/job_ban_section/section, GET_DECL_SUBTYPE_INSTANCES(/decl/job_ban_section))
+		if(isnotnull(section.section_ban))
+			. |= section.section_ban
+		for(var/ban in section.get_bans())
+			. |= ban

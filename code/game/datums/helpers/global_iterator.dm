@@ -87,13 +87,13 @@ Data storage vars:
 		return
 	if(arguments)
 		if(!set_process_args(arguments))
-			return 0
+			return FALSE
 	if(!state_check()) //the main loop is sleeping, wait for it to terminate.
 		return
 	control_switch = 1
 	spawn()
 		state = main()
-	return 1
+	return TRUE
 
 /datum/global_iterator/proc/stop()
 	if(!active())
@@ -101,7 +101,7 @@ Data storage vars:
 	control_switch = 0
 	spawn(-1) //report termination error but don't wait for state_check().
 		state_check()
-	return 1
+	return TRUE
 
 /datum/global_iterator/proc/state_check()
 	var/lag = 0
@@ -109,7 +109,7 @@ Data storage vars:
 		sleep(1)
 		if(++lag > 10)
 			CRASH("The global_iterator loop \ref[src] failed to terminate in designated timeframe. This may be caused by server lagging.")
-	return 1
+	return TRUE
 
 /datum/global_iterator/proc/process()
 	return
@@ -119,15 +119,15 @@ Data storage vars:
 
 /datum/global_iterator/proc/has_null_args()
 	if(null in arg_list)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/global_iterator/proc/set_delay(new_delay)
 	if(isnum(new_delay))
 		delay = max(1, round(new_delay))
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 /datum/global_iterator/proc/get_last_exec_time()
 	return (last_exec||0)
@@ -138,10 +138,10 @@ Data storage vars:
 /datum/global_iterator/proc/set_process_args(list/arguments)
 	if(islist(arguments) && length(arguments))
 		arg_list = arguments
-		return 1
+		return TRUE
 	else
 		//to_world("\red Invalid arguments supplied for [src.type], ref = \ref[src]")
-		return 0
+		return FALSE
 
 /datum/global_iterator/proc/toggle_null_checks()
 	check_for_null = !check_for_null

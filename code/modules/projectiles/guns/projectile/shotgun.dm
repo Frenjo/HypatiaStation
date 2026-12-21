@@ -24,8 +24,8 @@
 
 /obj/item/gun/projectile/shotgun/pump/load_into_chamber()
 	if(isnotnull(in_chamber))
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/item/gun/projectile/shotgun/pump/attack_self(mob/living/user)
 	if(recentpump)
@@ -45,7 +45,7 @@
 		if(in_chamber)
 			in_chamber = null
 	if(!length(loaded))
-		return 0
+		return FALSE
 
 	var/obj/item/ammo_casing/AC = loaded[1] //load next casing.
 	loaded.Remove(AC) //Remove casing from loaded list.
@@ -53,7 +53,7 @@
 	if(isnotnull(AC.loaded_bullet))
 		in_chamber = AC.loaded_bullet //Load projectile into chamber.
 	update_icon()	//I.E. fix the desc
-	return 1
+	return TRUE
 
 /obj/item/gun/projectile/shotgun/pump/combat
 	name = "combat shotgun"
@@ -89,7 +89,7 @@
 //	if(in_chamber)
 //		return 1 {R}
 	if(!length(loaded))
-		return 0
+		return FALSE
 
 	var/obj/item/ammo_casing/AC = loaded[1] //load next casing.
 	loaded.Remove(AC) //Remove casing from loaded list.
@@ -98,8 +98,8 @@
 	if(isnotnull(AC.loaded_bullet))
 		in_chamber = AC.loaded_bullet //Load projectile into chamber.
 		AC.loaded_bullet.forceMove(src) //Set projectile loc to gun.
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/item/gun/projectile/shotgun/doublebarrel/attack_self(mob/living/user)
 	if(!(locate(/obj/item/ammo_casing/shotgun) in src) && !length(loaded))

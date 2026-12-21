@@ -126,7 +126,7 @@
 
 /proc/do_mob(mob/user, mob/target, time = 30, uninterruptible = 0, progress = 1)
 	if(isnull(user) || isnull(target))
-		return 0
+		return FALSE
 	var/user_loc = user.loc
 	var/target_loc = target.loc
 
@@ -137,30 +137,30 @@
 
 	var/endtime = world.time + time
 	var/starttime = world.time
-	. = 1
+	. = TRUE
 	while(world.time < endtime)
 		sleep(1)
 		if(progress)
 			progbar.update(world.time - starttime)
 		if(isnull(user) || isnull(target))
-			. = 0
+			. = FALSE
 			break
 		if(uninterruptible)
 			continue
 
 		if(user.incapacitated() || user.loc != user_loc)
-			. = 0
+			. = FALSE
 			break
 
 		if(target.loc != target_loc || user.get_active_hand() != holding)
-			. = 0
+			. = FALSE
 			break
 	if(isnotnull(progbar))
 		qdel(progbar)
 
 /proc/do_after(mob/user, delay, atom/target = null, needhand = 1, progress = 1)
 	if(isnull(user))
-		return 0
+		return FALSE
 	var/atom/target_loc = null
 	if(isnotnull(target))
 		target_loc = target.loc
@@ -179,18 +179,18 @@
 
 	var/endtime = world.time + delay
 	var/starttime = world.time
-	. = 1
+	. = TRUE
 	while(world.time < endtime)
 		stoplag(1)
 		if(progress)
 			progbar.update(world.time - starttime)
 
 		if(isnull(user) || user.incapacitated() || user.loc != original_loc)
-			. = 0
+			. = FALSE
 			break
 
 		if(isnotnull(target_loc) && (isnull(target) || target_loc != target.loc))
-			. = 0
+			. = FALSE
 			break
 
 		if(needhand)
@@ -198,10 +198,10 @@
 			//i.e the hand is used to pull some item/tool out of the construction
 			if(!holdingnull)
 				if(!holding)
-					. = 0
+					. = FALSE
 					break
 			if(user.get_active_hand() != holding)
-				. = 0
+				. = FALSE
 				break
 
 	if(isnotnull(progbar))
@@ -246,7 +246,7 @@
 //Calling this proc without an oldname will only update the mob and skip updating the pda, id and records ~Carn
 /mob/proc/fully_replace_character_name(oldname, newname)
 	if(!newname)
-		return 0
+		return FALSE
 	real_name = newname
 	name = newname
 	mind?.name = newname
@@ -283,7 +283,7 @@
 					if(!search_id)
 						break
 					search_pda = FALSE
-	return 1
+	return TRUE
 
 //Generalised helper proc for letting mobs rename themselves. Used to be clname() and ainame()
 //Last modified by Carn

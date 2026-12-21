@@ -23,7 +23,7 @@
 					to_chat(usr, SPAN_WARNING("There is something in your way."))
 		if(!legal)
 			to_chat(usr, "There is nothing of interest in this direction.")
-	return 1
+	return TRUE
 
 /obj/item/tank/jetpack/verb/movedown()
 	set category = PANEL_OBJECT
@@ -51,4 +51,4 @@
 					to_chat(usr, SPAN_WARNING("You can't move through the floor."))
 		if(!legal)
 			to_chat(usr, "There is nothing of interest in this direction.")
-	return 1
+	return TRUE

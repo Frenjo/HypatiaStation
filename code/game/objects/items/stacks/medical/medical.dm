@@ -14,11 +14,11 @@
 /obj/item/stack/medical/attack(mob/living/carbon/M, mob/user)
 	if(!istype(M))
 		to_chat(user, SPAN_WARNING("\The [src] cannot be applied to [M]!"))
-		return 1
+		return TRUE
 
 	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
-		return 1
+		return TRUE
 
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
@@ -27,15 +27,15 @@
 		if(affecting.display_name == "head")
 			if(isnotnull(H.head) && istype(H.head, /obj/item/clothing/head/helmet/space))
 				to_chat(user, SPAN_WARNING("You can't apply [src] through [H.head]!"))
-				return 1
+				return TRUE
 		else
 			if(isnotnull(H.wear_suit) && istype(H.wear_suit, /obj/item/clothing/suit/space))
 				to_chat(user, SPAN_WARNING("You can't apply [src] through [H.wear_suit]!"))
-				return 1
+				return TRUE
 
 		if(affecting.status & ORGAN_ROBOT)
 			to_chat(user, SPAN_WARNING("This isn't useful at all on a robotic limb..."))
-			return 1
+			return TRUE
 
 		H.UpdateDamageIcon()
 

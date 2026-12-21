@@ -526,7 +526,7 @@ var/list/admin_verbs_mod = list(
 	var/choice = input(src, "What size explosion would you like to produce?") in choices
 	switch(choice)
 		if(null)
-			return 0
+			return FALSE
 		if("Small Bomb")
 			explosion(epicenter, 1, 2, 3, 3)
 		if("Medium Bomb")

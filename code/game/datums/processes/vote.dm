@@ -193,7 +193,7 @@ PROCESS_DEF(vote)
 		if(started_time != null && !check_rights(R_ADMIN))
 			var/next_allowed_time = (started_time + CONFIG_GET(/decl/configuration_entry/vote_delay))
 			if(next_allowed_time > world.time)
-				return 0
+				return FALSE
 
 		reset()
 		switch(vote_type)
@@ -201,7 +201,7 @@ PROCESS_DEF(vote)
 				choices.Add("Restart Round", "Continue Playing")
 			if("gamemode")
 				if(global.PCticker.current_state >= GAME_STATE_SETTING_UP)
-					return 0
+					return FALSE
 				choices.Add(global.CTconfiguration.votable_modes)
 			if("crew_transfer")
 				if(check_rights(R_ADMIN | R_MOD, 0))
@@ -210,23 +210,23 @@ PROCESS_DEF(vote)
 				else
 					if(!GLOBL.security_level.can_call_transfer)
 						to_chat(initiator_key, "The current alert status is too high to call for a crew transfer!")
-						return 0
+						return FALSE
 					if(global.PCticker.current_state <= GAME_STATE_SETTING_UP)
 						to_chat(initiator_key, "The crew transfer button has been disabled!")
-						return 0
+						return FALSE
 					question = "End the shift?"
 					choices.Add("Initiate Crew Transfer", "Continue The Round")
 			if("custom")
 				question = html_encode(input(usr, "What is the vote for?") as text | null)
 				if(isnull(question))
-					return 0
+					return FALSE
 				for(var/i in 1 to 10)
 					var/option = capitalize(html_encode(input(usr, "Please enter an option or hit cancel to finish") as text | null))
 					if(!option || mode || !usr.client)
 						break
 					choices.Add(option)
 			else
-				return 0
+				return FALSE
 		mode = vote_type
 		initiator = initiator_key
 		started_time = world.time
@@ -268,8 +268,8 @@ PROCESS_DEF(vote)
 	*/
 
 		time_remaining = round(CONFIG_GET(/decl/configuration_entry/vote_period) / 10)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/process/vote/proc/interface(client/C)
 	if(isnull(C))

@@ -91,11 +91,11 @@ var/list/advance_cures = list(
 // Compares type then ID.
 /datum/disease/advance/IsSame(datum/disease/advance/D)
 	if(!(istype(D, /datum/disease/advance)))
-		return 0
+		return FALSE
 
 	if(src.GetDiseaseID() != D.GetDiseaseID())
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 // To add special resistances.
 /datum/disease/advance/cure(resistance = 1)
@@ -127,8 +127,8 @@ var/list/advance_cures = list(
 /datum/disease/advance/proc/HasSymptom(datum/symptom/S)
 	for_no_type_check(var/datum/symptom/symp, symptoms)
 		if(symp.id == S.id)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 // Will generate new unique symptoms, use this if there are none. Returns a list of symptoms that were generated.
 /datum/disease/advance/proc/GenerateSymptoms(type_level_limit = RANDOM_STARTING_LEVEL, amount_get = 0)

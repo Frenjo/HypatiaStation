@@ -61,14 +61,14 @@
 
 /obj/machinery/autolathe/proc/shock(mob/user, prb)
 	if(stat & (BROKEN | NOPOWER))		// unpowered, no shock
-		return 0
+		return FALSE
 	if(!prob(prb))
-		return 0
+		return FALSE
 	make_sparks(5, TRUE, src)
 	if(electrocute_mob(user, GET_AREA(src), src, 0.7))
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 /obj/machinery/autolathe/attack_tool(obj/item/tool, mob/user)
 	if(stat)

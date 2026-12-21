@@ -89,7 +89,7 @@
 	matter_amounts = alist(/decl/material/steel = 1.75 MATERIAL_SHEETS, /decl/material/glass = 0.25 MATERIAL_SHEETS)
 
 /obj/item/cell/infinite/use()
-	return 1
+	return TRUE
 
 /obj/item/cell/potato
 	name = "potato battery"

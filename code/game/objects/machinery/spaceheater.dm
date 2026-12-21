@@ -41,29 +41,8 @@
 		cell.emp_act(severity)
 	..(severity)
 
-/obj/machinery/space_heater/attackby(obj/item/I, mob/user)
-	if(istype(I, /obj/item/cell))
-		if(open)
-			if(cell)
-				to_chat(user, "There is already a power cell inside.")
-				return
-			else
-				// insert cell
-				var/obj/item/cell/C = usr.get_active_hand()
-				if(istype(C))
-					user.drop_item()
-					cell = C
-					C.forceMove(src)
-					C.add_fingerprint(usr)
-
-					user.visible_message(
-						SPAN_INFO("[user] inserts a power cell into [src]."),
-						SPAN_INFO("You insert the power cell into [src].")
-					)
-		else
-			to_chat(user, "The hatch must be open to insert a power cell.")
-			return
-	else if(isscrewdriver(I))
+/obj/machinery/space_heater/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
 		open = !open
 		user.visible_message(
 			SPAN_INFO("[user] [open ? "opens" : "closes"] the hatch on the [src]."),
@@ -73,9 +52,31 @@
 		if(!open && user.machine == src)
 			CLOSE_BROWSER(user, "window=spaceheater")
 			user.unset_machine()
-	else
-		..()
-	return
+		return TRUE
+
+	return ..()
+
+/obj/machinery/space_heater/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/cell))
+		if(!open)
+			to_chat(user, "The hatch must be open to insert a power cell.")
+			return TRUE
+		if(isnotnull(cell))
+			to_chat(user, "There is already a power cell inside.")
+			return TRUE
+
+		// insert cell
+		user.drop_item()
+		cell = I
+		I.forceMove(src)
+		I.add_fingerprint(user)
+		user.visible_message(
+			SPAN_INFO("[user] inserts a power cell into [src]."),
+			SPAN_INFO("You insert the power cell into [src].")
+		)
+		return TRUE
+
+	return ..()
 
 /obj/machinery/space_heater/attack_hand(mob/user)
 	src.add_fingerprint(user)

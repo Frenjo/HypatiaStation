@@ -46,41 +46,48 @@
 		spawn(fitting.dispenser_delay)
 			wait = FALSE
 
-/obj/machinery/pipedispenser/attackby(obj/item/W, mob/user)
-	src.add_fingerprint(usr)
-	if (istype(W, /obj/item/pipe) || istype(W, /obj/item/pipe_meter))
-		to_chat(user, SPAN_INFO("You put \the [W] back into \the [src]."))
-		user.drop_item()
-		qdel(W)
-		return
-	else if(iswrench(W))
-		if (unwrenched==0)
-			playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
+/obj/machinery/pipedispenser/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		add_fingerprint(user)
+		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
+		if(!unwrenched)
 			to_chat(user, SPAN_INFO("You begin to unfasten \the [src] from the floor..."))
-			if (do_after(user, 40))
-				user.visible_message( \
-					"[user] unfastens \the [src].", \
-					SPAN_INFO("You have unfastened \the [src]. Now it can be pulled somewhere else."), \
-					"You hear a ratchet.")
-				src.anchored = FALSE
-				src.stat |= MAINT
-				src.unwrenched = 1
-				if (usr.machine==src)
-					CLOSE_BROWSER(usr, "window=pipedispenser")
-		else /*if (unwrenched==1)*/
-			playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
+			if(do_after(user, 40) && !unwrenched)
+				user.visible_message(
+					"[user] unfastens \the [src].",
+					SPAN_INFO("You have unfastened \the [src]. Now it can be pulled somewhere else."),
+					"You hear a ratchet."
+				)
+				anchored = FALSE
+				stat |= MAINT
+				unwrenched = 1
+				if(user.machine == src)
+					CLOSE_BROWSER(user, "window=pipedispenser")
+		else
 			to_chat(user, SPAN_INFO("You begin to fasten \the [src] to the floor..."))
-			if (do_after(user, 20))
-				user.visible_message( \
-					"[user] fastens \the [src].", \
-					"\blue You have fastened \the [src]. Now it can dispense pipes.", \
-					"You hear a ratchet.")
-				src.anchored = TRUE
-				src.stat &= ~MAINT
-				src.unwrenched = 0
+			if(do_after(user, 20) && unwrenched)
+				user.visible_message(
+					"[user] fastens \the [src].",
+					SPAN_INFO("You have fastened \the [src]. Now it can dispense pipes."),
+					"You hear a ratchet."
+				)
+				anchored = TRUE
+				stat &= ~MAINT
+				unwrenched = 0
 				power_change()
-	else
-		return ..()
+		return TRUE
+
+	return ..()
+
+/obj/machinery/pipedispenser/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/pipe) || istype(I, /obj/item/pipe_meter))
+		add_fingerprint(user)
+		to_chat(user, SPAN_INFO("You put \the [I] back into \the [src]."))
+		user.drop_item()
+		qdel(I)
+		return TRUE
+
+	return ..()
 
 /obj/machinery/pipedispenser/disposal
 	name = "disposal pipe dispenser"

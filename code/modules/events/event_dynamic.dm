@@ -114,7 +114,7 @@ GLOBAL_GLOBL_LIST_NEW(event_last_fired)
 		if("Meteor")
 			meteor_shower()*/
 
-	return 1
+	return TRUE
 
 // Returns how many characters are currently active(not logged out, not AFK for more than 10 minutes)
 // with each role, indexed by role.

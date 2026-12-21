@@ -665,12 +665,12 @@
 
 /mob/living/carbon/human/abiotic(full_body = 0)
 	if(full_body && ((src.l_hand && !src.l_hand.abstract) || (src.r_hand && !src.r_hand.abstract) || (src.back || src.wear_mask || src.head || src.shoes || src.wear_uniform || src.wear_suit || src.glasses || src.l_ear || src.r_ear || src.gloves)))
-		return 1
+		return TRUE
 
 	if((src.l_hand && !src.l_hand.abstract) || (src.r_hand && !src.r_hand.abstract))
-		return 1
+		return TRUE
 
-	return 0
+	return FALSE
 
 
 /mob/living/carbon/human/proc/check_dna()
@@ -952,19 +952,19 @@
 			to_world("Reached stage 3 in [ticks] ticks")
 	to_world("Mob took [tdamage] tox damage")
 */
-//returns 1 if made bloody, returns 0 otherwise
+//returns TRUE if made bloody, returns FALSE otherwise
 
 /mob/living/carbon/human/add_blood(mob/living/carbon/human/M)
 	if(!..())
-		return 0
+		return FALSE
 	//if this blood isn't already in the list, add it
 	if(blood_DNA[M.dna.unique_enzymes])
-		return 0 //already bloodied with this blood. Cannot add more.
+		return FALSE //already bloodied with this blood. Cannot add more.
 	blood_DNA[M.dna.unique_enzymes] = M.dna.b_type
 	hand_blood_color = blood_color
 	src.update_inv_gloves()	//handles bloody hands overlays and updating
 	verbs += /mob/living/carbon/human/proc/bloody_doodle
-	return 1 //we applied blood to the item
+	return TRUE //we applied blood to the item
 
 /mob/living/carbon/human/clean_blood(clean_feet)
 	.=..()
@@ -972,7 +972,7 @@
 		feet_blood_color = null
 		feet_blood_DNA = null
 		update_inv_shoes(1)
-		return 1
+		return TRUE
 
 /mob/living/carbon/human/get_visible_implants(class = 0)
 	var/list/visible_implants = list()
@@ -1081,9 +1081,9 @@
 
 	if(isnotnull(species))
 		species.handle_post_spawn(src)
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 /mob/living/carbon/human/proc/bloody_doodle()
 	set category = PANEL_IC
@@ -1094,7 +1094,7 @@
 		return
 
 	if(usr != src)
-		return 0 //something is terribly wrong
+		return FALSE //something is terribly wrong
 
 	if(!bloody_hands)
 		verbs -= /mob/living/carbon/human/proc/bloody_doodle
@@ -1161,5 +1161,5 @@
 	if(internal_organs_by_name["brain"])
 		var/datum/organ/internal/brain = internal_organs_by_name["brain"]
 		if(brain && istype(brain))
-			return 1
-	return 0
+			return TRUE
+	return FALSE

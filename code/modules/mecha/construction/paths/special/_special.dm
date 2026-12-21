@@ -18,14 +18,14 @@
 			"key" = optional_circuit,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed [optional_circuit_name] module",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened peripherals control module"
 		),
 		list(
 			"desc" = "The [optional_circuit_name] module is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured [optional_circuit_name] module",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed [optional_circuit_name] module"
 		)
 	)
@@ -38,14 +38,14 @@
 			"key" = scanning_module,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed [scanning_module::name]",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened [optional_circuit_name] module"
 		),
 		list(
 			"desc" = "\A [scanning_module::name] is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured [scanning_module::name]",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed [scanning_module::name]"
 		),
 		list(
@@ -53,14 +53,14 @@
 			"key" = capacitor,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed [capacitor::name]",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened [scanning_module::name]"
 		),
 		list(
 			"desc" = "\A [capacitor::name] is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured [capacitor::name]",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed [capacitor::name]"
 		)
 	)
@@ -73,7 +73,7 @@
 			"key" = /obj/item/bluespace_crystal/artificial,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed artificial bluespace crystal",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened [capacitor::name]"
 		),
 		list(
@@ -81,15 +81,15 @@
 			"key" = /obj/item/stack/cable_coil,
 			"amount" = 4,
 			"message" = "wired artificial bluespace crystal",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed artificial bluespace crystal"
 		),
 		list(
 			"desc" = "The artificial bluespace crystal is wired.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"amount" = 4,
 			"message" = "secured artificial bluespace crystal",
-			"back_key" = /obj/item/wirecutters,
+			"back_key" = /decl/tool/wirecutters,
 			"back_message" = "disconnected artificial bluespace crystal"
 		),
 		list(
@@ -97,21 +97,21 @@
 			"key" = internal_armour,
 			"amount" = 5,
 			"message" = "installed internal armour layer",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened artificial bluespace crystal"
 		),
 		list(
 			"desc" = "The internal armour layer is installed.",
-			"key" = /obj/item/wrench,
+			"key" = /decl/tool/wrench,
 			"message" = "wrenched internal armour layer",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed internal armour layer"
 		),
 		list(
 			"desc" = "The internal armour layer is wrenched.",
-			"key" = /obj/item/welding_torch,
+			"key" = /decl/tool/welder,
 			"message" = "welded internal armour layer",
-			"back_key" = /obj/item/wrench,
+			"back_key" = /decl/tool/wrench,
 			"back_message" = "unfastened internal armour layer"
 		),
 		list(
@@ -119,21 +119,21 @@
 			"key" = external_armour,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed external armour plates",
-			"back_key" = /obj/item/welding_torch,
+			"back_key" = /decl/tool/welder,
 			"back_message" = "cut away internal armour layer"
 		),
 		list(
 			"desc" = "The external armour plates are installed.",
-			"key" = /obj/item/wrench,
+			"key" = /decl/tool/wrench,
 			"message" = "wrenched external armour plates",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed external armour plates"
 		),
 		list(
 			"desc" = "The external armour plates are wrenched.",
-			"key" = /obj/item/welding_torch,
+			"key" = /decl/tool/welder,
 			"message" = "welded external armour plates",
-			"back_key" = /obj/item/wrench,
+			"back_key" = /decl/tool/wrench,
 			"back_message" = "unfastened external armour plates"
 		)
 	)

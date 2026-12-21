@@ -29,35 +29,35 @@
 
 /obj/machinery/containment_field/attack_hand(mob/user)
 	if(!in_range(src, user))
-		return 0
+		return FALSE
 	else
 		shock(user)
-		return 1
+		return TRUE
 
 /obj/machinery/containment_field/blob_act()
-	return 0
+	return FALSE
 
 /obj/machinery/containment_field/ex_act(severity)
-	return 0
+	return FALSE
 
 /obj/machinery/containment_field/meteorhit()
-	return 0
+	return FALSE
 
 /obj/machinery/containment_field/HasProximity(atom/movable/AM)
 	if(issilicon(AM) && prob(40))
 		shock(AM)
-		return 1
+		return TRUE
 	if(iscarbon(AM) && prob(50))
 		shock(AM)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/machinery/containment_field/proc/shock(mob/living/user)
 	if(hasShocked)
-		return 0
+		return FALSE
 	if(!FG1 || !FG2)
 		qdel(src)
-		return 0
+		return FALSE
 	if(iscarbon(user))
 		make_sparks(5, TRUE, user.loc)
 
@@ -105,7 +105,7 @@
 
 /obj/machinery/containment_field/proc/set_master(master1, master2)
 	if(!master1 || !master2)
-		return 0
+		return FALSE
 	FG1 = master1
 	FG2 = master2
-	return 1
+	return TRUE

@@ -253,7 +253,7 @@
 			locked = 0
 
 		if(!locked)
-			return 1
+			return TRUE
 
 //checks for whether the machine can be activated or not should already have occurred by this point
 /obj/machinery/suspension_gen/proc/activate()

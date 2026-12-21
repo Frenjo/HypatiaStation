@@ -158,7 +158,7 @@
 		return
 	cable.use(amount)
 	update_equip_info()
-	return 1
+	return TRUE
 
 /obj/item/mecha_equipment/tool/cable_layer/proc/reset()
 	last_piece = null
@@ -206,4 +206,4 @@
 
 	//new_cable.mergeConnectedNetworksOnTurf()
 	last_piece = new_cable
-	return 1
+	return TRUE

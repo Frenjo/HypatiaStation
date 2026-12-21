@@ -136,8 +136,8 @@ var/const/VOX_DELAY = 100 // 10 seconds
 						SOUND_TO(M, voice)
 		else
 			SOUND_TO(only_listener, voice)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /proc/vox_word_exists(word)
 	return fexists("[VOX_PATH][word].wav")

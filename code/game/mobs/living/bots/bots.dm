@@ -268,30 +268,30 @@
 // Movement through doors allowed if ID has access
 /proc/LinkBlockedWithAccess(turf/A, turf/B, obj/item/card/id/card)
 	if(A == null || B == null)
-		return 1
+		return TRUE
 	var/adir = get_dir(A, B)
 	var/rdir = get_dir(B, A)
 	if((adir & (NORTH | SOUTH)) && (adir & (EAST | WEST)))	//	diagonal
 		var/iStep = get_step(A, adir & (NORTH | SOUTH))
 		if(!LinkBlockedWithAccess(A, iStep, card) && !LinkBlockedWithAccess(iStep, B, card))
-			return 0
+			return FALSE
 
 		var/pStep = get_step(A, adir & (EAST|WEST))
 		if(!LinkBlockedWithAccess(A, pStep, card) && !LinkBlockedWithAccess(pStep, B, card))
-			return 0
-		return 1
+			return FALSE
+		return TRUE
 
 	if(DirBlockedWithAccess(A, adir, card))
-		return 1
+		return TRUE
 
 	if(DirBlockedWithAccess(B, rdir, card))
-		return 1
+		return TRUE
 
 	for(var/obj/O in B)
 		if(O.density && !istype(O, /obj/machinery/door) && !O.is_on_border())
-			return 1
+			return TRUE
 
-	return 0
+	return FALSE
 
 // Returns true if direction is blocked from loc
 // Checks doors against access with given ID
@@ -300,9 +300,9 @@
 		if(!D.density)
 			continue
 		if(D.dir == SOUTHWEST)
-			return 1
+			return TRUE
 		if(D.dir == dir)
-			return 1
+			return TRUE
 
 	for(var/obj/machinery/door/D in loc)
 		if(!D.density)
@@ -315,4 +315,4 @@
 			//if((dir & EAST ) && (D.dir & (NORTH|SOUTH)))	return !D.check_access(card)
 		else
 			return !D.check_access(card)	// it's a real, air blocking door
-	return 0
+	return FALSE

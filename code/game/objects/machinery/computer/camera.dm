@@ -21,7 +21,7 @@
 	if ((get_dist(user, src) > 1 || !( user.canmove ) || user.blinded || !( current ) || !( current.status )) && (!issilicon(user)))
 		return null
 	user.reset_view(current)
-	return 1
+	return TRUE
 
 /obj/machinery/computer/security/attack_hand(mob/user)
 	if(src.z > 6)
@@ -47,13 +47,13 @@
 	var/t = input(user, "Which camera should you change to?") as null|anything in D
 	if(!t)
 		user.unset_machine()
-		return 0
+		return FALSE
 
 	var/obj/machinery/camera/C = D[t]
 
 	if(t == "Cancel")
 		user.unset_machine()
-		return 0
+		return FALSE
 
 	if(C)
 		switch_to_camera(user, C)
@@ -64,14 +64,14 @@
 /obj/machinery/computer/security/proc/can_access_camera(obj/machinery/camera/C)
 	var/list/shared_networks = src.network & C.network
 	if(length(shared_networks))
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/machinery/computer/security/proc/switch_to_camera(mob/user, obj/machinery/camera/C)
 	if((get_dist(user, src) > 1 || user.machine != src || user.blinded || !user.canmove || !C.can_use()) && !isAI(user))
 		if(!C.can_use() && !isAI(user))
 			src.current = null
-		return 0
+		return FALSE
 	else
 		if(isAI(user))
 			var/mob/living/silicon/ai/A = user
@@ -80,7 +80,7 @@
 		else
 			src.current = C
 			use_power(50)
-		return 1
+		return TRUE
 
 //Camera control: moving.
 /obj/machinery/computer/security/proc/jump_on_click(mob/user, A)

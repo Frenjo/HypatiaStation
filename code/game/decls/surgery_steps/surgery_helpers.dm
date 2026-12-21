@@ -10,9 +10,9 @@
 
 /proc/do_surgery(mob/living/M, mob/living/user, obj/item/tool)
 	if(!iscarbon(M))
-		return 0
+		return FALSE
 	if(user.a_intent == INTENT_HARM) //check for Hippocratic Oath
-		return 0
+		return FALSE
 	for_no_type_check(var/decl/surgery_step/S, GET_DECL_SUBTYPE_INSTANCES(/decl/surgery_step))
 		//check if tool is right or close enough and if this step is possible
 		if(S.tool_quality(tool) && S.can_use(user, M, user.get_target_zone(), tool) && S.is_valid_mutantrace(M))
@@ -22,8 +22,8 @@
 				S.end_step(user, M, user.get_target_zone(), tool)		//finish successfully
 			else														//or
 				S.fail_step(user, M, user.get_target_zone(), tool)		//malpractice~
-			return	1	  												//don't want to do weapony things after surgery
-	return 0
+			return TRUE	  												//don't want to do weapony things after surgery
+	return FALSE
 
 /datum/surgery_status
 	var/eyes	=	0

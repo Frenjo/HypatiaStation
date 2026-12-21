@@ -26,4 +26,4 @@
 
 /obj/effect/blob/node/run_action()
 	Pulse(0, 0)
-	return 0
+	return FALSE

@@ -23,8 +23,8 @@ var/const/WIRE_EXPLODE = 1
 /datum/wires/explosive/c4/CanUse(mob/living/L)
 	var/obj/item/plastique/P = holder
 	if(P.open_panel)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/wires/explosive/c4/explode()
 	var/obj/item/plastique/P = holder

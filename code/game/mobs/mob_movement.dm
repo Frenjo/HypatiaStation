@@ -251,7 +251,7 @@
 					anim(mobloc, mob, 'icons/mob/mob.dmi', , "shadow", , L.dir)
 				L.forceMove(get_step(L, direction))
 			L.set_dir(direction)
-	return 1
+	return TRUE
 
 /*
  * process_pulling

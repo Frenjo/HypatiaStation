@@ -131,7 +131,7 @@ var/list/datum/puddle/puddles = list()
 	update_icon2()
 
 /obj/effect/liquid/Move()
-	return 0
+	return FALSE
 
 /obj/effect/liquid/Destroy()
 	controller.liquid_objects.Remove(src)
@@ -159,44 +159,44 @@ var/list/datum/puddle/puddles = list()
 			icon_state = "7"
 
 /turf/proc/can_accept_liquid(from_direction)
-	return 0
+	return FALSE
 /turf/proc/can_leave_liquid(from_direction)
-	return 0
+	return FALSE
 
 /turf/space/can_accept_liquid(from_direction)
-	return 1
+	return TRUE
 /turf/space/can_leave_liquid(from_direction)
-	return 1
+	return TRUE
 
 /turf/open/floor/can_accept_liquid(from_direction)
 	for(var/obj/structure/window/W in src)
 		if(W.dir in list(5,6,9,10))
-			return 0
+			return FALSE
 		if(W.dir & from_direction)
-			return 0
+			return FALSE
 	for(var/obj/O in src)
 		if(!O.liquid_pass())
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /turf/open/floor/can_leave_liquid(to_direction)
 	for(var/obj/structure/window/W in src)
 		if(W.dir in list(5,6,9,10))
-			return 0
+			return FALSE
 		if(W.dir & to_direction)
-			return 0
+			return FALSE
 	for(var/obj/O in src)
 		if(!O.liquid_pass())
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /turf/closed/wall/can_accept_liquid(from_direction)
-	return 0
+	return FALSE
 /turf/closed/wall/can_leave_liquid(from_direction)
-	return 0
+	return FALSE
 
 /obj/proc/liquid_pass()
-	return 1
+	return TRUE
 
 /obj/machinery/door/liquid_pass()
 	return !density

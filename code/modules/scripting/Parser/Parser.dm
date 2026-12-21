@@ -124,10 +124,10 @@
 	if(curToken.value!=val || !istype(curToken, type))
 		if(err)
 			errors += new/scriptError/ExpectedToken(val, curToken)
-		return 0
+		return FALSE
 	if(skip)
 		NextToken()
-	return 1
+	return TRUE
 
 /n_Parser/nS_Parser/proc/AddBlock(node/BlockDefinition/B)
 	blocks.Push(curBlock)
@@ -135,9 +135,9 @@
 
 /n_Parser/nS_Parser/proc/EndBlock()
 	if(curBlock == global_block)
-		return 0
+		return FALSE
 	curBlock = blocks.Pop()
-	return 1
+	return TRUE
 
 /n_Parser/nS_Parser/proc/ParseAssignment()
 	var/name = curToken.value

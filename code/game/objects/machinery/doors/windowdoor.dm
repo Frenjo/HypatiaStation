@@ -72,17 +72,17 @@
 
 /obj/machinery/door/window/CheckExit(atom/movable/mover, turf/target)
 	if(istype(mover) && HAS_PASS_FLAGS(mover, PASS_FLAG_GLASS))
-		return 1
+		return TRUE
 	if(get_dir(loc, target) == dir)
 		return !density
 	else
-		return 1
+		return TRUE
 
 /obj/machinery/door/window/open()
 	if(operating == 1) //doors can still open when emag-disabled
-		return 0
+		return FALSE
 	if(!global.PCticker)
-		return 0
+		return FALSE
 	if(!operating) //in case of emag
 		operating = 1
 	flick("[base_state]opening", src)
@@ -97,11 +97,11 @@
 
 	if(operating == 1) //emag again
 		operating = 0
-	return 1
+	return TRUE
 
 /obj/machinery/door/window/close()
 	if(operating)
-		return 0
+		return FALSE
 	operating = 1
 	flick("[base_state]closing", src)
 	playsound(src, 'sound/machines/windowdoor.ogg', 100, 1)
@@ -116,7 +116,7 @@
 	sleep(10)
 
 	operating = 0
-	return 1
+	return TRUE
 
 /obj/machinery/door/window/proc/take_damage(damage)
 	health = max(0, health - damage)

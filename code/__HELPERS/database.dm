@@ -1,7 +1,7 @@
 #define FAILED_DB_CONNECTION_CUTOFF 5
 /proc/setup_database_connection()
 	if(GLOBL.failed_db_connections > FAILED_DB_CONNECTION_CUTOFF)	//If it failed to establish a connection more than 5 times in a row, don't bother attempting to conenct anymore.
-		return 0
+		return FALSE
 
 	if(isnull(GLOBL.dbcon))
 		GLOBL.dbcon = new /DBConnection()
@@ -23,17 +23,17 @@
 //This proc ensures that the connection to the feedback database (global variable dbcon) is established
 /proc/establish_db_connection()
 	if(GLOBL.failed_db_connections > FAILED_DB_CONNECTION_CUTOFF)
-		return 0
+		return FALSE
 
 	if(!GLOBL.dbcon?.IsConnected())
 		return setup_database_connection()
 	else
-		return 1
+		return TRUE
 
 //These two procs are for the old database, while it's being phased out. See the tgstation.sql file in the SQL folder for more information.
 /proc/setup_old_database_connection()
 	if(GLOBL.failed_old_db_connections > FAILED_DB_CONNECTION_CUTOFF)	//If it failed to establish a connection more than 5 times in a row, don't bother attempting to conenct anymore.
-		return 0
+		return FALSE
 
 	if(isnull(GLOBL.dbcon_old))
 		GLOBL.dbcon_old = new /DBConnection()
@@ -55,10 +55,10 @@
 //This proc ensures that the connection to the feedback database (global variable dbcon) is established
 /proc/establish_old_db_connection()
 	if(GLOBL.failed_old_db_connections > FAILED_DB_CONNECTION_CUTOFF)
-		return 0
+		return FALSE
 
 	if(!GLOBL.dbcon_old?.IsConnected())
 		return setup_old_database_connection()
 	else
-		return 1
+		return TRUE
 #undef FAILED_DB_CONNECTION_CUTOFF

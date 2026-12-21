@@ -112,7 +112,7 @@
 			death()
 			blinded = 1
 			silent = 0
-			return 1
+			return TRUE
 
 		//Handling EMP effect in the Life(), it's made VERY simply, and has some additional effects handled elsewhere
 		if(emp_damage)			//This is pretty much a damage type only used by MMIs, dished out by the emp_act
@@ -182,7 +182,7 @@
 
 		if(druggy)
 			druggy = max(druggy - 1, 0)
-	return 1
+	return TRUE
 
 /mob/living/brain/proc/handle_regular_hud_updates()
 	if(stat == DEAD || (MUTATION_XRAY in mutations))
@@ -221,7 +221,7 @@
 			if(isnotnull(client) && !client.adminobs)
 				reset_view(null)
 
-	return 1
+	return TRUE
 
 /*/mob/living/brain/emp_act(severity)
 	if(!(container && istype(container, /obj/item/mmi)))

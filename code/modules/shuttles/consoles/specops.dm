@@ -5,4 +5,4 @@
 
 /obj/machinery/computer/shuttle_control/specops/attack_ai(mob/user)
 	FEEDBACK_ACCESS_DENIED(user)
-	return 1
+	return TRUE

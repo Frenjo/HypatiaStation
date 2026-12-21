@@ -180,7 +180,7 @@
 	else if(last_ch != charging)
 		queue_icon_update()
 
-//Returns 1 if the APC should attempt to charge
+//Returns TRUE if the APC should attempt to charge
 /obj/machinery/power/apc/proc/attempt_charging()
 	return (chargemode && charging == 1 && operating)
 
@@ -207,12 +207,12 @@
 
 /obj/machinery/power/apc/proc/shock(mob/user, prb)
 	if(!prob(prb))
-		return 0
+		return FALSE
 	make_sparks(5, TRUE, src)
 	if(electrocute_mob(user, src, src))
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 // overload all the lights in this APC area
 /obj/machinery/power/apc/proc/overload_lighting()

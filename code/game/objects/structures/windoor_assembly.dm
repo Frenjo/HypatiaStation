@@ -51,11 +51,11 @@
 
 /obj/structure/windoor_assembly/CheckExit(atom/movable/mover, turf/target)
 	if(istype(mover) && HAS_PASS_FLAGS(mover, PASS_FLAG_GLASS))
-		return 1
+		return TRUE
 	if(get_dir(loc, target) == dir)
 		return !density
 	else
-		return 1
+		return TRUE
 
 /obj/structure/windoor_assembly/attackby(obj/item/W, mob/user)
 	//I really should have spread this out across more states but thin little windoors are hard to sprite.
@@ -291,7 +291,7 @@
 
 	if(src.anchored)
 		to_chat(usr, SPAN_WARNING("It is fastened to the floor; therefore, you can't rotate it!"))
-		return 0
+		return FALSE
 	if(src.state != "01")
 		update_nearby_tiles(need_rebuild = 1) //Compel updates before
 
@@ -322,8 +322,8 @@
 
 /obj/structure/windoor_assembly/proc/update_nearby_tiles(need_rebuild)
 	if(!global.PCair)
-		return 0
+		return FALSE
 
 	global.PCair.mark_for_update(loc)
 
-	return 1
+	return TRUE

@@ -85,14 +85,14 @@
 
 /obj/item/suit_cooling_unit/proc/attached_to_suit(mob/M)
 	if(!ishuman(M))
-		return 0
+		return FALSE
 
 	var/mob/living/carbon/human/H = M
 
 	if(isnull(H.wear_suit) || H.suit_store != src)
-		return 0
+		return FALSE
 
-	return 1
+	return TRUE
 
 /obj/item/suit_cooling_unit/proc/turn_on()
 	if(!cell)

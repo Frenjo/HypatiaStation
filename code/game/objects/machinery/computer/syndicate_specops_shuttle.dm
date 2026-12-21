@@ -177,8 +177,8 @@ var/syndicate_elite_shuttle_timeleft = 0
 		to_chat(M, SPAN_WARNING("You have arrived to [GLOBL.current_map.station_name]. Commence operation!"))
 
 /proc/syndicate_elite_can_move()
-	if(syndicate_elite_shuttle_moving_to_station || syndicate_elite_shuttle_moving_to_mothership) return 0
-	else return 1
+	if(syndicate_elite_shuttle_moving_to_station || syndicate_elite_shuttle_moving_to_mothership) return FALSE
+	else return TRUE
 
 /obj/machinery/computer/syndicate_elite_shuttle/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	if(stat & (BROKEN | NOPOWER))

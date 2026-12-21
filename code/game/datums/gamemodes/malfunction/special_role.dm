@@ -2,6 +2,7 @@
 	name = "Malfunctioning AI"
 
 	role_type = SPECIAL_ROLE_MALF_AI
+	ban_name = "malf AI"
 
 	report_name = "malfunctioning AI"
 	report_game_mode = /datum/game_mode/malfunction
@@ -34,7 +35,7 @@
 /decl/special_role/malf_ai/get_roundstart_candidates(datum/game_mode/mode)
 	. = list()
 	for(var/mob/dead/new_player/player in GLOBL.dead_mob_list)
-		if(player.mind?.assigned_job?.type == /datum/job/ai)
+		if(player.mind?.assigned_job?.type == /datum/job/ai && !is_banned(player))
 			. += player.mind
 
 /decl/special_role/malf_ai/on_removal(datum/mind/malf)
@@ -282,5 +283,5 @@
 /decl/special_role/malf_ai/get_creation_candidates()
 	. = list()
 	for(var/mob/living/silicon/ai/ai in GLOBL.player_list)
-		if(isnotnull(ai.client) && isnotnull(ai.mind) && !ai.mind.has_special_role(type))
+		if(isnotnull(ai.client) && isnotnull(ai.mind) && !ai.mind.has_special_role(type) && !is_banned(ai))
 			. += ai

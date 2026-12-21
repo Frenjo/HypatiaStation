@@ -59,19 +59,19 @@
 	if(assembly && assembly.upgrades)
 		return (locate(/obj/item/stack/sheet/plasma) in assembly.upgrades)
 	else
-		return 0
+		return FALSE
 
 /obj/machinery/camera/proc/isXRay()
 	if(assembly && assembly.upgrades)
 		return (locate(/obj/item/reagent_holder/food/snacks/grown/carrot) in assembly.upgrades)
 	else
-		return 0
+		return FALSE
 
 /obj/machinery/camera/proc/isMotion()
 	if(assembly && assembly.upgrades)
 		return (locate(/obj/item/assembly/prox_sensor) in assembly.upgrades)
 	else
-		return 0
+		return FALSE
 
 // UPGRADE PROCS
 

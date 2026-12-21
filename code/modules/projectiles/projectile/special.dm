@@ -9,11 +9,11 @@
 
 /obj/projectile/ion/on_hit(atom/target, blocked = 0)
 	empulse(target, 1, 1)
-	return 1
+	return TRUE
 
 /obj/projectile/ion/pistol/on_hit(atom/target, blocked = 0)
 	empulse(target, 0, 0, 0)
-	return 1
+	return TRUE
 
 /obj/projectile/bullet/gyro
 	name = "explosive bolt"
@@ -24,7 +24,7 @@
 
 /obj/projectile/bullet/gyro/on_hit(atom/target, blocked = 0)
 	explosion(target, -1, 0, 2)
-	return 1
+	return TRUE
 
 /obj/projectile/temp
 	name = "freeze beam"
@@ -41,7 +41,7 @@
 	if(ismob(target))
 		var/mob/M = target
 		M.bodytemperature = temperature
-	return 1
+	return TRUE
 
 /obj/projectile/meteor
 	name = "meteor"
@@ -67,6 +67,6 @@
 				if(!M.stat && !isAI(M))
 					shake_camera(M, 3, 1)
 			qdel(src)
-			return 1
+			return TRUE
 	else
-		return 0
+		return FALSE

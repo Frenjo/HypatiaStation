@@ -13,6 +13,14 @@ var/jobban_keylist[0]		//to store the keys & ranks
 	jobban_keylist.Add("[ckey] - [rank]")
 	jobban_savebanfile()
 
+// Returns TRUE if a saved job ban is for exactly the provided target, which should be "[ckey] - [rank]".
+// Saved bans can have " ## [reason]" on the end.
+/proc/jobban_matches(ban, target)
+	if(!length(target) || findtext(ban, target) != 1)
+		return FALSE
+	var/rest = copytext(ban, length(target) + 1)
+	return !length(rest) || findtext(rest, " ##") == 1
+
 //returns a reason if M is banned from rank, returns 0 otherwise
 /proc/jobban_isbanned(mob/M, rank)
 	if(M && rank)
@@ -27,10 +35,10 @@ var/jobban_keylist[0]		//to store the keys & ranks
 				return "Whitelisted Job"
 
 		for (var/s in jobban_keylist)
-			if( findtext(s,"[M.ckey] - [rank]") == 1 )
-				var/startpos = findtext(s, "## ")+3
-				if(startpos && startpos<length(s))
-					var/text = copytext(s, startpos, 0)
+			if(jobban_matches(s, "[M.ckey] - [rank]"))
+				var/reason_start = findtext(s, "## ")
+				if(reason_start)
+					var/text = copytext(s, reason_start + 3)
 					if(text)
 						return text
 				return "Reason Unspecified"
@@ -105,10 +113,12 @@ DEBUG
 	text2file(formatted_log,"data/ban_unban_log.txt")
 
 
+// Removes a saved job ban. X should be "[ckey] - [rank]".
 /proc/jobban_remove(X)
+	X = trimtext(X)
 	for (var/i = 1; i <= length(jobban_keylist); i++)
-		if( findtext(jobban_keylist[i], "[X]") )
+		if(jobban_matches(jobban_keylist[i], X))
 			jobban_keylist.Remove(jobban_keylist[i])
 			jobban_savebanfile()
-			return 1
-	return 0
+			return TRUE
+	return FALSE

@@ -55,29 +55,29 @@ you will have to do something like if(client.holder.rights & R_ADMIN) yourself.
 		if(rights_required)
 			if(usr.client.holder)
 				if(rights_required & usr.client.holder.rights)
-					return 1
+					return TRUE
 				else
 					if(show_msg)
 						to_chat(usr, SPAN_WARNING("Error: You do not have sufficient rights to do that. You require one of the following flags:[rights2text(rights_required," ")]."))
 		else
 			if(usr.client.holder)
-				return 1
+				return TRUE
 			else
 				if(show_msg)
 					FEEDBACK_COMMAND_ADMIN_ONLY(usr)
-	return 0
+	return FALSE
 
 //probably a bit iffy - will hopefully figure out a better solution
 /proc/check_if_greater_rights_than(client/other)
 	if(usr && usr.client)
 		if(usr.client.holder)
 			if(!other || !other.holder)
-				return 1
+				return TRUE
 			if(usr.client.holder.rights != other.holder.rights)
 				if( (usr.client.holder.rights & other.holder.rights) == other.holder.rights )
-					return 1	//we have all the rights they have and more
+					return TRUE	//we have all the rights they have and more
 		to_chat(usr, SPAN_WARNING("ERROR: Cannot proceed. They have more than or equal rights to us."))
-	return 0
+	return FALSE
 
 
 
@@ -86,4 +86,4 @@ you will have to do something like if(client.holder.rights & R_ADMIN) yourself.
 	if(holder)
 		holder.disassociate()
 		qdel(holder)
-	return 1
+	return TRUE

@@ -44,11 +44,11 @@
 
 /datum/shuttle/ferry/emergency/can_launch(user)
 	if(!location && global.PCemergency.has_hostile_environment())
-		return 0
+		return FALSE
 	if(istype(user, /obj/machinery/computer/shuttle_control/emergency))
 		var/obj/machinery/computer/shuttle_control/emergency/C = user
 		if(!C.has_authorisation())
-			return 0
+			return FALSE
 	return ..()
 
 /datum/shuttle/ferry/emergency/can_force(user)
@@ -58,14 +58,14 @@
 		//initiating or cancelling a launch ALWAYS requires authorisation, but if we are already set to launch anyways than forcing does not.
 		//this is so that people can force launch if the docking controller cannot safely undock without needing X heads to swipe.
 		if(!(process_state == WAIT_LAUNCH || C.has_authorisation()))
-			return 0
+			return FALSE
 	return ..()
 
 /datum/shuttle/ferry/emergency/can_cancel(user)
 	if(istype(user, /obj/machinery/computer/shuttle_control/emergency))
 		var/obj/machinery/computer/shuttle_control/emergency/C = user
 		if(!C.has_authorisation())
-			return 0
+			return FALSE
 	return ..()
 
 /datum/shuttle/ferry/emergency/launch(user)

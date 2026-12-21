@@ -1,8 +1,9 @@
 /decl/special_role
 	var/name
 
-	var/role_type // The role's name in text, which is also used for job bans.
+	var/role_type // The role's name in text.
 	var/role_flag
+	var/ban_name = null // What somebody is banned as to keep them out of this role, or null if only a ban from every antagonist does. Existing bans are stored under these, so they can't be changed.
 
 	// Jobs that can't be this special role at roundstart.
 	var/list/restricted_jobs = list()

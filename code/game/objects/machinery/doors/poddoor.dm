@@ -17,7 +17,7 @@
 	if(!density)
 		return ..()
 	else
-		return 0
+		return FALSE
 
 /obj/machinery/door/poddoor/attack_tool(obj/item/tool, mob/user)
 	if(can_force_with(tool))
@@ -47,7 +47,7 @@
 	if(operating == 1) //doors can still open when emag-disabled
 		return
 	if(!global.PCticker)
-		return 0
+		return FALSE
 	if(!operating) //in case of emag
 		operating = 1
 	flick("pdoorc0", src)
@@ -63,7 +63,7 @@
 	if(autoclose)
 		spawn(150)
 			autoclose()
-	return 1
+	return TRUE
 
 /obj/machinery/door/poddoor/close()
 	if(operating)

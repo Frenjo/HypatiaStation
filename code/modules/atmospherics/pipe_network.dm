@@ -55,7 +55,7 @@
 
 /datum/pipe_network/proc/merge(datum/pipe_network/giver)
 	if(giver == src)
-		return 0
+		return FALSE
 
 	normal_members |= giver.normal_members
 
@@ -75,7 +75,7 @@
 	giver.gases.Cut()
 	giver.normal_members.Cut()
 	giver.line_members.Cut()
-	return 1
+	return TRUE
 
 /datum/pipe_network/proc/update_network_gases()
 	//Go through membership roster and make sure gases is up to date

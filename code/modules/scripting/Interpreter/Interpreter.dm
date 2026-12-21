@@ -245,11 +245,11 @@
 	RunBlock(block)
 	if(max_iterations > 0 && count >= max_iterations)
 		RaiseError(new/runtimeError/IterationLimitReached())
-		return 0
+		return FALSE
 	if(status & (BREAKING|RETURNING))
-		return 0
+		return FALSE
 	status &= ~CONTINUING
-	return 1
+	return TRUE
 
 /*
 	Proc: GetFunction

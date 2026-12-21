@@ -17,7 +17,7 @@
 		icon_state = "darts-5"
 	else
 		icon_state = "darts-[darts]"
-	return 1
+	return TRUE
 
 /obj/item/gun/dartgun
 	name = "dart gun"
@@ -35,7 +35,7 @@
 /obj/item/gun/dartgun/update_icon()
 	if(!cartridge)
 		icon_state = "dartgun-empty"
-		return 1
+		return TRUE
 
 	if(!cartridge.darts)
 		icon_state = "dartgun-0"
@@ -43,7 +43,7 @@
 		icon_state = "dartgun-5"
 	else
 		icon_state = "dartgun-[cartridge.darts]"
-	return 1
+	return TRUE
 
 /obj/item/gun/dartgun/New()
 	. = ..()
@@ -73,14 +73,14 @@
 
 		if(!D.darts)
 			to_chat(user, SPAN_INFO("[D] is empty."))
-			return 0
+			return FALSE
 
 		if(cartridge)
 			if(cartridge.darts <= 0)
 				src.remove_cartridge()
 			else
 				to_chat(user, SPAN_INFO("There's already a cartridge in [src]."))
-				return 0
+				return FALSE
 
 		user.drop_item()
 		cartridge = D
@@ -104,12 +104,12 @@
 
 /obj/item/gun/dartgun/can_fire()
 	if(!cartridge)
-		return 0
+		return FALSE
 	else
 		return cartridge.darts
 
 /obj/item/gun/dartgun/proc/has_selected_beaker_reagents()
-	return 0
+	return FALSE
 
 /obj/item/gun/dartgun/proc/remove_cartridge()
 	if(cartridge)
@@ -209,7 +209,7 @@
 	..()
 
 /obj/item/gun/dartgun/can_hit(mob/living/target, mob/living/user)
-	return 1
+	return TRUE
 
 /obj/item/gun/dartgun/attack_self(mob/user)
 	user.set_machine(src)
@@ -245,11 +245,11 @@
 
 /obj/item/gun/dartgun/proc/check_beaker_mixing(obj/item/B)
 	if(!mixing || !beakers)
-		return 0
+		return FALSE
 	for(var/obj/item/M in mixing)
 		if(M == B)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /obj/item/gun/dartgun/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()

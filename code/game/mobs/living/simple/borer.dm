@@ -429,8 +429,9 @@
 
 //Procs for grabbing players.
 /mob/living/simple/borer/proc/request_player()
+	var/decl/special_role/cortical_borer/borer_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	for(var/mob/dead/ghost/O in GLOBL.player_list)
-		if(jobban_isbanned(O, "Syndicate"))
+		if(borer_role.is_banned(O))
 			continue
 		if(O.client)
 			if(O.client.prefs.be_special & BE_ALIEN)

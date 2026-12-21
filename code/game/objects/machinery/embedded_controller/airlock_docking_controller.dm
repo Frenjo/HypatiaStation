@@ -58,7 +58,7 @@
 	if(clean)
 		program.receive_user_command(href_list["command"])
 
-	return 1
+	return TRUE
 
 
 

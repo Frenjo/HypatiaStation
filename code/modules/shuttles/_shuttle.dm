@@ -71,8 +71,8 @@
 
 /datum/shuttle/proc/skip_docking_checks()
 	if(isnull(docking_controller) || isnull(current_dock_target()))
-		return 1	//shuttles without docking controllers or at locations without docking ports act like old-style shuttles
-	return 0
+		return TRUE	//shuttles without docking controllers or at locations without docking ports act like old-style shuttles
+	return FALSE
 
 //just moves the shuttle from A to B, if it can be moved
 //A note to anyone overriding move in a subtype. move() must absolutely not, under any circumstances, fail to move the shuttle.
@@ -125,6 +125,6 @@
 			if(isnull(M.buckled))
 				M.Weaken(3)
 
-//returns 1 if the shuttle has a valid arrive time
+//returns TRUE if the shuttle has a valid arrive time
 /datum/shuttle/proc/has_arrive_time()
 	return (moving_status == SHUTTLE_INTRANSIT)

@@ -34,4 +34,4 @@ Bonus
 /datum/symptom/heal/proc/Heal(mob/living/M)
 	var/get_damage = rand(1, 2)
 	M.adjustToxLoss(-get_damage)
-	return 1
+	return TRUE

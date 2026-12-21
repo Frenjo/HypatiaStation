@@ -16,14 +16,14 @@
 //mob verbs are faster than object verbs. See above.
 /mob/living/point(atom/A as mob|obj|turf in view())
 	if(src.stat || !src.canmove || src.restrained())
-		return 0
+		return FALSE
 	if(src.has_trait(/decl/trait/fake_death))
-		return 0
+		return FALSE
 	if(!..())
-		return 0
+		return FALSE
 
 	usr.visible_message("<b>[src]</b> points to [A].")
-	return 1
+	return TRUE
 
 
 /*one proc, four uses
@@ -35,7 +35,7 @@ default behaviour is:
 */
 /mob/living/proc/can_move_mob(mob/living/swapped, swapping = 0, passive = 0)
 	if(!swapped)
-		return 1
+		return TRUE
 	if(!passive)
 		return swapped.can_move_mob(src, swapping, 1)
 	else
@@ -45,10 +45,10 @@ default behaviour is:
 		else
 			context_flags = swapped.mob_push_flags
 		if(!mob_bump_flag) //nothing defined, go wild
-			return 1
+			return TRUE
 		if(mob_bump_flag & context_flags)
-			return 1
-		return 0
+			return TRUE
+		return FALSE
 
 /mob/living/Bump(atom/movable/AM, yes)
 	spawn(0)
@@ -164,9 +164,9 @@ default behaviour is:
 	if(ishuman(src))
 		//to_world("DEBUG: burn_skin(), mutations=[mutations]")
 		if(MUTATION_SHOCK_PROOF in src.mutations) //shockproof
-			return 0
+			return FALSE
 		if(MUTATION_COLD_RESISTANCE in src.mutations) //fireproof
-			return 0
+			return FALSE
 		var/mob/living/carbon/human/H = src	//make this damage method divide the damage to be done among all the body parts, then burn each body part for that much damage. will have better effect then just randomly picking a body part
 		var/divided_damage = burn_amount / length(H.organs)
 		var/extradam = 0	//added to when organ is at max dam
@@ -176,16 +176,16 @@ default behaviour is:
 			if(affecting.take_damage(0, divided_damage + extradam))	//TODO: fix the extradam stuff. Or, ebtter yet...rewrite this entire proc ~Carn
 				H.UpdateDamageIcon()
 		H.updatehealth()
-		return 1
+		return TRUE
 	else if(isprimitive(src))
 		if(MUTATION_COLD_RESISTANCE in src.mutations) //fireproof
-			return 0
+			return FALSE
 		var/mob/living/carbon/primitive/M = src
 		M.adjustFireLoss(burn_amount)
 		M.updatehealth()
-		return 1
+		return TRUE
 	else if(isAI(src))
-		return 0
+		return FALSE
 
 /mob/living/proc/adjustBodyTemp(actual, desired, incrementboost)
 	var/temperature = actual
@@ -217,7 +217,7 @@ default behaviour is:
 
 /mob/living/proc/adjustBruteLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	bruteloss = min(max(bruteloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/getOxyLoss()
@@ -225,12 +225,12 @@ default behaviour is:
 
 /mob/living/proc/adjustOxyLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	oxyloss = min(max(oxyloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/setOxyLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	oxyloss = amount
 
 /mob/living/proc/getToxLoss()
@@ -238,12 +238,12 @@ default behaviour is:
 
 /mob/living/proc/adjustToxLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	toxloss = min(max(toxloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/setToxLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	toxloss = amount
 
 /mob/living/proc/getFireLoss()
@@ -251,7 +251,7 @@ default behaviour is:
 
 /mob/living/proc/adjustFireLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	fireloss = min(max(fireloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/getCloneLoss()
@@ -259,12 +259,12 @@ default behaviour is:
 
 /mob/living/proc/adjustCloneLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	cloneloss = min(max(cloneloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/setCloneLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	cloneloss = amount
 
 /mob/living/proc/getBrainLoss()
@@ -272,12 +272,12 @@ default behaviour is:
 
 /mob/living/proc/adjustBrainLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	brainloss = min(max(brainloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/setBrainLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	brainloss = amount
 
 /mob/living/proc/getHalLoss()
@@ -285,12 +285,12 @@ default behaviour is:
 
 /mob/living/proc/adjustHalLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	halloss = min(max(halloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/setHalLoss(amount)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	halloss = amount
 
 /mob/living/proc/getMaxHealth()
@@ -317,8 +317,8 @@ default behaviour is:
 
 	for(var/obj/B in L)
 		if(B.type == A)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 
 /mob/living/proc/electrocute_act(shock_damage, obj/source, siemens_coeff = 1.0)
@@ -348,7 +348,7 @@ default behaviour is:
 // damage ONE external organ, organ gets randomly selected from damaged ones.
 /mob/living/proc/take_organ_damage(brute, burn)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	adjustBruteLoss(brute)
 	adjustFireLoss(burn)
 	src.updatehealth()
@@ -362,7 +362,7 @@ default behaviour is:
 // damage MANY external organs, in random order
 /mob/living/proc/take_overall_damage(brute, burn, used_weapon = null)
 	if(has_trait(/decl/trait/godmode))
-		return 0	//godmode
+		return FALSE	//godmode
 	adjustBruteLoss(brute)
 	adjustFireLoss(burn)
 	src.updatehealth()
@@ -931,7 +931,7 @@ default behaviour is:
 	return "You can't fit into that vent."
 
 /mob/living/proc/has_brain()
-	return 1
+	return TRUE
 
 /mob/living/carbon/proc/spin(spintime, speed)
 	spawn()

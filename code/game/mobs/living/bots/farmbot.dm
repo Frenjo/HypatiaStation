@@ -245,17 +245,17 @@
 /mob/living/bot/farmbot/proc/use_farmbot_item(atom/to_farm)
 	if(isnull(to_farm))
 		mode = FARMBOT_MODE_NONE
-		return 0
+		return FALSE
 
 	if(emagged && !ismob(to_farm)) // Humans are plants!
 		mode = FARMBOT_MODE_NONE
 		target = null
-		return 0
+		return FALSE
 
 	if(!emagged && !istype(to_farm, /obj/machinery/hydroponics) && !istype(to_farm, /obj/structure/sink)) // Humans are not plants!
 		mode = FARMBOT_MODE_NONE
 		target = null
-		return 0
+		return FALSE
 
 	if(client)
 		return manual_farmbotting(to_farm)
@@ -418,7 +418,7 @@
 	if(!fert)
 		target = null
 		mode = FARMBOT_MODE_NONE
-		return 0
+		return FALSE
 
 	if(emagged) // Warning, hungry humans detected: throw fertilizer at them
 		spawn(0)
@@ -429,7 +429,7 @@
 		spawn(FARMBOT_EMAG_DELAY)
 			mode = FARMBOT_MODE_NONE
 			target = null
-		return 1
+		return TRUE
 
 	// feed them plants~
 	var/obj/machinery/hydroponics/tray = to_fertilize
@@ -446,7 +446,7 @@
 		target = null
 	spawn(FARMBOT_ANIMATION_TIME)
 		icon_state = "farmbot[on]"
-	return 1
+	return TRUE
 
 /mob/living/bot/farmbot/proc/weed(atom/to_weed)
 	icon_state = "farmbot_hoe"
@@ -486,7 +486,7 @@
 	if(!tank || tank.reagents.total_volume < 1)
 		mode = FARMBOT_MODE_NONE
 		target = null
-		return 0
+		return FALSE
 
 	icon_state = "farmbot_water"
 	spawn(FARMBOT_ANIMATION_TIME)

@@ -205,12 +205,12 @@ By design, d1 is the smallest direction and d2 is the highest
 // shock the user with probability prb
 /obj/structure/cable/proc/shock(mob/user, prb, siemens_coeff = 1.0)
 	if(!prob(prb))
-		return 0
+		return FALSE
 	if(electrocute_mob(user, powernet, src, siemens_coeff))
 		make_sparks(5, TRUE, src)
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 //explosion handling
 /obj/structure/cable/ex_act(severity)
@@ -428,7 +428,7 @@ By design, d1 is the smallest direction and d2 is the highest
 
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
-	tool_flags = TOOL_FLAG_CABLE_COIL
+	tool_types = alist(/decl/tool/cable_coil = 1)
 
 	amount = MAXCOIL
 	max_amount = MAXCOIL

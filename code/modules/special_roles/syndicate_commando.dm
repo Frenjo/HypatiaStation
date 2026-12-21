@@ -2,6 +2,7 @@
 	name = "Syndicate Commando"
 
 	role_type = SPECIAL_ROLE_SYNDICATE_COMMANDO
+	ban_name = "syndicate commando"
 
 	create_order = 11
 	create_label = "Make Deathsquad (Syndicate)"

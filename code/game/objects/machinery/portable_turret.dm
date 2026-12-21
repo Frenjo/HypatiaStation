@@ -278,47 +278,51 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 		return FALSE
 
 	// Emagging the turret makes it go bonkers and stun everyone. It also makes the turret shoot much, much faster.
-	to_chat(user, SPAN_WARNING("You short out the [src]'s threat assessment circuits."))
-	visible_message(SPAN_WARNING("[src] hums oddly..."))
+	to_chat(user, SPAN_WARNING("You short out \the [src]'s threat assessment circuits."))
+	var/atom/visible_part = (invisibility && isnotnull(cover)) ? cover : src // The turret can't be seen while it's inside its cover.
+	visible_part.visible_message(SPAN_WARNING("\The [src] hums oddly..."))
 	emagged = TRUE
 	on = FALSE // Temporarily turns the turret off.
 	spawn(6 SECONDS) // 6 seconds for the traitor to gtfo of the area before the turret decides to ruin his shit.
 		on = TRUE // Turns it back on. The cover popUp() popDown() are automatically called in process(), no need to call them here.
 	return TRUE
 
-/obj/machinery/porta_turret/attackby(obj/item/W, mob/user)
-	if(stat & BROKEN)
-		if(iscrowbar(W))
+/obj/machinery/porta_turret/attack_tool(obj/item/tool, mob/user)
+	if((stat & BROKEN) && iscrowbar(tool))
+		// If the turret is destroyed, you can remove it with a crowbar to
+		// try and salvage its components
+		to_chat(user, "You begin prying the metal coverings off.")
+		sleep(20)
+		if(GC_DESTROYED(src)) // Somebody already has.
+			return TRUE
 
-			// If the turret is destroyed, you can remove it with a crowbar to
-			// try and salvage its components
-			to_chat(user, "You begin prying the metal coverings off.")
-			sleep(20)
-			if(prob(70))
-				to_chat(user, "You remove the turret and salvage some components.")
-				if(installation)
-					var/obj/item/gun/energy/Gun = new installation(src.loc)
-					Gun.power_supply.charge=gun_charge
-					Gun.update_icon()
-					lasercolor = null
-				if(prob(50))
-					new /obj/item/stack/sheet/steel(loc, rand(1, 4))
-				if(prob(50))
-					new /obj/item/assembly/prox_sensor(locate(x,y,z))
-			else
-				to_chat(user, "You remove the turret but do not manage to salvage anything.")
-			qdel(src)
+		if(prob(70))
+			to_chat(user, "You remove the turret and salvage some components.")
+			if(installation)
+				var/obj/item/gun/energy/Gun = new installation(loc)
+				Gun.power_supply.charge = gun_charge
+				Gun.update_icon()
+				lasercolor = null
+			if(prob(50))
+				new /obj/item/stack/sheet/steel(loc, rand(1, 4))
+			if(prob(50))
+				new /obj/item/assembly/prox_sensor(loc)
+		else
+			to_chat(user, "You remove the turret but do not manage to salvage anything.")
+		qdel(src)
+		return TRUE
 
-	if(iswrench(W) && (!on))
-		if(raised) return
+	if(iswrench(tool) && !on)
+		if(raised)
+			return TRUE
+
 		// This code handles moving the turret around. After all, it's a portable turret!
-
 		if(!anchored)
 			anchored = TRUE
 			invisibility = INVISIBILITY_LEVEL_TWO
 			icon_state = "[lasercolor]grey_target_prism"
 			to_chat(user, "You secure the exterior bolts on the turret.")
-			cover=new/obj/machinery/porta_turret_cover(src.loc) // create a new turret. While this is handled in process(), this is to workaround a bug where the turret becomes invisible for a split second
+			cover = new /obj/machinery/porta_turret_cover(loc) // create a new turret. While this is handled in process(), this is to workaround a bug where the turret becomes invisible for a split second
 			cover.Parent_Turret = src // make the cover's parent src
 		else
 			anchored = FALSE
@@ -326,27 +330,36 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 			icon_state = "turretCover"
 			invisibility = 0
 			qdel(cover) // deletes the cover, and the turret instance itself becomes its own cover.
+		return TRUE
 
-	else if (istype(W, /obj/item/card/id)||istype(W, /obj/item/pda))
+	return ..()
+
+/obj/machinery/porta_turret/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda))
 		// Behavior lock/unlock mangement
-		if (allowed(user))
-			locked = !src.locked
+		if(allowed(user))
+			locked = !locked
 			FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
 		else
 			FEEDBACK_ACCESS_DENIED(user)
+		return TRUE
 
-	else
-		// if the turret was attacked with the intention of harming it:
-		src.health -= W.force * 0.5
-		if (src.health <= 0)
-			src.die()
-		if ((W.force * 0.5) > 1) // if the force of impact dealt at least 1 damage, the turret gets pissed off
-			if(!attacked && !emagged)
-				attacked = 1
-				spawn()
-					sleep(60)
-					attacked = 0
-		..()
+	return ..()
+
+/obj/machinery/porta_turret/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(.)
+		take_weapon_damage(W)
+
+// Also called when the cover is hit.
+/obj/machinery/porta_turret/proc/take_weapon_damage(obj/item/W)
+	health -= W.force * 0.5
+	if(health <= 0)
+		die()
+	if((W.force * 0.5) > 1 && !attacked && !emagged) // if the force of impact dealt at least 1 damage, the turret gets pissed off
+		attacked = 1
+		spawn(60)
+			attacked = 0
 
 /obj/machinery/porta_turret/bullet_act(var/obj/projectile/Proj)
 	if(on)
@@ -678,156 +691,148 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 	. = ..()
 	add_component(/datum/component/renameable/unfinished, nameof(finish_name), MAX_MESSAGE_LEN) // you can rename turrets like bots!
 
-/obj/machinery/porta_turret_construct/attackby(obj/item/W, mob/user)
-
+/obj/machinery/porta_turret_construct/attack_tool(obj/item/tool, mob/user)
 	// this is a bit unweildy but self-explanitory
 	switch(build_step)
 		if(0) // first step
-			if(iswrench(W) && !anchored)
+			if(iswrench(tool) && !anchored)
 				playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
 				to_chat(user, SPAN_INFO("You secure the external bolts."))
 				anchored = TRUE
 				build_step = 1
-				return
+				return TRUE
 
-			else if(iscrowbar(W) && !anchored)
+			if(iscrowbar(tool) && !anchored)
 				playsound(src, 'sound/items/Crowbar.ogg', 75, 1)
 				to_chat(user, "You dismantle the turret construction.")
 				new /obj/item/stack/sheet/steel(loc, 5)
 				qdel(src)
-				return
+				return TRUE
 
 		if(1)
-			if(istype(W, /obj/item/stack/sheet/steel))
-				var/obj/item/stack/sheet/steel/sheets = W
-				if(sheets.amount >= 2) // requires 2 steel sheets
-					to_chat(user, SPAN_INFO("You add some steel armor to the interior frame."))
-					build_step = 2
-					sheets.amount -= 2
-					icon_state = "turret_frame2"
-					if(sheets.amount <= 0)
-						qdel(W)
-					return
-
-			else if(iswrench(W))
+			if(iswrench(tool))
 				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
 				to_chat(user, "You unfasten the external bolts.")
 				anchored = FALSE
 				build_step = 0
-				return
-
+				return TRUE
 
 		if(2)
-			if(iswrench(W))
+			if(iswrench(tool))
 				playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
 				to_chat(user, SPAN_INFO("You bolt the metal armor into place."))
 				build_step = 3
-				return
+				return TRUE
 
-			else if(iswelder(W))
-				var/obj/item/welding_torch/WT = W
-				if(!WT.isOn()) return
-				if (WT.get_fuel() < 5) // uses up 5 fuel.
-					to_chat(user, SPAN_WARNING("You need more fuel to complete this task."))
-					return
-
-				playsound(src, pick('sound/items/Welder.ogg', 'sound/items/Welder2.ogg'), 50, 1)
-				if(do_after(user, 20))
-					if(!src || !WT.remove_fuel(5, user)) return
+			if(iswelder(tool))
+				if(weld_armour(tool, user, 20))
 					build_step = 1
 					to_chat(user, "You remove the turret's interior steel armor.")
 					new /obj/item/stack/sheet/steel(loc, 2)
-					return
-
+				return TRUE
 
 		if(3)
-			if(istype(W, /obj/item/gun/energy)) // the gun installation part
-
-				var/obj/item/gun/energy/E = W // typecasts the item to an energy gun
-				installation = W.type // installation becomes W.type
-				gun_charge = E.power_supply.charge // the gun's charge is stored in src.gun_charge
-				to_chat(user, SPAN_INFO("You add \the [W] to the turret."))
-				build_step = 4
-				qdel(W) // delete the gun :(
-				return
-
-			else if(iswrench(W))
+			if(iswrench(tool))
 				playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
 				to_chat(user, "You remove the turret's metal armor bolts.")
 				build_step = 2
-				return
-
-		if(4)
-			if(isprox(W))
-				build_step = 5
-				to_chat(user, SPAN_INFO("You add \the [W] to the turret."))
-				qdel(W)
-				return
-
-			// attack_hand() removes the gun
+				return TRUE
 
 		if(5)
-			if(isscrewdriver(W))
+			if(isscrewdriver(tool))
 				playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 				build_step = 6
 				to_chat(user, SPAN_INFO("You close the internal access hatch."))
-				return
+				return TRUE
 
 			// attack_hand() removes the prox sensor
 
 		if(6)
-			if(istype(W, /obj/item/stack/sheet/steel))
-				var/obj/item/stack/sheet/steel/sheets = W
-				if(sheets.amount >= 2)
-					to_chat(user, SPAN_INFO("You add some steel armor to the exterior frame."))
-					build_step = 7
-					sheets.amount -= 2
-					if(sheets.amount <= 0)
-						qdel(W)
-					return
-
-			else if(isscrewdriver(W))
+			if(isscrewdriver(tool))
 				playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 				build_step = 5
 				to_chat(user, "You open the internal access hatch.")
-				return
+				return TRUE
 
 		if(7)
-			if(iswelder(W))
-				var/obj/item/welding_torch/WT = W
-				if(!WT.isOn()) return
-				if(WT.get_fuel() < 5)
-					to_chat(user, SPAN_WARNING("You need more fuel to complete this task."))
-					return
-
-				playsound(src, pick('sound/items/Welder.ogg', 'sound/items/Welder2.ogg'), 50, 1)
-				if(do_after(user, 30))
-					if(!src || !WT.remove_fuel(5, user)) return
+			if(iswelder(tool))
+				if(weld_armour(tool, user, 30))
 					build_step = 8
 					to_chat(user, SPAN_INFO("You weld the turret's armor down."))
 
 					// The final step: create a full turret
-					var/obj/machinery/porta_turret/Turret = new/obj/machinery/porta_turret(locate(x,y,z))
+					var/obj/machinery/porta_turret/Turret = new /obj/machinery/porta_turret(loc)
 					Turret.name = finish_name
-					Turret.installation = src.installation
-					Turret.gun_charge = src.gun_charge
+					Turret.installation = installation
+					Turret.gun_charge = gun_charge
 
 //					Turret.cover=new/obj/machinery/porta_turret_cover(src.loc)
 //					Turret.cover.Parent_Turret=Turret
 //					Turret.cover.name = finish_name
 					Turret.New()
 					qdel(src)
+				return TRUE
 
-			else if(iscrowbar(W))
+			if(iscrowbar(tool))
 				playsound(src, 'sound/items/Crowbar.ogg', 75, 1)
 				to_chat(user, "You pry off the turret's exterior armor.")
 				new /obj/item/stack/sheet/steel(loc, 2)
 				build_step = 6
-				return
+				return TRUE
 
-	..()
+	return ..()
 
+// Welds the armour on or off, which uses up 5 fuel. Returns TRUE if it was finished.
+/obj/machinery/porta_turret_construct/proc/weld_armour(obj/item/welding_torch/torch, mob/user, delay)
+	if(!torch.isOn())
+		return FALSE
+	if(torch.get_fuel() < 5)
+		to_chat(user, SPAN_WARNING("You need more fuel to complete this task."))
+		return FALSE
 
+	var/starting_step = build_step
+	playsound(src, pick('sound/items/Welder.ogg', 'sound/items/Welder2.ogg'), 50, 1)
+	return do_after(user, delay) && !GC_DESTROYED(src) && build_step == starting_step && torch.remove_fuel(5, user)
+
+/obj/machinery/porta_turret_construct/attack_by(obj/item/I, mob/user)
+	switch(build_step)
+		if(1)
+			if(istype(I, /obj/item/stack/sheet/steel))
+				var/obj/item/stack/sheet/steel/sheets = I
+				if(sheets.use(2)) // requires 2 steel sheets
+					to_chat(user, SPAN_INFO("You add some steel armor to the interior frame."))
+					build_step = 2
+					icon_state = "turret_frame2"
+					return TRUE
+
+		if(3)
+			if(istype(I, /obj/item/gun/energy)) // the gun installation part
+				var/obj/item/gun/energy/E = I // typecasts the item to an energy gun
+				installation = I.type // installation becomes I.type
+				gun_charge = E.power_supply.charge // the gun's charge is stored in src.gun_charge
+				to_chat(user, SPAN_INFO("You add \the [I] to the turret."))
+				build_step = 4
+				qdel(I) // delete the gun :(
+				return TRUE
+
+		if(4)
+			if(isprox(I))
+				build_step = 5
+				to_chat(user, SPAN_INFO("You add \the [I] to the turret."))
+				qdel(I)
+				return TRUE
+
+			// attack_hand() removes the gun
+
+		if(6)
+			if(istype(I, /obj/item/stack/sheet/steel))
+				var/obj/item/stack/sheet/steel/sheets = I
+				if(sheets.use(2))
+					to_chat(user, SPAN_INFO("You add some steel armor to the exterior frame."))
+					build_step = 7
+					return TRUE
+
+	return ..()
 
 /obj/machinery/porta_turret_construct/attack_hand(mob/user)
 	switch(build_step)
@@ -959,53 +964,27 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[Parent_Turret.on ? "On" : "O
 
 
 
-/obj/machinery/porta_turret_cover/attackby(obj/item/W, mob/user)
+// Everything done to the cover is passed on to the turret inside it.
+/obj/machinery/porta_turret_cover/attack_emag(obj/item/card/emag/emag, mob/user, uses)
+	return Parent_Turret.attack_emag(emag, user, uses)
 
-	if ((istype(W, /obj/item/card/emag)) && (!Parent_Turret.emagged))
-		to_chat(user, SPAN_WARNING("You short out [Parent_Turret]'s threat assessment circuits."))
-		spawn(0)
-			for(var/mob/O in hearers(Parent_Turret, null))
-				O.show_message("\red [Parent_Turret] hums oddly...", 1)
-		Parent_Turret.emagged = 1
-		Parent_Turret.on = 0
-		sleep(40)
-		Parent_Turret.on = 1
+/obj/machinery/porta_turret_cover/attack_tool(obj/item/tool, mob/user)
+	if(Parent_Turret.attack_tool(tool, user))
+		return TRUE
 
-	else if(iswrench(W) && (!Parent_Turret.on))
-		if(Parent_Turret.raised) return
+	return ..()
 
-		if(!Parent_Turret.anchored)
-			Parent_Turret.anchored = TRUE
-			Parent_Turret.invisibility = INVISIBILITY_LEVEL_TWO
-			Parent_Turret.icon_state = "grey_target_prism"
-			to_chat(user, "You secure the exterior bolts on the turret.")
-		else
-			Parent_Turret.anchored = FALSE
-			to_chat(user, "You unsecure the exterior bolts on the turret.")
-			Parent_Turret.icon_state = "turretCover"
-			Parent_Turret.invisibility = 0
-			qdel(src)
+/obj/machinery/porta_turret_cover/attack_by(obj/item/I, mob/user)
+	if(Parent_Turret.attack_by(I, user))
+		updateUsrDialog()
+		return TRUE
 
-	else if (istype(W, /obj/item/card/id)||istype(W, /obj/item/pda))
-		if (Parent_Turret.allowed(user))
-			Parent_Turret.locked = !Parent_Turret.locked
-			FEEDBACK_TOGGLE_CONTROLS_LOCK(user, Parent_Turret.locked)
-			updateUsrDialog()
-		else
-			FEEDBACK_ACCESS_DENIED(user)
+	return ..()
 
-	else
-		Parent_Turret.health -= W.force * 0.5
-		if (Parent_Turret.health <= 0)
-			Parent_Turret.die()
-		if ((W.force * 0.5) > 2)
-			if(!Parent_Turret.attacked && !Parent_Turret.emagged)
-				Parent_Turret.attacked = 1
-				spawn()
-					sleep(30)
-					Parent_Turret.attacked = 0
-		..()
-
+/obj/machinery/porta_turret_cover/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(.)
+		Parent_Turret.take_weapon_damage(W)
 
 /obj/machinery/porta_turret/stationary
 	emagged = 1

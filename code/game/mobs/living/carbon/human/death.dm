@@ -110,5 +110,5 @@
 	if(on_station_network && is_component_functioning("comms"))
 		//var/datum/robot_component/RC = get_component("comms")
 		//use_power(RC.active_usage)
-		return 1
-	return 0
+		return TRUE
+	return FALSE

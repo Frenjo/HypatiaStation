@@ -144,10 +144,10 @@
 		return
 	if(src.processing)
 		to_chat(user, SPAN_WARNING("The processor is in the process of processing."))
-		return 1
+		return TRUE
 	if(!length(contents))
 		to_chat(user, SPAN_WARNING("The processor is empty."))
-		return 1
+		return TRUE
 	for(var/O in src.contents)
 		var/datum/food_processor_process/P = select_recipe(O)
 		if(!P)

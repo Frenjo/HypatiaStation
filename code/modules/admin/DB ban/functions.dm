@@ -296,12 +296,8 @@
 	output += "<tr><td><b>Duration:</b> <input type='text' name='dbbaddduration'></td>"
 	output += "<td><b>Job:</b><select name='dbbanaddjob'>"
 	output += "<option value=''>--</option>"
-	for(var/j in GLOBL.all_jobs)
-		output += "<option value='[j]'>[j]</option>"
-	for(var/j in GLOBL.nonhuman_positions)
-		output += "<option value='[j]'>[j]</option>"
-	for(var/j in list("traitor","changeling","operative","revolutionary","cultist","wizard", SPECIAL_ROLE_HIVE))
-		output += "<option value='[j]'>[j]</option>"
+	for(var/ban in get_all_job_bans())
+		output += "<option value='[ban]'>[ban]</option>"
 	output += "</select></td></tr></table>"
 	output += "<b>Reason:<br></b><textarea name='dbbanreason' cols='50'></textarea><br>"
 	output += "<input type='submit' value='Add ban'>"

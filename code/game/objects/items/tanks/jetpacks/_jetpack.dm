@@ -51,14 +51,14 @@
 
 /obj/item/tank/jetpack/proc/allow_thrust(num, mob/living/user)
 	if(!on)
-		return 0
+		return FALSE
 	if(num < 0.005 || air_contents.total_moles < num)
 		ion_trail.stop()
-		return 0
+		return FALSE
 
 	var/datum/gas_mixture/G = air_contents.remove(num)
 
 	if(G.total_moles >= 0.005)
-		return 1
+		return TRUE
 
 	qdel(G)

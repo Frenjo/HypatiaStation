@@ -43,11 +43,11 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 /obj/item/proc/can_contaminate()
 	//Clothing and backpacks can be contaminated.
 	if(HAS_ITEM_FLAGS(src, ITEM_FLAG_PLASMAGUARD))
-		return 0
+		return FALSE
 	else if(istype(src, /obj/item/backpack))
-		return 0 //Cannot be washed :(
+		return FALSE //Cannot be washed :(
 	else if(istype(src, /obj/item/clothing))
-		return 1
+		return TRUE
 
 /obj/item/proc/contaminate()
 	//Do a contamination overlay? Temporary measure to keep contamination less deadly than it was.

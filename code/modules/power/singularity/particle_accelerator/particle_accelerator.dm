@@ -94,9 +94,9 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 
 	if(src.anchored || usr.stat)
 		to_chat(usr, SPAN_WARNING("It is fastened to the floor!"))
-		return 0
+		return FALSE
 	src.set_dir(turn(src.dir, 270))
-	return 1
+	return TRUE
 
 /obj/structure/particle_accelerator/verb/rotateccw()
 	set category = null
@@ -105,9 +105,9 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 
 	if(src.anchored || usr.stat)
 		to_chat(usr, SPAN_WARNING("It is fastened to the floor!"))
-		return 0
+		return FALSE
 	src.set_dir(turn(src.dir, 90))
-	return 1
+	return TRUE
 
 /obj/structure/particle_accelerator/get_examine_text()
 	. = ..()
@@ -176,13 +176,13 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 /obj/structure/particle_accelerator/proc/update_state()
 	if(master)
 		master.update_state()
-		return 0
+		return FALSE
 
 /obj/structure/particle_accelerator/proc/report_ready(obj/O)
 	if(O && O == master)
 		if(construction_state >= 3)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /obj/structure/particle_accelerator/proc/report_master()
 	if(master)
@@ -193,8 +193,8 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 	if(O && istype(O, /obj/machinery/particle_accelerator/control_box))
 		if(O.dir == src.dir)
 			master = O
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /obj/structure/particle_accelerator/proc/process_tool_hit(obj/O, mob/user)
 	if(!O || !user)
@@ -293,9 +293,9 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 
 	if(src.anchored || usr.stat)
 		to_chat(usr, SPAN_WARNING("It is fastened to the floor!"))
-		return 0
+		return FALSE
 	src.set_dir(turn(src.dir, 270))
-	return 1
+	return TRUE
 
 /obj/machinery/particle_accelerator/verb/rotateccw()
 	set category = null
@@ -304,9 +304,9 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 
 	if(src.anchored || usr.stat)
 		to_chat(usr, SPAN_WARNING("It is fastened to the floor!"))
-		return 0
+		return FALSE
 	src.set_dir(turn(src.dir, 90))
-	return 1
+	return TRUE
 
 /obj/machinery/particle_accelerator/update_icon()
 	return
@@ -357,7 +357,7 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 	return
 
 /obj/machinery/particle_accelerator/proc/update_state()
-	return 0
+	return FALSE
 
 /obj/machinery/particle_accelerator/proc/process_tool_hit(obj/O, mob/user)
 	if(!O || !user)
@@ -427,7 +427,7 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 				active = 0
 
 	if(temp_state == construction_state)//Nothing changed
-		return 0
+		return FALSE
 	else
 		if(construction_state < 3)//Was taken apart, update state
 			update_state()
@@ -437,4 +437,4 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 		if(construction_state >= 3)
 			update_power_state(USE_POWER_IDLE)
 		update_icon()
-		return 1
+		return TRUE

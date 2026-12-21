@@ -130,7 +130,7 @@
 
 /obj/machinery/atmospherics/unary/vent_pump/broadcast_status()
 	if(isnull(radio_connection))
-		return 0
+		return FALSE
 	if(isnull(initial_loc)) // It's only just been built, so this happens again once it's been initialised.
 		return FALSE
 
@@ -157,7 +157,7 @@
 	initial_loc.air_vent_info[id_tag] = signal.data
 
 	radio_connection.post_signal(src, signal, radio_filter_out)
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/unary/vent_pump/receive_signal(datum/signal/signal)
 	if(stat & (NOPOWER|BROKEN))

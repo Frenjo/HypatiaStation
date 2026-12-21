@@ -30,26 +30,28 @@
 	src.uses = uses
 	src.power_change()
 
-/obj/machinery/ai_slipper/attackby(obj/item/W, mob/user)
-	if(stat & (NOPOWER|BROKEN))
-		return
+/obj/machinery/ai_slipper/attack_by(obj/item/I, mob/user)
+	if(stat & (NOPOWER | BROKEN))
+		return ..()
+
 	if(issilicon(user))
-		return src.attack_hand(user)
-	else // trying to unlock the interface
-		if(src.allowed(usr))
-			locked = !locked
-			to_chat(user, "You [ locked ? "lock" : "unlock"] the device.")
-			if(locked)
-				if(user.machine == src)
-					user.unset_machine()
-					CLOSE_BROWSER(user, "window=ai_slipper")
-			else
-				if(user.machine == src)
-					src.attack_hand(usr)
+		attack_hand(user)
+		return TRUE
+
+	// trying to unlock the interface
+	if(!allowed(user))
+		FEEDBACK_ACCESS_DENIED(user)
+		return TRUE
+
+	locked = !locked
+	to_chat(user, "You [locked ? "lock" : "unlock"] the device.")
+	if(user.machine == src)
+		if(locked)
+			user.unset_machine()
+			CLOSE_BROWSER(user, "window=ai_slipper")
 		else
-			FEEDBACK_ACCESS_DENIED(user)
-			return
-	return
+			attack_hand(user)
+	return TRUE
 
 /obj/machinery/ai_slipper/attack_ai(mob/user)
 	return attack_hand(user)

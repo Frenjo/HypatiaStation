@@ -224,15 +224,15 @@
 /obj/machinery/Topic(href, href_list) // DEPRECATED
 	..()
 	if(stat & (NOPOWER | BROKEN))
-		return 1
+		return TRUE
 	if(usr.restrained() || usr.lying || usr.stat)
-		return 1
+		return TRUE
 	if(!usr.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
-		return 1
+		return TRUE
 	if(issilicon(usr) && !allowed(usr)) // Not every silicon has access to the station.
 		FEEDBACK_ACCESS_DENIED(usr)
-		return 1
+		return TRUE
 
 	var/norange = 0
 	if(ishuman(usr))
@@ -244,10 +244,10 @@
 
 	if(!norange)
 		if((!in_range(src, usr) || !isturf(loc)) && !issilicon(usr))
-			return 1
+			return TRUE
 
 	add_fingerprint(usr)
-	return 0
+	return FALSE
 
 /obj/machinery/can_handle_topic(mob/user)
 	. = ..()
@@ -319,13 +319,13 @@
 		var/mob/living/carbon/human/H = user
 		if(H.getBrainLoss() >= 60)
 			visible_message(SPAN_WARNING("[H] stares cluelessly at [src] and drools."))
-			return 1
+			return TRUE
 		else if(prob(H.getBrainLoss()))
 			to_chat(H, SPAN_WARNING("You momentarily forget how to use [src]."))
-			return 1
+			return TRUE
 
 	add_fingerprint(user)
-	return 0
+	return FALSE
 
 /obj/machinery/attack_tool(obj/item/tool, mob/user)
 	if(HAS_MACHINERY_FLAGS(src, MACHINERY_FLAG_HAS_PANEL) && isscrewdriver(tool))
@@ -417,4 +417,4 @@
 	return FALSE
 
 /obj/machinery/proc/refresh_parts() //Placeholder proc for machines that are built using frames.
-	return 0
+	return FALSE

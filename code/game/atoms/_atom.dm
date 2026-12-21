@@ -125,10 +125,10 @@ GLOBAL_GLOBL_LIST_INIT(global_map, null)
 	return
 
 /atom/proc/allow_drop()
-	return 1
+	return TRUE
 
 /atom/proc/CheckExit()
-	return 1
+	return TRUE
 
 // Called when something moves next to this atom, if it has ATOM_FLAG_PROXIMITY.
 /atom/proc/HasProximity(atom/movable/AM)

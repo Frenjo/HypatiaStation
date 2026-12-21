@@ -8,7 +8,7 @@
 
 /obj/item/stack/medical/advanced/bruise_pack/attack(mob/living/carbon/M, mob/user)
 	if(..())
-		return 1
+		return TRUE
 
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
@@ -17,7 +17,7 @@
 		if(affecting.open == 0)
 			if(!affecting.bandage())
 				to_chat(user, SPAN_WARNING("The wounds on [M]'s [affecting.display_name] have already been treated."))
-				return 1
+				return TRUE
 			else
 				for(var/datum/wound/W in affecting.wounds)
 					if(W.internal)
@@ -57,7 +57,7 @@
 
 /obj/item/stack/medical/advanced/ointment/attack(mob/living/carbon/M, mob/user)
 	if(..())
-		return 1
+		return TRUE
 
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
@@ -66,7 +66,7 @@
 		if(affecting.open == 0)
 			if(!affecting.salve())
 				to_chat(user, SPAN_WARNING("The wounds on [M]'s [affecting.display_name] have already been salved."))
-				return 1
+				return TRUE
 			else
 				user.visible_message(
 					SPAN_INFO("[user] covers wounds on [M]'s [affecting.display_name] with regenerative membrane."),

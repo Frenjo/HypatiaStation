@@ -105,19 +105,19 @@
 
 /mob/proc/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
 	if(stat || paralysis || stunned || weakened || resting || sleeping || has_trait(/decl/trait/fake_death))
-		return 1
+		return TRUE
 
 	if((incapacitation_flags & INCAPACITATION_RESTRAINED) && restrained())
-		return 1
+		return TRUE
 
 	if((incapacitation_flags & (INCAPACITATION_BUCKLED_PARTIALLY|INCAPACITATION_BUCKLED_FULLY)))
 		var/buckling = buckled()
 		if(buckling >= PARTIALLY_BUCKLED && (incapacitation_flags & INCAPACITATION_BUCKLED_PARTIALLY))
-			return 1
+			return TRUE
 		if(buckling == FULLY_BUCKLED && (incapacitation_flags & INCAPACITATION_BUCKLED_FULLY))
-			return 1
+			return TRUE
 
-	return 0
+	return FALSE
 
 #undef UNBUCKLED
 #undef PARTIALLY_BUCKLED
@@ -134,10 +134,10 @@
 
 /mob/proc/put_in_any_hand_if_possible(obj/item/W, del_on_fail = 0, disable_warning = 1, redraw_mob = 1)
 	if(equip_to_slot_if_possible(W, SLOT_ID_L_HAND, del_on_fail, disable_warning, redraw_mob))
-		return 1
+		return TRUE
 	else if(equip_to_slot_if_possible(W, SLOT_ID_R_HAND, del_on_fail, disable_warning, redraw_mob))
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 //This is a SAFE proc. Use this instead of equip_to_splot()!
 //set del_on_fail to have it delete W if it fails to equip
@@ -145,7 +145,7 @@
 //unset redraw_mob to prevent the mob from being redrawn at the end.
 /mob/proc/equip_to_slot_if_possible(obj/item/W, slot, del_on_fail = 0, disable_warning = 0, redraw_mob = 1)
 	if(!istype(W))
-		return 0
+		return FALSE
 
 	if(!W.mob_can_equip(src, slot, disable_warning))
 		if(del_on_fail)
@@ -153,10 +153,10 @@
 		else
 			if(!disable_warning)
 				to_chat(src, SPAN_WARNING("You are unable to equip that.")) //Only print if del_on_fail is false
-		return 0
+		return FALSE
 
 	equip_to_slot(W, slot, redraw_mob) //This proc should not ever fail.
-	return 1
+	return TRUE
 
 //This is an UNSAFE proc. It merely handles the actual job of equipping. All the checks on whether you can or can't eqip need to be done before! Use mob_can_equip() for that task.
 //In most cases you will want to use equip_to_slot_if_possible()
@@ -570,8 +570,8 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 				var/datum/organ/external/e = H.organs_by_name[name]
 				if(H.lying)
 					if(((e.status & ORGAN_BROKEN && !(e.status & ORGAN_SPLINTED)) || e.status & ORGAN_BLEEDING) && (H.getBruteLoss() + H.getFireLoss() >= 100))
-						return 1
-		return 0
+						return TRUE
+		return FALSE
 
 /mob/MouseDrop(mob/M)
 	..()
@@ -955,7 +955,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 			pinned.Remove(O)
 		if(!length(pinned))
 			anchored = FALSE
-	return 1
+	return TRUE
 
 /mob/proc/updateicon()
 	return

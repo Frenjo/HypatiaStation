@@ -89,7 +89,7 @@ var/const/MAX_ACTIVE_TIME = 400
 /obj/item/clothing/mask/facehugger/on_found(mob/finder)
 	if(stat == CONSCIOUS)
 		HasProximity(finder)
-		return 1
+		return TRUE
 	return
 
 /obj/item/clothing/mask/facehugger/HasProximity(atom/movable/AM)
@@ -233,14 +233,14 @@ var/const/MAX_ACTIVE_TIME = 400
 
 /proc/CanHug(mob/M)
 	if(iscorgi(M))
-		return 1
+		return TRUE
 
 	if(!iscarbon(M) || isalien(M))
-		return 0
+		return FALSE
 
 	var/mob/living/carbon/C = M
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
 		if(isnotnull(H.head) && HAS_ITEM_FLAGS(H.head, ITEM_FLAG_COVERS_MOUTH))
-			return 0
-	return 1
+			return FALSE
+	return TRUE

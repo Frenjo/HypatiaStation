@@ -137,7 +137,7 @@
 	if(isnull(current))
 		return null
 	user.reset_view(current)
-	return 1
+	return TRUE
 
 /mob/living/silicon/ai/emp_act(severity)
 	return_from_shell("Your connection to your shell has been lost due to electromagnetic interference!")
@@ -225,7 +225,7 @@
 
 /mob/living/silicon/ai/triggerAlarm(class, area/A, list/cameralist, source)
 	if(stat == DEAD)
-		return 1
+		return TRUE
 
 	..()
 
@@ -293,7 +293,7 @@
 	cameraFollow = null
 
 	if(isnull(C) || stat == DEAD) //C.can_use())
-		return 0
+		return FALSE
 
 	if(isnull(eyeobj))
 		view_core()
@@ -302,4 +302,4 @@
 	eyeobj.setLoc(GET_TURF(C))
 	//machine = src
 
-	return 1
+	return TRUE

@@ -8,10 +8,10 @@
 
 /decl/surgery_step/face/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!hasorgans(target))
-		return 0
+		return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
-		return 0
+		return FALSE
 	return target_zone == "mouth"
 
 
@@ -55,7 +55,7 @@
 /decl/surgery_step/face/mend_vocal
 	allowed_tools = list(
 		/obj/item/hemostat = 100,
-		/obj/item/stack/cable_coil = 75,
+		/decl/tool/cable_coil = 75,
 		/obj/item/assembly/mousetrap = 10	//I don't know. Don't ask me. But I'm leaving it because hilarity.
 	)
 
@@ -90,7 +90,7 @@
 /decl/surgery_step/face/fix_face
 	allowed_tools = list(
 		/obj/item/retractor = 100,
-		/obj/item/crowbar = 55,
+		/decl/tool/crowbar = 55,
 		/obj/item/kitchen/utensil/fork = 75
 	)
 
@@ -128,7 +128,7 @@
 		/obj/item/cautery = 100,
 		/obj/item/clothing/mask/cigarette = 75,
 		/obj/item/lighter = 50,
-		/obj/item/welding_torch = 25
+		/decl/tool/welder = 25
 	)
 
 	min_duration = 70

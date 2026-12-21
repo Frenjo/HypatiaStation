@@ -87,12 +87,12 @@
 
 /datum/pipeline/proc/network_expand(datum/pipe_network/new_network, obj/machinery/atmospherics/pipe/reference)
 	if(new_network.line_members.Find(src))
-		return 0
+		return FALSE
 
 	// If we're already part of a complete network then the two are connected, so the new one takes over all of it.
 	if(isnotnull(network) && network != new_network)
 		new_network.merge(network)
-		return 1
+		return TRUE
 
 	new_network.line_members.Add(src)
 
@@ -109,7 +109,7 @@
 					continue
 			result.network_expand(new_network, edge)
 
-	return 1
+	return TRUE
 
 /datum/pipeline/proc/return_network(obj/machinery/atmospherics/reference)
 	if(isnull(network))
@@ -186,7 +186,7 @@
 				self_temperature_delta = -heat/total_heat_capacity
 				sharer_temperature_delta = heat/sharer_heat_capacity
 			else
-				return 1
+				return TRUE
 
 			air.temperature += self_temperature_delta
 

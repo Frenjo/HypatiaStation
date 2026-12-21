@@ -2,6 +2,7 @@
 	name = "Cultist"
 
 	role_type = SPECIAL_ROLE_CULTIST
+	ban_name = "cultist"
 	role_flag = BE_CULTIST
 
 	restricted_jobs = list(

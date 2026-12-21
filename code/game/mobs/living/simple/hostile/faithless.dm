@@ -28,7 +28,7 @@
 	factions = list("faithless")
 
 /mob/living/simple/hostile/faithless/Process_Spacemove(var/check_drift = 0)
-	return 1
+	return TRUE
 
 /mob/living/simple/hostile/faithless/FindTarget()
 	. = ..()

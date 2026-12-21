@@ -26,4 +26,4 @@
 		ChangeTurf(/turf/open/floor/plating/metal)
 	else
 		ReplaceWithLattice()
-	return 0
+	return FALSE

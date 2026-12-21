@@ -12,7 +12,7 @@
 	return 0
 
 /datum/organ/proc/receive_chem(chemical as obj)
-	return 0
+	return FALSE
 
 /datum/organ/proc/get_icon()
 	return icon('icons/mob/human.dmi', "blank")

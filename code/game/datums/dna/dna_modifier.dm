@@ -65,7 +65,7 @@
 	return TRUE
 
 /obj/machinery/dna_scannernew/allow_drop()
-	return 0
+	return FALSE
 
 /obj/machinery/dna_scannernew/relaymove(mob/user)
 	if(user.stat)
@@ -314,13 +314,13 @@
 /obj/machinery/computer/scan_consolenew/proc/setInjectorBlock(obj/item/dnainjector/I, blk, datum/dna2/record/buffer)
 	var/pos = findtext(blk, ":")
 	if(!pos)
-		return 0
+		return FALSE
 	var/id = text2num(copytext(blk, 1, pos))
 	if(!id)
-		return 0
+		return FALSE
 	I.block = id
 	I.buf = buffer
-	return 1
+	return TRUE
 
 /*
 /obj/machinery/computer/scan_consolenew/process() //not really used right now
@@ -463,12 +463,12 @@
 
 	if(href_list["selectMenuKey"])
 		selected_menu_key = href_list["selectMenuKey"]
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["toggleLock"])
 		if((src.connected && src.connected.occupant))
 			src.connected.locked = !( src.connected.locked )
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["pulseRadiation"])
 		irradiating = src.radiation_duration
@@ -481,7 +481,7 @@
 		irradiating = 0
 
 		if(!src.connected.occupant)
-			return 1 // return 1 forces an update to all Nano uis attached to src
+			return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 		if(prob(95))
 			if(prob(75))
@@ -496,7 +496,7 @@
 
 		src.connected.occupant.radiation += ((src.radiation_intensity * 3) + src.radiation_duration * 3)
 		src.connected.locked = lock_state
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["radiationDuration"])
 		if(text2num(href_list["radiationDuration"]) > 0)
@@ -505,7 +505,7 @@
 		else
 			if(src.radiation_duration > 2)
 				src.radiation_duration -= 2
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["radiationIntensity"])
 		if(text2num(href_list["radiationIntensity"]) > 0)
@@ -514,7 +514,7 @@
 		else
 			if(src.radiation_intensity > 1)
 				src.radiation_intensity--
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	////////////////////////////////////////////////////////
 
@@ -538,7 +538,7 @@
 		else
 			src.selected_ui_target = 0
 			src.selected_ui_target_hex = 0
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["changeUITarget"] && text2num(href_list["changeUITarget"]) < 1)
 		if(src.selected_ui_target > 0)
@@ -558,7 +558,7 @@
 		else
 			src.selected_ui_target = 15
 			src.selected_ui_target_hex = "F"
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["selectUIBlock"] && href_list["selectUISubblock"]) // This chunk of code updates selected block / sub-block based on click
 		var/select_block = text2num(href_list["selectUIBlock"])
@@ -567,7 +567,7 @@
 			src.selected_ui_block = select_block
 		if((select_subblock <= DNA_BLOCK_SIZE) && (select_subblock >= 1))
 			src.selected_ui_subblock = select_subblock
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["pulseUIRadiation"])
 		var/block = src.connected.occupant.dna.GetUISubBlock(src.selected_ui_block, src.selected_ui_subblock)
@@ -582,7 +582,7 @@
 		irradiating = 0
 
 		if(!src.connected.occupant)
-			return 1
+			return TRUE
 
 		if(prob((80 + (src.radiation_duration / 2))))
 			block = miniscrambletarget(num2text(selected_ui_target), src.radiation_intensity, src.radiation_duration)
@@ -598,13 +598,13 @@
 				src.connected.occupant.UpdateAppearance()
 			src.connected.occupant.radiation += ((src.radiation_intensity * 2) + src.radiation_duration)
 		src.connected.locked = lock_state
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	////////////////////////////////////////////////////////
 
 	if(href_list["injectRejuvenators"])
 		if(!connected.occupant)
-			return 0
+			return FALSE
 		var/inject_amount = round(text2num(href_list["injectRejuvenators"]), 5) // round to nearest 5
 		if(inject_amount < 0) // Since the user can actually type the commands himself, some sanity checking
 			inject_amount = 0
@@ -612,7 +612,7 @@
 			inject_amount = 50
 		connected.beaker.reagents.trans_to(connected.occupant, inject_amount)
 		connected.beaker.reagents.reaction(connected.occupant, INGEST)
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	////////////////////////////////////////////////////////
 
@@ -624,7 +624,7 @@
 		if((select_subblock <= DNA_BLOCK_SIZE) && (select_subblock >= 1))
 			src.selected_se_subblock = select_subblock
 		//testing("User selected block [selected_se_block] (sent [select_block]), subblock [selected_se_subblock] (sent [select_block]).")
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["pulseSERadiation"])
 		var/block = src.connected.occupant.dna.GetSESubBlock(src.selected_se_block, src.selected_se_subblock)
@@ -667,18 +667,18 @@
 					//testing("Random identity mut!")
 					src.connected.occupant.UpdateAppearance()
 		src.connected.locked = lock_state
-		return 1 // return 1 forces an update to all Nano uis attached to src
+		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["ejectBeaker"])
 		if(connected.beaker)
 			var/obj/item/reagent_holder/glass/B = connected.beaker
 			B.forceMove(connected.loc)
 			connected.beaker = null
-		return 1
+		return TRUE
 
 	if(href_list["ejectOccupant"])
 		connected.eject_occupant()
-		return 1
+		return TRUE
 
 	// Transfer Buffer Management
 	if(href_list["bufferOption"])
@@ -688,27 +688,27 @@
 		if(bufferOption == "wipeDisk")
 			if((isnull(src.disk)) || (src.disk.read_only))
 				//src.temphtml = "Invalid disk. Please try again."
-				return 0
+				return FALSE
 
 			src.disk.buf = null
 			//src.temphtml = "Data saved."
-			return 1
+			return TRUE
 
 		if(bufferOption == "ejectDisk")
 			if(!src.disk)
 				return
 			disk.forceMove(GET_TURF(src))
 			src.disk = null
-			return 1
+			return TRUE
 
 		// All bufferOptions from here on require a bufferId
 		if(!href_list["bufferId"])
-			return 0
+			return FALSE
 
 		var/bufferId = text2num(href_list["bufferId"])
 
 		if(bufferId < 1 || bufferId > 3)
-			return 0 // Not a valid buffer id
+			return FALSE // Not a valid buffer id
 
 		if(bufferOption == "saveUI")
 			if(src.connected.occupant && src.connected.occupant.dna)
@@ -719,7 +719,7 @@
 					databuf.dna.real_name = connected.occupant.name
 				databuf.name = "Unique Identifier"
 				src.buffers[bufferId] = databuf
-			return 1
+			return TRUE
 
 		if(bufferOption == "saveUIAndUE")
 			if(src.connected.occupant && src.connected.occupant.dna)
@@ -730,7 +730,7 @@
 					databuf.dna.real_name = connected.occupant.name
 				databuf.name = "Unique Identifier + Unique Enzymes"
 				src.buffers[bufferId] = databuf
-			return 1
+			return TRUE
 
 		if(bufferOption == "saveSE")
 			if(src.connected.occupant && src.connected.occupant.dna)
@@ -741,18 +741,18 @@
 					databuf.dna.real_name = connected.occupant.name
 				databuf.name = "Structural Enzymes"
 				src.buffers[bufferId] = databuf
-			return 1
+			return TRUE
 
 		if(bufferOption == "clear")
 			src.buffers[bufferId] = new /datum/dna2/record()
-			return 1
+			return TRUE
 
 		if(bufferOption == "changeLabel")
 			var/datum/dna2/record/buf = src.buffers[bufferId]
 			var/text = sanitize(input(usr, "New Label:", "Edit Label", buf.name) as text|null)
 			buf.name = text
 			src.buffers[bufferId] = buf
-			return 1
+			return TRUE
 
 		if(bufferOption == "transfer")
 			if(!src.connected.occupant || (MUTATION_NO_CLONE in src.connected.occupant.mutations) || !src.connected.occupant.dna)
@@ -780,7 +780,7 @@
 				src.connected.occupant.dna.UpdateSE()
 				domutcheck(src.connected.occupant, src.connected)
 			src.connected.occupant.radiation += rand(20, 50)
-			return 1
+			return TRUE
 
 		if(bufferOption == "createInjector")
 			if(src.injector_ready || waiting_for_user_input)
@@ -810,28 +810,28 @@
 					//src.temphtml = "Error in injector creation."
 			//else
 				//src.temphtml = "Replicator not ready yet."
-			return 1
+			return TRUE
 
 		if(bufferOption == "loadDisk")
 			if((isnull(src.disk)) || (!src.disk.buf))
 				//src.temphtml = "Invalid disk. Please try again."
-				return 0
+				return FALSE
 
 			src.buffers[bufferId] = src.disk.buf
 			//src.temphtml = "Data loaded."
-			return 1
+			return TRUE
 
 		if(bufferOption == "saveDisk")
 			if((isnull(src.disk)) || (src.disk.read_only))
 				//src.temphtml = "Invalid disk. Please try again."
-				return 0
+				return FALSE
 
 			var/datum/dna2/record/buf = src.buffers[bufferId]
 
 			src.disk.buf = buf
 			src.disk.name = "data disk - '[buf.dna.real_name]'"
 			//src.temphtml = "Data saved."
-			return 1
+			return TRUE
 
 
 /////////////////////////// DNA MACHINES

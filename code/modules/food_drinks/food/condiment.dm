@@ -25,7 +25,7 @@
 
 	if(!R || !R.total_volume)
 		to_chat(user, SPAN_WARNING("None of [src] left, oh no!"))
-		return 0
+		return FALSE
 
 	if(M == user)
 		to_chat(M, SPAN_INFO("You swallow some of contents of the [src]."))
@@ -33,7 +33,7 @@
 			reagents.trans_to_ingest(M, 10)
 
 		playsound(M.loc, 'sound/items/drink.ogg', rand(10, 50), 1)
-		return 1
+		return TRUE
 
 	else if(ishuman(M))
 		for(var/mob/O in viewers(world.view, user))
@@ -51,8 +51,8 @@
 			reagents.trans_to_ingest(M, 10)
 
 		playsound(M.loc, 'sound/items/drink.ogg', rand(10, 50), 1)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/item/reagent_holder/food/condiment/afterattack(obj/target, mob/user, flag)
 	if(istype(target, /obj/structure/reagent_dispenser)) //A dispenser. Transfer FROM it TO us.

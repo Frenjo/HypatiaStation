@@ -264,23 +264,23 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 
 /proc/blood_incompatible(donor, receiver)
 	if(!donor || !receiver)
-		return 0
+		return FALSE
 
 	var/donor_antigen = copytext(donor, 1, length(donor))
 	var/receiver_antigen = copytext(receiver, 1, length(receiver))
 	var/donor_rh = (findtext(donor, "+") > 0)
 	var/receiver_rh = (findtext(receiver, "+") > 0)
 	if(donor_rh && !receiver_rh)
-		return 1
+		return TRUE
 	switch(receiver_antigen)
 		if("A")
 			if(donor_antigen != "A" && donor_antigen != "O")
-				return 1
+				return TRUE
 		if("B")
 			if(donor_antigen != "B" && donor_antigen != "O")
-				return 1
+				return TRUE
 		if("O")
 			if(donor_antigen != "O")
-				return 1
+				return TRUE
 		//AB is a universal receiver.
-	return 0
+	return FALSE

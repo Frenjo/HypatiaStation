@@ -149,7 +149,7 @@
 /decl/surgery_step/brain/bone_chips
 	allowed_tools = list(
 		/obj/item/hemostat = 100,
-		/obj/item/wirecutters = 75,
+		/decl/tool/wirecutters = 75,
 		/obj/item/kitchen/utensil/fork = 20
 	)
 
@@ -184,7 +184,7 @@
 /decl/surgery_step/brain/hematoma
 	allowed_tools = list(
 		/obj/item/FixOVein = 100,
-		/obj/item/stack/cable_coil = 75
+		/decl/tool/cable_coil = 75
 	)
 
 	min_duration = 90

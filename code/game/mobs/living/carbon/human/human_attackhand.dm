@@ -8,7 +8,7 @@
 
 	if((M != src) && check_shields(0, M.name))
 		visible_message(SPAN_DANGER("[M] attempted to touch [src]!"))
-		return 0
+		return FALSE
 
 	if(M.gloves && istype(M.gloves, /obj/item/clothing/gloves))
 		var/obj/item/clothing/gloves/G = M.gloves
@@ -24,7 +24,7 @@
 
 					var/armorblock = run_armor_check(M.get_target_zone(), "energy")
 					apply_effects(5, 5, 0, 0, 5, 0, 0, armorblock)
-					return 1
+					return TRUE
 				else
 					to_chat(M, SPAN_WARNING("Not enough charge!"))
 					visible_message(SPAN_DANGER("[src] has been touched with the stun gloves by [M]!"))
@@ -35,7 +35,7 @@
 			if(!damage)
 				playsound(loc, 'sound/weapons/melee/punchmiss.ogg', 25, 1, -1)
 				visible_message(SPAN_DANGER("[M] has attempted to punch [src]!"))
-				return 0
+				return FALSE
 			var/datum/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
 			var/armor_block = run_armor_check(affecting, "melee")
 
@@ -61,15 +61,15 @@
 		if(INTENT_HELP)
 			if(health >= CONFIG_GET(/decl/configuration_entry/health_threshold_crit))
 				help_shake_act(M)
-				return 1
+				return TRUE
 //			if(M.health < -75)	return 0
 
 			if(M.is_mouth_covered())
 				to_chat(M, SPAN_INFO_B("Remove their mask!"))
-				return 0
+				return FALSE
 			if(is_mouth_covered())
 				to_chat(M, SPAN_INFO_B("Remove your mask!"))
-				return 0
+				return FALSE
 
 			var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human()
 			O.source = M
@@ -80,11 +80,11 @@
 			requests += O
 			spawn(0)
 				O.process()
-			return 1
+			return TRUE
 
 		if(INTENT_GRAB)
 			if(M == src || anchored)
-				return 0
+				return FALSE
 			if(wear_uniform)
 				wear_uniform.add_fingerprint(M)
 
@@ -100,7 +100,7 @@
 
 			playsound(loc, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)
 			visible_message(SPAN_WARNING("[M] has grabbed [src] passively!"))
-			return 1
+			return TRUE
 
 		if(INTENT_HARM)
 			// See if they can attack, and which attacks to use.
@@ -114,7 +114,7 @@
 					break
 
 			if(isnull(attack))
-				return 0
+				return FALSE
 
 			var/attack_verb = pick(attack.attack_verb)
 
@@ -126,7 +126,7 @@
 			if(!damage)
 				playsound(loc, attack.miss_sound, 25, 1, -1)
 				visible_message(SPAN_DANGER("[M] attempted to [attack_verb] [src]!"))
-				return 0
+				return FALSE
 
 			var/datum/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
 			var/armor_block = run_armor_check(affecting, "melee")

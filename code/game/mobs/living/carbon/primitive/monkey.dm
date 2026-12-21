@@ -145,7 +145,7 @@
 
 		oxygen_alert = max(oxygen_alert, 1)
 
-		return 0
+		return FALSE
 
 	var/safe_oxygen_min = 16 // Minimum safe partial pressure of O2, in kPa
 	//var/safe_oxygen_max = 140 // Maximum safe partial pressure of O2, in kPa (Not used for now)
@@ -229,4 +229,4 @@
 
 	//Temporary fixes to the alerts.
 
-	return 1
+	return TRUE

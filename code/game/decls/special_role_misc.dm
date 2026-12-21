@@ -3,6 +3,7 @@
 	name = "Alien"
 
 	role_type = SPECIAL_ROLE_ALIEN
+	ban_name = "alien candidate"
 
 	ninja_hud_icon_state = "hudalien"
 
@@ -31,6 +32,7 @@
 	name = "Cortical Borer"
 
 	role_type = SPECIAL_ROLE_CORTICAL_BORER
+	ban_name = "cortical borer"
 
 /decl/special_role/death_commando
 	name = "Death Commando"
@@ -51,6 +53,7 @@
 	name = "Response Team"
 
 	role_type = SPECIAL_ROLE_RESPONSE_TEAM
+	ban_name = "Emergency Response Team"
 
 /decl/special_role/wish_granter_avatar
 	name = "Avatar of the Wish Granter"

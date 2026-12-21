@@ -93,7 +93,7 @@
 		if(prob(5))
 			burst()
 
-	else return 1
+	else return TRUE
 
 /obj/machinery/atmospherics/pipe/simple/proc/burst()
 	visible_message(SPAN_DANGER("[src] bursts!"));

@@ -18,10 +18,10 @@
 
 /obj/item/assembly/prox_sensor/activate()
 	if(!..())
-		return 0 //Cooldown check
+		return FALSE //Cooldown check
 	timing = !timing
 	update_icon()
-	return 0
+	return FALSE
 
 /obj/item/assembly/prox_sensor/toggle_secure()
 	secured = !secured
@@ -46,7 +46,7 @@
 //	if(scanning && cooldown <= 0)
 //		mainloc.visible_message("[icon2html(src, viewers(src))] *boop* *boop*", "*boop* *boop*")
 	if((!holder && !secured) || !scanning || cooldown > 0)
-		return 0
+		return FALSE
 	pulse(0)
 	if(!holder)
 		mainloc.visible_message("[icon2html(src, viewers(src))] *beep* *beep*", "*beep* *beep*")
@@ -78,7 +78,7 @@
 
 /obj/item/assembly/prox_sensor/proc/toggle_scan()
 	if(!secured)
-		return 0
+		return FALSE
 	scanning = !scanning
 	update_icon()
 	return
@@ -107,7 +107,7 @@
 /obj/item/assembly/prox_sensor/interact(mob/user) //TODO: Change this to the wires thingy
 	if(!secured)
 		user.show_message(SPAN_WARNING("The [name] is unsecured!"))
-		return 0
+		return FALSE
 	var/second = time % 60
 	var/minute = (time - second) / 60
 	var/dat = "<TT><B>Proximity Sensor</B>\n[(timing ? "<A href='byond://?src=\ref[src];time=0'>Arming</A>" : "<A href='byond://?src=\ref[src];time=1'>Not Arming</A>")] [minute]:[second]\n<A href='byond://?src=\ref[src];tp=-30'>-</A> <A href='byond://?src=\ref[src];tp=-1'>-</A> <A href='byond://?src=\ref[src];tp=1'>+</A> <A href='byond://?src=\ref[src];tp=30'>+</A>\n</TT>"

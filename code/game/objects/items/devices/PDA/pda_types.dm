@@ -180,7 +180,7 @@
 	detonate = FALSE
 
 /obj/item/pda/ai/can_use()
-	return 1
+	return TRUE
 
 /obj/item/pda/ai/attack_self(mob/user)
 	if(honkamt > 0 && prob(60))//For clown virus.

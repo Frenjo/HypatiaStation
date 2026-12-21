@@ -2,6 +2,7 @@
 	name = "Wizard"
 
 	role_type = SPECIAL_ROLE_WIZARD
+	ban_name = "wizard"
 	role_flag = BE_WIZARD
 
 	report_name = "wizards/witches"

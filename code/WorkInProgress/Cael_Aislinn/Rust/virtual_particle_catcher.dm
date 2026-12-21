@@ -28,8 +28,8 @@
 /obj/effect/rust_particle_catcher/proc/AddParticles(var/name, var/quantity = 1)
 	if(parent && parent.size >= mysize)
 		parent.AddParticles(name, quantity)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/effect/rust_particle_catcher/proc/UpdateSize()
 	if(parent.size >= mysize)

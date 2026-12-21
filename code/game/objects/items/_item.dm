@@ -14,9 +14,10 @@
 	// Overridden on subtypes or manipulated with *_INV_FLAGS(ITEM, FLAGS) macros.
 	// This flag is used to determine when items in someone's inventory cover others. IE helmets making it so you can't see glasses, etc.
 	var/inv_flags
-	// Stores tool-specific bitflag values.
-	// Overridden on subtypes or manipulated with *_TOOL_FLAGS(ITEM, FLAGS) macros.
-	var/tool_flags
+	// An associative list of the types of tool that this counts as, and how long each takes to do a job compared to normal.
+	// IE alist(/decl/tool/wrench = 1, /decl/tool/crowbar = 2) is a normal wrench which is also a crowbar that takes twice as long.
+	// This is null if it isn't a tool. The times aren't used by anything yet.
+	var/alist/tool_types = null
 
 	var/alist/origin_tech = null // Used by R&D to determine what research bonuses this item grants.
 
@@ -251,7 +252,7 @@
 /obj/item/proc/on_enter_storage(datum/storage/S)
 	return
 
-// called when "found" in pockets and storage items. Returns 1 if the search should end.
+// called when "found" in pockets and storage items. Returns TRUE if the search should end.
 /obj/item/proc/on_found(mob/finder)
 	return
 
@@ -493,7 +494,7 @@
 	attack_self(user)
 
 /obj/item/proc/IsShield()
-	return 0
+	return FALSE
 
 /obj/item/proc/eyestab(mob/living/carbon/M, mob/living/carbon/user)
 	var/mob/living/carbon/human/H = M
@@ -572,7 +573,7 @@
 
 /obj/item/add_blood(mob/living/carbon/human/M)
 	if(!..())
-		return 0
+		return FALSE
 
 	if(istype(src, /obj/item/melee/energy))
 		return
@@ -589,9 +590,9 @@
 	//if this blood isn't already in the list, add it
 
 	if(blood_DNA[M.dna.unique_enzymes])
-		return 0 //already bloodied with this blood. Cannot add more.
+		return FALSE //already bloodied with this blood. Cannot add more.
 	blood_DNA[M.dna.unique_enzymes] = M.dna.b_type
-	return 1 //we applied blood to the item
+	return TRUE //we applied blood to the item
 
 /obj/item/proc/generate_blood_overlay()
 	if(blood_overlay)
@@ -623,4 +624,4 @@
 		I.showoff(src)
 
 /obj/item/proc/pwr_drain()
-	return 0 // Process Kill
+	return FALSE // Process Kill

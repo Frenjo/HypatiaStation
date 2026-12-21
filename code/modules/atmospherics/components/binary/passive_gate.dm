@@ -70,7 +70,7 @@
 
 /obj/machinery/atmospherics/binary/passive_gate/proc/broadcast_status()
 	if(isnull(radio_connection))
-		return 0
+		return FALSE
 
 	var/datum/signal/signal = new /datum/signal()
 	signal.transmission_method = TRANSMISSION_RADIO
@@ -85,7 +85,7 @@
 	)
 
 	radio_connection.post_signal(src, signal, filter = RADIO_ATMOSIA)
-	return 1
+	return TRUE
 
 /obj/machinery/atmospherics/binary/passive_gate/interact(mob/user)
 	var/dat = {"<b>Power: </b><a href='byond://?src=\ref[src];power=1'>[on?"On":"Off"]</a><br>

@@ -1,5 +1,5 @@
 /turf/ex_act(severity)
-	return 0
+	return FALSE
 
 /turf/bullet_act(obj/projectile/proj)
 	if(istype(proj, /obj/projectile/energy/beam/pulse))

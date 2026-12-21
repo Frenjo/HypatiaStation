@@ -57,7 +57,7 @@
 	return TRUE
 
 /obj/machinery/juicer/attack_ai(mob/user)
-	return 0
+	return FALSE
 
 /obj/machinery/juicer/attack_hand(mob/user)
 	user.set_machine(src)

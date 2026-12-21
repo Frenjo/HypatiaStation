@@ -64,11 +64,11 @@
 
 	if(global.PCticker.master_mode == "secret")
 		if(playerC >= required_players_secret)
-			return 1
+			return TRUE
 	else
 		if(playerC >= required_players)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 ///pre_setup()
 ///Attempts to select players for special roles the mode might have.
@@ -123,7 +123,7 @@
 	for(var/role_path in antagonist_roles)
 		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
 		role.setup_pending()
-	return 1
+	return TRUE
 
 ///process()
 ///Called by the gameticker
@@ -142,8 +142,8 @@
 
 	// Killing the antagonists doesn't end the round, as it only ends by shuttle or if there's no station left to evacuate.
 	if(global.PCemergency.returned() || station_was_nuked)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/game_mode/proc/declare_completion()
 	SHOULD_CALL_PARENT(TRUE)
@@ -224,7 +224,7 @@
 
 	send2mainirc("A round of [name] has ended - [surviving_total] survivors, [ghosts] ghosts.")
 
-	return 0
+	return FALSE
 
 /datum/game_mode/proc/check_win() //universal trigger to be called at mob death, nuke explosion, etc. To be called from everywhere.
 	for(var/role_path in antagonist_roles)

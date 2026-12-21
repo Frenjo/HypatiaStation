@@ -103,7 +103,7 @@
 
 /obj/machinery/atmospherics/unary/outlet_injector/proc/inject()
 	if(on || injecting)
-		return 0
+		return FALSE
 
 	injecting = TRUE
 
@@ -120,7 +120,7 @@
 
 /obj/machinery/atmospherics/unary/outlet_injector/broadcast_status()
 	if(isnull(radio_connection))
-		return 0
+		return FALSE
 
 	var/datum/signal/signal = new /datum/signal()
 	signal.transmission_method = TRANSMISSION_RADIO
@@ -136,7 +136,7 @@
 
 	radio_connection.post_signal(src, signal)
 
-	return 1
+	return TRUE
 
 // Switched on variant.
 /obj/machinery/atmospherics/unary/outlet_injector/on

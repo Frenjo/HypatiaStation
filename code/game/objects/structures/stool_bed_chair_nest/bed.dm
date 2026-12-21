@@ -159,7 +159,7 @@
 		if(!ishuman(usr))
 			return
 		if(buckled_mob)
-			return 0
+			return FALSE
 		visible_message("[usr] collapses \the [src.name].")
 		new/obj/item/roller(GET_TURF(src))
 		QDEL_IN(src, 0)

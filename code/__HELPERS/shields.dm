@@ -11,5 +11,5 @@
 		attack_dir = get_dir(GET_TURF(user), GET_TURF(damage_source))
 
 	if(!(attack_dir && (attack_dir & bad_arc)))
-		return 1
-	return 0
+		return TRUE
+	return FALSE

@@ -8,9 +8,9 @@
 
 /proc/in_range(source, user)
 	if(get_dist(source, user) <= 1)
-		return 1
+		return TRUE
 
-	return 0 //not in range and not telekinetic
+	return FALSE //not in range and not telekinetic
 
 // Like view but bypasses luminosity check
 /proc/hear(range, atom/source)
@@ -276,13 +276,14 @@
 					. += G.key
 		i++
 
-// Same as above but for alien candidates.
-/proc/get_alien_candidates()
+// Same as above but for alien candidates, leaving out anybody who's banned from the provided special role.
+/proc/get_alien_candidates(role_type = /decl/special_role/alien)
 	. = list() //List of candidate KEYS to assume control of the new larva ~Carn
+	var/decl/special_role/role = GET_DECL_INSTANCE(role_type)
 	var/i = 0
 	while(!length(.) && i < 5)
 		for(var/mob/dead/ghost/G in GLOBL.player_list)
-			if(G.client.prefs.be_special & BE_ALIEN)
+			if((G.client.prefs.be_special & BE_ALIEN) && !role.is_banned(G))
 				if(((G.client.inactivity / 10) / 60) <= ALIEN_SELECT_AFK_BUFFER + i) // the most active players are more likely to become an alien
 					if(!(G.mind && G.mind.current && G.mind.current.stat != DEAD))
 						. += G.key

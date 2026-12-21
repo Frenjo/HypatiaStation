@@ -251,8 +251,8 @@
 /obj/machinery/computer/holodeck_control/proc/checkInteg(area/A)
 	for_no_type_check(var/turf/T, A.turf_list)
 		if(isspace(T))
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /obj/machinery/computer/holodeck_control/proc/togglePower(toggleOn = 0)
 	if(toggleOn)

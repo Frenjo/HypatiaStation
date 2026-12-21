@@ -29,7 +29,7 @@ GLOBAL_GLOBL_INIT(mouse_respawn_time, 5 MINUTES) // Amount of time that must pas
 	if(ghost_area != mind_area)
 		mind.current.client.set_parallax_space(mind_area.parallax_type)
 
-	return 1
+	return TRUE
 
 /mob/dead/ghost/verb/toggle_medHUD()
 	set category = PANEL_GHOST
@@ -198,7 +198,7 @@ GLOBAL_GLOBL_INIT(mouse_respawn_time, 5 MINUTES) // Amount of time that must pas
 		return
 
 	if(usr != src)
-		return 0 //something is terribly wrong
+		return FALSE //something is terribly wrong
 
 	var/ghosts_can_write
 	if(length(get_antagonists(/decl/special_role/cultist)) > CONFIG_GET(/decl/configuration_entry/cult_ghostwriter_req_cultists))
@@ -266,7 +266,8 @@ GLOBAL_GLOBL_INIT(mouse_respawn_time, 5 MINUTES) // Amount of time that must pas
 /*	if(admin_emergency_team)
 		to_chat(usr, "An emergency response team has already been sent.")
 		return */
-	if(jobban_isbanned(usr, "Syndicate") || jobban_isbanned(usr, "Emergency Response Team") || jobban_isbanned(usr, "Security Officer"))
+	var/decl/special_role/response_team/role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(role.is_banned(usr) || jobban_isbanned(usr, "Security Officer"))
 		to_chat(usr, SPAN_DANGER("You are jobbanned from the emergency reponse team!"))
 		return
 

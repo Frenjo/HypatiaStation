@@ -99,14 +99,14 @@
 	if(isnull(current))
 		return null
 	user.reset_view(current)
-	return 1
+	return TRUE
 
 /mob/living/silicon/pai/blob_act()
 	if(stat != DEAD)
 		adjustBruteLoss(60)
 		updatehealth()
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /mob/living/silicon/pai/emp_act(severity)
 	// Silence for 2 minutes
@@ -155,16 +155,16 @@
 	if(isnull(C))
 		unset_machine()
 		reset_view(null)
-		return 0
+		return FALSE
 	if(stat == DEAD || !C.status || !(network in C.network))
-		return 0
+		return FALSE
 
 	// ok, we're alive, camera is good and in our network...
 
 	set_machine(src)
 	current = C
 	reset_view(C)
-	return 1
+	return TRUE
 
 /mob/living/silicon/pai/cancel_camera()
 	set category = "pAI Commands"
@@ -213,7 +213,7 @@
 
 // No binary for pAIs.
 /mob/living/silicon/pai/binarycheck()
-	return 0
+	return FALSE
 
 /mob/living/silicon/pai/attack_animal(mob/living/attacker)
 	return

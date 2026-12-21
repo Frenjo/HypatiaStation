@@ -227,15 +227,15 @@
 /obj/machinery/power/apc/proc/can_use(mob/user, loud = 0) //used by attack_hand() and Topic()
 	if(user.stat)
 		to_chat(user, SPAN_WARNING("You must be conscious to use [src]!"))
-		return 0
+		return FALSE
 	if(!user.client)
-		return 0
+		return FALSE
 	if(user.restrained())
 		to_chat(user, SPAN_WARNING("You must have free hands to use [src]."))
-		return 0
+		return FALSE
 	if(user.lying)
 		to_chat(user, SPAN_WARNING("You must stand to use [src]!"))
-		return 0
+		return FALSE
 	autoflag = 5
 	if(issilicon(user))
 		var/mob/living/silicon/ai/AI = user
@@ -250,18 +250,18 @@
 		)
 			if(!loud)
 				to_chat(user, SPAN_DANGER("\The [src] have AI control disabled!"))
-			return 0
+			return FALSE
 	else
 		if(!in_range(src, user) || !isturf(src.loc))
-			return 0
+			return FALSE
 
 	var/mob/living/carbon/human/H = user
 	if(istype(H))
 		if(H.getBrainLoss() >= 60)
 			for(var/mob/M in viewers(src, null))
 				H.visible_message(SPAN_DANGER("[H] stares cluelessly at [src] and drools."))
-			return 0
+			return FALSE
 		else if(prob(H.getBrainLoss()))
 			to_chat(user, SPAN_DANGER("You momentarily forget how to use [src]."))
-			return 0
-	return 1
+			return FALSE
+	return TRUE

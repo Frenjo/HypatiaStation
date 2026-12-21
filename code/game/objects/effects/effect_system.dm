@@ -30,7 +30,7 @@ would spawn and follow the beaker, even if it is carried or thrown.
 		//SN src = null
 		qdel(src)
 	if(newloc.density)
-		return 0
+		return FALSE
 	. = ..()
 
 /obj/effect/water/Bump(atom/A)
@@ -210,10 +210,10 @@ steam.start() -- spawns the effect
 
 /obj/effect/smoke/proc/affect(mob/living/carbon/M)
 	if(istype(M))
-		return 0
+		return FALSE
 	if(M.internal != null && isnotnull(M.wear_mask) && HAS_ITEM_FLAGS(M.wear_mask, ITEM_FLAG_AIRTIGHT))
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 // Fades out the smoke smoothly using it's alpha variable.
 /obj/effect/smoke/proc/fade_out(frames = 16)
@@ -238,7 +238,7 @@ steam.start() -- spawns the effect
 
 /obj/effect/smoke/bad/affect(mob/living/carbon/M)
 	if(!..())
-		return 0
+		return FALSE
 	M.drop_item()
 	M.adjustOxyLoss(1)
 	if(M.coughedtime != 1)
@@ -266,7 +266,7 @@ steam.start() -- spawns the effect
 
 /obj/effect/smoke/sleepy/affect(mob/living/carbon/M)
 	if(!..())
-		return 0
+		return FALSE
 
 	M.drop_item()
 	M.sleeping += 1
@@ -291,9 +291,9 @@ steam.start() -- spawns the effect
 
 /obj/effect/smoke/mustard/affect(mob/living/carbon/human/R)
 	if(!..())
-		return 0
+		return FALSE
 	if(isnotnull(R.wear_suit))
-		return 0
+		return FALSE
 
 	R.burn_skin(0.75)
 	if(R.coughedtime != 1)

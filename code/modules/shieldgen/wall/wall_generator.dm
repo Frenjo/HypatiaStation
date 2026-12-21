@@ -35,7 +35,7 @@
 /obj/machinery/shieldwallgen/proc/power()
 	if(!anchored)
 		power = 0
-		return 0
+		return FALSE
 	var/turf/T = loc
 
 	var/obj/structure/cable/C = T.get_cable_node()
@@ -45,13 +45,13 @@
 
 	if(!PN)
 		power = 0
-		return 0
+		return FALSE
 
 	var/surplus = max(PN.avail - PN.load, 0)
 	var/shieldload = min(rand(50, 200), surplus)
 	if(shieldload == 0 && !storedpower)		// no cable or no power, and no power stored
 		power = 0
-		return 0
+		return FALSE
 	else
 		power = 1	// IVE GOT THE POWER!
 		if(PN) //runtime errors fixer. They were caused by PN.newload trying to access missing network in case of working on stored power.
@@ -63,13 +63,13 @@
 /obj/machinery/shieldwallgen/attack_hand(mob/user)
 	if(state != 1)
 		to_chat(user, SPAN_WARNING("\The [src] needs to be firmly secured to the floor first."))
-		return 1
+		return TRUE
 	if(locked && !issilicon(user))
 		FEEDBACK_CONTROLS_LOCKED(user)
-		return 1
+		return TRUE
 	if(power != 1)
 		to_chat(user, SPAN_WARNING("\The [src] needs to be powered by wire underneath."))
-		return 1
+		return TRUE
 
 	if(active >= 1)
 		active = 0

@@ -45,14 +45,14 @@
 
 /obj/structure/closet/proc/can_open()
 	if(src.welded)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 /obj/structure/closet/proc/can_close()
 	for(var/obj/structure/closet/closet in GET_TURF(src))
 		if(closet != src)
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /obj/structure/closet/proc/dump_contents()
 	//Cham Projector Exception
@@ -70,10 +70,10 @@
 
 /obj/structure/closet/proc/open()
 	if(src.opened)
-		return 0
+		return FALSE
 
 	if(!src.can_open())
-		return 0
+		return FALSE
 
 	src.dump_contents()
 
@@ -84,13 +84,13 @@
 	else
 		playsound(src, 'sound/machines/click.ogg', 15, 1, -3)
 	density = FALSE
-	return 1
+	return TRUE
 
 /obj/structure/closet/proc/close()
 	if(!src.opened)
-		return 0
+		return FALSE
 	if(!src.can_close())
-		return 0
+		return FALSE
 
 	var/itemcount = 0
 
@@ -130,7 +130,7 @@
 	else
 		playsound(src, 'sound/machines/click.ogg', 15, 1, -3)
 	density = TRUE
-	return 1
+	return TRUE
 
 /obj/structure/closet/proc/toggle(mob/user)
 	. = src.opened ? src.close() : src.open()
@@ -195,7 +195,7 @@
 			var/obj/item/grab/grab = W
 			src.MouseDrop_T(grab.affecting, user)		//act like they were dragged onto the closet
 		if(istype(W, /obj/item/tk_grab))
-			return 0
+			return FALSE
 		if(iswelder(W))
 			var/obj/item/welding_torch/WT = W
 			if(!WT.remove_fuel(0, user))

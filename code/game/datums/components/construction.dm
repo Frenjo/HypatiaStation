@@ -1,5 +1,5 @@
 /datum/component/construction
-	var/list/steps
+	var/list/steps // Each step's "key" is what it needs, which can be either a type of item or a /decl/tool type.
 	var/result
 	var/list/steps_desc
 
@@ -30,7 +30,7 @@
 
 /datum/component/construction/proc/is_right_key(obj/item/used_item) // returns current step num if used_item is of the right type.
 	var/list/step = steps[length(steps)]
-	if(istype(used_item, step["key"]))
+	if(is_tool_or_type(used_item, step["key"]))
 		return length(steps)
 	return FALSE
 
@@ -40,7 +40,7 @@
 /datum/component/construction/proc/check_all_steps(obj/item/used_item, mob/living/user) //check all steps, remove matching one.
 	for(var/i in 1 to length(steps))
 		var/list/step = steps[i]
-		if(istype(used_item, step["key"]))
+		if(is_tool_or_type(used_item, step["key"]))
 			if(custom_action(i, used_item, user))
 				steps[i] = null //stupid byond list from list removal...
 				listclearnulls(steps)
@@ -88,9 +88,9 @@
 
 /datum/component/construction/reversible/is_right_key(obj/item/used_item) // returns index step
 	var/list/step = steps[index]
-	if(istype(used_item, step["key"]))
+	if(is_tool_or_type(used_item, step["key"]))
 		return FORWARD //to the first step -> forward
-	else if(isnotnull(step["back_key"]) && istype(used_item, step["back_key"]))
+	else if(isnotnull(step["back_key"]) && is_tool_or_type(used_item, step["back_key"]))
 		return BACKWARD //to the last step -> backwards
 	return FALSE
 
@@ -105,19 +105,16 @@
 	. = TRUE
 
 	var/atom/holder = parent_datum
-	if(iswelder(used_item))
+	// The item could be several tools at once, so this goes by the one that the step asked for.
+	var/used_key = diff == FORWARD ? current_step["key"] : current_step["back_key"]
+	if(used_key == /decl/tool/welder)
 		var/obj/item/welding_torch/W = used_item
 		if(!W.remove_fuel(0, user))
 			return FALSE
 		playsound(holder, 'sound/items/Welder2.ogg', 50, 1)
-	else if(iswrench(used_item))
-		playsound(holder, 'sound/items/Ratchet.ogg', 50, 1)
-
-	else if(isscrewdriver(used_item))
-		playsound(holder, 'sound/items/Screwdriver.ogg', 50, 1)
-
-	else if(iswirecutter(used_item))
-		playsound(holder, 'sound/items/Wirecutter.ogg', 50, 1)
+	else if(used_key == /decl/tool/wrench || used_key == /decl/tool/screwdriver || used_key == /decl/tool/wirecutters)
+		var/decl/tool/tool = GET_DECL_INSTANCE(used_key)
+		playsound(holder, tool.use_sound, 50, 1)
 
 	else if(iscable(used_item))
 		var/obj/item/stack/cable_coil/C = used_item
@@ -140,7 +137,7 @@
 		var/target_step_key = target_step["key"]
 		if(target_step["action"] == CONSTRUCTION_ACTION_DELETE)
 			new target_step_key(GET_TURF(holder))
-		else if(ispath(target_step_key, target_step["amount"]))
+		else if(ispath(target_step_key, /obj/item/stack) && target_step["amount"])
 			new target_step_key(GET_TURF(holder), target_step["amount"])
 
 	if(.)
@@ -165,7 +162,7 @@
 		holder.icon_state = step["icon_state"]
 
 /datum/component/construction/reversible/proc/on_step()
-	if(index >= length(steps))
+	if(index > length(steps)) // The last step has been completed.
 		spawn_result()
 	else
 		update_holder()

@@ -117,7 +117,7 @@ PROCESS_DEF(ticker)
 		if(!length(runnable_modes))
 			current_state = GAME_STATE_PREGAME
 			to_world("<B>Unable to choose playable game mode.</B> Reverting to pre-game lobby.")
-			return 0
+			return FALSE
 		if(secret_force_mode != "secret")
 			var/datum/game_mode/M = global.CTconfiguration.pick_mode(secret_force_mode)
 			if(M.can_start())
@@ -134,7 +134,7 @@ PROCESS_DEF(ticker)
 		qdel(mode)
 		current_state = GAME_STATE_PREGAME
 		global.CTjobs.reset_occupations()
-		return 0
+		return FALSE
 
 	// Configures mode and assigns players to special mode stuff.
 	global.CTjobs.divide_occupations() // Distributes jobs.
@@ -144,7 +144,7 @@ PROCESS_DEF(ticker)
 		current_state = GAME_STATE_PREGAME
 		to_world("<B>Error setting up [master_mode].</B> Reverting to pre-game lobby.")
 		global.CTjobs.reset_occupations()
-		return 0
+		return FALSE
 
 	if(hide_mode)
 		var/list/modes = list()
@@ -185,7 +185,7 @@ PROCESS_DEF(ticker)
 		spawn(3000)
 		statistic_cycle() // Polls population totals regularly and stores them in an SQL DB -- TLE
 
-	return 1
+	return TRUE
 
 /datum/process/ticker/proc/post_setup()
 	set waitfor = FALSE // This forks off and doesn't need to be waited on.
@@ -339,7 +339,7 @@ PROCESS_DEF(ticker)
 	PRIVATE_PROC(TRUE)
 
 	if(current_state != GAME_STATE_PLAYING)
-		return 0
+		return FALSE
 
 	mode.process()
 	for_no_type_check(var/decl/special_role/role, GET_DECL_SUBTYPE_INSTANCES(/decl/special_role))
@@ -373,7 +373,7 @@ PROCESS_DEF(ticker)
 			else
 				to_world(SPAN_INFO_B("An admin has delayed the round end."))
 
-	return 1
+	return TRUE
 
 /datum/process/ticker/proc/get_faction_by_name(name)
 	for_no_type_check(var/decl/faction/F, GLOBL.factions)
@@ -439,4 +439,4 @@ PROCESS_DEF(ticker)
 	for(var/i in total_antagonists)
 		log_game("[i]s[total_antagonists[i]].")
 
-	return 1
+	return TRUE

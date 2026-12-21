@@ -5,11 +5,11 @@
 	// At this point in client Click() code we have passed the 1/10 sec check and little else
 	// We don't even know if it's a middle click
 	if(world.time <= usr.next_move)
-		return 1
+		return TRUE
 	if(usr.stat || usr.paralysis || usr.stunned || usr.weakened)
-		return 1
+		return TRUE
 	if(ismecha(usr.loc)) // stops inventory actions in a mech
-		return 1
+		return TRUE
 	switch(name)
 		if("r_hand")
 			if(iscarbon(usr))
@@ -26,7 +26,7 @@
 				usr.update_inv_l_hand(0)
 				usr.update_inv_r_hand(0)
 				usr.next_move = world.time + 6
-	return 1
+	return TRUE
 
 /atom/movable/screen/inventory/right_hand
 	name = "r_hand"
@@ -74,7 +74,7 @@
 /atom/movable/screen/grab/Click()
 	var/obj/item/grab/G = master
 	G.s_click(src)
-	return 1
+	return TRUE
 
 /atom/movable/screen/grab/attack_hand()
 	return
@@ -87,17 +87,17 @@
 
 /atom/movable/screen/storage/Click()
 	if(world.time <= usr.next_move)
-		return 1
+		return TRUE
 	if(usr.stat || usr.paralysis || usr.stunned || usr.weakened)
-		return 1
+		return TRUE
 	if(ismecha(usr.loc)) // stops inventory actions in a mech
-		return 1
+		return TRUE
 	if(isnotnull(master))
 		var/obj/item/I = usr.get_active_hand()
 		if(isnotnull(I))
 			I.handle_attack(master, usr)
 			usr.next_move = world.time + 2
-	return 1
+	return TRUE
 
 /atom/movable/screen/close
 	name = "close"
@@ -106,4 +106,4 @@
 	var/obj/O = master
 	if(istype(O))
 		O.storage?.close(usr)
-	return 1
+	return TRUE

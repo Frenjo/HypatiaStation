@@ -58,8 +58,8 @@
 /obj/structure/closet/body_bag/close()
 	if(..())
 		density = FALSE
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/structure/closet/body_bag/MouseDrop(over_object, src_location, over_location)
 	..()
@@ -67,9 +67,9 @@
 		if(!ishuman(usr))
 			return
 		if(opened)
-			return 0
+			return FALSE
 		if(length(contents))
-			return 0
+			return FALSE
 		visible_message("[usr] folds up the [src.name]")
 		new item_path(GET_TURF(src))
 		QDEL_IN(src, 0)

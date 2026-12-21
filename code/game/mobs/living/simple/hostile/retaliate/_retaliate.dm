@@ -41,7 +41,7 @@
 	for(var/mob/living/simple/hostile/retaliate/H in around)
 		if(!attack_same && !H.attack_same && H.is_same_faction(factions))
 			H.enemies |= enemies
-	return 0
+	return FALSE
 
 /mob/living/simple/hostile/retaliate/adjustBruteLoss(damage)
 	..(damage)

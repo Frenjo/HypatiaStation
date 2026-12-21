@@ -53,6 +53,6 @@
 	var/mob/living/carbon/human/V = M
 	if(V.species.type != /decl/species/vox)
 		to_chat(V, SPAN_WARNING("This clearly isn't designed for your species!"))
-		return 0
+		return FALSE
 
 	return ..()

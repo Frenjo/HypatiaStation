@@ -76,7 +76,7 @@
 		/obj/item/cautery = 100,
 		/obj/item/clothing/mask/cigarette = 75,
 		/obj/item/lighter = 50,
-		/obj/item/welding_torch = 25
+		/decl/tool/welder = 25
 	)
 
 	min_duration = 60
@@ -121,7 +121,7 @@
 
 /decl/surgery_step/cavity/place_item/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(isslime(target))
-		return 0
+		return FALSE
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	return !issilicon(user) && !affected.hidden && affected.cavity && tool.w_class <= get_max_wclass(affected)
 
@@ -164,7 +164,7 @@
 /decl/surgery_step/cavity/implant_removal
 	allowed_tools = list(
 		/obj/item/hemostat = 100,
-		/obj/item/wirecutters = 75,
+		/decl/tool/wirecutters = 75,
 		/obj/item/kitchen/utensil/fork = 20
 	)
 

@@ -95,7 +95,7 @@
 			stat(null, "Time until station control secured: [malf_role.get_takeover_time()] seconds")
 	else if(malf_role.takeover_declared)
 		stat(null, "Time left: [malf_role.get_takeover_time()]")
-	return 0
+	return FALSE
 
 // update the status screen display
 /mob/living/silicon/robot/Stat()

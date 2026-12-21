@@ -229,38 +229,38 @@
 	if(length(syringes) < max_syringes)
 		if(get_dist(src, S) >= 2)
 			occupant_message(SPAN_WARNING("The syringe is too far away."))
-			return 0
+			return FALSE
 		for(var/obj/structure/D in S.loc)//Basic level check for structures in the way (Like grilles and windows)
 			if(!(D.CanPass(S, loc)))
 				occupant_message(SPAN_WARNING("Unable to load syringe."))
-				return 0
+				return FALSE
 		for(var/obj/machinery/door/D in S.loc)//Checks for doors
 			if(!(D.CanPass(S, loc)))
 				occupant_message(SPAN_WARNING("Unable to load syringe."))
-				return 0
+				return FALSE
 		S.reagents.trans_to(src, S.reagents.total_volume)
 		S.forceMove(src)
 		syringes += S
 		occupant_message(SPAN_INFO("Syringe loaded."))
 		update_equip_info()
-		return 1
+		return TRUE
 	occupant_message(SPAN_WARNING("\The [src]'s syringe chamber is full."))
-	return 0
+	return FALSE
 
 /obj/item/mecha_equipment/medical/syringe_gun/proc/analyse_reagents(atom/A)
 	if(get_dist(src, A) >= 4)
 		occupant_message(SPAN_WARNING("The object is too far away."))
-		return 0
+		return FALSE
 	if(!A.reagents || ismob(A))
 		occupant_message(SPAN_ALERT("No reagent info gained from \the [A]."))
-		return 0
+		return FALSE
 	occupant_message(SPAN_INFO_B("Analysing reagents..."))
 	for_no_type_check(var/datum/reagent/R, A.reagents.reagent_list)
 		if(R.reagent_state == 2 && add_known_reagent(R.type, R.name))
 			occupant_message(SPAN_INFO("Reagent analysed, identified as [R.name] and added to database."))
 			send_byjax(chassis.occupant, "msyringegun.browser", "reagents_form", get_reagents_form())
 	occupant_message(SPAN_INFO("Analysis complete."))
-	return 1
+	return TRUE
 
 /obj/item/mecha_equipment/medical/syringe_gun/proc/add_known_reagent(r_type, r_name)
 	start_cooldown()

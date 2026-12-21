@@ -282,7 +282,7 @@
 // Is the block "on" (1) or "off" (0)? (Un-assigned genes are always off.)
 /datum/dna/proc/GetSEState(block)
 	if(block <= 0)
-		return 0
+		return FALSE
 	var/list/BOUNDS = GetDNABounds(block)
 	var/value = GetSEValue(block)
 	return (value > BOUNDS[DNA_ON_LOWERBOUND])

@@ -91,27 +91,27 @@
 
 /obj/machinery/robotics_fabricator/proc/operation_allowed(mob/M)
 	if(isrobot(M) || isAI(M))
-		return 1
+		return TRUE
 	if(!length(req_access))
-		return 1
+		return TRUE
 	else if(ishuman(M))
 		var/mob/living/carbon/human/H = M
 		for(var/ID in list(H.get_active_hand(), H.id_store, H.belt))
 			if(check_access(ID))
-				return 1
+				return TRUE
 	FEEDBACK_ACCESS_DENIED(M)
-	return 0
+	return FALSE
 
 /obj/machinery/robotics_fabricator/check_access(obj/item/card/id/I)
 	if(istype(I, /obj/item/pda))
 		var/obj/item/pda/pda = I
 		I = pda.id
 	if(!istype(I) || !I.access) //not ID or no access
-		return 0
+		return FALSE
 	for(var/req in req_access)
 		if(!(req in I.access)) //doesn't have this access
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /obj/machinery/robotics_fabricator/proc/emag()
 	switch(emagged)

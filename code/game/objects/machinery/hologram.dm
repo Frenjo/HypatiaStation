@@ -107,7 +107,7 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 	A.current = src
 	master = A	//AI is the master.
 	update_power_state(USE_POWER_ACTIVE) // Active power usage.
-	return 1
+	return TRUE
 
 /obj/machinery/hologram/holopad/proc/clear_holo()
 	qdel(hologram)	//Get rid of hologram.
@@ -117,7 +117,7 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 	set_light(0)				//pad lighting (hologram lighting will be handled automatically since its owner was deleted)
 	icon_state = "holopad0"
 	update_power_state(USE_POWER_IDLE) // Passive power usage.
-	return 1
+	return TRUE
 
 /obj/machinery/hologram/holopad/process()
 	if(hologram)	//If there is a hologram.
@@ -142,7 +142,7 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 		step_to(hologram, master.eyeobj) // So it turns.
 		hologram.forceMove(GET_TURF(master.eyeobj))
 
-	return 1
+	return TRUE
 
 /*
  * Hologram

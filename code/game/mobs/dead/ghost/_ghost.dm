@@ -144,7 +144,7 @@ Works together with spawning an observer, noted above.
 				else
 					U.client.images += image(tempHud,silicon_target,"hudmalai")
 */
-	return 1
+	return TRUE
 
 /mob/proc/ghostize(can_reenter_corpse = 1)
 	if(key)
@@ -178,7 +178,7 @@ Works together with spawning an observer, noted above.
 		S.Crossed(src)
 
 /mob/dead/ghost/is_active()
-	return 0
+	return FALSE
 
 // Updated to reflect 'shuttles' port. -Frenjo
 /mob/dead/ghost/Stat()

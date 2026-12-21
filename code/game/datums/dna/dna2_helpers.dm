@@ -181,9 +181,9 @@
 		H.update_body(0)
 		H.update_hair()
 
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 // Used below, simple injection modifier.
 /proc/probinj(pr, inj)

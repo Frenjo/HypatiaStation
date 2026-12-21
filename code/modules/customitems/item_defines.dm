@@ -735,7 +735,7 @@
 	set name = "Toggle Jumpsuit Zipper"
 
 	if(!usr.canmove || usr.stat || usr.restrained())
-		return 0
+		return FALSE
 
 	if(src.icon_state == "jane_sid_suit_down")
 		src.item_color = "jane_sid_suit"

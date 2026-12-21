@@ -26,7 +26,7 @@
 
 /obj/machinery/shieldgen/proc/shields_up()
 	if(active)
-		return 0 //If it's already turned on, how did this get called?
+		return FALSE //If it's already turned on, how did this get called?
 
 	active = 1
 	update_icon()
@@ -38,7 +38,7 @@
 
 /obj/machinery/shieldgen/proc/shields_down()
 	if(!active)
-		return 0 //If it's already off, how did this get called?
+		return FALSE //If it's already off, how did this get called?
 
 	active = 0
 	update_icon()

@@ -8,7 +8,7 @@
 	item_state = "analyser"
 
 /obj/item/plant_analyser/attack_self(mob/user)
-	return 0
+	return FALSE
 
 /*
  * Mini Hoe

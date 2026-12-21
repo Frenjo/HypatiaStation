@@ -7,18 +7,18 @@
 
 /datum/shuttle/ferry/escape_pod/can_launch()
 	if(arming_controller && !arming_controller.armed)	//must be armed
-		return 0
+		return FALSE
 	if(location)
-		return 0	//it's a one-way trip.
+		return FALSE	//it's a one-way trip.
 	return ..()
 
 /datum/shuttle/ferry/escape_pod/can_force()
 	if(arming_controller.eject_time && world.time < arming_controller.eject_time + 50)
-		return 0	//dont allow force launching until 5 seconds after the arming controller has reached it's countdown
+		return FALSE	//dont allow force launching until 5 seconds after the arming controller has reached it's countdown
 	return ..()
 
 /datum/shuttle/ferry/escape_pod/can_cancel()
-	return 0
+	return FALSE
 
 //This controller goes on the escape pod itself
 /obj/machinery/embedded_controller/radio/simple_docking_controller/escape_pod
@@ -44,7 +44,7 @@
 
 /obj/machinery/embedded_controller/radio/simple_docking_controller/escape_pod/Topic(href, href_list)
 	if(..())	//I hate this "return 1 to indicate they are not allowed to use the controller" crap, but not sure how else to do it without being able to call machinery/Topic() directly.
-		return 1
+		return TRUE
 
 	if(href_list["manual_arm"])
 		pod.arming_controller.arm()
@@ -54,7 +54,7 @@
 		else if(global.PCemergency.departed && pod.can_launch())	//allow players to manually launch ahead of time if the shuttle leaves
 			pod.launch(src)
 
-	return 0
+	return FALSE
 
 //This controller is for the escape pod berth (station side)
 /obj/machinery/embedded_controller/radio/simple_docking_controller/escape_pod_berth
@@ -122,7 +122,7 @@
 	return
 
 /datum/computer/file/embedded_program/docking/simple/escape_pod/ready_for_docking()
-	return 1
+	return TRUE
 
 /datum/computer/file/embedded_program/docking/simple/escape_pod/finish_docking()
 	return		//don't do anything - the doors only open when the pod is armed.

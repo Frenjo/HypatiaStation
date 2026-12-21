@@ -60,4 +60,4 @@
 	feedback_set("round_end_result", survivors)
 
 	..()
-	return 1
+	return TRUE

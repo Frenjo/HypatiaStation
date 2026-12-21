@@ -147,24 +147,24 @@
 
 /datum/shuttle/ferry/proc/can_launch()
 	if(moving_status != SHUTTLE_IDLE)
-		return 0
+		return FALSE
 
 	if(in_use)
-		return 0
+		return FALSE
 
-	return 1
+	return TRUE
 
 /datum/shuttle/ferry/proc/can_force()
 	if(moving_status == SHUTTLE_IDLE && process_state == WAIT_LAUNCH)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/shuttle/ferry/proc/can_cancel()
 	if(moving_status == SHUTTLE_WARMUP || process_state == WAIT_LAUNCH || process_state == FORCE_LAUNCH)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
-//returns 1 if the shuttle is getting ready to move, but is not in transit yet
+//returns TRUE if the shuttle is getting ready to move, but is not in transit yet
 /datum/shuttle/ferry/proc/is_launching()
 	return (moving_status == SHUTTLE_WARMUP || process_state == WAIT_LAUNCH || process_state == FORCE_LAUNCH)
 

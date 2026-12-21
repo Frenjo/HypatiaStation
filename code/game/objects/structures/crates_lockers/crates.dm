@@ -13,16 +13,16 @@
 	var/rigged = 0
 
 /obj/structure/closet/crate/can_open()
-	return 1
+	return TRUE
 
 /obj/structure/closet/crate/can_close()
-	return 1
+	return TRUE
 
 /obj/structure/closet/crate/open()
 	if(src.opened)
-		return 0
+		return FALSE
 	if(!src.can_open())
-		return 0
+		return FALSE
 
 	if(rigged && locate(/obj/item/radio/electropack) in src)
 		if(isliving(usr))
@@ -44,9 +44,9 @@
 
 /obj/structure/closet/crate/close()
 	if(!src.opened)
-		return 0
+		return FALSE
 	if(!src.can_close())
-		return 0
+		return FALSE
 
 	playsound(src, 'sound/machines/click.ogg', 15, 1, -3)
 	var/itemcount = 0
@@ -64,7 +64,7 @@
 
 	icon_state = icon_closed
 	src.opened = 0
-	return 1
+	return TRUE
 
 /obj/structure/closet/crate/attackby(obj/item/W, mob/user)
 	if(opened)

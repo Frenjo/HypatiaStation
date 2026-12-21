@@ -2,6 +2,7 @@
 	name = "Nuclear Operative"
 
 	role_type = SPECIAL_ROLE_NUCLEAR_OPERATIVE
+	ban_name = "operative"
 	role_flag = BE_OPERATIVE
 
 	report_name = "Syndicate operatives"

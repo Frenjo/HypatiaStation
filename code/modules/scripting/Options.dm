@@ -31,13 +31,13 @@ File: Options
 
 /n_scriptOptions/proc/IsValidID(id) //returns true if all the characters in the string are okay to be in an identifier name
 	if(!CanStartID(id)) //don't need to grab first char in id, since text2ascii does it automatically
-		return 0
+		return FALSE
 	if(length(id) == 1)
-		return 1
+		return TRUE
 	for(var/i in 2 to length(id))
 		if(!IsValidIDChar(copytext(id, i, i + 1)))
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 #undef ASCII_A_UPPERCASE
 #undef ASCII_Z_UPPERCASE
