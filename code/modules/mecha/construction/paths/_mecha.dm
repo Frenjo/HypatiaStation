@@ -10,7 +10,10 @@
 	var/peripherals_circuit = null
 
 /datum/component/construction/reversible/mecha/initialise()
-	steps = get_frame_steps() + get_circuit_steps() + get_stock_part_steps() + get_other_steps() + steps
+	var/list/final_steps = steps // Not every exosuit has these.
+	steps = get_frame_steps() + get_circuit_steps() + get_stock_part_steps() + get_other_steps()
+	if(isnotnull(final_steps))
+		steps += final_steps
 	. = ..()
 
 /datum/component/construction/reversible/mecha/proc/get_frame_steps()

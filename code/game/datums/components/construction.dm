@@ -137,7 +137,7 @@
 		var/target_step_key = target_step["key"]
 		if(target_step["action"] == CONSTRUCTION_ACTION_DELETE)
 			new target_step_key(GET_TURF(holder))
-		else if(ispath(target_step_key, target_step["amount"]))
+		else if(ispath(target_step_key, /obj/item/stack) && target_step["amount"])
 			new target_step_key(GET_TURF(holder), target_step["amount"])
 
 	if(.)
@@ -162,7 +162,7 @@
 		holder.icon_state = step["icon_state"]
 
 /datum/component/construction/reversible/proc/on_step()
-	if(index >= length(steps))
+	if(index > length(steps)) // The last step has been completed.
 		spawn_result()
 	else
 		update_holder()
