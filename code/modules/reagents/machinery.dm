@@ -168,7 +168,7 @@
 /obj/machinery/chem_dispenser/Topic(href, href_list)
 	. = ..()
 	if(stat & (NOPOWER|BROKEN))
-		return 0 // don't update UIs attached to this object
+		return FALSE // don't update UIs attached to this object
 
 	if(href_list["amount"])
 		amount = round(text2num(href_list["amount"]), 5) // round to nearest 5
@@ -194,7 +194,7 @@
 			beaker = null
 
 	add_fingerprint(usr)
-	return 1 // update UIs attached to this object
+	return TRUE // update UIs attached to this object
 
 /obj/machinery/chem_dispenser/attack_by(obj/item/I, mob/user)
 	if(isrobot(user))
@@ -989,7 +989,7 @@
 	return TRUE
 
 /obj/machinery/reagentgrinder/attack_ai(mob/user)
-	return 0
+	return FALSE
 
 /obj/machinery/reagentgrinder/attack_hand(mob/user)
 	user.set_machine(src)
@@ -1078,8 +1078,8 @@
 /obj/machinery/reagentgrinder/proc/is_allowed(obj/item/reagent_holder/O)
 	for(var/i in blend_items)
 		if(istype(O, i))
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /obj/machinery/reagentgrinder/proc/get_allowed_by_id(obj/item/grown/O)
 	for(var/i in blend_items)

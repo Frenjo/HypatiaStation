@@ -41,15 +41,15 @@
 
 /obj/item/gun/energy/laser/robot/load_into_chamber()
 	if(in_chamber)
-		return 1
+		return TRUE
 	if(isrobot(loc))
 		var/mob/living/silicon/robot/R = loc
 		if(isnotnull(R?.cell))
 			R.cell.use(100)
 			projectile_from_setting()
 			in_chamber = new projectile_type(src)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /obj/item/gun/energy/lasercannon
 	name = "laser cannon"
@@ -71,15 +71,15 @@
 
 /obj/item/gun/energy/lasercannon/robot/load_into_chamber()
 	if(in_chamber)
-		return 1
+		return TRUE
 	if(isrobot(loc))
 		var/mob/living/silicon/robot/R = loc
 		if(isnotnull(R?.cell))
 			R.cell.use(250)
 			projectile_from_setting()
 			in_chamber = new projectile_type(src)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /obj/item/gun/energy/xray
 	name = "x-ray laser gun"

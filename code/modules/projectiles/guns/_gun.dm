@@ -40,12 +40,12 @@
 /obj/item/gun/proc/ready_to_fire()
 	if(world.time >= last_fired + fire_delay)
 		last_fired = world.time
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 /obj/item/gun/proc/load_into_chamber()
-	return 0
+	return FALSE
 
 /obj/item/gun/proc/special_check(mob/living/user) // Any special checks, like detective's revolver.
 	if(!user.is_advanced_tool_user())

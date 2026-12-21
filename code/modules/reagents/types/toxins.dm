@@ -77,7 +77,7 @@
 		if (egg.grown)
 			egg.Hatch()*/
 	if(isnull(O) || !volume)
-		return 0
+		return FALSE
 	var/turf/the_turf = GET_TURF(O)
 	the_turf?.assume_gas(/decl/xgm_gas/volatile_fuel, volume, T20C)
 

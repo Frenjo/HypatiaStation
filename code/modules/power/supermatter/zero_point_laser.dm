@@ -36,9 +36,9 @@
 
 	if(anchored || usr.stat)
 		to_chat(usr, "It is fastened to the floor!")
-		return 0
+		return FALSE
 	set_dir(turn(dir, 90))
-	return 1
+	return TRUE
 
 /obj/machinery/zero_point_emitter/update_icon()
 	if(active && !(stat & (NOPOWER | BROKEN)))
@@ -74,7 +74,7 @@
 		if(src.active)
 			src.active = 0
 			src.use_power = 1	*/
-	return 1
+	return TRUE
 
 /obj/machinery/zero_point_emitter/process()
 	if(stat & (NOPOWER | BROKEN))

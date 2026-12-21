@@ -37,7 +37,7 @@
 	//		V.show_message("The radiation beam dissipates harmlessly through [M]", 3)
 		M.show_message(SPAN_INFO("The radiation beam dissipates harmlessly through your body."))
 	else
-		return 1
+		return TRUE
 
 /obj/projectile/energy/florayield
 	name = "beta somatoray"
@@ -55,4 +55,4 @@
 	else if(iscarbon(target))
 		M.show_message(SPAN_INFO("The radiation beam dissipates harmlessly through your body."))
 	else
-		return 1
+		return TRUE

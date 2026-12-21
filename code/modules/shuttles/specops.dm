@@ -90,7 +90,7 @@
 
 /datum/shuttle/ferry/multidock/specops/can_launch()
 	if(launch_prep)
-		return 0
+		return FALSE
 	return ..()
 
 //should be fine to allow forcing. process_state only becomes WAIT_LAUNCH after the countdown is over.
@@ -99,7 +99,7 @@
 
 /datum/shuttle/ferry/multidock/specops/can_cancel()
 	if(launch_prep)
-		return 1
+		return TRUE
 	return ..()
 
 /datum/shuttle/ferry/multidock/specops/proc/sleep_until_launch()

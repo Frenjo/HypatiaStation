@@ -75,17 +75,17 @@
 
 	var/mob/M = usr
 	if(isnull(M.mind))
-		return 0
+		return FALSE
 	if(!istype(M.mind.assigned_job, /datum/job/detective))
 		to_chat(M, SPAN_NOTICE("You don't feel cool enough to name this gun, chump."))
-		return 0
+		return FALSE
 
 	var/input = stripped_input(usr,"What do you want to name the gun?", ,"", MAX_NAME_LEN)
 
 	if(isnotnull(src) && input && !M.stat && in_range(M, src))
 		name = input
 		to_chat(M, "You name the gun [input]. Say hello to your new friend.")
-		return 1
+		return TRUE
 
 /obj/item/gun/projectile/detective/semiauto
 	name = "\improper Colt M1911"

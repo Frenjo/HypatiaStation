@@ -10,9 +10,9 @@
 			for(var/obj/item/cell/D in R.contents)
 				D.charge = max(D.charge - rand() * 100, 0)
 				to_chat(R, SPAN_WARNING("SYSTEM ALERT: Energy drain detected!"))
-			return 1
+			return TRUE
 
-		return 1
+		return TRUE
 
 /datum/artifact_effect/celldrain/DoEffectAura()
 	if(holder)
@@ -25,7 +25,7 @@
 			for(var/obj/item/cell/D in M.contents)
 				D.charge = max(D.charge - 50, 0)
 				to_chat(M, SPAN_WARNING("SYSTEM ALERT: Energy drain detected!"))
-	return 1
+	return TRUE
 
 /datum/artifact_effect/celldrain/DoEffectPulse()
 	if(holder)
@@ -38,4 +38,4 @@
 			for(var/obj/item/cell/D in M.contents)
 				D.charge = max(D.charge - rand() * 150, 0)
 				to_chat(M, SPAN_WARNING("SYSTEM ALERT: Energy drain detected!"))
-	return 1
+	return TRUE

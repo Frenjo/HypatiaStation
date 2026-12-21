@@ -65,9 +65,9 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/assassinate/check_completion()
 	if(target && target.current)
 		if(target.current.stat == DEAD || issilicon(target.current) || isbrain(target.current) || target.current.z > 6 || !target.current.ckey) //Borgs/brains/AIs count as dead for traitor objectives. --NeoFite
-			return 1
-		return 0
-	return 1
+			return TRUE
+		return FALSE
+	return TRUE
 
 
 /datum/objective/mutiny
@@ -155,9 +155,9 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/anti_revolution/execute/check_completion()
 	if(isnotnull(target?.current))
 		if(target.current.stat == DEAD || !ishuman(target.current))
-			return 1
-		return 0
-	return 1
+			return TRUE
+		return FALSE
+	return TRUE
 
 
 /datum/objective/anti_revolution/brig
@@ -181,16 +181,16 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/anti_revolution/brig/check_completion()
 	if(already_completed)
-		return 1
+		return TRUE
 
 	if(isnotnull(target?.current))
 		if(target.current.stat == DEAD)
-			return 0
+			return FALSE
 		if(target.is_brigged(10 * 60 * 10))
 			already_completed = 1
-			return 1
-		return 0
-	return 0
+			return TRUE
+		return FALSE
+	return FALSE
 
 
 /datum/objective/anti_revolution/demote
@@ -220,13 +220,13 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 			I = P.id
 
 		if(!istype(I))
-			return 1
+			return TRUE
 
 		if(I.assignment == "Assistant")
-			return 1
+			return TRUE
 		else
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 
 /datum/objective/debrain//I want braaaainssss
@@ -249,17 +249,17 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/debrain/check_completion()
 	if(isnull(target))//If it's a free objective.
-		return 1
+		return TRUE
 	if(isnull(owner.current) || owner.current.stat == DEAD)//If you're otherwise dead.
-		return 0
+		return FALSE
 	if(isnull(target.current) || !isbrain(target.current))
-		return 0
+		return FALSE
 	var/atom/A = target.current
 	while(A.loc)			//check to see if the brainmob is on our person
 		A = A.loc
 		if(A == owner.current)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 
 /datum/objective/protect//The opposite of killing a dude.
@@ -282,12 +282,12 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/protect/check_completion()
 	if(isnull(target))	//If it's a free objective.
-		return 1
+		return TRUE
 	if(isnotnull(target.current))
 		if(target.current.stat == DEAD || issilicon(target.current) || isbrain(target.current))
-			return 0
-		return 1
-	return 0
+			return FALSE
+		return TRUE
+	return FALSE
 
 
 /datum/objective/hijack
@@ -295,11 +295,11 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/hijack/check_completion()
 	if(isnull(owner.current) || owner.current.stat)
-		return 0
+		return FALSE
 	if(!global.PCemergency.returned())
-		return 0
+		return FALSE
 	if(issilicon(owner.current))
-		return 0
+		return FALSE
 	var/area/shuttle = locate(/area/shuttle/escape/centcom)
 	var/list/protected_mobs = list(/mob/living/silicon/ai, /mob/living/silicon/pai)
 	for(var/mob/living/player in GLOBL.player_list)
@@ -308,8 +308,8 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 		if(isnotnull(player.mind) && (player.mind != owner))
 			if(player.stat != DEAD)			//they're not dead!
 				if(GET_TURF(player) in shuttle)
-					return 0
-	return 1
+					return FALSE
+	return TRUE
 
 
 /datum/objective/block
@@ -317,11 +317,11 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/block/check_completion()
 	if(!issilicon(owner.current))
-		return 0
+		return FALSE
 	if(!global.PCemergency.returned())
-		return 0
+		return FALSE
 	if(isnull(owner.current))
-		return 0
+		return FALSE
 	var/area/shuttle = locate(/area/shuttle/escape/centcom)
 	var/list/protected_mobs = list(/mob/living/silicon/ai, /mob/living/silicon/pai, /mob/living/silicon/robot)
 	for(var/mob/living/player in GLOBL.player_list)
@@ -330,8 +330,8 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 		if(isnotnull(player.mind))
 			if(player.stat != DEAD)
 				if(GET_TURF(player) in shuttle)
-					return 0
-	return 1
+					return FALSE
+	return TRUE
 
 
 /datum/objective/silence
@@ -339,7 +339,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/silence/check_completion()
 	if(!global.PCemergency.returned())
-		return 0
+		return FALSE
 
 	for(var/mob/living/player in GLOBL.player_list)
 		if(player == owner.current)
@@ -350,8 +350,8 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 				if(isnull(player_area))
 					continue
 				if(HAS_AREA_FLAGS(player_area, AREA_FLAG_IS_CENTCOM))
-					return 0
-	return 1
+					return FALSE
+	return TRUE
 
 
 /datum/objective/escape
@@ -360,29 +360,29 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/escape/check_completion()
 	if(issilicon(owner.current))
-		return 0
+		return FALSE
 	if(isbrain(owner.current))
-		return 0
+		return FALSE
 	if(!global.PCemergency.returned())
-		return 0
+		return FALSE
 	if(isnull(owner.current) || owner.current.stat == DEAD)
-		return 0
+		return FALSE
 	var/turf/location = GET_TURF(owner.current)
 	if(isnull(location))
-		return 0
+		return FALSE
 
 	if(istype(location, /turf/open/floor/shuttle/red/brig)) // Fails traitors if they are in the shuttle brig -- Polymorph
 		if(iscarbon(owner.current))
 			var/mob/living/carbon/C = owner.current
 			if(!C.handcuffed)
-				return 1
-		return 0
+				return TRUE
+		return FALSE
 
 	var/area/check_area = GET_AREA(owner)
 	if(HAS_AREA_FLAGS(check_area, AREA_FLAG_IS_CENTCOM))
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 
 /datum/objective/survive
@@ -390,10 +390,10 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/survive/check_completion()
 	if(isnull(owner.current) || owner.current.stat == DEAD || isbrain(owner.current))
-		return 0		//Brains no longer win survive objectives. --NEO
+		return FALSE		//Brains no longer win survive objectives. --NEO
 	if(issilicon(owner.current) && owner.current != owner.original)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 // Similar to the anti-rev objective, but for traitors
 /datum/objective/brig
@@ -417,17 +417,17 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/brig/check_completion()
 	if(already_completed)
-		return 1
+		return TRUE
 
 	if(isnotnull(target?.current))
 		if(target.current.stat == DEAD)
-			return 0
+			return FALSE
 		// Make the actual required time a bit shorter than the official time
 		if(target.is_brigged(10 * 60 * 5))
 			already_completed = 1
-			return 1
-		return 0
-	return 0
+			return TRUE
+		return FALSE
+	return FALSE
 
 // Harm a crew member, making an example of them
 /datum/objective/harm
@@ -452,25 +452,25 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/harm/check_completion()
 	if(already_completed)
-		return 1
+		return TRUE
 
 	if(isnotnull(target?.current) && ishuman(target.current))
 		if(target.current.stat == DEAD)
-			return 0
+			return FALSE
 
 		var/mob/living/carbon/human/H = target.current
 		for(var/datum/organ/external/E in H.organs)
 			if(E.status & ORGAN_BROKEN)
 				already_completed = 1
-				return 1
+				return TRUE
 			if(E.status & ORGAN_DESTROYED && !E.amputated)
 				already_completed = 1
-				return 1
+				return TRUE
 
 		var/datum/organ/external/head/head = H.get_organ("head")
 		if(head.disfigured)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 
 /datum/objective/nuclear
@@ -553,9 +553,9 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/steal/check_completion()
 	if(isnull(steal_target) || isnull(owner.current))
-		return 0
+		return FALSE
 	if(!isliving(owner.current))
-		return 0
+		return FALSE
 	var/list/all_items = owner.current.get_contents()
 	switch(target_name)
 		if("28 moles of plasma (full tank)", "10 diamonds", "50 gold bars", "25 refined uranium bars")
@@ -585,23 +585,23 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 			for(var/obj/item/aicard/C in all_items) //Check for ai card
 				for(var/mob/living/silicon/ai/M in C)
 					if(isAI(M) && M.stat != DEAD) //See if any AI's are alive inside that card.
-						return 1
+						return TRUE
 
 			for(var/obj/item/clothing/suit/space/ninja/S in all_items) //Let an AI downloaded into a space ninja suit count
 				if(isnotnull(S.AI) && S.AI.stat != DEAD)
-					return 1
+					return TRUE
 
 			for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
 				if(isturf(ai.loc))
 					var/area/check_area = GET_AREA(ai)
 					if(HAS_AREA_FLAGS(check_area, AREA_FLAG_IS_CENTCOM))
-						return 1
+						return TRUE
 
 		else
 			for(var/obj/I in all_items) //Check for items
 				if(istype(I, steal_target))
-					return 1
-	return 0
+					return TRUE
+	return FALSE
 
 
 /datum/objective/download
@@ -613,23 +613,23 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/download/check_completion()
 	if(!ishuman(owner.current))
-		return 0
+		return FALSE
 	if(isnull(owner.current) || owner.current.stat == DEAD)
-		return 0
+		return FALSE
 	var/mob/living/carbon/human/H = owner.current
 	var/obj/item/clothing/suit/space/ninja/S = H.wear_suit
 	if(!istype(S) || !S.is_suit_initialized)
-		return 0
+		return FALSE
 	var/current_amount
 	if(!length(S.stored_research))
-		return 0
+		return FALSE
 	else
 		for(var/tech_type, tech_level in S.stored_research)
 			if(tech_level > 1)
 				current_amount += (tech_level - 1)
 	if(current_amount<target_amount)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 
 /datum/objective/capture
@@ -665,8 +665,8 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 				continue
 			captured_amount+=2*/
 	if(captured_amount < target_amount)
-		return 0
-	return 1
+		return FALSE
+	return TRUE
 
 
 /datum/objective/absorb
@@ -690,9 +690,9 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/absorb/check_completion()
 	if(isnotnull(owner?.changeling) && owner.changeling.absorbed_dna && owner.changeling.absorbedcount >= target_amount)
-		return 1
+		return TRUE
 	else
-		return 0
+		return FALSE
 
 
 

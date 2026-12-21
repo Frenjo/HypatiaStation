@@ -12,18 +12,18 @@
 	if(user)
 		user.apply_effect(radiation_amount * 5, IRRADIATE, 0)
 		user.updatehealth()
-		return 1
+		return TRUE
 
 /datum/artifact_effect/radiate/DoEffectAura()
 	if(holder)
 		for(var/mob/living/M in range(src.effectrange, holder))
 			M.apply_effect(radiation_amount, IRRADIATE, 0)
 			M.updatehealth()
-		return 1
+		return TRUE
 
 /datum/artifact_effect/radiate/DoEffectPulse()
 	if(holder)
 		for(var/mob/living/M in range(src.effectrange, holder))
 			M.apply_effect(radiation_amount * 25, IRRADIATE, 0)
 			M.updatehealth()
-		return 1
+		return TRUE

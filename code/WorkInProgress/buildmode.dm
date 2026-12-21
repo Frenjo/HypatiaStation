@@ -60,7 +60,7 @@
 			dir = NORTHWEST
 		if(NORTHWEST)
 			dir = NORTH
-	return 1
+	return TRUE
 
 /obj/effect/bmode/buildhelp
 	icon = 'icons/misc/buildmode.dmi'
@@ -99,7 +99,7 @@
 			usr << "\blue Left Mouse Button on turf/obj/mob      = Select"
 			usr << "\blue Right Mouse Button on turf/obj/mob     = Throw"
 			usr << "\blue ***********************************************************"
-	return 1
+	return TRUE
 
 /obj/effect/bmode/buildquit
 	icon_state = "buildquit"
@@ -107,7 +107,7 @@
 
 /obj/effect/bmode/buildquit/Click()
 	togglebuildmode(master.cl.mob)
-	return 1
+	return TRUE
 
 /obj/effect/bmode/buildholder
 	density = FALSE
@@ -147,7 +147,7 @@
 	else if(pa.Find("right"))
 		switch(master.cl.buildmode)
 			if(1)
-				return 1
+				return TRUE
 			if(2)
 				objholder = text2path(input(usr,"Enter typepath:" ,"Typepath","/obj/structure/closet"))
 				if(!ispath(objholder))
@@ -161,9 +161,9 @@
 
 				master.buildmode.varholder = input(usr,"Enter variable name:" ,"Name", "name")
 				if(master.buildmode.varholder in locked && !check_rights(R_DEBUG,0))
-					return 1
+					return TRUE
 				var/thetype = input(usr,"Select variable type:" ,"Type") in list("text","number","mob-reference","obj-reference","turf-reference")
-				if(!thetype) return 1
+				if(!thetype) return TRUE
 				switch(thetype)
 					if("text")
 						master.buildmode.valueholder = input(usr,"Enter variable value:" ,"Value", "value") as text
@@ -175,7 +175,7 @@
 						master.buildmode.valueholder = input(usr,"Enter variable value:" ,"Value") as obj in GLOBL.movable_atom_list
 					if("turf-reference")
 						master.buildmode.valueholder = input(usr,"Enter variable value:" ,"Value") as turf in world
-	return 1
+	return TRUE
 
 /proc/build_click(mob/user, buildmode, params, obj/object)
 	var/obj/effect/bmode/buildholder/holder = null

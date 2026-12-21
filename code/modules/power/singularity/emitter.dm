@@ -56,9 +56,9 @@
 
 	if(src.anchored || usr.stat)
 		to_chat(usr, SPAN_WARNING("It is fastened to the floor!"))
-		return 0
+		return FALSE
 	src.set_dir(turn(src.dir, 90))
-	return 1
+	return TRUE
 
 /obj/machinery/power/emitter/update_icon()
 	var/active_power_usage = power_usage[USE_POWER_ACTIVE]
@@ -72,7 +72,7 @@
 	if(state == 2)
 		if(!powernet)
 			to_chat(user, SPAN_WARNING("\The [src] isn't connected to a wire."))
-			return 1
+			return TRUE
 		if(!src.locked)
 			if(src.active == 1)
 				src.active = 0
@@ -93,7 +93,7 @@
 			FEEDBACK_CONTROLS_LOCKED(user)
 	else
 		to_chat(user, SPAN_WARNING("\The [src] needs to be firmly secured to the floor first."))
-		return 1
+		return TRUE
 
 /obj/machinery/power/emitter/emp_act(severity)	//Emitters are hardened but still might have issues
 //	add_load(1000)
@@ -101,10 +101,10 @@
 		if(src.active)
 			src.active = 0
 			src.use_power = 1	*/
-	return 1
+	return TRUE
 
 /obj/machinery/containment_field/meteorhit()
-	return 0
+	return FALSE
 
 /obj/machinery/power/emitter/process()
 	if(stat & BROKEN)

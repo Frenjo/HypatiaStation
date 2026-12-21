@@ -64,7 +64,7 @@
 		if(prob(5))
 			burst()
 
-	else return 1
+	else return TRUE
 
 /obj/machinery/atmospherics/pipe/zpipe/Destroy()
 	node1?.disconnect(src)

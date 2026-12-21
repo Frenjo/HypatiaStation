@@ -12,7 +12,7 @@
 			to_chat(R, SPAN_WARNING("Your systems report severe damage has been inflicted!"))
 			R.adjustBruteLoss(rand(10, 50))
 			R.adjustFireLoss(rand(10, 50))
-			return 1
+			return TRUE
 
 /datum/artifact_effect/robohurt/DoEffectAura()
 	if(holder)
@@ -22,7 +22,7 @@
 			M.adjustBruteLoss(1)
 			M.adjustFireLoss(1)
 			M.updatehealth()
-		return 1
+		return TRUE
 
 /datum/artifact_effect/robohurt/DoEffectPulse()
 	if(holder)
@@ -31,4 +31,4 @@
 			M.adjustBruteLoss(10)
 			M.adjustFireLoss(10)
 			M.updatehealth()
-		return 1
+		return TRUE

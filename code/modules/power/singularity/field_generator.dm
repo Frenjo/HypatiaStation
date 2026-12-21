@@ -84,7 +84,7 @@ field_generator power level display
 		if(in_range(src, user))//Need to actually touch the thing to turn it on
 			if(src.active >= 1)
 				to_chat(user, "You are unable to turn off the [src.name] once it is online.")
-				return 1
+				return TRUE
 			else
 				user.visible_message(
 					"[user.name] turns on the [src.name].",
@@ -177,16 +177,16 @@ field_generator power level display
 	return ..()
 
 /obj/machinery/field_generator/emp_act()
-	return 0
+	return FALSE
 
 /obj/machinery/field_generator/blob_act()
 	if(active)
-		return 0
+		return FALSE
 	else
 		..()
 
 /obj/machinery/containment_field/meteorhit()
-	return 0
+	return FALSE
 
 /obj/machinery/field_generator/bullet_act(obj/projectile/Proj)
 	if(Proj.flag != "bullet")
@@ -214,7 +214,7 @@ field_generator power level display
 
 /obj/machinery/field_generator/proc/calc_power()
 	if(Varpower)
-		return 1
+		return TRUE
 
 	update_icon()
 	if(src.power > FIELD_GENERATOR_MAX_POWER)
@@ -226,13 +226,13 @@ field_generator power level display
 			continue
 		power_draw++
 	if(draw_power(round(power_draw / 2, 1)))
-		return 1
+		return TRUE
 	else
 		visible_message(SPAN_WARNING("The [name] shuts down!"))
 		turn_off()
 		investigate_log("ran out of power and <font color='red'>deactivated</font>", "singulo")
 		src.power = 0
-		return 0
+		return FALSE
 
 //This could likely be better, it tends to start loopin if you have a complex generator loop setup.  Still works well enough to run the engine fields will likely recode the field gens and fields sometime -Mport
 /obj/machinery/field_generator/proc/draw_power(draw = 0, failsafe = 0, obj/machinery/field_generator/G = null, obj/machinery/field_generator/last = null)
@@ -287,19 +287,19 @@ field_generator power level display
 	for(var/dist in 0 to 9) // checks out to 8 tiles away for another generator
 		T = get_step(T, NSEW)
 		if(T.density)//We cant shoot a field though this
-			return 0
+			return FALSE
 		for(var/atom/A in T.contents)
 			if(ismob(A))
 				continue
 			if(!istype(A, /obj/machinery/field_generator))
 				if((istype(A, /obj/machinery/door) || istype(A, /obj/machinery/singularity_generator)) && A.density)
-					return 0
+					return FALSE
 		steps += 1
 		G = locate(/obj/machinery/field_generator) in T
 		if(isnotnull(G))
 			steps -= 1
 			if(!G.active)
-				return 0
+				return FALSE
 			break
 	if(isnull(G))
 		return

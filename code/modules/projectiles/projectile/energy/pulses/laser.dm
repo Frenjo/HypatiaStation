@@ -54,7 +54,7 @@
 		var/mob/living/carbon/human/M = target
 		if(istype(M.wear_suit, /obj/item/clothing/suit/laser_tag/red))
 			M.Weaken(5)
-	return 1
+	return TRUE
 
 /obj/projectile/energy/pulse/laser/tag/red
 	name = "lasertag pulse"
@@ -68,7 +68,7 @@
 		var/mob/living/carbon/human/M = target
 		if(istype(M.wear_suit, /obj/item/clothing/suit/laser_tag/blue))
 			M.Weaken(5)
-	return 1
+	return TRUE
 
 /obj/projectile/energy/pulse/laser/tag/omni//A laser tag bolt that stuns EVERYONE
 	name = "lasertag pulse"
@@ -82,4 +82,4 @@
 		var/mob/living/carbon/human/M = target
 		if(istype(M.wear_suit, /obj/item/clothing/suit/laser_tag/blue) || istype(M.wear_suit, /obj/item/clothing/suit/laser_tag/red))
 			M.Weaken(5)
-	return 1
+	return TRUE

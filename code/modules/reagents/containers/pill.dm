@@ -27,7 +27,7 @@
 			qdel(src)
 		else
 			qdel(src)
-		return 1
+		return TRUE
 
 	else if(ishuman(M))
 		for(var/mob/O in viewers(world.view, user))
@@ -50,9 +50,9 @@
 		else
 			qdel(src)
 
-		return 1
+		return TRUE
 
-	return 0
+	return FALSE
 
 /obj/item/reagent_holder/pill/afterattack(obj/target, mob/user, proximity)
 	if(!proximity)

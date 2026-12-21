@@ -60,7 +60,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 
 /obj/singularity/attack_hand(mob/user)
 	consume(user)
-	return 1
+	return TRUE
 
 /obj/singularity/blob_act(severity)
 	return
@@ -197,16 +197,16 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 			dissipate = 0
 	if(current_size == allowed_size)
 		investigate_log("<font color='red'>grew to size [current_size]</font>","singulo")
-		return 1
+		return TRUE
 	else if(current_size < --temp_allowed_size)
 		expand(temp_allowed_size)
 	else
-		return 0
+		return FALSE
 
 /obj/singularity/proc/check_energy()
 	if(energy <= 0)
 		qdel(src)
-		return 0
+		return FALSE
 	switch(energy)//Some of these numbers might need to be changed up later -Mport
 		if(1 to 199)
 			allowed_size = 1
@@ -226,7 +226,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 				allowed_size = 11
 	if(current_size != allowed_size)
 		expand()
-	return 1
+	return TRUE
 
 /obj/singularity/proc/eat()
 	set background = BACKGROUND_ENABLED
@@ -256,7 +256,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 /obj/singularity/proc/consume(atom/A)
 	var/gain = 0
 	if(is_type_in_list(A, GLOBL.uneatable))
-		return 0
+		return FALSE
 	if(isliving(A))//Mobs get gibbed
 		gain = 20
 		if(ishuman(A))
@@ -318,7 +318,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 
 /obj/singularity/proc/move(force_move = 0)
 	if(!move_self)
-		return 0
+		return FALSE
 
 	var/movement_dir = pick(GLOBL.alldirs - last_failed_movement)
 
@@ -333,19 +333,19 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 			step(src, movement_dir)
 		spawn(1)
 			step(src, movement_dir)
-		return 1
+		return TRUE
 	else if(check_turfs_in(movement_dir))
 		last_failed_movement = 0//Reset this because we moved
 		spawn(0)
 			step(src, movement_dir)
-		return 1
+		return TRUE
 	else
 		last_failed_movement = movement_dir
-	return 0
+	return FALSE
 
 /obj/singularity/proc/check_turfs_in(direction = 0, step = 0)
 	if(!direction)
-		return 0
+		return FALSE
 	var/steps = 0
 	if(!step)
 		switch(current_size)
@@ -366,7 +366,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 	for(var/i in 1 to steps)
 		T = get_step(T,direction)
 	if(!isturf(T))
-		return 0
+		return FALSE
 	turfs.Add(T)
 	var/dir2 = 0
 	var/dir3 = 0
@@ -381,34 +381,34 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 	for(var/j in 1 to steps)
 		T2 = get_step(T2, dir2)
 		if(!isturf(T2))
-			return 0
+			return FALSE
 		turfs.Add(T2)
 	for(var/k in 1 to steps)
 		T = get_step(T, dir3)
 		if(!isturf(T))
-			return 0
+			return FALSE
 		turfs.Add(T)
 	for_no_type_check(var/turf/T3, turfs)
 		if(isnull(T3))
 			continue
 		if(!can_move(T3))
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /obj/singularity/proc/can_move(turf/T)
 	if(!T)
-		return 0
+		return FALSE
 	if((locate(/obj/machinery/containment_field) in T) || (locate(/obj/effect/shield_wall) in T))
-		return 0
+		return FALSE
 	else if(locate(/obj/machinery/field_generator) in T)
 		var/obj/machinery/field_generator/G = locate(/obj/machinery/field_generator) in T
 		if(G && G.active)
-			return 0
+			return FALSE
 	else if(locate(/obj/machinery/shieldwallgen) in T)
 		var/obj/machinery/shieldwallgen/S = locate(/obj/machinery/shieldwallgen) in T
 		if(S && S.active)
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /obj/singularity/proc/event()
 	var/numb = pick(1, 2, 3, 4, 5, 6)
@@ -420,8 +420,8 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 		if(4)//Stun mobs who lack optic scanners
 			mezzer()
 		else
-			return 0
-	return 1
+			return FALSE
+	return TRUE
 
 /obj/singularity/proc/toxmob()
 	var/toxrange = 10
@@ -512,7 +512,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 
 /obj/singularity/narsie/consume(atom/A) //Has its own consume proc because it doesn't need energy and I don't want BoHs to explode it. --NEO
 	if(is_type_in_list(A, GLOBL.uneatable))
-		return 0
+		return FALSE
 	if(isliving(A))//Mobs get gibbed
 		var/mob/living/victim = A
 		victim.gib()

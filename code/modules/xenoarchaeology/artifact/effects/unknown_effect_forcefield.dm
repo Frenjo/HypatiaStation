@@ -29,7 +29,7 @@
 			E.invisibility = 0
 		spawn(10)
 			UpdateMove()
-	return 1
+	return TRUE
 
 /datum/artifact_effect/forcefield/process()
 	..()

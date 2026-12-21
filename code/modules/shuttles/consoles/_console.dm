@@ -16,7 +16,7 @@
 	//src.add_fingerprint(user)	//shouldn't need fingerprints just for looking at it.
 	if(!allowed(user))
 		FEEDBACK_ACCESS_DENIED(user)
-		return 1
+		return TRUE
 
 	ui_interact(user)
 

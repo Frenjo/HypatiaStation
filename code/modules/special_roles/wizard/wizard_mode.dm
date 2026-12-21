@@ -38,12 +38,12 @@ Made a proc so this is not repeated 14 (or more) times.*/
 	var/mob/living/carbon/human/caster = usr
 	if(!istype(caster.wear_suit, /obj/item/clothing/suit/wizrobe))
 		to_chat(usr, "I don't feel strong enough without my robe.")
-		return 0
+		return FALSE
 	if(!istype(caster.shoes, /obj/item/clothing/shoes/sandal))
 		to_chat(usr, "I don't feel strong enough without my sandals.")
-		return 0
+		return FALSE
 	if(!istype(caster.head, /obj/item/clothing/head/wizard))
 		to_chat(usr, "I don't feel strong enough without my hat.")
-		return 0
+		return FALSE
 	else
-		return 1
+		return TRUE

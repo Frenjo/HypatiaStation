@@ -51,7 +51,7 @@
 
 			if(prob(5))
 				H.dizziness += rand(3, 5)
-		return 1
+		return TRUE
 
 /datum/artifact_effect/goodfeeling/DoEffectPulse()
 	if(holder)
@@ -66,4 +66,4 @@
 				H.dizziness += rand(3, 5)
 			else if(prob(25))
 				H.dizziness += rand(5, 15)
-		return 1
+		return TRUE

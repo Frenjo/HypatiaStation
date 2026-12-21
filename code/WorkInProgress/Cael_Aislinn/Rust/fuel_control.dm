@@ -178,11 +178,11 @@
 
 /obj/machinery/computer/rust_fuel_control/proc/check_injector_status(var/obj/machinery/power/rust_fuel_injector/I)
 	if(!I)
-		return 0
+		return FALSE
 
 	if(I.stat & (BROKEN|NOPOWER) || !I.remote_access_enabled || !I.id_tag)
 		if(connected_injectors.Find(I))
 			connected_injectors.Remove(I)
-		return 0
+		return FALSE
 
-	return 1
+	return TRUE

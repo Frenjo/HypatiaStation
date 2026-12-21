@@ -10,7 +10,7 @@
 			for(var/obj/item/cell/D in R.contents)
 				D.charge = min(D.charge + rand() * 100 + 50, D.maxcharge)
 				to_chat(R, SPAN_INFO("SYSTEM ALERT: Large energy boost detected!"))
-			return 1
+			return TRUE
 
 /datum/artifact_effect/cellcharge/DoEffectAura()
 	if(holder)
@@ -23,7 +23,7 @@
 			for(var/obj/item/cell/D in M.contents)
 				D.charge = min(D.charge + 25, D.maxcharge)
 				to_chat(M, SPAN_INFO("SYSTEM ALERT: Energy boost detected!"))
-		return 1
+		return TRUE
 
 /datum/artifact_effect/cellcharge/DoEffectPulse()
 	if(holder)
@@ -36,4 +36,4 @@
 			for(var/obj/item/cell/D in M.contents)
 				D.charge = min(D.charge + rand() * 100, D.maxcharge)
 				to_chat(M, SPAN_INFO("SYSTEM ALERT: Energy boost detected!"))
-		return 1
+		return TRUE

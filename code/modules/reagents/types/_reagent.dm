@@ -31,7 +31,7 @@
 
 /datum/reagent/proc/reaction_mob(mob/M, method = TOUCH, volume) // By default we have a chance to transfer some of the reagent to the mob on TOUCHING it.
 	if(!isliving(M))
-		return 0
+		return FALSE
 
 	if(!istype(holder?.my_atom, /obj/effect/smoke/chem))
 		// If the chemicals are in a smoke cloud, do not try to let the chemicals "penetrate" into the mob's system (balance station 13) -- Doohl
@@ -56,7 +56,7 @@
 
 			if(prob(chance) && !block)
 				M.reagents?.add_reagent(type, src.volume / 2)
-	return 1
+	return TRUE
 
 /datum/reagent/proc/reaction_obj(obj/O, volume)
 	// Smoke touches everything several times, so this would multiply what was in it.

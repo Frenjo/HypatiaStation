@@ -191,4 +191,4 @@
 		return
 	user.visible_message(SPAN_INFO("[user] scans the wounds on [M]'s [S.display_name] with \the [src]."))
 	src.add_data(S)
-	return 1
+	return TRUE

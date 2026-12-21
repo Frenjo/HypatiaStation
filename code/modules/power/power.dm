@@ -45,7 +45,7 @@
 // returns true if the area has power on given channel (or doesn't require power).
 /obj/machinery/proc/powered(chan = -1) // defaults to power_channel
 	if(isnull(loc))
-		return 0
+		return FALSE
 
 	//Don't do this. It allows machines that set use_power to 0 when off (many machines) to
 	//be turned on again and used after a power failure because they never gain the NOPOWER flag.
@@ -54,7 +54,7 @@
 
 	var/area/A = loc.loc		// make sure it's in an area
 	if(!isarea(A))
-		return 0				// if not, then not powered
+		return FALSE				// if not, then not powered
 	if(chan == -1)
 		chan = power_channel
 	return A.powered(chan) // return power status of the area
@@ -79,21 +79,21 @@
 /obj/machinery/power/proc/connect_to_network()
 	var/turf/T = loc
 	if(!istype(T))
-		return 0
+		return FALSE
 
 	var/obj/structure/cable/C = T.get_cable_node() //check if we have a node cable on the machine turf, the first found is picked
 	if(isnull(C?.powernet))
-		return 0
+		return FALSE
 
 	C.powernet.add_machine(src)
-	return 1
+	return TRUE
 
 // remove and disconnect the machine from its current powernet
 /obj/machinery/power/proc/disconnect_from_network()
 	if(!powernet) // APCs set this to 0.
-		return 0
+		return FALSE
 	powernet.remove_machine(src)
-	return 1
+	return TRUE
 
 // Lays a cable from the turf the user is standing on.
 //almost never called, overwritten by all power machines but terminal and generator

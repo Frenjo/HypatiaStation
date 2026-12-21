@@ -181,7 +181,7 @@
 
 	SHOW_BROWSER(user, t, "window=\ref[src];size=460x300")
 	onclose(user, "\ref[src]")
-	return 1
+	return TRUE
 
 /obj/machinery/power/generator/power_change()
 	..()

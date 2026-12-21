@@ -123,11 +123,11 @@
 
 /obj/machinery/computer/rust_core_control/proc/check_core_status(var/obj/machinery/power/rust_core/C)
 	if(!C)
-		return 0
+		return FALSE
 
 	if(C.stat & (BROKEN|NOPOWER) || !C.remote_access_enabled || !C.id_tag)
 		if(connected_devices.Find(C))
 			connected_devices.Remove(C)
-		return 0
+		return FALSE
 
-	return 1
+	return TRUE

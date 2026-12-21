@@ -290,7 +290,7 @@ max volume of plasma storeable by the field = the total volume of a number of ti
 	//luminosity = 1
 	light_range = 1
 	update_power_state(USE_POWER_ACTIVE)
-	return 1
+	return TRUE
 
 /obj/machinery/power/rust_core/proc/Shutdown()
 	//todo: safety checks for field status
@@ -304,8 +304,8 @@ max volume of plasma storeable by the field = the total volume of a number of ti
 /obj/machinery/power/rust_core/proc/AddParticles(name, quantity = 1)
 	if(owned_field)
 		owned_field.AddParticles(name, quantity)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/machinery/power/rust_core/bullet_act(obj/projectile/Proj)
 	if(owned_field)

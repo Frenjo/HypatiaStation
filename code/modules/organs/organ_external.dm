@@ -295,17 +295,17 @@ This function completely restores a damaged organ to perfect condition.
 
 /datum/organ/external/proc/need_process()
 	if(status && status != ORGAN_ROBOT) // If it's robotic, that's fine it will have a status.
-		return 1
+		return TRUE
 	if(brute_dam || burn_dam)
-		return 1
+		return TRUE
 	if(last_dam != brute_dam + burn_dam) // Process when we are fully healed up.
 		last_dam = brute_dam + burn_dam
-		return 1
+		return TRUE
 	else
 		last_dam = brute_dam + burn_dam
 	if(germ_level)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /datum/organ/external/process()
 	// Process wounds, doing healing etc. Only do this every few ticks to save processing power
@@ -500,8 +500,8 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	var/n_is = damage_state_text()
 	if(n_is != damage_state)
 		damage_state = n_is
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 // new damage icon system
 // returns just the brute/burn damage code
@@ -727,8 +727,8 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 /datum/organ/external/proc/has_infected_wound()
 	for(var/datum/wound/W in wounds)
 		if(W.germ_level > 150)
-			return 1
-	return 0
+			return TRUE
+	return FALSE
 
 /datum/organ/external/get_icon(gender = "")
 	if(status & ORGAN_ROBOT && !(owner.species && HAS_SPECIES_FLAGS(owner.species, SPECIES_FLAG_IS_SYNTHETIC)))

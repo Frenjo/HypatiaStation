@@ -453,7 +453,7 @@
 			visible_message(SPAN_INFO("\The [I] lands in \the [src]."))
 		else
 			visible_message(SPAN_WARNING("\The [I] bounces off of \the [src]'s rim!"))
-		return 0
+		return FALSE
 	else
 		return ..(mover, target, height, air_group)
 

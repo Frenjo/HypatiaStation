@@ -89,7 +89,7 @@
 
 	if(length(contents) == 0)
 		to_chat(user, "There's nothing in [src] to fire!")
-		return 0
+		return FALSE
 	else
 		spawn(0)
 			Fire(target, user, params)
@@ -107,11 +107,11 @@
 /obj/item/pneumatic_cannon/proc/Fire(atom/target, mob/living/user, params, reflex = 0)
 	if(isnull(tank))
 		to_chat(user, "There is no gas tank in [src]!")
-		return 0
+		return FALSE
 
 	if(cooldown)
 		to_chat(user, "The chamber hasn't built up enough pressure yet!")
-		return 0
+		return FALSE
 
 	add_fingerprint(user)
 
@@ -124,7 +124,7 @@
 
 	if(fire_pressure < minimum_tank_pressure)
 		to_chat(user, "There isn't enough gas in the tank to fire [src].")
-		return 0
+		return FALSE
 
 	var/obj/item/object = contents[1]
 	var/speed = ((fire_pressure * tank.volume) / object.w_class) / force_divisor //projectile speed.

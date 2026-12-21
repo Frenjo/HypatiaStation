@@ -178,11 +178,11 @@
 
 	if(!tension)
 		to_chat(user, "You haven't drawn back the bolt!")
-		return 0
+		return FALSE
 
 	if(isnull(arrow))
 		to_chat(user, "You have no arrow nocked to [src]!")
-		return 0
+		return FALSE
 	else
 		spawn(0)
 			Fire(target, user, params)

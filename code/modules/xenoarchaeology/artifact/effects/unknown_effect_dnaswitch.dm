@@ -29,7 +29,7 @@
 			scramble(1, toucher, weakness * severity)
 		else
 			scramble(0, toucher, weakness * severity)
-	return 1
+	return TRUE
 
 /datum/artifact_effect/dnaswitch/DoEffectAura()
 	if(holder)
