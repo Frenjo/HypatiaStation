@@ -3,15 +3,18 @@
  *
  * A dormant mainframe can be pulled around until somebody touches it or bumps into it, which asks any ghosts if they want to play it.
  * If none of them do, it goes quiet again and can be tried again later. One that's lost its player can be woken in the same way.
+ * It can also wake up by itself, see mainframe_event.dm.
  */
 #define HIVEBOT_WAKING_TIME (1 MINUTE) // How long ghosts have to answer.
 #define HIVEBOT_WAKING_COOLDOWN (5 MINUTES) // How long a mainframe stays quiet for if nobody does.
 #define HIVEBOT_BURIAL_ATTEMPTS 100
+#define HIVEBOT_CHAMBER_RADIUS 2
+
+GLOBAL_GLOBL_LIST_NEW(uninterested_mainframe_keys) // Everybody who's asked not to be offered a mainframe again this round.
 
 /mob/living/silicon/hivebot_mainframe
 	var/waking_finish_time = null // When we'll stop asking ghosts, or null if we aren't.
 	var/next_waking_time = 0
-	var/static/list/uninterested_keys = list() // Everybody who's asked not to be offered a mainframe again this round.
 
 /mob/living/silicon/hivebot_mainframe/attack_hand(mob/user)
 	if(!disturb(user))
@@ -62,11 +65,19 @@
 	waking_finish_time = world.time + HIVEBOT_WAKING_TIME
 	visible_message(SPAN_WARNING("\The [src]'s lights begin to flicker."))
 	updateicon()
-	for(var/mob/dead/ghost/ghost in GLOBL.player_list)
-		if(can_be_played_by(ghost) && !(ghost.ckey in uninterested_keys))
-			ask_ghost(ghost)
+	for_no_type_check(var/mob/dead/ghost/ghost, get_mainframe_candidates())
+		ask_ghost(ghost)
 
-/mob/living/silicon/hivebot_mainframe/proc/can_be_played_by(mob/dead/ghost/ghost)
+// Returns every ghost who could be offered a mainframe.
+/proc/get_mainframe_candidates()
+	RETURN_TYPE(/list/mob/dead/ghost)
+
+	. = list()
+	for(var/mob/dead/ghost/ghost in GLOBL.player_list)
+		if(can_play_mainframe(ghost) && !(ghost.ckey in GLOBL.uninterested_mainframe_keys))
+			. += ghost
+
+/proc/can_play_mainframe(mob/dead/ghost/ghost)
 	return isghost(ghost) && isnotnull(ghost.client) && !jobban_isbanned(ghost, "Robot")
 
 /mob/living/silicon/hivebot_mainframe/proc/ask_ghost(mob/dead/ghost/ghost)
@@ -76,19 +87,19 @@
 	if(isnull(ghost))
 		return
 	if(response == "Never for this round")
-		uninterested_keys |= ghost.ckey
+		GLOBL.uninterested_mainframe_keys |= ghost.ckey
 	else if(response == "Yes")
 		try_to_play(ghost)
 
 // Ghosts can also click on us while we're waking up, in case they've changed their mind.
 /mob/living/silicon/hivebot_mainframe/attack_ghost(mob/dead/ghost/user)
-	if(is_waking() && can_be_played_by(user))
+	if(is_waking() && can_play_mainframe(user))
 		ask_ghost(user)
 	else
 		..()
 
 /mob/living/silicon/hivebot_mainframe/proc/try_to_play(mob/dead/ghost/ghost)
-	if(!can_be_played_by(ghost)) // They might have left or found another body while they were deciding.
+	if(!can_play_mainframe(ghost)) // They might have left or found another body while they were deciding.
 		return
 	if(GC_DESTROYED(src) || !is_waking())
 		to_chat(ghost, SPAN_WARNING("You're too late, the mainframe isn't waking up any more."))
@@ -147,11 +158,32 @@
 
 // It has to be surrounded by rock, so that nobody can walk straight up to it.
 /proc/can_bury_hivebot_mainframe(turf/closed/rock/rock)
-	for_no_type_check(var/turf/place, RANGE_TURFS(rock, 1)) // This includes the rock itself.
-		if(!istype(place, /turf/closed/rock))
-			return FALSE
-	return isnull(rock.artifact_find)
+	return istype(rock) && isnull(rock.artifact_find) && rock.is_surrounded_by_rock()
+
+// Returns the rock that has a mainframe inside, if there is one.
+/proc/find_buried_mainframe()
+	RETURN_TYPE(/turf/closed/rock)
+
+	for_no_type_check(var/turf/closed/rock/rock, GLOBL.artifact_spawning_turfs)
+		if(istype(rock.artifact_find, /datum/artifact_find/hivebot_mainframe))
+			return rock
+	return null
+
+// Digs a chamber around a buried mainframe, which leaves behind any ore. Returns the mainframe.
+/proc/uncover_hivebot_mainframe(turf/closed/rock/centre)
+	RETURN_TYPE(/mob/living/silicon/hivebot_mainframe)
+
+	var/list/turf/closed/rock/chamber = list(centre)
+	for(var/turf/closed/rock/rock in RANGE_TURFS(centre, HIVEBOT_CHAMBER_RADIUS))
+		if(isnotnull(rock.artifact_find)) // Including the centre.
+			continue
+		if(get_dist(rock, centre) <= 1 || rock.is_surrounded_by_rock()) // The rest is only dug if that wouldn't open it up to a tunnel.
+			chamber += rock
+	for_no_type_check(var/turf/closed/rock/rock, chamber)
+		rock.get_drilled()
+	return locate(/mob/living/silicon/hivebot_mainframe) in centre
 
 #undef HIVEBOT_WAKING_TIME
 #undef HIVEBOT_WAKING_COOLDOWN
 #undef HIVEBOT_BURIAL_ATTEMPTS
+#undef HIVEBOT_CHAMBER_RADIUS

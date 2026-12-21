@@ -110,6 +110,12 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 	artifact_find = new_artifact
 	GLOBL.artifact_spawning_turfs.Add(src)
 
+/turf/closed/rock/proc/is_surrounded_by_rock()
+	for_no_type_check(var/turf/place, RANGE_TURFS(src, 1))
+		if(!istype(place, /turf/closed/rock))
+			return FALSE
+	return TRUE
+
 // Leaves a boulder behind, which takes any artifact that's inside of us.
 /turf/closed/rock/proc/create_boulder()
 	geologic_data?.UpdateNearbyArtifactInfo(src)

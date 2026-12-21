@@ -1667,6 +1667,7 @@
 #include "code\modules\hivebot\hivebot_systems.dm"
 #include "code\modules\hivebot\mainframe.dm"
 #include "code\modules\hivebot\mainframe_control.dm"
+#include "code\modules\hivebot\mainframe_event.dm"
 #include "code\modules\hivebot\mainframe_hud.dm"
 #include "code\modules\hivebot\mainframe_life.dm"
 #include "code\modules\hivebot\mainframe_materials.dm"
