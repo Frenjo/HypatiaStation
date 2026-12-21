@@ -51,14 +51,14 @@
 	var/obj/item/airlock_electronics/electronics = null
 	var/hasShocked = 0 //Prevents multiple shocks from happening
 
-	// If set, the airlock is layered: a base door with tinted overlays on top, all from two shared files.
+	// If set, the airlock is layered: a base door with tinted overlays on top.
 	// The other colours use door_colour if they're not set.
 	var/door_colour = null
 	var/trim_colour = null // The panel outlines.
 	var/stripe_colour = null
 	var/stripe_right_colour = null // The right panel's stripe, if it's different from the left's.
 	var/stripe_highlight_colour = null // The line along the middle of the stripe.
-	var/stripe_base = "stripe" // How strongly the stripe is shaded: "stripe", "stripe_light" or "stripe_dark".
+	var/stripe_base = "stripe" // How strongly the stripe is shaded: "stripe", "stripe_light" or "stripe_dark". Null for no stripe.
 	var/symbol_state = null // The department letter's overlay, if it has one.
 	var/symbol_colour = null
 	var/overlays_file = 'icons/obj/doors/station/door_overlays.dmi'
@@ -197,12 +197,16 @@
 			suffix = "opening"
 		if(AIRLOCK_STATE_CLOSING)
 			suffix = "closing"
-	add_overlay(get_airlock_overlay("color_[suffix]", door_colour))
-	add_overlay(get_airlock_overlay("trim_[suffix]", trim_colour || door_colour))
-	add_overlay(get_airlock_overlay("[stripe_base]_[suffix]", stripe_colour || door_colour))
-	if(isnotnull(stripe_right_colour))
-		add_overlay(get_airlock_overlay("[stripe_base]_right_[suffix]", stripe_right_colour))
-	add_overlay(get_airlock_overlay("highlight_[suffix]", stripe_highlight_colour || door_colour))
+	var/prefix = glass ? "glass_" : "" // Glass airlocks' layers have holes for their windows.
+	add_overlay(get_airlock_overlay("[prefix]color_[suffix]", door_colour))
+	add_overlay(get_airlock_overlay("[prefix]trim_[suffix]", trim_colour || door_colour))
+	if(isnotnull(stripe_base))
+		add_overlay(get_airlock_overlay("[prefix][stripe_base]_[suffix]", stripe_colour || door_colour))
+		if(isnotnull(stripe_right_colour))
+			add_overlay(get_airlock_overlay("[prefix][stripe_base]_right_[suffix]", stripe_right_colour))
+		add_overlay(get_airlock_overlay("[prefix]highlight_[suffix]", stripe_highlight_colour || door_colour))
+	if(glass)
+		add_overlay(get_airlock_overlay("glass_window_[suffix]"))
 	if(isnotnull(symbol_state))
 		add_overlay(get_airlock_overlay("[symbol_state]_[suffix]", symbol_colour))
 	if(panel_open)
