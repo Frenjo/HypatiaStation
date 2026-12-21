@@ -10,7 +10,6 @@
 	basic_modules = list(
 		/obj/item/flash,
 		/obj/item/fire_extinguisher/mini,
-		/obj/item/robot_module/sight/thermal,
 		/obj/item/gun/energy/laser/robot,
 		/obj/item/pickaxe/plasmacutter,
 		/obj/item/robot_module/combat_shield,
@@ -19,6 +18,7 @@
 		/obj/item/crowbar
 	)
 	emag_modules = list(/obj/item/gun/energy/lasercannon/robot)
+	action_types = list(/datum/action/robot_sight/thermal)
 
 	channels = list(CHANNEL_SECURITY)
 

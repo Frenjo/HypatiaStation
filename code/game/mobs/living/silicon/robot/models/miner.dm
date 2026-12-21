@@ -9,7 +9,6 @@
 	basic_modules = list(
 		/obj/item/flash,
 		/obj/item/fire_extinguisher/mini,
-		/obj/item/robot_module/sight/meson,
 		/obj/item/bag/ore,
 		/obj/item/pickaxe/drill/robot,
 		/obj/item/bag/sheetsnatcher/robot,
@@ -17,6 +16,7 @@
 		/obj/item/crowbar
 	)
 	emag_modules = list(/obj/item/robot_module/stun, /obj/item/pickaxe/drill/diamond)
+	action_types = list(/datum/action/robot_sight/meson)
 
 	channels = list(CHANNEL_MINING)
 	camera_networks = list("MINE")

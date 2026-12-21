@@ -62,6 +62,7 @@
 
 	// Performs model-specific on-transform actions.
 	model.on_transform_to(src)
+	model.grant_actions(src)
 
 	// Camera networks
 	if(isnotnull(camera) && ("Robots" in camera.network))

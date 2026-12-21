@@ -39,6 +39,9 @@
 
 	var/list/advanced_huds = null // A list of SILICON_HUD_* types that this model will use the advanced version of.
 
+	var/list/action_types = list() // The actions that robots using this model get, such as turning their meson vision on.
+	var/list/datum/action/model_actions = list()
+
 /obj/item/robot_model/New()
 	. = ..()
 	for(var/path in basic_modules)
@@ -48,6 +51,7 @@
 		model_select_sprite = sprites[sprites[1]]
 
 /obj/item/robot_model/Destroy()
+	QDEL_LIST(model_actions)
 	QDEL_LIST(modules)
 	return ..()
 
@@ -70,6 +74,13 @@
 
 /obj/item/robot_model/proc/on_transform_to(mob/living/silicon/robot/robby)
 	return
+
+// Gives the robot using us all of our actions, which are taken away again when we're deleted.
+/obj/item/robot_model/grant_actions(mob/living/silicon/robot/robby)
+	for(var/model_action_type in action_types)
+		var/datum/action/model_action = new model_action_type(src)
+		model_action.grant(robby)
+		model_actions.Add(model_action)
 
 /obj/item/robot_model/proc/on_move(mob/living/silicon/robot/robby)
 	return

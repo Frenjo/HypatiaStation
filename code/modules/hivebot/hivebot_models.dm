@@ -82,7 +82,6 @@
 	basic_modules = list(
 		/obj/item/flash,
 		/obj/item/fire_extinguisher,
-		/obj/item/robot_module/sight/meson,
 		/obj/item/welding_torch/industrial,
 		/obj/item/screwdriver,
 		/obj/item/wrench,
@@ -96,6 +95,8 @@
 
 	sprites = list("Default" = "engineering")
 	model_select_sprite = "engineering"
+
+	action_types = list(/datum/action/robot_sight/meson)
 
 	var/list/stack_types = list(
 		/obj/item/stack/sheet/steel/cyborg,
