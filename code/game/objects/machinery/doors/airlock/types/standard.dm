@@ -42,7 +42,11 @@
 
 /obj/machinery/door/airlock/freezer
 	name = "Freezer Airlock"
-	icon = 'icons/obj/doors/freezer.dmi'
+	icon = 'icons/obj/doors/station/freezer_base.dmi'
+	door_colour = "#e5e5e5"
+	trim_colour = "#f3f3f3"
+	stripe_base = null
+	overlays_file = 'icons/obj/doors/station/freezer_overlays.dmi'
 	assembly_type = /obj/structure/door_assembly/door_assembly_fre
 
 /obj/machinery/door/airlock/mining
