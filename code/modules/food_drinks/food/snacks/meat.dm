@@ -11,15 +11,17 @@
 	filling_color = "#FF1C1C"
 	bitesize = 3
 
-/obj/item/reagent_holder/food/snacks/meat/slab/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/kitchenknife))
-		new /obj/item/reagent_holder/food/snacks/meat/rawcutlet(src)
-		new /obj/item/reagent_holder/food/snacks/meat/rawcutlet(src)
-		new /obj/item/reagent_holder/food/snacks/meat/rawcutlet(src)
+/obj/item/reagent_holder/food/snacks/meat/slab/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/kitchenknife))
+		var/turf/T = GET_TURF(src)
+		new /obj/item/reagent_holder/food/snacks/meat/rawcutlet(T)
+		new /obj/item/reagent_holder/food/snacks/meat/rawcutlet(T)
+		new /obj/item/reagent_holder/food/snacks/meat/rawcutlet(T)
 		to_chat(user, "You cut the meat in thin strips.")
 		qdel(src)
-	else
-		..()
+		return TRUE
+
+	return ..()
 
 /obj/item/reagent_holder/food/snacks/meat/slab/syntiflesh
 	name = "synthetic meat"

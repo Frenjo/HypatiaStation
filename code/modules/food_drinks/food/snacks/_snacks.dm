@@ -115,66 +115,67 @@
 	else
 		. += SPAN_INFO("It was bitten multiple times!")
 
-/obj/item/reagent_holder/food/snacks/attackby(obj/item/W, mob/user)
-	if(isnotnull(W.storage))
-		..() // -> item/attackby()
-	if((slices_num <= 0 || !slices_num) || !slice_path)
-		return FALSE
-	var/inaccurate = 0
-	if( \
-			istype(W, /obj/item/kitchenknife) || \
-			istype(W, /obj/item/butch) || \
-			istype(W, /obj/item/scalpel) || \
-			istype(W, /obj/item/kitchen/utensil/knife) \
-		)
-	else if( \
-			istype(W, /obj/item/circular_saw) || \
-			istype(W, /obj/item/melee/energy/sword) && W.is_extended() || \
-			istype(W, /obj/item/melee/energy/blade) || \
-			istype(W, /obj/item/shovel) || \
-			istype(W, /obj/item/hatchet) \
-		)
-		inaccurate = 1
-	else if(W.w_class <= 2 && istype(src, /obj/item/reagent_holder/food/snacks/sliceable))
-		if(!iscarbon(user))
-			return TRUE
-		to_chat(user, SPAN_WARNING("You slip [W] inside [src]."))
-		user.u_equip(W)
-		if((user.client && user.s_active != src))
-			user.client.screen -= W
-		W.dropped(user)
-		add_fingerprint(user)
-		contents += W
-		return
-	else
-		return TRUE
-	if ( \
-			!isturf(src.loc) || \
-			!(locate(/obj/structure/table) in src.loc) && \
-			!(locate(/obj/machinery/optable) in src.loc) && \
-			!(locate(/obj/item/tray) in src.loc) \
-		)
-		to_chat(user, SPAN_WARNING("You cannot slice [src] here! You need a table or at least a tray to do it."))
-		return TRUE
-	var/slices_lost = 0
+/obj/item/reagent_holder/food/snacks/attack_by(obj/item/I, mob/user)
+	if(I.storage?.use_to_pickup) // Lets bags pick this up.
+		return ..()
+	if(slices_num <= 0 || isnull(slice_path))
+		return ..()
 
+	if(istype(I, /obj/item/kitchenknife) || istype(I, /obj/item/butch) || istype(I, /obj/item/scalpel) || istype(I, /obj/item/kitchen/utensil/knife))
+		slice_up(I, user)
+		return TRUE
+
+	if(istype(I, /obj/item/circular_saw) || (istype(I, /obj/item/melee/energy/sword) && I.is_extended()) || istype(I, /obj/item/melee/energy/blade) \
+	|| istype(I, /obj/item/shovel) || istype(I, /obj/item/hatchet))
+		slice_up(I, user, TRUE)
+		return TRUE
+
+	if(I.w_class <= 2 && istype(src, /obj/item/reagent_holder/food/snacks/sliceable) && iscarbon(user))
+		to_chat(user, SPAN_WARNING("You slip [I] inside [src]."))
+		user.drop_item()
+		I.forceMove(src)
+		add_fingerprint(user)
+		return TRUE
+
+	return ..()
+
+// Cuts this into slices, if it's on something suitable. Some are lost if it isn't done with a proper knife.
+/obj/item/reagent_holder/food/snacks/proc/slice_up(obj/item/I, mob/user, inaccurate = FALSE)
+	if(!isturf(loc) || !((locate(/obj/structure/table) in loc) || (locate(/obj/machinery/optable) in loc) || (locate(/obj/item/tray) in loc)))
+		to_chat(user, SPAN_WARNING("You cannot slice [src] here! You need a table or at least a tray to do it."))
+		return
+
+	var/slices_lost = 0
 	if(!inaccurate)
-		user.visible_message( \
-			SPAN_INFO("[user] slices \the [src]!"), \
-			SPAN_INFO("You slice \the [src]!") \
+		user.visible_message(
+			SPAN_INFO("[user] slices \the [src]!"),
+			SPAN_INFO("You slice \the [src]!")
 		)
 	else
-		user.visible_message( \
-			SPAN_INFO("[user] inaccurately slices \the [src] with [W]!"), \
-			SPAN_INFO("You inaccurately slice \the [src] with your [W]!") \
+		user.visible_message(
+			SPAN_INFO("[user] inaccurately slices \the [src] with [I]!"),
+			SPAN_INFO("You inaccurately slice \the [src] with your [I]!")
 		)
 		slices_lost = rand(1, min(1, round(slices_num / 2)))
-	var/reagents_per_slice = reagents.total_volume/slices_num
+
+	var/reagents_per_slice = reagents.total_volume / slices_num
 	for(var/i in 1 to (slices_num - slices_lost))
-		var/obj/slice = new slice_path (src.loc)
+		var/obj/slice = new slice_path(loc)
 		reagents.trans_to(slice, reagents_per_slice)
 	qdel(src)
-	return
+
+// Turns this into a different type of food, which uses up the other ingredient if there is one.
+/obj/item/reagent_holder/food/snacks/proc/turn_into(food_type, obj/item/ingredient = null)
+	new food_type(GET_TURF(src))
+	if(isnotnull(ingredient))
+		qdel(ingredient)
+	qdel(src)
+
+// Starts making some custom food out of this, using the provided item as the first ingredient.
+/obj/item/reagent_holder/food/snacks/proc/start_custom_food(custom_type, obj/item/ingredient, mob/user)
+	var/obj/item/reagent_holder/food/snacks/customizable/custom_food = new custom_type(GET_TURF(user))
+	ingredient.handle_attack(custom_food, user)
+	qdel(src)
 
 /obj/item/reagent_holder/food/snacks/Destroy()
 	if(length(contents))
@@ -415,20 +416,26 @@
 	src.visible_message("\red [src.name] has been squashed.","\red You hear a smack.")
 	qdel(src)
 
-/obj/item/reagent_holder/food/snacks/egg/attackby(obj/item/W, mob/user)
-	if(istype( W, /obj/item/toy/crayon ))
-		var/obj/item/toy/crayon/C = W
-		var/clr = C.colourName
+/obj/item/reagent_holder/food/snacks/egg/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/toy/crayon))
+		var/obj/item/toy/crayon/crayon = I
+		var/crayon_colour = crayon.colourName
+		if(!(crayon_colour in list("blue", "green", "mime", "orange", "purple", "rainbow", "red", "yellow")))
+			to_chat(user, SPAN_WARNING("The egg refuses to take on this color!"))
+			return TRUE
 
-		if(!(clr in list("blue", "green", "mime", "orange", "purple", "rainbow", "red", "yellow")))
-			to_chat(usr, SPAN_WARNING("The egg refuses to take on this color!"))
-			return
+		to_chat(user, SPAN_INFO("You colour \the [src] [crayon_colour]."))
+		icon_state = "egg-[crayon_colour]"
+		item_color = crayon_colour
+		return TRUE
 
-		to_chat(usr, SPAN_INFO("You colour \the [src] [clr]."))
-		icon_state = "egg-[clr]"
-		item_color = clr
-	else
-		..()
+	// Egg + flour = dough
+	if(istype(I, /obj/item/reagent_holder/food/snacks/flour))
+		to_chat(user, SPAN_INFO("You make some dough."))
+		turn_into(/obj/item/reagent_holder/food/snacks/dough, I)
+		return TRUE
+
+	return ..()
 
 /obj/item/reagent_holder/food/snacks/egg/blue
 	icon_state = "egg-blue"
@@ -723,13 +730,13 @@
 	filling_color = "#FFF9A8"
 	trash = /obj/item/trash/plate
 
-/obj/item/reagent_holder/food/snacks/omelette/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/kitchen/utensil/fork))
-		if(W.icon_state == "forkloaded")
+/obj/item/reagent_holder/food/snacks/omelette/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/kitchen/utensil/fork))
+		if(I.icon_state == "forkloaded")
 			to_chat(user, SPAN_WARNING("You already have omelette on your fork."))
-			return
-		//W.icon = 'icons/obj/kitchen.dmi'
-		W.icon_state = "forkloaded"
+			return TRUE
+		//I.icon = 'icons/obj/kitchen.dmi'
+		I.icon_state = "forkloaded"
 		/*if (herp)
 			to_world("[user] takes a piece of omelette with his fork!")*/
 			//Why this unecessary check? Oh I know, because I'm bad >:C
@@ -739,8 +746,11 @@
 			"\blue You take a piece of omelette with your fork!"
 		)
 		reagents.remove_reagent(/datum/reagent/nutriment, 1)
-		if (reagents.total_volume <= 0)
+		if(reagents.total_volume <= 0)
 			qdel(src)
+		return TRUE
+
+	return ..()
 /*
  * Unsused.
 /obj/item/reagent_holder/food/snacks/omeletteforkload
@@ -2271,21 +2281,13 @@
 ///////////////////////////////////////////
 
 // Flour + egg = dough
-/obj/item/reagent_holder/food/snacks/flour/attackby(obj/item/W, mob/user)
-	if(istype(W,/obj/item/reagent_holder/food/snacks/egg))
-		new /obj/item/reagent_holder/food/snacks/dough(src)
+/obj/item/reagent_holder/food/snacks/flour/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/food/snacks/egg))
 		to_chat(user, SPAN_INFO("You make some dough."))
-		qdel(W)
-		qdel(src)
+		turn_into(/obj/item/reagent_holder/food/snacks/dough, I)
+		return TRUE
 
-// Egg + flour = dough
-/obj/item/reagent_holder/food/snacks/egg/attackby(obj/item/W, mob/user)
-	if(istype(W,/obj/item/reagent_holder/food/snacks/flour))
-		new /obj/item/reagent_holder/food/snacks/dough(src)
-		to_chat(user, SPAN_INFO("You make some dough."))
-		qdel(W)
-		qdel(src)
-
+	return ..()
 
 /obj/item/reagent_holder/food/snacks/dough
 	name = "dough"
@@ -2296,11 +2298,13 @@
 	bitesize = 2
 
 // Dough + rolling pin = flat dough
-/obj/item/reagent_holder/food/snacks/dough/attackby(obj/item/W, mob/user)
-	if(istype(W,/obj/item/kitchen/rollingpin))
-		new /obj/item/reagent_holder/food/snacks/sliceable/flatdough(src)
+/obj/item/reagent_holder/food/snacks/dough/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/kitchen/rollingpin))
 		to_chat(user, SPAN_INFO("You flatten the dough."))
-		qdel(src)
+		turn_into(/obj/item/reagent_holder/food/snacks/sliceable/flatdough)
+		return TRUE
+
+	return ..()
 
 
 // slicable into 3xdoughslices
@@ -2329,49 +2333,49 @@
 	starting_reagents = alist(/datum/reagent/nutriment = 4)
 	bitesize = 2
 
-/obj/item/reagent_holder/food/snacks/bun/attackby(obj/item/W, mob/user)
+/obj/item/reagent_holder/food/snacks/bun/attack_by(obj/item/I, mob/user)
 	// Bun + meatball = burger
-	if(istype(W,/obj/item/reagent_holder/food/snacks/meatball))
-		new /obj/item/reagent_holder/food/snacks/monkeyburger(src)
+	if(istype(I, /obj/item/reagent_holder/food/snacks/meatball))
 		to_chat(user, SPAN_INFO("You make a burger."))
-		qdel(W)
-		qdel(src)
+		turn_into(/obj/item/reagent_holder/food/snacks/monkeyburger, I)
+		return TRUE
 
 	// Bun + cutlet = hamburger
-	else if(istype(W,/obj/item/reagent_holder/food/snacks/meat/cutlet))
-		new /obj/item/reagent_holder/food/snacks/monkeyburger(src)
+	if(istype(I, /obj/item/reagent_holder/food/snacks/meat/cutlet))
 		to_chat(user, SPAN_INFO("You make a burger."))
-		qdel(W)
-		qdel(src)
+		turn_into(/obj/item/reagent_holder/food/snacks/monkeyburger, I)
+		return TRUE
 
 	// Bun + sausage = hotdog
-	else if(istype(W,/obj/item/reagent_holder/food/snacks/sausage))
-		new /obj/item/reagent_holder/food/snacks/hotdog(src)
+	if(istype(I, /obj/item/reagent_holder/food/snacks/sausage))
 		to_chat(user, SPAN_INFO("You make a hotdog."))
-		qdel(W)
-		qdel(src)
+		turn_into(/obj/item/reagent_holder/food/snacks/hotdog, I)
+		return TRUE
+
+	// Bun + anything else = custom burger
+	if(istype(I, /obj/item/shard) || istype(I, /obj/item/reagent_holder/food/snacks))
+		start_custom_food(/obj/item/reagent_holder/food/snacks/customizable/burger, I, user)
+		return TRUE
+
+	return ..()
 
 // Burger + cheese wedge = cheeseburger
-/obj/item/reagent_holder/food/snacks/monkeyburger/attackby(obj/item/reagent_holder/food/snacks/cheesewedge/W, mob/user)
-	if(istype(W))// && !istype(src,/obj/item/reagent_holder/food/snacks/cheesewedge))
-		new /obj/item/reagent_holder/food/snacks/cheeseburger(src)
+/obj/item/reagent_holder/food/snacks/monkeyburger/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/food/snacks/cheesewedge))
 		to_chat(user, SPAN_INFO("You make a cheeseburger."))
-		qdel(W)
-		qdel(src)
-		return
-	else
-		..()
+		turn_into(/obj/item/reagent_holder/food/snacks/cheeseburger, I)
+		return TRUE
+
+	return ..()
 
 // Human Burger + cheese wedge = cheeseburger
-/obj/item/reagent_holder/food/snacks/human/burger/attackby(obj/item/reagent_holder/food/snacks/cheesewedge/W, mob/user)
-	if(istype(W))
-		new /obj/item/reagent_holder/food/snacks/cheeseburger(src)
+/obj/item/reagent_holder/food/snacks/human/burger/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/food/snacks/cheesewedge))
 		to_chat(user, SPAN_INFO("You make a cheeseburger."))
-		qdel(W)
-		qdel(src)
-		return
-	else
-		..()
+		turn_into(/obj/item/reagent_holder/food/snacks/cheeseburger, I)
+		return TRUE
+
+	return ..()
 
 /obj/item/reagent_holder/food/snacks/taco
 	name = "taco"

@@ -47,9 +47,6 @@
 /obj/item/reagent_holder/syringe/attack_paw(mob/user)
 	return attack_hand(user)
 
-/obj/item/reagent_holder/syringe/attackby(obj/item/I, mob/user)
-	return
-
 /obj/item/reagent_holder/syringe/afterattack(obj/target, mob/user, proximity)
 	if(!proximity)
 		return
@@ -290,9 +287,6 @@
 
 /obj/item/reagent_holder/ld50_syringe/attack_paw(mob/user)
 	return attack_hand(user)
-
-/obj/item/reagent_holder/ld50_syringe/attackby(obj/item/I, mob/user)
-	return
 
 /obj/item/reagent_holder/ld50_syringe/afterattack(obj/target, mob/user, flag)
 	if(!target.reagents)

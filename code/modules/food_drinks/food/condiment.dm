@@ -14,9 +14,6 @@
 	possible_transfer_amounts = list(1, 5, 10)
 	volume = 50
 
-/obj/item/reagent_holder/food/condiment/attackby(obj/item/W, mob/user)
-	return
-
 /obj/item/reagent_holder/food/condiment/attack_self(mob/user)
 	return
 
