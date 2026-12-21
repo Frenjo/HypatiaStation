@@ -289,6 +289,7 @@
 #include "code\game\datums\components\musical_instrument.dm"
 #include "code\game\datums\components\renameable.dm"
 #include "code\game\datums\components\slippery.dm"
+#include "code\game\datums\components\switchable_tool.dm"
 #include "code\game\datums\components\toggleable_light.dm"
 #include "code\game\datums\components\two_handed.dm"
 #include "code\game\datums\controllers\_controller.dm"
