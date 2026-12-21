@@ -83,16 +83,19 @@
 	..()
 
 
-/obj/structure/mirror/attackby(obj/item/I, mob/user)
+/obj/structure/mirror/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
+		return
+
 	if(shattered)
 		playsound(src, 'sound/effects/glass/hit_on_shattered_glass.ogg', 70, 1)
 		return
 
-	if(prob(I.force * 2))
-		visible_message(SPAN_WARNING("[user] smashes [src] with [I]!"))
+	if(prob(W.force * 2))
+		visible_message(SPAN_WARNING("[user] smashes [src] with [W]!"))
 		shatter()
 	else
-		visible_message(SPAN_WARNING("[user] hits [src] with [I]!"))
 		playsound(src, 'sound/effects/glass/glass_hit.ogg', 70, 1)
 
 

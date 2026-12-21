@@ -94,8 +94,11 @@
 		if(prob(evolveChance)) //very low chance to evolve on its own
 			potency += rand(4, 6)
 
-/obj/effect/glowshroom/attackby(obj/item/W, mob/user)
-	..()
+/obj/effect/glowshroom/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
+		return
+
 	endurance -= W.force
 	CheckEndurance()
 

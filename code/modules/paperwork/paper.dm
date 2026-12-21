@@ -305,48 +305,45 @@
 
 		update_icon()
 
-/obj/item/paper/attackby(obj/item/P, mob/user)
-	..()
-	var/clown = 0
-	if(istype(user.mind?.assigned_job, /datum/job/clown))
-		clown = 1
-
-	if(istype(P, /obj/item/pen) || istype(P, /obj/item/toy/crayon))
-		var/obj/item/pen/robot/robot_pen = P
+/obj/item/paper/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/pen) || istype(I, /obj/item/toy/crayon))
+		var/obj/item/pen/robot/robot_pen = I
 		if(istype(robot_pen) && robot_pen.mode == 2)
 			robot_pen.rename_paper(user, src)
 		else
 			SHOW_BROWSER(user, "<HTML><HEAD><TITLE>[name]</TITLE></HEAD><BODY>[info_links][stamps]</BODY></HTML>", "window=[name]")
 		//openhelp(user)
-		return
+		add_fingerprint(user)
+		return TRUE
 
-	else if(istype(P, /obj/item/stamp))
-		if((!in_range(src, usr) && loc != user && !(istype(loc, /obj/item/clipboard)) && loc.loc != user && user.get_active_hand() != P))
-			return
+	if(istype(I, /obj/item/stamp))
+		if(!in_range(src, user) && loc != user && !istype(loc, /obj/item/clipboard) && loc.loc != user && user.get_active_hand() != I)
+			return TRUE
+		if(istype(I, /obj/item/stamp/clown) && !istype(user.mind?.assigned_job, /datum/job/clown))
+			to_chat(user, SPAN_NOTICE("You are totally unable to use the stamp. HONK!"))
+			return TRUE
 
-		stamps += (stamps == "" ? "<HR>" : "<BR>") + "<i>This paper has been stamped with the [P.name].</i>"
+		stamps += (stamps == "" ? "<HR>" : "<BR>") + "<i>This paper has been stamped with the [I.name].</i>"
 
-		var/mutable_appearance/stamp_overlay = mutable_appearance('icons/obj/bureaucracy.dmi', "paper_[P.icon_state]")
+		var/mutable_appearance/stamp_overlay = mutable_appearance('icons/obj/bureaucracy.dmi', "paper_[I.icon_state]")
 		stamp_overlay.pixel_x = rand(-2, 2)
 		stamp_overlay.pixel_y = rand(-3, 2)
-
-		if(istype(P, /obj/item/stamp/clown))
-			if(!clown)
-				to_chat(user, SPAN_NOTICE("You are totally unable to use the stamp. HONK!"))
-				return
-
 		if(!stamped)
 			stamped = new
-		stamped += P.type
+		stamped += I.type
 		add_overlay(stamp_overlay)
 
 		to_chat(user, SPAN_NOTICE("You stamp the paper with your rubber stamp."))
+		add_fingerprint(user)
+		return TRUE
 
-	else if(istype(P, /obj/item/lighter))
-		burnpaper(P, user)
+	if(istype(I, /obj/item/lighter))
+		burnpaper(I, user)
+		add_fingerprint(user)
+		return TRUE
 
 	add_fingerprint(user)
-	return
+	return ..()
 
 /*
  * Premade paper

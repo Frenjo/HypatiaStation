@@ -9,12 +9,15 @@
 	var/refund_type = /obj/item/stack/sheet/steel
 	var/reverse = 0 // if resulting object faces opposite its dir (like light fixtures)
 
-/obj/item/frame/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
-		new refund_type(GET_TURF(src), refund_amt)
-		qdel(src)
-		return
-	..()
+/obj/item/frame/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			new refund_type(GET_TURF(src), refund_amt)
+			qdel(src)
+		return TRUE
+
+	return ..()
 
 /obj/item/frame/proc/try_build(turf/on_wall)
 	if(get_dist(on_wall, usr) > 1)

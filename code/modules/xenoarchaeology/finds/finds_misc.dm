@@ -6,6 +6,7 @@
 	icon_state = "plasmalarge"
 	sharp = 1
 	edge = 1
+	glass_type = /obj/item/stack/sheet/glass/plasma
 
 /obj/item/shard/plasma/initialise()
 	. = ..()
@@ -20,24 +21,6 @@
 		if("plasmalarge")
 			pixel_x = rand(-5, 5)
 			pixel_y = rand(-5, 5)
-
-/obj/item/shard/plasma/attackby(obj/item/W, mob/user)
-	..()
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-		if(WT.remove_fuel(0, user))
-			var/obj/item/stack/sheet/glass/plasma/NG = new(user.loc)
-			for(var/obj/item/stack/sheet/glass/plasma/G in user.loc)
-				if(G == NG)
-					continue
-				if(G.amount >= G.max_amount)
-					continue
-				NG.handle_attack(G, user)
-				to_chat(user, SPAN_INFO("You add the newly-formed plasma glass to the stack. It now contains [NG.amount] sheets."))
-			//SN del(src)
-			qdel(src)
-			return
-	return ..()
 
 //legacy crystal
 /obj/machinery/crystal

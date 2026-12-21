@@ -6,6 +6,7 @@
 	desc = "It's a gruesome pile of thick, sticky resin shaped like a nest."
 	icon = 'icons/mob/simple/alien.dmi'
 	icon_state = "nest"
+	dismantle_path = null
 	var/health = 100
 
 /obj/structure/stool/bed/nest/manual_unbuckle(mob/user)
@@ -68,13 +69,12 @@
 	src.add_fingerprint(user)
 	return
 
-/obj/structure/stool/bed/nest/attackby(obj/item/W, mob/user)
-	var/aforce = W.force
-	health = max(0, health - aforce)
-	playsound(loc, 'sound/effects/attackblob.ogg', 100, 1)
-	for(var/mob/M in viewers(src, 7))
-		M.show_message(SPAN_WARNING("[user] hits [src] with [W]!"), 1)
-	healthcheck()
+/obj/structure/stool/bed/nest/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(.)
+		health = max(0, health - W.force)
+		playsound(loc, 'sound/effects/attackblob.ogg', 100, 1)
+		healthcheck()
 
 /obj/structure/stool/bed/nest/proc/healthcheck()
 	if(health <= 0)

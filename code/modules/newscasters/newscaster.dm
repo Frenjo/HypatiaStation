@@ -806,21 +806,21 @@
 		if(ismob(loc))
 			attack_self(loc)
 
-/obj/item/newspaper/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/pen))
-		if(scribble_page == curr_page)
-			to_chat(user, SPAN_INFO("There's already a scribble in this page... You wouldn't want to make things too cluttered, would you?"))
-		else
-			var/s = strip_html(input(user, "Write something", "Newspaper", ""))
-			s = copytext(sanitize(s), 1, MAX_MESSAGE_LEN)
-			if(!s)
-				return
-			if(!in_range(src, usr) && loc != usr)
-				return
-			scribble_page = curr_page
-			scribble = s
-			attack_self(user)
-		return
+/obj/item/newspaper/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/pen))
+		return ..()
+
+	if(scribble_page == curr_page)
+		to_chat(user, SPAN_INFO("There's already a scribble in this page... You wouldn't want to make things too cluttered, would you?"))
+		return TRUE
+	var/s = strip_html(input(user, "Write something", "Newspaper", ""))
+	s = copytext(sanitize(s), 1, MAX_MESSAGE_LEN)
+	if(!s || (!in_range(src, user) && loc != user))
+		return TRUE
+	scribble_page = curr_page
+	scribble = s
+	attack_self(user)
+	return TRUE
 
 ////////////////////////////////////helper procs
 

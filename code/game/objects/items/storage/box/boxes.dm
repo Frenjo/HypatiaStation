@@ -279,13 +279,20 @@
 		/obj/item/match = 10
 	)
 
-/obj/item/box/matches/attackby(obj/item/match/W, mob/user)
-	if(istype(W) && !W.lit && !W.burnt)
-		W.lit = TRUE
-		W.damtype = "burn"
-		W.icon_state = "match_lit"
-		START_PROCESSING(PCobj, W)
-	W.update_icon()
+/obj/item/box/matches/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/match))
+		return ..()
+
+	var/obj/item/match/match = I
+	if(match.burnt)
+		return ..()
+	if(!match.lit) // Lit matches don't go back in the box.
+		match.lit = TRUE
+		match.damtype = "burn"
+		match.icon_state = "match_lit"
+		START_PROCESSING(PCobj, match)
+		match.update_icon()
+	return TRUE
 
 // Injectors
 /obj/item/box/autoinjectors

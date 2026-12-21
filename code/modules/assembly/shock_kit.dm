@@ -13,25 +13,28 @@
 	QDEL_NULL(part2)
 	return ..()
 
-/obj/item/assembly/shock_kit/attackby(obj/item/W, mob/user)
-	if(iswrench(W) && !status)
-		var/turf/T = loc
-		if(ismob(T))
-			T = T.loc
-		part1.forceMove(T)
-		part2.forceMove(T)
-		part1.master = null
-		part2.master = null
-		part1 = null
-		part2 = null
-		qdel(src)
-		return
+/obj/item/assembly/shock_kit/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool) && !status)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			var/turf/T = GET_TURF(src)
+			part1?.forceMove(T)
+			part2?.forceMove(T)
+			part1?.master = null
+			part2?.master = null
+			part1 = null
+			part2 = null
+			qdel(src)
+		return TRUE
 
-	if(isscrewdriver(W))
-		status = !status
-		to_chat(user, SPAN_NOTICE("[src] is now [status ? "secured" : "unsecured"]!"))
-	add_fingerprint(user)
-	return
+	if(isscrewdriver(tool))
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("[src] is now [status ? "unsecured" : "secured"]!")))
+			status = !status
+			add_fingerprint(user)
+		return TRUE
+
+	return ..()
 
 /obj/item/assembly/shock_kit/attack_self(mob/user)
 	part1.attack_self(user, status)

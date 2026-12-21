@@ -42,37 +42,43 @@
 	onclose(user, "dispenser")
 	return
 
-/obj/structure/dispenser/attackby(obj/item/I, mob/user)
+/obj/structure/dispenser/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, message = SPAN_NOTICE(anchored ? "You lean down and unwrench [src]." : "You wrench [src] into place.")))
+			anchored = !anchored
+		return TRUE
+
+	return ..()
+
+/obj/structure/dispenser/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/tank/oxygen) || istype(I, /obj/item/tank/air) || istype(I, /obj/item/tank/anesthetic))
 		if(oxygentanks < 10)
-			user.drop_item()
-			I.forceMove(src)
 			oxytanks.Add(I)
 			oxygentanks++
-			to_chat(user, SPAN_NOTICE("You put [I] in [src]."))
+			store_tank(I, user)
 		else
 			to_chat(user, SPAN_NOTICE("[src] is full."))
-		updateUsrDialog()
-		return
+		return TRUE
+
 	if(istype(I, /obj/item/tank/plasma))
 		if(plasmatanks < 10)
-			user.drop_item()
-			I.forceMove(src)
 			platanks.Add(I)
 			plasmatanks++
-			to_chat(user, SPAN_NOTICE("You put [I] in [src]."))
+			store_tank(I, user)
 		else
 			to_chat(user, SPAN_NOTICE("[src] is full."))
-		updateUsrDialog()
-		return
-	if(iswrench(I))
-		if(anchored)
-			to_chat(user, SPAN_NOTICE("You lean down and unwrench [src]."))
-			anchored = FALSE
-		else
-			to_chat(user, SPAN_NOTICE("You wrench [src] into place."))
-			anchored = TRUE
-		return
+		return TRUE
+
+	return ..()
+
+// Moves a tank from the user's hand into this.
+/obj/structure/dispenser/proc/store_tank(obj/item/tank/tank, mob/user)
+	user.drop_item()
+	tank.forceMove(src)
+	update_icon()
+	updateUsrDialog()
+	to_chat(user, SPAN_NOTICE("You put [tank] in [src]."))
 
 /obj/structure/dispenser/can_handle_topic(mob/user)
 	. = ..()

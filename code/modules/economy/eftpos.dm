@@ -107,44 +107,44 @@
 	else
 		CLOSE_BROWSER(user, "window=eftpos")
 
-/obj/item/eftpos/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/card))
-		if(linked_account)
-			var/obj/item/card/I = O
+/obj/item/eftpos/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card))
+		if(isnotnull(linked_account))
 			scan_card(I)
 		else
-			to_chat(usr, SPAN_WARNING("[icon2html(src, usr)] Unable to connect to linked account."))
-	else if(istype(O, /obj/item/cash/charge_card))
-		var/obj/item/cash/charge_card/E = O
-		if(linked_account)
-			if(!linked_account.suspended)
-				if(transaction_locked && !transaction_paid)
-					if(transaction_amount <= E.worth)
-						playsound(src, 'sound/machines/chime.ogg', 50, 1)
-						visible_message("[icon2html(src, viewers(src))] The [src] chimes.")
-						transaction_paid = 1
+			to_chat(user, SPAN_WARNING("[icon2html(src, user)] Unable to connect to linked account."))
+		return TRUE
 
-						//transfer the money
-						E.worth -= transaction_amount
-						linked_account.money += transaction_amount
+	if(istype(I, /obj/item/cash/charge_card))
+		var/obj/item/cash/charge_card/E = I
+		if(isnull(linked_account))
+			to_chat(user, SPAN_WARNING("[icon2html(src, user)] EFTPOS is not connected to an account."))
+		else if(linked_account.suspended)
+			to_chat(user, SPAN_WARNING("[icon2html(src, user)] Connected account has been suspended."))
+		else if(transaction_locked && !transaction_paid)
+			if(transaction_amount <= E.worth)
+				playsound(src, 'sound/machines/chime.ogg', 50, 1)
+				visible_message("[icon2html(src, viewers(src))] The [src] chimes.")
+				transaction_paid = 1
 
-						//create entry in the EFTPOS linked account transaction log
-						var/datum/transaction/T = new /datum/transaction()
-						T.target_name = E.owner_name //D.owner_name
-						T.purpose = transaction_purpose
-						T.amount = transaction_amount
-						T.source_terminal = machine_id
-						T.date = global.CTeconomy.current_date_string
-						T.time = worldtime2text()
-						linked_account.transaction_log.Add(T)
-					else
-						to_chat(usr, SPAN_WARNING("[icon2html(src, usr)] The charge card doesn't have that much money!"))
+				//transfer the money
+				E.worth -= transaction_amount
+				linked_account.money += transaction_amount
+
+				//create entry in the EFTPOS linked account transaction log
+				var/datum/transaction/T = new /datum/transaction()
+				T.target_name = E.owner_name //D.owner_name
+				T.purpose = transaction_purpose
+				T.amount = transaction_amount
+				T.source_terminal = machine_id
+				T.date = global.CTeconomy.current_date_string
+				T.time = worldtime2text()
+				linked_account.transaction_log.Add(T)
 			else
-				to_chat(usr, SPAN_WARNING("[icon2html(src, usr)] Connected account has been suspended."))
-		else
-			to_chat(usr, SPAN_WARNING("[icon2html(src, usr)] EFTPOS is not connected to an account."))
-	else
-		..()
+				to_chat(user, SPAN_WARNING("[icon2html(src, user)] The charge card doesn't have that much money!"))
+		return TRUE
+
+	return ..()
 
 /obj/item/eftpos/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()

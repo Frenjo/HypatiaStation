@@ -10,8 +10,6 @@
 	var/syndie = FALSE
 	var/list/channels = list()
 
-/obj/item/encryptionkey/attackby(obj/item/W, mob/user)
-
 // Syndicate
 /obj/item/encryptionkey/syndicate
 	name = "syndicate radio encryption key"

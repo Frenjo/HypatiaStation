@@ -18,20 +18,19 @@
 		pinned_target = null
 		density = TRUE
 
-/obj/structure/target_stake/attackby(obj/item/W, mob/user)
+/obj/structure/target_stake/attack_by(obj/item/I, mob/user)
 	// Putting objects on the stake. Most importantly, targets
-	if(pinned_target)
-		return // get rid of that pinned target first!
-
-	if(istype(W, /obj/item/target))
+	if(istype(I, /obj/item/target) && isnull(pinned_target)) // get rid of that pinned target first!
 		density = FALSE
-		W.density = TRUE
+		I.density = TRUE
 		user.drop_item(src)
-		W.forceMove(loc)
-		W.layer = 3.1
-		pinned_target = W
+		I.forceMove(loc)
+		I.layer = 3.1
+		pinned_target = I
 		to_chat(user, "You slide the target onto the stake.")
-	return
+		return TRUE
+
+	return ..()
 
 /obj/structure/target_stake/attack_hand(mob/user)
 	// taking pinned targets off!

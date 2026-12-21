@@ -43,64 +43,71 @@
 			var/mob/living/carbon/C = user
 			C.throw_mode_on()
 
-/obj/item/grenade/chemical/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/assembly_holder) && (!stage || stage == 1) && path != 2)
-		var/obj/item/assembly_holder/det = W
-		if(istype(det.a_left,det.a_right.type) || (!isigniter(det.a_left) && !isigniter(det.a_right)))
+/obj/item/grenade/chemical/attack_tool(obj/item/tool, mob/user)
+	if(!isscrewdriver(tool) || path == 2 || (stage != 1 && stage != 2))
+		return ..()
+
+	var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(stage == 1)
+		var/message = length(beakers) ? "You lock the assembly." : "You lock the empty assembly."
+		if(screwdriver.do_job(tool, user, src, message = SPAN_INFO(message), volume = 25))
+			path = 1
+			name = length(beakers) ? "grenade" : "fake grenade"
+			icon_state = initial(icon_state) + "_locked"
+			stage = 2
+		return TRUE
+
+	if(active && prob(95))
+		if(screwdriver.do_job(tool, user, src, message = SPAN_WARNING("You trigger the assembly!"), volume = 25))
+			prime()
+		return TRUE
+
+	if(screwdriver.do_job(tool, user, src, message = SPAN_INFO("You unlock the assembly."), volume = 25))
+		name = "unsecured grenade with [length(beakers)] containers[detonator ? " and detonator" : ""]"
+		icon_state = initial(icon_state) + (detonator ? "_ass" : "")
+		stage = 1
+		active = 0
+	return TRUE
+
+/obj/item/grenade/chemical/attack_by(obj/item/I, mob/user)
+	if(path == 2 || (stage && stage != 1))
+		return ..()
+
+	if(istype(I, /obj/item/assembly_holder))
+		var/obj/item/assembly_holder/det = I
+		if(istype(det.a_left, det.a_right.type) || (!isigniter(det.a_left) && !isigniter(det.a_right)))
 			to_chat(user, SPAN_WARNING("Assembly must contain one igniter."))
-			return
+			return TRUE
 		if(!det.secured)
 			to_chat(user, SPAN_WARNING("Assembly must be secured with a screwdriver."))
-			return
+			return TRUE
 		path = 1
-		to_chat(user, SPAN_INFO("You add [W] to the metal casing."))
+		to_chat(user, SPAN_INFO("You add [I] to the metal casing."))
 		playsound(src, 'sound/items/Screwdriver2.ogg', 25, -3)
 		user.remove_from_mob(det)
 		det.forceMove(src)
 		detonator = det
-		icon_state = initial(icon_state) +"_ass"
+		icon_state = initial(icon_state) + "_ass"
 		name = "unsecured grenade with [length(beakers)] containers[detonator ? " and detonator" : ""]"
 		stage = 1
-	else if(isscrewdriver(W) && path != 2)
-		if(stage == 1)
-			path = 1
-			if(length(beakers))
-				to_chat(user, SPAN_INFO("You lock the assembly."))
-				name = "grenade"
-			else
-//				user << "\red You need to add at least one beaker before locking the assembly."
-				to_chat(user, SPAN_INFO("You lock the empty assembly."))
-				name = "fake grenade"
-			playsound(src, 'sound/items/Screwdriver.ogg', 25, -3)
-			icon_state = initial(icon_state) +"_locked"
-			stage = 2
-		else if(stage == 2)
-			if(active && prob(95))
-				to_chat(user, SPAN_WARNING("You trigger the assembly!"))
-				prime()
-				return
-			else
-				to_chat(user, SPAN_INFO("You unlock the assembly."))
-				playsound(src, 'sound/items/Screwdriver.ogg', 25, -3)
-				name = "unsecured grenade with [length(beakers)] containers[detonator ? " and detonator" : ""]"
-				icon_state = initial(icon_state) + (detonator?"_ass":"")
-				stage = 1
-				active = 0
-	else if(is_type_in_list(W, allowed_containers) && (!stage || stage == 1) && path != 2)
+		return TRUE
+
+	if(is_type_in_list(I, allowed_containers) && !isrobot(user)) // Cyborgs can't let go of their modules.
 		path = 1
 		if(length(beakers) == 2)
 			to_chat(user, SPAN_WARNING("The grenade can not hold more containers."))
-			return
+		else if(I.reagents.total_volume)
+			to_chat(user, SPAN_INFO("You add \the [I] to the assembly."))
+			user.drop_item()
+			I.forceMove(src)
+			beakers += I
+			stage = 1
+			name = "unsecured grenade with [length(beakers)] containers[detonator ? " and detonator" : ""]"
 		else
-			if(W.reagents.total_volume)
-				to_chat(user, SPAN_INFO("You add \the [W] to the assembly."))
-				user.drop_item()
-				W.forceMove(src)
-				beakers += W
-				stage = 1
-				name = "unsecured grenade with [length(beakers)] containers[detonator ? " and detonator" : ""]"
-			else
-				to_chat(user, SPAN_WARNING("\the [W] is empty."))
+			to_chat(user, SPAN_WARNING("\The [I] is empty."))
+		return TRUE
+
+	return ..()
 
 /obj/item/grenade/chemical/get_examine_text()
 	. = ..()

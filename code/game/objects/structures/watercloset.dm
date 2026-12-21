@@ -391,22 +391,25 @@
 		V.show_message(SPAN_INFO("[user] washes their hands using \the [src]."))
 
 
-/obj/structure/sink/attackby(obj/item/O, mob/user)
+/obj/structure/sink/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
 	if(busy)
 		to_chat(user, SPAN_WARNING("Someone's already washing here."))
-		return
+		return I.would_hit(user)
 
-	if(istype(O, /obj/item/reagent_holder))
-		var/obj/item/reagent_holder/RG = O
+	if(istype(I, /obj/item/reagent_holder))
+		var/obj/item/reagent_holder/RG = I
 		RG.reagents.add_reagent(/datum/reagent/water, min(RG.volume - RG.reagents.total_volume, RG.amount_per_transfer_from_this))
 		user.visible_message(
 			SPAN_INFO("[user] fills \the [RG] using \the [src]."),
 			SPAN_INFO("You fill \the [RG] using \the [src].")
 		)
-		return
+		return TRUE
 
-	else if(istype(O, /obj/item/melee/baton))
-		var/obj/item/melee/baton/B = O
+	if(istype(I, /obj/item/melee/baton))
+		var/obj/item/melee/baton/B = I
 		/*if (B.charges > 0 && B.status == 1)
 			flick("baton_active", src)
 			user.Stun(10)
@@ -418,49 +421,42 @@
 			else
 				B.charges--
 			user.visible_message( \
-				"[user] was stunned by his wet [O].", \
-				"\red You have wet \the [O], it shocks you!")
+				"[user] was stunned by his wet [I].", \
+				"\red You have wet \the [I], it shocks you!")
 			return
 		*/
-		if(B.bcell)
-			if(B.bcell.charge > 0 && B.status == 1)
-				flick("baton_active", src)
-				user.Stun(10)
-				user.stuttering = 10
-				user.Weaken(10)
-				if(isrobot(user))
-					var/mob/living/silicon/robot/R = user
-					R.cell.charge -= 20
-				else
-					B.deductcharge(B.hitcost)
-				user.visible_message(
-					SPAN_DANGER("[user] was stunned by \his wet [O]!"),
-					SPAN("userdanger", "[user] was stunned by \his wet [O]!")
-				)
-				return
+		if(B.bcell?.charge > 0 && B.status == 1)
+			flick("baton_active", src)
+			user.Stun(10)
+			user.stuttering = 10
+			user.Weaken(10)
+			if(isrobot(user))
+				var/mob/living/silicon/robot/R = user
+				R.cell.charge -= 20
+			else
+				B.deductcharge(B.hitcost)
+			user.visible_message(
+				SPAN_DANGER("[user] was stunned by \his wet [I]!"),
+				SPAN("userdanger", "[user] was stunned by \his wet [I]!")
+			)
+			return TRUE
 
-	var/turf/location = user.loc
-	if(!isturf(location))
-		return
+	wash_item(I, user)
+	return I.would_hit(user)
 
-	var/obj/item/I = O
-	if(!I || !isitem(I))
+// Cleans the item that the user is holding.
+/obj/structure/sink/proc/wash_item(obj/item/I, mob/user)
+	if(!isturf(user.loc))
 		return
 
 	to_chat(user, SPAN_INFO("You start washing \the [I]."))
+	busy = TRUE
+	var/finished = do_after(user, 4 SECONDS, src, bar_over_user = TRUE)
+	busy = FALSE
+	if(!finished || GC_DESTROYED(I))
+		return
 
-	busy = 1
-	sleep(40)
-	busy = 0
-
-	if(user.loc != location)
-		return				//User has moved
-	if(!I)
-		return								//Item's been destroyed while washing
-	if(user.get_active_hand() != I)
-		return		//Person has switched hands or the item in their hands
-
-	O.clean_blood()
+	I.clean_blood()
 	user.visible_message(
 		SPAN_INFO("[user] washes \a [I] using \the [src]."),
 		SPAN_INFO("You wash \a [I] using \the [src].")
@@ -479,7 +475,7 @@
 	..()
 	icon_state = "puddle"
 
-/obj/structure/sink/puddle/attackby(obj/item/O, mob/user)
+/obj/structure/sink/puddle/attack_by(obj/item/I, mob/user)
 	icon_state = "puddle-splash"
-	..()
+	. = ..()
 	icon_state = "puddle"

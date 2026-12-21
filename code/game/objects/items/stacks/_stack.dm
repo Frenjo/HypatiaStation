@@ -229,29 +229,30 @@
 		..()
 	return
 
-/obj/item/stack/attackby(obj/item/W, mob/user)
-	if(istype(W, src.type))
-		var/obj/item/stack/S = W
-		if(S.amount >= max_amount)
-			return TRUE
-
-		var/to_transfer
-		if(user.get_inactive_hand()==src)
-			to_transfer = 1
-		else
-			to_transfer = min(src.amount, S.max_amount - S.amount)
-		S.add(to_transfer)
-
-		if(S && usr.machine == S)
-			spawn(0) S.interact(usr)
-		src.use(to_transfer)
-
-		if(src && usr.machine == src)
-			spawn(0)
-				src.interact(usr)
-
-	else
+/obj/item/stack/attack_by(obj/item/I, mob/user)
+	if(!istype(I, type))
 		return ..()
+
+	var/obj/item/stack/S = I
+	if(S.amount >= max_amount)
+		return TRUE
+
+	var/to_transfer
+	if(user.get_inactive_hand() == src)
+		to_transfer = 1
+	else
+		to_transfer = min(amount, S.max_amount - S.amount)
+	S.add(to_transfer)
+
+	if(user.machine == S)
+		spawn(0)
+			S.interact(user)
+	use(to_transfer)
+
+	if(!GC_DESTROYED(src) && user.machine == src)
+		spawn(0)
+			interact(user)
+	return TRUE
 
 /obj/item/stack/proc/copy_evidences(obj/item/stack/from)
 	src.blood_DNA = from.blood_DNA

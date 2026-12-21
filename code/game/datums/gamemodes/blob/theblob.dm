@@ -154,9 +154,12 @@
 	update_icon()
 	return 0
 
-/obj/effect/blob/attackby(obj/item/W, mob/user)
+/obj/effect/blob/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
+		return
+
 	playsound(src, 'sound/effects/attackblob.ogg', 50, 1)
-	visible_message(SPAN_DANGER("The [name] has been attacked with \the [W][(user ? " by [user]" : "")]."))
 	var/damage = 0
 	switch(W.damtype)
 		if("fire")
@@ -168,7 +171,6 @@
 
 	health -= damage
 	update_icon()
-	return TRUE
 
 /obj/effect/blob/proc/change_to(type = "Normal")
 	switch(type)

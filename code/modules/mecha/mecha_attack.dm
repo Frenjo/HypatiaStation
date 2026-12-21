@@ -233,28 +233,37 @@
 
 /obj/mecha/attackby(obj/item/W, mob/user)
 	if(!HAS_ITEM_FLAGS(W, ITEM_FLAG_NO_BLUDGEON))
-		log_message("Attacked by [W]. Attacker - [user]")
-		var/deflection_chance = deflect_chance
-		var/damage_coefficient = 1
-		for(var/obj/item/mecha_equipment/melee_armour_booster/booster in equipment)
-			if(booster.attack_react(user))
-				deflection_chance *= booster.deflect_coeff
-				damage_coefficient *= booster.damage_coeff
-				break
+		take_hit(W, W.force, W.damtype, user)
 
-		if(prob(deflection_chance))
-			user.visible_message(
-				SPAN_WARNING("\The [W] bounces off of \the [src]'s armour."),
-				SPAN_WARNING("\The [W] bounces off of \the [src].")
-			)
-			log_append_to_last("Armour saved.")
-		else
-			user.visible_message(
-				SPAN_DANGER("[user] hits \the [src] with \the [W]."),
-				SPAN_DANGER("You hit \the [src] with \the [W].")
-			)
-			take_damage(round(W.force * damage_coefficient), W.damtype)
-			check_for_internal_damage(list(MECHA_INT_TEMP_CONTROL, MECHA_INT_TANK_BREACH, MECHA_INT_CONTROL_LOST))
+/obj/mecha/attack_mecha(obj/mecha/mecha, mob/user)
+	take_hit(mecha, mecha.force, mecha.damtype, user)
+
+// Takes damage from being hit with something, unless the armour deflects it.
+/obj/mecha/proc/take_hit(obj/weapon, force, damage_type, mob/user)
+	log_message("Attacked by [weapon]. Attacker - [user]")
+	var/deflection_chance = deflect_chance
+	var/damage_coefficient = 1
+	for(var/obj/item/mecha_equipment/melee_armour_booster/booster in equipment)
+		if(booster.attack_react(user))
+			deflection_chance *= booster.deflect_coeff
+			damage_coefficient *= booster.damage_coeff
+			break
+
+	if(prob(deflection_chance))
+		user.visible_message(
+			SPAN_WARNING("\The [weapon] bounces off of \the [src]'s armour."),
+			SPAN_WARNING("\The [weapon] bounces off of \the [src].")
+		)
+		log_append_to_last("Armour saved.")
+		return
+
+	if(!ismecha(weapon)) // Exosuits show their own message.
+		user.visible_message(
+			SPAN_DANGER("[user] hits \the [src] with \the [weapon]."),
+			SPAN_DANGER("You hit \the [src] with \the [weapon].")
+		)
+	take_damage(round(force * damage_coefficient), damage_type)
+	check_for_internal_damage(list(MECHA_INT_TEMP_CONTROL, MECHA_INT_TANK_BREACH, MECHA_INT_CONTROL_LOST))
 
 /*
 /obj/mecha/attack_ai(var/mob/living/silicon/ai/user)

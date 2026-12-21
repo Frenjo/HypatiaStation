@@ -821,17 +821,18 @@
 		held.forceMove(GET_TURF(user))
 		src.held = null
 
-/obj/item/clothing/tie/fluff/konaa_hirano/attackby(obj/item/O, mob/user)
-	if(istype(O,/obj/item/paper))
-		if(held)
+/obj/item/clothing/tie/fluff/konaa_hirano/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/paper))
+		if(isnotnull(held))
 			to_chat(user, SPAN_WARNING("\The [src] already has something inside it."))
 		else
-			to_chat(user, SPAN_INFO("You slip \the [O] into \the [src]."))
+			to_chat(user, SPAN_INFO("You slip \the [I] into \the [src]."))
 			user.drop_item()
-			O.forceMove(src)
-			src.held = O
-		return
-	..()
+			I.forceMove(src)
+			held = I
+		return TRUE
+
+	return ..()
 
 //////  Medallion - Nasir Khayyam - Jamini
 

@@ -112,17 +112,17 @@
 	for(var/obj/item/toy/crayon/crayon in contents)
 		add_overlay(mutable_appearance('icons/obj/items/crayons.dmi', crayon.colourName))
 
-/obj/item/fancy/crayons/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/toy/crayon))
-		var/obj/item/toy/crayon/crayon = W
+/obj/item/fancy/crayons/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/toy/crayon))
+		var/obj/item/toy/crayon/crayon = I
 		switch(crayon.colourName)
 			if("mime")
 				to_chat(user, SPAN_WARNING("This crayon is too sad to be contained in this box."))
-				return
+				return TRUE
 			if("rainbow")
 				to_chat(user, SPAN_WARNING("This crayon is too powerful to be contained in this box."))
-				return
-	..()
+				return TRUE
+	return ..()
 
 ////////////
 //CIG PACK//
@@ -207,7 +207,3 @@
 			add_overlay("cover")
 	else
 		add_overlay("ledb")
-
-/obj/item/lockbox/vials/attackby(obj/item/W, mob/user)
-	. = ..()
-	update_icon()

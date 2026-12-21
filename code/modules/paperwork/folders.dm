@@ -32,13 +32,15 @@
 		add_overlay("folder_paper")
 	return
 
-/obj/item/folder/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/paper) || istype(W, /obj/item/photo))
+/obj/item/folder/attack_by(obj/item/I, mob/user)
+	if((istype(I, /obj/item/paper) || istype(I, /obj/item/photo)) && !isrobot(user)) // Cyborgs can't let go of their modules.
 		user.drop_item()
-		W.forceMove(src)
-		to_chat(user, SPAN_NOTICE("You put the [W] into \the [src]."))
+		I.forceMove(src)
+		to_chat(user, SPAN_NOTICE("You put \the [I] into \the [src]."))
 		update_icon()
-	return
+		return TRUE
+
+	return ..()
 
 /obj/item/folder/attack_self(mob/user)
 	var/dat = "<title>[name]</title>"

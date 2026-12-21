@@ -29,14 +29,14 @@
 /obj/effect/shield/proc/update_nearby_tiles(need_rebuild)
 	global.PCair?.mark_for_update(GET_TURF(src))
 
-/obj/effect/shield/attackby(obj/item/W, mob/user)
-	if(!istype(W))
+/obj/effect/shield/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
 		return
 
 	//Calculate damage
-	var/aforce = W.force
 	if(W.damtype == BRUTE || W.damtype == BURN)
-		health -= aforce
+		health -= W.force
 
 	//Play a fitting sound
 	playsound(src, 'sound/effects/EMPulse.ogg', 75, 1)
@@ -50,8 +50,6 @@
 	spawn(2 SECONDS)
 		if(src)
 			set_opacity(FALSE)
-
-	..()
 
 /obj/effect/shield/meteorhit()
 	health -= max_health * 0.75 //3/4 health as damage

@@ -120,13 +120,14 @@
 /obj/effect/alien/resin/attack_paw(mob/user)
 	return attack_hand(user)
 
-/obj/effect/alien/resin/attackby(obj/item/W, mob/user)
-	var/aforce = W.force
-	health = max(0, health - aforce)
+/obj/effect/alien/resin/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
+		return
+
+	health = max(0, health - W.force)
 	playsound(loc, 'sound/effects/attackblob.ogg', 100, 1)
 	healthcheck()
-	..()
-	return
 
 /obj/effect/alien/resin/CanPass(atom/movable/mover, turf/target, height = 0, air_group = 0)
 	if(air_group)
@@ -234,22 +235,24 @@ Alien plants should do something if theres a lot of poison
 				qdel(src)
 	return
 
-/obj/effect/alien/weeds/attackby(obj/item/W, mob/user)
+/obj/effect/alien/weeds/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, message = SPAN_DANGER("You burn \the [src] with \the [tool]."), others_message = SPAN_DANGER("[user] burns \the [src] with \the [tool]."), volume = 100))
+			health -= 15
+			healthcheck()
+		return TRUE
+
+	return ..()
+
+/obj/effect/alien/weeds/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
+		return
+
 	if(length(W.attack_verb))
-		visible_message(SPAN_DANGER("\The [src] have been [pick(W.attack_verb)] with \the [W][(user ? " by [user]." : ".")]"))
-	else
-		visible_message(SPAN_DANGER("\The [src] have been attacked with \the [W][(user ? " by [user]." : ".")]"))
-
-	var/damage = W.force / 4.0
-
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-
-		if(WT.remove_fuel(0, user))
-			damage = 15
-			playsound(loc, 'sound/items/Welder.ogg', 100, 1)
-
-	health -= damage
+		visible_message(SPAN_DANGER("\The [src] have been [pick(W.attack_verb)] with \the [W] by [user]."))
+	health -= W.force / 4.0
 	healthcheck()
 
 /obj/effect/alien/weeds/proc/healthcheck()
@@ -410,24 +413,27 @@ Alien plants should do something if theres a lot of poison
 	healthcheck()
 	return
 
-/obj/effect/alien/egg/attackby(obj/item/W, mob/user)
+/obj/effect/alien/egg/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool) && health > 0)
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, message = SPAN_DANGER("You burn \the [src] with \the [tool]."), others_message = SPAN_DANGER("[user] burns \the [src] with \the [tool]."), volume = 100))
+			health -= 15
+			healthcheck()
+		return TRUE
+
+	return ..()
+
+/obj/effect/alien/egg/attack_weapon(obj/item/W, mob/user)
 	if(health <= 0)
+		return FALSE
+	. = ..()
+	if(!.)
 		return
+
 	if(length(W.attack_verb))
-		src.visible_message(SPAN_DANGER("\The [src] has been [pick(W.attack_verb)] with \the [W][(user ? " by [user]." : ".")]"))
-	else
-		src.visible_message(SPAN_DANGER("\The [src] has been attacked with \the [W][(user ? " by [user]." : ".")]"))
-	var/damage = W.force / 4.0
-
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-
-		if(WT.remove_fuel(0, user))
-			damage = 15
-			playsound(src, 'sound/items/Welder.ogg', 100, 1)
-
-	src.health -= damage
-	src.healthcheck()
+		visible_message(SPAN_DANGER("\The [src] has been [pick(W.attack_verb)] with \the [W] by [user]."))
+	health -= W.force / 4.0
+	healthcheck()
 
 /obj/effect/alien/egg/proc/healthcheck()
 	if(health <= 0)

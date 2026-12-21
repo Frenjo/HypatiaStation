@@ -158,6 +158,8 @@
 	matter_amounts = alist(/decl/material/glass = 1 MATERIAL_SHEET)
 	attack_verb = list("stabbed", "slashed", "sliced", "cut")
 
+	var/glass_type = /obj/item/stack/sheet/glass // What this turns into when it's welded.
+
 /obj/item/shard/suicide_act(mob/user)
 	user.visible_message(pick( \
 		SPAN_DANGER("[user] is slitting \his wrists with the shard of glass! It looks like \he's trying to commit suicide."), \

@@ -101,81 +101,93 @@
 	cable?.attack_ninja(gloves, ninja, suit)
 	return TRUE
 
-/obj/structure/grille/attackby(obj/item/W, mob/user)
-	if(iswirecutter(W))
-		if(!shock(user, 100))
-			playsound(loc, 'sound/items/Wirecutter.ogg', 100, 1)
+/obj/structure/grille/attack_tool(obj/item/tool, mob/user)
+	if(iswirecutter(tool))
+		if(shock(user, 100))
+			return TRUE
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(tool, user, src, volume = 100))
 			new /obj/item/stack/rods(loc, 2)
 			qdel(src)
-	else if((isscrewdriver(W)) && (isopenturf(loc) || anchored))
-		if(!shock(user, 90))
-			playsound(loc, 'sound/items/Screwdriver.ogg', 100, 1)
+		return TRUE
+
+	if(isscrewdriver(tool) && (isopenturf(loc) || anchored))
+		if(shock(user, 90))
+			return TRUE
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You have [anchored ? "unfastened the grille from" : "fastened the grille to"] the floor."),
+			others_message = SPAN_NOTICE("[user] [anchored ? "unfastens" : "fastens"] the grille."),
+			volume = 100
+		))
 			anchored = !anchored
-			user.visible_message(SPAN_NOTICE("[user] [anchored ? "fastens" : "unfastens"] the grille."), \
-								 SPAN_NOTICE("You have [anchored ? "fastened the grille to" : "unfastened the grill from"] the floor."))
-			return
+		return TRUE
 
-//window placing begin
-	else if(istype(W, /obj/item/stack/sheet/glass))
-		var/dir_to_set = 1
-		if(loc == user.loc)
-			dir_to_set = user.dir
-		else
-			if((x == user.x) || (y == user.y)) //Only supposed to work for cardinal directions.
-				if(x == user.x)
-					if(y > user.y)
-						dir_to_set = 2
-					else
-						dir_to_set = 1
-				else if(y == user.y)
-					if(x > user.x)
-						dir_to_set = 8
-					else
-						dir_to_set = 4
-			else
-				to_chat(user, SPAN_NOTICE("You can't reach."))
-				return //Only works for cardinal direcitons, diagonals aren't supposed to work like this.
-		for(var/obj/structure/window/WINDOW in loc)
-			if(WINDOW.dir == dir_to_set)
-				to_chat(user, SPAN_NOTICE("There is already a window facing this way there."))
-				return
-		to_chat(user, SPAN_NOTICE("You start placing the window."))
-		if(do_after(user, 20))
-			if(!src)
-				return //Grille destroyed while waiting
-			for(var/obj/structure/window/WINDOW in loc)
-				if(WINDOW.dir == dir_to_set)//checking this for a 2nd time to check if a window was made while we were waiting.
-					to_chat(user, SPAN_NOTICE("There is already a window facing this way there."))
-					return
-			var/obj/structure/window/WD
-			if(istype(W, /obj/item/stack/sheet/glass/reinforced))
-				WD = new/obj/structure/window/reinforced(loc) //reinforced window
-			else
-				WD = new/obj/structure/window/basic(loc) //normal window
-			WD.set_dir(dir_to_set)
-			WD.ini_dir = dir_to_set
-			WD.anchored = FALSE
-			WD.state = 0
-			var/obj/item/stack/ST = W
-			ST.use(1)
-			to_chat(user, SPAN_NOTICE("You place the [WD] on [src]."))
-			WD.update_icon()
+	return ..()
+
+/obj/structure/grille/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/stack/sheet/glass))
+		place_window(I, user)
+		return TRUE
+
+	return ..()
+
+/obj/structure/grille/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
 		return
-//window placing end
 
-	else if(istype(W, /obj/item/shard))
-		health -= W.force * 0.1
-	else if(!shock(user, 70))
-		playsound(loc, 'sound/effects/grillehit.ogg', 80, 1)
-		switch(W.damtype)
-			if("fire")
-				health -= W.force
-			if("brute")
-				health -= W.force * 0.1
+	if(!istype(W, /obj/item/shard) && shock(user, 70)) // Shards are safe to use as they don't conduct.
+		return
+	take_hit(W.force, W.damtype)
+
+// Exosuits are insulated, so they don't get shocked.
+/obj/structure/grille/attack_mecha(obj/mecha/mecha, mob/user)
+	take_hit(mecha.force, mecha.damtype)
+
+// Takes damage from being hit with something.
+/obj/structure/grille/proc/take_hit(damage, damage_type)
+	playsound(src, 'sound/effects/grillehit.ogg', 80, 1)
+	switch(damage_type)
+		if(BURN)
+			health -= damage
+		if(BRUTE)
+			health -= damage * 0.1
 	healthcheck()
-	..()
-	return
 
+// Uses a sheet of glass to put a window on the side of this which faces the user.
+/obj/structure/grille/proc/place_window(obj/item/stack/sheet/glass/glass, mob/user)
+	var/window_dir = loc == user.loc ? user.dir : get_dir(src, user)
+	if(!(window_dir in GLOBL.cardinal)) // Diagonals aren't supposed to work like this.
+		to_chat(user, SPAN_NOTICE("You can't reach."))
+		return
+	if(has_window_facing(window_dir, user))
+		return
+
+	var/window_path = istype(glass, /obj/item/stack/sheet/glass/reinforced) ? /obj/structure/window/reinforced : /obj/structure/window/basic
+	to_chat(user, SPAN_NOTICE("You start placing the window."))
+	if(!do_after(user, 2 SECONDS, src, bar_over_user = TRUE) || GC_DESTROYED(src))
+		return
+	// A window could have been made while we were waiting.
+	if(has_window_facing(window_dir, user) || !glass.use(1))
+		return
+
+	var/obj/structure/window/window = new window_path(loc)
+	window.set_dir(window_dir)
+	window.ini_dir = window_dir
+	window.anchored = FALSE
+	window.state = 0
+	to_chat(user, SPAN_NOTICE("You place \the [window] on \the [src]."))
+	window.update_icon()
+
+// Returns TRUE and tells the user if there's already a window facing the provided direction.
+/obj/structure/grille/proc/has_window_facing(window_dir, mob/user)
+	for(var/obj/structure/window/window in loc)
+		if(window.dir == window_dir)
+			to_chat(user, SPAN_NOTICE("There is already a window facing this way there."))
+			return TRUE
+	return FALSE
 
 /obj/structure/grille/proc/healthcheck()
 	if(health <= 0)

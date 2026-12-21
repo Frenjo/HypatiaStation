@@ -12,24 +12,22 @@
 	item_flags = ITEM_FLAG_NO_BLUDGEON
 	slot_flags = SLOT_BELT
 
-/obj/item/detective_scanner/attackby(obj/item/f_card/W, mob/user)
-	..()
-	if(istype(W, /obj/item/f_card))
-		if(W.fingerprints)
-			return
-		if(src.amount == 20)
-			return
-		if(W.amount + src.amount > 20)
-			src.amount = 20
-			W.amount = W.amount + src.amount - 20
-		else
-			src.amount += W.amount
-			//W = null
-			qdel(W)
-		add_fingerprint(user)
-		if(W)
-			W.add_fingerprint(user)
-	return
+/obj/item/detective_scanner/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/f_card))
+		return ..()
+
+	var/obj/item/f_card/card = I
+	if(card.fingerprints || amount == 20)
+		return TRUE
+	var/total = amount + card.amount
+	amount = min(total, 20)
+	add_fingerprint(user)
+	if(total > 20)
+		card.amount = total - 20
+		card.add_fingerprint(user)
+	else
+		qdel(card)
+	return TRUE
 
 /obj/item/detective_scanner/attack(mob/living/carbon/human/M, mob/user)
 	if(!ishuman(M))

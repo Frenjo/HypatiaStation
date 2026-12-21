@@ -57,33 +57,42 @@
 	if(severity && prob(30))
 		src.visible_message("The [src] crumbles away, leaving some dust and gravel behind.")*/
 
-/obj/item/ore/strangerock/attackby(obj/item/W, mob/user)
-	if(iswelder(W))
-		var/obj/item/welding_torch/w = W
-		if(w.isOn())
-			if(w.get_fuel() >= 4 && !src.method)
-				if(inside)
-					inside.forceMove(GET_TURF(src))
-					for(var/mob/M in viewers(world.view, user))
-						M.show_message(SPAN_INFO("[src] burns away revealing [inside]."), 1)
-				else
-					for(var/mob/M in viewers(world.view, user))
-						M.show_message(SPAN_INFO("[src] burns away into nothing."), 1)
-				qdel(src)
-				w.remove_fuel(4)
-			else
-				for(var/mob/M in viewers(world.view, user))
-					M.show_message(SPAN_INFO("A few sparks fly off [src], but nothing else happens."), 1)
-				w.remove_fuel(1)
-			return
+/obj/item/ore/strangerock/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool))
+		var/obj/item/welding_torch/torch = tool
+		var/burns_away = !method && torch.get_fuel() >= 4
+		var/fuel_used = burns_away ? 4 : 1
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!welder.do_job(tool, user, src, amount = fuel_used) || !welder.use_up(tool, fuel_used))
+			return TRUE
 
-	else if(istype(W,/obj/item/core_sampler))
-		var/obj/item/core_sampler/S = W
+		if(!burns_away)
+			for(var/mob/M in viewers(world.view, user))
+				M.show_message(SPAN_INFO("A few sparks fly off [src], but nothing else happens."), 1)
+			return TRUE
+		if(isnotnull(inside))
+			inside.forceMove(GET_TURF(src))
+			for(var/mob/M in viewers(world.view, user))
+				M.show_message(SPAN_INFO("[src] burns away revealing [inside]."), 1)
+		else
+			for(var/mob/M in viewers(world.view, user))
+				M.show_message(SPAN_INFO("[src] burns away into nothing."), 1)
+		qdel(src)
+		return TRUE
+
+	return ..()
+
+/obj/item/ore/strangerock/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/core_sampler))
+		var/obj/item/core_sampler/S = I
 		S.sample_item(src, user)
-		return
+		return TRUE
 
-	..()
-	if(prob(33))
+	return ..()
+
+/obj/item/ore/strangerock/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(. && prob(33))
 		visible_message(SPAN_WARNING("[src] crumbles away, leaving some dust and gravel behind."))
 		qdel(src)
 

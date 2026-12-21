@@ -230,23 +230,28 @@
 
 /obj/structure/window/attack_weapon(obj/item/W, mob/user)
 	. = ..()
-	if(!.)
+	if(.)
+		take_hit(W.force, W.damtype, get_dir(user, src))
+
+/obj/structure/window/attack_mecha(obj/mecha/mecha, mob/user)
+	take_hit(mecha.force, mecha.damtype, get_dir(mecha, src))
+
+// Takes damage from being hit with something, which can knock this loose and push it away.
+/obj/structure/window/proc/take_hit(damage, damage_type, push_dir)
+	if(damage_type != BRUTE && damage_type != BURN)
+		playsound(loc, 'sound/effects/glass/glass_hit.ogg', 75, 1)
 		return
 
-	if(W.damtype == BRUTE || W.damtype == BURN)
-		hit(W.force)
-		if(health <= 7)
-			anchored = FALSE
-			update_nearby_icons()
-			step(src, get_dir(user, src))
-	else
-		playsound(loc, 'sound/effects/glass/glass_hit.ogg', 75, 1)
+	hit(damage)
+	if(!GC_DESTROYED(src) && health <= 7)
+		anchored = FALSE
+		update_nearby_icons()
+		step(src, push_dir)
 
 /obj/structure/window/proc/hit(damage, sound_effect = 1)
 	if(reinf)
 		damage *= 0.5
-		take_damage(damage)
-	return
+	take_damage(damage)
 
 /obj/structure/window/verb/rotate()
 	set category = null

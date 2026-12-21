@@ -84,40 +84,43 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	QDEL_NULL(reagents)
 	return ..()
 
-/obj/item/clothing/mask/cigarette/attackby(obj/item/W, mob/user)
-	..()
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-		if(WT.isOn())//Badasses dont get blinded while lighting their cig with a welding torch.
-			light(SPAN_NOTICE("[user] casually lights the [name] with [W]."))
+/obj/item/clothing/mask/cigarette/attack_by(obj/item/I, mob/user)
+	var/message = get_light_message(I, user)
+	if(isnull(message))
+		return ..()
 
-	else if(istype(W, /obj/item/lighter/zippo))
-		var/obj/item/lighter/zippo/Z = W
-		if(Z.lit)
-			light(SPAN("rose", "With a flick of their wrist, [user] lights their [name] with their [W]."))
-
-	else if(istype(W, /obj/item/lighter))
-		var/obj/item/lighter/L = W
-		if(L.lit)
-			light(SPAN_NOTICE("[user] manages to light their [name] with [W]."))
-
-	else if(istype(W, /obj/item/match))
-		var/obj/item/match/M = W
-		if(M.lit)
-			light(SPAN_NOTICE("[user] lights their [name] with their [W]."))
-
-	else if(istype(W, /obj/item/melee/energy/sword))
-		if(W.is_extended())
-			light(SPAN_WARNING("[user] swings their [W], barely missing their nose. They light their [name] in the process."))
-
-	else if(istype(W, /obj/item/assembly/igniter))
-		light(SPAN_NOTICE("[user] fiddles with [W], and manages to light their [name]."))
-
+	light(message)
 	//can't think of any other way to update the overlays :<
 	user.update_inv_wear_mask(0)
 	user.update_inv_l_hand(0)
 	user.update_inv_r_hand(1)
-	return
+	return TRUE
+
+// Returns the message for lighting this with the provided item, or null if it can't be used to light it.
+/obj/item/clothing/mask/cigarette/proc/get_light_message(obj/item/I, mob/user)
+	if(iswelder(I)) // Badasses dont get blinded while lighting their cig with a welding torch.
+		var/obj/item/welding_torch/torch = I
+		return torch.isOn() ? SPAN_NOTICE("[user] casually lights the [name] with [I].") : null
+
+	if(istype(I, /obj/item/lighter))
+		var/obj/item/lighter/lighter = I
+		if(!lighter.lit)
+			return null
+		if(istype(lighter, /obj/item/lighter/zippo))
+			return SPAN("rose", "With a flick of their wrist, [user] lights their [name] with their [I].")
+		return SPAN_NOTICE("[user] manages to light their [name] with [I].")
+
+	if(istype(I, /obj/item/match))
+		var/obj/item/match/match = I
+		return match.lit ? SPAN_NOTICE("[user] lights their [name] with their [I].") : null
+
+	if(istype(I, /obj/item/melee/energy/sword))
+		return I.is_extended() ? SPAN_WARNING("[user] swings their [I], barely missing their nose. They light their [name] in the process.") : null
+
+	if(istype(I, /obj/item/assembly/igniter))
+		return SPAN_NOTICE("[user] fiddles with [I], and manages to light their [name].")
+
+	return null
 
 /obj/item/clothing/mask/cigarette/afterattack(obj/item/reagent_holder/glass/glass, mob/user, proximity)
 	..()
@@ -247,33 +250,30 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	icon_state = "cigarbutt"
 
 
-/obj/item/clothing/mask/cigarette/cigar/attackby(obj/item/W, mob/user)
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-		if(WT.isOn())
-			light(SPAN_NOTICE("[user] insults [name] by lighting it with [W]."))
+/obj/item/clothing/mask/cigarette/cigar/get_light_message(obj/item/I, mob/user)
+	if(iswelder(I))
+		var/obj/item/welding_torch/torch = I
+		return torch.isOn() ? SPAN_NOTICE("[user] insults [name] by lighting it with [I].") : null
 
-	else if(istype(W, /obj/item/lighter/zippo))
-		var/obj/item/lighter/zippo/Z = W
-		if(Z.lit)
-			light(SPAN("rose", "With a flick of their wrist, [user] lights their [name] with their [W]."))
+	if(istype(I, /obj/item/lighter))
+		var/obj/item/lighter/lighter = I
+		if(!lighter.lit)
+			return null
+		if(istype(lighter, /obj/item/lighter/zippo))
+			return SPAN("rose", "With a flick of their wrist, [user] lights their [name] with their [I].")
+		return SPAN_NOTICE("[user] manages to offend their [name] by lighting it with [I].")
 
-	else if(istype(W, /obj/item/lighter))
-		var/obj/item/lighter/L = W
-		if(L.lit)
-			light(SPAN_NOTICE("[user] manages to offend their [name] by lighting it with [W]."))
+	if(istype(I, /obj/item/match))
+		var/obj/item/match/match = I
+		return match.lit ? SPAN_NOTICE("[user] lights their [name] with their [I].") : null
 
-	else if(istype(W, /obj/item/match))
-		var/obj/item/match/M = W
-		if(M.lit)
-			light(SPAN_NOTICE("[user] lights their [name] with their [W]."))
+	if(istype(I, /obj/item/melee/energy/sword))
+		return I.is_extended() ? SPAN_WARNING("[user] swings their [I], barely missing their nose. They light their [name] in the process.") : null
 
-	else if(istype(W, /obj/item/melee/energy/sword))
-		if(W.is_extended())
-			light(SPAN_WARNING("[user] swings their [W], barely missing their nose. They light their [name] in the process."))
+	if(istype(I, /obj/item/assembly/igniter))
+		return SPAN_NOTICE("[user] fiddles with [I], and manages to light their [name] with the power of science.")
 
-	else if(istype(W, /obj/item/assembly/igniter))
-		light(SPAN_NOTICE("[user] fiddles with [W], and manages to light their [name] with the power of science."))
+	return null
 
 /////////////////
 //SMOKING PIPES//
@@ -325,29 +325,27 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 		to_chat(user, SPAN_NOTICE("You refill the pipe with tobacco."))
 		smoketime = initial(smoketime)
 
-/obj/item/clothing/mask/cigarette/pipe/attackby(obj/item/W, mob/user)
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-		if(WT.isOn())//
-			light(SPAN_NOTICE("[user] recklessly lights [name] with [W]."))
+/obj/item/clothing/mask/cigarette/pipe/get_light_message(obj/item/I, mob/user)
+	if(iswelder(I))
+		var/obj/item/welding_torch/torch = I
+		return torch.isOn() ? SPAN_NOTICE("[user] recklessly lights [name] with [I].") : null
 
-	else if(istype(W, /obj/item/lighter/zippo))
-		var/obj/item/lighter/zippo/Z = W
-		if(Z.lit)
-			light(SPAN("rose", "With much care, [user] lights their [name] with their [W]."))
+	if(istype(I, /obj/item/lighter))
+		var/obj/item/lighter/lighter = I
+		if(!lighter.lit)
+			return null
+		if(istype(lighter, /obj/item/lighter/zippo))
+			return SPAN("rose", "With much care, [user] lights their [name] with their [I].")
+		return SPAN_NOTICE("[user] manages to light their [name] with [I].")
 
-	else if(istype(W, /obj/item/lighter))
-		var/obj/item/lighter/L = W
-		if(L.lit)
-			light(SPAN_NOTICE("[user] manages to light their [name] with [W]."))
+	if(istype(I, /obj/item/match))
+		var/obj/item/match/match = I
+		return match.lit ? SPAN_NOTICE("[user] lights their [name] with their [I].") : null
 
-	else if(istype(W, /obj/item/match))
-		var/obj/item/match/M = W
-		if(M.lit)
-			light(SPAN_NOTICE("[user] lights their [name] with their [W]."))
+	if(istype(I, /obj/item/assembly/igniter))
+		return SPAN_NOTICE("[user] fiddles with [I], and manages to light their [name] with the power of science.")
 
-	else if(istype(W, /obj/item/assembly/igniter))
-		light(SPAN_NOTICE("[user] fiddles with [W], and manages to light their [name] with the power of science."))
+	return null
 
 /obj/item/clothing/mask/cigarette/pipe/cobpipe
 	name = "corn cob pipe"

@@ -100,10 +100,14 @@
 	master = C
 	master.active_dummy = src
 
-/obj/effect/dummy/chameleon/attackby()
+/obj/effect/dummy/chameleon/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
 	for(var/mob/M in src)
 		to_chat(M, SPAN_WARNING("Your chameleon-projector deactivates."))
 	master.disrupt()
+	return TRUE
 
 /obj/effect/dummy/chameleon/attack_hand()
 	for(var/mob/M in src)

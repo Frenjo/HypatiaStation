@@ -29,28 +29,29 @@
 	var/datum/component/musical_instrument/instrument = get_component(/datum/component/musical_instrument)
 	instrument?.open_window(user)
 
-/obj/structure/piano/attackby(obj/item/O, mob/user)
-	if(iswrench(O))
+/obj/structure/piano/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(anchored)
-			playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-			to_chat(usr, SPAN_INFO("You begin to loosen \the [src]'s casters..."))
-			if(do_after(user, 40))
-				user.visible_message( \
-					"[user] loosens \the [src]'s casters.", \
-					"\blue You have loosened \the [src]. Now it can be pulled somewhere else.", \
-					"You hear a ratchet.")
-				src.anchored = FALSE
-		else
-			playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-			to_chat(user, SPAN_INFO("You begin to tighten \the [src] to the floor..."))
-			if(do_after(user, 20))
-				user.visible_message( \
-					"[user] tightens \the [src]'s casters.", \
-					"\blue You have tightened \the [src]'s casters. Now it can be played again.", \
-					"You hear a ratchet.")
-				src.anchored = TRUE
-	else
-		..()
+			if(wrench.do_job(tool, user, src, 4 SECONDS, SPAN_INFO("You begin to loosen \the [src]'s casters...")) && anchored)
+				user.visible_message(
+					"[user] loosens \the [src]'s casters.",
+					"\blue You have loosened \the [src]. Now it can be pulled somewhere else.",
+					"You hear a ratchet."
+				)
+				anchored = FALSE
+			return TRUE
+
+		if(wrench.do_job(tool, user, src, 2 SECONDS, SPAN_INFO("You begin to tighten \the [src] to the floor...")) && !anchored)
+			user.visible_message(
+				"[user] tightens \the [src]'s casters.",
+				"\blue You have tightened \the [src]'s casters. Now it can be played again.",
+				"You hear a ratchet."
+			)
+			anchored = TRUE
+		return TRUE
+
+	return ..()
 
 /*
  * Piano Component

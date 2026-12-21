@@ -25,13 +25,14 @@
 			I.forceMove(src)
 	update_icon()
 
-/obj/structure/bookcase/attackby(obj/O, mob/user)
-	if(istype(O, /obj/item/book))
+/obj/structure/bookcase/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/book))
 		user.drop_item()
-		O.forceMove(src)
+		I.forceMove(src)
 		update_icon()
-	else
-		..()
+		return TRUE
+
+	return ..()
 
 /obj/structure/bookcase/attack_hand(mob/user)
 	if(length(contents))
@@ -150,90 +151,95 @@
 	else
 		to_chat(user, "This book is completely blank!")
 
-/obj/item/book/attackby(obj/item/W, mob/user)
+/obj/item/book/attack_tool(obj/item/tool, mob/user)
+	if(iswirecutter(tool) && !carved)
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(tool, user, src, 3 SECONDS, SPAN_NOTICE("You begin to carve out [title].")) && !carved)
+			carve_out(user)
+		return TRUE
+
+	return ..()
+
+/obj/item/book/attack_by(obj/item/I, mob/user)
 	if(carved)
-		if(!store)
-			if(W.w_class < 3)
-				user.drop_item()
-				W.forceMove(src)
-				store = W
-				to_chat(user, SPAN_NOTICE("You put [W] in [title]."))
-				return
-			else
-				to_chat(user, SPAN_NOTICE("[W] won't fit in [title]."))
-				return
-		else
+		if(I.storage?.use_to_pickup || isrobot(user)) // Cyborgs can't let go of their modules.
+			return ..()
+		if(isnotnull(store))
 			to_chat(user, SPAN_NOTICE("There's already something in [title]!"))
-			return
-	if(istype(W, /obj/item/pen))
+		else if(I.w_class < 3)
+			user.drop_item()
+			I.forceMove(src)
+			store = I
+			to_chat(user, SPAN_NOTICE("You put [I] in [title]."))
+		else
+			to_chat(user, SPAN_NOTICE("[I] won't fit in [title]."))
+		return TRUE
+
+	if(istype(I, /obj/item/pen))
 		if(unique)
 			to_chat(user, "These pages don't seem to take the ink well. Looks like you can't modify it.")
-			return
+			return TRUE
 		var/choice = input(user, "What would you like to change?") in list("Title", "Contents", "Author", "Cancel")
 		switch(choice)
 			if("Title")
-				var/newtitle = reject_bad_text(stripped_input(usr, "Write a new title:"))
+				var/newtitle = reject_bad_text(stripped_input(user, "Write a new title:"))
 				if(!newtitle)
-					to_chat(usr, "The title is invalid.")
-					return
+					to_chat(user, "The title is invalid.")
 				else
-					src.name = newtitle
-					src.title = newtitle
+					name = newtitle
+					title = newtitle
 			if("Contents")
-				var/content = strip_html(input(usr, "Write your book's contents (HTML NOT allowed):"), 8192)
+				var/content = strip_html(input(user, "Write your book's contents (HTML NOT allowed):"), 8192)
 				if(!content)
-					to_chat(usr, "The content is invalid.")
-					return
+					to_chat(user, "The content is invalid.")
 				else
-					src.dat += content
+					dat += content
 			if("Author")
-				var/newauthor = stripped_input(usr, "Write the author's name:")
+				var/newauthor = stripped_input(user, "Write the author's name:")
 				if(!newauthor)
-					to_chat(usr, "The name is invalid.")
-					return
+					to_chat(user, "The name is invalid.")
 				else
-					src.author = newauthor
-			else
-				return
-	else if(istype(W, /obj/item/barcodescanner))
-		var/obj/item/barcodescanner/scanner = W
-		if(!scanner.computer)
-			to_chat(user, "[W]'s screen flashes: 'No associated computer found!'")
-		else
-			switch(scanner.mode)
-				if(0)
-					scanner.book = src
-					to_chat(user, "[W]'s screen flashes: 'Book stored in buffer.'")
-				if(1)
-					scanner.book = src
-					scanner.computer.buffer_book = src.name
-					to_chat(user, "[W]'s screen flashes: 'Book stored in buffer. Book title stored in associated computer buffer.'")
-				if(2)
-					scanner.book = src
-					for(var/datum/borrowbook/b in scanner.computer.checkouts)
-						if(b.bookname == src.name)
-							scanner.computer.checkouts.Remove(b)
-							to_chat(user, "[W]'s screen flashes: 'Book stored in buffer. Book has been checked in.'")
-							return
-					to_chat(user, "[W]'s screen flashes: 'Book stored in buffer. No active check-out record found for current title.'")
-				if(3)
-					scanner.book = src
-					for(var/obj/item/book in scanner.computer.inventory)
-						if(book == src)
-							to_chat(user, "[W]'s screen flashes: 'Book stored in buffer. Title already present in inventory, aborting to avoid duplicate entry.'")
-							return
-					scanner.computer.inventory.Add(src)
-					to_chat(user, "[W]'s screen flashes: 'Book stored in buffer. Title added to general inventory.'")
-	else if(istype(W, /obj/item/kitchenknife) || iswirecutter(W))
-		if(carved)
-			return
+					author = newauthor
+		return TRUE
+
+	if(istype(I, /obj/item/barcodescanner))
+		var/obj/item/barcodescanner/scanner = I
+		if(isnull(scanner.computer))
+			to_chat(user, "[I]'s screen flashes: 'No associated computer found!'")
+			return TRUE
+		scanner.book = src
+		switch(scanner.mode)
+			if(0)
+				to_chat(user, "[I]'s screen flashes: 'Book stored in buffer.'")
+			if(1)
+				scanner.computer.buffer_book = name
+				to_chat(user, "[I]'s screen flashes: 'Book stored in buffer. Book title stored in associated computer buffer.'")
+			if(2)
+				for(var/datum/borrowbook/b in scanner.computer.checkouts)
+					if(b.bookname == name)
+						scanner.computer.checkouts.Remove(b)
+						to_chat(user, "[I]'s screen flashes: 'Book stored in buffer. Book has been checked in.'")
+						return TRUE
+				to_chat(user, "[I]'s screen flashes: 'Book stored in buffer. No active check-out record found for current title.'")
+			if(3)
+				if(src in scanner.computer.inventory)
+					to_chat(user, "[I]'s screen flashes: 'Book stored in buffer. Title already present in inventory, aborting to avoid duplicate entry.'")
+					return TRUE
+				scanner.computer.inventory.Add(src)
+				to_chat(user, "[I]'s screen flashes: 'Book stored in buffer. Title added to general inventory.'")
+		return TRUE
+
+	if(istype(I, /obj/item/kitchenknife))
 		to_chat(user, SPAN_NOTICE("You begin to carve out [title]."))
-		if(do_after(user, 30))
-			to_chat(user, SPAN_NOTICE("You carve out the pages from [title]! You didn't want to read it anyway."))
-			carved = TRUE
-			return
-	else
-		..()
+		if(do_after(user, 3 SECONDS, src, bar_over_user = TRUE) && !GC_DESTROYED(src) && !carved)
+			carve_out(user)
+		return TRUE
+
+	return ..()
+
+/obj/item/book/proc/carve_out(mob/user)
+	to_chat(user, SPAN_NOTICE("You carve out the pages from [title]! You didn't want to read it anyway."))
+	carved = TRUE
 
 
 /*

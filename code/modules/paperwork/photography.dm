@@ -32,13 +32,15 @@
 /obj/item/photo/attack_self(mob/user)
 	examine(user)
 
-/obj/item/photo/attackby(obj/item/P, mob/user)
-	if(istype(P, /obj/item/pen) || istype(P, /obj/item/toy/crayon))
+/obj/item/photo/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/pen) || istype(I, /obj/item/toy/crayon))
 		var/txt = sanitize(input(user, "What would you like to write on the back?", "Photo Writing", null) as text)
 		txt = copytext(txt, 1, 128)
 		if(loc == user && user.stat == CONSCIOUS)
 			scribble = txt
-	..()
+		return TRUE
+
+	return ..()
 
 /obj/item/photo/get_examine_text(mob/user)
 	. = ..()
@@ -134,17 +136,18 @@
 	to_chat(user, SPAN_INFO("You switch the camera [on ? "on" : "off"]."))
 	return
 
-/obj/item/camera/attackby(obj/item/I, mob/user)
-	if(istype(I, /obj/item/camera_film))
+/obj/item/camera/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/camera_film) && !isrobot(user)) // Cyborgs can't let go of their modules.
 		if(pictures_left)
 			to_chat(user, SPAN_NOTICE("[src] still has some film in it!"))
-			return
+			return TRUE
 		to_chat(user, SPAN_NOTICE("You insert [I] into [src]."))
 		user.drop_item()
 		qdel(I)
 		pictures_left = pictures_max
-		return
-	..()
+		return TRUE
+
+	return ..()
 
 /obj/item/camera/proc/get_icon(turf/the_turf)
 	//Bigger icon base to capture those icons that were shifted to the next tile

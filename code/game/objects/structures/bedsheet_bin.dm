@@ -120,18 +120,28 @@ LINEN BINS
 			icon_state = "linenbin-full"
 #undef STARTING_LINEN_AMOUNT
 
-/obj/structure/bedsheetbin/attackby(obj/item/I, mob/user)
+/obj/structure/bedsheetbin/attack_by(obj/item/I, mob/user)
+	if(isrobot(user)) // They can't let go of their modules.
+		return ..()
+
 	if(istype(I, /obj/item/bedsheet))
 		user.drop_item()
 		I.forceMove(src)
 		sheets.Add(I)
 		amount++
+		update_icon()
 		to_chat(user, SPAN_NOTICE("You put [I] in [src]."))
-	else if(amount && !hidden && I.w_class < 4)	//make sure there's sheets to hide it among, make sure nothing else is hidden in there.
+		return TRUE
+
+	// Makes sure that there are sheets to hide it among, and that nothing else is hidden in there.
+	if(amount && isnull(hidden) && I.w_class < 4)
 		user.drop_item()
 		I.forceMove(src)
 		hidden = I
 		to_chat(user, SPAN_NOTICE("You hide [I] among the sheets."))
+		return TRUE
+
+	return ..()
 
 /obj/structure/bedsheetbin/attack_paw(mob/user)
 	return attack_hand(user)
@@ -151,6 +161,7 @@ LINEN BINS
 		B.forceMove(user.loc)
 		user.put_in_hands(B)
 		to_chat(user, SPAN_NOTICE("You take [B] out of [src]."))
+		update_icon()
 
 		if(hidden)
 			hidden.forceMove(user.loc)

@@ -22,17 +22,21 @@
 		var/obj/item/clothing/under/new_under = new path()
 		clothing_choices.Add(new_under)
 
-/obj/item/clothing/under/chameleon/attackby(obj/item/clothing/under/U, mob/user)
-	..()
-	if(istype(U, /obj/item/clothing/under/chameleon))
+/obj/item/clothing/under/chameleon/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/clothing/under/chameleon))
 		to_chat(user, SPAN_WARNING("Nothing happens."))
-		return
-	if(istype(U, /obj/item/clothing/under))
-		if(src.clothing_choices.Find(U))
-			to_chat(user, SPAN_WARNING("Pattern is already recognised by the suit."))
-			return
-		src.clothing_choices += U
+		return TRUE
+
+	if(istype(I, /obj/item/clothing/under))
+		for_no_type_check(var/obj/item/clothing/under/choice, clothing_choices)
+			if(choice.type == I.type)
+				to_chat(user, SPAN_WARNING("Pattern is already recognised by the suit."))
+				return TRUE
+		clothing_choices.Add(new I.type())
 		to_chat(user, SPAN_WARNING("Pattern absorbed by the suit."))
+		return TRUE
+
+	return ..()
 
 /obj/item/clothing/under/chameleon/emp_act(severity)
 	name = "psychedelic"

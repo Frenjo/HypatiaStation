@@ -133,25 +133,29 @@ FLOOR SAFES
 		var/obj/item/P = locate(href_list["retrieve"]) in src
 		if(open)
 			if(P && in_range(src, user))
+				space -= P.w_class
 				user.put_in_hands(P)
 				updateUsrDialog()
 
-/obj/structure/safe/attackby(obj/item/I, mob/user)
+/obj/structure/safe/attack_by(obj/item/I, mob/user)
 	if(open)
+		if(isrobot(user)) // They can't let go of their modules.
+			return ..()
 		if(I.w_class + space <= maxspace)
 			space += I.w_class
 			user.drop_item()
 			I.forceMove(src)
 			to_chat(user, SPAN_NOTICE("You put [I] in [src]."))
 			updateUsrDialog()
-			return
 		else
 			to_chat(user, SPAN_NOTICE("[I] won't fit in [src]."))
-			return
-	else
-		if(istype(I, /obj/item/clothing/tie/stethoscope))
-			to_chat(user, "Hold [I] in one of your hands while you manipulate the dial.")
-			return
+		return TRUE
+
+	if(istype(I, /obj/item/clothing/tie/stethoscope))
+		to_chat(user, "Hold [I] in one of your hands while you manipulate the dial.")
+		return TRUE
+
+	return ..()
 
 /obj/structure/safe/blob_act()
 	return

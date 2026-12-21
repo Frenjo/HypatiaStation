@@ -1,10 +1,3 @@
-/obj/item/reagent_holder/food/snacks/breadslice/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/shard) || istype(W, /obj/item/reagent_holder/food/snacks))
-		var/obj/item/reagent_holder/food/snacks/csandwich/S = new /obj/item/reagent_holder/food/snacks/csandwich(GET_TURF(src))
-		W.handle_attack(S, user)
-		qdel(src)
-	..()
-
 /obj/item/reagent_holder/food/snacks/csandwich
 	name = "sandwich"
 	desc = "The best thing since sliced bread."
@@ -14,31 +7,29 @@
 
 	var/list/obj/item/ingredients = list()
 
-/obj/item/reagent_holder/food/snacks/csandwich/attackby(obj/item/W, mob/user)
+/obj/item/reagent_holder/food/snacks/csandwich/attack_by(obj/item/I, mob/user)
+	var/is_shard = istype(I, /obj/item/shard)
+	if(!is_shard && !istype(I, /obj/item/reagent_holder/food/snacks))
+		return ..()
+
 	var/sandwich_limit = 4
 	for_no_type_check(var/obj/item/O, ingredients)
 		if(istype(O, /obj/item/reagent_holder/food/snacks/breadslice))
 			sandwich_limit += 4
-
 	if(length(contents) > sandwich_limit)
 		to_chat(user, SPAN_WARNING("If you put anything else on \the [src] it's going to collapse."))
-		return
-	else if(istype(W, /obj/item/shard))
-		to_chat(user, SPAN_INFO("You hide [W] in \the [src]."))
-		user.drop_item()
-		W.forceMove(src)
-		update()
-		return
-	else if(istype(W, /obj/item/reagent_holder/food/snacks))
-		to_chat(user, SPAN_INFO("You layer [W] over \the [src]."))
-		var/obj/item/reagent_holder/F = W
-		F.reagents.trans_to(src, F.reagents.total_volume)
-		user.drop_item()
-		W.forceMove(src)
-		ingredients += W
-		update()
-		return
-	..()
+		return TRUE
+
+	if(is_shard)
+		to_chat(user, SPAN_INFO("You hide [I] in \the [src]."))
+	else
+		to_chat(user, SPAN_INFO("You layer [I] over \the [src]."))
+		I.reagents.trans_to(src, I.reagents.total_volume)
+		ingredients += I
+	user.drop_item()
+	I.forceMove(src)
+	update()
+	return TRUE
 
 /obj/item/reagent_holder/food/snacks/csandwich/proc/update()
 	var/fullname = "" //We need to build this from the contents of the var.

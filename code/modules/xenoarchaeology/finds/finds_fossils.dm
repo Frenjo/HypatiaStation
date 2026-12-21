@@ -64,39 +64,43 @@
 	if(bstate)
 		. += SPAN_INFO("Its plaque can be written on with a pen.")
 
-/obj/structure/skeleton/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/fossil/bone))
-		if(!bstate)
-			bnum++
-			contents.Add(new/obj/item/fossil/bone)
-			qdel(W)
-			if(bnum == breq)
-				usr = user
-				icon_state = "skel"
-				bstate = 1
-				density = TRUE
-				name = "alien skeleton display"
-				if(contents.Find(/obj/item/fossil/skull/horned))
-					desc = "A creature made of [length(contents) - 1] assorted bones and a horned skull. The plaque reads \'[plaque_contents]\'."
-				else
-					desc = "A creature made of [length(contents) - 1] assorted bones and a skull. The plaque reads \'[plaque_contents]\'."
-			else
-				desc = "Incomplete skeleton, looks like it could use [breq - bnum] more bones."
-				to_chat(user, "Looks like it could use [breq - bnum] more bones.")
+/obj/structure/skeleton/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/fossil/bone) && !bstate)
+		bnum++
+		contents.Add(new /obj/item/fossil/bone)
+		qdel(I)
+		if(bnum == breq)
+			icon_state = "skel"
+			bstate = 1
+			density = TRUE
+			name = "alien skeleton display"
+			update_plaque()
 		else
-			..()
-	else if(bstate && istype(W, /obj/item/pen))
-		plaque_contents = input(user, "What would you like to write on the plaque:", "Skeleton plaque", "")
+			desc = "Incomplete skeleton, looks like it could use [breq - bnum] more bones."
+			to_chat(user, "Looks like it could use [breq - bnum] more bones.")
+		return TRUE
+
+	if(istype(I, /obj/item/pen) && bstate)
+		var/new_plaque = input(user, "What would you like to write on the plaque:", "Skeleton plaque", html_decode(plaque_contents)) as null | text
+		if(isnull(new_plaque) || GC_DESTROYED(src))
+			return TRUE
+		if(user.stat || user.restrained() || user.get_active_hand() != I || !in_range(src, user))
+			return TRUE
+
+		plaque_contents = sanitize(copytext(new_plaque, 1, MAX_MESSAGE_LEN))
 		user.visible_message(
 			"[user] writes something on the base of [src].",
 			"You relabel the plaque on the base of [icon2html(src, viewers(src))] [src]."
 		)
-		if(contents.Find(/obj/item/fossil/skull/horned))
-			desc = "A creature made of [length(contents) - 1] assorted bones and a horned skull. The plaque reads \'[plaque_contents]\'."
-		else
-			desc = "A creature made of [length(contents) - 1] assorted bones and a skull. The plaque reads \'[plaque_contents]\'."
-	else
-		..()
+		update_plaque()
+		return TRUE
+
+	return ..()
+
+// Updates the description of a finished skeleton.
+/obj/structure/skeleton/proc/update_plaque()
+	var/skull = (locate(/obj/item/fossil/skull/horned) in src) ? "horned skull" : "skull"
+	desc = "A creature made of [length(contents) - 1] assorted bones and a [skull]. The plaque reads \'[plaque_contents]\'."
 
 //shells and plants do not make skeletons
 /obj/item/fossil/shell

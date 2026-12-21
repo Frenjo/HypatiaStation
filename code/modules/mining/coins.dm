@@ -76,35 +76,26 @@
 	icon_state = "mythril"
 	material = /decl/material/mythril
 
-/obj/item/coin/attackby(obj/item/W, mob/user)
-	if(iscable(W))
-		var/obj/item/stack/cable_coil/CC = W
+/obj/item/coin/attack_tool(obj/item/tool, mob/user)
+	if(iscable(tool))
 		if(string_attached)
 			to_chat(user, SPAN_INFO("There is already a string attached to this coin."))
-			return
+			return TRUE
+		var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(cable.do_job(tool, user, src, message = SPAN_INFO("You attach a string to the coin."), amount = 1) && !string_attached && cable.use_up(tool, 1))
+			add_overlay("coin_string_overlay")
+			string_attached = TRUE
+		return TRUE
 
-		if(CC.amount <= 0)
-			to_chat(user, SPAN_INFO("This cable coil appears to be empty."))
-			qdel(CC)
-			return
+	if(iswirecutter(tool) && string_attached)
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(tool, user, src, message = SPAN_INFO("You detach the string from the coin.")))
+			new /obj/item/stack/cable_coil(user.loc, 1)
+			cut_overlays()
+			string_attached = FALSE
+		return TRUE
 
-		add_overlay("coin_string_overlay")
-		string_attached = TRUE
-		to_chat(user, SPAN_INFO("You attach a string to the coin."))
-		CC.use(1)
-
-	else if(iswirecutter(W))
-		if(!string_attached)
-			..()
-			return
-
-		var/obj/item/stack/cable_coil/CC = new/obj/item/stack/cable_coil(user.loc)
-		CC.amount = 1
-		CC.update_icon()
-		overlays = list()
-		string_attached = FALSE
-		to_chat(user, SPAN_INFO("You detach the string from the coin."))
-	else ..()
+	return ..()
 
 /obj/item/coin/attack_self(mob/user)
 	var/result = rand(1, sides)

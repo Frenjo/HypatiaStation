@@ -43,22 +43,26 @@
 		src.update_icon()
 	return
 
-/obj/item/toy/balloon/attackby(obj/item/O, mob/user)
-	if(istype(O, /obj/item/reagent_holder/glass))
-		if(O.reagents)
-			if(O.reagents.total_volume < 1)
-				to_chat(user, "The [O] is empty.")
-			else if(O.reagents.total_volume >= 1)
-				if(O.reagents.has_reagent(/datum/reagent/toxin/acid/polyacid, 1))
-					to_chat(user, "The acid chews through the balloon!")
-					O.reagents.reaction(user)
-					qdel(src)
-				else
-					src.desc = "A translucent balloon with some form of liquid sloshing around in it."
-					to_chat(user, SPAN_INFO("You fill the balloon with the contents of [O]."))
-					O.reagents.trans_to(src, 10)
-	src.update_icon()
-	return
+/obj/item/toy/balloon/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/reagent_holder/glass))
+		return ..()
+
+	if(isnull(I.reagents))
+		return TRUE
+	if(I.reagents.total_volume < 1)
+		to_chat(user, "\The [I] is empty.")
+		return TRUE
+	if(I.reagents.has_reagent(/datum/reagent/toxin/acid/polyacid, 1))
+		to_chat(user, "The acid chews through the balloon!")
+		I.reagents.reaction(user)
+		qdel(src)
+		return TRUE
+
+	desc = "A translucent balloon with some form of liquid sloshing around in it."
+	to_chat(user, SPAN_INFO("You fill the balloon with the contents of [I]."))
+	I.reagents.trans_to(src, 10)
+	update_icon()
+	return TRUE
 
 /obj/item/toy/balloon/throw_impact(atom/hit_atom)
 	if(src.reagents.total_volume >= 1)

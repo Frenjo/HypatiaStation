@@ -169,42 +169,44 @@ GLOBAL_GLOBL_LIST_INIT(breach_burn_descriptors, list(
 	return damage
 
 //Handles repairs (and also upgrades).
-/obj/item/clothing/suit/space/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/stack/sheet/plastic) || istype(W, /obj/item/stack/sheet/steel))
-		if(isliving(src.loc))
-			to_chat(user, SPAN_WARNING("How do you intend to patch a hardsuit while someone is wearing it?"))
-			return
+/obj/item/clothing/suit/space/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool))
+		if(!can_repair(user))
+			return TRUE
+		if(!damage || !brute_damage)
+			to_chat(user, "There is no structural damage on \the [src] to repair.")
+			return TRUE
 
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, amount = 5) && welder.use_up(tool, 5))
+			repair_breaches(BRUTE, 3, user)
+		return TRUE
+
+	return ..()
+
+/obj/item/clothing/suit/space/attack_by(obj/item/I, mob/user)
+	var/is_plastic = istype(I, /obj/item/stack/sheet/plastic)
+	if(is_plastic || istype(I, /obj/item/stack/sheet/steel))
+		if(!can_repair(user))
+			return TRUE
 		if(!damage || !burn_damage)
 			to_chat(user, "There is no surface damage on \the [src] to repair.")
-			return
+			return TRUE
 
-		var/obj/item/stack/sheet/P = W
-		if(P.amount < 3)
-			P.use(P.amount)
-			repair_breaches(BURN, (istype(P, /obj/item/stack/sheet/plastic) ? P.amount : (P.amount * 2)), user)
-		else
-			P.use(3)
-			repair_breaches(BURN, (istype(P, /obj/item/stack/sheet/plastic) ? 3 : 5), user)
-		return
+		var/obj/item/stack/sheet/sheets = I
+		var/amount_used = min(sheets.amount, 3)
+		if(sheets.use(amount_used))
+			repair_breaches(BURN, is_plastic ? amount_used : min(amount_used * 2, 5), user)
+		return TRUE
 
-	else if(iswelder(W))
-		if(isliving(src.loc))
-			to_chat(user, SPAN_WARNING("How do you intend to patch a hardsuit while someone is wearing it?"))
-			return
+	return ..()
 
-		if(!damage || ! brute_damage)
-			to_chat(user, "There is no structural damage on \the [src] to repair.")
-			return
-
-		var/obj/item/welding_torch/WT = W
-		if(!WT.remove_fuel(5))
-			to_chat(user, SPAN_WARNING("You need more welding fuel to repair this suit."))
-			return
-
-		repair_breaches(BRUTE, 3, user)
-		return
-	..()
+// Returns TRUE if nobody is wearing this, otherwise tells the user that they can't repair it.
+/obj/item/clothing/suit/space/proc/can_repair(mob/user)
+	if(isliving(loc))
+		to_chat(user, SPAN_WARNING("How do you intend to patch a hardsuit while someone is wearing it?"))
+		return FALSE
+	return TRUE
 
 /obj/item/clothing/suit/space/get_examine_text()
 	. = ..()

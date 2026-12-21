@@ -139,25 +139,28 @@
 	..()
 	return
 
-/obj/item/assembly_holder/attackby(obj/item/W, mob/user)
-	if(isscrewdriver(W))
-		if(!a_left || !a_right)
+/obj/item/assembly_holder/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
+		if(isnull(a_left) || isnull(a_right))
 			to_chat(user, SPAN_WARNING("BUG:Assembly part missing, please report this!"))
-			return
-		a_left.toggle_secure()
-		a_right.toggle_secure()
-		secured = !secured
-		if(secured)
-			to_chat(user, SPAN_INFO("\The [src] is ready!"))
-		else
-			to_chat(user, SPAN_INFO("\The [src] can now be taken apart!"))
-		update_icon()
-		return
-	else if(W.IsSpecialAssembly())
-		attach_special(W, user)
-	else
-		..()
-	return
+			return TRUE
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src))
+			a_left.toggle_secure()
+			a_right.toggle_secure()
+			secured = !secured
+			to_chat(user, SPAN_INFO("\The [src] [secured ? "is ready" : "can now be taken apart"]!"))
+			update_icon()
+		return TRUE
+
+	return ..()
+
+/obj/item/assembly_holder/attack_by(obj/item/I, mob/user)
+	if(I.IsSpecialAssembly())
+		attach_special(I, user)
+		return TRUE
+
+	return ..()
 
 /obj/item/assembly_holder/attack_self(mob/user)
 	src.add_fingerprint(user)

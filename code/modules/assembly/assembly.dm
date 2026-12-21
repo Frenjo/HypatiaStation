@@ -93,20 +93,23 @@
 		return TRUE
 	return FALSE
 
-/obj/item/assembly/attackby(obj/item/W, mob/user)
-	if(isassembly(W))
-		var/obj/item/assembly/A = W
-		if((!A.secured) && (!secured))
-			attach_assembly(A, user)
-			return
-	if(isscrewdriver(W))
-		if(toggle_secure())
-			to_chat(user, SPAN_INFO("\The [src] is ready!"))
-		else
-			to_chat(user, SPAN_INFO("\The [src] can now be attached!"))
-		return
-	..()
-	return
+/obj/item/assembly/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src))
+			to_chat(user, SPAN_INFO("\The [src] [toggle_secure() ? "is ready" : "can now be attached"]!"))
+		return TRUE
+
+	return ..()
+
+/obj/item/assembly/attack_by(obj/item/I, mob/user)
+	if(isassembly(I))
+		var/obj/item/assembly/other = I
+		if(!other.secured && !secured)
+			attach_assembly(other, user)
+			return TRUE
+
+	return ..()
 
 /obj/item/assembly/process()
 	return PROCESS_KILL

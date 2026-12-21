@@ -93,17 +93,16 @@
 		return
 	attack_generic(user, rand(10, 15))
 
-/obj/structure/inflatable/attackby(obj/item/W, mob/user)
-	if(!istype(W))
+/obj/structure/inflatable/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
 		return
 
 	if(can_puncture(W))
 		visible_message(SPAN_DANGER("[user] pierces [src] with [W]!"))
 		deflate(1)
-	if(W.damtype == BRUTE || W.damtype == BURN)
+	else if(W.damtype == BRUTE || W.damtype == BURN)
 		hit(W.force)
-		..()
-	return
 
 /obj/structure/inflatable/proc/hit(damage, sound_effect = 1)
 	health = max(0, health - damage)

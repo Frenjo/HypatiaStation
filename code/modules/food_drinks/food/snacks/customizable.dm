@@ -1,32 +1,25 @@
-/obj/item/reagent_holder/food/snacks/breadslice/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/shard) || istype(W, /obj/item/reagent_holder/food/snacks))
-		var/obj/item/reagent_holder/food/snacks/customizable/S = new /obj/item/reagent_holder/food/snacks/customizable(GET_TURF(user))
-		W.handle_attack(S, user)
-		qdel(src)
+/obj/item/reagent_holder/food/snacks/breadslice/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/shard) || istype(I, /obj/item/reagent_holder/food/snacks))
+		start_custom_food(/obj/item/reagent_holder/food/snacks/customizable, I, user)
+		return TRUE
+
+	return ..()
 
 
-/obj/item/reagent_holder/food/snacks/bun/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/shard) || istype(W, /obj/item/reagent_holder/food/snacks))
-		var/obj/item/reagent_holder/food/snacks/customizable/burger/S = new /obj/item/reagent_holder/food/snacks/customizable/burger(GET_TURF(user))
-		W.handle_attack(S, user)
-		qdel(src)
-	..()
+/obj/item/reagent_holder/food/snacks/sliceable/flatdough/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/shard) || istype(I, /obj/item/reagent_holder/food/snacks))
+		start_custom_food(/obj/item/reagent_holder/food/snacks/customizable/pizza, I, user)
+		return TRUE
+
+	return ..()
 
 
-/obj/item/reagent_holder/food/snacks/sliceable/flatdough/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/shard) || istype(W, /obj/item/reagent_holder/food/snacks))
-		var/obj/item/reagent_holder/food/snacks/customizable/pizza/S = new /obj/item/reagent_holder/food/snacks/customizable/pizza(GET_TURF(user))
-		W.handle_attack(S, user)
-		qdel(src)
-	..()
+/obj/item/reagent_holder/food/snacks/boiledspagetti/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/shard) || istype(I, /obj/item/reagent_holder/food/snacks))
+		start_custom_food(/obj/item/reagent_holder/food/snacks/customizable/pasta, I, user)
+		return TRUE
 
-
-/obj/item/reagent_holder/food/snacks/boiledspagetti/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/shard) || istype(W, /obj/item/reagent_holder/food/snacks))
-		var/obj/item/reagent_holder/food/snacks/customizable/pasta/S = new /obj/item/reagent_holder/food/snacks/customizable/pasta(GET_TURF(user))
-		W.handle_attack(S, user)
-		qdel(src)
-
+	return ..()
 
 /obj/item/trash/bowl
 	name = "bowl"
@@ -34,12 +27,14 @@
 	icon = 'icons/obj/items/food.dmi'
 	icon_state = "soup"
 
-/obj/item/trash/bowl/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/shard) || istype(W, /obj/item/reagent_holder/food/snacks))
-		var/obj/item/reagent_holder/food/snacks/customizable/soup/S = new /obj/item/reagent_holder/food/snacks/customizable/soup(GET_TURF(user))
-		W.handle_attack(S, user)
+/obj/item/trash/bowl/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/shard) || istype(I, /obj/item/reagent_holder/food/snacks))
+		var/obj/item/reagent_holder/food/snacks/customizable/soup/soup = new /obj/item/reagent_holder/food/snacks/customizable/soup(GET_TURF(user))
+		I.handle_attack(soup, user)
 		qdel(src)
-	..()
+		return TRUE
+
+	return ..()
 
 
 /obj/item/reagent_holder/food/snacks/customizable
@@ -57,31 +52,29 @@
 
 	var/list/obj/item/ingredients = list()
 
-/obj/item/reagent_holder/food/snacks/customizable/attackby(obj/item/W, mob/user)
+/obj/item/reagent_holder/food/snacks/customizable/attack_by(obj/item/I, mob/user)
+	var/is_shard = istype(I, /obj/item/shard)
+	if(!is_shard && !istype(I, /obj/item/reagent_holder/food/snacks))
+		return ..()
+
 	var/sandwich_limit = 4
 	for_no_type_check(var/obj/item/O, ingredients)
 		if(istype(O, /obj/item/reagent_holder/food/snacks/breadslice))
 			sandwich_limit += 4
-
 	if(length(contents) > sandwich_limit)
 		to_chat(user, SPAN_WARNING("If you put anything else on [src] it's going to collapse. Try adding some more bread slices."))
-		return
-	else if(istype(W, /obj/item/shard))
-		to_chat(user, SPAN_NOTICE("You hide [W] in [src]."))
-		user.drop_item()
-		W.forceMove(src)
-		update()
-		return
-	else if(istype(W, /obj/item/reagent_holder/food/snacks))
-		to_chat(user, SPAN_NOTICE("You add [W] to [src]."))
-		var/obj/item/reagent_holder/F = W
-		F.reagents.trans_to(src, F.reagents.total_volume)
-		user.drop_item()
-		W.forceMove(src)
-		ingredients += W
-		update()
-		return
-	..()
+		return TRUE
+
+	if(is_shard)
+		to_chat(user, SPAN_NOTICE("You hide [I] in [src]."))
+	else
+		to_chat(user, SPAN_NOTICE("You add [I] to [src]."))
+		I.reagents.trans_to(src, I.reagents.total_volume)
+		ingredients += I
+	user.drop_item()
+	I.forceMove(src)
+	update()
+	return TRUE
 
 /obj/item/reagent_holder/food/snacks/customizable/proc/update()
 	var/fullname = "" //We need to build this from the contents of the var.
@@ -123,6 +116,8 @@
 
 /obj/item/reagent_holder/food/snacks/customizable/get_examine_text()
 	. = ..()
+	if(!length(ingredients)) // There might only be a shard.
+		return
 	var/whatsinside = pick(ingredients)
 	. += SPAN_INFO("You think you can see <em>[whatsinside]</em> in there.")
 

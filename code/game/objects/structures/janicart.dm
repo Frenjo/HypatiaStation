@@ -32,61 +32,60 @@
 	. += SPAN_INFO("It contains <em>[reagents.total_volume]</em> unit\s of liquid!")
 	//everything else is visible, so doesn't need to be mentioned
 
-/obj/structure/janitorialcart/attackby(obj/item/I, mob/user)
-	if(istype(I, /obj/item/bag/trash) && isnull(mybag))
-		user.drop_item()
-		mybag = I
-		I.forceMove(src)
-		update_icon()
-		updateUsrDialog()
-		to_chat(user, SPAN_NOTICE("You put [I] into [src]."))
+/obj/structure/janitorialcart/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/mop) && I.reagents.total_volume < I.reagents.maximum_volume) // If it's not completely soaked then we assume they want to wet it, otherwise store it.
+		if(reagents.total_volume >= 1)
+			reagents.trans_to(I, 5)
+			to_chat(user, SPAN_NOTICE("You wet [I] in [src]."))
+			playsound(loc, 'sound/effects/slosh.ogg', 25, 1)
+			return TRUE
+		to_chat(user, SPAN_WARNING("[src] is out of water!"))
 
-	else if(istype(I, /obj/item/mop))
-		if(I.reagents.total_volume < I.reagents.maximum_volume)	//if it's not completely soaked we assume they want to wet it, otherwise store it
-			if(reagents.total_volume < 1)
-				to_chat(user, SPAN_WARNING("[src] is out of water!"))
-			else
-				reagents.trans_to(I, 5)
-				to_chat(user, SPAN_NOTICE("You wet [I] in [src]."))
-				playsound(loc, 'sound/effects/slosh.ogg', 25, 1)
-				return
+	if(isrobot(user)) // They can't let go of their modules.
+		return ..()
+
+	if(istype(I, /obj/item/mop))
 		if(isnull(mymop))
-			user.drop_item()
 			mymop = I
-			I.forceMove(src)
-			update_icon()
-			updateUsrDialog()
-			to_chat(user, SPAN_NOTICE("You put [I] into [src]."))
+			store_item(I, user)
+		return TRUE
 
-	else if(istype(I, /obj/item/reagent_holder/spray) && isnull(myspray))
-		user.drop_item()
+	if(istype(I, /obj/item/bag/trash) && isnull(mybag))
+		mybag = I
+		store_item(I, user)
+		return TRUE
+
+	if(istype(I, /obj/item/reagent_holder/spray) && isnull(myspray))
 		myspray = I
-		I.forceMove(src)
-		update_icon()
-		updateUsrDialog()
-		to_chat(user, SPAN_NOTICE("You put [I] into [src]."))
+		store_item(I, user)
+		return TRUE
 
-	else if(istype(I, /obj/item/lightreplacer) && isnull(myreplacer))
-		user.drop_item()
+	if(istype(I, /obj/item/lightreplacer) && isnull(myreplacer))
 		myreplacer = I
-		I.forceMove(src)
-		update_icon()
-		updateUsrDialog()
-		to_chat(user, SPAN_NOTICE("You put [I] into [src]."))
+		store_item(I, user)
+		return TRUE
 
-	else if(istype(I, /obj/item/caution))
+	if(istype(I, /obj/item/caution))
 		if(signs < 4)
-			user.drop_item()
-			I.forceMove(src)
 			signs++
-			update_icon()
-			updateUsrDialog()
-			to_chat(user, SPAN_NOTICE("You put [I] into [src]."))
+			store_item(I, user)
 		else
 			to_chat(user, SPAN_NOTICE("[src] can't hold any more signs."))
+		return TRUE
 
-	else if(isnotnull(mybag))
+	if(isnotnull(mybag)) // Anything else is put in the trash bag, if it fits.
 		I.handle_attack(mybag, user)
+		return I.loc == mybag || I.would_hit(user)
+
+	return ..()
+
+// Moves something from the user's hand onto the cart.
+/obj/structure/janitorialcart/proc/store_item(obj/item/I, mob/user)
+	user.drop_item()
+	I.forceMove(src)
+	update_icon()
+	updateUsrDialog()
+	to_chat(user, SPAN_NOTICE("You put [I] into [src]."))
 
 /obj/structure/janitorialcart/attack_hand(mob/user)
 	user.set_machine(src)
@@ -177,6 +176,8 @@
 	anchored = TRUE
 	density = TRUE
 	atom_flags = ATOM_FLAG_OPEN_CONTAINER
+	dismantle_path = null
+	can_attach_shock_kit = FALSE
 
 	//copypaste sorry
 	var/amount_per_transfer_from_this = 5 //shit I dunno, adding this so syringes stop runtime erroring. --NeoFite
@@ -194,7 +195,7 @@
 	if(isnotnull(mybag))
 		. += SPAN_INFO("\A [mybag] is hanging on the [callme].")
 
-/obj/structure/stool/bed/chair/janicart/attackby(obj/item/I, mob/user)
+/obj/structure/stool/bed/chair/janicart/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/mop))
 		if(reagents.total_volume > 1)
 			reagents.trans_to(I, 2)
@@ -202,13 +203,23 @@
 			playsound(loc, 'sound/effects/slosh.ogg', 25, 1)
 		else
 			to_chat(user, SPAN_NOTICE("This [callme] is out of water!"))
-	else if(istype(I, /obj/item/key))
+		return TRUE
+
+	if(istype(I, /obj/item/key))
 		to_chat(user, "Hold [I] in one of your hands while you drive this [callme].")
-	else if(istype(I, /obj/item/bag/trash))
+		return TRUE
+
+	if(istype(I, /obj/item/bag/trash))
+		if(isnotnull(mybag))
+			to_chat(user, SPAN_WARNING("There's already a trashbag on the [callme]."))
+			return TRUE
 		to_chat(user, SPAN_NOTICE("You hook the trashbag onto the [callme]."))
 		user.drop_item()
 		I.forceMove(src)
 		mybag = I
+		return TRUE
+
+	return ..()
 
 /obj/structure/stool/bed/chair/janicart/attack_hand(mob/user)
 	if(isnotnull(mybag))
@@ -263,7 +274,7 @@
 	else
 		layer = OBJ_LAYER
 
-	if(buckled_mob?.loc != loc)
+	if(isnotnull(buckled_mob) && buckled_mob.loc != loc)
 		buckled_mob.buckled = null //Temporary, so Move() succeeds.
 		buckled_mob.buckled = src //Restoring
 

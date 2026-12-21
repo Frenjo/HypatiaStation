@@ -71,11 +71,11 @@
 	return
 
 
-/obj/structure/displaycase/attackby(obj/item/W, mob/user)
-	src.health -= W.force
-	src.healthcheck()
-	..()
-	return
+/obj/structure/displaycase/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(.)
+		health -= W.force
+		healthcheck()
 
 /obj/structure/displaycase/attack_paw(mob/user)
 	return src.attack_hand(user)

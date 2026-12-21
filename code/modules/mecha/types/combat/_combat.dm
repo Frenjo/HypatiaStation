@@ -111,11 +111,11 @@
 	else
 		if(damtype == BRUTE)
 			for(var/target_type in destroyable_obj)
-				if(istype(target, target_type) && hascall(target, "attackby"))
+				if(istype(target, target_type))
 					occupant_message(SPAN_DANGER("You hit [target]."))
 					visible_message(SPAN_DANGER("[name] hits [target]!"))
 					if(!istype(target, /turf/closed/wall))
-						target.attackby(src, occupant)
+						target.attack_mecha(src, occupant)
 					else if(prob(5))
 						var/turf/closed/wall/wall = target
 						wall.dismantle_wall(1)

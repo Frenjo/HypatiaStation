@@ -11,10 +11,10 @@
 	slot_flags = SLOT_BACK	//ERROOOOO
 	storage_type = /datum/storage/backpack
 
-/obj/item/backpack/attackby(obj/item/W, mob/user)
+/obj/item/backpack/attack_by(obj/item/I, mob/user)
 	if(isnotnull(storage?.use_sound))
 		playsound(loc, storage.use_sound, 50, 1, -5)
-	..()
+	return ..()
 
 /obj/item/backpack/equipped(mob/user, slot)
 	if(slot == SLOT_ID_BACK && isnotnull(storage?.use_sound))

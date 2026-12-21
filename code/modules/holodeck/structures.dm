@@ -9,6 +9,7 @@
 	anchored = TRUE
 	layer = 2.8
 	throwpass = 1	// You can throw objects over this, despite it's density.
+	parts = null // Holograms don't leave anything behind.
 
 /obj/structure/table/holo/attack_paw(mob/user)
 	return attack_hand(user)
@@ -19,13 +20,12 @@
 /obj/structure/table/holo/attack_hand(mob/user)
 	return // HOLOTABLE DOES NOT GIVE A FUCK
 
-/obj/structure/table/holo/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
+/obj/structure/table/holo/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
 		to_chat(user, "It's a holotable! There are no bolts!")
-		return
+		return TRUE
 
-	if(isrobot(user))
-		return
+	return ..()
 
 // Wooden Table
 /obj/structure/table/holo/wood
@@ -60,11 +60,14 @@
 	desc = "Different from the Middle Ages version."
 	icon = 'icons/obj/structures/tables.dmi'
 	icon_state = "rack"
+	parts = null
 
 /obj/structure/rack/holo/attack_hand(mob/user)
 	return
 
-/obj/structure/rack/holo/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
+/obj/structure/rack/holo/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
 		to_chat(user, "It's a holorack! You can't unwrench it!")
-		return
+		return TRUE
+
+	return ..()

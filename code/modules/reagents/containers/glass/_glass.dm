@@ -141,9 +141,6 @@
 			src.reagents.clear_reagents()
 		return
 
-/obj/item/reagent_holder/glass/attackby(obj/item/W, mob/user)
-	return
-
 /obj/item/reagent_holder/glass/on_labelled(label)
 	label_text = label
 
