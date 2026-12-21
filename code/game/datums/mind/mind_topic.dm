@@ -108,7 +108,7 @@
 				else
 					new_objective = objective
 				var/datum/objective/steal/steal = new_objective
-				if(!steal.select_target())
+				if(!steal.select_target(user))
 					return FALSE
 
 			if("download", "capture", "absorb")

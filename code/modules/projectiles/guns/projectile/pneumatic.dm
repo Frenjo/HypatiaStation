@@ -29,7 +29,7 @@
 	set category = null
 	set name = "Set Valve Pressure"
 
-	var/N = input("Percentage of tank used per shot:", "[src]") as null | anything in possible_pressure_amounts
+	var/N = input(usr, "Percentage of tank used per shot:", "[src]") as null | anything in possible_pressure_amounts
 	if(isnotnull(N))
 		pressure_setting = N
 		to_chat(usr, "You dial the pressure valve to [pressure_setting]%.")

@@ -2224,7 +2224,7 @@
 		if(src.open)
 			return
 
-		var/t = input("Enter what you want to add to the tag:", "Write", null, null) as text
+		var/t = input(user, "Enter what you want to add to the tag:", "Write", null, null) as text
 
 		var/obj/item/pizzabox/boxtotagto = src
 		if(length(boxes))

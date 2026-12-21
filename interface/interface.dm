@@ -4,7 +4,7 @@
 	set desc = "Visit the wiki."
 	set hidden = TRUE
 	if(isnotnull(CONFIG_GET(/decl/configuration_entry/wikiurl)))
-		if(alert("This will open the wiki in your browser. Are you sure?", , "Yes", "No") == "No")
+		if(alert(src, "This will open the wiki in your browser. Are you sure?", , "Yes", "No") == "No")
 			return
 		OPEN_LINK(src, CONFIG_GET(/decl/configuration_entry/wikiurl))
 	else
@@ -16,7 +16,7 @@
 	set desc = "Visit the forum."
 	set hidden = TRUE
 	if(isnotnull(CONFIG_GET(/decl/configuration_entry/forumurl)))
-		if(alert("This will open the forum in your browser. Are you sure?", , "Yes", "No") == "No")
+		if(alert(src, "This will open the forum in your browser. Are you sure?", , "Yes", "No") == "No")
 			return
 		OPEN_LINK(src, CONFIG_GET(/decl/configuration_entry/forumurl))
 	else
@@ -49,7 +49,7 @@
 	set desc = "Donate to the server."
 	set hidden = TRUE
 	if(isnotnull(CONFIG_GET(/decl/configuration_entry/donateurl)))
-		if(alert("This will open the donation URL in your browser. Are you sure?", , "Yes", "No") == "No")
+		if(alert(src, "This will open the donation URL in your browser. Are you sure?", , "Yes", "No") == "No")
 			return
 		OPEN_LINK(src, CONFIG_GET(/decl/configuration_entry/donateurl))
 	else

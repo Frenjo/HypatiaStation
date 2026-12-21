@@ -166,7 +166,7 @@
 			to_chat(user, SPAN_WARNING("Assembly part missing!"))
 			return
 		if(istype(a_left, a_right.type))	//If they are the same type it causes issues due to window code
-			switch(alert("Which side would you like to use?", , "Left", "Right"))
+			switch(alert(user, "Which side would you like to use?", , "Left", "Right"))
 				if("Left")
 					a_left.attack_self(user)
 				if("Right")
@@ -256,7 +256,7 @@
 		if(tmr.timing)
 			to_chat(usr, SPAN_NOTICE("Clock is ticking already."))
 		else
-			var/ntime = input("Enter desired time in seconds", "Time", "5") as num
+			var/ntime = input(usr, "Enter desired time in seconds", "Time", "5") as num
 			if(ntime > 0 && ntime < 1000)
 				tmr.time = ntime
 				name = initial(name) + "([tmr.time] secs)"

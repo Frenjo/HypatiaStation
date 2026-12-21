@@ -110,14 +110,14 @@
 	if (href_list["choice"])
 		switch(href_list["choice"])
 			if ("giv_name")
-				var/nam = input("Person pass is issued to", "Name", name)
+				var/nam = input(usr, "Person pass is issued to", "Name", name)
 				if (nam)
 					giv_name = nam
 			if ("reason")
-				var/reas = input("Reason why pass is issued", "Reason", reason)
+				var/reas = input(usr, "Reason why pass is issued", "Reason", reason)
 				reason = reas
 			if("duration")
-				var/dur = input("Duration (in minutes) during which pass is valid.", "Duration") as num
+				var/dur = input(usr, "Duration (in minutes) during which pass is valid.", "Duration") as num
 				if (dur > 0 && dur < 30)
 					duration = dur
 				else

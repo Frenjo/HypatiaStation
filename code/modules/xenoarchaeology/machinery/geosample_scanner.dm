@@ -69,7 +69,7 @@
 		return TRUE
 
 	if(istype(I, /obj/item/stack/nanopaste))
-		var/choice = alert("What do you want to do with \the [I]?", "Radiometric Scanner", "Scan Item", "Fix Seal Integrity")
+		var/choice = alert(user, "What do you want to do with \the [I]?", "Radiometric Scanner", "Scan Item", "Fix Seal Integrity")
 		if(choice == "Fix Seal Integrity")
 			var/obj/item/stack/nanopaste/N = I
 			var/amount_used = min(N.amount, 10 - scanner_seal_integrity / 10)
@@ -81,7 +81,7 @@
 		return TRUE
 
 	if(istype(I, /obj/item/reagent_holder/glass))
-		var/choice = alert("What do you want to do with \the [I]?", "Radiometric Scanner", "Add Coolant", "Empty Coolant", "Scan Item")
+		var/choice = alert(user, "What do you want to do with \the [I]?", "Radiometric Scanner", "Add Coolant", "Empty Coolant", "Scan Item")
 		switch(choice)
 			if("Add Coolant")
 				var/obj/item/reagent_holder/glass/G = I

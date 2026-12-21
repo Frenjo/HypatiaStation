@@ -406,7 +406,7 @@
 			if(channel_name == "" || channel_name == "\[REDACTED\]" || scanned_user == "Unknown" || check || (scanned_user in existing_authors))
 				screen=7
 			else
-				var/choice = alert("Please confirm Feed channel creation", "Network Channel Handler", "Confirm", "Cancel")
+				var/choice = alert(usr, "Please confirm Feed channel creation", "Network Channel Handler", "Confirm", "Cancel")
 				if(choice == "Confirm")
 					var/datum/feed_channel/newChannel = new /datum/feed_channel
 					newChannel.channel_name = channel_name
@@ -503,14 +503,14 @@
 			if(msg == "" || channel_name == "" || scanned_user == "Unknown")
 				screen = 16
 			else
-				var/choice = alert("Please confirm Wanted Issue [(input_param == 1) ? "creation" : "edit"].", "Network Security Handler", "Confirm", "Cancel")
+				var/choice = alert(usr, "Please confirm Wanted Issue [(input_param == 1) ? "creation" : "edit"].", "Network Security Handler", "Confirm", "Cancel")
 				if(choice == "Confirm")
 					if(input_param == 1) // If input_param == 1 we're submitting a new wanted issue. At 2 we're just editing an existing one. See the else below
 						global.CTeconomy.news_network.submit_wanted_issue(channel_name, msg, scanned_user, photo)
 						screen = 15
 					else
 						if(global.CTeconomy.news_network.wanted_issue.is_admin_message)
-							alert("The wanted issue has been distributed by a NanoTrasen higherup. You cannot edit it.", "Ok")
+							alert(usr, "The wanted issue has been distributed by a NanoTrasen higherup. You cannot edit it.", "Network Security Handler", "Ok")
 							return
 						global.CTeconomy.news_network.wanted_issue.author = channel_name
 						global.CTeconomy.news_network.wanted_issue.body = msg
@@ -523,9 +523,9 @@
 
 		else if(href_list["cancel_wanted"])
 			if(global.CTeconomy.news_network.wanted_issue.is_admin_message)
-				alert("The wanted issue has been distributed by a NanoTrasen higherup. You cannot take it down.", "Ok")
+				alert(usr, "The wanted issue has been distributed by a NanoTrasen higherup. You cannot take it down.", "Network Security Handler", "Ok")
 				return
-			var/choice = alert("Please confirm Wanted Issue removal", "Network Security Handler", "Confirm", "Cancel")
+			var/choice = alert(usr, "Please confirm Wanted Issue removal", "Network Security Handler", "Confirm", "Cancel")
 			if(choice == "Confirm")
 				global.CTeconomy.news_network.wanted_issue = null
 				for_no_type_check(var/obj/machinery/newscaster/caster, GLOBL.all_newscasters)
@@ -539,7 +539,7 @@
 		else if(href_list["censor_channel_author"])
 			var/datum/feed_channel/FC = locate(href_list["censor_channel_author"])
 			if(FC.is_admin_channel)
-				alert("This channel was created by a NanoTrasen Officer. You cannot censor it.","Ok")
+				alert(usr, "This channel was created by a NanoTrasen Officer. You cannot censor it.", "Network Security Handler", "Ok")
 				return
 			if(FC.author != "<B>\[REDACTED\]</B>")
 				FC.backup_author = FC.author
@@ -551,7 +551,7 @@
 		else if(href_list["censor_channel_story_author"])
 			var/datum/feed_message/MSG = locate(href_list["censor_channel_story_author"])
 			if(MSG.is_admin_message)
-				alert("This message was created by a NanoTrasen Officer. You cannot censor its author.", "Ok")
+				alert(usr, "This message was created by a NanoTrasen Officer. You cannot censor its author.", "Network Security Handler", "Ok")
 				return
 			if(MSG.author != "<B>\[REDACTED\]</B>")
 				MSG.backup_author = MSG.author
@@ -563,7 +563,7 @@
 		else if(href_list["censor_channel_story_body"])
 			var/datum/feed_message/MSG = locate(href_list["censor_channel_story_body"])
 			if(MSG.is_admin_message)
-				alert("This channel was created by a NanoTrasen Officer. You cannot censor it.", "Ok")
+				alert(usr, "This channel was created by a NanoTrasen Officer. You cannot censor it.", "Network Security Handler", "Ok")
 				return
 			if(MSG.img != null)
 				MSG.backup_img = MSG.img
@@ -586,7 +586,7 @@
 		else if(href_list["toggle_d_notice"])
 			var/datum/feed_channel/FC = locate(href_list["toggle_d_notice"])
 			if(FC.is_admin_channel)
-				alert("This channel was created by a NanoTrasen Officer. You cannot place a D-Notice upon it.", "Ok")
+				alert(usr, "This channel was created by a NanoTrasen Officer. You cannot place a D-Notice upon it.", "Network Security Handler", "Ok")
 				return
 			FC.censored = !FC.censored
 			updateUsrDialog()

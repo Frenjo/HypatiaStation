@@ -272,7 +272,7 @@ max volume of plasma storeable by the field = the total volume of a number of ti
 
 	else if(topic.has("new_id_tag"))
 		if(isnotnull(user))
-			id_tag = input("Enter a new ID tag", "Tokamak core ID tag", id_tag) as text | null
+			id_tag = input(user, "Enter a new ID tag", "Tokamak core ID tag", id_tag) as text | null
 
 	else if(topic.has("extern_update"))
 		var/obj/machinery/computer/rust_core_control/control = topic.get_and_locate("extern_update")

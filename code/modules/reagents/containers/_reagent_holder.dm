@@ -15,7 +15,7 @@
 	set category = null
 	set name = "Set Transfer Amount"
 
-	var/N = input("Amount per transfer from this:", "[src]") as null | anything in possible_transfer_amounts
+	var/N = input(usr, "Amount per transfer from this:", "[src]") as null | anything in possible_transfer_amounts
 	if(isnotnull(N))
 		amount_per_transfer_from_this = N
 

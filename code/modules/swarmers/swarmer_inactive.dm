@@ -5,7 +5,7 @@
 	icon_state = "unactivated"
 
 /obj/item/unactivated_swarmer/attack_ghost(mob/user)
-	var/be_swarmer = alert("Become a swarmer? (Warning: You can no longer be revived!)", , "Yes", "No")
+	var/be_swarmer = alert(user, "Become a swarmer? (Warning: You can no longer be revived!)", , "Yes", "No")
 	if(be_swarmer == "No" || GC_DESTROYED(src))
 		return
 	var/mob/living/simple/hostile/swarmer/swarm = new /mob/living/simple/hostile/swarmer(GET_TURF(loc))
