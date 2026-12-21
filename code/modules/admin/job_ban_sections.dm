@@ -136,6 +136,7 @@
 		"revolutionary" = "Revolutionary",
 		"cultist" = "Cultist",
 		"wizard" = "Wizard",
+		SPECIAL_ROLE_HIVE = "Hostile&nbsp;Hive",
 		"Emergency Response Team" = "Emergency Response Team"
 		// Removed Malf-bans because they're a pain to impliment
 		//"malf AI" = "Malf&nbsp;AI",

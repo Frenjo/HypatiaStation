@@ -1665,6 +1665,7 @@
 #include "code\modules\hivebot\hivebot_purpose.dm"
 #include "code\modules\hivebot\hivebot_radio.dm"
 #include "code\modules\hivebot\hivebot_report.dm"
+#include "code\modules\hivebot\hivebot_role.dm"
 #include "code\modules\hivebot\hivebot_systems.dm"
 #include "code\modules\hivebot\mainframe.dm"
 #include "code\modules\hivebot\mainframe_control.dm"

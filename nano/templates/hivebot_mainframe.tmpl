@@ -230,7 +230,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 				<div class="hivebotPurposes" data-scroll="purposes">
 					{{for purposes}}
 						<div class="hivebotPurpose">
-							<div><h2>{{:name}}</h2>{{:law}}</div>
+							<div><h2>{{:name}}</h2>{{:law}}{{if confirming && warning}}<div class="fabMuted">{{:warning}}</div>{{/if}}</div>
 							{{if confirming}}
 								{{:~link('Confirm', 'check', {'choose_purpose' : id}, null, 'selected')}}{{:~link('Cancel', 'cancel', {'cancel_purpose' : 1})}}
 							{{else}}

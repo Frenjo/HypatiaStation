@@ -106,9 +106,7 @@ GLOBAL_GLOBL_LIST_NEW(uninterested_mainframe_keys) // Everybody who's asked not 
 		return
 	log_game("[key_name(ghost)] took control of [src] at ([x], [y], [z]).")
 	message_admins("[key_name_admin(ghost)] has woken up as a hivebot mainframe.")
-	var/datum/mind/ghost_mind = ghost.mind
-	ckey = ghost.ckey
-	ghost_mind?.transfer_to(src)
+	take_over_from(ghost)
 
 // Goes quiet again if nobody's answered in time.
 /mob/living/silicon/hivebot_mainframe/proc/check_waking()
