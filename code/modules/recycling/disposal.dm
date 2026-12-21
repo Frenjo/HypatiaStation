@@ -798,14 +798,14 @@
 // pipe affected by explosion
 /obj/structure/disposalpipe/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			broken(0)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			health -= rand(5, 15)
 			healthcheck()
 			return
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			health -= rand(0, 15)
 			healthcheck()
 			return

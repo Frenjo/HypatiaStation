@@ -137,7 +137,7 @@
 	return null
 
 /mob/living/carbon/primitive/monkey/proc/handle_breath(datum/gas_mixture/breath)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return
 
 	if(!breath || (breath.total_moles == 0))

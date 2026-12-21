@@ -13,6 +13,10 @@
 	var/data = "null"
 	var/special = null
 
+/obj/item/card/data/get_examine_text(mob/user)
+	. = ..()
+	. += SPAN_INFO("It can be labelled by right-clicking it.")
+
 /obj/item/card/data/verb/label(t as text)
 	set category = null
 	set name = "Label Disk"

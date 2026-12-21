@@ -104,7 +104,7 @@
 	if(!secured)
 		return
 	user.set_machine(src)
-	var/dat = text("<TT><B>Infrared Laser</B>\n<B>Status</B>: []<BR>\n<B>Visibility</B>: []<BR>\n</TT>", (on ? text("<A href='byond://?src=\ref[];state=0'>On</A>", src) : text("<A href='byond://?src=\ref[];state=1'>Off</A>", src)), (src.visible ? text("<A href='byond://?src=\ref[];visible=0'>Visible</A>", src) : text("<A href='byond://?src=\ref[];visible=1'>Invisible</A>", src)))
+	var/dat = "<TT><B>Infrared Laser</B>\n<B>Status</B>: [(on ? "<A href='byond://?src=\ref[src];state=0'>On</A>" : "<A href='byond://?src=\ref[src];state=1'>Off</A>")]<BR>\n<B>Visibility</B>: [(src.visible ? "<A href='byond://?src=\ref[src];visible=0'>Visible</A>" : "<A href='byond://?src=\ref[src];visible=1'>Invisible</A>")]<BR>\n</TT>"
 	dat += "<BR><BR><A href='byond://?src=\ref[src];refresh=1'>Refresh</A>"
 	SHOW_BROWSER(user, dat, "window=infra")
 	onclose(user, "infra")

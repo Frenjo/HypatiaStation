@@ -32,7 +32,6 @@
 	icon_living = "parrot_fly"
 	icon_dead = "parrot_dead"
 	pass_flags = PASS_FLAG_TABLE
-	small = 1
 
 	speak = list("Hi","Hello!","Cracker?","BAWWWWK george mellons griffing me")
 	speak_emote = list("squawks","says","yells")
@@ -81,6 +80,9 @@
 	//Parrots are kleptomaniacs. This variable ... stores the item a parrot is holding.
 	var/obj/item/held_item = null
 
+/mob/living/simple/parrot/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/small)
+	return innate_traits
 
 /mob/living/simple/parrot/New()
 	..()

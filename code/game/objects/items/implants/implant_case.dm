@@ -18,6 +18,10 @@
 		imp = new imp_type()
 		update()
 
+/obj/item/implantcase/initialise()
+	. = ..()
+	add_component(/datum/component/renameable, "%NAME% - '%LABEL%'", MAX_MESSAGE_LEN)
+
 /obj/item/implantcase/proc/update()
 	if(src.imp)
 		src.icon_state = "implantcase-[src.imp.item_color]"
@@ -27,18 +31,7 @@
 
 /obj/item/implantcase/attackby(obj/item/I, mob/user)
 	..()
-	if(istype(I, /obj/item/pen))
-		var/t = input(user, "What would you like the label to be?", src.name, null) as text
-		if(user.get_active_hand() != I)
-			return
-		if(!in_range(src, usr) && src.loc != user)
-			return
-		t = copytext(sanitize(t), 1, MAX_MESSAGE_LEN)
-		if(t)
-			src.name = "glass case - '[t]'"
-		else
-			src.name = "glass case"
-	else if(istype(I, /obj/item/reagent_holder/syringe))
+	if(istype(I, /obj/item/reagent_holder/syringe))
 		if(!src.imp)
 			return
 		if(!src.imp.allow_reagents)

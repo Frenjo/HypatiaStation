@@ -24,7 +24,7 @@
 
 	/* TODO: list comparison
 	if(istype(O,to_type))
-		user << "<span class='notice'>[O] is already modified.</span>"
+		to_chat(user, "<span class='notice'>[O] is already modified.</span>")
 		return
 	*/
 

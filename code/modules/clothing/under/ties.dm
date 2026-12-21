@@ -80,7 +80,7 @@
 				var/sound = "pulse"
 				var/sound_strength
 
-				if(M.stat == DEAD || (M.status_flags & FAKEDEATH))
+				if(M.stat == DEAD || M.has_trait(/decl/trait/fake_death))
 					sound_strength = "cannot hear"
 					sound = "anything"
 				else

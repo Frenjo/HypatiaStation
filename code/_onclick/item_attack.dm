@@ -79,6 +79,9 @@
 /atom/proc/attack_by(obj/item/I, mob/user)
 	SHOULD_CALL_PARENT(TRUE)
 
+	for_no_type_check(var/datum/component/component, datum_components)
+		if(component.on_attack_by(I, user))
+			return TRUE
 	return FALSE
 
 /*

@@ -3,7 +3,7 @@
 
 /turf/bullet_act(obj/projectile/proj)
 	if(istype(proj, /obj/projectile/energy/beam/pulse))
-		ex_act(2)
+		ex_act(EX_ACT_HEAVY)
 	else if(istype(proj, /obj/projectile/bullet/gyro))
 		explosion(src, -1, 0, 2)
 	. = ..()

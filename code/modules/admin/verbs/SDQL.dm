@@ -140,7 +140,8 @@
 
 	for(var/from_obj in from_objs)
 		if("*" in types)
-			objs += from_obj:contents
+			var/atom/thing = from_obj // This can also be the world, which has contents too.
+			objs += thing.contents
 		else
 			for(var/f in types)
 				if(copytext(f, 1, 2) == "'" || copytext(f, 1, 2) == "\"")
@@ -257,28 +258,28 @@
 	message_admins("[usr] executed SDQL query: \"[query_text]\".")
 /*
 	for(var/t in types)
-		usr << "Type: [t]"
+		to_chat(usr, "Type: [t]")
 
 	for(var/t in from)
-		usr << "From: [t]"
+		to_chat(usr, "From: [t]")
 
 	for(var/t in set_vars)
-		usr << "Set: [t] = [set_vars[t]]"
+		to_chat(usr, "Set: [t] = [set_vars[t]]")
 
 	if(length(where))
 		var/where_str = ""
 		for(var/t in where)
 			where_str += "[t] "
 
-		usr << "Where: [where_str]"
+		to_chat(usr, "Where: [where_str]")
 
-	usr << "From objects:"
+	to_chat(usr, "From objects:")
 	for(var/datum/t in from_objs)
-		usr << t
+		to_chat(usr, "[t]")
 
-	usr << "Objects:"
+	to_chat(usr, "Objects:")
 	for(var/datum/t in objs)
-		usr << t
+		to_chat(usr, "[t]")
 */
 	switch(lowertext(query_list[1]))
 		if("delete")

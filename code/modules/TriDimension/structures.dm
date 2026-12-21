@@ -37,7 +37,7 @@
 		var/found = 0
 		var/obj/item/stack/rods/S = C
 		if(S.amount < 2)
-			user << "You dont have enough rods to finish the ladder."
+			to_chat(user, "You dont have enough rods to finish the ladder.")
 			return
 		for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)
 			if(controller.down)
@@ -54,15 +54,15 @@
 					if(S.amount == 0) S.Del()
 					X.icon_state = "ladderup"
 					connect()
-					user << "You finish the ladder."
+					to_chat(user, "You finish the ladder.")
 				else
-					user << "The area below is blocked."
+					to_chat(user, "The area below is blocked.")
 		if(!found)
-			user << "You cant build a ladder down there."
+			to_chat(user, "You cant build a ladder down there.")
 		return
 
 	else if(icon_state == "ladderdown" && d_state == 0 && iswrench(C))
-		user << "<span class='notice'>You start loosening the anchoring bolts which secure the ladder to the frame.</span>"
+		to_chat(user, "<span class='notice'>You start loosening the anchoring bolts which secure the ladder to the frame.</span>")
 		playsound(src.loc, 'sound/items/Ratchet.ogg', 100, 1)
 
 		sleep(30)
@@ -74,21 +74,21 @@
 			R.amount = 2
 			target.Del()
 
-			user << "<span class='notice'>You remove the bolts anchoring the ladder.</span>"
+			to_chat(user, "<span class='notice'>You remove the bolts anchoring the ladder.</span>")
 		return
 
 	else if(icon_state == "ladderdown" && d_state == 1 && iswelder(C))
 		var/obj/item/welding_torch/WT = C
 		if(WT.remove_fuel(0,user))
 
-			user << "<span class='notice'>You begin to remove the ladder.</span>"
+			to_chat(user, "<span class='notice'>You begin to remove the ladder.</span>")
 			playsound(src.loc, 'sound/items/Welder.ogg', 100, 1)
 
 			sleep(60)
 			if(!user || !WT || !WT.isOn())	return
 
 			var/obj/item/stack/sheet/steel/S = new /obj/item/stack/sheet/steel(src, 2)
-			user << "<span class='notice'>You remove the ladder and close the hole.</span>"
+			to_chat(user, "<span class='notice'>You remove the ladder and close the hole.</span>")
 			Del()
 		return
 

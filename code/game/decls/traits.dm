@@ -16,3 +16,28 @@
 
 // Allows a mob to use things that need some dexterity, such as machinery, guns and scanners.
 /decl/trait/advanced_tool_user
+
+// Makes a mob look dead while they're still alive, they can't move or do anything.
+/decl/trait/fake_death
+
+/decl/trait/fake_death/on_gain(mob/target)
+	target.update_canmove()
+
+/decl/trait/fake_death/on_loss(mob/target)
+	target.update_canmove()
+
+// Stops a mob from being damaged.
+/decl/trait/godmode
+
+// Lets a human wear an ID, a belt and things in their pockets without a uniform.
+/decl/trait/no_uniform_needed
+
+/decl/trait/no_uniform_needed/on_loss(mob/target)
+	if(!ishuman(target))
+		return
+	var/mob/living/carbon/human/human_target = target
+	if(!human_target.has_uniform_slots())
+		human_target.drop_uniform_slots()
+
+// The mob is too small to open doors by walking into them, or to reach a door's wires.
+/decl/trait/small

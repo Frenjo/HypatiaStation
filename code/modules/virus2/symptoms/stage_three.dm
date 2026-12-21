@@ -33,8 +33,8 @@
 /decl/virus_symptom/mind/activate(mob/living/carbon/mob, multiplier)
 	if(ishuman(mob))
 		var/mob/living/carbon/human/H = mob
-		var/datum/organ/internal/brain/B = H.internal_organs["brain"]
-		if(B.damage < B.min_broken_damage)
+		var/datum/organ/internal/brain/B = H.internal_organs_by_name["brain"]
+		if(isnotnull(B) && !B.is_broken())
 			B.take_damage(5)
 	else
 		mob.setBrainLoss(50)

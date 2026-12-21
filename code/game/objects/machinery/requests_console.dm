@@ -122,49 +122,49 @@ var/list/obj/machinery/requests_console/allConsoles = list()
 	if(..(user))
 		return
 	var/dat
-	dat = text("<HEAD><TITLE>Requests Console</TITLE></HEAD><H3>[department] Requests Console</H3>")
+	dat = "<HEAD><TITLE>Requests Console</TITLE></HEAD><H3>[department] Requests Console</H3>"
 	if(!open)
 		switch(screen)
 			if(1)	//req. assistance
-				dat += text("Which department do you need assistance from?<BR><BR>")
+				dat += "Which department do you need assistance from?<BR><BR>"
 				for(var/dpt in req_console_assistance)
 					if (dpt != department)
-						dat += text("[dpt] (<A href='byond://?src=\ref[src];write=[ckey(dpt)]'>Message</A> or ")
-						dat += text("<A href='byond://?src=\ref[src];write=[ckey(dpt)];priority=2'>High Priority</A>")
+						dat += "[dpt] (<A href='byond://?src=\ref[src];write=[ckey(dpt)]'>Message</A> or "
+						dat += "<A href='byond://?src=\ref[src];write=[ckey(dpt)];priority=2'>High Priority</A>"
 //						if (hackState == 1)
 //							dat += text(" or <A href='byond://?src=\ref[src];write=[ckey(dpt)];priority=3'>EXTREME</A>)")
-						dat += text(")<BR>")
-				dat += text("<BR><A href='byond://?src=\ref[src];setScreen=0'>Back</A><BR>")
+						dat += ")<BR>"
+				dat += "<BR><A href='byond://?src=\ref[src];setScreen=0'>Back</A><BR>"
 
 			if(2)	//req. supplies
-				dat += text("Which department do you need supplies from?<BR><BR>")
+				dat += "Which department do you need supplies from?<BR><BR>"
 				for(var/dpt in req_console_supplies)
 					if (dpt != department)
-						dat += text("[dpt] (<A href='byond://?src=\ref[src];write=[ckey(dpt)]'>Message</A> or ")
-						dat += text("<A href='byond://?src=\ref[src];write=[ckey(dpt)];priority=2'>High Priority</A>")
+						dat += "[dpt] (<A href='byond://?src=\ref[src];write=[ckey(dpt)]'>Message</A> or "
+						dat += "<A href='byond://?src=\ref[src];write=[ckey(dpt)];priority=2'>High Priority</A>"
 //						if (hackState == 1)
 //							dat += text(" or <A href='byond://?src=\ref[src];write=[ckey(dpt)];priority=3'>EXTREME</A>)")
-						dat += text(")<BR>")
-				dat += text("<BR><A href='byond://?src=\ref[src];setScreen=0'>Back</A><BR>")
+						dat += ")<BR>"
+				dat += "<BR><A href='byond://?src=\ref[src];setScreen=0'>Back</A><BR>"
 
 			if(3)	//relay information
-				dat += text("Which department would you like to send information to?<BR><BR>")
+				dat += "Which department would you like to send information to?<BR><BR>"
 				for(var/dpt in req_console_information)
 					if (dpt != department)
-						dat += text("[dpt] (<A href='byond://?src=\ref[src];write=[ckey(dpt)]'>Message</A> or ")
-						dat += text("<A href='byond://?src=\ref[src];write=[ckey(dpt)];priority=2'>High Priority</A>")
+						dat += "[dpt] (<A href='byond://?src=\ref[src];write=[ckey(dpt)]'>Message</A> or "
+						dat += "<A href='byond://?src=\ref[src];write=[ckey(dpt)];priority=2'>High Priority</A>"
 //						if (hackState == 1)
 //							dat += text(" or <A href='byond://?src=\ref[src];write=[ckey(dpt)];priority=3'>EXTREME</A>)")
-						dat += text(")<BR>")
-				dat += text("<BR><A href='byond://?src=\ref[src];setScreen=0'>Back</A><BR>")
+						dat += ")<BR>"
+				dat += "<BR><A href='byond://?src=\ref[src];setScreen=0'>Back</A><BR>"
 
 			if(6)	//sent successfully
-				dat += text("<FONT COLOR='GREEN'>Message sent</FONT><BR><BR>")
-				dat += text("<A href='byond://?src=\ref[src];setScreen=0'>Continue</A><BR>")
+				dat += "<FONT COLOR='GREEN'>Message sent</FONT><BR><BR>"
+				dat += "<A href='byond://?src=\ref[src];setScreen=0'>Continue</A><BR>"
 
 			if(7)	//unsuccessful; not sent
-				dat += text("<FONT COLOR='RED'>An error occurred. </FONT><BR><BR>")
-				dat += text("<A href='byond://?src=\ref[src];setScreen=0'>Continue</A><BR>")
+				dat += "<FONT COLOR='RED'>An error occurred. </FONT><BR><BR>"
+				dat += "<A href='byond://?src=\ref[src];setScreen=0'>Continue</A><BR>"
 
 			if(8)	//view messages
 				for(var/obj/machinery/requests_console/Console in allConsoles)
@@ -176,47 +176,47 @@ var/list/obj/machinery/requests_console/allConsoles = list()
 				newmessagepriority = 0
 				icon_state = "req_comp0"
 				for(var/msg in messages)
-					dat += text("[msg]<BR>")
-				dat += text("<A href='byond://?src=\ref[src];setScreen=0'>Back to main menu</A><BR>")
+					dat += "[msg]<BR>"
+				dat += "<A href='byond://?src=\ref[src];setScreen=0'>Back to main menu</A><BR>"
 
 			if(9)	//authentication before sending
-				dat += text("<B>Message Authentication</B><BR><BR>")
-				dat += text("<b>Message for [dpt]: </b>[message]<BR><BR>")
-				dat += text("You may authenticate your message now by scanning your ID or your stamp<BR><BR>")
-				dat += text("Validated by: [msgVerified]<br>");
-				dat += text("Stamped by: [msgStamped]<br>");
-				dat += text("<A href='byond://?src=\ref[src];department=[dpt]'>Send</A><BR>");
-				dat += text("<BR><A href='byond://?src=\ref[src];setScreen=0'>Back</A><BR>")
+				dat += "<B>Message Authentication</B><BR><BR>"
+				dat += "<b>Message for [dpt]: </b>[message]<BR><BR>"
+				dat += "You may authenticate your message now by scanning your ID or your stamp<BR><BR>"
+				dat += "Validated by: [msgVerified]<br>";
+				dat += "Stamped by: [msgStamped]<br>";
+				dat += "<A href='byond://?src=\ref[src];department=[dpt]'>Send</A><BR>";
+				dat += "<BR><A href='byond://?src=\ref[src];setScreen=0'>Back</A><BR>"
 
 			if(10)	//send announcement
-				dat += text("<B>Station wide announcement</B><BR><BR>")
+				dat += "<B>Station wide announcement</B><BR><BR>"
 				if(announceAuth)
-					dat += text("<b>Authentication accepted</b><BR><BR>")
+					dat += "<b>Authentication accepted</b><BR><BR>"
 				else
-					dat += text("Swipe your card to authenticate yourself.<BR><BR>")
-				dat += text("<b>Message: </b>[message] <A href='byond://?src=\ref[src];writeAnnouncement=1'>Write</A><BR><BR>")
+					dat += "Swipe your card to authenticate yourself.<BR><BR>"
+				dat += "<b>Message: </b>[message] <A href='byond://?src=\ref[src];writeAnnouncement=1'>Write</A><BR><BR>"
 				if (announceAuth && message)
-					dat += text("<A href='byond://?src=\ref[src];sendAnnouncement=1'>Announce</A><BR>");
-				dat += text("<BR><A href='byond://?src=\ref[src];setScreen=0'>Back</A><BR>")
+					dat += "<A href='byond://?src=\ref[src];sendAnnouncement=1'>Announce</A><BR>";
+				dat += "<BR><A href='byond://?src=\ref[src];setScreen=0'>Back</A><BR>"
 
 			else	//main menu
 				screen = 0
 				announceAuth = 0
 				if (newmessagepriority == 1)
-					dat += text("<FONT COLOR='RED'>There are new messages</FONT><BR>")
+					dat += "<FONT COLOR='RED'>There are new messages</FONT><BR>"
 				if (newmessagepriority == 2)
-					dat += text("<FONT COLOR='RED'><B>NEW PRIORITY MESSAGES</B></FONT><BR>")
-				dat += text("<A href='byond://?src=\ref[src];setScreen=8'>View Messages</A><BR><BR>")
+					dat += "<FONT COLOR='RED'><B>NEW PRIORITY MESSAGES</B></FONT><BR>"
+				dat += "<A href='byond://?src=\ref[src];setScreen=8'>View Messages</A><BR><BR>"
 
-				dat += text("<A href='byond://?src=\ref[src];setScreen=1'>Request Assistance</A><BR>")
-				dat += text("<A href='byond://?src=\ref[src];setScreen=2'>Request Supplies</A><BR>")
-				dat += text("<A href='byond://?src=\ref[src];setScreen=3'>Relay Anonymous Information</A><BR><BR>")
+				dat += "<A href='byond://?src=\ref[src];setScreen=1'>Request Assistance</A><BR>"
+				dat += "<A href='byond://?src=\ref[src];setScreen=2'>Request Supplies</A><BR>"
+				dat += "<A href='byond://?src=\ref[src];setScreen=3'>Relay Anonymous Information</A><BR><BR>"
 				if(announcementConsole)
-					dat += text("<A href='byond://?src=\ref[src];setScreen=10'>Send station-wide announcement</A><BR><BR>")
+					dat += "<A href='byond://?src=\ref[src];setScreen=10'>Send station-wide announcement</A><BR><BR>"
 				if (silent)
-					dat += text("Speaker <A href='byond://?src=\ref[src];setSilent=0'>OFF</A>")
+					dat += "Speaker <A href='byond://?src=\ref[src];setSilent=0'>OFF</A>"
 				else
-					dat += text("Speaker <A href='byond://?src=\ref[src];setSilent=1'>ON</A>")
+					dat += "Speaker <A href='byond://?src=\ref[src];setSilent=1'>ON</A>"
 
 		SHOW_BROWSER(user, "[dat]", "window=request_console")
 		onclose(user, "req_console")
@@ -390,12 +390,12 @@ var/list/obj/machinery/requests_console/allConsoles = list()
 				hackState = 0
 				icon_state="req_comp_open"
 		else
-			user << "You can't do much with that."*/
+			to_chat(user, "You can't do much with that.")*/
 
 	if (istype(O, /obj/item/card/id))
 		if(screen == 9)
 			var/obj/item/card/id/T = O
-			msgVerified = text("<font color='green'><b>Verified by [T.registered_name] ([T.assignment])</b></font>")
+			msgVerified = "<font color='green'><b>Verified by [T.registered_name] ([T.assignment])</b></font>"
 			updateUsrDialog()
 		if(screen == 10)
 			var/obj/item/card/id/ID = O
@@ -408,6 +408,6 @@ var/list/obj/machinery/requests_console/allConsoles = list()
 	if (istype(O, /obj/item/stamp))
 		if(screen == 9)
 			var/obj/item/stamp/T = O
-			msgStamped = text("<font color='blue'><b>Stamped with the [T.name]</b></font>")
+			msgStamped = "<font color='blue'><b>Stamped with the [T.name]</b></font>"
 			updateUsrDialog()
 	return

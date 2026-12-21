@@ -239,51 +239,59 @@
 	add_fingerprint(user)
 	ui_interact(user)
 
-/obj/machinery/power/smes/attackby(obj/item/W, mob/user)
-	if(panel_open)
-		if(iscable(W) && !terminal && !building_terminal)
-			building_terminal = 1
-			var/obj/item/stack/cable_coil/CC = W
-			if(CC.amount < 10)
-				to_chat(user, SPAN_WARNING("You need more cables."))
-				building_terminal = 0
-				return
-			if(make_terminal(user))
-				building_terminal = 0
-				return
-			building_terminal = 0
-			CC.use(10)
-			user.visible_message(
-				SPAN_NOTICE("[user] adds cables to \the [src]."),
-				SPAN_NOTICE("You add cables to \the [src].")
-			)
-			terminal.connect_to_network()
-			stat = 0
-
-		else if(iswirecutter(W) && terminal && !building_terminal)
-			building_terminal = 1
-			var/turf/tempTDir = terminal.loc
-			if(istype(tempTDir))
-				if(tempTDir.intact)
-					to_chat(user, SPAN_WARNING("You must remove the floor plating first."))
-				else
+/obj/machinery/power/smes/attack_tool(obj/item/tool, mob/user)
+	if(iswirecutter(tool) && panel_open && isnotnull(terminal) && !building_terminal)
+		building_terminal = 1
+		var/turf/tempTDir = terminal.loc
+		if(istype(tempTDir))
+			if(tempTDir.intact)
+				to_chat(user, SPAN_WARNING("You must remove the floor plating first."))
+			else
+				user.visible_message(
+					SPAN_NOTICE("[user] begins to cut the cables out of the power terminal..."),
+					SPAN_NOTICE("You begin to cut the cables out of the power terminal...")
+				)
+				playsound(GET_TURF(src), 'sound/items/Deconstruct.ogg', 50, 1)
+				if(do_after(user, 50))
+					if(prob(50) && electrocute_mob(user, terminal.powernet, terminal))
+						make_sparks(5, TRUE, src)
+						building_terminal = 0
+						return TRUE
+					new /obj/item/stack/cable_coil(loc, 10)
 					user.visible_message(
-						SPAN_NOTICE("[user] begins to cut the cables out of the power terminal..."),
-						SPAN_NOTICE("You begin to cut the cables out of the power terminal...")
+						SPAN_NOTICE("[user] cuts the cables and dismantles the power terminal."),
+						SPAN_NOTICE("You cut the cables and dismantle the power terminal.")
 					)
-					playsound(GET_TURF(src), 'sound/items/Deconstruct.ogg', 50, 1)
-					if(do_after(user, 50))
-						if(prob(50) && electrocute_mob(usr, terminal.powernet, terminal))
-							make_sparks(5, TRUE, src)
-							building_terminal = 0
-							return
-						new /obj/item/stack/cable_coil(loc, 10)
-						user.visible_message(
-							SPAN_NOTICE("[user] cuts the cables and dismantles the power terminal."),
-							SPAN_NOTICE("You cut the cables and dismantle the power terminal.")
-						)
-						qdel(terminal)
+					qdel(terminal)
+		building_terminal = 0
+		return TRUE
+
+	return ..()
+
+/obj/machinery/power/smes/attack_by(obj/item/I, mob/user)
+	if(iscable(I))
+		if(!panel_open || isnotnull(terminal) || building_terminal)
+			return FALSE // Cables are only used here to build the terminal, not laid like on other power machines.
+		building_terminal = 1
+		var/obj/item/stack/cable_coil/CC = I
+		if(CC.amount < 10)
+			to_chat(user, SPAN_WARNING("You need more cables."))
 			building_terminal = 0
+			return TRUE
+		if(make_terminal(user))
+			building_terminal = 0
+			return TRUE
+		building_terminal = 0
+		CC.use(10)
+		user.visible_message(
+			SPAN_NOTICE("[user] adds cables to \the [src]."),
+			SPAN_NOTICE("You add cables to \the [src].")
+		)
+		terminal.connect_to_network()
+		stat = 0
+		return TRUE
+
+	return ..()
 
 /obj/machinery/power/smes/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
 	if(stat & BROKEN)

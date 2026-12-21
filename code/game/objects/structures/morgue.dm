@@ -21,6 +21,10 @@
 
 	var/obj/structure/m_tray/connected = null
 
+/obj/structure/morgue/initialise()
+	. = ..()
+	add_component(/datum/component/renameable, "Morgue - '%LABEL%'", MAX_MESSAGE_LEN)
+
 /obj/structure/morgue/proc/update()
 	if(src.connected)
 		src.icon_state = "morgue0"
@@ -33,20 +37,20 @@
 
 /obj/structure/morgue/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			for_no_type_check(var/atom/movable/mover, src)
 				mover.forceMove(loc)
 				ex_act(severity)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				for_no_type_check(var/atom/movable/mover, src)
 					mover.forceMove(loc)
 					ex_act(severity)
 				qdel(src)
 				return
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(5))
 				for_no_type_check(var/atom/movable/mover, src)
 					mover.forceMove(loc)
@@ -90,19 +94,7 @@
 	return
 
 /obj/structure/morgue/attackby(obj/item/P, mob/user)
-	if(istype(P, /obj/item/pen))
-		var/t = input(user, "What would you like the label to be?", src.name, null) as text
-		if(user.get_active_hand() != P)
-			return
-		if(!in_range(src, user) && src.loc != user)
-			return
-		t = copytext(sanitize(t), 1, MAX_MESSAGE_LEN)
-		if(t)
-			src.name = "Morgue - '[t]'"
-		else
-			src.name = "Morgue"
-	src.add_fingerprint(user)
-	return
+	add_fingerprint(user)
 
 /obj/structure/morgue/relaymove(mob/user)
 	if(user.stat)
@@ -185,6 +177,10 @@
 	var/id = 1
 	var/locked = FALSE
 
+/obj/structure/crematorium/initialise()
+	. = ..()
+	add_component(/datum/component/renameable, "Crematorium - '%LABEL%'", MAX_MESSAGE_LEN)
+
 /obj/structure/crematorium/proc/update()
 	if(src.connected)
 		src.icon_state = "crema0"
@@ -197,20 +193,20 @@
 
 /obj/structure/crematorium/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			for_no_type_check(var/atom/movable/mover, src)
 				mover.forceMove(loc)
 				ex_act(severity)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				for_no_type_check(var/atom/movable/mover, src)
 					mover.forceMove(loc)
 					ex_act(severity)
 				qdel(src)
 				return
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(5))
 				for_no_type_check(var/atom/movable/mover, src)
 					mover.forceMove(loc)
@@ -261,19 +257,7 @@
 	update()
 
 /obj/structure/crematorium/attackby(obj/item/P, mob/user)
-	if(istype(P, /obj/item/pen))
-		var/t = input(user, "What would you like the label to be?", src.name, null) as text
-		if(user.get_active_hand() != P)
-			return
-		if(!in_range(src, user) > 1 && src.loc != user)
-			return
-		t = copytext(sanitize(t), 1, MAX_MESSAGE_LEN)
-		if(t)
-			src.name = "Crematorium - '[t]'"
-		else
-			src.name = "Crematorium"
-	src.add_fingerprint(user)
-	return
+	add_fingerprint(user)
 
 /obj/structure/crematorium/relaymove(mob/user)
 	if(user.stat || locked)

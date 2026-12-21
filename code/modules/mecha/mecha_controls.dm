@@ -72,7 +72,7 @@
 
 			occupant.SetStunned(5)
 			occupant.SetWeakened(5)
-			occupant << "You were blown out of the mech!"
+			to_chat(occupant, "You were blown out of the mech!")
 	*/
 		log_message("[mob_container] moved out.")
 		occupant.reset_view()

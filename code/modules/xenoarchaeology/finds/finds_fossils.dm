@@ -59,6 +59,11 @@
 	breq = rand(6) + 3
 	desc = "An incomplete skeleton, looks like it could use [breq - bnum] more bones."
 
+/obj/structure/skeleton/get_examine_text(mob/user)
+	. = ..()
+	if(bstate)
+		. += SPAN_INFO("Its plaque can be written on with a pen.")
+
 /obj/structure/skeleton/attackby(obj/item/W, mob/user)
 	if(istype(W, /obj/item/fossil/bone))
 		if(!bstate)
@@ -80,7 +85,7 @@
 				to_chat(user, "Looks like it could use [breq - bnum] more bones.")
 		else
 			..()
-	else if(istype(W, /obj/item/pen))
+	else if(bstate && istype(W, /obj/item/pen))
 		plaque_contents = input("What would you like to write on the plaque:", "Skeleton plaque", "")
 		user.visible_message(
 			"[user] writes something on the base of [src].",

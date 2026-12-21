@@ -4,7 +4,10 @@
 
 /mob/living/carbon/human/dummy
 	real_name = "Test Dummy"
-	status_flags = GODMODE | CANPUSH
+
+/mob/living/carbon/human/dummy/New()
+	. = ..()
+	add_trait(/decl/trait/godmode, /mob/living/carbon/human/dummy)
 
 /mob/living/carbon/human/dummy/mannequin/New()
 	. = ..()

@@ -61,6 +61,7 @@
 // Now you need to be next to the paper in order to read it.
 /obj/item/paper/get_examine_text(mob/user)
 	. = ..()
+	. += SPAN_INFO("It can be renamed by right-clicking it.")
 	if(!in_range(src, user))
 		. += SPAN_WARNING("It is too far away to read.")
 		return
@@ -81,7 +82,7 @@
 		return
 	var/n_name = copytext(sanitize(input(usr, "What would you like to label the paper?", "Paper Labelling", null) as text), 1, MAX_NAME_LEN)
 	if((loc == usr && usr.stat == CONSCIOUS))
-		name = "paper[(n_name ? text("- '[n_name]'") : null)]"
+		name = "paper[(n_name ? "- '[n_name]'" : null)]"
 	add_fingerprint(usr)
 	return
 

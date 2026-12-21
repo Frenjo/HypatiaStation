@@ -71,7 +71,7 @@
 
 		if("Summon")
 			for(var/mob/living/simple/shade/A in src)
-				A.status_flags &= ~GODMODE
+				A.remove_trait(/decl/trait/godmode, /obj/item/soulstone)
 				A.canmove = TRUE
 				to_chat(A, "<b>You have been released from your prison, but you are still bound to [user.name]'s will. Help them suceed in their goals at all costs.</b>")
 				A.forceMove(user.loc)
@@ -123,7 +123,7 @@
 							qdel(animation)
 							var/mob/living/simple/shade/S = new /mob/living/simple/shade(T.loc)
 							S.forceMove(C) //put shade in stone
-							S.status_flags |= GODMODE //So they won't die inside the stone somehow
+							S.add_trait(/decl/trait/godmode, /obj/item/soulstone) //So they won't die inside the stone somehow
 							S.canmove = FALSE//Can't move out of the soul stone
 							S.name = "Shade of [T.real_name]"
 							S.real_name = "Shade of [T.real_name]"
@@ -150,7 +150,7 @@
 						to_chat(U, "\red <b>Capture failed!</b>: \black The soul stone has already been imprinted with [C.imprinted]'s mind!")
 					else
 						T.forceMove(C) //put shade in stone
-						T.status_flags |= GODMODE
+						T.add_trait(/decl/trait/godmode, /obj/item/soulstone)
 						T.canmove = FALSE
 						T.health = T.maxHealth
 						C.icon_state = "soulstone2"

@@ -153,11 +153,11 @@
 /mob/living/bot/mulebot/ex_act(severity)
 	unload(0)
 	switch(severity)
-		if(2)
+		if(EX_ACT_HEAVY)
 			BITRESET(wires, rand(0, 9))
 			BITRESET(wires, rand(0, 9))
 			BITRESET(wires, rand(0, 9))
-		if(3)
+		if(EX_ACT_LIGHT)
 			BITRESET(wires, rand(0, 9))
 	..()
 

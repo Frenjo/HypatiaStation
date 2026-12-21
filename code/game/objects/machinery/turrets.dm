@@ -304,14 +304,13 @@
 		if(health <= 0)
 			die()
 
-/obj/machinery/turret/attackby(obj/item/W, mob/user)	//I can't believe no one added this before/N
-	..()
+/obj/machinery/turret/attack_weapon(obj/item/W, mob/user)	//I can't believe no one added this before/N
+	. = ..()
 	playsound(src, 'sound/weapons/melee/smash.ogg', 60, 1)
-	src.spark_system.start()
-	src.health -= W.force * 0.5
-	if(src.health <= 0)
-		src.die()
-	return
+	spark_system.start()
+	health -= W.force * 0.5
+	if(health <= 0)
+		die()
 
 /obj/machinery/turret/emp_act(severity)
 	switch(severity)
@@ -322,7 +321,7 @@
 	..()
 
 /obj/machinery/turret/ex_act(severity)
-	if(severity < 3)
+	if(severity < EX_ACT_LIGHT)
 		src.die()
 
 /obj/machinery/turret/proc/die()
@@ -435,8 +434,8 @@
 	if(src.locked && (!issilicon(user)))
 		t += "<I>(Swipe ID card to unlock control panel.)</I><BR>"
 	else
-		t += text("Turrets [] - <A href='byond://?src=\ref[];toggleOn=1'>[]?</a><br>\n", src.enabled?"activated":"deactivated", src, src.enabled?"Disable":"Enable")
-		t += text("Currently set for [] - <A href='byond://?src=\ref[];toggleLethal=1'>Change to []?</a><br>\n", src.lethal?"lethal":"stun repeatedly", src,  src.lethal?"Stun repeatedly":"Lethal")
+		t += "Turrets [src.enabled?"activated":"deactivated"] - <A href='byond://?src=\ref[src];toggleOn=1'>[src.enabled?"Disable":"Enable"]?</a><br>\n"
+		t += "Currently set for [src.lethal?"lethal":"stun repeatedly"] - <A href='byond://?src=\ref[src];toggleLethal=1'>Change to [src.lethal?"Stun repeatedly":"Lethal"]?</a><br>\n"
 
 	t += "</body></html>"
 	SHOW_BROWSER(user, t, "window=turretid")

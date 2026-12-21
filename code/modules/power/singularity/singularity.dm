@@ -67,7 +67,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 
 /obj/singularity/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			if(prob(25))
 				qdel(src)
 				return
@@ -299,7 +299,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 			O.y = 2
 			O.z = 2
 		else
-			A.ex_act(1.0)
+			A.ex_act(EX_ACT_DEVASTATING)
 			if(A)
 				qdel(A)
 		gain = 2

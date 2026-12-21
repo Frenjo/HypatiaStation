@@ -49,11 +49,11 @@
 
 /obj/structure/barricade/wooden/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			visible_message("\red <B>The barricade is blown apart!</B>")
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			src.health -= 25
 			if (src.health <= 0)
 				visible_message("\red <B>The barricade is blown apart!</B>")
@@ -173,10 +173,10 @@
 
 /obj/machinery/deployable/barrier/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			src.explode()
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			src.health -= 25
 			if (src.health <= 0)
 				src.explode()

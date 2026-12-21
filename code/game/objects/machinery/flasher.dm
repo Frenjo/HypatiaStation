@@ -86,8 +86,8 @@
 		O.Weaken(strength)
 		if(ishuman(O))
 			var/mob/living/carbon/human/H = O
-			var/datum/organ/internal/eyes/E = H.internal_organs["eyes"]
-			if(E.damage > E.min_bruised_damage && prob(E.damage + 50))
+			var/datum/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
+			if(isnotnull(E) && E.damage > E.min_bruised_damage && prob(E.damage + 50))
 				O.flash_screen("e_flash")
 				E.damage += rand(1, 5)
 		else
@@ -144,8 +144,10 @@
 /obj/machinery/flasher_button/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/flasher_button/attackby(obj/item/W, mob/user)
-	return src.attack_hand(user)
+/obj/machinery/flasher_button/attack_by(obj/item/I, mob/user)
+	. = attack_hand(user)
+	if(!.)
+		. = ..()
 
 /obj/machinery/flasher_button/attack_hand(mob/user)
 	if(stat & (NOPOWER | BROKEN))

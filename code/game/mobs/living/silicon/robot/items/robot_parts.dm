@@ -83,6 +83,7 @@
 
 /obj/item/robot_part/chassis/initialise()
 	. = ..()
+	add_component(/datum/component/renameable/unfinished, nameof(created_name))
 	updateicon()
 
 /obj/item/robot_part/chassis/proc/updateicon()
@@ -272,12 +273,6 @@
 		install_cell(shell)
 		qdel(I) // The shell already has its own.
 		qdel(src)
-		return TRUE
-
-	if(istype(I, /obj/item/pen))
-		var/t = stripped_input(user, "Enter new robot name", src.name, src.created_name, MAX_NAME_LEN)
-		if(isnotnull(t) && in_range(src, user))
-			created_name = t
 		return TRUE
 
 	return ..()

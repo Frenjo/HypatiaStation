@@ -104,7 +104,7 @@
 	return buckled ? FULLY_BUCKLED : UNBUCKLED
 
 /mob/proc/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
-	if(stat || paralysis || stunned || weakened || resting || sleeping || (status_flags & FAKEDEATH))
+	if(stat || paralysis || stunned || weakened || resting || sleeping || has_trait(/decl/trait/fake_death))
 		return 1
 
 	if((incapacitation_flags & INCAPACITATION_RESTRAINED) && restrained())
@@ -700,7 +700,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 			lying = FALSE
 		else
 			lying = TRUE
-	else if(stat || weakened || paralysis || resting || sleeping || (status_flags & FAKEDEATH))
+	else if(stat || weakened || paralysis || resting || sleeping || has_trait(/decl/trait/fake_death))
 		lying = TRUE
 		canmove = FALSE
 	else if(stunned)

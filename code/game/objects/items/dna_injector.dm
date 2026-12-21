@@ -187,9 +187,9 @@
 				*/
 				if(user)//If the user still exists. Their mob may not.
 					if(M)//Runtime fix: If the mob doesn't exist, mob.name doesnt work. - Nodrak
-						user.show_message(text("\red You inject [M.name]"))
+						user.show_message("\red You inject [M.name]")
 					else
-						user.show_message(text("\red You finish the injection."))
+						user.show_message("\red You finish the injection.")
 	return
 
 

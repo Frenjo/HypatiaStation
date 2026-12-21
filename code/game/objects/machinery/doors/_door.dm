@@ -66,7 +66,7 @@
 		if(world.time - M.last_bumped <= 10)
 			return	//Can bump-open one airlock per second. This is to prevent shock spam.
 		M.last_bumped = world.time
-		if(!M.restrained() && !M.small)
+		if(!M.restrained() && !M.has_trait(/decl/trait/small))
 			bumpopen(M)
 		return
 
@@ -212,12 +212,12 @@
 
 /obj/machinery/door/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(25))
 				qdel(src)
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(80))
 				make_sparks(2, TRUE, src)
 
@@ -252,17 +252,18 @@
 	if(!operating)
 		operating = 1
 
+	// Matches Nebula's timing: see-through at once, passable after half a second and finished after a second.
 	do_animate("opening")
 	icon_state = "door0"
 	set_opacity(0)
-	//sleep(10)
-	sleep(7) // Makes doors open slightly quicker. -Frenjo
-	layer = open_layer
+	sleep(0.5 SECONDS)
 	density = FALSE
 	explosion_resistance = 0
+	update_nearby_tiles()
+	sleep(0.5 SECONDS)
+	layer = open_layer
 	update_icon()
 	set_opacity(0)
-	update_nearby_tiles()
 
 	if(operating)
 		operating = 0
@@ -283,12 +284,14 @@
 		return
 	operating = 1
 
+	// Matches Nebula's timing: blocks the way after half a second and is finished after a second.
 	do_animate("closing")
+	sleep(0.5 SECONDS)
 	density = TRUE
 	explosion_resistance = initial(explosion_resistance)
 	layer = closed_layer
-	//sleep(10)
-	sleep(7) // Makes doors close slightly quicker. -Frenjo
+	update_nearby_tiles()
+	sleep(0.5 SECONDS)
 	update_icon()
 	if(visible && !glass)
 		set_opacity(1)	//caaaaarn!
@@ -321,6 +324,8 @@
 			source.thermal_conductivity = initial(source.thermal_conductivity)
 
 /obj/machinery/door/proc/autoclose()
+	if(GC_DESTROYED(src)) // The door may have been deleted while waiting to close.
+		return
 	var/obj/machinery/door/airlock/A = src
 	if(!A.density && !A.operating && !A.locked && !A.welded && A.autoclose)
 		close()

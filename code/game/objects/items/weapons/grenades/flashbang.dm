@@ -82,8 +82,8 @@
 //This really should be in mob not every check
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		var/datum/organ/internal/eyes/E = H.internal_organs["eyes"]
-		if (E.damage >= E.min_bruised_damage)
+		var/datum/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
+		if(E?.is_bruised())
 			to_chat(M, SPAN_WARNING("Your eyes start to burn badly!"))
 			if(!banglet && !(istype(src , /obj/item/grenade/flashbang/clusterbang)))
 				if(E.damage >= E.min_broken_damage)

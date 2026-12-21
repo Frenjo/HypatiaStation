@@ -188,13 +188,13 @@
 
 /obj/machinery/power/solar_control/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				broken()
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(25))
 				broken()
 	return

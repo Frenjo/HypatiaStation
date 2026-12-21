@@ -53,11 +53,11 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 
 /turf/closed/rock/ex_act(severity)
 	switch(severity)
-		if(2)
+		if(EX_ACT_HEAVY)
 			if(prob(70))
 				mined_ore = 1 //some of the stuff gets blown up
 				get_drilled()
-		if(1)
+		if(EX_ACT_DEVASTATING)
 			mined_ore = 2 //some of the stuff gets blown up
 			get_drilled()
 

@@ -41,7 +41,7 @@
 			process_med_hud(src, 0, eyeobj)
 
 /mob/living/silicon/ai/updatehealth()
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		health = maxHealth
 		stat = CONSCIOUS
 	else

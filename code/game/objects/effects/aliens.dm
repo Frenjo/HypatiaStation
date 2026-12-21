@@ -66,11 +66,11 @@
 
 /obj/effect/alien/resin/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			health -= 50
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			health -= 50
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(50))
 				health -= 50
 			else
@@ -224,12 +224,12 @@ Alien plants should do something if theres a lot of poison
 
 /obj/effect/alien/weeds/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				qdel(src)
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(5))
 				qdel(src)
 	return
@@ -362,7 +362,7 @@ Alien plants should do something if theres a lot of poison
 /obj/effect/alien/egg/attack_hand(mob/user)
 	var/mob/living/carbon/M = user
 	if(!istype(M) || !(locate(/datum/organ/internal/xenos/hivenode) in M.internal_organs))
-		return attack_hand(user)
+		return ..()
 
 	switch(status)
 		if(BURST)

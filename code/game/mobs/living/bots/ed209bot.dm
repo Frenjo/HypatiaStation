@@ -874,17 +874,12 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 	var/created_name = "ED-209 Security Robot" //To preserve the name if it's a unique securitron I guess
 	var/lasercolor = ""
 
+/obj/item/ed209_assembly/initialise()
+	. = ..()
+	add_component(/datum/component/renameable/unfinished, nameof(created_name))
+
 /obj/item/ed209_assembly/attackby(obj/item/W, mob/user)
 	. = ..()
-	if(istype(W, /obj/item/pen))
-		var/t = copytext(stripped_input(user, "Enter new robot name", name, created_name), 1, MAX_NAME_LEN)
-		if(isnull(t))
-			return
-		if(!in_range(src, usr) && loc != usr)
-			return
-		created_name = t
-		return
-
 	switch(build_step)
 		if(0)
 			if(istype(W, /obj/item/robot_part/r_leg))

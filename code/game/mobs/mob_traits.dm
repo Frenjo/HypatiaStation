@@ -22,6 +22,12 @@
 		return FALSE
 	return (trait_type in added_traits) || (trait_type in get_innate_traits())
 
+// Returns TRUE if the provided source is giving us a trait, even if it's blocked.
+/mob/proc/has_trait_from(trait_type, source)
+	SHOULD_NOT_OVERRIDE(TRUE)
+
+	return (source in added_traits?[trait_type])
+
 // Gives us a trait until the same source removes it.
 /mob/proc/add_trait(trait_type, source)
 	SHOULD_NOT_OVERRIDE(TRUE)

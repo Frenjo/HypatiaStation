@@ -309,16 +309,16 @@
 
 /decl/surgery_step/ribcage/fix_chest_internal_robot/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/is_chest_organ_damaged = 0
-	var/datum/organ/internal/heart/heart = target.internal_organs["heart"]
+	var/datum/organ/internal/heart/heart = target.internal_organs_by_name["heart"]
 	var/datum/organ/external/chest/chest = target.get_organ("chest")
 	for(var/datum/organ/internal/I in chest.internal_organs)
 		if(I.damage > 0)
 			is_chest_organ_damaged = 1
 			break
-	return ..() && is_chest_organ_damaged && heart.robotic == 2 && target.op_stage.ribcage == 2
+	return ..() && is_chest_organ_damaged && heart?.robotic == 2 && target.op_stage.ribcage == 2
 
 /decl/surgery_step/ribcage/fix_chest_internal_robot/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/internal/heart/heart = target.internal_organs["heart"]
+	var/datum/organ/internal/heart/heart = target.internal_organs_by_name["heart"]
 
 	if(heart.damage > 0)
 		user.visible_message(
@@ -329,7 +329,7 @@
 	..()
 
 /decl/surgery_step/ribcage/fix_chest_internal_robot/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/internal/heart/heart = target.internal_organs["heart"]
+	var/datum/organ/internal/heart/heart = target.internal_organs_by_name["heart"]
 	if(heart.damage > 0)
 		user.visible_message(
 			SPAN_INFO_B("[user] repairs [target]'s heart with \the [tool]."),
@@ -338,7 +338,7 @@
 		heart.damage = 0
 
 /decl/surgery_step/ribcage/fix_chest_internal_robot/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/internal/heart/heart = target.internal_organs["heart"]
+	var/datum/organ/internal/heart/heart = target.internal_organs_by_name["heart"]
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, smearing [tool] in the incision in [target]'s heart, gumming it up!"),
 		SPAN_WARNING("Your hand slips, smearing [tool] in the incision in [target]'s heart, gumming it up!")

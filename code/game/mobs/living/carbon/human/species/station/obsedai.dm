@@ -10,6 +10,8 @@
 
 	slowdown = 7
 
+	traits = list(/decl/trait/advanced_tool_user, /decl/trait/no_uniform_needed)
+
 	eyes = "blank_eyes"
 	brute_mod = 0.1
 	burn_mod = 0.1

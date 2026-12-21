@@ -13,7 +13,7 @@
 	..()
 	return
 
-/obj/machinery/computer/teleporter/attackby(obj/item/I, mob/living/user)
+/obj/machinery/computer/teleporter/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/card/data))
 		var/obj/item/card/data/C = I
 		if(stat & (NOPOWER|BROKEN) & C.function != "teleporter")
@@ -33,8 +33,8 @@
 			L = locate("landmark*[C.data]") // use old stype
 
 		if(istype(L, /obj/effect/landmark) && isturf(L.loc))
-			to_chat(usr, "You insert the coordinates into the machine.")
-			to_chat(usr, "A message flashes across the screen reminding the traveller that the nuclear authentication disk is to remain on the station at all times.")
+			to_chat(user, "You insert the coordinates into the machine.")
+			to_chat(user, "A message flashes across the screen reminding the traveller that the nuclear authentication disk is to remain on the station at all times.")
 			user.drop_item()
 			qdel(I)
 
@@ -43,7 +43,7 @@
 				for(var/mob/O in hearers(src, null))
 					O.show_message(SPAN_WARNING("Incoming bluespace portal detected, unable to lock in."), 2)
 
-				for(var/obj/machinery/teleporter/hub/H in range(1))
+				for(var/obj/machinery/teleporter/hub/H in range(1, src))
 					var/amount = rand(2, 5)
 					for(var/i = 0; i < amount; i++)
 						new /mob/living/simple/hostile/carp(GET_TURF(H))
@@ -54,11 +54,10 @@
 				src.locked = L
 				one_time_use = 1
 
-			src.add_fingerprint(usr)
-	else
-		..()
+			add_fingerprint(user)
+		return TRUE
 
-	return
+	return ..()
 
 /obj/machinery/teleporter/station/attack_ai()
 	src.attack_hand()
@@ -190,7 +189,7 @@
 	if(isliving(M))
 		var/mob/living/MM = M
 		if(MM.check_contents_for(/obj/item/disk/nuclear))
-			MM << "\red Something you are carrying seems to be unable to pass through the portal. Better drop it if you want to go through."
+			to_chat(MM, "\red Something you are carrying seems to be unable to pass through the portal. Better drop it if you want to go through.")
 			return
 	var/disky = 0
 	for (var/atom/O in M.contents) //I'm pretty sure this accounts for the maximum amount of container in container stacking. --NeoFite
@@ -217,7 +216,7 @@
 	if(isliving(M))
 		var/mob/living/MM = M
 		if(MM.check_contents_for(/obj/item/backpack/holding))
-			MM << "\red The bluespace interface on your Bag of Holding interferes with the teleport!"
+			to_chat(MM, "\red The bluespace interface on your Bag of Holding interferes with the teleport!")
 			precision = rand(1,100)
 	if (istype(M, /obj/item/backpack/holding))
 		precision = rand(1,100)
@@ -276,8 +275,10 @@
 	var/active = 0
 	var/engaged = 0
 
-/obj/machinery/teleporter/station/attackby(obj/item/W)
-	src.attack_hand()
+/obj/machinery/teleporter/station/attack_by(obj/item/I, mob/user)
+	. = attack_hand()
+	if(!.)
+		. = ..()
 
 /obj/machinery/teleporter/station/attack_ai()
 	src.attack_hand()

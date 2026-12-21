@@ -127,16 +127,16 @@
 
 /obj/structure/girder/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if (prob(30))
 				var/remains = pick(/obj/item/stack/rods, /obj/item/stack/sheet/steel)
 				new remains(loc)
 				qdel(src)
 			return
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if (prob(5))
 				var/remains = pick(/obj/item/stack/rods, /obj/item/stack/sheet/steel)
 				new remains(loc)
@@ -219,15 +219,15 @@
 
 /obj/structure/cultgirder/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(30))
 				new /obj/effect/decal/remains/human(loc)
 				qdel(src)
 			return
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(5))
 				new /obj/effect/decal/remains/human(loc)
 				qdel(src)

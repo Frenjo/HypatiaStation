@@ -84,7 +84,7 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 		contaminate()
 
 	//Anything else requires them to not be dead.
-	if(stat != DEAD)
+	if(stat == DEAD)
 		return
 
 	//Burn skin if exposed.
@@ -120,9 +120,11 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 
 /mob/living/carbon/human/proc/burn_eyes()
 	//The proc that handles eye burning.
+	var/datum/organ/internal/eyes/E = internal_organs_by_name["eyes"]
+	if(isnull(E))
+		return
 	if(prob(20))
 		to_chat(src, SPAN_WARNING("Your eyes burn!"))
-	var/datum/organ/internal/eyes/E = internal_organs["eyes"]
 	E.damage += 2.5
 	eye_blurry = min(eye_blurry + 1.5, 50)
 	if(prob(max(0, E.damage - 15) + 1) && !eye_blind)

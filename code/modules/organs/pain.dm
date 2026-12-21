@@ -107,8 +107,7 @@
 		pain(damaged_organ.display_name, maxdam, 0)
 
 	// Damage to internal organs hurts a lot.
-	for(var/organ_name in internal_organs)
-		var/datum/organ/internal/I = internal_organs[organ_name]
+	for(var/datum/organ/internal/I in internal_organs)
 		if(I.damage > 2)
 			if(prob(2))
 				var/datum/organ/external/parent = get_organ(I.parent_organ)

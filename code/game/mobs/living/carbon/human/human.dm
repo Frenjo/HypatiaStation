@@ -99,7 +99,7 @@
 	var/b_loss = null
 	var/f_loss = null
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			b_loss += 500
 			if(!prob(getarmor(null, "bomb")))
 				gib()
@@ -899,8 +899,8 @@
 					H.brainmob.mind.transfer_to(src)
 					qdel(H)
 
-	for(var/E in internal_organs)
-		var/datum/organ/internal/I = internal_organs[E]
+	restore_internal_organs()
+	for(var/datum/organ/internal/I in internal_organs)
 		I.damage = 0
 
 	for(var/datum/disease/virus in viruses)
@@ -912,13 +912,13 @@
 	..()
 
 /mob/living/carbon/human/proc/is_lung_ruptured()
-	var/datum/organ/internal/lungs/L = internal_organs["lungs"]
-	return L.is_bruised()
+	var/datum/organ/internal/lungs/L = internal_organs_by_name["lungs"]
+	return L?.is_bruised()
 
 /mob/living/carbon/human/proc/rupture_lung()
-	var/datum/organ/internal/lungs/L = internal_organs["lungs"]
+	var/datum/organ/internal/lungs/L = internal_organs_by_name["lungs"]
 
-	if(!L.is_bruised())
+	if(isnotnull(L) && !L.is_bruised())
 		src.custom_pain("You feel a stabbing pain in your chest!", 1)
 		L.damage = L.min_bruised_damage
 
@@ -1149,6 +1149,13 @@
 	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_SCAN))
 		return
 	..()
+
+// Gives us back any internal organs that our species should have but we've lost, such as a removed brain.
+/mob/living/carbon/human/proc/restore_internal_organs()
+	for(var/organ_name in species.has_organ)
+		if(isnull(internal_organs_by_name[organ_name]))
+			var/organ_type = species.has_organ[organ_name]
+			internal_organs_by_name[organ_name] = new organ_type(src)
 
 /mob/living/carbon/human/has_brain()
 	if(internal_organs_by_name["brain"])

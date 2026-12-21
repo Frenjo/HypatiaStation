@@ -365,14 +365,14 @@
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
 
-	if(MUTATION_CLUMSY in user.mutations && prob(50))
+	if((MUTATION_CLUMSY in user.mutations) && prob(50))
 		to_chat(user, SPAN_WARNING("The rod slips out of your hand and hits your head."))
 		user.take_organ_damage(10)
 		user.Paralyse(20)
 		return
 
 	if(M.stat != DEAD)
-		if(M.mind.has_special_role(/decl/special_role/cultist) && prob(33))
+		if(M.mind?.has_special_role(/decl/special_role/cultist) && prob(33))
 			to_chat(M, SPAN_WARNING("The power of [src] clears your mind of the cult's influence!"))
 			to_chat(user, SPAN_WARNING("You wave [src] over [M]'s head and see their eyes become clear, their mind returning to normal."))
 			var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)

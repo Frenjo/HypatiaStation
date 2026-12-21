@@ -86,6 +86,9 @@
 			M.key = brainmob.key
 
 		M.brain_op_stage = 3.0
+		if(ishuman(M))
+			var/mob/living/carbon/human/H = M
+			H.restore_internal_organs()
 
 		qdel(src)
 	else

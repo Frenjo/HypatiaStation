@@ -54,10 +54,10 @@
 	attack_self(mob/living/user)
 		if(projectile_type == "/obj/projectile/forcebolt")
 			charge_cost = 200
-			user << "\red The [name] will now strike a small area."
+			to_chat(user, "\red The [name] will now strike a small area.")
 			projectile_type = "/obj/projectile/forcebolt/strong"
 		else
 			charge_cost = 100
-			user << "\red The [name] will now strike only a single person."
+			to_chat(user, "\red The [name] will now strike only a single person.")
 			projectile_type = "/obj/projectile/forcebolt"
 	*/

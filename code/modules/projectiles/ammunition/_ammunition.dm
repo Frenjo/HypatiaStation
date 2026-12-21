@@ -22,13 +22,21 @@
 	pixel_y = rand(-10.0, 10)
 	dir = pick(GLOBL.cardinal)
 
+/obj/item/ammo_casing/get_examine_text(mob/user)
+	. = ..()
+	if(can_inscribe())
+		. += SPAN_INFO("The bullet can be inscribed with a screwdriver.")
+
+/obj/item/ammo_casing/proc/can_inscribe()
+	return isnotnull(loaded_bullet) && initial(loaded_bullet.name) == "bullet"
+
 /obj/item/ammo_casing/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
 		if(isnull(loaded_bullet))
-			to_chat(user, SPAN_WARNING("You can only inscribe a metal bullet.")) //because inscribing beanbags is silly
-			return TRUE
-		if(initial(loaded_bullet.name) == "bullet")
 			to_chat(user, SPAN_WARNING("There is no bullet in the casing to inscribe anything into."))
+			return TRUE
+		if(!can_inscribe())
+			to_chat(user, SPAN_WARNING("You can only inscribe a metal bullet.")) //because inscribing beanbags is silly
 			return TRUE
 
 		var/tmp_label = ""

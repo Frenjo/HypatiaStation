@@ -13,7 +13,7 @@
 */
 /obj/machinery/door/airlock
 	name = "Airlock"
-	icon = 'icons/obj/doors/interior.dmi'
+	icon = 'icons/obj/doors/station/door_base.dmi'
 	icon_state = "door_closed"
 
 	power_channel = ENVIRON
@@ -50,6 +50,25 @@
 
 	var/obj/item/airlock_electronics/electronics = null
 	var/hasShocked = 0 //Prevents multiple shocks from happening
+
+	// Airlocks are layered: a base door with tinted overlays on top.
+	// The other colours use door_colour if they're not set.
+	var/door_colour = "#777777"
+	var/trim_colour = null // The panel outlines.
+	var/stripe_colour = "#86a85c"
+	var/stripe_right_colour = null // The right panel's stripe, if it's different from the left's.
+	var/stripe_highlight_colour = null // The line along the middle of the stripe.
+	var/stripe_base = "stripe_light" // How strongly the stripe is shaded: "stripe", "stripe_light" or "stripe_dark". Null for no stripe.
+	var/symbol_state = null // The department letter's overlay, if it has one.
+	var/symbol_colour = null
+	var/overlays_file = 'icons/obj/doors/station/door_overlays.dmi'
+
+	// A layered airlock's lights are colourless sprites, tinted these colours.
+	var/opening_light_colour = "#45ff24"
+	var/deny_light_colour = "#ff2600"
+	var/bolts_light_colour = "#ff2600"
+	var/emergency_light_colour = "#ffbe1b"
+	var/has_control_light = TRUE // If TRUE, the control box on the door lights up too.
 
 	var/sound_path = 'sound/machines/airlock.ogg'
 	var/sound_volume = 30
@@ -157,42 +176,105 @@
 	return main_cut && backup_cut
 
 /obj/machinery/door/airlock/update_icon()
-	if(isnotnull(overlays))
-		cut_overlays()
 	if(density)
-		if(locked && lights)
-			icon_state = "door_locked"
-		else
-			icon_state = "door_closed"
-		if(panel_open || welded)
-			overlays = list()
-			if(panel_open)
-				add_overlay(mutable_appearance(icon, "panel_open"))
-			if(welded)
-				add_overlay(mutable_appearance(icon, "welded"))
+		icon_state = "door_closed"
+		set_airlock_overlays(AIRLOCK_STATE_CLOSED)
 	else
 		icon_state = "door_open"
+		set_airlock_overlays(AIRLOCK_STATE_OPEN)
 
+// Returns one of the airlock's overlays, tinted if a colour is given.
+/obj/machinery/door/airlock/proc/get_airlock_overlay(state, colour = null)
+	var/mutable_appearance/overlay = mutable_appearance(overlays_file, state)
+	overlay.color = colour
+	return overlay
+
+// Rebuilds a layered airlock's overlays for the given AIRLOCK_STATE_* define.
+/obj/machinery/door/airlock/proc/set_airlock_overlays(state)
+	cut_overlays()
+	var/suffix = "closed"
+	switch(state)
+		if(AIRLOCK_STATE_OPEN)
+			suffix = "open" // Open doors still show the edges of their panels.
+		if(AIRLOCK_STATE_OPENING)
+			suffix = "opening"
+		if(AIRLOCK_STATE_CLOSING)
+			suffix = "closing"
+	var/prefix = glass ? "glass_" : "" // Glass airlocks' layers have holes for their windows.
+	add_overlay(get_airlock_overlay("[prefix]color_[suffix]", door_colour))
+	add_overlay(get_airlock_overlay("[prefix]trim_[suffix]", trim_colour || door_colour))
+	if(isnotnull(stripe_base))
+		add_overlay(get_airlock_overlay("[prefix][stripe_base]_[suffix]", stripe_colour || door_colour))
+		if(isnotnull(stripe_right_colour))
+			add_overlay(get_airlock_overlay("[prefix][stripe_base]_right_[suffix]", stripe_right_colour))
+		add_overlay(get_airlock_overlay("[prefix]highlight_[suffix]", stripe_highlight_colour || door_colour))
+	if(glass)
+		add_overlay(get_airlock_overlay("glass_window_[suffix]"))
+	if(isnotnull(symbol_state))
+		add_overlay(get_airlock_overlay("[symbol_state]_[suffix]", symbol_colour))
+	if(panel_open)
+		add_overlay(get_airlock_overlay("panel_[suffix]"))
+	if(welded && suffix == "closed")
+		add_overlay(get_airlock_overlay("welded_closed"))
+
+	if(!arePowerSystemsOn())
+		return
+	if(state == AIRLOCK_STATE_SPARK)
+		add_overlay(get_airlock_overlay("sparks"))
+		return
+	if(!lights)
+		return
+	switch(state)
+		if(AIRLOCK_STATE_CLOSED)
+			if(has_emergency_access())
+				add_overlay(get_airlock_overlay("lights_blink", emergency_light_colour))
+				if(locked)
+					add_overlay(get_airlock_overlay("lights_blink_between", bolts_light_colour))
+			else if(locked)
+				add_overlay(get_airlock_overlay("lights_closed", bolts_light_colour))
+		if(AIRLOCK_STATE_DENY)
+			add_overlay(get_airlock_overlay("lights_deny", deny_light_colour))
+			if(has_emergency_access())
+				add_overlay(get_airlock_overlay("lights_deny_between", emergency_light_colour))
+			if(has_control_light)
+				add_overlay(get_airlock_overlay("control_deny", deny_light_colour))
+		if(AIRLOCK_STATE_OPENING, AIRLOCK_STATE_CLOSING)
+			add_overlay(get_airlock_overlay("lights_[suffix]", opening_light_colour))
+			if(has_control_light)
+				add_overlay(get_airlock_overlay("control_[suffix]", opening_light_colour))
+
+// Returns TRUE if the airlock is open to everyone during an emergency, which its lights show.
+/obj/machinery/door/airlock/proc/has_emergency_access()
+	return FALSE
+
+// Like Baystation: sets the animation's overlays and flicks the base door, then leaves the overlays until the door updates.
+// The animated overlays play once and end blank or settled, so they don't need clearing.
 /obj/machinery/door/airlock/do_animate(animation)
 	switch(animation)
 		if("opening")
-			if(isnotnull(overlays))
-				cut_overlays()
-			if(panel_open)
-				flick("o_door_opening", src)
-			else
-				flick("door_opening", src)
+			set_airlock_overlays(AIRLOCK_STATE_OPENING)
+			flick("door_opening", src)
+			icon_state = "door_open"
 		if("closing")
-			if(isnotnull(overlays))
-				cut_overlays()
-			if(panel_open)
-				flick("o_door_closing", src)
-			else
-				flick("door_closing", src)
-		if("spark")
-			flick("door_spark", src)
+			set_airlock_overlays(AIRLOCK_STATE_CLOSING)
+			flick("door_closing", src)
+			icon_state = "door_closed"
 		if("deny")
-			flick("door_deny", src)
+			set_airlock_overlays(AIRLOCK_STATE_DENY)
+			if(density && arePowerSystemsOn())
+				flick("door_deny", src)
+		if("spark")
+			set_airlock_overlays(AIRLOCK_STATE_SPARK)
+			if(density && arePowerSystemsOn())
+				flick("door_spark", src)
+		else
+			update_icon()
+
+/obj/machinery/door/airlock/deny()
+	do_animate("deny")
+
+/obj/machinery/door/airlock/spark()
+	do_animate("spark")
 
 /obj/machinery/door/airlock/CanPass(atom/movable/mover, turf/target, height = 0, air_group = 0)
 	if(isElectrified())
@@ -229,7 +311,8 @@
 				// Uncommented sound to play when door is blocked. -Frenjo
 				playsound(src, 'sound/machines/buzz-two.ogg', 25, 0)	//THE BUZZING IT NEVER STOPS	-Pete
 				spawn(60)
-					close()
+					if(!GC_DESTROYED(src))
+						close()
 				return
 
 	for_no_type_check(var/turf/turf, locs)
@@ -257,7 +340,7 @@
 	for_no_type_check(var/turf/turf, locs)
 		var/obj/structure/window/killthis = (locate(/obj/structure/window) in turf)
 		if(isnotnull(killthis))
-			killthis.ex_act(2)//Smashin windows
+			killthis.ex_act(EX_ACT_HEAVY)//Smashin windows
 	. = ..()
 
 /obj/machinery/door/airlock/proc/prison_open()

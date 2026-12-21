@@ -84,9 +84,9 @@
 			var/turf/closed/wall/W = target
 			W.dismantle_wall(1)
 		else if(isliving(target))
-			target.ex_act(2) // c4 can't gib mobs anymore.
+			target.ex_act(EX_ACT_HEAVY) // c4 can't gib mobs anymore.
 		else
-			target.ex_act(1)
+			target.ex_act(EX_ACT_DEVASTATING)
 	if(target)
 		target.remove_overlay(plastic_overlay)
 	qdel(src)

@@ -4,7 +4,6 @@
 	icon_state = "mushroom"
 	icon_living = "mushroom"
 	icon_dead = "mushroom_dead"
-	small = 1
 	speak_chance = 0
 	turns_per_move = 1
 	maxHealth = 5
@@ -14,3 +13,7 @@
 	response_disarm = "gently pushes aside the"
 	response_harm   = "whacks the"
 	harm_intent_damage = 5
+
+/mob/living/simple/mushroom/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/small)
+	return innate_traits

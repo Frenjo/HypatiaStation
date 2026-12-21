@@ -627,7 +627,7 @@ steam.start() -- spawns the effect
 	return TRUE
 
 /obj/structure/foamedmetal/attack_hand(mob/user)
-	if(MUTATION_HULK in user.mutations || prob(75 - metal * 25))
+	if((MUTATION_HULK in user.mutations) || prob(75 - metal * 25))
 		smash_through(user, "You smash through the metal foam wall.")
 	else
 		to_chat(user, SPAN_INFO("You hit the metal foam but bounce off it."))

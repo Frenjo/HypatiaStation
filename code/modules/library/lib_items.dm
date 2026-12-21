@@ -19,6 +19,7 @@
 
 /obj/structure/bookcase/initialise()
 	. = ..()
+	add_component(/datum/component/renameable, "%NAME% (%LABEL%)", MAX_MESSAGE_LEN)
 	for(var/obj/item/I in loc)
 		if(istype(I, /obj/item/book))
 			I.forceMove(src)
@@ -29,12 +30,6 @@
 		user.drop_item()
 		O.forceMove(src)
 		update_icon()
-	else if(istype(O, /obj/item/pen))
-		var/newname = stripped_input(usr, "What would you like to title this bookshelf?")
-		if(!newname)
-			return
-		else
-			name = ("bookcase ([sanitize(newname)])")
 	else
 		..()
 
@@ -53,19 +48,19 @@
 
 /obj/structure/bookcase/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			for(var/obj/item/book/b in contents)
 				qdel(b)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			for(var/obj/item/book/b in contents)
 				if(prob(50))
 					b.forceMove(GET_TURF(src))
 				else qdel(b)
 			qdel(src)
 			return
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(50))
 				for(var/obj/item/book/b in contents)
 					b.forceMove(GET_TURF(src))
@@ -132,6 +127,11 @@
 	var/title		 	// The real name of the book.
 	var/carved = FALSE	 // Has the book been hollowed out for use as a secret storage item?
 	var/obj/item/store	//What's in the book?
+
+/obj/item/book/get_examine_text(mob/user)
+	. = ..()
+	if(!unique && !carved)
+		. += SPAN_INFO("Its title, contents and author can be changed with a pen.")
 
 /obj/item/book/attack_self(mob/user)
 	if(carved)

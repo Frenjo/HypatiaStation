@@ -26,7 +26,7 @@
 	usr.set_machine(src)
 	var/dat = "<HEAD><TITLE>Current Station Alerts</TITLE><META HTTP-EQUIV='Refresh' CONTENT='10'></HEAD><BODY>\n"
 	for (var/cat in src.alarms)
-		dat += text("<B>[]</B><BR>\n", cat)
+		dat += "<B>[cat]</B><BR>\n"
 		var/list/L = src.alarms[cat]
 		if(length(L))
 			for (var/alarm in L)

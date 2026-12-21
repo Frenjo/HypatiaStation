@@ -99,13 +99,13 @@
 				break
 
 // attack with item, place item on conveyor
-/obj/machinery/conveyor/attackby(obj/item/I, mob/user)
+/obj/machinery/conveyor/attack_by(obj/item/I, mob/user)
 	if(isrobot(user))
-		return //Carn: fix for borgs dropping their modules on conveyor belts
+		return ..() // Stops cyborgs from dropping their modules onto conveyor belts.
 	user.drop_item()
-	if(I && I.loc)
+	if(isnotnull(I?.loc))
 		I.forceMove(loc)
-	return
+	return TRUE
 
 // attack with hand, move pulled object onto conveyor
 /obj/machinery/conveyor/attack_hand(mob/user)

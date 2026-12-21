@@ -68,15 +68,15 @@
 
 /obj/machinery/shieldgen/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			health -= 75
 			checkhp()
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			health -= 30
 			if(prob(15))
 				malfunction = 1
 			checkhp()
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			health -= 10
 			checkhp()
 	return

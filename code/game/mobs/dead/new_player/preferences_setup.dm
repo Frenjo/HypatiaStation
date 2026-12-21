@@ -191,6 +191,9 @@
 	preview_icon.Scale(preview_icon.Width() * 2, preview_icon.Height() * 2) // Scaling here to prevent blurring in the browser.
 
 /datum/preferences/proc/dress_preview_mob(mob/living/carbon/human/mannequin)
+	// The same mannequin is used every time, so it might still have limbs missing from before.
+	var/decl/species/preview_species = GET_DECL_INSTANCE(species)
+	preview_species.create_organs(mannequin)
 	copy_to(mannequin)
 
 	// Determine what job is marked as 'High' priority, and dress them up as such.

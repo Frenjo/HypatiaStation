@@ -95,6 +95,23 @@ should be listed in the changelog upon commit though. Thanks. -->
 <!-- DO NOT REMOVE, MOVE, OR COPY THIS COMMENT! THIS MUST BE THE LAST NON-EMPTY LINE BEFORE THE LOGS #ADDTOCHANGELOGMARKER# -->
 
 <div class='commit sansserif'>
+	<h2 class='date'>21st December 2026</h2>
+	<h3 class='author'>Frenjo updated:</h3>
+	<ul class='changes bgimages16'>
+		<li class='tweak'>Doors now take a second to open and close. They can be walked through half a second into opening, and block the way half a second into closing.</li>
+		<li class='tweak'>Command, security, engineering, mining and maintenance airlocks now use the new layered airlock sprites, with their colours, letters and lights drawn as separate layers.</li>
+		<li class='tweak'>Atmospherics, medical, research, medical-research and science airlocks now use the new layered airlock sprites too.</li>
+		<li class='tweak'>Glass airlocks now use the new layered airlock sprites.</li>
+		<li class='tweak'>External airlocks now use the new layered airlock sprites, and their lights glow evenly on both sides.</li>
+		<li class='tweak'>Hatches now use the new layered airlock sprites, with lights in both top corners. All of them now open at the same speed, and security hatches are marked with an S.</li>
+		<li class='bugfix'>Fixed a few stray pixels on the standard, glass, external and airtight hatch airlock sprites.</li>
+		<li class='tweak'>CentCom, high-tech security and vault airlocks now use the new layered airlock sprites. High-tech security airlocks now open at the same speed as the others, and all four of a vault's lights blink when it denies access.</li>
+		<li class='tweak'>Freezer and mineral airlocks now use the new layered airlock sprites.</li>
+		<li class='tweak'>Plain and two-tile glass airlocks now use the new layered airlock sprites, so every airlock does now. Two-tile airlocks have lights in both top corners.</li>
+	</ul>
+</div>
+
+<div class='commit sansserif'>
 	<h2 class='date'>20th December 2026</h2>
 	<h3 class='author'>Frenjo updated:</h3>
 	<ul class='changes bgimages16'>
@@ -154,6 +171,39 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='bugfix'>Fixed the prison's solar airlock not opening or closing its doors.</li>
 		<li class='bugfix'>Fixed space not streaming past properly in places that a shuttle has already travelled through.</li>
 		<li class='bugfix'>Fixed cyborgs and drones not being able to mine rock, work on walls or use scanners such as health analysers.</li>
+		<li class='bugfix'>Fixed zombie powder wearing off making a changeling in regenerative stasis stop looking dead.</li>
+		<li class='bugfix'>Fixed shades losing the god mode that an admin gave them when they're released from a soulstone.</li>
+		<li class='bugfix'>Fixed null rods never slipping out of a clumsy person's hands.</li>
+		<li class='bugfix'>Fixed only hulks being able to punch through foamed metal.</li>
+		<li class='bugfix'>Fixed power failures also draining SMESes that aren't on the station.</li>
+		<li class='bugfix'>Fixed broken or missing legs never making people collapse. Splints stop broken legs from doing this.</li>
+		<li class='bugfix'>Fixed Obsedai not being fully set up when they join a round.</li>
+		<li class='bugfix'>Fixed Obsedai and Machines being much tougher against direct hits than intended, and weaker against damage across their whole body, such as electric shocks.</li>
+		<li class='bugfix'>Fixed Obsedai smashing walls by touching them, they now only do it on harm intent.</li>
+		<li class='bugfix'>Fixed amputated limbs, prosthetics, pacemakers and mechanical organs chosen in character setup not being applied.</li>
+		<li class='bugfix'>Fixed xenomorphs not being able to use resin doors, nests and eggs.</li>
+		<li class='bugfix'>Fixed problems for species without eyes, lungs or a brain, such as Dionaea not updating properly and body scanners not working on Machines.</li>
+		<li class='bugfix'>Fixed damage and infections in internal organs not doing anything. Damaged lungs make you gasp for air, damaged eyes blur your vision, high toxins damage your liver and infected organs slowly fail if they aren't treated.</li>
+		<li class='rscadd'>Added magnetic clips to Machines, so they can wear an ID and a belt and use their pockets without a uniform.</li>
+		<li class='tweak'>Obsedai are now too big to wear uniforms, but can wear an ID and a belt and use their pockets without one.</li>
+		<li class='rscadd'>Examining something that can be labelled with a pen now says so.</li>
+		<li class='tweak'>Labelling something with a blank label now always removes its old label, and cancelling always keeps it.</li>
+		<li class='bugfix'>Fixed labels on body bags not being removed properly, and labels on parcels being added to the old one instead of replacing it.</li>
+		<li class='rscadd'>Examining most other things that can be named, renamed or written on now says how to do it, such as unfinished robots, airlocks, books and paper.</li>
+		<li class='bugfix'>Fixed normal bullets not being able to be inscribed with a screwdriver, while rubber bullets and beanbags could be.</li>
+		<li class='bugfix'>Fixed incomplete alien skeletons looking finished after writing on their plaque.</li>
+		<li class='bugfix'>Fixed plasma burning the eyes of dead people instead of living ones. Wear something that covers your eyes in thick plasma.</li>
+		<li class='bugfix'>Fixed removing somebody's brain in surgery leaving the body counted as still having one, such as by cloning scanners.</li>
+		<li class='bugfix'>Fixed an error when using a null rod on somebody who isn't controlled by a player.</li>
+		<li class='bugfix'>Fixed some messages, such as admin PMs, ban notices and generator readouts, possibly not showing up in the chat window.</li>
+		<li class='bugfix'>Fixed using an item on many machines also hitting the machine with it on harm or disarm intent, such as loading distillery machines, the library scanner and Bunsen burners, calibrating gateways, adjusting showers and dropping things onto conveyor belts.</li>
+		<li class='tweak'>Old turrets now only take damage from being hit on harm or disarm intent.</li>
+		<li class='bugfix'>Fixed using a data card on a teleporter computer opening its menu before reading the card.</li>
+		<li class='bugfix'>Fixed the accounts database taking any card, even ones that aren't ID cards.</li>
+		<li class='spellcheck'>Fixed mounted igniters saying "the the" when their connection is disabled or fixed.</li>
+		<li class='bugfix'>Fixed using an item on power machines and lights also hitting them with it on harm or disarm intent, such as loading radiation collectors and cell racks, securing field generators and zero-point lasers, fitting light bulbs and building light fixtures.</li>
+		<li class='bugfix'>Fixed touching something to the supermatter also hitting it with the thing it had just turned to dust.</li>
+		<li class='spellcheck'>Fixed field generators and light replacers saying "the the".</li>
 	</ul>
 </div>
 

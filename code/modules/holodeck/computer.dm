@@ -228,7 +228,7 @@
 			for_no_type_check(var/turf/T, linked_holodeck.turf_list)
 				if(prob(30))
 					make_sparks(2, TRUE, T)
-				T.ex_act(3)
+				T.ex_act(EX_ACT_LIGHT)
 				T.hotspot_expose(1000, 500, 1)
 
 /obj/machinery/computer/holodeck_control/proc/derez(obj/obj, silent = 1)

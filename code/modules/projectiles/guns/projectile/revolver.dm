@@ -63,6 +63,11 @@
 		SPAN_DANGER("[src] goes off in your face!")
 	)
 
+/obj/item/gun/projectile/detective/get_examine_text(mob/user)
+	. = ..()
+	if(istype(user.mind?.assigned_job, /datum/job/detective))
+		. += SPAN_INFO("You can name it by right-clicking it.")
+
 /obj/item/gun/projectile/detective/verb/rename_gun()
 	set category = null
 	set name = "Name Gun"

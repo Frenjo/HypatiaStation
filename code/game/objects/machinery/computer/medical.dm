@@ -26,9 +26,9 @@
 		return
 	var/dat
 	if (src.temp)
-		dat = text("<TT>[src.temp]</TT><BR><BR><A href='byond://?src=\ref[src];temp=1'>Clear Screen</A>")
+		dat = "<TT>[src.temp]</TT><BR><BR><A href='byond://?src=\ref[src];temp=1'>Clear Screen</A>"
 	else
-		dat = text("Confirm Identity: <A href='byond://?src=\ref[];scan=1'>[]</A><HR>", src, (src.scan ? text("[]", src.scan.name) : "----------"))
+		dat = "Confirm Identity: <A href='byond://?src=\ref[src];scan=1'>[(src.scan ? "[src.scan.name]" : "----------")]</A><HR>"
 		if (src.authenticated)
 			switch(src.screen)
 				if(1.0)
@@ -46,11 +46,11 @@
 					dat += "<B>Record List</B>:<HR>"
 					if(isnotnull(GLOBL.data_core.general))
 						for_no_type_check(var/datum/record/R, sortRecord(GLOBL.data_core.general))
-							dat += text("<A href='byond://?src=\ref[];d_rec=\ref[]'>[]: []<BR>", src, R, R.fields["id"], R.fields["name"])
+							dat += "<A href='byond://?src=\ref[src];d_rec=\ref[R]'>[R.fields["id"]]: [R.fields["name"]]<BR>"
 							//Foreach goto(132)
-					dat += text("<HR><A href='byond://?src=\ref[];screen=1'>Back</A>", src)
+					dat += "<HR><A href='byond://?src=\ref[src];screen=1'>Back</A>"
 				if(3.0)
-					dat += text("<B>Records Maintenance</B><HR>\n<A href='byond://?src=\ref[];back=1'>Backup To Disk</A><BR>\n<A href='byond://?src=\ref[];u_load=1'>Upload From disk</A><BR>\n<A href='byond://?src=\ref[];del_all=1'>Delete All Records</A><BR>\n<BR>\n<A href='byond://?src=\ref[];screen=1'>Back</A>", src, src, src, src)
+					dat += "<B>Records Maintenance</B><HR>\n<A href='byond://?src=\ref[src];back=1'>Backup To Disk</A><BR>\n<A href='byond://?src=\ref[src];u_load=1'>Upload From disk</A><BR>\n<A href='byond://?src=\ref[src];del_all=1'>Delete All Records</A><BR>\n<BR>\n<A href='byond://?src=\ref[src];screen=1'>Back</A>"
 				if(4.0)
 					var/icon/front = new(active1.fields["photo"], dir = SOUTH)
 					var/icon/side = new(active1.fields["photo"], dir = WEST)
@@ -69,17 +69,17 @@
 					else
 						dat += "<B>General Record Lost!</B><BR>"
 					if(istype(active2, /datum/record) && GLOBL.data_core.medical.Find(active2))
-						dat += text("<BR>\n<CENTER><B>Medical Data</B></CENTER><BR>\nBlood Type: <A href='byond://?src=\ref[];field=b_type'>[]</A><BR>\nDNA: <A href='byond://?src=\ref[];field=b_dna'>[]</A><BR>\n<BR>\nMinor Disabilities: <A href='byond://?src=\ref[];field=mi_dis'>[]</A><BR>\nDetails: <A href='byond://?src=\ref[];field=mi_dis_d'>[]</A><BR>\n<BR>\nMajor Disabilities: <A href='byond://?src=\ref[];field=ma_dis'>[]</A><BR>\nDetails: <A href='byond://?src=\ref[];field=ma_dis_d'>[]</A><BR>\n<BR>\nAllergies: <A href='byond://?src=\ref[];field=alg'>[]</A><BR>\nDetails: <A href='byond://?src=\ref[];field=alg_d'>[]</A><BR>\n<BR>\nCurrent Diseases: <A href='byond://?src=\ref[];field=cdi'>[]</A> (per disease info placed in log/comment section)<BR>\nDetails: <A href='byond://?src=\ref[];field=cdi_d'>[]</A><BR>\n<BR>\nImportant Notes:<BR>\n\t<A href='byond://?src=\ref[];field=notes'>[]</A><BR>\n<BR>\n<CENTER><B>Comments/Log</B></CENTER><BR>", src, src.active2.fields["b_type"], src, src.active2.fields["b_dna"], src, src.active2.fields["mi_dis"], src, src.active2.fields["mi_dis_d"], src, src.active2.fields["ma_dis"], src, src.active2.fields["ma_dis_d"], src, src.active2.fields["alg"], src, src.active2.fields["alg_d"], src, src.active2.fields["cdi"], src, src.active2.fields["cdi_d"], src, src.active2.fields["notes"])
+						dat += "<BR>\n<CENTER><B>Medical Data</B></CENTER><BR>\nBlood Type: <A href='byond://?src=\ref[src];field=b_type'>[src.active2.fields["b_type"]]</A><BR>\nDNA: <A href='byond://?src=\ref[src];field=b_dna'>[src.active2.fields["b_dna"]]</A><BR>\n<BR>\nMinor Disabilities: <A href='byond://?src=\ref[src];field=mi_dis'>[src.active2.fields["mi_dis"]]</A><BR>\nDetails: <A href='byond://?src=\ref[src];field=mi_dis_d'>[src.active2.fields["mi_dis_d"]]</A><BR>\n<BR>\nMajor Disabilities: <A href='byond://?src=\ref[src];field=ma_dis'>[src.active2.fields["ma_dis"]]</A><BR>\nDetails: <A href='byond://?src=\ref[src];field=ma_dis_d'>[src.active2.fields["ma_dis_d"]]</A><BR>\n<BR>\nAllergies: <A href='byond://?src=\ref[src];field=alg'>[src.active2.fields["alg"]]</A><BR>\nDetails: <A href='byond://?src=\ref[src];field=alg_d'>[src.active2.fields["alg_d"]]</A><BR>\n<BR>\nCurrent Diseases: <A href='byond://?src=\ref[src];field=cdi'>[src.active2.fields["cdi"]]</A> (per disease info placed in log/comment section)<BR>\nDetails: <A href='byond://?src=\ref[src];field=cdi_d'>[src.active2.fields["cdi_d"]]</A><BR>\n<BR>\nImportant Notes:<BR>\n\t<A href='byond://?src=\ref[src];field=notes'>[src.active2.fields["notes"]]</A><BR>\n<BR>\n<CENTER><B>Comments/Log</B></CENTER><BR>"
 						var/counter = 1
 						while(active2.fields["com_[counter]"])
 							dat += "[active2.fields["com_[counter]"]]<BR><A href='byond://?src=\ref[src];del_c=[counter]'>Delete Entry</A><BR><BR>"
 							counter++
-						dat += text("<A href='byond://?src=\ref[];add_c=1'>Add Entry</A><BR><BR>", src)
-						dat += text("<A href='byond://?src=\ref[];del_r=1'>Delete Record (Medical Only)</A><BR><BR>", src)
+						dat += "<A href='byond://?src=\ref[src];add_c=1'>Add Entry</A><BR><BR>"
+						dat += "<A href='byond://?src=\ref[src];del_r=1'>Delete Record (Medical Only)</A><BR><BR>"
 					else
 						dat += "<B>Medical Record Lost!</B><BR>"
-						dat += text("<A href='byond://?src=\ref[src];new=1'>New Record</A><BR><BR>")
-					dat += text("\n<A href='byond://?src=\ref[];print_p=1'>Print Record</A><BR>\n<A href='byond://?src=\ref[];screen=2'>Back</A><BR>", src, src)
+						dat += "<A href='byond://?src=\ref[src];new=1'>New Record</A><BR><BR>"
+					dat += "\n<A href='byond://?src=\ref[src];print_p=1'>Print Record</A><BR>\n<A href='byond://?src=\ref[src];screen=2'>Back</A><BR>"
 				if(5.0)
 					dat += "<CENTER><B>Virus Database</B></CENTER>"
 					/*	Advanced diseases is weak! Feeble! Glory to virus2!
@@ -118,8 +118,8 @@
 
 				else
 		else
-			dat += text("<A href='byond://?src=\ref[];login=1'>{Log In}</A>", src)
-	SHOW_BROWSER(user, text("<HEAD><TITLE>Medical Records</TITLE></HEAD><TT>[]</TT>", dat), "window=med_rec")
+			dat += "<A href='byond://?src=\ref[src];login=1'>{Log In}</A>"
+	SHOW_BROWSER(user, "<HEAD><TITLE>Medical Records</TITLE></HEAD><TT>[dat]</TT>", "window=med_rec")
 	onclose(user, "med_rec")
 	return
 
@@ -212,7 +212,7 @@
 				src.temp += "<br><b>Details:</b><br> <A href='byond://?src=\ref[src];field=vir_desc;edit_vir=\ref[v]'>[v.fields["description"]]</A>"
 
 			if(href_list["del_all"])
-				src.temp = text("Are you sure you wish to delete all records?<br>\n\t<A href='byond://?src=\ref[];temp=1;del_all2=1'>Yes</A><br>\n\t<A href='byond://?src=\ref[];temp=1'>No</A><br>", src, src)
+				src.temp = "Are you sure you wish to delete all records?<br>\n\t<A href='byond://?src=\ref[src];temp=1;del_all2=1'>Yes</A><br>\n\t<A href='byond://?src=\ref[src];temp=1'>No</A><br>"
 
 			if(href_list["del_all2"])
 				for_no_type_check(var/datum/record/R, GLOBL.data_core.medical)
@@ -299,13 +299,13 @@
 							src.active2.fields["notes"] = t1
 					if("p_stat")
 						if(istype(active1, /datum/record))
-							src.temp = text("<B>Physical Condition:</B><BR>\n\t<A href='byond://?src=\ref[];temp=1;p_stat=deceased'>*Deceased*</A><BR>\n\t<A href='byond://?src=\ref[];temp=1;p_stat=ssd'>*SSD*</A><BR>\n\t<A href='byond://?src=\ref[];temp=1;p_stat=active'>Active</A><BR>\n\t<A href='byond://?src=\ref[];temp=1;p_stat=unfit'>Physically Unfit</A><BR>\n\t<A href='byond://?src=\ref[];temp=1;p_stat=disabled'>Disabled</A><BR>", src, src, src, src, src)
+							src.temp = "<B>Physical Condition:</B><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=deceased'>*Deceased*</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=ssd'>*SSD*</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=active'>Active</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=unfit'>Physically Unfit</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=disabled'>Disabled</A><BR>"
 					if("m_stat")
 						if(istype(active1, /datum/record))
-							src.temp = text("<B>Mental Condition:</B><BR>\n\t<A href='byond://?src=\ref[];temp=1;m_stat=insane'>*Insane*</A><BR>\n\t<A href='byond://?src=\ref[];temp=1;m_stat=unstable'>*Unstable*</A><BR>\n\t<A href='byond://?src=\ref[];temp=1;m_stat=watch'>*Watch*</A><BR>\n\t<A href='byond://?src=\ref[];temp=1;m_stat=stable'>Stable</A><BR>", src, src, src, src)
+							src.temp = "<B>Mental Condition:</B><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=insane'>*Insane*</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=unstable'>*Unstable*</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=watch'>*Watch*</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=stable'>Stable</A><BR>"
 					if("b_type")
 						if(istype(active2, /datum/record))
-							src.temp = text("<B>Blood Type:</B><BR>\n\t<A href='byond://?src=\ref[];temp=1;b_type=an'>A-</A> <A href='byond://?src=\ref[];temp=1;b_type=ap'>A+</A><BR>\n\t<A href='byond://?src=\ref[];temp=1;b_type=bn'>B-</A> <A href='byond://?src=\ref[];temp=1;b_type=bp'>B+</A><BR>\n\t<A href='byond://?src=\ref[];temp=1;b_type=abn'>AB-</A> <A href='byond://?src=\ref[];temp=1;b_type=abp'>AB+</A><BR>\n\t<A href='byond://?src=\ref[];temp=1;b_type=on'>O-</A> <A href='byond://?src=\ref[];temp=1;b_type=op'>O+</A><BR>", src, src, src, src, src, src, src, src)
+							src.temp = "<B>Blood Type:</B><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=an'>A-</A> <A href='byond://?src=\ref[src];temp=1;b_type=ap'>A+</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=bn'>B-</A> <A href='byond://?src=\ref[src];temp=1;b_type=bp'>B+</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=abn'>AB-</A> <A href='byond://?src=\ref[src];temp=1;b_type=abp'>AB+</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=on'>O-</A> <A href='byond://?src=\ref[src];temp=1;b_type=op'>O+</A><BR>"
 					if("b_dna")
 						if(istype(active1, /datum/record))
 							var/t1 = copytext(sanitize(input("Please input DNA hash:", "Med. records", src.active1.fields["dna"], null)  as text),1,MAX_MESSAGE_LEN)
@@ -378,7 +378,7 @@
 
 			if(href_list["del_r"])
 				if(src.active2)
-					src.temp = text("Are you sure you wish to delete the record (Medical Portion Only)?<br>\n\t<A href='byond://?src=\ref[];temp=1;del_r2=1'>Yes</A><br>\n\t<A href='byond://?src=\ref[];temp=1'>No</A><br>", src, src)
+					src.temp = "Are you sure you wish to delete the record (Medical Portion Only)?<br>\n\t<A href='byond://?src=\ref[src];temp=1;del_r2=1'>Yes</A><br>\n\t<A href='byond://?src=\ref[src];temp=1'>No</A><br>"
 
 			if(href_list["del_r2"])
 				if(src.active2)
@@ -450,7 +450,7 @@
 					else
 						//Foreach continue //goto(3229)
 				if (!( src.active2 ))
-					src.temp = text("Could not locate record [].", t1)
+					src.temp = "Could not locate record [t1]."
 				else
 					for_no_type_check(var/datum/record/E, GLOBL.data_core.general)
 						if(E.fields["name"] == src.active2.fields["name"] || E.fields["id"] == src.active2.fields["id"])
@@ -466,11 +466,11 @@
 					var/obj/item/paper/P = new /obj/item/paper( src.loc )
 					P.info = "<CENTER><B>Medical Record</B></CENTER><BR>"
 					if(istype(active1, /datum/record) && GLOBL.data_core.general.Find(active1))
-						P.info += text("Name: [] ID: []<BR>\nSex: []<BR>\nAge: []<BR>\nFingerprint: []<BR>\nPhysical Status: []<BR>\nMental Status: []<BR>", src.active1.fields["name"], src.active1.fields["id"], src.active1.fields["sex"], src.active1.fields["age"], src.active1.fields["fingerprint"], src.active1.fields["p_stat"], src.active1.fields["m_stat"])
+						P.info += "Name: [src.active1.fields["name"]] ID: [src.active1.fields["id"]]<BR>\nSex: [src.active1.fields["sex"]]<BR>\nAge: [src.active1.fields["age"]]<BR>\nFingerprint: [src.active1.fields["fingerprint"]]<BR>\nPhysical Status: [src.active1.fields["p_stat"]]<BR>\nMental Status: [src.active1.fields["m_stat"]]<BR>"
 					else
 						P.info += "<B>General Record Lost!</B><BR>"
 					if(istype(active2, /datum/record) && GLOBL.data_core.medical.Find(active2))
-						P.info += text("<BR>\n<CENTER><B>Medical Data</B></CENTER><BR>\nBlood Type: []<BR>\nDNA: []<BR>\n<BR>\nMinor Disabilities: []<BR>\nDetails: []<BR>\n<BR>\nMajor Disabilities: []<BR>\nDetails: []<BR>\n<BR>\nAllergies: []<BR>\nDetails: []<BR>\n<BR>\nCurrent Diseases: [] (per disease info placed in log/comment section)<BR>\nDetails: []<BR>\n<BR>\nImportant Notes:<BR>\n\t[]<BR>\n<BR>\n<CENTER><B>Comments/Log</B></CENTER><BR>", src.active2.fields["b_type"], src.active2.fields["b_dna"], src.active2.fields["mi_dis"], src.active2.fields["mi_dis_d"], src.active2.fields["ma_dis"], src.active2.fields["ma_dis_d"], src.active2.fields["alg"], src.active2.fields["alg_d"], src.active2.fields["cdi"], src.active2.fields["cdi_d"], src.active2.fields["notes"])
+						P.info += "<BR>\n<CENTER><B>Medical Data</B></CENTER><BR>\nBlood Type: [src.active2.fields["b_type"]]<BR>\nDNA: [src.active2.fields["b_dna"]]<BR>\n<BR>\nMinor Disabilities: [src.active2.fields["mi_dis"]]<BR>\nDetails: [src.active2.fields["mi_dis_d"]]<BR>\n<BR>\nMajor Disabilities: [src.active2.fields["ma_dis"]]<BR>\nDetails: [src.active2.fields["ma_dis_d"]]<BR>\n<BR>\nAllergies: [src.active2.fields["alg"]]<BR>\nDetails: [src.active2.fields["alg_d"]]<BR>\n<BR>\nCurrent Diseases: [src.active2.fields["cdi"]] (per disease info placed in log/comment section)<BR>\nDetails: [src.active2.fields["cdi_d"]]<BR>\n<BR>\nImportant Notes:<BR>\n\t[src.active2.fields["notes"]]<BR>\n<BR>\n<CENTER><B>Comments/Log</B></CENTER><BR>"
 						var/counter = 1
 						while(active2.fields["com_[counter]"])
 							P.info += "[active2.fields["com_[counter]"]]<BR>"

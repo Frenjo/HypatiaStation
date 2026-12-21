@@ -176,7 +176,7 @@
 			stuttering = max(10, stuttering)
 
 /mob/living/carbon/primitive/proc/handle_virus_updates()
-	if(status_flags & GODMODE)	return 0	//godmode
+	if(has_trait(/decl/trait/godmode))	return 0	//godmode
 	if(bodytemperature > 406)
 		for(var/datum/disease/D in viruses)
 			D.cure()
@@ -217,7 +217,7 @@
 	return
 
 /mob/living/carbon/primitive/proc/handle_temperature_damage(body_part, exposed_temperature, exposed_intensity)
-	if(status_flags & GODMODE) return
+	if(has_trait(/decl/trait/godmode)) return
 	var/discomfort = min( abs(exposed_temperature - bodytemperature)*(exposed_intensity)/2000000, 1.0)
 	//adjustFireLoss(2.5*discomfort)
 

@@ -116,7 +116,7 @@
 		var/mob/living/silicon/robot/R = user
 		if(R.emagged)
 			src.Emag()
-			usr << "You shortcircuit the [src]."
+			to_chat(usr, "You shortcircuit the [src].")
 			return
 	*/
 	to_chat(usr, "It has [uses] lights remaining.")
@@ -142,7 +142,7 @@
 	else if(!CanUse(U))
 		to_chat(U, failmsg)
 	else if(Use(U))
-		to_chat(U, SPAN_NOTICE("You replace the [target.get_fitting_name()] with the [src]."))
+		to_chat(U, SPAN_NOTICE("You replace the [target.get_fitting_name()] with \the [src]."))
 		if(target.status != LIGHT_EMPTY)
 			target.remove_bulb()
 

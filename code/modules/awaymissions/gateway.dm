@@ -128,10 +128,11 @@
 			use_power(5000)
 		return
 
-/obj/machinery/gateway/centerstation/attackby(obj/item/W, mob/user)
-	if(ismultitool(W))
+/obj/machinery/gateway/centerstation/attack_tool(obj/item/tool, mob/user)
+	if(ismultitool(tool))
 		to_chat(user, "\black The gate is already calibrated, there is no work for you to do here.")
-		return
+		return TRUE
+	return ..()
 
 
 /////////////////////////////////////Away////////////////////////
@@ -221,12 +222,12 @@
 	M.set_dir(SOUTH)
 
 
-/obj/machinery/gateway/centeraway/attackby(obj/item/W, mob/user)
-	if(ismultitool(W))
+/obj/machinery/gateway/centeraway/attack_tool(obj/item/tool, mob/user)
+	if(ismultitool(tool))
 		if(calibrated)
 			to_chat(user, "\black The gate is already calibrated, there is no work for you to do here.")
-			return
 		else
 			to_chat(user, "\blue <b>Recalibration successful!</b>: \black This gate's systems have been fine tuned. Travel to this gate will now be on target.")
 			calibrated = TRUE
-			return
+		return TRUE
+	return ..()

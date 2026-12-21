@@ -1,6 +1,10 @@
 /atom/proc/examine(mob/user, distance = -1)
 	var/list/examine_header = get_examine_header(user, distance)
 	var/list/examine_text = get_examine_text(user, distance)
+	for_no_type_check(var/datum/component/component, datum_components)
+		var/component_text = component.get_examine_text(user)
+		if(isnotnull(component_text))
+			examine_text += component_text
 	var/examine_output = jointext(examine_header + examine_text, "<br>")
 	to_chat(user, "<div class='examine'>[examine_output]</div>")
 	return distance == -1 || (get_dist(src, user) <= distance)

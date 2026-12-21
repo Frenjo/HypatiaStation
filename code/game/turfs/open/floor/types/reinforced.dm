@@ -61,10 +61,10 @@
 
 /turf/open/floor/reinforced/ex_act(severity)
 	switch(severity)
-		if(1)
+		if(EX_ACT_DEVASTATING)
 			ChangeTurf(/turf/space)
 			qdel(src)
-		if(2)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				ChangeTurf(/turf/space)
 				qdel(src)

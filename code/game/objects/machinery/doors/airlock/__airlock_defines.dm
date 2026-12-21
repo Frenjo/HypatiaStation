@@ -21,3 +21,11 @@
 #define AIRLOCK_AI_CONTROL_ENABLED			0
 #define AIRLOCK_AI_CONTROL_HACK_REQUIRED	1
 #define AIRLOCK_AI_CONTROL_HACKED			2
+
+// The states a layered airlock's overlays are built for.
+#define AIRLOCK_STATE_CLOSED 1
+#define AIRLOCK_STATE_OPEN 2
+#define AIRLOCK_STATE_OPENING 3
+#define AIRLOCK_STATE_CLOSING 4
+#define AIRLOCK_STATE_DENY 5
+#define AIRLOCK_STATE_SPARK 6

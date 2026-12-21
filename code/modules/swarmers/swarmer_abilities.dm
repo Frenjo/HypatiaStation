@@ -41,7 +41,7 @@
 // These two are global as they're also used by swarmer borg.
 /proc/swarmer_disintegrate(mob/living/user, atom/movable/target)
 	make_sparks(1, TRUE, GET_TURF(target))
-	target.ex_act(3)
+	target.ex_act(EX_ACT_LIGHT)
 	user.next_move = world.time + 9
 	return TRUE
 

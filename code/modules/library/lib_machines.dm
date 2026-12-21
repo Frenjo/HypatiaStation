@@ -406,10 +406,12 @@
 	density = TRUE
 	var/obj/item/book/cache		// Last scanned book
 
-/obj/machinery/libraryscanner/attackby(obj/O, mob/user)
-	if(istype(O, /obj/item/book))
+/obj/machinery/libraryscanner/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/book))
 		user.drop_item()
-		O.forceMove(src)
+		I.forceMove(src)
+		return TRUE
+	return ..()
 
 /obj/machinery/libraryscanner/attack_hand(mob/user)
 	usr.set_machine(src)
@@ -455,22 +457,23 @@
 	anchored = TRUE
 	density = TRUE
 
-/obj/machinery/bookbinder/attackby(obj/O, mob/user)
-	if(istype(O, /obj/item/paper))
+/obj/machinery/bookbinder/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/paper))
 		user.drop_item()
-		O.forceMove(src)
+		I.forceMove(src)
 		user.visible_message(
 			"[user] loads some paper into [src].",
 			"You load some paper into [src]."
 		)
-		src.visible_message("[src] begins to hum as it warms up its printing drums.")
+		visible_message("[src] begins to hum as it warms up its printing drums.")
 		sleep(rand(200, 400))
-		src.visible_message("[src] whirs as it prints and binds a new book.")
-		var/obj/item/book/b = new(src.loc)
-		var/obj/item/paper/paper = O
+		visible_message("[src] whirs as it prints and binds a new book.")
+		var/obj/item/book/b = new(loc)
+		var/obj/item/paper/paper = I
 		b.dat = paper.info
 		b.name = "Print Job #" + "[rand(100, 999)]"
 		b.icon_state = "book[rand(1, 7)]"
-		qdel(O)
-	else
-		..()
+		qdel(I)
+		return TRUE
+
+	return ..()

@@ -205,14 +205,14 @@
 
 /obj/machinery/ex_act(severity)
 	switch(severity)
-		if(1)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
 			return
-		if(2)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				qdel(src)
 				return
-		if(3)
+		if(EX_ACT_LIGHT)
 			if(prob(25))
 				qdel(src)
 				return

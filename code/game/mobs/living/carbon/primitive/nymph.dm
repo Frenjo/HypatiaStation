@@ -174,7 +174,7 @@
 	set desc = "Grow to a more complex form."
 
 	if(!is_alien_whitelisted(src, /decl/species/diona::name) && CONFIG_GET(/decl/configuration_entry/usealienwhitelist))
-		src << alert("You are currently not whitelisted to play as a full diona.")
+		alert(src, "You are currently not whitelisted to play as a full diona.")
 		return 0
 
 	if(length(donors) < 5)

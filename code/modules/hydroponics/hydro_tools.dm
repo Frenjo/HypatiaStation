@@ -299,9 +299,9 @@
 	mode = !mode
 	switch (mode)
 		if(1)
-			usr << "The bag now picks up all seeds in a tile at once."
+			to_chat(usr, "The bag now picks up all seeds in a tile at once.")
 		if(0)
-			usr << "The bag now picks up one seed pouch at a time."
+			to_chat(usr, "The bag now picks up one seed pouch at a time.")
 
 /obj/item/seeds/attackby(obj/item/O, mob/user)
 	..()
@@ -316,10 +316,10 @@
 					else
 						S.item_quants[G.name] = 1
 				else
-					user << "\blue The seed bag is full."
+					to_chat(user, "\blue The seed bag is full.")
 					S.updateUsrDialog()
 					return
-			user << "\blue You pick up all the seeds."
+			to_chat(user, "\blue You pick up all the seeds.")
 		else
 			if(length(S.contents) < S.capacity)
 				S.contents += src;
@@ -328,7 +328,7 @@
 				else
 					S.item_quants[name] = 1
 			else
-				user << "\blue The seed bag is full."
+				to_chat(user, "\blue The seed bag is full.")
 		S.updateUsrDialog()
 	return
 

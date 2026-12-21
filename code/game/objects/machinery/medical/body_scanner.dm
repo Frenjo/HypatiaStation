@@ -93,14 +93,14 @@
 
 /obj/machinery/bodyscanner/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			for_no_type_check(var/atom/movable/mover, src)
 				mover.forceMove(loc)
 				ex_act(severity)
 				//Foreach goto(35)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				for_no_type_check(var/atom/movable/mover, src)
 					mover.forceMove(loc)
@@ -108,7 +108,7 @@
 					//Foreach goto(108)
 				qdel(src)
 				return
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(25))
 				for_no_type_check(var/atom/movable/mover, src)
 					mover.forceMove(loc)
@@ -127,10 +127,10 @@
 
 /obj/machinery/body_scanconsole/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				qdel(src)
 				return
@@ -319,8 +319,7 @@
 						else
 							dat += "<td>[e.display_name]</td><td>-</td><td>-</td><td>Not Found</td>"
 						dat += "</tr>"
-					for(var/organ_name in occupant.internal_organs)
-						var/datum/organ/internal/i = occupant.internal_organs[organ_name]
+					for(var/datum/organ/internal/i in occupant.internal_organs)
 						var/mech = ""
 						if(i.robotic == 1)
 							mech = "Assisted:"

@@ -2088,6 +2088,11 @@
 	var/list/boxes = list() // If the boxes are stacked, they come here
 	var/boxtag = ""
 
+/obj/item/pizzabox/get_examine_text(mob/user)
+	. = ..()
+	if(!open)
+		. += SPAN_INFO("Its tag can be written on with a pen.")
+
 /obj/item/pizzabox/update_icon()
 	overlays = list()
 

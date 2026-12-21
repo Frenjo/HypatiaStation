@@ -61,18 +61,18 @@
 				to_chat(user, SPAN_INFO("You [open ? "open" : "close"] the service panel."))
 			return
 		if(ismultitool(W) && open == 1 && !l_hacking)
-			user.show_message(text("\red Now attempting to reset internal memory, please hold."), 1)
+			user.show_message("\red Now attempting to reset internal memory, please hold.", 1)
 			l_hacking = 1
 			if (do_after(usr, 100))
 				if (prob(40))
 					l_setshort = 1
 					l_set = 0
-					user.show_message(text("\red Internal memory reset.  Please give it a few seconds to reinitialize."), 1)
+					user.show_message("\red Internal memory reset.  Please give it a few seconds to reinitialize.", 1)
 					sleep(80)
 					l_setshort = 0
 					l_hacking = 0
 				else
-					user.show_message(text("\red Unable to reset internal memory."), 1)
+					user.show_message("\red Unable to reset internal memory.", 1)
 					l_hacking = 0
 			else	l_hacking = 0
 			return
@@ -91,18 +91,18 @@
 
 /obj/item/secure_storage/attack_self(mob/user)
 	user.set_machine(src)
-	var/dat = text("<TT><B>[]</B><BR>\n\nLock Status: []",src, (locked ? "LOCKED" : "UNLOCKED"))
+	var/dat = "<TT><B>[src]</B><BR>\n\nLock Status: [(locked ? "LOCKED" : "UNLOCKED")]"
 	var/message = "Code"
 	if ((l_set == 0) && (!emagged) && (!l_setshort))
-		dat += text("<p>\n<b>5-DIGIT PASSCODE NOT SET.<br>ENTER NEW PASSCODE.</b>")
+		dat += "<p>\n<b>5-DIGIT PASSCODE NOT SET.<br>ENTER NEW PASSCODE.</b>"
 	if (emagged)
-		dat += text("<p>\n<font color=red><b>LOCKING SYSTEM ERROR - 1701</b></font>")
+		dat += "<p>\n<font color=red><b>LOCKING SYSTEM ERROR - 1701</b></font>"
 	if (l_setshort)
-		dat += text("<p>\n<font color=red><b>ALERT: MEMORY SYSTEM ERROR - 6040 201</b></font>")
-	message = text("[]", code)
+		dat += "<p>\n<font color=red><b>ALERT: MEMORY SYSTEM ERROR - 6040 201</b></font>"
+	message = "[code]"
 	if (!locked)
 		message = "*****"
-	dat += text("<HR>\n>[]<BR>\n<A href='byond://?src=\ref[];type=1'>1</A>-<A href='byond://?src=\ref[];type=2'>2</A>-<A href='byond://?src=\ref[];type=3'>3</A><BR>\n<A href='byond://?src=\ref[];type=4'>4</A>-<A href='byond://?src=\ref[];type=5'>5</A>-<A href='byond://?src=\ref[];type=6'>6</A><BR>\n<A href='byond://?src=\ref[];type=7'>7</A>-<A href='byond://?src=\ref[];type=8'>8</A>-<A href='byond://?src=\ref[];type=9'>9</A><BR>\n<A href='byond://?src=\ref[];type=R'>R</A>-<A href='byond://?src=\ref[];type=0'>0</A>-<A href='byond://?src=\ref[];type=E'>E</A><BR>\n</TT>", message, src, src, src, src, src, src, src, src, src, src, src, src)
+	dat += "<HR>\n>[message]<BR>\n<A href='byond://?src=\ref[src];type=1'>1</A>-<A href='byond://?src=\ref[src];type=2'>2</A>-<A href='byond://?src=\ref[src];type=3'>3</A><BR>\n<A href='byond://?src=\ref[src];type=4'>4</A>-<A href='byond://?src=\ref[src];type=5'>5</A>-<A href='byond://?src=\ref[src];type=6'>6</A><BR>\n<A href='byond://?src=\ref[src];type=7'>7</A>-<A href='byond://?src=\ref[src];type=8'>8</A>-<A href='byond://?src=\ref[src];type=9'>9</A><BR>\n<A href='byond://?src=\ref[src];type=R'>R</A>-<A href='byond://?src=\ref[src];type=0'>0</A>-<A href='byond://?src=\ref[src];type=E'>E</A><BR>\n</TT>"
 	SHOW_BROWSER(user, dat, "window=caselock;size=300x280")
 
 /obj/item/secure_storage/Topic(href, href_list)
@@ -128,7 +128,7 @@
 				code = null
 				storage.close(usr)
 			else
-				code += text("[]", href_list["type"])
+				code += "[href_list["type"]]"
 				if (length(code) > 5)
 					code = "ERROR"
 		add_fingerprint(usr)
@@ -173,7 +173,7 @@
 	//I consider this worthless but it isn't my code so whatever.  Remove or uncomment.
 	/*attack(mob/M, mob/living/user)
 		if ((MUTATION_CLUMSY in user.mutations) && prob(50))
-			user << "\red The [src] slips out of your hand and hits your head."
+			to_chat(user, "\red The [src] slips out of your hand and hits your head.")
 			user.take_organ_damage(10)
 			user.Paralyse(2)
 			return
@@ -190,7 +190,7 @@
 				if (H.stat < 2 && H.health < 50 && prob(90))
 				// ******* Check
 					if (istype(H, /obj/item/clothing/head) && H.flags & 8 && prob(80))
-						H << "\red The helmet protects you from being hit hard in the head!"
+						to_chat(H, "\red The helmet protects you from being hit hard in the head!")
 						return
 					var/time = rand(2, 6)
 					if (prob(75))
@@ -201,7 +201,7 @@
 					for(var/mob/O in viewers(H, null))
 						O.show_message(text("\red <B>[] has been knocked unconscious!</B>", H), 1, "\red You hear someone fall.", 2)
 				else
-					H << text("\red [] tried to knock you unconcious!",user)
+					to_chat(H, text("\red [] tried to knock you unconcious!",user))
 					H.eye_blurry += 3
 
 		return*/

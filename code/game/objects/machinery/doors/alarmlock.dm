@@ -1,6 +1,9 @@
 /obj/machinery/door/airlock/alarmlock
 	name = "Glass Alarm Airlock"
-	icon = 'icons/obj/doors/glass.dmi'
+	icon = 'icons/obj/doors/station/glass_base.dmi'
+	door_colour = "#d3d1d1"
+	stripe_base = null
+	overlays_file = 'icons/obj/doors/station/glass_overlays.dmi'
 	opacity = FALSE
 	glass = 1
 

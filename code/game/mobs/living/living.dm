@@ -14,7 +14,7 @@
 /mob/living/point(atom/A as mob|obj|turf in view())
 	if(src.stat || !src.canmove || src.restrained())
 		return 0
-	if(src.status_flags & FAKEDEATH)
+	if(src.has_trait(/decl/trait/fake_death))
 		return 0
 	if(!..())
 		return 0
@@ -145,7 +145,7 @@ default behaviour is:
 		to_chat(src, SPAN_INFO("You have given up life and succumbed to death."))
 
 /mob/living/proc/updatehealth()
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		health = 100
 		stat = CONSCIOUS
 	else
@@ -213,7 +213,7 @@ default behaviour is:
 	return bruteloss
 
 /mob/living/proc/adjustBruteLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	bruteloss = min(max(bruteloss + amount, 0), (maxHealth * 2))
 
@@ -221,12 +221,12 @@ default behaviour is:
 	return oxyloss
 
 /mob/living/proc/adjustOxyLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	oxyloss = min(max(oxyloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/setOxyLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	oxyloss = amount
 
@@ -234,12 +234,12 @@ default behaviour is:
 	return toxloss
 
 /mob/living/proc/adjustToxLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	toxloss = min(max(toxloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/setToxLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	toxloss = amount
 
@@ -247,7 +247,7 @@ default behaviour is:
 	return fireloss
 
 /mob/living/proc/adjustFireLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	fireloss = min(max(fireloss + amount, 0), (maxHealth * 2))
 
@@ -255,12 +255,12 @@ default behaviour is:
 	return cloneloss
 
 /mob/living/proc/adjustCloneLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	cloneloss = min(max(cloneloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/setCloneLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	cloneloss = amount
 
@@ -268,12 +268,12 @@ default behaviour is:
 	return brainloss
 
 /mob/living/proc/adjustBrainLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	brainloss = min(max(brainloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/setBrainLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	brainloss = amount
 
@@ -281,12 +281,12 @@ default behaviour is:
 	return halloss
 
 /mob/living/proc/adjustHalLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	halloss = min(max(halloss + amount, 0), (maxHealth * 2))
 
 /mob/living/proc/setHalLoss(amount)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	halloss = amount
 
@@ -344,7 +344,7 @@ default behaviour is:
 
 // damage ONE external organ, organ gets randomly selected from damaged ones.
 /mob/living/proc/take_organ_damage(brute, burn)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	adjustBruteLoss(brute)
 	adjustFireLoss(burn)
@@ -358,7 +358,7 @@ default behaviour is:
 
 // damage MANY external organs, in random order
 /mob/living/proc/take_overall_damage(brute, burn, used_weapon = null)
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		return 0	//godmode
 	adjustBruteLoss(brute)
 	adjustFireLoss(burn)

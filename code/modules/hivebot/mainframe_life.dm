@@ -38,7 +38,7 @@
 		AdjustStunned(-1)
 
 /mob/living/silicon/hivebot_mainframe/updatehealth()
-	if(status_flags & GODMODE)
+	if(has_trait(/decl/trait/godmode))
 		health = maxHealth
 		stat = CONSCIOUS
 		return

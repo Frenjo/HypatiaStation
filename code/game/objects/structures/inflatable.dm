@@ -47,13 +47,13 @@
 
 /obj/structure/inflatable/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			deflate(1)
 			return
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(50))
 				deflate(1)
 				return

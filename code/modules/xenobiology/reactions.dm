@@ -563,12 +563,12 @@
 /datum/chemical_reaction/slimefoam/on_reaction(var/datum/reagents/holder, var/created_volume)
 	var/turf/location = GET_TURF(holder.my_atom)
 	for(var/mob/M in viewers(5, location))
-		M << "\red The solution violently bubbles!"
+		to_chat(M, "\red The solution violently bubbles!")
 
 	location = GET_TURF(holder.my_atom)
 
 	for(var/mob/M in viewers(5, location))
-		M << "\red The solution spews out foam!"
+		to_chat(M, "\red The solution spews out foam!")
 
 	//to_world("Holder volume is [holder.total_volume]")
 	//for(var/datum/reagent/R in holder.reagent_list)

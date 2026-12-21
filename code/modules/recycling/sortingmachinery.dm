@@ -9,6 +9,10 @@
 	var/obj/wrapped = null
 	var/sortTag = 0
 
+/obj/structure/big_delivery/initialise()
+	. = ..()
+	add_component(/datum/component/renameable)
+
 /obj/structure/big_delivery/Destroy()
 	if(wrapped) //sometimes items can disappear. For example, bombs. --rastaf0
 		wrapped.forceMove(GET_TURF(src))
@@ -38,15 +42,6 @@
 			to_chat(user, SPAN_INFO("*[tag]*"))
 			src.sortTag = O.currTag
 			playsound(src, 'sound/machines/twobeep.ogg', 100, 1)
-
-	else if(istype(W, /obj/item/pen))
-		var/str = copytext(sanitize(input(usr, "Label text?", "Set label", "")), 1, MAX_NAME_LEN)
-		if(!str || !length(str))
-			to_chat(usr, SPAN_WARNING("Invalid text."))
-			return
-		for(var/mob/M in viewers())
-			to_chat(M, SPAN_INFO("[user] labels [src] as [str]."))
-		src.name = "[src.name] ([str])"
 	return
 
 
@@ -58,6 +53,10 @@
 
 	var/obj/item/wrapped = null
 	var/sortTag = 0
+
+/obj/item/small_delivery/initialise()
+	. = ..()
+	add_component(/datum/component/renameable)
 
 /obj/item/small_delivery/return_inv()
 	. = ..()
@@ -85,17 +84,6 @@
 			to_chat(user, SPAN_INFO("*[tag]*"))
 			src.sortTag = O.currTag
 			playsound(src, 'sound/machines/twobeep.ogg', 100, 1)
-
-	else if(istype(W, /obj/item/pen))
-		var/str = copytext(sanitize(input(usr, "Label text?", "Set label", "")), 1, MAX_NAME_LEN)
-		if(!str || !length(str))
-			to_chat(usr, SPAN_WARNING("Invalid text."))
-			return
-		user.visible_message(
-			SPAN_INFO("[user] labels \the [src] as [str]."),
-			SPAN_INFO("You label \the [src] as [str].")
-		)
-		name = "[name] ([str])"
 	return
 
 

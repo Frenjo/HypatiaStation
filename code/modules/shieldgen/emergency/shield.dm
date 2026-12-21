@@ -81,13 +81,13 @@
 
 /obj/effect/shield/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			if(prob(75))
 				qdel(src)
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				qdel(src)
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(25))
 				qdel(src)
 

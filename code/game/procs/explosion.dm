@@ -113,7 +113,7 @@
 
 /proc/secondaryexplosion(turf/epicenter, range)
 	for_no_type_check(var/turf/tile, RANGE_TURFS(epicenter, range))
-		tile.ex_act(2)
+		tile.ex_act(EX_ACT_HEAVY)
 
 ///// Z-Level Stuff
 /proc/explosion_z_transfer(turf/epicenter, devastation_range, heavy_impact_range, light_impact_range, flash_range, up = 1, down = 1)

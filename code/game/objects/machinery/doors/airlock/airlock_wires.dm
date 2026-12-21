@@ -19,7 +19,7 @@
 
 /datum/wires/airlock/CanUse(mob/living/L)
 	var/obj/machinery/door/airlock/A = holder
-	return A.panel_open && !L.small
+	return A.panel_open && !L.has_trait(/decl/trait/small)
 
 /datum/wires/airlock/GetInteractWindow()
 	var/obj/machinery/door/airlock/A = holder

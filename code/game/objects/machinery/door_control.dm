@@ -161,10 +161,12 @@
 /obj/machinery/driver_button/attack_ai(mob/user)
 	return src.attack_hand(user)
 
-/obj/machinery/driver_button/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/detective_scanner))
-		return
-	return attack_hand(user)
+/obj/machinery/driver_button/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/detective_scanner))
+		return ..()
+	. = attack_hand(user)
+	if(!.)
+		. = ..()
 
 /obj/machinery/driver_button/attack_hand(mob/user)
 	src.add_fingerprint(usr)

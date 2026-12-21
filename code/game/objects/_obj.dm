@@ -154,6 +154,10 @@
 /obj/proc/hide(h)
 	return
 
+// Called by the renameable component when our label changes. The label is null if it was removed.
+/obj/proc/on_labelled(label)
+	return
+
 /obj/proc/hear_talk(mob/speaker, message, verbage, decl/language/speaking, alt_name, italics)
 /*
 	var/mob/mo = locate(/mob) in src

@@ -26,8 +26,21 @@
 	if(E.internal_organs == null)
 		E.internal_organs = list()
 	E.internal_organs += src
-	H.internal_organs[src.name] = src
+	H.internal_organs += src
 	src.owner = H
+
+// Takes us out of our owner, such as when a brain is removed in surgery.
+/datum/organ/internal/proc/remove()
+	if(isnull(owner))
+		return
+	var/datum/organ/external/E = owner.organs_by_name[parent_organ]
+	E?.internal_organs -= src
+	owner.internal_organs -= src
+	for(var/organ_name in owner.internal_organs_by_name)
+		if(owner.internal_organs_by_name[organ_name] == src)
+			owner.internal_organs_by_name -= organ_name
+			break
+	owner = null
 
 /datum/organ/internal/process()
 	//Process infections
@@ -119,12 +132,13 @@
 	parent_organ = "chest"
 
 /datum/organ/internal/lungs/process()
+	. = ..()
 	if(is_bruised())
 		if(prob(2))
-			spawn owner.emote("me", 1, "coughs up blood!")
+			spawn owner?.emote("me", 1, "coughs up blood!")
 			owner.drip(10)
 		if(prob(4))
-			spawn owner.emote("me", 1, "gasps for air!")
+			spawn owner?.emote("me", 1, "gasps for air!")
 			owner.losebreath += 15
 
 
@@ -134,6 +148,7 @@
 	var/process_accuracy = 10
 
 /datum/organ/internal/liver/process()
+	. = ..()
 	if(owner.life_tick % process_accuracy == 0)
 		if(src.damage < 0)
 			src.damage = 0
@@ -145,8 +160,7 @@
 				src.damage += 0.2 * process_accuracy
 			//Damaged one shares the fun
 			else
-				var/victim = pick(owner.internal_organs)
-				var/datum/organ/internal/O = owner.internal_organs[victim]
+				var/datum/organ/internal/O = pick(owner.internal_organs)
 				O.damage += 0.2  * process_accuracy
 
 		//Detox can heal small amounts of damage
@@ -180,6 +194,7 @@
 	parent_organ = "head"
 
 /datum/organ/internal/eyes/process() //Eye damage replaces the old eye_stat var.
+	. = ..()
 	if(is_bruised())
 		owner.eye_blurry = 20
 	if(is_broken())

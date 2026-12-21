@@ -21,13 +21,14 @@
 	var/enzymes = 0
 	var/water = 0
 
-/obj/machinery/centrifuge/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/reagent_holder/food))
-		user.u_equip(W)
-		W.forceMove(src)
-		input += W
-	else
-		..()
+/obj/machinery/centrifuge/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder/food))
+		user.u_equip(I)
+		I.forceMove(src)
+		input += I
+		return TRUE
+
+	return ..()
 
 /obj/machinery/centrifuge/attack_hand(mob/user)
 	for(var/obj/item/reagent_holder/food/F in output)

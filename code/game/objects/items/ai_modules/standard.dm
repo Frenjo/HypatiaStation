@@ -75,7 +75,7 @@
 /obj/item/ai_module/freeform/transmitInstructions(mob/living/silicon/target, mob/sender)
 	..()
 	var/law = "[newFreeFormLaw]"
-	target << law
+	to_chat(target, law)
 	target.add_supplied_law(10, law)
 */
 

@@ -131,10 +131,10 @@
 	if(!isliving(usr)) return
 	if(usr.stat) return
 	if(active_device)
-		usr << "You already have \the [active_device] deployed."
+		to_chat(usr, "You already have \the [active_device] deployed.")
 		return
 	if(!length(mounted_devices))
-		usr << "You do not have any devices mounted on \the [src]."
+		to_chat(usr, "You do not have any devices mounted on \the [src].")
 		return
 /obj/item/clothing/suit/space/rig/verb/stow_mounted_device()
 	set category = PANEL_OBJECT
@@ -148,7 +148,7 @@
 	if(!isliving(usr)) return
 	if(usr.stat) return
 	if(!active_device)
-		usr << "You have no device currently deployed."
+		to_chat(usr, "You have no device currently deployed.")
 		return
 */
 

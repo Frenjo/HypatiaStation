@@ -95,13 +95,13 @@
 						if(W.infection_check())
 							W.germ_level += 1
 
-			if(E.name in list("l_leg", "l_foot", "r_leg", "r_foot") && !lying)
+			if((E.name in list("l_leg", "l_foot", "r_leg", "r_foot")) && !lying)
 				if(!E.is_usable() || E.is_malfunctioning() || (E.is_broken() && !(E.status & ORGAN_SPLINTED)))
 					leg_tally--			// let it fail even if just foot&leg
 
-	// standing is poor
-	if(leg_tally <= 0 && !paralysis && !(lying || resting) && prob(5))
-		if(isnotnull(species) && HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_PAIN))
+	// Standing is poor, unless we're sitting on something.
+	if(leg_tally <= 0 && !paralysis && !(lying || resting || buckled) && prob(5))
+		if(isnull(species) || !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_PAIN))
 			emote("scream")
 		emote("collapse")
 		paralysis = 10

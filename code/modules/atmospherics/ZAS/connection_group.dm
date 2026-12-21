@@ -101,7 +101,7 @@ Class Procs:
 		//Check for knocking people over
 		if(ismob(M) && differential > global.vsc.airflow_stun_pressure)
 			var/mob/victim = M
-			if(victim.status_flags & GODMODE)
+			if(victim.has_trait(/decl/trait/godmode))
 				continue
 			victim.airflow_stun()
 

@@ -10,22 +10,26 @@
 	var/obj/item/reagent_holder/held_container
 	var/heat_time = 50
 
-/obj/machinery/bunsen_burner/attackby(obj/item/W, mob/user)
-	if(istype(W, /obj/item/reagent_holder))
-		if(held_container)
+/obj/machinery/bunsen_burner/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/reagent_holder))
+		if(isnotnull(held_container))
 			to_chat(user, SPAN_WARNING("You must remove \the [held_container] first."))
 		else
 			user.drop_item(src)
-			held_container = W
+			held_container = I
 			held_container.forceMove(src)
 			to_chat(user, SPAN_INFO("You put \the [held_container] onto \the [src]."))
-			var/image/I = image("icon" = W, "layer" = FLOAT_LAYER)
-			underlays += I
+			var/image/underlay = image("icon" = I, "layer" = FLOAT_LAYER)
+			underlays += underlay
 			if(heating)
 				spawn(heat_time)
 					try_heating()
-	else
-		to_chat(user, SPAN_WARNING("You can't put \the [W] onto \the [src]."))
+		return TRUE
+
+	. = ..()
+	if(!.)
+		to_chat(user, SPAN_WARNING("You can't put \the [I] onto \the [src]."))
+		return TRUE
 
 /obj/machinery/bunsen_burner/attack_hand(mob/user)
 	if(held_container)

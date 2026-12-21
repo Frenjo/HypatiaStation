@@ -24,7 +24,10 @@ GLOBAL_GLOBL_INIT(chicken_count, 0)
 	health = 10
 	var/eggsleft = 0
 	var/body_color
-	small = 1
+
+/mob/living/simple/chicken/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/small)
+	return innate_traits
 
 /mob/living/simple/chicken/New()
 	..()
@@ -106,7 +109,10 @@ GLOBAL_GLOBL_INIT(chicken_count, 0)
 	attacktext = "kicks"
 	health = 1
 	var/amount_grown = 0
-	small = 1
+
+/mob/living/simple/chick/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/small)
+	return innate_traits
 
 /mob/living/simple/chick/New()
 	..()

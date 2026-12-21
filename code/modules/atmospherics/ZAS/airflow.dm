@@ -92,7 +92,7 @@ Contains helper procs for airflow, handled in /connection_group.
 		step_away(src, loc)
 	if(ismob(src))
 		var/mob/M = src
-		if(M.status_flags & GODMODE)
+		if(M.has_trait(/decl/trait/godmode))
 			return
 		if(ishuman(src))
 			var/mob/living/carbon/human/H = src
@@ -160,7 +160,7 @@ Contains helper procs for airflow, handled in /connection_group.
 		step_away(src, loc)
 	if(ismob(src))
 		var/mob/mob = src
-		if(mob.status_flags & GODMODE)
+		if(mob.has_trait(/decl/trait/godmode))
 			return
 		if(ishuman(mob))
 			var/mob/living/carbon/human/human = mob

@@ -78,14 +78,14 @@
 
 /obj/item/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(50))
 				qdel(src)
 				return
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(5))
 				qdel(src)
 				return
@@ -342,7 +342,7 @@
 			if(SLOT_ID_BELT)
 				if(isnotnull(H.belt))
 					return FALSE
-				if(isnull(H.wear_uniform))
+				if(!H.has_uniform_slots())
 					if(!disable_warning)
 						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
 					return FALSE
@@ -390,7 +390,7 @@
 			if(SLOT_ID_ID_STORE)
 				if(isnotnull(H.id_store))
 					return FALSE
-				if(isnull(H.wear_uniform))
+				if(!H.has_uniform_slots())
 					if(!disable_warning)
 						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
 					return FALSE
@@ -400,7 +400,7 @@
 			if(SLOT_ID_L_POCKET)
 				if(isnotnull(H.l_pocket))
 					return FALSE
-				if(isnull(H.wear_uniform))
+				if(!H.has_uniform_slots())
 					if(!disable_warning)
 						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
 					return FALSE
@@ -412,7 +412,7 @@
 			if(SLOT_ID_R_POCKET)
 				if(isnotnull(H.r_pocket))
 					return FALSE
-				if(isnull(H.wear_uniform))
+				if(!H.has_uniform_slots())
 					if(!disable_warning)
 						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
 					return FALSE
@@ -508,7 +508,7 @@
 		to_chat(user, SPAN_WARNING("You're going to need to remove the eye covering first."))
 		return
 
-	if(isalien(M) || isslime(M))//Aliens don't have eyes./N     slimes also don't have eyes!
+	if(isalien(M) || isslime(M) || (istype(H) && isnull(H.internal_organs_by_name["eyes"])))//Aliens don't have eyes./N     slimes also don't have eyes!
 		to_chat(user, SPAN_WARNING("You cannot locate any eyes on this creature!"))
 		return
 
@@ -520,7 +520,7 @@
 	//if((MUTATION_CLUMSY in user.mutations) && prob(50))
 	//	M = user
 		/*
-		M << "\red You stab yourself in the eye."
+		to_chat(M, "\red You stab yourself in the eye.")
 		M.sdisabilities |= BLIND
 		M.weakened += 4
 		M.adjustBruteLoss(10)
@@ -537,7 +537,7 @@
 		)
 
 	if(ishuman(M))
-		var/datum/organ/internal/eyes/eyes = H.internal_organs["eyes"]
+		var/datum/organ/internal/eyes/eyes = H.internal_organs_by_name["eyes"]
 		eyes.damage += rand(3, 4)
 		if(eyes.damage >= eyes.min_bruised_damage)
 			if(M.stat != DEAD)

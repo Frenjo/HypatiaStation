@@ -42,6 +42,7 @@
 
 /obj/item/photo/get_examine_text(mob/user)
 	. = ..()
+	. += SPAN_INFO("The back can be written on with a pen, and it can be renamed by right-clicking it.")
 	if(!in_range(src, user))
 		. += SPAN_WARNING("It is too far away.")
 		return
@@ -64,7 +65,7 @@
 	var/n_name = copytext(sanitize(input(usr, "What would you like to label the photo?", "Photo Labelling", null) as text), 1, MAX_NAME_LEN)
 	//loc.loc check is for making possible renaming photos in clipboards
 	if(((loc == usr || (loc.loc && loc.loc == usr)) && usr.stat == CONSCIOUS))
-		name = "photo[(n_name ? text("- '[n_name]'") : null)]"
+		name = "photo[(n_name ? "- '[n_name]'" : null)]"
 	add_fingerprint(usr)
 	return
 
@@ -199,9 +200,9 @@
 					holding = "They are holding \a [A.r_hand]"
 
 		if(!mob_detail)
-			mob_detail = "You can see [A] on the photo[A:health < 75 ? " - [A] looks hurt":""].[holding ? " [holding]":"."]. "
+			mob_detail = "You can see [A] on the photo[A.health < 75 ? " - [A] looks hurt":""].[holding ? " [holding]":"."]. "
 		else
-			mob_detail += "You can also see [A] on the photo[A:health < 75 ? " - [A] looks hurt":""].[holding ? " [holding]":"."]."
+			mob_detail += "You can also see [A] on the photo[A.health < 75 ? " - [A] looks hurt":""].[holding ? " [holding]":"."]."
 	return mob_detail
 
 /obj/item/camera/afterattack(atom/target, mob/user, flag)

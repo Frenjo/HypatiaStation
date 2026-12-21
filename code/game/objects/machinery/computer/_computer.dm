@@ -32,10 +32,10 @@
 
 /obj/machinery/computer/ex_act(severity)
 	switch(severity)
-		if(1.0)
+		if(EX_ACT_DEVASTATING)
 			qdel(src)
 			return
-		if(2.0)
+		if(EX_ACT_HEAVY)
 			if(prob(25))
 				qdel(src)
 				return
@@ -43,7 +43,7 @@
 				for(var/x in verbs)
 					verbs -= x
 				set_broken()
-		if(3.0)
+		if(EX_ACT_LIGHT)
 			if(prob(25))
 				for(var/x in verbs)
 					verbs -= x
