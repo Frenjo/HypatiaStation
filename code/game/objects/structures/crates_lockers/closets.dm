@@ -189,44 +189,64 @@
 		src.dump_contents()
 		qdel(src)
 
-/obj/structure/closet/attackby(obj/item/W, mob/user)
-	if(src.opened)
-		if(istype(W, /obj/item/grab))
-			var/obj/item/grab/grab = W
-			src.MouseDrop_T(grab.affecting, user)		//act like they were dragged onto the closet
-		if(istype(W, /obj/item/tk_grab))
-			return FALSE
-		if(iswelder(W))
-			var/obj/item/welding_torch/WT = W
-			if(!WT.remove_fuel(0, user))
-				return
-			new /obj/item/stack/sheet/steel(loc)
-			visible_message(
-				SPAN_NOTICE("\The [src] has been cut apart by [user] with \the [WT]."),
-				SPAN_WARNING("You hear welding.")
-			)
-			qdel(src)
-			return
-		if(isrobot(user))
-			return
-		usr.drop_item()
-		if(W)
-			W.forceMove(loc)
-	else if(istype(W, /obj/item/package_wrap))
-		return
-	else if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-		if(!WT.remove_fuel(0, user))
-			return
-		src.welded = !src.welded
-		src.update_icon()
-		visible_message(
-			SPAN_WARNING("[src] has been [welded ? "welded shut" : "unwelded"] by [user.name]."),
-			SPAN_WARNING("You hear welding.")
-		)
-	else
-		src.attack_hand(user)
-	return
+// Returns TRUE if this can be welded shut, or cut apart if it's open.
+/obj/structure/closet/proc/can_weld()
+	return TRUE
+
+/obj/structure/closet/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool) && can_weld())
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(opened)
+			if(welder.do_job(
+				tool, user, src,
+				message = SPAN_NOTICE("You cut \the [src] apart with \the [tool]."),
+				others_message = SPAN_NOTICE("\The [src] has been cut apart by [user] with \the [tool]."),
+				heard_message = SPAN_WARNING("You hear welding.")
+			))
+				new /obj/item/stack/sheet/steel(loc)
+				qdel(src)
+		else if(welder.do_job(
+			tool, user, src,
+			message = SPAN_WARNING("You [welded ? "unweld \the [src]" : "weld \the [src] shut"]."),
+			others_message = SPAN_WARNING("\The [src] has been [welded ? "unwelded" : "welded shut"] by [user]."),
+			heard_message = SPAN_WARNING("You hear welding.")
+		))
+			welded = !welded
+			update_icon()
+		return TRUE
+
+	return ..()
+
+/obj/structure/closet/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
+	if(!opened)
+		return FALSE
+
+	MouseDrop_T(grabbed, user) // Acts like they were dragged onto the closet.
+	qdel(grab)
+	return TRUE
+
+/obj/structure/closet/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+	return opened ? put_in(I, user) : use_on_closed(I, user)
+
+// Called when an item is used on this while it's open. Returns TRUE if that was handled.
+/obj/structure/closet/proc/put_in(obj/item/I, mob/user)
+	if(istype(I, /obj/item/tk_grab) || isrobot(user))
+		return FALSE
+
+	user.drop_item()
+	if(!GC_DESTROYED(I))
+		I.forceMove(loc)
+	return TRUE
+
+// Called when an item is used on this while it's closed. Returns TRUE if that was handled.
+/obj/structure/closet/proc/use_on_closed(obj/item/I, mob/user)
+	if(istype(I, /obj/item/package_wrap)) // This wraps it up in afterattack().
+		return FALSE
+
+	attack_hand(user)
+	return I.would_hit(user)
 
 /obj/structure/closet/MouseDrop_T(atom/movable/O, mob/user)
 	if(istype(O, /atom/movable/screen))	//fix for HUD elements making their way into the world	-Pete

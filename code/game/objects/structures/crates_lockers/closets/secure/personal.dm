@@ -5,48 +5,35 @@
 
 	var/registered_name = null
 
-/obj/structure/closet/secure/personal/attackby(obj/item/W, mob/user)
-	if(src.opened)
-		if(istype(W, /obj/item/grab))
-			var/obj/item/grab/grab = W
-			src.MouseDrop_T(grab.affecting, user)      //act like they were dragged onto the closet
-		user.drop_item()
-		if(W)
-			W.forceMove(loc)
-	else if(istype(W, /obj/item/card/id))
-		if(src.broken)
-			to_chat(user, SPAN_WARNING("It appears to be broken."))
-			return
-		var/obj/item/card/id/I = W
-		if(!I || !I.registered_name)
-			return
-		if(src.allowed(user) || !src.registered_name || (istype(I) && (src.registered_name == I.registered_name)))
-			//they can open all lockers, or nobody owns this, or they own this locker
-			src.locked = !(src.locked)
-			if(src.locked)
-				src.icon_state = src.icon_locked
-			else
-				src.icon_state = src.icon_closed
+/obj/structure/closet/secure/personal/can_weld()
+	return FALSE
 
-			if(!src.registered_name)
-				src.registered_name = I.registered_name
-				src.desc = "Owned by [I.registered_name]."
-		else
-			FEEDBACK_ACCESS_DENIED(user)
-	else if((istype(W, /obj/item/card/emag) || istype(W, /obj/item/melee/energy/blade)) && !src.broken)
-		broken = 1
-		locked = 0
-		desc = "It appears to be broken."
-		icon_state = src.icon_broken
-		if(istype(W, /obj/item/melee/energy/blade))
-			make_sparks(5, FALSE, loc)
-			playsound(src, 'sound/weapons/melee/blade1.ogg', 50, 1)
-			playsound(src, "sparks", 50, 1)
-			for(var/mob/O in viewers(user, 3))
-				O.show_message(SPAN_INFO("The locker has been sliced open by [user] with an energy blade!"), 1, SPAN_WARNING("You hear metal being sliced and sparks flying."), 2)
-	else
+/obj/structure/closet/secure/personal/use_on_closed(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card/id))
+		swipe_id(I, user)
+		return TRUE
+	if(istype(I, /obj/item/package_wrap) || (istype(I, /obj/item/melee/energy/blade) && !broken))
+		return ..()
+
+	FEEDBACK_ACCESS_DENIED(user)
+	return I.would_hit(user)
+
+/obj/structure/closet/secure/personal/proc/swipe_id(obj/item/card/id/card, mob/user)
+	if(broken)
+		to_chat(user, SPAN_WARNING("It appears to be broken."))
+		return
+	if(!card.registered_name)
+		return
+	// They can open all lockers, or nobody owns this, or they own this locker.
+	if(!allowed(user) && registered_name && registered_name != card.registered_name)
 		FEEDBACK_ACCESS_DENIED(user)
-	return
+		return
+
+	locked = !locked
+	update_icon()
+	if(!registered_name)
+		registered_name = card.registered_name
+		desc = "Owned by [card.registered_name]."
 
 /obj/structure/closet/secure/personal/standard
 	starts_with = list(

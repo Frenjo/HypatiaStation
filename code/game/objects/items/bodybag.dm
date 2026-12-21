@@ -53,8 +53,17 @@
 
 	return ..()
 
-/obj/structure/closet/body_bag/attackby(obj/item/W, mob/user)
-	return //Doesn't need to run the parent. Since when can fucking bodybags be welded shut? -Agouri
+/obj/structure/closet/body_bag/can_weld()
+	return FALSE // Since when can fucking bodybags be welded shut? -Agouri
+
+/obj/structure/closet/body_bag/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
+	return FALSE
+
+/obj/structure/closet/body_bag/put_in(obj/item/I, mob/user)
+	return FALSE
+
+/obj/structure/closet/body_bag/use_on_closed(obj/item/I, mob/user)
+	return FALSE
 
 /obj/structure/closet/body_bag/close()
 	if(..())

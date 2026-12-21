@@ -40,7 +40,7 @@
 	if(climbable)
 		structure_shaken()
 
-	return
+	return TRUE
 
 /obj/structure/closet/crate/close()
 	if(!src.opened)
@@ -66,38 +66,44 @@
 	src.opened = 0
 	return TRUE
 
-/obj/structure/closet/crate/attackby(obj/item/W, mob/user)
-	if(opened)
-		if(isrobot(user))
-			return
-		user.drop_item()
-		if(W)
-			W.forceMove(loc)
-	else if(istype(W, /obj/item/package_wrap))
-		return
-	else if(iscable(W))
+/obj/structure/closet/crate/can_weld()
+	return FALSE
+
+/obj/structure/closet/crate/attack_tool(obj/item/tool, mob/user)
+	if(iscable(tool) && !opened)
 		if(rigged)
 			to_chat(user, SPAN_NOTICE("[src] is already rigged!"))
-			return
-		to_chat(user, SPAN_NOTICE("You rig [src]."))
-		user.drop_item()
-		qdel(W)
-		rigged = 1
-		return
-	else if(istype(W, /obj/item/radio/electropack))
-		if(rigged)
-			to_chat(user, SPAN_NOTICE("You attach [W] to [src]."))
-			user.drop_item()
-			W.forceMove(src)
-			return
-	else if(iswirecutter(W))
-		if(rigged)
-			to_chat(user, SPAN_NOTICE("You cut away the wiring."))
-			playsound(loc, 'sound/items/Wirecutter.ogg', 100, 1)
+			return TRUE
+		var/obj/item/stack/cable_coil/coil = tool
+		var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(cable.do_job(tool, user, src, message = SPAN_NOTICE("You rig [src].")) && cable.use_up(tool, coil.amount)) // This takes the whole coil.
+			rigged = 1
+		return TRUE
+
+	if(iswirecutter(tool) && !opened && rigged)
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(tool, user, src, message = SPAN_NOTICE("You cut away the wiring."), volume = 100))
 			rigged = 0
-			return
-	else
-		return attack_hand(user)
+		return TRUE
+
+	return ..()
+
+/obj/structure/closet/crate/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
+	return FALSE // People don't fit in these.
+
+/obj/structure/closet/crate/use_on_closed(obj/item/I, mob/user)
+	if(iswirecutter(I))
+		return FALSE
+
+	if(istype(I, /obj/item/radio/electropack))
+		if(!rigged)
+			return FALSE
+		to_chat(user, SPAN_NOTICE("You attach [I] to [src]."))
+		user.drop_item()
+		I.forceMove(src)
+		return TRUE
+
+	return ..()
 
 /obj/structure/closet/crate/ex_act(severity)
 	switch(severity)

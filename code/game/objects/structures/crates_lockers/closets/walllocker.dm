@@ -24,8 +24,11 @@
 	src.attack_hand(user)
 	return
 
-/obj/structure/closet/walllocker/emerglocker/attackby(obj/item/W, mob/user)
-	return
+/obj/structure/closet/walllocker/emerglocker/can_weld()
+	return FALSE
+
+/obj/structure/closet/walllocker/emerglocker/use_on_closed(obj/item/I, mob/user)
+	return FALSE
 
 /obj/structure/closet/walllocker/emerglocker/attack_hand(mob/user)
 	if(isAI(user))	//Added by Strumpetplaya - AI shouldn't be able to

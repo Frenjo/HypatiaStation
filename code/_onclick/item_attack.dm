@@ -53,6 +53,17 @@
 	thing.after_attack(src, source, .) // Runs post-attack behaviour.
 
 /*
+ * would_hit()
+ *
+ * Returns TRUE if handle_attack() would go on to hit something with this.
+ * This is for attack_by() procs which do something for any item, like opening a locker.
+ * Returning this at the end of them stops the item from also hitting the thing, but still lets afterattack() run otherwise.
+ * That way, things like explosives, hand labelers and scanners can still be used on it.
+ */
+/obj/item/proc/would_hit(mob/user)
+	return !HAS_ITEM_FLAGS(src, ITEM_FLAG_NO_BLUDGEON) && (user.a_intent == INTENT_DISARM || user.a_intent == INTENT_HARM)
+
+/*
  * attack_tool()
  *
  * Called as the first part of handle_attack()'s attack chain.

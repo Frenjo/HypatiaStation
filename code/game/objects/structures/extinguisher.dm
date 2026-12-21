@@ -12,20 +12,23 @@
 	. = ..()
 	has_extinguisher = new /obj/item/fire_extinguisher(src)
 
-/obj/structure/extinguisher_cabinet/attackby(obj/item/O, mob/user)
+/obj/structure/extinguisher_cabinet/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
 	if(isrobot(user))
-		return
-	if(istype(O, /obj/item/fire_extinguisher))
-		if(!has_extinguisher && opened)
-			user.drop_item(O)
-			contents += O
-			has_extinguisher = O
-			to_chat(user, SPAN_NOTICE("You place \the [O] in \the [src]."))
-		else
-			opened = !opened
-	else
-		opened = !opened
+		return FALSE
+
+	if(istype(I, /obj/item/fire_extinguisher) && isnull(has_extinguisher) && opened)
+		user.drop_item()
+		I.forceMove(src)
+		has_extinguisher = I
+		to_chat(user, SPAN_NOTICE("You place \the [I] in \the [src]."))
+		update_icon()
+		return TRUE
+
+	opened = !opened
 	update_icon()
+	return I.would_hit(user)
 
 
 /obj/structure/extinguisher_cabinet/attack_hand(mob/user)

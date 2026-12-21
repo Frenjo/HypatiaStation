@@ -19,8 +19,6 @@
 		/obj/item/lockbox,
 		/obj/item/secure_storage,
 		/obj/item/eftpos,
-		/obj/structure/closet/crate/secure,
-		/obj/structure/closet/secure,
 		/obj/machinery/suspension_gen
 	)
 

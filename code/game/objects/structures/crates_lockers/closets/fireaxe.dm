@@ -18,133 +18,101 @@
 	..()
 	fireaxe = new /obj/item/twohanded/fireaxe(src)
 
-/obj/structure/closet/fireaxecabinet/attackby(obj/item/O, mob/user)  //Marker -Agouri
-	//..() //That's very useful, Erro
-	var/hasaxe = 0       //gonna come in handy later~
-	if(fireaxe)
-		hasaxe = 1
+/obj/structure/closet/fireaxecabinet/can_weld()
+	return FALSE
 
-	if(isrobot(usr) || src.locked)
-		if(ismultitool(O))
-			to_chat(user, SPAN_WARNING("Resetting circuitry..."))
+/obj/structure/closet/fireaxecabinet/attack_tool(obj/item/tool, mob/user)
+	if(ismultitool(tool))
+		if(smashed)
+			return TRUE
+		if(localopened && !locked)
+			set_open(FALSE)
+			return TRUE
+
+		var/was_locked = locked
+		if(was_locked)
 			playsound(user, 'sound/machines/lockreset.ogg', 50, 1)
-			sleep(50) // Sleeping time~
-			src.locked = 0
-			to_chat(user, SPAN_INFO("You disable the locking modules."))
-			update_icon()
-			return
-		else if(isitem(O))
-			var/obj/item/W = O
-			if(src.smashed || src.localopened)
-				if(localopened)
-					localopened = 0
-					icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]closing"
-					spawn(10)
-						update_icon()
-				return
-			else
-				playsound(user, 'sound/effects/glass/glass_hit.ogg', 100, 1) //We don't want this playing every time
-			if(W.force < 15)
-				to_chat(user, SPAN_INFO("The cabinet's protective glass glances off the hit."))
-			else
-				src.hitstaken++
-				if(src.hitstaken == 4)
-					playsound(user, 'sound/effects/glass/glass_break3.ogg', 100, 1) //Break cabinet, receive goodies. Cabinet's fucked for life after that.
-					src.smashed = 1
-					src.locked = 0
-					src.localopened = 1
-			update_icon()
-		return
-	if(istype(O, /obj/item/twohanded/fireaxe) && src.localopened)
-		if(!fireaxe)
-			var/obj/item/twohanded/fireaxe/axe = O
-			if(axe.is_wielded())
-				to_chat(user, SPAN_WARNING("Unwield the axe first."))
-				return
-			fireaxe = O
-			user.drop_item(O)
-			src.contents.Add(O)
-			to_chat(user, SPAN_INFO("You place the fire axe back in the [src.name]."))
-			update_icon()
-		else
-			if(src.smashed)
-				return
-			else
-				localopened = !localopened
-				if(localopened)
-					icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]opening"
-					spawn(10)
-						update_icon()
-				else
-					icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]closing"
-					spawn(10)
-						update_icon()
-	else
-		if(src.smashed)
-			return
-		if(ismultitool(O))
-			if(localopened)
-				localopened = 0
-				icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]closing"
-				spawn(10) update_icon()
-				return
-			else
-				to_chat(user, SPAN_WARNING("Resetting circuitry..."))
-				sleep(50)
-				src.locked = 1
-				to_chat(user, SPAN_INFO("You re-enable the locking modules."))
+		var/decl/tool/multitool/multitool = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(multitool.do_job(tool, user, src, 5 SECONDS, SPAN_WARNING("Resetting circuitry...")) && locked == was_locked && !smashed)
+			locked = !locked
+			to_chat(user, SPAN_INFO("You [locked ? "re-enable" : "disable"] the locking modules."))
+			if(locked)
 				playsound(user, 'sound/machines/lockenable.ogg', 50, 1)
-				return
-		else
-			localopened = !localopened
-			if(localopened)
-				icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]opening"
-				spawn(10)
-					update_icon()
-			else
-				icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]closing"
-				spawn(10)
-					update_icon()
+			update_icon()
+		return TRUE
+
+	return ..()
+
+/obj/structure/closet/fireaxecabinet/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
+	return FALSE
+
+// The opened var is always set for these, so this is always used instead of use_on_closed().
+/obj/structure/closet/fireaxecabinet/put_in(obj/item/I, mob/user)
+	if(smashed && !istype(I, /obj/item/twohanded/fireaxe))
+		return FALSE
+	if(locked || isrobot(user))
+		if(localopened && !smashed)
+			set_open(FALSE)
+			return TRUE
+		if(!I.would_hit(user)) // The glass has to be broken with attack_weapon().
+			to_chat(user, SPAN_WARNING("The cabinet won't budge!"))
+		return FALSE
+
+	if(istype(I, /obj/item/twohanded/fireaxe) && localopened && isnull(fireaxe))
+		var/obj/item/twohanded/fireaxe/axe = I
+		if(axe.is_wielded())
+			to_chat(user, SPAN_WARNING("Unwield the axe first."))
+			return TRUE
+		user.drop_item()
+		axe.forceMove(src)
+		fireaxe = axe
+		to_chat(user, SPAN_INFO("You place the fire axe back in the [name]."))
+		update_icon()
+		return TRUE
+
+	if(smashed)
+		return FALSE
+	set_open(!localopened)
+	return I.would_hit(user)
+
+/obj/structure/closet/fireaxecabinet/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!. || smashed || localopened)
+		return
+
+	playsound(user, 'sound/effects/glass/glass_hit.ogg', 100, 1) //We don't want this playing every time
+	if(W.force < 15)
+		to_chat(user, SPAN_INFO("The cabinet's protective glass glances off the hit."))
+		return
+
+	hitstaken++
+	if(hitstaken == 4)
+		playsound(user, 'sound/effects/glass/glass_break3.ogg', 100, 1) //Break cabinet, receive goodies. Cabinet's fucked for life after that.
+		smashed = 1
+		locked = 0
+		localopened = 1
+	update_icon()
+
+// Opens or closes the glass, and plays the animation for it.
+/obj/structure/closet/fireaxecabinet/proc/set_open(new_state)
+	localopened = new_state
+	icon_state = "fireaxe[isnull(fireaxe) ? 0 : 1][localopened][hitstaken][smashed][localopened ? "opening" : "closing"]"
+	spawn(10)
+		update_icon()
 
 /obj/structure/closet/fireaxecabinet/attack_hand(mob/user)
-	var/hasaxe = 0
-	if(fireaxe)
-		hasaxe = 1
-
 	if(src.locked)
 		to_chat(user, SPAN_WARNING("The cabinet won't budge!"))
 		return
-	if(localopened)
-		if(fireaxe)
-			user.put_in_hands(fireaxe)
-			fireaxe = null
-			to_chat(user, SPAN_INFO("You take the fire axe from the [name]."))
-			src.add_fingerprint(user)
-			update_icon()
-		else
-			if(src.smashed)
-				return
-			else
-				localopened = !localopened
-				if(localopened)
-					src.icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]opening"
-					spawn(10)
-						update_icon()
-				else
-					src.icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]closing"
-					spawn(10)
-						update_icon()
-
-	else
-		localopened = !localopened //I'm pretty sure we don't need an if(src.smashed) in here. In case I'm wrong and it fucks up teh cabinet, **MARKER**. -Agouri
-		if(localopened)
-			src.icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]opening"
-			spawn(10)
-				update_icon()
-		else
-			src.icon_state = "fireaxe[hasaxe][localopened][hitstaken][smashed]closing"
-			spawn(10)
-				update_icon()
+	if(localopened && fireaxe)
+		user.put_in_hands(fireaxe)
+		fireaxe = null
+		to_chat(user, SPAN_INFO("You take the fire axe from the [name]."))
+		src.add_fingerprint(user)
+		update_icon()
+		return
+	if(!smashed)
+		set_open(!localopened)
 
 /obj/structure/closet/fireaxecabinet/attack_tk(mob/user)
 	if(localopened && fireaxe)
