@@ -177,8 +177,8 @@
 
 /obj/machinery/shower/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		to_chat(user, SPAN_NOTICE("You begin to adjust the temperature valve with \the [tool]."))
-		if(do_after(user, 50))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, 5 SECONDS, SPAN_NOTICE("You begin to adjust the temperature valve with \the [tool].")))
 			switch(watertemp)
 				if("normal")
 					watertemp = "freezing"

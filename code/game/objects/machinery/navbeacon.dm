@@ -106,12 +106,14 @@
 		return ..()
 
 	if(isscrewdriver(tool))
-		open = !open
-		user.visible_message(
-			"[user] [open ? "opens" : "closes"] the beacon's cover.",
-			"You [open ? "open" : "close"] the beacon's cover."
-		)
-		updateicon()
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = "You [open ? "close" : "open"] the beacon's cover.",
+			others_message = "[user] [open ? "closes" : "opens"] the beacon's cover."
+		))
+			open = !open
+			updateicon()
 		return TRUE
 
 	return ..()

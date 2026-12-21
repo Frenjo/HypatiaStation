@@ -184,42 +184,45 @@
 /obj/machinery/door/window/attack_tool(obj/item/tool, mob/user)
 	// If it's emagged, crowbar can pry electronics out.
 	if(operating == -1 && iscrowbar(tool))
-		playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
-		user.visible_message("[user] removes the electronics from the windoor.", "You start to remove electronics from the windoor.")
-		if(!do_after(user, 4 SECONDS))
-			return TRUE
-		to_chat(user, SPAN_INFO("You removed the windoor electronics!"))
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(
+			tool, user, src, 4 SECONDS,
+			message = "You start to remove electronics from the windoor.",
+			others_message = "[user] removes the electronics from the windoor.",
+			volume = 100
+		) && operating == -1)
+			to_chat(user, SPAN_INFO("You removed the windoor electronics!"))
 
-		var/obj/structure/windoor_assembly/wa = new/obj/structure/windoor_assembly(loc)
-		if(istype(src, /obj/machinery/door/window/brigdoor))
-			wa.secure = "secure_"
-			wa.name = "Secure Wired Windoor Assembly"
-		else
-			wa.name = "Wired Windoor Assembly"
-		if(base_state == "right" || base_state == "rightsecure")
-			wa.facing = "r"
-		wa.set_dir(dir)
-		wa.state = "02"
-		wa.update_icon()
+			var/obj/structure/windoor_assembly/wa = new/obj/structure/windoor_assembly(loc)
+			if(istype(src, /obj/machinery/door/window/brigdoor))
+				wa.secure = "secure_"
+				wa.name = "Secure Wired Windoor Assembly"
+			else
+				wa.name = "Wired Windoor Assembly"
+			if(base_state == "right" || base_state == "rightsecure")
+				wa.facing = "r"
+			wa.set_dir(dir)
+			wa.state = "02"
+			wa.update_icon()
 
-		var/obj/item/airlock_electronics/ae
-		if(!electronics)
-			ae = new/obj/item/airlock_electronics(loc)
-			if(!req_access)
-				check_access()
-			if(length(req_access))
-				ae.conf_access = req_access
-			else if(length(req_one_access))
-				ae.conf_access = req_one_access
-				ae.one_access = 1
-		else
-			ae = electronics
-			electronics = null
-			ae.forceMove(loc)
-		ae.icon_state = "door_electronics_smoked"
+			var/obj/item/airlock_electronics/ae
+			if(!electronics)
+				ae = new/obj/item/airlock_electronics(loc)
+				if(!req_access)
+					check_access()
+				if(length(req_access))
+					ae.conf_access = req_access
+				else if(length(req_one_access))
+					ae.conf_access = req_one_access
+					ae.one_access = 1
+			else
+				ae = electronics
+				electronics = null
+				ae.forceMove(loc)
+			ae.icon_state = "door_electronics_smoked"
 
-		operating = 0
-		qdel(src)
+			operating = 0
+			qdel(src)
 		return TRUE
 
 	return ..()

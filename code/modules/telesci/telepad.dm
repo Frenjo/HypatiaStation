@@ -28,44 +28,38 @@
 
 /obj/machinery/telepad_cargo/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		anchored = !anchored
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-		user.visible_message(
-			SPAN_NOTICE("[user] [anchored ? "secures" : "unsecures"] \the [src]'s anchoring bolts [anchored ? "to" : "from"] the floor."),
-			SPAN_NOTICE("You [anchored ? "secure" : "unsecure"] \the [src]'s anchoring bolts [anchored ? "to" : "from"] the floor."),
-			SPAN_INFO("You hear a ratchet.")
-		)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [anchored ? "unsecure" : "secure"] \the [src]'s anchoring bolts [anchored ? "from" : "to"] the floor."),
+			others_message = SPAN_NOTICE("[user] [anchored ? "unsecures" : "secures"] \the [src]'s anchoring bolts [anchored ? "from" : "to"] the floor."),
+			heard_message = SPAN_INFO("You hear a ratchet.")
+		))
+			anchored = !anchored
 		return TRUE
 
 	if(isscrewdriver(tool))
-		if(stage == 0)
-			playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-			user.visible_message(
-				SPAN_NOTICE("[user] unscrews \the [src]'s tracking beacon."),
-				SPAN_NOTICE("You unscrew \the [src]'s tracking beacon."),
-				SPAN_INFO("You hear someone using a screwdriver.")
-			)
-			stage = 1
-		else if(stage == 1)
-			playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-			user.visible_message(
-				SPAN_NOTICE("[user] screws in \the [src]'s tracking beacon."),
-				SPAN_NOTICE("You screw in \the [src]'s tracking beacon."),
-				SPAN_INFO("You hear someone using a screwdriver.")
-			)
-			stage = 0
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [stage ? "screw in" : "unscrew"] \the [src]'s tracking beacon."),
+			others_message = SPAN_NOTICE("[user] [stage ? "screws in" : "unscrews"] \the [src]'s tracking beacon."),
+			heard_message = SPAN_INFO("You hear someone using a screwdriver.")
+		))
+			stage = !stage
 		return TRUE
 
 	if(iswelder(tool) && stage == 1)
-		playsound(src, 'sound/items/Welder.ogg', 50, 1)
-		user.visible_message(
-			SPAN_NOTICE("[user] disassembles \the [src]."),
-			SPAN_NOTICE("You disassemble \the [src]."),
-			SPAN_WARNING("You hear welding.")
-		)
-		new /obj/item/stack/sheet/steel(GET_TURF(src))
-		new /obj/item/stack/sheet/glass(GET_TURF(src))
-		qdel(src)
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You disassemble \the [src]."),
+			others_message = SPAN_NOTICE("[user] disassembles \the [src]."),
+			heard_message = SPAN_WARNING("You hear welding.")
+		))
+			new /obj/item/stack/sheet/steel(GET_TURF(src))
+			new /obj/item/stack/sheet/glass(GET_TURF(src))
+			qdel(src)
 		return TRUE
 
 	return ..()

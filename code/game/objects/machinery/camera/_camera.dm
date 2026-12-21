@@ -123,8 +123,7 @@
 		return TRUE
 
 	if(iswelder(tool) && wires.CanDeconstruct())
-		var/obj/item/welding_torch/WT = tool
-		if(weld(WT, user))
+		if(weld(tool, user) && wires.CanDeconstruct())
 			if(isnotnull(assembly))
 				assembly.forceMove(loc)
 				assembly.state = 1
@@ -273,24 +272,14 @@
 			return C
 	return null
 
-/obj/machinery/camera/proc/weld(obj/item/welding_torch/WT, mob/user)
+/obj/machinery/camera/proc/weld(obj/item/tool, mob/user)
 	if(busy)
 		return FALSE
-	if(!WT.isOn())
-		return FALSE
 
-	// Do after stuff here
-	to_chat(user, SPAN_NOTICE("You start to weld the [src]..."))
-	playsound(src, 'sound/items/Welder.ogg', 50, 1)
-	WT.eyecheck(user)
 	busy = TRUE
-	if(do_after(user, 100))
-		busy = FALSE
-		if(!WT.isOn())
-			return FALSE
-		return TRUE
+	var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	. = welder.do_job(tool, user, src, 10 SECONDS, SPAN_NOTICE("You start to weld \the [src]..."))
 	busy = FALSE
-	return FALSE
 
 /obj/machinery/camera/interact(mob/living/user)
 	if(!panel_open || isAI(user))

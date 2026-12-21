@@ -67,21 +67,18 @@
 /obj/machinery/floodlight/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
 		if(!open)
-			unlocked = !unlocked
-			if(unlocked)
-				to_chat(user, SPAN_NOTICE("You unscrew the battery panel."))
-			else
-				to_chat(user, SPAN_NOTICE("You screw the battery panel into place."))
+			var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("You [unlocked ? "screw the battery panel into place" : "unscrew the battery panel"].")))
+				unlocked = !unlocked
 		return TRUE
 
 	if(iscrowbar(tool))
 		if(unlocked)
-			open = !open
-			if(open)
-				to_chat(user, SPAN_NOTICE("You remove the battery panel."))
-			else
-				to_chat(user, SPAN_NOTICE("You crowbar the battery panel into place."))
-				cut_overlays()
+			var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			if(crowbar.do_job(tool, user, src, message = SPAN_NOTICE("You [open ? "crowbar the battery panel into place" : "remove the battery panel"].")))
+				open = !open
+				if(!open)
+					cut_overlays()
 		return TRUE
 
 	return ..()

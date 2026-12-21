@@ -132,16 +132,15 @@
 		return TRUE // Already doing something.
 
 	if(iswelder(tool))
-		var/obj/item/welding_torch/welder = tool
-		if(!welder.remove_fuel(0, user))
-			return TRUE
-		blocked = !blocked
-		user.visible_message(
-			SPAN_WARNING("\The [user] [blocked ? "welds" : "unwelds"] \the [src] with \a [welder]."),
-			"You [blocked ? "weld" : "unweld"] \the [src] with \the [welder].",
-			"You hear something being welded."
-		)
-		update_icon()
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(
+			tool, user, src,
+			message = "You [blocked ? "unweld" : "weld"] \the [src] with \the [tool].",
+			others_message = SPAN_WARNING("\The [user] [blocked ? "unwelds" : "welds"] \the [src] with \a [tool]."),
+			heard_message = "You hear something being welded."
+		))
+			blocked = !blocked
+			update_icon()
 		return TRUE
 
 	if(blocked)

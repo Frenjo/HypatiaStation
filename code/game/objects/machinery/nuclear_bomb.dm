@@ -73,22 +73,20 @@ var/bomb_set
 /obj/machinery/nuclearbomb/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
 		add_fingerprint(user)
-		if(auth)
+		if(!auth && !opened)
+			to_chat(user, SPAN_WARNING("\The [src] emits a buzzing noise and the panel stays locked in."))
+			flick("nuclearbombc", src)
+			return TRUE
+
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = SPAN_NOTICE("You [opened ? "screw" : "unscrew"] the control panel of \the [src][opened ? " back on" : ""].")))
 			opened = !opened
 			if(opened)
 				add_overlay("npanel_open")
-				to_chat(user, SPAN_NOTICE("You unscrew the control panel of \the [src]."))
 			else
 				remove_overlay("npanel_open")
-				to_chat(user, SPAN_NOTICE("You screw the control panel of \the [src] back on."))
-		else
-			if(!opened)
-				to_chat(user, SPAN_WARNING("\The [src] emits a buzzing noise and the panel stays locked in."))
-			else
-				opened = FALSE
-				remove_overlay("npanel_open")
-				to_chat(user, SPAN_NOTICE("You screw the control panel of \the [src] back on."))
-			flick("nuclearbombc", src)
+			if(!auth)
+				flick("nuclearbombc", src)
 		return TRUE
 
 	if(iswirecutter(tool) || ismultitool(tool))
@@ -100,20 +98,14 @@ var/bomb_set
 		switch(removal_stage)
 			if(0)
 				if(iswelder(tool))
-					var/obj/item/welding_torch/welder = tool
-					if(!welder.isOn())
-						return TRUE
-					if(welder.get_fuel() < 5) // uses up 5 fuel.
-						FEEDBACK_NOT_ENOUGH_WELDING_FUEL(user)
-						return TRUE
-					user.visible_message(
-						SPAN_NOTICE("[user] starts cutting loose the anchoring bolt covers on \the [src]..."),
-						SPAN_NOTICE("You start cutting loose the anchoring bolt covers with \the [welder]..."),
-						SPAN_WARNING("You hear welding.")
-					)
-					if(do_after(user, 4 SECONDS))
-						if(!welder.remove_fuel(5, user))
-							return TRUE
+					var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+					if(welder.do_job(
+						tool, user, src, 4 SECONDS,
+						message = SPAN_NOTICE("You start cutting loose the anchoring bolt covers with \the [tool]..."),
+						others_message = SPAN_NOTICE("[user] starts cutting loose the anchoring bolt covers on \the [src]..."),
+						heard_message = SPAN_WARNING("You hear welding."),
+						amount = 5
+					) && removal_stage == 0 && welder.use_up(tool, 5))
 						user.visible_message(
 							SPAN_NOTICE("[user] cuts through the bolt covers on \the [src]."),
 							SPAN_NOTICE("You cut through the bolt cover.")
@@ -123,13 +115,12 @@ var/bomb_set
 
 			if(1)
 				if(iscrowbar(tool))
-					user.visible_message(
-						SPAN_NOTICE("[user] starts forcing open the bolt covers on \the [src]..."),
-						SPAN_NOTICE("You start forcing open the anchoring bolt covers with \the [tool]...")
-					)
-					if(do_after(user, 1.5 SECONDS))
-						if(isnull(src) || isnull(user))
-							return TRUE
+					var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+					if(crowbar.do_job(
+						tool, user, src, 1.5 SECONDS,
+						message = SPAN_NOTICE("You start forcing open the anchoring bolt covers with \the [tool]..."),
+						others_message = SPAN_NOTICE("[user] starts forcing open the bolt covers on \the [src]...")
+					) && removal_stage == 1)
 						user.visible_message(
 							SPAN_NOTICE("[user] forces open the bolt covers on \the [src]."),
 							SPAN_NOTICE("You force open the bolt covers.")
@@ -139,19 +130,14 @@ var/bomb_set
 
 			if(2)
 				if(iswelder(tool))
-					var/obj/item/welding_torch/welder = tool
-					if(!welder.isOn())
-						return TRUE
-					if(welder.get_fuel() < 5) // uses up 5 fuel.
-						FEEDBACK_NOT_ENOUGH_WELDING_FUEL(user)
-						return TRUE
-					user.visible_message(
-						SPAN_NOTICE("[user] starts cutting apart the anchoring system sealant on \the [src]..."),
-						SPAN_NOTICE("You start cutting apart the anchoring system's sealant with \the [tool]...")
-					)
-					if(do_after(user, 40))
-						if(isnull(src) || isnull(user) || !welder.remove_fuel(5, user))
-							return TRUE
+					var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+					if(welder.do_job(
+						tool, user, src, 4 SECONDS,
+						message = SPAN_NOTICE("You start cutting apart the anchoring system's sealant with \the [tool]..."),
+						others_message = SPAN_NOTICE("[user] starts cutting apart the anchoring system sealant on \the [src]..."),
+						heard_message = SPAN_WARNING("You hear welding."),
+						amount = 5
+					) && removal_stage == 2 && welder.use_up(tool, 5))
 						user.visible_message(
 							SPAN_NOTICE("[user] cuts apart the anchoring system sealant on \the [src]."),
 							SPAN_NOTICE("You cut apart the anchoring system's sealant.")
@@ -161,14 +147,13 @@ var/bomb_set
 
 			if(3)
 				if(iswrench(tool))
-					user.visible_message(
-						SPAN_NOTICE("[user] begins unwrenching the anchoring bolts on \the [src]..."),
-						SPAN_NOTICE("You begin unwrenching the anchoring bolts..."),
-						SPAN_INFO("You hear a ratchet.")
-					)
-					if(do_after(user, 5 SECONDS))
-						if(isnull(src) || isnull(user))
-							return TRUE
+					var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+					if(wrench.do_job(
+						tool, user, src, 5 SECONDS,
+						message = SPAN_NOTICE("You begin unwrenching the anchoring bolts..."),
+						others_message = SPAN_NOTICE("[user] begins unwrenching the anchoring bolts on \the [src]..."),
+						heard_message = SPAN_INFO("You hear a ratchet.")
+					) && removal_stage == 3)
 						user.visible_message(
 							SPAN_NOTICE("[user] unwrenches the anchoring bolts on \the [src]."),
 							SPAN_NOTICE("You unwrench the anchoring bolts.")
@@ -178,14 +163,12 @@ var/bomb_set
 
 			if(4)
 				if(iscrowbar(tool))
-					user.visible_message(
-						SPAN_NOTICE("[user] begins lifting \the [src] off of the anchors..."),
-						SPAN_NOTICE("You begin lifting the device off the anchors...")
-					)
-
-					if(do_after(user, 80))
-						if(!src || !user)
-							return TRUE
+					var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+					if(crowbar.do_job(
+						tool, user, src, 8 SECONDS,
+						message = SPAN_NOTICE("You begin lifting the device off the anchors..."),
+						others_message = SPAN_NOTICE("[user] begins lifting \the [src] off of the anchors...")
+					) && removal_stage == 4)
 						user.visible_message(
 							SPAN_NOTICE("[user] crowbars \the [src] off of the anchors. It can now be moved."),
 							SPAN_NOTICE("You jam the crowbar under the nuclear device and lift it off its anchors. You can now move it!")

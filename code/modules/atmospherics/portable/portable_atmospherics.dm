@@ -88,15 +88,18 @@
 		return TRUE
 
 	if(iswrench(tool))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(isnotnull(connected_port))
-			disconnect()
-			to_chat(user, SPAN_INFO("You disconnect [name] from the port."))
-			update_icon()
+			if(wrench.do_job(tool, user, src, message = SPAN_INFO("You disconnect [name] from the port.")))
+				disconnect()
+				update_icon()
 			return TRUE
 
 		var/obj/machinery/atmospherics/unary/portables_connector/possible_port = locate() in loc
 		if(isnull(possible_port))
 			to_chat(user, SPAN_INFO("Nothing happens."))
+			return TRUE
+		if(!wrench.do_job(tool, user, src))
 			return TRUE
 		if(!connect(possible_port))
 			to_chat(user, SPAN_INFO("[name] failed to connect to the port."))

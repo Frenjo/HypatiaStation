@@ -463,9 +463,9 @@
 		return TRUE
 
 	if(iswrench(tool))
-		playsound(loc, 'sound/items/Ratchet.ogg', 50, 1)
-		anchored = !anchored
-		to_chat(user, "You [anchored ? "wrench" : "unwrench"] \the [src].")
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, message = "You [anchored ? "unwrench" : "wrench"] \the [src]."))
+			anchored = !anchored
 		return TRUE
 
 	return ..()

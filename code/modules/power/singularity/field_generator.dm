@@ -139,7 +139,7 @@ field_generator power level display
 			if(1)
 				if(welder.do_job(
 					tool, user, src, 2 SECONDS,
-					message = "You start to weld the [src] to the floor.",
+					message = "You start to weld \the [src] to the floor.",
 					others_message = "[user.name] starts to weld the [src.name] to the floor.",
 					heard_message = SPAN_WARNING("You hear welding.")
 				) && state == 1)
@@ -148,12 +148,12 @@ field_generator power level display
 			if(2)
 				if(welder.do_job(
 					tool, user, src, 2 SECONDS,
-					message = "You start to cut the [src] free from the floor.",
+					message = "You start to cut \the [src] free from the floor.",
 					others_message = "[user.name] starts to cut the [src.name] free from the floor.",
 					heard_message = SPAN_WARNING("You hear welding.")
 				) && state == 2 && !active)
 					state = 1
-					to_chat(user, "You cut the [src] free from the floor.")
+					to_chat(user, "You cut \the [src] free from the floor.")
 		return TRUE
 
 	return ..()

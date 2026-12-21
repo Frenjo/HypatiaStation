@@ -42,8 +42,8 @@
 
 /obj/machinery/power/monitor/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-		if(do_after(user, 2 SECONDS))
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, 2 SECONDS))
 			if(stat & BROKEN)
 				FEEDBACK_BROKEN_GLASS_FALLS(user)
 				var/obj/structure/computerframe/frame = new /obj/structure/computerframe(loc)

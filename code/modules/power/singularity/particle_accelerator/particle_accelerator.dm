@@ -196,69 +196,76 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 			return TRUE
 	return FALSE
 
-/obj/structure/particle_accelerator/proc/process_tool_hit(obj/O, mob/user)
-	if(!O || !user)
-		return FALSE
-	if(!ismob(user) || !isobj(O))
+/obj/structure/particle_accelerator/proc/process_tool_hit(obj/item/tool, mob/user)
+	if(isnull(tool) || !ismob(user))
 		return FALSE
 
 	var/temp_state = construction_state
 
 	switch(construction_state)//TODO:Might be more interesting to have it need several parts rather than a single list of steps
 		if(0)
-			if(iswrench(O))
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				anchored = TRUE
-				user.visible_message(
-					SPAN_NOTICE("[user] secures \the [src] to the floor."),
-					SPAN_NOTICE("You secure \the [src] to the floor."),
-					SPAN_INFO("You hear a ratchet.")
-				)
-				temp_state++
+			if(iswrench(tool))
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You secure \the [src] to the floor."),
+					others_message = SPAN_NOTICE("[user] secures \the [src] to the floor."),
+					heard_message = SPAN_INFO("You hear a ratchet."),
+					volume = 75
+				))
+					anchored = TRUE
+					temp_state++
 		if(1)
-			if(iswrench(O))
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				src.anchored = FALSE
-				user.visible_message(
-					SPAN_NOTICE("[user] detaches \the [src] from the floor."),
-					SPAN_NOTICE("You unsecure \the [src] from the floor."),
-					SPAN_INFO("You hear a ratchet.")
-				)
-				temp_state--
+			if(iswrench(tool))
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You unsecure \the [src] from the floor."),
+					others_message = SPAN_NOTICE("[user] detaches \the [src] from the floor."),
+					heard_message = SPAN_INFO("You hear a ratchet."),
+					volume = 75
+				))
+					anchored = FALSE
+					temp_state--
 
-			if(iscable(O))
-				var/obj/item/stack/cable_coil/C = O
-				if(C.amount >= 5)
-					playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-					user.visible_message(
-						SPAN_NOTICE("[user] adds wires to \the [src]."),
-						SPAN_NOTICE("You add some wires to \the [src].")
-					)
-					C.use(5)
+			if(iscable(tool))
+				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(cable.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You add some wires to \the [src]."),
+					others_message = SPAN_NOTICE("[user] adds wires to \the [src]."),
+					amount = 5
+				) && cable.use_up(tool, 5))
 					temp_state++
 		if(2)
-			if(iswirecutter(O))//TODO:Shock user if its on?
-				user.visible_message(
-					SPAN_NOTICE("[user] removes some wires from \the [src]."),
-					SPAN_NOTICE("You remove some wires from \the [src].")
-				)
-				temp_state--
+			if(iswirecutter(tool))//TODO:Shock user if its on?
+				var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wirecutters.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You remove some wires from \the [src]."),
+					others_message = SPAN_NOTICE("[user] removes some wires from \the [src].")
+				))
+					temp_state--
 
-			if(isscrewdriver(O))
-				user.visible_message(
-					SPAN_NOTICE("[user] closes \the [src]'s access panel."),
-					SPAN_NOTICE("You close \the [src]'s access panel."),
-					SPAN_INFO("You hear someone using a screwdriver.")
-				)
-				temp_state++
+			if(isscrewdriver(tool))
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You close \the [src]'s access panel."),
+					others_message = SPAN_NOTICE("[user] closes \the [src]'s access panel."),
+					heard_message = SPAN_INFO("You hear someone using a screwdriver.")
+				))
+					temp_state++
 		if(3)
-			if(isscrewdriver(O))
-				user.visible_message(
-					SPAN_NOTICE("[user] opens \the [src]'s access panel."),
-					SPAN_NOTICE("You open \the [src]'s access panel."),
-					SPAN_INFO("You hear someone using a screwdriver.")
-				)
-				temp_state--
+			if(isscrewdriver(tool))
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You open \the [src]'s access panel."),
+					others_message = SPAN_NOTICE("[user] opens \the [src]'s access panel."),
+					heard_message = SPAN_INFO("You hear someone using a screwdriver.")
+				))
+					temp_state--
 
 	if(temp_state == construction_state)//Nothing changed
 		return FALSE
@@ -359,72 +366,80 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 /obj/machinery/particle_accelerator/proc/update_state()
 	return FALSE
 
-/obj/machinery/particle_accelerator/proc/process_tool_hit(obj/O, mob/user)
-	if(!O || !user)
-		return FALSE
-	if(!ismob(user) || !isobj(O))
+/obj/machinery/particle_accelerator/proc/process_tool_hit(obj/item/tool, mob/user)
+	if(isnull(tool) || !ismob(user))
 		return FALSE
 
 	var/temp_state = construction_state
 	switch(construction_state)//TODO:Might be more interesting to have it need several parts rather than a single list of steps
 		if(0)
-			if(iswrench(O))
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				anchored = TRUE
-				user.visible_message(
-					SPAN_NOTICE("[user] secures \the [src] to the floor."),
-					SPAN_NOTICE("You secure the \the [src]'s external bolts to the floor."),
-					SPAN_INFO("You hear a ratchet.")
-				)
-				temp_state++
+			if(iswrench(tool))
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You secure \the [src]'s external bolts to the floor."),
+					others_message = SPAN_NOTICE("[user] secures \the [src] to the floor."),
+					heard_message = SPAN_INFO("You hear a ratchet."),
+					volume = 75
+				))
+					anchored = TRUE
+					temp_state++
 		if(1)
-			if(iswrench(O))
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				anchored = FALSE
-				user.visible_message(
-					SPAN_NOTICE("[user] detaches \the [src] from the floor."),
-					SPAN_NOTICE("You detach \the [src]'s external bolts from the floor."),
-					SPAN_INFO("You hear a ratchet.")
-				)
-				temp_state--
+			if(iswrench(tool))
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You detach \the [src]'s external bolts from the floor."),
+					others_message = SPAN_NOTICE("[user] detaches \the [src] from the floor."),
+					heard_message = SPAN_INFO("You hear a ratchet."),
+					volume = 75
+				))
+					anchored = FALSE
+					temp_state--
 
-			if(iscable(O))
-				var/obj/item/stack/cable_coil/C = O
-				if(C.amount >= 5)
-					playsound(src, 'sound/items/Deconstruct.ogg', 75, 1)
-					user.visible_message(
-						SPAN_NOTICE("[user] adds wires to \the [src]."),
-						SPAN_NOTICE("You add some wires to \the [src].")
-					)
-					C.use(5)
+			if(iscable(tool))
+				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(cable.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You add some wires to \the [src]."),
+					others_message = SPAN_NOTICE("[user] adds wires to \the [src]."),
+					volume = 75,
+					amount = 5
+				) && cable.use_up(tool, 5))
 					temp_state++
 		if(2)
-			if(iswirecutter(O))//TODO:Shock user if its on?
-				playsound(src, 'sound/items/Deconstruct.ogg', 75, 1)
-				user.visible_message(
-					SPAN_NOTICE("[user] removes some wires from \the [src]."),
-					SPAN_NOTICE("You remove some wires from \the [src].")
-				)
-				temp_state--
+			if(iswirecutter(tool))//TODO:Shock user if its on?
+				var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wirecutters.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You remove some wires from \the [src]."),
+					others_message = SPAN_NOTICE("[user] removes some wires from \the [src]."),
+					volume = 75
+				))
+					temp_state--
 
-			if(isscrewdriver(O))
-				playsound(src, 'sound/items/Screwdriver.ogg', 75, 1)
-				user.visible_message(
-					SPAN_NOTICE("[user] closes \the [src]'s access panel."),
-					SPAN_NOTICE("You close \the [src]'s access panel."),
-					SPAN_INFO("You hear someone using a screwdriver.")
-				)
-				temp_state++
+			if(isscrewdriver(tool))
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You close \the [src]'s access panel."),
+					others_message = SPAN_NOTICE("[user] closes \the [src]'s access panel."),
+					heard_message = SPAN_INFO("You hear someone using a screwdriver."),
+					volume = 75
+				))
+					temp_state++
 		if(3)
-			if(isscrewdriver(O))
-				playsound(src, 'sound/items/Screwdriver.ogg', 75, 1)
-				user.visible_message(
-					SPAN_NOTICE("[user] opens \the [src]'s access panel."),
-					SPAN_NOTICE("You open \the [src]'s access panel."),
-					SPAN_INFO("You hear someone using a screwdriver.")
-				)
-				temp_state--
-				active = 0
+			if(isscrewdriver(tool))
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You open \the [src]'s access panel."),
+					others_message = SPAN_NOTICE("[user] opens \the [src]'s access panel."),
+					heard_message = SPAN_INFO("You hear someone using a screwdriver."),
+					volume = 75
+				))
+					temp_state--
+					active = 0
 
 	if(temp_state == construction_state)//Nothing changed
 		return FALSE

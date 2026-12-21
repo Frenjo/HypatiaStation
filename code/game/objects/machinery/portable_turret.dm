@@ -291,9 +291,8 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 	if((stat & BROKEN) && iscrowbar(tool))
 		// If the turret is destroyed, you can remove it with a crowbar to
 		// try and salvage its components
-		to_chat(user, "You begin prying the metal coverings off.")
-		sleep(20)
-		if(GC_DESTROYED(src)) // Somebody already has.
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!crowbar.do_job(tool, user, src, 2 SECONDS, "You begin prying the metal coverings off."))
 			return TRUE
 
 		if(prob(70))
@@ -317,16 +316,18 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 			return TRUE
 
 		// This code handles moving the turret around. After all, it's a portable turret!
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(!wrench.do_job(tool, user, src, message = "You [anchored ? "unsecure" : "secure"] the exterior bolts on the turret."))
+			return TRUE
+
 		if(!anchored)
 			anchored = TRUE
 			invisibility = INVISIBILITY_LEVEL_TWO
 			icon_state = "[lasercolor]grey_target_prism"
-			to_chat(user, "You secure the exterior bolts on the turret.")
 			cover = new /obj/machinery/porta_turret_cover(loc) // create a new turret. While this is handled in process(), this is to workaround a bug where the turret becomes invisible for a split second
 			cover.Parent_Turret = src // make the cover's parent src
 		else
 			anchored = FALSE
-			to_chat(user, "You unsecure the exterior bolts on the turret.")
 			icon_state = "turretCover"
 			invisibility = 0
 			qdel(cover) // deletes the cover, and the turret instance itself becomes its own cover.
