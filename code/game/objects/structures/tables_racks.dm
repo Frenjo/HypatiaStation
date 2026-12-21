@@ -487,33 +487,23 @@
 	else
 		return ..()
 
-/obj/structure/table/reinforced/attackby(obj/item/W, mob/user)
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-		if(WT.remove_fuel(0, user))
-			if(src.status == 2)
-				to_chat(user, SPAN_INFO("Now weakening the reinforced table."))
-				playsound(src, 'sound/items/Welder.ogg', 50, 1)
-				if(do_after(user, 50))
-					if(!src || !WT.isOn())
-						return
-					to_chat(user, SPAN_INFO("Table weakened."))
-					src.status = 1
-			else
-				to_chat(user, SPAN_INFO("Now strengthening the reinforced table."))
-				playsound(src, 'sound/items/Welder.ogg', 50, 1)
-				if(do_after(user, 50))
-					if(!src || !WT.isOn())
-						return
-					to_chat(user, SPAN_INFO("Table strengthened."))
-					src.status = 2
-			return
-		return
+/obj/structure/table/reinforced/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool))
+		var/obj/item/welding_torch/torch = tool
+		if(!torch.isOn()) // Unlit ones are put on the table like anything else.
+			return ..()
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		var/old_status = status
+		if(welder.do_job(tool, user, src, 5 SECONDS, SPAN_INFO("Now [old_status == 2 ? "weakening" : "strengthening"] the reinforced table.")) && status == old_status)
+			to_chat(user, SPAN_INFO("Table [old_status == 2 ? "weakened" : "strengthened"]."))
+			status = old_status == 2 ? 1 : 2
+		return TRUE
 
-	if(iswrench(W))
-		if(src.status == 2)
-			return
-	..()
+	if(iswrench(tool) && status == 2)
+		to_chat(user, SPAN_WARNING("\The [src] needs to be weakened with a welder first."))
+		return TRUE
+
+	return ..()
 
 /*
  * Racks
@@ -549,15 +539,18 @@
 		step(O, get_dir(O, src))
 	return
 
-/obj/structure/rack/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
-		new /obj/item/rack_parts(src.loc)
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-		qdel(src)
-		return
-	if(isrobot(user))
-		return
-	user.drop_item()
-	if(W && W.loc)
-		W.forceMove(loc)
-	return
+/obj/structure/rack/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			qdel(src)
+		return TRUE
+
+	return ..()
+
+/obj/structure/rack/attack_by(obj/item/I, mob/user)
+	if(!isrobot(user))
+		user.drop_item(src)
+		return TRUE
+
+	return ..()

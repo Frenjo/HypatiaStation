@@ -177,6 +177,8 @@
 	anchored = TRUE
 	density = TRUE
 	atom_flags = ATOM_FLAG_OPEN_CONTAINER
+	dismantle_path = null
+	can_attach_shock_kit = FALSE
 
 	//copypaste sorry
 	var/amount_per_transfer_from_this = 5 //shit I dunno, adding this so syringes stop runtime erroring. --NeoFite
@@ -194,7 +196,7 @@
 	if(isnotnull(mybag))
 		. += SPAN_INFO("\A [mybag] is hanging on the [callme].")
 
-/obj/structure/stool/bed/chair/janicart/attackby(obj/item/I, mob/user)
+/obj/structure/stool/bed/chair/janicart/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/mop))
 		if(reagents.total_volume > 1)
 			reagents.trans_to(I, 2)
@@ -202,13 +204,23 @@
 			playsound(loc, 'sound/effects/slosh.ogg', 25, 1)
 		else
 			to_chat(user, SPAN_NOTICE("This [callme] is out of water!"))
-	else if(istype(I, /obj/item/key))
+		return TRUE
+
+	if(istype(I, /obj/item/key))
 		to_chat(user, "Hold [I] in one of your hands while you drive this [callme].")
-	else if(istype(I, /obj/item/bag/trash))
+		return TRUE
+
+	if(istype(I, /obj/item/bag/trash))
+		if(isnotnull(mybag))
+			to_chat(user, SPAN_WARNING("There's already a trashbag on the [callme]."))
+			return TRUE
 		to_chat(user, SPAN_NOTICE("You hook the trashbag onto the [callme]."))
 		user.drop_item()
 		I.forceMove(src)
 		mybag = I
+		return TRUE
+
+	return ..()
 
 /obj/structure/stool/bed/chair/janicart/attack_hand(mob/user)
 	if(isnotnull(mybag))
@@ -263,7 +275,7 @@
 	else
 		layer = OBJ_LAYER
 
-	if(buckled_mob?.loc != loc)
+	if(isnotnull(buckled_mob) && buckled_mob.loc != loc)
 		buckled_mob.buckled = null //Temporary, so Move() succeeds.
 		buckled_mob.buckled = src //Restoring
 

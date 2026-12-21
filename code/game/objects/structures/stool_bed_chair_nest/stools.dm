@@ -6,6 +6,8 @@
 	anchored = TRUE
 	pressure_resistance = 15
 
+	var/dismantle_path = /obj/item/stack/sheet/steel // What this leaves when it's taken apart with a wrench. If null, it can't be.
+
 /obj/structure/stool/ex_act(severity)
 	switch(severity)
 		if(EX_ACT_DEVASTATING)
@@ -26,12 +28,15 @@
 		new /obj/item/stack/sheet/steel(loc)
 		qdel(src)
 
-/obj/structure/stool/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-		new /obj/item/stack/sheet/steel(loc)
-		qdel(src)
-	return
+/obj/structure/stool/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool) && isnotnull(dismantle_path))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			new dismantle_path(loc)
+			qdel(src)
+		return TRUE
+
+	return ..()
 
 /obj/structure/stool/MouseDrop(atom/over_object)
 	if(ishuman(over_object))

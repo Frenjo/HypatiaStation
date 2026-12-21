@@ -2,6 +2,8 @@
 	name = "electric chair"
 	desc = "Looks absolutely SHOCKING!"
 	icon_state = "echair0"
+	can_attach_shock_kit = FALSE
+
 	var/on = 0
 	var/obj/item/assembly/shock_kit/part = null
 	var/last_time = 1.0
@@ -11,17 +13,20 @@
 	add_overlay(image('icons/obj/structures/chairs.dmi', src, "echair_over", MOB_LAYER + 1, dir))
 	return
 
-/obj/structure/stool/bed/chair/e_chair/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
-		var/obj/structure/stool/bed/chair/C = new /obj/structure/stool/bed/chair(loc)
-		playsound(loc, 'sound/items/Ratchet.ogg', 50, 1)
-		C.set_dir(dir)
-		part.forceMove(loc)
-		part.master = null
-		part = null
-		qdel(src)
-		return
-	return
+/obj/structure/stool/bed/chair/e_chair/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src))
+			var/obj/structure/stool/bed/chair/chair = new /obj/structure/stool/bed/chair(loc)
+			chair.set_dir(dir)
+			if(isnotnull(part))
+				part.forceMove(loc)
+				part.master = null
+				part = null
+			qdel(src)
+		return TRUE
+
+	return ..()
 
 /obj/structure/stool/bed/chair/e_chair/verb/toggle()
 	set category = null

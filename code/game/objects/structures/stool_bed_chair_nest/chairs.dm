@@ -4,6 +4,8 @@
 	icon = 'icons/obj/structures/chairs.dmi'
 	icon_state = "chair"
 
+	var/can_attach_shock_kit = TRUE // Whether this can be made into an electric chair.
+
 /obj/structure/stool/MouseDrop(atom/over_object)
 	return
 
@@ -16,21 +18,23 @@
 	. = ..()
 	handle_rotation()
 
-/obj/structure/stool/bed/chair/attackby(obj/item/W, mob/user)
-	..()
-	if(istype(W, /obj/item/assembly/shock_kit))
-		var/obj/item/assembly/shock_kit/SK = W
-		if(!SK.status)
-			to_chat(user, SPAN_NOTICE("[SK] is not ready to be attached!"))
-			return
+/obj/structure/stool/bed/chair/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/assembly/shock_kit) && can_attach_shock_kit)
+		var/obj/item/assembly/shock_kit/kit = I
+		if(!kit.status)
+			to_chat(user, SPAN_NOTICE("[kit] is not ready to be attached!"))
+			return TRUE
 		user.drop_item()
-		var/obj/structure/stool/bed/chair/e_chair/E = new /obj/structure/stool/bed/chair/e_chair(src.loc)
+		var/obj/structure/stool/bed/chair/e_chair/electric_chair = new /obj/structure/stool/bed/chair/e_chair(loc)
 		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-		E.set_dir(dir)
-		E.part = SK
-		SK.forceMove(E)
-		SK.master = E
+		electric_chair.set_dir(dir)
+		electric_chair.part = kit
+		kit.forceMove(electric_chair)
+		kit.master = electric_chair
 		qdel(src)
+		return TRUE
+
+	return ..()
 
 /obj/structure/stool/bed/chair/attack_tk(mob/user)
 	if(buckled_mob)
@@ -78,20 +82,13 @@
 /obj/structure/stool/bed/chair/wood
 	name = "wooden chair"
 	desc = "Old is never too old to not be in fashion."
+	dismantle_path = /obj/item/stack/sheet/wood
 
 /obj/structure/stool/bed/chair/wood/normal
 	icon_state = "wooden_chair"
 
 /obj/structure/stool/bed/chair/wood/wings
 	icon_state = "wooden_chair_wings"
-
-/obj/structure/stool/bed/chair/wood/attackby(obj/item/W, mob/user)
-	if(iswrench(W))
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
-		new /obj/item/stack/sheet/wood(src.loc)
-		qdel(src)
-	else
-		..()
 
 /obj/structure/stool/bed/chair/comfy
 	name = "comfy chair"

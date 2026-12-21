@@ -130,6 +130,15 @@
 	return ..()
 
 /*
+ * attack_mecha()
+ *
+ * Called by /obj/mecha/combat/melee_action() when a combat exosuit hits something on its destroyable_obj list.
+ * Returns nothing.
+ */
+/atom/proc/attack_mecha(obj/mecha/mecha, mob/user)
+	return
+
+/*
  * after_attack()
  *
  * Called by handle_attack() after the full attack chain has run.

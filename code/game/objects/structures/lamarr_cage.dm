@@ -62,11 +62,11 @@
 		src.icon_state = "labcage[src.occupied]"
 	return
 
-/obj/structure/lamarr/attackby(obj/item/W, mob/user)
-	src.health -= W.force
-	src.healthcheck()
-	..()
-	return
+/obj/structure/lamarr/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(.)
+		health -= W.force
+		healthcheck()
 
 /obj/structure/lamarr/attack_paw(mob/user)
 	return src.attack_hand(user)
