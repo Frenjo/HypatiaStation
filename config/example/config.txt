@@ -326,7 +326,7 @@ ALLOW_AI 1
 ## If enabled, allows AIs to remotely control shells, which are robots built with a remote shell interface.
 ALLOW_AI_SHELLS 0
 
-## If enabled, buries a dormant hivebot mainframe in the asteroid each round, which a ghost can play once somebody disturbs it.
+## If enabled, some rounds have a dormant hivebot mainframe buried in the asteroid, which a ghost can play once somebody disturbs it.
 ALLOW_HIVEBOT_MAINFRAMES 0
 
 ## If enabled, allows the spawning of maintenance drones.

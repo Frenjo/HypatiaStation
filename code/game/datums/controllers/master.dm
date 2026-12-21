@@ -264,6 +264,7 @@ CONTROLLER_DEF(master)
 #define XENOARCH_SPAWN_CHANCE 0.5
 #define XENOARCH_SPREAD_CHANCE 15
 #define ARTIFACT_SPAWN_CHANCE 20
+#define HIVEBOT_MAINFRAME_CHANCE 33 // How likely it is that there's one buried this round.
 /datum/controller/master/proc/setup_xenoarch()
 	to_world(SPAN_DANGER("↪ Setting up xenoarchaeology."))
 
@@ -305,7 +306,7 @@ CONTROLLER_DEF(master)
 		if(isnull(turf.artifact_find) && digsite.can_have_artifacts && prob(ARTIFACT_SPAWN_CHANCE))
 			turf.set_artifact(new /datum/artifact_find())
 
-	if(CONFIG_GET(/decl/configuration_entry/allow_hivebot_mainframes))
+	if(CONFIG_GET(/decl/configuration_entry/allow_hivebot_mainframes) && prob(HIVEBOT_MAINFRAME_CHANCE))
 		bury_hivebot_mainframe()
 
 	// This is last, as samples include whatever's buried in the rock.
@@ -316,6 +317,7 @@ CONTROLLER_DEF(master)
 #undef XENOARCH_SPAWN_CHANCE
 #undef XENOARCH_SPREAD_CHANCE
 #undef ARTIFACT_SPAWN_CHANCE
+#undef HIVEBOT_MAINFRAME_CHANCE
 
 /*
  * Process Queue
