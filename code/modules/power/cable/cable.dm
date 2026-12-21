@@ -428,7 +428,7 @@ By design, d1 is the smallest direction and d2 is the highest
 
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
-	tool_flags = TOOL_FLAG_CABLE_COIL
+	tool_types = alist(/decl/tool/cable_coil = 1)
 
 	amount = MAXCOIL
 	max_amount = MAXCOIL

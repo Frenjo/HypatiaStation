@@ -462,9 +462,9 @@
 		return TRUE
 	return( \
 		W.sharp											|| \
-		istype(W, /obj/item/screwdriver)			|| \
+		isscrewdriver(W)						|| \
 		istype(W, /obj/item/pen)					|| \
-		istype(W, /obj/item/welding_torch)			|| \
+		iswelder(W)								|| \
 		istype(W, /obj/item/lighter/zippo)		|| \
 		istype(W, /obj/item/match)				|| \
 		istype(W, /obj/item/clothing/mask/cigarette)

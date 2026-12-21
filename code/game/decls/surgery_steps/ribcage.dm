@@ -54,7 +54,7 @@
 /decl/surgery_step/ribcage/retract_ribcage
 	allowed_tools = list(
 		/obj/item/retractor = 100,
-		/obj/item/crowbar = 75,
+		/decl/tool/crowbar = 75,
 		/obj/item/kitchen/utensil/fork = 20
 	)
 
@@ -97,7 +97,7 @@
 /decl/surgery_step/ribcage/close_ribcage
 	allowed_tools = list(
 		/obj/item/retractor = 100,
-		/obj/item/crowbar = 75,
+		/decl/tool/crowbar = 75,
 		/obj/item/kitchen/utensil/fork = 20
 	)
 
@@ -139,7 +139,7 @@
 /decl/surgery_step/ribcage/mend_ribcage
 	allowed_tools = list(
 		/obj/item/bonegel = 100,
-		/obj/item/screwdriver = 75
+		/decl/tool/screwdriver = 75
 	)
 
 	min_duration = 20
@@ -170,7 +170,7 @@
 /decl/surgery_step/ribcage/remove_embryo
 	allowed_tools = list(
 		/obj/item/hemostat = 100,
-		/obj/item/wirecutters = 75,
+		/decl/tool/wirecutters = 75,
 		/obj/item/kitchen/utensil/fork = 20
 	)
 	blood_level = 2
@@ -301,7 +301,7 @@
 	allowed_tools = list(
 		/obj/item/stack/nanopaste = 100,
 		/obj/item/bonegel = 30,
-		/obj/item/screwdriver = 70,
+		/decl/tool/screwdriver = 70,
 	)
 
 	min_duration = 70

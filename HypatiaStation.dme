@@ -519,6 +519,7 @@
 #include "code\game\decls\special_role_panel.dm"
 #include "code\game\decls\special_role_report.dm"
 #include "code\game\decls\special_role_roundstart.dm"
+#include "code\game\decls\tool.dm"
 #include "code\game\decls\traits.dm"
 #include "code\game\decls\access\_access.dm"
 #include "code\game\decls\access\access_helpers.dm"

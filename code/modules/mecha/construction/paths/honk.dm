@@ -23,11 +23,11 @@
 		list("key" = /obj/item/clothing/shoes/clown_shoes),				//2
 		list("key" = /obj/item/bikehorn),								//3
 		list("key" = /obj/item/clothing/mask/gas/clown_hat),			//4
-		list("key" = /obj/item/screwdriver),							//5
+		list("key" = /decl/tool/screwdriver),							//5
 		list("key" = /obj/item/circuitboard/mecha/honk/targeting),		//6
-		list("key" = /obj/item/screwdriver),							//7
+		list("key" = /decl/tool/screwdriver),							//7
 		list("key" = /obj/item/circuitboard/mecha/honk/peripherals),	//8
-		list("key" = /obj/item/screwdriver),							//9
+		list("key" = /decl/tool/screwdriver),							//9
 		list("key" = /obj/item/circuitboard/mecha/honk/main),			//10
 		list("key" = /obj/item/bikehorn)								//11
 	)

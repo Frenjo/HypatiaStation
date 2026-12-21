@@ -5,7 +5,7 @@
 /decl/surgery_step/glue_bone
 	allowed_tools = list(
 		/obj/item/bonegel = 100,
-		/obj/item/screwdriver = 75
+		/decl/tool/screwdriver = 75
 	)
 	can_infect = 1
 	blood_level = 1
@@ -46,7 +46,7 @@
 /decl/surgery_step/set_bone
 	allowed_tools = list(
 		/obj/item/bonesetter = 100,
-		/obj/item/wrench = 75
+		/decl/tool/wrench = 75
 	)
 
 	min_duration = 60
@@ -93,7 +93,7 @@
 /decl/surgery_step/mend_skull
 	allowed_tools = list(
 		/obj/item/bonesetter = 100,
-		/obj/item/wrench = 75
+		/decl/tool/wrench = 75
 	)
 
 	min_duration = 60
@@ -132,7 +132,7 @@
 /decl/surgery_step/finish_bone
 	allowed_tools = list(
 		/obj/item/bonegel = 100,
-		/obj/item/screwdriver = 75
+		/decl/tool/screwdriver = 75
 	)
 	can_infect = 1
 	blood_level = 1

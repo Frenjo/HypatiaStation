@@ -58,7 +58,7 @@
 /decl/surgery_step/appendectomy/remove_appendix
 	allowed_tools = list(
 		/obj/item/hemostat = 100,
-		/obj/item/wirecutters = 75,
+		/decl/tool/wirecutters = 75,
 		/obj/item/kitchen/utensil/fork = 20
 	)
 

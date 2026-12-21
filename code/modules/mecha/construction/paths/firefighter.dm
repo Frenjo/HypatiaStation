@@ -32,23 +32,23 @@
 			"key" = /obj/item/stack/sheet/plasteel,
 			"amount" = 5,
 			"message" = "installed internal armour layer",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened peripherals control module"
 		),
 		// 10
 		list(
 			"desc" = MECHA_DESC_INTERNAL_ARMOUR_INSTALLED,
-			"key" = /obj/item/wrench,
+			"key" = /decl/tool/wrench,
 			"message" = "wrenched internal armour layer",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed internal armour layer",
 		),
 		// 11
 		list(
 			"desc" = MECHA_DESC_INTERNAL_ARMOUR_WRENCHED,
-			"key" = /obj/item/welding_torch,
+			"key" = /decl/tool/welder,
 			"message" = "welded internal armour layer",
-			"back_key" = /obj/item/wrench,
+			"back_key" = /decl/tool/wrench,
 			"back_message" = "unfastened internal armour layer"
 		),
 		// 12
@@ -57,7 +57,7 @@
 			"key" = /obj/item/stack/sheet/plasteel,
 			"amount" = 5,
 			"message" = "installed external armour layer",
-			"back_key" = /obj/item/welding_torch,
+			"back_key" = /decl/tool/welder,
 			"back_message" = "cut away internal armour layer"
 		),
 		// 13
@@ -66,23 +66,23 @@
 			"key" = /obj/item/stack/sheet/plasteel,
 			"amount" = 5,
 			"message" = "reinforced external armour layer",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed external armour layer"
 		),
 		// 14
 		list(
 			"desc" = "The external armour layer is fully installed.",
-			"key" = /obj/item/wrench,
+			"key" = /decl/tool/wrench,
 			"message" = "wrenched external armour layer",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed external armour layer"
 		),
 		// 15
 		list(
 			"desc" = "The external reinforced armour layer is secured.",
-			"key" = /obj/item/welding_torch,
+			"key" = /decl/tool/welder,
 			"message" = "welded external armour layer",
-			"back_key" = /obj/item/wrench,
+			"back_key" = /decl/tool/wrench,
 			"back_message" = "unfastened external armour layer"
 		)
 	)

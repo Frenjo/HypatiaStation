@@ -25,9 +25,9 @@
 		list(
 			"desc" = "The external armour plates are wrenched.",
 			"icon_state" = "bulwark19",
-			"key" = /obj/item/welding_torch,
+			"key" = /decl/tool/welder,
 			"message" = "welded external armour plates",
-			"back_key" = /obj/item/wrench,
+			"back_key" = /decl/tool/wrench,
 			"back_message" = "unfastened external armour plates"
 		)
 	)

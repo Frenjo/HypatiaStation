@@ -6,7 +6,7 @@
 	priority = 2
 	allowed_tools = list(
 		/obj/item/FixOVein = 100,
-		/obj/item/stack/cable_coil = 75
+		/decl/tool/cable_coil = 75
 	)
 	can_infect = 1
 	blood_level = 1

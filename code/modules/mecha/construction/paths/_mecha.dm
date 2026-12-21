@@ -19,14 +19,14 @@
 	. = list(
 		list(
 			"desc" = "The hydraulic systems are disconnected.",
-			"key" = /obj/item/wrench,
+			"key" = /decl/tool/wrench,
 			"message" = "connected hydraulic systems"
 		),
 		list(
 			"desc" = "The hydraulic systems are connected.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "activated hydraulic systems",
-			"back_key" = /obj/item/wrench,
+			"back_key" = /decl/tool/wrench,
 			"back_message" = "disconnected hydraulic systems"
 		),
 		list(
@@ -34,14 +34,14 @@
 			"key" = /obj/item/stack/cable_coil,
 			"amount" = 4,
 			"message" = "added wiring",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "deactivated hydraulic systems"
 		),
 		list(
 			"desc" = "The wiring is added.",
-			"key" = /obj/item/wirecutters,
+			"key" = /decl/tool/wirecutters,
 			"message" = "adjusted wiring",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "removed wiring"
 		)
 	)
@@ -55,14 +55,14 @@
 			"key" = central_circuit,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed central control module",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "disconnected wiring"
 		),
 		list(
 			"desc" = "The central control module is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured central control module",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed central control module"
 		),
 		list(
@@ -70,14 +70,14 @@
 			"key" = peripherals_circuit,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed peripherals control module",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened central control module"
 		),
 		list(
 			"desc" = "The peripherals control module is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured peripherals control module",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed peripherals control module"
 		)
 	)

@@ -2,7 +2,7 @@
 /decl/surgery_step
 	var/priority = 0	//steps with higher priority would be attempted first
 
-	// type path referencing tools that can be used for this step, and how well are they suited for it
+	// type paths of the items and /decl/tool types that can be used for this step, and how well they are suited for it
 	var/list/allowed_tools = null
 	// Typepaths of the species that this step applies to.
 	var/list/allowed_species = null
@@ -20,7 +20,7 @@
 //returns how well tool is suited for this step
 /decl/surgery_step/proc/tool_quality(obj/item/tool)
 	for(var/T in allowed_tools)
-		if(istype(tool, T))
+		if(is_tool_or_type(tool, T))
 			return allowed_tools[T]
 	return 0
 

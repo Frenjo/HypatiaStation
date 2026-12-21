@@ -14,9 +14,10 @@
 	// Overridden on subtypes or manipulated with *_INV_FLAGS(ITEM, FLAGS) macros.
 	// This flag is used to determine when items in someone's inventory cover others. IE helmets making it so you can't see glasses, etc.
 	var/inv_flags
-	// Stores tool-specific bitflag values.
-	// Overridden on subtypes or manipulated with *_TOOL_FLAGS(ITEM, FLAGS) macros.
-	var/tool_flags
+	// An associative list of the types of tool that this counts as, and how long each takes to do a job compared to normal.
+	// IE alist(/decl/tool/wrench = 1, /decl/tool/crowbar = 2) is a normal wrench which is also a crowbar that takes twice as long.
+	// This is null if it isn't a tool. The times aren't used by anything yet.
+	var/alist/tool_types = null
 
 	var/alist/origin_tech = null // Used by R&D to determine what research bonuses this item grants.
 

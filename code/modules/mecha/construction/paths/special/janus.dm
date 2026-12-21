@@ -34,14 +34,14 @@
 			"key" = /obj/item/circuitboard/mecha/gygax/peripherals,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed Gygax peripherals module",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened [optional_circuit_name] module"
 		),
 		list(
 			"desc" = "The Gygax peripherals module is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured Gygax peripherals module",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed Gygax peripherals module"
 		),
 		list(
@@ -49,14 +49,14 @@
 			"key" = /obj/item/prop/alien/phase_coil,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed reverberating phase coil",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened Gygax peripherals module"
 		),
 		list(
 			"desc" = "The reverberating phase coil is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured reverberating phase coil",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed reverberating phase coil"
 		),
 		list(
@@ -64,14 +64,14 @@
 			"key" = /obj/item/circuitboard/mecha/durand/peripherals,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed Durand peripherals module",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened reverberating phase coil"
 		),
 		list(
 			"desc" = "The Durand peripherals module is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured Durand peripherals module",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed Durand peripherals module"
 		)
 	)
@@ -83,14 +83,14 @@
 			"key" = scanning_module,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed [scanning_module::name]",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened Durand peripherals module"
 		),
 		list(
 			"desc" = "\A [scanning_module::name] is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured [scanning_module::name]",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed [scanning_module::name]"
 		),
 		list(
@@ -98,14 +98,14 @@
 			"key" = capacitor,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed [capacitor::name]",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened [scanning_module::name]"
 		),
 		list(
 			"desc" = "\A [capacitor::name] is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured [capacitor::name]",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed [capacitor::name]"
 		)
 	)

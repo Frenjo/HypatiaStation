@@ -94,7 +94,7 @@
 /decl/surgery_step/eye/mend_eyes
 	allowed_tools = list(
 		/obj/item/hemostat = 100,
-		/obj/item/stack/cable_coil = 75,
+		/decl/tool/cable_coil = 75,
 		/obj/item/assembly/mousetrap = 10	//I don't know. Don't ask me. But I'm leaving it because hilarity.
 	)
 
@@ -134,7 +134,7 @@
 		/obj/item/cautery = 100,
 		/obj/item/clothing/mask/cigarette = 75,
 		/obj/item/lighter = 50,
-		/obj/item/welding_torch = 25
+		/decl/tool/welder = 25
 	)
 
 	min_duration = 70

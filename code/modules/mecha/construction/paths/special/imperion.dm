@@ -34,14 +34,14 @@
 			"key" = /obj/item/circuitboard/mecha/imperion/phasing,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed phasing control module",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened [optional_circuit_name] module"
 		),
 		list(
 			"desc" = "The phasing control module is installed.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured phasing control module",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed phasing control module"
 		),
 		list(
@@ -49,7 +49,7 @@
 			"key" = /obj/item/stack/sheet/morphium,
 			"amount" = 5,
 			"message" = "applied inner morphium layer",
-			"back_key" = /obj/item/screwdriver,
+			"back_key" = /decl/tool/screwdriver,
 			"back_message" = "unfastened phasing control module"
 		)
 	)
@@ -61,7 +61,7 @@
 			"key" = /obj/item/brain,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed organic central processor",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed inner morphium layer"
 		),
 		list(
@@ -84,7 +84,7 @@
 			"desc" = "\A [scanning_module::name] is installed.",
 			"key" = /obj/item/stack/nanopaste,
 			"message" = "absorbed [scanning_module::name]",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed [scanning_module::name]"
 		),
 		list(
@@ -114,7 +114,7 @@
 			"desc" = "\A [capacitor::name] is installed.",
 			"key" = /obj/item/stack/nanopaste,
 			"message" = "absorbed [capacitor::name]",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed [capacitor::name]"
 		)
 	)
@@ -133,7 +133,7 @@
 			"desc" = "The reverberating phase coil is installed.",
 			"key" = /obj/item/stack/nanopaste,
 			"message" = "absorbed reverberating phase coil",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed reverberating phase coil"
 		),
 		list(
@@ -149,7 +149,7 @@
 			"key" = /obj/item/stack/cable_coil,
 			"amount" = 4,
 			"message" = "wired artificial bluespace crystal",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed artificial bluespace crystal"
 		),
 		list(
@@ -157,7 +157,7 @@
 			"key" = /obj/item/stack/nanopaste,
 			"amount" = 4,
 			"message" = "absorbed artificial bluespace crystal",
-			"back_key" = /obj/item/wirecutters,
+			"back_key" = /decl/tool/wirecutters,
 			"back_message" = "disconnected artificial bluespace crystal"
 		),
 		list(
@@ -170,16 +170,16 @@
 		),
 		list(
 			"desc" = "The internal armour layer is installed.",
-			"key" = /obj/item/wrench,
+			"key" = /decl/tool/wrench,
 			"message" = "wrenched internal armour layer",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed internal armour layer"
 		),
 		list(
 			"desc" = "The internal armour layer is wrenched.",
-			"key" = /obj/item/welding_torch,
+			"key" = /decl/tool/welder,
 			"message" = "welded internal armour layer",
-			"back_key" = /obj/item/wrench,
+			"back_key" = /decl/tool/wrench,
 			"back_message" = "unfastened internal armour layer"
 		),
 		list(
@@ -187,21 +187,21 @@
 			"key" = external_armour,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed external armour plates",
-			"back_key" = /obj/item/welding_torch,
+			"back_key" = /decl/tool/welder,
 			"back_message" = "cut away internal armour layer"
 		),
 		list(
 			"desc" = "The external armour plates are installed.",
-			"key" = /obj/item/wrench,
+			"key" = /decl/tool/wrench,
 			"message" = "wrenched external armour plates",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed external armour plates"
 		),
 		list(
 			"desc" = "The external armour plates are wrenched.",
-			"key" = /obj/item/welding_torch,
+			"key" = /decl/tool/welder,
 			"message" = "welded external armour plates",
-			"back_key" = /obj/item/wrench,
+			"back_key" = /decl/tool/wrench,
 			"back_message" = "unfastened external armour plates"
 		)
 	)

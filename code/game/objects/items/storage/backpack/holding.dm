@@ -83,14 +83,14 @@
 			"key" = /obj/item/stack/cable_coil,
 			"amount" = 1,
 			"message" = "wired artificial bluespace crystal",
-			"back_key" = /obj/item/crowbar,
+			"back_key" = /decl/tool/crowbar,
 			"back_message" = "removed artificial bluespace crystal"
 		),
 		list(
 			"desc" = "An unwieldy block of metal with an artificial bluespace crystal wired to it, but unsecured.",
-			"key" = /obj/item/screwdriver,
+			"key" = /decl/tool/screwdriver,
 			"message" = "secured artificial bluespace crystal",
-			"back_key" = /obj/item/wirecutters,
+			"back_key" = /decl/tool/wirecutters,
 			"back_message" = "disconnected artificial bluespace crystal"
 		)
 	)
