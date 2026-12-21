@@ -1,16 +1,25 @@
 /obj/machinery/door/airlock/command
 	name = "Command Airlock"
-	icon = 'icons/obj/doors/command.dmi'
+	icon = 'icons/obj/doors/station/door_base.dmi'
+	door_colour = "#3c5a80"
+	symbol_state = "symbol_c"
+	symbol_colour = "#517eb1"
 	assembly_type = /obj/structure/door_assembly/door_assembly_com
 
 /obj/machinery/door/airlock/security
 	name = "Security Airlock"
-	icon = 'icons/obj/doors/security/security.dmi'
+	icon = 'icons/obj/doors/station/door_base.dmi'
+	door_colour = "#bb322f"
+	symbol_state = "symbol_s"
+	symbol_colour = "#cc6a15"
 	assembly_type = /obj/structure/door_assembly/door_assembly_sec
 
 /obj/machinery/door/airlock/engineering
 	name = "Engineering Airlock"
-	icon = 'icons/obj/doors/engineering/engineering.dmi'
+	icon = 'icons/obj/doors/station/door_base.dmi'
+	door_colour = "#be982d"
+	symbol_state = "symbol_e"
+	symbol_colour = "#862222"
 	assembly_type = /obj/structure/door_assembly/door_assembly_eng
 
 /obj/machinery/door/airlock/medical
@@ -29,7 +38,9 @@
 
 /obj/machinery/door/airlock/mining
 	name = "Mining Airlock"
-	icon = 'icons/obj/doors/mining.dmi'
+	icon = 'icons/obj/doors/station/door_base.dmi'
+	door_colour = "#b0833b"
+	stripe_colour = "#6a3b0c"
 	assembly_type = /obj/structure/door_assembly/door_assembly_min
 
 /obj/machinery/door/airlock/atmos

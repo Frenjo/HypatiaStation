@@ -1,6 +1,8 @@
 /obj/machinery/door/airlock/maintenance
 	name = "Maintenance Access" // I debated standardising these as "Maintenance Airlock" like the others but decided against it.
-	icon = 'icons/obj/doors/engineering/maintenance.dmi'
+	icon = 'icons/obj/doors/station/door_base.dmi'
+	door_colour = "#737373"
+	stripe_colour = "#c9b143"
 	assembly_type = /obj/structure/door_assembly/door_assembly_mai
 
 /obj/machinery/door/airlock/maintenance/New()
@@ -11,53 +13,9 @@
 	GLOBL.maintenance_airlocks_list.Remove(src)
 	return ..()
 
-/obj/machinery/door/airlock/maintenance/update_icon()
-	if(isnotnull(overlays))
-		cut_overlays()
-	if(density)
-		// Maintenance doors flash yellow if we have emergency maintenance access. -Frenjo
-		if(GLOBL.maint_all_access && isstationlevel(z))
-			if(lights && !locked)
-				icon_state = "door_maint_access"
-			else if(lights && locked)
-				icon_state = "door_maint_access_locked"
-		else if(locked && lights)
-			icon_state = "door_locked"
-		else
-			icon_state = "door_closed"
-		if(panel_open || welded)
-			overlays = list()
-			if(panel_open)
-				add_overlay("panel_open")
-			if(welded)
-				add_overlay("welded")
-	else
-		icon_state = "door_open"
-
-/obj/machinery/door/airlock/maintenance/do_animate(animation)
-	switch(animation)
-		if("opening")
-			if(isnotnull(overlays))
-				cut_overlays()
-			if(panel_open)
-				flick("o_door_opening", src)
-			else
-				flick("door_opening", src)
-		if("closing")
-			if(isnotnull(overlays))
-				cut_overlays()
-			if(panel_open)
-				flick("o_door_closing", src)
-			else
-				flick("door_closing", src)
-		if("spark")
-			flick("door_spark", src)
-		if("deny")
-			// Flick to deny even if the door has maint access. -Frenjo
-			if(GLOBL.maint_all_access && isstationlevel(z))
-				flick("door_maint_access_locked_deny", src)
-			else
-				flick("door_deny", src)
+// Maintenance doors flash yellow if we have emergency maintenance access. -Frenjo
+/obj/machinery/door/airlock/maintenance/has_emergency_access()
+	return GLOBL.maint_all_access && isstationlevel(z)
 
 /obj/machinery/door/airlock/maintenance/allowed(mob/M)
 	if(GLOBL.maint_all_access && isstationlevel(M.z))

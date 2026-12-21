@@ -51,6 +51,13 @@
 	var/obj/item/airlock_electronics/electronics = null
 	var/hasShocked = 0 //Prevents multiple shocks from happening
 
+	// If set, the airlock is layered: a base door with tinted overlays on top, all from two shared files.
+	var/door_colour = null
+	var/stripe_colour = null // Uses door_colour if not set.
+	var/symbol_state = null // The department letter's overlay, if it has one.
+	var/symbol_colour = null
+	var/overlays_file = 'icons/obj/doors/station/door_overlays.dmi'
+
 	var/sound_path = 'sound/machines/airlock.ogg'
 	var/sound_volume = 30
 	var/additional_sound_path = null
@@ -157,6 +164,71 @@
 	return main_cut && backup_cut
 
 /obj/machinery/door/airlock/update_icon()
+	if(isnull(door_colour))
+		update_unlayered_icon()
+		return
+
+	if(density)
+		icon_state = "door_closed"
+		set_airlock_overlays(AIRLOCK_STATE_CLOSED)
+	else
+		icon_state = "door_open"
+		set_airlock_overlays(AIRLOCK_STATE_OPEN)
+
+// Returns one of the airlock's overlays, tinted if a colour is given.
+/obj/machinery/door/airlock/proc/get_airlock_overlay(state, colour = null)
+	var/mutable_appearance/overlay = mutable_appearance(overlays_file, state)
+	overlay.color = colour
+	return overlay
+
+// Rebuilds a layered airlock's overlays for the given AIRLOCK_STATE_* define.
+/obj/machinery/door/airlock/proc/set_airlock_overlays(state)
+	cut_overlays()
+	// The door's own layers are drawn closed unless it's moving, and not at all when it's open.
+	var/suffix = "closed"
+	switch(state)
+		if(AIRLOCK_STATE_OPEN)
+			suffix = null
+		if(AIRLOCK_STATE_OPENING)
+			suffix = "opening"
+		if(AIRLOCK_STATE_CLOSING)
+			suffix = "closing"
+	if(isnotnull(suffix))
+		add_overlay(get_airlock_overlay("color_[suffix]", door_colour))
+		add_overlay(get_airlock_overlay("stripe_[suffix]", stripe_colour || door_colour))
+		if(isnotnull(symbol_state))
+			add_overlay(get_airlock_overlay("[symbol_state]_[suffix]", symbol_colour))
+		if(panel_open)
+			add_overlay(get_airlock_overlay("panel_[suffix]"))
+		if(welded && suffix == "closed")
+			add_overlay(get_airlock_overlay("welded_closed"))
+
+	if(!arePowerSystemsOn())
+		return
+	switch(state)
+		if(AIRLOCK_STATE_CLOSED)
+			if(lights && has_emergency_access())
+				add_overlay(get_airlock_overlay(locked ? "lights_maint_bolts" : "lights_maint"))
+			else if(lights && locked)
+				add_overlay(get_airlock_overlay("lights_bolts"))
+		if(AIRLOCK_STATE_DENY)
+			if(lights)
+				add_overlay(get_airlock_overlay(has_emergency_access() ? "lights_maint_deny" : "lights_deny"))
+		if(AIRLOCK_STATE_SPARK)
+			add_overlay(get_airlock_overlay("sparks"))
+		if(AIRLOCK_STATE_OPENING)
+			if(lights)
+				add_overlay(get_airlock_overlay("lights_opening"))
+		if(AIRLOCK_STATE_CLOSING)
+			if(lights)
+				add_overlay(get_airlock_overlay("lights_closing"))
+
+// Returns TRUE if the airlock is open to everyone during an emergency, which its lights show.
+/obj/machinery/door/airlock/proc/has_emergency_access()
+	return FALSE
+
+// The old way, for airlocks still drawn as one sprite per department.
+/obj/machinery/door/airlock/proc/update_unlayered_icon()
 	if(isnotnull(overlays))
 		cut_overlays()
 	if(density)
@@ -173,7 +245,35 @@
 	else
 		icon_state = "door_open"
 
+// Like Baystation: sets the animation's overlays and flicks the base door, then leaves the overlays until the door updates.
+// The animated overlays play once and end blank or settled, so they don't need clearing.
 /obj/machinery/door/airlock/do_animate(animation)
+	if(isnull(door_colour))
+		animate_unlayered(animation)
+		return
+
+	switch(animation)
+		if("opening")
+			set_airlock_overlays(AIRLOCK_STATE_OPENING)
+			flick("door_opening", src)
+			icon_state = "door_open"
+		if("closing")
+			set_airlock_overlays(AIRLOCK_STATE_CLOSING)
+			flick("door_closing", src)
+			icon_state = "door_closed"
+		if("deny")
+			set_airlock_overlays(AIRLOCK_STATE_DENY)
+			if(density && arePowerSystemsOn())
+				flick("door_deny", src)
+		if("spark")
+			set_airlock_overlays(AIRLOCK_STATE_SPARK)
+			if(density && arePowerSystemsOn())
+				flick("door_spark", src)
+		else
+			update_icon()
+
+// The old way, for airlocks still drawn as one sprite per department.
+/obj/machinery/door/airlock/proc/animate_unlayered(animation)
 	switch(animation)
 		if("opening")
 			if(isnotnull(overlays))
@@ -193,6 +293,12 @@
 			flick("door_spark", src)
 		if("deny")
 			flick("door_deny", src)
+
+/obj/machinery/door/airlock/deny()
+	do_animate("deny")
+
+/obj/machinery/door/airlock/spark()
+	do_animate("spark")
 
 /obj/machinery/door/airlock/CanPass(atom/movable/mover, turf/target, height = 0, air_group = 0)
 	if(isElectrified())

@@ -252,17 +252,18 @@
 	if(!operating)
 		operating = 1
 
+	// Matches Nebula's timing: see-through at once, passable after half a second and finished after a second.
 	do_animate("opening")
 	icon_state = "door0"
 	set_opacity(0)
-	//sleep(10)
-	sleep(7) // Makes doors open slightly quicker. -Frenjo
-	layer = open_layer
+	sleep(0.5 SECONDS)
 	density = FALSE
 	explosion_resistance = 0
+	update_nearby_tiles()
+	sleep(0.5 SECONDS)
+	layer = open_layer
 	update_icon()
 	set_opacity(0)
-	update_nearby_tiles()
 
 	if(operating)
 		operating = 0
@@ -283,12 +284,14 @@
 		return
 	operating = 1
 
+	// Matches Nebula's timing: blocks the way after half a second and is finished after a second.
 	do_animate("closing")
+	sleep(0.5 SECONDS)
 	density = TRUE
 	explosion_resistance = initial(explosion_resistance)
 	layer = closed_layer
-	//sleep(10)
-	sleep(7) // Makes doors close slightly quicker. -Frenjo
+	update_nearby_tiles()
+	sleep(0.5 SECONDS)
 	update_icon()
 	if(visible && !glass)
 		set_opacity(1)	//caaaaarn!
