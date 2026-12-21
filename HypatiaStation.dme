@@ -1653,6 +1653,7 @@
 #include "code\modules\hivebot\hivebot_ai_link.dm"
 #include "code\modules\hivebot\hivebot_autonomy.dm"
 #include "code\modules\hivebot\hivebot_call.dm"
+#include "code\modules\hivebot\hivebot_door.dm"
 #include "code\modules\hivebot\hivebot_hive.dm"
 #include "code\modules\hivebot\hivebot_language.dm"
 #include "code\modules\hivebot\hivebot_laws.dm"

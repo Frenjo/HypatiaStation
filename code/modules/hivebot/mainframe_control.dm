@@ -12,12 +12,14 @@
 /mob/living/silicon/hivebot_mainframe/UnarmedAttack(atom/A, proximity_flag)
 	if(A == src)
 		ui_interact(src)
-	else if(istype(A, /mob/living/silicon/robot/hivebot))
-		control_shell(A)
+	else
+		RangedAttack(A)
 
 /mob/living/silicon/hivebot_mainframe/RangedAttack(atom/A, params)
 	if(istype(A, /mob/living/silicon/robot/hivebot))
 		control_shell(A)
+	else if(istype(A, /obj/machinery/door/airlock/hivebot))
+		A.attack_ai(src)
 
 // Creates a basic hivebot next to us.
 /mob/living/silicon/hivebot_mainframe/proc/create_hivebot()

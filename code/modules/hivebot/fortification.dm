@@ -1,11 +1,18 @@
 /*
  * Fortification
  *
- * Recovering Fortification lets engineering hivebots lay hivebot plating and raise hivebot walls with their hivebot builder.
- * Both are made of steel, so the crew can take them apart like the station's own.
+ * Recovering Fortification lets engineering hivebots lay hivebot plating, and build hivebot walls and doors, with their hivebot builder.
+ * Plating and walls are made of steel, so the crew can take them apart like the station's own. See hivebot_door.dm for the doors.
  */
 #define HIVEBOT_PLATING_COST 1 // In sheets of steel.
 #define HIVEBOT_WALL_COST 3 // The same as what a steel wall gives back when it's taken apart.
+#define HIVEBOT_DOOR_COST 4
+
+// The hivebot builder's modes, in the order that it switches between them.
+#define HIVEBOT_BUILDER_WALLS "build plating and walls"
+#define HIVEBOT_BUILDER_DOORS "build doors"
+#define HIVEBOT_BUILDER_GLASS_DOORS "build glass doors"
+#define HIVEBOT_BUILDER_TAKE_DOWN "take things down"
 
 /*
  * Hivebot Plating
@@ -47,7 +54,7 @@
  */
 /obj/item/hivebot_builder
 	name = "hivebot builder"
-	desc = "Lays hivebot plating and raises hivebot walls, or takes them back down. Use it on your mainframe or silo to fill it."
+	desc = "Lays hivebot plating and builds hivebot walls and doors, or takes them back down. Use it on your mainframe or silo to fill it."
 	icon = 'icons/obj/items.dmi'
 	icon_state = "rcd"
 	color = "#8e8e00"
@@ -55,18 +62,16 @@
 
 	var/steel = 0
 	var/max_steel = 30
-	var/taking_down = FALSE
+	var/mode = HIVEBOT_BUILDER_WALLS
 
 /obj/item/hivebot_builder/get_examine_text(mob/user)
 	. = ..()
-	. += SPAN_INFO("It has [steel] steel left, and it's set to [get_mode_text()].")
+	. += SPAN_INFO("It has [steel] steel left, and it's set to [mode].")
 
 /obj/item/hivebot_builder/attack_self(mob/user)
-	taking_down = !taking_down
-	to_chat(user, SPAN_INFO("You set \the [src] to [get_mode_text()]."))
-
-/obj/item/hivebot_builder/proc/get_mode_text()
-	return taking_down ? "take things down" : "build"
+	var/static/list/modes = list(HIVEBOT_BUILDER_WALLS, HIVEBOT_BUILDER_DOORS, HIVEBOT_BUILDER_GLASS_DOORS, HIVEBOT_BUILDER_TAKE_DOWN)
+	mode = next_in_list(mode, modes)
+	to_chat(user, SPAN_INFO("You set \the [src] to [mode]."))
 
 /obj/item/hivebot_builder/afterattack(atom/target, mob/living/user, proximity_flag, click_parameters)
 	if(!proximity_flag)
@@ -80,11 +85,13 @@
 
 	if(hivebot_hive.is_material_store(target))
 		fill(target, user, hivebot_hive)
+	else if(mode != HIVEBOT_BUILDER_TAKE_DOWN)
+		if(isturf(target))
+			build(target, user, hivebot_hive)
+	else if(istype(target, /obj/machinery/door/airlock/hivebot))
+		take_down_door(target, user, hivebot_hive)
 	else if(isturf(target))
-		if(taking_down)
-			take_down(target, user)
-		else
-			build(target, user)
+		take_down(target, user)
 
 /obj/item/hivebot_builder/proc/fill(atom/movable/store, mob/user, datum/hivebot_hive/hivebot_hive)
 	if(!has_room(1, user))
@@ -95,15 +102,25 @@
 	steel += sheets
 	to_chat(user, SPAN_INFO("You fill \the [src] using [sheets] steel. It has [steel] steel."))
 
-/obj/item/hivebot_builder/proc/build(turf/place, mob/user)
+/obj/item/hivebot_builder/proc/build(turf/place, mob/user, datum/hivebot_hive/hivebot_hive)
 	if(istype(place, /turf/open/floor/plating/hivebot))
-		if(!can_raise_wall(place, user))
+		var/static/alist/door_types = alist(
+			HIVEBOT_BUILDER_DOORS = /obj/machinery/door/airlock/hivebot,
+			HIVEBOT_BUILDER_GLASS_DOORS = /obj/machinery/door/airlock/hivebot/glass
+		)
+		var/door_type = door_types[mode] // Null if we're building a wall.
+		var/cost = isnull(door_type) ? HIVEBOT_WALL_COST : HIVEBOT_DOOR_COST
+		if(!can_build_on(place, cost, user))
 			return
-		to_chat(user, SPAN_NOTICE("You start raising a hivebot wall."))
-		if(!do_after(user, 3 SECONDS, place) || !istype(place, /turf/open/floor/plating/hivebot) || !can_raise_wall(place, user))
+		to_chat(user, SPAN_NOTICE("You start building a hivebot [isnull(door_type) ? "wall" : "door"]."))
+		if(!do_after(user, 3 SECONDS, place) || !istype(place, /turf/open/floor/plating/hivebot) || !can_build_on(place, cost, user))
 			return
-		steel -= HIVEBOT_WALL_COST
-		place.ChangeTurf(/turf/closed/wall/hivebot)
+		steel -= cost
+		if(isnull(door_type))
+			place.ChangeTurf(/turf/closed/wall/hivebot)
+		else
+			var/obj/machinery/door/airlock/hivebot/door = new door_type(place)
+			door.hivebot_hive = hivebot_hive
 	else if(istype(place, /turf/open/floor/plating))
 		if(!has_steel(HIVEBOT_PLATING_COST, user))
 			return
@@ -115,8 +132,8 @@
 		return
 	playsound(place, 'sound/items/Deconstruct.ogg', 50, 1)
 
-/obj/item/hivebot_builder/proc/can_raise_wall(turf/place, mob/user)
-	if(!has_steel(HIVEBOT_WALL_COST, user))
+/obj/item/hivebot_builder/proc/can_build_on(turf/place, cost, mob/user)
+	if(!has_steel(cost, user))
 		return FALSE
 	if(is_blocked_turf(place))
 		to_chat(user, SPAN_WARNING("Something's in the way."))
@@ -143,6 +160,20 @@
 		return
 	playsound(place, 'sound/items/Deconstruct.ogg', 50, 1)
 
+// Only takes down our own hive's doors, as anybody else's have to be pried open or broken.
+/obj/item/hivebot_builder/proc/take_down_door(obj/machinery/door/airlock/hivebot/door, mob/user, datum/hivebot_hive/hivebot_hive)
+	if(door.hivebot_hive != hivebot_hive)
+		to_chat(user, SPAN_WARNING("\The [door] doesn't belong to your hive."))
+		return
+	if(!has_room(HIVEBOT_DOOR_COST, user))
+		return
+	to_chat(user, SPAN_NOTICE("You start taking down \the [door]."))
+	if(!do_after(user, 3 SECONDS, door) || GC_DESTROYED(door) || !has_room(HIVEBOT_DOOR_COST, user))
+		return
+	steel += HIVEBOT_DOOR_COST
+	playsound(door, 'sound/items/Deconstruct.ogg', 50, 1)
+	qdel(door)
+
 // Returns TRUE if we have this much steel, otherwise tells the user.
 /obj/item/hivebot_builder/proc/has_steel(amount, mob/user)
 	if(steel < amount)
@@ -157,5 +188,11 @@
 		return FALSE
 	return TRUE
 
+#undef HIVEBOT_BUILDER_TAKE_DOWN
+#undef HIVEBOT_BUILDER_GLASS_DOORS
+#undef HIVEBOT_BUILDER_DOORS
+#undef HIVEBOT_BUILDER_WALLS
+
+#undef HIVEBOT_DOOR_COST
 #undef HIVEBOT_WALL_COST
 #undef HIVEBOT_PLATING_COST

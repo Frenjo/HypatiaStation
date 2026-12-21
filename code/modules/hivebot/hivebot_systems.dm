@@ -62,7 +62,7 @@
 
 /decl/hivebot_system/fortification
 	name = "Fortification"
-	description = "Engineering hivebots can lay hivebot plating and raise hivebot walls."
+	description = "Engineering hivebots can lay hivebot plating, and build hivebot walls and doors."
 	available_time = 15 MINUTES
 	circuit_tech = alist(/decl/tech/materials = 4, /decl/tech/engineering = 4)
 

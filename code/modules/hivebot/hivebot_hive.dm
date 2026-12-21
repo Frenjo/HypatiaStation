@@ -30,6 +30,10 @@
 	if(isnotnull(mainframe))
 		to_chat(mainframe.get_active_body(), message)
 
+// Tells our player that something of ours is being damaged.
+/datum/hivebot_hive/proc/warn_of_damage(atom/thing, health, max_health)
+	tell_player(SPAN_DANGER("Your [thing.name] is being damaged! Its integrity is at [round(health / max_health * 100)]%."))
+
 /datum/hivebot_hive/proc/is_outsider(mob/living/user)
 	return !istype(user) || user.get_hivebot_hive() != src
 

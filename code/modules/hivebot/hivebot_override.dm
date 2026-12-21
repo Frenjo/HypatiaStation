@@ -56,6 +56,9 @@
 
 // Airlocks that we have access to just open and close. We only get to control the rest of one by overriding it.
 /mob/living/silicon/robot/hivebot/proc/interface_with_airlock(obj/machinery/door/airlock/airlock)
+	if(istype(airlock, /obj/machinery/door/airlock/hivebot)) // These can't be overridden, even by an AI.
+		airlock.attack_ai(src)
+		return
 	if(!can_control_airlock(airlock))
 		if(airlock.allowed(src) && !airlock.locked)
 			if(airlock.density)

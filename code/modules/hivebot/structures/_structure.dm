@@ -132,7 +132,7 @@
 		qdel(src)
 		return
 	if(world.time >= next_attack_warning)
-		hivebot_hive?.tell_player(SPAN_DANGER("Your [name] is being damaged! Its integrity is at [round(health / max_health * 100)]%."))
+		hivebot_hive?.warn_of_damage(src, health, max_health)
 		next_attack_warning = world.time + 10 SECONDS
 
 // Called when we run out of health, before we're deleted.
