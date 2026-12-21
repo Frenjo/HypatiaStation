@@ -180,6 +180,9 @@ It is possible to destroy the net by the occupant or someone else.
 /obj/effect/energy_net/attack_paw(mob/user)
 	return attack_hand(user)
 
-/obj/effect/energy_net/attackby(obj/item/W, mob/user)
+/obj/effect/energy_net/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
+		return
+
 	take_damage(W.force)
-	return TRUE

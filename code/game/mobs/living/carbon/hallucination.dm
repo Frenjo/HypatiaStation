@@ -99,15 +99,17 @@ proc/check_panel(mob/M)
 
 	var/health = 100
 
-/obj/effect/fake_attacker/attackby(obj/item/P, mob/user)
+// Only the person hallucinating this can see it, so this doesn't go on to hit it in front of everybody else.
+/obj/effect/fake_attacker/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
 	step_away(src, my_target, 2)
 	for(var/mob/M in oviewers(world.view, my_target))
 		to_chat(M, SPAN_DANGER("[my_target] flails around wildly."))
 	my_target.show_message(SPAN_DANGER("[src] has been attacked by [my_target]!"), 1) //Lazy.
-
-	src.health -= P.force
-
-	return
+	health -= I.force
+	return TRUE
 
 /obj/effect/fake_attacker/Crossed(mob/M, somenumber)
 	if(M == my_target)

@@ -21,22 +21,24 @@
 				qdel(src)
 	return
 
-/obj/effect/spider/attackby(obj/item/W, mob/user)
+/obj/effect/spider/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool))
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, message = SPAN_DANGER("You burn \the [src] with \the [tool]."), others_message = SPAN_DANGER("[user] burns \the [src] with \the [tool]."), volume = 100))
+			health -= 15
+			healthcheck()
+		return TRUE
+
+	return ..()
+
+/obj/effect/spider/attack_weapon(obj/item/W, mob/user)
+	. = ..()
+	if(!.)
+		return
+
 	if(length(W.attack_verb))
-		visible_message(SPAN_DANGER("\The [src] have been [pick(W.attack_verb)] with \the [W][(user ? " by [user]" : "")]."))
-	else
-		visible_message(SPAN_DANGER("\The [src] have been attacked with \the [W][(user ? " by [user]" : "")]."))
-
-	var/damage = W.force / 4.0
-
-	if(iswelder(W))
-		var/obj/item/welding_torch/WT = W
-
-		if(WT.remove_fuel(0, user))
-			damage = 15
-			playsound(loc, 'sound/items/Welder.ogg', 100, 1)
-
-	health -= damage
+		visible_message(SPAN_DANGER("\The [src] have been [pick(W.attack_verb)] with \the [W] by [user]."))
+	health -= W.force / 4.0
 	healthcheck()
 
 /obj/effect/spider/bullet_act(obj/projectile/Proj)

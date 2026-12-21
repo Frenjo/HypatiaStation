@@ -49,21 +49,26 @@
 		return
 	to_chat(user, SPAN_INFO("You can't move."))
 
-/obj/effect/spresent/attackby(obj/item/W, mob/user)
-	..()
-	if(!iswirecutter(W))
-		to_chat(user, SPAN_INFO("I need wirecutters for that."))
-		return
+/obj/effect/spresent/attack_tool(obj/item/tool, mob/user)
+	if(iswirecutter(tool))
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(tool, user, src, message = SPAN_INFO("You cut open the present.")))
+			for(var/mob/M in src) //Should only be one but whatever.
+				M.forceMove(loc)
+				if(M.client)
+					M.client.eye = M.client.mob
+					M.client.perspective = MOB_PERSPECTIVE
+			qdel(src)
+		return TRUE
 
-	to_chat(user, SPAN_INFO("You cut open the present."))
+	return ..()
 
-	for(var/mob/M in src) //Should only be one but whatever.
-		M.forceMove(loc)
-		if(M.client)
-			M.client.eye = M.client.mob
-			M.client.perspective = MOB_PERSPECTIVE
+/obj/effect/spresent/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
 
-	qdel(src)
+	to_chat(user, SPAN_INFO("I need wirecutters for that."))
+	return I.would_hit(user)
 
 /obj/item/a_gift/attack_self(mob/M)
 	var/gift_type = pick( \
