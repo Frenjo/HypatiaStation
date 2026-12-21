@@ -60,6 +60,12 @@
 	available_time = 15 MINUTES
 	circuit_tech = alist(/decl/tech/power_storage = 5)
 
+/decl/hive_system/fortification
+	name = "Fortification"
+	description = "Engineering hivebots can lay hive plating and raise hive walls."
+	available_time = 15 MINUTES
+	circuit_tech = alist(/decl/tech/materials = 4, /decl/tech/engineering = 4)
+
 /decl/hive_system/solar_power
 	name = "Solar Power"
 	description = "You can build up to four solar panels."

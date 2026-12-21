@@ -79,7 +79,8 @@
 		/obj/item/wirecutters,
 		/obj/item/multitool,
 		/obj/item/t_scanner,
-		/obj/item/gas_analyser
+		/obj/item/gas_analyser,
+		/obj/item/hive_builder
 	)
 
 	sprites = list("Default" = "engineering")

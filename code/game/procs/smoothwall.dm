@@ -35,7 +35,7 @@
 
 	if(istype(src, /turf/closed/wall))
 		var/turf/closed/wall/wall = src
-		wall.icon_state = "[wall.material.icon_prefix][junction]"
+		wall.icon_state = "[wall.icon_prefix][junction]"
 	else if(istype(src, /obj/structure/falsewall))
 		var/obj/structure/falsewall/fwall = src
 		fwall.icon_state = "[fwall.material.icon_prefix][junction]"
@@ -137,4 +137,4 @@
 				continue
 			if(W.material.type in material.wall_links_to)
 				junction |= get_dir(src, W)
-	icon_state = "[material.icon_prefix][junction]"
+	icon_state = "[icon_prefix][junction]"

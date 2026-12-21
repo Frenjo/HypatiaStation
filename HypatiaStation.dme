@@ -1645,6 +1645,7 @@
 #include "code\modules\food_drinks\recipes\ethanol.dm"
 #include "code\modules\food_drinks\recipes\food.dm"
 #include "code\modules\genetics\side_effects.dm"
+#include "code\modules\hive\fortification.dm"
 #include "code\modules\hive\hive.dm"
 #include "code\modules\hive\hive_access.dm"
 #include "code\modules\hive\hive_call.dm"

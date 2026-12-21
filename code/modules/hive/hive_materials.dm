@@ -50,6 +50,22 @@
 			return FALSE
 	return TRUE
 
+// Returns TRUE if a hivebot's tool can be filled from this.
+/datum/hive/proc/is_material_store(atom/target)
+	return target == mainframe || istype(target, /obj/machinery/hive/silo)
+
+// Takes up to some sheets of steel from our mainframe or silo to fill a hivebot's tool. Returns how many sheets it took.
+/datum/hive/proc/take_steel(atom/movable/store, mob/user, sheets)
+	if(store != mainframe && store != get_working_silo())
+		to_chat(user, SPAN_WARNING("\The [store] isn't working."))
+		return 0
+	sheets = min(sheets, floor(get_material_amount(/decl/material/steel) / (1 MATERIAL_SHEET)))
+	if(!sheets)
+		to_chat(user, SPAN_WARNING("Your hive doesn't have any steel."))
+		return 0
+	use_materials(alist(/decl/material/steel = sheets MATERIAL_SHEETS))
+	return sheets
+
 // Spends some materials. Returns TRUE if we had enough, otherwise nothing is spent.
 /datum/hive/proc/use_materials(alist/cost)
 	var/list/datum/component/material_container/containers = get_material_containers()

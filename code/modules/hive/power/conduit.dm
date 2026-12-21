@@ -88,7 +88,7 @@
 	if(isnull(hive))
 		return
 
-	if(target == hive.mainframe || istype(target, /obj/machinery/hive/silo))
+	if(hive.is_material_store(target))
 		fill(target, user, hive)
 	else if(istype(target, /obj/structure/hive_conduit))
 		if(amount >= max_amount)
@@ -101,18 +101,13 @@
 		lay(target, user)
 
 /obj/item/hive_conduit_layer/proc/fill(atom/movable/store, mob/user, datum/hive/hive)
-	if(store != hive.mainframe && store != hive.get_working_silo())
-		to_chat(user, SPAN_WARNING("\The [store] isn't working."))
-		return
 	var/sheets = floor((max_amount - amount) / CONDUIT_PER_SHEET)
 	if(!sheets)
 		to_chat(user, SPAN_WARNING("\The [src] is full."))
 		return
-	sheets = min(sheets, floor(hive.get_material_amount(/decl/material/steel) / (1 MATERIAL_SHEET)))
+	sheets = hive.take_steel(store, user, sheets)
 	if(!sheets)
-		to_chat(user, SPAN_WARNING("Your hive doesn't have any steel."))
 		return
-	hive.use_materials(alist(/decl/material/steel = sheets MATERIAL_SHEETS))
 	amount += sheets * CONDUIT_PER_SHEET
 	to_chat(user, SPAN_INFO("You fill \the [src] using [sheets] steel. It has [amount] piece\s of conduit."))
 
