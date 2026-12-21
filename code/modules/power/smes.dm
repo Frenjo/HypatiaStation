@@ -241,28 +241,29 @@
 
 /obj/machinery/power/smes/attack_tool(obj/item/tool, mob/user)
 	if(iswirecutter(tool) && panel_open && isnotnull(terminal) && !building_terminal)
+		var/turf/terminal_turf = terminal.loc
+		if(!istype(terminal_turf))
+			return TRUE
+		if(terminal_turf.intact)
+			to_chat(user, SPAN_WARNING("You must remove the floor plating first."))
+			return TRUE
+
 		building_terminal = 1
-		var/turf/tempTDir = terminal.loc
-		if(istype(tempTDir))
-			if(tempTDir.intact)
-				to_chat(user, SPAN_WARNING("You must remove the floor plating first."))
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(
+			tool, user, src, 5 SECONDS,
+			message = SPAN_NOTICE("You begin to cut the cables out of the power terminal..."),
+			others_message = SPAN_NOTICE("[user] begins to cut the cables out of the power terminal...")
+		) && isnotnull(terminal))
+			if(prob(50) && electrocute_mob(user, terminal.powernet, terminal))
+				make_sparks(5, TRUE, src)
 			else
+				new /obj/item/stack/cable_coil(loc, 10)
 				user.visible_message(
-					SPAN_NOTICE("[user] begins to cut the cables out of the power terminal..."),
-					SPAN_NOTICE("You begin to cut the cables out of the power terminal...")
+					SPAN_NOTICE("[user] cuts the cables and dismantles the power terminal."),
+					SPAN_NOTICE("You cut the cables and dismantle the power terminal.")
 				)
-				playsound(GET_TURF(src), 'sound/items/Deconstruct.ogg', 50, 1)
-				if(do_after(user, 50))
-					if(prob(50) && electrocute_mob(user, terminal.powernet, terminal))
-						make_sparks(5, TRUE, src)
-						building_terminal = 0
-						return TRUE
-					new /obj/item/stack/cable_coil(loc, 10)
-					user.visible_message(
-						SPAN_NOTICE("[user] cuts the cables and dismantles the power terminal."),
-						SPAN_NOTICE("You cut the cables and dismantle the power terminal.")
-					)
-					qdel(terminal)
+				qdel(terminal)
 		building_terminal = 0
 		return TRUE
 

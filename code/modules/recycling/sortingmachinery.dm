@@ -286,24 +286,17 @@
 
 /obj/machinery/disposal/delivery_chute/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
-		playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-		if(c_mode == 0)
-			c_mode = 1
-			to_chat(user, "You remove the screws around the power connection.")
-		else
-			c_mode = 0
-			to_chat(user, "You attach the screws around the power connection.")
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = "You [c_mode == 0 ? "remove" : "attach"] the screws around the power connection."))
+			c_mode = !c_mode
 		return TRUE
 
 	if(iswelder(tool) && c_mode == 1)
-		var/obj/item/welding_torch/torch = tool
-		if(torch.remove_fuel(0, user))
-			playsound(src, 'sound/items/Welder2.ogg', 100, 1)
-			to_chat(user, "You start slicing the floorweld off the delivery chute.")
-			if(do_after(user, 20) && torch.isOn() && !GC_DESTROYED(src) && c_mode == 1)
-				to_chat(user, "You sliced the floorweld off the delivery chute.")
-				new /obj/structure/disposalconstruct(loc, /decl/disposal_fitting/chute, dir, TRUE)
-				qdel(src)
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, 2 SECONDS, "You start slicing the floorweld off the delivery chute.", volume = 100) && c_mode == 1)
+			to_chat(user, "You sliced the floorweld off the delivery chute.")
+			new /obj/structure/disposalconstruct(loc, /decl/disposal_fitting/chute, dir, TRUE)
+			qdel(src)
 		return TRUE
 
 	return ..()

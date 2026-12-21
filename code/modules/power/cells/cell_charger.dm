@@ -41,13 +41,15 @@
 		if(isnotnull(charging))
 			to_chat(user, SPAN_WARNING("Remove the cell first!"))
 			return TRUE
-		anchored = !anchored
-		user.visible_message(
-			SPAN_NOTICE("[user] [anchored ? "attaches" : "detaches"] \the [src] [anchored ? "to" : "from"] the ground."),
-			SPAN_NOTICE("You [anchored ? "attach" : "detach"] \the [src] [anchored ? "to" : "from"] the ground."),
-			SPAN_INFO("You hear a ratchet.")
-		)
-		playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [anchored ? "detach" : "attach"] \the [src] [anchored ? "from" : "to"] the ground."),
+			others_message = SPAN_NOTICE("[user] [anchored ? "detaches" : "attaches"] \the [src] [anchored ? "from" : "to"] the ground."),
+			heard_message = SPAN_INFO("You hear a ratchet."),
+			volume = 75
+		))
+			anchored = !anchored
 		return TRUE
 
 	return ..()

@@ -116,31 +116,35 @@
 		return ..()
 
 	if(iswrench(tool))
-		anchored = !anchored
-		if(anchored)
-			connect_to_network()
-		else
-			disconnect_from_network()
-		user.visible_message(
-			SPAN_NOTICE("[user] [anchored ? "secure" : "unsecure"]s \the [src] [anchored ? "to" : "from"] the floor."),
-			SPAN_NOTICE("You [anchored ? "secure" : "unsecure"] \the [src] [anchored ? "to" : "from"] the floor."),
-			SPAN_INFO("You hear a ratchet.")
-		)
-		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [anchored ? "unsecure" : "secure"] \the [src] [anchored ? "from" : "to"] the floor."),
+			others_message = SPAN_NOTICE("[user] [anchored ? "unsecure" : "secure"]s \the [src] [anchored ? "from" : "to"] the floor."),
+			heard_message = SPAN_INFO("You hear a ratchet.")
+		))
+			anchored = !anchored
+			if(anchored)
+				connect_to_network()
+			else
+				disconnect_from_network()
 		return TRUE
 
 	if(isscrewdriver(tool))
-		panel_open = !panel_open
-		user.visible_message(
-			SPAN_NOTICE("[user] [panel_open ? "open" : "close"]s \the [src]'s access panel."),
-			SPAN_NOTICE("You [panel_open ? "open" : "close"] \the [src]'s access panel."),
-			SPAN_INFO("You hear someone using a screwdriver.")
-		)
-		playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [panel_open ? "close" : "open"] \the [src]'s access panel."),
+			others_message = SPAN_NOTICE("[user] [panel_open ? "close" : "open"]s \the [src]'s access panel."),
+			heard_message = SPAN_INFO("You hear someone using a screwdriver.")
+		))
+			panel_open = !panel_open
 		return TRUE
 
 	if(iscrowbar(tool) && panel_open)
-		dismantle()
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(tool, user, src))
+			dismantle()
 		return TRUE
 
 	return ..()

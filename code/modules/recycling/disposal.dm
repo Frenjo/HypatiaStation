@@ -59,13 +59,9 @@
 			to_chat(user, "Eject the items first!")
 			return TRUE
 
-		playsound(src, 'sound/items/Screwdriver.ogg', 50, 1)
-		if(mode == 0) // It's off but still not unscrewed
-			mode = -1 // Set it to doubleoff l0l
-			to_chat(user, "You remove the screws around the power connection.")
-		else
-			mode = 0
-			to_chat(user, "You attach the screws around the power connection.")
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(tool, user, src, message = "You [mode == 0 ? "remove" : "attach"] the screws around the power connection."))
+			mode = (mode == 0) ? -1 : 0 // -1 is off and unscrewed.
 		return TRUE
 
 	if(iswelder(tool) && mode == -1)
@@ -74,15 +70,12 @@
 			to_chat(user, "Eject the items first!")
 			return TRUE
 
-		var/obj/item/welding_torch/torch = tool
-		if(torch.remove_fuel(0, user))
-			playsound(src, 'sound/items/Welder2.ogg', 100, 1)
-			to_chat(user, "You start slicing the floorweld off the disposal unit.")
-			if(do_after(user, 20) && torch.isOn() && !GC_DESTROYED(src) && mode == -1)
-				to_chat(user, "You sliced the floorweld off the disposal unit.")
-				var/obj/structure/disposalconstruct/C = new(loc, /decl/disposal_fitting/bin, is_anchored = TRUE)
-				transfer_fingerprints_to(C)
-				qdel(src)
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(welder.do_job(tool, user, src, 2 SECONDS, "You start slicing the floorweld off the disposal unit.", volume = 100) && mode == -1)
+			to_chat(user, "You sliced the floorweld off the disposal unit.")
+			var/obj/structure/disposalconstruct/C = new(loc, /decl/disposal_fitting/bin, is_anchored = TRUE)
+			transfer_fingerprints_to(C)
+			qdel(src)
 		return TRUE
 
 	return ..()

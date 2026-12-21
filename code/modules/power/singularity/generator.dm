@@ -20,20 +20,15 @@
 
 /obj/machinery/singularity_generator/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		anchored = !anchored
-		if(anchored)
-			user.visible_message(
-				SPAN_NOTICE("[user] secures \the [src] to the floor."),
-				SPAN_NOTICE("You secure \the [src] to the floor."),
-				SPAN_INFO("You hear a ratchet.")
-			)
-		else
-			user.visible_message(
-				SPAN_NOTICE("[user] unsecures \the [src] from the floor."),
-				SPAN_NOTICE("You unsecure \the [src] from the floor."),
-				SPAN_INFO("You hear a ratchet.")
-			)
-		playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [anchored ? "unsecure" : "secure"] \the [src] [anchored ? "from" : "to"] the floor."),
+			others_message = SPAN_NOTICE("[user] [anchored ? "unsecures" : "secures"] \the [src] [anchored ? "from" : "to"] the floor."),
+			heard_message = SPAN_INFO("You hear a ratchet."),
+			volume = 75
+		))
+			anchored = !anchored
 		return TRUE
 
 	return ..()

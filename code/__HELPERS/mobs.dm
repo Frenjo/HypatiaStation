@@ -158,7 +158,8 @@
 	if(isnotnull(progbar))
 		qdel(progbar)
 
-/proc/do_after(mob/user, delay, atom/target = null, needhand = 1, progress = 1)
+// The progress bar goes over the target if there is one, unless bar_over_user is TRUE.
+/proc/do_after(mob/user, delay, atom/target = null, needhand = 1, progress = 1, bar_over_user = FALSE)
 	if(isnull(user))
 		return FALSE
 	var/atom/target_loc = null
@@ -175,7 +176,7 @@
 
 	var/datum/progressbar/progbar
 	if(progress)
-		progbar = new /datum/progressbar(user, delay, target)
+		progbar = new /datum/progressbar(user, delay, bar_over_user ? user : target)
 
 	var/endtime = world.time + delay
 	var/starttime = world.time

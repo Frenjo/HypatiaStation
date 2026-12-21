@@ -123,19 +123,20 @@
 
 /obj/machinery/power/generator/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		anchored = !anchored
-		user.visible_message(
-			SPAN_NOTICE("[user] [anchored ? "attaches" : "detaches"] the bolts holding \the [src] [anchored ? "to" : "from"] the ground."),
-			SPAN_NOTICE("You [anchored ? "attach" : "detach"] the bolts holding \the [src] [anchored ? "to" : "from"] the ground."),
-			SPAN_INFO("You hear a ratchet.")
-		)
-
-		update_power_state(anchored)
-		if(anchored) // Powernet connection stuff.
-			connect_to_network()
-		else
-			disconnect_from_network()
-		reconnect()
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [anchored ? "detach" : "attach"] the bolts holding \the [src] [anchored ? "from" : "to"] the ground."),
+			others_message = SPAN_NOTICE("[user] [anchored ? "detaches" : "attaches"] the bolts holding \the [src] [anchored ? "from" : "to"] the ground."),
+			heard_message = SPAN_INFO("You hear a ratchet.")
+		))
+			anchored = !anchored
+			update_power_state(anchored)
+			if(anchored) // Powernet connection stuff.
+				connect_to_network()
+			else
+				disconnect_from_network()
+			reconnect()
 		return TRUE
 
 	return ..()

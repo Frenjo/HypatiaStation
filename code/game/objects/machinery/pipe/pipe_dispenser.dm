@@ -49,10 +49,9 @@
 /obj/machinery/pipedispenser/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
 		add_fingerprint(user)
-		playsound(src, 'sound/items/Ratchet.ogg', 50, 1)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(!unwrenched)
-			to_chat(user, SPAN_INFO("You begin to unfasten \the [src] from the floor..."))
-			if(do_after(user, 40) && !unwrenched)
+			if(wrench.do_job(tool, user, src, 4 SECONDS, SPAN_INFO("You begin to unfasten \the [src] from the floor...")) && !unwrenched)
 				user.visible_message(
 					"[user] unfastens \the [src].",
 					SPAN_INFO("You have unfastened \the [src]. Now it can be pulled somewhere else."),
@@ -64,8 +63,7 @@
 				if(user.machine == src)
 					CLOSE_BROWSER(user, "window=pipedispenser")
 		else
-			to_chat(user, SPAN_INFO("You begin to fasten \the [src] to the floor..."))
-			if(do_after(user, 20) && unwrenched)
+			if(wrench.do_job(tool, user, src, 2 SECONDS, SPAN_INFO("You begin to fasten \the [src] to the floor...")) && unwrenched)
 				user.visible_message(
 					"[user] fastens \the [src].",
 					SPAN_INFO("You have fastened \the [src]. Now it can dispense pipes."),

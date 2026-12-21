@@ -20,22 +20,26 @@
 
 /obj/item/solar_assembly/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool) && isturf(loc))
-		anchored = !anchored
-		user.visible_message(
-			SPAN_NOTICE("[user] [anchored ? "wrenches" : "unwrenches"] \the [src] [anchored ? "into" : "from its"] place."),
-			SPAN_NOTICE("You [anchored ? "wrench" : "unwrench"] \the [src] [anchored ? "into" : "from its"] place."),
-			SPAN_INFO("You hear a ratchet.")
-		)
-		playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You [anchored ? "unwrench" : "wrench"] \the [src] [anchored ? "from its" : "into"] place."),
+			others_message = SPAN_NOTICE("[user] [anchored ? "unwrenches" : "wrenches"] \the [src] [anchored ? "from its" : "into"] place."),
+			heard_message = SPAN_INFO("You hear a ratchet."),
+			volume = 75
+		))
+			anchored = !anchored
 		return TRUE
 
 	if(tracker && iscrowbar(tool))
-		tracker = FALSE
-		user.visible_message(
-			SPAN_NOTICE("[user] takes the tracker electronics out of \the [src]."),
-			SPAN_NOTICE("You take the tracker electronics out of \the [src].")
-		)
-		new /obj/item/tracker_electronics(GET_TURF(src))
+		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(crowbar.do_job(
+			tool, user, src,
+			message = SPAN_NOTICE("You take the tracker electronics out of \the [src]."),
+			others_message = SPAN_NOTICE("[user] takes the tracker electronics out of \the [src].")
+		))
+			tracker = FALSE
+			new /obj/item/tracker_electronics(GET_TURF(src))
 		return TRUE
 
 	return ..()

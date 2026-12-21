@@ -184,73 +184,66 @@
 		if(active)
 			FEEDBACK_TURN_OFF_FIRST(user)
 			return TRUE
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		switch(state)
 			if(0)
-				user.visible_message(
-					SPAN_NOTICE("[user] secures \the [src] to the floor."),
-					SPAN_NOTICE("You secure the external reinforcing bolts to the floor."),
-					SPAN_INFO("You hear a ratchet.")
-				)
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				anchored = TRUE
-				state = 1
+				if(wrench.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You secure the external reinforcing bolts to the floor."),
+					others_message = SPAN_NOTICE("[user] secures \the [src] to the floor."),
+					heard_message = SPAN_INFO("You hear a ratchet."),
+					volume = 75
+				))
+					anchored = TRUE
+					state = 1
 			if(1)
-				user.visible_message(
-					SPAN_NOTICE("[user] unsecures \the [src]'s reinforcing bolts from the floor."),
-					SPAN_NOTICE("You undo the external reinforcing bolts."),
-					SPAN_INFO("You hear a ratchet.")
-				)
-				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-				anchored = FALSE
-				state = 0
+				if(wrench.do_job(
+					tool, user, src,
+					message = SPAN_NOTICE("You undo the external reinforcing bolts."),
+					others_message = SPAN_NOTICE("[user] unsecures \the [src]'s reinforcing bolts from the floor."),
+					heard_message = SPAN_INFO("You hear a ratchet."),
+					volume = 75
+				))
+					anchored = FALSE
+					state = 0
 			if(2)
 				to_chat(user, SPAN_WARNING("\The [src] needs to be unwelded from the floor."))
 		return TRUE
 
 	if(iswelder(tool))
-		var/obj/item/welding_torch/welder = tool
 		if(active)
 			FEEDBACK_TURN_OFF_FIRST(user)
 			return TRUE
+		var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		switch(state)
 			if(0)
 				to_chat(user, SPAN_WARNING("\The [src] needs to be wrenched to the floor."))
 			if(1)
-				if(welder.remove_fuel(0, user))
+				if(welder.do_job(
+					tool, user, src, 2 SECONDS,
+					message = SPAN_NOTICE("You start to weld \the [src] to the floor."),
+					others_message = SPAN_NOTICE("[user] starts to weld \the [src] to the floor."),
+					heard_message = SPAN_WARNING("You hear welding.")
+				) && state == 1)
 					user.visible_message(
-						SPAN_NOTICE("[user] starts to weld \the [src] to the floor."),
-						SPAN_NOTICE("You start to weld \the [src] to the floor."),
-						SPAN_WARNING("You hear welding.")
+						SPAN_NOTICE("[user] welds \the [src] to the floor."),
+						SPAN_NOTICE("You weld \the [src] to the floor.")
 					)
-					playsound(src, 'sound/items/Welder2.ogg', 50, 1)
-					if(do_after(user, 2 SECONDS))
-						if(isnotnull(src) && welder.welding)
-							user.visible_message(
-								SPAN_NOTICE("[user] welds \the [src] to the floor."),
-								SPAN_NOTICE("You weld \the [src] to the floor.")
-							)
-							state = 2
-							connect_to_network()
-				else
-					return
+					state = 2
+					connect_to_network()
 			if(2)
-				if(welder.remove_fuel(0, user))
+				if(welder.do_job(
+					tool, user, src, 2 SECONDS,
+					message = SPAN_NOTICE("You start to cut \the [src] free from the floor."),
+					others_message = SPAN_NOTICE("[user] starts to cut \the [src] free from the floor."),
+					heard_message = SPAN_WARNING("You hear welding.")
+				) && state == 2 && !active)
 					user.visible_message(
-						SPAN_NOTICE("[user] starts to cut \the [src] free from the floor."),
-						SPAN_NOTICE("You start to cut \the [src] free from the floor."),
-						SPAN_WARNING("You hear welding.")
+						SPAN_NOTICE("[user] cuts \the [src] free from the floor."),
+						SPAN_NOTICE("You cut \the [src] free from the floor.")
 					)
-					playsound(src, 'sound/items/Welder2.ogg', 50, 1)
-					if(do_after(user, 2 SECONDS))
-						if(isnotnull(src) && welder.welding)
-							user.visible_message(
-								SPAN_NOTICE("[user] cuts \the [src] free from the floor."),
-								SPAN_NOTICE("You cut \the [src] free from the floor.")
-							)
-							state = 1
-							disconnect_from_network()
-				else
-					return
+					state = 1
+					disconnect_from_network()
 		return TRUE
 
 	return ..()

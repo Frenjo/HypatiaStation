@@ -109,14 +109,16 @@
 // attack with item - insert light (if right type), otherwise try to break the light
 /obj/machinery/light/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool) && status == LIGHT_EMPTY) //If it's a screwdriver open it.
-		playsound(src, 'sound/items/Screwdriver.ogg', 75, 1)
-		user.visible_message(
-			"[user.name] opens [src]'s casing.",
-			"You open [src]'s casing.",
-			"You hear a noise."
-		)
-		new construct_type(loc, src)
-		qdel(src)
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = "You open [src]'s casing.",
+			others_message = "[user.name] opens [src]'s casing.",
+			heard_message = "You hear a noise.",
+			volume = 75
+		))
+			new construct_type(loc, src)
+			qdel(src)
 		return TRUE
 
 	return ..()

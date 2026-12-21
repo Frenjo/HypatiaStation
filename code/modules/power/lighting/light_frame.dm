@@ -46,18 +46,16 @@
 	add_fingerprint(user)
 	if(iswrench(tool))
 		if(stage == LIGHT_STAGE_ONE)
-			playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
-			to_chat(user, "You begin deconstructing [src].")
-			if(!do_after(user, 30))
-				return TRUE
-			new /obj/item/stack/sheet/steel(GET_TURF(src), sheets_refunded)
-			user.visible_message(
-				"[user.name] deconstructs [src].",
-				"You deconstruct [src].",
-				"You hear a noise."
-			)
-			playsound(src, 'sound/items/Deconstruct.ogg', 75, 1)
-			qdel(src)
+			var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			if(wrench.do_job(tool, user, src, 3 SECONDS, message = "You begin deconstructing [src].", volume = 75) && stage == LIGHT_STAGE_ONE)
+				new /obj/item/stack/sheet/steel(GET_TURF(src), sheets_refunded)
+				user.visible_message(
+					"[user.name] deconstructs [src].",
+					"You deconstruct [src].",
+					"You hear a noise."
+				)
+				playsound(src, 'sound/items/Deconstruct.ogg', 75, 1)
+				qdel(src)
 		else if(stage == LIGHT_STAGE_TWO)
 			to_chat(user, "You have to remove the wires first.")
 		else if(stage == LIGHT_STAGE_THREE)
@@ -65,31 +63,35 @@
 		return TRUE
 
 	if(iswirecutter(tool) && stage == LIGHT_STAGE_TWO)
-		stage = LIGHT_STAGE_ONE
-		update_icon()
-		new /obj/item/stack/cable_coil(GET_TURF(src), 1, "red")
-		user.visible_message(
-			"[user.name] removes the wiring from [src].",
-			"You remove the wiring from [src].",
-			"You hear a noise."
-		)
-		playsound(src, 'sound/items/Wirecutter.ogg', 100, 1)
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(
+			tool, user, src,
+			message = "You remove the wiring from [src].",
+			others_message = "[user.name] removes the wiring from [src].",
+			heard_message = "You hear a noise.",
+			volume = 100
+		))
+			stage = LIGHT_STAGE_ONE
+			update_icon()
+			new /obj/item/stack/cable_coil(GET_TURF(src), 1, "red")
 		return TRUE
 
 	if(isscrewdriver(tool) && stage == LIGHT_STAGE_TWO)
-		update_icon()
-		stage = LIGHT_STAGE_THREE
-		user.visible_message(
-			"[user.name] closes [src]'s casing.",
-			"You close [src]'s casing.",
-			"You hear a noise."
-		)
-		playsound(src, 'sound/items/Screwdriver.ogg', 75, 1)
+		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(screwdriver.do_job(
+			tool, user, src,
+			message = "You close [src]'s casing.",
+			others_message = "[user.name] closes [src]'s casing.",
+			heard_message = "You hear a noise.",
+			volume = 75
+		))
+			update_icon()
+			stage = LIGHT_STAGE_THREE
 
-		var/obj/machinery/light/newlight = new fixture_type(loc, src)
-		newlight.set_dir(dir)
-		transfer_fingerprints_to(newlight)
-		qdel(src)
+			var/obj/machinery/light/newlight = new fixture_type(loc, src)
+			newlight.set_dir(dir)
+			transfer_fingerprints_to(newlight)
+			qdel(src)
 		return TRUE
 
 	return ..()
