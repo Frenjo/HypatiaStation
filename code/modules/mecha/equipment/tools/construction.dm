@@ -11,8 +11,19 @@
 	energy_drain = 250
 	equip_range = MECHA_EQUIP_MELEE | MECHA_EQUIP_RANGED
 
-	var/mode = 0 //0 - deconstruct, 1 - wall or floor, 2 - airlock.
-	var/disabled = 0 //malf
+	// The typepaths of the modes that this can be set to, in the order of their buttons. It starts on the first one.
+	var/list/modes = list(
+		/decl/rcd_mode/deconstruct/exosuit,
+		/decl/rcd_mode/floors_and_walls/exosuit,
+		/decl/rcd_mode/airlock
+	)
+	var/decl/rcd_mode/mode
+
+	var/disabled = FALSE // Set by malfunctioning AIs.
+
+/obj/item/mecha_equipment/tool/rcd/New()
+	mode = GET_DECL_INSTANCE(modes[1])
+	. = ..()
 
 /obj/item/mecha_equipment/tool/rcd/action(atom/target)
 	if(!..())
@@ -24,86 +35,40 @@
 	if(disabled || get_dist(chassis, target) > 3)
 		return FALSE
 	playsound(chassis, 'sound/machines/click.ogg', 50, 1)
-	//meh
-	switch(mode)
-		if(0)
-			if(istype(target, /turf/closed/wall))
-				occupant_message("Deconstructing [target]...")
-				if(do_after_cooldown(target))
-					if(disabled)
-						return FALSE
-					chassis.spark_system.start()
-					var/turf/T = target
-					T.ChangeTurf(/turf/open/floor/plating/metal)
-					playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
-			else if(isfloorturf(target))
-				occupant_message("Deconstructing [target]...")
-				if(do_after_cooldown(target))
-					if(disabled)
-						return FALSE
-					chassis.spark_system.start()
-					var/turf/T = target
-					T.ChangeTurf(/turf/space)
-					playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
-			else if(istype(target, /obj/machinery/door/airlock))
-				occupant_message("Deconstructing [target]...")
-				if(do_after_cooldown(target))
-					if(disabled)
-						return FALSE
-					chassis.spark_system.start()
-					qdel(target)
-					playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
-		if(1)
-			if(isspace(target))
-				occupant_message("Building Floor...")
-				if(do_after_cooldown(target, 2))
-					if(disabled)
-						return FALSE
-					var/turf/T = target
-					T.ChangeTurf(/turf/open/floor/plating/metal)
-					playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
-					chassis.spark_system.start()
-			else if(isfloorturf(target))
-				occupant_message("Building Wall...")
-				if(do_after_cooldown(target, 2))
-					if(disabled)
-						return FALSE
-					var/turf/T = target
-					T.ChangeTurf(/turf/closed/wall/steel)
-					playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
-					chassis.spark_system.start()
-		if(2)
-			if(isfloorturf(target))
-				occupant_message("Building Airlock...")
-				if(do_after_cooldown(target, 2))
-					if(disabled)
-						return FALSE
-					chassis.spark_system.start()
-					var/obj/machinery/door/airlock/T = new /obj/machinery/door/airlock(target)
-					T.autoclose = TRUE
-					playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
-					playsound(target, 'sound/effects/sparks/sparks2.ogg', 50, 1)
+
+	var/decl/rcd_job/job = mode.get_job(target, src)
+	if(isnull(job))
+		return FALSE
+	if(job.is_blocked(target))
+		occupant_message(SPAN_WARNING("There's something in the way."))
+		return FALSE
+	occupant_message(job.message)
+	if(!do_after_cooldown(target, job.exosuit_power_multiplier) || disabled)
+		return FALSE
+	if(!job.can_finish(target, src))
+		occupant_message(SPAN_WARNING("The RCD can't finish, as something has changed there."))
+		return FALSE
+	job.finish(target)
+	playsound(target, 'sound/items/Deconstruct.ogg', 50, 1)
+	chassis.spark_system.start()
 	return TRUE
 
 /obj/item/mecha_equipment/tool/rcd/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("mode"))
-		mode = topic.get_num("mode")
-		switch(mode)
-			if(0)
-				occupant_message("Switched RCD to Deconstruct.")
-			if(1)
-				occupant_message("Switched RCD to Construct.")
-			if(2)
-				occupant_message("Switched RCD to Construct Airlock.")
+		var/index = topic.get_num("mode")
+		if(!(index in 1 to length(modes)))
+			return
+		mode = GET_DECL_INSTANCE(modes[index])
+		occupant_message("Switched RCD to [mode.name].")
 
 /obj/item/mecha_equipment/tool/rcd/get_ui_rows()
 	. = ..()
-	. += get_ui_row("Mode", null, list(
-		get_ui_button("Deconstruct", alist("mode" = 0), mode == 0),
-		get_ui_button("Construct", alist("mode" = 1), mode == 1),
-		get_ui_button("Airlock", alist("mode" = 2), mode == 2)
-	))
+	var/list/buttons = list()
+	for(var/i in 1 to length(modes))
+		var/decl/rcd_mode/choice = GET_DECL_INSTANCE(modes[i])
+		buttons.Add(list(get_ui_button(choice.name, alist("mode" = i), mode == choice)))
+	. += get_ui_row("Mode", null, buttons)
 
 // Cable Layer
 /obj/item/mecha_equipment/tool/cable_layer

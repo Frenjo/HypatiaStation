@@ -1,12 +1,8 @@
-//This file was auto-corrected by findeclaration.exe on 25.5.2012 20:42:32
-
 /*
-CONTAINS:
-RCD
-*/
-#define MODE_FLOOR_AND_WALLS 1
-#define MODE_AIRLOCK 2
-#define MODE_DECONSTRUCT 3
+ * Rapid Construction Device
+ *
+ * What it can build, along with the costs and timings, is in code/game/decls/rcd.dm.
+ */
 /obj/item/rcd
 	name = "rapid-construction-device (RCD)"
 	desc = "A device used to rapidly build walls/floor."
@@ -25,17 +21,26 @@ RCD
 
 	var/datum/effect/system/spark_spread/spark_system
 	var/matter = 0
-	var/working = 0
-	var/mode = MODE_FLOOR_AND_WALLS
-	var/canRwall = 0
-	var/disabled = 0
+	var/max_matter = 30
+
+	// The typepaths of the modes that this can be set to, in menu order. It starts on the first one.
+	var/list/modes = list(
+		/decl/rcd_mode/floors_and_walls,
+		/decl/rcd_mode/airlock,
+		/decl/rcd_mode/deconstruct
+	)
+	var/decl/rcd_mode/mode
+
+	var/can_deconstruct_reinforced = FALSE // Whether this can take down reinforced walls.
+	var/disabled = FALSE // Set by malfunctioning AIs. This doesn't stop cyborgs.
 
 /obj/item/rcd/New()
+	mode = GET_DECL_INSTANCE(modes[1])
 	spark_system = new /datum/effect/system/spark_spread()
 	spark_system.set_up(5, 0, src)
 	spark_system.attach(src)
 	. = ..()
-	desc = "An RCD. It currently holds [matter]/30 matter-units."
+	update_matter_desc()
 
 /obj/item/rcd/Destroy()
 	QDEL_NULL(spark_system)
@@ -43,169 +48,124 @@ RCD
 
 /obj/item/rcd/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/rcd_ammo))
-		if((matter + 10) > 30)
+		if((matter + 10) > max_matter)
 			to_chat(user, SPAN_WARNING("The RCD can't hold any more matter-units."))
 			return TRUE
 		user.drop_item()
 		qdel(I)
 		matter += 10
 		playsound(src, 'sound/machines/click.ogg', 50, 1)
-		to_chat(user, SPAN_INFO("The RCD now holds [matter]/30 matter-units."))
-		desc = "An RCD. It currently holds [matter]/30 matter-units."
+		to_chat(user, SPAN_INFO("The RCD now holds [matter]/[max_matter] matter-units."))
+		update_matter_desc()
 		return TRUE
 	return ..()
 
 /obj/item/rcd/attack_self(mob/user)
-	//Change the mode
-	playsound(src, 'sound/effects/pop.ogg', 50, 0)
-	switch(mode)
-		if(MODE_FLOOR_AND_WALLS)
-			mode = MODE_AIRLOCK
-			to_chat(user, SPAN_NOTICE("Changed mode to 'Airlock'"))
-			if(prob(20))
-				src.spark_system.start()
-			return
-		if(MODE_AIRLOCK)
-			mode = MODE_DECONSTRUCT
-			to_chat(user, SPAN_NOTICE("Changed mode to 'Deconstruct'"))
-			if(prob(20))
-				src.spark_system.start()
-			return
-		if(MODE_DECONSTRUCT)
-			mode = MODE_FLOOR_AND_WALLS
-			to_chat(user, SPAN_NOTICE("Changed mode to 'Floor & Walls'"))
-			if(prob(20))
-				src.spark_system.start()
-			return
+	choose_mode(user)
 
-/obj/item/rcd/proc/activate()
-	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
+// Lets the user pick a mode from a radial menu around themselves.
+/obj/item/rcd/proc/choose_mode(mob/user)
+	set waitfor = FALSE
+
+	var/list/modes_by_name = list()
+	var/list/choices = list()
+	for(var/mode_type in modes)
+		var/decl/rcd_mode/choice = GET_DECL_INSTANCE(mode_type)
+		modes_by_name[choice.name] = choice
+		choices[choice.name] = image(icon = 'icons/hud/radial.dmi', icon_state = choice.menu_icon_state)
+
+	var/chosen_name = show_radial_menu(user, user, choices, held_item = src)
+	if(isnull(chosen_name))
+		return
+	set_mode(modes_by_name[chosen_name], user)
+
+/obj/item/rcd/proc/set_mode(decl/rcd_mode/new_mode, mob/user)
+	mode = new_mode
+	playsound(src, 'sound/effects/pop.ogg', 50, 0)
+	to_chat(user, SPAN_NOTICE("Changed mode to '[mode.name]'"))
+	if(prob(20))
+		spark_system.start()
 
 /obj/item/rcd/afterattack(atom/A, mob/user, proximity)
 	if(!proximity)
 		return
 	if(disabled && !isrobot(user))
-		return 0
-	if(istype(A, /area/shuttle) || istype(A, /turf/space/transit))
-		return 0
-	if(!(isturf(A) || istype(A, /obj/machinery/door/airlock)))
-		return 0
+		return
+	if(istype(A, /turf/space/transit))
+		return
 
-	switch(mode)
-		if(MODE_FLOOR_AND_WALLS)
-			if(isspace(A))
-				if(useResource(1, user))
-					to_chat(user, "Building Floor...")
-					activate()
-					var/turf/T = A
-					T.ChangeTurf(/turf/open/floor/plating/metal/airless)
-					return 1
-				return 0
+	var/decl/rcd_job/job = mode.get_job(A, src)
+	if(isnull(job))
+		return
+	if(job.is_blocked(A))
+		to_chat(user, SPAN_WARNING("There's something in the way."))
+		return
+	if(!has_matter(job.cost, user))
+		warn_no_matter(user)
+		return
 
-			if(isfloorturf(A))
-				if(checkResource(3, user))
-					to_chat(user, "Building Wall ...")
-					playsound(src, 'sound/machines/click.ogg', 50, 1)
-					if(do_after(user, 20))
-						if(!useResource(3, user))
-							return 0
-						activate()
-						var/turf/T = A
-						T.ChangeTurf(/turf/closed/wall/steel)
-						return 1
-				return 0
+	to_chat(user, job.message)
+	if(job.delay)
+		playsound(src, 'sound/machines/click.ogg', 50, 1)
+		if(!do_after(user, job.delay))
+			return
+		if(disabled && !isrobot(user))
+			return
+		if(!job.can_finish(A, src))
+			to_chat(user, SPAN_WARNING("\The [src] can't finish, as something has changed there."))
+			return
+	if(!use_matter(job.cost, user))
+		warn_no_matter(user)
+		return
+	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
+	job.finish(A)
 
-		if(MODE_AIRLOCK)
-			if(isfloorturf(A))
-				if(checkResource(10, user))
-					to_chat(user, "Building Airlock...")
-					playsound(src, 'sound/machines/click.ogg', 50, 1)
-					if(do_after(user, 50))
-						if(!useResource(10, user))
-							return 0
-						activate()
-						var/obj/machinery/door/airlock/T = new /obj/machinery/door/airlock(A)
-						T.autoclose = TRUE
-						return 1
-					return 0
-				return 0
+/obj/item/rcd/proc/update_matter_desc()
+	desc = "An RCD. It currently holds [matter]/[max_matter] matter-units."
 
-		if(MODE_DECONSTRUCT)
-			if(istype(A, /turf/closed/wall))
-				if(istype(A, /turf/closed/wall/reinforced) && !canRwall)
-					return 0
-				if(checkResource(5, user))
-					to_chat(user, "Deconstructing Wall...")
-					playsound(src, 'sound/machines/click.ogg', 50, 1)
-					if(do_after(user, 40))
-						if(!useResource(5, user))
-							return 0
-						activate()
-						var/turf/T = A
-						T.ChangeTurf(/turf/open/floor/plating/metal/airless)
-						return 1
-				return 0
+/obj/item/rcd/proc/warn_no_matter(mob/user)
+	to_chat(user, SPAN_WARNING("\The [src] doesn't have enough matter."))
 
-			if(isfloorturf(A))
-				if(checkResource(5, user))
-					to_chat(user, "Deconstructing Floor...")
-					playsound(src, 'sound/machines/click.ogg', 50, 1)
-					if(do_after(user, 50))
-						if(!useResource(5, user))
-							return 0
-						activate()
-						var/turf/T = A
-						T.ChangeTurf(/turf/space)
-						return 1
-				return 0
-
-			if(istype(A, /obj/machinery/door/airlock))
-				if(checkResource(10, user))
-					to_chat(user, "Deconstructing Airlock...")
-					playsound(src, 'sound/machines/click.ogg', 50, 1)
-					if(do_after(user, 50))
-						if(!useResource(10, user))
-							return 0
-						activate()
-						qdel(A)
-						return 1
-				return	0
-			return 0
-		else
-			to_chat(user, "ERROR: RCD in MODE: [mode] attempted use by [user]. Send this text #coderbus or an admin.")
-			return 0
-#undef MODE_FLOOR_AND_WALLS
-#undef MODE_AIRLOCK
-#undef MODE_DECONSTRUCT
-
-/obj/item/rcd/proc/useResource(amount, mob/user)
-	if(matter < amount)
-		return 0
-	matter -= amount
-	desc = "An RCD. It currently holds [matter]/30 matter-units."
-	return 1
-
-/obj/item/rcd/proc/checkResource(amount, mob/user)
+/obj/item/rcd/proc/has_matter(amount, mob/user)
 	return matter >= amount
 
-/obj/item/rcd/robot/useResource(amount, mob/user)
+// Returns TRUE if there was enough matter to use.
+/obj/item/rcd/proc/use_matter(amount, mob/user)
+	if(!has_matter(amount, user))
+		return FALSE
+	matter -= amount
+	update_matter_desc()
+	return TRUE
+
+/*
+ * Cyborg RCD
+ *
+ * This uses the cyborg's power instead of matter.
+ */
+/obj/item/rcd/robot
+	can_deconstruct_reinforced = TRUE
+
+/obj/item/rcd/robot/update_matter_desc()
+	return
+
+/obj/item/rcd/robot/warn_no_matter(mob/user)
+	to_chat(user, SPAN_WARNING("You don't have enough power to use \the [src]."))
+
+/obj/item/rcd/robot/has_matter(amount, mob/user)
 	if(!isrobot(user))
-		return 0
+		return FALSE
 	var/mob/living/silicon/robot/robby = user
-	return robby.cell.use(amount * 30)
+	return robby.cell?.charge >= (amount * 30)
 
-/obj/item/rcd/robot/checkResource(amount, mob/user)
+/obj/item/rcd/robot/use_matter(amount, mob/user)
 	if(!isrobot(user))
-		return 0
+		return FALSE
 	var/mob/living/silicon/robot/robby = user
-	return robby.cell.charge >= (amount * 30)
+	return robby.cell?.use(amount * 30)
 
-/obj/item/rcd/robot/New()
-	..()
-	desc = "A device used to rapidly build walls/floor."
-	canRwall = 1
-
-
+/*
+ * Compressed Matter Cartridge
+ */
 /obj/item/rcd_ammo
 	name = "compressed matter cartridge"
 	desc = "Highly compressed matter for the RCD."

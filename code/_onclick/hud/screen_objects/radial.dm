@@ -44,6 +44,9 @@
 	if(usr.client == parent.current_user)
 		parent.finished = TRUE
 
+// The menu for something that we're holding, there can only be one of these open at a time.
+/mob/var/datum/radial_menu/held_item_menu
+
 /datum/radial_menu
 	var/list/choices = list() //List of choice id's
 	var/list/choices_icons = list() //choice_id -> icon
@@ -57,6 +60,7 @@
 	var/atom/anchor
 	var/image/menu_holder
 	var/finished = FALSE
+	var/obj/item/held_item // If set, the menu closes when the user stops holding this or can't use it.
 
 	var/radius = 32
 	var/starting_angle = 0
@@ -252,22 +256,41 @@
 	current_user?.images.Remove(menu_holder)
 
 /datum/radial_menu/proc/wait()
-	while(isnotnull(current_user) && !finished && !selected_choice)
+	while(isnotnull(current_user) && !finished && !selected_choice && can_stay_open(current_user.mob))
 		stoplag(1)
+
+/datum/radial_menu/proc/can_stay_open(mob/user)
+	if(isnull(held_item))
+		return TRUE
+	if(GC_DESTROYED(held_item) || isnull(user) || user.incapacitated())
+		return FALSE
+	return user.get_active_hand() == held_item || user.get_inactive_hand() == held_item
 
 /datum/radial_menu/Destroy()
 	Reset()
 	hide()
+	held_item = null
 	. = ..()
 /*
 	Presents radial menu to user anchored to anchor (or user if the anchor is currently in users screen)
 	Choices should be a list where list keys are movables or text used for element names and return value
 	and list values are movables/icons/images used for element icons
+	If held_item is set, the menu only stays open while the user is holding it, and using it again closes the menu
 */
-/proc/show_radial_menu(mob/user, atom/anchor, list/choices, radius = 32)
-	var/datum/radial_menu/menu = new /datum/radial_menu()
+/proc/show_radial_menu(mob/user, atom/anchor, list/choices, radius = 32, obj/item/held_item)
 	if(isnull(user))
 		user = usr
+
+	if(isnotnull(held_item) && isnotnull(user.held_item_menu))
+		var/datum/radial_menu/previous_menu = user.held_item_menu
+		previous_menu.finished = TRUE
+		if(previous_menu.held_item == held_item)
+			return null
+
+	var/datum/radial_menu/menu = new /datum/radial_menu()
+	if(isnotnull(held_item))
+		menu.held_item = held_item
+		user.held_item_menu = menu
 	menu.anchor = anchor
 	menu.radius = radius
 	menu.check_screen_border(user) //Do what's needed to make it look good near borders or on hud
@@ -275,5 +298,7 @@
 	menu.show_to(user)
 	menu.wait()
 	var/answer = menu.selected_choice
+	if(user?.held_item_menu == menu)
+		user.held_item_menu = null
 	qdel(menu)
 	return answer
