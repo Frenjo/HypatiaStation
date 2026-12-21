@@ -178,11 +178,10 @@
 
 	return get_working_silo() || mainframe
 
-// Creates something next to our dispenser, which is given the provided argument. Returns the new item.
-/datum/hivebot_hive/proc/dispense(item_type, argument)
+// Creates something next to our dispenser or another source, which is given the provided argument. Returns the new item.
+/datum/hivebot_hive/proc/dispense(item_type, argument, atom/movable/source = get_dispenser())
 	RETURN_TYPE(/obj/item)
 
-	var/atom/movable/source = get_dispenser()
 	. = new item_type(get_open_turf_beside(source), argument)
 	source.visible_message(SPAN_INFO("\The [source] dispenses \a [.]."))
 

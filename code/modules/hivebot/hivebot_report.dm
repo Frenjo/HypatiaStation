@@ -27,6 +27,7 @@ GLOBAL_GLOBL_LIST_NEW(datum/hivebot_hive/awakened_hivebot_hives)
 
 /datum/hivebot_hive/proc/lose_mainframe()
 	end_call_early()
+	silence_implants()
 	QDEL_NULL(gps)
 	mainframe_name = mainframe.name
 	mainframe = null
@@ -55,6 +56,8 @@ GLOBAL_GLOBL_LIST_NEW(datum/hivebot_hive/awakened_hivebot_hives)
 		lines += "Its autonomous hivebots were played by [english_list(autonomous_keys)]."
 	if(length(linked_ai_names))
 		lines += "Its hivebots were also controlled by [english_list(linked_ai_names)]."
+	if(length(implanted_names))
+		lines += "It was linked to [english_list(implanted_names)] through implants."
 	lines += get_call_report()
 	if(call_state == HIVEBOT_CALL_ECHOED && !istype(purpose, /decl/hivebot_purpose/keep_calling))
 		var/decl/hivebot_purpose/keep_calling/keep_calling = GET_DECL_INSTANCE(/decl/hivebot_purpose/keep_calling)

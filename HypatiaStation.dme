@@ -1656,6 +1656,7 @@
 #include "code\modules\hivebot\hivebot_call.dm"
 #include "code\modules\hivebot\hivebot_door.dm"
 #include "code\modules\hivebot\hivebot_hive.dm"
+#include "code\modules\hivebot\hivebot_implant.dm"
 #include "code\modules\hivebot\hivebot_language.dm"
 #include "code\modules\hivebot\hivebot_laws.dm"
 #include "code\modules\hivebot\hivebot_materials.dm"

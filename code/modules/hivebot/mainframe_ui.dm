@@ -11,7 +11,7 @@
 	var/obj/machinery/hivebot/picked_structure = null // Which one we're looking at, for anything that we can have several of.
 	var/decl/hivebot_system/picked_system = null
 
-	var/atom/movable/viewed_thing = null // The hivebot or structure that we're looking through, if there is one.
+	var/atom/movable/viewed_thing = null // The hivebot, structure or implant that we're looking through, if there is one.
 
 /mob/living/silicon/hivebot_mainframe/verb/open_window()
 	set category = PANEL_SILICON_COMMANDS
@@ -283,6 +283,7 @@
 	return hivebot_hive.system_progress[system.type] ? "Started" : "Available"
 
 /mob/living/silicon/hivebot_mainframe/proc/add_crew_ui_data(alist/data)
+	add_implant_ui_data(data)
 	data["heard_channels"] = jointext(list(CHANNEL_COMMON) + hivebot_hive.get_heard_channels(), ", ")
 	data["spoken_channels"] = isnull(hivebot_hive.get_online_relay()) ? "Nothing" : CHANNEL_COMMON
 	data["shared_ids"] = list()
@@ -507,10 +508,22 @@
 			control_shell(hivebot)
 
 	else if(topic.has("view"))
-		view_thing(locate(topic.get("view")) in (hivebot_hive.hivebots + hivebot_hive.structures))
+		view_thing(locate(topic.get("view")) in hivebot_hive.get_viewable_things())
+		var/obj/item/implant/hivebot/implant = viewed_thing
+		if(istype(implant))
+			implant.feel_watched()
 
 	else if(topic.has("stop_viewing"))
 		view_thing(null)
+
+	else if(topic.has("make_implant"))
+		var/obj/item/implantcase/hivebot/implant_case = hivebot_hive.make_implant()
+		if(isnotnull(implant_case))
+			to_chat(src, SPAN_INFO("You make \a [implant_case]."))
+
+	else if(topic.has("implant_link"))
+		var/obj/item/implant/hivebot/implant = locate(topic.get("implant_link")) in hivebot_hive.implants
+		implant?.toggle_link()
 
 	else if(topic.has("cover"))
 		var/mob/living/silicon/robot/hivebot/hivebot = locate(topic.get("cover")) in hivebot_hive.hivebots
@@ -576,18 +589,18 @@
 /*
  * Viewing
  */
-// Moves our view to one of our hivebots or structures, or back to us if it's null or out of range.
+// Moves our view to one of our hivebots, structures or implants, or back to us if it's null or out of range.
 /mob/living/silicon/hivebot_mainframe/proc/view_thing(atom/movable/thing)
 	viewed_thing = isnotnull(thing) && hivebot_hive.is_in_range(thing) ? thing : null
-	if(isnull(viewed_thing))
-		reset_view(null)
-	else // Nothing can be seen from inside of something else.
-		reset_view(isturf(viewed_thing.loc) ? viewed_thing : viewed_thing.loc)
+	var/atom/movable/view_from = viewed_thing
+	while(ismovable(view_from?.loc)) // Nothing can be seen from inside of something else.
+		view_from = view_from.loc
+	reset_view(view_from)
 
-// Keeps our view in the right place, or brings it back if whatever we're viewing has been destroyed or has left our hive.
+// Keeps our view in the right place, or brings it back if we can't see through whatever we're viewing any more.
 /mob/living/silicon/hivebot_mainframe/proc/check_viewed_thing()
 	if(isnotnull(viewed_thing))
-		view_thing((viewed_thing in (hivebot_hive.hivebots + hivebot_hive.structures)) ? viewed_thing : null)
+		view_thing((viewed_thing in hivebot_hive.get_viewable_things()) ? viewed_thing : null)
 
 // Our view is reset when our player comes back.
 /mob/living/silicon/hivebot_mainframe/Logout()

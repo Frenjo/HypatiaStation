@@ -80,6 +80,13 @@
 	recovery_time = 8 MINUTES
 	circuit_tech = alist(/decl/tech/syndicate = 3)
 
+/decl/hivebot_system/neural_links
+	name = "Neural Links"
+	description = "The mainframe can make implants, which link people to the hive."
+	available_time = 20 MINUTES
+	recovery_time = 6 MINUTES
+	circuit_tech = alist(/decl/tech/biotech = 5)
+
 /decl/hivebot_system/wider_control
 	name = "Wider Control"
 	description = "The hive can have one more hivebot."
