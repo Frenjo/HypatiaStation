@@ -62,6 +62,6 @@
 		for(var/mob/dead/ghost/ghost in GLOBL.player_list)
 			if(ghost.mind?.current == robby)
 				robby.key = ghost.key
-	robby.stat = CONSCIOUS
+	robby.reboot()
 	robby.notify_ai(1)
 	return TRUE

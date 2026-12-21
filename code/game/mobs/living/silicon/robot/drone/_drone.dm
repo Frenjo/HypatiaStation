@@ -237,18 +237,25 @@
 	spawn(0)
 		if(isnull(C))
 			return
-		var/response = alert(C, "Someone is attempting to reboot a maintenance drone. Would you like to play as one?", "Maintenance drone reboot", "Yes", "No", "Never for this round.")
+		var/response = alert(C, "Someone is attempting to reboot a maintenance drone. Would you like to play as one?", "Maintenance drone reboot", "Yes", "No", "Never for this round")
 		if(isnull(C) || ckey)
 			return
 		if(response == "Yes")
 			transfer_personality(C)
 		else if(response == "Never for this round")
-			C.prefs.be_special ^= BE_PAI
+			C.prefs.be_special &= ~BE_PAI
+
+/mob/living/silicon/robot/drone/reboot()
+	icon_state = replacetext(icon_state, "-dead", "")
+	. = ..()
 
 /mob/living/silicon/robot/drone/proc/transfer_personality(client/player)
 	if(isnull(player))
 		return
 
+	reboot()
+	if(mind != player.mob?.mind) // This belongs to whoever played us before.
+		mind = null
 	ckey = player.ckey
 
 	if(isnotnull(player.mob?.mind))

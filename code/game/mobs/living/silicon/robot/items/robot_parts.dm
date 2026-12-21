@@ -173,7 +173,7 @@
 			part_torso.forceMove(src)
 			torso = part_torso
 			updateicon()
-		else if(part_torso.wires)
+		else if(!part_torso.wires)
 			to_chat(user, SPAN_INFO("You need to attach wires to it first!"))
 		else
 			to_chat(user, SPAN_INFO("You need to attach a cell to it first!"))
