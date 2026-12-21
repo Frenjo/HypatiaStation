@@ -1,6 +1,6 @@
 // To clarify:
 // For use_to_pickup and allow_quick_gather functionality,
-// see /datum/storage and item/attackby() (code/game/objects/items/_item.dm)
+// see /datum/storage and item/pick_up_with() (code/game/objects/items/_item.dm)
 // Do not remove this functionality without good reason, cough reagent_containers cough.
 // -Sayu
 

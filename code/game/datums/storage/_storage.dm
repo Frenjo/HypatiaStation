@@ -280,30 +280,32 @@
 	qdel(holder)
 //BubbleWrap END
 
-//This proc is called when you want to place an item into the storage.
-/datum/storage/proc/handle_attackby(obj/item/W, mob/user)
+// This proc is called when you want to place an item into the storage.
+// Returns TRUE if the interaction was handled, FALSE if not.
+/datum/storage/proc/handle_attack_by(obj/item/I, mob/user)
 	if(isrobot(user))
 		to_chat(user, SPAN_INFO("You're a robot. No."))
-		return //Robots can't interact with storage items.
+		return I.would_hit(user) // Robots can't interact with storage items.
 
-	if(!can_be_inserted(W))
-		return
+	if(!can_be_inserted(I))
+		return I.would_hit(user)
 
-	if(istype(W, /obj/item/tray))
-		var/obj/item/tray/T = W
+	if(istype(I, /obj/item/tray))
+		var/obj/item/tray/T = I
 		if(T.calc_carry() > 0)
 			if(prob(85))
 				to_chat(user, SPAN_WARNING("The tray won't fit in [holder]."))
-				return
+				return TRUE
 			else
-				W.forceMove(user.loc)
+				I.forceMove(user.loc)
 				if(user.s_active != src)
-					user.client?.screen.Remove(W)
-				W.dropped(user)
+					user.client?.screen.Remove(I)
+				I.dropped(user)
 				to_chat(user, SPAN_WARNING("God damnit!"))
 
-	W.add_fingerprint(user)
-	handle_item_insertion(W)
+	I.add_fingerprint(user)
+	handle_item_insertion(I)
+	return TRUE
 
 // Returns TRUE if the holder should do what it normally would when dragged.
 /datum/storage/proc/handle_mouse_drop(mob/user, atom/over)

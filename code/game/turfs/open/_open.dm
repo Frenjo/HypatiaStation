@@ -17,7 +17,8 @@
 	. = ..()
 	for_no_type_check(var/atom/movable/mover, src)
 		spawn(0)
-			Entered(mover)
+			if(mover?.loc == src) // It might have been moved or deleted by now.
+				Entered(mover)
 
 /turf/open/Destroy()
 	GLOBL.open_turf_list.Remove(src)

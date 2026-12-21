@@ -73,7 +73,7 @@
 	return ..()
 
 /obj/item/secure_storage/attack_by(obj/item/I, mob/user)
-	if(!locked || I.storage?.use_to_pickup) // -> storage/attackby() what with handle insertion, etc
+	if(!locked) // Lets things be put inside.
 		return ..()
 
 	if(istype(I, /obj/item/melee/energy/blade) && !emagged)
@@ -86,6 +86,7 @@
 
 	//At this point you have exhausted all the special things to do when locked
 	// ... but it's still locked.
+	pick_up_with(I, user) // Bags can still pick this up, though.
 	return TRUE
 
 /obj/item/secure_storage/proc/break_lock()

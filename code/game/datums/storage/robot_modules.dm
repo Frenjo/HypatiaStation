@@ -26,10 +26,13 @@
 	return FALSE
 
 // Clicking on the inventory stores the selected module.
-/datum/storage/robot_modules/handle_attackby(obj/item/W, mob/user)
+/datum/storage/robot_modules/handle_attack_by(obj/item/I, mob/user)
 	var/mob/living/silicon/robot/robby = user
-	if(istype(robby) && holder.loc == robby && W == robby.module_active)
-		robby.uneq_active()
+	if(!istype(robby) || holder.loc != robby || I != robby.module_active)
+		return FALSE
+
+	robby.uneq_active()
+	return TRUE
 
 /datum/storage_ui/robot_modules
 	var/list/shown_modules = list() // Everything that's on the screen, as modules can be used up while this is open.

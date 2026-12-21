@@ -156,7 +156,7 @@
 			SPAN_INFO("[user] inaccurately slices \the [src] with [I]!"),
 			SPAN_INFO("You inaccurately slice \the [src] with your [I]!")
 		)
-		slices_lost = rand(1, min(1, round(slices_num / 2)))
+		slices_lost = rand(1, max(1, round(slices_num / 2)))
 
 	var/reagents_per_slice = reagents.total_volume / slices_num
 	for(var/i in 1 to (slices_num - slices_lost))

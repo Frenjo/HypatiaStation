@@ -140,8 +140,10 @@
 	var/amount = 20.0
 
 /obj/item/wrapping_paper/attack_by(obj/item/I, mob/user)
-	if(I.storage?.use_to_pickup || isrobot(user) || ..()) // Cyborgs can't let go of their modules.
-		return FALSE
+	if(I.storage?.use_to_pickup || isrobot(user)) // Cyborgs can't let go of their modules.
+		return ..()
+	if(..())
+		return TRUE
 
 	if(!(locate(/obj/structure/table) in loc))
 		to_chat(user, SPAN_INFO("You MUST put the paper on a table!"))

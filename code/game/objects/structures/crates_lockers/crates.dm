@@ -74,9 +74,8 @@
 		if(rigged)
 			to_chat(user, SPAN_NOTICE("[src] is already rigged!"))
 			return TRUE
-		var/obj/item/stack/cable_coil/coil = tool
 		var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		if(cable.do_job(tool, user, src, message = SPAN_NOTICE("You rig [src].")) && cable.use_up(tool, coil.amount)) // This takes the whole coil.
+		if(cable.do_job(tool, user, src, message = SPAN_NOTICE("You rig [src]."), amount = 2) && cable.use_up(tool, 2))
 			rigged = 1
 		return TRUE
 
