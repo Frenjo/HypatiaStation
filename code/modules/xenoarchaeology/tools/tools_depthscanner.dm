@@ -29,7 +29,7 @@
 		if(length(M.finds) || M.artifact_find)
 			//create a new scanlog entry
 			var/datum/depth_scan/D = new /datum/depth_scan()
-			D.coords = "[M.x].[rand(0, 9)]:[M.y].[rand(0, 9)]:[10 * M.z].[rand(0, 9)]"
+			D.coords = "[M.x].[rand(0, 9)]:[M.y].[rand(0, 9)]:[M.z].[rand(0, 9)]"
 			D.time = worldtime2text()
 			D.record_index = length(positive_locations) + 1
 			D.material = istype(M.ore) ? lowertext(M.ore.name) : "rock"
@@ -51,7 +51,7 @@
 		if(B.artifact_find)
 			//create a new scanlog entry
 			var/datum/depth_scan/D = new /datum/depth_scan()
-			D.coords = "[10 * B.x].[rand(0, 9)]:[10 * B.y].[rand(0, 9)]:[10 * B.z].[rand(0, 9)]"
+			D.coords = "[B.x].[rand(0, 9)]:[B.y].[rand(0, 9)]:[B.z].[rand(0, 9)]"
 			D.time = worldtime2text()
 			D.record_index = length(positive_locations) + 1
 

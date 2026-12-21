@@ -44,6 +44,10 @@
 			chargelevelmax = rand(20, 120)
 			effectrange = rand(20, 200)
 
+/datum/artifact_effect/Destroy()
+	holder = null
+	return ..()
+
 /datum/artifact_effect/proc/ToggleActivate(reveal_toggle = 1)
 	//so that other stuff happens first
 	spawn(0)

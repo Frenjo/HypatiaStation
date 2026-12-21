@@ -19,6 +19,11 @@
 	. = ..()
 	reconnect_scanner()
 
+/obj/machinery/artifact_analyser/Destroy()
+	release_artifact()
+	owned_scanner = null
+	return ..()
+
 /obj/machinery/artifact_analyser/proc/reconnect_scanner()
 	//connect to a nearby scanner pad
 	owned_scanner = locate(/obj/machinery/artifact_scanpad) in get_step(src, dir)
@@ -81,13 +86,24 @@
 		P.stamped = list(/obj/item/stamp)
 		P.overlays = list("paper_stamped")
 
-		if(scanned_object && istype(scanned_object, /obj/machinery/artifact))
-			var/obj/machinery/artifact/A = scanned_object
-			A.anchored = FALSE
-			A.being_used = 0
+		release_artifact()
 
-/obj/machinery/artifact_analyser/Topic(href, href_list)
-	if(href_list["begin_scan"])
+// Lets go of whatever was being scanned.
+/obj/machinery/artifact_analyser/proc/release_artifact()
+	var/obj/machinery/artifact/A = scanned_object
+	scanned_object = null
+	if(!istype(A))
+		return
+	A.anchored = FALSE
+	A.being_used = 0
+
+// It has no power usage set, so the parent would let it be used without any.
+/obj/machinery/artifact_analyser/can_handle_topic(mob/user)
+	return ..() && !(stat & NOPOWER)
+
+/obj/machinery/artifact_analyser/handle_topic(mob/user, datum/topic_input/topic, topic_result)
+	. = ..()
+	if(topic.has("begin_scan") && !scan_in_progress)
 		if(!owned_scanner)
 			reconnect_scanner()
 		if(owned_scanner)
@@ -97,8 +113,8 @@
 					continue
 				if(O.invisibility)
 					continue
-				if(istype(scanned_object, /obj/machinery/artifact))
-					var/obj/machinery/artifact/A = scanned_object
+				if(istype(O, /obj/machinery/artifact))
+					var/obj/machinery/artifact/A = O
 					if(A.being_used)
 						artifact_in_use = 1
 					else
@@ -113,13 +129,13 @@
 					scan_completion_time = world.time + scan_duration
 					visible_message("<b>[name]</b> states, \"Scanning begun.\"")
 				break
-			if(!scanned_object)
+			if(!scanned_object && !artifact_in_use)
 				visible_message("<b>[name]</b> states, \"Unable to isolate scan target.\"")
-	if(href_list["halt_scan"])
+	if(topic.has("halt_scan") && scan_in_progress)
 		scan_in_progress = 0
+		release_artifact()
 		visible_message("<b>[name]</b> states, \"Scanning halted.\"")
 
-	..()
 	updateDialog()
 
 //hardcoded responses, oh well
@@ -179,10 +195,10 @@
 				out += " have been detected "
 
 				//how the artifact does it's effect
-				switch(A.my_effect.effect_type)
-					if(1)
+				switch(A.my_effect.effect)
+					if(EFFECT_AURA)
 						out += " emitting in an ambient energy field."
-					if(2)
+					if(EFFECT_PULSE)
 						out += " emitting in periodic bursts."
 					else
 						out += " interspersed throughout substructure and shell."
@@ -222,10 +238,10 @@
 						out += "low level radiation"
 
 				//how the artifact does it's effect
-				switch(A.secondary_effect.effect_type)
-					if(1)
+				switch(A.secondary_effect.effect)
+					if(EFFECT_AURA)
 						out += " emitting in an ambient energy field."
-					if(2)
+					if(EFFECT_PULSE)
 						out += " emitting in periodic bursts."
 					else
 						out += " interspersed throughout substructure and shell."

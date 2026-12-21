@@ -22,6 +22,12 @@
 	if(isnull(owned_scanner))
 		owned_scanner = locate(/obj/machinery/artifact_scanpad) in orange(1, src)
 
+/obj/machinery/artifact_harvester/Destroy()
+	release_artifact()
+	QDEL_NULL(inserted_battery)
+	owned_scanner = null
+	return ..()
+
 /obj/machinery/artifact_harvester/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/anobattery))
 		if(isnotnull(inserted_battery))
@@ -76,17 +82,16 @@
 		return
 
 	if(harvesting > 0)
+		if(GC_DESTROYED(cur_artifact))
+			stop_harvesting()
+			return
+
 		//gain a bit of charge
 		inserted_battery.stored_charge += 0.5
 
 		//check if we've finished
 		if(inserted_battery.stored_charge >= inserted_battery.capacity)
-			update_power_state(USE_POWER_IDLE)
-			harvesting = 0
-			cur_artifact.anchored = FALSE
-			cur_artifact.being_used = 0
-			visible_message("<b>[name]</b> states, \"Battery is full.\"")
-			icon_state = "incubator"
+			stop_harvesting("Battery is full.")
 
 	else if(harvesting < 0)
 		//dump some charge
@@ -105,19 +110,31 @@
 
 		//if there's no charge left, finish
 		if(inserted_battery.stored_charge <= 0)
-			update_power_state(USE_POWER_IDLE)
 			inserted_battery.stored_charge = 0
-			harvesting = 0
-			if(inserted_battery.battery_effect && inserted_battery.battery_effect.activated)
-				inserted_battery.battery_effect.ToggleActivate()
-			visible_message("<b>[name]</b> states, \"Battery dump completed.\"")
-			icon_state = "incubator"
+			stop_harvesting("Battery dump completed.")
 
-/obj/machinery/artifact_harvester/Topic(href, href_list)
+// Lets go of the artifact that was being harvested, if there was one.
+/obj/machinery/artifact_harvester/proc/release_artifact()
+	if(isnull(cur_artifact))
+		return
+	cur_artifact.anchored = FALSE
+	cur_artifact.being_used = 0
+	cur_artifact = null
+
+// Stops harvesting or draining, either because it's finished or it's been interrupted.
+/obj/machinery/artifact_harvester/proc/stop_harvesting(message = "Activity interrupted.")
+	if(harvesting < 0 && inserted_battery.battery_effect?.activated)
+		inserted_battery.battery_effect.ToggleActivate()
+	harvesting = 0
+	update_power_state(USE_POWER_IDLE)
+	release_artifact()
+	visible_message("<b>[name]</b> states, \"[message]\"")
+	icon_state = "incubator"
+
+/obj/machinery/artifact_harvester/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
-	if(href_list["harvest"])
+	if(topic.has("harvest") && !harvesting)
 		//locate artifact on analysis pad
-		cur_artifact = null
 		var/articount = 0
 		var/obj/machinery/artifact/analysed
 		for(var/obj/machinery/artifact/A in GET_TURF(owned_scanner))
@@ -137,27 +154,27 @@
 			mundane++
 			break
 
-		if(analysed.being_used)
+		if(analysed?.being_used)
 			visible_message("<b>[src]</b> states, \"Cannot harvest. Too much interference.\"")
 		else if(articount == 1 && !mundane)
-			cur_artifact = analysed
 			//there should already be a battery inserted, but this is just in case
 			if(inserted_battery)
 				//see if we can clear out an old effect
 				//delete it when the ids match to account for duplicate ids having different effects
 				if(inserted_battery.battery_effect && inserted_battery.stored_charge <= 0)
-					qdel(inserted_battery.battery_effect)
+					QDEL_NULL(inserted_battery.battery_effect)
 
 				//only charge up
 				var/matching_id = 0
 				if(inserted_battery.battery_effect)
-					matching_id = (inserted_battery.battery_effect.artifact_id == cur_artifact.my_effect.artifact_id)
+					matching_id = (inserted_battery.battery_effect.artifact_id == analysed.my_effect.artifact_id)
 				var/matching_effecttype = 0
 				if(inserted_battery.battery_effect)
-					matching_effecttype = (inserted_battery.battery_effect.type == cur_artifact.my_effect.type)
+					matching_effecttype = (inserted_battery.battery_effect.type == analysed.my_effect.type)
 				if(!inserted_battery.battery_effect || (matching_id && matching_effecttype))
 					harvesting = 1
 					update_power_state(USE_POWER_ACTIVE)
+					cur_artifact = analysed
 					cur_artifact.anchored = TRUE
 					cur_artifact.being_used = 1
 					icon_state = "incubator_on"
@@ -165,49 +182,48 @@
 
 					//duplicate the artifact's effect datum
 					if(!inserted_battery.battery_effect)
-						var/effecttype = cur_artifact.my_effect.type
+						var/effecttype = analysed.my_effect.type
 						var/datum/artifact_effect/E = new effecttype(inserted_battery)
 
 						//duplicate it's unique settings
 						for(var/varname in list("chargelevelmax", "artifact_id", "effect", "effectrange", "trigger"))
-							E.vars[varname] = cur_artifact.my_effect.vars[varname]
+							E.vars[varname] = analysed.my_effect.vars[varname]
 
 						//copy the new datum into the battery
 						inserted_battery.battery_effect = E
 						inserted_battery.stored_charge = 0
 				else
 					visible_message("<b>[src]</b> states, \"Cannot harvest. Incompatible energy signatures detected.\"")
-			else if(cur_artifact)
+			else
 				visible_message("<b>[src]</b> states, \"Cannot harvest. No battery inserted.\"")
 		else if(articount > 1 || mundane)
 			visible_message("<b>[src]</b> states, \"Cannot harvest. Error isolating energy signature.\"")
 		else if(!articount)
 			visible_message("<b>[src]</b> states, \"Cannot harvest. No noteworthy energy signature isolated.\"")
 
-	if(href_list["stopharvest"])
+	if(topic.has("stopharvest") && harvesting)
+		stop_harvesting()
+
+	if(topic.has("ejectbattery") && isnotnull(inserted_battery))
 		if(harvesting)
-			if(harvesting < 0 && inserted_battery.battery_effect && inserted_battery.battery_effect.activated)
-				inserted_battery.battery_effect.ToggleActivate()
-			harvesting = 0
-			cur_artifact.anchored = FALSE
-			cur_artifact.being_used = 0
-			visible_message("<b>[name]</b> states, \"Activity interrupted.\"")
-			icon_state = "incubator"
-
-	if(href_list["ejectbattery"])
+			stop_harvesting()
 		inserted_battery.forceMove(loc)
-		src.inserted_battery = null
+		inserted_battery = null
 
-	if(href_list["drainbattery"])
+	if(topic.has("drainbattery") && !harvesting)
 		if(inserted_battery)
 			if(inserted_battery.battery_effect && inserted_battery.stored_charge > 0)
-				if(alert("This action will dump all charge, safety gear is recommended before proceeding", "Warning", "Continue", "Cancel"))
-					if(!inserted_battery.battery_effect.activated)
-						inserted_battery.battery_effect.ToggleActivate(0)
-					harvesting = -1
-					update_power_state(USE_POWER_ACTIVE)
-					icon_state = "incubator_on"
-					visible_message("<b>[src]</b> states, \"Warning, battery charge dump commencing.\"")
+				var/obj/item/anobattery/battery = inserted_battery
+				if(alert(user, "This action will dump all charge, safety gear is recommended before proceeding", "Warning", "Continue", "Cancel") != "Continue")
+					return
+				if(harvesting || inserted_battery != battery || !can_handle_topic(user)) // Things could have changed while they were deciding.
+					return
+				if(!inserted_battery.battery_effect.activated)
+					inserted_battery.battery_effect.ToggleActivate(0)
+				harvesting = -1
+				update_power_state(USE_POWER_ACTIVE)
+				icon_state = "incubator_on"
+				visible_message("<b>[src]</b> states, \"Warning, battery charge dump commencing.\"")
 			else
 				visible_message("<b>[src]</b> states, \"Cannot dump energy. Battery is drained of charge already.\"")
 		else

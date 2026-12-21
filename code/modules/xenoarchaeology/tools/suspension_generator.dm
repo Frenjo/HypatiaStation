@@ -321,7 +321,7 @@
 	if(collected)
 		suspension_field.icon_state = "energynet"
 		suspension_field.add_overlay("shield2")
-		visible_message(SPAN_INFO("[icon2html(suspension_field, viewers(src))] [suspension_field] gently absconds [collected > 1 ? "something" : "several things"]."))
+		visible_message(SPAN_INFO("[icon2html(suspension_field, viewers(src))] [suspension_field] gently absconds [collected > 1 ? "several things" : "something"]."))
 	else
 		if(istype(T, /turf/closed/rock) || istype(T, /turf/closed/wall))
 			suspension_field.icon_state = "shieldsparkles"
