@@ -2,6 +2,7 @@
 	name = "Space Ninja"
 
 	role_type = SPECIAL_ROLE_NINJA
+	ban_name = "ninja"
 	role_flag = BE_NINJA
 
 	report_name = "ninjas"

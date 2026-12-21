@@ -73,12 +73,16 @@ CONTROLLER_DEF(jobs)
 		return TRUE
 	return FALSE
 
-/datum/controller/jobs/proc/find_occupation_candidates(datum/job/job, level, flag)
+// If a special role is provided then this leaves out anybody who's banned from it.
+/datum/controller/jobs/proc/find_occupation_candidates(datum/job/job, level, flag, decl/special_role/role)
 	debug("Running FOC, Job: [job], Level: [level], Flag: [flag]")
 	. = list()
 	for_no_type_check(var/mob/dead/new_player/player, unassigned)
 		if(jobban_isbanned(player, job.title))
 			debug("FOC isbanned failed, Player: [player]")
+			continue
+		if(role?.is_banned(player))
+			debug("FOC role is_banned failed, Player: [player], Role: [role.name]")
 			continue
 		if(!job.player_old_enough(player.client))
 			debug("FOC player not old enough, Player: [player]")
@@ -195,11 +199,12 @@ CONTROLLER_DEF(jobs)
 	if(job.title == "AI" && !CONFIG_GET(/decl/configuration_entry/allow_ai))
 		return FALSE
 
+	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	for(var/i = job.total_positions, i > 0, i--)
 		for(var/level in 1 to 3)
 			var/list/candidates = list()
 			if(IS_GAME_MODE(/datum/game_mode/malfunction)) // Make sure they want to malf if its malf.
-				candidates = find_occupation_candidates(job, level, BE_MALF)
+				candidates = find_occupation_candidates(job, level, BE_MALF, malf_role)
 			else
 				candidates = find_occupation_candidates(job, level)
 			if(length(candidates))
@@ -211,7 +216,7 @@ CONTROLLER_DEF(jobs)
 		if(IS_GAME_MODE(/datum/game_mode/malfunction) && !ai_selected)
 			unassigned = shuffle(unassigned)
 			for_no_type_check(var/mob/dead/new_player/player, unassigned)
-				if(jobban_isbanned(player, "AI"))
+				if(jobban_isbanned(player, "AI") || malf_role.is_banned(player))
 					continue
 				if(assign_role(player, "AI"))
 					ai_selected++

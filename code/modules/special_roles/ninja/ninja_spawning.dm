@@ -40,11 +40,12 @@ GLOBAL_GLOBL_INIT(sent_ninja_to_station, FALSE)	//If a ninja is already on the s
 	var/mob/candidate_mob
 
 	if(!ninja_key)
+		var/decl/special_role/ninja/ninja_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		var/list/candidates = list()	//list of candidate keys
 		for(var/mob/dead/ghost/observer in GLOBL.player_list)
 			if(!observer.client || observer.client.holder || observer.client.is_afk())
 				continue
-			if(!(observer.client.prefs.be_special & BE_NINJA))
+			if(!(observer.client.prefs.be_special & BE_NINJA) || ninja_role.is_banned(observer))
 				continue
 			if(observer.mind?.current?.stat != DEAD)
 				continue

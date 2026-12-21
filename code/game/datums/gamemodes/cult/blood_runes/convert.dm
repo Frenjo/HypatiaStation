@@ -20,7 +20,7 @@
 			SPAN_WARNING("You hear an anguished scream.")
 		)
 		var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		if(cultist_role.can_convert(M.mind) && !jobban_isbanned(M, "cultist")) // The ban is checked here because can_convert() takes a mind.
+		if(cultist_role.can_convert(M.mind) && !jobban_isbanned(M, cultist_role.ban_name)) // The ban is checked here because can_convert() takes a mind.
 			cultist_role.convert(M.mind)
 			show_allegiance(M)
 		else

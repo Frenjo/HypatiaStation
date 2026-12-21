@@ -2,6 +2,7 @@
 	name = "Traitor"
 
 	role_type = SPECIAL_ROLE_TRAITOR
+	ban_name = "traitor"
 	role_flag = BE_TRAITOR
 
 	restricted_jobs = list(/datum/job/robot) // They are part of the AI if he is traitor so are they, they use to get double chances

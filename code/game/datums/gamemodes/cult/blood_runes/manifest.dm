@@ -13,7 +13,7 @@
 		fizzle(user, source)
 		return
 	var/mob/dead/ghost/spirit = find_spirit(source.loc)
-	if(isnull(spirit) || jobban_isbanned(spirit, "cultist"))
+	if(isnull(spirit) || jobban_isbanned(spirit, /decl/special_role/cultist::ban_name))
 		fizzle(user, source)
 		return
 

@@ -2,6 +2,7 @@
 	name = "Revolutionary"
 
 	role_type = SPECIAL_ROLE_REVOLUTIONARY
+	ban_name = "revolutionary"
 	role_flag = BE_REV
 
 	restricted_jobs = list(
@@ -120,11 +121,6 @@
 // There has to be at least one head of staff to overthrow.
 /decl/special_role/revolutionary/head/can_start_round()
 	return length(global.PCticker.mode.get_all_heads()) > 0
-
-// Being banned from the revolution includes leading it.
-/decl/special_role/revolutionary/head/is_banned(mob/applicant)
-	var/decl/special_role/revolutionary/rev_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-	return rev_role.is_banned(applicant)
 
 // Every leader gets their objectives before any of them are told about the others.
 /decl/special_role/revolutionary/head/setup_pending()
