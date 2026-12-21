@@ -134,153 +134,181 @@
 		bound_width = world.icon_size
 		bound_height = width * world.icon_size
 
-/obj/structure/door_assembly/attackby(obj/item/W, mob/user)
-	if(iswelder(W) && ( (istext(glass)) || (glass == 1) || (!anchored) ))
-		var/obj/item/welding_torch/WT = W
-		if(WT.remove_fuel(0, user))
-			playsound(src, 'sound/items/Welder2.ogg', 50, 1)
-			if(istext(glass))
-				user.visible_message("[user] welds the [glass] plating off the airlock assembly.", "You start to weld the [glass] plating off the airlock assembly.")
-				if(do_after(user, 40))
-					if(!src || !WT.isOn()) return
-					to_chat(user, SPAN_INFO("You welded the [glass] plating off!"))
-					var/M = text2path("/obj/item/stack/sheet/[glass]")
-					new M(src.loc, 2)
-					glass = 0
-			else if(glass == 1)
-				user.visible_message("[user] welds the glass panel out of the airlock assembly.", "You start to weld the glass panel out of the airlock assembly.")
-				if(do_after(user, 40))
-					if(!src || !WT.isOn()) return
-					to_chat(user, SPAN_INFO("You welded the glass panel out!"))
-					new /obj/item/stack/sheet/glass/reinforced(src.loc)
-					glass = 0
-			else if(!anchored)
-				user.visible_message("[user] dissassembles the airlock assembly.", "You start to dissassemble the airlock assembly.")
-				if(do_after(user, 40))
-					if(!src || !WT.isOn()) return
-					to_chat(user, SPAN_INFO("You dissasembled the airlock assembly!"))
-					new /obj/item/stack/sheet/steel(src.loc, 4)
-					qdel (src)
-		else
-			return
+/obj/structure/door_assembly/attack_tool(obj/item/tool, mob/user)
+	if(iswelder(tool) && (istext(glass) || glass == 1 || !anchored))
+		cut_with(tool, user)
+		return TRUE
 
-	else if(iswrench(W) && state == 0)
-		playsound(src, 'sound/items/Ratchet.ogg', 100, 1)
-		if(anchored)
-			user.visible_message("[user] unsecures the airlock assembly from the floor.", "You start to unsecure the airlock assembly from the floor.")
-		else
-			user.visible_message("[user] secures the airlock assembly to the floor.", "You start to secure the airlock assembly to the floor.")
+	switch(state)
+		if(0)
+			if(iswrench(tool))
+				var/was_anchored = anchored
+				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wrench.do_job(
+					tool, user, src, 4 SECONDS,
+					message = "You start to [anchored ? "unsecure the airlock assembly from" : "secure the airlock assembly to"] the floor.",
+					others_message = "[user] [anchored ? "unsecures the airlock assembly from" : "secures the airlock assembly to"] the floor.",
+					volume = 100
+				) && state == 0 && anchored == was_anchored)
+					anchored = !anchored
+					to_chat(user, SPAN_INFO("You [anchored ? "" : "un"]secured the airlock assembly!"))
+					update_state()
+				return TRUE
 
-		if(do_after(user, 40))
-			if(!src) return
-			to_chat(user, SPAN_INFO("You [anchored? "un" : ""]secured the airlock assembly!"))
-			anchored = !anchored
+			if(iscable(tool) && anchored)
+				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(cable.do_job(
+					tool, user, src, 4 SECONDS,
+					message = "You start to wire the airlock assembly.",
+					others_message = "[user] wires the airlock assembly.",
+					amount = 1
+				) && state == 0 && anchored && cable.use_up(tool, 1))
+					to_chat(user, SPAN_INFO("You wire the Airlock!"))
+					state = 1
+					update_state()
+				return TRUE
 
-	else if(iscable(W) && state == 0 && anchored )
-		var/obj/item/stack/cable_coil/coil = W
-		user.visible_message("[user] wires the airlock assembly.", "You start to wire the airlock assembly.")
-		if(do_after(user, 40))
-			if(!src) return
-			coil.use(1)
-			src.state = 1
-			to_chat(user, SPAN_INFO("You wire the Airlock!"))
+		if(1)
+			if(iswirecutter(tool))
+				var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(wirecutters.do_job(
+					tool, user, src, 4 SECONDS,
+					message = "You start to cut the wires from airlock assembly.",
+					others_message = "[user] cuts the wires from the airlock assembly.",
+					volume = 100
+				) && state == 1)
+					to_chat(user, SPAN_INFO("You cut the airlock wires!"))
+					new /obj/item/stack/cable_coil(loc, 1)
+					state = 0
+					update_state()
+				return TRUE
 
-	else if(iswirecutter(W) && state == 1 )
-		playsound(src, 'sound/items/Wirecutter.ogg', 100, 1)
-		user.visible_message("[user] cuts the wires from the airlock assembly.", "You start to cut the wires from airlock assembly.")
+		if(2)
+			if(iscrowbar(tool))
+				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(crowbar.do_job(
+					tool, user, src, 4 SECONDS,
+					message = "You start to remove the electronics from the airlock assembly.",
+					others_message = "[user] removes the electronics from the airlock assembly.",
+					volume = 100
+				) && state == 2)
+					to_chat(user, SPAN_INFO("You removed the airlock electronics!"))
+					state = 1
+					if(isnull(electronics))
+						new /obj/item/airlock_electronics(loc)
+					else
+						electronics.forceMove(loc)
+						electronics = null
+					update_state()
+				return TRUE
 
-		if(do_after(user, 40))
-			if(!src) return
-			to_chat(user, SPAN_INFO("You cut the airlock wires!"))
-			new/obj/item/stack/cable_coil(src.loc, 1)
-			src.state = 0
+			if(isscrewdriver(tool))
+				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				if(screwdriver.do_job(tool, user, src, 4 SECONDS, SPAN_INFO("Now finishing the airlock."), volume = 100) && state == 2)
+					to_chat(user, SPAN_INFO("You finish the airlock!"))
+					finish()
+				return TRUE
 
-	else if(istype(W, /obj/item/airlock_electronics) && state == 1 && W.icon_state != "door_electronics_smoked")
+	return ..()
+
+/obj/structure/door_assembly/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/airlock_electronics) && state == 1 && I.icon_state != "door_electronics_smoked")
 		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		user.visible_message("[user] installs the electronics into the airlock assembly.", "You start to install electronics into the airlock assembly.")
-		user.drop_item()
-		W.forceMove(src)
-
-		if(do_after(user, 40))
-			if(!src) return
+		user.visible_message(
+			"[user] installs the electronics into the airlock assembly.",
+			"You start to install electronics into the airlock assembly."
+		)
+		if(do_after(user, 4 SECONDS, src, bar_over_user = TRUE) && !GC_DESTROYED(src) && !GC_DESTROYED(I) && state == 1)
+			user.drop_item()
+			I.forceMove(src)
 			to_chat(user, SPAN_INFO("You installed the airlock electronics!"))
-			src.state = 2
-			src.name = "Near finished Airlock Assembly"
-			src.electronics = W
-		else
-			W.forceMove(loc)
+			electronics = I
+			state = 2
+			update_state()
+		return TRUE
 
-	else if(iscrowbar(W) && state == 2 )
+	if(istype(I, /obj/item/stack/sheet) && !glass)
+		var/obj/item/stack/sheet/sheets = I
+		var/is_glass = istype(sheets, /obj/item/stack/sheet/glass/reinforced)
+		if(!is_glass && !sheets.material?.can_make_airlock)
+			return ..()
+
+		var/needed = is_glass ? 1 : 2
+		if(sheets.amount < needed)
+			to_chat(user, SPAN_WARNING("You need [needed] sheets of [sheets.name] to do this."))
+			return TRUE
 		playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
-		user.visible_message("[user] removes the electronics from the airlock assembly.", "You start to install electronics into the airlock assembly.")
+		user.visible_message(
+			"[user] adds [sheets.name] to the airlock assembly.",
+			"You start to install [sheets.name] into the airlock assembly."
+		)
+		var/plating = is_glass ? 1 : lowertext(sheets.material.name)
+		if(do_after(user, 4 SECONDS, src, bar_over_user = TRUE) && !GC_DESTROYED(src) && !glass && sheets.use(needed))
+			to_chat(user, SPAN_INFO("You installed [is_glass ? "reinforced glass windows" : "the [plating] plating"] into the airlock assembly!"))
+			glass = plating
+			update_state()
+		return TRUE
 
-		if(do_after(user, 40))
-			if(!src) return
-			to_chat(user, SPAN_INFO("You removed the airlock electronics!"))
-			src.state = 1
-			src.name = "Wired Airlock Assembly"
-			var/obj/item/airlock_electronics/ae
-			if (!electronics)
-				ae = new/obj/item/airlock_electronics( src.loc )
-			else
-				ae = electronics
-				electronics = null
-				ae.forceMove(loc)
+	return ..()
 
-	else if(istype(W, /obj/item/stack/sheet) && !glass)
-		var/obj/item/stack/sheet/S = W
-		if (S)
-			if (S.amount>=1)
-				if(istype(S, /obj/item/stack/sheet/glass/reinforced))
-					playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
-					user.visible_message("[user] adds [S.name] to the airlock assembly.", "You start to install [S.name] into the airlock assembly.")
-					if(do_after(user, 40))
-						to_chat(user, SPAN_INFO("You installed reinforced glass windows into the airlock assembly!"))
-						S.use(1)
-						glass = 1
-				else if(istype(S, /obj/item/stack/sheet) && S.material?.can_make_airlock)
-					if(S.amount >= 2)
-						playsound(src, 'sound/items/Crowbar.ogg', 100, 1)
-						user.visible_message(
-							"[user] adds [S.name] to the airlock assembly.",
-							"You start to install [S.name] into the airlock assembly."
-						)
-						if(do_after(user, 4 SECONDS))
-							to_chat(user, SPAN_INFO("You installed the [lowertext(S.material.name)] plating into the airlock assembly!"))
-							S.use(2)
-							glass = "[lowertext(S.material.name)]"
-
-	else if(isscrewdriver(W) && state == 2 )
-		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
-		to_chat(user, SPAN_INFO("Now finishing the airlock."))
-
-		if(do_after(user, 40))
-			if(!src) return
-			to_chat(user, SPAN_INFO("You finish the airlock!"))
-			var/path
-			if(istext(glass))
-				path = text2path("/obj/machinery/door/airlock/[glass]")
-			else if(glass == 1)
-				path = glass_type
-			else
-				path = airlock_type
-			var/obj/machinery/door/airlock/door = new path(src.loc)
-			door.assembly_type = type
-			door.electronics = src.electronics
-			if(src.electronics.one_access)
-				door.req_access = null
-				door.req_one_access = src.electronics.conf_access
-			else
-				door.req_access = src.electronics.conf_access
-			if(created_name)
-				door.name = created_name
-			else
-				door.name = "[istext(glass) ? "[glass] airlock" : base_name]"
-			electronics.forceMove(door)
-			qdel(src)
+// Cuts off the plating or the glass if there is any, otherwise cuts the whole thing apart.
+/obj/structure/door_assembly/proc/cut_with(obj/item/tool, mob/user)
+	var/message
+	var/others_message
+	if(istext(glass))
+		message = "You start to weld the [glass] plating off the airlock assembly."
+		others_message = "[user] welds the [glass] plating off the airlock assembly."
+	else if(glass == 1)
+		message = "You start to weld the glass panel out of the airlock assembly."
+		others_message = "[user] welds the glass panel out of the airlock assembly."
 	else
-		..()
-	update_state()
+		message = "You start to disassemble the airlock assembly."
+		others_message = "[user] disassembles the airlock assembly."
+
+	var/old_glass = glass
+	var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+	if(!welder.do_job(tool, user, src, 4 SECONDS, message, others_message) || glass != old_glass)
+		return
+
+	if(istext(glass))
+		to_chat(user, SPAN_INFO("You welded the [glass] plating off!"))
+		var/sheet_path = text2path("/obj/item/stack/sheet/[glass]")
+		new sheet_path(loc, 2)
+		glass = 0
+		update_state()
+	else if(glass == 1)
+		to_chat(user, SPAN_INFO("You welded the glass panel out!"))
+		new /obj/item/stack/sheet/glass/reinforced(loc)
+		glass = 0
+		update_state()
+	else if(!anchored)
+		to_chat(user, SPAN_INFO("You disassembled the airlock assembly!"))
+		new /obj/item/stack/sheet/steel(loc, 4)
+		qdel(src)
+
+// Replaces this with the finished airlock.
+/obj/structure/door_assembly/proc/finish()
+	var/path
+	if(istext(glass))
+		path = text2path("/obj/machinery/door/airlock/[glass]")
+	else if(glass == 1)
+		path = glass_type
+	else
+		path = airlock_type
+	var/obj/machinery/door/airlock/door = new path(loc)
+	door.assembly_type = type
+	door.electronics = electronics
+	if(electronics.one_access)
+		door.req_access = null
+		door.req_one_access = electronics.conf_access
+	else
+		door.req_access = electronics.conf_access
+	if(created_name)
+		door.name = created_name
+	else
+		door.name = "[istext(glass) ? "[glass] airlock" : base_name]"
+	electronics.forceMove(door)
+	qdel(src)
 
 /obj/structure/door_assembly/proc/update_state()
 	icon_state = "door_as_[glass == 1 ? "g" : ""][istext(glass) ? glass : base_icon_state][state]"
