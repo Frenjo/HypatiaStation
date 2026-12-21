@@ -2,6 +2,8 @@
 	name = "Command Airlock"
 	icon = 'icons/obj/doors/station/door_base.dmi'
 	door_colour = "#3e5d85"
+	stripe_colour = null
+	stripe_base = "stripe"
 	symbol_state = "symbol_c"
 	symbol_colour = "#517eb1"
 	assembly_type = /obj/structure/door_assembly/door_assembly_com
@@ -10,6 +12,8 @@
 	name = "Security Airlock"
 	icon = 'icons/obj/doors/station/door_base.dmi'
 	door_colour = "#c23431"
+	stripe_colour = null
+	stripe_base = "stripe"
 	symbol_state = "symbol_s"
 	symbol_colour = "#cc6a15"
 	assembly_type = /obj/structure/door_assembly/door_assembly_sec
@@ -18,6 +22,8 @@
 	name = "Engineering Airlock"
 	icon = 'icons/obj/doors/station/door_base.dmi'
 	door_colour = "#c59e2e"
+	stripe_colour = null
+	stripe_base = "stripe"
 	symbol_state = "symbol_e"
 	symbol_colour = "#862222"
 	assembly_type = /obj/structure/door_assembly/door_assembly_eng
@@ -63,6 +69,7 @@
 	door_colour = "#c59e2e"
 	stripe_colour = "#4da496"
 	stripe_highlight_colour = "#53b3a5"
+	stripe_base = "stripe"
 	symbol_state = "symbol_a"
 	symbol_colour = "#862222"
 	assembly_type = /obj/structure/door_assembly/door_assembly_atmo
