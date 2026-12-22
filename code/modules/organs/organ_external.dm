@@ -884,7 +884,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	max_damage = 75
 	min_broken_damage = 40
 	body_part = HEAD
-	var/disfigured = 0
+	var/disfigured = FALSE // Makes everybody see our owner as unknown, until their face is fixed.
 
 /datum/organ/external/head/get_icon()
 	if(!owner)
@@ -917,7 +917,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		owner.visible_message(SPAN_WARNING("[owner]'s face melts away, turning into mangled mess!"),	\
 		SPAN_DANGER("Your face melts off!"),	\
 		SPAN_WARNING("You hear a sickening sizzle."))
-	disfigured = 1
+	disfigured = TRUE
 
 /****************************************************
 			   EXTERNAL ORGAN ITEMS

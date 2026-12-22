@@ -450,7 +450,7 @@ Alien plants should do something if theres a lot of poison
 			return
 
 		var/mob/living/carbon/C = AM
-		if(C.stat == CONSCIOUS && C.status_flags & XENO_HOST)
+		if(C.stat == CONSCIOUS && C.has_trait(/decl/trait/alien_host))
 			return
 
 		Burst(0)

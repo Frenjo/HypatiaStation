@@ -372,13 +372,13 @@
 		if(!M.unacidable)
 			if(ishuman(M) && volume >= 10)
 				var/mob/living/carbon/human/H = M
-				var/datum/organ/external/affecting = H.get_organ("head")
+				var/datum/organ/external/head/affecting = H.get_organ("head")
 				if(isnotnull(affecting))
 					if(affecting.take_damage(4 * toxpwr, 2 * toxpwr))
 						H.UpdateDamageIcon()
 					if(prob(meltprob)) //Applies disfigurement
 						H.emote("scream")
-						H.status_flags |= DISFIGURED
+						affecting.disfigure("burn")
 			else
 				M.take_organ_damage(min(6 * toxpwr, volume * toxpwr)) // uses min() and volume to make sure they aren't being sprayed in trace amounts (1 unit != insta rape) -- Doohl
 	else

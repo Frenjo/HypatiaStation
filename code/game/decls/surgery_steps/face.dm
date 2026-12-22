@@ -154,7 +154,7 @@
 	affected.status &= ~ORGAN_BLEEDING
 	if(target.op_stage.face == 3)
 		var/datum/organ/external/head/h = affected
-		h.disfigured = 0
+		h.disfigured = FALSE
 	target.op_stage.face = 0
 
 /decl/surgery_step/face/cauterize/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)

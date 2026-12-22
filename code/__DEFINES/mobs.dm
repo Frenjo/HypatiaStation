@@ -11,8 +11,6 @@
 #define CANPARALYSE	BITFLAG(2)
 #define CANPUSH		BITFLAG(3)
 #define LEAPING		BITFLAG(4)
-#define DISFIGURED	BITFLAG(5) // I'll probably move this elsewhere if I ever get wround to writing a bitflag mob-damage system
-#define XENO_HOST	BITFLAG(6) // Tracks whether we're gonna be a baby alien's mummy.
 
 //Grab levels
 #define GRAB_PASSIVE	1

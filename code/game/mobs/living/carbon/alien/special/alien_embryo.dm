@@ -15,27 +15,29 @@
 		return INITIALISE_QDEL
 
 	affected_mob = loc
+	affected_mob.add_trait(/decl/trait/alien_host, "\ref[src]")
 	spawn(0)
 		AddInfectionImages(affected_mob)
 	START_PROCESSING(PCobj, src)
 
 /obj/item/alien_embryo/Destroy()
 	if(isnotnull(affected_mob))
-		affected_mob.status_flags &= ~(XENO_HOST)
-		spawn(0)
-			RemoveInfectionImages(affected_mob)
-		affected_mob = null
-		STOP_PROCESSING(PCobj, src)
+		leave_host()
 	return ..()
+
+// Unmarks our host, unless there's another embryo still inside of them.
+/obj/item/alien_embryo/proc/leave_host()
+	var/mob/living/old_host = affected_mob
+	affected_mob = null
+	old_host.remove_trait(/decl/trait/alien_host, "\ref[src]")
+	if(!old_host.has_trait(/decl/trait/alien_host))
+		RemoveInfectionImages(old_host)
 
 /obj/item/alien_embryo/process()
 	if(!affected_mob)
 		return PROCESS_KILL
 	if(loc != affected_mob)
-		affected_mob.status_flags &= ~(XENO_HOST)
-		spawn(0)
-			RemoveInfectionImages(affected_mob)
-			affected_mob = null
+		leave_host()
 		return PROCESS_KILL
 
 	if(stage < 5 && prob(3))
@@ -115,7 +117,7 @@ Des: Removes all infection images from aliens and places an infection image on a
 					qdel(I)
 			for(var/mob/living/L in GLOBL.mob_list)
 				if(iscorgi(L) || iscarbon(L))
-					if(L.status_flags & XENO_HOST)
+					if(L.has_trait(/decl/trait/alien_host))
 						var/I = image('icons/mob/simple/alien.dmi', loc = L, icon_state = "infected[stage]")
 						alien.client.images += I
 
@@ -127,7 +129,7 @@ Des: Checks if the passed mob (C) is infected with the alien egg, then gives eac
 	if(C)
 		for(var/mob/living/carbon/alien/alien in GLOBL.player_list)
 			if(alien.client)
-				if(C.status_flags & XENO_HOST)
+				if(C.has_trait(/decl/trait/alien_host))
 					var/I = image('icons/mob/simple/alien.dmi', loc = C, icon_state = "infected[stage]")
 					alien.client.images += I
 

@@ -441,7 +441,10 @@
 		if(15 to 35)
 			C.adjustCloneLoss(-2)
 			C.heal_organ_damage(2, 1)
-			C.status_flags &= ~DISFIGURED
+			if(ishuman(C))
+				var/mob/living/carbon/human/H = C
+				var/datum/organ/external/head/head = H.get_organ("head")
+				head?.disfigured = FALSE
 		if(35 to INFINITY)
 			C.adjustToxLoss(1)
 			C.make_dizzy(5)

@@ -36,9 +36,9 @@ Des: Gives the client of the alien an image on each infected mob.
 /mob/living/carbon/human/proc/AddInfectionImages()
 	if(isnotnull(client))
 		for(var/mob/living/C in GLOBL.mob_list)
-			if(C.status_flags & XENO_HOST)
+			if(C.has_trait(/decl/trait/alien_host))
 				var/obj/item/alien_embryo/A = locate() in C
-				client.images.Add(image('icons/mob/simple/alien.dmi', loc = C, icon_state = "infected[A.stage]"))
+				client.images.Add(image('icons/mob/simple/alien.dmi', loc = C, icon_state = "infected[A?.stage || 0]"))
 
 /*
 ----------------------------------------

@@ -374,7 +374,7 @@
 //Returns "Unknown" if facially disfigured and real_name if not. Useful for setting name when polyacided or when updating a human's name variable
 /mob/living/carbon/human/proc/get_face_name()
 	var/datum/organ/external/head/head = get_organ("head")
-	if(!head || head.disfigured || (head.status & ORGAN_DESTROYED) || !real_name || (MUTATION_HUSK in mutations))	//disfigured. use id-name if possible
+	if(!head || head.disfigured || (head.status & ORGAN_DESTROYED) || !real_name || (MUTATION_HUSK in mutations) || (MUTATION_SKELETON in mutations))	//disfigured. use id-name if possible
 		return "Unknown"
 	return real_name
 
@@ -886,7 +886,7 @@
 		O.heal_damage(1000, 1000, 1, 1)
 
 	var/datum/organ/external/head/h = organs_by_name["head"]
-	h.disfigured = 0
+	h.disfigured = FALSE
 
 	if(isnotnull(species) && !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
 		vessel.add_reagent(/datum/reagent/blood, 560 - vessel.total_volume)

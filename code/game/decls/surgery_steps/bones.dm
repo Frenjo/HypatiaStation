@@ -126,7 +126,7 @@
 	)
 	var/datum/organ/external/head/h = affected
 	h.createwound(BRUISE, 10)
-	h.disfigured = 1
+	h.disfigured = TRUE
 
 
 /decl/surgery_step/finish_bone

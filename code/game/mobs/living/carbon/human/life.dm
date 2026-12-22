@@ -1534,7 +1534,7 @@
 		if(stat == DEAD)
 			holder.icon_state = "huddead"
 			holder2.icon_state = "huddead"
-		else if(status_flags & XENO_HOST)
+		else if(has_trait(/decl/trait/alien_host))
 			holder.icon_state = "hudxeno"
 			holder2.icon_state = "hudxeno"
 		else if(foundVirus)

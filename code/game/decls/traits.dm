@@ -17,6 +17,9 @@
 // Allows a mob to use things that need some dexterity, such as machinery, guns and scanners.
 /decl/trait/advanced_tool_user
 
+// The mob has at least one alien embryo growing inside of it, each of which is a separate source.
+/decl/trait/alien_host
+
 // Permanent blindness, it doesn't heal by itself like eye_blind does.
 /decl/trait/blind
 
