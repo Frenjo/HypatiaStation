@@ -4,6 +4,7 @@
 	role_type = SPECIAL_ROLE_CHANGELING
 	ban_name = "changeling"
 	role_flag = BE_CHANGELING
+	clown_text = "You have evolved beyond your clownish nature, allowing you to wield weapons without harming yourself."
 
 	restricted_jobs = list(/datum/job/ai, /datum/job/robot)
 	protected_jobs = list(
@@ -101,9 +102,7 @@
 	to_chat(changeling, SPAN_DANGER("<font size=3>You are a changeling!</font>"))
 	to_chat(changeling, SPAN_DANGER("Use say \":g message\" to communicate with your fellow changelings. Remember: you get all of their absorbed DNA if you absorb them."))
 
-	if(istype(changeling.mind.assigned_job, /datum/job/clown))
-		to_chat(changeling, "You have evolved beyond your clownish nature, allowing you to wield weapons without harming yourself.")
-		changeling.mutations.Remove(MUTATION_CLUMSY)
+	overcome_clumsiness(changeling)
 
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
 		to_chat(changeling, "<B>You must complete the following tasks:</B>")

@@ -20,6 +20,9 @@
 // Permanent blindness, it doesn't heal by itself like eye_blind does.
 /decl/trait/blind
 
+// Makes a mob hurt itself or drop things by accident, see fumbles().
+/decl/trait/clumsy
+
 // Permanent deafness, it doesn't heal by itself like ear_deaf does.
 /decl/trait/deaf
 

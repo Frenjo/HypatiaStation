@@ -5,6 +5,9 @@
 	var/role_flag
 	var/ban_name = null // What somebody is banned as to keep them out of this role, or null if only a ban from every antagonist does. Existing bans are stored under these, so they can't be changed.
 
+	// What clowns are told when this special role stops them from being clumsy.
+	var/clown_text = "Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself."
+
 	// Jobs that can't be this special role at roundstart.
 	var/list/restricted_jobs = list()
 	var/list/protected_jobs = list()
@@ -65,6 +68,7 @@
 	SHOULD_CALL_PARENT(TRUE)
 
 	remove_objectives(antagonist)
+	antagonist.current?.unblock_trait(/decl/trait/clumsy, type)
 	update_role_hud(antagonist.current)
 	remove_team_icons(antagonist.current?.client)
 	update_team_icons()
@@ -73,9 +77,22 @@
 /decl/special_role/proc/on_body_transfer(datum/mind/antagonist, mob/living/old_body, mob/living/new_body)
 	SHOULD_CALL_PARENT(TRUE)
 
+	if(old_body?.is_trait_blocked_by(/decl/trait/clumsy, type))
+		old_body.unblock_trait(/decl/trait/clumsy, type)
+		new_body.block_trait(/decl/trait/clumsy, type)
 	update_role_hud(old_body)
 	update_role_hud(new_body)
 	update_team_icons()
+
+// Stops the provided body from being clumsy for as long as they have this special role, if they're a clown.
+/decl/special_role/proc/overcome_clumsiness(mob/living/body)
+	if(!istype(body.mind?.assigned_job, /datum/job/clown))
+		return
+	if(!body.mind.has_special_role(type)) // Some modes give people another role's equipment, but it'd never be unblocked.
+		return
+
+	to_chat(body, clown_text)
+	body.block_trait(/decl/trait/clumsy, type)
 
 /decl/special_role/proc/update_role_hud(mob/living/body)
 	if(isliving(body)) // Minds can still be in the lobby.

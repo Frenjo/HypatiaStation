@@ -94,7 +94,7 @@
 		return ..()
 	if(user.get_target_zone() != "eyes" && user.get_target_zone() != "head")
 		return ..()
-	if((MUTATION_CLUMSY in user.mutations) && prob(50))
+	if(user.fumbles())
 		M = user
 	return eyestab(M, user)
 

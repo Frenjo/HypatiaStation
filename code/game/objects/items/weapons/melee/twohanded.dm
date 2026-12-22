@@ -106,7 +106,7 @@
 
 /obj/item/twohanded/dualsaber/attack(mob/target, mob/living/user)
 	..()
-	if((MUTATION_CLUMSY in user.mutations) && is_wielded() && prob(40))
+	if(is_wielded() && user.fumbles(40))
 		to_chat(user, SPAN_WARNING("You twirl around a bit before losing your balance and impaling yourself on the [src]."))
 		user.take_organ_damage(20, 25)
 		return

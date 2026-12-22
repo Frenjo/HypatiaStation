@@ -188,9 +188,7 @@
 	if(!istype(leader))
 		return FALSE
 
-	if(istype(leader.mind?.assigned_job, /datum/job/clown))
-		to_chat(leader, "Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself.")
-		leader.mutations.Remove(MUTATION_CLUMSY)
+	overcome_clumsiness(leader)
 
 	var/obj/item/flash/flash = new /obj/item/flash(leader)
 	var/list/slots = list(

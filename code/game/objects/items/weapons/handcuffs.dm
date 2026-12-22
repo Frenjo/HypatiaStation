@@ -21,7 +21,7 @@
 		to_chat(user, SPAN_WARNING("You aren't sure how you could handcuff \the [C]..."))
 		return
 
-	if((MUTATION_CLUMSY in usr.mutations) && prob(50))
+	if(usr.fumbles())
 		to_chat(user, SPAN_WARNING("Uh ... how do those things work?!"))
 		if(ishuman(C))
 			if(!C.handcuffed)

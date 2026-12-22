@@ -90,9 +90,7 @@
 	if(!istype(cultist))
 		return FALSE
 
-	if(istype(cultist.mind?.assigned_job, /datum/job/clown))
-		to_chat(cultist, "Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself.")
-		cultist.mutations.Remove(MUTATION_CLUMSY)
+	overcome_clumsiness(cultist)
 
 	var/obj/item/paper/talisman/supply/talisman = new /obj/item/paper/talisman/supply(cultist)
 	var/list/slots = list(

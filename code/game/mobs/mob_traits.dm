@@ -28,6 +28,12 @@
 
 	return (source in added_traits?[trait_type])
 
+// Returns TRUE if the provided source is stopping us from having a trait.
+/mob/proc/is_trait_blocked_by(trait_type, source)
+	SHOULD_NOT_OVERRIDE(TRUE)
+
+	return (source in blocked_traits?[trait_type])
+
 // Gives us a trait until the same source removes it.
 /mob/proc/add_trait(trait_type, source)
 	SHOULD_NOT_OVERRIDE(TRUE)
@@ -124,6 +130,13 @@
 	cure_trait(/decl/trait/deaf)
 	cure_trait(/decl/trait/mute)
 	cure_trait(/decl/trait/nearsighted)
+
+/*
+ * Clumsy
+ */
+// Returns TRUE if we're clumsy and get something wrong this time, with the provided percentage chance.
+/mob/proc/fumbles(chance = 50)
+	return has_trait(/decl/trait/clumsy) && prob(chance)
 
 /*
  * Advanced tool user

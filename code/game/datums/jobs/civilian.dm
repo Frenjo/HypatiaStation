@@ -149,7 +149,7 @@
 
 /datum/job/clown/equip(mob/living/carbon/human/H)
 	. = ..()
-	H.mutations.Add(MUTATION_CLUMSY)
+	H.add_trait(/decl/trait/clumsy, type)
 	var/obj/item/implant/sad_trombone/womp = new /obj/item/implant/sad_trombone(H)
 	womp.imp_in = H
 	womp.implanted = TRUE

@@ -58,7 +58,7 @@
 		return
 
 	if(user.a_intent == INTENT_HARM && ismob(target))
-		if((MUTATION_CLUMSY in user.mutations) && prob(50))
+		if(user.fumbles())
 			target = user
 		syringestab(target, user)
 		return

@@ -31,7 +31,7 @@
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
 
-	if(((MUTATION_CLUMSY in user.mutations) || user.getBrainLoss() >= 60) && prob(50))
+	if((user.has_trait(/decl/trait/clumsy) || user.getBrainLoss() >= 60) && prob(50))
 		var/turf/target = GET_TURF(M)
 		user.visible_message(
 			SPAN_WARNING("[user] tries to analyse \the [target]'s vitals!"),

@@ -38,7 +38,7 @@
 	force = 10
 
 /obj/item/melee/classic_baton/attack(mob/M, mob/living/user)
-	if((MUTATION_CLUMSY in user.mutations) && prob(50))
+	if(user.fumbles())
 		to_chat(user, SPAN_WARNING("You club yourself over the head."))
 		user.Weaken(3 * force)
 		if(ishuman(user))
@@ -132,7 +132,7 @@
 
 /obj/item/melee/telebaton/attack(mob/target, mob/living/user)
 	if(is_extended())
-		if((MUTATION_CLUMSY in user.mutations) && prob(50))
+		if(user.fumbles())
 			to_chat(user, SPAN_WARNING("You club yourself over the head."))
 			user.Weaken(3 * force)
 			if(ishuman(user))

@@ -85,7 +85,7 @@
 /decl/gene/disability/clumsy
 	name = "Clumsiness"
 	activation_message = "You feel lightheaded."
-	mutation = MUTATION_CLUMSY
+	trait_type = /decl/trait/clumsy
 
 /decl/gene/disability/clumsy/New()
 	. = ..()

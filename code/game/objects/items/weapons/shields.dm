@@ -61,7 +61,7 @@
 	return is_extended()
 
 /obj/item/shield/energy/attack_self(mob/living/user)
-	if((MUTATION_CLUMSY in user.mutations) && prob(50))
+	if(user.fumbles())
 		to_chat(user, SPAN_WARNING("You beat yourself in the head with [src]."))
 		user.take_organ_damage(5)
 	if(toggle_extended(user))

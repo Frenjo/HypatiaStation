@@ -60,7 +60,7 @@
 		to_chat(user, SPAN_WARNING("Your metal fingers don't fit in the trigger guard!"))
 		return FALSE
 
-	if(clumsy_check && ((MUTATION_CLUMSY in user.mutations) && prob(50)))
+	if(clumsy_check && user.fumbles())
 		handle_post_fire(user, user, point_blank = TRUE)
 		to_chat(user, SPAN_DANGER("\The [src] blows up in your face!"))
 		user.take_organ_damage(0, 20)

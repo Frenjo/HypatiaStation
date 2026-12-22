@@ -23,7 +23,6 @@
 #define MUTATION_COLD_RESISTANCE	2
 #define MUTATION_XRAY				3
 #define MUTATION_HULK				4
-#define MUTATION_CLUMSY				5
 #define MUTATION_FAT				6
 #define MUTATION_HUSK				7
 #define MUTATION_NO_CLONE			8

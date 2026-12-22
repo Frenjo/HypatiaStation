@@ -158,9 +158,7 @@
 /decl/special_role/traitor/proc/equip_traitor(mob/living/carbon/human/traitor, has_code_phrases = FALSE)
 	if(!istype(traitor))
 		return
-	if(istype(traitor.mind?.assigned_job, /datum/job/clown))
-		to_chat(traitor, "Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself.")
-		traitor.mutations.Remove(MUTATION_CLUMSY)
+	overcome_clumsiness(traitor)
 
 	. = traitor.give_uplink()
 
