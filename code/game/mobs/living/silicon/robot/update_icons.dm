@@ -9,7 +9,7 @@
 		eye_lights = new /mutable_appearance()
 	eye_lights.icon = icon
 	eye_lights.icon_state = "eyes-[icon_state]"
-	eye_lights.plane = ABOVE_DEFAULT_PLANE
+	eye_lights.plane = opened ? FLOAT_PLANE : ABOVE_DEFAULT_PLANE // They'd show through our open panel otherwise.
 	eye_lights.color = COLOR_WHITE
 	eye_lights.appearance_flags = PIXEL_SCALE
 	add_overlay(eye_lights)
@@ -36,21 +36,16 @@
 			icon_state = "[model_sprite]-roll"
 			remove_overlay(eye_lights) // Our head's tucked in.
 
-	if(opened && custom_sprite) // Custom borgs also have custom panels, heh.
-		if(wiresexposed)
-			add_overlay("[ckey]-openpanel +w")
-		else if(cell)
-			add_overlay("[ckey]-openpanel +c")
-		else
-			add_overlay("[ckey]-openpanel -c")
-
 	if(opened)
+		var/panel_type = "-c"
 		if(wiresexposed)
-			add_overlay(image(panel_icon, "ov-openpanel +w"))
-		else if(cell)
-			add_overlay(image(panel_icon, "ov-openpanel +c"))
-		else
-			add_overlay(image(panel_icon, "ov-openpanel -c"))
+			panel_type = "+w"
+		else if(isnotnull(cell))
+			panel_type = "+c"
+		if(custom_sprite) // Custom borgs also have custom panels, heh.
+			add_overlay("[ckey]-openpanel [panel_type]")
+		var/is_eyebot = frame_type::can_hover && model_sprite == model.flying_sprites["Eyebot"] // These are a different shape to the drones.
+		add_overlay(image(panel_icon, "ov-openpanel[is_eyebot ? "-eyebot" : ""] [panel_type]"))
 
 	if(module_active && istype(module_active, /obj/item/robot_module/combat_shield))
 		add_overlay("[icon_state]-shield")

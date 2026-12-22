@@ -27,7 +27,8 @@
 	model_select_sprite = "technician"
 	flying_sprite_path = 'icons/mob/silicon/robot/cargo_flying.dmi'
 	flying_sprites = list(
-		"Drone" = "drone-cargo"
+		"Drone" = "drone-cargo",
+		"Eyebot" = "eyebot-cargo"
 	)
 	flying_select_sprite = "drone-cargo"
 
