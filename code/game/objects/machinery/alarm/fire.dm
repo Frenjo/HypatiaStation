@@ -37,8 +37,8 @@
 	var/buildstage = 2 // 2 = complete, 1 = no wires,  0 = circuit gone
 
 /obj/machinery/fire_alarm/New(loc, dir, building)
-	name = "fire alarm"
 	. = ..()
+	name = "fire alarm"
 	if(isnotnull(loc))
 		forceMove(loc)
 

@@ -1,0 +1,14 @@
+/*
+ * Template Compile Check
+ *
+ * Map templates are only read when they're loaded, so the compiler doesn't notice if something in one of them stops existing.
+ * To check them, uncomment the line below and compile. Any broken paths or variables will show up as errors.
+ *
+ * This adds every template as an extra level, so remember to comment it out again afterwards.
+ */
+//#define CHECK_MAP_TEMPLATES
+
+#ifdef CHECK_MAP_TEMPLATES
+	#warn CHECK_MAP_TEMPLATES is enabled, this build is only for checking map templates.
+	// Every map template's .dmm file should be included here.
+#endif

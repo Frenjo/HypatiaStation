@@ -1745,6 +1745,8 @@
 #include "code\modules\lighting\~lighting_undefs.dm"
 #include "code\modules\liquid\splash_simulation.dm"
 #include "code\modules\maps\_dmm_suite.dm"
+#include "code\modules\maps\map_template.dm"
+#include "code\modules\maps\parsed_map.dm"
 #include "code\modules\maps\reader.dm"
 #include "code\modules\maps\swapmaps.dm"
 #include "code\modules\maps\writer.dm"
@@ -2383,4 +2385,5 @@
 #include "maps\~common\_common.dm"
 #include "maps\~datum\map.dm"
 #include "maps\~datum\map_level.dm"
+#include "maps\~templates\_compile_check.dm"
 // END_INCLUDE

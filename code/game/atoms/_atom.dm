@@ -45,6 +45,10 @@ GLOBAL_GLOBL_LIST_INIT(global_map, null)
 	var/list/original_atom
 
 /atom/New()
+	// Sets any variables that were edited in a map template, see code/modules/maps/map_template.dm.
+	if(isnotnull(global.map_attributes_type) && global.map_attributes_type == type)
+		apply_map_attributes()
+
 	. = ..()
 	// Once the startup initialisation pass has started, it won't find us in world, so we have to be queued.
 	// The queue is initialised by the initialisation process, after New() has finished.
