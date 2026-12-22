@@ -8,3 +8,4 @@
 #define MAP_LEVEL_FLAG_MINING BITFLAG(4) // Has the mining and research outposts.
 #define MAP_LEVEL_FLAG_TELECOMS BITFLAG(5) // Has the telecommunications satellite, whose relays can listen to the station.
 #define MAP_LEVEL_FLAG_DEEP_SPACE BITFLAG(6) // Where failed teleports end up.
+#define MAP_LEVEL_FLAG_EMPTY BITFLAG(7) // Has nothing but space, things that fall out of a shuttle in transit end up here.

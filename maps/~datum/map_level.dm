@@ -2,7 +2,8 @@
  * Map Levels
  *
  * Describes a single z-level of a map.
- * These are listed in /datum/map/var/list/levels in the same order as the .dmm files are included, which is where they get their z from.
+ * These are listed in the same order as the .dmm files are included, which is where they get their z from.
+ * A map's own levels go in /datum/map/var/list/levels, and the ones which every map shares are in maps/~common/_common.dm.
  */
 /datum/map_level
 	var/name = "Unknown Level"
@@ -15,11 +16,3 @@
 	var/space_travel_weight = 0
 
 	var/base_turf // The base turf for this level, defaults to world.turf if unset.
-
-// These two are the same for every map.
-/datum/map_level/centcom
-	name = "Central Command"
-	flags = MAP_LEVEL_FLAG_ADMIN
-
-/datum/map_level/transit
-	name = "Transit"

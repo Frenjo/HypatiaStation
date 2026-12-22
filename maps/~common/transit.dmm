@@ -1,15 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "c" = (
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "escapeshuttle_leave";
-	teleport_x = 25;
-	teleport_x_offset = 245;
-	teleport_y = 25;
-	teleport_y_offset = 245;
-	teleport_z = 6;
-	teleport_z_offset = 6
-	},
+/obj/effect/step_trigger/teleporter/random/transit,
 /turf/space/transit/east,
 /area/space)
 "e" = (
@@ -30,16 +21,7 @@
 /turf/space/transit/north,
 /area/space)
 "g" = (
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "escapeshuttle_leave";
-	teleport_x = 25;
-	teleport_x_offset = 245;
-	teleport_y = 25;
-	teleport_y_offset = 245;
-	teleport_z = 6;
-	teleport_z_offset = 6
-	},
+/obj/effect/step_trigger/teleporter/random/transit,
 /turf/space/transit/north,
 /area/space)
 "h" = (
@@ -88,29 +70,11 @@
 /turf/space/transit/south,
 /area/shuttle/escape_pod/four/transit)
 "A" = (
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "escapeshuttle_leave";
-	teleport_x = 25;
-	teleport_x_offset = 245;
-	teleport_y = 25;
-	teleport_y_offset = 245;
-	teleport_z = 6;
-	teleport_z_offset = 6
-	},
+/obj/effect/step_trigger/teleporter/random/transit,
 /turf/space/transit/west,
 /area/space)
 "B" = (
-/obj/effect/step_trigger/teleporter/random{
-	affect_ghosts = 1;
-	name = "escapeshuttle_leave";
-	teleport_x = 25;
-	teleport_x_offset = 245;
-	teleport_y = 25;
-	teleport_y_offset = 245;
-	teleport_z = 6;
-	teleport_z_offset = 6
-	},
+/obj/effect/step_trigger/teleporter/random/transit,
 /turf/space/transit/south,
 /area/space)
 "C" = (

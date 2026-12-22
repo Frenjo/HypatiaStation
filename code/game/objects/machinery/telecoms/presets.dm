@@ -7,8 +7,11 @@
 // Station
 /obj/machinery/telecoms/relay/preset/station
 	id = "Station Relay"
-	listening_level = 1
 	autolinkers = list("s_relay")
+
+/obj/machinery/telecoms/relay/preset/station/New()
+	listening_level = GLOBL.current_map.station_levels[1]
+	. = ..()
 
 // Telecoms
 /obj/machinery/telecoms/relay/preset/telecoms

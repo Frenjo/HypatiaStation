@@ -1,12 +1,10 @@
 #if !defined(CURRENT_MAP_DATUM)
 
 	#include "tgstation2-hypatia-1.dmm"
-	#include "tgstation2-hypatia-2.dmm"
 	#include "tgstation2-hypatia-3.dmm"
 	#include "tgstation2-hypatia-4.dmm"
 	#include "tgstation2-hypatia-5.dmm"
 	#include "tgstation2-hypatia-6.dmm"
-	#include "tgstation2-hypatia-transit.dmm"
 
 	#define CURRENT_MAP_DATUM /datum/map/tgstation2_hypatia
 
@@ -24,12 +22,10 @@
 	// This has to match the order of the includes above.
 	levels = list(
 		/datum/map_level/hypatia/station,
-		/datum/map_level/centcom,
 		/datum/map_level/hypatia/satellite,
 		/datum/map_level/hypatia/derelict,
 		/datum/map_level/hypatia/asteroid,
-		/datum/map_level/hypatia/empty_space,
-		/datum/map_level/transit
+		/datum/map_level/hypatia/empty_space
 	)
 
 // The space travel weights were originally 30 for the satellite and 70 for the derelict.
@@ -57,7 +53,7 @@
 
 /datum/map_level/hypatia/empty_space
 	name = "Empty Space"
-	flags = MAP_LEVEL_FLAG_PLAYER
+	flags = MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_EMPTY
 	space_travel_weight = 60
 
 // Just putting this here since it's the best place I can think of.
