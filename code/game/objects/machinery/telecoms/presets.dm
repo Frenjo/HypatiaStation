@@ -23,6 +23,11 @@
 	id = "Mining Relay"
 	autolinkers = list("m_relay")
 
+// Engineering Outpost
+/obj/machinery/telecoms/relay/preset/engineering
+	id = "Engineering Relay"
+	autolinkers = list("e_relay")
+
 // Ruskie
 /obj/machinery/telecoms/relay/preset/ruskie
 	id = "Ruskie Relay"
@@ -47,7 +52,7 @@
 	id = "Hub"
 	network = "tcomsat"
 	autolinkers = list(
-		"hub", "relay", "c_relay", "s_relay", "m_relay", "r_relay", "science", "medical",
+		"hub", "relay", "c_relay", "s_relay", "m_relay", "e_relay", "r_relay", "science", "medical",
 		"supply", "mining", "service", "common", "command", "engineering", "security",
 		"receiverA", "receiverB", "broadcasterA", "broadcasterB"
 	)
@@ -59,7 +64,7 @@
 	//heatgen = 0
 	operating_temperature = null
 	autolinkers = list(
-		"hub_cent", "c_relay", "s_relay", "m_relay", "r_relay",
+		"hub_cent", "c_relay", "s_relay", "m_relay", "e_relay", "r_relay",
 		"centcom", "receiverCent", "broadcasterCent"
 	)
 

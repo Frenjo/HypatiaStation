@@ -23,13 +23,14 @@
 	levels = list(
 		/datum/map_level/hypatia/station,
 		/datum/map_level/hypatia/satellite,
-		/datum/map_level/hypatia/dj_station,
+		/datum/map_level/hypatia/engineering_outpost,
 		/datum/map_level/hypatia/asteroid,
 		/datum/map_level/hypatia/empty_space
 	)
 
 	ruins = list(
 		/datum/map_template/ruin/derelict,
+		/datum/map_template/ruin/dj_station,
 		/datum/map_template/ruin/white_ship
 	)
 
@@ -46,9 +47,9 @@
 	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_TELECOMS | MAP_LEVEL_FLAG_DEEP_SPACE | MAP_LEVEL_FLAG_RUINS
 	space_travel_weight = 10
 
-/datum/map_level/hypatia/dj_station
-	name = "DJ Station"
-	flags = MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_RUINS
+/datum/map_level/hypatia/engineering_outpost
+	name = "Engineering Outpost"
+	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_RUINS
 	space_travel_weight = 15
 
 /datum/map_level/hypatia/asteroid

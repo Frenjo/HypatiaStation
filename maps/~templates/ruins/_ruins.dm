@@ -17,6 +17,10 @@
 	name = "derelict"
 	path = "maps/~templates/ruins/derelict.dmm"
 
+/datum/map_template/ruin/dj_station
+	name = "DJ station"
+	path = "maps/~templates/ruins/dj_station.dmm"
+
 /datum/map_template/ruin/white_ship
 	name = "white ship"
 	path = "maps/~templates/ruins/white_ship.dmm"

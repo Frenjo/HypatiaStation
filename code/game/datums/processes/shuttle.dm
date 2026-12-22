@@ -253,7 +253,7 @@ PROCESS_DEF(shuttle)
 	process_shuttles.Add(shuttle)
 
 	// Engineering Shuttle
-	// Added engineering shuttle to make use of the 'Ruskie DJ Station'. -Frenjo
+	// Added engineering shuttle to make use of the engineering outpost. -Frenjo
 	shuttle = new /datum/shuttle/ferry()
 	shuttle.warmup_time = 7 SECONDS
 	shuttle.area_offsite = locate(/area/shuttle/engineering/outpost)

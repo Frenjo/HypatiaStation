@@ -1,5 +1,1061 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/machinery/power/port_gen/pacman{
+	anchored = TRUE
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ab" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ac" = (
+/obj/machinery/space_heater,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ad" = (
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ae" = (
+/obj/machinery/telecoms/relay/preset/engineering,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"af" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ag" = (
+/obj/structure/table,
+/obj/machinery/cell_charger,
+/obj/machinery/fire_alarm{
+	name = "north bump";
+	pixel_y = 24
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ah" = (
+/obj/structure/closet/fire_safety,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ai" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aj" = (
+/obj/machinery/light{
+	dir = 1;
+	on = 1
+	},
+/obj/structure/table,
+/obj/item/toolbox/electrical,
+/obj/item/flashlight,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ak" = (
+/obj/machinery/light,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"al" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
 "am" = (
+/obj/structure/lattice,
+/obj/effect/random_spawner/grille,
+/turf/space,
+/area/space)
+"an" = (
+/obj/machinery/power/smes{
+	input_attempt = 1;
+	output_attempt = 1
+	},
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ao" = (
+/obj/machinery/power/terminal,
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ap" = (
+/obj/machinery/power/terminal,
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aq" = (
+/obj/machinery/power/apc/standard/apc{
+	name = "south bump";
+	pixel_y = -24
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ar" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"as" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"at" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"au" = (
+/obj/machinery/power/monitor{
+	name = "Engineering Outpost Power Monitor"
+	},
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"av" = (
+/obj/machinery/light_switch{
+	pixel_y = -25
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aw" = (
+/obj/structure/stool/bed/chair{
+	dir = 1
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ax" = (
+/obj/machinery/power/solar_control{
+	name = "Engineering Outpost Solar Control"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"ay" = (
+/obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
+	dir = 4
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost Power Room";
+	dir = 1;
+	network = list("Engineering","SS13")
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"az" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aA" = (
+/obj/machinery/air_alarm{
+	name = "north bump";
+	pixel_y = 24
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aB" = (
+/obj/machinery/light,
+/obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aC" = (
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 4
+	},
+/obj/machinery/portable_atmospherics/canister/air,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aD" = (
+/obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aE" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aF" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aG" = (
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	master_tag = "engineering_outpost_solar_airlock";
+	name = "interior access button";
+	pixel_x = 23;
+	pixel_y = 22;
+	req_one_access = list(10,13)
+	},
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 9
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aH" = (
+/obj/structure/extinguisher_cabinet{
+	dir = 4;
+	pixel_x = 26
+	},
+/obj/machinery/atmospherics/mains_pipe/split/scrubbers/visible{
+	dir = 8
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aI" = (
+/obj/machinery/atmospherics/mains_pipe/split/supply/visible{
+	dir = 8
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aJ" = (
+/obj/machinery/atmospherics/mains_pipe/cap/visible,
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aK" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aL" = (
+/obj/structure/closet/crate/solar,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aM" = (
+/obj/machinery/door/airlock/external{
+	frequency = 1379;
+	id_tag = "engineering_outpost_solar_airlock_interior";
+	name = "Engineering Outpost Solar Access";
+	req_one_access = list(10,13)
+	},
+/obj/effect/mapping_helper/airlock/lock,
+/obj/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aN" = (
+/obj/machinery/embedded_controller/radio/airlock/airlock_controller{
+	id_tag = "engineering_outpost_solar_airlock";
+	pixel_x = 25;
+	req_one_access = list(10,13);
+	tag_airpump = "engineering_outpost_solar_airlock_pump";
+	tag_chamber_sensor = "engineering_outpost_solar_airlock_sensor";
+	tag_exterior_door = "engineering_outpost_solar_airlock_exterior";
+	tag_interior_door = "engineering_outpost_solar_airlock_interior"
+	},
+/obj/machinery/airlock_sensor{
+	id_tag = "engineering_outpost_solar_airlock_sensor";
+	pixel_x = -25
+	},
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/machinery/atmospherics/unary/vent_pump/high_volume{
+	frequency = 1379;
+	id_tag = "engineering_outpost_solar_airlock_pump"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aO" = (
+/obj/machinery/door/airlock/external{
+	frequency = 1379;
+	id_tag = "engineering_outpost_solar_airlock_exterior";
+	name = "Engineering Outpost Solar Access";
+	req_one_access = list(10,13)
+	},
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	master_tag = "engineering_outpost_solar_airlock";
+	name = "exterior access button";
+	pixel_x = 23;
+	pixel_y = 10;
+	req_one_access = list(10,13)
+	},
+/obj/effect/mapping_helper/airlock/lock,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aP" = (
+/obj/machinery/door/airlock/engineering,
+/obj/effect/mapping_helper/airlock/access/engineering/atmos,
+/obj/effect/mapping_helper/airlock/autoname,
+/obj/machinery/door/firedoor/border_only{
+	dir = 2;
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "firelock north"
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/visible,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"aQ" = (
+/obj/structure/rack,
+/obj/item/toolbox/mechanical{
+	pixel_x = -2;
+	pixel_y = -1
+	},
+/obj/item/toolbox/electrical{
+	pixel_x = 1;
+	pixel_y = 3
+	},
+/obj/item/multitool,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"aR" = (
+/turf/closed/rock,
+/area/external/abandoned/bananium_shuttle)
+"aS" = (
+/obj/machinery/air_alarm{
+	dir = 4;
+	name = "west bump";
+	pixel_x = -24
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"aT" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"aU" = (
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost Storage";
+	dir = 4;
+	network = list("Engineering","SS13")
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"aV" = (
+/obj/structure/closet/secure/engineering/electrical,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"aW" = (
+/obj/structure/rack,
+/obj/item/stack/cable_coil{
+	pixel_x = -3;
+	pixel_y = 3
+	},
+/obj/item/stack/cable_coil{
+	pixel_x = 3;
+	pixel_y = -7
+	},
+/obj/item/box/lights/mixed,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"aX" = (
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"aY" = (
+/obj/structure/closet/secure/engineering/welding,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"aZ" = (
+/obj/structure/rack,
+/obj/item/stack/sheet/plasma{
+	amount = 20
+	},
+/obj/machinery/light,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"ba" = (
+/obj/structure/closet/tool,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bb" = (
+/obj/machinery/atmospherics/pipe/simple/visible/scrubbers,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bc" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bd" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"be" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bf" = (
+/obj/machinery/atmospherics/pipe/simple/visible/supply,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bg" = (
+/obj/machinery/atmospherics/pipe/simple/visible/supply,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bh" = (
+/obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bi" = (
+/obj/machinery/portable_atmospherics/canister/air,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bj" = (
+/obj/machinery/power/apc/standard/apc{
+	name = "south bump";
+	pixel_y = -24
+	},
+/obj/structure/cable{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bk" = (
+/obj/structure/rack,
+/obj/item/tank/emergency/oxygen/engi,
+/obj/item/clothing/mask/breath,
+/obj/item/flashlight,
+/obj/item/tank/emergency/oxygen/engi,
+/obj/item/clothing/mask/breath,
+/obj/item/flashlight,
+/obj/machinery/fire_alarm{
+	dir = 4;
+	name = "east bump";
+	pixel_x = 24
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bl" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bm" = (
+/obj/machinery/portable_atmospherics/canister,
+/obj/machinery/light_switch{
+	pixel_x = 27
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bn" = (
+/obj/machinery/door/airlock/engineering,
+/obj/effect/mapping_helper/airlock/access/engineering/atmos,
+/obj/effect/mapping_helper/airlock/autoname,
+/obj/machinery/door/firedoor/border_only{
+	dir = 2;
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "firelock north"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bo" = (
+/obj/machinery/door/airlock/engineering,
+/obj/effect/mapping_helper/airlock/access/engineering/atmos,
+/obj/effect/mapping_helper/airlock/autoname,
+/obj/machinery/door/firedoor/border_only{
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "firelock west"
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"bp" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 10
+	},
+/obj/machinery/newscaster{
+	dir = 4;
+	pixel_x = -28
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bq" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bs" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 8
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/hidden{
+	dir = 9
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bt" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 8
+	},
+/obj/item/radio/intercom{
+	dir = 4;
+	name = "Station Intercom (General)";
+	pixel_x = -28
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/hidden,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bu" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 8
+	},
+/obj/machinery/power/apc/standard/apc{
+	dir = 8;
+	name = "west bump";
+	pixel_x = -24
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/hidden,
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost Common Room West";
+	dir = 4;
+	network = list("Engineering","SS13")
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bv" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 8
+	},
+/obj/machinery/computer/atmos_alert,
+/obj/machinery/atmospherics/mains_pipe/simple/hidden,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bw" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 8
+	},
+/obj/machinery/computer/station_alert,
+/obj/machinery/atmospherics/mains_pipe/simple/hidden,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bx" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 9
+	},
+/obj/structure/flora/pottedplant,
+/obj/machinery/atmospherics/mains_pipe/simple/hidden{
+	dir = 6
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bz" = (
+/obj/effect/decal/floor/coloured/yellow,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bA" = (
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bB" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bC" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bD" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bE" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 1
+	},
+/obj/machinery/light{
+	dir = 1;
+	on = 1
+	},
+/obj/machinery/atmospherics/mains_pipe/split/scrubbers/hidden,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bF" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bG" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bH" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bI" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 1
+	},
+/obj/machinery/atmospherics/mains_pipe/manifold/hidden,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bJ" = (
+/obj/effect/decal/floor/coloured/yellow,
+/obj/machinery/computer/shuttle_control/engineering,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bK" = (
+/obj/structure/stool/bed/chair,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bL" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bM" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bN" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 1
+	},
+/obj/machinery/light_switch{
+	pixel_y = 28
+	},
+/obj/machinery/atmospherics/mains_pipe/split/supply/hidden,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bO" = (
+/obj/effect/decal/floor/coloured/yellow,
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 4
+	},
+/obj/machinery/portable_atmospherics/canister/air,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bP" = (
+/obj/structure/stool/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bQ" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 1
+	},
+/obj/structure/closet/emergency,
+/obj/machinery/atmospherics/mains_pipe/simple/hidden{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bR" = (
+/obj/effect/decal/floor/coloured/yellow,
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	master_tag = "engineeringshuttle_outpost_airlock";
+	name = "interior access button";
+	pixel_x = -23;
+	pixel_y = -22;
+	req_one_access = list(10,13)
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden{
+	dir = 10
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bS" = (
+/obj/structure/table,
+/obj/item/book/manual/engineering_guide,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bT" = (
+/obj/structure/table,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bU" = (
+/obj/structure/table,
+/obj/item/paper_bin,
+/obj/item/pen,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bV" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 1
+	},
+/obj/structure/closet/fire_safety,
+/obj/structure/noticeboard{
+	pixel_y = 28
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/hidden{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bW" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bX" = (
+/obj/structure/table,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"bZ" = (
+/obj/structure/table,
+/obj/item/flashlight/lamp/green,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"ca" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 1
+	},
+/obj/structure/closet/radiation,
+/obj/machinery/atmospherics/mains_pipe/split/scrubbers/hidden,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"cb" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"cc" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 1
+	},
+/obj/machinery/vending/tool,
+/obj/machinery/atmospherics/mains_pipe/split/scrubbers/hidden{
+	dir = 1
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"cd" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 1
+	},
+/obj/machinery/atmospherics/mains_pipe/split/supply/hidden,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"ce" = (
+/obj/effect/decal/floor/coloured/yellow,
+/obj/machinery/sleep_console/right,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"cf" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 1
+	},
+/obj/machinery/atmospherics/mains_pipe/split/supply/hidden{
+	dir = 1
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"cg" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 6
+	},
+/obj/machinery/sleeper/right,
+/obj/machinery/vending/wallmed1{
+	pixel_x = 28
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"ch" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"ci" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 4
+	},
+/obj/structure/extinguisher_cabinet{
+	dir = 4;
+	pixel_x = 26
+	},
+/obj/structure/table,
+/obj/item/firstaid/regular,
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"cj" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 4
+	},
+/obj/machinery/air_alarm{
+	dir = 8;
+	name = "east bump";
+	pixel_x = 24
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"ck" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 4
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost Common Room East";
+	dir = 8;
+	network = list("Engineering","SS13")
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"cl" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 4
+	},
+/obj/machinery/fire_alarm{
+	dir = 4;
+	name = "east bump";
+	pixel_x = 24
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"cm" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 5
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/hidden{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"cn" = (
+/obj/machinery/door/airlock/external{
+	frequency = 1379;
+	id_tag = "engineeringshuttle_outpost_airlock_exterior";
+	name = "Engineering Outpost";
+	req_one_access = list(10,13)
+	},
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	master_tag = "engineeringshuttle_outpost_airlock";
+	name = "exterior access button";
+	pixel_x = 23;
+	pixel_y = -10;
+	req_one_access = list(10,13)
+	},
+/obj/effect/mapping_helper/airlock/lock,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/common_room)
+"co" = (
 /obj/machinery/embedded_controller/radio/airlock/docking_port{
 	id_tag = "engineeringshuttle_outpost_airlock";
 	pixel_x = 25;
@@ -13,93 +1069,792 @@
 	id_tag = "engineeringshuttle_outpost_airlock_sensor";
 	pixel_x = -25
 	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/common_room)
+"cp" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1;
 	frequency = 1379;
 	id_tag = "engineeringshuttle_outpost_airlock_pump"
 	},
-/obj/machinery/light/small{
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/common_room)
+"cq" = (
+/obj/machinery/door/airlock/external{
+	frequency = 1379;
+	id_tag = "engineeringshuttle_outpost_airlock_interior";
+	name = "Engineering Outpost";
+	req_one_access = list(10,13)
+	},
+/obj/effect/mapping_helper/airlock/lock,
+/obj/machinery/atmospherics/pipe/simple/visible,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/common_room)
+"cr" = (
+/obj/machinery/light{
 	dir = 8
 	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"aR" = (
-/turf/closed/rock,
-/area/external/abandoned/bananium_shuttle)
-"br" = (
-/obj/structure/disposalpipe/segment,
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation)
-"by" = (
-/obj/machinery/atmospherics/trinary/filter{
-	dir = 1;
-	filter_type = 1;
-	icon_state = "intact_on";
-	name = "Gas Filter (Nitrogen)";
-	on = 1
+/obj/machinery/vending/cola,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cs" = (
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"ct" = (
+/obj/structure/reagent_dispenser/water_cooler,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cu" = (
+/obj/structure/table,
+/obj/machinery/microwave{
+	pixel_x = -3;
+	pixel_y = 6
 	},
+/obj/machinery/fire_alarm{
+	name = "north bump";
+	pixel_y = 24
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cv" = (
+/obj/structure/table,
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost Break Room";
+	network = list("Engineering","SS13")
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cw" = (
+/obj/structure/stool/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cx" = (
+/obj/machinery/atmospherics/mains_pipe/simple/hidden{
+	dir = 5
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cy" = (
+/obj/machinery/atmospherics/mains_pipe/simple/hidden,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cz" = (
+/obj/structure/table,
+/obj/item/fancy/donut_box,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cA" = (
+/obj/structure/stool/bed/chair,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cB" = (
+/obj/machinery/atmospherics/mains_pipe/split/supply/hidden{
+	dir = 1
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cC" = (
 /obj/machinery/air_alarm{
-	dir = 4;
-	name = "west bump";
-	pixel_x = -24
+	name = "north bump";
+	pixel_y = 24
 	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"bY" = (
-/obj/machinery/atmospherics/pipe/simple/visible/scrubbers,
-/obj/machinery/meter,
-/obj/structure/cable/yellow{
+/obj/machinery/atmospherics/unary/vent_pump/on,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cD" = (
+/obj/structure/table,
+/obj/item/dice,
+/obj/item/dice/d20,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cE" = (
+/obj/machinery/atmospherics/mains_pipe/simple/hidden{
+	dir = 4
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cF" = (
+/obj/machinery/vending/snack,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cH" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cI" = (
+/obj/machinery/vending/coffee,
+/obj/machinery/computer/security/telescreen/entertainment{
+	pixel_y = 32
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cJ" = (
+/obj/machinery/atmospherics/mains_pipe/manifold/hidden,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cK" = (
+/obj/machinery/light_switch{
+	pixel_x = 27
+	},
+/obj/structure/flora/pottedplant,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cL" = (
+/obj/machinery/power/apc/standard/apc{
+	dir = 4;
+	name = "east bump";
+	pixel_x = 24
+	},
+/obj/structure/cable,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cM" = (
+/obj/machinery/atmospherics/mains_pipe/split/scrubbers/hidden{
+	dir = 1
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cN" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/break_room)
+"cO" = (
+/obj/machinery/door/airlock/glass{
+	name = "Break Room"
+	},
+/obj/machinery/door/firedoor/border_only{
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "firelock west"
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/hidden{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"cG" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
+/turf/open/floor/tiled/cafeteria,
+/area/external/engineering_outpost/common_room)
+"cP" = (
+/obj/structure/sink{
+	dir = 8;
+	pixel_x = -12;
+	pixel_y = 2
 	},
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
+/obj/structure/mirror{
+	pixel_x = -28
 	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
+/turf/open/floor/tiled/freezer,
+/area/external/engineering_outpost/break_room)
+"cQ" = (
+/turf/open/floor/tiled/freezer,
+/area/external/engineering_outpost/break_room)
+"cR" = (
+/obj/structure/toilet{
+	dir = 4
+	},
+/turf/open/floor/tiled/freezer,
+/area/external/engineering_outpost/break_room)
+"cS" = (
+/obj/machinery/atmospherics/mains_pipe/split/scrubbers/hidden{
+	dir = 4
+	},
+/turf/open/floor/tiled/freezer,
+/area/external/engineering_outpost/break_room)
+"cT" = (
+/obj/machinery/atmospherics/mains_pipe/split/supply/hidden{
+	dir = 4
+	},
+/turf/open/floor/tiled/freezer,
+/area/external/engineering_outpost/break_room)
+"cU" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/machinery/atmospherics/mains_pipe/cap/hidden,
+/turf/open/floor/tiled/freezer,
+/area/external/engineering_outpost/break_room)
+"cV" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
+	},
+/turf/open/floor/tiled/freezer,
+/area/external/engineering_outpost/break_room)
+"cW" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/open/floor/tiled/freezer,
+/area/external/engineering_outpost/break_room)
+"cX" = (
+/obj/machinery/shower{
+	dir = 8
+	},
+/obj/item/soap/nanotrasen,
+/turf/open/floor/tiled/freezer,
+/area/external/engineering_outpost/break_room)
+"cY" = (
+/obj/machinery/door/airlock{
+	name = "Restroom"
+	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 2;
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "firelock north"
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/hidden,
+/turf/open/floor/tiled/freezer,
+/area/external/engineering_outpost/break_room)
+"cZ" = (
+/obj/structure/closet/secure/personal/standard,
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/turf/open/floor/linoleum,
+/area/external/engineering_outpost/break_room)
+"da" = (
+/turf/open/floor/linoleum,
+/area/external/engineering_outpost/break_room)
+"db" = (
+/obj/structure/stool/bed,
+/obj/item/bedsheet/yellow,
+/turf/open/floor/linoleum,
+/area/external/engineering_outpost/break_room)
+"dc" = (
+/obj/machinery/atmospherics/mains_pipe/split/supply/hidden{
+	dir = 8
+	},
+/turf/open/floor/linoleum,
+/area/external/engineering_outpost/break_room)
+"dd" = (
+/obj/machinery/atmospherics/mains_pipe/split/scrubbers/hidden{
+	dir = 4
+	},
+/turf/open/floor/linoleum,
+/area/external/engineering_outpost/break_room)
+"de" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/structure/table/woodentable,
+/obj/item/flashlight/lamp,
+/obj/item/book/manual/engineering_construction,
+/obj/machinery/atmospherics/mains_pipe/cap/hidden,
+/turf/open/floor/linoleum,
+/area/external/engineering_outpost/break_room)
+"df" = (
+/obj/structure/closet/wardrobe/engineering,
+/turf/open/floor/linoleum,
+/area/external/engineering_outpost/break_room)
 "dg" = (
 /turf/space,
 /area/shuttle/engineering/outpost)
-"dj" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
+"dh" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
 	},
+/turf/open/floor/linoleum,
+/area/external/engineering_outpost/break_room)
+"di" = (
+/obj/machinery/door/airlock{
+	name = "Bunks"
+	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 2;
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "firelock north"
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/hidden,
+/turf/open/floor/linoleum,
+/area/external/engineering_outpost/break_room)
+"dk" = (
+/turf/closed/wall/reinforced,
+/area/external/engineering_outpost/break_room)
+"dl" = (
+/turf/closed/wall/reinforced,
+/area/external/engineering_outpost/power)
+"dm" = (
+/obj/machinery/door/firedoor/border_only{
+	dir = 2;
+	name = "engineering emergency shutter"
+	},
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"dn" = (
+/obj/machinery/door/firedoor/border_only{
+	dir = 2;
+	name = "engineering emergency shutter"
+	},
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/break_room)
+"do" = (
 /turf/closed/wall/steel,
-/area/external/djstation)
-"dp" = (
-/obj/structure/stool/bed/chair,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"eb" = (
+/area/external/engineering_outpost/break_room)
+"dq" = (
+/turf/closed/wall/steel,
+/area/external/engineering_outpost/power)
+"ds" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow,
+/turf/open/floor/plating/metal/airless,
+/area/external/engineering_outpost/solars)
+"dt" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-4"
 	},
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
 /turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"ef" = (
-/turf/open/floor{
-	icon_state = "bar"
+/area/external/engineering_outpost/solars)
+"du" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
 	},
-/area/external/djstation)
-"en" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/sign/securearea{
-	desc = "A warning sign which reads 'HIGH VOLTAGE'";
-	icon_state = "shock";
-	name = "HIGH VOLTAGE"
+/turf/open/floor/plating/metal/airless,
+/area/external/engineering_outpost/solars)
+"dv" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
 	},
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/engineering_outpost/solars)
+"dw" = (
+/turf/closed/wall/reinforced,
+/area/external/engineering_outpost/common_room)
+"dx" = (
 /turf/closed/wall/steel,
-/area/external/djstation)
+/area/external/engineering_outpost/common_room)
+"dy" = (
+/obj/structure/sign/vacuum,
+/turf/closed/wall/reinforced,
+/area/external/engineering_outpost/power)
+"dz" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/engineering_outpost/solars)
+"dA" = (
+/obj/machinery/door/firedoor/border_only{
+	dir = 2;
+	name = "engineering emergency shutter"
+	},
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/common_room)
+"dB" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/engineering_outpost/solars)
+"dC" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/engineering_outpost/solars)
+"dD" = (
+/obj/machinery/power/tracker,
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/engineering_outpost/solars)
+"dE" = (
+/obj/structure/sign/electricshock,
+/turf/closed/wall/steel,
+/area/external/engineering_outpost/power)
+"dF" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/engineering_outpost/solars)
+"dG" = (
+/obj/structure/sign/vacuum,
+/turf/closed/wall/reinforced,
+/area/external/engineering_outpost/common_room)
+"dH" = (
+/obj/machinery/door/firedoor/border_only{
+	dir = 2;
+	name = "engineering emergency shutter"
+	},
+/obj/effect/window_spawner/reinforced,
+/obj/machinery/atmospherics/pipe/simple/visible/scrubbers,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/power)
+"dI" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/engineering_outpost/solars)
+"dJ" = (
+/obj/machinery/door/firedoor/border_only{
+	dir = 2;
+	name = "engineering emergency shutter"
+	},
+/obj/effect/window_spawner/reinforced,
+/obj/machinery/atmospherics/pipe/simple/visible/supply,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/storage)
+"dK" = (
+/turf/closed/wall/steel,
+/area/external/engineering_outpost/storage)
+"dL" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/engineering_outpost/construction)
+"dM" = (
+/turf/closed/wall/reinforced,
+/area/external/engineering_outpost/construction)
+"dN" = (
+/obj/effect/decal/floor/coloured/yellow{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/structure/sign/greencross{
+	pixel_x = 32
+	},
+/turf/open/floor/tiled/grey,
+/area/external/engineering_outpost/common_room)
+"dO" = (
+/obj/machinery/door/airlock/engineering,
+/obj/effect/mapping_helper/airlock/access/engineering/atmos,
+/obj/effect/mapping_helper/airlock/autoname,
+/obj/machinery/door/firedoor/border_only{
+	dir = 8;
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "firelock east"
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/visible{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/common_room)
+"dP" = (
+/obj/machinery/door/airlock/external{
+	frequency = 1379;
+	id_tag = "engineering_outpost_construction_airlock_exterior";
+	name = "Engineering Outpost Construction Airlock";
+	req_one_access = list(10,13)
+	},
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	master_tag = "engineering_outpost_construction_airlock";
+	name = "exterior access button";
+	pixel_x = -23;
+	pixel_y = -10;
+	req_one_access = list(10,13)
+	},
+/obj/effect/mapping_helper/airlock/lock,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"dQ" = (
+/obj/machinery/airlock_sensor{
+	id_tag = "engineering_outpost_construction_airlock_sensor";
+	pixel_x = -25
+	},
+/obj/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 1;
+	frequency = 1379;
+	id_tag = "engineering_outpost_construction_airlock_pump"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"dR" = (
+/obj/machinery/embedded_controller/radio/airlock/airlock_controller{
+	id_tag = "engineering_outpost_construction_airlock";
+	pixel_x = -25;
+	req_one_access = list(10,13);
+	tag_airpump = "engineering_outpost_construction_airlock_pump";
+	tag_chamber_sensor = "engineering_outpost_construction_airlock_sensor";
+	tag_exterior_door = "engineering_outpost_construction_airlock_exterior";
+	tag_interior_door = "engineering_outpost_construction_airlock_interior"
+	},
+/obj/machinery/atmospherics/pipe/manifold/visible{
+	dir = 8
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"dS" = (
+/obj/machinery/door/airlock/external{
+	frequency = 1379;
+	id_tag = "engineering_outpost_construction_airlock_interior";
+	name = "Engineering Outpost Construction Airlock";
+	req_one_access = list(10,13)
+	},
+/obj/effect/mapping_helper/airlock/lock,
+/obj/machinery/atmospherics/pipe/simple/visible,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"dT" = (
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	master_tag = "engineering_outpost_construction_airlock";
+	name = "interior access button";
+	pixel_x = -23;
+	pixel_y = -22;
+	req_one_access = list(10,13)
+	},
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 6
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"dU" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"dV" = (
+/obj/machinery/mech_bay_recharge_port,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"dW" = (
+/obj/structure/extinguisher_cabinet{
+	dir = 8;
+	pixel_x = -26
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"dX" = (
+/obj/machinery/light_switch{
+	pixel_x = -27
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"dY" = (
+/obj/machinery/power/apc/standard/apc{
+	dir = 8;
+	name = "west bump";
+	pixel_x = -24
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"dZ" = (
+/obj/machinery/atmospherics/mains_pipe/simple/visible{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ea" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/structure/rack,
+/obj/item/toolbox/mechanical,
+/obj/item/clothing/head/welding{
+	pixel_x = -3;
+	pixel_y = 5
+	},
+/obj/item/stack/cable_coil{
+	pixel_x = 3;
+	pixel_y = -7
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ec" = (
+/obj/structure/rack,
+/obj/item/airlock_electronics,
+/obj/item/airlock_electronics,
+/obj/item/airlock_electronics,
+/obj/item/airlock_electronics,
+/obj/item/airlock_electronics,
+/obj/item/airlock_electronics,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ed" = (
+/obj/structure/rack,
+/obj/item/module/power_control,
+/obj/item/module/power_control,
+/obj/item/module/power_control,
+/obj/item/module/power_control,
+/obj/item/module/power_control,
+/obj/item/module/power_control,
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost Construction Wing North";
+	dir = 4;
+	network = list("Engineering","SS13")
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ee" = (
+/obj/structure/rack,
+/obj/item/stack/sheet/steel{
+	amount = 50
+	},
+/obj/item/stack/sheet/steel{
+	amount = 50
+	},
+/obj/item/stack/sheet/steel{
+	amount = 50
+	},
+/obj/item/stack/sheet/steel{
+	amount = 50
+	},
+/obj/item/stack/sheet/steel{
+	amount = 50
+	},
+/obj/item/stack/sheet/glass{
+	amount = 50
+	},
+/obj/item/stack/sheet/glass{
+	amount = 50
+	},
+/obj/item/stack/sheet/glass{
+	amount = 50
+	},
+/obj/item/stack/sheet/glass{
+	amount = 50
+	},
+/obj/item/stack/sheet/glass{
+	amount = 50
+	},
+/obj/item/stack/sheet/wood{
+	amount = 30
+	},
+/obj/item/stack/sheet/wood{
+	amount = 30
+	},
+/obj/item/stack/sheet/wood{
+	amount = 30
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eg" = (
+/obj/structure/table,
+/obj/item/clothing/suit/space/rig,
+/obj/item/clothing/head/helmet/space/rig,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eh" = (
+/obj/machinery/light{
+	dir = 1;
+	on = 1
+	},
+/obj/structure/dispenser/oxygen,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ei" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost Drone Fabrication";
+	dir = 1;
+	network = list("Engineering","SS13")
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ej" = (
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ek" = (
+/obj/machinery/autolathe,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"el" = (
+/obj/machinery/door/firedoor/border_only{
+	dir = 2;
+	name = "engineering emergency shutter"
+	},
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"em" = (
+/obj/structure/sign/vacuum{
+	pixel_x = 32
+	},
+/obj/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 1;
+	frequency = 1379;
+	id_tag = "engineering_outpost_construction_airlock_pump"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eo" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 10
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ep" = (
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eq" = (
+/obj/machinery/mech_bay_recharge_floor,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"er" = (
+/obj/machinery/atmospherics/mains_pipe/simple/visible{
+	dir = 5
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
 "es" = (
 /obj/item/shard,
 /obj/structure/stool/bed/chair{
@@ -107,139 +1862,440 @@
 	},
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"eU" = (
-/turf/open/floor/plating/asteroid/airless,
-/area/external/abandoned/bananium_shuttle)
-"fa" = (
-/obj/structure/sink{
-	dir = 8;
-	pixel_x = -12;
-	pixel_y = 2
-	},
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/tiled/freezer,
-/area/external/djstation)
-"fe" = (
-/obj/machinery/atmospherics/pipe/simple/visible/supply,
-/obj/machinery/meter,
+"et" = (
+/obj/machinery/atmospherics/mains_pipe/simple/visible,
 /turf/open/floor/plating/metal,
-/area/external/djstation)
-"fn" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/visible/supply,
-/obj/machinery/light/small,
-/obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
+/area/external/engineering_outpost/construction)
+"eu" = (
+/obj/machinery/atmospherics/mains_pipe/manifold/visible{
 	dir = 4
 	},
 /turf/open/floor/plating/metal,
-/area/external/djstation)
-"fI" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
+/area/external/engineering_outpost/construction)
+"ev" = (
+/obj/machinery/atmospherics/mains_pipe/split/supply/visible{
+	dir = 4
 	},
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ew" = (
+/obj/machinery/atmospherics/mains_pipe/split/scrubbers/visible{
+	dir = 4
 	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"fK" = (
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ex" = (
+/obj/machinery/door/airlock/engineering,
+/obj/effect/mapping_helper/airlock/access/engineering/atmos,
+/obj/effect/mapping_helper/airlock/autoname,
 /obj/machinery/door/firedoor/border_only{
 	dir = 2;
-	name = "Engineering Emergency Shutter"
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "firelock north"
 	},
-/obj/effect/window_spawner/reinforced,
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
+/obj/machinery/atmospherics/mains_pipe/simple/visible,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ey" = (
+/obj/machinery/atmospherics/mains_pipe/split/supply/visible{
+	dir = 8
 	},
 /turf/open/floor/plating/metal,
-/area/external/djstation)
-"ge" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
+/area/external/engineering_outpost/construction)
+"ez" = (
+/obj/structure/rack,
+/obj/item/stack/sheet/steel{
+	amount = 50
 	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
+/obj/item/stack/sheet/steel{
+	amount = 50
 	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"gl" = (
-/obj/machinery/status_display{
-	layer = 4;
-	pixel_x = 32
+/obj/machinery/atmospherics/mains_pipe/cap/visible,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eA" = (
+/turf/closed/wall/steel,
+/area/external/engineering_outpost/construction)
+"eB" = (
+/obj/machinery/light,
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 4
 	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eC" = (
+/obj/machinery/computer/mech_bay_power_console,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eD" = (
+/obj/machinery/atmospherics/mains_pipe/simple/visible{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eE" = (
+/obj/machinery/atmospherics/pipe/simple/visible/supply{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eF" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 1
+	dir = 8
 	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"gy" = (
-/turf/closed/wall/shuttle/corner/exterior/white/ne,
-/area/external/abandoned/bananium_shuttle)
-"if" = (
-/obj/structure/window/reinforced{
-	dir = 1
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eG" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
 	},
-/obj/machinery/atmospherics/unary/portables_connector,
-/obj/machinery/portable_atmospherics/canister/air,
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"iI" = (
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eH" = (
+/obj/machinery/air_alarm{
+	name = "north bump";
+	pixel_y = 24
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eI" = (
+/obj/structure/rack,
+/obj/item/stack/sheet/glass{
+	amount = 50
+	},
+/obj/item/stack/sheet/plastic{
+	amount = 20
+	},
 /obj/machinery/light{
 	dir = 1;
 	on = 1
 	},
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eJ" = (
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 1
 	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
+/obj/machinery/portable_atmospherics/canister/air,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eK" = (
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 10
 	},
 /turf/open/floor/plating/metal,
-/area/external/djstation)
-"iP" = (
-/obj/structure/table,
-/obj/item/radio/intercom{
-	broadcasting = 1;
-	freerange = 1;
-	listening = 0;
-	name = "Pirate Radio Broadcast Channel"
+/area/external/engineering_outpost/construction)
+"eL" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1
 	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eM" = (
+/obj/machinery/atmospherics/pipe/simple/visible/supply,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eN" = (
+/obj/machinery/atmospherics/mains_pipe/split/supply/visible,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eO" = (
+/obj/machinery/recharge_station,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eP" = (
+/obj/machinery/air_alarm{
+	dir = 1;
+	name = "south bump";
+	pixel_y = -24
+	},
+/obj/machinery/computer/drone_control,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eQ" = (
+/obj/machinery/drone_fabricator,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eR" = (
+/obj/structure/reagent_dispenser/watertank,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eS" = (
+/obj/structure/reagent_dispenser/fueltank,
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost Construction Wing South";
+	dir = 8;
+	network = list("Engineering","SS13")
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eT" = (
+/obj/machinery/floodlight,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eU" = (
+/turf/open/floor/plating/asteroid/airless,
+/area/external/abandoned/bananium_shuttle)
+"eV" = (
+/obj/machinery/fire_alarm{
+	dir = 4;
+	name = "east bump";
+	pixel_x = 24
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eW" = (
+/obj/machinery/atmospherics/mains_pipe/split/scrubbers/visible,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eX" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/machinery/pipedispenser,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eY" = (
+/obj/machinery/driver_button{
+	id = "engineering_outpost_driver_3";
+	name = "Construction Driver #3";
+	pixel_x = 25
+	},
+/obj/structure/closet/crate,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"eZ" = (
+/obj/machinery/driver_button{
+	id = "engineering_outpost_driver_2";
+	name = "Construction Driver #2";
+	pixel_x = 25
+	},
+/obj/structure/closet/crate,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fb" = (
+/obj/machinery/driver_button{
+	id = "engineering_outpost_driver_1";
+	name = "Construction Driver #1";
+	pixel_x = 25
+	},
+/obj/structure/closet/crate,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fc" = (
+/obj/machinery/light,
+/obj/structure/table,
+/obj/item/toolbox/mechanical,
+/obj/item/stack/cable_coil,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fd" = (
+/obj/machinery/door/airlock/atmos{
+	name = "Engineering Outpost Air Supply"
+	},
+/obj/effect/mapping_helper/airlock/access/engineering/atmos,
+/obj/machinery/door/firedoor/border_only{
+	dir = 8;
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "firelock east"
+	},
+/obj/machinery/atmospherics/mains_pipe/simple/visible{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ff" = (
+/obj/machinery/mass_driver{
+	dir = 4;
+	id = "engineering_outpost_driver_3";
+	name = "construction driver #3"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/door/window/westleft{
+	name = "Construction Driver";
+	req_one_access = list(10,11,24)
+	},
+/obj/effect/decal/floor/industrial/warning/border{
+	dir = 8
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fg" = (
+/obj/machinery/mass_driver{
+	dir = 4;
+	id = "engineering_outpost_driver_2";
+	name = "construction driver #2"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/door/window/westleft{
+	name = "Construction Driver";
+	req_one_access = list(10,11,24)
+	},
+/obj/effect/decal/floor/industrial/warning/border{
+	dir = 8
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fh" = (
+/obj/machinery/mass_driver{
+	dir = 4;
+	id = "engineering_outpost_driver_1";
+	name = "construction driver #1"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/door/window/westleft{
+	name = "Construction Driver";
+	req_one_access = list(10,11,24)
+	},
+/obj/effect/decal/floor/industrial/warning/border{
+	dir = 8
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fi" = (
+/obj/machinery/atmospherics/mains_pipe/split/scrubbers/visible{
+	dir = 1
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fj" = (
+/obj/machinery/air_alarm{
+	name = "north bump";
+	pixel_y = 24
+	},
+/obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
+	dir = 6
+	},
+/obj/machinery/meter,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fk" = (
+/obj/effect/decal/floor/industrial/warning/border{
+	dir = 4
+	},
+/obj/structure/sign/vacuum{
+	pixel_y = 32
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fl" = (
+/obj/machinery/atmospherics/mains_pipe/split/supply/visible{
+	dir = 1
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fm" = (
+/obj/machinery/atmospherics/trinary/filter{
+	dir = 4;
+	filter_type = 1;
+	icon_state = "intact_on";
+	name = "Gas Filter (Nitrogen)";
+	on = 1;
+	target_pressure = 4500
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fo" = (
+/obj/machinery/door/poddoor{
+	id = "engineering_outpost_driver_3";
+	name = "Construction Driver Door"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fp" = (
+/obj/machinery/door/poddoor{
+	id = "engineering_outpost_driver_2";
+	name = "Construction Driver Door"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fq" = (
+/obj/machinery/door/poddoor{
+	id = "engineering_outpost_driver_1";
+	name = "Construction Driver Door"
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fr" = (
+/obj/machinery/atmospherics/trinary/filter{
+	dir = 4;
+	filter_type = 0;
+	icon_state = "intact_on";
+	name = "Gas Filter (Oxygen)";
+	on = 1;
+	target_pressure = 4500
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fs" = (
+/obj/machinery/light/small,
+/obj/machinery/atmospherics/mains_pipe/simple/visible{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"ft" = (
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 8
+	},
+/obj/machinery/portable_atmospherics/canister,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fu" = (
+/obj/machinery/atmospherics/pipe/simple/visible/supply{
+	dir = 6
+	},
+/obj/machinery/meter,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fv" = (
+/obj/machinery/atmospherics/mains_pipe/cap/visible{
+	dir = 8
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost Air Supply";
+	dir = 1;
+	network = list("Engineering","SS13")
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fw" = (
+/obj/machinery/atmospherics/binary/pump/on{
+	dir = 8;
+	name = "Air to Distro";
+	target_pressure = 285
+	},
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fx" = (
+/obj/structure/closet/secure/engineering/atmos,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"fy" = (
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 8
+	},
+/obj/machinery/portable_atmospherics/canister/air,
+/turf/open/floor/plating/metal,
+/area/external/engineering_outpost/construction)
+"gy" = (
+/turf/closed/wall/shuttle/corner/exterior/white/ne,
+/area/external/abandoned/bananium_shuttle)
 "jc" = (
 /turf/closed/wall/shuttle/corner/exterior/white/sw,
 /area/external/abandoned/bananium_shuttle)
-"je" = (
-/obj/machinery/telecoms/relay/preset/ruskie,
-/obj/structure/cable{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"jf" = (
-/obj/structure/toilet{
-	dir = 4
-	},
-/turf/open/floor/tiled/freezer,
-/area/external/djstation)
-"ju" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"jD" = (
-/obj/structure/table,
-/obj/item/flashlight/lamp,
-/turf/open/floor/linoleum,
-/area/external/djstation)
 "jQ" = (
 /obj/structure/closet/crate,
 /obj/item/ore/bananium,
@@ -248,184 +2304,10 @@
 /obj/item/ore/bananium,
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"kb" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"ko" = (
-/turf/open/floor/linoleum,
-/area/external/djstation)
-"le" = (
-/obj/structure/closet,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 10
-	},
-/turf/open/floor/linoleum,
-/area/external/djstation)
-"lB" = (
-/obj/structure/grille,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"lS" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 1
-	},
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"mi" = (
-/obj/machinery/atmospherics/pipe/simple/visible/supply{
-	dir = 4
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/effect/window_spawner/reinforced,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"nd" = (
-/obj/structure/extinguisher_cabinet{
-	dir = 8;
-	pixel_x = -26
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"nl" = (
-/obj/machinery/light_switch{
-	pixel_y = 28
-	},
-/obj/structure/rack{
-	dir = 4
-	},
-/obj/item/clothing/under/soviet,
-/obj/item/clothing/head/ushanka,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/open/floor/linoleum,
-/area/external/djstation)
-"oB" = (
-/obj/machinery/atmospherics/unary/portables_connector,
-/obj/machinery/portable_atmospherics/canister/air,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"pn" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"pv" = (
-/obj/structure/rack,
-/obj/item/clothing/suit/space/syndicate,
-/obj/item/clothing/head/helmet/space/syndicate,
-/obj/item/clothing/mask/breath,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"pz" = (
-/obj/structure/computerframe{
-	anchored = TRUE
-	},
-/turf/open/floor/linoleum,
-/area/external/djstation)
-"pH" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 1
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"pW" = (
-/obj/machinery/vending/snack,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"pZ" = (
-/obj/machinery/vending/sovietsoda,
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"qc" = (
-/obj/structure/stool/bed/chair{
-	dir = 1
-	},
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"qu" = (
-/obj/structure/sign/securearea{
-	desc = "A warning sign which reads 'EXTERNAL AIRLOCK'";
-	icon_state = "space";
-	layer = 4;
-	name = "EXTERNAL AIRLOCK"
-	},
-/turf/closed/wall/steel,
-/area/external/djstation)
-"qw" = (
-/obj/machinery/autolathe,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
 "qF" = (
 /obj/item/pickaxe,
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"qL" = (
-/obj/machinery/door/airlock/external{
-	frequency = 1379;
-	id_tag = "engineeringshuttle_outpost_airlock_exterior";
-	name = "Ruskie DJ Station"
-	},
-/obj/machinery/access_button{
-	command = "cycle_exterior";
-	master_tag = "engineeringshuttle_outpost_airlock";
-	name = "exterior access button";
-	pixel_x = 23;
-	pixel_y = -10;
-	req_one_access = list(13)
-	},
-/obj/effect/mapping_helper/airlock/lock,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"qR" = (
-/obj/machinery/door/airlock/glass{
-	name = "Kitchen"
-	},
-/obj/machinery/door/firedoor/border_only{
-	icon = 'icons/obj/doors/emergency/fire2.dmi';
-	name = "Firelock West"
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"rG" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/turf/closed/wall/steel,
-/area/external/djstation)
 "rV" = (
 /obj/structure/shuttle/engine/propulsion{
 	dir = 8;
@@ -433,62 +2315,9 @@
 	},
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/external/abandoned/bananium_shuttle)
-"se" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
 "sv" = (
 /turf/closed/wall/shuttle/corner/exterior/white/se,
 /area/external/abandoned/bananium_shuttle)
-"sQ" = (
-/obj/machinery/atmospherics/pipe/simple/hidden,
-/obj/machinery/access_button{
-	command = "cycle_interior";
-	master_tag = "engineeringshuttle_outpost_airlock";
-	name = "interior access button";
-	pixel_x = -23;
-	pixel_y = -22;
-	req_one_access = list(13)
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"sR" = (
-/obj/structure/disposalpipe/trunk{
-	dir = 1
-	},
-/obj/structure/disposaloutlet,
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation)
-"tk" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 1
-	},
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"uL" = (
-/obj/machinery/power/solar_control{
-	name = "dj station solar control";
-	track = 2
-	},
-/obj/structure/cable/yellow,
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
 "uP" = (
 /obj/structure/shuttle/engine/propulsion{
 	dir = 8
@@ -499,162 +2328,21 @@
 /obj/structure/lattice,
 /turf/space,
 /area/space)
-"vs" = (
-/obj/structure/stool/bed/chair/office/light,
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"vM" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply,
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"wa" = (
-/obj/structure/rack,
-/obj/item/toolbox/mechanical{
-	pixel_x = -2;
-	pixel_y = -1
-	},
-/obj/item/multitool,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"wc" = (
-/obj/structure/stool/bed/chair/office/light{
-	dir = 4
-	},
-/turf/open/floor/linoleum,
-/area/external/djstation)
-"wZ" = (
-/obj/machinery/disposal,
-/obj/structure/disposalpipe/trunk,
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"xO" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"yw" = (
-/obj/structure/closet/emergency,
-/obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"zm" = (
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"zS" = (
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"Ai" = (
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/obj/machinery/power/smes{
-	input_attempt = 1;
-	input_level = 100000
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"AC" = (
-/obj/machinery/computer/shuttle_control/engineering,
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"AE" = (
-/obj/structure/stool/bed,
-/obj/item/bedsheet,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/open/floor/linoleum,
-/area/external/djstation)
-"Bc" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 1
-	},
-/turf/open/floor/linoleum,
-/area/external/djstation)
 "Bf" = (
 /turf/space,
 /area/space)
-"Bj" = (
-/obj/structure/table,
-/obj/item/paper/djstation{
-	info = "<B>Welcome new owner!</B><BR><BR>You have purchased the latest in listening equipment. The telecommunication setup we created is the best in listening to common and private radio fequencies. Here is a step by step guide to start listening in on those saucy radio channels:<br><ol><li>Equip yourself with a multi-tool</li><li>Use the multitool on each machine, that is the broadcaster, receiver and the relay.</li><li>Turn all the machines on, it has already been configured for you to listen on.</li></ol> Simple as that. Now to listen to the private channels, you'll have to configure the intercoms, located on the front desk. Here is a list of frequencies for you to listen on.<br><ul><li>145.7 - Common Channel</li><li>144.7 - Private AI Channel</li><li>135.9 - Security Channel</li><li>135.7 - Engineering Channel</li><li>135.5 - Medical Channel</li><li>135.3 - Command Channel</li><li>135.1 - Science Channel</li><li>134.7 - Supply Channel</li>"
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"Bo" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"BI" = (
-/obj/machinery/sleeper,
-/turf/open/floor/linoleum,
-/area/external/djstation)
-"BS" = (
-/obj/machinery/door/firedoor/border_only{
-	dir = 2;
-	name = "Engineering Emergency Shutter"
-	},
-/obj/effect/window_spawner/reinforced,
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"Cj" = (
-/obj/machinery/light_switch{
-	pixel_y = 28
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
 "CY" = (
 /obj/item/shard{
 	icon_state = "small"
 	},
 /turf/open/floor/plating/asteroid/airless,
 /area/external/abandoned/bananium_shuttle)
-"Di" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 1
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
 "Dw" = (
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"DC" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
 "DD" = (
 /turf/open/floor/plating/asteroid/airless,
 /area/space)
-"Ef" = (
-/obj/structure/stool/bed/chair{
-	dir = 4
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
 "Ex" = (
 /obj/structure/shuttle/engine/propulsion{
 	dir = 8;
@@ -666,106 +2354,9 @@
 /obj/machinery/door/unpowered/shuttle,
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"EV" = (
-/obj/structure/rack,
-/obj/item/stack/sheet/glass{
-	amount = 50;
-	pixel_x = 3;
-	pixel_y = 3
-	},
-/obj/item/stack/sheet/steel{
-	amount = 50
-	},
-/obj/item/box/lights/mixed,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"Fb" = (
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/obj/machinery/power/tracker,
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"Fk" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"FK" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/supply{
-	dir = 8
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"FX" = (
-/obj/machinery/door/airlock/maintenance,
-/obj/machinery/door/firedoor/border_only{
-	dir = 2;
-	icon = 'icons/obj/doors/emergency/fire2.dmi';
-	name = "Engineering Firelock North"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"GS" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
 "Ij" = (
 /turf/closed/wall/shuttle/corner/exterior/white/nw,
 /area/external/abandoned/bananium_shuttle)
-"Il" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"ID" = (
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"IF" = (
-/obj/structure/cable{
-	d2 = 4;
-	icon_state = "0-4"
-	},
-/obj/machinery/atmospherics/pipe/manifold/visible/scrubbers{
-	dir = 8
-	},
-/obj/machinery/power/apc/abandoned/apc{
-	name = "abandoned south bump";
-	pixel_y = -24
-	},
-/obj/structure/extinguisher_cabinet{
-	dir = 8;
-	pixel_x = -26
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"IX" = (
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
 "Jg" = (
 /obj/item/shard{
 	icon_state = "medium"
@@ -784,42 +2375,6 @@
 /obj/item/ore/bananium,
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"JK" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"Kg" = (
-/obj/machinery/power/terminal,
-/obj/structure/cable/yellow,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"Kl" = (
-/obj/structure/table,
-/obj/machinery/cell_charger,
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"KZ" = (
-/obj/machinery/atmospherics/pipe/simple/visible/scrubbers,
-/obj/machinery/meter,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
 "Lc" = (
 /obj/item/shard{
 	icon_state = "medium"
@@ -840,33 +2395,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/abandoned/bananium_shuttle)
-"MP" = (
-/turf/closed/wall/steel,
-/area/external/djstation)
-"MW" = (
-/obj/structure/stool/bed/chair,
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"OG" = (
-/obj/structure/table,
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"OH" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/closed/wall/steel,
-/area/external/djstation)
-"OL" = (
-/obj/structure/disposalpipe/segment,
-/turf/closed/wall/steel,
-/area/external/djstation)
-"OP" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/closed/wall/steel,
-/area/external/djstation)
 "OS" = (
 /obj/structure/closet/crate{
 	icon_state = "crateopen";
@@ -875,197 +2403,10 @@
 /obj/item/ore/bananium,
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"Pk" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
 "Pl" = (
 /obj/item/ore/bananium,
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"PC" = (
-/obj/machinery/shower{
-	dir = 8
-	},
-/turf/open/floor/tiled/freezer,
-/area/external/djstation)
-"PU" = (
-/obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
-	dir = 6
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/effect/window_spawner/reinforced,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"QP" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"Rh" = (
-/obj/structure/table,
-/obj/machinery/microwave{
-	pixel_y = 8
-	},
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"Rl" = (
-/obj/structure/table,
-/obj/item/radio/intercom{
-	freerange = 1;
-	name = "Pirate Radio Listening Channel"
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"Rw" = (
-/obj/machinery/light,
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"RF" = (
-/obj/machinery/atmospherics/unary/portables_connector,
-/obj/machinery/portable_atmospherics/canister,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"RW" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"Sb" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/closed/wall/steel,
-/area/external/djstation)
-"Sf" = (
-/obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
-	dir = 4
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/effect/window_spawner/reinforced,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"Sr" = (
-/obj/machinery/door/firedoor/border_only{
-	dir = 2;
-	name = "Engineering Emergency Shutter"
-	},
-/obj/effect/window_spawner/reinforced,
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"St" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"Sx" = (
-/obj/effect/random_spawner/grille,
-/turf/space,
-/area/space)
-"Sy" = (
-/obj/machinery/atmospherics/trinary/filter{
-	dir = 1;
-	filter_type = 0;
-	icon_state = "intact_on";
-	name = "Gas Filter (Oxygen)";
-	on = 1
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"SC" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"SD" = (
-/obj/machinery/door/firedoor/border_only{
-	dir = 2;
-	name = "Engineering Emergency Shutter"
-	},
-/obj/effect/window_spawner/reinforced,
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"SH" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/supply{
-	dir = 4
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"Tj" = (
-/obj/structure/table,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
-	},
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/djstation)
-"TB" = (
-/obj/structure/table,
-/obj/item/paper_bin{
-	pixel_x = 1;
-	pixel_y = 9
-	},
-/obj/item/pen,
-/turf/open/floor/linoleum,
-/area/external/djstation)
-"TF" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow,
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"Um" = (
-/obj/machinery/door/airlock/external{
-	frequency = 1379;
-	id_tag = "engineeringshuttle_outpost_airlock_interior";
-	name = "Ruskie DJ Station"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden,
-/obj/effect/mapping_helper/airlock/lock,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"Uz" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"UX" = (
-/obj/machinery/light/small,
-/turf/open/floor/linoleum,
-/area/external/djstation)
-"UZ" = (
-/obj/machinery/door/firedoor/border_only{
-	dir = 2;
-	name = "Engineering Emergency Shutter"
-	},
-/obj/effect/window_spawner/reinforced,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
 "Vn" = (
 /turf/closed/wall/shuttle{
 	icon_state = "swall12"
@@ -1080,100 +2421,9 @@
 	},
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/external/abandoned/bananium_shuttle)
-"VU" = (
-/obj/machinery/door/airlock{
-	name = "Restroom"
-	},
-/obj/machinery/door/firedoor/border_only{
-	dir = 1;
-	icon = 'icons/obj/doors/emergency/fire2.dmi';
-	name = "\improper Firelock South"
-	},
-/turf/open/floor/tiled/freezer,
-/area/external/djstation)
-"VX" = (
-/obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
-	dir = 10
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/effect/window_spawner/reinforced,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"VY" = (
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/machinery/space_heater,
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"WH" = (
-/obj/machinery/door/firedoor/border_only{
-	dir = 2;
-	name = "Engineering Emergency Shutter"
-	},
-/obj/effect/window_spawner/reinforced,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"WL" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 1
-	},
-/turf/open/floor/linoleum,
-/area/external/djstation)
-"Xw" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/air_alarm{
-	dir = 8;
-	name = "east bump";
-	pixel_x = 24
-	},
-/obj/machinery/newscaster{
-	dir = 1;
-	pixel_y = 31
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
 "XM" = (
 /turf/closed/rock,
 /area/space)
-"Yz" = (
-/obj/machinery/door/airlock/glass{
-	name = "Cabin"
-	},
-/obj/machinery/door/firedoor/border_only{
-	dir = 8;
-	icon = 'icons/obj/doors/emergency/fire2.dmi';
-	name = "Firelock East"
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/external/djstation)
-"YG" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/obj/structure/cable/yellow,
-/turf/open/floor/plating/metal/airless,
-/area/external/djstation/solars)
-"Zd" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/plating/metal,
-/area/external/djstation)
-"ZG" = (
-/obj/machinery/door/firedoor/border_only,
-/obj/effect/window_spawner/reinforced,
-/turf/open/floor/plating/metal,
-/area/external/djstation)
 
 (1,1,1) = {"
 Bf
@@ -5575,10 +6825,10 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
+vr
+vr
+vr
+vr
 Bf
 Bf
 Bf
@@ -5832,17 +7082,17 @@ Bf
 Bf
 Bf
 Bf
+vr
+Bf
+Bf
+vr
+vr
 Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+vr
+vr
 Bf
 Bf
 Bf
@@ -6082,24 +7332,24 @@ Bf
 Bf
 Bf
 Bf
+vr
+vr
+vr
+vr
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+vr
+vr
+vr
+vr
+vr
+dk
+dk
+dn
+dn
+dk
+dk
+vr
 Bf
 Bf
 Bf
@@ -6339,24 +7589,24 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+vr
+dl
+dl
+dm
+dm
+dm
+dl
+dl
+dk
+dk
+dk
+dk
+cu
+ct
+cs
+cr
+dk
+vr
 Bf
 Bf
 Bf
@@ -6594,27 +7844,27 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+vr
+vr
+vr
+dl
+ae
+ad
+ac
+ab
+aa
+dq
+cR
+cQ
+cP
+do
+cv
+cs
+cs
+cs
+dn
+vr
+vr
 Bf
 Bf
 Bf
@@ -6842,35 +8092,35 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+am
+am
+am
+am
+am
+am
+am
+am
+am
+am
+am
+vr
+dl
+ag
+ad
+ad
+af
+aa
+dq
+cU
+cT
+cS
+cY
+cy
+cx
+cs
+cw
+dn
+vr
 Bf
 Bf
 Bf
@@ -7099,34 +8349,34 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-MP
-ZG
-ZG
-ZG
-MP
+am
 Bf
 vr
+Bf
+vr
+vr
+vr
+Bf
+vr
+vr
+am
+vr
+dl
+aj
+ad
+ad
+ai
+ah
+dq
+cX
+cW
+cV
+do
+cC
+cB
+cA
+cz
+dn
 Bf
 Bf
 Bf
@@ -7356,36 +8606,36 @@ Bf
 Bf
 Bf
 Bf
+am
+vr
+du
+dt
+ds
+Bf
+du
+dt
+ds
+vr
+am
+vr
+dm
+ad
+ao
+an
+al
+ak
+dq
+do
+do
+do
+do
+cF
+cE
+cA
+cD
+dn
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-Bf
-MP
-Kl
-Rh
-wZ
-OL
-br
-br
-br
-sR
 Bf
 Bf
 Bf
@@ -7613,34 +8863,34 @@ Bf
 Bf
 Bf
 Bf
+am
+vr
+du
+dv
+ds
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-SC
-eb
-Pk
-IX
-TF
-lB
-Bf
-PU
-dp
-tk
-ef
-ZG
+du
+dv
+ds
 vr
 vr
+vr
+dm
+ad
+ap
+an
+al
+ad
+dq
+db
+da
+cZ
+do
+cI
+cE
+cs
+cH
+dn
 Bf
 Bf
 Bf
@@ -7870,35 +9120,35 @@ Bf
 Bf
 Bf
 Bf
+am
+vr
+du
+dv
+ds
+vr
+du
+dv
+ds
 Bf
+vr
+vr
+dm
+au
+at
+as
+ar
+aq
+dq
+de
+dd
+dc
+di
+cy
+cJ
+cs
+cs
+dn
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-SC
-Il
-cG
-fI
-TF
-lB
-Bf
-Sf
-MW
-ef
-qc
-MP
-MP
-MP
-MP
 Bf
 Bf
 Bf
@@ -8129,33 +9379,33 @@ Bf
 Bf
 Bf
 Bf
+du
+dv
+ds
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+du
+dv
+ds
 Bf
 Bf
 vr
-lB
-SC
-Il
-cG
-fI
-TF
-lB
+dl
+ax
+aw
+ad
+ai
+av
+dq
+db
+dh
+df
+do
+cN
+cM
+cL
+cK
+dk
 Bf
-Sf
-Tj
-lS
-ef
-VU
-fa
-jf
-ZG
 Bf
 Bf
 Bf
@@ -8381,38 +9631,38 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+am
+am
+am
 vr
 vr
-lB
-SC
-Il
-cG
-fI
-TF
-lB
+du
+dv
+ds
 Bf
-dj
-pW
-ef
-pZ
-MP
-MP
-PC
-ZG
+du
+dv
+ds
+vr
+vr
+vr
+dl
+aA
+az
+ad
+ai
+ay
+dq
+dx
+dx
+dx
+dx
+dx
+cO
+dx
+dx
+dw
+Bf
 Bf
 Bf
 Bf
@@ -8638,38 +9888,38 @@ Bf
 Bf
 Bf
 Bf
+am
 Bf
+vr
 Bf
+vr
+vr
+dz
+vr
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-lB
-lB
-lB
-lB
-MP
-UZ
-BS
-rG
-fK
-UZ
-MP
-MP
-dj
-mi
-qR
-ZG
-MP
-MP
-MP
-MP
+vr
+dz
+vr
+vr
+dl
+dl
+dy
+aC
+az
+ad
+ai
+aB
+dq
+bx
+bw
+bv
+bu
+bt
+bs
+bq
+bp
+dw
+vr
 Bf
 Bf
 Bf
@@ -8895,38 +10145,38 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-Pk
-Pk
-Pk
-Pk
-UZ
-RF
-bY
-by
-Sy
-KZ
-IF
-OP
-yw
-pH
-zm
-zm
-nd
-Ef
-AC
-ZG
+am
+vr
+dD
+dB
+dB
+dB
+dC
+dB
+dB
+dB
+dC
+dB
+dB
+aO
+aN
+aM
+aG
+aF
+ad
+aE
+aD
+dq
+bE
+bC
+bC
+bD
+bC
+bB
+bA
+bz
+dA
+vr
 Bf
 Bf
 Bf
@@ -9152,46 +10402,46 @@ Bf
 Bf
 Bf
 Bf
+am
+Bf
+vr
 Bf
 Bf
+vr
+dz
+vr
+vr
+vr
+dz
+vr
+vr
+dl
+dl
+dl
+aL
+aK
+aJ
+aI
+aH
+aP
+bI
+bG
+bG
+bH
+bG
+bF
+bA
+bz
+dA
+vr
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-ID
-kb
-kb
-kb
-WH
-oB
-FK
-SH
-SH
-fe
-fn
-en
-Uz
-vM
-Rl
-OG
-zm
-zm
-zm
-ZG
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+vr
+vr
+vr
+vr
+vr
+vr
+vr
 Bf
 Bf
 Bf
@@ -9409,46 +10659,46 @@ Bf
 Bf
 Bf
 Bf
+am
+am
+am
+vr
+Bf
+du
+dF
+ds
+vr
+du
+dF
+ds
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-Fb
-YG
-YG
-YG
-OH
-uL
-Bo
-Kg
-Ai
-Zd
-JK
-FX
-pn
-ju
-vs
-iP
-zm
-zm
-Rw
-ZG
-Bf
-Bf
+vr
+dl
+dq
+dq
+bo
+dq
+dq
+dE
+bN
+bM
+bM
+bL
+bA
+bA
+bK
+bJ
+dA
+vr
+vr
+vr
 dg
 dg
 dg
 dg
 dg
-Bf
+vr
 Bf
 Bf
 Bf
@@ -9669,43 +10919,43 @@ Bf
 Bf
 Bf
 Bf
+vr
+Bf
+du
+dF
+ds
+vr
+du
+dF
+ds
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-IX
-xO
-xO
-xO
-WH
-iI
-QP
-zS
-zS
-zS
-je
-MP
-Cj
-ju
-Rl
-Bj
-zm
-VY
-zm
-MP
-MP
-MP
+vr
+dl
+aV
+aU
+aT
+aS
+aQ
+dq
+bQ
+bA
+bP
+bP
+bP
+bA
+bA
+bO
+dw
+dw
+dw
+dw
 dg
 dg
 dg
 dg
 dg
-Bf
+vr
 Bf
 Bf
 Bf
@@ -9926,43 +11176,43 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-GS
-GS
-GS
-GS
-UZ
-wa
-DC
-qw
-EV
-zS
-pv
-MP
-Xw
-Di
-RW
-RW
-gl
-if
-sQ
-Um
 am
-qL
-dg
-dg
-dg
-dg
-dg
+vr
+du
+dF
+ds
 Bf
+du
+dF
+ds
+vr
+Bf
+vr
+dl
+aY
+aX
+aT
+aX
+aW
+dq
+bV
+bA
+bU
+bT
+bS
+bA
+bA
+bR
+cq
+cp
+co
+cn
+dg
+dg
+dg
+dg
+dg
+vr
 Bf
 Bf
 Bf
@@ -10183,43 +11433,43 @@ Bf
 Bf
 Bf
 Bf
+am
 Bf
+du
+dF
+ds
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-lB
-lB
-lB
-lB
-MP
-UZ
-SD
-Sb
-Sr
-UZ
-MP
-MP
-dj
-mi
-Yz
-ZG
-MP
-ZG
-ZG
-qu
-MP
-MP
+du
+dF
+ds
+vr
+vr
+vr
+dm
+ba
+aX
+aT
+aX
+aZ
+dq
+ca
+bC
+bZ
+bX
+bX
+bC
+bW
+bz
+dG
+dw
+dw
+dw
 dg
 dg
 dg
 dg
 dg
-Bf
+vr
 Bf
 Bf
 Bf
@@ -10440,43 +11690,43 @@ Bf
 Bf
 Bf
 Bf
+am
 Bf
+du
+dI
+ds
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+du
+dI
+ds
+vr
+am
+vr
+dm
+aX
+aX
+aT
+bc
+bb
+dH
+cc
+bA
+cb
+cb
+cb
+bA
+bA
+bz
+dA
+vr
 Bf
 vr
-vr
-vr
-lB
-SC
-se
-Fk
-ge
-TF
-lB
-Bf
-dj
-nl
-ko
-pz
-MP
-vr
-vr
-vr
-Bf
-Bf
 dg
 dg
 dg
 dg
 dg
-Bf
+vr
 Bf
 Bf
 Bf
@@ -10697,43 +11947,43 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+am
 Bf
 Bf
 vr
-lB
-SC
-se
-Fk
-ge
-TF
-lB
-Bf
-Sf
-le
-WL
-ko
-ZG
 vr
 Bf
 vr
 vr
 Bf
-dg
-dg
-dg
-dg
-dg
 Bf
+am
+vr
+dm
+aX
+aX
+be
+bd
+bd
+bn
+cd
+bM
+bM
+bL
+bA
+bA
+bA
+bz
+dA
+vr
+Bf
+vr
+dg
+dg
+dg
+dg
+dg
+vr
 Bf
 Bf
 Bf
@@ -10954,43 +12204,43 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+am
+am
+am
+am
+am
+am
+am
+am
+am
+am
+am
 vr
-lB
-SC
-se
-Fk
-ge
-TF
-lB
-Bf
-Sf
-ko
-ko
-UX
-ZG
-vr
-Bf
-Bf
-vr
+dl
+bi
+aX
+bh
+bg
+bf
+dJ
+cf
+bA
+bA
+bA
+bA
+bA
+bA
+ce
+dA
 vr
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+vr
+vr
+vr
+vr
+vr
+vr
+vr
 Bf
 Bf
 Bf
@@ -11218,34 +12468,34 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-SC
-St
-GS
-ID
-TF
-lB
-Bf
-VX
-AE
-Bc
-wc
-ZG
 vr
 vr
 vr
 vr
 vr
+dl
+bi
+bm
+bl
+bk
+bj
+dK
+cm
+ch
+cl
+ck
+cj
+ci
+dN
+cg
+dw
+vr
+vr
 vr
 Bf
 Bf
 Bf
+vr
 Bf
 Bf
 Bf
@@ -11475,34 +12725,34 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-Bf
-MP
-jD
-BI
-TB
-MP
+vr
+dl
+dm
+dm
+dm
+dl
+dq
+dK
+dK
+dK
+dK
+dK
+dO
+dx
+dx
+dx
+dx
+dx
+dx
+dx
+dw
+dw
+dM
+dM
+dL
 vr
 vr
 vr
-Bf
-Bf
-vr
-vr
-Bf
-Bf
 Bf
 Bf
 Bf
@@ -11732,35 +12982,35 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
 vr
+dl
+ek
+ej
+ei
+dq
+eh
+eg
+ee
+ed
+ec
+ea
+dZ
+dY
+dX
+dV
+dW
+dV
+dU
+dT
+dS
+dR
+dQ
+dP
+dL
 vr
 Bf
-MP
-ZG
-ZG
-ZG
-MP
 Bf
-vr
-vr
-vr
-vr
-vr
-vr
-Sx
-Sx
-vr
+Bf
 Bf
 Bf
 Bf
@@ -11990,35 +13240,35 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+dl
+ez
+ew
+ey
+ex
+et
+ev
+ew
+ev
+ev
+ev
+eu
+et
+er
+eq
+ej
+eq
+ej
+ep
+el
+eo
+em
+el
+dL
 vr
-vr
-Sx
-Sx
-vr
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -12247,35 +13497,35 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+dl
+eI
+eG
+ej
+eA
+eH
+eE
+eG
+eE
+eF
+eE
+ej
+ej
+eD
+eC
+ej
+eC
+ej
+eB
+eA
+dM
+dM
+dM
+dL
 vr
-vr
-Sx
-Sx
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -12504,35 +13754,35 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+dl
+eQ
+ej
+eP
+eA
+eO
+eE
+ej
+eE
+ej
+eE
+ej
+ej
+eN
+eM
+eM
+eM
+eL
+eK
+eJ
+dM
 vr
 vr
-Sx
+vr
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -12761,35 +14011,35 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+dl
+ej
+ej
+fc
+eA
+eO
+eE
+fb
+eE
+eZ
+eE
+eY
+eX
+eW
+eV
+ej
+ej
+eT
+eS
+eR
+dM
 vr
-Sx
+vr
+vr
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -13018,6 +14268,28 @@ Bf
 Bf
 Bf
 Bf
+dl
+dm
+el
+el
+dM
+dM
+fh
+eA
+fg
+eA
+ff
+eA
+eA
+fd
+dM
+el
+el
+el
+dM
+dM
+dM
+vr
 Bf
 Bf
 Bf
@@ -13025,28 +14297,6 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Sx
 Bf
 Bf
 Bf
@@ -13277,6 +14527,25 @@ Bf
 Bf
 Bf
 Bf
+vr
+vr
+vr
+dM
+fk
+eA
+fk
+eA
+fk
+eA
+fj
+fi
+dM
+vr
+vr
+vr
+vr
+vr
+vr
 Bf
 Bf
 Bf
@@ -13285,25 +14554,6 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Sx
-Sx
-Sx
 Bf
 Bf
 Bf
@@ -13536,6 +14786,17 @@ Bf
 Bf
 Bf
 Bf
+vr
+dM
+fq
+dM
+fp
+dM
+fo
+dM
+fm
+fl
+dM
 Bf
 Bf
 Bf
@@ -13548,17 +14809,6 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Sx
-Sx
 Bf
 Bf
 Bf
@@ -13793,6 +15043,18 @@ Bf
 Bf
 Bf
 Bf
+vr
+Bf
+Bf
+vr
+Bf
+vr
+Bf
+dM
+fr
+fl
+dM
+vr
 Bf
 Bf
 Bf
@@ -13803,18 +15065,6 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Sx
 Bf
 Bf
 Bf
@@ -14050,18 +15300,18 @@ Bf
 Bf
 Bf
 Bf
+vr
 Bf
 Bf
 Bf
 Bf
+vr
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+dM
+ft
+fs
+dM
+vr
 Bf
 Bf
 Bf
@@ -14314,12 +15564,12 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+dM
+fu
+fl
+dM
+vr
+vr
 Bf
 Bf
 Bf
@@ -14571,11 +15821,11 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+dM
+fw
+fv
+dM
+vr
 Bf
 Bf
 Bf
@@ -14828,11 +16078,11 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
-Bf
+dM
+fy
+fx
+dM
+vr
 Bf
 Bf
 Bf
@@ -15085,10 +16335,10 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
-Bf
+dM
+dM
+dM
+dM
 Bf
 Bf
 Bf
@@ -15343,9 +16593,9 @@ Bf
 Bf
 Bf
 Bf
-Bf
-Bf
-Bf
+vr
+vr
+vr
 Bf
 Bf
 Bf

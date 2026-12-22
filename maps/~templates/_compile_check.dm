@@ -12,5 +12,6 @@
 	#warn CHECK_MAP_TEMPLATES is enabled, this build is only for checking map templates.
 	// Every map template's .dmm file should be included here.
 	#include "ruins\derelict.dmm"
+	#include "ruins\dj_station.dmm"
 	#include "ruins\white_ship.dmm"
 #endif

@@ -42,7 +42,7 @@
 	name = "circuit board (power monitoring computer)"
 	build_path = /obj/machinery/power/monitor
 
-// Added engineering shuttle to make use of the 'Ruskie DJ Station'. -Frenjo
+// Added engineering shuttle to make use of the engineering outpost. -Frenjo
 /obj/item/circuitboard/engineering_shuttle
 	name = "circuit board (engineering shuttle control console)"
 	build_path = /obj/machinery/computer/shuttle_control/engineering
