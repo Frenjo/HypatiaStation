@@ -145,6 +145,9 @@
 			to_chat(user, SPAN_NOTICE("The pages of [title] have been cut out!"))
 			return
 	if(src.dat)
+		if(!user.can_read())
+			to_chat(user, SPAN_WARNING("[title] is full of unintelligible symbols!"))
+			return
 		SHOW_BROWSER(user, "<TT><I>Penned by [author].</I></TT> <BR>" + "[dat]", "window=book")
 		user.visible_message("[user] opens a book titled \"[src.title]\" and begins reading intently.")
 		onclose(user, "book")
@@ -176,6 +179,8 @@
 		return TRUE
 
 	if(istype(I, /obj/item/pen))
+		if(!user.can_write())
+			return TRUE
 		if(unique)
 			to_chat(user, "These pages don't seem to take the ink well. Looks like you can't modify it.")
 			return TRUE

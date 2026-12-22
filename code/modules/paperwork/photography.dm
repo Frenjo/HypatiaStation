@@ -34,6 +34,8 @@
 
 /obj/item/photo/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/pen) || istype(I, /obj/item/toy/crayon))
+		if(!user.can_write())
+			return TRUE
 		var/txt = sanitize(input(user, "What would you like to write on the back?", "Photo Writing", null) as text)
 		txt = copytext(txt, 1, 128)
 		if(loc == user && user.stat == CONSCIOUS)
@@ -55,7 +57,7 @@
 	SHOW_BROWSER(user, "<html><head><title>[name]</title></head>" \
 		+ "<body style='overflow:hidden'>" \
 		+ "<div> <img src='tmp_photo.png' width = '180'" \
-		+ "[scribble ? "<div> Written on the back:<br><i>[scribble]</i>" : null]"\
+		+ "[scribble ? "<div> Written on the back:<br><i>[user.can_read() ? scribble : stars(scribble)]</i>" : null]"\
 		+ "</body></html>", "window=book;size=200x[scribble ? 400 : 200]")
 	onclose(user, "[name]")
 	return
@@ -64,6 +66,8 @@
 	set category = null
 	set name = "Rename Photo"
 
+	if(!usr.can_write())
+		return
 	var/n_name = copytext(sanitize(input(usr, "What would you like to label the photo?", "Photo Labelling", null) as text), 1, MAX_NAME_LEN)
 	//loc.loc check is for making possible renaming photos in clipboards
 	if(((loc == usr || (loc.loc && loc.loc == usr)) && usr.stat == CONSCIOUS))

@@ -148,3 +148,21 @@
 // Monkeys can use anything while the monkey game mode is running.
 /mob/living/carbon/primitive/is_advanced_tool_user()
 	return ..() || IS_GAME_MODE(/datum/game_mode/monkey)
+
+/*
+ * Literate
+ */
+// Returns TRUE if we can read.
+/mob/proc/can_read()
+	return has_trait(/decl/trait/literate)
+
+// Monkeys can read anything while the monkey game mode is running.
+/mob/living/carbon/primitive/can_read()
+	return ..() || IS_GAME_MODE(/datum/game_mode/monkey)
+
+// Returns TRUE if we can write, and tells us if we can't.
+/mob/proc/can_write()
+	if(can_read())
+		return TRUE
+	to_chat(src, SPAN_WARNING("You don't know how to write!"))
+	return FALSE

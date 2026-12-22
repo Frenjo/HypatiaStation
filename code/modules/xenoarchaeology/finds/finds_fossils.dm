@@ -81,6 +81,8 @@
 		return TRUE
 
 	if(istype(I, /obj/item/pen) && bstate)
+		if(!user.can_write())
+			return TRUE
 		var/new_plaque = input(user, "What would you like to write on the plaque:", "Skeleton plaque", html_decode(plaque_contents)) as null | text
 		if(isnull(new_plaque) || GC_DESTROYED(src))
 			return TRUE

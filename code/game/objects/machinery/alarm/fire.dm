@@ -206,7 +206,7 @@
 	var/area/A = loc
 	var/d1
 	var/d2
-	if(ishuman(user) || issilicon(user))
+	if(user.can_read())
 		A = A.loc
 		if(A.fire_alarm)
 			d1 = "<A href='byond://?src=\ref[src];reset=1'>Reset - Lockdown</A>"

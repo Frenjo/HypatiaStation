@@ -698,8 +698,7 @@
 	to_world("derp")*/
 
 /obj/item/newspaper/attack_self(mob/user)
-	if(ishuman(user))
-		var/mob/living/carbon/human/human_user = user
+	if(user.can_read())
 		var/dat
 		pages = 0
 		switch(screen)
@@ -771,10 +770,10 @@
 				dat += "I'm sorry to break your immersion. This shit's bugged. Report this bug to Agouri, polyxenitopalidou@gmail.com"
 
 		dat += "<BR><HR><div align='center'>[curr_page+1]</div>"
-		SHOW_BROWSER(human_user, dat, "window=newspaper_main;size=300x400")
-		onclose(human_user, "newspaper_main")
+		SHOW_BROWSER(user, dat, "window=newspaper_main;size=300x400")
+		onclose(user, "newspaper_main")
 	else
-		to_chat(user, "The paper is full of intelligible symbols!")
+		to_chat(user, "The paper is full of unintelligible symbols!")
 
 /obj/item/newspaper/Topic(href, href_list)
 	var/mob/living/U = usr
@@ -809,6 +808,8 @@
 /obj/item/newspaper/attack_by(obj/item/I, mob/user)
 	if(!istype(I, /obj/item/pen))
 		return ..()
+	if(!user.can_write())
+		return TRUE
 
 	if(scribble_page == curr_page)
 		to_chat(user, SPAN_INFO("There's already a scribble in this page... You wouldn't want to make things too cluttered, would you?"))

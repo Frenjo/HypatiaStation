@@ -29,7 +29,8 @@
 	if(!istype(I, /obj/item/pen) && !istype(I, /obj/item/flashlight/pen))
 		return FALSE
 
-	ask_for_label(I, user)
+	if(user.can_write())
+		ask_for_label(I, user)
 	return TRUE
 
 /datum/component/renameable/proc/ask_for_label(obj/item/pen, mob/user)

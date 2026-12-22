@@ -132,13 +132,7 @@
 
 	else if(topic.has("read"))
 		var/obj/item/paper/P = topic.get_and_locate("read")
-		if(isnotnull(P))
-			if(!(ishuman(user) || isghost(user) || issilicon(user)))
-				SHOW_BROWSER(user, "<HTML><HEAD><TITLE>[P.name]</TITLE></HEAD><BODY>[stars(P.info)][P.stamps]</BODY></HTML>", "window=[P.name]")
-				onclose(user, "[P.name]")
-			else
-				SHOW_BROWSER(user, "<HTML><HEAD><TITLE>[P.name]</TITLE></HEAD><BODY>[P.info][P.stamps]</BODY></HTML>", "window=[P.name]")
-				onclose(user, "[P.name]")
+		P?.show_text(user)
 
 	else if(topic.has("look"))
 		var/obj/item/photo/P = topic.get_and_locate("look")

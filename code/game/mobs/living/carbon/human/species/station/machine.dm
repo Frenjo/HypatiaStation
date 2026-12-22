@@ -8,7 +8,7 @@
 		/decl/unarmed_attack/punch/strong
 	)
 
-	traits = list(/decl/trait/advanced_tool_user, /decl/trait/no_uniform_needed)
+	traits = list(/decl/trait/advanced_tool_user, /decl/trait/literate, /decl/trait/no_uniform_needed)
 
 	eyes = "blank_eyes"
 	brute_mod = 0.5

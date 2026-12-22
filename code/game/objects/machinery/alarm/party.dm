@@ -30,7 +30,7 @@
 		//A = A.master
 	var/d1
 	var/d2
-	if(ishuman(user) || issilicon(user))
+	if(user.can_read())
 		if(A.party_alarm)
 			d1 = "<A href='byond://?src=\ref[src];reset=1'>No Party :(</A>"
 		else

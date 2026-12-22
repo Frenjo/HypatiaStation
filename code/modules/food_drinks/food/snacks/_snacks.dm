@@ -2222,7 +2222,7 @@
 		return TRUE
 
 	if(istype(I, /obj/item/pen))
-		if(open)
+		if(open || !user.can_write())
 			return TRUE
 
 		var/t = input(user, "Enter what you want to add to the tag:", "Write", null, null) as text

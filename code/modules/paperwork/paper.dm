@@ -66,17 +66,19 @@
 		. += SPAN_WARNING("It is too far away to read.")
 		return
 
-	if(ishuman(user) || isghost(user) || issilicon(user))
-		SHOW_BROWSER(user, "<html><head><title>[name]</title></head><body>[info][stamps]</body></html>", "window=[name]")
-		onclose(user, "[name]")
-	else
-		SHOW_BROWSER(user, "<html><head><title>[name]</title></head><body>[stars(info)][stamps]</body></html>", "window=[name]")
-		onclose(user, "[name]")
+	show_text(user)
+
+// Shows the provided mob what's written on this, which is scrambled if they can't read.
+/obj/item/paper/proc/show_text(mob/user)
+	SHOW_BROWSER(user, "<html><head><title>[name]</title></head><body>[user.can_read() ? info : stars(info)][stamps]</body></html>", "window=[name]")
+	onclose(user, "[name]")
 
 /obj/item/paper/verb/rename()
 	set category = null
 	set name = "Rename Paper"
 
+	if(!usr.can_write())
+		return
 	if(usr.fumbles())
 		to_chat(usr, SPAN_WARNING("You cut yourself on the paper."))
 		return
@@ -268,6 +270,8 @@
 /obj/item/paper/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("write"))
+		if(!user.can_write())
+			return
 		var/id = topic.get_str("write")
 		//var/t = strip_html_simple(input(usr, "What text do you wish to add to " + (id=="end" ? "the end of the paper" : "field "+id) + "?", "[name]", null),8192) as message
 		//var/t =  strip_html_simple(input("Enter what you want to write:", "Write", null, null)  as message, MAX_MESSAGE_LEN)
@@ -307,6 +311,8 @@
 
 /obj/item/paper/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/pen) || istype(I, /obj/item/toy/crayon))
+		if(!user.can_write())
+			return TRUE
 		var/obj/item/pen/robot/robot_pen = I
 		if(istype(robot_pen) && robot_pen.mode == 2)
 			robot_pen.rename_paper(user, src)

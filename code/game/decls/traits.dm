@@ -29,6 +29,9 @@
 // Permanent deafness, it doesn't heal by itself like ear_deaf does.
 /decl/trait/deaf
 
+// Lets a mob read and write, see can_read() and can_write().
+/decl/trait/literate
+
 // Stops a mob from speaking.
 /decl/trait/mute
 

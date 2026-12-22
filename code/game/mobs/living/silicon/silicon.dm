@@ -121,7 +121,7 @@
 	..()
 
 /mob/living/silicon/get_innate_traits()
-	var/static/list/innate_traits = list(/decl/trait/advanced_tool_user)
+	var/static/list/innate_traits = list(/decl/trait/advanced_tool_user, /decl/trait/literate)
 	return innate_traits
 
 /mob/living/silicon/blob_act()
