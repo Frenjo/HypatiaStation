@@ -26,32 +26,6 @@
 /mob/living/carbon/human/Stat()
 	. = ..()
 
-// I feel like we should generalize/condense down all the various icon-rendering antag procs.
-/*
-----------------------------------------
-Proc: AddInfectionImages()
-Des: Gives the client of the alien an image on each infected mob.
-----------------------------------------
-*/
-/mob/living/carbon/human/proc/AddInfectionImages()
-	if(isnotnull(client))
-		for(var/mob/living/C in GLOBL.mob_list)
-			if(C.has_trait(/decl/trait/alien_host))
-				var/obj/item/alien_embryo/A = locate() in C
-				client.images.Add(image('icons/mob/simple/alien.dmi', loc = C, icon_state = "infected[A?.stage || 0]"))
-
-/*
-----------------------------------------
-Proc: RemoveInfectionImages()
-Des: Removes all infected images from the alien.
-----------------------------------------
-*/
-/mob/living/carbon/human/proc/RemoveInfectionImages()
-	if(isnotnull(client))
-		for_no_type_check(var/image/I, client.images)
-			if(dd_hasprefix_case(I.icon_state, "infected"))
-				qdel(I)
-
 /* TODO: Convert this over.
 /mob/living/carbon/human/alien/show_inv(mob/user)
 	user.set_machine(src)

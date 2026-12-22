@@ -898,7 +898,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		. = new /icon(owner.race_icon, "[icon_name]_[g]")
 
 /datum/organ/external/head/take_damage(brute, burn, sharp, edge, used_weapon = null, list/forbidden_limbs = list())
-	..(brute, burn, sharp, edge, used_weapon, forbidden_limbs)
+	. = ..(brute, burn, sharp, edge, used_weapon, forbidden_limbs)
 	if(!disfigured)
 		if(brute_dam > 40)
 			if(prob(50))

@@ -16,8 +16,7 @@
 
 	affected_mob = loc
 	affected_mob.add_trait(/decl/trait/alien_host, "\ref[src]")
-	spawn(0)
-		AddInfectionImages(affected_mob)
+	affected_mob.update_host_icon()
 	START_PROCESSING(PCobj, src)
 
 /obj/item/alien_embryo/Destroy()
@@ -30,8 +29,7 @@
 	var/mob/living/old_host = affected_mob
 	affected_mob = null
 	old_host.remove_trait(/decl/trait/alien_host, "\ref[src]")
-	if(!old_host.has_trait(/decl/trait/alien_host))
-		RemoveInfectionImages(old_host)
+	old_host.update_host_icon()
 
 /obj/item/alien_embryo/process()
 	if(!affected_mob)
@@ -42,8 +40,7 @@
 
 	if(stage < 5 && prob(3))
 		stage++
-		spawn(0)
-			RefreshInfectionImage(affected_mob)
+		affected_mob.update_host_icon()
 
 	switch(stage)
 		if(2, 3)
@@ -105,44 +102,44 @@
 			affected_mob.gib()
 		qdel(src)
 
-/*----------------------------------------
-Proc: RefreshInfectionImage()
-Des: Removes all infection images from aliens and places an infection image on all infected mobs for aliens.
-----------------------------------------*/
-/obj/item/alien_embryo/proc/RefreshInfectionImage()
-	for(var/mob/living/carbon/alien/alien in GLOBL.player_list)
-		if(alien.client)
-			for(var/image/I in alien.client.images)
-				if(dd_hasprefix_case(I.icon_state, "infected"))
-					qdel(I)
-			for(var/mob/living/L in GLOBL.mob_list)
-				if(iscorgi(L) || iscarbon(L))
-					if(L.has_trait(/decl/trait/alien_host))
-						var/I = image('icons/mob/simple/alien.dmi', loc = L, icon_state = "infected[stage]")
-						alien.client.images += I
+/*
+ * Host Icons
+ *
+ * Aliens can see which mobs have an embryo inside of them, and how far it's grown.
+ */
+// Returns TRUE if we can see which mobs have an embryo inside of them.
+/mob/proc/can_see_alien_hosts()
+	return FALSE
 
-/*----------------------------------------
-Proc: AddInfectionImages(C)
-Des: Checks if the passed mob (C) is infected with the alien egg, then gives each alien client an infected image at C.
-----------------------------------------*/
-/obj/item/alien_embryo/proc/AddInfectionImages(var/mob/living/C)
-	if(C)
-		for(var/mob/living/carbon/alien/alien in GLOBL.player_list)
-			if(alien.client)
-				if(C.has_trait(/decl/trait/alien_host))
-					var/I = image('icons/mob/simple/alien.dmi', loc = C, icon_state = "infected[stage]")
-					alien.client.images += I
+/mob/living/carbon/alien/can_see_alien_hosts()
+	return TRUE
 
-/*----------------------------------------
-Proc: RemoveInfectionImage(C)
-Des: Removes the alien infection image from all aliens in the world located in passed mob (C).
-----------------------------------------*/
+/mob/living/carbon/human/can_see_alien_hosts()
+	return istype(species, /decl/species/xenos)
 
-/obj/item/alien_embryo/proc/RemoveInfectionImages(var/mob/living/C)
-	if(C)
-		for(var/mob/living/carbon/alien/alien in GLOBL.player_list)
-			if(alien.client)
-				for(var/image/I in alien.client.images)
-					if(I.loc == C)
-						if(dd_hasprefix_case(I.icon_state, "infected"))
-							qdel(I)
+// Returns the stage of the most grown embryo inside of us.
+/mob/living/proc/get_embryo_stage()
+	. = 0
+	for(var/obj/item/alien_embryo/embryo in src)
+		if(embryo.affected_mob == src) // Embryos leave us just before they're deleted.
+			. = max(., embryo.stage)
+
+// Updates our host icon for every alien. This needs to be called whenever an embryo enters us, leaves us or grows.
+/mob/living/proc/update_host_icon()
+	for_no_type_check(var/mob/viewer, GLOBL.player_list)
+		if(viewer.can_see_alien_hosts())
+			viewer.client?.update_host_icon(src)
+
+/client/proc/update_host_icon(mob/living/host)
+	for(var/image/I in images)
+		if(I.loc == host && dd_hasprefix_case(I.icon_state, "infected"))
+			images.Remove(I)
+	if(host.has_trait(/decl/trait/alien_host))
+		// There's no icon for embryos that haven't started growing yet, so they use the first one.
+		images.Add(image('icons/mob/simple/alien.dmi', loc = host, icon_state = "infected[max(host.get_embryo_stage(), 1)]"))
+
+// Shows this client every host that already exists.
+/client/proc/show_all_host_icons()
+	for(var/mob/living/host in GLOBL.mob_list)
+		if(host.has_trait(/decl/trait/alien_host))
+			update_host_icon(host)

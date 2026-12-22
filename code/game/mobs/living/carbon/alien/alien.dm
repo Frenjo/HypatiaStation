@@ -38,6 +38,10 @@
 
 	gender = NEUTER
 
+/mob/living/carbon/alien/Login()
+	. = ..()
+	client.show_all_host_icons()
+
 /mob/living/carbon/alien/adjustToxLoss(amount)
 	..()
 

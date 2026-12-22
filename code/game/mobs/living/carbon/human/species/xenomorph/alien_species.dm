@@ -85,10 +85,7 @@
 			H.adjustToxLoss(-weeds_heal_rate)
 
 /decl/species/xenos/handle_login_special(mob/living/carbon/human/H)
-	H.AddInfectionImages()
-
-/decl/species/xenos/handle_logout_special(mob/living/carbon/human/H)
-	H.RemoveInfectionImages()
+	H.client?.show_all_host_icons()
 
 /decl/species/xenos/drone
 	name = "Xenomorph Drone"
