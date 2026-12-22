@@ -162,11 +162,25 @@
 // ++++ROCKDTBEN++++ MOB PROCS -- Ask me before touching.
 // Stop! ... Hammertime! ~Carn
 
-/mob/living/carbon/proc/getDNA()
-	return dna
+// Turns us into the person that the provided DNA came from, without changing the original.
+/mob/living/carbon/proc/copy_dna(datum/dna/source)
+	dna = source.Clone()
+	real_name = source.real_name
+	on_dna_copied()
+	UpdateAppearance()
+	domutcheck(src, null)
 
-/mob/living/carbon/proc/setDNA(datum/dna/newDNA)
-	dna = newDNA
+// Lets us take on the species that's in our new DNA.
+/mob/living/carbon/proc/on_dna_copied()
+	return
+
+// Returns TRUE if something stops us from slipping over.
+/mob/living/carbon/proc/is_slip_proof()
+	return FALSE
+
+// Returns the typepath of the item that our brain becomes when it's removed.
+/mob/living/carbon/proc/get_brain_item_type()
+	return /obj/item/brain
 
 // ++++ROCKDTBEN++++ MOB PROCS //END
 

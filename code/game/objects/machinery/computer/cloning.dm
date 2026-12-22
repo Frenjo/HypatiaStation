@@ -336,7 +336,7 @@
 	return
 
 /obj/machinery/computer/cloning/proc/scan_mob(mob/living/carbon/human/subject)
-	if((isnull(subject)) || (!(ishuman(subject))) || (!subject.dna))
+	if(isnull(subject) || !ishuman(subject) || !subject.has_usable_dna())
 		scantemp = "Error: Unable to locate valid genetic data."
 		return
 	if(!subject.has_brain())
@@ -351,9 +351,6 @@
 		scantemp = "Error: Subject's brain is not responding to scanning stimuli."
 		return
 	if((!subject.ckey) || (!subject.client))
-		scantemp = "Error: Mental interface failure."
-		return
-	if(MUTATION_NO_CLONE in subject.mutations)
 		scantemp = "Error: Mental interface failure."
 		return
 	if(isnotnull(find_record(subject.ckey)))

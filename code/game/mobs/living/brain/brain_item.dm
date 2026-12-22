@@ -24,8 +24,9 @@
 	return ..()
 
 /obj/item/brain/proc/transfer_identity(var/mob/living/carbon/H)
-	name = "[H]'s brain"
+	name = "[H]'s [initial(name)]"
 	brainmob = new(src)
+	brainmob.brain_type = type
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
 	brainmob.dna = H.dna.Clone()

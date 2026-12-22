@@ -684,6 +684,8 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 /datum/organ/external/proc/fracture()
 	if(status & ORGAN_BROKEN)
 		return
+	if(isnotnull(owner.species) && !owner.species.has_bones)
+		return
 	owner.visible_message(\
 		SPAN_WARNING("You hear a loud cracking sound coming from \the [owner]."),\
 		SPAN_DANGER("Something feels like it shattered in your [display_name]!"),\
@@ -1040,6 +1042,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 /obj/item/organ/head/proc/transfer_identity(mob/living/carbon/human/H)//Same deal as the regular brain proc. Used for human-->head
 	brainmob = new(src)
+	brainmob.brain_type = H.get_brain_item_type()
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
 	brainmob.dna = H.dna.Clone()
@@ -1091,7 +1094,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 					user.put_in_hands(B)
 					B.transfer_identity(brainmob)
 				else
-					var/obj/item/brain/B = new(loc)
+					var/obj/item/brain/B = new brainmob.brain_type(loc)
 					user.put_in_hands(B)
 					B.transfer_identity(brainmob)
 

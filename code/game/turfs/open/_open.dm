@@ -82,29 +82,16 @@
 
 		switch(wet)
 			if(1)
-				if(ishuman(M)) // Added check since monkeys don't have shoes
-					var/mob/living/carbon/human/human = M
-					if(IS_RUNNING(human) && !(istype(human.shoes) && HAS_ITEM_FLAGS(human.shoes, ITEM_FLAG_NO_SLIP)))
-						human.stop_pulling()
-						step(human, human.dir)
-						to_chat(human, SPAN_INFO("You slipped on the wet floor!"))
-						playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
-						human.Stun(5)
-						human.Weaken(3)
-					else
-						human.inertia_dir = 0
-						return
-				else if(!isslime(M))
-					if(IS_RUNNING(M))
-						M.stop_pulling()
-						step(M, M.dir)
-						to_chat(M, SPAN_INFO("You slipped on the wet floor!"))
-						playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
-						M.Stun(5)
-						M.Weaken(3)
-					else
-						M.inertia_dir = 0
-						return
+				if(IS_RUNNING(M) && !M.is_slip_proof())
+					M.stop_pulling()
+					step(M, M.dir)
+					to_chat(M, SPAN_INFO("You slipped on the wet floor!"))
+					playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
+					M.Stun(5)
+					M.Weaken(3)
+				else
+					M.inertia_dir = 0
+					return
 
 			if(2) //lube				//can cause infinite loops - needs work
 				if(!isslime(M))
@@ -124,29 +111,16 @@
 					M.Weaken(10)
 
 			if(3) // Ice
-				if(ishuman(M)) // Added check since monkeys don't have shoes
-					var/mob/living/carbon/human/human = M
-					if(IS_RUNNING(human) && !(istype(human.shoes) && HAS_ITEM_FLAGS(human.shoes, ITEM_FLAG_NO_SLIP)) && prob(30))
-						human.stop_pulling()
-						step(human, human.dir)
-						to_chat(human, SPAN_INFO("You slipped on the icy floor!"))
-						playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
-						human.Stun(4)
-						human.Weaken(3)
-					else
-						M.inertia_dir = 0
-						return
-				else if(!isslime(M))
-					if(IS_RUNNING(M) && prob(30))
-						M.stop_pulling()
-						step(M, M.dir)
-						to_chat(M, SPAN_INFO("You slipped on the icy floor!"))
-						playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
-						M.Stun(4)
-						M.Weaken(3)
-					else
-						M.inertia_dir = 0
-						return
+				if(IS_RUNNING(M) && !M.is_slip_proof() && prob(30))
+					M.stop_pulling()
+					step(M, M.dir)
+					to_chat(M, SPAN_INFO("You slipped on the icy floor!"))
+					playsound(src, 'sound/misc/slip.ogg', 50, 1, -3)
+					M.Stun(4)
+					M.Weaken(3)
+				else
+					M.inertia_dir = 0
+					return
 
 	. = ..()
 

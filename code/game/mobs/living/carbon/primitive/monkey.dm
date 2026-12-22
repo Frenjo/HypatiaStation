@@ -36,19 +36,16 @@
 
 /mob/living/carbon/primitive/monkey/soghun/New()
 	..()
-	dna.mutantrace = "lizard"
 	greaterform = /decl/species/soghun
 	add_language(/decl/language/soghun)
 
 /mob/living/carbon/primitive/monkey/skrell/New()
 	..()
-	dna.mutantrace = "skrell"
 	greaterform = /decl/species/skrell
 	add_language(/decl/language/skrell)
 
 /mob/living/carbon/primitive/monkey/tajara/New()
 	..()
-	dna.mutantrace = "tajaran"
 	greaterform = /decl/species/tajaran
 	add_language(/decl/language/tajaran_sign)
 

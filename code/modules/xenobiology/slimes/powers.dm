@@ -26,6 +26,9 @@
 							if(met.Victim == M && met != src)
 								to_chat(src, "<i>The [met.name] is already feeding on this subject...</i>")
 								return
+						if(!can_feed_on(M))
+							to_chat(src, "<i>This subject does not have an edible life energy...</i>")
+							return
 						to_chat(src, SPAN_INFO("<i>I have latched onto the subject and begun feeding...</i>"))
 						to_chat(M, SPAN_DANGER("The [src.name] has latched onto your head!"))
 						Feedon(M)
@@ -39,7 +42,16 @@
 			to_chat(src, "<i>This subject does not have an edible life energy...</i>")
 
 
+// Feeding damages somebody's genes and poisons them, so it doesn't work on species that are immune to either.
+/mob/living/simple/slime/proc/can_feed_on(mob/living/target)
+	if(!ishuman(target))
+		return TRUE
+	var/mob/living/carbon/human/human = target
+	return !HAS_SPECIES_FLAGS(human.species, (SPECIES_FLAG_NO_SCAN | SPECIES_FLAG_NO_POISON))
+
 /mob/living/simple/slime/proc/Feedon(mob/living/carbon/M)
+	if(!can_feed_on(M))
+		return
 	Victim = M
 	forceMove(M.loc)
 	canmove = FALSE
@@ -51,7 +63,7 @@
 	else
 		icon_state = "[colour] baby slime eat"
 
-	while(Victim && M.health > -70 && stat != DEAD)
+	while(Victim && M.health > -70 && stat != DEAD && can_feed_on(M)) // Their species can change while we feed.
 		// M.canmove = FALSE
 		canmove = FALSE
 

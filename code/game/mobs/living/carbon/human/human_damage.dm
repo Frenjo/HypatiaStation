@@ -12,7 +12,7 @@
 
 	var/oxy_l = (HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BREATHE) ? 0 : getOxyLoss())
 	var/tox_l = (HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_POISON) ? 0 : getToxLoss())
-	var/clone_l = getCloneLoss() //TODO: link this to RAD_ABSORB or NO_SCAN
+	var/clone_l = getCloneLoss()
 
 	health = species.total_health - oxy_l - tox_l - clone_l - total_burn - total_brute
 	//TODO: fix husking
@@ -121,11 +121,16 @@
 		return
 	..()
 
-/mob/living/carbon/human/adjustCloneLoss(amount)
-	..()
+// Species whose DNA can't be scanned can't have genetic damage either.
+/mob/living/carbon/human/getCloneLoss()
+	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_SCAN))
+		return 0
+	return ..()
 
-	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC))
+/mob/living/carbon/human/adjustCloneLoss(amount)
+	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_SCAN))
 		return
+	..()
 
 	var/heal_prob = max(0, 80 - getCloneLoss())
 	var/mut_prob = min(80, getCloneLoss() + 10)
@@ -260,6 +265,7 @@ This function restores the subjects blood to max.
 	if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
 		var/blood_volume = vessel.get_reagent_amount(/datum/reagent/blood)
 		vessel.add_reagent(/datum/reagent/blood, 560.0 - blood_volume)
+		fixblood()
 
 
 /*

@@ -57,6 +57,10 @@
 	move_to_new_body(new_body)
 	return new_body
 
+/mob/living/carbon/primitive/on_dna_copied()
+	greaterform = dna.species // This is what we'll become if we're ever humanised.
+	original_name = dna.real_name
+
 // Gets us ready to be replaced by a new body, and hides us while the provided animation plays if there is one.
 // Returns FALSE if we're already being transformed, or were deleted before the animation finished.
 /mob/living/carbon/proc/prepare_transformation(animation_state)

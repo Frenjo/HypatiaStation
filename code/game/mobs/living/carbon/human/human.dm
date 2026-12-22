@@ -681,14 +681,11 @@
 	if(!species)
 		set_species()
 
-	if(dna?.mutantrace == "golem")
-		return null
-
 	return species.type
 
 /mob/living/carbon/human/get_species_name()
-	if(isnull(get_species()))
-		return "Animated Construct"
+	if(!species)
+		set_species()
 
 	return species.name
 
@@ -887,10 +884,6 @@
 
 	var/datum/organ/external/head/h = organs_by_name["head"]
 	h.disfigured = FALSE
-
-	if(isnotnull(species) && !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
-		vessel.add_reagent(/datum/reagent/blood, 560 - vessel.total_volume)
-		fixblood()
 
 	for(var/obj/item/organ/head/H in GLOBL.movable_atom_list)
 		if(H.brainmob)
@@ -1095,10 +1088,14 @@
 	if(isnotnull(species.language))
 		add_language(species.language)
 
+	if(isnotnull(vessel)) // If we're only just being created, then make_blood() handles this.
+		if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
+			vessel.clear_reagents()
+		else if(HAS_SPECIES_FLAGS(old_species, SPECIES_FLAG_NO_BLOOD))
+			restore_blood()
+
 	spawn(0)
 		update_icons()
-		if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
-			vessel.add_reagent(/datum/reagent/blood, 560 - vessel.total_volume)
 
 	mob_bump_flag = species.bump_flag
 	mob_swap_flags = species.swap_flags
@@ -1109,6 +1106,62 @@
 		return TRUE
 	else
 		return FALSE
+
+/mob/living/carbon/human/on_dna_copied()
+	change_species(dna.species)
+
+// Turns us into another species, by typepath. This is for somebody who already exists, use set_species() for a body which is still being made.
+// We keep our limbs, our injuries and the languages that we know. Returns TRUE if our species changed.
+/mob/living/carbon/human/proc/change_species(new_species)
+	if(isnull(new_species) || species.type == new_species)
+		return FALSE
+
+	var/decl/species/old_species = species
+	var/list/decl/language/known_languages = languages.Copy()
+	old_species.remove_inherent_verbs(src)
+	set_species(new_species)
+	languages |= known_languages
+	swap_internal_organs(old_species)
+
+	// Our new species might not have any way of recovering from these.
+	var/cured_limb_status = 0
+	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BREATHE))
+		setOxyLoss(0)
+	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_SCAN))
+		setCloneLoss(0)
+		cured_limb_status |= ORGAN_MUTATED
+	if(!species.has_bones)
+		cured_limb_status |= ORGAN_BROKEN | ORGAN_SPLINTED
+	for_no_type_check(var/datum/organ/external/limb, organs)
+		limb.status &= ~cured_limb_status
+
+	updatehealth()
+	regenerate_icons()
+	return TRUE
+
+// Swaps the internal organs that our old species has for the ones that our new species should have, and keeps any that already fit.
+// If one takes the place of another, then it takes on its damage too.
+/mob/living/carbon/human/proc/swap_internal_organs(decl/species/old_species)
+	for(var/organ_name in (old_species.has_organ | species.has_organ))
+		var/datum/organ/internal/old_organ = internal_organs_by_name[organ_name]
+		if(isnull(old_organ) && (organ_name in old_species.has_organ))
+			continue // We'd already lost this one.
+
+		var/new_type = species.has_organ[organ_name]
+		if(old_organ?.type == new_type)
+			continue
+		old_organ?.remove()
+		if(isnull(new_type))
+			continue
+
+		var/datum/organ/internal/new_organ = new new_type(src)
+		internal_organs_by_name[organ_name] = new_organ
+		if(isnotnull(old_organ))
+			new_organ.damage = old_organ.damage
+
+// Either our species or our shoes can stop us from slipping over.
+/mob/living/carbon/human/is_slip_proof()
+	return HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_SLIP) || (isnotnull(shoes) && HAS_ITEM_FLAGS(shoes, ITEM_FLAG_NO_SLIP))
 
 /mob/living/carbon/human/proc/bloody_doodle()
 	set category = PANEL_IC
@@ -1165,22 +1218,16 @@
 		W.message = message
 		W.add_fingerprint(src)
 
-/mob/living/carbon/human/getDNA()
-	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_SCAN))
-		return null
-	..()
-
-/mob/living/carbon/human/setDNA()
-	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_SCAN))
-		return
-	..()
-
 // Gives us back any internal organs that our species should have but we've lost, such as a removed brain.
 /mob/living/carbon/human/proc/restore_internal_organs()
 	for(var/organ_name in species.has_organ)
 		if(isnull(internal_organs_by_name[organ_name]))
 			var/organ_type = species.has_organ[organ_name]
 			internal_organs_by_name[organ_name] = new organ_type(src)
+
+/mob/living/carbon/human/get_brain_item_type()
+	var/datum/organ/internal/brain/brain = internal_organs_by_name["brain"]
+	return brain?.removed_type || ..()
 
 /mob/living/carbon/human/has_brain()
 	if(internal_organs_by_name["brain"])

@@ -109,13 +109,12 @@
 	if(!ghost)
 		to_chat(user, SPAN_DEADSAY("The rune fizzles uselessly. There is no spirit nearby."))
 		return
-	var/mob/living/carbon/human/G = new /mob/living/carbon/human
-	G.dna.mutantrace = "adamantine"
+	var/mob/living/carbon/human/G = new /mob/living/carbon/human(null, /decl/species/golem)
 	G.real_name = "Adamantine Golem ([rand(1, 1000)])"
 	G.equip_outfit(/decl/hierarchy/outfit/adamantine_golem)
 	G.forceMove(loc)
 	G.key = ghost.key
-	to_chat(G, "You are an adamantine golem. You move slowly, but are highly resistant to heat and cold as well as blunt trauma. You are unable to wear clothes, but can still use most tools. Serve [user], and assist them in completing their goals at any cost.")
+	to_chat(G, "You are an adamantine golem. You move slowly, but are highly resistant to heat and cold as well as blunt trauma. You are unable to wear clothes, but can still use most tools. You don't need to breathe and can't feel pain. Serve [user], and assist them in completing their goals at any cost.")
 	qdel(src)
 
 // Adamanatine Golem outfit

@@ -23,8 +23,8 @@
 	if(!istype(victim))
 		to_chat(user, SPAN_WARNING("[victim] is not compatible with our biology."))
 		return null
-	if(MUTATION_NO_CLONE in victim.mutations)
-		to_chat(user, SPAN_WARNING("This creature's DNA is ruined beyond useability!"))
+	if(!victim.has_usable_dna())
+		to_chat(user, SPAN_WARNING("This creature's DNA is of no use to us!"))
 		return null
 	if(grab.state != GRAB_KILL)
 		to_chat(user, SPAN_WARNING("We must have a tighter grip to absorb this creature."))

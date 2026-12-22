@@ -78,7 +78,7 @@
 		return
 
 	to_chat(user, SPAN_INFO("You upend the MMI, spilling the brain onto the floor."))
-	var/obj/item/brain/brain = new /obj/item/brain(user.loc)
+	var/obj/item/brain/brain = new brainmob.brain_type(user.loc)
 	brainmob.container = null // Reset brainmob mmi var.
 	brainmob.forceMove(brain) // Throw mob into brain.
 	GLOBL.living_mob_list.Remove(brainmob) // Get outta here
@@ -103,6 +103,8 @@
 
 /obj/item/mmi/proc/transfer_identity(mob/living/carbon/human/H)//Same deal as the regular brain proc. Used for human-->robot people.
 	brainmob = new /mob/living/brain(src)
+	if(iscarbon(H)) // Bolts of change can use this on any sort of mob.
+		brainmob.brain_type = H.get_brain_item_type()
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
 	brainmob.dna = H.dna

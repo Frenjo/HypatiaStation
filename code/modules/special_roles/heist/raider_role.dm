@@ -98,7 +98,6 @@
 	vox.name = vox.real_name
 	vox.mind.name = vox.name
 	vox.age = rand(12, 20)
-	vox.dna.mutantrace = "vox"
 	vox.set_species(/decl/species/vox, TRUE)
 	register_cortical_stack(vox)
 	vox.languages = list() // Removing language from chargen.
@@ -289,7 +288,6 @@
 	new_vox.age = rand(12, 20)
 
 	new_vox.dna.ready_dna(new_vox) // Creates DNA.
-	new_vox.dna.mutantrace = "vox"
 	new_vox.mind_initialize()
 	add_antagonist(new_vox.mind)
 	new_vox.mutations |= MUTATION_NO_CLONE //Stops the station crew from messing around with their DNA.

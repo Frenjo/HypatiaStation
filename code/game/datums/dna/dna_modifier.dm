@@ -410,7 +410,7 @@
 			"radiationLevel" = null
 		)
 	else
-		var/is_viable_subject = !(MUTATION_NO_CLONE in connected.occupant.mutations) && isnotnull(connected.occupant.dna)
+		var/is_viable_subject = connected.occupant.has_usable_dna()
 		occupant_data = alist(
 			"name" = connected.occupant.name,
 			"stat" = connected.occupant.stat,
@@ -471,6 +471,9 @@
 		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["pulseRadiation"])
+		if(!connected.occupant?.has_usable_dna())
+			return FALSE
+
 		irradiating = src.radiation_duration
 		var/lock_state = src.connected.locked
 		src.connected.locked = 1//lock it
@@ -570,6 +573,9 @@
 		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["pulseUIRadiation"])
+		if(!connected.occupant?.has_usable_dna())
+			return FALSE
+
 		var/block = src.connected.occupant.dna.GetUISubBlock(src.selected_ui_block, src.selected_ui_subblock)
 
 		irradiating = src.radiation_duration
@@ -627,6 +633,9 @@
 		return TRUE // return TRUE forces an update to all Nano uis attached to src
 
 	if(href_list["pulseSERadiation"])
+		if(!connected.occupant?.has_usable_dna())
+			return FALSE
+
 		var/block = src.connected.occupant.dna.GetSESubBlock(src.selected_se_block, src.selected_se_subblock)
 		//var/original_block=block
 		//testing("Irradiating SE block [src.selected_se_block]:[src.selected_se_subblock] ([block])...")
@@ -711,7 +720,7 @@
 			return FALSE // Not a valid buffer id
 
 		if(bufferOption == "saveUI")
-			if(src.connected.occupant && src.connected.occupant.dna)
+			if(connected.occupant?.has_usable_dna())
 				var/datum/dna2/record/databuf = new
 				databuf.types = DNA2_BUF_UE
 				databuf.dna = src.connected.occupant.dna.Clone()
@@ -722,7 +731,7 @@
 			return TRUE
 
 		if(bufferOption == "saveUIAndUE")
-			if(src.connected.occupant && src.connected.occupant.dna)
+			if(connected.occupant?.has_usable_dna())
 				var/datum/dna2/record/databuf = new
 				databuf.types = DNA2_BUF_UI|DNA2_BUF_UE
 				databuf.dna = src.connected.occupant.dna.Clone()
@@ -733,7 +742,7 @@
 			return TRUE
 
 		if(bufferOption == "saveSE")
-			if(src.connected.occupant && src.connected.occupant.dna)
+			if(connected.occupant?.has_usable_dna())
 				var/datum/dna2/record/databuf = new
 				databuf.types = DNA2_BUF_SE
 				databuf.dna = src.connected.occupant.dna.Clone()
@@ -755,7 +764,7 @@
 			return TRUE
 
 		if(bufferOption == "transfer")
-			if(!src.connected.occupant || (MUTATION_NO_CLONE in src.connected.occupant.mutations) || !src.connected.occupant.dna)
+			if(!connected.occupant?.has_usable_dna())
 				return
 
 			irradiating = 2

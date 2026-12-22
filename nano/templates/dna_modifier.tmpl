@@ -280,7 +280,7 @@ Used In File(s): D:\Development\SS13-BS12\code\game\dna\dna_modifier.dm
 			&nbsp;
 		</div>
 		<div class="itemContentWide">
-			{{:~link('Pulse Radiation', 'radiation', {'pulseRadiation' : 1}, !hasOccupant ? 'disabled' : null)}}
+			{{:~link('Pulse Radiation', 'radiation', {'pulseRadiation' : 1}, !occupant.isViableSubject ? 'disabled' : null)}}
 		</div>
 	</div>
 {{/if}}

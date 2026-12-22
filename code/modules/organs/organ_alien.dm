@@ -33,6 +33,28 @@
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "nymph"
 
+//GOLEM ORGANS.
+/datum/organ/internal/brain/golem
+	name = "golem chem"
+	removed_type = /obj/item/brain/golem
+
+/obj/item/brain/golem
+	name = "chem"
+	desc = "A tightly furled roll of paper, covered with indecipherable runes."
+	icon = 'icons/obj/wizard.dmi'
+	icon_state = "scroll"
+
+//SLIME PERSON ORGANS.
+/datum/organ/internal/brain/slime
+	name = "slime core"
+	removed_type = /obj/item/brain/slime
+
+/obj/item/brain/slime
+	name = "slime core"
+	desc = "A complex, organic knot of jelly and crystalline particles."
+	icon = 'icons/mob/simple/slimes.dmi'
+	icon_state = "green slime extract"
+
 /*
 //CORTICAL BORER ORGANS.
 /datum/organ/internal/borer

@@ -24,8 +24,8 @@
 			return allowed_tools[T]
 	return 0
 
-// Checks if this step applies to the mutantrace of the user.
-/decl/surgery_step/proc/is_valid_mutantrace(mob/living/carbon/human/target)
+// Checks if this step applies to the species of the target.
+/decl/surgery_step/proc/is_valid_species(mob/living/carbon/human/target)
 	if(allowed_species)
 		for(var/species in allowed_species)
 			if(target.species.type == species)

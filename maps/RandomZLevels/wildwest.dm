@@ -95,20 +95,17 @@
 					user.see_in_dark = 8
 					user.see_invisible = SEE_INVISIBLE_LEVEL_TWO
 					to_chat(user, SPAN_INFO("The walls suddenly disappear."))
-				user.dna.mutantrace = "shadow"
-				user.update_mutantrace()
+				user.change_species(/decl/species/shadow)
 			if("Wealth")
 				to_chat(user, "<B>Your wish is granted, but at a terrible cost...</B>")
 				to_chat(user, "The Wish Granter punishes you for your selfishness, claiming your soul and warping your body to match the darkness in your heart.")
 				new /obj/structure/closet/syndicate/resources/everything(loc)
-				user.dna.mutantrace = "shadow"
-				user.update_mutantrace()
+				user.change_species(/decl/species/shadow)
 			if("Immortality")
 				to_chat(user, "<B>Your wish is granted, but at a terrible cost...</B>")
 				to_chat(user, "The Wish Granter punishes you for your selfishness, claiming your soul and warping your body to match the darkness in your heart.")
 				user.verbs += /mob/living/carbon/proc/immortality
-				user.dna.mutantrace = "shadow"
-				user.update_mutantrace()
+				user.change_species(/decl/species/shadow)
 			if("To Kill")
 				to_chat(user, "<B>Your wish is granted, but at a terrible cost...</B>")
 				to_chat(user, "The Wish Granter punishes you for your wickedness, claiming your soul and warping your body to match the darkness in your heart.")
@@ -122,8 +119,7 @@
 				for_no_type_check(var/datum/objective/OBJ, user.mind.objectives)
 					to_chat(user, "<B>Objective #[obj_count]</B>: [OBJ.explanation_text]")
 					obj_count++
-				user.dna.mutantrace = "shadow"
-				user.update_mutantrace()
+				user.change_species(/decl/species/shadow)
 			if("Peace")
 				to_chat(user, "<B>Whatever alien sentience that the Wish Granter possesses is satisfied with your wish. There is a distant wailing as the last of the Faithless begin to die, then silence.</B>")
 				to_chat(user, "You feel as if you just narrowly avoided a terrible fate...")

@@ -34,13 +34,10 @@
 	var/datum/dna/chosen_dna = chosen["dna"]
 	if(!deliver_sting(user, victim))
 		return FALSE
-	if((MUTATION_HUSK in victim.mutations) || (!ishuman(victim) && !isprimitive(victim)))
+	if((MUTATION_HUSK in victim.mutations) || (!ishuman(victim) && !isprimitive(victim)) || !victim.has_usable_dna())
 		to_chat(user, SPAN_WARNING("Our sting appears ineffective against its DNA."))
 		return FALSE
 
 	victim.visible_message(SPAN_WARNING("[victim] transforms!"))
-	victim.dna = chosen_dna.Clone()
-	victim.real_name = chosen_dna.real_name
-	victim.UpdateAppearance()
-	domutcheck(victim, null)
+	victim.copy_dna(chosen_dna)
 	return TRUE

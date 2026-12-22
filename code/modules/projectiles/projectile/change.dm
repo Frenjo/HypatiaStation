@@ -65,7 +65,8 @@
 					new_mob = new xeno_type(M.loc)
 				new_mob.universal_speak = TRUE
 			if("human")
-				new_mob = new /mob/living/carbon/human(M.loc, pick(subtypesof(/decl/species)))
+				var/new_species = pick(get_random_species_choices())
+				new_mob = new /mob/living/carbon/human(M.loc, new_species)
 				if(M.gender == MALE)
 					new_mob.gender = MALE
 					new_mob.name = pick(GLOBL.first_names_male)
@@ -76,11 +77,8 @@
 				new_mob.real_name = new_mob.name
 
 				var/datum/preferences/A = new()	//Randomize appearance for the human
+				A.species = new_species
 				A.randomize_appearance_for(new_mob)
-
-				var/mob/living/carbon/human/H = new_mob
-				var/newspecies = pick(subtypesof(/decl/species))
-				H.set_species(newspecies)
 			else
 				return
 

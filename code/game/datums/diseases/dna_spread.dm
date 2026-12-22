@@ -32,7 +32,7 @@
 					affected_mob.adjustToxLoss(2)
 					affected_mob.updatehealth()
 		if(4)
-			if(!src.transformed)
+			if(!src.transformed && affected_mob.has_usable_dna())
 				if((!strain_data["name"]) || (!strain_data["UI"]) || (!strain_data["SE"]))
 					qdel(affected_mob.virus)
 					return

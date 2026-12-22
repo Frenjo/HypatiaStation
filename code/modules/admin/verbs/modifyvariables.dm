@@ -283,7 +283,7 @@ var/list/forbidden_varedit_object_types = list(
 
 	var/list/locked = list(
 		"vars", "key", "ckey", "client", "firemut", "ishulk", "telekinesis", "xray",
-		"virus", "cuffed", "ka", "last_eaten", "icon", "icon_state", "mutantrace"
+		"virus", "cuffed", "ka", "last_eaten", "icon", "icon_state"
 	)
 
 	for(var/p in forbidden_varedit_object_types)

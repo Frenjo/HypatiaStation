@@ -110,7 +110,7 @@
 			SPAN_RADIOACTIVE("[src] begins to twist and contort!"),
 			SPAN_ALIUM("You begin to evolve!")
 		)
-		set_species(/decl/species/xenos/queen)
+		change_species(/decl/species/xenos/queen)
 
 /mob/living/carbon/human/proc/plant()
 	set name = "Plant Weeds (50)"

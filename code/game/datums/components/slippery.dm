@@ -1,7 +1,7 @@
 /*
  * Slippery
  *
- * Makes any carbon mob that steps on the parent slip over, unless they're wearing no-slip shoes.
+ * Makes any carbon mob that steps on the parent slip over, unless they're wearing no-slip shoes or their species can't slip.
  */
 /datum/component/slippery
 	VAR_PROTECTED/stun_amount
@@ -24,10 +24,7 @@
 
 // Returns TRUE if the victim should slip over.
 /datum/component/slippery/proc/can_slip(mob/living/carbon/victim)
-	if(!ishuman(victim))
-		return TRUE // Only humans can wear shoes.
-	var/mob/living/carbon/human/human = victim
-	return isnull(human.shoes) || !HAS_ITEM_FLAGS(human.shoes, ITEM_FLAG_NO_SLIP)
+	return !victim.is_slip_proof()
 
 /datum/component/slippery/proc/slip(mob/living/carbon/victim)
 	var/atom/movable/parent = parent_datum

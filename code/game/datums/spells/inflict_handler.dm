@@ -26,7 +26,8 @@
 				if(ishuman(target) || isprimitive(target))
 					var/mob/living/carbon/C = target
 					if(C.brain_op_stage != 4) // Their brain is already taken out
-						var/obj/item/brain/B = new(C.loc)
+						var/brain_type = C.get_brain_item_type()
+						var/obj/item/brain/B = new brain_type(C.loc)
 						B.transfer_identity(C)
 				target.gib()
 			if("disintegrate")

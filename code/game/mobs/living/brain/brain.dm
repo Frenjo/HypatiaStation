@@ -11,6 +11,7 @@
 	death_message = "beeps shrilly as the MMI flatlines!"
 
 	var/obj/item/container = null
+	var/brain_type = /obj/item/brain // The typepath of the brain that we came from.
 	var/timeofhostdeath = 0
 	var/emp_damage = 0 //Handles a type of MMI damage
 	var/alert = null

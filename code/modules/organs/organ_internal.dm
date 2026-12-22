@@ -34,7 +34,10 @@
 	if(isnull(owner))
 		return
 	var/datum/organ/external/E = owner.organs_by_name[parent_organ]
-	E?.internal_organs -= src
+	if(isnotnull(E))
+		E.internal_organs -= src
+		if(!length(E.internal_organs))
+			E.internal_organs = null
 	owner.internal_organs -= src
 	for(var/organ_name in owner.internal_organs_by_name)
 		if(owner.internal_organs_by_name[organ_name] == src)
@@ -187,6 +190,8 @@
 /datum/organ/internal/brain
 	name = "brain"
 	parent_organ = "head"
+
+	var/removed_type = /obj/item/brain // The typepath of the item that this becomes when it's removed.
 
 
 /datum/organ/internal/eyes

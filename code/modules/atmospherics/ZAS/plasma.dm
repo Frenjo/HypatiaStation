@@ -113,8 +113,7 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 
 	//Genetic Corruption
 	if(global.vsc.plc.GENETIC_CORRUPTION)
-		if(rand(1, 10000) < global.vsc.plc.GENETIC_CORRUPTION)
-			randmutb(src)
+		if(rand(1, 10000) < global.vsc.plc.GENETIC_CORRUPTION && randmutb(src))
 			to_chat(src, SPAN_WARNING("High levels of toxins cause you to spontaneously mutate."))
 			domutcheck(src, null)
 

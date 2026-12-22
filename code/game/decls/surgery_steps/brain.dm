@@ -117,12 +117,12 @@
 	if(ishuman(target))
 		H = target
 
-	var/obj/item/brain/B
 	if(isnotnull(H?.species) && HAS_SPECIES_FLAGS(H.species, SPECIES_FLAG_IS_SYNTHETIC))
 		var/obj/item/mmi/digital/positronic/P = new(target.loc)
 		P.transfer_identity(target)
 	else
-		B = new(target.loc)
+		var/brain_type = target.get_brain_item_type()
+		var/obj/item/brain/B = new brain_type(target.loc)
 		B.transfer_identity(target)
 
 	var/datum/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]

@@ -145,23 +145,19 @@
 					//to_world("retrun 1")
 					return
 
-				if(!Target.lying && prob(80))
-					if(Target.client && Target.health >= 20)
-						if(!Atkcool)
-							spawn()
-								Atkcool = 1
-								sleep(25)
-								Atkcool = 0
+				// If we can't feed on them, then all we can do is fight.
+				if(!can_feed_on(Target) || (!Target.lying && prob(80) && Target.client && Target.health >= 20))
+					if(!Atkcool)
+						spawn()
+							Atkcool = 1
+							sleep(25)
+							Atkcool = 0
 
-							if(Target.Adjacent(src))
-								Target.attack_slime(src)
+						if(Target.Adjacent(src))
+							Target.attack_slime(src)
 
-						if(prob(30))
-							step_to(src, Target)
-
-					else
-						if(!Atkcool && Target.Adjacent(src))
-							Feedon(Target)
+					if(prob(30))
+						step_to(src, Target)
 
 				else
 					if(!Atkcool && Target.Adjacent(src))
@@ -463,9 +459,11 @@
 					else if(iscarbon(L))
 						if(ishuman(L)) //Ignore slime(wo)men
 							var/mob/living/carbon/human/H = L
-							if(H.dna)
-								if(H.dna.mutantrace == "slime")
-									continue
+							if(istype(H.species, /decl/species/slime))
+								continue
+
+						if(!can_feed_on(L) && attacked <= 0 && !rabid) //No point hunting what we can't eat.
+							continue
 
 						if(!isslimeadult(src)) //Non-starving diciplined adult slimes wont eat things
 							if(!starving && Discipline > 0)

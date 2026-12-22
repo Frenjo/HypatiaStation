@@ -83,7 +83,6 @@
 /mob/living/carbon/primitive/nymph/New()
 	..()
 	gender = NEUTER
-	dna.mutantrace = "plant"
 	add_language(/decl/language/diona)
 	src.verbs += /mob/living/carbon/primitive/nymph/proc/merge
 
@@ -192,8 +191,7 @@
 	src.split()
 	src.visible_message("\red [src] begins to shift and quiver, and erupts in a shower of shed bark and twigs!","\red You begin to shift and quiver, then erupt in a shower of shed bark and twigs, attaining your adult form!")
 
-	var/mob/living/carbon/human/adult = new /mob/living/carbon/human(GET_TURF(src))
-	adult.set_species(/decl/species/diona)
+	var/mob/living/carbon/human/adult = new /mob/living/carbon/human(GET_TURF(src), /decl/species/diona)
 
 	if(istype(loc, /obj/item/holder/diona))
 		var/obj/item/holder/diona/L = loc

@@ -81,8 +81,7 @@
 	update_hair(0)
 
 	mutations.Add(MUTATION_SKELETON)
-	update_body(0)
-	update_mutantrace()
+	update_body()
 	return
 
 /mob/living/carbon/human/proc/ChangeToHusk()
@@ -95,8 +94,7 @@
 	update_hair(0)
 
 	mutations.Add(MUTATION_HUSK)
-	update_body(0)
-	update_mutantrace()
+	update_body()
 	return
 
 /mob/living/carbon/human/proc/Drain()

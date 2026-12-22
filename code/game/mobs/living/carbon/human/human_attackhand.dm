@@ -137,6 +137,8 @@
 			playsound(loc, attack.attack_sound, 25, 1, -1)
 
 			visible_message(SPAN_DANGER("[M] has [attack_verb]ed [src]!"))
+			if(attack.harmless)
+				return
 			//Rearranged, so claws don't increase weaken chance.
 			if(damage >= 5 && prob(50))
 				visible_message(SPAN_DANGER("[M] has weakened [src]!"))

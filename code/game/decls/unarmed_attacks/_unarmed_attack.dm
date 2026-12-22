@@ -9,6 +9,7 @@
 	var/shredding = FALSE // Calls the old attack_alien() behavior on objects/mobs when on harm intent.
 	var/sharp = FALSE
 	var/edge = FALSE
+	var/harmless = FALSE // Whether this never hurts or knocks down whoever it hits.
 
 /decl/unarmed_attack/proc/is_usable(mob/living/carbon/human/user)
 	if(user.restrained())

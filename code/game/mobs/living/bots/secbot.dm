@@ -633,7 +633,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 		if(istype(perp.wear_suit, /obj/item/clothing/suit/wizrobe))
 			threatcount += 2
 
-		if(perp.dna && perp.dna.mutantrace && perp.dna.mutantrace != "none")
+		if(HAS_SPECIES_FLAGS(perp.species, SPECIES_FLAG_DISTRUSTED))
 			threatcount += 2
 
 		//Agent cards lower threatlevel.

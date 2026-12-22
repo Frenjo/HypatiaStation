@@ -3,9 +3,7 @@
 	if(isnull(target) || isnull(caste_type))
 		return
 
-	var/mob/living/carbon/human/new_alien = new /mob/living/carbon/human(target)
-	new_alien.set_species(caste_type)
-	return new_alien
+	return new /mob/living/carbon/human(target, caste_type)
 
 /mob/living/carbon/human/xdrone/New(new_loc)
 	h_style = "Bald"

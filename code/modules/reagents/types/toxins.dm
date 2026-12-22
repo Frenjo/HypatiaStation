@@ -416,10 +416,9 @@
 /datum/reagent/slimetoxin/on_mob_life(mob/living/carbon/C)
 	if(ishuman(C))
 		var/mob/living/carbon/human/human = C
-		if(isnull(human.dna.mutantrace))
+		if(!HAS_SPECIES_FLAGS(human.species, SPECIES_FLAG_NO_MUTATION_TOXIN))
 			to_chat(C, SPAN_DANGER("Your flesh rapidly mutates!"))
-			human.dna.mutantrace = "slime"
-			human.update_mutantrace()
+			human.change_species(/decl/species/slime)
 	. = ..()
 
 /datum/reagent/aslimetoxin

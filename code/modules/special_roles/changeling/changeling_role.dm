@@ -138,10 +138,7 @@
 			if(isnull(initial_dna))
 				to_chat(user, SPAN_WARNING("Resetting DNA failed!"))
 			else
-				body.dna = initial_dna
-				body.real_name = body.dna.real_name
-				body.UpdateAppearance()
-				domutcheck(body, null)
+				body.copy_dna(initial_dna)
 		else
 			..()
 

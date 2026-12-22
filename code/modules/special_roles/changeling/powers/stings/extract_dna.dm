@@ -20,6 +20,10 @@
 	use_changeling_power(/decl/changeling_power/sting/extract_dna)
 
 /decl/changeling_power/sting/extract_dna/affect_victim(mob/living/carbon/user, datum/changeling/changeling, mob/living/carbon/victim)
+	if(!victim.has_usable_dna())
+		to_chat(user, SPAN_WARNING("Our sting appears ineffective against its DNA."))
+		return FALSE
+
 	victim.dna.real_name = victim.real_name
 	changeling.add_dna(victim.dna)
 	return TRUE

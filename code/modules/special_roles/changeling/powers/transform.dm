@@ -25,9 +25,6 @@
 /decl/changeling_power/transform/apply_power(mob/living/carbon/user, datum/changeling/changeling, datum/dna/chosen_dna)
 	user.visible_message(SPAN_WARNING("[user] transforms!"))
 	changeling.geneticdamage = 30
-	user.dna = chosen_dna.Clone()
-	user.real_name = chosen_dna.real_name
 	user.flavor_text = ""
-	user.UpdateAppearance()
-	domutcheck(user, null)
+	user.copy_dna(chosen_dna)
 	return TRUE

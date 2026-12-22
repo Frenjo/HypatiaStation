@@ -76,7 +76,7 @@
 	old_body.remove_changeling_powers() // Moving to the new body gives them back.
 	old_body.visible_message(SPAN_WARNING("[old_body] transforms!"))
 	old_body.dna = chosen_dna.Clone()
-	old_body.original_name = chosen_dna.real_name
+	old_body.on_dna_copied()
 
 	var/mob/living/carbon/human/new_body = old_body.humanise()
 	if(isnull(new_body))

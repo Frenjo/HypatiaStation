@@ -22,6 +22,8 @@
 	stage = 3
 
 /decl/virus_symptom/telepathic/activate(mob/living/carbon/mob, multiplier)
+	if(!mob.has_usable_dna())
+		return
 	mob.dna.check_integrity()
 	mob.dna.SetSEState(GLOBL.dna_data.remote_talk_block, 1)
 	domutcheck(mob, null)

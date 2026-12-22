@@ -34,11 +34,8 @@
 	affected_species = get_infectable_species()
 
 /proc/get_infectable_species()
-	var/list/meat = list()
+	var/list/meat = get_random_species_choices(SPECIES_FLAG_IS_SYNTHETIC)
 	var/list/res = list()
-	for_no_type_check(var/decl/species/S, GET_DECL_SUBTYPE_INSTANCES(/decl/species))
-		if(!HAS_SPECIES_FLAGS(S, SPECIES_FLAG_IS_SYNTHETIC))
-			meat += S.type
 	if(length(meat))
 		var/num = rand(1, length(meat))
 		for(var/i = 0, i < num, i++)

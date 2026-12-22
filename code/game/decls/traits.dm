@@ -23,6 +23,9 @@
 // Permanent blindness, it doesn't heal by itself like eye_blind does.
 /decl/trait/blind
 
+// The mob's fingers are too big to fire a gun.
+/decl/trait/chunky_fingers
+
 // Makes a mob hurt itself or drop things by accident, see fumbles().
 /decl/trait/clumsy
 

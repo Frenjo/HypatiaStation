@@ -20,10 +20,17 @@
 		return DNA_DEFAULT_BOUNDS
 	return BOUNDS
 
-// Give Random Bad Mutation to M
+// Returns TRUE if we have DNA that can be read or altered by somebody else, changelings can always alter their own.
+/mob/proc/has_usable_dna()
+	return isnotnull(dna) && !(MUTATION_NO_CLONE in mutations)
+
+/mob/living/carbon/human/has_usable_dna()
+	return ..() && !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_SCAN)
+
+// Give Random Bad Mutation to M, returns TRUE if it could be mutated.
 /proc/randmutb(mob/living/M)
-	if(!M)
-		return
+	if(!M?.has_usable_dna())
+		return FALSE
 	M.dna.check_integrity()
 	var/block = pick(\
 		GLOBL.dna_data.blind_block, GLOBL.dna_data.deaf_block, GLOBL.dna_data.clumsy_block, GLOBL.dna_data.fake_block,\
@@ -31,10 +38,11 @@
 		GLOBL.dna_data.headache_block, GLOBL.dna_data.hallucination_block\
 	)
 	M.dna.SetSEState(block, 1)
+	return TRUE
 
 // Give Random Good Mutation to M
 /proc/randmutg(mob/living/M)
-	if(!M)
+	if(!M?.has_usable_dna())
 		return
 	M.dna.check_integrity()
 	var/block = pick(\
@@ -47,14 +55,14 @@
 
 // Random Appearance Mutation
 /proc/randmuti(mob/living/M)
-	if(!M)
+	if(!M?.has_usable_dna())
 		return
 	M.dna.check_integrity()
 	M.dna.SetUIValue(rand(1, DNA_UI_LENGTH), rand(1, 4095))
 
 // Scramble UI or SE.
 /proc/scramble(UI, mob/M, prob)
-	if(!M)
+	if(!M?.has_usable_dna())
 		return
 	M.dna.check_integrity()
 	if(UI)

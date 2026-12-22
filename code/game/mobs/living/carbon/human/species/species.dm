@@ -1,7 +1,7 @@
 /*
  * Species
  *
- * Should make for much cleaner and easier to maintain mutantrace code.
+ * Should make for much cleaner and easier to maintain species code.
  */
 /decl/species
 	var/name												// Species name.
@@ -24,7 +24,6 @@
 		/decl/unarmed_attack/bite
 	)
 
-	var/mutantrace								// Safeguard due to old code.
 	var/list/traits = list(/decl/trait/advanced_tool_user, /decl/trait/literate)	// The traits that everybody of this species is born with.
 	var/insulated								// Immune to electrocution.
 
@@ -86,6 +85,7 @@
 	)
 
 	var/has_appendix = TRUE				// Whether it can get appendicitis.
+	var/has_bones = TRUE				// Whether its limbs can be fractured.
 	var/contamination_immune = FALSE	// Whether wearing or carrying plasma contaminated items is harmless.
 	var/is_telepathic = FALSE			// Whether it hears telepathy clearly, instead of it hurting.
 	var/smashes_walls = FALSE			// Whether it can punch through walls without being a hulk.

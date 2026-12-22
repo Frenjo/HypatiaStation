@@ -56,7 +56,7 @@
 		to_chat(user, SPAN_WARNING("Your meaty finger is much too large for the trigger guard!"))
 		return FALSE
 
-	if(user.dna?.mutantrace == "adamantine")
+	if(user.has_trait(/decl/trait/chunky_fingers))
 		to_chat(user, SPAN_WARNING("Your metal fingers don't fit in the trigger guard!"))
 		return FALSE
 

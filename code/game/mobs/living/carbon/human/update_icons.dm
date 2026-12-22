@@ -66,7 +66,6 @@ There are several things that need to be remembered:
 
 >	There are also these special cases:
 		update_mutations()	//handles updating your appearance for certain mutations.  e.g TK head-glows
-		update_mutantrace()	//handles updating your appearance after setting the mutantrace var
 		UpdateDamageIcon()	//handles damage overlays for brute/burn damage //(will rename this when I geta round to it)
 		update_body()	//Handles updating your mob's icon to reflect their gender/race/complexion etc
 		update_hair()	//Handles updating your hair overlay (used to be update_face, but mouth and
@@ -104,31 +103,30 @@ Please contact me on #coderbus IRC. ~Carn x
 */
 
 //Human Overlays Indexes/////////
-#define MUTANTRACE_LAYER		1		//TODO: make part of body?
-#define MUTATIONS_LAYER			2
-#define DAMAGE_LAYER			3
-#define UNIFORM_LAYER			4
-#define ID_LAYER				5
-#define SHOES_LAYER				6
-#define GLOVES_LAYER			7
-#define EARS_LAYER				8
-#define SUIT_LAYER				9
-#define TAIL_LAYER				10		//bs12 specific. this hack is probably gonna come back to haunt me
-#define GLASSES_LAYER			11
-#define BELT_LAYER				12		//Possible make this an overlay of somethign required to wear a belt?
-#define SUIT_STORE_LAYER		13
-#define BACK_LAYER				14
-#define HAIR_LAYER				15		//TODO: make part of head layer?
-#define FACEMASK_LAYER			16
-#define HEAD_LAYER				17
-#define COLLAR_LAYER			18
-#define HANDCUFF_LAYER			19
-#define LEGCUFF_LAYER			20
-#define L_HAND_LAYER			21
-#define R_HAND_LAYER			22
-#define FIRE_LAYER				23
-#define TARGETED_LAYER			24		//BS12: Layer for the target overlay from weapon targeting system
-#define TOTAL_LAYERS			24
+#define MUTATIONS_LAYER			1
+#define DAMAGE_LAYER			2
+#define UNIFORM_LAYER			3
+#define ID_LAYER				4
+#define SHOES_LAYER				5
+#define GLOVES_LAYER			6
+#define EARS_LAYER				7
+#define SUIT_LAYER				8
+#define TAIL_LAYER				9		//bs12 specific. this hack is probably gonna come back to haunt me
+#define GLASSES_LAYER			10
+#define BELT_LAYER				11		//Possible make this an overlay of somethign required to wear a belt?
+#define SUIT_STORE_LAYER		12
+#define BACK_LAYER				13
+#define HAIR_LAYER				14		//TODO: make part of head layer?
+#define FACEMASK_LAYER			15
+#define HEAD_LAYER				16
+#define COLLAR_LAYER			17
+#define HANDCUFF_LAYER			18
+#define LEGCUFF_LAYER			19
+#define L_HAND_LAYER			20
+#define R_HAND_LAYER			21
+#define FIRE_LAYER				22
+#define TARGETED_LAYER			23		//BS12: Layer for the target overlay from weapon targeting system
+#define TOTAL_LAYERS			23
 //////////////////////////////////
 
 /mob/living/carbon/human
@@ -241,6 +239,10 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 	var/g = (gender == FEMALE ? "f" : "m")
 	var/has_head = 0
 
+	// Our limbs use these to make their icons.
+	race_icon = skeleton ? 'icons/mob/human_races/r_skeleton.dmi' : species.icobase
+	deform_icon = skeleton ? race_icon : species.deform
+
 	//CACHING: Generate an index key from visible bodyparts.
 	//0 = destroyed, 1 = normal, 2 = robotic, 3 = necrotic.
 
@@ -283,7 +285,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		for(var/datum/organ/external/part in organs)
 			var/icon/temp //Hold the bodypart icon for processing.
 
-			if(part.status & ORGAN_DESTROYED)
+			if(part == chest || part.status & ORGAN_DESTROYED) // The chest is what everything else gets drawn on to.
 				continue
 
 			if(istype(part, /datum/organ/external/groin) || istype(part, /datum/organ/external/head))
@@ -461,35 +463,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		update_icons()
 
 
-/mob/living/carbon/human/proc/update_mutantrace(update_icons = 1)
-	var/fat
-	if(MUTATION_FAT in mutations)
-		fat = "fat"
-//	var/g = "m"
-//	if (gender == FEMALE)	g = "f"
-//BS12 EDIT
-	var/skeleton = (MUTATION_SKELETON in src.mutations)
-	if(skeleton)
-		race_icon = 'icons/mob/human_races/r_skeleton.dmi'
-	else
-		//Icon data is kept in species datums within the mob.
-		race_icon = species.icobase
-		deform_icon = species.deform
-
-	if(dna)
-		switch(dna.mutantrace)
-			if("golem", "slime", "shadow", "adamantine")
-				overlays_standing[MUTANTRACE_LAYER] = image("icon" = 'icons/effects/genetics.dmi', "icon_state" = "[dna.mutantrace][fat]_[gender]_s")
-			else
-				overlays_standing[MUTANTRACE_LAYER] = null
-
-	if(!dna || !(dna.mutantrace in list("golem", "metroid")))
-		update_body(0)
-
-	update_hair(0)
-	if(update_icons)
-		update_icons()
-
 //Call when target overlay should be added/removed
 /mob/living/carbon/human/update_targeted(update_icons = 1)
 	if(targeted_by && target_locked)
@@ -509,7 +482,8 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 	if(monkeyizing)
 		return
 	update_mutations(0)
-	update_mutantrace(0)
+	update_body(0)
+	update_hair(0)
 	update_inv_wear_uniform(0)
 	update_inv_id_store(0)
 	update_inv_gloves(0)
@@ -964,7 +938,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 	return face_lying_image
 
 //Human Overlays Indexes/////////
-#undef MUTANTRACE_LAYER
 #undef MUTATIONS_LAYER
 #undef DAMAGE_LAYER
 #undef UNIFORM_LAYER

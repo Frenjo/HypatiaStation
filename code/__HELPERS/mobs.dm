@@ -417,3 +417,12 @@
 	for_no_type_check(var/mob/M, GLOBL.mob_list)
 		if(isnotnull(M.client))
 			. += M
+
+// Returns the typepaths of every species that can be picked at random, leaving out any with the provided flags.
+/proc/get_random_species_choices(excluded_flags = 0)
+	RETURN_TYPE(/list)
+
+	. = list()
+	for_no_type_check(var/decl/species/species, GET_DECL_SUBTYPE_INSTANCES(/decl/species))
+		if(!HAS_SPECIES_FLAGS(species, (SPECIES_FLAG_NOT_RANDOM | excluded_flags)))
+			. += species.type

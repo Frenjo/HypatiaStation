@@ -29,7 +29,7 @@
 		var/mob/living/carbon/human/C = candidates[1]
 
 		var/acute = prob(15)
-		if(prob(75))
+		if(prob(75) && length(C.internal_organs))
 			//internal organ infection
 			var/datum/organ/internal/I = pick(C.internal_organs)
 

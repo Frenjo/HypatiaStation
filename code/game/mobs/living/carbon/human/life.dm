@@ -190,9 +190,8 @@
 					radiation -= 3
 					adjustToxLoss(3)
 					damage = 1
-					if(prob(1))
+					if(prob(1) && randmutb(src))
 						to_chat(src, SPAN_WARNING("You mutate!"))
-						randmutb(src)
 						domutcheck(src, null)
 						emote("gasp")
 					updatehealth()
@@ -986,20 +985,6 @@
 				adjustOxyLoss(-(light_amount))
 				//TODO: heal wounds, heal broken limbs.
 
-	if(dna?.mutantrace == "shadow")
-		var/light_amount = 0
-		if(isturf(loc))
-			var/turf/T = loc
-			var/atom/movable/lighting_overlay/L = locate(/atom/movable/lighting_overlay) in T
-			if(isnotnull(L))
-				light_amount = L.lum_r + L.lum_g + L.lum_b //hardcapped so it's not abused by having a ton of flashlights
-			else
-				light_amount = 10
-		if(light_amount > 2) //if there's enough light, start dying
-			take_overall_damage(1, 1)
-		else if(light_amount < 2) //heal in the dark
-			heal_overall_damage(1, 1)
-
 /*	//The fucking FAT mutation is the dumbest shit ever. It makes the code so difficult to work with
 	if(MUTATION_FAT in mutations)
 		if(overeatduration < 100)
@@ -1231,14 +1216,6 @@
 		sight &= ~(SEE_TURFS | SEE_MOBS | SEE_OBJS)
 		see_in_dark = species.darksight
 		see_invisible = see_in_dark > 2 ? SEE_INVISIBLE_LEVEL_ONE : SEE_INVISIBLE_LIVING
-		if(isnotnull(dna))
-			switch(dna.mutantrace)
-				if("slime")
-					see_in_dark = 3
-					see_invisible = SEE_INVISIBLE_LEVEL_ONE
-				if("shadow")
-					see_in_dark = 8
-					see_invisible = SEE_INVISIBLE_LEVEL_ONE
 
 		if(MUTATION_XRAY in mutations)
 			sight |= SEE_TURFS|SEE_MOBS|SEE_OBJS
