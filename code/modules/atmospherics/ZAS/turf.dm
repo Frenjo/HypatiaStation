@@ -104,7 +104,7 @@
 			//This happens when windows move or are constructed. We need to rebuild.
 			if((previously_open & d) && isopenturf(unsim))
 				var/turf/open/sim = unsim
-				if(sim.zone == zone)
+				if(zone && sim.zone == zone) // Neither of them have one if they've only just been created.
 					zone.rebuild()
 					return
 

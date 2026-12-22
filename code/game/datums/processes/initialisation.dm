@@ -11,6 +11,9 @@ PROCESS_DEF(initialisation)
 	// Before this, atoms are left for the pass to find in world. From this point on, /atom/New() queues them instead.
 	var/initialisation_started = FALSE
 
+	// Whether we're currently setting up a map, either the whole world at startup or a map template that's just been loaded.
+	var/initialising_map = FALSE
+
 	var/list/atom/late_loaders
 	var/list/atom/late_qdels
 
@@ -20,6 +23,7 @@ PROCESS_DEF(initialisation)
 
 	// Anything created from here on, such as by another atom's initialise(), gets queued by /atom/New().
 	initialisation_started = TRUE
+	initialising_map = TRUE
 
 	to_world(SPAN_DANGER("↪ Initialising atoms..."))
 	for(var/atom/A in world)
@@ -29,6 +33,20 @@ PROCESS_DEF(initialisation)
 			continue
 		initialise_atom(A, TRUE)
 	// Atoms created during the pass above are initialised as part of the mapload, so they get late initialised alongside everything else.
+	finish_initialising_map()
+
+/*
+ * initialise_map()
+ * Initialises everything that was created by loading a map template, in the same way as the rest of the map is at startup.
+ */
+/datum/process/initialisation/proc/initialise_map()
+	// If something else is already being set up then this will be as well.
+	if(initialising_map)
+		return
+	initialising_map = TRUE
+	finish_initialising_map()
+
+/datum/process/initialisation/proc/finish_initialising_map()
 	initialise_queued_atoms(TRUE)
 
 	// Atoms can be deleted by other atoms' late_initialise() before we get to them.
@@ -45,6 +63,7 @@ PROCESS_DEF(initialisation)
 		A.late_initialise()
 		qdel(A)
 	late_qdels.Cut()
+	initialising_map = FALSE
 
 	// Atoms created during late initialisation are initialised normally, as the late pass has already happened.
 	initialise_queued_atoms(FALSE)
@@ -52,7 +71,7 @@ PROCESS_DEF(initialisation)
 /*
  * initialise_queued_atoms()
  * Initialises everything in the queue right away, including anything queued while doing so.
- * Used during setup(), where atoms need to be initialised before startup continues rather than waiting for do_work().
+ * Used when setting up a map, where atoms need to be initialised before anything else happens rather than waiting for do_work().
  */
 /datum/process/initialisation/proc/initialise_queued_atoms(mapload)
 	while(length(GLOBL.queued_initialisations))

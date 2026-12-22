@@ -52,7 +52,7 @@
 	var/datum/trackable/TB = new()
 	for(var/mob/living/M in GLOBL.mob_list)
 		// Easy checks first.
-		// Don't detect mobs on CentCom. Since the wizard den is on CentCom, we only need this.
+		// Don't detect mobs on CentCom. The wizard's den is on an admin level as well, so we only need this.
 		var/turf/T = GET_TURF(M)
 		if(isnull(T))
 			continue

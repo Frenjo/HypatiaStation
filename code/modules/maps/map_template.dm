@@ -4,15 +4,22 @@
  * A piece of map in its own .dmm file which can be put anywhere, instead of being compiled in at a fixed place.
  * Every template's file should also be listed in maps/~templates/_compile_check.dm.
  *
- * These can currently only be loaded while the world is starting, before the master controller is set up.
- * That way the normal startup takes care of initialising everything, along with its air, lighting and power.
+ * Anything loaded while the world is starting is set up by the normal startup along with the rest of the map.
+ * After that, load() does it instead.
  */
 /datum/map_template
 	var/name
 	// The template's .dmm file, starting from the main folder.
 	var/path
 
+	// The type of level that this gets if it's loaded onto a new one.
+	var/level_path = /datum/map_level/template
+
 	var/datum/parsed_map/parsed_map
+
+// Nobody can get to or from these without a shuttle or a teleporter.
+/datum/map_level/template
+	flags = MAP_LEVEL_FLAG_ADMIN
 
 // Returns the template's map, which is only read from the file the first time.
 /datum/map_template/proc/get_map()
@@ -30,8 +37,6 @@
  */
 /datum/map_template/proc/load(turf/corner)
 	. = FALSE
-	if(isnotnull(global.CTmaster))
-		CRASH("Attempted to load the map template [name] after startup.")
 	if(isnull(corner))
 		CRASH("Attempted to load the map template [name] without anywhere to put it.")
 
@@ -73,7 +78,38 @@
 		var/datum/parsed_tile/tile = used_turfs[T]
 		for(var/i in 1 to length(tile.movable_paths))
 			create_with_attributes(tile.movable_paths[i], T, tile.movable_attributes[i])
+
+	// The air and lighting are taken care of by change_turf().
+	if(global.PCinitialisation?.initialisation_started)
+		global.PCinitialisation.initialise_map()
+		global.PCmachinery.make_missing_powernets()
+		// Areas tell their machines whether there's any power when they're initialised, but these ones might have already existed.
+		var/list/area/areas = list()
+		for_no_type_check(var/turf/T, used_turfs)
+			areas |= T.loc
+		for_no_type_check(var/area/A, areas)
+			A.power_change()
 	return TRUE
+
+/*
+ * load_on_new_level()
+ * Puts the template in the middle of a new level of its own.
+ * Returns the bottom left turf of where it went, or null if it couldn't be loaded.
+ */
+/datum/map_template/proc/load_on_new_level()
+	RETURN_TYPE(/turf)
+
+	var/datum/parsed_map/map = get_map()
+	if(!map.width || !map.height)
+		return null
+
+	var/datum/map_level/level = GLOBL.current_map.add_level(level_path)
+	level.name = name
+	var/turf/corner = locate(floor((world.maxx - map.width) / 2) + 1, floor((world.maxy - map.height) / 2) + 1, level.z)
+	if(!load(corner))
+		return null
+	TO_WORLD_LOG("Loaded the [name] onto level [level.z].")
+	return corner
 
 /datum/map_template/proc/load_turf(turf/T, datum/parsed_tile/tile)
 	if(isnull(tile.turf_path) || (T.type == tile.turf_path && !length(tile.turf_attributes)))

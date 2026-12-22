@@ -197,9 +197,6 @@
 	icon_state = "swall15"
 	},
 /area/centcom/rescue_shuttle/one)
-"aM" = (
-/turf/closed/wall/reinforced/riveted,
-/area/enemy/wizard_station)
 "aN" = (
 /obj/machinery/computer/ordercomp,
 /turf/open/floor/tiled/grey,
@@ -501,10 +498,6 @@
 /obj/item/clothing/glasses/night,
 /turf/open/floor/shuttle/red,
 /area/shuttle/syndicate/mercenary/start)
-"bK" = (
-/obj/effect/window_spawner/reinforced_plasma,
-/turf/open/floor/plating/metal,
-/area/enemy/wizard_station)
 "bL" = (
 /obj/machinery/autolathe{
 	desc = "Your typical Autolathe. It appears to have much more options than your regular one, however...";
@@ -614,12 +607,6 @@
 	tag = "icon-desert"
 	},
 /area/centcom/holding)
-"ch" = (
-/obj/structure/shuttle/engine/propulsion/burst/left{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/enemy/wizard_station)
 "ci" = (
 /obj/machinery/door/poddoor{
 	id = "thunderdomegen";
@@ -961,15 +948,6 @@
 	},
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/two)
-"du" = (
-/obj/structure/window/plasmareinforced{
-	dir = 4
-	},
-/obj/structure/shuttle/engine/heater{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/enemy/wizard_station)
 "dv" = (
 /turf/closed/wall/shuttle{
 	icon_state = "swall14"
@@ -1077,11 +1055,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/living)
-"dU" = (
-/obj/structure/closet/cabinet,
-/obj/item/satchel,
-/turf/open/floor/carpet,
-/area/enemy/wizard_station)
 "dW" = (
 /turf/open/floor{
 	dir = 8;
@@ -1842,11 +1815,6 @@
 	},
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/one)
-"hA" = (
-/obj/structure/stool/bed,
-/obj/item/bedsheet/rd,
-/turf/open/floor/carpet,
-/area/enemy/wizard_station)
 "hB" = (
 /obj/item/radio/intercom{
 	broadcasting = 1;
@@ -1921,9 +1889,6 @@
 	},
 /turf/open/floor/plating/snow,
 /area/enemy/syndicate/mothership)
-"hR" = (
-/turf/open/floor/carpet,
-/area/enemy/wizard_station)
 "hS" = (
 /obj/structure/flora/ausbushes/brflowers,
 /obj/effect/decal/floor/siding/wood/border,
@@ -1932,12 +1897,6 @@
 "hT" = (
 /turf/closed/wall/shuttle/corner/interior/white/nw,
 /area/shuttle/transport/centcom)
-"hU" = (
-/obj/structure/shuttle/engine/propulsion/burst/right{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/enemy/wizard_station)
 "hV" = (
 /turf/space,
 /area/shuttle/escape_pod/four/centcom)
@@ -2051,18 +2010,6 @@
 /obj/machinery/light,
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/holding)
-"iD" = (
-/obj/structure/window/plasmareinforced{
-	dir = 4
-	},
-/obj/structure/shuttle/engine/heater{
-	dir = 8
-	},
-/obj/structure/shuttle/engine/heater{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/enemy/wizard_station)
 "iE" = (
 /turf/open/floor/plating/metal,
 /area/centcom)
@@ -2132,11 +2079,6 @@
 "iY" = (
 /turf/closed/wall/shuttle/corner/interior/white/nw,
 /area/centcom/rescue_shuttle/two)
-"iZ" = (
-/obj/structure/table/woodentable,
-/obj/item/flashlight/lamp,
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
 "ja" = (
 /obj/structure/rack,
 /obj/item/clothing/under/color/green,
@@ -2193,10 +2135,6 @@
 	icon_state = "bar"
 	},
 /area/centcom/living)
-"jk" = (
-/obj/machinery/light,
-/turf/open/floor/carpet,
-/area/enemy/wizard_station)
 "jl" = (
 /obj/machinery/vending/cigarette,
 /turf/open/floor/shuttle/blue,
@@ -2527,12 +2465,6 @@
 /obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"lc" = (
-/obj/structure/mirror{
-	pixel_y = -32
-	},
-/turf/open/floor/carpet,
-/area/enemy/wizard_station)
 "ld" = (
 /obj/structure/shuttle/engine/propulsion,
 /turf/open/floor/plating/metal/shuttle/airless,
@@ -2766,16 +2698,6 @@
 /obj/machinery/computer/security,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
-"mj" = (
-/obj/structure/window/plasmareinforced{
-	dir = 8
-	},
-/obj/structure/window/plasmareinforced{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/molten_item,
-/turf/open/floor/tiled/freezer,
-/area/enemy/wizard_station)
 "mk" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/shuttle/blue,
@@ -2840,14 +2762,6 @@
 	},
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"mH" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/machinery/door/window/northright,
-/obj/effect/decal/remains/human,
-/turf/open/floor/tiled/freezer,
-/area/enemy/wizard_station)
 "mK" = (
 /obj/structure/stool/bed/chair{
 	dir = 1
@@ -2860,10 +2774,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/tdome/admin)
-"mM" = (
-/obj/machinery/door/window/southleft,
-/turf/open/floor/carpet,
-/area/enemy/wizard_station)
 "mO" = (
 /obj/structure/table/woodentable{
 	dir = 5
@@ -3206,14 +3116,6 @@
 /obj/machinery/vending/snack,
 /turf/open/floor/tiled/dark,
 /area/centcom/control)
-"ou" = (
-/obj/structure/window/plasmareinforced,
-/obj/structure/window/plasmareinforced{
-	dir = 8
-	},
-/obj/effect/decal/remains/human,
-/turf/open/floor/tiled/freezer,
-/area/enemy/wizard_station)
 "ow" = (
 /obj/effect/decal/floor/coloured/green{
 	dir = 1
@@ -3655,13 +3557,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/living)
-"qc" = (
-/obj/structure/window/plasmareinforced,
-/mob/living/simple/hostile/creature{
-	name = "Experiment 35b"
-	},
-/turf/open/floor/tiled/freezer,
-/area/enemy/wizard_station)
 "qd" = (
 /obj/machinery/door/airlock/centcom{
 	name = "Fire Director Station";
@@ -3974,10 +3869,6 @@
 	},
 /turf/open/floor/shuttle/red,
 /area/shuttle/specops/centcom)
-"rG" = (
-/obj/structure/closet/secure/freezer/fridge,
-/turf/open/floor/tiled/cafeteria,
-/area/enemy/wizard_station)
 "rI" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -4213,17 +4104,6 @@
 "sA" = (
 /turf/closed/wall/shuttle/corner/interior/white/nw,
 /area/shuttle/supply/centcom)
-"sD" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/structure/table/woodentable,
-/obj/machinery/microwave{
-	pixel_x = -1;
-	pixel_y = 6
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/enemy/wizard_station)
 "sI" = (
 /obj/effect/decal/floor/coloured/green{
 	dir = 9
@@ -4476,11 +4356,6 @@
 	},
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
-"uf" = (
-/obj/structure/table/woodentable,
-/obj/item/box/donkpockets,
-/turf/open/floor/tiled/cafeteria,
-/area/enemy/wizard_station)
 "ug" = (
 /obj/machinery/computer/card/centcom,
 /turf/open/floor/wood,
@@ -5085,10 +4960,6 @@
 	},
 /turf/open/floor/shuttle/red,
 /area/shuttle/syndicate/mercenary/start)
-"wX" = (
-/obj/structure/lattice,
-/turf/space,
-/area/space)
 "wY" = (
 /obj/machinery/vending/coffee,
 /turf/open/floor/shuttle/blue,
@@ -5156,16 +5027,6 @@
 	},
 /turf/open/floor/shuttle/white,
 /area/shuttle/escape/centcom)
-"xq" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/structure/table/woodentable,
-/obj/effect/decal/floor/chapel/red{
-	dir = 8
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/enemy/wizard_station)
 "xr" = (
 /obj/structure/closet/secure/medical/medicine{
 	pixel_x = 5
@@ -5888,10 +5749,6 @@
 /obj/structure/closet/secure/courtroom,
 /turf/open/floor/carpet,
 /area/centcom/control)
-"AO" = (
-/obj/machinery/computer/security/wooden_tv,
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
 "AP" = (
 /obj/machinery/computer/communications,
 /turf/open/floor/shuttle/blue,
@@ -6110,12 +5967,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom/shuttle_dock/emergency)
-"BZ" = (
-/obj/structure/table/woodentable,
-/obj/machinery/librarycomp,
-/obj/effect/decal/floor/chapel/red,
-/turf/open/floor/tiled/dark_chapel,
-/area/enemy/wizard_station)
 "Cc" = (
 /turf/closed/wall/shuttle{
 	icon_state = "swallc3inv"
@@ -6230,9 +6081,6 @@
 "CA" = (
 /turf/closed/wall/reinforced/riveted,
 /area/centcom/shuttle_dock/emergency)
-"CB" = (
-/turf/open/floor/shuttle/purple,
-/area/enemy/wizard_station)
 "CC" = (
 /turf/closed/wall/shuttle{
 	icon_state = "swallc4inv"
@@ -6394,17 +6242,6 @@
 "Do" = (
 /turf/closed/wall/shuttle/corner/exterior/white/ne,
 /area/shuttle/escape/centcom)
-"Dp" = (
-/obj/structure/table/woodentable,
-/obj/item/paper{
-	info = "<p><b>LIST OF SPELLS AVAILABLE</b></p><p>Magic Missile:<br>This spell fires several, slow moving, magic projectiles at nearby targets. If they hit a target, it is paralyzed and takes minor damage.</p><p>Fireball:<br>This spell fires a fireball at a target and does not require wizard garb. Be careful not to fire it at people that are standing next to you.</p><p>Disintegrate:</br>This spell instantly kills somebody adjacent to you with the vilest of magick. It has a long cooldown.</p><p>Disable Technology:<br>This spell disables all weapons, cameras and most other technology in range.</p><p>Smoke:<br>This spell spawns a cloud of choking smoke at your location and does not require wizard garb.</p><p>Blind:<br>This spell temporarly blinds a single person and does not require wizard garb.<p>Forcewall:<br>This spell creates an unbreakable wall that lasts for 30 seconds and does not require wizard garb.</p><p>Blink:<br>This spell randomly teleports you a short distance. Useful for evasion or getting into areas if you have patience.</p><p>Teleport:<br>This spell teleports you to a type of area of your selection. Very useful if you are in danger, but has a decent cooldown, and is unpredictable.</p><p>Mutate:<br>This spell causes you to turn into a hulk, and gain telekinesis for a short while.</p><p>Ethereal Jaunt:<br>This spell creates your ethereal form, temporarily making you invisible and able to pass through walls.</p><p>Knock:<br>This spell opens nearby doors and does not require wizard garb.</p>";
-	name = "List of Available Spells (READ)"
-	},
-/obj/effect/landmark{
-	name = "Teleport-Scroll"
-	},
-/turf/open/floor/shuttle/purple,
-/area/enemy/wizard_station)
 "Dq" = (
 /turf/open/floor/plating/metal,
 /area/centcom/specops)
@@ -6704,10 +6541,6 @@
 /obj/machinery/vending/engineering,
 /turf/open/floor/plating/metal/shuttle,
 /area/centcom/rescue_shuttle/two)
-"EC" = (
-/obj/machinery/vending/magivend,
-/turf/open/floor/shuttle/purple,
-/area/enemy/wizard_station)
 "EE" = (
 /obj/machinery/light{
 	dir = 4
@@ -6857,9 +6690,6 @@
 	icon_state = "bar"
 	},
 /area/centcom/living)
-"Fj" = (
-/turf/open/floor/tiled/cafeteria,
-/area/enemy/wizard_station)
 "Fk" = (
 /turf/space,
 /area/shuttle/escape_pod/two/centcom)
@@ -6885,14 +6715,6 @@
 "Fq" = (
 /turf/open/floor/shuttle/red,
 /area/shuttle/syndicate/elite/mothership)
-"Fr" = (
-/obj/structure/table/woodentable,
-/obj/item/kitchen/utensil/knife,
-/obj/item/reagent_holder/food/drinks/britcup,
-/obj/item/kitchen/utensil/fork,
-/obj/item/kitchen/utensil/spoon,
-/turf/open/floor/tiled/cafeteria,
-/area/enemy/wizard_station)
 "Fs" = (
 /obj/structure/closet/secure/freezer/meat,
 /turf/open/floor/tiled/white,
@@ -7123,12 +6945,6 @@
 /obj/structure/shuttle/engine/propulsion/right,
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/shuttle/syndicate/mercenary/start)
-"Gu" = (
-/obj/machinery/door/poddoor,
-/obj/machinery/door/airlock/external,
-/obj/effect/mapping_helper/airlock/lock,
-/turf/open/floor/reinforced,
-/area/enemy/wizard_station)
 "Gv" = (
 /turf/closed/wall/shuttle/corner/interior/white/sw,
 /area/centcom/rescue_shuttle/two)
@@ -7292,12 +7108,6 @@
 /obj/structure/closet/secure/bar,
 /turf/open/floor/tiled/freezer,
 /area/centcom/holding)
-"Hs" = (
-/obj/effect/decal/floor/chapel/red{
-	dir = 1
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/enemy/wizard_station)
 "Ht" = (
 /turf/closed/wall/shuttle/corner/interior/white/se{
 	icon_state = "swall_plating"
@@ -7417,12 +7227,6 @@
 	icon_state = "bar"
 	},
 /area/enemy/syndicate/mothership)
-"HP" = (
-/obj/effect/decal/floor/chapel/red{
-	dir = 4
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/enemy/wizard_station)
 "HQ" = (
 /obj/structure/stool/bed,
 /obj/effect/decal/cleanable/cobweb,
@@ -7642,10 +7446,6 @@
 	},
 /turf/open/floor/shuttle/blue,
 /area/shuttle/administration/centcom)
-"IV" = (
-/obj/machinery/door/airlock/external,
-/turf/open/floor/reinforced,
-/area/enemy/wizard_station)
 "IW" = (
 /obj/structure/rack,
 /obj/item/clothing/head/helmet/space/rig/ert/medical,
@@ -7767,10 +7567,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"JI" = (
-/obj/machinery/door/airlock/glass,
-/turf/open/floor/shuttle/purple,
-/area/enemy/wizard_station)
 "JK" = (
 /obj/structure/holostool,
 /turf/open/floor/holo{
@@ -7905,13 +7701,6 @@
 	icon_state = "bar"
 	},
 /area/enemy/syndicate/mothership)
-"Km" = (
-/obj/structure/sink{
-	dir = 4;
-	pixel_x = 11
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/enemy/wizard_station)
 "Ks" = (
 /turf/open/floor/beach/sand,
 /area/special/beach)
@@ -7944,12 +7733,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/centcom/shuttle_dock/ferry)
-"Kz" = (
-/obj/effect/decal/floor/chapel/red{
-	dir = 8
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/enemy/wizard_station)
 "KA" = (
 /obj/structure/table,
 /obj/item/stamp/captain,
@@ -8187,13 +7970,6 @@
 	icon_state = "sandwater"
 	},
 /area/special/beach)
-"LE" = (
-/obj/structure/rack,
-/obj/item/kitchenknife/ritual,
-/obj/item/kitchenknife/ritual,
-/obj/effect/decal/floor/chapel/red,
-/turf/open/floor/tiled/dark_chapel,
-/area/enemy/wizard_station)
 "LG" = (
 /obj/effect/window_spawner/reinforced,
 /obj/structure/window/reinforced{
@@ -8722,10 +8498,6 @@
 /obj/machinery/door/window/eastleft,
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"Ol" = (
-/mob/living/bot/medbot,
-/turf/open/floor/shuttle/purple,
-/area/enemy/wizard_station)
 "Om" = (
 /obj/effect/decal/floor/coloured/neutral{
 	dir = 4
@@ -8859,13 +8631,6 @@
 	},
 /turf/open/floor/linoleum,
 /area/centcom/creed)
-"OR" = (
-/obj/structure/closet/crate/bin,
-/obj/item/trash/chips,
-/obj/item/trash/raisins,
-/obj/item/trash/cheesie,
-/turf/open/floor/shuttle/purple,
-/area/enemy/wizard_station)
 "OU" = (
 /obj/machinery/computer/security/telescreen{
 	name = "Spec. Ops. Monitor";
@@ -9491,10 +9256,6 @@
 	},
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/one)
-"RI" = (
-/obj/structure/reagent_dispenser/water_cooler,
-/turf/open/floor/tiled/cafeteria,
-/area/enemy/wizard_station)
 "RJ" = (
 /obj/structure/table,
 /obj/item/clipboard,
@@ -9514,19 +9275,6 @@
 	icon_state = "floor"
 	},
 /area/special/holodeck/source/boxing_court)
-"RM" = (
-/obj/machinery/door/window/northright,
-/obj/item/radio/intercom{
-	desc = "Talk through this. Evilly";
-	freerange = 1;
-	frequency = 1213;
-	name = "Syndicate Intercom";
-	pixel_x = -32;
-	subspace_transmission = 1;
-	syndie = 1
-	},
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
 "RN" = (
 /turf/open/floor{
 	icon_state = "bar"
@@ -9886,19 +9634,6 @@
 /obj/mecha/combat/marauder/seraph/fiend/equipped,
 /turf/open/floor/shuttle/red,
 /area/enemy/syndicate/mothership/elite_squad)
-"TF" = (
-/obj/structure/window/plasmareinforced{
-	dir = 1
-	},
-/obj/structure/stool/bed/chair/comfy/brown,
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
-"TG" = (
-/obj/structure/stool/bed/chair{
-	dir = 4
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/enemy/wizard_station)
 "TH" = (
 /obj/effect/landmark{
 	name = "Holding Facility"
@@ -10062,13 +9797,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/tdome/admin)
-"UC" = (
-/obj/machinery/light/small,
-/obj/structure/table/woodentable,
-/obj/item/reagent_holder/food/snacks/chawanmushi,
-/obj/item/kitchen/utensil/spoon,
-/turf/open/floor/tiled/cafeteria,
-/area/enemy/wizard_station)
 "UD" = (
 /obj/structure/stool/bed/chair,
 /turf/open/floor/shuttle/blue,
@@ -10082,12 +9810,6 @@
 /obj/machinery/light,
 /turf/open/floor/tiled/grey,
 /area/centcom/shuttle_dock/arrival)
-"UI" = (
-/obj/structure/stool/bed/chair{
-	dir = 8
-	},
-/turf/open/floor/tiled/cafeteria,
-/area/enemy/wizard_station)
 "UJ" = (
 /turf/closed/wall/shuttle{
 	dir = 5;
@@ -10106,19 +9828,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/living)
-"UQ" = (
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
-"US" = (
-/obj/structure/stool/bed/chair/comfy/brown,
-/obj/effect/landmark/start{
-	name = "wizard"
-	},
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
 "UV" = (
 /obj/effect/landmark{
 	name = "Atmospheric Test Start"
@@ -10231,9 +9940,6 @@
 	icon_state = "bar"
 	},
 /area/enemy/syndicate/mothership)
-"VI" = (
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
 "VK" = (
 /turf/closed/wall/shuttle/corner/exterior/inverted/ne,
 /area/shuttle/syndicate/elite/mothership)
@@ -10482,12 +10188,6 @@
 /obj/structure/table,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
-"WZ" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
 "Xd" = (
 /obj/machinery/light,
 /turf/open/floor/shuttle/blue,
@@ -10675,12 +10375,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/tdome/admin)
-"Ye" = (
-/obj/structure/rack,
-/obj/item/dice/d20,
-/obj/item/dice,
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
 "Yf" = (
 /obj/machinery/sleeper,
 /turf/open/floor/carpet,
@@ -10708,10 +10402,6 @@
 /obj/structure/reagent_dispenser/beerkeg,
 /turf/open/floor/tiled/freezer,
 /area/centcom/holding)
-"Yp" = (
-/obj/structure/bookcase,
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
 "Yq" = (
 /obj/machinery/light{
 	dir = 4
@@ -10828,15 +10518,6 @@
 	icon_state = "floorscorched1"
 	},
 /area/centcom/solitary)
-"YM" = (
-/obj/structure/table/woodentable,
-/obj/item/paper_bin{
-	pixel_x = -3;
-	pixel_y = 7
-	},
-/obj/item/pen,
-/turf/open/floor/linoleum,
-/area/enemy/wizard_station)
 "YN" = (
 /obj/structure/holostool,
 /turf/open/floor/holo{
@@ -15517,11 +15198,11 @@ ua
 ua
 ua
 ua
-aM
-wX
-wX
-wX
-aM
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -15774,11 +15455,11 @@ ua
 ua
 ua
 ua
-aM
-aM
-Gu
-aM
-aM
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -16029,15 +15710,15 @@ ua
 ua
 ua
 ua
-ch
-hU
-aM
-xq
-Hs
-Kz
-aM
-ch
-hU
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 "}
@@ -16285,17 +15966,17 @@ ua
 ua
 ua
 ua
-aM
-du
-iD
-aM
-BZ
-HP
-LE
-aM
-du
-du
-aM
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 "}
 (21,1,1) = {"
@@ -16542,17 +16223,17 @@ ua
 ua
 ua
 ua
-aM
-dU
-jk
-aM
-bK
-IV
-bK
-aM
-UQ
-Yp
-aM
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 "}
 (22,1,1) = {"
@@ -16799,17 +16480,17 @@ ua
 ua
 ua
 ua
-bK
-hA
-lc
-aM
-CB
-CB
-Ol
-aM
-US
-YM
-bK
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 "}
 (23,1,1) = {"
@@ -17056,17 +16737,17 @@ ua
 ua
 ua
 ua
-bK
-hR
-hR
-mM
-CB
-CB
-CB
-RM
-VI
-iZ
-bK
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 "}
 (24,1,1) = {"
@@ -17313,17 +16994,17 @@ ua
 ua
 ua
 ua
-bK
-hR
-mj
-ou
-Dp
-CB
-CB
-TF
-VI
-Ye
-bK
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 "}
 (25,1,1) = {"
@@ -17570,17 +17251,17 @@ ua
 ua
 ua
 ua
-aM
-hR
-mH
-qc
-EC
-CB
-OR
-TF
-WZ
-AO
-aM
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 "}
 (26,1,1) = {"
@@ -17827,17 +17508,17 @@ ua
 ua
 ua
 ua
-aM
-aM
-aM
-aM
-bK
-JI
-bK
-aM
-aM
-aM
-aM
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 "}
 (27,1,1) = {"
@@ -18085,15 +17766,15 @@ ua
 ua
 ua
 ua
-aM
-aM
-rG
-Fj
-Fj
-Fj
-TG
-aM
-aM
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 "}
@@ -18343,13 +18024,13 @@ ua
 ua
 ua
 ua
-aM
-sD
-Fj
-Fj
-RI
-UC
-aM
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -18600,13 +18281,13 @@ ua
 ua
 ua
 ua
-aM
-uf
-Fr
-Km
-Fj
-UI
-aM
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -18857,13 +18538,13 @@ ua
 ua
 ua
 ua
-aM
-aM
-bK
-bK
-bK
-aM
-aM
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua

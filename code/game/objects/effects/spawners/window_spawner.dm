@@ -15,7 +15,7 @@
 
 /obj/effect/window_spawner/initialise()
 	. = ..()
-	if(global.PCticker?.current_state < GAME_STATE_PLAYING)
+	if(global.PCticker?.current_state < GAME_STATE_PLAYING || global.PCinitialisation.initialising_map)
 		activate()
 		return INITIALISE_QDEL
 

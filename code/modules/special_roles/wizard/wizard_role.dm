@@ -25,7 +25,7 @@
 	keeps_job = FALSE
 
 /decl/special_role/wizard/can_start_round()
-	if(length(GLOBL.wizardstart))
+	if(load_den())
 		return TRUE
 
 	message_admins(SPAN_DANGER("A starting location for the wizard could not be found, please report this bug!"))
@@ -33,7 +33,7 @@
 
 /decl/special_role/wizard/setup(mob/living/carbon/human/wizard)
 	. = ..()
-	if(!length(GLOBL.wizardstart))
+	if(!load_den())
 		wizard.forceMove(pick(GLOBL.latejoin))
 		to_chat(wizard, "HOT INSERTION, GO GO GO!")
 	else
@@ -61,6 +61,13 @@
 
 	feedback_set_details("round_end_result", "loss - wizard killed")
 	to_world(SPAN_DANGER("<FONT size = 3>The wizard[length(current_antagonists) > 1 ? "s" : ""] has been killed by the crew! The Space Wizards Federation has been taught a lesson they will not soon forget!</FONT>"))
+
+// Loads the wizard's den the first time that somebody needs it, returning whether there's anywhere in it for them to start.
+/decl/special_role/wizard/proc/load_den()
+	if(!length(GLOBL.wizardstart))
+		var/datum/map_template/base/wizard_den/den = new /datum/map_template/base/wizard_den()
+		den.load_on_new_level()
+	return length(GLOBL.wizardstart) > 0
 
 /decl/special_role/wizard/proc/equip_wizard(mob/living/carbon/human/wizard)
 	if(!istype(wizard))
@@ -137,8 +144,8 @@
 	var/mob/living/body = wizard.current
 	switch(action)
 		if("lair")
-			if(!length(GLOBL.wizardstart))
-				to_chat(user, SPAN_WARNING("This map doesn't have a lair!"))
+			if(!load_den())
+				to_chat(user, SPAN_WARNING("The lair couldn't be loaded!"))
 				return
 			body.forceMove(pick(GLOBL.wizardstart))
 		if("dressup")

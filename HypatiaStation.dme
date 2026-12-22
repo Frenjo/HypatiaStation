@@ -1400,6 +1400,7 @@
 #include "code\modules\admin\verbs\debug.dm"
 #include "code\modules\admin\verbs\diagnostics.dm"
 #include "code\modules\admin\verbs\getlogs.dm"
+#include "code\modules\admin\verbs\load_map_template.dm"
 #include "code\modules\admin\verbs\mapping.dm"
 #include "code\modules\admin\verbs\massmodvar.dm"
 #include "code\modules\admin\verbs\modifyvariables.dm"
@@ -2387,5 +2388,6 @@
 #include "maps\~datum\map.dm"
 #include "maps\~datum\map_level.dm"
 #include "maps\~templates\_compile_check.dm"
+#include "maps\~templates\bases\_bases.dm"
 #include "maps\~templates\ruins\_ruins.dm"
 // END_INCLUDE

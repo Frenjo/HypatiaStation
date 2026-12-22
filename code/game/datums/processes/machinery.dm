@@ -110,8 +110,12 @@ PROCESS_DEF(machinery)
 		if(power_network.made_of_cables)
 			qdel(power_network)
 
+	make_missing_powernets()
+	return TRUE
+
+// Makes powernets for any cables that don't have one yet, such as those in a map template that's just been loaded.
+/datum/process/machinery/proc/make_missing_powernets()
 	for_no_type_check(var/obj/structure/cable/power_cable, GLOBL.cable_list)
 		if(isnull(power_cable.powernet))
 			var/datum/powernet/new_powernet = new /datum/powernet()
 			propagate_network(power_cable, new_powernet)
-	return TRUE

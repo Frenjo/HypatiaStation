@@ -39,6 +39,17 @@ GLOBAL_GLOBL_INIT(datum/map/current_map, new CURRENT_MAP_DATUM())
 		levels[i] = level
 		register_level(level)
 
+// Adds a new empty level to the world after all of the others, returning its datum.
+/datum/map/proc/add_level(level_path)
+	RETURN_TYPE(/datum/map_level)
+
+	world.maxz++
+	var/datum/map_level/level = new level_path()
+	level.z = world.maxz
+	levels.Add(level)
+	register_level(level)
+	return level
+
 // Adds a level to each of the lists that it belongs in.
 /datum/map/proc/register_level(datum/map_level/level)
 	if(level.flags & MAP_LEVEL_FLAG_STATION)
