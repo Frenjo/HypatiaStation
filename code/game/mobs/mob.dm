@@ -959,3 +959,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 
 /mob/proc/updateicon()
 	return
+
+// Called when we start a job which normally takes this long, and returns how long it'll take us. Coordinator hivebots can make some people work faster.
+/mob/proc/start_work(time)
+	return time

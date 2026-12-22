@@ -131,15 +131,13 @@
 /obj/machinery/hivebot/relay/proc/get_channel_ui_data(channel_name)
 	RETURN_TYPE(/alist)
 
-	. = alist("name" = channel_name, "status" = null, "button" = "Drop", "available" = TRUE)
+	. = alist("name" = channel_name, "text" = null, "button" = "Drop", "available" = TRUE)
 	if(channel_name in hivebot_hive.headset_channels)
-		.["status"] = "From Headset"
-	else if(channel_name in decrypted_channels)
-		.["status"] = is_online ? "Listening" : "No Power"
+		.["text"] = "From Headset"
 	else if(channel_name == decrypting_channel)
-		.["status"] = is_online ? "[round(decryption_progress / (1 MINUTE), 0.1)] of [get_minutes_text(DECRYPTION_TIME / (1 MINUTE))]" : "Paused"
+		.["text"] = "[round(decryption_progress / (1 MINUTE), 0.1)] of [get_minutes_text(DECRYPTION_TIME / (1 MINUTE))]"
 		.["button"] = "Stop"
-	else
+	else if(!(channel_name in decrypted_channels))
 		.["button"] = "Decrypt"
 		.["available"] = is_online && isnull(decrypting_channel) && length(decrypted_channels) < get_max_channels()
 

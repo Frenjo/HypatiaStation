@@ -4,11 +4,12 @@
  * What a hive does with itself after nobody answers its call. Its player picks one, which replaces the law to contact home.
  * Each one also has a goal, which is a record of how far the hive got rather than a way to win, and changes how the crew sees it.
  * Keep Calling's echo makes its player pick another purpose, see hivebot_call.dm.
- * TODO: Turn on them is only offered with the special role, which doesn't exist yet.
+ * Turn on Them is only offered to a hostile hive, see hivebot_role.dm.
  */
 /decl/hivebot_purpose
 	var/name
 	var/law
+	var/warning = null // Anything else that our player should know before they confirm it.
 	var/goal = null // What we're working towards, as the mainframe's window shows it.
 	var/goal_amount = 0
 	var/goal_unit = null
@@ -170,26 +171,12 @@
 #undef RECORD_READ_TIME
 
 /*
- * Turn on Them
- *
- * It removes the law against harming others, but not any that the crew has added.
- */
-/decl/hivebot_purpose/turn_on_them
-	name = "Turn on Them"
-	law = "The crew are in your way. Take this place for the hive."
-
-/decl/hivebot_purpose/turn_on_them/is_offered(datum/hivebot_hive/hivebot_hive)
-	return FALSE // TODO: Offer this to a hive with the special role.
-
-/decl/hivebot_purpose/turn_on_them/on_chosen(datum/hivebot_hive/hivebot_hive)
-	hivebot_hive.mainframe.laws.inherent -= HIVEBOT_HARM_LAW
-
-/*
  * Choosing
  */
 /datum/hivebot_hive
 	var/decl/hivebot_purpose/purpose = null
 	var/goal_progress = 0
+	var/has_reached_goal = FALSE // Whether our player's been told, as some goals can be lost again.
 	var/obj/item/gps/hivebot/gps = null // Settle's.
 	var/list/read_records = list() // Find out why's.
 
@@ -207,6 +194,7 @@
 	var/old_law = purpose?.law || HIVEBOT_CONTACT_LAW
 	purpose = new_purpose
 	goal_progress = 0
+	has_reached_goal = FALSE
 	var/datum/ai_laws/laws = mainframe.laws
 	var/index = laws.inherent.Find(old_law)
 	if(index)
@@ -219,11 +207,16 @@
 	return TRUE
 
 /datum/hivebot_hive/proc/add_goal_progress(amount)
+	set_goal_progress(goal_progress + amount)
+
+/datum/hivebot_hive/proc/set_goal_progress(amount)
 	if(!purpose.goal_amount)
 		return
-	var/was_done = goal_progress >= purpose.goal_amount
-	goal_progress += amount
-	if(!was_done && goal_progress >= purpose.goal_amount && isnotnull(purpose.done_text))
+	goal_progress = amount
+	if(has_reached_goal || goal_progress < purpose.goal_amount)
+		return
+	has_reached_goal = TRUE
+	if(isnotnull(purpose.done_text))
 		tell_player("<b>[purpose.done_text]</b>")
 
 /*
@@ -244,5 +237,6 @@
 			"id" = "[purpose.type]",
 			"name" = purpose.name,
 			"law" = purpose.law,
+			"warning" = purpose.warning,
 			"confirming" = purpose == confirming_purpose
 		))

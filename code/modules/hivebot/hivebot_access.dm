@@ -3,6 +3,7 @@
  *
  * Hives don't have any access to the station, but hivebots can get some by scanning IDs. Using an ID on any hivebot takes it away.
  * This follows the ID itself, so changing or destroying it also changes what the hive can use.
+ * They also get the access of whatever ID an implanted person is wearing, see hivebot_implant.dm.
  */
 #define ID_SCAN_TIME (3 SECONDS)
 
@@ -23,6 +24,10 @@
 	var/list/access = list()
 	for_no_type_check(var/obj/item/card/id/id_card, get_shared_ids())
 		access |= id_card.get_access()
+	for_no_type_check(var/obj/item/implant/hivebot/implant, implants)
+		var/obj/item/card/id/id_card = implant.is_connected() ? implant.get_worn_id() : null
+		if(isnotnull(id_card))
+			access |= id_card.get_access()
 	return thing.check_access_list(access)
 
 /datum/hivebot_hive/proc/share_id(obj/item/card/id/id_card, mob/living/silicon/robot/hivebot/scanner)

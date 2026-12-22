@@ -108,7 +108,7 @@
 	if(istype(tool, /obj/item/pickaxe))
 		var/obj/item/pickaxe/P = tool
 		to_chat(user, SPAN_INFO("You start [P.drill_verb] \the [src]."))
-		if(do_after(user, P.dig_time * hardness))
+		if(do_after(user, user.start_work(P.dig_time * hardness)))
 			to_chat(user, SPAN_INFO("You finish [P.drill_verb] \the [src]."))
 			Dismantle()
 		return TRUE

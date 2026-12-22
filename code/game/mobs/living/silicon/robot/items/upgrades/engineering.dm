@@ -13,12 +13,16 @@
 	origin_tech = /datum/design/robofab/robot_upgrade/experimental_welder::req_tech
 
 	require_model = TRUE
-	model_types = list(/obj/item/robot_model/engineering)
+	model_types = list(
+		/obj/item/robot_model/engineering,
+		/obj/item/robot_model/hivebot/engineering,
+		/obj/item/robot_model/hivebot/coordinator
+	)
 
 /obj/item/robot_upgrade/experimental_welder/action(mob/living/silicon/robot/robby, mob/living/user)
 	if(!..())
 		return FALSE
-	var/obj/item/robot_model/engineering/model = robby.model
+	var/obj/item/robot_model/model = robby.model
 	if(locate(/obj/item/welding_torch/experimental) in model.modules)
 		to_chat(user, SPAN_WARNING("\The [robby] already has an experimental welding torch installed!")) // Can only have one!
 		return FALSE

@@ -5,6 +5,7 @@
 	var/artifact_id
 	var/artifact_find_type
 	var/artifact_detect_range
+	var/is_sturdy = FALSE // Whether we're safely uncovered by anything that destroys the rock that we're in.
 
 /datum/artifact_find/New()
 	artifact_detect_range = rand(5,300)
@@ -47,11 +48,13 @@
 	icon_state = "boulder[rand(1, 4)]"
 	excavation_level = rand(5, 50)
 
+/obj/structure/boulder/Destroy()
+	geological_data = null // This is shared with any ore and samples that came from the same rock.
+	QDEL_NULL(artifact_find)
+	return ..()
+
 /obj/structure/boulder/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/core_sampler))
-		geological_data.artifact_distance = rand(-100, 100) / 100
-		geological_data.artifact_id = artifact_find.artifact_id
-
 		var/obj/item/core_sampler/C = I
 		C.sample_item(src, user)
 		return TRUE
@@ -80,7 +83,7 @@
 
 		to_chat(user, SPAN_INFO("You start [P.drill_verb] \the [src]."))
 
-		if(!do_after(user, P.dig_time))
+		if(!do_after(user, user.start_work(P.dig_time)))
 			return
 
 		to_chat(user, SPAN_INFO("You finish [P.drill_verb] \the [src]."))

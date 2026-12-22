@@ -129,6 +129,7 @@ GLOBAL_GLOBL_LIST_NEW(event_last_fired)
 	active_roles[EVENT_ROLE_ROBOT] = 0
 	active_roles[EVENT_ROLE_JANITOR] = 0
 	active_roles[EVENT_ROLE_BOTANIST] = 0
+	active_roles[EVENT_ROLE_MINER] = 0
 
 	for_no_type_check(var/mob/M, GLOBL.player_list)
 		if(!M.mind || !M.client || M.client.inactivity > 10 * 10 * 60) // longer than 10 minutes AFK counts them as inactive
@@ -143,7 +144,7 @@ GLOBAL_GLOBL_LIST_NEW(event_last_fired)
 		if(M.mind.assigned_job?.title in GLOBL.security_positions)
 			active_roles[EVENT_ROLE_SECURITY]++
 
-		// Engineering, Medical and Security cyborgs.
+		// Engineering, medical, security and mining cyborgs.
 		if(isrobot(M))
 			var/mob/living/silicon/robot/robot = M
 			if(istype(robot.model, /obj/item/robot_model/engineering))
@@ -152,6 +153,8 @@ GLOBAL_GLOBL_LIST_NEW(event_last_fired)
 				active_roles[EVENT_ROLE_MEDICAL]++
 			else if(istype(robot.model, /obj/item/robot_model/security))
 				active_roles[EVENT_ROLE_SECURITY]++
+			else if(istype(robot.model, /obj/item/robot_model/miner))
+				active_roles[EVENT_ROLE_MINER]++
 
 		if(M.mind.assigned_job?.type in list(/datum/job/rd, /datum/job/scientist))
 			active_roles[EVENT_ROLE_SCIENTIST]++
@@ -167,5 +170,8 @@ GLOBAL_GLOBL_LIST_NEW(event_last_fired)
 
 		if(istype(M.mind.assigned_job, /datum/job/hydro))
 			active_roles[EVENT_ROLE_BOTANIST]++
+
+		if(M.mind.assigned_job?.type in list(/datum/job/miningforeman, /datum/job/mining))
+			active_roles[EVENT_ROLE_MINER]++
 
 	return active_roles

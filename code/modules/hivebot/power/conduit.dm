@@ -32,12 +32,9 @@
 	if(iswirecutter(tool))
 		if(try_shock(user))
 			return TRUE
-		user.visible_message(
-			SPAN_WARNING("[user] cuts \the [src]."),
-			SPAN_NOTICE("You cut \the [src].")
-		)
-		playsound(src, 'sound/items/Wirecutter.ogg', 50, 1)
-		qdel(src)
+		var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wirecutters.do_job(tool, user, src, message = SPAN_NOTICE("You cut \the [src]."), others_message = SPAN_WARNING("[user] cuts \the [src].")))
+			qdel(src)
 		return TRUE
 	return ..()
 

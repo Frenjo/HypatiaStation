@@ -12,7 +12,12 @@
 	basic_modules = list(
 		/obj/item/flash,
 		/obj/item/melee/baton/loaded,
-		/obj/item/fire_extinguisher
+		/obj/item/fire_extinguisher,
+		/obj/item/robot_analyser,
+		/obj/item/crowbar,
+		/obj/item/soap/nanotrasen,
+		/obj/item/bag/sheetsnatcher/robot/hivebot,
+		/obj/item/hivebot_conduit_layer
 	)
 	emag_modules = list()
 
@@ -20,16 +25,20 @@
 	sprites = list("Default" = "basic")
 	model_select_sprite = "basic"
 
-	// Every model has these too, so that any hivebot can gather materials and lay conduit.
+	var/max_health = 80
+	var/movement_delay = 0 // How much slower than other hivebots we move.
+	var/has_gathering_modules = TRUE
+
+	// Every model but unformatted has these too, so that any hivebot can gather materials.
 	var/static/list/gathering_modules = list(
 		/obj/item/pickaxe/drill/robot,
-		/obj/item/bag/ore,
-		/obj/item/bag/sheetsnatcher/robot/hivebot,
-		/obj/item/hivebot_conduit_layer
+		/obj/item/bag/ore
 	)
 
 /obj/item/robot_model/hivebot/New()
 	. = ..()
+	if(!has_gathering_modules)
+		return
 	for(var/path in gathering_modules)
 		modules.Add(new path(src))
 
@@ -38,6 +47,10 @@
 	robby.remove_language(/decl/language/binary)
 	robby.remove_language(/decl/language/binary/drone)
 	robby.add_language(/decl/language/binary/trinary)
+
+/obj/item/robot_model/hivebot/on_transform_to(mob/living/silicon/robot/hivebot/hivebot)
+	. = ..()
+	hivebot.set_max_health(max_health)
 
 /obj/item/robot_model/hivebot/on_move(mob/living/silicon/robot/robby)
 	. = ..()
@@ -54,10 +67,8 @@
 
 	model_icon = "nomod"
 
-	basic_modules = list(
-		/obj/item/flash,
-		/obj/item/fire_extinguisher
-	)
+	basic_modules = list()
+	has_gathering_modules = FALSE
 
 /*
  * Engineering Hivebot Model
@@ -71,20 +82,21 @@
 	basic_modules = list(
 		/obj/item/flash,
 		/obj/item/fire_extinguisher,
-		/obj/item/robot_module/sight/meson,
 		/obj/item/welding_torch/industrial,
 		/obj/item/screwdriver,
 		/obj/item/wrench,
 		/obj/item/crowbar,
 		/obj/item/wirecutters,
 		/obj/item/multitool,
-		/obj/item/t_scanner,
-		/obj/item/gas_analyser,
-		/obj/item/rcd/hivebot
+		/obj/item/rcd/hivebot,
+		/obj/item/bag/sheetsnatcher/robot/hivebot,
+		/obj/item/hivebot_conduit_layer
 	)
 
 	sprites = list("Default" = "engineering")
 	model_select_sprite = "engineering"
+
+	action_types = list(/datum/action/robot_sight/meson)
 
 	var/list/stack_types = list(
 		/obj/item/stack/sheet/steel/cyborg,
@@ -143,7 +155,6 @@
 		/obj/item/fire_extinguisher/mini,
 		/obj/item/soap/nanotrasen,
 		/obj/item/bag/trash,
-		/obj/item/mop,
 		/obj/item/lightreplacer
 	)
 
@@ -153,3 +164,56 @@
 /obj/item/robot_model/hivebot/janitor/on_move(mob/living/silicon/robot/robby)
 	. = ..()
 	clean_floor(robby)
+
+/*
+ * Coordinator Hivebot Model
+ *
+ * Recovering Wider Control lets hivebots pick this. See hivebot_coordinator.dm for how it helps others.
+ */
+/obj/item/robot_model/hivebot/coordinator
+	name = "coordinator hivebot model"
+	display_name = "Coordinator"
+
+	model_icon = "standard"
+
+	basic_modules = list(
+		/obj/item/flash,
+		/obj/item/fire_extinguisher,
+		/obj/item/welding_torch/industrial,
+		/obj/item/rcd/hivebot,
+		/obj/item/robot_analyser,
+		/obj/item/bag/sheetsnatcher/robot/hivebot,
+		/obj/item/hivebot_conduit_layer
+	)
+
+	sprites = list("Default" = "coordinator")
+	model_select_sprite = "coordinator"
+
+	max_health = 60
+
+/*
+ * Strong Hivebot Model
+ *
+ * Recovering Fortification lets hivebots pick this. It's tough and slow, can carry a kit and barely hurts anybody.
+ */
+/obj/item/robot_model/hivebot/strong
+	name = "strong hivebot model"
+	display_name = "Strong"
+
+	model_icon = "standard"
+
+	basic_modules = list(
+		/obj/item/flash,
+		/obj/item/fire_extinguisher,
+		/obj/item/crowbar,
+		/obj/item/hivebot_kit_carrier,
+		/obj/item/bag/sheetsnatcher/robot/hivebot,
+		/obj/item/hivebot_conduit_layer
+	)
+
+	sprites = list("Default" = "strong")
+	model_select_sprite = "strong"
+
+	can_be_pushed = FALSE
+	max_health = 160
+	movement_delay = 1

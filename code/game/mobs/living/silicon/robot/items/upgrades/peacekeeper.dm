@@ -8,12 +8,12 @@
 	origin_tech = /datum/design/robofab/robot_upgrade/shield_projector::req_tech
 
 	require_model = TRUE
-	model_types = list(/obj/item/robot_model/peacekeeper)
+	model_types = list(/obj/item/robot_model/peacekeeper, /obj/item/robot_model/hivebot/coordinator)
 
 /obj/item/robot_upgrade/shield_projector/action(mob/living/silicon/robot/robby, mob/living/user)
 	if(!..())
 		return FALSE
-	var/obj/item/robot_model/peacekeeper/model = robby.model
+	var/obj/item/robot_model/model = robby.model
 	if(locate(/obj/item/shield_projector/rectangle/peacekeeper) in model.modules)
 		to_chat(user, SPAN_WARNING("\The [robby] already has a shield projector installed!")) // Can only have one!
 		return FALSE

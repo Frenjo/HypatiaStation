@@ -159,8 +159,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 									<div class="fabButtons">{{:~link('Cancel', 'cancel', {'cancel_hivebot' : structure.id})}}</div>
 								{{else}}
 									{{for structure.fabricator.cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
-									<div class="fabButtons">{{:~link('Build Hivebot', 'gear', {'build_hivebot' : structure.id}, structure.fabricator.problem ? 'disabled' : null)}}</div>
-									{{if structure.fabricator.problem}}<div class="hivebotReason fabMuted">{{:structure.fabricator.problem}}</div>{{/if}}
+									<div class="fabButtons">{{:~link('Build Hivebot', 'gear', {'build_hivebot' : structure.id}, structure.fabricator.available ? null : 'disabled')}}</div>
 								{{/if}}
 							{{/if}}
 							{{if structure.channels}}
@@ -175,7 +174,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 												{{:~link(button, 'cancel', {'drop_channel' : name})}}
 											{{/if}}
 										</div>
-										<span class="fabMuted">{{:status || ''}}</span>
+										<span class="fabMuted">{{:text || ''}}</span>
 									</div>
 								{{/for}}
 							{{/if}}
@@ -192,7 +191,6 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 							<h3>{{:structure.built ? 'Build Another' : 'Cost'}}</h3>
 							{{for structure.kit.cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
 							<div class="fabButtons">{{:~link('Make Kit', 'suitcase', {'make_kit' : structure.kit.type}, structure.kit.available ? null : 'disabled')}}</div>
-							{{if structure.kit.reason}}<div class="hivebotReason fabMuted">{{:structure.kit.reason}}</div>{{/if}}
 						{{/if}}
 					</div>
 				</div>
@@ -230,7 +228,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 				<div class="hivebotPurposes" data-scroll="purposes">
 					{{for purposes}}
 						<div class="hivebotPurpose">
-							<div><h2>{{:name}}</h2>{{:law}}</div>
+							<div><h2>{{:name}}</h2>{{:law}}{{if confirming && warning}}<div class="fabMuted">{{:warning}}</div>{{/if}}</div>
 							{{if confirming}}
 								{{:~link('Confirm', 'check', {'choose_purpose' : id}, null, 'selected')}}{{:~link('Cancel', 'cancel', {'cancel_purpose' : 1})}}
 							{{else}}
@@ -242,6 +240,23 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 				<div class="hivebotReason fabMuted">Your choice replaces {{:replaced_law}}, and can't be changed later. There's no hurry.</div>
 			{{else}}
 				<div class="hivebotCrew" data-scroll="crew">
+					<h3>Implants</h3>
+					{{for implants}}
+						<div class="exoRow hivebotImplant">
+							<div class="exoValue"><b>{{:name}}</b>{{if job}}, {{:job}}{{/if}}<div class="fabMuted">{{:status}}{{if place}}, {{:place}}{{/if}}{{if health}}, {{:health}} health{{/if}}</div></div>
+							{{if viewed}}
+								{{:~link('Viewing', 'video', {'stop_viewing' : 1}, null, 'selected')}}
+							{{else}}
+								{{:~link('View', 'video', {'view' : id}, can_view ? null : 'disabled')}}
+							{{/if}}
+							{{:~link(is_link_cut ? 'Restore Link' : 'Cut Link', is_link_cut ? 'link' : 'scissors', {'implant_link' : id})}}
+						</div>
+					{{else}}
+						<div class="exoRow fabMuted">Nobody has one of our implants.</div>
+					{{/for}}
+					{{for implant_cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
+					<div class="fabButtons">{{:~link('Make Implant', 'plus', {'make_implant' : 1}, implant_available ? null : 'disabled')}}</div>
+					{{if implant_problem}}<div class="hivebotReason fabMuted">{{:implant_problem}}</div>{{/if}}
 					<h3>Station Access</h3>
 					{{for shared_ids}}
 						<div class="exoRow"><div class="exoValue">{{:name}}{{if job}}, {{:job}}{{/if}}</div><div class="exoValue fabMuted">{{:access}}</div></div>

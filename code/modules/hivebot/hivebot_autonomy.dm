@@ -75,8 +75,7 @@
 	autonomous = TRUE
 	laws = new default_law_type() // Our own, which we keep in sync with our mainframe's.
 	lawsync()
-	ckey = ghost.ckey
-	ghost.mind?.transfer_to(src)
+	take_over_from(ghost)
 	verbs.Add(/mob/living/silicon/robot/verb/namepick)
 	hivebot_hive.autonomous_keys |= key
 	log_game("[key_name(src)] joined [src] as an autonomous hivebot.")
@@ -86,6 +85,7 @@
 	to_chat(src, "<b>You are an autonomous hivebot.</b> You have a mind of your own, but you're still part of the hive. You share its laws, materials and private channel, which you can use with ,t. Your mainframe is your master.")
 	to_chat(src, "You can work out of the mainframe's range, but you can't use the private channel or sync your laws while you're there. You can pick your name, and your model if you don't have one yet.")
 	show_laws()
+	hivebot_hive.share_hostility(src)
 	hivebot_hive.tell_player(SPAN_NOTICE("[src] has become autonomous."))
 
 // Makes us an ordinary empty hivebot again, once our own player has left.

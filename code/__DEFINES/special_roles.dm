@@ -5,6 +5,7 @@
 #define SPECIAL_ROLE_CULTIST "cultist"
 #define SPECIAL_ROLE_DEATH_COMMANDO "death commando"
 #define SPECIAL_ROLE_HEAD_REVOLUTIONARY "head revolutionary"
+#define SPECIAL_ROLE_HIVE "hostile hive"
 #define SPECIAL_ROLE_LARVA "larva" // Not sure if this one's actually used but I'll figure that out later.
 #define SPECIAL_ROLE_MALF_AI "malf ai"
 #define SPECIAL_ROLE_NINJA "ninja"

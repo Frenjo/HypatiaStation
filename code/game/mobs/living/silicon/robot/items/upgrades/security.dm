@@ -11,7 +11,7 @@
 	matter_amounts = /datum/design/robofab/robot_upgrade/taser_cooler::materials
 
 	require_model = TRUE
-	model_types = list(/obj/item/robot_model/security)
+	model_types = list(/obj/item/robot_model/security, /obj/item/robot_model/hivebot/security)
 
 /obj/item/robot_upgrade/taser_cooler/action(mob/living/silicon/robot/robby, mob/living/user)
 	if(!..())

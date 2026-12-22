@@ -69,10 +69,13 @@
 			hivebot.cell?.give(hivebot_recharge_rate)
 			hivebot.model?.respawn_consumable(hivebot)
 
-// Warns our player if we're attacked while they're away.
+// Warns our player if we're attacked while they're away, and anybody with an implant.
 /mob/living/silicon/hivebot_mainframe/proc/check_for_attacks()
-	if(health < last_health && isnotnull(deployed_shell) && world.time >= next_attack_warning)
-		to_chat(deployed_shell, SPAN_DANGER("Your mainframe is being damaged! Its integrity is at [round(health / maxHealth * 100)]%."))
+	if(health < last_health && world.time >= next_attack_warning)
+		if(isnotnull(deployed_shell))
+			to_chat(deployed_shell, SPAN_DANGER("Your mainframe is being damaged! Its integrity is at [round(health / maxHealth * 100)]%."))
+		for_no_type_check(var/obj/item/implant/hivebot/implant, hivebot_hive.implants)
+			implant.warn_of_attack()
 		next_attack_warning = world.time + 10 SECONDS
 	last_health = health
 

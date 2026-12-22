@@ -11,3 +11,14 @@
 	for(var/role_path in mind.special_roles)
 		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
 		role.update_team_icons()
+
+// Moves a ghost into us, along with their mind. Whoever was here before doesn't leave theirs behind.
+/mob/living/proc/take_over_from(mob/dead/ghost/ghost)
+	var/ghost_ckey = ghost.ckey // Moving their mind usually moves them too.
+	if(isnotnull(ghost.mind)) // This is first so that they already have it when they log in, or they'd be given a new one.
+		ghost.mind.transfer_to(src)
+	else
+		mind?.current = null
+		mind = null
+	if(ckey != ghost_ckey)
+		ckey = ghost_ckey

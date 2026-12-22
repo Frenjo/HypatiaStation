@@ -7,3 +7,4 @@
 #define EVENT_ROLE_ROBOT "Robot"
 #define EVENT_ROLE_JANITOR "Janitor"
 #define EVENT_ROLE_BOTANIST "Botanist"
+#define EVENT_ROLE_MINER "Miner"

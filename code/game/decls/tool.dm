@@ -32,7 +32,7 @@
 	if(!delay)
 		return TRUE
 	// Anything could have happened while they were working, so this checks everything again afterwards.
-	return do_after(user, delay * tool.tool_types[type], target, bar_over_user = TRUE) && !GC_DESTROYED(target) && can_use(tool, user, amount)
+	return do_after(user, user.start_work(delay * tool.tool_types[type]), target, bar_over_user = TRUE) && !GC_DESTROYED(target) && can_use(tool, user, amount)
 
 // Returns TRUE if the item can be used as this type of tool right now, otherwise tells the user why not.
 /decl/tool/proc/can_use(obj/item/tool, mob/user, amount = 0)

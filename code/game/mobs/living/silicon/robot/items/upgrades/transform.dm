@@ -15,6 +15,9 @@
 		return FALSE
 	if(isnull(new_model_type))
 		return FALSE
+	if(istype(robby, /mob/living/silicon/robot/hivebot)) // Hivebots only take hivebot models.
+		to_chat(user, SPAN_WARNING("\The [src] isn't compatible with \the [robby]!"))
+		return FALSE
 
 	robby.transform_to_model(new_model_type)
 	return TRUE

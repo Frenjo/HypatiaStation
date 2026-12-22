@@ -39,7 +39,7 @@
 
 	if(istype(tool, /obj/item/pickaxe/drill))
 		var/obj/item/pickaxe/drill/drill = tool
-		return start_digging(user, drill.drill_verb, drill.dig_time)
+		return start_digging(user, drill.drill_verb, user.start_work(drill.dig_time))
 
 	return ..()
 

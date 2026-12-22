@@ -33,9 +33,6 @@
 	module_slots[slot] = module
 	module.forceMove(src)
 	module.layer_to_hud()
-	if(istype(module, /obj/item/robot_module/sight))
-		var/obj/item/robot_module/sight/sight_module = module
-		sight_mode |= sight_module.sight_mode
 
 	refresh_module_inventory()
 	update_items()
@@ -51,10 +48,6 @@
 	if(module_active == module)
 		module_active = null
 	highlight_module(slot, FALSE)
-
-	if(istype(module, /obj/item/robot_module/sight))
-		var/obj/item/robot_module/sight/sight_module = module
-		sight_mode &= ~sight_module.sight_mode
 
 	client?.screen.Remove(module)
 	module.maptext = ""

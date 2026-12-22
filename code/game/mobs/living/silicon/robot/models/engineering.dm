@@ -8,7 +8,6 @@
 	basic_modules = list(
 		/obj/item/flash,
 		/obj/item/fire_extinguisher,
-		/obj/item/robot_module/sight/meson,
 		/obj/item/rcd/robot,
 		/obj/item/welding_torch/industrial,
 		/obj/item/screwdriver,
@@ -21,6 +20,7 @@
 		/obj/item/taperoll/engineering
 	)
 	emag_modules = list(/obj/item/robot_module/stun)
+	action_types = list(/datum/action/robot_sight/meson)
 
 	channels = list(CHANNEL_ENGINEERING)
 	camera_networks = list("Engineering")

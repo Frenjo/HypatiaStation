@@ -107,7 +107,7 @@
 	to_chat(user, job.message)
 	if(job.delay)
 		playsound(src, 'sound/machines/click.ogg', 50, 1)
-		if(!do_after(user, job.delay))
+		if(!do_after(user, user.start_work(job.delay)))
 			return
 		if(disabled && !isrobot(user))
 			return
