@@ -28,14 +28,14 @@
 	set category = "Robot Commands"
 	set name = "Self Diagnosis"
 
-	if(!is_component_functioning("diagnosis unit"))
+	if(!is_component_functioning(ROBOT_SLOT_DIAGNOSIS_UNIT))
 		to_chat(src, SPAN_WARNING("Your self-diagnosis component isn't functioning."))
 		return
 
 	var/dat = "<HEAD><TITLE>[name] Self-Diagnosis Report</TITLE></HEAD><BODY>\n"
 	for(var/V in components)
 		var/datum/robot_component/C = components[V]
-		dat += "<b>[C.name]</b><br><table><tr><td>Power consumption</td><td>[C.energy_consumption]</td></tr><tr><td>Brute Damage:</td><td>[C.brute_damage]</td></tr><tr><td>Electronics Damage:</td><td>[C.electronics_damage]</td></tr><tr><td>Powered:</td><td>[(!C.energy_consumption || C.is_powered()) ? "Yes" : "No"]</td></tr><tr><td>Toggled:</td><td>[ C.toggled ? "Yes" : "No"]</td></table><br>"
+		dat += "<b>[capitalize(C.get_display_name())]</b><br><table><tr><td>Power consumption</td><td>[C.get_energy_consumption()]</td></tr><tr><td>Brute Damage:</td><td>[C.brute_damage]</td></tr><tr><td>Electronics Damage:</td><td>[C.electronics_damage]</td></tr><tr><td>Powered:</td><td>[C.is_powered() ? "Yes" : "No"]</td></tr><tr><td>Toggled:</td><td>[ C.toggled ? "Yes" : "No"]</td></table><br>"
 	SHOW_BROWSER(src, dat, "window=robotdiagnosis")
 
 /*
@@ -60,7 +60,7 @@
 
 	var/datum/robot_component/C = components[toggle]
 	C.toggled = !C.toggled
-	to_chat(src, SPAN_WARNING("You [C.toggled ? "enable" : "disable"] [C.name]."))
+	to_chat(src, SPAN_WARNING("You [C.toggled ? "enable" : "disable"] your [C.get_display_name()]."))
 
 /*
  * Reset Identity Codes

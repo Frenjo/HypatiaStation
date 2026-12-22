@@ -256,7 +256,11 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 					{{/for}}
 					{{for implant_cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
 					<div class="fabButtons">{{:~link('Make Implant', 'plus', {'make_implant' : 1}, implant_available ? null : 'disabled')}}</div>
-					{{if implant_problem}}<div class="hivebotReason fabMuted">{{:implant_problem}}</div>{{/if}}
+					{{if neural_problem}}<div class="hivebotReason fabMuted">{{:neural_problem}}</div>{{/if}}
+					<h3>Hivebot Links</h3>
+					{{for link_cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
+					<div class="fabButtons">{{:~link('Make Link', 'plus', {'make_link' : 1}, link_available ? null : 'disabled')}}</div>
+					<div class="hivebotReason fabMuted">{{if neural_problem}}{{:neural_problem}}{{else}}Any robot that's fitted with one can use our channel instead of robot talk.{{/if}}</div>
 					<h3>Station Access</h3>
 					{{for shared_ids}}
 						<div class="exoRow"><div class="exoValue">{{:name}}{{if job}}, {{:job}}{{/if}}</div><div class="exoValue fabMuted">{{:access}}</div></div>

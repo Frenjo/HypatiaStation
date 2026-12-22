@@ -165,6 +165,8 @@
 		step(mob, pick(GLOBL.cardinal))
 	else
 		. = ..()
+		if(.)
+			mob.on_self_move()
 
 	move_delay += new_delay
 
@@ -377,6 +379,10 @@
 /mob/proc/post_move(new_loc, direction)
 	for(var/obj/O in contents)
 		O.on_loc_moved(new_loc, direction)
+
+// Called when we move ourselves, rather than being moved by something else.
+/mob/proc/on_self_move()
+	return
 
 // Received from post_move(), useful for items that need to know that their loc just moved.
 // Anything which holds items passes this on to what's inside of it.

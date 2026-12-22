@@ -17,14 +17,11 @@
 
 	wreckage = /obj/structure/mecha_wreckage/hoverpod
 
-	var/initial_pixel_y
-
 	var/datum/effect/system/ion_trail_follow/ion_trail
 	var/stabilisation = TRUE
 
 /obj/mecha/working/hoverpod/initialise()
 	. = ..()
-	initial_pixel_y = pixel_y
 	ion_trail = new /datum/effect/system/ion_trail_follow()
 	ion_trail.set_up(src)
 	ion_trail.start()
@@ -65,13 +62,6 @@
 	. = ..()
 	if(.)
 		stop_floating_animation()
-
-/obj/mecha/working/hoverpod/proc/start_floating_animation()
-	animate(src, pixel_y = 2, time = 2 SECONDS, loop = -1, flags = ANIMATION_RELATIVE)
-	animate(pixel_y = -2, time = 2 SECONDS, flags = ANIMATION_RELATIVE)
-
-/obj/mecha/working/hoverpod/proc/stop_floating_animation()
-	animate(src, pixel_y = initial_pixel_y, time = 2 SECONDS)
 
 /obj/mecha/working/hoverpod/get_action_types()
 	. = ..()

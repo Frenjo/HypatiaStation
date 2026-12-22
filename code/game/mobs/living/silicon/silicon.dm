@@ -16,7 +16,7 @@
 
 	var/custom_sprite = FALSE // Whether we're using a sprite from config/custom_sprites.txt.
 
-	var/on_station_network = TRUE // Whether we get the station's alarms, records and shuttle times, and can use robot talk.
+	var/on_station_network = TRUE // Whether we get the station's alarms, records and shuttle times. Robots need a working link to use robot talk, but the rest of us just need this.
 
 	var/mob/living/silicon/robot/deployed_shell = null // The shell that our player is remotely controlling, if any.
 	var/release_icon_state = "ai_core" // The picture on the button which brings our player back from a shell.

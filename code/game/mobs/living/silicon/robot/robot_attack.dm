@@ -63,7 +63,7 @@
 
 	. = list()
 	for(var/component_name in components)
-		if(component_name == "power cell")
+		if(component_name == ROBOT_SLOT_CELL)
 			continue
 		var/datum/robot_component/component = components[component_name]
 		if(component.installed != ROBOT_COMPONENT_UNINSTALLED)
@@ -119,13 +119,10 @@
 				// Cell is out, wires are exposed, remove brain item, produce damaged chassis, baleet original mob.
 				if(crowbar.do_job(tool, user, src, 3 SECONDS, SPAN_NOTICE("You jam the crowbar into the robot and begin levering [brain_item].")) && isnull(cell) && get_brain_item() == brain_item)
 					to_chat(user, SPAN_NOTICE("You damage some parts of the chassis, but eventually manage to rip out [brain_item]!"))
-					var/obj/item/robot_part/chassis/C = new /obj/item/robot_part/chassis(loc)
-					C.l_leg = new /obj/item/robot_part/l_leg(C)
-					C.r_leg = new /obj/item/robot_part/r_leg(C)
-					C.l_arm = new /obj/item/robot_part/l_arm(C)
-					C.r_arm = new /obj/item/robot_part/r_arm(C)
-					C.updateicon()
+					var/obj/item/robot_part/chassis/frame = new frame_type(loc)
+					frame.fit_salvaged_limbs()
 					new /obj/item/robot_part/torso(loc)
+					drop_fitted_parts(loc)
 					qdel(src)
 				return TRUE
 
@@ -173,7 +170,7 @@
 				return TRUE
 
 		if(istype(I, /obj/item/cell)) // Trying to put a cell inside.
-			var/datum/robot_component/C = components["power cell"]
+			var/datum/robot_component/C = components[ROBOT_SLOT_CELL]
 			if(wiresexposed)
 				to_chat(user, SPAN_WARNING("Close the panel first."))
 			else if(isnotnull(cell))
@@ -293,7 +290,7 @@
 	add_fingerprint(user)
 
 	if(opened && !wiresexposed && (!issilicon(user)))
-		var/datum/robot_component/cell_component = components["power cell"]
+		var/datum/robot_component/cell_component = components[ROBOT_SLOT_CELL]
 		if(isnotnull(cell))
 			cell.updateicon()
 			cell.add_fingerprint(user)

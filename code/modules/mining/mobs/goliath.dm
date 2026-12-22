@@ -55,13 +55,17 @@
 
 /obj/effect/goliath_tentacle/proc/Trip()
 	for(var/mob/living/M in loc)
+		if(M.is_airborne())
+			continue
 		M.Weaken(5)
 		visible_message(SPAN_WARNING("\The [src] knocks \the [M] down!"))
 	qdel(src)
 
 /obj/effect/goliath_tentacle/Crossed(atom/movable/mover)
 	if(isliving(mover))
-		Trip()
+		var/mob/living/crosser = mover
+		if(!crosser.is_airborne())
+			Trip()
 		return
 	. = ..()
 

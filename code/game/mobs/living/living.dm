@@ -50,6 +50,10 @@ default behaviour is:
 			return TRUE
 		return FALSE
 
+// Returns TRUE if we're off of the ground, so that things on the floor can't reach us.
+/mob/living/proc/is_airborne()
+	return FALSE
+
 /mob/living/Bump(atom/movable/AM, yes)
 	spawn(0)
 		if((!yes || now_pushing) || !loc)

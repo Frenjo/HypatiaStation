@@ -95,7 +95,7 @@
 /datum/tech_map_group/proc/get_depth(decl/tech_node/node, alist/depths)
 	if(isnull(depths[node.type]))
 		depths[node.type] = 1
-		for(var/parent_path in node.get_map_parents())
+		for(var/parent_path in node.parents)
 			depths[node.type] = max(depths[node.type], get_depth(GET_DECL_INSTANCE(parent_path), depths) + 1)
 	return depths[node.type]
 
@@ -107,7 +107,7 @@
 		if(depths[node.type] == depth)
 			used++
 		else if(depths[node.type] > depth)
-			for(var/parent_path in node.get_map_parents())
+			for(var/parent_path in node.parents)
 				if(depths[parent_path] < depth)
 					passing |= parent_path
 	return used + length(passing) * 0.5 > MAP_COLUMNS
@@ -122,14 +122,14 @@
 			break
 	if(has_starting_nodes)
 		for_no_type_check(var/decl/tech_node/node, nodes)
-			if(!node.starts_unlocked && !length(node.get_map_parents()))
+			if(!node.starts_unlocked && !length(node.parents))
 				depths[node.type] = 2
 
 	var/alist/children = alist()
 	var/list/parents_in_order = list() // Alists aren't kept in the order that things are added, which would change which siblings get moved.
 	for_no_type_check(var/decl/tech_node/node, nodes)
 		get_depth(node, depths)
-		for(var/parent_path in node.get_map_parents())
+		for(var/parent_path in node.parents)
 			if(isnull(children[parent_path]))
 				children[parent_path] = list()
 				parents_in_order.Add(parent_path)
@@ -142,7 +142,7 @@
 			for(var/parent_path in parents_in_order)
 				var/list/decl/tech_node/movable = list()
 				for_no_type_check(var/decl/tech_node/node, children[parent_path])
-					if(depths[node.type] == depth && isnull(children[node.type]) && length(node.get_map_parents()) == 1)
+					if(depths[node.type] == depth && isnull(children[node.type]) && length(node.parents) == 1)
 						movable.Add(node)
 				if(length(movable) > length(largest))
 					largest = movable
@@ -168,7 +168,7 @@
 	var/alist/bends = alist()
 	for_no_type_check(var/decl/tech_node/node, nodes)
 		var/datum/tech_map_item/child = items[node.type]
-		for(var/parent_path in node.get_map_parents())
+		for(var/parent_path in node.parents)
 			var/datum/tech_map_item/current = items[parent_path]
 			var/list/datum/tech_map_item/path = list(current)
 			for(var/row = current.row + 1, row < child.row, row++)
@@ -419,7 +419,7 @@
 	for_no_type_check(var/decl/tech_node/node, category.nodes)
 		neighbours[node] = list()
 	for_no_type_check(var/decl/tech_node/node, category.nodes)
-		for(var/parent_path in node.get_map_parents())
+		for(var/parent_path in node.parents)
 			var/decl/tech_node/parent = GET_DECL_INSTANCE(parent_path)
 			neighbours[node] += parent
 			neighbours[parent] += node

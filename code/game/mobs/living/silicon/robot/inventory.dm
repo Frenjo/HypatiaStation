@@ -112,6 +112,7 @@
 		return
 	module_active = module_slots[slot]
 	highlight_module(slot)
+	updateicon()
 
 // Stops using the selected module without storing it.
 /mob/living/silicon/robot/proc/deselect_module()
@@ -120,6 +121,7 @@
 		return
 	module_active = null
 	highlight_module(slot, FALSE)
+	updateicon()
 
 // Selects a module slot, or deselects it if it's already selected.
 /mob/living/silicon/robot/proc/toggle_module(slot)
@@ -131,12 +133,11 @@
 // Selects the next module slot which has something in it.
 /mob/living/silicon/robot/proc/cycle_modules()
 	var/selected_slot = get_selected_module()
-	deselect_module()
-
 	var/slot_count = length(module_slots)
 	for(var/i in 1 to slot_count)
 		var/slot = (selected_slot + i - 1) % slot_count + 1
-		if(slot == selected_slot) // If there's nothing else to select, then just leave it deselected.
+		if(slot == selected_slot) // There's nothing else to select, so just deselect it.
+			deselect_module()
 			return
 		if(isnotnull(module_slots[slot]))
 			select_module(slot)

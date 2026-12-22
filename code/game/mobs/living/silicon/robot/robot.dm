@@ -1,4 +1,8 @@
-/mob/living/silicon/robot/New(loc)
+/mob/living/silicon/robot/New(loc, new_frame_type)
+	if(isnotnull(new_frame_type))
+		frame_type = new_frame_type
+	if(frame_type::can_hover)
+		set_up_flying()
 	. = ..()
 
 	wires = new /datum/wires/robot(src)
@@ -25,6 +29,7 @@
 	if(isnull(cell))
 		cell = new starting_cell_type(src)
 	create_components()
+	update_hovering()
 
 	create_hud_images("hudhealth100")
 
@@ -62,7 +67,9 @@
 	for(var/component_name in components)
 		var/datum/robot_component/component = components[component_name]
 		component.installed = ROBOT_COMPONENT_INSTALLED
-		component.wrapped = isnotnull(component.external_type) ? new component.external_type() : cell // Only the power cell has no external type.
+		var/part_type = get_starting_part_type(component_name)
+		component.wrapped = isnotnull(part_type) ? new part_type() : cell // Only the power cell has no external type.
+		component.get_part()?.on_fit(src)
 
 // Plays the sound which is heard when we're created.
 /mob/living/silicon/robot/proc/play_startup_sound()
@@ -84,6 +91,12 @@
 			// ERROR("A borg has been destroyed, but its MMI lacked a brainmob, so the mind could not be transferred. Player: [ckey].")
 		mmi = null
 	set_connected_ai(null)
+	for(var/component_name in components)
+		var/datum/robot_component/component = components[component_name]
+		var/obj/item/robot_part/component/part = component.get_part()
+		if(isnotnull(part))
+			component.remove()
+			qdel(part)
 	return ..()
 
 // this function shows information about the malf_ai gameplay type in the status screen
@@ -187,6 +200,8 @@
 
 // this function returns the robots jetpack, if one is installed
 /mob/living/silicon/robot/proc/installed_jetpack()
+	RETURN_TYPE(/obj/item/tank/jetpack)
+
 	if(isnotnull(model))
 		return (locate(/obj/item/tank/jetpack) in model.modules)
 	return null

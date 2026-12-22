@@ -107,8 +107,4 @@
 	return
 
 /mob/living/silicon/robot/binarycheck()
-	if(on_station_network && is_component_functioning("comms"))
-		//var/datum/robot_component/RC = get_component("comms")
-		//use_power(RC.active_usage)
-		return TRUE
-	return FALSE
+	return get_binary_link()?.language_type == /decl/language/binary

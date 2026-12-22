@@ -33,7 +33,7 @@
 		var/datum/robot_component/C = components[V]
 		C.update_power_state()
 
-	if(isnotnull(cell) && is_component_functioning("power cell") && cell.charge > 0)
+	if(isnotnull(cell) && is_component_functioning(ROBOT_SLOT_CELL) && cell.charge > 0)
 		for(var/i in 1 to length(get_equipped_modules()))
 			cell.use(3)
 
@@ -116,17 +116,17 @@
 	if(stat != 0)
 		uneq_all()
 
-	if(!is_component_functioning("radio"))
+	if(!is_component_functioning(ROBOT_SLOT_RADIO))
 		radio.on = 0
 	else
 		radio.on = 1
 
-	if(is_component_functioning("camera"))
+	if(is_component_functioning(ROBOT_SLOT_CAMERA))
 		blinded = 0
 	else
 		blinded = 1
 
-	if(!is_component_functioning("actuator"))
+	if(!is_component_functioning(ROBOT_SLOT_ACTUATOR))
 		Paralyse(3)
 
 	return TRUE
@@ -157,6 +157,9 @@
 		sight &= ~SEE_OBJS
 		see_in_dark = 8
 		see_invisible = SEE_INVISIBLE_LEVEL_TWO
+
+	if(sight_mode & BORGNIGHT) // This works alongside any of the others.
+		see_invisible = SEE_INVISIBLE_MINIMUM
 
 	regular_hud_updates()
 	// Various models get the advanced versions of their respective HUDs if they have them enabled.
@@ -242,7 +245,10 @@
 /mob/living/silicon/robot/update_canmove()
 	if(paralysis || stunned || weakened || buckled || lockcharge)
 		canmove = FALSE
+	else if(frame_type::can_hover && !has_power) // Backup power isn't enough to keep us in the air, and we don't have any legs.
+		canmove = FALSE
 	else
 		canmove = TRUE
 
+	update_hovering()
 	return canmove

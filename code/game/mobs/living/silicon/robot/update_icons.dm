@@ -23,7 +23,18 @@
 		else
 			icon = initial(icon)
 
-	update_eye_lights()
+	var/is_combat = istype(model, /obj/item/robot_model/combat)
+	if(is_combat)
+		icon_state = model_sprite
+
+	update_eye_lights() // Comes before rolling and overcharging, as those sprites don't have their own eyes.
+
+	if(is_combat && istype(module_active, /obj/item/robot_module/combat_mobility))
+		if(hovering)
+			icon_state = "[model_sprite]-overcharge"
+		else if(!frame_type::can_hover)
+			icon_state = "[model_sprite]-roll"
+			remove_overlay(eye_lights) // Our head's tucked in.
 
 	if(opened && custom_sprite) // Custom borgs also have custom panels, heh.
 		if(wiresexposed)
@@ -43,14 +54,6 @@
 
 	if(module_active && istype(module_active, /obj/item/robot_module/combat_shield))
 		add_overlay("[icon_state]-shield")
-
-	if(istype(model, /obj/item/robot_model/combat))
-		var/base_icon = ""
-		base_icon = icon_state
-		if(module_active && istype(module_active, /obj/item/robot_module/combat_mobility))
-			icon_state = "[icon_state]-roll"
-		else
-			icon_state = base_icon
 
 	if(istype(model, /obj/item/robot_model/miner) && isnotnull(installed_jetpack()))
 		add_overlay("jetpack-[icon_state]")

@@ -24,6 +24,12 @@
 		"Mop Gear Rex" = "mopgearrex"
 	)
 	model_select_sprite = "mopgearrex"
+	flying_sprite_path = 'icons/mob/silicon/robot/janitor_flying.dmi'
+	flying_sprites = list(
+		"Drone" = "drone-janitor",
+		"Eyebot" = "eyebot-janitor"
+	)
+	flying_select_sprite = "drone-janitor"
 
 /obj/item/robot_model/janitor/on_move(mob/living/silicon/robot/robby)
 	clean_floor(robby)

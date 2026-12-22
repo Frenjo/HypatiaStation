@@ -27,7 +27,7 @@
 
 	for(var/mob/living/silicon/robot/drone/D in GLOBL.mob_list)
 		dat += "<BR>[D.real_name] ([D.stat == DEAD ? "<font color='red'>INACTIVE" : "<font color='green'>ACTIVE"]</FONT>)"
-		dat += "<font dize = 9><BR>Cell charge: [D.cell.charge]/[D.cell.maxcharge]."
+		dat += "<font dize = 9><BR>Cell charge: [isnotnull(D.cell) ? "[D.cell.charge]/[D.cell.maxcharge]" : "No Cell Installed"]."
 		dat += "<BR>Currently located in: [GET_AREA(D)]."
 		dat += "<BR><A href='byond://?src=\ref[src];resync=\ref[D]'>Resync</A> | <A href='byond://?src=\ref[src];shutdown=\ref[D]'>Shutdown</A></font>"
 

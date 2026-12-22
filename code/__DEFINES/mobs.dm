@@ -26,6 +26,7 @@
 #define BORGMESON	BITFLAG(0)
 #define BORGTHERM	BITFLAG(1)
 #define BORGXRAY	BITFLAG(2)
+#define BORGNIGHT	BITFLAG(3)
 
 #define HOSTILE_STANCE_IDLE			1
 #define HOSTILE_STANCE_ALERT		2
@@ -89,6 +90,22 @@
 #define ROBOT_COMPONENT_BROKEN -1
 #define ROBOT_COMPONENT_UNINSTALLED 0
 #define ROBOT_COMPONENT_INSTALLED 1
+
+// Robot component slots, which are the keys of a robot's components list.
+#define ROBOT_SLOT_ACTUATOR "actuator"
+#define ROBOT_SLOT_ARMOUR "armour"
+#define ROBOT_SLOT_BINARY_LINK "comms"
+#define ROBOT_SLOT_CAMERA "camera"
+#define ROBOT_SLOT_CELL "power cell"
+#define ROBOT_SLOT_DIAGNOSIS_UNIT "diagnosis unit"
+#define ROBOT_SLOT_RADIO "radio"
+
+// The most that a robot's parts and VTEC systems can take off of its movement delay together.
+#define ROBOT_MAX_SPEED_BONUS 0.8
+
+// How much power flying robots use for each tile that they move.
+#define HOVER_MOVE_POWER_COST 2
+#define HOVER_SPACE_POWER_COST 5
 
 // Intent defines.
 #define INTENT_HELP "help"

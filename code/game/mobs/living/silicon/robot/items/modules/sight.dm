@@ -54,3 +54,10 @@
 	name = "Meson Vision"
 	button_icon_state = "meson"
 	sight_mode = BORGMESON
+
+// This comes from a night vision camera instead of a model.
+/datum/action/robot_sight/night
+	name = "Night Vision"
+	button_icon = 'icons/obj/items/clothing/glasses.dmi'
+	button_icon_state = "night"
+	sight_mode = BORGNIGHT

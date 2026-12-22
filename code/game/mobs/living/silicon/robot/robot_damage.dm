@@ -57,7 +57,7 @@
 /mob/living/silicon/robot/proc/get_armour()
 	if(!length(components))
 		return 0
-	var/datum/robot_component/C = components["armour"]
+	var/datum/robot_component/C = components[ROBOT_SLOT_ARMOUR]
 	if(C.installed == ROBOT_COMPONENT_INSTALLED)
 		return C
 	return 0

@@ -30,6 +30,12 @@
 		"Hatchet Gear Rex" = "hatchetgearrex"
 	)
 	model_select_sprite = "service2"
+	flying_sprite_path = 'icons/mob/silicon/robot/service_flying.dmi'
+	flying_sprites = list(
+		"Drone" = "drone-service",
+		"Hydroponics Drone" = "drone-hydroponics"
+	)
+	flying_select_sprite = "drone-service"
 
 /obj/item/robot_model/service/New()
 	. = ..()

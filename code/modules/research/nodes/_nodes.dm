@@ -75,13 +75,6 @@
 		for(var/tech_type, tech_level in D.req_tech)
 			req_tech[tech_type] = max(req_tech[tech_type], tech_level)
 
-// Returns the nodes which should have a line to this one on the map.
-// Nodes that start unlocked are all on the top row, so there's no room to draw any lines between them.
-/decl/tech_node/proc/get_map_parents()
-	RETURN_TYPE(/list)
-
-	return starts_unlocked ? list() : parents
-
 // Returns TRUE if the provided node is this one, or has to be unlocked at any point before it.
 /decl/tech_node/proc/requires_node(decl/tech_node/other, list/checked = list())
 	if(src == other)

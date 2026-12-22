@@ -12,6 +12,15 @@
 	build_path = /obj/item/robot_part/chassis
 	categories = list("Robot")
 
+/datum/design/robofab/robot/flying_chassis
+	name = "Flying Endoskeleton"
+	desc = "Allows for the construction of endoskeletons with a hover unit instead of legs."
+	req_tech = alist(/decl/tech/magnets = 3, /decl/tech/engineering = 4, /decl/tech/power_storage = 3)
+	materials = alist(/decl/material/steel = 25 MATERIAL_SHEETS)
+	build_time = 50 SECONDS
+	build_path = /obj/item/robot_part/chassis/flying
+	categories = list("Robot")
+
 /datum/design/robofab/robot/torso
 	name = "Torso"
 	materials = alist(/decl/material/steel = 20 MATERIAL_SHEETS)
@@ -84,6 +93,45 @@
 /datum/design/robofab/robot_component/radio
 	name = "Radio"
 	build_path = /obj/item/robot_part/component/radio
+
+// These are all unlocked together, so their node needs the highest of these levels.
+/datum/design/robofab/robot_component/light_armour
+	name = "Light Armour"
+	desc = "Allows for the construction of thinner armour plating, which makes a robot faster."
+	req_tech = alist(/decl/tech/materials = 4, /decl/tech/engineering = 3)
+	materials = alist(/decl/material/steel = 5 MATERIAL_SHEETS, /decl/material/plastic = 2 MATERIAL_SHEETS)
+	build_path = /obj/item/robot_part/component/armour/light
+
+/datum/design/robofab/robot_component/heavy_armour
+	name = "Heavy Armour"
+	desc = "Allows for the construction of thicker armour plating, which slows a robot down."
+	req_tech = alist(/decl/tech/materials = 4, /decl/tech/combat = 2)
+	materials = alist(/decl/material/steel = 10 MATERIAL_SHEETS, /decl/material/uranium = 2 MATERIAL_SHEETS)
+	build_path = /obj/item/robot_part/component/armour/heavy
+
+/datum/design/robofab/robot_component/high_speed_actuator
+	name = "High-Speed Actuator"
+	desc = "Allows for the construction of faster actuators, which use more power."
+	req_tech = alist(/decl/tech/materials = 3, /decl/tech/engineering = 4, /decl/tech/power_storage = 3)
+	materials = alist(/decl/material/steel = 5 MATERIAL_SHEETS, /decl/material/gold = 2 MATERIAL_SHEETS)
+	build_path = /obj/item/robot_part/component/actuator/high_speed
+
+/datum/design/robofab/robot_component/reinforced_actuator
+	name = "Reinforced Actuator"
+	desc = "Allows for the construction of tougher actuators, which are a little slower."
+	req_tech = alist(/decl/tech/materials = 4, /decl/tech/engineering = 3)
+	materials = alist(/decl/material/steel = 8 MATERIAL_SHEETS, /decl/material/silver = 1 MATERIAL_SHEET)
+	build_path = /obj/item/robot_part/component/actuator/reinforced
+
+/datum/design/robofab/robot_component/night_vision_camera
+	name = "Night Vision Camera"
+	desc = "Allows for the construction of cameras which let robots see in the dark."
+	req_tech = alist(/decl/tech/magnets = 3, /decl/tech/engineering = 3)
+	materials = alist(
+		/decl/material/steel = 3 MATERIAL_SHEETS, /decl/material/glass = 3 MATERIAL_SHEETS,
+		/decl/material/silver = 1 MATERIAL_SHEET
+	)
+	build_path = /obj/item/robot_part/component/camera/night_vision
 
 /datum/design/robofab/synthetic_flash
 	name = "Synthetic Flash"

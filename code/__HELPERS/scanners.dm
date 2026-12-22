@@ -204,7 +204,7 @@
 				var/component_destroyed = (component.installed == ROBOT_COMPONENT_BROKEN) ? SPAN_DANGER("\[DESTROYED\] -") : ""
 				var/component_toggle = component.toggled ? "Toggled ON" : "<font color='red'>Toggled OFF</font>"
 				var/component_power = component.powered ? "Power ON" : "<font color='red'>Power OFF</font>"
-				output.Add("\t [SPAN_INFO(capitalize(component.name))]: [component_destroyed] <font color='red'>[component.brute_damage]</font> - <font color='#FFA500'>[component.electronics_damage]</font> - [component_toggle] - [component_power]")
+				output.Add("\t [SPAN_INFO(capitalize(component.get_display_name()))]: [component_destroyed] <font color='red'>[component.brute_damage]</font> - <font color='#FFA500'>[component.electronics_damage]</font> - [component_toggle] - [component_power]")
 		else
 			output.Add("\t [SPAN_INFO("Components are OK.")]")
 

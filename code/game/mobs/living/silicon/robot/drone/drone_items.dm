@@ -188,7 +188,7 @@
 //Putting the decompiler here to avoid doing list checks every tick.
 /mob/living/silicon/robot/drone/use_power()
 	..()
-	if(!src.cell.charge > 0 || !decompiler)
+	if(isnull(cell) || cell.charge <= 0 || isnull(decompiler))
 		return
 
 	// The decompiler replenishes drone stores from hoovered-up junk each tick.

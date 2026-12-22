@@ -18,6 +18,10 @@
 	sabotaged = TRUE
 	return TRUE
 
+// Returns why we can't be fitted to an endoskeleton yet, or null if we can.
+/obj/item/robot_part/proc/get_fitting_problem()
+	return null
+
 /obj/item/robot_part/l_arm
 	name = "robot left arm"
 	desc = "A skeletal limb wrapped in pseudomuscles, with a low-conductivity case."
@@ -73,13 +77,44 @@
 
 	matter_amounts = /datum/design/robofab/robot/chassis::materials
 
-	var/obj/item/robot_part/l_arm/l_arm = null
-	var/obj/item/robot_part/r_arm/r_arm = null
-	var/obj/item/robot_part/l_leg/l_leg = null
-	var/obj/item/robot_part/r_leg/r_leg = null
-	var/obj/item/robot_part/torso/torso = null
-	var/obj/item/robot_part/head/head = null
+	// The types of part that we need, in the order that they're drawn over each other.
+	var/list/required_parts = list(
+		/obj/item/robot_part/l_arm,
+		/obj/item/robot_part/r_arm,
+		/obj/item/robot_part/torso,
+		/obj/item/robot_part/l_leg,
+		/obj/item/robot_part/r_leg,
+		/obj/item/robot_part/head
+	)
+	var/alist/fitted_parts = alist() // The parts that we have, by their type in the list above.
+
+	var/can_hover = FALSE // Whether robots that are built on us can fly.
+	var/starting_armour_type = null // The armour that robots built on us start with, if it isn't their usual kind.
+	var/can_make_ed209 = TRUE // Whether we can be reinforced with steel to start building an ED-209.
 	var/created_name = ""
+
+/*
+ * Flying Endoskeleton
+ *
+ * This doesn't have any legs.
+ */
+/obj/item/robot_part/chassis/flying
+	name = "flying robot endoskeleton"
+	desc = "A lightweight metal backbone with standard arm sockets, and a hover unit where the legs would usually go."
+	icon = 'icons/obj/items/robot_parts_flying.dmi'
+
+	matter_amounts = /datum/design/robofab/robot/flying_chassis::materials
+
+	required_parts = list(
+		/obj/item/robot_part/torso,
+		/obj/item/robot_part/l_arm,
+		/obj/item/robot_part/r_arm,
+		/obj/item/robot_part/head
+	)
+
+	can_hover = TRUE
+	starting_armour_type = /obj/item/robot_part/component/armour/light
+	can_make_ed209 = FALSE
 
 /obj/item/robot_part/chassis/initialise()
 	. = ..()
@@ -88,41 +123,53 @@
 
 /obj/item/robot_part/chassis/proc/updateicon()
 	cut_overlays()
-	if(isnotnull(l_arm))
-		add_overlay("l_arm+o")
-	if(isnotnull(r_arm))
-		add_overlay("r_arm+o")
-	if(isnotnull(torso))
-		add_overlay("torso+o")
-	if(isnotnull(l_leg))
-		add_overlay("l_leg+o")
-	if(isnotnull(r_leg))
-		add_overlay("r_leg+o")
-	if(isnotnull(head))
-		add_overlay("head+o")
+	for(var/part_type in required_parts)
+		var/obj/item/robot_part/part = fitted_parts[part_type]
+		if(isnotnull(part))
+			add_overlay("[part.icon_state]+o")
 
 /obj/item/robot_part/chassis/proc/check_completion()
-	if(isnotnull(l_arm) && isnotnull(r_arm))
-		if(isnotnull(l_leg) && isnotnull(r_leg))
-			if(isnotnull(torso) && isnotnull(head))
-				feedback_inc("cyborg_frames_built", 1)
-				return TRUE
-	return FALSE
+	if(length(fitted_parts) < length(required_parts))
+		return FALSE
+	feedback_inc("cyborg_frames_built", 1)
+	return TRUE
+
+// Fits a part that somebody's holding, if we have a place for it.
+/obj/item/robot_part/chassis/proc/try_fit_part(obj/item/robot_part/part, mob/user)
+	if(!(part.type in required_parts))
+		to_chat(user, SPAN_WARNING("\The [src] has nowhere to attach \the [part]."))
+		return
+	if(isnotnull(fitted_parts[part.type]))
+		return
+	var/problem = part.get_fitting_problem()
+	if(isnotnull(problem))
+		to_chat(user, SPAN_INFO(problem))
+		return
+	user.drop_item()
+	part.forceMove(src)
+	fitted_parts[part.type] = part
+	updateicon()
+
+// Gives us the limbs that are left when a robot is taken apart. Its torso comes loose instead, and its head is ruined.
+/obj/item/robot_part/chassis/proc/fit_salvaged_limbs()
+	for(var/part_type in required_parts - list(/obj/item/robot_part/torso, /obj/item/robot_part/head))
+		fitted_parts[part_type] = new part_type(src)
+	updateicon()
 
 // Moves the torso's power cell into the provided robot.
 /obj/item/robot_part/chassis/proc/install_cell(mob/living/silicon/robot/robby)
+	var/obj/item/robot_part/torso/torso = fitted_parts[/obj/item/robot_part/torso]
 	if(isnull(torso.cell))
 		return
 	robby.cell = torso.cell
 	robby.cell.forceMove(robby)
 
 	// Since we "magically" installed a cell, we also have to update the correct component.
-	var/datum/robot_component/cell_component = robby.components["power cell"]
-	cell_component.wrapped = robby.cell
-	cell_component.installed = ROBOT_COMPONENT_INSTALLED
+	var/datum/robot_component/cell_component = robby.components[ROBOT_SLOT_CELL]
+	cell_component.insert(robby.cell)
 
 /obj/item/robot_part/chassis/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/stack/sheet/steel) && isnull(l_arm) && isnull(r_arm) && isnull(l_leg) && isnull(r_leg) && isnull(torso) && isnull(head))
+	if(istype(I, /obj/item/stack/sheet/steel) && can_make_ed209 && !length(fitted_parts))
 		var/obj/item/stack/sheet/steel/M = I
 		var/obj/item/ed209_assembly/B = new /obj/item/ed209_assembly(GET_TURF(src))
 		to_chat(user, SPAN_INFO("You reinforce the robot frame."))
@@ -133,64 +180,8 @@
 		qdel(src)
 		return TRUE
 
-	if(istype(I, /obj/item/robot_part/l_leg))
-		if(isnull(l_leg))
-			user.drop_item()
-			I.forceMove(src)
-			l_leg = I
-			updateicon()
-		return TRUE
-
-	if(istype(I, /obj/item/robot_part/r_leg))
-		if(isnull(r_leg))
-			user.drop_item()
-			I.forceMove(src)
-			r_leg = I
-			updateicon()
-		return TRUE
-
-	if(istype(I, /obj/item/robot_part/l_arm))
-		if(isnull(l_arm))
-			user.drop_item()
-			I.forceMove(src)
-			l_arm = I
-			updateicon()
-		return TRUE
-
-	if(istype(I, /obj/item/robot_part/r_arm))
-		if(isnull(r_arm))
-			user.drop_item()
-			I.forceMove(src)
-			r_arm = I
-			updateicon()
-		return TRUE
-
-	if(istype(I, /obj/item/robot_part/torso))
-		if(isnotnull(torso))
-			return TRUE
-		var/obj/item/robot_part/torso/part_torso = I
-		if(part_torso.wires && isnotnull(part_torso.cell))
-			user.drop_item()
-			part_torso.forceMove(src)
-			torso = part_torso
-			updateicon()
-		else if(!part_torso.wires)
-			to_chat(user, SPAN_INFO("You need to attach wires to it first!"))
-		else
-			to_chat(user, SPAN_INFO("You need to attach a cell to it first!"))
-		return TRUE
-
-	if(istype(I, /obj/item/robot_part/head))
-		if(isnotnull(head))
-			return TRUE
-		var/obj/item/robot_part/head/part_head = I
-		if(isnotnull(part_head.flash1) && isnotnull(part_head.flash2))
-			user.drop_item()
-			part_head.forceMove(src)
-			head = part_head
-			updateicon()
-		else
-			to_chat(user, SPAN_INFO("You need to attach a flash to it first!"))
+	if(istype(I, /obj/item/robot_part))
+		try_fit_part(I, user)
 		return TRUE
 
 	if(isMMI(I))
@@ -225,7 +216,7 @@
 				to_chat(user, SPAN_WARNING("This [I] does not seem to fit."))
 				return TRUE
 
-			var/mob/living/silicon/robot/O = new /mob/living/silicon/robot(GET_TURF(src))
+			var/mob/living/silicon/robot/O = new /mob/living/silicon/robot(GET_TURF(src), type)
 			if(isnull(O))
 				return TRUE
 
@@ -267,7 +258,7 @@
 			return TRUE
 
 		user.drop_item()
-		var/mob/living/silicon/robot/ai_shell/shell = new /mob/living/silicon/robot/ai_shell(GET_TURF(src))
+		var/mob/living/silicon/robot/ai_shell/shell = new /mob/living/silicon/robot/ai_shell(GET_TURF(src), type)
 		shell.custom_name = created_name
 		shell.updatename()
 		install_cell(shell)
@@ -276,6 +267,13 @@
 		return TRUE
 
 	return ..()
+
+/obj/item/robot_part/torso/get_fitting_problem()
+	if(!wires)
+		return "You need to attach wires to it first!"
+	if(isnull(cell))
+		return "You need to attach a cell to it first!"
+	return null
 
 /obj/item/robot_part/torso/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/cell))
@@ -299,6 +297,9 @@
 		return TRUE
 
 	return ..()
+
+/obj/item/robot_part/head/get_fitting_problem()
+	return isnull(flash1) || isnull(flash2) ? "You need to attach a flash to it first!" : null
 
 /obj/item/robot_part/head/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/flash))

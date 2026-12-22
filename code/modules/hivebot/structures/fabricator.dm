@@ -149,6 +149,7 @@
 	var/hivebot_name = recycled_hivebot.name
 	recycled_hivebot.cell?.forceMove(loc)
 	recycled_hivebot.cell = null
+	recycled_hivebot.drop_fitted_parts(loc)
 	QDEL_NULL(recycled_hivebot)
 	update_demand()
 	make_sparks(3, TRUE, src)
