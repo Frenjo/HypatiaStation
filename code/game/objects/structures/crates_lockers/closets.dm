@@ -64,9 +64,7 @@
 
 	for(var/mob/M in src)
 		M.forceMove(loc)
-		if(M.client)
-			M.client.eye = M.client.mob
-			M.client.perspective = MOB_PERSPECTIVE
+		M.client?.set_eye(M, MOB_PERSPECTIVE)
 
 /obj/structure/closet/proc/open()
 	if(src.opened)
@@ -116,9 +114,7 @@
 		if(M.buckled)
 			continue
 
-		if(M.client)
-			M.client.perspective = EYE_PERSPECTIVE
-			M.client.eye = src
+		M.client?.set_eye(src, EYE_PERSPECTIVE)
 
 		M.forceMove(src)
 		itemcount++

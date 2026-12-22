@@ -45,8 +45,7 @@
 		return
 
 	usr.pulling = null
-	usr.client.perspective = EYE_PERSPECTIVE
-	usr.client.eye = src
+	usr.client.set_eye(src, EYE_PERSPECTIVE)
 	usr.forceMove(src)
 	src.occupant = usr
 	src.icon_state = "body_scanner_1"
@@ -63,9 +62,7 @@
 	for(var/obj/O in src)
 		O.forceMove(loc)
 		//Foreach goto(30)
-	if(src.occupant.client)
-		src.occupant.client.eye = src.occupant.client.mob
-		src.occupant.client.perspective = MOB_PERSPECTIVE
+	occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
 	occupant.forceMove(loc)
 	src.occupant = null
 	src.icon_state = "body_scanner_0"
@@ -79,9 +76,7 @@
 		to_chat(usr, SPAN_INFO_B("Subject cannot have abiotic items on."))
 		return TRUE
 
-	if(isnotnull(grabbed.client))
-		grabbed.client.perspective = EYE_PERSPECTIVE
-		grabbed.client.eye = src
+	grabbed.client?.set_eye(src, EYE_PERSPECTIVE)
 	grabbed.forceMove(src)
 	occupant = grabbed
 	icon_state = "body_scanner_1"

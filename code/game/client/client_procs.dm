@@ -19,3 +19,10 @@
 	chosen_scaling_mode = new_mode
 	winset(src, "mapwindow.map", "zoom-mode=[new_mode]")
 	return TRUE
+
+// Changes what we're looking through, and optionally our perspective with it.
+// Use this instead of setting eye directly, unless it's only being nudged for a moment such as when shaking the camera.
+/client/proc/set_eye(atom/new_eye, new_perspective = null)
+	if(isnotnull(new_perspective))
+		perspective = new_perspective
+	eye = new_eye

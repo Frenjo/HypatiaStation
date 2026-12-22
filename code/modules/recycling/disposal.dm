@@ -90,9 +90,7 @@
 
 	user.visible_message(SPAN_WARNING("[user] starts putting [grabbed] into \the [src]..."))
 	if(do_after(user, 20) && !GC_DESTROYED(grab) && !GC_DESTROYED(src))
-		if(grabbed.client)
-			grabbed.client.perspective = EYE_PERSPECTIVE
-			grabbed.client.eye = src
+		grabbed.client?.set_eye(src, EYE_PERSPECTIVE)
 		grabbed.forceMove(src)
 		user.visible_message(SPAN_WARNING("[grabbed] has been placed in \the [src] by [user]!"))
 		qdel(grab)
@@ -166,9 +164,7 @@
 		msg_admin_attack("[user] ([user.ckey]) placed [target] ([target.ckey]) in a disposals unit. (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)")
 	else
 		return
-	if(target.client)
-		target.client.perspective = EYE_PERSPECTIVE
-		target.client.eye = src
+	target.client?.set_eye(src, EYE_PERSPECTIVE)
 	target.forceMove(src)
 
 	for(var/mob/C in viewers(src))
@@ -192,9 +188,7 @@
 
 // leave the disposal
 /obj/machinery/disposal/proc/go_out(mob/user)
-	if(user.client)
-		user.client.eye = user.client.mob
-		user.client.perspective = MOB_PERSPECTIVE
+	user.client?.set_eye(user, MOB_PERSPECTIVE)
 	user.forceMove(loc)
 	update()
 	return
@@ -596,8 +590,7 @@
 		mover.forceMove(src)		// move everything in other holder to this one
 		if(ismob(mover))
 			var/mob/M = mover
-			if(isnotnull(M.client))	// if a client mob, update eye to follow this holder
-				M.client.eye = src
+			M.client?.set_eye(src)	// if a client mob, update eye to follow this holder
 
 	if(other.has_fat_guy)
 		has_fat_guy = 1
@@ -1309,9 +1302,7 @@
 
 // check if mob has client, if so restore client view on eject
 /mob/pipe_eject(direction)
-	if(src.client)
-		src.client.perspective = MOB_PERSPECTIVE
-		src.client.eye = src
+	client?.set_eye(src, MOB_PERSPECTIVE)
 
 	return
 

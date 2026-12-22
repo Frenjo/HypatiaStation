@@ -36,7 +36,7 @@
 		// Edited this to reflect NanoUI port. -Frenjo
 		switch(href_list["action"])
 			if("view")
-				usr.client.eye = src.compressor
+				usr.client.set_eye(compressor)
 			if("strt")
 				src.compressor.starter = 1
 			if("stop")

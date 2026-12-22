@@ -283,9 +283,7 @@ GLOBAL_GLOBL_LIST_NEW(frozen_items)
 			return TRUE
 
 	grabbed.forceMove(src)
-	if(isnotnull(grabbed.client))
-		grabbed.client.perspective = EYE_PERSPECTIVE
-		grabbed.client.eye = src
+	grabbed.client?.set_eye(src, EYE_PERSPECTIVE)
 
 	if(orient_right)
 		icon_state = "body_scanner_1-r"
@@ -348,8 +346,7 @@ GLOBAL_GLOBL_LIST_NEW(frozen_items)
 			return
 
 		usr.stop_pulling()
-		usr.client.perspective = EYE_PERSPECTIVE
-		usr.client.eye = src
+		usr.client.set_eye(src, EYE_PERSPECTIVE)
 		usr.forceMove(src)
 		src.occupant = usr
 
@@ -371,9 +368,7 @@ GLOBAL_GLOBL_LIST_NEW(frozen_items)
 	if(!occupant)
 		return
 
-	if(occupant.client)
-		occupant.client.eye = src.occupant.client.mob
-		occupant.client.perspective = MOB_PERSPECTIVE
+	occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
 
 	occupant.forceMove(GET_TURF(src))
 	occupant = null

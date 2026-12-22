@@ -103,9 +103,7 @@
 	if(isnull(grab) || isnull(grabbed))
 		return TRUE
 
-	if(isnotnull(grabbed.client))
-		grabbed.client.perspective = EYE_PERSPECTIVE
-		grabbed.client.eye = src
+	grabbed.client?.set_eye(src, EYE_PERSPECTIVE)
 	grabbed.forceMove(src)
 	occupant = grabbed
 	add_fingerprint(user)
@@ -362,9 +360,7 @@
 	if(!occupant)
 		return
 
-	if(occupant.client)
-		occupant.client.eye = occupant.client.mob
-		occupant.client.perspective = MOB_PERSPECTIVE
+	occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
 
 	occupant.forceMove(GET_TURF(occupant))
 	occupant = null

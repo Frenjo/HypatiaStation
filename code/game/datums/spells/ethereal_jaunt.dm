@@ -31,7 +31,7 @@
 				animation.set_dir(target.dir)
 				flick("phase_shift", animation)
 				target.forceMove(holder)
-				target.client.eye = holder
+				target.client?.set_eye(holder)
 				sleep(jaunt_duration)
 				mobloc = GET_TURF(target)
 				animation.forceMove(mobloc)
@@ -47,13 +47,13 @@
 							if(target.Move(T))
 								break
 				target.canmove = TRUE
-				target.client.eye = target
+				target.client?.set_eye(target)
 				qdel(animation)
 				qdel(holder)
 			else
 				flick("liquify", animation)
 				target.forceMove(holder)
-				target.client.eye = holder
+				target.client?.set_eye(holder)
 				make_steam(10, FALSE, mobloc)
 				sleep(jaunt_duration)
 				mobloc = GET_TURF(target)
@@ -70,7 +70,7 @@
 							if(target.Move(T))
 								break
 				target.canmove = TRUE
-				target.client.eye = target
+				target.client?.set_eye(target)
 				qdel(animation)
 				qdel(holder)
 

@@ -291,9 +291,7 @@
 		O.forceMove(loc)
 	*/
 
-	if(src.occupant.client)
-		src.occupant.client.eye = src.occupant.client.mob
-		src.occupant.client.perspective = MOB_PERSPECTIVE
+	occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
 	occupant.forceMove(loc)
 	src.icon_state = "pod_0"
 	src.eject_wait = 0 //If it's still set somehow.

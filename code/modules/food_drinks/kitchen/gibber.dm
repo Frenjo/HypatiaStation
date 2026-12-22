@@ -67,9 +67,7 @@
 	add_fingerprint(user)
 	if(do_after(user, 3 SECONDS) && !GC_DESTROYED(grab) && grab.affecting == grabbed && isnull(occupant))
 		user.visible_message(SPAN_WARNING("[user] stuffs [grabbed] into the gibber!"))
-		if(isnotnull(grabbed.client))
-			grabbed.client.perspective = EYE_PERSPECTIVE
-			grabbed.client.eye = src
+		grabbed.client?.set_eye(src, EYE_PERSPECTIVE)
 		grabbed.forceMove(src)
 		occupant = grabbed
 		qdel(grab)
@@ -99,9 +97,7 @@
 		return
 	for(var/obj/O in src)
 		O.forceMove(loc)
-	if (src.occupant.client)
-		src.occupant.client.eye = src.occupant.client.mob
-		src.occupant.client.perspective = MOB_PERSPECTIVE
+	occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
 	occupant.forceMove(loc)
 	src.occupant = null
 	update_icon()

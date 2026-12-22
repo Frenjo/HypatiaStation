@@ -199,9 +199,7 @@
 	if(isnull(grab) || isnull(grabbed))
 		return TRUE
 
-	if(isnotnull(grabbed.client))
-		grabbed.client.perspective = EYE_PERSPECTIVE
-		grabbed.client.eye = src
+	grabbed.client?.set_eye(src, EYE_PERSPECTIVE)
 	grabbed.forceMove(src)
 	occupant = grabbed
 	icon_state = active_icon_state
@@ -292,9 +290,7 @@
 		toggle_filter()
 	if(!src.occupant)
 		return
-	if(src.occupant.client)
-		src.occupant.client.eye = src.occupant.client.mob
-		src.occupant.client.perspective = MOB_PERSPECTIVE
+	occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
 	occupant.forceMove(loc)
 	src.occupant = null
 	icon_state = idle_icon_state
@@ -387,8 +383,7 @@
 			to_chat(usr, SPAN_INFO_B("The sleeper is already occupied!"))
 			return
 		usr.stop_pulling()
-		usr.client.perspective = EYE_PERSPECTIVE
-		usr.client.eye = src
+		usr.client.set_eye(src, EYE_PERSPECTIVE)
 		usr.forceMove(src)
 		src.occupant = usr
 		icon_state = active_icon_state

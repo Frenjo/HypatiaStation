@@ -407,9 +407,7 @@
 
 	if(ismob(C))
 		var/mob/M = C
-		if(isnotnull(M.client))
-			M.client.perspective = EYE_PERSPECTIVE
-			M.client.eye = src
+		M.client?.set_eye(src, EYE_PERSPECTIVE)
 
 	mode = 0
 	send_status()
@@ -429,9 +427,7 @@
 	load.reset_plane_and_layer()
 	if(ismob(load))
 		var/mob/M = load
-		if(isnotnull(M.client))
-			M.client.perspective = MOB_PERSPECTIVE
-			M.client.eye = src
+		M.client?.set_eye(src, MOB_PERSPECTIVE)
 
 	if(dirn)
 		var/turf/T = loc
@@ -456,9 +452,7 @@
 		mover.pixel_y = initial(mover.pixel_y)
 		if(ismob(mover))
 			var/mob/M = mover
-			if(isnotnull(M.client))
-				M.client.perspective = MOB_PERSPECTIVE
-				M.client.eye = src
+			M.client?.set_eye(src, MOB_PERSPECTIVE)
 	mode = 0
 
 /mob/living/bot/mulebot/Life()

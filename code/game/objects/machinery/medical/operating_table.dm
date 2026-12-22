@@ -102,9 +102,7 @@
 		user.visible_message("[user] climbs on the operating table.","You climb on the operating table.")
 	else
 		visible_message(SPAN_WARNING("[C] has been laid on the operating table by [user]."), 3)
-	if(C.client)
-		C.client.perspective = EYE_PERSPECTIVE
-		C.client.eye = src
+	C.client?.set_eye(src, EYE_PERSPECTIVE)
 	C.resting = 1
 	C.forceMove(loc)
 	for(var/obj/O in src)

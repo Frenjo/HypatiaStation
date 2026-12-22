@@ -81,9 +81,7 @@
 		return
 	if(M == occupant) // so that the guy inside can't eject himself -Agouri
 		return
-	if(src.occupant.client)
-		src.occupant.client.eye = src.occupant.client.mob
-		src.occupant.client.perspective = MOB_PERSPECTIVE
+	occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
 	occupant.forceMove(loc)
 	if(injecting)
 		implant(src.occupant)
@@ -99,9 +97,7 @@
 	if(src.occupant)
 		to_chat(usr, SPAN_DANGER("\The [src] is already occupied!"))
 		return
-	if(M.client)
-		M.client.perspective = EYE_PERSPECTIVE
-		M.client.eye = src
+	M.client?.set_eye(src, EYE_PERSPECTIVE)
 	M.stop_pulling()
 	M.forceMove(src)
 	src.occupant = M

@@ -363,8 +363,7 @@
 		if(user.loc != loc)
 			to_chat(occupant, SPAN_INFO("You leave the not-so-cozy confines of the SSU."))
 
-		occupant.client.eye = occupant.client.mob
-		occupant.client.perspective = MOB_PERSPECTIVE
+		occupant.client.set_eye(occupant, MOB_PERSPECTIVE)
 	occupant.forceMove(loc)
 	occupant = null
 	if(!isopen)
@@ -402,8 +401,7 @@
 	visible_message("[usr] starts squeezing into the suit storage unit!", 3)
 	if(do_after(usr, 10))
 		usr.stop_pulling()
-		usr.client.perspective = EYE_PERSPECTIVE
-		usr.client.eye = src
+		usr.client.set_eye(src, EYE_PERSPECTIVE)
 		usr.forceMove(src)
 //		usr.metabslow = 1
 		occupant = usr
@@ -436,9 +434,7 @@
 	if(isnull(grab) || isnull(grabbed))
 		return TRUE //derpcheck
 
-	if(isnotnull(grabbed.client))
-		grabbed.client.perspective = EYE_PERSPECTIVE
-		grabbed.client.eye = src
+	grabbed.client?.set_eye(src, EYE_PERSPECTIVE)
 	grabbed.forceMove(src)
 	occupant = grabbed
 	isopen = FALSE //close ittt

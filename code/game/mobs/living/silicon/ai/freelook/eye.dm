@@ -76,7 +76,7 @@
 		eyeobj.name = "[name] (AI Eye)" // Give it a name
 
 	if(isnotnull(client?.eye))
-		client.eye = src
+		client.set_eye(src)
 	for_no_type_check(var/datum/camera_chunk/c, eyeobj.visible_camera_chunks)
 		c.remove(eyeobj)
 

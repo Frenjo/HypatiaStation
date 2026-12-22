@@ -55,9 +55,7 @@
 		if(wirecutters.do_job(tool, user, src, message = SPAN_INFO("You cut open the present.")))
 			for(var/mob/M in src) //Should only be one but whatever.
 				M.forceMove(loc)
-				if(M.client)
-					M.client.eye = M.client.mob
-					M.client.perspective = MOB_PERSPECTIVE
+				M.client?.set_eye(M, MOB_PERSPECTIVE)
 			qdel(src)
 		return TRUE
 
@@ -193,9 +191,7 @@
 			var/obj/effect/spresent/present = new /obj/effect/spresent(H.loc)
 			src.amount -= 2
 
-			if(H.client)
-				H.client.perspective = EYE_PERSPECTIVE
-				H.client.eye = present
+			H.client?.set_eye(present, EYE_PERSPECTIVE)
 
 			H.forceMove(present)
 

@@ -31,8 +31,7 @@
 		T = GET_TURF(T)
 		abstract_move(T)
 		global.CTcameranet.visibility(src)
-		if(isnotnull(ai.client))
-			ai.client.eye = src
+		ai.client?.set_eye(src)
 		//Holopad
 		if(istype(ai.current, /obj/machinery/hologram/holopad))
 			var/obj/machinery/hologram/holopad/H = ai.current

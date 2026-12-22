@@ -203,15 +203,11 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		return
 
 	if(ismovable(A))
-		client.perspective = EYE_PERSPECTIVE
-		client.eye = A
+		client.set_eye(A, EYE_PERSPECTIVE)
+	else if(isturf(loc))
+		client.set_eye(src, MOB_PERSPECTIVE)
 	else
-		if(isturf(loc))
-			client.eye = client.mob
-			client.perspective = MOB_PERSPECTIVE
-		else
-			client.perspective = EYE_PERSPECTIVE
-			client.eye = loc
+		client.set_eye(loc, EYE_PERSPECTIVE)
 
 /mob/proc/show_inv(mob/user)
 	user.set_machine(src)
@@ -547,7 +543,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	var/mob/mob_eye = creatures[eye_name]
 
 	if(isnotnull(client) && isnotnull(mob_eye))
-		client.eye = mob_eye
+		client.set_eye(mob_eye)
 		if(is_admin)
 			client.adminobs = TRUE
 			if(mob_eye == client.mob || client.eye == client.mob)

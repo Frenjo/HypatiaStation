@@ -65,9 +65,7 @@
 		return
 	//for(var/obj/O in src)
 	//	O.forceMove(loc)
-	if(isnotnull(occupant.client))
-		occupant.client.eye = occupant.client.mob
-		occupant.client.perspective = MOB_PERSPECTIVE
+	occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
 	occupant.forceMove(loc)
 	occupant = null
 	build_icon()
@@ -107,9 +105,7 @@
 		//Make sure they actually HAVE a cell, now that they can get in while powerless. --NEO
 		return
 	R.stop_pulling()
-	if(isnotnull(R.client))
-		R.client.perspective = EYE_PERSPECTIVE
-		R.client.eye = src
+	R.client?.set_eye(src, EYE_PERSPECTIVE)
 	R.forceMove(src)
 	occupant = R
 	/*for(var/obj/O in src)

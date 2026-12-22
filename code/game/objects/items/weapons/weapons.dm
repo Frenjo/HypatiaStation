@@ -286,7 +286,7 @@
 	if(user.stat == DEAD)
 		return
 
-	user.client.eye = target
+	user.client.set_eye(target)
 
 /obj/item/syntiflesh
 	name = "syntiflesh"

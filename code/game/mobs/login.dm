@@ -45,11 +45,9 @@
 	. = ..()
 
 	if(isnotnull(loc) && !isturf(loc))
-		client.eye = loc
-		client.perspective = EYE_PERSPECTIVE
+		client.set_eye(loc, EYE_PERSPECTIVE)
 	else
-		client.eye = src
-		client.perspective = MOB_PERSPECTIVE
+		client.set_eye(src, MOB_PERSPECTIVE)
 
 	// Send NanoUI resources to this client
 	global.PCnanoui.send_resources(src)

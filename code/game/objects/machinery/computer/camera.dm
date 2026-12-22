@@ -76,7 +76,7 @@
 		if(isAI(user))
 			var/mob/living/silicon/ai/A = user
 			A.eyeobj.setLoc(GET_TURF(C))
-			A.client.eye = A.eyeobj
+			A.client.set_eye(A.eyeobj)
 		else
 			src.current = C
 			use_power(50)
