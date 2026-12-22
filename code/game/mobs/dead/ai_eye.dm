@@ -29,7 +29,7 @@
 		if(!isturf(ai.loc))
 			return
 		T = GET_TURF(T)
-		loc = T
+		abstract_move(T)
 		global.CTcameranet.visibility(src)
 		if(isnotnull(ai.client))
 			ai.client.eye = src

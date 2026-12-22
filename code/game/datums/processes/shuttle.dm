@@ -109,7 +109,6 @@ PROCESS_DEF(shuttle)
 	shuttle.docking_controller_tag = "arrival_shuttle"
 	shuttle.dock_target_station = "arrivalshuttle_dock"
 	shuttle.dock_target_offsite = "arrivalshuttle_centcomdock"
-	shuttle.transit_direction = WEST
 	// Since it ends up docking ass-backwards, this gives it a bit of "manoeuvring time".
 	shuttle.move_time = SHUTTLE_TRANSIT_DURATION_RETURN + rand(-(1.5 SECONDS), 1.5 SECONDS)
 	shuttles["Arrival"] = shuttle
@@ -125,7 +124,6 @@ PROCESS_DEF(shuttle)
 	shuttle.docking_controller_tag = "escape_shuttle"
 	shuttle.dock_target_station = "escapeshuttle_dock"
 	shuttle.dock_target_offsite = "escapeshuttle_centcomdock"
-	shuttle.transit_direction = NORTH
 	shuttle.move_time = SHUTTLE_TRANSIT_DURATION_RETURN
 	shuttles["Escape"] = shuttle
 	process_shuttles.Add(shuttle)
@@ -138,7 +136,6 @@ PROCESS_DEF(shuttle)
 	shuttle.docking_controller_tag = "escape_pod_1"
 	shuttle.dock_target_station = "escape_pod_1_berth"
 	shuttle.dock_target_offsite = "escape_pod_1_recovery"
-	shuttle.transit_direction = NORTH
 	// randomize this so it seems like the pods are being picked up one by one
 	shuttle.move_time = SHUTTLE_TRANSIT_DURATION_RETURN + rand(-(3 SECONDS), 6 SECONDS)
 	shuttles["Escape Pod 1"] = shuttle
@@ -152,7 +149,6 @@ PROCESS_DEF(shuttle)
 	shuttle.docking_controller_tag = "escape_pod_2"
 	shuttle.dock_target_station = "escape_pod_2_berth"
 	shuttle.dock_target_offsite = "escape_pod_2_recovery"
-	shuttle.transit_direction = NORTH
 	// randomize this so it seems like the pods are being picked up one by one
 	shuttle.move_time = SHUTTLE_TRANSIT_DURATION_RETURN + rand(-(3 SECONDS), 6 SECONDS)
 	shuttles["Escape Pod 2"] = shuttle
@@ -166,7 +162,6 @@ PROCESS_DEF(shuttle)
 	shuttle.docking_controller_tag = "escape_pod_3"
 	shuttle.dock_target_station = "escape_pod_3_berth"
 	shuttle.dock_target_offsite = "escape_pod_3_recovery"
-	shuttle.transit_direction = EAST
 	// randomize this so it seems like the pods are being picked up one by one
 	shuttle.move_time = SHUTTLE_TRANSIT_DURATION_RETURN + rand(-(3 SECONDS), 6 SECONDS)
 	shuttles["Escape Pod 3"] = shuttle
@@ -180,7 +175,6 @@ PROCESS_DEF(shuttle)
 	shuttle.docking_controller_tag = "escape_pod_4"
 	shuttle.dock_target_station = "escape_pod_4_berth"
 	shuttle.dock_target_offsite = "escape_pod_4_recovery"
-	shuttle.transit_direction = SOUTH
 	// randomize this so it seems like the pods are being picked up one by one
 	shuttle.move_time = SHUTTLE_TRANSIT_DURATION_RETURN + rand(-(3 SECONDS), 6 SECONDS)
 	shuttles["Escape Pod 4"] = shuttle
@@ -194,7 +188,6 @@ PROCESS_DEF(shuttle)
 	shuttle.docking_controller_tag = "escape_pod_5"
 	shuttle.dock_target_station = "escape_pod_5_berth"
 	shuttle.dock_target_offsite = "escape_pod_5_recovery"
-	shuttle.transit_direction = WEST
 	// randomize this so it seems like the pods are being picked up one by one
 	shuttle.move_time = SHUTTLE_TRANSIT_DURATION_RETURN + rand(-(3 SECONDS), 6 SECONDS)
 	shuttles["Escape Pod 5"] = shuttle

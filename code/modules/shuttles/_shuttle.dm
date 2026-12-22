@@ -30,7 +30,7 @@
 		move(origin, destination)
 		moving_status = SHUTTLE_IDLE
 
-/datum/shuttle/proc/long_jump(area/departing, area/destination, area/interim, travel_time, direction)
+/datum/shuttle/proc/long_jump(area/departing, area/destination, area/interim, travel_time)
 	//to_world("shuttle/long_jump: departing=[departing], destination=[destination], interim=[interim], travel_time=[travel_time]")
 	if(moving_status != SHUTTLE_IDLE)
 		return
@@ -43,12 +43,12 @@
 
 		arrive_time = world.time + travel_time
 		moving_status = SHUTTLE_INTRANSIT
-		move(departing, interim, direction)
+		move(departing, interim)
 
 		while(world.time < arrive_time)
 			sleep(5)
 
-		move(interim, destination, direction)
+		move(interim, destination)
 		moving_status = SHUTTLE_IDLE
 
 /datum/shuttle/proc/dock()
@@ -77,7 +77,7 @@
 //just moves the shuttle from A to B, if it can be moved
 //A note to anyone overriding move in a subtype. move() must absolutely not, under any circumstances, fail to move the shuttle.
 //If you want to conditionally cancel shuttle launches, that logic must go in short_jump() or long_jump()
-/datum/shuttle/proc/move(area/origin, area/destination, direction = null)
+/datum/shuttle/proc/move(area/origin, area/destination)
 	//to_world("move_shuttle() called for [shuttle_tag] leaving [origin] en route to [destination].")
 
 	//to_world("area_coming_from: [origin]")
@@ -110,7 +110,7 @@
 	for(var/mob/living/simple/pest in destination)
 		pest.gib()
 
-	origin.move_contents_to(destination, direction = direction)
+	origin.move_contents_to(destination)
 
 	for(var/mob/M in destination)
 		if(isnotnull(M.client))

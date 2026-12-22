@@ -30,7 +30,7 @@
 
 	// Otherwise jump
 	else
-		loc = GET_TURF(A)
+		abstract_move(GET_TURF(A))
 
 /mob/dead/ghost/ClickOn(atom/A, params)
 	if(client.buildmode)

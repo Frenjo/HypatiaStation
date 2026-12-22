@@ -9,7 +9,15 @@
 			if(machine.update_area())
 				machine.power_change()
 
-/area/proc/move_contents_to(area/A, turftoleave = null, direction = null, ignore_turf = null)
+// Returns the direction that a shuttle travels in while it's in this area, or null if this isn't a transit area.
+/area/proc/get_transit_direction()
+	if(!ispath(base_turf, /turf/space/transit))
+		return null
+
+	var/turf/space/transit/transit_turf = base_turf
+	return GLOBL.reverse_dir[initial(transit_turf.pushdirection)]
+
+/area/proc/move_contents_to(area/A, turftoleave = null)
 	//Takes: Area. Optional: turf type to leave behind.
 	//Returns: Nothing.
 	//Notes: Attempts to move the contents of one area to another area.
@@ -55,7 +63,7 @@
 		if(isnull(target) || target.loc != A)
 			continue
 
-		transport_turf_contents(source, target, direction)
+		transport_turf_contents(source, target)
 
 	//change the old turfs
 	for_no_type_check(var/turf/source, turfs_src)

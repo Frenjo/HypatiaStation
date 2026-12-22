@@ -125,16 +125,12 @@ GLOBAL_GLOBL_LIST_NEW(atom/movable/space_star/bluespace/parallax_bluespace_stars
 		space_parallax.add_overlay(GLOBL.parallax_stars)
 		screen.Remove(bluespace_master)
 
-/mob/Move()
+/mob/on_moved(atom/old_loc)
 	. = ..()
-	if(. && isnotnull(client))
-		var/area/new_area = GET_AREA(src)
-		client.set_parallax_space(new_area.parallax_type)
-
-/mob/forceMove()
-	. = ..()
-	if(. && isnotnull(client))
-		var/area/new_area = GET_AREA(src)
+	if(isnull(client))
+		return
+	var/area/new_area = GET_AREA(src)
+	if(isnotnull(new_area))
 		client.set_parallax_space(new_area.parallax_type)
 
 /area

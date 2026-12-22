@@ -52,8 +52,19 @@
 	. = ..()
 	move_speed = world.time - l_move_time
 	l_move_time = world.time
-	if(A != loc && A?.z == z)
+	if(A == loc)
+		return
+	if(A?.z == z)
 		last_move = get_dir(A, loc)
+	on_moved(A)
+
+// Called after this has moved, whether it was by Move(), forceMove() or abstract_move().
+// This isn't called if loc is set directly, so use abstract_move() for that instead.
+// The new loc is null if this was moved to nullspace, such as when it's being deleted.
+/atom/movable/proc/on_moved(atom/old_loc)
+	SHOULD_CALL_PARENT(TRUE)
+
+	return
 
 // Lets any attached components know that something has moved onto us.
 /atom/movable/Crossed(atom/movable/mover)
@@ -79,9 +90,21 @@
 	if(destination == loc)
 		return FALSE
 
-	loc?.Exited(src)
+	var/atom/old_loc = loc
+	old_loc?.Exited(src)
 	loc = destination
 	loc?.Entered(src)
+	on_moved(old_loc)
+	return TRUE
+
+// Moves this without calling Exited() or Entered(), for things which shouldn't affect what they pass over, such as ghosts.
+/atom/movable/proc/abstract_move(atom/destination)
+	if(destination == loc)
+		return FALSE
+
+	var/atom/old_loc = loc
+	loc = destination
+	on_moved(old_loc)
 	return TRUE
 
 /atom/movable/proc/hit_check(speed)

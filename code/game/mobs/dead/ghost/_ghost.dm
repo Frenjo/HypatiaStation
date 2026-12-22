@@ -158,23 +158,19 @@ Works together with spawning an observer, noted above.
 
 /mob/dead/ghost/Move(new_loc, direction)
 	set_dir(direction)
-	if(isnotnull(new_loc))
-		loc = new_loc
-		for(var/obj/effect/step_trigger/S in new_loc)
-			S.Crossed(src)
-		return
+	if(isnull(new_loc))
+		new_loc = GET_TURF(src) // Get out of closets and such as a ghost.
+		if((direction & NORTH) && y < world.maxy)
+			new_loc = get_step(new_loc, NORTH)
+		else if((direction & SOUTH) && y > 1)
+			new_loc = get_step(new_loc, SOUTH)
+		if((direction & EAST) && x < world.maxx)
+			new_loc = get_step(new_loc, EAST)
+		else if((direction & WEST) && x > 1)
+			new_loc = get_step(new_loc, WEST)
 
-	var/turf/destination = GET_TURF(src) // Get out of closets and such as a ghost.
-	if((direction & NORTH) && y < world.maxy)
-		destination = get_step(destination, NORTH)
-	else if((direction & SOUTH) && y > 1)
-		destination = get_step(destination, SOUTH)
-	if((direction & EAST) && x < world.maxx)
-		destination = get_step(destination, EAST)
-	else if((direction & WEST) && x > 1)
-		destination = get_step(destination, WEST)
-	loc = destination
-	for(var/obj/effect/step_trigger/S in destination)
+	abstract_move(new_loc)
+	for(var/obj/effect/step_trigger/S in new_loc)
 		S.Crossed(src)
 
 /mob/dead/ghost/is_active()
@@ -239,9 +235,8 @@ Works together with spawning an observer, noted above.
 				var/turf/T = GET_TURF(target)
 				if(isnull(T))
 					break
-				// To stop the ghost flickering.
-				if(loc != T)
-					loc = T
+				// This does nothing if we're already there, which stops the ghost flickering.
+				abstract_move(T)
 				pos = loc
 				sleep(15)
 			following = null

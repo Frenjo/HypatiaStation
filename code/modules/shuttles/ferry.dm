@@ -13,7 +13,6 @@
 
 	var/area_transition
 	var/move_time = 0 SECONDS //the time spent in the transition area
-	var/transit_direction = null	//needed for area/move_contents_to() to properly handle shuttle corners - not exactly sure how it works.
 
 	var/area_station
 	var/area_offsite
@@ -35,7 +34,7 @@
 	direction = !location
 	..(origin, destination)
 
-/datum/shuttle/ferry/long_jump(area/departing, area/destination, area/interim, travel_time, direction)
+/datum/shuttle/ferry/long_jump(area/departing, area/destination, area/interim, travel_time)
 	//to_world("shuttle/ferry/long_jump: departing=[departing], destination=[destination], interim=[interim], travel_time=[travel_time]")
 	if(isnull(location))
 		return
@@ -46,7 +45,7 @@
 		departing = get_location_area(location)
 
 	direction = !location
-	..(departing, destination, interim, travel_time, direction)
+	..(departing, destination, interim, travel_time)
 
 /datum/shuttle/ferry/move(area/origin, area/destination)
 	..(origin, destination)
@@ -79,7 +78,7 @@
 			if(skip_docking_checks() || docking_controller.can_launch())
 				//to_world("shuttle/ferry/process: area_transition=[area_transition], travel_time=[travel_time]")
 				if(move_time && area_transition)
-					long_jump(interim = area_transition, travel_time = move_time, direction = transit_direction)
+					long_jump(interim = area_transition, travel_time = move_time)
 				else
 					short_jump()
 
@@ -87,7 +86,7 @@
 
 		if(FORCE_LAUNCH)
 			if(move_time && area_transition)
-				long_jump(interim = area_transition, travel_time = move_time, direction = transit_direction)
+				long_jump(interim = area_transition, travel_time = move_time)
 			else
 				short_jump()
 
