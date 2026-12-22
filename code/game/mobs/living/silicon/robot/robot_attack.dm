@@ -63,7 +63,7 @@
 
 	. = list()
 	for(var/component_name in components)
-		if(component_name == "power cell")
+		if(component_name == ROBOT_SLOT_CELL)
 			continue
 		var/datum/robot_component/component = components[component_name]
 		if(component.installed != ROBOT_COMPONENT_UNINSTALLED)
@@ -173,7 +173,7 @@
 				return TRUE
 
 		if(istype(I, /obj/item/cell)) // Trying to put a cell inside.
-			var/datum/robot_component/C = components["power cell"]
+			var/datum/robot_component/C = components[ROBOT_SLOT_CELL]
 			if(wiresexposed)
 				to_chat(user, SPAN_WARNING("Close the panel first."))
 			else if(isnotnull(cell))
@@ -293,7 +293,7 @@
 	add_fingerprint(user)
 
 	if(opened && !wiresexposed && (!issilicon(user)))
-		var/datum/robot_component/cell_component = components["power cell"]
+		var/datum/robot_component/cell_component = components[ROBOT_SLOT_CELL]
 		if(isnotnull(cell))
 			cell.updateicon()
 			cell.add_fingerprint(user)

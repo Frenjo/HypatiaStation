@@ -107,8 +107,8 @@
 	return
 
 /mob/living/silicon/robot/binarycheck()
-	if(on_station_network && is_component_functioning("comms"))
-		//var/datum/robot_component/RC = get_component("comms")
+	if(on_station_network && is_component_functioning(ROBOT_SLOT_BINARY_LINK))
+		//var/datum/robot_component/RC = get_component(ROBOT_SLOT_BINARY_LINK)
 		//use_power(RC.active_usage)
 		return TRUE
 	return FALSE

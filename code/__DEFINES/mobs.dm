@@ -90,6 +90,15 @@
 #define ROBOT_COMPONENT_UNINSTALLED 0
 #define ROBOT_COMPONENT_INSTALLED 1
 
+// Robot component slots, which are the keys of a robot's components list.
+#define ROBOT_SLOT_ACTUATOR "actuator"
+#define ROBOT_SLOT_ARMOUR "armour"
+#define ROBOT_SLOT_BINARY_LINK "comms"
+#define ROBOT_SLOT_CAMERA "camera"
+#define ROBOT_SLOT_CELL "power cell"
+#define ROBOT_SLOT_DIAGNOSIS_UNIT "diagnosis unit"
+#define ROBOT_SLOT_RADIO "radio"
+
 // Intent defines.
 #define INTENT_HELP "help"
 #define INTENT_DISARM "disarm"

@@ -75,16 +75,12 @@
 		shell_controller.return_from_shell("Your hivebot has gone out of range!")
 
 // Damage works in the same way as a cyborg's, but with everything in proportion to our own health.
-/mob/living/silicon/robot/hivebot/initialize_components()
-	. = ..()
-	set_max_health(maxHealth)
+/mob/living/silicon/robot/hivebot/get_component_max_damage(datum/robot_component/component)
+	return ..() * maxHealth / 100
 
-// Changes our health for our model, along with our components' health.
+// Changes our health for our model, which our components' health is worked out from.
 /mob/living/silicon/robot/hivebot/proc/set_max_health(new_max_health)
 	maxHealth = new_max_health
-	for(var/component_name in components)
-		var/datum/robot_component/component = components[component_name]
-		component.max_damage = initial(component.max_damage) * maxHealth / 100
 	updatehealth()
 
 /mob/living/silicon/robot/hivebot/movement_delay()

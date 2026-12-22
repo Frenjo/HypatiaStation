@@ -117,7 +117,7 @@
 	robby.cell.forceMove(robby)
 
 	// Since we "magically" installed a cell, we also have to update the correct component.
-	var/datum/robot_component/cell_component = robby.components["power cell"]
+	var/datum/robot_component/cell_component = robby.components[ROBOT_SLOT_CELL]
 	cell_component.wrapped = robby.cell
 	cell_component.installed = ROBOT_COMPONENT_INSTALLED
 

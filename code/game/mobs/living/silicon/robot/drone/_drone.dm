@@ -58,13 +58,8 @@
 	return FALSE
 
 // We need to screw with their HP a bit. They have around one fifth as much HP as a full borg.
-/mob/living/silicon/robot/drone/initialize_components()
-	. = ..()
-	for(var/component_name in components)
-		if(component_name == "power cell")
-			continue
-		var/datum/robot_component/component = components[component_name]
-		component.max_damage = 10
+/mob/living/silicon/robot/drone/get_component_max_damage(datum/robot_component/component)
+	return isnotnull(component.get_part()) ? 10 : ..()
 
 /mob/living/silicon/robot/drone/play_startup_sound()
 	playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
