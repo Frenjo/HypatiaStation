@@ -38,6 +38,20 @@
 /turf/open/floor/proc/update_special()
 	return
 
+/*
+ * update_neighbouring_floors()
+ * Updates the icons of the floors in the given directions, so that things like carpets and siding join up.
+ */
+/turf/open/floor/proc/update_neighbouring_floors(list/directions)
+	for(var/direction in directions)
+		var/turf/open/floor/neighbour = get_step(src, direction)
+		if(!isfloorturf(neighbour))
+			continue
+		// These haven't saved their normal icon yet, so they'd lose it. They'll update themselves when they're initialised.
+		if(!HAS_ATOM_FLAGS(neighbour, ATOM_FLAG_INITIALISED))
+			continue
+		neighbour.update_icon()
+
 /turf/open/floor/proc/update_icon()
 	SHOULD_CALL_PARENT(TRUE)
 
@@ -75,13 +89,12 @@
 	RETURN_TYPE(type_path)
 
 	set_light(0)
-	var/old_icon = icon_regular_floor
 	var/old_dir = dir
 	var/turf/open/floor/new_floor = ChangeTurf(type_path)
 	new_floor.set_light(0)
-	new_floor.icon_regular_floor = old_icon
+	new_floor.icon_regular_floor = new_floor.icon_state
 	new_floor.set_dir(old_dir)
-	new_floor.update_special()
+	new_floor.update_neighbouring_floors(GLOBL.alldirs) // The old floor could've been joined to them too.
 	new_floor.update_icon()
 	return new_floor
 

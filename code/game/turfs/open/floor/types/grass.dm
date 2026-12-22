@@ -21,11 +21,7 @@
 	return ..()
 
 /turf/open/floor/grass/update_special()
-	for(var/direction in GLOBL.cardinal)
-		var/turf/T = get_step(src, direction)
-		if(isfloorturf(T))
-			var/turf/open/floor/F = T
-			F.update_icon() //so siding get updated properly
+	update_neighbouring_floors(GLOBL.cardinal) // So siding gets updated properly.
 
 /turf/open/floor/grass/update_icon()
 	. = ..()
