@@ -2,7 +2,7 @@
 	if(isnotnull(card))
 		card.removePersonality()
 		if(gibbed)
-			loc = GET_TURF(card)
+			abstract_move(GET_TURF(card))
 			qdel(card)
 	if(isnotnull(mind))
 		qdel(mind)

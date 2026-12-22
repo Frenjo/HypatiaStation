@@ -90,14 +90,14 @@ default behaviour is:
 
 			//Leaping mobs just land on the tile, no pushing, no anything.
 			if(status_flags & LEAPING)
-				loc = tmob.loc
+				abstract_move(tmob.loc)
 				status_flags &= ~LEAPING
 				now_pushing = 0
 				return
 
 			if((tmob.mob_always_swap || (tmob.a_intent == INTENT_HELP || tmob.restrained()) && (a_intent == INTENT_HELP || src.restrained())) && tmob.canmove && canmove && !dense && can_move_mob(tmob, 1, 0)) // mutual brohugs all around!
 				var/turf/oldloc = loc
-				loc = tmob.loc
+				abstract_move(tmob.loc)
 				tmob.forceMove(oldloc)
 				now_pushing = 0
 				for(var/mob/living/simple/slime/slime in view(1, tmob))
@@ -879,7 +879,7 @@ default behaviour is:
 		return
 
 	visible_message("<B>[src] scrambles into the ventilation ducts!</B>")
-	loc = target_vent
+	abstract_move(target_vent)
 
 	var/travel_time = round(get_dist(loc, target_vent.loc) / 2)
 
@@ -897,7 +897,7 @@ default behaviour is:
 		if(target_vent.welded)			//the vent can be welded while alien scrolled through the list or travelled.
 			target_vent = vent_found 	//travel back. No additional time required.
 			to_chat(src, SPAN_WARNING("The vent you were heading to appears to be welded."))
-		loc = target_vent.loc
+		abstract_move(target_vent.loc)
 		var/area/new_area = GET_AREA(src)
 		new_area?.Entered(src)
 

@@ -239,7 +239,7 @@
 	else
 		to_chat(user, SPAN_NOTICE("You'll need the keys in one of your hands to drive this [callme]."))
 
-/obj/structure/stool/bed/chair/janicart/Move()
+/obj/structure/stool/bed/chair/janicart/on_moved(atom/old_loc)
 	. = ..()
 	if(buckled_mob?.buckled == src)
 		buckled_mob.forceMove(loc)

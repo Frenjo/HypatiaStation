@@ -146,14 +146,9 @@
 			qdel(mover)
 	return ..()
 
-/obj/machinery/Move()
+/obj/machinery/on_moved(atom/old_loc)
 	. = ..()
-	if(. && update_area())
-		power_change()
-
-/obj/machinery/forceMove(atom/destination)
-	. = ..()
-	if(. && !GC_DESTROYED(src) && update_area())
+	if(!GC_DESTROYED(src) && update_area())
 		power_change()
 
 /*

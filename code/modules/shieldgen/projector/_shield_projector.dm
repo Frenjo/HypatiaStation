@@ -125,11 +125,11 @@
 /obj/item/shield_projector/emp_act(severity)
 	adjust_health(-max_shield_health / severity) // A strong EMP will kill the shield instantly, but weaker ones won't on the first hit.
 
-/obj/item/shield_projector/Move(newloc, direct)
-	. = ..(newloc, direct)
+/obj/item/shield_projector/on_moved(atom/old_loc)
+	. = ..()
 	update_shield_positions()
 
-/obj/item/shield_projector/on_loc_moved(newloc, direct)
+/obj/item/shield_projector/on_loc_moved()
 	update_shield_positions()
 
 // Subtypes

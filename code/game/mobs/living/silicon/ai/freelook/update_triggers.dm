@@ -42,15 +42,15 @@
 /mob/living/silicon/robot
 	var/camera_updating = FALSE
 
-/mob/living/silicon/robot/Move()
-	var/oldLoc = loc
+/mob/living/silicon/robot/on_moved(atom/old_loc)
 	. = ..()
-	if(.)
-		if(isnotnull(camera) && length(camera.network))
-			if(!camera_updating)
-				camera_updating = TRUE
-				spawn(BORG_CAMERA_BUFFER)
-					if(oldLoc != loc)
-						global.CTcameranet.update_portable_camera(src.camera)
-					camera_updating = FALSE
+	if(isnull(loc)) // We're probably being deleted.
+		return
+	if(isnotnull(camera) && length(camera.network))
+		if(!camera_updating)
+			camera_updating = TRUE
+			spawn(BORG_CAMERA_BUFFER)
+				if(old_loc != loc)
+					global.CTcameranet.update_portable_camera(camera)
+				camera_updating = FALSE
 #undef BORG_CAMERA_BUFFER

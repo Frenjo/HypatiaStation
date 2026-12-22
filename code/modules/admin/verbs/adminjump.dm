@@ -65,9 +65,11 @@
 
 	if(CONFIG_GET(/decl/configuration_entry/allow_admin_jump))
 		if(isnotnull(mob))
-			mob.x = tx
-			mob.y = ty
-			mob.z = tz
+			var/turf/destination = locate(tx, ty, tz)
+			if(isnull(destination))
+				to_chat(src, SPAN_WARNING("Those coordinates are not on the map."))
+				return
+			mob.forceMove(destination)
 			feedback_add_details("admin_verb", "JC") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		message_admins("[key_name_admin(usr)] jumped to coordinates [tx], [ty], [tz]")
 

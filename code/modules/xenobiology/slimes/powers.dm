@@ -56,7 +56,7 @@
 		canmove = FALSE
 
 		if(M in view(1, src))
-			loc = M.loc
+			abstract_move(M.loc)
 
 			if(prob(15) && M.client && iscarbon(M))
 				to_chat(M, SPAN_WARNING("[pick("You can feel your body becoming weak!", \
@@ -164,7 +164,7 @@
 /mob/living/simple/slime/proc/UpdateFeed(mob/M)
 	if(Victim)
 		if(Victim == M)
-			loc = M.loc // simple "attach to head" effect!
+			abstract_move(M.loc) // simple "attach to head" effect!
 
 
 /mob/living/simple/slime/verb/Evolve()

@@ -123,8 +123,8 @@
 	R.add_fingerprint(user)
 	qdel(src)
 
-/obj/structure/stool/bed/roller/Move()
-	..()
+/obj/structure/stool/bed/roller/on_moved(atom/old_loc)
+	. = ..()
 	if(buckled_mob)
 		if(buckled_mob.buckled == src)
 			buckled_mob.forceMove(loc)

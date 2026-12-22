@@ -365,28 +365,22 @@
 	prob_slip = round(prob_slip)
 	return(prob_slip)
 
-// The real Move() proc is above, but touching that massive block just to put this in isn't worth it.
-/mob/Move(new_loc, direction)
-	. = ..(new_loc, direction)
-	if(.)
-		post_move(new_loc, direction)
-
-// Called when a mob successfully moves.
-// Would've been an /atom/movable proc but it caused issues.
-/mob/proc/post_move(new_loc, direction)
+// Lets anything that we're carrying know that we've moved.
+/mob/on_moved(atom/old_loc)
+	. = ..()
 	for(var/obj/O in contents)
-		O.on_loc_moved(new_loc, direction)
+		O.on_loc_moved()
 
 // Called when we move ourselves, rather than being moved by something else.
 /mob/proc/on_self_move()
 	return
 
-// Received from post_move(), useful for items that need to know that their loc just moved.
+// Received from a mob's on_moved(), useful for items that need to know that their loc just moved.
 // Anything which holds items passes this on to what's inside of it.
-/obj/proc/on_loc_moved(new_loc, direction)
+/obj/proc/on_loc_moved()
 	if(isnotnull(storage))
 		for(var/obj/O in contents)
-			O.on_loc_moved(new_loc, direction)
+			O.on_loc_moved()
 
 // /tg/ movement verbs
 // The BYOND versions of these verbs wait for the next tick before acting.

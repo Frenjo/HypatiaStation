@@ -42,9 +42,9 @@
 	link_to(source)
 
 // Surgery takes us out by moving us, and somebody who turns into a monkey takes us with them.
-/obj/item/implant/hivebot/forceMove(atom/destination)
-	var/mob/living/carbon/old_wearer = get_wearer()
+/obj/item/implant/hivebot/on_moved(atom/old_loc)
 	. = ..()
+	var/mob/living/carbon/old_wearer = implanted && iscarbon(old_loc) ? old_loc : null
 	var/mob/living/carbon/new_wearer = get_wearer()
 	if(old_wearer == new_wearer)
 		return
