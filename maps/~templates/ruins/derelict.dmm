@@ -1,0 +1,16476 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/open/floor/airless{
+	icon_state = "derelict11"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"ab" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"ac" = (
+/obj/machinery/door/airlock/engineering{
+	name = "Starboard Solar Access";
+	req_access = list(10)
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"ad" = (
+/obj/item/stack/medical/bruise_pack,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"ae" = (
+/obj/machinery/door/airlock/command{
+	name = "AI Upload";
+	req_access = list(16)
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"af" = (
+/obj/structure/sign/electricshock,
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/singularity_engine)
+"ag" = (
+/obj/item/shard,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"ah" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"ai" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/item/wirecutters,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"aj" = (
+/obj/item/shard,
+/obj/structure/grille/broken,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/medical)
+"ak" = (
+/obj/structure/grille,
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"al" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/space,
+/area/space)
+"am" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"an" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/space,
+/area/space)
+"ao" = (
+/obj/structure/table,
+/obj/item/paper/crumpled,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"ap" = (
+/obj/structure/window/reinforced,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/space)
+"aq" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/item/clothing/head/helmet/space/syndicate,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"ar" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"as" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"at" = (
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/medical/chapel)
+"au" = (
+/turf/closed/wall/steel,
+/area/external/abandoned/derelict/medical)
+"av" = (
+/obj/structure/closet/emergency,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"aw" = (
+/obj/structure/table,
+/obj/item/stack/cable_coil{
+	pixel_x = 3;
+	pixel_y = -7
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"ax" = (
+/turf/open/floor/airless{
+	icon_state = "derelict6"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"ay" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"az" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"aA" = (
+/obj/structure/rack,
+/obj/item/melee/classic_baton,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"aB" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/medical)
+"aC" = (
+/obj/structure/closet/wardrobe/mixed,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"aD" = (
+/obj/structure/cable/yellow,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"aE" = (
+/obj/item/stack/cable_coil/cut,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"aF" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"aG" = (
+/obj/item/stack/rods,
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"aH" = (
+/obj/structure/stool/bed/chair,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"aI" = (
+/obj/structure/stool/bed,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"aJ" = (
+/obj/machinery/power/apc/abandoned/apc{
+	name = "abandoned south bump";
+	pixel_y = -24
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/teleporter)
+"aK" = (
+/turf/open/floor/airless{
+	icon_state = "derelict7"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"aL" = (
+/obj/structure/table,
+/turf/open/floor/airless,
+/area/space)
+"aM" = (
+/obj/machinery/field_generator,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"aN" = (
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/space)
+"aO" = (
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/solar_control)
+"aP" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/airless,
+/area/space)
+"aQ" = (
+/obj/structure/lattice,
+/obj/item/stack/cable_coil/cut,
+/turf/space,
+/area/space)
+"aR" = (
+/obj/structure/closet/wardrobe,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"aS" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"aT" = (
+/obj/structure/table,
+/obj/item/stack/cable_coil{
+	pixel_x = 3;
+	pixel_y = -7
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"aU" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"aV" = (
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/teleporter)
+"aW" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/obj/item/stack/cable_coil/cut,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"aX" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"aY" = (
+/obj/structure/sign/securearea,
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/singularity_engine)
+"aZ" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"ba" = (
+/obj/machinery/light_frame/small{
+	dir = 1
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/teleporter)
+"bb" = (
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"bc" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"bd" = (
+/obj/structure/stool/bed,
+/turf/open/floor/airless,
+/area/space)
+"be" = (
+/obj/item/shard,
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"bf" = (
+/obj/structure/table,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"bg" = (
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/singularity_engine)
+"bh" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"bi" = (
+/obj/structure/window/reinforced,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"bj" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"bk" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"bl" = (
+/obj/structure/stool,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"bm" = (
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/solar_control)
+"bn" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"bo" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"bp" = (
+/obj/item/stack/rods,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"bq" = (
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/arrival)
+"br" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/bridge/access)
+"bs" = (
+/obj/structure/window/reinforced,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"bt" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"bu" = (
+/obj/item/reagent_holder/food/drinks/cans/beer,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"bv" = (
+/obj/structure/table,
+/obj/item/paper_bin{
+	pixel_x = -3;
+	pixel_y = 7
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"bw" = (
+/obj/structure/window/basic{
+	dir = 4
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"bx" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/bridge/access)
+"by" = (
+/turf/open/floor/airless{
+	icon_state = "damaged4"
+	},
+/area/external/abandoned/derelict/bridge/ai_upload)
+"bz" = (
+/obj/structure/table,
+/obj/item/cell,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"bA" = (
+/turf/closed/wall/steel,
+/area/external/abandoned/derelict/hallway/secondary)
+"bB" = (
+/turf/open/floor/airless{
+	icon_state = "floorscorched1"
+	},
+/area/space)
+"bC" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"bD" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"bE" = (
+/obj/machinery/door/airlock/medical{
+	name = "Morgue";
+	req_access = list(6)
+	},
+/turf/open/floor/tiled/dark,
+/area/external/abandoned/derelict/medical/chapel)
+"bF" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"bG" = (
+/obj/item/shard{
+	icon_state = "small"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"bH" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/abandoned/apc{
+	name = "abandoned south bump";
+	pixel_y = -24
+	},
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"bI" = (
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/bridge)
+"bJ" = (
+/obj/machinery/door/window/southright,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"bK" = (
+/obj/item/shard{
+	icon_state = "small"
+	},
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"bL" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"bM" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"bN" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/open/floor/airless{
+	icon_state = "floorscorched2"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"bO" = (
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"bP" = (
+/obj/structure/falsewall/steel,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"bQ" = (
+/turf/closed/wall/steel,
+/area/external/abandoned/derelict/medical/chapel)
+"bR" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/medical)
+"bS" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"bT" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/abandoned/apc{
+	name = "abandoned south bump";
+	pixel_y = -24
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"bU" = (
+/obj/machinery/light_frame/small{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/teleporter)
+"bV" = (
+/obj/machinery/door/window/eastright,
+/turf/open/floor/airless,
+/area/space)
+"bW" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"bX" = (
+/obj/structure/table,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/effect/decal/floor/chapel/red{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"bY" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/solar_control)
+"bZ" = (
+/obj/structure/table,
+/obj/item/cell/high,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/teleporter)
+"ca" = (
+/obj/structure/window/basic{
+	dir = 4
+	},
+/turf/space,
+/area/space)
+"cb" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"cc" = (
+/obj/machinery/teleporter/hub,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/teleporter)
+"cd" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/effect/decal/floor/chapel/red{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"ce" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"cf" = (
+/obj/item/stack/cable_coil/cut,
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"cg" = (
+/obj/structure/table,
+/obj/machinery/light/small,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"ch" = (
+/obj/structure/table,
+/obj/item/health_analyser,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"ci" = (
+/obj/structure/grille,
+/turf/space,
+/area/space)
+"cj" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/bridge/access)
+"ck" = (
+/turf/open/floor/airless{
+	icon_state = "floorscorched2"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"cl" = (
+/obj/structure/grille,
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"cm" = (
+/obj/structure/closet/coffin,
+/turf/open/floor/tiled/dark,
+/area/external/abandoned/derelict/medical/chapel)
+"cn" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/door/window/southleft,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"co" = (
+/obj/item/toolbox/electrical{
+	pixel_x = 1;
+	pixel_y = -1
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"cp" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"cq" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"cr" = (
+/obj/item/stack/medical/ointment,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"cs" = (
+/turf/closed/wall/steel,
+/area/external/abandoned/derelict/singularity_engine)
+"ct" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"cu" = (
+/obj/item/shard,
+/turf/space,
+/area/space)
+"cv" = (
+/obj/effect/decal/floor/chapel/red{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"cw" = (
+/obj/effect/decal/floor/solar_panel,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"cx" = (
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"cy" = (
+/obj/machinery/door/window/westleft,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/medical/chapel)
+"cz" = (
+/obj/machinery/light{
+	dir = 1;
+	on = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/medical)
+"cA" = (
+/obj/machinery/power/smes,
+/obj/structure/cable{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"cB" = (
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/space)
+"cC" = (
+/turf/open/floor/airless{
+	icon_state = "derelict9"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"cD" = (
+/obj/structure/grille,
+/obj/item/shard,
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"cE" = (
+/obj/item/grenade/emp,
+/obj/structure/table,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"cF" = (
+/turf/closed/wall/steel,
+/area/external/abandoned/derelict/bridge)
+"cG" = (
+/obj/structure/grille,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"cH" = (
+/obj/item/shard{
+	icon_state = "small"
+	},
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"cI" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"cJ" = (
+/obj/machinery/portable_atmospherics/pump,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"cK" = (
+/obj/machinery/door/window/northright,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/medical/chapel)
+"cL" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"cM" = (
+/obj/machinery/power/smes,
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"cN" = (
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"cO" = (
+/obj/machinery/door/airlock/maintenance{
+	name = "Tech Storage";
+	req_access = list(23)
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"cP" = (
+/obj/structure/table,
+/obj/structure/window/basic,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"cQ" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/medical)
+"cR" = (
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"cS" = (
+/obj/structure/window/basic,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"cT" = (
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"cU" = (
+/obj/structure/girder,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"cV" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"cW" = (
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/bridge/access)
+"cX" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 5
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/arrival)
+"cY" = (
+/obj/structure/window/reinforced{
+	dir = 5
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"cZ" = (
+/obj/structure/closet/wardrobe/genetics,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"da" = (
+/obj/item/stack/medical/ointment,
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/medical)
+"db" = (
+/obj/machinery/sleep_console,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"dc" = (
+/obj/item/clothing/head/helmet/swat,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"dd" = (
+/obj/item/stack/rods,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"de" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"df" = (
+/obj/structure/table,
+/obj/item/aicard,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"dg" = (
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"dh" = (
+/obj/structure/window/basic{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"di" = (
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"dj" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/open/floor/airless,
+/area/space)
+"dk" = (
+/turf/closed/wall/steel,
+/area/external/abandoned/derelict/solar_control)
+"dl" = (
+/obj/structure/grille,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"dm" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"dn" = (
+/obj/machinery/door/window/eastleft,
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"do" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 5
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"dp" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/airless{
+	icon_state = "derelict16"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"dq" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"dr" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"ds" = (
+/obj/machinery/door/airlock/security{
+	name = "Security";
+	req_access = list(1)
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"dt" = (
+/turf/open/floor/airless{
+	icon_state = "floorscorched2"
+	},
+/area/space)
+"du" = (
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"dv" = (
+/turf/open/floor/airless{
+	icon_state = "damaged4"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"dw" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"dx" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"dy" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"dz" = (
+/turf/open/floor/airless{
+	icon_state = "derelict13"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"dA" = (
+/obj/machinery/computer/security,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"dB" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"dC" = (
+/obj/structure/stool/bed/chair,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"dD" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/teleporter)
+"dE" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"dF" = (
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/structure/cable,
+/obj/machinery/power/monitor,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"dG" = (
+/obj/structure/window/reinforced,
+/turf/open/floor/airless{
+	icon_state = "damaged4"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"dH" = (
+/obj/structure/window/basic{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"dI" = (
+/obj/item/clothing/suit/space/syndicate,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"dJ" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"dK" = (
+/obj/structure/rack,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"dL" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged4"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"dM" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"dN" = (
+/obj/item/medbot_assembly,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"dO" = (
+/obj/structure/stool/bed/chair{
+	dir = 1
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"dP" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/medical)
+"dQ" = (
+/obj/machinery/teleporter/station,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/teleporter)
+"dR" = (
+/turf/open/floor/airless,
+/area/space)
+"dS" = (
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"dT" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"dU" = (
+/obj/structure/table,
+/obj/item/reagent_holder/food/drinks/cans/beer,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"dV" = (
+/obj/machinery/door/poddoor{
+	id = "derelict_gun";
+	name = "Derelict Mass Driver"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/medical/chapel)
+"dW" = (
+/turf/open/floor/airless{
+	icon_state = "derelict1"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"dX" = (
+/obj/structure/table,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/effect/decal/floor/chapel/red{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"dY" = (
+/obj/structure/lattice,
+/obj/structure/grille,
+/turf/space,
+/area/space)
+"dZ" = (
+/obj/structure/window/reinforced,
+/obj/effect/decal/floor/chapel/red{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"ea" = (
+/obj/item/pen,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"eb" = (
+/turf/open/floor/airless{
+	icon_state = "derelict4"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"ec" = (
+/obj/structure/lattice,
+/obj/structure/window/basic{
+	dir = 1
+	},
+/turf/space,
+/area/space)
+"ed" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/space)
+"ee" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark,
+/area/external/abandoned/derelict/medical/chapel)
+"ef" = (
+/obj/machinery/door/airlock/external{
+	name = "External Engineering"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/solar_control)
+"eg" = (
+/obj/machinery/door/airlock/security{
+	name = "Gas Storage";
+	req_access = list(3)
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"eh" = (
+/obj/item/stack/rods,
+/turf/space,
+/area/space)
+"ei" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/bridge/access)
+"ej" = (
+/obj/structure/window/basic{
+	dir = 1
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/arrival)
+"ek" = (
+/obj/structure/window/basic{
+	dir = 5
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"el" = (
+/obj/structure/window/reinforced,
+/turf/open/floor/airless,
+/area/space)
+"em" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"en" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"eo" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"ep" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"eq" = (
+/turf/open/floor/tiled/dark,
+/area/external/abandoned/derelict/medical/chapel)
+"er" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"es" = (
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"et" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"eu" = (
+/obj/item/stack/rods,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"ev" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"ew" = (
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"ex" = (
+/obj/structure/lattice,
+/turf/space,
+/area/space)
+"ey" = (
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"ez" = (
+/obj/machinery/vending/sovietsoda,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"eA" = (
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/hallway/secondary)
+"eB" = (
+/turf/closed/wall/reinforced,
+/area/space)
+"eC" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"eD" = (
+/obj/machinery/light/small,
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"eE" = (
+/obj/item/stack/cable_coil/cut,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"eF" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"eG" = (
+/obj/structure/window/basic,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"eH" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/effect/decal/floor/chapel/red{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"eI" = (
+/obj/machinery/door/airlock/external{
+	name = "Escape Airlock"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"eJ" = (
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"eK" = (
+/obj/structure/table,
+/obj/item/paicard,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"eL" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/abandoned/apc{
+	name = "abandoned south bump";
+	pixel_y = -24
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"eM" = (
+/turf/closed/wall/steel,
+/area/external/abandoned/derelict/arrival)
+"eN" = (
+/obj/structure/cable,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"eO" = (
+/obj/structure/girder,
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/arrival)
+"eP" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"eQ" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"eR" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/space,
+/area/space)
+"eS" = (
+/obj/structure/window/reinforced,
+/obj/effect/decal/floor/chapel/red{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"eT" = (
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/structure/cable,
+/obj/machinery/power/apc/abandoned/apc{
+	dir = 8;
+	name = "abandoned west bump";
+	pixel_x = -24
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"eU" = (
+/obj/effect/decal/floor/chapel/red{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"eV" = (
+/obj/item/cigbutt,
+/turf/space,
+/area/space)
+"eW" = (
+/obj/structure/lattice,
+/obj/structure/lattice,
+/obj/structure/window/basic{
+	dir = 1
+	},
+/turf/space,
+/area/space)
+"eX" = (
+/obj/machinery/light{
+	dir = 1;
+	on = 1
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"eY" = (
+/obj/item/cigbutt,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"eZ" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"fa" = (
+/obj/item/stack/cable_coil/cut,
+/turf/open/floor/airless{
+	icon_state = "damaged4"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"fb" = (
+/obj/machinery/power/apc/abandoned/apc{
+	name = "abandoned south bump";
+	pixel_y = -24
+	},
+/obj/structure/cable{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"fc" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/bridge/access)
+"fd" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"fe" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/medical/chapel)
+"ff" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"fg" = (
+/obj/item/ore/slag,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"fh" = (
+/obj/structure/window/basic{
+	dir = 1
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/airless,
+/area/space)
+"fi" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"fj" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced,
+/turf/space,
+/area/space)
+"fk" = (
+/obj/structure/cable/yellow,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"fl" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"fm" = (
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/space)
+"fn" = (
+/obj/machinery/door/window/northright,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"fo" = (
+/turf/open/floor/airless{
+	icon_state = "floorscorched2"
+	},
+/area/external/abandoned/derelict/arrival)
+"fp" = (
+/obj/machinery/door/firedoor/border_only{
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "Firelock West"
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"fq" = (
+/obj/machinery/power/emitter{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"fr" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"fs" = (
+/obj/structure/table,
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"ft" = (
+/obj/structure/computerframe,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"fu" = (
+/obj/structure/window/basic,
+/turf/space,
+/area/space)
+"fv" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"fw" = (
+/obj/machinery/power/solar_control{
+	id = "derelictsolar";
+	name = "primary solar control"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"fx" = (
+/obj/item/stack/cable_coil/cut,
+/turf/open/floor/airless{
+	icon_state = "damaged5"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"fy" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"fz" = (
+/obj/machinery/computer/teleporter,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/teleporter)
+"fA" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"fB" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"fC" = (
+/turf/open/floor/airless{
+	icon_state = "damaged5"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"fD" = (
+/obj/structure/rack,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"fE" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"fF" = (
+/obj/structure/noticeboard{
+	pixel_y = 28
+	},
+/turf/closed/wall/steel,
+/area/external/abandoned/derelict/singularity_engine)
+"fG" = (
+/turf/space,
+/area/space)
+"fH" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/medical)
+"fI" = (
+/obj/machinery/door/airlock/glass,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"fJ" = (
+/obj/structure/grille,
+/obj/machinery/door/window/southleft{
+	name = "Captain's Quarters";
+	req_access = list(20)
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/bridge)
+"fK" = (
+/obj/structure/cable/yellow{
+	icon_state = "0-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"fL" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"fM" = (
+/obj/machinery/door/window/southright,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"fN" = (
+/obj/item/clothing/suit/space/syndicate,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"fO" = (
+/obj/machinery/power/apc/abandoned/apc{
+	dir = 4;
+	name = "abandoned east bump";
+	pixel_x = 24
+	},
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/medical/chapel)
+"fP" = (
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"fQ" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"fR" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"fS" = (
+/obj/structure/window/basic{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"fT" = (
+/obj/structure/table,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"fU" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/door/firedoor/border_only,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"fV" = (
+/obj/item/stack/cable_coil/cut,
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"fW" = (
+/obj/machinery/light/small,
+/turf/open/floor/tiled/dark,
+/area/external/abandoned/derelict/medical/chapel)
+"fX" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"fY" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"fZ" = (
+/obj/structure/window/basic{
+	dir = 5
+	},
+/turf/space,
+/area/space)
+"ga" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"gb" = (
+/obj/structure/window/basic{
+	dir = 8
+	},
+/obj/structure/window/basic,
+/turf/space,
+/area/space)
+"gc" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"gd" = (
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/arrival)
+"ge" = (
+/obj/machinery/door/airlock/external{
+	name = "External Engineering"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"gf" = (
+/obj/item/stack/rods,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"gg" = (
+/turf/open/floor/airless{
+	icon_state = "derelict12"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"gh" = (
+/obj/machinery/sleeper,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"gi" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/solar_control)
+"gj" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged5"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"gk" = (
+/obj/structure/table,
+/obj/structure/cable,
+/obj/machinery/power/apc/abandoned/apc{
+	name = "abandoned south bump";
+	pixel_y = -24
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"gl" = (
+/obj/structure/table,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"gm" = (
+/obj/item/toolbox/syndicate,
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"gn" = (
+/obj/machinery/door/airlock/external{
+	name = "Air Bridge Access"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/solar_control)
+"go" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"gp" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"gq" = (
+/obj/machinery/light/small,
+/obj/effect/decal/floor/chapel/red{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"gr" = (
+/obj/item/table_parts/reinforced,
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"gs" = (
+/obj/machinery/power/solar_control{
+	id = "derelictsolar";
+	name = "primary solar control"
+	},
+/obj/structure/cable/yellow,
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"gt" = (
+/obj/machinery/door/airlock/engineering{
+	name = "Engineering Access";
+	req_access = list(10)
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"gu" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"gv" = (
+/turf/open/floor/airless{
+	icon_state = "floorscorched1"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"gw" = (
+/obj/structure/stool/bed/chair{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"gx" = (
+/obj/item/stack/medical/bruise_pack,
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/medical)
+"gy" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/arrival)
+"gz" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"gA" = (
+/obj/item/toolbox/syndicate,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"gB" = (
+/obj/structure/stool,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"gC" = (
+/obj/machinery/light/small,
+/turf/open/floor/airless{
+	icon_state = "damaged4"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"gD" = (
+/obj/structure/window/reinforced,
+/turf/open/floor/airless{
+	icon_state = "damaged5"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"gE" = (
+/obj/structure/closet/emergency,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"gF" = (
+/obj/machinery/door/airlock/maintenance{
+	name = "Aux Storage";
+	req_access = list(23)
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"gG" = (
+/obj/structure/grille,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"gH" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/bridge/access)
+"gI" = (
+/obj/item/shard{
+	icon_state = "small"
+	},
+/turf/space,
+/area/space)
+"gJ" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"gK" = (
+/turf/open/floor/airless{
+	icon_state = "damaged4"
+	},
+/area/space)
+"gL" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"gM" = (
+/obj/structure/window/reinforced,
+/obj/item/table_parts/reinforced,
+/obj/item/table_parts/reinforced,
+/turf/open/floor/airless{
+	icon_state = "damaged4"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"gN" = (
+/obj/structure/lattice,
+/obj/structure/window/basic,
+/turf/space,
+/area/space)
+"gO" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"gP" = (
+/obj/structure/table,
+/obj/item/screwdriver,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"gQ" = (
+/obj/structure/table,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"gR" = (
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"gS" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"gT" = (
+/turf/open/floor/airless{
+	icon_state = "derelict3"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"gU" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"gV" = (
+/turf/open/floor/airless{
+	icon_state = "damaged5"
+	},
+/area/space)
+"gW" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"gX" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/bridge/access)
+"gY" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"gZ" = (
+/obj/machinery/door/airlock/engineering{
+	name = "Turbine Maintenance";
+	req_access = list(10)
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/solar_control)
+"ha" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"hb" = (
+/obj/machinery/door/airlock/external{
+	name = "Arrival Airlock"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/arrival)
+"hc" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"hd" = (
+/obj/structure/table,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"he" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"hf" = (
+/obj/structure/computerframe,
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"hg" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/obj/item/pen,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"hh" = (
+/turf/open/floor/airless{
+	icon_state = "derelict15"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"hi" = (
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"hj" = (
+/obj/structure/table,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/structure/window/reinforced,
+/obj/effect/decal/floor/chapel/red{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"hk" = (
+/obj/item/shard,
+/obj/effect/decal/remains/human{
+	desc = "This guy seemed to have died in terrible way! Half his remains are dust.";
+	name = "Syndicate agent remains"
+	},
+/obj/structure/grille/broken,
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"hl" = (
+/turf/closed/wall/steel,
+/area/space)
+"hm" = (
+/obj/item/reagent_holder/food/drinks/cans/beer,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"hn" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"ho" = (
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"hp" = (
+/obj/structure/table,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/effect/decal/floor/chapel/red{
+	dir = 8
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"hq" = (
+/obj/structure/girder,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"hr" = (
+/obj/structure/table,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"hs" = (
+/obj/machinery/mass_driver{
+	dir = 8;
+	id = "derelict_gun"
+	},
+/obj/structure/closet/coffin,
+/obj/machinery/door/window/eastleft,
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/medical/chapel)
+"ht" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"hu" = (
+/obj/machinery/door/window/eastright,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"hv" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/airlock/research{
+	name = "Toxins Research";
+	req_access = list(7)
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"hw" = (
+/obj/structure/table,
+/obj/machinery/computer/pod/old{
+	id = "derelict_gun";
+	name = "ProComp IIe";
+	pixel_y = 7
+	},
+/obj/effect/decal/floor/chapel/red,
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"hx" = (
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/medical/chapel)
+"hy" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/solar/aft)
+"hz" = (
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/hallway/primary)
+"hA" = (
+/obj/structure/cable/yellow{
+	icon_state = "0-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"hB" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"hC" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"hD" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/airless,
+/area/space)
+"hE" = (
+/obj/item/crowbar,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"hF" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"hG" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"hH" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"hI" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/arrival)
+"hJ" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/bridge/access)
+"hK" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/window/eastright,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"hL" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/medical)
+"hM" = (
+/obj/item/shard,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"hN" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/abandoned/apc{
+	name = "abandoned south bump";
+	pixel_y = -24
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"hO" = (
+/obj/structure/grille/broken,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"hP" = (
+/obj/structure/girder,
+/obj/structure/window/basic,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/arrival)
+"hQ" = (
+/obj/effect/random_spawner/grille,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"hR" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"hS" = (
+/turf/open/floor/airless{
+	icon_state = "derelict2"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"hT" = (
+/obj/machinery/door/firedoor/border_only,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"hU" = (
+/obj/structure/closet/wardrobe/orange,
+/turf/open/floor/airless,
+/area/space)
+"hV" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"hW" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"hX" = (
+/obj/machinery/door/airlock/command{
+	name = "E.V.A.";
+	req_access = list(18)
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"hY" = (
+/obj/structure/girder/reinforced,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"hZ" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"ia" = (
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"ib" = (
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/teleporter)
+"ic" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"id" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"ie" = (
+/turf/open/floor/airless{
+	icon_state = "damaged4"
+	},
+/area/external/abandoned/derelict/teleporter)
+"if" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/window/reinforced,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"ig" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"ih" = (
+/obj/structure/window/basic{
+	dir = 1
+	},
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"ii" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"ij" = (
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/medical)
+"ik" = (
+/obj/machinery/door/airlock/maintenance{
+	name = "Atmospherics Access";
+	req_access = list(24)
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"il" = (
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"im" = (
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/medical)
+"in" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"io" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"ip" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"iq" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/solar/aft)
+"ir" = (
+/obj/machinery/door/airlock/external{
+	name = "External Engineering"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/solar_control)
+"is" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/abandoned/apc{
+	dir = 8;
+	name = "abandoned west bump";
+	pixel_x = -24
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"it" = (
+/obj/structure/window/basic{
+	dir = 8
+	},
+/turf/space,
+/area/space)
+"iu" = (
+/obj/structure/sign/securearea{
+	name = "ENGINEERING ACCESS"
+	},
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/singularity_engine)
+"iv" = (
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"iw" = (
+/obj/structure/girder,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"ix" = (
+/obj/machinery/portable_atmospherics/scrubber,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"iy" = (
+/obj/structure/grille,
+/turf/space,
+/area/external/abandoned/derelict/singularity_engine)
+"iz" = (
+/obj/structure/lattice,
+/obj/structure/window/basic{
+	dir = 4
+	},
+/turf/space,
+/area/space)
+"iA" = (
+/obj/item/stack/rods,
+/turf/open/floor/circuit_grid/blue/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"iB" = (
+/obj/item/box/lights/mixed,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"iC" = (
+/obj/structure/window/reinforced,
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"iD" = (
+/obj/item/stack/cable_coil/cut,
+/turf/space,
+/area/space)
+"iE" = (
+/obj/structure/table,
+/obj/item/rack_parts,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"iF" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"iG" = (
+/obj/item/paper{
+	desc = "";
+	info = "The Syndicate have cunningly disguised a Syndicate Uplink as your PDA. Simply enter the code \"678 Bravo\" into the ringtone select to unlock its hidden features. <br><br><b>Objective #1</b>. Kill the God damn AI in a fire blast that it rocks the station. <b>Success!</b>  <br><b>Objective #2</b>. Escape alive. <b>Failed.</b>";
+	name = "Mission Objectives"
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/bridge/ai_upload)
+"iH" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"iI" = (
+/obj/structure/window/reinforced,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"iJ" = (
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"iK" = (
+/obj/effect/decal/floor/chapel/red{
+	dir = 8
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"iL" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/space,
+/area/space)
+"iM" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"iN" = (
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"iO" = (
+/turf/open/floor/airless{
+	icon_state = "derelict8"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"iP" = (
+/obj/machinery/power/apc/abandoned/apc{
+	dir = 1;
+	name = "abandoned north bump";
+	pixel_y = 24
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"iQ" = (
+/obj/structure/closet/l3/general,
+/turf/open/floor/airless{
+	icon_state = "white"
+	},
+/area/external/abandoned/derelict/medical)
+"iR" = (
+/turf/open/floor/airless{
+	icon_state = "damaged4"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"iS" = (
+/obj/structure/table,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"iT" = (
+/obj/item/disk/cloning_data/demo,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"iU" = (
+/obj/structure/window/reinforced,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"iV" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"iW" = (
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"iX" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"iY" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"iZ" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"ja" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"jb" = (
+/turf/open/floor/airless{
+	icon_state = "floorgrime"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"jc" = (
+/obj/structure/morgue,
+/turf/open/floor/tiled/dark,
+/area/external/abandoned/derelict/medical/chapel)
+"jd" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/airlock/research{
+	name = "Toxins Research";
+	req_access = list(7)
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/arrival)
+"je" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"jf" = (
+/turf/open/floor/circuit_grid/blue/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"jg" = (
+/turf/open/floor/airless{
+	icon_state = "derelict14"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"jh" = (
+/obj/machinery/door/airlock/glass{
+	name = "Med-Sci";
+	req_access = list(9)
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/medical)
+"ji" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"jj" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"jk" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"jl" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"jm" = (
+/obj/structure/grille,
+/obj/structure/window/basic{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"jn" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 5
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/solar_control)
+"jo" = (
+/obj/structure/window/reinforced,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"jp" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"jq" = (
+/obj/structure/table,
+/obj/item/cell,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"jr" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"js" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/arrival)
+"jt" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"ju" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/structure/window/reinforced,
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/solar_control)
+"jv" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"jw" = (
+/obj/structure/window/basic{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"jx" = (
+/obj/item/stack/cable_coil/cut,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"jy" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"jz" = (
+/obj/structure/window/basic{
+	dir = 1
+	},
+/turf/space,
+/area/space)
+"jA" = (
+/obj/structure/window/reinforced,
+/obj/machinery/portable_atmospherics/canister/toxins,
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"jB" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"jC" = (
+/obj/machinery/door/window/northright,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"jD" = (
+/obj/structure/table,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge)
+"jE" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"jF" = (
+/obj/item/screwdriver,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"jG" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"jH" = (
+/obj/effect/decal/remains/human{
+	desc = "This guy seemed to have died in terrible way! Half his remains are dust.";
+	name = "Syndicate agent remains"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"jI" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/solar_control)
+"jJ" = (
+/obj/structure/table,
+/obj/item/cell/high,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/access)
+"jK" = (
+/obj/machinery/light/small,
+/obj/machinery/door/window/eastright,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"jL" = (
+/turf/open/floor/airless{
+	icon_state = "damaged5"
+	},
+/area/external/abandoned/derelict/hallway/primary)
+"jM" = (
+/turf/closed/wall/reinforced,
+/area/external/abandoned/derelict/bridge)
+"jN" = (
+/obj/machinery/door/window/westleft,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/arrival)
+"jO" = (
+/turf/open/floor/airless{
+	icon_state = "derelict5"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"jP" = (
+/obj/item/shard,
+/turf/open/floor/airless{
+	icon_state = "damaged5"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"jQ" = (
+/obj/machinery/door/airlock/engineering{
+	name = "Engineering Access";
+	req_access = list(10)
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged5"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"jR" = (
+/obj/structure/girder,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"jS" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"jT" = (
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"jU" = (
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"jV" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"jW" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"jX" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/window/reinforced,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"jY" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"jZ" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/door/window/northright,
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"ka" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/airless,
+/area/space)
+"kb" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"kc" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/bridge/access)
+"kd" = (
+/obj/item/paper{
+	info = "<b>Objective #1</b>: Destroy the station with a nuclear device.";
+	name = "Objectives of a Nuclear Operative"
+	},
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"ke" = (
+/obj/machinery/door/window/eastleft{
+	name = "Heads of Staff";
+	req_access = list(19)
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/bridge/access)
+"kf" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/tiled/grey,
+/area/external/abandoned/derelict/solar_control)
+"kg" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"kh" = (
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"ki" = (
+/obj/structure/lattice,
+/turf/space,
+/area/external/abandoned/derelict/hallway/secondary)
+"kj" = (
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/teleporter)
+"kk" = (
+/obj/structure/grille,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"kl" = (
+/obj/machinery/light/small,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"km" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/aft)
+"kn" = (
+/obj/item/assembly/prox_sensor{
+	pixel_x = -8;
+	pixel_y = 4
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/hallway/primary)
+"ko" = (
+/obj/structure/table,
+/turf/open/floor/airless{
+	icon_state = "damaged2"
+	},
+/area/external/abandoned/derelict/singularity_engine)
+"kp" = (
+/obj/structure/grille,
+/obj/structure/window/basic{
+	dir = 1
+	},
+/turf/space,
+/area/space)
+"kq" = (
+/obj/machinery/door/morgue{
+	dir = 2;
+	name = "coffin storage";
+	req_access = list(22)
+	},
+/turf/space,
+/area/external/abandoned/derelict/medical/chapel)
+"kr" = (
+/obj/machinery/door/airlock/external{
+	name = "Escape Airlock"
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/arrival)
+"ks" = (
+/obj/structure/window/reinforced,
+/turf/space,
+/area/space)
+"kt" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/airless{
+	icon_state = "derelict10"
+	},
+/area/external/abandoned/derelict/hallway/secondary)
+"ku" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/solar/starboard)
+"kv" = (
+/obj/effect/decal/floor/chapel/red,
+/turf/open/floor/tiled/dark_chapel,
+/area/external/abandoned/derelict/medical/chapel)
+"kw" = (
+/obj/structure/grille,
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/arrival)
+"kx" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"ky" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/singularity_engine)
+"kz" = (
+/obj/machinery/door/window/eastright,
+/turf/open/floor/airless,
+/area/external/abandoned/derelict/bridge/ai_upload)
+"kA" = (
+/turf/open/floor/airless{
+	icon_state = "damaged3"
+	},
+/area/external/abandoned/derelict/arrival)
+"kB" = (
+/obj/machinery/door/firedoor/border_only{
+	dir = 8;
+	icon = 'icons/obj/doors/emergency/fire2.dmi';
+	name = "Firelock East"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/derelict/hallway/secondary)
+"kC" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal,
+/area/external/abandoned/derelict/arrival)
+"kD" = (
+/turf/closed/wall/steel,
+/area/external/abandoned/derelict/bridge/access)
+"kE" = (
+/turf/closed/wall/steel,
+/area/external/abandoned/derelict/hallway/primary)
+
+(1,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(2,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(3,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(4,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(5,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ib
+ib
+ib
+ib
+ib
+fG
+"}
+(6,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ib
+ib
+ba
+aV
+bZ
+ib
+ib
+"}
+(7,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ib
+dD
+aV
+aV
+ie
+aV
+ib
+"}
+(8,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+dS
+ib
+dD
+aV
+fz
+dD
+aJ
+ib
+"}
+(9,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+dS
+dD
+aV
+aV
+dQ
+aV
+aV
+ib
+"}
+(10,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+dS
+ib
+kj
+aV
+cc
+aV
+aV
+ib
+"}
+(11,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+dS
+ib
+aV
+aV
+aV
+aV
+dD
+dD
+"}
+(12,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+ex
+ex
+ib
+dD
+aV
+bU
+kj
+ib
+dD
+"}
+(13,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+ex
+dS
+dD
+ib
+ib
+ib
+ib
+fG
+"}
+(14,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+ex
+dS
+ex
+ex
+ex
+fG
+fG
+fG
+"}
+(15,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+ex
+dS
+ex
+fG
+fG
+fG
+fG
+fG
+"}
+(16,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(17,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(18,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(19,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+"}
+(20,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ks
+dV
+eR
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+fG
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(21,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+al
+al
+fj
+at
+an
+al
+al
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(22,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+bQ
+bQ
+bQ
+bQ
+bQ
+dX
+hp
+hj
+at
+bX
+hp
+dX
+bQ
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(23,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+cm
+cm
+bQ
+cv
+kv
+eS
+at
+eH
+kv
+cv
+hw
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(24,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+eq
+cm
+bQ
+eU
+iK
+dZ
+at
+cd
+iK
+eU
+bQ
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(25,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+eq
+eq
+bQ
+cv
+kv
+eS
+hs
+eH
+kv
+gq
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(26,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+eq
+fW
+bQ
+eU
+iK
+eU
+iK
+eU
+iK
+eU
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(27,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+eq
+eq
+bQ
+cv
+kv
+cv
+kv
+cv
+kv
+cv
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(28,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+eq
+eq
+bQ
+eU
+iK
+eU
+iK
+eU
+iK
+eU
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(29,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+eq
+eq
+kq
+cv
+kv
+cv
+kv
+cv
+kv
+cv
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(30,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+bQ
+bQ
+bQ
+bQ
+bQ
+bQ
+cy
+bQ
+bQ
+bQ
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(31,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+bQ
+eq
+jc
+jc
+eq
+bQ
+hx
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(32,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+ee
+eq
+bQ
+eq
+eq
+eq
+eq
+bQ
+hx
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(33,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+bQ
+ee
+jc
+jc
+eq
+bQ
+hx
+bQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(34,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+cm
+eq
+bQ
+eq
+eq
+eq
+eq
+bQ
+fe
+bQ
+kE
+kE
+kE
+kE
+kE
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(35,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+eq
+eq
+bE
+eq
+jc
+jc
+eq
+bQ
+hx
+bQ
+jT
+jT
+jT
+jT
+jT
+ex
+ex
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(36,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+cm
+eq
+bQ
+eq
+eq
+eq
+eq
+bQ
+fO
+cK
+iY
+iY
+kb
+jT
+jT
+jT
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(37,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bQ
+bQ
+bQ
+bQ
+bE
+bQ
+bE
+bQ
+bQ
+bQ
+bQ
+jT
+jT
+io
+kE
+kE
+kE
+kE
+jk
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(38,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+au
+il
+ab
+il
+il
+il
+il
+ab
+gh
+kE
+jT
+jT
+io
+kE
+aI
+iS
+kE
+jk
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(39,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+cQ
+il
+il
+il
+il
+il
+il
+il
+db
+kE
+jT
+jT
+io
+kE
+fB
+jT
+kE
+jk
+jk
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(40,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+cQ
+il
+il
+il
+il
+il
+il
+il
+il
+kE
+fB
+jT
+io
+jT
+jT
+jq
+kE
+jk
+jk
+jk
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(41,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+cQ
+dN
+il
+il
+il
+il
+il
+il
+il
+kE
+jT
+jT
+io
+kE
+kE
+kE
+kE
+jT
+gv
+jk
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(42,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+bg
+bg
+bg
+ex
+ex
+fG
+fG
+fG
+fG
+au
+il
+il
+il
+il
+il
+il
+ic
+bH
+kE
+jT
+jT
+io
+kE
+aI
+iS
+kE
+gv
+jb
+jk
+jk
+ex
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(43,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bg
+bg
+bg
+bg
+bg
+bg
+bg
+ex
+fG
+fG
+fG
+aB
+im
+ad
+il
+hd
+bK
+gc
+ip
+gc
+kE
+jT
+jT
+io
+kE
+fB
+jT
+kE
+jk
+jT
+gv
+jk
+ex
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+ex
+fG
+ex
+ex
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(44,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+bg
+bg
+ko
+ht
+gr
+bg
+bg
+ex
+ex
+fG
+fG
+aj
+ij
+im
+im
+il
+il
+il
+ev
+cr
+kE
+jT
+jT
+io
+jC
+jT
+iS
+kE
+gv
+jL
+jT
+jk
+jk
+kE
+ex
+ex
+ex
+ex
+ex
+ex
+ex
+ex
+hl
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(45,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+bg
+bg
+eJ
+es
+fC
+eJ
+eJ
+bg
+bg
+ex
+fG
+cu
+dP
+dP
+ij
+ij
+im
+gx
+eY
+ev
+il
+kE
+kE
+kE
+hu
+kE
+kE
+kE
+kE
+kE
+kE
+kE
+kE
+jT
+kE
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+bA
+bo
+bo
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(46,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+bg
+bg
+bg
+bg
+bg
+bg
+bg
+bg
+cf
+dT
+bk
+bk
+jW
+bg
+bg
+bg
+fG
+fG
+fH
+dP
+dP
+dP
+ij
+im
+il
+ev
+il
+kE
+jT
+cV
+io
+jT
+dx
+ez
+jT
+jT
+cV
+jT
+jT
+jT
+kE
+jk
+fG
+jk
+jk
+ex
+jk
+fG
+fG
+jR
+iW
+bo
+ki
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(47,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+bg
+bg
+bg
+bg
+bg
+bg
+bg
+bg
+bg
+fV
+aZ
+eF
+eF
+bW
+bg
+bg
+bg
+cs
+aX
+au
+cz
+dP
+dP
+dP
+da
+im
+ev
+au
+kE
+jT
+jT
+io
+jT
+dx
+jT
+jT
+gB
+jT
+jT
+jT
+jT
+kE
+jk
+jk
+aE
+jk
+kE
+jk
+ex
+jk
+bA
+iW
+bo
+ce
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(48,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+bg
+bg
+jA
+ky
+aX
+eJ
+es
+eJ
+eJ
+eJ
+eJ
+eJ
+iR
+eJ
+es
+eJ
+es
+fC
+aX
+aX
+ge
+ex
+dP
+dP
+dP
+ij
+im
+bR
+in
+cn
+iY
+iY
+cL
+kb
+dx
+jT
+jT
+iS
+ch
+iS
+gB
+jT
+kE
+dv
+ey
+jk
+jk
+jk
+jk
+jk
+jk
+bA
+iW
+iW
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(49,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+eB
+ex
+bg
+bg
+gD
+ky
+eJ
+iR
+fC
+es
+eJ
+eJ
+eJ
+iR
+iR
+fC
+iR
+eJ
+hn
+iR
+cs
+iy
+ex
+ex
+dP
+dP
+dP
+dP
+ij
+ij
+il
+fM
+jT
+jT
+jT
+io
+er
+jT
+gB
+iS
+iS
+iS
+gB
+jT
+kE
+bb
+jk
+bb
+jT
+kE
+bb
+jk
+jk
+bA
+iV
+iW
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(50,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+eB
+cw
+bg
+bg
+es
+dG
+ky
+eJ
+fC
+es
+aS
+hB
+hB
+bt
+eJ
+iR
+bp
+jE
+hB
+hO
+cH
+ex
+ex
+ci
+ex
+ex
+fG
+fG
+dP
+dP
+ij
+au
+kE
+jT
+jT
+jT
+io
+jC
+jT
+jT
+gB
+jT
+jT
+jT
+jT
+jT
+jT
+jT
+jk
+jT
+kE
+ey
+jk
+ey
+bA
+iW
+iW
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(51,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+bg
+bg
+iR
+gM
+ky
+eJ
+es
+aS
+ji
+bD
+ji
+eC
+aX
+fC
+fg
+gO
+aX
+aX
+aX
+ex
+ex
+ex
+ex
+ex
+ex
+fG
+hL
+dP
+ij
+au
+kE
+jT
+jj
+jT
+io
+hZ
+jT
+jT
+jT
+jj
+jT
+jT
+jT
+kE
+jL
+jT
+jT
+ey
+kE
+jT
+bb
+jT
+gF
+iW
+iW
+bA
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(52,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+bg
+af
+fC
+dG
+bW
+gm
+kd
+hk
+dc
+iR
+iR
+aX
+aX
+aX
+aX
+aX
+aX
+es
+aX
+hO
+aX
+eJ
+bg
+bg
+ex
+ex
+au
+jh
+au
+au
+kE
+kE
+kE
+kE
+hK
+kE
+kE
+kE
+kE
+kE
+kE
+kE
+kE
+hq
+kE
+kE
+jk
+kE
+kE
+kE
+kE
+kE
+bA
+iW
+iW
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(53,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+cw
+bg
+bg
+jx
+es
+aX
+iR
+es
+fN
+bG
+aX
+aX
+iA
+jf
+jf
+jf
+jf
+es
+fC
+es
+kk
+be
+eJ
+bg
+bg
+bg
+ex
+au
+dP
+cZ
+au
+kE
+jT
+cV
+jT
+io
+cV
+jT
+kE
+dR
+dS
+dR
+dS
+dS
+dS
+dS
+dS
+dS
+dS
+dR
+dS
+hl
+fG
+bA
+iW
+iW
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(54,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+dS
+dS
+dS
+aY
+es
+iC
+gp
+es
+fC
+bp
+aX
+aX
+jf
+fG
+fG
+fG
+fG
+fG
+jf
+aX
+bs
+eF
+eJ
+es
+eJ
+bg
+bg
+bg
+au
+jh
+au
+au
+kE
+jT
+jT
+jT
+io
+jT
+jT
+kE
+dS
+dS
+dS
+fG
+fG
+ex
+ex
+ex
+fG
+fG
+fG
+dS
+hl
+fG
+bA
+iW
+iW
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(55,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+ex
+ex
+ex
+dS
+dS
+eE
+bg
+jQ
+gt
+bg
+fa
+es
+aX
+aX
+aX
+jf
+fG
+fG
+fG
+fG
+fG
+jf
+aX
+es
+eJ
+es
+iR
+gC
+bg
+iB
+bg
+au
+dS
+fm
+iQ
+kE
+jT
+jT
+jT
+kg
+iY
+bT
+kE
+dS
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+dS
+hl
+bA
+iW
+iW
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(56,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+dS
+dS
+dS
+dS
+gt
+aX
+aX
+cs
+eJ
+aX
+jP
+aX
+aX
+jf
+fG
+fG
+fG
+fG
+fG
+jf
+aX
+iR
+eJ
+es
+iR
+fC
+aX
+aX
+bg
+dB
+dS
+dS
+cB
+kE
+jT
+jT
+jT
+io
+jT
+jT
+kE
+dS
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+bA
+cC
+dW
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(57,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+dS
+eE
+dS
+dS
+jQ
+aX
+aX
+fF
+aX
+aX
+aX
+aX
+aX
+jf
+fG
+fG
+fG
+fG
+fG
+jf
+iR
+fC
+eJ
+aG
+iR
+es
+bg
+aX
+bg
+dB
+dS
+dS
+fm
+kE
+jT
+jT
+jT
+io
+jT
+jT
+kE
+ex
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bA
+kt
+hS
+bA
+hl
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(58,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+dS
+dS
+iu
+cs
+cs
+bg
+eJ
+eJ
+aX
+aX
+aX
+jf
+fG
+fG
+fG
+fG
+fG
+jf
+es
+dG
+hF
+eJ
+es
+eJ
+bg
+bg
+bg
+ex
+dS
+dS
+aN
+kE
+kE
+kE
+jT
+io
+jT
+jT
+kE
+ex
+fG
+fG
+fG
+fG
+fG
+ex
+dS
+fG
+fG
+fG
+fG
+ex
+ex
+bA
+aa
+gT
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(59,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+ex
+cw
+bg
+bg
+aX
+ht
+aX
+eJ
+es
+kk
+gW
+aX
+aX
+jf
+jf
+jf
+jf
+jf
+aX
+aX
+iC
+ky
+eJ
+eJ
+bg
+bg
+bg
+ex
+fG
+fG
+bM
+jl
+kE
+kE
+kE
+jT
+io
+jT
+jT
+kE
+ex
+ex
+ex
+fG
+fG
+fG
+dS
+dS
+ex
+fG
+ex
+ex
+ex
+ex
+bP
+gg
+eb
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(60,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+bg
+bg
+es
+es
+eJ
+es
+es
+en
+gW
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+dG
+ky
+es
+eJ
+bg
+bg
+ex
+ex
+ex
+ex
+hM
+dS
+aN
+kE
+kE
+fB
+io
+jT
+jT
+kE
+hl
+ex
+ex
+ex
+ex
+ex
+dS
+eE
+dS
+ex
+ex
+fG
+fG
+fG
+bA
+dz
+jO
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(61,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+bg
+bg
+fC
+es
+fC
+iR
+es
+aZ
+gL
+aU
+dT
+dT
+jS
+jF
+aX
+aX
+aX
+jp
+bs
+bW
+iR
+es
+bg
+bg
+ex
+fG
+fG
+ex
+dS
+aN
+cB
+kE
+kE
+jT
+io
+jT
+jT
+ik
+dS
+dS
+fG
+fG
+fG
+fG
+ex
+dS
+dS
+fG
+ex
+fG
+fG
+fG
+bA
+jg
+ax
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(62,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+eB
+cw
+bg
+bg
+es
+es
+eJ
+iR
+es
+eJ
+aZ
+eF
+eF
+bW
+aX
+aX
+ag
+iv
+iv
+iv
+iv
+es
+fC
+iR
+bg
+bg
+ex
+fG
+iL
+ex
+dS
+dS
+cB
+kE
+jT
+bc
+dE
+jT
+jT
+kE
+dS
+dS
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+ex
+ex
+fG
+fG
+bA
+hh
+aK
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(63,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+eB
+ex
+bg
+bg
+fq
+eJ
+eJ
+fC
+iR
+es
+eJ
+aX
+aX
+eJ
+eJ
+aX
+eJ
+iR
+fC
+iR
+es
+eJ
+bg
+bg
+ex
+fG
+jo
+fG
+ex
+dS
+dS
+cB
+kE
+jT
+io
+jT
+hz
+hz
+hz
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+ex
+ex
+fG
+bA
+dp
+iO
+bA
+eu
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(64,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+bg
+bg
+aM
+aX
+eJ
+es
+fC
+iR
+fx
+eJ
+eJ
+gj
+aG
+eJ
+eJ
+iR
+eJ
+iR
+eJ
+eJ
+bg
+bg
+fG
+fG
+jo
+fG
+fG
+hW
+fm
+aN
+kE
+jT
+io
+jT
+hz
+dR
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+fG
+fG
+fG
+fG
+ex
+ex
+bA
+iW
+iW
+iX
+eu
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(65,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+bg
+bg
+bg
+bg
+bg
+bg
+bg
+bg
+bg
+es
+ak
+aW
+es
+kk
+bg
+bg
+bg
+bg
+bg
+bg
+ex
+dS
+iT
+ap
+dS
+dS
+cB
+cB
+dS
+kE
+jT
+io
+jT
+hz
+dR
+dS
+fG
+ex
+ex
+ex
+ex
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+ex
+ex
+bA
+iW
+iW
+iX
+eu
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(66,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+eB
+eB
+eB
+eB
+eB
+eB
+eB
+bg
+eJ
+dL
+dL
+gO
+eC
+bg
+bg
+bg
+bg
+bg
+bg
+ex
+kE
+kE
+kE
+kE
+kE
+kE
+kE
+kE
+kE
+jT
+io
+jT
+hz
+aL
+dS
+ex
+ex
+fG
+ex
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+ex
+ex
+fG
+bA
+iW
+iW
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(67,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+eB
+bg
+aX
+es
+es
+fC
+eJ
+bg
+bg
+fG
+fG
+fG
+fG
+jk
+jk
+ey
+bb
+kE
+jT
+jT
+jT
+jT
+jT
+jT
+io
+jT
+hz
+dR
+dS
+eu
+ex
+fG
+ex
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+ex
+fG
+bA
+iW
+iW
+iX
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+eB
+hQ
+hQ
+hQ
+hQ
+hQ
+hQ
+fG
+hQ
+hQ
+hQ
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(68,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+bg
+bg
+eJ
+fs
+gr
+bg
+bg
+ex
+fG
+bn
+jt
+jt
+jt
+iF
+iF
+fX
+fX
+iY
+iY
+iY
+ar
+iY
+jV
+dE
+jT
+hz
+dR
+dR
+dS
+ex
+fG
+aQ
+fG
+fG
+iD
+ex
+fG
+fG
+fG
+fG
+ex
+fG
+bA
+iW
+iW
+iX
+cG
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+eB
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(69,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ex
+bg
+bg
+bg
+bg
+hz
+hz
+hz
+ex
+bn
+ct
+jk
+ey
+ey
+bb
+bb
+bb
+bb
+jT
+jT
+jT
+io
+jT
+bS
+iY
+iY
+ds
+ka
+ka
+ed
+ep
+ep
+eN
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+ex
+fG
+bA
+iW
+iW
+bA
+eB
+eB
+hY
+ex
+ex
+aQ
+dS
+dS
+eB
+fG
+fG
+iq
+hi
+hy
+fG
+iq
+hi
+hy
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(70,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+eB
+eB
+fG
+ex
+bg
+bg
+hz
+bn
+jt
+jt
+ct
+ey
+ey
+bb
+bb
+bb
+bb
+jT
+kE
+jT
+jT
+jj
+io
+jT
+jT
+jT
+hz
+hz
+dR
+dR
+el
+dR
+dR
+dS
+dS
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+ex
+fG
+bA
+iW
+iW
+iX
+cG
+fG
+dS
+ex
+dS
+dS
+fm
+dR
+fG
+fG
+fG
+iq
+ga
+hy
+fG
+iq
+ga
+hy
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(71,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+kD
+kD
+kD
+kD
+kD
+kE
+kE
+eZ
+kE
+kE
+kE
+kE
+kE
+kE
+jT
+kE
+kE
+kE
+kE
+kE
+kE
+kE
+io
+kE
+kE
+kE
+hz
+dR
+dR
+dR
+el
+dR
+dR
+dR
+eB
+ex
+ex
+ex
+ex
+ex
+ex
+ex
+ex
+dS
+bA
+iW
+iW
+iX
+cG
+fG
+dS
+dS
+dS
+fm
+bV
+dR
+dg
+fG
+fG
+iq
+ga
+hy
+fG
+iq
+ga
+hy
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(72,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+iD
+fG
+fG
+fG
+fG
+fG
+fG
+kD
+cT
+co
+cT
+kD
+ey
+jk
+am
+kE
+bb
+bb
+jT
+kE
+jT
+jT
+jT
+kE
+jT
+jk
+jT
+jT
+jT
+io
+jT
+jT
+jT
+eg
+dR
+eB
+eB
+cl
+dJ
+ig
+dR
+eB
+dS
+dS
+fG
+fG
+ex
+fG
+fG
+dS
+dR
+bA
+iW
+iW
+iX
+cG
+fG
+dg
+dg
+dg
+dg
+ho
+dg
+dg
+fG
+fG
+fG
+fl
+fG
+fG
+fG
+fl
+fG
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(73,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+iD
+kD
+cT
+bL
+iH
+cO
+fX
+iF
+bN
+kE
+jk
+jk
+jT
+kE
+ck
+bb
+bb
+kE
+ck
+jT
+jT
+bb
+jT
+io
+bb
+jT
+jT
+hz
+hz
+eB
+aL
+dR
+dR
+dR
+dR
+eB
+dR
+dS
+dS
+fG
+ex
+fG
+fG
+dS
+dR
+bA
+iW
+iW
+iX
+cG
+fG
+dg
+cM
+di
+gs
+jK
+gY
+gY
+fk
+ew
+fv
+dM
+fv
+fv
+fv
+dM
+fv
+fk
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(74,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+iD
+fG
+fG
+iD
+fG
+fG
+fG
+fG
+fG
+kD
+cT
+go
+cT
+kD
+bb
+bb
+bb
+fn
+jk
+bb
+jT
+jT
+bb
+jk
+bb
+kE
+bb
+jk
+jT
+jT
+jT
+fL
+jT
+bb
+jT
+iw
+kE
+hl
+dR
+dR
+bd
+bd
+dR
+eB
+dR
+dS
+dS
+dS
+eB
+fG
+dS
+dR
+dR
+bA
+iW
+iW
+bA
+dg
+dg
+dg
+fd
+eP
+dg
+kz
+dg
+dg
+fG
+fG
+fG
+jU
+fG
+fG
+fG
+jU
+fG
+fG
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(75,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+iD
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+kD
+df
+go
+cT
+br
+jT
+jT
+jT
+kE
+kE
+bb
+bb
+kE
+ck
+ck
+jk
+ck
+ck
+ck
+jT
+jj
+jk
+io
+jT
+bb
+jT
+bb
+kE
+hl
+hU
+bd
+bd
+bd
+dR
+eB
+dR
+dR
+dR
+dR
+eB
+dS
+dR
+dR
+dR
+bA
+ha
+ja
+ja
+ae
+fU
+ae
+fi
+hH
+is
+ho
+ho
+dg
+fG
+fG
+iq
+fQ
+hy
+fG
+iq
+fQ
+hy
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(76,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+eB
+iD
+eB
+fG
+fG
+fG
+fG
+fG
+ex
+kD
+gQ
+go
+cT
+br
+jT
+jT
+kl
+kE
+jT
+jT
+eD
+kE
+kE
+ck
+hz
+hz
+hz
+hz
+hz
+hz
+jT
+io
+jk
+jT
+jT
+kE
+kE
+hl
+hl
+hl
+hl
+hl
+bA
+eA
+eA
+eA
+eA
+eA
+eA
+bA
+bA
+bA
+bA
+bA
+as
+iW
+bo
+dg
+dg
+dg
+by
+ho
+ho
+dI
+ho
+dg
+fG
+fG
+ia
+fK
+km
+fG
+iq
+fQ
+hy
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(77,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+eB
+eB
+eB
+fG
+fG
+fG
+fG
+ex
+ex
+kD
+aT
+go
+cT
+br
+jT
+jT
+jT
+kE
+hE
+jT
+jT
+kE
+ck
+dv
+hz
+fm
+dt
+dt
+gK
+hz
+jT
+io
+jT
+kn
+iw
+hl
+fG
+fG
+ex
+ex
+ex
+ex
+jR
+ih
+gf
+ai
+ja
+ja
+ja
+ja
+ja
+ja
+ja
+eT
+ff
+iW
+bo
+bo
+gE
+bj
+ho
+gA
+iG
+jH
+eP
+dg
+fG
+fG
+km
+iD
+fG
+iD
+iq
+gz
+hy
+fG
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(78,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+eB
+eB
+eB
+fG
+fG
+fG
+ex
+ex
+ex
+kD
+jJ
+go
+cT
+br
+jT
+bw
+bw
+kE
+dl
+jT
+kE
+kE
+ck
+ck
+hz
+dt
+gK
+gV
+dt
+hz
+hz
+hv
+hz
+hz
+hz
+fG
+fG
+fG
+ex
+ex
+fG
+ex
+eA
+eA
+eA
+eQ
+eQ
+eQ
+eQ
+eQ
+eQ
+eA
+iW
+iW
+bo
+iW
+iW
+iW
+gE
+bj
+ho
+ho
+aq
+ho
+ho
+dg
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(79,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hl
+hl
+fG
+fG
+fG
+fG
+fG
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+gH
+kD
+kD
+kD
+kD
+jm
+kE
+dl
+kE
+kE
+kE
+dv
+jk
+hz
+fm
+dt
+fG
+fG
+dS
+kE
+io
+kE
+cU
+cU
+ex
+fG
+fG
+fG
+ex
+fG
+fG
+eB
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bA
+fY
+iW
+iW
+iW
+iW
+iW
+eA
+eA
+eA
+eA
+eA
+eA
+eA
+eA
+hQ
+hQ
+hQ
+hQ
+dS
+hQ
+hQ
+dS
+dS
+hQ
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(80,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+hl
+fG
+fG
+fG
+fG
+fG
+kD
+du
+du
+du
+kc
+du
+jr
+bi
+du
+jr
+bi
+du
+du
+du
+kD
+kD
+cT
+go
+hJ
+cT
+kD
+cU
+fG
+kE
+kE
+kE
+kE
+kE
+ck
+dh
+hz
+gK
+dt
+fG
+fG
+ex
+fu
+aF
+ec
+ex
+ex
+fG
+fG
+eh
+ex
+ex
+fG
+fG
+eB
+dS
+hl
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bA
+iW
+iW
+iW
+iW
+bo
+kx
+gG
+gG
+gG
+dd
+gG
+gG
+gG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(81,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+hl
+fG
+fG
+fG
+fG
+fG
+kD
+du
+du
+du
+kc
+du
+du
+bJ
+du
+du
+bJ
+cW
+du
+du
+kD
+kD
+cT
+go
+cT
+cT
+kD
+dS
+ex
+kE
+kE
+fG
+fG
+gN
+dS
+hl
+ex
+fG
+fG
+fG
+fG
+ex
+fu
+aF
+hl
+fG
+fG
+fG
+fG
+fG
+ex
+iD
+fG
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fP
+fP
+fP
+fP
+eI
+eA
+eA
+eA
+eA
+eA
+eA
+eA
+eA
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(82,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+hl
+fG
+fG
+fG
+fG
+fG
+kD
+aA
+du
+du
+kc
+du
+bx
+iI
+em
+cj
+if
+em
+jY
+em
+em
+jZ
+iH
+je
+iH
+hN
+kD
+kD
+ex
+ex
+ex
+fG
+ex
+gN
+dt
+hl
+ex
+ex
+ex
+ex
+ex
+dS
+hl
+iM
+dj
+jz
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ks
+kB
+kx
+gG
+gG
+gG
+gG
+gG
+dd
+dd
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(83,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+hl
+fG
+fG
+fG
+fG
+fG
+kD
+dK
+du
+du
+ei
+du
+eo
+bi
+du
+du
+bi
+du
+eo
+du
+kD
+kD
+cT
+cT
+cT
+cT
+kD
+kD
+ex
+ex
+dS
+fG
+ex
+hl
+dt
+ec
+ex
+fG
+fG
+fG
+fG
+ex
+it
+gb
+aF
+jz
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ks
+jw
+eA
+eA
+eA
+eA
+eA
+eA
+eA
+eA
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(84,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+hl
+fG
+fG
+fG
+fG
+fG
+kD
+fD
+du
+ay
+hX
+em
+bC
+bi
+du
+du
+bi
+du
+gX
+du
+du
+kD
+cT
+fE
+cT
+cT
+kD
+fG
+fG
+fG
+ex
+ex
+dS
+hl
+dt
+ec
+fG
+fG
+fG
+fG
+fG
+dS
+fG
+fu
+aP
+jz
+fG
+fG
+fG
+fG
+fG
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ks
+dH
+eR
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(85,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+eB
+fG
+fG
+fG
+fG
+dS
+hl
+fG
+fG
+fG
+fG
+fG
+kD
+fD
+du
+fb
+kD
+kD
+fp
+kD
+fy
+fy
+cY
+ke
+hC
+fc
+fy
+kD
+kD
+kD
+kD
+kD
+kD
+ex
+fG
+fG
+ex
+fG
+fG
+hl
+dS
+eW
+fG
+fG
+iD
+fG
+fG
+ex
+fG
+fG
+fh
+ek
+fG
+fG
+eV
+fG
+fG
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+bo
+eR
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(86,1,1) = {"
+fG
+fG
+fG
+fG
+ex
+dS
+bm
+dk
+jn
+gn
+dk
+dk
+dk
+dk
+dk
+dk
+dk
+dk
+kD
+kD
+kD
+kD
+kD
+kD
+fI
+kD
+ft
+hm
+cN
+cN
+dm
+jD
+iE
+jM
+eB
+ex
+ex
+iD
+ex
+fG
+fG
+fG
+ex
+fG
+fZ
+fZ
+dt
+ec
+fG
+fG
+fG
+fG
+fG
+ex
+fG
+hl
+hV
+cU
+fG
+fG
+fG
+fG
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+eR
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(87,1,1) = {"
+fG
+fG
+fG
+ex
+ex
+dS
+bm
+cR
+cR
+cR
+cR
+cR
+dk
+iP
+dy
+dF
+jX
+gU
+kD
+du
+du
+cW
+du
+cW
+eo
+kD
+hf
+cN
+cN
+cN
+dm
+jD
+cP
+jM
+ex
+fG
+fG
+fG
+ex
+fG
+fG
+fG
+dS
+dS
+eM
+fo
+hI
+gd
+gV
+fG
+fG
+fG
+fG
+ex
+fG
+hl
+hD
+hl
+fG
+fG
+fG
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+gI
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(88,1,1) = {"
+fG
+fG
+ex
+ex
+fG
+dS
+gZ
+cR
+cR
+cR
+aO
+cR
+dk
+cA
+bO
+cR
+iU
+dw
+kD
+du
+du
+du
+du
+du
+eo
+kD
+jD
+bI
+bI
+cN
+dm
+cN
+cS
+fJ
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+dS
+dR
+eM
+fo
+fo
+gd
+aN
+fG
+fG
+fG
+fG
+dS
+ex
+dY
+eG
+fG
+fG
+fG
+ex
+aQ
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+iL
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(89,1,1) = {"
+fG
+fG
+ex
+fG
+dS
+dS
+bm
+fA
+aO
+cR
+cR
+cR
+dk
+fw
+dr
+bY
+iU
+dw
+kD
+du
+du
+gJ
+cW
+du
+eo
+kD
+dA
+cN
+cN
+cN
+bh
+jB
+gk
+jM
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+dt
+dR
+eM
+hI
+kA
+gd
+gV
+gV
+fG
+fG
+fG
+ex
+fG
+hl
+aP
+kp
+fG
+fG
+fG
+aQ
+fG
+fG
+ex
+fG
+fG
+eh
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(90,1,1) = {"
+fG
+fG
+ex
+ex
+dS
+dR
+bm
+cR
+cR
+cR
+cR
+cR
+dk
+az
+kf
+dn
+he
+dw
+kD
+kD
+kD
+kD
+kD
+du
+eo
+kD
+aw
+cN
+cN
+eK
+bI
+aH
+cg
+jM
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hl
+hl
+hl
+eM
+hI
+kA
+gd
+dS
+ex
+gK
+fG
+fG
+ex
+fG
+hl
+aF
+kp
+fG
+fG
+ex
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+gI
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(91,1,1) = {"
+fG
+fG
+ex
+dS
+dS
+dR
+bm
+dk
+dk
+cR
+aO
+cR
+jn
+cR
+cR
+id
+cR
+dw
+kD
+du
+kD
+du
+kD
+du
+eo
+kD
+gl
+cN
+cN
+cN
+cN
+cN
+ft
+jM
+eB
+ex
+ex
+fG
+fG
+fG
+fG
+dS
+dS
+dS
+eM
+kA
+hI
+gd
+eE
+gK
+ex
+fm
+gd
+dS
+fG
+hl
+aP
+jz
+fG
+fG
+ex
+ex
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(92,1,1) = {"
+fG
+fG
+dS
+dS
+dR
+dR
+eB
+fG
+dk
+cR
+cR
+cR
+jG
+cR
+cR
+iJ
+fR
+iN
+ac
+em
+ac
+em
+hT
+em
+bu
+kD
+jD
+cN
+bI
+cN
+cN
+aH
+ft
+cF
+cU
+ex
+fG
+fG
+fG
+fG
+dS
+dS
+eB
+gd
+eM
+eM
+jN
+gd
+gd
+gd
+gd
+gd
+gd
+dS
+ex
+gN
+aP
+fS
+fG
+iz
+eM
+eM
+ca
+ca
+ca
+ca
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(93,1,1) = {"
+fG
+dS
+dR
+dR
+dR
+dS
+eB
+fG
+dk
+dk
+ef
+dk
+dk
+jI
+jI
+ju
+ir
+gi
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+bv
+ao
+cN
+bl
+cN
+gP
+jD
+cF
+dS
+fG
+fG
+fG
+fG
+dS
+dS
+aN
+dR
+gd
+bf
+bf
+cx
+cx
+bf
+dO
+cx
+eM
+gd
+gd
+gd
+gd
+jd
+gd
+hI
+hP
+ej
+eO
+kw
+kw
+kw
+cX
+cI
+cD
+gI
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(94,1,1) = {"
+ex
+dS
+dS
+dR
+dS
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+ku
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+cG
+cF
+cE
+fT
+ii
+bz
+ii
+dU
+fT
+cF
+hl
+fG
+fG
+fG
+fG
+dS
+dS
+dS
+dt
+gd
+dC
+bf
+cx
+cx
+bf
+dO
+cx
+cx
+cx
+cx
+et
+eM
+cp
+eM
+eM
+eM
+eX
+cx
+cx
+eO
+cx
+kr
+bq
+kr
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(95,1,1) = {"
+fG
+ex
+eB
+eB
+hY
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+hA
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+cG
+cG
+cG
+cG
+eu
+cG
+cG
+dS
+eu
+cG
+cG
+fG
+fG
+dS
+dS
+dS
+dS
+bB
+aN
+gd
+cx
+bf
+cx
+bq
+cx
+cx
+cx
+cx
+cx
+cx
+cx
+cx
+gy
+cx
+cx
+cx
+cx
+cx
+cx
+cx
+cx
+cX
+jl
+do
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(96,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+hc
+hc
+hc
+fG
+gR
+fG
+hc
+hc
+hc
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+eh
+fG
+fG
+fG
+fG
+fG
+dS
+dS
+dR
+dt
+dR
+fm
+gd
+iZ
+cx
+cx
+cx
+bf
+dO
+cx
+eM
+eM
+cx
+cx
+cx
+dq
+eL
+eM
+eM
+cx
+bq
+cx
+cx
+cx
+kC
+dS
+hl
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(97,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+kh
+jv
+jv
+aD
+hG
+cq
+ah
+ah
+jy
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+eB
+eB
+eB
+eB
+eB
+eB
+gd
+cx
+cx
+cx
+cx
+hr
+gw
+bF
+eM
+av
+cx
+cx
+cx
+bq
+cx
+cx
+eM
+ea
+cx
+cx
+cx
+cx
+kC
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(98,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+gS
+gS
+gS
+fG
+ku
+fG
+gS
+gS
+gS
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hl
+hl
+hl
+hl
+hl
+hl
+eM
+hg
+de
+de
+cx
+cx
+cx
+bf
+eM
+av
+cx
+cx
+cx
+cx
+cx
+cx
+eM
+eX
+cx
+bq
+cx
+cx
+kC
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(99,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+ku
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+dS
+dS
+aN
+dR
+dR
+eM
+de
+de
+de
+cx
+gu
+cx
+bf
+eM
+av
+ea
+hR
+cx
+cx
+ix
+cJ
+eM
+cx
+cx
+cx
+cx
+cx
+kC
+dS
+hl
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(100,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+hc
+hc
+hc
+fG
+ku
+fG
+hc
+hc
+hc
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hl
+cU
+hl
+hl
+cU
+hl
+eM
+eM
+eM
+eM
+eM
+eM
+eM
+eM
+eM
+eM
+eM
+eM
+hb
+eM
+eM
+eM
+eM
+cx
+cx
+cx
+cx
+cx
+kC
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(101,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+kh
+jv
+jv
+cq
+cb
+cq
+ah
+ah
+jy
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+dS
+dS
+dS
+dS
+dS
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+kC
+bq
+kC
+fG
+fG
+gd
+gd
+bq
+eM
+eM
+eM
+kC
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+dS
+cG
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(102,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+gS
+gS
+gS
+fG
+ku
+fG
+gS
+gS
+gS
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+js
+hb
+js
+fG
+fG
+fG
+gd
+cx
+cx
+fr
+ea
+kC
+fG
+fG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(103,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+hA
+fG
+fG
+fG
+fG
+fG
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+gd
+cx
+aR
+cx
+aC
+kC
+fG
+fG
+dS
+fG
+dS
+fG
+dS
+fG
+dS
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(104,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+hQ
+hQ
+hQ
+hQ
+hQ
+hQ
+hQ
+hQ
+hQ
+hQ
+hQ
+hQ
+hQ
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+gd
+gd
+gd
+gd
+gd
+gd
+eB
+eB
+eB
+eB
+eB
+eB
+eB
+eB
+eB
+eB
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(105,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+cG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(106,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}
+(107,1,1) = {"
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+fG
+"}

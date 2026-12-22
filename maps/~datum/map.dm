@@ -17,6 +17,11 @@ GLOBAL_GLOBL_INIT(datum/map/current_map, new CURRENT_MAP_DATUM())
 	var/list/telecoms_levels = list()	// Defines which Z-levels have the telecommunications satellite.
 	var/list/deep_space_levels = list()	// Defines which Z-levels failed teleports end up on.
 	var/list/empty_levels = list()		// Defines which Z-levels things that fall out of a shuttle in transit end up on.
+	var/list/ruin_levels = list()		// Defines which Z-levels random space ruins can be placed on.
+
+	// The types of the space ruins that are placed each round, see maps/~templates/ruins/_ruins.dm.
+	// Bigger ones should come first, as they're harder to find room for.
+	var/list/ruins = list()
 
 	var/list/base_turf_by_z = list()	// Defines the base turf for each Z-level. Unlisted Z-levels default to world.turf.
 
@@ -52,6 +57,8 @@ GLOBAL_GLOBL_INIT(datum/map/current_map, new CURRENT_MAP_DATUM())
 		deep_space_levels.Add(level.z)
 	if(level.flags & MAP_LEVEL_FLAG_EMPTY)
 		empty_levels.Add(level.z)
+	if(level.flags & MAP_LEVEL_FLAG_RUINS)
+		ruin_levels.Add(level.z)
 
 	if(level.space_travel_weight)
 		accessible_z_levels["[level.z]"] = level.space_travel_weight

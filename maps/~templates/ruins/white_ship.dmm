@@ -1,0 +1,1643 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/wall/shuttle/corner/exterior/white/nw,
+/area/external/abandoned/ship)
+"ab" = (
+/obj/machinery/door/airlock/glass{
+	name = "Hibernation Pods"
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"ac" = (
+/obj/structure/shuttle/engine/propulsion/burst/left{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/external/abandoned/ship)
+"ad" = (
+/turf/closed/wall/shuttle/corner/interior/white/se{
+	icon_state = "swall_floor3"
+	},
+/area/space)
+"ae" = (
+/obj/machinery/computer/med_data,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"af" = (
+/obj/machinery/door/poddoor{
+	id = "oldship_gun";
+	name = "Pod Bay Door"
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/external/abandoned/ship)
+"ag" = (
+/obj/structure/rack,
+/obj/item/tank/emergency/oxygen,
+/obj/item/tank/emergency/oxygen,
+/obj/item/tank/emergency/oxygen,
+/obj/item/tank/emergency/oxygen,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"ah" = (
+/obj/machinery/light/small,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"ai" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall15"
+	},
+/area/external/abandoned/ship)
+"aj" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall12"
+	},
+/area/space)
+"ak" = (
+/obj/machinery/door/window/northright,
+/obj/effect/decal/remains/human,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"al" = (
+/obj/structure/computerframe{
+	anchored = TRUE
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"am" = (
+/obj/machinery/light_switch{
+	pixel_x = 27
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"an" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall13"
+	},
+/area/external/abandoned/ship)
+"ao" = (
+/obj/machinery/portable_atmospherics/scrubber,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"ap" = (
+/obj/item/cell/high,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aq" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall13"
+	},
+/area/space)
+"ar" = (
+/turf/closed/wall/shuttle/corner/interior/white/se{
+	icon_state = "swall_plating"
+	},
+/area/external/abandoned/ship)
+"as" = (
+/obj/structure/stool/bed/chair,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"at" = (
+/obj/structure/table,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"au" = (
+/turf/closed/wall/shuttle/corner/interior/white/sw{
+	icon_state = "swall_plating"
+	},
+/area/external/abandoned/ship)
+"av" = (
+/obj/structure/table,
+/obj/item/gun/energy/laser/retro,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aw" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall11"
+	},
+/area/space)
+"ax" = (
+/obj/structure/cable,
+/obj/structure/computerframe{
+	anchored = TRUE
+	},
+/obj/item/stack/cable_coil/cut,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"ay" = (
+/turf/closed/wall/shuttle/corner/interior/white/ne{
+	icon_state = "swall_floor3"
+	},
+/area/external/abandoned/ship)
+"az" = (
+/turf/closed/wall/shuttle/corner/exterior/white/se,
+/area/external/abandoned/ship)
+"aA" = (
+/obj/machinery/sleeper/right,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aB" = (
+/obj/machinery/light_switch{
+	pixel_x = 27
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aC" = (
+/turf/closed/wall/shuttle/corner/interior/white/ne{
+	icon_state = "swall_plating"
+	},
+/area/external/abandoned/ship)
+"aD" = (
+/obj/machinery/sleep_console/right,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aE" = (
+/obj/machinery/light{
+	dir = 1;
+	on = 1
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aF" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aG" = (
+/turf/space,
+/area/space)
+"aH" = (
+/turf/closed/wall/shuttle/corner/exterior/white/nw,
+/area/space)
+"aI" = (
+/obj/structure/stool/bed/chair{
+	dir = 1
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aJ" = (
+/turf/closed/wall/shuttle/corner/interior/white/sw{
+	icon_state = "swall_floor3"
+	},
+/area/external/abandoned/ship)
+"aK" = (
+/turf/closed/wall/shuttle/corner/interior/white/sw{
+	icon_state = "swall_floor3"
+	},
+/area/space)
+"aL" = (
+/obj/structure/table,
+/obj/item/gas_analyser,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aM" = (
+/turf/closed/wall/shuttle/corner/exterior/white/ne,
+/area/space)
+"aN" = (
+/turf/closed/wall/shuttle/corner/exterior/white/sw,
+/area/space)
+"aO" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aP" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall3"
+	},
+/area/external/abandoned/ship)
+"aQ" = (
+/obj/machinery/computer/pod{
+	id = "oldship_gun"
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aR" = (
+/obj/machinery/door/unpowered/shuttle,
+/turf/open/floor/plating/metal,
+/area/external/abandoned/ship)
+"aS" = (
+/obj/structure/table,
+/obj/item/screwdriver,
+/obj/machinery/light,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aT" = (
+/turf/closed/wall/shuttle/corner/exterior/white/se,
+/area/space)
+"aU" = (
+/obj/machinery/door/window/southleft,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aV" = (
+/obj/item/multitool,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aW" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"aX" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall14"
+	},
+/area/external/abandoned/ship)
+"aY" = (
+/obj/machinery/door/airlock/glass,
+/turf/open/floor/plating/metal/shuttle,
+/area/external/abandoned/ship)
+"aZ" = (
+/turf/closed/wall/shuttle/corner/exterior/white/ne,
+/area/external/abandoned/ship)
+"ba" = (
+/obj/item/scalpel,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bb" = (
+/obj/machinery/door/airlock/glass{
+	name = "Living Module"
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bc" = (
+/obj/machinery/door/airlock/glass,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bd" = (
+/obj/structure/table,
+/obj/item/firstaid/regular{
+	pixel_x = 6;
+	pixel_y = -5
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"be" = (
+/obj/structure/rack,
+/obj/item/toolbox/syndicate,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bf" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall12"
+	},
+/area/external/abandoned/ship)
+"bg" = (
+/obj/machinery/mass_driver{
+	dir = 8;
+	id = "oldship_gun"
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/external/abandoned/ship)
+"bh" = (
+/obj/structure/stool/bed,
+/obj/item/bedsheet,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/structure/window/reinforced,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bi" = (
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bj" = (
+/obj/structure/table,
+/obj/item/tank/oxygen,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bk" = (
+/turf/closed/wall/shuttle/corner/exterior/white/sw,
+/area/external/abandoned/ship)
+"bl" = (
+/obj/structure/table,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bm" = (
+/obj/machinery/sleeper,
+/obj/machinery/light{
+	dir = 1;
+	on = 1
+	},
+/obj/effect/decal/remains/human,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bn" = (
+/obj/structure/shuttle/engine/propulsion/burst/right{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/external/abandoned/ship)
+"bo" = (
+/obj/machinery/door/unpowered/shuttle,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bp" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bq" = (
+/obj/effect/window_spawner/reinforced,
+/obj/structure/window/reinforced{
+	dir = 5
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/space)
+"br" = (
+/obj/machinery/door/unpowered/shuttle,
+/turf/open/floor/shuttle/white,
+/area/space)
+"bs" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall14"
+	},
+/area/space)
+"bt" = (
+/obj/structure/table,
+/obj/item/radio/off,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bu" = (
+/turf/open/floor/shuttle/white,
+/area/space)
+"bv" = (
+/obj/machinery/sleep_console,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bw" = (
+/turf/closed/wall/shuttle/corner/interior/white/nw{
+	icon_state = "swall_floor3"
+	},
+/area/external/abandoned/ship)
+"bx" = (
+/turf/closed/wall/shuttle/corner/interior/white/nw{
+	icon_state = "swall_floor3"
+	},
+/area/space)
+"by" = (
+/obj/item/table_parts,
+/turf/open/floor/shuttle/white,
+/area/space)
+"bz" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall7"
+	},
+/area/space)
+"bA" = (
+/obj/structure/shuttle/engine/heater{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/external/abandoned/ship)
+"bB" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/external/abandoned/ship)
+"bC" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/obj/effect/decal/remains/human,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bD" = (
+/obj/structure/shuttle/engine/propulsion{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/external/abandoned/ship)
+"bE" = (
+/obj/structure/lattice,
+/turf/space,
+/area/space)
+"bF" = (
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal/shuttle,
+/area/external/abandoned/ship)
+"bG" = (
+/turf/open/floor/plating/metal/shuttle,
+/area/external/abandoned/ship)
+"bH" = (
+/obj/machinery/portable_atmospherics/canister/oxygen,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bI" = (
+/obj/item/shard,
+/obj/structure/stool/bed/chair,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bJ" = (
+/turf/closed/wall/shuttle/corner/interior/white/ne{
+	icon_state = "swall_floor3"
+	},
+/area/space)
+"bK" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall11"
+	},
+/area/external/abandoned/ship)
+"bL" = (
+/obj/machinery/power/apc/abandoned/apc{
+	dir = 8;
+	name = "abandoned west bump";
+	pixel_x = -24
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bM" = (
+/obj/structure/stool/bed,
+/obj/item/bedsheet,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bN" = (
+/turf/closed/wall/shuttle/corner/interior/white/se{
+	icon_state = "swall_floor3"
+	},
+/area/external/abandoned/ship)
+"bO" = (
+/obj/structure/rack,
+/obj/item/clothing/suit/space/syndicate,
+/obj/item/clothing/head/helmet/space/syndicate,
+/obj/item/clothing/mask/breath,
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bP" = (
+/obj/machinery/door/airlock/glass{
+	name = "Pod Bay"
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bQ" = (
+/turf/closed/wall/shuttle/corner/interior/white/nw{
+	icon_state = "swall_plating"
+	},
+/area/external/abandoned/ship)
+"bR" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall7"
+	},
+/area/external/abandoned/ship)
+"bS" = (
+/obj/structure/cable,
+/obj/structure/computerframe{
+	anchored = TRUE
+	},
+/turf/open/floor/shuttle/white,
+/area/external/abandoned/ship)
+"bT" = (
+/obj/effect/window_spawner/reinforced,
+/obj/structure/window/reinforced{
+	dir = 5
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/external/abandoned/ship)
+
+(1,1,1) = {"
+aG
+aG
+aG
+aG
+aa
+bR
+aP
+bT
+bT
+bT
+bT
+bT
+bT
+bT
+aP
+bR
+bk
+aG
+aG
+aG
+aG
+"}
+(2,1,1) = {"
+aG
+aG
+aG
+aa
+ai
+bN
+aW
+bi
+bi
+av
+aL
+bl
+bi
+bi
+bp
+ay
+an
+aG
+aG
+aG
+aG
+"}
+(3,1,1) = {"
+aG
+aG
+aa
+ai
+bN
+bi
+bi
+bi
+bi
+bl
+bC
+bl
+bi
+bi
+bI
+bS
+aX
+af
+bk
+aG
+aG
+"}
+(4,1,1) = {"
+aG
+aa
+bK
+an
+al
+aI
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+as
+ax
+bf
+bg
+bf
+aG
+aG
+"}
+(5,1,1) = {"
+aG
+bf
+ae
+ay
+aJ
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+bw
+ai
+aY
+bK
+bk
+aG
+"}
+(6,1,1) = {"
+aa
+bN
+bi
+aD
+bf
+bl
+bl
+at
+bi
+bi
+bi
+bi
+bi
+aB
+bw
+ai
+bN
+bi
+aQ
+aX
+bk
+"}
+(7,1,1) = {"
+bT
+bi
+bi
+aA
+aX
+aP
+aP
+aP
+aP
+bF
+bc
+bF
+aP
+bR
+ai
+bN
+bi
+bi
+bi
+ay
+an
+"}
+(8,1,1) = {"
+bT
+bi
+bi
+bi
+bF
+aV
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+ay
+an
+ag
+bi
+bi
+bi
+bi
+bT
+"}
+(9,1,1) = {"
+bT
+bm
+bi
+bi
+bF
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+bf
+bO
+bi
+bi
+bi
+aS
+bT
+"}
+(10,1,1) = {"
+bT
+bv
+bi
+ba
+bF
+ap
+bi
+bw
+aP
+aP
+aP
+aP
+aJ
+ah
+bf
+be
+bi
+bi
+bi
+bt
+bT
+"}
+(11,1,1) = {"
+aX
+aJ
+bi
+bi
+bf
+bi
+bi
+bc
+bi
+aW
+bi
+ak
+bf
+bi
+aX
+aJ
+bi
+bi
+bi
+bw
+an
+"}
+(12,1,1) = {"
+aZ
+an
+bd
+bi
+bf
+bi
+bi
+bf
+bh
+bj
+bi
+bM
+bf
+bi
+ay
+bK
+aP
+bP
+bR
+ai
+az
+"}
+(13,1,1) = {"
+aG
+aX
+aJ
+bi
+ab
+bi
+bi
+bf
+aU
+am
+bi
+bi
+bc
+bi
+bi
+bL
+bi
+aO
+aX
+an
+aG
+"}
+(14,1,1) = {"
+aG
+aZ
+ai
+bR
+an
+bi
+bi
+ay
+aP
+aP
+aP
+aP
+bN
+bi
+bi
+bi
+bi
+bw
+ai
+az
+aG
+"}
+(15,1,1) = {"
+aG
+aG
+aZ
+ai
+an
+aE
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+ap
+bw
+ai
+az
+aG
+aG
+"}
+(16,1,1) = {"
+aG
+aG
+aG
+aZ
+an
+bi
+bi
+am
+bi
+bi
+bi
+bi
+bi
+bi
+bi
+ah
+aX
+az
+aG
+aG
+aG
+"}
+(17,1,1) = {"
+aG
+aG
+aG
+aa
+bK
+aR
+bR
+aP
+aP
+bF
+bb
+bF
+aP
+aP
+bR
+aR
+bK
+bk
+aG
+aG
+aG
+"}
+(18,1,1) = {"
+aG
+aG
+aa
+ar
+bB
+bG
+bf
+ao
+aF
+bi
+bi
+bi
+bi
+bi
+bf
+bG
+bB
+aC
+bk
+aG
+aG
+"}
+(19,1,1) = {"
+aG
+aa
+ar
+bG
+bG
+bQ
+ai
+aJ
+bi
+bi
+bi
+bi
+bi
+bw
+ai
+au
+bG
+bG
+aC
+bk
+aG
+"}
+(20,1,1) = {"
+aa
+ai
+bA
+bA
+bA
+an
+aZ
+an
+bi
+bi
+bi
+bi
+bi
+aX
+az
+aX
+bA
+bA
+bA
+ai
+bk
+"}
+(21,1,1) = {"
+aZ
+bn
+bD
+bD
+bD
+ac
+aG
+aX
+aJ
+bi
+bi
+bi
+bw
+an
+aG
+bn
+bD
+bD
+bD
+ac
+az
+"}
+(22,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aZ
+ai
+aJ
+bi
+bw
+ai
+az
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(23,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aZ
+ai
+bo
+ai
+az
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(24,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bf
+bi
+bf
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(25,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aa
+ai
+bo
+ai
+bk
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(26,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aX
+bN
+bi
+ay
+an
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(27,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bT
+bi
+bi
+bi
+bT
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(28,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bT
+bi
+bi
+bi
+bT
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(29,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bf
+bi
+bi
+bi
+bf
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(30,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bf
+aE
+bi
+bi
+bf
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(31,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bf
+bi
+bi
+bi
+bf
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(32,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bT
+bi
+bi
+bi
+bT
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(33,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bT
+bi
+bi
+bH
+bT
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(34,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aX
+aJ
+bi
+bw
+an
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(35,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aZ
+bK
+bo
+bK
+az
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(36,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bE
+bE
+bE
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(37,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bE
+aG
+bE
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(38,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bE
+aG
+bE
+bE
+bE
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(39,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aH
+bz
+br
+bz
+aN
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(40,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bs
+ad
+bu
+bJ
+aq
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(41,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bq
+bu
+bu
+bu
+bq
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(42,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bq
+bu
+bu
+bu
+bq
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(43,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aj
+bu
+bu
+bu
+aj
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(44,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aj
+bu
+bu
+bu
+aj
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(45,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aj
+bu
+bu
+by
+aj
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(46,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bq
+bu
+bu
+bu
+bq
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(47,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bq
+bu
+bu
+bu
+bq
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(48,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+bs
+aK
+bu
+bx
+aq
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}
+(49,1,1) = {"
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aM
+aw
+br
+aw
+aT
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+"}

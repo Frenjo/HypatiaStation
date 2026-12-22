@@ -1,55 +1,4 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"ab" = (
-/turf/open/floor/airless{
-	icon_state = "derelict11"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
-"ac" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"ad" = (
-/obj/machinery/door/airlock/engineering{
-	name = "Starboard Solar Access";
-	req_access = list(10)
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"ae" = (
-/obj/item/stack/medical/bruise_pack,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"ah" = (
-/obj/machinery/door/airlock/command{
-	name = "AI Upload";
-	req_access = list(16)
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"ai" = (
-/obj/structure/sign/electricshock,
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/singularity_engine)
-"aj" = (
-/obj/item/shard,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
 "am" = (
 /obj/machinery/embedded_controller/radio/airlock/docking_port{
 	id_tag = "engineeringshuttle_outpost_airlock";
@@ -74,75 +23,13 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"au" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"az" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/item/wirecutters,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"aA" = (
-/obj/item/shard,
-/obj/structure/grille/broken,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/medical)
-"aI" = (
-/obj/structure/grille,
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"aM" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/space,
-/area/space)
 "aR" = (
 /turf/closed/rock,
 /area/external/abandoned/bananium_shuttle)
-"aU" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/hallway/primary)
-"bc" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/space,
-/area/space)
 "br" = (
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation)
-"bw" = (
-/obj/structure/table,
-/obj/item/paper/crumpled,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
 "by" = (
 /obj/machinery/atmospherics/trinary/filter{
 	dir = 1;
@@ -158,43 +45,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"bC" = (
-/obj/structure/window/reinforced,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/space)
-"bE" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
-/obj/item/clothing/head/helmet/space/syndicate,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"bI" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"bP" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"bW" = (
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/medical/chapel)
 "bY" = (
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers,
 /obj/machinery/meter,
@@ -203,67 +53,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"cb" = (
-/turf/closed/wall/steel,
-/area/external/abandoned/derelict/medical)
-"cg" = (
-/obj/structure/closet/emergency,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"ch" = (
-/obj/structure/table,
-/obj/item/stack/cable_coil{
-	pixel_x = 3;
-	pixel_y = -7
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"cj" = (
-/turf/open/floor/airless{
-	icon_state = "derelict6"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
-"cl" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"cm" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"cn" = (
-/obj/structure/rack,
-/obj/item/melee/classic_baton,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"cq" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/medical)
-"cw" = (
-/obj/structure/closet/wardrobe/mixed,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"cx" = (
-/obj/structure/cable/yellow,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"cC" = (
-/obj/item/stack/cable_coil/cut,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
 "cG" = (
 /obj/effect/decal/floor/solar_panel,
 /obj/machinery/power/solar,
@@ -275,28 +64,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"cI" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"cV" = (
-/obj/item/stack/rods,
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"cW" = (
-/obj/structure/stool/bed/chair,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"db" = (
-/obj/structure/stool/bed,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
 "dg" = (
 /turf/space,
 /area/shuttle/engineering/outpost)
@@ -306,13 +73,6 @@
 	},
 /turf/closed/wall/steel,
 /area/external/djstation)
-"dk" = (
-/obj/machinery/power/apc/abandoned/apc{
-	name = "abandoned south bump";
-	pixel_y = -24
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/teleporter)
 "dp" = (
 /obj/structure/stool/bed/chair,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -320,40 +80,6 @@
 	icon_state = "bar"
 	},
 /area/external/djstation)
-"dw" = (
-/turf/open/floor/airless{
-	icon_state = "derelict7"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
-"dA" = (
-/obj/structure/table,
-/turf/open/floor/airless,
-/area/space)
-"dC" = (
-/obj/machinery/field_generator,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"dF" = (
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/space)
-"dG" = (
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/solar_control)
-"dI" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/airless,
-/area/space)
-"dX" = (
-/obj/structure/lattice,
-/obj/item/stack/cable_coil/cut,
-/turf/space,
-/area/space)
 "eb" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-4"
@@ -374,10 +100,6 @@
 	},
 /turf/closed/wall/steel,
 /area/external/djstation)
-"eo" = (
-/obj/structure/closet/wardrobe,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
 "es" = (
 /obj/item/shard,
 /obj/structure/stool/bed/chair{
@@ -385,53 +107,9 @@
 	},
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"et" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"ew" = (
-/obj/structure/table,
-/obj/item/stack/cable_coil{
-	pixel_x = 3;
-	pixel_y = -7
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"eB" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"eE" = (
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/teleporter)
-"eJ" = (
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/obj/item/stack/cable_coil/cut,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"eS" = (
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
 "eU" = (
 /turf/open/floor/plating/asteroid/airless,
 /area/external/abandoned/bananium_shuttle)
-"eY" = (
-/obj/structure/sign/securearea,
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/singularity_engine)
 "fa" = (
 /obj/structure/sink{
 	dir = 8;
@@ -448,29 +126,6 @@
 /obj/machinery/meter,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"ff" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"fg" = (
-/obj/machinery/light_frame/small{
-	dir = 1
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/teleporter)
-"fh" = (
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/hallway/primary)
 "fn" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -484,28 +139,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"fs" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"fu" = (
-/obj/structure/stool/bed,
-/turf/open/floor/airless,
-/area/space)
-"fB" = (
-/obj/item/shard,
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"fF" = (
-/obj/structure/table,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
 "fI" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -526,37 +159,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"fL" = (
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/singularity_engine)
-"fO" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"fQ" = (
-/obj/structure/window/reinforced,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"fS" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"fT" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/singularity_engine)
 "ge" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -566,13 +168,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"gi" = (
-/obj/structure/stool,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"gj" = (
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/solar_control)
 "gl" = (
 /obj/machinery/status_display{
 	layer = 4;
@@ -583,232 +178,9 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"gp" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"gx" = (
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "gy" = (
 /turf/closed/wall/shuttle/corner/exterior/white/ne,
 /area/external/abandoned/bananium_shuttle)
-"gK" = (
-/obj/item/stack/rods,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"gM" = (
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/arrival)
-"gN" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/bridge/access)
-"gO" = (
-/obj/structure/window/reinforced,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"gP" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"gQ" = (
-/obj/item/reagent_holder/food/drinks/cans/beer,
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"gV" = (
-/obj/structure/table,
-/obj/item/paper_bin{
-	pixel_x = -3;
-	pixel_y = 7
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"gX" = (
-/obj/structure/window/basic{
-	dir = 4
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"ha" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/bridge/access)
-"hb" = (
-/turf/open/floor/airless{
-	icon_state = "damaged4"
-	},
-/area/external/abandoned/derelict/bridge/ai_upload)
-"hc" = (
-/obj/structure/table,
-/obj/item/cell,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"he" = (
-/turf/closed/wall/steel,
-/area/external/abandoned/derelict/hallway/secondary)
-"hg" = (
-/turf/open/floor/airless{
-	icon_state = "floorscorched1"
-	},
-/area/space)
-"hi" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"hk" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"hl" = (
-/obj/machinery/door/airlock/medical{
-	name = "Morgue";
-	req_access = list(6)
-	},
-/turf/open/floor/tiled/dark,
-/area/external/abandoned/derelict/medical/chapel)
-"hm" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"hn" = (
-/obj/item/shard{
-	icon_state = "small"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"hr" = (
-/obj/structure/cable,
-/obj/machinery/power/apc/abandoned/apc{
-	name = "abandoned south bump";
-	pixel_y = -24
-	},
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"hv" = (
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/bridge)
-"hy" = (
-/obj/machinery/door/window/southright,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"hB" = (
-/obj/item/shard{
-	icon_state = "small"
-	},
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"hF" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"hJ" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"hK" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/turf/open/floor/airless{
-	icon_state = "floorscorched2"
-	},
-/area/external/abandoned/derelict/hallway/primary)
-"hP" = (
-/obj/machinery/power/terminal{
-	dir = 1
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"hQ" = (
-/obj/structure/falsewall/steel,
-/turf/open/floor{
-	icon_state = "bar"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
-"hX" = (
-/turf/closed/wall/steel,
-/area/external/abandoned/derelict/medical/chapel)
-"hY" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/medical)
-"hZ" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
 "if" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -817,32 +189,6 @@
 /obj/machinery/portable_atmospherics/canister/air,
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"ig" = (
-/obj/structure/cable,
-/obj/machinery/power/apc/abandoned/apc{
-	name = "abandoned south bump";
-	pixel_y = -24
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"ik" = (
-/obj/machinery/light_frame/small{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/teleporter)
-"iD" = (
-/obj/machinery/door/window/eastright,
-/turf/open/floor/airless,
-/area/space)
-"iF" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
 "iI" = (
 /obj/machinery/light{
 	dir = 1;
@@ -856,25 +202,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"iJ" = (
-/obj/structure/table,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/effect/decal/floor/chapel/red{
-	dir = 1
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"iL" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/solar_control)
 "iP" = (
 /obj/structure/table,
 /obj/item/radio/intercom{
@@ -885,29 +212,6 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"iS" = (
-/obj/structure/table,
-/obj/item/cell/high,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/teleporter)
-"iZ" = (
-/obj/structure/window/basic{
-	dir = 4
-	},
-/turf/space,
-/area/space)
-"ja" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
 "jc" = (
 /turf/closed/wall/shuttle/corner/exterior/white/sw,
 /area/external/abandoned/bananium_shuttle)
@@ -925,55 +229,17 @@
 	},
 /turf/open/floor/tiled/freezer,
 /area/external/djstation)
-"jk" = (
-/obj/machinery/teleporter/hub,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/teleporter)
-"jm" = (
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/effect/decal/floor/chapel/red{
-	dir = 1
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
 "ju" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"jv" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"jx" = (
-/obj/item/stack/cable_coil/cut,
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"jA" = (
-/obj/structure/table,
-/obj/machinery/light/small,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
 "jD" = (
 /obj/structure/table,
 /obj/item/flashlight/lamp,
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"jH" = (
-/obj/structure/table,
-/obj/item/health_analyser,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"jK" = (
-/obj/structure/grille,
-/turf/space,
-/area/space)
 "jQ" = (
 /obj/structure/closet/crate,
 /obj/item/ore/bananium,
@@ -982,19 +248,6 @@
 /obj/item/ore/bananium,
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"jR" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/bridge/access)
-"jW" = (
-/turf/open/floor/airless{
-	icon_state = "floorscorched2"
-	},
-/area/external/abandoned/derelict/hallway/primary)
 "kb" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -1004,101 +257,9 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"kf" = (
-/obj/structure/grille,
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"kg" = (
-/obj/structure/closet/coffin,
-/turf/open/floor/tiled/dark,
-/area/external/abandoned/derelict/medical/chapel)
-"kk" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/machinery/door/window/southleft,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"kl" = (
-/obj/item/toolbox/electrical{
-	pixel_x = 1;
-	pixel_y = -1
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
 "ko" = (
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"kp" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"kq" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"kr" = (
-/obj/item/stack/medical/ointment,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"kJ" = (
-/turf/closed/wall/steel,
-/area/external/abandoned/derelict/singularity_engine)
-"kK" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"kL" = (
-/obj/item/shard,
-/turf/space,
-/area/space)
-"kM" = (
-/obj/effect/decal/floor/chapel/red{
-	dir = 4
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"la" = (
-/obj/effect/decal/floor/solar_panel,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"lb" = (
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"lc" = (
-/obj/machinery/door/window/westleft,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/medical/chapel)
-"ld" = (
-/obj/machinery/light{
-	dir = 1;
-	on = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/medical)
 "le" = (
 /obj/structure/closet,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1106,56 +267,10 @@
 	},
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"lf" = (
-/obj/machinery/power/smes,
-/obj/structure/cable{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"li" = (
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/space)
-"lj" = (
-/turf/open/floor/airless{
-	icon_state = "derelict9"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
-"lk" = (
-/obj/structure/grille,
-/obj/item/shard,
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"lp" = (
-/obj/item/grenade/emp,
-/obj/structure/table,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"lA" = (
-/turf/closed/wall/steel,
-/area/external/abandoned/derelict/bridge)
 "lB" = (
 /obj/structure/grille,
 /turf/open/floor/plating/metal/airless,
 /area/space)
-"lN" = (
-/obj/item/shard{
-	icon_state = "small"
-	},
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
 "lS" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -1164,16 +279,6 @@
 	icon_state = "bar"
 	},
 /area/external/djstation)
-"lY" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"lZ" = (
-/obj/machinery/portable_atmospherics/pump,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
 "mi" = (
 /obj/machinery/atmospherics/pipe/simple/visible/supply{
 	dir = 4
@@ -1182,74 +287,6 @@
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"ml" = (
-/obj/machinery/door/window/northright,
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/medical/chapel)
-"mq" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"mv" = (
-/obj/machinery/power/smes,
-/obj/structure/cable{
-	d2 = 4;
-	icon_state = "0-4"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"mw" = (
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"mz" = (
-/obj/machinery/door/airlock/maintenance{
-	name = "Tech Storage";
-	req_access = list(23)
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"mK" = (
-/obj/structure/table,
-/obj/structure/window/basic,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"mN" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/medical)
-"mV" = (
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"mY" = (
-/obj/structure/window/basic,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"na" = (
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
 "nd" = (
 /obj/structure/extinguisher_cabinet{
 	dir = 8;
@@ -1257,26 +294,6 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"ne" = (
-/obj/structure/girder,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"nf" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"ng" = (
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/bridge/access)
-"nh" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 5
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/arrival)
 "nl" = (
 /obj/machinery/light_switch{
 	pixel_y = 28
@@ -1291,67 +308,6 @@
 	},
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"nr" = (
-/obj/structure/window/reinforced{
-	dir = 5
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"ns" = (
-/obj/structure/closet/wardrobe/genetics,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"nI" = (
-/obj/item/stack/medical/ointment,
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/medical)
-"nM" = (
-/obj/machinery/sleep_console,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"nO" = (
-/obj/item/clothing/head/helmet/swat,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"nQ" = (
-/obj/item/stack/rods,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"nV" = (
-/obj/structure/stool/bed/chair{
-	dir = 8
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"nW" = (
-/obj/structure/table,
-/obj/item/aicard,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"nZ" = (
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"of" = (
-/obj/structure/window/basic{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"ok" = (
-/obj/machinery/power/terminal{
-	dir = 1
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
 "oB" = (
 /obj/machinery/atmospherics/unary/portables_connector,
 /obj/machinery/portable_atmospherics/canister/air,
@@ -1363,57 +319,12 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"oF" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/turf/open/floor/airless,
-/area/space)
-"oM" = (
-/turf/closed/wall/steel,
-/area/external/abandoned/derelict/solar_control)
-"oQ" = (
-/obj/structure/grille,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"pe" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"pg" = (
-/obj/machinery/door/window/eastleft,
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"pi" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 5
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
 "pn" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"pt" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/airless{
-	icon_state = "derelict16"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
 "pv" = (
 /obj/structure/rack,
 /obj/item/clothing/suit/space/syndicate,
@@ -1421,29 +332,12 @@
 /obj/item/clothing/mask/breath,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"py" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
 "pz" = (
 /obj/structure/computerframe{
 	anchored = TRUE
 	},
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"pF" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
 "pH" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -1453,31 +347,6 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"pJ" = (
-/obj/machinery/door/airlock/security{
-	name = "Security";
-	req_access = list(1)
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"pL" = (
-/turf/open/floor/airless{
-	icon_state = "floorscorched2"
-	},
-/area/space)
-"pP" = (
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"pS" = (
-/turf/open/floor/airless{
-	icon_state = "damaged4"
-	},
-/area/external/abandoned/derelict/hallway/primary)
 "pW" = (
 /obj/machinery/vending/snack,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1496,14 +365,6 @@
 	icon_state = "bar"
 	},
 /area/external/djstation)
-"qa" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
 "qc" = (
 /obj/structure/stool/bed/chair{
 	dir = 1
@@ -1512,37 +373,6 @@
 	icon_state = "bar"
 	},
 /area/external/djstation)
-"qd" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"qe" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"qh" = (
-/turf/open/floor/airless{
-	icon_state = "derelict13"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
-"qn" = (
-/obj/machinery/computer/security,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"qp" = (
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
 "qu" = (
 /obj/structure/sign/securearea{
 	desc = "A warning sign which reads 'EXTERNAL AIRLOCK'";
@@ -1556,10 +386,6 @@
 /obj/machinery/autolathe,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"qD" = (
-/obj/structure/stool/bed/chair,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
 "qF" = (
 /obj/item/pickaxe,
 /turf/open/floor/airless,
@@ -1591,82 +417,6 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"qT" = (
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/teleporter)
-"qV" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"qX" = (
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/obj/structure/cable,
-/obj/machinery/power/monitor,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"rc" = (
-/obj/structure/window/reinforced,
-/turf/open/floor/airless{
-	icon_state = "damaged4"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"rf" = (
-/obj/structure/window/basic{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"ro" = (
-/obj/item/clothing/suit/space/syndicate,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"rq" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"rw" = (
-/obj/structure/rack,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"rx" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged4"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"rD" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"rF" = (
-/obj/item/medbot_assembly,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
 "rG" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -1676,22 +426,6 @@
 	},
 /turf/closed/wall/steel,
 /area/external/djstation)
-"rI" = (
-/obj/structure/stool/bed/chair{
-	dir = 1
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"rN" = (
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/medical)
-"rO" = (
-/obj/machinery/teleporter/station,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/teleporter)
-"rQ" = (
-/turf/open/floor/airless,
-/area/space)
 "rV" = (
 /obj/structure/shuttle/engine/propulsion{
 	dir = 8;
@@ -1699,9 +433,6 @@
 	},
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/external/abandoned/bananium_shuttle)
-"rW" = (
-/turf/open/floor/plating/metal/airless,
-/area/space)
 "se" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -1711,61 +442,9 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"sg" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"sh" = (
-/obj/structure/table,
-/obj/item/reagent_holder/food/drinks/cans/beer,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"sl" = (
-/obj/machinery/door/poddoor{
-	id = "derelict_gun";
-	name = "Derelict Mass Driver"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/medical/chapel)
-"sq" = (
-/turf/open/floor/airless{
-	icon_state = "derelict1"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
 "sv" = (
 /turf/closed/wall/shuttle/corner/exterior/white/se,
 /area/external/abandoned/bananium_shuttle)
-"sG" = (
-/obj/structure/table,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/effect/decal/floor/chapel/red{
-	dir = 1
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"sJ" = (
-/obj/structure/lattice,
-/obj/structure/grille,
-/turf/space,
-/area/space)
-"sN" = (
-/obj/structure/window/reinforced,
-/obj/effect/decal/floor/chapel/red{
-	dir = 1
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"sO" = (
-/obj/item/pen,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
 "sQ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /obj/machinery/access_button{
@@ -1785,49 +464,6 @@
 /obj/structure/disposaloutlet,
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation)
-"sU" = (
-/turf/open/floor/airless{
-	icon_state = "derelict4"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
-"ta" = (
-/obj/structure/lattice,
-/obj/structure/window/basic{
-	dir = 1
-	},
-/turf/space,
-/area/space)
-"tc" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/space)
-"td" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/tiled/dark,
-/area/external/abandoned/derelict/medical/chapel)
-"tf" = (
-/obj/machinery/door/airlock/external{
-	name = "External Engineering"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/solar_control)
-"th" = (
-/obj/machinery/door/airlock/security{
-	name = "Gas Storage";
-	req_access = list(3)
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"ti" = (
-/obj/item/stack/rods,
-/turf/space,
-/area/space)
 "tk" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
@@ -1836,56 +472,6 @@
 	icon_state = "bar"
 	},
 /area/external/djstation)
-"tv" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/bridge/access)
-"ty" = (
-/obj/structure/window/basic{
-	dir = 1
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/arrival)
-"tA" = (
-/obj/structure/window/basic{
-	dir = 5
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"tD" = (
-/obj/structure/window/reinforced,
-/turf/open/floor/airless,
-/area/space)
-"ug" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"uk" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"uu" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
 "uL" = (
 /obj/machinery/power/solar_control{
 	name = "dj station solar control";
@@ -1903,65 +489,12 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"uN" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
 "uP" = (
 /obj/structure/shuttle/engine/propulsion{
 	dir = 8
 	},
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/external/abandoned/bananium_shuttle)
-"uS" = (
-/turf/open/floor/tiled/dark,
-/area/external/abandoned/derelict/medical/chapel)
-"uT" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"uX" = (
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"uY" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"uZ" = (
-/obj/item/stack/rods,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"va" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"vi" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
 "vr" = (
 /obj/structure/lattice,
 /turf/space,
@@ -1970,33 +503,10 @@
 /obj/structure/stool/bed/chair/office/light,
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"vA" = (
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/hallway/primary)
-"vC" = (
-/obj/machinery/vending/sovietsoda,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"vG" = (
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/hallway/secondary)
-"vI" = (
-/turf/closed/wall/reinforced,
-/area/space)
 "vM" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"vS" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/singularity_engine)
 "wa" = (
 /obj/structure/rack,
 /obj/item/toolbox/mechanical{
@@ -2012,41 +522,6 @@
 	},
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"wm" = (
-/obj/machinery/light/small,
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/hallway/primary)
-"ws" = (
-/obj/item/stack/cable_coil/cut,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"wF" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"wK" = (
-/obj/structure/window/basic,
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"wN" = (
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/effect/decal/floor/chapel/red{
-	dir = 4
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
 "wZ" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk,
@@ -2054,54 +529,6 @@
 	icon_state = "bar"
 	},
 /area/external/djstation)
-"xg" = (
-/obj/machinery/door/airlock/external{
-	name = "Escape Airlock"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"xj" = (
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"xm" = (
-/obj/structure/table,
-/obj/item/paicard,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"xu" = (
-/obj/structure/cable,
-/obj/machinery/power/apc/abandoned/apc{
-	name = "abandoned south bump";
-	pixel_y = -24
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"xv" = (
-/turf/closed/wall/steel,
-/area/external/abandoned/derelict/arrival)
-"xz" = (
-/obj/structure/cable,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"xB" = (
-/obj/structure/girder,
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/arrival)
-"xH" = (
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"xM" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "xO" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -2111,233 +538,17 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"xP" = (
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/space,
-/area/space)
-"xQ" = (
-/obj/structure/window/reinforced,
-/obj/effect/decal/floor/chapel/red{
-	dir = 4
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"xS" = (
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/obj/structure/cable,
-/obj/machinery/power/apc/abandoned/apc{
-	dir = 8;
-	name = "abandoned west bump";
-	pixel_x = -24
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"xU" = (
-/obj/effect/decal/floor/chapel/red{
-	dir = 1
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"xV" = (
-/obj/item/cigbutt,
-/turf/space,
-/area/space)
-"xX" = (
-/obj/structure/lattice,
-/obj/structure/lattice,
-/obj/structure/window/basic{
-	dir = 1
-	},
-/turf/space,
-/area/space)
-"xZ" = (
-/obj/machinery/light{
-	dir = 1;
-	on = 1
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"yb" = (
-/obj/item/cigbutt,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"yd" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"yg" = (
-/obj/item/stack/cable_coil/cut,
-/turf/open/floor/airless{
-	icon_state = "damaged4"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"yh" = (
-/obj/machinery/power/apc/abandoned/apc{
-	name = "abandoned south bump";
-	pixel_y = -24
-	},
-/obj/structure/cable{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"yi" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/bridge/access)
-"yj" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"yn" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/medical/chapel)
 "yw" = (
 /obj/structure/closet/emergency,
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"yA" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"yM" = (
-/obj/item/ore/slag,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"yQ" = (
-/obj/structure/window/basic{
-	dir = 1
-	},
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/airless,
-/area/space)
-"yS" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"yW" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced,
-/turf/space,
-/area/space)
-"zf" = (
-/obj/structure/cable/yellow,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"zg" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"zi" = (
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/space)
-"zk" = (
-/obj/machinery/door/window/northright,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
 "zm" = (
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"zn" = (
-/turf/open/floor/airless{
-	icon_state = "floorscorched2"
-	},
-/area/external/abandoned/derelict/arrival)
-"zs" = (
-/obj/machinery/door/firedoor/border_only{
-	icon = 'icons/obj/doors/emergency/fire2.dmi';
-	name = "Firelock West"
-	},
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"zt" = (
-/obj/machinery/power/emitter{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"zI" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"zQ" = (
-/obj/structure/table,
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"zR" = (
-/obj/structure/computerframe,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
 "zS" = (
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"zY" = (
-/obj/structure/window/basic,
-/turf/space,
-/area/space)
-"Ah" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
 "Ai" = (
 /obj/structure/cable{
 	d2 = 2;
@@ -2349,32 +560,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"Al" = (
-/obj/machinery/power/solar_control{
-	id = "derelictsolar";
-	name = "primary solar control"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"Aq" = (
-/obj/item/stack/cable_coil/cut,
-/turf/open/floor/airless{
-	icon_state = "damaged5"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"Ar" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"Az" = (
-/obj/machinery/computer/teleporter,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/teleporter)
 "AC" = (
 /obj/machinery/computer/shuttle_control/engineering,
 /turf/open/floor/tiled/cafeteria,
@@ -2385,54 +570,15 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"AP" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"AQ" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"AU" = (
-/turf/open/floor/airless{
-	icon_state = "damaged5"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"Bb" = (
-/obj/structure/rack,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
 "Bc" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"Bd" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"Be" = (
-/obj/structure/noticeboard{
-	pixel_y = 28
-	},
-/turf/closed/wall/steel,
-/area/external/abandoned/derelict/singularity_engine)
 "Bf" = (
 /turf/space,
 /area/space)
-"Bi" = (
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/medical)
 "Bj" = (
 /obj/structure/table,
 /obj/item/paper/djstation{
@@ -2440,15 +586,6 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"Bn" = (
-/obj/machinery/door/airlock/glass,
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
 "Bo" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
@@ -2458,66 +595,10 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"Bq" = (
-/obj/structure/grille,
-/obj/machinery/door/window/southleft{
-	name = "Captain's Quarters";
-	req_access = list(20)
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/bridge)
-"Bu" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"Bw" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/hallway/primary)
-"Bx" = (
-/obj/machinery/door/window/southright,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
 "BI" = (
 /obj/machinery/sleeper,
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"BK" = (
-/obj/item/clothing/suit/space/syndicate,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"BL" = (
-/obj/machinery/power/apc/abandoned/apc{
-	dir = 4;
-	name = "abandoned east bump";
-	pixel_x = 24
-	},
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/medical/chapel)
-"BO" = (
-/obj/effect/window_spawner/reinforced,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "BS" = (
 /obj/machinery/door/firedoor/border_only{
 	dir = 2;
@@ -2532,24 +613,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"BT" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"Ca" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
 "Cj" = (
 /obj/machinery/light_switch{
 	pixel_y = 28
@@ -2562,120 +625,21 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"Cm" = (
-/obj/structure/window/basic{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"Co" = (
-/obj/structure/table,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"Cv" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/machinery/door/firedoor/border_only,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"CC" = (
-/obj/item/stack/cable_coil/cut,
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"CK" = (
-/obj/machinery/light/small,
-/turf/open/floor/tiled/dark,
-/area/external/abandoned/derelict/medical/chapel)
-"CV" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/hallway/primary)
-"CW" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "CY" = (
 /obj/item/shard{
 	icon_state = "small"
 	},
 /turf/open/floor/plating/asteroid/airless,
 /area/external/abandoned/bananium_shuttle)
-"Da" = (
-/obj/structure/window/basic{
-	dir = 5
-	},
-/turf/space,
-/area/space)
-"De" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"Df" = (
-/obj/structure/window/basic{
-	dir = 8
-	},
-/obj/structure/window/basic,
-/turf/space,
-/area/space)
 "Di" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"Do" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"Dq" = (
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/arrival)
 "Dw" = (
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"Dy" = (
-/obj/machinery/door/airlock/external{
-	name = "External Engineering"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"DA" = (
-/obj/item/stack/rods,
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "DC" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -2685,91 +649,12 @@
 "DD" = (
 /turf/open/floor/plating/asteroid/airless,
 /area/space)
-"DE" = (
-/turf/open/floor/airless{
-	icon_state = "derelict12"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
-"DG" = (
-/obj/machinery/sleeper,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"DI" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/solar_control)
-"DL" = (
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged5"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"DS" = (
-/obj/structure/table,
-/obj/structure/cable,
-/obj/machinery/power/apc/abandoned/apc{
-	name = "abandoned south bump";
-	pixel_y = -24
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"DU" = (
-/obj/structure/table,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"Ec" = (
-/obj/item/toolbox/syndicate,
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"Ee" = (
-/obj/machinery/door/airlock/external{
-	name = "Air Bridge Access"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/solar_control)
 "Ef" = (
 /obj/structure/stool/bed/chair{
 	dir = 4
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"El" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"Eu" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
 "Ex" = (
 /obj/structure/shuttle/engine/propulsion{
 	dir = 8;
@@ -2777,48 +662,6 @@
 	},
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/external/abandoned/bananium_shuttle)
-"EA" = (
-/obj/machinery/light/small,
-/obj/effect/decal/floor/chapel/red{
-	dir = 4
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"EB" = (
-/obj/item/table_parts/reinforced,
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"EC" = (
-/obj/machinery/power/solar_control{
-	id = "derelictsolar";
-	name = "primary solar control"
-	},
-/obj/structure/cable/yellow,
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"EI" = (
-/obj/machinery/door/airlock/engineering{
-	name = "Engineering Access";
-	req_access = list(10)
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"EJ" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"EK" = (
-/turf/open/floor/airless{
-	icon_state = "floorscorched1"
-	},
-/area/external/abandoned/derelict/hallway/primary)
 "ER" = (
 /obj/machinery/door/unpowered/shuttle,
 /turf/open/floor/airless,
@@ -2836,21 +679,6 @@
 /obj/item/box/lights/mixed,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"EW" = (
-/obj/structure/stool/bed/chair{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"Fa" = (
-/obj/item/stack/medical/bruise_pack,
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/medical)
 "Fb" = (
 /obj/structure/cable{
 	d2 = 2;
@@ -2870,43 +698,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"Fm" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/arrival)
-"Fo" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"Fp" = (
-/obj/item/toolbox/syndicate,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"Fr" = (
-/obj/structure/stool,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"FE" = (
-/obj/machinery/light/small,
-/turf/open/floor/airless{
-	icon_state = "damaged4"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"FH" = (
-/obj/structure/window/reinforced,
-/turf/open/floor/airless{
-	icon_state = "damaged5"
-	},
-/area/external/abandoned/derelict/singularity_engine)
 "FK" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/supply{
 	dir = 8
@@ -2916,10 +707,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"FN" = (
-/obj/structure/closet/emergency,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "FX" = (
 /obj/machinery/door/airlock/maintenance,
 /obj/machinery/door/firedoor/border_only{
@@ -2929,42 +716,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"FY" = (
-/obj/machinery/door/airlock/maintenance{
-	name = "Aux Storage";
-	req_access = list(23)
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"FZ" = (
-/obj/structure/grille,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"Ge" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/bridge/access)
-"Gg" = (
-/obj/item/shard{
-	icon_state = "small"
-	},
-/turf/space,
-/area/space)
-"Gj" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"Gy" = (
-/turf/open/floor/airless{
-	icon_state = "damaged4"
-	},
-/area/space)
 "GS" = (
 /obj/effect/decal/floor/solar_panel,
 /obj/machinery/power/solar,
@@ -2973,116 +724,9 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"GU" = (
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"GV" = (
-/obj/structure/window/reinforced,
-/obj/item/table_parts/reinforced,
-/obj/item/table_parts/reinforced,
-/turf/open/floor/airless{
-	icon_state = "damaged4"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"Ho" = (
-/obj/structure/lattice,
-/obj/structure/window/basic,
-/turf/space,
-/area/space)
-"Hq" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"Hv" = (
-/obj/structure/table,
-/obj/item/screwdriver,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"Hy" = (
-/obj/structure/table,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"HA" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"HB" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"HD" = (
-/turf/open/floor/airless{
-	icon_state = "derelict3"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
-"HG" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"HK" = (
-/turf/open/floor/airless{
-	icon_state = "damaged5"
-	},
-/area/space)
-"HO" = (
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"HR" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/bridge/access)
-"HT" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"Ig" = (
-/obj/machinery/door/airlock/engineering{
-	name = "Turbine Maintenance";
-	req_access = list(10)
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/solar_control)
 "Ij" = (
 /turf/closed/wall/shuttle/corner/exterior/white/nw,
 /area/external/abandoned/bananium_shuttle)
-"Ik" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "Il" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -3092,56 +736,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"Im" = (
-/obj/machinery/door/airlock/external{
-	name = "Arrival Airlock"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/arrival)
-"Io" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"Iq" = (
-/obj/structure/table,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"Is" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"It" = (
-/obj/structure/computerframe,
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"Iw" = (
-/obj/structure/stool/bed/chair{
-	dir = 8
-	},
-/obj/item/pen,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"Iy" = (
-/turf/open/floor/airless{
-	icon_state = "derelict15"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
 "ID" = (
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
@@ -3166,58 +760,12 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"II" = (
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"IM" = (
-/obj/structure/table,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced,
-/obj/effect/decal/floor/chapel/red{
-	dir = 1
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"IP" = (
-/obj/item/shard,
-/obj/effect/decal/remains/human{
-	desc = "This guy seemed to have died in terrible way! Half his remains are dust.";
-	name = "Syndicate agent remains"
-	},
-/obj/structure/grille/broken,
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"IV" = (
-/turf/closed/wall/steel,
-/area/space)
 "IX" = (
 /obj/structure/cable/yellow{
 	icon_state = "2-4"
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"IY" = (
-/obj/item/reagent_holder/food/drinks/cans/beer,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"Jd" = (
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
 "Jg" = (
 /obj/item/shard{
 	icon_state = "medium"
@@ -3236,47 +784,6 @@
 /obj/item/ore/bananium,
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"Ju" = (
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"Jw" = (
-/obj/structure/table,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/effect/decal/floor/chapel/red{
-	dir = 8
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"Jy" = (
-/obj/structure/girder,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"JA" = (
-/obj/structure/table,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"JE" = (
-/obj/machinery/mass_driver{
-	dir = 8;
-	id = "derelict_gun"
-	},
-/obj/structure/closet/coffin,
-/obj/machinery/door/window/eastleft,
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/medical/chapel)
-"JJ" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
 "JK" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -3293,27 +800,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"JS" = (
-/obj/machinery/door/window/eastright,
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"Ka" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/door/airlock/research{
-	name = "Toxins Research";
-	req_access = list(7)
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
 "Kg" = (
 /obj/machinery/power/terminal,
 /obj/structure/cable/yellow,
@@ -3329,61 +815,6 @@
 	icon_state = "bar"
 	},
 /area/external/djstation)
-"Km" = (
-/obj/structure/table,
-/obj/machinery/computer/pod/old{
-	id = "derelict_gun";
-	name = "ProComp IIe";
-	pixel_y = 7
-	},
-/obj/effect/decal/floor/chapel/red,
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"Kt" = (
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/medical/chapel)
-"Kw" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/solar/aft)
-"KF" = (
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/hallway/primary)
-"KG" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"KH" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"KL" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"KN" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/airless,
-/area/space)
 "KZ" = (
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers,
 /obj/machinery/meter,
@@ -3395,38 +826,6 @@
 	},
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"Lf" = (
-/obj/item/crowbar,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"Lh" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"Li" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"Lm" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"LA" = (
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/arrival)
 "LD" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced,
@@ -3441,191 +840,15 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/abandoned/bananium_shuttle)
-"LI" = (
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/bridge/access)
-"LU" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/door/window/eastright,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"Mc" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/medical)
-"Md" = (
-/obj/item/shard,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"Mf" = (
-/obj/structure/cable,
-/obj/machinery/power/apc/abandoned/apc{
-	name = "abandoned south bump";
-	pixel_y = -24
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"Mt" = (
-/obj/structure/grille/broken,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"Mu" = (
-/obj/structure/girder,
-/obj/structure/window/basic,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/arrival)
-"My" = (
-/obj/effect/random_spawner/grille,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"Mz" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"MB" = (
-/turf/open/floor/airless{
-	icon_state = "derelict2"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
 "MP" = (
 /turf/closed/wall/steel,
 /area/external/djstation)
-"MQ" = (
-/obj/machinery/door/firedoor/border_only,
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
 "MW" = (
 /obj/structure/stool/bed/chair,
 /turf/open/floor{
 	icon_state = "bar"
 	},
 /area/external/djstation)
-"Ne" = (
-/obj/structure/closet/wardrobe/orange,
-/turf/open/floor/airless,
-/area/space)
-"Nm" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"Ns" = (
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"Nt" = (
-/obj/machinery/door/airlock/command{
-	name = "E.V.A.";
-	req_access = list(18)
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"NA" = (
-/obj/structure/girder/reinforced,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"NG" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"NQ" = (
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"Oa" = (
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/teleporter)
-"Oj" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"Om" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"On" = (
-/turf/open/floor/airless{
-	icon_state = "damaged4"
-	},
-/area/external/abandoned/derelict/teleporter)
-"Oq" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/window/reinforced,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"Or" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"Ot" = (
-/obj/structure/window/basic{
-	dir = 1
-	},
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"Oz" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
 "OG" = (
 /obj/structure/table,
 /turf/open/floor/tiled/cafeteria,
@@ -3636,11 +859,6 @@
 	},
 /turf/closed/wall/steel,
 /area/external/djstation)
-"OJ" = (
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/medical)
 "OL" = (
 /obj/structure/disposalpipe/segment,
 /turf/closed/wall/steel,
@@ -3649,13 +867,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/closed/wall/steel,
 /area/external/djstation)
-"OQ" = (
-/obj/machinery/door/airlock/maintenance{
-	name = "Atmospherics Access";
-	req_access = list(24)
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
 "OS" = (
 /obj/structure/closet/crate{
 	icon_state = "crateopen";
@@ -3664,47 +875,6 @@
 /obj/item/ore/bananium,
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"OT" = (
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"OU" = (
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/medical)
-"OW" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
-"OY" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"OZ" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
 "Pk" = (
 /obj/effect/decal/floor/solar_panel,
 /obj/machinery/power/solar,
@@ -3717,58 +887,12 @@
 /obj/item/ore/bananium,
 /turf/open/floor/airless,
 /area/external/abandoned/bananium_shuttle)
-"Pp" = (
-/obj/effect/decal/floor/solar_panel,
-/obj/machinery/power/solar,
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/solar/aft)
-"Pz" = (
-/obj/machinery/door/airlock/external{
-	name = "External Engineering"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/solar_control)
 "PC" = (
 /obj/machinery/shower{
 	dir = 8
 	},
 /turf/open/floor/tiled/freezer,
 /area/external/djstation)
-"PE" = (
-/obj/structure/cable,
-/obj/machinery/power/apc/abandoned/apc{
-	dir = 8;
-	name = "abandoned west bump";
-	pixel_x = -24
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"PH" = (
-/obj/structure/window/basic{
-	dir = 8
-	},
-/turf/space,
-/area/space)
-"PI" = (
-/obj/structure/sign/securearea{
-	name = "ENGINEERING ACCESS"
-	},
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/singularity_engine)
-"PP" = (
-/obj/effect/window_spawner/reinforced,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"PT" = (
-/obj/structure/girder,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
 "PU" = (
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
 	dir = 6
@@ -3777,93 +901,12 @@
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"PV" = (
-/obj/machinery/portable_atmospherics/scrubber,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"Qa" = (
-/obj/structure/grille,
-/turf/space,
-/area/external/abandoned/derelict/singularity_engine)
-"Qd" = (
-/obj/structure/lattice,
-/obj/structure/window/basic{
-	dir = 4
-	},
-/turf/space,
-/area/space)
-"Qg" = (
-/obj/item/stack/rods,
-/turf/open/floor/circuit_grid/blue/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"Qn" = (
-/obj/item/box/lights/mixed,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"Qt" = (
-/obj/structure/window/reinforced,
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"Qv" = (
-/obj/item/stack/cable_coil/cut,
-/turf/space,
-/area/space)
-"Qw" = (
-/obj/structure/table,
-/obj/item/rack_parts,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
 "QP" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-4"
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"QU" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/hallway/primary)
-"QX" = (
-/obj/item/paper{
-	desc = "";
-	info = "The Syndicate have cunningly disguised a Syndicate Uplink as your PDA. Simply enter the code \"678 Bravo\" into the ringtone select to unlock its hidden features. <br><br><b>Objective #1</b>. Kill the God damn AI in a fire blast that it rocks the station. <b>Success!</b>  <br><b>Objective #2</b>. Escape alive. <b>Failed.</b>";
-	name = "Mission Objectives"
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/bridge/ai_upload)
-"QY" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"QZ" = (
-/obj/structure/window/reinforced,
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"Ra" = (
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
 "Rh" = (
 /obj/structure/table,
 /obj/machinery/microwave{
@@ -3881,12 +924,6 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"Rq" = (
-/obj/effect/decal/floor/chapel/red{
-	dir = 8
-	},
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
 "Rw" = (
 /obj/machinery/light,
 /turf/open/floor/tiled/cafeteria,
@@ -3896,28 +933,6 @@
 /obj/machinery/portable_atmospherics/canister,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"RK" = (
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/space,
-/area/space)
-"RO" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"RP" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
 "RW" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/open/floor/tiled/cafeteria,
@@ -3931,11 +946,6 @@
 	},
 /turf/closed/wall/steel,
 /area/external/djstation)
-"Se" = (
-/turf/open/floor/airless{
-	icon_state = "derelict8"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
 "Sf" = (
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
 	dir = 4
@@ -3944,29 +954,6 @@
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"Sg" = (
-/obj/machinery/power/apc/abandoned/apc{
-	dir = 1;
-	name = "abandoned north bump";
-	pixel_y = 24
-	},
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/obj/structure/cable{
-	d2 = 4;
-	icon_state = "0-4"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"Sh" = (
-/obj/structure/closet/l3/general,
-/turf/open/floor/airless{
-	icon_state = "white"
-	},
-/area/external/abandoned/derelict/medical)
 "Sr" = (
 /obj/machinery/door/firedoor/border_only{
 	dir = 2;
@@ -3978,11 +965,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"Ss" = (
-/turf/open/floor/airless{
-	icon_state = "damaged4"
-	},
-/area/external/abandoned/derelict/singularity_engine)
 "St" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-8"
@@ -4025,30 +1007,12 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"SF" = (
-/obj/structure/table,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
 "SH" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/supply{
 	dir = 4
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"SI" = (
-/obj/item/disk/cloning_data/demo,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"SR" = (
-/obj/structure/window/reinforced,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"SS" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "Tj" = (
 /obj/structure/table,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -4058,17 +1022,6 @@
 	icon_state = "bar"
 	},
 /area/external/djstation)
-"Tt" = (
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"Tz" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "TB" = (
 /obj/structure/table,
 /obj/item/paper_bin{
@@ -4078,76 +1031,12 @@
 /obj/item/pen,
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"TC" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
 "TF" = (
 /obj/effect/decal/floor/solar_panel,
 /obj/machinery/power/solar,
 /obj/structure/cable/yellow,
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"TH" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"TJ" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"TM" = (
-/turf/open/floor/airless{
-	icon_state = "floorgrime"
-	},
-/area/external/abandoned/derelict/hallway/primary)
-"TW" = (
-/obj/structure/morgue,
-/turf/open/floor/tiled/dark,
-/area/external/abandoned/derelict/medical/chapel)
-"Ue" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/door/airlock/research{
-	name = "Toxins Research";
-	req_access = list(7)
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/arrival)
-"Uf" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"Ui" = (
-/turf/open/floor/circuit_grid/blue/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"Uj" = (
-/turf/open/floor/airless{
-	icon_state = "derelict14"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
 "Um" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1379;
@@ -4158,43 +1047,6 @@
 /obj/effect/mapping_helper/airlock/lock,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"Un" = (
-/obj/machinery/door/airlock/glass{
-	name = "Med-Sci";
-	req_access = list(9)
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/medical)
-"Up" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"Uq" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"Ur" = (
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"Us" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"Uu" = (
-/obj/structure/grille,
-/obj/structure/window/basic{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/airless,
-/area/space)
 "Uz" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -4202,66 +1054,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"UB" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 5
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/solar_control)
-"UC" = (
-/obj/structure/window/reinforced,
-/turf/open/floor/plating/metal/airless,
-/area/space)
-"UF" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"UI" = (
-/obj/structure/table,
-/obj/item/cell,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"UJ" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"UL" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/arrival)
-"UN" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"UW" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced,
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/solar_control)
 "UX" = (
 /obj/machinery/light/small,
 /turf/open/floor/linoleum,
@@ -4274,47 +1066,11 @@
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"Vb" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"Vf" = (
-/obj/structure/window/basic{
-	dir = 4
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "Vn" = (
 /turf/closed/wall/shuttle{
 	icon_state = "swall12"
 	},
 /area/external/abandoned/bananium_shuttle)
-"Vs" = (
-/obj/item/stack/cable_coil/cut,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"Vw" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
 "VE" = (
 /obj/structure/shuttle/engine/heater{
 	dir = 4
@@ -4324,19 +1080,6 @@
 	},
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/external/abandoned/bananium_shuttle)
-"VL" = (
-/obj/structure/window/basic{
-	dir = 1
-	},
-/turf/space,
-/area/space)
-"VT" = (
-/obj/structure/window/reinforced,
-/obj/machinery/portable_atmospherics/canister/toxins,
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/singularity_engine)
 "VU" = (
 /obj/machinery/door/airlock{
 	name = "Restroom"
@@ -4363,62 +1106,6 @@
 /obj/machinery/space_heater,
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"VZ" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"Wb" = (
-/obj/machinery/door/window/northright,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"Wi" = (
-/obj/structure/table,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge)
-"Wl" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"Wn" = (
-/obj/item/screwdriver,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"Ws" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"Wu" = (
-/obj/effect/decal/remains/human{
-	desc = "This guy seemed to have died in terrible way! Half his remains are dust.";
-	name = "Syndicate agent remains"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"Wy" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/solar_control)
 "WH" = (
 /obj/machinery/door/firedoor/border_only{
 	dir = 2;
@@ -4436,61 +1123,6 @@
 	},
 /turf/open/floor/linoleum,
 /area/external/djstation)
-"WU" = (
-/obj/structure/table,
-/obj/item/cell/high,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/access)
-"WW" = (
-/obj/machinery/light/small,
-/obj/machinery/door/window/eastright,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"WZ" = (
-/turf/open/floor/airless{
-	icon_state = "damaged5"
-	},
-/area/external/abandoned/derelict/hallway/primary)
-"Xb" = (
-/turf/closed/wall/reinforced,
-/area/external/abandoned/derelict/bridge)
-"Xk" = (
-/obj/machinery/door/window/westleft,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/arrival)
-"Xm" = (
-/turf/open/floor/airless{
-	icon_state = "derelict5"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
-"Xn" = (
-/obj/item/shard,
-/turf/open/floor/airless{
-	icon_state = "damaged5"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"Xo" = (
-/obj/machinery/door/airlock/engineering{
-	name = "Engineering Access";
-	req_access = list(10)
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged5"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"Xr" = (
-/obj/structure/girder,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"Xu" = (
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
 "Xw" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -4506,145 +1138,9 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"Xx" = (
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"Xy" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"XA" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"XG" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"XL" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/window/reinforced,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
 "XM" = (
 /turf/closed/rock,
 /area/space)
-"XO" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"XQ" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/machinery/door/window/northright,
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"XV" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/open/floor/airless,
-/area/space)
-"Yd" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"Ye" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/bridge/access)
-"Yg" = (
-/obj/item/paper{
-	info = "<b>Objective #1</b>: Destroy the station with a nuclear device.";
-	name = "Objectives of a Nuclear Operative"
-	},
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"Yh" = (
-/obj/machinery/door/window/eastleft{
-	name = "Heads of Staff";
-	req_access = list(19)
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/bridge/access)
-"Yk" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/tiled/grey,
-/area/external/abandoned/derelict/solar_control)
-"Ym" = (
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"Yn" = (
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"Yx" = (
-/obj/structure/lattice,
-/turf/space,
-/area/external/abandoned/derelict/hallway/secondary)
 "Yz" = (
 /obj/machinery/door/airlock/glass{
 	name = "Cabin"
@@ -4656,19 +1152,6 @@
 	},
 /turf/open/floor/tiled/cafeteria,
 /area/external/djstation)
-"YC" = (
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/teleporter)
-"YD" = (
-/obj/structure/grille,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"YF" = (
-/obj/machinery/light/small,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
 "YG" = (
 /obj/effect/decal/floor/solar_panel,
 /obj/machinery/power/solar,
@@ -4678,55 +1161,6 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/plating/metal/airless,
 /area/external/djstation/solars)
-"YH" = (
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/aft)
-"YI" = (
-/obj/item/assembly/prox_sensor{
-	pixel_x = -8;
-	pixel_y = 4
-	},
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/hallway/primary)
-"YN" = (
-/obj/structure/table,
-/turf/open/floor/airless{
-	icon_state = "damaged2"
-	},
-/area/external/abandoned/derelict/singularity_engine)
-"YR" = (
-/obj/structure/grille,
-/obj/structure/window/basic{
-	dir = 1
-	},
-/turf/space,
-/area/space)
-"YS" = (
-/obj/machinery/door/morgue{
-	dir = 2;
-	name = "coffin storage";
-	req_access = list(22)
-	},
-/turf/space,
-/area/external/abandoned/derelict/medical/chapel)
-"YX" = (
-/obj/machinery/door/airlock/external{
-	name = "Escape Airlock"
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/arrival)
-"Za" = (
-/obj/structure/window/reinforced,
-/turf/space,
-/area/space)
-"Zc" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/airless{
-	icon_state = "derelict10"
-	},
-/area/external/abandoned/derelict/hallway/secondary)
 "Zd" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -4735,68 +1169,11 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"Zj" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/solar/starboard)
-"Zn" = (
-/obj/effect/decal/floor/chapel/red,
-/turf/open/floor/tiled/dark_chapel,
-/area/external/abandoned/derelict/medical/chapel)
-"Zp" = (
-/obj/structure/grille,
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/arrival)
-"Zq" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
-"Zr" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/singularity_engine)
-"Zu" = (
-/obj/machinery/door/window/eastright,
-/turf/open/floor/airless,
-/area/external/abandoned/derelict/bridge/ai_upload)
-"Zx" = (
-/turf/open/floor/airless{
-	icon_state = "damaged3"
-	},
-/area/external/abandoned/derelict/arrival)
-"Zz" = (
-/obj/machinery/door/firedoor/border_only{
-	dir = 8;
-	icon = 'icons/obj/doors/emergency/fire2.dmi';
-	name = "Firelock East"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/derelict/hallway/secondary)
 "ZG" = (
 /obj/machinery/door/firedoor/border_only,
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
 /area/external/djstation)
-"ZJ" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/open/floor/plating/metal,
-/area/external/abandoned/derelict/arrival)
-"ZL" = (
-/turf/closed/wall/steel,
-/area/external/abandoned/derelict/bridge/access)
-"ZS" = (
-/turf/closed/wall/steel,
-/area/external/abandoned/derelict/hallway/primary)
 
 (1,1,1) = {"
 Bf
@@ -29887,7 +26264,7 @@ Bf
 Bf
 Bf
 Bf
-vr
+Bf
 Bf
 Bf
 Bf
@@ -30144,8 +26521,8 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -30400,9 +26777,9 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -30657,9 +27034,9 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -30914,14 +27291,14 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-Oa
-Oa
-Oa
-Oa
-Oa
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -31171,15 +27548,15 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-Oa
-Oa
-fg
-eE
-iS
-Oa
-Oa
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -31428,15 +27805,15 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-Oa
-qT
-eE
-eE
-On
-eE
-Oa
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -31685,15 +28062,15 @@ Bf
 Bf
 Bf
 Bf
-vr
-rW
-Oa
-qT
-eE
-Az
-qT
-dk
-Oa
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -31941,16 +28318,16 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-rW
-qT
-eE
-eE
-rO
-eE
-eE
-Oa
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -32198,16 +28575,16 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-rW
-Oa
-YC
-eE
-jk
-eE
-eE
-Oa
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -32453,18 +28830,18 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-rW
-Oa
-eE
-eE
-eE
-eE
-qT
-qT
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -32711,17 +29088,17 @@ Bf
 Bf
 Bf
 Bf
-vr
 Bf
-vr
-vr
-Oa
-qT
-eE
-ik
-YC
-Oa
-qT
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -32967,17 +29344,17 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-vr
-rW
-qT
-Oa
-Oa
-Oa
-Oa
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -33224,15 +29601,15 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-vr
-rW
-vr
-vr
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -33481,13 +29858,13 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-vr
-rW
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -33738,12 +30115,12 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-vr
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -33995,11 +30372,11 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -34253,9 +30630,9 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -34510,12 +30887,12 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-vr
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -34713,9 +31090,6 @@ Bf
 Bf
 Bf
 Bf
-Za
-sl
-xP
 Bf
 Bf
 Bf
@@ -34766,12 +31140,15 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
 Bf
-vr
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -34968,13 +31345,6 @@ Bf
 Bf
 Bf
 Bf
-aM
-aM
-yW
-bW
-bc
-aM
-aM
 Bf
 Bf
 Bf
@@ -35024,11 +31394,18 @@ Bf
 Bf
 Bf
 Bf
-vr
 Bf
 Bf
-vr
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -35219,21 +31596,21 @@ Bf
 Bf
 Bf
 Bf
-hX
-hX
-hX
-hX
-hX
-hX
-sG
-Jw
-IM
-bW
-iJ
-Jw
-sG
-hX
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -35476,21 +31853,21 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-kg
-kg
-hX
-kM
-Zn
-xQ
-bW
-wN
-Zn
-kM
-Km
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -35733,21 +32110,21 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-uS
-kg
-hX
-xU
-Rq
-sN
-bW
-jm
-Rq
-xU
-hX
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -35990,20 +32367,20 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-uS
-uS
-hX
-kM
-Zn
-xQ
-JE
-wN
-Zn
-EA
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -36247,20 +32624,20 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-uS
-CK
-hX
-xU
-Rq
-xU
-Rq
-xU
-Rq
-xU
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -36504,20 +32881,20 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-uS
-uS
-hX
-kM
-Zn
-kM
-Zn
-kM
-Zn
-kM
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -36761,20 +33138,20 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-uS
-uS
-hX
-xU
-Rq
-xU
-Rq
-xU
-Rq
-xU
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -37018,20 +33395,20 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-uS
-uS
-YS
-kM
-Zn
-kM
-Zn
-kM
-Zn
-kM
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -37275,20 +33652,20 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-hX
-hX
-hX
-hX
-hX
-hX
-lc
-hX
-hX
-hX
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -37532,17 +33909,17 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-hX
-uS
-TW
-TW
-uS
-hX
-Kt
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -37789,17 +34166,17 @@ Bf
 Bf
 Bf
 Bf
-hX
-td
-uS
-hX
-uS
-uS
-uS
-uS
-hX
-Kt
-hX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -38046,17 +34423,6 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-hX
-td
-TW
-TW
-uS
-hX
-Kt
-hX
 Bf
 Bf
 Bf
@@ -38065,7 +34431,18 @@ Bf
 Bf
 Bf
 Bf
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -38303,26 +34680,26 @@ Bf
 Bf
 Bf
 Bf
-hX
-kg
-uS
-hX
-uS
-uS
-uS
-uS
-hX
-yn
-hX
-ZS
-ZS
-ZS
-ZS
-ZS
 Bf
 Bf
 Bf
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -38560,26 +34937,26 @@ Bf
 Bf
 Bf
 Bf
-hX
-uS
-uS
-hl
-uS
-TW
-TW
-uS
-hX
-Kt
-hX
-Xx
-Xx
-Xx
-Xx
-Xx
-vr
-vr
 Bf
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -38817,26 +35194,26 @@ Bf
 Bf
 Bf
 Bf
-hX
-kg
-uS
-hX
-uS
-uS
-uS
-uS
-hX
-BL
-ml
-TC
-TC
-Yd
-Xx
-Xx
-Xx
-vr
-vr
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -39074,26 +35451,26 @@ Bf
 Bf
 Bf
 Bf
-hX
-hX
-hX
-hX
-hl
-hX
-hl
-hX
-hX
-hX
-hX
-Xx
-Xx
-OY
-ZS
-ZS
-ZS
-ZS
-Ur
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -39332,26 +35709,26 @@ Bf
 Bf
 Bf
 Bf
-cb
-OT
-ac
-OT
-OT
-OT
-OT
-ac
-DG
-ZS
-Xx
-Xx
-OY
-ZS
-db
-SF
-ZS
-Ur
-vr
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -39589,26 +35966,26 @@ Bf
 Bf
 Bf
 Bf
-mN
-OT
-OT
-OT
-OT
-OT
-OT
-OT
-nM
-ZS
-Xx
-Xx
-OY
-ZS
-AQ
-Xx
-ZS
-Ur
-Ur
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -39846,28 +36223,28 @@ Bf
 Bf
 Bf
 Bf
-mN
-OT
-OT
-OT
-OT
-OT
-OT
-OT
-OT
-ZS
-AQ
-Xx
-OY
-Xx
-Xx
-UI
-ZS
-Ur
-Ur
-Ur
 Bf
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -40103,38 +36480,38 @@ Bf
 Bf
 Bf
 Bf
-mN
-rF
-OT
-OT
-OT
-OT
-OT
-OT
-OT
-ZS
-Xx
-Xx
-OY
-ZS
-ZS
-ZS
-ZS
-Xx
-EK
-Ur
-Bf
-vr
 Bf
 Bf
 Bf
 Bf
 Bf
-vr
 Bf
 Bf
 Bf
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -40350,48 +36727,48 @@ Bf
 Bf
 Bf
 Bf
-vr
-fL
-fL
-fL
-vr
-vr
 Bf
 Bf
 Bf
 Bf
-cb
-OT
-OT
-OT
-OT
-OT
-OT
-Oj
-hr
-ZS
-Xx
-Xx
-OY
-ZS
-db
-SF
-ZS
-EK
-TM
-Ur
-Ur
-vr
 Bf
 Bf
 Bf
 Bf
-vr
 Bf
 Bf
 Bf
 Bf
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -40606,52 +36983,52 @@ Bf
 Bf
 Bf
 Bf
-fL
-fL
-fL
-fL
-fL
-fL
-fL
-vr
-Bf
-Bf
-Bf
-cq
-OU
-ae
-OT
-Iq
-hB
-Do
-OZ
-Do
-ZS
-Xx
-Xx
-OY
-ZS
-AQ
-Xx
-ZS
-Ur
-Xx
-EK
-Ur
-vr
-vr
-vr
-vr
 Bf
 Bf
 Bf
 Bf
-vr
 Bf
-vr
-vr
 Bf
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -40860,55 +37237,55 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-fL
-fL
-YN
-JJ
-EB
-fL
-fL
-vr
-vr
 Bf
 Bf
-aA
-OJ
-OU
-OU
-OT
-OT
-OT
-va
-kr
-ZS
-Xx
-Xx
-OY
-Wb
-Xx
-SF
-ZS
-EK
-WZ
-Xx
-Ur
-Ur
-ZS
-vr
-vr
-vr
-vr
-vr
-vr
-vr
-vr
-IV
-vr
-vr
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -41116,56 +37493,56 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-fL
-fL
-xj
-uX
-AU
-xj
-xj
-fL
-fL
-vr
-Bf
-kL
-rN
-rN
-OJ
-OJ
-OU
-Fa
-yb
-va
-OT
-ZS
-ZS
-ZS
-JS
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-Xx
-ZS
 Bf
 Bf
 Bf
 Bf
-vr
 Bf
 Bf
 Bf
-he
-gx
-gx
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -41367,63 +37744,63 @@ Bf
 Bf
 Bf
 Bf
-vr
 Bf
 Bf
-fL
-fL
-fL
-fL
-fL
-fL
-fL
-fL
-jx
-sg
-fT
-fT
-XG
-fL
-fL
-fL
 Bf
 Bf
-Bi
-rN
-rN
-rN
-OJ
-OU
-OT
-va
-OT
-ZS
-Xx
-nf
-OY
-Xx
-qd
-vC
-Xx
-Xx
-nf
-Xx
-Xx
-Xx
-ZS
-Ur
-Bf
-Ur
-Ur
-vr
-Ur
 Bf
 Bf
-Xr
-Tt
-gx
-Yx
-rW
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -41622,65 +37999,65 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-fL
-fL
-fL
-fL
-fL
-fL
-fL
-fL
-fL
-CC
-ff
-wF
-wF
-iF
-fL
-fL
-fL
-kJ
-eS
-cb
-ld
-rN
-rN
-rN
-nI
-OU
-va
-cb
-ZS
-Xx
-Xx
-OY
-Xx
-qd
-Xx
-Xx
-Fr
-Xx
-Xx
-Xx
-Xx
-ZS
-Ur
-Ur
-cC
-Ur
-ZS
-Ur
-vr
-Ur
-he
-Tt
-gx
-jv
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -41878,66 +38255,66 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-fL
-fL
-VT
-Zr
-eS
-xj
-uX
-xj
-xj
-xj
-xj
-xj
-Ss
-xj
-uX
-xj
-uX
-AU
-eS
-eS
-Dy
-vr
-rN
-rN
-rN
-OJ
-OU
-hY
-OW
-kk
-TC
-TC
-mq
-Yd
-qd
-Xx
-Xx
-SF
-jH
-SF
-Fr
-Xx
-ZS
-pS
-vA
-Ur
-Ur
-Ur
-Ur
-Ur
-Ur
-he
-Tt
-Tt
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -42136,65 +38513,65 @@ Bf
 Bf
 Bf
 Bf
-vr
-vI
-vr
-fL
-fL
-FH
-Zr
-xj
-Ss
-AU
-uX
-xj
-xj
-xj
-Ss
-Ss
-AU
-Ss
-xj
-Jd
-Ss
-kJ
-Qa
-vr
-vr
-rN
-rN
-rN
-rN
-OJ
-OJ
-OT
-Bx
-Xx
-Xx
-Xx
-OY
-uT
-Xx
-Fr
-SF
-SF
-SF
-Fr
-Xx
-ZS
-fh
-Ur
-fh
-Xx
-ZS
-fh
-Ur
-Ur
-he
-SS
-Tt
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -42393,65 +38770,65 @@ Bf
 Bf
 Bf
 Bf
-vI
-la
-fL
-fL
-uX
-rc
-Zr
-xj
-AU
-uX
-et
-KH
-KH
-gP
-xj
-Ss
-gK
-Wl
-KH
-Mt
-lN
-vr
-vr
-jK
-vr
-vr
 Bf
 Bf
-rN
-rN
-OJ
-cb
-ZS
-Xx
-Xx
-Xx
-OY
-Wb
-Xx
-Xx
-Fr
-Xx
-Xx
-Xx
-Xx
-Xx
-Xx
-Xx
-Ur
-Xx
-ZS
-vA
-Ur
-vA
-he
-Tt
-Tt
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -42651,64 +39028,64 @@ Bf
 Bf
 Bf
 Bf
-vr
-fL
-fL
-Ss
-GV
-Zr
-xj
-uX
-et
-Up
-hk
-Up
-vS
-eS
-AU
-yM
-Hq
-eS
-eS
-eS
-vr
-vr
-vr
-vr
-vr
-vr
 Bf
-Mc
-rN
-OJ
-cb
-ZS
-Xx
-Uq
-Xx
-OY
-NG
-Xx
-Xx
-Xx
-Uq
-Xx
-Xx
-Xx
-ZS
-WZ
-Xx
-Xx
-vA
-ZS
-Xx
-fh
-Xx
-FY
-Tt
-Tt
-he
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -42908,64 +39285,64 @@ Bf
 Bf
 Bf
 Bf
-vr
-fL
-ai
-AU
-rc
-iF
-Ec
-Yg
-IP
-nO
-Ss
-Ss
-eS
-eS
-eS
-eS
-eS
-eS
-uX
-eS
-Mt
-eS
-xj
-fL
-fL
-vr
-vr
-cb
-Un
-cb
-cb
-ZS
-ZS
-ZS
-ZS
-LU
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-Jy
-ZS
-ZS
-Ur
-ZS
-ZS
-ZS
-ZS
-ZS
-he
-Tt
-Tt
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -43164,65 +39541,65 @@ Bf
 Bf
 Bf
 Bf
-vr
-la
-fL
-fL
-Vs
-uX
-eS
-Ss
-uX
-BK
-hn
-eS
-eS
-Qg
-Ui
-Ui
-Ui
-Ui
-uX
-AU
-uX
-YD
-fB
-xj
-fL
-fL
-fL
-vr
-cb
-rN
-ns
-cb
-ZS
-Xx
-nf
-Xx
-OY
-nf
-Xx
-ZS
-rQ
-rW
-rQ
-rW
-rW
-rW
-rW
-rW
-rW
-rW
-rQ
-rW
-IV
 Bf
-he
-Tt
-Tt
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -43419,67 +39796,67 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-rW
-rW
-rW
-eY
-uX
-Qt
-Eu
-uX
-AU
-gK
-eS
-eS
-Ui
 Bf
 Bf
 Bf
 Bf
 Bf
-Ui
-eS
-gO
-wF
-xj
-uX
-xj
-fL
-fL
-fL
-cb
-Un
-cb
-cb
-ZS
-Xx
-Xx
-Xx
-OY
-Xx
-Xx
-ZS
-rW
-rW
-rW
-Bf
-Bf
-vr
-vr
-vr
 Bf
 Bf
 Bf
-rW
-IV
 Bf
-he
-Tt
-Tt
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -43673,70 +40050,70 @@ Bf
 Bf
 Bf
 Bf
-vr
-Bf
-vr
-vr
-vr
-rW
-rW
-ws
-fL
-Xo
-EI
-fL
-yg
-uX
-eS
-eS
-eS
-Ui
 Bf
 Bf
 Bf
 Bf
 Bf
-Ui
-eS
-uX
-xj
-uX
-Ss
-FE
-fL
-Qn
-fL
-cb
-rW
-zi
-Sh
-ZS
-Xx
-Xx
-Xx
-Ym
-TC
-ig
-ZS
-rW
 Bf
 Bf
 Bf
 Bf
 Bf
-vr
 Bf
 Bf
 Bf
 Bf
 Bf
-rW
-IV
-he
-Tt
-Tt
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -43930,70 +40307,70 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-rW
-rW
-rW
-rW
-EI
-eS
-eS
-kJ
-xj
-eS
-Xn
-eS
-eS
-Ui
-Bf
-Bf
-Bf
-Bf
-Bf
-Ui
-eS
-Ss
-xj
-uX
-Ss
-AU
-eS
-eS
-fL
-qp
-rW
-rW
-li
-ZS
-Xx
-Xx
-Xx
-OY
-Xx
-Xx
-ZS
-rW
-Bf
-Bf
-Bf
-Bf
-Bf
-vr
 Bf
 Bf
 Bf
 Bf
 Bf
 Bf
-vr
-he
-lj
-sq
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -44187,58 +40564,6 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-rW
-ws
-rW
-rW
-Xo
-eS
-eS
-Be
-eS
-eS
-eS
-eS
-eS
-Ui
-Bf
-Bf
-Bf
-Bf
-Bf
-Ui
-Ss
-AU
-xj
-cV
-Ss
-uX
-fL
-eS
-fL
-qp
-rW
-rW
-zi
-ZS
-Xx
-Xx
-Xx
-OY
-Xx
-Xx
-ZS
-vr
-Bf
-Bf
-Bf
-Bf
-Bf
-vr
 Bf
 Bf
 Bf
@@ -44246,11 +40571,63 @@ Bf
 Bf
 Bf
 Bf
-he
-Zc
-MB
-he
-IV
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -44446,68 +40823,68 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-rW
-rW
-PI
-kJ
-kJ
-fL
-xj
-xj
-eS
-eS
-eS
-Ui
 Bf
 Bf
 Bf
 Bf
 Bf
-Ui
-uX
-rc
-Lh
-xj
-uX
-xj
-fL
-fL
-fL
-vr
-rW
-rW
-dF
-ZS
-ZS
-ZS
-Xx
-OY
-Xx
-Xx
-ZS
-vr
 Bf
 Bf
 Bf
 Bf
 Bf
-vr
-rW
 Bf
 Bf
 Bf
 Bf
-vr
-vr
-he
-ab
-HD
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -44703,68 +41080,68 @@ Bf
 Bf
 Bf
 Bf
-vr
-Bf
-Bf
-vr
-la
-fL
-fL
-eS
-JJ
-eS
-xj
-uX
-YD
-HO
-eS
-eS
-Ui
-Ui
-Ui
-Ui
-Ui
-eS
-eS
-Qt
-Zr
-xj
-xj
-fL
-fL
-fL
-vr
-Bf
-Bf
-hJ
-Us
-ZS
-ZS
-ZS
-Xx
-OY
-Xx
-Xx
-ZS
-vr
-vr
-vr
 Bf
 Bf
 Bf
-rW
-rW
-vr
 Bf
-vr
-vr
-vr
-vr
-hQ
-DE
-sU
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -44963,65 +41340,65 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-fL
-fL
-uX
-uX
-xj
-uX
-uX
-uk
-HO
-eS
-eS
-eS
-eS
-eS
-eS
-eS
-eS
-eS
-rc
-Zr
-uX
-xj
-fL
-fL
-vr
-vr
-vr
-vr
-Md
-rW
-dF
-ZS
-ZS
-AQ
-OY
-Xx
-Xx
-ZS
-IV
-vr
-vr
-vr
-vr
-vr
-rW
-ws
-rW
-vr
-vr
 Bf
 Bf
 Bf
-he
-qh
-Xm
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -45221,64 +41598,64 @@ Bf
 Bf
 Bf
 Bf
-vr
-fL
-fL
-AU
-uX
-AU
-Ss
-uX
-ff
-GU
-eB
-sg
-sg
-Xu
-Wn
-eS
-eS
-eS
-UF
-gO
-iF
-Ss
-uX
-fL
-fL
-vr
-Bf
-Bf
-vr
-rW
-dF
-li
-ZS
-ZS
-Xx
-OY
-Xx
-Xx
-OQ
-rW
-rW
 Bf
 Bf
 Bf
 Bf
-vr
-rW
-rW
-Bf
-vr
 Bf
 Bf
 Bf
-he
-Uj
-cj
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -45477,65 +41854,65 @@ Bf
 Bf
 Bf
 Bf
-vI
-la
-fL
-fL
-uX
-uX
-xj
-Ss
-uX
-xj
-ff
-wF
-wF
-iF
-eS
-eS
-aj
-PP
-PP
-PP
-PP
-uX
-AU
-Ss
-fL
-fL
-vr
-Bf
-RK
-vr
-rW
-rW
-li
-ZS
-Xx
-fs
-qV
-Xx
-Xx
-ZS
-rW
-rW
 Bf
 Bf
 Bf
 Bf
-vr
 Bf
 Bf
 Bf
-vr
-vr
 Bf
 Bf
-he
-Iy
-dw
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -45734,65 +42111,65 @@ Bf
 Bf
 Bf
 Bf
-vr
-vI
-vr
-fL
-fL
-zt
-xj
-xj
-AU
-Ss
-uX
-xj
-eS
-eS
-xj
-xj
-eS
-xj
-Ss
-AU
-Ss
-uX
-xj
-fL
-fL
-vr
-Bf
-UC
-Bf
-vr
-rW
-rW
-li
-ZS
-Xx
-OY
-Xx
-KF
-KF
-KF
 Bf
 Bf
 Bf
 Bf
 Bf
 Bf
-vr
 Bf
 Bf
 Bf
 Bf
-vr
-vr
 Bf
-he
-pt
-Se
-he
-uZ
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -45991,65 +42368,65 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-fL
-fL
-dC
-eS
-xj
-uX
-AU
-Ss
-Aq
-xj
-xj
-DL
-cV
-xj
-xj
-Ss
-xj
-Ss
-xj
-xj
-fL
-fL
-Bf
-Bf
-UC
-Bf
-Bf
-Ns
-zi
-dF
-ZS
-Xx
-OY
-Xx
-KF
-rQ
-rW
 Bf
 Bf
 Bf
 Bf
 Bf
 Bf
-vr
-vr
 Bf
 Bf
 Bf
 Bf
-vr
-vr
-he
-Tt
-Tt
-Tz
-uZ
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -46249,64 +42626,64 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-fL
-fL
-fL
-fL
-fL
-fL
-fL
-fL
-fL
-uX
-aI
-eJ
-uX
-YD
-fL
-fL
-fL
-fL
-fL
-fL
-vr
-rW
-SI
-bC
-rW
-rW
-li
-li
-rW
-ZS
-Xx
-OY
-Xx
-KF
-rQ
-rW
-Bf
-vr
-vr
-vr
-vr
-vr
-vr
-vr
 Bf
 Bf
 Bf
 Bf
-vr
-vr
-he
-Tt
-Tt
-Tz
-uZ
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -46506,64 +42883,64 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-vI
-vI
-vI
-vI
-vI
-vI
-vI
-fL
-xj
-rx
-rx
-Hq
-vS
-fL
-fL
-fL
-fL
-fL
-fL
-vr
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-Xx
-OY
-Xx
-KF
-dA
-rW
-vr
-vr
-Bf
-vr
 Bf
 Bf
 Bf
-vr
-vr
-vr
-vr
-vr
-vr
 Bf
-he
-Tt
-Tt
-Tz
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -46764,63 +43141,6 @@ Bf
 Bf
 Bf
 Bf
-vr
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-vr
-vr
-vI
-fL
-eS
-uX
-uX
-AU
-xj
-fL
-fL
-Bf
-Bf
-Bf
-Bf
-Ur
-Ur
-vA
-fh
-ZS
-Xx
-Xx
-Xx
-Xx
-Xx
-Xx
-OY
-Xx
-KF
-rQ
-rW
-uZ
-vr
-Bf
-vr
-Bf
-Bf
-Bf
-vr
-Bf
-Bf
-Bf
-Bf
-vr
-Bf
-he
-Tt
-Tt
-Tz
-lB
 Bf
 Bf
 Bf
@@ -46828,18 +43148,75 @@ Bf
 Bf
 Bf
 Bf
-vI
-My
-My
-My
-My
-My
-My
 Bf
-My
-My
-My
-My
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -47029,63 +43406,6 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-fL
-fL
-xj
-zQ
-EB
-fL
-fL
-vr
-Bf
-gp
-UN
-UN
-UN
-QU
-QU
-CV
-CV
-TC
-TC
-TC
-bI
-TC
-XA
-qV
-Xx
-KF
-rQ
-rQ
-rW
-vr
-Bf
-dX
-Bf
-Bf
-Qv
-vr
-Bf
-Bf
-Bf
-Bf
-vr
-Bf
-he
-Tt
-Tt
-Tz
-lB
-Bf
-Bf
-Bf
-Bf
-vr
-vr
-vr
-vI
 Bf
 Bf
 Bf
@@ -47096,7 +43416,64 @@ Bf
 Bf
 Bf
 Bf
-My
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -47287,73 +43664,73 @@ Bf
 Bf
 Bf
 Bf
-vr
-fL
-fL
-fL
-fL
-KF
-KF
-KF
-vr
-gp
-kK
-Ur
-vA
-vA
-fh
-fh
-fh
-fh
-Xx
-Xx
-Xx
-OY
-Xx
-hZ
-TC
-TC
-pJ
-XV
-XV
-tc
-uN
-uN
-xz
-Bf
-Bf
-Bf
-vr
 Bf
 Bf
 Bf
 Bf
-vr
-Bf
-he
-Tt
-Tt
-he
-vI
-vI
-NA
-vr
-vr
-dX
-rW
-rW
-vI
 Bf
 Bf
-Pp
-II
-Kw
 Bf
-Pp
-II
-Kw
 Bf
-My
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -47543,74 +43920,74 @@ Bf
 Bf
 Bf
 Bf
-vI
-vI
-Bf
-vr
-fL
-fL
-KF
-gp
-UN
-UN
-kK
-vA
-vA
-fh
-fh
-fh
-fh
-Xx
-ZS
-Xx
-Xx
-Uq
-OY
-Xx
-Xx
-Xx
-KF
-KF
-rQ
-rQ
-tD
-rQ
-rQ
-rW
-rW
-Bf
-Bf
-vr
 Bf
 Bf
 Bf
 Bf
-vr
-Bf
-he
-Tt
-Tt
-Tz
-lB
-Bf
-rW
-vr
-rW
-rW
-zi
-rQ
 Bf
 Bf
 Bf
-Pp
-De
-Kw
 Bf
-Pp
-De
-Kw
 Bf
-My
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -47800,74 +44177,74 @@ Bf
 Bf
 Bf
 Bf
-ZL
-ZL
-ZL
-ZL
-ZL
-ZS
-ZS
-yd
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-Xx
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-ZS
-OY
-ZS
-ZS
-ZS
-KF
-rQ
-rQ
-rQ
-tD
-rQ
-rQ
-rQ
-vI
-vr
-vr
-vr
-vr
-vr
-vr
-vr
-vr
-rW
-he
-Tt
-Tt
-Tz
-lB
-Bf
-rW
-rW
-rW
-zi
-iD
-rQ
-nZ
 Bf
 Bf
-Pp
-De
-Kw
 Bf
-Pp
-De
-Kw
 Bf
-My
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -48050,81 +44427,81 @@ Bf
 Bf
 Bf
 Bf
-Qv
 Bf
 Bf
 Bf
 Bf
 Bf
 Bf
-ZL
-na
-kl
-na
-ZL
-vA
-Ur
-aU
-ZS
-fh
-fh
-Xx
-ZS
-Xx
-Xx
-Xx
-ZS
-Xx
-Ur
-Xx
-Xx
-Xx
-OY
-Xx
-Xx
-Xx
-th
-rQ
-vI
-vI
-kf
-rq
-Or
-rQ
-vI
-rW
-rW
-Bf
-Bf
-vr
-Bf
-Bf
-rW
-rQ
-he
-Tt
-Tt
-Tz
-lB
-Bf
-nZ
-nZ
-nZ
-nZ
-Ju
-nZ
-nZ
 Bf
 Bf
 Bf
-zg
 Bf
 Bf
 Bf
-zg
 Bf
 Bf
-My
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -48313,75 +44690,75 @@ Bf
 Bf
 Bf
 Bf
-Qv
-ZL
-na
-hF
-QY
-mz
-CV
-QU
-hK
-ZS
-Ur
-Ur
-Xx
-ZS
-jW
-fh
-fh
-ZS
-jW
-Xx
-Xx
-fh
-Xx
-OY
-fh
-Xx
-Xx
-KF
-KF
-vI
-dA
-rQ
-rQ
-rQ
-rQ
-vI
-rQ
-rW
-rW
-Bf
-vr
 Bf
 Bf
-rW
-rQ
-he
-Tt
-Tt
-Tz
-lB
 Bf
-nZ
-mv
-ok
-EC
-WW
-HT
-HT
-zf
-vi
-Ah
-rD
-Ah
-Ah
-Ah
-rD
-Ah
-zf
-My
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -48562,83 +44939,83 @@ Bf
 Bf
 Bf
 Bf
-Qv
-Bf
-Bf
-Qv
 Bf
 Bf
 Bf
 Bf
 Bf
-ZL
-na
-El
-na
-ZL
-fh
-fh
-fh
-zk
-Ur
-fh
-Xx
-Xx
-fh
-Ur
-fh
-ZS
-fh
-Ur
-Xx
-Xx
-Xx
-Bw
-Xx
-fh
-Xx
-PT
-ZS
-IV
-rQ
-rQ
-fu
-fu
-rQ
-vI
-rQ
-rW
-rW
-rW
-vI
-Bf
-rW
-rQ
-rQ
-he
-Tt
-Tt
-he
-nZ
-nZ
-nZ
-yj
-xH
-nZ
-Zu
-nZ
-nZ
 Bf
 Bf
 Bf
-Xy
 Bf
 Bf
 Bf
-Xy
 Bf
 Bf
-rW
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -48819,7 +45196,6 @@ Bf
 Bf
 Bf
 Bf
-Qv
 Bf
 Bf
 Bf
@@ -48828,74 +45204,75 @@ Bf
 Bf
 Bf
 Bf
-ZL
-nW
-El
-na
-gN
-Xx
-Xx
-Xx
-ZS
-ZS
-fh
-fh
-ZS
-jW
-jW
-Ur
-jW
-jW
-jW
-Xx
-Uq
-Ur
-OY
-Xx
-fh
-Xx
-fh
-ZS
-IV
-Ne
-fu
-fu
-fu
-rQ
-vI
-rQ
-rQ
-rQ
-rQ
-vI
-rW
-rQ
-rQ
-rQ
-he
-Ik
-TJ
-TJ
-ah
-Cv
-ah
-yS
-Lm
-PE
-Ju
-Ju
-nZ
 Bf
 Bf
-Pp
-BT
-Kw
 Bf
-Pp
-BT
-Kw
 Bf
-My
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -49076,83 +45453,83 @@ Bf
 Bf
 Bf
 Bf
-vI
-Qv
-vI
 Bf
 Bf
 Bf
 Bf
 Bf
-vr
-ZL
-Hy
-El
-na
-gN
-Xx
-Xx
-YF
-ZS
-Xx
-Xx
-wm
-ZS
-ZS
-jW
-KF
-KF
-KF
-KF
-KF
-KF
-Xx
-OY
-Ur
-Xx
-Xx
-ZS
-ZS
-IV
-IV
-IV
-IV
-IV
-he
-vG
-vG
-vG
-vG
-vG
-vG
-he
-he
-he
-he
-he
-bP
-Tt
-gx
-nZ
-nZ
-nZ
-hb
-Ju
-Ju
-ro
-Ju
-nZ
 Bf
 Bf
-NQ
-Bu
-YH
 Bf
-Pp
-BT
-Kw
 Bf
-My
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -49333,83 +45710,83 @@ Bf
 Bf
 Bf
 Bf
-vI
-vI
-vI
 Bf
 Bf
 Bf
 Bf
-vr
-vr
-ZL
-ew
-El
-na
-gN
-Xx
-Xx
-Xx
-ZS
-Lf
-Xx
-Xx
-ZS
-jW
-pS
-KF
-zi
-pL
-pL
-Gy
-KF
-Xx
-OY
-Xx
-YI
-PT
-IV
 Bf
 Bf
-vr
-vr
-vr
-vr
-Xr
-Ot
-DA
-az
-TJ
-TJ
-TJ
-TJ
-TJ
-TJ
-TJ
-xS
-yA
-Tt
-gx
-gx
-FN
-fS
-Ju
-Fp
-QX
-Wu
-xH
-nZ
 Bf
 Bf
-YH
-Qv
 Bf
-Qv
-Pp
-Fo
-Kw
 Bf
-rW
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -49590,72 +45967,6 @@ Bf
 Bf
 Bf
 Bf
-vI
-vI
-vI
-Bf
-Bf
-Bf
-vr
-vr
-vr
-ZL
-WU
-El
-na
-gN
-Xx
-gX
-gX
-ZS
-oQ
-Xx
-ZS
-ZS
-jW
-jW
-KF
-pL
-Gy
-HK
-pL
-KF
-KF
-Ka
-KF
-KF
-KF
-Bf
-Bf
-Bf
-vr
-vr
-Bf
-vr
-vG
-vG
-vG
-xM
-xM
-xM
-xM
-xM
-xM
-vG
-Tt
-Tt
-gx
-Tt
-Tt
-Tt
-FN
-fS
-Ju
-Ju
-bE
-Ju
-Ju
-nZ
 Bf
 Bf
 Bf
@@ -49666,7 +45977,73 @@ Bf
 Bf
 Bf
 Bf
-rW
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -49834,62 +46211,6 @@ Bf
 Bf
 Bf
 Bf
-IV
-IV
-Bf
-Bf
-Bf
-Bf
-Bf
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-Ge
-ZL
-ZL
-ZL
-ZL
-Uu
-ZS
-oQ
-ZS
-ZS
-ZS
-pS
-Ur
-KF
-zi
-pL
-Bf
-Bf
-rW
-ZS
-OY
-ZS
-ne
-ne
-vr
-Bf
-Bf
-Bf
-vr
-Bf
-Bf
-vI
 Bf
 Bf
 Bf
@@ -49898,32 +46219,88 @@ Bf
 Bf
 Bf
 Bf
-he
-CW
-Tt
-Tt
-Tt
-Tt
-Tt
-vG
-vG
-vG
-vG
-vG
-vG
-vG
-vG
-My
-My
-My
-My
-rW
-My
-My
-rW
-rW
-My
-rW
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -50091,64 +46468,6 @@ Bf
 Bf
 Bf
 Bf
-rW
-IV
-Bf
-Bf
-Bf
-Bf
-Bf
-ZL
-pP
-pP
-pP
-Ye
-pP
-UJ
-fQ
-pP
-UJ
-fQ
-pP
-pP
-pP
-ZL
-ZL
-na
-El
-LI
-na
-ZL
-ne
-Bf
-ZS
-ZS
-ZS
-ZS
-ZS
-jW
-of
-KF
-Gy
-pL
-Bf
-Bf
-vr
-zY
-cI
-ta
-vr
-vr
-Bf
-Bf
-ti
-vr
-vr
-Bf
-Bf
-vI
-rW
-IV
 Bf
 Bf
 Bf
@@ -50156,20 +46475,78 @@ Bf
 Bf
 Bf
 Bf
-he
-Tt
-Tt
-Tt
-Tt
-gx
-Zq
-FZ
-FZ
-FZ
-nQ
-FZ
-FZ
-FZ
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -50348,62 +46725,6 @@ Bf
 Bf
 Bf
 Bf
-rW
-IV
-Bf
-Bf
-Bf
-Bf
-Bf
-ZL
-pP
-pP
-pP
-Ye
-pP
-pP
-hy
-pP
-pP
-hy
-ng
-pP
-pP
-ZL
-ZL
-na
-El
-na
-na
-ZL
-rW
-vr
-ZS
-ZS
-Bf
-Bf
-Ho
-rW
-IV
-vr
-Bf
-Bf
-Bf
-Bf
-vr
-zY
-cI
-IV
-Bf
-Bf
-Bf
-Bf
-Bf
-vr
-Qv
-Bf
-vr
-vr
 Bf
 Bf
 Bf
@@ -50414,19 +46735,75 @@ Bf
 Bf
 Bf
 Bf
-BO
-BO
-BO
-BO
-xg
-vG
-vG
-vG
-vG
-vG
-vG
-vG
-vG
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -50605,61 +46982,6 @@ Bf
 Bf
 Bf
 Bf
-rW
-IV
-Bf
-Bf
-Bf
-Bf
-Bf
-ZL
-cn
-pP
-pP
-Ye
-pP
-ha
-QZ
-ug
-jR
-Oq
-ug
-XO
-ug
-ug
-XQ
-QY
-Uf
-QY
-Mf
-ZL
-ZL
-vr
-vr
-vr
-Bf
-vr
-Ho
-pL
-IV
-vr
-vr
-vr
-vr
-vr
-rW
-IV
-RO
-oF
-VL
-Bf
-Bf
-Bf
-Bf
-vr
-vr
-vr
-vr
 Bf
 Bf
 Bf
@@ -50674,16 +46996,71 @@ Bf
 Bf
 Bf
 Bf
-Za
-Zz
-Zq
-FZ
-FZ
-FZ
-FZ
-FZ
-nQ
-nQ
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -50862,60 +47239,6 @@ Bf
 Bf
 Bf
 Bf
-rW
-IV
-Bf
-Bf
-Bf
-Bf
-Bf
-ZL
-rw
-pP
-pP
-tv
-pP
-uu
-fQ
-pP
-pP
-fQ
-pP
-uu
-pP
-ZL
-ZL
-na
-na
-na
-na
-ZL
-ZL
-vr
-vr
-rW
-Bf
-vr
-IV
-pL
-ta
-vr
-Bf
-Bf
-Bf
-Bf
-vr
-PH
-Df
-cI
-VL
-Bf
-Bf
-Bf
-Bf
-Bf
-vr
-vr
 Bf
 Bf
 Bf
@@ -50931,16 +47254,70 @@ Bf
 Bf
 Bf
 Bf
-Za
-Vf
-vG
-vG
-vG
-vG
-vG
-vG
-vG
-vG
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -51119,60 +47496,6 @@ Bf
 Bf
 Bf
 Bf
-rW
-IV
-Bf
-Bf
-Bf
-Bf
-Bf
-ZL
-Bb
-pP
-cl
-Nt
-ug
-hi
-fQ
-pP
-pP
-fQ
-pP
-HR
-pP
-pP
-ZL
-na
-Bd
-na
-na
-ZL
-Bf
-Bf
-Bf
-vr
-vr
-rW
-IV
-pL
-ta
-Bf
-Bf
-Bf
-Bf
-Bf
-rW
-Bf
-zY
-dI
-VL
-Bf
-Bf
-Bf
-Bf
-Bf
-vr
-vr
 Bf
 Bf
 Bf
@@ -51188,9 +47511,63 @@ Bf
 Bf
 Bf
 Bf
-Za
-rf
-xP
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -51371,64 +47748,6 @@ Bf
 Bf
 Bf
 Bf
-vI
-Bf
-Bf
-Bf
-Bf
-rW
-IV
-Bf
-Bf
-Bf
-Bf
-Bf
-ZL
-Bb
-pP
-yh
-ZL
-ZL
-zs
-ZL
-Ar
-Ar
-nr
-Yh
-KL
-yi
-Ar
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-vr
-Bf
-Bf
-vr
-Bf
-Bf
-IV
-rW
-xX
-Bf
-Bf
-Qv
-Bf
-Bf
-vr
-Bf
-Bf
-yQ
-tA
-Bf
-Bf
-xV
-Bf
-Bf
-vr
 Bf
 Bf
 Bf
@@ -51446,8 +47765,66 @@ Bf
 Bf
 Bf
 Bf
-gx
-xP
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -51626,67 +48003,6 @@ Bf
 Bf
 Bf
 Bf
-vr
-rW
-gj
-oM
-UB
-Ee
-oM
-oM
-oM
-oM
-oM
-oM
-oM
-oM
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-Bn
-ZL
-zR
-IY
-mw
-mw
-pe
-Wi
-Qw
-Xb
-vI
-vr
-vr
-Qv
-vr
-Bf
-Bf
-Bf
-vr
-Bf
-Da
-Da
-pL
-ta
-Bf
-Bf
-Bf
-Bf
-Bf
-vr
-Bf
-IV
-Nm
-ne
-Bf
-Bf
-Bf
-Bf
-vr
-vr
-vr
 Bf
 Bf
 Bf
@@ -51704,7 +48020,68 @@ Bf
 Bf
 Bf
 Bf
-xP
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -51882,66 +48259,6 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-rW
-gj
-mV
-mV
-mV
-mV
-mV
-oM
-Sg
-qe
-qX
-XL
-HG
-ZL
-pP
-pP
-ng
-pP
-ng
-uu
-ZL
-It
-mw
-mw
-mw
-pe
-Wi
-mK
-Xb
-vr
-Bf
-Bf
-Bf
-vr
-Bf
-Bf
-Bf
-rW
-rW
-xv
-zn
-LA
-Dq
-HK
-Bf
-Bf
-Bf
-Bf
-vr
-Bf
-IV
-KN
-IV
-Bf
-Bf
-Bf
-vr
-vr
 Bf
 Bf
 Bf
@@ -51958,7 +48275,67 @@ Bf
 Bf
 Bf
 Bf
-Gg
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -52138,68 +48515,6 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-Bf
-rW
-Ig
-mV
-mV
-mV
-dG
-mV
-oM
-lf
-hP
-mV
-SR
-qa
-ZL
-pP
-pP
-pP
-pP
-pP
-uu
-ZL
-Wi
-hv
-hv
-mw
-pe
-mw
-mY
-Bq
-rW
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-rW
-rW
-rQ
-xv
-zn
-zn
-Dq
-dF
-Bf
-Bf
-Bf
-Bf
-rW
-vr
-sJ
-wK
-Bf
-Bf
-Bf
-vr
-dX
-vr
-vr
 Bf
 Bf
 Bf
@@ -52216,7 +48531,69 @@ Bf
 Bf
 Bf
 Bf
-RK
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -52395,72 +48772,72 @@ Bf
 Bf
 Bf
 Bf
-vr
-Bf
-rW
-rW
-gj
-AP
-dG
-mV
-mV
-mV
-oM
-Al
-pF
-iL
-SR
-qa
-ZL
-pP
-pP
-Gj
-ng
-pP
-uu
-ZL
-qn
-mw
-mw
-mw
-fO
-VZ
-DS
-Xb
-rW
 Bf
 Bf
 Bf
 Bf
 Bf
 Bf
-rW
-pL
-rQ
-xv
-LA
-Zx
-Dq
-HK
-HK
 Bf
 Bf
 Bf
-vr
-Bf
-IV
-dI
-YR
 Bf
 Bf
 Bf
-dX
 Bf
 Bf
-vr
 Bf
 Bf
-ti
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -52652,67 +49029,6 @@ Bf
 Bf
 Bf
 Bf
-vr
-vr
-rW
-rQ
-gj
-mV
-mV
-mV
-mV
-mV
-oM
-cm
-Yk
-pg
-Is
-qa
-ZL
-ZL
-ZL
-ZL
-ZL
-pP
-uu
-ZL
-ch
-mw
-mw
-xm
-hv
-cW
-jA
-Xb
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-Bf
-IV
-IV
-IV
-xv
-LA
-Zx
-Dq
-rW
-vr
-Gy
-Bf
-Bf
-vr
-Bf
-IV
-cI
-YR
-Bf
-Bf
-vr
-vr
-vr
 Bf
 Bf
 Bf
@@ -52732,7 +49048,68 @@ Bf
 Bf
 Bf
 Bf
-Gg
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -52909,66 +49286,66 @@ Bf
 Bf
 Bf
 Bf
-vr
-rW
-rW
-rQ
-gj
-oM
-oM
-mV
-dG
-mV
-UB
-mV
-mV
-Om
-mV
-qa
-ZL
-pP
-ZL
-pP
-ZL
-pP
-uu
-ZL
-DU
-mw
-mw
-mw
-mw
-mw
-zR
-Xb
-vI
-vr
-vr
 Bf
 Bf
 Bf
 Bf
-rW
-rW
-rW
-xv
-Zx
-LA
-Dq
-ws
-Gy
-vr
-zi
-Dq
-rW
-Bf
-IV
-dI
-VL
 Bf
 Bf
-vr
-vr
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -53166,70 +49543,70 @@ Bf
 Bf
 Bf
 Bf
-rW
-rW
-rQ
-rQ
-vI
-Bf
-oM
-mV
-mV
-mV
-Ws
-mV
-mV
-Ra
-Ca
-RP
-ad
-ug
-ad
-ug
-MQ
-ug
-gQ
-ZL
-Wi
-mw
-hv
-mw
-mw
-cW
-zR
-lA
-ne
-vr
 Bf
 Bf
 Bf
 Bf
-rW
-rW
-vI
-Dq
-xv
-xv
-Xk
-Dq
-Dq
-Dq
-Dq
-Dq
-Dq
-rW
-vr
-Ho
-dI
-Cm
 Bf
-Qd
-xv
-xv
-iZ
-iZ
-iZ
-iZ
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -53422,74 +49799,74 @@ Bf
 Bf
 Bf
 Bf
-rW
-rQ
-rQ
-rQ
-rW
-vI
-Bf
-oM
-oM
-tf
-oM
-oM
-Wy
-Wy
-UW
-Pz
-DI
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-ZL
-gV
-bw
-mw
-gi
-mw
-Hv
-Wi
-lA
-rW
 Bf
 Bf
 Bf
 Bf
-rW
-rW
-dF
-rQ
-Dq
-fF
-fF
-lb
-lb
-fF
-rI
-lb
-xv
-Dq
-Dq
-Dq
-Dq
-Ue
-Dq
-LA
-Mu
-ty
-xB
-Zp
-Zp
-Zp
-nh
-lY
-lk
-Gg
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -53678,12 +50055,6 @@ Bf
 Bf
 Bf
 Bf
-vr
-rW
-rW
-rQ
-rW
-rW
 Bf
 Bf
 Bf
@@ -53694,7 +50065,6 @@ Bf
 Bf
 Bf
 Bf
-Zj
 Bf
 Bf
 Bf
@@ -53702,50 +50072,57 @@ Bf
 Bf
 Bf
 Bf
-lB
-lA
-lp
-Co
-Oz
-hc
-Oz
-sh
-Co
-lA
-IV
 Bf
 Bf
 Bf
 Bf
-rW
-rW
-rW
-pL
-Dq
-qD
-fF
-lb
-lb
-fF
-rI
-lb
-lb
-lb
-lb
-uY
-xv
-kp
-xv
-xv
-xv
-xZ
-lb
-lb
-xB
-lb
-YX
-gM
-YX
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -53936,73 +50313,73 @@ Bf
 Bf
 Bf
 Bf
-vr
-vI
-vI
-NA
 Bf
 Bf
 Bf
 Bf
 Bf
-My
 Bf
 Bf
 Bf
 Bf
 Bf
-KG
 Bf
 Bf
 Bf
 Bf
 Bf
-My
-Bf
-lB
-lB
-lB
-lB
-uZ
-lB
-lB
-rW
-uZ
-lB
-lB
 Bf
 Bf
-rW
-rW
-rW
-rW
-hg
-dF
-Dq
-lb
-fF
-lb
-gM
-lb
-lb
-lb
-lb
-lb
-lb
-lb
-lb
-Fm
-lb
-lb
-lb
-lb
-lb
-lb
-lb
-lb
-nh
-Us
-pi
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -54202,19 +50579,6 @@ Bf
 Bf
 Bf
 Bf
-My
-Bf
-Io
-Io
-Io
-Bf
-HA
-Bf
-Io
-Io
-Io
-Bf
-My
 Bf
 Bf
 Bf
@@ -54223,43 +50587,56 @@ Bf
 Bf
 Bf
 Bf
-ti
 Bf
 Bf
 Bf
 Bf
 Bf
-rW
-rW
-rQ
-pL
-rQ
-zi
-Dq
-TH
-lb
-lb
-lb
-fF
-rI
-lb
-xv
-xv
-lb
-lb
-lb
-py
-xu
-xv
-xv
-lb
-gM
-lb
-lb
-lb
-ZJ
-rW
-IV
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -54459,19 +50836,6 @@ Bf
 Bf
 Bf
 Bf
-My
-Bf
-Yn
-Vb
-Vb
-cx
-Li
-kq
-au
-au
-Vw
-Bf
-My
 Bf
 Bf
 Bf
@@ -54486,36 +50850,49 @@ Bf
 Bf
 Bf
 Bf
-vI
-vI
-vI
-vI
-vI
-vI
-Dq
-lb
-lb
-lb
-lb
-JA
-EW
-hm
-xv
-cg
-lb
-lb
-lb
-gM
-lb
-lb
-xv
-sO
-lb
-lb
-lb
-lb
-ZJ
-rW
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -54716,19 +51093,6 @@ Bf
 Bf
 Bf
 Bf
-My
-Bf
-HB
-HB
-HB
-Bf
-Zj
-Bf
-HB
-HB
-HB
-Bf
-My
 Bf
 Bf
 Bf
@@ -54743,36 +51107,49 @@ Bf
 Bf
 Bf
 Bf
-IV
-IV
-IV
-IV
-IV
-IV
-xv
-Iw
-nV
-nV
-lb
-lb
-lb
-fF
-xv
-cg
-lb
-lb
-lb
-lb
-lb
-lb
-xv
-xZ
-lb
-gM
-lb
-lb
-ZJ
-rW
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -54973,19 +51350,6 @@ Bf
 Bf
 Bf
 Bf
-My
-Bf
-Bf
-Bf
-Bf
-Bf
-Zj
-Bf
-Bf
-Bf
-Bf
-Bf
-My
 Bf
 Bf
 Bf
@@ -55000,37 +51364,50 @@ Bf
 Bf
 Bf
 Bf
-rW
-rW
-rW
-dF
-rQ
-rQ
-xv
-nV
-nV
-nV
-lb
-EJ
-lb
-fF
-xv
-cg
-sO
-Mz
-lb
-lb
-PV
-lZ
-xv
-lb
-lb
-lb
-lb
-lb
-ZJ
-rW
-IV
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -55230,19 +51607,6 @@ Bf
 Bf
 Bf
 Bf
-My
-Bf
-Io
-Io
-Io
-Bf
-Zj
-Bf
-Io
-Io
-Io
-Bf
-My
 Bf
 Bf
 Bf
@@ -55257,35 +51621,48 @@ Bf
 Bf
 Bf
 Bf
-IV
-ne
-IV
-IV
-ne
-IV
-xv
-xv
-xv
-xv
-xv
-xv
-xv
-xv
-xv
-xv
-xv
-xv
-Im
-xv
-xv
-xv
-xv
-lb
-lb
-lb
-lb
-lb
-ZJ
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -55487,19 +51864,6 @@ Bf
 Bf
 Bf
 Bf
-My
-Bf
-Yn
-Vb
-Vb
-kq
-ja
-kq
-au
-au
-Vw
-Bf
-My
 Bf
 Bf
 Bf
@@ -55514,13 +51878,6 @@ Bf
 Bf
 Bf
 Bf
-rW
-rW
-rW
-rW
-rW
-rW
-rW
 Bf
 Bf
 Bf
@@ -55531,18 +51888,6 @@ Bf
 Bf
 Bf
 Bf
-ZJ
-gM
-ZJ
-Bf
-Bf
-Dq
-Dq
-gM
-xv
-xv
-xv
-ZJ
 Bf
 Bf
 Bf
@@ -55551,9 +51896,41 @@ Bf
 Bf
 Bf
 Bf
-rW
-lB
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -55744,19 +52121,6 @@ Bf
 Bf
 Bf
 Bf
-My
-Bf
-HB
-HB
-HB
-Bf
-Zj
-Bf
-HB
-HB
-HB
-Bf
-My
 Bf
 Bf
 Bf
@@ -55788,28 +52152,41 @@ Bf
 Bf
 Bf
 Bf
-UL
-Im
-UL
 Bf
 Bf
 Bf
-Dq
-lb
-lb
-zI
-sO
-ZJ
 Bf
 Bf
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -56001,19 +52378,6 @@ Bf
 Bf
 Bf
 Bf
-My
-Bf
-Bf
-Bf
-Bf
-Bf
-KG
-Bf
-Bf
-Bf
-Bf
-Bf
-My
 Bf
 Bf
 Bf
@@ -56051,21 +52415,34 @@ Bf
 Bf
 Bf
 Bf
-Dq
-lb
-eo
-lb
-cw
-ZJ
 Bf
 Bf
-rW
 Bf
-rW
 Bf
-rW
 Bf
-rW
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -56258,19 +52635,6 @@ Bf
 Bf
 Bf
 Bf
-My
-My
-My
-My
-My
-My
-My
-My
-My
-My
-My
-My
-My
 Bf
 Bf
 Bf
@@ -56308,22 +52672,35 @@ Bf
 Bf
 Bf
 Bf
-Dq
-Dq
-Dq
-Dq
-Dq
-Dq
-vI
-vI
-vI
-vI
-vI
-vI
-vI
-vI
-vI
-vI
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf
@@ -56565,22 +52942,22 @@ Bf
 Bf
 Bf
 Bf
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-lB
-lB
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
+Bf
 Bf
 Bf
 Bf

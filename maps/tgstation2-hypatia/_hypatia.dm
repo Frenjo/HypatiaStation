@@ -23,9 +23,14 @@
 	levels = list(
 		/datum/map_level/hypatia/station,
 		/datum/map_level/hypatia/satellite,
-		/datum/map_level/hypatia/derelict,
+		/datum/map_level/hypatia/dj_station,
 		/datum/map_level/hypatia/asteroid,
 		/datum/map_level/hypatia/empty_space
+	)
+
+	ruins = list(
+		/datum/map_template/ruin/derelict,
+		/datum/map_template/ruin/white_ship
 	)
 
 // The space travel weights were originally 30 for the satellite and 70 for the derelict.
@@ -38,12 +43,12 @@
 
 /datum/map_level/hypatia/satellite
 	name = "Telecommunications Satellite"
-	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_TELECOMS | MAP_LEVEL_FLAG_DEEP_SPACE
+	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_TELECOMS | MAP_LEVEL_FLAG_DEEP_SPACE | MAP_LEVEL_FLAG_RUINS
 	space_travel_weight = 10
 
-/datum/map_level/hypatia/derelict
-	name = "Derelict"
-	flags = MAP_LEVEL_FLAG_PLAYER
+/datum/map_level/hypatia/dj_station
+	name = "DJ Station"
+	flags = MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_RUINS
 	space_travel_weight = 15
 
 /datum/map_level/hypatia/asteroid
@@ -53,7 +58,7 @@
 
 /datum/map_level/hypatia/empty_space
 	name = "Empty Space"
-	flags = MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_EMPTY
+	flags = MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_EMPTY | MAP_LEVEL_FLAG_RUINS
 	space_travel_weight = 60
 
 // Just putting this here since it's the best place I can think of.

@@ -124,4 +124,8 @@
 /obj/effect/step_trigger/teleporter/random/transit/Trigger(atom/movable/A)
 	teleport_z = pick(GLOBL.current_map.empty_levels)
 	teleport_z_offset = teleport_z
-	. = ..()
+	// There can be ruins on these levels, so this tries again if something would end up inside of one.
+	for(var/i in 1 to 10)
+		. = ..()
+		if(isspace(A.loc))
+			break

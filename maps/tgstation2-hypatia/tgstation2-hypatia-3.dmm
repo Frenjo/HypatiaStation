@@ -84,9 +84,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"aJ" = (
-/turf/closed/wall/shuttle/corner/exterior/white/nw,
-/area/external/abandoned/ship)
 "aQ" = (
 /obj/machinery/telecoms/bus/preset_two,
 /turf/open/floor/tiled/dark/mainframe{
@@ -94,12 +91,6 @@
 	icon_state = "vault"
 	},
 /area/external/tcomsat/chamber)
-"aT" = (
-/obj/machinery/door/airlock/glass{
-	name = "Hibernation Pods"
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "aX" = (
 /obj/machinery/light/small,
 /obj/effect/decal/floor/industrial/warning/corner,
@@ -151,17 +142,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"bC" = (
-/obj/structure/shuttle/engine/propulsion/burst/left{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/shuttle/airless,
-/area/external/abandoned/ship)
-"bF" = (
-/turf/closed/wall/shuttle/corner/interior/white/se{
-	icon_state = "swall_floor3"
-	},
-/area/space)
 "bL" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -199,10 +179,6 @@
 /obj/item/circuitboard/telecoms/server,
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat)
-"cv" = (
-/obj/machinery/computer/med_data,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "cB" = (
 /obj/structure/cable{
 	d1 = 2;
@@ -233,13 +209,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/lounge)
-"di" = (
-/obj/machinery/door/poddoor{
-	id = "oldship_gun";
-	name = "Pod Bay Door"
-	},
-/turf/open/floor/plating/metal/shuttle,
-/area/external/abandoned/ship)
 "dr" = (
 /obj/machinery/camera{
 	c_tag = "Fore Solars";
@@ -271,14 +240,6 @@
 /obj/item/trash/cheesie,
 /turf/space,
 /area/space)
-"dJ" = (
-/obj/structure/rack,
-/obj/item/tank/emergency/oxygen,
-/obj/item/tank/emergency/oxygen,
-/obj/item/tank/emergency/oxygen,
-/obj/item/tank/emergency/oxygen,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "dQ" = (
 /obj/machinery/telecoms/processor/preset_four,
 /turf/open/floor/tiled/dark/mainframe{
@@ -304,10 +265,6 @@
 	icon_state = "vault"
 	},
 /area/turret_protected/tcomsat)
-"el" = (
-/obj/machinery/light/small,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "ez" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-4"
@@ -350,21 +307,6 @@
 	},
 /turf/space,
 /area/turret_protected/tcomsat)
-"eZ" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall15"
-	},
-/area/external/abandoned/ship)
-"fb" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall12"
-	},
-/area/space)
-"fj" = (
-/obj/machinery/door/window/northright,
-/obj/effect/decal/remains/human,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "fs" = (
 /obj/structure/stool/bed/chair{
 	dir = 8
@@ -490,12 +432,6 @@
 	icon_state = "vault"
 	},
 /area/turret_protected/tcomsat)
-"hv" = (
-/obj/structure/computerframe{
-	anchored = TRUE
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "hz" = (
 /obj/item/radio/intercom{
 	dir = 8;
@@ -514,12 +450,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/tcomsat/exterior)
-"hF" = (
-/obj/machinery/light_switch{
-	pixel_x = 27
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "hI" = (
 /obj/structure/sign/nosmoking_2{
 	pixel_x = -32
@@ -631,11 +561,6 @@
 	},
 /turf/space,
 /area/turret_protected/tcomsat)
-"iR" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall13"
-	},
-/area/external/abandoned/ship)
 "jb" = (
 /obj/structure/cable{
 	d1 = 2;
@@ -658,10 +583,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/tcomsat/exterior)
-"jg" = (
-/obj/machinery/portable_atmospherics/scrubber,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "jn" = (
 /obj/machinery/atmospherics/unary/cold_sink/freezer{
 	current_temperature = 80;
@@ -672,10 +593,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/computer)
-"js" = (
-/obj/item/cell/high,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "jw" = (
 /obj/effect/decal/floor/solar_panel,
 /obj/machinery/power/solar,
@@ -766,16 +683,6 @@
 /obj/machinery/atmospherics/mains_pipe/split/supply/hidden,
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat/foyer)
-"lp" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall13"
-	},
-/area/space)
-"lz" = (
-/turf/closed/wall/shuttle/corner/interior/white/se{
-	icon_state = "swall_plating"
-	},
-/area/external/abandoned/ship)
 "lD" = (
 /obj/machinery/computer/telecoms/monitor{
 	network = list("tcomsat")
@@ -814,10 +721,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/yellow,
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/computer)
-"mm" = (
-/obj/structure/stool/bed/chair,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "mp" = (
 /obj/machinery/power/apc/standard/apc{
 	dir = 1;
@@ -849,13 +752,6 @@
 /obj/effect/random_spawner/grille,
 /turf/open/floor/plating/metal/airless,
 /area/external/tcomsat/exterior)
-"mZ" = (
-/obj/structure/table,
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "na" = (
 /obj/machinery/telecoms/bus/preset_one,
 /turf/open/floor/tiled/dark/mainframe{
@@ -913,11 +809,6 @@
 /obj/item/circuitboard/telecoms/broadcaster,
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat)
-"nX" = (
-/turf/closed/wall/shuttle/corner/interior/white/sw{
-	icon_state = "swall_plating"
-	},
-/area/external/abandoned/ship)
 "ob" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -1069,11 +960,6 @@
 "qM" = (
 /turf/closed/wall/reinforced,
 /area/external/tcomsat/computer)
-"qN" = (
-/obj/structure/table,
-/obj/item/gun/energy/laser/retro,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "qT" = (
 /obj/machinery/telecoms/processor/preset_three,
 /turf/open/floor/tiled/dark/mainframe{
@@ -1101,11 +987,6 @@
 	icon_state = "vault"
 	},
 /area/turret_protected/tcomsat)
-"rh" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall11"
-	},
-/area/space)
 "rm" = (
 /obj/structure/rack,
 /obj/item/toolbox/mechanical,
@@ -1122,19 +1003,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/computer)
-"rC" = (
-/obj/structure/cable,
-/obj/structure/computerframe{
-	anchored = TRUE
-	},
-/obj/item/stack/cable_coil/cut,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"rE" = (
-/turf/closed/wall/shuttle/corner/interior/white/ne{
-	icon_state = "swall_floor3"
-	},
-/area/external/abandoned/ship)
 "rL" = (
 /obj/structure/window/reinforced,
 /obj/structure/window/reinforced{
@@ -1179,9 +1047,6 @@
 	icon_state = "vault"
 	},
 /area/external/tcomsat/chamber)
-"sl" = (
-/turf/closed/wall/shuttle/corner/exterior/white/se,
-/area/external/abandoned/ship)
 "sn" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Telecoms West Wing"
@@ -1201,10 +1066,6 @@
 /obj/effect/mapping_helper/airlock/access/tcomsat,
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat/foyer)
-"ss" = (
-/obj/machinery/sleeper/right,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "sy" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -1323,15 +1184,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"tG" = (
-/obj/machinery/light_switch{
-	pixel_x = 27
-	},
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "tT" = (
 /obj/machinery/camera{
 	c_tag = "Central Compartment Aft";
@@ -1390,11 +1242,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat/foyer)
-"uw" = (
-/turf/closed/wall/shuttle/corner/interior/white/ne{
-	icon_state = "swall_plating"
-	},
-/area/external/abandoned/ship)
 "uF" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -1406,17 +1253,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/lounge)
-"uP" = (
-/obj/machinery/sleep_console/right,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"uT" = (
-/obj/machinery/light{
-	dir = 1;
-	on = 1
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "uX" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -1426,12 +1262,6 @@
 /obj/machinery/atmospherics/mains_pipe/simple/hidden,
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"vb" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "vd" = (
 /obj/structure/window/reinforced,
 /obj/structure/window/reinforced{
@@ -1522,20 +1352,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat)
-"vL" = (
-/turf/closed/wall/shuttle/corner/exterior/white/nw,
-/area/space)
-"vN" = (
-/obj/structure/stool/bed/chair{
-	dir = 1
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"wj" = (
-/turf/closed/wall/shuttle/corner/interior/white/sw{
-	icon_state = "swall_floor3"
-	},
-/area/external/abandoned/ship)
 "wx" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -1653,11 +1469,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/lounge)
-"xt" = (
-/turf/closed/wall/shuttle/corner/interior/white/sw{
-	icon_state = "swall_floor3"
-	},
-/area/space)
 "xv" = (
 /obj/structure/table,
 /obj/item/stock_part/subspace_treatment,
@@ -1678,11 +1489,6 @@
 "xL" = (
 /turf/open/floor/tiled/dark/mainframe,
 /area/external/tcomsat/chamber)
-"xM" = (
-/obj/structure/table,
-/obj/item/gas_analyser,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "xP" = (
 /obj/structure/window/reinforced,
 /obj/structure/window/reinforced{
@@ -1698,9 +1504,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/computer)
-"ya" = (
-/turf/closed/wall/shuttle/corner/exterior/white/ne,
-/area/space)
 "yh" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -1717,9 +1520,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"yl" = (
-/turf/closed/wall/shuttle/corner/exterior/white/sw,
-/area/space)
 "yq" = (
 /turf/open/floor/plating/metal/airless,
 /area/external/tcomsat/exterior)
@@ -1788,29 +1588,10 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"yR" = (
-/obj/effect/decal/remains/human,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"yT" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall3"
-	},
-/area/external/abandoned/ship)
 "yW" = (
 /obj/structure/sign/electricshock,
 /turf/closed/wall/reinforced,
 /area/external/tcomsat/chamber)
-"yX" = (
-/obj/machinery/computer/pod{
-	id = "oldship_gun"
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"yZ" = (
-/obj/machinery/door/unpowered/shuttle,
-/turf/open/floor/plating/metal,
-/area/external/abandoned/ship)
 "za" = (
 /obj/machinery/telecoms/receiver/preset_left,
 /turf/open/floor/tiled/dark/mainframe{
@@ -1818,12 +1599,6 @@
 	icon_state = "vault"
 	},
 /area/external/tcomsat/chamber)
-"zi" = (
-/obj/structure/table,
-/obj/item/screwdriver,
-/obj/machinery/light,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "zl" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
@@ -1915,9 +1690,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"Ab" = (
-/turf/closed/wall/shuttle/corner/exterior/white/se,
-/area/space)
 "Ai" = (
 /obj/machinery/power/apc/standard/high{
 	dir = 1;
@@ -1955,14 +1727,6 @@
 /obj/structure/closet/malf_suits,
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"Aq" = (
-/obj/machinery/door/window/southleft,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"Ar" = (
-/obj/item/multitool,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "AF" = (
 /obj/machinery/telecoms/server/presets/engineering,
 /turf/open/floor/tiled/dark/mainframe{
@@ -2017,17 +1781,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/lounge)
-"Bm" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"Bu" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall14"
-	},
-/area/external/abandoned/ship)
 "Bx" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -2085,10 +1838,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"Cj" = (
-/obj/machinery/door/airlock/glass,
-/turf/open/floor/plating/metal/shuttle,
-/area/external/abandoned/ship)
 "Cl" = (
 /obj/machinery/turret{
 	lasers = 1;
@@ -2113,9 +1862,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/tcomsat/solar/fore)
-"Cu" = (
-/turf/closed/wall/shuttle/corner/exterior/white/ne,
-/area/external/abandoned/ship)
 "Cw" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -2262,10 +2008,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"DS" = (
-/obj/item/scalpel,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "Ed" = (
 /obj/machinery/telecoms/processor/preset_two,
 /turf/open/floor/tiled/dark/mainframe{
@@ -2280,12 +2022,6 @@
 	icon_state = "vault"
 	},
 /area/external/tcomsat/chamber)
-"Ep" = (
-/obj/machinery/door/airlock/glass{
-	name = "Living Module"
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "Ew" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/open/floor/tiled/grey,
@@ -2301,10 +2037,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"EV" = (
-/obj/machinery/door/airlock/glass,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "Ff" = (
 /obj/structure/window/reinforced{
 	dir = 8
@@ -2312,14 +2044,6 @@
 /obj/structure/window/reinforced,
 /turf/space,
 /area/turret_protected/tcomsat)
-"Ft" = (
-/obj/structure/table,
-/obj/item/firstaid/regular{
-	pixel_x = 6;
-	pixel_y = -5
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "FG" = (
 /obj/machinery/camera/xray{
 	c_tag = "Aft External Airlock";
@@ -2373,23 +2097,6 @@
 /obj/machinery/computer/telecoms/traffic,
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/computer)
-"GC" = (
-/obj/structure/rack,
-/obj/item/toolbox/syndicate,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"GJ" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall12"
-	},
-/area/external/abandoned/ship)
-"GK" = (
-/obj/machinery/mass_driver{
-	dir = 8;
-	id = "oldship_gun"
-	},
-/turf/open/floor/plating/metal/shuttle,
-/area/external/abandoned/ship)
 "GM" = (
 /obj/structure/filingcabinet,
 /turf/open/floor/tiled/grey,
@@ -2402,15 +2109,6 @@
 /obj/structure/lattice,
 /turf/space,
 /area/external/abandoned/ai_satellite_teleporter)
-"Hh" = (
-/obj/structure/stool/bed,
-/obj/item/bedsheet,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "Hk" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -2420,9 +2118,6 @@
 "Hr" = (
 /turf/closed/wall/reinforced,
 /area/external/tcomsat/chamber)
-"Hy" = (
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "HB" = (
 /obj/machinery/telecoms/server/presets/command,
 /turf/open/floor/tiled/dark/mainframe{
@@ -2506,11 +2201,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"Ix" = (
-/obj/structure/table,
-/obj/item/tank/oxygen,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "Iz" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
@@ -2524,9 +2214,6 @@
 	icon_state = "vault"
 	},
 /area/external/tcomsat/chamber)
-"IN" = (
-/turf/closed/wall/shuttle/corner/exterior/white/sw,
-/area/external/abandoned/ship)
 "IU" = (
 /obj/structure/rack,
 /obj/item/circuitboard/telecoms/processor,
@@ -2583,10 +2270,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/external/tcomsat/entrance)
-"JB" = (
-/obj/structure/table,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "JJ" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -2596,15 +2279,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/tcomsat/exterior)
-"JO" = (
-/obj/machinery/sleeper,
-/obj/machinery/light{
-	dir = 1;
-	on = 1
-	},
-/obj/effect/decal/remains/human,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "Ke" = (
 /obj/structure/window/reinforced{
 	dir = 8
@@ -2615,12 +2289,6 @@
 /obj/structure/closet,
 /turf/open/floor/plating/metal,
 /area/turret_protected/tcomsat)
-"Ko" = (
-/obj/structure/shuttle/engine/propulsion/burst/right{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/shuttle/airless,
-/area/external/abandoned/ship)
 "Kx" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -2683,19 +2351,6 @@
 /obj/structure/lattice,
 /turf/space,
 /area/space)
-"LE" = (
-/obj/machinery/door/unpowered/shuttle,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"LJ" = (
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "LS" = (
 /obj/structure/window/reinforced,
 /obj/machinery/atmospherics/binary/pump/on{
@@ -2704,13 +2359,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/turret_protected/tcomsat)
-"Ml" = (
-/obj/effect/window_spawner/reinforced,
-/obj/structure/window/reinforced{
-	dir = 5
-	},
-/turf/open/floor/plating/metal/shuttle,
-/area/space)
 "Mn" = (
 /turf/closed/wall/reinforced,
 /area/external/abandoned/ai_satellite_teleporter)
@@ -2769,10 +2417,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat/foyer)
-"ME" = (
-/obj/machinery/door/unpowered/shuttle,
-/turf/open/floor/shuttle/white,
-/area/space)
 "MN" = (
 /obj/machinery/door/airlock/hatch/maintenance{
 	name = "Telecoms Storage"
@@ -2863,11 +2507,6 @@
 	icon_state = "vault"
 	},
 /area/external/tcomsat/chamber)
-"ND" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall14"
-	},
-/area/space)
 "NK" = (
 /obj/structure/cable{
 	d1 = 2;
@@ -2879,22 +2518,10 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/lounge)
-"NN" = (
-/obj/structure/table,
-/obj/item/radio/off,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "NO" = (
 /obj/structure/lattice,
 /turf/space,
 /area/turret_protected/tcomsat)
-"NS" = (
-/turf/open/floor/shuttle/white,
-/area/space)
-"Of" = (
-/obj/machinery/sleep_console,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "Op" = (
 /obj/machinery/air_alarm{
 	name = "north bump";
@@ -2906,11 +2533,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/turret_protected/tcomsat)
-"Ot" = (
-/turf/closed/wall/shuttle/corner/interior/white/nw{
-	icon_state = "swall_floor3"
-	},
-/area/external/abandoned/ship)
 "Ow" = (
 /obj/machinery/power/apc/standard/apc{
 	dir = 1;
@@ -2926,11 +2548,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/turret_protected/tcomsat)
-"OB" = (
-/turf/closed/wall/shuttle/corner/interior/white/nw{
-	icon_state = "swall_floor3"
-	},
-/area/space)
 "OC" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -2947,10 +2564,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/computer)
-"Pc" = (
-/obj/item/table_parts,
-/turf/open/floor/shuttle/white,
-/area/space)
 "Pk" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -2960,11 +2573,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/yellow,
 /turf/open/floor/circuit_grid/blue/mainframe,
 /area/external/tcomsat/chamber)
-"Pl" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall7"
-	},
-/area/space)
 "Pv" = (
 /obj/machinery/telecoms/server/presets/security,
 /turf/open/floor/tiled/dark/mainframe{
@@ -3019,15 +2627,6 @@
 /obj/machinery/atmospherics/mains_pipe/split/aux/hidden,
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/computer)
-"PK" = (
-/obj/structure/shuttle/engine/heater{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/shuttle/airless,
-/area/external/abandoned/ship)
 "Qa" = (
 /obj/structure/cable{
 	d1 = 2;
@@ -3074,12 +2673,6 @@
 "Qh" = (
 /turf/closed/wall/reinforced,
 /area/turret_protected/tcomsat/foyer)
-"QK" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/shuttle,
-/area/external/abandoned/ship)
 "QX" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
@@ -3114,25 +2707,12 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/lounge)
-"RB" = (
-/obj/structure/stool/bed/chair{
-	dir = 8
-	},
-/obj/effect/decal/remains/human,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "RY" = (
 /obj/effect/decal/floor/industrial/warning/border{
 	dir = 9
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"Sa" = (
-/obj/structure/shuttle/engine/propulsion{
-	dir = 8
-	},
-/turf/open/floor/plating/metal/shuttle/airless,
-/area/external/abandoned/ship)
 "Sd" = (
 /obj/effect/decal/floor/industrial/warning/corner{
 	dir = 1
@@ -3164,10 +2744,6 @@
 /obj/machinery/vending/cigarette,
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/lounge)
-"Sw" = (
-/obj/effect/window_spawner/reinforced,
-/turf/open/floor/plating/metal/shuttle,
-/area/external/abandoned/ship)
 "SD" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -3183,9 +2759,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/tcomsat/solar/port)
-"SZ" = (
-/turf/open/floor/plating/metal/shuttle,
-/area/external/abandoned/ship)
 "Td" = (
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
@@ -3246,10 +2819,6 @@
 	icon_state = "vault"
 	},
 /area/turret_protected/tcomsat)
-"TL" = (
-/obj/machinery/portable_atmospherics/canister/oxygen,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "TO" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -3316,11 +2885,6 @@
 	icon_state = "vault"
 	},
 /area/external/tcomsat/chamber)
-"UE" = (
-/obj/item/shard,
-/obj/structure/stool/bed/chair,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "UK" = (
 /obj/machinery/turretid{
 	ailock = 1;
@@ -3418,16 +2982,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat/foyer)
-"VS" = (
-/turf/closed/wall/shuttle/corner/interior/white/ne{
-	icon_state = "swall_floor3"
-	},
-/area/space)
-"VX" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall11"
-	},
-/area/external/abandoned/ship)
 "Wa" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -3457,14 +3011,6 @@
 	icon_state = "vault"
 	},
 /area/turret_protected/tcomsat)
-"Wo" = (
-/obj/machinery/power/apc/abandoned/apc{
-	dir = 8;
-	name = "abandoned west bump";
-	pixel_x = -24
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "Wr" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -3479,17 +3025,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/abandoned/ai_satellite_teleporter)
-"WF" = (
-/obj/structure/stool/bed,
-/obj/item/bedsheet,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "WU" = (
 /obj/machinery/atmospherics/pipe/simple/visible/supply{
 	dir = 5
@@ -3541,11 +3076,6 @@
 /obj/item/stock_part/subspace_amplifier,
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat)
-"Xv" = (
-/turf/closed/wall/shuttle/corner/interior/white/se{
-	icon_state = "swall_floor3"
-	},
-/area/external/abandoned/ship)
 "Xx" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -3577,19 +3107,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat/foyer)
-"XM" = (
-/obj/structure/rack,
-/obj/item/clothing/suit/space/syndicate,
-/obj/item/clothing/head/helmet/space/syndicate,
-/obj/item/clothing/mask/breath,
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"XO" = (
-/obj/machinery/door/airlock/glass{
-	name = "Pod Bay"
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
 "Yd" = (
 /obj/structure/stool/bed/chair/office/dark{
 	dir = 8
@@ -3621,11 +3138,6 @@
 "Ym" = (
 /turf/space,
 /area/turret_protected/tcomsat)
-"Yo" = (
-/turf/closed/wall/shuttle/corner/interior/white/nw{
-	icon_state = "swall_plating"
-	},
-/area/external/abandoned/ship)
 "Yw" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -3677,11 +3189,6 @@
 	icon_state = "vault"
 	},
 /area/turret_protected/tcomsat)
-"Zi" = (
-/turf/closed/wall/shuttle{
-	icon_state = "swall7"
-	},
-/area/external/abandoned/ship)
 "Zl" = (
 /obj/structure/sign/securearea,
 /turf/closed/wall/reinforced,
@@ -3720,20 +3227,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/computer)
-"ZK" = (
-/obj/structure/cable,
-/obj/structure/computerframe{
-	anchored = TRUE
-	},
-/turf/open/floor/shuttle/white,
-/area/external/abandoned/ship)
-"ZP" = (
-/obj/effect/window_spawner/reinforced,
-/obj/structure/window/reinforced{
-	dir = 5
-	},
-/turf/open/floor/plating/metal/shuttle,
-/area/external/abandoned/ship)
 "ZQ" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -42082,19 +41575,19 @@ vy
 vy
 vy
 vy
-aJ
-Zi
-yT
-ZP
-ZP
-ZP
-ZP
-ZP
-ZP
-ZP
-yT
-Zi
-IN
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -42338,20 +41831,20 @@ vy
 vy
 vy
 vy
-aJ
-eZ
-Xv
-Bm
-Hy
-Hy
-qN
-xM
-JB
-Hy
-Hy
-LJ
-rE
-iR
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -42594,23 +42087,23 @@ vy
 vy
 vy
 vy
-aJ
-eZ
-Xv
-Hy
-Hy
-Hy
-Hy
-JB
-RB
-JB
-Hy
-Hy
-UE
-ZK
-Bu
-di
-IN
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -42850,24 +42343,24 @@ vy
 vy
 vy
 vy
-aJ
-VX
-iR
-hv
-vN
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-mm
-rC
-GJ
-GK
-GJ
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -43107,25 +42600,25 @@ vy
 vy
 vy
 vy
-GJ
-cv
-rE
-wj
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Ot
-eZ
-Cj
-VX
-IN
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -43363,27 +42856,27 @@ vy
 vy
 vy
 vy
-aJ
-Xv
-Hy
-uP
-GJ
-JB
-JB
-mZ
-Hy
-Hy
-Hy
-Hy
-Hy
-tG
-Ot
-eZ
-Xv
-Hy
-yX
-Bu
-IN
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -43620,27 +43113,27 @@ vy
 vy
 vy
 vy
-ZP
-Hy
-Hy
-ss
-Bu
-yT
-yT
-yT
-yT
-Sw
-EV
-Sw
-yT
-Zi
-eZ
-Xv
-Hy
-Hy
-Hy
-rE
-iR
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -43877,27 +43370,27 @@ vy
 vy
 vy
 vy
-ZP
-Hy
-Hy
-Hy
-Sw
-Ar
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-rE
-iR
-dJ
-Hy
-Hy
-Hy
-Hy
-ZP
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -44134,27 +43627,27 @@ vy
 vy
 vy
 vy
-ZP
-JO
-Hy
-Hy
-Sw
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-GJ
-XM
-Hy
-Hy
-Hy
-zi
-ZP
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -44391,27 +43884,27 @@ vy
 vy
 vy
 vy
-ZP
-Of
-Hy
-DS
-Sw
-js
-Hy
-Ot
-yT
-yT
-yT
-yT
-wj
-el
-GJ
-GC
-Hy
-Hy
-Hy
-NN
-ZP
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -44648,27 +44141,27 @@ vy
 vy
 vy
 vy
-Bu
-wj
-Hy
-Hy
-GJ
-Hy
-Hy
-EV
-Hy
-Bm
-Hy
-fj
-GJ
-Hy
-Bu
-wj
-Hy
-Hy
-Hy
-Ot
-iR
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -44905,27 +44398,27 @@ vy
 vy
 vy
 vy
-Cu
-iR
-Ft
-Hy
-GJ
-Hy
-Hy
-GJ
-Hh
-Ix
-Hy
-WF
-GJ
-Hy
-rE
-VX
-yT
-XO
-Zi
-eZ
-sl
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -45163,25 +44656,25 @@ vy
 vy
 vy
 vy
-Bu
-wj
-Hy
-aT
-Hy
-Hy
-GJ
-Aq
-hF
-Hy
-Hy
-EV
-Hy
-Hy
-Wo
-Hy
-yR
-Bu
-iR
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -45420,25 +44913,25 @@ vy
 vy
 vy
 vy
-Cu
-eZ
-Zi
-iR
-Hy
-Hy
-rE
-yT
-yT
-yT
-yT
-Xv
-Hy
-Hy
-Hy
-Hy
-Ot
-eZ
-sl
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -45678,23 +45171,23 @@ vy
 vy
 vy
 vy
-Cu
-eZ
-iR
-uT
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-js
-Ot
-eZ
-sl
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -45936,21 +45429,21 @@ vy
 vy
 vy
 vy
-Cu
-iR
-Hy
-Hy
-hF
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-Hy
-el
-Bu
-sl
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -46193,21 +45686,21 @@ vy
 vy
 vy
 vy
-aJ
-VX
-yZ
-Zi
-yT
-yT
-Sw
-Ep
-Sw
-yT
-yT
-Zi
-yZ
-VX
-IN
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -46449,23 +45942,23 @@ vy
 vy
 vy
 vy
-aJ
-lz
-QK
-SZ
-GJ
-jg
-vb
-Hy
-Hy
-Hy
-Hy
-Hy
-GJ
-SZ
-QK
-uw
-IN
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -46705,25 +46198,25 @@ vy
 vy
 vy
 vy
-aJ
-lz
-SZ
-SZ
-Yo
-eZ
-wj
-Hy
-Hy
-Hy
-Hy
-Hy
-Ot
-eZ
-nX
-SZ
-SZ
-uw
-IN
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -46961,27 +46454,27 @@ vy
 vy
 vy
 vy
-aJ
-eZ
-PK
-PK
-PK
-iR
-Cu
-iR
-Hy
-Hy
-Hy
-Hy
-Hy
-Bu
-sl
-Bu
-PK
-PK
-PK
-eZ
-IN
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -47218,27 +46711,27 @@ vy
 vy
 vy
 vy
-Cu
-Ko
-Sa
-Sa
-Sa
-bC
 vy
-Bu
-wj
-Hy
-Hy
-Hy
-Ot
-iR
 vy
-Ko
-Sa
-Sa
-Sa
-bC
-sl
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -47482,13 +46975,13 @@ vy
 vy
 vy
 vy
-Cu
-eZ
-wj
-Hy
-Ot
-eZ
-sl
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -47740,11 +47233,11 @@ vy
 vy
 vy
 vy
-Cu
-eZ
-LE
-eZ
-sl
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -47998,9 +47491,9 @@ vy
 vy
 vy
 vy
-GJ
-Hy
-GJ
+vy
+vy
+vy
 vy
 vy
 vy
@@ -48254,11 +47747,11 @@ vy
 vy
 vy
 vy
-aJ
-eZ
-LE
-eZ
-IN
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -48511,11 +48004,11 @@ vy
 vy
 vy
 vy
-Bu
-Xv
-Hy
-rE
-iR
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -48768,11 +48261,11 @@ vy
 vy
 vy
 vy
-ZP
-Hy
-Hy
-Hy
-ZP
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -49025,11 +48518,11 @@ vy
 vy
 vy
 vy
-ZP
-Hy
-Hy
-Hy
-ZP
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -49282,11 +48775,11 @@ vy
 vy
 vy
 vy
-GJ
-Hy
-Hy
-Hy
-GJ
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -49539,11 +49032,11 @@ vy
 vy
 vy
 vy
-GJ
-uT
-Hy
-Hy
-GJ
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -49796,11 +49289,11 @@ vy
 vy
 vy
 vy
-GJ
-Hy
-Hy
-Hy
-GJ
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -50053,11 +49546,11 @@ vy
 vy
 vy
 vy
-ZP
-Hy
-Hy
-Hy
-ZP
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -50310,11 +49803,11 @@ vy
 vy
 vy
 vy
-ZP
-Hy
-Hy
-TL
-ZP
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -50567,11 +50060,11 @@ vy
 vy
 vy
 vy
-Bu
-wj
-Hy
-Ot
-iR
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -50824,11 +50317,11 @@ vy
 vy
 vy
 vy
-Cu
-VX
-LE
-VX
-sl
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -51082,9 +50575,9 @@ vy
 vy
 vy
 vy
-Sp
-Sp
-Sp
+vy
+vy
+vy
 vy
 vy
 vy
@@ -51341,9 +50834,9 @@ vy
 vy
 vy
 vy
-Sp
 vy
-Sp
+vy
+vy
 vy
 vy
 vy
@@ -51595,11 +51088,11 @@ vy
 vy
 vy
 vy
-Sp
 vy
-Sp
-Sp
-Sp
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -51853,11 +51346,11 @@ vy
 vy
 vy
 vy
-vL
-Pl
-ME
-Pl
-yl
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -52110,11 +51603,11 @@ vy
 vy
 vy
 vy
-ND
-bF
-NS
-VS
-lp
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -52367,11 +51860,11 @@ vy
 vy
 vy
 vy
-Ml
-NS
-NS
-NS
-Ml
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -52624,11 +52117,11 @@ vy
 vy
 vy
 vy
-Ml
-NS
-NS
-NS
-Ml
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -52881,11 +52374,11 @@ vy
 vy
 vy
 vy
-fb
-NS
-NS
-NS
-fb
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -53138,11 +52631,11 @@ vy
 vy
 vy
 vy
-fb
-NS
-NS
-NS
-fb
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -53395,11 +52888,11 @@ vy
 vy
 vy
 vy
-fb
-NS
-NS
-Pc
-fb
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -53652,11 +53145,11 @@ vy
 vy
 vy
 vy
-Ml
-NS
-NS
-NS
-Ml
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -53909,11 +53402,11 @@ vy
 vy
 vy
 vy
-Ml
-NS
-NS
-NS
-Ml
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -54166,11 +53659,11 @@ vy
 vy
 vy
 vy
-ND
-xt
-NS
-OB
-lp
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -54423,11 +53916,11 @@ vy
 vy
 vy
 vy
-ya
-rh
-ME
-rh
-Ab
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
