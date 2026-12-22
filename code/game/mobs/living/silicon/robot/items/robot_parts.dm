@@ -88,6 +88,8 @@
 	)
 	var/alist/fitted_parts = alist() // The parts that we have, by their type in the list above.
 
+	var/can_hover = FALSE // Whether robots that are built on us can fly.
+	var/starting_armour_type = null // The armour that robots built on us start with, if it isn't their usual kind.
 	var/can_make_ed209 = TRUE // Whether we can be reinforced with steel to start building an ED-209.
 	var/created_name = ""
 
@@ -110,6 +112,8 @@
 		/obj/item/robot_part/head
 	)
 
+	can_hover = TRUE
+	starting_armour_type = /obj/item/robot_part/component/armour/light
 	can_make_ed209 = FALSE
 
 /obj/item/robot_part/chassis/initialise()

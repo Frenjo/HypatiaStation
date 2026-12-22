@@ -1,6 +1,8 @@
 /mob/living/silicon/robot/New(loc, new_frame_type)
 	if(isnotnull(new_frame_type))
 		frame_type = new_frame_type
+	if(frame_type::can_hover)
+		make_lightweight()
 	. = ..()
 
 	wires = new /datum/wires/robot(src)
@@ -27,6 +29,7 @@
 	if(isnull(cell))
 		cell = new starting_cell_type(src)
 	create_components()
+	update_hovering()
 
 	create_hud_images("hudhealth100")
 

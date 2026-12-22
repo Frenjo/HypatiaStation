@@ -201,6 +201,8 @@
 
 // Returns the type of part that we have in one of our slots when we're created.
 /mob/living/silicon/robot/proc/get_starting_part_type(component_name)
+	if(component_name == ROBOT_SLOT_ARMOUR && isnotnull(frame_type::starting_armour_type))
+		return frame_type::starting_armour_type
 	var/datum/robot_component/component = components[component_name]
 	return component.external_type
 

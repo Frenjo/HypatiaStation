@@ -245,7 +245,10 @@
 /mob/living/silicon/robot/update_canmove()
 	if(paralysis || stunned || weakened || buckled || lockcharge)
 		canmove = FALSE
+	else if(frame_type::can_hover && !has_power) // Backup power isn't enough to keep us in the air, and we don't have any legs.
+		canmove = FALSE
 	else
 		canmove = TRUE
 
+	update_hovering()
 	return canmove

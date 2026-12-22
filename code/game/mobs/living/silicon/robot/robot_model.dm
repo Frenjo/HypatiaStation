@@ -59,6 +59,8 @@
 
 	// Resets pass flags, currently only modified by swarmer borgs.
 	pass_flags = initial(pass_flags)
+	if(hovering)
+		SET_PASS_FLAGS(src, PASS_FLAG_TABLE)
 
 	// Performs model-specific on-transform actions.
 	model.on_transform_to(src)
@@ -73,8 +75,8 @@
 	model.add_languages(src)
 	learn_link_language()
 
-	// Pushable status
-	if(!model.can_be_pushed)
+	// Pushable status, flying robots are always too light to stay put.
+	if(!model.can_be_pushed && !frame_type::can_hover)
 		status_flags &= ~CANPUSH
 
 	// Displays the playstyle string if applicable.

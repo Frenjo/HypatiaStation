@@ -103,6 +103,10 @@
 // The most that a robot's parts and VTEC systems can take off of its movement delay together.
 #define ROBOT_MAX_SPEED_BONUS 0.8
 
+// How much power flying robots use for each tile that they move.
+#define HOVER_MOVE_POWER_COST 2
+#define HOVER_SPACE_POWER_COST 5
+
 // Intent defines.
 #define INTENT_HELP "help"
 #define INTENT_DISARM "disarm"

@@ -40,7 +40,7 @@
 	// Components are basically robot organs.
 	var/list/components
 
-	var/frame_type = /obj/item/robot_part/chassis // The type of endoskeleton that we're built on.
+	var/obj/item/robot_part/chassis/frame_type = /obj/item/robot_part/chassis // The type of endoskeleton that we're built on.
 	var/starting_model_type = /obj/item/robot_model/default // The type of model that we're created with.
 	var/starting_cell_type = /obj/item/cell/apc // The type of power cell that we're created with.
 

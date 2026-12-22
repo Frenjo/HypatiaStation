@@ -1,4 +1,6 @@
 /mob/living/silicon/robot/Process_Spacemove()
+	if(hovering)
+		return TRUE
 	if(model)
 		for(var/obj/item/tank/jetpack/J in model.modules)
 			if(J && istype(J, /obj/item/tank/jetpack))

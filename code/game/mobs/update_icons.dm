@@ -90,7 +90,7 @@
 	if(!changed) // If nothing changed, we don't need to go any further!
 		return
 
-	animate(src, transform = new_transform, time = 2, easing = EASE_IN | EASE_OUT)
+	animate(src, transform = new_transform, time = 2, easing = EASE_IN | EASE_OUT, flags = ANIMATION_PARALLEL)
 
 // Calculates how far vertically the mob's transform should translate according to its size.
 /mob/proc/get_transform_translation_size(size)
