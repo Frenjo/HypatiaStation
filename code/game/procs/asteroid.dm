@@ -36,10 +36,6 @@ GLOBAL_GLOBL_LIST_NEW(spawned_surprises)
 
 		var/list/turf/surroundings = RANGE_TURFS(T, 1)
 
-		if(locate(/area/external/asteroid/mine/explored) in surroundings) // +5s are for view range
-			valid = FALSE
-			continue
-
 		if(locate(/turf/space) in surroundings)
 			valid = FALSE
 			continue
@@ -47,6 +43,11 @@ GLOBAL_GLOBL_LIST_NEW(spawned_surprises)
 		if(locate(/turf/open/floor/plating/asteroid/airless) in surroundings)
 			valid = FALSE
 			continue
+
+		for_no_type_check(var/turf/nearby, surroundings)
+			if(istype(nearby.loc, /area/external/asteroid/mine/explored))
+				valid = FALSE
+				break
 
 	if(isnull(T))
 		return FALSE
@@ -67,7 +68,7 @@ GLOBAL_GLOBL_LIST_NEW(spawned_surprises)
 	while(!valid)
 		valid = TRUE
 		sanity++
-		if(sanity > 100)
+		if(sanity > 350) // Rooms need a lot of space around them, so it can take a while to find somewhere.
 			return FALSE
 
 		T = pick(turfs)
@@ -85,21 +86,18 @@ GLOBAL_GLOBL_LIST_NEW(spawned_surprises)
 		located_turf = locate(T.x + size, T.y + size, T.z)
 		surroundings.Add(RANGE_TURFS(located_turf, 7))
 
-		if(locate(/area/external/asteroid/mine/explored) in surroundings)			// +5s are for view range
-			valid = FALSE
-			continue
-
 		if(locate(/turf/space) in surroundings)
-			valid = FALSE
-			continue
-
-		if(locate(/area/external/asteroid/artefact_room) in surroundings)
 			valid = FALSE
 			continue
 
 		if(locate(/turf/open/floor/plating/asteroid/airless) in surroundings)
 			valid = FALSE
 			continue
+
+		for_no_type_check(var/turf/nearby, surroundings)
+			if(istype(nearby.loc, /area/external/asteroid/mine/explored) || istype(nearby.loc, /area/external/asteroid/artefact_room))
+				valid = FALSE
+				break
 
 	if(isnull(T))
 		return FALSE
@@ -159,6 +157,12 @@ GLOBAL_GLOBL_LIST_NEW(spawned_surprises)
 	if(isnull(floor))
 		floor = pick(/turf/open/floor/tiled/grey, /turf/open/floor/reinforced)
 
+	var/area/external/asteroid/artefact_room/room_area = new /area/external/asteroid/artefact_room()
+	if(isnotnull(name))
+		room_area.name = name
+	else
+		room_area.name += "[start_loc.x]:[start_loc.y]:[start_loc.z]"
+
 	for(var/x = 0, x < x_size, x++)
 		for(var/y = 0, y < y_size, y++)
 			var/turf/T = null
@@ -166,12 +170,6 @@ GLOBAL_GLOBL_LIST_NEW(spawned_surprises)
 			if(clean)
 				for(var/O in cur_loc)
 					qdel(O)
-
-			var/area/external/asteroid/artefact_room/room_area = new /area/external/asteroid/artefact_room()
-			if(isnotnull(name))
-				room_area.name = name
-			else
-				room_area.name += "[start_loc.x]:[start_loc.y]:[start_loc.z]"
 
 			if(x == 0 || x == (x_size - 1) || y == 0 || y == (y_size - 1))
 				if(wall == /obj/effect/alien/resin)
@@ -189,7 +187,6 @@ GLOBAL_GLOBL_LIST_NEW(spawned_surprises)
 				var/list/floors = room_turfs["floors"]
 				floors.Add(T)
 
-			room_area.contents.Add(T)
-			room_area.turf_list.Add(T)
+			room_area.take_turfs(list(T))
 
 	return room_turfs
