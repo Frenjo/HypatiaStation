@@ -8,9 +8,9 @@ value of dizziness ranges from 0 to 1000
 below 100 is not dizzy
 */
 /mob/living/proc/make_dizzy(amount)
-	if(!ishuman(src)) // for the moment, only humans get dizzy
-		return
+	return // For the moment, only humans get dizzy.
 
+/mob/living/carbon/human/make_dizzy(amount)
 	dizziness = min(1000, dizziness + amount)	// store what will be new value
 													// clamped to max 1000
 	if(dizziness > 100 && !is_dizzy)
@@ -39,9 +39,9 @@ note dizziness decrements automatically in the mob's Life() proc.
 
 // jitteriness - copy+paste of dizziness
 /mob/living/proc/make_jittery(amount)
-	if(!ishuman(src)) // for the moment, only humans get dizzy
-		return
+	return // For the moment, only humans get jittery.
 
+/mob/living/carbon/human/make_jittery(amount)
 	jitteriness = min(1000, jitteriness + amount)	// store what will be new value
 													// clamped to max 1000
 	if(jitteriness > 100 && !is_jittery)

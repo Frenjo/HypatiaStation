@@ -357,3 +357,36 @@ This function restores all organs.
 			visible_message(SPAN_DANGER("\The [W] sticks in the wound!"))
 			embedded_flag = 1
 	return TRUE
+
+/mob/living/carbon/human/pull_damage()
+	if(!lying || health - halloss > CONFIG_GET(/decl/configuration_entry/health_threshold_softcrit))
+		return FALSE
+	if(getBruteLoss() + getFireLoss() < 100)
+		return FALSE
+
+	for(var/datum/organ/external/limb in organs)
+		if(((limb.status & ORGAN_BROKEN) && !(limb.status & ORGAN_SPLINTED)) || (limb.status & ORGAN_BLEEDING))
+			return TRUE
+	return FALSE
+
+/mob/living/carbon/human/burn_skin(burn_amount)
+	if((MUTATION_SHOCK_PROOF in mutations) || (MUTATION_COLD_RESISTANCE in mutations))
+		return FALSE
+
+	// Divides the damage among all of our limbs, which works better than randomly picking one.
+	var/divided_damage = burn_amount / length(organs)
+	for(var/datum/organ/external/limb in organs)
+		if(limb.take_damage(0, divided_damage))
+			UpdateDamageIcon()
+	updatehealth()
+	return TRUE
+
+/mob/living/carbon/human/take_stomach_damage(amount)
+	var/datum/organ/external/chest = get_organ("chest")
+	if(chest?.take_damage(amount, 0))
+		UpdateDamageIcon()
+	updatehealth()
+
+/mob/living/carbon/human/rejuvenate()
+	restore_blood()
+	return ..()

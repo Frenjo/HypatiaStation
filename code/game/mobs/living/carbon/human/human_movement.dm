@@ -69,6 +69,9 @@
 		return TRUE
 	return FALSE
 
+/mob/living/carbon/human/has_magnetic_grip()
+	return istype(shoes, /obj/item/clothing/shoes/magboots) && HAS_ITEM_FLAGS(shoes, ITEM_FLAG_NO_SLIP)
+
 /mob/living/carbon/human/Process_Spaceslipping(prob_slip = 5)
 	//If knocked out we might just hit it and stop.  This makes it possible to get dead bodies and such.
 	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_SLIP))
@@ -78,7 +81,7 @@
 		prob_slip = 0 // Changing this to zero to make it line up with the comment, and also, make more sense.
 
 	//Do we have magboots or such on if so no slip
-	if(istype(shoes, /obj/item/clothing/shoes/magboots) && HAS_ITEM_FLAGS(shoes, ITEM_FLAG_NO_SLIP))
+	if(has_magnetic_grip())
 		prob_slip = 0
 
 	//Check hands and mod slip
@@ -95,8 +98,7 @@
 	return(prob_slip)
 
 /mob/living/carbon/human/thunk()
-	// Only humans can wear magboots, so we give them a chance to.
-	if(istype(shoes, /obj/item/clothing/shoes/magboots) && HAS_ITEM_FLAGS(shoes, ITEM_FLAG_NO_SLIP))
+	if(has_magnetic_grip())
 		return FALSE
 	. = ..()
 	if(!.)

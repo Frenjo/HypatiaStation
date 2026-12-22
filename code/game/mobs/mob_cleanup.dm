@@ -10,6 +10,10 @@ Put (mob/proc)s here that are in dire need of a code cleanup.
 			return TRUE
 	return FALSE
 
+// Returns TRUE if our clothes stop a disease from getting in through the provided part of our body.
+/mob/proc/clothing_stops_disease(body_part)
+	return FALSE
+
 // This proc has some procs that should be extracted from it. I believe we can develop some helper procs from it - Rockdtben
 /mob/proc/contract_disease(datum/disease/virus, skip_this = 0, force_species_check = 1, spread_type = -5)
 	//to_world("Contract_disease called by [src] with virus [virus]")
@@ -77,8 +81,6 @@ Put (mob/proc)s here that are in dire need of a code cleanup.
 	if(prob(15/virus.permeability_mod))
 		return //the power of immunity compels this disease! but then you forgot resistances
 	//to_world("past prob()")
-	var/obj/item/clothing/Cl = null
-	var/passed = 1
 
 	//chances to target this zone
 	var/head_ch
@@ -107,61 +109,7 @@ Put (mob/proc)s here that are in dire need of a code cleanup.
 			feet_ch = 25
 
 
-	var/target_zone = pick(head_ch;1, body_ch;2, hands_ch;3, feet_ch;4) //1 - head, 2 - body, 3 - hands, 4- feet
-
-	if(ishuman(src))
-		var/mob/living/carbon/human/H = src
-
-		switch(target_zone)
-			if(1)
-				if(isobj(H.head) && !istype(H.head, /obj/item/paper))
-					Cl = H.head
-					passed = prob((Cl.permeability_coefficient * 100) - 1)
-				if(passed && isobj(H.wear_mask))
-					Cl = H.wear_mask
-					passed = prob((Cl.permeability_coefficient * 100) - 1)
-			if(2)//arms and legs included
-				if(isobj(H.wear_suit))
-					Cl = H.wear_suit
-					passed = prob((Cl.permeability_coefficient * 100) - 1)
-				if(passed && isobj(H.wear_uniform))
-					Cl = H.wear_uniform
-					passed = prob((Cl.permeability_coefficient * 100) - 1)
-			if(3)
-				if(isobj(H.wear_suit) && H.wear_suit.body_parts_covered & HANDS)
-					Cl = H.wear_suit
-					passed = prob((Cl.permeability_coefficient * 100) - 1)
-
-				if(passed && isobj(H.gloves))
-					Cl = H.gloves
-					passed = prob((Cl.permeability_coefficient * 100) - 1)
-			if(4)
-				if(isobj(H.wear_suit) && H.wear_suit.body_parts_covered & FEET)
-					Cl = H.wear_suit
-					passed = prob((Cl.permeability_coefficient * 100) - 1)
-
-				if(passed && isobj(H.shoes))
-					Cl = H.shoes
-					passed = prob((Cl.permeability_coefficient * 100) - 1)
-			else
-				to_chat(src, "Something strange's going on, something's wrong.")
-
-			/*if("feet")
-				if(H.shoes && istype(H.shoes, /obj/item/clothing/))
-					Cl = H.shoes
-					passed = prob(Cl.permeability_coefficient*100)
-					//
-					to_world("Shoes pass [passed]")
-			*/		//
-	else if(isprimitive(src))
-		var/mob/living/carbon/primitive/M = src
-		switch(target_zone)
-			if(1)
-				if(M.wear_mask && isobj(M.wear_mask))
-					Cl = M.wear_mask
-					passed = prob((Cl.permeability_coefficient * 100) - 1)
-					//to_world("Mask pass [passed]")
-
+	var/passed = !clothing_stops_disease(pick(head_ch;HEAD, body_ch;UPPER_TORSO, hands_ch;HANDS, feet_ch;FEET))
 	if(!passed && spread_type == AIRBORNE && isnull(internal)) // Breathing from a tank protects us.
 		passed = (prob((50 * virus.permeability_mod) - 1))
 

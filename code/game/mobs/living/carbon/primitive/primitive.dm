@@ -332,3 +332,16 @@
 	message = capitalize(trim_left(message))
 
 	..(message, speaking, verbage, alt_name, italics, message_range, used_radios)
+
+/mob/living/carbon/primitive/clothing_stops_disease(body_part)
+	if(body_part != HEAD || !istype(wear_mask, /obj/item/clothing))
+		return FALSE
+	var/obj/item/clothing/mask = wear_mask
+	return !prob((mask.permeability_coefficient * 100) - 1)
+
+/mob/living/carbon/primitive/burn_skin(burn_amount)
+	if(MUTATION_COLD_RESISTANCE in mutations)
+		return FALSE
+	adjustFireLoss(burn_amount)
+	updatehealth()
+	return TRUE

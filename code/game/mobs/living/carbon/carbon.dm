@@ -28,16 +28,7 @@
 			var/obj/item/I = user.get_active_hand()
 			if(I?.force)
 				var/d = rand(round(I.force / 4), I.force)
-				if(ishuman(src))
-					var/mob/living/carbon/human/H = src
-					var/organ = H.get_organ("chest")
-					if(isorgan(organ))
-						var/datum/organ/external/temp = organ
-						if(temp.take_damage(d, 0))
-							H.UpdateDamageIcon()
-					H.updatehealth()
-				else
-					take_organ_damage(d)
+				take_stomach_damage(d)
 				user.visible_message(SPAN_DANGER("[user] attacks [src]'s stomach wall with the [I.name]!"))
 				playsound(user.loc, 'sound/effects/attackblob.ogg', 50, 1)
 
@@ -140,69 +131,30 @@
 	if(selhand != src.hand)
 		swap_hand()
 
+// Called when somebody that we've swallowed attacks us from the inside.
+/mob/living/carbon/proc/take_stomach_damage(amount)
+	take_organ_damage(amount)
+
 /mob/living/carbon/proc/help_shake_act(mob/living/carbon/M)
-	if(health >= CONFIG_GET(/decl/configuration_entry/health_threshold_crit))
-		if(src == M && ishuman(src))
-			var/mob/living/carbon/human/H = src
-			visible_message(
-				SPAN_INFO("[src] examines [src.gender == MALE ? "himself" : "herself"]."), \
-				SPAN_INFO("You check yourself for injuries.") \
-			)
+	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_crit))
+		return
 
-			for(var/datum/organ/external/org in H.organs)
-				var/status = ""
-				var/brutedamage = org.brute_dam
-				var/burndamage = org.burn_dam
-				if(halloss > 0)
-					if(prob(30))
-						brutedamage += halloss
-					if(prob(30))
-						burndamage += halloss
-
-				if(brutedamage > 0)
-					status = "bruised"
-				if(brutedamage > 20)
-					status = "bleeding"
-				if(brutedamage > 40)
-					status = "mangled"
-				if(brutedamage > 0 && burndamage > 0)
-					status += " and "
-				if(burndamage > 40)
-					status += "peeling away"
-
-				else if(burndamage > 10)
-					status += "blistered"
-				else if(burndamage > 0)
-					status += "numb"
-				if(org.status & ORGAN_DESTROYED)
-					status = "MISSING!"
-				if(org.status & ORGAN_MUTATED)
-					status = "weirdly shapen."
-				if(status == "")
-					status = "OK"
-				show_message("\t [status == "OK" ? "\blue " : "\red "]My [org.display_name] is [status].", 1)
-			if((MUTATION_SKELETON in H.mutations) && isnull(H.wear_uniform) && isnull(H.wear_suit))
-				H.play_xylophone()
-		else
-			var/t_him = "it"
-			if(gender == MALE)
-				t_him = "him"
-			else if(gender == FEMALE)
-				t_him = "her"
-			if(ishuman(src))
-				var/mob/living/carbon/human/H = src
-				H.wear_uniform?.add_fingerprint(M)
-			sleeping = max(0, src.sleeping - 5)
-			if(!sleeping)
-				resting = 0
-			AdjustParalysis(-3)
-			AdjustStunned(-3)
-			AdjustWeakened(-3)
-			playsound(src, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)
-			M.visible_message(
-				SPAN_INFO("[M] shakes [src] trying to wake [t_him] up!"), \
-				SPAN_INFO("You shake [src] trying to wake [t_him] up!"), \
-			)
+	var/t_him = "it"
+	if(gender == MALE)
+		t_him = "him"
+	else if(gender == FEMALE)
+		t_him = "her"
+	sleeping = max(0, src.sleeping - 5)
+	if(!sleeping)
+		resting = 0
+	AdjustParalysis(-3)
+	AdjustStunned(-3)
+	AdjustWeakened(-3)
+	playsound(src, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)
+	M.visible_message(
+		SPAN_INFO("[M] shakes [src] trying to wake [t_him] up!"), \
+		SPAN_INFO("You shake [src] trying to wake [t_him] up!"), \
+	)
 
 /mob/living/carbon/proc/eyecheck()
 	return 0
@@ -220,17 +172,6 @@
 
 /mob/living/carbon/clean_blood()
 	. = ..()
-	if(ishuman(src))
-		var/mob/living/carbon/human/H = src
-		if(isnotnull(H.gloves))
-			if(H.gloves.clean_blood())
-				H.update_inv_gloves(0)
-			H.gloves.germ_level = 0
-		else
-			if(. || H.bloody_hands)
-				H.bloody_hands = 0
-				H.update_inv_gloves(0)
-			H.germ_level = 0
 	update_icons()	//apply the now updated overlays to the mob
 
 

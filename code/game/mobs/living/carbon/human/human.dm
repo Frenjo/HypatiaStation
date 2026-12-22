@@ -967,7 +967,17 @@
 	return TRUE //we applied blood to the item
 
 /mob/living/carbon/human/clean_blood(clean_feet)
-	.=..()
+	. = ..()
+	if(isnotnull(gloves))
+		if(gloves.clean_blood())
+			update_inv_gloves()
+		gloves.germ_level = 0
+	else
+		if(. || bloody_hands)
+			bloody_hands = 0
+			update_inv_gloves()
+		germ_level = 0
+
 	if(clean_feet && !shoes && length(feet_blood_DNA))
 		feet_blood_color = null
 		feet_blood_DNA = null
@@ -982,6 +992,21 @@
 				visible_implants += O
 
 	return(visible_implants)
+
+/mob/living/carbon/human/on_object_yanked(obj/item/object)
+	var/datum/organ/external/affected = null
+	for(var/datum/organ/external/limb in organs) // Find the limb that it's stuck in.
+		if(object in limb.implants)
+			affected = limb
+
+	affected.implants.Remove(object)
+	shock_stage += 10
+	bloody_hands(src)
+
+	//if(prob(10)) //I'M SO ANEMIC I COULD JUST -DIE-.
+	if(prob(40)) //I'M SO ANEMIC I COULD JUST -DIE-.
+		affected.wounds.Add(new /datum/wound/internal_bleeding(15))
+		custom_pain("Something tears wetly in your [affected] as [object] is pulled free!", 1)
 
 /mob/living/carbon/human/proc/handle_embedded_objects()
 	for(var/datum/organ/external/organ in src.organs)

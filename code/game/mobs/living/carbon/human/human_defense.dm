@@ -323,3 +323,25 @@ emp_act
 	var/penetrated_dam = max(0, (damage - max(0, (SS.breach_threshold - SS.damage))))
 	if(penetrated_dam)
 		SS.create_breaches(damtype, penetrated_dam)
+
+// Every layer that's covering us gets its own chance to stop it.
+/mob/living/carbon/human/clothing_stops_disease(body_part)
+	var/list/obj/item/layers
+	switch(body_part)
+		if(HEAD)
+			layers = list(head, wear_mask)
+		if(UPPER_TORSO) // Arms and legs included.
+			layers = list(wear_suit, wear_uniform)
+		if(HANDS)
+			layers = list((wear_suit?.body_parts_covered & HANDS) ? wear_suit : null, gloves)
+		if(FEET)
+			layers = list((wear_suit?.body_parts_covered & FEET) ? wear_suit : null, shoes)
+
+	for(var/obj/item/clothing/layer in layers)
+		if(!prob((layer.permeability_coefficient * 100) - 1))
+			return TRUE
+	return FALSE
+
+// Our limbs handle this by themselves when they're hit.
+/mob/living/carbon/human/embed_thrown_object(obj/object)
+	return

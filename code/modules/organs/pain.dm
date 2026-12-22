@@ -8,7 +8,7 @@
 
 // partname is the name of a body part
 // amount is a num from 1 to 100
-/mob/living/carbon/proc/pain(partname, amount, force, burning = 0)
+/mob/living/carbon/human/proc/pain(partname, amount, force, burning = 0)
 	if(stat >= 2)
 		return
 	if(reagents.has_reagent(/datum/reagent/paracetamol))
@@ -21,7 +21,7 @@
 		return
 	if(world.time < next_pain_time && !force)
 		return
-	if(amount > 10 && ishuman(src))
+	if(amount > 10)
 		if(paralysis)
 			paralysis = max(0, paralysis - round(amount / 10))
 	if(amount > 50 && prob(amount / 5))

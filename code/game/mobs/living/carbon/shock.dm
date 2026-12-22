@@ -28,23 +28,27 @@
 	if(src.analgesic)
 		src.traumatic_shock = 0
 
-	// broken or ripped off organs will add quite a bit of pain
-	if(ishuman(src))
-		var/mob/living/carbon/human/M = src
-		for(var/datum/organ/external/organ in M.organs)
-			if (!organ)
-				continue
-			if((organ.status & ORGAN_DESTROYED) && !organ.amputated)
-				src.traumatic_shock += 60
-			else if(organ.status & ORGAN_BROKEN || organ.open)
-				src.traumatic_shock += 30
-				if(organ.status & ORGAN_SPLINTED)
-					src.traumatic_shock -= 25
+	src.traumatic_shock += get_limb_pain()
 
 	if(src.traumatic_shock < 0)
 		src.traumatic_shock = 0
 
 	return src.traumatic_shock
+
+// Returns how much shock we get from the state of our limbs.
+/mob/living/carbon/proc/get_limb_pain()
+	return 0
+
+// Broken or ripped off limbs add quite a bit of pain.
+/mob/living/carbon/human/get_limb_pain()
+	. = 0
+	for(var/datum/organ/external/limb in organs)
+		if((limb.status & ORGAN_DESTROYED) && !limb.amputated)
+			. += 60
+		else if((limb.status & ORGAN_BROKEN) || limb.open)
+			. += 30
+			if(limb.status & ORGAN_SPLINTED)
+				. -= 25
 
 
 /mob/living/carbon/proc/handle_shock()

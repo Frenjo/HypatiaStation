@@ -139,51 +139,50 @@
 
 // Simpler. Don't specify UI in order for the mob to use its own.
 /mob/proc/UpdateAppearance(list/UI = null)
-	if(ishuman(src))
-		if(UI != null)
-			src.dna.UI = UI
-			src.dna.UpdateUI()
-		dna.check_integrity()
-		var/mob/living/carbon/human/H = src
-		H.r_hair   = dna.GetUIValueRange(DNA_UI_HAIR_R,    255)
-		H.g_hair   = dna.GetUIValueRange(DNA_UI_HAIR_G,    255)
-		H.b_hair   = dna.GetUIValueRange(DNA_UI_HAIR_B,    255)
+	return FALSE
 
-		H.r_facial = dna.GetUIValueRange(DNA_UI_BEARD_R,   255)
-		H.g_facial = dna.GetUIValueRange(DNA_UI_BEARD_G,   255)
-		H.b_facial = dna.GetUIValueRange(DNA_UI_BEARD_B,   255)
+/mob/living/carbon/human/UpdateAppearance(list/UI = null)
+	if(isnotnull(UI))
+		dna.UI = UI
+		dna.UpdateUI()
+	dna.check_integrity()
+	r_hair   = dna.GetUIValueRange(DNA_UI_HAIR_R,    255)
+	g_hair   = dna.GetUIValueRange(DNA_UI_HAIR_G,    255)
+	b_hair   = dna.GetUIValueRange(DNA_UI_HAIR_B,    255)
 
-		H.r_skin   = dna.GetUIValueRange(DNA_UI_SKIN_R,    255)
-		H.g_skin   = dna.GetUIValueRange(DNA_UI_SKIN_G,    255)
-		H.b_skin   = dna.GetUIValueRange(DNA_UI_SKIN_B,    255)
+	r_facial = dna.GetUIValueRange(DNA_UI_BEARD_R,   255)
+	g_facial = dna.GetUIValueRange(DNA_UI_BEARD_G,   255)
+	b_facial = dna.GetUIValueRange(DNA_UI_BEARD_B,   255)
 
-		H.r_eyes   = dna.GetUIValueRange(DNA_UI_EYES_R,    255)
-		H.g_eyes   = dna.GetUIValueRange(DNA_UI_EYES_G,    255)
-		H.b_eyes   = dna.GetUIValueRange(DNA_UI_EYES_B,    255)
+	r_skin   = dna.GetUIValueRange(DNA_UI_SKIN_R,    255)
+	g_skin   = dna.GetUIValueRange(DNA_UI_SKIN_G,    255)
+	b_skin   = dna.GetUIValueRange(DNA_UI_SKIN_B,    255)
 
-		H.s_tone   = 35 - dna.GetUIValueRange(DNA_UI_SKIN_TONE, 220) // Value can be negative.
+	r_eyes   = dna.GetUIValueRange(DNA_UI_EYES_R,    255)
+	g_eyes   = dna.GetUIValueRange(DNA_UI_EYES_G,    255)
+	b_eyes   = dna.GetUIValueRange(DNA_UI_EYES_B,    255)
 
-		if(dna.GetUIState(DNA_UI_GENDER))
-			H.gender = FEMALE
-		else
-			H.gender = MALE
+	s_tone   = 35 - dna.GetUIValueRange(DNA_UI_SKIN_TONE, 220) // Value can be negative.
 
-		//Hair
-		var/hair = dna.GetUIValueRange(DNA_UI_HAIR_STYLE, length(GLOBL.hair_styles_list))
-		if(0 < hair && hair <= length(GLOBL.hair_styles_list))
-			H.h_style = GLOBL.hair_styles_list[hair]
-
-		//Facial Hair
-		var/beard = dna.GetUIValueRange(DNA_UI_BEARD_STYLE, length(GLOBL.facial_hair_styles_list))
-		if(0 < beard && beard <= length(GLOBL.facial_hair_styles_list))
-			H.f_style = GLOBL.facial_hair_styles_list[beard]
-
-		H.update_body(0)
-		H.update_hair()
-
-		return TRUE
+	if(dna.GetUIState(DNA_UI_GENDER))
+		gender = FEMALE
 	else
-		return FALSE
+		gender = MALE
+
+	//Hair
+	var/hair = dna.GetUIValueRange(DNA_UI_HAIR_STYLE, length(GLOBL.hair_styles_list))
+	if(0 < hair && hair <= length(GLOBL.hair_styles_list))
+		h_style = GLOBL.hair_styles_list[hair]
+
+	//Facial Hair
+	var/beard = dna.GetUIValueRange(DNA_UI_BEARD_STYLE, length(GLOBL.facial_hair_styles_list))
+	if(0 < beard && beard <= length(GLOBL.facial_hair_styles_list))
+		f_style = GLOBL.facial_hair_styles_list[beard]
+
+	update_body(0)
+	update_hair()
+
+	return TRUE
 
 // Used below, simple injection modifier.
 /proc/probinj(pr, inj)

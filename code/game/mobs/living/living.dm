@@ -165,31 +165,7 @@ default behaviour is:
 
 //sort of a legacy burn method for /electrocute, /shock, and the e_chair
 /mob/living/proc/burn_skin(burn_amount)
-	if(ishuman(src))
-		//to_world("DEBUG: burn_skin(), mutations=[mutations]")
-		if(MUTATION_SHOCK_PROOF in src.mutations) //shockproof
-			return FALSE
-		if(MUTATION_COLD_RESISTANCE in src.mutations) //fireproof
-			return FALSE
-		var/mob/living/carbon/human/H = src	//make this damage method divide the damage to be done among all the body parts, then burn each body part for that much damage. will have better effect then just randomly picking a body part
-		var/divided_damage = burn_amount / length(H.organs)
-		var/extradam = 0	//added to when organ is at max dam
-		for(var/datum/organ/external/affecting in H.organs)
-			if(!affecting)
-				continue
-			if(affecting.take_damage(0, divided_damage + extradam))	//TODO: fix the extradam stuff. Or, ebtter yet...rewrite this entire proc ~Carn
-				H.UpdateDamageIcon()
-		H.updatehealth()
-		return TRUE
-	else if(isprimitive(src))
-		if(MUTATION_COLD_RESISTANCE in src.mutations) //fireproof
-			return FALSE
-		var/mob/living/carbon/primitive/M = src
-		M.adjustFireLoss(burn_amount)
-		M.updatehealth()
-		return TRUE
-	else if(isAI(src))
-		return FALSE
+	return FALSE
 
 /mob/living/proc/adjustBodyTemp(actual, desired, incrementboost)
 	var/temperature = actual
@@ -416,11 +392,6 @@ default behaviour is:
 	ear_deaf = 0
 	ear_damage = 0
 	heal_overall_damage(getBruteLoss(), getFireLoss())
-
-	// restore all of a human's blood
-	if(ishuman(src))
-		var/mob/living/carbon/human/human_mob = src
-		human_mob.restore_blood()
 
 	// fix all of our organs
 	restore_all_organs()

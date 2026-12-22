@@ -39,6 +39,13 @@ Contains helper procs for airflow, handled in /connection_group.
 	apply_effect(rand(1, 5), WEAKEN)
 	COOLDOWN_START(src, airflow_stun_cooldown, global.vsc.airflow_stun_cooldown)
 
+// Returns TRUE if moving air can't drag us along.
+/mob/proc/resists_airflow()
+	return has_trait(/decl/trait/godmode)
+
+/mob/living/carbon/human/resists_airflow()
+	return ..() || isnotnull(buckled) || has_magnetic_grip()
+
 /atom/movable/proc/check_airflow_movable(n)
 	if(anchored && !ismob(src))
 		return FALSE
@@ -92,15 +99,8 @@ Contains helper procs for airflow, handled in /connection_group.
 		step_away(src, loc)
 	if(ismob(src))
 		var/mob/M = src
-		if(M.has_trait(/decl/trait/godmode))
+		if(M.resists_airflow())
 			return
-		if(ishuman(src))
-			var/mob/living/carbon/human/H = src
-			if(H.buckled)
-				return
-			var/obj/item/clothing/shoes/magboots/boots = H.shoes
-			if(istype(boots) && boots.magpulse)
-				return
 		to_chat(src, SPAN_WARNING("You are sucked away by airflow!"))
 	var/airflow_falloff = 9 - ul_FalloffAmount(airflow_dest) //It's a fast falloff calc.  Very useful.
 	if(airflow_falloff < 1)
@@ -160,14 +160,8 @@ Contains helper procs for airflow, handled in /connection_group.
 		step_away(src, loc)
 	if(ismob(src))
 		var/mob/mob = src
-		if(mob.has_trait(/decl/trait/godmode))
+		if(mob.resists_airflow())
 			return
-		if(ishuman(mob))
-			var/mob/living/carbon/human/human = mob
-			if(human.buckled)
-				return
-			if(isnotnull(human.shoes) && istype(human.shoes, /obj/item/clothing/shoes/magboots) && HAS_ITEM_FLAGS(human.shoes, ITEM_FLAG_NO_SLIP))
-				return
 		to_chat(src, SPAN_WARNING("You are pushed away by airflow!"))
 		last_airflow = world.time
 	var/airflow_falloff = 9 - ul_FalloffAmount(airflow_dest) //It's a fast falloff calc.  Very useful.

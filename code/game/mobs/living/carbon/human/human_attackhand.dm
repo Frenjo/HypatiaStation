@@ -223,3 +223,54 @@
 
 /mob/living/carbon/human/proc/afterattack(atom/target, mob/living/user, inrange, params)
 	return
+
+/mob/living/carbon/human/help_shake_act(mob/living/carbon/M)
+	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_crit))
+		return
+	if(src == M)
+		check_for_injuries()
+		return
+	wear_uniform?.add_fingerprint(M)
+	return ..()
+
+// Tells us how badly hurt each of our limbs is.
+/mob/living/carbon/human/proc/check_for_injuries()
+	visible_message(
+		SPAN_INFO("[src] examines [src.gender == MALE ? "himself" : "herself"]."), \
+		SPAN_INFO("You check yourself for injuries.") \
+	)
+
+	for(var/datum/organ/external/org in organs)
+		var/status = ""
+		var/brutedamage = org.brute_dam
+		var/burndamage = org.burn_dam
+		if(halloss > 0)
+			if(prob(30))
+				brutedamage += halloss
+			if(prob(30))
+				burndamage += halloss
+
+		if(brutedamage > 0)
+			status = "bruised"
+		if(brutedamage > 20)
+			status = "bleeding"
+		if(brutedamage > 40)
+			status = "mangled"
+		if(brutedamage > 0 && burndamage > 0)
+			status += " and "
+		if(burndamage > 40)
+			status += "peeling away"
+
+		else if(burndamage > 10)
+			status += "blistered"
+		else if(burndamage > 0)
+			status += "numb"
+		if(org.status & ORGAN_DESTROYED)
+			status = "MISSING!"
+		if(org.status & ORGAN_MUTATED)
+			status = "weirdly shapen."
+		if(status == "")
+			status = "OK"
+		show_message("\t [status == "OK" ? "\blue " : "\red "]My [org.display_name] is [status].", 1)
+	if((MUTATION_SKELETON in mutations) && isnull(wear_uniform) && isnull(wear_suit))
+		play_xylophone()

@@ -58,24 +58,9 @@ GLOBAL_GLOBL_ALIST_INIT(department_radio_keys, alist(
 	":ч" = CHANNEL_MINING,		"#ч" = CHANNEL_MINING,		".ч" = CHANNEL_MINING
 ))
 
+// Returns TRUE if we can use robot talk.
 /mob/living/proc/binarycheck()
-	if(ispAI(src))
-		return
-
-	if(!ishuman(src))
-		return
-
-	var/mob/living/carbon/human/H = src
-	if(isnotnull(H.l_ear) || isnotnull(H.r_ear))
-		var/obj/item/radio/headset/dongle
-		if(istype(H.l_ear, /obj/item/radio/headset))
-			dongle = H.l_ear
-		else
-			dongle = H.r_ear
-		if(!istype(dongle))
-			return
-		if(dongle.translate_binary)
-			return TRUE
+	return FALSE
 
 /mob/living/say(message, decl/language/speaking = null, verbage = "says", alt_name = "", italics = 0, message_range = world.view, list/used_radios = list())
 	if(stat)

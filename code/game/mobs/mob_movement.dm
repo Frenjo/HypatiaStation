@@ -316,15 +316,8 @@
 		if(isspace(turf))
 			continue
 
-		if(ishuman(src))	// Only humans can wear magboots, so we give them a chance to.
-			var/mob/living/carbon/human/H = src
-			if(isfloorturf(turf) && !lastarea.has_gravity)
-				if(!(istype(H.shoes, /obj/item/clothing/shoes/magboots) && HAS_ITEM_FLAGS(H.shoes, ITEM_FLAG_NO_SLIP)))
-					continue
-
-		else
-			if(isfloorturf(turf) && !lastarea.has_gravity) // No one else gets a chance.
-				continue
+		if(isfloorturf(turf) && !lastarea.has_gravity && !has_magnetic_grip())
+			continue
 		/*
 		if(isfloorturf(turf) && (src.flags & NOGRAV))
 			continue
@@ -358,6 +351,10 @@
 	// If not then we can reset inertia and move.
 	inertia_dir = 0
 	return TRUE
+
+// Returns TRUE if we can hold onto the floor without any gravity, such as by wearing magboots.
+/mob/proc/has_magnetic_grip()
+	return FALSE
 
 /mob/proc/Process_Spaceslipping(prob_slip = 5)
 	// Setup slippage.

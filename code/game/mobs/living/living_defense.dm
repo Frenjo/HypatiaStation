@@ -96,9 +96,7 @@
 
 				if(isliving(W.loc) && W.sharp) //Projectile is embedded and suitable for pinning.
 
-					if(!ishuman(src)) //Handles embedding for non-humans and simple_animals.
-						O.forceMove(src)
-						src.embedded += O
+					embed_thrown_object(O)
 
 					var/turf/T = near_wall(dir, 2)
 
@@ -107,6 +105,11 @@
 						visible_message(SPAN_WARNING("[src] is pinned to the wall by [O]!"), SPAN_WARNING("You are pinned to the wall by [O]!"))
 						src.anchored = TRUE
 						src.pinned += O
+
+// Gets the provided object stuck inside of us, after it was thrown hard enough.
+/mob/living/proc/embed_thrown_object(obj/object)
+	object.forceMove(src)
+	embedded += object
 
 /mob/living/proc/near_wall(direction, distance = 1)
 	var/turf/T = get_step(GET_TURF(src), direction)
