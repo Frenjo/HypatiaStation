@@ -53,7 +53,7 @@
 
 /decl/tech_node/advanced_robot_parts
 	name = "Advanced Robot Parts"
-	desc = "Swaps one of a robot's strengths for another."
+	desc = "Swaps one of a robot's strengths for another, or its legs for a hover unit."
 	category = /decl/tech_category/robotics
 	parents = list(/decl/tech_node/robot_maintenance, /decl/tech_node/synthetic_flashes)
 	designs = list(
@@ -61,7 +61,8 @@
 		/datum/design/robofab/robot_component/heavy_armour,
 		/datum/design/robofab/robot_component/high_speed_actuator,
 		/datum/design/robofab/robot_component/reinforced_actuator,
-		/datum/design/robofab/robot_component/night_vision_camera
+		/datum/design/robofab/robot_component/night_vision_camera,
+		/datum/design/robofab/robot/flying_chassis
 	)
 
 /decl/tech_node/synthetic_flashes

@@ -1,4 +1,6 @@
-/mob/living/silicon/robot/New(loc)
+/mob/living/silicon/robot/New(loc, new_frame_type)
+	if(isnotnull(new_frame_type))
+		frame_type = new_frame_type
 	. = ..()
 
 	wires = new /datum/wires/robot(src)

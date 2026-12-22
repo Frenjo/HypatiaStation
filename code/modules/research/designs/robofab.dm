@@ -12,6 +12,15 @@
 	build_path = /obj/item/robot_part/chassis
 	categories = list("Robot")
 
+/datum/design/robofab/robot/flying_chassis
+	name = "Flying Endoskeleton"
+	desc = "Allows for the construction of endoskeletons with a hover unit instead of legs."
+	req_tech = alist(/decl/tech/magnets = 3, /decl/tech/engineering = 4, /decl/tech/power_storage = 3)
+	materials = alist(/decl/material/steel = 25 MATERIAL_SHEETS)
+	build_time = 50 SECONDS
+	build_path = /obj/item/robot_part/chassis/flying
+	categories = list("Robot")
+
 /datum/design/robofab/robot/torso
 	name = "Torso"
 	materials = alist(/decl/material/steel = 20 MATERIAL_SHEETS)
