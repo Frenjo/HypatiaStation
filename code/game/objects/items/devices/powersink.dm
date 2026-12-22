@@ -22,6 +22,7 @@
 	var/obj/structure/cable/attached		// the attached cable
 
 /obj/item/powersink/Destroy()
+	STOP_PROCESSING(PCobj, src)
 	UNREGISTER_POWER_ITEM(src)
 	attached = null
 	return ..()
@@ -102,13 +103,14 @@
 	if(!attached)
 		return FALSE
 	var/datum/powernet/attached_powernet = attached.get_powernet()
-	if(isnotnull(attached_powernet))
+	if(isnull(attached_powernet))
 		return TRUE
 
 	set_light(12)
 
 	// found a powernet, so drain up to max power from it
 	var/drained = attached_powernet.draw_power(drain_rate)
+	power_drained += drained
 
 	// if tried to drain more than available on powernet
 	// now look for APCs and drain their cells
