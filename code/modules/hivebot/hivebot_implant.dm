@@ -198,7 +198,7 @@
 	data["implant_cost"] = get_cost_ui_data(hivebot_hive.implant_cost)
 	var/can_make = hivebot_hive.has_system(/decl/hivebot_system/neural_links)
 	data["implant_available"] = can_make && hivebot_hive.has_materials(hivebot_hive.implant_cost)
-	data["implant_problem"] = can_make ? null : "Recover [/decl/hivebot_system/neural_links::name] first."
+	data["neural_problem"] = can_make ? null : "Recover [/decl/hivebot_system/neural_links::name] first."
 
 // We can't tell anything about somebody unless we can reach them.
 /obj/item/implant/hivebot/proc/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)

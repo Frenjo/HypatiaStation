@@ -16,7 +16,7 @@
 	var/max_damage = 0 // How much damage we can take when we're holding something that isn't a robot part, such as a power cell.
 	var/mob/living/silicon/robot/owner
 
-	var/external_type = null // The kind of part that fits us, which includes its subtypes. This is also what new robots have.
+	var/external_type = null // The kind of part that fits us, which includes its subtypes. This is also what most new robots have.
 	var/obj/item/wrapped = null // The wrapped device(e.g. radio), only set if external_type isn't null.
 
 /datum/robot_component/New(mob/living/silicon/robot/robby)
@@ -199,6 +199,27 @@
 			bonus += part_delay
 	. += max(bonus, -ROBOT_MAX_SPEED_BONUS)
 
+// Returns the type of part that we have in one of our slots when we're created.
+/mob/living/silicon/robot/proc/get_starting_part_type(component_name)
+	var/datum/robot_component/component = components[component_name]
+	return component.external_type
+
+// Returns the part which decides whether we can use robot talk or a hive's trinary, or null if it isn't working.
+/mob/living/silicon/robot/proc/get_binary_link()
+	RETURN_TYPE(/obj/item/robot_part/component/binary_communication_device)
+
+	if(!is_component_functioning(ROBOT_SLOT_BINARY_LINK))
+		return null
+	var/datum/robot_component/component = components[ROBOT_SLOT_BINARY_LINK]
+	return component.get_part()
+
+// Makes sure that we know the language that our link is for. We don't forget the other one, or we'd end up saying things out loud instead.
+/mob/living/silicon/robot/proc/learn_link_language()
+	var/datum/robot_component/component = components?[ROBOT_SLOT_BINARY_LINK] // New robots have a model before they have any components.
+	var/obj/item/robot_part/component/binary_communication_device/link = component?.get_part()
+	if(isnotnull(link))
+		add_language(link.language_type)
+
 /obj/item/broken_device
 	name = "broken component"
 	icon = 'icons/obj/items/robot_component.dmi'
@@ -230,11 +251,22 @@
 /obj/item/robot_part/component/proc/on_remove(mob/living/silicon/robot/robby)
 	return
 
+/*
+ * Binary Communication Device
+ *
+ * There's another version of this which hivebots use, see hivebot_link.dm.
+ */
 /obj/item/robot_part/component/binary_communication_device
 	name = "binary communication device"
 	icon_state = "binary_link"
 
 	broken_icon_state = "binary_link_broken"
+
+	var/language_type = /decl/language/binary // The channel that robots can use while they have us.
+
+/obj/item/robot_part/component/binary_communication_device/on_fit(mob/living/silicon/robot/robby)
+	. = ..()
+	robby.add_language(language_type)
 
 /*
  * Actuators

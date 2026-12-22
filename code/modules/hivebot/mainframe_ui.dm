@@ -282,6 +282,7 @@
 
 /mob/living/silicon/hivebot_mainframe/proc/add_crew_ui_data(alist/data)
 	add_implant_ui_data(data)
+	add_link_ui_data(data)
 	data["heard_channels"] = jointext(list(CHANNEL_COMMON) + hivebot_hive.get_heard_channels(), ", ")
 	data["spoken_channels"] = isnull(hivebot_hive.get_online_relay()) ? "Nothing" : CHANNEL_COMMON
 	data["shared_ids"] = list()
@@ -518,6 +519,11 @@
 		var/obj/item/implantcase/hivebot/implant_case = hivebot_hive.make_implant()
 		if(isnotnull(implant_case))
 			to_chat(src, SPAN_INFO("You make \a [implant_case]."))
+
+	else if(topic.has("make_link"))
+		var/obj/item/robot_part/component/binary_communication_device/hivebot/link = hivebot_hive.make_link()
+		if(isnotnull(link))
+			to_chat(src, SPAN_INFO("You make \a [link]."))
 
 	else if(topic.has("implant_link"))
 		var/obj/item/implant/hivebot/implant = locate(topic.get("implant_link")) in hivebot_hive.implants

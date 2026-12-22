@@ -22,6 +22,8 @@
 	for_no_type_check(var/obj/machinery/hivebot/structure, structures)
 		structure.hivebot_hive = null
 	structures.Cut()
+	for_no_type_check(var/obj/item/robot_part/component/binary_communication_device/hivebot/link, links.Copy())
+		link.set_hive(null)
 	mainframe = null
 	return ..()
 
@@ -49,6 +51,7 @@
 	hivebot.hivebot_hive?.remove_hivebot(hivebot)
 	hivebot.hivebot_hive = src
 	hivebots.Add(hivebot)
+	claim_link(hivebot)
 	update_radio(hivebot)
 
 /datum/hivebot_hive/proc/remove_hivebot(mob/living/silicon/robot/hivebot/hivebot)

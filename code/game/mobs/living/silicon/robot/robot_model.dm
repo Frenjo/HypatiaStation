@@ -71,6 +71,7 @@
 
 	// Languages
 	model.add_languages(src)
+	learn_link_language()
 
 	// Pushable status
 	if(!model.can_be_pushed)

@@ -1,7 +1,7 @@
 /*
  * Trinary
  *
- * The hivebots' own version of binary. Only members of the same hive, and anybody with one of its implants, can hear each other.
+ * The hivebots' own version of binary. Only a mainframe, and anybody with one of its links or implants, can hear each other.
  */
 /decl/language/binary/trinary
 	name = "Hivebot Talk"

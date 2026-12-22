@@ -28,6 +28,7 @@ GLOBAL_GLOBL_LIST_NEW(datum/hivebot_hive/awakened_hivebot_hives)
 /datum/hivebot_hive/proc/lose_mainframe()
 	end_call_early()
 	silence_implants()
+	silence_links()
 	QDEL_NULL(gps)
 	mainframe_name = mainframe.name
 	mainframe = null

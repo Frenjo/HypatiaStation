@@ -82,7 +82,7 @@
 
 /decl/hivebot_system/neural_links
 	name = "Neural Links"
-	description = "The mainframe can make implants, which link people to the hive."
+	description = "The mainframe can make implants for people and links for robots, which connect them to the hive."
 	available_time = 20 MINUTES
 	recovery_time = 6 MINUTES
 	circuit_tech = alist(/decl/tech/biotech = 5)

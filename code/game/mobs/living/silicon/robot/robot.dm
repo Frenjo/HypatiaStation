@@ -62,7 +62,8 @@
 	for(var/component_name in components)
 		var/datum/robot_component/component = components[component_name]
 		component.installed = ROBOT_COMPONENT_INSTALLED
-		component.wrapped = isnotnull(component.external_type) ? new component.external_type() : cell // Only the power cell has no external type.
+		var/part_type = get_starting_part_type(component_name)
+		component.wrapped = isnotnull(part_type) ? new part_type() : cell // Only the power cell has no external type.
 		component.get_part()?.on_fit(src)
 
 // Plays the sound which is heard when we're created.
@@ -87,7 +88,10 @@
 	set_connected_ai(null)
 	for(var/component_name in components)
 		var/datum/robot_component/component = components[component_name]
-		component.get_part()?.on_remove(src)
+		var/obj/item/robot_part/component/part = component.get_part()
+		if(isnotnull(part))
+			component.remove()
+			qdel(part)
 	return ..()
 
 // this function shows information about the malf_ai gameplay type in the status screen

@@ -43,6 +43,7 @@
 
 /decl/language/binary/broadcast(mob/living/speaker, message, speaker_mask)
 	if(!can_transmit(speaker))
+		to_chat(speaker, SPAN_WARNING("You can't reach anybody through [lowertext(name)] at the moment."))
 		return
 	if(isnull(message))
 		return
