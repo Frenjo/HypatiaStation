@@ -1,3 +1,11 @@
+// Turns off every active gene in our DNA, along with their effects.
+/mob/living/carbon/proc/switch_off_genes()
+	for(var/gene_type in active_genes.Copy())
+		if(gene_type == /decl/gene/monkey) // This would turn monkeys into humans.
+			continue
+		var/decl/gene/gene = GET_DECL_INSTANCE(gene_type)
+		gene.switch_off(src)
+
 // (Re-)Apply mutations.
 // TODO: Turn into a /mob proc, change inj to a bitflag for various forms of differing behavior.
 // M: Mob to mess with

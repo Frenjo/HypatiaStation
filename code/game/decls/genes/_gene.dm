@@ -45,6 +45,17 @@
 /decl/gene/proc/deactivate(mob/M, connected, flags)
 	return
 
+/*
+ * Turns the gene off in the provided mob's DNA as well as undoing its effects, so that it can be turned on again later.
+ */
+/decl/gene/proc/switch_off(mob/M)
+	SHOULD_NOT_OVERRIDE(TRUE)
+
+	M.dna?.SetSEState(block, FALSE)
+	deactivate(M)
+	M.active_genes.Remove(type)
+	M.update_icon = 1
+
 // This section inspired by goone's bioEffects.
 
 /*

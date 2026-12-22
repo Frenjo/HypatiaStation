@@ -420,7 +420,7 @@ CONTROLLER_DEF(jobs)
 			H.equip_to_slot_or_del(new H.species.survival_kit(H), SLOT_ID_R_HAND)
 
 	//Gives glasses to the vision impaired
-	if(H.disabilities & NEARSIGHTED)
+	if(H.has_trait(/decl/trait/nearsighted))
 		var/equipped = H.equip_to_slot_or_del(new /obj/item/clothing/glasses/regular(H), SLOT_ID_GLASSES)
 		if(equipped != 1)
 			var/obj/item/clothing/glasses/G = H.glasses

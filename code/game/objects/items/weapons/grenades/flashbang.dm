@@ -93,7 +93,7 @@
 		if(!banglet && !(istype(src , /obj/item/grenade/flashbang/clusterbang)))
 			if(prob(M.ear_damage - 10 + 5))
 				to_chat(M, SPAN_WARNING("You can't hear anything!"))
-				M.sdisabilities |= DEAF
+				M.add_trait(/decl/trait/deaf, /obj/item/grenade/flashbang)
 	else
 		if(M.ear_damage >= 5)
 			to_chat(M, SPAN_WARNING("Your ears start to ring!"))

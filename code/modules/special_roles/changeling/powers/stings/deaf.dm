@@ -20,8 +20,5 @@
 
 /decl/changeling_power/sting/deaf/affect_victim(mob/living/carbon/user, datum/changeling/changeling, mob/living/carbon/victim)
 	to_chat(victim, SPAN_DANGER("Your ears pop and begin ringing loudly!"))
-	if(!(victim.sdisabilities & DEAF)) // Don't cure them of it if they already were.
-		victim.sdisabilities |= DEAF
-		spawn(300)
-			victim?.sdisabilities &= ~DEAF
+	victim.add_temporary_trait(/decl/trait/deaf, type, 30 SECONDS)
 	return TRUE

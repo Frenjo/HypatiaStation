@@ -17,6 +17,18 @@
 // Allows a mob to use things that need some dexterity, such as machinery, guns and scanners.
 /decl/trait/advanced_tool_user
 
+// Permanent blindness, it doesn't heal by itself like eye_blind does.
+/decl/trait/blind
+
+// Permanent deafness, it doesn't heal by itself like ear_deaf does.
+/decl/trait/deaf
+
+// Stops a mob from speaking.
+/decl/trait/mute
+
+// Blurs the edges of a mob's vision, unless they're wearing prescription glasses.
+/decl/trait/nearsighted
+
 // Makes a mob look dead while they're still alive, they can't move or do anything.
 /decl/trait/fake_death
 

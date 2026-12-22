@@ -66,7 +66,7 @@
 		)
 
 		if(ishuman(M) || isprimitive(M))	//robots and aliens are unaffected
-			if(M.stat == DEAD || M.sdisabilities & BLIND)	//mob is dead or fully blind
+			if(M.stat == DEAD || M.has_trait(/decl/trait/blind))	//mob is dead or fully blind
 				to_chat(user, SPAN_NOTICE("[M]'s pupils do not react to the light!"))
 			else if(MUTATION_XRAY in M.mutations)	//mob has X-RAY vision
 				M.flash_screen() //Yes, you can still get flashed wit X-Ray.

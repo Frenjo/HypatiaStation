@@ -204,7 +204,7 @@
 		client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
 
 	if(stat != DEAD && !blinded)
-		if(disabilities & NEARSIGHTED)
+		if(has_trait(/decl/trait/nearsighted))
 			client.screen.Add(GLOBL.global_hud.vimpaired)
 
 		if(eye_blurry)

@@ -303,7 +303,7 @@ var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 /proc/is_blind(A)
 	if(iscarbon(A))
 		var/mob/living/carbon/C = A
-		if(C.sdisabilities & BLIND || C.blinded)
+		if(C.has_trait(/decl/trait/blind) || C.blinded)
 			return TRUE
 	return FALSE
 

@@ -337,9 +337,9 @@
 						dat += "<td>[i.name]</td><td>N/A</td><td>[i.damage]</td><td>[infection]:[mech]</td><td></td>"
 						dat += "</tr>"
 					dat += "</table>"
-					if(occupant.sdisabilities & BLIND)
+					if(occupant.has_trait(/decl/trait/blind))
 						dat += "<font color='red'>Cataracts detected.</font><BR>"
-					if(occupant.disabilities & NEARSIGHTED)
+					if(occupant.has_trait(/decl/trait/nearsighted))
 						dat += "<font color='red'>Retinal misalignment detected.</font><BR>"
 			else
 				dat += "\The [src] is empty."

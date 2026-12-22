@@ -99,9 +99,9 @@
 
 	density = !( lying )
 
-	if(sdisabilities & BLIND)
+	if(has_trait(/decl/trait/blind))
 		blinded = 1
-	if(sdisabilities & DEAF)
+	if(has_trait(/decl/trait/deaf))
 		ear_deaf = 1
 
 	if(eye_blurry > 0)
@@ -186,7 +186,7 @@
 	client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
 
 	if(stat != DEAD && !blinded)
-		if(disabilities & NEARSIGHTED)
+		if(has_trait(/decl/trait/nearsighted))
 			client.screen.Add(GLOBL.global_hud.vimpaired)
 
 		if(eye_blurry)

@@ -95,7 +95,7 @@
 	if(!(speaking in languages))
 		return FALSE
 	if(HAS_LANGUAGE_FLAGS(speaking, LANGUAGE_FLAG_NONVERBAL))
-		if((sdisabilities & BLIND || blinded || stat) || !(other in view(src)))
+		if((has_trait(/decl/trait/blind) || blinded || stat) || !(other in view(src)))
 			return FALSE
 	return TRUE
 

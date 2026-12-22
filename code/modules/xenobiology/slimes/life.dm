@@ -271,9 +271,9 @@
 
 	src.density = !src.lying
 
-	if(src.sdisabilities & BLIND)
+	if(has_trait(/decl/trait/blind))
 		src.blinded = 1
-	if(src.sdisabilities & DEAF)
+	if(has_trait(/decl/trait/deaf))
 		src.ear_deaf = 1
 
 	if(src.eye_blurry > 0)

@@ -1,7 +1,7 @@
 /////////////////////
 // DISABILITY GENES
 //
-// These activate either a mutation, disability, or sdisability.
+// These activate either a mutation, disability, or trait.
 //
 // Gene is always activated.
 /////////////////////
@@ -14,8 +14,8 @@
 	// Disability to give (or 0)
 	var/disability = 0
 
-	// SDisability to give (or 0)
-	var/sdisability = 0
+	// Typepath of the trait to give, if any.
+	var/trait_type = null
 
 	// Activation message
 	var/activation_message = ""
@@ -31,8 +31,8 @@
 		M.mutations.Add(mutation)
 	if(disability)
 		M.disabilities |= disability
-	if(mutation)
-		M.sdisabilities |= sdisability
+	if(isnotnull(trait_type))
+		M.add_trait(trait_type, type)
 	if(activation_message)
 		to_chat(M, SPAN_WARNING("[activation_message]"))
 	else
@@ -42,11 +42,11 @@
 	if(mutation && (mutation in M.mutations))
 		M.mutations.Remove(mutation)
 	if(disability)
-		M.disabilities -= disability
-	if(mutation)
-		M.sdisabilities -= sdisability
+		M.disabilities &= ~disability
+	if(isnotnull(trait_type))
+		M.remove_trait(trait_type, type)
 	if(deactivation_message)
-		to_chat(M, SPAN_WARNING("[activation_message]"))
+		to_chat(M, SPAN_WARNING("[deactivation_message]"))
 	else
 		testing("[name] has no deactivation message.")
 
@@ -115,7 +115,7 @@
 /decl/gene/disability/blindness
 	name = "Blindness"
 	activation_message = "You can't seem to see anything."
-	sdisability = BLIND
+	trait_type = /decl/trait/blind
 
 /decl/gene/disability/blindness/New()
 	. = ..()
@@ -125,7 +125,7 @@
 /decl/gene/disability/deaf
 	name = "Deafness"
 	activation_message = "It's kinda quiet."
-	sdisability = DEAF
+	trait_type = /decl/trait/deaf
 
 /decl/gene/disability/deaf/New()
 	. = ..()
@@ -139,7 +139,7 @@
 /decl/gene/disability/nearsighted
 	name = "Nearsightedness"
 	activation_message = "Your eyes feel weird..."
-	disability = NEARSIGHTED
+	trait_type = /decl/trait/nearsighted
 
 /decl/gene/disability/nearsighted/New()
 	. = ..()

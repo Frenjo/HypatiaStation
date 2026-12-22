@@ -27,7 +27,7 @@
 			continue
 
 		if(virus_type == /datum/disease/dnaspread)		//Dnaspread needs strain_data set to work.
-			if(isnull(H.dna) || (H.sdisabilities & BLIND))	//A blindness disease would be the worst.
+			if(isnull(H.dna) || H.has_trait(/decl/trait/blind))	//A blindness disease would be the worst.
 				continue
 			var/datum/disease/dnaspread/D = new /datum/disease/dnaspread()
 			D.strain_data["name"] = H.real_name

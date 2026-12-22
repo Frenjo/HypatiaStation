@@ -389,12 +389,12 @@
 				to_chat(H, SPAN_WARNING("Your eyes are really starting to hurt. This can't be good for you!"))
 			if(E.damage >= E.min_broken_damage)
 				to_chat(H, SPAN_WARNING("You go blind!"))
-				H.sdisabilities |= BLIND
+				H.add_trait(/decl/trait/blind, /obj/item/welding_torch)
 			else if(E.damage >= E.min_bruised_damage)
 				to_chat(H, SPAN_WARNING("You go blind!"))
 				H.eye_blind = 5
 				H.eye_blurry = 5
-				H.make_temporarily_nearsighted(10 SECONDS)
+				H.add_temporary_trait(/decl/trait/nearsighted, /obj/item/welding_torch, 10 SECONDS)
 	return
 
 /obj/item/welding_torch/attack(mob/M, mob/user)

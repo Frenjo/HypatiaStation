@@ -66,6 +66,9 @@
 					adjustFireLoss(-5)
 
 	if((MUTATION_HULK in mutations) && health <= 25)
+		var/decl/gene/basic/hulk/hulk_gene = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(hulk_gene.is_active(src))
+			hulk_gene.switch_off(src)
 		mutations.Remove(MUTATION_HULK)
 		to_chat(src, SPAN_WARNING("You suddenly feel very weak."))
 		Weaken(3)
@@ -301,7 +304,7 @@
 				adjustHalLoss(-1)
 
 		//Eyes
-		if(sdisabilities & BLIND)	//disabled-blind, doesn't get better on its own
+		if(has_trait(/decl/trait/blind))	//disabled-blind, doesn't get better on its own
 			blinded = 1
 		else if(eye_blind)			//blindness, heals slowly over time
 			eye_blind = max(eye_blind-1,0)
@@ -310,7 +313,7 @@
 			eye_blurry = max(eye_blurry-1, 0)
 
 		//Ears
-		if(sdisabilities & DEAF)		//disabled-deaf, doesn't get better on its own
+		if(has_trait(/decl/trait/deaf))		//disabled-deaf, doesn't get better on its own
 			ear_deaf = max(ear_deaf, 1)
 		else if(ear_deaf)			//deafness, heals slowly over time
 			ear_deaf = max(ear_deaf-1, 0)
@@ -353,7 +356,7 @@
 	client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
 
 	if(stat != DEAD && !blinded)
-		if(disabilities & NEARSIGHTED)
+		if(has_trait(/decl/trait/nearsighted))
 			client.screen += GLOBL.global_hud.vimpaired
 
 		if(eye_blurry)

@@ -344,9 +344,9 @@
 /datum/reagent/ryetalyn/on_mob_life(mob/living/carbon/C)
 	var/needs_update = length(C.mutations)
 
+	C.switch_off_genes()
 	C.mutations = list()
-	C.disabilities = 0
-	C.sdisabilities = 0
+	C.cure_disabilities()
 
 	// Might need to update appearance for hulk etc.
 	if(needs_update && ishuman(C))
@@ -554,8 +554,7 @@
 	C.adjustToxLoss(-5)
 	C.hallucination = 0
 	C.setBrainLoss(0)
-	C.disabilities = 0
-	C.sdisabilities = 0
+	C.cure_disabilities()
 	C.eye_blurry = 0
 	C.eye_blind = 0
 	C.SetWeakened(0)

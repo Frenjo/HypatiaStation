@@ -193,7 +193,7 @@
 	if(!istype(M))
 		return
 	if(M.health <= 25)
-		M.mutations.Remove(MUTATION_HULK)
+		switch_off(M)
 		M.update_mutations()		//update our mutation overlays
 		to_chat(M, SPAN_WARNING("You suddenly feel very weak."))
 		M.Weaken(3)

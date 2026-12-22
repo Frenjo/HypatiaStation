@@ -46,13 +46,7 @@
 #define MUTATION_SMALL_SIZE			110		// table climbing
 
 // Disabilities.
-#define NEARSIGHTED	BITFLAG(0)
 #define EPILEPSY	BITFLAG(1)
 #define COUGHING	BITFLAG(2)
 #define TOURETTES	BITFLAG(3)
 #define NERVOUS		BITFLAG(4)
-
-// sdisabilities.
-#define BLIND	BITFLAG(0)
-#define MUTE	BITFLAG(1)
-#define DEAF	BITFLAG(2)

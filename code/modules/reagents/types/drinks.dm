@@ -93,7 +93,7 @@
 			//nothing
 		if(21 to INFINITY)
 			if(prob(data["special"] - 10))
-				C.disabilities &= ~NEARSIGHTED
+				C.cure_trait(/decl/trait/nearsighted)
 	data["special"]++
 
 /datum/reagent/drink/berryjuice

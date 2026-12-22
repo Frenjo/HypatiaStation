@@ -16,9 +16,9 @@
 		C.eye_blurry += 50
 		C.eye_blind += 20
 		if(prob(5))
-			C.disabilities |= NEARSIGHTED
+			C.add_trait(/decl/trait/nearsighted, type)
 			if(prob(10))
-				C.sdisabilities |= BLIND
+				C.add_trait(/decl/trait/blind, type)
 		C.show_message(SPAN_WARNING("Suddenly you see red flash that blinds you."), 3)
 		affected = TRUE
 	if(!affected)

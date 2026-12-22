@@ -38,17 +38,17 @@
 	if(!type)
 		return
 
-	if(type & 1 && (sdisabilities & BLIND || blinded || paralysis)) // Vision-related.
+	if(type & 1 && (has_trait(/decl/trait/blind) || blinded || paralysis)) // Vision-related.
 		if(!alt || !alt_type)
 			return
 		msg = alt
 		type = alt_type
-	if(type & 2 && (sdisabilities & DEAF || ear_deaf)) // Hearing-related.
+	if(type & 2 && (has_trait(/decl/trait/deaf) || ear_deaf)) // Hearing-related.
 		if(!alt || !alt_type)
 			return
 		msg = alt
 		type = alt_type
-		if((type & 1 && sdisabilities & BLIND))
+		if((type & 1) && has_trait(/decl/trait/blind))
 			return
 
 	// Added voice muffling for Issue 41.

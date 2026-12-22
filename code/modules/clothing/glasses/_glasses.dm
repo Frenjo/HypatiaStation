@@ -222,7 +222,7 @@
 		if(M.glasses == src)
 			M.eye_blind = 3
 			M.eye_blurry = 5
-			M.make_temporarily_nearsighted(10 SECONDS)
+			M.add_temporary_trait(/decl/trait/nearsighted, /obj/item/clothing/glasses/thermal, 10 SECONDS)
 	..()
 
 /obj/item/clothing/glasses/thermal/syndi	//These are now a traitor item, concealed as mesons.	-Pete

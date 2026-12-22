@@ -156,8 +156,8 @@
 		SPAN_INFO_B("You cauterize the incision around [target]'s eyes with \the [tool].")
 	)
 	if(target.op_stage.eyes == 3)
-		target.disabilities &= ~NEARSIGHTED
-		target.sdisabilities &= ~BLIND
+		target.cure_trait(/decl/trait/nearsighted)
+		target.cure_trait(/decl/trait/blind)
 		eyes.damage = 0
 	target.op_stage.eyes = 0
 

@@ -52,7 +52,7 @@
 
 	// Mute disability
 	//TODO: handle_speech_problems
-	if(src.sdisabilities & MUTE)
+	if(has_trait(/decl/trait/mute))
 		return
 
 	//TODO: handle_speech_problems

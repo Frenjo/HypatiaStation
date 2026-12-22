@@ -191,7 +191,7 @@
 	if(silent)
 		message = ""
 		handled = 1
-	if(sdisabilities & MUTE)
+	if(has_trait(/decl/trait/mute))
 		message = ""
 		handled = 1
 	if(wear_mask)

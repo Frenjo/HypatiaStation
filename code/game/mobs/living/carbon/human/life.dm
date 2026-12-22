@@ -1148,7 +1148,7 @@
 
 
 		//Eyes
-		if(sdisabilities & BLIND)	//disabled-blind, doesn't get better on its own
+		if(has_trait(/decl/trait/blind))	//disabled-blind, doesn't get better on its own
 			blinded = 1
 		else if(eye_blind)			//blindness, heals slowly over time
 			eye_blind = max(eye_blind - 1, 0)
@@ -1160,7 +1160,7 @@
 			eye_blurry = max(eye_blurry - 1, 0)
 
 		//Ears
-		if(sdisabilities & DEAF)	//disabled-deaf, doesn't get better on its own
+		if(has_trait(/decl/trait/deaf))	//disabled-deaf, doesn't get better on its own
 			ear_deaf = max(ear_deaf, 1)
 		else if(ear_deaf)			//deafness, heals slowly over time
 			ear_deaf = max(ear_deaf - 1, 0)
@@ -1267,7 +1267,7 @@
 		if(!seer && !glasses_processed)
 			see_invisible = SEE_INVISIBLE_LIVING
 
-		if(disabilities & NEARSIGHTED)	//this looks meh but saves a lot of memory by not requiring to add var/prescription
+		if(has_trait(/decl/trait/nearsighted))	//this looks meh but saves a lot of memory by not requiring to add var/prescription
 			if(isnotnull(glasses))		//to every /obj/item
 				var/obj/item/clothing/glasses/G = glasses
 				if(!G.prescription)

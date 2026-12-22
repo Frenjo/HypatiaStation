@@ -205,7 +205,7 @@
 	amt_eye_blurry = 20
 
 /obj/effect/proc_holder/spell/targeted/genetic/blind
-	disabilities = 1
+	traits = list(/decl/trait/nearsighted)
 	duration = 300
 
 

@@ -44,6 +44,22 @@
 	added_traits = remove_trait_source(added_traits, trait_type, source)
 	on_trait_changed(trait_type, had_trait)
 
+// Gives us a trait which goes away by itself after the provided duration.
+/mob/proc/add_temporary_trait(trait_type, source, duration)
+	SHOULD_NOT_OVERRIDE(TRUE)
+
+	var/temporary_source = "[source] until [world.time + duration]" // Stops one from ending another early, or a permanent one.
+	add_trait(trait_type, temporary_source)
+	spawn(duration)
+		remove_trait(trait_type, temporary_source)
+
+// Takes a trait away from every source that's given it to us. We keep it if we were born with it.
+/mob/proc/cure_trait(trait_type)
+	SHOULD_NOT_OVERRIDE(TRUE)
+
+	for(var/source in added_traits?[trait_type]?.Copy())
+		remove_trait(trait_type, source)
+
 // Stops us from having a trait, no matter where it's from, until the same source unblocks it.
 /mob/proc/block_trait(trait_type, source)
 	SHOULD_NOT_OVERRIDE(TRUE)
@@ -97,6 +113,17 @@
 	if(!length(sources))
 		trait_sources.Remove(trait_type)
 	return length(trait_sources) ? trait_sources : null
+
+/*
+ * Disabilities
+ */
+// Cures every disability, no matter what caused it.
+/mob/proc/cure_disabilities()
+	disabilities = 0
+	cure_trait(/decl/trait/blind)
+	cure_trait(/decl/trait/deaf)
+	cure_trait(/decl/trait/mute)
+	cure_trait(/decl/trait/nearsighted)
 
 /*
  * Advanced tool user

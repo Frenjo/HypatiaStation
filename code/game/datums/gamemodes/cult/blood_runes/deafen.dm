@@ -17,7 +17,7 @@
 		C.show_message(SPAN_WARNING("The world around you suddenly becomes quiet."), 3)
 		affected = TRUE
 		if(prob(1))
-			C.sdisabilities |= DEAF
+			C.add_trait(/decl/trait/deaf, type)
 	if(!affected)
 		fizzle(user, source)
 		return
