@@ -84,7 +84,7 @@
 	if(isnotnull(network2) && transfer_moles2)
 		network2.update = TRUE
 
-	if(isnotnull(network3))
+	if(isnotnull(network3) && (transfer_moles1 || transfer_moles2))
 		network3.update = TRUE
 
 	return 1

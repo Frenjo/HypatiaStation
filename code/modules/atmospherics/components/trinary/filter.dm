@@ -131,14 +131,15 @@
 		air2.merge(filtered_out)
 		air3.merge(removed)
 
-	if(isnotnull(network2))
-		network2.update = TRUE
+		// The networks only need to remix if some gas has actually moved.
+		if(isnotnull(network1))
+			network1.update = TRUE
 
-	if(isnotnull(network3))
-		network3.update = TRUE
+		if(isnotnull(network2))
+			network2.update = TRUE
 
-	if(isnotnull(network1))
-		network1.update = TRUE
+		if(isnotnull(network3))
+			network3.update = TRUE
 
 	return 1
 
