@@ -38,9 +38,11 @@ PROCESS_DEF(initialisation)
 		A.late_initialise()
 	late_loaders.Cut()
 
+	// These still need late initialising before they're deleted, as that's when mapping helpers do their job.
 	for_no_type_check(var/atom/A, late_qdels)
 		if(GC_DESTROYED(A))
 			continue
+		A.late_initialise()
 		qdel(A)
 	late_qdels.Cut()
 
@@ -94,6 +96,7 @@ PROCESS_DEF(initialisation)
 				if(mapload)
 					late_qdels.Add(A)
 				else
+					A.late_initialise()
 					qdel(A)
 
 /proc/queue_for_initialisation(atom/A)
