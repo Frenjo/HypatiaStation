@@ -27,7 +27,8 @@
 	flying_sprite_path = 'icons/mob/silicon/robot/janitor_flying.dmi'
 	flying_sprites = list(
 		"Drone" = "drone-janitor",
-		"Eyebot" = "eyebot-janitor"
+		"Eyebot" = "eyebot-janitor",
+		"Twin-Pod" = "twinpod-janitor"
 	)
 	flying_select_sprite = "drone-janitor"
 

@@ -29,7 +29,8 @@
 	flying_sprite_path = 'icons/mob/silicon/robot/peacekeeper_flying.dmi'
 	flying_sprites = list(
 		"Drone" = "drone-peacekeeper",
-		"Eyebot" = "eyebot-peacekeeper"
+		"Eyebot" = "eyebot-peacekeeper",
+		"Twin-Pod" = "twinpod-peacekeeper"
 	)
 	flying_select_sprite = "drone-peacekeeper"
 

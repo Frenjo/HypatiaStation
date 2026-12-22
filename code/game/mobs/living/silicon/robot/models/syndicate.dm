@@ -34,7 +34,8 @@
 	flying_sprite_path = 'icons/mob/silicon/robot/syndicate_flying.dmi'
 	flying_sprites = list(
 		"Drone" = "drone-syndicate",
-		"Eyebot" = "eyebot-syndicate"
+		"Eyebot" = "eyebot-syndicate",
+		"Twin-Pod" = "twinpod-syndicate"
 	)
 	flying_select_sprite = "drone-syndicate"
 

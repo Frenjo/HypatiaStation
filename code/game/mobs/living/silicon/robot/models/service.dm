@@ -33,7 +33,9 @@
 	flying_sprite_path = 'icons/mob/silicon/robot/service_flying.dmi'
 	flying_sprites = list(
 		"Drone" = "drone-service",
-		"Hydroponics Drone" = "drone-hydroponics"
+		"Hydroponics Drone" = "drone-hydroponics",
+		"Twin-Pod" = "twinpod-service",
+		"Hydroponics Twin-Pod" = "twinpod-hydroponics"
 	)
 	flying_select_sprite = "drone-service"
 

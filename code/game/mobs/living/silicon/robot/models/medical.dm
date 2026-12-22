@@ -34,7 +34,10 @@
 		"Drone" = "drone-medical",
 		"Surgery Drone" = "drone-surgery",
 		"Chemistry Drone" = "drone-chemistry",
-		"Eyebot" = "eyebot-medical"
+		"Eyebot" = "eyebot-medical",
+		"Twin-Pod" = "twinpod-medical",
+		"Surgery Twin-Pod" = "twinpod-surgery",
+		"Chemistry Twin-Pod" = "twinpod-chemistry"
 	)
 	flying_select_sprite = "drone-medical"
 

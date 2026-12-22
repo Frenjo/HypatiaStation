@@ -24,17 +24,15 @@
 			icon = initial(icon)
 
 	var/is_combat = istype(model, /obj/item/robot_model/combat)
+	var/is_mobile = is_combat && istype(module_active, /obj/item/robot_module/combat_mobility)
 	if(is_combat)
-		icon_state = model_sprite
+		icon_state = (is_mobile && hovering) ? "[model_sprite]-overcharge" : model_sprite
 
-	update_eye_lights() // Comes before rolling and overcharging, as those sprites don't have their own eyes.
+	update_eye_lights() // Comes before rolling, as those sprites don't have their own eyes.
 
-	if(is_combat && istype(module_active, /obj/item/robot_module/combat_mobility))
-		if(hovering)
-			icon_state = "[model_sprite]-overcharge"
-		else if(!frame_type::can_hover)
-			icon_state = "[model_sprite]-roll"
-			remove_overlay(eye_lights) // Our head's tucked in.
+	if(is_mobile && !frame_type::can_hover)
+		icon_state = "[model_sprite]-roll"
+		remove_overlay(eye_lights) // Our head's tucked in.
 
 	if(opened)
 		var/panel_type = "-c"
@@ -44,8 +42,12 @@
 			panel_type = "+c"
 		if(custom_sprite) // Custom borgs also have custom panels, heh.
 			add_overlay("[ckey]-openpanel [panel_type]")
-		var/is_eyebot = frame_type::can_hover && model_sprite == model.flying_sprites["Eyebot"] // These are a different shape to the drones.
-		add_overlay(image(panel_icon, "ov-openpanel[is_eyebot ? "-eyebot" : ""] [panel_type]"))
+		var/panel_shape = ""
+		for(var/shape in list("eyebot", "twinpod")) // These are different shapes to the drones, so they have their own panels.
+			if(dd_hasprefix(model_sprite, "[shape]-"))
+				panel_shape = "-[shape]"
+				break
+		add_overlay(image(panel_icon, "ov-openpanel[panel_shape] [panel_type]"))
 
 	if(module_active && istype(module_active, /obj/item/robot_module/combat_shield))
 		add_overlay("[icon_state]-shield")

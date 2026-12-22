@@ -36,7 +36,8 @@
 	flying_sprite_path = 'icons/mob/silicon/robot/engineering_flying.dmi'
 	flying_sprites = list(
 		"Drone" = "drone-engineering",
-		"Eyebot" = "eyebot-engineering"
+		"Eyebot" = "eyebot-engineering",
+		"Twin-Pod" = "twinpod-engineering"
 	)
 	flying_select_sprite = "drone-engineering"
 
