@@ -126,6 +126,7 @@
 					C.r_arm = new /obj/item/robot_part/r_arm(C)
 					C.updateicon()
 					new /obj/item/robot_part/torso(loc)
+					drop_fitted_parts(loc)
 					qdel(src)
 				return TRUE
 

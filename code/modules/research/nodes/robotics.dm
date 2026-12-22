@@ -11,13 +11,7 @@
 		/datum/design/robofab/robot/left_arm,
 		/datum/design/robofab/robot/right_arm,
 		/datum/design/robofab/robot/left_leg,
-		/datum/design/robofab/robot/right_leg,
-		/datum/design/robofab/robot_component/binary_comm_device,
-		/datum/design/robofab/robot_component/actuator,
-		/datum/design/robofab/robot_component/armour,
-		/datum/design/robofab/robot_component/camera,
-		/datum/design/robofab/robot_component/diagnosis_unit,
-		/datum/design/robofab/robot_component/radio
+		/datum/design/robofab/robot/right_leg
 	)
 
 /decl/tech_node/brain_interfaces
@@ -31,14 +25,20 @@
 
 /decl/tech_node/robot_maintenance
 	name = "Robot Maintenance"
-	desc = "Rename, reset or restart a robot."
+	desc = "Spare parts, and modules to rename, reset or restart a robot."
 	category = /decl/tech_category/robotics
 	parents = list(/decl/tech_node/robot_parts)
 	starts_unlocked = TRUE
 	designs = list(
 		/datum/design/robofab/robot_upgrade/reset,
 		/datum/design/robofab/robot_upgrade/rename,
-		/datum/design/robofab/robot_upgrade/restart
+		/datum/design/robofab/robot_upgrade/restart,
+		/datum/design/robofab/robot_component/binary_comm_device,
+		/datum/design/robofab/robot_component/actuator,
+		/datum/design/robofab/robot_component/armour,
+		/datum/design/robofab/robot_component/camera,
+		/datum/design/robofab/robot_component/diagnosis_unit,
+		/datum/design/robofab/robot_component/radio
 	)
 
 /decl/tech_node/performance_modules
@@ -49,6 +49,19 @@
 	designs = list(
 		/datum/design/robofab/robot_upgrade/vtec,
 		/datum/design/robofab/robot_upgrade/expander
+	)
+
+/decl/tech_node/advanced_robot_parts
+	name = "Advanced Robot Parts"
+	desc = "Swaps one of a robot's strengths for another."
+	category = /decl/tech_category/robotics
+	parents = list(/decl/tech_node/robot_maintenance, /decl/tech_node/synthetic_flashes)
+	designs = list(
+		/datum/design/robofab/robot_component/light_armour,
+		/datum/design/robofab/robot_component/heavy_armour,
+		/datum/design/robofab/robot_component/high_speed_actuator,
+		/datum/design/robofab/robot_component/reinforced_actuator,
+		/datum/design/robofab/robot_component/night_vision_camera
 	)
 
 /decl/tech_node/synthetic_flashes
@@ -82,7 +95,7 @@
 	name = "Mining Modules"
 	desc = "Upgrades for mining robots."
 	category = /decl/tech_category/robotics
-	parents = list(/decl/tech_node/robot_parts)
+	parents = list(/decl/tech_node/performance_modules)
 	designs = list(
 		/datum/design/robofab/robot_upgrade/jetpack,
 		/datum/design/robofab/robot_upgrade/holding_satchel
@@ -92,7 +105,7 @@
 	name = "Security Modules"
 	desc = "Upgrades for security robots."
 	category = /decl/tech_category/robotics
-	parents = list(/decl/tech_node/robot_parts)
+	parents = list(/decl/tech_node/performance_modules)
 	designs = list(
 		/datum/design/robofab/robot_upgrade/taser_cooler,
 		/datum/design/robofab/robot_upgrade/disabler_cooler
@@ -102,7 +115,7 @@
 	name = "Botany Modules"
 	desc = "A floral somatoray for service robots."
 	category = /decl/tech_category/robotics
-	parents = list(/decl/tech_node/robot_parts)
+	parents = list(/decl/tech_node/performance_modules)
 	designs = list(
 		/datum/design/robofab/robot_upgrade/floral_somatoray
 	)
@@ -111,7 +124,7 @@
 	name = "Engineering Modules"
 	desc = "An experimental welder for robots."
 	category = /decl/tech_category/robotics
-	parents = list(/decl/tech_node/robot_parts)
+	parents = list(/decl/tech_node/performance_modules)
 	designs = list(
 		/datum/design/robofab/robot_upgrade/experimental_welder
 	)
@@ -159,7 +172,7 @@
 	name = "Illegal Modules"
 	desc = "Modules that robots aren't meant to have."
 	category = /decl/tech_category/robotics
-	parents = list(/decl/tech_node/performance_modules)
+	parents = list(/decl/tech_node/security_modules)
 	designs = list(
 		/datum/design/robofab/robot_upgrade/scrambled,
 		/datum/design/robofab/robot_upgrade/flashproof
@@ -183,6 +196,15 @@
 	designs = list(
 		/datum/design/intellicard,
 		/datum/design/circuit/aifixer
+	)
+
+/decl/tech_node/remote_shells
+	name = "Remote Shells"
+	desc = "Lets an AI control a robot from its core."
+	category = /decl/tech_category/robotics
+	parents = list(/decl/tech_node/ai_maintenance)
+	designs = list(
+		/datum/design/robofab/shell_interface
 	)
 
 /decl/tech_node/ai_law_modules

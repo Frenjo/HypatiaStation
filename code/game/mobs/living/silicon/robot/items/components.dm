@@ -204,6 +204,16 @@
 	var/datum/robot_component/component = components[component_name]
 	return component.external_type
 
+// Leaves any parts that we didn't start with on the floor, for when we're being taken apart.
+/mob/living/silicon/robot/proc/drop_fitted_parts(turf/location)
+	for(var/component_name in components)
+		var/datum/robot_component/component = components[component_name]
+		var/obj/item/robot_part/component/part = component.get_part()
+		if(isnull(part) || part.type == get_starting_part_type(component_name))
+			continue
+		component.remove()
+		part.forceMove(location)
+
 // Returns the part which decides whether we can use robot talk or a hive's trinary, or null if it isn't working.
 /mob/living/silicon/robot/proc/get_binary_link()
 	RETURN_TYPE(/obj/item/robot_part/component/binary_communication_device)
@@ -283,6 +293,7 @@
 	name = "high-speed actuator"
 	desc = "It moves a robot faster than usual, but it uses more power and breaks more easily."
 	icon_state = "actuator_fast"
+	matter_amounts = /datum/design/robofab/robot_component/high_speed_actuator::materials
 
 	max_damage = 35
 	energy_consumption = 6
@@ -292,6 +303,7 @@
 	name = "reinforced actuator"
 	desc = "It takes a lot to break this, but it's a little slower than usual."
 	icon_state = "actuator_strong"
+	matter_amounts = /datum/design/robofab/robot_component/reinforced_actuator::materials
 
 	max_damage = 90
 	movement_delay = 0.2
@@ -312,6 +324,7 @@
 	name = "light armour plating"
 	desc = "Thinner plating with holes cut in it to save weight, for robots which would rather not be hit at all."
 	icon_state = "armour_light"
+	matter_amounts = /datum/design/robofab/robot_component/light_armour::materials
 
 	max_damage = 40
 	movement_delay = -0.2
@@ -320,6 +333,7 @@
 	name = "heavy armour plating"
 	desc = "Thick plating which shrugs off some of every hit, but it weighs a robot down."
 	icon_state = "armour_heavy"
+	matter_amounts = /datum/design/robofab/robot_component/heavy_armour::materials
 
 	max_damage = 90
 	movement_delay = 0.4
@@ -340,6 +354,7 @@
 	name = "night vision camera"
 	desc = "It lets a robot see in the dark, but it uses more power and breaks more easily than a normal camera."
 	icon_state = "camera_night"
+	matter_amounts = /datum/design/robofab/robot_component/night_vision_camera::materials
 
 	max_damage = 30
 	energy_consumption = 4
