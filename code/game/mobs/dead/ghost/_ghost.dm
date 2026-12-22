@@ -213,10 +213,7 @@ Works together with spawning an observer, noted above.
 	if(isnull(thearea))
 		return
 
-	var/list/L = list()
-	for_no_type_check(var/turf/T, get_area_turfs(thearea.type))
-		L.Add(T)
-
+	var/list/turf/L = get_area_turfs(thearea.type)
 	if(!length(L))
 		to_chat(usr, "No area available.")
 

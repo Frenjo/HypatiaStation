@@ -2,9 +2,9 @@
 /area/proc/take_turfs(list/turf/turfs)
 	for_no_type_check(var/turf/T, turfs)
 		var/area/old_area = T.loc
-		old_area.turf_list.Remove(T)
+		old_area.turf_list?.Remove(T)
 		contents.Add(T)
-		turf_list.Add(T)
+		turf_list?.Add(T)
 		for(var/obj/machinery/machine in T)
 			if(machine.update_area())
 				machine.power_change()

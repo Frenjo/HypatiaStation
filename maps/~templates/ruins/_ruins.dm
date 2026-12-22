@@ -54,7 +54,7 @@
 #undef RUIN_GAP
 #undef RUIN_ATTEMPTS
 
-// Called during startup, before the master controller is set up.
+// Called during startup, before the startup hooks and the master controller.
 /datum/map/proc/place_ruins()
 	if(!length(ruin_levels))
 		return

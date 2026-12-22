@@ -43,7 +43,6 @@
 
 	// Works out which turfs are going to be used.
 	var/list/used_turfs = list()
-	var/list/old_areas = list()
 	for(var/y in 1 to map.height)
 		for(var/x in 1 to map.width)
 			var/datum/parsed_tile/tile = map.get_tile(x, y)
@@ -51,26 +50,21 @@
 				continue
 			var/turf/T = locate(corner.x + x - 1, corner.y + y - 1, corner.z)
 			used_turfs[T] = tile
-			old_areas[T.loc] = TRUE
 
-	// Takes them out of the lists of the areas that they're in, all at once because space's list is huge.
-	// Each of them is added to its new area's list as it's made.
-	for(var/area/old_area as anything in old_areas)
-		var/list/turf/kept_turfs = list()
-		for_no_type_check(var/turf/T, old_area.turf_list)
-			if(isnull(used_turfs[T]))
-				kept_turfs.Add(T)
-		old_area.turf_list = kept_turfs
-
+	// This has to go by the exact type, as locate() would also find its subtypes.
 	var/alist/areas_by_type = alist()
 	for_no_type_check(var/area/A, GLOBL.area_list)
 		areas_by_type[A.type] = A
 
 	// Each step is finished everywhere before the next one, because things can look at the tiles around them in New().
+	var/list/turfs_by_area = list()
 	for(var/turf/T as anything in used_turfs)
 		var/datum/parsed_tile/tile = used_turfs[T]
-		if(isnotnull(tile.area_path))
-			load_area(T, tile.area_path, areas_by_type)
+		if(isnotnull(tile.area_path) && T.loc.type != tile.area_path)
+			LAZYADD(turfs_by_area[tile.area_path], T)
+	for(var/area_path in turfs_by_area)
+		var/area/new_area = areas_by_type[area_path] || new area_path()
+		new_area.take_turfs(turfs_by_area[area_path])
 	// Compiled in maps make their turfs in reverse, and the order can change how air zones are split up around things like windoors.
 	for(var/i in length(used_turfs) to 1 step -1)
 		var/turf/T = used_turfs[i]
@@ -81,22 +75,13 @@
 			create_with_attributes(tile.movable_paths[i], T, tile.movable_attributes[i])
 	return TRUE
 
-/datum/map_template/proc/load_area(turf/T, area_path, alist/areas_by_type)
-	// This has to be the exact type, as locate() would also find its subtypes.
-	var/area/new_area = areas_by_type[area_path]
-	if(isnull(new_area))
-		new_area = new area_path()
-		areas_by_type[area_path] = new_area
-	new_area.contents.Add(T)
-
 /datum/map_template/proc/load_turf(turf/T, datum/parsed_tile/tile)
 	if(isnull(tile.turf_path) || (T.type == tile.turf_path && !length(tile.turf_attributes)))
-		var/area/turf_area = T.loc
-		turf_area.turf_list.Add(T)
 		return
 
-	if(!isspace(T))
-		qdel(T) // Executes the Destroy() chain, the same as ChangeTurf() does.
+	// This isn't qdel() because that would leave a new space turf behind, which then has to be destroyed as well.
+	T.Destroy()
+	T.gc_destroyed = world.time // Stops Del() from calling Destroy() again.
 	create_with_attributes(tile.turf_path, T, tile.turf_attributes)
 
 /*

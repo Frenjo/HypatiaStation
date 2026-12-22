@@ -7,8 +7,8 @@
  *	Checks if the recommended BYOND version is running.
  *	Post-loads the configuration files.
  *	Sets up the hub visibility variables.
- *	Calls the startup hook.
  *	Puts the current map's space ruins in random places.
+ *	Calls the startup hook.
  *	Loads an away mission and generates the mining asteroid's secrets.
  *	Activates the master_controller and process_scheduler, starting the game loop that causes everything else to begin setting up and processing.
  *
@@ -37,10 +37,10 @@
 
 	. = ..()
 
-	call_hook(/hook/startup)
-
-	// This has to be before the master controller, so that everything in the ruins is set up along with the rest of the map.
+	// This has to be before the startup hooks and the master controller, so that everything in the ruins is set up along with the rest of the map.
 	GLOBL.current_map.place_ruins()
+
+	call_hook(/hook/startup)
 
 	global.CTmaster = new /datum/controller/master()
 	global.CTmaster.defer_setup_for(/datum/process/initialisation)
