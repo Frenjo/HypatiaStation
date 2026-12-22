@@ -158,6 +158,9 @@
 		see_in_dark = 8
 		see_invisible = SEE_INVISIBLE_LEVEL_TWO
 
+	if(sight_mode & BORGNIGHT) // This works alongside any of the others.
+		see_invisible = SEE_INVISIBLE_MINIMUM
+
 	regular_hud_updates()
 	// Various models get the advanced versions of their respective HUDs if they have them enabled.
 	var/is_advanced = isnotnull(model.advanced_huds) && (sensor_mode in model.advanced_huds)

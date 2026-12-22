@@ -26,6 +26,7 @@
 #define BORGMESON	BITFLAG(0)
 #define BORGTHERM	BITFLAG(1)
 #define BORGXRAY	BITFLAG(2)
+#define BORGNIGHT	BITFLAG(3)
 
 #define HOSTILE_STANCE_IDLE			1
 #define HOSTILE_STANCE_ALERT		2
@@ -98,6 +99,9 @@
 #define ROBOT_SLOT_CELL "power cell"
 #define ROBOT_SLOT_DIAGNOSIS_UNIT "diagnosis unit"
 #define ROBOT_SLOT_RADIO "radio"
+
+// The most that a robot's parts and VTEC systems can take off of its movement delay together.
+#define ROBOT_MAX_SPEED_BONUS 0.8
 
 // Intent defines.
 #define INTENT_HELP "help"

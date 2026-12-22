@@ -63,6 +63,7 @@
 		var/datum/robot_component/component = components[component_name]
 		component.installed = ROBOT_COMPONENT_INSTALLED
 		component.wrapped = isnotnull(component.external_type) ? new component.external_type() : cell // Only the power cell has no external type.
+		component.get_part()?.on_fit(src)
 
 // Plays the sound which is heard when we're created.
 /mob/living/silicon/robot/proc/play_startup_sound()
@@ -84,6 +85,9 @@
 			// ERROR("A borg has been destroyed, but its MMI lacked a brainmob, so the mind could not be transferred. Player: [ckey].")
 		mmi = null
 	set_connected_ai(null)
+	for(var/component_name in components)
+		var/datum/robot_component/component = components[component_name]
+		component.get_part()?.on_remove(src)
 	return ..()
 
 // this function shows information about the malf_ai gameplay type in the status screen

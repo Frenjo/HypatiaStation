@@ -8,8 +8,8 @@
 
 //No longer needed, but I'll leave it here incase we plan to re-use it.
 /mob/living/silicon/robot/movement_delay()
-	. = ..() //Incase I need to add stuff other than "speed" later
-	. += speed
+	. = ..()
+	. += get_parts_movement_delay()
 
 	if(module_active && istype(module_active, /obj/item/robot_module/combat_mobility))
 		. += -3
