@@ -88,10 +88,11 @@ The "dust" will damage the hull of the station causin minor hull breaches.
 			endy = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE)
 			endx = world.maxx - TRANSITIONEDGE
 
-	var/goal = locate(endx, endy, 1)
+	var/station_level = pick(GLOBL.current_map.station_levels)
+	var/goal = locate(endx, endy, station_level)
 	src.x = startx
 	src.y = starty
-	src.z = pick(GLOBL.current_map.station_levels)
+	src.z = station_level
 	spawn(0)
 		walk_towards(src, goal, 1)
 

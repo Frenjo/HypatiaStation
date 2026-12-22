@@ -50,7 +50,7 @@ Frequency:
 	..()
 	if(usr.stat || usr.restrained())
 		return
-	if(GET_TURF_Z(usr) == 2)	//What turf is the user on? //If turf was not found or they're on z level 2.
+	if(isadminlevel(GET_TURF_Z(usr)))
 		to_chat(usr, "The [src] is malfunctioning.")
 		return
 	if((usr.contents.Find(src) ||(in_range(src, usr) && isturf(src.loc))))
@@ -138,7 +138,7 @@ Frequency:
 
 /obj/item/hand_teleporter/attack_self(mob/user)
 	var/turf/current_location = GET_TURF(user)//What turf is the user on?
-	if(isnull(current_location) || current_location.z == 2 || current_location.z >= 7)//If turf was not found or they're on z level 2 or >7 which does not currently exist.
+	if(isnull(current_location) || isnotplayerlevel(current_location.z))//If turf was not found or they're somewhere that players can't normally reach.
 		to_chat(user, SPAN_NOTICE("\The [src] is malfunctioning."))
 		return
 	var/list/L = list()

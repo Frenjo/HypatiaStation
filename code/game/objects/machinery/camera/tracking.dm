@@ -56,9 +56,7 @@
 		var/turf/T = GET_TURF(M)
 		if(isnull(T))
 			continue
-		if(T.z == 2)
-			continue
-		if(T.z > 6)
+		if(isnotplayerlevel(T.z))
 			continue
 		if(M == usr)
 			continue

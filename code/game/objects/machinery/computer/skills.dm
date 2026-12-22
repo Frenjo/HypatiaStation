@@ -39,7 +39,7 @@
 /obj/machinery/computer/skills/attack_hand(mob/user)
 	if(..())
 		return
-	if (src.z > 6)
+	if(isremotelevel(z))
 		to_chat(user, SPAN_WARNING("<b>Unable to establish a connection</b>: ") + "\black You're too far away from the station!")
 		return
 	var/dat

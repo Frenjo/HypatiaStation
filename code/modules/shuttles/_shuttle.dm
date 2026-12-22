@@ -99,7 +99,7 @@
 			throwy = T.y
 
 	for_no_type_check(var/turf/T, dstturfs)
-		var/turf/D = locate(T.x, throwy - 1, 1)
+		var/turf/D = locate(T.x, throwy - 1, T.z)
 		for_no_type_check(var/atom/movable/mover, T)
 			if(!mover.is_unsimulated())
 				mover.Move(D)

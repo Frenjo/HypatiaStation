@@ -157,7 +157,7 @@ var/syndicate_elite_shuttle_timeleft = 0
 	// hey you, get out of the way!
 	for_no_type_check(var/turf/T, dstturfs)
 		// find the turf to move things to
-		var/turf/D = locate(T.x, throwy - 1, 1)
+		var/turf/D = locate(T.x, throwy - 1, T.z)
 		//var/turf/E = get_step(D, SOUTH)
 		for(var/atom/movable/AM as mob|obj in T)
 			AM.Move(D)

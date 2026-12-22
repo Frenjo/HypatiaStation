@@ -18,7 +18,7 @@
 
 /datum/round_event/wormholes/start()
 	for(var/turf/open/floor/valid in GLOBL.open_turf_list)
-		if(valid.z != 1)
+		if(isnotstationlevel(valid.z))
 			continue
 		pickable_turfs.Add(valid)
 

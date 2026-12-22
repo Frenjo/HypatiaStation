@@ -21,15 +21,44 @@
 	station_name = "NSS Hypatia"
 	short_name = "Hypatia"
 
-	station_levels = list(1)
-	admin_levels = list(2)
-	contact_levels = list(1, 3, 5)
-	player_levels = list(1, 3, 4, 5, 6)
+	// This has to match the order of the includes above.
+	levels = list(
+		/datum/map_level/hypatia/station,
+		/datum/map_level/centcom,
+		/datum/map_level/hypatia/satellite,
+		/datum/map_level/hypatia/derelict,
+		/datum/map_level/hypatia/asteroid,
+		/datum/map_level/hypatia/empty_space,
+		/datum/map_level/transit
+	)
 
-	// Was list("3" = 30, "4" = 70).
-	// Spacing should be a reliable method of getting rid of a body -- Urist.
-	// Go away Urist, I'm restoring this to the longer list. ~Errorage
-	accessible_z_levels = list("1" = 5, "3" = 10, "4" = 15, "5" = 10, "6" = 60)
+// The space travel weights were originally 30 for the satellite and 70 for the derelict.
+// Spacing should be a reliable method of getting rid of a body -- Urist.
+// Go away Urist, I'm restoring this to the longer list. ~Errorage
+/datum/map_level/hypatia/station
+	name = "Station"
+	flags = MAP_LEVEL_FLAG_STATION | MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER
+	space_travel_weight = 5
+
+/datum/map_level/hypatia/satellite
+	name = "Telecommunications Satellite"
+	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_TELECOMS | MAP_LEVEL_FLAG_DEEP_SPACE
+	space_travel_weight = 10
+
+/datum/map_level/hypatia/derelict
+	name = "Derelict"
+	flags = MAP_LEVEL_FLAG_PLAYER
+	space_travel_weight = 15
+
+/datum/map_level/hypatia/asteroid
+	name = "Asteroid"
+	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_MINING
+	space_travel_weight = 10
+
+/datum/map_level/hypatia/empty_space
+	name = "Empty Space"
+	flags = MAP_LEVEL_FLAG_PLAYER
+	space_travel_weight = 60
 
 // Just putting this here since it's the best place I can think of.
 /obj/structure/sign/hypatia_plaque

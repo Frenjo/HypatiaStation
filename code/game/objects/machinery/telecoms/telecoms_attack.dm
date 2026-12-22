@@ -5,8 +5,6 @@
 	All telecommunications interactions:
 
 */
-#define STATION_Z 1
-#define TELECOMM_Z 3
 
 /obj/machinery/telecoms
 	icon = 'icons/obj/machines/telecoms.dmi'
@@ -272,17 +270,17 @@
 
 // Off-Site Relays
 //
-// You are able to send/receive signals from the station's z level (changeable in the STATION_Z #define) if
-// the relay is on the telecomm satellite (changable in the TELECOMM_Z #define)
+// You are able to send/receive signals from the station's z level if the relay is on the telecomm satellite.
+// Both of these are set by the map's levels.
 /obj/machinery/telecoms/relay/proc/toggle_level()
 	var/position_z = GET_TURF_Z(src)
 
 	// Toggle on/off getting signals from the station or the current Z level
-	if(src.listening_level == STATION_Z) // equals the station
+	if(isstationlevel(listening_level)) // equals the station
 		src.listening_level = position_z
 		return TRUE
-	else if(position_z == TELECOMM_Z)
-		src.listening_level = STATION_Z
+	else if(istelecomslevel(position_z))
+		src.listening_level = GLOBL.current_map.station_levels[1]
 		return TRUE
 	return FALSE
 
@@ -327,8 +325,8 @@
 // RELAY
 /obj/machinery/telecoms/relay/Options_Menu()
 	var/dat = ""
-	if(src.z == TELECOMM_Z)
-		dat += "<br>Signal Locked to Station: <A href='byond://?src=\ref[src];change_listening=1'>[listening_level == STATION_Z ? "TRUE" : "FALSE"]</a>"
+	if(istelecomslevel(z))
+		dat += "<br>Signal Locked to Station: <A href='byond://?src=\ref[src];change_listening=1'>[isstationlevel(listening_level) ? "TRUE" : "FALSE"]</a>"
 	dat += "<br>Broadcasting: <A href='byond://?src=\ref[src];broadcast=1'>[broadcasting ? "YES" : "NO"]</a>"
 	dat += "<br>Receiving:    <A href='byond://?src=\ref[src];receive=1'>[receiving ? "YES" : "NO"]</a>"
 	return dat
@@ -373,6 +371,3 @@
 	if(issilicon(user) || in_range(user, src))
 		return TRUE
 	return FALSE
-
-#undef TELECOMM_Z
-#undef STATION_Z

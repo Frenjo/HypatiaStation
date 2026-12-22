@@ -5,13 +5,57 @@ GLOBAL_GLOBL_INIT(datum/map/current_map, new CURRENT_MAP_DATUM())
 	var/station_name = "Default Station"
 	var/short_name = "Station"
 
+	// The types of every level in this map, in the same order as their .dmm files are included.
+	// These are replaced with their instances in New(), which also fills in all of the lists below.
+	var/list/datum/map_level/levels = list()
+
 	var/list/station_levels = list()	// Defines which Z-levels the station exists on.
 	var/list/admin_levels = list()		// Defines which Z-levels which are for admin functionality (IE Central Command and the Syndicate Shuttle).
 	var/list/contact_levels = list()	// Defines which Z-levels which, for example, a Code Red announcement may affect.
 	var/list/player_levels = list()		// Defines all Z-levels a character can typically reach.
+	var/list/mining_levels = list()		// Defines which Z-levels have the mining and research outposts.
+	var/list/telecoms_levels = list()	// Defines which Z-levels have the telecommunications satellite.
+	var/list/deep_space_levels = list()	// Defines which Z-levels failed teleports end up on.
 
 	var/list/base_turf_by_z = list()	// Defines the base turf for each Z-level. Unlisted Z-levels default to world.turf.
 
 	// This list contains the z-level numbers which can be accessed via space travel and the percentile chances to get there.
 	// (Exceptions: extended, sandbox and nuke) -Errorage
 	var/list/accessible_z_levels = list()
+
+/datum/map/New()
+	. = ..()
+	for(var/i in 1 to length(levels))
+		var/level_path = levels[i]
+		var/datum/map_level/level = new level_path()
+		level.z = i
+		levels[i] = level
+		register_level(level)
+
+// Adds a level to each of the lists that it belongs in.
+/datum/map/proc/register_level(datum/map_level/level)
+	if(level.flags & MAP_LEVEL_FLAG_STATION)
+		station_levels.Add(level.z)
+	if(level.flags & MAP_LEVEL_FLAG_ADMIN)
+		admin_levels.Add(level.z)
+	if(level.flags & MAP_LEVEL_FLAG_CONTACT)
+		contact_levels.Add(level.z)
+	if(level.flags & MAP_LEVEL_FLAG_PLAYER)
+		player_levels.Add(level.z)
+	if(level.flags & MAP_LEVEL_FLAG_MINING)
+		mining_levels.Add(level.z)
+	if(level.flags & MAP_LEVEL_FLAG_TELECOMS)
+		telecoms_levels.Add(level.z)
+	if(level.flags & MAP_LEVEL_FLAG_DEEP_SPACE)
+		deep_space_levels.Add(level.z)
+
+	if(level.space_travel_weight)
+		accessible_z_levels["[level.z]"] = level.space_travel_weight
+	if(isnotnull(level.base_turf))
+		base_turf_by_z["[level.z]"] = level.base_turf
+
+// Warns if a .dmm file was added or removed without updating the map's list of levels.
+/hook/startup/proc/check_map_levels()
+	. = TRUE
+	if(length(GLOBL.current_map.levels) != world.maxz)
+		TO_WORLD_LOG("WARNING: [GLOBL.current_map.name] lists [length(GLOBL.current_map.levels)] levels, but [world.maxz] were compiled in.")

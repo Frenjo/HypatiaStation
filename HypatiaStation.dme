@@ -102,6 +102,7 @@
 #include "code\__DEFINES\flags\item.dm"
 #include "code\__DEFINES\flags\language.dm"
 #include "code\__DEFINES\flags\machinery.dm"
+#include "code\__DEFINES\flags\map_level.dm"
 #include "code\__DEFINES\flags\mecha.dm"
 #include "code\__DEFINES\flags\object.dm"
 #include "code\__DEFINES\flags\pass.dm"
@@ -2380,4 +2381,5 @@
 #include "interface\skin.dmf"
 #include "maps\tgstation2-hypatia\_hypatia.dm"
 #include "maps\~datum\map.dm"
+#include "maps\~datum\map_level.dm"
 // END_INCLUDE

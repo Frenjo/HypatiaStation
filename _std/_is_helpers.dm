@@ -112,3 +112,18 @@
 
 #define iscontactlevel(LEVEL) (LEVEL in GLOBL.current_map.contact_levels)
 #define isnotcontactlevel(LEVEL) !iscontactlevel(LEVEL)
+
+#define ismininglevel(LEVEL) (LEVEL in GLOBL.current_map.mining_levels)
+#define isnotmininglevel(LEVEL) !ismininglevel(LEVEL)
+
+#define istelecomslevel(LEVEL) (LEVEL in GLOBL.current_map.telecoms_levels)
+#define isnottelecomslevel(LEVEL) !istelecomslevel(LEVEL)
+
+// Away missions are loaded on top of the map's own levels.
+#define isawaylevel(LEVEL) (LEVEL > length(GLOBL.current_map.levels))
+#define isnotawaylevel(LEVEL) !isawaylevel(LEVEL)
+
+// Anywhere cut off from the rest of the map, IE shuttle transit and away missions.
+// Things inside of something else have a z of 0, which doesn't count.
+#define isremotelevel(LEVEL) (LEVEL && isnotplayerlevel(LEVEL) && isnotadminlevel(LEVEL))
+#define isnotremotelevel(LEVEL) !isremotelevel(LEVEL)
