@@ -1,57 +1,156 @@
-/mob/living/carbon/human/proc/monkeyize()
-	if(monkeyizing)
-		return
-	for(var/obj/item/W in src)
-		if(W == wear_uniform) // will be torn
-			continue
-		drop_from_inventory(W)
-	regenerate_icons()
-	monkeyizing = 1
+/*
+ * Lesser and Greater Forms
+ *
+ * Everything that turns somebody into their species' lesser form, or back again, should go through monkeyise() and humanise().
+ * They both make a new body, so use the one that they return instead of the old one.
+ */
+// Turns us into our species' lesser form and returns our new body. Anybody without one gets gibbed instead, which returns null.
+// This waits for the animation unless it's instant.
+/mob/living/carbon/human/proc/monkeyise(lesser_form = species.primitive, instant = FALSE)
+	RETURN_TYPE(/mob/living/carbon/primitive)
+
+	if(!prepare_transformation(instant ? null : "h2monkey"))
+		return null
+	if(isnull(lesser_form)) // Trying to change something without one is going to be messy.
+		gib()
+		return null
+
+	var/mob/living/carbon/primitive/new_body = new lesser_form(loc)
+	new_body.original_name = real_name
+	new_body.greaterform = species.type
+	new_body.real_name = "[initial(new_body.name)] ([copytext(md5(real_name), 2, 6)])"
+	new_body.name = new_body.real_name
+	new_body.a_intent = INTENT_HARM
+
+	new_body.dna = dna.Clone()
+	new_body.dna.SetSEState(GLOBL.dna_data.monkey_block, 1)
+	new_body.dna.SetSEValueRange(GLOBL.dna_data.monkey_block, 0xDAC, 0xFFF)
+
+	move_to_new_body(new_body)
+	return new_body
+
+// Turns us into the provided species, or whatever we were before, and returns our new body.
+// This waits for the animation unless it's instant.
+/mob/living/carbon/primitive/proc/humanise(new_species = greaterform, instant = FALSE)
+	RETURN_TYPE(/mob/living/carbon/human)
+
+	if(!prepare_transformation(instant ? null : "monkey2h"))
+		return null
+
+	var/mob/living/carbon/human/new_body = new /mob/living/carbon/human(loc, new_species)
+	new_body.dna = dna.Clone()
+	new_body.dna.species = new_body.species.type
+	if(new_body.dna.GetSEState(GLOBL.dna_data.monkey_block)) // Otherwise we'd turn straight back.
+		new_body.dna.SetSEState(GLOBL.dna_data.monkey_block, 0)
+	new_body.gender = new_body.dna.GetUIState(DNA_UI_GENDER) ? FEMALE : MALE
+
+	var/new_name = original_name
+	while(isnull(new_name)) // We've never been a person before, so we need a name that nobody else has.
+		new_name = random_name(new_body.gender)
+		if(findname(new_name))
+			new_name = null
+	new_body.real_name = new_name
+	new_body.name = new_name
+	new_body.dna.real_name = new_name
+	new_body.UpdateAppearance()
+
+	move_to_new_body(new_body)
+	return new_body
+
+// Gets us ready to be replaced by a new body, and hides us while the provided animation plays if there is one.
+// Returns FALSE if we're already being transformed, or were deleted before the animation finished.
+/mob/living/carbon/proc/prepare_transformation(animation_state)
+	if(monkeyizing || GC_DESTROYED(src))
+		return FALSE
+
+	drop_outside_items()
+	if(isnull(animation_state))
+		return TRUE
+
+	monkeyizing = TRUE
 	canmove = FALSE
 	stunned = 1
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
-	if(species.primitive) // Anything without one still needs these to be gibbed.
-		for(var/t in organs)
-			qdel(t)
+
 	var/atom/movable/overlay/animation = new /atom/movable/overlay(loc)
 	animation.icon_state = "blank"
 	animation.icon = 'icons/mob/mob.dmi'
 	animation.master = src
-	flick("h2monkey", animation)
-	sleep(48)
-	//animation = null
-
-	if(!species.primitive) //If the creature in question has no primitive set, this is going to be messy.
-		qdel(animation)
-		gib()
-		return
-
-	var/mob/living/carbon/primitive/O = null
-
-	O = new species.primitive(loc)
-
-	O.dna = dna.Clone()
-	O.dna.SetSEState(GLOBL.dna_data.monkey_block, 1)
-	O.dna.SetSEValueRange(GLOBL.dna_data.monkey_block, 0xDAC, 0xFFF)
-	O.forceMove(loc)
-	O.viruses = viruses
-	O.a_intent = INTENT_HARM
-
-	for(var/datum/disease/D in O.viruses)
-		D.affected_mob = O
-
-	if(client)
-		client.mob = O
-	if(mind)
-		mind.transfer_to(O)
-
-	to_chat(O, "You are now [O].")
-
-	QDEL_IN(src, 0) // To prevent the proc from returning null.
+	flick(animation_state, animation)
+	sleep(4.8 SECONDS)
 	qdel(animation)
+	if(GC_DESTROYED(src))
+		return FALSE
 
-	return O
+	monkeyizing = FALSE
+	stunned = 0
+	icon = initial(icon)
+	invisibility = initial(invisibility)
+	update_canmove()
+	drop_outside_items() // Somebody might have given us something in the meantime.
+	return TRUE
+
+// Drops everything that we're wearing or carrying, along with anybody inside of us, but keeps things which are a part of us such as implants.
+/mob/living/carbon/proc/drop_outside_items()
+	var/mob/living/simple/borer/borer = has_brain_worms()
+	if(istype(borer))
+		borer.detatch() // This also gives us our body back if it was in control.
+	for(var/mob/living/passenger in src)
+		passenger.forceMove(loc)
+
+	for(var/obj/item/item in src)
+		if(istype(item, /obj/item/implant) || istype(item, /obj/item/alien_embryo))
+			continue
+		if(item.loc == src) // Dropping a uniform drops whatever was attached to it too.
+			drop_from_inventory(item)
+
+// Gives our new body the damage that our old one had.
+/mob/living/carbon/proc/take_previous_damage(brute, burn)
+	take_overall_damage(brute, burn)
+
+// This is shared evenly between our limbs, as putting too much on any one of them would break it.
+/mob/living/carbon/human/take_previous_damage(brute, burn)
+	var/list/datum/organ/external/limbs = get_damageable_organs()
+	for_no_type_check(var/datum/organ/external/limb, limbs)
+		limb.take_damage(brute / length(limbs), burn / length(limbs))
+	updatehealth()
+	BITSET(hud_updateflag, HEALTH_HUD)
+	UpdateDamageIcon()
+
+// Moves our mind, damage, diseases and implants to our new body, then deletes us.
+/mob/living/carbon/proc/move_to_new_body(mob/living/carbon/new_body)
+	new_body.take_previous_damage(getBruteLoss(), getFireLoss())
+	new_body.adjustToxLoss(getToxLoss())
+	new_body.adjustOxyLoss(getOxyLoss())
+	new_body.stat = stat
+	new_body.suiciding = suiciding
+
+	for(var/datum/disease/disease in viruses)
+		viruses.Remove(disease) // Anything that we still have gets cured when we're deleted.
+		new_body.viruses.Add(disease)
+		disease.affected_mob = new_body
+		if(disease.holder == src)
+			disease.holder = new_body
+	new_body.resistances |= resistances
+	new_body.virus2 = virus2.Copy()
+	new_body.antibodies |= antibodies
+
+	if(isnotnull(mind))
+		mind.transfer_to(new_body)
+	else if(isnotnull(client))
+		new_body.key = key
+
+	for(var/obj/item/implant/implant in src)
+		implant.move_to_body(new_body)
+	for(var/obj/item/alien_embryo/embryo in src)
+		embryo.leave_host()
+		embryo.forceMove(new_body)
+		embryo.enter_host(new_body)
+
+	to_chat(new_body, "You are now [new_body].")
+	monkeyizing = TRUE // Nothing should happen to our old body any more.
+	QDEL_IN(src, 0) // Deleting us straight away would stop every proc that we're running, so nobody would get the new body.
 
 /mob/dead/new_player/AIize()
 	spawning = TRUE

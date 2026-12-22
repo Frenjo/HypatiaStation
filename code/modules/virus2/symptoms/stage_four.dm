@@ -33,7 +33,8 @@
 	if(!ishuman(mob))
 		return
 	var/mob/living/carbon/human/H = mob
-	H.monkeyize()
+	spawn(0) // The animation takes a while, so this can't hold up the rest of their life processing.
+		H.monkeyise()
 
 /decl/virus_symptom/suicide
 	name = "Suicidal Syndrome"

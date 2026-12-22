@@ -47,6 +47,19 @@
 	icon_state = "implant_melted"
 	malfunction = MALFUNCTION_PERMANENT
 
+// Moves us along with somebody who's getting a new body, such as when they turn into a monkey.
+/obj/item/implant/proc/move_to_body(mob/living/carbon/new_body)
+	part?.implants.Remove(src)
+	part = null
+	imp_in = new_body
+	implanted = new_body
+	forceMove(new_body)
+
+	if(ishuman(new_body)) // Surgery can only find us if we're inside of a limb.
+		var/mob/living/carbon/human/human_body = new_body
+		part = human_body.get_organ("chest")
+		part.implants.Add(src)
+
 /obj/item/implant/New()
 	. = ..()
 	GLOBL.implants_list.Add(src)

@@ -17,6 +17,7 @@
 
 	var/obj/item/card/id/id_store = null	// Fix for station bounced radios -- Skie
 	var/greaterform								// The species that this turns into when humanised.
+	var/original_name = null					// The name of the person that this used to be, or null if it's never been one.
 	//var/uni_append = "12C4E2"					// Small appearance modifier for different species.
 	var/list/uni_append = list(0x12C, 0x4E2)	// Same as above for DNA2.
 	var/update_muts = 1							// Monkey gene must be set at start.

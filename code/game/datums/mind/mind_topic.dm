@@ -221,12 +221,9 @@
 					var/mob/living/carbon/human/H = current
 					var/mob/living/carbon/primitive/M = current
 					if(istype(H))
-						log_admin("[key_name(user)] attempting to monkeyize [key_name(current)].")
-						message_admins(SPAN_INFO("[key_name_admin(user)] attempting to monkeyize [key_name_admin(current)]."))
-						qdel(src)
-						M = H.monkeyize()
-						src = M.mind
-						//to_world("DEBUG: \"healthy\": M=[M], M.mind=[M.mind], src=[src]!")
+						log_admin("[key_name(user)] attempting to monkeyise [key_name(current)].")
+						message_admins(SPAN_INFO("[key_name_admin(user)] attempting to monkeyise [key_name_admin(current)]."))
+						H.monkeyise()
 					else if(istype(M) && length(M.viruses))
 						for(var/datum/disease/D in M.viruses)
 							D.cure(0)
@@ -236,12 +233,10 @@
 					var/mob/living/carbon/human/H = current
 					var/mob/living/carbon/primitive/M = current
 					if(istype(H))
-						log_admin("[key_name(user)] attempting to monkeyize and infect [key_name(current)].")
-						message_admins(SPAN_INFO("[key_name_admin(user)] attempting to monkeyize and infect [key_name_admin(current)]."), 1)
-						qdel(src)
-						M = H.monkeyize()
-						src = M.mind
-						current.contract_disease(new /datum/disease/jungle_fever, 1, 0)
+						log_admin("[key_name(user)] attempting to monkeyise and infect [key_name(current)].")
+						message_admins(SPAN_INFO("[key_name_admin(user)] attempting to monkeyise and infect [key_name_admin(current)]."), 1)
+						M = H.monkeyise()
+						M?.contract_disease(new /datum/disease/jungle_fever, 1, 0)
 					else if(istype(M))
 						current.contract_disease(new /datum/disease/jungle_fever, 1, 0)
 			if("human")
@@ -251,17 +246,10 @@
 						if(istype(D, /datum/disease/jungle_fever))
 							D.cure(0)
 							sleep(0) //because deleting of virus is doing throught spawn(0)
-					log_admin("[key_name(user)] attempting to humanize [key_name(current)].")
-					message_admins(SPAN_INFO("[key_name_admin(user)] attempting to humanize [key_name_admin(current)]."))
-					var/obj/item/dnainjector/m2h/m2h = new
-					var/obj/item/implant/mobfinder = new(M) //hack because humanizing deletes mind --rastaf0
-					qdel(src)
-					m2h.inject(M)
-					var/mob/new_body = mobfinder.loc
-					src = new_body.mind
-					qdel(mobfinder)
-					current.radiation -= 50
-		ui_interact(user) // Changing species replaces the mind, which closes the old window.
+					log_admin("[key_name(user)] attempting to humanise [key_name(current)].")
+					message_admins(SPAN_INFO("[key_name_admin(user)] attempting to humanise [key_name_admin(current)]."))
+					M.humanise()
+		ui_interact(user)
 
 	else if(topic.has("common"))
 		switch(topic.get_str("common"))

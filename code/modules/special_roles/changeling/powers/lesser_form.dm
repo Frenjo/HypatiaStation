@@ -24,68 +24,21 @@
 		return null
 	return user
 
-//TODO replace with monkeyize proc
 /decl/changeling_power/lesser_form/apply_power(mob/living/carbon/user, datum/changeling/changeling, chosen)
-	user.remove_changeling_powers()
-	user.visible_message(SPAN_WARNING("[user] transforms!"))
+	if(!ishuman(user))
+		return FALSE
+
+	var/mob/living/carbon/human/old_body = user
+	old_body.remove_changeling_powers() // Moving to the new body gives them back.
+	old_body.visible_message(SPAN_WARNING("[old_body] transforms!"))
 	changeling.geneticdamage = 30
-	to_chat(user, SPAN_WARNING("Our genes cry out!"))
+	to_chat(old_body, SPAN_WARNING("Our genes cry out!"))
 
-	var/list/obj/item/implant/implants = get_implants(user)
-	play_animation(user, "h2monkey")
-
-	var/mob/living/carbon/primitive/monkey/new_body = new /mob/living/carbon/primitive/monkey(user)
-	new_body.dna = user.dna.Clone()
-	user.dna = null
-
-	for(var/obj/item/dropped_item in user)
-		user.drop_from_inventory(dropped_item)
-	for(var/obj/leftover in user)
-		qdel(leftover)
-
-	new_body.forceMove(user.loc)
-	new_body.name = "monkey ([copytext(md5(user.real_name), 2, 6)])"
-	new_body.a_intent = INTENT_HARM
-	copy_condition(user, new_body, implants)
-
-	user.mind.transfer_to(new_body) // This also gives them their powers back.
-	qdel(user)
+	var/mob/living/carbon/primitive/new_body = old_body.monkeyise(/mob/living/carbon/primitive/monkey)
+	if(isnull(new_body))
+		return FALSE
+	new_body.dna.SetSEState(GLOBL.dna_data.monkey_block, 0) // We're only pretending, so anybody who takes our DNA shouldn't become a monkey.
 	return TRUE
-
-//Try to preserve implants.
-/decl/changeling_power/lesser_form/proc/get_implants(mob/living/carbon/user)
-	RETURN_TYPE(/list/obj/item/implant)
-
-	. = list()
-	for(var/obj/item/implant/implant in user)
-		. += implant
-
-// Hides the provided user, then waits while the provided animation plays where they were.
-/decl/changeling_power/lesser_form/proc/play_animation(mob/living/carbon/user, animation_state)
-	user.monkeyizing = TRUE
-	user.canmove = FALSE
-	user.icon = null
-	user.cut_overlays()
-	user.invisibility = INVISIBILITY_MAXIMUM
-
-	var/atom/movable/overlay/animation = new /atom/movable/overlay(user.loc)
-	animation.icon_state = "blank"
-	animation.icon = 'icons/mob/mob.dmi'
-	animation.master = user
-	flick(animation_state, animation)
-	sleep(48)
-	qdel(animation)
-
-// Gives the new body the old one's damage and implants.
-/decl/changeling_power/lesser_form/proc/copy_condition(mob/living/carbon/old_body, mob/living/carbon/new_body, list/obj/item/implant/implants)
-	new_body.setToxLoss(old_body.getToxLoss())
-	new_body.adjustBruteLoss(old_body.getBruteLoss())
-	new_body.setOxyLoss(old_body.getOxyLoss())
-	new_body.adjustFireLoss(old_body.getFireLoss())
-	new_body.stat = old_body.stat
-	for_no_type_check(var/obj/item/implant/implant, implants)
-		implant.forceMove(new_body)
-		implant.implanted = new_body
 
 //Transform into a human
 // Every changeling has this from the start, so it isn't in the evolution menu.
@@ -116,35 +69,17 @@
 	return changeling.choose_dna(user)
 
 /decl/changeling_power/lesser_form/revert/apply_power(mob/living/carbon/user, datum/changeling/changeling, datum/dna/chosen_dna)
-	user.remove_changeling_powers()
-	user.visible_message(SPAN_WARNING("[user] transforms!"))
-	user.dna = chosen_dna.Clone()
+	if(!isprimitive(user))
+		return FALSE
 
-	var/list/obj/item/implant/implants = get_implants(user)
-	play_animation(user, "monkey2h")
+	var/mob/living/carbon/primitive/old_body = user
+	old_body.remove_changeling_powers() // Moving to the new body gives them back.
+	old_body.visible_message(SPAN_WARNING("[old_body] transforms!"))
+	old_body.dna = chosen_dna.Clone()
+	old_body.original_name = chosen_dna.real_name
 
-	for(var/obj/item/dropped_item in user)
-		user.u_equip(dropped_item)
-		user.client?.screen.Remove(dropped_item)
-		if(isnotnull(dropped_item))
-			dropped_item.forceMove(user.loc)
-			dropped_item.dropped(user)
-			dropped_item.reset_plane_and_layer()
-
-	var/mob/living/carbon/human/new_body = new /mob/living/carbon/human(user)
-	new_body.gender = user.dna.GetUIState(DNA_UI_GENDER) ? FEMALE : MALE
-	new_body.dna = user.dna.Clone()
-	user.dna = null
-	new_body.real_name = chosen_dna.real_name
-
-	for(var/obj/leftover in user)
-		qdel(leftover)
-
-	new_body.forceMove(user.loc)
-	new_body.UpdateAppearance()
+	var/mob/living/carbon/human/new_body = old_body.humanise()
+	if(isnull(new_body))
+		return FALSE
 	domutcheck(new_body, null)
-	copy_condition(user, new_body, implants)
-
-	user.mind.transfer_to(new_body)
-	qdel(user)
 	return TRUE

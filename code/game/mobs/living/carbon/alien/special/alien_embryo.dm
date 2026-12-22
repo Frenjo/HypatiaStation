@@ -14,15 +14,19 @@
 	if(!isliving(loc))
 		return INITIALISE_QDEL
 
-	affected_mob = loc
-	affected_mob.add_trait(/decl/trait/alien_host, "\ref[src]")
-	affected_mob.update_host_icon()
+	enter_host(loc)
 	START_PROCESSING(PCobj, src)
 
 /obj/item/alien_embryo/Destroy()
 	if(isnotnull(affected_mob))
 		leave_host()
 	return ..()
+
+// Marks somebody as our host.
+/obj/item/alien_embryo/proc/enter_host(mob/living/new_host)
+	affected_mob = new_host
+	affected_mob.add_trait(/decl/trait/alien_host, "\ref[src]")
+	affected_mob.update_host_icon()
 
 // Unmarks our host, unless there's another embryo still inside of them.
 /obj/item/alien_embryo/proc/leave_host()

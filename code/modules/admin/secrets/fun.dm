@@ -55,7 +55,7 @@
 /decl/hierarchy/admin_secret/fun/monkeys/execute(mob/user, datum/admins/admin)
 	for(var/mob/living/carbon/human/H in GLOBL.mob_list)
 		spawn(0)
-			H.monkeyize()
+			H.monkeyise()
 	return TRUE
 
 /decl/hierarchy/admin_secret/fun/corgis

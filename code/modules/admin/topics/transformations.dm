@@ -52,9 +52,9 @@
 	target_type = /mob/living/carbon/human
 
 /decl/admin_topic/monkeyise/execute(mob/user, datum/admins/admin, list/href_list, mob/living/carbon/human/H)
-	log_admin("[key_name(user)] attempting to monkeyize [key_name(H)]")
-	message_admins("\blue [key_name_admin(user)] attempting to monkeyize [key_name_admin(H)]", 1)
-	H.monkeyize()
+	log_admin("[key_name(user)] attempting to monkeyise [key_name(H)]")
+	message_admins("\blue [key_name_admin(user)] attempting to monkeyise [key_name_admin(H)]", 1)
+	H.monkeyise()
 
 /decl/admin_topic/corgise
 	href_key = "corgione"

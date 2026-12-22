@@ -17,7 +17,6 @@
 		for(var/datum/disease/D in M.viruses)
 			if(!istype(D, /datum/disease/jungle_fever))
 				continue
-			var/mob/living/carbon/human/H = src
-			qdel(src)
-			src = H.monkeyize()
-			contract_disease(D, 1, 0)
+			var/mob/living/carbon/primitive/new_body = monkeyise()
+			new_body?.contract_disease(new /datum/disease/jungle_fever(), 1, 0)
+			return
