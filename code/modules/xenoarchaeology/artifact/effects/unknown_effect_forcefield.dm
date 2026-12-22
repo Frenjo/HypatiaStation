@@ -42,9 +42,19 @@
 /datum/artifact_effect/forcefield/UpdateMove()
 	if(length(created_field) && holder)
 		var/turf/T = GET_TURF(holder)
+		if(isnull(T))
+			return
+
+		// Forgets any fields which have been destroyed, such as by a singularity, so that they get replaced below.
+		var/list/remaining_field = list()
+		for(var/obj/effect/energy_field/F in created_field)
+			if(!GC_DESTROYED(F))
+				remaining_field.Add(F)
+		created_field = remaining_field
+
 		while(length(created_field) < 16)
 			//for now, just instantly respawn the fields when they get destroyed
-			var/obj/effect/energy_field/E = new(locate(T.x, T.y, T))
+			var/obj/effect/energy_field/E = new(T)
 			created_field.Add(E)
 			E.anchored = TRUE
 			E.density = TRUE
