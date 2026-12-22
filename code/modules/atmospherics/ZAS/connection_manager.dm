@@ -22,7 +22,7 @@ Class Procs:
 		Called after turf/update_air_properties(). Updates the validity of all connections on this turf.
 
 	erase_all()
-		Called when the turf is changed with ChangeTurf(). Erases all existing connections.
+		Called when the turf is changed with change_turf(). Erases all existing connections.
 
 	check(connection/c)
 		Checks for connection validity. It's possible to have a reference to a connection that has been erased.

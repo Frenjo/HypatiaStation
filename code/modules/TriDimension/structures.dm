@@ -219,7 +219,7 @@
 		if(c.up)
 			var/turf/O = locate(src.x, src.y, c.up_target)
 			if(isspace(O))
-				O.ChangeTurf(/turf/open/floor/open)
+				O.change_turf(/turf/open/floor/open)
 
 	for(var/dir in GLOBL.cardinal)
 		var/turf/T = get_step(loc, dir)

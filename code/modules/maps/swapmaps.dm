@@ -287,7 +287,7 @@
 				FROM_SAVEFILE(S, "type", tp)
 				var/turf/T = locate(x, y, z)
 				T.loc.contents -= T
-				T = new tp(locate(x, y, z))
+				T = T.change_turf(tp)
 				if("AREA" in S.dir)
 					FROM_SAVEFILE(S, "AREA", n)
 					var/area/A = areas[n]

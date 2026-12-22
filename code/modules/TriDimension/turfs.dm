@@ -64,7 +64,7 @@
 //overwrite the attack_tool of space to transform it to openspace if necessary
 /turf/space/attack_tool(obj/item/tool, mob/user)
 	if(iscable(tool) && can_build_on && hasbelow())
-		var/turf/open/floor/open/W = ChangeTurf(/turf/open/floor/open)
+		var/turf/open/floor/open/W = change_turf(/turf/open/floor/open)
 		tool.handle_attack(W, user)
 		return TRUE
 	return ..()
@@ -111,7 +111,7 @@
 	for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)
 		// check if there is something to draw below
 		if(!controller.down)
-			ChangeTurf(get_base_turf_by_area(src))
+			change_turf(get_base_turf_by_area(src))
 			return FALSE
 		else
 			floorbelow = locate(x, y, controller.down_target)

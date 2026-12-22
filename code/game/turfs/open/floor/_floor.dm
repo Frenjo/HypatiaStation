@@ -69,7 +69,7 @@
 	return TRUE
 
 /*
- * Wrapper for ChangeTurf() which handles various floor-specific updates.
+ * Wrapper for change_turf() which handles various floor-specific updates.
  */
 /turf/open/floor/proc/make_floor(turf/open/floor/type_path)
 	RETURN_TYPE(type_path)
@@ -77,7 +77,7 @@
 	set_light(0)
 	var/old_icon = icon_regular_floor
 	var/old_dir = dir
-	var/turf/open/floor/new_floor = ChangeTurf(type_path)
+	var/turf/open/floor/new_floor = change_turf(type_path)
 	new_floor.set_light(0)
 	new_floor.icon_regular_floor = old_icon
 	new_floor.set_dir(old_dir)

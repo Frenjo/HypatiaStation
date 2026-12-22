@@ -64,17 +64,14 @@
 /turf/open/floor/reinforced/ex_act(severity)
 	switch(severity)
 		if(EX_ACT_DEVASTATING)
-			ChangeTurf(/turf/space)
-			qdel(src)
+			change_turf(/turf/space)
 		if(EX_ACT_HEAVY)
 			if(prob(50))
-				ChangeTurf(/turf/space)
-				qdel(src)
+				change_turf(/turf/space)
 
 /turf/open/floor/reinforced/blob_act()
 	if(prob(25))
-		ChangeTurf(/turf/space)
-		qdel(src)
+		change_turf(/turf/space)
 
 /turf/open/floor/reinforced/cult
 	name = "engraved floor"

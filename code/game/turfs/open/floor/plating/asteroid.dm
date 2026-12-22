@@ -172,7 +172,7 @@
 		if(istype(tunnel))
 			// Small chance to have forks in our tunnel; otherwise dig our tunnel.
 			if(i > 3 && prob(20))
-				new type(tunnel, rand(10, 15), 0, target_dir)
+				tunnel.change_turf(type, rand(10, 15), 0, target_dir)
 			else
 				spawn_floor(cave_area, tunnel)
 		else // We hit space/normal/wall, stop our tunnel.
@@ -193,7 +193,7 @@
 		return
 
 	spawn_monster(T)
-	var/turf/open/floor/plating/asteroid/airless/new_turf = T.ChangeTurf(/turf/open/floor/plating/asteroid/airless)
+	var/turf/open/floor/plating/asteroid/airless/new_turf = T.change_turf(/turf/open/floor/plating/asteroid/airless)
 	cave_area.take_turfs(list(new_turf))
 
 /turf/open/floor/plating/asteroid/airless/cave/proc/spawn_monster(turf/T)

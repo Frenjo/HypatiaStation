@@ -6,7 +6,7 @@
 /turf/closed/wall/ex_act(severity)
 	switch(severity)
 		if(EX_ACT_DEVASTATING)
-			ChangeTurf(get_base_turf_by_area(GET_AREA(src)))
+			change_turf(get_base_turf_by_area(GET_AREA(src)))
 			return
 		if(EX_ACT_HEAVY)
 			if(prob(75))
@@ -23,7 +23,7 @@
 	if(prob(15) && !rotting)
 		dismantle_wall()
 	else if(prob(70) && !rotting)
-		ChangeTurf(/turf/open/floor/plating/metal)
+		change_turf(/turf/open/floor/plating/metal)
 	else
 		ReplaceWithLattice()
 	return FALSE

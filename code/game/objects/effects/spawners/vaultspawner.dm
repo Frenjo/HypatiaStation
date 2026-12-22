@@ -19,9 +19,10 @@
 
 	for(var/i in lowBoundX to hiBoundX)
 		for(var/j in lowBoundY to hiBoundY)
+			var/turf/T = locate(i, j, z)
 			if(i == lowBoundX || i == hiBoundX || j == lowBoundY || j == hiBoundY)
-				new /turf/closed/wall/vault(locate(i, j, z), type)
+				T.change_turf(/turf/closed/wall/vault, type)
 			else
-				new /turf/open/floor/vault(locate(i, j, z), type)
+				T.change_turf(/turf/open/floor/vault, type)
 
 	qdel(src)

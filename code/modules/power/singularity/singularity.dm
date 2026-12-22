@@ -311,7 +311,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 					continue
 				if(O.invisibility == 101)
 					src.consume(O)
-		T.ChangeTurf(/turf/space)
+		T.change_turf(/turf/space)
 		gain = 2
 	src.energy += gain
 	return
@@ -526,7 +526,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 					continue
 				if(O.invisibility == 101)
 					src.consume(O)
-		T.ChangeTurf(/turf/space)
+		T.change_turf(/turf/space)
 	if(last_boom + 100 < world.time && prob(5))
 		explosion(loc, -1, -1, -1, 1, 0) //Since we're not exploding everything in consume() toss out an explosion effect every now and again
 		last_boom = world.time

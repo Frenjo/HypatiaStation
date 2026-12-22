@@ -162,7 +162,7 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/rock/artifact_spawning_turfs)
 					M.Stun(5)
 			M.apply_effect(25, IRRADIATE)
 
-	var/turf/open/floor/plating/asteroid/airless/N = ChangeTurf(/turf/open/floor/plating/asteroid/airless)
+	var/turf/open/floor/plating/asteroid/airless/N = change_turf(/turf/open/floor/plating/asteroid/airless)
 	N.full_update_mineral_overlays()
 	if(isnotnull(sturdy_artifact_type))
 		var/atom/movable/artifact = new sturdy_artifact_type(N)

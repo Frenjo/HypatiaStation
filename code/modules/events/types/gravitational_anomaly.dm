@@ -43,7 +43,7 @@
 		for(var/obj/O in orange(1, src))
 			qdel(O)
 		for(var/turf/open/open_turf in RANGE_TURFS(src, 1))
-			open_turf.ChangeTurf(/turf/space)
+			open_turf.change_turf(/turf/space)
 
 		sleep(0.6 SECONDS)
 		grav(10, 4, 10, 0)
@@ -101,4 +101,4 @@
 	// Destroys the turf.
 	if(isnotnull(T) && isopenturf(T) && prob(turf_removal_chance))
 		var/turf/open/open_turf = T
-		open_turf.ChangeTurf(/turf/space)
+		open_turf.change_turf(/turf/space)

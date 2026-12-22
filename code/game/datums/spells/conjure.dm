@@ -31,7 +31,7 @@
 			if(ispath(summoned_object_type, /turf))
 				var/turf/O = spawn_place
 				var/turf/N = summoned_object_type
-				O.ChangeTurf(N)
+				O.change_turf(N)
 			else
 				var/atom/summoned_object = new summoned_object_type(spawn_place)
 

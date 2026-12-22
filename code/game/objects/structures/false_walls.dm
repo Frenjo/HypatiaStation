@@ -132,7 +132,7 @@
 /obj/structure/falsewall/proc/become_wall(obj/item/used_item, mob/user)
 	var/turf/T = GET_TURF(src)
 	var/is_plasma = istype(material, /decl/material/plasma)
-	T.ChangeTurf(get_wall_path())
+	T.change_turf(get_wall_path())
 	qdel(src)
 	if(isnotnull(used_item) && !is_plasma) // Stupid shit keeps me from pushing the attack to plasma walls -Sieve
 		used_item.handle_attack(T, user)

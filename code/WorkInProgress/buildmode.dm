@@ -191,28 +191,28 @@
 			if(isturf(object) && pa.Find("left") && !pa.Find("alt") && !pa.Find("ctrl") )
 				if(isspace(object))
 					var/turf/T = object
-					T.ChangeTurf(/turf/open/floor)
+					T.change_turf(/turf/open/floor)
 					return
 				else if(isfloorturf(object))
 					var/turf/T = object
-					T.ChangeTurf(/turf/closed/wall/steel)
+					T.change_turf(/turf/closed/wall/steel)
 					return
 				else if(istype(object, /turf/closed/wall))
 					var/turf/T = object
-					T.ChangeTurf(/turf/closed/wall/reinforced)
+					T.change_turf(/turf/closed/wall/reinforced)
 					return
 			else if(pa.Find("right"))
 				if(istype(object, /turf/closed/wall))
 					var/turf/T = object
-					T.ChangeTurf(/turf/open/floor)
+					T.change_turf(/turf/open/floor)
 					return
 				else if(isfloorturf(object))
 					var/turf/T = object
-					T.ChangeTurf(/turf/space)
+					T.change_turf(/turf/space)
 					return
 				else if(istype(object, /turf/closed/wall/reinforced))
 					var/turf/T = object
-					T.ChangeTurf(/turf/closed/wall/steel)
+					T.change_turf(/turf/closed/wall/steel)
 					return
 				else if(isobj(object))
 					qdel(object)
@@ -240,7 +240,7 @@
 			if(pa.Find("left"))
 				if(ispath(holder.buildmode.objholder, /turf))
 					var/turf/T = GET_TURF(object)
-					T.ChangeTurf(holder.buildmode.objholder)
+					T.change_turf(holder.buildmode.objholder)
 				else
 					var/obj/A = new holder.buildmode.objholder(GET_TURF(object))
 					A.set_dir(holder.builddir.dir)

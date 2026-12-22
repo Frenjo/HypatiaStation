@@ -118,7 +118,7 @@
 // Replaces this with a finished wall.
 /obj/structure/girder/proc/become_wall(wall_path, mob/user)
 	var/turf/T = GET_TURF(src)
-	T.ChangeTurf(wall_path)
+	T.change_turf(wall_path)
 	T.add_hiddenprint(user)
 	qdel(src)
 

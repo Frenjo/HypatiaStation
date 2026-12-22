@@ -116,7 +116,7 @@
 			var/turf/Newloc = locate(_x, _y, _z)
 			//new T(Newloc)
 			new T.type(Newloc)
-			T.ChangeTurf(/turf/space)
+			T.change_turf(/turf/space)
 
 			if(Newloc)
 				Newloc.assume_air(T.return_air())

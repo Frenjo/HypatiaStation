@@ -79,9 +79,6 @@
 	if(isnull(tile.turf_path) || (T.type == tile.turf_path && !length(tile.turf_attributes)))
 		return
 
-	// This isn't qdel() because that would leave a new space turf behind, which then has to be destroyed as well.
-	T.Destroy()
-	T.gc_destroyed = world.time // Stops Del() from calling Destroy() again.
 	create_with_attributes(tile.turf_path, T, tile.turf_attributes)
 
 /*
@@ -97,14 +94,12 @@ GLOBAL_BYOND_ALIST(map_attributes)
 /proc/create_with_attributes(path, turf/T, list/attributes)
 	RETURN_TYPE(/atom)
 
-	if(!length(attributes))
-		return new path(T)
-
-	global.map_attributes_type = path
-	global.map_attributes = attributes
-	var/atom/A = new path(T)
+	if(length(attributes))
+		global.map_attributes_type = path
+		global.map_attributes = attributes
+	var/atom/A = ispath(path, /turf) ? T.change_turf(path) : new path(T)
 	// Some things don't call the parent New(), so theirs have to be set afterwards.
-	if(global.map_attributes_type == path)
+	if(length(attributes) && global.map_attributes_type == path)
 		A?.apply_map_attributes()
 	return A
 

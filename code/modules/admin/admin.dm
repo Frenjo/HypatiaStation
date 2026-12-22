@@ -931,7 +931,7 @@ var/global/floorIsLava = 0
 
 	if(ispath(chosen, /turf))
 		var/turf/T = GET_TURF(usr)
-		T.ChangeTurf(chosen)
+		T.change_turf(chosen)
 	else
 		new chosen(usr.loc)
 

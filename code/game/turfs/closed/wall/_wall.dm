@@ -52,12 +52,6 @@
 	return
 	*/
 
-/turf/closed/wall/ChangeTurf(turf/type_path)
-	for(var/obj/effect/E in src)
-		if(E.name == "Wallrot")
-			qdel(E)
-	return ..(type_path)
-
 //Appearance
 /turf/closed/wall/get_examine_text()
 	. = ..()
@@ -139,7 +133,7 @@
 		else
 			O.forceMove(src)
 
-	ChangeTurf(/turf/open/floor/plating/metal)
+	change_turf(/turf/open/floor/plating/metal)
 
 // Wall-rot effect, a nasty fungus that destroys walls.
 /turf/closed/wall/proc/rot()
@@ -169,7 +163,7 @@
 	O.density = TRUE
 	O.layer = 5
 
-	ChangeTurf(/turf/open/floor/plating/metal)
+	change_turf(/turf/open/floor/plating/metal)
 
 	var/turf/open/floor/F = src
 	F.burn_tile()

@@ -52,7 +52,7 @@ GLOBAL_GLOBL_LIST_NEW(spawned_surprises)
 	if(isnull(T))
 		return FALSE
 
-	T.ChangeTurf(/turf/open/floor/plating/asteroid/airless/cave)
+	T.change_turf(/turf/open/floor/plating/asteroid/airless/cave)
 	return TRUE
 
 /proc/make_mining_asteroid_secret(size = 5)
@@ -174,16 +174,16 @@ GLOBAL_GLOBL_LIST_NEW(spawned_surprises)
 			if(x == 0 || x == (x_size - 1) || y == 0 || y == (y_size - 1))
 				if(wall == /obj/effect/alien/resin)
 					T = cur_loc
-					T.ChangeTurf(floor)
+					T.change_turf(floor)
 					new /obj/effect/alien/resin(T)
 				else
 					T = cur_loc
-					T.ChangeTurf(wall)
+					T.change_turf(wall)
 					var/list/walls = room_turfs["walls"]
 					walls.Add(T)
 			else
 				T = cur_loc
-				T.ChangeTurf(floor)
+				T.change_turf(floor)
 				var/list/floors = room_turfs["floors"]
 				floors.Add(T)
 

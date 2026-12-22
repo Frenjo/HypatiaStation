@@ -19,9 +19,9 @@
 
 /obj/item/stack/tile/metal/grey/proc/build(turf/T)
 	if(isspace(T))
-		T.ChangeTurf(/turf/open/floor/plating/metal/airless)
+		T.change_turf(/turf/open/floor/plating/metal/airless)
 	else
-		T.ChangeTurf(/turf/open/floor/plating/metal)
+		T.change_turf(/turf/open/floor/plating/metal)
 	return
 
 // White
