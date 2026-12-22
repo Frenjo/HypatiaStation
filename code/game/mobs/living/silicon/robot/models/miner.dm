@@ -28,6 +28,12 @@
 		"Treadhead" = "miner"
 	)
 	model_select_sprite = "miner"
+	flying_sprite_path = 'icons/mob/silicon/robot/miner_flying.dmi'
+	flying_sprites = list(
+		"Drone" = "drone-miner",
+		"Eyebot" = "eyebot-miner"
+	)
+	flying_select_sprite = "drone-miner"
 
 	integrated_light_range = 6 // Equivalent to a mining lantern.
 

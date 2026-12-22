@@ -28,6 +28,7 @@
 
 	//3 Modules can be activated at any one time.
 	var/obj/item/robot_model/model = null
+	var/model_sprite = null // The model's sprite that we chose, as our icon state changes while we're rolling or overcharging.
 	var/obj/item/module_active = null // The selected module, which is always in one of the slots.
 	var/list/obj/item/module_slots = list(null, null, null)
 

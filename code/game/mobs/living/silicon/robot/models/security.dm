@@ -27,6 +27,12 @@
 		"Treadhound" = "treadhound"
 	)
 	model_select_sprite = "bloodhound"
+	flying_sprite_path = 'icons/mob/silicon/robot/security_flying.dmi'
+	flying_sprites = list(
+		"Drone" = "drone-security",
+		"Eyebot" = "eyebot-security"
+	)
+	flying_select_sprite = "drone-security"
 
 	can_be_pushed = FALSE
 

@@ -32,6 +32,11 @@
 	var/list/sprites = list() // Used to store the associations between sprite names and sprite index.
 	var/model_select_sprite = null
 
+	// What robots which were built on a flying endoskeleton use instead of the above.
+	var/flying_sprite_path = null
+	var/list/flying_sprites = list()
+	var/flying_select_sprite = null
+
 	var/can_be_pushed = TRUE // Whether this model can be pushed around.
 
 	var/integrated_light_range = 4 // The range of this model's integrated light.
@@ -71,6 +76,13 @@
 		if(GC_DESTROYED(module) || (istype(robby) && (module in robby.module_slots)))
 			continue
 		. += module
+
+// Switches us to our flying sprites, if we have any.
+/obj/item/robot_model/proc/use_flying_sprites()
+	if(isnull(flying_sprite_path))
+		return
+	sprite_path = flying_sprite_path
+	sprites = flying_sprites
 
 /obj/item/robot_model/proc/on_transform_to(mob/living/silicon/robot/robby)
 	return

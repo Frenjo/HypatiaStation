@@ -33,6 +33,12 @@
 		"Treadmate" = "treadmate"
 	)
 	model_select_sprite = "landmate"
+	flying_sprite_path = 'icons/mob/silicon/robot/engineering_flying.dmi'
+	flying_sprites = list(
+		"Drone" = "drone-engineering",
+		"Eyebot" = "eyebot-engineering"
+	)
+	flying_select_sprite = "drone-engineering"
 
 /obj/item/robot_model/engineering/New()
 	. = ..()

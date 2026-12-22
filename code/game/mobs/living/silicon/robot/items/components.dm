@@ -241,7 +241,6 @@
  * Robot Parts
  *
  * The things which fit into a robot's slots.
- * Their sprites are originally from Polaris under CC BY-SA 3.0, the binary link and radio are by Belsima and the rest are by Atlantiscze.
  */
 /obj/item/robot_part/component
 	icon = 'icons/obj/items/robot_component.dmi'

@@ -9,8 +9,10 @@
 /mob/living/silicon/robot/is_airborne()
 	return hovering
 
-// Flying robots don't weigh much, so they can't push past anybody who's bigger than an animal.
-/mob/living/silicon/robot/proc/make_lightweight()
+// Prepares us for being built on a flying endoskeleton.
+/mob/living/silicon/robot/proc/set_up_flying()
+	panel_icon = 'icons/mob/silicon/robot/overlays_flying.dmi'
+	// We don't weigh much, so we can't push past anybody who's bigger than an animal.
 	mob_bump_flag = SIMPLE_ANIMAL
 	mob_swap_flags = MONKEY | SLIME | SIMPLE_ANIMAL
 	mob_push_flags = MONKEY | SLIME | SIMPLE_ANIMAL
@@ -29,10 +31,14 @@
 		UNSET_PASS_FLAGS(src, PASS_FLAG_TABLE)
 		stop_floating_animation(0.5 SECONDS)
 		animate(src, pixel_y = initial(pixel_y) - 8, time = 0.5 SECONDS, flags = ANIMATION_PARALLEL)
+	updateicon()
 
-// Hovering costs more power when we're moving, and even more when there's no gravity to push against.
+// Hovering costs more power when we're moving, and even more when there's no gravity to push against. A jetpack uses its gas there instead.
 /mob/living/silicon/robot/on_self_move()
 	if(!hovering || isnull(cell))
 		return
-	var/cost = isspace(loc) || !lastarea?.has_gravity ? HOVER_SPACE_POWER_COST : HOVER_MOVE_POWER_COST
+	var/in_space = isspace(loc) || !lastarea?.has_gravity
+	if(in_space && installed_jetpack()?.allow_thrust(0.01))
+		return
+	var/cost = in_space ? HOVER_SPACE_POWER_COST : HOVER_MOVE_POWER_COST
 	cell.use(min(cost, cell.charge))

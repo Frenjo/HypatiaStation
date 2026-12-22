@@ -2,7 +2,7 @@
 	if(isnotnull(new_frame_type))
 		frame_type = new_frame_type
 	if(frame_type::can_hover)
-		make_lightweight()
+		set_up_flying()
 	. = ..()
 
 	wires = new /datum/wires/robot(src)
@@ -200,6 +200,8 @@
 
 // this function returns the robots jetpack, if one is installed
 /mob/living/silicon/robot/proc/installed_jetpack()
+	RETURN_TYPE(/obj/item/tank/jetpack)
+
 	if(isnotnull(model))
 		return (locate(/obj/item/tank/jetpack) in model.modules)
 	return null

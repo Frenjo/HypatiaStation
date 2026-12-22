@@ -22,3 +22,9 @@
 		"Android" = "droid"
 	)
 	model_select_sprite = "robot"
+	flying_sprite_path = 'icons/mob/silicon/robot/standard_flying.dmi'
+	flying_sprites = list(
+		"Drone" = "drone-standard",
+		"Eyebot" = "eyebot-standard"
+	)
+	flying_select_sprite = "drone-standard"

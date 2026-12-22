@@ -29,6 +29,14 @@
 		"Qualified Doctor" = "qualified-doctor"
 	)
 	model_select_sprite = "surgeon"
+	flying_sprite_path = 'icons/mob/silicon/robot/medical_flying.dmi'
+	flying_sprites = list(
+		"Drone" = "drone-medical",
+		"Surgery Drone" = "drone-surgery",
+		"Chemistry Drone" = "drone-chemistry",
+		"Eyebot" = "eyebot-medical"
+	)
+	flying_select_sprite = "drone-medical"
 
 	can_be_pushed = FALSE
 

@@ -28,17 +28,13 @@
 	if(isnotnull(models["Combat"]))
 		to_chat(src, SPAN_WARNING("Crisis mode active. Combat model available."))
 
-	var/static/list/radial_buttons = list() // Every button that's been made so far, with their models' types as the keys.
 	var/list/radial_models = list()
 	for(var/model_name in models)
 		var/obj/item/robot_model/temp_model = models[model_name]
-		if(isnull(radial_buttons[temp_model]))
-			var/temp_sprite_path = temp_model::sprite_path
-			var/temp_state = temp_model::model_select_sprite
-			var/image/radial_button = image(icon = temp_sprite_path, icon_state = temp_state)
-			radial_button.add_overlay(image(icon = temp_sprite_path, icon_state = "eyes-[temp_state]"))
-			radial_buttons[temp_model] = radial_button
-		radial_models[model_name] = radial_buttons[temp_model]
+		var/is_flying = frame_type::can_hover && isnotnull(temp_model::flying_sprite_path)
+		var/temp_sprite_path = is_flying ? temp_model::flying_sprite_path : temp_model::sprite_path
+		var/temp_state = is_flying ? temp_model::flying_select_sprite : temp_model::model_select_sprite
+		radial_models[model_name] = get_sprite_button(temp_sprite_path, temp_state)
 	var/input_model = show_radial_menu(src, src, radial_models, 48)
 	if(isnull(input_model) || has_picked_model())
 		return
@@ -56,6 +52,8 @@
 
 /mob/living/silicon/robot/proc/transform_to_model(model_path)
 	model = new model_path(src)
+	if(frame_type::can_hover)
+		model.use_flying_sprites()
 
 	// Resets pass flags, currently only modified by swarmer borgs.
 	pass_flags = initial(pass_flags)
@@ -96,7 +94,8 @@
 	feedback_inc("cyborg_[lowertext(model.display_name)]", 1)
 	updatename()
 
-	icon_state = model.sprites[model.sprites[1]]
+	model_sprite = model.sprites[model.sprites[1]]
+	icon_state = model_sprite
 	choose_icon(model.sprites)
 	radio.config(model.channels)
 
@@ -112,6 +111,18 @@
 	if(istype(robot_hud))
 		robot_hud.model_icon.icon_state = new_icon_state
 
+// Returns the menu button for one of our sprites with its eyes on. Every button that's been made so far is kept.
+/mob/living/silicon/robot/proc/get_sprite_button(sprite_path, sprite_state)
+	RETURN_TYPE(/image)
+
+	var/static/list/buttons = list()
+	var/button_key = "[sprite_path] [sprite_state]"
+	if(isnull(buttons[button_key]))
+		var/image/button = image(icon = sprite_path, icon_state = sprite_state)
+		button.add_overlay(image(icon = sprite_path, icon_state = "eyes-[sprite_state]"))
+		buttons[button_key] = button
+	return buttons[button_key]
+
 /mob/living/silicon/robot/proc/choose_icon(list/model_sprites)
 	set waitfor = FALSE
 	if(!length(model_sprites))
@@ -124,15 +135,11 @@
 	else
 		var/list/options = list()
 		for(var/sprite_name in model_sprites)
-			var/image/radial_button = image(icon = model.sprite_path, icon_state = model_sprites[sprite_name])
-			radial_button.add_overlay(image(icon = model.sprite_path, icon_state = "eyes-[model_sprites[sprite_name]]"))
-			options[sprite_name] = radial_button
+			options[sprite_name] = get_sprite_button(model.sprite_path, model_sprites[sprite_name])
 		icontype = show_radial_menu(src, src, options, 48)
 
-	if(icontype)
-		icon_state = model_sprites[icontype]
-	else
-		icon_state = model_sprites[model_sprites[1]]
+	model_sprite = model_sprites[icontype || model_sprites[1]] // Defaults to the first one if we didn't choose.
+	icon_state = model_sprite
 
 	remove_overlay("eyes")
 	updateicon()
