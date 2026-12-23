@@ -734,7 +734,11 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 /datum/organ/external/get_icon(gender = "")
 	if(status & ORGAN_ROBOT && !(owner.species && HAS_SPECIES_FLAGS(owner.species, SPECIES_FLAG_IS_SYNTHETIC)))
-		return new /icon('icons/mob/human_races/robotic.dmi', "[icon_name][gender ? "_[gender]" : ""]")
+		var/has_robotic_icon = isnotnull(owner.species.robotic_icon)
+		var/icon/robotic = new /icon(has_robotic_icon ? owner.species.robotic_icon : owner.race_icon, "[icon_name][gender ? "_[gender]" : ""]")
+		if(!has_robotic_icon)
+			robotic.MapColors(rgb(77, 77, 77), rgb(150, 150, 150), rgb(28, 28, 28), rgb(0, 0, 0))
+		return robotic
 
 	if(status & ORGAN_MUTATED)
 		return new /icon(owner.deform_icon, "[icon_name][gender ? "_[gender]" : ""]")
@@ -1008,7 +1012,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	//Add (facial) hair.
 	if(H.f_style)
 		var/datum/sprite_accessory/facial_hair_style = GLOBL.facial_hair_styles_list[H.f_style]
-		if(facial_hair_style)
+		if(facial_hair_style && (H.species.type in facial_hair_style.species_allowed))
 			var/icon/facial = new/icon("icon" = facial_hair_style.icon, "icon_state" = "[facial_hair_style.icon_state]_s")
 			if(facial_hair_style.do_colouration)
 				facial.Blend(rgb(H.r_facial, H.g_facial, H.b_facial), ICON_ADD)
@@ -1017,7 +1021,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 	if(H.h_style && !(H.head && HAS_INV_FLAGS(H.head, INV_FLAG_BLOCK_HEAD_HAIR)))
 		var/datum/sprite_accessory/hair_style = GLOBL.hair_styles_list[H.h_style]
-		if(hair_style)
+		if(hair_style && (H.species.type in hair_style.species_allowed))
 			var/icon/hair = new/icon("icon" = hair_style.icon, "icon_state" = "[hair_style.icon_state]_s")
 			if(hair_style.do_colouration)
 				hair.Blend(rgb(H.r_hair, H.g_hair, H.b_hair), ICON_ADD)

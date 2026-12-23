@@ -19,6 +19,11 @@
 	var/list/wearable_slots						// The SLOT_ID_* slots that it can wear things in, or null for all of them. It can always use its hands and be cuffed.
 	var/mask_icon = 'icons/mob/on_mob/mask.dmi'	// The icon file of the masks that it wears, unless they have their own for it.
 	var/handcuffs_icon = 'icons/mob/mob.dmi'	// The icon file of the handcuffs that it wears.
+	var/blood_icon = 'icons/effects/decals/blood.dmi'			// The icon file of the blood on its hands, feet and mask.
+	var/damage_icon = 'icons/mob/dam_human.dmi'					// The icon file of its injuries.
+	var/damage_mask = 'icons/mob/dam_mask.dmi'					// The icon file of the shape of each limb, which its injuries are cut out with.
+	var/damage_uses_blood_colour = FALSE						// Whether its injuries are drawn in grey and need to be coloured with its blood.
+	var/robotic_icon = 'icons/mob/human_races/robotic.dmi'		// The icon file of its robotic limbs, or null to use its own limbs in grey.
 	var/slowdown = 0
 	var/gluttonous								// Can eat some mobs. 1 for monkeys, 2 for people.
 
@@ -94,6 +99,7 @@
 	var/is_telepathic = FALSE			// Whether it hears telepathy clearly, instead of it hurting.
 	var/smashes_walls = FALSE			// Whether it can punch through walls without being a hulk.
 	var/synthetic_emotes = FALSE		// Whether it can use synthetic emotes, such as beeping.
+	var/list/emotes						// The typepaths of the emotes that only it can use, or null for the same ones as everybody else.
 
 	// Hair.
 	var/can_lose_hair = FALSE		// Whether diseases can make its hair fall out.
