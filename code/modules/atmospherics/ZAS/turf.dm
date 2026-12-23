@@ -1,17 +1,19 @@
 /turf/open
 	var/zone/zone = null
 	var/open_directions
-	var/gas_graphic
+	var/list/gas_graphic // The gas overlays that are on this turf.
 
 /turf
 	var/needs_air_update = FALSE
 	var/datum/gas_mixture/air = null
 
-/turf/open/proc/set_graphic(new_graphic)
-	gas_graphic = new_graphic
-	cut_overlays()
-	for(var/i in gas_graphic)
-		add_overlay(i)
+// Swaps the gas overlays for new ones. This leaves any others alone, as things like floor decals are overlays too.
+/turf/open/proc/set_graphic(list/new_graphic)
+	for(var/old_overlay in gas_graphic)
+		remove_overlay(old_overlay)
+	gas_graphic = length(new_graphic) ? new_graphic.Copy() : null // The original gets changed whenever the zone's gas does.
+	for(var/new_overlay in gas_graphic)
+		add_overlay(new_overlay)
 
 /turf/proc/update_air_properties()
 	var/block = c_airblock(src)

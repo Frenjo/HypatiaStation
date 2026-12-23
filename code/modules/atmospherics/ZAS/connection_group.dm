@@ -15,12 +15,12 @@ Class Vars:
 
 	coefficent - This is a marker for how many connections are on this edge. Used to determine the ratio of flow.
 
+	direct - This counts the number of direct (i.e. with no doors) connections on this edge.
+	         Any value of this is sufficient to make two zones mergeable.
+
 	connection_edge/zone
 
 		B - This holds the second zone with which the first zone equalizes.
-
-		direct - This counts the number of direct (i.e. with no doors) connections on this edge.
-		         Any value of this is sufficient to make the zones mergeable.
 
 	connection_edge/unsimulated
 
@@ -64,17 +64,22 @@ Class Procs:
 	var/sleeping = TRUE
 
 	var/coefficient = 0
+	var/direct = 0
 
 /connection_edge/New()
 	CRASH("Cannot make connection edge without specifications.")
 
 /connection_edge/proc/add_connection(connection/c)
 	coefficient++
+	if(c.direct())
+		direct++
 	//to_world("Connection added: [type] Coefficient: [coefficient]")
 
 /connection_edge/proc/remove_connection(connection/c)
 	//to_world("Connection removed: [type] Coefficient: [coefficient-1]")
 	coefficient--
+	if(c.direct())
+		direct--
 	if(coefficient <= 0)
 		erase()
 
@@ -128,7 +133,6 @@ Class Procs:
 
 /connection_edge/zone
 	var/zone/B
-	var/direct = 0
 
 /connection_edge/zone/New(zone/A, zone/B)
 	connecting_turfs = list()
@@ -143,13 +147,9 @@ Class Procs:
 /connection_edge/zone/add_connection(connection/c)
 	. = ..()
 	connecting_turfs.Add(c.A)
-	if(c.direct())
-		direct++
 
 /connection_edge/zone/remove_connection(connection/c)
 	connecting_turfs.Remove(c.A)
-	if(c.direct())
-		direct--
 	. = ..()
 
 /connection_edge/zone/contains_zone(zone/Z)

@@ -12,11 +12,7 @@
 		icon_state = "carpet"
 
 /turf/open/floor/carpet/update_special()
-	for(var/direction in GLOBL.alldirs)
-		var/turf/T = get_step(src, direction)
-		if(isfloorturf(T))
-			var/turf/open/floor/F = T
-			F.update_icon() //so siding get updated properly
+	update_neighbouring_floors(GLOBL.alldirs) // So siding gets updated properly.
 
 /turf/open/floor/carpet/update_icon()
 	. = ..()

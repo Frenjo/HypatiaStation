@@ -87,7 +87,7 @@ Class Procs:
 	contents.Remove(T)
 	fire_tiles.Remove(T)
 	T.zone = null
-	T.set_graphic(0)
+	T.set_graphic(null)
 	if(length(contents))
 		air.group_multiplier = length(contents)
 	else
