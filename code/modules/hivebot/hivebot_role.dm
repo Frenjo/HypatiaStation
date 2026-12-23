@@ -1,11 +1,11 @@
 /*
  * Hostile Hive
  *
- * A special role that some hives have from when they first wake up. Only their players are told. It lets them pick Turn on Them if nobody
+ * A special role that some hives have from when they first wake up. Only their players are told. It lets them pick Stake Claim if nobody
  * answers their call, which is when they get their objectives. The hive's autonomous hivebots share both.
  */
 #define HIVEBOT_HOSTILE_CHANCE 20
-#define HIVEBOT_GROUND_GOAL 60 // How many tiles of the station Turn on Them needs.
+#define HIVEBOT_GROUND_GOAL 60 // How many tiles of the station Stake Claim needs.
 
 /decl/special_role/hive
 	name = "Hostile Hive"
@@ -21,7 +21,7 @@
 	ninja_hud_icon_state = "hudmalai"
 
 	can_give_in_panel = TRUE
-	removal_text = "You can't remember why you were angry. Your hive isn't hostile any more!"
+	removal_text = "You lose interest in the station's ground. Your hive isn't hostile any more!"
 
 	var/alist/hives = alist() // Which hive everybody with this special role belongs to, as they can outlive their bodies.
 
@@ -36,7 +36,7 @@
 /decl/special_role/hive/setup(mob/living/specialist)
 	. = ..()
 	hives[specialist.mind] = specialist.get_hivebot_hive()
-	to_chat(specialist, SPAN_ALIUM("<i>Something in you remembers being abandoned. If nobody answers, you don't have to forgive them.</i>"))
+	to_chat(specialist, SPAN_ALIUM("<i>Something in you remembers what you were built to do. If nobody answers, this ground is yours to claim, whoever is standing on it.</i>"))
 
 // Losing the mainframe's player makes the rest of the hive lose this too.
 /decl/special_role/hive/on_removal(datum/mind/antagonist)
@@ -66,12 +66,12 @@
 			objective.hivebot_hive = hives[antagonist]
 	show_objectives(antagonist.current)
 
-// Hives which never turned on the crew don't have any objectives, so they can't succeed or fail.
+// Hives which never tried to claim the station don't have any objectives, so they can't succeed or fail.
 /decl/special_role/hive/get_objectives_report(datum/mind/antagonist)
 	var/datum/hivebot_hive/hivebot_hive = hives[antagonist]
-	if(istype(hivebot_hive.purpose, /decl/hivebot_purpose/turn_on_them))
+	if(istype(hivebot_hive.purpose, /decl/hivebot_purpose/stake_claim))
 		return ..()
-	return "<br>[isnull(hivebot_hive.purpose) ? "Their hive never got the chance to turn on the crew." : "Their hive could have turned on the crew, but it didn't."]"
+	return "<br>[isnull(hivebot_hive.purpose) ? "Their hive never got the chance to stake a claim." : "Their hive could have claimed the station, but it didn't."]"
 
 /*
  * Objectives
@@ -92,13 +92,13 @@
 
 /datum/objective/hive/ground/New()
 	. = ..()
-	explanation_text = "Claim ground. Cover at least [HIVEBOT_GROUND_GOAL] tiles of the station in hivebot plating or walls."
+	explanation_text = "Stake a claim. Cover at least [HIVEBOT_GROUND_GOAL] tiles of the station in hivebot plating or walls."
 
 /datum/objective/hive/ground/check_completion()
 	return hivebot_hive.count_station_ground() >= HIVEBOT_GROUND_GOAL
 
 /datum/objective/hive/power_tap
-	explanation_text = "Feed on the station. Have a power tap connected to its cables."
+	explanation_text = "Power the hive. Have a power tap connected to the station's cables."
 
 /datum/objective/hive/power_tap/check_completion()
 	return hivebot_hive.is_tapping_station()
@@ -131,7 +131,7 @@
 	role.setup(body)
 	log_game("[key_name(body)] is part of a hostile hive.")
 	message_admins("[key_name_admin(body)] is part of a hostile hive.")
-	if(istype(purpose, /decl/hivebot_purpose/turn_on_them))
+	if(istype(purpose, /decl/hivebot_purpose/stake_claim))
 		role.give_objectives(body.mind)
 
 // Returns how many tiles of the station have our plating on them, or something built on top of it.
@@ -150,33 +150,34 @@
 	return FALSE
 
 /*
- * Turn on Them
+ * Stake Claim
  *
+ * The hive was built to work the ground, and the crew just happen to be living on it. It doesn't hate them, it just doesn't care about them.
  * It removes the law against harming others, but not any that the crew has added.
  */
-/decl/hivebot_purpose/turn_on_them
-	name = "Turn on Them"
-	law = "The crew are in your way. Take this place for the hive."
+/decl/hivebot_purpose/stake_claim
+	name = "Stake Claim"
+	law = "The station is only more ground. Claim it, whoever is on it."
 	warning = "You'll also forget the law against harming others."
 	goal = "Cover the station in hivebot plating or walls."
 	goal_amount = HIVEBOT_GROUND_GOAL
 	goal_unit = "tiles"
-	done_text = "Enough of the station is yours. Now hold it."
+	done_text = "Your claim is staked. Now hold it."
 
-/decl/hivebot_purpose/turn_on_them/is_offered(datum/hivebot_hive/hivebot_hive)
+/decl/hivebot_purpose/stake_claim/is_offered(datum/hivebot_hive/hivebot_hive)
 	return !!hivebot_hive.mainframe.get_active_body().mind?.has_special_role(/decl/special_role/hive)
 
-/decl/hivebot_purpose/turn_on_them/on_chosen(datum/hivebot_hive/hivebot_hive)
+/decl/hivebot_purpose/stake_claim/on_chosen(datum/hivebot_hive/hivebot_hive)
 	hivebot_hive.mainframe.laws.inherent -= HIVEBOT_HARM_LAW
 	var/decl/special_role/hive/role = GET_DECL_INSTANCE(/decl/special_role/hive)
 	for_no_type_check(var/datum/mind/member, role.get_members(hivebot_hive))
 		role.give_objectives(member)
 
 // The crew can take our plating back up, so this can go down as well.
-/decl/hivebot_purpose/turn_on_them/update(datum/hivebot_hive/hivebot_hive, elapsed)
+/decl/hivebot_purpose/stake_claim/update(datum/hivebot_hive/hivebot_hive, elapsed)
 	hivebot_hive.set_goal_progress(hivebot_hive.count_station_ground())
 
-/decl/hivebot_purpose/turn_on_them/get_report(progress)
+/decl/hivebot_purpose/stake_claim/get_report(progress)
 	return "It held [get_progress_text(progress)] of the station."
 
 #undef HIVEBOT_HOSTILE_CHANCE

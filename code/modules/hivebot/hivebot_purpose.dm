@@ -4,7 +4,7 @@
  * What a hive does with itself after nobody answers its call. Its player picks one, which replaces the law to contact home.
  * Each one also has a goal, which is a record of how far the hive got rather than a way to win, and changes how the crew sees it.
  * Keep Calling's echo makes its player pick another purpose, see hivebot_call.dm.
- * Turn on Them is only offered to a hostile hive, see hivebot_role.dm.
+ * Stake Claim is only offered to a hostile hive, see hivebot_role.dm.
  */
 /decl/hivebot_purpose
 	var/name

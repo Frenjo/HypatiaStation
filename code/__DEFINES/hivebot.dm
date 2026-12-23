@@ -12,7 +12,7 @@
 
 // The law that's replaced when a hive chooses its purpose.
 #define HIVEBOT_CONTACT_LAW "Contact home."
-// The law that's removed when a hive turns on the crew.
+// The law that's removed when a hive picks Stake Claim.
 #define HIVEBOT_HARM_LAW "Do not harm others unless they attack the hive."
 
 #define HIVEBOT_UNANSWERED_TEXT "It was only static. There is nothing on any frequency. Whoever built you is gone, or no longer listening."
