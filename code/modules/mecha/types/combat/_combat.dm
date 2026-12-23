@@ -160,7 +160,7 @@
 */
 /obj/mecha/combat/go_out()
 	if(isnotnull(occupant?.client))
-		occupant.client.view = world.view
+		occupant.client.set_view()
 		zoom_mode = FALSE
 		CLOSE_BROWSER(occupant, "window=machine_spirit")
 	. = ..()
@@ -186,10 +186,10 @@
 	balloon_alert(occupant, "[zoom_mode ? "en" : "dis"]abled zoom mode")
 	log_message("Toggled zoom mode.")
 	if(zoom_mode)
-		occupant.client.view = 12
+		occupant.client.set_view(12)
 		SOUND_TO(occupant, sound(zoom_sound, volume = zoom_sound_volume))
 	else
-		occupant.client.view = world.view//world.view - default mob view size
+		occupant.client.set_view()
 	update_actions()
 
 /obj/mecha/combat/proc/toggle_defence_mode()

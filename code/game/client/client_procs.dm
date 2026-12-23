@@ -26,3 +26,8 @@
 	if(isnotnull(new_perspective))
 		perspective = new_perspective
 	eye = new_eye
+
+// Changes how much we can see at once, or resets it to the default if no size is provided.
+// Use this instead of setting view directly.
+/client/proc/set_view(new_view = world.view)
+	view = new_view

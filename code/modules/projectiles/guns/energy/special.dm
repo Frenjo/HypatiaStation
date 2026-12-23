@@ -88,7 +88,7 @@
 	var/zoom = FALSE
 
 /obj/item/gun/energy/sniperrifle/dropped(mob/user)
-	user.client.view = world.view
+	user.client?.set_view()
 
 /*
 This is called from
@@ -114,10 +114,10 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 		if(!usr.hud_used.hud_shown)
 			usr.button_pressed_F12(TRUE)	// If the user has already limited their HUD this avoids them having a HUD when they zoom in
 		usr.button_pressed_F12(TRUE)
-		usr.client.view = 12
+		usr.client.set_view(12)
 		zoom = 1
 	else
-		usr.client.view = world.view
+		usr.client.set_view()
 		if(!usr.hud_used.hud_shown)
 			usr.button_pressed_F12(TRUE)
 		zoom = 0
