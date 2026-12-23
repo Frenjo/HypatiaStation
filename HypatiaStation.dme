@@ -449,6 +449,7 @@
 #include "code\game\datums\processes\nanoui.dm"
 #include "code\game\datums\processes\obj.dm"
 #include "code\game\datums\processes\pipenet.dm"
+#include "code\game\datums\processes\projectiles.dm"
 #include "code\game\datums\processes\shuttle.dm"
 #include "code\game\datums\processes\sun.dm"
 #include "code\game\datums\processes\supply.dm"
