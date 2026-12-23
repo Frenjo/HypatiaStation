@@ -138,7 +138,7 @@
 
 	var/obj/item/cell/shot_cell = get_shot_cell()
 	if(isnotnull(in_chamber))
-		if(in_chamber.type == projectile_type && in_chamber.hitscan == fires_beam())
+		if(in_chamber.type == projectile_type && in_chamber.hitscan == fires_beam() && chambered_cost == get_shot_cost())
 			return TRUE
 		// Our settings were changed after this was loaded, so swap it for the right one.
 		QDEL_NULL(in_chamber)
