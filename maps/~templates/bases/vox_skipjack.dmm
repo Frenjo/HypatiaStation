@@ -1,0 +1,1135 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/space,
+/area/space)
+"ab" = (
+/turf/closed/wall/shuttle/corner/exterior/white/nw,
+/area/space)
+"ac" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall12"
+	},
+/area/space)
+"ad" = (
+/turf/closed/wall/shuttle/corner/exterior/white/ne,
+/area/space)
+"ae" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall3"
+	},
+/area/space)
+"af" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/nw,
+/area/shuttle/vox/start)
+"ag" = (
+/turf/closed/wall/shuttle{
+	dir = 1;
+	icon_state = "pwall"
+	},
+/area/space)
+"ah" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/ne,
+/area/shuttle/vox/start)
+"ai" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall14"
+	},
+/area/space)
+"aj" = (
+/turf/closed/wall/shuttle/corner/exterior/white/se,
+/area/space)
+"ak" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall7inv"
+	},
+/area/shuttle/vox/start)
+"al" = (
+/obj/machinery/door/poddoor{
+	id = "skipjack";
+	name = "Skipjack Blast Shielding"
+	},
+/obj/effect/window_spawner/reinforced,
+/obj/structure/window/reinforced{
+	dir = 5
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"am" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall11inv"
+	},
+/area/shuttle/vox/start)
+"an" = (
+/turf/closed/wall/shuttle/corner/exterior/white/sw,
+/area/space)
+"ao" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swallc4inv"
+	},
+/area/shuttle/vox/start)
+"ap" = (
+/obj/machinery/computer/station_alert,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"aq" = (
+/obj/machinery/computer/shuttle_control/multi/vox,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"ar" = (
+/obj/machinery/computer{
+	desc = "This old terminal seems to have been rendered obsolete by advances in shuttle control technology. It hasn't been removed, so perhaps it'll be useful again some day.";
+	icon_state = "syndishuttle";
+	name = "skipjack cloaking field terminal"
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"as" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swallc3inv"
+	},
+/area/shuttle/vox/start)
+"at" = (
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	frequency = 1331;
+	master_tag = "vox_west_control";
+	req_one_access = list(150)
+	},
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall12inv"
+	},
+/area/shuttle/vox/start)
+"au" = (
+/obj/machinery/door/airlock/hatch{
+	frequency = 1331;
+	id_tag = "vox_northwest_lock";
+	req_access = list(150)
+	},
+/obj/effect/mapping_helper/airlock/lock,
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"av" = (
+/obj/machinery/door_control{
+	id = "skipjack";
+	pixel_y = 24
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"aw" = (
+/obj/effect/landmark{
+	name = "voxstart"
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"ax" = (
+/obj/structure/stool/bed/chair{
+	dir = 1
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"ay" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"az" = (
+/obj/machinery/door/airlock/hatch{
+	frequency = 1331;
+	id_tag = "vox_northeast_lock";
+	req_access = list(150)
+	},
+/obj/effect/mapping_helper/airlock/lock,
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aA" = (
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	frequency = 1331;
+	master_tag = "vox_east_control";
+	req_access = list(150)
+	},
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall12inv"
+	},
+/area/shuttle/vox/start)
+"aB" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall3inv"
+	},
+/area/shuttle/vox/start)
+"aC" = (
+/obj/machinery/atmospherics/unary/vent_pump/high_volume{
+	frequency = 1331;
+	id_tag = "vox_west_vent"
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aD" = (
+/obj/machinery/airlock_sensor{
+	frequency = 1331;
+	id_tag = "vox_west_sensor";
+	pixel_x = 25
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aE" = (
+/obj/item/stool,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"aF" = (
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"aG" = (
+/obj/item/clothing/head/collectable/petehat{
+	desc = "It smells faintly of reptile.";
+	name = "fancy leader hat"
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"aH" = (
+/obj/machinery/airlock_sensor{
+	frequency = 1331;
+	id_tag = "vox_east_sensor";
+	pixel_x = -25
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aI" = (
+/obj/machinery/atmospherics/unary/vent_pump/high_volume{
+	frequency = 1331;
+	id_tag = "vox_east_vent"
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aJ" = (
+/obj/machinery/atmospherics/pipe/simple/visible,
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aK" = (
+/obj/machinery/embedded_controller/radio/airlock/airlock_controller{
+	frequency = 1331;
+	id_tag = "vox_west_control";
+	pixel_x = 24;
+	req_access = list(150);
+	tag_airpump = "vox_west_vent";
+	tag_chamber_sensor = "vox_west_sensor";
+	tag_exterior_door = "vox_northwest_lock";
+	tag_interior_door = "vox_southwest_lock"
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aL" = (
+/obj/item/stool,
+/obj/machinery/light/small,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"aM" = (
+/obj/machinery/embedded_controller/radio/airlock/airlock_controller{
+	frequency = 1331;
+	id_tag = "vox_east_control";
+	pixel_x = -24;
+	req_access = list(150);
+	tag_airpump = "vox_east_vent";
+	tag_chamber_sensor = "vox_east_sensor";
+	tag_exterior_door = "vox_northeast_lock";
+	tag_interior_door = "vox_southeast_lock"
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aN" = (
+/obj/machinery/atmospherics/pipe/simple/visible,
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aO" = (
+/obj/machinery/atmospherics/pipe/simple/visible,
+/obj/machinery/door/airlock/hatch{
+	frequency = 1331;
+	id_tag = "vox_southwest_lock";
+	req_access = list(150)
+	},
+/obj/effect/mapping_helper/airlock/lock,
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aP" = (
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	frequency = 1331;
+	master_tag = "vox_west_control";
+	req_one_access = list(150)
+	},
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall12inv"
+	},
+/area/shuttle/vox/start)
+"aQ" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall13inv"
+	},
+/area/shuttle/vox/start)
+"aR" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall12inv"
+	},
+/area/shuttle/vox/start)
+"aS" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall14inv"
+	},
+/area/shuttle/vox/start)
+"aT" = (
+/obj/machinery/door/airlock/hatch{
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"aU" = (
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	frequency = 1331;
+	master_tag = "vox_east_control";
+	req_one_access = list(150)
+	},
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall12inv"
+	},
+/area/shuttle/vox/start)
+"aV" = (
+/obj/machinery/atmospherics/pipe/simple/visible,
+/obj/machinery/door/airlock/hatch{
+	frequency = 1331;
+	id_tag = "vox_southeast_lock";
+	req_access = list(150)
+	},
+/obj/effect/mapping_helper/airlock/lock,
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"aW" = (
+/obj/machinery/atmospherics/pipe/simple/visible,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"aX" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"aY" = (
+/obj/machinery/light/small,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"aZ" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"ba" = (
+/obj/structure/window/basic{
+	dir = 1
+	},
+/obj/structure/table,
+/obj/item/robot_part/torso,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bb" = (
+/obj/structure/window/basic{
+	dir = 1
+	},
+/obj/structure/table,
+/obj/item/weed_extract,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bc" = (
+/obj/structure/window/basic{
+	dir = 1
+	},
+/obj/structure/table,
+/mob/living/bot/floorbot,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bd" = (
+/obj/structure/window/basic{
+	dir = 1
+	},
+/obj/structure/table,
+/obj/item/broken_device,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"be" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swallc2inv"
+	},
+/area/shuttle/vox/start)
+"bf" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swallc1inv"
+	},
+/area/shuttle/vox/start)
+"bg" = (
+/obj/item/pickaxe,
+/obj/item/firstaid/toxin,
+/obj/structure/window/basic{
+	dir = 1
+	},
+/obj/structure/table/reinforced{
+	icon_state = "table"
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bh" = (
+/obj/item/scalpel,
+/obj/item/stack/cable_coil,
+/obj/item/firstaid/regular,
+/obj/structure/window/basic{
+	dir = 1
+	},
+/obj/structure/table/reinforced{
+	icon_state = "table"
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bi" = (
+/obj/item/circular_saw,
+/obj/structure/window/basic{
+	dir = 1
+	},
+/obj/structure/table/reinforced{
+	icon_state = "table"
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bj" = (
+/obj/machinery/optable,
+/obj/item/brain,
+/obj/structure/window/basic{
+	dir = 1
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bk" = (
+/obj/item/organ/r_arm,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bl" = (
+/obj/machinery/atmospherics/pipe/tank/air{
+	dir = 1;
+	initialize_directions = 0;
+	level = 1
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bm" = (
+/obj/machinery/portable_atmospherics/canister/toxins,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bn" = (
+/obj/machinery/portable_atmospherics/canister/nitrogen,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bo" = (
+/obj/structure/rack,
+/obj/item/rcd,
+/obj/item/rcd_ammo,
+/obj/item/rcd_ammo,
+/obj/item/rcd_ammo,
+/obj/machinery/light/small,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bp" = (
+/obj/structure/rack,
+/obj/item/tank/nitrogen,
+/obj/item/tank/nitrogen,
+/obj/item/tank/nitrogen,
+/obj/item/tank/nitrogen,
+/obj/item/tank/nitrogen,
+/obj/item/tank/nitrogen,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bq" = (
+/obj/structure/rack,
+/obj/item/clothing/tie/storage/black_vest,
+/obj/item/clothing/suit/space/vox/carapace,
+/obj/item/clothing/head/helmet/space/vox/carapace,
+/obj/item/clothing/mask/breath/vox,
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"br" = (
+/obj/structure/rack,
+/obj/item/gun/dartgun/vox/raider,
+/obj/item/gun/dartgun/vox/medical,
+/obj/item/dart_cartridge,
+/obj/item/dart_cartridge,
+/obj/item/dart_cartridge,
+/obj/item/dart_cartridge,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bs" = (
+/obj/machinery/sleeper,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bt" = (
+/obj/machinery/sleep_console,
+/obj/machinery/light/small,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bu" = (
+/obj/machinery/bodyscanner,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bv" = (
+/obj/machinery/body_scanconsole{
+	known_implants = list(/obj/item/implant/cortical)
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bw" = (
+/obj/machinery/atmospherics/pipe/tank/air{
+	dir = 1;
+	initialize_directions = 0;
+	level = 1
+	},
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bx" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/sw,
+/area/shuttle/vox/start)
+"by" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall15inv"
+	},
+/area/shuttle/vox/start)
+"bz" = (
+/obj/structure/shuttle/engine/heater,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/vox/start)
+"bA" = (
+/obj/structure/rack,
+/obj/item/clothing/tie/storage/black_vest,
+/obj/item/clothing/suit/space/vox/medic,
+/obj/item/clothing/head/helmet/space/vox/medic,
+/obj/item/clothing/mask/breath/vox,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bB" = (
+/obj/structure/rack,
+/obj/item/pneumatic_cannon,
+/obj/item/harpoon,
+/obj/item/harpoon,
+/obj/item/harpoon,
+/obj/item/harpoon,
+/obj/item/tank/nitrogen,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bC" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/se,
+/area/shuttle/vox/start)
+"bD" = (
+/obj/structure/shuttle/engine/propulsion/left,
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/vox/start)
+"bE" = (
+/obj/structure/shuttle/engine/propulsion/right,
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/vox/start)
+"bF" = (
+/obj/structure/rack,
+/obj/item/clothing/tie/storage/black_vest,
+/obj/item/clothing/suit/space/vox/pressure,
+/obj/item/clothing/head/helmet/space/vox/pressure,
+/obj/item/clothing/mask/breath/vox,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bG" = (
+/obj/structure/rack,
+/obj/item/crossbow,
+/obj/item/arrow,
+/obj/item/arrow,
+/obj/item/arrow,
+/obj/item/arrow,
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bH" = (
+/obj/structure/rack,
+/obj/item/clothing/tie/storage/black_vest,
+/obj/item/clothing/suit/space/vox/stealth,
+/obj/item/clothing/head/helmet/space/vox/stealth,
+/obj/item/clothing/mask/breath/vox,
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bI" = (
+/obj/structure/rack,
+/obj/item/crossbow,
+/obj/item/arrow,
+/obj/item/arrow,
+/obj/item/arrow,
+/obj/item/arrow,
+/turf/open/floor/shuttle/red/vox,
+/area/shuttle/vox/start)
+"bJ" = (
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/vox/start)
+"bK" = (
+/obj/machinery/door/airlock/hatch{
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+"bL" = (
+/obj/item/clothing/head/bowler,
+/obj/item/broken_bottle,
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+"bM" = (
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+"bN" = (
+/obj/item/clothing/head/bearpelt,
+/obj/item/xenos_claw,
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+"bO" = (
+/obj/structure/stool/bed/chair{
+	dir = 4
+	},
+/obj/machinery/light/small,
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+"bP" = (
+/obj/item/clothing/head/collectable/xenom,
+/obj/item/clothing/head/chicken,
+/obj/item/ai_module/syndicate,
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+"bQ" = (
+/obj/item/cash/c1000,
+/obj/item/cash/c500,
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+"bR" = (
+/obj/item/cash/c50,
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+"bS" = (
+/obj/structure/ai_core,
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+"bT" = (
+/obj/item/cash/c200,
+/obj/item/cash/c50,
+/obj/structure/stool/bed/chair{
+	dir = 1
+	},
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+"bU" = (
+/obj/structure/jungle_plant,
+/turf/open/floor/shuttle/red/brig,
+/area/shuttle/vox/start)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ag
+ag
+ag
+af
+bx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+af
+ak
+aB
+aB
+ak
+al
+al
+al
+am
+by
+bx
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+ag
+at
+aC
+aJ
+aO
+aW
+aW
+aW
+bl
+bz
+bD
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+ab
+ag
+au
+aD
+aK
+aP
+aF
+ba
+aF
+bm
+bz
+bE
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+ac
+ah
+am
+aB
+aB
+aQ
+aX
+bb
+aF
+bn
+aS
+bC
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+aa
+aa
+ai
+ae
+ae
+ag
+ag
+aR
+aF
+bc
+aF
+bo
+aR
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(7,1,1) = {"
+aa
+aa
+ac
+aa
+af
+al
+al
+aQ
+aF
+bd
+aF
+bp
+aR
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(8,1,1) = {"
+ab
+ae
+aj
+af
+ao
+aE
+aL
+aR
+aY
+be
+aB
+aB
+am
+aB
+aB
+ak
+aB
+aB
+bx
+aa
+"}
+(9,1,1) = {"
+ac
+af
+ak
+ao
+av
+aF
+aF
+aR
+aF
+aT
+aF
+bq
+bA
+bF
+bH
+bJ
+bL
+bO
+bf
+bx
+"}
+(10,1,1) = {"
+ad
+ag
+al
+ap
+aw
+aw
+aw
+aS
+aB
+aQ
+aF
+aF
+aF
+aF
+aF
+bJ
+bM
+bP
+bS
+aR
+"}
+(11,1,1) = {"
+aa
+ag
+al
+aq
+ax
+aG
+aF
+aT
+aZ
+aT
+aF
+aF
+aF
+aF
+aF
+bK
+bM
+bM
+bT
+aR
+"}
+(12,1,1) = {"
+ab
+ag
+al
+ar
+aw
+aw
+aw
+aS
+aB
+aQ
+aX
+aF
+aF
+aF
+aF
+bJ
+bM
+bQ
+bU
+aR
+"}
+(13,1,1) = {"
+ac
+ah
+am
+as
+ay
+aF
+aF
+aR
+aF
+aT
+aF
+br
+bB
+bG
+bI
+bJ
+bN
+bR
+be
+bC
+"}
+(14,1,1) = {"
+ad
+ae
+an
+ah
+as
+aE
+aL
+aR
+aY
+bf
+aB
+aB
+ak
+aB
+aB
+am
+aB
+aB
+bC
+aa
+"}
+(15,1,1) = {"
+aa
+aa
+ac
+aa
+ah
+al
+al
+aQ
+aF
+bg
+aF
+bs
+aR
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(16,1,1) = {"
+aa
+aa
+ai
+ae
+ae
+ag
+ag
+aR
+aF
+bh
+aF
+bt
+aR
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(17,1,1) = {"
+aa
+aa
+ac
+af
+ak
+aB
+aB
+aQ
+aX
+bi
+bk
+bu
+aS
+bx
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(18,1,1) = {"
+aa
+aa
+ad
+ag
+az
+aH
+aM
+aU
+aF
+bj
+aF
+bv
+bz
+bD
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(19,1,1) = {"
+aa
+aa
+aa
+ag
+aA
+aI
+aN
+aV
+aW
+aW
+aW
+bw
+bz
+bE
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(20,1,1) = {"
+aa
+aa
+aa
+ah
+am
+aB
+aB
+am
+al
+al
+al
+ak
+by
+bC
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(21,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ag
+ag
+ag
+ah
+bC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

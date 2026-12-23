@@ -62,8 +62,18 @@
 	if(isnotnull(stack))
 		cortical_stacks[raider.mind] = stack
 
-// Finds where the raiders start. Admins can use these landmarks too, so this waits until there's a raider.
+/decl/special_role/raider/can_start_round()
+	if(!length(raider_spawns))
+		find_raider_spawns()
+	if(length(raider_spawns))
+		return TRUE
+
+	message_admins(SPAN_DANGER("A starting location for the vox raiders could not be found, please report this bug!"))
+	return FALSE
+
+// Loads the skipjack if it hasn't been already, then finds where the raiders start.
 /decl/special_role/raider/proc/find_raider_spawns()
+	load_base(/datum/map_template/base/vox_skipjack)
 	for_no_type_check(var/obj/effect/landmark/L, GLOBL.landmark_list)
 		if(L.name == "voxstart")
 			raider_spawns += GET_TURF(L)

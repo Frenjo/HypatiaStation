@@ -42,6 +42,15 @@
 /decl/special_role/operative/get_roundstart_amount(player_count)
 	return clamp(ceil(player_count / 5), 2, 6)
 
+/decl/special_role/operative/can_start_round()
+	if(!length(operative_spawns))
+		find_operative_spawns()
+	if(length(operative_spawns))
+		return TRUE
+
+	message_admins(SPAN_DANGER("A starting location for the nuclear operatives could not be found, please report this bug!"))
+	return FALSE
+
 // The team shares a locker and a bomb.
 /decl/special_role/operative/setup_pending()
 	. = ..()
@@ -53,8 +62,9 @@
 		var/obj/machinery/nuclearbomb/the_bomb = new /obj/machinery/nuclearbomb(GET_TURF(nuke_spawn))
 		the_bomb.r_code = nuke_code
 
-// Finds where the operatives start. Other things use these landmarks too, so this waits until there's an operative.
+// Loads the mothership if it hasn't been already, then finds where the operatives start.
 /decl/special_role/operative/proc/find_operative_spawns()
+	load_base(/datum/map_template/base/syndicate_mothership)
 	for_no_type_check(var/obj/effect/landmark/A, GLOBL.landmark_list)
 		if(A.name == "Syndicate-Spawn")
 			operative_spawns += GET_TURF(A)
@@ -182,7 +192,7 @@
 			if(!length(operative_spawns))
 				find_operative_spawns()
 			if(!length(operative_spawns))
-				to_chat(user, SPAN_WARNING("This map doesn't have a Syndicate mothership!"))
+				to_chat(user, SPAN_WARNING("The Syndicate mothership couldn't be loaded!"))
 				return
 			body.forceMove(pick(operative_spawns))
 		if("dressup")

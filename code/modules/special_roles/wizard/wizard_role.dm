@@ -64,9 +64,7 @@
 
 // Loads the wizard's den the first time that somebody needs it, returning whether there's anywhere in it for them to start.
 /decl/special_role/wizard/proc/load_den()
-	if(!length(GLOBL.wizardstart))
-		var/datum/map_template/base/wizard_den/den = new /datum/map_template/base/wizard_den()
-		den.load_on_new_level()
+	load_base(/datum/map_template/base/wizard_den)
 	return length(GLOBL.wizardstart) > 0
 
 /decl/special_role/wizard/proc/equip_wizard(mob/living/carbon/human/wizard)

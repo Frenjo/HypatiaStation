@@ -1,0 +1,2678 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/space,
+/area/space)
+"ab" = (
+/turf/closed/wall/shuttle/corner/exterior/dark_old/nw,
+/area/enemy/syndicate/mothership/elite_squad)
+"ac" = (
+/turf/closed/wall/reinforced/riveted{
+	desc = "Why it no open!";
+	icon = 'icons/obj/doors/pod/poddoor_single.dmi';
+	icon_state = "pdoor1";
+	name = "Shuttle Bay Blast Door"
+	},
+/area/enemy/syndicate/mothership/elite_squad)
+"ad" = (
+/turf/closed/wall/shuttle{
+	icon_state = "wall3"
+	},
+/area/enemy/syndicate/mothership/elite_squad)
+"ae" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/nw,
+/area/shuttle/syndicate/elite/mothership)
+"af" = (
+/obj/structure/shuttle/engine/propulsion/right{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/syndicate/elite/mothership)
+"ag" = (
+/obj/structure/shuttle/engine/propulsion{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/syndicate/elite/mothership)
+"ah" = (
+/obj/structure/shuttle/engine/propulsion/left{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/syndicate/elite/mothership)
+"ai" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/ne,
+/area/shuttle/syndicate/elite/mothership)
+"aj" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall7inv"
+	},
+/area/shuttle/syndicate/elite/mothership)
+"ak" = (
+/obj/structure/window/reinforced,
+/obj/structure/shuttle/engine/heater{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/syndicate/elite/mothership)
+"al" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall11inv"
+	},
+/area/shuttle/syndicate/elite/mothership)
+"am" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall3inv"
+	},
+/area/shuttle/syndicate/elite/mothership)
+"an" = (
+/obj/effect/landmark{
+	name = "Syndicate-Commando-Bomb"
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/elite/mothership)
+"ao" = (
+/obj/effect/landmark{
+	name = "Syndicate-Commando-Bomb"
+	},
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/elite/mothership)
+"ap" = (
+/mob/living/silicon/decoy{
+	icon_state = "ai-malf";
+	name = "GLaDOS"
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/tiled/freezer,
+/area/enemy/syndicate/mothership/control)
+"aq" = (
+/obj/item/radio/intercom{
+	broadcasting = 1;
+	dir = 1;
+	freerange = 1;
+	frequency = 1213;
+	name = "Syndicate Ops Intercom";
+	subspace_transmission = 1;
+	syndie = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/open/floor/circuit_grid/blue,
+/area/enemy/syndicate/mothership/control)
+"ar" = (
+/obj/structure/stool/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/elite/mothership)
+"as" = (
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/elite/mothership)
+"at" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/elite/mothership)
+"au" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/elite/mothership)
+"av" = (
+/obj/machinery/computer/pod{
+	id = "syndicate_elite";
+	name = "Hull Door Control"
+	},
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"aw" = (
+/obj/item/radio/intercom{
+	broadcasting = 1;
+	dir = 1;
+	freerange = 1;
+	frequency = 1213;
+	listening = 0;
+	name = "Syndicate Ops Intercom";
+	pixel_y = 28;
+	subspace_transmission = 1;
+	syndie = 1
+	},
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"ax" = (
+/obj/effect/landmark{
+	name = "Syndicate-Commando"
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"ay" = (
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"az" = (
+/obj/machinery/mech_bay_recharge_port,
+/turf/open/floor/plating/metal,
+/area/enemy/syndicate/mothership/elite_squad)
+"aA" = (
+/obj/machinery/mech_bay_recharge_floor,
+/obj/mecha/working/ripley/sindy/equipped,
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"aB" = (
+/obj/machinery/computer/mech_bay_power_console,
+/turf/open/floor/circuit_grid/blue,
+/area/enemy/syndicate/mothership/elite_squad)
+"aC" = (
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal,
+/area/enemy/syndicate/mothership/elite_squad)
+"aD" = (
+/obj/effect/landmark{
+	name = "Syndicate-Commando"
+	},
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"aE" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"aF" = (
+/obj/machinery/door/airlock/external{
+	name = "Shuttle Airlock";
+	req_access = list(150)
+	},
+/obj/machinery/door/poddoor{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "syndicate_elite";
+	name = "Syndicate Side Hull Door";
+	opacity = 0
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/syndicate/elite/mothership)
+"aG" = (
+/turf/open/floor/plating/metal,
+/area/enemy/syndicate/mothership/elite_squad)
+"aH" = (
+/obj/machinery/door/airlock/external{
+	req_access = list(150)
+	},
+/turf/open/floor/plating/metal,
+/area/enemy/syndicate/mothership/elite_squad)
+"aI" = (
+/obj/machinery/mech_bay_recharge_floor,
+/obj/mecha/medical/odysseus/eurymachus/equipped,
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"aJ" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/elite/mothership)
+"aK" = (
+/obj/machinery/door/airlock/external{
+	name = "Shuttle Airlock";
+	req_access = list(150)
+	},
+/obj/machinery/door/poddoor{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "syndicate_elite";
+	name = "Side Hull Door";
+	opacity = 0
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/syndicate/elite/mothership)
+"aL" = (
+/obj/machinery/door/airlock/glass/security{
+	name = "Mech Room";
+	req_access = list(150)
+	},
+/obj/machinery/door/poddoor{
+	id = "syndicate_elite_mech_room";
+	name = "Mech Room Door"
+	},
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"aM" = (
+/obj/machinery/computer/pod{
+	id = "syndicate_elite";
+	name = "Hull Door Control"
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/elite/mothership)
+"aN" = (
+/obj/machinery/computer/syndicate_elite_shuttle,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/elite/mothership)
+"aO" = (
+/obj/machinery/mech_bay_recharge_floor,
+/obj/mecha/combat/marauder/mauler/equipped,
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"aP" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/sw,
+/area/shuttle/syndicate/elite/mothership)
+"aQ" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swallc1inv"
+	},
+/area/shuttle/syndicate/elite/mothership)
+"aR" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swallc2inv"
+	},
+/area/shuttle/syndicate/elite/mothership)
+"aS" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/se,
+/area/shuttle/syndicate/elite/mothership)
+"aT" = (
+/obj/machinery/door/airlock/external{
+	name = "Shuttle Airlock";
+	req_access = list(150)
+	},
+/obj/machinery/door/poddoor{
+	id = "syndicate_elite";
+	name = "Syndicate Front Hull Door"
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/syndicate/elite/mothership)
+"aU" = (
+/obj/machinery/light,
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"aV" = (
+/obj/machinery/mech_bay_recharge_floor,
+/obj/mecha/combat/marauder/seraph/fiend/equipped,
+/turf/open/floor/shuttle/red,
+/area/enemy/syndicate/mothership/elite_squad)
+"aW" = (
+/turf/closed/wall/reinforced/riveted,
+/area/enemy/syndicate/mothership)
+"aX" = (
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"aY" = (
+/obj/structure/flora/grass/brown,
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"aZ" = (
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"ba" = (
+/obj/structure/flora/grass/both,
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"bb" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"bc" = (
+/obj/structure/flora/bush,
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"bd" = (
+/obj/effect/decal/floor/snow/gravel/corner,
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"be" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/nw,
+/area/shuttle/syndicate/mercenary/start)
+"bf" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall12inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"bg" = (
+/obj/machinery/door/poddoor{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "syndieshutters";
+	name = "Syndicate Blast Door";
+	opacity = 0
+	},
+/obj/effect/window_spawner/reinforced,
+/obj/structure/window/reinforced{
+	dir = 5
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/syndicate/mercenary/start)
+"bh" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/ne,
+/area/shuttle/syndicate/mercenary/start)
+"bi" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall3inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"bj" = (
+/obj/structure/table,
+/obj/machinery/microwave,
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bk" = (
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bl" = (
+/obj/machinery/computer/security/nuclear,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bm" = (
+/obj/machinery/computer/shuttle_control/multi/syndicate,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bn" = (
+/obj/structure/table,
+/obj/machinery/door_control{
+	id = "syndieshutters";
+	name = "remote shutter control";
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bo" = (
+/obj/structure/computerframe,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bp" = (
+/obj/structure/computerframe,
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bq" = (
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 8
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"br" = (
+/obj/effect/decal/floor/snow/gravel/corner,
+/obj/machinery/light,
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"bs" = (
+/obj/structure/flora/grass/both,
+/obj/effect/decal/floor/snow/gravel/corner,
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"bt" = (
+/obj/structure/flora/tree/pine,
+/obj/effect/decal/floor/snow/gravel/corner,
+/obj/machinery/light,
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"bu" = (
+/obj/structure/table,
+/obj/item/box/donkpockets{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bv" = (
+/obj/structure/stool{
+	pixel_y = 8
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bw" = (
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 4
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"bx" = (
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal,
+/area/enemy/syndicate/mothership)
+"by" = (
+/turf/closed/wall/shuttle{
+	icon_state = "wall3"
+	},
+/area/enemy/syndicate/mothership)
+"bz" = (
+/obj/structure/table,
+/obj/item/stack/sheet/glass{
+	amount = 10
+	},
+/obj/item/cell,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bA" = (
+/obj/machinery/light/small,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bB" = (
+/obj/item/radio/intercom{
+	desc = "Talk through this. Evilly";
+	freerange = 1;
+	frequency = 1213;
+	name = "Syndicate Intercom";
+	pixel_y = -32;
+	subspace_transmission = 1;
+	syndie = 1
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bC" = (
+/obj/structure/closet/syndicate/personal,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bD" = (
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
+"bE" = (
+/obj/structure/sign/double/map/left{
+	pixel_y = 32
+	},
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
+"bF" = (
+/obj/structure/sign/double/map/right{
+	pixel_y = 32
+	},
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
+"bG" = (
+/obj/structure/table,
+/obj/machinery/microwave,
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/syndicate/mothership)
+"bH" = (
+/obj/structure/table,
+/obj/item/box/donkpockets{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/syndicate/mothership)
+"bI" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/sw,
+/area/shuttle/syndicate/mercenary/start)
+"bJ" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall14inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"bK" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall8inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"bL" = (
+/obj/machinery/door/window/northleft{
+	name = "Cockpit";
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bM" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall4inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"bN" = (
+/turf/closed/wall/shuttle/corner/exterior/inverted/se,
+/area/shuttle/syndicate/mercenary/start)
+"bO" = (
+/obj/structure/flora/grass/brown,
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 4
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"bP" = (
+/obj/structure/stool/bed/chair/comfy/black,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
+"bQ" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Kitchen";
+	req_access = list(150)
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/syndicate/mothership)
+"bR" = (
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/syndicate/mothership)
+"bS" = (
+/obj/structure/sink/kitchen{
+	pixel_y = 28
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/syndicate/mothership)
+"bT" = (
+/obj/structure/table,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bU" = (
+/obj/machinery/vending/cigarette,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"bV" = (
+/obj/effect/decal/floor/snow/gravel/surround{
+	dir = 8
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"bW" = (
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 6
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"bX" = (
+/obj/structure/stool/bed/chair/comfy/black{
+	dir = 4
+	},
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
+"bY" = (
+/obj/structure/table,
+/obj/item/folder,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
+"bZ" = (
+/obj/structure/stool/bed/chair/comfy/black{
+	dir = 8
+	},
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
+"ca" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
+"cb" = (
+/obj/structure/closet/crate/freezer,
+/obj/machinery/light,
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/syndicate/mothership)
+"cc" = (
+/obj/structure/closet/crate/freezer,
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/syndicate/mothership)
+"cd" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"ce" = (
+/obj/structure/table,
+/obj/item/paper_bin{
+	pixel_x = -3;
+	pixel_y = 7
+	},
+/obj/item/pen,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
+"cf" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall11inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"cg" = (
+/turf/open/floor/tiled/dark,
+/area/enemy/syndicate/mothership)
+"ch" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark,
+/area/enemy/syndicate/mothership)
+"ci" = (
+/obj/machinery/door/airlock/external{
+	req_access = list(150)
+	},
+/turf/open/floor/tiled/dark,
+/area/enemy/syndicate/mothership)
+"cj" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Restroom";
+	req_access = list(150)
+	},
+/turf/open/floor/tiled/freezer,
+/area/enemy/syndicate/mothership)
+"ck" = (
+/obj/structure/urinal{
+	pixel_y = 32
+	},
+/turf/open/floor/tiled/freezer,
+/area/enemy/syndicate/mothership)
+"cl" = (
+/obj/structure/urinal{
+	pixel_y = 32
+	},
+/obj/effect/decal/cleanable/vomit,
+/turf/open/floor/tiled/freezer,
+/area/enemy/syndicate/mothership)
+"cm" = (
+/obj/structure/closet/syndicate/personal,
+/obj/item/clothing/tie/storage/brown_vest,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cn" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"co" = (
+/obj/effect/landmark{
+	name = "Syndicate-Uplink"
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cp" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cq" = (
+/obj/machinery/door/airlock/external{
+	req_access = list(150)
+	},
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	frequency = 1331;
+	master_tag = "synd_airlock";
+	name = "exterior access button";
+	pixel_x = -25;
+	pixel_y = -25
+	},
+/turf/open/floor/plating/metal,
+/area/enemy/syndicate/mothership)
+"cr" = (
+/obj/machinery/light,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/enemy/syndicate/mothership)
+"cs" = (
+/turf/open/floor/tiled/freezer,
+/area/enemy/syndicate/mothership)
+"ct" = (
+/obj/structure/sink{
+	dir = 4;
+	pixel_x = 11
+	},
+/obj/structure/mirror{
+	pixel_x = 28
+	},
+/turf/open/floor/tiled/freezer,
+/area/enemy/syndicate/mothership)
+"cu" = (
+/obj/structure/stool/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cv" = (
+/obj/structure/table,
+/obj/item/gun/energy/ion,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cw" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall7inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"cx" = (
+/obj/machinery/door/airlock/external{
+	frequency = 1331;
+	id_tag = "synd_outer";
+	name = "Ship External Access"
+	},
+/obj/machinery/door/poddoor{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "smindicate";
+	name = "Outer Airlock";
+	opacity = 0
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/syndicate/mercenary/start)
+"cy" = (
+/obj/structure/sign/securearea{
+	desc = "A warning sign which reads 'EXTERNAL AIRLOCK'";
+	icon_state = "space";
+	layer = 4;
+	name = "EXTERNAL AIRLOCK"
+	},
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall12inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"cz" = (
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 5
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"cA" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Barracks"
+	},
+/turf/open/floor/wood,
+/area/enemy/syndicate/mothership)
+"cB" = (
+/obj/structure/mopbucket,
+/turf/open/floor/tiled/freezer,
+/area/enemy/syndicate/mothership)
+"cC" = (
+/obj/machinery/light,
+/turf/open/floor/tiled/freezer,
+/area/enemy/syndicate/mothership)
+"cD" = (
+/obj/structure/sign/securearea{
+	desc = "A warning sign which reads 'FOURTH WALL'.";
+	name = "\improper FOURTH WALL";
+	pixel_x = -32
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"cE" = (
+/obj/structure/closet/syndicate/personal,
+/obj/item/clothing/tie/storage/brown_vest,
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cF" = (
+/obj/structure/table,
+/obj/item/aicard,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cG" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall1inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"cH" = (
+/obj/structure/table,
+/obj/machinery/computer/pod/old/syndicate{
+	id = "smindicate"
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cI" = (
+/obj/structure/flora/grass/brown,
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 8
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"cJ" = (
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 1
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"cK" = (
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 5
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"cL" = (
+/obj/structure/stool/bed,
+/obj/item/bedsheet/red,
+/turf/open/floor/wood,
+/area/enemy/syndicate/mothership)
+"cM" = (
+/obj/effect/landmark{
+	name = "Syndicate-Spawn"
+	},
+/turf/open/floor/wood,
+/area/enemy/syndicate/mothership)
+"cN" = (
+/turf/open/floor/wood{
+	icon_state = "wood-broken6"
+	},
+/area/enemy/syndicate/mothership)
+"cO" = (
+/obj/machinery/door/window/eastleft{
+	name = "Equipment Room";
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cP" = (
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	frequency = 1331;
+	master_tag = "synd_airlock";
+	name = "interior access button";
+	pixel_x = 25;
+	pixel_y = 25
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cQ" = (
+/obj/machinery/door/airlock/external{
+	frequency = 1331;
+	id_tag = "synd_inner";
+	name = "Ship External Access"
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/syndicate/mercenary/start)
+"cR" = (
+/obj/machinery/embedded_controller/radio/airlock/airlock_controller{
+	frequency = 1331;
+	id_tag = "synd_airlock";
+	pixel_x = 25;
+	tag_airpump = "synd_pump";
+	tag_chamber_sensor = "synd_sensor";
+	tag_exterior_door = "synd_outer";
+	tag_interior_door = "synd_inner"
+	},
+/obj/machinery/airlock_sensor{
+	frequency = 1331;
+	id_tag = "synd_sensor";
+	pixel_x = 25;
+	pixel_y = 12
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cS" = (
+/obj/structure/stool/bed,
+/obj/item/bedsheet/red,
+/turf/open/floor/wood{
+	icon_state = "wood-broken4"
+	},
+/area/enemy/syndicate/mothership)
+"cT" = (
+/turf/open/floor/wood,
+/area/enemy/syndicate/mothership)
+"cU" = (
+/obj/machinery/door/window/eastright{
+	name = "Equipment Room";
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cV" = (
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/syndicate/mercenary/start)
+"cW" = (
+/obj/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 4;
+	frequency = 1331;
+	id_tag = "synd_pump"
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cX" = (
+/obj/machinery/atmospherics/pipe/tank/air{
+	dir = 8
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"cY" = (
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 10
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"cZ" = (
+/obj/effect/landmark{
+	name = "Syndicate-Spawn"
+	},
+/turf/open/floor/wood{
+	icon_state = "wood-broken"
+	},
+/area/enemy/syndicate/mothership)
+"da" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/enemy/syndicate/mothership)
+"db" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall13inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"dc" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swallc1inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"dd" = (
+/obj/item/radio/intercom{
+	desc = "Talk through this. Evilly";
+	freerange = 1;
+	frequency = 1213;
+	name = "Syndicate Intercom";
+	pixel_x = -32;
+	subspace_transmission = 1;
+	syndie = 1
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"de" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swallc2inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"df" = (
+/obj/machinery/sleeper,
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dg" = (
+/obj/machinery/sleep_console,
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dh" = (
+/obj/machinery/portable_atmospherics/canister/oxygen,
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"di" = (
+/obj/structure/table,
+/obj/item/stack/medical/bruise_pack,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dj" = (
+/obj/structure/table,
+/obj/item/stack/medical/ointment,
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dk" = (
+/obj/structure/table,
+/obj/machinery/cell_charger,
+/obj/item/clothing/gloves/yellow,
+/obj/item/assembly/signaler,
+/obj/item/clothing/glasses/night,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"dl" = (
+/obj/structure/table,
+/obj/item/clothing/gloves/yellow,
+/obj/item/assembly/signaler,
+/obj/item/clothing/glasses/night,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"dm" = (
+/obj/structure/table,
+/obj/item/wrench,
+/obj/item/clothing/gloves/yellow,
+/obj/item/assembly/infra,
+/obj/item/clothing/glasses/night,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"dn" = (
+/obj/structure/table,
+/obj/item/clothing/gloves/yellow,
+/obj/item/assembly/prox_sensor{
+	pixel_x = -8;
+	pixel_y = 4
+	},
+/obj/item/clothing/glasses/night,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"do" = (
+/obj/structure/table,
+/obj/item/crowbar,
+/obj/item/stack/cable_coil{
+	pixel_x = 3;
+	pixel_y = -7
+	},
+/obj/item/clothing/gloves/yellow,
+/obj/item/assembly/prox_sensor{
+	pixel_x = -8;
+	pixel_y = 4
+	},
+/obj/item/clothing/glasses/night,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"dp" = (
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"dq" = (
+/turf/open/floor/wood{
+	icon_state = "wood-broken3"
+	},
+/area/enemy/syndicate/mothership)
+"dr" = (
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"ds" = (
+/obj/machinery/door/window/eastleft{
+	name = "Infirmary";
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dt" = (
+/obj/machinery/door/window/westright{
+	name = "Tool Storage";
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"du" = (
+/obj/structure/table,
+/obj/item/toolbox/syndicate,
+/obj/effect/spawner/newbomb/timer/syndicate,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"dv" = (
+/obj/machinery/sleeper,
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dw" = (
+/obj/machinery/door/window/eastright{
+	name = "Infirmary";
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dx" = (
+/obj/machinery/door/window/westleft{
+	name = "Tool Storage";
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"dy" = (
+/obj/structure/table,
+/obj/item/toolbox/syndicate,
+/obj/effect/spawner/newbomb/timer/syndicate,
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"dz" = (
+/obj/structure/closet/crate/medical,
+/obj/item/firstaid/fire,
+/obj/item/firstaid/o2,
+/obj/item/firstaid/regular,
+/obj/item/firstaid/toxin,
+/obj/item/firstaid/adv,
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dA" = (
+/turf/closed/wall/shuttle{
+	dir = 5;
+	icon_state = "swall2inv"
+	},
+/area/shuttle/syndicate/mercenary/start)
+"dB" = (
+/obj/item/welding_torch,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dC" = (
+/obj/machinery/door/window/northleft{
+	name = "Secure Storage";
+	req_access = list(150)
+	},
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dD" = (
+/obj/item/crowbar,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dE" = (
+/obj/structure/table,
+/obj/effect/spawner/newbomb/timer/syndicate,
+/obj/machinery/light/small,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"dF" = (
+/obj/machinery/door/poddoor{
+	id = "smindicate";
+	name = "Outer Airlock"
+	},
+/turf/open/floor/plating/metal/shuttle,
+/area/shuttle/syndicate/mercenary/start)
+"dG" = (
+/obj/structure/flora/bush,
+/obj/effect/decal/floor/snow/gravel/corner{
+	dir = 8
+	},
+/turf/open/floor/plating/snow,
+/area/enemy/syndicate/mothership)
+"dH" = (
+/obj/effect/landmark{
+	name = "Nuclear-Bomb"
+	},
+/obj/machinery/light/small,
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dI" = (
+/obj/machinery/sleep_console,
+/obj/machinery/light/small,
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dJ" = (
+/obj/structure/rack,
+/obj/item/crowbar,
+/obj/item/fire_extinguisher,
+/turf/open/floor/shuttle/white,
+/area/shuttle/syndicate/mercenary/start)
+"dK" = (
+/obj/structure/shuttle/engine/heater,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/syndicate/mercenary/start)
+"dL" = (
+/obj/machinery/teleporter/station,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"dM" = (
+/obj/machinery/teleporter/hub,
+/turf/open/floor/shuttle/red,
+/area/shuttle/syndicate/mercenary/start)
+"dN" = (
+/obj/structure/shuttle/engine/propulsion/left,
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/syndicate/mercenary/start)
+"dO" = (
+/obj/structure/shuttle/engine/propulsion,
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/syndicate/mercenary/start)
+"dP" = (
+/obj/structure/shuttle/engine/propulsion/right,
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/shuttle/syndicate/mercenary/start)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+cD
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aW
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+be
+bi
+bi
+bi
+bi
+bi
+bi
+cw
+bI
+aX
+aW
+"}
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+be
+bi
+bi
+bi
+bi
+bi
+db
+df
+dr
+dv
+dr
+dr
+df
+dK
+dN
+aX
+aW
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+bf
+cm
+cm
+cE
+cm
+cm
+bf
+dg
+dr
+dg
+dr
+dr
+dI
+dK
+dO
+aX
+aW
+"}
+(6,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aX
+aY
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+bf
+bk
+bk
+bk
+bk
+bk
+bf
+dh
+dr
+dr
+dr
+dr
+dJ
+dK
+dP
+aX
+aW
+"}
+(7,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aX
+aX
+aX
+aX
+aX
+aX
+be
+bi
+bi
+bi
+bI
+aX
+aX
+bf
+cn
+cu
+cu
+bk
+bA
+bf
+di
+dr
+dr
+dr
+de
+bi
+cf
+bN
+aX
+aW
+"}
+(8,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aW
+bb
+aX
+aX
+aX
+bd
+bf
+bj
+bu
+bz
+bf
+aX
+aX
+bf
+co
+cv
+cF
+bk
+bk
+bf
+dj
+dr
+dr
+dz
+bf
+aX
+aX
+aX
+aX
+aW
+"}
+(9,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aX
+aX
+bc
+aX
+aX
+bd
+bg
+bk
+bk
+bA
+bJ
+bi
+bi
+cf
+bi
+bi
+cG
+cO
+cU
+dc
+cG
+ds
+dw
+dA
+cf
+cw
+bI
+aX
+aX
+aW
+"}
+(10,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aX
+aX
+aX
+aX
+aX
+bd
+bg
+bl
+bk
+bk
+bK
+bT
+cd
+bk
+bk
+bk
+cd
+bk
+bk
+dd
+bk
+bk
+bk
+dB
+dr
+dK
+dN
+aX
+aX
+aW
+"}
+(11,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aY
+aX
+aX
+aX
+aX
+bd
+bg
+bm
+bv
+bk
+bL
+bk
+bk
+bk
+bk
+bk
+bk
+bk
+bk
+bk
+bk
+bk
+bk
+dC
+dH
+dK
+dO
+aX
+aX
+aW
+"}
+(12,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aW
+aX
+aX
+aX
+aX
+aX
+bd
+bg
+bn
+bk
+bB
+bM
+bU
+bk
+bk
+cp
+bk
+bk
+cP
+bk
+bk
+cp
+bk
+bk
+dD
+dr
+dK
+dP
+aX
+aX
+aW
+"}
+(13,1,1) = {"
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ad
+aa
+aW
+aX
+aX
+aX
+aX
+aX
+bd
+bg
+bo
+bk
+bA
+bJ
+bi
+bi
+bi
+bi
+cw
+bi
+cQ
+cV
+de
+cG
+dt
+dx
+dA
+cw
+cf
+bN
+aX
+aX
+aW
+"}
+(14,1,1) = {"
+ac
+ae
+aj
+am
+am
+am
+am
+am
+am
+am
+aP
+aa
+ad
+aa
+aW
+aW
+bb
+aX
+aX
+aX
+bd
+bf
+bp
+bk
+bC
+bf
+bV
+bx
+bx
+bx
+bf
+cH
+bk
+bA
+bf
+dk
+bk
+bk
+dE
+bf
+aX
+aX
+aX
+aX
+aW
+"}
+(15,1,1) = {"
+ac
+af
+ak
+an
+ar
+ar
+ar
+as
+aJ
+aM
+aQ
+aP
+ad
+aa
+aW
+aZ
+aX
+aY
+aX
+aX
+aX
+bh
+bi
+bi
+bi
+bN
+bd
+bx
+cg
+cq
+cx
+bk
+bk
+cW
+bf
+dl
+bk
+bk
+de
+cf
+bi
+cw
+bI
+aX
+aW
+"}
+(16,1,1) = {"
+ac
+ag
+ak
+ao
+as
+as
+as
+as
+as
+as
+aJ
+aT
+ad
+aa
+aW
+ba
+aX
+aX
+aX
+aX
+aX
+aX
+bq
+bq
+bq
+aX
+bd
+bx
+ch
+bx
+cy
+cn
+cR
+cX
+bf
+dm
+bk
+bk
+dF
+bk
+bo
+dK
+dN
+aX
+aW
+"}
+(17,1,1) = {"
+ac
+ah
+ak
+an
+at
+au
+at
+as
+as
+aN
+aR
+aS
+ad
+aa
+aW
+aX
+aX
+aX
+aX
+aY
+aX
+aX
+aX
+aX
+bc
+aX
+bd
+bx
+cg
+bx
+bh
+bi
+bi
+bi
+db
+dn
+bk
+bk
+bf
+cn
+dL
+dK
+dO
+aX
+aW
+"}
+(18,1,1) = {"
+ac
+ai
+al
+am
+am
+am
+am
+aF
+aK
+am
+aS
+aa
+ad
+aa
+aW
+aX
+aZ
+ba
+aX
+aX
+aX
+aX
+aX
+bw
+bw
+bO
+bW
+bx
+cg
+bx
+cz
+cI
+bq
+cY
+bf
+do
+du
+dy
+bf
+bk
+dM
+dK
+dP
+aX
+aW
+"}
+(19,1,1) = {"
+ad
+ad
+ad
+ad
+ad
+aa
+aC
+aG
+aG
+aC
+aa
+aa
+ad
+aa
+aW
+aX
+aX
+aZ
+aX
+aX
+aX
+aX
+bd
+bx
+bx
+bx
+bx
+aW
+ci
+aW
+aW
+cJ
+aX
+aX
+bh
+bi
+bi
+bi
+cf
+bi
+bi
+cf
+bN
+aX
+aW
+"}
+(20,1,1) = {"
+aa
+aa
+ad
+ap
+ad
+ad
+ad
+aH
+aH
+ad
+ad
+ad
+ad
+aa
+aW
+aZ
+aX
+aX
+aY
+aX
+aX
+bc
+bd
+bx
+bD
+bD
+bD
+bD
+bD
+bD
+aW
+cK
+bw
+bw
+bw
+dp
+bq
+bq
+dG
+bq
+bq
+bq
+aX
+aX
+aW
+"}
+(21,1,1) = {"
+aa
+aa
+ad
+aq
+ad
+av
+ay
+ay
+ay
+ay
+ay
+ay
+ad
+aa
+aW
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+bd
+bx
+bD
+bD
+bX
+bX
+bD
+bD
+aW
+aW
+bx
+bx
+bx
+aW
+aW
+aX
+aX
+aX
+aX
+aX
+aX
+aX
+aW
+"}
+(22,1,1) = {"
+aa
+aa
+ad
+ad
+ad
+aw
+ay
+ay
+ay
+ay
+ay
+aU
+ad
+aa
+aW
+aX
+aX
+aZ
+aX
+aX
+aZ
+aX
+bd
+bx
+bD
+bP
+bY
+ce
+bD
+cr
+aW
+cL
+cS
+cL
+cL
+cL
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+"}
+(23,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+ax
+aD
+aD
+ay
+aD
+aD
+aD
+ad
+aa
+aW
+aX
+aX
+aX
+aZ
+ba
+aX
+aY
+bd
+by
+bE
+bD
+bZ
+bZ
+bD
+bD
+aW
+cM
+cM
+cZ
+cM
+cM
+aW
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(24,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+ay
+ay
+ay
+ay
+ay
+ay
+ay
+ad
+aa
+aW
+aX
+aZ
+aX
+ba
+aX
+aX
+aX
+br
+by
+bF
+bD
+ca
+bD
+bD
+bD
+cA
+cN
+cT
+da
+cT
+dq
+aW
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(25,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+aL
+ad
+ad
+ad
+ad
+aa
+aW
+aX
+aX
+aZ
+aX
+aZ
+bc
+aY
+bd
+aW
+aW
+bQ
+aW
+aW
+cj
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(26,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+az
+ay
+az
+ay
+az
+ay
+az
+ad
+aa
+aW
+aX
+aX
+ba
+aX
+ba
+ba
+aX
+bd
+aW
+bG
+bR
+bR
+aW
+ck
+cs
+cB
+aW
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(27,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+aA
+ay
+aI
+ay
+aO
+ay
+aV
+ad
+aa
+aW
+aZ
+aX
+aX
+aZ
+aX
+aX
+aZ
+bs
+aW
+bH
+bR
+cb
+aW
+cl
+cs
+cC
+aW
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(28,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+aB
+ay
+aB
+ay
+aB
+ay
+aB
+ad
+aa
+aW
+aX
+aX
+aZ
+aX
+aZ
+aX
+aX
+bt
+aW
+aW
+bS
+cc
+aW
+aW
+ct
+ct
+aW
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(29,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+ay
+aE
+ay
+ay
+ay
+aE
+ay
+ad
+aa
+aW
+aX
+aX
+aX
+ba
+aX
+aX
+aZ
+bd
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(30,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aW
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

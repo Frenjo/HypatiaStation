@@ -79,8 +79,10 @@
 		for(var/i in 1 to length(tile.movable_paths))
 			create_with_attributes(tile.movable_paths[i], T, tile.movable_attributes[i])
 
-	// The air and lighting are taken care of by change_turf().
+	// The lighting is taken care of by change_turf().
 	if(global.PCinitialisation?.initialisation_started)
+		// Zones clear the overlays of any turfs that are added to them, so this has to come before floor decals are initialised.
+		global.PCair.setup_turfs(used_turfs)
 		global.PCinitialisation.initialise_map()
 		global.PCmachinery.make_missing_powernets()
 		// Areas tell their machines whether there's any power when they're initialised, but these ones might have already existed.
