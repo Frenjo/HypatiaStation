@@ -1,21 +1,21 @@
 #if !defined(CURRENT_MAP_DATUM)
 
-	#include "tgstation2-hypatia-1.dmm"
-	#include "tgstation2-hypatia-3.dmm"
-	#include "tgstation2-hypatia-4.dmm"
-	#include "tgstation2-hypatia-5.dmm"
-	#include "tgstation2-hypatia-6.dmm"
+	#include "hypatia-1.dmm"
+	#include "hypatia-2.dmm"
+	#include "hypatia-3.dmm"
+	#include "hypatia-4.dmm"
+	#include "hypatia-5.dmm"
 
-	#define CURRENT_MAP_DATUM /datum/map/tgstation2_hypatia
+	#define CURRENT_MAP_DATUM /datum/map/hypatia
 
 #else
 
-	#warn A map has already been included, ignoring tgstation2_hypatia.
+	#warn A map has already been included, ignoring hypatia.
 
 #endif
 
-/datum/map/tgstation2_hypatia
-	name = "tgstation2-hypatia"
+/datum/map/hypatia
+	name = "hypatia"
 	station_name = "NSS Hypatia"
 	short_name = "Hypatia"
 
@@ -23,8 +23,8 @@
 	levels = list(
 		/datum/map_level/hypatia/station,
 		/datum/map_level/hypatia/satellite,
-		/datum/map_level/hypatia/engineering_outpost,
 		/datum/map_level/hypatia/asteroid,
+		/datum/map_level/hypatia/engineering_outpost,
 		/datum/map_level/hypatia/empty_space
 	)
 
@@ -44,18 +44,18 @@
 
 /datum/map_level/hypatia/satellite
 	name = "Telecommunications Satellite"
-	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_TELECOMS | MAP_LEVEL_FLAG_DEEP_SPACE | MAP_LEVEL_FLAG_RUINS
+	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_TELECOMS | MAP_LEVEL_FLAG_DEEP_SPACE
+	space_travel_weight = 10
+
+/datum/map_level/hypatia/asteroid
+	name = "Asteroid"
+	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_MINING
 	space_travel_weight = 10
 
 /datum/map_level/hypatia/engineering_outpost
 	name = "Engineering Outpost"
 	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_RUINS
 	space_travel_weight = 15
-
-/datum/map_level/hypatia/asteroid
-	name = "Asteroid"
-	flags = MAP_LEVEL_FLAG_CONTACT | MAP_LEVEL_FLAG_PLAYER | MAP_LEVEL_FLAG_MINING
-	space_travel_weight = 10
 
 /datum/map_level/hypatia/empty_space
 	name = "Empty Space"

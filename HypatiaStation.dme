@@ -2383,7 +2383,7 @@
 #include "interface\interface.dm"
 #include "interface\stylesheet.dm"
 #include "interface\skin.dmf"
-#include "maps\tgstation2-hypatia\_hypatia.dm"
+#include "maps\hypatia\_hypatia.dm"
 #include "maps\~common\_common.dm"
 #include "maps\~datum\map.dm"
 #include "maps\~datum\map_level.dm"
