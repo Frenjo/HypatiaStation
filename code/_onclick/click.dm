@@ -226,11 +226,12 @@
 	var/obj/projectile/energy/beam/LE = new /obj/projectile/energy/beam(loc)
 	LE.icon = 'icons/effects/genetics.dmi'
 	LE.icon_state = "eyelasers"
-	playsound(usr.loc, 'sound/weapons/gun/taser2.ogg', 75, 1)
+	playsound(loc, 'sound/weapons/gun/taser2.ogg', 75, 1)
 
 	LE.firer = src
 	LE.def_zone = get_organ_target()
 	LE.original = A
+	LE.starting = T
 	LE.current = T
 	LE.yo = U.y - T.y
 	LE.xo = U.x - T.x

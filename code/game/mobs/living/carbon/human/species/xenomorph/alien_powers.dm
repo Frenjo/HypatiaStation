@@ -189,11 +189,8 @@
 	if(!isturf(U))
 		return
 
-	var/obj/projectile/energy/neurotoxin/A = new /obj/projectile/energy/neurotoxin(usr.loc)
-	A.current = U
-	A.yo = U.y - T.y
-	A.xo = U.x - T.x
-	A.process()
+	var/obj/projectile/energy/neurotoxin/A = new /obj/projectile/energy/neurotoxin(T)
+	A.launch(target, src)
 
 /mob/living/carbon/human/proc/resin() // -- TLE
 	set name = "Secrete Resin (75)"

@@ -192,6 +192,7 @@
 	if(!isturf(target))
 		qdel(A)
 		return
+	A.firer = src
 	A.current = target
 	A.starting = GET_TURF(src)
 	A.original = GET_TURF(target)

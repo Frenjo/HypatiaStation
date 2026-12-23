@@ -782,12 +782,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 	if(!isturf(U))
 		return
 	var/obj/projectile/A = new projectile(loc)
-	A.current = U
-	A.yo = U.y - T.y
-	A.xo = U.x - T.x
-	spawn(0)
-		A.process()
-		return
+	A.launch(target, src)
 
 /mob/living/bot/ed209/emp_act(severity)
 	if(severity == 2 && prob(70))

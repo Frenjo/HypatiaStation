@@ -253,11 +253,11 @@
 				A = new /obj/projectile/energy/beam/laser/tag/blue(loc)
 			if(6)
 				A = new /obj/projectile/energy/beam/laser/tag/red(loc)
-		A.original = target
 		use_power(500)
 	else
 		A = new /obj/projectile/energy/electrode(loc)
 		use_power(200)
+	A.original = target
 	A.current = T
 	A.starting = T
 	A.yo = U.y - T.y
@@ -647,6 +647,8 @@
 			playsound(src, 'sound/weapons/gun/gunshot.ogg', 50, 1)
 			var/obj/projectile/A = new /obj/projectile(curloc)
 			src.projectiles--
+			A.original = targloc
+			A.starting = curloc
 			A.current = curloc
 			A.yo = targloc.y - curloc.y
 			A.xo = targloc.x - curloc.x
