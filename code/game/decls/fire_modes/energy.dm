@@ -5,7 +5,6 @@
 	var/projectile_type
 	var/charge_cost = 100 // How much energy each shot uses.
 	var/fire_sound = 'sound/weapons/gun/taser.ogg'
-	var/icon_suffix // Added to the gun's mode_icon_prefix, for guns which look different in each mode.
 
 // Non-lethal
 /decl/fire_mode/energy/stun

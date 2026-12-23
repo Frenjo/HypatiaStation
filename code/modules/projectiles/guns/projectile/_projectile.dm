@@ -21,7 +21,7 @@
 	. = ..()
 	for(var/i in 1 to max_shells)
 		loaded.Add(new ammo_type(src))
-	if(load_method == MAGAZINE)
+	if(load_method == MAGAZINE && isnotnull(mag_type))
 		empty_mag = new mag_type(src)
 	update_icon()
 
@@ -36,18 +36,35 @@
 	if(isnull(case) || !istype(case))
 		return FALSE
 	if(isnotnull(case.loaded_bullet))
-		case.desc += " This one is spent." //descriptions are magic - only when there's a projectile in the casing
 		in_chamber = case.loaded_bullet //Load projectile into chamber.
 		case.loaded_bullet.forceMove(src) //Set projectile loc to gun.
 		return TRUE
 	return FALSE
 
-/obj/item/gun/projectile/handle_post_fire(atom/target, mob/user, point_blank = FALSE, reflex = FALSE)
-	. = ..()
-	if(length(loaded))
-		var/obj/item/ammo_casing/AC = loaded[1]
-		loaded.Remove(AC) // Remove casing from loaded list.
-		AC.forceMove(GET_TURF(src)) // Ejects a casing onto the ground.
+/obj/item/gun/projectile/use_up_casing()
+	if(!length(loaded))
+		return
+	var/obj/item/ammo_casing/case = loaded[1]
+	if(!istype(case))
+		return
+	loaded.Remove(case)
+	case.spend()
+	case.forceMove(GET_TURF(src)) // Ejects the casing onto the ground.
+
+// Puts a bullet that's been chambered but not fired back in its casing, for when we're unloaded.
+/obj/item/gun/projectile/proc/empty_chamber()
+	if(isnull(in_chamber))
+		return
+	for(var/obj/item/ammo_casing/case in loaded)
+		if(case.loaded_bullet == in_chamber)
+			in_chamber.forceMove(case)
+			break
+	in_chamber = null
+
+/obj/item/gun/projectile/AltClick(mob/user)
+	if(length(fire_modes) < 2 || loc != user || user.incapacitated())
+		return ..()
+	next_fire_mode(user)
 
 /obj/item/gun/projectile/attack_by(obj/item/I, mob/user)
 	var/num_loaded = 0
@@ -96,6 +113,7 @@
 		to_chat(user, SPAN_WARNING("There is nothing loaded in \the [src]!"))
 		return
 
+	empty_chamber()
 	if(load_method == SPEEDLOADER)
 		var/obj/item/ammo_casing/case = loaded[1]
 		loaded.Remove(case)
@@ -115,6 +133,8 @@
 
 /obj/item/gun/projectile/get_examine_text()
 	. = ..()
+	if(length(fire_modes) > 1)
+		. += SPAN_INFO("Its firing mode is set to <em>[fire_mode.name]</em>.")
 	. += SPAN_INFO("It has <em>[getAmmo()]</em> round\s remaining.")
 	/*
 	if(in_chamber && !length(loaded))

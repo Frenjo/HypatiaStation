@@ -27,6 +27,11 @@
 	if(can_inscribe())
 		. += SPAN_INFO("The bullet can be inscribed with a screwdriver.")
 
+// Called when our bullet has been fired.
+/obj/item/ammo_casing/proc/spend()
+	loaded_bullet = null
+	desc += " This one is spent."
+
 /obj/item/ammo_casing/proc/can_inscribe()
 	return isnotnull(loaded_bullet) && initial(loaded_bullet.name) == "bullet"
 

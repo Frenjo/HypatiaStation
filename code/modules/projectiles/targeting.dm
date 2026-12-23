@@ -104,7 +104,7 @@
 
 	usr.set_dir(get_cardinal_dir(src, T))
 
-	if(!firerate) // If firerate is set to lower aim after one shot, untarget the target
+	if(!firerate && (T in aim_targets)) // If firerate is set to lower aim after one shot, untarget the target. We might have already lowered it during a burst.
 		T.NotTargeted(src)
 
 //Yay, math!

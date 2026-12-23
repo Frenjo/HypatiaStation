@@ -1,4 +1,4 @@
-/obj/item/gun/projectile/automatic //Hopefully someone will find a way to make these fire in bursts or something. --Superxpdude
+/obj/item/gun/projectile/automatic
 	name = "submachine gun"
 	desc = "A lightweight, fast firing gun. Uses 9mm rounds."
 	icon_state = "saber"	//ugly
@@ -9,6 +9,8 @@
 	fire_delay = 0 SECONDS
 
 	automatic = TRUE
+
+	fire_modes = list(/decl/fire_mode/ballistic/single, /decl/fire_mode/ballistic/burst)
 
 	ammo_type = /obj/item/ammo_casing/c9mm
 	calibre = "9mm"
@@ -104,6 +106,7 @@
 		. = ..()
 	else if(cover_open && mag_inserted)
 		//drop the mag
+		empty_chamber()
 		empty_mag = new /obj/item/ammo_magazine/a762(src)
 		empty_mag.stored_ammo = loaded
 		empty_mag.icon_state = "a762-[round(length(loaded), 10)]"

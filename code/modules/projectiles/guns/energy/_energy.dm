@@ -5,10 +5,8 @@
 
 	fire_sound_text = "laser blast"
 
-	var/list/fire_modes = null		// The ways that we can fire. We start on the first one.
 	var/mode_icon_prefix = null		// Set this if we look different in each fire mode, such as "energy" for "energystun".
-	// These are all set by set_fire_mode().
-	var/decl/fire_mode/energy/fire_mode = null
+	// These are both set by set_fire_mode().
 	var/projectile_type = null
 	var/charge_cost = 0				// How much energy is needed to fire.
 
@@ -26,8 +24,6 @@
 
 /obj/item/gun/energy/New()
 	. = ..()
-	if(length(fire_modes))
-		set_fire_mode(fire_modes[1])
 	for(var/mode_path in fire_modes)
 		var/decl/fire_mode/energy/mode = GET_DECL_INSTANCE(mode_path)
 		var/obj/projectile/shot = mode.projectile_type
@@ -76,24 +72,17 @@
 /obj/item/gun/energy/proc/failcheck()
 	return FALSE
 
-/obj/item/gun/energy/proc/set_fire_mode(mode_path)
-	fire_mode = GET_DECL_INSTANCE(mode_path)
-	projectile_type = fire_mode.projectile_type
-	charge_cost = fire_mode.charge_cost
-	fire_sound = fire_mode.fire_sound
+/obj/item/gun/energy/set_fire_mode(mode_path)
+	. = ..()
+	var/decl/fire_mode/energy/mode = fire_mode
+	projectile_type = mode.projectile_type
+	charge_cost = mode.charge_cost
+	fire_sound = mode.fire_sound
 
-// Switches to our next fire mode.
 /obj/item/gun/energy/attack_self(mob/living/user)
 	if(length(fire_modes) < 2)
 		return ..()
-
-	set_fire_mode(fire_modes[fire_modes.Find(fire_mode.type) % length(fire_modes) + 1])
-	show_fire_mode(user)
-	update_icon()
-
-// Tells the user what they've just switched to.
-/obj/item/gun/energy/proc/show_fire_mode(mob/living/user)
-	balloon_alert(user, "set to [fire_mode.name]")
+	next_fire_mode(user)
 
 /obj/item/gun/energy/emp_act(severity)
 	. = ..()

@@ -29,6 +29,13 @@
 	var/clumsy_check = TRUE
 	var/automatic = FALSE	// Used to determine if you can target multiple people.
 
+	var/list/fire_modes = null			// The ways that we can fire. We start on the first one.
+	// These are all set by set_fire_mode().
+	var/decl/fire_mode/fire_mode = null
+	var/burst = 1						// How many shots are fired at once.
+	var/burst_delay = 0					// The time between each shot in a burst.
+	var/burst_spread = 0				// How many degrees less accurate each shot in a burst is than the last.
+
 	var/obj/projectile/in_chamber = null
 
 	var/tmp/list/mob/living/aim_targets = null	// List of who yer targeting.
@@ -37,9 +44,30 @@
 	var/tmp/mob/living/last_moved_mob		// Used to fire faster at more than one person.
 	var/tmp/told_cant_shoot = FALSE			// So that it doesn't spam them with the fact they cannot hit them.
 
+/obj/item/gun/New()
+	. = ..()
+	if(length(fire_modes))
+		set_fire_mode(fire_modes[1])
+
+/obj/item/gun/proc/set_fire_mode(mode_path)
+	fire_mode = GET_DECL_INSTANCE(mode_path)
+	burst = fire_mode.burst
+	burst_delay = fire_mode.burst_delay
+	burst_spread = fire_mode.burst_spread
+
+// Switches to our next fire mode.
+/obj/item/gun/proc/next_fire_mode(mob/living/user)
+	set_fire_mode(fire_modes[fire_modes.Find(fire_mode.type) % length(fire_modes) + 1])
+	show_fire_mode(user)
+	update_icon()
+
+// Tells the user what they've just switched to.
+/obj/item/gun/proc/show_fire_mode(mob/living/user)
+	balloon_alert(user, "set to [fire_mode.name]")
+
 /obj/item/gun/proc/ready_to_fire()
 	if(world.time >= last_fired + fire_delay)
-		last_fired = world.time
+		last_fired = world.time + (burst - 1) * burst_delay // The delay starts from the last shot of a burst.
 		return TRUE
 	else
 		return FALSE
@@ -112,34 +140,44 @@
 			to_chat(user, SPAN_WARNING("\The [src] is not ready to fire again!"))
 		return
 
-	if(!load_into_chamber()) //CHECK
-		return click_empty(user)
+	var/turf/target_turf = GET_TURF(target)
+	for(var/shot in 1 to burst)
+		if(shot > 1 && burst_delay)
+			sleep(burst_delay)
+			// Anything could have happened since the last shot.
+			if(GC_DESTROYED(src) || loc != user || user.incapacitated())
+				return
+			if(GC_DESTROYED(target))
+				target = target_turf
+			point_blank = point_blank && target.Adjacent(user)
 
-	if(isnull(in_chamber))
-		return
+		if(!load_into_chamber()) //CHECK
+			return click_empty(user)
 
-	user.next_move = world.time + 4
+		if(isnull(in_chamber))
+			return
 
-	if(process_projectile(in_chamber, target, user, user.get_target_zone(), params, point_blank))
-		handle_post_fire(target, user, point_blank, reflex)
-		update_icon()
-		if(user.hand)
-			user.update_inv_l_hand()
-		else
-			user.update_inv_r_hand()
+		user.next_move = world.time + 4
 
-/obj/item/gun/proc/process_projectile(obj/projectile, atom/target, mob/living/user, target_zone, params = null, point_blank = FALSE)
+		if(process_projectile(in_chamber, target, user, user.get_target_zone(), params, point_blank, (shot - 1) * burst_spread))
+			handle_post_fire(target, user, point_blank, reflex, shot == 1)
+			update_icon()
+			if(user.hand)
+				user.update_inv_l_hand()
+			else
+				user.update_inv_r_hand()
+
+/obj/item/gun/proc/process_projectile(obj/projectile, atom/target, mob/living/user, target_zone, params = null, point_blank = FALSE, spread = 0)
 	if(!istype(projectile, /obj/projectile))
 		return FALSE
 	var/obj/projectile/bullet = projectile
 
-	var/spread = 0
 	if(iscarbon(user))
 		var/mob/living/carbon/mob = user
 		if(mob.shock_stage > 120)
-			spread = 30
+			spread += 30
 		else if(mob.shock_stage > 70)
-			spread = 17
+			spread += 17
 
 	if(point_blank)
 		bullet.damage *= 1.3
@@ -150,11 +188,15 @@
 	in_chamber = null
 	return bullet.launch(target, user, src, target_zone, spread)
 
-/obj/item/gun/proc/handle_post_fire(atom/target, mob/user, point_blank = FALSE, reflex = FALSE)
+// Called after each shot. Only the first shot of a burst has a message.
+/obj/item/gun/proc/handle_post_fire(atom/target, mob/user, point_blank = FALSE, reflex = FALSE, show_message = TRUE)
+	use_up_casing()
+
 	if(silenced)
 		playsound(user, fire_sound, 10, 1)
 	else
 		playsound(user, fire_sound, 50, 1)
+	if(!silenced && show_message)
 		user.visible_message(
 			SPAN_WARNING("[user] fires \the [src][point_blank ? " point blank at [target]" : ""][reflex ? " by reflex" : ""]!"),
 			SPAN_WARNING("You fire \the [src][reflex ? "by reflex":""]!"),
@@ -164,6 +206,10 @@
 	if(recoil)
 		spawn()
 			shake_camera(user, recoil + 1, recoil)
+
+// Gets rid of the casing for the shot that was just fired, for guns which use them.
+/obj/item/gun/proc/use_up_casing()
+	return
 
 /obj/item/gun/proc/can_fire()
 	return load_into_chamber()
@@ -222,5 +268,6 @@
 		to_chat(user, SPAN_NOTICE("Ow..."))
 		user.apply_effect(110, AGONY)
 	in_chamber.on_hit(user)
-	qdel(in_chamber)
+	QDEL_NULL(in_chamber)
+	use_up_casing()
 	mouthshoot = FALSE
