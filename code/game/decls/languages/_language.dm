@@ -16,6 +16,7 @@
 	var/machine_understands = TRUE		// Whether silicons can understand this without knowing it.
 
 	var/list/syllables					// What this sounds like to anybody who doesn't understand it, or null to replace the letters with asterisks.
+	var/space_chance = 0				// The percentage chance of there being a space between two syllables of the same word.
 	VAR_PRIVATE/list/scrambled_words = list()	// What each word has been turned into, so that they always sound the same.
 
 /decl/language/proc/broadcast(mob/living/speaker, message, speaker_mask)
@@ -65,6 +66,8 @@
 			scrambled_words.Cut(1, 2) // Forgets the oldest one.
 		var/new_word = ""
 		while(length_char(new_word) < length_char(word))
+			if(length(new_word) && prob(space_chance))
+				new_word += " "
 			new_word += pick(syllables)
 		scrambled_words[key] = new_word
 
