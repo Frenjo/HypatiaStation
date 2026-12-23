@@ -13,7 +13,8 @@
 
 // The order that surveys come in.
 #define SURVEY_STAGE_EARLY 1
-#define SURVEY_STAGE_LAST 2
+#define SURVEY_STAGE_MIDDLE 2
+#define SURVEY_STAGE_LAST 3
 
 /decl/hivebot_survey
 	var/name
@@ -24,7 +25,11 @@
 
 // Returns TRUE if something is what we need to survey.
 /decl/hivebot_survey/proc/is_target(obj/machinery/thing)
-	return istype(thing, target_type) && isstationlevel(thing.z) && !(thing.stat & BROKEN)
+	return istype(thing, target_type) && is_target_level(thing.z) && !(thing.stat & BROKEN)
+
+// Returns TRUE if we should look for something on a level.
+/decl/hivebot_survey/proc/is_target_level(level)
+	return isstationlevel(level)
 
 /decl/hivebot_survey/proc/find_target()
 	RETURN_TYPE(/obj/machinery)
@@ -65,6 +70,88 @@
 	priority_announce("[station_name()]'s research network has suffered a critical failure. All research stored on it has been lost.", "Network Alert")
 
 /*
+ * Relay Network
+ *
+ * The station's radio only carries trinary, until the crew replace its telecommunications hub. Silicons can still follow it.
+ */
+/decl/hivebot_survey/relay_network
+	name = "Co-opt Relay Network"
+	stage = SURVEY_STAGE_EARLY
+	target_type = /obj/machinery/telecoms/hub
+	description = "Every voice on the station passes through here. They'd be easier to follow if they spoke like you do."
+	done_text = "They're so much easier to follow now. They must be pleased."
+
+// The hub is on its own satellite.
+/decl/hivebot_survey/relay_network/is_target_level(level)
+	return isnotadminlevel(level)
+
+/decl/hivebot_survey/relay_network/on_finished(obj/machinery/telecoms/hub/thing)
+	thing.forced_language = GET_DECL_INSTANCE(/decl/language/binary/trinary)
+	priority_announce("[station_name()]'s telecommunications hub is encoding all radio traffic in an unknown language. It will have to be replaced.", "Network Alert")
+
+/*
+ * Transit Device
+ *
+ * This sets off the usual wormholes event.
+ */
+/decl/hivebot_survey/transit_device
+	name = "Investigate Transit Device"
+	stage = SURVEY_STAGE_EARLY
+	target_type = /obj/machinery/computer/teleporter
+	description = "It moves things without crossing the distance in between. It might know a way home."
+	done_text = "It opened every way that it could find. None of them lead home."
+
+/decl/hivebot_survey/transit_device/on_finished(obj/machinery/thing)
+	new /datum/round_event/wormholes()
+
+/*
+ * Atmospheric Contamination
+ *
+ * Every air alarm pumps the air out of its area, until the crew changes each of them back. The engine is left alone, as losing its air could
+ * destroy it. So are any alarms which are offline, or have had their AI control wire cut.
+ */
+/decl/hivebot_survey/atmospheric_contamination
+	name = "Correct Atmospheric Contamination"
+	stage = SURVEY_STAGE_MIDDLE
+	target_type = /obj/machinery/computer/atmoscontrol
+	description = "The air here is full of oxygen. It eats away at everything that you're made of."
+	done_text = "The contamination is being cleared. Everything will last longer now."
+
+/decl/hivebot_survey/atmospheric_contamination/on_finished(obj/machinery/thing)
+	priority_announce("[station_name()]'s atmospheric controls are removing the station's air. Air alarms will have to be reset individually.", "Atmospheric Alert")
+	pump_out_air()
+
+/decl/hivebot_survey/atmospheric_contamination/proc/pump_out_air()
+	set waitfor = FALSE
+
+	FOR_MACHINES_SUBTYPED(alarm, /obj/machinery/air_alarm)
+		if(!GC_DESTROYED(alarm) && can_change_alarm(alarm))
+			alarm.apply_mode(/decl/air_alarm_mode/panic)
+		CHECK_TICK
+
+/decl/hivebot_survey/atmospheric_contamination/proc/can_change_alarm(obj/machinery/air_alarm/alarm)
+	if(!isstationlevel(alarm.z) || (alarm.stat & (BROKEN | NOPOWER)) || alarm.shorted || alarm.aidisabled || alarm.buildstage != 2)
+		return FALSE
+	return !istype(alarm.alarm_area, /area/station/engineering/engine)
+
+/*
+ * Biological Samples
+ *
+ * A few of the crew catch something from virology's samples, which the station finds out a minute later.
+ */
+/decl/hivebot_survey/biological_samples
+	name = "Investigate Biological Samples"
+	stage = SURVEY_STAGE_MIDDLE
+	target_type = /obj/machinery/disease_incubator
+	description = "The crew keep something very small locked away in here. It's alive, and there's a great deal of it."
+	done_text = "You opened everything to see what was inside. Now it's outside."
+
+/decl/hivebot_survey/biological_samples/on_finished(obj/machinery/thing)
+	var/datum/round_event/viral_outbreak/outbreak = new /datum/round_event/viral_outbreak()
+	outbreak.announce_when = 30 // It could take over an hour otherwise.
+	outbreak.end_when = outbreak.announce_when + 1
+
+/*
  * Communication System
  *
  * This always comes last, as Central Command sends a shuttle that nobody can recall.
@@ -101,7 +188,7 @@
 	var/obj/machinery/surveyed_thing = null
 	var/datum/progressbar/survey_bar = null // Only the surveyor can see this.
 
-	var/static/list/survey_limits = list(2, 1) // How many we do from each stage, if there are that many.
+	var/static/list/survey_limits = list(2, 2, 1) // How many we do from each stage, if there are that many.
 
 // Returns a random survey from the earliest stage that isn't finished, or null if there's nothing that we can do.
 /datum/hivebot_hive/proc/pick_survey()
@@ -182,7 +269,7 @@
 	if(world.time >= next_survey_announcement)
 		next_survey_announcement = world.time + SURVEY_ANNOUNCEMENT_TIME
 		var/area/place = GET_AREA(thing)
-		priority_announce("An unknown device is attempting to access the station's systems from the [place.name].", "Network Alert")
+		priority_announce("An unknown device is attempting to access the station's systems. Location: [place.name].", "Network Alert")
 
 /datum/hivebot_hive/proc/clear_surveyor()
 	surveyor = null
@@ -195,7 +282,7 @@
 	if(isnull(target))
 		return current_survey.description
 	var/area/place = GET_AREA(target)
-	return "[current_survey.description] Find \the [target] in the [place.name], and keep a hivebot next to it for [get_minutes_text(SURVEY_TIME / (1 MINUTE))]."
+	return "[current_survey.description] Find \the [target] ([place.name]), and keep a hivebot next to it for [get_minutes_text(SURVEY_TIME / (1 MINUTE))]."
 
 /datum/hivebot_hive/proc/add_survey_ui_data(alist/data)
 	if(!is_hostile)
@@ -245,4 +332,5 @@
 #undef SURVEY_ANNOUNCEMENT_TIME
 
 #undef SURVEY_STAGE_EARLY
+#undef SURVEY_STAGE_MIDDLE
 #undef SURVEY_STAGE_LAST
