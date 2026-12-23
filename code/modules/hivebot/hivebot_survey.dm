@@ -261,6 +261,32 @@
 	thing.is_overloading = TRUE
 
 /*
+ * Radioactive Material
+ *
+ * The station's nuclear device melts down two minutes later, which destroys everything around it and leaves the rest of the station
+ * radioactive for a while. The crew can save the station by taking it somewhere else first.
+ */
+/decl/hivebot_survey/radioactive_material
+	name = "Investigate Radioactive Material"
+	stage = SURVEY_STAGE_BLAST
+	target_type = /obj/machinery/nuclearbomb
+	description = "There's more refined uranium in here than you've ever dug up. They've buried it again, for some reason."
+	done_text = "It's warm now. It must have been asleep."
+
+// One that's already been armed is about to do much worse.
+/decl/hivebot_survey/radioactive_material/is_target(atom/movable/thing)
+	if(!..() || !isturf(thing.loc))
+		return FALSE
+	var/obj/machinery/nuclearbomb/bomb = thing
+	return !bomb.timing && !bomb.meltdown_time
+
+/decl/hivebot_survey/radioactive_material/is_responding(atom/movable/thing)
+	return TRUE // It doesn't need any power.
+
+/decl/hivebot_survey/radioactive_material/on_finished(obj/machinery/nuclearbomb/thing)
+	thing.start_meltdown()
+
+/*
  * Communication System
  *
  * This always comes last, as Central Command sends a shuttle that nobody can recall.

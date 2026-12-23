@@ -1633,6 +1633,7 @@
 #include "code\modules\events\types\money\money_spam.dm"
 #include "code\modules\events\types\storm\_storm.dm"
 #include "code\modules\events\types\storm\electrical.dm"
+#include "code\modules\events\types\storm\fallout.dm"
 #include "code\modules\events\types\storm\ion.dm"
 #include "code\modules\events\types\storm\ion_large.dm"
 #include "code\modules\events\types\storm\portal.dm"

@@ -1,3 +1,6 @@
+#define MELTDOWN_TIME (2 MINUTES) // How long the crew has to get away, or to take the bomb somewhere else.
+#define MELTDOWN_ALARM_TIME (10 SECONDS)
+
 var/bomb_set
 
 /obj/machinery/nuclearbomb
@@ -26,6 +29,8 @@ var/bomb_set
 	var/timing_wire
 	var/removal_stage = 0	// 0 is no removal, 1 is covers removed, 2 is covers open,
 							// 3 is sealant open, 4 is unwrenched, 5 is removed from bolts.
+	var/meltdown_time = 0 // When we'll melt down, or 0 if we aren't going to.
+	COOLDOWN_DECLARE(meltdown_alarm)
 
 /obj/machinery/nuclearbomb/New()
 	. = ..()
@@ -59,7 +64,20 @@ var/bomb_set
 	safety_wire = pick(w)
 	w.Remove(safety_wire)
 
+/obj/machinery/nuclearbomb/get_examine_text()
+	. = ..()
+	if(meltdown_time)
+		. += SPAN_DANGER("It's too hot to touch, and it's only getting hotter.")
+
 /obj/machinery/nuclearbomb/process()
+	if(meltdown_time)
+		if(world.time >= meltdown_time)
+			melt_down()
+			return
+		if(COOLDOWN_FINISHED(src, meltdown_alarm))
+			COOLDOWN_START(src, meltdown_alarm, MELTDOWN_ALARM_TIME)
+			playsound(src, 'sound/machines/Alarm.ogg', 100, 0, 5)
+
 	if(src.timing)
 		bomb_set = 1 //So long as there is one nuke timing, it means one nuke is armed.
 		src.timeleft--
@@ -438,6 +456,33 @@ var/bomb_set
 		bomb_set = 0
 		qdel(src) // It's already gone off, so nobody can use it again.
 #undef NUKERANGE
+
+/*
+ * Meltdowns
+ *
+ * This only destroys whatever is nearby, and leaves fallout across the rest of the station. It doesn't end the round, unlike detonating it.
+ */
+/obj/machinery/nuclearbomb/proc/start_meltdown()
+	if(meltdown_time)
+		return
+	meltdown_time = world.time + MELTDOWN_TIME
+	icon_state = "nuclearbomb3"
+	var/area/place = GET_AREA(src)
+	priority_announce("[station_name()]'s nuclear device has become unstable, and will partially detonate in two minutes. Evacuate the area around it, or move it away from the station. Location: [place.name].", "Radiation Alert")
+
+/obj/machinery/nuclearbomb/proc/melt_down()
+	var/turf/place = GET_TURF(src)
+	if(timing)
+		bomb_set = 0
+	qdel(src)
+	if(isnull(place))
+		return
+	explosion(place, 10, 16, 24, 32)
+	if(isstationlevel(place.z))
+		new /datum/round_event/storm/fallout()
+
+#undef MELTDOWN_TIME
+#undef MELTDOWN_ALARM_TIME
 
 /obj/item/disk/nuclear/Destroy()
 	if(length(GLOBL.blobstart))
