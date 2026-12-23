@@ -17,8 +17,8 @@
 
 /obj/machinery/hivebot/warp_beacon
 	name = "hivebot warp beacon"
-	desc = "A squat machine with a spinning antenna on top. The air around it smells of ozone."
-	icon_state = "def_radar"
+	desc = "A low metal pad with glowing yellow lines across it. The air around it smells of ozone."
+	icon_state = "hivebot_beacon"
 
 	part_types = list(/obj/item/stock_part/scanning_module, /obj/item/stock_part/capacitor)
 	cell_type = /obj/item/cell/apc
@@ -41,7 +41,7 @@
 	return !(stat & (BROKEN | EMPED)) && cell?.charge >= WARP_CHARGE
 
 /obj/machinery/hivebot/warp_beacon/update_icon()
-	icon_state = is_working() ? "def_radar" : "def_radar-off"
+	icon_state = is_working() ? "hivebot_beacon" : "hivebot_beacon-off"
 
 /obj/machinery/hivebot/warp_beacon/get_ui_status()
 	if(is_working())
@@ -146,6 +146,7 @@
 		return FALSE
 	cell.use(WARP_CHARGE)
 	update_icon()
+	flick("hivebot_beacon-warp", src)
 	hivebot.next_warp_time = world.time + warp_cooldown
 	hivebot_hive.tell_player(SPAN_NOTICE("[hivebot] has warped home."))
 	return TRUE

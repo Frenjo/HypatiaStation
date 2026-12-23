@@ -63,8 +63,8 @@
 	name = "Beacon"
 	desc = "Some odd beacon thing"
 	icon = 'icons/mob/silicon/hivebot.dmi'
-	icon_state = "def_radar-off"
-	icon_living = "def_radar-off"
+	icon_state = "hivebot_beacon-off"
+	icon_living = "hivebot_beacon-off"
 	health = 200
 	maxHealth = 200
 	status_flags = 0
@@ -93,7 +93,8 @@
 			warpbots()
 
 /mob/living/simple/hostile/hivebot/tele/proc/warpbots()
-	icon_state = "def_radar"
+	icon_state = "hivebot_beacon"
+	flick("hivebot_beacon-warp", src)
 	visible_message("\red The [src] turns on!")
 	while(bot_amt > 0)
 		bot_amt--
