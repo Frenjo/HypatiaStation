@@ -50,6 +50,12 @@
 		ui.open()
 		ui.set_auto_update()
 
+// Opens our window on the page of one of our hivebots or structures.
+/mob/living/silicon/hivebot_mainframe/proc/open_page(atom/movable/thing)
+	ui_tab = "hive"
+	picked_thing = thing
+	ui_interact(src)
+
 /mob/living/silicon/hivebot_mainframe/get_nanoui_status(mob/user)
 	return user == src && stat == CONSCIOUS ? STATUS_INTERACTIVE : STATUS_DISABLED
 

@@ -291,6 +291,8 @@
 		if("Pick All")
 			picked_summoned |= get_unpicked_in_view()
 			update_picked_summoned()
+			var/mob/living/simple/hostile/hivebot/summoned/speaker = pick(picked_summoned)
+			speaker.answer_pick()
 		if("Unpick All")
 			picked_summoned = list()
 			update_picked_summoned()

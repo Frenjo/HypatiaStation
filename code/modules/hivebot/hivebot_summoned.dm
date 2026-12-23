@@ -79,6 +79,7 @@
 	order = new_order
 	order_target = new_target
 	enemy = null
+	pick_times.Cut()
 	is_stuck = FALSE
 	next_path_time = 0
 	next_detour_time = 0
