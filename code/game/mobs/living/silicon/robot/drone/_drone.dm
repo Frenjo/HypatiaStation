@@ -39,6 +39,7 @@
 	verbs.Add(/mob/living/proc/ventcrawl)
 	verbs.Add(/mob/living/proc/hide)
 	verbs.Remove(/mob/living/silicon/robot/verb/namepick)
+	add_component(/datum/component/scoopable, /obj/item/holder/drone)
 
 	// Grab decompiler.
 	decompiler = locate(/obj/item/matter_decompiler) in model

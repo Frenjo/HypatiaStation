@@ -2,49 +2,6 @@
   Tiny babby plant critter plus procs.
 */
 
-//Helper object for picking dionaea (and other creatures) up.
-/obj/item/holder
-	name = "holder"
-	desc = "You shouldn't ever see this."
-
-/obj/item/holder/diona
-	name = "diona nymph"
-	desc = "It's a tiny plant critter."
-	icon = 'icons/obj/objects.dmi'
-	icon_state = "nymph"
-	slot_flags = SLOT_HEAD
-	origin_tech = alist(/decl/tech/magnets = 3, /decl/tech/biotech = 5)
-
-/obj/item/holder/initialise()
-	. = ..()
-	START_PROCESSING(PCobj, src)
-
-/obj/item/holder/Destroy()
-	//Hopefully this will stop the icon from remaining on human mobs.
-	if(isliving(loc))
-		var/mob/living/A = src.loc
-		src.forceMove(null)
-		A.update_icons()
-	STOP_PROCESSING(PCobj, src)
-	return ..()
-
-/obj/item/holder/process()
-	if(!loc)
-		qdel(src)
-
-	if(isturf(loc) || !length(contents))
-		for(var/mob/M in contents)
-			M.forceMove(GET_TURF(src))
-		qdel(src)
-
-/obj/item/holder/attack_by(obj/item/I, mob/user)
-	// Anything used on this is used on whoever's being held instead.
-	var/mob/held = locate() in src
-	if(isnull(held))
-		return ..()
-	I.handle_attack(held, user)
-	return TRUE
-
 //Mob defines.
 /mob/living/carbon/primitive/nymph
 	name = "diona nymph"
@@ -61,21 +18,12 @@
 	var/ready_evolve = 0
 
 /mob/living/carbon/primitive/nymph/attack_hand(mob/living/carbon/human/M)
-	//Let people pick the little buggers up.
-	if(M.a_intent == INTENT_HELP)
-		if(M.species && istype(M.species, /decl/species/diona))
-			to_chat(M, SPAN_INFO("You feel your being twine with that of [src] as it merges with your biomass."))
-			to_chat(src, SPAN_INFO("You feel your being twine with that of [M] as you merge with its biomass."))
-			src.verbs += /mob/living/carbon/primitive/nymph/proc/split
-			src.verbs -= /mob/living/carbon/primitive/nymph/proc/merge
-			forceMove(M)
-		else
-			var/obj/item/holder/diona/D = new(loc)
-			forceMove(D)
-			D.name = loc.name
-			D.attack_hand(M)
-			to_chat(M, SPAN_INFO("You scoop up \the [src]."))
-			to_chat(src, SPAN_INFO("[M] scoops you up."))
+	if(M.a_intent == INTENT_HELP && istype(M.species, /decl/species/diona))
+		to_chat(M, SPAN_INFO("You feel your being twine with that of [src] as it merges with your biomass."))
+		to_chat(src, SPAN_INFO("You feel your being twine with that of [M] as you merge with its biomass."))
+		src.verbs += /mob/living/carbon/primitive/nymph/proc/split
+		src.verbs -= /mob/living/carbon/primitive/nymph/proc/merge
+		forceMove(M)
 		return
 
 	..()
@@ -84,6 +32,7 @@
 	..()
 	gender = NEUTER
 	add_language(/decl/language/diona)
+	add_component(/datum/component/scoopable, /obj/item/holder/diona)
 	src.verbs += /mob/living/carbon/primitive/nymph/proc/merge
 
 /mob/living/carbon/primitive/nymph/get_emote_paths()
@@ -189,10 +138,9 @@
 
 	var/mob/living/carbon/human/adult = new /mob/living/carbon/human(GET_TURF(src), /decl/species/diona)
 
-	if(istype(loc, /obj/item/holder/diona))
-		var/obj/item/holder/diona/L = loc
-		forceMove(L.loc)
-		qdel(L)
+	if(istype(loc, /obj/item/holder))
+		var/obj/item/holder/holder = loc
+		holder.release()
 
 	for_no_type_check(var/decl/language/L, languages)
 		adult.add_language(L.type)

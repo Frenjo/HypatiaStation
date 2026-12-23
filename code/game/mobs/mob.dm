@@ -572,6 +572,10 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		return
 	if(isAI(M))
 		return
+
+	GET_COMPONENT(scoopable, /datum/component/scoopable)
+	if(scoopable?.try_scoop(M))
+		return
 	show_inv(usr)
 
 /mob/proc/stop_pulling()
