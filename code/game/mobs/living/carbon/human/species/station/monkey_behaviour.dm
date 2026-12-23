@@ -29,7 +29,19 @@
 		return
 
 	var/datum/component/grudge_holder/grudge_holder = H.add_component(/datum/component/grudge_holder)
+	if(!grudge_holder.has_grudge(attacker))
+		call_others(H, attacker)
 	grudge_holder.add_grudge(attacker)
+
+// Some of the others who can see us being attacked will join in, but they don't stay angry for as long.
+/decl/species/monkey/proc/call_others(mob/living/carbon/human/H, mob/living/attacker)
+	for(var/mob/living/carbon/human/other in viewers(world.view, H))
+		if(other == H || other == attacker || isnotnull(other.client) || other.stat != CONSCIOUS)
+			continue
+		if(!istype(other.species, /decl/species/monkey) || !prob(25))
+			continue
+		var/datum/component/grudge_holder/grudge_holder = other.add_component(/datum/component/grudge_holder)
+		grudge_holder.add_grudge(attacker, 2)
 
 // They forget about any grudges when they die, or when somebody takes control of them.
 /decl/species/monkey/handle_death(mob/living/carbon/human/H)
