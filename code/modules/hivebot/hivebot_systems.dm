@@ -3,9 +3,8 @@
  *
  * Everything that a mainframe has forgotten how to do. Each one becomes available once it's been awake for long enough, and is then
  * recovered while the mainframe has power. Only one can be recovered at a time, but the others keep their progress.
- * TODO: Only Self-Repair, Network Relay, Long Range Signals, Solar Power and Power Tapping do anything so far, apart from each one's circuit.
  */
-#define HIVEBOT_REPAIR_RATE (10 / (1 MINUTE)) // How much damage Self-Repair fixes.
+#define HIVEBOT_REPAIR_RATE (10 / (1 MINUTE)) // How much damage Self-Maintenance fixes.
 #define HIVEBOT_RECOVERY_POWER (4 KILOWATTS) // How many watts recovering a system uses.
 
 /decl/hivebot_system
@@ -15,43 +14,38 @@
 	var/recovery_time = 5 MINUTES // How long this takes to recover.
 	var/alist/circuit_tech = null // The origin_tech of this system's circuit.
 
-/decl/hivebot_system/self_repair
-	name = "Self-Repair"
-	description = "The mainframe slowly repairs itself while it has power, and the hivebot recharger repairs whoever is inside."
+/decl/hivebot_system/self_maintenance
+	name = "Self-Maintenance"
+	description = "The mainframe slowly repairs itself while it has power, and the hivebot recharger repairs whoever is inside. Hivebots can pick the janitor model."
 	recovery_time = 4 MINUTES
-	circuit_tech = alist(/decl/tech/materials = 5)
+	circuit_tech = alist(/decl/tech/materials = 5, /decl/tech/biotech = 3)
+
+/decl/hivebot_system/fabrication
+	name = "Fabrication"
+	description = "You can build the fabricator, and activate autonomy in the hivebots that it makes, which gives them minds of their own."
+	available_time = 5 MINUTES
+	recovery_time = 6 MINUTES
+	circuit_tech = alist(/decl/tech/engineering = 5, /decl/tech/programming = 5)
 
 /decl/hivebot_system/network_relay
 	name = "Network Relay"
 	description = "You can build the hivebot relay."
-	available_time = 5 MINUTES
+	available_time = 7.5 MINUTES
 	circuit_tech = alist(/decl/tech/magnets = 4)
 
-/decl/hivebot_system/fabrication
-	name = "Fabrication"
-	description = "You can build the fabricator."
-	available_time = 5 MINUTES
-	circuit_tech = alist(/decl/tech/engineering = 5)
+/decl/hivebot_system/power_sources
+	name = "Power Sources"
+	description = "You can build solar panels, and the hivebot power tap, which draws power from the crew's cables."
+	available_time = 15 MINUTES
+	recovery_time = 6 MINUTES
+	circuit_tech = alist(/decl/tech/power_storage = 4, /decl/tech/syndicate = 3)
 
-/decl/hivebot_system/autonomy
-	name = "Autonomy"
-	description = "You can activate autonomy in hivebots from the fabricator, which gives them minds of their own."
-	available_time = 7.5 MINUTES
-	recovery_time = 4 MINUTES
-	circuit_tech = alist(/decl/tech/programming = 5)
-
-/decl/hivebot_system/sanitation
-	name = "Sanitation"
-	description = "Hivebots can pick the janitor model."
-	available_time = 10 MINUTES
-	recovery_time = 2 MINUTES
-	circuit_tech = alist(/decl/tech/biotech = 3)
-
-/decl/hivebot_system/radar
-	name = "Radar"
-	description = "You can build the radar."
-	available_time = 10 MINUTES
-	circuit_tech = alist(/decl/tech/magnets = 3, /decl/tech/programming = 3)
+/decl/hivebot_system/expansion
+	name = "Expansion"
+	description = "You can build the warp beacon, the radar and power transmitters, which share power between bases without any conduit."
+	available_time = 15 MINUTES
+	recovery_time = 8 MINUTES
+	circuit_tech = alist(/decl/tech/power_storage = 6, /decl/tech/magnets = 3, /decl/tech/programming = 3)
 
 /decl/hivebot_system/long_range_signals
 	name = "Long Range Signals"
@@ -60,52 +54,19 @@
 	recovery_time = 8 MINUTES
 	circuit_tech = alist(/decl/tech/bluespace = 4)
 
-/decl/hivebot_system/warping
-	name = "Warping"
-	description = "You can build the warp beacon."
-	available_time = 15 MINUTES
-	circuit_tech = alist(/decl/tech/power_storage = 5)
-
-/decl/hivebot_system/fortification
-	name = "Fortification"
-	description = "Engineering hivebots can lay hivebot plating, and build hivebot walls and doors. Hivebots can pick the strong model."
-	available_time = 15 MINUTES
-	circuit_tech = alist(/decl/tech/materials = 4, /decl/tech/engineering = 4)
-
-/decl/hivebot_system/solar_power
-	name = "Solar Power"
-	description = "You can build up to four solar panels."
-	available_time = 20 MINUTES
-	recovery_time = 6 MINUTES
-	circuit_tech = alist(/decl/tech/power_storage = 4)
-
-/decl/hivebot_system/power_tapping
-	name = "Power Tapping"
-	description = "You can build the hivebot power tap, which draws power from the crew's cables."
+/decl/hivebot_system/site_security
+	name = "Site Security"
+	description = "Hivebots can pick the security and strong models. Engineering hivebots can lay hivebot plating, and build hivebot walls and doors."
 	available_time = 20 MINUTES
 	recovery_time = 8 MINUTES
-	circuit_tech = alist(/decl/tech/syndicate = 3)
+	circuit_tech = alist(/decl/tech/materials = 4, /decl/tech/engineering = 4, /decl/tech/combat = 5)
 
-/decl/hivebot_system/neural_links
-	name = "Neural Links"
-	description = "The mainframe can make implants for people and links for robots, which connect them to the hive."
-	available_time = 20 MINUTES
-	recovery_time = 6 MINUTES
-	circuit_tech = alist(/decl/tech/biotech = 5)
-
-/decl/hivebot_system/wider_control
-	name = "Wider Control"
-	description = "The hive can have one more hivebot, and hivebots can pick the coordinator model."
+/decl/hivebot_system/integration
+	name = "Integration"
+	description = "The mainframe can make implants for people and links for robots, which connect them to the hive. The hive can have one more hivebot, and hivebots can pick the coordinator model."
 	available_time = 20 MINUTES
 	recovery_time = 8 MINUTES
-	circuit_tech = alist(/decl/tech/magnets = 5, /decl/tech/programming = 5)
-
-/decl/hivebot_system/defence
-	name = "Defence"
-	description = "Hivebots can pick the security model."
-	available_time = 25 MINUTES
-	recovery_time = 8 MINUTES
-	circuit_tech = alist(/decl/tech/combat = 5)
+	circuit_tech = alist(/decl/tech/biotech = 5, /decl/tech/magnets = 5, /decl/tech/programming = 5)
 
 /*
  * Recovering
@@ -138,7 +99,7 @@
 	update_call(elapsed)
 	purpose?.update(src, elapsed)
 	var/has_power = has_full_power()
-	if(has_power && has_system(/decl/hivebot_system/self_repair))
+	if(has_power && has_system(/decl/hivebot_system/self_maintenance))
 		repair_silicon(mainframe, elapsed)
 
 	update_recovery_power()
@@ -166,7 +127,7 @@
 	var/datum/component/hivebot_node/node = mainframe.get_component(/datum/component/hivebot_node)
 	node.demand = (isnotnull(recovering_system) && mainframe.is_awake()) ? HIVEBOT_RECOVERY_POWER : 0
 
-// Repairs something with Self-Repair, dents first and then burns.
+// Repairs something with Self-Maintenance, dents first and then burns.
 /datum/hivebot_hive/proc/repair_silicon(mob/living/silicon/target, elapsed, multiplier = 1)
 	var/amount = HIVEBOT_REPAIR_RATE * elapsed * multiplier
 	if(target.getBruteLoss())

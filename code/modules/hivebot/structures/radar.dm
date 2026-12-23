@@ -14,7 +14,7 @@
 	description = "Warns us when somebody moves nearby, even behind rock. We can keep our camera there to see through walls, with a blip on whoever's moving."
 
 	kit_cost = alist(/decl/material/steel = 20 MATERIAL_SHEETS, /decl/material/glass = 10 MATERIAL_SHEETS, /decl/material/silver = 2 MATERIAL_SHEETS)
-	required_system = /decl/hivebot_system/radar
+	required_system = /decl/hivebot_system/expansion
 
 /obj/machinery/hivebot/radar
 	name = "hivebot radar"

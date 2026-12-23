@@ -13,7 +13,7 @@
 
 	kit_cost = alist(/decl/material/steel = 30 MATERIAL_SHEETS, /decl/material/glass = 10 MATERIAL_SHEETS, /decl/material/gold = 5 MATERIAL_SHEETS)
 	unpack_time = 30 SECONDS
-	required_system = /decl/hivebot_system/warping
+	required_system = /decl/hivebot_system/expansion
 
 /obj/machinery/hivebot/warp_beacon
 	name = "hivebot warp beacon"

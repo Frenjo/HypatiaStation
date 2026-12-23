@@ -80,7 +80,7 @@
 /datum/hivebot_hive/proc/make_link()
 	RETURN_TYPE(/obj/item/robot_part/component/binary_communication_device/hivebot)
 
-	if(isnull(mainframe) || !has_system(/decl/hivebot_system/neural_links) || !use_materials(link_cost))
+	if(isnull(mainframe) || !has_system(/decl/hivebot_system/integration) || !use_materials(link_cost))
 		return null
 	return dispense(/obj/item/robot_part/component/binary_communication_device/hivebot, src, mainframe)
 
@@ -102,4 +102,4 @@
  */
 /mob/living/silicon/hivebot_mainframe/proc/add_link_ui_data(alist/data)
 	data["link_cost"] = get_cost_ui_data(hivebot_hive.link_cost)
-	data["link_available"] = hivebot_hive.has_system(/decl/hivebot_system/neural_links) && hivebot_hive.has_materials(hivebot_hive.link_cost)
+	data["link_available"] = hivebot_hive.has_system(/decl/hivebot_system/integration) && hivebot_hive.has_materials(hivebot_hive.link_cost)

@@ -20,7 +20,8 @@
 		/decl/hivebot_blueprint/warp_beacon,
 		/decl/hivebot_blueprint/array,
 		/decl/hivebot_blueprint/solar,
-		/decl/hivebot_blueprint/power_tap
+		/decl/hivebot_blueprint/power_tap,
+		/decl/hivebot_blueprint/transmitter
 	)
 
 /datum/hud/hivebot_mainframe/setup(ui_style, ui_colour, ui_alpha)

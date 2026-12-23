@@ -117,7 +117,7 @@
 /*
  * Security Hivebot Model
  *
- * Recovering Defence lets hivebots pick this.
+ * Recovering Site Security lets hivebots pick this.
  */
 /obj/item/robot_model/hivebot/security
 	name = "security hivebot model"
@@ -142,7 +142,7 @@
 /*
  * Janitor Hivebot Model
  *
- * Recovering Sanitation lets hivebots pick this.
+ * Recovering Self-Maintenance lets hivebots pick this.
  */
 /obj/item/robot_model/hivebot/janitor
 	name = "janitor hivebot model"
@@ -168,7 +168,7 @@
 /*
  * Coordinator Hivebot Model
  *
- * Recovering Wider Control lets hivebots pick this. See hivebot_coordinator.dm for how it helps others.
+ * Recovering Integration lets hivebots pick this. See hivebot_coordinator.dm for how it helps others.
  */
 /obj/item/robot_model/hivebot/coordinator
 	name = "coordinator hivebot model"
@@ -194,7 +194,7 @@
 /*
  * Strong Hivebot Model
  *
- * Recovering Fortification lets hivebots pick this. It's tough and slow, can carry a kit and barely hurts anybody.
+ * Recovering Site Security lets hivebots pick this. It's tough and slow, can carry a kit and barely hurts anybody.
  */
 /obj/item/robot_model/hivebot/strong
 	name = "strong hivebot model"

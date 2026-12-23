@@ -1708,6 +1708,7 @@
 #include "code\modules\hivebot\structures\relay.dm"
 #include "code\modules\hivebot\structures\silo.dm"
 #include "code\modules\hivebot\structures\solar.dm"
+#include "code\modules\hivebot\structures\transmitter.dm"
 #include "code\modules\hivebot\structures\warp_beacon.dm"
 #include "code\modules\holodeck\basketball.dm"
 #include "code\modules\holodeck\computer.dm"

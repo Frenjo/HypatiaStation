@@ -28,6 +28,7 @@
 	var/obj/item/cell/cell = null
 	var/cell_type = /obj/item/cell // The power cell that we're made with, or null if we don't use one.
 	var/datum/component/hivebot_node/power_node = null
+	var/node_type = /datum/component/hivebot_node/structure // The type of node that we connect to a powernet with.
 	var/power_use = 2 KILOWATTS // How many watts we use while we're running.
 
 /obj/machinery/hivebot/New()
@@ -51,7 +52,7 @@
 
 	if(isnotnull(cell_type))
 		cell = new cell_type(src)
-	power_node = add_component(/datum/component/hivebot_node/structure)
+	power_node = add_component(node_type)
 	update_demand()
 	power_node.connect()
 

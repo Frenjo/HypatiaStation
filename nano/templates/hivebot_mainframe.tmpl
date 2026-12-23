@@ -68,6 +68,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 				{{/for}}
 				<div class="exoRow"><div class="exoLabel fabMuted">Location</div><div class="exoValue">{{:structure.place}}</div></div>
 				{{if structure.power}}<div class="exoRow"><div class="exoLabel fabMuted">Using</div><div class="exoValue">{{:structure.power}}</div></div>{{/if}}
+				{{if structure.linked_to}}<div class="exoRow"><div class="exoLabel fabMuted">Linked To</div><div class="exoValue">{{:structure.linked_to}}</div></div>{{/if}}
 				<div class="hivebotCommands">
 					{{if structure.radar}}
 						{{if structure.viewed}}
@@ -178,7 +179,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 {{else tab == 'crew'}}
 	<div class="fabPanel hivebotPage">
 		<div class="hivebotCrew" data-scroll="crew">
-			<div class="hivebotSection {{:has_neural_links ? '' : 'hivebotDim'}}">
+			<div class="hivebotSection {{:has_integration ? '' : 'hivebotDim'}}">
 				<h3>Implants</h3>
 				{{for implants}}
 					<div class="exoRow hivebotImplant">
@@ -196,7 +197,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 				{{for implant_cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
 				<div class="fabButtons">{{:~link('Make Implant', 'plus', {'make_implant' : 1}, implant_available ? null : 'disabled')}}</div>
 			</div>
-			<div class="hivebotSection {{:has_neural_links ? '' : 'hivebotDim'}}">
+			<div class="hivebotSection {{:has_integration ? '' : 'hivebotDim'}}">
 				<h3>Hivebot Links</h3>
 				{{for link_cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
 				<div class="fabButtons">{{:~link('Make Link', 'plus', {'make_link' : 1}, link_available ? null : 'disabled')}}</div>
