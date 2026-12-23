@@ -127,6 +127,7 @@
 	// What it does when nobody's controlling it.
 	var/wander_chance = 0	// The percentage chance of it wandering a step each time it processes.
 	var/list/idle_emotes	// The emotes that it sometimes does.
+	var/is_playful = FALSE	// Whether it plays with loose items and takes anything that it's handed.
 
 // Handles creation of mob organs.
 /decl/species/proc/create_organs(mob/living/carbon/human/H)
@@ -230,6 +231,10 @@
 	return
 
 // Called when using the shredding behavior.
+// Called each time somebody conscious processes while nobody's controlling them.
+/decl/species/proc/handle_idle(mob/living/carbon/human/H)
+	H.idle_about(wander_chance, idle_emotes)
+
 /decl/species/proc/can_shred(mob/living/carbon/human/H)
 	if(H.a_intent != INTENT_HARM)
 		return FALSE

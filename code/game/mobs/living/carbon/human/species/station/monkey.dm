@@ -43,7 +43,7 @@
 		/decl/emote/scratch, /decl/emote/scretch, /decl/emote/sign,
 		/decl/emote/sniff, /decl/emote/stare, /decl/emote/sulk,
 		/decl/emote/sway, /decl/emote/tail, /decl/emote/monkey/paw,
-		/decl/emote/monkey/roar, /decl/emote/monkey/sit, /decl/emote/vocal/cough,
+		/decl/emote/monkey/roar, /decl/emote/monkey/sit, /decl/emote/vocal/cough, /decl/emote/vocal/cry,
 		/decl/emote/vocal/giggle, /decl/emote/vocal/laugh, /decl/emote/vocal/scream,
 		/decl/emote/vocal/sneeze, /decl/emote/vocal/snore, /decl/emote/vocal/yawn
 	)
@@ -58,6 +58,7 @@
 
 	wander_chance = 33
 	idle_emotes = list("scratch", "jump", "roll", "tail")
+	is_playful = TRUE
 
 /decl/species/monkey/farwa
 	name = "Farwa"

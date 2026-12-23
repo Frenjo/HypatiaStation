@@ -126,7 +126,8 @@
 	for(var/obj/item/grab/G in src)
 		G.process()
 
-	idle_about(species.wander_chance, species.idle_emotes)
+	if(isnull(client) && stat == CONSCIOUS)
+		species.handle_idle(src)
 
 /mob/living/carbon/human/handle_mutations_and_radiation()
 	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC)) //Robots don't suffer from mutations or radloss.

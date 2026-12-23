@@ -726,6 +726,7 @@
 #include "code\game\mobs\living\carbon\human\species\station\human.dm"
 #include "code\game\mobs\living\carbon\human\species\station\machine.dm"
 #include "code\game\mobs\living\carbon\human\species\station\monkey.dm"
+#include "code\game\mobs\living\carbon\human\species\station\monkey_behaviour.dm"
 #include "code\game\mobs\living\carbon\human\species\station\obsedai.dm"
 #include "code\game\mobs\living\carbon\human\species\station\plasmalin.dm"
 #include "code\game\mobs\living\carbon\human\species\station\skrell.dm"

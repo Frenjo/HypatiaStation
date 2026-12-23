@@ -209,7 +209,7 @@
 
 /mob/living/carbon/throw_item(atom/target)
 	throw_mode_off()
-	if(usr.stat || isnull(target))
+	if(stat || isnull(target))
 		return
 	if(target.type == /atom/movable/screen)
 		return
@@ -233,9 +233,9 @@
 			var/start_T_descriptor = "<font color='#6b5d00'>tile at [start_T.x], [start_T.y], [start_T.z] in area [GET_AREA(start_T)]</font>"
 			var/end_T_descriptor = "<font color='#6b4400'>tile at [end_T.x], [end_T.y], [end_T.z] in area [GET_AREA(end_T)]</font>"
 
-			M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been thrown by [usr.name] ([usr.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
-			usr.attack_log += "\[[time_stamp()]\] <font color='red'>Has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
-			msg_admin_attack("[usr.name] ([usr.ckey]) has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[usr.x];Y=[usr.y];Z=[usr.z]'>JMP</a>)")
+			M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been thrown by [name] ([ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
+			attack_log += "\[[time_stamp()]\] <font color='red'>Has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
+			msg_admin_attack("[name] ([ckey]) has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)")
 
 	if(isnull(item))
 		return // Grab processing has a chance of returning null.
@@ -244,12 +244,11 @@
 	u_equip(item)
 	update_icons()
 
-	if(iscarbon(usr)) //Check if a carbon mob is throwing. Modify/remove this line as required.
-		item.forceMove(loc)
-		client?.screen.Remove(item)
-		if(isitem(item))
-			var/obj/item/I = item
-			I.dropped(src) // let it know it's been dropped
+	item.forceMove(loc)
+	client?.screen.Remove(item)
+	if(isitem(item))
+		var/obj/item/I = item
+		I.dropped(src) // let it know it's been dropped
 
 	//actually throw it!
 	if(isnotnull(item))
