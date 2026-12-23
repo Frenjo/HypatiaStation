@@ -1,12 +1,9 @@
 //Primitive Overlays Indexes/////
-#define M_MASK_LAYER			1
+#define M_HEAD_LAYER			1
 #define M_BACK_LAYER			2
-#define M_HANDCUFF_LAYER		3
-#define M_L_HAND_LAYER			4
-#define M_R_HAND_LAYER			5
-#define TARGETED_LAYER			6
-#define M_FIRE_LAYER			7
-#define M_TOTAL_LAYERS			7
+#define TARGETED_LAYER			3
+#define M_FIRE_LAYER			4
+#define M_TOTAL_LAYERS			4
 /////////////////////////////////
 
 /mob/living/carbon/primitive
@@ -15,11 +12,9 @@
 
 /mob/living/carbon/primitive/regenerate_icons()
 	..()
-	update_inv_wear_mask(0)
+	update_inv_head(0)
 	update_inv_back(0)
 	update_inv_r_hand(0)
-	update_inv_l_hand(0)
-	update_inv_handcuffed(0)
 	update_fire(0)
 	update_icons()
 	//Hud Stuff
@@ -43,39 +38,24 @@
 		src.transform = M
 
 ////////
-/mob/living/carbon/primitive/update_inv_wear_mask(var/update_icons=1)
-	if(wear_mask && istype(wear_mask, /obj/item/clothing/mask))
-		overlays_standing[M_MASK_LAYER]	= image("icon" = 'icons/mob/monkey.dmi', "icon_state" = "[wear_mask.icon_state]")
+// Hats are drawn for people, so they get moved down onto our head.
+/mob/living/carbon/primitive/update_inv_head(update_icons = 1)
+	if(isnotnull(head))
+		var/image/standing = image(head.icon_override || 'icons/mob/on_mob/head.dmi', head.icon_state)
+		if(head.blood_DNA)
+			var/image/blood = image('icons/effects/decals/blood.dmi', "helmetblood")
+			blood.color = head.blood_color
+			standing.add_overlay(blood)
+		standing.pixel_y = -8
+		overlays_standing[M_HEAD_LAYER] = standing
 	else
-		overlays_standing[M_MASK_LAYER]	= null
+		overlays_standing[M_HEAD_LAYER] = null
 	if(update_icons)
 		update_icons()
 
-/mob/living/carbon/primitive/update_inv_r_hand(var/update_icons=1)
-	if(r_hand)
-		var/t_state = r_hand.item_state
-		if(!t_state)
-			t_state = r_hand.icon_state
-		overlays_standing[M_R_HAND_LAYER] = image("icon" = 'icons/mob/on_mob/items_righthand.dmi', "icon_state" = t_state)
-		r_hand.screen_loc = UI_RHAND
-		if(handcuffed)
-			drop_r_hand()
-	else
-		overlays_standing[M_R_HAND_LAYER] = null
-	if(update_icons)
-		update_icons()
-
-/mob/living/carbon/primitive/update_inv_l_hand(var/update_icons=1)
-	if(l_hand)
-		var/t_state = l_hand.item_state
-		if(!t_state)
-			t_state = l_hand.icon_state
-		overlays_standing[M_L_HAND_LAYER] = image("icon" = 'icons/mob/on_mob/items_lefthand.dmi', "icon_state" = t_state)
-		l_hand.screen_loc = UI_LHAND
-		if(handcuffed)
-			drop_l_hand()
-	else
-		overlays_standing[M_L_HAND_LAYER] = null
+// Whatever's in our mouth can't be seen from the outside.
+/mob/living/carbon/primitive/update_inv_r_hand(update_icons = 1)
+	r_hand?.screen_loc = UI_NYMPH_MOUTH
 	if(update_icons)
 		update_icons()
 
@@ -84,17 +64,6 @@
 		overlays_standing[M_BACK_LAYER]	= image("icon" = 'icons/mob/on_mob/back.dmi', "icon_state" = "[back.icon_state]")
 	else
 		overlays_standing[M_BACK_LAYER]	= null
-	if(update_icons)
-		update_icons()
-
-/mob/living/carbon/primitive/update_inv_handcuffed(var/update_icons=1)
-	if(handcuffed)
-		drop_r_hand()
-		drop_l_hand()
-		stop_pulling()
-		overlays_standing[M_HANDCUFF_LAYER]	= image("icon" = 'icons/mob/monkey.dmi', "icon_state" = "handcuff1")
-	else
-		overlays_standing[M_HANDCUFF_LAYER]	= null
 	if(update_icons)
 		update_icons()
 
@@ -122,12 +91,40 @@
 	if(update_icons)
 		update_icons()
 
+// Nymphs have their own sprites for lying down, so they don't get turned on their side.
+/mob/living/carbon/primitive/nymph/update_icons()
+	update_hud()
+	lying_prev = lying
+	cut_overlays()
+
+	if(stat == DEAD)
+		icon_state = "nymph_dead"
+	else if(lying)
+		icon_state = "nymph_sleeping"
+	else
+		icon_state = "nymph"
+		if(isnotnull(flower_colour))
+			add_overlay("flower_back")
+			var/mutable_appearance/petals = mutable_appearance(icon, "flower_fore")
+			petals.color = flower_colour
+			add_overlay(petals)
+
+	for(var/index in 1 to M_TOTAL_LAYERS)
+		var/image/worn = overlays_standing[index]
+		if(isnull(worn))
+			continue
+		if(icon_state == "nymph")
+			add_overlay(worn)
+			continue
+		var/mutable_appearance/lowered = new /mutable_appearance(worn) // They're flatter when they're lying down.
+		lowered.pixel_y -= 5
+		if(index == M_HEAD_LAYER && stat == DEAD) // Their head is off to one side.
+			lowered.pixel_x += 9
+		add_overlay(lowered)
+
 //Primitive Overlays Indexes/////
-#undef M_MASK_LAYER
+#undef M_HEAD_LAYER
 #undef M_BACK_LAYER
-#undef M_HANDCUFF_LAYER
-#undef M_L_HAND_LAYER
-#undef M_R_HAND_LAYER
 #undef TARGETED_LAYER
 #undef M_FIRE_LAYER
 #undef M_TOTAL_LAYERS

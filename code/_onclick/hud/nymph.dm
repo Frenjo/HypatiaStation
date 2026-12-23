@@ -10,13 +10,9 @@
 		/decl/hud_element/intent_button/harm,
 		/decl/hud_element/move_intent,
 		/decl/hud_element/drop,
-		/decl/hud_element/right_hand,
-		/decl/hud_element/left_hand,
-		/decl/hud_element/swap_hands/right,
-		/decl/hud_element/swap_hands/left,
+		/decl/hud_element/mouth,
 		/decl/hud_element/throw_icon,
 		/decl/hud_element/pull,
-		/decl/hud_element/internals,
 		/decl/hud_element/oxygen,
 		/decl/hud_element/toxin,
 		/decl/hud_element/fire,
@@ -30,6 +26,6 @@
 	)
 
 	gear = list(
-		"mask" =	list("loc" = UI_NYMPH_MASK,	"slot" = SLOT_ID_WEAR_MASK,	"state" = "equip",	"dir" = NORTH),
+		"head" =	list("loc" = UI_NYMPH_HEAD,	"slot" = SLOT_ID_HEAD,		"state" = "hair"),
 		"back" =	list("loc" = UI_BACK,		"slot" = SLOT_ID_BACK,		"state" = "equip",	"dir" = NORTHEAST)
 	)

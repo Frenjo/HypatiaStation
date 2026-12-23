@@ -54,7 +54,8 @@
 #define UI_INV3 "WEST+7:16, SOUTH:5"
 #define UI_BORG_STORE "WEST+8:16, SOUTH:5"
 // Nymph
-#define UI_NYMPH_MASK "WEST+4:14, SOUTH:5"
+#define UI_NYMPH_HEAD "WEST+4:14, SOUTH:5"
+#define UI_NYMPH_MOUTH "WEST+6:16, SOUTH:5"
 
 //Lower right, persistant menu
 #define UI_DROPBUTTON "11:22,1:5"

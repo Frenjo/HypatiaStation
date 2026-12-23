@@ -70,16 +70,7 @@
 /atom/proc/attack_paw(mob/user)
 	return
 
-/*
-	Monkey RestrainedClickOn() was apparently the
-	one and only use of all of the restrained click code
-	(except to stop you from doing things while handcuffed);
-	moving it here instead of various hand_p's has simplified
-	things considerably
-*/
-/mob/living/carbon/primitive/RestrainedClickOn(atom/A)
-	bite_while_restrained(A)
-
+// Monkeys can still bite people while they're handcuffed.
 /mob/living/carbon/proc/bite_while_restrained(atom/A)
 	if(a_intent != INTENT_HARM || !isliving(A) || !A.Adjacent(src))
 		return

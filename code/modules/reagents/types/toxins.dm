@@ -351,18 +351,21 @@
 					to_chat(C, SPAN_WARNING("Your mask protects you from the acid."))
 				return
 
-		if(ishuman(M))
-			var/mob/living/carbon/human/H = M
-			if(isnotnull(H.head))
-				if(prob(meltprob) && !HAS_OBJ_FLAGS(H.head, OBJ_FLAG_UNACIDABLE))
-					to_chat(H, SPAN_DANGER("Your headgear melts away but protects you from the acid!"))
-					qdel(H.head)
-					H.update_inv_head(0)
-					H.update_hair(0)
+			var/obj/item/headgear = C.get_item_by_slot(SLOT_ID_HEAD)
+			if(isnotnull(headgear))
+				if(prob(meltprob) && !HAS_OBJ_FLAGS(headgear, OBJ_FLAG_UNACIDABLE))
+					to_chat(C, SPAN_DANGER("Your headgear melts away but protects you from the acid!"))
+					qdel(headgear)
+					C.update_inv_head(0)
+					if(ishuman(C))
+						var/mob/living/carbon/human/H = C
+						H.update_hair(0)
 				else
-					to_chat(H, SPAN_WARNING("Your headgear protects you from the acid."))
+					to_chat(C, SPAN_WARNING("Your headgear protects you from the acid."))
 				return
 
+		if(ishuman(M))
+			var/mob/living/carbon/human/H = M
 			if(isnotnull(H.glasses)) //Doesn't protect you from the acid but can melt anyways!
 				if(prob(meltprob) && !HAS_OBJ_FLAGS(H.glasses, OBJ_FLAG_UNACIDABLE))
 					to_chat(H, SPAN_DANGER("Your glasses melt away!"))

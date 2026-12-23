@@ -41,6 +41,7 @@
 	//Since any item can now be a piece of clothing, this has to be put here so all items share it.
 	var/item_color = null
 	var/body_parts_covered = 0 //see setup.dm for appropriate bit flags
+	var/list/armor = null // How much this protects the body parts that it covers from each type of damage, if it does at all.
 
 	// An associative list of typepaths of things the item will spawn with and their quantities.
 	// If an entry isn't associative, the quantity is assumed to be one.
@@ -304,6 +305,10 @@
 	if(!M.can_use_slot(slot))
 		return FALSE
 
+	if(isprimitive(M) && slot == SLOT_ID_R_HAND)
+		var/mob/living/carbon/primitive/primitive = M
+		return isnull(primitive.r_hand) && primitive.fits_in_mouth(src)
+
 	if(iscarbon(M))
 		// START CARBON
 		var/mob/living/carbon/C = M
@@ -329,6 +334,11 @@
 					return FALSE
 				return TRUE
 		// END CARBON
+
+	if(isprimitive(M) && slot == SLOT_ID_HEAD)
+		var/mob/living/carbon/primitive/primitive = M
+		// They're too small to carry anybody else on their head.
+		return isnull(primitive.head) && (slot_flags & SLOT_HEAD) && !istype(src, /obj/item/holder)
 
 	if(ishuman(M))
 		//START HUMAN

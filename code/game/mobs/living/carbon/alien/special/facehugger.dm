@@ -111,7 +111,7 @@ var/const/MAX_ACTIVE_TIME = 400
 		Attach(hit_atom)
 
 /obj/item/clothing/mask/facehugger/proc/Attach(mob/M)
-	if((!iscorgi(M) && !iscarbon(M)) || isalien(M))
+	if((!iscorgi(M) && !iscarbon(M)) || isalien(M) || !M.can_use_slot(SLOT_ID_WEAR_MASK))
 		return
 	if(attached)
 		return
@@ -234,7 +234,7 @@ var/const/MAX_ACTIVE_TIME = 400
 	if(iscorgi(M))
 		return TRUE
 
-	if(!iscarbon(M) || isalien(M))
+	if(!iscarbon(M) || isalien(M) || !M.can_use_slot(SLOT_ID_WEAR_MASK))
 		return FALSE
 
 	var/mob/living/carbon/C = M

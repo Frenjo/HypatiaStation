@@ -9,6 +9,9 @@
 		to_chat(usr, SPAN_WARNING("I feel stupider, suddenly."))
 		return
 	var/obj/item/I
+	if(isprimitive(usr) && isnull(usr.r_hand))
+		to_chat(usr, SPAN_WARNING("You don't have anything in your mouth to give to [name]."))
+		return
 	if(!usr.hand && usr.r_hand == null)
 		to_chat(usr, SPAN_WARNING("You don't have anything in your right hand to give to [name]."))
 		return
@@ -39,6 +42,13 @@
 				if((usr.hand && usr.l_hand != I) || (!usr.hand && usr.r_hand != I))
 					to_chat(usr, SPAN_WARNING("You need to keep the item in your active hand."))
 					to_chat(src, SPAN_WARNING("[usr.name] seems to have given up on giving \the [I] to you."))
+					return
+				if(isprimitive(src)) // It goes in their mouth.
+					if(isnotnull(r_hand))
+						to_chat(usr, SPAN_WARNING("[src]'s mouth is full."))
+						to_chat(src, SPAN_WARNING("Your mouth is full."))
+					else
+						take_from(usr, I)
 					return
 				if(src.r_hand != null && src.l_hand != null)
 					to_chat(usr, SPAN_WARNING("Their hands are full."))

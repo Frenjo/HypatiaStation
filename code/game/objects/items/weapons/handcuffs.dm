@@ -20,6 +20,9 @@
 	if(!istype(C))
 		to_chat(user, SPAN_WARNING("You aren't sure how you could handcuff \the [C]..."))
 		return
+	if(!C.can_use_slot(SLOT_ID_HANDCUFFED))
+		to_chat(user, SPAN_WARNING("\The [C] doesn't have any hands to cuff!"))
+		return
 
 	if(usr.fumbles())
 		to_chat(user, SPAN_WARNING("Uh ... how do those things work?!"))
@@ -152,6 +155,9 @@ var/last_chew = 0
 /obj/item/handcuffs/robot/attack(mob/living/carbon/target, mob/user)
 	if(!istype(target))
 		to_chat(user, SPAN_WARNING("You aren't sure how you could handcuff \the [target]..."))
+		return
+	if(!target.can_use_slot(SLOT_ID_HANDCUFFED))
+		to_chat(user, SPAN_WARNING("\The [target] doesn't have any hands to cuff!"))
 		return
 
 	if(isrobot(user))

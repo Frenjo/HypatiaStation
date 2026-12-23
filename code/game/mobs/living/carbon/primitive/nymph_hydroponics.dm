@@ -9,12 +9,9 @@
 		return
 	return ..()
 
-/mob/living/carbon/primitive/nymph/proc/can_tend_trays()
-	return !restrained() && !istype(wear_mask, /obj/item/clothing/mask/muzzle)
-
 // Does the first thing that the tray needs, and returns FALSE if we didn't do anything.
 /mob/living/carbon/primitive/nymph/proc/tend_tray(obj/machinery/hydroponics/tray)
-	if(!can_tend_trays() || tray.harvest) // Harvesting works the same as it does for anybody else.
+	if(tray.harvest) // Harvesting works the same as it does for anybody else.
 		return FALSE
 
 	if(tray.dead)

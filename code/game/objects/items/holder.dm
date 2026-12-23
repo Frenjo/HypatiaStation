@@ -84,6 +84,9 @@
 	name = "diona nymph"
 	desc = "It's a tiny plant critter."
 	icon_state = "nymph"
+	// Nymphs soak up radiation, so wearing one on your head works as well as a radiation hood.
+	body_parts_covered = HEAD
+	armor = list(melee = 0, bullet = 0, laser = 0, energy = 0, bomb = 0, bio = 60, rad = 100)
 	origin_tech = alist(/decl/tech/magnets = 3, /decl/tech/biotech = 5)
 
 /obj/item/holder/drone

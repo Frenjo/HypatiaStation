@@ -90,9 +90,6 @@
 
 // Eats all of the weeds and pests in a tray next to us, and returns TRUE if there were any.
 /mob/living/carbon/primitive/nymph/proc/eat_nearby_weeds()
-	if(!can_tend_trays())
-		return FALSE
-
 	for(var/obj/machinery/hydroponics/tray in range(1, src))
 		if(tray.weedlevel + tray.pestlevel < NYMPH_MIN_WEEDS || !Adjacent(tray))
 			continue

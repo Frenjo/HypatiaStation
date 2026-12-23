@@ -1,17 +1,115 @@
+/mob/living/carbon/primitive/show_inv(mob/user)
+	user.set_machine(src)
+	var/dat = {"
+	<B><HR><FONT size=3>[name]</FONT></B>
+	<BR><HR>
+	<BR><B>Head:</B> <A href='byond://?src=\ref[src];item=head'>[(head ? head : "Nothing")]</A>
+	<BR><B>Mouth:</B> <A href='byond://?src=\ref[src];item=mouth'>[(r_hand ? r_hand : "Nothing")]</A>
+	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[(back ? back : "Nothing")]</A>
+	<BR><A href='byond://?src=\ref[user];refresh=1'>Refresh</A>
+	<BR>"}
+	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
+	onclose(user, "mob[name]")
+
+/mob/living/carbon/primitive/get_item_by_slot(slot)
+	return slot == SLOT_ID_HEAD ? head : ..()
+
+// Primitives don't have a face that would fit a mask or any hands, so they hold things in their mouth instead.
+// It uses the right hand's slot, which means that everything else can still treat it as their active hand.
+/mob/living/carbon/primitive/can_use_slot(slot)
+	switch(slot)
+		if(SLOT_ID_HEAD, SLOT_ID_BACK, SLOT_ID_R_HAND, SLOT_ID_IN_BACKPACK)
+			return TRUE
+	return FALSE
+
+/mob/living/carbon/primitive/u_equip(obj/item/W)
+	if(W == head)
+		head = null
+		update_inv_head(0)
+	else
+		..()
+
+/mob/living/carbon/primitive/swap_hand()
+	return
+
+/mob/living/carbon/primitive/put_in_l_hand(obj/item/W)
+	return FALSE
+
+/mob/living/carbon/primitive/put_in_r_hand(obj/item/W)
+	if(istype(W) && isnull(r_hand) && !fits_in_mouth(W))
+		to_chat(src, SPAN_WARNING("\The [W] won't fit in your mouth!"))
+		if(W.loc == src) // They were wearing it, so it slips off them instead.
+			drop_from_inventory(W)
+		return FALSE
+
+	. = ..()
+	if(.)
+		swallow_held_item()
+
+// Returns TRUE if the item is small enough to be held in our mouth.
+/mob/living/carbon/primitive/proc/fits_in_mouth(obj/item/W)
+	return W.w_class <= WEIGHT_CLASS_SMALL
+
+// Eats or drinks whatever just got put in our mouth, if that's possible.
+/mob/living/carbon/primitive/proc/swallow_held_item()
+	set waitfor = FALSE
+
+	var/obj/item/reagent_holder/meal = r_hand
+	if(!istype(meal))
+		return
+	sleep(0) // Lets whatever gave us this finish with it first.
+	if(meal != r_hand || GC_DESTROYED(meal) || stat != CONSCIOUS)
+		return
+
+	// Food and pills get swallowed whole.
+	var/obj/item/reagent_holder/food/snacks/snack = meal
+	if(istype(snack) || istype(meal, /obj/item/reagent_holder/pill))
+		visible_message(
+			SPAN_NOTICE("\The [src] swallows \the [meal] whole."),
+			SPAN_NOTICE("You swallow \the [meal] whole.")
+		)
+		playsound(src, 'sound/items/eatfood.ogg', rand(10, 50), 1)
+		meal.reagents?.trans_to_ingest(src, meal.reagents.total_volume)
+
+		// Anything that can't be eaten gets spat back out.
+		if(istype(snack))
+			if(ispath(snack.trash, /obj/item))
+				new snack.trash(GET_TURF(src))
+			else if(isitem(snack.trash))
+				var/obj/item/trash = snack.trash
+				trash.forceMove(GET_TURF(src))
+
+		drop_from_inventory(meal)
+		qdel(meal)
+		return
+
+	// Drinks and beakers only get emptied, if they're open.
+	if(!istype(meal, /obj/item/reagent_holder/food) && !istype(meal, /obj/item/reagent_holder/glass))
+		return
+	if(!meal.is_open_container() || !meal.reagents?.total_volume)
+		return
+	visible_message(
+		SPAN_NOTICE("\The [src] drains \the [meal]."),
+		SPAN_NOTICE("You drain \the [meal].")
+	)
+	playsound(src, 'sound/items/drink.ogg', rand(10, 50), 1)
+	meal.reagents.trans_to_ingest(src, meal.reagents.total_volume)
+
+/mob/living/carbon/primitive/abiotic(full_body = FALSE)
+	if(full_body && isnotnull(head))
+		return TRUE
+	return ..()
+
 /obj/effect/equip_e/primitive/process()
 	if (item)
 		item.add_fingerprint(source)
 	if (!( item ))
 		switch(place)
 			if("head")
-				if (!( target.wear_mask ))
+				if (!( target.head ))
 					qdel(src)
 					return
-			if("l_hand")
-				if (!( target.l_hand ))
-					qdel(src)
-					return
-			if("r_hand")
+			if("mouth")
 				if (!( target.r_hand ))
 					qdel(src)
 					return
@@ -21,10 +119,6 @@
 					return
 			if("handcuff")
 				if (!( target.handcuffed ))
-					qdel(src)
-					return
-			if("internal")
-				if ((!( (istype(target.wear_mask, /obj/item/clothing/mask) && istype(target.back, /obj/item/tank) && !( target.internal )) ) && !( target.internal )))
 					qdel(src)
 					return
 
@@ -38,26 +132,17 @@
 	else
 		var/message = null
 		switch(place)
-			if("mask")
-				if(istype(target.wear_mask, /obj/item/clothing) && !target.wear_mask.can_remove)
-					message = SPAN_DANGER("[source] fails to take off \a [target.wear_mask] from [target]'s body!")
+			if("head")
+				if(istype(target.head, /obj/item/clothing) && !target.head.can_remove)
+					message = SPAN_DANGER("[source] fails to take off \a [target.head] from [target]'s head!")
 				else
-					message = SPAN_DANGER("[source] is trying to take off \a [target.wear_mask] from [target]'s head!")
-			if("l_hand")
-				message = SPAN_DANGER("[source] is trying to take off \a [target.l_hand] from [target]'s left hand!")
-			if("r_hand")
-				message = SPAN_DANGER("[source] is trying to take off \a [target.r_hand] from [target]'s right hand!")
+					message = SPAN_DANGER("[source] is trying to take off \a [target.head] from [target]'s head!")
+			if("mouth")
+				message = SPAN_DANGER("[source] is trying to take \a [target.r_hand] out of [target]'s mouth!")
 			if("back")
 				message = SPAN_DANGER("[source] is trying to take off \a [target.back] from [target]'s back!")
 			if("handcuff")
 				message = SPAN_DANGER("[source] is trying to unhandcuff [target]!")
-			if("internal")
-				if (target.internal)
-					message = SPAN_DANGER("[source] is trying to remove [target]'s internals!")
-				else
-					message = SPAN_DANGER("[source] is trying to set on [target]'s internals.")
-			if("pockets")
-				message = SPAN_DANGER("[source] is trying to empty [target]'s pockets!")
 			else
 		target.visible_message(message)
 	spawn(30)
@@ -71,11 +156,11 @@
 	if(item && source.get_active_hand() != item)	return
 	if ((source.restrained() || source.stat))	return
 	switch(place)
-		if("mask")
-			if (target.wear_mask)
-				if(istype(target.wear_mask, /obj/item/clothing) && !target.wear_mask.can_remove)
+		if("head")
+			if (target.head)
+				if(istype(target.head, /obj/item/clothing) && !target.head.can_remove)
 					return
-				var/obj/item/W = target.wear_mask
+				var/obj/item/W = target.head
 				target.u_equip(W)
 				if (target.client)
 					target.client.screen -= W
@@ -85,31 +170,11 @@
 					W.reset_plane_and_layer()
 				W.add_fingerprint(source)
 			else
-				if (istype(item, /obj/item/clothing/mask))
+				if(item?.mob_can_equip(target, SLOT_ID_HEAD, TRUE))
 					source.drop_item()
 					loc = target
-					item.layer_to_hud()
-					target.wear_mask = item
-					item.forceMove(target)
-		if("l_hand")
-			if (target.l_hand)
-				var/obj/item/W = target.l_hand
-				target.u_equip(W)
-				if (target.client)
-					target.client.screen -= W
-				if (W)
-					W.forceMove(target.loc)
-					W.reset_plane_and_layer()
-					W.dropped(target)
-				W.add_fingerprint(source)
-			else
-				if(isitem(item))
-					source.drop_item()
-					loc = target
-					target.l_hand = item
-					item.dropped(source)
-					item.equipped(target, target.l_hand)
-		if("r_hand")
+					target.equip_to_slot(item, SLOT_ID_HEAD)
+		if("mouth")
 			if (target.r_hand)
 				var/obj/item/W = target.r_hand
 				target.u_equip(W)
@@ -121,12 +186,12 @@
 					W.dropped(target)
 				W.add_fingerprint(source)
 			else
-				if(isitem(item))
+				if(item?.mob_can_equip(target, SLOT_ID_R_HAND, TRUE))
 					source.drop_item()
 					loc = target
-					target.r_hand = item
-					item.dropped(source)
-					item.equipped(target, target.r_hand)
+					target.equip_to_slot(item, SLOT_ID_R_HAND)
+				else if(isnotnull(item))
+					to_chat(source, SPAN_WARNING("\The [item] won't fit in [target]'s mouth!"))
 		if("back")
 			if (target.back)
 				var/obj/item/W = target.back
@@ -157,24 +222,10 @@
 					W.reset_plane_and_layer()
 				W.add_fingerprint(source)
 			else
-				if (istype(item, /obj/item/handcuffs))
+				if(istype(item, /obj/item/handcuffs) && target.can_use_slot(SLOT_ID_HANDCUFFED))
 					source.drop_item()
 					target.handcuffed = item
 					item.forceMove(target)
-		if("internal")
-			if (target.internal)
-				target.internal.add_fingerprint(source)
-				target.internal = null
-			else
-				if (target.internal)
-					target.internal = null
-				if (!( istype(target.wear_mask, /obj/item/clothing/mask) ))
-					return
-				else
-					if (istype(target.back, /obj/item/tank))
-						target.internal = target.back
-						target.internal.add_fingerprint(source)
-						target.visible_message("[target] is now running on internals.")
 		else
 	source.regenerate_icons()
 	target.regenerate_icons()
@@ -197,25 +248,15 @@
 			src.back = W
 			W.equipped(src, slot)
 			update_inv_back(redraw_mob)
-		if(SLOT_ID_WEAR_MASK)
-			src.wear_mask = W
+		if(SLOT_ID_HEAD)
+			src.head = W
 			W.equipped(src, slot)
-			update_inv_wear_mask(redraw_mob)
-		if(SLOT_ID_HANDCUFFED)
-			src.handcuffed = W
-			update_inv_handcuffed(redraw_mob)
-		if(SLOT_ID_LEGCUFFED)
-			src.legcuffed = W
-			W.equipped(src, slot)
-			update_inv_legcuffed(redraw_mob)
-		if(SLOT_ID_L_HAND)
-			src.l_hand = W
-			W.equipped(src, slot)
-			update_inv_l_hand(redraw_mob)
+			update_inv_head(redraw_mob)
 		if(SLOT_ID_R_HAND)
 			src.r_hand = W
 			W.equipped(src, slot)
 			update_inv_r_hand(redraw_mob)
+			swallow_held_item()
 		if(SLOT_ID_IN_BACKPACK)
 			W.forceMove(back)
 			W.layer_to_hud()

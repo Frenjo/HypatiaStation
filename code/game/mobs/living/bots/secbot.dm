@@ -180,7 +180,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 /mob/living/bot/secbot/UnarmedAttack(atom/to_attack)
 	if(iscarbon(to_attack))
 		var/mob/living/carbon/to_cuff = to_attack
-		if(to_cuff.stunned && !to_cuff.handcuffed)
+		if(to_cuff.stunned && !to_cuff.handcuffed && to_cuff.can_use_slot(SLOT_ID_HANDCUFFED))
 			visible_message(SPAN_DANGER("[to_attack] is being handcuffed by [src]!"), SPAN_NOTICE("You begin handcuffing [to_attack]..."))
 			if(!do_after(src, 6 SECONDS, to_attack))
 				return
@@ -275,7 +275,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 				mode = SECBOT_HUNT
 				return
 
-			if(iscarbon(target))
+			if(iscarbon(target) && target.can_use_slot(SLOT_ID_HANDCUFFED)) // Anything without hands is just left stunned.
 				var/mob/living/carbon/C = target
 				if(!C.handcuffed && !arrest_type)
 					playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)

@@ -15,6 +15,7 @@
 	mob_swap_flags = MONKEY|SLIME|SIMPLE_ANIMAL
 	mob_push_flags = MONKEY|SLIME|SIMPLE_ANIMAL|ALIEN
 
+	var/obj/item/clothing/head/head = null	// The hat that it's wearing.
 	var/obj/item/card/id/id_store = null	// Fix for station bounced radios -- Skie
 	var/greaterform								// The species that this turns into when humanised.
 	var/original_name = null					// The name of the person that this used to be, or null if it's never been one.
@@ -124,7 +125,7 @@
 	if(M.a_intent == INTENT_HELP)
 		help_shake_act(M)
 	else
-		if(M.a_intent == INTENT_HARM && !istype(wear_mask, /obj/item/clothing/mask/muzzle))
+		if(M.a_intent == INTENT_HARM && !istype(M.wear_mask, /obj/item/clothing/mask/muzzle))
 			if ((prob(75) && health > 0))
 				playsound(loc, 'sound/weapons/melee/bite.ogg', 50, 1, -1)
 				visible_message(SPAN_DANGER("[M] bites [src]!")) // "bites" sounds much better than "has bit" or "has bitten"
@@ -281,13 +282,6 @@
 				stat("Genetic Damage Time", mind.changeling.geneticdamage)
 	return
 
-/mob/living/carbon/primitive/verb/removeinternal()
-	set category = PANEL_IC
-	set name = "Remove Internals"
-
-	internal = null
-	return
-
 /mob/living/carbon/primitive/var/temperature_resistance = T0C + 75
 
 /mob/living/carbon/primitive/emp_act(severity)
@@ -346,10 +340,15 @@
 	..(message, speaking, verbage, alt_name, italics, message_range, used_radios)
 
 /mob/living/carbon/primitive/clothing_stops_disease(body_part)
-	if(body_part != HEAD || !istype(wear_mask, /obj/item/clothing))
+	if(body_part != HEAD || !istype(head, /obj/item/clothing))
 		return FALSE
-	var/obj/item/clothing/mask = wear_mask
-	return !prob((mask.permeability_coefficient * 100) - 1)
+	return !prob((head.permeability_coefficient * 100) - 1)
+
+/mob/living/carbon/primitive/are_eyes_covered()
+	return ..() || isnotnull(head) && HAS_ITEM_FLAGS(head, ITEM_FLAG_COVERS_EYES)
+
+/mob/living/carbon/primitive/is_mouth_covered()
+	return ..() || isnotnull(head) && HAS_ITEM_FLAGS(head, ITEM_FLAG_COVERS_MOUTH)
 
 /mob/living/carbon/primitive/burn_skin(burn_amount)
 	if(MUTATION_COLD_RESISTANCE in mutations)

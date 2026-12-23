@@ -298,23 +298,6 @@
 	else
 		..()
 
-/mob/living/carbon/show_inv(mob/living/carbon/user)
-	user.set_machine(src)
-	var/dat = {"
-	<B><HR><FONT size=3>[name]</FONT></B>
-	<BR><HR>
-	<BR><B>Head(Mask):</B> <A href='byond://?src=\ref[src];item=mask'>[(wear_mask ? wear_mask : "Nothing")]</A>
-	<BR><B>Left Hand:</B> <A href='byond://?src=\ref[src];item=l_hand'>[(l_hand ? l_hand  : "Nothing")]</A>
-	<BR><B>Right Hand:</B> <A href='byond://?src=\ref[src];item=r_hand'>[(r_hand ? r_hand : "Nothing")]</A>
-	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[(back ? back : "Nothing")]</A> [(istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !internal) ? " <A href='byond://?src=\ref[src];item=internal'>Set Internal</A>" : ""]
-	<BR>[handcuffed ? "<A href='byond://?src=\ref[src];item=handcuff'>Handcuffed</A>" : "<A href='byond://?src=\ref[src];item=handcuff'>Not Handcuffed</A>"]
-	<BR>[internal ? "<A href='byond://?src=\ref[src];item=internal'>Remove Internal</A>" : ""]
-	<BR><A href='byond://?src=\ref[src];item=pockets'>Empty Pockets</A>
-	<BR><A href='byond://?src=\ref[user];refresh=1'>Refresh</A>
-	<BR>"}
-	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
-	onclose(user, "mob[name]")
-
 // Wanders around and does the odd emote if there's nobody controlling us.
 // The emotes are a list of /decl/emote typepaths.
 /mob/living/carbon/proc/idle_about(wander_chance, list/idle_emotes)

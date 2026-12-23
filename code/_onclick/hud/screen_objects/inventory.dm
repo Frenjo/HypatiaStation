@@ -42,6 +42,15 @@
 	screen_loc = UI_LHAND
 	slot_id = SLOT_ID_L_HAND
 
+/atom/movable/screen/inventory/mouth
+	name = "mouth"
+	icon_state = "mouth"
+	screen_loc = UI_NYMPH_MOUTH
+	slot_id = SLOT_ID_R_HAND
+
+/atom/movable/screen/inventory/mouth/Click()
+	return TRUE // There's nothing to swap to.
+
 // The little button in the bottom left corner which hides the pop-up inventory slots.
 /atom/movable/screen/inventory_toggle
 	name = "inventory toggle"

@@ -7,7 +7,8 @@
 	name = "diona nymph"
 	voice_name = "diona nymph"
 	speak_emote = list("chirrups")
-	icon_state = "nymph1"
+	icon = 'icons/mob/nymph.dmi'
+	icon_state = "nymph"
 
 	death_message = "lets out a faint chimper as it collapses and stops moving..."
 
@@ -17,6 +18,7 @@
 	var/list/donors = list()
 	var/ready_evolve = 0
 	var/glow_strength = 0	// How strongly it's glowing from radiation, or zero if it isn't.
+	var/flower_colour		// The colour of the flower growing between its antennae, or null if it doesn't have one.
 
 /mob/living/carbon/primitive/nymph/attack_hand(mob/living/carbon/human/M)
 	if(M.a_intent == INTENT_HELP && istype(M.species, /decl/species/diona))
@@ -35,9 +37,16 @@
 	add_language(/decl/language/diona)
 	add_component(/datum/component/scoopable, /obj/item/holder/diona)
 	src.verbs += /mob/living/carbon/primitive/nymph/proc/merge
+	if(prob(15))
+		flower_colour = pick("#FF0000", "#FF7F00", "#FFFF00", "#00FF00", "#0000FF", "#4B0082", "#8F00FF")
+		update_icons()
 
 /mob/living/carbon/primitive/nymph/get_emote_paths()
 	return ..() + list(/decl/emote/monkey/chirp)
+
+/mob/living/carbon/primitive/nymph/death(gibbed)
+	. = ..()
+	update_icons() // They might've already been lying down.
 
 /mob/living/carbon/primitive/nymph/Life()
 	. = ..()
