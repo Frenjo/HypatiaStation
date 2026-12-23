@@ -40,7 +40,7 @@
 	var/alist/data = get_ui_data()
 	ui = global.PCnanoui.try_update_ui(user, src, ui_key, ui, data)
 	if(isnull(ui))
-		var/title = name == initial(name) ? "Hivebot Mainframe" : "Hivebot Mainframe \"[name]\""
+		var/title = name == initial(name) ? "HIVEBot Mainframe" : "HIVEBot Mainframe \"[name]\""
 		ui = new /datum/nanoui(user, src, ui_key, "hivebot_mainframe.tmpl", title, 910, 660)
 		ui.add_stylesheet("fabrication.css")
 		ui.add_stylesheet("exosuit.css")

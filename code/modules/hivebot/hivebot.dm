@@ -98,7 +98,7 @@
 	playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
 
 /mob/living/silicon/robot/hivebot/updatename()
-	real_name = has_ai_inside() ? "[shell_controller.real_name] Hivebot-[ident]" : (custom_name || "Hivebot-[ident]")
+	real_name = has_ai_inside() ? "[shell_controller.real_name] HIVEBot-[ident]" : (custom_name || "HIVEBot-[ident]")
 	name = real_name
 
 // Only empty hivebots are missing their tools, which is how you can tell that nobody's using one.

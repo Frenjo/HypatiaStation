@@ -142,7 +142,7 @@
  */
 /obj/item/hivebot_circuit
 	name = "hivebot circuit"
-	desc = "A crude circuit board, without any manufacturer's markings."
+	desc = "A crude circuit board. There's a small marking in one corner that says \"HIVEBot\"."
 	icon = 'icons/obj/items/module.dmi'
 	icon_state = "id_mod"
 	item_state = "electronic"
