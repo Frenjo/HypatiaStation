@@ -16,6 +16,7 @@
 
 	var/list/donors = list()
 	var/ready_evolve = 0
+	var/glow_strength = 0	// How strongly it's glowing from radiation, or zero if it isn't.
 
 /mob/living/carbon/primitive/nymph/attack_hand(mob/living/carbon/human/M)
 	if(M.a_intent == INTENT_HELP && istype(M.species, /decl/species/diona))
@@ -37,6 +38,34 @@
 
 /mob/living/carbon/primitive/nymph/get_emote_paths()
 	return ..() + list(/decl/emote/monkey/chirp)
+
+/mob/living/carbon/primitive/nymph/Life()
+	. = ..()
+	update_glow()
+
+// Nymphs glow green when they've absorbed a lot of radiation.
+// This is too dim for them to feed on their own light.
+/mob/living/carbon/primitive/nymph/proc/update_glow()
+	if(isnull(loc))
+		return
+
+	if(on_fire) // Fire gives off its own light.
+		if(glow_strength)
+			glow_strength = 0
+			set_light(3, initial(light_power), COLOR_WHITE)
+		return
+
+	var/new_strength = 0
+	if(stat != DEAD && radiation > 20)
+		new_strength = clamp(round(radiation / 200, 0.1), 0.5, 1)
+	if(new_strength == glow_strength)
+		return
+
+	glow_strength = new_strength
+	if(glow_strength)
+		set_light(5 * glow_strength, glow_strength, "#55FF55")
+	else
+		set_light(0, initial(light_power), COLOR_WHITE)
 
 // Nymphs gain nutrition and heal from radiation instead of being hurt by it.
 /mob/living/carbon/primitive/nymph/handle_radiation()
@@ -61,6 +90,7 @@
 		nutrition = 500
 	if(light_amount > 2) //if there's enough light, heal
 		adjustBruteLoss(-1)
+		adjustFireLoss(-1)
 		adjustToxLoss(-1)
 		adjustOxyLoss(-1)
 

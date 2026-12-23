@@ -22,7 +22,7 @@
 		idle_goal = null
 		return ..()
 
-	if(getBruteLoss() || getToxLoss() || getOxyLoss() || nutrition < NYMPH_HUNGRY)
+	if(getBruteLoss() || getFireLoss() || getToxLoss() || getOxyLoss() || nutrition < NYMPH_HUNGRY)
 		is_feeding = TRUE
 	else if(nutrition >= NYMPH_FULL)
 		is_feeding = FALSE
@@ -90,19 +90,14 @@
 
 // Eats all of the weeds and pests in a tray next to us, and returns TRUE if there were any.
 /mob/living/carbon/primitive/nymph/proc/eat_nearby_weeds()
-	if(restrained() || istype(wear_mask, /obj/item/clothing/mask/muzzle))
+	if(!can_tend_trays())
 		return FALSE
 
 	for(var/obj/machinery/hydroponics/tray in range(1, src))
-		var/amount = tray.weedlevel + tray.pestlevel
-		if(amount < NYMPH_MIN_WEEDS || !Adjacent(tray))
+		if(tray.weedlevel + tray.pestlevel < NYMPH_MIN_WEEDS || !Adjacent(tray))
 			continue
-		tray.weedlevel = 0
-		tray.pestlevel = 0
-		tray.updateicon()
-		nutrition = min(nutrition + amount * 5, 500)
+		eat_tray_weeds(tray)
 		idle_goal = null
-		visible_message(SPAN_NOTICE("\The [src] roots through \the [tray], ripping out weeds and pests and eating them noisily."))
 		return TRUE
 	return FALSE
 
