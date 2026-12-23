@@ -1185,6 +1185,9 @@
 /mob/living/carbon/human/is_lesser_form()
 	return isnotnull(species?.greater_form)
 
+/mob/living/carbon/human/is_person()
+	return !is_lesser_form()
+
 /mob/living/carbon/human/get_virus_species()
 	return is_lesser_form() ? (original_species || species.greater_form) : species.type
 

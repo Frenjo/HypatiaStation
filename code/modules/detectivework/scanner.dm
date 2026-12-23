@@ -30,7 +30,7 @@
 	return TRUE
 
 /obj/item/detective_scanner/attack(mob/living/carbon/human/M, mob/user)
-	if(!ishuman(M))
+	if(!M.is_person())
 		to_chat(user, SPAN_WARNING("[M] is not human and cannot have fingerprints."))
 		flick("forensic0", src)
 		return FALSE

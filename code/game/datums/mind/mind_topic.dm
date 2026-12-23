@@ -52,7 +52,7 @@
 
 				var/list/possible_targets = list("Free objective")
 				for_no_type_check(var/datum/mind/possible_target, global.PCticker.minds)
-					if((possible_target != src) && ishuman(possible_target.current))
+					if((possible_target != src) && possible_target.current?.is_person())
 						possible_targets.Add(possible_target.current)
 
 				var/mob/def_target = null
@@ -164,7 +164,7 @@
 		objective.completed = !objective.completed
 
 	else if(topic.has("implant"))
-		if(!ishuman(current))
+		if(!current?.is_person())
 			return FALSE
 		var/mob/living/carbon/human/H = current
 		BITSET(H.hud_updateflag, IMPLOYAL_HUD)	// Updates that players HUD images so secHUD's pick up they are implanted or not.
@@ -264,7 +264,7 @@
 					if(isnotnull(crystals))
 						suplink?.uses = crystals
 			if("uplink")
-				if(!ishuman(current) || isnull(get_uplink_role()))
+				if(!current?.is_person() || isnull(get_uplink_role()))
 					return FALSE
 				var/mob/living/carbon/human/agent = current
 				take_uplink()

@@ -11,7 +11,7 @@
 /decl/blood_rune/sacrifice/invoke(mob/living/user, obj/effect/rune/blood/source)
 	var/list/mob/living/victims = list()
 	for(var/mob/living/carbon/human/V in source.loc)	//Checks for non-cultist humans to sacrifice
-		if(!iscultist(V))
+		if(!V.is_lesser_form() && !iscultist(V))
 			victims += V
 	for(var/obj/item/I in source.loc)	//Checks for MMIs/brains/Intellicards
 		if(istype(I, /obj/item/brain))
@@ -54,7 +54,9 @@
 		else
 			H.gib()
 
-	for(var/mob/living/carbon/primitive/M in source.loc)
+	for(var/mob/living/carbon/M in source.loc)
+		if(!M.is_lesser_form())
+			continue
 		if(cultist_role.is_sacrifice_target(M.mind))
 			if(!enough_cultists)
 				to_chat(user, SPAN_WARNING("Your target's earthly bonds are too strong. You need more cultists to succeed in this ritual."))

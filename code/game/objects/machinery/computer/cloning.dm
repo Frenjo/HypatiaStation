@@ -336,7 +336,7 @@
 	return
 
 /obj/machinery/computer/cloning/proc/scan_mob(mob/living/carbon/human/subject)
-	if(isnull(subject) || !ishuman(subject) || !subject.has_usable_dna())
+	if(isnull(subject) || !subject.is_person() || !subject.has_usable_dna())
 		scantemp = "Error: Unable to locate valid genetic data."
 		return
 	if(!subject.has_brain())

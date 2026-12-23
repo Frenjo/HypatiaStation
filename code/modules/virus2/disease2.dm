@@ -197,6 +197,8 @@ var/global/list/virusDB = list()
 	var/list/candidates = list()	//list of candidate keys
 
 	for(var/mob/living/carbon/human/G in GLOBL.player_list)
+		if(G.is_lesser_form())
+			continue
 		if(G.client && G.stat != DEAD)
 			candidates += G
 
@@ -211,6 +213,8 @@ var/global/list/virusDB = list()
 	var/list/candidates = list()	//list of candidate keys
 
 	for(var/mob/living/carbon/human/G in GLOBL.player_list)
+		if(G.is_lesser_form())
+			continue
 		if(G.client && G.stat != DEAD)
 			candidates += G
 	if(!length(candidates))

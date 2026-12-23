@@ -118,7 +118,7 @@
 	set src in oview(1)
 
 	//check that usr can climb in
-	if(usr.stat || !ishuman(usr))
+	if(usr.stat || !usr.is_person())
 		return
 
 	if(!usr.Adjacent(src))

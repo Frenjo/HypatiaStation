@@ -550,6 +550,8 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 		return
 		//If there was living cultists, it picks one to follow.
 	for(var/mob/living/carbon/human/food in GLOBL.living_mob_list)
+		if(food.is_lesser_form())
+			continue
 		if(food.stat)
 			continue
 		if(GET_TURF_Z(food) != src.z)

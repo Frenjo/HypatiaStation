@@ -121,7 +121,7 @@ GLOBAL_GLOBL_INIT(sent_ninja_to_station, FALSE)	//If a ninja is already on the s
 	if(confirm != "Yes")
 		return
 
-	if(ishuman(M))
+	if(M.is_person())
 		var/mob/living/carbon/human/new_ninja = M
 		log_admin("[key_name(src)] turned [M.key] into a Space Ninja.")
 		spawn(10)

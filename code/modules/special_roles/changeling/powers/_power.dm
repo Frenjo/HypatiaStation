@@ -109,7 +109,7 @@
 	var/datum/changeling/changeling = user?.mind?.changeling
 	if(isnull(verb_path) || isnull(changeling) || changeling.in_stasis || !(src in changeling.purchasedpowers))
 		return
-	if(!allow_during_lesser_form && !ishuman(user))
+	if(!allow_during_lesser_form && !user.is_person())
 		return
 	user.verbs.Add(verb_path)
 

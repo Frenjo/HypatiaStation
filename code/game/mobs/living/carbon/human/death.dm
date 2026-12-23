@@ -66,7 +66,7 @@
 	if(isnotnull(global.PCticker?.mode))
 		sql_report_death(src)
 		global.PCticker.mode.check_win()
-		if(length(get_antagonists(/decl/special_role/raider)))
+		if(is_person() && length(get_antagonists(/decl/special_role/raider)))
 			GLOBL.vox_kills++ //Bad vox. Shouldn't be killing humans.
 
 	return ..(gibbed)

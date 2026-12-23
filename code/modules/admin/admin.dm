@@ -106,7 +106,7 @@ var/global/floorIsLava = 0
 			//AI / Cyborg
 			if(isAI(M))
 				body += "<B>Is an AI</B> "
-			else if(ishuman(M))
+			else if(M.is_person())
 				body += {"<A href='byond://?src=\ref[src];makeai=\ref[M]'>Make AI</A> |
 					<A href='byond://?src=\ref[src];makerobot=\ref[M]'>Make Robot</A> |
 					<A href='byond://?src=\ref[src];makealien=\ref[M]'>Make Alien</A> |

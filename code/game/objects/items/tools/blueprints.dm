@@ -20,7 +20,7 @@
 	var/const/ROOM_ERR_TOOLARGE =	-2
 
 /obj/item/blueprints/attack_self(mob/M)
-	if(!ishuman(M))
+	if(!M.is_person())
 		to_chat(M, "This stack of blue paper means nothing to you.") //monkeys cannot into projecting
 		return
 	interact()

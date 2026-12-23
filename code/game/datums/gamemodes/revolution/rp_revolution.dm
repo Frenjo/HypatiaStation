@@ -46,6 +46,8 @@
 
 	var/list/Possible = list()
 	for(var/mob/living/carbon/human/P in oview(src))
+		if(P.is_lesser_form())
+			continue
 		if(!stat && P.client && P.mind)
 			Possible += P
 	if(!length(Possible))
@@ -87,6 +89,8 @@
 			log_debug("There are zero active heads of revolution, trying to add some..")
 			var/added_heads = 0
 			for(var/mob/living/carbon/human/H in GLOBL.mob_list)
+				if(H.is_lesser_form())
+					continue
 				if(isnotnull(H.client) && isnotnull(H.mind) && H.client.inactivity <= 10 * 60 * 20 && H.mind.has_special_role(/decl/special_role/revolutionary))
 					var/decl/special_role/revolutionary/head/head_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 					head_role.promote(H.mind)

@@ -471,7 +471,7 @@
 						if(L in Friends) //No eating friends!
 							continue
 
-						if(tame && ishuman(L)) //Tame slimes dont eat people.
+						if(tame && L.is_person()) //Tame slimes dont eat people.
 							continue
 
 						if(!L.canmove) //Only one slime can latch on at a time.

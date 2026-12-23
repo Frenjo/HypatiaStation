@@ -17,7 +17,7 @@
 		if(user.client.prefs.muted & MUTE_IC)
 			FEEDBACK_IC_MUTED(src)
 			return
-	if(!ishuman(user))
+	if(!user.is_person())
 		to_chat(src, SPAN_WARNING("You don't know how to use this!"))
 		return
 	if(user.silent)

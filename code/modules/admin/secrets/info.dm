@@ -72,6 +72,8 @@
 	var/dat = "<B>Showing Crew Manifest.</B><HR>"
 	dat += "<table cellspacing=5><tr><th>Name</th><th>Position</th></tr>"
 	for(var/mob/living/carbon/human/H in GLOBL.mob_list)
+		if(H.is_lesser_form())
+			continue
 		if(H.ckey)
 			dat += "<tr><td>[H.name]</td><td>[H.get_assignment()]</td></tr>"
 	dat += "</table>"

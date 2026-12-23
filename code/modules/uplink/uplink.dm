@@ -115,7 +115,7 @@
 	. = ..()
 	if(!.)
 		return
-	if(isnull(loc) || !active || !ishuman(user) || user.stat || user.restrained())
+	if(isnull(loc) || !active || !user.is_person() || user.stat || user.restrained())
 		return FALSE
 	// The item that this is hidden in must be held, worn or on a nearby turf.
 	if(loc.loc != user && !(isturf(loc.loc) && in_range(loc, user)))

@@ -378,6 +378,8 @@ var/list/advance_cures = list(
 			AD.Refresh()
 
 		for(var/mob/living/carbon/human/H in shuffle(GLOBL.living_mob_list))
+			if(H.is_lesser_form())
+				continue
 			if(isnotstationlevel(H.z))
 				continue
 			if(!H.has_disease(D))

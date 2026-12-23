@@ -92,7 +92,7 @@
 
 // Handles the windows which somebody outside of the exosuit gets by swiping their ID on it.
 /obj/mecha/proc/handle_maintenance_topic(mob/user, datum/topic_input/topic)
-	if(!ishuman(user) || user.restrained() || !in_range(src, user) || !internals_access_allowed(user))
+	if(!user.is_person() || user.restrained() || !in_range(src, user) || !internals_access_allowed(user))
 		return
 
 	var/obj/item/card/id/id_card = topic.get_type("id_card", /obj/item/card/id)

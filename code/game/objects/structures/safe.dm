@@ -80,7 +80,7 @@ FLOOR SAFES
 
 /obj/structure/safe/Topic(href, href_list)
 	. = ..()
-	if(!ishuman(usr))
+	if(!usr.is_person())
 		return
 	var/mob/living/carbon/human/user = usr
 

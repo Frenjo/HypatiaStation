@@ -113,6 +113,8 @@
 /datum/intercept_text/proc/get_suspect()
 	var/list/dudes = list()
 	for(var/mob/living/carbon/human/man in GLOBL.player_list)
+		if(man.is_lesser_form())
+			continue
 		if(man.client && man.client.prefs.nanotrasen_relation == "Opposed")
 			dudes += man
 	for(var/i = 0, i < max(length(GLOBL.player_list) / 10, 2), i++)

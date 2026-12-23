@@ -21,7 +21,7 @@
 /obj/machinery/syndicate_beacon/attack_hand(mob/user)
 	usr.set_machine(src)
 	var/dat = "<font color=#005500><i>Scanning [pick("retina pattern", "voice print", "fingerprints", "dna sequence")]...<br>Identity confirmed,<br></i></font>"
-	if(ishuman(user) || isAI(user))
+	if(user.is_person() || isAI(user))
 		if(is_special_character(user))
 			dat += "<font color=#07700><i>Operative record found. Greetings, Agent [user.name].</i></font><br>"
 		else if(charges < 1)
@@ -56,7 +56,7 @@
 			spawn(rand(50, 200))
 				selfdestruct()
 			return
-		if(ishuman(M))
+		if(M.is_person())
 			var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 			var/mob/living/carbon/human/N = M
 			traitor_role.setup(N, TRAITOR_BEACON)

@@ -26,6 +26,8 @@
 /datum/round_event/viral_infection/start()
 	var/list/mob/living/carbon/human/candidates = list()	//list of candidate keys
 	for(var/mob/living/carbon/human/G in GLOBL.player_list)
+		if(G.is_lesser_form())
+			continue
 		if(isnotnull(G.client) && G.stat != DEAD)
 			candidates.Add(G)
 	if(!length(candidates))

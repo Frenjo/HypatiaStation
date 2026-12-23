@@ -156,7 +156,7 @@
 /obj/structure/stool/bed/roller/MouseDrop(over_object, src_location, over_location)
 	..()
 	if(over_object == usr && (in_range(src, usr) || usr.contents.Find(src)))
-		if(!ishuman(usr))
+		if(!usr.is_person())
 			return
 		if(buckled_mob)
 			return FALSE

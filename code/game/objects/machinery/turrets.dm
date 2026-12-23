@@ -595,6 +595,8 @@
 	var/target = null
 	if(scan_for["human"])
 		for(var/mob/living/carbon/human/M in oview(scan_range, src))
+			if(M.is_lesser_form())
+				continue
 			if(M.stat || M.lying || (M in exclude))
 				continue
 			pos_targets += M

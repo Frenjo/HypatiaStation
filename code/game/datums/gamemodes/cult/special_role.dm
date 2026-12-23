@@ -141,11 +141,15 @@
 /decl/special_role/cultist/proc/find_sacrifice_target()
 	var/list/datum/mind/possible_targets = list()
 	for(var/mob/living/carbon/human/player in GLOBL.mob_list)
+		if(player.is_lesser_form())
+			continue
 		if(isnotnull(player.mind) && !can_convert(player.mind))
 			possible_targets += player.mind
 
 	if(!length(possible_targets))
 		for(var/mob/living/carbon/human/player in GLOBL.player_list)
+			if(player.is_lesser_form())
+				continue
 			if(isnotnull(player.mind) && !iscultist(player))
 				possible_targets += player.mind
 

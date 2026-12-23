@@ -84,7 +84,7 @@
 	RETURN_TYPE(/alist)
 
 	var/is_monkey = current?.is_lesser_form()
-	var/is_human = ishuman(current) && !is_monkey
+	var/is_human = current?.is_person()
 	var/is_infected = is_monkey && isnotnull(locate(/datum/disease/jungle_fever) in current.viruses)
 	var/is_other = !is_monkey && !is_human
 	return get_antagonist_panel_row("Monkey", list(list(
@@ -107,8 +107,8 @@
 /datum/mind/proc/get_panel_uplink_buttons(mob/user)
 	RETURN_TYPE(/list)
 
-	. = list(get_antagonist_panel_button("Give Uplink", alist("common" = "uplink"), ishuman(current) ? null : "disabled"))
-	var/obj/item/uplink/uplink = ishuman(current) ? find_syndicate_uplink() : null
+	. = list(get_antagonist_panel_button("Give Uplink", alist("common" = "uplink"), current?.is_person() ? null : "disabled"))
+	var/obj/item/uplink/uplink = current?.is_person() ? find_syndicate_uplink() : null
 	if(isnotnull(uplink))
 		var/can_edit = user.client?.holder?.rights & R_FUN
 		. += list(get_antagonist_panel_button("[uplink.uses] Crystals", alist("common" = "crystals"), can_edit ? null : "disabled"))

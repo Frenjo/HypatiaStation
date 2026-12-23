@@ -304,6 +304,10 @@ var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 /mob/proc/is_lesser_form()
 	return FALSE
 
+// Returns TRUE if we're a person, which is any human that isn't a lesser form.
+/mob/proc/is_person()
+	return FALSE
+
 // Works out what we can move through or over again.
 /mob/proc/update_pass_flags()
 	pass_flags = initial(pass_flags)

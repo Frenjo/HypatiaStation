@@ -213,6 +213,8 @@
 
 	var/list/choices = list()
 	for(var/mob/living/carbon/human/H in oview(1,src))
+		if(H.is_lesser_form())
+			continue
 		choices += H
 
 	var/mob/living/carbon/human/M = input(src, "Who do you wish to take a sample from?") in null|choices

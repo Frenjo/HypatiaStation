@@ -68,9 +68,8 @@
 				continue
 
 		// Human check
-		var/human = 0
-		if(ishuman(M))
-			human = 1
+		var/human = M.is_person()
+		if(human)
 			var/mob/living/carbon/human/H = M
 			//Cameras can't track people wearing an agent card or a ninja hood.
 			if(istype(H.id_store?.get_id(), /obj/item/card/id/syndicate))

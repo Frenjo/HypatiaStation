@@ -28,7 +28,7 @@
 		return
 	if(user.stat || user.restrained() || loc != user)
 		return FALSE
-	if(!ishuman(user))
+	if(!user.is_person())
 		return FALSE
 
 /obj/item/teleportation_scroll/handle_topic(mob/user, datum/topic_input/topic, topic_result)

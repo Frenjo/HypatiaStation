@@ -329,6 +329,8 @@
 /mob/living/bot/farmbot/proc/find_target()
 	if(emagged) //Find a human and help them!
 		for(var/mob/living/carbon/human/human in view(7, src))
+			if(human.is_lesser_form())
+				continue
 			if(human.stat == DEAD)
 				continue
 

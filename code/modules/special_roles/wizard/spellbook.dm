@@ -65,7 +65,7 @@
 
 	if(H.stat || H.restrained())
 		return
-	if(!ishuman(H))
+	if(!H.is_person())
 		return TRUE
 
 	if(loc == H || (in_range(src, H) && isturf(loc)))

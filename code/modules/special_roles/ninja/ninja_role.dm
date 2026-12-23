@@ -49,7 +49,7 @@
 	ninja.equip_outfit(/decl/hierarchy/outfit/space_ninja)
 
 /decl/special_role/ninja/is_alive(datum/mind/ninja)
-	return ishuman(ninja.current) && ..()
+	return ninja.current?.is_person() && ..()
 
 /decl/special_role/ninja/proc/give_mission(mob/living/carbon/human/user, ninja_type = NINJA_HEEL, custom_mission)
 	to_chat(user, SPAN_NOTICE("You are an elite mercenary assassin of the Spider Clan, [user.real_name]. The dreaded \red <B>SPACE NINJA</B>!"))

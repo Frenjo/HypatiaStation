@@ -194,7 +194,7 @@
 				return
 			body.forceMove(pick(operative_spawns))
 		if("dressup")
-			if(!ishuman(body))
+			if(!body.is_person())
 				return
 			qdel(body.belt)
 			qdel(body.back)

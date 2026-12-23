@@ -15,7 +15,7 @@
 	var/locked = TRUE
 
 /obj/item/airlock_electronics/attack_self(mob/user)
-	if(!ishuman(user) && !isdrone(user))
+	if(!user.is_person() && !isdrone(user))
 		return ..(user)
 
 	var/mob/living/carbon/human/H = user
@@ -55,7 +55,7 @@
 
 /obj/item/airlock_electronics/Topic(href, href_list)
 	..()
-	if(usr.stat || usr.restrained() || !ishuman(usr))
+	if(usr.stat || usr.restrained() || !usr.is_person())
 		return
 
 	if(href_list["login"])

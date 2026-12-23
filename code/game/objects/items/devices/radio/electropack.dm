@@ -103,7 +103,7 @@
 	return
 
 /obj/item/radio/electropack/attack_self(mob/user, flag1)
-	if(!ishuman(user))
+	if(!user.is_person())
 		return
 	user.set_machine(src)
 	var/dat = {"<TT>

@@ -19,7 +19,7 @@
 
 // Returns TRUE if an admin can give this special role to the provided body.
 /decl/special_role/proc/can_give_to(mob/living/body)
-	return can_give_in_panel && ishuman(body)
+	return can_give_in_panel && body?.is_person()
 
 // Returns TRUE if this special role's extra buttons should be shown for the provided mind.
 /decl/special_role/proc/has_panel_tools(datum/mind/antagonist)

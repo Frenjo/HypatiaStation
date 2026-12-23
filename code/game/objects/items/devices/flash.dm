@@ -73,7 +73,7 @@
 			M.Weaken(10)
 			M.flash_screen("e_flash")
 
-			if(ishuman(M) && ishuman(user) && M.stat != DEAD)
+			if(M.is_person() && user.is_person() && M.stat != DEAD)
 				var/mob/living/carbon/human/H = M
 				if(user.mind?.has_special_role(/decl/special_role/revolutionary/head))
 					var/revsafe = 0
