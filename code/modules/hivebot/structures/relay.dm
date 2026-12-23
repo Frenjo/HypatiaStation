@@ -53,8 +53,8 @@
 /obj/machinery/hivebot/relay/process()
 	..()
 	update_connection()
-	if(was_powered && is_online && !power_node.has_power && length(hivebot_hive?.get_online_relays()) == 1)
-		hivebot_hive.tell_player(SPAN_WARNING("Your [lowertext(get_label())] is running from its power cell. You'll lose contact with the station when that's empty!"))
+	if(was_powered && is_online && !power_node.has_power)
+		warn_of_power_loss()
 	was_powered = power_node.has_power
 	if(!is_online || isnull(decrypting_channel))
 		return
@@ -64,6 +64,18 @@
 		hivebot_hive?.tell_player(SPAN_NOTICE("Your [lowertext(get_label())] has decrypted the station's [lowertext(decrypting_channel)] channel."))
 		stop_decrypting()
 		hivebot_hive?.update_radios()
+
+// Warns our mainframe that it's about to lose the station, unless another relay still has power.
+/obj/machinery/hivebot/relay/proc/warn_of_power_loss()
+	var/list/obj/machinery/hivebot/relay/relays = hivebot_hive.get_online_relays()
+	for_no_type_check(var/obj/machinery/hivebot/relay/other, relays)
+		// If it's lost power at the same time as us but hasn't noticed yet, it gives the warning instead.
+		if(other != src && (other.power_node.has_power || other.was_powered))
+			return
+	if(length(relays) > 1)
+		hivebot_hive.tell_player(SPAN_WARNING("Your relays are running from their power cells. You'll lose contact with the station when they're all empty!"))
+	else
+		hivebot_hive.tell_player(SPAN_WARNING("Your [lowertext(get_label())] is running from its power cell. You'll lose contact with the station when that's empty!"))
 
 /obj/machinery/hivebot/relay/update_icon()
 	icon_state = is_working() ? "hivebot_relay" : "hivebot_relay-off"

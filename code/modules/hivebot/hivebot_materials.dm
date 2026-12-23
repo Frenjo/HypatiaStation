@@ -168,13 +168,15 @@
 	report_outsider(user, SPAN_NOTICE("[user] has added [description] to \the [store]."))
 	return TRUE
 
-// Returns what anything that we make comes out of, or null if there's nothing left. This is whichever silo is closest to our camera.
+// Returns what anything that we make comes out of, or null if there's nothing left. This is whichever silo is closest to our camera, but the
+// mainframe comes before any silos on other levels if it's on the same one as our camera.
 /datum/hivebot_hive/proc/get_dispenser()
 	RETURN_TYPE(/atom/movable)
 
 	. = mainframe
-	var/turf/camera = GET_TURF(mainframe?.get_camera_radar()) || GET_TURF(mainframe)
-	var/nearest_distance = INFINITY
+	var/turf/mainframe_turf = GET_TURF(mainframe)
+	var/turf/camera = GET_TURF(mainframe?.get_camera_radar()) || mainframe_turf
+	var/nearest_distance = (isnotnull(mainframe_turf) && mainframe_turf.z == camera.z) ? 1000 : INFINITY
 	for_no_type_check(var/obj/machinery/hivebot/silo/silo, get_online_structures(/obj/machinery/hivebot/silo))
 		var/distance = silo.z == camera?.z ? get_dist(silo, camera) : 1000 // Another level is always further away.
 		if(distance < nearest_distance)

@@ -131,15 +131,16 @@
 
 	var/alist/remembered = alist()
 	var/nearest_distance = INFINITY
-	for(var/atom/movable/attacker, attack_time in attackers)
+	for(var/mob/living/attacker, attack_time in attackers)
 		if(GC_DESTROYED(attacker) || world.time - attack_time > SUMMONED_MEMORY_TIME || !can_attack(attacker))
 			continue
 		remembered[attacker] = attack_time
-		var/distance = get_dist(src, attacker)
-		if(attacker.z != z || distance >= nearest_distance || !can_go_after(attacker))
+		var/atom/movable/body = ismecha(attacker.loc) ? attacker.loc : attacker // We fight their exosuit for as long as they're inside of it.
+		var/distance = get_dist(src, body)
+		if(body.z != z || distance >= nearest_distance || !can_go_after(body))
 			continue
 		nearest_distance = distance
-		. = attacker
+		. = body
 	attackers = remembered
 
 // Returns TRUE if we don't need to get any closer to our enemy.
@@ -153,7 +154,7 @@
 	return order.can_chase && get_dist(order_target || src, attacker) <= SUMMONED_CHASE_RANGE
 
 /mob/living/simple/hostile/hivebot/summoned/proc/remember_attacker(mob/living/attacker)
-	attackers[ismecha(attacker.loc) ? attacker.loc : attacker] = world.time
+	attackers[attacker] = world.time
 
 // Makes our summoned hivebots go after somebody who's attacked one of them, or something of ours that they're close to.
 /datum/hivebot_hive/proc/call_for_help(atom/thing, mob/living/attacker)
@@ -221,6 +222,7 @@
 	if(length(path))
 		var/turf/path_end = path[length(path)]
 		if(path_end.z == destination?.z && get_dist(path_end, destination) <= distance)
+			walk_path() // Something might have stopped us partway.
 			return
 	path.Cut()
 	if(world.time < next_path_time)
@@ -329,11 +331,11 @@
 		return TRUE
 	var/enemy_angle = Get_Angle(src, enemy)
 	for(var/atom/movable/thing in list_targets())
-		if(thing == enemy || (thing in attackers))
+		if(thing == enemy)
 			continue
 		var/obj/mecha/mecha = thing
 		var/mob/living/bystander = istype(mecha) ? mecha.occupant : thing
-		if(!istype(bystander) || bystander == src || bystander.stat == DEAD || (isnotnull(hivebot_hive) && !hivebot_hive.is_outsider(bystander)))
+		if(!istype(bystander) || bystander == src || (bystander in attackers) || bystander.stat == DEAD || (isnotnull(hivebot_hive) && !hivebot_hive.is_outsider(bystander)))
 			continue
 		var/distance = get_dist(src, thing)
 		if(!distance)

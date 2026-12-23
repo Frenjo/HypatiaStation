@@ -68,10 +68,10 @@
 	var/is_online = is_reachable()
 	if(is_online)
 		for(var/mob/living/target in GLOBL.living_mob_list)
-			if(can_detect(target) && !is_small_animal(target) && target.get_trinary_hive() != hivebot_hive)
+			if(can_detect(target) && !is_small_animal(target) && !is_ours(target))
 				contacts.Add(target)
 		for_no_type_check(var/obj/mecha/mecha, GLOBL.mechas_list)
-			if(can_detect(mecha) && mecha.occupant?.get_trinary_hive() != hivebot_hive)
+			if(can_detect(mecha) && !is_ours(mecha.occupant))
 				contacts.Add(mecha)
 	remember_contacts()
 	warn_of_contacts()
@@ -90,6 +90,10 @@
 	if(!isturf(place) || place.z != z || get_dist(src, place) > detection_range)
 		return FALSE
 	return world.time - target.l_move_time <= RADAR_MOVEMENT_TIME
+
+// Returns TRUE if somebody's part of our hive or can talk to it. Our own hivebots still count if they've lost their link.
+/obj/machinery/hivebot/radar/proc/is_ours(mob/living/target)
+	return isnotnull(target) && (target.get_trinary_hive() == hivebot_hive || !hivebot_hive.is_outsider(target))
 
 // Mice and the like aren't worth a warning, unless they're dangerous.
 /obj/machinery/hivebot/radar/proc/is_small_animal(mob/living/target)
