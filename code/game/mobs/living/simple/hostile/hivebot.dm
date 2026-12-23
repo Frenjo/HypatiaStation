@@ -46,6 +46,7 @@
 	name = "Strong Hivebot"
 	desc = "A robot, this one is armed and looks tough!"
 	health = 80
+	maxHealth = 80
 
 /mob/living/simple/hostile/hivebot/strong/add_ranged_attacker()
 	add_component(/datum/component/ranged_attacker, /obj/projectile/hivebotbullet, 'sound/weapons/gun/gunshot.ogg')
