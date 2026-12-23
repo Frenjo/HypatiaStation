@@ -59,11 +59,15 @@
 	viewed_thing = null
 	anchored_radar = null
 	clear_radar_blips()
+	picked_summoned = list()
+	order_menu = null
+	clear_pick_images()
 	return ..()
 
 /mob/living/silicon/hivebot_mainframe/Login()
 	. = ..()
 	check_viewed_thing() // Our camera might still be at our radar.
+	update_picked_summoned()
 	var/was_waking = isnotnull(waking_finish_time)
 	waking_finish_time = null
 	updateicon()

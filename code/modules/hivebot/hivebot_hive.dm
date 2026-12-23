@@ -22,6 +22,9 @@
 	for_no_type_check(var/obj/machinery/hivebot/structure, structures)
 		structure.hivebot_hive = null
 	structures.Cut()
+	for_no_type_check(var/mob/living/simple/hostile/hivebot/summoned/hivebot, summoned)
+		hivebot.hivebot_hive = null
+	summoned.Cut()
 	for_no_type_check(var/obj/item/robot_part/component/binary_communication_device/hivebot/link, links.Copy())
 		link.set_hive(null)
 	mainframe = null

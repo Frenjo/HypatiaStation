@@ -130,6 +130,7 @@
 
 /obj/machinery/door/airlock/hivebot/bullet_act(obj/projectile/bullet)
 	if(bullet.damage_type == BRUTE || bullet.damage_type == BURN)
+		hivebot_hive?.call_for_help(src, bullet.firer)
 		take_damage(bullet.damage)
 	. = ..()
 
@@ -143,12 +144,14 @@
 	. = ..()
 	if(. && (W.damtype == BRUTE || W.damtype == BURN))
 		playsound(src, 'sound/effects/grillehit.ogg', 80, 1)
+		hivebot_hive?.call_for_help(src, user)
 		take_damage(W.force)
 
 /obj/machinery/door/airlock/hivebot/attack_animal(mob/living/simple/user)
 	if(user.melee_damage_upper == 0)
 		return
 	visible_message(SPAN_DANGER("[user] [user.attacktext] \the [src]!"))
+	hivebot_hive?.call_for_help(src, user)
 	take_damage(rand(user.melee_damage_lower, user.melee_damage_upper))
 
 /obj/machinery/door/airlock/hivebot/ex_act(severity)

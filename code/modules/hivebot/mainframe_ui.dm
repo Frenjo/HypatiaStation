@@ -138,6 +138,16 @@
 			"note" = length(structure_tiles) ? null : "We haven't built anything yet."
 		)
 	)
+	if(length(hivebot_hive.summoned))
+		var/list/summoned_tiles = list()
+		for_no_type_check(var/mob/living/simple/hostile/hivebot/summoned/hivebot, hivebot_hive.summoned)
+			summoned_tiles += list(get_tile_ui_data(hivebot, hivebot.get_label(), round(hivebot.health / hivebot.maxHealth * 100), null, hivebot.has_ui_problem()))
+		data["groups"] += list(alist(
+			"name" = "Summoned Hivebots",
+			"text" = "[length(summoned_tiles)] / [HIVEBOT_MAX_SUMMONED]",
+			"tiles" = summoned_tiles,
+			"note" = null
+		))
 
 	if(picked_thing in hivebot_hive.hivebots)
 		var/mob/living/silicon/robot/hivebot/hivebot = picked_thing
@@ -145,6 +155,9 @@
 	else if(picked_thing in hivebot_hive.structures)
 		var/obj/machinery/hivebot/structure = picked_thing
 		data["structure"] = structure.get_ui_data(src)
+	else if(picked_thing in hivebot_hive.summoned)
+		var/mob/living/simple/hostile/hivebot/summoned/hivebot = picked_thing
+		data["structure"] = hivebot.get_ui_data(src)
 	else
 		data["mainframe"] = alist(
 			"icon" = get_icon_css(icon, icon_state),
@@ -438,7 +451,7 @@
 			ui_tab = tab
 
 	else if(topic.has("pick"))
-		picked_thing = locate(topic.get("pick")) in (hivebot_hive.hivebots + hivebot_hive.structures)
+		picked_thing = locate(topic.get("pick")) in (hivebot_hive.hivebots + hivebot_hive.structures + hivebot_hive.summoned)
 
 	else if(topic.has("ask_call"))
 		is_confirming_call = TRUE
@@ -567,6 +580,11 @@
 			spawn(0)
 				beacon.warp(hivebot)
 
+	else if(topic.has("summon"))
+		var/obj/machinery/hivebot/warp_beacon/beacon = locate(topic.get("summon")) in hivebot_hive.structures
+		if(istype(beacon))
+			beacon.summon_hivebots()
+
 	else if(topic.has("build_hivebot"))
 		var/obj/machinery/hivebot/fabricator/fabricator = locate(topic.get("build_hivebot")) in hivebot_hive.structures
 		if(istype(fabricator))
@@ -608,3 +626,5 @@
 	. = ..()
 	viewed_thing = null
 	clear_radar_blips()
+	order_menu = null
+	clear_pick_images()

@@ -164,7 +164,7 @@
 /datum/hivebot_hive/proc/get_viewable_things()
 	RETURN_TYPE(/list/atom/movable)
 
-	. = hivebots + structures
+	. = hivebots + structures + summoned
 	for_no_type_check(var/obj/item/implant/hivebot/implant, implants)
 		if(isnull(implant.get_view_problem()))
 			. += implant

@@ -3,13 +3,14 @@
  *
  * Brings hivebots home. They have to stay still and unharmed while they warp, and each warp uses a lot of the beacon's charge.
  * It only uses its power cell to warp, which it refills from the hive's power.
+ * It can also use a warp's worth of charge to summon some simple hivebots from elsewhere, see hivebot_summoned.dm.
  */
 #define WARP_CHARGE 5000
 #define WARP_SPARK_INTERVAL (2 SECONDS)
 
 /decl/hivebot_blueprint/warp_beacon
 	structure_type = /obj/machinery/hivebot/warp_beacon
-	description = "Brings our hivebots home from anywhere in range. They have to stay still while they warp, and it needs to recharge afterwards."
+	description = "Brings our hivebots home from anywhere in range. They have to stay still while they warp, and it needs to recharge afterwards. It can also summon simpler hivebots."
 
 	kit_cost = alist(/decl/material/steel = 30 MATERIAL_SHEETS, /decl/material/glass = 10 MATERIAL_SHEETS, /decl/material/gold = 5 MATERIAL_SHEETS)
 	unpack_time = 30 SECONDS
@@ -159,6 +160,34 @@
 	hivebot.next_warp_time = world.time + warp_cooldown
 	hivebot_hive.tell_player(SPAN_NOTICE("[hivebot] has warped home."))
 	return TRUE
+
+/*
+ * Summoning
+ */
+/obj/machinery/hivebot/warp_beacon/proc/can_summon()
+	return is_working() && length(hivebot_hive?.summoned) < HIVEBOT_MAX_SUMMONED && hivebot_hive?.is_in_range(src)
+
+// Summons some simple hivebots, which guard us until they're told to do something else.
+/obj/machinery/hivebot/warp_beacon/proc/summon_hivebots()
+	if(!can_summon())
+		return
+	cell.use(WARP_CHARGE)
+	update_icon()
+	flick("hivebot_beacon-warp", src)
+	playsound(src, 'sound/effects/EMPulse.ogg', 25, 1)
+	visible_message(SPAN_WARNING("\The [src] turns on, and some small hivebots appear beside it!"))
+	var/amount = min(HIVEBOT_SUMMON_AMOUNT, HIVEBOT_MAX_SUMMONED - length(hivebot_hive.summoned))
+	for(var/i in 1 to amount)
+		var/mob/living/simple/hostile/hivebot/summoned/hivebot = new(get_open_turf_beside(src), hivebot_hive)
+		hivebot.give_order(GET_DECL_INSTANCE(/decl/hivebot_order/guard), src)
+	hivebot_hive.tell_player(SPAN_NOTICE("You summon [amount] hivebot\s. Click on them to pick them, then on something else to give them an order."))
+
+/obj/machinery/hivebot/warp_beacon/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)
+	. = ..()
+	.["summoning"] = alist(
+		"count" = "[length(hivebot_hive.summoned)] / [HIVEBOT_MAX_SUMMONED]",
+		"available" = can_summon()
+	)
 
 #undef WARP_CHARGE
 #undef WARP_SPARK_INTERVAL

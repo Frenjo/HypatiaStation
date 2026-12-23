@@ -14,14 +14,19 @@
 	button_icon_state = "hivebot_main_control"
 
 // We can also take control of a hivebot by clicking on it, or open our window by clicking on ourselves.
+// Clicking on a summoned hivebot picks it instead, and then clicking on anything else opens a menu of orders. See hivebot_orders.dm.
 /mob/living/silicon/hivebot_mainframe/UnarmedAttack(atom/A, proximity_flag)
-	if(A == src)
+	if(A == src && !length(picked_summoned))
 		ui_interact(src)
 	else
 		RangedAttack(A)
 
 /mob/living/silicon/hivebot_mainframe/RangedAttack(atom/A, params)
-	if(istype(A, /mob/living/silicon/robot/hivebot))
+	if(A in (hivebot_hive.summoned - picked_summoned))
+		toggle_picked(A)
+	else if(length(picked_summoned))
+		open_order_menu(A)
+	else if(istype(A, /mob/living/silicon/robot/hivebot))
 		control_shell(A)
 	else if(istype(A, /obj/machinery/door/airlock/hivebot))
 		A.attack_ai(src)

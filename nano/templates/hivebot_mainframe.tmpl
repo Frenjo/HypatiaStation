@@ -91,6 +91,10 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 						<div class="fabButtons">{{:~link('Build Hivebot', 'gear', {'build_hivebot' : structure.id}, structure.fabricator.available ? null : 'disabled')}}</div>
 					{{/if}}
 				{{/if}}
+				{{if structure.summoning}}
+					<div class="exoHead"><h3>Summoned Hivebots</h3><span class="fabMuted">{{:structure.summoning.count}}</span></div>
+					<div class="fabButtons">{{:~link('Summon Hivebots', 'arrowreturnthick-1-w', {'summon' : structure.id}, structure.summoning.available ? null : 'disabled')}}</div>
+				{{/if}}
 				{{if structure.channels}}
 					<div class="exoHead"><h3>Channels</h3><span class="fabMuted">{{:structure.channel_count}}</span></div>
 					{{for structure.channels}}
