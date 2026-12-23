@@ -496,7 +496,7 @@
 	var/cooldown = 20
 	var/projectiles = 100
 	var/projectiles_per_shot = 2
-	var/deviation = 0.3
+	var/spread = 7 // The most that shots can be off target by, in degrees either way.
 	var/list/exclude = list()
 	var/atom/cur_target
 	var/scan_range = 7
@@ -633,7 +633,7 @@
 			if(!src)
 				break
 			var/turf/curloc = GET_TURF(src)
-			targloc = locate(target_x + GaussRandRound(deviation, 1), target_y + GaussRandRound(deviation, 1), target_z)
+			targloc = locate(target_x, target_y, target_z)
 			if(isnull(targloc) || isnull(curloc))
 				continue
 			if(targloc == curloc)
@@ -641,6 +641,6 @@
 			playsound(src, 'sound/weapons/gun/gunshot.ogg', 50, 1)
 			var/obj/projectile/A = new /obj/projectile(curloc)
 			src.projectiles--
-			A.launch(targloc, src)
+			A.launch(targloc, src, null, null, spread)
 			sleep(2)
 	return

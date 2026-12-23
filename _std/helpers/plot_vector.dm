@@ -1,5 +1,5 @@
 /*
-plot_vector is a helper datum for plotting a path in a straight line towards a target turf.
+plot_vector is a helper datum for plotting a path in a straight line from a turf.
 This datum converts from world space (turf.x and turf.y) to pixel space, which the datum keeps track of itself. This
 should work with any size turfs (i.e. 32x32, 64x64) as it references world.icon_size (note: not actually tested with
 anything other than 32x32 turfs).
@@ -12,7 +12,8 @@ setup()
 	this every subsequent step will be incremented based on these calculations.
 	Inputs:
 		source - the turf the object is starting from
-		target - the target turf the object is travelling towards
+		dx - how many turfs across the target is from the source
+		dy - how many turfs up the target is from the source, neither of these have to be whole numbers
 		xo - starting pixel_x offset, typically won't be needed, but included in case someone has a need for it later
 		yo - same as xo, but for the y_pixel offset
 
@@ -44,7 +45,6 @@ return_location()
 
 /datum/plot_vector
 	var/turf/source
-	var/turf/target
 	var/angle = 0	// direction of travel in degrees
 	var/loc_x = 0	// in pixels from the left edge of the map
 	var/loc_y = 0	// in pixels from the bottom edge of the map
@@ -52,26 +52,19 @@ return_location()
 	var/offset_x = 0	// distance to increment each step
 	var/offset_y = 0
 
-/datum/plot_vector/proc/setup(turf/S, turf/T, xo = 0, yo = 0)
+/datum/plot_vector/proc/setup(turf/S, dx, dy, xo = 0, yo = 0)
 	source = S
-	target = T
 
 	if(!istype(source))
 		source = GET_TURF(source)
-	if(!istype(target))
-		target = GET_TURF(target)
 
-	if(!istype(source) || !istype(target))
+	if(!istype(source))
 		return
 
 	// convert coordinates to pixel space (default is 32px/turf, 8160px across for a size 255 map)
 	loc_x = source.x * world.icon_size + xo
 	loc_y = source.y * world.icon_size + yo
 	loc_z = source.z
-
-	// calculate initial x and y difference
-	var/dx = target.x - source.x
-	var/dy = target.y - source.y
 
 	// if we aren't moving anywhere; quit now
 	if(dx == 0 && dy == 0)

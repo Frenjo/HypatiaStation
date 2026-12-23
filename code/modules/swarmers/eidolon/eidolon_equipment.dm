@@ -7,5 +7,5 @@
 	energy_drain = 50
 
 	projectiles_per_shot = 3
-	deviation = 0.7
+	spread = 13
 	fire_cooldown = 2

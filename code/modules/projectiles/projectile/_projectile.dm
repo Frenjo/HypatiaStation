@@ -28,7 +28,6 @@
 	var/silenced = FALSE		// Attack message
 	var/yo = null
 	var/xo = null
-	var/current = null
 	var/obj/shot_from = null // the object which shot us
 	var/atom/original = null // the original target clicked
 	var/turf/starting = null // the projectile's starting turf
@@ -68,6 +67,7 @@
 	var/drowsy = 0
 	var/agony = 0
 	var/embed = 0 // whether or not the projectile can embed itself in the mob
+	var/penetrating = 0 // How many more mobs and objects the projectile can go through after hitting them.
 
 	var/hitscan = FALSE // Whether the projectile hits instantly, like a beam.
 	var/has_beam_mode = FALSE // Whether the projectile can be turned into a beam with become_beam().
@@ -270,8 +270,6 @@
 			on_impact(loc)
 			qdel(src)
 			return
-		if(!current || loc == current)
-			current = locate(min(max(x + xo, 1), world.maxx), min(max(y + yo, 1), world.maxy), z)
 		if(x == 1 || x == world.maxx || y == 1 || y == world.maxy)
 			qdel(src)
 			return
@@ -310,7 +308,11 @@
 
 // Returns TRUE if the projectile penetrates, FALSE if not.
 /obj/projectile/proc/on_penetrate(atom/A)
-	return FALSE
+	if(penetrating <= 0 || isturf(A)) // Walls stop everything.
+		return FALSE
+
+	penetrating--
+	return TRUE
 
 /obj/projectile/proc/check_fire(atom/target, mob/living/user) // Checks if you can hit them or not.
 	if(!istype(target) || !istype(user))
@@ -346,9 +348,9 @@
  * source - Whoever or whatever is firing, which is where the projectile starts from.
  * launcher - The gun or exosuit weapon it came from, if any.
  * target_zone - The body part to aim for, which is whatever the source is aiming at by default.
- * x_offset/y_offset - How many tiles off target the shot is.
+ * spread - The most that the shot can be off target by, in degrees either way.
  */
-/obj/projectile/proc/launch(atom/target, atom/source, atom/launcher, target_zone, x_offset = 0, y_offset = 0)
+/obj/projectile/proc/launch(atom/target, atom/source, atom/launcher, target_zone, spread = 0)
 	var/turf/curloc = GET_TURF(source)
 	var/turf/targloc = GET_TURF(target)
 	if(!istype(targloc) || !istype(curloc))
@@ -369,7 +371,6 @@
 
 	forceMove(curloc)
 	starting = curloc
-	current = curloc
 
 	if(targloc == curloc) // Shooting ourselves, or something on the same tile as us.
 		if(isliving(target) && target != source)
@@ -380,12 +381,7 @@
 		qdel(src)
 		return TRUE
 
-	xo = targloc.x - curloc.x + x_offset
-	yo = targloc.y - curloc.y + y_offset
-	if(xo == 0 && yo == 0) // We can't be so far off target that we don't go anywhere.
-		xo = targloc.x - curloc.x
-		yo = targloc.y - curloc.y
-
+	aim_at(targloc, spread)
 	if(hitscan)
 		spawn()
 			process_beam()
@@ -403,22 +399,30 @@
 /obj/projectile/proc/become_beam()
 	return
 
-// Sends the projectile somewhere else, such as when it gets reflected.
-/obj/projectile/proc/redirect(new_x, new_y, atom/source)
+// Works out which way to go from our starting turf, which is up to spread degrees either side of the target.
+/obj/projectile/proc/aim_at(turf/target, spread = 0)
+	xo = target.x - starting.x
+	yo = target.y - starting.y
+	if(!spread)
+		return
+
+	var/distance = sqrt(xo ** 2 + yo ** 2)
+	var/new_angle = 90 - Atan2(xo, yo) + (rand() * 2 - 1) * spread
+	xo = sin(new_angle) * distance
+	yo = cos(new_angle) * distance
+
+// Sends the projectile back to where it came from, up to spread degrees either side of it.
+/obj/projectile/proc/reflect(atom/source, spread = 0)
 	var/turf/curloc = GET_TURF(source)
-	var/turf/new_target = locate(new_x, new_y, curloc.z)
-	if(isnull(new_target) || new_target == curloc)
-		new_target = starting // Back to where it came from.
-	if(new_target == curloc) // It was fired from the same tile.
-		new_target = get_step(curloc, pick(GLOBL.cardinal))
+	var/turf/new_target = starting
+	if(isnull(new_target) || new_target == curloc) // It was fired from the same tile.
+		new_target = get_step(curloc, pick(GLOBL.cardinal)) || curloc
 
 	if(ismob(source))
 		firer = source
 	original = new_target
 	starting = curloc
-	current = curloc
-	xo = new_target.x - curloc.x
-	yo = new_target.y - curloc.y
+	aim_at(new_target, spread)
 	if(hitscan)
 		setup_trajectory()
 		return
@@ -475,8 +479,7 @@
 /obj/projectile/proc/setup_trajectory()
 	// Plots the initial trajectory.
 	trajectory = new /datum/plot_vector()
-	var/turf/aim_turf = locate(clamp(starting.x + xo, 1, world.maxx), clamp(starting.y + yo, 1, world.maxy), starting.z)
-	trajectory.setup(starting, aim_turf, pixel_x, pixel_y)
+	trajectory.setup(starting, xo, yo, pixel_x, pixel_y)
 
 	// Generate this now since all visual effects the projectile makes can use it.
 	effect_transform = new /matrix()

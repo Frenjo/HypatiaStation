@@ -13,7 +13,7 @@
 	fire_sound = 'sound/weapons/gun/gunshot.ogg'
 	projectiles = 300
 	projectiles_per_shot = 3
-	deviation = 0.3
+	spread = 7
 	projectile_energy_cost = 20
 	fire_cooldown = 2
 
@@ -53,5 +53,5 @@
 	fire_volume = 80
 	projectiles = 40
 	projectiles_per_shot = 4
-	deviation = 0.7
+	spread = 13
 	projectile_energy_cost = 25
