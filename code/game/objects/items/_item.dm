@@ -289,6 +289,10 @@
 	if(action?.owner == user)
 		action.remove()
 
+// Returns TRUE if this item could be worn by the provided species.
+/obj/item/proc/fits_species(decl/species/wearer)
+	return TRUE
+
 //the mob M is attempting to equip this item into the slot passed through as 'slot'. Return TRUE if it can do this and FALSE if it can't.
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to TRUE if you wish it to not give you outputs.

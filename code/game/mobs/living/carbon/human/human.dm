@@ -1109,7 +1109,11 @@
 			restore_blood()
 
 	spawn(0)
-		update_icons()
+		if(!GC_DESTROYED(src))
+			if(isnull(stand_icon)) // We've only just been created, so nothing has drawn us yet.
+				regenerate_icons()
+			else
+				update_icons()
 
 	speak_emote = species.speak_emote || list("says")
 	mob_bump_flag = species.bump_flag

@@ -78,6 +78,12 @@
 	active_genes.Add(/decl/gene/monkey) // Otherwise nothing would happen when it's switched off.
 	..(new_loc, new_species)
 
+// The bar's own monkey, dressed for the job.
+/mob/living/carbon/human/monkey/punpun/New(new_loc)
+	name = "Pun Pun"
+	..(new_loc)
+	equip_to_slot_or_del(new /obj/item/clothing/under/waiter(src), SLOT_ID_WEAR_UNIFORM)
+
 /mob/living/carbon/human/monkey/farwa
 	name = "farwa"
 	voice_name = "farwa"

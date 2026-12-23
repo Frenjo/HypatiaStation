@@ -8,7 +8,11 @@
 	permeability_coefficient = 0.90
 	slot_flags = SLOT_ICLOTHING
 	w_class = WEIGHT_CLASS_NORMAL
-	species_restricted = list("exclude", /decl/species/obsedai) // They're far too big for one.
+	species_restricted = list( // They're either far too big or far too small for one.
+		"exclude", /decl/species/obsedai,
+		/decl/species/monkey, /decl/species/monkey/farwa,
+		/decl/species/monkey/neaera, /decl/species/monkey/stok
+	)
 
 	var/has_sensor = 1 // For the crew computer, 2 = unable to change mode.
 	var/sensor_mode = 0

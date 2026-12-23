@@ -115,9 +115,11 @@
 
 // Drops everything that our species can't wear.
 /mob/living/carbon/human/proc/drop_unwearable_items()
+	var/has_shrunk = is_lesser_form() // Most clothes are far too big for us now.
 	for(var/slot in GLOBL.slot_equipment_priority)
-		if(!can_use_slot(slot))
-			drop_from_inventory(get_item_by_slot(slot))
+		var/obj/item/worn = get_item_by_slot(slot)
+		if(isnotnull(worn) && (!can_use_slot(slot) || has_shrunk && !worn.fits_species(species)))
+			drop_from_inventory(worn)
 
 // Returns TRUE if we have something to attach an ID, a belt and the contents of our pockets to.
 /mob/living/carbon/human/proc/has_uniform_slots()

@@ -14,7 +14,7 @@
 	default_language = /decl/language/primitive
 
 	hud_type = /decl/hud_data/monkey
-	wearable_slots = list(SLOT_ID_WEAR_MASK, SLOT_ID_BACK)
+	wearable_slots = list(SLOT_ID_WEAR_MASK, SLOT_ID_BACK, SLOT_ID_WEAR_UNIFORM) // Only a few uniforms fit them.
 
 	mask_icon = 'icons/mob/monkey.dmi'
 	handcuffs_icon = 'icons/mob/monkey.dmi'

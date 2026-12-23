@@ -10,7 +10,7 @@
 	pass_flags = PASS_FLAG_TABLE
 	update_icon = 0		///no need to call regenerate_icon
 
-	hud_type = /datum/hud/monkey
+	hud_type = /datum/hud/nymph
 
 	mob_swap_flags = MONKEY|SLIME|SIMPLE_ANIMAL
 	mob_push_flags = MONKEY|SLIME|SIMPLE_ANIMAL|ALIEN

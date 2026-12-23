@@ -38,6 +38,13 @@
 	icon_state = "waiter"
 	item_state = "waiter"
 	item_color = "waiter"
+	species_restricted = list("exclude", /decl/species/obsedai) // This also comes in monkey sizes.
+	sprite_sheets = list(
+		/decl/species/monkey = 'icons/mob/species/monkey/uniform.dmi',
+		/decl/species/monkey/farwa = 'icons/mob/species/monkey/uniform.dmi',
+		/decl/species/monkey/neaera = 'icons/mob/species/neaera/uniform.dmi',
+		/decl/species/monkey/stok = 'icons/mob/species/stok/uniform.dmi'
+	)
 
 /obj/item/clothing/under/rank/mailman
 	name = "mailman's jumpsuit"
