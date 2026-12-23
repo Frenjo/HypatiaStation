@@ -6,6 +6,7 @@
 		if(istype(wear_mask, /obj/item/clothing/mask/muzzle))
 			return
 
+		was_attacked(M)
 		// "bites" sounds much better than "has bit" or "has bitten"
 		visible_message(SPAN_DANGER("[M] bites [src]!"))
 

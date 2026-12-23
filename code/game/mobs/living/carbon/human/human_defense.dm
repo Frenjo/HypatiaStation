@@ -186,6 +186,10 @@ emp_act
 			I.emp_act(severity)
 	..()
 
+/mob/living/carbon/human/was_attacked(mob/living/attacker, being_cuffed = FALSE)
+	if(isliving(attacker) && attacker != src)
+		species.handle_attacked(src, attacker, being_cuffed)
+
 /mob/living/carbon/human/attacked_by(obj/item/I, mob/living/user, def_zone)
 	if(!I || !user)
 		return FALSE

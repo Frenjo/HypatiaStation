@@ -6,6 +6,9 @@
 
 	..()
 
+	if(M.a_intent == INTENT_HARM || M.a_intent == INTENT_DISARM)
+		was_attacked(M)
+
 	if((M != src) && check_shields(0, M.name))
 		visible_message(SPAN_DANGER("[M] attempted to touch [src]!"))
 		return FALSE

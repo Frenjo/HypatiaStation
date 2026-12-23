@@ -45,6 +45,7 @@
 			C.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been handcuffed (attempt) by [user.name] ([user.ckey])</font>"
 			user.attack_log += "\[[time_stamp()]\] <font color='red'>Attempted to handcuff [C.name] ([C.ckey])</font>"
 			msg_admin_attack("[key_name(user)] attempted to handcuff [key_name(C)]")
+			C.was_attacked(user, TRUE)
 
 			var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human()
 			O.source = user
@@ -159,6 +160,7 @@ var/last_chew = 0
 			var/turf/p_loc_m = target.loc
 			playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
 			user.visible_message(SPAN_DANGER("[user] is trying to put handcuffs on [target]!"))
+			target.was_attacked(user, TRUE)
 			spawn(30)
 				if(!target)
 					return

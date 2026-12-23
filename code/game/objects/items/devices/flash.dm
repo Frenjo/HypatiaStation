@@ -70,6 +70,7 @@
 		var/mob/living/carbon/C = M
 		var/safety = C.eyecheck()
 		if(safety <= 0)
+			M.was_attacked(user)
 			M.Weaken(10)
 			M.flash_screen("e_flash")
 

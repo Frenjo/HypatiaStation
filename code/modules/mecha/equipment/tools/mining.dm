@@ -28,6 +28,9 @@
 
 	chassis.visible_message("<font color='red'><b>[chassis] starts to drill [target]</b></font>", "You hear the drill.")
 	occupant_message("<font color='red'><b>You start to drill [target]</b></font>")
+	if(isliving(target))
+		var/mob/living/victim = target
+		victim.was_attacked(chassis.occupant)
 	var/T = chassis.loc
 	var/C = target.loc	//why are these backwards? we may never know -Pete
 	if(do_after_cooldown(target))

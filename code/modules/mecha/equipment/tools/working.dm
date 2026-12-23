@@ -67,6 +67,7 @@
 		var/radial_message = null
 		if(chassis.occupant.a_intent == INTENT_HARM)
 			if(!is_safety_clamp)
+				M.was_attacked(chassis.occupant)
 				M.take_overall_damage(dam_force)
 				M.adjustOxyLoss(round(dam_force / 2))
 				M.updatehealth()

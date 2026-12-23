@@ -114,6 +114,7 @@
 	if(status)
 		user.lastattacked = L
 		L.lastattacker = user
+		L.was_attacked(user)
 
 		L.Stun(stunforce)
 		L.Weaken(stunforce)

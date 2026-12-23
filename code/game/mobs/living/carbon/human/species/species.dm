@@ -230,11 +230,15 @@
 /decl/species/proc/handle_logout_special(mob/living/carbon/human/H)
 	return
 
-// Called when using the shredding behavior.
 // Called each time somebody conscious processes while nobody's controlling them.
 /decl/species/proc/handle_idle(mob/living/carbon/human/H)
 	H.idle_about(wander_chance, idle_emotes)
 
+// Called when somebody else attacks them or tries to cuff them.
+/decl/species/proc/handle_attacked(mob/living/carbon/human/H, mob/living/attacker, being_cuffed)
+	return
+
+// Called when using the shredding behavior.
 /decl/species/proc/can_shred(mob/living/carbon/human/H)
 	if(H.a_intent != INTENT_HARM)
 		return FALSE

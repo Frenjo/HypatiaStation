@@ -462,6 +462,9 @@
 		// There's no firer to jump to, so this goes to whoever got shot instead.
 		msg_admin_attack("UNKNOWN shot [target_mob] ([target_mob.ckey]) with a [src] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[target_mob.x];Y=[target_mob.y];Z=[target_mob.z]'>JMP</a>)") //BS12 EDIT ALG
 
+	if(isnotnull(firer) && ((damage && !nodamage) || stun || weaken || paralyze || agony))
+		target_mob.was_attacked(firer)
+
 	// Sometimes bullet_act() wants the projectile to keep flying.
 	if(target_mob.bullet_act(src, def_zone) == -1)
 		return FALSE

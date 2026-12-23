@@ -165,6 +165,7 @@
 		assailant.visible_message(SPAN_DANGER("[assailant] starts to tighten \his grip on [affecting]'s neck!"))
 		hud.icon_state = "disarm/kill1"
 		state = GRAB_UPGRADING
+		affecting.was_attacked(assailant)
 		if(do_after(assailant, UPGRADE_KILL_TIMER))
 			if(state == GRAB_KILL)
 				return

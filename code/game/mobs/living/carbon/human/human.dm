@@ -223,6 +223,7 @@
 		return // can't attack while eating!
 
 	if(health > -100)
+		was_attacked(M)
 		visible_message(SPAN_DANGER("The [M.name] glomps [src]!"))
 
 		var/damage = rand(1, 3)
@@ -1089,6 +1090,7 @@
 	species = GET_DECL_INSTANCE(new_species)
 	if(isnotnull(old_species))
 		on_innate_traits_changed(old_species.traits)
+		remove_component(get_component(/datum/component/grudge_holder)) // Our new species might not hold them.
 
 	if(force_organs || !length(organs))
 		species.create_organs(src)

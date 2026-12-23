@@ -2,6 +2,7 @@
  * Monkey Behaviour
  *
  * What monkeys do when nobody's controlling them, on top of wandering around.
+ * Their grudges are handled by /datum/component/grudge_holder.
  */
 /decl/species/monkey
 	// The things that it likes to press.
@@ -11,10 +12,33 @@
 	)
 
 /decl/species/monkey/handle_idle(mob/living/carbon/human/H)
-	..()
 	show_pain(H)
+
+	GET_COMPONENT_FROM(grudge_holder, /datum/component/grudge_holder, H)
+	if(grudge_holder?.act()) // They're too angry to do anything else.
+		return
+
+	..()
 	if(isturf(H.loc) && !H.incapacitated())
 		play(H)
+
+/decl/species/monkey/handle_attacked(mob/living/carbon/human/H, mob/living/attacker, being_cuffed)
+	if(isnotnull(H.client) || H.stat == DEAD || isslime(attacker)) // Slimes are left alone, as xenobiology feeds monkeys to them.
+		return
+	if(!prob(being_cuffed ? 20 : 85))
+		return
+
+	var/datum/component/grudge_holder/grudge_holder = H.add_component(/datum/component/grudge_holder)
+	grudge_holder.add_grudge(attacker)
+
+// They forget about any grudges when they die, or when somebody takes control of them.
+/decl/species/monkey/handle_death(mob/living/carbon/human/H)
+	. = ..()
+	H.remove_component(H.get_component(/datum/component/grudge_holder))
+
+/decl/species/monkey/handle_login_special(mob/living/carbon/human/H)
+	. = ..()
+	H.remove_component(H.get_component(/datum/component/grudge_holder))
 
 // Gets louder the longer that it's been in a lot of pain.
 /decl/species/monkey/proc/show_pain(mob/living/carbon/human/H)
@@ -84,6 +108,7 @@
 	if(prob(50))
 		var/turf/target = locate(H.x + rand(-7, 7), H.y + rand(-7, 7), H.z)
 		if(isnotnull(target) && target != H.loc)
+			I.last_fingerprints = null // Otherwise whoever last touched it would get the blame if it hits somebody.
 			spawn(0) // This waits for it to land.
 				H.throw_item(target)
 			return

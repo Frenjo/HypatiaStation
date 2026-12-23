@@ -78,6 +78,8 @@
 		var/client/assailant = GLOBL.directory[ckey(O.last_fingerprints)]
 		if(assailant && assailant.mob && ismob(assailant.mob))
 			var/mob/M = assailant.mob
+			if(O.throwforce)
+				was_attacked(M)
 
 			attack_log += "\[[time_stamp()]\] <font color='orange'>Has been hit with a thrown [O], last touched by [M.name] ([assailant.ckey])</font>"
 			M.attack_log += "\[[time_stamp()]\] <font color='red'>Hit [src.name] ([src.ckey]) with a thrown [O]</font>"
@@ -177,6 +179,15 @@
 	return round(FIRESUIT_MAX_HEAT_PROTECTION_TEMPERATURE * (fire_stacks / FIRE_MAX_FIRESUIT_STACKS) ** 2)
 
 /*
+ * was_attacked()
+ *
+ * Called when somebody attacks this mob or tries to cuff it, whether or not they manage to.
+ * This isn't called for injections, as mobs which hold grudges would be impossible to treat or test on.
+ */
+/mob/living/proc/was_attacked(mob/living/attacker, being_cuffed = FALSE)
+	return
+
+/*
  * attack_animal()
  * Called when another mob attacks this one with its natural attack, or is friendly to it if it can't deal any damage.
  */
@@ -185,6 +196,7 @@
 		attacker.custom_emote(EMOTE_VISIBLE, "[attacker.friendly] [src].")
 		return
 
+	was_attacked(attacker)
 	show_animal_attack(attacker)
 	attacker.attack_log += "\[[time_stamp()]\] <font color='red'>attacked [name] ([ckey])</font>"
 	attack_log += "\[[time_stamp()]\] <font color='orange'>was attacked by [attacker.name] ([attacker.ckey])</font>"

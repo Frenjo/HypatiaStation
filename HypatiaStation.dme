@@ -285,6 +285,7 @@
 #include "code\game\datums\components\buttoned_clothing.dm"
 #include "code\game\datums\components\construction.dm"
 #include "code\game\datums\components\extendable_weapon.dm"
+#include "code\game\datums\components\grudge_holder.dm"
 #include "code\game\datums\components\gun_holster.dm"
 #include "code\game\datums\components\listen_and_repeat.dm"
 #include "code\game\datums\components\material_container.dm"
