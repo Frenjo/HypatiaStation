@@ -34,12 +34,6 @@
 /obj/machinery/sleeper/right,
 /turf/open/floor/shuttle/white,
 /area/shuttle/escape/centcom)
-"ai" = (
-/obj/structure/table/woodentable,
-/turf/open/floor/holo{
-	icon_state = "grimy"
-	},
-/area/special/holodeck/source/meeting_hall)
 "aj" = (
 /obj/effect/decal/floor/coloured/red{
 	dir = 8
@@ -57,25 +51,12 @@
 "ao" = (
 /turf/closed/wall/shuttle/corner/exterior/white/se,
 /area/shuttle/supply/centcom)
-"ap" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet6-0"
-	},
-/area/special/holodeck/source/meeting_hall)
 "aq" = (
 /obj/structure/shuttle/engine/propulsion/right{
 	dir = 1
 	},
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/centcom/rescue_shuttle/one)
-"ar" = (
-/obj/effect/decal/floor/coloured/green,
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "as" = (
 /obj/structure/shuttle/engine/propulsion/left{
 	dir = 1
@@ -91,12 +72,6 @@
 "ax" = (
 /turf/closed/wall/reinforced/riveted,
 /area/centcom/shuttle_dock/supply)
-"ay" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet3-0"
-	},
-/area/special/holodeck/source/theatre)
 "az" = (
 /turf/closed/wall/shuttle/corner/interior/inverted/ne{
 	icon_state = "swall_inv_floor3"
@@ -170,19 +145,6 @@
 /obj/machinery/computer/ordercomp,
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
-"aO" = (
-/obj/structure/table/holo,
-/obj/item/clothing/gloves/boxing/holo{
-	icon_state = "boxinggreen";
-	item_state = "boxinggreen"
-	},
-/obj/effect/decal/floor/coloured/green{
-	dir = 10
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "aQ" = (
 /obj/effect/decal/floor/industrial/warning/corner{
 	dir = 8
@@ -546,13 +508,6 @@
 	icon_state = "vault"
 	},
 /area/centcom)
-"cn" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet13-5"
-	},
-/area/special/holodeck/source/theatre)
 "co" = (
 /obj/machinery/portable_atmospherics/pump,
 /turf/open/floor/plating/metal/shuttle,
@@ -655,11 +610,6 @@
 /obj/machinery/portable_atmospherics/scrubber,
 /turf/open/floor/plating/metal/shuttle,
 /area/centcom/rescue_shuttle/one)
-"cK" = (
-/turf/open/floor/holo{
-	icon_state = "snow"
-	},
-/area/special/holodeck/source/snow_field)
 "cN" = (
 /obj/structure/table,
 /obj/machinery/light/small{
@@ -973,19 +923,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
-"ec" = (
-/turf/open/floor/beach/sand{
-	icon_state = "desert4";
-	tag = "icon-desert4"
-	},
-/area/special/holodeck/source/beach)
-"ed" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet13-0"
-	},
-/area/special/holodeck/source/meeting_hall)
 "ef" = (
 /obj/effect/decal/floor/industrial/vault,
 /obj/effect/decal/floor/industrial/warning/corner{
@@ -1066,11 +1003,6 @@
 	icon_state = "swall13"
 	},
 /area/shuttle/transport/centcom)
-"ew" = (
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "ey" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -1132,38 +1064,12 @@
 	icon_state = "redbluefull"
 	},
 /area/centcom/tdome/observation)
-"eS" = (
-/obj/structure/holowindow,
-/obj/effect/decal/floor/coloured/red{
-	dir = 8
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
-"eV" = (
-/obj/structure/holohoop{
-	dir = 1
-	},
-/obj/effect/decal/floor/coloured/green,
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "eW" = (
 /obj/effect/decal/floor/industrial/warning/border{
 	dir = 4
 	},
 /turf/open/floor/plating/metal,
 /area/centcom/shuttle_dock/administration)
-"eY" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 1
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "eZ" = (
 /obj/structure/table,
 /obj/item/firstaid/adv{
@@ -1172,13 +1078,6 @@
 	},
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
-"fa" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet7-3"
-	},
-/area/special/holodeck/source/theatre)
 "fb" = (
 /obj/structure/table/reinforced,
 /obj/item/pen,
@@ -1309,17 +1208,6 @@
 	},
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/two)
-"fT" = (
-/turf/open/floor/holo{
-	icon_state = "rampbottom"
-	},
-/area/special/holodeck/source/theatre)
-"fX" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/closed/wall/reinforced/riveted,
-/area/space)
 "fY" = (
 /obj/effect/decal/floor/industrial/warning/border{
 	dir = 4
@@ -1343,13 +1231,6 @@
 	},
 /turf/open/floor/shuttle/purple,
 /area/special/alien)
-"gl" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet14-0"
-	},
-/area/special/holodeck/source/meeting_hall)
 "gm" = (
 /turf/open/floor{
 	dir = 1;
@@ -1369,10 +1250,6 @@
 /obj/machinery/light/small,
 /turf/open/floor/tiled/grey,
 /area/centcom/solitary)
-"gB" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
 "gC" = (
 /obj/structure/stool/bed/chair{
 	dir = 8
@@ -1460,14 +1337,6 @@
 /obj/item/handcuffs,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"hi" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 8
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "hj" = (
 /turf/closed/wall/reinforced/riveted{
 	icon = 'icons/turf/walls/mineral.dmi';
@@ -1478,14 +1347,6 @@
 /obj/machinery/light/small,
 /turf/open/floor/shuttle/white,
 /area/centcom/rescue_shuttle/one)
-"hm" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 4
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "hp" = (
 /turf/closed/wall/shuttle/corner/interior/inverted/sw{
 	icon_state = "swall_inv_floor2"
@@ -1494,16 +1355,6 @@
 "ht" = (
 /turf/closed/wall/reinforced/riveted,
 /area/centcom/tdome)
-"hu" = (
-/obj/structure/table/holo,
-/obj/item/clothing/gloves/boxing/holo,
-/obj/effect/decal/floor/coloured/red{
-	dir = 5
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "hv" = (
 /obj/machinery/vending/coffee,
 /obj/effect/decal/floor/coloured/green,
@@ -1559,18 +1410,6 @@
 /obj/structure/closet/secure/freezer/meat,
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/control)
-"hG" = (
-/obj/structure/table/holo,
-/obj/machinery/readybutton{
-	pixel_y = -24
-	},
-/obj/effect/decal/floor/coloured/red{
-	dir = 9
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "hH" = (
 /obj/machinery/flasher{
 	id = "flash";
@@ -1599,23 +1438,12 @@
 "hN" = (
 /turf/open/floor/wood,
 /area/centcom/living)
-"hS" = (
-/obj/structure/flora/ausbushes/brflowers,
-/obj/effect/decal/floor/siding/wood/border,
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
 "hT" = (
 /turf/closed/wall/shuttle/corner/interior/white/nw,
 /area/shuttle/transport/centcom)
 "hV" = (
 /turf/space,
 /area/shuttle/escape_pod/four/centcom)
-"hW" = (
-/obj/structure/flora/tree/pine,
-/turf/open/floor/holo{
-	icon_state = "snow"
-	},
-/area/special/holodeck/source/snow_field)
 "hY" = (
 /obj/effect/decal/floor/industrial/warning/corner{
 	dir = 4
@@ -1626,18 +1454,6 @@
 /obj/machinery/computer/cloning,
 /turf/open/floor/tiled/white,
 /area/centcom/test)
-"id" = (
-/obj/structure/table/holo,
-/obj/machinery/readybutton{
-	pixel_y = -24
-	},
-/obj/effect/decal/floor/coloured/green{
-	dir = 6
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "if" = (
 /obj/structure/rack,
 /obj/item/clothing/under/color/red,
@@ -1655,13 +1471,6 @@
 "ik" = (
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/one)
-"im" = (
-/obj/structure/flora/ausbushes/grassybush,
-/obj/effect/decal/floor/siding/wood/border{
-	dir = 5
-	},
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
 "ip" = (
 /obj/structure/closet/secure/courtroom,
 /turf/open/floor{
@@ -1688,13 +1497,6 @@
 	},
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/escape/centcom)
-"iy" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet11-0"
-	},
-/area/special/holodeck/source/meeting_hall)
 "iz" = (
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/one)
@@ -1756,14 +1558,6 @@
 	icon_state = "redbluefull"
 	},
 /area/centcom/tdome/observation)
-"iV" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 4
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "iY" = (
 /turf/closed/wall/shuttle/corner/interior/white/nw,
 /area/centcom/rescue_shuttle/two)
@@ -1789,21 +1583,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/living)
-"je" = (
-/turf/open/floor/beach/sand{
-	icon_state = "desert";
-	tag = "icon-desert"
-	},
-/area/special/holodeck/source/beach)
-"jf" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
-"jg" = (
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "jh" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -1872,13 +1651,6 @@
 	},
 /turf/closed/wall/reinforced/riveted,
 /area/centcom/shuttle_dock/arrival)
-"jx" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet11-12"
-	},
-/area/special/holodeck/source/theatre)
 "jA" = (
 /obj/machinery/door/poddoor{
 	id = "ASSAULT1";
@@ -1973,12 +1745,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/tdome/admin)
-"kf" = (
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/closed/wall/reinforced/riveted,
-/area/space)
 "kg" = (
 /obj/item/belt/inflatable,
 /turf/open/floor/beach/sand{
@@ -1998,11 +1764,6 @@
 "ki" = (
 /turf/open/floor/carpet,
 /area/centcom/control)
-"kl" = (
-/turf/open/floor/holo{
-	icon_state = "asteroid7"
-	},
-/area/special/holodeck/source/desert)
 "ko" = (
 /obj/structure/closet/secure/personal/patient,
 /turf/open/floor/shuttle/white,
@@ -2098,12 +1859,6 @@
 /obj/effect/decal/floor/industrial/warning/corner,
 /turf/open/floor/tiled/grey,
 /area/centcom/shuttle_dock/arrival)
-"kW" = (
-/obj/item/beach_ball/holo,
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "kX" = (
 /turf/closed/wall/shuttle/corner/exterior/white/se,
 /area/shuttle/escape/centcom)
@@ -2147,27 +1902,9 @@
 	},
 /turf/open/floor/plating/metal/shuttle/airless,
 /area/shuttle/specops/centcom)
-"lp" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 8
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "lq" = (
 /turf/closed/wall/reinforced/riveted,
 /area/centcom)
-"lr" = (
-/obj/structure/table/holo,
-/obj/item/clothing/gloves/boxing/holo,
-/obj/effect/decal/floor/coloured/red{
-	dir = 9
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "ls" = (
 /obj/effect/decal/floor/coloured/green{
 	dir = 9
@@ -2225,21 +1962,9 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom)
-"lG" = (
-/obj/structure/flora/grass/green,
-/turf/open/floor/holo{
-	icon_state = "snow"
-	},
-/area/special/holodeck/source/snow_field)
 "lJ" = (
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/holding)
-"lM" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet6-2"
-	},
-/area/special/holodeck/source/theatre)
 "lN" = (
 /obj/machinery/door/poddoor{
 	id = "CentComPort";
@@ -2273,12 +1998,6 @@
 	icon_state = "redbluefull"
 	},
 /area/centcom/tdome/observation)
-"lZ" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "asteroid8"
-	},
-/area/special/holodeck/source/desert)
 "mc" = (
 /obj/structure/table/reinforced,
 /obj/item/box,
@@ -2421,11 +2140,6 @@
 	tag = "icon-desert"
 	},
 /area/centcom/holding)
-"na" = (
-/turf/open/floor/holo{
-	icon_state = "asteroid6"
-	},
-/area/special/holodeck/source/desert)
 "ne" = (
 /obj/effect/decal/floor/industrial/warning/border{
 	dir = 8
@@ -2514,13 +2228,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"nv" = (
-/turf/open/floor/beach/sand{
-	dir = 10;
-	icon_state = "beach";
-	tag = "icon-beach (SOUTHWEST)"
-	},
-/area/special/holodeck/source/beach)
 "nx" = (
 /obj/machinery/light{
 	dir = 8
@@ -2537,15 +2244,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"nC" = (
-/obj/structure/piano{
-	icon_state = "piano";
-	tag = "icon-piano"
-	},
-/turf/open/floor/holo{
-	icon_state = "cult"
-	},
-/area/special/holodeck/source/theatre)
 "nI" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/shuttle/blue,
@@ -2573,13 +2271,6 @@
 	},
 /turf/open/floor/linoleum,
 /area/centcom/creed)
-"nM" = (
-/turf/open/floor/beach/sand{
-	dir = 1;
-	icon_state = "beachcorner";
-	tag = "icon-beachcorner (NORTH)"
-	},
-/area/special/holodeck/source/beach)
 "nO" = (
 /obj/machinery/vending/cigarette,
 /obj/effect/decal/floor/coloured/green{
@@ -2703,14 +2394,6 @@
 /obj/effect/mapping_helper/airlock/lock,
 /turf/open/floor/plating/metal/shuttle,
 /area/shuttle/supply/centcom)
-"oB" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 6
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "oC" = (
 /obj/structure/table/woodentable,
 /obj/structure/window/reinforced{
@@ -2812,11 +2495,6 @@
 	},
 /turf/open/floor/tiled/dark,
 /area/centcom)
-"oQ" = (
-/turf/open/floor/holo{
-	icon_state = "grimy"
-	},
-/area/special/holodeck/source/meeting_hall)
 "oR" = (
 /obj/structure/table,
 /obj/item/stack/medical/bruise_pack,
@@ -2846,14 +2524,6 @@
 /obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"oY" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 4
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "oZ" = (
 /turf/open/floor/beach/sand{
 	icon_state = "desert0";
@@ -2892,14 +2562,6 @@
 	},
 /turf/open/floor/shuttle/red,
 /area/shuttle/specops/centcom)
-"pg" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 10
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "ph" = (
 /obj/structure/rack,
 /obj/item/clothing/under/color/green,
@@ -2916,15 +2578,6 @@
 	},
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"pl" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/turf/closed/wall/reinforced/riveted,
-/area/space)
 "pm" = (
 /turf/closed/wall/reinforced/riveted,
 /area/centcom/specops)
@@ -3006,12 +2659,6 @@
 	},
 /turf/open/floor/shuttle/white,
 /area/shuttle/escape/centcom)
-"pK" = (
-/turf/open/floor/holo{
-	dir = 5;
-	icon_state = "1"
-	},
-/area/special/holodeck/source/space)
 "pP" = (
 /obj/machinery/door/airlock/command{
 	name = "Thunderdome Administration";
@@ -3028,14 +2675,6 @@
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"pT" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 4
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "pU" = (
 /turf/closed/wall/shuttle{
 	icon_state = "swall14"
@@ -3092,14 +2731,6 @@
 	},
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/two)
-"qi" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 9
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "qn" = (
 /obj/machinery/computer/card,
 /turf/open/floor/shuttle/red,
@@ -3188,12 +2819,6 @@
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"qM" = (
-/obj/structure/flora/grass/brown,
-/turf/open/floor/holo{
-	icon_state = "snow"
-	},
-/area/special/holodeck/source/snow_field)
 "qN" = (
 /obj/machinery/computer/arcade,
 /turf/open/floor/tiled/cafeteria,
@@ -3204,12 +2829,6 @@
 	icon_state = "plasma14"
 	},
 /area/special/alien)
-"qS" = (
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/turf/closed/wall/reinforced/riveted,
-/area/space)
 "qU" = (
 /obj/structure/table,
 /obj/machinery/light{
@@ -3239,13 +2858,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
-"re" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	icon_state = "asteroid"
-	},
-/area/special/holodeck/source/picnic_area)
 "rf" = (
 /obj/structure/table,
 /obj/item/toolbox/mechanical,
@@ -3280,21 +2892,6 @@
 "rm" = (
 /turf/closed/wall/shuttle/corner/exterior/inverted/sw,
 /area/shuttle/administration/centcom)
-"rp" = (
-/obj/structure/window/reinforced,
-/turf/closed/wall/reinforced/riveted,
-/area/space)
-"rq" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/obj/effect/decal/floor/siding/wood/border,
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
-"rr" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet4-0"
-	},
-/area/special/holodeck/source/meeting_hall)
 "ru" = (
 /turf/closed/wall/shuttle/corner/interior/white/se,
 /area/shuttle/transport/centcom)
@@ -3355,12 +2952,6 @@
 "rO" = (
 /turf/open/floor/tiled/cafeteria,
 /area/centcom/control)
-"rP" = (
-/obj/structure/flora/tree/dead,
-/turf/open/floor/holo{
-	icon_state = "snow"
-	},
-/area/special/holodeck/source/snow_field)
 "rR" = (
 /turf/open/floor{
 	icon_state = "bar"
@@ -3415,12 +3006,6 @@
 	},
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"sa" = (
-/obj/effect/decal/floor/coloured/green,
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "sb" = (
 /obj/structure/table/reinforced,
 /obj/machinery/door/window/northright,
@@ -3489,13 +3074,6 @@
 /obj/effect/decal/floor/coloured/red,
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"ss" = (
-/obj/structure/flora/ausbushes/grassybush,
-/obj/effect/decal/floor/siding/wood/border{
-	dir = 9
-	},
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
 "su" = (
 /obj/structure/closet/secure/freezer/meat,
 /turf/open/floor/tiled/freezer,
@@ -3594,12 +3172,6 @@
 /obj/item/pen,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/administration/centcom)
-"tc" = (
-/obj/effect/decal/floor/coloured/red,
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "ti" = (
 /turf/open/floor/tiled/grey,
 /area/centcom/solitary)
@@ -3791,14 +3363,6 @@
 /obj/effect/decal/floor/industrial/bot,
 /turf/open/floor/plating/metal,
 /area/centcom/specops)
-"uB" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 6
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "uC" = (
 /obj/structure/stool,
 /turf/open/floor/shuttle/blue,
@@ -3812,12 +3376,6 @@
 	icon_state = "swall15inv"
 	},
 /area/shuttle/administration/centcom)
-"uJ" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet2-0"
-	},
-/area/special/holodeck/source/theatre)
 "uK" = (
 /obj/machinery/door/airlock/centcom{
 	name = "Engineering Special Operations";
@@ -3876,19 +3434,6 @@
 	icon_state = "swall_plating"
 	},
 /area/centcom/rescue_shuttle/one)
-"uU" = (
-/obj/structure/table/holo,
-/obj/item/clothing/gloves/boxing/holo{
-	icon_state = "boxinggreen";
-	item_state = "boxinggreen"
-	},
-/obj/effect/decal/floor/coloured/green{
-	dir = 6
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "uZ" = (
 /obj/machinery/light,
 /turf/open/floor/grass,
@@ -3919,12 +3464,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"vh" = (
-/obj/effect/decal/floor/coloured/green,
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "vj" = (
 /obj/structure/mopbucket,
 /obj/effect/decal/floor/industrial/vault,
@@ -3954,12 +3493,6 @@
 /obj/machinery/light,
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
-"vr" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "asteroid11"
-	},
-/area/special/holodeck/source/desert)
 "vu" = (
 /obj/structure/stool/bed/chair{
 	dir = 4
@@ -4024,13 +3557,6 @@
 	icon_state = "vault"
 	},
 /area/centcom)
-"vH" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet9-0"
-	},
-/area/special/holodeck/source/meeting_hall)
 "vK" = (
 /obj/effect/decal/cleanable/blood,
 /obj/machinery/light/small,
@@ -4069,14 +3595,6 @@
 /obj/machinery/light/small,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/administration/centcom)
-"wa" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 1
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "wb" = (
 /obj/effect/decal/floor/industrial/warning/border{
 	dir = 8
@@ -4086,13 +3604,6 @@
 "wc" = (
 /turf/closed/wall/shuttle/corner/exterior/white/sw,
 /area/shuttle/supply/centcom)
-"wf" = (
-/obj/structure/flora/ausbushes/brflowers,
-/obj/effect/decal/floor/siding/wood/border{
-	dir = 1
-	},
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
 "wl" = (
 /obj/structure/table,
 /obj/item/clothing/under/rainbow,
@@ -4159,12 +3670,6 @@
 	},
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/escape/centcom)
-"wJ" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "asteroid3"
-	},
-/area/special/holodeck/source/desert)
 "wK" = (
 /obj/machinery/vending/coffee,
 /obj/effect/decal/floor/coloured/green,
@@ -4328,14 +3833,6 @@
 	},
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
-"xJ" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 5
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "xK" = (
 /obj/effect/decal/floor/coloured/green/corner{
 	dir = 1
@@ -4442,43 +3939,15 @@
 	},
 /turf/open/floor/reinforced,
 /area/centcom/control)
-"yn" = (
-/turf/open/floor/holo{
-	dir = 5;
-	icon_state = "17"
-	},
-/area/special/holodeck/source/space)
 "yo" = (
 /turf/open/floor/grass,
 /area/centcom/living)
 "yr" = (
 /turf/closed/wall/reinforced/riveted,
 /area/space)
-"ys" = (
-/obj/effect/landmark{
-	name = "Holocarp Spawn"
-	},
-/turf/open/floor/holo{
-	icon_state = "engine";
-	name = "Holodeck Projector Floor"
-	},
-/area/special/holodeck/source/wildlife)
 "yt" = (
 /turf/open/floor/shuttle/white,
 /area/shuttle/escape/centcom)
-"yx" = (
-/obj/structure/flora/grass/both,
-/turf/open/floor/holo{
-	icon_state = "snow"
-	},
-/area/special/holodeck/source/snow_field)
-"yy" = (
-/obj/item/clothing/glasses/sunglasses,
-/turf/open/floor/beach/sand{
-	icon_state = "desert0";
-	tag = "icon-desert0"
-	},
-/area/special/holodeck/source/beach)
 "yz" = (
 /obj/structure/stool/bed/chair/office/dark{
 	dir = 8
@@ -4703,22 +4172,11 @@
 	icon_state = "carpetside"
 	},
 /area/centcom/control)
-"zZ" = (
-/turf/open/floor/holo/burnmix,
-/area/special/holodeck/source/burn_test)
 "Aa" = (
 /obj/structure/table,
 /obj/item/reagent_holder/food/drinks/cans/cola,
 /turf/open/floor/tiled/freezer,
 /area/centcom/holding)
-"Ac" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 8
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "Ae" = (
 /obj/structure/table,
 /obj/item/stack/sheet/plasma,
@@ -4745,14 +4203,6 @@
 /obj/machinery/sleeper/right,
 /turf/open/floor/shuttle/white,
 /area/centcom/rescue_shuttle/two)
-"Ao" = (
-/obj/effect/overlay/palmtree_l,
-/obj/effect/overlay/coconut,
-/turf/open/floor/beach/sand{
-	icon_state = "desert0";
-	tag = "icon-desert0"
-	},
-/area/special/holodeck/source/beach)
 "Aw" = (
 /obj/structure/closet/secure/bar,
 /turf/open/floor/tiled/cafeteria,
@@ -4763,12 +4213,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom/shuttle_dock/arrival)
-"Ay" = (
-/turf/open/floor/holo{
-	dir = 6;
-	icon_state = "carpetsymbol"
-	},
-/area/special/holodeck/source/meeting_hall)
 "AB" = (
 /obj/machinery/door/airlock/glass/security{
 	name = "Shuttle Cell 2";
@@ -4796,20 +4240,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"AJ" = (
-/turf/open/floor/beach/sand{
-	icon_state = "desert3";
-	tag = "icon-desert3"
-	},
-/area/special/holodeck/source/beach)
-"AM" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 9
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "AN" = (
 /obj/structure/closet/secure/courtroom,
 /turf/open/floor/carpet,
@@ -4836,13 +4266,6 @@
 	},
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/one)
-"AX" = (
-/obj/effect/overlay/palmtree_r,
-/turf/open/floor/beach/sand{
-	icon_state = "desert";
-	tag = "icon-desert"
-	},
-/area/special/holodeck/source/beach)
 "Bb" = (
 /obj/effect/decal/floor/industrial/warning/border{
 	dir = 4
@@ -4943,12 +4366,6 @@
 	icon_state = "panelscorched"
 	},
 /area/centcom/solitary)
-"BN" = (
-/turf/open/floor/beach/sand{
-	icon_state = "beachcorner";
-	tag = "icon-beachcorner"
-	},
-/area/special/holodeck/source/beach)
 "BO" = (
 /obj/structure/closet/walllocker/emerglocker/east,
 /obj/machinery/light/small{
@@ -5047,14 +4464,6 @@
 	},
 /turf/closed/wall/reinforced/riveted,
 /area/centcom)
-"Co" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 9
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "Cr" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -5264,10 +4673,6 @@
 	},
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/escape/centcom)
-"Dy" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
 "Dz" = (
 /obj/structure/shuttle/engine/heater,
 /obj/structure/window/reinforced{
@@ -5355,14 +4760,6 @@
 	},
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/escape/centcom)
-"DV" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 8
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "DX" = (
 /obj/item/radio/intercom{
 	pixel_y = 25
@@ -5375,14 +4772,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"Ed" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 8
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "Ee" = (
 /obj/structure/table,
 /obj/effect/decal/floor/coloured/green{
@@ -5520,14 +4909,6 @@
 /obj/machinery/computer/crew,
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
-"EV" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 5
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "EW" = (
 /obj/machinery/sleep_console/right,
 /turf/open/floor/shuttle/white,
@@ -5551,17 +4932,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/tdome/admin)
-"Fg" = (
-/obj/structure/holowindow{
-	dir = 1
-	},
-/obj/effect/decal/floor/coloured/green{
-	dir = 4
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "Fh" = (
 /obj/machinery/vending/cigarette,
 /turf/open/floor/tiled/cafeteria,
@@ -5583,13 +4953,6 @@
 	},
 /turf/open/floor/tiled/dark,
 /area/centcom/control)
-"Fm" = (
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/structure/window/reinforced,
-/turf/closed/wall/reinforced/riveted,
-/area/space)
 "Fn" = (
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/two)
@@ -5658,20 +5021,6 @@
 /obj/machinery/computer/med_data,
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
-"FK" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet7-0"
-	},
-/area/special/holodeck/source/meeting_hall)
-"FM" = (
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/turf/closed/wall/reinforced/riveted,
-/area/space)
 "FN" = (
 /obj/effect/decal/floor/industrial/warning/corner{
 	dir = 8
@@ -5706,13 +5055,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/tdome/admin)
-"FS" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet15-15"
-	},
-/area/special/holodeck/source/theatre)
 "FT" = (
 /obj/structure/stool/bed/chair{
 	dir = 4;
@@ -5737,12 +5079,6 @@
 	},
 /turf/open/floor/grass,
 /area/centcom)
-"Gj" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	icon_state = "cult"
-	},
-/area/special/holodeck/source/theatre)
 "Gk" = (
 /obj/item/firstaid/regular{
 	pixel_x = 2;
@@ -5904,14 +5240,6 @@
 	icon_state = "carpetside"
 	},
 /area/centcom/control)
-"Hq" = (
-/obj/structure/rack,
-/obj/item/clothing/under/dress/dress_saloon,
-/obj/item/clothing/head/hairflower,
-/turf/open/floor/holo{
-	icon_state = "cult"
-	},
-/area/special/holodeck/source/theatre)
 "Hr" = (
 /obj/structure/closet/secure/bar,
 /turf/open/floor/tiled/freezer,
@@ -5979,11 +5307,6 @@
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"HF" = (
-/turf/open/floor/holo{
-	icon_state = "cult"
-	},
-/area/special/holodeck/source/theatre)
 "HG" = (
 /turf/closed/wall/shuttle/corner/interior/white/sw,
 /area/shuttle/escape/centcom)
@@ -6013,13 +5336,6 @@
 	},
 /turf/open/floor/tiled/freezer,
 /area/centcom/holding)
-"HW" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/obj/effect/decal/floor/siding/wood/border{
-	dir = 1
-	},
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
 "Ib" = (
 /obj/machinery/door/poddoor{
 	id = "ASSAULT3";
@@ -6075,12 +5391,6 @@
 /obj/machinery/light/small,
 /turf/open/floor/shuttle/red/brig,
 /area/shuttle/escape/centcom)
-"Ix" = (
-/obj/structure/holowindow,
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "Iy" = (
 /obj/machinery/light{
 	dir = 1
@@ -6285,13 +5595,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"JK" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet9-4"
-	},
-/area/special/holodeck/source/theatre)
 "JL" = (
 /obj/structure/stool/bed/chair{
 	dir = 1
@@ -6324,15 +5627,6 @@
 	icon_state = "swall11"
 	},
 /area/shuttle/transport/centcom)
-"Ke" = (
-/obj/structure/holowindow,
-/obj/effect/decal/floor/coloured/red{
-	dir = 4
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "Kg" = (
 /obj/item/reagent_holder/food/drinks/cans/cola,
 /obj/structure/table,
@@ -6433,14 +5727,6 @@
 	},
 /turf/open/floor/tiled/dark,
 /area/centcom/control)
-"KO" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 10
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "KP" = (
 /turf/closed/wall/shuttle/corner/interior/inverted/se,
 /area/shuttle/administration/centcom)
@@ -6450,14 +5736,6 @@
 	icon_state = "redbluefull"
 	},
 /area/centcom/tdome/observation)
-"KU" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 8
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "KV" = (
 /turf/open/floor/tiled/grey,
 /area/centcom/shuttle_dock/arrival)
@@ -6508,14 +5786,6 @@
 /obj/machinery/dna_scannernew,
 /turf/open/floor/shuttle/white,
 /area/shuttle/administration/centcom)
-"Ls" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 6
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "Lu" = (
 /obj/structure/table/reinforced,
 /obj/structure/window/reinforced{
@@ -6567,15 +5837,6 @@
 	},
 /turf/open/floor/plating/metal/shuttle,
 /area/centcom/rescue_shuttle/one)
-"LH" = (
-/obj/effect/decal/floor/siding/black/border{
-	dir = 1
-	},
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "wood"
-	},
-/area/special/holodeck/source/theatre)
 "LI" = (
 /obj/structure/stool/bed/chair,
 /turf/open/floor/shuttle/red,
@@ -6667,12 +5928,6 @@
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"Mj" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "wood"
-	},
-/area/special/holodeck/source/theatre)
 "Mk" = (
 /turf/open/floor/carpet,
 /area/centcom/living)
@@ -6681,15 +5936,6 @@
 /obj/item/card/id/captains_spare,
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
-"Mq" = (
-/obj/structure/table/holo,
-/obj/effect/decal/floor/coloured/green{
-	dir = 10
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "Mu" = (
 /obj/effect/decal/floor/industrial/vault,
 /obj/machinery/light{
@@ -6732,18 +5978,6 @@
 "MD" = (
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"ME" = (
-/turf/open/floor/beach/sand{
-	icon_state = "seashallow";
-	tag = "icon-seashallow"
-	},
-/area/special/holodeck/source/beach)
-"MF" = (
-/turf/open/floor/beach/sand{
-	icon_state = "beach";
-	tag = "icon-beach"
-	},
-/area/special/holodeck/source/beach)
 "MG" = (
 /turf/open/floor/shuttle/white,
 /area/centcom/rescue_shuttle/one)
@@ -6765,13 +5999,6 @@
 /obj/machinery/light/small,
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/administration/centcom)
-"MM" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet15-0"
-	},
-/area/special/holodeck/source/meeting_hall)
 "MN" = (
 /turf/open/floor/plating/metal,
 /area/centcom/shuttle_dock/administration)
@@ -6797,12 +6024,6 @@
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal/shuttle,
 /area/shuttle/escape/centcom)
-"Nf" = (
-/turf/open/floor/beach/sand{
-	icon_state = "desert1";
-	tag = "icon-desert1"
-	},
-/area/special/holodeck/source/beach)
 "Ng" = (
 /obj/structure/rack,
 /obj/item/box/flashbangs,
@@ -6849,12 +6070,6 @@
 "Nw" = (
 /turf/closed/wall/shuttle/corner/exterior/white/nw,
 /area/shuttle/escape/centcom)
-"Nx" = (
-/turf/open/floor/holo{
-	icon_state = "engine";
-	name = "Holodeck Projector Floor"
-	},
-/area/special/holodeck/source/wildlife)
 "Nz" = (
 /obj/structure/disposalpipe/trunk{
 	dir = 1
@@ -6894,11 +6109,6 @@
 /obj/machinery/portable_atmospherics/pump,
 /turf/open/floor/plating/metal/shuttle,
 /area/centcom/rescue_shuttle/two)
-"NG" = (
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "NH" = (
 /obj/structure/stool/bed/chair,
 /obj/structure/disposalpipe/segment,
@@ -6986,15 +6196,6 @@
 	},
 /turf/closed/wall/reinforced/riveted,
 /area/centcom/shuttle_dock/ferry)
-"Og" = (
-/obj/structure/table/holo,
-/obj/effect/decal/floor/coloured/red{
-	dir = 5
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "Oh" = (
 /obj/effect/landmark{
 	name = "Marauder Exit"
@@ -7020,14 +6221,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"On" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 4
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "Op" = (
 /obj/machinery/vending/snack,
 /obj/effect/decal/floor/coloured/green{
@@ -7035,12 +6228,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"Or" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "asteroid2"
-	},
-/area/special/holodeck/source/desert)
 "Ot" = (
 /turf/closed/wall/reinforced/riveted,
 /area/centcom/creed)
@@ -7057,13 +6244,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom)
-"OD" = (
-/obj/structure/table/woodentable,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/holo{
-	icon_state = "asteroid"
-	},
-/area/special/holodeck/source/picnic_area)
 "OE" = (
 /obj/machinery/vending/tool,
 /obj/effect/decal/floor/industrial/vault,
@@ -7073,14 +6253,6 @@
 /obj/machinery/computer/shuttle_control/emergency,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
-"OG" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 4
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "OH" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -7096,14 +6268,6 @@
 /obj/machinery/sleeper,
 /turf/open/floor/shuttle/white,
 /area/centcom/rescue_shuttle/one)
-"OL" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 8
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/empty_court)
 "OP" = (
 /obj/effect/decal/floor/industrial/warning/corner{
 	dir = 8
@@ -7219,26 +6383,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/centcom/tdome)
-"Pz" = (
-/obj/structure/holohoop,
-/obj/effect/decal/floor/coloured/red{
-	dir = 1
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
-"PA" = (
-/obj/structure/table/holo,
-/obj/item/clothing/head/helmet/thunderdome,
-/obj/item/clothing/suit/armor/tdome/green,
-/obj/item/clothing/under/color/green,
-/obj/item/holo/esword/green,
-/obj/effect/decal/floor/coloured/green,
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "PB" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/forcefield{
@@ -7249,16 +6393,6 @@
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
 /area/centcom/tdome)
-"PE" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet8-0"
-	},
-/area/special/holodeck/source/meeting_hall)
-"PG" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
 "PI" = (
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
@@ -7362,14 +6496,6 @@
 /obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"Qe" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 8
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "Qj" = (
 /obj/structure/stool/bed/chair{
 	dir = 8;
@@ -7450,11 +6576,6 @@
 	},
 /turf/open/floor/tiled/dark,
 /area/centcom/creed)
-"QH" = (
-/turf/open/floor/holo{
-	icon_state = "asteroid5"
-	},
-/area/special/holodeck/source/desert)
 "QK" = (
 /obj/effect/decal/floor/industrial/bot/vault,
 /obj/effect/decal/floor/industrial/warning/corner{
@@ -7533,13 +6654,6 @@
 	},
 /turf/open/floor/plating/metal/shuttle,
 /area/shuttle/transport/centcom)
-"Rg" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet5-1"
-	},
-/area/special/holodeck/source/theatre)
 "Rh" = (
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
@@ -7620,12 +6734,6 @@
 	icon_state = "carpetside"
 	},
 /area/centcom/control)
-"Rz" = (
-/turf/open/floor/holo{
-	icon_state = "engine";
-	name = "Holodeck Projector Floor"
-	},
-/area/special/holodeck/source/plating)
 "RC" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -7658,14 +6766,6 @@
 /obj/effect/decal/floor/industrial/vault,
 /turf/open/floor/tiled/dark,
 /area/centcom/specops)
-"RL" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 4
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "RO" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/plating/metal,
@@ -7769,26 +6869,9 @@
 /obj/machinery/light/small,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/supply/centcom)
-"SC" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet10-8"
-	},
-/area/special/holodeck/source/theatre)
 "SD" = (
 /turf/space,
 /area/shuttle/arrival/centcom)
-"SE" = (
-/obj/structure/holowindow{
-	dir = 1
-	},
-/obj/effect/decal/floor/coloured/green{
-	dir = 8
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "SG" = (
 /obj/structure/closet/secure/personal/standard,
 /turf/open/floor/carpet,
@@ -7807,27 +6890,12 @@
 /obj/effect/decal/floor/industrial/bot,
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
-"SN" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 10
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "SO" = (
 /obj/structure/stool/bed/chair{
 	dir = 1
 	},
 /turf/open/floor/linoleum,
 /area/centcom/creed)
-"SP" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet5-0"
-	},
-/area/special/holodeck/source/meeting_hall)
 "ST" = (
 /obj/structure/shuttle/engine/heater{
 	dir = 8
@@ -7843,12 +6911,6 @@
 	tag = "icon-beach"
 	},
 /area/centcom/holding)
-"Tb" = (
-/turf/open/floor/holo{
-	dir = 5;
-	icon_state = "22"
-	},
-/area/special/holodeck/source/space)
 "Te" = (
 /obj/structure/reagent_dispenser/beerkeg,
 /turf/open/floor{
@@ -7921,14 +6983,6 @@
 	},
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
-"Tv" = (
-/obj/structure/holowindow{
-	dir = 1
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "Tz" = (
 /obj/machinery/light/small,
 /turf/open/floor/shuttle/red,
@@ -7973,19 +7027,6 @@
 	},
 /turf/open/floor/carpet,
 /area/centcom/control)
-"TN" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet1-0"
-	},
-/area/special/holodeck/source/theatre)
-"TQ" = (
-/obj/item/belt/inflatable,
-/turf/open/floor/beach/sand{
-	icon_state = "desert1";
-	tag = "icon-desert1"
-	},
-/area/special/holodeck/source/beach)
 "TS" = (
 /obj/machinery/cell_charger,
 /obj/structure/table,
@@ -8075,11 +7116,6 @@
 /obj/structure/stool/bed/chair,
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/two)
-"UE" = (
-/turf/open/floor/holo{
-	icon_state = "asteroid"
-	},
-/area/special/holodeck/source/desert)
 "UG" = (
 /obj/machinery/light,
 /turf/open/floor/tiled/grey,
@@ -8096,12 +7132,6 @@
 	icon_state = "redyellowfull"
 	},
 /area/centcom/living)
-"UV" = (
-/obj/effect/landmark{
-	name = "Atmospheric Test Start"
-	},
-/turf/open/floor/holo/burnmix,
-/area/special/holodeck/source/burn_test)
 "UY" = (
 /turf/open/floor/reinforced,
 /area/centcom/control)
@@ -8115,14 +7145,6 @@
 /obj/item/melee/energy/sword/red,
 /turf/open/floor/tiled/dark,
 /area/centcom)
-"Vb" = (
-/obj/effect/decal/floor/coloured/green{
-	dir = 5
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
 "Vc" = (
 /obj/structure/stool/bed/chair/office/dark,
 /obj/effect/decal/floor/industrial/bot/vault,
@@ -8233,12 +7255,6 @@
 /obj/item/bedsheet,
 /turf/open/floor/carpet,
 /area/centcom/living)
-"Wj" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/turf/open/floor/holo{
-	icon_state = "asteroid"
-	},
-/area/special/holodeck/source/desert)
 "Wm" = (
 /obj/machinery/door/airlock/hatch{
 	name = "Cockpit";
@@ -8257,12 +7273,6 @@
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
 /area/centcom/shuttle_dock/emergency)
-"Wp" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet14-10"
-	},
-/area/special/holodeck/source/theatre)
 "Wq" = (
 /obj/machinery/vending/wallmed1{
 	name = "Emergency NanoMed";
@@ -8285,12 +7295,6 @@
 	opacity = 1
 	},
 /area/special/beach)
-"WB" = (
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "asteroid1"
-	},
-/area/special/holodeck/source/desert)
 "WD" = (
 /obj/structure/rack,
 /obj/item/gun/energy/ion,
@@ -8375,19 +7379,6 @@
 /obj/machinery/light,
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape/centcom)
-"Xe" = (
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
-"Xf" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 1
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/boxing_court)
 "Xg" = (
 /turf/open/floor{
 	icon_state = "platingdmg3"
@@ -8404,13 +7395,6 @@
 	},
 /turf/open/floor/shuttle/red/brig,
 /area/shuttle/escape/centcom)
-"Xl" = (
-/turf/open/floor/beach/sand{
-	dir = 6;
-	icon_state = "beach";
-	tag = "icon-beach (SOUTHEAST)"
-	},
-/area/special/holodeck/source/beach)
 "Xn" = (
 /obj/machinery/recharger{
 	pixel_y = 4
@@ -8434,27 +7418,6 @@
 	},
 /turf/open/floor/shuttle/red,
 /area/centcom/rescue_shuttle/one)
-"Xs" = (
-/obj/structure/flora/ausbushes/grassybush,
-/obj/effect/decal/floor/siding/wood/border{
-	dir = 10
-	},
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
-"Xt" = (
-/obj/effect/decal/floor/coloured/red{
-	dir = 4
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/basketball_court)
-"Xu" = (
-/turf/open/floor/beach/sand{
-	icon_state = "desert0";
-	tag = "icon-desert0"
-	},
-/area/special/holodeck/source/beach)
 "Xv" = (
 /obj/structure/stool/bed/chair,
 /obj/machinery/light/small{
@@ -8621,13 +7584,6 @@
 	icon_state = "floorscorched1"
 	},
 /area/centcom/solitary)
-"YN" = (
-/obj/structure/holostool,
-/turf/open/floor/holo{
-	dir = 4;
-	icon_state = "carpet10-0"
-	},
-/area/special/holodeck/source/meeting_hall)
 "YO" = (
 /obj/effect/decal/floor/coloured/green{
 	dir = 4
@@ -8660,13 +7616,6 @@
 	icon_state = "carpetsymbol"
 	},
 /area/centcom/living)
-"YT" = (
-/obj/item/beach_ball,
-/turf/open/floor/beach/sand{
-	icon_state = "desert";
-	tag = "icon-desert"
-	},
-/area/special/holodeck/source/beach)
 "YU" = (
 /obj/structure/table,
 /obj/item/box/donkpockets{
@@ -8704,12 +7653,6 @@
 	icon_state = "carpetside"
 	},
 /area/centcom/control)
-"Zc" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/holo{
-	icon_state = "asteroid"
-	},
-/area/special/holodeck/source/picnic_area)
 "Zd" = (
 /obj/structure/table,
 /obj/item/hand_labeler,
@@ -8735,13 +7678,6 @@
 	},
 /turf/open/floor/tiled/dark,
 /area/centcom/control)
-"Zk" = (
-/obj/effect/landmark/costume,
-/obj/structure/rack,
-/turf/open/floor/holo{
-	icon_state = "cult"
-	},
-/area/special/holodeck/source/theatre)
 "Zn" = (
 /obj/machinery/light{
 	dir = 8
@@ -8749,19 +7685,6 @@
 /obj/machinery/vending/cola,
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/two)
-"Zo" = (
-/obj/structure/table/holo,
-/obj/item/clothing/head/helmet/thunderdome,
-/obj/item/clothing/suit/armor/tdome/red,
-/obj/item/clothing/under/color/red,
-/obj/item/holo/esword/red,
-/obj/effect/decal/floor/coloured/red{
-	dir = 1
-	},
-/turf/open/floor/holo{
-	icon_state = "floor"
-	},
-/area/special/holodeck/source/thunderdome_court)
 "Zp" = (
 /obj/machinery/light/small,
 /turf/open/floor{
@@ -8781,25 +7704,12 @@
 "Zs" = (
 /turf/open/floor/grass,
 /area/centcom)
-"Zt" = (
-/obj/structure/flora/ausbushes/sparsegrass,
-/turf/open/floor/holo{
-	icon_state = "asteroid"
-	},
-/area/special/holodeck/source/desert)
 "Zv" = (
 /obj/structure/shuttle/engine/propulsion/right{
 	dir = 4
 	},
 /turf/open/floor/plating/metal/shuttle,
 /area/shuttle/administration/centcom)
-"Zx" = (
-/obj/structure/flora/ausbushes/grassybush,
-/obj/effect/decal/floor/siding/wood/border{
-	dir = 6
-	},
-/turf/open/floor/holo/grass,
-/area/special/holodeck/source/picnic_area)
 "Zy" = (
 /obj/effect/window_spawner/reinforced,
 /turf/open/floor/plating/metal,
@@ -63402,29 +62312,29 @@ ua
 ua
 "}
 (213,1,1) = {"
-yr
-qS
-qS
-qS
-qS
-qS
-qS
-qS
-qS
-qS
-qS
-yr
-qS
-qS
-qS
-qS
-qS
-qS
-qS
-qS
-qS
-qS
-yr
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -63659,29 +62569,29 @@ ua
 ua
 "}
 (214,1,1) = {"
-rp
-UE
-UE
-UE
-UE
-kl
-UE
-UE
-UE
-UE
-Zt
-FM
-pK
-yn
-Tb
-pK
-yn
-Tb
-pK
-yn
-Tb
-pK
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -63916,29 +62826,29 @@ ua
 ua
 "}
 (215,1,1) = {"
-rp
-UE
-Wj
-Or
-UE
-UE
-kl
-Wj
-UE
-WB
-UE
-FM
-yn
-Tb
-pK
-yn
-Tb
-pK
-yn
-Tb
-pK
-yn
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -64173,29 +63083,29 @@ ua
 ua
 "}
 (216,1,1) = {"
-rp
-na
-UE
-UE
-Zt
-UE
-UE
-kl
-UE
-UE
-wJ
-FM
-Tb
-pK
-yn
-Tb
-pK
-yn
-Tb
-pK
-yn
-Tb
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -64430,29 +63340,29 @@ ua
 ua
 "}
 (217,1,1) = {"
-rp
-UE
-UE
-UE
-vr
-UE
-UE
-UE
-kl
-UE
-UE
-FM
-pK
-yn
-Tb
-pK
-yn
-Tb
-pK
-yn
-Tb
-pK
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -64687,29 +63597,29 @@ ua
 ua
 "}
 (218,1,1) = {"
-rp
-UE
-lZ
-UE
-UE
-UE
-QH
-Zt
-UE
-kl
-Wj
-FM
-yn
-Tb
-pK
-yn
-Tb
-pK
-yn
-Tb
-pK
-yn
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -64944,29 +63854,29 @@ ua
 ua
 "}
 (219,1,1) = {"
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -65201,29 +64111,29 @@ ua
 ua
 "}
 (220,1,1) = {"
-rp
-Dy
-jf
-hS
-Zc
-im
-Zx
-Zc
-wf
-jf
-Dy
-FM
-cK
-cK
-cK
-cK
-cK
-cK
-cK
-qM
-cK
-cK
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -65458,29 +64368,29 @@ ua
 ua
 "}
 (221,1,1) = {"
-rp
-gB
-PG
-rq
-Zc
-re
-re
-Zc
-HW
-PG
-gB
-FM
-cK
-yx
-cK
-cK
-cK
-rP
-cK
-cK
-lG
-cK
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -65715,29 +64625,29 @@ ua
 ua
 "}
 (222,1,1) = {"
-rp
-Dy
-jf
-hS
-Zc
-OD
-OD
-Zc
-wf
-jf
-Dy
-FM
-cK
-cK
-cK
-cK
-cK
-cK
-cK
-cK
-cK
-cK
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -65972,29 +64882,29 @@ ua
 ua
 "}
 (223,1,1) = {"
-rp
-gB
-PG
-rq
-Zc
-re
-re
-Zc
-HW
-PG
-gB
-FM
-cK
-cK
-hW
-cK
-lG
-cK
-cK
-cK
-rP
-cK
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -66229,29 +65139,29 @@ ua
 ua
 "}
 (224,1,1) = {"
-rp
-Dy
-jf
-hS
-Zc
-ss
-Xs
-Zc
-wf
-jf
-Dy
-FM
-cK
-cK
-cK
-cK
-cK
-cK
-yx
-cK
-cK
-qM
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -66486,29 +65396,29 @@ ua
 ua
 "}
 (225,1,1) = {"
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -66743,29 +65653,29 @@ ua
 ua
 "}
 (226,1,1) = {"
-rp
-Hq
-HF
-nC
-LH
-Mj
-Mj
-uJ
-ay
-ay
-TN
-FM
-oQ
-oQ
-oQ
-oQ
-oQ
-oQ
-oQ
-oQ
-oQ
-oQ
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -67000,29 +65910,29 @@ ua
 ua
 "}
 (227,1,1) = {"
-rp
-Zk
-HF
-Gj
-LH
-lM
-fa
-fa
-fa
-fa
-Rg
-FM
-oQ
-rr
-ai
-oQ
-ap
-FK
-FK
-FK
-SP
-oQ
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -67257,29 +66167,29 @@ ua
 ua
 "}
 (228,1,1) = {"
-rp
-Zk
-HF
-HF
-LH
-Wp
-FS
-FS
-FS
-FS
-cn
-FM
-oQ
-Ay
-ai
-oQ
-gl
-MM
-MM
-MM
-ed
-oQ
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -67514,29 +66424,29 @@ ua
 ua
 "}
 (229,1,1) = {"
-rp
-Zk
-HF
-HF
-LH
-SC
-jx
-jx
-jx
-jx
-JK
-FM
-oQ
-PE
-ai
-oQ
-YN
-iy
-iy
-iy
-vH
-oQ
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -67771,29 +66681,29 @@ ua
 ua
 "}
 (230,1,1) = {"
-rp
-Zk
-HF
-fT
-Mj
-Mj
-Mj
-uJ
-ay
-ay
-TN
-FM
-oQ
-oQ
-oQ
-oQ
-oQ
-oQ
-oQ
-oQ
-oQ
-oQ
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -68028,29 +66938,29 @@ ua
 ua
 "}
 (231,1,1) = {"
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -68285,29 +67195,29 @@ ua
 ua
 "}
 (232,1,1) = {"
-rp
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-Fm
-qi
-lp
-lp
-lp
-SN
-Co
-DV
-DV
-DV
-KO
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -68542,29 +67452,29 @@ ua
 ua
 "}
 (233,1,1) = {"
-rp
-Nx
-ys
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-ys
-Nx
-Fm
-qi
-lp
-SN
-NG
-tc
-wa
-NG
-vh
-DV
-KO
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -68799,29 +67709,29 @@ ua
 ua
 "}
 (234,1,1) = {"
-rp
-Nx
-Nx
-Nx
-Nx
-ys
-ys
-Nx
-Nx
-Nx
-Nx
-Fm
-Pz
-NG
-tc
-NG
-tc
-wa
-kW
-vh
-NG
-eV
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -69056,29 +67966,29 @@ ua
 ua
 "}
 (235,1,1) = {"
-rp
-Nx
-ys
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-ys
-Nx
-Fm
-EV
-Xt
-oB
-NG
-tc
-wa
-NG
-vh
-pT
-Ls
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -69313,29 +68223,29 @@ ua
 ua
 "}
 (236,1,1) = {"
-rp
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-Nx
-Fm
-EV
-Xt
-Xt
-Xt
-oB
-Vb
-pT
-pT
-pT
-Ls
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -69570,29 +68480,29 @@ ua
 ua
 "}
 (237,1,1) = {"
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -69827,29 +68737,29 @@ ua
 ua
 "}
 (238,1,1) = {"
-rp
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Fm
-je
-Xu
-je
-Nf
-je
-Xu
-BN
-Xl
-ME
-ME
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -70084,29 +68994,29 @@ ua
 ua
 "}
 (239,1,1) = {"
-rp
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Fm
-Nf
-AX
-yy
-je
-ec
-BN
-Xl
-ME
-ME
-ME
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -70341,29 +69251,29 @@ ua
 ua
 "}
 (240,1,1) = {"
-rp
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Fm
-ec
-AJ
-je
-Xu
-je
-MF
-ME
-ME
-ME
-ME
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -70598,29 +69508,29 @@ ua
 ua
 "}
 (241,1,1) = {"
-rp
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Fm
-je
-Ao
-Nf
-AJ
-TQ
-nM
-nv
-ME
-ME
-ME
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -70855,29 +69765,29 @@ ua
 ua
 "}
 (242,1,1) = {"
-rp
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Rz
-Fm
-Xu
-YT
-je
-Xu
-ec
-Nf
-nM
-nv
-ME
-ME
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -71112,29 +70022,29 @@ ua
 ua
 "}
 (243,1,1) = {"
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -71369,29 +70279,29 @@ ua
 ua
 "}
 (244,1,1) = {"
-rp
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-Fm
-hG
-Ed
-Ed
-Ed
-eS
-SE
-Ac
-Ac
-Ac
-Mq
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -71626,29 +70536,29 @@ ua
 ua
 "}
 (245,1,1) = {"
-rp
-zZ
-UV
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-UV
-zZ
-Fm
-Zo
-Xe
-Xe
-Xe
-Ix
-Tv
-Xe
-Xe
-Xe
-PA
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -71883,29 +70793,29 @@ ua
 ua
 "}
 (246,1,1) = {"
-rp
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-Fm
-Zo
-Xe
-Xe
-Xe
-Ix
-Tv
-Xe
-Xe
-Xe
-PA
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -72140,29 +71050,29 @@ ua
 ua
 "}
 (247,1,1) = {"
-rp
-zZ
-UV
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-UV
-zZ
-Fm
-Zo
-Xe
-Xe
-Xe
-Ix
-Tv
-Xe
-Xe
-Xe
-PA
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -72397,29 +71307,29 @@ ua
 ua
 "}
 (248,1,1) = {"
-rp
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-zZ
-Fm
-Og
-iV
-iV
-iV
-Ke
-Fg
-On
-On
-On
-id
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -72654,29 +71564,29 @@ ua
 ua
 "}
 (249,1,1) = {"
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-pl
-yr
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -72911,29 +71821,29 @@ ua
 ua
 "}
 (250,1,1) = {"
-rp
-AM
-KU
-KU
-KU
-KU
-OL
-OL
-OL
-OL
-pg
-Fm
-lr
-hi
-hi
-hi
-hi
-Qe
-Qe
-Qe
-Qe
-aO
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -73168,29 +72078,29 @@ ua
 ua
 "}
 (251,1,1) = {"
-rp
-eY
-jg
-jg
-jg
-jg
-jg
-jg
-jg
-jg
-ar
-Fm
-Xf
-ew
-ew
-ew
-ew
-ew
-ew
-ew
-ew
-sa
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -73425,29 +72335,29 @@ ua
 ua
 "}
 (252,1,1) = {"
-rp
-eY
-jg
-jg
-jg
-jg
-jg
-jg
-jg
-jg
-ar
-Fm
-Xf
-ew
-ew
-ew
-ew
-ew
-ew
-ew
-ew
-sa
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -73682,29 +72592,29 @@ ua
 ua
 "}
 (253,1,1) = {"
-rp
-eY
-jg
-jg
-jg
-jg
-jg
-jg
-jg
-jg
-ar
-Fm
-Xf
-ew
-ew
-ew
-ew
-ew
-ew
-ew
-ew
-sa
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -73939,29 +72849,29 @@ ua
 ua
 "}
 (254,1,1) = {"
-rp
-xJ
-hm
-hm
-hm
-hm
-OG
-OG
-OG
-OG
-uB
-Fm
-hu
-RL
-RL
-RL
-RL
-oY
-oY
-oY
-oY
-uU
-kf
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua
@@ -74196,29 +73106,29 @@ ua
 ua
 "}
 (255,1,1) = {"
-yr
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-yr
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-yr
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
+ua
 ua
 ua
 ua

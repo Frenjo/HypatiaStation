@@ -54,7 +54,8 @@
 			if(isnull(tile) || tile.is_blank())
 				continue
 			var/turf/T = locate(corner.x + x - 1, corner.y + y - 1, corner.z)
-			used_turfs[T] = tile
+			if(can_replace(T))
+				used_turfs[T] = tile
 
 	// This has to go by the exact type, as locate() would also find its subtypes.
 	var/alist/areas_by_type = alist()
@@ -75,9 +76,7 @@
 		var/turf/T = used_turfs[i]
 		load_turf(T, used_turfs[T])
 	for(var/turf/T as anything in used_turfs)
-		var/datum/parsed_tile/tile = used_turfs[T]
-		for(var/i in 1 to length(tile.movable_paths))
-			create_with_attributes(tile.movable_paths[i], T, tile.movable_attributes[i])
+		load_movables(T, used_turfs[T])
 
 	// The lighting is taken care of by change_turf().
 	if(global.PCinitialisation?.initialisation_started)
@@ -113,11 +112,19 @@
 	TO_WORLD_LOG("Loaded the [name] onto level [level.z].")
 	return corner
 
+// Whether the template is allowed to use the provided turf, any that it can't are left alone.
+/datum/map_template/proc/can_replace(turf/T)
+	return TRUE
+
 /datum/map_template/proc/load_turf(turf/T, datum/parsed_tile/tile)
 	if(isnull(tile.turf_path) || (T.type == tile.turf_path && !length(tile.turf_attributes)))
 		return
 
 	create_with_attributes(tile.turf_path, T, tile.turf_attributes)
+
+/datum/map_template/proc/load_movables(turf/T, datum/parsed_tile/tile)
+	for(var/i in 1 to length(tile.movable_paths))
+		create_with_attributes(tile.movable_paths[i], T, tile.movable_attributes[i])
 
 /*
  * Attributes

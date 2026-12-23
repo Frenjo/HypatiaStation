@@ -1,0 +1,97 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/open/floor/holo{
+	icon_state = "snow"
+	},
+/area/special/holodeck/alpha)
+"ab" = (
+/obj/structure/flora/grass/both,
+/turf/open/floor/holo{
+	icon_state = "snow"
+	},
+/area/special/holodeck/alpha)
+"ac" = (
+/obj/structure/flora/tree/pine,
+/turf/open/floor/holo{
+	icon_state = "snow"
+	},
+/area/special/holodeck/alpha)
+"ad" = (
+/obj/structure/flora/grass/green,
+/turf/open/floor/holo{
+	icon_state = "snow"
+	},
+/area/special/holodeck/alpha)
+"ae" = (
+/obj/structure/flora/tree/dead,
+/turf/open/floor/holo{
+	icon_state = "snow"
+	},
+/area/special/holodeck/alpha)
+"af" = (
+/obj/structure/flora/grass/brown,
+/turf/open/floor/holo{
+	icon_state = "snow"
+	},
+/area/special/holodeck/alpha)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+ab
+aa
+aa
+aa
+ae
+aa
+aa
+ad
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+ac
+aa
+ad
+aa
+aa
+aa
+ae
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aa
+aa
+af
+"}

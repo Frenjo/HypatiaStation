@@ -15,6 +15,8 @@
 
 	var/list/templates = list()
 	for(var/datum/map_template/template_type as anything in typesof(/datum/map_template))
+		if(ispath(template_type, /datum/map_template/holodeck)) // These only work on the holodeck.
+			continue
 		if(isnotnull(initial(template_type.path)))
 			templates["[initial(template_type.name)] ([initial(template_type.path)])"] = template_type
 

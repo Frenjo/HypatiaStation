@@ -2389,5 +2389,6 @@
 #include "maps\~datum\map_level.dm"
 #include "maps\~templates\_compile_check.dm"
 #include "maps\~templates\bases\_bases.dm"
+#include "maps\~templates\holodeck\_holodeck.dm"
 #include "maps\~templates\ruins\_ruins.dm"
 // END_INCLUDE
