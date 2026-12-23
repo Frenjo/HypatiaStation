@@ -478,6 +478,7 @@
 /datum/chemical_reaction/slimecrit/on_reaction(var/datum/reagents/holder, var/created_volume)
 	var/blocked = list(/mob/living/simple/hostile,
 		/mob/living/simple/hostile/hivebot/summoned,
+		/mob/living/simple/hostile/hivebot/summoned/armed,
 		/mob/living/simple/hostile/pirate,
 		/mob/living/simple/hostile/pirate/ranged,
 		/mob/living/simple/hostile/russian,

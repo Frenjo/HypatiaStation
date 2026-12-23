@@ -178,7 +178,10 @@
 	visible_message(SPAN_WARNING("\The [src] turns on, and some small hivebots appear beside it!"))
 	var/amount = min(HIVEBOT_SUMMON_AMOUNT, HIVEBOT_MAX_SUMMONED - length(hivebot_hive.summoned))
 	for(var/i in 1 to amount)
-		var/mob/living/simple/hostile/hivebot/summoned/hivebot = new(get_open_turf_beside(src), hivebot_hive)
+		var/summoned_type = /mob/living/simple/hostile/hivebot/summoned
+		if(i == 1 && hivebot_hive.count_armed_summoned() < HIVEBOT_MAX_SUMMONED_ARMED)
+			summoned_type = /mob/living/simple/hostile/hivebot/summoned/armed
+		var/mob/living/simple/hostile/hivebot/summoned/hivebot = new summoned_type(get_open_turf_beside(src), hivebot_hive)
 		hivebot.give_order(GET_DECL_INSTANCE(/decl/hivebot_order/guard), src)
 	hivebot_hive.tell_player(SPAN_NOTICE("You summon [amount] hivebot\s. Click on them to pick them, then on something else to give them an order."))
 
