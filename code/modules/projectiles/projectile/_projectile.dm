@@ -26,7 +26,7 @@
 	var/def_zone = ""		// Aiming at
 	var/mob/firer = null	// Who shot it
 	var/silenced = FALSE		// Attack message
-	var/quiet = FALSE // Whether hits and misses aren't announced to anybody, for things which fire a lot of weak shots. They're still logged.
+	var/quiet = FALSE // Whether hits and misses aren't announced to anybody nearby, for things which fire a lot of weak shots. They're still logged.
 	var/yo = null
 	var/xo = null
 	var/obj/shot_from = null // the object which shot us
@@ -458,18 +458,36 @@
 	if(ismob(firer))
 		target_mob.attack_log += "\[[time_stamp()]\] <b>[firer]/[firer.ckey]</b> shot <b>[target_mob]/[target_mob.ckey]</b> with a <b>[type]</b>"
 		firer.attack_log += "\[[time_stamp()]\] <b>[firer]/[firer.ckey]</b> shot <b>[target_mob]/[target_mob.ckey]</b> with a <b>[type]</b>"
-		if(!quiet)
-			msg_admin_attack("[firer] ([firer.ckey]) shot [target_mob] ([target_mob.ckey]) with a [src] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[firer.x];Y=[firer.y];Z=[firer.z]'>JMP</a>)") //BS12 EDIT ALG
+		log_hit(target_mob, "[firer] ([firer.ckey]) shot [target_mob] ([target_mob.ckey]) with a [src] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[firer.x];Y=[firer.y];Z=[firer.z]'>JMP</a>)") //BS12 EDIT ALG
 	else
 		target_mob.attack_log += "\[[time_stamp()]\] <b>UNKNOWN SUBJECT (No longer exists)</b> shot <b>[target_mob]/[target_mob.ckey]</b> with a <b>[src]</b>"
 		// There's no firer to jump to, so this goes to whoever got shot instead.
-		if(!quiet)
-			msg_admin_attack("UNKNOWN shot [target_mob] ([target_mob.ckey]) with a [src] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[target_mob.x];Y=[target_mob.y];Z=[target_mob.z]'>JMP</a>)") //BS12 EDIT ALG
+		log_hit(target_mob, "UNKNOWN shot [target_mob] ([target_mob.ckey]) with a [src] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[target_mob.x];Y=[target_mob.y];Z=[target_mob.z]'>JMP</a>)") //BS12 EDIT ALG
 
 	// Sometimes bullet_act() wants the projectile to keep flying.
 	if(target_mob.bullet_act(src, def_zone) == -1)
 		return FALSE
 
+	return TRUE
+
+// Every hit goes in the attack log, but admins aren't told about all of them.
+/obj/projectile/proc/log_hit(mob/living/target_mob, text)
+	if(should_tell_admins(target_mob))
+		msg_admin_attack(text)
+	else
+		log_attack(text)
+
+// Quiet shots only tell admins about players, and only the first time that each burst hits somebody.
+/obj/projectile/proc/should_tell_admins(mob/living/target_mob)
+	if(!quiet)
+		return TRUE
+	var/obj/item/gun/gun = shot_from
+	if(!istype(gun) || isnull(firer?.ckey))
+		return FALSE
+	var/victim = "\ref[target_mob]"
+	if(victim in gun.burst_victims)
+		return FALSE
+	gun.burst_victims.Add(victim)
 	return TRUE
 
 /*

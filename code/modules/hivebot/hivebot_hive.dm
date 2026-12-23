@@ -49,8 +49,14 @@
 /datum/hivebot_hive/proc/warn_of_damage(atom/thing, health, max_health)
 	tell_player(SPAN_DANGER("Your [thing.name] is being damaged! Its integrity is at [round(health / max_health * 100)]%."))
 
+// Returns TRUE if somebody isn't one of our hivebots, our mainframe or an AI that's joined us.
 /datum/hivebot_hive/proc/is_outsider(mob/living/user)
-	return !istype(user) || user.get_hivebot_hive() != src
+	if(!istype(user))
+		return TRUE
+	if(isAI(user))
+		var/mob/living/silicon/ai/ai = user
+		return ai.joined_hive != src
+	return user.get_hivebot_hive() != src
 
 // Tells our player about something that somebody's done, unless they're part of the hive.
 /datum/hivebot_hive/proc/report_outsider(mob/living/user, message)

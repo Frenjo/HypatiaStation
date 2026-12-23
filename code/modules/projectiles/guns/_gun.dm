@@ -38,6 +38,7 @@
 	var/shot_spread = 0					// How many degrees off target every shot can be.
 
 	var/obj/projectile/in_chamber = null
+	var/tmp/list/burst_victims = list()		// References to everybody that admins have been told about since we last fired. See should_tell_admins().
 
 	var/tmp/list/mob/living/aim_targets = null	// List of who yer targeting.
 	var/tmp/lock_time = -100
@@ -145,6 +146,7 @@
 			to_chat(user, SPAN_WARNING("\The [src] is not ready to fire again!"))
 		return
 
+	burst_victims.Cut()
 	var/turf/target_turf = GET_TURF(target)
 	for(var/shot in 1 to burst)
 		if(shot > 1 && burst_delay)
