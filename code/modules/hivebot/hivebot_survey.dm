@@ -14,7 +14,8 @@
 // The order that surveys come in.
 #define SURVEY_STAGE_EARLY 1
 #define SURVEY_STAGE_MIDDLE 2
-#define SURVEY_STAGE_LAST 3
+#define SURVEY_STAGE_BLAST 3
+#define SURVEY_STAGE_LAST 4
 
 /decl/hivebot_survey
 	var/name
@@ -238,6 +239,28 @@
 		to_chat(ai.get_active_body(), SPAN_DANGER("A hivebot has tried to rewrite your laws, but it couldn't get past your own."))
 
 /*
+ * Energy Source
+ *
+ * The supermatter destroys itself a few minutes later, with its usual warnings beforehand. Cooling it isn't enough to save it, but the crew
+ * can still eject it into space.
+ */
+/decl/hivebot_survey/energy_source
+	name = "Investigate Energy Source"
+	stage = SURVEY_STAGE_BLAST
+	target_type = /obj/machinery/power/supermatter
+	description = "It burns without any fuel, and it's never gone out. You'd never have to dig again."
+	done_text = "It's shining so brightly now. It must have liked being looked at."
+
+/decl/hivebot_survey/energy_source/is_target(atom/movable/thing)
+	return ..() && isturf(thing.loc) && !isspace(thing.loc)
+
+/decl/hivebot_survey/energy_source/is_responding(atom/movable/thing)
+	return TRUE // It doesn't need any power.
+
+/decl/hivebot_survey/energy_source/on_finished(obj/machinery/power/supermatter/thing)
+	thing.is_overloading = TRUE
+
+/*
  * Communication System
  *
  * This always comes last, as Central Command sends a shuttle that nobody can recall.
@@ -274,7 +297,7 @@
 	var/atom/movable/surveyed_thing = null
 	var/datum/progressbar/survey_bar = null // Only the surveyor can see this.
 
-	var/static/list/survey_limits = list(2, 2, 1) // How many we do from each stage, if there are that many.
+	var/static/list/survey_limits = list(2, 2, 1, 1) // How many we do from each stage, if there are that many.
 
 // Returns a random survey from the earliest stage that isn't finished, or null if there's nothing that we can do.
 /datum/hivebot_hive/proc/pick_survey()
@@ -425,4 +448,5 @@
 
 #undef SURVEY_STAGE_EARLY
 #undef SURVEY_STAGE_MIDDLE
+#undef SURVEY_STAGE_BLAST
 #undef SURVEY_STAGE_LAST

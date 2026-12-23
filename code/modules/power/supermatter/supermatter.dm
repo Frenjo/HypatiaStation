@@ -11,6 +11,8 @@
 
 #define WARNING_DELAY 30		//seconds between warnings.
 
+#define OVERLOAD_DAMAGE 12 // How much damage overloading does each time we process. Cooling can only repair about 5.
+
 /obj/machinery/power/supermatter
 	name = "supermatter"
 	desc = "A strangely translucent and iridescent crystal. \red You get headaches just from looking at it."
@@ -43,6 +45,7 @@
 	var/emergency_issued = 0
 
 	var/explosion_power = 8
+	var/is_overloading = FALSE // Whether we're going to explode no matter how cold we are, unless we're moved into space.
 
 	var/lastwarning = 0							// Time in 1/10th of seconds since the last sent warning
 	var/power = 0
@@ -82,6 +85,11 @@
 	QDEL_NULL(radio)
 	return ..()
 
+/obj/machinery/power/supermatter/get_examine_text()
+	. = ..()
+	if(is_overloading)
+		. += SPAN_DANGER("It's ringing, and every note is louder than the last. No amount of cooling is going to stop it.")
+
 /obj/machinery/power/supermatter/proc/explode()
 	explosion(GET_TURF(src), explosion_power, explosion_power * 2, explosion_power * 3, explosion_power * 4, 1)
 	qdel(src)
@@ -101,6 +109,9 @@
 
 	if(isspace(L))	// Stop processing this stuff if we've been ejected.
 		return
+
+	if(is_overloading)
+		damage += OVERLOAD_DAMAGE
 
 	if(damage > warning_point)	// while the core is still damaged and it's still worth noting its status
 		shift_light(5, warning_color)
@@ -294,6 +305,7 @@
 		l.apply_effect(rads, IRRADIATE)
 
 #undef WARNING_DELAY
+#undef OVERLOAD_DAMAGE
 
 #undef DETONATION_RADS
 #undef DETONATION_HALLUCINATION
