@@ -2,6 +2,7 @@
  * Disconnect
  */
 /client/Del()
+	track_eye(null)
 	if(isnotnull(holder))
 		holder.owner = null
 		GLOBL.admins.Remove(src)

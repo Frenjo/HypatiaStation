@@ -25,7 +25,7 @@
 	return user
 
 /decl/changeling_power/lesser_form/apply_power(mob/living/carbon/user, datum/changeling/changeling, chosen)
-	if(!ishuman(user))
+	if(!ishuman(user) || user.is_lesser_form())
 		return FALSE
 
 	var/mob/living/carbon/human/old_body = user
@@ -62,14 +62,14 @@
 	use_changeling_power(/decl/changeling_power/lesser_form/revert)
 
 /decl/changeling_power/lesser_form/revert/give_verb(mob/user)
-	if(isprimitive(user)) // It's only any use as a monkey.
+	if(user.is_lesser_form()) // It's only any use as a monkey.
 		..()
 
 /decl/changeling_power/lesser_form/revert/choose_target(mob/living/carbon/user, datum/changeling/changeling)
 	return changeling.choose_dna(user)
 
 /decl/changeling_power/lesser_form/revert/apply_power(mob/living/carbon/user, datum/changeling/changeling, datum/dna/chosen_dna)
-	if(!isprimitive(user))
+	if(!user.is_lesser_form())
 		return FALSE
 
 	var/mob/living/carbon/primitive/old_body = user

@@ -766,7 +766,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		else if(wear_mask.sprite_sheets && wear_mask.sprite_sheets[species.type])
 			standing = image("icon" = wear_mask.sprite_sheets[species.type], "icon_state" = "[wear_mask.icon_state]")
 		else
-			standing = image("icon" = 'icons/mob/on_mob/mask.dmi', "icon_state" = "[wear_mask.icon_state]")
+			standing = image("icon" = species.mask_icon, "icon_state" = "[wear_mask.icon_state]")
 
 		if(!istype(wear_mask, /obj/item/clothing/mask/cigarette) && wear_mask.blood_DNA)
 			var/image/bloodsies = image("icon" = 'icons/effects/decals/blood.dmi', "icon_state" = "maskblood")
@@ -805,7 +805,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		drop_r_hand()
 		drop_l_hand()
 		stop_pulling()	//TODO: should be handled elsewhere
-		overlays_standing[HANDCUFF_LAYER] = image("icon" = 'icons/mob/mob.dmi', "icon_state" = "handcuff1")
+		overlays_standing[HANDCUFF_LAYER] = image("icon" = species.handcuffs_icon, "icon_state" = "handcuff1")
 	else
 		overlays_standing[HANDCUFF_LAYER] = null
 	if(update_icons)

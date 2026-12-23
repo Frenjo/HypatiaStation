@@ -161,11 +161,11 @@
 
 /decl/gene/basic/midget/activate(mob/M, connected, flags)
 	..(M, connected, flags)
-	SET_PASS_FLAGS(M, PASS_FLAG_TABLE)
+	M.update_pass_flags()
 
 /decl/gene/basic/midget/deactivate(mob/M, connected, flags)
 	..(M, connected, flags)
-	UNSET_PASS_FLAGS(M, PASS_FLAG_TABLE) //This may cause issues down the track, but offhand I can't think of any other way for humans to get passtable short of varediting so it should be fine. ~Z
+	M.update_pass_flags()
 
 // Hulk
 /decl/gene/basic/hulk

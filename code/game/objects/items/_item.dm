@@ -270,7 +270,7 @@
 /obj/item/proc/equipped(mob/user, slot)
 	SHOULD_CALL_PARENT(TRUE)
 
-	loc = user
+	abstract_move(user)
 	layer_to_hud()
 
 	if(isliving(user))
@@ -296,6 +296,8 @@
 	if(!slot)
 		return FALSE
 	if(isnull(M))
+		return FALSE
+	if(!M.can_use_slot(slot))
 		return FALSE
 
 	if(iscarbon(M))

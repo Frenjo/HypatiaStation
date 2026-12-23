@@ -64,12 +64,12 @@
 					var/mobtype = C.parameters["mobtype"]
 					var/mob/M = new mobtype
 
-					if(ishuman(M) || isbrain(M))
-						race = "Human"
-
-					else if(isprimitive(M))
+					if(M.is_lesser_form())
 						race = "Monkey"
 						language = race
+
+					else if(ishuman(M) || isbrain(M))
+						race = "Human"
 
 					else if(issilicon(M) || C.parameters["job"] == "AI") // sometimes M gets deleted prematurely for AIs... just check the job
 						race = "Artificial Life"

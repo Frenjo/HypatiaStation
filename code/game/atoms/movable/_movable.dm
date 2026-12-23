@@ -18,6 +18,9 @@
 	var/moved_recently = FALSE
 	var/mob/pulledby = null
 
+	// Any clients who are looking through this, or through something inside of it.
+	var/list/client/viewing_clients = null
+
 	/// Whether we are being used(have a window open)
 	var/in_use = FALSE
 
@@ -45,6 +48,9 @@
 	for_no_type_check(var/atom/movable/mover, src)
 		qdel(mover)
 
+	for(var/client/viewer in viewing_clients?.Copy())
+		viewer.track_eye(null)
+
 	return ..()
 
 /atom/movable/Move()
@@ -64,7 +70,13 @@
 /atom/movable/proc/on_moved(atom/old_loc)
 	SHOULD_CALL_PARENT(TRUE)
 
-	return
+	if(isnull(viewing_clients))
+		return
+	var/holder_changed = ismovable(old_loc) || ismovable(loc)
+	for(var/client/viewer in viewing_clients.Copy()) // Tracking the eye again changes the list.
+		if(holder_changed)
+			viewer.track_eye(viewer.tracked_eye)
+		viewer.on_eye_moved()
 
 // Lets any attached components know that something has moved onto us.
 /atom/movable/Crossed(atom/movable/mover)

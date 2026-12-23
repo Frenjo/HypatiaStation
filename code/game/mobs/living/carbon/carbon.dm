@@ -313,6 +313,19 @@
 	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
 	onclose(user, "mob[name]")
 
+// Wanders around and does the odd emote if there's nobody controlling us.
+/mob/living/carbon/proc/idle_about(wander_chance, list/idle_emotes)
+	if(isnotnull(client) || stat != CONSCIOUS)
+		return
+	if(prob(wander_chance) && canmove && isturf(loc) && isnull(pulledby)) // We won't move if we're being pulled.
+		step(src, pick(GLOBL.cardinal))
+	if(length(idle_emotes) && prob(1))
+		emote(pick(idle_emotes))
+
+// Returns the typepath of the species whose viruses we can catch, which is our greater form's if we're a lesser form.
+/mob/living/carbon/proc/get_virus_species()
+	return null
+
 //generates realistic-ish pulse output based on preset levels
 /mob/living/carbon/proc/get_pulse(method)	//method 0 is for hands, 1 is for machines, more accurate
 	var/temp = 0								//see setup.dm:694

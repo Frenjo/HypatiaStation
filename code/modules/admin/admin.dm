@@ -92,7 +92,7 @@ var/global/floorIsLava = 0
 			body += "<br>"
 
 			//Monkey
-			if(isprimitive(M))
+			if(M.is_lesser_form())
 				body += "<B>Monkeyized</B> | "
 			else
 				body += "<A href='byond://?src=\ref[src];monkeyone=\ref[M]'>Monkeyize</A> | "

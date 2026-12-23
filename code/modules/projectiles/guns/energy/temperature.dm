@@ -6,8 +6,6 @@
 	matter_amounts = /datum/design/weapon/temp_gun::materials
 	origin_tech = /datum/design/weapon/temp_gun::req_tech
 
-	cell_type = /obj/item/cell/crap
-
 	fire_modes = list(/decl/fire_mode/energy/temperature)
 
 	var/temperature = T20C
@@ -20,6 +18,13 @@
 /obj/item/gun/energy/temperature/Destroy()
 	STOP_PROCESSING(PCobj, src)
 	return ..()
+
+/obj/item/gun/energy/temperature/load_into_chamber()
+	. = ..()
+	if(!.)
+		return
+	var/obj/projectile/temp/shot = in_chamber
+	shot.temperature = temperature
 
 /obj/item/gun/energy/temperature/attack_self(mob/living/user)
 	user.set_machine(src)
@@ -53,17 +58,13 @@
 		attack_self(loc)
 
 /obj/item/gun/energy/temperature/process()
-	switch(temperature)
-		if(0 to 100)
-			charge_cost = 1000
-		if(100 to 250)
-			charge_cost = 500
-		if(251 to 300)
-			charge_cost = 100
-		if(301 to 400)
-			charge_cost = 500
-		if(401 to 500)
-			charge_cost = 1000
+	// More extreme temperatures cost more.
+	if(temperature <= 100 || temperature > 400)
+		charge_cost = 1000
+	else if(temperature <= 250 || temperature > 300)
+		charge_cost = 500
+	else
+		charge_cost = 100
 
 	if(current_temperature != temperature)
 		var/difference = abs(current_temperature - temperature)

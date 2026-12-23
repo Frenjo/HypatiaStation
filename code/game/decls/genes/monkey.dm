@@ -12,7 +12,7 @@
 	return ishuman(M) || isprimitive(M)
 
 /decl/gene/monkey/activate(mob/living/M, connected, flags)
-	if(!ishuman(M))
+	if(!ishuman(M) || M.is_lesser_form())
 		//testing("Cannot monkey-ify [M], type is [M.type].")
 		return
 	if(isnotnull(connected))
@@ -30,7 +30,7 @@
 	scanner?.occupant = new_body
 
 /decl/gene/monkey/deactivate(mob/living/M, connected, flags)
-	if(!isprimitive(M))
+	if(!M.is_lesser_form())
 		//testing("Cannot humanise [M], type is [M.type].")
 		return
 	if(isnotnull(connected))

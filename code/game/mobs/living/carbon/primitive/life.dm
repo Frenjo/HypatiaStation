@@ -44,12 +44,7 @@
 	for(var/obj/item/grab/G in src)
 		G.process()
 
-	if(!client && stat == CONSCIOUS)
-		if(prob(33) && canmove && isturf(loc) && !pulledby) //won't move if being pulled
-			step(src, pick(GLOBL.cardinal))
-
-		if(prob(1))
-			emote(pick("scratch", "jump", "roll", "tail"))
+	idle_about(33, list("scratch", "jump", "roll", "tail"))
 	updatehealth()
 
 // Not everything breathes, so this does nothing by default.

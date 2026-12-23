@@ -21,7 +21,7 @@
 				else
 					foo += text("\[ <B>Authorized</B> | ")
 				if(M.start)
-					if(!isprimitive(M))
+					if(!M.is_lesser_form())
 						foo += text("<A href='byond://?src=\ref[];monkeyone=\ref[]'>Monkeyize</A> | ", src, M)
 					else
 						foo += text("<B>Monkeyized</B> | ")

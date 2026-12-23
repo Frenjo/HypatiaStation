@@ -576,10 +576,11 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 			if(C.name == oldtarget_name && (world.time < last_found + 100))
 				continue
 
-			if(ishuman(C))
+			if(C.is_lesser_form())
+				if(idcheck)
+					threatlevel = 4
+			else if(ishuman(C))
 				threatlevel = assess_perp(C)
-			else if(idcheck && isprimitive(C))
-				threatlevel = 4
 
 		else if(istype(M, /mob/living/simple/hostile))
 			if(M.stat == DEAD)

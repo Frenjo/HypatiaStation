@@ -74,15 +74,8 @@
 	if(M.reagents.has_reagent(/datum/reagent/spaceacillin))
 		return
 
-	if(isprimitive(M))
-		var/mob/living/carbon/primitive/chimp = M
-		if(!(chimp.greaterform in disease.affected_species))
-			return
-
-	if(ishuman(M))
-		var/mob/living/carbon/human/chump = M
-		if (!(chump.species.type in disease.affected_species))
-			return
+	if((ishuman(M) || M.is_lesser_form()) && !(M.get_virus_species() in disease.affected_species))
+		return
 
 //	log_debug("Infecting [M]")
 

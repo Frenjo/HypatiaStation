@@ -211,14 +211,14 @@
 	if(M == assailant && state >= GRAB_AGGRESSIVE)
 		var/can_eat
 
-		if((MUTATION_FAT in user.mutations) && isprimitive(affecting))
+		if((MUTATION_FAT in user.mutations) && affecting.is_lesser_form())
 			can_eat = 1
 		else
 			var/mob/living/carbon/human/H = user
 			if(istype(H) && iscarbon(affecting) && H.species.gluttonous)
 				if(H.species.gluttonous == 2)
 					can_eat = 2
-				else if(!ishuman(affecting))
+				else if(!ishuman(affecting) || affecting.is_lesser_form())
 					can_eat = 1
 
 		if(can_eat)

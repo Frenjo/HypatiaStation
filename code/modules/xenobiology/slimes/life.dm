@@ -497,7 +497,7 @@
 							if(islarva(C))
 								Target = C
 								break
-							if(isprimitive(C))
+							if(C.is_lesser_form())
 								Target = C
 								break
 					else

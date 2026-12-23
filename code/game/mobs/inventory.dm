@@ -28,6 +28,10 @@
 			return wear_mask
 	return null
 
+// Returns TRUE if we're the right shape to use an inventory slot, whether or not there's already something in it.
+/mob/proc/can_use_slot(slot)
+	return TRUE
+
 // Puts the item into your l_hand if possible and calls all necessary triggers/updates.
 // Returns TRUE on success.
 /mob/proc/put_in_l_hand(obj/item/W)

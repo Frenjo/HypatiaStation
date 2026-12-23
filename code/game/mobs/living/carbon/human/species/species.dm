@@ -10,11 +10,15 @@
 	var/eyes = "eyes_s"										// Icon for eyes.
 
 	var/primitive								// Lesser form, if any (ie. monkey for humans)
+	var/greater_form							// Typepath of the species that this is the lesser form of, if any.
 	var/tail									// Name of tail image in species effects icon file.
 	var/language								// Typepath of the default racial language, if any.
 	var/secondary_langs = list()				// Typepaths of secondary languages that are available to this species.
 
 	var/hud_type = /decl/hud_data/human			// The layout of the HUD.
+	var/list/wearable_slots						// The SLOT_ID_* slots that it can wear things in, or null for all of them. It can always use its hands and be cuffed.
+	var/mask_icon = 'icons/mob/on_mob/mask.dmi'	// The icon file of the masks that it wears, unless they have their own for it.
+	var/handcuffs_icon = 'icons/mob/mob.dmi'	// The icon file of the handcuffs that it wears.
 	var/slowdown = 0
 	var/gluttonous								// Can eat some mobs. 1 for monkeys, 2 for people.
 
@@ -73,7 +77,7 @@
 
 	var/icon/icon_template
 
-	// Species-specific abilities.
+	// Species-specific abilities. Anything with the ventcrawling verb can fit into vents.
 	var/list/inherent_verbs
 	var/list/has_organ = list(
 		"heart" =	/datum/organ/internal/heart,
@@ -106,6 +110,11 @@
 	var/bump_flag = HUMAN		// What are we considered to be when bumped?
 	var/push_flags = ALLMOBS	// What can we push?
 	var/swap_flags = ALLMOBS	// What can we swap place with?
+	var/pass_flags = 0			// What can we move through or over?
+
+	// What it does when nobody's controlling it.
+	var/wander_chance = 0	// The percentage chance of it wandering a step each time it processes.
+	var/list/idle_emotes	// The emotes that it sometimes does.
 
 // Handles creation of mob organs.
 /decl/species/proc/create_organs(mob/living/carbon/human/H)
