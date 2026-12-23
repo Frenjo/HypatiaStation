@@ -33,8 +33,12 @@
 	return
 
 // Returns a description of how far a hive got towards our goal, for the end of the round.
-/decl/hivebot_purpose/proc/get_report(progress)
+/decl/hivebot_purpose/proc/get_report(progress, datum/hivebot_hive/hivebot_hive)
 	return null
+
+// Changes how our goal is shown on the mainframe's Orders tab.
+/decl/hivebot_purpose/proc/add_ui_data(datum/hivebot_hive/hivebot_hive, alist/data)
+	return
 
 /decl/hivebot_purpose/proc/get_progress_text(progress)
 	return "[floor(min(progress, goal_amount))] of [goal_amount] [goal_unit]"

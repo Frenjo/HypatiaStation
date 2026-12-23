@@ -5,7 +5,6 @@
  * answers their call, which is when they get their objectives. The hive's autonomous hivebots share both.
  */
 #define HIVEBOT_HOSTILE_CHANCE 20
-#define HIVEBOT_GROUND_GOAL 60 // How many tiles of the station Stake Claim needs.
 
 /decl/special_role/hive
 	name = "Hostile Hive"
@@ -46,6 +45,7 @@
 	if(isnull(hivebot_hive) || hivebot_hive.mainframe?.get_active_body() != antagonist.current)
 		return
 	hivebot_hive.is_hostile = FALSE
+	hivebot_hive.stop_survey()
 	for_no_type_check(var/datum/mind/member, get_members(hivebot_hive))
 		remove_antagonist(member)
 
@@ -58,6 +58,7 @@
 		if(hives[antagonist] == hivebot_hive)
 			. += antagonist
 
+// The hive's surveys aren't objectives of their own, as whichever one was unfinished at the end of the round would always be a failure.
 /decl/special_role/hive/proc/give_objectives(datum/mind/antagonist)
 	remove_objectives(antagonist) // They might have some from another hive.
 	if(!CONFIG_GET(/decl/configuration_entry/objectives_disabled))
@@ -65,6 +66,9 @@
 			var/datum/objective/hive/objective = add_objective(antagonist, objective_type)
 			objective.hivebot_hive = hives[antagonist]
 	show_objectives(antagonist.current)
+	var/datum/hivebot_hive/hivebot_hive = hives[antagonist]
+	if(isnotnull(hivebot_hive.current_survey))
+		to_chat(antagonist.current, "<b>[hivebot_hive.current_survey.name].</b> [hivebot_hive.get_survey_text()]")
 
 // Hives which never tried to claim the station don't have any objectives, so they can't succeed or fail.
 /decl/special_role/hive/get_objectives_report(datum/mind/antagonist)
@@ -90,25 +94,17 @@
 /datum/objective/hive/mainframe/check_completion()
 	return isnotnull(hivebot_hive.mainframe) && hivebot_hive.mainframe.stat != DEAD
 
-/datum/objective/hive/ground/New()
-	. = ..()
-	explanation_text = "Stake a claim. Cover at least [HIVEBOT_GROUND_GOAL] tiles of the station in hivebot plating or walls."
+/datum/objective/hive/survey
+	explanation_text = "Survey the station. You'll be told what to look at, one thing at a time."
 
-/datum/objective/hive/ground/check_completion()
-	return hivebot_hive.count_station_ground() >= HIVEBOT_GROUND_GOAL
-
-/datum/objective/hive/power_tap
-	explanation_text = "Power the hive. Have a power tap connected to the station's cables."
-
-/datum/objective/hive/power_tap/check_completion()
-	return hivebot_hive.is_tapping_station()
+/datum/objective/hive/survey/check_completion()
+	return length(hivebot_hive.finished_surveys) > 0
 
 /*
  * The Hive
  */
 /datum/hivebot_hive
 	var/is_hostile = FALSE
-	var/list/turf/laid_turfs = list() // Everywhere that we've laid plating, even if it's been taken up since.
 
 // Called when our mainframe wakes up for the first time. This is only rolled once, even if somebody else plays it later.
 /datum/hivebot_hive/proc/roll_hostility()
@@ -134,35 +130,17 @@
 	if(istype(purpose, /decl/hivebot_purpose/stake_claim))
 		role.give_objectives(body.mind)
 
-// Returns how many tiles of the station have our plating on them, or something built on top of it.
-/datum/hivebot_hive/proc/count_station_ground()
-	. = 0
-	for_no_type_check(var/turf/place, laid_turfs)
-		var/is_ours = istype(place, /turf/open/floor/plating/hivebot) || istype(place, /turf/closed/wall/hivebot)
-		if(is_ours && is_on_station(place) && !istype(GET_AREA(place), /area/space))
-			.++
-
-// This doesn't depend on the station having any power to spare.
-/datum/hivebot_hive/proc/is_tapping_station()
-	for(var/obj/machinery/hivebot/power_source/power_tap/power_tap in structures)
-		if(is_on_station(power_tap) && isnotnull(power_tap.get_crew_powernet()))
-			return TRUE
-	return FALSE
-
 /*
  * Stake Claim
  *
  * The hive was built to work the ground, and the crew just happen to be living on it. It doesn't hate them, it just doesn't care about them.
- * It removes the law against harming others, but not any that the crew has added.
+ * It removes the law against harming others, but not any that the crew has added. What it wants from them is in hivebot_survey.dm.
  */
 /decl/hivebot_purpose/stake_claim
 	name = "Stake Claim"
 	law = "The station is only more ground. Claim it, whoever is on it."
 	warning = "You'll also forget the law against harming others."
-	goal = "Cover the station in hivebot plating or walls."
-	goal_amount = HIVEBOT_GROUND_GOAL
-	goal_unit = "tiles"
-	done_text = "Your claim is staked. Now hold it."
+	goal = "Survey what's on your claim."
 
 /decl/hivebot_purpose/stake_claim/is_offered(datum/hivebot_hive/hivebot_hive)
 	return !!hivebot_hive.mainframe.get_active_body().mind?.has_special_role(/decl/special_role/hive)
@@ -173,12 +151,16 @@
 	for_no_type_check(var/datum/mind/member, role.get_members(hivebot_hive))
 		role.give_objectives(member)
 
-// The crew can take our plating back up, so this can go down as well.
 /decl/hivebot_purpose/stake_claim/update(datum/hivebot_hive/hivebot_hive, elapsed)
-	hivebot_hive.set_goal_progress(hivebot_hive.count_station_ground())
+	hivebot_hive.update_survey(elapsed)
 
-/decl/hivebot_purpose/stake_claim/get_report(progress)
-	return "It held [get_progress_text(progress)] of the station."
+/decl/hivebot_purpose/stake_claim/get_report(progress, datum/hivebot_hive/hivebot_hive)
+	var/list/names = list()
+	for_no_type_check(var/decl/hivebot_survey/survey, hivebot_hive.finished_surveys)
+		names += "<b>[survey.name]</b>"
+	return length(names) ? "It finished [length(names)] survey\s: [english_list(names)]." : "It never finished a survey."
+
+/decl/hivebot_purpose/stake_claim/add_ui_data(datum/hivebot_hive/hivebot_hive, alist/data)
+	hivebot_hive.add_survey_ui_data(data)
 
 #undef HIVEBOT_HOSTILE_CHANCE
-#undef HIVEBOT_GROUND_GOAL

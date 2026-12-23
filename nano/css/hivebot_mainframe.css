@@ -61,9 +61,15 @@
 .hivebotSection { padding-bottom: 8px; }
 .hivebotImplant { margin-bottom: 4px; line-height: 16px; }
 
+/* The Orders tab, which has more room for our orders than our laws */
+.hivebotPage + .exoDetail { flex: 1.5; display: flex; flex-direction: column; width: auto; }
+.hivebotPage + .exoDetail > * { flex: none; }
+.hivebotPage + .exoDetail > .hivebotPurposes { flex: 1; min-height: 0; }
+.hivebotPage + .exoDetail h3 { padding: 0 0 4px; }
+
 .hivebotQuote { font-style: italic; line-height: 18px; padding: 4px 0 8px; }
 .hivebotPurposes { flex: 1; overflow-y: auto; }
-.hivebotPurpose { display: flex; align-items: center; border-bottom: 1px solid #35362c; padding: 8px 0; }
+.hivebotPurpose { display: flex; align-items: center; border-bottom: 1px solid #35362c; padding: 5px 0; }
 .hivebotPurpose > div:first-child { flex: 1; padding-right: 12px; line-height: 16px; }
 .hivebotPurpose h2 { padding: 0 0 4px; }
 .hivebotPurpose .link { float: none; }
@@ -75,5 +81,4 @@
 .hivebotMaterial .link { float: none; margin: 0 0 0 2px; }
 .hivebotMaterial b { width: 36px; text-align: right; margin-right: 8px; font-weight: normal; }
 .hivebotLaws { flex: none; line-height: 18px; }
-.hivebotLaws + h3 { padding-top: 12px; }
 .hivebotLaws div { padding: 0 0 2px 16px; text-indent: -16px; }

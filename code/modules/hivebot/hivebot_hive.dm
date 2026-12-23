@@ -32,6 +32,13 @@
 	if(isnotnull(mainframe))
 		to_chat(mainframe.get_active_body(), message)
 
+// Tells our player and all of our autonomous hivebots something.
+/datum/hivebot_hive/proc/tell_members(message)
+	tell_player(message)
+	for_no_type_check(var/mob/living/silicon/robot/hivebot/hivebot, hivebots)
+		if(hivebot.autonomous)
+			to_chat(hivebot, message)
+
 // Tells our player that something of ours is being damaged.
 /datum/hivebot_hive/proc/warn_of_damage(atom/thing, health, max_health)
 	tell_player(SPAN_DANGER("Your [thing.name] is being damaged! Its integrity is at [round(health / max_health * 100)]%."))

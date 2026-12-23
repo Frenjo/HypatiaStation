@@ -160,10 +160,6 @@
 	result_type = /turf/open/floor/plating/hivebot
 	cost = HIVEBOT_PLATING_COST
 
-/decl/rcd_job/hivebot_plating/build/finish(turf/open/floor/target, mob/living/user)
-	. = ..()
-	user.get_hivebot_hive()?.laid_turfs |= target // Turfs keep the same reference when they change type.
-
 /decl/rcd_job/build_hivebot_wall
 	message = "Building Hivebot Wall..."
 	target_type = /turf/open/floor/plating/hivebot

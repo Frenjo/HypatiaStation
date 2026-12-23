@@ -298,6 +298,16 @@
 		visible_message("[icon2html(src, viewers(src))] <b>[src]</b> beeps, \"Error! Couldn't find a networked R&D console in this area.\"")
 	global.PCnanoui.update_uis(src)
 
+// Forgets everything that has been synced to this.
+/obj/machinery/robotics_fabricator/proc/wipe_database()
+	qdel(files)
+	files = new /datum/research()
+	files.show_hidden_designs = emagged > 0
+	files.refresh_research()
+	refresh_parts() // This removes the bonuses from our tech levels.
+	notice = "Database reset."
+	global.PCnanoui.update_uis(src)
+
 // Returns the number of known designs that this can build.
 /obj/machinery/robotics_fabricator/proc/count_known_designs()
 	. = 0

@@ -37,7 +37,7 @@
 	if(try_scan(A))
 		return
 
-	if(!has_ai_inside() && try_read_records(A)) // An AI would rather use them.
+	if(!has_ai_inside() && (try_survey(A) || try_read_records(A))) // An AI would rather use them.
 		return
 
 	if(istype(A, /obj/item/radio/headset))

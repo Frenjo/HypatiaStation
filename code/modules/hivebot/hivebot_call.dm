@@ -203,6 +203,7 @@
 				.["title"] = hivebot_hive.purpose.name
 				.["text"] = hivebot_hive.purpose.goal || hivebot_hive.purpose.law
 				add_goal_bar_ui_data(.)
+				hivebot_hive.purpose.add_ui_data(hivebot_hive, .)
 
 // Adds a bar for our purpose's goal, if it has one.
 /mob/living/silicon/hivebot_mainframe/proc/add_goal_bar_ui_data(alist/data)

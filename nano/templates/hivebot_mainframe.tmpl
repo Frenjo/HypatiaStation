@@ -222,23 +222,6 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 		<div class="fabPanel hivebotPage">
 			<h3>Laws</h3>
 			<div class="hivebotLaws">{{for laws}}<div>{{:number}}. {{:text}}</div>{{/for}}</div>
-			{{if purposes}}
-				<h3>Choose a Purpose</h3>
-				<div class="hivebotQuote">{{:unanswered_text}}<br>{{:orders_text}}</div>
-				<div class="hivebotPurposes" data-scroll="purposes">
-					{{for purposes}}
-						<div class="hivebotPurpose">
-							<div><h2>{{:name}}</h2>{{:law}}{{if confirming && warning}}<div class="fabMuted">{{:warning}}</div>{{/if}}</div>
-							{{if confirming}}
-								{{:~link('Confirm', 'check', {'choose_purpose' : id}, null, 'selected')}}{{:~link('Cancel', 'cancel', {'cancel_purpose' : 1})}}
-							{{else}}
-								{{:~link('Choose', 'arrow-1-e', {'ask_purpose' : id})}}
-							{{/if}}
-						</div>
-					{{/for}}
-				</div>
-				<div class="hivebotReason fabMuted">Your choice replaces {{:replaced_law}}, and can't be changed later. There's no hurry.</div>
-			{{/if}}
 		</div>
 		<div class="fabPanel exoDetail">
 			<h3>{{:call.title}}</h3>
@@ -260,7 +243,24 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 					{{/if}}
 				</div>
 			{{/if}}
-			<div class="hivebotReason fabMuted">{{:call.text}}</div>
+			{{if purposes}}
+				<div class="hivebotQuote">{{:unanswered_text}}<br>{{:orders_text}}</div>
+				<div class="hivebotPurposes" data-scroll="purposes">
+					{{for purposes}}
+						<div class="hivebotPurpose">
+							<div><h2>{{:name}}</h2>{{:law}}{{if confirming && warning}}<div class="fabMuted">{{:warning}}</div>{{/if}}</div>
+							{{if confirming}}
+								{{:~link('Confirm', 'check', {'choose_purpose' : id}, null, 'selected')}}{{:~link('Cancel', 'cancel', {'cancel_purpose' : 1})}}
+							{{else}}
+								{{:~link('Choose', 'arrow-1-e', {'ask_purpose' : id})}}
+							{{/if}}
+						</div>
+					{{/for}}
+				</div>
+				<div class="hivebotReason fabMuted">Your choice replaces {{:replaced_law}}, and can't be changed later. There's no hurry.</div>
+			{{else}}
+				<div class="hivebotReason fabMuted">{{:call.text}}</div>
+			{{/if}}
 		</div>
 	</div>
 {{/if}}
