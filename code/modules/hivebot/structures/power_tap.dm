@@ -16,7 +16,7 @@
 
 /obj/machinery/hivebot/power_source/power_tap
 	name = "hivebot power tap"
-	desc = "A tall coil, with clamps around its base to grip a cable."
+	desc = "A squat box, with a clamp on either side to grip a cable."
 	icon_state = "hivebot_tap"
 
 	max_health = 75
