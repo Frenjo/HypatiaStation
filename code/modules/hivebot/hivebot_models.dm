@@ -131,6 +131,7 @@
 		/obj/item/handcuffs/robot,
 		/obj/item/melee/baton/loaded,
 		/obj/item/gun/energy/taser/robot,
+		/obj/item/gun/energy/hivebot/security,
 		/obj/item/crowbar
 	)
 
@@ -206,6 +207,7 @@
 		/obj/item/flash,
 		/obj/item/fire_extinguisher,
 		/obj/item/crowbar,
+		/obj/item/gun/energy/hivebot/strong,
 		/obj/item/hivebot_kit_carrier,
 		/obj/item/bag/sheetsnatcher/robot/hivebot,
 		/obj/item/hivebot_conduit_layer

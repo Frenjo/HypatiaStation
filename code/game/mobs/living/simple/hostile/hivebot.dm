@@ -25,7 +25,7 @@
 	var/mob/living/shooter = source
 	if(istype(shooter))
 		hive = shooter.get_hivebot_hive()
-		factions = shooter.factions?.Copy()
+		factions = (shooter.factions || list()) - "neutral" // Nearly everybody has this one, so it isn't a side.
 	return ..()
 
 // We aren't on anybody's side once we've been sent back.
@@ -59,13 +59,13 @@
  * Fires a burst of shots all over the place, which lights us up while it lasts.
  */
 /datum/component/ranged_attacker/hivebot/initialise(burst_shots, spread)
-	return ..(/obj/projectile/hivebotbullet, 'sound/weapons/gun/gunshot.ogg', burst_shots, 6 SECONDS, "fire", GUN_MODE_PULSE, 0.15 SECONDS, spread)
+	return ..(/obj/projectile/hivebotbullet, 'sound/weapons/gun/gunshot.ogg', burst_shots, 6 SECONDS, "fire", GUN_MODE_PULSE, HIVEBOT_SHOT_DELAY, spread)
 
 /datum/component/ranged_attacker/hivebot/perform_attack(atom/target)
 	set waitfor = FALSE
 
 	var/mob/living/parent = parent_datum
-	parent.set_light(4, 2, "#ffbe5a")
+	parent.set_light(4, 2, HIVEBOT_GUNFIRE_COLOUR)
 	..()
 	sleep(shot_delay * burst_shots)
 	if(!GC_DESTROYED(src))

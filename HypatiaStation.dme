@@ -1673,6 +1673,7 @@
 #include "code\modules\hivebot\hivebot_call.dm"
 #include "code\modules\hivebot\hivebot_coordinator.dm"
 #include "code\modules\hivebot\hivebot_door.dm"
+#include "code\modules\hivebot\hivebot_guns.dm"
 #include "code\modules\hivebot\hivebot_hive.dm"
 #include "code\modules\hivebot\hivebot_implant.dm"
 #include "code\modules\hivebot\hivebot_language.dm"
