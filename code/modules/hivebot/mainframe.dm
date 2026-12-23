@@ -46,7 +46,7 @@
 	create_material_store()
 	var/datum/component/hivebot_node/node = add_component(/datum/component/hivebot_node)
 	node.is_low_priority = TRUE
-	for(var/action_type in list(/datum/action/open_hivebot_window, /datum/action/deploy_to_shell/hivebot))
+	for(var/action_type in list(/datum/action/open_hivebot_window, /datum/action/deploy_to_shell/hivebot, /datum/action/jump_to_radar))
 		var/datum/action/action = new action_type(src)
 		action.grant(src)
 
@@ -58,10 +58,13 @@
 	picked_hivebot = null
 	picked_structure = null
 	viewed_thing = null
+	anchored_radar = null
+	clear_radar_blips()
 	return ..()
 
 /mob/living/silicon/hivebot_mainframe/Login()
 	. = ..()
+	check_viewed_thing() // Our camera might still be at our radar.
 	var/was_waking = isnotnull(waking_finish_time)
 	waking_finish_time = null
 	updateicon()

@@ -1698,6 +1698,7 @@
 #include "code\modules\hivebot\structures\generator.dm"
 #include "code\modules\hivebot\structures\kit.dm"
 #include "code\modules\hivebot\structures\power_tap.dm"
+#include "code\modules\hivebot\structures\radar.dm"
 #include "code\modules\hivebot\structures\recharger.dm"
 #include "code\modules\hivebot\structures\relay.dm"
 #include "code\modules\hivebot\structures\silo.dm"

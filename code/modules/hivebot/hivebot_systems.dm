@@ -47,6 +47,12 @@
 	recovery_time = 2 MINUTES
 	circuit_tech = alist(/decl/tech/biotech = 3)
 
+/decl/hivebot_system/radar
+	name = "Radar"
+	description = "You can build the radar."
+	available_time = 10 MINUTES
+	circuit_tech = alist(/decl/tech/magnets = 3, /decl/tech/programming = 3)
+
 /decl/hivebot_system/long_range_signals
 	name = "Long Range Signals"
 	description = "You can build the array, which is needed to call home."

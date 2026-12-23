@@ -64,6 +64,7 @@
 	. = alist(
 		"icon" = get_icon_css(icon, icon_state),
 		"viewing" = isnotnull(viewed_thing),
+		"at_radar" = isnotnull(get_camera_radar()),
 		"bars" = list(
 			get_hivebot_bar("Integrity", health / maxHealth * 100, null, "[round(max(health, 0))] / [maxHealth]"),
 			get_power_ui_bar()
@@ -515,6 +516,14 @@
 	else if(topic.has("stop_viewing"))
 		view_thing(null)
 
+	else if(topic.has("jump_to_radar"))
+		var/obj/machinery/hivebot/radar/radar = locate(topic.get("jump_to_radar")) in hivebot_hive.structures
+		if(istype(radar) && radar.can_scan())
+			anchor_to_radar(radar)
+
+	else if(topic.has("leave_radar"))
+		anchor_to_radar(null)
+
 	else if(topic.has("make_implant"))
 		var/obj/item/implantcase/hivebot/implant_case = hivebot_hive.make_implant()
 		if(isnotnull(implant_case))
@@ -593,20 +602,23 @@
 /*
  * Viewing
  */
-// Moves our view to one of our hivebots, structures or implants, or back to us if it's null or out of range.
+// Moves our view to one of our hivebots, structures or implants. If it's null or out of range, this goes back to our radar if our camera's
+// anchored there, or to us if it isn't.
 /mob/living/silicon/hivebot_mainframe/proc/view_thing(atom/movable/thing)
 	viewed_thing = isnotnull(thing) && hivebot_hive.is_in_range(thing) ? thing : null
-	var/atom/movable/view_from = viewed_thing
+	var/atom/movable/view_from = viewed_thing || get_camera_radar()
 	while(ismovable(view_from?.loc)) // Nothing can be seen from inside of something else.
 		view_from = view_from.loc
 	reset_view(view_from)
+	update_radar_view()
 
 // Keeps our view in the right place, or brings it back if we can't see through whatever we're viewing any more.
 /mob/living/silicon/hivebot_mainframe/proc/check_viewed_thing()
-	if(isnotnull(viewed_thing))
+	if(isnotnull(viewed_thing) || isnotnull(anchored_radar))
 		view_thing((viewed_thing in hivebot_hive.get_viewable_things()) ? viewed_thing : null)
 
 // Our view is reset when our player comes back.
 /mob/living/silicon/hivebot_mainframe/Logout()
 	. = ..()
 	viewed_thing = null
+	clear_radar_blips()
