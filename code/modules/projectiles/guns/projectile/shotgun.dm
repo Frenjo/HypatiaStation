@@ -27,6 +27,10 @@
 		return TRUE
 	return FALSE
 
+// The shell stays in the chamber until we're pumped again.
+/obj/item/gun/projectile/shotgun/pump/use_up_casing()
+	current_shell?.spend()
+
 /obj/item/gun/projectile/shotgun/pump/attack_self(mob/living/user)
 	if(recentpump)
 		return
@@ -82,30 +86,30 @@
 	calibre = "shotgun"
 	max_shells = 2
 
+	fire_modes = list(/decl/fire_mode/ballistic/one_barrel, /decl/fire_mode/ballistic/both_barrels)
+
 	// Items which can saw off the barrel.
 	var/static/list/barrel_cutters = list(/obj/item/circular_saw, /obj/item/melee/energy, /obj/item/pickaxe/plasmacutter)
 
 /obj/item/gun/projectile/shotgun/doublebarrel/load_into_chamber()
-//	if(in_chamber)
-//		return 1 {R}
+	. = ..()
+	if(!. && length(loaded))
+		loaded.Remove(loaded[1]) // This one can't be fired, so the other barrel is next.
+
+// The shells stay inside until we're broken open.
+/obj/item/gun/projectile/shotgun/doublebarrel/use_up_casing()
 	if(!length(loaded))
-		return FALSE
-
-	var/obj/item/ammo_casing/AC = loaded[1] //load next casing.
-	loaded.Remove(AC) //Remove casing from loaded list.
-	AC.desc += " This one is spent."
-
-	if(isnotnull(AC.loaded_bullet))
-		in_chamber = AC.loaded_bullet //Load projectile into chamber.
-		AC.loaded_bullet.forceMove(src) //Set projectile loc to gun.
-		return TRUE
-	return FALSE
+		return
+	var/obj/item/ammo_casing/case = loaded[1]
+	loaded.Remove(case)
+	case.spend()
 
 /obj/item/gun/projectile/shotgun/doublebarrel/attack_self(mob/living/user)
 	if(!(locate(/obj/item/ammo_casing/shotgun) in src) && !length(loaded))
 		to_chat(user, SPAN_NOTICE("\The [src] is empty."))
 		return
 
+	empty_chamber()
 	for(var/obj/item/ammo_casing/shotgun/shell in src)	//This feels like a hack.	//don't code at 3:30am kids!!
 		if(shell in loaded)
 			loaded.Remove(shell)
@@ -120,8 +124,11 @@
 
 	to_chat(user, SPAN_NOTICE("You begin to shorten the barrel of \the [src]."))
 	if(length(loaded))
-		afterattack(user, user) // Will this work?
-		afterattack(user, user) // It will. We call it twice, for twice the FUN.
+		// We fire both barrels, for twice the FUN.
+		var/old_mode = fire_mode.type
+		set_fire_mode(/decl/fire_mode/ballistic/both_barrels)
+		afterattack(user, user)
+		set_fire_mode(old_mode)
 		playsound(user, fire_sound, 50, 1)
 		user.visible_message(
 			SPAN_DANGER("The shotgun goes off!"),

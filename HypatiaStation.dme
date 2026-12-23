@@ -532,6 +532,7 @@
 #include "code\game\decls\factions\misc.dm"
 #include "code\game\decls\factions\syndicate.dm"
 #include "code\game\decls\fire_modes\_fire_mode.dm"
+#include "code\game\decls\fire_modes\ballistic.dm"
 #include "code\game\decls\fire_modes\energy.dm"
 #include "code\game\decls\genes\_gene.dm"
 #include "code\game\decls\genes\basic.dm"
