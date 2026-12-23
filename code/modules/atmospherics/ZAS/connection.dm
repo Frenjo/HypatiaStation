@@ -20,12 +20,12 @@ Class Vars:
 Class Procs:
 
 	mark_direct()
-		Marks this connection as direct. Does not update the edge.
+		Marks this connection as direct, and counts it on the edge.
 		Called when the connection is made and there are no doors between A and B.
 		Also called by update() as a correction.
 
 	mark_indirect()
-		Unmarks this connection as direct. Does not update the edge.
+		Unmarks this connection as direct, and stops counting it on the edge.
 		Called by update() as a correction.
 
 	mark_space()
@@ -76,11 +76,15 @@ Class Procs:
 		edge.add_connection(src)
 
 /connection/proc/mark_direct()
-	state |= CONNECTION_DIRECT
+	if(!direct())
+		state |= CONNECTION_DIRECT
+		edge.direct++
 	//to_world("Marked direct.")
 
 /connection/proc/mark_indirect()
-	state &= ~CONNECTION_DIRECT
+	if(direct())
+		state &= ~CONNECTION_DIRECT
+		edge.direct--
 	//to_world("Marked indirect.")
 
 /connection/proc/mark_space()
@@ -110,10 +114,9 @@ Class Procs:
 		erase()
 		return
 	else if(block_status & ZONE_BLOCKED)
-		if(direct())
-			mark_indirect()
-		else
-			mark_direct()
+		mark_indirect()
+	else
+		mark_direct()
 
 	var/b_is_space = !isopenturf(B)
 

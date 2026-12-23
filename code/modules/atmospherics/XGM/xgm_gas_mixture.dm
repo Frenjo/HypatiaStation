@@ -113,21 +113,25 @@
 
 	update_values()
 
+// Evens out two mixtures which are already nearly the same, such as those of two zones before their edge goes to sleep.
 /datum/gas_mixture/proc/equalize(datum/gas_mixture/sharer)
 	. = TRUE
-	for(var/gas_type, gas_moles in sharer.gas)
-		var/comb = gas[gas_type] + gas_moles
-		comb /= volume + sharer.volume
-		gas[gas_type] = comb * volume
-		sharer.gas[gas_type] = comb * sharer.volume
-
+	// These have to be worked out before any gas is moved.
 	var/our_heatcap = heat_capacity()
 	var/share_heatcap = sharer.heat_capacity()
 
-	temperature = 0
+	var/total_volume = volume + sharer.volume
+	for(var/gas_type in gas | sharer.gas)
+		var/combined = (gas[gas_type] + sharer.gas[gas_type]) / total_volume
+		gas[gas_type] = combined * volume
+		sharer.gas[gas_type] = combined * sharer.volume
+
 	if(our_heatcap + share_heatcap)
 		temperature = ((temperature * our_heatcap) + (sharer.temperature * share_heatcap)) / (our_heatcap + share_heatcap)
 	sharer.temperature = temperature
+
+	update_values()
+	sharer.update_values()
 
 // Returns the heat capacity of the gas mix based on the specific heat of the contained gases.
 /datum/gas_mixture/proc/heat_capacity()

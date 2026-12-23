@@ -85,6 +85,7 @@
 	if(!..())
 		return FALSE
 
+	gas_graphic = other.gas_graphic // These came across with the other overlays, so they need to be removable.
 	if(other.zone)
 		if(isnull(air))
 			make_air()
