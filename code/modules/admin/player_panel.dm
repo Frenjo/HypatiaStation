@@ -226,13 +226,13 @@
 			if(isliving(M))
 
 				if(iscarbon(M)) //Carbon stuff
-					if(ishuman(M))
+					if(M.is_lesser_form())
+						M_job = "Monkey"
+					else if(ishuman(M))
 						var/mob/living/carbon/human/H = M
 						M_job = H.job
 					else if(isslime(M))
 						M_job = "slime"
-					else if(isprimitive(M))
-						M_job = "Monkey"
 					else if(isalien(M))
 						M_job = "Alien"
 					else
@@ -334,6 +334,8 @@
 			dat += "<td>AI</td>"
 		else if(isrobot(M))
 			dat += "<td>Cyborg</td>"
+		else if(M.is_lesser_form())
+			dat += "<td>Monkey</td>"
 		else if(ishuman(M))
 			dat += "<td>[M.real_name]</td>"
 		else if(ispAI(M))
@@ -342,8 +344,6 @@
 			dat += "<td>New Player</td>"
 		else if(isghost(M))
 			dat += "<td>Ghost</td>"
-		else if(isprimitive(M))
-			dat += "<td>Monkey</td>"
 		else if(isalien(M))
 			dat += "<td>Alien</td>"
 		else

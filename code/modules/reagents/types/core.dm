@@ -46,7 +46,8 @@
 		return
 
 	//var/datum/disease/D = data["virus"]
-	if(!data["donor"] || ishuman(data["donor"]))
+	var/mob/donor = data["donor"]
+	if(isnull(donor) || (ishuman(donor) && !donor.is_lesser_form()))
 		var/obj/effect/decal/cleanable/blood/blood_prop = locate() in T //find some blood here
 		if(isnull(blood_prop)) //first blood!
 			blood_prop = new /obj/effect/decal/cleanable/blood(T)
@@ -60,7 +61,7 @@
 		if(data["virus2"])
 			blood_prop.virus2 = virus_copylist(data["virus2"])
 
-	else if(isprimitive(data["donor"]))
+	else if(donor.is_lesser_form())
 		var/obj/effect/decal/cleanable/blood/blood_prop = locate() in T
 		if(isnull(blood_prop))
 			blood_prop = new /obj/effect/decal/cleanable/blood(T)

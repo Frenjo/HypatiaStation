@@ -141,24 +141,16 @@
 /*
  * Advanced tool user
  */
-// Returns TRUE if we can use things that need some dexterity.
+// Returns TRUE if we can use things that need some dexterity. Monkeys can use anything while the monkey game mode is running.
 /mob/proc/is_advanced_tool_user()
-	return has_trait(/decl/trait/advanced_tool_user)
-
-// Monkeys can use anything while the monkey game mode is running.
-/mob/living/carbon/primitive/is_advanced_tool_user()
-	return ..() || IS_GAME_MODE(/datum/game_mode/monkey)
+	return has_trait(/decl/trait/advanced_tool_user) || (is_lesser_form() && IS_GAME_MODE(/datum/game_mode/monkey))
 
 /*
  * Literate
  */
-// Returns TRUE if we can read.
+// Returns TRUE if we can read. Monkeys can read anything while the monkey game mode is running.
 /mob/proc/can_read()
-	return has_trait(/decl/trait/literate)
-
-// Monkeys can read anything while the monkey game mode is running.
-/mob/living/carbon/primitive/can_read()
-	return ..() || IS_GAME_MODE(/datum/game_mode/monkey)
+	return has_trait(/decl/trait/literate) || (is_lesser_form() && IS_GAME_MODE(/datum/game_mode/monkey))
 
 // Returns TRUE if we can write, and tells us if we can't.
 /mob/proc/can_write()

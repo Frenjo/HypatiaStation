@@ -106,6 +106,19 @@
 			return legcuffed
 	return ..()
 
+// Our species decides what we can wear, but our hands can always be used.
+/mob/living/carbon/human/can_use_slot(slot)
+	switch(slot)
+		if(SLOT_ID_L_HAND, SLOT_ID_R_HAND, SLOT_ID_HANDCUFFED, SLOT_ID_LEGCUFFED)
+			return TRUE
+	return isnull(species.wearable_slots) || (slot in species.wearable_slots)
+
+// Drops everything that our species can't wear.
+/mob/living/carbon/human/proc/drop_unwearable_items()
+	for(var/slot in GLOBL.slot_equipment_priority)
+		if(!can_use_slot(slot))
+			drop_from_inventory(get_item_by_slot(slot))
+
 // Returns TRUE if we have something to attach an ID, a belt and the contents of our pockets to.
 /mob/living/carbon/human/proc/has_uniform_slots()
 	return isnotnull(wear_uniform) || has_trait(/decl/trait/no_uniform_needed)

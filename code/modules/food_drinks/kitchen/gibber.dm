@@ -148,7 +148,7 @@
 		var/sourcenutriment = nutrition / 15
 		var/sourcetotalreagents = 0
 
-		if(isprimitive(occupant) || isalien(occupant)) // why are you gibbing aliens? oh well
+		if(occupant.is_lesser_form() || isalien(occupant)) // why are you gibbing aliens? oh well
 			totalslabs = 3
 			sourcetotalreagents = occupant.reagents.total_volume
 		else if(istype(occupant, /mob/living/simple/cow) || isbear(occupant))

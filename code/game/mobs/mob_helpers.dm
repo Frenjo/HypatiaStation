@@ -280,7 +280,7 @@ var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 	set name = "a-intent"
 	set hidden = 1
 
-	if(ishuman(src) || isbrain(src))
+	if((ishuman(src) && !is_lesser_form()) || isbrain(src))
 		switch(input)
 			if(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 				a_intent = input
@@ -291,7 +291,7 @@ var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 		if(hud_used?.action_intent)
 			hud_used.action_intent.icon_state = "intent_[a_intent]"
 
-	else if(isrobot(src) || isprimitive(src) || islarva(src))
+	else if(isrobot(src) || is_lesser_form() || islarva(src))
 		switch(input)
 			if(INTENT_HELP, INTENT_HARM)
 				a_intent = input
@@ -299,6 +299,16 @@ var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 				a_intent = intent_numeric(intent_numeric(a_intent) - 3)
 		if(hud_used?.action_intent)
 			hud_used.action_intent.icon_state = a_intent
+
+// Returns TRUE if we're a small creature which is the lesser form of something else, such as a monkey or a diona nymph.
+/mob/proc/is_lesser_form()
+	return FALSE
+
+// Works out what we can move through or over again.
+/mob/proc/update_pass_flags()
+	pass_flags = initial(pass_flags)
+	if(MUTATION_SMALL_SIZE in mutations)
+		SET_PASS_FLAGS(src, PASS_FLAG_TABLE)
 
 /proc/is_blind(A)
 	if(iscarbon(A))

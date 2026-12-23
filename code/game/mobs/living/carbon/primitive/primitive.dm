@@ -60,6 +60,12 @@
 	. = ..()
 	update_icons()
 
+/mob/living/carbon/primitive/is_lesser_form()
+	return TRUE
+
+/mob/living/carbon/primitive/get_virus_species()
+	return greaterform
+
 /mob/living/carbon/primitive/movement_delay()
 	. = ..()
 	if(isnotnull(reagents))

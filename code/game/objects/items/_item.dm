@@ -297,6 +297,8 @@
 		return FALSE
 	if(isnull(M))
 		return FALSE
+	if(!M.can_use_slot(slot))
+		return FALSE
 
 	if(iscarbon(M))
 		// START CARBON

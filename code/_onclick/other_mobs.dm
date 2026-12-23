@@ -85,7 +85,7 @@
 		visible_message(SPAN_DANGER("[name] has bit [ML]!"))
 		if(armor >= 2)
 			return
-		if(isprimitive(ML))
+		if(ML.is_lesser_form())
 			for_no_type_check(var/datum/disease/D, viruses)
 				if(istype(D, /datum/disease/jungle_fever))
 					ML.contract_disease(D, 1, 0)

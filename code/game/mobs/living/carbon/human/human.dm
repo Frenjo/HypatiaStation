@@ -287,6 +287,12 @@
 /mob/living/carbon/human/var/co2overloadtime = null
 /mob/living/carbon/human/var/temperature_resistance = T0C + 75
 
+// Returns a row of our strip panel, or null if our species has nowhere to wear it.
+/mob/living/carbon/human/proc/get_inv_row(label, item_key, obj/item/worn, slot)
+	if(!can_use_slot(slot))
+		return null
+	return "<BR><B>[label]:</B> <A href='byond://?src=\ref[src];item=[item_key]'>[isnotnull(worn) ? worn : "Nothing"]</A>"
+
 /mob/living/carbon/human/show_inv(mob/user)
 	user.set_machine(src)
 	var/dat = {"
@@ -295,18 +301,18 @@
 	<BR><B>Head(Mask):</B> <A href='byond://?src=\ref[src];item=mask'>[isnotnull(wear_mask) ? wear_mask : "Nothing"]</A>
 	<BR><B>Left Hand:</B> <A href='byond://?src=\ref[src];item=l_hand'>[isnotnull(l_hand) ? l_hand  : "Nothing"]</A>
 	<BR><B>Right Hand:</B> <A href='byond://?src=\ref[src];item=r_hand'>[isnotnull(r_hand) ? r_hand : "Nothing"]</A>
-	<BR><B>Gloves:</B> <A href='byond://?src=\ref[src];item=gloves'>[isnotnull(gloves) ? gloves : "Nothing"]</A>
-	<BR><B>Eyes:</B> <A href='byond://?src=\ref[src];item=eyes'>[isnotnull(glasses) ? glasses : "Nothing"]</A>
-	<BR><B>Left Ear:</B> <A href='byond://?src=\ref[src];item=l_ear'>[isnotnull(l_ear) ? l_ear : "Nothing"]</A>
-	<BR><B>Right Ear:</B> <A href='byond://?src=\ref[src];item=r_ear'>[isnotnull(r_ear) ? r_ear : "Nothing"]</A>
-	<BR><B>Head:</B> <A href='byond://?src=\ref[src];item=head'>[isnotnull(head) ? head : "Nothing"]</A>
-	<BR><B>Shoes:</B> <A href='byond://?src=\ref[src];item=shoes'>[isnotnull(shoes) ? shoes : "Nothing"]</A>
-	<BR><B>Belt:</B> <A href='byond://?src=\ref[src];item=belt'>[isnotnull(belt) ? belt : "Nothing"]</A>
-	<BR><B>Uniform:</B> <A href='byond://?src=\ref[src];item=uniform'>[isnotnull(wear_uniform) ? wear_uniform : "Nothing"]</A>
-	<BR><B>(Exo)Suit:</B> <A href='byond://?src=\ref[src];item=suit'>[isnotnull(wear_suit) ? wear_suit : "Nothing"]</A>
+	[get_inv_row("Gloves", "gloves", gloves, SLOT_ID_GLOVES)]
+	[get_inv_row("Eyes", "eyes", glasses, SLOT_ID_GLASSES)]
+	[get_inv_row("Left Ear", "l_ear", l_ear, SLOT_ID_L_EAR)]
+	[get_inv_row("Right Ear", "r_ear", r_ear, SLOT_ID_R_EAR)]
+	[get_inv_row("Head", "head", head, SLOT_ID_HEAD)]
+	[get_inv_row("Shoes", "shoes", shoes, SLOT_ID_SHOES)]
+	[get_inv_row("Belt", "belt", belt, SLOT_ID_BELT)]
+	[get_inv_row("Uniform", "uniform", wear_uniform, SLOT_ID_WEAR_UNIFORM)]
+	[get_inv_row("(Exo)Suit", "suit", wear_suit, SLOT_ID_WEAR_SUIT)]
 	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[isnotnull(back) ? back : "Nothing"]</A> [(istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !internal) ? " <A href='byond://?src=\ref[src];item=internal'>Set Internal</A>" : ""]
-	<BR><B>ID:</B> <A href='byond://?src=\ref[src];item=id'>[isnotnull(id_store) ? id_store : "Nothing"]</A>
-	<BR><B>Suit Storage:</B> <A href='byond://?src=\ref[src];item=suit_store'>[isnotnull(suit_store) ? suit_store : "Nothing"]</A>
+	[get_inv_row("ID", "id", id_store, SLOT_ID_ID_STORE)]
+	[get_inv_row("Suit Storage", "suit_store", suit_store, SLOT_ID_SUIT_STORE)]
 	<BR>[isnotnull(handcuffed) ? "<A href='byond://?src=\ref[src];item=handcuff'>Handcuffed</A>" : "<A href='byond://?src=\ref[src];item=handcuff'>Not Handcuffed</A>"]
 	<BR>[isnotnull(legcuffed) ? "<A href='byond://?src=\ref[src];item=legcuff'>Legcuffed</A>" : ""]
 	<BR>[isnotnull(internal) ? "<A href='byond://?src=\ref[src];item=internal'>Remove Internal</A>" : ""]
@@ -1100,6 +1106,7 @@
 	mob_bump_flag = species.bump_flag
 	mob_swap_flags = species.swap_flags
 	mob_push_flags = species.push_flags
+	update_pass_flags()
 
 	if(isnotnull(species))
 		species.handle_post_spawn(src)
@@ -1122,6 +1129,7 @@
 	set_species(new_species)
 	languages |= known_languages
 	swap_internal_organs(old_species)
+	drop_unwearable_items()
 
 	// Our new species might not have any way of recovering from these.
 	var/cured_limb_status = 0
@@ -1158,6 +1166,21 @@
 		internal_organs_by_name[organ_name] = new_organ
 		if(isnotnull(old_organ))
 			new_organ.damage = old_organ.damage
+
+/mob/living/carbon/human/is_lesser_form()
+	return isnotnull(species?.greater_form)
+
+/mob/living/carbon/human/get_virus_species()
+	return species.greater_form || species.type
+
+/mob/living/carbon/human/update_pass_flags()
+	..()
+	SET_PASS_FLAGS(src, species.pass_flags)
+
+/mob/living/carbon/human/can_use_vents()
+	if(/mob/living/proc/ventcrawl in species.inherent_verbs)
+		return null
+	return ..()
 
 // Either our species or our shoes can stop us from slipping over.
 /mob/living/carbon/human/is_slip_proof()
