@@ -1,8 +1,8 @@
 /*
  * Hivebot Replies
  *
- * Summoned hivebots answer the mainframe's player when they're picked. Only the player can hear what they say, as an order could give the hive
- * away. Anybody beside them just hears them beep.
+ * Summoned hivebots answer the mainframe's player when they're picked or given an order. Only the player can hear what they say, as an order
+ * could give the hive away. Anybody beside them just hears them beep.
  */
 #define PICK_REPLY_COOLDOWN (3 SECONDS)
 #define REPEATED_PICK_TIME (10 SECONDS) // How close together clicks on the same hivebot have to be to count as repeats.
@@ -71,6 +71,19 @@
 	COOLDOWN_START(mainframe, pick_reply_cooldown, PICK_REPLY_COOLDOWN)
 	mainframe.last_reply = pick(replies - mainframe.last_reply)
 	reply(mainframe.last_reply)
+
+// Every kind has the same replies to an order, which come from the order itself.
+/mob/living/simple/hostile/hivebot/summoned/proc/answer_order(decl/hivebot_order/new_order)
+	var/mob/living/silicon/hivebot_mainframe/mainframe = hivebot_hive.mainframe
+	mainframe.last_reply = pick(new_order.replies - mainframe.last_reply)
+	reply(get_order_reply(mainframe.last_reply))
+
+// Returns how we'd say a reply to an order.
+/mob/living/simple/hostile/hivebot/summoned/proc/get_order_reply(message)
+	return message
+
+/mob/living/simple/hostile/hivebot/summoned/rapid/get_order_reply(message)
+	return "[message] [message] [message]"
 
 // Says something that only our player can hear.
 /mob/living/simple/hostile/hivebot/summoned/proc/reply(message)

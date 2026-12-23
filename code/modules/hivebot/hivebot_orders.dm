@@ -17,6 +17,8 @@
 	var/travel_distance = 0 // How close hivebots walk to our target.
 	var/stay_distance = 0 // How far they can be from it before they walk back.
 
+	var/list/replies = list() // What hivebots can say when they're given this, see hivebot_replies.dm.
+
 // Returns TRUE if a hive can give this.
 /decl/hivebot_order/proc/is_offered(datum/hivebot_hive/hivebot_hive)
 	return TRUE
@@ -70,6 +72,14 @@
 	icon_state = "arrow"
 	icon_offset = -10
 
+	replies = list(
+		"Moving.",
+		"Route: calculated.",
+		"Destination: set.",
+		"Position: changing.",
+		"Relocating."
+	)
+
 /decl/hivebot_order/move/can_target(datum/hivebot_hive/hivebot_hive, atom/target)
 	return isopenturf(target)
 
@@ -90,6 +100,14 @@
 	travel_distance = 1
 	stay_distance = 2
 
+	replies = list(
+		"Guarding.",
+		"Perimeter: set.",
+		"Area: assigned.",
+		"Sensors: active.",
+		"Movement: monitored."
+	)
+
 /decl/hivebot_order/guard/get_ui_status(mob/living/simple/hostile/hivebot/summoned/hivebot)
 	return isturf(hivebot.order_target) ? "Guarding" : "Guarding [get_target_name(hivebot.order_target)]"
 
@@ -101,6 +119,14 @@
 	can_chase = TRUE
 	travel_distance = 1
 	stay_distance = 2
+
+	replies = list(
+		"Following.",
+		"Leader: assigned.",
+		"Distance: maintained.",
+		"Tracking: active.",
+		"Route: shared."
+	)
 
 /decl/hivebot_order/follow/can_target(datum/hivebot_hive/hivebot_hive, atom/target)
 	return (isliving(target) || ismecha(target)) && !istype(target, /mob/living/silicon/hivebot_mainframe) // Mainframes don't go anywhere.
@@ -116,6 +142,14 @@
 
 	travel_distance = 1
 	stay_distance = 1
+
+	replies = list(
+		"Obstruction: identified.",
+		"Removing obstruction.",
+		"Target: assigned.",
+		"Clearance: started.",
+		"Obstruction: logged."
+	)
 
 /decl/hivebot_order/attack/is_offered(datum/hivebot_hive/hivebot_hive)
 	return hivebot_hive?.is_hostile
@@ -141,6 +175,14 @@
 	icon_state = "no_walk0"
 
 	needs_target = FALSE
+
+	replies = list(
+		"Holding.",
+		"Position: fixed.",
+		"Movement: disabled.",
+		"Standby: active.",
+		"Route: cleared."
+	)
 
 /decl/hivebot_order/hold/get_ui_status(mob/living/simple/hostile/hivebot/summoned/hivebot)
 	return "Waiting"
@@ -310,23 +352,30 @@
 	var/mob/living/silicon/hivebot_mainframe/mainframe = user
 	return istype(mainframe) && mainframe.order_menu == src && mainframe.can_give_orders() && !GC_DESTROYED(anchor)
 
-// Gives an order to every hivebot that's picked and in range.
+// Gives an order to every hivebot that's picked and in range. One of them answers for all of them.
 /mob/living/silicon/hivebot_mainframe/proc/give_order(decl/hivebot_order/order, atom/order_target = null)
 	var/list/turf/places = null
 	if(isturf(order_target)) // They'd all try to stand in the same place otherwise.
 		places = get_places_around(order_target, length(picked_summoned))
 	var/given = 0
+	var/list/mob/living/simple/hostile/hivebot/summoned/speakers = list()
 	for_no_type_check(var/mob/living/simple/hostile/hivebot/summoned/hivebot, picked_summoned)
 		if(hivebot == order_target || !hivebot_hive.is_in_range(hivebot))
 			continue
 		given++
 		hivebot.give_order(order, length(places) >= given ? places[given] : order_target)
+		if(hivebot.can_act())
+			speakers.Add(hivebot)
 	if(!given)
 		to_chat(src, SPAN_WARNING("None of them can follow that order."))
 		return
 	if(istype(order, /decl/hivebot_order/attack))
 		log_attack("[key_name(src)] ordered [given] summoned hivebot\s to attack [ismob(order_target) ? key_name(order_target) : order_target].")
-	to_chat(src, SPAN_INFO("You order [given] hivebot\s to [lowertext(order.name)]."))
+	if(!length(speakers)) // They'll follow it once they're able to.
+		to_chat(src, SPAN_INFO("You order [given] hivebot\s to [lowertext(order.name)]."))
+		return
+	var/mob/living/simple/hostile/hivebot/summoned/speaker = pick(speakers)
+	speaker.answer_order(order)
 
 // Returns some free turfs, starting with a turf itself and then whichever ones are closest to it.
 /mob/living/silicon/hivebot_mainframe/proc/get_places_around(turf/centre, amount)
