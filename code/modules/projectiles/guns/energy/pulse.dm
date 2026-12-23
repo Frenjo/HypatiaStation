@@ -6,36 +6,14 @@
 
 	force = 10
 
-	fire_sound = 'sound/weapons/gun/pulse.ogg'
 	fire_delay = 2.5 SECONDS
 
 	cell_type = /obj/item/cell/super
-	charge_cost = 200
 
-	gun_setting = GUN_SETTING_DESTROY
-	projectile_types = list(
-		GUN_SETTING_STUN = /obj/projectile/energy/electrode,
-		GUN_SETTING_KILL = /obj/projectile/energy/beam/laser,
-		GUN_SETTING_DESTROY = /obj/projectile/energy/beam/pulse
-	)
+	fire_modes = list(/decl/fire_mode/energy/destroy, /decl/fire_mode/energy/stun, /decl/fire_mode/energy/kill)
 
-/obj/item/gun/energy/pulse_rifle/attack_self(mob/living/user)
-	switch(gun_setting)
-		if(GUN_SETTING_DESTROY)
-			gun_setting = GUN_SETTING_STUN
-			charge_cost = 100
-			fire_sound = 'sound/weapons/gun/taser.ogg'
-			to_chat(user, SPAN_WARNING("\The [src] is now set to stun."))
-		if(GUN_SETTING_STUN)
-			gun_setting = GUN_SETTING_KILL
-			charge_cost = 100
-			fire_sound = 'sound/weapons/gun/laser.ogg'
-			to_chat(user, SPAN_WARNING("\The [src] is now set to kill."))
-		if(GUN_SETTING_KILL)
-			gun_setting = GUN_SETTING_DESTROY
-			charge_cost = 200
-			fire_sound = 'sound/weapons/gun/pulse.ogg'
-			to_chat(user, SPAN_WARNING("\The [src] is now set to DESTROY."))
+/obj/item/gun/energy/pulse_rifle/show_fire_mode(mob/living/user)
+	to_chat(user, SPAN_WARNING("\The [src] is now set to [fire_mode.name]."))
 
 /obj/item/gun/energy/pulse_rifle/isHandgun()
 	return FALSE
