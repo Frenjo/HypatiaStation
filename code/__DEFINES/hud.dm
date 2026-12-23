@@ -22,4 +22,5 @@
 // Which group of a HUD an element belongs to, see /decl/hud_element.
 #define HUD_GROUP_MAIN "main"			// Hidden by F12.
 #define HUD_GROUP_HOTKEY "hotkey"		// Hidden by F12 and the hotkey button toggle.
+#define HUD_GROUP_INVENTORY "inventory"	// Hidden by F12 and the inventory toggle, which the layout needs to list too.
 #define HUD_GROUP_PERMANENT "permanent"	// Not hidden by F12, unless it asks for them by name.

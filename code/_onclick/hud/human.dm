@@ -10,6 +10,7 @@
 	uses_player_colours = TRUE
 
 	elements = list(
+		/decl/hud_element/inventory_toggle,
 		/decl/hud_element/action_intent,
 		/decl/hud_element/intent_button/help,
 		/decl/hud_element/intent_button/disarm,
@@ -41,29 +42,29 @@
 		/decl/hud_element/gun_mode
 	)
 
-	gear = list(
-		"i_clothing" =		list("loc" = UI_ICLOTHING,	"slot" = SLOT_ID_WEAR_UNIFORM,	"state" = "center",		"toggle" = TRUE,	"dir" = SOUTH),
-		"o_clothing" =		list("loc" = UI_OCLOTHING,	"slot" = SLOT_ID_WEAR_SUIT,		"state" = "equip",		"toggle" = TRUE,	"dir" = SOUTH),
-		"mask" =			list("loc" = UI_MASK,		"slot" = SLOT_ID_WEAR_MASK,		"state" = "equip",		"toggle" = TRUE,	"dir" = NORTH),
-		"gloves" =			list("loc" = UI_GLOVES,		"slot" = SLOT_ID_GLOVES,		"state" = "gloves",		"toggle" = TRUE),
-		"eyes" =			list("loc" = UI_GLASSES,	"slot" = SLOT_ID_GLASSES,		"state" = "glasses",	"toggle" = TRUE),
-		"l_ear" =			list("loc" = UI_L_EAR,		"slot" = SLOT_ID_L_EAR,			"state" = "ears",		"toggle" = TRUE),
-		"r_ear" =			list("loc" = UI_R_EAR,		"slot" = SLOT_ID_R_EAR,			"state" = "ears",		"toggle" = TRUE),
-		"head" =			list("loc" = UI_HEAD,		"slot" = SLOT_ID_HEAD,			"state" = "hair",		"toggle" = TRUE),
-		"shoes" =			list("loc" = UI_SHOES,		"slot" = SLOT_ID_SHOES,			"state" = "shoes",		"toggle" = TRUE),
-		"suit storage" =	list("loc" = UI_SSTORE1,	"slot" = SLOT_ID_SUIT_STORE,	"state" = "belt",		"toggle" = TRUE,	"dir" = WEST),
-		"back" =			list("loc" = UI_BACK,		"slot" = SLOT_ID_BACK,			"state" = "back",		"dir" = NORTH),
-		"id" =				list("loc" = UI_ID_STORE,	"slot" = SLOT_ID_ID_STORE,		"state" = "id",			"dir" = NORTH),
-		"storage1" =		list("loc" = UI_STORAGE1,	"slot" = SLOT_ID_L_POCKET,		"state" = "pocket"),
-		"storage2" =		list("loc" = UI_STORAGE2,	"slot" = SLOT_ID_R_POCKET,		"state" = "pocket"),
-		"belt" =			list("loc" = UI_BELT, 		"slot" = SLOT_ID_BELT,			"state" = "belt")
+	slots = list(
+		/decl/hud_element/slot/uniform,
+		/decl/hud_element/slot/suit,
+		/decl/hud_element/slot/mask,
+		/decl/hud_element/slot/gloves,
+		/decl/hud_element/slot/eyes,
+		/decl/hud_element/slot/ear/left,
+		/decl/hud_element/slot/ear/right,
+		/decl/hud_element/slot/head,
+		/decl/hud_element/slot/shoes,
+		/decl/hud_element/slot/suit_storage,
+		/decl/hud_element/slot/back,
+		/decl/hud_element/slot/id,
+		/decl/hud_element/slot/pocket/left,
+		/decl/hud_element/slot/pocket/right,
+		/decl/hud_element/slot/belt
 	)
 
 /datum/hud/human/update_inventory()
 	// Xenomorphs can wear things their layout has no slots for, so those go where a human's would.
 	var/decl/hud_data/human_layout = GET_DECL_INSTANCE(/decl/hud_data/human)
-	if(gear != human_layout.gear)
-		place_items(human_layout.gear)
+	if(slots != human_layout.slots)
+		place_items(human_layout.slots)
 	..()
 
 /mob/living/carbon/human/verb/toggle_hotkey_verbs()

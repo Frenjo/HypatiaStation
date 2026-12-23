@@ -25,7 +25,7 @@
 		/decl/hud_element/gun_mode
 	)
 
-	gear = list(
-		"head" =	list("loc" = UI_NYMPH_HEAD,	"slot" = SLOT_ID_HEAD,		"state" = "hair"),
-		"back" =	list("loc" = UI_BACK,		"slot" = SLOT_ID_BACK,		"state" = "equip",	"dir" = NORTHEAST)
+	slots = list(
+		/decl/hud_element/slot/head/nymph,
+		/decl/hud_element/slot/back/nymph
 	)
