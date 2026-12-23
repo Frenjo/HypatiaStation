@@ -63,27 +63,27 @@
 		cortical_stacks[raider.mind] = stack
 
 /decl/special_role/raider/can_start_round()
-	if(!length(raider_spawns))
-		find_raider_spawns()
-	if(length(raider_spawns))
+	if(find_raider_spawns())
 		return TRUE
 
 	message_admins(SPAN_DANGER("A starting location for the vox raiders could not be found, please report this bug!"))
 	return FALSE
 
-// Loads the skipjack if it hasn't been already, then finds where the raiders start.
+// Loads the skipjack if it hasn't been already and finds where the raiders start, returning whether there's anywhere.
 /decl/special_role/raider/proc/find_raider_spawns()
+	if(length(raider_spawns))
+		return TRUE
+
 	load_base(/datum/map_template/base/vox_skipjack)
 	for_no_type_check(var/obj/effect/landmark/L, GLOBL.landmark_list)
 		if(L.name == "voxstart")
 			raider_spawns += GET_TURF(L)
 			qdel(L)
-			continue
+	return length(raider_spawns) > 0
 
 /decl/special_role/raider/setup(mob/living/carbon/human/vox)
 	. = ..()
-	if(!length(raider_spawns))
-		find_raider_spawns()
+	find_raider_spawns()
 
 	// Generates objectives for the group, which has to wait until there's a crew to target.
 	if(isnull(raider_objectives) && !CONFIG_GET(/decl/configuration_entry/objectives_disabled))
@@ -258,17 +258,13 @@
  * Admin Panel
  */
 /decl/special_role/raider/setup_by_admin(mob/living/carbon/human/vox)
-	if(!length(raider_spawns))
-		find_raider_spawns()
-	return length(raider_spawns) && ..()
+	return find_raider_spawns() && ..()
 
 /*
  * Antagonist Creation
  */
 /decl/special_role/raider/create_antagonist(mob/dead/ghost/candidate)
-	if(!length(raider_spawns))
-		find_raider_spawns()
-	if(!length(raider_spawns))
+	if(!find_raider_spawns())
 		return FALSE
 
 	var/mob/living/carbon/human/new_vox = create_vox_raider(raider_spawns[1])

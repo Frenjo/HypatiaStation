@@ -14,10 +14,9 @@
 		var/datum/shuttle/multi_shuttle/shuttle = global.PCshuttle.shuttles[shuttle_tag]
 		shuttle.origin = locate(area_path)
 
-/datum/map_template/base/proc/is_loaded()
-	// This has to look for turfs, as locate() makes a new empty area if there isn't one.
-	var/area/base_area = locate(area_path)
-	return length(base_area.turf_list) > 0
+// A second copy would share its areas with the first one, which would break its shuttle.
+/datum/map_template/base/is_loaded()
+	return length(get_area_turfs(area_path)) > 0
 
 // Loads the provided base onto a level of its own, unless it's already been loaded.
 /proc/load_base(base_path)

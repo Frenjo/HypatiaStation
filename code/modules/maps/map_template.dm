@@ -12,11 +12,9 @@
 	// The template's .dmm file, starting from the main folder.
 	var/path
 
-	// The type of level that this gets if it's loaded onto a new one.
-	var/level_path = /datum/map_level/template
-
 	var/datum/parsed_map/parsed_map
 
+// The type of level that templates get if they're loaded onto a new one.
 // Nobody can get to or from these without a shuttle or a teleporter.
 /datum/map_level/template
 	flags = MAP_LEVEL_FLAG_ADMIN
@@ -76,7 +74,9 @@
 		var/turf/T = used_turfs[i]
 		load_turf(T, used_turfs[T])
 	for(var/turf/T as anything in used_turfs)
-		load_movables(T, used_turfs[T])
+		var/datum/parsed_tile/tile = used_turfs[T]
+		for(var/i in 1 to length(tile.movable_paths))
+			create_with_attributes(tile.movable_paths[i], T, tile.movable_attributes[i])
 
 	// The lighting is taken care of by change_turf().
 	if(global.PCinitialisation?.initialisation_started)
@@ -104,13 +104,17 @@
 	if(!map.width || !map.height)
 		return null
 
-	var/datum/map_level/level = GLOBL.current_map.add_level(level_path)
+	var/datum/map_level/level = GLOBL.current_map.add_level(/datum/map_level/template)
 	level.name = name
 	var/turf/corner = locate(floor((world.maxx - map.width) / 2) + 1, floor((world.maxy - map.height) / 2) + 1, level.z)
 	if(!load(corner))
 		return null
 	TO_WORLD_LOG("Loaded the [name] onto level [level.z].")
 	return corner
+
+// Whether the template is already in the world and can't have a second copy.
+/datum/map_template/proc/is_loaded()
+	return FALSE
 
 // Whether the template is allowed to use the provided turf, any that it can't are left alone.
 /datum/map_template/proc/can_replace(turf/T)
@@ -121,10 +125,6 @@
 		return
 
 	create_with_attributes(tile.turf_path, T, tile.turf_attributes)
-
-/datum/map_template/proc/load_movables(turf/T, datum/parsed_tile/tile)
-	for(var/i in 1 to length(tile.movable_paths))
-		create_with_attributes(tile.movable_paths[i], T, tile.movable_attributes[i])
 
 /*
  * Attributes

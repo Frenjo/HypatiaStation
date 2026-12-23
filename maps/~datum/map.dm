@@ -29,6 +29,8 @@ GLOBAL_GLOBL_INIT(datum/map/current_map, new CURRENT_MAP_DATUM())
 	// (Exceptions: extended, sandbox and nuke) -Errorage
 	var/list/accessible_z_levels = list()
 
+	var/adding_level = FALSE // Whether add_level() is making a new level's turfs.
+
 /datum/map/New()
 	. = ..()
 	levels.Add(common_levels)
@@ -43,7 +45,9 @@ GLOBAL_GLOBL_INIT(datum/map/current_map, new CURRENT_MAP_DATUM())
 /datum/map/proc/add_level(level_path)
 	RETURN_TYPE(/datum/map_level)
 
+	adding_level = TRUE
 	world.maxz++
+	adding_level = FALSE
 	var/datum/map_level/level = new level_path()
 	level.z = world.maxz
 	levels.Add(level)

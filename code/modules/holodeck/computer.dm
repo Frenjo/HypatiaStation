@@ -191,28 +191,6 @@
 			return FALSE
 	return TRUE
 
-/obj/machinery/computer/holodeck_control/proc/togglePower(toggleOn = 0)
-	if(toggleOn)
-		var/datum/map_template/holodeck/empty_court/program = locate() in programs
-		holographic_items = program.project(linked_holodeck)
-
-		spawn(30)
-			for(var/obj/effect/landmark/L in linked_holodeck)
-				if(L.name == "Atmospheric Test Start")
-					spawn(20)
-						var/turf/T = GET_TURF(L)
-						make_sparks(2, TRUE, T)
-						if(isnotnull(T))
-							T.temperature = 5000
-							T.hotspot_expose(50000, 50000,1)
-
-		active = 1
-	else
-		for(var/item in holographic_items)
-			derez(item)
-		holographic_items = off_program.project(linked_holodeck)
-		active = 0
-
 /obj/machinery/computer/holodeck_control/proc/loadProgram(datum/map_template/holodeck/program)
 	if(world.time < (last_change + 25))
 		if(world.time < (last_change + 15))//To prevent super-spam clicking, reduced process size and annoyance -Sieve
@@ -226,7 +204,7 @@
 
 /obj/machinery/computer/holodeck_control/proc/change_program(datum/map_template/holodeck/program)
 	last_change = world.time
-	active = 1
+	active = (program != off_program)
 
 	for(var/item in holographic_items)
 		derez(item)
@@ -258,4 +236,3 @@
 /obj/machinery/computer/holodeck_control/proc/emergencyShutdown()
 	//Turn it back to the regular non-holographic room
 	change_program(off_program)
-	active = 0

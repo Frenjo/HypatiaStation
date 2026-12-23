@@ -43,9 +43,7 @@
 	return clamp(ceil(player_count / 5), 2, 6)
 
 /decl/special_role/operative/can_start_round()
-	if(!length(operative_spawns))
-		find_operative_spawns()
-	if(length(operative_spawns))
+	if(find_operative_spawns())
 		return TRUE
 
 	message_admins(SPAN_DANGER("A starting location for the nuclear operatives could not be found, please report this bug!"))
@@ -62,19 +60,21 @@
 		var/obj/machinery/nuclearbomb/the_bomb = new /obj/machinery/nuclearbomb(GET_TURF(nuke_spawn))
 		the_bomb.r_code = nuke_code
 
-// Loads the mothership if it hasn't been already, then finds where the operatives start.
+// Loads the mothership if it hasn't been already and finds where the operatives start, returning whether there's anywhere.
 /decl/special_role/operative/proc/find_operative_spawns()
+	if(length(operative_spawns))
+		return TRUE
+
 	load_base(/datum/map_template/base/syndicate_mothership)
 	for_no_type_check(var/obj/effect/landmark/A, GLOBL.landmark_list)
 		if(A.name == "Syndicate-Spawn")
 			operative_spawns += GET_TURF(A)
 			qdel(A)
-			continue
+	return length(operative_spawns) > 0
 
 /decl/special_role/operative/setup(mob/living/carbon/human/operative)
 	. = ..()
-	if(!length(operative_spawns))
-		find_operative_spawns()
+	find_operative_spawns()
 
 	var/static/spawnpos = 1
 	if(spawnpos > length(operative_spawns))
@@ -189,9 +189,7 @@
 	var/mob/living/carbon/human/body = operative.current
 	switch(action)
 		if("lair")
-			if(!length(operative_spawns))
-				find_operative_spawns()
-			if(!length(operative_spawns))
+			if(!find_operative_spawns())
 				to_chat(user, SPAN_WARNING("The Syndicate mothership couldn't be loaded!"))
 				return
 			body.forceMove(pick(operative_spawns))

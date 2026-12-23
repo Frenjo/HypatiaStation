@@ -25,11 +25,9 @@
 		return
 	var/template_type = templates[chosen]
 	var/datum/map_template/template = new template_type()
-	if(istype(template, /datum/map_template/base))
-		var/datum/map_template/base/base = template
-		if(base.is_loaded()) // A second copy would share its areas with the first one, which would break its shuttle.
-			to_chat(src, SPAN_WARNING("The [base.name] has already been loaded."))
-			return
+	if(template.is_loaded())
+		to_chat(src, SPAN_WARNING("The [template.name] has already been loaded."))
+		return
 	var/datum/parsed_map/map = template.get_map()
 
 	var/turf/corner = null

@@ -80,14 +80,13 @@
 
 // Chooses who starts the round with the provided special role. Returns FALSE if the round can't start without them.
 /datum/game_mode/proc/choose_antagonists(decl/special_role/role)
-	if(!role.can_start_round())
-		return FALSE
-
 	var/list/datum/mind/candidates = role.get_roundstart_candidates(src)
 	for(var/role_path in antagonist_roles) // Nobody can start the round with more than one special role.
 		var/decl/special_role/other_role = GET_DECL_INSTANCE(role_path)
 		candidates -= other_role.pending_antagonists
 	if(length(candidates) < role.roundstart_minimum)
+		return FALSE
+	if(!role.can_start_round()) // This can load a whole base, so it's only checked once there's somebody to use it.
 		return FALSE
 
 	var/amount = min(get_antagonist_amount(role, num_players()), length(candidates))

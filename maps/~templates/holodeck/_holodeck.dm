@@ -8,9 +8,6 @@
 	// Whether this can only be used once the safety protocols are off.
 	var/restricted = FALSE
 
-	// Everything that has been made by the current load.
-	var/list/atom/movable/created
-
 // Loads this program onto the provided holodeck, returning everything on it that isn't real.
 /datum/map_template/holodeck/proc/project(area/special/holodeck/holodeck)
 	RETURN_TYPE(/list)
@@ -23,12 +20,13 @@
 	for_no_type_check(var/turf/T, holodeck.turf_list)
 		corner = locate(min(corner.x, T.x), min(corner.y, T.y), T.z)
 
-	created = list()
+	var/list/already_there = list()
+	for_no_type_check(var/turf/T, holodeck.turf_list)
+		already_there += T.contents
 	load(corner)
-	for_no_type_check(var/atom/movable/A, created)
-		if(!GC_DESTROYED(A)) // Some things delete themselves when they're initialised, such as floor decals.
-			. += A
-	created = null
+	for_no_type_check(var/turf/T, holodeck.turf_list) // This also finds anything made by something else, such as costumes.
+		. += T.contents
+	. -= already_there
 
 // Holes in the holodeck have to be repaired properly, and it can't project outside of itself.
 /datum/map_template/holodeck/can_replace(turf/T)
@@ -37,11 +35,6 @@
 // The floor always has to be new, so that nothing from the last program is left on it.
 /datum/map_template/holodeck/load_turf(turf/T, datum/parsed_tile/tile)
 	create_with_attributes(tile.turf_path, T, tile.turf_attributes)
-
-/datum/map_template/holodeck/load_movables(turf/T, datum/parsed_tile/tile)
-	var/list/already_there = T.contents.Copy()
-	..()
-	created += T.contents - already_there // This also finds anything made by something else's New(), such as costumes.
 
 /datum/map_template/holodeck/empty_court
 	name = "Empty Court"
