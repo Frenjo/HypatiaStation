@@ -143,10 +143,9 @@
 /obj/item/hivebot_circuit
 	name = "hivebot circuit"
 	desc = "A crude circuit board. There's a small marking in one corner that says \"HIVEBot\"."
-	icon = 'icons/obj/items/module.dmi'
-	icon_state = "id_mod"
+	icon = 'icons/mob/silicon/hivebot.dmi'
+	icon_state = "hivebot_circuit"
 	item_state = "electronic"
-	color = "#b5b56a"
 
 	w_class = WEIGHT_CLASS_SMALL
 
