@@ -98,6 +98,15 @@ should be listed in the changelog upon commit though. Thanks. -->
 	<h2 class='date'>23rd December 2026</h2>
 	<h3 class='author'>Frenjo updated:</h3>
 	<ul class='changes bgimages16'>
+		<li class='rscadd'>Added a new engineering outpost for the engineering shuttle, based on the Baystation one by Loaf and Loganbacca. It has its own solars, construction wing, launch tubes, mech and cyborg chargers and a drone fabricator.</li>
+		<li class='rscadd'>The derelict, the white ship, the DJ station, the bananium shuttle and the abandoned AI satellite teleporter are now in a different place each round, either around the engineering outpost or in empty space. The DJ station also has its old layout back.</li>
+		<li class='rscadd'>Added a Load Map Template admin verb, which can load space ruins and antagonist bases during a round.</li>
+		<li class='tweak'>The wizard's den, the vox skipjack and the Syndicate mothership now each have a level to themselves, which are only loaded when somebody needs them.</li>
+		<li class='tweak'>Nobody can spacewalk away from CentCom or the antagonist bases anymore, including operatives and wizards. Anyone who drifts too close to the edge floats back the other way.</li>
+		<li class='tweak'>Changed the sector numbers of everywhere besides the station, which telescience and coordinates use. The telecommunications satellite is now 2, the asteroid is 3, the engineering outpost is 4 and empty space is 5.</li>
+		<li class='tweak'>The Syndicate radio channel no longer depends on a machine on the mercenary shuttle, so it can't be cut off by destroying it.</li>
+		<li class='tweak'>The holodeck's theatre now has different costumes each time it's loaded.</li>
+		<li class='experiment'>Improved the performance of building and destroying floors and walls, shuttles moving, and changing the holodeck's program.</li>
 		<li class='bugfix'>Fixed rooms losing half of their heat and pressure when their air evens out, such as through an open door. This also drained the air outside the Syndicate mothership after its shuttle came back.</li>
 		<li class='bugfix'>Fixed the air in rooms that get joined together during a round, such as by knocking down a wall, never fully mixing.</li>
 		<li class='bugfix'>Fixed floor markings disappearing when the air around them changes, such as after a gas leak.</li>
@@ -119,6 +128,11 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='bugfix'>Fixed Syndicate and Russian creatures dropping casings that still had a bullet in them, and finishing a burst of shots after they've died.</li>
 		<li class='bugfix'>Fixed hivelords and basilisks having no delay between ranged attacks when controlled by a player.</li>
 		<li class='bugfix'>Fixed the broods from a hivelord's melee attacks not going after anybody.</li>
+		<li class='bugfix'>Fixed the holodeck's courts missing their coloured floor markings, and its tables and racks leaving real parts behind when the program changes.</li>
+		<li class='bugfix'>Fixed shuttles throwing people and items under them onto the station's level when landing somewhere else, such as the mining outpost.</li>
+		<li class='bugfix'>Fixed the asteroid's artefact rooms being able to appear on top of each other or right next to the explored part of the mine.</li>
+		<li class='bugfix'>Fixed operatives being left on the arrivals shuttle instead of the Syndicate mothership when an admin respawns them.</li>
+		<li class='bugfix'>Fixed being able to walk through the right half of drone fabricators.</li>
 	</ul>
 </div>
 
