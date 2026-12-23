@@ -9,6 +9,7 @@
 	cure_chance = 5
 	agent = "R2D2 Nanomachines"
 	affected_species = list(/mob/living/carbon/human)
+	affects_lesser_forms = FALSE
 	desc = "This disease, actually acute nanomachine infection, converts the victim into a cyborg."
 	severity = "Major"
 
@@ -56,10 +57,10 @@
 					return FALSE
 				var/turf/T = find_loc(affected_mob)
 				gibs(T)
-				src.cure(0)
 				gibbed = 1
 				var/mob/living/carbon/human/H = affected_mob
-				if(istype(H) && !jobban_isbanned(affected_mob, "Robot"))
+				if(H.is_person() && !jobban_isbanned(affected_mob, "Robot")) // They might've become a monkey since catching it.
 					H.Robotize()
 				else
 					affected_mob.death(1)
+				cure(0) // This deletes us, so it has to come last.

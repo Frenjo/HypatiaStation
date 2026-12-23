@@ -236,7 +236,7 @@
 			speak(message)
 
 		for(var/mob/living/carbon/C in view(7, src)) //Time to find a patient!
-			if(C.stat == DEAD || !ishuman(C))
+			if(C.stat == DEAD || !C.is_person()) // Monkeys are usually meant to be ill.
 				continue
 
 			if(C == oldpatient && (world.time < last_found + 100))

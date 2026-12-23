@@ -159,7 +159,8 @@
 /obj/item/mmi/digital
 	var/searching = FALSE
 
-/obj/item/mmi/digital/initialise()
+// This can't wait for initialise(), as transfer_identity() is usually called straight after we're created.
+/obj/item/mmi/digital/New()
 	. = ..()
 	brainmob = new /mob/living/brain(src)
 	brainmob.forceMove(src)
@@ -265,7 +266,7 @@
 	matter_amounts = /datum/design/posibrain::materials
 	origin_tech = /datum/design/posibrain::req_tech
 
-/obj/item/mmi/digital/positronic/initialise()
+/obj/item/mmi/digital/positronic/New()
 	. = ..()
 	brainmob.name = "[pick(list("PBU", "HIU", "SINA", "ARMA", "OSI"))]-[rand(100, 999)]"
 	brainmob.real_name = brainmob.name
@@ -292,7 +293,7 @@
 	matter_amounts = /datum/design/robobrain::materials
 	origin_tech = /datum/design/robobrain::req_tech
 
-/obj/item/mmi/digital/robot/initialise()
+/obj/item/mmi/digital/robot/New()
 	. = ..()
 	brainmob.name = "[pick(list("ADA", "DOS", "GNU", "MAC", "WIN", "NJS", "SKS", "DRD", "IOS", "CRM", "IBM", "TEX", "LVM", "BSD",))]-[rand(1000, 9999)]"
 	brainmob.real_name = src.brainmob.name

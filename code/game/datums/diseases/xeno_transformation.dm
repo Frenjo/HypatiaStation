@@ -9,6 +9,7 @@
 	cure_chance = 5
 	agent = "Rip-LEY Alien Microbes"
 	affected_species = list(/mob/living/carbon/human)
+	affects_lesser_forms = FALSE
 
 	var/gibbed = 0
 
@@ -56,6 +57,8 @@
 					return FALSE
 				var/turf/T = find_loc(affected_mob)
 				gibs(T)
-				src.cure(0)
 				gibbed = 1
-				astype(affected_mob, /mob/living/carbon/human)?.Alienize()
+				var/mob/living/carbon/human/H = affected_mob
+				if(H.is_person()) // They might've become a monkey since catching it.
+					H.Alienize()
+				cure(0) // This deletes us, so it has to come last.

@@ -20,7 +20,7 @@
 		return null
 
 	var/mob/living/carbon/human/victim = grab.affecting
-	if(!istype(victim))
+	if(!victim.is_person()) // Lesser forms are too simple to be worth absorbing.
 		to_chat(user, SPAN_WARNING("[victim] is not compatible with our biology."))
 		return null
 	if(!victim.has_usable_dna())

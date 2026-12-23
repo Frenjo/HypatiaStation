@@ -36,7 +36,8 @@
 	return FALSE
 
 /mob/living/carbon/primitive/put_in_r_hand(obj/item/W)
-	if(istype(W) && isnull(r_hand) && !fits_in_mouth(W))
+	// Telekinetic grabs only take up the slot, they aren't really in our mouth.
+	if(istype(W) && isnull(r_hand) && !fits_in_mouth(W) && !istype(W, /obj/item/tk_grab))
 		to_chat(src, SPAN_WARNING("\The [W] won't fit in your mouth!"))
 		if(W.loc == src) // They were wearing it, so it slips off them instead.
 			drop_from_inventory(W)
