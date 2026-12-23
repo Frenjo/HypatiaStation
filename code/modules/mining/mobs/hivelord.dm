@@ -14,7 +14,6 @@
 	health = 75
 
 	move_to_delay = 12
-	ranged = TRUE
 	vision_range = 5
 	speed = 3
 
@@ -28,17 +27,29 @@
 	icon_aggro = "hivelord_alert"
 	throw_message = "falls right through the strange body of the"
 
+/mob/living/simple/hostile/asteroid/hivelord/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker/brood)
+
 /mob/living/simple/hostile/asteroid/hivelord/Die()
 	new /obj/item/hivelord_core(GET_TURF(src)) // Drops a hivelord core on death.
 	. = ..()
 
-/mob/living/simple/hostile/asteroid/hivelord/OpenFire(target_mob)
-	var/mob/living/simple/hostile/asteroid/hivelord_brood/brood = new /mob/living/simple/hostile/asteroid/hivelord_brood(GET_TURF(src))
-	brood.give_target(target_mob)
-
 /mob/living/simple/hostile/asteroid/hivelord/AttackingTarget()
 	. = ..()
-	OpenFire()
+	GET_COMPONENT(ranged_attacker, /datum/component/ranged_attacker)
+	ranged_attacker?.attack(target)
+
+// Sends a brood after the target instead of shooting.
+// The cooldown is a bit less than the time between each Life(), so that we attack every time.
+/datum/component/ranged_attacker/brood/initialise()
+	return ..(null, null, 1, 1.5 SECONDS)
+
+/datum/component/ranged_attacker/brood/show_message(atom/target)
+	return
+
+/datum/component/ranged_attacker/brood/perform_attack(atom/target)
+	var/mob/living/simple/hostile/asteroid/hivelord_brood/brood = new /mob/living/simple/hostile/asteroid/hivelord_brood(GET_TURF(parent_datum))
+	brood.give_target(target)
 
 // Brood
 /mob/living/simple/hostile/asteroid/hivelord_brood

@@ -34,12 +34,6 @@
 	max_co2 = 0
 	unsuitable_atoms_damage = 0
 
-	ranged = TRUE
-	projectiletype = /obj/projectile/energy/pulse/disabler
-	projectilesound = 'sound/weapons/gun/taser2.ogg'
-
-	max_ranged_cooldown = 4 SECONDS
-
 	// The current amount of resources we have, and the maximum amount we can hold.
 	var/resources = 0
 	var/max_resources = 100
@@ -50,6 +44,9 @@
 /mob/living/simple/hostile/swarmer/New()
 	. = ..()
 	verbs.Add(/mob/living/proc/ventcrawl, /mob/living/proc/hide)
+
+/mob/living/simple/hostile/swarmer/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker, /obj/projectile/energy/pulse/disabler, 'sound/weapons/gun/taser2.ogg', 1, 4 SECONDS)
 
 /mob/living/simple/hostile/swarmer/Stat()
 	. = ..()
@@ -100,10 +97,8 @@
 
 	icon_living = "ranged"
 
-	projectiletype = /obj/projectile/energy/pulse/laser
-	projectilesound = 'sound/weapons/gun/laser.ogg'
-
-	max_ranged_cooldown = 6 SECONDS
+/mob/living/simple/hostile/swarmer/ranged/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker, /obj/projectile/energy/pulse/laser, 'sound/weapons/gun/laser.ogg')
 
 // Melee (stunner) variant
 /mob/living/simple/hostile/swarmer/melee
@@ -117,4 +112,5 @@
 
 	icon_living = "melee"
 
-	ranged = FALSE
+/mob/living/simple/hostile/swarmer/melee/add_ranged_attacker()
+	return

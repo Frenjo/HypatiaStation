@@ -17,7 +17,6 @@
 	var/aggro_vision_range = 8
 	var/idle_vision_range = null
 	var/icon_aggro = null
-	var/ranged_message = "fires"
 	var/throw_message = "bounces off of"
 
 /mob/living/simple/hostile/asteroid/New()
@@ -116,36 +115,14 @@
 	if(isnull(target) || !can_attack(target))
 		LoseTarget()
 	if(target in list_targets())
-		if(get_dist(src, target) >= 2 && ranged)
-			OpenFire(target)
+		if(get_dist(src, target) >= 2)
+			GET_COMPONENT(ranged_attacker, /datum/component/ranged_attacker)
+			ranged_attacker?.attack(target)
 		go_to(target, move_to_delay)
 		if(isturf(loc) && target.Adjacent(src))	//Attacking
 			AttackingTarget()
 		return
 	LostTarget()
-
-/mob/living/simple/hostile/asteroid/OpenFire(the_target)
-	var/fire_at = the_target
-	visible_message("\red <b>[src]</b> [ranged_message] at \the [fire_at]!")
-
-	var/turf/target_turf = GET_TURF(fire_at)
-	if(rapid)
-		spawn(0.1 SECONDS)
-			Shoot(target_turf, loc, src)
-			if(isnotnull(casingtype))
-				new casingtype(GET_TURF(src))
-		spawn(0.4 SECONDS)
-			Shoot(target_turf, loc, src)
-			if(isnotnull(casingtype))
-				new casingtype(GET_TURF(src))
-		spawn(0.6 SECONDS)
-			Shoot(target_turf, loc, src)
-			if(isnotnull(casingtype))
-				new casingtype(GET_TURF(src))
-	else
-		Shoot(target_turf, loc, src)
-		if(isnotnull(casingtype))
-			new casingtype(GET_TURF(src))
 
 /mob/living/simple/hostile/asteroid/hitby(atom/movable/mover)
 	if(isitem(mover))

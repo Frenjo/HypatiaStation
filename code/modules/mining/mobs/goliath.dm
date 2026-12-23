@@ -10,7 +10,6 @@
 	health = 200
 
 	move_to_delay = 40
-	ranged = TRUE
 	friendly = "wails at"
 	vision_range = 5
 	speed = 3
@@ -22,23 +21,30 @@
 
 	icon_aggro = "goliath_alert"
 
-	var/tentacle_recharge = 0
+/mob/living/simple/hostile/asteroid/goliath/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker/tentacles)
 
 /mob/living/simple/hostile/asteroid/goliath/Die()
 	// Drops some hide plates on death.
 	new /obj/item/stack/goliath_hide(loc)
 	. = ..()
 
-/mob/living/simple/hostile/asteroid/goliath/OpenFire()
-	tentacle_recharge--
-	if(tentacle_recharge <= 0)
-		visible_message(SPAN_WARNING("\The [src] digs its tentacles under \the [target]!"))
-		new /obj/effect/goliath_tentacle/original(GET_TURF(target))
-		tentacle_recharge = 6
-
 /mob/living/simple/hostile/asteroid/goliath/adjustBruteLoss(damage)
-	tentacle_recharge--
+	// Getting hurt makes us attack sooner.
+	GET_COMPONENT(ranged_attacker, /datum/component/ranged_attacker)
+	ranged_attacker?.reduce_cooldown(2 SECONDS)
 	. = ..()
+
+// Digs tentacles under the target instead of shooting.
+/datum/component/ranged_attacker/tentacles/initialise()
+	return ..(null, null, 1, 11.5 SECONDS)
+
+/datum/component/ranged_attacker/tentacles/show_message(atom/target)
+	var/mob/living/parent = parent_datum
+	parent.visible_message(SPAN_WARNING("\The [parent] digs its tentacles under \the [target]!"))
+
+/datum/component/ranged_attacker/tentacles/perform_attack(atom/target)
+	new /obj/effect/goliath_tentacle/original(GET_TURF(target))
 
 // Tentacle
 /obj/effect/goliath_tentacle

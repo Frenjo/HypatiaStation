@@ -5,19 +5,19 @@
 	var/stance = HOSTILE_STANCE_IDLE	//Used to determine behavior
 	var/atom/target
 	var/attack_same = 0
-	var/ranged = 0
-	var/rapid = 0
-	var/projectiletype
-	var/projectilesound
-	var/casingtype
 	var/move_to_delay = 4 //delay for the automated movement.
 	var/list/friends = list()
 	var/vision_range = 9
 	var/break_stuff_probability = 10
 	var/destroy_surroundings = 1
 
-	COOLDOWN_DECLARE(ranged_cooldown) // The current cooldown of our ranged attacks.
-	var/max_ranged_cooldown = 6 SECONDS // The maximum cooldown of our ranged attacks, in deciseconds. 6 seconds is equivalent to 3 Life() ticks.
+/mob/living/simple/hostile/New()
+	. = ..()
+	add_ranged_attacker()
+
+// Mobs which can attack from a distance override this to add a /datum/component/ranged_attacker.
+/mob/living/simple/hostile/proc/add_ranged_attacker()
+	return
 
 /mob/living/simple/hostile/can_attack(atom/target_atom)
 	if(!..())
@@ -72,9 +72,10 @@
 	if(isnull(target) || !can_attack(target))
 		stance = HOSTILE_STANCE_IDLE
 	if(target in list_targets())
-		if(ranged)
-			if(get_dist(src, target) <= 6 && COOLDOWN_FINISHED(src, ranged_cooldown))
-				OpenFire(target)
+		GET_COMPONENT(ranged_attacker, /datum/component/ranged_attacker)
+		if(isnotnull(ranged_attacker))
+			if(get_dist(src, target) <= 6 && ranged_attacker.attack(target))
+				stance = HOSTILE_STANCE_IDLE
 			else
 				walk_to(src, target, 1, move_to_delay)
 		else
@@ -153,54 +154,6 @@
 					DestroySurroundings()
 				AttackTarget()
 
-/mob/living/simple/hostile/proc/OpenFire(new_target)
-	var/atom/target = new_target
-	visible_message(SPAN_WARNING("<b>[src]</b> fires at \the [target]!"), SPAN_WARNING("You fire at \the [target]!"))
-
-	var/tturf = GET_TURF(target)
-	if(rapid)
-		spawn(1)
-			Shoot(tturf, src.loc, src)
-			if(casingtype)
-				new casingtype(GET_TURF(src))
-		spawn(4)
-			Shoot(tturf, src.loc, src)
-			if(casingtype)
-				new casingtype(GET_TURF(src))
-		spawn(6)
-			Shoot(tturf, src.loc, src)
-			if(casingtype)
-				new casingtype(GET_TURF(src))
-	else
-		Shoot(tturf, src.loc, src)
-		if(casingtype)
-			new casingtype(GET_TURF(src))
-
-	COOLDOWN_START(src, ranged_cooldown, max_ranged_cooldown)
-	stance = HOSTILE_STANCE_IDLE
-	return
-
-/mob/living/simple/hostile/proc/Shoot(atom/target, atom/start, user, bullet = 0)
-	if(target == start)
-		return
-
-	var/obj/projectile/A = new projectiletype(GET_TURF(src))
-	playsound(user, projectilesound, 100, 1)
-	if(isnull(A))
-		return
-
-	if(!isturf(target))
-		qdel(A)
-		return
-	A.firer = src
-	A.current = target
-	A.starting = GET_TURF(src)
-	A.original = GET_TURF(target)
-	A.yo = target.y - start.y
-	A.xo = target.x - start.x
-	spawn(0)
-		A.process()
-
 /mob/living/simple/hostile/proc/DestroySurroundings()
 	if(prob(break_stuff_probability))
 		for(var/dir in GLOBL.cardinal) // North, South, East, West
@@ -209,6 +162,5 @@
 				obstacle.attack_animal(src)
 
 /mob/living/simple/hostile/RangedAttack(atom/new_target, params) // Player firing.
-	if(ranged && COOLDOWN_FINISHED(src, ranged_cooldown))
-		target = new_target
-		OpenFire(new_target)
+	GET_COMPONENT(ranged_attacker, /datum/component/ranged_attacker)
+	ranged_attacker?.attack(new_target)

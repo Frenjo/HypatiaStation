@@ -50,10 +50,9 @@
 	health = 120
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	ranged = 1
-	projectiletype = /obj/projectile/neurotox
-	projectilesound = 'sound/weapons/melee/pierce.ogg'
 
+/mob/living/simple/hostile/alien/sentinel/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker, /obj/projectile/neurotox, 'sound/weapons/melee/pierce.ogg')
 
 /mob/living/simple/hostile/alien/queen
 	name = "alien queen"
@@ -64,12 +63,11 @@
 	maxHealth = 250
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	ranged = 1
 	move_to_delay = 3
-	projectiletype = /obj/projectile/neurotox
-	projectilesound = 'sound/weapons/melee/pierce.ogg'
-	rapid = 1
 	status_flags = 0
+
+/mob/living/simple/hostile/alien/queen/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker, /obj/projectile/neurotox, 'sound/weapons/melee/pierce.ogg', 3)
 
 /mob/living/simple/hostile/alien/queen/large
 	name = "alien empress"

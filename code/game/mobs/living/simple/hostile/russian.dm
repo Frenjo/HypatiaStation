@@ -32,11 +32,9 @@
 	icon_living = "russianranged"
 	corpse = /obj/effect/landmark/mobcorpse/russian/ranged
 	weapon1 = /obj/item/gun/projectile/mateba
-	ranged = 1
-	projectiletype = /obj/projectile/bullet
-	projectilesound = 'sound/weapons/gun/gunshot.ogg'
-	casingtype = /obj/item/ammo_casing/a357
 
+/mob/living/simple/hostile/russian/ranged/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker, /obj/item/ammo_casing/a357, 'sound/weapons/gun/gunshot.ogg')
 
 /mob/living/simple/hostile/russian/death()
 	..()

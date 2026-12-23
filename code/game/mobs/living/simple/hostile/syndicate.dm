@@ -91,15 +91,13 @@
 	return
 
 /mob/living/simple/hostile/syndicate/ranged
-	ranged = 1
-	rapid = 1
 	icon_state = "syndicateranged"
 	icon_living = "syndicateranged"
-	casingtype = /obj/item/ammo_casing/a12mm
-	projectilesound = 'sound/weapons/gun/gunshot_smg.ogg'
-	projectiletype = /obj/projectile/bullet/mid2
 
 	weapon1 = /obj/item/gun/projectile/automatic/c20r
+
+/mob/living/simple/hostile/syndicate/ranged/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker, /obj/item/ammo_casing/a12mm, 'sound/weapons/gun/gunshot_smg.ogg', 3)
 
 /mob/living/simple/hostile/syndicate/ranged/space
 	icon_state = "syndicaterangedpsace"

@@ -14,8 +14,6 @@
 	melee_damage_lower = 2
 	melee_damage_upper = 3
 	attacktext = "claws"
-	projectilesound = 'sound/weapons/gun/gunshot.ogg'
-	projectiletype = /obj/projectile/hivebotbullet
 	factions = list("hivebot")
 
 	death_message = "blows apart!"
@@ -37,17 +35,20 @@
 /mob/living/simple/hostile/hivebot/range
 	name = "Hivebot"
 	desc = "A smallish robot, this one is armed!"
-	ranged = 1
 
-/mob/living/simple/hostile/hivebot/rapid
-	ranged = 1
-	rapid = 1
+/mob/living/simple/hostile/hivebot/range/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker, /obj/projectile/hivebotbullet, 'sound/weapons/gun/gunshot.ogg')
+
+/mob/living/simple/hostile/hivebot/rapid/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker, /obj/projectile/hivebotbullet, 'sound/weapons/gun/gunshot.ogg', 3)
 
 /mob/living/simple/hostile/hivebot/strong
 	name = "Strong Hivebot"
 	desc = "A robot, this one is armed and looks tough!"
 	health = 80
-	ranged = 1
+
+/mob/living/simple/hostile/hivebot/strong/add_ranged_attacker()
+	add_component(/datum/component/ranged_attacker, /obj/projectile/hivebotbullet, 'sound/weapons/gun/gunshot.ogg')
 
 /mob/living/simple/hostile/hivebot/Die()
 	..()

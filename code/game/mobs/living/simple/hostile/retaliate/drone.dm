@@ -6,8 +6,6 @@
 	icon_state = "drone3"
 	icon_living = "drone3"
 	icon_dead = "drone_dead"
-	ranged = 1
-	rapid = 1
 	speak_chance = 5
 	turns_per_move = 3
 	response_help = "pokes the"
@@ -20,8 +18,6 @@
 	health = 300
 	maxHealth = 300
 	speed = 8
-	projectiletype = /obj/projectile/energy/beam/laser/drone
-	projectilesound = 'sound/weapons/gun/laser3.ogg'
 	destroy_surroundings = 0
 
 	death_message = "suddenly breaks apart."
@@ -50,12 +46,15 @@
 
 /mob/living/simple/hostile/retaliate/malf_drone/New()
 	..()
-	if(prob(5))
-		projectiletype = /obj/projectile/energy/beam/pulse/drone
-		projectilesound = 'sound/weapons/gun/pulse2.ogg'
 	ion_trail = new
 	ion_trail.set_up(src)
 	ion_trail.start()
+
+/mob/living/simple/hostile/retaliate/malf_drone/add_ranged_attacker()
+	if(prob(5))
+		add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/pulse/drone, 'sound/weapons/gun/pulse2.ogg', 3)
+	else
+		add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/laser/drone, 'sound/weapons/gun/laser3.ogg', 3)
 
 /mob/living/simple/hostile/retaliate/malf_drone/Process_Spacemove(check_drift = 0)
 	return TRUE

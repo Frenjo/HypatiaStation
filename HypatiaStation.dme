@@ -288,6 +288,7 @@
 #include "code\game\datums\components\listen_and_repeat.dm"
 #include "code\game\datums\components\material_container.dm"
 #include "code\game\datums\components\musical_instrument.dm"
+#include "code\game\datums\components\ranged_attacker.dm"
 #include "code\game\datums\components\renameable.dm"
 #include "code\game\datums\components\slippery.dm"
 #include "code\game\datums\components\switchable_tool.dm"
