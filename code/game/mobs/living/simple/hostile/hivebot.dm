@@ -13,19 +13,35 @@
 	muzzle_type = /obj/effect/projectile/bullet/muzzle
 	impact_type = /obj/effect/projectile/bullet/impact
 
+	// Which side we're on, as whoever fired us could be destroyed before we get anywhere.
+	var/datum/hivebot_hive/hive = null
+	var/list/factions = null
+
+/obj/projectile/hivebotbullet/Destroy()
+	hive = null
+	return ..()
+
+/obj/projectile/hivebotbullet/launch(atom/target, atom/source, atom/launcher, target_zone, spread = 0)
+	var/mob/living/shooter = source
+	if(istype(shooter))
+		hive = shooter.get_hivebot_hive()
+		factions = shooter.factions?.Copy()
+	return ..()
+
+// We aren't on anybody's side once we've been sent back.
+/obj/projectile/hivebotbullet/reflect(atom/source, spread = 0)
+	hive = null
+	factions = null
+	return ..()
+
 // Our shots go past anybody and anything that's on the same side as whoever fired them.
 /obj/projectile/hivebotbullet/is_own_firer(atom/A)
 	return ..() || is_on_our_side(A)
 
 /obj/projectile/hivebotbullet/proc/is_on_our_side(atom/A)
-	var/mob/living/shooter = firer
-	if(!istype(shooter))
-		return FALSE
-
-	var/datum/hivebot_hive/hive = shooter.get_hivebot_hive()
 	if(isnull(hive))
 		var/mob/other = A
-		return istype(other) && other.is_same_faction(shooter.factions)
+		return istype(other) && other.is_same_faction(factions)
 
 	var/obj/machinery/hivebot/structure = A
 	if(istype(structure))
@@ -81,6 +97,9 @@
 	minbodytemp = 0
 	speed = 4
 
+	var/burst_shots = 0 // How many shots we fire at a time, if we've got a gun.
+	var/shot_spread = 0 // How far off target each of them can be, in degrees either way.
+
 /mob/living/simple/hostile/hivebot/New()
 	. = ..()
 	add_hivebot_overlays()
@@ -89,6 +108,10 @@
 /mob/living/simple/hostile/hivebot/proc/add_hivebot_overlays()
 	add_overlay(list("eyes-[icon_state]", "tools-[icon_state]"))
 
+/mob/living/simple/hostile/hivebot/add_ranged_attacker()
+	if(burst_shots)
+		add_component(/datum/component/ranged_attacker/hivebot, burst_shots, shot_spread)
+
 /mob/living/simple/hostile/hivebot/range
 	name = "armed hivebot"
 	desc = "A small, spindly robot with a gun on the end of each arm."
@@ -96,8 +119,8 @@
 	icon_living = "armed"
 	icon_dead = "armed"
 
-/mob/living/simple/hostile/hivebot/range/add_ranged_attacker()
-	add_component(/datum/component/ranged_attacker/hivebot, 6, HIVEBOT_ARMED_SPREAD)
+	burst_shots = 6
+	shot_spread = 16
 
 /mob/living/simple/hostile/hivebot/rapid
 	name = "rapid hivebot"
@@ -106,8 +129,8 @@
 	icon_living = "rapid"
 	icon_dead = "rapid"
 
-/mob/living/simple/hostile/hivebot/rapid/add_ranged_attacker()
-	add_component(/datum/component/ranged_attacker/hivebot, 12, 22)
+	burst_shots = 12
+	shot_spread = 22
 
 /mob/living/simple/hostile/hivebot/strong
 	name = "strong hivebot"
@@ -121,8 +144,8 @@
 	melee_damage_upper = 10
 	move_to_delay = 6
 
-/mob/living/simple/hostile/hivebot/strong/add_ranged_attacker()
-	add_component(/datum/component/ranged_attacker/hivebot, 3, 12)
+	burst_shots = 3
+	shot_spread = 12
 
 // We'd rather claw people, so we only shoot on our way over to them.
 /mob/living/simple/hostile/hivebot/strong/MoveToTarget()

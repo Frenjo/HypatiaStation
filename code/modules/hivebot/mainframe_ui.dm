@@ -119,7 +119,7 @@
 /mob/living/silicon/hivebot_mainframe/proc/add_hive_ui_data(alist/data)
 	var/list/hivebot_tiles = list(get_tile_ui_data(src, "Mainframe", round(health / maxHealth * 100), null, FALSE))
 	for_no_type_check(var/mob/living/silicon/robot/hivebot/hivebot, hivebot_hive.hivebots)
-		hivebot_tiles += list(get_tile_ui_data(hivebot, hivebot.name, hivebot.get_health_percent(), isnull(hivebot.cell) ? null : round(hivebot.cell.percent()), hivebot.stat == DEAD))
+		hivebot_tiles += list(get_tile_ui_data(hivebot, hivebot.name, hivebot.get_health_percent(), isnull(hivebot.cell) ? null : round(hivebot.cell.percent()), hivebot.stat == DEAD, hivebot.get_ui_icon()))
 	var/list/structure_tiles = list()
 	for_no_type_check(var/obj/machinery/hivebot/structure, hivebot_hive.structures)
 		structure_tiles += list(get_tile_ui_data(structure, structure.get_label(), round(structure.health / structure.max_health * 100), structure.get_ui_charge(), structure.has_ui_problem()))
@@ -141,7 +141,7 @@
 	if(length(hivebot_hive.summoned))
 		var/list/summoned_tiles = list()
 		for_no_type_check(var/mob/living/simple/hostile/hivebot/summoned/hivebot, hivebot_hive.summoned)
-			summoned_tiles += list(get_tile_ui_data(hivebot, hivebot.get_label(), round(hivebot.health / hivebot.maxHealth * 100), null, hivebot.has_ui_problem()))
+			summoned_tiles += list(get_tile_ui_data(hivebot, hivebot.get_label(), round(hivebot.health / hivebot.maxHealth * 100), null, hivebot.has_ui_problem(), hivebot.get_ui_icon()))
 		data["groups"] += list(alist(
 			"name" = "Summoned Hivebots",
 			"text" = "[length(summoned_tiles)] / [HIVEBOT_MAX_SUMMONED]",
@@ -174,13 +174,13 @@
 			"has_radar" = !!length(hivebot_hive.get_online_structures(/obj/machinery/hivebot/radar))
 		)
 
-/mob/living/silicon/hivebot_mainframe/proc/get_tile_ui_data(atom/movable/thing, label, health_percent, charge_percent, has_problem)
+/mob/living/silicon/hivebot_mainframe/proc/get_tile_ui_data(atom/movable/thing, label, health_percent, charge_percent, has_problem, icon_css = null)
 	RETURN_TYPE(/alist)
 
 	return alist(
 		"id" = "\ref[thing]",
 		"name" = label,
-		"icon" = get_icon_css(thing.icon, thing.icon_state),
+		"icon" = icon_css || get_icon_css(thing.icon, thing.icon_state),
 		"health" = clamp(health_percent, 0, 100),
 		"health_class" = health_percent > 60 ? "" : (health_percent > 25 ? "average" : "bad"),
 		"charge" = charge_percent,
@@ -377,6 +377,10 @@
 		return "It's out of range."
 	return opened ? "Its cover is open." : null
 
+// Returns the CSS for showing us in the window. Our eyes and tools are only there while they are on our sprite.
+/mob/living/silicon/robot/hivebot/proc/get_ui_icon()
+	return get_icon_css(icon, icon_state, is_lit() ? list("eyes-[icon_state]", "tools-[icon_state]") : null)
+
 // Returns our page for the Hive tab.
 /mob/living/silicon/robot/hivebot/proc/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)
 	RETURN_TYPE(/alist)
@@ -392,7 +396,7 @@
 	return alist(
 		"id" = "\ref[src]",
 		"name" = name,
-		"icon" = get_icon_css(icon, icon_state),
+		"icon" = get_ui_icon(),
 		"model" = model?.display_name,
 		"place" = istype(loc, /obj/machinery/hivebot) ? capitalize(loc.name) : place?.name,
 		"bars" = list(
@@ -598,7 +602,7 @@
 	else if(topic.has("summon"))
 		var/obj/machinery/hivebot/warp_beacon/beacon = locate(topic.get("summon")) in hivebot_hive.structures
 		if(istype(beacon))
-			beacon.summon_hivebots()
+			beacon.summon_hivebots(text2path(topic.get("type")))
 
 	else if(topic.has("build_hivebot"))
 		var/obj/machinery/hivebot/fabricator/fabricator = locate(topic.get("build_hivebot")) in hivebot_hive.structures

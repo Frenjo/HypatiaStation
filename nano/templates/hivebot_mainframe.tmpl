@@ -99,8 +99,12 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 					{{/if}}
 				{{/if}}
 				{{if structure.summoning}}
-					<div class="exoHead"><h3>Summoned Hivebots</h3><span class="fabMuted">{{:structure.summoning.count}}</span></div>
-					<div class="fabButtons">{{:~link('Summon Hivebots', 'arrowreturnthick-1-w', {'summon' : structure.id}, structure.summoning.available ? null : 'disabled')}}</div>
+					<div class="exoHead"><h3>Summon Hivebots</h3><span class="fabMuted">{{:structure.summoning.count}}</span></div>
+					<div class="hivebotTiles">
+						{{for structure.summoning.types}}
+							{{:~link('<div class="hivebotIcon" style="' + icon + '"></div><b>' + name + '</b>', null, {'summon' : ~root.structure.id, 'type' : id}, available ? null : 'disabled', 'hivebotTile hivebotSummon' + (available ? '' : ' hivebotDim'))}}
+						{{/for}}
+					</div>
 				{{/if}}
 				{{if structure.channels}}
 					<div class="exoHead"><h3>Channels</h3><span class="fabMuted">{{:structure.channel_count}}</span></div>

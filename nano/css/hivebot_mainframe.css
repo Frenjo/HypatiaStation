@@ -31,6 +31,9 @@
 .hivebotTile i.bad { background: #c43434; }
 .hivebotTile i.hivebotCharge { bottom: 0; height: 3px; background: #4f7f9c; }
 
+/* The buttons for summoning hivebots, which fit four to a row */
+.hivebot .link.hivebotSummon { width: 70px; height: 80px; }
+
 /* The Systems tab's tiles, which are wide enough for two columns */
 .hivebot .link.hivebotSystem { width: calc(50% - 4px); height: 56px; padding: 9px 10px; text-align: left; line-height: 17px; }
 .hivebotSystem b { font-weight: bold; font-size: 13px; }

@@ -164,32 +164,54 @@
 /*
  * Summoning
  */
-/obj/machinery/hivebot/warp_beacon/proc/can_summon()
-	return is_reachable() && length(hivebot_hive.summoned) < HIVEBOT_MAX_SUMMONED
+/obj/machinery/hivebot/warp_beacon/var/static/list/summon_types = list(
+	/mob/living/simple/hostile/hivebot/summoned,
+	/mob/living/simple/hostile/hivebot/summoned/armed,
+	/mob/living/simple/hostile/hivebot/summoned/rapid,
+	/mob/living/simple/hostile/hivebot/summoned/strong
+)
 
-// Summons some simple hivebots, which guard us until they're told to do something else.
-/obj/machinery/hivebot/warp_beacon/proc/summon_hivebots()
-	if(!can_summon())
+// Returns how many of one kind of hivebot we'd bring, which is fewer than usual if there isn't room for all of them.
+/obj/machinery/hivebot/warp_beacon/proc/get_summon_amount(mob/living/simple/hostile/hivebot/summoned/summoned_type)
+	. = min(
+		initial(summoned_type.summon_amount),
+		initial(summoned_type.summon_limit) - hivebot_hive.count_summoned(summoned_type),
+		HIVEBOT_MAX_SUMMONED - length(hivebot_hive.summoned)
+	)
+	return max(., 0)
+
+/obj/machinery/hivebot/warp_beacon/proc/can_summon(summoned_type)
+	return is_reachable() && get_summon_amount(summoned_type) > 0
+
+// Summons some simple hivebots of one kind, which guard us until they're told to do something else.
+/obj/machinery/hivebot/warp_beacon/proc/summon_hivebots(mob/living/simple/hostile/hivebot/summoned/summoned_type)
+	if(!(summoned_type in summon_types) || !can_summon(summoned_type))
 		return
 	cell.use(WARP_CHARGE)
 	update_icon()
 	flick("hivebot_beacon-warp", src)
 	playsound(src, 'sound/effects/EMPulse.ogg', 25, 1)
-	visible_message(SPAN_WARNING("\The [src] turns on, and some small hivebots appear beside it!"))
-	var/amount = min(HIVEBOT_SUMMON_AMOUNT, HIVEBOT_MAX_SUMMONED - length(hivebot_hive.summoned))
+	var/amount = get_summon_amount(summoned_type)
+	visible_message(SPAN_WARNING("\The [src] turns on, and [amount == 1 ? "a hivebot appears" : "some hivebots appear"] beside it!"))
 	for(var/i in 1 to amount)
-		var/summoned_type = /mob/living/simple/hostile/hivebot/summoned
-		if(i == 1 && hivebot_hive.count_armed_summoned() < HIVEBOT_MAX_SUMMONED_ARMED)
-			summoned_type = /mob/living/simple/hostile/hivebot/summoned/armed
 		var/mob/living/simple/hostile/hivebot/summoned/hivebot = new summoned_type(get_open_turf_beside(src), hivebot_hive)
 		hivebot.give_order(GET_DECL_INSTANCE(/decl/hivebot_order/guard), src)
-	hivebot_hive.tell_player(SPAN_NOTICE("You summon [amount] hivebot\s. Click on them to pick them, then on something else to give them an order."))
+	hivebot_hive.tell_player(SPAN_NOTICE("You summon [amount] [initial(summoned_type.name)]\s. Click on hivebots to pick them, then on something else to give them an order."))
 
 /obj/machinery/hivebot/warp_beacon/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)
 	. = ..()
+	var/list/types = list()
+	for(var/mob/living/simple/hostile/hivebot/summoned/summoned_type as anything in summon_types)
+		var/state = initial(summoned_type.icon_state)
+		types += list(alist(
+			"id" = "[summoned_type]",
+			"name" = "[get_summon_amount(summoned_type) || initial(summoned_type.summon_amount)] [initial(summoned_type.kind_name)]",
+			"icon" = get_icon_css(initial(summoned_type.icon), state, list("eyes-[state]", "tools-[state]")),
+			"available" = can_summon(summoned_type)
+		))
 	.["summoning"] = alist(
 		"count" = "[length(hivebot_hive.summoned)] / [HIVEBOT_MAX_SUMMONED]",
-		"available" = can_summon()
+		"types" = types
 	)
 
 #undef WARP_CHARGE

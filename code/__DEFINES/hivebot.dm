@@ -9,10 +9,7 @@
 #define HIVEBOT_PROCESS_TIME (2 SECONDS) // How often machinery processes.
 #define HIVEBOT_MAX_HIVEBOTS 4 // Including any that are being built. Some things raise this, see get_max_hivebots().
 #define HIVEBOT_MAX_SUMMONED 6 // How many simple hivebots can be summoned at once, which don't count towards the limit above.
-#define HIVEBOT_SUMMON_AMOUNT 3 // How many come each time.
-#define HIVEBOT_MAX_SUMMONED_ARMED 2 // How many of them can have guns. One of each lot does, until there are this many.
 #define HIVEBOT_SHOOTING_RANGE 6 // How close simple hivebots have to be to somebody before they shoot at them.
-#define HIVEBOT_ARMED_SPREAD 16 // How far off target an armed hivebot's shots can be, in degrees either way.
 #define HIVEBOT_RECHARGE_RATE (75 KILOWATTS * CELLRATE) // How much charge a hivebot gets each time, the same as a cyborg recharging station.
 
 // The law that's replaced when a hive chooses its purpose.

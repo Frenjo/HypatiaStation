@@ -19,8 +19,14 @@
 	destroy_surroundings = FALSE
 
 	var/datum/hivebot_hive/hivebot_hive = null
-	var/number = 1 // Which one we are, for telling us apart.
+	var/kind_name = "Basic" // What our kind is called in the mainframe's window.
+	var/number = 1 // Which one of our kind we are, for telling us apart.
 	var/ui_desc = "Weak, but it follows orders."
+
+	var/has_claws = TRUE // Whether we go up to people and claw them. Otherwise we only shoot, and stay where we are once we've got a clear shot.
+
+	var/summon_amount = 3 // How many of us come each time.
+	var/summon_limit = HIVEBOT_MAX_SUMMONED // How many of our kind there can be at once.
 
 	var/decl/hivebot_order/order = null
 	var/atom/order_target = null // Whatever our order is about, such as who to follow.
@@ -53,7 +59,7 @@
 	return hivebot_hive
 
 /mob/living/simple/hostile/hivebot/summoned/Die()
-	hivebot_hive?.tell_player(SPAN_WARNING("One of your summoned hivebots has been destroyed."))
+	hivebot_hive?.tell_player(SPAN_WARNING("One of your summoned [name]s has been destroyed."))
 	return ..()
 
 /mob/living/simple/hostile/hivebot/summoned/Life()
@@ -91,15 +97,19 @@
 
 	enemy = get_enemy()
 	if(isnotnull(enemy))
-		if(!Adjacent(enemy))
+		if(!is_in_position())
 			shoot_enemy()
-			travel_to(GET_TURF(enemy), ismob(enemy) ? 0 : 1, SUMMONED_CHASE_RANGE * 3)
+			if(!Adjacent(enemy))
+				travel_to(GET_TURF(enemy), ismob(enemy) ? 0 : 1, SUMMONED_CHASE_RANGE * 3)
 			return
 		path.Cut()
 		is_stuck = FALSE
 		target = enemy
 		set_dir(get_dir(src, enemy))
-		AttackingTarget()
+		if(has_claws)
+			AttackingTarget()
+		else
+			shoot_enemy()
 		return
 
 	if(order.is_done(src))
@@ -132,15 +142,15 @@
 		. = attacker
 	attackers = remembered
 
+// Returns TRUE if we don't need to get any closer to our enemy.
+/mob/living/simple/hostile/hivebot/summoned/proc/is_in_position()
+	return has_claws ? Adjacent(enemy) : can_shoot_enemy()
+
 // Returns TRUE if we can fight somebody without leaving whatever we're meant to be doing.
 /mob/living/simple/hostile/hivebot/summoned/proc/can_go_after(atom/movable/attacker)
 	if(Adjacent(attacker))
 		return TRUE
 	return order.can_chase && get_dist(order_target || src, attacker) <= SUMMONED_CHASE_RANGE
-
-// Shoots at our enemy on our way over to them, if we've got a gun.
-/mob/living/simple/hostile/hivebot/summoned/proc/shoot_enemy()
-	return
 
 /mob/living/simple/hostile/hivebot/summoned/proc/remember_attacker(mob/living/attacker)
 	attackers[ismecha(attacker.loc) ? attacker.loc : attacker] = world.time
@@ -273,7 +283,7 @@
 			break
 		if(length(path))
 			path.Cut(1, 2)
-		if(isnotnull(enemy) && Adjacent(enemy))
+		if(isnotnull(enemy) && is_in_position())
 			path.Cut()
 		sleep(move_to_delay)
 	is_walking = FALSE
@@ -298,30 +308,23 @@
 	return door?.allowed(src)
 
 /*
- * Armed Ones
+ * Shooting
  *
- * One of each lot that's summoned has guns, which it fires while it's walking over to somebody. It claws them once it gets there.
+ * Armed and rapid ones only shoot, from wherever they've got a clear shot. Strong ones shoot on their way over to somebody, then claw them.
  */
-/mob/living/simple/hostile/hivebot/summoned/armed
-	name = "armed hivebot"
-	desc = "A small, battered robot with a gun on the end of each arm. It doesn't seem interested in you."
-	icon_state = "armed"
-	icon_living = "armed"
-	icon_dead = "armed"
-
-	ui_desc = "Weak and a bad shot, but it follows orders."
-
-/mob/living/simple/hostile/hivebot/summoned/armed/add_ranged_attacker()
-	add_component(/datum/component/ranged_attacker/hivebot, 6, HIVEBOT_ARMED_SPREAD)
-
-/mob/living/simple/hostile/hivebot/summoned/armed/shoot_enemy()
-	if(!(enemy in list_targets(HIVEBOT_SHOOTING_RANGE)) || !has_clear_shot())
+// Shoots at our enemy, if we're able to.
+/mob/living/simple/hostile/hivebot/summoned/proc/shoot_enemy()
+	if(!can_shoot_enemy())
 		return
 	GET_COMPONENT(ranged_attacker, /datum/component/ranged_attacker)
-	ranged_attacker?.attack(enemy)
+	ranged_attacker.attack(enemy)
+
+// Returns TRUE if we've got a gun and nothing's stopping us from shooting our enemy, even if it isn't ready to fire yet.
+/mob/living/simple/hostile/hivebot/summoned/proc/can_shoot_enemy()
+	return burst_shots && (enemy in list_targets(HIVEBOT_SHOOTING_RANGE)) && has_clear_shot()
 
 // Returns FALSE if we could hit somebody that we aren't angry with. Hostile hives don't care.
-/mob/living/simple/hostile/hivebot/summoned/armed/proc/has_clear_shot()
+/mob/living/simple/hostile/hivebot/summoned/proc/has_clear_shot()
 	if(hivebot_hive?.is_hostile)
 		return TRUE
 	var/enemy_angle = Get_Angle(src, enemy)
@@ -337,9 +340,64 @@
 			return FALSE
 		var/difference = abs(Get_Angle(src, thing) - enemy_angle)
 		// The closer they are, the more of our view they take up.
-		if(min(difference, 360 - difference) <= HIVEBOT_ARMED_SPREAD + arctan(1 / distance))
+		if(min(difference, 360 - difference) <= shot_spread + arctan(1 / distance))
 			return FALSE
 	return TRUE
+
+/*
+ * The Other Kinds
+ */
+/mob/living/simple/hostile/hivebot/summoned/armed
+	name = "armed hivebot"
+	desc = "A small, battered robot with a gun on the end of each arm. It doesn't seem interested in you."
+	icon_state = "armed"
+	icon_living = "armed"
+	icon_dead = "armed"
+
+	burst_shots = /mob/living/simple/hostile/hivebot/range::burst_shots
+	shot_spread = /mob/living/simple/hostile/hivebot/range::shot_spread
+	has_claws = FALSE
+
+	ui_desc = "Weak and a bad shot, but it follows orders."
+	kind_name = "Armed"
+	summon_amount = 2
+	summon_limit = 4
+
+/mob/living/simple/hostile/hivebot/summoned/rapid
+	name = "rapid hivebot"
+	desc = "A small, battered robot with a rapid-fire gun on the end of each arm. It doesn't seem interested in you."
+	icon_state = "rapid"
+	icon_living = "rapid"
+	icon_dead = "rapid"
+
+	burst_shots = /mob/living/simple/hostile/hivebot/rapid::burst_shots
+	shot_spread = /mob/living/simple/hostile/hivebot/rapid::shot_spread
+	has_claws = FALSE
+
+	ui_desc = "Weak, and it sprays bullets everywhere, but it follows orders."
+	kind_name = "Rapid"
+	summon_amount = 1
+	summon_limit = 2
+
+/mob/living/simple/hostile/hivebot/summoned/strong
+	name = "strong hivebot"
+	desc = "A bulky, battered robot with heavy claws. It doesn't seem interested in you."
+	icon_state = "strong"
+	icon_living = "strong"
+	icon_dead = "strong"
+	health = /mob/living/simple/hostile/hivebot/strong::health
+	maxHealth = /mob/living/simple/hostile/hivebot/strong::maxHealth
+	melee_damage_lower = /mob/living/simple/hostile/hivebot/strong::melee_damage_lower
+	melee_damage_upper = /mob/living/simple/hostile/hivebot/strong::melee_damage_upper
+	move_to_delay = /mob/living/simple/hostile/hivebot/strong::move_to_delay
+
+	burst_shots = /mob/living/simple/hostile/hivebot/strong::burst_shots
+	shot_spread = /mob/living/simple/hostile/hivebot/strong::shot_spread
+
+	ui_desc = "Slow, but it can take a beating and follows orders."
+	kind_name = "Strong"
+	summon_amount = 1
+	summon_limit = 2
 
 /*
  * The Hive
@@ -347,18 +405,28 @@
 /datum/hivebot_hive
 	var/list/mob/living/simple/hostile/hivebot/summoned/summoned = list()
 
-// Adds a summoned hivebot with the lowest number that none of the others are using.
+// Adds a summoned hivebot next to the others of its kind, with the lowest number that none of them are using.
 /datum/hivebot_hive/proc/add_summoned(mob/living/simple/hostile/hivebot/summoned/hivebot)
 	hivebot.hivebot_hive = src
 	hivebot.number = 1
-	while(hivebot.number <= length(summoned) && summoned[hivebot.number].number == hivebot.number)
+	var/position = length(summoned) + 1
+	for(var/i in 1 to length(summoned))
+		var/mob/living/simple/hostile/hivebot/summoned/other = summoned[i]
+		if(other.type != hivebot.type)
+			continue
+		if(other.number != hivebot.number) // One of them has been destroyed since.
+			position = i
+			break
 		hivebot.number++
-	summoned.Insert(hivebot.number, hivebot)
+		position = i + 1
+	summoned.Insert(position, hivebot)
 
-/datum/hivebot_hive/proc/count_armed_summoned()
+// Returns how many of one kind we have.
+/datum/hivebot_hive/proc/count_summoned(summoned_type)
 	. = 0
-	for(var/mob/living/simple/hostile/hivebot/summoned/armed/hivebot in summoned)
-		.++
+	for_no_type_check(var/mob/living/simple/hostile/hivebot/summoned/hivebot, summoned)
+		if(hivebot.type == summoned_type)
+			.++
 
 /datum/hivebot_hive/proc/remove_summoned(mob/living/simple/hostile/hivebot/summoned/hivebot)
 	summoned.Remove(hivebot)
@@ -376,7 +444,7 @@
 		"id" = "\ref[src]",
 		"name" = get_label(),
 		"desc" = "[ui_desc] Click on it to pick it, then on something else to give it an order.",
-		"icon" = get_icon_css(icon, icon_state),
+		"icon" = get_ui_icon(),
 		"status" = get_ui_status(),
 		"problem" = has_ui_problem(),
 		"place" = place?.name,
@@ -386,8 +454,12 @@
 		"viewed" = mainframe.viewed_thing == src
 	)
 
+// Our eyes are always on.
+/mob/living/simple/hostile/hivebot/summoned/proc/get_ui_icon()
+	return get_icon_css(icon, icon_state, list("eyes-[icon_state]", "tools-[icon_state]"))
+
 /mob/living/simple/hostile/hivebot/summoned/proc/get_label()
-	return "Summoned [number]"
+	return "[kind_name] [number]"
 
 /mob/living/simple/hostile/hivebot/summoned/proc/has_ui_problem()
 	return is_stuck || !hivebot_hive.is_in_range(src)
