@@ -151,17 +151,7 @@
 		if(prob(35))
 			make_sparks(5, TRUE, src)
 		A.set_dir(src.dir)
-		A.starting = GET_TURF(src)
-		switch(dir)
-			if(NORTH)
-				A.original = locate(x, y + 1, z)
-			if(EAST)
-				A.original = locate(x + 1, y, z)
-			if(WEST)
-				A.original = locate(x - 1, y, z)
-			else // Any other
-				A.original = locate(x, y - 1, z)
-		A.process()
+		A.launch(get_step(src, dir), src)
 
 /obj/machinery/power/emitter/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	if(stat & (BROKEN | NOPOWER))

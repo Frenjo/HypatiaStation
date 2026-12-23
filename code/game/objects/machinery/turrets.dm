@@ -257,14 +257,7 @@
 	else
 		A = new /obj/projectile/energy/electrode(loc)
 		use_power(200)
-	A.original = target
-	A.current = T
-	A.starting = T
-	A.yo = U.y - T.y
-	A.xo = U.x - T.x
-	spawn(0)
-		A.process()
-	return
+	A.launch(target, src)
 
 
 /obj/machinery/turret/proc/isDown()
@@ -647,11 +640,6 @@
 			playsound(src, 'sound/weapons/gun/gunshot.ogg', 50, 1)
 			var/obj/projectile/A = new /obj/projectile(curloc)
 			src.projectiles--
-			A.original = targloc
-			A.starting = curloc
-			A.current = curloc
-			A.yo = targloc.y - curloc.y
-			A.xo = targloc.x - curloc.x
-			A.process()
+			A.launch(targloc, src)
 			sleep(2)
 	return

@@ -220,23 +220,12 @@
 
 /mob/living/LaserEyes(atom/A)
 	next_move = world.time + 6
-	var/turf/T = GET_TURF(src)
-	var/turf/U = GET_TURF(A)
-
 	var/obj/projectile/energy/beam/LE = new /obj/projectile/energy/beam(loc)
 	LE.icon = 'icons/effects/genetics.dmi'
 	LE.icon_state = "eyelasers"
 	playsound(loc, 'sound/weapons/gun/taser2.ogg', 75, 1)
 
-	LE.firer = src
-	LE.def_zone = get_organ_target()
-	LE.original = A
-	LE.starting = T
-	LE.current = T
-	LE.yo = U.y - T.y
-	LE.xo = U.x - T.x
-	spawn(1)
-		LE.process()
+	LE.launch(A, src, null, get_organ_target())
 
 /mob/living/carbon/human/LaserEyes()
 	if(nutrition > 0)

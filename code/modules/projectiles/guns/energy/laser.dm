@@ -39,17 +39,8 @@
 	self_charging = TRUE
 	recharge_time = 0.4 SECONDS
 
-/obj/item/gun/energy/laser/robot/load_into_chamber()
-	if(in_chamber)
-		return TRUE
-	if(isrobot(loc))
-		var/mob/living/silicon/robot/R = loc
-		if(isnotnull(R?.cell))
-			R.cell.use(100)
-			projectile_from_setting()
-			in_chamber = new projectile_type(src)
-			return TRUE
-	return FALSE
+/obj/item/gun/energy/laser/robot
+	use_robot_cell = TRUE
 
 /obj/item/gun/energy/lasercannon
 	name = "laser cannon"
@@ -69,17 +60,9 @@
 /obj/item/gun/energy/lasercannon/isHandgun()
 	return FALSE
 
-/obj/item/gun/energy/lasercannon/robot/load_into_chamber()
-	if(in_chamber)
-		return TRUE
-	if(isrobot(loc))
-		var/mob/living/silicon/robot/R = loc
-		if(isnotnull(R?.cell))
-			R.cell.use(250)
-			projectile_from_setting()
-			in_chamber = new projectile_type(src)
-			return TRUE
-	return FALSE
+/obj/item/gun/energy/lasercannon/robot
+	charge_cost = 250
+	use_robot_cell = TRUE
 
 /obj/item/gun/energy/xray
 	name = "x-ray laser gun"

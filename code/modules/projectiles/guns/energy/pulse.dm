@@ -45,17 +45,8 @@
 /obj/item/gun/energy/pulse_rifle/isHandgun()
 	return FALSE
 
-/obj/item/gun/energy/pulse_rifle/cyborg/load_into_chamber()
-	if(in_chamber)
-		return TRUE
-	if(isrobot(loc))
-		var/mob/living/silicon/robot/R = loc
-		if(isnotnull(R.cell))
-			R.cell.use(charge_cost)
-			projectile_from_setting()
-			in_chamber = new projectile_type(src)
-			return TRUE
-	return FALSE
+/obj/item/gun/energy/pulse_rifle/cyborg
+	use_robot_cell = TRUE
 
 /obj/item/gun/energy/pulse_rifle/destroyer
 	name = "pulse destroyer"

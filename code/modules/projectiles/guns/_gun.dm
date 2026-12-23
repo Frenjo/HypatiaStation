@@ -150,10 +150,8 @@
 	if(isnotnull(params))
 		bullet.set_clickpoint(params)
 
-	. = bullet.launch(target, user, src, target_zone, x_offset, y_offset)
-
-	sleep(1)
 	in_chamber = null
+	return bullet.launch(target, user, src, target_zone, x_offset, y_offset)
 
 /obj/item/gun/proc/handle_post_fire(atom/target, mob/user, point_blank = FALSE, reflex = FALSE)
 	if(silenced)

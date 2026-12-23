@@ -131,6 +131,7 @@
 		if(kill_count-- < 1)
 			on_impact(loc)
 			qdel(src)
+			return
 		if(!current || loc == current)
 			current = locate(min(max(x + xo, 1), world.maxx), min(max(y + yo, 1), world.maxy), z)
 		if(x == 1 || x == world.maxx || y == 1 || y == world.maxy)
@@ -141,6 +142,7 @@
 		location = trajectory.return_location(location) // Updates the locally stored location data.
 		if(isnull(location))
 			qdel(src) // If it's left the world, then kills it.
+			return
 		Move(location.return_turf())
 
 		if(first_step)
@@ -182,6 +184,9 @@
 	if(!istype(target) || !istype(user))
 		return 0
 
+	if(user.Adjacent(target)) // There's nothing to trace through.
+		return 1
+
 	var/obj/projectile/test/trace = new /obj/projectile/test(get_step_to(user, target)) //Making the test....
 	trace.target = target
 	// Sets the flags to that of the real projectile.
@@ -201,39 +206,74 @@
 	if(mouse_control["icon-y"])
 		p_y = text2num(mouse_control["icon-y"])
 
-/obj/projectile/proc/launch(atom/target, mob/user, obj/item/gun/launcher, target_zone, x_offset = 0, y_offset = 0)
-	var/turf/curloc = GET_TURF(user)
+/*
+ * Fires the projectile at a target. Everything which shoots should use this.
+ *
+ * source - Whoever or whatever is firing, which is where the projectile starts from.
+ * launcher - The gun or exosuit weapon it came from, if any.
+ * target_zone - The body part to aim for, which is whatever the source is aiming at by default.
+ * x_offset/y_offset - How many tiles off target the shot is.
+ */
+/obj/projectile/proc/launch(atom/target, atom/source, atom/launcher, target_zone, x_offset = 0, y_offset = 0)
+	var/turf/curloc = GET_TURF(source)
 	var/turf/targloc = GET_TURF(target)
 	if(!istype(targloc) || !istype(curloc))
+		qdel(src)
 		return FALSE
 
-	firer = user
-	def_zone = user.get_target_zone()
-	if(user == target) // Shooting yourself.
-		user.bullet_act(src, target_zone)
-		on_impact(user)
-		qdel(src)
-		return FALSE
-	if(targloc == curloc) // Shooting the ground.
-		targloc.bullet_act(src, target_zone)
-		on_impact(target)
-		qdel(src)
-		return FALSE
+	if(ismob(source))
+		firer = source
+		def_zone = target_zone || firer.get_target_zone()
+	else
+		def_zone = target_zone
 
 	original = target
-	forceMove(GET_TURF(user))
-	starting = GET_TURF(user)
 	shot_from = launcher
+	if(istype(launcher, /obj/item/gun))
+		var/obj/item/gun/gun = launcher
+		silenced = !!gun.silenced // This can be the silencer itself.
 
-	silenced = silenced
+	forceMove(curloc)
+	starting = curloc
 	current = curloc
-	xo = targloc.x - curloc.x
-	yo = targloc.y - curloc.y
+
+	if(targloc == curloc) // Shooting ourselves, or something on the same tile as us.
+		if(isliving(target) && target != source)
+			attack_mob(target, 0)
+		else
+			target.bullet_act(src, def_zone)
+		on_impact(target)
+		qdel(src)
+		return TRUE
+
+	xo = targloc.x - curloc.x + x_offset
+	yo = targloc.y - curloc.y + y_offset
+	if(xo == 0 && yo == 0) // We can't be so far off target that we don't go anywhere.
+		xo = targloc.x - curloc.x
+		yo = targloc.y - curloc.y
 
 	spawn()
 		process()
 
 	return TRUE
+
+// Sends the projectile somewhere else, such as when it gets reflected.
+/obj/projectile/proc/redirect(new_x, new_y, atom/source)
+	var/turf/curloc = GET_TURF(source)
+	var/turf/new_target = locate(new_x, new_y, curloc.z)
+	if(isnull(new_target) || new_target == curloc)
+		new_target = starting // Back to where it came from.
+	if(new_target == curloc) // It was fired from the same tile.
+		new_target = get_step(curloc, pick(GLOBL.cardinal))
+
+	if(ismob(source))
+		firer = source
+	original = new_target
+	starting = curloc
+	current = curloc
+	xo = new_target.x - curloc.x
+	yo = new_target.y - curloc.y
+	setup_trajectory()
 
 // Called when the projectile intercepts a mob. Returns TRUE if hit, FALSE if missed.
 /obj/projectile/proc/attack_mob(mob/living/target_mob, distance, miss_modifier = -30)
@@ -277,7 +317,8 @@
 /obj/projectile/proc/setup_trajectory()
 	// Plots the initial trajectory.
 	trajectory = new /datum/plot_vector()
-	trajectory.setup(starting, original, pixel_x, pixel_y)
+	var/turf/aim_turf = locate(clamp(starting.x + xo, 1, world.maxx), clamp(starting.y + yo, 1, world.maxy), starting.z)
+	trajectory.setup(starting, aim_turf, pixel_x, pixel_y)
 
 	// Generate this now since all visual effects the projectile makes can use it.
 	effect_transform = new /matrix()
@@ -309,7 +350,12 @@
 		proj.activate()
 
 /obj/projectile/proc/impact_effect(matrix/mat)
-	if(isnull(tracer_type))
+	if(isnull(impact_type))
+		return
+
+	if(isnull(location)) // We hit something before we'd gone anywhere.
+		var/obj/effect/projectile/point_blank_proj = new impact_type(GET_TURF(src))
+		point_blank_proj.activate()
 		return
 
 	var/obj/effect/projectile/proj = new impact_type(location.loc)
@@ -345,6 +391,7 @@
 	if(isnull(curloc) || isnull(targloc))
 		return 0
 
+	starting = curloc
 	yo = targloc.y - curloc.y
 	xo = targloc.x - curloc.x
 	target = targloc
@@ -361,6 +408,8 @@
 
 		trajectory.increment() // Increments the current location.
 		location = trajectory.return_location(location) // Updates the locally stored location data.
+		if(isnull(location))
+			return 0 // It's left the world without hitting anybody.
 		Move(location.return_turf())
 
 		var/mob/living/M = locate() in GET_TURF(src)

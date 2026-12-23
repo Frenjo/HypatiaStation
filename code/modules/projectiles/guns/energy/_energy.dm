@@ -11,6 +11,8 @@
 	var/obj/item/cell/power_supply	// The installed power cell.
 	var/cell_type = /obj/item/cell	// What type of power cell this uses.
 	var/charge_cost = 100			// How much energy is needed to fire.
+	var/chambered_cost = 0			// How much energy was used by the shot that's currently loaded.
+	var/use_robot_cell = FALSE		// Whether shots are powered by the cell of the cyborg that's holding us.
 
 	// This one is set TRUE/FALSE automatically based on whether both...
 	// ... pulse_projectile_types and beam_projectile_types are lists or null.
@@ -61,8 +63,8 @@
 
 	if(isrobot(loc)) // If it's a cyborg gun...
 		var/mob/living/silicon/robot/R = loc
-		if(isnotnull(R?.cell))
-			R.cell.use(charge_cost) // Takes power from the borg to recharge the shot.
+		if(!R.cell?.use(charge_cost)) // Takes power from the borg to recharge the shot.
+			return
 
 	power_supply.give(charge_cost)
 	update_icon()
@@ -76,19 +78,38 @@
 	power_supply.use(round(power_supply.maxcharge / severity))
 	update_icon()
 
-/obj/item/gun/energy/load_into_chamber()
-	if(isnotnull(in_chamber))
-		return TRUE
-	if(isnull(power_supply))
-		return FALSE
+// Returns the cell which powers our shots.
+/obj/item/gun/energy/proc/get_shot_cell()
+	if(!use_robot_cell)
+		return power_supply
+	if(isrobot(loc))
+		var/mob/living/silicon/robot/robby = loc
+		return robby.cell
+	return null
 
+// Beams cost twice as much as pulses, as they can't be dodged.
+/obj/item/gun/energy/proc/get_shot_cost()
+	var/obj/projectile/shot = projectile_type
+	return initial(shot.hitscan) ? charge_cost * 2 : charge_cost
+
+/obj/item/gun/energy/load_into_chamber()
 	projectile_from_setting()
 	if(isnull(projectile_type))
 		return FALSE // Something went very wrong.
 
-	if(!power_supply.use(gun_mode == GUN_MODE_PULSE ? charge_cost : charge_cost * 2))
+	var/obj/item/cell/shot_cell = get_shot_cell()
+	if(isnotnull(in_chamber))
+		if(in_chamber.type == projectile_type)
+			return TRUE
+		// Our settings were changed after this was loaded, so swap it for the right one.
+		QDEL_NULL(in_chamber)
+		shot_cell?.give(chambered_cost)
+
+	var/shot_cost = get_shot_cost()
+	if(!shot_cell?.use(shot_cost))
 		return FALSE
 
+	chambered_cost = shot_cost
 	in_chamber = new projectile_type(src)
 	return TRUE
 
@@ -101,6 +122,9 @@
 		icon_state = "[initial(icon_state)][ratio]"
 
 /obj/item/gun/energy/AltClick(mob/user)
+	if(loc != user || user.incapacitated())
+		return ..()
+
 	if(!has_firemodes)
 		to_chat(user, SPAN_WARNING("\The [src] does not have adjustable firing modes."))
 		return

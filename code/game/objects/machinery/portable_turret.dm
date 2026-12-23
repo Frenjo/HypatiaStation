@@ -652,19 +652,11 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 		A = new eprojectile( loc )
 	else
 		A = new projectile( loc )
-	A.original = target.loc
 	if(!emagged)
 		use_power(reqpower)
 	else
 		use_power((reqpower*2))
-		// Shooting Code:
-	A.current = T
-	A.starting = T
-	A.yo = U.y - T.y
-	A.xo = U.x - T.x
-	spawn( 1 )
-		A.process()
-	return
+	A.launch(target.loc, src)
 
 
 

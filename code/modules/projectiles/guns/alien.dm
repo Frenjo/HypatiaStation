@@ -150,6 +150,7 @@
 		return
 
 /obj/item/gun/energy/noisecannon/load_into_chamber() //Does not have ammo.
+	projectile_from_setting()
 	in_chamber = new projectile_type(src)
 	return TRUE
 

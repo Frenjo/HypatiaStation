@@ -37,6 +37,7 @@
 	log_message("Fired from [src], targeting [target].")
 
 	for(var/i in 1 to min(projectiles, projectiles_per_shot))
+		targloc = GET_TURF(target) || targloc // The target could have moved since our last shot.
 		var/turf/aimloc = targloc
 		if(deviation)
 			aimloc = locate(targloc.x + GaussRandRound(deviation, 1), targloc.y + GaussRandRound(deviation, 1), targloc.z)
@@ -57,11 +58,8 @@
 
 /obj/item/mecha_equipment/weapon/proc/Fire(atom/A, atom/target, turf/aimloc)
 	var/obj/projectile/P = A
-	P.shot_from = src
-	P.original = target
-	P.starting = P.loc
-	P.current = P.loc
-	P.firer = chassis.occupant
-	P.yo = aimloc.y - P.loc.y
-	P.xo = aimloc.x - P.loc.x
-	P.process()
+	var/turf/targloc = GET_TURF(target)
+	if(isnull(targloc)) // The target doesn't exist anymore, so just shoot where it was.
+		target = aimloc
+		targloc = aimloc
+	P.launch(target, chassis.occupant || chassis, src, "chest", aimloc.x - targloc.x, aimloc.y - targloc.y)
