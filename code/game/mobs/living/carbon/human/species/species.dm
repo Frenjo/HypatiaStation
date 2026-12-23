@@ -21,6 +21,7 @@
 	var/list/wearable_slots						// The SLOT_ID_* slots that it can wear things in, or null for all of them. It can always use its hands and be cuffed.
 	var/mask_icon = 'icons/mob/on_mob/mask.dmi'	// The icon file of the masks that it wears, unless they have their own for it.
 	var/handcuffs_icon = 'icons/mob/mob.dmi'	// The icon file of the handcuffs that it wears.
+	var/id_icon = 'icons/mob/mob.dmi'			// The icon file of the ID badge that it wears.
 	var/blood_icon = 'icons/effects/decals/blood.dmi'			// The icon file of the blood on its hands, feet and mask.
 	var/damage_icon = 'icons/mob/dam_human.dmi'					// The icon file of its injuries.
 	var/damage_mask = 'icons/mob/dam_mask.dmi'					// The icon file of the shape of each limb, which its injuries are cut out with.

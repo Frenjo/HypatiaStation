@@ -561,7 +561,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 /mob/living/carbon/human/update_inv_id_store(update_icons = 1)
 	if(isnotnull(id_store))
 		if(isnotnull(wear_uniform) ? wear_uniform.displays_id : has_uniform_slots())
-			overlays_standing[ID_LAYER]	= image("icon" = 'icons/mob/mob.dmi', "icon_state" = "id")
+			overlays_standing[ID_LAYER]	= image("icon" = species.id_icon, "icon_state" = "id")
 		else
 			overlays_standing[ID_LAYER]	= null
 	else

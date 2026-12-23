@@ -30,5 +30,6 @@
 	gear = list(
 		"i_clothing" =	list("loc" = UI_ICLOTHING,	"slot" = SLOT_ID_WEAR_UNIFORM,	"state" = "center",	"toggle" = TRUE,	"dir" = SOUTH),
 		"mask" =		list("loc" = UI_MASK,		"slot" = SLOT_ID_WEAR_MASK,		"state" = "equip",	"toggle" = TRUE,	"dir" = NORTH),
-		"back" =		list("loc" = UI_BACK,		"slot" = SLOT_ID_BACK,			"state" = "back",	"dir" = NORTH)
+		"back" =		list("loc" = UI_BACK,		"slot" = SLOT_ID_BACK,			"state" = "back",	"dir" = NORTH),
+		"id" =			list("loc" = UI_ID_STORE,	"slot" = SLOT_ID_ID_STORE,		"state" = "id",		"dir" = NORTH)
 	)
