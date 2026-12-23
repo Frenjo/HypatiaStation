@@ -535,13 +535,11 @@ default behaviour is:
 		var/obj/item/holder/H = src.loc	//Get our item holder.
 		var/mob/M = H.loc						//Get our mob holder (if any).
 		if(istype(M))
-			M.drop_from_inventory(H)
 			to_chat(M, "[H] wriggles out of your grip!")
 			to_chat(src, "You wriggle out of [M]'s grip!")
-
 		else if(isitem(H.loc))
 			to_chat(src, "You struggle free of [H.loc].")
-			H.forceMove(GET_TURF(H))
+		H.release()
 		return
 
 	//Resisting control by an alien mind.
