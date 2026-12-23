@@ -35,19 +35,25 @@
 	investigate_log("<font color='red'>deleted</font> at ([x],[y],[z])","singulo")
 	return ..()
 
-/*
-// Pulse fire mode for emitters doesn't actually work yet, I'll re-enable this later. -Frenjo
+/obj/machinery/power/emitter/get_examine_text()
+	. = ..()
+	. += SPAN_INFO("Its firing mode is set to <em>[fire_mode]</em>.")
+
 /obj/machinery/power/emitter/AltClick(mob/user)
-	if(!src.locked)
-		if(fire_mode == GUN_MODE_BEAM)
-			fire_mode = GUN_MODE_PULSE
-		else
-			fire_mode = GUN_MODE_BEAM
-		to_chat(user, "You toggle the emitter's fire mode to [fire_mode == GUN_MODE_BEAM ? "beam" : "pulse"].")
-	else
+	if(!isliving(user) || user.incapacitated() || !Adjacent(user))
+		return ..()
+	if(locked)
 		FEEDBACK_CONTROLS_LOCKED(user)
-	return
-*/
+		return
+
+	fire_mode = (fire_mode == GUN_MODE_BEAM) ? GUN_MODE_PULSE : GUN_MODE_BEAM
+	to_chat(user, SPAN_INFO("You toggle \the [src]'s firing mode to [fire_mode]."))
+	update_icon()
+
+// Pulses use half as much power as beams, as they don't hit instantly.
+/obj/machinery/power/emitter/proc/get_shot_power()
+	var/active_power_usage = power_usage[USE_POWER_ACTIVE]
+	return (fire_mode == GUN_MODE_BEAM) ? active_power_usage : active_power_usage / 2
 
 /obj/machinery/power/emitter/verb/rotate()
 	set category = null
@@ -61,8 +67,7 @@
 	return TRUE
 
 /obj/machinery/power/emitter/update_icon()
-	var/active_power_usage = power_usage[USE_POWER_ACTIVE]
-	if(active && powernet && avail((fire_mode == GUN_MODE_BEAM) ? active_power_usage : active_power_usage / 2))
+	if(active && powernet && avail() >= get_shot_power())
 		icon_state = "emitter_+a"
 	else
 		icon_state = "emitter"
@@ -110,15 +115,15 @@
 	if(stat & BROKEN)
 		return
 
-	var/active_power_usage = power_usage[USE_POWER_ACTIVE]
-	if(src.state != 2 || (!powernet && active_power_usage))
+	var/shot_power = get_shot_power()
+	if(src.state != 2 || (!powernet && shot_power))
 		src.active = 0
 		update_icon()
 		return
 
 	if(((src.last_shot + src.fire_delay) <= world.time) && src.active == 1)
-		var/actual_load = draw_power((fire_mode == GUN_MODE_BEAM) ? active_power_usage : active_power_usage / 2)
-		if(actual_load >= active_power_usage) //does the laser have enough power to shoot?
+		var/actual_load = draw_power(shot_power)
+		if(actual_load >= shot_power) //does the laser have enough power to shoot?
 			if(!powered)
 				powered = 1
 				update_icon()

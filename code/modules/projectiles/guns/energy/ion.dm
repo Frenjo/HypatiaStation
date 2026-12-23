@@ -7,10 +7,7 @@
 	slot_flags = SLOT_BACK
 	origin_tech = alist(/decl/tech/magnets = 4, /decl/tech/combat = 2)
 
-	fire_sound = 'sound/weapons/gun/laser.ogg'
-
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/ion)
+	fire_modes = list(/decl/fire_mode/energy/ion)
 
 /obj/item/gun/energy/ion/emp_act(severity)
 	if(severity <= 2)

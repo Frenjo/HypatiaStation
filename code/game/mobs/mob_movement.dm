@@ -30,6 +30,8 @@
 			to_chat(usr, SPAN_WARNING("You have nothing to drop in your hand."))
 			return
 		drop_item()
+	else if(isrobot(usr))
+		drop_item()
 	else
 		to_chat(usr, SPAN_WARNING("This mob type cannot drop items."))
 
@@ -71,8 +73,7 @@
 /client/verb/drop_item()
 	set hidden = TRUE
 
-	if(!isrobot(mob))
-		mob.drop_item_v()
+	mob.drop_item_v()
 
 /client/Move(new_loc, direction)
 	if(world.time < move_delay)

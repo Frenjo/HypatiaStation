@@ -52,14 +52,19 @@
 	nodamage = TRUE
 
 /obj/projectile/meteor/Bump(atom/A)
-	if(A == firer)
-		loc = A.loc
+	if(is_own_firer(A))
+		abstract_move(GET_TURF(A))
 		return
+	if(bumped)
+		return
+	bumped = TRUE
 
 	sleep(-1) // Might not be important enough for a sleep(-1) but the sleep/spawn itself is necessary thanks to explosions and metoerhits
 
 	if(isnotnull(src)) // Do not add to this if() statement, otherwise the meteor won't delete them
+		bumped = FALSE
 		if(isnotnull(A))
+			bumped = TRUE
 			A.meteorhit(src)
 			playsound(src, 'sound/effects/meteorimpact.ogg', 40, 1)
 

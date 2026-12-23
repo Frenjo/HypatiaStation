@@ -36,12 +36,8 @@
 	name = "heavy pulse"
 	icon_state = "pulse1_bl"
 
+	damage = 100
+
 	beam_name = "heavy pulse"
 
-	var/life = 20
-
-/obj/projectile/energy/beam/pulse/heavy/Bump(atom/A)
-	A.bullet_act(src, def_zone)
-	life -= 10
-	if(life <= 0)
-		qdel(src)
+	penetrating = 1

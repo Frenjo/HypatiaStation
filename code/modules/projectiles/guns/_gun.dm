@@ -133,16 +133,13 @@
 		return FALSE
 	var/obj/projectile/bullet = projectile
 
-	var/x_offset = 0
-	var/y_offset = 0
+	var/spread = 0
 	if(iscarbon(user))
 		var/mob/living/carbon/mob = user
 		if(mob.shock_stage > 120)
-			x_offset += rand(-2, 2)
-			y_offset += rand(-2, 2)
+			spread = 30
 		else if(mob.shock_stage > 70)
-			x_offset += rand(-1, 1)
-			y_offset += rand(-1, 1)
+			spread = 17
 
 	if(point_blank)
 		bullet.damage *= 1.3
@@ -151,7 +148,7 @@
 		bullet.set_clickpoint(params)
 
 	in_chamber = null
-	return bullet.launch(target, user, src, target_zone, x_offset, y_offset)
+	return bullet.launch(target, user, src, target_zone, spread)
 
 /obj/item/gun/proc/handle_post_fire(atom/target, mob/user, point_blank = FALSE, reflex = FALSE)
 	if(silenced)

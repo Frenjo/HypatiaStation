@@ -8,14 +8,9 @@
 	slot_flags = SLOT_BACK
 	origin_tech = null
 
-	fire_sound = 'sound/weapons/gun/emitter.ogg'
-
 	clumsy_check = FALSE
 
-	charge_cost = 200
-
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/change)
+	fire_modes = list(/decl/fire_mode/energy/change)
 
 	self_charging = TRUE
 	recharge_time = 0.4 SECONDS
@@ -37,9 +32,7 @@
 	name = "staff of animation"
 	desc = "An artefact that spits bolts of life-force which causes objects which are hit by it to animate and come to life! This magic doesn't affect machines."
 
-	charge_cost = 100
-
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/animate)
+	fire_modes = list(/decl/fire_mode/energy/animate)
 
 /obj/item/gun/energy/staff/focus
 	name = "mental focus"
@@ -48,8 +41,7 @@
 	icon_state = "focus"
 	item_state = "focus"
 
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/forcebolt)
+	fire_modes = list(/decl/fire_mode/energy/forcebolt)
 	/*
 	attack_self(mob/living/user)
 		if(projectile_type == "/obj/projectile/forcebolt")

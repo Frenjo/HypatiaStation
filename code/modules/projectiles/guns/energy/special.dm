@@ -6,10 +6,7 @@
 	matter_amounts = /datum/design/weapon/decloner::materials
 	origin_tech = /datum/design/weapon/decloner::req_tech
 
-	fire_sound = 'sound/weapons/gun/pulse3.ogg'
-
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/energy/declone)
+	fire_modes = list(/decl/fire_mode/energy/declone)
 
 /obj/item/gun/energy/floragun
 	name = "floral somatoray"
@@ -19,32 +16,11 @@
 	matter_amounts = /datum/design/weapon/flora_gun::materials
 	origin_tech = /datum/design/weapon/flora_gun::req_tech
 
-	fire_sound = 'sound/effects/stealthoff.ogg'
-
-	modifystate = "floramut"
-
-	gun_setting = GUN_SETTING_KILL
-	projectile_types = list(
-		GUN_SETTING_KILL = /obj/projectile/energy/floramut,
-		GUN_SETTING_SPECIAL = /obj/projectile/energy/florayield
-	)
+	fire_modes = list(/decl/fire_mode/energy/mutate_plants, /decl/fire_mode/energy/increase_yield)
+	mode_icon_prefix = "flora"
 
 	self_charging = TRUE
 	recharge_time = 0.4 SECONDS
-
-/obj/item/gun/energy/floragun/attack_self(mob/living/user)
-	switch(gun_setting)
-		if(GUN_SETTING_KILL)
-			gun_setting = GUN_SETTING_SPECIAL
-			charge_cost = 100
-			modifystate = "florayield"
-			balloon_alert(user, "set to increase yield")
-		if(GUN_SETTING_SPECIAL)
-			gun_setting = GUN_SETTING_KILL
-			charge_cost = 100
-			modifystate = "floramut"
-			balloon_alert(user, "set to induce mutations")
-	update_icon()
 
 /obj/item/gun/energy/meteorgun
 	name = "meteor gun"
@@ -58,8 +34,7 @@
 
 	cell_type = /obj/item/cell/potato
 
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/meteor)
+	fire_modes = list(/decl/fire_mode/energy/meteor)
 
 	self_charging = TRUE
 	recharge_time = 0.5 SECONDS // Time it takes for shots to recharge (in ticks)
@@ -76,16 +51,16 @@
 
 	w_class = WEIGHT_CLASS_TINY
 
+/obj/item/gun/energy/meteorgun/pen/get_shots_left()
+	return null
+
 /obj/item/gun/energy/mindflayer
 	name = "mind flayer"
 	desc = "A prototype weapon recovered from the ruins of Research-Station Epsilon."
 	icon_state = "xray"
 
-	fire_sound = 'sound/weapons/gun/laser.ogg'
-
 	gun_mode = GUN_MODE_BEAM
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/energy/beam/mindflayer)
+	fire_modes = list(/decl/fire_mode/energy/mind_flay)
 
 /obj/item/gun/energy/toxgun
 	name = "plasma pistol"
@@ -95,10 +70,7 @@
 	matter_amounts = /datum/design/weapon/plasmapistol::materials
 	origin_tech = /datum/design/weapon/plasmapistol::req_tech
 
-	fire_sound = 'sound/effects/stealthoff.ogg'
-
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/energy/plasma)
+	fire_modes = list(/decl/fire_mode/energy/plasma)
 
 /obj/item/gun/energy/sniperrifle
 	name = "\improper L.W.A.P. Sniper Rifle"
@@ -109,13 +81,9 @@
 	slot_flags = SLOT_BACK
 	origin_tech = alist(/decl/tech/materials = 5, /decl/tech/combat = 6, /decl/tech/power_storage = 4)
 
-	fire_sound = 'sound/weapons/gun/marauder.ogg'
 	fire_delay = 3.5 SECONDS
 
-	charge_cost = 250
-
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/energy/beam/sniper)
+	fire_modes = list(/decl/fire_mode/energy/sniper)
 
 	var/zoom = FALSE
 

@@ -3,10 +3,16 @@
 	icon_state = "bolt"
 	plane = UNLIT_EFFECTS_PLANE
 
+	var/list/obj/effect/projectile/pieces // The other pieces of the beam that this is the start of.
+
 /obj/effect/projectile/New(turf/location)
 	. = ..()
 	if(istype(location))
 		loc = location
+
+/obj/effect/projectile/Destroy()
+	QDEL_LIST(pieces)
+	return ..()
 
 /obj/effect/projectile/proc/set_transform(matrix/mat)
 	if(istype(mat))

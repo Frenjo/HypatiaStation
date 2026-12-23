@@ -14,7 +14,7 @@
 	var/fire_mode = GUN_MODE_PULSE //Whether projectiles which can be beams are fired as pulses or beams.
 	var/projectiles = 1 //Amount of projectiles loaded.
 	var/projectiles_per_shot = 1 //Amount of projectiles fired per single shot.
-	var/deviation = 0 //Inaccuracy of shots.
+	var/spread = 0 //The most that shots can be off target by, in degrees either way.
 	var/fire_cooldown = 0 //Duration of sleep between firing projectiles in single shot.
 	var/fire_sound //Sound played while firing.
 	var/fire_volume = 50 //How loud it is played.
@@ -39,15 +39,12 @@
 
 	for(var/i in 1 to min(projectiles, projectiles_per_shot))
 		targloc = GET_TURF(target) || targloc // The target could have moved since our last shot.
-		var/turf/aimloc = targloc
-		if(deviation)
-			aimloc = locate(targloc.x + GaussRandRound(deviation, 1), targloc.y + GaussRandRound(deviation, 1), targloc.z)
-		if(!aimloc || aimloc == curloc)
+		if(targloc == curloc)
 			break
 		playsound(chassis, fire_sound, fire_volume, 1)
 		projectiles--
 		var/P = new projectile(curloc)
-		Fire(P, target, aimloc)
+		Fire(P, target, targloc)
 		if(fire_cooldown)
 			sleep(fire_cooldown)
 
@@ -61,8 +58,6 @@
 	var/obj/projectile/P = A
 	if(fire_mode == GUN_MODE_BEAM)
 		P.become_beam()
-	var/turf/targloc = GET_TURF(target)
-	if(isnull(targloc)) // The target doesn't exist anymore, so just shoot where it was.
+	if(isnull(GET_TURF(target))) // The target doesn't exist anymore, so just shoot where it was.
 		target = aimloc
-		targloc = aimloc
-	P.launch(target, chassis.occupant || chassis, src, "chest", aimloc.x - targloc.x, aimloc.y - targloc.y)
+	P.launch(target, chassis.occupant || chassis, src, "chest", spread)

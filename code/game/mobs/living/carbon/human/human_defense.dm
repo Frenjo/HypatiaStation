@@ -35,11 +35,7 @@ emp_act
 			if(prob(reflectchance))
 				visible_message(SPAN_DANGER("The [P.name] gets reflected by [src]'s [wear_suit.name]!"))
 
-				// Find a turf near or on the original location to bounce to
-				if(P.starting)
-					var/new_x = P.starting.x + pick(0, 0, 0, 0, 0, -1, 1, -2, 2)
-					var/new_y = P.starting.y + pick(0, 0, 0, 0, 0, -1, 1, -2, 2)
-					P.redirect(new_x, new_y, src)
+				P.reflect(src, 10)
 
 				return -1 // complete projectile permutation
 

@@ -6,29 +6,8 @@
 
 	origin_tech = alist(/decl/tech/magnets = 2, /decl/tech/combat = 3)
 
-	modifystate = "energystun"
-
-	charge_cost = 100 // How much energy is needed to fire.
-
-	projectile_type = /obj/projectile/energy/electrode
-	projectile_types = list(
-		GUN_SETTING_STUN = /obj/projectile/energy/electrode,
-		GUN_SETTING_KILL = /obj/projectile/energy/beam/laser
-	)
-
-/obj/item/gun/energy/gun/attack_self(mob/living/user)
-	switch(gun_setting)
-		if(GUN_SETTING_STUN)
-			gun_setting = GUN_SETTING_KILL
-			charge_cost = 100
-			fire_sound = 'sound/weapons/gun/laser.ogg'
-		if(GUN_SETTING_KILL)
-			gun_setting = GUN_SETTING_STUN
-			charge_cost = 100
-			fire_sound = 'sound/weapons/gun/taser.ogg'
-	modifystate = "energy[gun_setting]"
-	balloon_alert(user, "set to [gun_setting]")
-	update_icon()
+	fire_modes = list(/decl/fire_mode/energy/stun, /decl/fire_mode/energy/kill)
+	mode_icon_prefix = "energy"
 
 /obj/item/gun/energy/gun/nuclear
 	name = "advanced energy gun"
@@ -97,4 +76,4 @@
 		add_overlay("nucgun-clean")
 
 /obj/item/gun/energy/gun/nuclear/proc/update_mode()
-	add_overlay("nucgun-[gun_setting]")
+	add_overlay("nucgun-[fire_mode.icon_suffix]")

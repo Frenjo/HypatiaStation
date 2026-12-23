@@ -656,7 +656,6 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 		use_power(reqpower)
 	else
 		use_power((reqpower*2))
-	A.become_beam()
 	A.launch(target.loc, src)
 
 

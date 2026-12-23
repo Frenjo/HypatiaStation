@@ -102,11 +102,7 @@
 				SPAN("userdanger", "The [P.name] gets reflected by [src]'s shell!")
 			)
 
-			// Find a turf near or on the original location to bounce to
-			if(P.starting)
-				var/new_x = P.starting.x + pick(0, 0, -1, 1, -2, 2, -2, 2, -2, 2, -3, 3, -3, 3)
-				var/new_y = P.starting.y + pick(0, 0, -1, 1, -2, 2, -2, 2, -2, 2, -3, 3, -3, 3)
-				P.redirect(new_x, new_y, src)
+			P.reflect(src, 30)
 
 			return -1 // complete projectile permutation
 

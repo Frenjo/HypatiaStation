@@ -4,14 +4,9 @@
 	icon_state = "taser"
 	item_state = null	//so the human update icon uses the icon_state instead.
 
-	fire_sound = 'sound/weapons/gun/taser.ogg'
-
 	cell_type = /obj/item/cell/crap
 
-	gun_setting = GUN_SETTING_STUN
-	projectile_types = list(
-		GUN_SETTING_STUN = /obj/projectile/energy/electrode
-	)
+	fire_modes = list(/decl/fire_mode/energy/stun)
 
 /obj/item/gun/energy/taser/robot
 	cell_type = /obj/item/cell/secborg
@@ -25,14 +20,7 @@
 	matter_amounts = /datum/design/weapon/stunrevolver::materials
 	origin_tech = /datum/design/weapon/stunrevolver::req_tech
 
-	fire_sound = 'sound/weapons/gun/gunshot.ogg'
-
-	charge_cost = 125
-
-	gun_setting = GUN_SETTING_STUN
-	projectile_types = list(
-		GUN_SETTING_STUN = /obj/projectile/energy/electrode
-	)
+	fire_modes = list(/decl/fire_mode/energy/stun/revolver)
 
 /obj/item/gun/energy/disabler
 	name = "disabler"
@@ -41,12 +29,7 @@
 
 	origin_tech = alist(/decl/tech/materials = 3, /decl/tech/combat = 3, /decl/tech/power_storage = 1)
 
-	fire_sound = 'sound/weapons/gun/taser2.ogg'
-
-	gun_setting = GUN_SETTING_DISABLE
-	projectile_types = list(
-		GUN_SETTING_DISABLE = /obj/projectile/energy/beam/disabler
-	)
+	fire_modes = list(/decl/fire_mode/energy/disable)
 
 /obj/item/gun/energy/disabler/robot
 	cell_type = /obj/item/cell/secborg
@@ -61,16 +44,11 @@
 	w_class = WEIGHT_CLASS_SMALL
 	origin_tech = alist(/decl/tech/magnets = 2, /decl/tech/combat = 2, /decl/tech/syndicate = 5)
 
-	fire_sound = 'sound/weapons/melee/genhit.ogg'
-
 	silenced = TRUE
 
 	cell_type = /obj/item/cell/crap
 
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(
-		GUN_SETTING_SPECIAL = /obj/projectile/energy/bolt
-	)
+	fire_modes = list(/decl/fire_mode/energy/bolt)
 
 	self_charging = TRUE
 	recharge_time = 0.4 SECONDS
@@ -88,6 +66,4 @@
 
 	force = 10
 
-	projectile_types = list(
-		GUN_SETTING_SPECIAL = /obj/projectile/energy/bolt/large
-	)
+	fire_modes = list(/decl/fire_mode/energy/bolt/large)

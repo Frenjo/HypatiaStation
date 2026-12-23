@@ -6,10 +6,7 @@
 
 	origin_tech = alist(/decl/tech/magnets = 2, /decl/tech/combat = 3)
 
-	fire_sound = 'sound/weapons/gun/laser.ogg'
-
-	gun_setting = GUN_SETTING_KILL
-	projectile_types = list(GUN_SETTING_KILL = /obj/projectile/energy/beam/laser)
+	fire_modes = list(/decl/fire_mode/energy/kill)
 
 /obj/item/gun/energy/laser/practice
 	name = "practice laser gun"
@@ -17,8 +14,7 @@
 
 	clumsy_check = FALSE
 
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/energy/beam/laser/practice)
+	fire_modes = list(/decl/fire_mode/energy/practice)
 
 /obj/item/gun/energy/laser/retro
 	name = "retro laser gun"
@@ -48,18 +44,16 @@
 	matter_amounts = /datum/design/weapon/lasercannon::materials
 	origin_tech = /datum/design/weapon/lasercannon::req_tech
 
-	fire_sound = 'sound/weapons/gun/lasercannonfire.ogg'
 	fire_delay = 2 SECONDS
 
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/energy/beam/laser/heavy)
+	fire_modes = list(/decl/fire_mode/energy/heavy_laser)
 
 /obj/item/gun/energy/lasercannon/isHandgun()
 	return FALSE
 
 /obj/item/gun/energy/lasercannon/robot
-	charge_cost = 250
 	use_robot_cell = TRUE
+	fire_modes = list(/decl/fire_mode/energy/heavy_laser/robot)
 
 /obj/item/gun/energy/xray
 	name = "x-ray laser gun"
@@ -71,12 +65,7 @@
 		/decl/tech/syndicate = 2
 	)
 
-	fire_sound = 'sound/weapons/gun/laser3.ogg'
-
-	charge_cost = 50
-
-	gun_setting = GUN_SETTING_SPECIAL
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/energy/beam/laser/xray)
+	fire_modes = list(/decl/fire_mode/energy/xray)
 
 /*
  * Laser Tag Guns
@@ -89,7 +78,7 @@
 
 	clumsy_check = FALSE
 
-	gun_setting = GUN_SETTING_SPECIAL
+	fire_modes = null // Each team has its own.
 
 	self_charging = TRUE
 	recharge_time = 0.4 SECONDS
@@ -111,13 +100,13 @@
 /obj/item/gun/energy/laser/tag/blue
 	icon_state = "bluetag"
 
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/energy/beam/laser/tag/blue)
+	fire_modes = list(/decl/fire_mode/energy/laser_tag/blue)
 
 	vest_type = /obj/item/clothing/suit/laser_tag/blue
 
 /obj/item/gun/energy/laser/tag/red
 	icon_state = "redtag"
 
-	projectile_types = list(GUN_SETTING_SPECIAL = /obj/projectile/energy/beam/laser/tag/red)
+	fire_modes = list(/decl/fire_mode/energy/laser_tag/red)
 
 	vest_type = /obj/item/clothing/suit/laser_tag/red
