@@ -113,7 +113,7 @@
 	var/speech_style = "body"
 
 	if(isnotnull(speaking))
-		speech_verb = speaking.speech_verb
+		speech_verb = speaking.get_speech_verb(src)
 		speech_style = speaking.colour
 	else if(length(speak_emote))
 		speech_verb = pick(speak_emote)

@@ -11,6 +11,7 @@
 	tail = "chimptail"
 
 	greater_form = /decl/species/human
+	default_language = /decl/language/primitive
 
 	hud_type = /decl/hud_data/monkey
 	wearable_slots = list(SLOT_ID_WEAR_MASK, SLOT_ID_BACK)

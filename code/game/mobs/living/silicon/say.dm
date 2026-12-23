@@ -8,9 +8,9 @@
 
 	return "states"
 
-// We understand all of these no matter which language they're using.
+// We understand all of these, in almost any language.
 /mob/living/silicon/say_understands(mob/other, decl/language/speaking = null)
-	if(ishuman(other) && (isnotnull(speaking) || !other.is_lesser_form()))
+	if(ishuman(other) && (isnull(speaking) ? !other.is_lesser_form() : speaking.machine_understands))
 		return TRUE
 	if(issilicon(other))
 		return TRUE

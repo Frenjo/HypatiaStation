@@ -1085,6 +1085,8 @@
 			return
 		if(isnotnull(species.language))
 			remove_language(species.language)
+		if(isnotnull(species.default_language))
+			remove_language(species.default_language)
 
 	var/decl/species/old_species = species
 	species = GET_DECL_INSTANCE(new_species)
@@ -1097,6 +1099,8 @@
 
 	if(isnotnull(species.language))
 		add_language(species.language)
+	if(isnotnull(species.default_language))
+		add_language(species.default_language)
 
 	if(isnotnull(vessel)) // If we're only just being created, then make_blood() handles this.
 		if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
@@ -1144,7 +1148,7 @@
 	languages |= known_languages
 	if(!is_lesser_form())
 		if(was_lesser_form)
-			forget_lesser_language(old_species)
+			forget_lesser_languages(old_species)
 		original_name = null
 		original_species = null
 		original_languages = null
@@ -1180,20 +1184,25 @@
 	regenerate_icons()
 	return TRUE
 
-// People don't keep the language of the lesser form that they were, unless they already knew it.
-/mob/living/carbon/human/proc/forget_lesser_language(decl/species/lesser_species)
-	var/language_type = lesser_species.language
-	if(isnull(language_type) || language_type == species.language)
-		return
-	if(!(GET_DECL_INSTANCE(language_type) in original_languages))
-		remove_language(language_type)
+// People don't keep the languages of the lesser form that they were, unless they already knew them.
+/mob/living/carbon/human/proc/forget_lesser_languages(decl/species/lesser_species)
+	for(var/language_type in list(lesser_species.language, lesser_species.default_language))
+		if(isnull(language_type) || language_type == species.language || language_type == species.default_language)
+			continue
+		if(!(GET_DECL_INSTANCE(language_type) in original_languages))
+			remove_language(language_type)
 
 // We still understand the languages that we knew as a person while we're a lesser form, but can't speak them.
 /mob/living/carbon/human/can_speak(decl/language/speaking)
 	if(is_lesser_form() && (speaking in original_languages))
-		if(speaking.type != species.language && !HAS_LANGUAGE_FLAGS(speaking, LANGUAGE_FLAG_HIVEMIND))
+		if(speaking.type != species.language && speaking.type != species.default_language && !HAS_LANGUAGE_FLAGS(speaking, LANGUAGE_FLAG_HIVEMIND))
 			return FALSE
 	return ..()
+
+/mob/living/carbon/human/get_default_language()
+	if(isnull(species.default_language) || universal_speak) // Everybody understands us anyway.
+		return null
+	return GET_DECL_INSTANCE(species.default_language)
 
 // Whatever we wrote about ourselves describes the person that we used to be.
 /mob/living/carbon/human/print_flavor_text()

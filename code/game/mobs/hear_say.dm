@@ -13,10 +13,10 @@
 			var/mob/living/simple/S = speaker
 			message = pick(S.speak)
 		else
-			message = stars(message)
+			message = language ? language.scramble(message) : stars(message)
 
 	if(language)
-		verbage = language.speech_verb
+		verbage = language.get_speech_verb(speaker)
 		style = language.colour
 
 	var/speaker_name = speaker.name
@@ -62,10 +62,10 @@
 			var/mob/living/simple/S = speaker
 			message = pick(S.speak)
 		else
-			message = stars(message)
+			message = language ? language.scramble(message) : stars(message)
 
 	if(language)
-		verbage = language.speech_verb
+		verbage = language.get_speech_verb(speaker)
 		style = language.colour
 
 	if(hard_to_hear)

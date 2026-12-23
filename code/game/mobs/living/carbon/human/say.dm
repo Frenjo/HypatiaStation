@@ -36,7 +36,6 @@
 	//parse the language code and consume it
 	var/decl/language/speaking = parse_language(message)
 	if(speaking)
-		verbage = speaking.speech_verb
 		message = copytext(message,3)
 
 		// This is broadcast to all mobs with the language,
@@ -44,6 +43,10 @@
 		if(HAS_LANGUAGE_FLAGS(speaking, LANGUAGE_FLAG_HIVEMIND))
 			speaking.broadcast(src,trim(message))
 			return
+	else
+		speaking = get_default_language()
+	if(speaking)
+		verbage = speaking.get_speech_verb(src)
 
 	message = capitalize(trim(message))
 
@@ -142,7 +145,7 @@
 		return TRUE
 
 	//These only pertain to common. Languages are handled by mob/say_understands()
-	if(!speaking && !is_lesser_form())
+	if(!speaking)
 		if(istype(other, /mob/living/carbon/primitive/nymph))
 			if(length(other.languages) >= 2) // They've sucked down some blood and can speak common now.
 				return TRUE
@@ -161,11 +164,10 @@
 
 	return ..()
 
-// Lesser forms can only understand each other, no matter what type of mob they are.
+// Lesser forms can understand people, but not the other way around.
 /mob/living/carbon/human/speaks_like(mob/other)
-	if(ishuman(other) && (is_lesser_form() || other.is_lesser_form()))
-		var/mob/living/carbon/human/other_human = other
-		return istype(other_human.species, species.type) || istype(species, other_human.species.type)
+	if(ishuman(other))
+		return is_lesser_form() || !other.is_lesser_form()
 	return ..()
 
 /mob/living/carbon/human/GetVoice()

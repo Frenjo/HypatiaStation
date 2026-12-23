@@ -14,6 +14,7 @@
 	var/greater_form							// Typepath of the species that this is the lesser form of, if any.
 	var/tail									// Name of tail image in species effects icon file.
 	var/language								// Typepath of the default racial language, if any.
+	var/default_language						// Typepath of the language that it speaks without needing a key, or null for Common.
 	var/secondary_langs = list()				// Typepaths of secondary languages that are available to this species.
 
 	var/hud_type = /decl/hud_data/human			// The layout of the HUD.
