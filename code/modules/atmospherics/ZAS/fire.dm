@@ -37,6 +37,10 @@ Attach to transfer valve and open. BOOM.
 	return igniting
 
 /zone/proc/process_fire()
+	if(invalid) // This was merged or rebuilt, so its fires belong to another zone now.
+		global.PCair.active_fire_zones.Remove(src)
+		return
+
 	if(!air.check_combustability())
 		for_no_type_check(var/turf/open/T, fire_tiles)
 			if(istype(T.fire))
@@ -285,7 +289,7 @@ Attach to transfer valve and open. BOOM.
 
 	. = FALSE
 	for(var/gas_type, gas_moles in gas)
-		if(gas_data.flags[gas_moles] & XGM_GAS_FUEL && QUANTIZE(gas_moles * global.vsc.fire_consuption_rate) >= 0.1)
+		if(gas_data.flags[gas_type] & XGM_GAS_FUEL && QUANTIZE(gas_moles * global.vsc.fire_consuption_rate) >= 0.1)
 			. = TRUE
 			break
 

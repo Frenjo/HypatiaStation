@@ -74,7 +74,7 @@ Class Procs:
 	contents.Add(T)
 	if(T.fire)
 		fire_tiles.Add(T)
-		global.PCair.active_fire_zones.Add(src)
+		global.PCair.active_fire_zones |= src
 	T.set_graphic(air.graphic)
 
 /zone/proc/remove(turf/open/T)
