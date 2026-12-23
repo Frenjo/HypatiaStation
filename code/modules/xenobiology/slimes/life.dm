@@ -2,6 +2,8 @@
 	set background = BACKGROUND_ENABLED
 
 	. = ..()
+	if(GC_DESTROYED(src)) // Adults are deleted when they split.
+		return
 	if(stat != DEAD)
 		//Chemicals in the body
 		handle_chemicals_in_body()
@@ -142,8 +144,8 @@
 
 						if(Target.Adjacent(src))
 							Target.attack_slime(src)
-					//to_world("retrun 1")
-					return
+					//to_world("break 7")
+					break // Life() starts this again if we still want to attack them.
 
 				// If we can't feed on them, then all we can do is fight.
 				if(!can_feed_on(Target) || (!Target.lying && prob(80) && Target.client && Target.health >= 20))
@@ -165,7 +167,7 @@
 
 			else
 				if(Target in view(7, src))
-					if(Target.Adjacent(src))
+					if(canmove && !SStun && isturf(loc))
 						step_to(src, Target)
 
 				else
@@ -210,10 +212,7 @@
 
 
 /mob/living/simple/slime/proc/handle_regular_status_updates()
-	if(isslimeadult(src))
-		health = 200 - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
-	else
-		health = 150 - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
+	updatehealth()
 
 	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) && stat != DEAD)
 		death()

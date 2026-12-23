@@ -53,6 +53,8 @@
 
 	var/total_lums = 0
 	for_no_type_check(var/datum/lighting_corner/L, corners)
+		if(isnull(L)) // Corners which no light has reached yet don't exist.
+			continue
 		total_lums += max(L.lum_r, L.lum_g, L.lum_b)
 
 	total_lums /= 4 // 4 corners, max channel selected, return the average
