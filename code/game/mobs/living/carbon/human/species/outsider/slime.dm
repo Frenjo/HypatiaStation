@@ -13,7 +13,7 @@
 		/decl/unarmed_attack/slime_glomp
 	)
 
-	primitive = /mob/living/carbon/primitive/monkey
+	lesser_form = /decl/species/monkey
 
 	eyes = "blank_eyes"
 	darksight = 3

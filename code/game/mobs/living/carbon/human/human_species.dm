@@ -75,6 +75,7 @@
 	for(var/b in 1 to length(uni_append))
 		dna.SetUIValue(DNA_UI_LENGTH - (length(uni_append) - b), uni_append[b], 1)
 	dna.UpdateUI()
+	active_genes.Add(/decl/gene/monkey) // Otherwise nothing would happen when it's switched off.
 	..(new_loc, new_species)
 
 /mob/living/carbon/human/monkey/farwa

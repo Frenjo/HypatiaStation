@@ -212,43 +212,39 @@
 					log_admin("[key_name_admin(user)] has de-[role.role_type]'ed [current].")
 
 	else if(topic.has("monkey"))
-		var/mob/living/L = current
-		if(L.monkeyizing)
+		var/mob/living/carbon/body = current
+		if(!istype(body) || body.monkeyizing)
 			return FALSE
 		switch(topic.get_str("monkey"))
 			if("healthy")
 				if(user.client.holder.rights & R_ADMIN)
-					var/mob/living/carbon/human/H = current
-					var/mob/living/carbon/primitive/M = current
-					if(istype(H))
+					if(body.is_person())
+						var/mob/living/carbon/human/H = body
 						log_admin("[key_name(user)] attempting to monkeyise [key_name(current)].")
 						message_admins(SPAN_INFO("[key_name_admin(user)] attempting to monkeyise [key_name_admin(current)]."))
 						H.monkeyise()
-					else if(istype(M) && length(M.viruses))
-						for(var/datum/disease/D in M.viruses)
+					else if(body.is_lesser_form() && length(body.viruses))
+						for(var/datum/disease/D in body.viruses)
 							D.cure(0)
 						sleep(0) //because deleting of virus is done through spawn(0)
 			if("infected")
 				if(user.client.holder.rights & R_ADMIN)
-					var/mob/living/carbon/human/H = current
-					var/mob/living/carbon/primitive/M = current
-					if(istype(H))
+					if(body.is_person())
+						var/mob/living/carbon/human/H = body
 						log_admin("[key_name(user)] attempting to monkeyise and infect [key_name(current)].")
 						message_admins(SPAN_INFO("[key_name_admin(user)] attempting to monkeyise and infect [key_name_admin(current)]."), 1)
-						M = H.monkeyise()
-						M?.contract_disease(new /datum/disease/jungle_fever, 1, 0)
-					else if(istype(M))
-						current.contract_disease(new /datum/disease/jungle_fever, 1, 0)
+						body = H.monkeyise()
+					if(body?.is_lesser_form())
+						body.contract_disease(new /datum/disease/jungle_fever, 1, 0)
 			if("human")
-				var/mob/living/carbon/primitive/M = current
-				if(istype(M))
-					for(var/datum/disease/D in M.viruses)
+				if(body.is_lesser_form())
+					for(var/datum/disease/D in body.viruses)
 						if(istype(D, /datum/disease/jungle_fever))
 							D.cure(0)
 							sleep(0) //because deleting of virus is doing throught spawn(0)
 					log_admin("[key_name(user)] attempting to humanise [key_name(current)].")
 					message_admins(SPAN_INFO("[key_name_admin(user)] attempting to humanise [key_name_admin(current)]."))
-					M.humanise()
+					body.humanise()
 		ui_interact(user)
 
 	else if(topic.has("common"))

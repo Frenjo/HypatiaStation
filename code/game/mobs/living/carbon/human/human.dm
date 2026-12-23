@@ -1123,8 +1123,9 @@
 
 /mob/living/carbon/human/on_dna_copied()
 	if(is_lesser_form()) // We stay as we are, but this is who we'll become if we're ever humanised.
+		var/decl/species/new_species = GET_DECL_INSTANCE(dna.species)
 		original_name = dna.real_name
-		original_species = dna.species
+		original_species = new_species.greater_form || new_species.type // It might have come from a lesser form too.
 		return
 	..()
 	change_species(dna.species)
@@ -1142,11 +1143,21 @@
 	set_species(new_species)
 	languages |= known_languages
 	if(!is_lesser_form())
+		if(was_lesser_form)
+			forget_lesser_language(old_species)
 		original_name = null
 		original_species = null
-	else if(!was_lesser_form)
-		original_name = real_name
-		original_species = old_species.type
+		original_languages = null
+	else
+		if(!was_lesser_form)
+			original_name = real_name
+			original_species = old_species.type
+			original_languages = known_languages
+		if(isnotnull(original_species))
+			dna?.species = original_species // Our DNA is still that of a person, it just has the monkey gene.
+	if(was_lesser_form != is_lesser_form())
+		voice_name = is_lesser_form() ? lowertext(species.name) : "unknown"
+		refresh_changeling_powers()
 	swap_internal_organs(old_species)
 	drop_unwearable_items()
 
@@ -1163,8 +1174,30 @@
 		limb.status &= ~cured_limb_status
 
 	updatehealth()
+	if(isnotnull(client) && old_species.hud_type != species.hud_type)
+		create_hud()
+		update_action_buttons()
 	regenerate_icons()
 	return TRUE
+
+// People don't keep the language of the lesser form that they were, unless they already knew it.
+/mob/living/carbon/human/proc/forget_lesser_language(decl/species/lesser_species)
+	var/language_type = lesser_species.language
+	if(isnull(language_type) || language_type == species.language)
+		return
+	if(!(GET_DECL_INSTANCE(language_type) in original_languages))
+		remove_language(language_type)
+
+// We still understand the languages that we knew as a person while we're a lesser form, but can't speak them.
+/mob/living/carbon/human/can_speak(decl/language/speaking)
+	if(is_lesser_form() && (speaking in original_languages))
+		if(speaking.type != species.language && !HAS_LANGUAGE_FLAGS(speaking, LANGUAGE_FLAG_HIVEMIND))
+			return FALSE
+	return ..()
+
+// Whatever we wrote about ourselves describes the person that we used to be.
+/mob/living/carbon/human/print_flavor_text()
+	return isnull(original_name) ? ..() : null
 
 // Lets us be picked up if our species is small enough. If it isn't and somebody's carrying us, then they drop us.
 /mob/living/carbon/human/proc/update_scoopable()

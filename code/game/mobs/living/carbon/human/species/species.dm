@@ -9,7 +9,8 @@
 	var/deform = 'icons/mob/human_races/r_def_human.dmi'	// Mutated icon set.
 	var/eyes = "eyes_s"										// Icon for eyes.
 
-	var/primitive								// Lesser form, if any (ie. monkey for humans)
+	var/lesser_form								// Typepath of the species that this turns into when monkeyised, if any.
+	var/primitive								// Typepath of the mob that this turns into instead, if its lesser form isn't a species.
 	var/greater_form							// Typepath of the species that this is the lesser form of, if any.
 	var/tail									// Name of tail image in species effects icon file.
 	var/language								// Typepath of the default racial language, if any.

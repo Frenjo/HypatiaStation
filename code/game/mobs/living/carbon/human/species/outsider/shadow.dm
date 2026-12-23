@@ -14,7 +14,7 @@
 		/decl/unarmed_attack/bite
 	)
 
-	primitive = /mob/living/carbon/primitive/monkey
+	lesser_form = /decl/species/monkey
 
 	eyes = "blank_eyes"
 	darksight = 8

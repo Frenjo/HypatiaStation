@@ -26,12 +26,8 @@
 						message_admins("<font color='red'><B>Notice: </B><font color='blue'><A href='byond://?src=\ref[usr];priv_msg=\ref[src]'>[key_name_admin(src)]</A> has the same [matches] as [key_name_admin(M)] (no longer logged in). </font>", 1)
 						log_access("Notice: [key_name(src)] has the same [matches] as [key_name(M)] (no longer logged in).")
 
-/mob/Login()
-	GLOBL.player_list |= src
-	update_Login_details()
-	world.update_status()
-
-	client.images = null	//remove the images such as AIs being unable to see runes
+// Replaces everything on our player's screen, for when they log in or their HUD's layout changes.
+/mob/proc/create_hud()
 	client.screen = null	//remove hud items just in case
 	if(hud_used)
 		qdel(hud_used)		//remove the hud objects
@@ -39,6 +35,14 @@
 		hud_used = new hud_type(src)
 
 	client.apply_parallax()
+
+/mob/Login()
+	GLOBL.player_list |= src
+	update_Login_details()
+	world.update_status()
+
+	client.images = null	//remove the images such as AIs being unable to see runes
+	create_hud()
 
 	next_move = 1
 	sight |= SEE_SELF

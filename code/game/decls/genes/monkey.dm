@@ -22,10 +22,10 @@
 		make_monkey(M)
 
 /decl/gene/monkey/proc/make_monkey(mob/living/carbon/human/person, obj/machinery/dna_scannernew/scanner)
-	var/mob/living/carbon/primitive/new_body = person.monkeyise(instant = isnotnull(scanner))
+	var/mob/living/carbon/new_body = person.monkeyise(instant = isnotnull(scanner))
 	if(isnull(new_body))
 		return
-	new_body.take_overall_damage(40, 0)
+	new_body.take_transformation_damage(40, 0)
 	new_body.adjustToxLoss(20)
 	scanner?.occupant = new_body
 
@@ -39,7 +39,7 @@
 	spawn(0)
 		make_human(M)
 
-/decl/gene/monkey/proc/make_human(mob/living/carbon/primitive/monkey, obj/machinery/dna_scannernew/scanner)
+/decl/gene/monkey/proc/make_human(mob/living/carbon/monkey, obj/machinery/dna_scannernew/scanner)
 	var/mob/living/carbon/human/new_body = monkey.humanise(instant = isnotnull(scanner))
 	if(isnotnull(new_body))
 		scanner?.occupant = new_body

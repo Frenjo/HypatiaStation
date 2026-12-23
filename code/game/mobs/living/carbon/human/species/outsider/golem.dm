@@ -10,7 +10,7 @@
 	deform = 'icons/mob/human_races/r_golem.dmi'
 	language = /decl/language/human
 
-	primitive = /mob/living/carbon/primitive/monkey
+	lesser_form = /decl/species/monkey
 
 	traits = list(/decl/trait/advanced_tool_user, /decl/trait/literate, /decl/trait/chunky_fingers)
 
