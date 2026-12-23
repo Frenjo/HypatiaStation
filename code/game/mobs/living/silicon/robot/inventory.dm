@@ -62,6 +62,18 @@
 	refresh_module_inventory()
 	updateicon()
 
+// Cyborgs store their selected module instead of dropping it.
+// This isn't drop_item() as that gets called whenever something's put into a machine, which would store grippers.
+/mob/living/silicon/robot/drop_item_v()
+	if(stat != CONSCIOUS)
+		return FALSE
+	if(isnull(module_active))
+		to_chat(src, SPAN_WARNING("You don't have a module selected."))
+		return FALSE
+
+	uneq_active()
+	return TRUE
+
 // Stores every module.
 /mob/living/silicon/robot/proc/uneq_all()
 	for(var/slot in 1 to length(module_slots))
