@@ -270,7 +270,7 @@
 /obj/item/proc/equipped(mob/user, slot)
 	SHOULD_CALL_PARENT(TRUE)
 
-	loc = user
+	abstract_move(user)
 	layer_to_hud()
 
 	if(isliving(user))

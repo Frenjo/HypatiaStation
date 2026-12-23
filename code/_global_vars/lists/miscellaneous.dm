@@ -19,5 +19,6 @@ GLOBAL_GLOBL_LIST_NEW(all_dreams)
 GLOBAL_GLOBL_LIST_INIT(uncopyable_vars, list(
 	"type", "loc", "locs", "vars", "parent", "parent_type", "verbs", "ckey", "key", "pixloc",
 	"current_area", "power_usage", // Machines keep track of their own area and power usage.
+	"viewing_clients", // Clients are only ever looking through the original.
 	"datum_components", "storage" // These belong to whatever they were made for, so a copy has to make its own in New().
 ))

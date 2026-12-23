@@ -64,6 +64,10 @@
 	 */
 	VAR_PRIVATE/static/list/scaling_modes = list(SCALING_MODE_NORMAL, SCALING_MODE_DISTORT, SCALING_MODE_BLUR)
 	var/chosen_scaling_mode = SCALING_MODE_DISTORT
+	// What set_eye() was last given, unlike eye this doesn't change when the camera shakes.
+	var/atom/tracked_eye = null
+	// The tracked eye and everything that it's inside of, not including the turf.
+	var/list/atom/movable/eye_holders = null
 
 	/*
 	 * Things That Require The Database

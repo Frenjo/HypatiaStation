@@ -109,7 +109,7 @@ GLOBAL_GLOBL_LIST_NEW(atom/movable/space_star/bluespace/parallax_bluespace_stars
 	screen |= list(space_master, space_parallax)
 
 /client/proc/set_parallax_space(parallax_type)
-	if(space_parallax.parallax_type == parallax_type)
+	if(isnull(space_parallax) || space_parallax.parallax_type == parallax_type)
 		return
 
 	space_parallax.parallax_type = parallax_type
@@ -125,13 +125,11 @@ GLOBAL_GLOBL_LIST_NEW(atom/movable/space_star/bluespace/parallax_bluespace_stars
 		space_parallax.add_overlay(GLOBL.parallax_stars)
 		screen.Remove(bluespace_master)
 
-/mob/on_moved(atom/old_loc)
+/client/on_eye_moved()
 	. = ..()
-	if(isnull(client))
-		return
-	var/area/new_area = GET_AREA(src)
+	var/area/new_area = GET_AREA(tracked_eye)
 	if(isnotnull(new_area))
-		client.set_parallax_space(new_area.parallax_type)
+		set_parallax_space(new_area.parallax_type)
 
 /area
 	var/parallax_type = PARALLAX_SPACE

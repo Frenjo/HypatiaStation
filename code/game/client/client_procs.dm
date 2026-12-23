@@ -26,6 +26,30 @@
 	if(isnotnull(new_perspective))
 		perspective = new_perspective
 	eye = new_eye
+	if(new_eye == tracked_eye)
+		return
+	track_eye(new_eye)
+	on_eye_moved()
+
+// Follows the provided eye and everything that it's inside of, so that we know when any of them move.
+/client/proc/track_eye(atom/new_eye)
+	for(var/atom/movable/holder in eye_holders)
+		LAZYREMOVE(holder.viewing_clients, src)
+	eye_holders = null
+
+	tracked_eye = new_eye
+	var/atom/movable/holder = new_eye
+	while(ismovable(holder))
+		LAZYADD(eye_holders, holder)
+		LAZYADD(holder.viewing_clients, src)
+		holder = holder.loc
+
+// Called after what we're looking through has moved, including when it's carried by something else, or when it has been changed.
+// It's not always on a turf, such as when it's being deleted.
+/client/proc/on_eye_moved()
+	SHOULD_CALL_PARENT(TRUE)
+
+	return
 
 // Changes how much we can see at once, or resets it to the default if no size is provided.
 // Use this instead of setting view directly.
