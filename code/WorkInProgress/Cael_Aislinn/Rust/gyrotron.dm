@@ -97,22 +97,8 @@
 		make_sparks(5, TRUE, src)
 	*/
 	A.set_dir(src.dir)
-	if(src.dir == 1)//Up
-		A.yo = 20
-		A.xo = 0
-	else if(src.dir == 2)//Down
-		A.yo = -20
-		A.xo = 0
-	else if(src.dir == 4)//Right
-		A.yo = 0
-		A.xo = 20
-	else if(src.dir == 8)//Left
-		A.yo = 0
-		A.xo = -20
-	else // Any other
-		A.yo = -20
-		A.xo = 0
-	A.process()
+	A.become_beam()
+	A.launch(get_step(src, dir), src)
 	//
 	flick("emitter-active", src)
 	if(emitting)

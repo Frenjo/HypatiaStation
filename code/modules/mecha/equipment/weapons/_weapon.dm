@@ -11,6 +11,7 @@
 	attaches_to_string = "<em><i>combat</i></em> exosuits"
 
 	var/projectile //Type of projectile fired.
+	var/fire_mode = GUN_MODE_PULSE //Whether projectiles which can be beams are fired as pulses or beams.
 	var/projectiles = 1 //Amount of projectiles loaded.
 	var/projectiles_per_shot = 1 //Amount of projectiles fired per single shot.
 	var/deviation = 0 //Inaccuracy of shots.
@@ -58,6 +59,8 @@
 
 /obj/item/mecha_equipment/weapon/proc/Fire(atom/A, atom/target, turf/aimloc)
 	var/obj/projectile/P = A
+	if(fire_mode == GUN_MODE_BEAM)
+		P.become_beam()
 	var/turf/targloc = GET_TURF(target)
 	if(isnull(targloc)) // The target doesn't exist anymore, so just shoot where it was.
 		target = aimloc

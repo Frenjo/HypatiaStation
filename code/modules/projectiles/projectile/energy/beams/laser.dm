@@ -1,25 +1,31 @@
 /obj/projectile/energy/beam/laser
-	name = "laser beam"
+	name = "laser pulse"
+	icon_state = "laser"
 
 	damage = 25
 
-	muzzle_type = /obj/effect/projectile/laser/muzzle
-	tracer_type = /obj/effect/projectile/laser/tracer
-	impact_type = /obj/effect/projectile/laser/impact
+	beam_name = "laser beam"
+	beam_muzzle_type = /obj/effect/projectile/laser/muzzle
+	beam_tracer_type = /obj/effect/projectile/laser/tracer
+	beam_impact_type = /obj/effect/projectile/laser/impact
 
 /obj/projectile/energy/beam/laser/heavy
-	name = "heavy laser beam"
+	name = "heavy laser pulse"
+	icon_state = "heavylaser"
 
 	damage = 40
 
-	muzzle_type = /obj/effect/projectile/laser_heavy/muzzle
-	tracer_type = /obj/effect/projectile/laser_heavy/tracer
-	impact_type = /obj/effect/projectile/laser_heavy/impact
+	beam_name = "heavy laser beam"
+	beam_muzzle_type = /obj/effect/projectile/laser_heavy/muzzle
+	beam_tracer_type = /obj/effect/projectile/laser_heavy/tracer
+	beam_impact_type = /obj/effect/projectile/laser_heavy/impact
 
 /obj/projectile/energy/beam/laser/heavy/death
-	name = "death laser beam"
+	name = "death laser pulse"
 
 	damage = 60
+
+	beam_name = "death laser beam"
 
 /obj/projectile/energy/beam/laser/practice
 	damage = 0
@@ -29,46 +35,55 @@
 
 // Axis energy projector variants
 /obj/projectile/energy/beam/laser/axis_rapid
-	name = "rapid laser beam"
-
-	muzzle_type = /obj/effect/projectile/axis_rapid/muzzle
-	tracer_type = /obj/effect/projectile/axis_rapid/tracer
-	impact_type = /obj/effect/projectile/axis_rapid/impact
+	name = "rapid laser pulse"
+	icon_state = "axis"
 
 	damage = 10
 
-/obj/projectile/energy/beam/laser/heavy/axis_slow
-	name = "sustained laser beam"
+	beam_name = "rapid laser beam"
+	beam_muzzle_type = /obj/effect/projectile/axis_rapid/muzzle
+	beam_tracer_type = /obj/effect/projectile/axis_rapid/tracer
+	beam_impact_type = /obj/effect/projectile/axis_rapid/impact
 
-	muzzle_type = /obj/effect/projectile/axis_heavy/muzzle
-	tracer_type = /obj/effect/projectile/axis_heavy/tracer
-	impact_type = /obj/effect/projectile/axis_heavy/impact
+/obj/projectile/energy/beam/laser/heavy/axis_slow
+	name = "sustained laser pulse"
 
 	damage = 45 // Does 5 more damage than a regular heavy laser.
 
+	beam_name = "sustained laser beam"
+	beam_muzzle_type = /obj/effect/projectile/axis_heavy/muzzle
+	beam_tracer_type = /obj/effect/projectile/axis_heavy/tracer
+	beam_impact_type = /obj/effect/projectile/axis_heavy/impact
+
 // X-ray
 /obj/projectile/energy/beam/laser/xray
-	name = "xray laser beam"
+	name = "xray pulse"
+	icon_state = "xray"
 
 	damage = 30
 
-	muzzle_type = /obj/effect/projectile/xray/muzzle
-	tracer_type = /obj/effect/projectile/xray/tracer
-	impact_type = /obj/effect/projectile/xray/impact
+	beam_name = "xray laser beam"
+	beam_muzzle_type = /obj/effect/projectile/xray/muzzle
+	beam_tracer_type = /obj/effect/projectile/xray/tracer
+	beam_impact_type = /obj/effect/projectile/xray/impact
 
 /*
  * Laser Tag Projectiles
  */
 /obj/projectile/energy/beam/laser/tag
-	name = "lasertag beam"
+	name = "lasertag pulse"
 
 	damage = 0
 	nodamage = TRUE
 
+	beam_name = "lasertag beam"
+
 /obj/projectile/energy/beam/laser/tag/blue
-	muzzle_type = /obj/effect/projectile/laser_blue/muzzle
-	tracer_type = /obj/effect/projectile/laser_blue/tracer
-	impact_type = /obj/effect/projectile/laser_blue/impact
+	icon_state = "bluelaser"
+
+	beam_muzzle_type = /obj/effect/projectile/laser_blue/muzzle
+	beam_tracer_type = /obj/effect/projectile/laser_blue/tracer
+	beam_impact_type = /obj/effect/projectile/laser_blue/impact
 
 /obj/projectile/energy/beam/laser/tag/blue/on_hit(atom/target, blocked = 0)
 	if(ishuman(target))
@@ -78,9 +93,11 @@
 	return TRUE
 
 /obj/projectile/energy/beam/laser/tag/red
-	muzzle_type = /obj/effect/projectile/laser/muzzle
-	tracer_type = /obj/effect/projectile/laser/tracer
-	impact_type = /obj/effect/projectile/laser/impact
+	icon_state = "laser"
+
+	beam_muzzle_type = /obj/effect/projectile/laser/muzzle
+	beam_tracer_type = /obj/effect/projectile/laser/tracer
+	beam_impact_type = /obj/effect/projectile/laser/impact
 
 /obj/projectile/energy/beam/laser/tag/red/on_hit(atom/target, blocked = 0)
 	if(ishuman(target))
@@ -90,9 +107,11 @@
 	return TRUE
 
 /obj/projectile/energy/beam/laser/tag/omni // A laser tag bolt that stuns EVERYONE
-	muzzle_type = /obj/effect/projectile/laser_omni/muzzle
-	tracer_type = /obj/effect/projectile/laser_omni/tracer
-	impact_type = /obj/effect/projectile/laser_omni/impact
+	icon_state = "omnilaser"
+
+	beam_muzzle_type = /obj/effect/projectile/laser_omni/muzzle
+	beam_tracer_type = /obj/effect/projectile/laser_omni/tracer
+	beam_impact_type = /obj/effect/projectile/laser_omni/impact
 
 /obj/projectile/energy/beam/laser/tag/omni/on_hit(atom/target, blocked = 0)
 	if(ishuman(target))

@@ -9,7 +9,7 @@
 	cell_type = /obj/item/cell/crap
 
 	gun_setting = GUN_SETTING_STUN
-	pulse_projectile_types = list(
+	projectile_types = list(
 		GUN_SETTING_STUN = /obj/projectile/energy/electrode
 	)
 
@@ -30,7 +30,7 @@
 	charge_cost = 125
 
 	gun_setting = GUN_SETTING_STUN
-	pulse_projectile_types = list(
+	projectile_types = list(
 		GUN_SETTING_STUN = /obj/projectile/energy/electrode
 	)
 
@@ -44,10 +44,7 @@
 	fire_sound = 'sound/weapons/gun/taser2.ogg'
 
 	gun_setting = GUN_SETTING_DISABLE
-	pulse_projectile_types = list(
-		GUN_SETTING_DISABLE = /obj/projectile/energy/pulse/disabler
-	)
-	beam_projectile_types = list(
+	projectile_types = list(
 		GUN_SETTING_DISABLE = /obj/projectile/energy/beam/disabler
 	)
 
@@ -71,7 +68,7 @@
 	cell_type = /obj/item/cell/crap
 
 	gun_setting = GUN_SETTING_SPECIAL
-	pulse_projectile_types = list(
+	projectile_types = list(
 		GUN_SETTING_SPECIAL = /obj/projectile/energy/bolt
 	)
 
@@ -91,6 +88,6 @@
 
 	force = 10
 
-	pulse_projectile_types = list(
+	projectile_types = list(
 		GUN_SETTING_SPECIAL = /obj/projectile/energy/bolt/large
 	)

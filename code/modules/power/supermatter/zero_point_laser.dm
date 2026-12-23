@@ -92,6 +92,7 @@
 			shot_number = 0
 		use_power(1000)
 		var/obj/projectile/energy/beam/emitter/A = new /obj/projectile/energy/beam/emitter(loc)
+		A.become_beam()
 		playsound(src, 'sound/weapons/gun/emitter2.ogg', 25, 1)
 		if(prob(35))
 			make_sparks(5, TRUE, src)

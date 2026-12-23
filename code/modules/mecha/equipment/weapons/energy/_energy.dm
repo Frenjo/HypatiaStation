@@ -25,6 +25,7 @@
 
 	origin_tech = alist(/decl/tech/materials = 3, /decl/tech/combat = 6, /decl/tech/power_storage = 4)
 	projectile = /obj/projectile/energy/beam/pulse/heavy
+	fire_mode = GUN_MODE_BEAM
 
 	equip_cooldown = 3 SECONDS
 	energy_drain = 120
@@ -34,6 +35,8 @@
 /obj/projectile/energy/beam/pulse/heavy
 	name = "heavy pulse"
 	icon_state = "pulse1_bl"
+
+	beam_name = "heavy pulse"
 
 	var/life = 20
 

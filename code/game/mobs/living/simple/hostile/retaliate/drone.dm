@@ -52,9 +52,9 @@
 
 /mob/living/simple/hostile/retaliate/malf_drone/add_ranged_attacker()
 	if(prob(5))
-		add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/pulse/drone, 'sound/weapons/gun/pulse2.ogg', 3)
+		add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/pulse/drone, 'sound/weapons/gun/pulse2.ogg', 3, 6 SECONDS, "fire", GUN_MODE_BEAM)
 	else
-		add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/laser/drone, 'sound/weapons/gun/laser3.ogg', 3)
+		add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/laser/drone, 'sound/weapons/gun/laser3.ogg', 3, 6 SECONDS, "fire", GUN_MODE_BEAM)
 
 /mob/living/simple/hostile/retaliate/malf_drone/Process_Spacemove(check_drift = 0)
 	return TRUE

@@ -55,7 +55,8 @@
 	var/agony = 0
 	var/embed = 0 // whether or not the projectile can embed itself in the mob
 
-	var/hitscan = FALSE // Whether the projectile it hitscan.
+	var/hitscan = FALSE // Whether the projectile hits instantly, like a beam.
+	var/has_beam_mode = FALSE // Whether the projectile can be turned into a beam with become_beam().
 	var/datum/plot_vector/trajectory // Used to plot the path of the projectile.
 	var/datum/vector_loc/location // The projectile's current location in pixel space.
 
@@ -256,6 +257,10 @@
 		process()
 
 	return TRUE
+
+// Turns the projectile into a beam, if it can be one. This has to be called before launch().
+/obj/projectile/proc/become_beam()
+	return
 
 // Sends the projectile somewhere else, such as when it gets reflected.
 /obj/projectile/proc/redirect(new_x, new_y, atom/source)

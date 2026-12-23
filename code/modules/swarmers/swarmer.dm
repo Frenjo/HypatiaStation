@@ -46,7 +46,7 @@
 	verbs.Add(/mob/living/proc/ventcrawl, /mob/living/proc/hide)
 
 /mob/living/simple/hostile/swarmer/add_ranged_attacker()
-	add_component(/datum/component/ranged_attacker, /obj/projectile/energy/pulse/disabler, 'sound/weapons/gun/taser2.ogg', 1, 4 SECONDS)
+	add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/disabler, 'sound/weapons/gun/taser2.ogg', 1, 4 SECONDS)
 
 /mob/living/simple/hostile/swarmer/Stat()
 	. = ..()
@@ -98,7 +98,7 @@
 	icon_living = "ranged"
 
 /mob/living/simple/hostile/swarmer/ranged/add_ranged_attacker()
-	add_component(/datum/component/ranged_attacker, /obj/projectile/energy/pulse/laser, 'sound/weapons/gun/laser.ogg')
+	add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/laser, 'sound/weapons/gun/laser.ogg')
 
 // Melee (stunner) variant
 /mob/living/simple/hostile/swarmer/melee

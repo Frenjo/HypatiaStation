@@ -10,7 +10,7 @@
 	equip_cooldown = 0.8 SECONDS
 	energy_drain = 30
 
-	projectile = /obj/projectile/energy/pulse/laser
+	projectile = /obj/projectile/energy/beam/laser
 	fire_sound = 'sound/weapons/gun/laser.ogg'
 
 /obj/item/mecha_equipment/weapon/energy/laser/heavy
@@ -24,7 +24,7 @@
 	equip_cooldown = 1.5 SECONDS
 	energy_drain = 60
 
-	projectile = /obj/projectile/energy/pulse/laser/heavy
+	projectile = /obj/projectile/energy/beam/laser/heavy
 	fire_sound = 'sound/weapons/gun/lasercannonfire.ogg'
 
 /obj/item/mecha_equipment/weapon/energy/laser/rigged
@@ -85,19 +85,21 @@
 	if(burst_mode)
 		equip_cooldown = 0.5 SECONDS
 		energy_drain = burst_energy_drain
+		projectile = /obj/projectile/energy/beam/laser/axis_rapid
 		if(burst_fire_count == 0 || burst_fire_count >= 4)
 			fire_sound = 'sound/weapons/gun/laser.ogg'
-			projectile = /obj/projectile/energy/beam/laser/axis_rapid
+			fire_mode = GUN_MODE_BEAM
 			burst_fire_count = 0
 		else
 			fire_sound = 'sound/weapons/gun/laser_pulse.ogg'
-			projectile = /obj/projectile/energy/pulse/laser/axis_rapid
+			fire_mode = GUN_MODE_PULSE
 		burst_fire_count++
 	else
 		equip_cooldown = 3 SECONDS
 		energy_drain = heavy_energy_drain
 		fire_sound = 'sound/weapons/gun/lasercannonfire.ogg'
 		projectile = /obj/projectile/energy/beam/laser/heavy/axis_slow
+		fire_mode = GUN_MODE_BEAM
 		burst_fire_count = 0
 	return TRUE
 
@@ -113,7 +115,7 @@
 	equip_cooldown = 0.6 SECONDS
 	energy_drain = 150
 
-	projectile = /obj/projectile/energy/pulse/laser/xray
+	projectile = /obj/projectile/energy/beam/laser/xray
 	fire_sound = 'sound/weapons/gun/laser3.ogg'
 
 /obj/item/mecha_equipment/weapon/energy/laser/xray/rigged
@@ -150,4 +152,5 @@
 	attaches_to_string = "the <em><i>Brigand</i></em> exosuit"
 
 	projectile = /obj/projectile/energy/beam/emitter
+	fire_mode = GUN_MODE_BEAM
 	fire_sound = 'sound/weapons/gun/emitter.ogg'

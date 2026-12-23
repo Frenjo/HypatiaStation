@@ -138,14 +138,9 @@
 			src.fire_delay = rand(20, 100)
 			src.shot_number = 0
 
-		var/obj/projectile/energy/A
-		switch(fire_mode)
-			if(GUN_MODE_BEAM)
-				A = new /obj/projectile/energy/beam/emitter(src.loc)
-			if(GUN_MODE_PULSE)
-				A = new /obj/projectile/energy/pulse/emitter(src.loc)
-		if(!A)
-			return // Something went very wrong.
+		var/obj/projectile/energy/beam/emitter/A = new /obj/projectile/energy/beam/emitter(loc)
+		if(fire_mode == GUN_MODE_BEAM)
+			A.become_beam()
 
 		playsound(src, 'sound/weapons/gun/emitter.ogg', 25, 1)
 		if(prob(35))

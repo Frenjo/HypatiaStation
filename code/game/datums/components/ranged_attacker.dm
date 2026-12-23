@@ -11,10 +11,11 @@
 	VAR_PROTECTED/burst_shots
 	VAR_PROTECTED/cooldown_time
 	VAR_PROTECTED/attack_verb // What the mob does at its target, such as "fire".
+	VAR_PROTECTED/fire_mode // Whether projectiles which can be beams are fired as pulses or beams.
 
 	COOLDOWN_DECLARE(attack_cooldown)
 
-/datum/component/ranged_attacker/initialise(ammo_type, fire_sound = null, burst_shots = 1, cooldown_time = 6 SECONDS, attack_verb = "fire")
+/datum/component/ranged_attacker/initialise(ammo_type, fire_sound = null, burst_shots = 1, cooldown_time = 6 SECONDS, attack_verb = "fire", fire_mode = GUN_MODE_PULSE)
 	. = ..()
 	if(!isliving(parent_datum))
 		. = FALSE
@@ -25,6 +26,7 @@
 	src.burst_shots = burst_shots
 	src.cooldown_time = cooldown_time
 	src.attack_verb = attack_verb
+	src.fire_mode = fire_mode
 
 // Attacks the target if we can. Returns TRUE if we did.
 /datum/component/ranged_attacker/proc/attack(atom/target)
@@ -79,6 +81,8 @@
 	else
 		shot = new ammo_type(GET_TURF(parent))
 
+	if(fire_mode == GUN_MODE_BEAM)
+		shot.become_beam()
 	if(isnotnull(fire_sound))
 		playsound(parent, fire_sound, 100, 1)
 	shot.launch(target_turf, parent)

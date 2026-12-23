@@ -13,12 +13,7 @@
 	charge_cost = 200
 
 	gun_setting = GUN_SETTING_DESTROY
-	pulse_projectile_types = list(
-		GUN_SETTING_STUN = /obj/projectile/energy/electrode,
-		GUN_SETTING_KILL = /obj/projectile/energy/pulse/laser,
-		GUN_SETTING_DESTROY = /obj/projectile/energy/pulse/pulse
-	)
-	beam_projectile_types = list(
+	projectile_types = list(
 		GUN_SETTING_STUN = /obj/projectile/energy/electrode,
 		GUN_SETTING_KILL = /obj/projectile/energy/beam/laser,
 		GUN_SETTING_DESTROY = /obj/projectile/energy/beam/pulse

@@ -14,13 +14,11 @@
 	var/chambered_cost = 0			// How much energy was used by the shot that's currently loaded.
 	var/use_robot_cell = FALSE		// Whether shots are powered by the cell of the cyborg that's holding us.
 
-	// This one is set TRUE/FALSE automatically based on whether both...
-	// ... pulse_projectile_types and beam_projectile_types are lists or null.
-	var/has_firemodes
+	// This one is set TRUE/FALSE automatically based on whether any of our shots can also be fired as beams.
+	var/has_firemodes = FALSE
 	var/gun_mode = GUN_MODE_PULSE
 	var/gun_setting = GUN_SETTING_STUN
-	var/list/pulse_projectile_types = null
-	var/list/beam_projectile_types = null
+	var/list/projectile_types = null // The projectile for each setting.
 	var/projectile_type
 
 	var/self_charging = FALSE // Set to TRUE if the gun is self-charging or used as a cyborg module.
@@ -29,8 +27,12 @@
 
 /obj/item/gun/energy/New()
 	. = ..()
-	// If both lists have been assigned on a subtype, then it has firemodes, otherwise it doesn't and is locked at its default.
-	has_firemodes = (isnotnull(pulse_projectile_types) && isnotnull(beam_projectile_types))
+	// If any of our shots can be fired as beams, then it has firemodes, otherwise it doesn't and is locked at its default.
+	for(var/setting in projectile_types)
+		var/obj/projectile/shot = projectile_types[setting]
+		if(initial(shot.has_beam_mode))
+			has_firemodes = TRUE
+			break
 
 	if(isnotnull(cell_type))
 		power_supply = new cell_type(src)
@@ -87,10 +89,16 @@
 		return robby.cell
 	return null
 
+// Returns TRUE if our current shot is fired as a beam.
+/obj/item/gun/energy/proc/fires_beam()
+	var/obj/projectile/shot = projectile_type
+	if(initial(shot.has_beam_mode))
+		return gun_mode == GUN_MODE_BEAM
+	return initial(shot.hitscan)
+
 // Beams cost twice as much as pulses, as they can't be dodged.
 /obj/item/gun/energy/proc/get_shot_cost()
-	var/obj/projectile/shot = projectile_type
-	return initial(shot.hitscan) ? charge_cost * 2 : charge_cost
+	return fires_beam() ? charge_cost * 2 : charge_cost
 
 /obj/item/gun/energy/load_into_chamber()
 	projectile_from_setting()
@@ -99,7 +107,7 @@
 
 	var/obj/item/cell/shot_cell = get_shot_cell()
 	if(isnotnull(in_chamber))
-		if(in_chamber.type == projectile_type)
+		if(in_chamber.type == projectile_type && in_chamber.hitscan == fires_beam())
 			return TRUE
 		// Our settings were changed after this was loaded, so swap it for the right one.
 		QDEL_NULL(in_chamber)
@@ -111,6 +119,8 @@
 
 	chambered_cost = shot_cost
 	in_chamber = new projectile_type(src)
+	if(fires_beam())
+		in_chamber.become_beam()
 	return TRUE
 
 /obj/item/gun/energy/update_icon()
@@ -137,9 +147,4 @@
 	to_chat(user, SPAN_WARNING("\The [src]'s firing mode is now set to [gun_mode == GUN_MODE_PULSE ? "pulse" : "beam"]."))
 
 /obj/item/gun/energy/proc/projectile_from_setting()
-	// This still looks really ugly but it's a second implementation and I can fix it again later. -Frenjo
-	switch(gun_mode)
-		if(GUN_MODE_PULSE)
-			projectile_type = pulse_projectile_types[gun_setting]
-		if(GUN_MODE_BEAM)
-			projectile_type = beam_projectile_types[gun_setting]
+	projectile_type = projectile_types[gun_setting]

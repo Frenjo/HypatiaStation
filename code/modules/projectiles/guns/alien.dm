@@ -133,7 +133,7 @@
 	cell_type = /obj/item/cell/super
 
 	gun_setting = GUN_SETTING_SPECIAL
-	pulse_projectile_types = list(
+	projectile_types = list(
 		GUN_SETTING_SPECIAL = /obj/projectile/energy/sonic
 	)
 

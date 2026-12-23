@@ -39,7 +39,7 @@
 	weapon1 = /obj/item/gun/energy/laser
 
 /mob/living/simple/hostile/pirate/ranged/add_ranged_attacker()
-	add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/laser, 'sound/weapons/gun/laser.ogg', 3)
+	add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/laser, 'sound/weapons/gun/laser.ogg', 3, 6 SECONDS, "fire", GUN_MODE_BEAM)
 
 /mob/living/simple/hostile/pirate/death()
 	..()
