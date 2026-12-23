@@ -77,6 +77,9 @@
 /obj/projectile/energy/beam/mindflayer
 	name = "flayer ray"
 	invisibility = INVISIBILITY_MAXIMUM
+	muzzle_type = /obj/effect/projectile/xray/muzzle
+	tracer_type = /obj/effect/projectile/xray/tracer
+	impact_type = /obj/effect/projectile/xray/impact
 
 	damage = 0
 	nodamage = TRUE

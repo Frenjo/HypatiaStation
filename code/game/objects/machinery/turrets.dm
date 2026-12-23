@@ -257,7 +257,6 @@
 	else
 		A = new /obj/projectile/energy/electrode(loc)
 		use_power(200)
-	A.become_beam()
 	A.launch(target, src)
 
 

@@ -100,6 +100,30 @@
 /obj/item/gun/energy/proc/get_shot_cost()
 	return fires_beam() ? charge_cost * 2 : charge_cost
 
+// Returns how many more times we can fire, including the shot that's already loaded.
+// This is null for guns that don't run out or shouldn't give themselves away.
+/obj/item/gun/energy/proc/get_shots_left()
+	projectile_from_setting()
+	if(isnull(projectile_type))
+		return null
+
+	var/obj/item/cell/shot_cell = get_shot_cell()
+	if(istype(shot_cell, /obj/item/cell/infinite))
+		return null
+
+	var/power_left = shot_cell?.charge
+	if(isnotnull(in_chamber))
+		power_left += chambered_cost // We get this back if our settings are changed.
+	return floor(power_left / get_shot_cost())
+
+/obj/item/gun/energy/get_examine_text(mob/user)
+	. = ..()
+	if(has_firemodes)
+		. += SPAN_INFO("Its firing mode is set to <em>[gun_mode]</em>.")
+	var/shots_left = get_shots_left()
+	if(isnotnull(shots_left))
+		. += SPAN_INFO("It has <em>[shots_left]</em> shot\s remaining.")
+
 /obj/item/gun/energy/load_into_chamber()
 	projectile_from_setting()
 	if(isnull(projectile_type))

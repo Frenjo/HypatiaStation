@@ -76,6 +76,9 @@
 
 	w_class = WEIGHT_CLASS_TINY
 
+/obj/item/gun/energy/meteorgun/pen/get_shots_left()
+	return null
+
 /obj/item/gun/energy/mindflayer
 	name = "mind flayer"
 	desc = "A prototype weapon recovered from the ruins of Research-Station Epsilon."

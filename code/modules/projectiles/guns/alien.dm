@@ -149,6 +149,9 @@
 		to_chat(user, SPAN_WARNING("\The [src] is far too large for you to pick up."))
 		return
 
+/obj/item/gun/energy/noisecannon/get_shots_left()
+	return null
+
 /obj/item/gun/energy/noisecannon/load_into_chamber() //Does not have ammo.
 	projectile_from_setting()
 	in_chamber = new projectile_type(src)

@@ -221,7 +221,6 @@
 /mob/living/LaserEyes(atom/A)
 	next_move = world.time + 6
 	var/obj/projectile/energy/beam/LE = new /obj/projectile/energy/beam(loc)
-	LE.become_beam()
 	LE.icon = 'icons/effects/genetics.dmi'
 	LE.icon_state = "eyelasers"
 	playsound(loc, 'sound/weapons/gun/taser2.ogg', 75, 1)
