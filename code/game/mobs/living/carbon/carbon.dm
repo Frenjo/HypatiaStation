@@ -316,13 +316,15 @@
 	onclose(user, "mob[name]")
 
 // Wanders around and does the odd emote if there's nobody controlling us.
+// The emotes are a list of /decl/emote typepaths.
 /mob/living/carbon/proc/idle_about(wander_chance, list/idle_emotes)
 	if(isnotnull(client) || stat != CONSCIOUS)
 		return
 	if(prob(wander_chance) && canmove && isturf(loc) && isnull(pulledby)) // We won't move if we're being pulled.
 		step(src, pick(GLOBL.cardinal))
 	if(length(idle_emotes) && prob(1))
-		emote(pick(idle_emotes))
+		var/decl/emote/idle_emote = GET_DECL_INSTANCE(pick(idle_emotes))
+		idle_emote.do_emote(src)
 
 // Returns the typepath of the species whose viruses we can catch, which is our greater form's if we're a lesser form.
 /mob/living/carbon/proc/get_virus_species()

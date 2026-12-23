@@ -380,8 +380,8 @@
 	name = "human"
 	var/mob/living/carbon/human/target = null
 
-/obj/effect/equip_e/monkey
-	name = "monkey"
+/obj/effect/equip_e/primitive
+	name = "primitive"
 	var/mob/living/carbon/primitive/target = null
 
 /obj/effect/equip_e/process()

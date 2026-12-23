@@ -128,7 +128,7 @@
 
 	// What it does when nobody's controlling it.
 	var/wander_chance = 0	// The percentage chance of it wandering a step each time it processes.
-	var/list/idle_emotes	// The emotes that it sometimes does.
+	var/list/idle_emotes	// The typepaths of the emotes that it sometimes does.
 	var/is_playful = FALSE	// Whether it plays with loose items and takes anything that it's handed.
 
 // Handles creation of mob organs.

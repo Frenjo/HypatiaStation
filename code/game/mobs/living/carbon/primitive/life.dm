@@ -13,8 +13,6 @@
 	. = ..()
 
 	if(stat != DEAD)
-		handle_breathing()
-
 		//Updates the number of stored chemicals for powers
 		handle_changeling()
 
@@ -44,12 +42,12 @@
 	for(var/obj/item/grab/G in src)
 		G.process()
 
-	idle_about(33, list("scratch", "jump", "roll", "tail"))
+	handle_idle()
 	updatehealth()
 
-// Not everything breathes, so this does nothing by default.
-/mob/living/carbon/primitive/proc/handle_breathing()
-	return
+// Called each time we process, for whatever we do when there's nobody controlling us.
+/mob/living/carbon/primitive/proc/handle_idle()
+	idle_about(33, idle_emotes)
 
 /mob/living/carbon/primitive/handle_mutations_and_radiation()
 	if(getFireLoss())
@@ -369,12 +367,6 @@
 				reset_view(null)
 
 	return TRUE
-
-/mob/living/carbon/primitive/proc/handle_random_events()
-	if(prob(1) && prob(2))
-		spawn(0)
-			emote("scratch")
-			return
 
 /mob/living/carbon/primitive/proc/handle_changeling()
 	if(mind && mind.changeling)

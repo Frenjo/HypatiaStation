@@ -1,4 +1,4 @@
-/obj/effect/equip_e/monkey/process()
+/obj/effect/equip_e/primitive/process()
 	if (item)
 		item.add_fingerprint(source)
 	if (!( item ))
@@ -63,7 +63,7 @@
 	spawn(30)
 		done()
 
-/obj/effect/equip_e/monkey/done()
+/obj/effect/equip_e/primitive/done()
 	if(!source || !target)						return
 	if(source.loc != s_loc)						return
 	if(target.loc != t_loc)						return

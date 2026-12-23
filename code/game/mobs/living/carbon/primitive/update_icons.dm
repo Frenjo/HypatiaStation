@@ -1,4 +1,4 @@
-//Monkey Overlays Indexes////////
+//Primitive Overlays Indexes/////
 #define M_MASK_LAYER			1
 #define M_BACK_LAYER			2
 #define M_HANDCUFF_LAYER		3
@@ -122,7 +122,7 @@
 	if(update_icons)
 		update_icons()
 
-//Monkey Overlays Indexes////////
+//Primitive Overlays Indexes/////
 #undef M_MASK_LAYER
 #undef M_BACK_LAYER
 #undef M_HANDCUFF_LAYER

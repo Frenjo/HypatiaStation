@@ -1,7 +1,7 @@
 /*
  * Primitives
  *
- * Small creatures which are the lesser form of a species, such as monkeys and diona nymphs.
+ * Small creatures which are the lesser form of a species but aren't one themselves, such as diona nymphs.
  * This holds everything that they share and shouldn't be spawned itself.
  */
 /mob/living/carbon/primitive
@@ -22,11 +22,13 @@
 	var/list/uni_append = list(0x12C, 0x4E2)	// Same as above for DNA2.
 	var/update_muts = 1							// Monkey gene must be set at start.
 	var/alien = 0								//Used for reagent metabolism.
+	// The typepaths of the emotes that it sometimes does when nobody's controlling it.
+	var/list/idle_emotes = list(/decl/emote/scratch, /decl/emote/jump, /decl/emote/roll, /decl/emote/tail)
 
 /mob/living/carbon/primitive/New()
 	create_reagents(1000)
 
-	if(name == initial(name)) //To stop Pun-Pun becoming generic.
+	if(name == initial(name)) // Anything with its own name keeps it.
 		name = "[name] ([rand(1, 1000)])"
 		real_name = name
 
@@ -43,7 +45,7 @@
 		//dna.SetSE(list(0x433,0x591,0x567,0x561,0x31E,0x137,0x633,0x34D,0x1C3,0x690,0x120,0x321,0x64D,0x4FE,0x4CD,0x615,0x44B,0x6C0,0x3F2,0x51B,0x6C6,0x0A4,0x282,0x1D2,0x6BA,0x3B0,0xFD6))
 		dna.unique_enzymes = md5(name)
 
-		// We're a monkey
+		// We're a lesser form.
 		dna.SetSEState(GLOBL.dna_data.monkey_block, 1)
 		dna.SetSEValueRange(GLOBL.dna_data.monkey_block, 0xDAC, 0xFFF)
 		// Fix gender
@@ -93,7 +95,7 @@
 /mob/living/carbon/primitive/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("item"))
-		var/obj/effect/equip_e/monkey/O = new /obj/effect/equip_e/monkey()
+		var/obj/effect/equip_e/primitive/O = new /obj/effect/equip_e/primitive()
 		O.source = user
 		O.target = src
 		O.item = user.get_active_hand()

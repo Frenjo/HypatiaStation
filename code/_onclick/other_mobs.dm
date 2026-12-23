@@ -62,7 +62,7 @@
 	return
 
 /*
-	Monkeys
+	Primitives
 */
 /mob/living/carbon/primitive/UnarmedAttack(atom/A)
 	A.attack_paw(src)

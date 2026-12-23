@@ -66,7 +66,7 @@
 		return
 	else
 		if(!C.handcuffed)
-			var/obj/effect/equip_e/monkey/O = new /obj/effect/equip_e/monkey()
+			var/obj/effect/equip_e/primitive/O = new /obj/effect/equip_e/primitive()
 			O.source = user
 			O.target = C
 			O.item = user.get_active_hand()

@@ -58,7 +58,7 @@
 	inherent_verbs = list(/mob/living/proc/ventcrawl)
 
 	wander_chance = 33
-	idle_emotes = list("scratch", "jump", "roll", "tail")
+	idle_emotes = list(/decl/emote/scratch, /decl/emote/jump, /decl/emote/roll, /decl/emote/tail)
 	is_playful = TRUE
 
 /decl/species/monkey/farwa
