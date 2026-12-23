@@ -104,13 +104,23 @@
 			stat(null, "You can [isslimeadult(src) ? "reproduce" : "evolve"]!")
 		stat(null,"Power Level: [powerlevel]")
 
+// Other animals only change their health directly, but ours is worked out from our damage in updatehealth().
+/mob/living/simple/slime/adjustBruteLoss(amount)
+	if(has_trait(/decl/trait/godmode))
+		return FALSE
+	bruteloss = clamp(bruteloss + amount, 0, maxHealth * 2)
+	updatehealth()
+
 /mob/living/simple/slime/adjustFireLoss(amount)
 	..(-abs(amount)) // Heals them
 	return
 
 /mob/living/simple/slime/bullet_act(obj/projectile/Proj)
 	attacked += 10
-	..(Proj)
+	// Other animals take everything as brute damage, but burns don't hurt us.
+	if(!Proj.nodamage)
+		apply_damage(Proj.damage, Proj.damage_type)
+	Proj.on_hit(src, 0)
 	return 0
 
 
@@ -220,6 +230,9 @@
 
 	..()
 
+	if(M.a_intent == INTENT_HELP)
+		visible_message(SPAN_INFO("[M] [response_help] [src]."))
+		return
 	if(istype(wear_mask, /obj/item/clothing/mask/muzzle))
 		return
 	if(health > 0)
@@ -234,8 +247,6 @@
 	if(!global.PCticker)
 		to_chat(M, "You cannot attack people before the game has started.")
 		return
-
-	..()
 
 	if(Victim)
 		if(Victim == M)
@@ -309,6 +320,10 @@
 					return
 
 	switch(M.a_intent)
+		if(INTENT_HELP)
+			if(health > 0)
+				visible_message(SPAN_INFO("[M] [response_help] [src]."))
+
 		if(INTENT_GRAB)
 			if(M == src)
 				return
@@ -476,6 +491,7 @@
 	icon_living = "grey baby slime"
 	health = 100
 	maxHealth = 100
+	tame = TRUE
 
 /mob/living/simple/slime/adult
 	name = "adult slime"
@@ -494,12 +510,13 @@
 	icon_living = "grey adult slime"
 	health = 200
 	maxHealth = 200
+	tame = TRUE
 
 /mob/living/simple/slime/adult/pet/New()
 	. = ..()
 	add_overlay("aslime-:33")
 
-/mob/living/simple/slime/adult/pet/Die()
+/mob/living/simple/slime/adult/pet/split()
 	var/mob/living/simple/slime/pet/S1 = new /mob/living/simple/slime/pet(loc)
 	S1.icon_state = "[colour] baby slime"
 	S1.icon_living = "[colour] baby slime"
@@ -511,7 +528,6 @@
 	S2.icon_living = "[colour] baby slime"
 	S2.icon_dead = "[colour] baby slime dead"
 	S2.colour = "[colour]"
-	qdel(src)
 
 /mob/living/simple/slime/attacked_by(obj/item/I, mob/living/user, def_zone)
 	var/power = I.force
@@ -586,4 +602,10 @@
 								step_away(src, user)
 						canmove = TRUE
 
-	return ..()
+	if(power <= 0)
+		return ..()
+
+	// Other animals take everything as brute damage, but burns don't hurt us.
+	apply_damage(power, I.damtype)
+	visible_message(SPAN_DANGER("[src] has been attacked with \the [I] by [user]."))
+	return TRUE

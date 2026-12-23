@@ -123,44 +123,44 @@
 				custom_emote(EMOTE_AUDIBLE, pick(emote_hear))
 
 	// Atmos.
+	var/datum/gas_mixture/environment = loc?.return_air()
+	if(isnotnull(environment))
+		handle_environment(environment)
+	return TRUE
+
+/mob/living/simple/handle_environment(datum/gas_mixture/environment)
 	var/atmos_suitable = TRUE
 
-	var/atom/A = src.loc
-	if(isturf(A))
-		var/turf/T = A
+	if(isturf(loc))
+		if(abs(environment.temperature - bodytemperature) > 40)
+			var/diff = environment.temperature - bodytemperature
+			diff = diff / 5
+			bodytemperature += diff
 
-		var/datum/gas_mixture/environment = T.return_air()
-
-		if(isnotnull(environment))
-			if(abs(environment.temperature - bodytemperature) > 40)
-				var/diff = environment.temperature - bodytemperature
-				diff = diff / 5
-				bodytemperature += diff
-
-			if(min_oxy)
-				if(environment.gas[/decl/xgm_gas/oxygen] < min_oxy)
-					atmos_suitable = FALSE
-			if(max_oxy)
-				if(environment.gas[/decl/xgm_gas/oxygen] > max_oxy)
-					atmos_suitable = FALSE
-			if(min_tox)
-				if(environment.gas[/decl/xgm_gas/plasma] < min_tox)
-					atmos_suitable = FALSE
-			if(max_tox)
-				if(environment.gas[/decl/xgm_gas/plasma] > max_tox)
-					atmos_suitable = FALSE
-			if(min_n2)
-				if(environment.gas[/decl/xgm_gas/nitrogen] < min_n2)
-					atmos_suitable = FALSE
-			if(max_n2)
-				if(environment.gas[/decl/xgm_gas/nitrogen] > max_n2)
-					atmos_suitable = FALSE
-			if(min_co2)
-				if(environment.gas[/decl/xgm_gas/carbon_dioxide] < min_co2)
-					atmos_suitable = FALSE
-			if(max_co2)
-				if(environment.gas[/decl/xgm_gas/carbon_dioxide] > max_co2)
-					atmos_suitable = FALSE
+		if(min_oxy)
+			if(environment.gas[/decl/xgm_gas/oxygen] < min_oxy)
+				atmos_suitable = FALSE
+		if(max_oxy)
+			if(environment.gas[/decl/xgm_gas/oxygen] > max_oxy)
+				atmos_suitable = FALSE
+		if(min_tox)
+			if(environment.gas[/decl/xgm_gas/plasma] < min_tox)
+				atmos_suitable = FALSE
+		if(max_tox)
+			if(environment.gas[/decl/xgm_gas/plasma] > max_tox)
+				atmos_suitable = FALSE
+		if(min_n2)
+			if(environment.gas[/decl/xgm_gas/nitrogen] < min_n2)
+				atmos_suitable = FALSE
+		if(max_n2)
+			if(environment.gas[/decl/xgm_gas/nitrogen] > max_n2)
+				atmos_suitable = FALSE
+		if(min_co2)
+			if(environment.gas[/decl/xgm_gas/carbon_dioxide] < min_co2)
+				atmos_suitable = FALSE
+		if(max_co2)
+			if(environment.gas[/decl/xgm_gas/carbon_dioxide] > max_co2)
+				atmos_suitable = FALSE
 
 	//Atmos effect
 	if(bodytemperature < minbodytemp)
@@ -170,7 +170,6 @@
 
 	if(!atmos_suitable)
 		adjustBruteLoss(unsuitable_atoms_damage)
-	return TRUE
 
 /mob/living/simple/gib()
 	if(meat_amount && meat_type)
