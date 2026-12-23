@@ -57,19 +57,15 @@
 /obj/machinery/hivebot/radar/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)
 	. = ..()
 	.["radar"] = TRUE
-	.["online"] = can_scan()
+	.["online"] = is_reachable()
 	.["viewed"] = mainframe.get_camera_radar() == src
 
 /*
  * Detecting
  */
-// Returns TRUE if we're working and our mainframe can reach us.
-/obj/machinery/hivebot/radar/proc/can_scan()
-	return is_working() && hivebot_hive?.is_in_range(src)
-
 /obj/machinery/hivebot/radar/proc/scan()
 	contacts.Cut()
-	var/is_online = can_scan()
+	var/is_online = is_reachable()
 	if(is_online)
 		for(var/mob/living/target in GLOBL.living_mob_list)
 			if(can_detect(target) && !is_small_animal(target) && target.get_trinary_hive() != hivebot_hive)
@@ -81,7 +77,8 @@
 	warn_of_contacts()
 	var/mob/living/silicon/hivebot_mainframe/mainframe = hivebot_hive?.mainframe
 	if(is_online == was_online)
-		mainframe?.update_radar_view()
+		if(mainframe?.anchored_radar == src)
+			mainframe.update_radar_view()
 		return
 	was_online = is_online
 	mainframe?.check_viewed_thing() // Its camera might need to come here, or go back.
@@ -141,7 +138,7 @@
 	var/distance = get_dist(src, place)
 	if(distance > RADAR_VIEW_RANGE)
 		var/scale = RADAR_VIEW_RANGE / distance
-		place = locate(x + round((place.x - x) * scale, 1), y + round((place.y - y) * scale, 1), z)
+		place = get_offset_target_turf(src, round((place.x - x) * scale, 1), round((place.y - y) * scale, 1))
 	var/image/blip = image('icons/mob/silicon/hivebot.dmi', place, "radar_blip")
 	blip.plane = UNLIT_EFFECTS_PLANE
 	if(distance > RADAR_VIEW_RANGE)
@@ -163,23 +160,14 @@
 /mob/living/silicon/hivebot_mainframe/proc/select_radar()
 	var/list/obj/machinery/hivebot/radars = hivebot_hive.get_online_structures(/obj/machinery/hivebot/radar)
 	var/obj/machinery/hivebot/radar/radar = hivebot_hive.ask_for_structure(src, radars, "Which radar do you want to jump to?")
-	if(radar?.can_scan())
+	if(radar?.is_reachable())
 		anchor_to_radar(radar)
 
 // Returns the radar that our camera's at, or null if it isn't at one.
 /mob/living/silicon/hivebot_mainframe/proc/get_camera_radar()
 	RETURN_TYPE(/obj/machinery/hivebot/radar)
 
-	return anchored_radar?.can_scan() ? anchored_radar : null
-
-// Returns a radar that's working and that our mainframe can reach, or null if there isn't one.
-/datum/hivebot_hive/proc/get_online_radar()
-	RETURN_TYPE(/obj/machinery/hivebot/radar)
-
-	for(var/obj/machinery/hivebot/radar/radar in structures)
-		if(radar.can_scan())
-			return radar
-	return null
+	return anchored_radar?.is_reachable() ? anchored_radar : null
 
 // Lets us see through walls while our camera's at our radar, and moves its blips.
 /mob/living/silicon/hivebot_mainframe/proc/update_radar_view()
@@ -215,7 +203,7 @@
 
 /datum/action/jump_to_radar/get_problem()
 	var/mob/living/silicon/hivebot_mainframe/mainframe = owner
-	return isnull(mainframe.hivebot_hive?.get_online_radar()) ? "You don't have a working radar." : null
+	return length(mainframe.hivebot_hive?.get_online_structures(/obj/machinery/hivebot/radar)) ? null : "You don't have a working radar."
 
 /datum/action/jump_to_radar/trigger()
 	. = ..()

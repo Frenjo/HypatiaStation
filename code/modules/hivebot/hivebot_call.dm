@@ -185,20 +185,15 @@
 
 	switch(hivebot_hive.call_state)
 		if(HIVEBOT_CALL_RUNNING)
-			var/call_minutes = hivebot_hive.get_call_time() / (1 MINUTE)
 			.["title"] = "Calling Home"
 			.["text"] = hivebot_hive.is_call_paused ? (hivebot_hive.get_needed_arrays() > 1 ? "The arrays aren't working." : "The array isn't working.") : "The whole station knows about the signal."
-			.["percent"] = hivebot_hive.call_progress * 100
-			.["bar_class"] = hivebot_hive.is_call_paused ? "average" : "good"
-			.["bar_text"] = hivebot_hive.is_call_paused ? "Paused, losing progress" : "[round(hivebot_hive.call_progress * call_minutes, 0.1)] of [get_minutes_text(call_minutes)]"
+			add_timed_bar_ui_data(., hivebot_hive.call_progress, hivebot_hive.get_call_time(), hivebot_hive.is_call_paused)
 		if(HIVEBOT_CALL_SILENCE)
 			.["title"] = "Waiting for an Answer"
 			.["text"] = "Your call has been sent. Somebody must have heard it."
 		if(HIVEBOT_CALL_UNANSWERED, HIVEBOT_CALL_ECHOED)
-			.["can_choose"] = hivebot_hive.can_choose_purpose()
-			if(.["can_choose"])
+			if(hivebot_hive.can_choose_purpose())
 				.["title"] = hivebot_hive.call_state == HIVEBOT_CALL_ECHOED ? "Only an Echo" : "Nobody Answered"
-				.["text"] = HIVEBOT_NO_ORDERS_TEXT
 			else
 				.["title"] = hivebot_hive.purpose.name
 				.["text"] = hivebot_hive.purpose.goal || hivebot_hive.purpose.law

@@ -44,7 +44,7 @@
 
 /obj/machinery/hivebot/silo/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)
 	. = ..()
-	.["silo"] = TRUE
+	.["holds_materials"] = TRUE
 
 /obj/machinery/hivebot/silo/get_part_effect(part_type, rating)
 	switch(part_type)

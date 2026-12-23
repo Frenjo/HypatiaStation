@@ -66,11 +66,18 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 					<div class="fabMuted">{{:label}}</div>
 					{{:~displayBar(percent, 0, 100, bar_class, text)}}
 				{{/for}}
-				<div class="exoRow"><div class="exoLabel fabMuted">Location</div><div class="exoValue">{{:structure.place}}</div></div>
+				{{if structure.place}}<div class="exoRow"><div class="exoLabel fabMuted">Location</div><div class="exoValue">{{:structure.place}}</div></div>{{/if}}
 				{{if structure.power}}<div class="exoRow"><div class="exoLabel fabMuted">Using</div><div class="exoValue">{{:structure.power}}</div></div>{{/if}}
 				{{if structure.linked_to}}<div class="exoRow"><div class="exoLabel fabMuted">Linked To</div><div class="exoValue">{{:structure.linked_to}}</div></div>{{/if}}
 				<div class="hivebotCommands">
-					{{if structure.radar}}
+					{{if mainframe}}
+						{{:~link('Take Control', 'play', {'select_shell' : 1}, mainframe.can_control ? null : 'disabled')}}
+						{{if at_radar}}
+							{{:~link('Return', 'home', {'leave_radar' : 1}, null, 'selected')}}
+						{{else}}
+							{{:~link('Jump to Radar', 'video', {'select_radar' : 1}, mainframe.has_radar ? null : 'disabled')}}
+						{{/if}}
+					{{else structure.radar}}
 						{{if structure.viewed}}
 							{{:~link('Return', 'home', {'leave_radar' : 1}, null, 'selected')}}
 						{{else}}
@@ -111,7 +118,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 						</div>
 					{{/for}}
 				{{/if}}
-				{{if structure.silo}}
+				{{if structure.holds_materials}}
 					<div class="exoHead"><h3>Materials</h3><span class="fabMuted">Holds {{:capacity}} of each</span></div>
 					{{for materials}}
 						<div class="hivebotMaterial">
@@ -122,31 +129,6 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 				{{/if}}
 				{{if structure.parts.length}}<h3>Parts</h3>{{/if}}
 				{{for structure.parts}}<div class="hivebotPart">{{:name}}<div class="fabMuted">{{:effect}}</div></div>{{/for}}
-			{{else}}
-				<div class="exoView" style="{{:mainframe.icon}}"></div>
-				<h2>Mainframe</h2>
-				<div class="fabDesc">This is us. If it's destroyed, we have to move to a hivebot, and can't come back.</div>
-				<div class="hivebotStatus">Awake</div>
-				<div style="clear: both"></div>
-				{{for mainframe.bars}}
-					<div class="fabMuted">{{:label}}</div>
-					{{:~displayBar(percent, 0, 100, bar_class, text)}}
-				{{/for}}
-				<div class="hivebotCommands">
-					{{:~link('Take Control', 'play', {'select_shell' : 1}, mainframe.can_control ? null : 'disabled')}}
-					{{if at_radar}}
-						{{:~link('Return', 'home', {'leave_radar' : 1}, null, 'selected')}}
-					{{else}}
-						{{:~link('Jump to Radar', 'video', {'select_radar' : 1}, mainframe.has_radar ? null : 'disabled')}}
-					{{/if}}
-				</div>
-				<div class="exoHead"><h3>Materials</h3><span class="fabMuted">Holds {{:capacity}} of each</span></div>
-				{{for materials}}
-					<div class="hivebotMaterial">
-						<div class="hivebotSheet" style="{{:icon}}"></div><div class="exoValue {{:sheets ? '' : 'fabMuted'}}">{{:name}}</div><b>{{:sheets}}</b>
-						{{:~link('Drop 5', null, {'drop' : id, 'amount' : 5}, sheets ? null : 'disabled')}}{{:~link('All', null, {'drop' : id}, sheets ? null : 'disabled')}}
-					</div>
-				{{/for}}
 			{{/if}}
 		</div>
 	</div>

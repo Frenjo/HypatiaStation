@@ -180,7 +180,6 @@
 /datum/hivebot_hive
 	var/decl/hivebot_purpose/purpose = null
 	var/goal_progress = 0
-	var/has_reached_goal = FALSE // Whether our player's been told, as some goals can be lost again.
 	var/obj/item/gps/hivebot/gps = null // Settle's.
 	var/list/read_records = list() // Find out why's.
 
@@ -198,7 +197,6 @@
 	var/old_law = purpose?.law || HIVEBOT_CONTACT_LAW
 	purpose = new_purpose
 	goal_progress = 0
-	has_reached_goal = FALSE
 	var/datum/ai_laws/laws = mainframe.laws
 	var/index = laws.inherent.Find(old_law)
 	if(index)
@@ -210,17 +208,11 @@
 	mainframe.get_active_body().show_laws()
 	return TRUE
 
+// Tells our player if this reaches our purpose's goal.
 /datum/hivebot_hive/proc/add_goal_progress(amount)
-	set_goal_progress(goal_progress + amount)
-
-/datum/hivebot_hive/proc/set_goal_progress(amount)
-	if(!purpose.goal_amount)
-		return
-	goal_progress = amount
-	if(has_reached_goal || goal_progress < purpose.goal_amount)
-		return
-	has_reached_goal = TRUE
-	if(isnotnull(purpose.done_text))
+	var/had_reached_goal = goal_progress >= purpose.goal_amount
+	goal_progress += amount
+	if(!had_reached_goal && goal_progress >= purpose.goal_amount && isnotnull(purpose.done_text))
 		tell_player("<b>[purpose.done_text]</b>")
 
 /*

@@ -24,6 +24,8 @@
 		/decl/hivebot_blueprint/transmitter
 	)
 
+	var/list/datum/component/material_container/material_containers = null // Where our materials are, which is only worked out once for each update.
+
 /datum/hud/hivebot_mainframe/setup(ui_style, ui_colour, ui_alpha)
 	var/offset = -length(build_bar) * BUILD_BUTTON_SPACING / 2 + 1
 	for(var/blueprint_type in build_bar)
@@ -35,6 +37,14 @@
 		add_updating_screen(new /atom/movable/screen/hivebot_material(null, material_type), UI_HIVEBOT_MATERIAL(offset))
 		offset += MATERIAL_SPACING
 	. = ..()
+
+/datum/hud/hivebot_mainframe/update_elements()
+	if(isnull(owner.client)) // Our player's controlling a hivebot or has left, and they get a new screen when they come back.
+		return
+	var/mob/living/silicon/hivebot_mainframe/mainframe = owner
+	material_containers = mainframe.hivebot_hive?.get_material_containers()
+	. = ..()
+	material_containers = null
 
 /datum/hud/hivebot_mainframe/proc/add_updating_screen(atom/movable/screen/screen, screen_loc)
 	screen.screen_loc = screen_loc
@@ -95,7 +105,8 @@
 		add_overlay(picture)
 		name = "[get_title_text(blueprint.structure_type::name)] ([is_recovered ? get_cost_text(blueprint.kit_cost) : "Not Recovered"])"
 
-	color = (!is_recovered || hivebot_hive.has_materials(blueprint.kit_cost)) ? null : "#80000080" // The same as action buttons.
+	var/datum/hud/hivebot_mainframe/hud = owner.hud_used
+	color = (!is_recovered || hivebot_hive.has_materials(blueprint.kit_cost, hud?.material_containers)) ? null : "#80000080" // The same as action buttons.
 	var/count = hivebot_hive.count_structures(blueprint.structure_type)
 	maptext = count ? "<span style='text-align: right; vertical-align: bottom; -dm-text-outline: 1px #000'>[count]</span>" : null
 
@@ -115,7 +126,6 @@
  * How many sheets of a material we have.
  */
 /atom/movable/screen/hivebot_material
-	icon = 'icons/obj/items/stacks/sheets.dmi'
 	mouse_opacity = FALSE
 
 	maptext_width = 32
@@ -134,7 +144,8 @@
 /atom/movable/screen/hivebot_material/update_status(mob/living/silicon/hivebot_mainframe/owner)
 	if(isnull(owner.hivebot_hive))
 		return
-	var/sheets = floor(owner.hivebot_hive.get_material_amount(material_type) / material_type::per_unit)
+	var/datum/hud/hivebot_mainframe/hud = owner.hud_used
+	var/sheets = floor(owner.hivebot_hive.get_material_amount(material_type, hud?.material_containers) / material_type::per_unit)
 	maptext = "<span style='vertical-align: middle; -dm-text-outline: 1px #000'>[sheets]</span>"
 
 #undef BUILD_BUTTON_SPACING

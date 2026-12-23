@@ -68,9 +68,7 @@
 		),
 		"capacity" = 0,
 		"materials" = list(),
-		"laws" = get_law_ui_data(),
 		"notice" = get_ui_notice(),
-		"call" = get_call_ui_data(),
 		"tab" = ui_tab,
 		"tabs" = get_tab_ui_data()
 	)
@@ -92,6 +90,8 @@
 		if("crew")
 			add_crew_ui_data(.)
 		if("orders")
+			.["laws"] = get_law_ui_data()
+			.["call"] = get_call_ui_data()
 			if(hivebot_hive.can_choose_purpose())
 				add_purpose_ui_data(.)
 
@@ -159,11 +159,19 @@
 		var/mob/living/simple/hostile/hivebot/summoned/hivebot = picked_thing
 		data["structure"] = hivebot.get_ui_data(src)
 	else
-		data["mainframe"] = alist(
+		data["structure"] = alist(
+			"name" = "Mainframe",
+			"desc" = "This is us. If it's destroyed, we have to move to a hivebot, and can't come back.",
 			"icon" = get_icon_css(icon, icon_state),
+			"status" = "Awake",
+			"problem" = FALSE,
 			"bars" = list(get_integrity_ui_bar()),
+			"parts" = list(),
+			"holds_materials" = TRUE
+		)
+		data["mainframe"] = alist( // For our buttons.
 			"can_control" = !!length(get_available_shells()),
-			"has_radar" = isnotnull(hivebot_hive.get_online_radar())
+			"has_radar" = !!length(hivebot_hive.get_online_structures(/obj/machinery/hivebot/radar))
 		)
 
 /mob/living/silicon/hivebot_mainframe/proc/get_tile_ui_data(atom/movable/thing, label, health_percent, charge_percent, has_problem)
@@ -348,6 +356,13 @@
 		"bar_class" = bar_class
 	)
 
+// Adds a bar for something that takes a while, and loses progress while it's paused. Its progress is from 0 to 1.
+/proc/add_timed_bar_ui_data(alist/data, progress, total_time, is_paused)
+	var/total_minutes = total_time / (1 MINUTE)
+	data["percent"] = progress * 100
+	data["bar_class"] = is_paused ? "average" : "good"
+	data["bar_text"] = is_paused ? "Paused, losing progress" : "[round(progress * total_minutes, 0.1)] of [get_minutes_text(total_minutes)]"
+
 /*
  * Hivebots
  */
@@ -519,7 +534,7 @@
 
 	else if(topic.has("jump_to_radar"))
 		var/obj/machinery/hivebot/radar/radar = locate(topic.get("jump_to_radar")) in hivebot_hive.structures
-		if(istype(radar) && radar.can_scan())
+		if(istype(radar) && radar.is_reachable())
 			anchor_to_radar(radar)
 
 	else if(topic.has("select_radar"))
@@ -602,6 +617,14 @@
 			var/dropped = hivebot_hive.drop_materials(material_type, sheets)
 			if(dropped)
 				to_chat(src, SPAN_INFO("You drop [dropped] [lowertext(material_type::name)]."))
+
+// Deselects something that isn't part of our hive any more.
+/mob/living/silicon/hivebot_mainframe/proc/forget_thing(atom/movable/thing)
+	if(picked_thing == thing)
+		picked_thing = null
+	if(thing in picked_summoned)
+		picked_summoned.Remove(thing)
+		update_picked_summoned()
 
 /*
  * Viewing

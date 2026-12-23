@@ -79,6 +79,10 @@
 		return FALSE
 	return power_node.has_power || cell?.charge >= 1
 
+// Returns TRUE if we're working and our mainframe can reach us.
+/obj/machinery/hivebot/proc/is_reachable()
+	return is_working() && hivebot_hive?.is_in_range(src)
+
 // Returns TRUE if somebody's close enough to use us by hand.
 /obj/machinery/hivebot/proc/can_operate_by_hand(mob/user)
 	return Adjacent(user) && !user.incapacitated()
@@ -123,7 +127,8 @@
 /*
  * Damage
  */
-/obj/machinery/hivebot/proc/take_damage(amount)
+/obj/machinery/hivebot/proc/take_damage(amount, mob/living/attacker = null)
+	hivebot_hive?.call_for_help(src, attacker)
 	if(amount <= 0 || GC_DESTROYED(src))
 		return
 	health -= amount
@@ -146,22 +151,19 @@
 
 /obj/machinery/hivebot/bullet_act(obj/projectile/bullet)
 	if(bullet.damage_type == BRUTE || bullet.damage_type == BURN)
-		hivebot_hive?.call_for_help(src, bullet.firer)
-		take_damage(bullet.damage)
+		take_damage(bullet.damage, bullet.firer)
 	. = ..()
 
 /obj/machinery/hivebot/attack_weapon(obj/item/W, mob/user)
 	. = ..()
 	if(. && (W.damtype == BRUTE || W.damtype == BURN))
-		hivebot_hive?.call_for_help(src, user)
-		take_damage(W.force)
+		take_damage(W.force, user)
 
 /obj/machinery/hivebot/attack_animal(mob/living/simple/user)
 	if(user.melee_damage_upper == 0)
 		return
 	visible_message(SPAN_DANGER("[user] [user.attacktext] \the [src]!"))
-	hivebot_hive?.call_for_help(src, user)
-	take_damage(rand(user.melee_damage_lower, user.melee_damage_upper))
+	take_damage(rand(user.melee_damage_lower, user.melee_damage_upper), user)
 
 /obj/machinery/hivebot/ex_act(severity)
 	switch(severity)

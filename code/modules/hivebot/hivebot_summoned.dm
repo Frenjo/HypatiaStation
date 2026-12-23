@@ -9,6 +9,7 @@
 #define SUMMONED_MEMORY_TIME (30 SECONDS) // How long they stay angry with somebody for.
 #define SUMMONED_PATH_LENGTH 120
 #define SUMMONED_PATH_COOLDOWN (30 SECONDS) // How long they wait before looking for another way after they couldn't find one.
+#define SUMMONED_DETOUR_COOLDOWN (10 SECONDS) // The same, but for a way around anybody who's standing on the usual one.
 
 /mob/living/simple/hostile/hivebot/summoned
 	desc = "A small, battered robot. It doesn't seem interested in you."
@@ -31,6 +32,7 @@
 	var/is_avoiding_mobs = FALSE // Whether we're looking for a way around anybody that's standing about.
 	var/is_stuck = FALSE // Whether we can't find a way to where we're going.
 	var/next_path_time = 0
+	var/next_detour_time = 0
 
 /mob/living/simple/hostile/hivebot/summoned/New(loc, datum/hivebot_hive/new_hive)
 	. = ..()
@@ -72,6 +74,7 @@
 	enemy = null
 	is_stuck = FALSE
 	next_path_time = 0
+	next_detour_time = 0
 	path.Cut()
 
 // Returns TRUE if we're able to do anything.
@@ -163,34 +166,20 @@
 	. = ..()
 	hivebot_hive?.call_for_help(src, attacker)
 
-// Full hivebots and mainframes get help in the same way.
-/mob/living/silicon/robot/hivebot/attacked_by(obj/item/I, mob/living/user, def_zone)
+// Full hivebots and mainframes get help in the same way. Nobody else has a hive to call.
+/mob/living/silicon/attacked_by(obj/item/I, mob/living/user, def_zone)
 	. = ..()
 	if(I.force)
-		hivebot_hive?.call_for_help(src, user)
+		get_hivebot_hive()?.call_for_help(src, user)
 
-/mob/living/silicon/robot/hivebot/bullet_act(obj/projectile/bullet, def_zone)
+/mob/living/silicon/bullet_act(obj/projectile/bullet, def_zone)
 	var/mob/firer = bullet.firer
 	. = ..()
-	hivebot_hive?.call_for_help(src, firer)
+	get_hivebot_hive()?.call_for_help(src, firer)
 
-/mob/living/silicon/robot/hivebot/take_animal_damage(mob/living/attacker, damage)
+/mob/living/silicon/take_animal_damage(mob/living/attacker, damage)
 	. = ..()
-	hivebot_hive?.call_for_help(src, attacker)
-
-/mob/living/silicon/hivebot_mainframe/attacked_by(obj/item/I, mob/living/user, def_zone)
-	. = ..()
-	if(I.force)
-		hivebot_hive?.call_for_help(src, user)
-
-/mob/living/silicon/hivebot_mainframe/bullet_act(obj/projectile/bullet, def_zone)
-	var/mob/firer = bullet.firer
-	. = ..()
-	hivebot_hive?.call_for_help(src, firer)
-
-/mob/living/silicon/hivebot_mainframe/take_animal_damage(mob/living/attacker, damage)
-	. = ..()
-	hivebot_hive?.call_for_help(src, attacker)
+	get_hivebot_hive()?.call_for_help(src, attacker)
 
 /*
  * Moving
@@ -227,9 +216,15 @@
 	var/list/turf/new_path = null
 	if(destination?.z == z)
 		new_path = find_path(destination, distance, max_length, FALSE)
-	for_no_type_check(var/turf/place, new_path)
-		if(is_blocked_by_mob(place)) // If there's no way around them then we go as far as we can, and wait for them to move.
-			new_path = find_path(destination, distance, max_length, TRUE) || new_path
+	if(world.time >= next_detour_time)
+		for_no_type_check(var/turf/place, new_path)
+			if(!is_blocked_by_mob(place))
+				continue
+			var/list/turf/detour = find_path(destination, distance, max_length, TRUE)
+			if(isnull(detour)) // There's no way around them, so we go as far as we can and wait for them to move.
+				next_detour_time = world.time + SUMMONED_DETOUR_COOLDOWN
+			else
+				new_path = detour
 			break
 	is_stuck = isnull(new_path)
 	if(is_stuck)
@@ -313,13 +308,7 @@
 /datum/hivebot_hive/proc/remove_summoned(mob/living/simple/hostile/hivebot/summoned/hivebot)
 	summoned.Remove(hivebot)
 	hivebot.hivebot_hive = null
-	if(isnull(mainframe))
-		return
-	if(mainframe.picked_thing == hivebot)
-		mainframe.picked_thing = null
-	if(hivebot in mainframe.picked_summoned)
-		mainframe.picked_summoned.Remove(hivebot)
-		mainframe.update_picked_summoned()
+	mainframe?.forget_thing(hivebot)
 
 /*
  * Our page in the mainframe's window, which looks the same as a structure's. See mainframe_ui.dm.
@@ -361,4 +350,5 @@
 #undef SUMMONED_CHASE_RANGE
 #undef SUMMONED_MEMORY_TIME
 #undef SUMMONED_PATH_LENGTH
+#undef SUMMONED_DETOUR_COOLDOWN
 #undef SUMMONED_PATH_COOLDOWN

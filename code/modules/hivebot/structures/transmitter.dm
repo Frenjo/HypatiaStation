@@ -42,7 +42,8 @@
 	update_demand()
 
 /obj/machinery/hivebot/transmitter/process()
-	hivebot_hive?.update_transmitters()
+	if(hivebot_hive?.get_structure(/obj/machinery/hivebot/transmitter) == src) // This updates all of them at once.
+		hivebot_hive.update_transmitters()
 	..()
 	if(is_transmitting() && world.time >= next_sound)
 		next_sound = world.time + TRANSMITTER_SOUND_INTERVAL
@@ -96,16 +97,12 @@
 
 // Works out which of our transmitters can reach each other. They all change together, as a link has to go both ways.
 /datum/hivebot_hive/proc/update_transmitters()
-	var/list/obj/machinery/hivebot/transmitter/transmitters = list()
-	for(var/obj/machinery/hivebot/transmitter/transmitter in structures)
-		transmitters.Add(transmitter)
-
 	var/list/obj/machinery/hivebot/transmitter/changed = list()
 	var/list/gained_names = list()
 	var/list/lost_names = list()
-	for_no_type_check(var/obj/machinery/hivebot/transmitter/transmitter, transmitters)
+	for(var/obj/machinery/hivebot/transmitter/transmitter in structures)
 		var/list/obj/machinery/hivebot/transmitter/new_partners = list()
-		for_no_type_check(var/obj/machinery/hivebot/transmitter/other, transmitters)
+		for(var/obj/machinery/hivebot/transmitter/other in structures)
 			if(other != transmitter && transmitter.can_link_to(other))
 				new_partners.Add(other)
 		if(!length(new_partners ^ transmitter.partners))

@@ -21,6 +21,7 @@
 	var/name
 	var/stage
 	var/target_type // What has to be surveyed.
+	var/needs_power = TRUE // Whether it has to be powered.
 	var/description // Why we're interested in it.
 	var/done_text // What our player is told afterwards.
 
@@ -36,7 +37,7 @@
 // Returns TRUE if one of our targets is working well enough to be surveyed.
 /decl/hivebot_survey/proc/is_responding(atom/movable/thing)
 	var/obj/machinery/machine = thing
-	return !(machine.stat & NOPOWER)
+	return !needs_power || !(machine.stat & NOPOWER)
 
 /decl/hivebot_survey/proc/find_target()
 	RETURN_TYPE(/atom/movable)
@@ -220,19 +221,25 @@
 /decl/hivebot_survey/potential_mainframe/proc/get_uploadable_ai()
 	RETURN_TYPE(/mob/living/silicon/ai)
 
-	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
-		if(can_survey_ai(ai) && !ai.control_disabled && ai.see_in_dark)
+	for_no_type_check(var/mob/living/silicon/ai/ai, active_ais())
+		if(can_survey_ai(ai) && ai.see_in_dark)
 			return ai
 	return null
+
+// Returns the AI that we've surveyed, whichever way we reached it.
+/decl/hivebot_survey/potential_mainframe/proc/get_surveyed_ai(atom/movable/thing)
+	RETURN_TYPE(/mob/living/silicon/ai)
+
+	return isAI(thing) ? thing : get_uploadable_ai()
 
 /decl/hivebot_survey/potential_mainframe/proc/can_join(mob/living/silicon/ai/ai)
 	return !ai.get_active_body().mind.has_special_role()
 
 /decl/hivebot_survey/potential_mainframe/get_done_text(atom/movable/thing)
-	return can_join(isAI(thing) ? thing : get_uploadable_ai()) ? ..() : "It already belongs to something else. It wouldn't let you in."
+	return can_join(get_surveyed_ai(thing)) ? ..() : "It already belongs to something else. It wouldn't let you in."
 
 /decl/hivebot_survey/potential_mainframe/on_finished(atom/movable/thing, datum/hivebot_hive/hivebot_hive)
-	var/mob/living/silicon/ai/ai = isAI(thing) ? thing : get_uploadable_ai()
+	var/mob/living/silicon/ai/ai = get_surveyed_ai(thing)
 	if(can_join(ai))
 		ai.join_hive(hivebot_hive)
 	else
@@ -248,14 +255,12 @@
 	name = "Investigate Energy Source"
 	stage = SURVEY_STAGE_BLAST
 	target_type = /obj/machinery/power/supermatter
+	needs_power = FALSE
 	description = "It burns without any fuel, and it's never gone out. You'd never have to dig again."
 	done_text = "It's shining so brightly now. It must have liked being looked at."
 
 /decl/hivebot_survey/energy_source/is_target(atom/movable/thing)
 	return ..() && isturf(thing.loc) && !isspace(thing.loc)
-
-/decl/hivebot_survey/energy_source/is_responding(atom/movable/thing)
-	return TRUE // It doesn't need any power.
 
 /decl/hivebot_survey/energy_source/on_finished(obj/machinery/power/supermatter/thing)
 	thing.is_overloading = TRUE
@@ -270,6 +275,7 @@
 	name = "Investigate Radioactive Material"
 	stage = SURVEY_STAGE_BLAST
 	target_type = /obj/machinery/nuclearbomb
+	needs_power = FALSE
 	description = "There's more refined uranium in here than you've ever dug up. They've buried it again, for some reason."
 	done_text = "It's warm now. It must have been asleep."
 
@@ -279,9 +285,6 @@
 		return FALSE
 	var/obj/machinery/nuclearbomb/bomb = thing
 	return !bomb.timing && !bomb.meltdown_time
-
-/decl/hivebot_survey/radioactive_material/is_responding(atom/movable/thing)
-	return TRUE // It doesn't need any power.
 
 /decl/hivebot_survey/radioactive_material/on_finished(obj/machinery/nuclearbomb/thing)
 	thing.start_meltdown()
@@ -430,13 +433,9 @@
 	if(isnull(current_survey))
 		data["text"] = isnotnull(pick_survey()) ? "You'll find something else to survey soon." : "There's nothing left for you to survey."
 		return
-	var/total_minutes = SURVEY_TIME / (1 MINUTE)
-	var/is_losing_progress = isnull(surveyor) && survey_progress
 	data["title"] = current_survey.name
 	data["text"] = get_survey_text()
-	data["percent"] = survey_progress * 100
-	data["bar_class"] = is_losing_progress ? "average" : "good"
-	data["bar_text"] = is_losing_progress ? "Paused, losing progress" : "[round(survey_progress * total_minutes, 0.1)] of [get_minutes_text(total_minutes)]"
+	add_timed_bar_ui_data(data, survey_progress, SURVEY_TIME, isnull(surveyor) && survey_progress)
 
 /*
  * Surveying

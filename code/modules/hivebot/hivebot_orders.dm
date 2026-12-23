@@ -310,8 +310,6 @@
 
 // Gives an order to every hivebot that's picked and in range.
 /mob/living/silicon/hivebot_mainframe/proc/give_order(decl/hivebot_order/order, atom/order_target = null)
-	if(!order.is_offered(hivebot_hive))
-		return
 	var/list/turf/places = null
 	if(isturf(order_target)) // They'd all try to stand in the same place otherwise.
 		places = get_places_around(order_target, length(picked_summoned))

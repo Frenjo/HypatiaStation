@@ -71,8 +71,7 @@
 	hivebots.Remove(hivebot)
 	hivebot.hivebot_hive = null
 	update_radio(hivebot)
-	if(mainframe?.picked_thing == hivebot)
-		mainframe.picked_thing = null
+	mainframe?.forget_thing(hivebot)
 
 // Adds a structure next to the others of its kind, with the lowest number that none of them are using.
 /datum/hivebot_hive/proc/add_structure(obj/machinery/hivebot/structure)
@@ -93,8 +92,7 @@
 /datum/hivebot_hive/proc/remove_structure(obj/machinery/hivebot/structure)
 	structures.Remove(structure)
 	structure.hivebot_hive = null
-	if(mainframe?.picked_thing == structure)
-		mainframe.picked_thing = null
+	mainframe?.forget_thing(structure)
 
 // Returns every structure of a type that's working and in range.
 /datum/hivebot_hive/proc/get_online_structures(structure_type)
@@ -102,7 +100,7 @@
 
 	. = list()
 	for_no_type_check(var/obj/machinery/hivebot/structure, structures)
-		if(istype(structure, structure_type) && structure.is_working() && is_in_range(structure))
+		if(istype(structure, structure_type) && structure.is_reachable())
 			. += structure
 
 // Asks one of our players to pick from some of our structures, unless there's only one.
@@ -159,16 +157,6 @@
 		if(structure.power_node?.supply > 0)
 			return structure.power_node.powernet
 	return null
-
-// Returns a short description of what our structures are running from.
-/datum/hivebot_hive/proc/get_power_status()
-	var/datum/powernet/hivebot/powernet = get_powernet()
-	if(isnotnull(powernet))
-		return "Using [get_kilowatt_text(powernet.load)] of [get_kilowatt_text(powernet.avail)]"
-	for_no_type_check(var/obj/machinery/hivebot/structure, structures)
-		if(structure.is_working())
-			return "On Power Cells"
-	return "No Power"
 
 // Returns how many of a type of structure we have.
 /datum/hivebot_hive/proc/count_structures(structure_type, only_working = FALSE)

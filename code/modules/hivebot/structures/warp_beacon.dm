@@ -165,7 +165,7 @@
  * Summoning
  */
 /obj/machinery/hivebot/warp_beacon/proc/can_summon()
-	return is_working() && length(hivebot_hive?.summoned) < HIVEBOT_MAX_SUMMONED && hivebot_hive?.is_in_range(src)
+	return is_reachable() && length(hivebot_hive.summoned) < HIVEBOT_MAX_SUMMONED
 
 // Summons some simple hivebots, which guard us until they're told to do something else.
 /obj/machinery/hivebot/warp_beacon/proc/summon_hivebots()
