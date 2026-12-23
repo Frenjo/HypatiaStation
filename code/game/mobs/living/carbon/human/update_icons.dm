@@ -244,7 +244,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 	deform_icon = skeleton ? race_icon : species.deform
 
 	//CACHING: Generate an index key from visible bodyparts.
-	//0 = destroyed, 1 = normal, 2 = robotic, 3 = necrotic.
+	//0 = destroyed, 1 = normal, 2 = robotic, 3 = necrotic, followed by an m if it's mutated.
 
 	//Create a new, blank icon for our mob to use.
 	if(stand_icon)
@@ -265,6 +265,9 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 			icon_key = "[icon_key]3"
 		else
 			icon_key = "[icon_key]1"
+
+		if(part.status & ORGAN_MUTATED)
+			icon_key = "[icon_key]m"
 
 	icon_key = "[icon_key][husk ? 1 : 0][fat ? 1 : 0][hulk ? 1 : 0][skeleton ? 1 : 0][s_tone]"
 

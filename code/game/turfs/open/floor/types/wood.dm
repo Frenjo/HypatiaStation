@@ -1,7 +1,10 @@
 /*
  * Wood
  */
-var/list/wood_icons = list("wood", "wood-broken")
+var/list/wood_icons = list(
+	"wood", "wood-broken", "wood-broken2", "wood-broken3", "wood-broken4",
+	"wood-broken5", "wood-broken6", "wood-broken7"
+)
 
 /turf/open/floor/wood
 	name = "wood floor"
