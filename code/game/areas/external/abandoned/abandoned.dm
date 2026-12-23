@@ -4,7 +4,7 @@
 	icon_state = "yellow"
 
 // Old AI Satellite
-/area/external/abandoned/ai_satellite_teleporter
+/area/external/abandoned/teleporter
 	name = "\improper Abandoned AI Satellite Teleporter Room"
 	icon_state = "teleporter"
 	ambience = list(

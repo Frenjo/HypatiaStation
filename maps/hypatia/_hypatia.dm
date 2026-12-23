@@ -31,7 +31,9 @@
 	ruins = list(
 		/datum/map_template/ruin/derelict,
 		/datum/map_template/ruin/dj_station,
-		/datum/map_template/ruin/white_ship
+		/datum/map_template/ruin/white_ship,
+		/datum/map_template/ruin/bananium_shuttle,
+		/datum/map_template/ruin/abandoned_teleporter
 	)
 
 // The space travel weights were originally 30 for the satellite and 70 for the derelict.

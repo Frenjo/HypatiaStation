@@ -28,6 +28,8 @@
 	#include "holodeck\theatre.dmm"
 	#include "holodeck\thunderdome_court.dmm"
 	#include "holodeck\wildlife.dmm"
+	#include "ruins\abandoned_teleporter.dmm"
+	#include "ruins\bananium_shuttle.dmm"
 	#include "ruins\derelict.dmm"
 	#include "ruins\dj_station.dmm"
 	#include "ruins\white_ship.dmm"

@@ -337,10 +337,6 @@
 	icon_state = "vault"
 	},
 /area/external/tcomsat/chamber)
-"fW" = (
-/obj/structure/cable,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "fY" = (
 /obj/structure/window/reinforced{
 	dir = 8
@@ -406,11 +402,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat/foyer)
-"hc" = (
-/obj/structure/rack,
-/obj/item/clothing/gloves/yellow,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "hi" = (
 /obj/structure/window/reinforced,
 /turf/open/floor/plating/metal,
@@ -653,10 +644,6 @@
 	},
 /turf/open/floor/plating/metal/airless,
 /area/external/tcomsat/solar/port)
-"lb" = (
-/obj/item/cell,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "lf" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -1451,10 +1438,6 @@
 	},
 /turf/space,
 /area/turret_protected/tcomsat)
-"xq" = (
-/obj/structure/grille/broken,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "xr" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -1805,13 +1788,6 @@
 /obj/machinery/teleporter/hub,
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"BP" = (
-/obj/item/toolbox/electrical{
-	pixel_x = 1;
-	pixel_y = -1
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "BV" = (
 /obj/structure/window/reinforced,
 /obj/structure/window/reinforced{
@@ -1884,13 +1860,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"CE" = (
-/obj/structure/cable{
-	d2 = 4;
-	icon_state = "0-4"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "CQ" = (
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
@@ -2089,10 +2058,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/lounge)
-"Gn" = (
-/obj/structure/grille/broken,
-/turf/space,
-/area/external/abandoned/ai_satellite_teleporter)
 "Gu" = (
 /obj/machinery/computer/telecoms/traffic,
 /turf/open/floor/tiled/grey,
@@ -2105,10 +2070,6 @@
 /obj/effect/decal/floor/industrial/warning/border,
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"He" = (
-/obj/structure/lattice,
-/turf/space,
-/area/external/abandoned/ai_satellite_teleporter)
 "Hk" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -2172,14 +2133,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/turret_protected/tcomsat/foyer)
-"HR" = (
-/obj/machinery/teleporter/station,
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "HY" = (
 /obj/machinery/telecoms/relay/preset/telecoms,
 /turf/open/floor/tiled/dark/mainframe{
@@ -2359,9 +2312,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/turret_protected/tcomsat)
-"Mn" = (
-/turf/closed/wall/reinforced,
-/area/external/abandoned/ai_satellite_teleporter)
 "Mo" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -2439,9 +2389,6 @@
 /obj/structure/lattice,
 /turf/space,
 /area/turret_protected/tcomsat)
-"Nb" = (
-/turf/space,
-/area/external/abandoned/ai_satellite_teleporter)
 "Nf" = (
 /obj/machinery/light/small,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -2456,10 +2403,6 @@
 /obj/structure/lattice,
 /turf/space,
 /area/turret_protected/tcomsat)
-"Nj" = (
-/obj/structure/girder,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "Nl" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -2838,9 +2781,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
-"Ua" = (
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "Um" = (
 /obj/structure/window/reinforced,
 /obj/structure/window/reinforced{
@@ -3017,14 +2957,6 @@
 	},
 /turf/space,
 /area/turret_protected/tcomsat)
-"Wz" = (
-/obj/structure/computerframe,
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "WU" = (
 /obj/machinery/atmospherics/pipe/simple/visible/supply{
 	dir = 5
@@ -3122,10 +3054,6 @@
 /obj/machinery/light,
 /turf/space,
 /area/turret_protected/tcomsat)
-"Yh" = (
-/obj/item/table_parts,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "Yl" = (
 /obj/structure/cable{
 	d1 = 2;
@@ -3211,12 +3139,6 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/lounge)
-"Zz" = (
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 "ZF" = (
 /obj/structure/stool/bed/chair/office/dark{
 	dir = 8
@@ -3248,10 +3170,6 @@
 	},
 /turf/open/floor/plating/metal,
 /area/turret_protected/tcomsat)
-"ZZ" = (
-/obj/structure/closet,
-/turf/open/floor/plating/metal/airless,
-/area/external/abandoned/ai_satellite_teleporter)
 
 (1,1,1) = {"
 vy
@@ -55097,11 +55015,11 @@ vy
 vy
 vy
 vy
-Sp
 vy
 vy
 vy
-Sp
+vy
+vy
 vy
 vy
 vy
@@ -55354,11 +55272,11 @@ vy
 vy
 vy
 vy
-Sp
 vy
 vy
 vy
-Sp
+vy
+vy
 vy
 vy
 vy
@@ -55610,13 +55528,13 @@ vy
 vy
 vy
 vy
-Sp
-Sp
 vy
 vy
 vy
-Sp
-Sp
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -55867,13 +55785,13 @@ vy
 vy
 vy
 vy
-Sp
-Mn
-Nj
-Ua
-Mn
-Mn
-Sp
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -56124,13 +56042,13 @@ vy
 vy
 vy
 vy
-Mn
-Mn
-lb
-Ua
-Ua
-Mn
-Mn
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -56380,16 +56298,16 @@ vy
 vy
 vy
 vy
-Mn
-Mn
-Zz
-Ua
-Ua
-He
-CE
-Mn
-Mn
-Sp
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -56637,17 +56555,17 @@ vy
 vy
 vy
 vy
-Mn
-Wz
-Ua
-xq
-He
-He
-Gn
-Ua
-Mn
 vy
-Sp
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -56894,18 +56812,18 @@ vy
 vy
 vy
 vy
-Mn
-HR
-fW
-Nb
-He
-Nb
-Nb
-He
-Ua
-Sp
-Sp
-Sp
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -57151,17 +57069,17 @@ vy
 vy
 vy
 vy
-Mn
-Ua
-Ua
-Ua
-He
-He
-He
-Ua
-Mn
 vy
-Sp
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -57408,16 +57326,16 @@ vy
 vy
 vy
 vy
-Mn
-Mn
-hc
-Ua
-Ua
-Nb
-BP
-Mn
-Mn
-Sp
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -57665,15 +57583,15 @@ vy
 vy
 vy
 vy
-Sp
-Mn
-Mn
-Yh
-Ua
-ZZ
-Mn
-Mn
-Sp
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy
@@ -57924,11 +57842,11 @@ vy
 vy
 vy
 vy
-Mn
-Mn
-Mn
-Mn
-Mn
+vy
+vy
+vy
+vy
+vy
 vy
 vy
 vy

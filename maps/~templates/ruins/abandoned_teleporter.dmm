@@ -1,0 +1,259 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/space,
+/area/space)
+"ab" = (
+/obj/structure/lattice,
+/turf/space,
+/area/space)
+"ac" = (
+/turf/closed/wall/reinforced,
+/area/external/abandoned/teleporter)
+"ad" = (
+/obj/structure/girder,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"ae" = (
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"af" = (
+/obj/item/cell,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"ag" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"ah" = (
+/obj/structure/lattice,
+/turf/space,
+/area/external/abandoned/teleporter)
+"ai" = (
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"aj" = (
+/obj/structure/computerframe,
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"ak" = (
+/obj/structure/grille/broken,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"al" = (
+/obj/structure/grille/broken,
+/turf/space,
+/area/external/abandoned/teleporter)
+"am" = (
+/obj/machinery/teleporter/station,
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"an" = (
+/obj/structure/cable,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"ao" = (
+/turf/space,
+/area/external/abandoned/teleporter)
+"ap" = (
+/obj/structure/rack,
+/obj/item/clothing/gloves/yellow,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"aq" = (
+/obj/item/toolbox/electrical{
+	pixel_x = 1;
+	pixel_y = -1
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"ar" = (
+/obj/item/table_parts,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+"as" = (
+/obj/structure/closet,
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/teleporter)
+
+(1,1,1) = {"
+aa
+aa
+ab
+aa
+aa
+aa
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+ab
+aa
+aa
+aa
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+ab
+ab
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+ab
+ac
+ad
+ae
+ac
+ac
+ab
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+ac
+ac
+af
+ae
+ae
+ac
+ac
+aa
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+ac
+ac
+ag
+ae
+ae
+ah
+ai
+ac
+ac
+ab
+aa
+aa
+"}
+(7,1,1) = {"
+ac
+aj
+ae
+ak
+ah
+ah
+al
+ae
+ac
+aa
+ab
+aa
+"}
+(8,1,1) = {"
+ac
+am
+an
+ao
+ah
+ao
+ao
+ah
+ae
+ab
+ab
+ab
+"}
+(9,1,1) = {"
+ac
+ae
+ae
+ae
+ah
+ah
+ah
+ae
+ac
+aa
+ab
+aa
+"}
+(10,1,1) = {"
+ac
+ac
+ap
+ae
+ae
+ao
+aq
+ac
+ac
+ab
+aa
+aa
+"}
+(11,1,1) = {"
+ab
+ac
+ac
+ar
+ae
+as
+ac
+ac
+ab
+aa
+aa
+aa
+"}
+(12,1,1) = {"
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+"}

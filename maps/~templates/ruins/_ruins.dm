@@ -25,6 +25,14 @@
 	name = "white ship"
 	path = "maps/~templates/ruins/white_ship.dmm"
 
+/datum/map_template/ruin/bananium_shuttle
+	name = "bananium shuttle"
+	path = "maps/~templates/ruins/bananium_shuttle.dmm"
+
+/datum/map_template/ruin/abandoned_teleporter
+	name = "abandoned teleporter"
+	path = "maps/~templates/ruins/abandoned_teleporter.dmm"
+
 // Puts this ruin somewhere random, returning whether there was room for it.
 /datum/map_template/ruin/proc/place()
 	. = FALSE
