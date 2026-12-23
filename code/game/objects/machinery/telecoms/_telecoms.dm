@@ -123,6 +123,7 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/telecoms/telecoms_list)
 			copy.data = list(
 				"mob" = signal.data["mob"],
 				"mobtype" = signal.data["mobtype"],
+				"lesser_form" = signal.data["lesser_form"],
 				"realname" = signal.data["realname"],
 				"name" = signal.data["name"],
 				"job" = signal.data["job"],

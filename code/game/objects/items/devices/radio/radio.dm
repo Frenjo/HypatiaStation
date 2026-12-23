@@ -319,6 +319,7 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 			  // Identity-associated tags:
 				"mob" = M, // store a reference to the mob
 				"mobtype" = M.type, 	// the mob's type
+				"lesser_form" = M.is_lesser_form(), // whether the mob is a monkey, as anybody turned into one keeps the same type
 				"realname" = real_name, // the mob's real name
 				"name" = displayname,	// the mob's display name
 				"job" = jobname,		// the mob's job
@@ -377,6 +378,7 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 		signal.data = list(
 			"mob" = M, // store a reference to the mob
 			"mobtype" = M.type, 	// the mob's type
+			"lesser_form" = M.is_lesser_form(), // whether the mob is a monkey, as anybody turned into one keeps the same type
 			"realname" = real_name, // the mob's real name
 			"name" = displayname,	// the mob's display name
 			"job" = jobname,		// the mob's job

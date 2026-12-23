@@ -12,7 +12,7 @@
 		"human" = /mob/living/carbon/human,
 		"slime" = /mob/living/simple/slime,
 		"adultslime" = /mob/living/simple/slime/adult,
-		"monkey" = /mob/living/carbon/primitive/monkey,
+		"monkey" = /mob/living/carbon/human/monkey,
 		"robot" = /mob/living/silicon/robot,
 		"cat" = /mob/living/simple/cat,
 		"runtime" = /mob/living/simple/cat/Runtime,

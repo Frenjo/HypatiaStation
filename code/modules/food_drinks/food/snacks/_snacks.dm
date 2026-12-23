@@ -1237,7 +1237,7 @@
 	bitesize = 12
 
 	var/wrapped = 0
-	var/monkey_type = null
+	var/monkey_type = /mob/living/carbon/human/monkey // The typepath of what this expands into.
 
 /obj/item/reagent_holder/food/snacks/monkeycube/afterattack(obj/O, mob/user, proximity)
 	if(!proximity) return
@@ -1254,16 +1254,7 @@
 /obj/item/reagent_holder/food/snacks/monkeycube/proc/Expand()
 	for(var/mob/M in viewers(src,7))
 		to_chat(M, SPAN_WARNING("\The [src] expands!"))
-	if(monkey_type)
-		switch(monkey_type)
-			if("tajara")
-				new /mob/living/carbon/primitive/monkey/tajara(GET_TURF(src))
-			if("soghun")
-				new /mob/living/carbon/primitive/monkey/soghun(GET_TURF(src))
-			if("skrell")
-				new /mob/living/carbon/primitive/monkey/skrell(GET_TURF(src))
-	else
-		new /mob/living/carbon/primitive/monkey(GET_TURF(src))
+	new monkey_type(GET_TURF(src))
 	qdel(src)
 
 /obj/item/reagent_holder/food/snacks/monkeycube/proc/Unwrap(mob/user)
@@ -1280,27 +1271,27 @@
 
 /obj/item/reagent_holder/food/snacks/monkeycube/farwacube
 	name = "farwa cube"
-	monkey_type = "tajara"
+	monkey_type = /mob/living/carbon/human/monkey/farwa
 
 /obj/item/reagent_holder/food/snacks/monkeycube/wrapped/farwacube
 	name = "farwa cube"
-	monkey_type = "tajara"
+	monkey_type = /mob/living/carbon/human/monkey/farwa
 
 /obj/item/reagent_holder/food/snacks/monkeycube/stokcube
 	name = "stok cube"
-	monkey_type = "soghun"
+	monkey_type = /mob/living/carbon/human/monkey/stok
 
 /obj/item/reagent_holder/food/snacks/monkeycube/wrapped/stokcube
 	name = "stok cube"
-	monkey_type = "soghun"
+	monkey_type = /mob/living/carbon/human/monkey/stok
 
 /obj/item/reagent_holder/food/snacks/monkeycube/neaeracube
 	name = "neaera cube"
-	monkey_type = "skrell"
+	monkey_type = /mob/living/carbon/human/monkey/neaera
 
 /obj/item/reagent_holder/food/snacks/monkeycube/wrapped/neaeracube
 	name = "neaera cube"
-	monkey_type = "skrell"
+	monkey_type = /mob/living/carbon/human/monkey/neaera
 
 /obj/item/reagent_holder/food/snacks/spellburger
 	name = "Spell Burger"
