@@ -91,3 +91,25 @@
 	desc = "It's a small maintenance robot."
 	icon_state = "drone"
 	origin_tech = alist(/decl/tech/magnets = 3, /decl/tech/engineering = 5)
+
+// These are too big to fit inside bags, as they could be somebody who's been turned into one.
+/obj/item/holder/monkey
+	name = "monkey"
+	desc = "It's a wriggling monkey."
+	icon_state = "monkey"
+	w_class = WEIGHT_CLASS_HUGE
+
+/obj/item/holder/monkey/farwa
+	name = "farwa"
+	desc = "It's a wriggling farwa."
+	icon_state = "farwa"
+
+/obj/item/holder/monkey/neaera
+	name = "neaera"
+	desc = "It's a wriggling neaera."
+	icon_state = "neaera"
+
+/obj/item/holder/monkey/stok
+	name = "stok"
+	desc = "It's a wriggling stok."
+	icon_state = "stok"

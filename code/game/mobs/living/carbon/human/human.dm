@@ -1110,6 +1110,8 @@
 	mob_swap_flags = species.swap_flags
 	mob_push_flags = species.push_flags
 	update_pass_flags()
+	if(species.holder_type != old_species?.holder_type)
+		update_scoopable()
 
 	if(isnotnull(species))
 		species.handle_post_spawn(src)
@@ -1162,6 +1164,15 @@
 	regenerate_icons()
 	return TRUE
 
+// Lets us be picked up if our species is small enough. If it isn't and somebody's carrying us, then they drop us.
+/mob/living/carbon/human/proc/update_scoopable()
+	remove_component(get_component(/datum/component/scoopable))
+	if(isnotnull(species.holder_type))
+		add_component(/datum/component/scoopable, species.holder_type)
+	else if(istype(loc, /obj/item/holder))
+		var/obj/item/holder/holder = loc
+		holder.release()
+
 // Swaps the internal organs that our old species has for the ones that our new species should have, and keeps any that already fit.
 // If one takes the place of another, then it takes on its damage too.
 /mob/living/carbon/human/proc/swap_internal_organs(decl/species/old_species)
@@ -1197,8 +1208,21 @@
 
 /mob/living/carbon/human/can_use_vents()
 	if(/mob/living/proc/ventcrawl in species.inherent_verbs)
-		return null
+		return istype(loc, /obj/item/holder) ? "You can't reach a vent while you're being carried!" : null
 	return ..()
+
+// Lesser forms only need their hands free, so they can keep whatever they're wearing.
+/mob/living/carbon/human/get_vent_item_problem()
+	if(!is_lesser_form())
+		return ..()
+	. = can_use_vents() // Somebody could have picked us up while we were choosing a vent.
+	if(.)
+		return
+	if(isnotnull(handcuffed) || isnotnull(legcuffed))
+		return "You can't crawl through vents while you're cuffed!"
+	if(isnotnull(l_hand) || isnotnull(r_hand))
+		return "You can't crawl through vents while you're carrying something!"
+	return null
 
 // Either our species or our shoes can stop us from slipping over.
 /mob/living/carbon/human/is_slip_proof()

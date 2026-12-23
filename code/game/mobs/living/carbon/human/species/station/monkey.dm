@@ -53,6 +53,9 @@
 	push_flags = MONKEY|SLIME|SIMPLE_ANIMAL|ALIEN
 	pass_flags = PASS_FLAG_TABLE
 
+	holder_type = /obj/item/holder/monkey
+	inherent_verbs = list(/mob/living/proc/ventcrawl)
+
 	wander_chance = 33
 	idle_emotes = list("scratch", "jump", "roll", "tail")
 
@@ -66,6 +69,8 @@
 	greater_form = /decl/species/tajaran
 	language = /decl/language/tajaran_sign
 	speak_emote = list("mews")
+
+	holder_type = /obj/item/holder/monkey/farwa
 
 	flesh_color = "#AFA59E"
 
@@ -82,6 +87,8 @@
 
 	species_flags = SPECIES_FLAG_NOT_RANDOM | SPECIES_FLAG_NO_MUTATION_TOXIN
 
+	holder_type = /obj/item/holder/monkey/neaera
+
 	flesh_color = "#8CD7A3"
 
 /decl/species/monkey/stok
@@ -94,5 +101,7 @@
 	greater_form = /decl/species/soghun
 	language = /decl/language/soghun
 	speak_emote = list("hisses")
+
+	holder_type = /obj/item/holder/monkey/stok
 
 	flesh_color = "#34AF10"

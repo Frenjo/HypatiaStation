@@ -45,7 +45,8 @@
 		// This will do until I can think of a fun recipe to use dionaea in -
 		// will also allow anything using the holder item to be microwaved into
 		// impure carbon. ~Z
-		acceptable_items |= /obj/item/holder
+		// Monkeys are left out, as they could be somebody who's been turned into one.
+		acceptable_items |= list(/obj/item/holder/diona, /obj/item/holder/drone)
 
 /*******************
 *   Item Adding

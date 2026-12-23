@@ -121,6 +121,9 @@
 	var/swap_flags = ALLMOBS	// What can we swap place with?
 	var/pass_flags = 0			// What can we move through or over?
 
+	// The typepath of the holder that it's put inside when it's picked up, or null if it's too big for that.
+	var/holder_type
+
 	// What it does when nobody's controlling it.
 	var/wander_chance = 0	// The percentage chance of it wandering a step each time it processes.
 	var/list/idle_emotes	// The emotes that it sometimes does.
