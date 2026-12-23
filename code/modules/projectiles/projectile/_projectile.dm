@@ -71,9 +71,13 @@
 
 	var/hitscan = FALSE // Whether the projectile hits instantly, like a beam.
 	var/has_beam_mode = FALSE // Whether the projectile can be turned into a beam with become_beam().
-	var/datum/plot_vector/trajectory // Used to plot the path of the projectile.
-	var/datum/vector_loc/location // The projectile's current location in pixel space.
 
+	// Beams
+	var/tmp/beam_x = 0 // How far along we've drawn the beam, in pixels from the edge of the map.
+	var/tmp/beam_y = 0
+	var/tmp/beam_started = FALSE // Whether we've drawn the start of the beam.
+	var/tmp/beam_gap = FALSE // Whether the piece that we're up to still needs drawing.
+	var/tmp/obj/effect/projectile/first_piece // The first piece of the beam, which removes the rest along with it.
 	var/matrix/effect_transform // Matrix to rotate and scale projectile effects - putting it here so it doesn't have to be recreated multiple times.
 	// Visual effect types for the projectile.
 	var/muzzle_type = null
@@ -99,6 +103,7 @@
 	var/passthrough = FALSE // If the projectile should keep flying.
 
 	bumped = TRUE
+	draw_beam(GET_TURF(A))
 	if(ismob(A))
 		var/mob/M = A
 		if(isliving(A))
@@ -123,6 +128,7 @@
 			// Moves ourselves onto A so we can continue on our way.
 			abstract_move(GET_TURF(A))
 			permutated.Add(A)
+		draw_beam_gap()
 		bumped = FALSE // Resets the bumped variable.
 		return FALSE
 
@@ -163,6 +169,7 @@
  * This is based on /tg/station's projectile movement.
  * We cross one tile at a time in a straight line, which is animated so that it looks smooth.
  * The projectiles process calls process() once we've had enough time to reach the edge, which moves us onto the next tile.
+ * Beams do the same thing, but cross every tile at once in process_beam().
  */
 /obj/projectile/process()
 	set waitfor = FALSE // Some things sleep when they're hit, which shouldn't stop every other projectile.
@@ -215,12 +222,15 @@
 /obj/projectile/proc/leave_tile()
 	range -= edge_distance / world.icon_size
 	if(!next_x && !next_y) // We ran out of range before we got there.
+		draw_beam(loc)
 		on_impact(loc)
 		qdel(src)
 		return FALSE
 
 	var/turf/next_turf = locate(x + next_x, y + next_y, z)
 	if(isnull(next_turf)) // It's left the world.
+		draw_beam(loc)
+		draw_beam_gap()
 		qdel(src)
 		return FALSE
 
@@ -246,6 +256,8 @@
 		if(loc != next_turf) // We went through whatever it was.
 			abstract_move(next_turf)
 	else if(isspace(next_turf) && z != next_turf.z) // Shots don't carry on to other levels.
+		draw_beam(next_turf)
+		draw_beam_gap()
 		qdel(src)
 		return
 
@@ -260,34 +272,12 @@
 
 // Moves a beam all the way to whatever it hits.
 /obj/projectile/proc/process_beam()
-	var/first_step = TRUE
+	if(GC_DESTROYED(src))
+		return
 
-	// Plots the initial trajectory.
-	setup_trajectory()
-
-	spawn while(isnotnull(src) && isnotnull(loc))
-		if(range-- < 1)
-			on_impact(loc)
-			qdel(src)
-			return
-		if(x == 1 || x == world.maxx || y == 1 || y == world.maxy)
-			qdel(src)
-			return
-
-		trajectory.increment() // Increments the current location.
-		location = trajectory.return_location(location) // Updates the locally stored location data.
-		if(isnull(location))
-			qdel(src) // If it's left the world, then kills it.
-			return
-		Move(location.return_turf())
-
-		if(first_step)
-			muzzle_effect(effect_transform)
-			first_step = FALSE
-		else if(!bumped)
-			tracer_effect(effect_transform)
-
-		hit_original()
+	cross_tile()
+	while(leave_tile())
+		continue
 
 /obj/projectile/proc/on_hit(atom/target, blocked = 0)
 	if(blocked >= 2)
@@ -303,8 +293,7 @@
 
 // Called when the projectile stops flying because it hit something.
 /obj/projectile/proc/on_impact(atom/A)
-	impact_effect(effect_transform)
-	return
+	impact_effect()
 
 // Returns TRUE if the projectile penetrates, FALSE if not.
 /obj/projectile/proc/on_penetrate(atom/A)
@@ -321,8 +310,7 @@
 	if(user.Adjacent(target)) // There's nothing to trace through.
 		return 1
 
-	var/obj/projectile/test/trace = new /obj/projectile/test(hitscan ? get_step_to(user, target) : GET_TURF(user)) //Making the test....
-	trace.hitscan = hitscan
+	var/obj/projectile/test/trace = new /obj/projectile/test(GET_TURF(user)) //Making the test....
 	trace.range = range
 	trace.target = target
 	// Sets the flags to that of the real projectile.
@@ -371,6 +359,8 @@
 
 	forceMove(curloc)
 	starting = curloc
+	beam_x = curloc.x * world.icon_size
+	beam_y = curloc.y * world.icon_size
 
 	if(targloc == curloc) // Shooting ourselves, or something on the same tile as us.
 		if(isliving(target) && target != source)
@@ -382,12 +372,12 @@
 		return TRUE
 
 	aim_at(targloc, spread)
+	set_angle(90 - Atan2(xo, yo))
 	if(hitscan)
 		spawn()
 			process_beam()
 		return TRUE
 
-	set_angle(90 - Atan2(xo, yo))
 	pulse_muzzle_effect()
 	moving = TRUE
 	arrives_at = world.time
@@ -423,9 +413,10 @@
 	original = new_target
 	starting = curloc
 	aim_at(new_target, spread)
-	if(hitscan)
-		setup_trajectory()
-		return
+
+	// The beam carries on from here too.
+	beam_x = curloc.x * world.icon_size
+	beam_y = curloc.y * world.icon_size
 
 	// Carries on from the middle of whatever sent us away.
 	offset_x = 0
@@ -435,6 +426,7 @@
 	redirected = TRUE
 	arrives_at = min(arrives_at, world.time)
 	set_angle(90 - Atan2(xo, yo))
+	set_effect_transform()
 	cross_tile()
 
 // Called when the projectile intercepts a mob. Returns TRUE if hit, FALSE if missed.
@@ -476,28 +468,86 @@
 
 	return TRUE
 
-/obj/projectile/proc/setup_trajectory()
-	// Plots the initial trajectory.
-	trajectory = new /datum/plot_vector()
-	trajectory.setup(starting, xo, yo, pixel_x, pixel_y)
+/*
+ * Effects
+ */
+// Draws our beam as far as the end turf, apart from the last piece as that depends on what happens once we get there.
+/obj/projectile/proc/draw_beam(turf/end)
+	if(!hitscan)
+		return
 
-	// Generate this now since all visual effects the projectile makes can use it.
+	// This is the closest that the beam gets to the middle of the turf.
+	var/length = (end.x * world.icon_size - beam_x) * vector_x + (end.y * world.icon_size - beam_y) * vector_y
+	var/pieces = max(round(length / world.icon_size, 1), 0)
+	beam_gap = (pieces > 0)
+
+	// The pieces are stretched or squashed slightly, so that they fit exactly.
+	var/spacing = pieces ? length / pieces : world.icon_size
+	set_effect_transform(spacing / world.icon_size)
+	for(var/i in 1 to pieces)
+		beam_x += vector_x * spacing
+		beam_y += vector_y * spacing
+		if(i < pieces)
+			draw_beam_piece()
+
+// Draws the last piece of our beam, if it's carrying on instead of stopping there.
+/obj/projectile/proc/draw_beam_gap()
+	if(!beam_gap)
+		return
+
+	beam_gap = FALSE
+	draw_beam_piece()
+
+// Draws a piece of our beam, which looks different if it's the first one.
+/obj/projectile/proc/draw_beam_piece()
+	if(beam_started)
+		tracer_effect()
+		return
+
+	beam_started = TRUE
+	muzzle_effect()
+
+// Stretches and turns our effects to face the way that we're going.
+/obj/projectile/proc/set_effect_transform(stretch = 1)
 	effect_transform = new /matrix()
-	effect_transform.Scale(trajectory.return_hypotenuse(), 1)
-	effect_transform.Turn(-trajectory.return_angle()) // No idea why this has to be inverted, but it works!
+	effect_transform.Scale(stretch, 1)
+	effect_transform.Turn(angle - 90) // These sprites face east.
 
-/obj/projectile/proc/muzzle_effect(matrix/mat)
+/obj/projectile/proc/muzzle_effect()
 	if(silenced)
 		return
-	if(isnull(muzzle_type))
+	draw_effect(muzzle_type)
+
+/obj/projectile/proc/tracer_effect()
+	draw_effect(tracer_type)
+
+/obj/projectile/proc/impact_effect()
+	draw_effect(impact_type)
+
+// Draws an effect where we are, or at the end of what we've drawn so far if we're a beam.
+/obj/projectile/proc/draw_effect(effect_type)
+	if(isnull(effect_type))
 		return
 
-	var/obj/effect/projectile/proj = new muzzle_type(GET_TURF(src))
-	if(istype(proj))
-		proj.set_transform(mat)
-		proj.pixel_x = location.pixel_x
-		proj.pixel_y = location.pixel_y
-		proj.activate()
+	if(!hitscan)
+		var/obj/effect/projectile/pulse_effect = new effect_type(GET_TURF(src))
+		pulse_effect.activate()
+		return
+
+	var/turf/effect_turf = locate(round(beam_x / world.icon_size, 1), round(beam_y / world.icon_size, 1), starting.z)
+	if(isnull(effect_turf))
+		return
+	var/obj/effect/projectile/effect = new effect_type(effect_turf)
+	effect.set_transform(effect_transform)
+	effect.pixel_x = beam_x - effect_turf.x * world.icon_size
+	effect.pixel_y = beam_y - effect_turf.y * world.icon_size
+
+	// The whole beam gets removed at once.
+	if(GC_DESTROYED(first_piece))
+		first_piece = effect
+		effect.activate()
+	else
+		LAZYADD(first_piece.pieces, effect)
 
 // This is for everything other than beams, and goes just in front of the shooter.
 /obj/projectile/proc/pulse_muzzle_effect()
@@ -505,39 +555,11 @@
 		return
 
 	var/obj/effect/projectile/muzzle = new muzzle_type(starting)
-	var/matrix/muzzle_transform = new /matrix()
-	muzzle_transform.Turn(angle - 90) // These sprites face east.
-	muzzle.set_transform(muzzle_transform)
+	set_effect_transform()
+	muzzle.set_transform(effect_transform)
 	muzzle.pixel_x = vector_x * world.icon_size
 	muzzle.pixel_y = vector_y * world.icon_size
 	muzzle.activate()
-
-/obj/projectile/proc/tracer_effect(matrix/mat)
-	if(isnull(tracer_type))
-		return
-
-	var/obj/effect/projectile/proj = new tracer_type(location.loc)
-	if(istype(proj))
-		proj.set_transform(mat)
-		proj.pixel_x = location.pixel_x
-		proj.pixel_y = location.pixel_y
-		proj.activate()
-
-/obj/projectile/proc/impact_effect(matrix/mat)
-	if(isnull(impact_type))
-		return
-
-	if(isnull(location)) // We hit something before we'd gone anywhere.
-		var/obj/effect/projectile/point_blank_proj = new impact_type(GET_TURF(src))
-		point_blank_proj.activate()
-		return
-
-	var/obj/effect/projectile/proj = new impact_type(location.loc)
-	if(istype(proj))
-		proj.set_transform(mat)
-		proj.pixel_x = location.pixel_x
-		proj.pixel_y = location.pixel_y
-		proj.activate()
 
 // "Tracing" projectile
 /obj/projectile/test // Used to see if you can hit them.
@@ -567,39 +589,11 @@
 		return 0
 
 	starting = curloc
-	yo = targloc.y - curloc.y
-	xo = targloc.x - curloc.x
-	target = targloc
-
-	if(!hitscan)
-		set_angle(90 - Atan2(xo, yo))
-		cross_tile()
-		while(!result && range > 0 && leave_tile())
-			for(var/mob/living/M in loc)
-				if(M != firer)
-					return 1
-		return max(result - 1, 0)
-
-	// Plots the initial trajectory.
-	setup_trajectory()
-
-	while(isnotnull(src)) // Loop on through!
-		if(result)
-			return (result - 1)
-
-		if(!target || loc == target)
-			target = locate(min(max(x + xo, 1), world.maxx), min(max(y + yo, 1), world.maxy), z) //Finding the target turf at map edge
-
-		trajectory.increment() // Increments the current location.
-		location = trajectory.return_location(location) // Updates the locally stored location data.
-		if(isnull(location))
-			return 0 // It's left the world without hitting anybody.
-		Move(location.return_turf())
-
-		var/mob/living/M = locate() in GET_TURF(src)
-		if(istype(M)) //If there is someting living...
-			return 1 //Return 1
-		else
-			M = locate() in get_step(src, target)
-			if(istype(M))
+	aim_at(targloc)
+	set_angle(90 - Atan2(xo, yo))
+	cross_tile()
+	while(!result && range > 0 && leave_tile())
+		for(var/mob/living/M in loc)
+			if(M != firer)
 				return 1
+	return max(result - 1, 0)

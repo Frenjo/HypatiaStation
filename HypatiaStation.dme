@@ -33,7 +33,6 @@
 #include "_std\helpers\output.dm"
 #include "_std\helpers\physics.dm"
 #include "_std\helpers\planes+layers.dm"
-#include "_std\helpers\plot_vector.dm"
 #include "_std\helpers\sanitize_values.dm"
 #include "_std\helpers\text_filters.dm"
 #include "_std\helpers\time.dm"
