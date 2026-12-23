@@ -1111,7 +1111,7 @@
 			speech_problem_flag = 1
 			handle_dreams()
 			adjustHalLoss(-3)
-			if((mind?.active && isnotnull(client)) || immune_to_ssd) //This also checks whether a client is connected, if not, sleep is not reduced.
+			if((mind?.active && isnotnull(client)) || immune_to_ssd || !species.sleeps_without_player) //This also checks whether a client is connected, if not, sleep is not reduced.
 				sleeping = max(sleeping-1, 0)
 			blinded = 1
 			stat = UNCONSCIOUS

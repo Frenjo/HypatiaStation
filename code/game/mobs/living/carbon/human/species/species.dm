@@ -98,12 +98,15 @@
 	var/contamination_immune = FALSE	// Whether wearing or carrying plasma contaminated items is harmless.
 	var/is_telepathic = FALSE			// Whether it hears telepathy clearly, instead of it hurting.
 	var/smashes_walls = FALSE			// Whether it can punch through walls without being a hulk.
+	var/sleeps_without_player = TRUE	// Whether it stays asleep when nobody's controlling it.
 	var/synthetic_emotes = FALSE		// Whether it can use synthetic emotes, such as beeping.
 	var/list/emotes						// The typepaths of the emotes that only it can use, or null for the same ones as everybody else.
 
 	// Hair.
 	var/can_lose_hair = FALSE		// Whether diseases can make its hair fall out.
 	var/list/cloned_hair_styles		// The hairstyles it can have after being cloned. It keeps its own if there aren't any.
+
+	var/list/speak_emote	// The verbs used when it speaks, or null for the same ones as everybody else.
 
 	// Sounds which are sometimes made when speaking.
 	var/list/speech_sounds

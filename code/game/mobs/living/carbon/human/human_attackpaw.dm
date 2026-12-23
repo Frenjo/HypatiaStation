@@ -14,9 +14,6 @@
 		var/datum/organ/external/affecting = get_organ(ran_zone(dam_zone))
 		apply_damage(damage, BRUTE, affecting, run_armor_check(affecting, "melee"))
 
-		for(var/datum/disease/D in M.viruses)
-			if(!istype(D, /datum/disease/jungle_fever))
-				continue
-			var/mob/living/carbon/primitive/new_body = monkeyise()
-			new_body?.contract_disease(new /datum/disease/jungle_fever(), 1, 0)
-			return
+		if(iscarbon(M))
+			var/mob/living/carbon/biter = M
+			biter.spread_jungle_fever(src)

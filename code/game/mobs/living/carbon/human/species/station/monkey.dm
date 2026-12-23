@@ -23,6 +23,8 @@
 	damage_uses_blood_colour = TRUE
 	robotic_icon = null
 
+	speak_emote = list("chimpers")
+	unarmed_attacks = list(/decl/unarmed_attack/bite/monkey)
 	traits = list() // They can't read or use most tools.
 
 	gibbed_anim = "gibbed-m"
@@ -33,6 +35,7 @@
 	species_flags = SPECIES_FLAG_HAS_TAIL | SPECIES_FLAG_NOT_RANDOM | SPECIES_FLAG_NO_MUTATION_TOXIN
 
 	has_appendix = FALSE
+	sleeps_without_player = FALSE
 
 	emotes = list(
 		/decl/emote/blink, /decl/emote/dance, /decl/emote/gnarl,
@@ -62,6 +65,7 @@
 
 	greater_form = /decl/species/tajaran
 	language = /decl/language/tajaran_sign
+	speak_emote = list("mews")
 
 	flesh_color = "#AFA59E"
 
@@ -74,6 +78,7 @@
 
 	greater_form = /decl/species/skrell
 	language = /decl/language/skrell
+	speak_emote = list("squicks")
 
 	species_flags = SPECIES_FLAG_NOT_RANDOM | SPECIES_FLAG_NO_MUTATION_TOXIN
 
@@ -88,5 +93,6 @@
 
 	greater_form = /decl/species/soghun
 	language = /decl/language/soghun
+	speak_emote = list("hisses")
 
 	flesh_color = "#34AF10"

@@ -129,9 +129,9 @@
 				var/damage = rand(1, 5)
 				adjustBruteLoss(damage)
 				health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
-				for(var/datum/disease/D in M.viruses)
-					if(istype(D, /datum/disease/jungle_fever))
-						contract_disease(D,1,0)
+				if(iscarbon(M))
+					var/mob/living/carbon/biter = M
+					biter.spread_jungle_fever(src)
 			else
 				visible_message(SPAN_DANGER("[M] attempted to bite [src]!"))
 	return
@@ -139,6 +139,10 @@
 /mob/living/carbon/primitive/attack_hand(mob/living/carbon/human/M as mob)
 	if(!global.PCticker)
 		to_chat(M, SPAN_WARNING("You cannot attack people before the game has started."))
+		return
+
+	if(M.a_intent == INTENT_HARM && M.is_lesser_form()) // They bite instead of punching.
+		attack_paw(M)
 		return
 
 	if(M.gloves && istype(M.gloves,/obj/item/clothing/gloves))

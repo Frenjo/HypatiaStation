@@ -87,7 +87,7 @@
 			return TRUE
 		if(isAI(src) && ispAI(other))
 			return TRUE
-		if(istype(other, type) || istype(src, other.type))
+		if(speaks_like(other))
 			return TRUE
 		return FALSE
 
@@ -98,6 +98,10 @@
 		if((has_trait(/decl/trait/blind) || blinded || stat) || !(other in view(src)))
 			return FALSE
 	return TRUE
+
+// Returns TRUE if the other mob is similar enough to us that we can understand each other without a language.
+/mob/proc/speaks_like(mob/other)
+	return istype(other, type) || istype(src, other.type)
 
 /mob/proc/say_quote(text, decl/language/speaking)
 	if(!text)

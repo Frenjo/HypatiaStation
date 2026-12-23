@@ -9,6 +9,8 @@
 /mob/living/carbon/human/proc/monkeyise(lesser_form = species.primitive, instant = FALSE)
 	RETURN_TYPE(/mob/living/carbon/primitive)
 
+	if(is_lesser_form()) // We can't get any lesser than this.
+		return null
 	if(!prepare_transformation(instant ? null : "h2monkey"))
 		return null
 	if(isnull(lesser_form)) // Trying to change something without one is going to be messy.
@@ -58,6 +60,7 @@
 	return new_body
 
 /mob/living/carbon/primitive/on_dna_copied()
+	..()
 	greaterform = dna.species // This is what we'll become if we're ever humanised.
 	original_name = dna.real_name
 

@@ -367,6 +367,8 @@
 
 //repurposed proc. Now it combines get_id_name() and get_face_name() to determine a mob's name variable. Made into a seperate proc as it'll be useful elsewhere
 /mob/living/carbon/human/proc/get_visible_name()
+	if(is_lesser_form()) // Hiding their faces doesn't make them any harder to recognise.
+		return real_name
 	if(wear_mask && HAS_INV_FLAGS(wear_mask, INV_FLAG_HIDE_FACE))	//Wearing a mask which hides our face, use id-name if possible
 		return get_id_name("Unknown")
 	if(head && HAS_INV_FLAGS(head, INV_FLAG_HIDE_FACE))
@@ -1103,6 +1105,7 @@
 	spawn(0)
 		update_icons()
 
+	speak_emote = species.speak_emote || list("says")
 	mob_bump_flag = species.bump_flag
 	mob_swap_flags = species.swap_flags
 	mob_push_flags = species.push_flags
@@ -1115,6 +1118,11 @@
 		return FALSE
 
 /mob/living/carbon/human/on_dna_copied()
+	if(is_lesser_form()) // We stay as we are, but this is who we'll become if we're ever humanised.
+		original_name = dna.real_name
+		original_species = dna.species
+		return
+	..()
 	change_species(dna.species)
 
 // Turns us into another species, by typepath. This is for somebody who already exists, use set_species() for a body which is still being made.
@@ -1124,10 +1132,17 @@
 		return FALSE
 
 	var/decl/species/old_species = species
+	var/was_lesser_form = is_lesser_form()
 	var/list/decl/language/known_languages = languages.Copy()
 	old_species.remove_inherent_verbs(src)
 	set_species(new_species)
 	languages |= known_languages
+	if(!is_lesser_form())
+		original_name = null
+		original_species = null
+	else if(!was_lesser_form)
+		original_name = real_name
+		original_species = old_species.type
 	swap_internal_organs(old_species)
 	drop_unwearable_items()
 
@@ -1171,7 +1186,7 @@
 	return isnotnull(species?.greater_form)
 
 /mob/living/carbon/human/get_virus_species()
-	return species.greater_form || species.type
+	return is_lesser_form() ? (original_species || species.greater_form) : species.type
 
 /mob/living/carbon/human/update_pass_flags()
 	..()

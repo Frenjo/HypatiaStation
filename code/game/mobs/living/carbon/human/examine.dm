@@ -250,7 +250,7 @@
 	if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC))
 		if(!(species.has_organ["brain"] || has_brain()) && stat != DEAD)
 			. += SPAN_DEADSAY("[t_He] [t_is] totally catatonic. The stresses of life in deep-space must have been too much for [t_him]. Any recovery is unlikely.")
-		else if(!client && brain_op_stage != 4 && stat != DEAD)
+		else if(!client && brain_op_stage != 4 && stat != DEAD && species.sleeps_without_player)
 			. += SPAN_INFO("[t_He] [t_has] suddenly fallen asleep.")
 
 	var/list/wound_flavor_text = list()

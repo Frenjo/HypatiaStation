@@ -165,14 +165,13 @@
 // Turns us into the person that the provided DNA came from, without changing the original.
 /mob/living/carbon/proc/copy_dna(datum/dna/source)
 	dna = source.Clone()
-	real_name = source.real_name
 	on_dna_copied()
 	UpdateAppearance()
 	domutcheck(src, null)
 
-// Lets us take on the species that's in our new DNA.
+// Lets us take on the name and species that are in our new DNA.
 /mob/living/carbon/proc/on_dna_copied()
-	return
+	real_name = dna.real_name
 
 // Returns TRUE if something stops us from slipping over.
 /mob/living/carbon/proc/is_slip_proof()

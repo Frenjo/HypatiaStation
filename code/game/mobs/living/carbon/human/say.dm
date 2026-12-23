@@ -56,7 +56,9 @@
 	if(!message || stat)
 		return
 
-	if(!speaking)
+	if(!speaking && length(species.speak_emote))
+		verbage = pick(species.speak_emote)
+	else if(!speaking)
 		var/ending = copytext(message, length(message))
 		if(ending == "!")
 			verbage = pick("exclaims", "shouts", "yells")
@@ -140,7 +142,7 @@
 		return TRUE
 
 	//These only pertain to common. Languages are handled by mob/say_understands()
-	if(!speaking)
+	if(!speaking && !is_lesser_form())
 		if(istype(other, /mob/living/carbon/primitive/nymph))
 			if(length(other.languages) >= 2) // They've sucked down some blood and can speak common now.
 				return TRUE
@@ -157,6 +159,13 @@
 	//		return 1
 	//	return 0
 
+	return ..()
+
+// Lesser forms can only understand each other, no matter what type of mob they are.
+/mob/living/carbon/human/speaks_like(mob/other)
+	if(ishuman(other) && (is_lesser_form() || other.is_lesser_form()))
+		var/mob/living/carbon/human/other_human = other
+		return istype(other_human.species, species.type) || istype(species, other_human.species.type)
 	return ..()
 
 /mob/living/carbon/human/GetVoice()
