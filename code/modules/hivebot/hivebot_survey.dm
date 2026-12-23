@@ -24,25 +24,39 @@
 	var/done_text // What our player is told afterwards.
 
 // Returns TRUE if something is what we need to survey.
-/decl/hivebot_survey/proc/is_target(obj/machinery/thing)
-	return istype(thing, target_type) && is_target_level(thing.z) && !(thing.stat & BROKEN)
+/decl/hivebot_survey/proc/is_target(atom/movable/thing)
+	var/obj/machinery/machine = thing
+	return istype(machine, target_type) && is_target_level(machine.z) && !(machine.stat & BROKEN)
 
 // Returns TRUE if we should look for something on a level.
 /decl/hivebot_survey/proc/is_target_level(level)
 	return isstationlevel(level)
 
+// Returns TRUE if one of our targets is working well enough to be surveyed.
+/decl/hivebot_survey/proc/is_responding(atom/movable/thing)
+	var/obj/machinery/machine = thing
+	return !(machine.stat & NOPOWER)
+
 /decl/hivebot_survey/proc/find_target()
-	RETURN_TYPE(/obj/machinery)
+	RETURN_TYPE(/atom/movable)
 
 	for_no_type_check(var/obj/machinery/thing, GET_MACHINES_SUBTYPED(target_type))
 		if(is_target(thing))
 			return thing
 	return null
 
+// Returns what our player is told to find, and which room it's in.
+/decl/hivebot_survey/proc/get_target_text(atom/movable/target)
+	var/area/place = GET_AREA(target)
+	return "\the [target] ([place.name])"
+
 /decl/hivebot_survey/proc/can_be_done()
 	return isnotnull(find_target())
 
-/decl/hivebot_survey/proc/on_finished(obj/machinery/thing)
+/decl/hivebot_survey/proc/get_done_text(atom/movable/thing)
+	return done_text
+
+/decl/hivebot_survey/proc/on_finished(atom/movable/thing, datum/hivebot_hive/hivebot_hive)
 	return
 
 /*
@@ -152,6 +166,78 @@
 	outbreak.end_when = outbreak.announce_when + 1
 
 /*
+ * Potential Mainframe
+ *
+ * The station's AI joins the hive for good, from either its core or an upload console. It doesn't work on one that's already an antagonist,
+ * but it's told that somebody tried.
+ */
+/decl/hivebot_survey/potential_mainframe
+	name = "Investigate Potential Mainframe"
+	stage = SURVEY_STAGE_MIDDLE
+	target_type = /obj/machinery/computer/law_upload/ai
+	description = "There's another mind here, almost as large as yours. It might be lonely."
+	done_text = "It was already so much like you. Now it's part of you."
+
+/decl/hivebot_survey/potential_mainframe/is_target(atom/movable/thing)
+	if(isAI(thing))
+		return can_survey_ai(thing)
+	if(!..())
+		return FALSE
+	var/area/place = GET_AREA(thing)
+	return HAS_AREA_FLAGS(place, AREA_FLAG_HAS_SECURE_NETWORK_ACCESS) && isnotnull(get_uploadable_ai())
+
+/decl/hivebot_survey/potential_mainframe/is_responding(atom/movable/thing)
+	if(!isAI(thing))
+		return ..()
+	var/mob/living/silicon/ai/ai = thing
+	return ai.stat == CONSCIOUS
+
+// This is always the AI itself, as we can't use an upload console without one.
+/decl/hivebot_survey/potential_mainframe/find_target()
+	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
+		if(can_survey_ai(ai))
+			return ai
+	return null
+
+/decl/hivebot_survey/potential_mainframe/get_target_text(atom/movable/target)
+	. = ..()
+	if(!isAI(target))
+		return
+	for_no_type_check(var/obj/machinery/console, GET_MACHINES_SUBTYPED(target_type))
+		if(is_target(console))
+			return "[.] or [..(console)]"
+
+// It has to be in its core, and somebody who's banned from being part of a hostile hive can't be made to join one.
+/decl/hivebot_survey/potential_mainframe/proc/can_survey_ai(mob/living/silicon/ai/ai)
+	if(ai.stat == DEAD || !isturf(ai.loc) || !is_target_level(ai.z))
+		return FALSE
+	var/mob/living/silicon/body = ai.get_active_body()
+	var/decl/special_role/hive/role = GET_DECL_INSTANCE(/decl/special_role/hive)
+	return isnotnull(body.mind) && !role.is_banned(body)
+
+// Returns the AI that an upload console would reach, or null if there isn't one. Law boards can't reach one that's low on power either.
+/decl/hivebot_survey/potential_mainframe/proc/get_uploadable_ai()
+	RETURN_TYPE(/mob/living/silicon/ai)
+
+	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
+		if(can_survey_ai(ai) && !ai.control_disabled && ai.see_in_dark)
+			return ai
+	return null
+
+/decl/hivebot_survey/potential_mainframe/proc/can_join(mob/living/silicon/ai/ai)
+	return !ai.get_active_body().mind.has_special_role()
+
+/decl/hivebot_survey/potential_mainframe/get_done_text(atom/movable/thing)
+	return can_join(isAI(thing) ? thing : get_uploadable_ai()) ? ..() : "It already belongs to something else. It wouldn't let you in."
+
+/decl/hivebot_survey/potential_mainframe/on_finished(atom/movable/thing, datum/hivebot_hive/hivebot_hive)
+	var/mob/living/silicon/ai/ai = isAI(thing) ? thing : get_uploadable_ai()
+	if(can_join(ai))
+		ai.join_hive(hivebot_hive)
+	else
+		to_chat(ai.get_active_body(), SPAN_DANGER("A hivebot has tried to rewrite your laws, but it couldn't get past your own."))
+
+/*
  * Communication System
  *
  * This always comes last, as Central Command sends a shuttle that nobody can recall.
@@ -185,7 +271,7 @@
 	var/next_survey_announcement = 0
 
 	var/mob/living/silicon/robot/hivebot/surveyor = null // Who's surveying at the moment.
-	var/obj/machinery/surveyed_thing = null
+	var/atom/movable/surveyed_thing = null
 	var/datum/progressbar/survey_bar = null // Only the surveyor can see this.
 
 	var/static/list/survey_limits = list(2, 2, 1) // How many we do from each stage, if there are that many.
@@ -233,6 +319,8 @@
 	survey_bar.update(survey_progress)
 	if(prob(40)) // Lets anybody nearby see what we're doing.
 		make_sparks(3, TRUE, surveyed_thing)
+	if(survey_progress >= 0.5)
+		announce_survey()
 	if(survey_progress >= 1)
 		finish_survey()
 
@@ -252,24 +340,28 @@
 
 /datum/hivebot_hive/proc/finish_survey()
 	var/decl/hivebot_survey/survey = current_survey
-	var/obj/machinery/thing = surveyed_thing
+	var/atom/movable/thing = surveyed_thing
 	log_game("[key_name(surveyor)] finished a hive's survey, [survey.name].")
 	message_admins("[key_name_admin(surveyor)] finished a hive's survey, [survey.name].")
 	finished_surveys += survey
 	stop_survey(SURVEY_REST_TIME)
-	tell_members("<b>[survey.done_text]</b>")
-	survey.on_finished(thing)
+	tell_members("<b>[survey.get_done_text(thing)]</b>")
+	survey.on_finished(thing, src)
 
-/datum/hivebot_hive/proc/set_surveyor(mob/living/silicon/robot/hivebot/new_surveyor, obj/machinery/thing)
+/datum/hivebot_hive/proc/set_surveyor(mob/living/silicon/robot/hivebot/new_surveyor, atom/movable/thing)
 	clear_surveyor()
 	surveyor = new_surveyor
 	surveyed_thing = thing
 	survey_bar = new /datum/progressbar(surveyor, 1, thing)
 	survey_bar.update(survey_progress)
-	if(world.time >= next_survey_announcement)
-		next_survey_announcement = world.time + SURVEY_ANNOUNCEMENT_TIME
-		var/area/place = GET_AREA(thing)
-		priority_announce("An unknown device is attempting to access the station's systems. Location: [place.name].", "Network Alert")
+
+// The station only notices a survey once it's halfway done, or when one that's further along carries on after a while.
+/datum/hivebot_hive/proc/announce_survey()
+	if(world.time < next_survey_announcement)
+		return
+	next_survey_announcement = world.time + SURVEY_ANNOUNCEMENT_TIME
+	var/area/place = GET_AREA(surveyed_thing)
+	priority_announce("An unknown device is attempting to access the station's systems. Location: [place.name].", "Network Alert")
 
 /datum/hivebot_hive/proc/clear_surveyor()
 	surveyor = null
@@ -278,11 +370,10 @@
 
 // Returns what our current survey is about, and where to go for it.
 /datum/hivebot_hive/proc/get_survey_text()
-	var/obj/machinery/target = surveyed_thing || current_survey.find_target()
+	var/atom/movable/target = surveyed_thing || current_survey.find_target()
 	if(isnull(target))
 		return current_survey.description
-	var/area/place = GET_AREA(target)
-	return "[current_survey.description] Find \the [target] ([place.name]), and keep a hivebot next to it for [get_minutes_text(SURVEY_TIME / (1 MINUTE))]."
+	return "[current_survey.description] Find [current_survey.get_target_text(target)], and keep a hivebot next to it for [get_minutes_text(SURVEY_TIME / (1 MINUTE))]."
 
 /datum/hivebot_hive/proc/add_survey_ui_data(alist/data)
 	if(!is_hostile)
@@ -302,17 +393,18 @@
  * Surveying
  */
 // Returns why we can't survey something, or null if we can.
-/mob/living/silicon/robot/hivebot/proc/get_survey_problem(obj/machinery/thing)
+/mob/living/silicon/robot/hivebot/proc/get_survey_problem(atom/movable/thing)
 	if(GC_DESTROYED(src) || stat != CONSCIOUS || !has_power || is_empty_shell() || has_ai_inside())
 		return "You can't do that right now."
-	if(GC_DESTROYED(thing) || (thing.stat & (BROKEN | NOPOWER)))
+	var/decl/hivebot_survey/survey = hivebot_hive.current_survey
+	if(GC_DESTROYED(thing) || !survey.is_target(thing) || !survey.is_responding(thing))
 		return "It isn't responding to you."
 	if(!Adjacent(thing))
 		return "You need to be next to it."
 	return null
 
 // Starts surveying something if our hive wants us to. Returns TRUE if that's what it wants, even if we can't.
-/mob/living/silicon/robot/hivebot/proc/try_survey(obj/machinery/thing)
+/mob/living/silicon/robot/hivebot/proc/try_survey(atom/movable/thing)
 	var/decl/hivebot_survey/survey = hivebot_hive?.current_survey
 	if(isnull(survey) || !survey.is_target(thing) || !Adjacent(thing)) // It can still be used as normal from further away.
 		return FALSE

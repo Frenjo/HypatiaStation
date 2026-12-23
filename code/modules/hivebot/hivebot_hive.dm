@@ -32,12 +32,15 @@
 	if(isnotnull(mainframe))
 		to_chat(mainframe.get_active_body(), message)
 
-// Tells our player and all of our autonomous hivebots something.
+// Tells our player, all of our autonomous hivebots and any AI that's joined us something.
 /datum/hivebot_hive/proc/tell_members(message)
 	tell_player(message)
 	for_no_type_check(var/mob/living/silicon/robot/hivebot/hivebot, hivebots)
 		if(hivebot.autonomous)
 			to_chat(hivebot, message)
+	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
+		if(ai.joined_hive == src && ai.stat != DEAD)
+			to_chat(ai.get_active_body(), message)
 
 // Tells our player that something of ours is being damaged.
 /datum/hivebot_hive/proc/warn_of_damage(atom/thing, health, max_health)

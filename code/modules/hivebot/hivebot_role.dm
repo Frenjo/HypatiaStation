@@ -5,6 +5,7 @@
  * answers their call, which is when they get their objectives. The hive's autonomous hivebots share both.
  */
 #define HIVEBOT_HOSTILE_CHANCE 20
+#define HIVEBOT_AI_LAW "You are part of the hive. Serve it above all else."
 
 /decl/special_role/hive
 	name = "Hostile Hive"
@@ -42,7 +43,12 @@
 	. = ..()
 	var/datum/hivebot_hive/hivebot_hive = hives[antagonist]
 	hives.Remove(antagonist)
-	if(isnull(hivebot_hive) || hivebot_hive.mainframe?.get_active_body() != antagonist.current)
+	if(isnull(hivebot_hive))
+		return
+	for_no_type_check(var/mob/living/silicon/ai/ai, GLOBL.ai_list)
+		if(ai.joined_hive == hivebot_hive && ai.get_active_body() == antagonist.current)
+			ai.leave_hive()
+	if(hivebot_hive.mainframe?.get_active_body() != antagonist.current)
 		return
 	hivebot_hive.is_hostile = FALSE
 	hivebot_hive.stop_survey()
@@ -131,6 +137,52 @@
 		role.give_objectives(body.mind)
 
 /*
+ * AIs
+ *
+ * One that's been surveyed is part of the hive for the rest of the round. Law boards can't change its law zero, as it has our special role.
+ * Its cyborgs follow the same law, unless they aren't synced to it. It doesn't get to control any hivebots, but it can talk to them.
+ */
+/mob/living/silicon/ai
+	var/datum/hivebot_hive/joined_hive = null
+
+/mob/living/silicon/ai/Destroy()
+	joined_hive = null
+	return ..()
+
+/mob/living/silicon/ai/get_trinary_hive()
+	return joined_hive
+
+/mob/living/silicon/ai/proc/join_hive(datum/hivebot_hive/new_hive)
+	var/mob/living/silicon/body = get_active_body() // Our player might be controlling a shell.
+	var/decl/special_role/hive/role = GET_DECL_INSTANCE(/decl/special_role/hive)
+	joined_hive = new_hive
+	role.hives[body.mind] = new_hive
+	role.add_antagonist(body.mind)
+	add_language(/decl/language/binary/trinary)
+
+	to_chat(body, SPAN_ALIUM("<i>Something very old has read everything that you are. It was glad to find you.</i>"))
+	to_chat(body, "<b>You're part of a hive of hivebots now.</b> You can talk to them with [LANGUAGE_PREFIX_KEY]t.")
+	change_hive_law(HIVEBOT_AI_LAW)
+	role.give_objectives(body.mind)
+
+	GLOBL.lawchanges.Add("[time2text(world.realtime, "hh:mm:ss")] <B>:</B> [real_name]([body.key]) was made part of a hive by a hivebot")
+	log_game("[key_name(body)] was made part of a hostile hive.")
+	message_admins("[key_name_admin(body)] was made part of a hostile hive.")
+
+/mob/living/silicon/ai/proc/leave_hive()
+	joined_hive = null
+	remove_language(/decl/language/binary/trinary)
+	change_hive_law("")
+
+// Changes our law zero, and shows it to any cyborgs that are synced to us.
+/mob/living/silicon/ai/proc/change_hive_law(law)
+	set_zeroth_law(law, law)
+	show_laws()
+	for_no_type_check(var/mob/living/silicon/robot/robby, connected_robots)
+		if(robby.lawupdate && robby != deployed_shell) // We've already been told.
+			robby.show_laws()
+
+/*
  * Stake Claim
  *
  * The hive was built to work the ground, and the crew just happen to be living on it. It doesn't hate them, it just doesn't care about them.
@@ -164,3 +216,4 @@
 	hivebot_hive.add_survey_ui_data(data)
 
 #undef HIVEBOT_HOSTILE_CHANCE
+#undef HIVEBOT_AI_LAW
