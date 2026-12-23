@@ -47,9 +47,6 @@
 		if(isnull(cable) || cable.is_under_floor())
 			to_chat(hivebot, SPAN_WARNING("\The [src] has to be unpacked on top of an exposed cable."))
 			return FALSE
-	if(!hivebot.hivebot_hive.can_have_more(blueprint))
-		to_chat(hivebot, SPAN_WARNING("Your hive can't have any more of these."))
-		return FALSE
 	return TRUE
 
 /obj/item/hivebot_kit/proc/unpack(mob/living/silicon/robot/hivebot/hivebot)

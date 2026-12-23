@@ -16,6 +16,7 @@
 	power_state = USE_POWER_OFF
 
 	var/datum/hivebot_hive/hivebot_hive = null
+	var/number = 1 // Which of our kind we are, for telling us apart if our hive has several.
 
 	var/max_health = 100
 	var/health = 100
@@ -325,19 +326,35 @@
 /obj/machinery/hivebot/proc/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)
 	RETURN_TYPE(/alist)
 
+	var/area/place = GET_AREA(src)
 	return alist(
 		"id" = "\ref[src]",
-		"name" = name,
+		"name" = get_label(),
+		"desc" = get_blueprint()?.description,
 		"icon" = get_icon_css(icon, icon_state),
 		"status" = get_ui_status(),
-		"built" = TRUE,
-		"working" = is_working(),
+		"problem" = has_ui_problem(),
+		"place" = place?.name,
 		"bars" = get_ui_bars(),
 		"power" = get_ui_power(),
 		"parts" = get_part_ui_data(),
 		"in_range" = hivebot_hive.is_in_range(src),
 		"viewed" = mainframe.viewed_thing == src
 	)
+
+// Returns our name in the mainframe's window, such as "Radar 2".
+/obj/machinery/hivebot/proc/get_label()
+	. = get_title_text(replacetext(name, "hivebot ", ""))
+	if(hivebot_hive?.count_structures(type) > 1)
+		. += " [number]"
+
+// Returns TRUE if our tile should be red.
+/obj/machinery/hivebot/proc/has_ui_problem()
+	return !is_working()
+
+// Returns how full the second bar on our tile is as a percentage, or null if we don't have one.
+/obj/machinery/hivebot/proc/get_ui_charge()
+	return isnull(cell) ? null : round(cell.percent())
 
 /obj/machinery/hivebot/proc/get_ui_status()
 	if(is_working())
@@ -388,6 +405,13 @@
 // Returns a description of how quickly a part does something.
 /obj/machinery/hivebot/proc/get_speed_text(action, rating)
 	return rating > 1 ? "[action] [rating] times as fast" : "[action] at normal speed"
+
+// Returns some text with a capital at the start of each word.
+/proc/get_title_text(text)
+	var/list/words = splittext(text, " ")
+	for(var/i in 1 to length(words))
+		words[i] = capitalize(words[i])
+	return jointext(words, " ")
 
 // Returns a number of watts as kilowatts, such as "2.5 kW".
 /proc/get_kilowatt_text(watts)

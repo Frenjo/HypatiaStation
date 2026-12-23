@@ -220,7 +220,7 @@
 		tell_player("<b>[purpose.done_text]</b>")
 
 /*
- * The mainframe's Purpose tab, which is only there until one is chosen.
+ * The choice of purposes on the mainframe's Orders tab, which is only there until one is chosen.
  */
 /mob/living/silicon/hivebot_mainframe
 	var/decl/hivebot_purpose/confirming_purpose = null

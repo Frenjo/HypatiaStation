@@ -97,6 +97,12 @@
 		return "No Fuel"
 	return get_output() ? "Running" : "Standing By"
 
+/obj/machinery/hivebot/power_source/generator/has_ui_problem()
+	return ..() || (get_output() && get_fuel() <= 3)
+
+/obj/machinery/hivebot/power_source/generator/get_ui_charge()
+	return round(get_fuel() / get_max_fuel() * 100)
+
 /obj/machinery/hivebot/power_source/generator/get_ui_bars()
 	. = ..()
 	var/output = get_output()

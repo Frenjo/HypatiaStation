@@ -126,7 +126,7 @@
 		if(can_choose_purpose())
 			tell_player("<b>[get_unanswered_text()]</b>")
 			tell_player("<b>[HIVEBOT_NO_ORDERS_TEXT]</b>")
-			mainframe.ui_tab = "purpose"
+			mainframe.ui_tab = "orders"
 		else
 			tell_player("<b>Still nothing. It has to be louder.</b>")
 	else if(length(hopeful_messages) && time_left <= CALL_SILENCE_TIME * length(hopeful_messages) / 3)

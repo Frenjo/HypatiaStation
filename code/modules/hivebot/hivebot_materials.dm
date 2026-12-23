@@ -1,8 +1,8 @@
 /*
  * Hivebot Materials
  *
- * These are kept in the mainframe's own small store and the hivebot silo, see structures/silo.dm.
- * Anything that's added fills the mainframe first, while anything that's spent comes out of the silo first.
+ * These are kept in the mainframe's own small store and any hivebot silos, see structures/silo.dm.
+ * Anything that's added fills the mainframe first, while anything that's spent comes out of the silos first.
  */
 /datum/hivebot_hive
 	// Every material that we can store.
@@ -19,20 +19,12 @@
 		/obj/item/ore/plasma = /decl/material/plasma
 	)
 
-// Returns our silo if it can be used, or null if there isn't one.
-/datum/hivebot_hive/proc/get_working_silo()
-	RETURN_TYPE(/obj/machinery/hivebot/silo)
-
-	var/obj/machinery/hivebot/silo/silo = locate() in structures
-	return silo?.is_working() ? silo : null
-
 // Returns everything that we can spend materials from, in the order that they're used.
 /datum/hivebot_hive/proc/get_material_containers()
 	RETURN_TYPE(/list/datum/component/material_container)
 
 	. = list()
-	var/obj/machinery/hivebot/silo/silo = get_working_silo()
-	if(isnotnull(silo))
+	for_no_type_check(var/obj/machinery/hivebot/silo/silo, get_online_structures(/obj/machinery/hivebot/silo))
 		. += silo.get_component(/datum/component/material_container)
 	if(isnotnull(mainframe))
 		. += mainframe.get_component(/datum/component/material_container)
@@ -54,9 +46,13 @@
 /datum/hivebot_hive/proc/is_material_store(atom/target)
 	return target == mainframe || istype(target, /obj/machinery/hivebot/silo)
 
+// Returns TRUE if a store shares its materials with the rest of our hive.
+/datum/hivebot_hive/proc/is_store_online(atom/movable/store)
+	return store == mainframe || (store in get_online_structures(/obj/machinery/hivebot/silo))
+
 // Takes up to some sheets of steel from our mainframe or silo to fill a hivebot's tool. Returns how many sheets it took.
 /datum/hivebot_hive/proc/take_steel(atom/movable/store, mob/user, sheets)
-	if(store != mainframe && store != get_working_silo())
+	if(!is_store_online(store))
 		to_chat(user, SPAN_WARNING("\The [store] isn't working."))
 		return 0
 	sheets = min(sheets, floor(get_material_amount(/decl/material/steel) / (1 MATERIAL_SHEET)))
@@ -110,7 +106,7 @@
 	return (material_type in accepted_materials) ? material_type : null
 
 // Adds sheets, ore, or a bag of either to one of our stores. Returns FALSE if it isn't any of those.
-// A store that can't smelt only holds sheets, and isn't connected to our other one. ore_yield is how many sheets each piece of ore makes.
+// A store that can't smelt only holds sheets, and isn't connected to our others. ore_yield is how many sheets each piece of ore makes.
 /datum/hivebot_hive/proc/insert_materials(obj/item/I, mob/user, atom/movable/store, can_smelt = TRUE, ore_yield = 1)
 	var/list/obj/item/things = list(I)
 	if(istype(I, /obj/item/bag/ore) || istype(I, /obj/item/bag/sheetsnatcher))
@@ -123,7 +119,7 @@
 		return FALSE
 
 	var/list/datum/component/material_container/containers = list()
-	if(can_smelt)
+	if(can_smelt && is_store_online(store))
 		for_no_type_check(var/datum/component/material_container/container, get_material_containers())
 			containers.Insert(1, container) // The other way around from how they're spent.
 	else
@@ -172,11 +168,18 @@
 	report_outsider(user, SPAN_NOTICE("[user] has added [description] to \the [store]."))
 	return TRUE
 
-// Returns what anything that we make comes out of, or null if there's nothing left.
+// Returns what anything that we make comes out of, or null if there's nothing left. This is whichever silo is closest to our camera.
 /datum/hivebot_hive/proc/get_dispenser()
 	RETURN_TYPE(/atom/movable)
 
-	return get_working_silo() || mainframe
+	. = mainframe
+	var/turf/camera = GET_TURF(mainframe?.get_camera_radar()) || GET_TURF(mainframe)
+	var/nearest_distance = INFINITY
+	for_no_type_check(var/obj/machinery/hivebot/silo/silo, get_online_structures(/obj/machinery/hivebot/silo))
+		var/distance = silo.z == camera?.z ? get_dist(silo, camera) : 1000 // Another level is always further away.
+		if(distance < nearest_distance)
+			nearest_distance = distance
+			. = silo
 
 // Creates something next to our dispenser or another source, which is given the provided argument. Returns the new item.
 /datum/hivebot_hive/proc/dispense(item_type, argument, atom/movable/source = get_dispenser())
@@ -189,7 +192,7 @@
 /datum/hivebot_hive/proc/make_kit(decl/hivebot_blueprint/blueprint)
 	RETURN_TYPE(/obj/item/hivebot_kit)
 
-	if(isnull(get_dispenser()) || !can_make_structure(blueprint) || !can_have_more(blueprint))
+	if(isnull(get_dispenser()) || !can_make_structure(blueprint))
 		return null
 	if(!use_materials(blueprint.kit_cost))
 		return null

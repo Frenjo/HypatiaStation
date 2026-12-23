@@ -8,7 +8,6 @@
 	description = "Turns sunlight into power, so the generator burns less plasma. Rock and walls block the sun, so panels need open ground."
 
 	kit_cost = alist(/decl/material/steel = 10 MATERIAL_SHEETS, /decl/material/glass = 15 MATERIAL_SHEETS)
-	max_count = 4
 	required_system = /decl/hivebot_system/solar_power
 
 /obj/machinery/hivebot/power_source/solar

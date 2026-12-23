@@ -196,9 +196,8 @@
 	for_no_type_check(var/obj/item/implant/hivebot/implant, hivebot_hive.implants)
 		data["implants"] += list(implant.get_ui_data(src))
 	data["implant_cost"] = get_cost_ui_data(hivebot_hive.implant_cost)
-	var/can_make = hivebot_hive.has_system(/decl/hivebot_system/neural_links)
-	data["implant_available"] = can_make && hivebot_hive.has_materials(hivebot_hive.implant_cost)
-	data["neural_problem"] = can_make ? null : "Recover [/decl/hivebot_system/neural_links::name] first."
+	data["has_neural_links"] = hivebot_hive.has_system(/decl/hivebot_system/neural_links)
+	data["implant_available"] = data["has_neural_links"] && hivebot_hive.has_materials(hivebot_hive.implant_cost)
 
 // We can't tell anything about somebody unless we can reach them.
 /obj/item/implant/hivebot/proc/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)

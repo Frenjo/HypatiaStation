@@ -55,8 +55,7 @@
 		move_to_hivebot()
 		hivebot_hive?.lose_mainframe()
 	hivebot_hive = null
-	picked_hivebot = null
-	picked_structure = null
+	picked_thing = null
 	viewed_thing = null
 	anchored_radar = null
 	clear_radar_blips()
@@ -82,6 +81,7 @@
 	else
 		to_chat(src, "<b>You are a hivebot mainframe. You fell dormant for a while, but your hive is still here.</b>")
 	to_chat(src, "<b>Click on yourself to open your window, where you can manage your hivebots and base.</b>")
+	to_chat(src, "<b>The buttons along the bottom of your screen make kits for new structures, which a hivebot has to unpack.</b>")
 	to_chat(src, "<b>Use [LANGUAGE_PREFIX_KEY]t to speak to the rest of your hive in trinary.</b>")
 	show_laws()
 	hivebot_hive.share_hostility(src)

@@ -52,6 +52,10 @@
 		return "No Power Cell"
 	return power_node.has_power ? "Charging" : "Not Enough Charge"
 
+// We're only a problem if we aren't on our way to being ready.
+/obj/machinery/hivebot/warp_beacon/has_ui_problem()
+	return ..() && !power_node.has_power
+
 // Our power cell is only for warping.
 /obj/machinery/hivebot/warp_beacon/get_cell_effect()
 	var/warps = floor(cell.maxcharge / WARP_CHARGE)
@@ -71,21 +75,24 @@
 	var/is_warping = FALSE
 	var/next_warp_time = 0
 
-// Returns why we can't warp home at the moment, or null if we can.
-/mob/living/silicon/robot/hivebot/proc/get_warp_problem()
-	var/obj/machinery/hivebot/warp_beacon/beacon = hivebot_hive?.get_structure(/obj/machinery/hivebot/warp_beacon)
-	return isnull(beacon) ? "We don't have a warp beacon." : beacon.get_warp_problem(src)
-
 /mob/living/silicon/robot/hivebot/proc/warp_home_verb()
 	set category = "Robot Commands"
 	set name = "Warp Home"
-	set desc = "Warp back to your hive's warp beacon. You have to stay still while you warp."
+	set desc = "Warp back to one of your hive's warp beacons. You have to stay still while you warp."
 
-	var/problem = get_warp_problem()
+	var/list/obj/machinery/hivebot/warp_beacon/beacons = list()
+	for(var/obj/machinery/hivebot/warp_beacon/possible_beacon in hivebot_hive?.structures)
+		beacons.Add(possible_beacon)
+	if(!length(beacons))
+		to_chat(src, SPAN_WARNING("We don't have a warp beacon."))
+		return
+	var/obj/machinery/hivebot/warp_beacon/beacon = hivebot_hive.ask_for_structure(src, beacons, "Which warp beacon do you want to go to?")
+	if(isnull(beacon))
+		return
+	var/problem = beacon.get_warp_problem(src)
 	if(isnotnull(problem))
 		to_chat(src, SPAN_WARNING(problem))
 		return
-	var/obj/machinery/hivebot/warp_beacon/beacon = hivebot_hive.get_structure(/obj/machinery/hivebot/warp_beacon)
 	beacon.warp(src)
 
 // Returns why a hivebot can't warp to us at the moment, or null if it can.
@@ -96,6 +103,8 @@
 		return "It's been destroyed."
 	if(!is_working())
 		return "The warp beacon needs more charge."
+	if(!hivebot_hive.is_in_range(src))
+		return "The warp beacon is out of range."
 	if(!hivebot_hive.is_in_range(hivebot))
 		return "It's out of range."
 	if(!isturf(hivebot.loc))

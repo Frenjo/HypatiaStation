@@ -58,18 +58,53 @@
 	hivebots.Remove(hivebot)
 	hivebot.hivebot_hive = null
 	update_radio(hivebot)
-	if(mainframe?.picked_hivebot == hivebot)
-		mainframe.picked_hivebot = null
+	if(mainframe?.picked_thing == hivebot)
+		mainframe.picked_thing = null
 
+// Adds a structure next to the others of its kind, with the lowest number that none of them are using.
 /datum/hivebot_hive/proc/add_structure(obj/machinery/hivebot/structure)
 	structure.hivebot_hive = src
-	structures.Add(structure)
+	structure.number = 1
+	var/position = length(structures) + 1
+	for(var/i in 1 to length(structures))
+		var/obj/machinery/hivebot/other = structures[i]
+		if(other.type != structure.type)
+			continue
+		if(other.number != structure.number) // One of them has been taken down since.
+			position = i
+			break
+		structure.number++
+		position = i + 1
+	structures.Insert(position, structure)
 
 /datum/hivebot_hive/proc/remove_structure(obj/machinery/hivebot/structure)
 	structures.Remove(structure)
 	structure.hivebot_hive = null
-	if(mainframe?.picked_structure == structure)
-		mainframe.picked_structure = null
+	if(mainframe?.picked_thing == structure)
+		mainframe.picked_thing = null
+
+// Returns every structure of a type that's working and in range.
+/datum/hivebot_hive/proc/get_online_structures(structure_type)
+	RETURN_TYPE(/list/obj/machinery/hivebot)
+
+	. = list()
+	for_no_type_check(var/obj/machinery/hivebot/structure, structures)
+		if(istype(structure, structure_type) && structure.is_working() && is_in_range(structure))
+			. += structure
+
+// Asks one of our players to pick from some of our structures, unless there's only one.
+/datum/hivebot_hive/proc/ask_for_structure(mob/user, list/obj/machinery/hivebot/choices, question)
+	RETURN_TYPE(/obj/machinery/hivebot)
+
+	if(length(choices) <= 1)
+		return length(choices) ? choices[1] : null
+	var/list/named_choices = list()
+	for_no_type_check(var/obj/machinery/hivebot/structure, choices)
+		var/area/place = GET_AREA(structure)
+		named_choices["[structure.get_label()] ([place?.name])"] = structure
+	var/choice = input(user, question, "Hive") as null | anything in named_choices
+	var/obj/machinery/hivebot/picked = isnull(choice) ? null : named_choices[choice]
+	return (picked in structures) ? picked : null
 
 // Returns how many hivebots we have, including any that are being built.
 /datum/hivebot_hive/proc/count_hivebots()
@@ -130,10 +165,6 @@
 		if(istype(structure, structure_type) && (!only_working || structure.is_working()))
 			.++
 
-// Returns TRUE if we haven't reached the limit for a type of structure.
-/datum/hivebot_hive/proc/can_have_more(decl/hivebot_blueprint/blueprint)
-	return count_structures(blueprint.structure_type) < blueprint.max_count
-
 // Returns TRUE if we've recovered whatever we need to make a type of structure.
 /datum/hivebot_hive/proc/can_make_structure(decl/hivebot_blueprint/blueprint)
 	return isnull(blueprint.required_system) || has_system(blueprint.required_system)
@@ -149,8 +180,10 @@
 		return FALSE
 	if(mainframe_turf.z == place.z)
 		return TRUE
-	var/obj/machinery/hivebot/relay/relay = get_online_relay()
-	return relay?.can_reach_level(place.z) || (isstationlevel(place.z) && has_ai_network())
+	for_no_type_check(var/obj/machinery/hivebot/relay/relay, get_online_relays())
+		if(relay.can_reach_level(place.z))
+			return TRUE
+	return isstationlevel(place.z) && has_ai_network()
 
 // Returns the closest hivebot that nobody's using, or null if there aren't any. Any with power come first, as one without can't move.
 /datum/hivebot_hive/proc/get_nearest_empty_hivebot(atom/location)

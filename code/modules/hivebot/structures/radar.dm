@@ -113,7 +113,7 @@
 /obj/machinery/hivebot/radar/proc/warn_of_contacts()
 	if(!length(unreported_directions) || world.time < next_warning_time)
 		return
-	hivebot_hive?.tell_player(SPAN_WARNING("Your [name] has picked up movement to the [english_list(unreported_directions)]."))
+	hivebot_hive?.tell_player(SPAN_WARNING("Your [lowertext(get_label())] has picked up movement to the [english_list(unreported_directions)]."))
 	unreported_directions.Cut()
 	next_warning_time = world.time + RADAR_WARNING_COOLDOWN
 
@@ -158,6 +158,13 @@
 	anchored_radar = radar
 	view_thing(null)
 	update_action_buttons()
+
+// Asks our player which radar they want their camera to be at, if there's more than one.
+/mob/living/silicon/hivebot_mainframe/proc/select_radar()
+	var/list/obj/machinery/hivebot/radars = hivebot_hive.get_online_structures(/obj/machinery/hivebot/radar)
+	var/obj/machinery/hivebot/radar/radar = hivebot_hive.ask_for_structure(src, radars, "Which radar do you want to jump to?")
+	if(radar?.can_scan())
+		anchor_to_radar(radar)
 
 // Returns the radar that our camera's at, or null if it isn't at one.
 /mob/living/silicon/hivebot_mainframe/proc/get_camera_radar()
@@ -215,7 +222,10 @@
 	if(!.)
 		return
 	var/mob/living/silicon/hivebot_mainframe/mainframe = owner
-	mainframe.anchor_to_radar(is_at_radar() ? null : mainframe.hivebot_hive.get_online_radar())
+	if(is_at_radar())
+		mainframe.anchor_to_radar(null)
+	else
+		mainframe.select_radar()
 
 /datum/action/jump_to_radar/get_button_name()
 	return is_at_radar() ? "Return to Mainframe" : name
