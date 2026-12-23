@@ -31,7 +31,7 @@
 		else
 			O.forceMove(src)
 
-	ChangeTurf(/turf/open/floor/plating/metal)
+	change_turf(/turf/open/floor/plating/metal)
 
 /turf/closed/wall/reinforced/attack_hand(mob/user)
 	if(MUTATION_HULK in user.mutations)

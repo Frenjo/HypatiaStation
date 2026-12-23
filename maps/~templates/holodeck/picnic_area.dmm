@@ -1,0 +1,150 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"ab" = (
+/obj/structure/flora/ausbushes/sparsegrass,
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"ac" = (
+/obj/structure/flora/ausbushes/ywflowers,
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"ad" = (
+/obj/structure/flora/ausbushes/brflowers,
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"ae" = (
+/obj/structure/flora/ausbushes/brflowers,
+/obj/effect/decal/floor/siding/wood/border,
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"af" = (
+/obj/structure/flora/ausbushes/ywflowers,
+/obj/effect/decal/floor/siding/wood/border,
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"ag" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/holo{
+	icon_state = "asteroid"
+	},
+/area/special/holodeck/alpha)
+"ah" = (
+/obj/structure/flora/ausbushes/grassybush,
+/obj/effect/decal/floor/siding/wood/border{
+	dir = 5
+	},
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"ai" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	icon_state = "asteroid"
+	},
+/area/special/holodeck/alpha)
+"aj" = (
+/obj/structure/table/holo/wood,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/holo{
+	icon_state = "asteroid"
+	},
+/area/special/holodeck/alpha)
+"ak" = (
+/obj/structure/flora/ausbushes/grassybush,
+/obj/effect/decal/floor/siding/wood/border{
+	dir = 9
+	},
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"al" = (
+/obj/structure/flora/ausbushes/grassybush,
+/obj/effect/decal/floor/siding/wood/border{
+	dir = 6
+	},
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"am" = (
+/obj/structure/flora/ausbushes/grassybush,
+/obj/effect/decal/floor/siding/wood/border{
+	dir = 10
+	},
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"an" = (
+/obj/structure/flora/ausbushes/brflowers,
+/obj/effect/decal/floor/siding/wood/border{
+	dir = 1
+	},
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+"ao" = (
+/obj/structure/flora/ausbushes/ywflowers,
+/obj/effect/decal/floor/siding/wood/border{
+	dir = 1
+	},
+/turf/open/floor/holo/grass,
+/area/special/holodeck/alpha)
+
+(1,1,1) = {"
+aa
+ac
+ae
+ag
+ah
+al
+ag
+an
+ac
+aa
+"}
+(2,1,1) = {"
+ab
+ad
+af
+ag
+ai
+ai
+ag
+ao
+ad
+ab
+"}
+(3,1,1) = {"
+aa
+ac
+ae
+ag
+aj
+aj
+ag
+an
+ac
+aa
+"}
+(4,1,1) = {"
+ab
+ad
+af
+ag
+ai
+ai
+ag
+ao
+ad
+ab
+"}
+(5,1,1) = {"
+aa
+ac
+ae
+ag
+ak
+am
+ag
+an
+ac
+aa
+"}

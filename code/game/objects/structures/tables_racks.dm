@@ -56,7 +56,7 @@
 					type++
 					tabledirs |= direction
 			var/base = "table"
-			if(istype(src, /obj/structure/table/woodentable))
+			if(istype(src, /obj/structure/table/woodentable) || istype(src, /obj/structure/table/holo/wood))
 				base = "wood"
 			if(istype(src, /obj/structure/table/reinforced))
 				base = "rtable"
@@ -201,7 +201,7 @@
 					icon_state = "reinf_tabledir2"
 				if(6)
 					icon_state = "reinf_tabledir3"
-		else if(istype(src, /obj/structure/table/woodentable))
+		else if(istype(src, /obj/structure/table/woodentable) || istype(src, /obj/structure/table/holo/wood))
 			switch(table_type)
 				if(0)
 					icon_state = "wood_table"

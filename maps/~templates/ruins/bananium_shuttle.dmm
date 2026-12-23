@@ -1,0 +1,675 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/space,
+/area/space)
+"ab" = (
+/turf/closed/rock,
+/area/space)
+"ac" = (
+/turf/open/floor/plating/asteroid/airless,
+/area/space)
+"ad" = (
+/turf/closed/wall/shuttle/corner/exterior/white/nw,
+/area/external/abandoned/bananium_shuttle)
+"ae" = (
+/turf/closed/rock,
+/area/external/abandoned/bananium_shuttle)
+"af" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 5
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/abandoned/bananium_shuttle)
+"ag" = (
+/turf/closed/wall/shuttle/corner/exterior/white/sw,
+/area/external/abandoned/bananium_shuttle)
+"ah" = (
+/turf/closed/wall/shuttle{
+	icon_state = "swall12"
+	},
+/area/external/abandoned/bananium_shuttle)
+"ai" = (
+/turf/open/floor/airless,
+/area/external/abandoned/bananium_shuttle)
+"aj" = (
+/turf/closed/wall/shuttle/corner/exterior/white/se,
+/area/external/abandoned/bananium_shuttle)
+"ak" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/plating/asteroid/airless,
+/area/external/abandoned/bananium_shuttle)
+"al" = (
+/obj/item/shard,
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/bananium_shuttle)
+"am" = (
+/turf/closed/wall/shuttle/corner/exterior/white/ne,
+/area/external/abandoned/bananium_shuttle)
+"an" = (
+/turf/open/floor/plating/asteroid/airless,
+/area/external/abandoned/bananium_shuttle)
+"ao" = (
+/obj/item/shard{
+	icon_state = "small"
+	},
+/turf/open/floor/plating/asteroid/airless,
+/area/external/abandoned/bananium_shuttle)
+"ap" = (
+/obj/item/shard{
+	icon_state = "medium"
+	},
+/turf/open/floor/airless,
+/area/external/abandoned/bananium_shuttle)
+"aq" = (
+/obj/item/pickaxe,
+/turf/open/floor/airless,
+/area/external/abandoned/bananium_shuttle)
+"ar" = (
+/obj/machinery/door/unpowered/shuttle,
+/turf/open/floor/airless,
+/area/external/abandoned/bananium_shuttle)
+"as" = (
+/obj/item/ore/bananium,
+/turf/open/floor/airless,
+/area/external/abandoned/bananium_shuttle)
+"at" = (
+/obj/structure/closet/crate,
+/obj/item/ore/bananium,
+/obj/item/ore/bananium,
+/obj/item/ore/bananium,
+/obj/item/ore/bananium,
+/obj/item/ore/bananium,
+/turf/open/floor/airless,
+/area/external/abandoned/bananium_shuttle)
+"au" = (
+/obj/structure/closet/crate,
+/obj/item/ore/bananium,
+/obj/item/ore/bananium,
+/obj/item/ore/bananium,
+/obj/item/ore/bananium,
+/turf/open/floor/airless,
+/area/external/abandoned/bananium_shuttle)
+"av" = (
+/obj/structure/closet/crate{
+	icon_state = "crateopen";
+	opened = 1
+	},
+/obj/item/ore/bananium,
+/turf/open/floor/airless,
+/area/external/abandoned/bananium_shuttle)
+"aw" = (
+/obj/structure/shuttle/engine/heater{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/external/abandoned/bananium_shuttle)
+"ax" = (
+/obj/structure/shuttle/engine/propulsion/right{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/external/abandoned/bananium_shuttle)
+"ay" = (
+/obj/structure/shuttle/engine/propulsion{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/external/abandoned/bananium_shuttle)
+"az" = (
+/obj/structure/shuttle/engine/propulsion/left{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/shuttle/airless,
+/area/external/abandoned/bananium_shuttle)
+
+(1,1,1) = {"
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+"}
+(6,1,1) = {"
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+"}
+(7,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+"}
+(8,1,1) = {"
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+"}
+(9,1,1) = {"
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+aa
+aa
+aa
+"}
+(10,1,1) = {"
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+ac
+aa
+aa
+aa
+"}
+(11,1,1) = {"
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+ac
+ac
+aa
+aa
+"}
+(12,1,1) = {"
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+ac
+aa
+"}
+(13,1,1) = {"
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+"}
+(14,1,1) = {"
+aa
+ab
+ab
+ab
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+ab
+aa
+"}
+(15,1,1) = {"
+aa
+ab
+ab
+ab
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+"}
+(16,1,1) = {"
+aa
+ab
+aa
+aa
+aa
+ad
+ae
+ae
+af
+ag
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+"}
+(17,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ah
+ae
+ae
+ai
+ah
+ab
+ab
+ab
+ab
+ac
+ab
+ab
+"}
+(18,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+aj
+ae
+ak
+al
+am
+ag
+ab
+ab
+ab
+ac
+ab
+ab
+"}
+(19,1,1) = {"
+aa
+aa
+aa
+aa
+ah
+an
+ao
+ai
+ai
+ai
+ah
+ab
+ab
+ab
+ac
+ac
+ac
+"}
+(20,1,1) = {"
+aa
+aa
+aa
+aa
+ah
+ai
+ai
+ai
+ap
+aq
+ah
+ab
+ab
+ab
+aa
+aa
+aa
+"}
+(21,1,1) = {"
+aa
+aa
+aa
+aa
+ar
+ai
+ai
+ai
+ai
+ai
+ar
+ab
+ab
+aa
+aa
+aa
+aa
+"}
+(22,1,1) = {"
+aa
+aa
+aa
+aa
+ar
+ai
+ai
+as
+ai
+ai
+ar
+ab
+ab
+aa
+aa
+aa
+aa
+"}
+(23,1,1) = {"
+aa
+aa
+aa
+aa
+ah
+at
+ai
+ai
+ai
+au
+ah
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(24,1,1) = {"
+aa
+aa
+aa
+aa
+ah
+at
+ai
+as
+ai
+at
+ah
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(25,1,1) = {"
+aa
+aa
+aa
+aa
+ah
+av
+as
+ai
+ai
+at
+ah
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(26,1,1) = {"
+aa
+aa
+aa
+aa
+ah
+ai
+ai
+as
+as
+ai
+ah
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(27,1,1) = {"
+aa
+aa
+aa
+aa
+am
+aw
+aw
+aw
+aw
+aw
+aj
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(28,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ax
+ay
+ay
+ay
+az
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

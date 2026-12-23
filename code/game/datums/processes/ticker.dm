@@ -223,20 +223,16 @@ PROCESS_DEF(ticker)
 			previously_buckled[M] = M.buckled
 			M.buckled = temp_buckle				//buckles the mob so it can't do anything
 			M.client?.screen.Add(cinematic)	//show every client the cinematic
-	else	//nuke kills everyone on z-level 1 to prevent "hurr-durr I survived"
+	else	//nuke kills everyone on the station's level to prevent "hurr-durr I survived"
 		for_no_type_check(var/mob/living/M, GLOBL.living_mob_list)
 			previously_buckled[M] = M.buckled
 			M.buckled = temp_buckle
 			M.client?.screen.Add(cinematic)
 
-			switch(M.z)
-				if(0)	//inside a crate or something
-					if(isstationlevel(GET_TURF_Z(M)))				//we don't use M.death(0) because it calls a for(/mob) loop and
-						M.health = 0
-						M.stat = DEAD
-				if(1)	//on a z-level 1 turf.
-					M.health = 0
-					M.stat = DEAD
+			// This gets the turf so that it includes anybody inside a crate or something.
+			if(isstationlevel(GET_TURF_Z(M)))	//we don't use M.death(0) because it calls a for(/mob) loop and
+				M.health = 0
+				M.stat = DEAD
 
 	//Now animate the cinematic
 	switch(station_missed)

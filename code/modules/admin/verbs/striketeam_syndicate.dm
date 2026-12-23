@@ -64,6 +64,7 @@ GLOBAL_GLOBL_INIT(sent_syndicate_strike_team, 0)
 		commandos += candidate//Add their ghost to commandos.
 
 //Spawns commandos and equips them.
+	load_base(/datum/map_template/base/syndicate_mothership)
 	var/decl/special_role/syndicate_commando/commando_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	for_no_type_check(var/obj/effect/landmark/L, GLOBL.landmark_list)
 		if(syndicate_commando_number<=0)	break

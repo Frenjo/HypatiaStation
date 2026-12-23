@@ -89,7 +89,7 @@
 		qdel(target)
 	else if(ispath(result_type, /turf))
 		var/turf/place = target
-		place.ChangeTurf(result_type)
+		place.change_turf(result_type)
 	else
 		new result_type(target)
 

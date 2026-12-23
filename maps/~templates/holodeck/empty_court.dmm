@@ -1,0 +1,145 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/effect/decal/floor/coloured/red{
+	dir = 9
+	},
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+"ab" = (
+/obj/effect/decal/floor/coloured/red{
+	dir = 1
+	},
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+"ac" = (
+/obj/effect/decal/floor/coloured/red{
+	dir = 5
+	},
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+"ad" = (
+/obj/effect/decal/floor/coloured/red{
+	dir = 8
+	},
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+"ae" = (
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+"af" = (
+/obj/effect/decal/floor/coloured/red{
+	dir = 4
+	},
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+"ag" = (
+/obj/effect/decal/floor/coloured/green{
+	dir = 8
+	},
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+"ah" = (
+/obj/effect/decal/floor/coloured/green{
+	dir = 4
+	},
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+"ai" = (
+/obj/effect/decal/floor/coloured/green{
+	dir = 10
+	},
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+"aj" = (
+/obj/effect/decal/floor/coloured/green,
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+"ak" = (
+/obj/effect/decal/floor/coloured/green{
+	dir = 6
+	},
+/turf/open/floor/holo{
+	icon_state = "floor"
+	},
+/area/special/holodeck/alpha)
+
+(1,1,1) = {"
+aa
+ad
+ad
+ad
+ad
+ag
+ag
+ag
+ag
+ai
+"}
+(2,1,1) = {"
+ab
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+aj
+"}
+(3,1,1) = {"
+ab
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+aj
+"}
+(4,1,1) = {"
+ab
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+aj
+"}
+(5,1,1) = {"
+ac
+af
+af
+af
+af
+ah
+ah
+ah
+ah
+ak
+"}

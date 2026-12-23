@@ -845,7 +845,7 @@
 
 	for(var/mob/living/carbon/h in GLOBL.mob_list)
 		var/turf/temp_turf = GET_TURF(h)
-		if((temp_turf.z != 1 && temp_turf.z != 5) || h.stat != CONSCIOUS) //Not on mining or the station. Or dead
+		if((isnotstationlevel(temp_turf.z) && isnotmininglevel(temp_turf.z)) || h.stat != CONSCIOUS) //Not on mining or the station. Or dead
 			continue
 		creatures += h
 

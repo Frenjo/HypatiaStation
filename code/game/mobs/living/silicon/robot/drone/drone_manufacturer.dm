@@ -5,6 +5,7 @@
 	icon_state = "drone_fab_idle"
 	density = TRUE
 	anchored = TRUE
+	bound_width = 64
 
 	power_usage = alist(
 		USE_POWER_IDLE = 20,

@@ -37,7 +37,7 @@
 	var/area_flags
 	// The base turf type of the area, which can be used to override the z-level's base turf.
 	var/turf/base_turf
-	// The list containing all turfs in the area.
+	// The list containing all turfs in the area, or null for space. Use get_area_turfs() if the area could be either.
 	var/list/turf/turf_list = list()
 	// The list containing all machines in the area.
 	var/list/obj/machinery/machines_list = list()

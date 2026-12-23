@@ -21,7 +21,7 @@
 		else
 			O.forceMove(src)
 
-	ChangeTurf(/turf/open/floor/plating/metal)
+	change_turf(/turf/open/floor/plating/metal)
 
 // Vault
 /turf/closed/wall/vault

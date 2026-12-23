@@ -120,6 +120,8 @@
 	var/sanity = TRUE
 
 /turf/open/floor/plating/asteroid/airless/cave/New(loc, new_length = null, go_backwards = TRUE, exclude_dir = -1)
+	. = ..() // This has to be first, as it adds us to our current area's turf list and make_tunnel() changes our area.
+
 	// If new_length (arg2) isn't defined, get a random length; otherwise assign our length to the length arg.
 	if(isnull(new_length))
 		length = rand(25, 50)
@@ -135,7 +137,6 @@
 	make_tunnel(forward_cave_dir)
 	if(go_backwards)
 		make_tunnel(backward_cave_dir)
-	. = ..()
 
 /turf/open/floor/plating/asteroid/airless/cave/initialise()
 	. = ..()
@@ -146,8 +147,7 @@
 	// Changes our area to the cave type.
 	var/area/external/asteroid/cave/cave_area = new /area/external/asteroid/cave()
 	cave_area.name += "[x]:[y]:[z]"
-	cave_area.contents.Add(src)
-	cave_area.turf_list.Add(src)
+	cave_area.take_turfs(list(src))
 
 	var/turf/closed/rock/tunnel = src
 	var/next_angle = pick(45, -45)
@@ -172,7 +172,7 @@
 		if(istype(tunnel))
 			// Small chance to have forks in our tunnel; otherwise dig our tunnel.
 			if(i > 3 && prob(20))
-				new type(tunnel, rand(10, 15), 0, target_dir)
+				tunnel.change_turf(type, rand(10, 15), 0, target_dir)
 			else
 				spawn_floor(cave_area, tunnel)
 		else // We hit space/normal/wall, stop our tunnel.
@@ -193,9 +193,8 @@
 		return
 
 	spawn_monster(T)
-	var/turf/open/floor/plating/asteroid/airless/new_turf = T.ChangeTurf(/turf/open/floor/plating/asteroid/airless)
-	cave_area.contents.Add(new_turf)
-	cave_area.turf_list.Add(new_turf)
+	var/turf/open/floor/plating/asteroid/airless/new_turf = T.change_turf(/turf/open/floor/plating/asteroid/airless)
+	cave_area.take_turfs(list(new_turf))
 
 /turf/open/floor/plating/asteroid/airless/cave/proc/spawn_monster(turf/T)
 	if(!prob(2))

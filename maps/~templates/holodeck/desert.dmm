@@ -1,0 +1,124 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/open/floor/holo{
+	icon_state = "asteroid"
+	},
+/area/special/holodeck/alpha)
+"ab" = (
+/turf/open/floor/holo{
+	icon_state = "asteroid6"
+	},
+/area/special/holodeck/alpha)
+"ac" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/turf/open/floor/holo{
+	icon_state = "asteroid"
+	},
+/area/special/holodeck/alpha)
+"ad" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "asteroid8"
+	},
+/area/special/holodeck/alpha)
+"ae" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "asteroid2"
+	},
+/area/special/holodeck/alpha)
+"af" = (
+/obj/structure/flora/ausbushes/sparsegrass,
+/turf/open/floor/holo{
+	icon_state = "asteroid"
+	},
+/area/special/holodeck/alpha)
+"ag" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "asteroid11"
+	},
+/area/special/holodeck/alpha)
+"ah" = (
+/turf/open/floor/holo{
+	icon_state = "asteroid7"
+	},
+/area/special/holodeck/alpha)
+"ai" = (
+/turf/open/floor/holo{
+	icon_state = "asteroid5"
+	},
+/area/special/holodeck/alpha)
+"aj" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "asteroid1"
+	},
+/area/special/holodeck/alpha)
+"ak" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "asteroid3"
+	},
+/area/special/holodeck/alpha)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+ah
+aa
+aa
+aa
+aa
+af
+"}
+(2,1,1) = {"
+aa
+ac
+ae
+aa
+aa
+ah
+ac
+aa
+aj
+aa
+"}
+(3,1,1) = {"
+ab
+aa
+aa
+af
+aa
+aa
+ah
+aa
+aa
+ak
+"}
+(4,1,1) = {"
+aa
+aa
+aa
+ag
+aa
+aa
+aa
+ah
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+ad
+aa
+aa
+aa
+ai
+af
+aa
+ah
+ac
+"}

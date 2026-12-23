@@ -24,6 +24,7 @@ GLOBAL_GLOBL_LIST_NEW(ghostteleportlocs)
 		if(/*istype(a, /area/turret_protected/aisat) ||*/ istype(a, /area/external/abandoned/derelict) || istype(a, /area/centcom/tdome))
 			GLOBL.ghostteleportlocs.Add(a.name)
 			GLOBL.ghostteleportlocs[a.name] = a
+			continue
 		var/turf/picked = pick(get_area_turfs(a.type))
 		if(isplayerlevel(picked.z))
 			GLOBL.ghostteleportlocs.Add(a.name)

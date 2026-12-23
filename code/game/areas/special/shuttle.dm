@@ -343,7 +343,7 @@
 	requires_power = FALSE
 
 // Engineering
-// Added engineering shuttle to make use of the 'Ruskie DJ Station'. -Frenjo
+// Added engineering shuttle to make use of the engineering outpost. -Frenjo
 /area/shuttle/engineering/station
 	name = "\improper Engineering Shuttle Station"
 	icon_state = "shuttle2"

@@ -88,7 +88,7 @@
 	equip_range = MECHA_EQUIP_RANGED
 
 /obj/item/mecha_equipment/teleporter/action(atom/target)
-	if(!..() || loc.z == 2)
+	if(!..() || isadminlevel(loc.z))
 		return FALSE
 	var/turf/T = GET_TURF(target)
 	if(isnull(T))
@@ -113,7 +113,7 @@
 	equip_range = MECHA_EQUIP_RANGED
 
 /obj/item/mecha_equipment/wormhole_generator/action(atom/target)
-	if(!..() || loc.z == 2)
+	if(!..() || isadminlevel(loc.z))
 		return FALSE
 	var/list/theareas = list()
 	for(var/area/AR in orange(100, chassis))

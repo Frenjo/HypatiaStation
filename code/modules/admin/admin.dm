@@ -828,7 +828,7 @@ var/global/floorIsLava = 0
 	set category = PANEL_ADMIN
 	set name = "Unprison"
 
-	if (M.z == 2)
+	if(isadminlevel(M.z))
 		if(CONFIG_GET(/decl/configuration_entry/allow_admin_jump))
 			M.forceMove(pick(GLOBL.latejoin))
 			message_admins("[key_name_admin(usr)] has unprisoned [key_name_admin(M)]", 1)
@@ -931,7 +931,7 @@ var/global/floorIsLava = 0
 
 	if(ispath(chosen, /turf))
 		var/turf/T = GET_TURF(usr)
-		T.ChangeTurf(chosen)
+		T.change_turf(chosen)
 	else
 		new chosen(usr.loc)
 

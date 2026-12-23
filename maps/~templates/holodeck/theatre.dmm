@@ -1,0 +1,195 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/structure/rack/holo,
+/obj/item/clothing/under/dress/dress_saloon,
+/obj/item/clothing/head/hairflower,
+/turf/open/floor/holo{
+	icon_state = "cult"
+	},
+/area/special/holodeck/alpha)
+"ab" = (
+/obj/effect/landmark/costume,
+/obj/structure/rack/holo,
+/turf/open/floor/holo{
+	icon_state = "cult"
+	},
+/area/special/holodeck/alpha)
+"ac" = (
+/turf/open/floor/holo{
+	icon_state = "cult"
+	},
+/area/special/holodeck/alpha)
+"ad" = (
+/obj/structure/piano{
+	icon_state = "piano";
+	tag = "icon-piano"
+	},
+/turf/open/floor/holo{
+	icon_state = "cult"
+	},
+/area/special/holodeck/alpha)
+"ae" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	icon_state = "cult"
+	},
+/area/special/holodeck/alpha)
+"af" = (
+/turf/open/floor/holo{
+	icon_state = "rampbottom"
+	},
+/area/special/holodeck/alpha)
+"ag" = (
+/obj/effect/decal/floor/siding/black/border{
+	dir = 1
+	},
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "wood"
+	},
+/area/special/holodeck/alpha)
+"ah" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "wood"
+	},
+/area/special/holodeck/alpha)
+"ai" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet6-2"
+	},
+/area/special/holodeck/alpha)
+"aj" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet14-10"
+	},
+/area/special/holodeck/alpha)
+"ak" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet10-8"
+	},
+/area/special/holodeck/alpha)
+"al" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet7-3"
+	},
+/area/special/holodeck/alpha)
+"am" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet15-15"
+	},
+/area/special/holodeck/alpha)
+"an" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet11-12"
+	},
+/area/special/holodeck/alpha)
+"ao" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet2-0"
+	},
+/area/special/holodeck/alpha)
+"ap" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet3-0"
+	},
+/area/special/holodeck/alpha)
+"aq" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet1-0"
+	},
+/area/special/holodeck/alpha)
+"ar" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet5-1"
+	},
+/area/special/holodeck/alpha)
+"as" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet13-5"
+	},
+/area/special/holodeck/alpha)
+"at" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet9-4"
+	},
+/area/special/holodeck/alpha)
+
+(1,1,1) = {"
+aa
+ac
+ad
+ag
+ah
+ah
+ao
+ap
+ap
+aq
+"}
+(2,1,1) = {"
+ab
+ac
+ae
+ag
+ai
+al
+al
+al
+al
+ar
+"}
+(3,1,1) = {"
+ab
+ac
+ac
+ag
+aj
+am
+am
+am
+am
+as
+"}
+(4,1,1) = {"
+ab
+ac
+ac
+ag
+ak
+an
+an
+an
+an
+at
+"}
+(5,1,1) = {"
+ab
+ac
+af
+ah
+ah
+ah
+ao
+ap
+ap
+aq
+"}

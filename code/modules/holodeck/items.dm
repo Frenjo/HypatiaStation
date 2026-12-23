@@ -22,8 +22,7 @@
 	w_class = WEIGHT_CLASS_SMALL
 	item_flags = ITEM_FLAG_NO_SHIELD
 
-// The holodeck makes these by copying others, which doesn't call initialise() or copy components, so this uses New() instead.
-/obj/item/holo/esword/New()
+/obj/item/holo/esword/initialise()
 	. = ..()
 	item_color = pick("red", "blue", "green", "purple")
 	add_component(/datum/component/extendable_weapon, 30, WEIGHT_CLASS_BULKY, 'sound/weapons/melee/saberon.ogg', 'sound/weapons/melee/saberoff.ogg')
@@ -40,10 +39,10 @@
 /obj/item/holo/esword/IsShield()
 	return is_extended()
 
-/obj/item/holo/esword/green/New()
+/obj/item/holo/esword/green/initialise()
 	. = ..()
 	item_color = "green"
 
-/obj/item/holo/esword/red/New()
+/obj/item/holo/esword/red/initialise()
 	. = ..()
 	item_color = "red"

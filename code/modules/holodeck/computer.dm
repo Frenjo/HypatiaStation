@@ -3,26 +3,38 @@
 	desc = "A computer used to control a nearby holodeck."
 	icon_state = "holocontrol"
 
-	var/area/linked_holodeck = null
-	var/area/target = null
+	var/area/special/holodeck/linked_holodeck = null
 	var/active = 0
 	var/list/holographic_items = list()
 	var/damaged = 0
 	var/last_change = 0
 
+	// Every program, in the order that they're listed.
+	var/static/list/datum/map_template/holodeck/programs = list(
+		new /datum/map_template/holodeck/empty_court(),
+		new /datum/map_template/holodeck/boxing_court(),
+		new /datum/map_template/holodeck/basketball_court(),
+		new /datum/map_template/holodeck/thunderdome_court(),
+		new /datum/map_template/holodeck/beach(),
+		new /datum/map_template/holodeck/desert(),
+		new /datum/map_template/holodeck/space(),
+		new /datum/map_template/holodeck/picnic_area(),
+		new /datum/map_template/holodeck/snow_field(),
+		new /datum/map_template/holodeck/theatre(),
+		new /datum/map_template/holodeck/meeting_hall(),
+		new /datum/map_template/holodeck/burn_test(),
+		new /datum/map_template/holodeck/wildlife()
+	)
+	var/static/datum/map_template/holodeck/off_program = new /datum/map_template/holodeck/plating()
+
 /obj/machinery/computer/holodeck_control/initialise()
 	. = ..()
 	linked_holodeck = locate(/area/special/holodeck/alpha)
-	//if(linkedholodeck)
-	//	target = locate(/area/special/holodeck/source_emptycourt)
-	//	if(target)
-	//		loadProgram(target)
 
 //This could all be done better, but it works for now.
 /obj/machinery/computer/holodeck_control/Destroy()
 	emergencyShutdown()
 	linked_holodeck = null
-	target = null
 	return ..()
 
 /obj/machinery/computer/holodeck_control/attack_ai(mob/user)
@@ -41,28 +53,20 @@
 	dat += "<B>Holodeck Control System</B><BR>"
 	dat += "<HR>Current Loaded Programs:<BR>"
 
-	dat += "<A href='byond://?src=\ref[src];emptycourt=1'>((Empty Court)</font>)</A><BR>"
-	dat += "<A href='byond://?src=\ref[src];boxingcourt=1'>((Boxing Court)</font>)</A><BR>"
-	dat += "<A href='byond://?src=\ref[src];basketball=1'>((Basketball Court)</font>)</A><BR>"
-	dat += "<A href='byond://?src=\ref[src];thunderdomecourt=1'>((Thunderdome Court)</font>)</A><BR>"
-	dat += "<A href='byond://?src=\ref[src];beach=1'>((Beach)</font>)</A><BR>"
-	dat += "<A href='byond://?src=\ref[src];desert=1'>((Desert)</font>)</A><BR>"
-	dat += "<A href='byond://?src=\ref[src];space=1'>((Space)</font>)</A><BR>"
-	dat += "<A href='byond://?src=\ref[src];picnicarea=1'>((Picnic Area)</font>)</A><BR>"
-	dat += "<A href='byond://?src=\ref[src];snowfield=1'>((Snow Field)</font>)</A><BR>"
-	dat += "<A href='byond://?src=\ref[src];theatre=1'>((Theatre)</font>)</A><BR>"
-	dat += "<A href='byond://?src=\ref[src];meetinghall=1'>((Meeting Hall)</font>)</A><BR>"
+	for_no_type_check(var/datum/map_template/holodeck/program, programs)
+		if(!program.restricted)
+			dat += "<A href='byond://?src=\ref[src];program=\ref[program]'>(([program.name])</font>)</A><BR>"
 //	dat += "<A href='byond://?src=\ref[src];turnoff=1'>((Shutdown System)</font>)</A><BR>"
 
 	dat += "Please ensure that only holographic weapons are used in the holodeck if a combat simulation has been loaded.<BR>"
 
 	if(emagged)
-		dat += "<A href='byond://?src=\ref[src];burntest=1'>(<font color=red>Begin Atmospheric Burn Simulation</font>)</A><BR>"
-		dat += "Ensure the holodeck is empty before testing.<BR>"
-		dat += "<BR>"
-		dat += "<A href='byond://?src=\ref[src];wildlifecarp=1'>(<font color=red>Begin Wildlife Simulation</font>)</A><BR>"
-		dat += "Ensure the holodeck is empty before testing.<BR>"
-		dat += "<BR>"
+		for_no_type_check(var/datum/map_template/holodeck/program, programs)
+			if(!program.restricted)
+				continue
+			dat += "<A href='byond://?src=\ref[src];program=\ref[program]'>(<font color=red>Begin [program.name]</font>)</A><BR>"
+			dat += "Ensure the holodeck is empty before testing.<BR>"
+			dat += "<BR>"
 		if(issilicon(user))
 			dat += "<A href='byond://?src=\ref[src];AIoverride=1'>(<font color=green>Re-Enable Safety Protocols?</font>)</A><BR>"
 		dat += "Safety Protocols are <font color=red> DISABLED </font><BR>"
@@ -82,79 +86,14 @@
 	if((usr.contents.Find(src) || (in_range(src, usr) && isturf(loc))) || issilicon(usr))
 		usr.set_machine(src)
 
-		if(href_list["emptycourt"])
-			target = locate(/area/special/holodeck/source/empty_court)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["boxingcourt"])
-			target = locate(/area/special/holodeck/source/boxing_court)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["basketball"])
-			target = locate(/area/special/holodeck/source/basketball_court)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["thunderdomecourt"])
-			target = locate(/area/special/holodeck/source/thunderdome_court)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["beach"])
-			target = locate(/area/special/holodeck/source/beach)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["desert"])
-			target = locate(/area/special/holodeck/source/desert)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["space"])
-			target = locate(/area/special/holodeck/source/space)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["picnicarea"])
-			target = locate(/area/special/holodeck/source/picnic_area)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["snowfield"])
-			target = locate(/area/special/holodeck/source/snow_field)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["theatre"])
-			target = locate(/area/special/holodeck/source/theatre)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["meetinghall"])
-			target = locate(/area/special/holodeck/source/meeting_hall)
-			if(target)
-				loadProgram(target)
+		if(href_list["program"])
+			var/datum/map_template/holodeck/program = locate(href_list["program"]) in programs
+			if(isnull(program) || (program.restricted && !emagged))
+				return
+			loadProgram(program)
 
 		else if(href_list["turnoff"])
-			target = locate(/area/special/holodeck/source/plating)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["burntest"])
-			if(!emagged)
-				return
-			target = locate(/area/special/holodeck/source/burn_test)
-			if(target)
-				loadProgram(target)
-
-		else if(href_list["wildlifecarp"])
-			if(!emagged)
-				return
-			target = locate(/area/special/holodeck/source/wildlife)
-			if(target)
-				loadProgram(target)
+			loadProgram(off_program)
 
 		else if(href_list["AIoverride"])
 			if(!issilicon(usr))
@@ -218,9 +157,7 @@
 	if(active)
 		if(!checkInteg(linked_holodeck))
 			damaged = 1
-			target = locate(/area/special/holodeck/source/plating)
-			if(target)
-				loadProgram(target)
+			loadProgram(off_program)
 			active = 0
 			for(var/mob/M in range(10, src))
 				M.show_message("The holodeck overloads!")
@@ -254,30 +191,7 @@
 			return FALSE
 	return TRUE
 
-/obj/machinery/computer/holodeck_control/proc/togglePower(toggleOn = 0)
-	if(toggleOn)
-		var/area/targetsource = locate(/area/special/holodeck/source/empty_court)
-		holographic_items = targetsource.copy_contents_to(linked_holodeck)
-
-		spawn(30)
-			for(var/obj/effect/landmark/L in linked_holodeck)
-				if(L.name == "Atmospheric Test Start")
-					spawn(20)
-						var/turf/T = GET_TURF(L)
-						make_sparks(2, TRUE, T)
-						if(isnotnull(T))
-							T.temperature = 5000
-							T.hotspot_expose(50000, 50000,1)
-
-		active = 1
-	else
-		for(var/item in holographic_items)
-			derez(item)
-		var/area/targetsource = locate(/area/special/holodeck/source/plating)
-		targetsource.copy_contents_to(linked_holodeck , 1)
-		active = 0
-
-/obj/machinery/computer/holodeck_control/proc/loadProgram(area/A)
+/obj/machinery/computer/holodeck_control/proc/loadProgram(datum/map_template/holodeck/program)
 	if(world.time < (last_change + 25))
 		if(world.time < (last_change + 15))//To prevent super-spam clicking, reduced process size and annoyance -Sieve
 			return
@@ -286,8 +200,11 @@
 			last_change = world.time
 			return
 
+	change_program(program)
+
+/obj/machinery/computer/holodeck_control/proc/change_program(datum/map_template/holodeck/program)
 	last_change = world.time
-	active = 1
+	active = (program != off_program)
 
 	for(var/item in holographic_items)
 		derez(item)
@@ -298,7 +215,7 @@
 	for(var/mob/living/simple/hostile/carp/C in linked_holodeck)
 		qdel(C)
 
-	holographic_items = A.copy_contents_to(linked_holodeck, 1)
+	holographic_items = program.project(linked_holodeck)
 
 	if(emagged)
 		for(var/obj/item/holo/esword/H in linked_holodeck)
@@ -317,14 +234,5 @@
 				new /mob/living/simple/hostile/carp(L.loc)
 
 /obj/machinery/computer/holodeck_control/proc/emergencyShutdown()
-	//Get rid of any items
-	for(var/item in holographic_items)
-		derez(item)
 	//Turn it back to the regular non-holographic room
-	target = locate(/area/special/holodeck/source/plating)
-	if(target)
-		loadProgram(target)
-
-	var/area/targetsource = locate(/area/special/holodeck/source/plating)
-	targetsource.copy_contents_to(linked_holodeck, 1)
-	active = 0
+	change_program(off_program)

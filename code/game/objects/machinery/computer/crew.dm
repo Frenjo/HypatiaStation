@@ -41,7 +41,7 @@
 /obj/machinery/computer/crew/Topic(href, href_list)
 	if(..())
 		return
-	if(src.z > 6)
+	if(isremotelevel(z))
 		to_chat(usr, SPAN_WARNING("<b>Unable to establish a connection</b>: ") + "\black You're too far away from the station!")
 		return FALSE
 	if(href_list["update"])

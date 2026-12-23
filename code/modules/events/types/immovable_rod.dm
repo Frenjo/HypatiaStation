@@ -42,7 +42,8 @@ In my current plan for it, 'solid' will be defined as anything with density == 1
 			endx = 199
 
 	// Rod time!
-	new /obj/effect/immovablerod(locate(startx, starty, 1), locate(endx, endy, 1))
+	var/station_level = pick(GLOBL.current_map.station_levels)
+	new /obj/effect/immovablerod(locate(startx, starty, station_level), locate(endx, endy, station_level))
 
 /obj/effect/immovablerod
 	name = "Immovable Rod"

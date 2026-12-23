@@ -1,0 +1,1428 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/space,
+/area/space)
+"ab" = (
+/obj/structure/grille,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"ac" = (
+/turf/closed/wall/steel,
+/area/external/djstation)
+"ad" = (
+/obj/effect/window_spawner/reinforced,
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"ae" = (
+/obj/structure/lattice,
+/turf/space,
+/area/space)
+"af" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"ag" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"ah" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"ai" = (
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"aj" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow,
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"ak" = (
+/obj/structure/table,
+/obj/machinery/cell_charger,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/external/djstation)
+"al" = (
+/obj/structure/table,
+/obj/machinery/microwave{
+	pixel_y = 8
+	},
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/external/djstation)
+"am" = (
+/obj/machinery/disposal,
+/obj/structure/disposalpipe/trunk,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/external/djstation)
+"an" = (
+/obj/structure/disposalpipe/segment,
+/turf/closed/wall/steel,
+/area/external/djstation)
+"ao" = (
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"ap" = (
+/obj/structure/disposalpipe/trunk{
+	dir = 1
+	},
+/obj/structure/disposaloutlet,
+/turf/open/floor/plating/metal/airless,
+/area/space)
+"aq" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"ar" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "0-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"as" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"at" = (
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/external/djstation)
+"au" = (
+/obj/machinery/light/small,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/external/djstation)
+"av" = (
+/obj/structure/stool/bed/chair{
+	dir = 1
+	},
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/external/djstation)
+"aw" = (
+/obj/machinery/vending/sovietsoda,
+/turf/open/floor{
+	icon_state = "bar"
+	},
+/area/external/djstation)
+"ax" = (
+/obj/machinery/door/airlock{
+	name = "Restroom"
+	},
+/turf/open/floor/tiled/freezer,
+/area/external/djstation)
+"ay" = (
+/turf/open/floor/tiled/freezer,
+/area/external/djstation)
+"az" = (
+/obj/structure/sink{
+	dir = 8;
+	pixel_x = -12;
+	pixel_y = 2
+	},
+/obj/machinery/light/small,
+/turf/open/floor/tiled/freezer,
+/area/external/djstation)
+"aA" = (
+/obj/effect/window_spawner/reinforced,
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"aB" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/turf/closed/wall/steel,
+/area/external/djstation)
+"aC" = (
+/obj/effect/window_spawner/reinforced,
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"aD" = (
+/obj/machinery/door/airlock/glass{
+	name = "Kitchen"
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"aE" = (
+/obj/structure/toilet{
+	pixel_y = 8
+	},
+/turf/open/floor/tiled/freezer,
+/area/external/djstation)
+"aF" = (
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"aG" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"aH" = (
+/obj/item/fire_extinguisher,
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"aI" = (
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/obj/machinery/power/apc/abandoned/apc{
+	name = "abandoned south bump";
+	pixel_y = -24
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"aJ" = (
+/obj/structure/closet/emergency,
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"aK" = (
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"aL" = (
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"aM" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"aN" = (
+/obj/effect/window_spawner/reinforced,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"aO" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"aP" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"aQ" = (
+/obj/item/box/lights/mixed,
+/obj/structure/sign/electricshock{
+	pixel_y = -32
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"aR" = (
+/obj/machinery/vending/snack,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"aS" = (
+/obj/structure/table,
+/obj/item/radio/intercom{
+	freerange = 1;
+	name = "Pirate Radio Listening Channel"
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"aT" = (
+/obj/structure/table,
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"aU" = (
+/obj/structure/stool/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"aV" = (
+/obj/structure/table,
+/obj/item/paper_bin{
+	pixel_x = 1;
+	pixel_y = 9
+	},
+/obj/item/pen,
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"aW" = (
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/machinery/power/tracker,
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"aX" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/obj/structure/cable/yellow,
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"aY" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/closed/wall/steel,
+/area/external/djstation)
+"aZ" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/power/solar_control{
+	name = "dj station solar control";
+	track = 2
+	},
+/obj/structure/cable/yellow,
+/obj/structure/cable/yellow{
+	icon_state = "0-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "0-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"ba" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bb" = (
+/obj/machinery/power/terminal,
+/obj/structure/cable/yellow,
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bc" = (
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/machinery/power/smes{
+	input_attempt = 1;
+	input_level = 100000
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bd" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"be" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bf" = (
+/obj/machinery/door/airlock/maintenance,
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bg" = (
+/obj/structure/stool/bed/chair/office/light,
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"bh" = (
+/obj/structure/table,
+/obj/item/radio/intercom{
+	broadcasting = 1;
+	freerange = 1;
+	listening = 0;
+	name = "Pirate Radio Broadcast Channel"
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"bi" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"bj" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bk" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bl" = (
+/obj/item/multitool,
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bm" = (
+/obj/machinery/telecoms/relay/preset/ruskie,
+/obj/structure/cable{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bn" = (
+/obj/machinery/light_switch{
+	pixel_y = 28
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"bo" = (
+/obj/structure/table,
+/obj/item/paper/djstation,
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"bp" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/machinery/space_heater,
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"bq" = (
+/obj/structure/sign/securearea{
+	desc = "A warning sign which reads 'EXTERNAL AIRLOCK'";
+	icon_state = "space";
+	layer = 4;
+	name = "EXTERNAL AIRLOCK";
+	pixel_y = -32
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"br" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"bs" = (
+/obj/item/toolbox/mechanical{
+	pixel_x = -2;
+	pixel_y = -1
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bt" = (
+/obj/structure/rack,
+/obj/item/clothing/suit/space/syndicate,
+/obj/item/clothing/head/helmet/space/syndicate,
+/obj/item/clothing/mask/breath,
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bu" = (
+/obj/machinery/newscaster{
+	pixel_y = 32
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"bv" = (
+/obj/machinery/status_display{
+	layer = 4;
+	pixel_x = 32
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"bw" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/rack{
+	dir = 4
+	},
+/obj/item/clothing/under/soviet,
+/obj/item/clothing/head/ushanka,
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"bx" = (
+/obj/machinery/door/airlock/external{
+	name = "Ruskie DJ Station"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"by" = (
+/obj/effect/window_spawner/reinforced,
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bz" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/closed/wall/steel,
+/area/external/djstation)
+"bA" = (
+/obj/effect/window_spawner/reinforced,
+/obj/structure/cable/yellow{
+	icon_state = "1-4"
+	},
+/turf/open/floor/plating/metal,
+/area/external/djstation)
+"bB" = (
+/obj/machinery/door/airlock/glass{
+	name = "Cabin"
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/external/djstation)
+"bC" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"bD" = (
+/obj/effect/decal/floor/solar_panel,
+/obj/machinery/power/solar,
+/obj/structure/cable/yellow{
+	icon_state = "0-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"bE" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"bF" = (
+/turf/open/floor/linoleum,
+/area/external/djstation)
+"bG" = (
+/obj/structure/computerframe{
+	anchored = TRUE
+	},
+/turf/open/floor/linoleum,
+/area/external/djstation)
+"bH" = (
+/obj/machinery/light_switch{
+	pixel_y = 28
+	},
+/turf/open/floor/linoleum,
+/area/external/djstation)
+"bI" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/linoleum,
+/area/external/djstation)
+"bJ" = (
+/obj/structure/stool/bed,
+/obj/item/bedsheet,
+/turf/open/floor/linoleum,
+/area/external/djstation)
+"bK" = (
+/obj/machinery/light/small,
+/turf/open/floor/linoleum,
+/area/external/djstation)
+"bL" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
+	},
+/turf/open/floor/plating/metal/airless,
+/area/external/djstation/solars)
+"bM" = (
+/obj/structure/table,
+/obj/item/flashlight/lamp,
+/turf/open/floor/linoleum,
+/area/external/djstation)
+"bN" = (
+/obj/machinery/sleeper,
+/turf/open/floor/linoleum,
+/area/external/djstation)
+"bO" = (
+/obj/structure/closet,
+/turf/open/floor/linoleum,
+/area/external/djstation)
+"bP" = (
+/obj/effect/random_spawner/grille,
+/turf/space,
+/area/space)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+ac
+ad
+ad
+ad
+ac
+aa
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+af
+ag
+ah
+ai
+aj
+ab
+aa
+ac
+ak
+al
+am
+an
+ao
+ao
+ao
+ap
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+af
+aq
+ar
+as
+aj
+ab
+aa
+ac
+at
+at
+au
+ac
+ae
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+ae
+ab
+af
+aq
+ar
+as
+aj
+ab
+aa
+ac
+at
+at
+av
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+ae
+ae
+ab
+af
+aq
+ar
+as
+aj
+ab
+aa
+ac
+at
+at
+aw
+ax
+ay
+az
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+ab
+ab
+ab
+ab
+ab
+ac
+ad
+aA
+aB
+aC
+ad
+ac
+ac
+ac
+ad
+aD
+ad
+ac
+ac
+aE
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(7,1,1) = {"
+ab
+ah
+ah
+ah
+ah
+ad
+aF
+aG
+aF
+aH
+aF
+aI
+ac
+aJ
+aK
+aK
+aK
+aK
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(8,1,1) = {"
+ab
+aL
+aM
+aM
+aM
+aN
+aO
+aP
+aF
+aF
+aF
+aQ
+ac
+aR
+aK
+aS
+aT
+aK
+aU
+aV
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(9,1,1) = {"
+ab
+aW
+aX
+aX
+aX
+aY
+aZ
+ba
+bb
+bc
+bd
+be
+bf
+aK
+aK
+bg
+bh
+aK
+aK
+aK
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(10,1,1) = {"
+ab
+ai
+bi
+bi
+bi
+aN
+bj
+bk
+bl
+aF
+aF
+bm
+ac
+bn
+aK
+aS
+bo
+aK
+bp
+bq
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(11,1,1) = {"
+ab
+br
+br
+br
+br
+ad
+aF
+aG
+bs
+aF
+aF
+bt
+ac
+bu
+aK
+aK
+aK
+bv
+bw
+aK
+bx
+aF
+bx
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(12,1,1) = {"
+ab
+ab
+ab
+ab
+ab
+ac
+ad
+by
+bz
+bA
+ad
+ac
+ac
+ac
+ad
+bB
+ad
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(13,1,1) = {"
+aa
+aa
+ae
+ae
+ae
+ab
+af
+bC
+bD
+bE
+aj
+ab
+aa
+ac
+bF
+bF
+bG
+ac
+aa
+aa
+ae
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(14,1,1) = {"
+aa
+aa
+aa
+aa
+ae
+ab
+af
+bC
+bD
+bE
+aj
+ab
+aa
+ac
+bH
+bF
+bI
+ac
+ae
+aa
+aa
+ae
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(15,1,1) = {"
+aa
+aa
+aa
+aa
+ae
+ab
+af
+bC
+bD
+bE
+aj
+ab
+aa
+ac
+bJ
+bF
+bK
+ac
+ae
+ae
+ae
+ae
+ae
+ae
+aa
+aa
+aa
+aa
+aa
+"}
+(16,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+af
+bL
+br
+aL
+aj
+ab
+aa
+ac
+bM
+bN
+bO
+ac
+ae
+ae
+ae
+aa
+aa
+ae
+ae
+aa
+aa
+aa
+aa
+"}
+(17,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+ac
+ad
+ad
+ad
+ac
+aa
+ae
+ae
+ae
+ae
+ae
+ae
+bP
+bP
+ae
+aa
+"}
+(18,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ae
+aa
+ae
+aa
+aa
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ae
+bP
+bP
+ae
+"}
+(19,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ae
+bP
+bP
+"}
+(20,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ae
+bP
+"}
+(21,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+bP
+"}
+(22,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bP
+"}
+(23,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bP
+bP
+bP
+"}
+(24,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bP
+bP
+aa
+aa
+"}
+(25,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bP
+aa
+aa
+aa
+"}

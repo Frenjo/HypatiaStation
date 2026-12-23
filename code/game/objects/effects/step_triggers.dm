@@ -109,3 +109,23 @@
 			A.x = rand(teleport_x, teleport_x_offset)
 			A.y = rand(teleport_y, teleport_y_offset)
 			A.z = rand(teleport_z, teleport_z_offset)
+
+/* Sends anything that falls out of a shuttle in transit to a random spot in empty space */
+/obj/effect/step_trigger/teleporter/random/transit
+	name = "escapeshuttle_leave"
+
+	affect_ghosts = TRUE
+
+	teleport_x = 25
+	teleport_x_offset = 245
+	teleport_y = 25
+	teleport_y_offset = 245
+
+/obj/effect/step_trigger/teleporter/random/transit/Trigger(atom/movable/A)
+	teleport_z = pick(GLOBL.current_map.empty_levels)
+	teleport_z_offset = teleport_z
+	// There can be ruins on these levels, so this tries again if something would end up inside of one.
+	for(var/i in 1 to 10)
+		. = ..()
+		if(isspace(A.loc))
+			break

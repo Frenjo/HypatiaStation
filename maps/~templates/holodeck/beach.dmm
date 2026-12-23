@@ -1,0 +1,167 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/open/floor/beach/sand{
+	icon_state = "desert";
+	tag = "icon-desert"
+	},
+/area/special/holodeck/alpha)
+"ab" = (
+/turf/open/floor/beach/sand{
+	icon_state = "desert1";
+	tag = "icon-desert1"
+	},
+/area/special/holodeck/alpha)
+"ac" = (
+/turf/open/floor/beach/sand{
+	icon_state = "desert4";
+	tag = "icon-desert4"
+	},
+/area/special/holodeck/alpha)
+"ad" = (
+/turf/open/floor/beach/sand{
+	icon_state = "desert0";
+	tag = "icon-desert0"
+	},
+/area/special/holodeck/alpha)
+"ae" = (
+/obj/effect/overlay/palmtree_r,
+/turf/open/floor/beach/sand{
+	icon_state = "desert";
+	tag = "icon-desert"
+	},
+/area/special/holodeck/alpha)
+"af" = (
+/turf/open/floor/beach/sand{
+	icon_state = "desert3";
+	tag = "icon-desert3"
+	},
+/area/special/holodeck/alpha)
+"ag" = (
+/obj/effect/overlay/palmtree_l,
+/obj/effect/overlay/coconut,
+/turf/open/floor/beach/sand{
+	icon_state = "desert0";
+	tag = "icon-desert0"
+	},
+/area/special/holodeck/alpha)
+"ah" = (
+/obj/item/beach_ball,
+/turf/open/floor/beach/sand{
+	icon_state = "desert";
+	tag = "icon-desert"
+	},
+/area/special/holodeck/alpha)
+"ai" = (
+/obj/item/clothing/glasses/sunglasses,
+/turf/open/floor/beach/sand{
+	icon_state = "desert0";
+	tag = "icon-desert0"
+	},
+/area/special/holodeck/alpha)
+"aj" = (
+/obj/item/belt/inflatable,
+/turf/open/floor/beach/sand{
+	icon_state = "desert1";
+	tag = "icon-desert1"
+	},
+/area/special/holodeck/alpha)
+"ak" = (
+/turf/open/floor/beach/sand{
+	icon_state = "beachcorner";
+	tag = "icon-beachcorner"
+	},
+/area/special/holodeck/alpha)
+"al" = (
+/turf/open/floor/beach/sand{
+	icon_state = "beach";
+	tag = "icon-beach"
+	},
+/area/special/holodeck/alpha)
+"am" = (
+/turf/open/floor/beach/sand{
+	dir = 1;
+	icon_state = "beachcorner";
+	tag = "icon-beachcorner (NORTH)"
+	},
+/area/special/holodeck/alpha)
+"an" = (
+/turf/open/floor/beach/sand{
+	dir = 6;
+	icon_state = "beach";
+	tag = "icon-beach (SOUTHEAST)"
+	},
+/area/special/holodeck/alpha)
+"ao" = (
+/turf/open/floor/beach/sand{
+	icon_state = "seashallow";
+	tag = "icon-seashallow"
+	},
+/area/special/holodeck/alpha)
+"ap" = (
+/turf/open/floor/beach/sand{
+	dir = 10;
+	icon_state = "beach";
+	tag = "icon-beach (SOUTHWEST)"
+	},
+/area/special/holodeck/alpha)
+
+(1,1,1) = {"
+aa
+ad
+aa
+ab
+aa
+ad
+ak
+an
+ao
+ao
+"}
+(2,1,1) = {"
+ab
+ae
+ai
+aa
+ac
+ak
+an
+ao
+ao
+ao
+"}
+(3,1,1) = {"
+ac
+af
+aa
+ad
+aa
+al
+ao
+ao
+ao
+ao
+"}
+(4,1,1) = {"
+aa
+ag
+ab
+af
+aj
+am
+ap
+ao
+ao
+ao
+"}
+(5,1,1) = {"
+ad
+ah
+aa
+ad
+ac
+ab
+am
+ap
+ao
+ao
+"}

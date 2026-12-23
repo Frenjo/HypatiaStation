@@ -39,7 +39,7 @@
 		//if (!target.current.restrained())
 		//	return 0 // They're loose. Close but no cigar.
 
-		var/area/shuttle/vox/A = locate()
+		var/area/shuttle/vox/start/A = locate()
 		for(var/mob/living/carbon/human/M in A)
 			if(target.current == M)
 				return TRUE //They're restrained on the shuttle. Success.

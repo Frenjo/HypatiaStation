@@ -10,6 +10,7 @@
 	icon_state = "dark128"
 	always_unpowered = TRUE
 	dynamic_lighting = TRUE
+	turf_list = null // This would have almost every turf in the world in it, which makes changing any of them slow.
 	ambience = list(
 		'sound/ambience/space/ambispace.ogg',
 		'sound/music/title2.ogg',

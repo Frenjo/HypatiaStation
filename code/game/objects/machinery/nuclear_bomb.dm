@@ -424,7 +424,7 @@ var/bomb_set
 		var/decl/special_role/operative/operative_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		var/obj/machinery/computer/shuttle_control/multi/syndicate/syndie_location = locate(/obj/machinery/computer/shuttle_control/multi/syndicate)
 		if(syndie_location)
-			operative_role.syndies_didnt_escape = (syndie_location.z > 1 ? FALSE : TRUE)	//muskets will make me change this, but it will do for now
+			operative_role.syndies_didnt_escape = isstationlevel(syndie_location.z)	//muskets will make me change this, but it will do for now
 		operative_role.nuke_off_station = off_station
 		global.PCticker.station_explosion_cinematic(off_station, null)
 		if(isnotnull(global.PCticker.mode))

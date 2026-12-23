@@ -27,14 +27,14 @@
 
 	. = ..()
 	var/area/turf_area = loc
-	turf_area.turf_list.Add(src)
+	turf_area.turf_list?.Add(src)
 	levelupdate()
 
 /turf/Destroy()
 	SHOULD_CALL_PARENT(TRUE)
 
 	var/area/turf_area = loc
-	turf_area.turf_list.Remove(src)
+	turf_area.turf_list?.Remove(src)
 	return ..()
 
 /turf/proc/process()

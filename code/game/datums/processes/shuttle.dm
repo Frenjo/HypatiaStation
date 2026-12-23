@@ -253,7 +253,7 @@ PROCESS_DEF(shuttle)
 	process_shuttles.Add(shuttle)
 
 	// Engineering Shuttle
-	// Added engineering shuttle to make use of the 'Ruskie DJ Station'. -Frenjo
+	// Added engineering shuttle to make use of the engineering outpost. -Frenjo
 	shuttle = new /datum/shuttle/ferry()
 	shuttle.warmup_time = 7 SECONDS
 	shuttle.area_offsite = locate(/area/shuttle/engineering/outpost)
@@ -311,9 +311,9 @@ PROCESS_DEF(shuttle)
 	shuttles["Special Operations"] = ert
 	process_shuttles.Add(ert)
 
+	// The origins of the vox and nuke ops shuttles are set once their bases are loaded, see maps/~templates/bases/_bases.dm.
 	// Vox Shuttle
 	var/datum/shuttle/multi_shuttle/vox_shuttle = new /datum/shuttle/multi_shuttle()
-	vox_shuttle.origin = locate(/area/shuttle/vox/start)
 
 	vox_shuttle.destinations = list(
 		"Fore Starboard Solars" = locate(/area/shuttle/vox/northeast_solars),
@@ -332,7 +332,6 @@ PROCESS_DEF(shuttle)
 
 	// Nuke Ops Shuttle
 	var/datum/shuttle/multi_shuttle/mercenary_shuttle = new /datum/shuttle/multi_shuttle()
-	mercenary_shuttle.origin = locate(/area/shuttle/syndicate/mercenary/start)
 
 	mercenary_shuttle.destinations = list(
 		"Northwest of the station" = locate(/area/shuttle/syndicate/mercenary/northwest),

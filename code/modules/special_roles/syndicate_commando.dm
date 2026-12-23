@@ -19,6 +19,7 @@
 	if(!length(candidates))
 		return
 
+	load_base(/datum/map_template/base/syndicate_mothership)
 	var/mission = prob(10) ? "Save Runtime and any other cute things on the station." : "Purify the station."
 	for_no_type_check(var/obj/effect/landmark/L, GLOBL.landmark_list.Copy())
 		if(L.name == "Syndicate-Commando")

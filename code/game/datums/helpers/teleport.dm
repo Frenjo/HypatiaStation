@@ -163,7 +163,7 @@
 			teleatom.visible_message(SPAN_DANGER("The [teleatom] bounces off of the portal!"))
 		return FALSE
 
-	if(destination.z == 2) //centcom z-level
+	if(isadminlevel(destination.z))
 		if(ismecha(teleatom))
 			var/obj/mecha/MM = teleatom
 			to_chat(MM.occupant, SPAN_DANGER("The mech would not survive the jump to a location so far away!"))
@@ -172,7 +172,7 @@
 			teleatom.visible_message(SPAN_DANGER("The Bag of Holding bounces off of the portal!"))
 			return FALSE
 
-	if(destination.z > 7) //Away mission z-levels
+	if(isawaylevel(destination.z))
 		return FALSE
 	return TRUE
 

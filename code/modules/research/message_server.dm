@@ -207,7 +207,7 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/message_server/message_servers)
 	blackbox = src
 
 /obj/machinery/blackbox_recorder/Destroy()
-	var/turf/T = locate(1, 1, 2)
+	var/turf/T = locate(1, 1, GLOBL.current_map.admin_levels[1])
 	if(isnotnull(T))
 		blackbox = null
 		var/obj/machinery/blackbox_recorder/box = new/obj/machinery/blackbox_recorder(T)

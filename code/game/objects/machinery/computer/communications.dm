@@ -60,7 +60,7 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 /obj/machinery/computer/communications/Topic(href, href_list)
 	if(..())
 		return
-	if(src.z > 1)
+	if(isnotstationlevel(z))
 		to_chat(usr, SPAN_WARNING("<b>Unable to establish a connection</b>: ") + "\black You're too far away from the station!")
 		return
 	usr.set_machine(src)
@@ -292,7 +292,7 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 /obj/machinery/computer/communications/attack_hand(mob/user)
 	if(..())
 		return
-	if(src.z > 6)
+	if(isremotelevel(z))
 		to_chat(user, SPAN_WARNING("<b>Unable to establish a connection</b>: ") + "\black You're too far away from the station!")
 		return
 

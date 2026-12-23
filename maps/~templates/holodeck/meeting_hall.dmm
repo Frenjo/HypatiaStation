@@ -1,0 +1,154 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/open/floor/holo{
+	icon_state = "grimy"
+	},
+/area/special/holodeck/alpha)
+"ab" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet4-0"
+	},
+/area/special/holodeck/alpha)
+"ac" = (
+/turf/open/floor/holo{
+	dir = 6;
+	icon_state = "carpetsymbol"
+	},
+/area/special/holodeck/alpha)
+"ad" = (
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet8-0"
+	},
+/area/special/holodeck/alpha)
+"ae" = (
+/obj/structure/table/holo/wood,
+/turf/open/floor/holo{
+	icon_state = "grimy"
+	},
+/area/special/holodeck/alpha)
+"af" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet6-0"
+	},
+/area/special/holodeck/alpha)
+"ag" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet14-0"
+	},
+/area/special/holodeck/alpha)
+"ah" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet10-0"
+	},
+/area/special/holodeck/alpha)
+"ai" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet7-0"
+	},
+/area/special/holodeck/alpha)
+"aj" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet15-0"
+	},
+/area/special/holodeck/alpha)
+"ak" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet11-0"
+	},
+/area/special/holodeck/alpha)
+"al" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet5-0"
+	},
+/area/special/holodeck/alpha)
+"am" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet13-0"
+	},
+/area/special/holodeck/alpha)
+"an" = (
+/obj/structure/holostool,
+/turf/open/floor/holo{
+	dir = 4;
+	icon_state = "carpet9-0"
+	},
+/area/special/holodeck/alpha)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+ab
+ae
+aa
+af
+ai
+ai
+ai
+al
+aa
+"}
+(3,1,1) = {"
+aa
+ac
+ae
+aa
+ag
+aj
+aj
+aj
+am
+aa
+"}
+(4,1,1) = {"
+aa
+ad
+ae
+aa
+ah
+ak
+ak
+ak
+an
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

@@ -2,9 +2,9 @@
 /area/proc/take_turfs(list/turf/turfs)
 	for_no_type_check(var/turf/T, turfs)
 		var/area/old_area = T.loc
-		old_area.turf_list.Remove(T)
+		old_area.turf_list?.Remove(T)
 		contents.Add(T)
-		turf_list.Add(T)
+		turf_list?.Add(T)
 		for(var/obj/machinery/machine in T)
 			if(machine.update_area())
 				machine.power_change()
@@ -68,9 +68,9 @@
 	//change the old turfs
 	for_no_type_check(var/turf/source, turfs_src)
 		if(turftoleave)
-			source.ChangeTurf(turftoleave, 1, 1)
+			source.change_turf(turftoleave)
 		else
-			source.ChangeTurf(get_base_turf_by_area(source), 1, 1)
+			source.change_turf(get_base_turf_by_area(source))
 
 	//fixes lighting issue caused by turf
 
@@ -114,6 +114,13 @@
 
 	var/list/copiedobjs = list()
 
+	// These belong to each turf, and change_turf() has already set them up.
+	var/static/list/uncopyable_turf_vars = list(
+		"x", "y", "z", "contents", "luminosity",
+		"light", "light_sources", "affecting_lights", "lighting_overlay", "corners", "lighting_corners_initialised", "has_opaque_atom",
+		"air", "zone", "connections", "open_directions", "gas_graphic", "needs_air_update", "fire"
+	)
+
 	for_no_type_check(var/turf/T, refined_src)
 		var/vector/C_src = refined_src[T]
 		for_no_type_check(var/turf/B, refined_trg)
@@ -126,7 +133,7 @@
 				if(platingRequired && isspace(B))
 					break
 
-				var/turf/X = new T.type(B)
+				var/turf/X = B.change_turf(T.type)
 				X.set_dir(old_dir1)
 				X.icon_state = old_icon_state1
 				X.icon = old_icon1 //Shuttle floors are in shuttle.dmi while the defaults are floors.dmi
@@ -162,7 +169,7 @@
 				copiedobjs.Add(newmobs)
 
 				for(var/V in T.vars)
-					if(!(V in GLOBL.uncopyable_vars) && !(V in list("x", "y", "z", "contents", "luminosity")))
+					if(!(V in GLOBL.uncopyable_vars) && !(V in uncopyable_turf_vars))
 						X.vars[V] = T.vars[V]
 
 				toupdate.Add(X)

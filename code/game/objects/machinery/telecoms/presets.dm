@@ -7,8 +7,11 @@
 // Station
 /obj/machinery/telecoms/relay/preset/station
 	id = "Station Relay"
-	listening_level = 1
 	autolinkers = list("s_relay")
+
+/obj/machinery/telecoms/relay/preset/station/New()
+	listening_level = GLOBL.current_map.station_levels[1]
+	. = ..()
 
 // Telecoms
 /obj/machinery/telecoms/relay/preset/telecoms
@@ -19,6 +22,11 @@
 /obj/machinery/telecoms/relay/preset/mining
 	id = "Mining Relay"
 	autolinkers = list("m_relay")
+
+// Engineering Outpost
+/obj/machinery/telecoms/relay/preset/engineering
+	id = "Engineering Relay"
+	autolinkers = list("e_relay")
 
 // Ruskie
 /obj/machinery/telecoms/relay/preset/ruskie
@@ -44,7 +52,7 @@
 	id = "Hub"
 	network = "tcomsat"
 	autolinkers = list(
-		"hub", "relay", "c_relay", "s_relay", "m_relay", "r_relay", "science", "medical",
+		"hub", "relay", "c_relay", "s_relay", "m_relay", "e_relay", "r_relay", "science", "medical",
 		"supply", "mining", "service", "common", "command", "engineering", "security",
 		"receiverA", "receiverB", "broadcasterA", "broadcasterB"
 	)
@@ -56,7 +64,7 @@
 	//heatgen = 0
 	operating_temperature = null
 	autolinkers = list(
-		"hub_cent", "c_relay", "s_relay", "m_relay", "r_relay",
+		"hub_cent", "c_relay", "s_relay", "m_relay", "e_relay", "r_relay",
 		"centcom", "receiverCent", "broadcasterCent"
 	)
 

@@ -32,6 +32,7 @@
 	var/endy
 	var/turf/pickedstart
 	var/turf/pickedgoal
+	var/station_level = pick(GLOBL.current_map.station_levels)
 	var/max_i = 10	//number of tries to spawn meteor.
 
 	do
@@ -57,8 +58,8 @@
 				endy = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE)
 				endx = world.maxx - TRANSITIONEDGE
 
-		pickedstart = locate(startx, starty, 1)
-		pickedgoal = locate(endx, endy, 1)
+		pickedstart = locate(startx, starty, station_level)
+		pickedgoal = locate(endx, endy, station_level)
 		max_i--
 		if(max_i <= 0)
 			return

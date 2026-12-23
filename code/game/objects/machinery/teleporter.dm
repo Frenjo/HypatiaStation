@@ -90,7 +90,7 @@
 			if(M.stat == DEAD)
 				if(M.timeofdeath + 6000 < world.time)
 					continue
-			if(GET_TURF_Z(M) == 2)
+			if(isadminlevel(GET_TURF_Z(M)))
 				continue
 			var/tmpname = M.real_name
 			if(areaindex[tmpname])
@@ -165,7 +165,7 @@
 		return
 	if(ismovable(M))
 		if(prob(5) && !accurate) //oh dear a problem, put em in deep space
-			do_teleport(M, locate(rand((2*TRANSITIONEDGE), world.maxx - (2*TRANSITIONEDGE)), rand((2*TRANSITIONEDGE), world.maxy - (2*TRANSITIONEDGE)), 3), 2)
+			do_teleport(M, locate(rand((2*TRANSITIONEDGE), world.maxx - (2*TRANSITIONEDGE)), rand((2*TRANSITIONEDGE), world.maxy - (2*TRANSITIONEDGE)), pick(GLOBL.current_map.deep_space_levels)), 2)
 		else
 			do_teleport(M, com.locked) //dead-on precision
 

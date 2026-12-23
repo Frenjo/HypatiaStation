@@ -1,5 +1,9 @@
-// Creates a new turf.
-/turf/proc/ChangeTurf(turf/type_path)
+/*
+ * change_turf()
+ * Replaces this turf with a new one of the provided type, and returns it. Any other arguments are passed to its New().
+ * Every turf that's replaced or removed should go through this instead of new() or qdel(), as it's what keeps the air and lighting up to date.
+ */
+/turf/proc/change_turf(turf/type_path, ...)
 	RETURN_TYPE(/turf)
 
 	if(isnull(type_path))
@@ -12,7 +16,7 @@
 			if(c.down)
 				var/turf/below = locate(x, y, c.down_target)
 				if((global.PCair.has_valid_zone(below) || global.PCair.has_valid_zone(src)) && !isspace(below)) // dont make open space into space, its pointless and makes people drop out of the station
-					var/turf/W = ChangeTurf(/turf/open/floor/open)
+					var/turf/W = change_turf(/turf/open/floor/open)
 					var/list/temp = list()
 					temp.Add(W)
 					c.add(temp, 3, 1) // report the new open space to the zcontroller
@@ -37,8 +41,10 @@
 		if(isnotnull(S.zone))
 			S.zone.rebuild()
 
-	qdel(src) // Executes the Destroy() chain.
-	var/turf/new_turf = new type_path(src)
+	// This isn't qdel() because that would leave a new space turf behind, which then has to be destroyed as well.
+	Destroy()
+	gc_destroyed = world.time // Stops Del() from calling Destroy() again.
+	var/turf/new_turf = new type_path(arglist(list(src) + args.Copy(2)))
 
 	if(ispath(type_path, /turf/open/floor))
 		if(old_fire)
@@ -49,15 +55,16 @@
 
 	global.PCair?.mark_for_update(src)
 
-	for(var/turf/space/S in RANGE_TURFS(new_turf, 1))
-		S.update_starlight()
-
 	new_turf.levelupdate()
 	. = new_turf
 
 	recalc_atom_opacity()
 
-	if(global.PClighting.lighting_overlays_initialised)
+	if(global.PClighting?.lighting_overlays_initialised)
+		// Starlight is applied to the whole map at once during startup, see /datum/process/lighting/proc/create_starlight().
+		for(var/turf/space/S in RANGE_TURFS(new_turf, 1))
+			S.update_starlight()
+
 		lighting_overlay = old_lighting_overlay
 		affecting_lights = old_affecting_lights
 		corners = old_corners
@@ -99,7 +106,7 @@
 	reset_base_appearance()
 
 /turf/proc/ReplaceWithLattice()
-	ChangeTurf(get_base_turf_by_area(GET_AREA(src)))
+	change_turf(get_base_turf_by_area(GET_AREA(src)))
 	new /obj/structure/lattice(locate(x, y, z))
 
 // Removes all signs of lattice on the pos of the turf -Donkieyo

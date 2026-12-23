@@ -293,11 +293,11 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 			gain = 5000
 			has_eaten_supermatter_crystal = 1
 
-		if(teleport_del && !istype(A, /obj/machinery)) //Going to see if it does not lag less to tele items over to Z 2
+		if(teleport_del && !istype(A, /obj/machinery)) //Going to see if it does not lag less to tele items over to CentCom's level
 			var/obj/O = A
 			O.x = 2
 			O.y = 2
-			O.z = 2
+			O.z = GLOBL.current_map.admin_levels[1]
 		else
 			A.ex_act(EX_ACT_DEVASTATING)
 			if(A)
@@ -311,7 +311,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 					continue
 				if(O.invisibility == 101)
 					src.consume(O)
-		T.ChangeTurf(/turf/space)
+		T.change_turf(/turf/space)
 		gain = 2
 	src.energy += gain
 	return
@@ -526,7 +526,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 					continue
 				if(O.invisibility == 101)
 					src.consume(O)
-		T.ChangeTurf(/turf/space)
+		T.change_turf(/turf/space)
 	if(last_boom + 100 < world.time && prob(5))
 		explosion(loc, -1, -1, -1, 1, 0) //Since we're not exploding everything in consume() toss out an explosion effect every now and again
 		last_boom = world.time

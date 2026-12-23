@@ -138,7 +138,7 @@
 	if(istype(target, /turf/closed/wall))
 		if((!istype(target, /turf/closed/wall/reinforced) && eatingDuration >= 100) || eatingDuration >= 200) //need 20 ticks to eat an rwall, 10 for a regular one
 			var/turf/closed/wall/wall = target
-			wall.ChangeTurf(/turf/open/floor)
+			wall.change_turf(/turf/open/floor)
 			new /obj/item/stack/sheet/steel(src, flatPlasmaValue)
 			return TRUE
 	else if(ismovable(target))

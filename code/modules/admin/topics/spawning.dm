@@ -132,7 +132,7 @@
 			for(var/i = 0; i < number; i++)
 				if(path in typesof(/turf))
 					var/turf/O = target
-					var/turf/N = O.ChangeTurf(path)
+					var/turf/N = O.change_turf(path)
 					if(N)
 						if(obj_name)
 							N.name = obj_name

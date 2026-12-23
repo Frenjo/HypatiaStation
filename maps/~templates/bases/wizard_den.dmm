@@ -1,0 +1,506 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/space,
+/area/space)
+"ab" = (
+/turf/closed/wall/reinforced/riveted,
+/area/enemy/wizard_station)
+"ac" = (
+/obj/effect/window_spawner/reinforced_plasma,
+/turf/open/floor/plating/metal,
+/area/enemy/wizard_station)
+"ad" = (
+/obj/structure/shuttle/engine/propulsion/burst/left{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/enemy/wizard_station)
+"ae" = (
+/obj/structure/window/plasmareinforced{
+	dir = 4
+	},
+/obj/structure/shuttle/engine/heater{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/enemy/wizard_station)
+"af" = (
+/obj/structure/closet/cabinet,
+/obj/item/satchel,
+/turf/open/floor/carpet,
+/area/enemy/wizard_station)
+"ag" = (
+/obj/structure/stool/bed,
+/obj/item/bedsheet/rd,
+/turf/open/floor/carpet,
+/area/enemy/wizard_station)
+"ah" = (
+/turf/open/floor/carpet,
+/area/enemy/wizard_station)
+"ai" = (
+/obj/structure/shuttle/engine/propulsion/burst/right{
+	dir = 4
+	},
+/turf/open/floor/plating/metal/airless,
+/area/enemy/wizard_station)
+"aj" = (
+/obj/structure/window/plasmareinforced{
+	dir = 4
+	},
+/obj/structure/shuttle/engine/heater{
+	dir = 8
+	},
+/obj/structure/shuttle/engine/heater{
+	dir = 8
+	},
+/turf/open/floor/plating/metal/airless,
+/area/enemy/wizard_station)
+"ak" = (
+/obj/machinery/light,
+/turf/open/floor/carpet,
+/area/enemy/wizard_station)
+"al" = (
+/obj/structure/mirror{
+	pixel_y = -32
+	},
+/turf/open/floor/carpet,
+/area/enemy/wizard_station)
+"am" = (
+/obj/structure/window/plasmareinforced{
+	dir = 8
+	},
+/obj/structure/window/plasmareinforced{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/molten_item,
+/turf/open/floor/tiled/freezer,
+/area/enemy/wizard_station)
+"an" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/machinery/door/window/northright,
+/obj/effect/decal/remains/human,
+/turf/open/floor/tiled/freezer,
+/area/enemy/wizard_station)
+"ao" = (
+/obj/machinery/door/window/southleft,
+/turf/open/floor/carpet,
+/area/enemy/wizard_station)
+"ap" = (
+/obj/structure/window/plasmareinforced,
+/obj/structure/window/plasmareinforced{
+	dir = 8
+	},
+/obj/effect/decal/remains/human,
+/turf/open/floor/tiled/freezer,
+/area/enemy/wizard_station)
+"aq" = (
+/obj/structure/window/plasmareinforced,
+/mob/living/simple/hostile/creature{
+	name = "Experiment 35b"
+	},
+/turf/open/floor/tiled/freezer,
+/area/enemy/wizard_station)
+"ar" = (
+/obj/structure/closet/secure/freezer/fridge,
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/wizard_station)
+"as" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/structure/table/woodentable,
+/obj/machinery/microwave{
+	pixel_x = -1;
+	pixel_y = 6
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/wizard_station)
+"at" = (
+/obj/structure/table/woodentable,
+/obj/item/box/donkpockets,
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/wizard_station)
+"au" = (
+/obj/structure/lattice,
+/turf/space,
+/area/space)
+"av" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/structure/table/woodentable,
+/obj/effect/decal/floor/chapel/red{
+	dir = 8
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/enemy/wizard_station)
+"aw" = (
+/obj/structure/table/woodentable,
+/obj/machinery/librarycomp,
+/obj/effect/decal/floor/chapel/red,
+/turf/open/floor/tiled/dark_chapel,
+/area/enemy/wizard_station)
+"ax" = (
+/turf/open/floor/shuttle/purple,
+/area/enemy/wizard_station)
+"ay" = (
+/obj/structure/table/woodentable,
+/obj/item/paper{
+	info = "<p><b>LIST OF SPELLS AVAILABLE</b></p><p>Magic Missile:<br>This spell fires several, slow moving, magic projectiles at nearby targets. If they hit a target, it is paralyzed and takes minor damage.</p><p>Fireball:<br>This spell fires a fireball at a target and does not require wizard garb. Be careful not to fire it at people that are standing next to you.</p><p>Disintegrate:</br>This spell instantly kills somebody adjacent to you with the vilest of magick. It has a long cooldown.</p><p>Disable Technology:<br>This spell disables all weapons, cameras and most other technology in range.</p><p>Smoke:<br>This spell spawns a cloud of choking smoke at your location and does not require wizard garb.</p><p>Blind:<br>This spell temporarly blinds a single person and does not require wizard garb.<p>Forcewall:<br>This spell creates an unbreakable wall that lasts for 30 seconds and does not require wizard garb.</p><p>Blink:<br>This spell randomly teleports you a short distance. Useful for evasion or getting into areas if you have patience.</p><p>Teleport:<br>This spell teleports you to a type of area of your selection. Very useful if you are in danger, but has a decent cooldown, and is unpredictable.</p><p>Mutate:<br>This spell causes you to turn into a hulk, and gain telekinesis for a short while.</p><p>Ethereal Jaunt:<br>This spell creates your ethereal form, temporarily making you invisible and able to pass through walls.</p><p>Knock:<br>This spell opens nearby doors and does not require wizard garb.</p>";
+	name = "List of Available Spells (READ)"
+	},
+/obj/effect/landmark{
+	name = "Teleport-Scroll"
+	},
+/turf/open/floor/shuttle/purple,
+/area/enemy/wizard_station)
+"az" = (
+/obj/machinery/vending/magivend,
+/turf/open/floor/shuttle/purple,
+/area/enemy/wizard_station)
+"ba" = (
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/wizard_station)
+"bb" = (
+/obj/structure/table/woodentable,
+/obj/item/kitchen/utensil/knife,
+/obj/item/reagent_holder/food/drinks/britcup,
+/obj/item/kitchen/utensil/fork,
+/obj/item/kitchen/utensil/spoon,
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/wizard_station)
+"bc" = (
+/obj/machinery/door/poddoor,
+/obj/machinery/door/airlock/external,
+/obj/effect/mapping_helper/airlock/lock,
+/turf/open/floor/reinforced,
+/area/enemy/wizard_station)
+"bd" = (
+/obj/effect/decal/floor/chapel/red{
+	dir = 1
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/enemy/wizard_station)
+"be" = (
+/obj/effect/decal/floor/chapel/red{
+	dir = 4
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/enemy/wizard_station)
+"bf" = (
+/obj/machinery/door/airlock/external,
+/turf/open/floor/reinforced,
+/area/enemy/wizard_station)
+"bg" = (
+/obj/machinery/door/airlock/glass,
+/turf/open/floor/shuttle/purple,
+/area/enemy/wizard_station)
+"bh" = (
+/obj/structure/sink{
+	dir = 4;
+	pixel_x = 11
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/wizard_station)
+"bi" = (
+/obj/effect/decal/floor/chapel/red{
+	dir = 8
+	},
+/turf/open/floor/tiled/dark_chapel,
+/area/enemy/wizard_station)
+"bj" = (
+/obj/structure/rack,
+/obj/item/kitchenknife/ritual,
+/obj/item/kitchenknife/ritual,
+/obj/effect/decal/floor/chapel/red,
+/turf/open/floor/tiled/dark_chapel,
+/area/enemy/wizard_station)
+"bk" = (
+/mob/living/bot/medbot,
+/turf/open/floor/shuttle/purple,
+/area/enemy/wizard_station)
+"bl" = (
+/obj/structure/closet/crate/bin,
+/obj/item/trash/chips,
+/obj/item/trash/raisins,
+/obj/item/trash/cheesie,
+/turf/open/floor/shuttle/purple,
+/area/enemy/wizard_station)
+"bm" = (
+/obj/structure/reagent_dispenser/water_cooler,
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/wizard_station)
+"bn" = (
+/obj/machinery/door/window/northright,
+/obj/item/radio/intercom{
+	desc = "Talk through this. Evilly";
+	freerange = 1;
+	frequency = 1213;
+	name = "Syndicate Intercom";
+	pixel_x = -32;
+	subspace_transmission = 1;
+	syndie = 1
+	},
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+"bo" = (
+/obj/structure/window/plasmareinforced{
+	dir = 1
+	},
+/obj/structure/stool/bed/chair/comfy/brown,
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+"bp" = (
+/obj/structure/stool/bed/chair{
+	dir = 4
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/wizard_station)
+"bq" = (
+/obj/machinery/light/small,
+/obj/structure/table/woodentable,
+/obj/item/reagent_holder/food/snacks/chawanmushi,
+/obj/item/kitchen/utensil/spoon,
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/wizard_station)
+"br" = (
+/obj/structure/stool/bed/chair{
+	dir = 8
+	},
+/turf/open/floor/tiled/cafeteria,
+/area/enemy/wizard_station)
+"bs" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+"bt" = (
+/obj/structure/stool/bed/chair/comfy/brown,
+/obj/effect/landmark/start{
+	name = "wizard"
+	},
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+"bu" = (
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+"bv" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+"bw" = (
+/obj/structure/bookcase,
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+"bx" = (
+/obj/structure/table/woodentable,
+/obj/item/paper_bin{
+	pixel_x = -3;
+	pixel_y = 7
+	},
+/obj/item/pen,
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+"by" = (
+/obj/structure/table/woodentable,
+/obj/item/flashlight/lamp,
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+"bz" = (
+/obj/structure/rack,
+/obj/item/dice/d20,
+/obj/item/dice,
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+"ca" = (
+/obj/machinery/computer/security/wooden_tv,
+/turf/open/floor/linoleum,
+/area/enemy/wizard_station)
+
+(1,1,1) = {"
+aa
+aa
+aa
+ab
+au
+au
+au
+ab
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+bc
+ab
+ab
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+ad
+ai
+ab
+av
+bd
+bi
+ab
+ad
+ai
+aa
+"}
+(4,1,1) = {"
+ab
+ae
+aj
+ab
+aw
+be
+bj
+ab
+ae
+ae
+ab
+"}
+(5,1,1) = {"
+ab
+af
+ak
+ab
+ac
+bf
+ac
+ab
+bs
+bw
+ab
+"}
+(6,1,1) = {"
+ac
+ag
+al
+ab
+ax
+ax
+bk
+ab
+bt
+bx
+ac
+"}
+(7,1,1) = {"
+ac
+ah
+ah
+ao
+ax
+ax
+ax
+bn
+bu
+by
+ac
+"}
+(8,1,1) = {"
+ac
+ah
+am
+ap
+ay
+ax
+ax
+bo
+bu
+bz
+ac
+"}
+(9,1,1) = {"
+ab
+ah
+an
+aq
+az
+ax
+bl
+bo
+bv
+ca
+ab
+"}
+(10,1,1) = {"
+ab
+ab
+ab
+ab
+ac
+bg
+ac
+ab
+ab
+ab
+ab
+"}
+(11,1,1) = {"
+aa
+ab
+ab
+ar
+ba
+ba
+ba
+bp
+ab
+ab
+aa
+"}
+(12,1,1) = {"
+aa
+aa
+ab
+as
+ba
+ba
+bm
+bq
+ab
+aa
+aa
+"}
+(13,1,1) = {"
+aa
+aa
+ab
+at
+bb
+bh
+ba
+br
+ab
+aa
+aa
+"}
+(14,1,1) = {"
+aa
+aa
+ab
+ab
+ac
+ac
+ac
+ab
+ab
+aa
+aa
+"}

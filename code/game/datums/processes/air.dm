@@ -89,6 +89,8 @@ PROCESS_DEF(air)
 
 	var/next_id = 1	// Used to keep track of zone UIDs.
 
+	var/setting_up_turfs = FALSE // Whether setup_turfs() is running.
+
 /*
  * Purpose: Call this at the start to setup air groups geometry
  *	(Warning: Very processor intensive but only must be done once per round)
@@ -117,6 +119,24 @@ PROCESS_DEF(air)
 		"↪ Total Active Edges: [length(active_edges) ? SPAN_DANGER(length(active_edges)) : "None"]",
 		"↪ Total Unsimulated Turfs: [world.maxx * world.maxy * world.maxz - simulated_turf_count]<br>"
 	), "<br>")))
+
+/*
+ * Purpose: Sets up the zones of a map template, joining tiles together in the same way that setup() does.
+ *	Otherwise, tiles which start with different air (such as the plating under shuttle engines) would be left in separate zones.
+ * Called by: /datum/map_template/load().
+ * Inputs: The template's turfs.
+ * Outputs: None.
+ */
+/datum/process/air/proc/setup_turfs(list/turf/turfs)
+	setting_up_turfs = TRUE
+	for(var/i in length(turfs) to 1 step -1) // This is the same order that the turfs were made in.
+		var/turf/open/T = turfs[i]
+		if(!istype(T))
+			continue
+		T.update_air_properties()
+		T.needs_air_update = FALSE
+		tiles_to_update.Remove(T)
+	setting_up_turfs = FALSE
 
 /datum/process/air/do_work()
 	if(processing_killed)
@@ -266,7 +286,7 @@ PROCESS_DEF(air)
 	var/space = !istype(B)
 
 	if(direct && !space)
-		if(equivalent_pressure(A.zone, B.zone) || current_cycle == 0)
+		if(equivalent_pressure(A.zone, B.zone) || current_cycle == 0 || setting_up_turfs)
 			merge(A.zone, B.zone)
 			return
 

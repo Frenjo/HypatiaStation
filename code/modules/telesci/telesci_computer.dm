@@ -230,9 +230,9 @@
 		telefail()
 		temp_msg = "ERROR!<BR>Elevation is less than 1 or greater than 90."
 		return
-	if(z_co == 2 || z_co < 1 || z_co > 6)
+	if(isnotplayerlevel(z_co))
 		telefail()
-		temp_msg = "ERROR! Sector is less than 1, <BR>greater than 6, or equal to 2."
+		temp_msg = "ERROR!<BR>That sector is out of range."
 		return
 	if(teles_left > 0)
 		doteleport(user)
@@ -275,7 +275,7 @@
 		var/new_z = input(usr, "Please input desired sector.", name, z_co) as num
 		if(..())
 			return
-		z_co = clamp(round(new_z), 1, 10)
+		z_co = clamp(round(new_z), 1, world.maxz)
 
 	if(href_list["send"])
 		sending = TRUE

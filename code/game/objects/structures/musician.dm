@@ -7,13 +7,9 @@
 	anchored = TRUE
 	density = TRUE
 
-// The holodeck makes these by copying others, which doesn't call initialise() or copy components, so this uses New() as well.
-/obj/structure/piano/New()
-	. = ..()
-	add_component(/datum/component/musical_instrument/piano)
-
 /obj/structure/piano/initialise()
 	. = ..()
+	add_component(/datum/component/musical_instrument/piano)
 	if(prob(50))
 		name = "space minimoog"
 		desc = "This is a minimoog, like a space piano, but more spacey!"

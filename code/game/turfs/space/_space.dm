@@ -25,7 +25,7 @@
 	SHOULD_CALL_PARENT(FALSE)
 
 	var/area/turf_area = loc
-	turf_area.turf_list.Add(src)
+	turf_area.turf_list?.Add(src)
 
 	if(isnull(dust_cache))
 		build_dust_cache()
@@ -33,7 +33,8 @@
 	overlays += dust_cache[DUST_INDEX(x, y, z)]
 
 	// Starlight is applied to the whole map at once during startup, see /datum/process/lighting/proc/create_starlight().
-	if(global.PClighting?.lighting_overlays_initialised)
+	// New levels are only space, so there's nothing on them for it to come from.
+	if(global.PClighting?.lighting_overlays_initialised && !GLOBL.current_map.adding_level)
 		update_starlight()
 
 /turf/space/proc/update_starlight()
