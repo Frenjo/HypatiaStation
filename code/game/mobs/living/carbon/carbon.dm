@@ -222,17 +222,21 @@
 	if(istype(item, /obj/item/grab))
 		var/obj/item/grab/G = item
 		item = G.thrown() //throw the person instead of the grab
-		if(ismob(item))
-			var/turf/start_T = GET_TURF(src) //Get the start and target tile for the descriptors
-			var/turf/end_T = GET_TURF(target)
-			if(isnotnull(start_T) && isnotnull(end_T))
-				var/mob/M = item
-				var/start_T_descriptor = "<font color='#6b5d00'>tile at [start_T.x], [start_T.y], [start_T.z] in area [GET_AREA(start_T)]</font>"
-				var/end_T_descriptor = "<font color='#6b4400'>tile at [end_T.x], [end_T.y], [end_T.z] in area [GET_AREA(end_T)]</font>"
+	else if(istype(item, /obj/item/holder))
+		var/obj/item/holder/holder = item
+		item = holder.release() // Whoever's being held gets thrown too.
 
-				M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been thrown by [usr.name] ([usr.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
-				usr.attack_log += "\[[time_stamp()]\] <font color='red'>Has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
-				msg_admin_attack("[usr.name] ([usr.ckey]) has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[usr.x];Y=[usr.y];Z=[usr.z]'>JMP</a>)")
+	if(ismob(item))
+		var/turf/start_T = GET_TURF(src) //Get the start and target tile for the descriptors
+		var/turf/end_T = GET_TURF(target)
+		if(isnotnull(start_T) && isnotnull(end_T))
+			var/mob/M = item
+			var/start_T_descriptor = "<font color='#6b5d00'>tile at [start_T.x], [start_T.y], [start_T.z] in area [GET_AREA(start_T)]</font>"
+			var/end_T_descriptor = "<font color='#6b4400'>tile at [end_T.x], [end_T.y], [end_T.z] in area [GET_AREA(end_T)]</font>"
+
+			M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been thrown by [usr.name] ([usr.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
+			usr.attack_log += "\[[time_stamp()]\] <font color='red'>Has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
+			msg_admin_attack("[usr.name] ([usr.ckey]) has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[usr.x];Y=[usr.y];Z=[usr.z]'>JMP</a>)")
 
 	if(isnull(item))
 		return // Grab processing has a chance of returning null.
