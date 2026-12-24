@@ -34,5 +34,7 @@
 		/decl/hud_element/slot/ear/left,
 		/decl/hud_element/slot/ear/right,
 		/decl/hud_element/slot/back,
-		/decl/hud_element/slot/id
+		/decl/hud_element/slot/id,
+		/decl/hud_element/slot/pocket/left,
+		/decl/hud_element/slot/pocket/right
 	)

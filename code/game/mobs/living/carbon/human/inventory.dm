@@ -730,7 +730,7 @@ It can still be worn/put on as normal.
 				S.inuse = 0
 		if("pockets")
 			slot_to_process = SLOT_ID_L_POCKET
-			strip_item = target.l_pocket		//We'll do both
+			strip_item = target.l_pocket || target.r_pocket		//We'll do both
 		if("internal")
 			if (target.internal)
 				target.internal.add_fingerprint(source)
