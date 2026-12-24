@@ -46,7 +46,6 @@
 		brainmob.forceMove(src)
 		brainmob.container = src
 		brainmob.set_stat(CONSCIOUS)
-		GLOBL.living_mob_list |= brainmob // It's taken off this whenever the brain is taken out of an MMI.
 
 		name = "man-machine interface: [brainmob.real_name]"
 		icon_state = "mmi_full"
@@ -85,7 +84,6 @@
 	brain.forceMove(user.loc)
 	brainmob.container = null // Reset brainmob mmi var.
 	brainmob.forceMove(brain) // Throw mob into brain.
-	GLOBL.living_mob_list.Remove(brainmob) // Get outta here
 	brain.brainmob = brainmob // Set the brain to use the brainmob
 	brainmob = null // Set mmi brainmob var to null
 	brain = null

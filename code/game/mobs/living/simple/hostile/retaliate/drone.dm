@@ -20,7 +20,7 @@
 	destroy_surroundings = 0
 
 	death_message = "suddenly breaks apart."
-	deletes_on_death = TRUE // This is also what drops our debris, see Destroy().
+	deletes_on_death = TRUE
 
 	// Drones aren't affected by atmos.
 	min_oxy = 0
@@ -41,8 +41,6 @@
 	var/explode_chance = 1
 	var/disabled = 0
 	var/exploding = 0
-
-	var/has_loot = 1
 
 /mob/living/simple/hostile/retaliate/malf_drone/New()
 	..()
@@ -151,72 +149,36 @@
 	hostile_drone = 0
 	walk(src,0)
 
-/mob/living/simple/hostile/retaliate/malf_drone/Destroy()
-	//some random debris left behind
-	if(has_loot)
-		make_sparks(3, TRUE, src)
-		var/obj/O
+/mob/living/simple/hostile/retaliate/malf_drone/drop_loot(gibbed)
+	..()
+	make_sparks(3, TRUE, src)
 
-		//shards
-		O = new /obj/item/shard(loc)
-		step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(75))
-			O = new /obj/item/shard(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(50))
-			O = new /obj/item/shard(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(25))
-			O = new /obj/item/shard(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
+	// Some random debris, with 1 to 4 of each type.
+	for(var/debris_type in list(/obj/item/shard, /obj/item/stack/rods, /obj/item/stack/sheet/plasteel))
+		for(var/chance in list(100, 75, 50, 25))
+			if(prob(chance))
+				var/obj/item/debris = new debris_type(loc)
+				step_to(debris, GET_TURF(pick(view(7, src))))
 
-		//rods
-		O = new /obj/item/stack/rods(loc)
-		step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(75))
-			O = new /obj/item/stack/rods(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(50))
-			O = new /obj/item/stack/rods(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(25))
-			O = new /obj/item/stack/rods(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-
-		//plasteel
-		O = new /obj/item/stack/sheet/plasteel(loc)
-		step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(75))
-			O = new /obj/item/stack/sheet/plasteel(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(50))
-			O = new /obj/item/stack/sheet/plasteel(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(25))
-			O = new /obj/item/stack/sheet/plasteel(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-
-		// Also drops 1 to 4 different dummy circuit boards, which can be deconstructed for research.
-		var/list/board_types = list( // The name of each board = the tech that it gives.
-			"drone CPU motherboard" = /decl/tech/programming,
-			"drone neural interface" = /decl/tech/biotech,
-			"drone suspension processor" = /decl/tech/magnets,
-			"drone shielding controller" = /decl/tech/bluespace,
-			"drone power capacitor" = /decl/tech/power_storage,
-			"drone hull reinforcer" = /decl/tech/materials,
-			"drone auto-repair system" = /decl/tech/engineering,
-			"drone plasma overcharge counter" = /decl/tech/plasma,
-			"drone targeting circuit" = /decl/tech/combat,
-			"corrupted drone morality core" = /decl/tech/syndicate
-		)
-		for(var/i in 1 to rand(1, 4))
-			var/board_name = pick(board_types)
-			var/obj/item/circuitboard/board = new /obj/item/circuitboard(loc)
-			board.name = "circuit board ([board_name])"
-			board.origin_tech = alist(board_types[board_name] = rand(3, 6))
-			board_types.Remove(board_name)
-
-	return ..()
+	// Also drops 1 to 4 different dummy circuit boards, which can be deconstructed for research.
+	var/list/board_types = list( // The name of each board = the tech that it gives.
+		"drone CPU motherboard" = /decl/tech/programming,
+		"drone neural interface" = /decl/tech/biotech,
+		"drone suspension processor" = /decl/tech/magnets,
+		"drone shielding controller" = /decl/tech/bluespace,
+		"drone power capacitor" = /decl/tech/power_storage,
+		"drone hull reinforcer" = /decl/tech/materials,
+		"drone auto-repair system" = /decl/tech/engineering,
+		"drone plasma overcharge counter" = /decl/tech/plasma,
+		"drone targeting circuit" = /decl/tech/combat,
+		"corrupted drone morality core" = /decl/tech/syndicate
+	)
+	for(var/i in 1 to rand(1, 4))
+		var/board_name = pick(board_types)
+		var/obj/item/circuitboard/board = new /obj/item/circuitboard(loc)
+		board.name = "circuit board ([board_name])"
+		board.origin_tech = alist(board_types[board_name] = rand(3, 6))
+		board_types.Remove(board_name)
 
 /obj/projectile/energy/beam/laser/drone
 	damage = 15
