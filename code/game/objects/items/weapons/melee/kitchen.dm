@@ -256,7 +256,7 @@
 				return
 			else
 				H.visible_message("\red [user] tried to knock [H] unconscious!", "\red [user] tried to knock you unconscious!")
-				H.eye_blurry += 3
+				H.adjust_blurriness(3)
 	return ..()
 
 /*

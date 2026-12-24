@@ -249,15 +249,6 @@
 			src.lying = 0
 			set_stat(CONSCIOUS)
 
-	if(src.stuttering)
-		src.stuttering = 0
-
-	if(src.eye_blind)
-		src.eye_blind = 0
-		src.blinded = 1
-
-	if(src.ear_deaf > 0)
-		src.ear_deaf = 0
 	if(src.ear_damage < 25)
 		src.ear_damage = 0
 
@@ -265,11 +256,6 @@
 
 	if(has_trait(/decl/trait/blind))
 		src.blinded = 1
-	if(has_trait(/decl/trait/deaf))
-		src.ear_deaf = 1
-
-	if(src.eye_blurry > 0)
-		src.eye_blurry = 0
 
 	if(src.druggy > 0)
 		src.druggy = 0

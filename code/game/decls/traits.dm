@@ -20,7 +20,7 @@
 // The mob has at least one alien embryo growing inside of it, each of which is a separate source.
 /decl/trait/alien_host
 
-// Permanent blindness, it doesn't heal by itself like eye_blind does.
+// Permanent blindness, it doesn't wear off like being blinded does.
 /decl/trait/blind
 
 // The mob's fingers are too big to fire a gun.
@@ -29,7 +29,7 @@
 // Makes a mob hurt itself or drop things by accident, see fumbles().
 /decl/trait/clumsy
 
-// Permanent deafness, it doesn't heal by itself like ear_deaf does.
+// Permanent deafness, it doesn't wear off like being deafened does.
 /decl/trait/deaf
 
 // Lets a mob read and write, see can_read() and can_write().

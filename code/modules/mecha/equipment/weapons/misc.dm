@@ -26,8 +26,8 @@
 				continue
 		to_chat(M, "<font color='red' size='7'>HONK</font>")
 		M.SetSleeping(0)
-		M.stuttering += 20
-		M.ear_deaf += 30
+		M.adjust_stuttering(20)
+		M.adjust_deafness(30)
 		M.Weaken(3)
 		if(prob(30))
 			M.Stun(10)

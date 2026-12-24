@@ -34,7 +34,7 @@
 // Returns TRUE if the emote was handled.
 /mob/living/emote(act, message_type = EMOTE_VISIBLE, message = null)
 	if(act == "me" || act == "custom")
-		if(stat || silent)
+		if(stat || is_silenced())
 			return TRUE
 		if(isnotnull(client) && (client.prefs.muted & MUTE_IC))
 			FEEDBACK_IC_MUTED(src)

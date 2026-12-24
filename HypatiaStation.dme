@@ -481,6 +481,8 @@
 #include "code\game\datums\spells\wizard.dm"
 #include "code\game\datums\status_effects\_status_effect.dm"
 #include "code\game\datums\status_effects\incapacitating.dm"
+#include "code\game\datums\status_effects\senses.dm"
+#include "code\game\datums\status_effects\speech.dm"
 #include "code\game\datums\storage\_storage.dm"
 #include "code\game\datums\storage\_storage_ui.dm"
 #include "code\game\datums\storage\backpack.dm"

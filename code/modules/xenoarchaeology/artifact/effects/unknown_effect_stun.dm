@@ -12,7 +12,7 @@
 		if(prob(weakness * 100))
 			to_chat(C, SPAN_WARNING("A powerful force overwhelms your consciousness."))
 			C.AdjustWeakened(45 * weakness)
-			C.stuttering += 45 * weakness
+			C.adjust_stuttering(45 * weakness)
 			C.AdjustStunned(rand(1,10) * weakness)
 
 /datum/artifact_effect/stun/DoEffectAura()
@@ -22,7 +22,7 @@
 			if(prob(10 * weakness))
 				to_chat(C, SPAN_WARNING("Your body goes numb for a moment."))
 				C.AdjustWeakened(2)
-				C.stuttering += 2
+				C.adjust_stuttering(2)
 				if(prob(10))
 					C.AdjustStunned(1)
 			else if(prob(10))
@@ -35,6 +35,6 @@
 			if(prob(100 * weakness))
 				to_chat(C, SPAN_WARNING("A wave of energy overwhelms your senses!"))
 				C.AdjustWeakened(4 * weakness)
-				C.stuttering += 4 * weakness
+				C.adjust_stuttering(4 * weakness)
 				if(prob(10))
 					C.AdjustStunned(1 * weakness)

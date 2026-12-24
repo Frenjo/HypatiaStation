@@ -16,8 +16,8 @@
 		if(iscarbon(L))
 			var/mob/living/carbon/C = L
 			C.flash_screen("e_flash")
-			if(C.stuttering < 1 && !(MUTATION_HULK in C.mutations))
-				C.stuttering = 1
+			if(!(MUTATION_HULK in C.mutations))
+				C.make_stutter(1)
 			C.Weaken(1)
 			C.Stun(1)
 			C.show_message(SPAN_WARNING("The rune explodes in a bright flash."), 3)
@@ -42,6 +42,6 @@
 		var/mob/living/carbon/C = target
 		C.flash_screen("e_flash")
 		if(!(MUTATION_HULK in C.mutations))
-			C.silent += 15
+			C.adjust_silence(15)
 		C.Weaken(25)
 		C.Stun(25)

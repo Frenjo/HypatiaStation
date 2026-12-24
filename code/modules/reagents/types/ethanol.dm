@@ -44,15 +44,13 @@
 
 	C.dizziness += dizzy_adj
 	if(d >= slur_start && d < pass_out)
-		if(!C.slurring)
-			C.slurring = 1
-		C.slurring += slurr_adj
+		C.adjust_slurring(slurr_adj)
 	if(d >= confused_start && prob(33))
 		if(!C.confused)
 			C.confused = 1
 		C.confused = max(C.confused + confused_adj, 0)
 	if(d >= blur_start)
-		C.eye_blurry = max(C.eye_blurry, 10)
+		C.blur_eyes(10)
 		C.drowsyness = max(C.drowsyness, 0)
 	if(d >= pass_out)
 		C.Paralyse(20, TRUE)
@@ -352,15 +350,13 @@
 	data["special"]++
 	switch(data["special"])
 		if(1 to 25)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.make_dizzy(1)
 			C.hallucination = max(C.hallucination, 3)
 			if(prob(1))
 				C.emote(pick("twitch", "giggle"))
 		if(25 to 75)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.hallucination = max(C.hallucination, 10)
 			C.make_jittery(2)
 			C.make_dizzy(2)
@@ -368,8 +364,7 @@
 			if(prob(5))
 				C.emote(pick("twitch", "giggle"))
 		if(75 to 150)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.hallucination = max(C.hallucination, 60)
 			C.make_jittery(4)
 			C.make_dizzy(4)
@@ -379,8 +374,7 @@
 			if(prob(30))
 				C.adjustToxLoss(2)
 		if(150 to 300)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.hallucination = max(C.hallucination, 60)
 			C.make_jittery(4)
 			C.make_dizzy(4)
@@ -1139,9 +1133,7 @@
 	data["special"]++
 	C.dizziness += 10
 	if(data["special"] >= 55 && data["special"] < 115)
-		if(!C.stuttering)
-			C.stuttering = 1
-		C.stuttering += 10
+		C.adjust_stuttering(10)
 	else if(data["special"] >= 115 && prob(33))
 		C.confused = max(C.confused + 15, 15)
 	. = ..()
@@ -1174,9 +1166,7 @@
 	C.druggy = max(C.druggy, 50)
 	C.confused = max(C.confused + 2, 0)
 	C.make_dizzy(10)
-	if(!C.stuttering)
-		C.stuttering = 1
-	C.stuttering += 3
+	C.adjust_stuttering(3)
 	if(!data["special"])
 		data["special"] = 1
 	data["special"]++
@@ -1206,7 +1196,7 @@
 	C.dizziness += 6
 	switch(data["special"])
 		if(15 to 45)
-			C.stuttering = max(C.stuttering + 3, 0)
+			C.adjust_stuttering(3)
 		if(45 to 55)
 			if(prob(50))
 				C.confused = max(C.confused + 3, 0)
@@ -1235,7 +1225,7 @@
 	C.dizziness += 6
 	switch(data["special"])
 		if(15 to 45)
-			C.stuttering = max(C.stuttering + 3, 0)
+			C.adjust_stuttering(3)
 		if(45 to 55)
 			if(prob(50))
 				C.confused = max(C.confused + 3, 0)
@@ -1263,30 +1253,26 @@
 	data["special"]++
 	switch(data["special"])
 		if(1 to 5)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.make_dizzy(10)
 			if(prob(10))
 				C.emote(pick("twitch", "giggle"))
 		if(5 to 10)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.make_jittery(20)
 			C.make_dizzy(20)
 			C.druggy = max(C.druggy, 45)
 			if(prob(20))
 				C.emote(pick("twitch", "giggle"))
 		if(10 to 200)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.make_jittery(40)
 			C.make_dizzy(40)
 			C.druggy = max(C.druggy, 60)
 			if(prob(30))
 				C.emote(pick("twitch", "giggle"))
 		if(200 to INFINITY)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.make_jittery(60)
 			C.make_dizzy(60)
 			C.druggy = max(C.druggy, 75)

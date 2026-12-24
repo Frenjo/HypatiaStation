@@ -386,7 +386,7 @@
 	if(disabilities & NERVOUS)
 		speech_problem_flag = 1
 		if(prob(10))
-			stuttering = max(10, stuttering)
+			make_stutter(10)
 	// No. -- cib
 	/*if (getBrainLoss() >= 60 && stat != 2)
 		if (prob(3))
@@ -406,9 +406,9 @@
 				custom_pain("Your head feels numb and painful.")
 		if(getBrainLoss() >= 15)
 			if(4 <= rn && rn <= 6)
-				if(eye_blurry <= 0)
+				if(!has_blurry_eyes())
 					to_chat(src, SPAN_WARNING("It becomes hard to see for some reason."))
-					eye_blurry = 10
+					set_blurriness(10)
 		if(getBrainLoss() >= 35)
 			if(7 <= rn && rn <= 9)
 				if(hand && get_active_hand())
@@ -1034,7 +1034,7 @@
 
 	if(drowsyness)
 		drowsyness--
-		eye_blurry = max(2, eye_blurry)
+		blur_eyes(2)
 		if(prob(5))
 			AdjustSleeping(1)
 			Paralyse(5)
@@ -1058,7 +1058,7 @@
 /mob/living/carbon/human/proc/handle_regular_status_updates()
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
-		silent = 0
+		set_silence(0)
 	else				//ALIVE. LIGHTS ARE ON
 		updatehealth()	//TODO
 		if(!in_stasis)
@@ -1072,7 +1072,7 @@
 		if(stat == DEAD || health <= CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || (needs_brain && !has_brain()))
 			death()
 			blinded = 1
-			silent = 0
+			set_silence(0)
 			return TRUE
 
 		// the analgesic effect wears off slowly
@@ -1145,40 +1145,23 @@
 
 
 		//Eyes
-		if(has_trait(/decl/trait/blind))	//disabled-blind, doesn't get better on its own
-			blinded = 1
-		else if(eye_blind)			//blindness, heals slowly over time
-			eye_blind = max(eye_blind - 1, 0)
+		if(has_trait(/decl/trait/blind) || is_temporarily_blind())
 			blinded = 1
 		else if(istype(glasses, /obj/item/clothing/glasses/sunglasses/blindfold))	//resting your eyes with a blindfold heals blurry eyes faster
-			eye_blurry = max(eye_blurry - 3, 0)
+			adjust_blurriness(-2)	//this is on top of them healing on their own
 			blinded = 1
-		else if(eye_blurry)	//blurry eyes heal slowly
-			eye_blurry = max(eye_blurry - 1, 0)
 
 		//Ears
-		if(has_trait(/decl/trait/deaf))	//disabled-deaf, doesn't get better on its own
-			ear_deaf = max(ear_deaf, 1)
-		else if(ear_deaf)			//deafness, heals slowly over time
-			ear_deaf = max(ear_deaf - 1, 0)
-		else if(istype(l_ear, /obj/item/clothing/ears/earmuffs) || istype(r_ear, /obj/item/clothing/ears/earmuffs))	//resting your ears with earmuffs heals ear damage faster
-			ear_damage = max(ear_damage - 0.15, 0)
-			ear_deaf = max(ear_deaf, 1)
-		else if(ear_damage < 25)	//ear damage heals slowly under this threshold. otherwise you'll need earmuffs
-			ear_damage = max(ear_damage-0.05, 0)
+		if(!is_deaf())
+			if(istype(l_ear, /obj/item/clothing/ears/earmuffs) || istype(r_ear, /obj/item/clothing/ears/earmuffs))	//resting your ears with earmuffs heals ear damage faster
+				ear_damage = max(ear_damage - 0.15, 0)
+				deafen(1)
+			else if(ear_damage < 25)	//ear damage heals slowly under this threshold. otherwise you'll need earmuffs
+				ear_damage = max(ear_damage-0.05, 0)
 
 		//Other
-		if(is_stunned())
+		if(is_stunned() || is_stuttering() || is_slurring() || is_silenced())
 			speech_problem_flag = 1
-		if(stuttering)
-			speech_problem_flag = 1
-			stuttering = max(stuttering - 1, 0)
-		if(slurring)
-			speech_problem_flag = 1
-			slurring = max(slurring - 1, 0)
-		if(silent)
-			speech_problem_flag = 1
-			silent = max(silent - 1, 0)
 
 		if(druggy)
 			druggy = max(druggy - 1, 0)
@@ -1259,7 +1242,7 @@
 			else
 				client.screen.Add(GLOBL.global_hud.vimpaired)
 
-		if(eye_blurry)
+		if(has_blurry_eyes())
 			client.screen.Add(GLOBL.global_hud.blurry)
 		if(druggy)
 			client.screen.Add(GLOBL.global_hud.druggy)
@@ -1415,8 +1398,8 @@
 	if(shock_stage >= 30)
 		if(shock_stage == 30)
 			emote("me", 1, "is having trouble keeping their eyes open.")
-		eye_blurry = max(2, eye_blurry)
-		stuttering = max(stuttering, 5)
+		blur_eyes(2)
+		make_stutter(5)
 
 	if(shock_stage == 40)
 		var/word = pick("The pain is excruciating!", "Please, just end the pain!", "Your whole body is going numb!")

@@ -23,7 +23,7 @@
 		src.traumatic_shock -= 80
 	if(reagents.has_reagent(/datum/reagent/oxycodone))
 		src.traumatic_shock -= 200
-	if(src.slurring)
+	if(is_slurring())
 		src.traumatic_shock -= 20
 	if(src.analgesic)
 		src.traumatic_shock = 0

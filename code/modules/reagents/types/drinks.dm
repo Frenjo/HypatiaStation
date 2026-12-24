@@ -84,8 +84,8 @@
 
 /datum/reagent/drink/carrotjuice/on_mob_life(mob/living/carbon/C)
 	. = ..()
-	C.eye_blurry = max(C.eye_blurry - 1, 0)
-	C.eye_blind = max(C.eye_blind - 1, 0)
+	C.adjust_blurriness(-1)
+	C.adjust_blindness(-1)
 	if(!data["special"])
 		data["special"] = 1
 	switch(data["special"])

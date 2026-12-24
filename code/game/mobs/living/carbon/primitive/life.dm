@@ -170,7 +170,7 @@
 				return
 	if (disabilities & NERVOUS)
 		if (prob(10))
-			stuttering = max(10, stuttering)
+			make_stutter(10)
 
 /mob/living/carbon/primitive/proc/handle_virus_updates()
 	if(has_trait(/decl/trait/godmode))	return FALSE	//godmode
@@ -230,7 +230,7 @@
 
 	if (drowsyness)
 		drowsyness--
-		eye_blurry = max(2, eye_blurry)
+		blur_eyes(2)
 		if (prob(5))
 			AdjustSleeping(1)
 			Paralyse(5)
@@ -248,13 +248,13 @@
 /mob/living/carbon/primitive/proc/handle_regular_status_updates()
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
-		silent = 0
+		set_silence(0)
 	else				//ALIVE. LIGHTS ARE ON
 		updatehealth()
 		if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || brain_op_stage == 4.0)
 			death()
 			blinded = 1
-			silent = 0
+			set_silence(0)
 			return TRUE
 
 		//UNCONSCIOUS. NO-ONE IS HOME
@@ -295,29 +295,14 @@
 				adjustHalLoss(-1)
 
 		//Eyes
-		if(has_trait(/decl/trait/blind))	//disabled-blind, doesn't get better on its own
+		if(has_trait(/decl/trait/blind) || is_temporarily_blind())
 			blinded = 1
-		else if(eye_blind)			//blindness, heals slowly over time
-			eye_blind = max(eye_blind-1,0)
-			blinded = 1
-		else if(eye_blurry)			//blurry eyes heal slowly
-			eye_blurry = max(eye_blurry-1, 0)
 
 		//Ears
-		if(has_trait(/decl/trait/deaf))		//disabled-deaf, doesn't get better on its own
-			ear_deaf = max(ear_deaf, 1)
-		else if(ear_deaf)			//deafness, heals slowly over time
-			ear_deaf = max(ear_deaf-1, 0)
-		else if(ear_damage < 25)	//ear damage heals slowly under this threshold. otherwise you'll need earmuffs
+		if(!is_deaf() && ear_damage < 25)	//ear damage heals slowly under this threshold. otherwise you'll need earmuffs
 			ear_damage = max(ear_damage-0.05, 0)
 
 		//Other
-		if(stuttering)
-			stuttering = max(stuttering-1, 0)
-
-		if(silent)
-			silent = max(silent-1, 0)
-
 		if(druggy)
 			druggy = max(druggy-1, 0)
 	return TRUE
@@ -344,7 +329,7 @@
 		if(has_trait(/decl/trait/nearsighted))
 			client.screen += GLOBL.global_hud.vimpaired
 
-		if(eye_blurry)
+		if(has_blurry_eyes())
 			client.screen += GLOBL.global_hud.blurry
 
 		if(druggy)

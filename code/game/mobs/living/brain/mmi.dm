@@ -169,7 +169,6 @@
 	brainmob = new /mob/living/brain(src)
 	brainmob.forceMove(src)
 	brainmob.container = src
-	brainmob.silent = FALSE
 
 /obj/item/mmi/digital/attack_self(mob/user)
 	if(isnotnull(brainmob) && isnull(brainmob.key) && !searching)

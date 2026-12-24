@@ -13,7 +13,7 @@
 	for(var/mob/living/carbon/C in range(7, source))
 		if(!can_harm(C))
 			continue
-		C.ear_deaf += 50
+		C.adjust_deafness(50)
 		C.show_message(SPAN_WARNING("The world around you suddenly becomes quiet."), 3)
 		affected = TRUE
 		if(prob(1))
@@ -32,7 +32,7 @@
 	for(var/mob/living/carbon/C in range(7, user))
 		if(!can_harm(C))
 			continue
-		C.ear_deaf += 30
+		C.adjust_deafness(30)
 		C.show_message(SPAN_WARNING("The world around you suddenly becomes quiet."), 3)
 		affected = TRUE
 	if(affected)

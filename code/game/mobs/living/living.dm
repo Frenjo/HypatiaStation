@@ -392,9 +392,9 @@ default behaviour is:
 
 	// fix blindness and deafness
 	blinded = 0
-	eye_blind = 0
-	eye_blurry = 0
-	ear_deaf = 0
+	set_blindness(0)
+	set_blurriness(0)
+	set_deafness(0)
 	ear_damage = 0
 	heal_overall_damage(getBruteLoss(), getFireLoss())
 

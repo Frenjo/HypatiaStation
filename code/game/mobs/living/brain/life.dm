@@ -106,12 +106,12 @@
 
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
-		silent = 0
+		set_silence(0)
 	else				//ALIVE. LIGHTS ARE ON
 		if(isnull(container) && (health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || ((world.time - timeofhostdeath) > CONFIG_GET(/decl/configuration_entry/revival_brain_life))))
 			death()
 			blinded = 1
-			silent = 0
+			set_silence(0)
 			return TRUE
 
 		//Handling EMP effect in the Life(), it's made VERY simply, and has some additional effects handled elsewhere
@@ -124,10 +124,10 @@
 				if(31 to INFINITY)
 					emp_damage = 30//Let's not overdo it
 				if(21 to 30)//High level of EMP damage, unable to see, hear, or speak
-					eye_blind = 1
+					set_blindness(1)
 					blinded = 1
-					ear_deaf = 1
-					silent = 1
+					set_deafness(1)
+					set_silence(1)
 					if(!alert)//Sounds an alarm, but only once per 'level'
 						emote("alarm")
 						to_chat(src, SPAN_WARNING("Major electrical distruption detected: System rebooting."))
@@ -137,12 +137,12 @@
 				if(20)
 					alert = 0
 					blinded = 0
-					eye_blind = 0
-					ear_deaf = 0
-					silent = 0
+					set_blindness(0)
+					set_deafness(0)
+					set_silence(0)
 					emp_damage -= 1
 				if(11 to 19)//Moderate level of EMP damage, resulting in nearsightedness and ear damage
-					eye_blurry = 1
+					set_blurriness(1)
 					ear_damage = 1
 					if(!alert)
 						emote("alert")
@@ -152,7 +152,7 @@
 						emp_damage -= 1
 				if(10)
 					alert = 0
-					eye_blurry = 0
+					set_blurriness(0)
 					ear_damage = 0
 					emp_damage -= 1
 				if(2 to 9)//Low level of EMP damage, has few effects(handled elsewhere)
@@ -168,12 +168,6 @@
 					emp_damage -= 1
 
 		//Other
-		if(stuttering)
-			stuttering = max(stuttering - 1, 0)
-
-		if(silent)
-			silent = max(silent - 1, 0)
-
 		if(druggy)
 			druggy = max(druggy - 1, 0)
 	return TRUE
@@ -201,7 +195,7 @@
 		if(has_trait(/decl/trait/nearsighted))
 			client.screen.Add(GLOBL.global_hud.vimpaired)
 
-		if(eye_blurry)
+		if(has_blurry_eyes())
 			client.screen.Add(GLOBL.global_hud.blurry)
 
 		if(druggy)

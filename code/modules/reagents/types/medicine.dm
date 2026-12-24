@@ -174,7 +174,7 @@
 			if(prob(5))
 				C.emote("yawn")
 		if(12 to 15)
-			C.eye_blurry = max(C.eye_blurry, 10)
+			C.blur_eyes(10)
 		if(15 to 49)
 			if(prob(50))
 				C.Weaken(2)
@@ -316,7 +316,7 @@
 		C.losebreath = max(10, C.losebreath - 10)
 	switch(data["special"])
 		if(1 to 15)
-			C.eye_blurry = max(C.eye_blurry, 10)
+			C.blur_eyes(10)
 		if(15 to 25)
 			C.drowsyness = max(C.drowsyness, 20)
 		if(25 to INFINITY)
@@ -327,7 +327,7 @@
 			C.SetParalysis(0)
 			C.dizziness = 0
 			C.drowsyness = 0
-			C.stuttering = 0
+			C.set_stuttering(0)
 			C.confused = 0
 			C.jitteriness = 0
 	. = ..()
@@ -377,8 +377,8 @@
 	color = "#C8A5DC" // rgb: 200, 165, 220
 
 /datum/reagent/imidazoline/on_mob_life(mob/living/carbon/C)
-	C.eye_blurry = max(C.eye_blurry - 5 , 0)
-	C.eye_blind = max(C.eye_blind - 5 , 0)
+	C.adjust_blurriness(-5)
+	C.adjust_blindness(-5)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
 		var/obj/item/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
@@ -479,7 +479,7 @@
 /datum/reagent/ethylredoxrazine/on_mob_life(mob/living/carbon/C)
 	C.dizziness = 0
 	C.drowsyness = 0
-	C.stuttering = 0
+	C.set_stuttering(0)
 	C.confused = 0
 	C.reagents.remove_all_type(/datum/reagent/ethanol, 1 * REM, 0, 1)
 	. = ..()
@@ -558,15 +558,15 @@
 	C.hallucination = 0
 	C.setBrainLoss(0)
 	C.cure_disabilities()
-	C.eye_blurry = 0
-	C.eye_blind = 0
+	C.set_blurriness(0)
+	C.set_blindness(0)
 	C.SetWeakened(0)
 	C.SetStunned(0)
 	C.SetParalysis(0)
-	C.silent = 0
+	C.set_silence(0)
 	C.dizziness = 0
 	C.drowsyness = 0
-	C.stuttering = 0
+	C.set_stuttering(0)
 	C.confused = 0
 	C.SetSleeping(0)
 	C.jitteriness = 0

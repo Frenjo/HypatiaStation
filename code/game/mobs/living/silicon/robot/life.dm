@@ -73,29 +73,14 @@
 	else //Dead.
 		blinded = 1
 
-	if(stuttering)
-		stuttering--
-
-	if(eye_blind)
-		eye_blind--
-		blinded = 1
-
-	if(ear_deaf > 0)
-		ear_deaf--
 	if(ear_damage < 25)
 		ear_damage -= 0.05
 		ear_damage = max(ear_damage, 0)
 
 	density = !( lying )
 
-	if(has_trait(/decl/trait/blind))
+	if(has_trait(/decl/trait/blind) || is_temporarily_blind())
 		blinded = 1
-	if(has_trait(/decl/trait/deaf))
-		ear_deaf = 1
-
-	if(eye_blurry > 0)
-		eye_blurry--
-		eye_blurry = max(0, eye_blurry)
 
 	if(druggy > 0)
 		druggy--
@@ -176,7 +161,7 @@
 		if(has_trait(/decl/trait/nearsighted))
 			client.screen.Add(GLOBL.global_hud.vimpaired)
 
-		if(eye_blurry)
+		if(has_blurry_eyes())
 			client.screen.Add(GLOBL.global_hud.blurry)
 
 		if(druggy)

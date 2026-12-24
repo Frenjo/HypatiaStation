@@ -48,7 +48,7 @@
 			if(iscarbon(M))
 				M.confused += 15
 				M.Weaken(1)
-				M.stuttering += 30
+				M.adjust_stuttering(30)
 				//M.adjustEarDamage(0, 15)
 				M.make_jittery(25)
 			to_chat(M, "<font color='red' size='7'>BZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZT</font>")

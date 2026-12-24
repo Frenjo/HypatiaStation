@@ -45,4 +45,4 @@
 		)
 	else
 		to_chat(M, SPAN_WARNING("[user] tried to knock you unconcious!"))
-		M.eye_blurry += 3
+		M.adjust_blurriness(3)

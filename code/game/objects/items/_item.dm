@@ -571,7 +571,7 @@
 				if(M.stat != DEAD)
 					to_chat(M, SPAN_WARNING("You drop what you're holding and clutch at your eyes!"))
 					M.drop_item()
-				M.eye_blurry += 10
+				M.adjust_blurriness(10)
 				M.Paralyse(1)
 				M.Weaken(4)
 			if(eyes.damage >= eyes.min_broken_damage)
@@ -582,7 +582,7 @@
 			H.UpdateDamageIcon()
 	else
 		M.take_organ_damage(7)
-	M.eye_blurry += rand(3, 4)
+	M.adjust_blurriness(rand(3, 4))
 	return
 
 /obj/item/clean_blood()

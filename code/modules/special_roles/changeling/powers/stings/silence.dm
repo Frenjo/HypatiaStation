@@ -20,5 +20,5 @@
 	use_changeling_power(/decl/changeling_power/sting/silence)
 
 /decl/changeling_power/sting/silence/affect_victim(mob/living/carbon/user, datum/changeling/changeling, mob/living/carbon/victim)
-	victim.silent += 30
+	victim.adjust_silence(30)
 	return TRUE

@@ -128,10 +128,10 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 	if(prob(20))
 		to_chat(src, SPAN_WARNING("Your eyes burn!"))
 	E.damage += 2.5
-	eye_blurry = min(eye_blurry + 1.5, 50)
-	if(prob(max(0, E.damage - 15) + 1) && !eye_blind)
+	adjust_blurriness(1.5, 50)
+	if(prob(max(0, E.damage - 15) + 1) && !is_temporarily_blind())
 		to_chat(src, SPAN_WARNING("You are blinded!"))
-		eye_blind += 20
+		adjust_blindness(20)
 
 /mob/living/carbon/human/proc/pl_head_protected()
 	//Checks if the head is adequately sealed.

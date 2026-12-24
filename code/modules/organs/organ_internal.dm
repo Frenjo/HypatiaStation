@@ -275,9 +275,9 @@
 	if(isnull(owner))
 		return
 	if(is_bruised())
-		owner.eye_blurry = 20
+		owner.set_blurriness(20)
 	if(is_broken())
-		owner.eye_blind = 20
+		owner.set_blindness(20)
 
 /obj/item/organ/internal/eyes/get_surgery_zone()
 	return "eyes"
@@ -325,7 +325,7 @@
 // Missing hearts are handled by handle_blood(), and missing lungs by breathe().
 /mob/living/carbon/human/proc/handle_missing_organs()
 	if(lacks_organ("eyes"))
-		eye_blind = max(eye_blind, 2)
+		blind_eyes(2)
 
 	// Without anything to filter them, toxins slowly build up in our blood.
 	if(life_tick % 10 == 0)

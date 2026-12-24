@@ -355,14 +355,9 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 
 /mob/living/bot/secbot/proc/stun_whack(mob/living/carbon/criminal)
 	if(ishuman(criminal))
-		if(criminal.stuttering < 10 && (!(MUTATION_HULK in criminal.mutations)))
-			criminal.stuttering = 10
-			criminal.Stun(10)
-			criminal.Weaken(10)
-		else
-			criminal.Weaken(10)
-			criminal.stuttering = 10
-			criminal.Stun(10)
+		criminal.make_stutter(10)
+		criminal.Stun(10)
+		criminal.Weaken(10)
 		visible_message(SPAN_DANGER("[criminal] has been stunned by [src]!"))
 
 // perform a single patrol step

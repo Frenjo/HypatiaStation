@@ -27,7 +27,7 @@
 	stage = 2
 
 /decl/virus_symptom/blind/activate(mob/living/carbon/mob, multiplier)
-	mob.eye_blind = max(mob.eye_blind, 4)
+	mob.blind_eyes(4)
 
 /decl/virus_symptom/cough
 	name = "Anima Syndrome"

@@ -53,7 +53,7 @@
 	stage = 3
 
 /decl/virus_symptom/deaf/activate(mob/living/carbon/mob, multiplier)
-	mob.ear_deaf = 5
+	mob.set_deafness(5)
 
 /decl/virus_symptom/giggle
 	name = "Uncontrolled Laughter Effect"

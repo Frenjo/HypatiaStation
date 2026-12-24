@@ -13,8 +13,8 @@
 	for(var/mob/living/carbon/C in viewers(source))
 		if(!can_harm(C))
 			continue
-		C.eye_blurry += 50
-		C.eye_blind += 20
+		C.adjust_blurriness(50)
+		C.adjust_blindness(20)
 		if(prob(5))
 			C.add_trait(/decl/trait/nearsighted, type)
 			if(prob(10))
@@ -35,8 +35,8 @@
 	for(var/mob/living/carbon/C in view(2, user))
 		if(!can_harm(C))
 			continue
-		C.eye_blurry += 30
-		C.eye_blind += 10
+		C.adjust_blurriness(30)
+		C.adjust_blindness(10)
 		C.show_message(SPAN_WARNING("You feel a sharp pain in your eyes, and the world disappears into darkness.."), 3)
 		affected = TRUE
 	if(affected)

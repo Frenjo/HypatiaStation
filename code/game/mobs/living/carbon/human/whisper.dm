@@ -49,7 +49,7 @@
 	message = capitalize(trim(message))
 
 	//TODO: handle_speech_problems for silent
-	if(!message || silent || miming)
+	if(!message || is_silenced() || miming)
 		return
 
 	// Mute disability
@@ -67,7 +67,7 @@
 		message = ninja_mask.garble_message(message)
 
 	//TODO: handle_speech_problems
-	if(src.stuttering)
+	if(is_stuttering())
 		message = stutter(message)
 
 	var/list/listening = hearers(message_range, src)

@@ -56,8 +56,7 @@
 		M.updatehealth()*/
 
 	if(volume >= overdose)
-		if(!C.stuttering)
-			C.stuttering = 1
+		C.make_stutter(1)
 		C.make_jittery(10)
 		C.make_dizzy(10)
 		C.druggy = max(C.druggy, 15)
@@ -176,8 +175,8 @@
 			return
 		else if(mouth_covered)	// Reduced effects if partially protected
 			to_chat(victim, SPAN_WARNING("Your [safe_thing] protect you from most of the pepperspray!"))
-			victim.eye_blurry = max(M.eye_blurry, 15)
-			victim.eye_blind = max(M.eye_blind, 5)
+			victim.blur_eyes(15)
+			victim.blind_eyes(5)
 			victim.Stun(5)
 			victim.Weaken(5)
 			//victim.Paralyse(10)
@@ -186,13 +185,13 @@
 		else if(eyes_covered) // Eye cover is better than mouth cover
 			to_chat(victim, SPAN_WARNING("Your [safe_thing] protects your eyes from the pepperspray!"))
 			victim.emote("scream")
-			victim.eye_blurry = max(M.eye_blurry, 5)
+			victim.blur_eyes(5)
 			return
 		else // Oh dear :D
 			to_chat(victim, SPAN_WARNING("You're sprayed directly in the eyes with pepperspray!"))
 			victim.emote("scream")
-			victim.eye_blurry = max(M.eye_blurry, 25)
-			victim.eye_blind = max(M.eye_blind, 10)
+			victim.blur_eyes(25)
+			victim.blind_eyes(10)
 			victim.Stun(5)
 			victim.Weaken(5)
 			//victim.Paralyse(10)
@@ -289,22 +288,19 @@
 		data["special"] = 1
 	switch(data["special"])
 		if(1 to 5)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.make_dizzy(5)
 			if(prob(10))
 				C.emote(pick("twitch", "giggle"))
 		if(5 to 10)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.make_jittery(10)
 			C.make_dizzy(10)
 			C.druggy = max(C.druggy, 35)
 			if(prob(20))
 				C.emote(pick("twitch", "giggle"))
 		if(10 to INFINITY)
-			if(!C.stuttering)
-				C.stuttering = 1
+			C.make_stutter(1)
 			C.make_jittery(20)
 			C.make_dizzy(20)
 			C.druggy = max(C.druggy, 40)

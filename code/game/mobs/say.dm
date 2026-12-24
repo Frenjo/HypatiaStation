@@ -117,9 +117,9 @@
 		speech_style = speaking.colour
 	else if(length(speak_emote))
 		speech_verb = pick(speak_emote)
-	else if(src.stuttering)
+	else if(is_stuttering())
 		speech_verb = "stammers"
-	else if(src.slurring)
+	else if(is_slurring())
 		speech_verb = "slurrs"
 	else if(ending == "?")
 		speech_verb = "asks"

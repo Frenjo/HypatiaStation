@@ -38,10 +38,6 @@
 
 	var/hand = null
 
-	var/ear_deaf = null		//Carbon
-
-	var/stuttering = null	//Carbon
-	var/slurring = null		//Carbon
 	var/real_name = null
 	var/flavor_text = ""
 

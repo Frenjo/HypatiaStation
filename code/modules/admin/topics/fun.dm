@@ -63,4 +63,4 @@
 		M.adjustBruteLoss( min( 99 , (M.health - 1) )    )
 		M.Stun(20)
 		M.Weaken(20)
-		M.stuttering = 20
+		M.set_stuttering(20)

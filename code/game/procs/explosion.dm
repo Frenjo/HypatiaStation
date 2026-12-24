@@ -63,7 +63,7 @@
 			if(M.z == epicenter.z)
 				if(!(M in close))
 					// check if the mob can hear
-					if(M.ear_deaf <= 0 || !M.ear_deaf) if(!isspace(M.loc))
+					if(!M.is_deaf()) if(!isspace(M.loc))
 						SOUND_TO(M, 'sound/effects/explosion/explosionfar.ogg')
 		if(adminlog)
 			message_admins("Explosion with size ([devastation_range], [heavy_impact_range], [light_impact_range]) in area [epicenter.loc.name] ([epicenter.x],[epicenter.y],[epicenter.z]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[epicenter.x];Y=[epicenter.y];Z=[epicenter.z]'>JMP</a>)")

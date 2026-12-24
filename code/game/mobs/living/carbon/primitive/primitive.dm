@@ -155,8 +155,7 @@
 				if(G.cell.charge >= 2500)
 					G.cell.use(2500)
 					Weaken(5)
-					if (stuttering < 5)
-						stuttering = 5
+					make_stutter(5)
 					Stun(5)
 
 					visible_message(
@@ -255,8 +254,7 @@
 				visible_message(SPAN_DANGER("\The [M] shocks [src]!"))
 
 				Weaken(power)
-				if(stuttering < power)
-					stuttering = power
+				make_stutter(power)
 				Stun(power)
 
 				make_sparks(5, TRUE, src)

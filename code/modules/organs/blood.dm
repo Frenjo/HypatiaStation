@@ -96,7 +96,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 				if(!pale)
 					pale = 1
 					update_body()
-				eye_blurry += 6
+				adjust_blurriness(6)
 				if(oxyloss < 50)
 					oxyloss += 10
 				oxyloss += 1

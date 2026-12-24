@@ -172,7 +172,7 @@
 	C.add_trait(/decl/trait/fake_death, type)
 	C.adjustOxyLoss(0.5 * REM)
 	C.Weaken(10)
-	C.silent = max(C.silent, 10)
+	C.silence(10)
 	C.tod = worldtime2text()
 	. = ..()
 

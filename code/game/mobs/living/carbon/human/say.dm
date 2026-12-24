@@ -199,7 +199,7 @@
 	var/list/returns[3]
 	var/verbage = "says"
 	var/handled = 0
-	if(silent)
+	if(is_silenced())
 		message = ""
 		handled = 1
 	if(has_trait(/decl/trait/mute))
@@ -218,7 +218,7 @@
 		message = "[uppertext(message)]!!!"
 		verbage = pick("yells","roars","hollers")
 		handled = 1
-	if(slurring)
+	if(is_slurring())
 		message = slur(message)
 		verbage = pick("stammers","stutters")
 		handled = 1

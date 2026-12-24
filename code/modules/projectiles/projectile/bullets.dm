@@ -74,4 +74,4 @@
 /obj/projectile/bullet/mime/on_hit(atom/target, blocked = 0)
 	if(..(target, blocked) && isliving(target))
 		var/mob/living/alive = target
-		alive.silent = max(alive.silent, 10)
+		alive.silence(10)

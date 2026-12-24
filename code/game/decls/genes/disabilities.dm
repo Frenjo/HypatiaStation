@@ -131,10 +131,6 @@
 	. = ..()
 	block = GLOBL.dna_data.deaf_block
 
-/decl/gene/disability/deaf/activate(mob/M, connected, flags)
-	..(M,connected, flags)
-	M.ear_deaf = 1
-
 // Nearsightedness
 /decl/gene/disability/nearsighted
 	name = "Nearsightedness"

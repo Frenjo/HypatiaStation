@@ -609,3 +609,7 @@
 	apply_damage(power, I.damtype)
 	visible_message(SPAN_DANGER("[src] has been attacked with \the [I] by [user]."))
 	return TRUE
+
+// We don't have any eyes or ears to hurt.
+/mob/living/simple/slime/is_immune_to_status_effect(effect_type)
+	return ispath(effect_type, /datum/status_effect/sense) || ..()

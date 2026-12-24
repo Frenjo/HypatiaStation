@@ -65,9 +65,9 @@
 			radiation += max((((effect - (effect * (getarmor(null, "rad") / 100)))) / (blocked + 1)), 0) //Rads auto check armor
 		if(STUTTER)
 			if(status_flags & CANSTUN) // stun is usually associated with stutter
-				stuttering = max(stuttering, (effect / (blocked + 1)))
+				make_stutter(effect / (blocked + 1))
 		if(EYE_BLUR)
-			eye_blurry = max(eye_blurry, (effect / (blocked + 1)))
+			blur_eyes(effect / (blocked + 1))
 		if(DROWSY)
 			drowsyness = max(drowsyness, (effect / (blocked + 1)))
 	updatehealth()

@@ -58,8 +58,8 @@
 		if(!..())
 			return
 		playsound(src, "swing_hit", 50, 1, -1)
-		if(M.stuttering < 8 && !(MUTATION_HULK in M.mutations) /*&& (!istype(H:wear_suit, /obj/item/clothing/suit/judgerobe))*/)
-			M.stuttering = 8
+		if(!(MUTATION_HULK in M.mutations) /*&& (!istype(H:wear_suit, /obj/item/clothing/suit/judgerobe))*/)
+			M.make_stutter(8)
 		M.Stun(8)
 		M.Weaken(8)
 

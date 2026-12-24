@@ -155,14 +155,9 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 		mode = SECBOT_HUNT
 
 /mob/living/bot/ed209/proc/baton_whack(mob/living/carbon/criminal)
-	if(criminal.stuttering < 10 && (!(MUTATION_HULK in criminal.mutations))  /*&& (!istype(criminal:wear_suit, /obj/item/clothing/suit/judgerobe))*/)
-		criminal.stuttering = 10
-		criminal.Stun(10)
-		criminal.Weaken(10)
-	else
-		criminal.Weaken(10)
-		criminal.stuttering = 10
-		criminal.Stun(10)
+	criminal.make_stutter(10)
+	criminal.Stun(10)
+	criminal.Weaken(10)
 	visible_message(SPAN_DANGER("[criminal] has been stunned by [src]!"))
 
 /mob/living/bot/ed209/UnarmedAttack(atom/to_attack)

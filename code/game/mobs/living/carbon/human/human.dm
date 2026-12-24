@@ -119,7 +119,7 @@
 
 			if(!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
 				ear_damage += 30
-				ear_deaf += 120
+				adjust_deafness(120)
 			if(prob(70) && !shielded)
 				Paralyse(10)
 
@@ -129,7 +129,7 @@
 				b_loss = b_loss/2
 			if(!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
 				ear_damage += 15
-				ear_deaf += 60
+				adjust_deafness(60)
 			if(prob(50) && !shielded)
 				Paralyse(10)
 
@@ -262,8 +262,7 @@
 				visible_message(SPAN_DANGER("The [M.name] has shocked [src]!"))
 
 				Weaken(power)
-				if(stuttering < power)
-					stuttering = power
+				make_stutter(power)
 				Stun(power)
 
 				make_sparks(5, TRUE, src)

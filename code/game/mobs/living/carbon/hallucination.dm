@@ -161,7 +161,7 @@ proc/check_panel(mob/M)
 					my_target.show_message(SPAN_DANGER("[my_target] has been attacked with [weapon_name] by [src.name]!"), 1)
 					my_target.halloss += 8
 					if(prob(20))
-						my_target.eye_blurry += 3
+						my_target.adjust_blurriness(3)
 					if(prob(33))
 						if(!locate(/obj/effect/overlay) in my_target.loc)
 							fake_blood(my_target)

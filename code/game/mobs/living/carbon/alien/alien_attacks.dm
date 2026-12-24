@@ -82,8 +82,7 @@
 					G.cell.use(2500)
 
 					Weaken(5)
-					if (stuttering < 5)
-						stuttering = 5
+					make_stutter(5)
 					Stun(5)
 
 					visible_message(

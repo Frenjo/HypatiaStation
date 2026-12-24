@@ -13,7 +13,7 @@
 			var/mob/living/carbon/human/H = toucher
 			to_chat(H, pick(SPAN_INFO("You feel like taking a nap."), SPAN_INFO("You feel a yawn coming on."), SPAN_INFO("You feel a little tired.")))
 			H.drowsyness = min(H.drowsyness + rand(5,25) * weakness, 50 * weakness)
-			H.eye_blurry = min(H.eye_blurry + rand(1,3) * weakness, 50 * weakness)
+			H.adjust_blurriness(rand(1, 3) * weakness, 50 * weakness)
 			return TRUE
 		else if(isrobot(toucher))
 			to_chat(toucher, SPAN_WARNING("SYSTEM ALERT: CPU cycles slowing down."))
@@ -27,7 +27,7 @@
 				if(prob(10))
 					to_chat(H, pick(SPAN_INFO("You feel like taking a nap."), SPAN_INFO("You feel a yawn coming on."), SPAN_INFO("You feel a little tired.")))
 				H.drowsyness = min(H.drowsyness + 1 * weakness, 25 * weakness)
-				H.eye_blurry = min(H.eye_blurry + 1 * weakness, 25 * weakness)
+				H.adjust_blurriness(weakness, 25 * weakness)
 		for(var/mob/living/silicon/robot/R in range(src.effectrange, holder))
 			to_chat(R, SPAN_WARNING("SYSTEM ALERT: CPU cycles slowing down."))
 		return TRUE
@@ -39,7 +39,7 @@
 			if(prob(weakness * 100))
 				to_chat(H, pick(SPAN_INFO("You feel like taking a nap."), SPAN_INFO("You feel a yawn coming on."), SPAN_INFO("You feel a little tired.")))
 				H.drowsyness = min(H.drowsyness + rand(5, 15) * weakness, 50 * weakness)
-				H.eye_blurry = min(H.eye_blurry + rand(5, 15) * weakness, 50 * weakness)
+				H.adjust_blurriness(rand(5, 15) * weakness, 50 * weakness)
 		for(var/mob/living/silicon/robot/R in range(src.effectrange, holder))
 			to_chat(R, SPAN_WARNING("SYSTEM ALERT: CPU cycles slowing down."))
 		return TRUE

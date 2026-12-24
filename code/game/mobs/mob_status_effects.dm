@@ -56,10 +56,10 @@
  *
  * Everything below here uses steps of 2 seconds instead, see STATUS_STEPS().
  */
-// Makes an effect last for a number of steps more or less than it would've done.
-/mob/proc/adjust_status_steps(effect_type, amount, ignore_immunity = FALSE)
+// Makes an effect last for a number of steps more or less than it would've done, up to the provided limit.
+/mob/proc/adjust_status_steps(effect_type, amount, ignore_immunity = FALSE, limit = INFINITY)
 	var/duration = get_status_effect_time(effect_type) + amount * STATUS_STEP
-	set_status_effect(effect_type, max(duration, STATUS_STEPS(amount)), ignore_immunity)
+	set_status_effect(effect_type, min(max(duration, STATUS_STEPS(amount)), STATUS_STEPS(limit)), ignore_immunity)
 
 /*
  * Stunned
@@ -120,3 +120,90 @@
 
 /mob/proc/AdjustSleeping(amount)
 	adjust_status_steps(/datum/status_effect/incapacitating/sleeping, amount)
+
+/*
+ * Blindness
+ */
+// This doesn't include the blind trait, or anything else which stops us from seeing.
+/mob/proc/is_temporarily_blind()
+	return isnotnull(get_status_effect(/datum/status_effect/sense/blinded))
+
+/mob/proc/blind_eyes(amount)
+	apply_status_effect(/datum/status_effect/sense/blinded, STATUS_STEPS(amount))
+
+/mob/proc/set_blindness(amount)
+	set_status_effect(/datum/status_effect/sense/blinded, STATUS_STEPS(amount))
+
+/mob/proc/adjust_blindness(amount)
+	adjust_status_steps(/datum/status_effect/sense/blinded, amount)
+
+/*
+ * Blurry Eyes
+ */
+/mob/proc/has_blurry_eyes()
+	return isnotnull(get_status_effect(/datum/status_effect/sense/blurry_eyes))
+
+/mob/proc/blur_eyes(amount)
+	apply_status_effect(/datum/status_effect/sense/blurry_eyes, STATUS_STEPS(amount))
+
+/mob/proc/set_blurriness(amount)
+	set_status_effect(/datum/status_effect/sense/blurry_eyes, STATUS_STEPS(amount))
+
+/mob/proc/adjust_blurriness(amount, limit = INFINITY)
+	adjust_status_steps(/datum/status_effect/sense/blurry_eyes, amount, limit = limit)
+
+/*
+ * Deafness
+ */
+// Returns TRUE if we can't hear anything, no matter if it's permanent or not.
+/mob/proc/is_deaf()
+	return has_trait(/decl/trait/deaf) || isnotnull(get_status_effect(/datum/status_effect/sense/deafened))
+
+/mob/proc/deafen(amount)
+	apply_status_effect(/datum/status_effect/sense/deafened, STATUS_STEPS(amount))
+
+/mob/proc/set_deafness(amount)
+	set_status_effect(/datum/status_effect/sense/deafened, STATUS_STEPS(amount))
+
+/mob/proc/adjust_deafness(amount)
+	adjust_status_steps(/datum/status_effect/sense/deafened, amount)
+
+/*
+ * Stuttering
+ */
+/mob/proc/is_stuttering()
+	return isnotnull(get_status_effect(/datum/status_effect/speech/stuttering))
+
+/mob/proc/make_stutter(amount)
+	apply_status_effect(/datum/status_effect/speech/stuttering, STATUS_STEPS(amount))
+
+/mob/proc/set_stuttering(amount)
+	set_status_effect(/datum/status_effect/speech/stuttering, STATUS_STEPS(amount))
+
+/mob/proc/adjust_stuttering(amount)
+	adjust_status_steps(/datum/status_effect/speech/stuttering, amount)
+
+/*
+ * Slurring
+ */
+/mob/proc/is_slurring()
+	return isnotnull(get_status_effect(/datum/status_effect/speech/slurring))
+
+/mob/proc/adjust_slurring(amount)
+	adjust_status_steps(/datum/status_effect/speech/slurring, amount)
+
+/*
+ * Silence
+ */
+// This doesn't include the mute trait.
+/mob/proc/is_silenced()
+	return isnotnull(get_status_effect(/datum/status_effect/speech/silenced))
+
+/mob/proc/silence(amount)
+	apply_status_effect(/datum/status_effect/speech/silenced, STATUS_STEPS(amount))
+
+/mob/proc/set_silence(amount)
+	set_status_effect(/datum/status_effect/speech/silenced, STATUS_STEPS(amount))
+
+/mob/proc/adjust_silence(amount)
+	adjust_status_steps(/datum/status_effect/speech/silenced, amount)
