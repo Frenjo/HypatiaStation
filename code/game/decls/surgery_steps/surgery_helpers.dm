@@ -8,13 +8,30 @@
 
 	E.germ_level = max(germ_level, E.germ_level) //as funny as scrubbing microbes out with clean gloves is - no.
 
+// Returns every surgery step, with the ones that have the highest priority first.
+// Many of them share the same tools, so the more specific ones have to be tried first.
+/proc/get_surgery_steps()
+	RETURN_TYPE(/list/decl/surgery_step)
+
+	var/static/list/decl/surgery_step/steps = null
+	if(isnull(steps))
+		steps = list()
+		for_no_type_check(var/decl/surgery_step/step, GET_DECL_SUBTYPE_INSTANCES(/decl/surgery_step))
+			var/index = 1
+			for_no_type_check(var/decl/surgery_step/other, steps)
+				if(other.priority < step.priority)
+					break
+				index++
+			steps.Insert(index, step)
+	return steps
+
 /proc/do_surgery(mob/living/M, mob/living/user, obj/item/tool)
 	if(!iscarbon(M))
 		return FALSE
 	if(user.a_intent == INTENT_HARM) //check for Hippocratic Oath
 		return FALSE
 	var/target_zone = user.get_target_zone() // This is kept so that choosing another area halfway through doesn't move the surgery there.
-	for_no_type_check(var/decl/surgery_step/S, GET_DECL_SUBTYPE_INSTANCES(/decl/surgery_step))
+	for_no_type_check(var/decl/surgery_step/S, get_surgery_steps())
 		//check if tool is right or close enough and if this step is possible
 		if(S.tool_quality(tool) && S.can_use(user, M, target_zone, tool) && S.is_valid_species(M))
 			if(!S.prepare(user, M, target_zone, tool))

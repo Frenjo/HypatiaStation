@@ -171,15 +171,6 @@
 	min_duration = 80
 	max_duration = 100
 
-// Any organs that have been cut away have to come out first, as that uses the same tools.
-/decl/surgery_step/cavity/implant_removal/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!..())
-		return FALSE
-	for(var/obj/item/organ/internal/organ in target.internal_organs)
-		if(organ.cut_away && organ.get_surgery_zone() == target_zone)
-			return FALSE
-	return TRUE
-
 /decl/surgery_step/cavity/implant_removal/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
