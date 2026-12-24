@@ -1332,10 +1332,17 @@
 		if(isnull(internal_organs_by_name[organ_name]))
 			var/organ_type = species.has_organ[organ_name]
 			internal_organs_by_name[organ_name] = new organ_type(src)
+	if(brain_op_stage == 4)
+		brain_op_stage = 0
 
-/mob/living/carbon/human/get_brain_item_type()
+/mob/living/carbon/human/take_brain(atom/new_loc)
 	var/obj/item/organ/internal/brain/brain = internal_organs_by_name["brain"]
-	return brain?.removed_type || ..()
+	if(isnull(brain))
+		return isnull(species.has_organ["brain"]) ? ..() : null
+	brain_op_stage = 4
+	brain.remove()
+	brain.forceMove(new_loc)
+	return brain
 
 // Returns TRUE if the provided item is one of our own organs, rather than something that we're carrying.
 /mob/proc/is_own_organ(obj/item/item)

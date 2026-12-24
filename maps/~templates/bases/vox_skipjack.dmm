@@ -420,7 +420,7 @@
 /area/shuttle/vox/start)
 "bj" = (
 /obj/machinery/optable,
-/obj/item/brain,
+/obj/item/organ/internal/brain,
 /obj/structure/window/basic{
 	dir = 1
 	},

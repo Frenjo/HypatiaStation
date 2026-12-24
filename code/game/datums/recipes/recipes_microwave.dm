@@ -149,7 +149,7 @@ I said no!
 /datum/recipe/brainburger
 	items = list(
 		/obj/item/reagent_holder/food/snacks/bun,
-		/obj/item/brain
+		/obj/item/organ/internal/brain
 	)
 	result = /obj/item/reagent_holder/food/snacks/brainburger
 
@@ -1194,7 +1194,7 @@ I said no!
 		/obj/item/reagent_holder/food/snacks/egg,
 		/obj/item/reagent_holder/food/snacks/egg,
 		/obj/item/reagent_holder/food/snacks/egg,
-		/obj/item/brain
+		/obj/item/organ/internal/brain
 	)
 	result = /obj/item/reagent_holder/food/snacks/sliceable/braincake
 

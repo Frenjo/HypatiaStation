@@ -463,7 +463,7 @@
 "jb" = (/obj/structure/noticeboard,/turf/closed/wall/steel,/area/away_mission/academy/academyaft)
 "jc" = (/obj/machinery/light{dir = 8},/turf/open/floor/carpet,/area/away_mission/academy/academyaft)
 "jd" = (/obj/structure/cable{d1 = 1; d2 = 2; icon_state = "1-2"; tag = ""},/turf/open/floor/airless{icon_state = "white"},/area/away_mission/academy/academyaft)
-"je" = (/obj/structure/table,/obj/item/brain{name = "The preserved brain of Harry Houdini"},/obj/effect/decal/floor/coloured/light_red{dir = 4},/turf/open/floor/airless{icon_state = "white"},/area/away_mission/academy/academyaft)
+"je" = (/obj/structure/table,/obj/item/organ/internal/brain{name = "The preserved brain of Harry Houdini"},/obj/effect/decal/floor/coloured/light_red{dir = 4},/turf/open/floor/airless{icon_state = "white"},/area/away_mission/academy/academyaft)
 "jf" = (/obj/effect/landmark{name = "awaystart"},/obj/effect/decal/floor/coloured/red{dir = 4},/turf/open/floor,/area/away_mission/academy/academyaft)
 "jg" = (/obj/effect/decal/floor/coloured/yellow{dir = 8},/turf/open/floor,/area/away_mission/academy/academyaft)
 "jh" = (/obj/effect/decal/floor/coloured/yellow{dir = 4},/turf/open/floor,/area/away_mission/academy/academyaft)

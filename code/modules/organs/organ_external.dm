@@ -1001,6 +1001,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	name = "head"
 	icon_state = "head_m"
 	var/mob/living/brain/brainmob
+	var/obj/item/organ/internal/brain/brain = null // The brain that's inside of us, or null if it's been taken out.
 	var/brain_op_stage = 0
 
 /obj/item/organ/external/head/posi
@@ -1047,13 +1048,15 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 /obj/item/organ/external/head/proc/transfer_identity(mob/living/carbon/human/H)//Same deal as the regular brain proc. Used for human-->head
 	brainmob = new(src)
-	brainmob.brain_type = H.get_brain_item_type()
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
 	brainmob.dna = H.dna.Clone()
 	if(H.mind)
 		H.mind.transfer_to(brainmob)
 	brainmob.container = src
+
+	brain_op_stage = H.brain_op_stage // Any surgery carries on from where it was left.
+	brain = H.take_brain(src)
 
 /obj/item/organ/external/head/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/scalpel))
@@ -1098,10 +1101,12 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 					var/obj/item/mmi/digital/positronic/B = new(loc)
 					user.put_in_hands(B)
 					B.transfer_identity(brainmob)
-				else
-					var/obj/item/brain/B = new brainmob.brain_type(loc)
-					user.put_in_hands(B)
-					B.transfer_identity(brainmob)
+					QDEL_NULL(brain)
+				else if(isnotnull(brain))
+					brain.forceMove(loc)
+					user.put_in_hands(brain)
+					brain.transfer_identity(brainmob)
+					brain = null
 
 				brain_op_stage = 4.0
 				return TRUE

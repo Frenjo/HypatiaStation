@@ -213,6 +213,10 @@
 	var/obj/item/organ/external/head/B = tool
 	if(B.brainmob.mind)
 		B.brainmob.mind.transfer_to(target)
+	target.brain_op_stage = B.brain_op_stage
+	if(isnotnull(B.brain))
+		B.brain.insert_into(target, "brain")
+		B.brain = null
 	qdel(B)
 
 /decl/surgery_step/head/attach/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)

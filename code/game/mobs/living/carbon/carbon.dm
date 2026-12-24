@@ -177,9 +177,14 @@
 /mob/living/carbon/proc/is_slip_proof()
 	return FALSE
 
-// Returns the typepath of the item that our brain becomes when it's removed.
-/mob/living/carbon/proc/get_brain_item_type()
-	return /obj/item/brain
+// Takes our brain out and moves it to the provided location, then returns it.
+// Returns null if it's already been taken. Anybody who doesn't have brain organs gives an ordinary one.
+/mob/living/carbon/proc/take_brain(atom/new_loc)
+	RETURN_TYPE(/obj/item/organ/internal/brain)
+	if(brain_op_stage == 4)
+		return null
+	brain_op_stage = 4
+	return new /obj/item/organ/internal/brain(new_loc)
 
 // ++++ROCKDTBEN++++ MOB PROCS //END
 

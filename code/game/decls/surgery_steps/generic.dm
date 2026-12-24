@@ -60,7 +60,7 @@
 	affected.createwound(CUT, 1)
 	affected.clamp_bleeding()
 	spread_germs_to_organ(affected, user)
-	if(target_zone == "head")
+	if(target_zone == "head" && target.brain_op_stage != 4) // There's no brain to get at if it's already been taken out.
 		target.brain_op_stage = 1
 
 /decl/surgery_step/generic/cut_with_laser/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -105,7 +105,7 @@
 	affected.createwound(CUT, 1)
 	affected.clamp_bleeding()
 	affected.open = 2
-	if(target_zone == "head")
+	if(target_zone == "head" && target.brain_op_stage != 4) // There's no brain to get at if it's already been taken out.
 		target.brain_op_stage = 1
 
 /decl/surgery_step/generic/incision_manager/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -152,7 +152,7 @@
 	affected.open = 1
 	affected.status |= ORGAN_BLEEDING
 	affected.createwound(CUT, 1)
-	if(target_zone == "head")
+	if(target_zone == "head" && target.brain_op_stage != 4) // There's no brain to get at if it's already been taken out.
 		target.brain_op_stage = 1
 
 /decl/surgery_step/generic/cut_open/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)

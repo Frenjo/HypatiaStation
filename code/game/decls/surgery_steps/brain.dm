@@ -113,22 +113,14 @@
 	target.attack_log += "\[[time_stamp()]\]<font color='orange'> Debrained by [user.name] ([user.ckey]) with [tool.name] (INTENT: [uppertext(user.a_intent)])</font>"
 	msg_admin_attack("[user.name] ([user.ckey]) debrained [target.name] ([target.ckey]) with [tool.name] (INTENT: [uppertext(user.a_intent)]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)")
 
-	var/mob/living/carbon/human/H
-	if(ishuman(target))
-		H = target
-
-	if(isnotnull(H?.species) && HAS_SPECIES_FLAGS(H.species, SPECIES_FLAG_IS_SYNTHETIC))
+	var/obj/item/organ/internal/brain/sponge = target.take_brain(target.loc)
+	if(isnotnull(target.species) && HAS_SPECIES_FLAGS(target.species, SPECIES_FLAG_IS_SYNTHETIC))
 		var/obj/item/mmi/digital/positronic/P = new(target.loc)
 		P.transfer_identity(target)
+		qdel(sponge)
 	else
-		var/brain_type = target.get_brain_item_type()
-		var/obj/item/brain/B = new brain_type(target.loc)
-		B.transfer_identity(target)
+		sponge?.transfer_identity(target)
 
-	var/obj/item/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]
-	qdel(sponge)
-
-	target.brain_op_stage = 4.0
 	target.death()//You want them to die after the brain was transferred, so not to trigger client death() twice.
 
 /decl/surgery_step/brain/saw_spine/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)

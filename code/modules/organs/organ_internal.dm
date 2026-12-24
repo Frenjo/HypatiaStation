@@ -39,18 +39,26 @@
 // Making one inside of somebody attaches it to them.
 /obj/item/organ/internal/New(atom/new_loc)
 	. = ..()
-	if(!ishuman(new_loc))
-		return
-
-	owner = new_loc
-	owner.internal_organs += src
-	var/datum/organ/external/parent = owner.organs_by_name[parent_organ]
-	LAZYADD(parent.internal_organs, src)
+	if(ishuman(new_loc))
+		attach(new_loc)
 
 /obj/item/organ/internal/Destroy()
 	remove()
 	forceMove(null) // Otherwise our old owner would try to drop us.
 	return ..()
+
+/obj/item/organ/internal/proc/attach(mob/living/carbon/human/new_owner)
+	owner = new_owner
+	owner.internal_organs += src
+	var/datum/organ/external/parent = owner.organs_by_name[parent_organ]
+	LAZYADD(parent.internal_organs, src)
+
+// Puts us inside of somebody as the provided organ, in place of any that they've already got.
+/obj/item/organ/internal/proc/insert_into(mob/living/carbon/human/new_owner, organ_name)
+	qdel(new_owner.internal_organs_by_name[organ_name])
+	forceMove(new_owner)
+	attach(new_owner)
+	new_owner.internal_organs_by_name[organ_name] = src
 
 // Detaches us from our owner, such as when a brain is removed in surgery.
 // This doesn't move us anywhere, so we should be moved or deleted afterwards.
@@ -221,17 +229,6 @@
 	desc = "They usually come in pairs."
 	icon_state = "kidneys"
 	parent_organ = "chest"
-
-
-/obj/item/organ/internal/brain
-	name = "brain"
-	desc = "A piece of juicy meat found in a persons head."
-	icon = 'icons/obj/surgery.dmi'
-	icon_state = "brain2"
-	origin_tech = alist(/decl/tech/biotech = 3)
-	parent_organ = "head"
-
-	var/removed_type = /obj/item/brain // The typepath of the item that this becomes when it's removed.
 
 
 /obj/item/organ/internal/eyes

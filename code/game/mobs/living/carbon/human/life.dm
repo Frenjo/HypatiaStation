@@ -1057,7 +1057,9 @@
 			handle_organs()	//Optimized.
 			handle_blood()
 
-		if(health <= CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || (species.has_organ["brain"] && !has_brain()))
+		// Synthetics can go without a brain, as their body keeps running until their head is put back on.
+		var/needs_brain = species.has_organ["brain"] && !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC)
+		if(health <= CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || (needs_brain && !has_brain()))
 			death()
 			blinded = 1
 			silent = 0

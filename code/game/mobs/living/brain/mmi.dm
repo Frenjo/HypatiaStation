@@ -15,25 +15,31 @@
 
 	var/locked = FALSE
 	var/mob/living/brain/brainmob = null // The current occupant.
+	var/obj/item/organ/internal/brain/brain = null // The brain that they're in.
 
 /obj/item/mmi/Destroy()
 	if(isrobot(loc))
 		var/mob/living/silicon/robot/borg = loc
 		borg.mmi = null
 	QDEL_NULL(brainmob)
+	QDEL_NULL(brain)
 	return ..()
 
 /obj/item/mmi/attack_by(obj/item/I, mob/user)
-	if(isnull(brainmob) && istype(I, /obj/item/brain)) //Time to stick a brain in it --NEO
-		var/obj/item/brain/brain = I
-		if(isnull(brain.brainmob))
+	if(isnull(brainmob) && istype(I, /obj/item/organ/internal/brain)) //Time to stick a brain in it --NEO
+		var/obj/item/organ/internal/brain/new_brain = I
+		if(isnull(new_brain.brainmob))
 			to_chat(user, SPAN_WARNING("You aren't sure where this brain came from, but you're pretty sure it's useless."))
 			return TRUE
 
 		user.visible_message(
-			SPAN_INFO("[user] sticks \a [brain] into \the [src]."),
-			SPAN_INFO("You stick \the [brain] into \the [src].")
+			SPAN_INFO("[user] sticks \a [new_brain] into \the [src]."),
+			SPAN_INFO("You stick \the [new_brain] into \the [src].")
 		)
+
+		user.drop_item()
+		new_brain.forceMove(src)
+		brain = new_brain
 
 		brainmob = brain.brainmob
 		brain.brainmob = null
@@ -42,9 +48,6 @@
 		brainmob.stat = 0
 		GLOBL.dead_mob_list.Remove(brainmob)//Update dem lists
 		GLOBL.living_mob_list.Add(brainmob)
-
-		user.drop_item()
-		qdel(brain)
 
 		name = "man-machine interface: [brainmob.real_name]"
 		icon_state = "mmi_full"
@@ -78,12 +81,15 @@
 		return
 
 	to_chat(user, SPAN_INFO("You upend the MMI, spilling the brain onto the floor."))
-	var/obj/item/brain/brain = new brainmob.brain_type(user.loc)
+	if(isnull(brain)) // Bolts of change can put somebody in here who never had one.
+		brain = new /obj/item/organ/internal/brain(src)
+	brain.forceMove(user.loc)
 	brainmob.container = null // Reset brainmob mmi var.
 	brainmob.forceMove(brain) // Throw mob into brain.
 	GLOBL.living_mob_list.Remove(brainmob) // Get outta here
 	brain.brainmob = brainmob // Set the brain to use the brainmob
 	brainmob = null // Set mmi brainmob var to null
+	brain = null
 
 	icon_state = "mmi_empty"
 	name = initial(name)
@@ -101,10 +107,10 @@
 			brainmob.emp_damage += rand(0, 10)
 	..()
 
-/obj/item/mmi/proc/transfer_identity(mob/living/carbon/human/H)//Same deal as the regular brain proc. Used for human-->robot people.
+/obj/item/mmi/proc/transfer_identity(mob/living/carbon/H)//Same deal as the regular brain proc. Used for human-->robot people.
 	brainmob = new /mob/living/brain(src)
 	if(iscarbon(H)) // Bolts of change can use this on any sort of mob.
-		brainmob.brain_type = H.get_brain_item_type()
+		brain = H.take_brain(src)
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
 	brainmob.dna = H.dna

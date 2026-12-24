@@ -14,8 +14,8 @@
 		if(!V.is_lesser_form() && !iscultist(V))
 			victims += V
 	for(var/obj/item/I in source.loc)	//Checks for MMIs/brains/Intellicards
-		if(istype(I, /obj/item/brain))
-			var/obj/item/brain/B = I
+		if(istype(I, /obj/item/organ/internal/brain))
+			var/obj/item/organ/internal/brain/B = I
 			victims += B.brainmob
 		else if(istype(I, /obj/item/mmi))
 			var/obj/item/mmi/B = I
