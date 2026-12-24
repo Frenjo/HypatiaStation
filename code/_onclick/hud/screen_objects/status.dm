@@ -13,7 +13,7 @@
 	if(owner.stat == DEAD)
 		icon_state = "health7"
 		return
-	switch(owner.health)
+	switch(owner.health / owner.maxHealth * 100) // As a percentage, because not everything has 100 health.
 		if(100 to INFINITY)
 			icon_state = "health0"
 		if(80 to 100)

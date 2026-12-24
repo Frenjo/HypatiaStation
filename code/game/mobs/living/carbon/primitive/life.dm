@@ -249,47 +249,6 @@
 			ear_damage = max(ear_damage-0.05, 0)
 	return TRUE
 
-/mob/living/carbon/primitive/handle_regular_hud_updates()
-	if(isnull(client))
-		return FALSE
-
-	if(stat == DEAD || (MUTATION_XRAY in mutations))
-		sight |= SEE_TURFS
-		sight |= SEE_MOBS
-		sight |= SEE_OBJS
-		see_in_dark = 8
-		see_invisible = SEE_INVISIBLE_LEVEL_TWO
-	else if(stat != DEAD)
-		sight &= ~SEE_TURFS
-		sight &= ~SEE_MOBS
-		sight &= ~SEE_OBJS
-		see_in_dark = 2
-		see_invisible = SEE_INVISIBLE_LIVING
-
-	hud_used?.update_elements()
-
-	client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
-
-	if(stat != DEAD && !blinded)
-		if(has_trait(/decl/trait/nearsighted))
-			client.screen += GLOBL.global_hud.vimpaired
-
-		if(has_blurry_eyes())
-			client.screen += GLOBL.global_hud.blurry
-
-		if(is_druggy())
-			client.screen += GLOBL.global_hud.druggy
-
-	if(stat != DEAD)
-		if(machine)
-			if(!machine.check_eye(src))
-				reset_view(null)
-		else
-			if(client && !client.adminobs)
-				reset_view(null)
-
-	return TRUE
-
 /mob/living/carbon/primitive/handle_changeling()
 	if(mind && mind.changeling)
 		mind.changeling.regenerate(src)
