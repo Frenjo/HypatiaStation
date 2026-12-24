@@ -1,6 +1,6 @@
 /*
  * The hivebot theme, for any window which belongs to the hive. Its colours come from the basic hivebot.
- * Add this after the standard stylesheets, then call hivebotMode() in the window's template.
+ * Add this after the standard stylesheets, then call themeMode('hivebot') in the window's template.
  */
 body.hivebot { background: #1d1e18 url(uiBackground-Hivebot.png) 50% 0 repeat-x; }
 

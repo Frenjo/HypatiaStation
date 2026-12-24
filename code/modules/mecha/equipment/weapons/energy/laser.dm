@@ -56,6 +56,11 @@
 	allow_duplicates = FALSE
 	allow_detach = FALSE
 
+	equip_cooldown = 0.5 SECONDS
+	energy_drain = parent_type::energy_drain * 4
+
+	projectile = /obj/projectile/energy/beam/laser/axis_rapid
+
 	attaches_to_string = "the <em><i>Thales</i></em> exosuit"
 
 	var/burst_mode = TRUE
@@ -74,18 +79,27 @@
 /obj/item/mecha_equipment/weapon/energy/laser/axis_projector/handle_topic(mob/user, datum/topic_input/topic)
 	. = ..()
 	if(topic.get("burst_mode"))
-		burst_mode = TRUE
+		set_burst_mode(TRUE)
 	else if(topic.get("cannon_mode"))
-		burst_mode = FALSE
+		set_burst_mode(FALSE)
+
+/obj/item/mecha_equipment/weapon/energy/laser/axis_projector/proc/set_burst_mode(new_mode)
+	burst_mode = new_mode
+	burst_fire_count = 0
+	if(burst_mode)
+		equip_cooldown = 0.5 SECONDS
+		energy_drain = burst_energy_drain
+		projectile = /obj/projectile/energy/beam/laser/axis_rapid
+	else
+		equip_cooldown = 3 SECONDS
+		energy_drain = heavy_energy_drain
+		projectile = /obj/projectile/energy/beam/laser/heavy/axis_slow
 
 /obj/item/mecha_equipment/weapon/energy/laser/axis_projector/action_checks(atom/target)
 	if(!..())
 		return FALSE
 
 	if(burst_mode)
-		equip_cooldown = 0.5 SECONDS
-		energy_drain = burst_energy_drain
-		projectile = /obj/projectile/energy/beam/laser/axis_rapid
 		if(burst_fire_count == 0 || burst_fire_count >= 4)
 			fire_sound = 'sound/weapons/gun/laser.ogg'
 			fire_mode = GUN_MODE_BEAM
@@ -95,12 +109,8 @@
 			fire_mode = GUN_MODE_PULSE
 		burst_fire_count++
 	else
-		equip_cooldown = 3 SECONDS
-		energy_drain = heavy_energy_drain
 		fire_sound = 'sound/weapons/gun/lasercannonfire.ogg'
-		projectile = /obj/projectile/energy/beam/laser/heavy/axis_slow
 		fire_mode = GUN_MODE_BEAM
-		burst_fire_count = 0
 	return TRUE
 
 // X-ray

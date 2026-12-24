@@ -13,6 +13,9 @@
 		return FALSE
 	return ..()
 
+/obj/mecha/working/get_ui_cargo_height()
+	return 48 + (max(ceil(cargo_capacity / 2), 1) * 24) // The cargo is in two columns.
+
 /obj/mecha/working/get_ui_data()
 	. = ..()
 	var/list/cargo_data = list()

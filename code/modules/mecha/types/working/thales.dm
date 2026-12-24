@@ -30,7 +30,12 @@
 
 	cargo_capacity = 0 // This gets set to 999 on the equipped version by the bluespace cargo module.
 
+	ui_theme = "chrono"
+
 	var/step_loop = 0
+
+/obj/mecha/working/thales/get_ui_height()
+	return ..() + 24 // This theme's headings are taller.
 
 /obj/mecha/working/thales/play_step_sound() // Uses the same looping movement sound as the Eidolon.
 	step_loop = (step_loop++) % 3

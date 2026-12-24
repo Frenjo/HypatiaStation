@@ -2,7 +2,7 @@
 Title: Exosuit
 Used In File(s): \code\modules\mecha\mecha_ui.dm
  -->
-{{if theme == 'syndicate'}}{{:~syndicateMode()}}{{else theme == 'honk'}}{{:~honkMode()}}{{/if}}
+{{if theme == 'syndicate'}}{{:~syndicateMode()}}{{else theme == 'honk'}}{{:~honkMode()}}{{else theme}}{{:~themeMode(theme)}}{{/if}}
 <div class="fabColumns {{:theme}}">
 	<div class="exoLeft">
 		<div class="fabPanel">
@@ -80,11 +80,11 @@ Used In File(s): \code\modules\mecha\mecha_ui.dm
 			</div>
 		</div>
 		{{if cargo}}
-			<div class="fabPanel">
+			<div class="fabPanel exoCargoPanel">
 				<div class="exoHead"><h3>Cargo Compartment</h3><span class="fabMuted">{{:cargo.length}} of {{:cargo_capacity}}</span></div>
 				<div class="exoCargo" data-scroll="cargo">
 					{{for cargo}}
-						<div class="exoRow"><div class="exoValue">{{:name}}</div>{{:~link('Unload', 'arrowthickstop-1-s', {'drop_from_cargo' : id})}}</div>
+						<div class="exoRow"><div class="exoValue" title="{{>name}}">{{:name}}</div>{{:~link('Unload', 'arrowthickstop-1-s', {'drop_from_cargo' : id})}}</div>
 					{{else}}
 						<div class="exoRow fabMuted">Nothing</div>
 					{{/for}}

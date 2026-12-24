@@ -2,7 +2,7 @@
 Title: HIVEBot Mainframe
 Used In File(s): \code\modules\hivebot\mainframe_ui.dm
  -->
-{{:~hivebotMode()}}
+{{:~themeMode('hivebot')}}
 <div class="fabPanel hivebotStrip">
 	{{for bars}}<div class="hivebotGauge"><div class="fabMuted">{{:label}}</div>{{:~displayBar(percent, 0, 100, bar_class, text)}}</div>{{/for}}
 	<div class="hivebotStock">{{for materials}}<span class="{{:sheets ? '' : 'fabMuted'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:sheets}}</span>{{/for}}</div>

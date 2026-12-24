@@ -1,0 +1,56 @@
+/*
+ * The swarmer theme, for the Eidolon and anything else made by swarmers. Its colours come from their armour, wiring and eyes.
+ * Add this after the standard stylesheets, then call themeMode('swarmer') in the window's template.
+ */
+body.swarmer { background: #081005 url(uiBackground-Swarmer.png) 50% 0 repeat-x; color: #eef6ea; }
+
+.swarmer #uiTitle { color: #ffffff; text-shadow: 1px 1px 0 #081905; }
+/* The normal colours are too dark to see on the armour. */
+.swarmer #uiStatusIcon { filter: brightness(2.2) drop-shadow(0 0 1px #000000); }
+.swarmer #uiTitleFluff { top: 0; height: 28px; background-image: url(uiTitleFluff-Swarmer.png); }
+.swarmer hr { background-color: #476a3f; }
+.swarmer h1, .swarmer h2, .swarmer h3, .swarmer h4 { color: #03fcef; }
+.swarmer .good, .swarmer .exoGood { color: #7cc46a; }
+.swarmer .average, .swarmer .fabMissing { color: #ffb84d; }
+.swarmer .bad, .swarmer .exoBad { color: #ff5c5c; }
+.swarmer .highlight, .swarmer .fabMuted, .swarmer .statusLabel { color: #9dba94; }
+.swarmer .fabDesc { color: #c6d6c0; }
+.swarmer .itemLabel, .swarmer .itemLabelNarrow, .swarmer .itemLabelWide { color: #9dba94; }
+
+/* A swarmer, in the middle of the window. It only lightens what's darker than it, so text and buttons stay the same. */
+.swarmer::after { content: ""; position: fixed; top: 30px; right: 0; bottom: 0; left: 0; background: url(uiSwarmer.png) center/500px no-repeat; image-rendering: pixelated; mix-blend-mode: lighten; pointer-events: none; }
+
+/* Panels */
+.swarmer .fabPanel, .swarmer .fabCards, .swarmer .block, .swarmer .statusDisplay, .swarmer .itemGroup { background: rgba(3, 8, 2, .62); border-color: #476a3f; }
+.swarmer .notice { background: #b02a2a; color: #ffffff; font-style: normal; }
+
+/* Buttons are armour, and light up like their wiring when they're chosen. */
+.swarmer .link { background: #33502e; border-color: #081905; color: #eef6ea; }
+.swarmer .link.linkActive:hover { background: #476a3f; }
+.swarmer .link.selected { background: #0a5bd8; border-color: #03fcef; color: #ffffff; }
+.swarmer .link.selected.linkActive:hover { background: #2d81ff; }
+.swarmer .link.disabled { background: #1c2619; border-color: #33402f; color: #75866f; }
+.swarmer .link.redButton { background: #a01c1c; color: #ffffff; }
+.swarmer .link.redButton.linkActive:hover { background: #c83232; }
+
+/* Bars */
+.swarmer .displayBar { border-color: #476a3f; background: #000000; }
+.swarmer .displayBarText { color: #ffffff; font-weight: normal; text-shadow: 0 0 2px #000000, 0 0 2px #000000; }
+.swarmer .displayBarFill, .swarmer .displayBarFill.good { background: #0a5bd8; }
+.swarmer .displayBarFill.average { background: #b0660c; }
+.swarmer .displayBarFill.bad { background: #a82424; }
+
+/* Pictures, details and equipment, from exosuit.css */
+.swarmer .exoView { border-color: #0a5bd8; background-color: #050a04; }
+.swarmer .exoDetail, .swarmer .fabBuild { border-color: #33502e; }
+.swarmer .exoEmpty { border-color: #476a3f; color: #9dba94; }
+.swarmer .link.exoItem { background: #1f321b; border-color: #476a3f; }
+.swarmer .link.exoItem.linkActive:hover { background: #33502e; }
+.swarmer .link.exoItem.viewed { background: #3b5a34; border-color: #7cc46a; }
+.swarmer .link.exoItem.selected { background: #093a8a; border-color: #03fcef; }
+.swarmer .link.exoItem.selected.linkActive:hover, .swarmer .link.exoItem.selected.viewed { background: #0b48ab; }
+.swarmer .exoItem small { color: #9dba94; }
+.swarmer .exoItem.selected small { color: #03fcef; }
+
+.swarmer [data-scroll]::-webkit-scrollbar-track { background: #050a04; }
+.swarmer [data-scroll]::-webkit-scrollbar-thumb { background: #476a3f; }

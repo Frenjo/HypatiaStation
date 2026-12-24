@@ -1,0 +1,61 @@
+/*
+ * The chrono theme, for the Thales and anything else made from the same "alien" technology. Its colours come from the Thales' sprite.
+ * Add this after the standard stylesheets, then call themeMode('chrono') in the window's template.
+ */
+body.chrono { background: #0c0d0e url(uiBackground-Chrono.png) 50% 0 repeat-x; color: #f0f0f0; }
+
+.chrono #uiTitle { color: #000000; font-weight: bold; }
+.chrono #uiTitleFluff { top: 0; height: 30px; background-image: url(uiTitleFluff-Chrono.png); }
+.chrono hr { background-color: #00a3cc; }
+.chrono h1, .chrono h3, .chrono h4 { color: #ffffff; }
+.chrono h2 { color: #60ffff; }
+/* Most of it is silver like the Thales, only what's lit up is cyan. */
+.chrono .good, .chrono .exoGood { color: #f0f0f0; }
+.chrono .exoSystem .icon-check { filter: brightness(0) saturate(100%) invert(74%) sepia(61%) saturate(3000%) hue-rotate(143deg); }
+.chrono .average, .chrono .fabMissing { color: #ffb84d; }
+.chrono .bad, .chrono .exoBad { color: #ff5c5c; }
+.chrono .highlight, .chrono .fabMuted, .chrono .statusLabel { color: #c8c8c8; }
+.chrono .fabDesc { color: #d8d8d8; }
+.chrono .itemLabel, .chrono .itemLabelNarrow, .chrono .itemLabelWide { color: #c8c8c8; }
+
+/* A chrono trooper's helmet, in the middle of the window. It only lightens what's darker than it, so text and buttons stay the same. */
+.chrono::after { content: ""; position: fixed; top: 30px; right: 0; bottom: 0; left: 0; background: url(uiChrono.png) center/auto 528px no-repeat; image-rendering: pixelated; mix-blend-mode: lighten; pointer-events: none; }
+
+/* Panels, each heading has a strip of light under it. */
+.chrono .fabPanel, .chrono .fabCards, .chrono .block, .chrono .statusDisplay, .chrono .itemGroup { background: rgba(0, 0, 0, .5); border-color: #adadad; }
+.chrono .fabPanel > h3, .chrono .fabPanel > .exoHead { margin-bottom: 6px; border-bottom: 2px solid; border-image: linear-gradient(90deg, #60ffff, #00bbea 30%, #c0c0c0 70%, #7f7f7f) 1; }
+.chrono .notice { background: #b02a2a; color: #ffffff; font-style: normal; }
+
+/* Buttons are metal, and light up when they're chosen. */
+.chrono .link { background: linear-gradient(#ffffff, #dedede 45%, #c0c0c0); border-color: #000000; color: #000000; }
+.chrono .link.linkActive:hover { background: linear-gradient(#ffffff, #f8f8f8 45%, #e4e4e4); }
+.chrono .link.selected { background: linear-gradient(#96eaff, #33d6ff 45%, #00bbea); box-shadow: 0 0 5px #00a3cc; }
+.chrono .link.selected.linkActive:hover { background: linear-gradient(#ffffff, #96eaff 45%, #56ddff); }
+.chrono .link.disabled { background: #333333; border-color: #4d4d4d; color: #878787; }
+.chrono .link .uiIcon16 { filter: brightness(0); }
+.chrono .link.disabled .uiIcon16 { filter: brightness(.5); }
+.chrono .link.redButton { background: linear-gradient(#e04848, #a01c1c); color: #ffffff; }
+.chrono .link.redButton.linkActive:hover { background: linear-gradient(#ff6a6a, #c02a2a); }
+.chrono .link.redButton .uiIcon16 { filter: none; }
+
+/* Bars */
+.chrono .displayBar { border-color: #c0c0c0; background: #000000; }
+.chrono .displayBarText { color: #ffffff; font-weight: normal; text-shadow: 0 0 2px #000000, 0 0 2px #000000; }
+.chrono .displayBarFill, .chrono .displayBarFill.good { background: linear-gradient(#00bbea, #0086a8); }
+.chrono .displayBarFill.average { background: linear-gradient(#c87a14, #8a4f08); }
+.chrono .displayBarFill.bad { background: linear-gradient(#c83232, #8a1a1a); }
+
+/* Pictures, details and equipment, from exosuit.css */
+.chrono .exoView { border-color: #c0c0c0; background-color: #1c1d1f; }
+.chrono .exoDetail, .chrono .fabBuild { border-color: #4d4d4d; }
+.chrono .exoEmpty { border-color: #5c5c5c; color: #919191; }
+.chrono .link.exoItem { background: linear-gradient(#3a3a3a, #262626); border-color: #adadad; color: #f0f0f0; }
+.chrono .link.exoItem.linkActive:hover { background: linear-gradient(#505050, #3a3a3a); }
+.chrono .link.exoItem.viewed { background: linear-gradient(#666666, #4a4a4a); border-color: #f0f0f0; }
+.chrono .link.exoItem.selected { background: linear-gradient(#007a99, #005a72); border-color: #60ffff; }
+.chrono .link.exoItem.selected.linkActive:hover, .chrono .link.exoItem.selected.viewed { background: linear-gradient(#0092b7, #006a88); }
+.chrono .exoItem small { color: #c8c8c8; }
+.chrono .exoItem.selected small { color: #adffff; }
+
+.chrono [data-scroll]::-webkit-scrollbar-track { background: #000000; }
+.chrono [data-scroll]::-webkit-scrollbar-thumb { background: #c0c0c0; }

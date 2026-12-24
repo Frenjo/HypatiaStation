@@ -1,6 +1,7 @@
 /* The exosuit window (exosuit.tmpl), which also uses fabrication.css. */
 
-#mainTemplate { height: 591px; }
+/* The window fits its contents, see get_ui_height(). */
+#mainTemplate { height: calc(100vh - 49px); }
 .exoLeft { flex: none; width: 330px; margin-right: 8px; display: flex; flex-direction: column; }
 .exoRight { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .exoLeft .fabPanel, .exoRight .fabPanel, .exoRight .notice { flex: none; }
@@ -27,11 +28,13 @@
 .exoGood { color: #6fae3a; }
 .exoBad { color: #ff4a4a; font-weight: bold; }
 
-/* Equipment */
-.exoRight .exoEquipment { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.exoBody { display: flex; flex: 1; min-height: 0; }
-.exoList { flex: none; width: 270px; overflow-y: auto; margin-right: 8px; }
-.link.exoItem { float: none; display: flex; align-items: center; height: auto; min-height: 50px; padding: 2px 6px 2px 3px; margin: 0 0 2px 0; border: 1px solid #8ba5c4; text-align: left; white-space: normal; line-height: 14px; }
+/* Equipment, this only takes the space it needs, with the same gap above and below its slots. */
+.exoRight .exoEquipment { flex: none; padding-bottom: 6px; }
+/* The height is enough for almost everything's details, so that it stays the same size whichever is shown. Three slots grow to fill it. */
+.exoBody { display: flex; min-height: 230px; margin-top: 2px; }
+.exoList { flex: none; display: flex; flex-direction: column; width: 270px; overflow-y: auto; margin-right: 8px; }
+.exoList > :last-child { margin-bottom: 0; }
+.link.exoItem { float: none; flex: 1 0 56px; box-sizing: border-box; display: flex; align-items: center; height: auto; padding: 2px 6px 2px 3px; margin: 0 0 2px 0; border: 1px solid #8ba5c4; text-align: left; white-space: normal; line-height: 14px; }
 .exoItem .fabIcon { width: 48px; height: 48px; background-size: 48px; }
 .exoItem b { flex: 1; min-width: 0; font-weight: normal; }
 .exoItem i { flex: none; font-style: normal; margin-left: 4px; }
@@ -42,12 +45,16 @@
 /* The one whose details are shown is a lighter shade of its own colour. */
 .link.exoItem.viewed { background: #5c86b6; }
 .link.exoItem.selected.viewed { background: #43b552; }
-.exoEmpty { height: 54px; line-height: 54px; padding-left: 10px; margin-bottom: 2px; border: 1px dashed #40628a; }
+.exoEmpty { flex: 1 0 56px; box-sizing: border-box; display: flex; align-items: center; padding-left: 10px; margin-bottom: 2px; border: 1px dashed #40628a; }
 .exoDetail { flex: 1; min-width: 0; border-left: 1px solid #22303d; padding-left: 8px; overflow-y: auto; }
 .exoDetail h2 { padding: 0 0 2px; }
 .exoDetail .fabDesc { padding-bottom: 6px; }
 .exoDetail .fabButtons { padding-top: 8px; }
-.exoCargo { max-height: 78px; overflow-y: auto; }
+
+/* Cargo, this gets the rest of the space. It goes from left to right in two columns, and names which are too long are cut off. */
+.exoRight .exoCargoPanel { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.exoCargo { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: min-content; column-gap: 16px; }
+.exoCargo .exoValue { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-right: 6px; }
 
 /* Syndicate exosuits, this matches the uplink but with red buttons. */
 .syndicate .fabPanel { background: rgba(0, 0, 0, .28); border-color: #e9c183; }

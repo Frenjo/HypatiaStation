@@ -43,9 +43,9 @@ NanoBaseHelpers = function ()
 			return '';
 			},
 
-			// Uses the hive's colours and images, the window must also use hivebot.css
-			hivebotMode: function() {
-				$('body').addClass('hivebot');
+			// Uses a theme's colours and images, the window must also use the css file with the same name
+			themeMode: function(theme) {
+				$('body').addClass(theme);
 
 				return '';
 			},

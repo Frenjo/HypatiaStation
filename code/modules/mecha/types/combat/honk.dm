@@ -27,6 +27,9 @@
 
 	var/squeak = TRUE
 
+/obj/mecha/combat/honk/get_ui_height()
+	return ..() + 19 // This theme's headings are taller.
+
 /obj/mecha/combat/honk/melee_action(target)
 	if(!melee_can_hit)
 		return

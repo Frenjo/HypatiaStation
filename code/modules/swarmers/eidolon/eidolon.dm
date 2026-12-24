@@ -23,6 +23,8 @@
 
 	wreckage = /obj/structure/mecha_wreckage/eidolon
 
+	ui_theme = "swarmer"
+
 	var/salvaged = FALSE // Salvaged version can fit regular sized humans.
 
 	var/rolling = FALSE

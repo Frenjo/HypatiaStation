@@ -12,9 +12,11 @@
 	var/alist/data = get_ui_data()
 	ui = global.PCnanoui.try_update_ui(user, src, ui_key, ui, data)
 	if(isnull(ui))
-		ui = new /datum/nanoui(user, src, ui_key, "exosuit.tmpl", name, 910, 640)
+		ui = new /datum/nanoui(user, src, ui_key, "exosuit.tmpl", name, 910, get_ui_height())
 		ui.add_stylesheet("fabrication.css")
 		ui.add_stylesheet("exosuit.css")
+		ui.add_stylesheet("chrono.css")
+		ui.add_stylesheet("swarmer.css")
 		ui.set_initial_data(data)
 		ui.open()
 		ui.set_auto_update()
@@ -22,6 +24,15 @@
 // Pilots are inside of the exosuit, so they can't always see it.
 /obj/mecha/get_nanoui_status(mob/user)
 	return user == occupant ? STATUS_INTERACTIVE : STATUS_DISABLED
+
+// Returns the height that the window needs to fit everything without scrolling, including room for any damage warnings.
+/obj/mecha/proc/get_ui_height()
+	// The left side is always the same, but the right side depends on the equipment slots and any cargo. Three slots take up the space of four.
+	return clamp(279 + (max(max_equip, 4) * 58) + get_ui_cargo_height(), 571, 760)
+
+// Returns the height of the window's cargo compartment, if there is one.
+/obj/mecha/proc/get_ui_cargo_height()
+	return 0
 
 // Returns all of the data for the window.
 /obj/mecha/proc/get_ui_data()
