@@ -29,9 +29,12 @@
 	var/parent_organ = "chest"
 	var/robotic = 0 //For being a robot
 	var/mechanical_type = null // The typepath of the mechanical organ that this looks like after being mechanised, if there is one.
+	var/decays = TRUE // Whether this goes bad outside of a living body. Mechanical organs never do.
+	var/decay_ticks = 0 // How many ticks we've been decaying for since it last did any damage.
 
 /obj/item/organ/internal/proc/rejuvenate()
 	damage = 0
+	decay_ticks = 0
 
 /obj/item/organ/internal/proc/is_bruised()
 	return damage >= min_bruised_damage
@@ -44,9 +47,12 @@
 	. = ..()
 	if(ishuman(new_loc))
 		attach(new_loc)
+	else if(can_decay())
+		START_PROCESSING(PCobj, src)
 
 /obj/item/organ/internal/Destroy()
 	remove()
+	STOP_PROCESSING(PCobj, src)
 	forceMove(null) // Otherwise our old owner would try to drop us.
 	return ..()
 
@@ -60,6 +66,7 @@
 // Puts us inside of somebody, in place of any organ of the same kind that they've already got.
 /obj/item/organ/internal/proc/insert_into(mob/living/carbon/human/new_owner)
 	qdel(new_owner.internal_organs_by_name[organ_tag])
+	STOP_PROCESSING(PCobj, src)
 	forceMove(new_owner)
 	attach(new_owner)
 
@@ -82,8 +89,18 @@
 		owner.internal_organs_by_name -= organ_tag
 	owner = null
 	cut_away = FALSE
+	if(can_decay())
+		START_PROCESSING(PCobj, src)
 
+// This is called by handle_organs() while we're inside of somebody, or by the object process while we're not.
 /obj/item/organ/internal/process()
+	if(isnull(owner))
+		if(is_rotten())
+			return PROCESS_KILL
+		if(!is_in_cold_storage())
+			decay()
+		return
+
 	//Process infections
 	if(!germ_level)
 		return
@@ -194,6 +211,8 @@
 
 /obj/item/organ/internal/lungs/process()
 	. = ..()
+	if(isnull(owner))
+		return
 	if(is_bruised())
 		if(prob(2))
 			spawn owner?.emote("me", 1, "coughs up blood!")
@@ -214,6 +233,8 @@
 
 /obj/item/organ/internal/liver/process()
 	. = ..()
+	if(isnull(owner))
+		return
 	if(owner.life_tick % process_accuracy == 0)
 		if(src.damage < 0)
 			src.damage = 0
@@ -268,6 +289,8 @@
 
 /obj/item/organ/internal/eyes/process() //Eye damage replaces the old eye_stat var.
 	. = ..()
+	if(isnull(owner))
+		return
 	if(is_bruised())
 		owner.eye_blurry = 20
 	if(is_broken())

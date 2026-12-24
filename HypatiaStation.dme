@@ -1909,6 +1909,7 @@
 #include "code\modules\organs\organ.dm"
 #include "code\modules\organs\organ_alien.dm"
 #include "code\modules\organs\organ_brain.dm"
+#include "code\modules\organs\organ_decay.dm"
 #include "code\modules\organs\organ_external.dm"
 #include "code\modules\organs\organ_internal.dm"
 #include "code\modules\organs\organ_mechanical.dm"

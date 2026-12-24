@@ -221,6 +221,9 @@
 	if(organ.get_surgery_zone() != target_zone)
 		to_chat(user, SPAN_WARNING("That's not where \the [organ] should go."))
 		return FALSE
+	if(organ.is_rotten())
+		to_chat(user, SPAN_WARNING("\The [organ] is too far gone to be any use."))
+		return FALSE
 	if(isnotnull(target.internal_organs_by_name[organ.organ_tag]))
 		to_chat(user, SPAN_WARNING("[target]'s old [organ.organ_tag] would need to come out first."))
 		return FALSE

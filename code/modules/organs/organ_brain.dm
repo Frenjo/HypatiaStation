@@ -13,6 +13,7 @@
 	force = 1
 	origin_tech = alist(/decl/tech/biotech = 3)
 	parent_organ = "head"
+	decays = FALSE // Otherwise cloning and man-machine interfaces would turn into a race.
 
 	var/mob/living/brain/brainmob = null // Whoever we belonged to, or null if we're still inside of them.
 

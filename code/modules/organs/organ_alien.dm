@@ -2,6 +2,7 @@
 /obj/item/organ/internal/diona
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "nymph"
+	decays = FALSE
 
 /obj/item/organ/internal/diona/process()
 	return
