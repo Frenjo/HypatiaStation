@@ -213,6 +213,32 @@
 		SPAN_INFO("You shake [src] trying to wake [t_him] up!"), \
 	)
 
+// Helps us to breathe for a bit if we're in critical condition.
+/mob/living/carbon/proc/receive_cpr(mob/living/carbon/M)
+	set waitfor = FALSE
+
+	if(receiving_cpr)
+		to_chat(M, SPAN_WARNING("Somebody's already performing CPR on [src]!"))
+		return
+
+	receiving_cpr = TRUE
+	visible_message(SPAN_DANGER("[M] is trying to perform CPR on [src]!"))
+	var/finished = handled_by(M, HUMAN_STRIP_DELAY)
+	receiving_cpr = FALSE
+	if(!finished)
+		return
+	if(health <= CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || health >= CONFIG_GET(/decl/configuration_entry/health_threshold_crit))
+		return
+
+	adjustOxyLoss(-min(getOxyLoss(), 5)) //Pre-merge level, less healing, more prevention of dieing.
+	updatehealth()
+	M.visible_message(
+		SPAN_WARNING("[M] performs CPR on [src]!"),
+		SPAN_INFO("You perform CPR on [src]!")
+	)
+	to_chat(src, SPAN_INFO_B("You feel a breath of fresh air enter your lungs. It feels good."))
+	to_chat(M, SPAN_WARNING("Repeat at least every 7 seconds."))
+
 /mob/living/carbon/proc/eyecheck()
 	return 0
 

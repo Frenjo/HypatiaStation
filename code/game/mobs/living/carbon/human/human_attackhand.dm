@@ -74,15 +74,7 @@
 				to_chat(M, SPAN_INFO_B("Remove your mask!"))
 				return FALSE
 
-			var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human()
-			O.source = M
-			O.target = src
-			O.s_loc = M.loc
-			O.t_loc = loc
-			O.place = "CPR"
-			requests += O
-			spawn(0)
-				O.process()
+			receive_cpr(M)
 			return TRUE
 
 		if(INTENT_GRAB)

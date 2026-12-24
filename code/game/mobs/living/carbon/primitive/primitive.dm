@@ -11,6 +11,7 @@
 	update_icon = 0		///no need to call regenerate_icon
 
 	hud_type = /datum/hud/nymph
+	strip_delay = 3 SECONDS
 
 	mob_swap_flags = MONKEY|SLIME|SIMPLE_ANIMAL
 	mob_push_flags = MONKEY|SLIME|SIMPLE_ANIMAL|ALIEN
@@ -82,29 +83,6 @@
 		. += (283.222 - bodytemperature) / 10 * 1.75
 
 	. += CONFIG_GET(/decl/configuration_entry/monkey_delay)
-
-/mob/living/carbon/primitive/can_handle_topic(mob/user)
-	. = ..()
-	if(!.)
-		return
-	if(user.stat || user.restrained())
-		return FALSE
-	if(!in_range(src, user))
-		return FALSE
-
-/mob/living/carbon/primitive/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("item"))
-		var/obj/effect/equip_e/primitive/O = new /obj/effect/equip_e/primitive()
-		O.source = user
-		O.target = src
-		O.item = user.get_active_hand()
-		O.s_loc = user.loc
-		O.t_loc = loc
-		O.place = topic.get_str("item")
-		requests += O
-		spawn(0)
-			O.process()
 
 /mob/living/carbon/primitive/meteorhit(obj/O as obj)
 	visible_message(SPAN_WARNING("[src] has been hit by [O]!"))

@@ -11,8 +11,8 @@
  * These are the typepaths of each slot, see code/game/decls/inventory_slot.dm.
  */
 // Common
-#define SLOT_ID_L_HAND		/decl/inventory_slot/left_hand
-#define SLOT_ID_R_HAND		/decl/inventory_slot/right_hand
+#define SLOT_ID_L_HAND		/decl/inventory_slot/hand/left
+#define SLOT_ID_R_HAND		/decl/inventory_slot/hand/right
 #define SLOT_ID_BACK		/decl/inventory_slot/back
 #define SLOT_ID_WEAR_MASK	/decl/inventory_slot/mask
 // Head

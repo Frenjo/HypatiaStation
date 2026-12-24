@@ -283,37 +283,31 @@
 /mob/living/carbon/human/var/co2overloadtime = null
 /mob/living/carbon/human/var/temperature_resistance = T0C + 75
 
-// Returns a row of our strip panel, or null if our species has nowhere to wear it.
-/mob/living/carbon/human/proc/get_inv_row(label, item_key, obj/item/worn, slot)
-	if(!can_use_slot(slot))
-		return null
-	return "<BR><B>[label]:</B> <A href='byond://?src=\ref[src];item=[item_key]'>[isnotnull(worn) ? worn : "Nothing"]</A>"
-
 /mob/living/carbon/human/show_inv(mob/user)
 	user.set_machine(src)
 	var/dat = {"
 	<B><HR><FONT size=3>[name]</FONT></B>
 	<BR><HR>
-	<BR><B>Head(Mask):</B> <A href='byond://?src=\ref[src];item=mask'>[isnotnull(wear_mask) ? wear_mask : "Nothing"]</A>
-	<BR><B>Left Hand:</B> <A href='byond://?src=\ref[src];item=l_hand'>[isnotnull(l_hand) ? l_hand  : "Nothing"]</A>
-	<BR><B>Right Hand:</B> <A href='byond://?src=\ref[src];item=r_hand'>[isnotnull(r_hand) ? r_hand : "Nothing"]</A>
-	[get_inv_row("Gloves", "gloves", gloves, SLOT_ID_GLOVES)]
-	[get_inv_row("Eyes", "eyes", glasses, SLOT_ID_GLASSES)]
-	[get_inv_row("Left Ear", "l_ear", l_ear, SLOT_ID_L_EAR)]
-	[get_inv_row("Right Ear", "r_ear", r_ear, SLOT_ID_R_EAR)]
-	[get_inv_row("Head", "head", head, SLOT_ID_HEAD)]
-	[get_inv_row("Shoes", "shoes", shoes, SLOT_ID_SHOES)]
-	[get_inv_row("Belt", "belt", belt, SLOT_ID_BELT)]
-	[get_inv_row("Uniform", "uniform", wear_uniform, SLOT_ID_WEAR_UNIFORM)]
-	[get_inv_row("(Exo)Suit", "suit", wear_suit, SLOT_ID_WEAR_SUIT)]
-	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[isnotnull(back) ? back : "Nothing"]</A> [(istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !internal) ? " <A href='byond://?src=\ref[src];item=internal'>Set Internal</A>" : ""]
-	[get_inv_row("ID", "id", id_store, SLOT_ID_ID_STORE)]
-	[get_inv_row("Suit Storage", "suit_store", suit_store, SLOT_ID_SUIT_STORE)]
-	<BR>[isnotnull(handcuffed) ? "<A href='byond://?src=\ref[src];item=handcuff'>Handcuffed</A>" : "<A href='byond://?src=\ref[src];item=handcuff'>Not Handcuffed</A>"]
-	<BR>[isnotnull(legcuffed) ? "<A href='byond://?src=\ref[src];item=legcuff'>Legcuffed</A>" : ""]
-	<BR>[isnotnull(internal) ? "<A href='byond://?src=\ref[src];item=internal'>Remove Internal</A>" : ""]
-	<BR><A href='byond://?src=\ref[src];item=splints'>Remove Splints</A>
-	<BR><A href='byond://?src=\ref[src];item=pockets'>Empty Pockets</A>
+	[get_inv_row("Head(Mask)", SLOT_ID_WEAR_MASK)]
+	[get_inv_row("Left Hand", SLOT_ID_L_HAND)]
+	[get_inv_row("Right Hand", SLOT_ID_R_HAND)]
+	[get_inv_row("Gloves", SLOT_ID_GLOVES)]
+	[get_inv_row("Eyes", SLOT_ID_GLASSES)]
+	[get_inv_row("Left Ear", SLOT_ID_L_EAR)]
+	[get_inv_row("Right Ear", SLOT_ID_R_EAR)]
+	[get_inv_row("Head", SLOT_ID_HEAD)]
+	[get_inv_row("Shoes", SLOT_ID_SHOES)]
+	[get_inv_row("Belt", SLOT_ID_BELT)]
+	[get_inv_row("Uniform", SLOT_ID_WEAR_UNIFORM)]
+	[get_inv_row("(Exo)Suit", SLOT_ID_WEAR_SUIT)]
+	[get_inv_row("Back", SLOT_ID_BACK)] [(istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !internal) ? " <A href='byond://?src=\ref[src];strip_internals=1'>Set Internal</A>" : ""]
+	[get_inv_row("ID", SLOT_ID_ID_STORE)]
+	[get_inv_row("Suit Storage", SLOT_ID_SUIT_STORE)]
+	<BR><A href='byond://?src=\ref[src];strip=[SLOT_ID_HANDCUFFED]'>[isnotnull(handcuffed) ? "Handcuffed" : "Not Handcuffed"]</A>
+	<BR>[isnotnull(legcuffed) ? "<A href='byond://?src=\ref[src];strip=[SLOT_ID_LEGCUFFED]'>Legcuffed</A>" : ""]
+	<BR>[isnotnull(internal) ? "<A href='byond://?src=\ref[src];strip_internals=1'>Remove Internal</A>" : ""]
+	<BR><A href='byond://?src=\ref[src];strip_splints=1'>Remove Splints</A>
+	<BR><A href='byond://?src=\ref[src];strip_pockets=1'>Empty Pockets</A>
 	<BR><A href='byond://?src=\ref[user];refresh=1'>Refresh</A>
 	<BR>"}
 	SHOW_BROWSER(user, dat, "window=mob[name];size=340x480")
@@ -421,23 +415,7 @@
 
 /mob/living/carbon/human/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
-	if(topic.has("refresh"))
-		if(isnotnull(machine) && in_range(src, user))
-			show_inv(machine)
-
-	//if game hasn't started, can't make an equip_e
-	if(topic.has("item") && !user.stat && user.canmove && !user.restrained() && in_range(src, user) && global.PCticker)
-		var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human()
-		O.source = user
-		O.target = src
-		O.item = user.get_active_hand()
-		O.s_loc = user.loc
-		O.t_loc = loc
-		O.place = topic.get_str("item")
-		requests += O
-		START_PROCESSING(PCobj, O)
-
-	else if(topic.has("criminal"))
+	if(topic.has("criminal"))
 		if(hasHUD(usr, "security"))
 			var/modified = 0
 			var/perpname = "wot"

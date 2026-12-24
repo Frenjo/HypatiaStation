@@ -17,6 +17,11 @@
 	var/needs_uniform = FALSE
 	// Whether get_equipped_items() includes whatever's here. This is FALSE for places which only carry things.
 	var/counts_as_equipped = TRUE
+	// What this gets called when somebody else is taking things from it, such as "trying to take off the hat from their head".
+	// Other people can't reach it if this isn't set.
+	var/strip_place = null
+	// Whether other people find whatever's in our pockets when they take things from here.
+	var/strip_searches_pockets = FALSE
 
 // Returns whatever's in this slot, or null if it's empty.
 /decl/inventory_slot/proc/get_item(mob/wearer)
@@ -72,6 +77,14 @@
 /decl/inventory_slot/proc/on_emptied(obj/item/item, mob/wearer, redraw_mob = TRUE)
 	return
 
+// Returns what this gets called when somebody else is taking things from it.
+/decl/inventory_slot/proc/get_strip_place(mob/living/carbon/wearer)
+	return strip_place
+
+// Returns what everybody sees when somebody else starts to take the item off.
+/decl/inventory_slot/proc/get_strip_message(obj/item/item, mob/living/carbon/wearer, mob/living/user)
+	return "[user] is trying to take off \the [item] from [wearer]'s [get_strip_place(wearer)]!"
+
 // Sets the type of mob that has a slot (without a / at the start), which of its variables holds the item and which of its procs redraws it.
 #define INVENTORY_SLOT(SLOT, MOB_TYPE, VARIABLE, REDRAW_PROC) \
 /decl/inventory_slot/SLOT/get_item(MOB_TYPE/wearer) { \
@@ -87,18 +100,27 @@
 /*
  * Hands
  */
-INVENTORY_SLOT(left_hand, mob, l_hand, update_inv_l_hand)
-/decl/inventory_slot/left_hand
-	required_limbs = list("l_hand")
+/decl/inventory_slot/hand/get_strip_message(obj/item/item, mob/living/carbon/wearer, mob/living/user)
+	return "[user] is trying to take \the [item] out of [wearer]'s [get_strip_place(wearer)]!"
 
-INVENTORY_SLOT(right_hand, mob, r_hand, update_inv_r_hand)
-/decl/inventory_slot/right_hand
+INVENTORY_SLOT(hand/left, mob, l_hand, update_inv_l_hand)
+/decl/inventory_slot/hand/left
+	required_limbs = list("l_hand")
+	strip_place = "left hand"
+
+INVENTORY_SLOT(hand/right, mob, r_hand, update_inv_r_hand)
+/decl/inventory_slot/hand/right
 	required_limbs = list("r_hand")
+	strip_place = "right hand"
+
+/decl/inventory_slot/hand/right/get_strip_place(mob/living/carbon/wearer)
+	return isprimitive(wearer) ? "mouth" : ..()
 
 INVENTORY_SLOT(gloves, mob/living/carbon/human, gloves, update_inv_gloves)
 /decl/inventory_slot/gloves
 	required_flag = SLOT_GLOVES
 	required_limbs = list("l_hand", "r_hand")
+	strip_place = "hands"
 
 /*
  * Head
@@ -107,6 +129,7 @@ INVENTORY_SLOT(mask, mob, wear_mask, update_inv_wear_mask)
 /decl/inventory_slot/mask
 	required_flag = SLOT_MASK
 	required_limbs = list("head")
+	strip_place = "head"
 
 /decl/inventory_slot/mask/on_filled(obj/item/item, mob/living/carbon/human/wearer, redraw_mob = TRUE)
 	if(ishuman(wearer) && HAS_INV_FLAGS(item, (INV_FLAG_BLOCK_HAIR | INV_FLAG_BLOCK_HEAD_HAIR)))
@@ -127,6 +150,7 @@ INVENTORY_SLOT(head, mob/living/carbon, head, update_inv_head)
 /decl/inventory_slot/head
 	required_flag = SLOT_HEAD
 	required_limbs = list("head")
+	strip_place = "head"
 
 /decl/inventory_slot/head/on_filled(obj/item/item, mob/living/carbon/human/wearer, redraw_mob = TRUE)
 	if(!ishuman(wearer))
@@ -148,6 +172,7 @@ INVENTORY_SLOT(glasses, mob/living/carbon/human, glasses, update_inv_glasses)
 /decl/inventory_slot/glasses
 	required_flag = SLOT_EYES
 	required_limbs = list("head")
+	strip_place = "eyes"
 
 /decl/inventory_slot/ear
 	required_flag = SLOT_EARS
@@ -181,7 +206,12 @@ INVENTORY_SLOT(glasses, mob/living/carbon/human, glasses, update_inv_glasses)
 		wearer.drop_from_inventory(other_ear)
 
 INVENTORY_SLOT(ear/left, mob/living/carbon/human, l_ear, update_inv_ears)
+/decl/inventory_slot/ear/left
+	strip_place = "left ear"
+
 INVENTORY_SLOT(ear/right, mob/living/carbon/human, r_ear, update_inv_ears)
+/decl/inventory_slot/ear/right
+	strip_place = "right ear"
 
 /*
  * Uniform
@@ -190,6 +220,8 @@ INVENTORY_SLOT(uniform, mob/living/carbon/human, wear_uniform, update_inv_wear_u
 /decl/inventory_slot/uniform
 	required_flag = SLOT_ICLOTHING
 	required_limbs = list("chest")
+	strip_place = "body"
+	strip_searches_pockets = TRUE
 
 /decl/inventory_slot/uniform/on_emptied(obj/item/item, mob/living/carbon/human/wearer, redraw_mob = TRUE)
 	if(!wearer.has_uniform_slots())
@@ -199,12 +231,14 @@ INVENTORY_SLOT(id, mob/living/carbon/human, id_store, update_inv_id_store)
 /decl/inventory_slot/id
 	required_flag = SLOT_ID
 	needs_uniform = TRUE
+	strip_place = "uniform"
 
 INVENTORY_SLOT(belt, mob/living/carbon/human, belt, update_inv_belt)
 /decl/inventory_slot/belt
 	required_flag = SLOT_BELT
 	required_limbs = list("chest")
 	needs_uniform = TRUE
+	strip_place = "belt"
 
 /decl/inventory_slot/pocket
 	required_limbs = list("chest")
@@ -226,6 +260,7 @@ INVENTORY_SLOT(suit, mob/living/carbon/human, wear_suit, update_inv_wear_suit)
 /decl/inventory_slot/suit
 	required_flag = SLOT_OCLOTHING
 	required_limbs = list("chest")
+	strip_place = "body"
 
 /decl/inventory_slot/suit/on_filled(obj/item/item, mob/living/carbon/wearer, redraw_mob = TRUE)
 	if(HAS_INV_FLAGS(item, INV_FLAG_HIDE_SHOES))
@@ -240,6 +275,7 @@ INVENTORY_SLOT(suit_storage, mob/living/carbon/human, suit_store, update_inv_sui
 /decl/inventory_slot/suit_storage
 	required_limbs = list("chest")
 	counts_as_equipped = FALSE
+	strip_place = "suit"
 
 /decl/inventory_slot/suit_storage/fits(obj/item/item, mob/living/carbon/human/wearer, disable_warning = FALSE)
 	if(isnull(wearer.wear_suit))
@@ -259,11 +295,13 @@ INVENTORY_SLOT(shoes, mob/living/carbon/human, shoes, update_inv_shoes)
 /decl/inventory_slot/shoes
 	required_flag = SLOT_FEET
 	required_limbs = list("l_foot", "r_foot")
+	strip_place = "feet"
 
 INVENTORY_SLOT(back, mob, back, update_inv_back)
 /decl/inventory_slot/back
 	required_flag = SLOT_BACK
 	required_limbs = list("chest")
+	strip_place = "back"
 
 // This isn't really a slot, it puts things straight into whatever bag is on our back.
 /decl/inventory_slot/in_backpack
@@ -287,11 +325,19 @@ INVENTORY_SLOT(handcuffs, mob/living/carbon, handcuffed, update_inv_handcuffed)
 	required_type = /obj/item/handcuffs
 	required_limbs = list("l_hand", "r_hand")
 	counts_as_equipped = FALSE
+	strip_place = "wrists"
+
+/decl/inventory_slot/handcuffs/get_strip_message(obj/item/item, mob/living/carbon/wearer, mob/living/user)
+	return "[user] is trying to unhandcuff [wearer]!"
 
 INVENTORY_SLOT(legcuffs, mob/living/carbon, legcuffed, update_inv_legcuffed)
 /decl/inventory_slot/legcuffs
 	required_type = /obj/item/legcuffs
 	required_limbs = list("l_leg", "r_leg")
 	counts_as_equipped = FALSE
+	strip_place = "ankles"
+
+/decl/inventory_slot/legcuffs/get_strip_message(obj/item/item, mob/living/carbon/wearer, mob/living/user)
+	return "[user] is trying to unlegcuff [wearer]!"
 
 #undef INVENTORY_SLOT

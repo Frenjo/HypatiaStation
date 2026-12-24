@@ -82,19 +82,10 @@
 	return
 
 /obj/item/fuel/attack(mob/M, mob/user)
-	if (user != M)
-		var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human(  )
-		O.source = user
-		O.target = M
-		O.item = src
-		O.s_loc = user.loc
-		O.t_loc = M.loc
-		O.place = "fuel"
-		M.requests += O
-		spawn( 0 )
-			O.process()
+	if(user != M)
+		M.visible_message(SPAN_DANGER("[user] is trying to force [M] to eat \the [src]!"))
+		if(!do_mob(user, M, HUMAN_STRIP_DELAY, can_be_resisted = TRUE))
 			return
-	else
-		for(var/mob/O in viewers(M, null))
-			O.show_message(text("\red [M] ate the [content ? content : "empty canister"]!"), 1)
-		src.injest(M)
+	for(var/mob/O in viewers(M, null))
+		O.show_message(text("\red [M] ate the [content ? content : "empty canister"]!"), 1)
+	src.injest(M)

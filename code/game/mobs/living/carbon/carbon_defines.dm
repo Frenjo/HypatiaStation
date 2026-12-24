@@ -36,7 +36,8 @@
 	var/sec_record = ""
 	var/gen_record = ""
 
-	var/cpr_time = TRUE
+	var/receiving_cpr = FALSE
+	var/strip_delay = HUMAN_STRIP_DELAY // How long it takes for somebody else to take something off us or put something on us.
 
 	var/nutrition = 400
 	var/overeatduration = 0 // How long this guy is overeating

@@ -91,7 +91,11 @@
 	var/datum/hud/hud_used = null
 
 	var/list/grabbed_by = list()
-	var/list/requests = list()
+
+	// How many things are being done to us that we could stop by resisting, see do_mob().
+	var/times_handled = 0
+	// How many times we've stopped them.
+	var/times_resisted = 0
 
 	var/list/mapobjs = list()
 

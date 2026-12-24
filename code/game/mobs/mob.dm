@@ -586,6 +586,11 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	else if(topic.has("flavor_more"))
 		SHOW_BROWSER(user, "<HTML><HEAD><TITLE>[name]</TITLE></HEAD><BODY><TT>[replacetext(flavor_text, "\n", "<BR>")]</TT></BODY></HTML>", "window=[name];size=500x200")
 		onclose(user, "[name]")
+	// This is for the windows from show_inv(), which send it to whoever's looking at them.
+	else if(topic.has("refresh"))
+		var/mob/shown_mob = machine
+		if(user == src && istype(shown_mob) && in_range(shown_mob, src))
+			shown_mob.show_inv(src)
 
 // Returns TRUE if being pulled along the floor would make our injuries worse.
 /mob/proc/pull_damage()

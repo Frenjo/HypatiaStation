@@ -298,6 +298,10 @@
 /obj/item/proc/fits_species(decl/species/wearer)
 	return TRUE
 
+// Returns TRUE if nobody can take this off whoever's wearing it.
+/obj/item/proc/is_stuck_on()
+	return FALSE
+
 //the mob M is attempting to equip this item into the slot passed through as 'slot'. Return TRUE if it can do this and FALSE if it can't.
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to TRUE if you wish it to not give you outputs.

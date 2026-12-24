@@ -3,9 +3,9 @@
 	var/dat = {"
 	<B><HR><FONT size=3>[name]</FONT></B>
 	<BR><HR>
-	<BR><B>Head:</B> <A href='byond://?src=\ref[src];item=head'>[(head ? head : "Nothing")]</A>
-	<BR><B>Mouth:</B> <A href='byond://?src=\ref[src];item=mouth'>[(r_hand ? r_hand : "Nothing")]</A>
-	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[(back ? back : "Nothing")]</A>
+	[get_inv_row("Head", SLOT_ID_HEAD)]
+	[get_inv_row("Mouth", SLOT_ID_R_HAND)]
+	[get_inv_row("Back", SLOT_ID_BACK)]
 	<BR><A href='byond://?src=\ref[user];refresh=1'>Refresh</A>
 	<BR>"}
 	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
@@ -88,114 +88,6 @@
 	if(full_body && isnotnull(head))
 		return TRUE
 	return ..()
-
-/obj/effect/equip_e/primitive/process()
-	if (item)
-		item.add_fingerprint(source)
-	if (!( item ))
-		switch(place)
-			if("head")
-				if (!( target.head ))
-					qdel(src)
-					return
-			if("mouth")
-				if (!( target.r_hand ))
-					qdel(src)
-					return
-			if("back")
-				if (!( target.back ))
-					qdel(src)
-					return
-			if("handcuff")
-				if (!( target.handcuffed ))
-					qdel(src)
-					return
-
-	if (item)
-		if(isrobot(source) && place != "handcuff")
-			var/list/L = list( "syringe", "pill", "drink", "dnainjector", "fuel")
-			if(!(L.Find(place)))
-				qdel(src)
-				return
-		target.visible_message(SPAN_DANGER("[source] is trying to put \a [item] on [target]!"))
-	else
-		var/message = null
-		switch(place)
-			if("head")
-				if(istype(target.head, /obj/item/clothing) && !target.head.can_remove)
-					message = SPAN_DANGER("[source] fails to take off \a [target.head] from [target]'s head!")
-				else
-					message = SPAN_DANGER("[source] is trying to take off \a [target.head] from [target]'s head!")
-			if("mouth")
-				message = SPAN_DANGER("[source] is trying to take \a [target.r_hand] out of [target]'s mouth!")
-			if("back")
-				message = SPAN_DANGER("[source] is trying to take off \a [target.back] from [target]'s back!")
-			if("handcuff")
-				message = SPAN_DANGER("[source] is trying to unhandcuff [target]!")
-			else
-		target.visible_message(message)
-	spawn(30)
-		done()
-
-/obj/effect/equip_e/primitive/done()
-	if(!source || !target)						return
-	if(source.loc != s_loc)						return
-	if(target.loc != t_loc)						return
-	if(LinkBlocked(s_loc,t_loc))				return
-	if(item && source.get_active_hand() != item)	return
-	if ((source.restrained() || source.stat))	return
-	switch(place)
-		if("head")
-			if (target.head)
-				if(istype(target.head, /obj/item/clothing) && !target.head.can_remove)
-					return
-				var/obj/item/W = target.head
-				W.add_fingerprint(source)
-				target.drop_from_inventory(W)
-			else
-				if(item?.mob_can_equip(target, SLOT_ID_HEAD, TRUE))
-					source.drop_item()
-					loc = target
-					target.equip_to_slot(item, SLOT_ID_HEAD)
-		if("mouth")
-			if (target.r_hand)
-				var/obj/item/W = target.r_hand
-				W.add_fingerprint(source)
-				target.drop_from_inventory(W)
-			else
-				if(item?.mob_can_equip(target, SLOT_ID_R_HAND, TRUE))
-					source.drop_item()
-					loc = target
-					target.equip_to_slot(item, SLOT_ID_R_HAND)
-				else if(isnotnull(item))
-					to_chat(source, SPAN_WARNING("\The [item] won't fit in [target]'s mouth!"))
-		if("back")
-			if (target.back)
-				var/obj/item/W = target.back
-				W.add_fingerprint(source)
-				target.drop_from_inventory(W)
-			else
-				if(isitem(item) && (item.slot_flags & SLOT_BACK))
-					source.drop_item()
-					loc = target
-					item.layer_to_hud()
-					target.back = item
-					item.forceMove(target)
-		if("handcuff")
-			if (target.handcuffed)
-				var/obj/item/W = target.handcuffed
-				W.add_fingerprint(source)
-				target.drop_from_inventory(W)
-			else
-				if(istype(item, /obj/item/handcuffs) && target.can_use_slot(SLOT_ID_HANDCUFFED))
-					source.drop_item()
-					target.handcuffed = item
-					item.forceMove(target)
-		else
-	source.regenerate_icons()
-	target.regenerate_icons()
-	qdel(src)
-	return
 
 /mob/living/carbon/primitive/equip_to_slot(obj/item/W, slot, redraw_mob = 1)
 	. = ..()

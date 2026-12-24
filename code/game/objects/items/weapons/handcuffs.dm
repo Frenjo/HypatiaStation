@@ -26,64 +26,28 @@
 
 	if(usr.fumbles())
 		to_chat(user, SPAN_WARNING("Uh ... how do those things work?!"))
-		if(ishuman(C))
-			if(!C.handcuffed)
-				var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human()
-				O.source = user
-				O.target = user
-				O.item = user.get_active_hand()
-				O.s_loc = user.loc
-				O.t_loc = user.loc
-				O.place = "handcuff"
-				C.requests += O
-				spawn( 0 )
-					O.process()
-			return
+		var/mob/living/carbon/fumbler = user
+		if(istype(fumbler) && isnull(C.handcuffed))
+			fumbler.put_on_by(user, src, SLOT_ID_HANDCUFFED)
 		return
 	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
-	if(ishuman(C))
-		if(!C.handcuffed)
-			C.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been handcuffed (attempt) by [user.name] ([user.ckey])</font>"
-			user.attack_log += "\[[time_stamp()]\] <font color='red'>Attempted to handcuff [C.name] ([C.ckey])</font>"
-			msg_admin_attack("[key_name(user)] attempted to handcuff [key_name(C)]")
-			C.was_attacked(user, TRUE)
+	if(isnotnull(C.handcuffed))
+		return
 
-			var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human()
-			O.source = user
-			O.target = C
-			O.item = user.get_active_hand()
-			O.s_loc = user.loc
-			O.t_loc = C.loc
-			O.place = "handcuff"
-			C.requests += O
-			spawn(0)
-				if(istype(src, /obj/item/handcuffs/cable))
-					feedback_add_details("handcuffs", "C")
-					playsound(src, 'sound/weapons/cablecuff.ogg', 30, 1, -2)
-				else
-					feedback_add_details("handcuffs", "H")
-					playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
-				O.process()
-		return
+	C.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been handcuffed (attempt) by [user.name] ([user.ckey])</font>"
+	user.attack_log += "\[[time_stamp()]\] <font color='red'>Attempted to handcuff [C.name] ([C.ckey])</font>"
+	msg_admin_attack("[key_name(user)] attempted to handcuff [key_name(C)]")
+	C.was_attacked(user, TRUE)
+
+	if(istype(src, /obj/item/handcuffs/cable))
+		feedback_add_details("handcuffs", "C")
+		playsound(src, 'sound/weapons/cablecuff.ogg', 30, 1, -2)
 	else
-		if(!C.handcuffed)
-			var/obj/effect/equip_e/primitive/O = new /obj/effect/equip_e/primitive()
-			O.source = user
-			O.target = C
-			O.item = user.get_active_hand()
-			O.s_loc = user.loc
-			O.t_loc = C.loc
-			O.place = "handcuff"
-			C.requests += O
-			spawn(0)
-				if(istype(src, /obj/item/handcuffs/cable))
-					playsound(src, 'sound/weapons/cablecuff.ogg', 30, 1, -2)
-				else
-					playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
-				O.process()
-		return
+		feedback_add_details("handcuffs", "H")
+		playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
+	C.put_on_by(user, src, SLOT_ID_HANDCUFFED)
 
 var/last_chew = 0
 /mob/living/carbon/human/RestrainedClickOn(atom/A)

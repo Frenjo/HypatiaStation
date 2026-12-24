@@ -103,16 +103,7 @@
 					if(M.is_mouth_covered())
 						to_chat(M, SPAN_NOTICE("Remove [M]'s mask!"))
 						return
-					var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human(  )
-					O.source = M
-					O.target = src
-					O.s_loc = M.loc
-					O.t_loc = loc
-					O.place = "CPR"
-					requests += O
-					spawn( 0 )
-						O.process()
-						return
+					receive_cpr(M)
 
 		if(INTENT_GRAB)
 			if (M == src)
