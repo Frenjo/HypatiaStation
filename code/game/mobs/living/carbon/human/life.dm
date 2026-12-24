@@ -358,7 +358,7 @@
 				SPAN_WARNING("You have a seizure!")
 			)
 			Paralyse(10)
-			make_jittery(1000)
+			adjust_jitteriness(1000)
 	if(disabilities & COUGHING)
 		if(prob(5) && !is_paralysed())
 			drop_item()
@@ -1032,22 +1032,6 @@
 			take_overall_damage(2, 0)
 			traumatic_shock++
 
-	if(drowsyness)
-		drowsyness--
-		blur_eyes(2)
-		if(prob(5))
-			AdjustSleeping(1)
-			Paralyse(5)
-
-	confused = max(0, confused - 1)
-	// decrement dizziness counter, clamped to 0
-	if(resting)
-		dizziness = max(0, dizziness - 15)
-		jitteriness = max(0, jitteriness - 15)
-	else
-		dizziness = max(0, dizziness - 3)
-		jitteriness = max(0, jitteriness - 3)
-
 	if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC))
 		handle_trace_chems()
 
@@ -1089,30 +1073,13 @@
 			if(!reagents.has_reagent("inaprovaline"))
 				adjustOxyLoss(1)*/
 
-		if(hallucination)
-			if(hallucination >= 20)
-				if(prob(3))
-					fake_attack(src)
-				if(!handling_hal)
-					spawn handle_hallucinations() //The not boring kind!
-
-			if(hallucination <= 2)
-				hallucination = 0
-				halloss = 0
-			else
-				hallucination -= 2
-
-		else
-			for(var/atom/a in hallucinations)
-				qdel(a)
-
-			if(halloss > 100)
-				visible_message(
-					"<B>[src]</B> slumps to the ground, too weak to continue fighting.",
-					SPAN_NOTICE("You're in too much pain to keep going...")
-				)
-				Paralyse(10)
-				setHalLoss(99)
+		if(halloss > 100 && !is_hallucinating())
+			visible_message(
+				"<B>[src]</B> slumps to the ground, too weak to continue fighting.",
+				SPAN_NOTICE("You're in too much pain to keep going...")
+			)
+			Paralyse(10)
+			setHalLoss(99)
 
 		if(is_paralysed())
 			blinded = 1
@@ -1162,9 +1129,6 @@
 		if(is_stunned())
 			speech_problem_flag = 1
 
-		if(druggy)
-			druggy = max(druggy - 1, 0)
-
 		if(isnotnull(gloves) && germ_level > gloves.germ_level && prob(10))
 			gloves.germ_level += 1
 
@@ -1192,7 +1156,7 @@
 	if(stat == DEAD)
 		sight |= (SEE_TURFS | SEE_MOBS | SEE_OBJS)
 		see_in_dark = 8
-		if(!druggy)
+		if(!is_druggy())
 			see_invisible = SEE_INVISIBLE_LEVEL_TWO
 		if(isnotnull(client))
 			if(client.view != world.view)
@@ -1209,7 +1173,7 @@
 		if(MUTATION_XRAY in mutations)
 			sight |= SEE_TURFS|SEE_MOBS|SEE_OBJS
 			see_in_dark = 8
-			if(!druggy)
+			if(!is_druggy())
 				see_invisible = SEE_INVISIBLE_LEVEL_TWO
 
 		if(seer)
@@ -1243,7 +1207,7 @@
 
 		if(has_blurry_eyes())
 			client.screen.Add(GLOBL.global_hud.blurry)
-		if(druggy)
+		if(is_druggy())
 			client.screen.Add(GLOBL.global_hud.druggy)
 
 		var/masked = FALSE
@@ -1279,7 +1243,7 @@
 			client.screen |= G.overlay
 		if(G.vision_flags)
 			sight |= G.vision_flags
-			if(!druggy)
+			if(!is_druggy())
 				see_invisible = SEE_INVISIBLE_MINIMUM
 		if(istype(G, /obj/item/clothing/glasses/night))
 			see_invisible = SEE_INVISIBLE_MINIMUM
@@ -1288,12 +1252,12 @@
 		if(istype(G, /obj/item/clothing/glasses/sunglasses/sechud))
 			var/obj/item/clothing/glasses/sunglasses/sechud/O = G
 			O.hud?.process_hud(src)
-			if(!druggy)
+			if(!is_druggy())
 				see_invisible = SEE_INVISIBLE_LIVING
 		else if(istype(G, /obj/item/clothing/glasses/hud))
 			var/obj/item/clothing/glasses/hud/O = G
 			O.process_hud(src)
-			if(!druggy)
+			if(!is_druggy())
 				see_invisible = SEE_INVISIBLE_LIVING
 
 /mob/living/carbon/human/proc/handle_random_events()

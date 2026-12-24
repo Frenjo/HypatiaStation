@@ -82,10 +82,6 @@
 	if(has_trait(/decl/trait/blind) || is_temporarily_blind())
 		blinded = 1
 
-	if(druggy > 0)
-		druggy--
-		druggy = max(0, druggy)
-
 	//update the state of modules and components here
 	if(stat != 0)
 		uneq_all()
@@ -164,7 +160,7 @@
 		if(has_blurry_eyes())
 			client.screen.Add(GLOBL.global_hud.blurry)
 
-		if(druggy)
+		if(is_druggy())
 			client.screen.Add(GLOBL.global_hud.druggy)
 
 	if(stat != DEAD)

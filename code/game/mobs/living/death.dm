@@ -21,8 +21,8 @@
 		show_death_message()
 
 	set_stat(DEAD)
-	dizziness = 0
-	jitteriness = 0
+	set_dizziness(0)
+	set_jitteriness(0)
 
 	update_canmove()
 

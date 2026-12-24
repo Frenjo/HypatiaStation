@@ -17,7 +17,6 @@
 	var/brainloss = 0	//'Retardation' damage caused by someone hitting you in the head with a bible or being infected with brainrot.
 	var/halloss = 0		//Hallucination damage. 'Fake' damage obtained through hallucinating or the holodeck. Sleeping should cause it to wear off.
 
-	var/hallucination = 0 //Directly affects how long a mob will hallucinate for
 	var/list/atom/hallucinations = list() //A list of hallucinated people that try to attack the mob. See /obj/effect/fake_attacker in hallucinations.dm
 
 	var/last_special = 0 //Used by the resist verb, likely used to prevent players from bypassing next_move by logging in/out.
@@ -60,17 +59,10 @@
 	 */
 	var/ear_damage = null	//Carbon
 
-	var/is_dizzy = 0
-	var/dizziness = 0	//Carbon
-	var/is_jittery = 0
-	var/jitteriness = 0	//Carbon
-
 	var/job = null
 
 	var/list/datum/action/actions = null // The actions that this mob has, see /datum/action.
 
 	var/immune_to_ssd = FALSE
-
-	var/drowsyness = 0 //Carbon
 
 	var/losebreath = 0 //Carbon

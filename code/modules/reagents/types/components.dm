@@ -137,8 +137,6 @@
 	color = "#C8A5DC" // rgb: 200, 165, 220
 
 /datum/reagent/cryptobiolin/on_mob_life(mob/living/carbon/C)
-	C.make_dizzy(1)
-	if(!C.confused)
-		C.confused = 1
-	C.confused = max(C.confused, 20)
+	C.adjust_dizziness(1)
+	C.confuse(20)
 	. = ..()

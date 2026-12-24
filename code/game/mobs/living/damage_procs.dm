@@ -69,7 +69,7 @@
 		if(EYE_BLUR)
 			blur_eyes(effect / (blocked + 1))
 		if(DROWSY)
-			drowsyness = max(drowsyness, (effect / (blocked + 1)))
+			make_drowsy(effect / (blocked + 1))
 	updatehealth()
 	return TRUE
 

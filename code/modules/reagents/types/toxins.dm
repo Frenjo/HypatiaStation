@@ -245,8 +245,8 @@
 	data["special"]++
 	switch(data["special"])
 		if(1)
-			C.confused += 2
-			C.drowsyness += 2
+			C.adjust_confusion(2)
+			C.adjust_drowsiness(2)
 		if(2 to 199)
 			C.Weaken(30)
 		if(200 to INFINITY)
@@ -308,8 +308,8 @@
 		data["special"] = 1
 	switch(data["special"])
 		if(1)
-			C.confused += 2
-			C.drowsyness += 2
+			C.adjust_confusion(2)
+			C.adjust_drowsiness(2)
 		if(2 to 50)
 			C.AdjustSleeping(1)
 		if(51 to INFINITY)

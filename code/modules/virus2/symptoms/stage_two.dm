@@ -13,7 +13,7 @@
 	stage = 2
 
 /decl/virus_symptom/drowsiness/activate(mob/living/carbon/mob, multiplier)
-	mob.drowsyness += 10
+	mob.adjust_drowsiness(10)
 
 /decl/virus_symptom/sleepy
 	name = "Resting Syndrome"
@@ -76,4 +76,4 @@
 	if(mob.reagents.get_reagent_amount(/datum/reagent/hyperzine) < 10)
 		mob.reagents.add_reagent(/datum/reagent/hyperzine, 4)
 	if(prob(30))
-		mob.jitteriness += 10
+		mob.adjust_jitteriness(10)

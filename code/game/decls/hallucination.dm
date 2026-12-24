@@ -2,7 +2,7 @@
  * Hallucinations
  *
  * Each subtype is one thing that a hallucinating mob can experience.
- * These are picked by /mob/living/carbon/proc/handle_hallucinations().
+ * These are picked by /datum/status_effect/hallucinating.
  */
 /decl/hallucination
 	// The percentage chance of this being picked each time a mob hallucinates.

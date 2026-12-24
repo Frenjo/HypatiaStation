@@ -44,6 +44,8 @@
 
 // Returns TRUE if we can't be given an effect.
 /mob/proc/is_immune_to_status_effect(datum/status_effect/effect_type)
+	if(!istype(src, initial(effect_type.required_mob_type)))
+		return TRUE
 	var/required_flag = initial(effect_type.required_flag)
 	return isnotnull(required_flag) && !(status_flags & required_flag)
 
@@ -210,3 +212,84 @@
 
 /mob/proc/adjust_silence(amount)
 	adjust_status_steps(/datum/status_effect/speech/silenced, amount)
+
+/*
+ * Confusion
+ */
+/mob/proc/is_confused()
+	return isnotnull(get_status_effect(/datum/status_effect/mental/confused))
+
+/mob/proc/confuse(amount)
+	apply_status_effect(/datum/status_effect/mental/confused, STATUS_STEPS(amount))
+
+/mob/proc/set_confusion(amount)
+	set_status_effect(/datum/status_effect/mental/confused, STATUS_STEPS(amount))
+
+/mob/proc/adjust_confusion(amount, limit = INFINITY)
+	adjust_status_steps(/datum/status_effect/mental/confused, amount, limit = limit)
+
+/*
+ * Drowsiness
+ */
+/mob/proc/is_drowsy()
+	return isnotnull(get_status_effect(/datum/status_effect/mental/drowsy))
+
+/mob/proc/make_drowsy(amount)
+	apply_status_effect(/datum/status_effect/mental/drowsy, STATUS_STEPS(amount))
+
+/mob/proc/set_drowsiness(amount)
+	set_status_effect(/datum/status_effect/mental/drowsy, STATUS_STEPS(amount))
+
+/mob/proc/adjust_drowsiness(amount, limit = INFINITY)
+	adjust_status_steps(/datum/status_effect/mental/drowsy, amount, limit = limit)
+
+/*
+ * Drugs
+ */
+/mob/proc/is_druggy()
+	return isnotnull(get_status_effect(/datum/status_effect/mental/druggy))
+
+/mob/proc/make_druggy(amount)
+	apply_status_effect(/datum/status_effect/mental/druggy, STATUS_STEPS(amount))
+
+/*
+ * Shaking
+ *
+ * Being dizzy or jittery uses a strength from 0 to SHAKING_MAX_STRENGTH instead of steps.
+ */
+/mob/proc/adjust_shaking(effect_type, amount)
+	var/duration = get_status_effect_time(effect_type) + amount * SHAKING_STRENGTH_DURATION
+	set_status_effect(effect_type, min(duration, SHAKING_MAX_STRENGTH * SHAKING_STRENGTH_DURATION))
+
+/mob/proc/set_dizziness(amount)
+	set_status_effect(/datum/status_effect/shaking/dizzy, amount * SHAKING_STRENGTH_DURATION)
+
+/mob/proc/adjust_dizziness(amount)
+	adjust_shaking(/datum/status_effect/shaking/dizzy, amount)
+
+/mob/proc/get_jitteriness()
+	var/datum/status_effect/shaking/jittery/effect = get_status_effect(__IMPLIED_TYPE__)
+	return effect?.get_strength() || 0
+
+/mob/proc/set_jitteriness(amount)
+	set_status_effect(/datum/status_effect/shaking/jittery, amount * SHAKING_STRENGTH_DURATION)
+
+/mob/proc/adjust_jitteriness(amount)
+	adjust_shaking(/datum/status_effect/shaking/jittery, amount)
+
+/*
+ * Hallucinations
+ *
+ * These use normal lengths of time instead of steps.
+ */
+/mob/proc/is_hallucinating()
+	return isnotnull(get_status_effect(/datum/status_effect/hallucinating))
+
+/mob/proc/hallucinate(duration)
+	apply_status_effect(/datum/status_effect/hallucinating, duration)
+
+/mob/proc/set_hallucinations(duration)
+	set_status_effect(/datum/status_effect/hallucinating, duration)
+
+/mob/proc/adjust_hallucinations(duration, limit = INFINITY)
+	set_hallucinations(min(get_status_effect_time(/datum/status_effect/hallucinating) + duration, limit))

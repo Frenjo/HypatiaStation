@@ -18,6 +18,11 @@
 // This has to be longer than a step, otherwise anything that's applied by every Life() would keep wearing off for a moment.
 #define STATUS_STEPS(X)	((X) > 0 ? max((X) * STATUS_STEP - (1 SECOND), 2.5 SECONDS) : 0)
 
+// Being dizzy or jittery uses a strength instead of steps, which goes down by 3 every step.
+#define SHAKING_STRENGTH_DURATION	(STATUS_STEP / 3) // How long each point of strength lasts for.
+#define SHAKING_MIN_STRENGTH	100 // Nothing happens until it's stronger than this.
+#define SHAKING_MAX_STRENGTH	1000
+
 //Grab levels
 #define GRAB_PASSIVE	1
 #define GRAB_AGGRESSIVE	2

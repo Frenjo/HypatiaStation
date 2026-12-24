@@ -138,7 +138,7 @@
 				if(loc.z == mob.loc.z)
 					if(ishuman(mob))
 						//Hilariously enough, running into a closet should make you get hit the hardest.
-						mob.hallucination += max(50, min(300, DETONATION_HALLUCINATION * sqrt(1 / (get_dist(mob, src) + 1))))
+						mob.adjust_hallucinations(clamp(DETONATION_HALLUCINATION * sqrt(1 / (get_dist(mob, src) + 1)), 50, 300) * (1 SECOND))
 					var/rads = DETONATION_RADS * sqrt(1 / (get_dist(mob, src) + 1))
 					mob.apply_effect(rads, IRRADIATE)
 
@@ -206,7 +206,7 @@
 
 	for(var/mob/living/carbon/human/l in view(src, min(7, round(power ** 0.25)))) // If they can see it without mesons on.  Bad on them.
 		if(!istype(l.glasses, /obj/item/clothing/glasses/meson))
-			l.hallucination = max(0, min(200, l.hallucination + power * config_hallucination_power * sqrt(1 / max(1, get_dist(l, src)))))
+			l.adjust_hallucinations(power * config_hallucination_power * sqrt(1 / max(1, get_dist(l, src))) * (1 SECOND), 200 SECONDS)
 
 	for(var/mob/living/l in range(src, round((power / 100) ** 0.25)))
 		var/rads = (power / 10) * sqrt(1 / get_dist(l, src))

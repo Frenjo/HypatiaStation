@@ -402,6 +402,14 @@ default behaviour is:
 	set_slurring(0)
 	set_silence(0)
 
+	// fix their mind
+	set_confusion(0)
+	set_drowsiness(0)
+	remove_status_effect(/datum/status_effect/mental/druggy)
+	set_dizziness(0)
+	set_jitteriness(0)
+	set_hallucinations(0)
+
 	heal_overall_damage(getBruteLoss(), getFireLoss())
 
 	// fix all of our organs

@@ -90,13 +90,6 @@
 /mob/living/brain/proc/handle_chemicals_in_body()
 	reagents?.metabolize(src)
 
-	confused = max(0, confused - 1)
-	// decrement dizziness counter, clamped to 0
-	if(resting)
-		dizziness = max(0, dizziness - 5)
-	else
-		dizziness = max(0, dizziness - 1)
-
 	updatehealth()
 
 	return //TODO: DEFERRED
@@ -166,10 +159,6 @@
 					alert = 0
 					to_chat(src, SPAN_WARNING("All systems restored."))
 					emp_damage -= 1
-
-		//Other
-		if(druggy)
-			druggy = max(druggy - 1, 0)
 	return TRUE
 
 /mob/living/brain/proc/handle_regular_hud_updates()
@@ -198,7 +187,7 @@
 		if(has_blurry_eyes())
 			client.screen.Add(GLOBL.global_hud.blurry)
 
-		if(druggy)
+		if(is_druggy())
 			client.screen.Add(GLOBL.global_hud.druggy)
 
 	if(stat != DEAD)

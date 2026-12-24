@@ -257,9 +257,6 @@
 	if(has_trait(/decl/trait/blind))
 		src.blinded = 1
 
-	if(src.druggy > 0)
-		src.druggy = 0
-
 	return TRUE
 
 

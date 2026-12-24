@@ -59,5 +59,5 @@
 				to_chat(C, SPAN_INFO("Your mind feels much more stable."))
 			else
 				to_chat(C, SPAN_WARNING("Your mind breaks apart.."))
-				C.hallucination += 200
+				C.adjust_hallucinations(200 SECONDS)
 	. = ..()

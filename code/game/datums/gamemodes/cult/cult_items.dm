@@ -25,7 +25,7 @@
 /obj/item/melee/cultblade/pickup(mob/living/user)
 	if(!iscultist(user))
 		to_chat(user, SPAN_WARNING("An overwhelming feeling of dread comes over you as you pick up the cultist's sword. It would be wise to be rid of this blade quickly."))
-		user.make_dizzy(120)
+		user.adjust_dizziness(120)
 
 /obj/item/clothing/head/culthood
 	name = "cult hood"

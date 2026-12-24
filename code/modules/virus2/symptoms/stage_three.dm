@@ -46,7 +46,7 @@
 	stage = 3
 
 /decl/virus_symptom/hallucinations/activate(mob/living/carbon/mob, multiplier)
-	mob.hallucination += 25
+	mob.adjust_hallucinations(25 SECONDS)
 
 /decl/virus_symptom/deaf
 	name = "Hard of Hearing Syndrome"
@@ -68,7 +68,7 @@
 
 /decl/virus_symptom/confusion/activate(mob/living/carbon/mob, multiplier)
 	to_chat(mob, SPAN_NOTICE("You have trouble telling right and left apart all of a sudden."))
-	mob.confused += 10
+	mob.adjust_confusion(10)
 
 /decl/virus_symptom/mutation
 	name = "DNA Degradation"

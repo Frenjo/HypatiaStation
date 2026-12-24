@@ -33,7 +33,7 @@
 			M.Stun(10)
 			M.Paralyse(4)
 		else
-			M.make_jittery(500)
+			M.adjust_jitteriness(500)
 
 	log_message("Honked from [name]. HONK!")
 	start_cooldown()

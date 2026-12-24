@@ -36,7 +36,7 @@
 	if(safety)
 		for(var/mob/living/M in hearers(9, user))
 			if(iscarbon(M))
-				M.confused += 6
+				M.adjust_confusion(6)
 			to_chat(M, "<font color='red' size='7'>HUMAN HARM</font>")
 		playsound(GET_TURF(src), 'sound/items/harm_alarm.ogg', 100, 3)
 		COOLDOWN_START(src, use_cooldown, 20 SECONDS)
@@ -46,11 +46,11 @@
 	else
 		for(var/mob/living/M in hearers(9, user))
 			if(iscarbon(M))
-				M.confused += 15
+				M.adjust_confusion(15)
 				M.Weaken(1)
 				M.adjust_stuttering(30)
 				//M.adjustEarDamage(0, 15)
-				M.make_jittery(25)
+				M.adjust_jitteriness(25)
 			to_chat(M, "<font color='red' size='7'>BZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZT</font>")
 		playsound(GET_TURF(src), 'sound/machines/warning-buzzer.ogg', 130, 3)
 		COOLDOWN_START(src, use_cooldown, 40 SECONDS)

@@ -165,7 +165,7 @@
 		move_delay = max(move_delay, world.time + 7)
 		grabbed_mobs = mob.prepare_grabbed_mobs()
 
-	if(mob.confused)
+	if(mob.is_confused())
 		step(mob, pick(GLOBL.cardinal))
 	else
 		. = ..()

@@ -14,18 +14,7 @@ Gunshots/explosions/opening doors/less rare audio (done)
 /mob/living/carbon
 	var/hal_screwyhud = 0 //1 - critical, 2 - dead, 3 - oxygen indicator, 4 - toxin indicator
 	var/hal_crit = FALSE
-	var/handling_hal = FALSE
 	var/list/decl/hallucination/active_hallucinations // The hallucinations that are currently happening.
-
-/mob/living/carbon/proc/handle_hallucinations()
-	if(handling_hal)
-		return
-	handling_hal = TRUE
-	while(hallucination > 20)
-		sleep(rand(200, 500) / (hallucination / 25))
-		var/decl/hallucination/picked = pick_hallucination()
-		picked?.affect(src)
-	handling_hal = FALSE
 
 // Picks a random hallucination based on their chances, or null if nothing should happen this time.
 /mob/living/carbon/proc/pick_hallucination()

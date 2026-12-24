@@ -31,5 +31,5 @@ Bonus
 				to_chat(M, SPAN_NOTICE("[pick("You feel dizzy.", "Your head starts spinning.")]"))
 			else
 				to_chat(M, SPAN_NOTICE("You are unable to look straight!"))
-				M.make_dizzy(5)
+				M.adjust_dizziness(5)
 	return

@@ -26,5 +26,5 @@
 // Sends them to sleep. This only wears off once they've recovered from any paralysis.
 /datum/status_effect/incapacitating/sleeping
 
-/datum/status_effect/incapacitating/sleeping/is_paused()
-	return owner.is_paralysed() || owner.stays_asleep()
+/datum/status_effect/incapacitating/sleeping/get_speed()
+	return (owner.is_paralysed() || owner.stays_asleep()) ? 0 : ..()

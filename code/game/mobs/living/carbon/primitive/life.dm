@@ -228,21 +228,6 @@
 	if(reagents && length(reagents.reagent_list))
 		reagents.metabolize(src,alien)
 
-	if (drowsyness)
-		drowsyness--
-		blur_eyes(2)
-		if (prob(5))
-			AdjustSleeping(1)
-			Paralyse(5)
-
-	if(confused)
-		confused = max(0, confused - 1)
-
-	if(resting)
-		dizziness = max(0, dizziness - 5)
-	else
-		dizziness = max(0, dizziness - 1)
-
 	return //TODO: DEFERRED
 
 /mob/living/carbon/primitive/proc/handle_regular_status_updates()
@@ -301,10 +286,6 @@
 		//Ears
 		if(!is_deaf() && ear_damage < 25)	//ear damage heals slowly under this threshold. otherwise you'll need earmuffs
 			ear_damage = max(ear_damage-0.05, 0)
-
-		//Other
-		if(druggy)
-			druggy = max(druggy-1, 0)
 	return TRUE
 
 /mob/living/carbon/primitive/proc/handle_regular_hud_updates()
@@ -332,7 +313,7 @@
 		if(has_blurry_eyes())
 			client.screen += GLOBL.global_hud.blurry
 
-		if(druggy)
+		if(is_druggy())
 			client.screen += GLOBL.global_hud.druggy
 
 	if(stat != DEAD)

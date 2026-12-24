@@ -20,6 +20,8 @@
 
 	// The flag that a mob needs to have in its status_flags to be affected, if any.
 	var/required_flag = null
+	// The type of mob that can be affected.
+	var/required_mob_type = /mob
 	// The traits that our owner has while they're affected.
 	var/list/given_traits = null
 
@@ -50,8 +52,7 @@
 	queue_for_garbage()
 
 /datum/status_effect/proc/process()
-	if(is_paused())
-		ends_at += world.time - last_processed
+	ends_at += (1 - get_speed()) * (world.time - last_processed)
 	last_processed = world.time
 
 	if(isnotnull(tick_interval) && world.time >= next_tick)
@@ -81,9 +82,9 @@
 /datum/status_effect/proc/tick()
 	return
 
-// Returns TRUE if we shouldn't be wearing off at the moment.
-/datum/status_effect/proc/is_paused()
-	return FALSE
+// Returns how fast we're wearing off at the moment, where 1 is normal and 0 is paused.
+/datum/status_effect/proc/get_speed()
+	return 1
 
 // Returns how long we have left.
 /datum/status_effect/proc/get_time_left()

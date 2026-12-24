@@ -15,7 +15,7 @@
 	color = "#60A584" // rgb: 96, 165, 132
 
 /datum/reagent/space_drugs/on_mob_life(mob/living/carbon/C)
-	C.druggy = max(C.druggy, 15)
+	C.make_druggy(15)
 	if(isturf(C.loc) && !isspace(C.loc))
 		if(C.canmove && !C.restrained())
 			if(prob(10))
@@ -33,11 +33,11 @@
 	color = "#C8A5DC" // rgb: 200, 165, 220
 
 /datum/reagent/impedrezene/on_mob_life(mob/living/carbon/C)
-	C.jitteriness = max(C.jitteriness - 5, 0)
+	C.adjust_jitteriness(-5)
 	if(prob(80))
 		C.adjustBrainLoss(1 * REM)
 	if(prob(50))
-		C.drowsyness = max(C.drowsyness, 3)
+		C.make_drowsy(3)
 	if(prob(10))
 		C.emote("drool")
 	. = ..()
@@ -54,7 +54,7 @@
 	toxpwr = 0
 
 /datum/reagent/toxin/mindbreaker/on_mob_life(mob/living/carbon/C)
-	C.hallucination += 10
+	C.adjust_hallucinations(10 SECONDS)
 	. = ..()
 
 /datum/reagent/hyperzine // Putting this here because Glu Furro told me to.

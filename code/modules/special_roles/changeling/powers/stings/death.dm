@@ -21,6 +21,6 @@
 	to_chat(victim, SPAN_DANGER("You feel a tiny prick and your chest becomes tight."))
 	victim.set_silence(10)
 	victim.Paralyse(10)
-	victim.make_jittery(1000)
+	victim.adjust_jitteriness(1000)
 	victim.reagents?.add_reagent(/datum/reagent/toxin/lexorin, 40)
 	return TRUE
