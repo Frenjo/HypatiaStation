@@ -61,8 +61,13 @@ default behaviour is:
 		now_pushing = 1
 		if(isliving(AM))
 			var/mob/living/tmob = AM
+			var/held_by_others = FALSE // We can still push around anybody who we're grabbing ourselves.
+			for(var/obj/item/grab/grab in tmob.grabbed_by)
+				if(grab.assailant != src)
+					held_by_others = TRUE
+					break
 			for(var/mob/living/M in range(tmob, 1))
-				if(length(tmob.pinned) || ((M.pulling == tmob && (tmob.restrained() && !M.restrained() && M.stat == CONSCIOUS)) || locate(/obj/item/grab, length(tmob.grabbed_by))))
+				if(length(tmob.pinned) || ((M.pulling == tmob && (tmob.restrained() && !M.restrained() && M.stat == CONSCIOUS)) || held_by_others))
 					if(!(world.time % 5))
 						to_chat(src, SPAN_WARNING("[tmob] is restrained, you cannot push past."))
 					now_pushing = 0
@@ -476,7 +481,7 @@ default behaviour is:
 								qdel(G)
 						else
 							ok = 0
-						if(locate(/obj/item/grab, length(M.grabbed_by)))
+						if(length(M.grabbed_by))
 							ok = 0
 					if(ok)
 						var/atom/movable/t = M.pulling
@@ -566,9 +571,9 @@ default behaviour is:
 			H.name = "host brain"
 			H.real_name = "host brain"
 
-			verbs -= /mob/living/carbon/proc/release_control
-			verbs -= /mob/living/carbon/proc/punish_host
-			verbs -= /mob/living/carbon/proc/spawn_larvae
+			B.host.verbs -= /mob/living/carbon/proc/release_control
+			B.host.verbs -= /mob/living/carbon/proc/punish_host
+			B.host.verbs -= /mob/living/carbon/proc/spawn_larvae
 
 			return
 

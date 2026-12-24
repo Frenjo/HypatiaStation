@@ -246,12 +246,12 @@
 		return // Grab processing has a chance of returning null.
 
 	item.reset_plane_and_layer()
-	u_equip(item)
+	var/already_dropped = u_equip(item) // Humans drop the item as a part of this.
 	update_icons()
 
 	item.forceMove(loc)
 	client?.screen.Remove(item)
-	if(isitem(item))
+	if(isitem(item) && !already_dropped)
 		var/obj/item/I = item
 		I.dropped(src) // let it know it's been dropped
 

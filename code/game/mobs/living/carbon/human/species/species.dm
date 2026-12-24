@@ -103,7 +103,7 @@
 
 	var/has_appendix = TRUE				// Whether it's born with an appendix.
 	var/has_bones = TRUE				// Whether its limbs can be fractured.
-	var/contamination_immune = FALSE	// Whether wearing or carrying plasma contaminated items is harmless.
+	var/contamination_immune = FALSE	// Whether plasma burns, and wearing or carrying plasma contaminated items, are harmless.
 	var/is_telepathic = FALSE			// Whether it hears telepathy clearly, instead of it hurting.
 	var/smashes_walls = FALSE			// Whether it can punch through walls without being a hulk.
 	var/sleeps_without_player = TRUE	// Whether it stays asleep when nobody's controlling it.

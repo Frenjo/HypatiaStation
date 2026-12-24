@@ -167,10 +167,6 @@ emp_act
 	return FALSE
 
 /mob/living/carbon/human/emp_act(severity)
-	for(var/obj/O in src)
-		if(is_own_organ(O)) // These are handled below.
-			continue
-		O.emp_act(severity)
 	for(var/obj/item/organ/external/O  in organs)
 		if(O.status & ORGAN_DESTROYED)
 			continue
@@ -179,7 +175,7 @@ emp_act
 			if(I.robotic == 0)
 				continue
 			I.emp_act(severity)
-	..()
+	..() // This handles everything that we're carrying.
 
 /mob/living/carbon/human/was_attacked(mob/living/attacker, being_cuffed = FALSE)
 	if(isliving(attacker) && attacker != src)

@@ -149,6 +149,7 @@ if(isnotnull(VAR)) \
 		var/obj/item/organ/external/affected = user.organs_by_name[target_organ_name]
 		affected.implants.Add(imp)
 		imp.part = affected
+		BITSET(user.hud_updateflag, IMPTRACK_HUD) // This updates the icons for every kind of implant.
 
 	post_equip(user)
 	user.regenerate_icons()

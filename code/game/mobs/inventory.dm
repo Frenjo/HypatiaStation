@@ -109,7 +109,7 @@
 /mob/proc/drop_from_inventory(obj/item/W)
 	if(isnotnull(W))
 		client?.screen -= W
-		u_equip(W)
+		var/already_dropped = u_equip(W) // Humans drop the item as a part of this.
 		if(!(W && W.loc))
 			return TRUE // self destroying objects (tk, grabs)
 		W.reset_plane_and_layer()
@@ -119,7 +119,8 @@
 		if(isturf(T))
 			T.Entered(W)
 
-		W.dropped(src)
+		if(!already_dropped)
+			W.dropped(src)
 		update_icons()
 		return TRUE
 	return FALSE
@@ -288,7 +289,7 @@ if(isnull(SLOT)) \
 
 	if(.)
 		W.layer_to_hud()
-		if(isnotnull(back) && W.loc != back)
+		if(slot != SLOT_ID_IN_BACKPACK)
 			W.forceMove(src)
 	else
 		if(del_on_fail)

@@ -264,7 +264,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		else
 			return L.container
 	else
-		if(isnotnull(L))
+		if(isnull(L))
 			L = new /obj/effect/list_container/mobl(null)
 			L.container.Add(src)
 			L.master = src

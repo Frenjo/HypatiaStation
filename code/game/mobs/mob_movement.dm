@@ -158,9 +158,12 @@
 	new_delay += mob.movement_delay()
 	mob.glide_size = DELAY_TO_GLIDE_SIZE(new_delay)
 
-	// Something with pulling things.
+	// Anybody that we're grabbing has to follow us.
+	var/turf/old_loc = mob.loc
+	var/list/grabbed_mobs = null
 	if(locate(/obj/item/grab, mob))
-		process_pulling(mob, direction)
+		move_delay = max(move_delay, world.time + 7)
+		grabbed_mobs = mob.prepare_grabbed_mobs()
 
 	if(mob.confused)
 		step(mob, pick(GLOBL.cardinal))
@@ -168,6 +171,9 @@
 		. = ..()
 		if(.)
 			mob.on_self_move()
+
+	if(length(grabbed_mobs))
+		mob?.move_grabbed_mobs(old_loc, grabbed_mobs)
 
 	move_delay += new_delay
 
@@ -257,43 +263,45 @@
 	return TRUE
 
 /*
- * process_pulling
- * Called by /client/Move()
+ * prepare_grabbed_mobs
+ * Called by /client/Move(), before we've moved.
+ * Returns everybody that's being grabbed by us or by somebody that we're grabbing, who are all able to move through each other for a moment.
  */
-/client/proc/process_pulling(mob/puller, direction)
-	move_delay = max(move_delay, world.time + 7)
-	var/list/L = puller.ret_grab()
-	if(!islist(L))
+/mob/proc/prepare_grabbed_mobs()
+	var/list/grabbed_mobs = ret_grab()
+	if(!islist(grabbed_mobs))
+		return null
+
+	grabbed_mobs -= src
+	if(length(grabbed_mobs) <= 1)
+		return grabbed_mobs
+
+	for(var/mob/grabbed in grabbed_mobs + src)
+		grabbed.other_mobs = 1
+		spawn(1)
+			grabbed?.other_mobs = null
+	return grabbed_mobs
+
+/*
+ * move_grabbed_mobs
+ * Called by /client/Move(), after we've moved.
+ */
+/mob/proc/move_grabbed_mobs(turf/old_loc, list/grabbed_mobs)
+	if(loc == old_loc)
 		return
 
-	if(length(L) == 2)
-		L.Remove(puller)
-		var/mob/M = L[1]
-		if(isnull(M))
-			return
+	if(length(grabbed_mobs) > 1) // Everybody moves in the same direction, so that they stay next to whoever's grabbing them.
+		var/direction = get_dir(old_loc, loc)
+		for(var/mob/grabbed in grabbed_mobs)
+			step(grabbed, direction)
+		return
 
-		if(get_dist(puller, M) <= 1 || M.loc == puller.loc)
-			var/turf/T = puller.loc
-			if(isturf(M.loc))
-				var/diag = get_dir(puller, M)
-				if((diag - 1) & diag)
-				else
-					diag = null
-				if(get_dist(puller, M) > 1 || diag)
-					step(M, get_dir(M.loc, T))
-	else
-		for(var/mob/M in L)
-			M.other_mobs = 1
-			if(puller != M)
-				M.animate_movement = SLIDE_STEPS
-		for(var/mob/M in L)
-			spawn(0)
-				step(M, direction)
-				return
-			spawn(1)
-				M.other_mobs = null
-				M.animate_movement = SLIDE_STEPS
-				return
+	var/mob/grabbed = grabbed_mobs[1]
+	if(isnull(grabbed) || !isturf(grabbed.loc) || get_dist(old_loc, grabbed) > 1)
+		return
+	var/pull_direction = get_dir(src, grabbed)
+	if(get_dist(src, grabbed) > 1 || (pull_direction & (pull_direction - 1))) // Diagonals count as being too far away.
+		step(grabbed, get_dir(grabbed.loc, old_loc))
 
 /*
  * Process_Spacemove

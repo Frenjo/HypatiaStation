@@ -74,15 +74,13 @@
 		/obj/item/flashlight
 	)
 
+	implants = list(/obj/item/implant/loyalty)
+
 /decl/hierarchy/outfit/death_commando/post_equip(mob/living/carbon/human/user)
 	. = ..()
 	var/obj/item/radio/headset/radio = locate(/obj/item/radio/headset) in user
 	if(isnotnull(radio))
 		radio.set_frequency(FREQUENCY_DEATHSQUAD)
-
-	var/obj/item/implant/loyalty/loyalty_implant = new /obj/item/implant/loyalty(src)
-	loyalty_implant.imp_in = src
-	loyalty_implant.implanted = TRUE
 
 /*
  * Death Commando Standard

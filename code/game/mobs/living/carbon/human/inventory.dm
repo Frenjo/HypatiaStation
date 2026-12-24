@@ -186,7 +186,7 @@
 	else if (W == wear_mask)
 		wear_mask = null
 		success = 1
-		if(HAS_ATOM_FLAGS(W, INV_FLAG_BLOCK_HAIR) || HAS_ATOM_FLAGS(W, INV_FLAG_BLOCK_HEAD_HAIR))
+		if(HAS_INV_FLAGS(W, INV_FLAG_BLOCK_HAIR) || HAS_INV_FLAGS(W, INV_FLAG_BLOCK_HEAD_HAIR))
 			update_hair()	//rebuild hair
 			update_inv_ears()
 		if(internal)
@@ -267,7 +267,7 @@
 			update_inv_back(redraw_mob)
 		if(SLOT_ID_WEAR_MASK)
 			src.wear_mask = W
-			if(HAS_ATOM_FLAGS(wear_mask, INV_FLAG_BLOCK_HAIR) || HAS_ATOM_FLAGS(wear_mask, INV_FLAG_BLOCK_HEAD_HAIR))
+			if(HAS_INV_FLAGS(wear_mask, INV_FLAG_BLOCK_HAIR) || HAS_INV_FLAGS(wear_mask, INV_FLAG_BLOCK_HEAD_HAIR))
 				update_hair(redraw_mob)	//rebuild hair
 				update_inv_ears(0)
 			W.equipped(src, slot)
@@ -323,7 +323,7 @@
 			update_inv_gloves(redraw_mob)
 		if(SLOT_ID_HEAD)
 			src.head = W
-			if(HAS_ATOM_FLAGS(head, INV_FLAG_BLOCK_HAIR) || HAS_ATOM_FLAGS(head, INV_FLAG_BLOCK_HEAD_HAIR) || HAS_INV_FLAGS(head, INV_FLAG_HIDE_MASK))
+			if(HAS_INV_FLAGS(head, INV_FLAG_BLOCK_HAIR) || HAS_INV_FLAGS(head, INV_FLAG_BLOCK_HEAD_HAIR) || HAS_INV_FLAGS(head, INV_FLAG_HIDE_MASK))
 				update_hair(redraw_mob)	//rebuild hair
 				update_inv_ears(0)
 				update_inv_wear_mask(0)
@@ -658,14 +658,16 @@ It can still be worn/put on as normal.
 			if (target.shoes && target.shoes.can_remove)
 				strip_item = target.shoes
 		if("l_hand")
-			if (istype(target, /obj/item/clothing/suit/straight_jacket))
+			if(istype(target.wear_suit, /obj/item/clothing/suit/straight_jacket))
 				qdel(src)
+				return
 			slot_to_process = SLOT_ID_L_HAND
 			if (target.l_hand)
 				strip_item = target.l_hand
 		if("r_hand")
-			if (istype(target, /obj/item/clothing/suit/straight_jacket))
+			if(istype(target.wear_suit, /obj/item/clothing/suit/straight_jacket))
 				qdel(src)
+				return
 			slot_to_process = SLOT_ID_R_HAND
 			if (target.r_hand)
 				strip_item = target.r_hand

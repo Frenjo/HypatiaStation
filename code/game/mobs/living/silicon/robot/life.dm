@@ -121,9 +121,7 @@
 	else
 		radio.on = 1
 
-	if(is_component_functioning(ROBOT_SLOT_CAMERA))
-		blinded = 0
-	else
+	if(!is_component_functioning(ROBOT_SLOT_CAMERA))
 		blinded = 1
 
 	if(!is_component_functioning(ROBOT_SLOT_ACTUATOR))

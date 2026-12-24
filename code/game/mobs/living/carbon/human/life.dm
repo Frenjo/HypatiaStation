@@ -66,7 +66,7 @@
 	. = ..()
 
 	if(life_tick % 30 == 15)
-		hud_updateflag = 1022
+		hud_updateflag = HUD_UPDATE_ALL
 
 	voice = GetVoice()
 
@@ -214,6 +214,9 @@
 	//Stuff like the xenomorph's plasma regen happens here.
 	species.handle_environment_special(src)
 
+	// This has to come first as everything below is skipped in normal air, which can still have plasma in it.
+	handle_contaminants(environment)
+
 	//Moved pressure calculations here for use in skip-processing check.
 	var/pressure = environment.return_pressure()
 	var/adjusted_pressure = calculate_affecting_pressure(pressure) //Returns how much pressure actually affects the mob.
@@ -231,6 +234,7 @@
 			loc_temp = environment.temperature
 
 		if(adjusted_pressure < species.warning_high_pressure && adjusted_pressure > species.warning_low_pressure && abs(loc_temp - bodytemperature) < 20 && bodytemperature < species.heat_level_1 && bodytemperature > species.cold_level_1)
+			pressure_alert = 0
 			return // Temperatures are within normal ranges, fuck all this processing. ~Ccomp
 
 		//Body temperature adjusts depending on surrounding atmosphere based on your thermal protection
@@ -272,19 +276,19 @@
 		take_overall_damage(burn = burn_damage, used_weapon = "High Body Temperature")
 		fire_alert = max(fire_alert, 2)
 
-	else if(bodytemperature < BODYTEMP_COLD_DAMAGE_LIMIT)
+	else if(bodytemperature < species.cold_level_1)
 		fire_alert = max(fire_alert, 1)
 		if(has_trait(/decl/trait/godmode))
 			return TRUE	//godmode
 
 		if(!istype(loc, /obj/machinery/atmospherics/unary/cryo_cell))
 			var/burn_damage = 0
-			if(bodytemperature < species.cold_level_2)
-				burn_damage = COLD_DAMAGE_LEVEL_1
-			else if(bodytemperature < species.cold_level_3)
+			if(bodytemperature < species.cold_level_3)
+				burn_damage = COLD_DAMAGE_LEVEL_3
+			else if(bodytemperature < species.cold_level_2)
 				burn_damage = COLD_DAMAGE_LEVEL_2
 			else
-				burn_damage = COLD_DAMAGE_LEVEL_3
+				burn_damage = COLD_DAMAGE_LEVEL_1
 			take_overall_damage(burn = burn_damage, used_weapon = "Low Body Temperature")
 			fire_alert = max(fire_alert, 1)
 
@@ -301,21 +305,23 @@
 		pressure_alert = 1
 	else if(adjusted_pressure >= species.warning_low_pressure)
 		pressure_alert = 0
-	else if(adjusted_pressure >= species.hazard_low_pressure)
+	else if(adjusted_pressure >= species.hazard_low_pressure || (MUTATION_COLD_RESISTANCE in mutations))
 		pressure_alert = -1
-
-		if(!(MUTATION_COLD_RESISTANCE in mutations))
+	else
+		pressure_alert = -2
+		if(stat != DEAD) // Otherwise bodies left in space would keep on getting worse.
 			take_overall_damage(brute = LOW_PRESSURE_DAMAGE, used_weapon = "Low Pressure")
-			pressure_alert = -2
-		else
-			pressure_alert = -1
+
+// Handles gases which contaminate our clothes and burn us, such as plasma.
+/mob/living/carbon/human/proc/handle_contaminants(datum/gas_mixture/environment)
+	if(has_trait(/decl/trait/godmode))
+		return
 
 	var/decl/xgm_gas_data/gas_data = GET_DECL_INSTANCE(/decl/xgm_gas_data)
 	for(var/gas_path, gas_moles in environment.gas)
 		if(gas_data.flags[gas_path] & XGM_GAS_CONTAMINANT && gas_moles > gas_data.overlay_limit[gas_path] + 1)
 			pl_effects()
-			break
-	return
+			return
 
 /mob/living/carbon/human/calculate_affecting_pressure(pressure)
 	..()
@@ -703,7 +709,7 @@
 				damage = COLD_GAS_DAMAGE_LEVEL_2
 			else
 				damage = COLD_GAS_DAMAGE_LEVEL_1
-			apply_damage(damage, BURN, "Head", used_weapon = "Excessive Cold")
+			apply_damage(damage, BURN, "head", used_weapon = "Excessive Cold")
 			fire_alert = max(fire_alert, 1)
 		else if(breath.temperature > species.heat_level_1)
 			if(prob(20))
@@ -1586,6 +1592,7 @@
 		var/image/holder4 = hud_list[IMPCHEM_HUD]
 
 		holder1.icon_state = "hudblank"
+		holder2.icon_state = "hudblank"
 		holder3.icon_state = "hudblank"
 		holder4.icon_state = "hudblank"
 

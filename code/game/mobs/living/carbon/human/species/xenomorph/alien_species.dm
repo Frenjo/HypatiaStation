@@ -75,9 +75,7 @@
 
 	if(locate(/obj/effect/alien/weeds) in H.loc)
 		if(H.health >= H.maxHealth - H.getCloneLoss())
-			var/obj/item/organ/internal/xenos/plasmavessel/P = H.internal_organs_by_name["plasma vessel"]
-			P.stored_plasma += weeds_plasma_rate
-			P.stored_plasma = min(max(P.stored_plasma, 0), P.max_plasma)
+			H.gain_plasma(weeds_plasma_rate)
 		else
 			H.adjustBruteLoss(-weeds_heal_rate)
 			H.adjustFireLoss(-weeds_heal_rate)

@@ -86,6 +86,9 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 	//Anything else requires them to not be dead.
 	if(stat == DEAD)
 		return
+	// It doesn't hurt anybody who's immune to it, such as Plasmalins, who breathe it.
+	if(species.contamination_immune)
+		return
 
 	//Burn skin if exposed.
 	if(global.vsc.plc.SKIN_BURNS)
