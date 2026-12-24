@@ -199,25 +199,13 @@
 	)
 
 /decl/surgery_step/head/attach/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] attaches [target]'s head to the body."),
 		SPAN_INFO_B("You attach [target]'s head to the body.")
 	)
-	affected.status = 0
-	affected.amputated = 0
-	affected.destspawn = 0
-	target.update_body()
-	target.updatehealth()
-	target.UpdateDamageIcon()
-	var/obj/item/organ/external/head/B = tool
-	if(B.brainmob.mind)
-		B.brainmob.mind.transfer_to(target)
-	target.brain_op_stage = B.brain_op_stage
-	if(isnotnull(B.brain))
-		B.brain.insert_into(target)
-		B.brain = null
-	qdel(B)
+	var/obj/item/organ/external/head/head = tool
+	user.drop_from_inventory(head)
+	head.insert_into(target)
 
 /decl/surgery_step/head/attach/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)

@@ -67,6 +67,24 @@
 
 	bleed_timer += damage
 
+// Returns a new wound that's exactly the same as us.
+/datum/wound/proc/get_copy()
+	RETURN_TYPE(/datum/wound)
+
+	var/datum/wound/copy = new type(damage)
+	copy.current_stage = current_stage
+	copy.desc = desc
+	copy.bleed_timer = bleed_timer
+	copy.min_damage = min_damage
+	copy.bandaged = bandaged
+	copy.clamped = clamped
+	copy.salved = salved
+	copy.disinfected = disinfected
+	copy.created = created
+	copy.amount = amount
+	copy.germ_level = germ_level
+	return copy
+
 // returns TRUE if there's a next stage, FALSE otherwise
 /datum/wound/proc/init_stage(initial_damage)
 	current_stage = length(stages)

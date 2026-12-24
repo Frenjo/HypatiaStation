@@ -38,6 +38,7 @@
 	var/stage = 0
 	var/cavity = 0
 	var/sabotaged = 0 //If a prosthetic limb is emagged, it will detonate when it fails.
+	var/robot_part_type = null // The typepath of the robot part that falls off instead of us if we're robotic, if there is one.
 
 	var/list/datum/autopsy_data/autopsy_data = list()
 	var/list/trace_chemicals = list() // traces of chemicals in the organ,
@@ -89,6 +90,23 @@
 		owner.organs_by_name -= organ_tag
 	return ..()
 
+// Swaps us with another limb of the same kind, which takes our place on our owner.
+// This doesn't move us anywhere, so we should be moved or deleted afterwards.
+/obj/item/organ/external/proc/replace_with(obj/item/organ/external/new_limb)
+	var/mob/living/carbon/human/H = owner
+	var/position = H.organs.Find(src)
+	var/list/obj/item/organ/external/attached_limbs = children?.Copy()
+	remove()
+
+	new_limb.forceMove(H)
+	new_limb.attach(H)
+	H.organs.Remove(new_limb)
+	H.organs.Insert(position, new_limb)
+	H.bad_external_organs |= new_limb
+	for_no_type_check(var/obj/item/organ/external/limb, attached_limbs)
+		limb.parent = new_limb
+		LAZYADD(new_limb.children, limb)
+
 // Moves any implants, shrapnel and hidden items over to the limb that's replacing us.
 /obj/item/organ/external/proc/move_items_to(obj/item/organ/external/new_limb)
 	for(var/obj/item/implant/implant in implants)
@@ -103,7 +121,7 @@
 ****************************************************/
 
 /obj/item/organ/external/emp_act(severity)
-	if(!(status & ORGAN_ROBOT))	//meatbags do not care about EMP
+	if(isnull(owner) || !(status & ORGAN_ROBOT))	//meatbags do not care about EMP
 		return
 	var/probability = 30
 	var/damage = 15
@@ -119,9 +137,9 @@
 	if((brute <= 0) && (burn <= 0))
 		return 0
 
-	if(status & ORGAN_DESTROYED)
+	if(isnull(owner) || status & ORGAN_DESTROYED)
 		return 0
-	if(owner?.limbs_modify_damage())
+	if(owner.limbs_modify_damage())
 		brute *= owner.species.brute_mod || 1
 		burn *= owner.species.burn_mod || 1
 	else if(status & ORGAN_ROBOT)
@@ -182,7 +200,10 @@
 		//If there are still hurties to dispense
 		if(burn || brute)
 			if(status & ORGAN_ROBOT)
+				update_damages()
 				droplimb(1) //Robot limbs just kinda fail at full damage.
+				if(isnull(owner)) // We've come off.
+					return TRUE
 			else
 				//List organs we can pass it to
 				var/list/obj/item/organ/external/possible_points = list()
@@ -588,114 +609,90 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		O.setAmputatedTree()
 
 //Handles dismemberment
+// We come off ourselves, leaving a stand-in behind to mark where we were. Robotic limbs leave a robot part and stay behind as the stand-in instead.
 /obj/item/organ/external/proc/droplimb(override = 0, no_explode = 0)
-	if(destspawn)
+	if(destspawn || isnull(owner))
 		return
 	if(override)
 		status |= ORGAN_DESTROYED
-	if(status & ORGAN_DESTROYED)
-		if(body_part == UPPER_TORSO)
-			return
+	if(!(status & ORGAN_DESTROYED) || body_part == UPPER_TORSO)
+		return
 
-		src.status &= ~ORGAN_BROKEN
-		src.status &= ~ORGAN_BLEEDING
-		src.status &= ~ORGAN_SPLINTED
+	var/mob/living/carbon/human/H = owner
+	status &= ~(ORGAN_BLEEDING | ORGAN_SPLINTED)
+
+	// If any limbs are attached to this, they come off as well.
+	for_no_type_check(var/obj/item/organ/external/child, children?.Copy())
+		child.droplimb(1)
+
+	var/obj/item/dropped = null	//Dropped limb object
+	if(body_part == LOWER_TORSO)
+		status &= ~ORGAN_BROKEN
+		destspawn = 1
+		to_chat(H, SPAN_WARNING("You are now sterile."))
+	else if((status & ORGAN_ROBOT) && body_part != HEAD)
+		status &= ~ORGAN_BROKEN
+		destspawn = 1
 		for(var/implant in implants)
 			qdel(implant)
+		if(isnotnull(robot_part_type))
+			dropped = new robot_part_type(H.loc)
+	else
+		come_off()
+		dropped = src
 
-		// If any organs are attached to this, destroy them
-		for(var/obj/item/organ/external/O in owner.organs)
-			if(O.parent == src)
-				O.droplimb(1)
+	switch(body_part)
+		if(HEAD)
+			H.u_equip(H.glasses)
+			H.u_equip(H.head)
+			H.u_equip(H.l_ear)
+			H.u_equip(H.r_ear)
+			H.u_equip(H.wear_mask)
+		if(HAND_RIGHT, HAND_LEFT)
+			H.u_equip(H.gloves)
+		if(FOOT_RIGHT, FOOT_LEFT)
+			H.u_equip(H.shoes)
+	if(isnull(dropped))
+		return
 
-		var/obj/organ	//Dropped limb object
-		switch(body_part)
-			if(LOWER_TORSO)
-				to_chat(owner, SPAN_WARNING("You are now sterile."))
-			if(HEAD)
-				organ = new /obj/item/organ/external/head(owner.loc, owner)
-				owner.u_equip(owner.glasses)
-				owner.u_equip(owner.head)
-				owner.u_equip(owner.l_ear)
-				owner.u_equip(owner.r_ear)
-				owner.u_equip(owner.wear_mask)
-			if(ARM_RIGHT)
-				if(status & ORGAN_ROBOT)
-					organ = new /obj/item/robot_part/r_arm(owner.loc)
-				else
-					organ = new /obj/item/organ/external/r_arm(owner.loc, owner)
-			if(ARM_LEFT)
-				if(status & ORGAN_ROBOT)
-					organ = new /obj/item/robot_part/l_arm(owner.loc)
-				else
-					organ = new /obj/item/organ/external/l_arm(owner.loc, owner)
-			if(LEG_RIGHT)
-				if(status & ORGAN_ROBOT)
-					organ = new /obj/item/robot_part/r_leg(owner.loc)
-				else
-					organ = new /obj/item/organ/external/r_leg(owner.loc, owner)
-			if(LEG_LEFT)
-				if(status & ORGAN_ROBOT)
-					organ = new /obj/item/robot_part/l_leg(owner.loc)
-				else
-					organ = new /obj/item/organ/external/l_leg(owner.loc, owner)
-			if(HAND_RIGHT)
-				if(!(status & ORGAN_ROBOT))
-					organ = new /obj/item/organ/external/r_hand(owner.loc, owner)
-				owner.u_equip(owner.gloves)
-			if(HAND_LEFT)
-				if(!(status & ORGAN_ROBOT))
-					organ = new /obj/item/organ/external/l_hand(owner.loc, owner)
-				owner.u_equip(owner.gloves)
-			if(FOOT_RIGHT)
-				if(!(status & ORGAN_ROBOT))
-					organ = new /obj/item/organ/external/r_foot/(owner.loc, owner)
-				owner.u_equip(owner.shoes)
-			if(FOOT_LEFT)
-				if(!(status & ORGAN_ROBOT))
-					organ = new /obj/item/organ/external/l_foot(owner.loc, owner)
-				owner.u_equip(owner.shoes)
-		if(organ)
-			destspawn = 1
-			//Robotic limbs explode if sabotaged.
-			if(status & ORGAN_ROBOT && !no_explode && sabotaged)
-				owner.visible_message(SPAN_WARNING("\The [owner]'s [display_name] explodes violently!"),\
-				SPAN_DANGER("Your [display_name] explodes!"),\
-				"You hear an explosion followed by a scream!")
-				explosion(GET_TURF(owner), -1, -1, 2, 3)
-				make_sparks(5, FALSE, owner, owner)
+	//Robotic limbs explode if sabotaged.
+	if(status & ORGAN_ROBOT && !no_explode && sabotaged)
+		H.visible_message(SPAN_WARNING("\The [H]'s [display_name] explodes violently!"),\
+		SPAN_DANGER("Your [display_name] explodes!"),\
+		"You hear an explosion followed by a scream!")
+		explosion(GET_TURF(H), -1, -1, 2, 3)
+		make_sparks(5, FALSE, H, H)
 
-			owner.visible_message(SPAN_WARNING("[owner.name]'s [display_name] flies off in an arc."),\
-			"<span class='moderate'><b>Your [display_name] goes flying off!</b></span>",\
-			"You hear a terrible sound of ripping tendons and flesh.")
+	H.visible_message(SPAN_WARNING("[H.name]'s [display_name] flies off in an arc."),\
+	"<span class='moderate'><b>Your [display_name] goes flying off!</b></span>",\
+	"You hear a terrible sound of ripping tendons and flesh.")
 
-			//Throw organs around
-			var/lol = pick(GLOBL.cardinal)
-			step(organ, lol)
+	//Throw organs around
+	step(dropped, pick(GLOBL.cardinal))
 
-			owner.update_body(1)
+	H.update_body(1)
 
-			// OK so maybe your limb just flew off, but if it was attached to a pair of cuffs then hooray! Freedom!
-			release_restraints()
+	// OK so maybe your limb just flew off, but if it was attached to a pair of cuffs then hooray! Freedom!
+	release_restraints(H)
 
 /****************************************************
 			   HELPERS
 ****************************************************/
 
-/obj/item/organ/external/proc/release_restraints()
-	if(owner.handcuffed && (body_part in list(ARM_LEFT, ARM_RIGHT, HAND_LEFT, HAND_RIGHT)))
-		owner.visible_message(\
-			"\The [owner.handcuffed.name] falls off of [owner.name].",\
-			"\The [owner.handcuffed.name] falls off you.")
+/obj/item/organ/external/proc/release_restraints(mob/living/carbon/human/H)
+	if(H.handcuffed && (body_part in list(ARM_LEFT, ARM_RIGHT, HAND_LEFT, HAND_RIGHT)))
+		H.visible_message(\
+			"\The [H.handcuffed.name] falls off of [H.name].",\
+			"\The [H.handcuffed.name] falls off you.")
 
-		owner.drop_from_inventory(owner.handcuffed)
+		H.drop_from_inventory(H.handcuffed)
 
-	if(owner.legcuffed && (body_part in list(FOOT_LEFT, FOOT_RIGHT, LEG_LEFT, LEG_RIGHT)))
-		owner.visible_message(\
-			"\The [owner.legcuffed.name] falls off of [owner.name].",\
-			"\The [owner.legcuffed.name] falls off you.")
+	if(H.legcuffed && (body_part in list(FOOT_LEFT, FOOT_RIGHT, LEG_LEFT, LEG_RIGHT)))
+		H.visible_message(\
+			"\The [H.legcuffed.name] falls off of [H.name].",\
+			"\The [H.legcuffed.name] falls off you.")
 
-		owner.drop_from_inventory(owner.legcuffed)
+		H.drop_from_inventory(H.legcuffed)
 
 /obj/item/organ/external/proc/bandage()
 	var/rval = 0
@@ -743,7 +740,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 	// Fractures have a chance of getting you out of restraints
 	if(prob(25))
-		release_restraints()
+		release_restraints(owner)
 
 /obj/item/organ/external/proc/robotize()
 	src.status &= ~ORGAN_BROKEN
@@ -843,6 +840,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	name = "left arm"
 	icon_state = "l_arm"
 	organ_tag = "l_arm"
+	robot_part_type = /obj/item/robot_part/l_arm
 	parent_organ = "chest"
 	display_name = "left arm"
 	icon_name = "l_arm"
@@ -852,13 +850,14 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 /obj/item/organ/external/l_arm/process()
 	..()
-	process_grasp(owner.l_hand, "left hand")
+	process_grasp(owner?.l_hand, "left hand")
 
 
 /obj/item/organ/external/l_leg
 	name = "left leg"
 	icon_state = "l_leg"
 	organ_tag = "l_leg"
+	robot_part_type = /obj/item/robot_part/l_leg
 	parent_organ = "groin"
 	display_name = "left leg"
 	icon_name = "l_leg"
@@ -872,6 +871,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	name = "right arm"
 	icon_state = "r_arm"
 	organ_tag = "r_arm"
+	robot_part_type = /obj/item/robot_part/r_arm
 	parent_organ = "chest"
 	display_name = "right arm"
 	icon_name = "r_arm"
@@ -881,13 +881,14 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 /obj/item/organ/external/r_arm/process()
 	..()
-	process_grasp(owner.r_hand, "right hand")
+	process_grasp(owner?.r_hand, "right hand")
 
 
 /obj/item/organ/external/r_leg
 	name = "right leg"
 	icon_state = "r_leg"
 	organ_tag = "r_leg"
+	robot_part_type = /obj/item/robot_part/r_leg
 	parent_organ = "groin"
 	display_name = "right leg"
 	icon_name = "r_leg"
@@ -936,7 +937,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 /obj/item/organ/external/r_hand/process()
 	..()
-	process_grasp(owner.r_hand, "right hand")
+	process_grasp(owner?.r_hand, "right hand")
 
 
 /obj/item/organ/external/l_hand
@@ -952,7 +953,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 /obj/item/organ/external/l_hand/process()
 	..()
-	process_grasp(owner.l_hand, "left hand")
+	process_grasp(owner?.l_hand, "left hand")
 
 
 /obj/item/organ/external/head
@@ -985,7 +986,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 /obj/item/organ/external/head/take_damage(brute, burn, sharp, edge, used_weapon = null, list/forbidden_limbs = list())
 	. = ..(brute, burn, sharp, edge, used_weapon, forbidden_limbs)
-	if(!disfigured)
+	if(!disfigured && isnotnull(owner))
 		if(brute_dam > 40)
 			if(prob(50))
 				disfigure("brute")
@@ -993,7 +994,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			disfigure("burn")
 
 /obj/item/organ/external/head/proc/disfigure(type = "brute")
-	if(disfigured)
+	if(disfigured || isnull(owner))
 		return
 	if(type == "brute")
 		owner.visible_message(SPAN_WARNING("You hear a sickening cracking sound coming from \the [owner]'s face."),	\
@@ -1008,6 +1009,96 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 /****************************************************
 			   SEVERED LIMBS
 ****************************************************/
+
+// Takes us off of our owner along with everything that's inside of us, and leaves a stand-in for the missing limb behind.
+/obj/item/organ/external/proc/come_off()
+	var/mob/living/carbon/human/H = owner
+	for(var/mob/living/simple/borer/worm in implants?.Copy()) // These would rather stay with the rest of the body.
+		if(worm.controlling)
+			H.release_control()
+		worm.detatch()
+
+	var/obj/item/organ/external/stand_in = create_stand_in()
+	on_severed(H)
+
+	var/list/obj/item/organ/internal/loose_organs = internal_organs?.Copy()
+	for_no_type_check(var/obj/item/organ/internal/organ, loose_organs)
+		organ.remove()
+		organ.forceMove(src)
+	internal_organs = loose_organs
+
+	for(var/obj/item/item in implants)
+		H.unpin(item)
+		item.forceMove(src)
+		if(istype(item, /obj/item/implant))
+			var/obj/item/implant/implant = item
+			implant.imp_in = null
+			implant.implanted = FALSE
+	hidden?.forceMove(src)
+	BITSET(H.hud_updateflag, IMPSHIELD_HUD)
+	BITSET(H.hud_updateflag, IMPLOYAL_HUD)
+
+	replace_with(stand_in)
+	status &= ~ORGAN_DESTROYED
+	forceMove(H.loc)
+
+// Returns a new limb that's marked as destroyed, for keeping track of where we used to be.
+// It has the same injuries as us, as whoever we've come off of is still hurt by them.
+/obj/item/organ/external/proc/create_stand_in()
+	RETURN_TYPE(/obj/item/organ/external)
+
+	var/obj/item/organ/external/stand_in = new type(null)
+	stand_in.status = (status | ORGAN_DESTROYED) & ~ORGAN_BROKEN
+	stand_in.destspawn = 1
+	stand_in.amputated = amputated
+	stand_in.open = open
+	stand_in.stage = stage
+	stand_in.cavity = cavity
+	stand_in.damage_state = damage_state
+	stand_in.brute_dam = brute_dam
+	stand_in.burn_dam = burn_dam
+	stand_in.last_dam = last_dam
+	stand_in.perma_injury = perma_injury
+	stand_in.number_wounds = number_wounds
+	stand_in.germ_level = germ_level
+	stand_in.autopsy_data = autopsy_data.Copy()
+	stand_in.trace_chemicals = trace_chemicals.Copy()
+	for_no_type_check(var/datum/wound/wound, wounds)
+		stand_in.wounds += wound.get_copy()
+	return stand_in
+
+// Puts us back on to somebody in place of the limb that they're missing, along with everything that's inside of us.
+/obj/item/organ/external/proc/insert_into(mob/living/carbon/human/H)
+	name = initial(name)
+	icon = initial(icon)
+	icon_state = initial(icon_state)
+	transform = null
+	cut_overlays()
+
+	var/obj/item/organ/external/old_limb = H.organs_by_name[organ_tag]
+	old_limb.replace_with(src)
+	qdel(old_limb)
+
+	var/list/obj/item/organ/internal/loose_organs = internal_organs
+	internal_organs = null
+	for_no_type_check(var/obj/item/organ/internal/organ, loose_organs)
+		organ.insert_into(H)
+	for(var/obj/item/item in implants)
+		if(istype(item, /obj/item/implant))
+			var/obj/item/implant/implant = item
+			implant.imp_in = H
+			implant.implanted = TRUE
+		else
+			H.embedded_flag = 1
+			H.verbs |= /mob/proc/yank_out_object
+		item.forceMove(H)
+	hidden?.forceMove(H)
+	BITSET(H.hud_updateflag, IMPSHIELD_HUD)
+	BITSET(H.hud_updateflag, IMPLOYAL_HUD)
+
+	H.update_body()
+	H.updatehealth()
+	H.UpdateDamageIcon()
 
 // Called when we've just come off of somebody, to make us look like we belong to them.
 /obj/item/organ/external/proc/on_severed(mob/living/carbon/human/H)
@@ -1091,6 +1182,14 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 	brain_op_stage = H.brain_op_stage // Any surgery carries on from where it was left.
 	brain = H.take_brain(src)
+
+/obj/item/organ/external/head/insert_into(mob/living/carbon/human/H)
+	. = ..()
+	brainmob?.mind?.transfer_to(H)
+	QDEL_NULL(brainmob)
+	H.brain_op_stage = brain_op_stage
+	brain?.insert_into(H)
+	brain = null
 
 /obj/item/organ/external/head/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/scalpel))

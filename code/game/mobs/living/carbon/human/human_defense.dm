@@ -83,7 +83,7 @@ emp_act
 		var/obj/item/shard/shrapnel/SP = new()
 		(SP.name) = "[P.name] shrapnel"
 		(SP.desc) = "[SP.desc] It looks like it was fired from [P.shot_from]."
-		(SP.loc) = organ
+		SP.forceMove(src)
 		organ.implants += SP
 		visible_message(SPAN_DANGER("The projectile sticks in the wound!"))
 		embedded_flag = 1

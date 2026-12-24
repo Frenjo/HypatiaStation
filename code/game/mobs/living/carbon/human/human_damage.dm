@@ -360,7 +360,7 @@ This function restores all organs.
 
 // Gets the provided weapon stuck in one of our limbs, taking it from whoever is holding it.
 /mob/living/carbon/human/proc/embed_weapon(obj/item/weapon, obj/item/organ/external/limb)
-	if(limb.status & ORGAN_DESTROYED) // It's just been cut off.
+	if(limb.owner != src || limb.status & ORGAN_DESTROYED) // It's just been cut off.
 		return
 	if(ismob(weapon.loc))
 		var/mob/holder = weapon.loc
