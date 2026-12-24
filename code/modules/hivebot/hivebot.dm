@@ -97,6 +97,10 @@
 /mob/living/silicon/robot/hivebot/play_startup_sound()
 	playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
 
+// About one in every 200 of us is numbered after the year that Mport made the first ones.
+/mob/living/silicon/robot/hivebot/get_new_ident()
+	return prob(0.5) ? 2010 : ..()
+
 /mob/living/silicon/robot/hivebot/updatename()
 	real_name = has_ai_inside() ? "[shell_controller.real_name] HIVEBot-[ident]" : (custom_name || "HIVEBot-[ident]")
 	name = real_name

@@ -148,6 +148,11 @@
 			add_fingerprint(user)
 		return TRUE
 
+	if(ismultitool(tool)) // This doesn't do anything else, it's just a reference to Mport, who created hivebots.
+		to_chat(user, SPAN_INFO("You plug \the [tool] into \the [src]'s socket. It reads \"M-PORT: [stat == DEAD ? "no response" : "connected. Last operator: not found"].\""))
+		add_fingerprint(user)
+		return TRUE
+
 	return ..()
 
 /mob/living/silicon/hivebot_mainframe/get_examine_header(mob/user)
@@ -157,7 +162,7 @@
 	if(desc)
 		. += SPAN_INFO(desc)
 
-/mob/living/silicon/hivebot_mainframe/get_examine_text()
+/mob/living/silicon/hivebot_mainframe/get_examine_text(mob/user)
 	. = ..()
 	if(getBruteLoss())
 		if(getBruteLoss() < maxHealth / 2)
@@ -178,5 +183,8 @@
 		. += SPAN_WARNING("It doesn't seem to be responding.")
 	else if(isnotnull(deployed_shell))
 		. += SPAN_INFO("It appears to be controlling a hivebot.")
+
+	if(in_range(src, user))
+		. += SPAN_INFO("There's an old socket near the base, labelled \"M-PORT\". It looks like it could fit a multitool's cable.")
 
 	. += SPAN_INFO_B("*---------*")
