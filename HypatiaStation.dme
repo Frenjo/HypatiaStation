@@ -526,6 +526,7 @@
 #include "code\game\decls\disposal_fittings.dm"
 #include "code\game\decls\gases.dm"
 #include "code\game\decls\hallucination.dm"
+#include "code\game\decls\inventory_slot.dm"
 #include "code\game\decls\move_intent.dm"
 #include "code\game\decls\music_track.dm"
 #include "code\game\decls\pipe_fittings.dm"

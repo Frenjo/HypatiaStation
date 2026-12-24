@@ -15,7 +15,6 @@
 	mob_swap_flags = MONKEY|SLIME|SIMPLE_ANIMAL
 	mob_push_flags = MONKEY|SLIME|SIMPLE_ANIMAL|ALIEN
 
-	var/obj/item/clothing/head/head = null	// The hat that it's wearing.
 	var/obj/item/card/id/id_store = null	// Fix for station bounced radios -- Skie
 	var/greaterform								// The species that this turns into when humanised.
 	var/original_name = null					// The name of the person that this used to be, or null if it's never been one.

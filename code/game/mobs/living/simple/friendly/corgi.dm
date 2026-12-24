@@ -22,6 +22,11 @@
 	var/obj/item/inventory_back
 	var/facehugger
 
+// Facehuggers can still get onto our face.
+/mob/living/simple/corgi/get_inventory_slots()
+	var/static/list/slots = list(SLOT_ID_WEAR_MASK)
+	return slots
+
 /*
 /mob/living/simple/corgi/Life()
 	..()

@@ -49,7 +49,6 @@
 	 * Hands, backpack and mask are defined by /mob.
 	 */
 	// Head
-	var/obj/item/clothing/head/head = null
 	var/obj/item/clothing/glasses/glasses = null
 	var/obj/item/clothing/ears/l_ear = null
 	var/obj/item/clothing/ears/r_ear = null

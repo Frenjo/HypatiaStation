@@ -11,16 +11,11 @@
 	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
 	onclose(user, "mob[name]")
 
-/mob/living/carbon/primitive/get_item_by_slot(slot)
-	return slot == SLOT_ID_HEAD ? head : ..()
-
 // Primitives don't have a face that would fit a mask or any hands, so they hold things in their mouth instead.
 // It uses the right hand's slot, which means that everything else can still treat it as their active hand.
-/mob/living/carbon/primitive/can_use_slot(slot)
-	switch(slot)
-		if(SLOT_ID_HEAD, SLOT_ID_BACK, SLOT_ID_R_HAND, SLOT_ID_IN_BACKPACK)
-			return TRUE
-	return FALSE
+/mob/living/carbon/primitive/get_inventory_slots()
+	var/static/list/slots = list(SLOT_ID_BACK, SLOT_ID_HEAD, SLOT_ID_R_HAND, SLOT_ID_IN_BACKPACK)
+	return slots
 
 /mob/living/carbon/primitive/u_equip(obj/item/W)
 	if(W == head)
@@ -233,36 +228,7 @@
 	qdel(src)
 	return
 
-
-
-//This is an UNSAFE proc. Use mob_can_equip() before calling this one! Or rather use equip_to_slot_if_possible() or advanced_equip_to_slot_if_possible()
-//set redraw_mob to 0 if you don't wish the hud to be updated - if you're doing it manually in your own proc.
 /mob/living/carbon/primitive/equip_to_slot(obj/item/W, slot, redraw_mob = 1)
-	if(!slot) return
-	if(!istype(W)) return
-
-	if(W == get_active_hand())
-		u_equip(W)
-
-	switch(slot)
-		if(SLOT_ID_BACK)
-			src.back = W
-			W.equipped(src, slot)
-			update_inv_back(redraw_mob)
-		if(SLOT_ID_HEAD)
-			src.head = W
-			W.equipped(src, slot)
-			update_inv_head(redraw_mob)
-		if(SLOT_ID_R_HAND)
-			src.r_hand = W
-			W.equipped(src, slot)
-			update_inv_r_hand(redraw_mob)
-			swallow_held_item()
-		if(SLOT_ID_IN_BACKPACK)
-			W.forceMove(back)
-			W.layer_to_hud()
-		else
-			to_chat(usr, SPAN_WARNING("You are trying to equip this item to an unsupported inventory slot. How the heck did you manage that? Stop it..."))
-			return
-
-	return
+	. = ..()
+	if(. && slot == SLOT_ID_R_HAND)
+		swallow_held_item()

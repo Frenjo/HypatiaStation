@@ -298,186 +298,19 @@
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to TRUE if you wish it to not give you outputs.
 /obj/item/proc/mob_can_equip(mob/M, slot, disable_warning = FALSE)
-	if(!slot)
-		return FALSE
-	if(isnull(M))
-		return FALSE
-	if(!M.can_use_slot(slot))
+	if(!iscarbon(M) || !M.can_use_slot(slot))
 		return FALSE
 
-	if(isprimitive(M) && slot == SLOT_ID_R_HAND)
+	if(isprimitive(M))
 		var/mob/living/carbon/primitive/primitive = M
-		return isnull(primitive.r_hand) && primitive.fits_in_mouth(src)
-
-	if(iscarbon(M))
-		// START CARBON
-		var/mob/living/carbon/C = M
-		switch(slot)
-			if(SLOT_ID_L_HAND)
-				if(isnotnull(C.l_hand))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_R_HAND)
-				if(isnotnull(C.r_hand))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_WEAR_MASK)
-				if(isnotnull(C.wear_mask))
-					return FALSE
-				if(!(slot_flags & SLOT_MASK))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_BACK)
-				if(isnotnull(C.back))
-					return FALSE
-				if(!(slot_flags & SLOT_BACK))
-					return FALSE
-				return TRUE
-		// END CARBON
-
-	if(isprimitive(M) && slot == SLOT_ID_HEAD)
-		var/mob/living/carbon/primitive/primitive = M
+		if(slot == SLOT_ID_R_HAND && !primitive.fits_in_mouth(src))
+			return FALSE
 		// They're too small to carry anybody else on their head.
-		return isnull(primitive.head) && (slot_flags & SLOT_HEAD) && !istype(src, /obj/item/holder)
+		if(slot == SLOT_ID_HEAD && istype(src, /obj/item/holder))
+			return FALSE
 
-	if(ishuman(M))
-		//START HUMAN
-		var/mob/living/carbon/human/H = M
-		switch(slot)
-			if(SLOT_ID_WEAR_SUIT)
-				if(isnotnull(H.wear_suit))
-					return FALSE
-				if(!(slot_flags & SLOT_OCLOTHING))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_GLOVES)
-				if(isnotnull(H.gloves))
-					return FALSE
-				if(!(slot_flags & SLOT_GLOVES))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_SHOES)
-				if(isnotnull(H.shoes))
-					return FALSE
-				if(!(slot_flags & SLOT_FEET))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_BELT)
-				if(isnotnull(H.belt))
-					return FALSE
-				if(!H.has_uniform_slots())
-					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
-					return FALSE
-				if(!(slot_flags & SLOT_BELT))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_GLASSES)
-				if(isnotnull(H.glasses))
-					return FALSE
-				if(!(slot_flags & SLOT_EYES))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_HEAD)
-				if(isnotnull(H.head))
-					return FALSE
-				if(!(slot_flags & SLOT_HEAD))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_L_EAR)
-				if(isnotnull(H.l_ear))
-					return FALSE
-				if(w_class < 2)
-					return TRUE
-				if(!(slot_flags & SLOT_EARS))
-					return FALSE
-				if((slot_flags & SLOT_TWOEARS) && isnotnull(H.r_ear))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_R_EAR)
-				if(isnotnull(H.r_ear))
-					return FALSE
-				if(w_class < 2)
-					return TRUE
-				if(!(slot_flags & SLOT_EARS))
-					return FALSE
-				if((slot_flags & SLOT_TWOEARS) && isnotnull(H.l_ear))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_WEAR_UNIFORM)
-				if(isnotnull(H.wear_uniform))
-					return FALSE
-				if(!(slot_flags & SLOT_ICLOTHING))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_ID_STORE)
-				if(isnotnull(H.id_store))
-					return FALSE
-				if(!H.has_uniform_slots())
-					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
-					return FALSE
-				if(!(slot_flags & SLOT_ID))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_L_POCKET)
-				if(isnotnull(H.l_pocket))
-					return FALSE
-				if(!H.has_uniform_slots())
-					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
-					return FALSE
-				if(slot_flags & SLOT_DENYPOCKET)
-					return FALSE
-				if(w_class <= 2 || (slot_flags & SLOT_POCKET))
-					return TRUE
-				return FALSE
-			if(SLOT_ID_R_POCKET)
-				if(isnotnull(H.r_pocket))
-					return FALSE
-				if(!H.has_uniform_slots())
-					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
-					return FALSE
-				if(slot_flags & SLOT_DENYPOCKET)
-					return FALSE
-				if(w_class <= 2 || (slot_flags & SLOT_POCKET))
-					return TRUE
-				return FALSE
-			if(SLOT_ID_SUIT_STORE)
-				if(isnotnull(H.suit_store))
-					return FALSE
-				if(isnull(H.wear_suit))
-					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a suit before you can attach this [name]."))
-					return FALSE
-				if(!H.wear_suit.can_store)
-					if(!disable_warning)
-						to_chat(usr, "You somehow have a suit with no defined allowed items for suit storage, stop that.")
-					return FALSE
-				if(istype(src, /obj/item/pda) || istype(src, /obj/item/pen) || is_type_in_list(src, H.wear_suit.can_store))
-					return TRUE
-				return FALSE
-			if(SLOT_ID_HANDCUFFED)
-				if(isnotnull(H.handcuffed))
-					return FALSE
-				if(!istype(src, /obj/item/handcuffs))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_LEGCUFFED)
-				if(isnotnull(H.legcuffed))
-					return FALSE
-				if(!istype(src, /obj/item/legcuffs))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_IN_BACKPACK)
-				if(isnotnull(H.back) && (istype(H.back, /obj/item/backpack) || istype(H.back, /obj/item/satchel)))
-					var/obj/item/store = H.back
-					if(length(store.contents) < store.storage.storage_slots && w_class <= store.storage.max_w_class)
-						return TRUE
-				return FALSE
-		return FALSE //Unsupported slot
-		//END HUMAN
+	var/decl/inventory_slot/inventory_slot = GET_DECL_INSTANCE(slot)
+	return inventory_slot.can_equip(src, M, disable_warning)
 
 /obj/item/verb/verb_pickup()
 	set category = null

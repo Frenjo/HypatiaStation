@@ -28,86 +28,42 @@
 
 	return (O && !(O.status & ORGAN_DESTROYED))
 
-/mob/living/carbon/human/proc/has_organ_for_slot(slot)
-	switch(slot)
-		if(SLOT_ID_BACK)
-			return has_organ("chest")
-		if(SLOT_ID_WEAR_MASK)
-			return has_organ("head")
-		if(SLOT_ID_HANDCUFFED)
-			return has_organ("l_hand") && has_organ("r_hand")
-		if(SLOT_ID_LEGCUFFED)
-			return has_organ("l_leg") && has_organ("r_leg")
-		if(SLOT_ID_L_HAND)
-			return has_organ("l_hand")
-		if(SLOT_ID_R_HAND)
-			return has_organ("r_hand")
-		if(SLOT_ID_BELT)
-			return has_organ("chest")
-		if(SLOT_ID_ID_STORE)
-			// the only relevant check for this is the uniform check
-			return TRUE
-		if(SLOT_ID_L_EAR)
-			return has_organ("head")
-		if(SLOT_ID_R_EAR)
-			return has_organ("head")
-		if(SLOT_ID_GLASSES)
-			return has_organ("head")
-		if(SLOT_ID_GLOVES)
-			return has_organ("l_hand") && has_organ("r_hand")
-		if(SLOT_ID_HEAD)
-			return has_organ("head")
-		if(SLOT_ID_SHOES)
-			return has_organ("r_foot") && has_organ("l_foot")
-		if(SLOT_ID_WEAR_SUIT)
-			return has_organ("chest")
-		if(SLOT_ID_WEAR_UNIFORM)
-			return has_organ("chest")
-		if(SLOT_ID_L_POCKET)
-			return has_organ("chest")
-		if(SLOT_ID_R_POCKET)
-			return has_organ("chest")
-		if(SLOT_ID_SUIT_STORE)
-			return has_organ("chest")
-		if(SLOT_ID_IN_BACKPACK)
-			return TRUE
+/mob/living/carbon/human/has_limbs_for_slot(slot)
+	var/decl/inventory_slot/inventory_slot = GET_DECL_INSTANCE(slot)
+	for(var/limb in inventory_slot.required_limbs)
+		if(!has_organ(limb))
+			return FALSE
+	return TRUE
 
-/mob/living/carbon/human/get_item_by_slot(slot)
-	switch(slot)
-		if(SLOT_ID_BELT)
-			return belt
-		if(SLOT_ID_ID_STORE)
-			return id_store
-		if(SLOT_ID_L_EAR)
-			return l_ear
-		if(SLOT_ID_R_EAR)
-			return r_ear
-		if(SLOT_ID_GLASSES)
-			return glasses
-		if(SLOT_ID_GLOVES)
-			return gloves
-		if(SLOT_ID_HEAD)
-			return head
-		if(SLOT_ID_SHOES)
-			return shoes
-		if(SLOT_ID_WEAR_SUIT)
-			return wear_suit
-		if(SLOT_ID_WEAR_UNIFORM)
-			return wear_uniform
-		if(SLOT_ID_L_POCKET)
-			return l_pocket
-		if(SLOT_ID_R_POCKET)
-			return r_pocket
-		if(SLOT_ID_SUIT_STORE)
-			return suit_store
-		if(SLOT_ID_HANDCUFFED)
-			return handcuffed
-		if(SLOT_ID_LEGCUFFED)
-			return legcuffed
-	return ..()
+/mob/living/carbon/human/get_inventory_slots()
+	var/static/list/slots = list(
+		SLOT_ID_BACK,
+		SLOT_ID_BELT,
+		SLOT_ID_L_EAR,
+		SLOT_ID_R_EAR,
+		SLOT_ID_GLASSES,
+		SLOT_ID_GLOVES,
+		SLOT_ID_HEAD,
+		SLOT_ID_SHOES,
+		SLOT_ID_ID_STORE,
+		SLOT_ID_WEAR_MASK,
+		SLOT_ID_WEAR_SUIT,
+		SLOT_ID_SUIT_STORE,
+		SLOT_ID_WEAR_UNIFORM,
+		SLOT_ID_L_POCKET,
+		SLOT_ID_R_POCKET,
+		SLOT_ID_L_HAND,
+		SLOT_ID_R_HAND,
+		SLOT_ID_IN_BACKPACK,
+		SLOT_ID_HANDCUFFED,
+		SLOT_ID_LEGCUFFED
+	)
+	return slots
 
 // Our species decides what we can wear, but our hands can always be used.
 /mob/living/carbon/human/can_use_slot(slot)
+	if(!..())
+		return FALSE
 	switch(slot)
 		if(SLOT_ID_L_HAND, SLOT_ID_R_HAND, SLOT_ID_HANDCUFFED, SLOT_ID_LEGCUFFED)
 			return TRUE
@@ -241,132 +197,6 @@
 			//if(W)
 				//W.reset_plane_and_layer()
 	return TRUE
-
-//This is an UNSAFE proc. Use mob_can_equip() before calling this one! Or rather use equip_to_slot_if_possible() or advanced_equip_to_slot_if_possible()
-//set redraw_mob to 0 if you don't wish the hud to be updated - if you're doing it manually in your own proc.
-/mob/living/carbon/human/equip_to_slot(obj/item/W, slot, redraw_mob = 1)
-	if(!slot)
-		return
-	if(!istype(W))
-		return
-	if(!has_organ_for_slot(slot))
-		return
-
-	if(W == src.l_hand)
-		src.l_hand = null
-		update_inv_l_hand() //So items actually disappear from hands.
-	else if(W == src.r_hand)
-		src.r_hand = null
-		update_inv_r_hand()
-
-	W.forceMove(src)
-	switch(slot)
-		if(SLOT_ID_BACK)
-			src.back = W
-			W.equipped(src, slot)
-			update_inv_back(redraw_mob)
-		if(SLOT_ID_WEAR_MASK)
-			src.wear_mask = W
-			if(HAS_INV_FLAGS(wear_mask, INV_FLAG_BLOCK_HAIR) || HAS_INV_FLAGS(wear_mask, INV_FLAG_BLOCK_HEAD_HAIR))
-				update_hair(redraw_mob)	//rebuild hair
-				update_inv_ears(0)
-			W.equipped(src, slot)
-			update_inv_wear_mask(redraw_mob)
-		if(SLOT_ID_HANDCUFFED)
-			src.handcuffed = W
-			update_inv_handcuffed(redraw_mob)
-		if(SLOT_ID_LEGCUFFED)
-			src.legcuffed = W
-			W.equipped(src, slot)
-			update_inv_legcuffed(redraw_mob)
-		if(SLOT_ID_L_HAND)
-			src.l_hand = W
-			W.equipped(src, slot)
-			update_inv_l_hand(redraw_mob)
-		if(SLOT_ID_R_HAND)
-			src.r_hand = W
-			W.equipped(src, slot)
-			update_inv_r_hand(redraw_mob)
-		if(SLOT_ID_BELT)
-			src.belt = W
-			W.equipped(src, slot)
-			update_inv_belt(redraw_mob)
-		if(SLOT_ID_ID_STORE)
-			src.id_store = W
-			W.equipped(src, slot)
-			update_inv_id_store(redraw_mob)
-		if(SLOT_ID_L_EAR)
-			src.l_ear = W
-			if(l_ear.slot_flags & SLOT_TWOEARS)
-				var/obj/item/clothing/ears/offear/O = new(W)
-				O.forceMove(src)
-				src.r_ear = O
-				O.layer_to_hud()
-			W.equipped(src, slot)
-			update_inv_ears(redraw_mob)
-		if(SLOT_ID_R_EAR)
-			src.r_ear = W
-			if(r_ear.slot_flags & SLOT_TWOEARS)
-				var/obj/item/clothing/ears/offear/O = new(W)
-				O.forceMove(src)
-				src.l_ear = O
-				O.layer_to_hud()
-			W.equipped(src, slot)
-			update_inv_ears(redraw_mob)
-		if(SLOT_ID_GLASSES)
-			src.glasses = W
-			W.equipped(src, slot)
-			update_inv_glasses(redraw_mob)
-		if(SLOT_ID_GLOVES)
-			src.gloves = W
-			W.equipped(src, slot)
-			update_inv_gloves(redraw_mob)
-		if(SLOT_ID_HEAD)
-			src.head = W
-			if(HAS_INV_FLAGS(head, INV_FLAG_BLOCK_HAIR) || HAS_INV_FLAGS(head, INV_FLAG_BLOCK_HEAD_HAIR) || HAS_INV_FLAGS(head, INV_FLAG_HIDE_MASK))
-				update_hair(redraw_mob)	//rebuild hair
-				update_inv_ears(0)
-				update_inv_wear_mask(0)
-			if(istype(W, /obj/item/clothing/head/kitty))
-				W.update_icon(src)
-			W.equipped(src, slot)
-			update_inv_head(redraw_mob)
-		if(SLOT_ID_SHOES)
-			src.shoes = W
-			W.equipped(src, slot)
-			update_inv_shoes(redraw_mob)
-		if(SLOT_ID_WEAR_SUIT)
-			src.wear_suit = W
-			if(HAS_INV_FLAGS(wear_suit, INV_FLAG_HIDE_SHOES))
-				update_inv_shoes(0)
-			W.equipped(src, slot)
-			update_inv_wear_suit(redraw_mob)
-		if(SLOT_ID_WEAR_UNIFORM)
-			src.wear_uniform = W
-			W.equipped(src, slot)
-			update_inv_wear_uniform(redraw_mob)
-		if(SLOT_ID_L_POCKET)
-			src.l_pocket = W
-			W.equipped(src, slot)
-			update_inv_pockets(redraw_mob)
-		if(SLOT_ID_R_POCKET)
-			src.r_pocket = W
-			W.equipped(src, slot)
-			update_inv_pockets(redraw_mob)
-		if(SLOT_ID_SUIT_STORE)
-			src.suit_store = W
-			W.equipped(src, slot)
-			update_inv_suit_store(redraw_mob)
-		if(SLOT_ID_IN_BACKPACK)
-			if(src.get_active_hand() == W)
-				src.u_equip(W)
-			W.forceMove(back)
-			W.layer_to_hud()
-		else
-			to_chat(src, SPAN_WARNING("You are trying to eqiip this item to an unsupported inventory slot. How the heck did you manage that? Stop it..."))
-			return
-
-	return
 
 /obj/effect/equip_e
 	name = "equip e"
@@ -767,7 +597,7 @@ It can still be worn/put on as normal.
 				if(target.r_pocket)
 					target.u_equip(target.r_pocket) //At this stage l_pocket is already processed by the code above, we only need to process r_pocket.
 		else
-			if(item && target.has_organ_for_slot(slot_to_process)) //Placing an item on the mob
+			if(item && target.has_limbs_for_slot(slot_to_process)) //Placing an item on the mob
 				if(item.mob_can_equip(target, slot_to_process, FALSE))
 					source.u_equip(item)
 					target.equip_to_slot_if_possible(item, slot_to_process, 0, 1, 1)

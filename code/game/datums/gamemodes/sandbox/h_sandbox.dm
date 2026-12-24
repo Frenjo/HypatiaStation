@@ -70,7 +70,7 @@ datum/hSB
 						P.head.forceMove(P.loc)
 						P.head.reset_plane_and_layer()
 						P.head = null
-					P.equip_to_slot_if_possible(new /obj/item/clothing/head/helmet/space(P), SLOT_HEAD, FALSE, TRUE)
+					P.equip_to_slot_if_possible(new /obj/item/clothing/head/helmet/space(P), SLOT_ID_HEAD, FALSE, TRUE)
 					if(P.wear_mask)
 						P.wear_mask.forceMove(P.loc)
 						P.wear_mask.reset_plane_and_layer()

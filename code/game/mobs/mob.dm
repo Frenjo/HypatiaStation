@@ -155,21 +155,42 @@
 	if(!istype(W))
 		return FALSE
 
-	if(!W.mob_can_equip(src, slot, disable_warning))
-		if(del_on_fail)
-			qdel(W)
-		else
-			if(!disable_warning)
-				to_chat(src, SPAN_WARNING("You are unable to equip that.")) //Only print if del_on_fail is false
-		return FALSE
+	if(W.mob_can_equip(src, slot, disable_warning) && equip_to_slot(W, slot, redraw_mob))
+		return TRUE
 
-	equip_to_slot(W, slot, redraw_mob) //This proc should not ever fail.
-	return TRUE
+	if(del_on_fail)
+		qdel(W)
+	else if(!disable_warning)
+		to_chat(src, SPAN_WARNING("You are unable to equip that.")) //Only print if del_on_fail is false
+	return FALSE
 
 //This is an UNSAFE proc. It merely handles the actual job of equipping. All the checks on whether you can or can't eqip need to be done before! Use mob_can_equip() for that task.
 //In most cases you will want to use equip_to_slot_if_possible()
-/mob/proc/equip_to_slot(obj/item/W, slot)
-	return
+//set redraw_mob to 0 if you don't wish the hud to be updated - if you're doing it manually in your own proc.
+// Returns TRUE if the item was equipped.
+/mob/proc/equip_to_slot(obj/item/W, slot, redraw_mob = 1)
+	return FALSE
+
+/mob/living/carbon/equip_to_slot(obj/item/W, slot, redraw_mob = 1)
+	if(!istype(W))
+		return FALSE
+	if(!(slot in get_inventory_slots()))
+		to_chat(src, SPAN_WARNING("You are trying to equip this item to an unsupported inventory slot. How the heck did you manage that? Stop it..."))
+		return FALSE
+	if(!has_limbs_for_slot(slot))
+		return FALSE
+
+	if(W == l_hand)
+		l_hand = null
+		update_inv_l_hand() //So items actually disappear from hands.
+	else if(W == r_hand)
+		r_hand = null
+		update_inv_r_hand()
+
+	W.forceMove(src)
+	var/decl/inventory_slot/inventory_slot = GET_DECL_INSTANCE(slot)
+	inventory_slot.equip(W, src, redraw_mob)
+	return TRUE
 
 //This is just a commonly used configuration for the equip_to_slot_if_possible() proc, used to equip people when the rounds tarts and when events happen and such.
 /mob/proc/equip_to_slot_or_del(obj/item/W, slot)
