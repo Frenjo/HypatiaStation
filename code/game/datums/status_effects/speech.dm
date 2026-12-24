@@ -19,3 +19,6 @@
 
 // Stops them from speaking. This is separate from the mute trait, which never wears off.
 /datum/status_effect/speech/silenced
+	alert_name = "Silenced"
+	alert_desc = "You can't speak."
+	alert_icon_state = "silenced"

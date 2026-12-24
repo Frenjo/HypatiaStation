@@ -116,7 +116,7 @@
 /atom/movable/screen/robot/cell
 	name = "cell"
 	icon_state = "charge-empty"
-	screen_loc = UI_TOXIN
+	screen_loc = UI_BORG_CELL
 	updates_when_dead = TRUE
 
 /atom/movable/screen/robot/cell/update_status(mob/living/silicon/robot/owner)

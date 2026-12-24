@@ -94,7 +94,10 @@
 /mob/proc/movement_delay()
 	SHOULD_CALL_PARENT(TRUE)
 
-	return 0
+	. = 0
+	for(var/effect_type in status_effects)
+		var/datum/status_effect/effect = status_effects[effect_type]
+		. += effect.get_movement_delay()
 
 /mob/proc/Life()
 //	if(organStructure)

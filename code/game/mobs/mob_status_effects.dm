@@ -267,10 +267,6 @@
 /mob/proc/adjust_dizziness(amount)
 	adjust_shaking(/datum/status_effect/shaking/dizzy, amount)
 
-/mob/proc/get_jitteriness()
-	var/datum/status_effect/shaking/jittery/effect = get_status_effect(__IMPLIED_TYPE__)
-	return effect?.get_strength() || 0
-
 /mob/proc/set_jitteriness(amount)
 	set_status_effect(/datum/status_effect/shaking/jittery, amount * SHAKING_STRENGTH_DURATION)
 

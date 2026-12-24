@@ -201,9 +201,9 @@
 /atom/movable/screen/status/blob_health
 	name = "blob health"
 	icon_state = "block"
-	screen_loc = UI_INTERNAL
+	screen_loc = UI_HEALTH
 
 /atom/movable/screen/status/blob_power
 	name = "blob power"
 	icon_state = "block"
-	screen_loc = UI_HEALTH
+	screen_loc = UI_BLOB_POWER

@@ -188,14 +188,12 @@
 		else
 			. += SPAN_WARNING("[t_He] [t_is] [icon2html(handcuffed, user)] handcuffed!")
 
-	//Jitters
-	var/jitteriness = get_jitteriness()
-	if(jitteriness >= 300)
-		. += SPAN_DANGER("[t_He] [t_is] convulsing violently!")
-	else if(jitteriness >= 200)
-		. += SPAN_WARNING("[t_He] [t_is] extremely jittery.")
-	else if(jitteriness > SHAKING_MIN_STRENGTH)
-		. += SPAN_WARNING("[t_He] [t_is] twitching ever so slightly.")
+	//status effects
+	for(var/effect_type in status_effects)
+		var/datum/status_effect/effect = status_effects[effect_type]
+		var/effect_text = effect.get_examine_text(t_He, t_is)
+		if(isnotnull(effect_text))
+			. += effect_text
 
 	//splints
 	for(var/organ in list("l_leg", "r_leg", "l_arm", "r_arm"))

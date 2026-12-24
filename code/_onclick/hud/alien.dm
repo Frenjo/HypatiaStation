@@ -19,9 +19,9 @@
 		/decl/hud_element/throw_icon,
 		/decl/hud_element/pull,
 		/decl/hud_element/oxygen/alien,
-		/decl/hud_element/toxin/alien,
-		/decl/hud_element/fire/alien,
-		/decl/hud_element/health/alien,
+		/decl/hud_element/toxin,
+		/decl/hud_element/fire,
+		/decl/hud_element/health,
 		/decl/hud_element/blind,
 		/decl/hud_element/flash,
 		/decl/hud_element/zone_sel

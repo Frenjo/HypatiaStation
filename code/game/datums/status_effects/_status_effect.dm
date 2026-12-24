@@ -25,6 +25,20 @@
 	// The traits that our owner has while they're affected.
 	var/list/given_traits = null
 
+	// What our owner is told when they start or stop being affected, if anything.
+	var/start_message = null
+	var/end_message = null
+
+	// The icon that our owner sees on their screen, which only exists while somebody can see it.
+	var/atom/movable/screen/status_effect/alert = null
+	// What the icon is called, or null if we don't have one.
+	var/alert_name = null
+	// What our owner is told when they click on it.
+	var/alert_desc = null
+	// The picture inside of it.
+	var/alert_icon = 'icons/hud/status_effects.dmi'
+	var/alert_icon_state = null
+
 /datum/status_effect/New(mob/new_owner, duration)
 	. = ..()
 	owner = new_owner
@@ -36,6 +50,7 @@
 	LAZYSET(owner.status_effects, type, src)
 	START_PROCESSING(PCstatus_effects, src)
 	on_apply()
+	owner.update_status_alerts()
 
 /datum/status_effect/Destroy()
 	STOP_PROCESSING(PCstatus_effects, src)
@@ -44,6 +59,8 @@
 		if(!length(owner.status_effects))
 			owner.status_effects = null
 		on_remove()
+		hide_alert()
+		owner.update_status_alerts()
 		owner = null
 	return ..()
 
@@ -70,6 +87,8 @@
 
 	for(var/trait_type in given_traits)
 		owner.add_trait(trait_type, type)
+	if(isnotnull(start_message) && owner.stat == CONSCIOUS)
+		to_chat(owner, SPAN_INFO(start_message))
 
 // Called when we stop affecting our owner, unless they're being deleted.
 /datum/status_effect/proc/on_remove()
@@ -77,6 +96,8 @@
 
 	for(var/trait_type in given_traits)
 		owner.remove_trait(trait_type, type)
+	if(isnotnull(end_message) && owner.stat == CONSCIOUS)
+		to_chat(owner, SPAN_INFO(end_message))
 
 // Called every tick_interval while we're affecting our owner.
 /datum/status_effect/proc/tick()
@@ -85,6 +106,25 @@
 // Returns how fast we're wearing off at the moment, where 1 is normal and 0 is paused.
 /datum/status_effect/proc/get_speed()
 	return 1
+
+// Returns how much slower our owner moves.
+/datum/status_effect/proc/get_movement_delay()
+	return 0
+
+// Returns what somebody examining our owner sees, or null if there's nothing to see.
+// The pronoun and verb are "He" and "is", or whichever ones suit them.
+/datum/status_effect/proc/get_examine_text(pronoun, verb_is)
+	return null
+
+// Returns TRUE if our owner should be able to see our icon at the moment.
+/datum/status_effect/proc/should_show_alert()
+	return isnotnull(alert_name)
+
+/datum/status_effect/proc/hide_alert()
+	if(isnull(alert))
+		return
+	owner.client?.screen.Remove(alert)
+	QDEL_NULL(alert)
 
 // Returns how long we have left.
 /datum/status_effect/proc/get_time_left()

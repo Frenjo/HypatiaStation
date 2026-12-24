@@ -86,22 +86,29 @@
 #define UI_GUN_SELECT "14:28,3:7"
 
 //Upper-middle right (damage indicators)
-#define UI_TOXIN "14:28,13:27"
-#define UI_FIRE "14:28,12:25"
-#define UI_OXYGEN "14:28,11:23"
+// These are in pairs underneath the icons for status effects.
+#define UI_TOXIN "13:26,11:23"
+#define UI_FIRE "14:28,11:23"
+#define UI_OXYGEN "13:26,10:21"
 #define UI_PRESSURE "14:28,10:21"
 
-#define UI_ALIEN_TOXIN "14:28,13:25"
-#define UI_ALIEN_FIRE "14:28,12:25"
-#define UI_ALIEN_OXYGEN "14:28,11:25"
+// Xenomorphs and cyborgs have fewer warnings, so their oxygen one fills the gap.
+#define UI_ALIEN_OXYGEN "14:28,10:21"
+#define UI_BORG_OXYGEN "13:26,11:23"
+
+// The icons for status effects are in a block of this size, any more than that carry on to the left.
+// Columns go from right to left and rows from top to bottom, both start from zero.
+#define STATUS_EFFECT_COLUMNS 3
+#define STATUS_EFFECT_ROWS 2
+#define UI_STATUS_EFFECT(COLUMN, ROW) "[14 - (COLUMN)]:[28 - (COLUMN) * 2],[13 - (ROW)]:[27 - (ROW) * 2]"
 
 //Middle right (status indicators)
 #define UI_NUTRITION "14:28,5:11"
 #define UI_TEMP "14:28,6:13"
 #define UI_HEALTH "14:28,7:15"
 #define UI_INTERNAL "14:28,8:17"
-#define UI_BORG_HEALTH "14:28,6:13"		//borgs have the health display where humans have the pressure damage indicator.
-#define UI_ALIEN_HEALTH "14:28,6:13"	//aliens have the health display where humans have the pressure damage indicator.
+#define UI_BORG_CELL "14:28,8:17" // Cyborgs have their charge where humans have their internals.
+#define UI_BLOB_POWER "14:28,8:17"
 
 /*
  * Pop-up Inventory

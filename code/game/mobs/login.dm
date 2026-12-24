@@ -33,6 +33,7 @@
 		qdel(hud_used)		//remove the hud objects
 	if(isnotnull(hud_type))
 		hud_used = new hud_type(src)
+		update_status_alerts()
 
 	client.apply_parallax()
 
