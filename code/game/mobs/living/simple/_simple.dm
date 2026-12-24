@@ -76,9 +76,6 @@
 	client?.screen = null
 	..()
 
-/mob/living/simple/updatehealth()
-	return
-
 // Returns FALSE if we're dead, or shouldn't do anything at the moment.
 /mob/living/simple/Life()
 	if(!begin_life())
@@ -123,12 +120,10 @@
 			return_to_life()
 		return FALSE
 
+	updatehealth()
 	if(health < get_death_health())
 		death()
 		return FALSE
-
-	if(health > maxHealth)
-		health = maxHealth
 	return TRUE
 
 /mob/living/simple/handle_environment(datum/gas_mixture/environment)
@@ -167,9 +162,9 @@
 
 	//Atmos effect
 	if(bodytemperature < minbodytemp)
-		adjustBruteLoss(cold_damage_per_tick)
+		adjustFireLoss(cold_damage_per_tick)
 	else if(bodytemperature > maxbodytemp)
-		adjustBruteLoss(heat_damage_per_tick)
+		adjustFireLoss(heat_damage_per_tick)
 
 	if(!atmos_suitable)
 		adjustBruteLoss(unsuitable_atoms_damage)
@@ -177,7 +172,12 @@
 // This only hurts us if the fire's hotter than we can stand.
 /mob/living/simple/handle_burning(burn_temperature)
 	if(burn_temperature > maxbodytemp)
-		adjustBruteLoss(heat_damage_per_tick)
+		adjustFireLoss(heat_damage_per_tick)
+
+// The same goes for standing in burning gas.
+/mob/living/simple/FireBurn(firelevel, last_temperature, pressure)
+	if(last_temperature > maxbodytemp)
+		..()
 
 /mob/living/simple/gib()
 	if(meat_amount && meat_type)
@@ -189,7 +189,7 @@
 	if(isnull(bullet))
 		return
 	if(bullet.damage_type != STAMINA)
-		adjustBruteLoss(bullet.damage)
+		take_hit(bullet.damage, bullet.damage_type)
 		bullet.on_hit(src, 0)
 	return 0
 
@@ -246,7 +246,10 @@
 			return TRUE
 		var/obj/item/stack/medical/MED = I
 		if(health < maxHealth && MED.amount >= 1)
-			adjustBruteLoss(-MED.heal_brute)
+			if(!(MED.heal_brute && getBruteLoss()) && !(MED.heal_burn && getFireLoss()))
+				to_chat(user, SPAN_WARNING("\The [MED] won't help with [src]'s injuries."))
+				return TRUE
+			heal_overall_damage(MED.heal_brute, MED.heal_burn)
 			MED.use(1)
 			visible_message(SPAN_INFO("[user] applies \the [MED] on [src]."))
 		return TRUE
@@ -268,7 +271,7 @@
 		visible_message(SPAN_WARNING("[user] gently taps [src] with \the [I]."))
 		return TRUE
 
-	adjustBruteLoss(I.damtype == STAMINA ? 0 : I.force)
+	take_hit(I.force, I.damtype)
 	visible_message(SPAN_DANGER("[src] has been attacked with \the [I] by [user]."))
 	return TRUE
 
@@ -281,7 +284,7 @@
 /mob/living/simple/Stat()
 	..()
 	statpanel(PANEL_STATUS)
-	stat("Health:", "[round((health / maxHealth) * 100)]%")
+	stat("Health:", "[max(round((health / maxHealth) * 100), 0)]%")
 
 /mob/living/simple/get_death_health()
 	return 1
@@ -291,7 +294,13 @@
 	if(!.)
 		return
 
-	health = 0 // Otherwise Life() would think that something had healed us.
+	// Our health is worked out from our damage, so we need enough of it to stay dead if something else killed us.
+	updatehealth()
+	var/death_health = get_death_health()
+	if(health >= death_health)
+		bruteloss += health - death_health + 1
+		updatehealth()
+
 	walk(src, 0)
 	icon_state = icon_dead
 	density = FALSE
@@ -316,7 +325,6 @@
 	update_canmove()
 
 /mob/living/simple/rejuvenate()
-	health = maxHealth
 	if(stat == DEAD)
 		return_to_life()
 	..()
@@ -336,8 +344,35 @@
 		if(EX_ACT_LIGHT)
 			adjustBruteLoss(30)
 
-/mob/living/simple/adjustBruteLoss(damage)
-	health = clamp(health - damage, 0, maxHealth)
+// Only being hit and burnt matters to us, apart from to slimes.
+/mob/living/simple/get_total_damage()
+	return getBruteLoss() + getFireLoss()
+
+/mob/living/simple/adjustBruteLoss(amount)
+	. = ..()
+	updatehealth()
+	if(amount >= 0)
+		react_to_damage()
+
+/mob/living/simple/adjustFireLoss(amount)
+	. = ..()
+	updatehealth()
+	if(amount >= 0)
+		react_to_damage()
+
+// Called when we're attacked or hurt, even if it doesn't do any damage. Override this for anything that does something about it.
+/mob/living/simple/proc/react_to_damage()
+	return
+
+// Hurts us with an attack which does the provided type of damage. We'll still notice the ones that can't hurt us.
+/mob/living/simple/proc/take_hit(amount, damage_type)
+	switch(damage_type)
+		if(BRUTE)
+			adjustBruteLoss(amount)
+		if(BURN)
+			adjustFireLoss(amount)
+		else
+			react_to_damage()
 
 /mob/living/simple/proc/can_attack(atom/target_atom)
 	if(see_invisible < target_atom.invisibility)

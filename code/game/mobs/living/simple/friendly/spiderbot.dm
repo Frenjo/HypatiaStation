@@ -73,7 +73,7 @@
 			others_message = SPAN_INFO("[user] spot-welds some of the damage on \the [src]!"),
 			heard_message = SPAN_WARNING("You hear welding.")
 		))
-			health = min(maxHealth, health + pick(1, 1, 1, 2, 2, 3))
+			repair_damage(pick(1, 1, 1, 2, 2, 3))
 			add_fingerprint(user)
 		return TRUE
 

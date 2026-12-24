@@ -26,7 +26,7 @@
 /mob/living/simple/hostile/asteroid/goliath/add_ranged_attacker()
 	add_component(/datum/component/ranged_attacker/tentacles)
 
-/mob/living/simple/hostile/asteroid/goliath/adjustBruteLoss(damage)
+/mob/living/simple/hostile/asteroid/goliath/react_to_damage()
 	// Getting hurt makes us attack sooner.
 	GET_COMPONENT(ranged_attacker, /datum/component/ranged_attacker)
 	ranged_attacker?.reduce_cooldown(2 SECONDS)

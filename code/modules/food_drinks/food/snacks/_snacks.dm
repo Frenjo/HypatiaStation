@@ -198,7 +198,7 @@
 			to_chat(N, SPAN_INFO("You nibble away at [src]."))
 			if(prob(50))
 				N.visible_message("[N] nibbles away at [src].", "")
-			N.health = min(N.health + 1, N.maxHealth)
+			N.repair_damage(1)
 
 
 ////////////////////////////////////////////////////////////////////////////////

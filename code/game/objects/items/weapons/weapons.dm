@@ -115,7 +115,7 @@
 		if(issimple(AM) && !istype(AM, /mob/living/simple/parrot) && !istype(AM, /mob/living/simple/construct) && !istype(AM, /mob/living/simple/shade) && !istype(AM, /mob/living/simple/hostile/viscerator))
 			armed = 0
 			var/mob/living/simple/SA = AM
-			SA.health -= 20
+			SA.adjustBruteLoss(20)
 	..()
 
 

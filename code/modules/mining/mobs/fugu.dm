@@ -30,7 +30,13 @@
 	var/wumbo = FALSE
 	COOLDOWN_DECLARE(inflate_cooldown)
 
-/mob/living/simple/hostile/asteroid/fugu/adjustBruteLoss(damage)
+// Nothing hurts us while we're inflated.
+/mob/living/simple/hostile/asteroid/fugu/get_changed_damage(current_damage, change)
+	if(wumbo && change > 0)
+		return current_damage
+	return ..()
+
+/mob/living/simple/hostile/asteroid/fugu/react_to_damage()
 	if(wumbo)
 		return
 	. = ..()
@@ -118,7 +124,9 @@
 	simple_target.update_transform(RESIZE_DOUBLE_SIZE)
 
 	simple_target.maxHealth *= 1.5
-	simple_target.health = min(simple_target.maxHealth, simple_target.health * 1.5)
+	simple_target.bruteloss *= 1.5 // Whatever's already hurt gets bigger too.
+	simple_target.fireloss *= 1.5
+	simple_target.updatehealth()
 
 	simple_target.melee_damage_lower = max((simple_target.melee_damage_lower * 2), 10)
 	simple_target.melee_damage_upper = max((simple_target.melee_damage_lower * 2), 10)

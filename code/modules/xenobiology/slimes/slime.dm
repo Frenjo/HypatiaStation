@@ -106,12 +106,9 @@
 			stat(null, "You can [isslimeadult(src) ? "reproduce" : "evolve"]!")
 		stat(null,"Power Level: [powerlevel]")
 
-// Other animals only change their health directly, but ours is worked out from our damage in updatehealth().
-/mob/living/simple/slime/adjustBruteLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE
-	bruteloss = clamp(bruteloss + amount, 0, maxHealth * 2)
-	updatehealth()
+// Every kind of damage matters to us, unlike to other animals. Burns still can't hurt us, as adjustFireLoss() only heals them.
+/mob/living/simple/slime/get_total_damage()
+	return getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss()
 
 /mob/living/simple/slime/adjustFireLoss(amount)
 	..(-abs(amount)) // Heals them
@@ -387,14 +384,6 @@
 	SHOW_BROWSER(user, dat, "window=mob[name];size=340x480")
 	onclose(user, "mob[name]")
 	return
-
-/mob/living/simple/slime/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = maxHealth
-		set_stat(CONSCIOUS)
-	else
-		// slimes can't suffocate unless they suicide. They are also not harmed by fire
-		health = maxHealth - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
 
 /mob/living/simple/slime/can_use_vents()
 	if(Victim)

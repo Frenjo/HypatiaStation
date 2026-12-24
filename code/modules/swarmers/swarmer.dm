@@ -80,9 +80,8 @@
 
 /mob/living/simple/hostile/swarmer/emp_act()
 	if(health > 1)
-		health = 1
 		. = ..()
-	health = 0
+	adjustBruteLoss(max(health, 0))
 
 /mob/living/simple/hostile/swarmer/CtrlClickOn(atom/clicked_on)
 	if(next_move > world.time)

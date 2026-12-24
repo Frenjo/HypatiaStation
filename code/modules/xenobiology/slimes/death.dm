@@ -13,12 +13,6 @@
 	icon_state = "[colour] baby slime dead"
 	cut_overlays()
 
-	// Our health is worked out from our damage, so we need enough of it to stay dead if something else killed us.
-	updatehealth()
-	var/death_health = get_death_health()
-	if(health >= death_health)
-		adjustBruteLoss(health - death_health + 1)
-
 // We last for longer than other animals do.
 /mob/living/simple/slime/get_death_health()
 	return CONFIG_GET(/decl/configuration_entry/health_threshold_dead)

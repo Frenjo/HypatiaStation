@@ -50,8 +50,7 @@
 	if(isnull(bullet))
 		return
 	if(prob(65))
-		if(bullet.damage_type == BRUTE || bullet.damage_type == BURN)
-			health -= bullet.damage
+		take_hit(bullet.damage, bullet.damage_type)
 	else
 		visible_message(SPAN_DANGER("[src] blocks [bullet] with its shield!"))
 	return 0

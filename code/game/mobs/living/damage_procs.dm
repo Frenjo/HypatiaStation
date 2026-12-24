@@ -9,7 +9,7 @@
  * take_overall_damage() and heal_overall_damage() are for all over.
  * adjustToxLoss() and so on are for one kind of damage without anything else, and need updatehealth() calling afterwards.
  *
- * Nothing should set health by itself. It's worked out from the damage by updatehealth(), except for on simple mobs.
+ * Nothing should set health by itself. It's worked out from the damage by updatehealth().
  */
 
 /*
@@ -122,16 +122,20 @@
 
 // Heals as many limbs or parts as it can, in a random order.
 /mob/living/proc/heal_overall_damage(brute, burn)
-	adjustBruteLoss(-brute)
-	adjustFireLoss(-burn)
+	if(brute)
+		adjustBruteLoss(-brute)
+	if(burn)
+		adjustFireLoss(-burn)
 	updatehealth()
 
 // Damages as many limbs or parts as it can, in a random order.
 /mob/living/proc/take_overall_damage(brute, burn, sharp = FALSE, edge = FALSE, used_weapon = null)
 	if(has_trait(/decl/trait/godmode))
 		return
-	adjustBruteLoss(brute)
-	adjustFireLoss(burn)
+	if(brute)
+		adjustBruteLoss(brute)
+	if(burn)
+		adjustFireLoss(burn)
 	updatehealth()
 
 // Heals the provided amount of damage in total, dents before burns. This is for repairing machines.

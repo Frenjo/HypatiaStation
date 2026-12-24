@@ -85,9 +85,8 @@
 		visible_message("<b>[src]</b> starts to move!")
 		attempt_open = 1
 
-/mob/living/simple/hostile/mimic/crate/adjustBruteLoss(var/damage)
+/mob/living/simple/hostile/mimic/crate/react_to_damage()
 	trigger()
-	..(damage)
 
 /mob/living/simple/hostile/mimic/crate/LoseTarget()
 	..()
@@ -152,7 +151,7 @@ var/global/list/protected_objects = list(/obj/structure/table, /obj/structure/ca
 		icon_living = icon_state
 
 		if(istype(O, /obj/structure))
-			health = (anchored * 50) + 50
+			maxHealth = (anchored * 50) + 50
 			destroy_objects = 1
 			if(O.density && O.anchored)
 				knockdown_people = 1
@@ -160,12 +159,12 @@ var/global/list/protected_objects = list(/obj/structure/table, /obj/structure/ca
 				melee_damage_upper *= 2
 		else if(isitem(O))
 			var/obj/item/I = O
-			health = 15 * I.w_class
+			maxHealth = 15 * I.w_class
 			melee_damage_lower = 2 + I.force
 			melee_damage_upper = 2 + I.force
 			move_to_delay = 2 * I.w_class
 
-		maxHealth = health
+		updatehealth()
 		if(creator)
 			src.creator = creator
 			factions += "\ref[creator]" // very unique

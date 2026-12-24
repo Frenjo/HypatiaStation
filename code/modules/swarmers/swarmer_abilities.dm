@@ -99,7 +99,7 @@
 		return
 	to_chat(src, SPAN_INFO("We attempt to repair damage to our body..."))
 	if(do_mob(src, src, 10 SECONDS))
-		adjustBruteLoss(-100)
+		repair_damage(100)
 		to_chat(src, SPAN_INFO("We successfully repair ourselves."))
 
 /mob/living/simple/hostile/swarmer/proc/replicate()

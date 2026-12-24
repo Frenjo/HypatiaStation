@@ -51,7 +51,7 @@
 
 /mob/living/simple/construct/attack_animal(mob/living/attacker)
 	if(istype(attacker, /mob/living/simple/construct/builder))
-		health += 5
+		repair_damage(5)
 		attacker.custom_emote(EMOTE_VISIBLE, "mends some of \the <EM>[src]'s</EM> wounds.")
 		return
 	if(attacker.melee_damage_upper <= 0)
@@ -87,7 +87,7 @@
 	if(istype(P, /obj/projectile/energy))
 		var/reflectchance = 80 - round(P.damage / 3)
 		if(prob(reflectchance))
-			adjustBruteLoss(P.damage * 0.5)
+			take_hit(P.damage * 0.5, P.damage_type)
 			visible_message(
 				SPAN_DANGER("The [P.name] gets reflected by [src]'s shell!"),
 				SPAN("userdanger", "The [P.name] gets reflected by [src]'s shell!")

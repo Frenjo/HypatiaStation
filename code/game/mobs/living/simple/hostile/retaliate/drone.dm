@@ -85,7 +85,7 @@
 	if(prob(1))
 		visible_message(SPAN_WARNING("[icon2html(src, viewers(src))] [src] shudders and shakes as some of it's damaged systems come back online."))
 		make_sparks(3, TRUE, src)
-		health += rand(25,100)
+		repair_damage(rand(25, 100))
 
 	//spark for no reason
 	if(prob(5))
@@ -144,7 +144,9 @@
 
 //ion rifle!
 /mob/living/simple/hostile/retaliate/malf_drone/emp_act(severity)
-	health -= rand(3,15) * (severity + 1)
+	// This doesn't use adjustFireLoss() as we'd get angry about it, but we're meant to be shutting down.
+	fireloss = get_changed_damage(fireloss, rand(3, 15) * (severity + 1))
+	updatehealth()
 	disabled = rand(150, 600)
 	hostile_drone = 0
 	walk(src,0)

@@ -45,8 +45,7 @@
 	vision_range = idle_vision_range
 	icon_state = icon_living
 
-/mob/living/simple/hostile/asteroid/adjustBruteLoss(damage)
-	. = ..(damage)
+/mob/living/simple/hostile/asteroid/react_to_damage()
 	if(stat == DEAD) // Hitting a body shouldn't make it look angry.
 		return
 	if(stance == HOSTILE_STANCE_IDLE)
