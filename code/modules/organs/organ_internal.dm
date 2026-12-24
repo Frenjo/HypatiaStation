@@ -4,8 +4,6 @@
 
 /mob/living/carbon/var/list/internal_organs = list()
 
-// These are kept inside of whoever they belong to, but aren't something that they're carrying.
-// See is_own_organ() for telling them apart from anything that is.
 /obj/item/organ/internal
 	name = "organ"
 	desc = "It looks like it belongs inside of somebody."
@@ -18,15 +16,12 @@
 	origin_tech = alist(/decl/tech/biotech = 2)
 	attack_verb = list("attacked", "slapped", "whacked")
 
-	germ_level = 0 // The germs inside of the organ, this is bad if it's greater than INFECTION_LEVEL_ONE.
+	parent_organ = "chest"
 
-	var/organ_tag = null // Which organ this is, as used by has_organ and internal_organs_by_name.
-	var/mob/living/carbon/human/owner = null // Whoever we're inside of, or null if we've been taken out.
 	var/cut_away = FALSE // Whether we've been cut away from our owner by surgery, which stops us from working.
 	var/damage = 0 // amount of damage to the organ
 	var/min_bruised_damage = 10
 	var/min_broken_damage = 30
-	var/parent_organ = "chest"
 	var/robotic = 0 //For being a robot
 	var/mechanical_type = null // The typepath of the mechanical organ that this looks like after being mechanised, if there is one.
 	var/decays = TRUE // Whether this goes bad outside of a living body. Mechanical organs never do.
@@ -50,16 +45,10 @@
 	else if(can_decay())
 		START_PROCESSING(PCobj, src)
 
-/obj/item/organ/internal/Destroy()
-	remove()
-	STOP_PROCESSING(PCobj, src)
-	forceMove(null) // Otherwise our old owner would try to drop us.
-	return ..()
-
-/obj/item/organ/internal/proc/attach(mob/living/carbon/human/new_owner)
-	owner = new_owner
+/obj/item/organ/internal/attach(mob/living/carbon/human/new_owner)
+	. = ..()
 	owner.internal_organs += src
-	var/datum/organ/external/parent = owner.organs_by_name[parent_organ]
+	var/obj/item/organ/external/parent = owner.organs_by_name[parent_organ]
 	LAZYADD(parent.internal_organs, src)
 	owner.internal_organs_by_name[organ_tag] = src
 
@@ -74,12 +63,10 @@
 /obj/item/organ/internal/proc/get_surgery_zone()
 	return parent_organ
 
-// Detaches us from our owner, such as when a brain is removed in surgery.
-// This doesn't move us anywhere, so we should be moved or deleted afterwards.
-/obj/item/organ/internal/proc/remove()
+/obj/item/organ/internal/remove()
 	if(isnull(owner))
 		return
-	var/datum/organ/external/E = owner.organs_by_name[parent_organ]
+	var/obj/item/organ/external/E = owner.organs_by_name[parent_organ]
 	if(isnotnull(E))
 		E.internal_organs -= src
 		if(!length(E.internal_organs))
@@ -87,7 +74,7 @@
 	owner.internal_organs -= src
 	if(owner.internal_organs_by_name[organ_tag] == src)
 		owner.internal_organs_by_name -= organ_tag
-	owner = null
+	. = ..()
 	cut_away = FALSE
 	if(can_decay())
 		START_PROCESSING(PCobj, src)
@@ -124,7 +111,7 @@
 			take_damage(1, silent = 0)
 
 	if(germ_level >= INFECTION_LEVEL_TWO)
-		var/datum/organ/external/parent = owner.get_organ(parent_organ)
+		var/obj/item/organ/external/parent = owner.get_organ(parent_organ)
 		if(parent.germ_level < germ_level && (parent.germ_level < INFECTION_LEVEL_ONE * 2 || prob(30)))
 			parent.germ_level++
 
@@ -139,7 +126,7 @@
 
 	if(isnull(owner)) // Nobody's there to feel it.
 		return
-	var/datum/organ/external/parent = owner.get_organ(parent_organ)
+	var/obj/item/organ/external/parent = owner.get_organ(parent_organ)
 	if(!silent)
 		owner.custom_pain("Something inside your [parent.display_name] hurts a lot.", 1)
 

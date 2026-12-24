@@ -217,7 +217,7 @@
 	if(ishuman(target))
 		var/target_zone = check_zone(user.get_target_zone(), target)
 		var/mob/living/carbon/human/H = target
-		var/datum/organ/external/affecting = H.get_organ(target_zone)
+		var/obj/item/organ/external/affecting = H.get_organ(target_zone)
 
 		if(!affecting)
 			return

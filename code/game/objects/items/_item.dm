@@ -148,7 +148,7 @@
 		return
 	if(storage?.handle_attack_hand(user))
 		return
-	var/datum/organ/external/temp = user.get_active_hand_organ()
+	var/obj/item/organ/external/temp = user.get_active_hand_organ()
 	if(temp && !temp.is_usable())
 		to_chat(user, SPAN_NOTICE("You try to move your [temp.display_name], but cannot!"))
 		return
@@ -577,7 +577,7 @@
 			if(eyes.damage >= eyes.min_broken_damage)
 				if(M.stat != DEAD)
 					to_chat(M, SPAN_WARNING("You go blind!"))
-		var/datum/organ/external/affecting = H.get_organ("head")
+		var/obj/item/organ/external/affecting = H.get_organ("head")
 		if(affecting.take_damage(7))
 			H.UpdateDamageIcon()
 	else

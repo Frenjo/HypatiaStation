@@ -264,7 +264,7 @@
 					dat += "<th>Other Wounds</th>"
 					dat += "</tr>"
 
-					for(var/datum/organ/external/e in occupant.organs)
+					for(var/obj/item/organ/external/e in occupant.organs)
 						dat += "<tr>"
 						var/AN = ""
 						var/open = ""
@@ -279,7 +279,7 @@
 							if(W.internal)
 								internal_bleeding = "<br>Internal bleeding"
 								break
-						if(istype(e, /datum/organ/external/chest) && occupant.is_lung_ruptured())
+						if(istype(e, /obj/item/organ/external/chest) && occupant.is_lung_ruptured())
 							lung_ruptured = "Lung ruptured:"
 						if(e.status & ORGAN_SPLINTED)
 							splint = "Splinted:"

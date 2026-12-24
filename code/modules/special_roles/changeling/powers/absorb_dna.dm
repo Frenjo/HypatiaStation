@@ -47,7 +47,7 @@
 				to_chat(user, SPAN_NOTICE("We stab [victim] with the proboscis."))
 				user.visible_message(SPAN_DANGER("[user] stabs [victim] with the proboscis!"))
 				to_chat(victim, SPAN_DANGER("You feel a sharp stabbing pain!"))
-				var/datum/organ/external/affecting = victim.get_organ(user.get_target_zone())
+				var/obj/item/organ/external/affecting = victim.get_organ(user.get_target_zone())
 				if(affecting.take_damage(39, 0, 1, 0, "large organic needle"))
 					victim.UpdateDamageIcon()
 					continue

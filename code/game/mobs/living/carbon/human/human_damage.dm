@@ -6,7 +6,7 @@
 		return
 	var/total_burn	= 0
 	var/total_brute	= 0
-	for(var/datum/organ/external/O in organs)	//hardcoded to streamline things a bit
+	for(var/obj/item/organ/external/O in organs)	//hardcoded to streamline things a bit
 		total_brute	+= O.brute_dam
 		total_burn	+= O.burn_dam
 
@@ -33,13 +33,13 @@
 //These procs fetch a cumulative total damage from all organs
 /mob/living/carbon/human/getBruteLoss()
 	var/amount = 0
-	for(var/datum/organ/external/O in organs)
+	for(var/obj/item/organ/external/O in organs)
 		amount += O.brute_dam
 	return amount
 
 /mob/living/carbon/human/getFireLoss()
 	var/amount = 0
-	for(var/datum/organ/external/O in organs)
+	for(var/obj/item/organ/external/O in organs)
 		amount += O.burn_dam
 	return amount
 
@@ -82,7 +82,7 @@
 	amount = modify_brute(amount)
 
 	if(organ_name in organs_by_name)
-		var/datum/organ/external/O = get_organ(organ_name)
+		var/obj/item/organ/external/O = get_organ(organ_name)
 
 		if(amount > 0)
 			O.take_damage(amount, 0, sharp = is_sharp(damage_source), edge = has_edge(damage_source), used_weapon = damage_source)
@@ -96,7 +96,7 @@
 	amount = modify_burn(amount)
 
 	if (organ_name in organs_by_name)
-		var/datum/organ/external/O = get_organ(organ_name)
+		var/obj/item/organ/external/O = get_organ(organ_name)
 
 		if(amount > 0)
 			O.take_damage(0, amount, sharp=is_sharp(damage_source), edge = has_edge(damage_source), used_weapon = damage_source)
@@ -136,25 +136,25 @@
 	var/mut_prob = min(80, getCloneLoss() + 10)
 	if(amount > 0)
 		if(prob(mut_prob))
-			var/list/datum/organ/external/candidates = list()
-			for(var/datum/organ/external/O in organs)
+			var/list/obj/item/organ/external/candidates = list()
+			for(var/obj/item/organ/external/O in organs)
 				if(!(O.status & ORGAN_MUTATED))
 					candidates |= O
 			if(length(candidates))
-				var/datum/organ/external/O = pick(candidates)
+				var/obj/item/organ/external/O = pick(candidates)
 				O.mutate()
 				to_chat(src, SPAN_NOTICE("Something is not right with your [O.display_name]..."))
 				return
 	else
 		if(prob(heal_prob))
-			for(var/datum/organ/external/O in organs)
+			for(var/obj/item/organ/external/O in organs)
 				if(O.status & ORGAN_MUTATED)
 					O.unmutate()
 					to_chat(src, SPAN_NOTICE("Your [O.display_name] is shaped normally again."))
 					return
 
 	if(getCloneLoss() < 1)
-		for(var/datum/organ/external/O in organs)
+		for(var/obj/item/organ/external/O in organs)
 			if(O.status & ORGAN_MUTATED)
 				O.unmutate()
 				to_chat(src, SPAN_NOTICE("Your [O.display_name] is shaped normally again."))
@@ -165,16 +165,16 @@
 
 //Returns a list of damaged organs
 /mob/living/carbon/human/proc/get_damaged_organs(brute, burn)
-	var/list/datum/organ/external/parts = list()
-	for(var/datum/organ/external/O in organs)
+	var/list/obj/item/organ/external/parts = list()
+	for(var/obj/item/organ/external/O in organs)
 		if((brute && O.brute_dam) || (burn && O.burn_dam))
 			parts += O
 	return parts
 
 //Returns a list of damageable organs
 /mob/living/carbon/human/proc/get_damageable_organs()
-	var/list/datum/organ/external/parts = list()
-	for(var/datum/organ/external/O in organs)
+	var/list/obj/item/organ/external/parts = list()
+	for(var/obj/item/organ/external/O in organs)
 		if(O.brute_dam + O.burn_dam < O.max_damage)
 			parts += O
 	return parts
@@ -183,10 +183,10 @@
 //It automatically updates damage overlays if necesary
 //It automatically updates health status
 /mob/living/carbon/human/heal_organ_damage(brute, burn)
-	var/list/datum/organ/external/parts = get_damaged_organs(brute, burn)
+	var/list/obj/item/organ/external/parts = get_damaged_organs(brute, burn)
 	if(!length(parts))
 		return
-	var/datum/organ/external/picked = pick(parts)
+	var/obj/item/organ/external/picked = pick(parts)
 	if(picked.heal_damage(brute,burn))
 		UpdateDamageIcon()
 		BITSET(hud_updateflag, HEALTH_HUD)
@@ -196,11 +196,11 @@
 //It automatically updates damage overlays if necesary
 //It automatically updates health status
 /mob/living/carbon/human/take_organ_damage(brute, burn, sharp = 0, edge = 0)
-	var/list/datum/organ/external/parts = get_damageable_organs()
+	var/list/obj/item/organ/external/parts = get_damageable_organs()
 	if(!length(parts))
 		return
 
-	var/datum/organ/external/picked = pick(parts)
+	var/obj/item/organ/external/picked = pick(parts)
 	if(picked.take_damage(brute, burn, sharp, edge))
 		UpdateDamageIcon()
 		BITSET(hud_updateflag, HEALTH_HUD)
@@ -209,11 +209,11 @@
 
 //Heal MANY external organs, in random order
 /mob/living/carbon/human/heal_overall_damage(brute, burn)
-	var/list/datum/organ/external/parts = get_damaged_organs(brute, burn)
+	var/list/obj/item/organ/external/parts = get_damaged_organs(brute, burn)
 
 	var/update = 0
 	while(length(parts) && (brute > 0 || burn > 0))
-		var/datum/organ/external/picked = pick(parts)
+		var/obj/item/organ/external/picked = pick(parts)
 
 		var/brute_was = picked.brute_dam
 		var/burn_was = picked.burn_dam
@@ -234,13 +234,13 @@
 /mob/living/carbon/human/take_overall_damage(brute, burn, sharp = 0, edge = 0, used_weapon = null)
 	if(has_trait(/decl/trait/godmode))
 		return	//godmode
-	var/list/datum/organ/external/parts = get_damageable_organs()
+	var/list/obj/item/organ/external/parts = get_damageable_organs()
 	var/update = 0
 	// Damage that a limb stops still counts as used up, otherwise all of it would end up going through on the other limbs.
 	var/brute_mod = limbs_modify_damage() ? (species.brute_mod || 1) : 1
 	var/burn_mod = limbs_modify_damage() ? (species.burn_mod || 1) : 1
 	while(length(parts) && (brute > 0 || burn > 0))
-		var/datum/organ/external/picked = pick(parts)
+		var/obj/item/organ/external/picked = pick(parts)
 
 		var/brute_was = picked.brute_dam
 		var/burn_was = picked.burn_dam
@@ -272,11 +272,11 @@ This function restores the subjects blood to max.
 This function restores all organs.
 */
 /mob/living/carbon/human/restore_all_organs()
-	for(var/datum/organ/external/current_organ in organs)
+	for(var/obj/item/organ/external/current_organ in organs)
 		current_organ.rejuvenate()
 
 /mob/living/carbon/human/proc/HealDamage(zone, brute, burn)
-	var/datum/organ/external/E = get_organ(zone)
+	var/obj/item/organ/external/E = get_organ(zone)
 	if(isorgan(E))
 		if(E.heal_damage(brute, burn))
 			UpdateDamageIcon()
@@ -303,7 +303,7 @@ This function restores all organs.
 	if(blocked >= 2)
 		return FALSE
 
-	var/datum/organ/external/organ = null
+	var/obj/item/organ/external/organ = null
 	if(isorgan(def_zone))
 		organ = def_zone
 	else
@@ -359,7 +359,7 @@ This function restores all organs.
 	return TRUE
 
 // Gets the provided weapon stuck in one of our limbs, taking it from whoever is holding it.
-/mob/living/carbon/human/proc/embed_weapon(obj/item/weapon, datum/organ/external/limb)
+/mob/living/carbon/human/proc/embed_weapon(obj/item/weapon, obj/item/organ/external/limb)
 	if(limb.status & ORGAN_DESTROYED) // It's just been cut off.
 		return
 	if(ismob(weapon.loc))
@@ -381,7 +381,7 @@ This function restores all organs.
 	if(getBruteLoss() + getFireLoss() < 100)
 		return FALSE
 
-	for(var/datum/organ/external/limb in organs)
+	for(var/obj/item/organ/external/limb in organs)
 		if(((limb.status & ORGAN_BROKEN) && !(limb.status & ORGAN_SPLINTED)) || (limb.status & ORGAN_BLEEDING))
 			return TRUE
 	return FALSE
@@ -392,14 +392,14 @@ This function restores all organs.
 
 	// Divides the damage among all of our limbs, which works better than randomly picking one.
 	var/divided_damage = burn_amount / length(organs)
-	for(var/datum/organ/external/limb in organs)
+	for(var/obj/item/organ/external/limb in organs)
 		if(limb.take_damage(0, divided_damage))
 			UpdateDamageIcon()
 	updatehealth()
 	return TRUE
 
 /mob/living/carbon/human/take_stomach_damage(amount)
-	var/datum/organ/external/chest = get_organ("chest")
+	var/obj/item/organ/external/chest = get_organ("chest")
 	if(chest?.take_damage(amount, 0))
 		UpdateDamageIcon()
 	updatehealth()

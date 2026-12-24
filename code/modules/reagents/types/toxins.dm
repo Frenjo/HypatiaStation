@@ -375,7 +375,7 @@
 		if(!M.unacidable)
 			if(ishuman(M) && volume >= 10)
 				var/mob/living/carbon/human/H = M
-				var/datum/organ/external/head/affecting = H.get_organ("head")
+				var/obj/item/organ/external/head/affecting = H.get_organ("head")
 				if(isnotnull(affecting))
 					if(affecting.take_damage(4 * toxpwr, 2 * toxpwr))
 						H.UpdateDamageIcon()

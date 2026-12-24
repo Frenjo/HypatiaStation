@@ -1,8 +1,9 @@
 /****************************************************
 				EXTERNAL ORGANS
 ****************************************************/
-/datum/organ/external
-	name = "external"
+/obj/item/organ/external
+	icon = 'icons/mob/human_races/r_human.dmi'
+
 	var/icon_name = null
 	var/body_part = null
 	var/icon_position = 0
@@ -23,8 +24,8 @@
 	var/tmp/amputated = 0 //Whether this has been cleanly amputated, thus causing no pain
 	var/min_broken_damage = 30
 
-	var/datum/organ/external/parent
-	var/list/datum/organ/external/children
+	var/obj/item/organ/external/parent
+	var/list/obj/item/organ/external/children
 
 	// Internal organs of this body part
 	var/list/obj/item/organ/internal/internal_organs
@@ -38,6 +39,10 @@
 	var/cavity = 0
 	var/sabotaged = 0 //If a prosthetic limb is emagged, it will detonate when it fails.
 
+	var/list/datum/autopsy_data/autopsy_data = list()
+	var/list/trace_chemicals = list() // traces of chemicals in the organ,
+									  // links chemical IDs to number of ticks for which they'll stay in the blood
+
 	var/obj/item/hidden = null
 	var/list/implants = list()
 
@@ -45,19 +50,59 @@
 	var/wound_update_accuracy = 1
 
 
-/datum/organ/external/New(datum/organ/external/P)
-	if(P)
-		parent = P
-		if(!parent.children)
-			parent.children = list()
-		parent.children.Add(src)
+// Making one inside of somebody attaches it to them, unless it has just come off of somebody else.
+/obj/item/organ/external/New(atom/new_loc, mob/living/carbon/human/lost_by)
+	. = ..()
+	if(istype(lost_by))
+		on_severed(lost_by)
+	else if(ishuman(new_loc))
+		attach(new_loc)
+
+/obj/item/organ/external/Destroy()
+	for(var/obj/item/implant/implant in implants)
+		implant.part = null
+	implants.Cut()
+	internal_organs = null
+	hidden = null
 	return ..()
+
+/obj/item/organ/external/attach(mob/living/carbon/human/new_owner)
+	. = ..()
+	owner.organs += src
+	owner.organs_by_name[organ_tag] = src
+	parent = owner.organs_by_name[parent_organ]
+	if(isnotnull(parent))
+		LAZYADD(parent.children, src)
+
+/obj/item/organ/external/remove()
+	if(isnull(owner))
+		return
+	if(isnotnull(parent))
+		LAZYREMOVE(parent.children, src)
+		parent = null
+	for_no_type_check(var/obj/item/organ/external/child, children)
+		child.parent = null
+	children = null
+	owner.organs -= src
+	owner.bad_external_organs -= src
+	if(owner.organs_by_name[organ_tag] == src)
+		owner.organs_by_name -= organ_tag
+	return ..()
+
+// Moves any implants, shrapnel and hidden items over to the limb that's replacing us.
+/obj/item/organ/external/proc/move_items_to(obj/item/organ/external/new_limb)
+	for(var/obj/item/implant/implant in implants)
+		implant.part = new_limb
+	new_limb.implants += implants
+	new_limb.hidden = hidden
+	implants.Cut()
+	hidden = null
 
 /****************************************************
 			   DAMAGE PROCS
 ****************************************************/
 
-/datum/organ/external/proc/emp_act(severity)
+/obj/item/organ/external/emp_act(severity)
 	if(!(status & ORGAN_ROBOT))	//meatbags do not care about EMP
 		return
 	var/probability = 30
@@ -70,7 +115,7 @@
 	else
 		take_damage(damage, 0, 1, 1, used_weapon = "EMP")
 
-/datum/organ/external/proc/take_damage(brute, burn, sharp, edge, used_weapon = null, list/forbidden_limbs = list())
+/obj/item/organ/external/proc/take_damage(brute, burn, sharp, edge, used_weapon = null, list/forbidden_limbs = list())
 	if((brute <= 0) && (burn <= 0))
 		return 0
 
@@ -140,7 +185,7 @@
 				droplimb(1) //Robot limbs just kinda fail at full damage.
 			else
 				//List organs we can pass it to
-				var/list/datum/organ/external/possible_points = list()
+				var/list/obj/item/organ/external/possible_points = list()
 				if(parent)
 					possible_points += parent
 				if(children)
@@ -149,7 +194,7 @@
 					possible_points -= forbidden_limbs
 				if(length(possible_points))
 					//And pass the pain around
-					var/datum/organ/external/target = pick(possible_points)
+					var/obj/item/organ/external/target = pick(possible_points)
 					target.take_damage(brute, burn, sharp, edge, used_weapon, forbidden_limbs + src)
 
 	// sync the organ's damage with its wounds
@@ -159,7 +204,7 @@
 	var/result = update_icon()
 	return result
 
-/datum/organ/external/proc/heal_damage(brute, burn, internal = 0, robo_repair = 0)
+/obj/item/organ/external/proc/heal_damage(brute, burn, internal = 0, robo_repair = 0)
 	if(status & ORGAN_ROBOT && !robo_repair)
 		return
 
@@ -188,7 +233,7 @@
 /*
 This function completely restores a damaged organ to perfect condition.
 */
-/datum/organ/external/proc/rejuvenate()
+/obj/item/organ/external/proc/rejuvenate()
 	damage_state = "00"
 	if(status & 128)	//Robotic organs stay robotic.  Fix because right click rejuvenate makes IPC's organs organic.
 		status = 128
@@ -212,7 +257,7 @@ This function completely restores a damaged organ to perfect condition.
 	owner.updatehealth()
 
 
-/datum/organ/external/proc/createwound(type = CUT, damage)
+/obj/item/organ/external/proc/createwound(type = CUT, damage)
 	if(damage == 0)
 		return
 
@@ -260,7 +305,7 @@ This function completely restores a damaged organ to perfect condition.
 		if(W)
 			wounds += W
 
-/datum/organ/external/proc/get_wound_type(type = CUT, damage)
+/obj/item/organ/external/proc/get_wound_type(type = CUT, damage)
 	//if you look a the names in the wound's stages list for each wound type you will see the logic behind these values
 	switch(type)
 		if(CUT)
@@ -294,7 +339,7 @@ This function completely restores a damaged organ to perfect condition.
 
 //Determines if we even need to process this organ.
 
-/datum/organ/external/proc/need_process()
+/obj/item/organ/external/proc/need_process()
 	if(status && status != ORGAN_ROBOT) // If it's robotic, that's fine it will have a status.
 		return TRUE
 	if(brute_dam || burn_dam)
@@ -308,7 +353,7 @@ This function completely restores a damaged organ to perfect condition.
 		return TRUE
 	return FALSE
 
-/datum/organ/external/process()
+/obj/item/organ/external/process()
 	// Process wounds, doing healing etc. Only do this every few ticks to save processing power
 	if(owner.life_tick % wound_update_accuracy == 0)
 		update_wounds()
@@ -357,7 +402,7 @@ INFECTION_LEVEL_THREE	above this germ level the player will take additional toxi
 Note that amputating the affected organ does in fact remove the infection from the
 player's body, though, antitox and spaceacillin are easy enough to get I doubt it will ever be needed.
 */
-/datum/organ/external/proc/update_germs()
+/obj/item/organ/external/proc/update_germs()
 	if(status & (ORGAN_ROBOT|ORGAN_DESTROYED)) //Robotic limbs shouldn't be infected, nor should nonexistant limbs.
 		germ_level = 0
 		return
@@ -397,7 +442,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 					I.germ_level++
 
 			if(children)	//To child organs
-				for(var/datum/organ/external/child in children)
+				for(var/obj/item/organ/external/child in children)
 					if(child.germ_level < germ_level && !(child.status & ORGAN_ROBOT))
 						if(child.germ_level < INFECTION_LEVEL_ONE * 2 || prob(30))
 							child.germ_level++
@@ -415,7 +460,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			owner.adjustToxLoss(1)
 
 //Updating wounds. Handles wound natural I had some free spachealing, internal bleedings and infections
-/datum/organ/external/proc/update_wounds()
+/obj/item/organ/external/proc/update_wounds()
 	if((status & ORGAN_ROBOT)) //Robotic limbs don't heal or get worse.
 		return
 
@@ -471,7 +516,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		owner.UpdateDamageIcon(1)
 
 //Updates brute_damn and burn_damn from wound damages. Updates BLEEDING status.
-/datum/organ/external/proc/update_damages()
+/obj/item/organ/external/proc/update_damages()
 	number_wounds = 0
 	brute_dam = 0
 	burn_dam = 0
@@ -497,7 +542,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 // new damage icon system
 // adjusted to set damage_state to brute/burn code only (without r_name0 as before)
-/datum/organ/external/proc/update_icon()
+/obj/item/organ/external/update_icon()
 	var/n_is = damage_state_text()
 	if(n_is != damage_state)
 		damage_state = n_is
@@ -506,7 +551,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 // new damage icon system
 // returns just the brute/burn damage code
-/datum/organ/external/proc/damage_state_text()
+/obj/item/organ/external/proc/damage_state_text()
 	if(status & ORGAN_DESTROYED)
 		return "--"
 
@@ -537,13 +582,13 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 ****************************************************/
 
 //Recursive setting of all child organs to amputated
-/datum/organ/external/proc/setAmputatedTree()
-	for(var/datum/organ/external/O in children)
+/obj/item/organ/external/proc/setAmputatedTree()
+	for(var/obj/item/organ/external/O in children)
 		O.amputated=amputated
 		O.setAmputatedTree()
 
 //Handles dismemberment
-/datum/organ/external/proc/droplimb(override = 0, no_explode = 0)
+/obj/item/organ/external/proc/droplimb(override = 0, no_explode = 0)
 	if(destspawn)
 		return
 	if(override)
@@ -559,7 +604,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			qdel(implant)
 
 		// If any organs are attached to this, destroy them
-		for(var/datum/organ/external/O in owner.organs)
+		for(var/obj/item/organ/external/O in owner.organs)
 			if(O.parent == src)
 				O.droplimb(1)
 
@@ -637,7 +682,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			   HELPERS
 ****************************************************/
 
-/datum/organ/external/proc/release_restraints()
+/obj/item/organ/external/proc/release_restraints()
 	if(owner.handcuffed && (body_part in list(ARM_LEFT, ARM_RIGHT, HAND_LEFT, HAND_RIGHT)))
 		owner.visible_message(\
 			"\The [owner.handcuffed.name] falls off of [owner.name].",\
@@ -652,7 +697,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 		owner.drop_from_inventory(owner.legcuffed)
 
-/datum/organ/external/proc/bandage()
+/obj/item/organ/external/proc/bandage()
 	var/rval = 0
 	src.status &= ~ORGAN_BLEEDING
 	for(var/datum/wound/W in wounds)
@@ -662,7 +707,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		W.bandaged = 1
 	return rval
 
-/datum/organ/external/proc/clamp_bleeding()
+/obj/item/organ/external/proc/clamp_bleeding()
 	var/rval = 0
 	src.status &= ~ORGAN_BLEEDING
 	for(var/datum/wound/W in wounds)
@@ -672,14 +717,14 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		W.clamped = 1
 	return rval
 
-/datum/organ/external/proc/salve()
+/obj/item/organ/external/proc/salve()
 	var/rval = 0
 	for(var/datum/wound/W in wounds)
 		rval |= !W.salved
 		W.salved = 1
 	return rval
 
-/datum/organ/external/proc/fracture()
+/obj/item/organ/external/proc/fracture()
 	if(status & ORGAN_BROKEN)
 		return
 	if(isnotnull(owner.species) && !owner.species.has_bones)
@@ -700,7 +745,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	if(prob(25))
 		release_restraints()
 
-/datum/organ/external/proc/robotize()
+/obj/item/organ/external/proc/robotize()
 	src.status &= ~ORGAN_BROKEN
 	src.status &= ~ORGAN_BLEEDING
 	src.status &= ~ORGAN_SPLINTED
@@ -709,28 +754,28 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	src.status &= ~ORGAN_DESTROYED
 	src.status |= ORGAN_ROBOT
 	src.destspawn = 0
-	for(var/datum/organ/external/T in children)
+	for(var/obj/item/organ/external/T in children)
 		if(T)
 			T.robotize()
 
-/datum/organ/external/proc/mutate()
+/obj/item/organ/external/proc/mutate()
 	src.status |= ORGAN_MUTATED
 	owner.update_body()
 
-/datum/organ/external/proc/unmutate()
+/obj/item/organ/external/proc/unmutate()
 	src.status &= ~ORGAN_MUTATED
 	owner.update_body()
 
-/datum/organ/external/proc/get_damage()	//returns total damage
+/obj/item/organ/external/proc/get_damage()	//returns total damage
 	return max(brute_dam + burn_dam - perma_injury, perma_injury)	//could use health?
 
-/datum/organ/external/proc/has_infected_wound()
+/obj/item/organ/external/proc/has_infected_wound()
 	for(var/datum/wound/W in wounds)
 		if(W.germ_level > 150)
 			return TRUE
 	return FALSE
 
-/datum/organ/external/get_icon(gender = "")
+/obj/item/organ/external/proc/get_icon(gender = "")
 	if(status & ORGAN_ROBOT && !(owner.species && HAS_SPECIES_FLAGS(owner.species, SPECIES_FLAG_IS_SYNTHETIC)))
 		var/has_robotic_icon = isnotnull(owner.species.robotic_icon)
 		var/icon/robotic = new /icon(has_robotic_icon ? owner.species.robotic_icon : owner.race_icon, "[icon_name][gender ? "_[gender]" : ""]")
@@ -744,17 +789,17 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	return new /icon(owner.race_icon, "[icon_name][gender ? "_[gender]" : ""]")
 
 
-/datum/organ/external/proc/is_usable()
+/obj/item/organ/external/proc/is_usable()
 	return !(status & (ORGAN_DESTROYED|ORGAN_MUTATED|ORGAN_DEAD))
 
-/datum/organ/external/proc/is_broken()
+/obj/item/organ/external/proc/is_broken()
 	return ((status & ORGAN_BROKEN) && !(status & ORGAN_SPLINTED))
 
-/datum/organ/external/proc/is_malfunctioning()
+/obj/item/organ/external/proc/is_malfunctioning()
 	return ((status & ORGAN_ROBOT) && prob(brute_dam + burn_dam))
 
 //for arms and hands
-/datum/organ/external/proc/process_grasp(obj/item/c_hand, hand_name)
+/obj/item/organ/external/proc/process_grasp(obj/item/c_hand, hand_name)
 	if(!c_hand)
 		return
 
@@ -771,8 +816,10 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			   ORGAN DEFINES
 ****************************************************/
 
-/datum/organ/external/chest
+/obj/item/organ/external/chest
 	name = "chest"
+	icon_state = "torso_m"
+	organ_tag = "chest"
 	icon_name = "torso"
 	display_name = "chest"
 	max_damage = 75
@@ -780,8 +827,11 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	body_part = UPPER_TORSO
 
 
-/datum/organ/external/groin
+/obj/item/organ/external/groin
 	name = "groin"
+	icon_state = "groin_m"
+	organ_tag = "groin"
+	parent_organ = "chest"
 	icon_name = "groin"
 	display_name = "groin"
 	max_damage = 50
@@ -789,21 +839,27 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	body_part = LOWER_TORSO
 
 
-/datum/organ/external/l_arm
-	name = "l_arm"
+/obj/item/organ/external/l_arm
+	name = "left arm"
+	icon_state = "l_arm"
+	organ_tag = "l_arm"
+	parent_organ = "chest"
 	display_name = "left arm"
 	icon_name = "l_arm"
 	max_damage = 50
 	min_broken_damage = 20
 	body_part = ARM_LEFT
 
-/datum/organ/external/l_arm/process()
+/obj/item/organ/external/l_arm/process()
 	..()
 	process_grasp(owner.l_hand, "left hand")
 
 
-/datum/organ/external/l_leg
-	name = "l_leg"
+/obj/item/organ/external/l_leg
+	name = "left leg"
+	icon_state = "l_leg"
+	organ_tag = "l_leg"
+	parent_organ = "groin"
 	display_name = "left leg"
 	icon_name = "l_leg"
 	max_damage = 50
@@ -812,21 +868,27 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	icon_position = LEFT
 
 
-/datum/organ/external/r_arm
-	name = "r_arm"
+/obj/item/organ/external/r_arm
+	name = "right arm"
+	icon_state = "r_arm"
+	organ_tag = "r_arm"
+	parent_organ = "chest"
 	display_name = "right arm"
 	icon_name = "r_arm"
 	max_damage = 50
 	min_broken_damage = 20
 	body_part = ARM_RIGHT
 
-/datum/organ/external/r_arm/process()
+/obj/item/organ/external/r_arm/process()
 	..()
 	process_grasp(owner.r_hand, "right hand")
 
 
-/datum/organ/external/r_leg
-	name = "r_leg"
+/obj/item/organ/external/r_leg
+	name = "right leg"
+	icon_state = "r_leg"
+	organ_tag = "r_leg"
+	parent_organ = "groin"
 	display_name = "right leg"
 	icon_name = "r_leg"
 	max_damage = 50
@@ -835,8 +897,11 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	icon_position = RIGHT
 
 
-/datum/organ/external/l_foot
-	name = "l_foot"
+/obj/item/organ/external/l_foot
+	name = "left foot"
+	icon_state = "l_foot"
+	organ_tag = "l_foot"
+	parent_organ = "l_leg"
 	display_name = "left foot"
 	icon_name = "l_foot"
 	max_damage = 30
@@ -845,8 +910,11 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	icon_position = LEFT
 
 
-/datum/organ/external/r_foot
-	name = "r_foot"
+/obj/item/organ/external/r_foot
+	name = "right foot"
+	icon_state = "r_foot"
+	organ_tag = "r_foot"
+	parent_organ = "r_leg"
 	display_name = "right foot"
 	icon_name = "r_foot"
 	max_damage = 30
@@ -855,34 +923,43 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	icon_position = RIGHT
 
 
-/datum/organ/external/r_hand
-	name = "r_hand"
+/obj/item/organ/external/r_hand
+	name = "right hand"
+	icon_state = "r_hand"
+	organ_tag = "r_hand"
+	parent_organ = "r_arm"
 	display_name = "right hand"
 	icon_name = "r_hand"
 	max_damage = 30
 	min_broken_damage = 15
 	body_part = HAND_RIGHT
 
-/datum/organ/external/r_hand/process()
+/obj/item/organ/external/r_hand/process()
 	..()
 	process_grasp(owner.r_hand, "right hand")
 
 
-/datum/organ/external/l_hand
-	name = "l_hand"
+/obj/item/organ/external/l_hand
+	name = "left hand"
+	icon_state = "l_hand"
+	organ_tag = "l_hand"
+	parent_organ = "l_arm"
 	display_name = "left hand"
 	icon_name = "l_hand"
 	max_damage = 30
 	min_broken_damage = 15
 	body_part = HAND_LEFT
 
-/datum/organ/external/l_hand/process()
+/obj/item/organ/external/l_hand/process()
 	..()
 	process_grasp(owner.l_hand, "left hand")
 
 
-/datum/organ/external/head
+/obj/item/organ/external/head
 	name = "head"
+	icon_state = "head_m"
+	organ_tag = "head"
+	parent_organ = "chest"
 	icon_name = "head"
 	display_name = "head"
 	max_damage = 75
@@ -890,7 +967,12 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	body_part = HEAD
 	var/disfigured = FALSE // Makes everybody see our owner as unknown, until their face is fixed.
 
-/datum/organ/external/head/get_icon()
+	// These are only used after we've come off.
+	var/mob/living/brain/brainmob
+	var/obj/item/organ/internal/brain/brain = null // The brain that's inside of us, or null if it's been taken out.
+	var/brain_op_stage = 0
+
+/obj/item/organ/external/head/get_icon()
 	if(!owner)
 	 return ..()
 	var/g = "m"
@@ -901,7 +983,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	else
 		. = new /icon(owner.race_icon, "[icon_name]_[g]")
 
-/datum/organ/external/head/take_damage(brute, burn, sharp, edge, used_weapon = null, list/forbidden_limbs = list())
+/obj/item/organ/external/head/take_damage(brute, burn, sharp, edge, used_weapon = null, list/forbidden_limbs = list())
 	. = ..(brute, burn, sharp, edge, used_weapon, forbidden_limbs)
 	if(!disfigured)
 		if(brute_dam > 40)
@@ -910,7 +992,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		if(burn_dam > 40)
 			disfigure("burn")
 
-/datum/organ/external/head/proc/disfigure(type = "brute")
+/obj/item/organ/external/head/proc/disfigure(type = "brute")
 	if(disfigured)
 		return
 	if(type == "brute")
@@ -924,16 +1006,11 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	disfigured = TRUE
 
 /****************************************************
-			   EXTERNAL ORGAN ITEMS
+			   SEVERED LIMBS
 ****************************************************/
 
-/obj/item/organ/external
-	icon = 'icons/mob/human_races/r_human.dmi'
-
-/obj/item/organ/external/New(loc, mob/living/carbon/human/H)
-	..(loc)
-	if(!istype(H))
-		return
+// Called when we've just come off of somebody, to make us look like we belong to them.
+/obj/item/organ/external/proc/on_severed(mob/living/carbon/human/H)
 	if(H.dna)
 		if(!blood_DNA)
 			blood_DNA = list()
@@ -965,46 +1042,9 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	dir = SOUTH
 	src.transform = turn(src.transform, rand(70,130))
 
-
-/****************************************************
-			   EXTERNAL ORGAN ITEMS DEFINES
-****************************************************/
-
-/obj/item/organ/external/l_arm
-	name = "left arm"
-	icon_state = "l_arm"
-/obj/item/organ/external/l_foot
-	name = "left foot"
-	icon_state = "l_foot"
-/obj/item/organ/external/l_hand
-	name = "left hand"
-	icon_state = "l_hand"
-/obj/item/organ/external/l_leg
-	name = "left leg"
-	icon_state = "l_leg"
-/obj/item/organ/external/r_arm
-	name = "right arm"
-	icon_state = "r_arm"
-/obj/item/organ/external/r_foot
-	name = "right foot"
-	icon_state = "r_foot"
-/obj/item/organ/external/r_hand
-	name = "right hand"
-	icon_state = "r_hand"
-/obj/item/organ/external/r_leg
-	name = "right leg"
-	icon_state = "r_leg"
-/obj/item/organ/external/head
-	name = "head"
-	icon_state = "head_m"
-	var/mob/living/brain/brainmob
-	var/obj/item/organ/internal/brain/brain = null // The brain that's inside of us, or null if it's been taken out.
-	var/brain_op_stage = 0
-
-/obj/item/organ/external/head/New(loc, mob/living/carbon/human/H)
-	if(istype(H))
-		src.icon_state = H.gender == MALE? "head_m" : "head_f"
-	..()
+/obj/item/organ/external/head/on_severed(mob/living/carbon/human/H)
+	icon_state = H.gender == MALE ? "head_m" : "head_f"
+	. = ..()
 	//Add (facial) hair.
 	if(H.f_style)
 		var/datum/sprite_accessory/facial_hair_style = GLOBL.facial_hair_styles_list[H.f_style]

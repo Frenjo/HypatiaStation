@@ -31,8 +31,8 @@
 
 // Robotic species have robotic limbs too, so this covers them.
 /mob/living/carbon/human/has_robotic_hands()
-	var/datum/organ/external/active_hand = get_active_hand_organ()
-	var/datum/organ/external/active_arm = get_organ(hand ? "l_arm" : "r_arm")
+	var/obj/item/organ/external/active_hand = get_active_hand_organ()
+	var/obj/item/organ/external/active_arm = get_organ(hand ? "l_arm" : "r_arm")
 	return (active_hand?.status & ORGAN_ROBOT) || (active_arm?.status & ORGAN_ROBOT)
 
 // Returns TRUE if we can help them work faster.

@@ -1,4 +1,4 @@
-/proc/spread_germs_to_organ(datum/organ/external/E, mob/living/carbon/human/user)
+/proc/spread_germs_to_organ(obj/item/organ/external/E, mob/living/carbon/human/user)
 	if(!istype(user) || !istype(E))
 		return
 

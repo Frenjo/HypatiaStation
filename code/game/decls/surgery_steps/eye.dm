@@ -9,7 +9,7 @@
 /decl/surgery_step/eye/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!hasorgans(target))
 		return FALSE
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
 		return FALSE
 	return target_zone == "eyes"
@@ -45,7 +45,7 @@
 
 /decl/surgery_step/eye/cut_open/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, slicing [target]'s eyes wth \the [tool]!"),
 		SPAN_WARNING("Your hand slips, slicing [target]'s eyes wth \the [tool]!")
@@ -82,7 +82,7 @@
 
 /decl/surgery_step/eye/lift_eyes/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, damaging [target]'s eyes with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, damaging [target]'s eyes with \the [tool]!")
@@ -120,7 +120,7 @@
 
 /decl/surgery_step/eye/mend_eyes/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, stabbing \the [tool] into [target]'s eye!"),
 		SPAN_WARNING("Your hand slips, stabbing \the [tool] into [target]'s eye!")
@@ -163,7 +163,7 @@
 
 /decl/surgery_step/eye/cauterize/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, searing [target]'s eyes with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, searing [target]'s eyes with \the [tool]!")

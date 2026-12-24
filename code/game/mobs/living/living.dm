@@ -315,7 +315,7 @@ default behaviour is:
 	var/t = shooter.get_target_zone()
 	if((t in list("eyes", "mouth")))
 		t = "head"
-	var/datum/organ/external/def_zone = ran_zone(t)
+	var/obj/item/organ/external/def_zone = ran_zone(t)
 	return def_zone
 
 

@@ -153,7 +153,7 @@
 	var/obj/item/implant/sad_trombone/womp = new /obj/item/implant/sad_trombone(H)
 	womp.imp_in = H
 	womp.implanted = TRUE
-	var/datum/organ/external/affected = H.organs_by_name["head"]
+	var/obj/item/organ/external/affected = H.organs_by_name["head"]
 	affected.implants.Add(womp)
 	womp.part = affected
 

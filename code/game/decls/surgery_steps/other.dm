@@ -15,7 +15,7 @@
 	max_duration = 90
 
 /decl/surgery_step/fix_vein/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
 	var/internal_bleeding = 0
 	for(var/datum/wound/W in affected.wounds)
@@ -26,7 +26,7 @@
 	return affected.open == 2 && internal_bleeding
 
 /decl/surgery_step/fix_vein/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] starts patching the damaged vein in [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO("You start patching the damaged vein in [target]'s [affected.display_name] with \the [tool].")
@@ -35,7 +35,7 @@
 	..()
 
 /decl/surgery_step/fix_vein/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] patches the damaged vein in [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO_B("You patch the damaged vein in [target]'s [affected.display_name] with \the [tool].")
@@ -50,7 +50,7 @@
 		H.bloody_hands(target, 0)
 
 /decl/surgery_step/fix_vein/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, smearing [tool] in the incision in [target]'s [affected.display_name]!"),
 		SPAN_WARNING("Your hand slips, smearing [tool] in the incision in [target]'s [affected.display_name]!")

@@ -1,5 +1,5 @@
 /mob/living/carbon/human/attack_hand(mob/living/carbon/human/M)
-	var/datum/organ/external/temp = M.get_active_hand_organ()
+	var/obj/item/organ/external/temp = M.get_active_hand_organ()
 	if(temp && !temp.is_usable())
 		to_chat(M, SPAN_WARNING("You can't use your [temp.display_name]."))
 		return
@@ -39,7 +39,7 @@
 				playsound(loc, 'sound/weapons/melee/punchmiss.ogg', 25, 1, -1)
 				visible_message(SPAN_DANGER("[M] has attempted to punch [src]!"))
 				return FALSE
-			var/datum/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
+			var/obj/item/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
 			var/armor_block = run_armor_check(affecting, "melee")
 
 			if(MUTATION_HULK in M.mutations)			damage += 5
@@ -132,7 +132,7 @@
 				visible_message(SPAN_DANGER("[M] attempted to [attack_verb] [src]!"))
 				return FALSE
 
-			var/datum/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
+			var/obj/item/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
 			var/armor_block = run_armor_check(affecting, "melee")
 
 			if(MUTATION_HULK in M.mutations)
@@ -160,7 +160,7 @@
 
 			if(wear_uniform)
 				wear_uniform.add_fingerprint(M)
-			var/datum/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
+			var/obj/item/organ/external/affecting = get_organ(ran_zone(M.get_target_zone()))
 
 			if(istype(r_hand, /obj/item/gun) || istype(l_hand, /obj/item/gun))
 				var/obj/item/gun/W = null
@@ -247,7 +247,7 @@
 		SPAN_INFO("You check yourself for injuries.") \
 	)
 
-	for(var/datum/organ/external/org in organs)
+	for(var/obj/item/organ/external/org in organs)
 		var/status = ""
 		var/brutedamage = org.brute_dam
 		var/burndamage = org.burn_dam

@@ -203,7 +203,7 @@
 					updatehealth()
 
 			if(damage && length(organs))
-				var/datum/organ/external/O = pick(organs)
+				var/obj/item/organ/external/O = pick(organs)
 				if(istype(O))
 					O.add_autopsy_data("Radiation Poisoning", damage)
 

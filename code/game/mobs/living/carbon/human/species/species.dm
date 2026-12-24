@@ -153,54 +153,40 @@
 /decl/species/proc/create_organs(mob/living/carbon/human/H)
 	SHOULD_CALL_PARENT(TRUE)
 
-	// Trying to work out why species changes aren't fixing organs properly.
-	if(isnotnull(H.organs))
-		H.organs.Cut()
-	for(var/obj/item/organ/internal/old_organ in H.internal_organs?.Copy())
-		qdel(old_organ)
-	if(isnotnull(H.organs_by_name))
-		H.organs_by_name.Cut()
-	if(isnotnull(H.internal_organs_by_name))
-		H.internal_organs_by_name.Cut()
-
-	H.organs = list()
-	H.internal_organs = list()
-	H.internal_organs_by_name = list()
-
 	// This is a basic humanoid limb setup.
-	// Each limb is made after the one it's attached to, so that it can be given its parent.
-	var/datum/organ/external/chest = new /datum/organ/external/chest()
-	var/datum/organ/external/groin = new /datum/organ/external/groin(chest)
-	var/datum/organ/external/l_arm = new /datum/organ/external/l_arm(chest)
-	var/datum/organ/external/r_arm = new /datum/organ/external/r_arm(chest)
-	var/datum/organ/external/l_leg = new /datum/organ/external/l_leg(groin)
-	var/datum/organ/external/r_leg = new /datum/organ/external/r_leg(groin)
-	H.organs_by_name = list(
-		"chest" = chest,
-		"groin" = groin,
-		"head" = new /datum/organ/external/head(chest),
-		"l_arm" = l_arm,
-		"r_arm" = r_arm,
-		"r_leg" = r_leg,
-		"l_leg" = l_leg,
-		"l_hand" = new /datum/organ/external/l_hand(l_arm),
-		"r_hand" = new /datum/organ/external/r_hand(r_arm),
-		"l_foot" = new /datum/organ/external/l_foot(l_leg),
-		"r_foot" = new /datum/organ/external/r_foot(r_leg)
+	// Each limb is made after the one it's attached to, so that it can find its parent.
+	var/static/list/limb_types = list(
+		/obj/item/organ/external/chest,
+		/obj/item/organ/external/groin,
+		/obj/item/organ/external/head,
+		/obj/item/organ/external/l_arm,
+		/obj/item/organ/external/r_arm,
+		/obj/item/organ/external/r_leg,
+		/obj/item/organ/external/l_leg,
+		/obj/item/organ/external/l_hand,
+		/obj/item/organ/external/r_hand,
+		/obj/item/organ/external/l_foot,
+		/obj/item/organ/external/r_foot
 	)
 
+	for(var/obj/item/organ/internal/old_organ in H.internal_organs.Copy())
+		qdel(old_organ)
+	var/list/obj/item/organ/external/old_limbs = H.organs.Copy()
+	for_no_type_check(var/obj/item/organ/external/old_limb, old_limbs)
+		old_limb.remove()
+
+	for(var/limb_type in limb_types)
+		new limb_type(H)
 	for(var/organ in has_organ)
 		var/organ_type = has_organ[organ]
 		new organ_type(H)
 
-	for(var/name in H.organs_by_name)
-		H.organs.Add(H.organs_by_name[name])
-
-	for(var/datum/organ/external/O in H.organs)
-		O.owner = H
+	for_no_type_check(var/obj/item/organ/external/old_limb, old_limbs)
+		old_limb.move_items_to(H.organs_by_name[old_limb.organ_tag])
+		qdel(old_limb)
 
 	if(HAS_SPECIES_FLAGS(src, SPECIES_FLAG_IS_SYNTHETIC))
-		for(var/datum/organ/external/E in H.organs)
+		for(var/obj/item/organ/external/E in H.organs)
 			if(E.status & ORGAN_CUT_AWAY || E.status & ORGAN_DESTROYED)
 				continue
 			E.status |= ORGAN_ROBOT

@@ -50,7 +50,7 @@
 	if(!iscarbon(M))
 		return
 
-	var/datum/organ/external/temp = M.get_active_hand_organ()
+	var/obj/item/organ/external/temp = M.get_active_hand_organ()
 	if(temp && !temp.is_usable())
 		to_chat(M, SPAN_WARNING("You can't use your [temp.display_name]!"))
 		return

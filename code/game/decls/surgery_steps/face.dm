@@ -9,7 +9,7 @@
 /decl/surgery_step/face/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!hasorgans(target))
 		return FALSE
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
 		return FALSE
 	return target_zone == "mouth"
@@ -43,7 +43,7 @@
 	target.op_stage.face = 1
 
 /decl/surgery_step/generic/cut_face/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, slicing [target]'s throat wth \the [tool]!"),
 		SPAN_WARNING("Your hand slips, slicing [target]'s throat wth \the [tool]!")
@@ -115,7 +115,7 @@
 	target.op_stage.face = 3
 
 /decl/surgery_step/face/fix_face/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, tearing skin on [target]'s face with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, tearing skin on [target]'s face with \the [tool]!")
@@ -145,7 +145,7 @@
 	..()
 
 /decl/surgery_step/face/cauterize/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] cauterizes the incision on [target]'s face and neck with \the [tool]."),
 		SPAN_INFO_B("You cauterize the incision on [target]'s face and neck with \the [tool].")
@@ -153,12 +153,12 @@
 	affected.open = 0
 	affected.status &= ~ORGAN_BLEEDING
 	if(target.op_stage.face == 3)
-		var/datum/organ/external/head/h = affected
+		var/obj/item/organ/external/head/h = affected
 		h.disfigured = FALSE
 	target.op_stage.face = 0
 
 /decl/surgery_step/face/cauterize/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, leaving a small burn on [target]'s face with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, leaving a small burn on [target]'s face with \the [tool]!")

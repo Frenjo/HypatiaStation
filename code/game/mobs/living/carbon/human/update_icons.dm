@@ -195,7 +195,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 	// first check whether something actually changed about damage appearance
 	var/damage_appearance = "[species.type]"
 
-	for(var/datum/organ/external/O in organs)
+	for(var/obj/item/organ/external/O in organs)
 		if(O.status & ORGAN_DESTROYED)
 			damage_appearance += "d"
 		else
@@ -212,7 +212,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 	var/image/standing_image = new /image("icon" = standing)
 
 	// blend the individual damage states with our icons
-	for(var/datum/organ/external/O in organs)
+	for(var/obj/item/organ/external/O in organs)
 		if(!(O.status & ORGAN_DESTROYED))
 			O.update_icon()
 			if(O.damage_state == "00")
@@ -258,8 +258,8 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 	stand_icon = new(species.icon_template ? species.icon_template : 'icons/mob/human.dmi',"blank")
 
 	var/icon_key = "[species.type][g]"
-	for(var/datum/organ/external/part in organs)
-		if(istype(part, /datum/organ/external/head) && !(part.status & ORGAN_DESTROYED))
+	for(var/obj/item/organ/external/part in organs)
+		if(istype(part, /obj/item/organ/external/head) && !(part.status & ORGAN_DESTROYED))
 			has_head = 1
 
 		if(part.status & ORGAN_DESTROYED)
@@ -287,16 +287,16 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		//Icon is not cached, generate and store it.
 		//Robotic limbs are handled in get_icon() so all we worry about are missing or dead limbs.
 		//No icon stored, so we need to start with a basic one.
-		var/datum/organ/external/chest = get_organ("chest")
+		var/obj/item/organ/external/chest = get_organ("chest")
 		base_icon = chest.get_icon(g)
 
-		for(var/datum/organ/external/part in organs)
+		for(var/obj/item/organ/external/part in organs)
 			var/icon/temp //Hold the bodypart icon for processing.
 
 			if(part == chest || part.status & ORGAN_DESTROYED) // The chest is what everything else gets drawn on to.
 				continue
 
-			if(istype(part, /datum/organ/external/groin) || istype(part, /datum/organ/external/head))
+			if(istype(part, /obj/item/organ/external/groin) || istype(part, /obj/item/organ/external/head))
 				temp = part.get_icon(g)
 			else
 				temp = part.get_icon()
@@ -387,7 +387,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 	//Reset our hair
 	overlays_standing[HAIR_LAYER] = null
 
-	var/datum/organ/external/head/head_organ = get_organ("head")
+	var/obj/item/organ/external/head/head_organ = get_organ("head")
 	if(!head_organ || (head_organ.status & ORGAN_DESTROYED))
 		if(update_icons)
 			update_icons()

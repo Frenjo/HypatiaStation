@@ -115,7 +115,7 @@
 	vox.add_language(/decl/language/vox)
 	vox.h_style = "Short Vox Quills"
 	vox.f_style = "Shaved"
-	for(var/datum/organ/external/limb in vox.organs)
+	for(var/obj/item/organ/external/limb in vox.organs)
 		limb.status &= ~(ORGAN_DESTROYED | ORGAN_ROBOT)
 	strip_equipment(vox)
 	equip_vox_raider(vox)

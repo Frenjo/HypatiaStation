@@ -17,7 +17,7 @@
 /decl/surgery_step/organ/proc/can_reach(mob/living/carbon/human/target, target_zone)
 	if(!hasorgans(target))
 		return FALSE
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(isnull(affected) || (affected.status & ORGAN_DESTROYED))
 		return FALSE
 
@@ -82,7 +82,7 @@
 	max_duration = 110
 
 /decl/surgery_step/organ/cut_away/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	var/obj/item/organ/internal/organ = target.op_stage.chosen_organs[tool]
 	user.visible_message(
 		SPAN_INFO("[user] starts to separate [target]'s [organ.name] with \the [tool]."),
@@ -108,7 +108,7 @@
 
 /decl/surgery_step/organ/cut_away/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	..()
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, slicing an artery inside [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, slicing an artery inside [target]'s [affected.display_name] with \the [tool]!")
@@ -151,7 +151,7 @@
 
 /decl/surgery_step/organ/remove/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	..()
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, damaging [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, damaging [target]'s [affected.display_name] with \the [tool]!")
@@ -192,7 +192,7 @@
 
 /decl/surgery_step/organ/reattach/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	..()
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, damaging the flesh in [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, damaging the flesh in [target]'s [affected.display_name] with \the [tool]!")
@@ -210,7 +210,7 @@
 /decl/surgery_step/organ/insert/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!can_reach(target, target_zone))
 		return FALSE
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return !affected.cavity
 
 /decl/surgery_step/organ/insert/prepare(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -230,7 +230,7 @@
 	return TRUE
 
 /decl/surgery_step/organ/insert/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] starts transplanting \the [tool] into [target]'s [affected.display_name]."),
 		SPAN_INFO("You start transplanting \the [tool] into [target]'s [affected.display_name].")
@@ -240,7 +240,7 @@
 
 // It still has to be attached before it'll work.
 /decl/surgery_step/organ/insert/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	var/obj/item/organ/internal/organ = tool
 	if(isnotnull(target.internal_organs_by_name[organ.organ_tag])) // Somebody else got there first.
 		return

@@ -46,7 +46,7 @@ emp_act
 
 //BEGIN BOOK'S TASER NERF.
 	if(istype(P, /obj/projectile/energy/electrode))
-		var/datum/organ/external/select_area = get_organ(def_zone) // We're checking the outside, buddy!
+		var/obj/item/organ/external/select_area = get_organ(def_zone) // We're checking the outside, buddy!
 		var/list/body_parts = list(head, wear_mask, wear_suit, wear_uniform, gloves, shoes) // What all are we checking?
 		// var/deflectchance=90 //Is it a CRITICAL HIT with that taser?
 		for(var/bp in body_parts) //Make an unregulated var to pass around.
@@ -77,7 +77,7 @@ emp_act
 		return
 //END TASER NERF
 
-	var/datum/organ/external/organ = get_organ(check_zone(def_zone))
+	var/obj/item/organ/external/organ = get_organ(check_zone(def_zone))
 	var/armor = checkarmor(organ, "bullet")
 	if((P.embed && prob(20 + max(P.damage - armor, -10))) && P.damage_type == BRUTE)
 		var/obj/item/shard/shrapnel/SP = new()
@@ -100,18 +100,18 @@ emp_act
 	if(def_zone)
 		if(isorgan(def_zone))
 			return checkarmor(def_zone, type)
-		var/datum/organ/external/affecting = get_organ(ran_zone(def_zone))
+		var/obj/item/organ/external/affecting = get_organ(ran_zone(def_zone))
 		return checkarmor(affecting, type)
 		//If a specific bodypart is targetted, check how that bodypart is protected and return the value.
 
 	//If you don't specify a bodypart, it checks ALL your bodyparts for protection, and averages out the values
-	for(var/datum/organ/external/organ in organs)
+	for(var/obj/item/organ/external/organ in organs)
 		armorval += checkarmor(organ, type)
 		organnum++
 	return (armorval/max(organnum, 1))
 
 
-/mob/living/carbon/human/proc/checkarmor(datum/organ/external/def_zone, type)
+/mob/living/carbon/human/proc/checkarmor(obj/item/organ/external/def_zone, type)
 	if(!type)
 		return 0
 	var/protection = 0
@@ -171,7 +171,7 @@ emp_act
 		if(is_own_organ(O)) // These are handled below.
 			continue
 		O.emp_act(severity)
-	for(var/datum/organ/external/O  in organs)
+	for(var/obj/item/organ/external/O  in organs)
 		if(O.status & ORGAN_DESTROYED)
 			continue
 		O.emp_act(severity)
@@ -196,7 +196,7 @@ emp_act
 		visible_message(SPAN_DANGER("[user] misses [src] with \the [I]!"))
 		return FALSE
 
-	var/datum/organ/external/affecting = get_organ(target_zone)
+	var/obj/item/organ/external/affecting = get_organ(target_zone)
 	if(!affecting)
 		return FALSE
 	if(affecting.status & ORGAN_DESTROYED)

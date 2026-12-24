@@ -44,10 +44,6 @@
 	//prev_gender = gender // Debug for plural genders
 	make_blood()
 
-/mob/living/carbon/human/Destroy()
-	QDEL_LIST(organs)
-	return ..()
-
 /mob/living/carbon/human/Stat()
 	..()
 	statpanel(PANEL_STATUS)
@@ -140,7 +136,7 @@
 	var/update = 0
 
 	// focus most of the blast on one organ
-	var/datum/organ/external/take_blast = pick(organs)
+	var/obj/item/organ/external/take_blast = pick(organs)
 	update |= take_blast.take_damage(b_loss * 0.9, f_loss * 0.9, used_weapon = "Explosive blast")
 
 	// distribute the remaining 10% on all limbs equally
@@ -149,8 +145,8 @@
 
 	var/weapon_message = "Explosive Blast"
 
-	for(var/datum/organ/external/temp in organs)
-		switch(temp.name)
+	for(var/obj/item/organ/external/temp in organs)
+		switch(temp.organ_tag)
 			if("head")
 				update |= temp.take_damage(b_loss * 0.2, f_loss * 0.2, used_weapon = weapon_message)
 			if("chest")
@@ -180,13 +176,13 @@
 		return
 	to_chat(src, SPAN_WARNING("The blob attacks you!"))
 	var/dam_zone = pick("chest", "l_hand", "r_hand", "l_leg", "r_leg")
-	var/datum/organ/external/affecting = get_organ(ran_zone(dam_zone))
+	var/obj/item/organ/external/affecting = get_organ(ran_zone(dam_zone))
 	apply_damage(rand(30, 40), BRUTE, affecting, run_armor_check(affecting, "melee"))
 
 /mob/living/carbon/human/meteorhit(obj/O)
 	visible_message(SPAN_DANGER("[src] has been hit by [O]!"))
 	if(health > 0)
-		var/datum/organ/external/affecting = get_organ(pick("chest", "chest", "chest", "head"))
+		var/obj/item/organ/external/affecting = get_organ(pick("chest", "chest", "chest", "head"))
 		if(!affecting)
 			return
 		if(istype(O, /obj/effect/immovablerod))
@@ -199,13 +195,13 @@
 	return
 
 /mob/living/carbon/human/take_animal_damage(mob/living/attacker, damage)
-	var/datum/organ/external/affecting = get_organ(ran_zone(pick("chest", "l_hand", "r_hand", "l_leg", "r_leg")))
+	var/obj/item/organ/external/affecting = get_organ(ran_zone(pick("chest", "l_hand", "r_hand", "l_leg", "r_leg")))
 	apply_damage(damage, attacker.melee_damage_type, affecting, run_armor_check(affecting, "melee"))
 
 /mob/living/carbon/human/proc/is_mindshield_implanted()
 	for(var/L in contents)
 		if(istype(L, /obj/item/implant/mindshield))
-			for(var/datum/organ/external/O in organs)
+			for(var/obj/item/organ/external/O in organs)
 				if(L in O.implants)
 					return TRUE
 	return FALSE
@@ -213,7 +209,7 @@
 /mob/living/carbon/human/proc/is_loyalty_implanted()
 	for(var/L in contents)
 		if(istype(L, /obj/item/implant/loyalty))
-			for(var/datum/organ/external/O in organs)
+			for(var/obj/item/organ/external/O in organs)
 				if(L in O.implants)
 					return TRUE
 	return FALSE
@@ -236,7 +232,7 @@
 
 		var/dam_zone = pick("head", "chest", "l_arm", "r_arm", "l_leg", "r_leg", "groin")
 
-		var/datum/organ/external/affecting = get_organ(ran_zone(dam_zone))
+		var/obj/item/organ/external/affecting = get_organ(ran_zone(dam_zone))
 		var/armor_block = run_armor_check(affecting, "melee")
 		apply_damage(damage, BRUTE, affecting, armor_block)
 
@@ -382,7 +378,7 @@
 
 //Returns "Unknown" if facially disfigured and real_name if not. Useful for setting name when polyacided or when updating a human's name variable
 /mob/living/carbon/human/proc/get_face_name()
-	var/datum/organ/external/head/head = get_organ("head")
+	var/obj/item/organ/external/head/head = get_organ("head")
 	if(!head || head.disfigured || (head.status & ORGAN_DESTROYED) || !real_name || (MUTATION_HUSK in mutations) || (MUTATION_SKELETON in mutations))	//disfigured. use id-name if possible
 		return "Unknown"
 	return real_name
@@ -879,7 +875,7 @@
 		germ_level += n
 
 /mob/living/carbon/human/revive()
-	for(var/datum/organ/external/O in organs)
+	for(var/obj/item/organ/external/O in organs)
 		O.status &= ~ORGAN_BROKEN
 		O.status &= ~ORGAN_BLEEDING
 		O.status &= ~ORGAN_SPLINTED
@@ -891,7 +887,7 @@
 		O.wounds.Cut()
 		O.heal_damage(1000, 1000, 1, 1)
 
-	var/datum/organ/external/head/h = organs_by_name["head"]
+	var/obj/item/organ/external/head/h = organs_by_name["head"]
 	h.disfigured = FALSE
 
 	for(var/obj/item/organ/external/head/H in GLOBL.movable_atom_list)
@@ -989,7 +985,7 @@
 
 /mob/living/carbon/human/get_visible_implants(class = 0)
 	var/list/visible_implants = list()
-	for(var/datum/organ/external/organ in src.organs)
+	for(var/obj/item/organ/external/organ in src.organs)
 		for(var/obj/item/O in organ.implants)
 			if(!istype(O,/obj/item/implant) && O.w_class > class)
 				visible_implants += O
@@ -997,8 +993,8 @@
 	return(visible_implants)
 
 /mob/living/carbon/human/on_object_yanked(obj/item/object)
-	var/datum/organ/external/affected = null
-	for(var/datum/organ/external/limb in organs) // Find the limb that it's stuck in.
+	var/obj/item/organ/external/affected = null
+	for(var/obj/item/organ/external/limb in organs) // Find the limb that it's stuck in.
 		if(object in limb.implants)
 			affected = limb
 
@@ -1009,10 +1005,10 @@
 	//if(prob(10)) //I'M SO ANEMIC I COULD JUST -DIE-.
 	if(prob(40)) //I'M SO ANEMIC I COULD JUST -DIE-.
 		affected.wounds.Add(new /datum/wound/internal_bleeding(15))
-		custom_pain("Something tears wetly in your [affected] as [object] is pulled free!", 1)
+		custom_pain("Something tears wetly in your [affected.display_name] as [object] is pulled free!", 1)
 
 /mob/living/carbon/human/proc/handle_embedded_objects()
-	for(var/datum/organ/external/organ in src.organs)
+	for(var/obj/item/organ/external/organ in src.organs)
 		if(organ.status & ORGAN_SPLINTED) //Splints prevent movement.
 			continue
 		for(var/obj/item/O in organ.implants)
@@ -1179,7 +1175,7 @@
 		cured_limb_status |= ORGAN_MUTATED
 	if(!species.has_bones)
 		cured_limb_status |= ORGAN_BROKEN | ORGAN_SPLINTED
-	for_no_type_check(var/datum/organ/external/limb, organs)
+	for_no_type_check(var/obj/item/organ/external/limb, organs)
 		limb.status &= ~cured_limb_status
 
 	updatehealth()
@@ -1350,15 +1346,15 @@
 /mob/proc/is_own_organ(obj/item/item)
 	return FALSE
 
-/mob/living/carbon/human/is_own_organ(obj/item/item)
-	return (item in internal_organs) ? TRUE : FALSE
+/mob/living/carbon/human/is_own_organ(obj/item/organ/item)
+	return istype(item) && item.owner == src
 
 // Our organs can only be taken out of us by surgery.
 /mob/living/carbon/human/drop_from_inventory(obj/item/W)
 	return is_own_organ(W) ? FALSE : ..()
 
 /mob/living/carbon/human/get_contents()
-	return ..() - internal_organs
+	return ..() - internal_organs - organs
 
 /mob/living/carbon/human/has_brain()
 	if(internal_organs_by_name["brain"])

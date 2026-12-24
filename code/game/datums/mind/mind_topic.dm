@@ -171,7 +171,7 @@
 		switch(topic.get_str("implant"))
 			if("shieldremove")
 				for(var/obj/item/implant/mindshield/I in H.contents)
-					for(var/datum/organ/external/organs in H.organs)
+					for(var/obj/item/organ/external/organs in H.organs)
 						if(I in organs.implants)
 							qdel(I)
 							break
@@ -181,14 +181,14 @@
 				var/obj/item/implant/mindshield/shield = new/obj/item/implant/mindshield(H)
 				shield.imp_in = H
 				shield.implanted = 1
-				var/datum/organ/external/affected = H.organs_by_name["head"]
+				var/obj/item/organ/external/affected = H.organs_by_name["head"]
 				affected.implants.Add(shield)
 				shield.part = affected
 				to_chat(H, SPAN_DANGER("<font size=3>You have somehow become the recipient of a mindshield implant, and it just activated!</font>"))
 
 			if("loyaltyremove")
 				for(var/obj/item/implant/loyalty/I in H.contents)
-					for(var/datum/organ/external/organs in H.organs)
+					for(var/obj/item/organ/external/organs in H.organs)
 						if(I in organs.implants)
 							qdel(I)
 							break
@@ -198,7 +198,7 @@
 				var/obj/item/implant/loyalty/L = new/obj/item/implant/loyalty(H)
 				L.imp_in = H
 				L.implanted = 1
-				var/datum/organ/external/affected = H.organs_by_name["head"]
+				var/obj/item/organ/external/affected = H.organs_by_name["head"]
 				affected.implants.Add(L)
 				L.part = affected
 

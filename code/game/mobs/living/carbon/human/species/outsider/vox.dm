@@ -61,7 +61,7 @@
 	. = ..() // Create organs first.
 
 	// Now apply cortical stack.
-	var/datum/organ/external/affected = H.get_organ("head")
+	var/obj/item/organ/external/affected = H.get_organ("head")
 
 	// To avoid duplicates.
 	for(var/obj/item/implant/cortical/imp in H.contents)

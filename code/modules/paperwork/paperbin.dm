@@ -25,7 +25,7 @@
 
 
 /obj/item/paper_bin/attack_hand(mob/user)
-	var/datum/organ/external/temp = user.get_active_hand_organ()
+	var/obj/item/organ/external/temp = user.get_active_hand_organ()
 	if(temp && !temp.is_usable())
 		to_chat(user, SPAN_NOTICE("You try to move your [temp.display_name], but cannot!"))
 		return

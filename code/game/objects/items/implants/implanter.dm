@@ -47,7 +47,7 @@
 					imp.implanted = 1
 					if(ishuman(M))
 						var/mob/living/carbon/human/H = M
-						var/datum/organ/external/affected = H.get_organ(user.get_target_zone())
+						var/obj/item/organ/external/affected = H.get_organ(user.get_target_zone())
 						affected.implants.Add(imp)
 						imp.part = affected
 

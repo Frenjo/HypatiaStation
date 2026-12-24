@@ -23,7 +23,7 @@
 /decl/surgery_step/ribcage/saw_ribcage/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!istype(target))
 		return
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && target.op_stage.ribcage == 0 && affected.open >= 2
 
 /decl/surgery_step/ribcage/saw_ribcage/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -46,7 +46,7 @@
 		SPAN_WARNING("[user]'s hand slips, cracking [target]'s ribcage with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, cracking [target]'s ribcage with \the [tool]!")
 	)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	affected.createwound(CUT, 20)
 	affected.fracture()
 
@@ -81,7 +81,7 @@
 
 	// Whoops!
 	if(prob(10))
-		var/datum/organ/external/affected = target.get_organ(target_zone)
+		var/obj/item/organ/external/affected = target.get_organ(target_zone)
 		affected.fracture()
 
 /decl/surgery_step/ribcage/retract_ribcage/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -89,7 +89,7 @@
 		SPAN_WARNING("[user]'s hand slips, breaking [target]'s ribcage!"),
 		SPAN_WARNING("Your hand slips, breaking [target]'s ribcage!")
 	)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	affected.createwound(BRUISE, 20)
 	affected.fracture()
 
@@ -128,7 +128,7 @@
 		SPAN_WARNING("[user]'s hand slips, bending [target]'s ribs the wrong way!"),
 		SPAN_WARNING("Your hand slips, bending [target]'s ribs the wrong way!")
 	)
-	var/datum/organ/external/chest/affected = target.get_organ("chest")
+	var/obj/item/organ/external/chest/affected = target.get_organ("chest")
 	affected.createwound(BRUISE, 20)
 	affected.fracture()
 	if(prob(40))
@@ -217,7 +217,7 @@
 
 /decl/surgery_step/ribcage/fix_chest_internal/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/is_chest_organ_damaged = 0
-	var/datum/organ/external/chest/chest = target.get_organ("chest")
+	var/obj/item/organ/external/chest/chest = target.get_organ("chest")
 	for(var/obj/item/organ/internal/I in chest.internal_organs) if(I.damage > 0)
 		is_chest_organ_damaged = 1
 		break
@@ -232,7 +232,7 @@
 			tool_name = "the poultice"
 		else
 			tool_name = "the bandaid"
-	var/datum/organ/external/chest/chest = target.get_organ("chest")
+	var/obj/item/organ/external/chest/chest = target.get_organ("chest")
 	for(var/obj/item/organ/internal/I in chest.internal_organs)
 		if(I && I.damage > 0)
 			if(I.robotic < 2)
@@ -258,7 +258,7 @@
 			tool_name = "the poultice"
 		else
 			tool_name = "the bandaid"
-	var/datum/organ/external/chest/chest = target.get_organ("chest")
+	var/obj/item/organ/external/chest/chest = target.get_organ("chest")
 	for(var/obj/item/organ/internal/I in chest.internal_organs)
 		if(I && I.damage > 0)
 			if(I.robotic < 2)
@@ -274,7 +274,7 @@
 				)
 
 /decl/surgery_step/ribcage/fix_chest_internal/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/chest/affected = target.get_organ("chest")
+	var/obj/item/organ/external/chest/affected = target.get_organ("chest")
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, getting mess and tearing the inside of [target]'s chest with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, getting mess and tearing the inside of [target]'s chest with \the [tool]!")
@@ -313,7 +313,7 @@
 // Returns every mechanical organ in the provided person's chest that needs repairing.
 /decl/surgery_step/ribcage/fix_chest_internal_robot/proc/get_damaged_organs(mob/living/carbon/human/target)
 	. = list()
-	var/datum/organ/external/chest/chest = target.get_organ("chest")
+	var/obj/item/organ/external/chest/chest = target.get_organ("chest")
 	for(var/obj/item/organ/internal/organ in chest.internal_organs)
 		if(organ.robotic == 2 && organ.damage > 0)
 			. += organ

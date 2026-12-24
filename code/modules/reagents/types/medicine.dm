@@ -443,7 +443,7 @@
 			C.heal_organ_damage(2, 1)
 			if(ishuman(C))
 				var/mob/living/carbon/human/H = C
-				var/datum/organ/external/head/head = H.get_organ("head")
+				var/obj/item/organ/external/head/head = H.get_organ("head")
 				head?.disfigured = FALSE
 		if(35 to INFINITY)
 			C.adjustToxLoss(1)
@@ -462,7 +462,7 @@
 /datum/reagent/peridaxon/on_mob_life(mob/living/carbon/C)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
-		var/datum/organ/external/chest/chest = H.get_organ("chest")
+		var/obj/item/organ/external/chest/chest = H.get_organ("chest")
 		for(var/obj/item/organ/internal/I in chest.internal_organs)
 			if(I.damage > 0)
 				I.damage -= 0.20

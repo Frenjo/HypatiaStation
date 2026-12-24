@@ -121,7 +121,7 @@
 		to_chat(user, SPAN_WARNING("The nettle burns your bare hand!"))
 		if(ishuman(user))
 			var/organ = ((user.hand ? "l_":"r_") + "arm")
-			var/datum/organ/external/affecting = user.get_organ(organ)
+			var/obj/item/organ/external/affecting = user.get_organ(organ)
 			if(affecting.take_damage(0, force))
 				user.UpdateDamageIcon()
 		else
@@ -175,7 +175,7 @@
 	if(!user.gloves)
 		if(ishuman(user))
 			var/organ = ((user.hand ? "l_":"r_") + "arm")
-			var/datum/organ/external/affecting = user.get_organ(organ)
+			var/obj/item/organ/external/affecting = user.get_organ(organ)
 			if(affecting.take_damage(0, force))
 				user.UpdateDamageIcon()
 		else

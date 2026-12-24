@@ -66,10 +66,10 @@
 	// Handles limb damage.
 	if(ishuman(target) && show_limb_damage)
 		var/mob/living/carbon/human/H = target
-		var/list/datum/organ/external/damaged_organs = H.get_damaged_organs(TRUE, TRUE)
+		var/list/obj/item/organ/external/damaged_organs = H.get_damaged_organs(TRUE, TRUE)
 		if(length(damaged_organs) > 0)
 			output.Add(SPAN_INFO("Localised Damage (<font color='red'><em>Brute</em></font>/<font color='#FFA500'><em>Burn</em></font>):"))
-			for_no_type_check(var/datum/organ/external/organ, damaged_organs)
+			for_no_type_check(var/obj/item/organ/external/organ, damaged_organs)
 				var/organ_bleeding = (organ.status & ORGAN_BLEEDING) ? SPAN_DANGER("\[Bleeding\]") : ""
 				output.Add("\t [SPAN_INFO(capitalize(organ.display_name))]: [SPAN_WARNING(organ.brute_dam)][organ_bleeding] [SPAN_INFO("-")] <font color='#FFA500'>[organ.burn_dam]</font>")
 		else
@@ -133,20 +133,20 @@
 		var/mob/living/carbon/human/H = target
 		// Fractures and infected wounds.
 		for(var/organ_name in H.organs_by_name)
-			var/datum/organ/external/e = H.organs_by_name[organ_name]
+			var/obj/item/organ/external/e = H.organs_by_name[organ_name]
 			var/limb = e.display_name
 			if(e.status & ORGAN_BROKEN)
-				if((e.name == "l_arm" || e.name == "r_arm" || e.name == "l_leg" || e.name == "r_leg") && !(e.status & ORGAN_SPLINTED))
+				if((e.organ_tag == "l_arm" || e.organ_tag == "r_arm" || e.organ_tag == "l_leg" || e.organ_tag == "r_leg") && !(e.status & ORGAN_SPLINTED))
 					output.Add(SPAN_WARNING("Unsecured fracture in subject [limb]. Splinting recommended for transport."))
 			if(e.has_infected_wound())
 				output.Add(SPAN_WARNING("Infected wound detected in subject [limb]. Disinfection recommended."))
 		for(var/organ_name in H.organs_by_name)
-			var/datum/organ/external/e = H.organs_by_name[organ_name]
+			var/obj/item/organ/external/e = H.organs_by_name[organ_name]
 			if(e.status & ORGAN_BROKEN)
 				output.Add(SPAN_WARNING("Bone fractures detected. Advanced scanner required for location."))
 				break
 		// Internal bleeding.
-		for(var/datum/organ/external/e in H.organs)
+		for(var/obj/item/organ/external/e in H.organs)
 			for(var/datum/wound/W in e.wounds)
 				if(W.internal)
 					output.Add(SPAN_WARNING("Internal bleeding detected. Advanced scanner required for location."))
@@ -216,10 +216,10 @@
 		var/mob/living/carbon/human/H = target
 		if(!HAS_SPECIES_FLAGS(H.species, SPECIES_FLAG_IS_SYNTHETIC))
 			return
-		var/list/datum/organ/external/damaged_organs = H.get_damaged_organs(TRUE, TRUE)
+		var/list/obj/item/organ/external/damaged_organs = H.get_damaged_organs(TRUE, TRUE)
 		if(length(damaged_organs) > 0)
 			output.Add(SPAN_INFO("Localised Damage (<font color='red'><em>Brute</em></font>/<font color='#FFA500'><em>Electronics</em></font>):"))
-			for_no_type_check(var/datum/organ/external/organ, damaged_organs)
+			for_no_type_check(var/obj/item/organ/external/organ, damaged_organs)
 				output.Add("\t [SPAN_INFO(capitalize(organ.display_name))]: <font color='red'>[organ.brute_dam]</font> - <font color='#FFA500'>[organ.burn_dam]</font>")
 		else
 			output.Add("\t [SPAN_INFO("Components are OK.")]")
