@@ -19,7 +19,7 @@
 /obj/projectile/hivebotbullet/slag/CanPass(atom/movable/mover, turf/target, height = 0, air_group = 0)
 	return istype(mover, /obj/projectile/hivebotbullet/slag) || ..()
 
-// Only humans put themselves out again, so nobody else can be set alight.
+// This only sets people alight, not animals or machines.
 /obj/projectile/hivebotbullet/slag/on_hit(atom/target, blocked = 0)
 	. = ..()
 	if(!. || !ishuman(target))

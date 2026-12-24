@@ -51,6 +51,9 @@
 	on = FALSE
 	set_light(0)
 
+/mob/living/bot/restore_light()
+	set_light(on ? initial(light_range) : 0)
+
 /mob/living/bot/proc/explode()
 	SHOULD_CALL_PARENT(TRUE)
 	qdel(src)

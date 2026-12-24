@@ -91,6 +91,9 @@
 	set_light(3)
 	luminosity = TRUE
 
+/mob/living/simple/hostile/swarmer/restore_light()
+	set_light(luminosity ? 3 : 0)
+
 /mob/living/simple/hostile/swarmer/proc/repair_self()
 	if(!isturf(loc))
 		return

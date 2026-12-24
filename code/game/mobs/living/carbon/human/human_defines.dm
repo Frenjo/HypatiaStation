@@ -1,6 +1,8 @@
 /mob/living/carbon/human
 	hud_type = /datum/hud/human
 
+	fire_burnout = 0 // We have to be put out.
+
 	mob_bump_flag = HUMAN
 	mob_push_flags = ALLMOBS
 	mob_swap_flags = ALLMOBS

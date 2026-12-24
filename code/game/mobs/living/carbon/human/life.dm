@@ -28,14 +28,9 @@
 	var/temperature_alert = 0
 	var/in_stasis = 0
 
-/mob/living/carbon/human/Life()
-	set background = BACKGROUND_ENABLED
-
-	// This duplicates some checks that are found later on (. = ..()) but it's necessary to prevent...
-	// ... the blinded, fire_alert, life_tick and in_stasis variables being updated when they shouldn't be.
-	if(isnull(loc))
-		return
-	if(monkeyizing)
+/mob/living/carbon/human/begin_life()
+	. = ..()
+	if(!.)
 		return
 
 	/*
@@ -46,91 +41,55 @@
 		if(gender in list(PLURAL, NEUTER))
 			message_admins("[src] ([ckey]) gender has been changed to plural or neuter. Please record what has happened recently to the person and then notify coders. (<A href='byond://?_src_=holder;adminmoreinfo=\ref[src]'>?</A>)  (<A href='byond://?_src_=vars;Vars=\ref[src]'>VV</A>) (<A href='byond://?priv_msg=\ref[src]'>PM</A>) (<A href='byond://?_src_=holder;adminplayerobservejump=\ref[src]'>JMP</A>)")
 	*/
-	//Apparently, the person who wrote this code designed it so that
-	//blinded get reset each cycle and then get activated later in the
-	//code. Very ugly. I dont care. Moving this stuff here so its easy
-	//to find it.
-	blinded = null
 	fire_alert = 0 //Reset this here, because both breathe() and handle_environment() have a chance to set it.
 
 	//TODO: seperate this out
 	// update the current life tick, can be used to e.g. only do something every 4 ticks
 	life_tick++
+	if(life_tick % 30 == 15)
+		hud_updateflag = HUD_UPDATE_ALL
 
 	var/obj/structure/closet/body_bag/cryo/stasis_bag = loc
 	in_stasis = istype(stasis_bag) && !stasis_bag.opened
 	if(in_stasis)
 		stasis_bag.used++
 
-	// This is here due to the wonky way that blinded, fire_alert and in_stasis are set.
-	. = ..()
-
-	if(life_tick % 30 == 15)
-		hud_updateflag = HUD_UPDATE_ALL
-
 	voice = GetVoice()
 
-	//No need to update all of these procs if the guy is dead.
-	if(stat != DEAD && !in_stasis)
-		if(global.PCair.current_cycle % 4 == 2 || failed_last_breath) 	//First, resolve location and get a breath
-			breathe() 				//Only try to take a breath every 4 ticks, unless suffocating
+/mob/living/carbon/human/handle_living_steps()
+	. = ..()
+	//stuff in the stomach
+	handle_stomach()
 
-		else //Still give containing object the chance to interact
-			if(isobj(loc))
-				var/obj/location_as_object = loc
-				location_as_object.handle_internal_lifeform(src, 0)
+	handle_shock()
 
-		//Updates the number of stored chemicals for powers
-		handle_changeling()
+	handle_pain()
 
-		//Chemicals in the body
-		handle_chemicals_in_body()
+	handle_medical_side_effects()
 
-		//Disabilities
-		handle_disabilities()
-
-		//Random events (vomiting etc)
-		handle_random_events()
-
-		handle_virus_updates()
-
-		//stuff in the stomach
-		handle_stomach()
-
-		handle_shock()
-
-		handle_pain()
-
-		handle_medical_side_effects()
-
-	handle_stasis_bag()
-
-	if(stat == DEAD)
-		handle_organ_decay()
-
-	if(life_tick > 5 && timeofdeath && (timeofdeath < 5 || world.time - timeofdeath > 6000))	//We are long dead, or we're junk mobs spawned like the clowns on the clown shuttle
-		return											//We go ahead and process them 5 times for HUD images and other stuff though.
-
-	//Check if we're on fire
-	handle_fire()
-
-	//Status updates, death etc.
-	handle_regular_status_updates()		//Optimized a bit
-	update_canmove()
-
-	//Update our name based on whether our face is obscured/disfigured
-	name = get_visible_name()
-
-	handle_regular_hud_updates()
-
+/mob/living/carbon/human/finish_life()
 	pulse = handle_pulse()
 
-	// Grabbing
-	for(var/obj/item/grab/G in src)
-		G.process()
-
+	. = ..()
 	if(isnull(client) && stat == CONSCIOUS)
 		species.handle_idle(src)
+
+/mob/living/carbon/human/is_in_stasis()
+	return in_stasis
+
+/mob/living/carbon/human/is_long_dead()
+	//We are long dead, or we're junk mobs spawned like the clowns on the clown shuttle
+	//We go ahead and process them 5 times for HUD images and other stuff though.
+	return life_tick > 5 && timeofdeath && (timeofdeath < 5 || world.time - timeofdeath > 6000)
+
+/mob/living/carbon/human/handle_breathing()
+	if(global.PCair.current_cycle % 4 == 2 || failed_last_breath) 	//First, resolve location and get a breath
+		breathe() 				//Only try to take a breath every 4 ticks, unless suffocating
+
+	else //Still give containing object the chance to interact
+		if(isobj(loc))
+			var/obj/location_as_object = loc
+			location_as_object.handle_internal_lifeform(src, 0)
 
 /mob/living/carbon/human/handle_mutations_and_radiation()
 	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC)) //Robots don't suffer from mutations or radloss.
@@ -350,7 +309,7 @@
 	else
 		return ONE_ATMOSPHERE - pressure_difference
 
-/mob/living/carbon/human/proc/handle_disabilities()
+/mob/living/carbon/human/handle_disabilities()
 	if(disabilities & EPILEPSY)
 		if(prob(1) && !is_paralysed())
 			visible_message(
@@ -420,15 +379,14 @@
 					to_chat(src, SPAN_WARNING("Your legs won't respond properly, you fall down."))
 					resting = 1
 
-/mob/living/carbon/human/proc/handle_stasis_bag()
-	// Handle side effects from stasis bag
-	if(in_stasis)
-		// First off, there's no oxygen supply, so the mob will slowly take brain damage
-		adjustBrainLoss(0.1)
+// Handle side effects from stasis bag
+/mob/living/carbon/human/handle_stasis()
+	// First off, there's no oxygen supply, so the mob will slowly take brain damage
+	adjustBrainLoss(0.1)
 
-		// Next, the method to induce stasis has some adverse side-effects, manifesting
-		// as cloneloss
-		adjustCloneLoss(0.1)
+	// Next, the method to induce stasis has some adverse side-effects, manifesting
+	// as cloneloss
+	adjustCloneLoss(0.1)
 
 /mob/living/carbon/human/proc/breathe()
 	if(reagents.has_reagent(/datum/reagent/toxin/lexorin))
@@ -964,7 +922,7 @@
 			apply_damage(0.4*discomfort, BURN, "r_arm")
 */
 
-/mob/living/carbon/human/proc/handle_chemicals_in_body()
+/mob/living/carbon/human/handle_chemicals_in_body()
 	if(isnotnull(reagents) && !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC)) //Synths don't process reagents.
 		reagents.metabolize(src, species.reagent_tag) //Not the best way to handle it, but neater than checking this for every single reagent proc.
 
@@ -1039,7 +997,7 @@
 
 	return //TODO: DEFERRED
 
-/mob/living/carbon/human/proc/handle_regular_status_updates()
+/mob/living/carbon/human/handle_regular_status_updates()
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
 		set_silence(0)
@@ -1118,7 +1076,10 @@
 
 	return TRUE
 
-/mob/living/carbon/human/proc/handle_regular_hud_updates()
+/mob/living/carbon/human/handle_regular_hud_updates()
+	//Update our name based on whether our face is obscured/disfigured
+	name = get_visible_name() // This is also used by the HUD icons.
+
 	if(hud_updateflag)
 		handle_hud_list()
 
@@ -1244,7 +1205,7 @@
 			if(!is_druggy())
 				see_invisible = SEE_INVISIBLE_LIVING
 
-/mob/living/carbon/human/proc/handle_random_events()
+/mob/living/carbon/human/handle_random_events()
 	// Puke if toxloss is too high
 	if(!stat)
 		if(getToxLoss() >= 45 && nutrition > 20)
@@ -1256,7 +1217,7 @@
 		//if(!currentTurf.lighting_lumcount)
 		//	playsound_local(src,pick(scarySounds),50, 1, -1)
 
-/mob/living/carbon/human/proc/handle_virus_updates()
+/mob/living/carbon/human/handle_virus_updates()
 	if(has_trait(/decl/trait/godmode))
 		return FALSE	//godmode
 	if(bodytemperature > 406)
@@ -1316,7 +1277,7 @@
 						M.adjustBruteLoss(5)
 					nutrition += 10
 
-/mob/living/carbon/human/proc/handle_changeling()
+/mob/living/carbon/human/handle_changeling()
 	mind?.changeling?.regenerate(src)
 
 /mob/living/carbon/human/handle_shock()
@@ -1544,11 +1505,7 @@
 			hud_list[SPECIALROLE_HUD] = holder
 	hud_updateflag = 0
 
-/mob/living/carbon/human/handle_fire()
-	if(..())
-		return
-
-	var/burn_temperature = fire_burn_temperature()
+/mob/living/carbon/human/handle_burning(burn_temperature)
 	var/thermal_protection = get_heat_protection(burn_temperature)
 
 	if(thermal_protection < 1 && bodytemperature < burn_temperature)

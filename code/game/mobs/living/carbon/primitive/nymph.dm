@@ -48,16 +48,13 @@
 	. = ..()
 	update_icons() // They might've already been lying down.
 
-/mob/living/carbon/primitive/nymph/Life()
+/mob/living/carbon/primitive/nymph/finish_life()
 	. = ..()
 	update_glow()
 
 // Nymphs glow green when they've absorbed a lot of radiation.
 // This is too dim for them to feed on their own light.
 /mob/living/carbon/primitive/nymph/proc/update_glow()
-	if(isnull(loc))
-		return
-
 	if(on_fire) // Fire gives off its own light.
 		if(glow_strength)
 			glow_strength = 0

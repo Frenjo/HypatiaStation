@@ -12,12 +12,6 @@
 
 		handle_targets()
 
-	//Apparently, the person who wrote this code designed it so that
-	//blinded get reset each cycle and then get activated later in the
-	//code. Very ugly. I dont care. Moving this stuff here so its easy
-	//to find it.
-	blinded = null
-
 	// Basically just deletes any screen objects :<
 	regular_hud_updates()
 
@@ -185,6 +179,9 @@
 	AIproc = 0
 	//to_world("AI proc ended.")
 
+/mob/living/simple/slime/handle_burning(burn_temperature)
+	return // Only the cold hurts us.
+
 /mob/living/simple/slime/proc/adjust_body_temperature(current, loc_temp, boost)
 	var/temperature = current
 	var/difference = abs(current-loc_temp)	//get difference
@@ -202,7 +199,7 @@
 	temp_change = (temperature - current)
 	return temp_change
 
-/mob/living/simple/slime/proc/handle_chemicals_in_body()
+/mob/living/simple/slime/handle_chemicals_in_body()
 	if(reagents)
 		reagents.metabolize(src)
 
@@ -211,7 +208,7 @@
 	return //TODO: DEFERRED
 
 
-/mob/living/simple/slime/proc/handle_regular_status_updates()
+/mob/living/simple/slime/handle_regular_status_updates()
 	updatehealth()
 
 	if(health < get_death_health() && stat != DEAD)

@@ -42,6 +42,7 @@
 	var/emote_stat = CONSCIOUS // The worst stat that this mob can have and still use emotes.
 	var/on_fire = 0 //The "Are we on fire?" var
 	var/fire_stacks
+	var/fire_burnout = 0.5 // How many of our fire stacks burn away every time Life() is called while we're on fire.
 
 	// Putting these here for attack_animal().
 	var/melee_damage_lower = 0

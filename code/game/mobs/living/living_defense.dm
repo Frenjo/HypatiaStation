@@ -141,8 +141,12 @@
 	if(on_fire)
 		on_fire = 0
 		fire_stacks = 0
-		src.set_light(0)
+		restore_light()
 		update_fire()
+
+// Goes back to whatever light we usually give off, for after we've been on fire.
+/mob/living/proc/restore_light()
+	set_light(0)
 
 /mob/living/proc/update_fire()
 	return
@@ -165,12 +169,19 @@
 		return TRUE
 
 	var/datum/gas_mixture/G = loc.return_air() // Check if we're standing in an oxygenless environment
-	if(G.gas[/decl/xgm_gas/oxygen] < 1)
+	if(isnull(G) || G.gas[/decl/xgm_gas/oxygen] < 1)
 		ExtinguishMob() //If there's no oxygen in the tile we're on, put out the fire
 		return TRUE
 
 	var/turf/location = GET_TURF(src)
-	location?.hotspot_expose(fire_burn_temperature(), 50, 1)
+	var/burn_temperature = fire_burn_temperature()
+	location?.hotspot_expose(burn_temperature, 50, 1)
+	handle_burning(burn_temperature)
+	adjust_fire_stacks(-fire_burnout)
+
+// Called every time that Life() is while we're on fire, to do whatever the fire does to us.
+/mob/living/proc/handle_burning(burn_temperature)
+	return
 
 /mob/living/fire_act()
 	adjust_fire_stacks(0.5)

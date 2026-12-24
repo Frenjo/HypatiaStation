@@ -1,4 +1,4 @@
-/mob/living/silicon/pai/Life()
+/mob/living/silicon/pai/handle_regular_status_updates()
 	if(stat == DEAD)
 		return
 
@@ -11,14 +11,6 @@
 			)
 			qdel(cable)
 
-	regular_hud_updates()
-
-	if(secHUD)
-		process_sec_hud(src, 1)
-
-	if(medHUD)
-		process_med_hud(src, 1)
-
 	if(silence_time)
 		if(world.timeofday >= silence_time)
 			silence_time = null
@@ -26,6 +18,18 @@
 
 	if(health <= 0)
 		death()
+
+/mob/living/silicon/pai/handle_regular_hud_updates()
+	if(stat == DEAD)
+		return
+
+	regular_hud_updates()
+
+	if(secHUD)
+		process_sec_hud(src, 1)
+
+	if(medHUD)
+		process_med_hud(src, 1)
 
 /mob/living/silicon/pai/updatehealth()
 	if(has_trait(/decl/trait/godmode))

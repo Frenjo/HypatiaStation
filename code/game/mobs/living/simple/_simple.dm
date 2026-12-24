@@ -79,21 +79,13 @@
 /mob/living/simple/updatehealth()
 	return
 
+// Returns FALSE if we're dead, or shouldn't do anything at the moment.
 /mob/living/simple/Life()
-	refresh_action_buttons()
-
-	//Health
-	if(stat == DEAD)
-		if(health > 0) // Something must have healed us.
-			return_to_life()
+	if(!begin_life())
 		return FALSE
-
-	if(health < get_death_health())
-		death()
+	handle_fire()
+	if(!check_health())
 		return FALSE
-
-	if(health > maxHealth)
-		health = maxHealth
 
 	// Movement.
 	if(isnull(client) && !stop_automated_movement && wander && !anchored)
@@ -122,6 +114,21 @@
 	var/datum/gas_mixture/environment = loc?.return_air()
 	if(isnotnull(environment))
 		handle_environment(environment)
+	return TRUE
+
+// Makes sure that we're dead if we've run out of health and alive if we've been healed. Returns FALSE if we're dead.
+/mob/living/simple/proc/check_health()
+	if(stat == DEAD)
+		if(health > 0) // Something must have healed us.
+			return_to_life()
+		return FALSE
+
+	if(health < get_death_health())
+		death()
+		return FALSE
+
+	if(health > maxHealth)
+		health = maxHealth
 	return TRUE
 
 /mob/living/simple/handle_environment(datum/gas_mixture/environment)
@@ -166,6 +173,11 @@
 
 	if(!atmos_suitable)
 		adjustBruteLoss(unsuitable_atoms_damage)
+
+// This only hurts us if the fire's hotter than we can stand.
+/mob/living/simple/handle_burning(burn_temperature)
+	if(burn_temperature > maxbodytemp)
+		adjustBruteLoss(heat_damage_per_tick)
 
 /mob/living/simple/gib()
 	if(meat_amount && meat_type)

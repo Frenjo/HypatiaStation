@@ -1,24 +1,3 @@
-/mob/living/brain/Life()
-	set background = BACKGROUND_ENABLED
-
-	. = ..()
-	if(stat != DEAD)
-		//Chemicals in the body
-		handle_chemicals_in_body()
-
-	//Apparently, the person who wrote this code designed it so that
-	//blinded get reset each cycle and then get activated later in the
-	//code. Very ugly. I dont care. Moving this stuff here so its easy
-	//to find it.
-	blinded = null
-
-	//Status updates, death etc.
-	handle_regular_status_updates()
-	update_canmove()
-
-	if(isnotnull(client))
-		handle_regular_hud_updates()
-
 /mob/living/brain/handle_mutations_and_radiation()
 	if(radiation)
 		if(radiation > 100)
@@ -87,14 +66,14 @@
 		//adjustFireLoss(2.5*discomfort)
 		adjustFireLoss(5.0 * discomfort)
 
-/mob/living/brain/proc/handle_chemicals_in_body()
+/mob/living/brain/handle_chemicals_in_body()
 	reagents?.metabolize(src)
 
 	updatehealth()
 
 	return //TODO: DEFERRED
 
-/mob/living/brain/proc/handle_regular_status_updates()	//TODO: comment out the unused bits >_>
+/mob/living/brain/handle_regular_status_updates()	//TODO: comment out the unused bits >_>
 	updatehealth()
 
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
@@ -161,7 +140,10 @@
 					emp_damage -= 1
 	return TRUE
 
-/mob/living/brain/proc/handle_regular_hud_updates()
+/mob/living/brain/handle_regular_hud_updates()
+	if(isnull(client))
+		return FALSE
+
 	if(stat == DEAD || (MUTATION_XRAY in mutations))
 		sight |= SEE_TURFS
 		sight |= SEE_MOBS

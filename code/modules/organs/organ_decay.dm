@@ -97,7 +97,7 @@
  */
 // The organs and limbs of a dead body go bad just as quickly as ones which have been taken out or cut off.
 // How rotten a limb is only matters once it's been cut off, so this doesn't do anything to the limbs of somebody who's revived.
-/mob/living/carbon/human/proc/handle_organ_decay()
+/mob/living/carbon/human/handle_organ_decay()
 	if(is_in_cold_storage())
 		return
 	for(var/obj/item/organ/internal/organ in internal_organs)

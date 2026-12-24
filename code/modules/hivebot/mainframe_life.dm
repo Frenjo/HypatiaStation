@@ -1,19 +1,23 @@
-/mob/living/silicon/hivebot_mainframe/Life()
-	. = ..()
-	if(stat != DEAD)
-		updatehealth()
-		if(health <= get_death_health())
-			death()
-		else
-			check_waking()
-			check_for_attacks()
-			handle_stuns()
-			check_deployed_shell()
-			check_viewed_thing()
-			recharge_hivebots()
-			handle_replacement_hivebot()
-			hivebot_hive.update_systems()
-			updateicon() // Our player might have left.
+/mob/living/silicon/hivebot_mainframe/handle_regular_status_updates()
+	if(stat == DEAD)
+		return
+
+	updatehealth()
+	if(health <= get_death_health())
+		death()
+		return
+
+	check_waking()
+	check_for_attacks()
+	handle_stuns()
+	check_deployed_shell()
+	check_viewed_thing()
+	recharge_hivebots()
+	handle_replacement_hivebot()
+	hivebot_hive.update_systems()
+	updateicon() // Our player might have left.
+
+/mob/living/silicon/hivebot_mainframe/handle_regular_hud_updates()
 	hud_used?.update_elements()
 
 /mob/living/silicon/hivebot_mainframe/death(gibbed)

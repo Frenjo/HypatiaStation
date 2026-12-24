@@ -4,44 +4,14 @@
 	var/temperature_alert = 0
 
 
-/mob/living/carbon/primitive/Life()
-	set background = BACKGROUND_ENABLED
-
+/mob/living/carbon/primitive/begin_life()
 	if(update_muts)
 		update_muts = 0
 		domutcheck(src, null, MUTCHK_FORCED)
+	return ..()
+
+/mob/living/carbon/primitive/finish_life()
 	. = ..()
-
-	if(stat != DEAD)
-		//Updates the number of stored chemicals for powers
-		handle_changeling()
-
-		//Chemicals in the body
-		handle_chemicals_in_body()
-
-		//Disabilities
-		handle_disabilities()
-
-		//Virus updates, duh
-		handle_virus_updates()
-
-	//Apparently, the person who wrote this code designed it so that
-	//blinded get reset each cycle and then get activated later in the
-	//code. Very ugly. I dont care. Moving this stuff here so its easy
-	//to find it.
-	blinded = null
-
-	//Status updates, death etc.
-	handle_regular_status_updates()
-	update_canmove()
-
-	if(client)
-		handle_regular_hud_updates()
-
-	// Grabbing
-	for(var/obj/item/grab/G in src)
-		G.process()
-
 	handle_idle()
 	updatehealth()
 
@@ -147,11 +117,16 @@
 
 	return
 
+// Our body temperature never settles back down, so this hurts us instead of heating us up.
+/mob/living/carbon/primitive/handle_burning(burn_temperature)
+	if(burn_temperature > BODYTEMP_HEAT_DAMAGE_LIMIT)
+		take_overall_damage(0, 3)
+
 /mob/living/carbon/primitive/calculate_affecting_pressure(var/pressure)
 	..()
 	return pressure
 
-/mob/living/carbon/primitive/proc/handle_disabilities()
+/mob/living/carbon/primitive/handle_disabilities()
 	if (disabilities & EPILEPSY)
 		if ((prob(1) && get_status_effect_time(/datum/status_effect/incapacitating/paralysed) < 20 SECONDS))
 			to_chat(src, SPAN_WARNING("You have a seizure!"))
@@ -172,7 +147,7 @@
 		if (prob(10))
 			make_stutter(10)
 
-/mob/living/carbon/primitive/proc/handle_virus_updates()
+/mob/living/carbon/primitive/handle_virus_updates()
 	if(has_trait(/decl/trait/godmode))	return FALSE	//godmode
 	if(bodytemperature > 406)
 		for(var/datum/disease/D in viruses)
@@ -224,13 +199,13 @@
 	else
 		adjustFireLoss(5.0*discomfort)
 
-/mob/living/carbon/primitive/proc/handle_chemicals_in_body()
+/mob/living/carbon/primitive/handle_chemicals_in_body()
 	if(reagents && length(reagents.reagent_list))
 		reagents.metabolize(src,alien)
 
 	return //TODO: DEFERRED
 
-/mob/living/carbon/primitive/proc/handle_regular_status_updates()
+/mob/living/carbon/primitive/handle_regular_status_updates()
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
 		set_silence(0)
@@ -274,7 +249,10 @@
 			ear_damage = max(ear_damage-0.05, 0)
 	return TRUE
 
-/mob/living/carbon/primitive/proc/handle_regular_hud_updates()
+/mob/living/carbon/primitive/handle_regular_hud_updates()
+	if(isnull(client))
+		return FALSE
+
 	if(stat == DEAD || (MUTATION_XRAY in mutations))
 		sight |= SEE_TURFS
 		sight |= SEE_MOBS
@@ -312,6 +290,6 @@
 
 	return TRUE
 
-/mob/living/carbon/primitive/proc/handle_changeling()
+/mob/living/carbon/primitive/handle_changeling()
 	if(mind && mind.changeling)
 		mind.changeling.regenerate(src)

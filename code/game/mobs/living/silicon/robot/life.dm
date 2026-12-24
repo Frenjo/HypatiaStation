@@ -1,22 +1,18 @@
-/mob/living/silicon/robot/Life()
-	set background = BACKGROUND_ENABLED
-
+/mob/living/silicon/robot/begin_life()
 	. = ..()
-	blinded = null
+	if(.)
+		clamp_values()
 
-	//Status updates, death etc.
-	clamp_values()
-	handle_regular_status_updates()
-
+/mob/living/silicon/robot/finish_life()
+	. = ..()
 	if(isnotnull(client))
-		handle_regular_hud_updates()
 		update_items()
 		refresh_module_inventory()
 	if(stat != DEAD) //still using power
 		use_power()
 		process_killswitch()
 		process_locks()
-	update_canmove()
+	update_canmove() // Some of us can't move without power.
 
 /mob/living/silicon/robot/proc/clamp_values()
 	if(get_status_effect_time(/datum/status_effect/incapacitating/paralysed) > 1 MINUTE)
@@ -42,7 +38,7 @@
 			to_chat(src, SPAN_WARNING("You are now running on emergency backup power."))
 		has_power = FALSE
 
-/mob/living/silicon/robot/proc/handle_regular_status_updates()
+/mob/living/silicon/robot/handle_regular_status_updates()
 	if(isnotnull(camera) && !scrambledcodes)
 		camera.status = stat != DEAD && !wires.IsIndexCut(BORG_WIRE_CAMERA)
 
@@ -99,7 +95,10 @@
 
 	return TRUE
 
-/mob/living/silicon/robot/proc/handle_regular_hud_updates()
+/mob/living/silicon/robot/handle_regular_hud_updates()
+	if(isnull(client))
+		return FALSE
+
 	if(stat == DEAD || (MUTATION_XRAY in mutations) || sight_mode & BORGXRAY)
 		sight |= SEE_TURFS
 		sight |= SEE_MOBS

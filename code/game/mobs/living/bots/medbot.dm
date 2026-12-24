@@ -199,6 +199,7 @@
 
 /mob/living/bot/medbot/Life()
 	set background = BACKGROUND_ENABLED
+	. = ..()
 
 	if(!on)
 		stun_time = 0

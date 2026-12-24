@@ -1,6 +1,4 @@
-/mob/living/silicon/ai/Life()
-	refresh_action_buttons()
-
+/mob/living/silicon/ai/handle_regular_status_updates()
 	if(stat == DEAD)
 		return
 
@@ -34,6 +32,10 @@
 
 	check_power_status()
 	check_deployed_shell()
+
+/mob/living/silicon/ai/handle_regular_hud_updates()
+	if(stat == DEAD)
+		return
 
 	regular_hud_updates()
 	switch(sensor_mode)

@@ -1,24 +1,12 @@
 // Alien larva are quite simple.
-/mob/living/carbon/alien/Life()
-	set background = BACKGROUND_ENABLED
+/mob/living/carbon/alien/handle_living_steps()
+	// GROW!
+	update_progression()
+	return ..()
 
+/mob/living/carbon/alien/finish_life()
 	. = ..()
-	if(stat != DEAD) //still breathing
-		// GROW!
-		update_progression()
-
-		// Chemicals in the body
-		handle_chemicals_in_body()
-
-	blinded = null
-
-	//Status updates, death etc.
-	handle_regular_status_updates()
-	update_canmove()
 	update_icons()
-
-	if(isnotnull(client))
-		handle_regular_hud_updates()
 
 /mob/living/carbon/alien/handle_mutations_and_radiation()
 	// Currently both Dionaea and larvae like to eat radiation, so I'm defining the
@@ -39,12 +27,17 @@
 	if(isnull(enviroment))
 		return
 
-/mob/living/carbon/alien/proc/handle_chemicals_in_body()
+// Our body temperature never settles back down, so this hurts us instead of heating us up.
+/mob/living/carbon/alien/handle_burning(burn_temperature)
+	if(burn_temperature > BODYTEMP_HEAT_DAMAGE_LIMIT)
+		take_overall_damage(0, 3)
+
+/mob/living/carbon/alien/handle_chemicals_in_body()
 	return // Nothing yet. Maybe check it out at a later date.
 
-/mob/living/carbon/alien/proc/handle_regular_status_updates()
+/mob/living/carbon/alien/handle_regular_status_updates()
 	// TODO: sleep, blind, stunned, paralyzed?
 	return
 
-/mob/living/carbon/alien/proc/handle_regular_hud_updates()
+/mob/living/carbon/alien/handle_regular_hud_updates()
 	return //TODO: Not sure what to do with this yet.

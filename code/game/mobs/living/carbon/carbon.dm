@@ -1,9 +1,17 @@
-/mob/living/carbon/Life()
+/mob/living/carbon/begin_life()
 	. = ..()
+	if(!.)
+		return
 
 	// Increase germ_level regularly
 	if(germ_level < GERM_LEVEL_AMBIENT && prob(80))	//if you're just standing there, you shouldn't get more germs beyond an ambient level
 		germ_level++
+
+/mob/living/carbon/finish_life()
+	. = ..()
+	// Grabbing
+	for(var/obj/item/grab/G in src)
+		G.process()
 
 /mob/living/carbon/Move(NewLoc, direct)
 	. = ..()
