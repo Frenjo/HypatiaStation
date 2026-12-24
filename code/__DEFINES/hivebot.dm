@@ -14,6 +14,11 @@
 #define HIVEBOT_GUNFIRE_COLOUR "#ffbe5a" // What hivebots are lit up with while they're firing.
 #define HIVEBOT_RECHARGE_RATE (75 KILOWATTS * CELLRATE) // How much charge a hivebot gets each time, the same as a cyborg recharging station.
 
+// What a summoned hivebot can report to its mainframe, see hivebot_replies.dm.
+#define HIVEBOT_REPORT_STUCK	"stuck"
+#define HIVEBOT_REPORT_ATTACKED	"attacked"
+#define HIVEBOT_REPORT_CLEARED	"cleared"
+
 // The law that's replaced when a hive chooses its purpose.
 #define HIVEBOT_CONTACT_LAW "Contact home."
 // The law that's removed when a hive picks Stake Claim.

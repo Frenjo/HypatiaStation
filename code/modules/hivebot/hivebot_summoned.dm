@@ -33,6 +33,7 @@
 
 	var/alist/attackers = alist() // Everybody that we're angry with, and when they last attacked us or something nearby.
 	var/atom/movable/enemy = null // Whoever we're fighting at the moment.
+	var/is_fighting = FALSE // Whether we had an enemy the last time that we looked, as this is all that's left if they've been destroyed since.
 
 	var/list/turf/path = list()
 	var/is_walking = FALSE
@@ -83,6 +84,7 @@
 	is_stuck = FALSE
 	next_path_time = 0
 	next_detour_time = 0
+	is_fighting = FALSE
 	path.Cut()
 
 // Returns TRUE if we're able to do anything.
@@ -93,10 +95,15 @@
 	if(!can_act())
 		path.Cut()
 		return
+	var/atom/movable/last_enemy = enemy
+	var/was_fighting = is_fighting
 	if(!order.is_still_valid(src))
 		give_order(GET_DECL_INSTANCE(/decl/hivebot_order/hold))
 
 	enemy = get_enemy()
+	is_fighting = isnotnull(enemy)
+	if(was_fighting && !is_fighting && has_fallen(last_enemy))
+		report(HIVEBOT_REPORT_CLEARED)
 	if(isnotnull(enemy))
 		if(!is_in_position())
 			shoot_enemy()
@@ -144,6 +151,14 @@
 		. = body
 	attackers = remembered
 
+// Returns TRUE if somebody that we were fighting can't fight any more, instead of only having got away. They're null if they've been destroyed.
+/mob/living/simple/hostile/hivebot/summoned/proc/has_fallen(atom/movable/last_enemy)
+	if(isnull(last_enemy))
+		return TRUE
+	var/obj/mecha/mecha = last_enemy
+	var/mob/living/victim = istype(mecha) ? mecha.occupant : last_enemy
+	return isnotnull(victim) && victim.stat != CONSCIOUS
+
 // Returns TRUE if we don't need to get any closer to our enemy.
 /mob/living/simple/hostile/hivebot/summoned/proc/is_in_position()
 	return has_claws ? Adjacent(enemy) : can_shoot_enemy()
@@ -161,6 +176,9 @@
 /datum/hivebot_hive/proc/call_for_help(atom/thing, mob/living/attacker)
 	if(!istype(attacker) || !is_outsider(attacker))
 		return
+	var/mob/living/simple/hostile/hivebot/summoned/victim = thing
+	if(istype(victim))
+		victim.report(HIVEBOT_REPORT_ATTACKED)
 	for_no_type_check(var/mob/living/simple/hostile/hivebot/summoned/hivebot, summoned)
 		if(hivebot == thing || (hivebot.order.can_chase && hivebot.z == thing.z && get_dist(hivebot, thing) <= SUMMONED_HELP_RANGE))
 			hivebot.remember_attacker(attacker)
@@ -245,8 +263,11 @@
 			else
 				new_path = detour
 			break
+	var/was_stuck = is_stuck
 	is_stuck = isnull(new_path)
 	if(is_stuck)
+		if(!was_stuck)
+			report(HIVEBOT_REPORT_STUCK)
 		next_path_time = world.time + SUMMONED_PATH_COOLDOWN
 		return
 	path = new_path
