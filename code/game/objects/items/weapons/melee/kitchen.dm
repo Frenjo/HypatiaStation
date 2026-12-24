@@ -251,7 +251,7 @@
 				else
 					H.Stun(time)
 				if(H.stat != DEAD)
-					H.stat = 1
+					H.set_stat(UNCONSCIOUS)
 				user.visible_message("\red <B>[H] has been knocked unconscious!</B>", "\red <B>You knock [H] unconscious!</B>")
 				return
 			else

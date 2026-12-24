@@ -30,6 +30,6 @@
 /mob/living/silicon/pai/updatehealth()
 	if(has_trait(/decl/trait/godmode))
 		health = maxHealth
-		stat = CONSCIOUS
+		set_stat(CONSCIOUS)
 	else
 		health = maxHealth - getBruteLoss() - getFireLoss()

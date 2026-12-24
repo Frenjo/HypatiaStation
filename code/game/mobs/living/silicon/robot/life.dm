@@ -66,7 +66,7 @@
 
 	if(stat != DEAD) //Alive.
 		if(paralysis || stunned || weakened || !has_power) //Stunned etc.
-			stat = 1
+			set_stat(UNCONSCIOUS)
 			if(stunned > 0)
 				AdjustStunned(-1)
 			if(weakened > 0)
@@ -78,11 +78,10 @@
 				blinded = 0
 
 		else	//Not stunned.
-			stat = 0
+			set_stat(CONSCIOUS)
 
 	else //Dead.
 		blinded = 1
-		stat = 2
 
 	if(stuttering)
 		stuttering--

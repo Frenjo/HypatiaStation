@@ -28,6 +28,8 @@
 	max_co2 = 0
 	minbodytemp = 0
 
+	deletes_on_death = TRUE
+
 	factions = list("mimic")
 	move_to_delay = 8
 
@@ -35,10 +37,6 @@
 	. = ..()
 	if(. && . != target) // Only for new targets.
 		custom_emote(EMOTE_VISIBLE, "growls at [.]")
-
-/mob/living/simple/hostile/mimic/death()
-	..()
-	qdel(src)
 
 //
 // Crate Mimic
@@ -99,8 +97,7 @@
 	..()
 	icon_state = initial(icon_state)
 
-/mob/living/simple/hostile/mimic/crate/Die()
-
+/mob/living/simple/hostile/mimic/crate/drop_loot(gibbed)
 	var/obj/structure/closet/crate/C = new /obj/structure/closet/crate(GET_TURF(src))
 	// Put loot in crate
 	for(var/obj/O in src)
@@ -133,7 +130,7 @@ var/global/list/protected_objects = list(/obj/structure/table, /obj/structure/ca
 	..(loc)
 	CopyObject(copy, creator)
 
-/mob/living/simple/hostile/mimic/copy/Die()
+/mob/living/simple/hostile/mimic/copy/drop_loot(gibbed)
 	var/turf/T = GET_TURF(src)
 	for_no_type_check(var/atom/movable/mover, src)
 		mover.forceMove(T)

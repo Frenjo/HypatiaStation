@@ -83,7 +83,6 @@
 	damage = 30
 	icon_state = "toxin"
 
-/mob/living/simple/hostile/alien/Die()
+/mob/living/simple/hostile/alien/show_death_message()
 	..()
-	visible_message("[src] [get_death_message()]")
 	playsound(src, 'sound/voice/hiss6.ogg', 100, 1)

@@ -3,7 +3,6 @@
 	icon = 'icons/mob/simple/slimes.dmi'
 	icon_state = "grey baby slime"
 	icon_living = "grey baby slime"
-	icon_dead = "grey baby slime dead"
 
 	pass_flags = PASS_FLAG_TABLE
 	speak_emote = list("hums", "chirps")
@@ -17,6 +16,8 @@
 	response_harm = "stomps on"
 
 	emote_see = list("jiggles.", "bounces in place.")
+
+	death_message = /mob/living::death_message
 
 	see_in_dark = 8
 	update_slimes = 0
@@ -390,7 +391,7 @@
 /mob/living/simple/slime/updatehealth()
 	if(has_trait(/decl/trait/godmode))
 		health = maxHealth
-		stat = CONSCIOUS
+		set_stat(CONSCIOUS)
 	else
 		// slimes can't suffocate unless they suicide. They are also not harmed by fire
 		health = maxHealth - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
@@ -521,13 +522,11 @@
 	var/mob/living/simple/slime/pet/S1 = new /mob/living/simple/slime/pet(loc)
 	S1.icon_state = "[colour] baby slime"
 	S1.icon_living = "[colour] baby slime"
-	S1.icon_dead = "[colour] baby slime dead"
 	S1.colour = "[colour]"
 
 	var/mob/living/simple/slime/pet/S2 = new /mob/living/simple/slime/pet(loc)
 	S2.icon_state = "[colour] baby slime"
 	S2.icon_living = "[colour] baby slime"
-	S2.icon_dead = "[colour] baby slime dead"
 	S2.colour = "[colour]"
 
 /mob/living/simple/slime/attacked_by(obj/item/I, mob/living/user, def_zone)

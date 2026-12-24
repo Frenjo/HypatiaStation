@@ -4,7 +4,6 @@
 	icon = 'icons/obj/flora/pinetrees.dmi'
 	icon_state = "pine_1"
 	icon_living = "pine_1"
-	icon_dead = "pine_1"
 	icon_gib = "pine_1"
 	speak_chance = 0
 	turns_per_move = 5
@@ -17,6 +16,8 @@
 	health = 250
 
 	death_message = "is hacked into pieces!"
+	loot = list(/obj/item/stack/sheet/wood)
+	deletes_on_death = TRUE
 
 	pixel_x = -16
 
@@ -46,8 +47,3 @@
 		if(prob(15))
 			L.Weaken(3)
 			L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))
-
-/mob/living/simple/hostile/tree/death()
-	..(null)
-	new /obj/item/stack/sheet/wood(loc)
-	qdel(src)

@@ -24,14 +24,11 @@
 	icon_aggro = "basilisk_alert"
 	throw_message = "rebounds off of the hard shell of the"
 
+	loot = list(/obj/item/ore/diamond, /obj/item/ore/diamond)
+
 // The cooldown is a bit less than the time between each Life(), so that we attack every time.
 /mob/living/simple/hostile/asteroid/basilisk/add_ranged_attacker()
 	add_component(/datum/component/ranged_attacker, /obj/projectile/temp/basilisk, 'sound/weapons/melee/pierce.ogg', 1, 1.5 SECONDS, "stare")
-
-/mob/living/simple/hostile/asteroid/basilisk/Die()
-	for(var/i = 0, i < 2, i++) // Drops some diamonds on death.
-		new /obj/item/ore/diamond(loc)
-	. = ..()
 
 /mob/living/simple/hostile/asteroid/basilisk/give_target(new_target)
 	target = new_target

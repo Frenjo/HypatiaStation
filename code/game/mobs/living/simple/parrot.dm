@@ -104,12 +104,10 @@
 			  /mob/living/simple/parrot/proc/perch_player)
 
 
-/mob/living/simple/parrot/Die()
-	if(held_item)
-		held_item.forceMove(loc)
-		held_item = null
-	walk(src,0)
+/mob/living/simple/parrot/drop_loot(gibbed)
 	..()
+	held_item?.forceMove(loc)
+	held_item = null
 
 /mob/living/simple/parrot/Stat()
 	..()

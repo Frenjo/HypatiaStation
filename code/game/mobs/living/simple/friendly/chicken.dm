@@ -40,9 +40,10 @@ GLOBAL_GLOBL_INIT(chicken_count, 0)
 	pixel_y = rand(0, 10)
 	GLOBL.chicken_count += 1
 
-/mob/living/simple/chicken/Die()
-	..()
-	GLOBL.chicken_count -= 1
+/mob/living/simple/chicken/death(gibbed)
+	. = ..()
+	if(.)
+		GLOBL.chicken_count -= 1
 
 /mob/living/simple/chicken/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/reagent_holder/food/snacks/grown/wheat)) //feedin' dem chickens

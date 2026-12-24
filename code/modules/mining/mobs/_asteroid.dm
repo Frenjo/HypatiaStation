@@ -47,6 +47,8 @@
 
 /mob/living/simple/hostile/asteroid/adjustBruteLoss(damage)
 	. = ..(damage)
+	if(stat == DEAD) // Hitting a body shouldn't make it look angry.
+		return
 	if(stance == HOSTILE_STANCE_IDLE)
 		aggro()
 		give_target(FindTarget())
@@ -106,9 +108,10 @@
 
 //END SHIT FOR TRACKING PEOPLE AND TARGETTING//
 
-/mob/living/simple/hostile/asteroid/Die()
-	lose_aggro()
-	. = ..()
+/mob/living/simple/hostile/asteroid/death(gibbed)
+	if(stat != DEAD)
+		lose_aggro()
+	return ..()
 
 /mob/living/simple/hostile/asteroid/MoveToTarget()
 	stop_automated_movement = TRUE
@@ -129,6 +132,7 @@
 		var/obj/item/T = mover
 		if(T.throwforce <= 15)//No floor tiling them to death, wiseguy
 			visible_message(SPAN_NOTICE("\The [T] [throw_message] \the [src]!"))
-			aggro()
+			if(stat != DEAD)
+				aggro()
 			return
 	. = ..()

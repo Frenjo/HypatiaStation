@@ -2,7 +2,7 @@
 /mob/living/carbon/human/updatehealth()
 	if(has_trait(/decl/trait/godmode))
 		health = species.total_health
-		stat = CONSCIOUS
+		set_stat(CONSCIOUS)
 		return
 	var/total_burn	= 0
 	var/total_brute	= 0

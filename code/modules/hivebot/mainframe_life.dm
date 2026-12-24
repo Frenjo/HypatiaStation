@@ -29,10 +29,10 @@
 /mob/living/silicon/hivebot_mainframe/proc/handle_stuns()
 	blinded = paralysis > 0
 	if(!paralysis && !stunned)
-		stat = CONSCIOUS
+		set_stat(CONSCIOUS)
 		return
 
-	stat = UNCONSCIOUS
+	set_stat(UNCONSCIOUS)
 	if(paralysis)
 		AdjustParalysis(-1)
 	if(stunned)
@@ -41,7 +41,7 @@
 /mob/living/silicon/hivebot_mainframe/updatehealth()
 	if(has_trait(/decl/trait/godmode))
 		health = maxHealth
-		stat = CONSCIOUS
+		set_stat(CONSCIOUS)
 		return
 	health = maxHealth - getBruteLoss() - getFireLoss()
 

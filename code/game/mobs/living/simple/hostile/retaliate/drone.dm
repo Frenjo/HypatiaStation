@@ -5,7 +5,6 @@
 	desc = "An automated combat drone armed with state of the art weaponry and shielding."
 	icon_state = "drone3"
 	icon_living = "drone3"
-	icon_dead = "drone_dead"
 	speak_chance = 5
 	turns_per_move = 3
 	response_help = "pokes the"
@@ -21,6 +20,7 @@
 	destroy_surroundings = 0
 
 	death_message = "suddenly breaks apart."
+	deletes_on_death = TRUE // This is also what drops our debris, see Destroy().
 
 	// Drones aren't affected by atmos.
 	min_oxy = 0
@@ -72,13 +72,13 @@
 /mob/living/simple/hostile/retaliate/malf_drone/Life()
 	//emps and lots of damage can temporarily shut us down
 	if(disabled > 0)
-		stat = UNCONSCIOUS
+		set_stat(UNCONSCIOUS)
 		icon_state = "drone_dead"
 		disabled--
 		wander = FALSE
 		speak_chance = 0
 		if(disabled <= 0)
-			stat = CONSCIOUS
+			set_stat(CONSCIOUS)
 			icon_state = "drone0"
 			wander = TRUE
 			speak_chance = 5
@@ -135,7 +135,7 @@
 
 	if(!exploding && !disabled && prob(explode_chance))
 		exploding = 1
-		stat = UNCONSCIOUS
+		set_stat(UNCONSCIOUS)
 		wander = TRUE
 		walk(src,0)
 		spawn(rand(50, 150))
@@ -150,10 +150,6 @@
 	disabled = rand(150, 600)
 	hostile_drone = 0
 	walk(src,0)
-
-/mob/living/simple/hostile/retaliate/malf_drone/death()
-	..(null)
-	qdel(src)
 
 /mob/living/simple/hostile/retaliate/malf_drone/Destroy()
 	//some random debris left behind

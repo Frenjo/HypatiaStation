@@ -47,6 +47,8 @@
 	minbodytemp = 0
 	maxbodytemp = 360
 
+	deletes_on_death = TRUE
+
 	var/obj/effect/blob/factory/factory = null
 
 /mob/living/simple/hostile/blobspore/New(loc, obj/effect/blob/factory/linked_node)
@@ -54,9 +56,6 @@
 		factory = linked_node
 		factory.spores.Add(src)
 	. = ..(loc)
-
-/mob/living/simple/hostile/blobspore/Die()
-	qdel(src)
 
 /mob/living/simple/hostile/blobspore/Destroy()
 	if(isnotnull(factory))

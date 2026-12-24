@@ -14,7 +14,7 @@
 	universal_speak = FALSE // No, just no.
 
 	var/icon_living = ""
-	var/icon_dead = ""
+	var/icon_dead = "" // Not needed by anything that disappears when it dies.
 	var/icon_gib = null	//We only try to show a gibbing animation if this exists.
 
 	var/list/speak = list()
@@ -62,6 +62,12 @@
 	// In the event that you want to have a buffing effect on the mob, but don't want it to stack with other effects, any outside force that applies a buff to a simple mob should at least set this to 1, so we have something to check against.
 	var/buffed = 0
 
+	// Death.
+	death_message = null // Most animals die quietly.
+	var/list/loot = null // The typepaths of everything that we drop when we die. The same one can be listed more than once.
+	var/corpse_type = null // The typepath of the corpse landmark that takes our place when we die, unless we're gibbed.
+	var/deletes_on_death = FALSE // Whether we disappear when we die, instead of leaving our own body behind.
+
 /mob/living/simple/New()
 	..()
 	verbs.Remove(/mob/verb/observe)
@@ -78,16 +84,13 @@
 
 	//Health
 	if(stat == DEAD)
-		if(health > 0)
-			icon_state = icon_living
-			GLOBL.dead_mob_list.Remove(src)
-			GLOBL.living_mob_list.Add(src)
-			stat = CONSCIOUS
-			density = TRUE
+		if(health > 0) // Something must have healed us.
+			return_to_life()
 		return FALSE
 
-	if(health < 1)
-		Die()
+	if(health < get_death_health())
+		death()
+		return FALSE
 
 	if(health > maxHealth)
 		health = maxHealth
@@ -278,12 +281,43 @@
 	statpanel(PANEL_STATUS)
 	stat("Health:", "[round((health / maxHealth) * 100)]%")
 
-/mob/living/simple/proc/Die()
-	GLOBL.living_mob_list.Remove(src)
-	GLOBL.dead_mob_list.Add(src)
+/mob/living/simple/get_death_health()
+	return 1
+
+/mob/living/simple/death(gibbed)
+	. = ..()
+	if(!.)
+		return
+
+	health = 0 // Otherwise Life() would think that something had healed us.
+	walk(src, 0)
 	icon_state = icon_dead
-	stat = DEAD
 	density = FALSE
+	drop_loot(gibbed)
+	if(deletes_on_death && !gibbed) // If we're being gibbed, then gib() deletes us.
+		qdel(src)
+
+// Drops everything that we leave behind when we die.
+/mob/living/simple/proc/drop_loot(gibbed)
+	if(isnotnull(corpse_type) && !gibbed)
+		new corpse_type(loc)
+	for(var/loot_type in loot)
+		new loot_type(loc)
+
+// Undoes everything that death() did to us.
+/mob/living/simple/proc/return_to_life()
+	set_stat(CONSCIOUS)
+	icon_state = icon_living
+	sight = initial(sight)
+	see_in_dark = initial(see_in_dark)
+	see_invisible = initial(see_invisible)
+	update_canmove()
+
+/mob/living/simple/rejuvenate()
+	health = maxHealth
+	if(stat == DEAD)
+		return_to_life()
+	..()
 
 /mob/living/simple/ex_act(severity)
 	if(!blinded)

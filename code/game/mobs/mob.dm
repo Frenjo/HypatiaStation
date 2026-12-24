@@ -684,6 +684,20 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		return FALSE
 	return TRUE
 
+// Sets whether we're conscious, unconscious or dead, and keeps the lists of living and dead mobs up to date.
+// This doesn't kill us or bring us back to life by itself, see death() and rejuvenate() for those.
+/mob/proc/set_stat(new_stat)
+	if(stat == new_stat)
+		return
+	var/was_dead = stat == DEAD
+	stat = new_stat
+	if(stat == DEAD)
+		GLOBL.living_mob_list.Remove(src)
+		GLOBL.dead_mob_list |= src
+	else if(was_dead)
+		GLOBL.dead_mob_list.Remove(src)
+		GLOBL.living_mob_list |= src
+
 //Updates canmove, lying and icons. Could perhaps do with a rename but I can't think of anything to describe it.
 /mob/proc/update_canmove()
 	if(buckled)

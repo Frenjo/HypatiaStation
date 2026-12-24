@@ -214,7 +214,7 @@
 /mob/living/simple/slime/proc/handle_regular_status_updates()
 	updatehealth()
 
-	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) && stat != DEAD)
+	if(health < get_death_health() && stat != DEAD)
 		death()
 		return
 
@@ -226,7 +226,7 @@
 			src.adjustOxyLoss(10)
 
 		if(src.stat != DEAD)
-			src.stat = UNCONSCIOUS
+			set_stat(UNCONSCIOUS)
 
 	if(prob(30))
 		adjustOxyLoss(-1)
@@ -241,16 +241,16 @@
 	else
 		if(src.stunned > 0)
 			AdjustStunned(-1)
-			src.stat = 0
+			set_stat(CONSCIOUS)
 		if(src.weakened > 0)
 			AdjustWeakened(-1)
 			src.lying = 0
-			src.stat = 0
+			set_stat(CONSCIOUS)
 		if(src.paralysis > 0)
 			AdjustParalysis(-1)
 			src.blinded = 0
 			src.lying = 0
-			src.stat = 0
+			set_stat(CONSCIOUS)
 
 	if(src.stuttering)
 		src.stuttering = 0

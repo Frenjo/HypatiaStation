@@ -11,11 +11,11 @@
 	icon = 'icons/mob/silicon/robot/spiderbot.dmi'
 	icon_state = "spiderbot-chassis"
 	icon_living = "spiderbot-chassis"
-	icon_dead = "spiderbot-smashed"
 	wander = FALSE
 
 	health = 10
 	maxHealth = 10
+	deletes_on_death = TRUE
 
 	attacktext = "shocks"
 	attacktext = "shocks"
@@ -143,8 +143,7 @@
 /mob/living/simple/spiderbot/proc/explode() //When emagged.
 	visible_message(SPAN_DANGER("[src] makes an odd warbling noise, fizzles, and explodes!"))
 	explosion(GET_TURF(src), -1, -1, 3, 5)
-	eject_brain()
-	Die()
+	death()
 
 /mob/living/simple/spiderbot/proc/update_icon()
 	if(mmi)
@@ -188,20 +187,20 @@
 /mob/living/simple/spiderbot/get_vent_item_problem()
 	return null
 
-/mob/living/simple/spiderbot/Die()
+// The brain inside of us survives, so it has to be out before we die.
+/mob/living/simple/spiderbot/death(gibbed)
+	eject_brain()
+	return ..()
 
-	GLOBL.living_mob_list.Remove(src)
-	GLOBL.dead_mob_list.Add(src)
-
+/mob/living/simple/spiderbot/drop_loot(gibbed)
+	..()
 	if(camera)
 		camera.status = 0
 
 	held_item?.forceMove(loc)
 	held_item = null
 
-	robogibs(src.loc, viruses)
-	qdel(src)
-	return
+	robogibs(loc, viruses)
 
 //Cannibalized from the parrot mob. ~Zuhayr
 /mob/living/simple/spiderbot/verb/drop_held_item()

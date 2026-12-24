@@ -159,7 +159,7 @@ default behaviour is:
 /mob/living/proc/updatehealth()
 	if(has_trait(/decl/trait/godmode))
 		health = 100
-		stat = CONSCIOUS
+		set_stat(CONSCIOUS)
 	else
 		health = maxHealth - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss() - getCloneLoss() - halloss
 
@@ -401,14 +401,11 @@ default behaviour is:
 	// fix all of our organs
 	restore_all_organs()
 
-	// remove the character from the list of the dead
 	if(stat == DEAD)
-		GLOBL.dead_mob_list.Remove(src)
-		GLOBL.living_mob_list.Add(src)
 		tod = null
 
 	// restore us to conciousness
-	stat = CONSCIOUS
+	set_stat(CONSCIOUS)
 
 	// make the icons look correct
 	regenerate_icons()

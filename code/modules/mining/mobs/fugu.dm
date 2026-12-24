@@ -25,6 +25,8 @@
 	icon_aggro = "fugu_big"
 	throw_message = "is avoided by the"
 
+	loot = list(/obj/item/fugu_gland)
+
 	var/wumbo = FALSE
 	COOLDOWN_DECLARE(inflate_cooldown)
 
@@ -37,10 +39,9 @@
 	. = ..()
 	inflate()
 
-/mob/living/simple/hostile/asteroid/fugu/Die()
+/mob/living/simple/hostile/asteroid/fugu/death(gibbed)
 	deflate()
-	new /obj/item/fugu_gland(loc) // Drops a fugu gland on death.
-	. = ..()
+	return ..()
 
 /mob/living/simple/hostile/asteroid/fugu/verb/inflate()
 	set category = "Fugu"

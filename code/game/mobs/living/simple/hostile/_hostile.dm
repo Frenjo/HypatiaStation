@@ -127,16 +127,9 @@
 			L.Add(M)
 	return L
 
-/mob/living/simple/hostile/Die()
-	. = ..()
-	walk(src, 0)
-
 /mob/living/simple/hostile/Life()
 	. = ..()
-	if(!.)
-		walk(src, 0)
-		return FALSE
-	if(client)
+	if(!. || client)
 		return FALSE
 
 	if(!stat)

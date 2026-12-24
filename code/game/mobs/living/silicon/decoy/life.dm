@@ -9,6 +9,6 @@
 /mob/living/silicon/decoy/updatehealth()
 	if(has_trait(/decl/trait/godmode))
 		health = maxHealth
-		stat = CONSCIOUS
+		set_stat(CONSCIOUS)
 	else
 		health = maxHealth - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()

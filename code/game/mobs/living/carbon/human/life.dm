@@ -1117,7 +1117,7 @@
 		if(paralysis)
 			AdjustParalysis(-1)
 			blinded = 1
-			stat = UNCONSCIOUS
+			set_stat(UNCONSCIOUS)
 			if(halloss > 0)
 				adjustHalLoss(-3)
 		else if(sleeping)
@@ -1127,7 +1127,7 @@
 			if((mind?.active && isnotnull(client)) || immune_to_ssd || !species.sleeps_without_player) //This also checks whether a client is connected, if not, sleep is not reduced.
 				sleeping = max(sleeping-1, 0)
 			blinded = 1
-			stat = UNCONSCIOUS
+			set_stat(UNCONSCIOUS)
 			if(prob(2) && health && !hal_crit && isnotnull(client))
 				spawn(0)
 					emote("snore")
@@ -1136,7 +1136,7 @@
 				adjustHalLoss(-3)
 		//CONSCIOUS
 		else
-			stat = CONSCIOUS
+			set_stat(CONSCIOUS)
 			if(halloss > 0)
 				adjustHalLoss(-1)
 

@@ -192,7 +192,7 @@
 	new_body.take_transformation_damage(getBruteLoss(), getFireLoss())
 	new_body.adjustToxLoss(getToxLoss())
 	new_body.adjustOxyLoss(getOxyLoss())
-	new_body.stat = stat
+	new_body.set_stat(stat)
 	new_body.suiciding = suiciding
 
 	for(var/datum/disease/disease in viruses)

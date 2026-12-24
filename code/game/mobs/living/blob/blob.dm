@@ -42,7 +42,7 @@
 	AdjustWeakened(0)
 	sleeping = 0
 	if(stat)
-		stat = CONSCIOUS
+		set_stat(CONSCIOUS)
 	return
 
 /mob/living/blob/proc/UpdateDamage()

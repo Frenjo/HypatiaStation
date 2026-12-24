@@ -40,12 +40,11 @@
 /mob/living/simple/head/Life()
 	if(stat == DEAD)
 		if(health > 0)
-			icon_state = icon_living
-			stat = CONSCIOUS
-			density = TRUE
+			return_to_life()
 		return
-	else if(health < 1)
-		Die()
+	else if(health < get_death_health())
+		death()
+		return
 	else if(health > maxHealth)
 		health = maxHealth
 	for(var/mob/A in viewers(world.view,src))

@@ -27,12 +27,10 @@
 	icon_aggro = "hivelord_alert"
 	throw_message = "falls right through the strange body of the"
 
+	loot = list(/obj/item/hivelord_core)
+
 /mob/living/simple/hostile/asteroid/hivelord/add_ranged_attacker()
 	add_component(/datum/component/ranged_attacker/brood)
-
-/mob/living/simple/hostile/asteroid/hivelord/Die()
-	new /obj/item/hivelord_core(GET_TURF(src)) // Drops a hivelord core on death.
-	. = ..()
 
 /mob/living/simple/hostile/asteroid/hivelord/AttackingTarget()
 	. = ..()
@@ -60,7 +58,6 @@
 
 	icon_state = "hivelord_brood"
 	icon_living = "hivelord_brood"
-	icon_dead = "hivelord_brood"
 
 	a_intent = "harm"
 
@@ -80,12 +77,11 @@
 	icon_aggro = "hivelord_brood"
 	throw_message = "falls right through the strange body of the"
 
+	deletes_on_death = TRUE
+
 /mob/living/simple/hostile/asteroid/hivelord_brood/New()
 	. = ..()
 	QDEL_IN(src, 10 SECONDS)
-
-/mob/living/simple/hostile/asteroid/hivelord_brood/Die()
-	qdel(src)
 
 // Core
 /obj/item/hivelord_core

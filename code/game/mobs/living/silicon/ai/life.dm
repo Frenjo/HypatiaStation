@@ -45,7 +45,7 @@
 /mob/living/silicon/ai/updatehealth()
 	if(has_trait(/decl/trait/godmode))
 		health = maxHealth
-		stat = CONSCIOUS
+		set_stat(CONSCIOUS)
 	else
 		if(fire_res_on_core)
 			health = maxHealth - getOxyLoss() - getToxLoss() - getBruteLoss()

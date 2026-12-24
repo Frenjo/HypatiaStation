@@ -39,14 +39,14 @@
 			SOUND_TO(M, 'sound/effects/mousesqueek.ogg')
 
 	if(!ckey && stat == CONSCIOUS && prob(0.5))
-		stat = UNCONSCIOUS
+		set_stat(UNCONSCIOUS)
 		icon_state = "mouse_[body_color]_sleep"
 		wander = FALSE
 		speak_chance = 0
 		//snuffles
 	else if(stat == UNCONSCIOUS)
 		if(ckey || prob(1))
-			stat = CONSCIOUS
+			set_stat(CONSCIOUS)
 			icon_state = "mouse_[body_color]"
 			wander = TRUE
 		else if(prob(5))
@@ -65,13 +65,8 @@
 
 
 /mob/living/simple/mouse/proc/splat()
-	src.health = 0
-	src.stat = DEAD
-	src.icon_dead = "mouse_[body_color]_splat"
-	src.icon_state = "mouse_[body_color]_splat"
-	layer = MOB_LAYER
-	if(client)
-		client.time_died_as_mouse = world.time
+	icon_dead = "mouse_[body_color]_splat"
+	death()
 
 /mob/living/simple/mouse/start_pulling(atom/movable/AM)//Prevents mouse from pulling things
 	to_chat(src, SPAN_WARNING("You are too small to pull anything."))
@@ -84,11 +79,10 @@
 			SOUND_TO(M, 'sound/effects/mousesqueek.ogg')
 	..()
 
-/mob/living/simple/mouse/Die()
-	layer = MOB_LAYER
-	if(client)
-		client.time_died_as_mouse = world.time
-	..()
+/mob/living/simple/mouse/death(gibbed)
+	. = ..()
+	if(.)
+		client?.time_died_as_mouse = world.time
 
 /*
  * Mouse types

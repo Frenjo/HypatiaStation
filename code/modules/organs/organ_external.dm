@@ -1261,7 +1261,6 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 	H.regenerate_icons()
 
-	brainmob.stat = 2
 	brainmob.death()
 
 /obj/item/organ/external/head/proc/transfer_identity(mob/living/carbon/human/H)//Same deal as the regular brain proc. Used for human-->head
@@ -1269,6 +1268,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
 	brainmob.dna = H.dna.Clone()
+	brainmob.timeofhostdeath = H.timeofdeath
 	if(H.mind)
 		H.mind.transfer_to(brainmob)
 	brainmob.container = src

@@ -38,7 +38,7 @@
 		else
 			M.Stun(time)
 		if(M.stat != DEAD)
-			M.stat = UNCONSCIOUS
+			M.set_stat(UNCONSCIOUS)
 		visible_message(
 			SPAN_DANGER("[M] has been knocked unconscious!"),
 			SPAN_WARNING("You hear someone fall.")

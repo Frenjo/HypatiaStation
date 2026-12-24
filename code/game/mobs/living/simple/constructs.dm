@@ -3,13 +3,14 @@
 	icon = 'icons/mob/simple/construct.dmi'
 
 	death_message = "collapses in a shattered heap."
+	loot = list(/obj/item/ectoplasm)
+	deletes_on_death = TRUE
 
 	speak_emote = list("hisses")
 	emote_hear = list("wails.", "screeches.")
 	response_help = "thinks better of touching"
 	response_disarm = "flails at"
 	response_harm = "punches"
-	icon_dead = "shade_dead"
 	speed = -1
 	a_intent = "harm"
 	stop_automated_movement = TRUE
@@ -38,12 +39,6 @@
 	for(var/spell in construct_spells)
 		spell_list.Add(new spell(src))
 	updateicon()
-
-/mob/living/simple/construct/death()
-	new /obj/item/ectoplasm(loc)
-	..(null)
-	ghostize()
-	qdel(src)
 
 /mob/living/simple/construct/get_examine_text()
 	. = ..()

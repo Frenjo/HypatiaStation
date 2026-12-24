@@ -22,7 +22,7 @@
 	use_changeling_power(/decl/changeling_power/epinephrine_sacs)
 
 /decl/changeling_power/epinephrine_sacs/apply_power(mob/living/carbon/user, datum/changeling/changeling, chosen)
-	user.stat = CONSCIOUS
+	user.set_stat(CONSCIOUS)
 	user.SetParalysis(0)
 	user.SetStunned(0)
 	user.SetWeakened(0)

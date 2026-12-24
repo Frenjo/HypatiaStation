@@ -1,15 +1,26 @@
+// Returns the health that we have to be below to die.
+/mob/living/proc/get_death_health()
+	return CONFIG_GET(/decl/configuration_entry/health_threshold_dead)
+
 // Returns the text that goes after the mob's name when it dies.
 /mob/living/proc/get_death_message()
 	return death_message
 
+// Tells everybody nearby that we've died, unless we don't have a message for it.
+/mob/living/proc/show_death_message()
+	var/message = get_death_message()
+	if(isnotnull(message))
+		visible_message("<b>\The [name]</b> [message]")
+
+// Kills us. Returns FALSE if we were already dead.
 /mob/living/proc/death(gibbed)
 	if(stat == DEAD)
 		return FALSE
 
 	if(!gibbed)
-		visible_message("<b>\The [name]</b> [get_death_message()]")
+		show_death_message()
 
-	stat = DEAD
+	set_stat(DEAD)
 	dizziness = 0
 	jitteriness = 0
 
@@ -32,9 +43,6 @@
 	timeofdeath = world.time
 	if(mind)
 		mind.store_memory("Time of death: [worldtime2text()]", 0)
-	GLOBL.living_mob_list.Remove(src)
-
-	GLOBL.dead_mob_list |= src
 
 	updateicon()
 

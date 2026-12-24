@@ -254,7 +254,6 @@
 		if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || brain_op_stage == 4.0)
 			death()
 			blinded = 1
-			stat = DEAD
 			silent = 0
 			return TRUE
 
@@ -276,7 +275,7 @@
 		if(paralysis)
 			AdjustParalysis(-1)
 			blinded = 1
-			stat = UNCONSCIOUS
+			set_stat(UNCONSCIOUS)
 			if(halloss > 0)
 				adjustHalLoss(-3)
 		else if(sleeping)
@@ -284,7 +283,7 @@
 			adjustHalLoss(-3)
 			sleeping = max(sleeping-1, 0)
 			blinded = 1
-			stat = UNCONSCIOUS
+			set_stat(UNCONSCIOUS)
 			if( prob(10) && health && !hal_crit )
 				spawn(0)
 					emote("snore")
@@ -293,7 +292,7 @@
 				adjustHalLoss(-3)
 		//CONSCIOUS
 		else
-			stat = CONSCIOUS
+			set_stat(CONSCIOUS)
 			if(halloss > 0)
 				adjustHalLoss(-1)
 

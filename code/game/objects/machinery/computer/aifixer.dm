@@ -90,10 +90,8 @@
 			src.occupant.adjustBruteLoss(-1)
 			src.occupant.updatehealth()
 			if(src.occupant.health >= 0 && src.occupant.stat == DEAD)
-				src.occupant.stat = 0
+				src.occupant.set_stat(CONSCIOUS)
 				src.occupant.lying = 0
-				GLOBL.dead_mob_list.Remove(src.occupant)
-				GLOBL.living_mob_list.Add(src.occupant)
 				remove_overlay("ai-fixer-404")
 				add_overlay("ai-fixer-full")
 			src.updateUsrDialog()

@@ -3,7 +3,6 @@
 	desc = "Death to NanoTrasen."
 	icon_state = "syndicate"
 	icon_living = "syndicate"
-	icon_dead = "syndicate_dead"
 	icon_gib = "syndicate_gib"
 	speak_chance = 0
 	turns_per_move = 5
@@ -25,20 +24,8 @@
 	factions = list("syndicate")
 	status_flags = CANPUSH
 
-	var/corpse = /obj/effect/landmark/mobcorpse/syndicatesoldier
-	var/weapon1
-	var/weapon2
-
-/mob/living/simple/hostile/syndicate/death()
-	..()
-	if(corpse)
-		new corpse (src.loc)
-	if(weapon1)
-		new weapon1 (src.loc)
-	if(weapon2)
-		new weapon2 (src.loc)
-	qdel(src)
-	return
+	corpse_type = /obj/effect/landmark/mobcorpse/syndicatesoldier
+	deletes_on_death = TRUE
 
 ///////////////Sword and shield////////////
 
@@ -47,8 +34,7 @@
 	melee_damage_upper = 25
 	icon_state = "syndicatemelee"
 	icon_living = "syndicatemelee"
-	weapon1 = /obj/item/melee/energy/sword/red
-	weapon2 = /obj/item/shield/energy
+	loot = list(/obj/item/melee/energy/sword/red, /obj/item/shield/energy)
 	attacktext = "slashes"
 	status_flags = 0
 
@@ -84,7 +70,7 @@
 	icon_state = "syndicatemeleespace"
 	icon_living = "syndicatemeleespace"
 	name = "Syndicate Commando"
-	corpse = /obj/effect/landmark/mobcorpse/syndicatecommando
+	corpse_type = /obj/effect/landmark/mobcorpse/syndicatecommando
 	speed = 0
 
 /mob/living/simple/hostile/syndicate/melee/space/Process_Spacemove(var/check_drift = 0)
@@ -94,7 +80,7 @@
 	icon_state = "syndicateranged"
 	icon_living = "syndicateranged"
 
-	weapon1 = /obj/item/gun/projectile/automatic/c20r
+	loot = list(/obj/item/gun/projectile/automatic/c20r)
 
 /mob/living/simple/hostile/syndicate/ranged/add_ranged_attacker()
 	add_component(/datum/component/ranged_attacker, /obj/item/ammo_casing/a12mm, 'sound/weapons/gun/gunshot_smg.ogg', 3)
@@ -112,7 +98,7 @@
 	min_n2 = 0
 	max_n2 = 0
 	minbodytemp = 0
-	corpse = /obj/effect/landmark/mobcorpse/syndicatecommando
+	corpse_type = /obj/effect/landmark/mobcorpse/syndicatecommando
 	speed = 0
 
 /mob/living/simple/hostile/syndicate/ranged/space/Process_Spacemove(var/check_drift = 0)
@@ -145,7 +131,4 @@
 	minbodytemp = 0
 
 	death_message = "is smashed into pieces!"
-
-/mob/living/simple/hostile/viscerator/death()
-	..(null)
-	qdel(src)
+	deletes_on_death = TRUE

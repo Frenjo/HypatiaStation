@@ -3,7 +3,6 @@
 	desc = "For the Motherland!"
 	icon_state = "russianmelee"
 	icon_living = "russianmelee"
-	icon_dead = "russianmelee_dead"
 	icon_gib = "syndicate_gib"
 	speak_chance = 0
 	turns_per_move = 5
@@ -24,23 +23,15 @@
 	factions = list("russian")
 	status_flags = CANPUSH
 
-	var/corpse = /obj/effect/landmark/mobcorpse/russian
-	var/weapon1 = /obj/item/kitchenknife
+	corpse_type = /obj/effect/landmark/mobcorpse/russian
+	loot = list(/obj/item/kitchenknife)
+	deletes_on_death = TRUE
 
 /mob/living/simple/hostile/russian/ranged
 	icon_state = "russianranged"
 	icon_living = "russianranged"
-	corpse = /obj/effect/landmark/mobcorpse/russian/ranged
-	weapon1 = /obj/item/gun/projectile/mateba
+	corpse_type = /obj/effect/landmark/mobcorpse/russian/ranged
+	loot = list(/obj/item/gun/projectile/mateba)
 
 /mob/living/simple/hostile/russian/ranged/add_ranged_attacker()
 	add_component(/datum/component/ranged_attacker, /obj/item/ammo_casing/a357, 'sound/weapons/gun/gunshot.ogg')
-
-/mob/living/simple/hostile/russian/death()
-	..()
-	if(corpse)
-		new corpse (src.loc)
-	if(weapon1)
-		new weapon1 (src.loc)
-	qdel(src)
-	return
