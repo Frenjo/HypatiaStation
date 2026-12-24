@@ -45,7 +45,7 @@ Put (mob/proc)s here that are in dire need of a code cleanup.
 			if(istype(src, mob_type))
 				fail = 0
 				break
-		if(fail)
+		if(fail || (!virus.affects_lesser_forms && is_lesser_form()))
 			return
 
 	if(skip_this == 1)

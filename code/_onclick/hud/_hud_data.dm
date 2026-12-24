@@ -9,7 +9,4 @@
 
 	var/list/elements	// A list of typepaths of the /decl/hud_elements to draw.
 
-	// Contains information on the position and tag for all inventory slots
-	// to be drawn for the mob. This is fairly delicate, try to avoid messing with it
-	// unless you know exactly what it does.
-	var/list/gear
+	var/list/slots		// A list of typepaths of the /decl/hud_element/slots to draw, for everything that can be worn.

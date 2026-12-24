@@ -16,6 +16,11 @@
 		screen.icon_state = "hand_active"
 	hud.l_hand_hud_object = screen
 
+// For anything that holds things in its mouth instead of having hands.
+/decl/hud_element/mouth
+	screen_type = /atom/movable/screen/inventory/mouth
+	uses_colours = TRUE
+
 /decl/hud_element/swap_hands
 	uses_colours = TRUE
 

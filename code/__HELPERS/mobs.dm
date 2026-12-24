@@ -392,6 +392,8 @@
 	for(var/mob/living/silicon/robot/M in sorted_mob_list)
 		. += M
 	for(var/mob/living/carbon/human/M in sorted_mob_list)
+		if(M.is_lesser_form())
+			continue
 		. += M
 	for(var/mob/living/brain/M in sorted_mob_list)
 		. += M
@@ -401,8 +403,9 @@
 		. += M
 	for(var/mob/dead/new_player/M in sorted_mob_list)
 		. += M
-	for(var/mob/living/carbon/primitive/M in sorted_mob_list)
-		. += M
+	for(var/mob/living/carbon/M in sorted_mob_list)
+		if(M.is_lesser_form())
+			. += M
 	for(var/mob/living/simple/slime/M in sorted_mob_list)
 		. += M
 	for(var/mob/living/simple/M in sorted_mob_list)

@@ -75,6 +75,11 @@
 
 	var/speech_problem_flag = 0
 
+	// Who we were before we became a lesser form, or null if we've always been one.
+	var/original_name = null
+	var/original_species = null
+	var/list/decl/language/original_languages = null
+
 	var/miming = FALSE //Toggle for the mime's abilities.
 	var/special_voice = "" // For changing our voice. Used by a symptom.
 

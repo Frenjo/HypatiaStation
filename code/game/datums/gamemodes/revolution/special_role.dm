@@ -60,7 +60,7 @@
 
 // Returns TRUE if the provided mind is able to join the revolution.
 /decl/special_role/revolutionary/proc/can_convert(datum/mind/convert)
-	if(!ishuman(convert?.current) || is_implanted(convert.current))
+	if(!convert?.current?.is_person() || is_implanted(convert.current))
 		return FALSE
 	// Even the heads of staff can be convinced by a less violent revolution.
 	return IS_GAME_MODE(/datum/game_mode/revolution/rp_revolution) || !convert.assigned_job?.head_position
@@ -234,7 +234,7 @@
 		return FALSE
 	if(IS_GAME_MODE(/datum/game_mode/revolution/rp_revolution)) // It's enough to arrest them in a less violent revolution.
 		return istype(leader) && isnull(leader.handcuffed)
-	return ishuman(leader)
+	return leader.is_person()
 
 /*
  * Round Ending
@@ -322,7 +322,7 @@
 			setup_by_admin(body)
 			log_admin("[key_name_admin(user)] has head-rev'ed [body].")
 		if("flash")
-			if(!ishuman(body))
+			if(!body.is_person())
 				return
 			qdel(find_flash(leader))
 			if(!equip_leader(body))

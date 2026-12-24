@@ -35,7 +35,7 @@
 		/mob/living/simple/crab,
 		/mob/living/simple/mouse,
 		/mob/living/simple/hostile/retaliate/goat,
-		/mob/living/carbon/primitive/monkey
+		/mob/living/carbon/human/monkey
 	)
 
 /obj/machinery/auto_cloner/initialise()

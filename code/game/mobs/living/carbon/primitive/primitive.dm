@@ -1,7 +1,7 @@
 /*
  * Primitives
  *
- * Small creatures which are the lesser form of a species, such as monkeys and diona nymphs.
+ * Small creatures which are the lesser form of a species but aren't one themselves, such as diona nymphs.
  * This holds everything that they share and shouldn't be spawned itself.
  */
 /mob/living/carbon/primitive
@@ -10,11 +10,12 @@
 	pass_flags = PASS_FLAG_TABLE
 	update_icon = 0		///no need to call regenerate_icon
 
-	hud_type = /datum/hud/monkey
+	hud_type = /datum/hud/nymph
 
 	mob_swap_flags = MONKEY|SLIME|SIMPLE_ANIMAL
 	mob_push_flags = MONKEY|SLIME|SIMPLE_ANIMAL|ALIEN
 
+	var/obj/item/clothing/head/head = null	// The hat that it's wearing.
 	var/obj/item/card/id/id_store = null	// Fix for station bounced radios -- Skie
 	var/greaterform								// The species that this turns into when humanised.
 	var/original_name = null					// The name of the person that this used to be, or null if it's never been one.
@@ -22,11 +23,13 @@
 	var/list/uni_append = list(0x12C, 0x4E2)	// Same as above for DNA2.
 	var/update_muts = 1							// Monkey gene must be set at start.
 	var/alien = 0								//Used for reagent metabolism.
+	// The typepaths of the emotes that it sometimes does when nobody's controlling it.
+	var/list/idle_emotes = list(/decl/emote/scratch, /decl/emote/jump, /decl/emote/roll, /decl/emote/tail)
 
 /mob/living/carbon/primitive/New()
 	create_reagents(1000)
 
-	if(name == initial(name)) //To stop Pun-Pun becoming generic.
+	if(name == initial(name)) // Anything with its own name keeps it.
 		name = "[name] ([rand(1, 1000)])"
 		real_name = name
 
@@ -43,7 +46,7 @@
 		//dna.SetSE(list(0x433,0x591,0x567,0x561,0x31E,0x137,0x633,0x34D,0x1C3,0x690,0x120,0x321,0x64D,0x4FE,0x4CD,0x615,0x44B,0x6C0,0x3F2,0x51B,0x6C6,0x0A4,0x282,0x1D2,0x6BA,0x3B0,0xFD6))
 		dna.unique_enzymes = md5(name)
 
-		// We're a monkey
+		// We're a lesser form.
 		dna.SetSEState(GLOBL.dna_data.monkey_block, 1)
 		dna.SetSEValueRange(GLOBL.dna_data.monkey_block, 0xDAC, 0xFFF)
 		// Fix gender
@@ -93,7 +96,7 @@
 /mob/living/carbon/primitive/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("item"))
-		var/obj/effect/equip_e/monkey/O = new /obj/effect/equip_e/monkey()
+		var/obj/effect/equip_e/primitive/O = new /obj/effect/equip_e/primitive()
 		O.source = user
 		O.target = src
 		O.item = user.get_active_hand()
@@ -122,16 +125,16 @@
 	if(M.a_intent == INTENT_HELP)
 		help_shake_act(M)
 	else
-		if(M.a_intent == INTENT_HARM && !istype(wear_mask, /obj/item/clothing/mask/muzzle))
+		if(M.a_intent == INTENT_HARM && !istype(M.wear_mask, /obj/item/clothing/mask/muzzle))
 			if ((prob(75) && health > 0))
 				playsound(loc, 'sound/weapons/melee/bite.ogg', 50, 1, -1)
 				visible_message(SPAN_DANGER("[M] bites [src]!")) // "bites" sounds much better than "has bit" or "has bitten"
 				var/damage = rand(1, 5)
 				adjustBruteLoss(damage)
 				health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
-				for(var/datum/disease/D in M.viruses)
-					if(istype(D, /datum/disease/jungle_fever))
-						contract_disease(D,1,0)
+				if(iscarbon(M))
+					var/mob/living/carbon/biter = M
+					biter.spread_jungle_fever(src)
 			else
 				visible_message(SPAN_DANGER("[M] attempted to bite [src]!"))
 	return
@@ -139,6 +142,10 @@
 /mob/living/carbon/primitive/attack_hand(mob/living/carbon/human/M as mob)
 	if(!global.PCticker)
 		to_chat(M, SPAN_WARNING("You cannot attack people before the game has started."))
+		return
+
+	if(M.a_intent == INTENT_HARM && M.is_lesser_form()) // They bite instead of punching.
+		attack_paw(M)
 		return
 
 	if(M.gloves && istype(M.gloves,/obj/item/clothing/gloves))
@@ -275,13 +282,6 @@
 				stat("Genetic Damage Time", mind.changeling.geneticdamage)
 	return
 
-/mob/living/carbon/primitive/verb/removeinternal()
-	set category = PANEL_IC
-	set name = "Remove Internals"
-
-	internal = null
-	return
-
 /mob/living/carbon/primitive/var/temperature_resistance = T0C + 75
 
 /mob/living/carbon/primitive/emp_act(severity)
@@ -340,10 +340,15 @@
 	..(message, speaking, verbage, alt_name, italics, message_range, used_radios)
 
 /mob/living/carbon/primitive/clothing_stops_disease(body_part)
-	if(body_part != HEAD || !istype(wear_mask, /obj/item/clothing))
+	if(body_part != HEAD || !istype(head, /obj/item/clothing))
 		return FALSE
-	var/obj/item/clothing/mask = wear_mask
-	return !prob((mask.permeability_coefficient * 100) - 1)
+	return !prob((head.permeability_coefficient * 100) - 1)
+
+/mob/living/carbon/primitive/are_eyes_covered()
+	return ..() || isnotnull(head) && HAS_ITEM_FLAGS(head, ITEM_FLAG_COVERS_EYES)
+
+/mob/living/carbon/primitive/is_mouth_covered()
+	return ..() || isnotnull(head) && HAS_ITEM_FLAGS(head, ITEM_FLAG_COVERS_MOUTH)
 
 /mob/living/carbon/primitive/burn_skin(burn_amount)
 	if(MUTATION_COLD_RESISTANCE in mutations)

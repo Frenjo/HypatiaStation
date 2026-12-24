@@ -6,6 +6,9 @@
 
 	..()
 
+	if(M.a_intent == INTENT_HARM || M.a_intent == INTENT_DISARM)
+		was_attacked(M)
+
 	if((M != src) && check_shields(0, M.name))
 		visible_message(SPAN_DANGER("[M] attempted to touch [src]!"))
 		return FALSE
@@ -117,10 +120,11 @@
 				return FALSE
 
 			var/attack_verb = pick(attack.attack_verb)
+			var/past_tense = attack.past_tense || "[attack_verb]ed"
 
-			M.attack_log += "\[[time_stamp()]\] <font color='red'>[attack_verb]ed [src.name] ([src.ckey])</font>"
-			attack_log += "\[[time_stamp()]\] <font color='orange'>Has been [attack_verb]ed by [M.name] ([M.ckey])</font>"
-			msg_admin_attack("[key_name(M)] [attack_verb]ed [key_name(src)]")
+			M.attack_log += "\[[time_stamp()]\] <font color='red'>[past_tense] [src.name] ([src.ckey])</font>"
+			attack_log += "\[[time_stamp()]\] <font color='orange'>Has been [past_tense] by [M.name] ([M.ckey])</font>"
+			msg_admin_attack("[key_name(M)] [past_tense] [key_name(src)]")
 
 			var/damage = rand(0, 5)//BS12 EDIT
 			if(!damage)
@@ -136,16 +140,17 @@
 
 			playsound(loc, attack.attack_sound, 25, 1, -1)
 
-			visible_message(SPAN_DANGER("[M] has [attack_verb]ed [src]!"))
+			visible_message(SPAN_DANGER("[M] has [past_tense] [src]!"))
 			if(attack.harmless)
 				return
 			//Rearranged, so claws don't increase weaken chance.
-			if(damage >= 5 && prob(50))
+			if(attack.can_weaken && damage >= 5 && prob(50))
 				visible_message(SPAN_DANGER("[M] has weakened [src]!"))
 				apply_effect(2, WEAKEN, armor_block)
 
 			damage += attack.damage
 			apply_damage(damage, BRUTE, affecting, armor_block, sharp = attack.sharp, edge = attack.edge)
+			attack.on_hit(M, src)
 
 		if(INTENT_DISARM)
 			M.attack_log += "\[[time_stamp()]\] <font color='red'>Disarmed [src.name] ([src.ckey])</font>"

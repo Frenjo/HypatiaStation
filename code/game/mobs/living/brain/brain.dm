@@ -27,7 +27,7 @@
 		ghostize()		//Ghostize checks for key so nothing else is necessary.
 	return ..()
 
-/mob/living/brain/say_understands(other) // Goddamn is this hackish, but this say code is so odd
+/mob/living/brain/say_understands(mob/other) // Goddamn is this hackish, but this say code is so odd
 	if(isAI(other))
 		if(!(container && isMMI(container)))
 			return FALSE
@@ -48,7 +48,7 @@
 			return FALSE
 		else
 			return TRUE
-	if(ishuman(other))
+	if(ishuman(other) && !other.is_lesser_form())
 		return TRUE
 	if(isslime(other))
 		return TRUE

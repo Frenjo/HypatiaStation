@@ -48,7 +48,10 @@
 	if(MUTATION_NO_SLOWDOWN in mutations)
 		. = 0
 
-	. += CONFIG_GET(/decl/configuration_entry/human_delay)
+	if(is_lesser_form())
+		. += CONFIG_GET(/decl/configuration_entry/monkey_delay)
+	else
+		. += CONFIG_GET(/decl/configuration_entry/human_delay)
 
 /mob/living/carbon/human/Process_Spacemove(check_drift = 0)
 	//Can we act

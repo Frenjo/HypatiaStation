@@ -41,6 +41,10 @@
 
 	if(src.dna)
 		M.dna = src.dna.Clone()
+		var/mob/living/carbon/human/lesser_form = M
+		if(istype(lesser_form) && lesser_form.is_lesser_form()) // This might be the DNA of a person, which would turn them straight back into one.
+			lesser_form.on_dna_copied()
+			lesser_form.add_monkey_gene()
 
 	if(mind)
 		mind.transfer_to(M)

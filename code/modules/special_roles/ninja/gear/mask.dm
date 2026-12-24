@@ -122,6 +122,8 @@
 	// Small chance of an existing crew name.
 	var/list/names = list()
 	for(var/mob/living/carbon/human/person in GLOBL.player_list)
+		if(person.is_lesser_form())
+			continue
 		if(person != user && isnotnull(person.client) && person.real_name)
 			names.Add(person.real_name)
 	return length(names) ? pick(names) : "Cuban Pete"

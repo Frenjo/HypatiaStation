@@ -5,6 +5,8 @@
 
 	var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	for(var/mob/living/carbon/human/H in GLOBL.player_list)
+		if(H.is_lesser_form())
+			continue
 		if(H.stat == DEAD || isnull(H.client))
 			continue
 		if(is_special_character(H))

@@ -10,17 +10,22 @@
 		/decl/emote/vocal/choke, /decl/emote/vocal/gasp, /decl/emote/vocal/whimper
 	)
 
-// Returns an associative list of emotes by their key, which is shared between all mobs of the same type.
+// Returns an associative list of emotes by their key, which is shared between everything with the same get_emotes_type().
 /mob/living/proc/get_emotes()
 	var/static/list/emotes_by_type = list()
 
-	. = emotes_by_type[type]
+	var/emotes_type = get_emotes_type()
+	. = emotes_by_type[emotes_type]
 	if(isnull(.))
 		. = list()
 		for(var/emote_path in get_emote_paths())
 			var/decl/emote/emote = GET_DECL_INSTANCE(emote_path)
 			.[emote.key] = emote
-		emotes_by_type[type] = .
+		emotes_by_type[emotes_type] = .
+
+// Returns the typepath that our emotes are stored under.
+/mob/living/proc/get_emotes_type()
+	return type
 
 // Called whenever the mob tries to use an emote that it has access to, even if it isn't able to perform it.
 /mob/living/proc/on_emote(emote_key)

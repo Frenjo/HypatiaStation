@@ -167,7 +167,7 @@
 	for_no_type_check(var/mob/M, GLOBL.player_list)
 		if(isnotnull(M.client))
 			clients++
-			if(ishuman(M))
+			if(M.is_person())
 				if(!M.stat)
 					surviving_humans++
 					var/area/mob_area = GET_AREA(M)
@@ -249,6 +249,8 @@
 
 	var/list/mob/suspects = list()
 	for(var/mob/living/carbon/human/H in GLOBL.player_list)
+		if(H.is_lesser_form())
+			continue
 		if(isnotnull(H.client) && isnotnull(H.mind))
 			// NT relation option
 			var/datum/mind/human_mind = H.mind
@@ -413,6 +415,8 @@
 /datum/game_mode/proc/get_living_heads()
 	. = list()
 	for(var/mob/living/carbon/human/player in GLOBL.mob_list)
+		if(player.is_lesser_form())
+			continue
 		if(player.stat != DEAD && player.mind?.assigned_job?.head_position)
 			. += player.mind
 
@@ -481,6 +485,8 @@
 /proc/get_nt_opposed()
 	var/list/dudes = list()
 	for(var/mob/living/carbon/human/man in GLOBL.player_list)
+		if(man.is_lesser_form())
+			continue
 		if(isnotnull(man.client))
 			if(man.client.prefs.nanotrasen_relation == "Opposed")
 				dudes.Add(man)

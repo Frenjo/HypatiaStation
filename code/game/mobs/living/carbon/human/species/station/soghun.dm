@@ -11,7 +11,7 @@
 		/decl/unarmed_attack/bite/strong
 	)
 
-	primitive = /mob/living/carbon/primitive/monkey/soghun
+	lesser_form = /decl/species/monkey/stok
 	darksight = 3
 	gluttonous = 1
 

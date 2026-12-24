@@ -565,10 +565,10 @@
 		C.l_hand?.clean_blood()
 		if(C.wear_mask?.clean_blood())
 			C.update_inv_wear_mask(0)
+		if(C.get_item_by_slot(SLOT_ID_HEAD)?.clean_blood())
+			C.update_inv_head(0)
 		if(ishuman(M))
 			var/mob/living/carbon/human/H = C
-			if(H.head?.clean_blood())
-				H.update_inv_head(0)
 			if(H.wear_suit?.clean_blood())
 				H.update_inv_wear_suit(0)
 			else if(H.wear_uniform?.clean_blood())

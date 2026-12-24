@@ -43,6 +43,8 @@ GLOBAL_GLOBL(can_call_ert)
 	var/total = 0
 	var/deadcount = 0
 	for(var/mob/living/carbon/human/H in GLOBL.mob_list)
+		if(H.is_lesser_form())
+			continue
 		if(H.client) // Monkeys and mice don't have a client, amirite?
 			if(H.stat == DEAD)
 				deadcount++
@@ -58,6 +60,8 @@ GLOBAL_GLOBL(can_call_ert)
 	var/total = 0
 	var/antagonists = 0
 	for(var/mob/living/carbon/human/H in GLOBL.mob_list)
+		if(H.is_lesser_form())
+			continue
 		if(is_special_character(H) >= 1)
 			antagonists++
 		total++

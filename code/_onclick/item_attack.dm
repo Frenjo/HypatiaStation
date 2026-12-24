@@ -150,6 +150,8 @@
 
 	user.lastattacked = M
 	M.lastattacker = user
+	if(force)
+		M.was_attacked(user)
 	var/timestamp = time_stamp()
 	var/attack_details = "with [name] (INTENT: [uppertext(user.a_intent)]) (DAMTYE: [uppertext(damtype)])"
 	user.attack_log += "\[[timestamp]\] <font color='red'>Attacked [M.name] ([M.ckey]) [attack_details]</font>"

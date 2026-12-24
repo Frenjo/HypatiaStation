@@ -64,7 +64,7 @@
 					var/mobtype = C.parameters["mobtype"]
 					var/mob/M = new mobtype
 
-					if(M.is_lesser_form())
+					if(C.parameters["lesser_form"])
 						race = "Monkey"
 						language = race
 

@@ -9,6 +9,8 @@ the HUD updates properly! */
 
 	var/datum/arranged_hud_process/P = arrange_hud_process(M, Alt, GLOBL.med_hud_users)
 	for(var/mob/living/carbon/human/patient in P.mob.in_view(P.turf))
+		if(patient.is_lesser_form())
+			continue
 		if(P.mob.see_invisible < patient.invisibility)
 			continue
 
@@ -27,6 +29,8 @@ the HUD updates properly! */
 		return
 	var/datum/arranged_hud_process/P = arrange_hud_process(M, Alt, GLOBL.sec_hud_users)
 	for(var/mob/living/carbon/human/perp in P.mob.in_view(P.turf))
+		if(perp.is_lesser_form())
+			continue
 		if(P.mob.see_invisible < perp.invisibility)
 			continue
 

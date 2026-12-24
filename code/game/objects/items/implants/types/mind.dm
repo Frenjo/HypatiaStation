@@ -18,7 +18,7 @@
 <b>Integrity:</b> Implant will last so long as the nanobots are inside the bloodstream."}
 
 /obj/item/implant/mindshield/implanted(mob/M)
-	if(!ishuman(M))
+	if(!M.is_person())
 		return FALSE
 	var/mob/living/carbon/human/H = M
 	if(H.mind.has_special_role(/decl/special_role/revolutionary/head))
@@ -61,7 +61,7 @@
 <b>Integrity:</b> Implant will last so long as the nanobots are inside the bloodstream."}
 
 /obj/item/implant/loyalty/implanted(mob/M)
-	if(!ishuman(M))
+	if(!M.is_person())
 		return FALSE
 	var/mob/living/carbon/human/H = M
 	if(H.mind.has_special_role(/decl/special_role/revolutionary/head))

@@ -41,6 +41,7 @@
 	//Since any item can now be a piece of clothing, this has to be put here so all items share it.
 	var/item_color = null
 	var/body_parts_covered = 0 //see setup.dm for appropriate bit flags
+	var/list/armor = null // How much this protects the body parts that it covers from each type of damage, if it does at all.
 
 	// An associative list of typepaths of things the item will spawn with and their quantities.
 	// If an entry isn't associative, the quantity is assumed to be one.
@@ -289,6 +290,10 @@
 	if(action?.owner == user)
 		action.remove()
 
+// Returns TRUE if this item could be worn by the provided species.
+/obj/item/proc/fits_species(decl/species/wearer)
+	return TRUE
+
 //the mob M is attempting to equip this item into the slot passed through as 'slot'. Return TRUE if it can do this and FALSE if it can't.
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to TRUE if you wish it to not give you outputs.
@@ -299,6 +304,10 @@
 		return FALSE
 	if(!M.can_use_slot(slot))
 		return FALSE
+
+	if(isprimitive(M) && slot == SLOT_ID_R_HAND)
+		var/mob/living/carbon/primitive/primitive = M
+		return isnull(primitive.r_hand) && primitive.fits_in_mouth(src)
 
 	if(iscarbon(M))
 		// START CARBON
@@ -325,6 +334,11 @@
 					return FALSE
 				return TRUE
 		// END CARBON
+
+	if(isprimitive(M) && slot == SLOT_ID_HEAD)
+		var/mob/living/carbon/primitive/primitive = M
+		// They're too small to carry anybody else on their head.
+		return isnull(primitive.head) && (slot_flags & SLOT_HEAD) && !istype(src, /obj/item/holder)
 
 	if(ishuman(M))
 		//START HUMAN
@@ -525,6 +539,7 @@
 	M.attack_log += "\[[time_stamp()]\]<font color='orange'> Attacked by [user.name] ([user.ckey]) with [src.name] (INTENT: [uppertext(user.a_intent)])</font>"
 	msg_admin_attack("[user.name] ([user.ckey]) attacked [M.name] ([M.ckey]) with [src.name] (INTENT: [uppertext(user.a_intent)]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)") //BS12 EDIT ALG
 
+	M.was_attacked(user)
 	src.add_fingerprint(user)
 	//if((MUTATION_CLUMSY in user.mutations) && prob(50))
 	//	M = user

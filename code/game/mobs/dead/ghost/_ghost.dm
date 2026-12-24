@@ -128,6 +128,8 @@ Works together with spawning an observer, noted above.
 /mob/dead/proc/process_medHUD(mob/M)
 	var/client/C = M.client
 	for(var/mob/living/carbon/human/patient in oview(M, 14))
+		if(patient.is_lesser_form())
+			continue
 		C.images.Add(patient.hud_list[HEALTH_HUD])
 		C.images.Add(patient.hud_list[STATUS_HUD_OOC])
 

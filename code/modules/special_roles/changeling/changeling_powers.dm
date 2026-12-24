@@ -17,6 +17,13 @@
 	mind.changeling.add_dna(dna)
 	return TRUE
 
+// Swaps our verbs for the ones that we can use now, for when we become a lesser form or turn back.
+/mob/proc/refresh_changeling_powers()
+	if(isnull(mind?.changeling))
+		return
+	remove_changeling_powers()
+	make_changeling()
+
 //removes our changeling verbs
 /mob/proc/remove_changeling_powers(datum/changeling/changeling = mind?.changeling)
 	if(isnull(changeling))

@@ -12,7 +12,7 @@
 	range = 7
 	selection_type = "range"
 
-	var/list/compatible_mobs = list(/mob/living/carbon/human, /mob/living/carbon/primitive/monkey)
+	var/list/compatible_mobs = list(/mob/living/carbon/human, /mob/living/carbon/human/monkey)
 
 /obj/effect/proc_holder/spell/targeted/horsemask/cast(list/targets, mob/user = usr)
 	if(!length(targets))

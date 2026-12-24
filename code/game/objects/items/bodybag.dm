@@ -74,7 +74,7 @@
 /obj/structure/closet/body_bag/MouseDrop(over_object, src_location, over_location)
 	..()
 	if((over_object == usr && (in_range(src, usr) || usr.contents.Find(src))))
-		if(!ishuman(usr))
+		if(!usr.is_person())
 			return
 		if(opened)
 			return FALSE
@@ -122,7 +122,7 @@
 
 /obj/structure/closet/body_bag/cryo/MouseDrop(over_object, src_location, over_location)
 	if((over_object == usr && (in_range(src, usr) || usr.contents.Find(src))))
-		if(!ishuman(usr))
+		if(!usr.is_person())
 			return
 		to_chat(usr, SPAN_WARNING("You can't fold that up anymore..."))
 	..()

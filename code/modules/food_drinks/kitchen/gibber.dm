@@ -118,7 +118,7 @@
 	var/totalslabs = 3
 	var/obj/item/reagent_holder/food/snacks/meat/slab/allmeat[totalslabs]
 
-	if(ishuman(src.occupant))
+	if(occupant.is_person())
 		var/mob/living/carbon/human/H = src.occupant
 		var/sourcename = H.real_name
 		var/sourcejob = H.job

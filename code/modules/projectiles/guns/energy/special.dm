@@ -100,7 +100,7 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	set name = "Use Sniper Scope"
 	set popup_menu = FALSE
 
-	if(usr.stat || !ishuman(usr))
+	if(usr.stat || !usr.is_person())
 		to_chat(usr, "You are unable to focus down the scope of the rifle.")
 		return
 	if(!zoom && (GLOBL.global_hud.darkMask[1] in usr.client.screen))

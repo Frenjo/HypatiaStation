@@ -861,10 +861,10 @@ default behaviour is:
 		return
 
 	if(!ignore_items)
-		for(var/obj/item/carried_item in contents)//If the monkey got on objects.
-			if(!istype(carried_item, /obj/item/implant) && !istype(carried_item, /obj/item/clothing/mask/facehugger)) //If it's not an implant or a facehugger
-				to_chat(src, SPAN_WARNING("You can't be carrying items or have items equipped when vent crawling!"))
-				return
+		special_fail_msg = get_vent_item_problem()
+		if(special_fail_msg)
+			to_chat(src, SPAN_WARNING("[special_fail_msg]"))
+			return
 
 	if(isslime(src))
 		var/mob/living/simple/slime/S = src
@@ -901,6 +901,13 @@ default behaviour is:
 
 /mob/living/proc/can_use_vents()
 	return "You can't fit into that vent."
+
+// Returns the reason why what we've got on us stops us from fitting into a vent, or null if it doesn't.
+/mob/living/proc/get_vent_item_problem()
+	for(var/obj/item/carried_item in contents)
+		if(!istype(carried_item, /obj/item/implant) && !istype(carried_item, /obj/item/clothing/mask/facehugger)) // If it's not an implant or a facehugger.
+			return "You can't be carrying items or have items equipped when vent crawling!"
+	return null
 
 /mob/living/proc/has_brain()
 	return TRUE

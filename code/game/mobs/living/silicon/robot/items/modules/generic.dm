@@ -7,11 +7,12 @@
 	name = "electrified arm"
 	icon_state = "elecarm"
 
-/obj/item/robot_module/stun/attack(mob/M, mob/living/silicon/robot/user)
+/obj/item/robot_module/stun/attack(mob/living/M, mob/living/silicon/robot/user)
 	M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been attacked with \the [src] by \the [user] ([user.ckey])</font>"
 	user.attack_log += "\[[time_stamp()]\] <font color='red'>Used \the [src] to attack \the [M] ([M.ckey])</font>"
 	msg_admin_attack("[user.name] ([user.ckey]) used \the [src] to attack \the [M] ([M.ckey]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)")
 
+	M.was_attacked(user)
 	user.cell.charge -= 30
 
 	M.Weaken(5)

@@ -79,3 +79,22 @@
 	colour = "vox"
 	key = "l"
 	flags = LANGUAGE_FLAG_RESTRICTED
+
+// This is shared by every lesser form.
+/decl/language/primitive
+	name = "Primitive"
+	desc = "The simple noises that monkeys and other lesser forms make to each other. Ook ook ook."
+	speech_verb = "chimpers"
+	key = "z"
+	flags = LANGUAGE_FLAG_RESTRICTED
+	machine_understands = FALSE
+
+	syllables = list("oop", "aak", "chee", "eek")
+
+// Each kind makes its own noises.
+/decl/language/primitive/get_speech_verb(mob/speaker)
+	if(ishuman(speaker))
+		var/mob/living/carbon/human/H = speaker
+		if(H.is_lesser_form() && length(H.species.speak_emote))
+			return pick(H.species.speak_emote)
+	return ..()

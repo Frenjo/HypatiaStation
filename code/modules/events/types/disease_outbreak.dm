@@ -15,6 +15,8 @@
 	var/virus_type = pick(/datum/disease/dnaspread, /datum/disease/advance/flu, /datum/disease/advance/cold, /datum/disease/brainrot, /datum/disease/magnitis)
 
 	for(var/mob/living/carbon/human/H in shuffle(GLOBL.living_mob_list))
+		if(H.is_lesser_form())
+			continue
 		var/foundAlready = FALSE	// don't infect someone that already has the virus
 		var/turf/T = GET_TURF(H)
 		if(isnull(T))

@@ -32,7 +32,9 @@
 		return
 
 	var/obj/item/tk_grab/O = new /obj/item/tk_grab(src)
-	user.put_in_active_hand(O)
+	if(!user.put_in_active_hand(O))
+		qdel(O)
+		return
 	O.host = user
 	O.focus_object(src)
 
@@ -41,7 +43,9 @@
 		return
 	if((MUTATION_TELEKINESIS in user.mutations) && !user.get_active_hand()) // both should already be true to get here
 		var/obj/item/tk_grab/O = new /obj/item/tk_grab(src)
-		user.put_in_active_hand(O)
+		if(!user.put_in_active_hand(O))
+			qdel(O)
+			return
 		O.host = user
 		O.focus_object(src)
 	else

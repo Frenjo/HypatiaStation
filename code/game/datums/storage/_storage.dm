@@ -328,7 +328,7 @@
 
 	if(!user.restrained() && !user.stat)
 		switch(over.name)
-			if("r_hand")
+			if("r_hand", "mouth")
 				user.u_equip(holder)
 				user.put_in_r_hand(holder)
 			if("l_hand")

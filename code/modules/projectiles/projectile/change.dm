@@ -41,7 +41,7 @@
 		var/randomize = pick("monkey", "robot", "slime", "xeno", "human")
 		switch(randomize)
 			if("monkey")
-				new_mob = new /mob/living/carbon/primitive/monkey(M.loc)
+				new_mob = new /mob/living/carbon/human/monkey(M.loc)
 				new_mob.universal_speak = TRUE
 			if("robot")
 				new_mob = new /mob/living/silicon/robot(M.loc)

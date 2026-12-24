@@ -43,6 +43,8 @@
 
 /datum/round_event/storm/electrical/large/start()
 	for(var/mob/living/carbon/human/H in GLOBL.living_mob_list)
+		if(H.is_lesser_form())
+			continue
 		var/turf/T = GET_TURF(H)
 		if(isnull(T))
 			continue
@@ -77,6 +79,8 @@
 			sleep(4)
 
 	for(var/mob/living/carbon/human/H in GLOBL.living_mob_list)
+		if(H.is_lesser_form())
+			continue
 		var/turf/T = GET_TURF(H)
 		if(isnull(T))
 			continue

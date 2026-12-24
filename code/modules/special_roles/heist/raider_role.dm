@@ -39,7 +39,7 @@
 	return ..()
 
 /decl/special_role/raider/is_alive(datum/mind/raider)
-	return ishuman(raider.current) && ..()
+	return raider.current?.is_person() && ..()
 
 // Returns TRUE if the provided raider's cortical stack has made it back to their ship, whether they're alive or not.
 /decl/special_role/raider/proc/is_safe(datum/mind/raider)

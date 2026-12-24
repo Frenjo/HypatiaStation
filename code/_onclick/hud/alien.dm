@@ -27,9 +27,9 @@
 		/decl/hud_element/zone_sel
 	)
 
-	gear = list(
-		"o_clothing" =	list("loc" = UI_ALIEN_OCLOTHING,	"slot" = SLOT_ID_WEAR_SUIT,	"state" = "equip",	"dir" = SOUTH),
-		"head" =		list("loc" = UI_ALIEN_HEAD,			"slot" = SLOT_ID_HEAD,		"state" = "hair"),
-		"storage1" =	list("loc" = UI_STORAGE1,			"slot" = SLOT_ID_L_POCKET,	"state" = "pocket"),
-		"storage2" =	list("loc" = UI_STORAGE2,			"slot" = SLOT_ID_R_POCKET,	"state" = "pocket")
+	slots = list(
+		/decl/hud_element/slot/suit/alien,
+		/decl/hud_element/slot/head/alien,
+		/decl/hud_element/slot/pocket/left,
+		/decl/hud_element/slot/pocket/right
 	)

@@ -19,6 +19,10 @@
 	var/output
 	var/time = 40
 
+// Returns TRUE if this is how the provided thing should be processed.
+/datum/food_processor_process/proc/can_process(atom/movable/what)
+	return istype(what, input)
+
 /datum/food_processor_process/proc/process(loc, what)
 	if(src.output && loc)
 		new src.output(loc)
@@ -71,11 +75,14 @@
 	output = /obj/item/reagent_holder/glass/beaker/slime
 
 /datum/food_processor_process/mob/monkey
-	input = /mob/living/carbon/primitive
+	input = /mob/living/carbon
 	output = null
 
+/datum/food_processor_process/mob/monkey/can_process(mob/living/carbon/what)
+	return ..() && what.is_lesser_form()
+
 /datum/food_processor_process/mob/monkey/process(loc, what)
-	var/mob/living/carbon/primitive/O = what
+	var/mob/living/carbon/O = what
 	if(O.client) //grief-proof
 		O.forceMove(loc)
 		O.visible_message(
@@ -107,7 +114,7 @@
 /obj/machinery/processor/proc/select_recipe(var/X)
 	for(var/Type in subtypesof(/datum/food_processor_process) - /datum/food_processor_process/mob)
 		var/datum/food_processor_process/P = new Type()
-		if(!istype(X, P.input))
+		if(!P.can_process(X))
 			continue
 		return P
 	return 0

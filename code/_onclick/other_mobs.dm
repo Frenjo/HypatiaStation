@@ -13,13 +13,18 @@
 	if(proximity && istype(G) && G.Touch(A, 1))
 		return
 
+	if(!ismob(A) && is_lesser_form()) // They use objects the same way that primitives do.
+		A.attack_paw(src)
+		return
+
 	A.attack_hand(src)
 
 /atom/proc/attack_hand(mob/user)
 	return
 
 /mob/living/carbon/human/RestrainedClickOn(atom/A)
-	return
+	if(is_lesser_form())
+		bite_while_restrained(A)
 
 /mob/living/carbon/human/RangedAttack(atom/A)
 	if(isnull(gloves) && !length(mutations))
@@ -57,7 +62,7 @@
 	return
 
 /*
-	Monkeys
+	Primitives
 */
 /mob/living/carbon/primitive/UnarmedAttack(atom/A)
 	A.attack_paw(src)
@@ -65,15 +70,9 @@
 /atom/proc/attack_paw(mob/user)
 	return
 
-/*
-	Monkey RestrainedClickOn() was apparently the
-	one and only use of all of the restrained click code
-	(except to stop you from doing things while handcuffed);
-	moving it here instead of various hand_p's has simplified
-	things considerably
-*/
-/mob/living/carbon/primitive/RestrainedClickOn(atom/A)
-	if(a_intent != INTENT_HARM || !ismob(A))
+// Monkeys can still bite people while they're handcuffed.
+/mob/living/carbon/proc/bite_while_restrained(atom/A)
+	if(a_intent != INTENT_HARM || !isliving(A) || !A.Adjacent(src))
 		return
 	if(istype(wear_mask, /obj/item/clothing/mask/muzzle))
 		return
@@ -86,9 +85,7 @@
 		if(armor >= 2)
 			return
 		if(ML.is_lesser_form())
-			for_no_type_check(var/datum/disease/D, viruses)
-				if(istype(D, /datum/disease/jungle_fever))
-					ML.contract_disease(D, 1, 0)
+			spread_jungle_fever(ML)
 	else
 		visible_message(SPAN_DANGER("[src] has attempted to bite [ML]!"))
 

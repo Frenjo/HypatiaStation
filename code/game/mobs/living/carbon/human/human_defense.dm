@@ -115,14 +115,9 @@ emp_act
 	if(!type)
 		return 0
 	var/protection = 0
-	var/list/body_parts = list(head, wear_mask, wear_suit, wear_uniform)
-	for(var/bp in body_parts)
-		if(!bp)
-			continue
-		if(bp && istype(bp, /obj/item/clothing))
-			var/obj/item/clothing/C = bp
-			if(C.body_parts_covered & def_zone.body_part)
-				protection += C.armor[type]
+	for(var/obj/item/worn in list(head, wear_mask, wear_suit, wear_uniform))
+		if(isnotnull(worn.armor) && (worn.body_parts_covered & def_zone.body_part))
+			protection += worn.armor[type]
 	return protection
 
 /mob/living/carbon/human/proc/check_head_coverage()
@@ -185,6 +180,10 @@ emp_act
 				continue
 			I.emp_act(severity)
 	..()
+
+/mob/living/carbon/human/was_attacked(mob/living/attacker, being_cuffed = FALSE)
+	if(isliving(attacker) && attacker != src)
+		species.handle_attacked(src, attacker, being_cuffed)
 
 /mob/living/carbon/human/attacked_by(obj/item/I, mob/living/user, def_zone)
 	if(!I || !user)

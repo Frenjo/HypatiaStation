@@ -67243,6 +67243,10 @@
 	},
 /turf/open/floor/tiled/grey,
 /area/external/prison/cell_block/B)
+"xFA" = (
+/mob/living/carbon/human/monkey/punpun,
+/turf/open/floor/linoleum,
+/area/station/crew/bar)
 "xFR" = (
 /obj/machinery/atmospherics/pipe/simple/visible/supply{
 	dir = 4
@@ -103718,7 +103722,7 @@ mLw
 lGr
 rhS
 iXt
-xFv
+xFA
 baA
 buJ
 xsT

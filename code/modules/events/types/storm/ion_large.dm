@@ -12,6 +12,8 @@
 	end_when = rand(10, 20)
 
 	for(var/mob/living/carbon/human/player in GLOBL.mob_list)
+		if(player.is_lesser_form())
+			continue
 		if(isnull(player.client))
 			continue
 		players.Add(player.real_name)
@@ -23,6 +25,8 @@
 
 /datum/round_event/storm/ion_large/start()
 	for(var/mob/living/carbon/human/H in GLOBL.living_mob_list)
+		if(H.is_lesser_form())
+			continue
 		var/turf/T = GET_TURF(H)
 		if(isnull(T))
 			continue
@@ -78,6 +82,8 @@
 
 /datum/round_event/storm/ion_large/tick()
 	for(var/mob/living/carbon/human/H in GLOBL.living_mob_list)
+		if(H.is_lesser_form())
+			continue
 		var/turf/T = GET_TURF(H)
 		if(isnull(T))
 			continue

@@ -37,6 +37,8 @@
 
 	. = list()
 	for(var/mob/living/carbon/human/applicant in GLOBL.player_list)
+		if(applicant.is_lesser_form())
+			continue
 		if(is_creation_candidate(applicant))
 			. += applicant
 

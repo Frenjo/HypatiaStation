@@ -1,6 +1,6 @@
 // Entering an exosuit via drag-and-drop.
 /obj/mecha/MouseDrop_T(atom/dropping, mob/living/carbon/human/user)
-	if(user.stat || !istype(user))
+	if(user.stat || !istype(user) || user.is_lesser_form())
 		return
 	log_message("[user] tries to move in.")
 	if(user.handcuffed)

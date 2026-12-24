@@ -20,6 +20,9 @@
 	if(!istype(C))
 		to_chat(user, SPAN_WARNING("You aren't sure how you could handcuff \the [C]..."))
 		return
+	if(!C.can_use_slot(SLOT_ID_HANDCUFFED))
+		to_chat(user, SPAN_WARNING("\The [C] doesn't have any hands to cuff!"))
+		return
 
 	if(usr.fumbles())
 		to_chat(user, SPAN_WARNING("Uh ... how do those things work?!"))
@@ -45,6 +48,7 @@
 			C.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been handcuffed (attempt) by [user.name] ([user.ckey])</font>"
 			user.attack_log += "\[[time_stamp()]\] <font color='red'>Attempted to handcuff [C.name] ([C.ckey])</font>"
 			msg_admin_attack("[key_name(user)] attempted to handcuff [key_name(C)]")
+			C.was_attacked(user, TRUE)
 
 			var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human()
 			O.source = user
@@ -65,7 +69,7 @@
 		return
 	else
 		if(!C.handcuffed)
-			var/obj/effect/equip_e/monkey/O = new /obj/effect/equip_e/monkey()
+			var/obj/effect/equip_e/primitive/O = new /obj/effect/equip_e/primitive()
 			O.source = user
 			O.target = C
 			O.item = user.get_active_hand()
@@ -152,6 +156,9 @@ var/last_chew = 0
 	if(!istype(target))
 		to_chat(user, SPAN_WARNING("You aren't sure how you could handcuff \the [target]..."))
 		return
+	if(!target.can_use_slot(SLOT_ID_HANDCUFFED))
+		to_chat(user, SPAN_WARNING("\The [target] doesn't have any hands to cuff!"))
+		return
 
 	if(isrobot(user))
 		if(!target.handcuffed)
@@ -159,6 +166,7 @@ var/last_chew = 0
 			var/turf/p_loc_m = target.loc
 			playsound(src, 'sound/weapons/handcuffs.ogg', 30, 1, -2)
 			user.visible_message(SPAN_DANGER("[user] is trying to put handcuffs on [target]!"))
+			target.was_attacked(user, TRUE)
 			spawn(30)
 				if(!target)
 					return

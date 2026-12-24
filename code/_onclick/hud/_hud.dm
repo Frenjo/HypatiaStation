@@ -63,8 +63,8 @@
 	var/ui_colour
 	var/ui_alpha = 255
 
-	// The inventory slots that were drawn, as listed in the layout.
-	var/list/gear
+	// The typepaths of the inventory slots that were drawn, as listed in the layout.
+	var/list/slots
 
 	var/list/adding
 	var/list/other
@@ -116,45 +116,23 @@
 			src.ui_colour = ui_colour
 			src.ui_alpha = ui_alpha
 
-		gear = hud_data.gear
-		setup_gear()
-		for(var/element_type in hud_data.elements)
-			var/decl/hud_element/element = GET_DECL_INSTANCE(element_type)
-			var/atom/movable/screen/screen = element.create(src)
-			add_to_group(screen, element.group)
-			if(element.updates)
-				updating.Add(screen)
+		slots = hud_data.slots
+		add_elements(slots)
+		add_elements(hud_data.elements)
 
 	owner.client.screen.Cut()
 	owner.client.screen.Add(adding + other + permanent + hotkey_buttons)
 
 /*
- * Draws the various inventory equipment slots.
+ * Creates everything in a list of /decl/hud_element typepaths.
  */
-/datum/hud/proc/setup_gear()
-	var/has_hidden_gear = FALSE
-	for(var/gear_slot in gear)
-		var/list/slot_data = gear[gear_slot]
-		var/atom/movable/screen/inventory/inv_box = new /atom/movable/screen/inventory()
-		inv_box.name = gear_slot
-		inv_box.icon = ui_style
-		inv_box.icon_state = slot_data["state"]
-		inv_box.color = ui_colour
-		inv_box.alpha = ui_alpha
-		inv_box.screen_loc = slot_data["loc"]
-		inv_box.slot_id = slot_data["slot"]
-		if(slot_data["dir"])
-			inv_box.set_dir(slot_data["dir"])
-
-		if(slot_data["toggle"])
-			other.Add(inv_box)
-			has_hidden_gear = TRUE
-		else
-			adding.Add(inv_box)
-
-	if(has_hidden_gear)
-		var/decl/hud_element/toggle = GET_DECL_INSTANCE(/decl/hud_element/inventory_toggle)
-		add_to_group(toggle.create(src), toggle.group)
+/datum/hud/proc/add_elements(list/element_types)
+	for(var/element_type in element_types)
+		var/decl/hud_element/element = GET_DECL_INSTANCE(element_type)
+		var/atom/movable/screen/screen = element.create(src)
+		add_to_group(screen, element.group)
+		if(element.updates)
+			updating.Add(screen)
 
 /datum/hud/proc/add_to_group(atom/movable/screen/screen, group)
 	switch(group)
@@ -162,6 +140,8 @@
 			adding.Add(screen)
 		if(HUD_GROUP_HOTKEY)
 			hotkey_buttons.Add(screen)
+		if(HUD_GROUP_INVENTORY)
+			other.Add(screen)
 		if(HUD_GROUP_PERMANENT)
 			permanent.Add(screen)
 
@@ -177,16 +157,16 @@
  * Places the owner's worn items over their slots, or hides them if those slots are hidden.
  */
 /datum/hud/proc/update_inventory()
-	place_items(gear)
+	place_items(slots)
 
-/datum/hud/proc/place_items(list/gear)
-	for(var/gear_slot in gear)
-		var/list/slot_data = gear[gear_slot]
-		var/obj/item/worn = owner?.get_item_by_slot(slot_data["slot"])
+/datum/hud/proc/place_items(list/slots)
+	for(var/slot_type in slots)
+		var/decl/hud_element/slot/slot = GET_DECL_INSTANCE(slot_type)
+		var/obj/item/worn = owner?.get_item_by_slot(slot.slot_id)
 		if(isnull(worn))
 			continue
-		if(hud_shown && (inventory_shown || !slot_data["toggle"]))
-			worn.screen_loc = slot_data["loc"]
+		if(hud_shown && (inventory_shown || slot.group != HUD_GROUP_INVENTORY))
+			worn.screen_loc = slot.screen_loc
 		else
 			worn.screen_loc = null
 

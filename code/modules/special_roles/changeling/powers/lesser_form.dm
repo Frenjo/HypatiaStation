@@ -29,15 +29,17 @@
 		return FALSE
 
 	var/mob/living/carbon/human/old_body = user
-	old_body.remove_changeling_powers() // Moving to the new body gives them back.
+	old_body.remove_changeling_powers() // Becoming a monkey gives back the ones that we can still use.
 	old_body.visible_message(SPAN_WARNING("[old_body] transforms!"))
 	changeling.geneticdamage = 30
 	to_chat(old_body, SPAN_WARNING("Our genes cry out!"))
 
-	var/mob/living/carbon/primitive/new_body = old_body.monkeyise(/mob/living/carbon/primitive/monkey)
+	var/mob/living/carbon/new_body = old_body.monkeyise(/decl/species/monkey)
 	if(isnull(new_body))
 		return FALSE
-	new_body.dna.SetSEState(GLOBL.dna_data.monkey_block, 0) // We're only pretending, so anybody who takes our DNA shouldn't become a monkey.
+	// We're only pretending, so anybody who takes our DNA shouldn't become a monkey.
+	new_body.dna.SetSEState(GLOBL.dna_data.monkey_block, 0)
+	new_body.active_genes.Remove(/decl/gene/monkey) // Otherwise we'd turn back the next time that our genes are checked.
 	return TRUE
 
 //Transform into a human
@@ -72,8 +74,8 @@
 	if(!user.is_lesser_form())
 		return FALSE
 
-	var/mob/living/carbon/primitive/old_body = user
-	old_body.remove_changeling_powers() // Moving to the new body gives them back.
+	var/mob/living/carbon/old_body = user
+	old_body.remove_changeling_powers() // Turning back gives them back.
 	old_body.visible_message(SPAN_WARNING("[old_body] transforms!"))
 	old_body.dna = chosen_dna.Clone()
 	old_body.on_dna_copied()

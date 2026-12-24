@@ -87,7 +87,7 @@
 			return TRUE
 		if(isAI(src) && ispAI(other))
 			return TRUE
-		if(istype(other, type) || istype(src, other.type))
+		if(speaks_like(other))
 			return TRUE
 		return FALSE
 
@@ -99,6 +99,10 @@
 			return FALSE
 	return TRUE
 
+// Returns TRUE if the other mob is similar enough to us that we can understand each other without a language.
+/mob/proc/speaks_like(mob/other)
+	return istype(other, type) || istype(src, other.type)
+
 /mob/proc/say_quote(text, decl/language/speaking)
 	if(!text)
 		return "says, \"...\"";	//not the best solution, but it will stop a large number of runtimes. The cause is somewhere in the Tcomms code
@@ -109,7 +113,7 @@
 	var/speech_style = "body"
 
 	if(isnotnull(speaking))
-		speech_verb = speaking.speech_verb
+		speech_verb = speaking.get_speech_verb(src)
 		speech_style = speaking.colour
 	else if(length(speak_emote))
 		speech_verb = pick(speak_emote)

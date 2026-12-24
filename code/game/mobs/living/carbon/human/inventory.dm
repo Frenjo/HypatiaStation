@@ -115,9 +115,11 @@
 
 // Drops everything that our species can't wear.
 /mob/living/carbon/human/proc/drop_unwearable_items()
+	var/has_shrunk = is_lesser_form() // Most clothes are far too big for us now.
 	for(var/slot in GLOBL.slot_equipment_priority)
-		if(!can_use_slot(slot))
-			drop_from_inventory(get_item_by_slot(slot))
+		var/obj/item/worn = get_item_by_slot(slot)
+		if(isnotnull(worn) && (!can_use_slot(slot) || has_shrunk && !worn.fits_species(species)))
+			drop_from_inventory(worn)
 
 // Returns TRUE if we have something to attach an ID, a belt and the contents of our pockets to.
 /mob/living/carbon/human/proc/has_uniform_slots()
@@ -378,8 +380,8 @@
 	name = "human"
 	var/mob/living/carbon/human/target = null
 
-/obj/effect/equip_e/monkey
-	name = "monkey"
+/obj/effect/equip_e/primitive
+	name = "primitive"
 	var/mob/living/carbon/primitive/target = null
 
 /obj/effect/equip_e/process()
@@ -728,7 +730,7 @@ It can still be worn/put on as normal.
 				S.inuse = 0
 		if("pockets")
 			slot_to_process = SLOT_ID_L_POCKET
-			strip_item = target.l_pocket		//We'll do both
+			strip_item = target.l_pocket || target.r_pocket		//We'll do both
 		if("internal")
 			if (target.internal)
 				target.internal.add_fingerprint(source)

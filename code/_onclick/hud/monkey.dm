@@ -1,8 +1,7 @@
-/datum/hud/monkey
-	layout = /decl/hud_data/monkey
-
+// These are all in the same places as they are for humans.
 /decl/hud_data/monkey
 	elements = list(
+		/decl/hud_element/inventory_toggle,
 		/decl/hud_element/action_intent/basic,
 		/decl/hud_element/intent_button/help,
 		/decl/hud_element/intent_button/disarm,
@@ -29,7 +28,13 @@
 		/decl/hud_element/gun_mode
 	)
 
-	gear = list(
-		"mask" =	list("loc" = UI_MONKEY_MASK,	"slot" = SLOT_ID_WEAR_MASK,	"state" = "equip",	"dir" = NORTH),
-		"back" =	list("loc" = UI_BACK,			"slot" = SLOT_ID_BACK,		"state" = "equip",	"dir" = NORTHEAST)
+	slots = list(
+		/decl/hud_element/slot/uniform,
+		/decl/hud_element/slot/mask,
+		/decl/hud_element/slot/ear/left,
+		/decl/hud_element/slot/ear/right,
+		/decl/hud_element/slot/back,
+		/decl/hud_element/slot/id,
+		/decl/hud_element/slot/pocket/left,
+		/decl/hud_element/slot/pocket/right
 	)

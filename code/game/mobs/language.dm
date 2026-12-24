@@ -18,6 +18,12 @@
 /mob/proc/can_speak(decl/language/speaking)
 	return (universal_speak || (speaking in languages))
 
+// Returns the language that we speak when we don't use a language key, or null for Common.
+/mob/proc/get_default_language()
+	RETURN_TYPE(/decl/language)
+
+	return null
+
 //TBD
 /mob/verb/check_languages()
 	set category = PANEL_IC
@@ -27,6 +33,6 @@
 	var/dat = "<b><font size = 5>Known Languages</font></b><br/><br/>"
 
 	for_no_type_check(var/decl/language/L, languages)
-		dat += "<b>[L.name] ([LANGUAGE_PREFIX_KEY][L.key])</b><br/>[L.desc]<br/><br/>"
+		dat += "<b>[L.name] ([can_speak(L) ? "[LANGUAGE_PREFIX_KEY][L.key]" : "only understood"])</b><br/>[L.desc]<br/><br/>"
 
 	SHOW_BROWSER(src, dat, "window=checklanguage")

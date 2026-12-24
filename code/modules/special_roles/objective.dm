@@ -26,14 +26,14 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 	var/list/possible_targets = list()
 	for_no_type_check(var/datum/mind/possible_target, global.PCticker.minds)
 		// Anyone without a job isn't part of the crew.
-		if(possible_target != owner && isnotnull(possible_target.assigned_job) && ishuman(possible_target.current) && possible_target.current.stat != DEAD)
+		if(possible_target != owner && isnotnull(possible_target.assigned_job) && possible_target.current?.is_person() && possible_target.current.stat != DEAD)
 			possible_targets += possible_target
 	if(length(possible_targets))
 		target = pick(possible_targets)
 
 /datum/objective/proc/find_target_by_role(role, role_type = 0)//Option sets either to check assigned role or special role. Default to assigned.
 	for_no_type_check(var/datum/mind/possible_target, global.PCticker.minds)
-		if(possible_target == owner || !ishuman(possible_target.current))
+		if(possible_target == owner || !possible_target.current?.is_person())
 			continue
 
 		if(!role_type && possible_target.assigned_job?.title == role)
@@ -90,7 +90,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/mutiny/check_completion()
 	if(target && target.current)
-		if(target.current.stat == DEAD || !ishuman(target.current) || !target.current.ckey)
+		if(target.current.stat == DEAD || !target.current.is_person() || !target.current.ckey)
 			return 1
 		var/turf/T = GET_TURF(target.current)
 		if(isnotnull(T) && isnotstationlevel(T.z))			//If they leave the station they count as dead for this
@@ -122,7 +122,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 	if(isnotnull(target?.current))
 		//assume that only carbon mobs can become rev heads for now
 		var/mob/living/carbon/human/head_of_staff = target.current
-		if(!ishuman(head_of_staff) || head_of_staff.stat == DEAD || isnotnull(head_of_staff.handcuffed))
+		if(!head_of_staff.is_person() || head_of_staff.stat == DEAD || isnotnull(head_of_staff.handcuffed))
 			return 1
 		// Check if they're converted
 		if(target.has_special_role(/decl/special_role/revolutionary/head))
@@ -154,7 +154,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 
 /datum/objective/anti_revolution/execute/check_completion()
 	if(isnotnull(target?.current))
-		if(target.current.stat == DEAD || !ishuman(target.current))
+		if(target.current.stat == DEAD || !target.current.is_person())
 			return TRUE
 		return FALSE
 	return TRUE
@@ -642,12 +642,15 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 	var/captured_amount = 0
 	var/area/centcom/holding/A = locate()
 	for(var/mob/living/carbon/human/M in A)//Humans.
+		if(M.is_lesser_form())
+			continue
 		if(M.stat == DEAD)//Dead folks are worth less.
 			captured_amount += 0.5
 			continue
 		captured_amount += 1
-	for(var/mob/living/carbon/primitive/M in A)//Monkeys are almost worthless, you failure.
-		captured_amount += 0.1
+	for(var/mob/living/carbon/M in A)//Monkeys are almost worthless, you failure.
+		if(M.is_lesser_form())
+			captured_amount += 0.1
 	for(var/mob/living/carbon/alien/larva/M in A)//Larva are important for research.
 		if(M.stat == DEAD)
 			captured_amount += 0.5
@@ -681,6 +684,8 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 					n_p ++
 		else if(global.PCticker.current_state == GAME_STATE_PLAYING)
 			for(var/mob/living/carbon/human/P in GLOBL.player_list)
+				if(P.is_lesser_form())
+					continue
 				if(isnotnull(P.client) && !P.mind.has_special_role(/decl/special_role/changeling) && P.mind != owner)
 					n_p ++
 		target_amount = min(target_amount, n_p)

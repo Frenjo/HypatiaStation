@@ -66,6 +66,8 @@
 
 /decl/hierarchy/admin_secret/fun/corgis/execute(mob/user, datum/admins/admin)
 	for(var/mob/living/carbon/human/H in GLOBL.mob_list)
+		if(H.is_lesser_form())
+			continue
 		spawn(0)
 			H.corgize()
 	return TRUE
@@ -261,6 +263,8 @@
 
 /decl/hierarchy/admin_secret/fun/dorf_mode/execute(mob/user, datum/admins/admin)
 	for(var/mob/living/carbon/human/B in GLOBL.mob_list)
+		if(B.is_lesser_form())
+			continue
 		B.f_style = "Dward Beard"
 		B.update_hair()
 	message_admins("[key_name_admin(user)] activated dorf mode")

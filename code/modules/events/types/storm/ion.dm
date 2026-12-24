@@ -17,6 +17,8 @@
 /datum/round_event/storm/ion/setup()
 	end_when = rand(500, 1500)
 	for(var/mob/living/carbon/human/player in GLOBL.mob_list)
+		if(player.is_lesser_form())
+			continue
 		if(isnull(player.client))
 			continue
 		players.Add(player.real_name)

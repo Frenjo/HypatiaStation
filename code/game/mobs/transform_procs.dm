@@ -2,62 +2,110 @@
  * Lesser and Greater Forms
  *
  * Everything that turns somebody into their species' lesser form, or back again, should go through monkeyise() and humanise().
- * They both make a new body, so use the one that they return instead of the old one.
+ * People change species and keep the same body, but anything which turns into or from a primitive gets a new one.
+ * Use the body that they return instead of the old one, as it could be either.
  */
-// Turns us into our species' lesser form and returns our new body. Anybody without one gets gibbed instead, which returns null.
+// Turns us into our species' lesser form and returns our body. Anybody without one gets gibbed instead, which returns null.
 // This waits for the animation unless it's instant.
-/mob/living/carbon/human/proc/monkeyise(lesser_form = species.primitive, instant = FALSE)
-	RETURN_TYPE(/mob/living/carbon/primitive)
+/mob/living/carbon/human/proc/monkeyise(lesser_form = species.lesser_form, instant = FALSE)
+	RETURN_TYPE(/mob/living/carbon)
 
+	if(is_lesser_form()) // We can't get any lesser than this.
+		return null
 	if(!prepare_transformation(instant ? null : "h2monkey"))
 		return null
-	if(isnull(lesser_form)) // Trying to change something without one is going to be messy.
-		gib()
+	if(isnull(lesser_form))
+		if(isnotnull(species.primitive))
+			return become_primitive(species.primitive)
+		gib() // Trying to change something without one is going to be messy.
 		return null
 
-	var/mob/living/carbon/primitive/new_body = new lesser_form(loc)
+	var/person_name = real_name
+	add_monkey_gene()
+	a_intent = INTENT_HARM
+	pose = null
+	change_species(lesser_form)
+	real_name = get_lesser_name(lowertext(species.name), person_name)
+	name = real_name
+	to_chat(src, "You are now [src].")
+	return src
+
+// Turns us into a primitive, for species whose lesser forms aren't a species themselves, and returns our new body.
+/mob/living/carbon/human/proc/become_primitive(primitive_type)
+	RETURN_TYPE(/mob/living/carbon/primitive)
+
+	add_monkey_gene()
+	var/mob/living/carbon/primitive/new_body = new primitive_type(loc)
 	new_body.original_name = real_name
 	new_body.greaterform = species.type
-	new_body.real_name = "[initial(new_body.name)] ([copytext(md5(real_name), 2, 6)])"
+	new_body.real_name = get_lesser_name(initial(new_body.name), real_name)
 	new_body.name = new_body.real_name
 	new_body.a_intent = INTENT_HARM
-
-	new_body.dna = dna.Clone()
-	new_body.dna.SetSEState(GLOBL.dna_data.monkey_block, 1)
-	new_body.dna.SetSEValueRange(GLOBL.dna_data.monkey_block, 0xDAC, 0xFFF)
+	new_body.dna = dna
 
 	move_to_new_body(new_body)
 	return new_body
 
-// Turns us into the provided species, or whatever we were before, and returns our new body.
+// Nobody can tell who a lesser form used to be, but it's always called the same thing.
+/proc/get_lesser_name(species_name, person_name)
+	return "[species_name] ([copytext(md5(person_name), 2, 6)])"
+
+// This changes a copy of our DNA, as changelings share theirs with the sample that they started with.
+/mob/living/carbon/human/proc/add_monkey_gene()
+	dna = dna.Clone()
+	dna.SetSEState(GLOBL.dna_data.monkey_block, 1)
+	dna.SetSEValueRange(GLOBL.dna_data.monkey_block, 0xDAC, 0xFFF)
+	active_genes |= /decl/gene/monkey
+
+// Turns us into the provided species, or whatever we were before, and returns our body.
 // This waits for the animation unless it's instant.
-/mob/living/carbon/primitive/proc/humanise(new_species = greaterform, instant = FALSE)
+/mob/living/carbon/proc/humanise(new_species, instant = FALSE)
 	RETURN_TYPE(/mob/living/carbon/human)
 
+	return null
+
+/mob/living/carbon/human/humanise(new_species = original_species, instant = FALSE)
+	if(!is_lesser_form() || !prepare_transformation(instant ? null : "monkey2h"))
+		return null
+
+	var/person_name = original_name
+	dna = dna.Clone()
+	a_intent = INTENT_HELP
+	change_species(new_species || species.greater_form)
+	become_person(person_name)
+	to_chat(src, "You are now [src].")
+	return src
+
+/mob/living/carbon/primitive/humanise(new_species = greaterform, instant = FALSE)
 	if(!prepare_transformation(instant ? null : "monkey2h"))
 		return null
 
 	var/mob/living/carbon/human/new_body = new /mob/living/carbon/human(loc, new_species)
 	new_body.dna = dna.Clone()
 	new_body.dna.species = new_body.species.type
-	if(new_body.dna.GetSEState(GLOBL.dna_data.monkey_block)) // Otherwise we'd turn straight back.
-		new_body.dna.SetSEState(GLOBL.dna_data.monkey_block, 0)
-	new_body.gender = new_body.dna.GetUIState(DNA_UI_GENDER) ? FEMALE : MALE
-
-	var/new_name = original_name
-	while(isnull(new_name)) // We've never been a person before, so we need a name that nobody else has.
-		new_name = random_name(new_body.gender)
-		if(findname(new_name))
-			new_name = null
-	new_body.real_name = new_name
-	new_body.name = new_name
-	new_body.dna.real_name = new_name
-	new_body.UpdateAppearance()
+	new_body.become_person(original_name)
 
 	move_to_new_body(new_body)
 	return new_body
 
+// Finishes turning us into a person, with a random name if we've never been one before.
+/mob/living/carbon/human/proc/become_person(new_name)
+	if(dna.GetSEState(GLOBL.dna_data.monkey_block)) // Otherwise we'd turn straight back.
+		dna.SetSEState(GLOBL.dna_data.monkey_block, 0)
+	active_genes.Remove(/decl/gene/monkey)
+	gender = dna.GetUIState(DNA_UI_GENDER) ? FEMALE : MALE
+
+	while(isnull(new_name)) // This has to be one that nobody else has.
+		new_name = random_name(gender)
+		if(findname(new_name))
+			new_name = null
+	real_name = new_name
+	name = new_name
+	dna.real_name = new_name
+	UpdateAppearance()
+
 /mob/living/carbon/primitive/on_dna_copied()
+	..()
 	greaterform = dna.species // This is what we'll become if we're ever humanised.
 	original_name = dna.real_name
 
@@ -101,6 +149,7 @@
 	if(istype(borer))
 		borer.detatch() // This also gives us our body back if it was in control.
 	for(var/mob/living/passenger in src)
+		stomach_contents.Remove(passenger)
 		passenger.forceMove(loc)
 
 	for(var/obj/item/item in src)
@@ -109,12 +158,28 @@
 		if(item.loc == src) // Dropping a uniform drops whatever was attached to it too.
 			drop_from_inventory(item)
 
-// Gives our new body the damage that our old one had.
-/mob/living/carbon/proc/take_previous_damage(brute, burn)
+	// Anything that was stuck in us has just fallen out.
+	embedded.Cut()
+	verbs.Remove(/mob/proc/yank_out_object)
+	if(length(pinned))
+		pinned.Cut()
+		anchored = FALSE
+
+// Our limbs keep track of what's stuck in them separately.
+/mob/living/carbon/human/drop_outside_items()
+	..()
+	for_no_type_check(var/datum/organ/external/limb, organs)
+		for(var/obj/item/item in limb.implants)
+			if(item.loc != src)
+				limb.implants.Remove(item)
+	embedded_flag = FALSE
+
+// Gives us damage from being transformed, or that our old body had.
+/mob/living/carbon/proc/take_transformation_damage(brute, burn)
 	take_overall_damage(brute, burn)
 
 // This is shared evenly between our limbs, as putting too much on any one of them would break it.
-/mob/living/carbon/human/take_previous_damage(brute, burn)
+/mob/living/carbon/human/take_transformation_damage(brute, burn)
 	var/list/datum/organ/external/limbs = get_damageable_organs()
 	for_no_type_check(var/datum/organ/external/limb, limbs)
 		limb.take_damage(brute / length(limbs), burn / length(limbs))
@@ -124,7 +189,7 @@
 
 // Moves our mind, damage, diseases and implants to our new body, then deletes us.
 /mob/living/carbon/proc/move_to_new_body(mob/living/carbon/new_body)
-	new_body.take_previous_damage(getBruteLoss(), getFireLoss())
+	new_body.take_transformation_damage(getBruteLoss(), getFireLoss())
 	new_body.adjustToxLoss(getToxLoss())
 	new_body.adjustOxyLoss(getOxyLoss())
 	new_body.stat = stat
@@ -247,6 +312,8 @@
 
 	var/mob/living/silicon/robot/O = new /mob/living/silicon/robot(loc)
 	var/mmi_type = O.mmi_types_by_title[mind?.job_alt_title ? mind.job_alt_title : mind?.assigned_job?.title]
+	if(isnull(mmi_type)) // Anybody who didn't start as a cyborg keeps the kind of brain that they already have.
+		mmi_type = HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC) ? /obj/item/mmi/digital/positronic : /obj/item/mmi
 
 	O.gender = gender
 	O.invisibility = 0

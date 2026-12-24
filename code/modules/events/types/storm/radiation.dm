@@ -20,6 +20,8 @@
 
 /datum/round_event/storm/radiation/tick()
 	for(var/mob/living/carbon/human/H in GLOBL.living_mob_list)
+		if(H.is_lesser_form())
+			continue
 		var/turf/T = GET_TURF(H)
 		if(isnull(T))
 			continue
@@ -42,7 +44,9 @@
 					randmutg(H) // Applies good mutation
 					domutcheck(H, null, MUTCHK_FORCED)
 
-	for(var/mob/living/carbon/primitive/M in GLOBL.living_mob_list)
+	for(var/mob/living/carbon/M in GLOBL.living_mob_list)
+		if(!M.is_lesser_form())
+			continue
 		var/turf/T = GET_TURF(M)
 		if(isnull(T))
 			continue

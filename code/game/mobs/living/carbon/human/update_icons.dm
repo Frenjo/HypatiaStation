@@ -175,20 +175,25 @@ Please contact me on #coderbus IRC. ~Carn x
 		src.transform = M
 
 GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
-/proc/get_damage_icon_part(damage_state, body_part)
-	if(global.damage_icon_parts["[damage_state]/[body_part]"] == null)
-		var/icon/DI = new /icon('icons/mob/dam_human.dmi', damage_state)			// the damage icon for whole human
-		DI.Blend(new /icon('icons/mob/dam_mask.dmi', body_part), ICON_MULTIPLY)		// mask with this organ's pixels
-		global.damage_icon_parts["[damage_state]/[body_part]"] = DI
-		return DI
-	else
-		return global.damage_icon_parts["[damage_state]/[body_part]"]
+/proc/get_damage_icon_part(damage_state, body_part, decl/species/species)
+	var/damage_colour = species.damage_uses_blood_colour ? species.blood_color : null
+	var/icon_key = "[species.damage_icon]/[species.damage_mask]/[damage_colour]/[damage_state]/[body_part]"
+	. = global.damage_icon_parts[icon_key]
+	if(isnotnull(.))
+		return
+
+	var/icon/DI = new /icon(species.damage_icon, damage_state)			// the damage icon for whole human
+	DI.Blend(new /icon(species.damage_mask, body_part), ICON_MULTIPLY)	// mask with this organ's pixels
+	if(isnotnull(damage_colour))
+		DI.Blend(damage_colour, ICON_MULTIPLY)
+	global.damage_icon_parts[icon_key] = DI
+	return DI
 
 //DAMAGE OVERLAYS
 //constructs damage icon for each organ from mask * damage field and saves it in our overlays_ lists
 /mob/living/carbon/human/UpdateDamageIcon(update_icons = 1)
 	// first check whether something actually changed about damage appearance
-	var/damage_appearance = ""
+	var/damage_appearance = "[species.type]"
 
 	for(var/datum/organ/external/O in organs)
 		if(O.status & ORGAN_DESTROYED)
@@ -202,7 +207,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 	previous_damage_appearance = damage_appearance
 
-	var/icon/standing = new /icon('icons/mob/dam_human.dmi', "00")
+	var/icon/standing = new /icon(species.damage_icon, "00")
 
 	var/image/standing_image = new /image("icon" = standing)
 
@@ -213,7 +218,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 			if(O.damage_state == "00")
 				continue
 
-			var/icon/DI = get_damage_icon_part(O.damage_state, O.icon_name)
+			var/icon/DI = get_damage_icon_part(O.damage_state, O.icon_name, species)
 
 			standing_image.add_overlay(DI)
 
@@ -556,7 +561,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 /mob/living/carbon/human/update_inv_id_store(update_icons = 1)
 	if(isnotnull(id_store))
 		if(isnotnull(wear_uniform) ? wear_uniform.displays_id : has_uniform_slots())
-			overlays_standing[ID_LAYER]	= image("icon" = 'icons/mob/mob.dmi', "icon_state" = "id")
+			overlays_standing[ID_LAYER]	= image("icon" = species.id_icon, "icon_state" = "id")
 		else
 			overlays_standing[ID_LAYER]	= null
 	else
@@ -590,7 +595,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 	else
 		if(blood_DNA)
-			var/image/bloodsies	= image("icon" = 'icons/effects/decals/blood.dmi', "icon_state" = "bloodyhands")
+			var/image/bloodsies	= image("icon" = species.blood_icon, "icon_state" = "bloodyhands")
 			bloodsies.color = hand_blood_color
 			overlays_standing[GLOVES_LAYER] = bloodsies
 		else
@@ -609,33 +614,26 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		update_icons()
 
 /mob/living/carbon/human/update_inv_ears(update_icons = 1)
-	if(isnotnull(l_ear) || isnotnull(r_ear))
-		if(isnotnull(l_ear))
-			var/t_type = l_ear.icon_state
-			if(l_ear.icon_override)
-				t_type = "[t_type]_l"
-				overlays_standing[EARS_LAYER] = image("icon" = l_ear.icon_override, "icon_state" = "[t_type]")
-			else if(l_ear.sprite_sheets && l_ear.sprite_sheets[species.type])
-				t_type = "[t_type]_l"
-				overlays_standing[EARS_LAYER] = image("icon" = l_ear.sprite_sheets[species.type], "icon_state" = "[t_type]")
-			else
-				overlays_standing[EARS_LAYER] = image("icon" = 'icons/mob/on_mob/ears.dmi', "icon_state" = "[t_type]")
-
-		if(isnotnull(r_ear))
-			var/t_type = r_ear.icon_state
-			if(r_ear.icon_override)
-				t_type = "[t_type]_r"
-				overlays_standing[EARS_LAYER] = image("icon" = r_ear.icon_override, "icon_state" = "[t_type]")
-			else if(r_ear.sprite_sheets && r_ear.sprite_sheets[species.type])
-				t_type = "[t_type]_r"
-				overlays_standing[EARS_LAYER] = image("icon" = r_ear.sprite_sheets[species.type], "icon_state" = "[t_type]")
-			else
-				overlays_standing[EARS_LAYER] = image("icon" = 'icons/mob/on_mob/ears.dmi', "icon_state" = "[t_type]")
-	else
-		overlays_standing[EARS_LAYER] = null
+	var/image/left = get_ear_image(l_ear, "l")
+	var/image/right = get_ear_image(r_ear, "r")
+	if(isnotnull(left) && isnotnull(right))
+		left.add_overlay(right)
+	overlays_standing[EARS_LAYER] = left || right
 
 	if(update_icons)
 		update_icons()
+
+// Returns the image of something worn on one of our ears, where side is either "l" or "r".
+/mob/living/carbon/human/proc/get_ear_image(obj/item/worn, side)
+	RETURN_TYPE(/image)
+
+	if(isnull(worn))
+		return null
+	if(worn.icon_override)
+		return image("icon" = worn.icon_override, "icon_state" = "[worn.icon_state]_[side]")
+	if(worn.sprite_sheets && worn.sprite_sheets[species.type])
+		return image("icon" = worn.sprite_sheets[species.type], "icon_state" = "[worn.icon_state]_[side]")
+	return image("icon" = species.ears_icon, "icon_state" = "[worn.item_state || worn.icon_state]")
 
 /mob/living/carbon/human/update_inv_shoes(update_icons = 1)
 	if(isnotnull(shoes) && !(wear_suit && HAS_INV_FLAGS(wear_suit, INV_FLAG_HIDE_SHOES)))
@@ -656,7 +654,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 	else
 		if(feet_blood_DNA)
-			var/image/bloodsies = image("icon" = 'icons/effects/decals/blood.dmi', "icon_state" = "shoeblood")
+			var/image/bloodsies = image("icon" = species.blood_icon, "icon_state" = "shoeblood")
 			bloodsies.color = feet_blood_color
 			overlays_standing[SHOES_LAYER] = bloodsies
 		else
@@ -769,7 +767,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 			standing = image("icon" = species.mask_icon, "icon_state" = "[wear_mask.icon_state]")
 
 		if(!istype(wear_mask, /obj/item/clothing/mask/cigarette) && wear_mask.blood_DNA)
-			var/image/bloodsies = image("icon" = 'icons/effects/decals/blood.dmi', "icon_state" = "maskblood")
+			var/image/bloodsies = image("icon" = species.blood_icon, "icon_state" = "maskblood")
 			bloodsies.color = wear_mask.blood_color
 			standing.add_overlay(bloodsies)
 
@@ -876,7 +874,8 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 	if(isnotnull(species.tail) && HAS_SPECIES_FLAGS(species, SPECIES_FLAG_HAS_TAIL))
 		if(!wear_suit || !HAS_INV_FLAGS(wear_suit, INV_FLAG_HIDE_TAIL) && !istype(wear_suit, /obj/item/clothing/suit/space))
 			var/icon/tail_s = new/icon("icon" = 'icons/effects/species.dmi', "icon_state" = "[species.tail]_s")
-			tail_s.Blend(rgb(r_skin, g_skin, b_skin), ICON_ADD)
+			if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_HAS_SKIN_COLOUR))
+				tail_s.Blend(rgb(r_skin, g_skin, b_skin), ICON_ADD)
 			overlays_standing[TAIL_LAYER] = image(tail_s)
 
 	if(update_icons)

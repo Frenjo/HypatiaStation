@@ -36,7 +36,6 @@
 	//parse the language code and consume it
 	var/decl/language/speaking = parse_language(message)
 	if(speaking)
-		verbage = speaking.speech_verb
 		message = copytext(message,3)
 
 		// This is broadcast to all mobs with the language,
@@ -44,6 +43,10 @@
 		if(HAS_LANGUAGE_FLAGS(speaking, LANGUAGE_FLAG_HIVEMIND))
 			speaking.broadcast(src,trim(message))
 			return
+	else
+		speaking = get_default_language()
+	if(speaking)
+		verbage = speaking.get_speech_verb(src)
 
 	message = capitalize(trim(message))
 
@@ -56,7 +59,9 @@
 	if(!message || stat)
 		return
 
-	if(!speaking)
+	if(!speaking && length(species.speak_emote))
+		verbage = pick(species.speak_emote)
+	else if(!speaking)
 		var/ending = copytext(message, length(message))
 		if(ending == "!")
 			verbage = pick("exclaims", "shouts", "yells")
@@ -157,6 +162,12 @@
 	//		return 1
 	//	return 0
 
+	return ..()
+
+// Lesser forms can understand people, but not the other way around.
+/mob/living/carbon/human/speaks_like(mob/other)
+	if(ishuman(other))
+		return is_lesser_form() || !other.is_lesser_form()
 	return ..()
 
 /mob/living/carbon/human/GetVoice()

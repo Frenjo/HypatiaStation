@@ -7,7 +7,7 @@
 	// Makes the list if it does not exist.
 	LAZYINITLIST(hidden_fingerprints)
 
-	if(ishuman(M))
+	if(M.is_person())
 		var/mob/living/carbon/human/H = M
 		if(!istype(H.dna, /datum/dna))
 			return FALSE
@@ -37,7 +37,7 @@
 	// Makes the list if it does not exist.
 	LAZYINITLIST(hidden_fingerprints)
 
-	if(ishuman(M))
+	if(M.is_person())
 		// Fibers~
 		add_fibers(M)
 

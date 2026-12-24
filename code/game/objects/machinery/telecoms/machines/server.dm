@@ -67,6 +67,7 @@
 
 				// Copy the signal.data entries we want
 				log.parameters["mobtype"] = signal.data["mobtype"]
+				log.parameters["lesser_form"] = signal.data["lesser_form"]
 				log.parameters["job"] = signal.data["job"]
 				log.parameters["key"] = signal.data["key"]
 				log.parameters["vmessage"] = signal.data["message"]

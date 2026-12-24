@@ -211,6 +211,8 @@ var/list/non_fakeattack_weapons = list(
 	var/clone_weapon = null
 
 	for(var/mob/living/carbon/human/H in GLOBL.living_mob_list)
+		if(H.is_lesser_form())
+			continue
 		if(H.stat || H.lying)
 			continue
 //		possible_clones += H

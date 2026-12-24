@@ -2,7 +2,8 @@
  * Biting.
  */
 /decl/unarmed_attack/bite
-	attack_verb = list("bite") // 'x has biteed y', needs work.
+	attack_verb = list("bite")
+	past_tense = "bitten"
 	attack_sound = 'sound/weapons/melee/bite.ogg'
 	shredding = TRUE
 	damage = 5
@@ -16,4 +17,16 @@
 
 /decl/unarmed_attack/bite/strong
 	attack_verb = list("maul")
+	past_tense = null
 	damage = 15
+
+// Much weaker, but this can spread jungle fever.
+/decl/unarmed_attack/bite/monkey
+	shredding = FALSE
+	damage = 0
+	sharp = FALSE
+	edge = FALSE
+	can_weaken = FALSE
+
+/decl/unarmed_attack/bite/monkey/on_hit(mob/living/carbon/human/attacker, mob/living/carbon/human/victim)
+	attacker.spread_jungle_fever(victim)

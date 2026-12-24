@@ -30,6 +30,8 @@
 	var/decl/language/speaking = parse_language(message)
 	if(speaking)
 		message = copytext(message, 3)
+	else
+		speaking = get_default_language()
 
 	whisper_say(message, speaking, alt_name)
 
@@ -42,7 +44,7 @@
 	var/italics = 1
 
 	if(speaking)
-		verbage = speaking.speech_verb + pick(" quietly", " softly")
+		verbage = speaking.get_speech_verb(src) + pick(" quietly", " softly")
 
 	message = capitalize(trim(message))
 

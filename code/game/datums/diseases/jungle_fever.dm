@@ -10,3 +10,11 @@
 	severity = "Medium"
 	//stage_prob = 100
 	agent = "Kongey Vibrion M-909"
+
+// Gives our jungle fever to somebody who we've bitten if we have it, which turns them into their lesser form first.
+/mob/living/carbon/proc/spread_jungle_fever(mob/living/carbon/victim)
+	if(isnull(locate(/datum/disease/jungle_fever) in viruses))
+		return
+	if(!victim.is_lesser_form())
+		victim = astype(victim, /mob/living/carbon/human)?.monkeyise()
+	victim?.contract_disease(new /datum/disease/jungle_fever(), 1, 0)

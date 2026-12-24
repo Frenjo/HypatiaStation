@@ -113,22 +113,28 @@
 	handle_reactions()*/
 
 	var/obj/item/reagent_holder/glass/beaker/noreact/B = new /obj/item/reagent_holder/glass/beaker/noreact //temporary holder
-	B.volume = 1000
 
 	var/datum/reagents/BR = B.reagents
+	BR.maximum_volume = 1000
 	var/datum/reagents/R = target.reagents
 
 	amount = min(min(amount, total_volume), R.maximum_volume - R.total_volume)
 
 	trans_to(B, amount)
 
-	spawn(95)
-		BR.reaction(target, INGEST)
-		spawn(5)
-			BR.trans_to(target, BR.total_volume)
-			qdel(B)
-
+	BR.digest_into(target)
 	return amount
+
+// Moves everything in here into whoever swallowed it after a short while, then gets rid of the container.
+// This belongs to the temporary container because whatever got swallowed is usually deleted straight away.
+/datum/reagents/proc/digest_into(obj/target)
+	set waitfor = FALSE
+
+	sleep(95)
+	reaction(target, INGEST)
+	sleep(5)
+	trans_to(target, total_volume)
+	qdel(my_atom)
 
 /datum/reagents/proc/copy_to(obj/target, amount = 1, multiplier = 1, preserve_data = 1, safety = 0)
 	if(isnull(target?.reagents) || total_volume <= 0)

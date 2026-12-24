@@ -10,7 +10,7 @@
 	var/max_heat_protection_temperature //Set this variable to determine up to which temperature (IN KELVIN) the item protects against heat damage. Keep at null to disable protection. Only protects areas set by heat_protection flags
 	var/min_cold_protection_temperature //Set this variable to determine down to which temperature (IN KELVIN) the item protects against cold damage. 0 is NOT an acceptable number due to if(varname) tests!! Keep at null to disable protection. Only protects areas set by cold_protection flags
 
-	var/armor = list(melee = 0, bullet = 0, laser = 0, energy = 0, bomb = 0, bio = 0, rad = 0)
+	armor = list(melee = 0, bullet = 0, laser = 0, energy = 0, bomb = 0, bio = 0, rad = 0)
 
 	var/slowdown = 0 // How much this clothing slows you down. Negative values speed you up.
 
@@ -20,26 +20,18 @@
 	var/siemens_coefficient = 1 // for electrical admittance/conductance (electrocution checks and shit)
 
 //BS12: Species-restricted clothing check.
+/obj/item/clothing/fits_species(decl/species/wearer)
+	if(isnull(species_restricted))
+		return TRUE
+	var/is_listed = (wearer.type in species_restricted)
+	return ("exclude" in species_restricted) ? !is_listed : is_listed
+
 /obj/item/clothing/mob_can_equip(mob/M, slot, disable_warning = FALSE)
-	if(species_restricted && ishuman(M))
-		var/wearable = FALSE
-		var/exclusive = FALSE
+	if(ishuman(M) && slot != SLOT_ID_L_POCKET && slot != SLOT_ID_R_POCKET)
 		var/mob/living/carbon/human/H = M
-
-		if("exclude" in species_restricted)
-			exclusive = TRUE
-
-		if(isnotnull(H.species))
-			if(exclusive)
-				if(!(H.species.type in species_restricted))
-					wearable = TRUE
-			else
-				if(H.species.type in species_restricted)
-					wearable = TRUE
-
-			if(!wearable && (slot != SLOT_ID_L_POCKET && slot != SLOT_ID_R_POCKET)) // Pockets.
-				if(!disable_warning)
-					to_chat(M, SPAN_WARNING("Your species cannot wear [src]."))
-				return FALSE
+		if(isnotnull(H.species) && !fits_species(H.species))
+			if(!disable_warning)
+				to_chat(M, SPAN_WARNING("Your species cannot wear [src]."))
+			return FALSE
 
 	return ..()

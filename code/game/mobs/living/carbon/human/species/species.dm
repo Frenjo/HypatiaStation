@@ -9,16 +9,25 @@
 	var/deform = 'icons/mob/human_races/r_def_human.dmi'	// Mutated icon set.
 	var/eyes = "eyes_s"										// Icon for eyes.
 
-	var/primitive								// Lesser form, if any (ie. monkey for humans)
+	var/lesser_form								// Typepath of the species that this turns into when monkeyised, if any.
+	var/primitive								// Typepath of the mob that this turns into instead, if its lesser form isn't a species.
 	var/greater_form							// Typepath of the species that this is the lesser form of, if any.
 	var/tail									// Name of tail image in species effects icon file.
 	var/language								// Typepath of the default racial language, if any.
+	var/default_language						// Typepath of the language that it speaks without needing a key, or null for Common.
 	var/secondary_langs = list()				// Typepaths of secondary languages that are available to this species.
 
 	var/hud_type = /decl/hud_data/human			// The layout of the HUD.
 	var/list/wearable_slots						// The SLOT_ID_* slots that it can wear things in, or null for all of them. It can always use its hands and be cuffed.
 	var/mask_icon = 'icons/mob/on_mob/mask.dmi'	// The icon file of the masks that it wears, unless they have their own for it.
 	var/handcuffs_icon = 'icons/mob/mob.dmi'	// The icon file of the handcuffs that it wears.
+	var/id_icon = 'icons/mob/mob.dmi'			// The icon file of the ID badge that it wears.
+	var/ears_icon = 'icons/mob/on_mob/ears.dmi'	// The icon file of the headsets and earmuffs that it wears, unless they have their own for it.
+	var/blood_icon = 'icons/effects/decals/blood.dmi'			// The icon file of the blood on its hands, feet and mask.
+	var/damage_icon = 'icons/mob/dam_human.dmi'					// The icon file of its injuries.
+	var/damage_mask = 'icons/mob/dam_mask.dmi'					// The icon file of the shape of each limb, which its injuries are cut out with.
+	var/damage_uses_blood_colour = FALSE						// Whether its injuries are drawn in grey and need to be coloured with its blood.
+	var/robotic_icon = 'icons/mob/human_races/robotic.dmi'		// The icon file of its robotic limbs, or null to use its own limbs in grey.
 	var/slowdown = 0
 	var/gluttonous								// Can eat some mobs. 1 for monkeys, 2 for people.
 
@@ -93,11 +102,15 @@
 	var/contamination_immune = FALSE	// Whether wearing or carrying plasma contaminated items is harmless.
 	var/is_telepathic = FALSE			// Whether it hears telepathy clearly, instead of it hurting.
 	var/smashes_walls = FALSE			// Whether it can punch through walls without being a hulk.
+	var/sleeps_without_player = TRUE	// Whether it stays asleep when nobody's controlling it.
 	var/synthetic_emotes = FALSE		// Whether it can use synthetic emotes, such as beeping.
+	var/list/emotes						// The typepaths of the emotes that only it can use, or null for the same ones as everybody else.
 
 	// Hair.
 	var/can_lose_hair = FALSE		// Whether diseases can make its hair fall out.
 	var/list/cloned_hair_styles		// The hairstyles it can have after being cloned. It keeps its own if there aren't any.
+
+	var/list/speak_emote	// The verbs used when it speaks, or null for the same ones as everybody else.
 
 	// Sounds which are sometimes made when speaking.
 	var/list/speech_sounds
@@ -112,9 +125,13 @@
 	var/swap_flags = ALLMOBS	// What can we swap place with?
 	var/pass_flags = 0			// What can we move through or over?
 
+	// The typepath of the holder that it's put inside when it's picked up, or null if it's too big for that.
+	var/holder_type
+
 	// What it does when nobody's controlling it.
 	var/wander_chance = 0	// The percentage chance of it wandering a step each time it processes.
-	var/list/idle_emotes	// The emotes that it sometimes does.
+	var/list/idle_emotes	// The typepaths of the emotes that it sometimes does.
+	var/is_playful = FALSE	// Whether it plays with loose items and takes anything that it's handed.
 
 // Handles creation of mob organs.
 /decl/species/proc/create_organs(mob/living/carbon/human/H)
@@ -215,6 +232,14 @@
 
 // As above.
 /decl/species/proc/handle_logout_special(mob/living/carbon/human/H)
+	return
+
+// Called each time somebody conscious processes while nobody's controlling them.
+/decl/species/proc/handle_idle(mob/living/carbon/human/H)
+	H.idle_about(wander_chance, idle_emotes)
+
+// Called when somebody else attacks them or tries to cuff them.
+/decl/species/proc/handle_attacked(mob/living/carbon/human/H, mob/living/attacker, being_cuffed)
 	return
 
 // Called when using the shredding behavior.

@@ -37,7 +37,7 @@
 	slot_flags = SLOT_BELT
 	force = 10
 
-/obj/item/melee/classic_baton/attack(mob/M, mob/living/user)
+/obj/item/melee/classic_baton/attack(mob/living/M, mob/living/user)
 	if(user.fumbles())
 		to_chat(user, SPAN_WARNING("You club yourself over the head."))
 		user.Weaken(3 * force)
@@ -68,6 +68,7 @@
 			blind_message = SPAN_WARNING("You hear someone fall.")
 		)
 	else
+		M.was_attacked(user)
 		playsound(src, 'sound/weapons/melee/genhit.ogg', 50, 1, -1)
 		M.Stun(5)
 		M.Weaken(5)

@@ -4,6 +4,8 @@
 
 /datum/round_event/spontaneous_appendicitis/start()
 	for(var/mob/living/carbon/human/H in shuffle(GLOBL.living_mob_list))
+		if(H.is_lesser_form())
+			continue
 		if(isnotnull(H.client) && H.stat != DEAD)
 			var/foundAlready = FALSE	//don't infect someone that already has the virus
 			for_no_type_check(var/datum/disease/D, H.viruses)

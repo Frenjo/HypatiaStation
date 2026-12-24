@@ -48,6 +48,7 @@
 	if(isliving(target))
 		var/mob/living/M = target
 		if(occupant.a_intent == INTENT_HARM)
+			M.was_attacked(occupant)
 			playsound(src, 'sound/weapons/melee/punch4.ogg', 50, 1)
 			if(damtype == "brute")
 				step_away(M, src, 15)

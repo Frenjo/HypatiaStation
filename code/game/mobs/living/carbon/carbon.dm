@@ -165,14 +165,13 @@
 // Turns us into the person that the provided DNA came from, without changing the original.
 /mob/living/carbon/proc/copy_dna(datum/dna/source)
 	dna = source.Clone()
-	real_name = source.real_name
 	on_dna_copied()
 	UpdateAppearance()
 	domutcheck(src, null)
 
-// Lets us take on the species that's in our new DNA.
+// Lets us take on the name and species that are in our new DNA.
 /mob/living/carbon/proc/on_dna_copied()
-	return
+	real_name = dna.real_name
 
 // Returns TRUE if something stops us from slipping over.
 /mob/living/carbon/proc/is_slip_proof()
@@ -210,7 +209,7 @@
 
 /mob/living/carbon/throw_item(atom/target)
 	throw_mode_off()
-	if(usr.stat || isnull(target))
+	if(stat || isnull(target))
 		return
 	if(target.type == /atom/movable/screen)
 		return
@@ -234,9 +233,9 @@
 			var/start_T_descriptor = "<font color='#6b5d00'>tile at [start_T.x], [start_T.y], [start_T.z] in area [GET_AREA(start_T)]</font>"
 			var/end_T_descriptor = "<font color='#6b4400'>tile at [end_T.x], [end_T.y], [end_T.z] in area [GET_AREA(end_T)]</font>"
 
-			M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been thrown by [usr.name] ([usr.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
-			usr.attack_log += "\[[time_stamp()]\] <font color='red'>Has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
-			msg_admin_attack("[usr.name] ([usr.ckey]) has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[usr.x];Y=[usr.y];Z=[usr.z]'>JMP</a>)")
+			M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been thrown by [name] ([ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
+			attack_log += "\[[time_stamp()]\] <font color='red'>Has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor]</font>"
+			msg_admin_attack("[name] ([ckey]) has thrown [M.name] ([M.ckey]) from [start_T_descriptor] with the target [end_T_descriptor] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)")
 
 	if(isnull(item))
 		return // Grab processing has a chance of returning null.
@@ -245,12 +244,11 @@
 	u_equip(item)
 	update_icons()
 
-	if(iscarbon(usr)) //Check if a carbon mob is throwing. Modify/remove this line as required.
-		item.forceMove(loc)
-		client?.screen.Remove(item)
-		if(isitem(item))
-			var/obj/item/I = item
-			I.dropped(src) // let it know it's been dropped
+	item.forceMove(loc)
+	client?.screen.Remove(item)
+	if(isitem(item))
+		var/obj/item/I = item
+		I.dropped(src) // let it know it's been dropped
 
 	//actually throw it!
 	if(isnotnull(item))
@@ -300,31 +298,16 @@
 	else
 		..()
 
-/mob/living/carbon/show_inv(mob/living/carbon/user)
-	user.set_machine(src)
-	var/dat = {"
-	<B><HR><FONT size=3>[name]</FONT></B>
-	<BR><HR>
-	<BR><B>Head(Mask):</B> <A href='byond://?src=\ref[src];item=mask'>[(wear_mask ? wear_mask : "Nothing")]</A>
-	<BR><B>Left Hand:</B> <A href='byond://?src=\ref[src];item=l_hand'>[(l_hand ? l_hand  : "Nothing")]</A>
-	<BR><B>Right Hand:</B> <A href='byond://?src=\ref[src];item=r_hand'>[(r_hand ? r_hand : "Nothing")]</A>
-	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[(back ? back : "Nothing")]</A> [(istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !internal) ? " <A href='byond://?src=\ref[src];item=internal'>Set Internal</A>" : ""]
-	<BR>[handcuffed ? "<A href='byond://?src=\ref[src];item=handcuff'>Handcuffed</A>" : "<A href='byond://?src=\ref[src];item=handcuff'>Not Handcuffed</A>"]
-	<BR>[internal ? "<A href='byond://?src=\ref[src];item=internal'>Remove Internal</A>" : ""]
-	<BR><A href='byond://?src=\ref[src];item=pockets'>Empty Pockets</A>
-	<BR><A href='byond://?src=\ref[user];refresh=1'>Refresh</A>
-	<BR>"}
-	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
-	onclose(user, "mob[name]")
-
 // Wanders around and does the odd emote if there's nobody controlling us.
+// The emotes are a list of /decl/emote typepaths.
 /mob/living/carbon/proc/idle_about(wander_chance, list/idle_emotes)
 	if(isnotnull(client) || stat != CONSCIOUS)
 		return
 	if(prob(wander_chance) && canmove && isturf(loc) && isnull(pulledby)) // We won't move if we're being pulled.
 		step(src, pick(GLOBL.cardinal))
 	if(length(idle_emotes) && prob(1))
-		emote(pick(idle_emotes))
+		var/decl/emote/idle_emote = GET_DECL_INSTANCE(pick(idle_emotes))
+		idle_emote.do_emote(src)
 
 // Returns the typepath of the species whose viruses we can catch, which is our greater form's if we're a lesser form.
 /mob/living/carbon/proc/get_virus_species()

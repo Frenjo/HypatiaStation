@@ -14,7 +14,7 @@
 	var/list/priority_targets = list()
 
 	for_no_type_check(var/datum/mind/possible_target, global.PCticker.minds)
-		if(possible_target != owner && ishuman(possible_target.current) && possible_target.current.stat != DEAD && isnotnull(possible_target.assigned_job))
+		if(possible_target != owner && possible_target.current?.is_person() && possible_target.current.stat != DEAD && isnotnull(possible_target.assigned_job))
 			possible_targets.Add(possible_target)
 			for(var/job_type in roles)
 				if(istype(possible_target.assigned_job, job_type))

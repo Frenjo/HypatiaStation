@@ -223,6 +223,7 @@
 		return // can't attack while eating!
 
 	if(health > -100)
+		was_attacked(M)
 		visible_message(SPAN_DANGER("The [M.name] glomps [src]!"))
 
 		var/damage = rand(1, 3)
@@ -367,6 +368,8 @@
 
 //repurposed proc. Now it combines get_id_name() and get_face_name() to determine a mob's name variable. Made into a seperate proc as it'll be useful elsewhere
 /mob/living/carbon/human/proc/get_visible_name()
+	if(is_lesser_form()) // Hiding their faces doesn't make them any harder to recognise.
+		return real_name
 	if(wear_mask && HAS_INV_FLAGS(wear_mask, INV_FLAG_HIDE_FACE))	//Wearing a mask which hides our face, use id-name if possible
 		return get_id_name("Unknown")
 	if(head && HAS_INV_FLAGS(head, INV_FLAG_HIDE_FACE))
@@ -1082,17 +1085,22 @@
 			return
 		if(isnotnull(species.language))
 			remove_language(species.language)
+		if(isnotnull(species.default_language))
+			remove_language(species.default_language)
 
 	var/decl/species/old_species = species
 	species = GET_DECL_INSTANCE(new_species)
 	if(isnotnull(old_species))
 		on_innate_traits_changed(old_species.traits)
+		remove_component(get_component(/datum/component/grudge_holder)) // Our new species might not hold them.
 
 	if(force_organs || !length(organs))
 		species.create_organs(src)
 
 	if(isnotnull(species.language))
 		add_language(species.language)
+	if(isnotnull(species.default_language))
+		add_language(species.default_language)
 
 	if(isnotnull(vessel)) // If we're only just being created, then make_blood() handles this.
 		if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BLOOD))
@@ -1101,12 +1109,19 @@
 			restore_blood()
 
 	spawn(0)
-		update_icons()
+		if(!GC_DESTROYED(src))
+			if(isnull(stand_icon)) // We've only just been created, so nothing has drawn us yet.
+				regenerate_icons()
+			else
+				update_icons()
 
+	speak_emote = species.speak_emote || list("says")
 	mob_bump_flag = species.bump_flag
 	mob_swap_flags = species.swap_flags
 	mob_push_flags = species.push_flags
 	update_pass_flags()
+	if(species.holder_type != old_species?.holder_type)
+		update_scoopable()
 
 	if(isnotnull(species))
 		species.handle_post_spawn(src)
@@ -1115,6 +1130,12 @@
 		return FALSE
 
 /mob/living/carbon/human/on_dna_copied()
+	if(is_lesser_form()) // We stay as we are, but this is who we'll become if we're ever humanised.
+		var/decl/species/new_species = GET_DECL_INSTANCE(dna.species)
+		original_name = dna.real_name
+		original_species = new_species.greater_form || new_species.type // It might have come from a lesser form too.
+		return
+	..()
 	change_species(dna.species)
 
 // Turns us into another species, by typepath. This is for somebody who already exists, use set_species() for a body which is still being made.
@@ -1124,10 +1145,27 @@
 		return FALSE
 
 	var/decl/species/old_species = species
+	var/was_lesser_form = is_lesser_form()
 	var/list/decl/language/known_languages = languages.Copy()
 	old_species.remove_inherent_verbs(src)
 	set_species(new_species)
 	languages |= known_languages
+	if(!is_lesser_form())
+		if(was_lesser_form)
+			forget_lesser_languages(old_species)
+		original_name = null
+		original_species = null
+		original_languages = null
+	else
+		if(!was_lesser_form)
+			original_name = real_name
+			original_species = old_species.type
+			original_languages = known_languages
+		if(isnotnull(original_species))
+			dna?.species = original_species // Our DNA is still that of a person, it just has the monkey gene.
+	if(was_lesser_form != is_lesser_form())
+		voice_name = is_lesser_form() ? lowertext(species.name) : "unknown"
+		refresh_changeling_powers()
 	swap_internal_organs(old_species)
 	drop_unwearable_items()
 
@@ -1144,8 +1182,44 @@
 		limb.status &= ~cured_limb_status
 
 	updatehealth()
+	if(isnotnull(client) && old_species.hud_type != species.hud_type)
+		create_hud()
+		update_action_buttons()
 	regenerate_icons()
 	return TRUE
+
+// People don't keep the languages of the lesser form that they were, unless they already knew them.
+/mob/living/carbon/human/proc/forget_lesser_languages(decl/species/lesser_species)
+	for(var/language_type in list(lesser_species.language, lesser_species.default_language))
+		if(isnull(language_type) || language_type == species.language || language_type == species.default_language)
+			continue
+		if(!(GET_DECL_INSTANCE(language_type) in original_languages))
+			remove_language(language_type)
+
+// We still understand the languages that we knew as a person while we're a lesser form, but can't speak them.
+/mob/living/carbon/human/can_speak(decl/language/speaking)
+	if(is_lesser_form() && (speaking in original_languages))
+		if(speaking.type != species.language && speaking.type != species.default_language && !HAS_LANGUAGE_FLAGS(speaking, LANGUAGE_FLAG_HIVEMIND))
+			return FALSE
+	return ..()
+
+/mob/living/carbon/human/get_default_language()
+	if(isnull(species.default_language) || universal_speak) // Everybody understands us anyway.
+		return null
+	return GET_DECL_INSTANCE(species.default_language)
+
+// Whatever we wrote about ourselves describes the person that we used to be.
+/mob/living/carbon/human/print_flavor_text()
+	return isnull(original_name) ? ..() : null
+
+// Lets us be picked up if our species is small enough. If it isn't and somebody's carrying us, then they drop us.
+/mob/living/carbon/human/proc/update_scoopable()
+	remove_component(get_component(/datum/component/scoopable))
+	if(isnotnull(species.holder_type))
+		add_component(/datum/component/scoopable, species.holder_type)
+	else if(istype(loc, /obj/item/holder))
+		var/obj/item/holder/holder = loc
+		holder.release()
 
 // Swaps the internal organs that our old species has for the ones that our new species should have, and keeps any that already fit.
 // If one takes the place of another, then it takes on its damage too.
@@ -1170,8 +1244,11 @@
 /mob/living/carbon/human/is_lesser_form()
 	return isnotnull(species?.greater_form)
 
+/mob/living/carbon/human/is_person()
+	return !is_lesser_form()
+
 /mob/living/carbon/human/get_virus_species()
-	return species.greater_form || species.type
+	return is_lesser_form() ? (original_species || species.greater_form) : species.type
 
 /mob/living/carbon/human/update_pass_flags()
 	..()
@@ -1179,8 +1256,21 @@
 
 /mob/living/carbon/human/can_use_vents()
 	if(/mob/living/proc/ventcrawl in species.inherent_verbs)
-		return null
+		return istype(loc, /obj/item/holder) ? "You can't reach a vent while you're being carried!" : null
 	return ..()
+
+// Lesser forms only need their hands free, so they can keep whatever they're wearing.
+/mob/living/carbon/human/get_vent_item_problem()
+	if(!is_lesser_form())
+		return ..()
+	. = can_use_vents() // Somebody could have picked us up while we were choosing a vent.
+	if(.)
+		return
+	if(isnotnull(handcuffed) || isnotnull(legcuffed))
+		return "You can't crawl through vents while you're cuffed!"
+	if(isnotnull(l_hand) || isnotnull(r_hand))
+		return "You can't crawl through vents while you're carrying something!"
+	return null
 
 // Either our species or our shoes can stop us from slipping over.
 /mob/living/carbon/human/is_slip_proof()

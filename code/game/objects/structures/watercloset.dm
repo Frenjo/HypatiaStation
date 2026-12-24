@@ -309,6 +309,8 @@
 		else
 			if(M.wear_mask?.clean_blood())	//if the mob is not human, it cleans the mask without asking for bitflags
 				M.update_inv_wear_mask(0)
+			if(M.get_item_by_slot(SLOT_ID_HEAD)?.clean_blood())
+				M.update_inv_head(0)
 			M.clean_blood()
 	else
 		O.clean_blood()

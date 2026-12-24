@@ -1,4 +1,6 @@
 /mob/living/carbon/human/get_emote_paths()
+	if(isnotnull(species.emotes))
+		return ..() + species.emotes
 	return ..() + list(
 		/decl/emote/aflap, /decl/emote/blink, /decl/emote/bow,
 		/decl/emote/clap, /decl/emote/flap, /decl/emote/glare,
@@ -21,6 +23,10 @@
 		/decl/emote/synthetic/chime, /decl/emote/synthetic/honk, /decl/emote/synthetic/ping,
 		/decl/emote/synthetic/sad, /decl/emote/synthetic/warn
 	)
+
+// Our species decides which emotes we have, and it can change.
+/mob/living/carbon/human/get_emotes_type()
+	return species.type
 
 /mob/living/carbon/human/emote(act, message_type = EMOTE_VISIBLE, message = null)
 	if(act == "custom" && !message && stat == CONSCIOUS)

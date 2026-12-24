@@ -15,6 +15,8 @@
 	var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	var/is_sacrifice_target = FALSE
 	for(var/mob/living/carbon/human/M in source.loc)
+		if(M.is_lesser_form())
+			continue
 		if(M.stat == DEAD)
 			if(cultist_role.is_sacrifice_target(M.mind))
 				is_sacrifice_target = TRUE
@@ -32,6 +34,8 @@
 	is_sacrifice_target = FALSE
 	for_no_type_check(var/obj/effect/rune/blood/linked_rune, get_linked_runes())
 		for(var/mob/living/carbon/human/N in linked_rune.loc)
+			if(N.is_lesser_form())
+				continue
 			if(cultist_role.is_sacrifice_target(N.mind))
 				is_sacrifice_target = TRUE
 			else if(N.stat != DEAD)

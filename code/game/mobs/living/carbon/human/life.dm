@@ -126,7 +126,8 @@
 	for(var/obj/item/grab/G in src)
 		G.process()
 
-	idle_about(species.wander_chance, species.idle_emotes)
+	if(isnull(client) && stat == CONSCIOUS)
+		species.handle_idle(src)
 
 /mob/living/carbon/human/handle_mutations_and_radiation()
 	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC)) //Robots don't suffer from mutations or radloss.
@@ -1111,7 +1112,7 @@
 			speech_problem_flag = 1
 			handle_dreams()
 			adjustHalLoss(-3)
-			if((mind?.active && isnotnull(client)) || immune_to_ssd) //This also checks whether a client is connected, if not, sleep is not reduced.
+			if((mind?.active && isnotnull(client)) || immune_to_ssd || !species.sleeps_without_player) //This also checks whether a client is connected, if not, sleep is not reduced.
 				sleeping = max(sleeping-1, 0)
 			blinded = 1
 			stat = UNCONSCIOUS
