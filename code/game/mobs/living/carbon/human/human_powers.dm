@@ -210,3 +210,17 @@
 		to_chat(M, SPAN_ALIUM("You hear a strange, alien voice in your head... \italic [msg]"))
 		to_chat(src, SPAN_ALIUM("You said: \"[msg]\" to [M]."))
 	return
+
+/mob/living/carbon/human/proc/toggle_regeneration()
+	set name = "Toggle Heal"
+	set desc = "Turn your innate healing on or off."
+	set category = "Abilities"
+
+	var/datum/component/regeneration/regeneration = get_component(/datum/component/regeneration)
+	if(isnull(regeneration))
+		to_chat(src, SPAN_WARNING("You don't possess an innate healing ability."))
+		return
+	if(regeneration.toggle())
+		to_chat(src, SPAN_ALIUM("You are now using nutrients to regenerate."))
+	else
+		to_chat(src, SPAN_ALIUM("You are no longer using nutrients to regenerate."))

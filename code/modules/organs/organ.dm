@@ -10,6 +10,7 @@
 	var/organ_tag = null // Which organ this is, as used by organs_by_name, internal_organs_by_name and has_organ.
 	var/parent_organ = null // The tag of the limb that this is attached to or inside of, if there is one.
 	var/mob/living/carbon/human/owner = null // Whoever we're inside of, or null if we've been taken out.
+	var/nymph_chance = 0 // The percentage chance of us turning into a diona nymph when we're taken out of somebody.
 
 /obj/item/organ/Destroy()
 	remove()
@@ -25,6 +26,16 @@
 // This doesn't move us anywhere, so we should be moved or deleted afterwards.
 /obj/item/organ/proc/remove()
 	owner = null
+
+// This is called after we've been taken out of somebody or have come off of them, once we've landed somewhere.
+/obj/item/organ/proc/on_taken_out()
+	if(prob(nymph_chance))
+		turn_into_nymph()
+
+/obj/item/organ/proc/turn_into_nymph()
+	var/mob/living/carbon/primitive/nymph/new_nymph = new /mob/living/carbon/primitive/nymph(GET_TURF(src))
+	new_nymph.request_player()
+	qdel(src)
 
 //Handles chem traces
 /mob/living/carbon/human/proc/handle_trace_chems()

@@ -251,39 +251,40 @@
 		else if(!client && brain_op_stage != 4 && stat != DEAD && species.sleeps_without_player)
 			. += SPAN_INFO("[t_He] [t_has] suddenly fallen asleep.")
 
+	// Each of these uses the tag of the limb, as some species have their own names for them.
 	var/list/wound_flavor_text = list()
 	var/list/is_destroyed = list()
 	var/list/is_bleeding = list()
 	for(var/obj/item/organ/external/temp in organs)
 		if(temp)
 			if(temp.status & ORGAN_DESTROYED)
-				is_destroyed["[temp.display_name]"] = 1
-				wound_flavor_text["[temp.display_name]"] = SPAN_DANGER("[t_He] is missing [t_his] [temp.display_name].")
+				is_destroyed[temp.organ_tag] = 1
+				wound_flavor_text[temp.organ_tag] = SPAN_DANGER("[t_He] is missing [t_his] [temp.display_name].")
 				continue
 			if(temp.status & ORGAN_ROBOT)
 				if(!(temp.brute_dam + temp.burn_dam))
 					if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC))
-						wound_flavor_text["[temp.display_name]"] = SPAN_WARNING("[t_He] has a robot [temp.display_name]!")
+						wound_flavor_text[temp.organ_tag] = SPAN_WARNING("[t_He] has a robot [temp.display_name]!")
 						continue
 				else
-					wound_flavor_text["[temp.display_name]"] = "[t_He] has a robot [temp.display_name], it has"
+					wound_flavor_text[temp.organ_tag] = "[t_He] has a robot [temp.display_name], it has"
 				if(temp.brute_dam)
 					switch(temp.brute_dam)
 						if(0 to 20)
-							wound_flavor_text["[temp.display_name]"] += " some dents"
+							wound_flavor_text[temp.organ_tag] += " some dents"
 						if(21 to INFINITY)
-							wound_flavor_text["[temp.display_name]"] += pick(" a lot of dents"," severe denting")
+							wound_flavor_text[temp.organ_tag] += pick(" a lot of dents"," severe denting")
 				if(temp.brute_dam && temp.burn_dam)
-					wound_flavor_text["[temp.display_name]"] += " and"
+					wound_flavor_text[temp.organ_tag] += " and"
 				if(temp.burn_dam)
 					switch(temp.burn_dam)
 						if(0 to 20)
-							wound_flavor_text["[temp.display_name]"] += " some burns"
+							wound_flavor_text[temp.organ_tag] += " some burns"
 						if(21 to INFINITY)
-							wound_flavor_text["[temp.display_name]"] += pick(" a lot of burns"," severe melting")
-				if(wound_flavor_text["[temp.display_name]"])
-					wound_flavor_text["[temp.display_name]"] += "!"
-					wound_flavor_text["[temp.display_name]"] = SPAN_WARNING(wound_flavor_text["[temp.display_name]"])
+							wound_flavor_text[temp.organ_tag] += pick(" a lot of burns"," severe melting")
+				if(wound_flavor_text[temp.organ_tag])
+					wound_flavor_text[temp.organ_tag] += "!"
+					wound_flavor_text[temp.organ_tag] = SPAN_WARNING(wound_flavor_text[temp.organ_tag])
 			else if(length(temp.wounds))
 				var/list/wound_descriptors = list()
 				for(var/datum/wound/W in temp.wounds)
@@ -333,13 +334,13 @@
 							flavor_text_string += ","
 						flavor_text_string += flavor_text[text]
 					flavor_text_string += " on [t_his] [temp.display_name].</span>"
-					wound_flavor_text["[temp.display_name]"] = flavor_text_string
+					wound_flavor_text[temp.organ_tag] = flavor_text_string
 				else
-					wound_flavor_text["[temp.display_name]"] = ""
+					wound_flavor_text[temp.organ_tag] = ""
 				if(temp.status & ORGAN_BLEEDING)
-					is_bleeding["[temp.display_name]"] = 1
+					is_bleeding[temp.organ_tag] = 1
 			else
-				wound_flavor_text["[temp.display_name]"] = ""
+				wound_flavor_text[temp.organ_tag] = ""
 
 	//Handles the text strings being added to the actual description.
 	//If they have something that covers the limb, and it is not missing, put flavortext.  If it is covered but bleeding, add other flavortext.
@@ -354,41 +355,41 @@
 		. += wound_flavor_text["chest"]
 	else if(is_bleeding["chest"])
 		display_chest = 1
-	if(wound_flavor_text["left arm"] && (is_destroyed["left arm"] || (!wear_uniform && !skipjumpsuit)))
-		. += wound_flavor_text["left arm"]
-	else if(is_bleeding["left arm"])
+	if(wound_flavor_text["l_arm"] && (is_destroyed["l_arm"] || (!wear_uniform && !skipjumpsuit)))
+		. += wound_flavor_text["l_arm"]
+	else if(is_bleeding["l_arm"])
 		display_chest = 1
-	if(wound_flavor_text["left hand"] && (is_destroyed["left hand"] || (!gloves && !skipgloves)))
-		. += wound_flavor_text["left hand"]
-	else if(is_bleeding["left hand"])
+	if(wound_flavor_text["l_hand"] && (is_destroyed["l_hand"] || (!gloves && !skipgloves)))
+		. += wound_flavor_text["l_hand"]
+	else if(is_bleeding["l_hand"])
 		display_gloves = 1
-	if(wound_flavor_text["right arm"] && (is_destroyed["right arm"] || (!wear_uniform && !skipjumpsuit)))
-		. += wound_flavor_text["right arm"]
-	else if(is_bleeding["right arm"])
+	if(wound_flavor_text["r_arm"] && (is_destroyed["r_arm"] || (!wear_uniform && !skipjumpsuit)))
+		. += wound_flavor_text["r_arm"]
+	else if(is_bleeding["r_arm"])
 		display_chest = 1
-	if(wound_flavor_text["right hand"] && (is_destroyed["right hand"] || (!gloves && !skipgloves)))
-		. += wound_flavor_text["right hand"]
-	else if(is_bleeding["right hand"])
+	if(wound_flavor_text["r_hand"] && (is_destroyed["r_hand"] || (!gloves && !skipgloves)))
+		. += wound_flavor_text["r_hand"]
+	else if(is_bleeding["r_hand"])
 		display_gloves = 1
 	if(wound_flavor_text["groin"] && (is_destroyed["groin"] || (!wear_uniform && !skipjumpsuit)))
 		. += wound_flavor_text["groin"]
 	else if(is_bleeding["groin"])
 		display_chest = 1
-	if(wound_flavor_text["left leg"] && (is_destroyed["left leg"] || (!wear_uniform && !skipjumpsuit)))
-		. += wound_flavor_text["left leg"]
-	else if(is_bleeding["left leg"])
+	if(wound_flavor_text["l_leg"] && (is_destroyed["l_leg"] || (!wear_uniform && !skipjumpsuit)))
+		. += wound_flavor_text["l_leg"]
+	else if(is_bleeding["l_leg"])
 		display_chest = 1
-	if(wound_flavor_text["left foot"]&& (is_destroyed["left foot"] || (!shoes && !skipshoes)))
-		. += wound_flavor_text["left foot"]
-	else if(is_bleeding["left foot"])
+	if(wound_flavor_text["l_foot"]&& (is_destroyed["l_foot"] || (!shoes && !skipshoes)))
+		. += wound_flavor_text["l_foot"]
+	else if(is_bleeding["l_foot"])
 		display_shoes = 1
-	if(wound_flavor_text["right leg"] && (is_destroyed["right leg"] || (!wear_uniform && !skipjumpsuit)))
-		. += wound_flavor_text["right leg"]
-	else if(is_bleeding["right leg"])
+	if(wound_flavor_text["r_leg"] && (is_destroyed["r_leg"] || (!wear_uniform && !skipjumpsuit)))
+		. += wound_flavor_text["r_leg"]
+	else if(is_bleeding["r_leg"])
 		display_chest = 1
-	if(wound_flavor_text["right foot"]&& (is_destroyed["right foot"] || (!shoes  && !skipshoes)))
-		. += wound_flavor_text["right foot"]
-	else if(is_bleeding["right foot"])
+	if(wound_flavor_text["r_foot"]&& (is_destroyed["r_foot"] || (!shoes  && !skipshoes)))
+		. += wound_flavor_text["r_foot"]
+	else if(is_bleeding["r_foot"])
 		display_shoes = 1
 	if(display_chest)
 		. += SPAN_DANGER("[t_He] has blood soaking through from under [t_his] clothing!")

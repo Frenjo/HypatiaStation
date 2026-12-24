@@ -1,26 +1,26 @@
-//DIONA ORGANS.
+/*
+ * Diona Organs
+ *
+ * Dionaea are really a group of nymphs, so their organs and limbs can turn back into one after being taken out.
+ * The nutrient vessel and response node are what let them live off radiation and light, and stop working if they're broken.
+ * The rest don't do anything by themselves yet.
+ *
+ * These work the same way as they last did on Nebula, before it stopped having playable dionaea.
+ */
 /obj/item/organ/internal/diona
+	name = "diona nymph"
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "nymph"
 	decays = FALSE
+	nymph_chance = 50
 
 /obj/item/organ/internal/diona/process()
 	return
-
-/obj/item/organ/internal/diona/nutrients
-	name = "nutrient vessel"
-	organ_tag = "nutrient channel"
-	parent_organ = "chest"
 
 /obj/item/organ/internal/diona/strata
 	name = "neural strata"
 	organ_tag = "neural strata"
 	parent_organ = "chest"
-
-/obj/item/organ/internal/diona/node
-	name = "receptor node"
-	organ_tag = "response node"
-	parent_organ = "head"
 
 /obj/item/organ/internal/diona/bladder
 	name = "gas bladder"
@@ -30,12 +30,102 @@
 /obj/item/organ/internal/diona/polyp
 	name = "polyp segment"
 	organ_tag = "polyp segment"
-	parent_organ = "chest"
+	parent_organ = "groin"
 
 /obj/item/organ/internal/diona/ligament
 	name = "anchoring ligament"
 	organ_tag = "anchoring ligament"
+	parent_organ = "groin"
+
+// Turns radiation into food.
+/obj/item/organ/internal/diona/nutrients
+	name = "nutrient vessel"
+	organ_tag = "nutrient vessel"
+	organ_function = /decl/organ_function/radiation_absorption
+	icon = 'icons/mob/simple/alien.dmi'
+	icon_state = "claw"
 	parent_organ = "chest"
+	nymph_chance = 0
+
+// Turns light into food.
+/obj/item/organ/internal/diona/node
+	name = "response node"
+	organ_tag = "response node"
+	icon = 'icons/mob/simple/alien.dmi'
+	icon_state = "claw"
+	parent_organ = "head"
+	nymph_chance = 0
+
+/obj/item/organ/internal/diona/node/process()
+	if(isnull(owner) || !is_working())
+		return
+	if(!isturf(owner.loc)) // It's dark in here.
+		return
+	var/turf/T = owner.loc
+	var/light_amount = T.get_lumcount() * 10
+	owner.nutrition = clamp(owner.nutrition + light_amount, 0, MAX_ABSORBED_NUTRITION)
+	owner.shock_stage = max(owner.shock_stage - light_amount, 0)
+
+/*
+ * Diona Limbs
+ */
+/obj/item/organ/external/chest/diona
+	name = "core trunk"
+	display_name = "core trunk"
+	max_damage = 200
+	nymph_chance = 50
+
+/obj/item/organ/external/groin/diona
+	name = "fork"
+	display_name = "fork"
+	max_damage = 100
+	nymph_chance = 50
+
+/obj/item/organ/external/head/diona
+	max_damage = 50
+	nymph_chance = 50
+
+/obj/item/organ/external/l_arm/diona
+	name = "left upper tendril"
+	display_name = "left upper tendril"
+	max_damage = 35
+	nymph_chance = 50
+
+/obj/item/organ/external/r_arm/diona
+	name = "right upper tendril"
+	display_name = "right upper tendril"
+	max_damage = 35
+	nymph_chance = 50
+
+/obj/item/organ/external/l_leg/diona
+	name = "left lower tendril"
+	display_name = "left lower tendril"
+	max_damage = 35
+	nymph_chance = 50
+
+/obj/item/organ/external/r_leg/diona
+	name = "right lower tendril"
+	display_name = "right lower tendril"
+	max_damage = 35
+	nymph_chance = 50
+
+/obj/item/organ/external/l_foot/diona
+	max_damage = 20
+	nymph_chance = 50
+
+/obj/item/organ/external/r_foot/diona
+	max_damage = 20
+	nymph_chance = 50
+
+/obj/item/organ/external/l_hand/diona
+	name = "left grasper"
+	display_name = "left grasper"
+	nymph_chance = 50
+
+/obj/item/organ/external/r_hand/diona
+	name = "right grasper"
+	display_name = "right grasper"
+	nymph_chance = 50
 
 //GOLEM ORGANS.
 /obj/item/organ/internal/brain/golem

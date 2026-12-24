@@ -1062,8 +1062,8 @@
 	var/decl/species/old_species = species
 	species = GET_DECL_INSTANCE(new_species)
 	if(isnotnull(old_species))
+		old_species.handle_species_loss(src)
 		on_innate_traits_changed(old_species.traits)
-		remove_component(get_component(/datum/component/grudge_holder)) // Our new species might not hold them.
 
 	if(force_organs || !length(organs))
 		species.create_organs(src)
@@ -1118,7 +1118,6 @@
 	var/decl/species/old_species = species
 	var/was_lesser_form = is_lesser_form()
 	var/list/decl/language/known_languages = languages.Copy()
-	old_species.remove_inherent_verbs(src)
 	set_species(new_species)
 	languages |= known_languages
 	if(!is_lesser_form())
@@ -1138,6 +1137,7 @@
 		voice_name = is_lesser_form() ? lowertext(species.name) : "unknown"
 		refresh_changeling_powers()
 	swap_internal_organs(old_species)
+	swap_limbs()
 	drop_unwearable_items()
 
 	// Our new species might not have any way of recovering from these.
@@ -1212,6 +1212,13 @@
 
 		var/obj/item/organ/internal/new_organ = new new_type(src)
 		new_organ.damage = old_damage || 0
+
+// Swaps our limbs for the ones that our new species should have, which keep any injuries. Mechanical ones work on anybody.
+/mob/living/carbon/human/proc/swap_limbs()
+	for_no_type_check(var/obj/item/organ/external/limb_type, species.limb_types)
+		var/obj/item/organ/external/limb = organs_by_name[initial(limb_type.organ_tag)]
+		if(limb.type != limb_type && !(limb.status & ORGAN_ROBOT))
+			limb.swap_type(limb_type, TRUE)
 
 /mob/living/carbon/human/is_lesser_form()
 	return isnotnull(species?.greater_form)

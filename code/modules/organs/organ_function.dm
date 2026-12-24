@@ -36,6 +36,18 @@
 		owner.adjustToxLoss(2)
 		owner.suffer_unfiltered_reagents(10)
 
+// Feeds on radiation instead of being hurt by it, see handle_mutations_and_radiation() for what happens without it.
+/decl/organ_function/radiation_absorption
+
+// This is called every tick that somebody with a working one is irradiated.
+/decl/organ_function/radiation_absorption/proc/absorb_radiation(mob/living/carbon/human/owner)
+	owner.radiation = clamp(owner.radiation, 0, 500)
+	var/rads = owner.radiation / 25
+	owner.radiation -= rads
+	owner.nutrition = clamp(owner.nutrition + rads, 0, MAX_ABSORBED_NUTRITION)
+	if(owner.radiation < 2)
+		owner.radiation = 0
+
 /*
  * Finding Organs
  */
@@ -45,6 +57,17 @@
 	RETURN_TYPE(/obj/item/organ/internal)
 
 	return internal_organs_by_function[function_type]
+
+// The same as above, but returns null if it's too damaged to work or has been cut away.
+/mob/living/carbon/human/proc/get_working_organ(function_type)
+	RETURN_TYPE(/obj/item/organ/internal)
+
+	var/obj/item/organ/internal/organ = get_organ_by_function(function_type)
+	return organ?.is_working() ? organ : null
+
+// Returns TRUE if radiation doesn't hurt us.
+/mob/living/carbon/human/proc/absorbs_radiation()
+	return HAS_SPECIES_FLAGS(species, SPECIES_FLAG_RAD_ABSORB) || isnotnull(get_working_organ(/decl/organ_function/radiation_absorption))
 
 // Returns TRUE if our species needs an organ that does this and we don't have a working one, as it's been cut away or removed.
 /mob/living/carbon/human/proc/lacks_organ_function(function_type)

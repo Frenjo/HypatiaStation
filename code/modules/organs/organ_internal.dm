@@ -38,6 +38,10 @@
 /obj/item/organ/internal/proc/is_broken()
 	return damage >= min_broken_damage
 
+// Returns TRUE if we're able to do our job.
+/obj/item/organ/internal/proc/is_working()
+	return !cut_away && !is_broken()
+
 // Making one inside of somebody attaches it to them.
 /obj/item/organ/internal/New(atom/new_loc)
 	. = ..()
@@ -83,6 +87,10 @@
 	cut_away = FALSE
 	if(can_decay())
 		START_PROCESSING(PCobj, src)
+
+/obj/item/organ/internal/on_taken_out()
+	if(robotic < 2)
+		..()
 
 // This is called by handle_organs() while we're inside of somebody, or by the object process while we're not.
 /obj/item/organ/internal/process()

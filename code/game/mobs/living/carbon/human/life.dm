@@ -111,6 +111,11 @@
 			gene.OnMobLife(src)
 
 	if(radiation)
+		if(isnotnull(get_working_organ(/decl/organ_function/radiation_absorption)))
+			var/decl/organ_function/radiation_absorption/absorption = GET_DECL_INSTANCE(/decl/organ_function/radiation_absorption)
+			absorption.absorb_radiation(src)
+			return
+
 		if(radiation > 100)
 			radiation = 100
 			Weaken(10)
@@ -935,26 +940,6 @@
 			return FALSE	//godmode
 		adjustToxLoss(total_plasmaloss)
 
-	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_REQUIRE_LIGHT))
-		var/light_amount = 0 //how much light there is in the place, affects receiving nutrition and healing
-		if(isturf(loc)) //else, there's considered to be no light
-			var/turf/T = loc
-			if(isnotnull(T))
-				light_amount = T.get_lumcount(0.5) * 10 //hardcapped so it's not abused by having a ton of flashlights
-			else
-				light_amount = 1
-		nutrition += light_amount
-		traumatic_shock -= light_amount
-
-		if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_PLANT))
-			if(nutrition > 500)
-				nutrition = 500
-			if(light_amount >= 3) //if there's enough light, heal
-				adjustBruteLoss(-(light_amount))
-				adjustToxLoss(-(light_amount))
-				adjustOxyLoss(-(light_amount))
-				//TODO: heal wounds, heal broken limbs.
-
 /*	//The fucking FAT mutation is the dumbest shit ever. It makes the code so difficult to work with
 	if(MUTATION_FAT in mutations)
 		if(overeatduration < 100)
@@ -976,7 +961,7 @@
 
 	// nutrition decrease
 	if(nutrition > 0 && stat != DEAD)
-		nutrition = max (0, nutrition - HUNGER_FACTOR)
+		nutrition = max(0, nutrition - species.hunger_factor)
 
 	if(nutrition > 450)
 		if(overeatduration < 600) //capped so people don't take forever to unfat
@@ -984,11 +969,6 @@
 	else
 		if(overeatduration > 1)
 			overeatduration -= 2 //doubled the unfat rate
-
-	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_REQUIRE_LIGHT))
-		if(nutrition < 200)
-			take_overall_damage(2, 0)
-			traumatic_shock++
 
 	if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC))
 		handle_trace_chems()

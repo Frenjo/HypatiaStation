@@ -148,6 +148,7 @@
 	)
 	organ.remove()
 	organ.forceMove(GET_TURF(target))
+	organ.on_taken_out()
 
 /decl/surgery_step/organ/remove/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	..()

@@ -92,6 +92,8 @@
 
 /mob/living/carbon/gib()
 	for(var/mob/M in src)
+		if(is_own_nymph(M)) // We'll split apart into these when we die.
+			continue
 		if(M in stomach_contents)
 			stomach_contents.Remove(M)
 		M.forceMove(loc)

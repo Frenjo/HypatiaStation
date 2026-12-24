@@ -408,7 +408,7 @@
 				var/mob/living/carbon/human/H
 				if(ishuman(C))
 					H = C
-				if(isnull(H) || (isnotnull(H.species) && !HAS_SPECIES_FLAGS(H.species, SPECIES_FLAG_RAD_ABSORB)))
+				if(isnull(H) || !H.absorbs_radiation())
 					C.adjustToxLoss(100)
 			C.antibodies |= V.antigen
 	. = ..()

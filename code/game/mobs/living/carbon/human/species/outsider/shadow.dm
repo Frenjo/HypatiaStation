@@ -49,9 +49,4 @@
 		H.heal_overall_damage(1, 1)
 
 /decl/species/shadow/handle_death(mob/living/carbon/human/H)
-	spawn(1) // They have to finish dying first.
-		if(GC_DESTROYED(H) || H.monkeyizing) // Being gibbed or dusted gets rid of the body by itself.
-			return
-		H.drop_outside_items()
-		new remains_type(GET_TURF(H))
-		qdel(H)
+	H.vanish_after_death(remains_type)

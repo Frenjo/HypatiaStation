@@ -149,6 +149,8 @@
 	if(istype(borer))
 		borer.detatch() // This also gives us our body back if it was in control.
 	for(var/mob/living/passenger in src)
+		if(passenger.is_part_of_host())
+			continue
 		stomach_contents.Remove(passenger)
 		passenger.forceMove(loc)
 

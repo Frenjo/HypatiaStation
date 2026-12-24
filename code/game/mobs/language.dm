@@ -10,6 +10,12 @@
 	languages.Add(new_language)
 	return TRUE
 
+// Teaches us the languages that somebody else knows. Anything which can't normally be learnt is left out unless it's really them.
+/mob/proc/learn_languages(mob/teacher, is_same_person = FALSE)
+	for_no_type_check(var/decl/language/language, teacher.languages)
+		if(is_same_person || !HAS_LANGUAGE_FLAGS(language, LANGUAGE_FLAG_WHITELISTED | LANGUAGE_FLAG_RESTRICTED))
+			add_language(language.type)
+
 // Makes the mob forget a language by typepath. Returns TRUE if it knew it.
 /mob/proc/remove_language(language_type)
 	return languages.Remove(GET_DECL_INSTANCE(language_type))

@@ -30,6 +30,7 @@
 	var/robotic_icon = 'icons/mob/human_races/robotic.dmi'		// The icon file of its robotic limbs, or null to use its own limbs in grey.
 	var/slowdown = 0
 	var/gluttonous								// Can eat some mobs. 1 for monkeys, 2 for people.
+	var/hunger_factor = HUNGER_FACTOR			// How much nutrition it uses up each time it processes.
 
 	// For empty hand harm-intent attacks.
 	var/list/unarmed_attacks = list(
@@ -96,6 +97,21 @@
 		"brain" =	/obj/item/organ/internal/brain,
 		"eyes" =	/obj/item/organ/internal/eyes,
 		"appendix" =	/obj/item/organ/internal/appendix
+	)
+	// The limbs that it's born with, which are a basic humanoid setup by default.
+	// Each one has to come after the one that it's attached to, so that it can find its parent.
+	var/list/limb_types = list(
+		/obj/item/organ/external/chest,
+		/obj/item/organ/external/groin,
+		/obj/item/organ/external/head,
+		/obj/item/organ/external/l_arm,
+		/obj/item/organ/external/r_arm,
+		/obj/item/organ/external/r_leg,
+		/obj/item/organ/external/l_leg,
+		/obj/item/organ/external/l_hand,
+		/obj/item/organ/external/r_hand,
+		/obj/item/organ/external/l_foot,
+		/obj/item/organ/external/r_foot
 	)
 	// Each /decl/organ_function typepath that it needs, with the typepath of the organ in has_organ that does it. This is worked out by itself.
 	var/list/organ_functions = list()
@@ -165,22 +181,6 @@
 /decl/species/proc/create_organs(mob/living/carbon/human/H)
 	SHOULD_CALL_PARENT(TRUE)
 
-	// This is a basic humanoid limb setup.
-	// Each limb is made after the one it's attached to, so that it can find its parent.
-	var/static/list/limb_types = list(
-		/obj/item/organ/external/chest,
-		/obj/item/organ/external/groin,
-		/obj/item/organ/external/head,
-		/obj/item/organ/external/l_arm,
-		/obj/item/organ/external/r_arm,
-		/obj/item/organ/external/r_leg,
-		/obj/item/organ/external/l_leg,
-		/obj/item/organ/external/l_hand,
-		/obj/item/organ/external/r_hand,
-		/obj/item/organ/external/l_foot,
-		/obj/item/organ/external/r_foot
-	)
-
 	for(var/obj/item/organ/internal/old_organ in H.internal_organs.Copy())
 		qdel(old_organ)
 	var/list/obj/item/organ/external/old_limbs = H.organs.Copy()
@@ -226,6 +226,12 @@
 
 	add_inherent_verbs(H)
 
+// Called when somebody stops being this species.
+/decl/species/proc/handle_species_loss(mob/living/carbon/human/H)
+	SHOULD_CALL_PARENT(TRUE)
+
+	remove_inherent_verbs(H)
+
 // Handles any species-specific death events (such as dionaea nymph spawns).
 /decl/species/proc/handle_death(mob/living/carbon/human/H)
 	if(HAS_SPECIES_FLAGS(src, SPECIES_FLAG_IS_SYNTHETIC))
@@ -236,7 +242,7 @@
 			//H.jitteriness = 0
 			H.update_hair()
 
-// Only used for alien plasma weeds atm, but could be used for Dionaea later.
+// Called each time somebody processes, even if they're dead, before anything else about their environment is handled.
 /decl/species/proc/handle_environment_special(mob/living/carbon/human/H)
 	return
 
