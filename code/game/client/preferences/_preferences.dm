@@ -173,7 +173,7 @@
 	// Destroy/cyborgize organs.
 	for(var/name in organ_data)
 		var/datum/organ/external/O = character.organs_by_name[name]
-		var/datum/organ/internal/I = character.internal_organs_by_name[name]
+		var/obj/item/organ/internal/I = character.internal_organs_by_name[name]
 		var/status = organ_data[name]
 
 		// Each name is only ever a limb or an internal organ, and not every species has all of them.

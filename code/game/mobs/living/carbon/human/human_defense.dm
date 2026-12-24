@@ -168,14 +168,14 @@ emp_act
 
 /mob/living/carbon/human/emp_act(severity)
 	for(var/obj/O in src)
-		if(!O)
+		if(is_own_organ(O)) // These are handled below.
 			continue
 		O.emp_act(severity)
 	for(var/datum/organ/external/O  in organs)
 		if(O.status & ORGAN_DESTROYED)
 			continue
 		O.emp_act(severity)
-		for(var/datum/organ/internal/I  in O.internal_organs)
+		for(var/obj/item/organ/internal/I  in O.internal_organs)
 			if(I.robotic == 0)
 				continue
 			I.emp_act(severity)

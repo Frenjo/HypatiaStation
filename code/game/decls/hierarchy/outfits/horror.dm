@@ -51,7 +51,7 @@
 /decl/hierarchy/outfit/masked_killer/post_equip(mob/living/carbon/human/user)
 	. = ..()
 	for(var/obj/item/carried_item in user.contents)
-		if(!istype(carried_item, /obj/item/implant)) // If it's not an implant.
+		if(!istype(carried_item, /obj/item/implant) && !user.is_own_organ(carried_item)) // If it's not a part of them.
 			carried_item.add_blood(user) // Oh yes, there will be blood...
 
 /*

@@ -4,33 +4,57 @@
 
 /mob/living/carbon/var/list/internal_organs = list()
 
-/datum/organ/internal
+// These are kept inside of whoever they belong to, but aren't something that they're carrying.
+// See is_own_organ() for telling them apart from anything that is.
+/obj/item/organ/internal
+	name = "organ"
+	desc = "It looks like it belongs inside of somebody."
+	icon = 'icons/obj/organs.dmi'
+
+	w_class = WEIGHT_CLASS_TINY
+	throwforce = 1
+	throw_speed = 3
+	throw_range = 5
+	origin_tech = alist(/decl/tech/biotech = 2)
+	attack_verb = list("attacked", "slapped", "whacked")
+
+	germ_level = 0 // The germs inside of the organ, this is bad if it's greater than INFECTION_LEVEL_ONE.
+
+	var/mob/living/carbon/human/owner = null // Whoever we're working inside of, or null if we've been taken out.
 	var/damage = 0 // amount of damage to the organ
 	var/min_bruised_damage = 10
 	var/min_broken_damage = 30
 	var/parent_organ = "chest"
 	var/robotic = 0 //For being a robot
 
-/datum/organ/internal/proc/rejuvenate()
+/obj/item/organ/internal/proc/rejuvenate()
 	damage = 0
 
-/datum/organ/internal/proc/is_bruised()
+/obj/item/organ/internal/proc/is_bruised()
 	return damage >= min_bruised_damage
 
-/datum/organ/internal/proc/is_broken()
+/obj/item/organ/internal/proc/is_broken()
 	return damage >= min_broken_damage
 
-/datum/organ/internal/New(mob/living/carbon/human/H)
-	..()
-	var/datum/organ/external/E = H.organs_by_name[src.parent_organ]
-	if(E.internal_organs == null)
-		E.internal_organs = list()
-	E.internal_organs += src
-	H.internal_organs += src
-	src.owner = H
+// Making one inside of somebody attaches it to them.
+/obj/item/organ/internal/New(atom/new_loc)
+	. = ..()
+	if(!ishuman(new_loc))
+		return
 
-// Takes us out of our owner, such as when a brain is removed in surgery.
-/datum/organ/internal/proc/remove()
+	owner = new_loc
+	owner.internal_organs += src
+	var/datum/organ/external/parent = owner.organs_by_name[parent_organ]
+	LAZYADD(parent.internal_organs, src)
+
+/obj/item/organ/internal/Destroy()
+	remove()
+	forceMove(null) // Otherwise our old owner would try to drop us.
+	return ..()
+
+// Detaches us from our owner, such as when a brain is removed in surgery.
+// This doesn't move us anywhere, so we should be moved or deleted afterwards.
+/obj/item/organ/internal/proc/remove()
 	if(isnull(owner))
 		return
 	var/datum/organ/external/E = owner.organs_by_name[parent_organ]
@@ -45,7 +69,7 @@
 			break
 	owner = null
 
-/datum/organ/internal/process()
+/obj/item/organ/internal/process()
 	//Process infections
 	if(!germ_level)
 		return
@@ -76,17 +100,19 @@
 		if(prob(5))	//about once every 20 seconds
 			take_damage(1, silent = prob(30))
 
-/datum/organ/internal/proc/take_damage(amount, silent = 0)
+/obj/item/organ/internal/proc/take_damage(amount, silent = 0)
 	if(src.robotic == 2)
 		src.damage += (amount * 0.8)
 	else
 		src.damage += amount
 
+	if(isnull(owner)) // Nobody's there to feel it.
+		return
 	var/datum/organ/external/parent = owner.get_organ(parent_organ)
 	if(!silent)
 		owner.custom_pain("Something inside your [parent.display_name] hurts a lot.", 1)
 
-/datum/organ/internal/proc/emp_act(severity)
+/obj/item/organ/internal/emp_act(severity)
 	switch(robotic)
 		if(0)
 			return
@@ -113,10 +139,10 @@
 					take_damage(10, 0)
 					return
 
-/datum/organ/internal/proc/mechanize() //Being used to make robutt hearts, etc
+/obj/item/organ/internal/proc/mechanize() //Being used to make robutt hearts, etc
 	robotic = 2
 
-/datum/organ/internal/proc/mechassist() //Used to add things like pacemakers, etc
+/obj/item/organ/internal/proc/mechassist() //Used to add things like pacemakers, etc
 	robotic = 1
 	min_bruised_damage = 15
 	min_broken_damage = 35
@@ -125,16 +151,22 @@
 				INTERNAL ORGANS DEFINES
 ****************************************************/
 
-/datum/organ/internal/heart
+/obj/item/organ/internal/heart
 	name = "heart"
+	desc = "It's still warm."
+	icon = 'icons/obj/surgery.dmi'
+	icon_state = "heart-on"
 	parent_organ = "chest"
 
 
-/datum/organ/internal/lungs
+/obj/item/organ/internal/lungs
 	name = "lungs"
+	desc = "A pair of lungs. They look rather deflated."
+	gender = PLURAL
+	icon_state = "lungs"
 	parent_organ = "chest"
 
-/datum/organ/internal/lungs/process()
+/obj/item/organ/internal/lungs/process()
 	. = ..()
 	if(is_bruised())
 		if(prob(2))
@@ -145,12 +177,14 @@
 			owner.losebreath += 15
 
 
-/datum/organ/internal/liver
+/obj/item/organ/internal/liver
 	name = "liver"
+	desc = "It's best kept away from the bar."
+	icon_state = "liver"
 	parent_organ = "chest"
 	var/process_accuracy = 10
 
-/datum/organ/internal/liver/process()
+/obj/item/organ/internal/liver/process()
 	. = ..()
 	if(owner.life_tick % process_accuracy == 0)
 		if(src.damage < 0)
@@ -163,7 +197,7 @@
 				src.damage += 0.2 * process_accuracy
 			//Damaged one shares the fun
 			else
-				var/datum/organ/internal/O = pick(owner.internal_organs)
+				var/obj/item/organ/internal/O = pick(owner.internal_organs)
 				O.damage += 0.2  * process_accuracy
 
 		//Detox can heal small amounts of damage
@@ -182,23 +216,32 @@
 					owner.adjustToxLoss(0.3 * process_accuracy)
 
 
-/datum/organ/internal/kidney
+/obj/item/organ/internal/kidney
 	name = "kidney"
+	desc = "They usually come in pairs."
+	icon_state = "kidneys"
 	parent_organ = "chest"
 
 
-/datum/organ/internal/brain
+/obj/item/organ/internal/brain
 	name = "brain"
+	desc = "A piece of juicy meat found in a persons head."
+	icon = 'icons/obj/surgery.dmi'
+	icon_state = "brain2"
+	origin_tech = alist(/decl/tech/biotech = 3)
 	parent_organ = "head"
 
 	var/removed_type = /obj/item/brain // The typepath of the item that this becomes when it's removed.
 
 
-/datum/organ/internal/eyes
+/obj/item/organ/internal/eyes
 	name = "eyes"
+	desc = "They seem to follow you around the room."
+	gender = PLURAL
+	icon_state = "eyes"
 	parent_organ = "head"
 
-/datum/organ/internal/eyes/process() //Eye damage replaces the old eye_stat var.
+/obj/item/organ/internal/eyes/process() //Eye damage replaces the old eye_stat var.
 	. = ..()
 	if(is_bruised())
 		owner.eye_blurry = 20

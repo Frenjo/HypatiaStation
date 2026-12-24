@@ -25,7 +25,7 @@
 	death_message = "becomes completely motionless..."
 
 	has_organ = list(
-		"brain" = /datum/organ/internal/brain/golem
+		"brain" = /obj/item/organ/internal/brain/golem
 	)
 
 	has_appendix = FALSE

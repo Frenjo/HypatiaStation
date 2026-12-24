@@ -45,7 +45,7 @@
 
 /obj/structure/mineral_door/resin/TryToSwitchState(atom/user)
 	var/mob/living/carbon/M = user
-	if(istype(M) && locate(/datum/organ/internal/xenos/hivenode) in M.internal_organs)
+	if(istype(M) && locate(/obj/item/organ/internal/xenos/hivenode) in M.internal_organs)
 		return ..()
 
 /obj/structure/mineral_door/resin/Open()

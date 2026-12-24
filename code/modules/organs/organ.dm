@@ -66,7 +66,7 @@
 			bad_external_organs += Ex
 
 	//processing internal organs is pretty cheap, do that first.
-	for(var/datum/organ/internal/I in internal_organs)
+	for(var/obj/item/organ/internal/I in internal_organs)
 		I.process()
 
 	if(!force_process && !length(bad_external_organs))
@@ -85,7 +85,7 @@
 			if(!lying && world.time - l_move_time < 15)
 			//Moving around with fractured ribs won't do you any good
 				if(E.is_broken() && E.internal_organs && prob(15))
-					var/datum/organ/internal/I = pick(E.internal_organs)
+					var/obj/item/organ/internal/I = pick(E.internal_organs)
 					custom_pain("You feel broken bones moving in your [E.display_name]!", 1)
 					I.take_damage(rand(3, 5))
 

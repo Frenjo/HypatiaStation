@@ -44,7 +44,7 @@
 	target.blinded += 1.5
 
 /decl/surgery_step/eye/cut_open/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
+	var/obj/item/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, slicing [target]'s eyes wth \the [tool]!"),
@@ -81,7 +81,7 @@
 	target.op_stage.eyes = 2
 
 /decl/surgery_step/eye/lift_eyes/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
+	var/obj/item/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, damaging [target]'s eyes with \the [tool]!"),
@@ -119,7 +119,7 @@
 	target.op_stage.eyes = 3
 
 /decl/surgery_step/eye/mend_eyes/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
+	var/obj/item/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, stabbing \the [tool] into [target]'s eye!"),
@@ -150,7 +150,7 @@
 	)
 
 /decl/surgery_step/eye/cauterize/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
+	var/obj/item/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
 	user.visible_message(
 		SPAN_INFO_B("[user] cauterizes the incision around [target]'s eyes with \the [tool]."),
 		SPAN_INFO_B("You cauterize the incision around [target]'s eyes with \the [tool].")
@@ -162,7 +162,7 @@
 	target.op_stage.eyes = 0
 
 /decl/surgery_step/eye/cauterize/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
+	var/obj/item/organ/internal/eyes/eyes = target.internal_organs_by_name["eyes"]
 	var/datum/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, searing [target]'s eyes with \the [tool]!"),

@@ -15,8 +15,8 @@
 	burn_mod = 1
 
 	has_organ = list(
-		"heart" =	/datum/organ/internal/heart,
-		"brain" =	/datum/organ/internal/brain,
+		"heart" =	/obj/item/organ/internal/heart,
+		"brain" =	/obj/item/organ/internal/brain,
 	)
 
 	warning_low_pressure = 50

@@ -89,12 +89,12 @@
 	// Species-specific abilities. Anything with the ventcrawling verb can fit into vents.
 	var/list/inherent_verbs
 	var/list/has_organ = list(
-		"heart" =	/datum/organ/internal/heart,
-		"lungs" =	/datum/organ/internal/lungs,
-		"liver" =	/datum/organ/internal/liver,
-		"kidneys" =	/datum/organ/internal/kidney,
-		"brain" =	/datum/organ/internal/brain,
-		"eyes" =	/datum/organ/internal/eyes
+		"heart" =	/obj/item/organ/internal/heart,
+		"lungs" =	/obj/item/organ/internal/lungs,
+		"liver" =	/obj/item/organ/internal/liver,
+		"kidneys" =	/obj/item/organ/internal/kidney,
+		"brain" =	/obj/item/organ/internal/brain,
+		"eyes" =	/obj/item/organ/internal/eyes
 	)
 
 	var/has_appendix = TRUE				// Whether it can get appendicitis.
@@ -140,8 +140,8 @@
 	// Trying to work out why species changes aren't fixing organs properly.
 	if(isnotnull(H.organs))
 		H.organs.Cut()
-	if(isnotnull(H.internal_organs))
-		H.internal_organs.Cut()
+	for(var/obj/item/organ/internal/old_organ in H.internal_organs?.Copy())
+		qdel(old_organ)
 	if(isnotnull(H.organs_by_name))
 		H.organs_by_name.Cut()
 	if(isnotnull(H.internal_organs_by_name))
@@ -189,7 +189,7 @@
 				continue
 			E.status |= ORGAN_ROBOT
 		// This is off for now, as it makes EMPs damage their brains.
-		//for(var/datum/organ/internal/I in H.internal_organs)
+		//for(var/obj/item/organ/internal/I in H.internal_organs)
 		//	I.mechanize()
 
 /decl/species/proc/add_inherent_verbs(mob/living/carbon/human/H)

@@ -125,8 +125,8 @@
 		var/obj/item/brain/B = new brain_type(target.loc)
 		B.transfer_identity(target)
 
-	var/datum/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]
-	sponge?.remove()
+	var/obj/item/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]
+	qdel(sponge)
 
 	target.brain_op_stage = 4.0
 	target.death()//You want them to die after the brain was transferred, so not to trigger client death() twice.
@@ -205,7 +205,7 @@
 		SPAN_INFO_B("[user] mends hematoma in [target]'s brain with \the [tool]."),
 		SPAN_INFO_B("You mend hematoma in [target]'s brain with \the [tool].")
 	)
-	var/datum/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]
+	var/obj/item/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]
 	if(sponge)
 		sponge.damage = 0
 

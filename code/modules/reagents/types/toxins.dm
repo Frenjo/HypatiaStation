@@ -443,6 +443,8 @@
 		C.cut_overlays()
 		C.invisibility = INVISIBILITY_MAXIMUM
 		for(var/obj/item/W in C)
+			if(C.is_own_organ(W))
+				continue
 			if(istype(W, /obj/item/implant))	//TODO: Carn. give implants a dropped() or something
 				qdel(W)
 				continue

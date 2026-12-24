@@ -27,7 +27,7 @@
 	var/list/datum/organ/external/children
 
 	// Internal organs of this body part
-	var/list/datum/organ/internal/internal_organs
+	var/list/obj/item/organ/internal/internal_organs
 
 	var/damage_msg = "\red You feel an intense pain"
 	var/broken_description
@@ -93,7 +93,7 @@
 	// High brute damage or sharp objects may damage internal organs
 	if(internal_organs != null) if((sharp && brute >= 5) || brute >= 10) if(prob(5))
 		// Damage an internal organ
-		var/datum/organ/internal/I = pick(internal_organs)
+		var/obj/item/organ/internal/I = pick(internal_organs)
 		I.take_damage(brute / 2)
 		brute -= brute / 2
 
@@ -199,7 +199,7 @@ This function completely restores a damaged organ to perfect condition.
 	burn_dam = 0
 
 	// handle internal organs
-	for(var/datum/organ/internal/current_organ in internal_organs)
+	for(var/obj/item/organ/internal/current_organ in internal_organs)
 		current_organ.rejuvenate()
 
 	// remove embedded objects and drop them on the floor
@@ -392,7 +392,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 		if(germ_level >= INFECTION_LEVEL_TWO)
 			//spread the infection
-			for(var/datum/organ/internal/I in internal_organs)
+			for(var/obj/item/organ/internal/I in internal_organs)
 				if(I.germ_level < germ_level)
 					I.germ_level++
 
@@ -569,9 +569,9 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 				to_chat(owner, SPAN_WARNING("You are now sterile."))
 			if(HEAD)
 				if(HAS_SPECIES_FLAGS(owner.species, SPECIES_FLAG_IS_SYNTHETIC))
-					organ= new /obj/item/organ/head/posi(owner.loc, owner)
+					organ= new /obj/item/organ/external/head/posi(owner.loc, owner)
 				else
-					organ= new /obj/item/organ/head(owner.loc, owner)
+					organ= new /obj/item/organ/external/head(owner.loc, owner)
 				owner.u_equip(owner.glasses)
 				owner.u_equip(owner.head)
 				owner.u_equip(owner.l_ear)
@@ -581,37 +581,37 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 				if(status & ORGAN_ROBOT)
 					organ = new /obj/item/robot_part/r_arm(owner.loc)
 				else
-					organ = new /obj/item/organ/r_arm(owner.loc, owner)
+					organ = new /obj/item/organ/external/r_arm(owner.loc, owner)
 			if(ARM_LEFT)
 				if(status & ORGAN_ROBOT)
 					organ = new /obj/item/robot_part/l_arm(owner.loc)
 				else
-					organ = new /obj/item/organ/l_arm(owner.loc, owner)
+					organ = new /obj/item/organ/external/l_arm(owner.loc, owner)
 			if(LEG_RIGHT)
 				if(status & ORGAN_ROBOT)
 					organ = new /obj/item/robot_part/r_leg(owner.loc)
 				else
-					organ = new /obj/item/organ/r_leg(owner.loc, owner)
+					organ = new /obj/item/organ/external/r_leg(owner.loc, owner)
 			if(LEG_LEFT)
 				if(status & ORGAN_ROBOT)
 					organ = new /obj/item/robot_part/l_leg(owner.loc)
 				else
-					organ = new /obj/item/organ/l_leg(owner.loc, owner)
+					organ = new /obj/item/organ/external/l_leg(owner.loc, owner)
 			if(HAND_RIGHT)
 				if(!(status & ORGAN_ROBOT))
-					organ = new /obj/item/organ/r_hand(owner.loc, owner)
+					organ = new /obj/item/organ/external/r_hand(owner.loc, owner)
 				owner.u_equip(owner.gloves)
 			if(HAND_LEFT)
 				if(!(status & ORGAN_ROBOT))
-					organ = new /obj/item/organ/l_hand(owner.loc, owner)
+					organ = new /obj/item/organ/external/l_hand(owner.loc, owner)
 				owner.u_equip(owner.gloves)
 			if(FOOT_RIGHT)
 				if(!(status & ORGAN_ROBOT))
-					organ = new /obj/item/organ/r_foot/(owner.loc, owner)
+					organ = new /obj/item/organ/external/r_foot/(owner.loc, owner)
 				owner.u_equip(owner.shoes)
 			if(FOOT_LEFT)
 				if(!(status & ORGAN_ROBOT))
-					organ = new /obj/item/organ/l_foot(owner.loc, owner)
+					organ = new /obj/item/organ/external/l_foot(owner.loc, owner)
 				owner.u_equip(owner.shoes)
 		if(organ)
 			destspawn = 1
@@ -930,10 +930,10 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			   EXTERNAL ORGAN ITEMS
 ****************************************************/
 
-/obj/item/organ
+/obj/item/organ/external
 	icon = 'icons/mob/human_races/r_human.dmi'
 
-/obj/item/organ/New(loc, mob/living/carbon/human/H)
+/obj/item/organ/external/New(loc, mob/living/carbon/human/H)
 	..(loc)
 	if(!istype(H))
 		return
@@ -973,40 +973,40 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			   EXTERNAL ORGAN ITEMS DEFINES
 ****************************************************/
 
-/obj/item/organ/l_arm
+/obj/item/organ/external/l_arm
 	name = "left arm"
 	icon_state = "l_arm"
-/obj/item/organ/l_foot
+/obj/item/organ/external/l_foot
 	name = "left foot"
 	icon_state = "l_foot"
-/obj/item/organ/l_hand
+/obj/item/organ/external/l_hand
 	name = "left hand"
 	icon_state = "l_hand"
-/obj/item/organ/l_leg
+/obj/item/organ/external/l_leg
 	name = "left leg"
 	icon_state = "l_leg"
-/obj/item/organ/r_arm
+/obj/item/organ/external/r_arm
 	name = "right arm"
 	icon_state = "r_arm"
-/obj/item/organ/r_foot
+/obj/item/organ/external/r_foot
 	name = "right foot"
 	icon_state = "r_foot"
-/obj/item/organ/r_hand
+/obj/item/organ/external/r_hand
 	name = "right hand"
 	icon_state = "r_hand"
-/obj/item/organ/r_leg
+/obj/item/organ/external/r_leg
 	name = "right leg"
 	icon_state = "r_leg"
-/obj/item/organ/head
+/obj/item/organ/external/head
 	name = "head"
 	icon_state = "head_m"
 	var/mob/living/brain/brainmob
 	var/brain_op_stage = 0
 
-/obj/item/organ/head/posi
+/obj/item/organ/external/head/posi
 	name = "robotic head"
 
-/obj/item/organ/head/New(loc, mob/living/carbon/human/H)
+/obj/item/organ/external/head/New(loc, mob/living/carbon/human/H)
 	if(istype(H))
 		src.icon_state = H.gender == MALE? "head_m" : "head_f"
 	..()
@@ -1045,7 +1045,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	brainmob.stat = 2
 	brainmob.death()
 
-/obj/item/organ/head/proc/transfer_identity(mob/living/carbon/human/H)//Same deal as the regular brain proc. Used for human-->head
+/obj/item/organ/external/head/proc/transfer_identity(mob/living/carbon/human/H)//Same deal as the regular brain proc. Used for human-->head
 	brainmob = new(src)
 	brainmob.brain_type = H.get_brain_item_type()
 	brainmob.name = H.real_name
@@ -1055,7 +1055,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		H.mind.transfer_to(brainmob)
 	brainmob.container = src
 
-/obj/item/organ/head/attack_by(obj/item/I, mob/user)
+/obj/item/organ/external/head/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/scalpel))
 		switch(brain_op_stage)
 			if(0)
@@ -1094,7 +1094,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 				brainmob.attack_log += "\[[time_stamp()]\]<font color='orange'> Debrained by [user.name] ([user.ckey]) with [I.name] (INTENT: [uppertext(user.a_intent)])</font>"
 				msg_admin_attack("[user] ([user.ckey]) debrained [brainmob] ([brainmob.ckey]) (INTENT: [uppertext(user.a_intent)]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)")
 
-				if(istype(src, /obj/item/organ/head/posi))
+				if(istype(src, /obj/item/organ/external/head/posi))
 					var/obj/item/mmi/digital/positronic/B = new(loc)
 					user.put_in_hands(B)
 					B.transfer_identity(brainmob)

@@ -39,11 +39,11 @@
 	poison_type = null
 
 	has_organ = list(
-		"heart" =			/datum/organ/internal/heart,
-		"lungs" =			/datum/organ/internal/lungs,
-		"brain" =			/datum/organ/internal/brain,
-		"plasma vessel" =	/datum/organ/internal/xenos/plasmavessel,
-		"hive node" =		/datum/organ/internal/xenos/hivenode
+		"heart" =			/obj/item/organ/internal/heart,
+		"lungs" =			/obj/item/organ/internal/lungs,
+		"brain" =			/obj/item/organ/internal/brain,
+		"plasma vessel" =	/obj/item/organ/internal/xenos/plasmavessel,
+		"hive node" =		/obj/item/organ/internal/xenos/hivenode
 	)
 
 	bump_flag = ALIEN
@@ -75,7 +75,7 @@
 
 	if(locate(/obj/effect/alien/weeds) in H.loc)
 		if(H.health >= H.maxHealth - H.getCloneLoss())
-			var/datum/organ/internal/xenos/plasmavessel/P = H.internal_organs_by_name["plasma vessel"]
+			var/obj/item/organ/internal/xenos/plasmavessel/P = H.internal_organs_by_name["plasma vessel"]
 			P.stored_plasma += weeds_plasma_rate
 			P.stored_plasma = min(max(P.stored_plasma, 0), P.max_plasma)
 		else
@@ -98,13 +98,13 @@
 	deform =	'icons/mob/human_races/xenos/r_xenos_drone.dmi'
 
 	has_organ = list(
-		"heart" =			/datum/organ/internal/heart,
-		"lungs" =			/datum/organ/internal/lungs,
-		"brain" =			/datum/organ/internal/brain,
-		"plasma vessel" =	/datum/organ/internal/xenos/plasmavessel/queen,
-		"acid gland" =		/datum/organ/internal/xenos/acidgland,
-		"hive node" =		/datum/organ/internal/xenos/hivenode,
-		"resin spinner" =	/datum/organ/internal/xenos/resinspinner
+		"heart" =			/obj/item/organ/internal/heart,
+		"lungs" =			/obj/item/organ/internal/lungs,
+		"brain" =			/obj/item/organ/internal/brain,
+		"plasma vessel" =	/obj/item/organ/internal/xenos/plasmavessel/queen,
+		"acid gland" =		/obj/item/organ/internal/xenos/acidgland,
+		"hive node" =		/obj/item/organ/internal/xenos/hivenode,
+		"resin spinner" =	/obj/item/organ/internal/xenos/resinspinner
 	)
 
 	inherent_verbs = list(
@@ -128,11 +128,11 @@
 	deform =	'icons/mob/human_races/xenos/r_xenos_hunter.dmi'
 
 	has_organ = list(
-		"heart" =			/datum/organ/internal/heart,
-		"lungs" =			/datum/organ/internal/lungs,
-		"brain" =			/datum/organ/internal/brain,
-		"plasma vessel" =	/datum/organ/internal/xenos/plasmavessel/hunter,
-		"hive node" =		/datum/organ/internal/xenos/hivenode
+		"heart" =			/obj/item/organ/internal/heart,
+		"lungs" =			/obj/item/organ/internal/lungs,
+		"brain" =			/obj/item/organ/internal/brain,
+		"plasma vessel" =	/obj/item/organ/internal/xenos/plasmavessel/hunter,
+		"hive node" =		/obj/item/organ/internal/xenos/hivenode
 	)
 
 	inherent_verbs = list(
@@ -155,12 +155,12 @@
 	deform =	'icons/mob/human_races/xenos/r_xenos_sentinel.dmi'
 
 	has_organ = list(
-		"heart" =			/datum/organ/internal/heart,
-		"lungs" =			/datum/organ/internal/lungs,
-		"brain" =			/datum/organ/internal/brain,
-		"plasma vessel" =	/datum/organ/internal/xenos/plasmavessel/sentinel,
-		"acid gland" =		/datum/organ/internal/xenos/acidgland,
-		"hive node" =		/datum/organ/internal/xenos/hivenode
+		"heart" =			/obj/item/organ/internal/heart,
+		"lungs" =			/obj/item/organ/internal/lungs,
+		"brain" =			/obj/item/organ/internal/brain,
+		"plasma vessel" =	/obj/item/organ/internal/xenos/plasmavessel/sentinel,
+		"acid gland" =		/obj/item/organ/internal/xenos/acidgland,
+		"hive node" =		/obj/item/organ/internal/xenos/hivenode
 	)
 
 	inherent_verbs = list(
@@ -183,14 +183,14 @@
 	deform =	'icons/mob/human_races/xenos/r_xenos_queen.dmi'
 
 	has_organ = list(
-		"heart" =			/datum/organ/internal/heart,
-		"lungs" =			/datum/organ/internal/lungs,
-		"brain" =			/datum/organ/internal/brain,
-		"egg sac" =			/datum/organ/internal/xenos/eggsac,
-		"plasma vessel" =	/datum/organ/internal/xenos/plasmavessel/queen,
-		"acid gland" =		/datum/organ/internal/xenos/acidgland,
-		"hive node" =		/datum/organ/internal/xenos/hivenode,
-		"resin spinner" =	/datum/organ/internal/xenos/resinspinner
+		"heart" =			/obj/item/organ/internal/heart,
+		"lungs" =			/obj/item/organ/internal/lungs,
+		"brain" =			/obj/item/organ/internal/brain,
+		"egg sac" =			/obj/item/organ/internal/xenos/eggsac,
+		"plasma vessel" =	/obj/item/organ/internal/xenos/plasmavessel/queen,
+		"acid gland" =		/obj/item/organ/internal/xenos/acidgland,
+		"hive node" =		/obj/item/organ/internal/xenos/hivenode,
+		"resin spinner" =	/obj/item/organ/internal/xenos/resinspinner
 	)
 
 	inherent_verbs = list(

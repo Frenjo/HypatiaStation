@@ -1,41 +1,41 @@
 //DIONA ORGANS.
-/datum/organ/internal/diona
-
-/datum/organ/internal/diona/process()
-	return
-
-/datum/organ/internal/diona/nutrients
-	name = "nutrient vessel"
-	parent_organ = "chest"
-
-/datum/organ/internal/diona/strata
-	name = "neural strata"
-	parent_organ = "chest"
-
-/datum/organ/internal/diona/node
-	name = "receptor node"
-	parent_organ = "head"
-
-/datum/organ/internal/diona/bladder
-	name = "gas bladder"
-	parent_organ = "head"
-
-/datum/organ/internal/diona/polyp
-	name = "polyp segment"
-	parent_organ = "chest"
-
-/datum/organ/internal/diona/ligament
-	name = "anchoring ligament"
-	parent_organ = "chest"
-
-/obj/item/organ/diona
-	name = "diona nymph"
+/obj/item/organ/internal/diona
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "nymph"
 
+/obj/item/organ/internal/diona/process()
+	return
+
+/obj/item/organ/internal/diona/nutrients
+	name = "nutrient vessel"
+	parent_organ = "chest"
+
+/obj/item/organ/internal/diona/strata
+	name = "neural strata"
+	parent_organ = "chest"
+
+/obj/item/organ/internal/diona/node
+	name = "receptor node"
+	parent_organ = "head"
+
+/obj/item/organ/internal/diona/bladder
+	name = "gas bladder"
+	parent_organ = "head"
+
+/obj/item/organ/internal/diona/polyp
+	name = "polyp segment"
+	parent_organ = "chest"
+
+/obj/item/organ/internal/diona/ligament
+	name = "anchoring ligament"
+	parent_organ = "chest"
+
 //GOLEM ORGANS.
-/datum/organ/internal/brain/golem
+/obj/item/organ/internal/brain/golem
 	name = "golem chem"
+	desc = "A tightly furled roll of paper, covered with indecipherable runes."
+	icon = 'icons/obj/wizard.dmi'
+	icon_state = "scroll"
 	removed_type = /obj/item/brain/golem
 
 /obj/item/brain/golem
@@ -45,8 +45,11 @@
 	icon_state = "scroll"
 
 //SLIME PERSON ORGANS.
-/datum/organ/internal/brain/slime
+/obj/item/organ/internal/brain/slime
 	name = "slime core"
+	desc = "A complex, organic knot of jelly and crystalline particles."
+	icon = 'icons/mob/simple/slimes.dmi'
+	icon_state = "green slime extract"
 	removed_type = /obj/item/brain/slime
 
 /obj/item/brain/slime
@@ -57,11 +60,11 @@
 
 /*
 //CORTICAL BORER ORGANS.
-/datum/organ/internal/borer
+/obj/item/organ/internal/borer
 	name = "cortical borer"
 	parent_organ = "head"
 
-/datum/organ/internal/borer/process()
+/obj/item/organ/internal/borer/process()
 	// Borer husks regenerate health, feel no pain, and are resistant to stuns and brainloss.
 	for(var/chem in list("tricordrazine","tramadol","hyperzine","alkysine"))
 		if(owner.reagents.get_reagent_amount(chem) < 3)
@@ -94,63 +97,46 @@
 */
 
 //XENOMORPH ORGANS
-/datum/organ/internal/xenos/eggsac
+/obj/item/organ/internal/xenos
+	name = "xeno organ"
+	desc = "It smells like an accident in a chemical factory."
+	icon_state = "xeno_node"
+
+/obj/item/organ/internal/xenos/eggsac
 	name = "egg sac"
+	icon_state = "xeno_egg_sac"
 	parent_organ = "chest"
 
-/datum/organ/internal/xenos/plasmavessel
+/obj/item/organ/internal/xenos/plasmavessel
 	name = "plasma vessel"
+	icon_state = "xeno_plasma_vessel"
 	parent_organ = "chest"
 	var/stored_plasma = 0
 	var/max_plasma = 500
 
-/datum/organ/internal/xenos/plasmavessel/queen
+/obj/item/organ/internal/xenos/plasmavessel/queen
 	name = "bloated plasma vessel"
 	stored_plasma = 200
 	max_plasma = 500
 
-/datum/organ/internal/xenos/plasmavessel/sentinel
+/obj/item/organ/internal/xenos/plasmavessel/sentinel
 	stored_plasma = 100
 	max_plasma = 250
 
-/datum/organ/internal/xenos/plasmavessel/hunter
+/obj/item/organ/internal/xenos/plasmavessel/hunter
 	name = "tiny plasma vessel"
 	stored_plasma = 100
 	max_plasma = 150
 
-/datum/organ/internal/xenos/acidgland
+/obj/item/organ/internal/xenos/acidgland
 	name = "acid gland"
+	icon_state = "xeno_acid_gland"
 	parent_organ = "head"
 
-/datum/organ/internal/xenos/hivenode
+/obj/item/organ/internal/xenos/hivenode
 	name = "hive node"
 	parent_organ = "chest"
 
-/datum/organ/internal/xenos/resinspinner
+/obj/item/organ/internal/xenos/resinspinner
 	name = "resin spinner"
 	parent_organ = "head"
-
-/obj/item/organ/xenos
-	name = "xeno organ"
-	icon = 'icons/effects/decals/blood.dmi'
-	desc = "It smells like an accident in a chemical factory."
-
-/obj/item/organ/xenos/eggsac
-	name = "egg sac"
-	icon_state = "xgibmid1"
-
-/obj/item/organ/xenos/plasmavessel
-	name = "plasma vessel"
-	icon_state = "xgibdown"
-
-/obj/item/organ/xenos/acidgland
-	name = "acid gland"
-	icon_state = "xgibtorso"
-
-/obj/item/organ/xenos/hivenode
-	name = "hive node"
-	icon_state = "xgibmid2"
-
-/obj/item/organ/xenos/resinspinner
-	name = "hive node"
-	icon_state = "xgibmid2"

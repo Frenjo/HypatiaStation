@@ -78,7 +78,7 @@
 				stat("Tank Pressure", internal.air_contents.return_pressure())
 				stat("Distribution Pressure", internal.distribute_pressure)
 
-		var/datum/organ/internal/xenos/plasmavessel/P = internal_organs_by_name["plasma vessel"]
+		var/obj/item/organ/internal/xenos/plasmavessel/P = internal_organs_by_name["plasma vessel"]
 		if(P)
 			stat(null, "Plasma Stored: [P.stored_plasma]/[P.max_plasma]")
 
@@ -645,7 +645,7 @@
 		return 2
 
 	if(internal_organs_by_name["eyes"]) // Eyes are fucked, not a 'weak point'.
-		var/datum/organ/internal/I = internal_organs_by_name["eyes"]
+		var/obj/item/organ/internal/I = internal_organs_by_name["eyes"]
 		if(I.is_broken())
 			return 2
 	else
@@ -894,7 +894,7 @@
 	var/datum/organ/external/head/h = organs_by_name["head"]
 	h.disfigured = FALSE
 
-	for(var/obj/item/organ/head/H in GLOBL.movable_atom_list)
+	for(var/obj/item/organ/external/head/H in GLOBL.movable_atom_list)
 		if(H.brainmob)
 			if(H.brainmob.real_name == src.real_name)
 				if(H.brainmob.mind)
@@ -902,7 +902,7 @@
 					qdel(H)
 
 	restore_internal_organs()
-	for(var/datum/organ/internal/I in internal_organs)
+	for(var/obj/item/organ/internal/I in internal_organs)
 		I.damage = 0
 
 	for(var/datum/disease/virus in viruses)
@@ -914,11 +914,11 @@
 	..()
 
 /mob/living/carbon/human/proc/is_lung_ruptured()
-	var/datum/organ/internal/lungs/L = internal_organs_by_name["lungs"]
+	var/obj/item/organ/internal/lungs/L = internal_organs_by_name["lungs"]
 	return L?.is_bruised()
 
 /mob/living/carbon/human/proc/rupture_lung()
-	var/datum/organ/internal/lungs/L = internal_organs_by_name["lungs"]
+	var/obj/item/organ/internal/lungs/L = internal_organs_by_name["lungs"]
 
 	if(isnotnull(L) && !L.is_bruised())
 		src.custom_pain("You feel a stabbing pain in your chest!", 1)
@@ -1225,21 +1225,21 @@
 // If one takes the place of another, then it takes on its damage too.
 /mob/living/carbon/human/proc/swap_internal_organs(decl/species/old_species)
 	for(var/organ_name in (old_species.has_organ | species.has_organ))
-		var/datum/organ/internal/old_organ = internal_organs_by_name[organ_name]
+		var/obj/item/organ/internal/old_organ = internal_organs_by_name[organ_name]
 		if(isnull(old_organ) && (organ_name in old_species.has_organ))
 			continue // We'd already lost this one.
 
 		var/new_type = species.has_organ[organ_name]
 		if(old_organ?.type == new_type)
 			continue
-		old_organ?.remove()
+		var/old_damage = old_organ?.damage
+		qdel(old_organ)
 		if(isnull(new_type))
 			continue
 
-		var/datum/organ/internal/new_organ = new new_type(src)
+		var/obj/item/organ/internal/new_organ = new new_type(src)
 		internal_organs_by_name[organ_name] = new_organ
-		if(isnotnull(old_organ))
-			new_organ.damage = old_organ.damage
+		new_organ.damage = old_damage || 0
 
 /mob/living/carbon/human/is_lesser_form()
 	return isnotnull(species?.greater_form)
@@ -1334,12 +1334,26 @@
 			internal_organs_by_name[organ_name] = new organ_type(src)
 
 /mob/living/carbon/human/get_brain_item_type()
-	var/datum/organ/internal/brain/brain = internal_organs_by_name["brain"]
+	var/obj/item/organ/internal/brain/brain = internal_organs_by_name["brain"]
 	return brain?.removed_type || ..()
+
+// Returns TRUE if the provided item is one of our own organs, rather than something that we're carrying.
+/mob/proc/is_own_organ(obj/item/item)
+	return FALSE
+
+/mob/living/carbon/human/is_own_organ(obj/item/item)
+	return (item in internal_organs) ? TRUE : FALSE
+
+// Our organs can only be taken out of us by surgery.
+/mob/living/carbon/human/drop_from_inventory(obj/item/W)
+	return is_own_organ(W) ? FALSE : ..()
+
+/mob/living/carbon/human/get_contents()
+	return ..() - internal_organs
 
 /mob/living/carbon/human/has_brain()
 	if(internal_organs_by_name["brain"])
-		var/datum/organ/internal/brain = internal_organs_by_name["brain"]
+		var/obj/item/organ/internal/brain = internal_organs_by_name["brain"]
 		if(brain && istype(brain))
 			return TRUE
 	return FALSE

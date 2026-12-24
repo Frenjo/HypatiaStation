@@ -172,6 +172,8 @@ GLOBAL_GLOBL_LIST_NEW(frozen_items)
 		if(!occupant.client && occupant.stat<2) //Occupant is living and has no client.
 			//Drop all items into the pod.
 			for(var/obj/item/W in occupant)
+				if(occupant.is_own_organ(W))
+					continue
 				occupant.drop_from_inventory(W)
 				W.forceMove(src)
 

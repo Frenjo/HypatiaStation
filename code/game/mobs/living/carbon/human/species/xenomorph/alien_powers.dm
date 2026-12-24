@@ -10,7 +10,7 @@
 	return FALSE
 
 /mob/living/carbon/human/proc/gain_plasma(amount)
-	var/datum/organ/internal/xenos/plasmavessel/I = internal_organs_by_name["plasma vessel"]
+	var/obj/item/organ/internal/xenos/plasmavessel/I = internal_organs_by_name["plasma vessel"]
 	if(!istype(I))
 		return
 
@@ -19,13 +19,13 @@
 	I.stored_plasma = max(0, min(I.stored_plasma, I.max_plasma))
 
 /mob/living/carbon/human/proc/check_alien_ability(cost, needs_foundation, needs_organ)
-	var/datum/organ/internal/xenos/plasmavessel/P = internal_organs_by_name["plasma vessel"]
+	var/obj/item/organ/internal/xenos/plasmavessel/P = internal_organs_by_name["plasma vessel"]
 	if(!istype(P))
 		to_chat(src, SPAN_DANGER("Your plasma vessel has been removed!"))
 		return
 
 	if(needs_organ)
-		var/datum/organ/internal/I = internal_organs_by_name[needs_organ]
+		var/obj/item/organ/internal/I = internal_organs_by_name[needs_organ]
 		if(isnull(I))
 			to_chat(src, SPAN_DANGER("Your [needs_organ] has been removed!"))
 			return
@@ -61,7 +61,7 @@
 		to_chat(src, SPAN_ALIUM("You need to be closer."))
 		return
 
-	var/datum/organ/internal/xenos/plasmavessel/I = M.internal_organs_by_name["plasma vessel"]
+	var/obj/item/organ/internal/xenos/plasmavessel/I = M.internal_organs_by_name["plasma vessel"]
 	if(!istype(I))
 		to_chat(src, SPAN_ALIUM("Their plasma vessel is missing."))
 		return

@@ -182,7 +182,7 @@
 
 
 /decl/surgery_step/head/attach
-	allowed_tools = list(/obj/item/organ/head = 100)
+	allowed_tools = list(/obj/item/organ/external/head = 100)
 	can_infect = 0
 
 	min_duration = 80
@@ -210,7 +210,7 @@
 	target.update_body()
 	target.updatehealth()
 	target.UpdateDamageIcon()
-	var/obj/item/organ/head/B = tool
+	var/obj/item/organ/external/head/B = tool
 	if(B.brainmob.mind)
 		B.brainmob.mind.transfer_to(target)
 	qdel(B)

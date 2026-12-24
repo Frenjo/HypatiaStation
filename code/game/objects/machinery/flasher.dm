@@ -88,7 +88,7 @@
 		O.Weaken(strength)
 		if(ishuman(O))
 			var/mob/living/carbon/human/H = O
-			var/datum/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
+			var/obj/item/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
 			if(isnotnull(E) && E.damage > E.min_bruised_damage && prob(E.damage + 50))
 				O.flash_screen("e_flash")
 				E.damage += rand(1, 5)
