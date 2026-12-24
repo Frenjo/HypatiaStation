@@ -19,8 +19,7 @@
 	if(length(contents) >= max_butts)
 		to_chat(user, "This ashtray is full.")
 		return TRUE
-	user.u_equip(I)
-	I.forceMove(src)
+	user.drop_from_inventory(I, src)
 
 	if(istype(I, /obj/item/clothing/mask/cigarette))
 		var/obj/item/clothing/mask/cigarette/cig = I

@@ -22,7 +22,7 @@
 	if(can_hang(I))
 		user.visible_message("[user] hangs [I] on \the [src].", "You hang [I] on \the [src].")
 		coat = I
-		user.drop_item(src)
+		user.drop_item()
 		coat.forceMove(src)
 		update_icon()
 		return TRUE

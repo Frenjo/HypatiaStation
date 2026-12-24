@@ -179,10 +179,6 @@
 	return
 
 
-/mob/living/simple/slime/u_equip(obj/item/W)
-	return
-
-
 /mob/living/simple/slime/attack_ui(slot)
 	return
 
@@ -328,7 +324,9 @@
 				return
 			var/obj/item/grab/G = new /obj/item/grab(M, src)
 
-			M.put_in_active_hand(G)
+			if(!M.put_in_active_hand(G)) // They might be missing that hand.
+				qdel(G)
+				return
 
 			grabbed_by += G
 			G.synch()

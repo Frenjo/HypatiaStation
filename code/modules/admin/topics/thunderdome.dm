@@ -22,13 +22,7 @@
 
 	if(drops_items)
 		for(var/obj/item/I in M)
-			if(M.is_own_organ(I))
-				continue
-			M.u_equip(I)
-			if(I)
-				I.forceMove(M.loc)
-				I.reset_plane_and_layer()
-				I.dropped(M)
+			M.drop_from_inventory(I)
 	equip(M)
 
 	M.Paralyse(5)

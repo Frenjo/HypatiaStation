@@ -21,28 +21,8 @@
 	if(emote == src.activation_emote)
 		src.uses--
 		to_chat(source, "You feel a faint click.")
-		if(source.handcuffed)
-			var/obj/item/W = source.handcuffed
-			source.handcuffed = null
-			source.update_inv_handcuffed()
-			if(source.client)
-				source.client.screen -= W
-			if(W)
-				W.forceMove(source.loc)
-				dropped(source)
-				if(W)
-					W.reset_plane_and_layer()
-		if(source.legcuffed)
-			var/obj/item/W = source.legcuffed
-			source.legcuffed = null
-			source.update_inv_legcuffed()
-			if(source.client)
-				source.client.screen -= W
-			if(W)
-				W.forceMove(source.loc)
-				dropped(source)
-				if(W)
-					W.reset_plane_and_layer()
+		source.drop_from_inventory(source.handcuffed)
+		source.drop_from_inventory(source.legcuffed)
 	return
 
 /obj/item/implant/freedom/implanted(mob/living/carbon/source)

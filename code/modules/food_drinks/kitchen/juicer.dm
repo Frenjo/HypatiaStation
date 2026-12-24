@@ -39,8 +39,7 @@
 	if(istype(I, /obj/item/reagent_holder/glass) || istype(I, /obj/item/reagent_holder/food/drinks/drinkingglass))
 		if(isnotnull(beaker))
 			return TRUE
-		user.before_take_item(I)
-		I.forceMove(src)
+		user.drop_from_inventory(I, src)
 		beaker = I
 		verbs += /obj/machinery/juicer/verb/detach
 		update_icon()
@@ -51,8 +50,7 @@
 		to_chat(user, SPAN_WARNING("\The [I] does not contain any juice."))
 		return TRUE
 
-	user.before_take_item(I)
-	I.forceMove(src)
+	user.drop_from_inventory(I, src)
 	updateUsrDialog()
 	return TRUE
 

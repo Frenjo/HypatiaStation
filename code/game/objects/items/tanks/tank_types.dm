@@ -107,8 +107,7 @@
 			return TRUE
 		master = F
 		F.ptank = src
-		user.before_take_item(src)
-		loc = F
+		user.drop_from_inventory(src, F)
 		return TRUE
 
 	return ..()

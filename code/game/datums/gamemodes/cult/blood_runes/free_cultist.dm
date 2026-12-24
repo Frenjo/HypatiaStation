@@ -56,7 +56,7 @@
 	if(isnotnull(cultist.legcuffed))
 		cultist.drop_from_inventory(cultist.legcuffed)
 	if(istype(cultist.wear_mask, /obj/item/clothing/mask/muzzle))
-		cultist.u_equip(cultist.wear_mask)
+		cultist.drop_from_inventory(cultist.wear_mask)
 	if(istype(cultist.loc, /obj/structure/closet))
 		var/obj/structure/closet/closet = cultist.loc
 		closet.welded = FALSE

@@ -58,8 +58,18 @@
 	item.equipped(wearer, type)
 	redraw(wearer, redraw_mob)
 
+// Takes the item out of this slot. This doesn't move it anywhere, use drop_from_inventory() instead.
+/decl/inventory_slot/proc/empty(obj/item/item, mob/wearer, redraw_mob = TRUE)
+	set_item(wearer, null)
+	on_emptied(item, wearer, redraw_mob)
+	redraw(wearer, redraw_mob)
+
 // Called when something's just been put here, for anything else that it changes.
 /decl/inventory_slot/proc/on_filled(obj/item/item, mob/living/carbon/wearer, redraw_mob = TRUE)
+	return
+
+// Called when something's just been taken out of here, for anything else that it changes.
+/decl/inventory_slot/proc/on_emptied(obj/item/item, mob/wearer, redraw_mob = TRUE)
 	return
 
 // Sets the type of mob that has a slot (without a / at the start), which of its variables holds the item and which of its procs redraws it.
@@ -103,6 +113,16 @@ INVENTORY_SLOT(mask, mob, wear_mask, update_inv_wear_mask)
 		wearer.update_hair(redraw_mob)
 		wearer.update_inv_ears(0)
 
+/decl/inventory_slot/mask/on_emptied(obj/item/item, mob/living/carbon/human/wearer, redraw_mob = TRUE)
+	if(!ishuman(wearer))
+		return
+	if(HAS_INV_FLAGS(item, (INV_FLAG_BLOCK_HAIR | INV_FLAG_BLOCK_HEAD_HAIR)))
+		wearer.update_hair(redraw_mob)
+		wearer.update_inv_ears(0)
+	if(isnotnull(wearer.internal))
+		wearer.internal = null
+		wearer.update_internals_icon()
+
 INVENTORY_SLOT(head, mob/living/carbon, head, update_inv_head)
 /decl/inventory_slot/head
 	required_flag = SLOT_HEAD
@@ -117,6 +137,12 @@ INVENTORY_SLOT(head, mob/living/carbon, head, update_inv_head)
 		wearer.update_inv_wear_mask(0)
 	if(istype(item, /obj/item/clothing/head/kitty))
 		item.update_icon(wearer)
+
+/decl/inventory_slot/head/on_emptied(obj/item/item, mob/living/carbon/human/wearer, redraw_mob = TRUE)
+	if(ishuman(wearer) && HAS_INV_FLAGS(item, (INV_FLAG_BLOCK_HAIR | INV_FLAG_BLOCK_HEAD_HAIR | INV_FLAG_HIDE_MASK)))
+		wearer.update_hair(redraw_mob)
+		wearer.update_inv_ears(0)
+		wearer.update_inv_wear_mask(0)
 
 INVENTORY_SLOT(glasses, mob/living/carbon/human, glasses, update_inv_glasses)
 /decl/inventory_slot/glasses
@@ -144,6 +170,16 @@ INVENTORY_SLOT(glasses, mob/living/carbon/human, glasses, update_inv_glasses)
 		wearer.l_ear = other_ear
 	other_ear.layer_to_hud()
 
+// Taking off either half of something that covers both ears takes off the whole thing.
+/decl/inventory_slot/ear/on_emptied(obj/item/item, mob/living/carbon/human/wearer, redraw_mob = TRUE)
+	if(!(item.slot_flags & SLOT_TWOEARS))
+		return
+	var/obj/item/other_ear = wearer.l_ear || wearer.r_ear
+	if(istype(other_ear, /obj/item/clothing/ears/offear))
+		qdel(other_ear)
+	else
+		wearer.drop_from_inventory(other_ear)
+
 INVENTORY_SLOT(ear/left, mob/living/carbon/human, l_ear, update_inv_ears)
 INVENTORY_SLOT(ear/right, mob/living/carbon/human, r_ear, update_inv_ears)
 
@@ -154,6 +190,10 @@ INVENTORY_SLOT(uniform, mob/living/carbon/human, wear_uniform, update_inv_wear_u
 /decl/inventory_slot/uniform
 	required_flag = SLOT_ICLOTHING
 	required_limbs = list("chest")
+
+/decl/inventory_slot/uniform/on_emptied(obj/item/item, mob/living/carbon/human/wearer, redraw_mob = TRUE)
+	if(!wearer.has_uniform_slots())
+		wearer.drop_uniform_slots()
 
 INVENTORY_SLOT(id, mob/living/carbon/human, id_store, update_inv_id_store)
 /decl/inventory_slot/id
@@ -188,6 +228,11 @@ INVENTORY_SLOT(suit, mob/living/carbon/human, wear_suit, update_inv_wear_suit)
 	required_limbs = list("chest")
 
 /decl/inventory_slot/suit/on_filled(obj/item/item, mob/living/carbon/wearer, redraw_mob = TRUE)
+	if(HAS_INV_FLAGS(item, INV_FLAG_HIDE_SHOES))
+		wearer.update_inv_shoes(0)
+
+/decl/inventory_slot/suit/on_emptied(obj/item/item, mob/living/carbon/human/wearer, redraw_mob = TRUE)
+	wearer.drop_from_inventory(wearer.suit_store)
 	if(HAS_INV_FLAGS(item, INV_FLAG_HIDE_SHOES))
 		wearer.update_inv_shoes(0)
 

@@ -208,7 +208,9 @@
 
 			var/obj/item/grab/G = new /obj/item/grab(M, M, src)
 
-			M.put_in_active_hand(G)
+			if(!M.put_in_active_hand(G)) // They might be missing that hand.
+				qdel(G)
+				return
 
 			grabbed_by += G
 			G.synch()

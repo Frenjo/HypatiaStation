@@ -302,18 +302,14 @@
 	if(isnull(item))
 		return // Grab processing has a chance of returning null.
 
-	item.reset_plane_and_layer()
-	var/already_dropped = u_equip(item) // Humans drop the item as a part of this.
-	update_icons()
-
-	item.forceMove(loc)
-	client?.screen.Remove(item)
-	if(isitem(item) && !already_dropped)
-		var/obj/item/I = item
-		I.dropped(src) // let it know it's been dropped
+	if(isitem(item))
+		drop_from_inventory(item)
+	else
+		item.reset_plane_and_layer()
+		item.forceMove(loc)
 
 	//actually throw it!
-	if(isnotnull(item))
+	if(!GC_DESTROYED(item)) // Some things delete themselves when they're dropped.
 		visible_message(SPAN_WARNING("[src] has thrown [item]."))
 
 		if(isnull(lastarea))
@@ -345,20 +341,6 @@
 	if(isnotnull(handcuffed))
 		return TRUE
 	return ..()
-
-/mob/living/carbon/u_equip(obj/item/W)
-	if(isnull(W))
-		return FALSE
-
-	else if(W == handcuffed)
-		handcuffed = null
-		update_inv_handcuffed()
-
-	else if(W == legcuffed)
-		legcuffed = null
-		update_inv_legcuffed()
-	else
-		..()
 
 // Wanders around and does the odd emote if there's nobody controlling us.
 // The emotes are a list of /decl/emote typepaths.

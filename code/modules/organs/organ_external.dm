@@ -649,15 +649,16 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 	switch(body_part)
 		if(HEAD)
-			H.u_equip(H.glasses)
-			H.u_equip(H.head)
-			H.u_equip(H.l_ear)
-			H.u_equip(H.r_ear)
-			H.u_equip(H.wear_mask)
+			H.drop_from_inventory(H.glasses)
+			H.drop_from_inventory(H.head)
+			H.drop_from_inventory(H.l_ear)
+			H.drop_from_inventory(H.r_ear)
+			H.drop_from_inventory(H.wear_mask)
 		if(HAND_RIGHT, HAND_LEFT)
-			H.u_equip(H.gloves)
+			H.drop_from_inventory(H.gloves)
+			H.drop_from_inventory(body_part == HAND_LEFT ? H.l_hand : H.r_hand)
 		if(FOOT_RIGHT, FOOT_LEFT)
-			H.u_equip(H.shoes)
+			H.drop_from_inventory(H.shoes)
 	if(isnull(dropped))
 		return
 
@@ -807,11 +808,11 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		return
 
 	if(is_broken())
-		owner.u_equip(c_hand)
+		owner.drop_from_inventory(c_hand)
 		var/emote_scream = pick("screams in pain and", "lets out a sharp cry and", "cries out and")
 		owner.emote("me", 1, "[(isnotnull(owner.species) && HAS_SPECIES_FLAGS(owner.species, SPECIES_FLAG_NO_PAIN)) ? "" : emote_scream ] drops what they were holding in their [hand_name]!")
-	if(is_malfunctioning())
-		owner.u_equip(c_hand)
+	else if(is_malfunctioning())
+		owner.drop_from_inventory(c_hand)
 		owner.emote("me", 1, "drops what they were holding, their [hand_name] malfunctioning!")
 		make_sparks(5, FALSE, src, src)
 

@@ -36,11 +36,12 @@
 /decl/hierarchy/outfit/vox/raider/post_equip(mob/living/carbon/human/user)
 	. = ..()
 	var/obj/item/stack/rods/ammo = user.l_hand
-	ammo.amount = 20
+	ammo?.amount = 20 // They could be missing the hand that this goes in.
 
 	var/obj/item/crossbow/bow = user.r_hand
-	qdel(bow.cell)
-	bow.cell = new /obj/item/cell/crap(bow)
+	if(isnotnull(bow))
+		qdel(bow.cell)
+		bow.cell = new /obj/item/cell/crap(bow)
 
 // Vox Engineer
 /decl/hierarchy/outfit/vox/engineer

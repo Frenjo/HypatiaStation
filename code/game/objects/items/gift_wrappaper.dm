@@ -33,7 +33,7 @@
 /obj/item/gift/attack_self(mob/user)
 	user.drop_item()
 	if(src.gift)
-		user.put_in_active_hand(gift)
+		user.put_in_hands(gift)
 		src.gift.add_fingerprint(user)
 	else
 		to_chat(user, SPAN_INFO("The gift was empty!"))
@@ -120,7 +120,7 @@
 		return
 
 	var/obj/item/I = new gift_type(M)
-	M.u_equip(src)
+	M.drop_from_inventory(src)
 	M.put_in_hands(I)
 	I.add_fingerprint(M)
 	qdel(src)

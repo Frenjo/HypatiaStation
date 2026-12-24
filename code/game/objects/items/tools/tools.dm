@@ -134,8 +134,7 @@
 			"You cut \the [C]'s restraints with \the [src]!",
 			"You hear cable being cut."
 		)
-		C.handcuffed = null
-		C.update_inv_handcuffed()
+		qdel(C.handcuffed)
 		return
 	else
 		..()
@@ -202,18 +201,9 @@
 		var/obj/item/stack/rods/R = I
 		R.use(1)
 		var/obj/item/flamethrower/F = new/obj/item/flamethrower(user.loc)
-		loc = F
 		F.weldtool = src
-		user.client?.screen.Remove(src)
-		if(user.r_hand == src)
-			user.u_equip(src)
-		else
-			user.u_equip(src)
 		master = F
-		reset_plane_and_layer()
-		user.u_equip(src)
-		user.client?.screen.Remove(src)
-		loc = F
+		user.drop_from_inventory(src, F)
 		add_fingerprint(user)
 		return TRUE
 	return ..()

@@ -28,7 +28,6 @@
 /turf/open/floor/light/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/light/bulb)) //only for light tiles
 		if(get_state())
-			user.drop_item(I)
 			qdel(I)
 			set_state(0) //fixing it by bashing it with a light bulb, fun eh?
 			update_icon()

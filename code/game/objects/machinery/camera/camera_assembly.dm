@@ -142,7 +142,7 @@
 	if(is_type_in_list(I, possible_upgrades) && !is_type_in_list(I, upgrades)) // Is a possible upgrade and isn't in the camera already.
 		to_chat(user, SPAN_NOTICE("You attach \the [I] into the assembly inner circuits."))
 		upgrades.Add(I)
-		user.drop_item(I)
+		user.drop_item()
 		I.forceMove(src)
 		return TRUE
 	return ..()

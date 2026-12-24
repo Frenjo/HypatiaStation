@@ -194,8 +194,6 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	if(ismob(loc))
 		var/mob/living/M = loc
 		to_chat(M, SPAN_NOTICE("Your [name] goes out."))
-		M.u_equip(src)	//un-equip it so the overlays can update
-		M.update_inv_wear_mask(0)
 	STOP_PROCESSING(PCobj, src)
 	qdel(src)
 

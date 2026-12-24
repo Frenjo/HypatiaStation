@@ -346,7 +346,7 @@
 		return TRUE
 
 	if(!isrobot(user))
-		user.drop_item(src)
+		user.drop_item(loc)
 		return TRUE
 
 	return ..()
@@ -550,7 +550,7 @@
 
 /obj/structure/rack/attack_by(obj/item/I, mob/user)
 	if(!isrobot(user))
-		user.drop_item(src)
+		user.drop_item(loc)
 		return TRUE
 
 	return ..()

@@ -17,13 +17,6 @@
 	var/static/list/slots = list(SLOT_ID_BACK, SLOT_ID_HEAD, SLOT_ID_R_HAND, SLOT_ID_IN_BACKPACK)
 	return slots
 
-/mob/living/carbon/primitive/u_equip(obj/item/W)
-	if(W == head)
-		head = null
-		update_inv_head(0)
-	else
-		..()
-
 /mob/living/carbon/primitive/swap_hand()
 	return
 
@@ -157,14 +150,8 @@
 				if(istype(target.head, /obj/item/clothing) && !target.head.can_remove)
 					return
 				var/obj/item/W = target.head
-				target.u_equip(W)
-				if (target.client)
-					target.client.screen -= W
-				if (W)
-					W.forceMove(target.loc)
-					W.dropped(target)
-					W.reset_plane_and_layer()
 				W.add_fingerprint(source)
+				target.drop_from_inventory(W)
 			else
 				if(item?.mob_can_equip(target, SLOT_ID_HEAD, TRUE))
 					source.drop_item()
@@ -173,14 +160,8 @@
 		if("mouth")
 			if (target.r_hand)
 				var/obj/item/W = target.r_hand
-				target.u_equip(W)
-				if (target.client)
-					target.client.screen -= W
-				if (W)
-					W.forceMove(target.loc)
-					W.reset_plane_and_layer()
-					W.dropped(target)
 				W.add_fingerprint(source)
+				target.drop_from_inventory(W)
 			else
 				if(item?.mob_can_equip(target, SLOT_ID_R_HAND, TRUE))
 					source.drop_item()
@@ -191,14 +172,8 @@
 		if("back")
 			if (target.back)
 				var/obj/item/W = target.back
-				target.u_equip(W)
-				if (target.client)
-					target.client.screen -= W
-				if (W)
-					W.forceMove(target.loc)
-					W.dropped(target)
-					W.reset_plane_and_layer()
 				W.add_fingerprint(source)
+				target.drop_from_inventory(W)
 			else
 				if(isitem(item) && (item.slot_flags & SLOT_BACK))
 					source.drop_item()
@@ -209,14 +184,8 @@
 		if("handcuff")
 			if (target.handcuffed)
 				var/obj/item/W = target.handcuffed
-				target.u_equip(W)
-				if (target.client)
-					target.client.screen -= W
-				if (W)
-					W.forceMove(target.loc)
-					W.dropped(target)
-					W.reset_plane_and_layer()
 				W.add_fingerprint(source)
+				target.drop_from_inventory(W)
 			else
 				if(istype(item, /obj/item/handcuffs) && target.can_use_slot(SLOT_ID_HANDCUFFED))
 					source.drop_item()

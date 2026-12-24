@@ -23,7 +23,7 @@
 	if(istype(I, /obj/item/target) && isnull(pinned_target)) // get rid of that pinned target first!
 		density = FALSE
 		I.density = TRUE
-		user.drop_item(src)
+		user.drop_item(loc)
 		I.forceMove(loc)
 		I.layer = 3.1
 		pinned_target = I

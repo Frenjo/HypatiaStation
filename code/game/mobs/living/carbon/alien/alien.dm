@@ -42,9 +42,6 @@
 	. = ..()
 	client.show_all_host_icons()
 
-/mob/living/carbon/alien/u_equip(obj/item/W)
-	return
-
 //This is fine, works the same as a human
 /mob/living/carbon/alien/Bump(atom/movable/AM, yes)
 	spawn(0)

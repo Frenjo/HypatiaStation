@@ -108,10 +108,8 @@ if(isnotnull(VAR)) \
 	EQUIP_OUTFIT_ITEM(r_pocket, SLOT_ID_R_POCKET)
 
 	// Then the hands.
-	if(isnotnull(l_hand))
-		user.put_in_l_hand(new l_hand(user))
-	if(isnotnull(r_hand))
-		user.put_in_r_hand(new r_hand(user))
+	EQUIP_OUTFIT_ITEM(l_hand, SLOT_ID_L_HAND)
+	EQUIP_OUTFIT_ITEM(r_hand, SLOT_ID_R_HAND)
 
 	// Then the ID card and PDA, if any.
 	if(isnotnull(id_slot))

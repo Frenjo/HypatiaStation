@@ -162,7 +162,9 @@
 			//canremove==0 means that object may not be removed. You can still wear it. This only applies to clothing. /N
 			if(!C.can_remove)
 				return
-		user.u_equip(src)
+		user.drop_from_inventory(src)
+		if(GC_DESTROYED(src)) // Some things delete themselves when they're dropped.
+			return
 	else
 		if(isliving(loc))
 			return
@@ -185,7 +187,9 @@
 			var/obj/item/clothing/C = src
 			if(!C.can_remove)
 				return
-		user.u_equip(src)
+		user.drop_from_inventory(src)
+		if(GC_DESTROYED(src)) // Some things delete themselves when they're dropped.
+			return
 	else
 		if(isliving(src.loc))
 			return

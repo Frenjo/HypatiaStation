@@ -47,6 +47,9 @@
 	if(isnotnull(user.get_inactive_hand()))
 		to_chat(user, SPAN_WARNING("You need your other hand to be empty."))
 		return
+	if(!user.has_limbs_for_slot(user.hand ? SLOT_ID_R_HAND : SLOT_ID_L_HAND))
+		to_chat(user, SPAN_WARNING("You need both of your hands to do that."))
+		return
 	wield(user)
 	to_chat(user, SPAN_WARNING("You grab the [initial(parent.name)] with both hands."))
 	if(wield_sound)

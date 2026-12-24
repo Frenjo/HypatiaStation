@@ -1346,8 +1346,8 @@
 	return istype(item) && item.owner == src
 
 // Our organs can only be taken out of us by surgery.
-/mob/living/carbon/human/drop_from_inventory(obj/item/W)
-	return is_own_organ(W) ? FALSE : ..()
+/mob/living/carbon/human/drop_from_inventory(obj/item/item, atom/destination = null)
+	return is_own_organ(item) ? FALSE : ..()
 
 /mob/living/carbon/human/get_contents()
 	return ..() - internal_organs - organs

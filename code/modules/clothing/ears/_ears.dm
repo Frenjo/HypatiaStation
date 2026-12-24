@@ -20,27 +20,16 @@
 	if(H.l_ear != src && H.r_ear != src)
 		return ..()
 
-	if(!can_remove)
+	// If this is only the stand-in for the other ear then the real thing gets taken off instead.
+	var/obj/item/clothing/ears/worn = src
+	if(istype(src, /obj/item/clothing/ears/offear))
+		worn = H.l_ear == src ? H.r_ear : H.l_ear
+	if(!worn.can_remove)
 		return
 
-	var/obj/item/clothing/ears/O
-	if(slot_flags & SLOT_TWOEARS)
-		O = (H.l_ear == src ? H.r_ear : H.l_ear)
-		user.u_equip(O)
-		if(!istype(src, /obj/item/clothing/ears/offear))
-			qdel(O)
-			O = src
-	else
-		O = src
-
-	user.u_equip(src)
-
-	if(isnotnull(O))
-		user.put_in_hands(O)
-		O.add_fingerprint(user)
-
-	if(istype(src, /obj/item/clothing/ears/offear))
-		qdel(src)
+	user.drop_from_inventory(worn)
+	user.put_in_hands(worn)
+	worn.add_fingerprint(user)
 
 /obj/item/clothing/ears/offear
 	name = "other ear"
@@ -49,6 +38,8 @@
 	icon_state = "block"
 	slot_flags = SLOT_EARS | SLOT_TWOEARS
 
+	var/destroying = FALSE
+
 /obj/item/clothing/ears/offear/New(obj/O)
 	. = ..()
 	name = O.name
@@ -56,6 +47,15 @@
 	icon = O.icon
 	icon_state = O.icon_state
 	dir = O.dir
+
+/obj/item/clothing/ears/offear/Destroy()
+	destroying = TRUE // Stops us calling qdel(src) on dropped().
+	return ..()
+
+// This doesn't exist without the thing that it's standing in for.
+/obj/item/clothing/ears/offear/dropped(mob/user)
+	if(!destroying)
+		qdel(src)
 
 /obj/item/clothing/ears/earmuffs
 	name = "earmuffs"

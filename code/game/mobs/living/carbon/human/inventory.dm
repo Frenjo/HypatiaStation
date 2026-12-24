@@ -86,118 +86,6 @@
 	for(var/obj/item/thing in list(r_pocket, l_pocket, id_store, belt))
 		drop_from_inventory(thing)
 
-/mob/living/carbon/human/u_equip(obj/item/W)
-	if(!W)
-		return FALSE
-
-	var/success
-
-	if(W == wear_suit)
-		if(suit_store)
-			drop_from_inventory(suit_store)
-		if(W)
-			success = 1
-		wear_suit = null
-		if(HAS_INV_FLAGS(W, INV_FLAG_HIDE_SHOES))
-			update_inv_shoes(0)
-		update_inv_wear_suit()
-	else if(W == wear_uniform)
-		wear_uniform = null
-		if(!has_uniform_slots())
-			drop_uniform_slots()
-		success = 1
-		update_inv_wear_uniform()
-	else if(W == gloves)
-		gloves = null
-		success = 1
-		update_inv_gloves()
-	else if(W == glasses)
-		glasses = null
-		success = 1
-		update_inv_glasses()
-	else if(W == head)
-		head = null
-		if(HAS_INV_FLAGS(W, INV_FLAG_BLOCK_HAIR) || HAS_INV_FLAGS(W, INV_FLAG_BLOCK_HEAD_HAIR) || HAS_INV_FLAGS(W, INV_FLAG_HIDE_MASK))
-			update_hair()	//rebuild hair
-			update_inv_ears()
-			update_inv_wear_mask()
-		success = 1
-		update_inv_head()
-	else if (W == l_ear)
-		l_ear = null
-		success = 1
-		update_inv_ears()
-	else if (W == r_ear)
-		r_ear = null
-		success = 1
-		update_inv_ears()
-	else if (W == shoes)
-		shoes = null
-		success = 1
-		update_inv_shoes()
-	else if (W == belt)
-		belt = null
-		success = 1
-		update_inv_belt()
-	else if (W == wear_mask)
-		wear_mask = null
-		success = 1
-		if(HAS_INV_FLAGS(W, INV_FLAG_BLOCK_HAIR) || HAS_INV_FLAGS(W, INV_FLAG_BLOCK_HEAD_HAIR))
-			update_hair()	//rebuild hair
-			update_inv_ears()
-		if(internal)
-			internal = null
-			update_internals_icon()
-		update_inv_wear_mask()
-	else if(W == id_store)
-		id_store = null
-		success = 1
-		update_inv_id_store()
-	else if (W == r_pocket)
-		r_pocket = null
-		success = 1
-		update_inv_pockets()
-	else if (W == l_pocket)
-		l_pocket = null
-		success = 1
-		update_inv_pockets()
-	else if (W == suit_store)
-		suit_store = null
-		success = 1
-		update_inv_suit_store()
-	else if (W == back)
-		back = null
-		success = 1
-		update_inv_back()
-	else if (W == handcuffed)
-		handcuffed = null
-		success = 1
-		update_inv_handcuffed()
-	else if (W == legcuffed)
-		legcuffed = null
-		success = 1
-		update_inv_legcuffed()
-	else if (W == r_hand)
-		r_hand = null
-		success = 1
-		update_inv_r_hand()
-	else if (W == l_hand)
-		l_hand = null
-		success = 1
-		update_inv_l_hand()
-	else
-		return FALSE
-
-	if(success)
-		if(W)
-			if(client)
-				client.screen -= W
-			W.forceMove(loc)
-			W.dropped(src)
-			//if(W)
-				//W.reset_plane_and_layer()
-	return TRUE
-
 /obj/effect/equip_e
 	name = "equip e"
 	var/mob/source = null
@@ -585,25 +473,16 @@ It can still be worn/put on as normal.
 	if(slot_to_process)
 		if(strip_item) //Stripping an item from the mob
 			var/obj/item/W = strip_item
-			target.u_equip(W)
-			if (target.client)
-				target.client.screen -= W
-			if (W)
-				W.forceMove(target.loc)
-				W.reset_plane_and_layer()
-				W.dropped(target)
 			W.add_fingerprint(source)
+			target.drop_from_inventory(W)
 			if(slot_to_process == SLOT_ID_L_POCKET) //pockets! Needs to process the other one too. Snowflake code, wooo! It's not like anyone will rewrite this anytime soon. If I'm wrong then... CONGRATULATIONS! ;)
 				if(target.r_pocket)
-					target.u_equip(target.r_pocket) //At this stage l_pocket is already processed by the code above, we only need to process r_pocket.
+					target.drop_from_inventory(target.r_pocket) //At this stage l_pocket is already processed by the code above, we only need to process r_pocket.
 		else
 			if(item && target.has_limbs_for_slot(slot_to_process)) //Placing an item on the mob
 				if(item.mob_can_equip(target, slot_to_process, FALSE))
-					source.u_equip(item)
+					source.drop_from_inventory(item)
 					target.equip_to_slot_if_possible(item, slot_to_process, 0, 1, 1)
-					item.dropped(source)
-					source.update_icons()
-					target.update_icons()
 
 	if(source && target)
 		if(source.machine == target)

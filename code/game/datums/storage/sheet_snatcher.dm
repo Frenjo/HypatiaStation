@@ -53,15 +53,10 @@
 			break
 
 	if(!inserted || !S.amount)
-		usr.u_equip(S)
-		usr.update_icons()	//update our overlays
-		if (usr.client && usr.s_active != src)
-			usr.client.screen -= S
-		S.dropped(usr)
 		if(!S.amount)
 			qdel(S)
 		else
-			S.forceMove(holder)
+			usr.drop_from_inventory(S, holder)
 
 	refresh_ui(usr)
 	holder.update_icon()

@@ -293,7 +293,7 @@
 		if(isnotnull(cell))
 			cell.updateicon()
 			cell.add_fingerprint(user)
-			user.put_in_active_hand(cell)
+			user.put_in_hands(cell)
 			to_chat(user, "You remove \the [cell].")
 			cell = null
 			cell_component.wrapped = null
@@ -303,4 +303,4 @@
 			cell_component.installed = ROBOT_COMPONENT_UNINSTALLED
 			var/obj/item/broken_device = cell_component.wrapped
 			to_chat(user, "You remove \the [broken_device].")
-			user.put_in_active_hand(broken_device)
+			user.put_in_hands(broken_device)

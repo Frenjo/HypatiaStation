@@ -30,6 +30,19 @@
 	var/decl/inventory_slot/inventory_slot = GET_DECL_INSTANCE(slot)
 	return inventory_slot.get_item(src)
 
+// Returns which of our slots an item is in, or null if it isn't in any of them.
+/mob/proc/get_slot_by_item(obj/item/item)
+	// Anything can end up holding something, even if it doesn't list its hands as slots.
+	if(item == l_hand)
+		return SLOT_ID_L_HAND
+	if(item == r_hand)
+		return SLOT_ID_R_HAND
+	for(var/slot in get_inventory_slots())
+		var/decl/inventory_slot/inventory_slot = GET_DECL_INSTANCE(slot)
+		if(inventory_slot.get_item(src) == item)
+			return slot
+	return null
+
 // Returns TRUE if we're the right shape to use an inventory slot, whether or not there's already something in it.
 /mob/proc/can_use_slot(slot)
 	return (slot in get_inventory_slots())
@@ -45,7 +58,7 @@
 		return FALSE
 	if(!istype(W))
 		return FALSE
-	if(isnotnull(l_hand))
+	if(isnotnull(l_hand) || !has_limbs_for_slot(SLOT_ID_L_HAND))
 		return FALSE
 
 	l_hand = W
@@ -64,7 +77,7 @@
 		return FALSE
 	if(!istype(W))
 		return FALSE
-	if(isnotnull(r_hand))
+	if(isnotnull(r_hand) || !has_limbs_for_slot(SLOT_ID_R_HAND))
 		return FALSE
 
 	r_hand = W
@@ -104,7 +117,7 @@
 	else
 		W.forceMove(GET_TURF(src))
 		W.reset_plane_and_layer()
-		W.dropped()
+		W.dropped(src)
 		return FALSE
 
 /mob/proc/drop_item_v()		//this is dumb.
@@ -112,94 +125,42 @@
 		return drop_item()
 	return FALSE
 
-/mob/proc/drop_from_inventory(obj/item/W)
-	if(isnotnull(W))
-		client?.screen -= W
-		var/already_dropped = u_equip(W) // Humans drop the item as a part of this.
-		if(!(W && W.loc))
-			return TRUE // self destroying objects (tk, grabs)
-		W.reset_plane_and_layer()
-		W.forceMove(loc)
+// Takes an item off us or out of our hands, then puts it in the destination or wherever we are if there isn't one.
+// This is the only thing that should be used to take items away from a mob.
+// Returns TRUE if it was taken off us. If it wasn't on us to begin with then it only gets moved to the destination.
+/mob/proc/drop_from_inventory(obj/item/item, atom/destination = null)
+	if(isnull(item))
+		return FALSE
 
-		var/turf/T = GET_TURF(src)
-		if(isturf(T))
-			T.Entered(W)
+	client?.screen.Remove(item)
+	var/slot = get_slot_by_item(item)
+	if(isnull(slot) && item.loc != src)
+		if(isnotnull(destination) && !GC_DESTROYED(item))
+			item.reset_plane_and_layer()
+			item.forceMove(destination)
+		return FALSE
 
-		if(!already_dropped)
-			W.dropped(src)
-		update_icons()
-		return TRUE
-	return FALSE
+	if(isnotnull(slot))
+		var/decl/inventory_slot/inventory_slot = GET_DECL_INSTANCE(slot)
+		inventory_slot.empty(item, src, FALSE)
+	if(!GC_DESTROYED(item))
+		item.reset_plane_and_layer()
+		item.forceMove(destination || loc)
+		item.dropped(src) // Some things delete themselves when this is called, such as grabs.
+	update_icons()
+	return TRUE
 
 // Drops the item in our left hand.
-/mob/proc/drop_l_hand(atom/target)
-	if(isnull(l_hand))
-		return FALSE
-
-	client?.screen.Remove(l_hand)
-	l_hand.reset_plane_and_layer()
-
-	l_hand.forceMove(isnotnull(target) ? target.loc : loc)
-
-	var/turf/T = GET_TURF(target)
-	T?.Entered(l_hand)
-
-	l_hand.dropped(src)
-	l_hand = null
-	update_inv_l_hand()
-	return TRUE
+/mob/proc/drop_l_hand(atom/destination = null)
+	return drop_from_inventory(l_hand, destination)
 
 // Drops the item in our right hand.
-/mob/proc/drop_r_hand(atom/target)
-	if(isnull(r_hand))
-		return FALSE
-
-	client?.screen.Remove(r_hand)
-	r_hand.reset_plane_and_layer()
-
-	r_hand.forceMove(isnotnull(target) ? target.loc : loc)
-
-	var/turf/T = GET_TURF(target)
-	T?.Entered(r_hand)
-
-	r_hand.dropped(src)
-	r_hand = null
-	update_inv_r_hand()
-	return TRUE
+/mob/proc/drop_r_hand(atom/destination = null)
+	return drop_from_inventory(r_hand, destination)
 
 // Drops the item in our active hand.
-/mob/proc/drop_item(atom/target)
-	return hand ? drop_l_hand(target) : drop_r_hand(target)
-
-//TODO: phase out this proc
-/mob/proc/before_take_item(obj/item/W)	//TODO: what is this?
-	W.forceMove(null)
-	W.reset_plane_and_layer()
-	u_equip(W)
-	update_icons()
-
-/mob/proc/u_equip(obj/W)
-	if(W == r_hand)
-		r_hand = null
-		update_inv_r_hand(0)
-	else if(W == l_hand)
-		l_hand = null
-		update_inv_l_hand(0)
-	else if(W == back)
-		back = null
-		update_inv_back(0)
-	else if(W == wear_mask)
-		wear_mask = null
-		update_inv_wear_mask(0)
-
-// Attempts to remove an object on a mob.
-// Will not move it to another area or such, just removes from the mob.
-/mob/proc/remove_from_mob(obj/O)
-	u_equip(O)
-	client?.screen -= O
-	O.reset_plane_and_layer()
-	O.screen_loc = null
-	return TRUE
+/mob/proc/drop_item(atom/destination = null)
+	return hand ? drop_l_hand(destination) : drop_r_hand(destination)
 
 // Returns a list of everything that we're wearing or holding.
 // This leaves out anything that's only being carried, such as in our pockets, unless include_carried is TRUE.

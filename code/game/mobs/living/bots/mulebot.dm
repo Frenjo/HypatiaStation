@@ -266,7 +266,7 @@
 			if("cellremove")
 				if(open && cell && !user.get_active_hand())
 					cell.updateicon()
-					user.put_in_active_hand(cell)
+					user.put_in_hands(cell)
 					cell.add_fingerprint(usr)
 					cell = null
 

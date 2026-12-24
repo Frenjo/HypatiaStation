@@ -34,9 +34,7 @@
 				if(istype(W, /obj/item/implant))	//TODO: Carn. give implants a dropped() or something
 					qdel(W)
 					continue
-				W.reset_plane_and_layer()
-				W.forceMove(M.loc)
-				W.dropped(M)
+				M.drop_from_inventory(W)
 
 		var/mob/living/new_mob
 
