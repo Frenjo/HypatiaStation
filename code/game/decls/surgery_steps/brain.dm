@@ -113,23 +113,12 @@
 	target.attack_log += "\[[time_stamp()]\]<font color='orange'> Debrained by [user.name] ([user.ckey]) with [tool.name] (INTENT: [uppertext(user.a_intent)])</font>"
 	msg_admin_attack("[user.name] ([user.ckey]) debrained [target.name] ([target.ckey]) with [tool.name] (INTENT: [uppertext(user.a_intent)]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)")
 
-	var/mob/living/carbon/human/H
-	if(ishuman(target))
-		H = target
+	var/obj/item/organ/internal/brain/sponge = target.take_brain(target.loc)
+	sponge?.finish_removal(target)
 
-	if(isnotnull(H?.species) && HAS_SPECIES_FLAGS(H.species, SPECIES_FLAG_IS_SYNTHETIC))
-		var/obj/item/mmi/digital/positronic/P = new(target.loc)
-		P.transfer_identity(target)
-	else
-		var/brain_type = target.get_brain_item_type()
-		var/obj/item/brain/B = new brain_type(target.loc)
-		B.transfer_identity(target)
-
-	var/datum/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]
-	sponge?.remove()
-
-	target.brain_op_stage = 4.0
-	target.death()//You want them to die after the brain was transferred, so not to trigger client death() twice.
+	// Synthetic bodies keep running without a brain, the same as when they've lost their head.
+	if(!HAS_SPECIES_FLAGS(target.species, SPECIES_FLAG_IS_SYNTHETIC))
+		target.death()//You want them to die after the brain was transferred, so not to trigger client death() twice.
 
 /decl/surgery_step/brain/saw_spine/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	user.visible_message(
@@ -141,6 +130,59 @@
 		var/mob/living/carbon/human/H = user
 		H.bloody_body(target)
 		H.bloody_hands(target, 0)
+
+
+// This puts a synthetic brain back into a synthetic body, see /obj/item/organ/internal/brain/attack() for ordinary ones.
+/decl/surgery_step/brain/insert_digital
+	allowed_tools = list(/obj/item/mmi/digital = 100)
+	blood_level = 0
+
+	min_duration = 80
+	max_duration = 100
+
+/decl/surgery_step/brain/insert_digital/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(!..() || target.brain_op_stage != 4 || !target.species.has_digital_brain())
+		return FALSE
+	return target.has_organ("head") && !target.has_brain()
+
+/decl/surgery_step/brain/insert_digital/prepare(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/obj/item/mmi/digital/digital_brain = tool
+	if(isnull(digital_brain.brainmob.mind))
+		to_chat(user, SPAN_WARNING("\The [digital_brain] is completely inactive, so it wouldn't do anything."))
+		return FALSE
+	if(target.stat == DEAD)
+		to_chat(user, SPAN_WARNING("[target]'s body has shut down for good, so \the [digital_brain] wouldn't do anything."))
+		return FALSE
+	return TRUE
+
+/decl/surgery_step/brain/insert_digital/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	user.visible_message(
+		SPAN_INFO("[user] starts connecting \the [tool] inside of [target]'s head."),
+		SPAN_INFO("You start connecting \the [tool] inside of [target]'s head.")
+	)
+	..()
+
+/decl/surgery_step/brain/insert_digital/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(target.has_brain()) // Somebody else got there first.
+		return
+	user.visible_message(
+		SPAN_INFO_B("[user] connects \the [tool] inside of [target]'s head."),
+		SPAN_INFO_B("You connect \the [tool] inside of [target]'s head.")
+	)
+
+	var/obj/item/mmi/digital/digital_brain = tool
+	user.drop_from_inventory(digital_brain)
+	digital_brain.insert_into(target)
+
+	user.attack_log += "\[[time_stamp()]\]<font color='red'> Put a brain into [target.name] ([target.ckey]) (INTENT: [uppertext(user.a_intent)])</font>"
+	target.attack_log += "\[[time_stamp()]\]<font color='orange'> Had a brain put in by [user.name] ([user.ckey]) (INTENT: [uppertext(user.a_intent)])</font>"
+
+/decl/surgery_step/brain/insert_digital/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	user.visible_message(
+		SPAN_WARNING("[user]'s hand slips, bashing the inside of [target]'s head with \the [tool]!"),
+		SPAN_WARNING("Your hand slips, bashing the inside of [target]'s head with \the [tool]!")
+	)
+	target.apply_damage(10, BRUTE, "head")
 
 
 //////////////////////////////////////////////////////////////////
@@ -205,7 +247,7 @@
 		SPAN_INFO_B("[user] mends hematoma in [target]'s brain with \the [tool]."),
 		SPAN_INFO_B("You mend hematoma in [target]'s brain with \the [tool].")
 	)
-	var/datum/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]
+	var/obj/item/organ/internal/brain/sponge = target.internal_organs_by_name["brain"]
 	if(sponge)
 		sponge.damage = 0
 

@@ -10,7 +10,7 @@
 
 	var/implanted = null
 	var/mob/imp_in = null
-	var/datum/organ/external/part = null
+	var/obj/item/organ/external/part = null
 
 	var/allow_reagents = 0
 	var/malfunction = 0

@@ -56,6 +56,20 @@
 		/datum/design/medical/scalpel_manager
 	)
 
+/decl/tech_node/mechanical_organs
+	name = "Mechanical Organs"
+	desc = "Spare organs that nobody had to donate."
+	category = /decl/tech_category/medical
+	icon_type = /datum/design/robofab/organ/eyes::build_path
+	parents = list(/decl/tech_node/laser_scalpels)
+	designs = list(
+		/datum/design/robofab/organ/heart,
+		/datum/design/robofab/organ/lungs,
+		/datum/design/robofab/organ/liver,
+		/datum/design/robofab/organ/kidneys,
+		/datum/design/robofab/organ/eyes
+	)
+
 /decl/tech_node/implants
 	name = "Implants"
 	desc = "Implants for crew safety and loyalty."

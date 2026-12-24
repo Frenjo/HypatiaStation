@@ -39,7 +39,7 @@
 "aO" = (/turf/closed/wall/shuttle{icon_state = "swall3"; tag = "icon-swall3"},/area/away_mission/BMPship1)
 "aP" = (/obj/effect/decal/floor/industrial/warning/border{dir = 9},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
 "aQ" = (/obj/structure/closet/crate/freezer,/obj/item/reagent_holder/food/snacks/appendix,/obj/item/reagent_holder/food/snacks/meat/slab,/obj/item/reagent_holder/food/snacks/meat/slab,/obj/effect/decal/floor/industrial/warning/border{dir = 1},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
-"aR" = (/obj/structure/closet/crate/freezer,/obj/item/brain,/obj/item/reagent_holder/food/snacks/appendix,/obj/item/reagent_holder/food/snacks/meat/slab,/obj/effect/decal/floor/industrial/warning/border{dir = 1},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
+"aR" = (/obj/structure/closet/crate/freezer,/obj/item/organ/internal/brain,/obj/item/reagent_holder/food/snacks/appendix,/obj/item/reagent_holder/food/snacks/meat/slab,/obj/effect/decal/floor/industrial/warning/border{dir = 1},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
 "aS" = (/obj/structure/table,/obj/item/package_wrap,/obj/effect/decal/floor/industrial/warning/border{dir = 1},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
 "aT" = (/obj/structure/table,/obj/item/box,/obj/machinery/light/small{dir = 1},/obj/effect/decal/floor/industrial/warning/border{dir = 1},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
 "aU" = (/obj/effect/decal/floor/industrial/warning/border{dir = 1},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)

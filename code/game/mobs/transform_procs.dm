@@ -168,7 +168,7 @@
 // Our limbs keep track of what's stuck in them separately.
 /mob/living/carbon/human/drop_outside_items()
 	..()
-	for_no_type_check(var/datum/organ/external/limb, organs)
+	for_no_type_check(var/obj/item/organ/external/limb, organs)
 		for(var/obj/item/item in limb.implants)
 			if(item.loc != src)
 				limb.implants.Remove(item)
@@ -180,8 +180,8 @@
 
 // This is shared evenly between our limbs, as putting too much on any one of them would break it.
 /mob/living/carbon/human/take_transformation_damage(brute, burn)
-	var/list/datum/organ/external/limbs = get_damageable_organs()
-	for_no_type_check(var/datum/organ/external/limb, limbs)
+	var/list/obj/item/organ/external/limbs = get_damageable_organs()
+	for_no_type_check(var/obj/item/organ/external/limb, limbs)
 		limb.take_damage(brute / length(limbs), burn / length(limbs))
 	updatehealth()
 	BITSET(hud_updateflag, HEALTH_HUD)
@@ -223,14 +223,6 @@
 
 /mob/dead/new_player/AIize()
 	spawning = TRUE
-	return ..()
-
-/mob/living/carbon/human/AIize()
-	if(monkeyizing)
-		return
-	for(var/t in organs)
-		qdel(t)
-
 	return ..()
 
 /mob/living/carbon/AIize()
@@ -307,13 +299,12 @@
 	canmove = FALSE
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
-	for(var/t in organs)
-		qdel(t)
 
 	var/mob/living/silicon/robot/O = new /mob/living/silicon/robot(loc)
 	var/mmi_type = O.mmi_types_by_title[mind?.job_alt_title ? mind.job_alt_title : mind?.assigned_job?.title]
 	if(isnull(mmi_type)) // Anybody who didn't start as a cyborg keeps the kind of brain that they already have.
-		mmi_type = HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC) ? /obj/item/mmi/digital/positronic : /obj/item/mmi
+		var/obj/item/organ/internal/brain/brain = internal_organs_by_name["brain"]
+		mmi_type = brain?.digital_type || /obj/item/mmi
 
 	O.gender = gender
 	O.invisibility = 0
@@ -350,8 +341,6 @@
 	canmove = FALSE
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
-	for(var/t in organs)
-		qdel(t)
 
 	var/caste_type = pick(/decl/species/xenos/hunter, /decl/species/xenos/sentinel, /decl/species/xenos/drone)
 	var/mob/living/carbon/human/new_xeno = create_new_xenomorph(caste_type, loc)
@@ -373,8 +362,6 @@
 	canmove = FALSE
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
-	for(var/t in organs)
-		qdel(t)
 
 	var/mob/living/simple/slime/new_slime
 	if(reproduce)
@@ -408,8 +395,6 @@
 	canmove = FALSE
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
-	for(var/t in organs)	//this really should not be necessary
-		qdel(t)
 
 	var/mob/living/simple/corgi/new_corgi = new /mob/living/simple/corgi(loc)
 	new_corgi.a_intent = INTENT_HARM
@@ -438,8 +423,6 @@
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
 
-	for(var/t in organs)
-		qdel(t)
 
 	var/mob/new_mob = new mobpath(src.loc)
 

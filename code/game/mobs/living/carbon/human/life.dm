@@ -105,6 +105,9 @@
 
 	handle_stasis_bag()
 
+	if(stat == DEAD)
+		handle_organ_decay()
+
 	if(life_tick > 5 && timeofdeath && (timeofdeath < 5 || world.time - timeofdeath > 6000))	//We are long dead, or we're junk mobs spawned like the clowns on the clown shuttle
 		return											//We go ahead and process them 5 times for HUD images and other stuff though.
 
@@ -200,7 +203,7 @@
 					updatehealth()
 
 			if(damage && length(organs))
-				var/datum/organ/external/O = pick(organs)
+				var/obj/item/organ/external/O = pick(organs)
 				if(istype(O))
 					O.add_autopsy_data("Radiation Poisoning", damage)
 
@@ -436,8 +439,8 @@
 	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_crit))
 		losebreath++
 
-	if(losebreath > 0) //Suffocating so do not take a breath
-		losebreath--
+	if(losebreath > 0 || lacks_organ("lungs")) //Suffocating so do not take a breath
+		losebreath = max(losebreath - 1, 0)
 		if(prob(10)) //Gasp per 10 ticks? Sounds about right.
 			spawn()
 				emote("gasp")
@@ -1057,7 +1060,10 @@
 			handle_organs()	//Optimized.
 			handle_blood()
 
-		if(health <= CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || (species.has_organ["brain"] && !has_brain()))
+		// Synthetics can go without a brain, as their body keeps running until their head is put back on.
+		var/needs_brain = species.has_organ["brain"] && !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC)
+		// Running out of blood, or having no heart to pump it, could have already killed us.
+		if(stat == DEAD || health <= CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || (needs_brain && !has_brain()))
 			death()
 			blinded = 1
 			silent = 0

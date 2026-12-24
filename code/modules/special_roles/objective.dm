@@ -459,7 +459,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 			return FALSE
 
 		var/mob/living/carbon/human/H = target.current
-		for(var/datum/organ/external/E in H.organs)
+		for(var/obj/item/organ/external/E in H.organs)
 			if(E.status & ORGAN_BROKEN)
 				already_completed = 1
 				return TRUE
@@ -467,7 +467,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 				already_completed = 1
 				return TRUE
 
-		var/datum/organ/external/head/head = H.get_organ("head")
+		var/obj/item/organ/external/head/head = H.get_organ("head")
 		if(head.disfigured)
 			return TRUE
 	return FALSE

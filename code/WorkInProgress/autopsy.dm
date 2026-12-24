@@ -37,7 +37,7 @@
 	W.time_inflicted = time_inflicted
 	return W
 
-/obj/item/autopsy_scanner/proc/add_data(datum/organ/external/O)
+/obj/item/autopsy_scanner/proc/add_data(obj/item/organ/external/O)
 	if(!O.autopsy_data.len && !O.trace_chemicals.len)
 		return
 
@@ -58,14 +58,14 @@
 			D.weapon = W.weapon
 			wdata[V] = D
 
-		if(!D.organs_scanned[O.name])
+		if(!D.organs_scanned[O.organ_tag])
 			if(D.organ_names == "")
 				D.organ_names = O.display_name
 			else
 				D.organ_names += ", [O.display_name]"
 
-		qdel(D.organs_scanned[O.name])
-		D.organs_scanned[O.name] = W.copy()
+		qdel(D.organs_scanned[O.organ_tag])
+		D.organs_scanned[O.organ_tag] = W.copy()
 
 	for(var/V in O.trace_chemicals)
 		if(O.trace_chemicals[V] > 0 && !chemtraces.Find(V))
@@ -182,7 +182,7 @@
 
 	src.timeofdeath = M.timeofdeath
 
-	var/datum/organ/external/S = M.get_organ(user.get_target_zone())
+	var/obj/item/organ/external/S = M.get_organ(user.get_target_zone())
 	if(!S)
 		to_chat(usr, SPAN_WARNING("You can't scan this body part."))
 		return

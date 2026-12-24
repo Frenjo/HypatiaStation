@@ -345,10 +345,10 @@ using /datum/datacore/proc/manifest_inject(), or manifest_insert()
 	temp = new /icon(icobase, "head_[g]")
 	preview_icon.Blend(temp, ICON_OVERLAY)
 
-	for(var/datum/organ/external/E in H.organs)
+	for(var/obj/item/organ/external/E in H.organs)
 		if(E.status & ORGAN_CUT_AWAY || E.status & ORGAN_DESTROYED)
 			continue
-		temp = new /icon(icobase, "[E.name]")
+		temp = new /icon(icobase, E.organ_tag)
 		if(E.status & ORGAN_ROBOT)
 			temp.MapColors(rgb(77, 77, 77), rgb(150, 150, 150), rgb(28, 28, 28), rgb(0, 0, 0))
 		preview_icon.Blend(temp, ICON_OVERLAY)

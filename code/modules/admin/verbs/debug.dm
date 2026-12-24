@@ -549,7 +549,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		return
 
 	for(var/obj/item/I in target)
-		if(istype(I, /obj/item/implant))
+		if(istype(I, /obj/item/implant) || target.is_own_organ(I))
 			continue
 		qdel(I)
 

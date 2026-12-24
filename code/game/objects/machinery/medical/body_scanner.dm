@@ -264,7 +264,7 @@
 					dat += "<th>Other Wounds</th>"
 					dat += "</tr>"
 
-					for(var/datum/organ/external/e in occupant.organs)
+					for(var/obj/item/organ/external/e in occupant.organs)
 						dat += "<tr>"
 						var/AN = ""
 						var/open = ""
@@ -279,7 +279,7 @@
 							if(W.internal)
 								internal_bleeding = "<br>Internal bleeding"
 								break
-						if(istype(e, /datum/organ/external/chest) && occupant.is_lung_ruptured())
+						if(istype(e, /obj/item/organ/external/chest) && occupant.is_lung_ruptured())
 							lung_ruptured = "Lung ruptured:"
 						if(e.status & ORGAN_SPLINTED)
 							splint = "Splinted:"
@@ -314,12 +314,14 @@
 						else
 							dat += "<td>[e.display_name]</td><td>-</td><td>-</td><td>Not Found</td>"
 						dat += "</tr>"
-					for(var/datum/organ/internal/i in occupant.internal_organs)
+					for(var/obj/item/organ/internal/i in occupant.internal_organs)
 						var/mech = ""
 						if(i.robotic == 1)
 							mech = "Assisted:"
 						if(i.robotic == 2)
 							mech = "Mechanical:"
+						if(i.cut_away)
+							mech += "Detached:"
 
 						var/infection = "None"
 						switch(i.germ_level)
@@ -331,6 +333,9 @@
 						dat += "<tr>"
 						dat += "<td>[i.name]</td><td>N/A</td><td>[i.damage]</td><td>[infection]:[mech]</td><td></td>"
 						dat += "</tr>"
+					for(var/organ_tag in occupant.species.has_organ)
+						if(isnull(occupant.internal_organs_by_name[organ_tag]))
+							dat += "<tr><td>[organ_tag]</td><td>-</td><td>-</td><td>Not Found</td><td></td></tr>"
 					dat += "</table>"
 					if(occupant.has_trait(/decl/trait/blind))
 						dat += "<font color='red'>Cataracts detected.</font><BR>"

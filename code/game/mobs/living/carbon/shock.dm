@@ -42,7 +42,7 @@
 // Broken or ripped off limbs add quite a bit of pain.
 /mob/living/carbon/human/get_limb_pain()
 	. = 0
-	for(var/datum/organ/external/limb in organs)
+	for(var/obj/item/organ/external/limb in organs)
 		if((limb.status & ORGAN_DESTROYED) && !limb.amputated)
 			. += 60
 		else if((limb.status & ORGAN_BROKEN) || limb.open)

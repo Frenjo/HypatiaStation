@@ -315,7 +315,7 @@ default behaviour is:
 	var/t = shooter.get_target_zone()
 	if((t in list("eyes", "mouth")))
 		t = "head"
-	var/datum/organ/external/def_zone = ran_zone(t)
+	var/obj/item/organ/external/def_zone = ran_zone(t)
 	return def_zone
 
 
@@ -912,6 +912,8 @@ default behaviour is:
 // Returns the reason why what we've got on us stops us from fitting into a vent, or null if it doesn't.
 /mob/living/proc/get_vent_item_problem()
 	for(var/obj/item/carried_item in contents)
+		if(is_own_organ(carried_item))
+			continue
 		if(!istype(carried_item, /obj/item/implant) && !istype(carried_item, /obj/item/clothing/mask/facehugger)) // If it's not an implant or a facehugger.
 			return "You can't be carrying items or have items equipped when vent crawling!"
 	return null

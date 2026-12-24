@@ -1,49 +1,62 @@
-/obj/item/brain
+/*
+ * Brains
+ *
+ * These are ordinary organs while they're inside of somebody, whose mind stays in their body as usual.
+ * Once one is taken out, transfer_identity() moves the mind into a brain mob that's kept inside of it.
+ */
+/obj/item/organ/internal/brain
 	name = "brain"
+	organ_tag = "brain"
 	desc = "A piece of juicy meat found in a persons head."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "brain2"
-	force = 1.0
-	w_class = WEIGHT_CLASS_TINY
-	throwforce = 1.0
-	throw_speed = 3
-	throw_range = 5
+	force = 1
 	origin_tech = alist(/decl/tech/biotech = 3)
-	attack_verb = list("attacked", "slapped", "whacked")
+	parent_organ = "head"
+	decays = FALSE // Otherwise cloning and man-machine interfaces would turn into a race.
 
-	var/mob/living/brain/brainmob = null
+	var/mob/living/brain/brainmob = null // Whoever we belonged to, or null if we're still inside of them.
+	var/digital_type = null // The typepath of the synthetic brain that this becomes when it's taken out, or null if it's an ordinary one.
 
-/obj/item/brain/initialise()
-	. = ..()
-	//Shifting the brain "mob" over to the brain object so it's easier to keep track of. --NEO
-	//WASSSSSUUUPPPP /N
-	brainmob?.client?.screen.len = null //clear the hud
-
-/obj/item/brain/Destroy()
+/obj/item/organ/internal/brain/Destroy()
 	QDEL_NULL(brainmob)
 	return ..()
 
-/obj/item/brain/proc/transfer_identity(var/mob/living/carbon/H)
+// H can also be the brain mob of a severed head.
+/obj/item/organ/internal/brain/proc/transfer_identity(mob/living/carbon/H)
 	name = "[H]'s [initial(name)]"
-	brainmob = new(src)
-	brainmob.brain_type = type
+	brainmob = new /mob/living/brain(src)
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
 	brainmob.dna = H.dna.Clone()
 	brainmob.timeofhostdeath = H.timeofdeath
-	if(H.mind)
+	if(isnotnull(H.mind))
 		H.mind.transfer_to(brainmob)
 	to_chat(brainmob, SPAN_INFO("You feel slightly disoriented. That's normal when you're just a brain."))
-	return
 
-/obj/item/brain/get_examine_text()
+// This is called once we've been taken out of somebody, and brings their mind with us.
+// H can also be the brain mob of a severed head.
+// Returns whatever they've ended up inside of, which isn't us if we're a synthetic brain.
+/obj/item/organ/internal/brain/proc/finish_removal(mob/living/carbon/H)
+	RETURN_TYPE(/obj/item)
+
+	if(isnull(digital_type))
+		transfer_identity(H)
+		return src
+
+	var/obj/item/mmi/digital/digital_brain = new digital_type(loc)
+	digital_brain.transfer_identity(H)
+	qdel(src)
+	return digital_brain
+
+/obj/item/organ/internal/brain/get_examine_text()
 	. = ..()
 	if(isnotnull(brainmob?.client))
 		. += SPAN_INFO("You can feel the small spark of life still left in this one.")
 	else
 		. += SPAN_DEADSAY("This one seems particularly lifeless. Perhaps it will regain some of its luster later...")
 
-/obj/item/brain/attack(mob/living/carbon/M, mob/living/carbon/user)
+/obj/item/organ/internal/brain/attack(mob/living/carbon/M, mob/living/carbon/user)
 	if(!ismob(M))
 		return
 
@@ -62,7 +75,11 @@
 
 //since these people will be dead M != usr
 
-	if(M.brain_op_stage == 4.0)
+	var/mob/living/carbon/human/H = M
+	if(H.brain_op_stage == 4 && H.has_organ("head"))
+		if(H.species.has_digital_brain())
+			to_chat(user, SPAN_WARNING("There's nothing inside of [H]'s head to connect \the [src] to."))
+			return
 		for(var/mob/O in viewers(M, null))
 			if(O == (user || M))
 				continue
@@ -81,17 +98,16 @@
 		if(M.key)//Revised. /N
 			M.ghostize()
 
-		if(brainmob.mind)
+		if(isnotnull(brainmob?.mind))
 			brainmob.mind.transfer_to(M)
-		else
+		else if(isnotnull(brainmob))
 			M.key = brainmob.key
+		QDEL_NULL(brainmob)
+		name = initial(name)
 
-		M.brain_op_stage = 3.0
-		if(ishuman(M))
-			var/mob/living/carbon/human/H = M
-			H.restore_internal_organs()
-
-		qdel(src)
+		user.drop_from_inventory(src)
+		insert_into(H)
+		H.brain_op_stage = 3
 	else
 		..()
 	return

@@ -1,6 +1,6 @@
 /mob/living/carbon/human/gib()
-	for(var/datum/organ/external/E in src.organs)
-		if(istype(E, /datum/organ/external/chest))
+	for(var/obj/item/organ/external/E in src.organs)
+		if(istype(E, /obj/item/organ/external/chest))
 			continue
 		// Only make the limb drop if it's not too damaged
 		if(prob(100 - E.get_damage()))
@@ -42,7 +42,7 @@
 		ninja_suit.self_destruct(gibbed)
 
 	//Handle brain slugs.
-	var/datum/organ/external/head = get_organ("head")
+	var/obj/item/organ/external/head = get_organ("head")
 	var/mob/living/simple/borer/B
 
 	for(var/I in head.implants)

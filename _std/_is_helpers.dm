@@ -22,7 +22,7 @@
  */
 #define isdatum(X) istype(X, /datum)
 
-#define isorgan(X) istype(X, /datum/organ/external)
+#define isorgan(X) istype(X, /obj/item/organ/external)
 
 /*
  * Mob Helpers

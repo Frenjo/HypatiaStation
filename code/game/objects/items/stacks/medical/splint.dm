@@ -11,9 +11,9 @@
 
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		var/datum/organ/external/affecting = H.get_organ(user.get_target_zone())
+		var/obj/item/organ/external/affecting = H.get_organ(user.get_target_zone())
 		var/limb = affecting.display_name
-		if(!(affecting.name == "l_arm" || affecting.name == "r_arm" || affecting.name == "l_leg" || affecting.name == "r_leg"))
+		if(!(affecting.organ_tag == "l_arm" || affecting.organ_tag == "r_arm" || affecting.organ_tag == "l_leg" || affecting.organ_tag == "r_leg"))
 			to_chat(user, SPAN_WARNING("You can't apply a splint there!"))
 			return
 		if(affecting.status & ORGAN_SPLINTED)
@@ -26,7 +26,7 @@
 				SPAN_WARNING("You hear something being wrapped.")
 			)
 		else
-			if((!user.hand && affecting.name == "r_arm") || (user.hand && affecting.name == "l_arm"))
+			if((!user.hand && affecting.organ_tag == "r_arm") || (user.hand && affecting.organ_tag == "l_arm"))
 				to_chat(user, SPAN_WARNING("You can't apply a splint to the arm you're using!"))
 				return
 			user.visible_message(

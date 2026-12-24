@@ -14,11 +14,11 @@
 	max_duration = 60
 
 /decl/surgery_step/glue_bone/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return affected.open == 2 && affected.stage == 0
 
 /decl/surgery_step/glue_bone/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(affected.stage == 0)
 		user.visible_message(
 			SPAN_INFO("[user] starts applying medication to the damaged bones in [target]'s [affected.display_name] with \the [tool]."),
@@ -28,7 +28,7 @@
 	..()
 
 /decl/surgery_step/glue_bone/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] applies some [tool] to [target]'s bone in [affected.display_name]"),
 		SPAN_INFO_B("You apply some [tool] to [target]'s bone in [affected.display_name].")
@@ -36,7 +36,7 @@
 	affected.stage = 1
 
 /decl/surgery_step/glue_bone/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, smearing [tool] in the incision in [target]'s [affected.display_name]!"),
 		SPAN_WARNING("Your hand slips, smearing [tool] in the incision in [target]'s [affected.display_name]!")
@@ -53,11 +53,11 @@
 	max_duration = 70
 
 /decl/surgery_step/set_bone/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
-	return affected.name != "head" && affected.open == 2 && affected.stage == 1
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	return affected.organ_tag != "head" && affected.open == 2 && affected.stage == 1
 
 /decl/surgery_step/set_bone/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] begins to set the bone in [target]'s [affected.display_name] in place with \the [tool]."),
 		SPAN_INFO("You begin to set the bone in [target]'s [affected.display_name] in place with \the [tool].")
@@ -66,7 +66,7 @@
 	..()
 
 /decl/surgery_step/set_bone/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	var/msg = SPAN_INFO_B("[user] sets the bone in [target]'s [affected.display_name]")
 	var/self_msg = SPAN_INFO_B("You set the bone in [target]'s [affected.display_name]")
 	var/ending = null
@@ -82,7 +82,7 @@
 	)
 
 /decl/surgery_step/set_bone/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, damaging the bone in [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, damaging the bone in [target]'s [affected.display_name] with \the [tool]!")
@@ -100,8 +100,8 @@
 	max_duration = 70
 
 /decl/surgery_step/mend_skull/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
-	return affected.name == "head" && affected.open == 2 && affected.stage == 1
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	return affected.organ_tag == "head" && affected.open == 2 && affected.stage == 1
 
 /decl/surgery_step/mend_skull/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	user.visible_message(
@@ -111,7 +111,7 @@
 	..()
 
 /decl/surgery_step/mend_skull/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] sets [target]'s skull with \the [tool]."),
 		SPAN_INFO_B("You set [target]'s skull with \the [tool].")
@@ -119,12 +119,12 @@
 	affected.stage = 2
 
 /decl/surgery_step/mend_skull/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, damaging [target]'s face with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, damaging [target]'s face with \the [tool]!")
 	)
-	var/datum/organ/external/head/h = affected
+	var/obj/item/organ/external/head/h = affected
 	h.createwound(BRUISE, 10)
 	h.disfigured = TRUE
 
@@ -141,11 +141,11 @@
 	max_duration = 60
 
 /decl/surgery_step/finish_bone/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-		var/datum/organ/external/affected = target.get_organ(target_zone)
+		var/obj/item/organ/external/affected = target.get_organ(target_zone)
 		return affected.open == 2 && affected.stage == 2
 
 /decl/surgery_step/finish_bone/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-		var/datum/organ/external/affected = target.get_organ(target_zone)
+		var/obj/item/organ/external/affected = target.get_organ(target_zone)
 		user.visible_message(
 			SPAN_INFO("[user] starts to finish mending the damaged bones in [target]'s [affected.display_name] with \the [tool]."),
 			SPAN_INFO("You start to finish mending the damaged bones in [target]'s [affected.display_name] with \the [tool].")
@@ -153,7 +153,7 @@
 		..()
 
 /decl/surgery_step/finish_bone/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] mends the damaged bones in [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO_B("You mends the damaged bones in [target]'s [affected.display_name] with \the [tool].")
@@ -164,7 +164,7 @@
 	affected.perma_injury = 0
 
 /decl/surgery_step/finish_bone/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, smearing [tool] in the incision in [target]'s [affected.display_name]!"),
 		SPAN_WARNING("Your hand slips, smearing [tool] in the incision in [target]'s [affected.display_name]!")

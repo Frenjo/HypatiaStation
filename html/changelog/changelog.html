@@ -131,14 +131,23 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='rscadd'>Diona nymphs can now tend hydroponics trays by clicking on them on help intent. Eating weeds, pests and dead plants feeds them, and refilling the nutrients or water uses up their own nutrition.</li>
 		<li class='rscadd'>Diona nymphs now glow green when they've absorbed a lot of radiation, and heal burns faster in the light.</li>
 		<li class='rscadd'>Diona nymphs can now wear hats, but can no longer wear masks. Wearing a nymph on your own head now protects it from radiation as well as a radiation hood does.</li>
+		<li class='rscadd'>Added transplant surgery. Hearts, lungs, livers, kidneys, eyes and appendixes can be cut out of somebody and put into somebody else.</li>
+		<li class='rscadd'>Severed arms, legs, hands and feet can now be surgically reattached, to their owner or to anybody else who's missing the same one, apart from machine people and Obsedai. They can also be cut open to take out anything that's inside of them.</li>
+		<li class='rscadd'>Organs and severed limbs now go bad over about twenty minutes, including the ones on dead bodies, unless they're kept in a freezer crate, morgue or stasis bag. Examining one tells you how fresh it is.</li>
+		<li class='rscadd'>Added mechanical hearts, lungs, livers, kidneys and eyes, which are made in the robotic fabricator after researching the Mechanical Organs node.</li>
+		<li class='rscadd'>Machine people now have mechanical hearts, and can choose between a robotic intelligence circuit and a positronic brain in character setup. Both can be put back into machine people and Obsedai with surgery, and taking one out no longer kills their body.</li>
 		<li class='tweak'>People turned into monkeys and back now keep the same body, so they also keep the languages they knew, and any missing limbs or broken bones. Doing it from the player panel now remembers their name and species too.</li>
 		<li class='tweak'>The known languages list now shows which ones you only understand.</li>
 		<li class='tweak'>Moved the inventory boxes on the monkey HUD to the same places as on the human one, with ones for uniforms, ears, IDs and pockets.</li>
 		<li class='tweak'>Diona nymphs now hold small things in their mouth instead of having two hands, so they can no longer be handcuffed and security bots just stun them. They swallow food and pills whole, and drain open drinks and beakers.</li>
 		<li class='tweak'>Exosuit windows now fit the size of what's in them, with evenly spaced equipment and the cargo compartment in two columns.</li>
+		<li class='tweak'>Missing organs now matter. Losing your heart kills you within a minute, losing your lungs suffocates you, losing your eyes blinds you, and losing your liver or kidneys slowly poisons you. Losing your head now kills you straight away, unless you're a machine person or Obsedai.</li>
+		<li class='tweak'>Severed limbs are now the real ones, so they keep their injuries, implants and shrapnel. Severed heads also keep their brain and eyes, and still have them when they're reattached. Brains stay damaged after being taken out and put back in.</li>
+		<li class='experiment'>Made bodies about ten times faster to delete.</li>
 		<li class='imageadd'>Added new sprites for monkeys, farwa, neaera and stok from Baystation12. The monkey is by Chinsky, the farwa, neaera and stok are by Loaf.</li>
 		<li class='imageadd'>Added newer diona nymph sprites by Loaf, including walking, sleeping, dead and held ones. Some nymphs also have a flower growing between their antennae, in one of seven colours.</li>
 		<li class='imageadd'>Added new exosuit window themes, a chrono one for the Thales based on the old chrono trooper sprites by spheretech, and a swarmer one for the Eidolon and Salvaged Eidolon.</li>
+		<li class='imageadd'>Added new sprites for organs. The lungs, eyes and mechanical organs are by Loaf and the liver and kidneys are by redstryker, all from Baystation12, and the xenomorph organs are by Mechoid from Polaris.</li>
 		<li class='bugfix'>Fixed handcuffed monkeys being able to bite people from any distance, and muzzled ones being able to bite diona nymphs.</li>
 		<li class='bugfix'>Fixed removing the monkey gene doing nothing the first time for anybody who genetics had only just turned into a monkey, and changelings losing their regenerative stasis if they were turned into one during it.</li>
 		<li class='bugfix'>Fixed worn headsets being invisible if they were department ones, or if something was worn on the right ear too.</li>
@@ -159,6 +168,12 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='bugfix'>Fixed adult slimes only doing as much damage to cyborgs, animals and diona nymphs as baby ones.</li>
 		<li class='bugfix'>Fixed spiderbots not breaking apart when they die without holding anything.</li>
 		<li class='bugfix'>Fixed the rainbow medical belt being invisible when worn.</li>
+		<li class='bugfix'>Fixed not being able to surgically remove alien embryos, close a cavity without closing the whole incision, or mend ribs without treating the bones first. Surgery also no longer moves to a different area if the surgeon picks another one partway through a step.</li>
+		<li class='bugfix'>Fixed being able to get more than one brain out of the same person.</li>
+		<li class='bugfix'>Fixed trauma kits mending mechanical organs, and nanopaste only mending the heart.</li>
+		<li class='bugfix'>Fixed implants, shrapnel and hidden items being lost inside of anybody whose species changes, and cortical borers being deleted when their host loses their head.</li>
+		<li class='bugfix'>Fixed explosive implants destroying the whole body when they're set to a single limb, and going off twice if the phrase is said again during the countdown.</li>
+		<li class='bugfix'>Fixed xenomorphs surviving without any blood, and species without an appendix getting appendicitis.</li>
 	</ul>
 </div>
 

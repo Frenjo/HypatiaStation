@@ -22,7 +22,7 @@
 		return FALSE
 
 	// Check if they have a functioning hand.
-	var/datum/organ/external/E = user.organs_by_name["l_hand"]
+	var/obj/item/organ/external/E = user.organs_by_name["l_hand"]
 	if(isnotnull(E) && !(E.status & ORGAN_DESTROYED))
 		return TRUE
 

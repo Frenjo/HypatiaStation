@@ -62,13 +62,13 @@
 /obj/item/implant/explosive/hear(msg)
 	var/list/replacechars = list("'" = "", "\"" = "", ">" = "", "<" = "", "(" = "", ")" = "")
 	msg = replace_characters(msg, replacechars)
-	if(findtext(msg, phrase))
-		activate()
+	if(findtext(msg, phrase) && !activate())
 		qdel(src)
 
+// Returns TRUE if we're only taking a limb, as we're still needed until the countdown has finished.
 /obj/item/implant/explosive/activate()
 	if(malfunction == MALFUNCTION_PERMANENT)
-		return
+		return FALSE
 
 	var/need_gib = null
 	if(ismob(imp_in))
@@ -79,21 +79,9 @@
 
 		if(ishuman(imp_in))
 			var/mob/living/carbon/human/H = imp_in
-			if(elevel == "Localized Limb")
-				if(part) //For some reason, small_boom() didn't work. So have this bit of working copypaste.
-					imp_in.visible_message("\red Something beeps inside [imp_in][part ? "'s [part.display_name]" : ""]!")
-					playsound(loc, 'sound/items/countdown.ogg', 75, 1, -3)
-					sleep(25)
-					if(istype(part, /datum/organ/external/chest) ||	\
-						istype(part, /datum/organ/external/groin) ||	\
-						istype(part, /datum/organ/external/head))
-						part.createwound(BRUISE, 60)	//mangle them instead
-						explosion(GET_TURF(imp_in), -1, -1, 2, 3)
-						qdel(src)
-					else
-						explosion(GET_TURF(imp_in), -1, -1, 2, 3)
-						part.droplimb(1)
-						qdel(src)
+			if(elevel == "Localized Limb" && isnotnull(part))
+				small_boom()
+				return TRUE
 			if(elevel == "Destroy Body")
 				explosion(GET_TURF(T), -1, 0, 1, 6)
 				H.gib()
@@ -112,6 +100,7 @@
 
 	if(t)
 		t.hotspot_expose(3500, 125)
+	return FALSE
 
 /obj/item/implant/explosive/implanted(mob/source)
 	elevel = alert(usr, "What sort of explosion would you prefer?", "Implant Intent", "Localized Limb", "Destroy Body", "Full Explosion")
@@ -147,17 +136,24 @@
 		imp_in.visible_message("\red Something beeps inside [imp_in][part ? "'s [part.display_name]" : ""]!")
 		playsound(loc, 'sound/items/countdown.ogg', 75, 1, -3)
 		spawn(25)
+			if(GC_DESTROYED(src)) // We've already gone off.
+				return
+			var/turf/T = GET_TURF(src) // Our limb takes us with it if it comes off.
 			if(ishuman(imp_in) && part)
 				//No tearing off these parts since it's pretty much killing
 				//and you can't replace groins
-				if(istype(part, /datum/organ/external/chest) ||	\
-					istype(part, /datum/organ/external/groin) ||	\
-					istype(part, /datum/organ/external/head))
+				if(istype(part, /obj/item/organ/external/chest) ||	\
+					istype(part, /obj/item/organ/external/groin) ||	\
+					istype(part, /obj/item/organ/external/head))
 					part.createwound(BRUISE, 60)	//mangle them instead
 				else
 					part.droplimb(1)
-			explosion(GET_TURF(imp_in), -1, -1, 2, 3)
+			explosion(T, -1, -1, 2, 3)
 			qdel(src)
+
+// The one that nuclear operatives start with, which doesn't leave anybody behind to be captured.
+/obj/item/implant/explosive/nuclear
+	elevel = "Destroy Body"
 
 // Case
 /obj/item/implantcase/explosive

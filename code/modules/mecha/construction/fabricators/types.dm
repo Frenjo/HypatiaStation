@@ -3,7 +3,7 @@
 //////////////////////////////
 /obj/machinery/robotics_fabricator/robotic
 	name = "robotic fabricator"
-	desc = "A machine that fabricates robot parts, internal components, upgrade modules and power cells."
+	desc = "A machine that fabricates robot parts, internal components, upgrade modules, mechanical organs and power cells."
 	icon = 'icons/obj/machines/fabricators/robotic.dmi'
 
 	accepted_materials = list(
@@ -18,6 +18,7 @@
 
 	part_sets = list(
 		"Robots" = list("Robot", "Robot Internal Components", "Robot Upgrade Modules"),
+		"Medical" = list("Mechanical Organs"),
 		"Other" = list("Power Cells")
 	)
 

@@ -58,7 +58,7 @@
 	. = list(
 		list(
 			"desc" = "The inner morphium layer is applied.",
-			"key" = /obj/item/brain,
+			"key" = /obj/item/organ/internal/brain,
 			"action" = CONSTRUCTION_ACTION_DELETE,
 			"message" = "installed organic central processor",
 			"back_key" = /decl/tool/crowbar,

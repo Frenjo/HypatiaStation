@@ -42,9 +42,14 @@
 /decl/surgery_step/proc/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	return FALSE
 
+// Called just before the step begins, for anything that has to be asked or explained to the user.
+// Returns FALSE if the step shouldn't go ahead.
+/decl/surgery_step/proc/prepare(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	return TRUE
+
 // does stuff to begin the step, usually just printing messages. Moved germs transfering and bloodying here too
 /decl/surgery_step/proc/begin_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(can_infect && affected)
 		spread_germs_to_organ(affected, user)
 	if(ishuman(user) && prob(60))

@@ -5,7 +5,7 @@
 /decl/surgery_step/head/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!hasorgans(target))
 		return FALSE
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
 		return FALSE
 	if(!(affected.status & ORGAN_DESTROYED))
@@ -13,7 +13,7 @@
 	if(affected.parent)
 		if(affected.parent.status & ORGAN_DESTROYED)
 			return FALSE
-	return affected.name == "head"
+	return affected.organ_tag == "head"
 
 
 /decl/surgery_step/head/peel
@@ -27,7 +27,7 @@
 	max_duration = 100
 
 /decl/surgery_step/head/peel/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && !(affected.status & ORGAN_CUT_AWAY)
 
 /decl/surgery_step/head/peel/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -38,7 +38,7 @@
 	..()
 
 /decl/surgery_step/head/peel/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] peels back tattered flesh where [target]'s head used to be with \the [tool]."),
 		SPAN_INFO_B("You peel back tattered flesh where [target]'s head used to be with \the [tool].")
@@ -46,7 +46,7 @@
 	affected.status |= ORGAN_CUT_AWAY
 
 /decl/surgery_step/head/peel/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(affected.parent)
 		affected = affected.parent
 		user.visible_message(
@@ -67,11 +67,11 @@
 	max_duration = 100
 
 /decl/surgery_step/head/shape/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.status & ORGAN_CUT_AWAY && affected.open < 3 && !(affected.status & ORGAN_ATTACHABLE)
 
 /decl/surgery_step/head/shape/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] is beginning to reshape [target]'s esophagal and vocal region with \the [tool]."),
 		SPAN_INFO("You start to reshape [target]'s [affected.display_name] esophagal and vocal region with \the [tool].")
@@ -79,7 +79,7 @@
 	..()
 
 /decl/surgery_step/head/shape/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] finishes repositioning flesh and tissue to something anatomically recognizable where [target]'s head used to be with \the [tool]."),
 		SPAN_INFO_B("You finish repositioning flesh and tissue to something anatomically recognizable where [target]'s head used to be with \the [tool].")
@@ -87,7 +87,7 @@
 	affected.open = 3
 
 /decl/surgery_step/head/shape/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(affected.parent)
 		affected = affected.parent
 		user.visible_message(
@@ -108,7 +108,7 @@
 	max_duration = 100
 
 /decl/surgery_step/head/suture/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.open == 3
 
 /decl/surgery_step/head/suture/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -119,7 +119,7 @@
 	..()
 
 /decl/surgery_step/head/suture/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] finishes stapling [target]'s neck into place with \the [tool]."),
 		SPAN_INFO_B("You finish stapling [target]'s neck into place with \the [tool].")
@@ -127,7 +127,7 @@
 	affected.open = 4
 
 /decl/surgery_step/head/suture/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(affected.parent)
 		affected = affected.parent
 		user.visible_message(
@@ -149,7 +149,7 @@
 	max_duration = 70
 
 /decl/surgery_step/head/prepare/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.open == 4
 
 /decl/surgery_step/head/prepare/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -160,7 +160,7 @@
 	..()
 
 /decl/surgery_step/head/prepare/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] finishes adjusting the area around [target]'s neck with \the [tool]."),
 		SPAN_INFO_B("You finish adjusting the area around [target]'s neck with \the [tool].")
@@ -171,7 +171,7 @@
 	affected.open = 0
 
 /decl/surgery_step/head/prepare/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(affected.parent)
 		affected = affected.parent
 		user.visible_message(
@@ -182,14 +182,14 @@
 
 
 /decl/surgery_step/head/attach
-	allowed_tools = list(/obj/item/organ/head = 100)
+	allowed_tools = list(/obj/item/organ/external/head = 100)
 	can_infect = 0
 
 	min_duration = 80
 	max_duration = 100
 
 /decl/surgery_step/head/attach/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/head = target.get_organ(target_zone)
+	var/obj/item/organ/external/head = target.get_organ(target_zone)
 	return ..() && head.status & ORGAN_ATTACHABLE
 
 /decl/surgery_step/head/attach/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -199,24 +199,18 @@
 	)
 
 /decl/surgery_step/head/attach/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	if(!can_use(user, target, target_zone, tool)) // Somebody else got there first.
+		return
 	user.visible_message(
 		SPAN_INFO_B("[user] attaches [target]'s head to the body."),
 		SPAN_INFO_B("You attach [target]'s head to the body.")
 	)
-	affected.status = 0
-	affected.amputated = 0
-	affected.destspawn = 0
-	target.update_body()
-	target.updatehealth()
-	target.UpdateDamageIcon()
-	var/obj/item/organ/head/B = tool
-	if(B.brainmob.mind)
-		B.brainmob.mind.transfer_to(target)
-	qdel(B)
+	var/obj/item/organ/external/head/head = tool
+	user.drop_from_inventory(head)
+	head.insert_into(target)
 
 /decl/surgery_step/head/attach/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, damaging connectors on [target]'s neck!"),
 		SPAN_WARNING("Your hand slips, damaging connectors on [target]'s neck!")

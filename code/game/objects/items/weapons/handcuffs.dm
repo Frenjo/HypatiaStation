@@ -104,7 +104,7 @@ var/last_chew = 0
 	if(istype(H.wear_suit, /obj/item/clothing/suit/straight_jacket))
 		return
 
-	var/datum/organ/external/O = H.get_active_hand_organ()
+	var/obj/item/organ/external/O = H.get_active_hand_organ()
 	if(!O)
 		return
 

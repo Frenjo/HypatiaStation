@@ -18,13 +18,11 @@
 	..()
 	if(ishuman(affected_mob))
 		var/mob/living/carbon/human/H = affected_mob
-		if(!H.species.has_appendix)
+		if(isnull(H.internal_organs_by_name["appendix"])) // They were either born without one or it's been removed.
 			cure()
+			return
 
 	if(stage == 1)
-		if(affected_mob.op_stage.appendix == 2.0)
-			// appendix is removed, can't get infected again
-			src.cure()
 		if(prob(5))
 			to_chat(affected_mob, SPAN_WARNING("You feel a stinging pain in your abdomen!"))
 			affected_mob.emote("me", 1, "winces slightly.")
@@ -47,10 +45,9 @@
 			var/mob/living/carbon/human/H = affected_mob
 			to_chat(H, SPAN_WARNING("Your abdomen is a world of pain!"))
 			H.Weaken(10)
-			H.op_stage.appendix = 2.0
 
-			var/datum/organ/external/groin = H.get_organ("groin")
+			var/obj/item/organ/external/groin = H.get_organ("groin")
 			var/datum/wound/W = new /datum/wound/internal_bleeding(20)
 			H.adjustToxLoss(25)
 			groin.wounds += W
-			src.cure()
+			qdel(H.internal_organs_by_name["appendix"]) // It's burst, which also cures us.

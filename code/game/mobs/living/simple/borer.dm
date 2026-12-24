@@ -327,7 +327,7 @@
 
 	if(ishuman(host))
 		var/mob/living/carbon/human/H = host
-		var/datum/organ/external/head = H.get_organ("head")
+		var/obj/item/organ/external/head = H.get_organ("head")
 		head.implants -= src
 
 	forceMove(GET_TURF(host))
@@ -417,7 +417,7 @@
 
 		if(ishuman(M))
 			var/mob/living/carbon/human/H = M
-			var/datum/organ/external/head = H.get_organ("head")
+			var/obj/item/organ/external/head = H.get_organ("head")
 			head.implants += src
 
 		host_brain.name = M.name

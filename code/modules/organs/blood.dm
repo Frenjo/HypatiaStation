@@ -61,9 +61,13 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 
 		// Damaged heart virtually reduces the blood volume, as the blood isn't
 		// being pumped properly anymore.
-		var/datum/organ/internal/heart/heart = internal_organs_by_name["heart"]
+		var/obj/item/organ/internal/heart/heart = internal_organs_by_name["heart"]
 
-		if(isnotnull(heart))
+		if(lacks_organ("heart")) // None of it's going anywhere, which kills within a minute.
+			blood_volume = min(blood_volume, BLOOD_VOLUME_SURVIVE)
+			if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BREATHE) && oxyloss >= 130) // They can't feel this, but don't last any longer than anybody else.
+				death()
+		else if(isnotnull(heart))
 			if(heart.damage > 1 && heart.damage < heart.min_bruised_damage)
 				blood_volume *= 0.8
 			else if(heart.damage >= heart.min_bruised_damage && heart.damage < heart.min_broken_damage)
@@ -122,7 +126,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 
 		//Bleeding out
 		var/blood_max = 0
-		for(var/datum/organ/external/temp in organs)
+		for(var/obj/item/organ/external/temp in organs)
 			if(!(temp.status & ORGAN_BLEEDING) || temp.status & ORGAN_ROBOT)
 				continue
 			for(var/datum/wound/W in temp.wounds) if(W.bleeding())

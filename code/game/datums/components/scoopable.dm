@@ -42,7 +42,7 @@
 		to_chat(user, SPAN_WARNING("\The [parent] is buckled to \the [parent.buckled]!"))
 		return FALSE
 
-	var/datum/organ/external/hand = user.get_active_hand_organ()
+	var/obj/item/organ/external/hand = user.get_active_hand_organ()
 	if(isnotnull(hand) && !hand.is_usable())
 		to_chat(user, SPAN_WARNING("You can't use your [hand.display_name]."))
 		return FALSE

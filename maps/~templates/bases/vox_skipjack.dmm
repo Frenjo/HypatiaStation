@@ -420,14 +420,14 @@
 /area/shuttle/vox/start)
 "bj" = (
 /obj/machinery/optable,
-/obj/item/brain,
+/obj/item/organ/internal/brain,
 /obj/structure/window/basic{
 	dir = 1
 	},
 /turf/open/floor/shuttle/red/vox,
 /area/shuttle/vox/start)
 "bk" = (
-/obj/item/organ/r_arm,
+/obj/item/organ/external/r_arm,
 /turf/open/floor/shuttle/red/vox,
 /area/shuttle/vox/start)
 "bl" = (

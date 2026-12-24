@@ -9,7 +9,7 @@
 	if(istype(container, /obj/item/mmi))
 		qdel(container)//Gets rid of the MMI if there is one
 	if(loc)
-		if(istype(loc, /obj/item/brain))
+		if(istype(loc, /obj/item/organ/internal/brain))
 			qdel(loc)//Gets rid of the brain item
 
 	..(null, 1)

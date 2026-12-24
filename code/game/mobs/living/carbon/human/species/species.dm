@@ -89,15 +89,19 @@
 	// Species-specific abilities. Anything with the ventcrawling verb can fit into vents.
 	var/list/inherent_verbs
 	var/list/has_organ = list(
-		"heart" =	/datum/organ/internal/heart,
-		"lungs" =	/datum/organ/internal/lungs,
-		"liver" =	/datum/organ/internal/liver,
-		"kidneys" =	/datum/organ/internal/kidney,
-		"brain" =	/datum/organ/internal/brain,
-		"eyes" =	/datum/organ/internal/eyes
+		"heart" =	/obj/item/organ/internal/heart,
+		"lungs" =	/obj/item/organ/internal/lungs,
+		"liver" =	/obj/item/organ/internal/liver,
+		"kidneys" =	/obj/item/organ/internal/kidney,
+		"brain" =	/obj/item/organ/internal/brain,
+		"eyes" =	/obj/item/organ/internal/eyes,
+		"appendix" =	/obj/item/organ/internal/appendix
 	)
+	// The names and typepaths of the brains that it can pick from in character setup, or null if there's no choice.
+	// The first one is added to has_organ as the default.
+	var/list/brain_choices = null
 
-	var/has_appendix = TRUE				// Whether it can get appendicitis.
+	var/has_appendix = TRUE				// Whether it's born with an appendix.
 	var/has_bones = TRUE				// Whether its limbs can be fractured.
 	var/contamination_immune = FALSE	// Whether wearing or carrying plasma contaminated items is harmless.
 	var/is_telepathic = FALSE			// Whether it hears telepathy clearly, instead of it hurting.
@@ -133,63 +137,61 @@
 	var/list/idle_emotes	// The typepaths of the emotes that it sometimes does.
 	var/is_playful = FALSE	// Whether it plays with loose items and takes anything that it's handed.
 
+/decl/species/New()
+	. = ..()
+	if(!has_appendix)
+		has_organ -= "appendix"
+	if(length(brain_choices))
+		has_organ["brain"] = brain_choices[brain_choices[1]]
+
+// Returns TRUE if our brain is a synthetic one, which ordinary brains can't be swapped with.
+/decl/species/proc/has_digital_brain()
+	var/obj/item/organ/internal/brain/brain_type = has_organ["brain"]
+	return isnotnull(brain_type) && isnotnull(initial(brain_type.digital_type))
+
 // Handles creation of mob organs.
 /decl/species/proc/create_organs(mob/living/carbon/human/H)
 	SHOULD_CALL_PARENT(TRUE)
 
-	// Trying to work out why species changes aren't fixing organs properly.
-	if(isnotnull(H.organs))
-		H.organs.Cut()
-	if(isnotnull(H.internal_organs))
-		H.internal_organs.Cut()
-	if(isnotnull(H.organs_by_name))
-		H.organs_by_name.Cut()
-	if(isnotnull(H.internal_organs_by_name))
-		H.internal_organs_by_name.Cut()
-
-	H.organs = list()
-	H.internal_organs = list()
-	H.internal_organs_by_name = list()
-
 	// This is a basic humanoid limb setup.
-	// Each limb is made after the one it's attached to, so that it can be given its parent.
-	var/datum/organ/external/chest = new /datum/organ/external/chest()
-	var/datum/organ/external/groin = new /datum/organ/external/groin(chest)
-	var/datum/organ/external/l_arm = new /datum/organ/external/l_arm(chest)
-	var/datum/organ/external/r_arm = new /datum/organ/external/r_arm(chest)
-	var/datum/organ/external/l_leg = new /datum/organ/external/l_leg(groin)
-	var/datum/organ/external/r_leg = new /datum/organ/external/r_leg(groin)
-	H.organs_by_name = list(
-		"chest" = chest,
-		"groin" = groin,
-		"head" = new /datum/organ/external/head(chest),
-		"l_arm" = l_arm,
-		"r_arm" = r_arm,
-		"r_leg" = r_leg,
-		"l_leg" = l_leg,
-		"l_hand" = new /datum/organ/external/l_hand(l_arm),
-		"r_hand" = new /datum/organ/external/r_hand(r_arm),
-		"l_foot" = new /datum/organ/external/l_foot(l_leg),
-		"r_foot" = new /datum/organ/external/r_foot(r_leg)
+	// Each limb is made after the one it's attached to, so that it can find its parent.
+	var/static/list/limb_types = list(
+		/obj/item/organ/external/chest,
+		/obj/item/organ/external/groin,
+		/obj/item/organ/external/head,
+		/obj/item/organ/external/l_arm,
+		/obj/item/organ/external/r_arm,
+		/obj/item/organ/external/r_leg,
+		/obj/item/organ/external/l_leg,
+		/obj/item/organ/external/l_hand,
+		/obj/item/organ/external/r_hand,
+		/obj/item/organ/external/l_foot,
+		/obj/item/organ/external/r_foot
 	)
 
+	for(var/obj/item/organ/internal/old_organ in H.internal_organs.Copy())
+		qdel(old_organ)
+	var/list/obj/item/organ/external/old_limbs = H.organs.Copy()
+	for_no_type_check(var/obj/item/organ/external/old_limb, old_limbs)
+		old_limb.remove()
+
+	for(var/limb_type in limb_types)
+		new limb_type(H)
 	for(var/organ in has_organ)
 		var/organ_type = has_organ[organ]
-		H.internal_organs_by_name[organ] = new organ_type(H)
+		new organ_type(H)
 
-	for(var/name in H.organs_by_name)
-		H.organs.Add(H.organs_by_name[name])
-
-	for(var/datum/organ/external/O in H.organs)
-		O.owner = H
+	for_no_type_check(var/obj/item/organ/external/old_limb, old_limbs)
+		old_limb.move_items_to(H.organs_by_name[old_limb.organ_tag])
+		qdel(old_limb)
 
 	if(HAS_SPECIES_FLAGS(src, SPECIES_FLAG_IS_SYNTHETIC))
-		for(var/datum/organ/external/E in H.organs)
+		for(var/obj/item/organ/external/E in H.organs)
 			if(E.status & ORGAN_CUT_AWAY || E.status & ORGAN_DESTROYED)
 				continue
 			E.status |= ORGAN_ROBOT
 		// This is off for now, as it makes EMPs damage their brains.
-		//for(var/datum/organ/internal/I in H.internal_organs)
+		//for(var/obj/item/organ/internal/I in H.internal_organs)
 		//	I.mechanize()
 
 /decl/species/proc/add_inherent_verbs(mob/living/carbon/human/H)

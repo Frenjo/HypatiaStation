@@ -16,7 +16,7 @@
 		/obj/item/reagent_holder/pill/cyanide = 1,
 		/obj/item/ammo_magazine/a12mm = 2
 	)
-	implants = list(/obj/item/implant/explosive)
+	implants = list(/obj/item/implant/explosive/nuclear)
 
 	id_slot = SLOT_ID_ID_STORE
 	id_type = /obj/item/card/id/syndicate

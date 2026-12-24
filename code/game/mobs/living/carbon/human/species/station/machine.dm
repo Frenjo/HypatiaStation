@@ -15,8 +15,11 @@
 	burn_mod = 1
 
 	has_organ = list(
-		"heart" =	/datum/organ/internal/heart,
-		"brain" =	/datum/organ/internal/brain,
+		"heart" =	/obj/item/organ/internal/heart/mechanical,
+	)
+	brain_choices = list(
+		"Robotic Intelligence Circuit" = /obj/item/organ/internal/brain/circuit,
+		"Positronic Brain" = /obj/item/organ/internal/brain/positronic
 	)
 
 	warning_low_pressure = 50

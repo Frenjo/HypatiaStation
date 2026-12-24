@@ -171,6 +171,7 @@
 	FROM_SAVEFILE(S, "skills", skills)
 	FROM_SAVEFILE(S, "skill_specialization", skill_specialization)
 	FROM_SAVEFILE(S, "organ_data", organ_data)
+	FROM_SAVEFILE(S, "brain_choice", brain_choice)
 
 	FROM_SAVEFILE(S, "nanotrasen_relation", nanotrasen_relation)
 	//FROM_SAVEFILE(S, "skin_style", skin_style)
@@ -288,6 +289,7 @@
 	TO_SAVEFILE(S, "skills", skills)
 	TO_SAVEFILE(S, "skill_specialization", skill_specialization)
 	TO_SAVEFILE(S, "organ_data", organ_data)
+	TO_SAVEFILE(S, "brain_choice", brain_choice)
 
 	TO_SAVEFILE(S, "nanotrasen_relation", nanotrasen_relation)
 	//TO_SAVEFILE(S, "skin_style", skin_style)

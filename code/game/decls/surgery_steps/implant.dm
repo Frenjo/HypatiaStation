@@ -6,11 +6,11 @@
 	priority = 1
 
 /decl/surgery_step/cavity/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return affected.open == 2 && !(affected.status & ORGAN_BLEEDING) && (target_zone != "chest" || target.op_stage.ribcage == 2)
 
-/decl/surgery_step/cavity/proc/get_max_wclass(datum/organ/external/affected)
-	switch(affected.name)
+/decl/surgery_step/cavity/proc/get_max_wclass(obj/item/organ/external/affected)
+	switch(affected.organ_tag)
 		if("head")
 			return 1
 		if("chest")
@@ -19,8 +19,8 @@
 			return 2
 	return 0
 
-/decl/surgery_step/cavity/proc/get_cavity(datum/organ/external/affected)
-	switch (affected.name)
+/decl/surgery_step/cavity/proc/get_cavity(obj/item/organ/external/affected)
+	switch (affected.organ_tag)
 		if("head")
 			return "cranial"
 		if("chest")
@@ -41,11 +41,11 @@
 	max_duration = 80
 
 /decl/surgery_step/cavity/make_space/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && !affected.cavity && !affected.hidden
 
 /decl/surgery_step/cavity/make_space/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] starts making some space inside [target]'s [get_cavity(affected)] cavity with \the [tool]."),
 		SPAN_INFO("You start making some space inside [target]'s [get_cavity(affected)] cavity with \the [tool].")
@@ -55,14 +55,14 @@
 	..()
 
 /decl/surgery_step/cavity/make_space/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/chest/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] makes some space inside [target]'s [get_cavity(affected)] cavity with \the [tool]."),
 		SPAN_INFO_B("You make some space inside [target]'s [get_cavity(affected)] cavity with \the [tool].")
 	)
 
 /decl/surgery_step/cavity/make_space/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/chest/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!")
@@ -83,11 +83,11 @@
 	max_duration = 80
 
 /decl/surgery_step/cavity/close_space/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.cavity
 
 /decl/surgery_step/cavity/close_space/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] starts mending [target]'s [get_cavity(affected)] cavity wall with \the [tool]."),
 		SPAN_INFO("You start mending [target]'s [get_cavity(affected)] cavity wall with \the [tool].")
@@ -97,14 +97,14 @@
 	..()
 
 /decl/surgery_step/cavity/close_space/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/chest/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] mends [target]'s [get_cavity(affected)] cavity walls with \the [tool]."),
 		SPAN_INFO_B("You mend [target]'s [get_cavity(affected)] cavity walls with \the [tool].")
 	)
 
 /decl/surgery_step/cavity/close_space/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/chest/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!")
@@ -122,11 +122,11 @@
 /decl/surgery_step/cavity/place_item/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(isslime(target))
 		return FALSE
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return !issilicon(user) && !affected.hidden && affected.cavity && tool.w_class <= get_max_wclass(affected)
 
 /decl/surgery_step/cavity/place_item/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] starts putting \the [tool] inside [target]'s [get_cavity(affected)] cavity."),
 		SPAN_INFO("You start putting \the [tool] inside [target]'s [get_cavity(affected)] cavity.")
@@ -135,7 +135,7 @@
 	..()
 
 /decl/surgery_step/cavity/place_item/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/chest/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] puts \the [tool] inside [target]'s [get_cavity(affected)] cavity."),
 		SPAN_INFO_B("You put \the [tool] inside [target]'s [get_cavity(affected)] cavity.")
@@ -151,7 +151,7 @@
 	affected.cavity = 0
 
 /decl/surgery_step/cavity/place_item/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/chest/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!")
@@ -172,7 +172,7 @@
 	max_duration = 100
 
 /decl/surgery_step/cavity/implant_removal/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] starts poking around inside the incision on [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO("You start poking around inside the incision on [target]'s [affected.display_name] with \the [tool].")
@@ -181,7 +181,7 @@
 	..()
 
 /decl/surgery_step/cavity/implant_removal/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/chest/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
 
 	var/find_prob = 0
 	if(length(affected.implants))
@@ -242,7 +242,7 @@
 		)
 
 /decl/surgery_step/cavity/implant_removal/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/chest/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!")

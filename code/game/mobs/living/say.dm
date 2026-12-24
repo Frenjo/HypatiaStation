@@ -83,7 +83,8 @@ GLOBAL_GLOBL_ALIST_INIT(department_radio_keys, alist(
 				listening.Add(M)
 				hearturfs.Add(M.locs[1])
 				for(var/obj/O in M.contents)
-					objects |= O
+					if(!M.is_own_organ(O))
+						objects |= O
 
 			else if(isobj(I))
 				var/obj/O = I

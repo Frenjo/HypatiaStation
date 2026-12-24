@@ -375,7 +375,7 @@
 		if(!M.unacidable)
 			if(ishuman(M) && volume >= 10)
 				var/mob/living/carbon/human/H = M
-				var/datum/organ/external/head/affecting = H.get_organ("head")
+				var/obj/item/organ/external/head/affecting = H.get_organ("head")
 				if(isnotnull(affecting))
 					if(affecting.take_damage(4 * toxpwr, 2 * toxpwr))
 						H.UpdateDamageIcon()
@@ -443,6 +443,8 @@
 		C.cut_overlays()
 		C.invisibility = INVISIBILITY_MAXIMUM
 		for(var/obj/item/W in C)
+			if(C.is_own_organ(W))
+				continue
 			if(istype(W, /obj/item/implant))	//TODO: Carn. give implants a dropped() or something
 				qdel(W)
 				continue

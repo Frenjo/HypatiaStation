@@ -17,7 +17,7 @@
 "q" = (/obj/item/card/emag,/turf/open/floor/tiled/white,/area/away_mission)
 "r" = (/obj/item/powersink,/turf/open/floor/tiled/white,/area/away_mission)
 "s" = (/obj/item/radio/beacon,/obj/item/caution,/turf/open/floor/tiled/white,/area/away_mission)
-"t" = (/obj/item/brain,/turf/open/floor/tiled/white,/area/away_mission)
+"t" = (/obj/item/organ/internal/brain,/turf/open/floor/tiled/white,/area/away_mission)
 "u" = (/obj/item/gun/energy/laser/captain,/turf/open/floor/tiled/white,/area/away_mission)
 "v" = (/obj/item/gun/projectile/deagle/gold,/turf/open/floor/tiled/white,/area/away_mission)
 "w" = (/obj/item/sord,/turf/open/floor/tiled/white,/area/away_mission)

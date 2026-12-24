@@ -77,11 +77,11 @@
 	if(ishuman(mob))
 		var/mob/living/carbon/human/H = mob
 		var/organ = pick(list("r_arm", "l_arm", "r_leg", "l_leg"))
-		var/datum/organ/external/E = H.organs_by_name[organ]
+		var/obj/item/organ/external/E = H.organs_by_name[organ]
 		if(!(E.status & ORGAN_DEAD))
 			E.status |= ORGAN_DEAD
 			to_chat(H, SPAN_NOTICE("You can't feel your [E.display_name] anymore..."))
-			for(var/datum/organ/external/C in E.children)
+			for(var/obj/item/organ/external/C in E.children)
 				C.status |= ORGAN_DEAD
 		H.update_body(1)
 	mob.adjustToxLoss(15 * multiplier)
@@ -90,9 +90,9 @@
 	if(!ishuman(mob))
 		return
 	var/mob/living/carbon/human/H = mob
-	for(var/datum/organ/external/E in H.organs)
+	for(var/obj/item/organ/external/E in H.organs)
 		E.status &= ~ORGAN_DEAD
-		for(var/datum/organ/external/C in E.children)
+		for(var/obj/item/organ/external/C in E.children)
 			C.status &= ~ORGAN_DEAD
 	H.update_body(1)
 
@@ -103,7 +103,7 @@
 /decl/virus_symptom/immortal/activate(mob/living/carbon/mob, multiplier)
 	if(ishuman(mob))
 		var/mob/living/carbon/human/H = mob
-		for(var/datum/organ/external/E in H.organs)
+		for(var/obj/item/organ/external/E in H.organs)
 			if(E.status & ORGAN_BROKEN && prob(30))
 				E.status ^= ORGAN_BROKEN
 	var/heal_amt = -5 * multiplier
@@ -125,12 +125,12 @@
 	if(!ishuman(mob))
 		return
 	var/mob/living/carbon/human/H = mob
-	for(var/datum/organ/external/E in H.organs)
+	for(var/obj/item/organ/external/E in H.organs)
 		E.min_broken_damage = max(5, E.min_broken_damage - 30)
 
 /decl/virus_symptom/bones/deactivate(mob/living/carbon/mob, multiplier)
 	if(!ishuman(mob))
 		return
 	var/mob/living/carbon/human/H = mob
-	for(var/datum/organ/external/E in H.organs)
+	for(var/obj/item/organ/external/E in H.organs)
 		E.min_broken_damage = initial(E.min_broken_damage)

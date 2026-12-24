@@ -22,6 +22,8 @@
 
 	if(drops_items)
 		for(var/obj/item/I in M)
+			if(M.is_own_organ(I))
+				continue
 			M.u_equip(I)
 			if(I)
 				I.forceMove(M.loc)

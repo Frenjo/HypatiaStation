@@ -29,6 +29,8 @@
 				qdel(robby.mmi)
 		else
 			for(var/obj/item/W in M)
+				if(M.is_own_organ(W))
+					continue
 				if(istype(W, /obj/item/implant))	//TODO: Carn. give implants a dropped() or something
 					qdel(W)
 					continue

@@ -287,3 +287,40 @@
 	build_time = 7.5 SECONDS
 	build_path = /obj/item/shell_interface
 	categories = list("Robot Internal Components")
+
+// Mechanical Organs
+/datum/design/robofab/organ
+	req_tech = alist(/decl/tech/materials = 3, /decl/tech/biotech = 3, /decl/tech/engineering = 3)
+	build_time = 35 SECONDS
+	categories = list("Mechanical Organs")
+	name_prefix = "Organ Design"
+
+/datum/design/robofab/organ/heart
+	name = "Mechanical Heart"
+	desc = "Allows for the construction of a mechanical heart."
+	materials = alist(/decl/material/steel = 4 MATERIAL_SHEETS, /decl/material/gold = 1 MATERIAL_SHEET)
+	build_path = /obj/item/organ/internal/heart/mechanical
+
+/datum/design/robofab/organ/lungs
+	name = "Mechanical Lungs"
+	desc = "Allows for the construction of mechanical lungs."
+	materials = alist(/decl/material/steel = 4 MATERIAL_SHEETS, /decl/material/plastic = 4 MATERIAL_SHEETS)
+	build_path = /obj/item/organ/internal/lungs/mechanical
+
+/datum/design/robofab/organ/liver
+	name = "Mechanical Liver"
+	desc = "Allows for the construction of a mechanical liver."
+	materials = alist(/decl/material/steel = 4 MATERIAL_SHEETS, /decl/material/silver = 1 MATERIAL_SHEET)
+	build_path = /obj/item/organ/internal/liver/mechanical
+
+/datum/design/robofab/organ/kidneys
+	name = "Mechanical Kidneys"
+	desc = "Allows for the construction of mechanical kidneys."
+	materials = alist(/decl/material/steel = 3 MATERIAL_SHEETS, /decl/material/silver = 1 MATERIAL_SHEET)
+	build_path = /obj/item/organ/internal/kidney/mechanical
+
+/datum/design/robofab/organ/eyes
+	name = "Mechanical Eyes"
+	desc = "Allows for the construction of mechanical eyes."
+	materials = alist(/decl/material/steel = 2 MATERIAL_SHEETS, /decl/material/glass = 2 MATERIAL_SHEETS)
+	build_path = /obj/item/organ/internal/eyes/mechanical

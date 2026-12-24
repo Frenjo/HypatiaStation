@@ -368,7 +368,7 @@
 	var/safety = C.eyecheck()
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		var/datum/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
+		var/obj/item/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
 		switch(safety)
 			if(1)
 				to_chat(H, SPAN_WARNING("Your eyes sting a little."))
@@ -400,7 +400,7 @@
 /obj/item/welding_torch/attack(mob/M, mob/user)
 	if(hasorgans(M))
 		var/mob/living/carbon/human/H = M
-		var/datum/organ/external/S = H.organs_by_name[user.get_target_zone()]
+		var/obj/item/organ/external/S = H.organs_by_name[user.get_target_zone()]
 		if(!S)
 			return
 		if(!(S.status & ORGAN_ROBOT) || user.a_intent != INTENT_HELP)

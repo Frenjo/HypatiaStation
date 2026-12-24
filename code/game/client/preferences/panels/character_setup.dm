@@ -44,6 +44,10 @@
 	dat += "<br>"
 	dat += "Limbs: <a href='byond://?src=\ref[user];preference=limbs;task=input'>Adjust</a>"
 	dat += "<br>"
+	var/chosen_brain = get_brain_choice()
+	if(isnotnull(chosen_brain))
+		dat += "Brain: <a href='byond://?src=\ref[user];preference=brain;task=input'>[chosen_brain]</a>"
+		dat += "<br>"
 	dat += "Internal Organs: <a href='byond://?src=\ref[user];preference=organs;task=input'>Adjust</a>"
 	dat += "<br>"
 

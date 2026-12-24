@@ -12,7 +12,7 @@
 		return FALSE
 	if(!hasorgans(target))
 		return FALSE
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(affected == null)
 		return FALSE
 	if(affected.status & ORGAN_DESTROYED)
@@ -36,11 +36,11 @@
 	max_duration = 110
 
 /decl/surgery_step/generic/cut_with_laser/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.open == 0 && target_zone != "mouth"
 
 /decl/surgery_step/generic/cut_with_laser/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] starts the bloodless incision on [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO("You start the bloodless incision on [target]'s [affected.display_name] with \the [tool].")
@@ -49,7 +49,7 @@
 	..()
 
 /decl/surgery_step/generic/cut_with_laser/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] makes a bloodless incision on [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO_B("You make a bloodless incision on [target]'s [affected.display_name] with \the [tool].")
@@ -60,11 +60,11 @@
 	affected.createwound(CUT, 1)
 	affected.clamp_bleeding()
 	spread_germs_to_organ(affected, user)
-	if(target_zone == "head")
+	if(target_zone == "head" && target.brain_op_stage != 4) // There's no brain to get at if it's already been taken out.
 		target.brain_op_stage = 1
 
 /decl/surgery_step/generic/cut_with_laser/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips as the blade sputters, searing a long gash in [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips as the blade sputters, searing a long gash in [target]'s [affected.display_name] with \the [tool]!")
@@ -82,11 +82,11 @@
 	max_duration = 120
 
 /decl/surgery_step/generic/incision_manager/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.open == 0 && target_zone != "mouth"
 
 /decl/surgery_step/generic/incision_manager/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] starts to construct a prepared incision on and within [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO("You start to construct a prepared incision on and within [target]'s [affected.display_name] with \the [tool].")
@@ -95,7 +95,7 @@
 	..()
 
 /decl/surgery_step/generic/incision_manager/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] constructs a prepared incision on and within [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO_B("You construct a prepared incision on and within [target]'s [affected.display_name] with \the [tool].")
@@ -105,11 +105,11 @@
 	affected.createwound(CUT, 1)
 	affected.clamp_bleeding()
 	affected.open = 2
-	if(target_zone == "head")
+	if(target_zone == "head" && target.brain_op_stage != 4) // There's no brain to get at if it's already been taken out.
 		target.brain_op_stage = 1
 
 /decl/surgery_step/generic/incision_manager/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand jolts as the system sparks, ripping a gruesome hole in [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand jolts as the system sparks, ripping a gruesome hole in [target]'s [affected.display_name] with \the [tool]!")
@@ -131,11 +131,11 @@
 /decl/surgery_step/generic/cut_open/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(isslime(target))
 		return FALSE
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.open == 0 && target_zone != "mouth"
 
 /decl/surgery_step/generic/cut_open/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] starts the incision on [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO("You start the incision on [target]'s [affected.display_name] with \the [tool].")
@@ -144,7 +144,7 @@
 	..()
 
 /decl/surgery_step/generic/cut_open/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] makes an incision on [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO_B("You make an incision on [target]'s [affected.display_name] with \the [tool].")
@@ -152,11 +152,11 @@
 	affected.open = 1
 	affected.status |= ORGAN_BLEEDING
 	affected.createwound(CUT, 1)
-	if(target_zone == "head")
+	if(target_zone == "head" && target.brain_op_stage != 4) // There's no brain to get at if it's already been taken out.
 		target.brain_op_stage = 1
 
 /decl/surgery_step/generic/cut_open/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, slicing open [target]'s [affected.display_name] in the wrong place with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, slicing open [target]'s [affected.display_name] in the wrong place with \the [tool]!")
@@ -175,11 +175,11 @@
 	max_duration = 60
 
 /decl/surgery_step/generic/clamp_bleeders/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.open && (affected.status & ORGAN_BLEEDING)
 
 /decl/surgery_step/generic/clamp_bleeders/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] starts clamping bleeders in [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO("You start clamping bleeders in [target]'s [affected.display_name] with \the [tool].")
@@ -188,7 +188,7 @@
 	..()
 
 /decl/surgery_step/generic/clamp_bleeders/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] clamps bleeders in [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO_B("You clamp bleeders in [target]'s [affected.display_name] with \the [tool].")
@@ -197,7 +197,7 @@
 	spread_germs_to_organ(affected, user)
 
 /decl/surgery_step/generic/clamp_bleeders/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, tearing blood vessals and causing massive bleeding in [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, tearing blood vessels and causing massive bleeding in [target]'s [affected.display_name] with \the [tool]!")
@@ -216,11 +216,11 @@
 	max_duration = 40
 
 /decl/surgery_step/generic/retract_skin/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.open == 1 && !(affected.status & ORGAN_BLEEDING)
 
 /decl/surgery_step/generic/retract_skin/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	var/msg = "[user] starts to pry open the incision on [target]'s [affected.display_name] with \the [tool]."
 	var/self_msg = "You start to pry open the incision on [target]'s [affected.display_name] with \the [tool]."
 	if(target_zone == "chest")
@@ -234,7 +234,7 @@
 	..()
 
 /decl/surgery_step/generic/retract_skin/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	var/msg = "[user] keeps the incision open on [target]'s [affected.display_name] with \the [tool]."
 	var/self_msg = "You keep the incision open on [target]'s [affected.display_name] with \the [tool]."
 	if(target_zone == "chest")
@@ -247,7 +247,7 @@
 	affected.open = 2
 
 /decl/surgery_step/generic/retract_skin/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	var/msg = "[user]'s hand slips, tearing the edges of the incision on [target]'s [affected.display_name] with \the [tool]!"
 	var/self_msg = "Your hand slips, tearing the edges of the incision on [target]'s [affected.display_name] with \the [tool]!"
 	if(target_zone == "chest")
@@ -272,11 +272,11 @@
 	max_duration = 100
 
 /decl/surgery_step/generic/cauterize/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return ..() && affected.open && target_zone != "mouth"
 
 /decl/surgery_step/generic/cauterize/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] begins to cauterize the incision on [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO("You begins to cauterize the incision on [target]'s [affected.display_name] with \the [tool].")
@@ -285,7 +285,7 @@
 	..()
 
 /decl/surgery_step/generic/cauterize/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] cauterizes the incision on [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO_B("You cauterize the incision on [target]'s [affected.display_name] with \the [tool].")
@@ -295,7 +295,7 @@
 	affected.status &= ~ORGAN_BLEEDING
 
 /decl/surgery_step/generic/cauterize/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, leaving a small burn on [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, leaving a small burn on [target]'s [affected.display_name] with \the [tool]!")
@@ -317,7 +317,7 @@
 		return FALSE
 	if(!hasorgans(target))
 		return FALSE
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(affected == null)
 		return FALSE
 	if(affected.status & ORGAN_DESTROYED)
@@ -325,7 +325,7 @@
 	return target_zone != "chest" && target_zone != "groin" && target_zone != "head"
 
 /decl/surgery_step/generic/cut_limb/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO("[user] begins to cut off [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO("You begin to cut off [target]'s [affected.display_name] with \the [tool].")
@@ -334,7 +334,7 @@
 	..()
 
 /decl/surgery_step/generic/cut_limb/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_INFO_B("[user] cuts off [target]'s [affected.display_name] with \the [tool]."),
 		SPAN_INFO_B("You cut off [target]'s [affected.display_name] with \the [tool].")
@@ -342,7 +342,7 @@
 	affected.droplimb(1, 0)
 
 /decl/surgery_step/generic/cut_limb/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/datum/organ/external/affected = target.get_organ(target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message(
 		SPAN_WARNING("[user]'s hand slips, sawwing through the bone in [target]'s [affected.display_name] with \the [tool]!"),
 		SPAN_WARNING("Your hand slips, sawwing through the bone in [target]'s [affected.display_name] with \the [tool]!")

@@ -146,7 +146,7 @@ if(isnotnull(VAR)) \
 		imp.imp_in = user
 		imp.implanted = TRUE
 		var/target_organ_name = isnotnull(implants[path]) ? implants[path] : "head"
-		var/datum/organ/external/affected = user.organs_by_name[target_organ_name]
+		var/obj/item/organ/external/affected = user.organs_by_name[target_organ_name]
 		affected.implants.Add(imp)
 		imp.part = affected
 

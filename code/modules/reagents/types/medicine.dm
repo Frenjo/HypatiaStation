@@ -381,7 +381,7 @@
 	C.eye_blind = max(C.eye_blind - 5 , 0)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
-		var/datum/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
+		var/obj/item/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
 		if(istype(E))
 			if(E.damage > 0)
 				E.damage -= 1
@@ -443,7 +443,7 @@
 			C.heal_organ_damage(2, 1)
 			if(ishuman(C))
 				var/mob/living/carbon/human/H = C
-				var/datum/organ/external/head/head = H.get_organ("head")
+				var/obj/item/organ/external/head/head = H.get_organ("head")
 				head?.disfigured = FALSE
 		if(35 to INFINITY)
 			C.adjustToxLoss(1)
@@ -462,8 +462,8 @@
 /datum/reagent/peridaxon/on_mob_life(mob/living/carbon/C)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
-		var/datum/organ/external/chest/chest = H.get_organ("chest")
-		for(var/datum/organ/internal/I in chest.internal_organs)
+		var/obj/item/organ/external/chest/chest = H.get_organ("chest")
+		for(var/obj/item/organ/internal/I in chest.internal_organs)
 			if(I.damage > 0)
 				I.damage -= 0.20
 	. = ..()
