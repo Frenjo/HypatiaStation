@@ -32,12 +32,12 @@
 	message = " faints."
 
 /decl/emote/human/faint/can_perform_emote(mob/living/carbon/human/user)
-	return ..() && !user.sleeping // Can't faint while asleep.
+	return ..() && !user.is_sleeping() // Can't faint while asleep.
 
 /decl/emote/human/faint/do_emote(mob/living/carbon/human/user, param)
 	. = ..()
 	if(.)
-		user.sleeping += 10 // Short-short nap.
+		user.AdjustSleeping(10) // Short-short nap.
 
 /decl/emote/human/frown
 	key = "frown"

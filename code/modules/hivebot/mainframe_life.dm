@@ -27,16 +27,12 @@
 	return ..()
 
 /mob/living/silicon/hivebot_mainframe/proc/handle_stuns()
-	blinded = paralysis > 0
-	if(!paralysis && !stunned)
+	blinded = is_paralysed()
+	if(!blinded && !is_stunned())
 		set_stat(CONSCIOUS)
 		return
 
 	set_stat(UNCONSCIOUS)
-	if(paralysis)
-		AdjustParalysis(-1)
-	if(stunned)
-		AdjustStunned(-1)
 
 /mob/living/silicon/hivebot_mainframe/updatehealth()
 	if(has_trait(/decl/trait/godmode))
@@ -48,8 +44,3 @@
 // We're destroyed as soon as our health runs out, the same as the rest of the hive's structures.
 /mob/living/silicon/hivebot_mainframe/get_death_health()
 	return 0
-
-// We can't ever move or fall over.
-/mob/living/silicon/hivebot_mainframe/update_canmove()
-	canmove = FALSE
-	return canmove

@@ -83,10 +83,6 @@
 	status_flags = 0
 	construct_spells = list(/obj/effect/proc_holder/spell/aoe_turf/conjure/lesserforcewall)
 
-/mob/living/simple/construct/armoured/Life()
-	weakened = 0
-	..()
-
 /mob/living/simple/construct/armoured/bullet_act(obj/projectile/P)
 	if(istype(P, /obj/projectile/energy))
 		var/reflectchance = 80 - round(P.damage / 3)

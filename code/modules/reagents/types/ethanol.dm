@@ -29,7 +29,7 @@
 	if(adj_drowsy)
 		C.drowsyness = max(0, C.drowsyness + adj_drowsy)
 	if(adj_sleepy)
-		C.sleeping = max(0, C.sleeping + adj_sleepy)
+		C.AdjustSleeping(adj_sleepy)
 
 	if(!data["special"] || (!isnum(data["special"]) && length(data)))
 		data["special"] = 1				//if it doesn't exist we set it. if it's a list we're going to set it to 1 as well. This is to
@@ -55,7 +55,7 @@
 		C.eye_blurry = max(C.eye_blurry, 10)
 		C.drowsyness = max(C.drowsyness, 0)
 	if(d >= pass_out)
-		C.paralysis = max(C.paralysis, 20)
+		C.Paralyse(20, TRUE)
 		C.drowsyness = max(C.drowsyness, 30)
 		if(ishuman(C))
 			var/mob/living/carbon/human/H = C
@@ -1182,9 +1182,9 @@
 	data["special"]++
 	switch(data["special"])
 		if(51 to 200)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 		if(201 to INFINITY)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 			C.adjustToxLoss(2)
 	. = ..()
 

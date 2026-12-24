@@ -180,7 +180,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 /mob/living/bot/secbot/UnarmedAttack(atom/to_attack)
 	if(iscarbon(to_attack))
 		var/mob/living/carbon/to_cuff = to_attack
-		if(to_cuff.stunned && !to_cuff.handcuffed && to_cuff.can_use_slot(SLOT_ID_HANDCUFFED))
+		if(to_cuff.is_stunned() && !to_cuff.handcuffed && to_cuff.can_use_slot(SLOT_ID_HANDCUFFED))
 			visible_message(SPAN_DANGER("[to_attack] is being handcuffed by [src]!"), SPAN_NOTICE("You begin handcuffing [to_attack]..."))
 			if(!do_after(src, 6 SECONDS, to_attack))
 				return
@@ -270,7 +270,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 
 		if(SECBOT_PREP_ARREST)		// preparing to arrest target
 			// see if he got away
-			if((get_dist(src, target) > 1) || ((target.loc != target_lastloc) && target.weakened < 2))
+			if((get_dist(src, target) > 1) || ((target.loc != target_lastloc) && target.get_status_effect_time(/datum/status_effect/incapacitating/weakened) < 2 SECONDS))
 				anchored = FALSE
 				mode = SECBOT_HUNT
 				return

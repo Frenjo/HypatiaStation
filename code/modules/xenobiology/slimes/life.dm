@@ -239,15 +239,12 @@
 		src.lying = 1
 		src.blinded = 1
 	else
-		if(src.stunned > 0)
-			AdjustStunned(-1)
+		if(is_stunned())
 			set_stat(CONSCIOUS)
-		if(src.weakened > 0)
-			AdjustWeakened(-1)
+		if(is_weakened())
 			src.lying = 0
 			set_stat(CONSCIOUS)
-		if(src.paralysis > 0)
-			AdjustParalysis(-1)
+		if(is_paralysed())
 			src.blinded = 0
 			src.lying = 0
 			set_stat(CONSCIOUS)

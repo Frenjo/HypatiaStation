@@ -99,7 +99,7 @@
 	"\The [src]", "Yes, [density ? "open" : "close"]", "No")
 	if(answer == "No")
 		return
-	if(user.stat || user.stunned || user.weakened || user.paralysis || (!user.canmove && !isAI(user)) || (!in_range(src, user) && !issilicon(user)))
+	if(user.stat || user.is_stunned() || user.is_weakened() || user.is_paralysed() || (!user.canmove && !isAI(user)) || (!in_range(src, user) && !issilicon(user)))
 		to_chat(user, "Sorry, you must remain able bodied and close to \the [src] in order to use it.")
 		return
 

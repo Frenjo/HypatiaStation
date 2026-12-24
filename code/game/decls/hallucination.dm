@@ -239,13 +239,13 @@
 
 /decl/hallucination/fake_death/start(mob/living/carbon/victim)
 //	victim.sleeping_willingly = 1
-	victim.sleeping = 20
+	victim.SetSleeping(20)
 	victim.hal_crit = TRUE
 	victim.hal_screwyhud = 1
 	return TRUE
 
 /decl/hallucination/fake_death/end(mob/living/carbon/victim, effect)
 //	victim.sleeping_willingly = 0
-	victim.sleeping = 0
+	victim.SetSleeping(0)
 	victim.hal_crit = FALSE
 	victim.hal_screwyhud = 0

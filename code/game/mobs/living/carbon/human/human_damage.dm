@@ -106,20 +106,15 @@
 
 	BITSET(hud_updateflag, HEALTH_HUD)
 
-/mob/living/carbon/human/Stun(amount)
-	if(MUTATION_HULK in mutations)
-		return
-	..()
+// Hulks can't be stopped by anything except for falling asleep.
+/mob/living/carbon/human/is_immune_to_status_effect(effect_type)
+	if((MUTATION_HULK in mutations) && ispath(effect_type, /datum/status_effect/incapacitating) && !ispath(effect_type, /datum/status_effect/incapacitating/sleeping))
+		return TRUE
+	return ..()
 
-/mob/living/carbon/human/Weaken(amount)
-	if(MUTATION_HULK in mutations)
-		return
-	..()
-
-/mob/living/carbon/human/Paralyse(amount)
-	if(MUTATION_HULK in mutations)
-		return
-	..()
+// We don't wake up while our player is disconnected.
+/mob/living/carbon/human/stays_asleep()
+	return !((mind?.active && isnotnull(client)) || immune_to_ssd || !species.sleeps_without_player)
 
 // Species whose DNA can't be scanned can't have genetic damage either.
 /mob/living/carbon/human/getCloneLoss()

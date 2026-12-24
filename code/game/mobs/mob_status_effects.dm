@@ -1,0 +1,122 @@
+/*
+ * Mob Status Effects
+ *
+ * These are all for the /datum/status_effect with the provided type, and use normal lengths of time such as 5 SECONDS.
+ */
+/mob
+	var/list/status_effects = null // Everything that's affecting us, by its type.
+
+// Returns the effect if we have it.
+/mob/proc/get_status_effect(effect_type)
+	RETURN_TYPE(/datum/status_effect)
+
+	return status_effects?[effect_type]
+
+// Returns how long an effect has left, or 0 if we don't have it.
+/mob/proc/get_status_effect_time(effect_type)
+	return get_status_effect(effect_type)?.get_time_left() || 0
+
+// Gives us an effect, or makes it last for the provided duration if it would've worn off sooner.
+/mob/proc/apply_status_effect(effect_type, duration, ignore_immunity = FALSE)
+	set_status_effect(effect_type, max(duration, get_status_effect_time(effect_type)), ignore_immunity)
+
+// Makes an effect last for exactly the provided duration, and removes it if that's 0.
+/mob/proc/set_status_effect(effect_type, duration, ignore_immunity = FALSE)
+	if(GC_DESTROYED(src))
+		return
+	if(duration <= 0)
+		remove_status_effect(effect_type)
+		return
+	// Being immune doesn't stop something that we already have from being shortened.
+	if(!ignore_immunity && duration > get_status_effect_time(effect_type) && is_immune_to_status_effect(effect_type))
+		return
+
+	var/datum/status_effect/effect = get_status_effect(effect_type)
+	if(isnull(effect))
+		new effect_type(src, duration)
+	else
+		effect.ends_at = world.time + duration
+
+/mob/proc/remove_status_effect(effect_type)
+	var/datum/status_effect/effect = get_status_effect(effect_type)
+	if(isnotnull(effect))
+		qdel(effect)
+
+// Returns TRUE if we can't be given an effect.
+/mob/proc/is_immune_to_status_effect(datum/status_effect/effect_type)
+	var/required_flag = initial(effect_type.required_flag)
+	return isnotnull(required_flag) && !(status_flags & required_flag)
+
+// Returns TRUE if we shouldn't wake up yet.
+/mob/proc/stays_asleep()
+	return FALSE
+
+/*
+ * Steps
+ *
+ * Everything below here uses steps of 2 seconds instead, see STATUS_STEPS().
+ */
+// Makes an effect last for a number of steps more or less than it would've done.
+/mob/proc/adjust_status_steps(effect_type, amount, ignore_immunity = FALSE)
+	var/duration = get_status_effect_time(effect_type) + amount * STATUS_STEP
+	set_status_effect(effect_type, max(duration, STATUS_STEPS(amount)), ignore_immunity)
+
+/*
+ * Stunned
+ */
+/mob/proc/is_stunned()
+	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/stunned))
+
+/mob/proc/Stun(amount, ignore_immunity = FALSE)
+	apply_status_effect(/datum/status_effect/incapacitating/stunned, STATUS_STEPS(amount), ignore_immunity)
+
+/mob/proc/SetStunned(amount, ignore_immunity = FALSE)
+	set_status_effect(/datum/status_effect/incapacitating/stunned, STATUS_STEPS(amount), ignore_immunity)
+
+/mob/proc/AdjustStunned(amount, ignore_immunity = FALSE)
+	adjust_status_steps(/datum/status_effect/incapacitating/stunned, amount, ignore_immunity)
+
+/*
+ * Weakened
+ */
+/mob/proc/is_weakened()
+	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/weakened))
+
+/mob/proc/Weaken(amount, ignore_immunity = FALSE)
+	apply_status_effect(/datum/status_effect/incapacitating/weakened, STATUS_STEPS(amount), ignore_immunity)
+
+/mob/proc/SetWeakened(amount, ignore_immunity = FALSE)
+	set_status_effect(/datum/status_effect/incapacitating/weakened, STATUS_STEPS(amount), ignore_immunity)
+
+/mob/proc/AdjustWeakened(amount, ignore_immunity = FALSE)
+	adjust_status_steps(/datum/status_effect/incapacitating/weakened, amount, ignore_immunity)
+
+/*
+ * Paralysed
+ */
+/mob/proc/is_paralysed()
+	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/paralysed))
+
+/mob/proc/Paralyse(amount, ignore_immunity = FALSE)
+	apply_status_effect(/datum/status_effect/incapacitating/paralysed, STATUS_STEPS(amount), ignore_immunity)
+
+/mob/proc/SetParalysis(amount, ignore_immunity = FALSE)
+	set_status_effect(/datum/status_effect/incapacitating/paralysed, STATUS_STEPS(amount), ignore_immunity)
+
+/mob/proc/AdjustParalysis(amount, ignore_immunity = FALSE)
+	adjust_status_steps(/datum/status_effect/incapacitating/paralysed, amount, ignore_immunity)
+
+/*
+ * Sleeping
+ */
+/mob/proc/is_sleeping()
+	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/sleeping))
+
+/mob/proc/Sleeping(amount)
+	apply_status_effect(/datum/status_effect/incapacitating/sleeping, STATUS_STEPS(amount))
+
+/mob/proc/SetSleeping(amount)
+	set_status_effect(/datum/status_effect/incapacitating/sleeping, STATUS_STEPS(amount))
+
+/mob/proc/AdjustSleeping(amount)
+	adjust_status_steps(/datum/status_effect/incapacitating/sleeping, amount)

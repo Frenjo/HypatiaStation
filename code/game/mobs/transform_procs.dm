@@ -121,7 +121,7 @@
 
 	monkeyizing = TRUE
 	canmove = FALSE
-	stunned = 1
+	set_status_effect(/datum/status_effect/incapacitating/stunned, INFINITY, TRUE)
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
 
@@ -136,7 +136,7 @@
 		return FALSE
 
 	monkeyizing = FALSE
-	stunned = 0
+	SetStunned(0)
 	icon = initial(icon)
 	invisibility = initial(invisibility)
 	update_canmove()

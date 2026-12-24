@@ -269,7 +269,7 @@ steam.start() -- spawns the effect
 		return FALSE
 
 	M.drop_item()
-	M.sleeping += 1
+	M.AdjustSleeping(1)
 	if(M.coughedtime != 1)
 		M.coughedtime = 1
 		M.emote("cough")

@@ -21,7 +21,7 @@
 	if(adj_drowsy)
 		C.drowsyness = max(0, C.drowsyness + adj_drowsy)
 	if(adj_sleepy)
-		C.sleeping = max(0, C.sleeping + adj_sleepy)
+		C.AdjustSleeping(adj_sleepy)
 	if(adj_temp)
 		if(C.bodytemperature < 310)//310 is the normal bodytemp. 310.055
 			C.bodytemperature = min(310, C.bodytemperature + (25 * TEMPERATURE_DAMAGE_COEFFICIENT))
@@ -291,7 +291,7 @@
 
 /datum/reagent/drink/coffee/soy_latte/on_mob_life(mob/living/carbon/C)
 	. = ..()
-	C.sleeping = 0
+	C.SetSleeping(0)
 	if(C.getBruteLoss() && prob(20))
 		C.heal_organ_damage(1, 0)
 
@@ -310,7 +310,7 @@
 
 /datum/reagent/drink/coffee/cafe_latte/on_mob_life(mob/living/carbon/C)
 	. = ..()
-	C.sleeping = 0
+	C.SetSleeping(0)
 	if(C.getBruteLoss() && prob(20))
 		C.heal_organ_damage(1, 0)
 

@@ -95,7 +95,7 @@
 		return FALSE
 	if(HAS_ACTION_CHECK_FLAGS(src, ACTION_CHECK_RESTRAINED) && owner.restrained())
 		return FALSE
-	if(HAS_ACTION_CHECK_FLAGS(src, ACTION_CHECK_STUNNED) && owner.stunned)
+	if(HAS_ACTION_CHECK_FLAGS(src, ACTION_CHECK_STUNNED) && owner.is_stunned())
 		return FALSE
 	if(HAS_ACTION_CHECK_FLAGS(src, ACTION_CHECK_LYING) && owner.lying)
 		return FALSE

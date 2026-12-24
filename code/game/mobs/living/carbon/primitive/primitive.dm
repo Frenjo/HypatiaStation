@@ -179,7 +179,7 @@
 				var/damage = rand(5, 10)
 				if (prob(40))
 					damage = rand(10, 15)
-					if (paralysis < 5)
+					if (get_status_effect_time(/datum/status_effect/incapacitating/paralysed) < 10 SECONDS)
 						Paralyse(rand(10, 15))
 						spawn(0)
 							visible_message(SPAN_DANGER("[M] knocks out [src]!"))
@@ -206,7 +206,7 @@
 				playsound(loc, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)
 				visible_message(SPAN_WARNING("[M] grabs [src] passively."))
 			else
-				if (!( paralysis ))
+				if (!( is_paralysed() ))
 					if (prob(25))
 						Paralyse(2)
 						playsound(loc, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)

@@ -111,11 +111,11 @@
 					leg_tally--			// let it fail even if just foot&leg
 
 	// Standing is poor, unless we're sitting on something.
-	if(leg_tally <= 0 && !paralysis && !(lying || resting || buckled) && prob(5))
+	if(leg_tally <= 0 && !is_paralysed() && !(lying || resting || buckled) && prob(5))
 		if(isnull(species) || !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_PAIN))
 			emote("scream")
 		emote("collapse")
-		paralysis = 10
+		Paralyse(10, TRUE)
 
 	//Check arms and legs for existence
 	can_stand = 2 //can stand on both legs

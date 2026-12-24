@@ -90,7 +90,7 @@
 
 // Returns TRUE if we're able to do anything.
 /mob/living/simple/hostile/hivebot/summoned/proc/can_act()
-	return stat == CONSCIOUS && isturf(loc) && isnull(buckled) && !stunned && !weakened && !paralysis && !GC_DESTROYED(src)
+	return stat == CONSCIOUS && isturf(loc) && isnull(buckled) && !is_stunned() && !is_weakened() && !is_paralysed() && !GC_DESTROYED(src)
 
 /mob/living/simple/hostile/hivebot/summoned/proc/follow_order()
 	if(!can_act())

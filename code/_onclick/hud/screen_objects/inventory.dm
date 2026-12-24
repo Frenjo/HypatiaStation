@@ -6,7 +6,7 @@
 	// We don't even know if it's a middle click
 	if(world.time <= usr.next_move)
 		return TRUE
-	if(usr.stat || usr.paralysis || usr.stunned || usr.weakened)
+	if(usr.stat || usr.is_paralysed() || usr.is_stunned() || usr.is_weakened())
 		return TRUE
 	if(ismecha(usr.loc)) // stops inventory actions in a mech
 		return TRUE
@@ -97,7 +97,7 @@
 /atom/movable/screen/storage/Click()
 	if(world.time <= usr.next_move)
 		return TRUE
-	if(usr.stat || usr.paralysis || usr.stunned || usr.weakened)
+	if(usr.stat || usr.is_paralysed() || usr.is_stunned() || usr.is_weakened())
 		return TRUE
 	if(ismecha(usr.loc)) // stops inventory actions in a mech
 		return TRUE

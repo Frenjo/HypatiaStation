@@ -484,9 +484,9 @@
 /proc/can_operate(mob/living/carbon/M)
 	return (locate(/obj/machinery/optable, M.loc) && M.resting) || \
 		(locate(/obj/structure/stool/bed/roller, M.loc) && \
-		(M.buckled || M.lying || M.weakened || M.stunned || M.paralysis || M.sleeping || M.stat)) && prob(75) || \
+		(M.buckled || M.lying || M.is_weakened() || M.is_stunned() || M.is_paralysed() || M.is_sleeping() || M.stat)) && prob(75) || \
 		(locate(/obj/structure/table/, M.loc) && \
-		(M.lying || M.weakened || M.stunned || M.paralysis || M.sleeping || M.stat) && prob(66))
+		(M.lying || M.is_weakened() || M.is_stunned() || M.is_paralysed() || M.is_sleeping() || M.stat) && prob(66))
 
 /proc/reverse_direction(dir)
 	switch(dir)

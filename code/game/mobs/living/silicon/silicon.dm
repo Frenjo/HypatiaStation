@@ -107,6 +107,11 @@
 /mob/living/silicon/restrained()
 	return FALSE
 
+// Most of us can't ever move or fall over, only robots can.
+/mob/living/silicon/update_canmove()
+	canmove = FALSE
+	return canmove
+
 /mob/living/silicon/emp_act(severity)
 	switch(severity)
 		if(1)

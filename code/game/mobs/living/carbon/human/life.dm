@@ -352,7 +352,7 @@
 
 /mob/living/carbon/human/proc/handle_disabilities()
 	if(disabilities & EPILEPSY)
-		if(prob(1) && paralysis < 1)
+		if(prob(1) && !is_paralysed())
 			visible_message(
 				SPAN_DANGER("[src] starts having a seizure!"),
 				SPAN_WARNING("You have a seizure!")
@@ -360,14 +360,14 @@
 			Paralyse(10)
 			make_jittery(1000)
 	if(disabilities & COUGHING)
-		if(prob(5) && paralysis <= 1)
+		if(prob(5) && !is_paralysed())
 			drop_item()
 			spawn(0)
 				emote("cough")
 				return
 	if(disabilities & TOURETTES)
 		speech_problem_flag = 1
-		if(prob(10) && paralysis <= 1)
+		if(prob(10) && !is_paralysed())
 			Stun(10)
 			spawn(0)
 				switch(rand(1, 3))
@@ -679,7 +679,7 @@
 			Paralyse(3)
 			// Enough to make us sleep as well
 			if(SA_pp > SA_sleep_min)
-				sleeping = min(sleeping + 2, 10)
+				set_status_effect(/datum/status_effect/incapacitating/sleeping, min(get_status_effect_time(/datum/status_effect/incapacitating/sleeping) + 4 SECONDS, 20 SECONDS))
 		// There is sleeping gas in their lungs, but only a little, so give them a bit of a warning
 		else if(SA_pp > 0.15)
 			if(prob(20))
@@ -1036,7 +1036,7 @@
 		drowsyness--
 		eye_blurry = max(2, eye_blurry)
 		if(prob(5))
-			sleeping += 1
+			AdjustSleeping(1)
 			Paralyse(5)
 
 	confused = max(0, confused - 1)
@@ -1114,18 +1114,15 @@
 				Paralyse(10)
 				setHalLoss(99)
 
-		if(paralysis)
-			AdjustParalysis(-1)
+		if(is_paralysed())
 			blinded = 1
 			set_stat(UNCONSCIOUS)
 			if(halloss > 0)
 				adjustHalLoss(-3)
-		else if(sleeping)
+		else if(is_sleeping())
 			speech_problem_flag = 1
 			handle_dreams()
 			adjustHalLoss(-3)
-			if((mind?.active && isnotnull(client)) || immune_to_ssd || !species.sleeps_without_player) //This also checks whether a client is connected, if not, sleep is not reduced.
-				sleeping = max(sleeping-1, 0)
 			blinded = 1
 			set_stat(UNCONSCIOUS)
 			if(prob(2) && health && !hal_crit && isnotnull(client))
@@ -1171,13 +1168,8 @@
 			ear_damage = max(ear_damage-0.05, 0)
 
 		//Other
-		if(stunned)
+		if(is_stunned())
 			speech_problem_flag = 1
-			AdjustStunned(-1)
-
-		if(weakened)
-			weakened = max(weakened - 1, 0)	//before you get mad Rockdtben: I done this so update_canmove isn't called multiple times
-
 		if(stuttering)
 			speech_problem_flag = 1
 			stuttering = max(stuttering - 1, 0)

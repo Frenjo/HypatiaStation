@@ -144,8 +144,8 @@
 		t_him = "him"
 	else if(gender == FEMALE)
 		t_him = "her"
-	sleeping = max(0, src.sleeping - 5)
-	if(!sleeping)
+	AdjustSleeping(-5)
+	if(!is_sleeping())
 		resting = 0
 	AdjustParalysis(-3)
 	AdjustStunned(-3)
@@ -344,11 +344,11 @@
 	set category = PANEL_IC
 	set name = "Sleep"
 
-	if(usr.sleeping)
+	if(usr.is_sleeping())
 		to_chat(usr, SPAN_WARNING("You are already sleeping."))
 		return
 	if(alert(src, "You sure you want to sleep for a while?", "Sleep", "Yes", "No") == "Yes")
-		usr.sleeping = 20 //Short nap
+		usr.Sleeping(20) //Short nap
 
 /mob/living/carbon/Bump(atom/movable/AM, yes)
 	if(now_pushing || !yes)

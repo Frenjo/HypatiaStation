@@ -15,6 +15,11 @@
 		viruses.Remove(D)
 		D.cure(0)
 	ghostize()
+	for(var/effect_type in status_effects)
+		var/datum/status_effect/effect = status_effects[effect_type]
+		effect.owner = null // Stops it from updating us, as there's no point.
+		qdel(effect)
+	status_effects = null
 	GLOBL.mob_list.Remove(src)
 	GLOBL.dead_mob_list.Remove(src)
 	GLOBL.living_mob_list.Remove(src)
@@ -38,7 +43,7 @@
 	if(!type)
 		return
 
-	if(type & 1 && (has_trait(/decl/trait/blind) || blinded || paralysis)) // Vision-related.
+	if(type & 1 && (has_trait(/decl/trait/blind) || blinded || is_paralysed())) // Vision-related.
 		if(!alt || !alt_type)
 			return
 		msg = alt
@@ -52,7 +57,7 @@
 			return
 
 	// Added voice muffling for Issue 41.
-	if(stat == UNCONSCIOUS || sleeping > 0)
+	if(stat == UNCONSCIOUS || is_sleeping())
 		to_chat(src, "<I>... You can almost hear someone talking ...</I>")
 	else
 		to_chat(src, msg)
@@ -104,7 +109,7 @@
 	return buckled ? FULLY_BUCKLED : UNBUCKLED
 
 /mob/proc/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
-	if(stat || paralysis || stunned || weakened || resting || sleeping || has_trait(/decl/trait/fake_death))
+	if(stat || is_paralysed() || is_stunned() || is_weakened() || resting || is_sleeping() || has_trait(/decl/trait/fake_death))
 		return TRUE
 
 	if((incapacitation_flags & INCAPACITATION_RESTRAINED) && restrained())
@@ -707,10 +712,10 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 			lying = FALSE
 		else
 			lying = TRUE
-	else if(stat || weakened || paralysis || resting || sleeping || has_trait(/decl/trait/fake_death))
+	else if(stat || is_weakened() || is_paralysed() || resting || is_sleeping() || has_trait(/decl/trait/fake_death))
 		lying = TRUE
 		canmove = FALSE
-	else if(stunned)
+	else if(is_stunned())
 //		lying = 0
 		canmove = FALSE
 	else if(captured)
@@ -775,66 +780,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		return
 	set_dir(SOUTH)
 	client.move_delay += movement_delay()
-
-/mob/proc/Stun(amount)
-	if(status_flags & CANSTUN)
-		stunned = max(max(stunned, amount), 0) //can't go below 0, getting a low amount of stun doesn't lower your current stun
-	return
-
-/mob/proc/SetStunned(amount) //if you REALLY need to set stun to a set amount without the whole "can't go below current stunned"
-	if(status_flags & CANSTUN)
-		stunned = max(amount, 0)
-	return
-
-/mob/proc/AdjustStunned(amount)
-	if(status_flags & CANSTUN)
-		stunned = max(stunned + amount, 0)
-	return
-
-/mob/proc/Weaken(amount)
-	if(status_flags & CANWEAKEN)
-		weakened = max(max(weakened, amount), 0)
-		update_canmove()	//updates lying, canmove and icons
-	return
-
-/mob/proc/SetWeakened(amount)
-	if(status_flags & CANWEAKEN)
-		weakened = max(amount, 0)
-		update_canmove()	//updates lying, canmove and icons
-	return
-
-/mob/proc/AdjustWeakened(amount)
-	if(status_flags & CANWEAKEN)
-		weakened = max(weakened + amount, 0)
-		update_canmove()	//updates lying, canmove and icons
-	return
-
-/mob/proc/Paralyse(amount)
-	if(status_flags & CANPARALYSE)
-		paralysis = max(max(paralysis, amount), 0)
-	return
-
-/mob/proc/SetParalysis(amount)
-	if(status_flags & CANPARALYSE)
-		paralysis = max(amount, 0)
-	return
-
-/mob/proc/AdjustParalysis(amount)
-	if(status_flags & CANPARALYSE)
-		paralysis = max(paralysis + amount, 0)
-	return
-
-/mob/proc/Sleeping(amount)
-	sleeping = max(max(sleeping, amount), 0)
-	return
-
-/mob/proc/SetSleeping(amount)
-	sleeping = max(amount, 0)
-	return
-
-/mob/proc/AdjustSleeping(amount)
-	sleeping = max(sleeping + amount, 0)
-	return
 
 /mob/proc/Resting(amount)
 	resting = max(max(resting, amount), 0)

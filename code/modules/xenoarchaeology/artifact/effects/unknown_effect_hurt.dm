@@ -16,7 +16,7 @@
 			C.radiation += 25 * weakness
 			C.nutrition -= min(50 * weakness, C.nutrition)
 			C.make_dizzy(6 * weakness)
-			C.weakened += 6 * weakness
+			C.AdjustWeakened(6 * weakness)
 
 /datum/artifact_effect/hurt/DoEffectAura()
 	if(holder)

@@ -12,6 +12,12 @@
 #define CANPUSH		BITFLAG(3)
 #define LEAPING		BITFLAG(4)
 
+// Stun(), Weaken(), Paralyse(), Sleeping() and similar all use steps, as they used to be counted down each time that Life() was called.
+#define STATUS_STEP	(2 SECONDS)
+// Converts a number of steps to how long they last. The first one was usually counted down early, which is why it's a second shorter.
+// This has to be longer than a step, otherwise anything that's applied by every Life() would keep wearing off for a moment.
+#define STATUS_STEPS(X)	((X) > 0 ? max((X) * STATUS_STEP - (1 SECOND), 2.5 SECONDS) : 0)
+
 //Grab levels
 #define GRAB_PASSIVE	1
 #define GRAB_AGGRESSIVE	2

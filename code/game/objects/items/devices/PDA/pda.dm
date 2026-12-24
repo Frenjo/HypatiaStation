@@ -73,7 +73,7 @@
 		return FALSE
 
 	var/mob/M = loc
-	if(M.stat || M.restrained() || M.paralysis || M.stunned || M.weakened)
+	if(M.stat || M.restrained() || M.is_paralysed() || M.is_stunned() || M.is_weakened())
 		return FALSE
 	if((src in M.contents) || (isturf(loc) && in_range(src, M)))
 		return TRUE

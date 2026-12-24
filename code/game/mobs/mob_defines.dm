@@ -50,7 +50,6 @@
 	var/druggy = 0			//Carbon
 	var/confused = 0		//Carbon
 
-	var/sleeping = 0		//Carbon
 	var/resting = 0			//Carbon
 	var/lying = 0
 	var/lying_prev = 0
@@ -68,10 +67,6 @@
 	var/timeofdeath = 0.0//Living
 
 	var/bodytemperature = 310.055	//98.7 F
-
-	var/paralysis = 0.0
-	var/stunned = 0.0
-	var/weakened = 0.0
 
 	var/shakecamera = 0
 	var/a_intent = "help"	//Living

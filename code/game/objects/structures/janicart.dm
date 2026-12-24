@@ -230,7 +230,7 @@
 		..()
 
 /obj/structure/stool/bed/chair/janicart/relaymove(mob/user, direction)
-	if(user.stat || user.stunned || user.weakened || user.paralysis)
+	if(user.stat || user.is_stunned() || user.is_weakened() || user.is_paralysed())
 		unbuckle()
 	if(istype(user.l_hand, /obj/item/key) || istype(user.r_hand, /obj/item/key))
 		step(src, direction)

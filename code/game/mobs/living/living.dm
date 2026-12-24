@@ -592,7 +592,7 @@ default behaviour is:
 						qdel(G)
 				if(GRAB_NECK)
 					//If the you move when grabbing someone then it's easier for them to break free. Same if the affected mob is immune to stun.
-					if(((world.time - G.assailant.l_move_time < 20 || !L.stunned) && prob(15)) || prob(3))
+					if(((world.time - G.assailant.l_move_time < 20 || !L.is_stunned()) && prob(15)) || prob(3))
 						L.visible_message(SPAN_WARNING("[L] has broken free of [G.assailant]'s headlock!"))
 						qdel(G)
 

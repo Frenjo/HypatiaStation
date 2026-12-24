@@ -133,7 +133,7 @@
 
 /datum/reagent/toxin/cyanide/on_mob_life(mob/living/carbon/C)
 	C.adjustOxyLoss(4 * REM)
-	C.sleeping += 1
+	C.AdjustSleeping(1)
 	. = ..()
 
 /datum/reagent/toxin/minttoxin
@@ -250,7 +250,7 @@
 		if(2 to 199)
 			C.Weaken(30)
 		if(200 to INFINITY)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 	. = ..()
 
 /datum/reagent/toxin/potassium_chloride
@@ -311,9 +311,9 @@
 			C.confused += 2
 			C.drowsyness += 2
 		if(2 to 50)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 		if(51 to INFINITY)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 			C.adjustToxLoss((data["special"] - 50) * REM)
 	data["special"]++
 	. = ..()

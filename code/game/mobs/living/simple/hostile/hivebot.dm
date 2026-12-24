@@ -73,7 +73,7 @@
 
 /datum/component/ranged_attacker/hivebot/can_keep_firing()
 	var/mob/living/parent = parent_datum
-	return ..() && !parent.stunned
+	return ..() && !parent.is_stunned()
 
 /mob/living/simple/hostile/hivebot
 	name = "hivebot"
@@ -180,7 +180,7 @@
 	stop_automated_movement = TRUE
 
 /mob/living/simple/hostile/hivebot/FindTarget()
-	if(stunned)
+	if(is_stunned())
 		return null
 	return ..()
 

@@ -234,7 +234,8 @@
 					dat += "[(occupant.radiation < 10 ? "<font color='blue'>" : "<font color='red'>")]\tRadiation Level %: [occupant.radiation]</FONT><BR>"
 					dat += "[(occupant.getCloneLoss() < 1 ?"<font color='blue'>" : "<font color='red'>")]\tGenetic Tissue Damage %: [occupant.getCloneLoss()]</FONT><BR>"
 					dat += "[(occupant.getBrainLoss() < 1 ?"<font color='blue'>" : "<font color='red'>")]\tApprox. Brain Damage %: [occupant.getBrainLoss()]</FONT><BR>"
-					dat += "Paralysis Summary %: [occupant.paralysis] ([round(occupant.paralysis / 4)] seconds left!)<BR>"
+					var/paralysis_time = occupant.get_status_effect_time(/datum/status_effect/incapacitating/paralysed)
+					dat += "Paralysis Summary %: [round(paralysis_time / STATUS_STEP)] ([round(paralysis_time / (1 SECOND))] seconds left!)<BR>"
 					dat += "Body Temperature: [occupant.bodytemperature-T0C]&deg;C ([occupant.bodytemperature*1.8-459.67]&deg;F)<BR><HR>"
 
 					if(occupant.has_brain_worms())

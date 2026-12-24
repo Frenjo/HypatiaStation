@@ -22,8 +22,7 @@
 	if(world.time < next_pain_time && !force)
 		return
 	if(amount > 10)
-		if(paralysis)
-			paralysis = max(0, paralysis - round(amount / 10))
+		AdjustParalysis(-round(amount / 10))
 	if(amount > 50 && prob(amount / 5))
 		drop_item()
 	var/msg

@@ -320,7 +320,7 @@
 		if(15 to 25)
 			C.drowsyness = max(C.drowsyness, 20)
 		if(25 to INFINITY)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 			C.adjustOxyLoss(-C.getOxyLoss())
 			C.SetWeakened(0)
 			C.SetStunned(0)
@@ -568,7 +568,7 @@
 	C.drowsyness = 0
 	C.stuttering = 0
 	C.confused = 0
-	C.sleeping = 0
+	C.SetSleeping(0)
 	C.jitteriness = 0
 	for(var/datum/disease/D in C.viruses)
 		D.spread = "Remissive"

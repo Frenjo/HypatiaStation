@@ -208,7 +208,7 @@
 		occupant.bodytemperature = max(occupant.bodytemperature, air_contents.temperature) // this is so ugly i'm sorry for doing it i'll fix it later i promise
 		occupant.set_stat(UNCONSCIOUS)
 		if(occupant.bodytemperature < T0C)
-			occupant.sleeping = max(5, (1 / occupant.bodytemperature) * 2000)
+			occupant.SetSleeping(max(5, (1 / occupant.bodytemperature) * 2000))
 			occupant.Paralyse(max(5, (1 / occupant.bodytemperature) * 3000))
 			if(air_contents.gas[/decl/xgm_gas/oxygen] > 2)
 				if(occupant.getOxyLoss()) occupant.adjustOxyLoss(-1)
@@ -279,7 +279,7 @@
 	M.stop_pulling()
 	M.forceMove(src)
 	M.ExtinguishMob()
-	if(M.health > -100 && (M.health < 0 || M.sleeping))
+	if(M.health > -100 && (M.health < 0 || M.is_sleeping()))
 		to_chat(M, SPAN_INFO_B("You feel a cold liquid surround you. Your skin starts to freeze up."))
 	occupant = M
 //	M.metabslow = 1

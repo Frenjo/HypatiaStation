@@ -19,10 +19,9 @@
 	update_canmove()
 
 /mob/living/silicon/robot/proc/clamp_values()
-//	SetStunned(min(stunned, 30))
-	SetParalysis(min(paralysis, 30))
-//	SetWeakened(min(weakened, 20))
-	sleeping = 0
+	if(get_status_effect_time(/datum/status_effect/incapacitating/paralysed) > 1 MINUTE)
+		set_status_effect(/datum/status_effect/incapacitating/paralysed, 1 MINUTE)
+	SetSleeping(0)
 	adjustBruteLoss(0)
 	adjustToxLoss(0)
 	adjustOxyLoss(0)
@@ -49,10 +48,6 @@
 
 	updatehealth()
 
-	if(sleeping)
-		Paralyse(3)
-		sleeping--
-
 	if(resting)
 		Weaken(5)
 
@@ -65,14 +60,9 @@
 			to_chat(src, SPAN_DANGER("SYSTEM ERROR: Critical damage sustained! All modules unresponsive!"))
 
 	if(stat != DEAD) //Alive.
-		if(paralysis || stunned || weakened || !has_power) //Stunned etc.
+		if(is_paralysed() || is_stunned() || is_weakened() || !has_power) //Stunned etc.
 			set_stat(UNCONSCIOUS)
-			if(stunned > 0)
-				AdjustStunned(-1)
-			if(weakened > 0)
-				AdjustWeakened(-1)
-			if(paralysis > 0)
-				AdjustParalysis(-1)
+			if(is_paralysed())
 				blinded = 1
 			else
 				blinded = 0
@@ -240,7 +230,7 @@
 			weaponlock_time = 120
 
 /mob/living/silicon/robot/update_canmove()
-	if(paralysis || stunned || weakened || buckled || lockcharge)
+	if(is_paralysed() || is_stunned() || is_weakened() || buckled || lockcharge)
 		canmove = FALSE
 	else if(frame_type::can_hover && !has_power) // Backup power isn't enough to keep us in the air, and we don't have any legs.
 		canmove = FALSE

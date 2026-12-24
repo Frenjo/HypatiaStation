@@ -3,7 +3,7 @@
 	if(!client)
 		return
 
-	if(sleeping || stat == UNCONSCIOUS)
+	if(is_sleeping() || stat == UNCONSCIOUS)
 		hear_sleep(message)
 		return
 
@@ -50,7 +50,7 @@
 	if(!client)
 		return
 
-	if(sleeping || stat == UNCONSCIOUS)
+	if(is_sleeping() || stat == UNCONSCIOUS)
 		hear_sleep(message)
 		return
 

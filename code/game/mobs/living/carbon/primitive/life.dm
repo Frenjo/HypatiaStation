@@ -153,17 +153,17 @@
 
 /mob/living/carbon/primitive/proc/handle_disabilities()
 	if (disabilities & EPILEPSY)
-		if ((prob(1) && paralysis < 10))
+		if ((prob(1) && get_status_effect_time(/datum/status_effect/incapacitating/paralysed) < 20 SECONDS))
 			to_chat(src, SPAN_WARNING("You have a seizure!"))
 			Paralyse(10)
 	if (disabilities & COUGHING)
-		if ((prob(5) && paralysis <= 1))
+		if ((prob(5) && !is_paralysed()))
 			drop_item()
 			spawn( 0 )
 				emote("cough")
 				return
 	if (disabilities & TOURETTES)
-		if ((prob(10) && paralysis <= 1))
+		if ((prob(10) && !is_paralysed()))
 			Stun(10)
 			spawn( 0 )
 				emote("twitch")
@@ -232,7 +232,7 @@
 		drowsyness--
 		eye_blurry = max(2, eye_blurry)
 		if (prob(5))
-			sleeping += 1
+			AdjustSleeping(1)
 			Paralyse(5)
 
 	if(confused)
@@ -272,16 +272,14 @@
 			Paralyse(10)
 			setHalLoss(99)
 
-		if(paralysis)
-			AdjustParalysis(-1)
+		if(is_paralysed())
 			blinded = 1
 			set_stat(UNCONSCIOUS)
 			if(halloss > 0)
 				adjustHalLoss(-3)
-		else if(sleeping)
+		else if(is_sleeping())
 			handle_dreams()
 			adjustHalLoss(-3)
-			sleeping = max(sleeping-1, 0)
 			blinded = 1
 			set_stat(UNCONSCIOUS)
 			if( prob(10) && health && !hal_crit )
@@ -314,12 +312,6 @@
 			ear_damage = max(ear_damage-0.05, 0)
 
 		//Other
-		if(stunned)
-			AdjustStunned(-1)
-
-		if(weakened)
-			weakened = max(weakened-1,0)	//before you get mad Rockdtben: I done this so update_canmove isn't called multiple times
-
 		if(stuttering)
 			stuttering = max(stuttering-1, 0)
 

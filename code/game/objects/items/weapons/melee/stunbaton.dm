@@ -118,7 +118,7 @@
 
 		L.Stun(stunforce)
 		L.Weaken(stunforce)
-		L.apply_effect(STUTTER, stunforce)
+		L.apply_effect(stunforce, STUTTER)
 
 		L.visible_message(SPAN_DANGER("[L] has been stunned with [src] by [user]!"))
 		playsound(loc, 'sound/weapons/melee/egloves.ogg', 50, 1, -1)

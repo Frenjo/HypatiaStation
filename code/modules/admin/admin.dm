@@ -1039,7 +1039,7 @@ var/global/floorIsLava = 0
 	set name = "Weaken"
 	set desc = "Anti griffin', weaken!"
 
-	M.SetWeakened(200)
+	M.SetWeakened(200, TRUE)
 
 	log_admin("[key_name(usr)] weakened [key_name(M)].")
 	message_admins("\blue [key_name(usr)] weakened [key_name(M)].",1)

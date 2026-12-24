@@ -13,7 +13,7 @@
 		icon_state = "[initial(icon_state)][state]_dead"
 	else if (handcuffed || legcuffed)
 		icon_state = "[initial(icon_state)][state]_cuff"
-	else if (stunned)
+	else if (is_stunned())
 		icon_state = "[initial(icon_state)][state]_stun"
 	else if(lying || resting)
 		icon_state = "[initial(icon_state)][state]_sleep"

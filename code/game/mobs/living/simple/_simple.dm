@@ -95,16 +95,6 @@
 	if(health > maxHealth)
 		health = maxHealth
 
-	var/was_stunned = stunned || paralysis
-	if(stunned)
-		AdjustStunned(-1)
-	if(weakened)
-		AdjustWeakened(-1)
-	if(paralysis)
-		AdjustParalysis(-1)
-	if(was_stunned && !stunned && !paralysis) // Only weakening does this by itself, so we'd be stuck if it wore off first.
-		update_canmove()
-
 	// Movement.
 	if(isnull(client) && !stop_automated_movement && wander && !anchored)
 		if(isturf(loc) && !resting && isnull(buckled) && canmove) // This is so it only moves if it's not inside a closet, genetics machine, etc.
