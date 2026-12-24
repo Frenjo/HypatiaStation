@@ -5,6 +5,13 @@
  */
 /datum/status_effect/speech
 
+// This stays set for as long as they still have something wrong with their speech, see handle_speech_problems().
+/datum/status_effect/speech/on_apply()
+	. = ..()
+	if(ishuman(owner))
+		var/mob/living/carbon/human/human_owner = owner
+		human_owner.speech_problem_flag = 1
+
 /datum/status_effect/speech/stuttering
 
 // This also dulls a little bit of pain, as it's usually from being drunk.

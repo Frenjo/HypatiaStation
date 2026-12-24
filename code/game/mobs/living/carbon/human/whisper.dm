@@ -33,6 +33,10 @@
 	else
 		speaking = get_default_language()
 
+	// This is already done by handle_speech_problems() if we're whispering through say().
+	if(is_stuttering())
+		message = stutter(message)
+
 	whisper_say(message, speaking, alt_name)
 
 
@@ -65,10 +69,6 @@
 	var/obj/item/clothing/mask/gas/voice/ninja/ninja_mask = wear_mask
 	if(istype(ninja_mask) && !ninja_mask.is_mimicking())
 		message = ninja_mask.garble_message(message)
-
-	//TODO: handle_speech_problems
-	if(is_stuttering())
-		message = stutter(message)
 
 	var/list/listening = hearers(message_range, src)
 	listening |= src

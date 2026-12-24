@@ -126,12 +126,12 @@
 
 /proc/slur(phrase)
 	phrase = html_decode(phrase)
-	var/leng = length(phrase)
-	var/counter = length(phrase)
+	var/leng = length_char(phrase)
+	var/counter = length_char(phrase)
 	var/newphrase = ""
 	var/newletter = ""
 	while(counter >= 1)
-		newletter = copytext(phrase, (leng - counter) + 1, (leng - counter) + 2)
+		newletter = copytext_char(phrase, (leng - counter) + 1, (leng - counter) + 2)
 		if(rand(1, 3) == 3)
 			if(lowertext(newletter) == "o")
 				newletter = "u"
@@ -153,16 +153,16 @@
 			//if(13)	newletter="<small>[newletter]</small>"
 		newphrase += "[newletter]"
 		counter -= 1
-	return newphrase
+	return copytext(sanitize(newphrase), 1, MAX_MESSAGE_LEN)
 
 /proc/stutter(n)
 	var/te = html_decode(n)
 	var/t = ""//placed before the message. Not really sure what it's for.
-	n = length(n)//length of the entire word
+	n = length_char(te)//length of the entire word
 	var/p = null
 	p = 1//1 is the start of any word
 	while(p <= n)//while P, which starts at 1 is less or equal to N which is the length.
-		var/n_letter = copytext(te, p, p + 1)//copies text from a certain distance. In this case, only one letter at a time.
+		var/n_letter = copytext_char(te, p, p + 1)//copies text from a certain distance. In this case, only one letter at a time.
 		if(prob(80) && (ckey(n_letter) in list("b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "p", "q", "r", "s", "t", "v", "w", "x", "y", "z")))
 			if(prob(10))
 				n_letter = "[n_letter]-[n_letter]-[n_letter]-[n_letter]" //replaces the current letter with this instead.

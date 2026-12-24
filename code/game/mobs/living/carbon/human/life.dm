@@ -1152,15 +1152,14 @@
 			blinded = 1
 
 		//Ears
-		if(!is_deaf())
-			if(istype(l_ear, /obj/item/clothing/ears/earmuffs) || istype(r_ear, /obj/item/clothing/ears/earmuffs))	//resting your ears with earmuffs heals ear damage faster
-				ear_damage = max(ear_damage - 0.15, 0)
-				deafen(1)
-			else if(ear_damage < 25)	//ear damage heals slowly under this threshold. otherwise you'll need earmuffs
-				ear_damage = max(ear_damage-0.05, 0)
+		if(istype(l_ear, /obj/item/clothing/ears/earmuffs) || istype(r_ear, /obj/item/clothing/ears/earmuffs))	//resting your ears with earmuffs heals ear damage faster
+			ear_damage = max(ear_damage - 0.15, 0)
+			deafen(1)
+		else if(!is_deaf() && ear_damage < 25)	//ear damage heals slowly under this threshold. otherwise you'll need earmuffs
+			ear_damage = max(ear_damage-0.05, 0)
 
 		//Other
-		if(is_stunned() || is_stuttering() || is_slurring() || is_silenced())
+		if(is_stunned())
 			speech_problem_flag = 1
 
 		if(druggy)

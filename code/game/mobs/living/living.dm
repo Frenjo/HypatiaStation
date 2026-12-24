@@ -396,6 +396,12 @@ default behaviour is:
 	set_blurriness(0)
 	set_deafness(0)
 	ear_damage = 0
+
+	// fix their speech
+	set_stuttering(0)
+	set_slurring(0)
+	set_silence(0)
+
 	heal_overall_damage(getBruteLoss(), getFireLoss())
 
 	// fix all of our organs

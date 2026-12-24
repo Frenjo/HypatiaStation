@@ -189,6 +189,9 @@
 /mob/proc/is_slurring()
 	return isnotnull(get_status_effect(/datum/status_effect/speech/slurring))
 
+/mob/proc/set_slurring(amount)
+	set_status_effect(/datum/status_effect/speech/slurring, STATUS_STEPS(amount))
+
 /mob/proc/adjust_slurring(amount)
 	adjust_status_steps(/datum/status_effect/speech/slurring, amount)
 

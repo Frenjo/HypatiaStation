@@ -222,6 +222,10 @@
 		message = slur(message)
 		verbage = pick("stammers","stutters")
 		handled = 1
+	if(is_stuttering())
+		message = stutter(message)
+		verbage = pick("stammers", "stutters")
+		handled = 1
 
 	var/braindam = getBrainLoss()
 	if(braindam >= 60)
