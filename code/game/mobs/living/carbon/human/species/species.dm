@@ -97,6 +97,9 @@
 		"eyes" =	/obj/item/organ/internal/eyes,
 		"appendix" =	/obj/item/organ/internal/appendix
 	)
+	// The names and typepaths of the brains that it can pick from in character setup, or null if there's no choice.
+	// The first one is added to has_organ as the default.
+	var/list/brain_choices = null
 
 	var/has_appendix = TRUE				// Whether it's born with an appendix.
 	var/has_bones = TRUE				// Whether its limbs can be fractured.
@@ -138,6 +141,13 @@
 	. = ..()
 	if(!has_appendix)
 		has_organ -= "appendix"
+	if(length(brain_choices))
+		has_organ["brain"] = brain_choices[brain_choices[1]]
+
+// Returns TRUE if our brain is a synthetic one, which ordinary brains can't be swapped with.
+/decl/species/proc/has_digital_brain()
+	var/obj/item/organ/internal/brain/brain_type = has_organ["brain"]
+	return isnotnull(brain_type) && isnotnull(initial(brain_type.digital_type))
 
 // Handles creation of mob organs.
 /decl/species/proc/create_organs(mob/living/carbon/human/H)

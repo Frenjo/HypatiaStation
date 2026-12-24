@@ -359,6 +359,15 @@
 						if("Mechanical")
 							organ_data[organ] = "mechanical"
 
+				if("brain")
+					var/decl/species/species_decl = GET_DECL_INSTANCE(species)
+					if(!length(species_decl.brain_choices))
+						return
+					var/new_brain = input(user, "What kind of brain do you want to have?") as null | anything in species_decl.brain_choices
+					if(isnull(new_brain))
+						return
+					brain_choice = new_brain
+
 				if("skin_style")
 					var/skin_style_name = input(user, "Select a new skin style.") as null | anything in list("default1", "default2", "default3")
 					if(!skin_style_name)

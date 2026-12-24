@@ -70,6 +70,7 @@
 	// maps each organ to either null(intact), "cyborg" or "amputated"
 	// will probably not be able to do this for head and torso ;)
 	var/list/organ_data = list()
+	var/brain_choice = null // The name of the brain we've picked, for species that have a choice.
 
 	var/list/player_alt_titles = list()		// the default name of a job like "Medical Doctor"
 
@@ -120,6 +121,11 @@
 	CLOSE_BROWSER(user, "window=preferences")
 	SHOW_BROWSER(user, dat, "window=disabil;size=350x300")
 
+// Returns the name of the brain that we'll have, or null if our species doesn't have a choice.
+/datum/preferences/proc/get_brain_choice()
+	var/decl/species/species_decl = GET_DECL_INSTANCE(species)
+	return sanitize_inlist(brain_choice, species_decl.brain_choices)
+
 /datum/preferences/proc/copy_to(mob/living/carbon/human/character, safety = 0)
 	if(be_random_name)
 		real_name = random_name(gender)
@@ -169,6 +175,15 @@
 	character.f_style = f_style
 
 	character.skills = skills
+
+	// Swap their brain for the kind that they've picked.
+	var/chosen_brain = get_brain_choice()
+	if(isnotnull(chosen_brain))
+		var/brain_type = character.species.brain_choices[chosen_brain]
+		var/obj/item/organ/internal/old_brain = character.internal_organs_by_name["brain"]
+		if(old_brain?.type != brain_type)
+			var/obj/item/organ/internal/new_brain = new brain_type()
+			new_brain.insert_into(character)
 
 	// Destroy/cyborgize organs.
 	for(var/name in organ_data)

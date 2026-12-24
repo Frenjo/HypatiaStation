@@ -16,6 +16,7 @@
 	decays = FALSE // Otherwise cloning and man-machine interfaces would turn into a race.
 
 	var/mob/living/brain/brainmob = null // Whoever we belonged to, or null if we're still inside of them.
+	var/digital_type = null // The typepath of the synthetic brain that this becomes when it's taken out, or null if it's an ordinary one.
 
 /obj/item/organ/internal/brain/Destroy()
 	QDEL_NULL(brainmob)
@@ -32,6 +33,21 @@
 	if(isnotnull(H.mind))
 		H.mind.transfer_to(brainmob)
 	to_chat(brainmob, SPAN_INFO("You feel slightly disoriented. That's normal when you're just a brain."))
+
+// This is called once we've been taken out of somebody, and brings their mind with us.
+// H can also be the brain mob of a severed head.
+// Returns whatever they've ended up inside of, which isn't us if we're a synthetic brain.
+/obj/item/organ/internal/brain/proc/finish_removal(mob/living/carbon/H)
+	RETURN_TYPE(/obj/item)
+
+	if(isnull(digital_type))
+		transfer_identity(H)
+		return src
+
+	var/obj/item/mmi/digital/digital_brain = new digital_type(loc)
+	digital_brain.transfer_identity(H)
+	qdel(src)
+	return digital_brain
 
 /obj/item/organ/internal/brain/get_examine_text()
 	. = ..()
@@ -61,6 +77,9 @@
 
 	var/mob/living/carbon/human/H = M
 	if(H.brain_op_stage == 4 && H.has_organ("head"))
+		if(H.species.has_digital_brain())
+			to_chat(user, SPAN_WARNING("There's nothing inside of [H]'s head to connect \the [src] to."))
+			return
 		for(var/mob/O in viewers(M, null))
 			if(O == (user || M))
 				continue

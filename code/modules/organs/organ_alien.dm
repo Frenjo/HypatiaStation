@@ -44,6 +44,21 @@
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "scroll"
 
+//SYNTHETIC ORGANS.
+/obj/item/organ/internal/brain/circuit
+	name = /obj/item/mmi/digital/robot::name
+	desc = /obj/item/mmi/digital/robot::desc
+	icon = /obj/item/mmi/digital/robot::icon
+	icon_state = /obj/item/mmi/digital/robot::icon_state
+	digital_type = /obj/item/mmi/digital/robot
+
+/obj/item/organ/internal/brain/positronic
+	name = /obj/item/mmi/digital/positronic::name
+	desc = /obj/item/mmi/digital/positronic::desc
+	icon = /obj/item/mmi/digital/positronic::icon
+	icon_state = /obj/item/mmi/digital/positronic::icon_state
+	digital_type = /obj/item/mmi/digital/positronic
+
 //SLIME PERSON ORGANS.
 /obj/item/organ/internal/brain/slime
 	name = "slime core"

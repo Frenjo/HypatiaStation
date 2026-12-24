@@ -164,6 +164,7 @@
 // Digital
 /obj/item/mmi/digital
 	var/searching = FALSE
+	var/organ_type = null // The typepath of the organ that this becomes when it's put inside of somebody.
 
 // This can't wait for initialise(), as transfer_identity() is usually called straight after we're created.
 /obj/item/mmi/digital/New()
@@ -199,7 +200,7 @@
 	if(isnull(C))
 		return
 	var/response = alert(C, "Someone is requesting a personality for a synthetic brain. Would you like to play as one?", "Synthetic brain request", "Yes", "No", "Never for this round")
-	if(isnull(C) || brainmob.key || !searching)
+	if(GC_DESTROYED(src) || isnull(C) || brainmob.key || !searching)
 		return // Handles logouts that happen whilst the alert is waiting for a response, and responses issued after a brain has been located.
 	if(response == "Yes")
 		transfer_personality(C.mob)
@@ -214,6 +215,14 @@
 	brainmob.timeofhostdeath = H.timeofdeath
 	if(isnotnull(H.mind))
 		H.mind.transfer_to(brainmob)
+
+// Puts us and whoever we contain inside of somebody as their brain, which is the opposite of the brain's finish_removal().
+/obj/item/mmi/digital/proc/insert_into(mob/living/carbon/human/H)
+	var/obj/item/organ/internal/brain/new_brain = new organ_type()
+	new_brain.insert_into(H)
+	H.brain_op_stage = 3
+	brainmob.mind?.transfer_to(H)
+	qdel(src)
 
 /obj/item/mmi/digital/proc/transfer_personality(mob/candidate)
 	searching = FALSE
@@ -230,7 +239,7 @@
 	T.visible_message(SPAN_INFO("\The [src] chimes quietly."))
 
 /obj/item/mmi/digital/proc/reset_search() // We give the players sixty seconds to decide, then reset the timer.
-	if(isnotnull(brainmob?.key))
+	if(GC_DESTROYED(src) || isnotnull(brainmob?.key))
 		return
 
 	searching = FALSE
@@ -272,6 +281,8 @@
 	matter_amounts = /datum/design/posibrain::materials
 	origin_tech = /datum/design/posibrain::req_tech
 
+	organ_type = /obj/item/organ/internal/brain/positronic
+
 /obj/item/mmi/digital/positronic/New()
 	. = ..()
 	brainmob.name = "[pick(list("PBU", "HIU", "SINA", "ARMA", "OSI"))]-[rand(100, 999)]"
@@ -298,6 +309,8 @@
 
 	matter_amounts = /datum/design/robobrain::materials
 	origin_tech = /datum/design/robobrain::req_tech
+
+	organ_type = /obj/item/organ/internal/brain/circuit
 
 /obj/item/mmi/digital/robot/New()
 	. = ..()

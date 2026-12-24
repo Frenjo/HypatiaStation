@@ -568,10 +568,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			if(LOWER_TORSO)
 				to_chat(owner, SPAN_WARNING("You are now sterile."))
 			if(HEAD)
-				if(HAS_SPECIES_FLAGS(owner.species, SPECIES_FLAG_IS_SYNTHETIC))
-					organ= new /obj/item/organ/external/head/posi(owner.loc, owner)
-				else
-					organ= new /obj/item/organ/external/head(owner.loc, owner)
+				organ = new /obj/item/organ/external/head(owner.loc, owner)
 				owner.u_equip(owner.glasses)
 				owner.u_equip(owner.head)
 				owner.u_equip(owner.l_ear)
@@ -1004,9 +1001,6 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	var/obj/item/organ/internal/brain/brain = null // The brain that's inside of us, or null if it's been taken out.
 	var/brain_op_stage = 0
 
-/obj/item/organ/external/head/posi
-	name = "robotic head"
-
 /obj/item/organ/external/head/New(loc, mob/living/carbon/human/H)
 	if(istype(H))
 		src.icon_state = H.gender == MALE? "head_m" : "head_f"
@@ -1097,15 +1091,9 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 				brainmob.attack_log += "\[[time_stamp()]\]<font color='orange'> Debrained by [user.name] ([user.ckey]) with [I.name] (INTENT: [uppertext(user.a_intent)])</font>"
 				msg_admin_attack("[user] ([user.ckey]) debrained [brainmob] ([brainmob.ckey]) (INTENT: [uppertext(user.a_intent)]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)")
 
-				if(istype(src, /obj/item/organ/external/head/posi))
-					var/obj/item/mmi/digital/positronic/B = new(loc)
-					user.put_in_hands(B)
-					B.transfer_identity(brainmob)
-					QDEL_NULL(brain)
-				else if(isnotnull(brain))
+				if(isnotnull(brain))
 					brain.forceMove(loc)
-					user.put_in_hands(brain)
-					brain.transfer_identity(brainmob)
+					user.put_in_hands(brain.finish_removal(brainmob))
 					brain = null
 
 				brain_op_stage = 4.0

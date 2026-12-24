@@ -26,7 +26,7 @@
 				if(ishuman(target) || isprimitive(target))
 					var/mob/living/carbon/C = target
 					var/obj/item/organ/internal/brain/B = C.take_brain(C.loc)
-					B?.transfer_identity(C) // Their brain could already be taken out.
+					B?.finish_removal(C) // Their brain could already be taken out.
 				target.gib()
 			if("disintegrate")
 				target.dust()

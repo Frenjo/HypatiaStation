@@ -313,7 +313,8 @@
 	var/mob/living/silicon/robot/O = new /mob/living/silicon/robot(loc)
 	var/mmi_type = O.mmi_types_by_title[mind?.job_alt_title ? mind.job_alt_title : mind?.assigned_job?.title]
 	if(isnull(mmi_type)) // Anybody who didn't start as a cyborg keeps the kind of brain that they already have.
-		mmi_type = HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC) ? /obj/item/mmi/digital/positronic : /obj/item/mmi
+		var/obj/item/organ/internal/brain/brain = internal_organs_by_name["brain"]
+		mmi_type = brain?.digital_type || /obj/item/mmi
 
 	O.gender = gender
 	O.invisibility = 0
