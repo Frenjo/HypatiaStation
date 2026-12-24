@@ -31,9 +31,5 @@
 	if(medHUD)
 		process_med_hud(src, 1)
 
-/mob/living/silicon/pai/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = maxHealth
-		set_stat(CONSCIOUS)
-	else
-		health = maxHealth - getBruteLoss() - getFireLoss()
+/mob/living/silicon/pai/get_total_damage()
+	return getBruteLoss() + getFireLoss()

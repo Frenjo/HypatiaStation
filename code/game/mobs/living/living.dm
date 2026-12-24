@@ -153,15 +153,8 @@ default behaviour is:
 	set hidden = 1
 	if((src.health < 0 && src.health > -95.0))
 		src.adjustOxyLoss(src.health + 200)
-		src.health = 100 - src.getOxyLoss() - src.getToxLoss() - src.getFireLoss() - src.getBruteLoss()
+		updatehealth()
 		to_chat(src, SPAN_INFO("You have given up life and succumbed to death."))
-
-/mob/living/proc/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = 100
-		set_stat(CONSCIOUS)
-	else
-		health = maxHealth - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss() - getCloneLoss()
 
 //This proc is used for mobs which are affected by pressure to calculate the amount of pressure that actually
 //affects them once clothing is factored in. ~Errorage
@@ -191,104 +184,6 @@ default behaviour is:
 //	if(ishuman(src))
 		//to_world("[src] ~ [src.bodytemperature] ~ [temperature]")
 	return temperature
-
-
-// ++++ROCKDTBEN++++ MOB PROCS -- Ask me before touching.
-// Stop! ... Hammertime! ~Carn
-// I touched them without asking... I'm soooo edgy ~Erro (added nodamage checks)
-
-/mob/living/proc/getBruteLoss()
-	return bruteloss
-
-/mob/living/proc/adjustBruteLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	bruteloss = min(max(bruteloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/getOxyLoss()
-	return oxyloss
-
-/mob/living/proc/adjustOxyLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	oxyloss = min(max(oxyloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/setOxyLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	oxyloss = amount
-
-/mob/living/proc/getToxLoss()
-	return toxloss
-
-/mob/living/proc/adjustToxLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	toxloss = min(max(toxloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/setToxLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	toxloss = amount
-
-/mob/living/proc/getFireLoss()
-	return fireloss
-
-/mob/living/proc/adjustFireLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	fireloss = min(max(fireloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/getCloneLoss()
-	return cloneloss
-
-/mob/living/proc/adjustCloneLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	cloneloss = min(max(cloneloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/setCloneLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	cloneloss = amount
-
-/mob/living/proc/getBrainLoss()
-	return brainloss
-
-/mob/living/proc/adjustBrainLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	brainloss = min(max(brainloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/setBrainLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	brainloss = amount
-
-// How worn out we are, which is separate from our health. See /datum/status_effect/stamina_loss.
-/mob/living/proc/get_stamina_loss()
-	var/datum/status_effect/stamina_loss/effect = get_status_effect(/datum/status_effect/stamina_loss)
-	return effect?.amount || 0
-
-// Wears us out, up to the provided limit.
-/mob/living/proc/take_stamina_damage(amount, limit = STAMINA_LOSS_MAX)
-	if(amount <= 0 || stat == DEAD || has_trait(/decl/trait/godmode))
-		return
-	var/datum/status_effect/incapacitating/exhausted/exhaustion = get_status_effect(/datum/status_effect/incapacitating/exhausted)
-	if(isnotnull(exhaustion) && !exhaustion.take_hit(amount))
-		return
-
-	apply_status_effect(/datum/status_effect/stamina_loss, STAMINA_RECOVERY_TIME)
-	var/datum/status_effect/stamina_loss/effect = get_status_effect(/datum/status_effect/stamina_loss)
-	effect?.add_damage(amount, limit)
-
-/mob/living/proc/getMaxHealth()
-	return maxHealth
-
-/mob/living/proc/setMaxHealth(newMaxHealth)
-	maxHealth = newMaxHealth
-
-// ++++ROCKDTBEN++++ MOB PROCS //END
 
 
 /mob/proc/get_contents()
@@ -327,34 +222,6 @@ default behaviour is:
 	var/obj/item/organ/external/def_zone = ran_zone(t)
 	return def_zone
 
-
-// heal ONE external organ, organ gets randomly selected from damaged ones.
-/mob/living/proc/heal_organ_damage(brute, burn)
-	adjustBruteLoss(-brute)
-	adjustFireLoss(-burn)
-	src.updatehealth()
-
-// damage ONE external organ, organ gets randomly selected from damaged ones.
-/mob/living/proc/take_organ_damage(brute, burn)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	adjustBruteLoss(brute)
-	adjustFireLoss(burn)
-	src.updatehealth()
-
-// heal MANY external organs, in random order
-/mob/living/proc/heal_overall_damage(brute, burn)
-	adjustBruteLoss(-brute)
-	adjustFireLoss(-burn)
-	src.updatehealth()
-
-// damage MANY external organs, in random order
-/mob/living/proc/take_overall_damage(brute, burn, used_weapon = null)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	adjustBruteLoss(brute)
-	adjustFireLoss(burn)
-	src.updatehealth()
 
 /mob/living/proc/restore_all_organs()
 	return

@@ -544,9 +544,9 @@
 					if(ishuman(L))
 						var/mob/living/carbon/human/H = L
 						if(!istype(H.wear_suit, /obj/item/clothing/suit/space/mailmanvoid) || !istype(H.head, /obj/item/clothing/head/helmet/space/mailmanvoid))
-							L.take_overall_damage(20, 0, "Blunt Trauma")//horribly maim any living creature jumping down disposals.  c'est la vie
+							L.take_overall_damage(20, 0, used_weapon = "Blunt Trauma")//horribly maim any living creature jumping down disposals.  c'est la vie
 					else
-						L.take_overall_damage(20, 0, "Blunt Trauma")//horribly maim any living creature jumping down disposals.  c'est la vie
+						L.take_overall_damage(20, 0, used_weapon = "Blunt Trauma")//horribly maim any living creature jumping down disposals.  c'est la vie
 
 		if(has_fat_guy && prob(2)) // chance of becoming stuck per segment if contains a fat guy
 			active = 0

@@ -1,9 +1,6 @@
-/mob/living/silicon/robot/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = maxHealth
-		set_stat(CONSCIOUS)
-		return
-	health = maxHealth - (getBruteLoss() + getFireLoss())
+// Only damage to our parts counts, which is always one of these.
+/mob/living/silicon/robot/get_total_damage()
+	return getBruteLoss() + getFireLoss()
 
 // Returns the health that we have to be below to lose the use of our modules.
 /mob/living/silicon/robot/proc/get_critical_health()
@@ -68,36 +65,19 @@
 		return
 	var/datum/robot_component/picked = pick(parts)
 	picked.heal_damage(brute, burn)
+	updatehealth()
 
-/mob/living/silicon/robot/take_organ_damage(brute = 0, burn = 0, sharp = 0, edge = 0)
-	var/list/components = get_damageable_components()
-	if(!length(components))
+/mob/living/silicon/robot/take_organ_damage(brute = 0, burn = 0, sharp = FALSE, edge = FALSE)
+	if(has_trait(/decl/trait/godmode))
+		return
+	var/list/datum/robot_component/parts = get_damageable_components()
+	if(!length(parts))
 		return
 
-	 //Combat shielding absorbs a percentage of damage directly into the cell.
-	if(module_active && istype(module_active, /obj/item/robot_module/combat_shield))
-		var/obj/item/robot_module/combat_shield/shield = module_active
-		//Shields absorb a certain percentage of damage based on their power setting.
-		var/absorb_brute = brute * shield.shield_level
-		var/absorb_burn = burn * shield.shield_level
-		var/cost = (absorb_brute + absorb_burn) * 100
-
-		cell.charge -= cost
-		if(cell.charge <= 0)
-			cell.charge = 0
-			to_chat(src, SPAN_WARNING("Your shield has overloaded!"))
-		else
-			brute -= absorb_brute
-			burn -= absorb_burn
-			to_chat(src, SPAN_WARNING("Your shield absorbs some of the impact!"))
-
-	var/datum/robot_component/armour/A = get_armour()
-	if(A)
-		A.take_damage(brute, burn, sharp, edge)
-		return
-
-	var/datum/robot_component/C = pick(components)
-	C.take_damage(brute, burn, sharp, edge)
+	var/damage_multiplier = absorb_with_shield(brute, burn)
+	var/datum/robot_component/picked = get_armour() || pick(parts)
+	picked.take_damage(brute * damage_multiplier, burn * damage_multiplier, sharp, edge)
+	updatehealth()
 
 /mob/living/silicon/robot/heal_overall_damage(brute, burn)
 	var/list/datum/robot_component/parts = get_damaged_components(brute, burn)
@@ -114,32 +94,21 @@
 		burn -= (burn_was-picked.electronics_damage)
 
 		parts -= picked
+	updatehealth()
 
-/mob/living/silicon/robot/take_overall_damage(brute = 0, burn = 0, sharp = 0, used_weapon = null)
+/mob/living/silicon/robot/take_overall_damage(brute = 0, burn = 0, sharp = FALSE, edge = FALSE, used_weapon = null)
 	if(has_trait(/decl/trait/godmode))
 		return	//godmode
 	var/list/datum/robot_component/parts = get_damageable_components()
 
-	 //Combat shielding absorbs a percentage of damage directly into the cell.
-	if(module_active && istype(module_active, /obj/item/robot_module/combat_shield))
-		var/obj/item/robot_module/combat_shield/shield = module_active
-		//Shields absorb a certain percentage of damage based on their power setting.
-		var/absorb_brute = brute * shield.shield_level
-		var/absorb_burn = burn * shield.shield_level
-		var/cost = (absorb_brute + absorb_burn) * 100
+	var/damage_multiplier = absorb_with_shield(brute, burn)
+	brute *= damage_multiplier
+	burn *= damage_multiplier
 
-		cell.charge -= cost
-		if(cell.charge <= 0)
-			cell.charge = 0
-			to_chat(src, SPAN_WARNING("Your shield has overloaded!"))
-		else
-			brute -= absorb_brute
-			burn -= absorb_burn
-			to_chat(src, SPAN_WARNING("Your shield absorbs some of the impact!"))
-
-	var/datum/robot_component/armour/A = get_armour()
-	if(A)
-		A.take_damage(brute, burn, sharp)
+	var/datum/robot_component/armour/armour = get_armour()
+	if(armour)
+		armour.take_damage(brute, burn, sharp, edge)
+		updatehealth()
 		return
 
 	while(length(parts) && (brute > 0 || burn > 0))
@@ -148,9 +117,25 @@
 		var/brute_was = picked.brute_damage
 		var/burn_was = picked.electronics_damage
 
-		picked.take_damage(brute,burn)
+		picked.take_damage(brute, burn, sharp, edge)
 
 		brute -= (picked.brute_damage - brute_was)
 		burn -= (picked.electronics_damage - burn_was)
 
 		parts -= picked
+	updatehealth()
+
+// Combat shielding absorbs some of the damage into our cell, depending on its power setting.
+// Returns how much of the damage still gets through, from 0 to 1.
+/mob/living/silicon/robot/proc/absorb_with_shield(brute, burn)
+	var/obj/item/robot_module/combat_shield/shield = module_active
+	if(!istype(shield) || isnull(cell))
+		return 1
+
+	cell.charge -= (brute + burn) * shield.shield_level * 100
+	if(cell.charge <= 0)
+		cell.charge = 0
+		to_chat(src, SPAN_WARNING("Your shield has overloaded!"))
+		return 1
+	to_chat(src, SPAN_WARNING("Your shield absorbs some of the impact!"))
+	return 1 - shield.shield_level

@@ -38,12 +38,8 @@
 
 	set_stat(UNCONSCIOUS)
 
-/mob/living/silicon/hivebot_mainframe/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = maxHealth
-		set_stat(CONSCIOUS)
-		return
-	health = maxHealth - getBruteLoss() - getFireLoss()
+/mob/living/silicon/hivebot_mainframe/get_total_damage()
+	return getBruteLoss() + getFireLoss()
 
 // We're destroyed as soon as our health runs out, the same as the rest of the hive's structures.
 /mob/living/silicon/hivebot_mainframe/get_death_health()

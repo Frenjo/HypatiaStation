@@ -114,7 +114,7 @@
 		adjustBruteLoss(30)
 		if ((O.icon_state == "flaming" && !( shielded )))
 			adjustFireLoss(40)
-		health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+		updatehealth()
 	return
 
 //mob/living/carbon/primitive/bullet_act(var/obj/projectile/Proj)taken care of in living
@@ -131,7 +131,7 @@
 				visible_message(SPAN_DANGER("[M] bites [src]!")) // "bites" sounds much better than "has bit" or "has bitten"
 				var/damage = rand(1, 5)
 				adjustBruteLoss(damage)
-				health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+				updatehealth()
 				if(iscarbon(M))
 					var/mob/living/carbon/biter = M
 					biter.spread_jungle_fever(src)
@@ -293,16 +293,16 @@
 		if(EX_ACT_DEVASTATING)
 			if(stat != DEAD)
 				adjustBruteLoss(200)
-				health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+				updatehealth()
 		if(EX_ACT_HEAVY)
 			if(stat != DEAD)
 				adjustBruteLoss(60)
 				adjustFireLoss(60)
-				health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+				updatehealth()
 		if(EX_ACT_LIGHT)
 			if(stat != DEAD)
 				adjustBruteLoss(30)
-				health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+				updatehealth()
 			if(prob(50))
 				Paralyse(10)
 		else
@@ -311,7 +311,7 @@
 /mob/living/carbon/primitive/blob_act()
 	if(stat != DEAD)
 		adjustFireLoss(60)
-		health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+		updatehealth()
 	if(prob(50))
 		Paralyse(10)
 	if(stat == DEAD && client)

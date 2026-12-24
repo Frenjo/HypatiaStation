@@ -42,9 +42,6 @@
 	. = ..()
 	client.show_all_host_icons()
 
-/mob/living/carbon/alien/adjustToxLoss(amount)
-	..()
-
 /mob/living/carbon/alien/u_equip(obj/item/W)
 	return
 

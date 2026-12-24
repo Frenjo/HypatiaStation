@@ -120,7 +120,7 @@
 			message = SPAN_NOTICE("You repair [src]!"),
 			others_message = SPAN_NOTICE("[user] repairs [src]!")
 		))
-			health = min(maxHealth, health + 25)
+			repair_damage(25)
 		return TRUE
 
 	return ..()

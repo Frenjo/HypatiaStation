@@ -1,24 +1,21 @@
-//Updates the mob's health from organs and mob damage variables
+// This is what turns a badly burnt body into a husk.
 /mob/living/carbon/human/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = species.total_health
-		set_stat(CONSCIOUS)
-		return
-	var/total_burn	= 0
-	var/total_brute	= 0
-	for(var/obj/item/organ/external/O in organs)	//hardcoded to streamline things a bit
-		total_brute	+= O.brute_dam
-		total_burn	+= O.burn_dam
-
-	var/oxy_l = (HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BREATHE) ? 0 : getOxyLoss())
-	var/tox_l = (HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_POISON) ? 0 : getToxLoss())
-	var/clone_l = getCloneLoss()
-
-	health = species.total_health - oxy_l - tox_l - clone_l - total_burn - total_brute
+	. = ..()
 	//TODO: fix husking
-	if(((species.total_health - total_burn) < CONFIG_GET(/decl/configuration_entry/health_threshold_dead)) && stat == DEAD)
+	if(stat == DEAD && get_full_health() - getFireLoss() < CONFIG_GET(/decl/configuration_entry/health_threshold_dead))
 		ChangeToHusk()
-	return
+
+/mob/living/carbon/human/get_full_health()
+	return species.total_health
+
+/mob/living/carbon/human/get_total_damage()
+	. = getCloneLoss()
+	for(var/obj/item/organ/external/limb in organs)
+		. += limb.brute_dam + limb.burn_dam
+	if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BREATHE))
+		. += getOxyLoss()
+	if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_POISON))
+		. += getToxLoss()
 
 /mob/living/carbon/human/getBrainLoss()
 	var/res = brainloss
@@ -190,7 +187,9 @@
 //Damages ONE external organ, organ gets randomly selected from damagable ones.
 //It automatically updates damage overlays if necesary
 //It automatically updates health status
-/mob/living/carbon/human/take_organ_damage(brute, burn, sharp = 0, edge = 0)
+/mob/living/carbon/human/take_organ_damage(brute, burn, sharp = FALSE, edge = FALSE)
+	if(has_trait(/decl/trait/godmode))
+		return
 	var/list/obj/item/organ/external/parts = get_damageable_organs()
 	if(!length(parts))
 		return
@@ -226,7 +225,7 @@
 		UpdateDamageIcon()
 
 // damage MANY external organs, in random order
-/mob/living/carbon/human/take_overall_damage(brute, burn, sharp = 0, edge = 0, used_weapon = null)
+/mob/living/carbon/human/take_overall_damage(brute, burn, sharp = FALSE, edge = FALSE, used_weapon = null)
 	if(has_trait(/decl/trait/godmode))
 		return	//godmode
 	var/list/obj/item/organ/external/parts = get_damageable_organs()
@@ -295,7 +294,7 @@ This function restores all organs.
 		..(damage, damagetype, def_zone, blocked)
 		return TRUE
 
-	if(blocked >= 2)
+	if(blocked >= 2 || has_trait(/decl/trait/godmode))
 		return FALSE
 
 	var/obj/item/organ/external/organ = null

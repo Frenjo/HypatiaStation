@@ -4,6 +4,9 @@
 	icon = 'icons/mob/blob.dmi'
 	icon_state = "blob_spore_temp"
 
+	maxHealth = 60
+	health = 60
+
 	hud_type = /datum/hud/blob
 
 	pass_flags = PASS_FLAG_BLOB
@@ -32,7 +35,7 @@
 	set background = BACKGROUND_ENABLED
 
 	clamp_values()
-	UpdateDamage()
+	updatehealth()
 	if(health < 0)
 		src.dust()
 
@@ -41,11 +44,6 @@
 	if(stat)
 		set_stat(CONSCIOUS)
 	return
-
-/mob/living/blob/proc/UpdateDamage()
-	health = 60 - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
-	return
-
 
 /mob/living/blob/death(gibbed)
 	ghostize()

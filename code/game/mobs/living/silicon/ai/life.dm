@@ -44,15 +44,10 @@
 		if(SILICON_HUD_MEDICAL)
 			process_med_hud(src, 0, eyeobj)
 
-/mob/living/silicon/ai/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = maxHealth
-		set_stat(CONSCIOUS)
-	else
-		if(fire_res_on_core)
-			health = maxHealth - getOxyLoss() - getToxLoss() - getBruteLoss()
-		else
-			health = maxHealth - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+/mob/living/silicon/ai/get_total_damage()
+	. = getOxyLoss() + getToxLoss() + getBruteLoss()
+	if(!fire_res_on_core)
+		. += getFireLoss()
 
 /mob/living/silicon/ai/proc/update_power_status()
 	. = FALSE

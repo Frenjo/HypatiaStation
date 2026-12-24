@@ -86,22 +86,22 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 					var/word = pick("dizzy", "woosey", "faint")
 					to_chat(src, SPAN_WARNING("You feel [word]."))
 				if(oxyloss < 20)
-					oxyloss += 3
+					adjustOxyLoss(3)
 			if(BLOOD_VOLUME_BAD to BLOOD_VOLUME_OKAY)
 				if(!pale)
 					pale = 1
 					update_body()
 				adjust_blurriness(6)
 				if(oxyloss < 50)
-					oxyloss += 10
-				oxyloss += 1
+					adjustOxyLoss(10)
+				adjustOxyLoss(1)
 				if(prob(15))
 					Paralyse(rand(1, 3))
 					var/word = pick("dizzy", "woosey", "faint")
 					to_chat(src, SPAN_WARNING("You feel [word]."))
 			if(BLOOD_VOLUME_SURVIVE to BLOOD_VOLUME_BAD)
-				oxyloss += 5
-				toxloss += 3
+				adjustOxyLoss(5)
+				adjustToxLoss(3)
 				if(prob(15))
 					var/word = pick("dizzy", "woosey", "faint")
 					to_chat(src, SPAN_WARNING("You feel [word]."))
@@ -109,7 +109,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 				// There currently is a strange bug here. If the mob is not below -100 health
 				// when death() is called, apparently they will be just fine, and this way it'll
 				// spam deathgasp. Adjusting toxloss ensures the mob will stay dead.
-				toxloss += 300 // just to be safe!
+				setToxLoss(getToxLoss() + 300) // just to be safe!
 				death()
 
 		// Without enough blood you slowly go hungry.
