@@ -24,6 +24,7 @@
 	var/ui_desc = "Weak, but it follows orders."
 
 	var/has_claws = TRUE // Whether we go up to people and claw them. Otherwise we only shoot, and stay where we are once we've got a clear shot.
+	var/shooting_range = HIVEBOT_SHOOTING_RANGE
 
 	var/summon_amount = 3 // How many of us come each time.
 	var/summon_limit = HIVEBOT_MAX_SUMMONED // How many of our kind there can be at once.
@@ -120,11 +121,7 @@
 			shoot_enemy()
 		return
 
-	if(order.is_done(src))
-		path.Cut()
-		is_stuck = FALSE
-	else
-		travel_to(GET_TURF(order_target), order.travel_distance)
+	order.carry_out(src)
 
 /*
  * Fighting
@@ -345,7 +342,7 @@
 
 // Returns TRUE if we've got a gun and nothing's stopping us from shooting our enemy, even if it isn't ready to fire yet.
 /mob/living/simple/hostile/hivebot/summoned/proc/can_shoot_enemy()
-	return burst_shots && (enemy in list_targets(HIVEBOT_SHOOTING_RANGE)) && has_clear_shot()
+	return burst_shots && (enemy in list_targets(shooting_range)) && has_clear_shot()
 
 // Returns FALSE if we could hit somebody that we aren't angry with. Hostile hives don't care.
 /mob/living/simple/hostile/hivebot/summoned/proc/has_clear_shot()
@@ -480,7 +477,7 @@
 
 // Our eyes are always on.
 /mob/living/simple/hostile/hivebot/summoned/proc/get_ui_icon()
-	return get_icon_css(icon, icon_state, list("eyes-[icon_state]", "tools-[icon_state]"))
+	return get_icon_css(icon, icon_state, get_overlay_states())
 
 /mob/living/simple/hostile/hivebot/summoned/proc/get_label()
 	return "[kind_name] [number]"

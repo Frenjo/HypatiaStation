@@ -38,6 +38,18 @@
 /decl/hivebot_order/proc/is_still_valid(mob/living/simple/hostile/hivebot/summoned/hivebot)
 	return !needs_target || (isnotnull(hivebot.order_target) && !GC_DESTROYED(hivebot.order_target))
 
+// Returns TRUE if a hivebot is able to do this.
+/decl/hivebot_order/proc/can_give_to(mob/living/simple/hostile/hivebot/summoned/hivebot)
+	return TRUE
+
+// Called every couple of seconds while a hivebot isn't fighting.
+/decl/hivebot_order/proc/carry_out(mob/living/simple/hostile/hivebot/summoned/hivebot)
+	if(is_done(hivebot))
+		hivebot.path.Cut()
+		hivebot.is_stuck = FALSE
+	else
+		hivebot.travel_to(GET_TURF(hivebot.order_target), travel_distance)
+
 // Returns TRUE if a hivebot is already where it should be.
 /decl/hivebot_order/proc/is_done(mob/living/simple/hostile/hivebot/summoned/hivebot)
 	if(!needs_target)
@@ -251,7 +263,8 @@
 	/decl/hivebot_order/move,
 	/decl/hivebot_order/follow,
 	/decl/hivebot_order/attack,
-	/decl/hivebot_order/guard
+	/decl/hivebot_order/guard,
+	/decl/hivebot_order/mine
 )
 
 /mob/living/silicon/hivebot_mainframe/proc/can_give_orders()
@@ -355,12 +368,12 @@
 // Gives an order to every hivebot that's picked and in range. One of them answers for all of them.
 /mob/living/silicon/hivebot_mainframe/proc/give_order(decl/hivebot_order/order, atom/order_target = null)
 	var/list/turf/places = null
-	if(isturf(order_target)) // They'd all try to stand in the same place otherwise.
+	if(isopenturf(order_target)) // They'd all try to stand in the same place otherwise.
 		places = get_places_around(order_target, length(picked_summoned))
 	var/given = 0
 	var/list/mob/living/simple/hostile/hivebot/summoned/speakers = list()
 	for_no_type_check(var/mob/living/simple/hostile/hivebot/summoned/hivebot, picked_summoned)
-		if(hivebot == order_target || !hivebot_hive.is_in_range(hivebot))
+		if(hivebot == order_target || !hivebot_hive.is_in_range(hivebot) || !order.can_give_to(hivebot))
 			continue
 		given++
 		hivebot.give_order(order, length(places) >= given ? places[given] : order_target)

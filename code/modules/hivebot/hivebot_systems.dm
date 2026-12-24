@@ -42,7 +42,7 @@
 
 /decl/hivebot_system/expansion
 	name = "Expansion"
-	description = "You can build the warp beacon, the radar and power transmitters, which share power between bases without any conduit."
+	description = "You can build the warp beacon, the radar and power transmitters, which share power between bases without any conduit. Hivebots can pick the ember model."
 	available_time = 15 MINUTES
 	recovery_time = 8 MINUTES
 	circuit_tech = alist(/decl/tech/power_storage = 6, /decl/tech/magnets = 3, /decl/tech/programming = 3)

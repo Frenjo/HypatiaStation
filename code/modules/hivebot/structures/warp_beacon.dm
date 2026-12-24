@@ -168,7 +168,8 @@
 	/mob/living/simple/hostile/hivebot/summoned,
 	/mob/living/simple/hostile/hivebot/summoned/armed,
 	/mob/living/simple/hostile/hivebot/summoned/rapid,
-	/mob/living/simple/hostile/hivebot/summoned/strong
+	/mob/living/simple/hostile/hivebot/summoned/strong,
+	/mob/living/simple/hostile/hivebot/summoned/ember
 )
 
 // Returns how many of one kind of hivebot we'd bring, which is fewer than usual if there isn't room for all of them.

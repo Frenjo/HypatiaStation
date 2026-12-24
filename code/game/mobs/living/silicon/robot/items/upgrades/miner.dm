@@ -10,7 +10,8 @@
 	model_types = list(
 		/obj/item/robot_model/miner,
 		/obj/item/robot_model/hivebot,
-		/obj/item/robot_model/hivebot/strong
+		/obj/item/robot_model/hivebot/strong,
+		/obj/item/robot_model/hivebot/ember
 	)
 
 /obj/item/robot_upgrade/jetpack/action(mob/living/silicon/robot/robby, mob/living/user)
