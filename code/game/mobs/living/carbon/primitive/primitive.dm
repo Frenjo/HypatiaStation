@@ -227,9 +227,8 @@
 	if (health > -100)
 		visible_message(SPAN_DANGER("\The [M] glomps [src]!"))
 
-		var/damage = rand(1, 3)
-
-		if(isslimeadult(src))
+		var/damage = 0
+		if(isslimeadult(M))
 			damage = rand(20, 40)
 		else
 			damage = rand(5, 35)

@@ -241,13 +241,13 @@ Contains helper procs for airflow, handled in /connection_group.
 	var/b_loss = airflow_speed * global.vsc.airflow_damage
 
 	var/blocked = run_armor_check("head", "melee")
-	apply_damage(b_loss / 3, BRUTE, "head", blocked, 0, "Airflow")
+	apply_damage(b_loss / 3, BRUTE, "head", blocked, used_weapon = "Airflow")
 
 	blocked = run_armor_check("chest", "melee")
-	apply_damage(b_loss / 3, BRUTE, "chest", blocked, 0, "Airflow")
+	apply_damage(b_loss / 3, BRUTE, "chest", blocked, used_weapon = "Airflow")
 
 	blocked = run_armor_check("groin", "melee")
-	apply_damage(b_loss / 3, BRUTE, "groin", blocked, 0, "Airflow")
+	apply_damage(b_loss / 3, BRUTE, "groin", blocked, used_weapon = "Airflow")
 
 	if(airflow_speed > 10)
 		paralysis += round(airflow_speed * global.vsc.airflow_stun)
