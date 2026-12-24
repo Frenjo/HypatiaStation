@@ -97,25 +97,24 @@
 		return "No Fuel"
 	return get_output() ? "Running" : "Standing By"
 
+/obj/machinery/hivebot/power_source/generator/has_ui_problem()
+	return ..() || (get_output() && get_fuel() <= 3)
+
+/obj/machinery/hivebot/power_source/generator/get_ui_charge()
+	return round(get_fuel() / get_max_fuel() * 100)
+
 /obj/machinery/hivebot/power_source/generator/get_ui_bars()
 	. = ..()
 	var/output = get_output()
-	. += list(
-		get_hivebot_bar("Output", output / power_gen * 100, get_kilowatt_text(output), "of [get_kilowatt_text(power_gen)]", "good"),
-		get_fuel_bar("Fuel", is_working() && output ? null : "") // Without any text it shows a percentage.
-	)
-
-// Returns the data for a bar which shows our fuel, and how long it'll last unless it's given some other text.
-/obj/machinery/hivebot/power_source/generator/proc/get_fuel_bar(label, text = null)
-	RETURN_TYPE(/alist)
-
 	var/fuel = get_fuel()
 	var/max_fuel = get_max_fuel()
-	if(isnull(text))
-		var/output = get_output()
-		text = output ? "[get_minutes_text(ceil((fuel * burn_time + burn_time_left) * GENERATOR_BURN_POWER / output / (1 MINUTE)))] left" : "Not needed"
-	var/bar_class = fuel > 7 ? "good" : (fuel > 3 ? "average" : "bad")
-	return get_hivebot_bar(label, fuel / max_fuel * 100, text, "[fuel] / [max_fuel]", bar_class)
+	var/time_text = null // Without any text it shows a percentage.
+	if(is_working() && output)
+		time_text = "[get_minutes_text(ceil((fuel * burn_time + burn_time_left) * GENERATOR_BURN_POWER / output / (1 MINUTE)))] left"
+	. += list(
+		get_hivebot_bar("Output", output / power_gen * 100, get_kilowatt_text(output), "of [get_kilowatt_text(power_gen)]", "good"),
+		get_hivebot_bar("Fuel", fuel / max_fuel * 100, time_text, "[fuel] / [max_fuel]", fuel > 7 ? "good" : (fuel > 3 ? "average" : "bad"))
+	)
 
 /obj/machinery/hivebot/power_source/generator/get_part_effect(part_type, rating)
 	switch(part_type)

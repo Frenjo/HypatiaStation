@@ -33,8 +33,12 @@
 	return
 
 // Returns a description of how far a hive got towards our goal, for the end of the round.
-/decl/hivebot_purpose/proc/get_report(progress)
+/decl/hivebot_purpose/proc/get_report(progress, datum/hivebot_hive/hivebot_hive)
 	return null
+
+// Changes how our goal is shown on the mainframe's Orders tab.
+/decl/hivebot_purpose/proc/add_ui_data(datum/hivebot_hive/hivebot_hive, alist/data)
+	return
 
 /decl/hivebot_purpose/proc/get_progress_text(progress)
 	return "[floor(min(progress, goal_amount))] of [goal_amount] [goal_unit]"
@@ -176,7 +180,6 @@
 /datum/hivebot_hive
 	var/decl/hivebot_purpose/purpose = null
 	var/goal_progress = 0
-	var/has_reached_goal = FALSE // Whether our player's been told, as some goals can be lost again.
 	var/obj/item/gps/hivebot/gps = null // Settle's.
 	var/list/read_records = list() // Find out why's.
 
@@ -194,7 +197,6 @@
 	var/old_law = purpose?.law || HIVEBOT_CONTACT_LAW
 	purpose = new_purpose
 	goal_progress = 0
-	has_reached_goal = FALSE
 	var/datum/ai_laws/laws = mainframe.laws
 	var/index = laws.inherent.Find(old_law)
 	if(index)
@@ -206,21 +208,15 @@
 	mainframe.get_active_body().show_laws()
 	return TRUE
 
+// Tells our player if this reaches our purpose's goal.
 /datum/hivebot_hive/proc/add_goal_progress(amount)
-	set_goal_progress(goal_progress + amount)
-
-/datum/hivebot_hive/proc/set_goal_progress(amount)
-	if(!purpose.goal_amount)
-		return
-	goal_progress = amount
-	if(has_reached_goal || goal_progress < purpose.goal_amount)
-		return
-	has_reached_goal = TRUE
-	if(isnotnull(purpose.done_text))
+	var/had_reached_goal = goal_progress >= purpose.goal_amount
+	goal_progress += amount
+	if(!had_reached_goal && goal_progress >= purpose.goal_amount && isnotnull(purpose.done_text))
 		tell_player("<b>[purpose.done_text]</b>")
 
 /*
- * The mainframe's Purpose tab, which is only there until one is chosen.
+ * The choice of purposes on the mainframe's Orders tab, which is only there until one is chosen.
  */
 /mob/living/silicon/hivebot_mainframe
 	var/decl/hivebot_purpose/confirming_purpose = null

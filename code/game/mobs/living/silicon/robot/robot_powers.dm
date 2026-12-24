@@ -1,8 +1,11 @@
 /mob/living/silicon/robot/proc/toggle_lights()
-	if(luminosity)
-		set_light(0)
-		luminosity = FALSE
-		return
+	luminosity = !luminosity
+	update_lamp()
 
-	set_light(model.integrated_light_range, l_color = model.integrated_light_colour)
-	luminosity = TRUE
+// Turns our light on or off to match whether our lamp's on, for when something else has changed it.
+/mob/living/silicon/robot/proc/update_lamp()
+	light_color = model.integrated_light_colour // This can be null, which set_light() would ignore.
+	if(luminosity)
+		set_light(model.integrated_light_range, initial(light_power))
+	else
+		set_light(0)

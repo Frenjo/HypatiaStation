@@ -11,7 +11,7 @@
 	spark_system.set_up(5, 0, src)
 	spark_system.attach(src)
 
-	ident = rand(1, 999)
+	ident = get_new_ident()
 
 	laws = new default_law_type()
 	if(should_link_to_ai())
@@ -34,6 +34,10 @@
 	create_hud_images("hudhealth100")
 
 	play_startup_sound()
+
+// Returns the number that we're given when we're created.
+/mob/living/silicon/robot/proc/get_new_ident()
+	return rand(1, 999)
 
 // Returns TRUE if we should be linked to an AI when we're created.
 /mob/living/silicon/robot/proc/should_link_to_ai()

@@ -25,8 +25,17 @@
 	long_range_link = TRUE
 	netspeed = 40
 
+	var/decl/language/forced_language = null // Everything that passes through us is changed to this, if it's set.
+
+/obj/machinery/telecoms/hub/get_examine_text()
+	. = ..()
+	if(isnotnull(forced_language))
+		. += SPAN_WARNING("Its lights are blinking in threes.")
+
 /obj/machinery/telecoms/hub/receive_information(datum/signal/signal, obj/machinery/telecoms/machine_from)
 	if(is_freq_listening(signal))
+		if(isnotnull(forced_language))
+			signal.data["language"] = forced_language
 		if(istype(machine_from, /obj/machinery/telecoms/receiver))
 			//If the signal is compressed, send it to the bus.
 			relay_information(signal, /obj/machinery/telecoms/bus, 1) // ideally relay the copied information to bus units

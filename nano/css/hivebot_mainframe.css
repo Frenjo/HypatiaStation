@@ -4,24 +4,53 @@
 .hivebotTabs { display: flex; flex: none; margin: 3px 0 0; }
 .hivebotTabs .link { float: none; flex: 1; margin: 0 2px 0 0; padding: 3px 4px 6px; }
 .hivebotTabs .link:last-child { margin-right: 0; }
-.exoRight .hivebotPage { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.hivebotName { text-transform: capitalize; }
+#mainTemplate > .hivebotPage, .hivebotColumns > .hivebotPage { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 
-/* The list */
-.hivebotPage .exoList { width: 220px; }
-.exoItem .fabIcon { background-position: center; }
-.exoItem.hivebotDim { opacity: .62; }
-.exoItem.hivebotShort { min-height: 34px; padding: 2px 8px; }
-.hivebotPage .hivebotSystems { width: 270px; }
-.exoItem i { text-align: right; }
-.hivebotPage .exoEmpty { height: auto; line-height: 16px; padding: 8px 10px; }
+/* The strip along the top of every tab */
+.hivebotStrip { flex: none; display: flex; align-items: flex-end; }
+.hivebotStrip .link { float: none; margin: 0 0 0 8px; }
+.hivebotGauge { width: 210px; margin-right: 12px; line-height: 15px; }
+.hivebotGauge .displayBar { float: none; box-sizing: border-box; width: auto; height: 18px; margin: 1px 0 0; }
+.hivebotStock { flex: 1; display: flex; justify-content: space-between; }
+.hivebotStock > span { display: inline-flex; align-items: center; min-width: 56px; height: 24px; }
+
+/* A tile for each hivebot and structure, with bars for its health and charge along the bottom */
+#mainTemplate > .hivebotColumns { flex: 1; display: flex; min-height: 0; }
+.hivebotColumns .hivebotGrid { flex: 1; min-width: 0; overflow-y: auto; }
+.hivebotColumns .exoDetail { flex: none; box-sizing: border-box; width: 320px; margin-left: 6px; border-left: 1px solid #626200; padding: 8px; overflow-y: auto; }
+.hivebotTiles { display: flex; flex-wrap: wrap; padding-bottom: 8px; }
+.hivebot .link.hivebotTile { float: none; position: relative; box-sizing: border-box; width: 84px; height: 92px; margin: 0 3px 3px 0; padding: 4px 3px; border: 1px solid #5f604f; background: #2d2e27; text-align: center; line-height: 13px; }
+.hivebot .link.hivebotTile.linkActive:hover { background: #3c3d33; }
+.hivebot .link.hivebotTile.viewed, .hivebot .link.hivebotTile.viewed:hover { background: #55560f; border-color: #a4a400; }
+.hivebot .link.hivebotTile.hivebotProblem { border-color: #b84444; }
+.hivebotIcon { width: 64px; height: 60px; margin: 0 auto; background: center/64px no-repeat; image-rendering: pixelated; }
+.hivebotTile b { display: block; overflow: hidden; font-weight: normal; font-size: 10px; text-overflow: ellipsis; }
+.hivebotProblem b { color: #ff9a9a; }
+.hivebotTile i { position: absolute; left: 0; bottom: 4px; height: 4px; background: #9aa000; }
+.hivebotTile i.average { background: #c4701c; }
+.hivebotTile i.bad { background: #c43434; }
+.hivebotTile i.hivebotCharge { bottom: 0; height: 3px; background: #4f7f9c; }
+
+/* The buttons for summoning hivebots, which fit four to a row */
+.hivebot .link.hivebotSummon { width: 70px; height: 80px; }
+
+/* The Systems tab's tiles, which are wide enough for two columns */
+.hivebot .link.hivebotSystem { width: calc(50% - 4px); height: 56px; padding: 9px 10px; text-align: left; line-height: 17px; }
+.hivebotSystem b { font-weight: bold; font-size: 13px; }
+.hivebotSystem small { font-size: 11px; color: #bdbda9; }
+.hivebotSystem i { bottom: 0; }
+.hivebotDim { opacity: .62; }
+
+/* The buttons for whatever's picked */
+.hivebotCommands { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 6px 0; }
+.hivebotCommands .link { float: none; margin: 0; text-align: left; }
 
 /* Details of whatever's picked */
 .exoDetail .exoView { float: right; margin: 0 0 6px 8px; }
 .exoDetail h2 { clear: none; }
 .exoDetail h3 { padding: 10px 0 2px; }
 .exoDetail .exoLabel { width: 66px; }
-.exoDetail .displayBar, .hivebotCall .displayBar { float: none; box-sizing: border-box; width: auto; height: 18px; margin: 0 0 4px; }
+.exoDetail .displayBar { float: none; box-sizing: border-box; width: auto; height: 18px; margin: 0 0 4px; }
 .displayBarText { white-space: nowrap; }
 .hivebotStatus { display: inline-block; padding: 0 6px; margin-bottom: 2px; border: 1px solid currentColor; font-weight: bold; line-height: 16px; }
 .hivebotReason { clear: both; padding: 4px 0; line-height: 15px; font-size: 11px; }
@@ -32,12 +61,18 @@
 .hivebotTune .link { float: none; display: block; margin: 0; line-height: 20px; }
 
 .hivebotCrew { flex: 1; min-height: 0; overflow-y: auto; }
-.hivebotCrew .hivebotReason + h3, .hivebotCrew .fabButtons + h3 { padding-top: 12px; }
+.hivebotSection { padding-bottom: 8px; }
 .hivebotImplant { margin-bottom: 4px; line-height: 16px; }
+
+/* The Orders tab, which has more room for our orders than our laws */
+.hivebotPage + .exoDetail { flex: 1.5; display: flex; flex-direction: column; width: auto; }
+.hivebotPage + .exoDetail > * { flex: none; }
+.hivebotPage + .exoDetail > .hivebotPurposes { flex: 1; min-height: 0; }
+.hivebotPage + .exoDetail h3 { padding: 0 0 4px; }
 
 .hivebotQuote { font-style: italic; line-height: 18px; padding: 4px 0 8px; }
 .hivebotPurposes { flex: 1; overflow-y: auto; }
-.hivebotPurpose { display: flex; align-items: center; border-bottom: 1px solid #35362c; padding: 8px 0; }
+.hivebotPurpose { display: flex; align-items: center; border-bottom: 1px solid #35362c; padding: 5px 0; }
 .hivebotPurpose > div:first-child { flex: 1; padding-right: 12px; line-height: 16px; }
 .hivebotPurpose h2 { padding: 0 0 4px; }
 .hivebotPurpose .link { float: none; }
@@ -48,6 +83,5 @@
 .hivebotMaterial { display: flex; align-items: center; height: 25px; }
 .hivebotMaterial .link { float: none; margin: 0 0 0 2px; }
 .hivebotMaterial b { width: 36px; text-align: right; margin-right: 8px; font-weight: normal; }
-.exoLeft .hivebotLawPanel { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 60px; }
-.hivebotLaws { font-size: 11px; line-height: 15px; overflow-y: auto; }
+.hivebotLaws { flex: none; line-height: 18px; }
 .hivebotLaws div { padding: 0 0 2px 16px; text-indent: -16px; }

@@ -1,7 +1,7 @@
 /*
  * Hivebot Autonomy
  *
- * Once a hive has recovered Autonomy, its mainframe can offer a hivebot from the fabricator to ghosts. Whoever joins it is a separate
+ * Once a hive has recovered Fabrication, its mainframe can offer a hivebot from the fabricator to ghosts. Whoever joins it is a separate
  * player for as long as it lasts, who syncs its laws with the mainframe in the same way that a cyborg does with its AI.
  */
 #define AUTONOMY_RECLAIM_TIME (5 MINUTES) // How long an autonomous hivebot's player has to be disconnected before the mainframe can reclaim it.
@@ -20,8 +20,8 @@
  */
 // Returns why our mainframe can't offer us to ghosts, or null if it can.
 /mob/living/silicon/robot/hivebot/proc/get_offer_problem(mob/living/silicon/hivebot_mainframe/mainframe)
-	if(!hivebot_hive.has_system(/decl/hivebot_system/autonomy))
-		return "Recover Autonomy first."
+	if(!hivebot_hive.has_system(/decl/hivebot_system/fabrication))
+		return "Recover Fabrication first."
 	if(!fabricated)
 		return "Only hivebots from the fabricator can have minds of their own."
 	if(stat == DEAD)

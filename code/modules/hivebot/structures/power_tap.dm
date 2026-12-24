@@ -11,12 +11,12 @@
 
 	kit_cost = alist(/decl/material/steel = 20 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS, /decl/material/gold = 5 MATERIAL_SHEETS)
 	unpack_time = 30 SECONDS
-	required_system = /decl/hivebot_system/power_tapping
+	required_system = /decl/hivebot_system/power_sources
 	needs_cable = TRUE
 
 /obj/machinery/hivebot/power_source/power_tap
 	name = "hivebot power tap"
-	desc = "A tall coil, with clamps around its base to grip a cable."
+	desc = "A squat box, with a clamp on either side to grip a cable."
 	icon_state = "hivebot_tap"
 
 	max_health = 75

@@ -29,6 +29,7 @@ GLOBAL_GLOBL_LIST_NEW(datum/hivebot_hive/awakened_hivebot_hives)
 	end_call_early()
 	silence_implants()
 	silence_links()
+	stop_survey()
 	QDEL_NULL(gps)
 	mainframe_name = mainframe.name
 	mainframe = null
@@ -83,7 +84,7 @@ GLOBAL_GLOBL_LIST_NEW(datum/hivebot_hive/awakened_hivebot_hives)
 
 // Describes a purpose that we had, and how far we got with its goal.
 /datum/hivebot_hive/proc/get_purpose_report(intro, decl/hivebot_purpose/reported, progress)
-	var/goal_report = reported.get_report(progress)
+	var/goal_report = reported.get_report(progress, src)
 	return "[intro] <b>[lowertext(reported.name)]</b>. [reported.law][isnotnull(goal_report) ? "<br>[goal_report]" : ""]"
 
 /datum/hivebot_hive/proc/get_mainframe_fate()

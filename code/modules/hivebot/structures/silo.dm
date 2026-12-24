@@ -42,6 +42,10 @@
 			descriptions += get_material_text(material_type, amount)
 	. += SPAN_INFO("It contains [english_list(descriptions, "nothing")].")
 
+/obj/machinery/hivebot/silo/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)
+	. = ..()
+	.["holds_materials"] = TRUE
+
 /obj/machinery/hivebot/silo/get_part_effect(part_type, rating)
 	switch(part_type)
 		if(/obj/item/stock_part/matter_bin)

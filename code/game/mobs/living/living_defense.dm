@@ -10,13 +10,15 @@
 	1 - halfblock
 	2 - fullblock
 */
-/mob/living/proc/run_armor_check(def_zone = null, attack_flag = "melee", absorb_text = null, soften_text = null)
+/mob/living/proc/run_armor_check(def_zone = null, attack_flag = "melee", absorb_text = null, soften_text = null, show_message = TRUE)
 	var/armor = getarmor(def_zone, attack_flag)
 	var/absorb = 0
 	if(prob(armor))
 		absorb += 1
 	if(prob(armor))
 		absorb += 1
+	if(!show_message)
+		return min(absorb, 2)
 	if(absorb >= 2)
 		if(absorb_text)
 			to_chat(src, "[absorb_text]")
@@ -50,7 +52,7 @@
 			src.visible_message(SPAN_WARNING("[src] triggers their deadman's switch!"))
 			signaler.signal()
 
-	var/absorb = run_armor_check(def_zone, P.flag)
+	var/absorb = run_armor_check(def_zone, P.flag, show_message = !P.quiet)
 	if(absorb >= 2)
 		P.on_hit(src, 2)
 		return 2

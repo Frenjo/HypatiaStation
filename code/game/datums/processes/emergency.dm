@@ -17,6 +17,7 @@ PROCESS_DEF(emergency)
 	var/autopilot = TRUE		// Whether the shuttle will automatically launch.
 
 	var/deny_shuttle = FALSE	// Allows admins to prevent the shuttle from being called.
+	var/refuse_recall = FALSE	// Whether the crew can't recall the shuttle this time. Admins still can.
 	var/departed = FALSE		// If the shuttle has left the station at least once.
 
 	var/departure_held = FALSE				// Whether a hostile environment is stopping the shuttle from leaving the station.
@@ -195,6 +196,7 @@ PROCESS_DEF(emergency)
 		return
 
 	wait_for_launch = FALSE
+	refuse_recall = FALSE
 	shuttle.cancel_launch(src)
 
 	if(evac)

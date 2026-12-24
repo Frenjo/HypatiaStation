@@ -489,7 +489,7 @@
 		/mob/living/simple/hostile/alien/queen/large,
 		/mob/living/simple/clown
 		)//exclusion list for things you don't want the reaction to create.
-	var/list/critters = typesof(/mob/living/simple/hostile) - blocked // list of possible hostile mobs
+	var/list/critters = typesof(/mob/living/simple/hostile) - typesof(/mob/living/simple/hostile/hivebot/summoned) - blocked // list of possible hostile mobs
 
 	playsound(get_turf_loc(holder.my_atom), 'sound/effects/phasein.ogg', 100, 1)
 

@@ -525,6 +525,9 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 		return
 	if(global.PCticker.mode.name == "blob" || global.PCticker.mode.name == "meteor")
 		return
+	if(global.PCemergency.refuse_recall)
+		to_chat(user, "Central Command has refused to recall the shuttle.")
+		return
 
 	if(!global.PCemergency.going_to_centcom() && global.PCemergency.online()) //check that shuttle isn't already heading to centcom
 		global.PCemergency.recall()

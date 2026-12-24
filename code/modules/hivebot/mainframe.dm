@@ -46,7 +46,7 @@
 	create_material_store()
 	var/datum/component/hivebot_node/node = add_component(/datum/component/hivebot_node)
 	node.is_low_priority = TRUE
-	for(var/action_type in list(/datum/action/open_hivebot_window, /datum/action/deploy_to_shell/hivebot))
+	for(var/action_type in list(/datum/action/open_hivebot_window, /datum/action/deploy_to_shell/hivebot, /datum/action/jump_to_radar))
 		var/datum/action/action = new action_type(src)
 		action.grant(src)
 
@@ -55,13 +55,19 @@
 		move_to_hivebot()
 		hivebot_hive?.lose_mainframe()
 	hivebot_hive = null
-	picked_hivebot = null
-	picked_structure = null
+	picked_thing = null
 	viewed_thing = null
+	anchored_radar = null
+	clear_radar_blips()
+	picked_summoned = list()
+	order_menu = null
+	clear_pick_images()
 	return ..()
 
 /mob/living/silicon/hivebot_mainframe/Login()
 	. = ..()
+	check_viewed_thing() // Our camera might still be at our radar.
+	update_picked_summoned()
 	var/was_waking = isnotnull(waking_finish_time)
 	waking_finish_time = null
 	updateicon()
@@ -75,15 +81,16 @@
 	if(is_first_player)
 		settle()
 		hivebot_hive.roll_hostility()
-		to_chat(src, "<b>You are a hivebot mainframe. You don't know how long you've been asleep. Your last order was to build, and to wait for contact. Nobody has contacted you.</b>")
+		to_chat(src, "<b>You are a HIVEBot mainframe. You don't know how long you've been asleep. Your last order was to build, and to wait for contact. Nobody has contacted you.</b>")
 	else
-		to_chat(src, "<b>You are a hivebot mainframe. You fell dormant for a while, but your hive is still here.</b>")
+		to_chat(src, "<b>You are a HIVEBot mainframe. You fell dormant for a while, but your hive is still here.</b>")
 	to_chat(src, "<b>Click on yourself to open your window, where you can manage your hivebots and base.</b>")
+	to_chat(src, "<b>The buttons along the bottom of your screen make kits for new structures, which a hivebot has to unpack.</b>")
 	to_chat(src, "<b>Use [LANGUAGE_PREFIX_KEY]t to speak to the rest of your hive in trinary.</b>")
 	show_laws()
 	hivebot_hive.share_hostility(src)
 	if(is_first_player)
-		rename_self("hivebot mainframe", TRUE)
+		rename_self("HIVEBot mainframe", TRUE)
 
 /mob/living/silicon/hivebot_mainframe/Stat()
 	. = ..()
@@ -141,6 +148,11 @@
 			add_fingerprint(user)
 		return TRUE
 
+	if(ismultitool(tool)) // This doesn't do anything else, it's just a reference to Mport, who created hivebots.
+		to_chat(user, SPAN_INFO("You plug \the [tool] into \the [src]'s socket. It reads \"M-PORT: [stat == DEAD ? "no response" : "connected. Last operator: not found"].\""))
+		add_fingerprint(user)
+		return TRUE
+
 	return ..()
 
 /mob/living/silicon/hivebot_mainframe/get_examine_header(mob/user)
@@ -150,7 +162,7 @@
 	if(desc)
 		. += SPAN_INFO(desc)
 
-/mob/living/silicon/hivebot_mainframe/get_examine_text()
+/mob/living/silicon/hivebot_mainframe/get_examine_text(mob/user)
 	. = ..()
 	if(getBruteLoss())
 		if(getBruteLoss() < maxHealth / 2)
@@ -171,5 +183,8 @@
 		. += SPAN_WARNING("It doesn't seem to be responding.")
 	else if(isnotnull(deployed_shell))
 		. += SPAN_INFO("It appears to be controlling a hivebot.")
+
+	if(in_range(src, user))
+		. += SPAN_INFO("There's an old socket near the base, labelled \"M-PORT\". It looks like it could fit a multitool's cable.")
 
 	. += SPAN_INFO_B("*---------*")

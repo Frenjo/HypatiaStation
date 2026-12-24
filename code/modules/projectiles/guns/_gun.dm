@@ -35,8 +35,10 @@
 	var/burst = 1						// How many shots are fired at once.
 	var/burst_delay = 0					// The time between each shot in a burst.
 	var/burst_spread = 0				// How many degrees less accurate each shot in a burst is than the last.
+	var/shot_spread = 0					// How many degrees off target every shot can be.
 
 	var/obj/projectile/in_chamber = null
+	var/tmp/list/burst_victims = list()		// References to everybody that admins have been told about since we last fired. See should_tell_admins().
 
 	var/tmp/list/mob/living/aim_targets = null	// List of who yer targeting.
 	var/tmp/lock_time = -100
@@ -54,6 +56,10 @@
 	burst = fire_mode.burst
 	burst_delay = fire_mode.burst_delay
 	burst_spread = fire_mode.burst_spread
+	shot_spread = fire_mode.shot_spread
+	if(isnotnull(fire_mode.fire_delay))
+		last_fired += fire_delay - fire_mode.fire_delay // So that switching doesn't let us fire any sooner.
+		fire_delay = fire_mode.fire_delay
 
 // Switches to our next fire mode.
 /obj/item/gun/proc/next_fire_mode(mob/living/user)
@@ -140,6 +146,7 @@
 			to_chat(user, SPAN_WARNING("\The [src] is not ready to fire again!"))
 		return
 
+	burst_victims.Cut()
 	var/turf/target_turf = GET_TURF(target)
 	for(var/shot in 1 to burst)
 		if(shot > 1 && burst_delay)
@@ -159,7 +166,7 @@
 
 		user.next_move = world.time + 4
 
-		if(process_projectile(in_chamber, target, user, user.get_target_zone(), params, point_blank, (shot - 1) * burst_spread))
+		if(process_projectile(in_chamber, target, user, user.get_target_zone(), params, point_blank, shot_spread + (shot - 1) * burst_spread))
 			handle_post_fire(target, user, point_blank, reflex, shot == 1)
 			update_icon()
 			if(user.hand)

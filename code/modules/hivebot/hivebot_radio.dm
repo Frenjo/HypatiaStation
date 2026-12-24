@@ -15,19 +15,32 @@
 		CHANNEL_SERVICE, CHANNEL_AI_PRIVATE
 	)
 
-// Returns our relay, or null if it isn't working.
-/datum/hivebot_hive/proc/get_online_relay()
-	RETURN_TYPE(/obj/machinery/hivebot/relay)
+// Returns every relay that's joined to the station's network.
+/datum/hivebot_hive/proc/get_online_relays()
+	RETURN_TYPE(/list/obj/machinery/hivebot/relay)
 
-	var/obj/machinery/hivebot/relay/relay = get_structure(/obj/machinery/hivebot/relay)
-	return relay?.is_online ? relay : null
+	. = list()
+	for(var/obj/machinery/hivebot/relay/relay in structures)
+		if(relay.is_online)
+			. += relay
 
 // Returns the names of every encrypted channel that we can hear.
 /datum/hivebot_hive/proc/get_heard_channels()
 	RETURN_TYPE(/list)
 
-	var/obj/machinery/hivebot/relay/relay = get_online_relay()
-	return department_channels & (headset_channels | relay?.decrypted_channels)
+	var/list/channels = headset_channels.Copy()
+	for_no_type_check(var/obj/machinery/hivebot/relay/relay, get_online_relays())
+		channels |= relay.decrypted_channels
+	return department_channels & channels
+
+// Returns the working relay which has decrypted a channel or is working on it, or null if none of them have.
+/datum/hivebot_hive/proc/get_relay_with_channel(channel_name)
+	RETURN_TYPE(/obj/machinery/hivebot/relay)
+
+	for_no_type_check(var/obj/machinery/hivebot/relay/relay, get_online_relays())
+		if(relay.decrypting_channel == channel_name || (channel_name in relay.decrypted_channels))
+			return relay
+	return null
 
 // Returns the names of the channels on a headset that we haven't already got from one.
 /datum/hivebot_hive/proc/get_new_channels(obj/item/radio/headset/headset)
@@ -38,8 +51,8 @@
 // Stops us from hearing a channel, however we got it.
 /datum/hivebot_hive/proc/drop_channel(channel_name)
 	headset_channels.Remove(channel_name)
-	var/obj/machinery/hivebot/relay/relay = get_structure(/obj/machinery/hivebot/relay)
-	relay?.drop_channel(channel_name)
+	for(var/obj/machinery/hivebot/relay/relay in structures)
+		relay.drop_channel(channel_name)
 	update_radios()
 
 // Tells station AIs about our relay the first time that it joins their network, but not where it is.
@@ -112,7 +125,7 @@
 	if(M != loc)
 		return
 	var/datum/hivebot_hive/hivebot_hive = M.get_hivebot_hive()
-	if(isnull(hivebot_hive?.get_online_relay()))
+	if(!length(hivebot_hive?.get_online_relays()))
 		to_chat(M, SPAN_WARNING("You need a working hivebot relay to speak on the radio."))
 	else if(isnotnull(channel))
 		to_chat(M, SPAN_WARNING("You can only speak on the common channel."))
