@@ -64,7 +64,7 @@
 /obj/structure/sink/kitchen{
 	pixel_y = 28
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "abr" = (
 /obj/structure/disposalpipe/segment,
@@ -4015,7 +4015,7 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "byj" = (
 /obj/structure/sink{
@@ -4849,11 +4849,7 @@
 	icon_state = "pipe-c"
 	},
 /obj/machinery/door/airlock/freezer,
-/obj/machinery/door/firedoor/border_only{
-	dir = 2;
-	icon = 'icons/obj/doors/emergency/fire2.dmi';
-	name = "firelock north"
-	},
+/obj/structure/plasticflaps/mining/cold_room/walkthrough,
 /obj/machinery/atmospherics/mains_pipe/simple/hidden,
 /obj/structure/cable{
 	d1 = 1;
@@ -13015,7 +13011,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "eEc" = (
 /obj/structure/table/woodentable,
@@ -17887,13 +17883,12 @@
 	dir = 8
 	},
 /obj/structure/kitchenspike,
-/obj/machinery/air_alarm{
+/obj/machinery/air_alarm/cold_room{
 	dir = 4;
 	name = "freezer west bump";
-	pixel_x = -24;
-	target_temperature = 263.15
+	pixel_x = -24
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "gnQ" = (
 /obj/item/secure_storage/safe{
@@ -19193,7 +19188,7 @@
 /obj/machinery/atmospherics/mains_pipe/split/scrubbers/hidden{
 	dir = 8
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "gIV" = (
 /obj/structure/sign/biohazard{
@@ -21838,7 +21833,7 @@
 /area/station/security/armoury)
 "hGN" = (
 /obj/machinery/gibber,
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "hGO" = (
 /obj/effect/decal/floor/coloured/blue/corner,
@@ -30363,7 +30358,7 @@
 	name = "south bump";
 	pixel_y = -24
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "kCC" = (
 /obj/machinery/conveyor{
@@ -31482,7 +31477,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "kYs" = (
 /obj/structure/disposalpipe/segment,
@@ -34286,7 +34281,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/storage/tools/primary)
 "mas" = (
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "maC" = (
 /obj/structure/window/reinforced{
@@ -40960,7 +40955,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "ooU" = (
 /obj/machinery/door/airlock/maintenance{
@@ -41875,7 +41870,7 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "oGP" = (
 /obj/structure/cable/yellow{
@@ -44649,7 +44644,7 @@
 /area/station/medical/ward)
 "pBh" = (
 /obj/structure/closet/secure/freezer/meat,
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "pBk" = (
 /obj/machinery/computer/mecha,
@@ -51570,7 +51565,7 @@
 	d2 = 4;
 	icon_state = "1-4"
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "rVs" = (
 /obj/machinery/embedded_controller/radio/simple_docking_controller/escape_pod_berth{
@@ -52976,7 +52971,7 @@
 /area/station/engineering/foyer)
 "swd" = (
 /obj/structure/kitchenspike,
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "swf" = (
 /obj/structure/window/reinforced{
@@ -54961,7 +54956,7 @@
 /obj/item/eftpos{
 	eftpos_name = "Kitchen EFTPOS scanner"
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "tnl" = (
 /obj/machinery/air_alarm{
@@ -56755,7 +56750,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "tUq" = (
 /obj/effect/decal/floor/coloured/light_red{
@@ -56799,11 +56794,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door/firedoor/border_only{
-	dir = 2;
-	icon = 'icons/obj/doors/emergency/fire2.dmi';
-	name = "firelock north"
-	},
+/obj/structure/plasticflaps/mining/cold_room/walkthrough,
 /turf/open/floor/plating/metal,
 /area/station/crew/kitchen/fridge)
 "tVo" = (
@@ -64179,7 +64170,7 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "wFP" = (
 /obj/machinery/door/poddoor{
@@ -66180,7 +66171,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/engineering/storage)
 "xoa" = (
-/obj/structure/plasticflaps{
+/obj/structure/plasticflaps/mining/cold_room{
 	opacity = TRUE
 	},
 /obj/machinery/navbeacon{
@@ -66188,7 +66179,6 @@
 	freq = 1400;
 	location = "Kitchen"
 	},
-/obj/machinery/door/firedoor/border_only,
 /obj/effect/decal/floor/industrial/bot,
 /obj/machinery/atmospherics/mains_pipe/simple/hidden,
 /turf/open/floor/tiled/grey,
@@ -67925,7 +67915,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/open/floor/tiled/showroom,
+/turf/open/floor/tiled/showroom/cold_room,
 /area/station/crew/kitchen/fridge)
 "xTK" = (
 /obj/structure/grille,

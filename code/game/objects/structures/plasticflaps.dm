@@ -52,3 +52,23 @@
 		if(isfloorturf(T))
 			UNSET_TURF_FLAGS(T, TURF_FLAG_BLOCKS_AIR)
 	return ..()
+
+// Cold room flaps are drawn in front of anything that's going through them, and are hidden behind any airlock on the same tile while it's closed.
+/obj/structure/plasticflaps/mining/cold_room
+	name = "cold room plastic flaps"
+	desc = "Heavy duty, airtight, plastic flaps that keep the cold in and the warmth out."
+	layer = MOB_LAYER + 0.1
+
+/obj/structure/plasticflaps/mining/cold_room/initialise()
+	. = ..()
+	for(var/obj/machinery/door/airlock/door in loc)
+		door.closed_layer = layer + 0.1
+		if(door.density)
+			door.layer = door.closed_layer
+
+// These are light enough to walk through while still keeping the air in.
+/obj/structure/plasticflaps/mining/cold_room/walkthrough
+	desc = "Light, airtight, plastic flaps that keep the cold in and the warmth out."
+
+/obj/structure/plasticflaps/mining/cold_room/walkthrough/CanPass(atom/movable/mover, turf/T)
+	return TRUE

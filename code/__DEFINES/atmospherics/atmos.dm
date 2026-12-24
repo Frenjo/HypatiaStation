@@ -7,6 +7,8 @@
 #define MOLES_O2STANDARD (MOLES_CELLSTANDARD * O2STANDARD) // O2 standard value (21%)
 #define MOLES_N2STANDARD (MOLES_CELLSTANDARD * N2STANDARD) // N2 standard value (79%)
 
+#define COLD_ROOM_TEMPERATURE (T0C - 10) // The temperature that cold rooms are kept at.
+
 #define MIN_PLASMA_DAMAGE 1
 #define MAX_PLASMA_DAMAGE 10
 

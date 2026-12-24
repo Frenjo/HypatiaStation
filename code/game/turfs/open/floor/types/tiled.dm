@@ -81,6 +81,14 @@
 	icon_state = "showroomfloor"
 	tile_path = /obj/item/stack/tile/metal/showroom
 
+// Cold air takes up less space, so there's more of it to keep the pressure normal.
+/turf/open/floor/tiled/showroom/cold_room
+	initial_gases = list(
+		/decl/xgm_gas/oxygen = MOLES_O2STANDARD * (T20C / COLD_ROOM_TEMPERATURE),
+		/decl/xgm_gas/nitrogen = MOLES_N2STANDARD * (T20C / COLD_ROOM_TEMPERATURE)
+	)
+	temperature = COLD_ROOM_TEMPERATURE
+
 // Hydroponics Tiles - The slightly green ones.
 /turf/open/floor/tiled/hydroponics
 	icon_state = "hydrofloor"

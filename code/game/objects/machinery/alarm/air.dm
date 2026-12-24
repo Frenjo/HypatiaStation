@@ -86,6 +86,14 @@
 	TLV["temperature"] =				list(20, 40, 140, 160) // K
 	target_temperature = 90
 
+// Cold rooms are meant to be below freezing, which an ordinary air alarm counts as dangerous.
+/obj/machinery/air_alarm/cold_room
+	target_temperature = COLD_ROOM_TEMPERATURE
+
+/obj/machinery/air_alarm/cold_room/New()
+	. = ..()
+	TLV["temperature"] = list(COLD_ROOM_TEMPERATURE - 30, COLD_ROOM_TEMPERATURE - 10, T0C + 40, T0C + 66) // K
+
 /obj/machinery/air_alarm/New(loc, dir, building = 0)
 	. = ..()
 	wires = new /datum/wires/alarm(src)
