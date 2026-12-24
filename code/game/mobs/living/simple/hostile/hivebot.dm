@@ -106,7 +106,12 @@
 
 // Our eyes and tools are separate from the rest of our sprite, as playable hivebots don't have them while they're empty.
 /mob/living/simple/hostile/hivebot/proc/add_hivebot_overlays()
-	add_overlay(list("eyes-[icon_state]", "tools-[icon_state]"))
+	add_overlay(get_overlay_states())
+
+/mob/living/simple/hostile/hivebot/proc/get_overlay_states()
+	RETURN_TYPE(/list)
+
+	return list("eyes-[icon_state]", "tools-[icon_state]")
 
 /mob/living/simple/hostile/hivebot/add_ranged_attacker()
 	if(burst_shots)

@@ -17,7 +17,9 @@
 		/obj/item/crowbar,
 		/obj/item/soap/nanotrasen,
 		/obj/item/bag/sheetsnatcher/robot/hivebot,
-		/obj/item/hivebot_conduit_layer
+		/obj/item/hivebot_conduit_layer,
+		/obj/item/pickaxe/drill/robot,
+		/obj/item/bag/ore
 	)
 	emag_modules = list()
 
@@ -27,20 +29,6 @@
 
 	var/max_health = 80
 	var/movement_delay = 0 // How much slower than other hivebots we move.
-	var/has_gathering_modules = TRUE
-
-	// Every model but unformatted has these too, so that any hivebot can gather materials.
-	var/static/list/gathering_modules = list(
-		/obj/item/pickaxe/drill/robot,
-		/obj/item/bag/ore
-	)
-
-/obj/item/robot_model/hivebot/New()
-	. = ..()
-	if(!has_gathering_modules)
-		return
-	for(var/path in gathering_modules)
-		modules.Add(new path(src))
 
 /obj/item/robot_model/hivebot/add_languages(mob/living/silicon/robot/robby)
 	. = ..()
@@ -68,7 +56,6 @@
 	model_icon = "nomod"
 
 	basic_modules = list()
-	has_gathering_modules = FALSE
 
 /*
  * Engineering Hivebot Model
@@ -210,7 +197,9 @@
 		/obj/item/gun/energy/hivebot/strong,
 		/obj/item/hivebot_kit_carrier,
 		/obj/item/bag/sheetsnatcher/robot/hivebot,
-		/obj/item/hivebot_conduit_layer
+		/obj/item/hivebot_conduit_layer,
+		/obj/item/pickaxe/drill/robot,
+		/obj/item/bag/ore
 	)
 
 	sprites = list("Default" = "strong")

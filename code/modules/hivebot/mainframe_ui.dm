@@ -385,7 +385,7 @@
 
 // Returns the CSS for showing us in the window. Our eyes and tools are only there while they are on our sprite.
 /mob/living/silicon/robot/hivebot/proc/get_ui_icon()
-	return get_icon_css(icon, icon_state, is_lit() ? list("eyes-[icon_state]", "tools-[icon_state]") : null)
+	return get_icon_css(icon, icon_state, is_lit() ? list(get_eyes_state(), "tools-[icon_state]") : null)
 
 // Returns our page for the Hive tab.
 /mob/living/silicon/robot/hivebot/proc/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)

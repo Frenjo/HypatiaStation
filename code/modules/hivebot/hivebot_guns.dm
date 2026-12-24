@@ -36,7 +36,7 @@
 	if(!istype(robby))
 		return
 	robby.set_light(4, 2, HIVEBOT_GUNFIRE_COLOUR)
-	sleep(burst * burst_delay)
+	sleep(max(burst * burst_delay, HIVEBOT_BLAST_LIGHT_TIME)) // Some of them fire everything at once.
 	if(!GC_DESTROYED(robby))
 		robby.update_lamp()
 

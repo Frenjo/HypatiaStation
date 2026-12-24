@@ -147,6 +147,10 @@
 /mob/living/proc/update_fire()
 	return
 
+// Called when somebody's sprayed or splashed us with water, whether or not we were on fire.
+/mob/living/proc/on_doused()
+	return
+
 /mob/living/proc/adjust_fire_stacks(add_fire_stacks) //Adjusting the amount of fire_stacks we have on person
 	fire_stacks = clamp(fire_stacks + add_fire_stacks, FIRE_MIN_STACKS, FIRE_MAX_STACKS)
 

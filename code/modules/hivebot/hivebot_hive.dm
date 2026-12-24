@@ -137,6 +137,8 @@
 	. = list("Basic" = /obj/item/robot_model/hivebot, "Engineering" = /obj/item/robot_model/hivebot/engineering)
 	if(has_system(/decl/hivebot_system/self_maintenance))
 		.["Janitor"] = /obj/item/robot_model/hivebot/janitor
+	if(has_system(/decl/hivebot_system/expansion))
+		.["Ember"] = /obj/item/robot_model/hivebot/ember
 	if(has_system(/decl/hivebot_system/site_security))
 		.["Security"] = /obj/item/robot_model/hivebot/security
 		.["Strong"] = /obj/item/robot_model/hivebot/strong

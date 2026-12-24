@@ -1,3 +1,7 @@
+// Returns the icon state for our eye lights.
+/mob/living/silicon/robot/proc/get_eyes_state()
+	return "eyes-[icon_state]"
+
 // Adds or removes the overlay for our eye lights, depending on whether anybody's awake in here.
 /mob/living/silicon/robot/proc/update_eye_lights()
 	if(stat != CONSCIOUS || is_empty_shell()) // Empty shells have their eyes turned off.
@@ -8,7 +12,7 @@
 	if(isnull(eye_lights))
 		eye_lights = new /mutable_appearance()
 	eye_lights.icon = icon
-	eye_lights.icon_state = "eyes-[icon_state]"
+	eye_lights.icon_state = get_eyes_state()
 	eye_lights.plane = opened ? FLOAT_PLANE : ABOVE_DEFAULT_PLANE // They'd show through our open panel otherwise.
 	eye_lights.color = COLOR_WHITE
 	eye_lights.appearance_flags = PIXEL_SCALE
@@ -52,5 +56,5 @@
 	if(module_active && istype(module_active, /obj/item/robot_module/combat_shield))
 		add_overlay("[icon_state]-shield")
 
-	if(istype(model, /obj/item/robot_model/miner) && isnotnull(installed_jetpack()))
+	if((istype(model, /obj/item/robot_model/miner) || istype(model, /obj/item/robot_model/hivebot)) && isnotnull(installed_jetpack()))
 		add_overlay("jetpack-[icon_state]")

@@ -175,6 +175,7 @@
 		M.adjust_fire_stacks(-(volume / 10))
 		if(M.fire_stacks <= 0)
 			M.ExtinguishMob()
+		M.on_doused()
 
 /datum/reagent/water/holy
 	name = "Holy Water"
