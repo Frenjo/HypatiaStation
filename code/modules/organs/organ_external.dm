@@ -47,6 +47,8 @@
 	var/obj/item/hidden = null
 	var/list/implants = list()
 
+	var/rot_ticks = 0 // How many ticks we've been rotting for since we came off or our owner died, see organ_decay.dm.
+
 	// how often wounds should be updated, a higher number means less often
 	var/wound_update_accuracy = 1
 
@@ -374,7 +376,11 @@ This function completely restores a damaged organ to perfect condition.
 		return TRUE
 	return FALSE
 
+// This is called by handle_organs() while we're on somebody, or by the object process while we're not.
 /obj/item/organ/external/process()
+	if(isnull(owner))
+		return process_loose()
+
 	// Process wounds, doing healing etc. Only do this every few ticks to save processing power
 	if(owner.life_tick % wound_update_accuracy == 0)
 		update_wounds()
@@ -849,7 +855,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	body_part = ARM_LEFT
 
 /obj/item/organ/external/l_arm/process()
-	..()
+	. = ..()
 	process_grasp(owner?.l_hand, "left hand")
 
 
@@ -880,7 +886,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	body_part = ARM_RIGHT
 
 /obj/item/organ/external/r_arm/process()
-	..()
+	. = ..()
 	process_grasp(owner?.r_hand, "right hand")
 
 
@@ -936,7 +942,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	body_part = HAND_RIGHT
 
 /obj/item/organ/external/r_hand/process()
-	..()
+	. = ..()
 	process_grasp(owner?.r_hand, "right hand")
 
 
@@ -952,7 +958,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	body_part = HAND_LEFT
 
 /obj/item/organ/external/l_hand/process()
-	..()
+	. = ..()
 	process_grasp(owner?.l_hand, "left hand")
 
 
@@ -1038,9 +1044,13 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	BITSET(H.hud_updateflag, IMPSHIELD_HUD)
 	BITSET(H.hud_updateflag, IMPLOYAL_HUD)
 
+	if(H.stat != DEAD) // They could have been dead for a while before being revived.
+		rot_ticks = 0
 	replace_with(stand_in)
 	status &= ~ORGAN_DESTROYED
 	forceMove(H.loc)
+	if(can_decay())
+		START_PROCESSING(PCobj, src)
 
 // Returns a new limb that's marked as destroyed, for keeping track of where we used to be.
 // It has the same injuries as us, as whoever we've come off of is still hurt by them.
@@ -1075,6 +1085,11 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	transform = null
 	cut_overlays()
 
+	STOP_PROCESSING(PCobj, src)
+	if(can_decay())
+		germ_level = get_rot_germs()
+	rot_ticks = 0
+
 	var/obj/item/organ/external/old_limb = H.organs_by_name[organ_tag]
 	old_limb.replace_with(src)
 	qdel(old_limb)
@@ -1099,6 +1114,84 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	H.update_body()
 	H.updatehealth()
 	H.UpdateDamageIcon()
+
+// Returns TRUE if there's an incision which lets somebody reach inside of us.
+/obj/item/organ/external/proc/is_cut_open()
+	return open > 0
+
+/obj/item/organ/external/head/is_cut_open()
+	return ..() || brain_op_stage > 0
+
+// This uses the same tools as cutting somebody open and searching inside of them does.
+/obj/item/organ/external/attack_by(obj/item/I, mob/user)
+	var/decl/surgery_step/cutting = GET_DECL_INSTANCE(/decl/surgery_step/generic/cut_open)
+	var/decl/surgery_step/searching = GET_DECL_INSTANCE(/decl/surgery_step/cavity/implant_removal)
+	if(searching.tool_quality(I))
+		if(is_cut_open())
+			search_inside(user, I, searching.tool_quality(I))
+		else
+			to_chat(user, SPAN_WARNING("You'd need to cut \the [src] open first."))
+		return TRUE
+	if(cutting.tool_quality(I) && !is_cut_open())
+		cut_open(user, I, cutting.tool_quality(I))
+		return TRUE
+	return ..()
+
+/obj/item/organ/external/proc/cut_open(mob/user, obj/item/tool, quality)
+	user.visible_message(
+		SPAN_INFO("[user] starts cutting \the [src] open with \the [tool]."),
+		SPAN_INFO("You start cutting \the [src] open with \the [tool].")
+	)
+	if(!do_after(user, 3 SECONDS, src) || is_cut_open())
+		return
+	if(!prob(quality))
+		to_chat(user, SPAN_WARNING("Your hand slips, and \the [tool] barely scratches \the [src]!"))
+		return
+	user.visible_message(
+		SPAN_INFO_B("[user] cuts \the [src] open with \the [tool]."),
+		SPAN_INFO_B("You cut \the [src] open with \the [tool].")
+	)
+	open = 1
+
+/obj/item/organ/external/proc/search_inside(mob/user, obj/item/tool, quality)
+	user.visible_message(
+		SPAN_INFO("[user] starts poking around inside of \the [src] with \the [tool]."),
+		SPAN_INFO("You start poking around inside of \the [src] with \the [tool].")
+	)
+	if(!do_after(user, 4 SECONDS, src))
+		return
+	if(!prob(quality))
+		to_chat(user, SPAN_WARNING("Your hand slips, and you lose your grip on whatever's inside of \the [src]!"))
+		return
+	var/obj/item/found = take_out_next_item()
+	if(isnull(found))
+		to_chat(user, SPAN_INFO_B("There's nothing inside of \the [src]."))
+		return
+	user.visible_message(
+		SPAN_INFO_B("[user] takes something out of \the [src] with \the [tool]."),
+		SPAN_INFO_B("You take \the [found] out of \the [src] with \the [tool].")
+	)
+
+// Moves something that's inside of us out on to the floor and returns it, or returns null if we're empty.
+// This leaves any organs until last, and brains have to be cut out by themselves.
+/obj/item/organ/external/proc/take_out_next_item()
+	RETURN_TYPE(/obj/item)
+
+	var/obj/item/found = null
+	if(length(implants))
+		found = implants[1]
+		implants -= found
+		if(istype(found, /obj/item/implant))
+			var/obj/item/implant/implant = found
+			implant.part = null
+	else if(isnotnull(hidden))
+		found = hidden
+		hidden = null
+	else if(length(internal_organs))
+		found = internal_organs[1]
+		LAZYREMOVE(internal_organs, found)
+	found?.forceMove(GET_TURF(src))
+	return found
 
 // Called when we've just come off of somebody, to make us look like we belong to them.
 /obj/item/organ/external/proc/on_severed(mob/living/carbon/human/H)

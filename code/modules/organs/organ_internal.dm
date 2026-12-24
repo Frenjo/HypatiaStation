@@ -82,11 +82,7 @@
 // This is called by handle_organs() while we're inside of somebody, or by the object process while we're not.
 /obj/item/organ/internal/process()
 	if(isnull(owner))
-		if(is_rotten())
-			return PROCESS_KILL
-		if(!is_in_cold_storage())
-			decay()
-		return
+		return process_loose()
 
 	//Process infections
 	if(!germ_level)

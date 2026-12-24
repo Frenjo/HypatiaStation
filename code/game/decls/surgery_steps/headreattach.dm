@@ -199,6 +199,8 @@
 	)
 
 /decl/surgery_step/head/attach/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(!can_use(user, target, target_zone, tool)) // Somebody else got there first.
+		return
 	user.visible_message(
 		SPAN_INFO_B("[user] attaches [target]'s head to the body."),
 		SPAN_INFO_B("You attach [target]'s head to the body.")
