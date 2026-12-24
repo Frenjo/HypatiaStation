@@ -614,33 +614,26 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		update_icons()
 
 /mob/living/carbon/human/update_inv_ears(update_icons = 1)
-	if(isnotnull(l_ear) || isnotnull(r_ear))
-		if(isnotnull(l_ear))
-			var/t_type = l_ear.icon_state
-			if(l_ear.icon_override)
-				t_type = "[t_type]_l"
-				overlays_standing[EARS_LAYER] = image("icon" = l_ear.icon_override, "icon_state" = "[t_type]")
-			else if(l_ear.sprite_sheets && l_ear.sprite_sheets[species.type])
-				t_type = "[t_type]_l"
-				overlays_standing[EARS_LAYER] = image("icon" = l_ear.sprite_sheets[species.type], "icon_state" = "[t_type]")
-			else
-				overlays_standing[EARS_LAYER] = image("icon" = 'icons/mob/on_mob/ears.dmi', "icon_state" = "[t_type]")
-
-		if(isnotnull(r_ear))
-			var/t_type = r_ear.icon_state
-			if(r_ear.icon_override)
-				t_type = "[t_type]_r"
-				overlays_standing[EARS_LAYER] = image("icon" = r_ear.icon_override, "icon_state" = "[t_type]")
-			else if(r_ear.sprite_sheets && r_ear.sprite_sheets[species.type])
-				t_type = "[t_type]_r"
-				overlays_standing[EARS_LAYER] = image("icon" = r_ear.sprite_sheets[species.type], "icon_state" = "[t_type]")
-			else
-				overlays_standing[EARS_LAYER] = image("icon" = 'icons/mob/on_mob/ears.dmi', "icon_state" = "[t_type]")
-	else
-		overlays_standing[EARS_LAYER] = null
+	var/image/left = get_ear_image(l_ear, "l")
+	var/image/right = get_ear_image(r_ear, "r")
+	if(isnotnull(left) && isnotnull(right))
+		left.add_overlay(right)
+	overlays_standing[EARS_LAYER] = left || right
 
 	if(update_icons)
 		update_icons()
+
+// Returns the image of something worn on one of our ears, where side is either "l" or "r".
+/mob/living/carbon/human/proc/get_ear_image(obj/item/worn, side)
+	RETURN_TYPE(/image)
+
+	if(isnull(worn))
+		return null
+	if(worn.icon_override)
+		return image("icon" = worn.icon_override, "icon_state" = "[worn.icon_state]_[side]")
+	if(worn.sprite_sheets && worn.sprite_sheets[species.type])
+		return image("icon" = worn.sprite_sheets[species.type], "icon_state" = "[worn.icon_state]_[side]")
+	return image("icon" = species.ears_icon, "icon_state" = "[worn.item_state || worn.icon_state]")
 
 /mob/living/carbon/human/update_inv_shoes(update_icons = 1)
 	if(isnotnull(shoes) && !(wear_suit && HAS_INV_FLAGS(wear_suit, INV_FLAG_HIDE_SHOES)))

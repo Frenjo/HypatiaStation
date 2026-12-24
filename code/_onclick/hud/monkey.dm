@@ -31,6 +31,8 @@
 	slots = list(
 		/decl/hud_element/slot/uniform,
 		/decl/hud_element/slot/mask,
+		/decl/hud_element/slot/ear/left,
+		/decl/hud_element/slot/ear/right,
 		/decl/hud_element/slot/back,
 		/decl/hud_element/slot/id
 	)

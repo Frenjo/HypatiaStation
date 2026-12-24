@@ -14,11 +14,12 @@
 	default_language = /decl/language/primitive
 
 	hud_type = /decl/hud_data/monkey
-	wearable_slots = list(SLOT_ID_WEAR_MASK, SLOT_ID_BACK, SLOT_ID_WEAR_UNIFORM, SLOT_ID_ID_STORE) // Only a few uniforms fit them, and IDs need one to attach to.
+	wearable_slots = list(SLOT_ID_WEAR_MASK, SLOT_ID_L_EAR, SLOT_ID_R_EAR, SLOT_ID_BACK, SLOT_ID_WEAR_UNIFORM, SLOT_ID_ID_STORE) // Only a few uniforms fit them, and IDs need one to attach to.
 
 	mask_icon = 'icons/mob/monkey.dmi'
 	handcuffs_icon = 'icons/mob/monkey.dmi'
 	id_icon = 'icons/mob/species/monkey/id.dmi'
+	ears_icon = 'icons/mob/species/monkey/ears.dmi'
 	blood_icon = 'icons/mob/blood_monkey.dmi'
 	damage_icon = 'icons/mob/dam_monkey.dmi'
 	damage_mask = 'icons/mob/dam_mask_monkey.dmi'
@@ -81,6 +82,7 @@
 	name = "Neaera"
 	icobase = 'icons/mob/human_races/r_neaera.dmi'
 	deform = 'icons/mob/human_races/r_neaera.dmi'
+	ears_icon = 'icons/mob/species/neaera/ears.dmi'
 	damage_mask = 'icons/mob/dam_mask_neaera.dmi'
 	tail = null
 
@@ -99,6 +101,7 @@
 	icobase = 'icons/mob/human_races/r_stok.dmi'
 	deform = 'icons/mob/human_races/r_stok.dmi'
 	id_icon = 'icons/mob/species/stok/id.dmi'
+	ears_icon = 'icons/mob/species/stok/ears.dmi'
 	damage_mask = 'icons/mob/dam_mask_stok.dmi'
 	tail = "stoktail"
 

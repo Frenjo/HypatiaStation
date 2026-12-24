@@ -22,6 +22,7 @@
 	var/mask_icon = 'icons/mob/on_mob/mask.dmi'	// The icon file of the masks that it wears, unless they have their own for it.
 	var/handcuffs_icon = 'icons/mob/mob.dmi'	// The icon file of the handcuffs that it wears.
 	var/id_icon = 'icons/mob/mob.dmi'			// The icon file of the ID badge that it wears.
+	var/ears_icon = 'icons/mob/on_mob/ears.dmi'	// The icon file of the headsets and earmuffs that it wears, unless they have their own for it.
 	var/blood_icon = 'icons/effects/decals/blood.dmi'			// The icon file of the blood on its hands, feet and mask.
 	var/damage_icon = 'icons/mob/dam_human.dmi'					// The icon file of its injuries.
 	var/damage_mask = 'icons/mob/dam_mask.dmi'					// The icon file of the shape of each limb, which its injuries are cut out with.
