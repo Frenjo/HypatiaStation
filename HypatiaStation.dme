@@ -1911,6 +1911,7 @@
 #include "code\modules\organs\organ_brain.dm"
 #include "code\modules\organs\organ_external.dm"
 #include "code\modules\organs\organ_internal.dm"
+#include "code\modules\organs\organ_mechanical.dm"
 #include "code\modules\organs\pain.dm"
 #include "code\modules\organs\wound.dm"
 #include "code\modules\paperwork\clipboard.dm"

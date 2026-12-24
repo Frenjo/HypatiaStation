@@ -28,6 +28,7 @@
 	var/min_broken_damage = 30
 	var/parent_organ = "chest"
 	var/robotic = 0 //For being a robot
+	var/mechanical_type = null // The typepath of the mechanical organ that this looks like after being mechanised, if there is one.
 
 /obj/item/organ/internal/proc/rejuvenate()
 	damage = 0
@@ -154,6 +155,14 @@
 
 /obj/item/organ/internal/proc/mechanize() //Being used to make robutt hearts, etc
 	robotic = 2
+	germ_level = 0
+	if(isnull(mechanical_type))
+		return
+	var/obj/item/organ/internal/mechanical_organ = mechanical_type
+	name = initial(mechanical_organ.name)
+	desc = initial(mechanical_organ.desc)
+	icon = initial(mechanical_organ.icon)
+	icon_state = initial(mechanical_organ.icon_state)
 
 /obj/item/organ/internal/proc/mechassist() //Used to add things like pacemakers, etc
 	robotic = 1
@@ -171,6 +180,7 @@
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "heart-on"
 	parent_organ = "chest"
+	mechanical_type = /obj/item/organ/internal/heart/mechanical
 
 
 /obj/item/organ/internal/lungs
@@ -180,6 +190,7 @@
 	gender = PLURAL
 	icon_state = "lungs"
 	parent_organ = "chest"
+	mechanical_type = /obj/item/organ/internal/lungs/mechanical
 
 /obj/item/organ/internal/lungs/process()
 	. = ..()
@@ -198,6 +209,7 @@
 	desc = "It's best kept away from the bar."
 	icon_state = "liver"
 	parent_organ = "chest"
+	mechanical_type = /obj/item/organ/internal/liver/mechanical
 	var/process_accuracy = 10
 
 /obj/item/organ/internal/liver/process()
@@ -242,6 +254,7 @@
 	desc = "They usually come in pairs."
 	icon_state = "kidneys"
 	parent_organ = "chest"
+	mechanical_type = /obj/item/organ/internal/kidney/mechanical
 
 
 /obj/item/organ/internal/eyes
@@ -251,6 +264,7 @@
 	gender = PLURAL
 	icon_state = "eyes"
 	parent_organ = "head"
+	mechanical_type = /obj/item/organ/internal/eyes/mechanical
 
 /obj/item/organ/internal/eyes/process() //Eye damage replaces the old eye_stat var.
 	. = ..()

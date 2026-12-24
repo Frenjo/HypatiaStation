@@ -242,8 +242,8 @@
 				)
 			else
 				user.visible_message(
-					SPAN_INFO("[user] attempts to repair [target]'s mechanical [I.name] with [tool_name]..."),
-					SPAN_INFO("You attempt to repair [target]'s mechanical [I.name] with [tool_name]...")
+					SPAN_INFO("[user] attempts to repair [target]'s [I.name] with [tool_name]..."),
+					SPAN_INFO("You attempt to repair [target]'s [I.name] with [tool_name]...")
 				)
 
 	target.custom_pain("The pain in your chest is living hell!", 1)
@@ -266,12 +266,12 @@
 					SPAN_INFO_B("[user] treats damage to [target]'s [I.name] with [tool_name]."),
 					SPAN_INFO_B("You treat damage to [target]'s [I.name] with [tool_name].")
 				)
+				I.damage = 0
 			else
 				user.visible_message(
-					SPAN_INFO_B("[user] pokes [target]'s mechanical [I.name] with [tool_name]..."),
-					SPAN_INFO_B("You poke [target]'s mechanical [I.name] with [tool_name]...") + SPAN_DANGER(" For no effect, since it's robotic.")
+					SPAN_INFO_B("[user] pokes [target]'s [I.name] with [tool_name]..."),
+					SPAN_INFO_B("You poke [target]'s [I.name] with [tool_name]...") + SPAN_DANGER(" For no effect, since it's robotic.")
 				)
-			I.damage = 0
 
 /decl/surgery_step/ribcage/fix_chest_internal/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/datum/organ/external/chest/affected = target.get_organ("chest")
@@ -308,42 +308,40 @@
 	max_duration = 90
 
 /decl/surgery_step/ribcage/fix_chest_internal_robot/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/is_chest_organ_damaged = 0
-	var/obj/item/organ/internal/heart/heart = target.internal_organs_by_name["heart"]
+	return ..() && target.op_stage.ribcage == 2 && length(get_damaged_organs(target))
+
+// Returns every mechanical organ in the provided person's chest that needs repairing.
+/decl/surgery_step/ribcage/fix_chest_internal_robot/proc/get_damaged_organs(mob/living/carbon/human/target)
+	. = list()
 	var/datum/organ/external/chest/chest = target.get_organ("chest")
-	for(var/obj/item/organ/internal/I in chest.internal_organs)
-		if(I.damage > 0)
-			is_chest_organ_damaged = 1
-			break
-	return ..() && is_chest_organ_damaged && heart?.robotic == 2 && target.op_stage.ribcage == 2
+	for(var/obj/item/organ/internal/organ in chest.internal_organs)
+		if(organ.robotic == 2 && organ.damage > 0)
+			. += organ
 
 /decl/surgery_step/ribcage/fix_chest_internal_robot/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/internal/heart/heart = target.internal_organs_by_name["heart"]
-
-	if(heart.damage > 0)
+	for(var/obj/item/organ/internal/organ in get_damaged_organs(target))
 		user.visible_message(
-			SPAN_INFO("[user] starts mending the mechanisms on [target]'s heart with \the [tool]."),
-			SPAN_INFO("You start mending the mechanisms on [target]'s heart with \the [tool].")
+			SPAN_INFO("[user] starts mending the mechanisms on [target]'s [organ.name] with \the [tool]."),
+			SPAN_INFO("You start mending the mechanisms on [target]'s [organ.name] with \the [tool].")
 		)
 	target.custom_pain("The pain in your chest is living hell!", 1)
 	..()
 
 /decl/surgery_step/ribcage/fix_chest_internal_robot/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/internal/heart/heart = target.internal_organs_by_name["heart"]
-	if(heart.damage > 0)
+	for(var/obj/item/organ/internal/organ in get_damaged_organs(target))
 		user.visible_message(
-			SPAN_INFO_B("[user] repairs [target]'s heart with \the [tool]."),
-			SPAN_INFO_B("You repair [target]'s heart with \the [tool].")
+			SPAN_INFO_B("[user] repairs [target]'s [organ.name] with \the [tool]."),
+			SPAN_INFO_B("You repair [target]'s [organ.name] with \the [tool].")
 		)
-		heart.damage = 0
+		organ.damage = 0
 
 /decl/surgery_step/ribcage/fix_chest_internal_robot/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/internal/heart/heart = target.internal_organs_by_name["heart"]
-	user.visible_message(
-		SPAN_WARNING("[user]'s hand slips, smearing [tool] in the incision in [target]'s heart, gumming it up!"),
-		SPAN_WARNING("Your hand slips, smearing [tool] in the incision in [target]'s heart, gumming it up!")
-	)
-	heart.take_damage(5, 0)
+	for(var/obj/item/organ/internal/organ in get_damaged_organs(target))
+		user.visible_message(
+			SPAN_WARNING("[user]'s hand slips, smearing [tool] in the incision in [target]'s [organ.name], gumming it up!"),
+			SPAN_WARNING("Your hand slips, smearing [tool] in the incision in [target]'s [organ.name], gumming it up!")
+		)
+		organ.take_damage(5, 0)
 	target.adjustToxLoss(5)
 
 //////////////////////////////////////////////////////////////////
