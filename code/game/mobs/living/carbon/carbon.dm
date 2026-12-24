@@ -139,6 +139,11 @@
 	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_crit))
 		return
 
+	var/datum/status_effect/tased/tased = get_status_effect(/datum/status_effect/tased)
+	if(isnotnull(tased))
+		tased.pull_out(M)
+		return
+
 	var/t_him = "it"
 	if(gender == MALE)
 		t_him = "him"

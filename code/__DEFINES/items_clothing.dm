@@ -114,6 +114,9 @@
 #define PRESSURE_HEAD_REDUCTION_COEFFICIENT 0.4 //This is how much (percentual) a helmet/hat with the flag STOPSPRESSUREDMAGE reduces pressure.
 
 // Whether something fires pulses or beams.
+#define TASER_WIRE_LENGTH	6 // How far away somebody has to get for taser electrodes to come loose.
+#define TASER_POWER_USE		0.25 // How much of a shot's power is used for every second that somebody is being tased.
+
 #define GUN_MODE_PULSE	"pulse"
 #define GUN_MODE_BEAM	"beam"
 

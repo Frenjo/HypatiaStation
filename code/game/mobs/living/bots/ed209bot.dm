@@ -291,7 +291,7 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 				anchored = FALSE
 				return
 			// see if he got away
-			if((get_dist(src, target) > 1) || ((target.loc != target_lastloc) && target.get_status_effect_time(/datum/status_effect/incapacitating/weakened) < 2 SECONDS))
+			if((get_dist(src, target) > 1) || ((target.loc != target_lastloc) && !target.is_exhausted() && target.get_status_effect_time(/datum/status_effect/incapacitating/weakened) < 2 SECONDS))
 				anchored = FALSE
 				mode = SECBOT_HUNT
 				return
@@ -744,6 +744,8 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 	return ..()
 
 /mob/living/bot/ed209/proc/shootAt(mob/target)
+	if(isnotnull(get_component(/datum/component/taser_wire))) // We're already tasing somebody.
+		return
 	if(lastfired && world.time - lastfired < shot_delay)
 		return
 	lastfired = world.time
@@ -778,8 +780,14 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 
 	if(!isturf(U))
 		return
-	var/obj/projectile/A = new projectile(loc)
+	var/obj/projectile/shot_type = projectile
+	if(get_dist(src, target) > initial(shot_type.range))
+		return
+	var/obj/projectile/A = new shot_type(loc)
 	A.launch(target, src)
+
+/mob/living/bot/ed209/keep_tasing(atom/movable/shooter, seconds)
+	return on && !disabled
 
 /mob/living/bot/ed209/emp_act(severity)
 	if(severity == 2 && prob(70))

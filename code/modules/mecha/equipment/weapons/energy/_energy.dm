@@ -17,6 +17,16 @@
 	projectile = /obj/projectile/energy/electrode
 	fire_sound = 'sound/weapons/gun/taser.ogg'
 
+/obj/item/mecha_equipment/weapon/energy/taser/action(atom/target)
+	var/datum/component/taser_wire/wires = get_component(/datum/component/taser_wire)
+	if(isnotnull(wires))
+		wires.try_let_go(chassis.occupant, target)
+		return FALSE
+	return ..()
+
+/obj/item/mecha_equipment/weapon/energy/taser/keep_tasing(atom/movable/shooter, seconds)
+	return isnotnull(chassis) && chassis.occupant == shooter && chassis.use_power(energy_drain * TASER_POWER_USE * seconds)
+
 // Pulse
 /obj/item/mecha_equipment/weapon/energy/pulse
 	name = "eZ-13 mk2 heavy pulse rifle"

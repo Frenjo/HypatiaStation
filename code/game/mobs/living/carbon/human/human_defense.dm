@@ -56,10 +56,12 @@ emp_act
 				var/obj/item/clothing/C = bp // Then call an argument C to be that clothing!
 				if(C.body_parts_covered & select_area.body_part) // Is that body part being targeted covered?
 					P.stamina = P.stamina * C.siemens_coefficient
-		take_stamina_damage(P.stamina)
+		if(P.stamina <= 0)
+			visible_message(SPAN_WARNING("The electrodes fail to shock [src] through their clothing!"))
+			return
+		P.on_hit(src)
 		flash_pain()
 		to_chat(src, SPAN_WARNING("You have been shot!"))
-		qdel(P)
 
 		var/obj/item/cloaking_device/C = locate(/obj/item/cloaking_device) in src
 		if(C && C.active)

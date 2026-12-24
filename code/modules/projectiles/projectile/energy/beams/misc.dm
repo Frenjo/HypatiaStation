@@ -7,8 +7,8 @@
 
 	damage_type = STAMINA
 	nodamage = TRUE
-	weaken = 5
-	stamina = 20
+	flag = "energy"
+	stamina = 30
 
 	beam_name = "disabler beam"
 	beam_muzzle_type = /obj/effect/projectile/laser_omni/muzzle

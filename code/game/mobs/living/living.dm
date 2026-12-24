@@ -618,6 +618,13 @@ default behaviour is:
 		if(resisting)
 			L.visible_message(SPAN_DANGER("[L] resists!"))
 
+	//pulling out taser electrodes
+	if(!L.incapacitated())
+		var/datum/status_effect/tased/tased = L.get_status_effect(/datum/status_effect/tased)
+		if(isnotnull(tased))
+			tased.pull_out(L)
+			return
+
 	//unbuckling yourself
 	if(L.buckled && (L.last_special <= world.time))
 		if(iscarbon(L))

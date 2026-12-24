@@ -280,6 +280,10 @@
 /mob/proc/adjust_jitteriness(amount)
 	adjust_shaking(/datum/status_effect/shaking/jittery, amount)
 
+// Makes us visibly shake for at least the provided duration, which uses normal lengths of time.
+/mob/proc/make_jittery(duration)
+	apply_status_effect(/datum/status_effect/shaking/jittery, SHAKING_MIN_STRENGTH * SHAKING_STRENGTH_DURATION + duration)
+
 /*
  * Hallucinations
  *

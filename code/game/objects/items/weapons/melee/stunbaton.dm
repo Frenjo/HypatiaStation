@@ -11,7 +11,8 @@
 	throwforce = 7
 	origin_tech = alist(/decl/tech/combat = 2)
 	attack_verb = list("beaten")
-	var/stunforce = 7
+	var/stamina_damage = 60
+	var/knockdown_time = 5 SECONDS // How long it knocks somebody over for, which happens shortly after they're hit.
 	var/status = 0
 	var/obj/item/cell/high/bcell = null
 	var/hitcost = 1000
@@ -112,14 +113,15 @@
 		return
 
 	if(status)
+		if(isnotnull(L.get_status_effect(/datum/status_effect/batoned)))
+			to_chat(user, SPAN_WARNING("[L] is still twitching from the last time they were stunned!"))
+			return
+
 		user.lastattacked = L
 		L.lastattacker = user
 		L.was_attacked(user)
 
-		L.Stun(stunforce)
-		L.Weaken(stunforce)
-		L.apply_effect(stunforce, STUTTER)
-
+		stun(L)
 		L.visible_message(SPAN_DANGER("[L] has been stunned with [src] by [user]!"))
 		playsound(loc, 'sound/weapons/melee/egloves.ogg', 50, 1, -1)
 
@@ -131,6 +133,20 @@
 				R.cell.use(hitcost)
 		else
 			deductcharge(hitcost)
+
+/obj/item/melee/baton/proc/stun(mob/living/victim)
+	var/blocked = victim.run_armor_check("chest", "energy")
+	if(blocked >= 2)
+		return
+
+	victim.take_stamina_damage(stamina_damage / (blocked + 1))
+	victim.apply_status_effect(/datum/status_effect/speech/stuttering, 16 SECONDS)
+	victim.apply_status_effect(/datum/status_effect/mental/confused, 10 SECONDS)
+	victim.make_jittery(40 SECONDS)
+
+	victim.apply_status_effect(/datum/status_effect/batoned, 2.5 SECONDS)
+	var/datum/status_effect/batoned/effect = victim.get_status_effect(/datum/status_effect/batoned)
+	effect?.knockdown_time = knockdown_time
 
 /obj/item/melee/baton/emp_act(severity)
 	if(bcell)
@@ -148,6 +164,5 @@
 	item_state = "prod"
 	force = 3
 	throwforce = 5
-	stunforce = 5
 	hitcost = 2500
 	slot_flags = null

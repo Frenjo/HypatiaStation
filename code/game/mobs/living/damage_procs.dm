@@ -90,5 +90,5 @@
 	if(drowsy)
 		apply_effect(drowsy, DROWSY, blocked)
 	if(stamina)
-		take_stamina_damage(stamina)
+		take_stamina_damage(stamina / (blocked + 1))
 	return TRUE
