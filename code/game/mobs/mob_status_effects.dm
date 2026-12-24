@@ -66,8 +66,9 @@
 /*
  * Stunned
  */
+// Being exhausted counts as being both stunned and weakened.
 /mob/proc/is_stunned()
-	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/stunned))
+	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/stunned)) || is_exhausted()
 
 /mob/proc/Stun(amount, ignore_immunity = FALSE)
 	apply_status_effect(/datum/status_effect/incapacitating/stunned, STATUS_STEPS(amount), ignore_immunity)
@@ -82,7 +83,7 @@
  * Weakened
  */
 /mob/proc/is_weakened()
-	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/weakened))
+	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/weakened)) || is_exhausted()
 
 /mob/proc/Weaken(amount, ignore_immunity = FALSE)
 	apply_status_effect(/datum/status_effect/incapacitating/weakened, STATUS_STEPS(amount), ignore_immunity)
@@ -107,6 +108,12 @@
 
 /mob/proc/AdjustParalysis(amount, ignore_immunity = FALSE)
 	adjust_status_steps(/datum/status_effect/incapacitating/paralysed, amount, ignore_immunity)
+
+/*
+ * Exhausted
+ */
+/mob/proc/is_exhausted()
+	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/exhausted))
 
 /*
  * Sleeping

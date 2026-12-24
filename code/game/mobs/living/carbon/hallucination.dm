@@ -148,7 +148,7 @@ proc/check_panel(mob/M)
 				if(weapon_name)
 					SOUND_TO(my_target, pick('sound/weapons/melee/genhit1.ogg', 'sound/weapons/melee/genhit2.ogg', 'sound/weapons/melee/genhit3.ogg'))
 					my_target.show_message(SPAN_DANGER("[my_target] has been attacked with [weapon_name] by [src.name]!"), 1)
-					my_target.halloss += 8
+					my_target.take_stamina_damage(8, STAMINA_LOSS_COLLAPSE - 1)
 					if(prob(20))
 						my_target.adjust_blurriness(3)
 					if(prob(33))
@@ -157,7 +157,7 @@ proc/check_panel(mob/M)
 				else
 					SOUND_TO(my_target, pick('sound/weapons/melee/punch1.ogg', 'sound/weapons/melee/punch2.ogg', 'sound/weapons/melee/punch3.ogg', 'sound/weapons/melee/punch4.ogg'))
 					my_target.show_message(SPAN_DANGER("[src.name] has punched [my_target]!"), 1)
-					my_target.halloss += 4
+					my_target.take_stamina_damage(4, STAMINA_LOSS_COLLAPSE - 1)
 					if(prob(33))
 						if(!locate(/obj/effect/overlay) in my_target.loc)
 							fake_blood(my_target)

@@ -268,12 +268,12 @@
 		mouthshoot = FALSE
 		return
 
-	if(in_chamber.damage_type != HALLOSS)
+	if(in_chamber.damage_type != STAMINA)
 		user.apply_damage(in_chamber.damage * 2.5, in_chamber.damage_type, "head", used_weapon = "Point blank shot in the mouth with \a [in_chamber]", sharp = 1)
 		user.death()
 	else
 		to_chat(user, SPAN_NOTICE("Ow..."))
-		user.apply_effect(110, AGONY)
+		user.take_stamina_damage(110)
 	in_chamber.on_hit(user)
 	QDEL_NULL(in_chamber)
 	use_up_casing()

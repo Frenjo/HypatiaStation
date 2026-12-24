@@ -16,7 +16,7 @@
 
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	melee_damage_type = HALLOSS
+	melee_damage_type = STAMINA
 	attacktext = "shocks"
 	attack_sound = 'sound/effects/EMPulse.ogg'
 	friendly = "pinches"

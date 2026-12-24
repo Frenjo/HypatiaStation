@@ -239,6 +239,7 @@
 		/decl/hud_element/toxin,
 		/decl/hud_element/fire,
 		/decl/hud_element/health/human,
+		/decl/hud_element/stamina,
 		/decl/hud_element/blind/click_through,
 		/decl/hud_element/damage_overlay,
 		/decl/hud_element/flash/click_through,

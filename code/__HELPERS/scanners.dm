@@ -39,7 +39,7 @@
 	var/fire_loss = target.getFireLoss()
 	var/tox_loss = target.getToxLoss()
 	var/oxy_loss = target.getOxyLoss()
-	var/target_status = (target.stat == DEAD ? "dead" : "[target.health - target.halloss]% healthy")
+	var/target_status = (target.stat == DEAD ? "dead" : "[target.health]% healthy")
 
 	// Handles mobs which are playing dead.
 	if(target.has_trait(/decl/trait/fake_death))
@@ -178,7 +178,7 @@
 	// Individual damage values.
 	var/brute_loss = target.getBruteLoss()
 	var/fire_loss = target.getFireLoss()
-	var/target_status = (target.stat == DEAD ? "fully disabled" : "[target.health - target.halloss]% functional")
+	var/target_status = (target.stat == DEAD ? "fully disabled" : "[target.health]% functional")
 
 	// Formatted strings for individual damage values.
 	var/brute_string = brute_loss > 50 ? "<b>[brute_loss]</b>" : brute_loss

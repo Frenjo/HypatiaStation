@@ -55,8 +55,8 @@ emp_act
 			if(bp && istype(bp, /obj/item/clothing)) // If it exists, and it's clothed
 				var/obj/item/clothing/C = bp // Then call an argument C to be that clothing!
 				if(C.body_parts_covered & select_area.body_part) // Is that body part being targeted covered?
-					P.agony = P.agony * C.siemens_coefficient
-		apply_effect(P.agony, AGONY, 0)
+					P.stamina = P.stamina * C.siemens_coefficient
+		take_stamina_damage(P.stamina)
 		flash_pain()
 		to_chat(src, SPAN_WARNING("You have been shot!"))
 		qdel(P)
@@ -230,7 +230,7 @@ emp_act
 	apply_damage(I.force, I.damtype, affecting, armor, is_sharp(I), has_edge(I), I)
 
 	var/bloody = 0
-	if(((I.damtype == BRUTE) || (I.damtype == HALLOSS)) && prob(25 + (I.force * 2)))
+	if(((I.damtype == BRUTE) || (I.damtype == STAMINA)) && prob(25 + (I.force * 2)))
 		I.add_blood(src)	//Make the weapon bloody, not the person.
 //		if(user.hand)	user.update_inv_l_hand()	//updates the attacker's overlay for the (now bloodied) weapon
 //		else			user.update_inv_r_hand()	//removed because weapons don't have on-mob blood overlays

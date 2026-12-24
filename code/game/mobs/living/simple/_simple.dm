@@ -176,7 +176,7 @@
 /mob/living/simple/bullet_act(obj/projectile/bullet)
 	if(isnull(bullet))
 		return
-	if(bullet.damage_type != HALLOSS)
+	if(bullet.damage_type != STAMINA)
 		adjustBruteLoss(bullet.damage)
 		bullet.on_hit(src, 0)
 	return 0
@@ -256,7 +256,7 @@
 		visible_message(SPAN_WARNING("[user] gently taps [src] with \the [I]."))
 		return TRUE
 
-	adjustBruteLoss(I.damtype == HALLOSS ? 0 : I.force)
+	adjustBruteLoss(I.damtype == STAMINA ? 0 : I.force)
 	visible_message(SPAN_DANGER("[src] has been attacked with \the [I] by [user]."))
 	return TRUE
 

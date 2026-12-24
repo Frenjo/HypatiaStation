@@ -23,6 +23,11 @@
 #define SHAKING_MIN_STRENGTH	100 // Nothing happens until it's stronger than this.
 #define SHAKING_MAX_STRENGTH	1000
 
+#define STAMINA_LOSS_MAX		120
+#define STAMINA_LOSS_COLLAPSE	100 // How much it takes to knock somebody over.
+#define STAMINA_LOSS_SLOWDOWN	40 // How much it takes to slow somebody down.
+#define STAMINA_RECOVERY_TIME	(10 SECONDS) // How long it takes to recover after the last hit.
+
 //Grab levels
 #define GRAB_PASSIVE	1
 #define GRAB_AGGRESSIVE	2

@@ -8,7 +8,7 @@
 
 // Base
 /obj/item/holo
-	damtype = HALLOSS
+	damtype = STAMINA
 
 // Energy Sword
 /obj/item/holo/esword

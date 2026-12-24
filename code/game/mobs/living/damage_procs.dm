@@ -24,13 +24,13 @@
 			adjustOxyLoss(damage / (blocked + 1))
 		if(CLONE)
 			adjustCloneLoss(damage / (blocked + 1))
-		if(HALLOSS)
-			adjustHalLoss(damage / (blocked + 1))
+		if(STAMINA)
+			take_stamina_damage(damage / (blocked + 1))
 	updatehealth()
 	return TRUE
 
 
-/mob/living/proc/apply_damages(brute = 0, burn = 0, tox = 0, oxy = 0, clone = 0, halloss = 0, def_zone = null, blocked = 0)
+/mob/living/proc/apply_damages(brute = 0, burn = 0, tox = 0, oxy = 0, clone = 0, stamina = 0, def_zone = null, blocked = 0)
 	if(blocked >= 2)
 		return FALSE
 	if(brute)
@@ -43,8 +43,8 @@
 		apply_damage(oxy, OXY, def_zone, blocked)
 	if(clone)
 		apply_damage(clone, CLONE, def_zone, blocked)
-	if(halloss)
-		apply_damage(halloss, HALLOSS, def_zone, blocked)
+	if(stamina)
+		apply_damage(stamina, STAMINA, def_zone, blocked)
 	return TRUE
 
 
@@ -59,8 +59,6 @@
 			Weaken(effect / (blocked + 1))
 		if(PARALYZE)
 			Paralyse(effect / (blocked + 1))
-		if(AGONY)
-			halloss += effect // Useful for objects that cause "subdual" damage. PAIN!
 		if(IRRADIATE)
 			radiation += max((((effect - (effect * (getarmor(null, "rad") / 100)))) / (blocked + 1)), 0) //Rads auto check armor
 		if(STUTTER)
@@ -74,7 +72,7 @@
 	return TRUE
 
 
-/mob/living/proc/apply_effects(stun = 0, weaken = 0, paralyze = 0, irradiate = 0, stutter = 0, eyeblur = 0, drowsy = 0, agony = 0, blocked = 0)
+/mob/living/proc/apply_effects(stun = 0, weaken = 0, paralyze = 0, irradiate = 0, stutter = 0, eyeblur = 0, drowsy = 0, stamina = 0, blocked = 0)
 	if(blocked >= 2)
 		return FALSE
 	if(stun)
@@ -91,6 +89,6 @@
 		apply_effect(eyeblur, EYE_BLUR, blocked)
 	if(drowsy)
 		apply_effect(drowsy, DROWSY, blocked)
-	if(agony)
-		apply_effect(agony, AGONY, blocked)
+	if(stamina)
+		take_stamina_damage(stamina)
 	return TRUE

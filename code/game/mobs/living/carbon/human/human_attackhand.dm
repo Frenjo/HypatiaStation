@@ -48,7 +48,7 @@
 
 			visible_message(SPAN_DANGER("[M] has punched [src]!"))
 
-			apply_damage(damage, HALLOSS, affecting, armor_block)
+			apply_damage(damage, STAMINA, affecting, armor_block)
 			if(damage >= 9)
 				visible_message(SPAN_DANGER("[M] has weakened [src]!"))
 				apply_effect(4, WEAKEN, armor_block)
@@ -247,15 +247,16 @@
 		SPAN_INFO("You check yourself for injuries.") \
 	)
 
+	var/imaginary_damage = is_hallucinating() ? get_stamina_loss() : 0
 	for(var/obj/item/organ/external/org in organs)
 		var/status = ""
 		var/brutedamage = org.brute_dam
 		var/burndamage = org.burn_dam
-		if(halloss > 0)
+		if(imaginary_damage > 0)
 			if(prob(30))
-				brutedamage += halloss
+				brutedamage += imaginary_damage
 			if(prob(30))
-				burndamage += halloss
+				burndamage += imaginary_damage
 
 		if(brutedamage > 0)
 			status = "bruised"

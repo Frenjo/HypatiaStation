@@ -2,14 +2,14 @@
 	name = "electrode"
 	icon_state = "spark"
 
-	damage_type = HALLOSS
+	damage_type = STAMINA
 	nodamage = TRUE
 	flag = "taser"
 
 	stun = 5
 	weaken = 5
 	stutter = 5
-	agony = 40
+	stamina = 40
 	//Damage will be handled on the MOB side, to prevent window shattering.
 
 /obj/projectile/energy/electrode/on_hit(atom/target, blocked = 0)
@@ -39,7 +39,7 @@
 
 	damage = 10
 	damage_type = TOX
-	agony = 40
+	stamina = 40
 	stutter = 10
 
 /obj/projectile/energy/bolt/large

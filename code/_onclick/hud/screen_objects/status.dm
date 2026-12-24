@@ -70,6 +70,26 @@
 		return
 	icon_state = owner.get_health_icon_state()
 
+// This is empty once they've collapsed.
+/atom/movable/screen/status/stamina
+	name = "stamina"
+	icon = 'icons/hud/stamina.dmi'
+	icon_state = "stamina_full"
+	screen_loc = UI_STAMINA
+	updates_when_dead = TRUE
+
+/atom/movable/screen/status/stamina/update_status(mob/living/owner)
+	if(owner.stat == DEAD)
+		icon_state = "stamina_dead"
+		return
+	var/stamina_loss = owner.get_stamina_loss()
+	if(stamina_loss >= STAMINA_LOSS_COLLAPSE)
+		icon_state = "stamina_crit"
+	else if(stamina_loss > 0)
+		icon_state = "stamina_[ceil(stamina_loss / (STAMINA_LOSS_COLLAPSE / 5))]"
+	else
+		icon_state = "stamina_full"
+
 /atom/movable/screen/status/oxygen
 	name = "oxygen"
 	icon_state = "oxy0"

@@ -43,6 +43,7 @@
 
 	// Status.
 	var/atom/movable/screen/status/health/health_icon
+	var/atom/movable/screen/status/stamina/stamina_icon
 
 	// Fullscreen.
 	var/atom/movable/screen/fullscreen/blind/blind

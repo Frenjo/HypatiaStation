@@ -161,7 +161,7 @@ default behaviour is:
 		health = 100
 		set_stat(CONSCIOUS)
 	else
-		health = maxHealth - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss() - getCloneLoss() - halloss
+		health = maxHealth - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss() - getCloneLoss()
 
 //This proc is used for mobs which are affected by pressure to calculate the amount of pressure that actually
 //affects them once clothing is factored in. ~Errorage
@@ -265,18 +265,22 @@ default behaviour is:
 		return FALSE	//godmode
 	brainloss = amount
 
-/mob/living/proc/getHalLoss()
-	return halloss
+// How worn out we are, which is separate from our health. See /datum/status_effect/stamina_loss.
+/mob/living/proc/get_stamina_loss()
+	var/datum/status_effect/stamina_loss/effect = get_status_effect(/datum/status_effect/stamina_loss)
+	return effect?.amount || 0
 
-/mob/living/proc/adjustHalLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	halloss = min(max(halloss + amount, 0), (maxHealth * 2))
+// Wears us out, up to the provided limit.
+/mob/living/proc/take_stamina_damage(amount, limit = STAMINA_LOSS_MAX)
+	if(amount <= 0 || stat == DEAD || has_trait(/decl/trait/godmode))
+		return
+	var/datum/status_effect/incapacitating/exhausted/exhaustion = get_status_effect(/datum/status_effect/incapacitating/exhausted)
+	if(isnotnull(exhaustion) && !exhaustion.take_hit(amount))
+		return
 
-/mob/living/proc/setHalLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	halloss = amount
+	apply_status_effect(/datum/status_effect/stamina_loss, STAMINA_RECOVERY_TIME)
+	var/datum/status_effect/stamina_loss/effect = get_status_effect(/datum/status_effect/stamina_loss)
+	effect?.add_damage(amount, limit)
 
 /mob/living/proc/getMaxHealth()
 	return maxHealth
@@ -384,6 +388,7 @@ default behaviour is:
 	SetParalysis(0)
 	SetStunned(0)
 	SetWeakened(0)
+	remove_status_effect(/datum/status_effect/stamina_loss)
 
 	// shut down ongoing problems
 	radiation = 0

@@ -12,6 +12,15 @@
 /decl/hud_element/health/robot
 	screen_type = /atom/movable/screen/status/health/robot
 
+/decl/hud_element/stamina
+	screen_type = /atom/movable/screen/status/stamina
+	uses_style = FALSE
+	group = HUD_GROUP_PERMANENT
+	updates = TRUE
+
+/decl/hud_element/stamina/setup(atom/movable/screen/screen, datum/hud/hud)
+	hud.stamina_icon = screen
+
 /decl/hud_element/oxygen
 	screen_type = /atom/movable/screen/status/oxygen
 	group = HUD_GROUP_PERMANENT

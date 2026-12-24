@@ -16,9 +16,6 @@
 	for_no_type_check(var/atom/fake_attacker, victim.hallucinations)
 		qdel(fake_attacker)
 	victim.hallucinations.Cut()
-	// Any fake pain goes away with it, unless it was cured early.
-	if(world.time >= ends_at)
-		victim.setHalLoss(0)
 
 /datum/status_effect/hallucinating/tick()
 	if(owner.stat == DEAD || get_time_left() < 20 SECONDS)

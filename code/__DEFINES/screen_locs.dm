@@ -106,6 +106,7 @@
 #define UI_NUTRITION "14:28,5:11"
 #define UI_TEMP "14:28,6:13"
 #define UI_HEALTH "14:28,7:15"
+#define UI_STAMINA "13:32,7:15" // This is a thin picture, so it sits closer to the health display.
 #define UI_INTERNAL "14:28,8:17"
 #define UI_BORG_CELL "14:28,8:17" // Cyborgs have their charge where humans have their internals.
 #define UI_BLOB_POWER "14:28,8:17"

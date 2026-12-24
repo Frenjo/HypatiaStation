@@ -371,7 +371,7 @@ This function restores all organs.
 	weapon.forceMove(src)
 
 /mob/living/carbon/human/pull_damage()
-	if(!lying || health - halloss > CONFIG_GET(/decl/configuration_entry/health_threshold_softcrit))
+	if(!lying || health > CONFIG_GET(/decl/configuration_entry/health_threshold_softcrit))
 		return FALSE
 	if(getBruteLoss() + getFireLoss() < 100)
 		return FALSE

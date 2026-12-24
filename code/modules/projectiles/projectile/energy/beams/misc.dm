@@ -5,10 +5,10 @@
 
 	pass_flags = parent_type::pass_flags | PASS_FLAG_SWARMER
 
-	damage_type = HALLOSS
+	damage_type = STAMINA
 	nodamage = TRUE
 	weaken = 5
-	agony = 20
+	stamina = 20
 
 	beam_name = "disabler beam"
 	beam_muzzle_type = /obj/effect/projectile/laser_omni/muzzle

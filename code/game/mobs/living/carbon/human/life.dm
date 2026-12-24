@@ -1073,36 +1073,20 @@
 			if(!reagents.has_reagent("inaprovaline"))
 				adjustOxyLoss(1)*/
 
-		if(halloss > 100 && !is_hallucinating())
-			visible_message(
-				"<B>[src]</B> slumps to the ground, too weak to continue fighting.",
-				SPAN_NOTICE("You're in too much pain to keep going...")
-			)
-			Paralyse(10)
-			setHalLoss(99)
-
 		if(is_paralysed())
 			blinded = 1
 			set_stat(UNCONSCIOUS)
-			if(halloss > 0)
-				adjustHalLoss(-3)
 		else if(is_sleeping())
 			speech_problem_flag = 1
 			handle_dreams()
-			adjustHalLoss(-3)
 			blinded = 1
 			set_stat(UNCONSCIOUS)
 			if(prob(2) && health && !hal_crit && isnotnull(client))
 				spawn(0)
 					emote("snore")
-		else if(resting)
-			if(halloss > 0)
-				adjustHalLoss(-3)
 		//CONSCIOUS
 		else
 			set_stat(CONSCIOUS)
-			if(halloss > 0)
-				adjustHalLoss(-1)
 
 		if(embedded_flag && !(life_tick % 10))
 			var/list/E

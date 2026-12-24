@@ -1,8 +1,7 @@
 /mob/living/carbon/human/movement_delay()
 	. = ..()
 
-	if(species.slowdown)
-		. = species.slowdown
+	. += species.slowdown
 
 	if(isspace(loc))
 		return -1 // It's hard to be slowed down in space by... anything
@@ -14,7 +13,7 @@
 		if(reagents.has_reagent(/datum/reagent/hyperzine) || reagents.has_reagent(/datum/reagent/drink/cold/nuka_cola))
 			return -1
 
-	var/health_deficiency = (100 - health + halloss)
+	var/health_deficiency = (100 - health)
 	if(health_deficiency >= 40)
 		. += (health_deficiency / 25)
 

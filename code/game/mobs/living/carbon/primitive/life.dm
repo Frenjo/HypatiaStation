@@ -250,34 +250,20 @@
 			if(!reagents.has_reagent(/datum/reagent/inaprovaline))
 				adjustOxyLoss(1)
 			Paralyse(3)
-		if(halloss > 100)
-			to_chat(src, SPAN_NOTICE("You're in too much pain to keep going..."))
-			for(var/mob/O in oviewers(src, null))
-				O.show_message("<B>[src]</B> slumps to the ground, too weak to continue fighting.", 1)
-			Paralyse(10)
-			setHalLoss(99)
 
 		if(is_paralysed())
 			blinded = 1
 			set_stat(UNCONSCIOUS)
-			if(halloss > 0)
-				adjustHalLoss(-3)
 		else if(is_sleeping())
 			handle_dreams()
-			adjustHalLoss(-3)
 			blinded = 1
 			set_stat(UNCONSCIOUS)
 			if( prob(10) && health && !hal_crit )
 				spawn(0)
 					emote("snore")
-		else if(resting)
-			if(halloss > 0)
-				adjustHalLoss(-3)
 		//CONSCIOUS
 		else
 			set_stat(CONSCIOUS)
-			if(halloss > 0)
-				adjustHalLoss(-1)
 
 		//Eyes
 		if(has_trait(/decl/trait/blind) || is_temporarily_blind())

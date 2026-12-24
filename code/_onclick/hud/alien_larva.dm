@@ -12,6 +12,7 @@
 		/decl/hud_element/toxin,
 		/decl/hud_element/fire,
 		/decl/hud_element/health,
+		/decl/hud_element/stamina,
 		/decl/hud_element/blind,
 		/decl/hud_element/flash,
 		/decl/hud_element/zone_sel/larva

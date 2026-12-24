@@ -8,8 +8,7 @@
 	0.7	* src.getToxLoss() + 		\
 	1.5	* src.getFireLoss() + 		\
 	1.2	* src.getBruteLoss() + 		\
-	1.7	* src.getCloneLoss() + 		\
-	2	* src.halloss
+	1.7	* src.getCloneLoss()
 
 	if(reagents.has_reagent(/datum/reagent/alkysine))
 		src.traumatic_shock -= 10
