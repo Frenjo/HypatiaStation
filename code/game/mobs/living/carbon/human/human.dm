@@ -636,14 +636,11 @@
 /mob/living/carbon/human/eyecheck()
 	var/number = 0
 
-	if(!species.has_organ["eyes"]) //No eyes, can't hurt them.
+	if(!species.needs_organ_function(/decl/organ_function/sight)) //No eyes, can't hurt them.
 		return 2
 
-	if(internal_organs_by_name["eyes"]) // Eyes are fucked, not a 'weak point'.
-		var/obj/item/organ/internal/I = internal_organs_by_name["eyes"]
-		if(I.is_broken())
-			return 2
-	else
+	var/obj/item/organ/internal/eyes = get_organ_by_function(/decl/organ_function/sight)
+	if(isnull(eyes) || eyes.is_broken()) // Eyes are fucked, not a 'weak point'.
 		return 2
 
 	if(istype(head, /obj/item/clothing/head/welding))
@@ -910,11 +907,11 @@
 	..()
 
 /mob/living/carbon/human/proc/is_lung_ruptured()
-	var/obj/item/organ/internal/lungs/L = internal_organs_by_name["lungs"]
+	var/obj/item/organ/internal/L = get_organ_by_function(/decl/organ_function/breathing)
 	return L?.is_bruised()
 
 /mob/living/carbon/human/proc/rupture_lung()
-	var/obj/item/organ/internal/lungs/L = internal_organs_by_name["lungs"]
+	var/obj/item/organ/internal/L = get_organ_by_function(/decl/organ_function/breathing)
 
 	if(isnotnull(L) && !L.is_bruised())
 		src.custom_pain("You feel a stabbing pain in your chest!", 1)
@@ -1356,8 +1353,4 @@
 	return ..() - internal_organs - organs
 
 /mob/living/carbon/human/has_brain()
-	if(internal_organs_by_name["brain"])
-		var/obj/item/organ/internal/brain = internal_organs_by_name["brain"]
-		if(brain && istype(brain))
-			return TRUE
-	return FALSE
+	return isnotnull(get_organ_by_function(/decl/organ_function/thought))

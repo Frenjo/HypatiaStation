@@ -18,6 +18,7 @@
 
 	parent_organ = "chest"
 
+	var/organ_function = null // The /decl/organ_function typepath of what this does for its owner, if it does anything.
 	var/cut_away = FALSE // Whether we've been cut away from our owner by surgery, which stops us from working.
 	var/damage = 0 // amount of damage to the organ
 	var/min_bruised_damage = 10
@@ -51,6 +52,8 @@
 	var/obj/item/organ/external/parent = owner.organs_by_name[parent_organ]
 	LAZYADD(parent.internal_organs, src)
 	owner.internal_organs_by_name[organ_tag] = src
+	if(isnotnull(organ_function))
+		owner.internal_organs_by_function[organ_function] = src
 
 // Puts us inside of somebody, in place of any organ of the same kind that they've already got.
 /obj/item/organ/internal/proc/insert_into(mob/living/carbon/human/new_owner)
@@ -74,6 +77,8 @@
 	owner.internal_organs -= src
 	if(owner.internal_organs_by_name[organ_tag] == src)
 		owner.internal_organs_by_name -= organ_tag
+	if(isnotnull(organ_function) && owner.internal_organs_by_function[organ_function] == src)
+		owner.internal_organs_by_function -= organ_function
 	. = ..()
 	cut_away = FALSE
 	if(can_decay())
@@ -126,6 +131,14 @@
 	if(!silent)
 		owner.custom_pain("Something inside your [parent.display_name] hurts a lot.", 1)
 
+// Returns how well we pump blood, from 0 to 1. This only matters if that's our function.
+/obj/item/organ/internal/proc/get_blood_flow()
+	if(is_broken())
+		return 0.3
+	if(is_bruised())
+		return 0.6
+	return damage > 1 ? 0.8 : 1
+
 /obj/item/organ/internal/emp_act(severity)
 	switch(robotic)
 		if(0)
@@ -176,6 +189,7 @@
 /obj/item/organ/internal/heart
 	name = "heart"
 	organ_tag = "heart"
+	organ_function = /decl/organ_function/circulation
 	desc = "It's still warm."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "heart-on"
@@ -186,6 +200,7 @@
 /obj/item/organ/internal/lungs
 	name = "lungs"
 	organ_tag = "lungs"
+	organ_function = /decl/organ_function/breathing
 	desc = "A pair of lungs. They look rather deflated."
 	gender = PLURAL
 	icon_state = "lungs"
@@ -208,6 +223,7 @@
 /obj/item/organ/internal/liver
 	name = "liver"
 	organ_tag = "liver"
+	organ_function = /decl/organ_function/detoxification
 	desc = "It's best kept away from the bar."
 	icon_state = "liver"
 	parent_organ = "chest"
@@ -255,6 +271,7 @@
 /obj/item/organ/internal/kidney
 	name = "kidney"
 	organ_tag = "kidneys"
+	organ_function = /decl/organ_function/filtration
 	desc = "They usually come in pairs."
 	icon_state = "kidneys"
 	parent_organ = "chest"
@@ -264,6 +281,7 @@
 /obj/item/organ/internal/eyes
 	name = "eyes"
 	organ_tag = "eyes"
+	organ_function = /decl/organ_function/sight
 	desc = "They seem to follow you around the room."
 	gender = PLURAL
 	icon_state = "eyes"
@@ -310,27 +328,3 @@
 	user.put_in_hands(food)
 	food.attack(M, user, def_zone)
 	qdel(src)
-
-/****************************************************
-				MISSING ORGANS
-****************************************************/
-
-// Returns TRUE if our species needs the provided organ and we don't have a working one, as it's been cut away or removed.
-/mob/living/carbon/human/proc/lacks_organ(organ_tag)
-	if(isnull(species.has_organ[organ_tag]))
-		return FALSE
-	var/obj/item/organ/internal/organ = internal_organs_by_name[organ_tag]
-	return isnull(organ) || organ.cut_away
-
-// Missing hearts are handled by handle_blood(), and missing lungs by breathe().
-/mob/living/carbon/human/proc/handle_missing_organs()
-	if(lacks_organ("eyes"))
-		blind_eyes(2)
-
-	// Without anything to filter them, toxins slowly build up in our blood.
-	if(life_tick % 10 == 0)
-		if(lacks_organ("kidneys"))
-			adjustToxLoss(2)
-		if(lacks_organ("liver"))
-			adjustToxLoss(2)
-			suffer_unfiltered_reagents(10)

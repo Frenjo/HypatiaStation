@@ -368,7 +368,7 @@
 	var/safety = C.eyecheck()
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		var/obj/item/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
+		var/obj/item/organ/internal/E = H.get_organ_by_function(/decl/organ_function/sight)
 		switch(safety)
 			if(1)
 				to_chat(H, SPAN_WARNING("Your eyes sting a little."))

@@ -381,8 +381,8 @@
 	C.adjust_blindness(-5)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
-		var/obj/item/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
-		if(istype(E))
+		var/obj/item/organ/internal/E = H.get_organ_by_function(/decl/organ_function/sight)
+		if(isnotnull(E))
 			if(E.damage > 0)
 				E.damage -= 1
 	. = ..()

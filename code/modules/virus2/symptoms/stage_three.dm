@@ -35,7 +35,7 @@
 /decl/virus_symptom/mind/activate(mob/living/carbon/mob, multiplier)
 	if(ishuman(mob))
 		var/mob/living/carbon/human/H = mob
-		var/obj/item/organ/internal/brain/B = H.internal_organs_by_name["brain"]
+		var/obj/item/organ/internal/B = H.get_organ_by_function(/decl/organ_function/thought)
 		if(isnotnull(B) && !B.is_broken())
 			B.take_damage(5)
 	else

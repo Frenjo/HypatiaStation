@@ -54,8 +54,8 @@
 		C.make_drowsy(30)
 		if(ishuman(C))
 			var/mob/living/carbon/human/H = C
-			var/obj/item/organ/internal/liver/L = H.internal_organs_by_name["liver"]
-			if(istype(L))
+			var/obj/item/organ/internal/L = H.get_organ_by_function(/decl/organ_function/detoxification)
+			if(isnotnull(L))
 				L.take_damage(0.1, 1)
 			H.adjustToxLoss(0.1)
 	. = ..()
@@ -383,14 +383,14 @@
 			if(prob(5))
 				if(ishuman(C))
 					var/mob/living/carbon/human/H = C
-					var/obj/item/organ/internal/heart/L = H.internal_organs_by_name["heart"]
-					if(istype(L))
+					var/obj/item/organ/internal/L = H.get_organ_by_function(/decl/organ_function/circulation)
+					if(isnotnull(L))
 						L.take_damage(5, 0)
 		if(300 to INFINITY)
 			if(ishuman(C))
 				var/mob/living/carbon/human/H = C
-				var/obj/item/organ/internal/heart/L = H.internal_organs_by_name["heart"]
-				if(istype(L))
+				var/obj/item/organ/internal/L = H.get_organ_by_function(/decl/organ_function/circulation)
+				if(isnotnull(L))
 					L.take_damage(100, 0)
 	. = ..()
 

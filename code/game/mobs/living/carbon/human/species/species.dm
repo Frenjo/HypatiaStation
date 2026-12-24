@@ -97,6 +97,8 @@
 		"eyes" =	/obj/item/organ/internal/eyes,
 		"appendix" =	/obj/item/organ/internal/appendix
 	)
+	// Each /decl/organ_function typepath that it needs, with the typepath of the organ in has_organ that does it. This is worked out by itself.
+	var/list/organ_functions = list()
 	// The names and typepaths of the brains that it can pick from in character setup, or null if there's no choice.
 	// The first one is added to has_organ as the default.
 	var/list/brain_choices = null
@@ -143,6 +145,16 @@
 		has_organ -= "appendix"
 	if(length(brain_choices))
 		has_organ["brain"] = brain_choices[brain_choices[1]]
+
+	for(var/organ_tag in has_organ)
+		var/obj/item/organ/internal/organ_type = has_organ[organ_tag]
+		var/organ_function = initial(organ_type.organ_function)
+		if(isnotnull(organ_function))
+			organ_functions[organ_function] = organ_type
+
+// Returns TRUE if we need an organ that does the provided /decl/organ_function typepath.
+/decl/species/proc/needs_organ_function(function_type)
+	return isnotnull(organ_functions[function_type])
 
 // Returns TRUE if our brain is a synthetic one, which ordinary brains can't be swapped with.
 /decl/species/proc/has_digital_brain()

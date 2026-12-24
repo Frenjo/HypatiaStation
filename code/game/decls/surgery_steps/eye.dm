@@ -102,7 +102,7 @@
 	max_duration = 100
 
 /decl/surgery_step/eye/mend_eyes/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	return ..() && target.op_stage.eyes == 2 && !target.lacks_organ("eyes")
+	return ..() && target.op_stage.eyes == 2 && !target.lacks_organ_function(/decl/organ_function/sight)
 
 /decl/surgery_step/eye/mend_eyes/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	user.visible_message(

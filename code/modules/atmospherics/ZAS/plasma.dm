@@ -122,7 +122,7 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 
 /mob/living/carbon/human/proc/burn_eyes()
 	//The proc that handles eye burning.
-	var/obj/item/organ/internal/eyes/E = internal_organs_by_name["eyes"]
+	var/obj/item/organ/internal/E = get_organ_by_function(/decl/organ_function/sight)
 	if(isnull(E))
 		return
 	if(prob(20))

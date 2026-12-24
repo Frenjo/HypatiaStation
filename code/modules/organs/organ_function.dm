@@ -1,0 +1,60 @@
+/*
+ * Organ Functions
+ *
+ * These are the things that an internal organ can do to keep somebody alive, such as breathing.
+ * Each organ says which one it does in its organ_function variable, so a species can use any organ it likes for any of them.
+ *
+ * Anything that depends on what an organ does should look for it with get_organ_by_function().
+ * Anything about a particular body part, such as eye surgery or taking out an appendix, should use internal_organs_by_name instead.
+ */
+/decl/organ_function
+
+// This is called every tick for anybody whose species needs an organ that does this, but who doesn't have a working one.
+/decl/organ_function/proc/handle_missing(mob/living/carbon/human/owner)
+	return
+
+// Pumps blood, see handle_blood() for what happens without it.
+/decl/organ_function/circulation
+
+// Takes in air, see breathe() for what happens without it.
+/decl/organ_function/breathing
+
+// Thinks, see handle_regular_status_updates() for what happens without it.
+/decl/organ_function/thought
+
+/decl/organ_function/sight/handle_missing(mob/living/carbon/human/owner)
+	owner.blind_eyes(2)
+
+// Without anything to filter them, toxins slowly build up in our blood.
+/decl/organ_function/filtration/handle_missing(mob/living/carbon/human/owner)
+	if(owner.life_tick % 10 == 0)
+		owner.adjustToxLoss(2)
+
+// The same goes for anything that we've had to drink.
+/decl/organ_function/detoxification/handle_missing(mob/living/carbon/human/owner)
+	if(owner.life_tick % 10 == 0)
+		owner.adjustToxLoss(2)
+		owner.suffer_unfiltered_reagents(10)
+
+/*
+ * Finding Organs
+ */
+// Returns whichever of our internal organs does the provided /decl/organ_function typepath, or null if we don't have one.
+// It could still be damaged or cut away.
+/mob/living/carbon/human/proc/get_organ_by_function(function_type)
+	RETURN_TYPE(/obj/item/organ/internal)
+
+	return internal_organs_by_function[function_type]
+
+// Returns TRUE if our species needs an organ that does this and we don't have a working one, as it's been cut away or removed.
+/mob/living/carbon/human/proc/lacks_organ_function(function_type)
+	if(!species.needs_organ_function(function_type))
+		return FALSE
+	var/obj/item/organ/internal/organ = get_organ_by_function(function_type)
+	return isnull(organ) || organ.cut_away
+
+/mob/living/carbon/human/proc/handle_missing_organs()
+	for(var/function_type in species.organ_functions)
+		if(lacks_organ_function(function_type))
+			var/decl/organ_function/missing = GET_DECL_INSTANCE(function_type)
+			missing.handle_missing(src)

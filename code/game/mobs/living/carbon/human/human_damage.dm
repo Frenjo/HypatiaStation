@@ -22,7 +22,7 @@
 
 /mob/living/carbon/human/getBrainLoss()
 	var/res = brainloss
-	var/obj/item/organ/internal/brain/sponge = internal_organs_by_name["brain"]
+	var/obj/item/organ/internal/sponge = get_organ_by_function(/decl/organ_function/thought)
 	if(sponge?.is_bruised())
 		res += 20
 	if(sponge?.is_broken())
