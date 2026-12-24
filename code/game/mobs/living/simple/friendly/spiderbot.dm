@@ -182,6 +182,11 @@
 	camera.network = list("SS13")
 
 	..()
+	verbs.Add(/mob/living/proc/ventcrawl, /mob/living/proc/hide)
+
+// Everything inside of us is built in, besides the small item that we can carry.
+/mob/living/simple/spiderbot/get_vent_item_problem()
+	return null
 
 /mob/living/simple/spiderbot/Die()
 
@@ -191,7 +196,7 @@
 	if(camera)
 		camera.status = 0
 
-	held_item.forceMove(loc)
+	held_item?.forceMove(loc)
 	held_item = null
 
 	robogibs(src.loc, viruses)

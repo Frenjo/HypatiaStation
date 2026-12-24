@@ -32,8 +32,9 @@
 /datum/component/listen_and_repeat/proc/can_speak()
 	return can_speak
 
-/datum/component/listen_and_repeat/on_hear_talk(mob/speaker, message)
+/datum/component/listen_and_repeat/on_hear_talk(mob/speaker, message, decl/language/speaking)
 	if(can_speak)
+		message = speaking ? speaking.get_recorded_text(message) : message
 		// Ignores anything out of character, and single words.
 		if(findtext(message, "((") || findtext(message, "))") || !findtext(message, " "))
 			return

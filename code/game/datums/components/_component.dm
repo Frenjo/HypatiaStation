@@ -33,7 +33,7 @@
 
 // Called when somebody speaks near the parent, if the parent is an /obj.
 // If the parent has its own hear_talk(), that has to call ..() for this to work.
-/datum/component/proc/on_hear_talk(mob/speaker, message)
+/datum/component/proc/on_hear_talk(mob/speaker, message, decl/language/speaking)
 	return
 
 // Called when somebody uses an item on the parent, if the parent is an /atom.

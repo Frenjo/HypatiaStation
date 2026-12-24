@@ -1254,11 +1254,6 @@
 	..()
 	SET_PASS_FLAGS(src, species.pass_flags)
 
-/mob/living/carbon/human/can_use_vents()
-	if(/mob/living/proc/ventcrawl in species.inherent_verbs)
-		return istype(loc, /obj/item/holder) ? "You can't reach a vent while you're being carried!" : null
-	return ..()
-
 // Lesser forms only need their hands free, so they can keep whatever they're wearing.
 /mob/living/carbon/human/get_vent_item_problem()
 	if(!is_lesser_form())

@@ -348,21 +348,32 @@ This function restores all organs.
 				H.drop_item()
 			W.forceMove(src)
 		*/
-		if((damage > (4 * W.w_class)) && ((sharp && !ismob(W.loc)) || prob((damage * 1.5) / W.w_class)))
-			organ.implants += W
-			visible_message(SPAN_DANGER("\The [W] sticks in the wound!"))
-			embedded_flag = 1
-			src.verbs += /mob/proc/yank_out_object
-			W.add_blood(src)
-			if(ismob(W.loc))
-				var/mob/living/H = W.loc
-				H.drop_item()
-			W.forceMove(src)
-		else if((damage > (4 * W.w_class)) && ((!ismob(W.loc) && !sharp)) || (prob(damage / W.w_class)))
-			organ.implants += W
-			visible_message(SPAN_DANGER("\The [W] sticks in the wound!"))
-			embedded_flag = 1
+		var/does_enough_damage = damage > (4 * W.w_class)
+		var/will_stick = FALSE
+		if(ismob(W.loc))
+			will_stick = prob(damage / W.w_class) || (does_enough_damage && prob((damage * 1.5) / W.w_class))
+		else if(sharp) // Blunt things like floor tiles shouldn't stick in people when they're thrown.
+			will_stick = does_enough_damage || prob(damage / W.w_class)
+		if(will_stick)
+			embed_weapon(W, organ)
 	return TRUE
+
+// Gets the provided weapon stuck in one of our limbs, taking it from whoever is holding it.
+/mob/living/carbon/human/proc/embed_weapon(obj/item/weapon, datum/organ/external/limb)
+	if(limb.status & ORGAN_DESTROYED) // It's just been cut off.
+		return
+	if(ismob(weapon.loc))
+		var/mob/holder = weapon.loc
+		holder.drop_item()
+		if(weapon.loc == holder || GC_DESTROYED(weapon)) // Some weapons can't be dropped, such as anything that a cyborg uses.
+			return
+
+	limb.implants += weapon
+	visible_message(SPAN_DANGER("\The [weapon] sticks in the wound!"))
+	embedded_flag = 1
+	verbs |= /mob/proc/yank_out_object
+	weapon.add_blood(src)
+	weapon.forceMove(src)
 
 /mob/living/carbon/human/pull_damage()
 	if(!lying || health - halloss > CONFIG_GET(/decl/configuration_entry/health_threshold_softcrit))

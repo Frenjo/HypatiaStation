@@ -899,8 +899,15 @@ default behaviour is:
 		var/area/new_area = GET_AREA(src)
 		new_area?.Entered(src)
 
+// Returns the reason why we can't crawl through vents, or null if we can.
 /mob/living/proc/can_use_vents()
-	return "You can't fit into that vent."
+	if(!(/mob/living/proc/ventcrawl in verbs))
+		return "You can't fit into that vent."
+	if(istype(loc, /obj/item/holder))
+		return "You can't reach a vent while you're being carried!"
+	if(!isturf(loc))
+		return "You can't reach a vent from in here!"
+	return null
 
 // Returns the reason why what we've got on us stops us from fitting into a vent, or null if it doesn't.
 /mob/living/proc/get_vent_item_problem()

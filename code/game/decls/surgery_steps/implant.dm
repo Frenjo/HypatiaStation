@@ -201,6 +201,7 @@
 				SPAN_INFO_B("You take [obj] out of incision on [target]'s [affected.display_name]s with \the [tool].")
 			)
 			affected.implants -= obj
+			target.unpin(obj)
 
 			BITSET(target.hud_updateflag, IMPSHIELD_HUD)
 			BITSET(target.hud_updateflag, IMPLOYAL_HUD)

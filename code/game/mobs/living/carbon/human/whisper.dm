@@ -90,7 +90,7 @@
 	for(var/obj/O in view(message_range, src))
 		spawn(0)
 			if(O)
-				O.hear_talk(src, message)	//O.hear_talk(src, message, verb, speaking)
+				O.hear_talk(src, message, verbage, speaking, alt_name, italics)
 
 	var/list/eavesdropping = hearers(eavesdropping_range, src)
 	eavesdropping -= src

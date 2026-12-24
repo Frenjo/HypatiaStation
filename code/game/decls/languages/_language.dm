@@ -38,6 +38,10 @@
 /decl/language/proc/get_speech_verb(mob/speaker)
 	return speech_verb
 
+// Returns what a message sounds like to something that records it. Machines understand most languages, but not all of them.
+/decl/language/proc/get_recorded_text(message)
+	return machine_understands ? message : scramble(message)
+
 // Returns what a message sounds like to somebody who doesn't understand this language.
 /decl/language/proc/scramble(message)
 	if(!length(syllables))

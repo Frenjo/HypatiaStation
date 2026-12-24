@@ -59,5 +59,5 @@
 
 /obj/mecha/hear_talk(mob/speaker, text, verbage, speaking, alt_name, italics)
 	if(speaker == occupant && radio.broadcasting)
-		radio.talk_into(speaker, text)
+		radio.talk_into(speaker, text, null, verbage, speaking)
 	occupant?.hear_say(text, verbage, speaking, alt_name, italics, speaker)

@@ -92,6 +92,7 @@
 
 /mob/living/simple/borer/New()
 	..()
+	verbs.Add(/mob/living/proc/ventcrawl, /mob/living/proc/hide)
 	truename = "[pick("Primary", "Secondary", "Tertiary", "Quaternary")] [rand(1000, 9999)]"
 	host_brain = new/mob/living/captive_brain(src)
 

@@ -108,8 +108,8 @@
 				used_radios += R
 
 		if("intercom")
-			for(var/obj/item/radio/intercom/I in view(1, null))
-				I.talk_into(src, message, verbage, speaking)
+			for(var/obj/item/radio/intercom/I in view(1, src))
+				I.talk_into(src, message, null, verbage, speaking)
 				used_radios += I
 		if("whisper")
 			whisper_say(message, speaking, alt_name)

@@ -21,8 +21,9 @@
 	var/list/timestamp = list()
 	var/canprint = 1
 
-/obj/item/taperecorder/hear_talk(mob/living/M, msg, verbage = "says")
+/obj/item/taperecorder/hear_talk(mob/living/M, msg, verbage = "says", decl/language/speaking = null)
 	if(recording)
+		msg = speaking ? speaking.get_recorded_text(msg) : msg
 		//var/ending = copytext(msg, length(msg))
 		timestamp+= timerecorded
 		/*

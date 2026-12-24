@@ -57,6 +57,7 @@
 
 /mob/living/simple/slime/New()
 	create_reagents(100)
+	verbs.Add(/mob/living/proc/ventcrawl)
 	if(name == "baby slime")
 		name = "[colour] baby slime ([rand(1, 1000)])"
 	else
@@ -397,7 +398,7 @@
 /mob/living/simple/slime/can_use_vents()
 	if(Victim)
 		return "You cannot ventcrawl while feeding."
-	..()
+	return ..()
 
 //////////////////////////////Old shit from metroids/RoRos, and the old cores, would not take much work to re-add them////////////////////////
 

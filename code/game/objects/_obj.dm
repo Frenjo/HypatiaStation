@@ -167,5 +167,5 @@
 		mo.show_message(rendered, 2)
 		*/
 	for_no_type_check(var/datum/component/component, datum_components)
-		component.on_hear_talk(speaker, message)
-	storage?.handle_hear_talk(speaker, message)
+		component.on_hear_talk(speaker, message, speaking)
+	storage?.handle_hear_talk(speaker, message, verbage, speaking, alt_name, italics)

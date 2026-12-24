@@ -54,6 +54,10 @@
 		selected_icon = TRUE
 
 // Redefining some robot procs...
+// Everything that we carry is built in, but somebody could have picked us up while we were choosing a vent.
+/mob/living/silicon/robot/drone/get_vent_item_problem()
+	return can_use_vents()
+
 // There's a specific console for drones.
 /mob/living/silicon/robot/drone/is_on_robotics_console()
 	return FALSE

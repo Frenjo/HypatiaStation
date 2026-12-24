@@ -14,14 +14,11 @@
 
 // Like view but bypasses luminosity check
 /proc/hear(range, atom/source)
-	//var/lum = source.luminosity
-	//source.luminosity = 6
-	var/lum = source.light_range
-	source.light_range = 6
+	var/lum = source.luminosity
+	source.luminosity = 6 // The lighting system turns this off on dark tiles, which view() can't see.
 
 	var/list/heard = view(range, source)
-	//source.luminosity = lum
-	source.light_range = lum
+	source.luminosity = lum
 
 	return heard
 

@@ -54,6 +54,7 @@
 
 /mob/living/simple/mouse/New()
 	..()
+	verbs.Add(/mob/living/proc/ventcrawl, /mob/living/proc/hide)
 	name = "[name] ([rand(1, 1000)])"
 	if(!body_color)
 		body_color = pick( list("brown","gray","white") )
@@ -112,6 +113,3 @@
 	response_help  = "pets"
 	response_disarm = "gently pushes aside"
 	response_harm   = "splats"
-
-/mob/living/carbon/alien/can_use_vents()
-	return

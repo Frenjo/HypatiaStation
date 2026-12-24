@@ -316,8 +316,8 @@
 	else
 		icon_state = icon_opened
 
-/obj/structure/closet/hear_talk(mob/M, text)
+/obj/structure/closet/hear_talk(mob/speaker, message, verbage, decl/language/speaking, alt_name, italics)
 	for_no_type_check(var/atom/movable/mover, src)
 		if(isobj(mover))
 			var/obj/O = mover
-			O.hear_talk(M, text)
+			O.hear_talk(speaker, message, verbage, speaking, alt_name, italics)

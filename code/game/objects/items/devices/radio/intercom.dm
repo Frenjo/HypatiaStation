@@ -50,7 +50,7 @@
 
 	return canhear_range
 
-/obj/item/radio/intercom/hear_talk(mob/M, msg)
+/obj/item/radio/intercom/hear_talk(mob/M, msg, verbage = "says", decl/language/speaking = null)
 	if(!src.anyai && !(M in src.ai))
 		return
 	..()

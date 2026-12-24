@@ -925,12 +925,16 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	on_object_yanked(selection)
 	selection.forceMove(GET_TURF(src))
 
-	for(var/obj/item/O in pinned)
-		if(O == selection)
-			pinned.Remove(O)
-		if(!length(pinned))
-			anchored = FALSE
+	unpin(selection)
 	return TRUE
+
+// Called when the provided object is no longer inside of us, so it can't pin us to a wall anymore.
+/mob/proc/unpin(obj/object)
+	if(!(object in pinned))
+		return
+	pinned.Remove(object)
+	if(!length(pinned))
+		anchored = FALSE
 
 // Called when somebody yanks the provided object out of us, just before it leaves our body.
 /mob/proc/on_object_yanked(obj/item/object)

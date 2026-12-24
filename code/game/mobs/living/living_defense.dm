@@ -57,7 +57,7 @@
 		P.on_hit(src, 2)
 		return 2
 	if(!P.nodamage)
-		apply_damage(P.damage, P.damage_type, def_zone, absorb, 0, P, sharp = is_sharp(P), edge = has_edge(P))
+		apply_damage(P.damage, P.damage_type, def_zone, absorb, used_weapon = P, sharp = is_sharp(P), edge = has_edge(P))
 	P.on_hit(src, absorb)
 	return absorb
 
@@ -72,7 +72,7 @@
 		src.visible_message(SPAN_DANGER("[src] has been hit by [O]!"))
 		var/armor = run_armor_check(zone, "melee", "Your armor has protected your [zone].", "Your armor has softened hit to your [zone].")
 		if(armor < 2)
-			apply_damage(O.throwforce * (speed / 5), dtype, zone, armor, O, sharp = is_sharp(O), edge = has_edge(O))
+			apply_damage(O.throwforce * (speed / 5), dtype, zone, armor, used_weapon = O, sharp = is_sharp(O), edge = has_edge(O))
 
 		if(!O.last_fingerprints)
 			return

@@ -207,6 +207,7 @@ This function completely restores a damaged organ to perfect condition.
 		if(!istype(implanted_object, /obj/item/implant))	// We don't want to remove REAL implants. Just shrapnel etc.
 			implanted_object.forceMove(owner.loc)
 			implants -= implanted_object
+			owner.unpin(implanted_object)
 
 	owner.updatehealth()
 

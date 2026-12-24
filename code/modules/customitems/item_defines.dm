@@ -952,7 +952,6 @@
 	desc = "A somewhat-worn, modified, rainbow belt."
 	icon = 'icons/obj/custom_items.dmi'
 	icon_state = "nashi_belt"
-	item_state = "fluff_rbelt"
 
 /obj/item/belt/medical/fluff/nashi_belt/initialise()
 	. = ..()

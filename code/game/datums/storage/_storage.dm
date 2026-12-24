@@ -344,9 +344,9 @@
 	for(var/obj/O in holder.contents)
 		O.emp_act(severity)
 
-/datum/storage/proc/handle_hear_talk(mob/M, text)
+/datum/storage/proc/handle_hear_talk(mob/speaker, message, verbage, decl/language/speaking, alt_name, italics)
 	for(var/obj/O in holder)
-		O.hear_talk(M, text)
+		O.hear_talk(speaker, message, verbage, speaking, alt_name, italics)
 
 /*
  * Holder Verbs
