@@ -68,6 +68,7 @@
 	//processing internal organs is pretty cheap, do that first.
 	for(var/obj/item/organ/internal/I in internal_organs)
 		I.process()
+	handle_missing_organs()
 
 	if(!force_process && !length(bad_external_organs))
 		return

@@ -94,10 +94,11 @@
 		"liver" =	/obj/item/organ/internal/liver,
 		"kidneys" =	/obj/item/organ/internal/kidney,
 		"brain" =	/obj/item/organ/internal/brain,
-		"eyes" =	/obj/item/organ/internal/eyes
+		"eyes" =	/obj/item/organ/internal/eyes,
+		"appendix" =	/obj/item/organ/internal/appendix
 	)
 
-	var/has_appendix = TRUE				// Whether it can get appendicitis.
+	var/has_appendix = TRUE				// Whether it's born with an appendix.
 	var/has_bones = TRUE				// Whether its limbs can be fractured.
 	var/contamination_immune = FALSE	// Whether wearing or carrying plasma contaminated items is harmless.
 	var/is_telepathic = FALSE			// Whether it hears telepathy clearly, instead of it hurting.
@@ -132,6 +133,11 @@
 	var/wander_chance = 0	// The percentage chance of it wandering a step each time it processes.
 	var/list/idle_emotes	// The typepaths of the emotes that it sometimes does.
 	var/is_playful = FALSE	// Whether it plays with loose items and takes anything that it's handed.
+
+/decl/species/New()
+	. = ..()
+	if(!has_appendix)
+		has_organ -= "appendix"
 
 // Handles creation of mob organs.
 /decl/species/proc/create_organs(mob/living/carbon/human/H)
@@ -175,7 +181,7 @@
 
 	for(var/organ in has_organ)
 		var/organ_type = has_organ[organ]
-		H.internal_organs_by_name[organ] = new organ_type(H)
+		new organ_type(H)
 
 	for(var/name in H.organs_by_name)
 		H.organs.Add(H.organs_by_name[name])

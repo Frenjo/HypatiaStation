@@ -6,6 +6,7 @@
  */
 /obj/item/organ/internal/brain
 	name = "brain"
+	organ_tag = "brain"
 	desc = "A piece of juicy meat found in a persons head."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "brain2"
@@ -85,7 +86,7 @@
 		name = initial(name)
 
 		user.drop_from_inventory(src)
-		insert_into(H, "brain")
+		insert_into(H)
 		H.brain_op_stage = 3
 	else
 		..()

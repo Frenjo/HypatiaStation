@@ -904,6 +904,7 @@
 	restore_internal_organs()
 	for(var/obj/item/organ/internal/I in internal_organs)
 		I.damage = 0
+		I.cut_away = FALSE
 
 	for(var/datum/disease/virus in viruses)
 		virus.cure()
@@ -1238,7 +1239,6 @@
 			continue
 
 		var/obj/item/organ/internal/new_organ = new new_type(src)
-		internal_organs_by_name[organ_name] = new_organ
 		new_organ.damage = old_damage || 0
 
 /mob/living/carbon/human/is_lesser_form()
@@ -1331,7 +1331,7 @@
 	for(var/organ_name in species.has_organ)
 		if(isnull(internal_organs_by_name[organ_name]))
 			var/organ_type = species.has_organ[organ_name]
-			internal_organs_by_name[organ_name] = new organ_type(src)
+			new organ_type(src)
 	if(brain_op_stage == 4)
 		brain_op_stage = 0
 

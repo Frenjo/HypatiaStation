@@ -20,7 +20,9 @@
 
 	germ_level = 0 // The germs inside of the organ, this is bad if it's greater than INFECTION_LEVEL_ONE.
 
-	var/mob/living/carbon/human/owner = null // Whoever we're working inside of, or null if we've been taken out.
+	var/organ_tag = null // Which organ this is, as used by has_organ and internal_organs_by_name.
+	var/mob/living/carbon/human/owner = null // Whoever we're inside of, or null if we've been taken out.
+	var/cut_away = FALSE // Whether we've been cut away from our owner by surgery, which stops us from working.
 	var/damage = 0 // amount of damage to the organ
 	var/min_bruised_damage = 10
 	var/min_broken_damage = 30
@@ -52,13 +54,17 @@
 	owner.internal_organs += src
 	var/datum/organ/external/parent = owner.organs_by_name[parent_organ]
 	LAZYADD(parent.internal_organs, src)
+	owner.internal_organs_by_name[organ_tag] = src
 
-// Puts us inside of somebody as the provided organ, in place of any that they've already got.
-/obj/item/organ/internal/proc/insert_into(mob/living/carbon/human/new_owner, organ_name)
-	qdel(new_owner.internal_organs_by_name[organ_name])
+// Puts us inside of somebody, in place of any organ of the same kind that they've already got.
+/obj/item/organ/internal/proc/insert_into(mob/living/carbon/human/new_owner)
+	qdel(new_owner.internal_organs_by_name[organ_tag])
 	forceMove(new_owner)
 	attach(new_owner)
-	new_owner.internal_organs_by_name[organ_name] = src
+
+// Returns the area that somebody has to be operated on in to reach us.
+/obj/item/organ/internal/proc/get_surgery_zone()
+	return parent_organ
 
 // Detaches us from our owner, such as when a brain is removed in surgery.
 // This doesn't move us anywhere, so we should be moved or deleted afterwards.
@@ -71,11 +77,10 @@
 		if(!length(E.internal_organs))
 			E.internal_organs = null
 	owner.internal_organs -= src
-	for(var/organ_name in owner.internal_organs_by_name)
-		if(owner.internal_organs_by_name[organ_name] == src)
-			owner.internal_organs_by_name -= organ_name
-			break
+	if(owner.internal_organs_by_name[organ_tag] == src)
+		owner.internal_organs_by_name -= organ_tag
 	owner = null
+	cut_away = FALSE
 
 /obj/item/organ/internal/process()
 	//Process infections
@@ -161,6 +166,7 @@
 
 /obj/item/organ/internal/heart
 	name = "heart"
+	organ_tag = "heart"
 	desc = "It's still warm."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "heart-on"
@@ -169,6 +175,7 @@
 
 /obj/item/organ/internal/lungs
 	name = "lungs"
+	organ_tag = "lungs"
 	desc = "A pair of lungs. They look rather deflated."
 	gender = PLURAL
 	icon_state = "lungs"
@@ -187,6 +194,7 @@
 
 /obj/item/organ/internal/liver
 	name = "liver"
+	organ_tag = "liver"
 	desc = "It's best kept away from the bar."
 	icon_state = "liver"
 	parent_organ = "chest"
@@ -214,18 +222,23 @@
 
 		// Damaged liver means some chemicals are very dangerous
 		if(src.damage >= src.min_bruised_damage)
-			for_no_type_check(var/datum/reagent/R, owner.reagents.reagent_list)
-				// Ethanol and all drinks are bad
-				if(istype(R, /datum/reagent/ethanol))
-					owner.adjustToxLoss(0.1 * process_accuracy)
+			owner.suffer_unfiltered_reagents(process_accuracy)
 
-				// Can't cope with toxins at all
-				if(istype(R, /datum/reagent/toxin))
-					owner.adjustToxLoss(0.3 * process_accuracy)
+// Hurts us for having any reagents that our liver would normally deal with.
+/mob/living/carbon/human/proc/suffer_unfiltered_reagents(accuracy)
+	for_no_type_check(var/datum/reagent/R, reagents.reagent_list)
+		// Ethanol and all drinks are bad
+		if(istype(R, /datum/reagent/ethanol))
+			adjustToxLoss(0.1 * accuracy)
+
+		// Can't cope with toxins at all
+		if(istype(R, /datum/reagent/toxin))
+			adjustToxLoss(0.3 * accuracy)
 
 
 /obj/item/organ/internal/kidney
 	name = "kidney"
+	organ_tag = "kidneys"
 	desc = "They usually come in pairs."
 	icon_state = "kidneys"
 	parent_organ = "chest"
@@ -233,6 +246,7 @@
 
 /obj/item/organ/internal/eyes
 	name = "eyes"
+	organ_tag = "eyes"
 	desc = "They seem to follow you around the room."
 	gender = PLURAL
 	icon_state = "eyes"
@@ -244,3 +258,59 @@
 		owner.eye_blurry = 20
 	if(is_broken())
 		owner.eye_blind = 20
+
+/obj/item/organ/internal/eyes/get_surgery_zone()
+	return "eyes"
+
+
+/obj/item/organ/internal/appendix
+	name = "appendix"
+	organ_tag = "appendix"
+	desc = "An appendix which looks perfectly healthy."
+	icon = 'icons/obj/surgery.dmi'
+	icon_state = "appendix"
+	parent_organ = "groin"
+
+	var/food_type = /obj/item/reagent_holder/food/snacks/appendix // The typepath of the food that this becomes when somebody eats it.
+
+// Taking this out cures any appendicitis.
+/obj/item/organ/internal/appendix/remove()
+	for(var/datum/disease/appendicitis/appendicitis in owner?.viruses)
+		appendicitis.cure()
+		name = "inflamed appendix"
+		desc = "An appendix which appears to be inflamed."
+		icon_state = "appendixinflamed"
+		food_type = /obj/item/reagent_holder/food/snacks/appendix/inflamed
+	. = ..()
+
+// These have always been edible, somehow.
+/obj/item/organ/internal/appendix/attack(mob/M, mob/user, def_zone)
+	var/obj/item/reagent_holder/food/snacks/appendix/food = new food_type(GET_TURF(user))
+	user.drop_from_inventory(src)
+	user.put_in_hands(food)
+	food.attack(M, user, def_zone)
+	qdel(src)
+
+/****************************************************
+				MISSING ORGANS
+****************************************************/
+
+// Returns TRUE if our species needs the provided organ and we don't have a working one, as it's been cut away or removed.
+/mob/living/carbon/human/proc/lacks_organ(organ_tag)
+	if(isnull(species.has_organ[organ_tag]))
+		return FALSE
+	var/obj/item/organ/internal/organ = internal_organs_by_name[organ_tag]
+	return isnull(organ) || organ.cut_away
+
+// Missing hearts are handled by handle_blood(), and missing lungs by breathe().
+/mob/living/carbon/human/proc/handle_missing_organs()
+	if(lacks_organ("eyes"))
+		eye_blind = max(eye_blind, 2)
+
+	// Without anything to filter them, toxins slowly build up in our blood.
+	if(life_tick % 10 == 0)
+		if(lacks_organ("kidneys"))
+			adjustToxLoss(2)
+		if(lacks_organ("liver"))
+			adjustToxLoss(2)
+			suffer_unfiltered_reagents(10)

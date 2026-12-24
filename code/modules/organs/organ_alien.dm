@@ -8,26 +8,32 @@
 
 /obj/item/organ/internal/diona/nutrients
 	name = "nutrient vessel"
+	organ_tag = "nutrient channel"
 	parent_organ = "chest"
 
 /obj/item/organ/internal/diona/strata
 	name = "neural strata"
+	organ_tag = "neural strata"
 	parent_organ = "chest"
 
 /obj/item/organ/internal/diona/node
 	name = "receptor node"
+	organ_tag = "response node"
 	parent_organ = "head"
 
 /obj/item/organ/internal/diona/bladder
 	name = "gas bladder"
+	organ_tag = "gas bladder"
 	parent_organ = "head"
 
 /obj/item/organ/internal/diona/polyp
 	name = "polyp segment"
+	organ_tag = "polyp segment"
 	parent_organ = "chest"
 
 /obj/item/organ/internal/diona/ligament
 	name = "anchoring ligament"
+	organ_tag = "anchoring ligament"
 	parent_organ = "chest"
 
 //GOLEM ORGANS.
@@ -90,11 +96,13 @@
 
 /obj/item/organ/internal/xenos/eggsac
 	name = "egg sac"
+	organ_tag = "egg sac"
 	icon_state = "xeno_egg_sac"
 	parent_organ = "chest"
 
 /obj/item/organ/internal/xenos/plasmavessel
 	name = "plasma vessel"
+	organ_tag = "plasma vessel"
 	icon_state = "xeno_plasma_vessel"
 	parent_organ = "chest"
 	var/stored_plasma = 0
@@ -116,13 +124,16 @@
 
 /obj/item/organ/internal/xenos/acidgland
 	name = "acid gland"
+	organ_tag = "acid gland"
 	icon_state = "xeno_acid_gland"
 	parent_organ = "head"
 
 /obj/item/organ/internal/xenos/hivenode
 	name = "hive node"
+	organ_tag = "hive node"
 	parent_organ = "chest"
 
 /obj/item/organ/internal/xenos/resinspinner
 	name = "resin spinner"
+	organ_tag = "resin spinner"
 	parent_organ = "head"

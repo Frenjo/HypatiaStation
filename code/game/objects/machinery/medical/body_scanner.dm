@@ -320,6 +320,8 @@
 							mech = "Assisted:"
 						if(i.robotic == 2)
 							mech = "Mechanical:"
+						if(i.cut_away)
+							mech += "Detached:"
 
 						var/infection = "None"
 						switch(i.germ_level)
@@ -331,6 +333,9 @@
 						dat += "<tr>"
 						dat += "<td>[i.name]</td><td>N/A</td><td>[i.damage]</td><td>[infection]:[mech]</td><td></td>"
 						dat += "</tr>"
+					for(var/organ_tag in occupant.species.has_organ)
+						if(isnull(occupant.internal_organs_by_name[organ_tag]))
+							dat += "<tr><td>[organ_tag]</td><td>-</td><td>-</td><td>Not Found</td><td></td></tr>"
 					dat += "</table>"
 					if(occupant.has_trait(/decl/trait/blind))
 						dat += "<font color='red'>Cataracts detected.</font><BR>"
