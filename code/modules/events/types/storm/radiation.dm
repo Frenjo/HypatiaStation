@@ -11,7 +11,7 @@
 		"High levels of radiation detected near the station. Please evacuate into one of the shielded maintenance tunnels.",
 		"Anomaly Alert", 'sound/AI/radiation.ogg'
 	)
-	make_maint_all_access()
+	make_maint_all_access(src)
 
 /datum/round_event/storm/radiation/start()
 	priority_announce(
@@ -66,4 +66,4 @@
 		H.client?.screen.Remove(GLOBL.global_hud.rad_storm)
 
 	spawn(150)
-	revoke_maint_all_access()
+	revoke_maint_all_access(src)

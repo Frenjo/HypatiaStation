@@ -1,32 +1,220 @@
 <!--
-Title: Hivebot Mainframe
+Title: HIVEBot Mainframe
 Used In File(s): \code\modules\hivebot\mainframe_ui.dm
  -->
 {{:~hivebotMode()}}
-<div class="fabColumns">
-	<div class="exoLeft">
-		<div class="fabPanel">
-			<div class="exoHead"><h3>Mainframe</h3>{{if viewing}}{{:~link('Stop Viewing', 'home', {'stop_viewing' : 1})}}{{/if}}</div>
-			<div class="exoTop">
-				<div class="exoView" style="{{:icon}}"></div>
-				<div class="exoBars">
-					{{for bars}}
-						<div class="fabMuted">{{:label}}</div>
-						{{:~displayBar(percent, 0, 100, bar_class, text)}}
+<div class="fabPanel hivebotStrip">
+	{{for bars}}<div class="hivebotGauge"><div class="fabMuted">{{:label}}</div>{{:~displayBar(percent, 0, 100, bar_class, text)}}</div>{{/for}}
+	<div class="hivebotStock">{{for materials}}<span class="{{:sheets ? '' : 'fabMuted'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:sheets}}</span>{{/for}}</div>
+	{{if viewing}}{{:~link('Stop Viewing', 'home', {'stop_viewing' : 1})}}{{else at_radar}}{{:~link('Return', 'home', {'leave_radar' : 1})}}{{/if}}
+</div>
+{{if notice}}<div class="notice">{{:notice}}</div>{{/if}}
+<div class="hivebotTabs">
+	{{for tabs}}{{:~link(name, null, {'tab' : id}, null, ~root.tab == id ? 'selected' : '')}}{{/for}}
+</div>
+{{if tab == 'hive'}}
+	<div class="hivebotColumns">
+		<div class="fabPanel hivebotGrid" data-scroll="hive">
+			{{for groups}}
+				<div class="exoHead"><h3>{{:name}}</h3><span class="fabMuted">{{:text}}</span></div>
+				<div class="hivebotTiles">
+					{{for tiles}}
+						{{:~link('<div class="hivebotIcon" style="' + icon + '"></div><b>' + name + '</b><i class="' + health_class + '" style="width: ' + health + '%"></i>' + (charge == null ? '' : '<i class="hivebotCharge" style="width: ' + charge + '%"></i>'), null, {'pick' : id}, null, 'hivebotTile' + (picked ? ' viewed' : '') + (problem ? ' hivebotProblem' : ''))}}
 					{{/for}}
 				</div>
-			</div>
-		</div>
-		<div class="fabPanel">
-			<div class="exoHead"><h3>Materials</h3><span class="fabMuted">Holds {{:capacity}} of each</span></div>
-			{{for materials}}
-				<div class="hivebotMaterial">
-					<div class="hivebotSheet" style="{{:icon}}"></div><div class="exoValue {{:sheets ? '' : 'fabMuted'}}">{{:name}}</div><b>{{:sheets}}</b>
-					{{:~link('Drop 5', null, {'drop' : id, 'amount' : 5}, sheets ? null : 'disabled')}}{{:~link('All', null, {'drop' : id}, sheets ? null : 'disabled')}}
-				</div>
+				{{if note}}<div class="hivebotReason fabMuted">{{:note}}</div>{{/if}}
 			{{/for}}
 		</div>
-		<div class="fabPanel hivebotCall">
+		<div class="fabPanel exoDetail" data-scroll="picked">
+			{{if hivebot}}
+				<div class="exoView" style="{{:hivebot.icon}}"></div>
+				<h2>{{:hivebot.name}}</h2>
+				<div class="exoRow"><div class="exoLabel fabMuted">Model</div><div class="exoValue">{{:hivebot.model}}</div></div>
+				<div class="exoRow"><div class="exoLabel fabMuted">Location</div><div class="exoValue">{{:hivebot.place}}</div></div>
+				<div style="clear: both"></div>
+				{{for hivebot.bars}}
+					<div class="fabMuted">{{:label}}</div>
+					{{:~displayBar(percent, 0, 100, bar_class, text)}}
+				{{/for}}
+				<div class="hivebotCommands">
+					{{:~link('Take Control', 'play', {'control' : hivebot.id}, hivebot.problem ? 'disabled' : null)}}
+					{{if hivebot.viewed}}
+						{{:~link('Viewing', 'video', {'stop_viewing' : 1}, null, 'selected')}}
+					{{else}}
+						{{:~link('View', 'video', {'view' : hivebot.id}, hivebot.in_range ? null : 'disabled')}}
+					{{/if}}
+					{{:~link(hivebot.locked ? 'Unlock Cover' : 'Lock Cover', hivebot.locked ? 'unlocked' : 'locked', {'cover' : hivebot.id}, hivebot.cover_problem ? 'disabled' : null)}}
+					{{:~link('Reset Model', 'refresh', {'reset_model' : hivebot.id}, hivebot.reset_problem ? 'disabled' : null)}}
+					{{if hivebot.autonomous}}
+						{{:~link('Reclaim', 'arrowreturnthick-1-w', {'reclaim' : hivebot.id}, hivebot.can_reclaim ? null : 'disabled')}}
+					{{else hivebot.on_offer}}
+						{{:~link('Cancel Autonomy', 'cancel', {'cancel_autonomy' : hivebot.id})}}
+					{{else}}
+						{{:~link('Activate Autonomy', 'lightbulb', {'activate_autonomy' : hivebot.id}, hivebot.offer_problem ? 'disabled' : null)}}
+					{{/if}}
+					{{if hivebot.has_interface}}{{:~link(hivebot.is_link_cut ? 'Restore AI Link' : 'Cut AI Link', hivebot.is_link_cut ? 'link' : 'scissors', {'ai_link' : hivebot.id})}}{{/if}}
+					{{for hivebot.warps}}{{:~link(text, 'arrowreturnthick-1-w', {'warp' : ~root.hivebot.id, 'beacon' : id}, problem ? 'disabled' : null)}}{{/for}}
+				</div>
+				{{for hivebot.notes}}<div class="hivebotReason"><b>{{:name}}</b><div class="fabMuted">{{:text}}</div></div>{{/for}}
+			{{else structure}}
+				<div class="exoView" style="{{:structure.icon}}"></div>
+				<h2>{{:structure.name}}</h2>
+				<div class="fabDesc">{{:structure.desc}}</div>
+				<div class="hivebotStatus {{:structure.problem ? 'exoBad' : ''}}">{{:structure.status}}</div>
+				<div style="clear: both"></div>
+				{{for structure.bars}}
+					<div class="fabMuted">{{:label}}</div>
+					{{:~displayBar(percent, 0, 100, bar_class, text)}}
+				{{/for}}
+				{{if structure.place}}<div class="exoRow"><div class="exoLabel fabMuted">Location</div><div class="exoValue">{{:structure.place}}</div></div>{{/if}}
+				{{if structure.power}}<div class="exoRow"><div class="exoLabel fabMuted">Using</div><div class="exoValue">{{:structure.power}}</div></div>{{/if}}
+				{{if structure.linked_to}}<div class="exoRow"><div class="exoLabel fabMuted">Linked To</div><div class="exoValue">{{:structure.linked_to}}</div></div>{{/if}}
+				<div class="hivebotCommands">
+					{{if mainframe}}
+						{{:~link('Take Control', 'play', {'select_shell' : 1}, mainframe.can_control ? null : 'disabled')}}
+						{{if at_radar}}
+							{{:~link('Return', 'home', {'leave_radar' : 1}, null, 'selected')}}
+						{{else}}
+							{{:~link('Jump to Radar', 'video', {'select_radar' : 1}, mainframe.has_radar ? null : 'disabled')}}
+						{{/if}}
+					{{else structure.radar}}
+						{{if structure.viewed}}
+							{{:~link('Return', 'home', {'leave_radar' : 1}, null, 'selected')}}
+						{{else}}
+							{{:~link('Jump to Radar', 'video', {'jump_to_radar' : structure.id}, structure.online ? null : 'disabled')}}
+						{{/if}}
+					{{else structure.viewed}}
+						{{:~link('Viewing', 'video', {'stop_viewing' : 1}, null, 'selected')}}
+					{{else}}
+						{{:~link('View', 'video', {'view' : structure.id}, structure.in_range ? null : 'disabled')}}
+					{{/if}}
+				</div>
+				{{if structure.fabricator}}
+					<div class="exoHead"><h3>Hivebots</h3><span class="fabMuted">{{:structure.fabricator.count}}</span></div>
+					{{if structure.fabricator.building}}
+						<div class="fabButtons">{{:~link('Cancel', 'cancel', {'cancel_hivebot' : structure.id})}}</div>
+					{{else}}
+						{{for structure.fabricator.cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
+						<div class="fabButtons">{{:~link('Build Hivebot', 'gear', {'build_hivebot' : structure.id}, structure.fabricator.available ? null : 'disabled')}}</div>
+					{{/if}}
+				{{/if}}
+				{{if structure.summoning}}
+					<div class="exoHead"><h3>Summon Hivebots</h3><span class="fabMuted">{{:structure.summoning.count}}</span></div>
+					<div class="hivebotTiles">
+						{{for structure.summoning.types}}
+							{{:~link('<div class="hivebotIcon" style="' + icon + '"></div><b>' + name + '</b>', null, {'summon' : ~root.structure.id, 'type' : id}, available ? null : 'disabled', 'hivebotTile hivebotSummon' + (available ? '' : ' hivebotDim'))}}
+						{{/for}}
+					</div>
+				{{/if}}
+				{{if structure.channels}}
+					<div class="exoHead"><h3>Channels</h3><span class="fabMuted">{{:structure.channel_count}}</span></div>
+					{{for structure.channels}}
+						<div class="hivebotChannel">
+							<div>{{:name}}</div>
+							<div class="hivebotTune">
+								{{if button == 'Decrypt'}}
+									{{:~link('Decrypt', 'unlocked', {'decrypt' : name, 'relay' : ~root.structure.id}, available ? null : 'disabled')}}
+								{{else}}
+									{{:~link(button, 'cancel', {'drop_channel' : name})}}
+								{{/if}}
+							</div>
+							<span class="fabMuted">{{:text || ''}}</span>
+						</div>
+					{{/for}}
+				{{/if}}
+				{{if structure.holds_materials}}
+					<div class="exoHead"><h3>Materials</h3><span class="fabMuted">Holds {{:capacity}} of each</span></div>
+					{{for materials}}
+						<div class="hivebotMaterial">
+							<div class="hivebotSheet" style="{{:icon}}"></div><div class="exoValue {{:sheets ? '' : 'fabMuted'}}">{{:name}}</div><b>{{:sheets}}</b>
+							{{:~link('Drop 5', null, {'drop' : id, 'amount' : 5}, sheets ? null : 'disabled')}}{{:~link('All', null, {'drop' : id}, sheets ? null : 'disabled')}}
+						</div>
+					{{/for}}
+				{{/if}}
+				{{if structure.parts.length}}<h3>Parts</h3>{{/if}}
+				{{for structure.parts}}<div class="hivebotPart">{{:name}}<div class="fabMuted">{{:effect}}</div></div>{{/for}}
+			{{/if}}
+		</div>
+	</div>
+{{else tab == 'systems'}}
+	<div class="hivebotColumns">
+		<div class="fabPanel hivebotGrid" data-scroll="systems">
+			<div class="exoHead"><h3>Systems</h3><span class="fabMuted">{{:awake}}</span></div>
+			<div class="hivebotTiles">
+				{{for systems}}
+					{{:~link('<b>' + name + '</b><small>' + status + '</small><i class="' + (recovered || status == 'Recovering' ? '' : 'average') + '" style="width: ' + progress + '%"></i>', null, {'pick_system' : id}, null, 'hivebotTile hivebotSystem' + (picked ? ' viewed' : '') + (available ? '' : ' hivebotDim'))}}
+				{{/for}}
+			</div>
+		</div>
+		<div class="fabPanel exoDetail" data-scroll="system">
+			<h2>{{:system.name}}</h2>
+			<div class="fabDesc">{{:system.desc}}</div>
+			<div class="exoRow"><div class="exoLabel fabMuted">Status</div><div class="exoValue">{{:system.status}}</div></div>
+			{{if !system.recovered}}
+				{{:~displayBar(system.progress, 0, 100, system.progress_class, system.progress_text)}}
+				<div class="fabButtons">{{:~link(system.recovering ? 'Recovering' : (system.started ? 'Carry On' : 'Recover'), 'gear', {'recover' : system.id}, system.recovering || !system.available ? 'disabled' : null)}}</div>
+				{{if system.reason}}<div class="hivebotReason fabMuted">{{:system.reason}}</div>{{/if}}
+			{{/if}}
+			<h3>Hivebot Circuit</h3>
+			<div class="exoRow"><div class="exoLabel fabMuted">Research</div><div class="exoValue">{{:system.research}}</div></div>
+			{{if system.made_circuit}}
+				<div class="hivebotReason fabMuted">Already made. There's only one for each system.</div>
+			{{else}}
+				{{for system.cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
+				<div class="fabButtons">{{:~link('Make Circuit', 'disk', {'make_circuit' : system.id}, system.recovered && system.affordable ? null : 'disabled')}}</div>
+				<div class="hivebotReason fabMuted">{{if system.recovered}}The station's scientists can analyse this to raise their research levels.{{else}}Recover the system first.{{/if}}</div>
+			{{/if}}
+		</div>
+	</div>
+{{else tab == 'crew'}}
+	<div class="fabPanel hivebotPage">
+		<div class="hivebotCrew" data-scroll="crew">
+			<div class="hivebotSection {{:has_integration ? '' : 'hivebotDim'}}">
+				<h3>Implants</h3>
+				{{for implants}}
+					<div class="exoRow hivebotImplant">
+						<div class="exoValue"><b>{{:name}}</b>{{if job}}, {{:job}}{{/if}}<div class="fabMuted">{{:status}}{{if place}}, {{:place}}{{/if}}{{if health}}, {{:health}} health{{/if}}</div></div>
+						{{if viewed}}
+							{{:~link('Viewing', 'video', {'stop_viewing' : 1}, null, 'selected')}}
+						{{else}}
+							{{:~link('View', 'video', {'view' : id}, can_view ? null : 'disabled')}}
+						{{/if}}
+						{{:~link(is_link_cut ? 'Restore Link' : 'Cut Link', is_link_cut ? 'link' : 'scissors', {'implant_link' : id})}}
+					</div>
+				{{else}}
+					<div class="exoRow fabMuted">Nobody has one of our implants.</div>
+				{{/for}}
+				{{for implant_cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
+				<div class="fabButtons">{{:~link('Make Implant', 'plus', {'make_implant' : 1}, implant_available ? null : 'disabled')}}</div>
+			</div>
+			<div class="hivebotSection {{:has_integration ? '' : 'hivebotDim'}}">
+				<h3>Hivebot Links</h3>
+				{{for link_cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
+				<div class="fabButtons">{{:~link('Make Link', 'plus', {'make_link' : 1}, link_available ? null : 'disabled')}}</div>
+				<div class="hivebotReason fabMuted">Any robot that's fitted with one can use our channel instead of robot talk.</div>
+			</div>
+			<div class="hivebotSection {{:shared_ids.length ? '' : 'hivebotDim'}}">
+				<h3>Station Access</h3>
+				{{for shared_ids}}
+					<div class="exoRow"><div class="exoValue">{{:name}}{{if job}}, {{:job}}{{/if}}</div><div class="exoValue fabMuted">{{:access}}</div></div>
+				{{else}}
+					<div class="exoRow fabMuted">We haven't scanned any IDs.</div>
+				{{/for}}
+				<div class="hivebotReason fabMuted">Hivebots can scan somebody's ID to get the same access, or one that's been left lying around. Using it on a hivebot takes it away.</div>
+			</div>
+			<h3>Radio</h3>
+			<div class="exoRow"><div class="exoLabel fabMuted">Hears</div><div class="exoValue">{{:heard_channels}}</div></div>
+			<div class="exoRow"><div class="exoLabel fabMuted">Speaks on</div><div class="exoValue">{{:spoken_channels}}</div></div>
+			<div class="hivebotReason fabMuted">Hivebots can override a headset that's been left lying around to hear its channels.</div>
+		</div>
+	</div>
+{{else}}
+	<div class="hivebotColumns">
+		<div class="fabPanel hivebotPage">
+			<h3>Laws</h3>
+			<div class="hivebotLaws">{{for laws}}<div>{{:number}}. {{:text}}</div>{{/for}}</div>
+		</div>
+		<div class="fabPanel exoDetail">
 			<h3>{{:call.title}}</h3>
 			{{if call.bar_text}}{{:~displayBar(call.percent, 0, 100, call.bar_class, call.bar_text)}}{{/if}}
 			{{if call.state == 0}}
@@ -45,185 +233,8 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 						{{:~link('Stop Calling', 'cancel', {'ask_call' : 1})}}
 					{{/if}}
 				</div>
-			{{else call.can_choose}}
-				<div class="fabButtons">{{:~link('Choose a Purpose', 'arrow-1-e', {'tab' : 'purpose'})}}</div>
 			{{/if}}
-			<div class="hivebotReason fabMuted">{{:call.text}}</div>
-		</div>
-		<div class="fabPanel hivebotLawPanel">
-			<h3>Laws</h3>
-			<div class="hivebotLaws" data-scroll="laws">{{for laws}}<div>{{:number}}. {{:text}}</div>{{/for}}</div>
-		</div>
-	</div>
-	<div class="exoRight">
-		{{if notice}}<div class="notice">{{:notice}}</div>{{/if}}
-		<div class="hivebotTabs">
-			{{for tabs}}{{:~link(name, null, {'tab' : id}, null, ~root.tab == id ? 'selected' : '')}}{{/for}}
-		</div>
-		<div class="fabPanel hivebotPage">
-			{{if tab == 'hivebots'}}
-				<div class="exoHead"><h3>Hivebots</h3><span class="fabMuted">{{:hivebots.length}} active</span></div>
-				<div class="exoBody">
-					<div class="exoList" data-scroll="hivebots">
-						{{for hivebots}}
-							{{:~link('<div class="fabIcon" style="' + icon + '"></div><b>' + name + '<small>' + model + '</small></b><i>' + health + '</i>', null, {'pick_hivebot' : id}, null, 'exoItem' + (picked ? ' viewed' : ''))}}
-						{{/for}}
-						{{if assembling}}<div class="exoEmpty fabMuted">Assembling a hivebot<br>{{:assembling}}</div>{{/if}}
-					</div>
-					<div class="exoDetail" data-scroll="hivebot">
-						{{if hivebot}}
-							<div class="exoView" style="{{:hivebot.icon}}"></div>
-							<h2>{{:hivebot.name}}</h2>
-							<div class="exoRow"><div class="exoLabel fabMuted">Model</div><div class="exoValue">{{:hivebot.model}}</div></div>
-							<div class="exoRow"><div class="exoLabel fabMuted">Location</div><div class="exoValue">{{:hivebot.place}}</div></div>
-							<div style="clear: both"></div>
-							{{for hivebot.bars}}
-								<div class="fabMuted">{{:label}}</div>
-								{{:~displayBar(percent, 0, 100, bar_class, text)}}
-							{{/for}}
-							<div class="fabButtons">
-								{{:~link('Take Control', 'play', {'control' : hivebot.id}, hivebot.problem ? 'disabled' : null)}}
-								{{if hivebot.viewed}}
-									{{:~link('Viewing', 'video', {'stop_viewing' : 1}, null, 'selected')}}
-								{{else}}
-									{{:~link('View', 'video', {'view' : hivebot.id}, hivebot.in_range ? null : 'disabled')}}
-								{{/if}}
-							</div>
-							{{if hivebot.problem}}<div class="hivebotReason fabMuted">{{:hivebot.problem}}</div>{{/if}}
-							<h3>Cover</h3>
-							<div class="fabButtons">{{:~link(hivebot.locked ? 'Unlock Cover' : 'Lock Cover', hivebot.locked ? 'unlocked' : 'locked', {'cover' : hivebot.id}, hivebot.cover_problem ? 'disabled' : null)}}</div>
-							<div class="hivebotReason fabMuted">{{:hivebot.cover_problem || 'It has to be unlocked before anybody can open it and reach the power cell.'}}</div>
-							{{if hivebot.has_interface}}
-								<h3>AI Link</h3>
-								<div class="fabButtons">{{:~link(hivebot.is_link_cut ? 'Restore Link' : 'Cut Link', hivebot.is_link_cut ? 'link' : 'scissors', {'ai_link' : hivebot.id})}}</div>
-								<div class="hivebotReason fabMuted">{{:hivebot.link_text}}</div>
-							{{/if}}
-							<h3>Autonomy</h3>
-							{{if hivebot.autonomous}}
-								{{if hivebot.can_reclaim}}
-									<div class="fabButtons">{{:~link('Reclaim', 'arrowreturnthick-1-w', {'reclaim' : hivebot.id})}}</div>
-									<div class="hivebotReason fabMuted">Its mind has been silent for a while.</div>
-								{{else}}
-									<div class="hivebotReason fabMuted">It has a mind of its own, and obeys us.</div>
-								{{/if}}
-							{{else hivebot.on_offer}}
-								<div class="fabButtons">{{:~link('Cancel', 'cancel', {'cancel_autonomy' : hivebot.id})}}</div>
-								<div class="hivebotReason fabMuted">Waiting for a mind to wake in it.</div>
-							{{else}}
-								<div class="fabButtons">{{:~link('Activate Autonomy', 'lightbulb', {'activate_autonomy' : hivebot.id}, hivebot.offer_problem ? 'disabled' : null)}}</div>
-								<div class="hivebotReason fabMuted">{{:hivebot.offer_problem || 'It wakes with a mind of its own, so we can no longer control it.'}}</div>
-							{{/if}}
-							<h3>Model</h3>
-							<div class="fabButtons">{{:~link('Reset Model', 'refresh', {'reset_model' : hivebot.id}, hivebot.reset_problem ? 'disabled' : null)}}</div>
-							<div class="hivebotReason fabMuted">{{:hivebot.reset_problem || 'It picks a new one afterwards.'}}</div>
-							{{if hivebot.can_warp}}
-								<h3>Warp Home</h3>
-								<div class="fabButtons">{{:~link('Warp Home', 'arrowreturnthick-1-w', {'warp' : hivebot.id}, hivebot.warp_problem ? 'disabled' : null)}}</div>
-								<div class="hivebotReason fabMuted">{{:hivebot.warp_problem || 'It has to stay still while it warps.'}}</div>
-							{{/if}}
-						{{else}}
-							<div class="fabMuted">We don't have any hivebots.</div>
-						{{/if}}
-					</div>
-				</div>
-			{{else tab == 'base'}}
-				<div class="exoHead"><h3>Base</h3><span class="fabMuted">{{:base_power}}</span></div>
-				<div class="exoBody">
-					<div class="exoList" data-scroll="base">
-						{{for structures}}
-							{{:~link('<div class="fabIcon" style="' + icon + '"></div><b class="hivebotName">' + name + '<small>' + status + '</small></b>', null, {'pick_structure' : id}, null, 'exoItem' + (picked ? ' viewed' : '') + (built ? '' : ' hivebotDim'))}}
-						{{/for}}
-					</div>
-					<div class="exoDetail" data-scroll="structure">
-						<div class="exoView" style="{{:structure.icon}}"></div>
-						<h2 class="hivebotName">{{:structure.name}}</h2>
-						<div class="fabDesc">{{:structure.desc}}</div>
-						<div class="hivebotStatus {{:structure.built && !structure.working ? 'exoBad' : ''}}">{{:structure.status}}</div>
-						<div style="clear: both"></div>
-						{{if structure.built}}
-							{{for structure.bars}}
-								<div class="fabMuted">{{:label}}</div>
-								{{:~displayBar(percent, 0, 100, bar_class, text)}}
-							{{/for}}
-							{{if structure.power}}<div class="exoRow"><div class="exoLabel fabMuted">Using</div><div class="exoValue">{{:structure.power}}</div></div>{{/if}}
-							<div class="fabButtons">
-								{{if structure.viewed}}
-									{{:~link('Viewing', 'video', {'stop_viewing' : 1}, null, 'selected')}}
-								{{else}}
-									{{:~link('View', 'video', {'view' : structure.id}, structure.in_range ? null : 'disabled')}}
-								{{/if}}
-							</div>
-							{{if structure.fabricator}}
-								<div class="exoHead"><h3>Hivebots</h3><span class="fabMuted">{{:structure.fabricator.count}}</span></div>
-								{{if structure.fabricator.building}}
-									<div class="fabButtons">{{:~link('Cancel', 'cancel', {'cancel_hivebot' : structure.id})}}</div>
-								{{else}}
-									{{for structure.fabricator.cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
-									<div class="fabButtons">{{:~link('Build Hivebot', 'gear', {'build_hivebot' : structure.id}, structure.fabricator.available ? null : 'disabled')}}</div>
-								{{/if}}
-							{{/if}}
-							{{if structure.channels}}
-								<div class="exoHead"><h3>Channels</h3><span class="fabMuted">{{:structure.channel_count}}</span></div>
-								{{for structure.channels}}
-									<div class="hivebotChannel">
-										<div>{{:name}}</div>
-										<div class="hivebotTune">
-											{{if button == 'Decrypt'}}
-												{{:~link('Decrypt', 'unlocked', {'decrypt' : name}, available ? null : 'disabled')}}
-											{{else}}
-												{{:~link(button, 'cancel', {'drop_channel' : name})}}
-											{{/if}}
-										</div>
-										<span class="fabMuted">{{:text || ''}}</span>
-									</div>
-								{{/for}}
-							{{/if}}
-							<h3>Parts</h3>
-							{{for structure.parts}}<div class="hivebotPart">{{:name}}<div class="fabMuted">{{:effect}}</div></div>{{/for}}
-							{{if structure.several}}
-								<h3>Built</h3>
-								{{for structure.several}}
-									{{:~link('<b class="hivebotName">' + name + '</b><i>' + status + '</i>', null, {'pick_number' : id}, null, 'exoItem hivebotShort' + (picked ? ' viewed' : ''))}}
-								{{/for}}
-							{{/if}}
-						{{/if}}
-						{{if structure.kit}}
-							<h3>{{:structure.built ? 'Build Another' : 'Cost'}}</h3>
-							{{for structure.kit.cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
-							<div class="fabButtons">{{:~link('Make Kit', 'suitcase', {'make_kit' : structure.kit.type}, structure.kit.available ? null : 'disabled')}}</div>
-						{{/if}}
-					</div>
-				</div>
-			{{else tab == 'systems'}}
-				<div class="exoHead"><h3>Systems</h3><span class="fabMuted">{{:awake}}</span></div>
-				<div class="exoBody">
-					<div class="exoList hivebotSystems" data-scroll="systems">
-						{{for systems}}
-							{{:~link('<b>' + name + '</b><i>' + status + '</i>', null, {'pick_system' : id}, null, 'exoItem hivebotShort' + (picked ? ' viewed' : '') + (available ? '' : ' hivebotDim'))}}
-						{{/for}}
-					</div>
-					<div class="exoDetail" data-scroll="system">
-						<h2>{{:system.name}}</h2>
-						<div class="fabDesc">{{:system.desc}}</div>
-						<div class="exoRow"><div class="exoLabel fabMuted">Status</div><div class="exoValue">{{:system.status}}</div></div>
-						{{if !system.recovered}}
-							{{:~displayBar(system.progress, 0, 100, system.progress_class, system.progress_text)}}
-							<div class="fabButtons">{{:~link(system.recovering ? 'Recovering' : (system.started ? 'Carry On' : 'Recover'), 'gear', {'recover' : system.id}, system.recovering || !system.available ? 'disabled' : null)}}</div>
-							{{if system.reason}}<div class="hivebotReason fabMuted">{{:system.reason}}</div>{{/if}}
-						{{/if}}
-						<h3>Hivebot Circuit</h3>
-						<div class="exoRow"><div class="exoLabel fabMuted">Research</div><div class="exoValue">{{:system.research}}</div></div>
-						{{if system.made_circuit}}
-							<div class="hivebotReason fabMuted">Already made. There's only one for each system.</div>
-						{{else}}
-							{{for system.cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
-							<div class="fabButtons">{{:~link('Make Circuit', 'disk', {'make_circuit' : system.id}, system.recovered && system.affordable ? null : 'disabled')}}</div>
-							<div class="hivebotReason fabMuted">{{if system.recovered}}The station's scientists can analyse this to raise their research levels.{{else}}Recover the system first.{{/if}}</div>
-						{{/if}}
-					</div>
-				</div>
-			{{else tab == 'purpose'}}
-				<h3>{{:call.title}}</h3>
+			{{if purposes}}
 				<div class="hivebotQuote">{{:unanswered_text}}<br>{{:orders_text}}</div>
 				<div class="hivebotPurposes" data-scroll="purposes">
 					{{for purposes}}
@@ -239,41 +250,8 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 				</div>
 				<div class="hivebotReason fabMuted">Your choice replaces {{:replaced_law}}, and can't be changed later. There's no hurry.</div>
 			{{else}}
-				<div class="hivebotCrew" data-scroll="crew">
-					<h3>Implants</h3>
-					{{for implants}}
-						<div class="exoRow hivebotImplant">
-							<div class="exoValue"><b>{{:name}}</b>{{if job}}, {{:job}}{{/if}}<div class="fabMuted">{{:status}}{{if place}}, {{:place}}{{/if}}{{if health}}, {{:health}} health{{/if}}</div></div>
-							{{if viewed}}
-								{{:~link('Viewing', 'video', {'stop_viewing' : 1}, null, 'selected')}}
-							{{else}}
-								{{:~link('View', 'video', {'view' : id}, can_view ? null : 'disabled')}}
-							{{/if}}
-							{{:~link(is_link_cut ? 'Restore Link' : 'Cut Link', is_link_cut ? 'link' : 'scissors', {'implant_link' : id})}}
-						</div>
-					{{else}}
-						<div class="exoRow fabMuted">Nobody has one of our implants.</div>
-					{{/for}}
-					{{for implant_cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
-					<div class="fabButtons">{{:~link('Make Implant', 'plus', {'make_implant' : 1}, implant_available ? null : 'disabled')}}</div>
-					{{if neural_problem}}<div class="hivebotReason fabMuted">{{:neural_problem}}</div>{{/if}}
-					<h3>Hivebot Links</h3>
-					{{for link_cost}}<span class="hivebotCost {{:enough ? '' : 'fabMissing'}}"><span class="hivebotSheet" style="{{:icon}}"></span>{{:text}}</span>{{/for}}
-					<div class="fabButtons">{{:~link('Make Link', 'plus', {'make_link' : 1}, link_available ? null : 'disabled')}}</div>
-					<div class="hivebotReason fabMuted">{{if neural_problem}}{{:neural_problem}}{{else}}Any robot that's fitted with one can use our channel instead of robot talk.{{/if}}</div>
-					<h3>Station Access</h3>
-					{{for shared_ids}}
-						<div class="exoRow"><div class="exoValue">{{:name}}{{if job}}, {{:job}}{{/if}}</div><div class="exoValue fabMuted">{{:access}}</div></div>
-					{{else}}
-						<div class="exoRow fabMuted">We haven't scanned any IDs.</div>
-					{{/for}}
-					<div class="hivebotReason fabMuted">Hivebots can scan somebody's ID to get the same access, or one that's been left lying around. Using it on a hivebot takes it away.</div>
-					<h3>Radio</h3>
-					<div class="exoRow"><div class="exoLabel fabMuted">Hears</div><div class="exoValue">{{:heard_channels}}</div></div>
-					<div class="exoRow"><div class="exoLabel fabMuted">Speaks on</div><div class="exoValue">{{:spoken_channels}}</div></div>
-					<div class="hivebotReason fabMuted">Hivebots can override a headset that's been left lying around to hear its channels.</div>
-				</div>
+				<div class="hivebotReason fabMuted">{{:call.text}}</div>
 			{{/if}}
 		</div>
 	</div>
-</div>
+{{/if}}

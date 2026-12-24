@@ -12,10 +12,12 @@
 	VAR_PROTECTED/cooldown_time
 	VAR_PROTECTED/attack_verb // What the mob does at its target, such as "fire".
 	VAR_PROTECTED/fire_mode // Whether projectiles which can be beams are fired as pulses or beams.
+	VAR_PROTECTED/shot_delay // How long there is between each shot in a burst.
+	VAR_PROTECTED/spread // The most that each shot can be off target by, in degrees either way.
 
 	COOLDOWN_DECLARE(attack_cooldown)
 
-/datum/component/ranged_attacker/initialise(ammo_type, fire_sound = null, burst_shots = 1, cooldown_time = 6 SECONDS, attack_verb = "fire", fire_mode = GUN_MODE_PULSE)
+/datum/component/ranged_attacker/initialise(ammo_type, fire_sound = null, burst_shots = 1, cooldown_time = 6 SECONDS, attack_verb = "fire", fire_mode = GUN_MODE_PULSE, shot_delay = 0.3 SECONDS, spread = 0)
 	. = ..()
 	if(!isliving(parent_datum))
 		. = FALSE
@@ -27,6 +29,8 @@
 	src.cooldown_time = cooldown_time
 	src.attack_verb = attack_verb
 	src.fire_mode = fire_mode
+	src.shot_delay = shot_delay
+	src.spread = spread
 
 // Attacks the target if we can. Returns TRUE if we did.
 /datum/component/ranged_attacker/proc/attack(atom/target)
@@ -52,7 +56,7 @@
 /datum/component/ranged_attacker/proc/show_message(atom/target)
 	var/mob/living/parent = parent_datum
 	parent.visible_message(
-		SPAN_WARNING("<b>[parent]</b> [attack_verb]s at \the [target]!"),
+		SPAN_WARNING("<b>\The [parent]</b> [attack_verb]s at \the [target]!"),
 		SPAN_WARNING("You [attack_verb] at \the [target]!")
 	)
 
@@ -60,15 +64,19 @@
 /datum/component/ranged_attacker/proc/perform_attack(atom/target)
 	set waitfor = FALSE
 
-	var/mob/living/parent = parent_datum
 	var/turf/target_turf = GET_TURF(target)
 	for(var/i in 1 to burst_shots)
 		if(i > 1)
-			sleep(0.3 SECONDS)
-			if(GC_DESTROYED(src) || parent.stat != CONSCIOUS) // We could have died in the meantime.
+			sleep(shot_delay)
+			if(GC_DESTROYED(src) || !can_keep_firing()) // We could have died in the meantime.
 				return
-		if(GET_TURF(parent) != target_turf)
+		if(GET_TURF(parent_datum) != target_turf)
 			fire_shot(target_turf)
+
+// Returns FALSE if something's happened which stops us partway through a burst.
+/datum/component/ranged_attacker/proc/can_keep_firing()
+	var/mob/living/parent = parent_datum
+	return parent.stat == CONSCIOUS
 
 /datum/component/ranged_attacker/proc/fire_shot(turf/target_turf)
 	var/mob/living/parent = parent_datum
@@ -85,4 +93,4 @@
 		shot.become_beam()
 	if(isnotnull(fire_sound))
 		playsound(parent, fire_sound, 100, 1)
-	shot.launch(target_turf, parent)
+	shot.launch(target_turf, parent, null, null, spread)

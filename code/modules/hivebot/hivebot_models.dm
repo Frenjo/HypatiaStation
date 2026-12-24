@@ -117,7 +117,7 @@
 /*
  * Security Hivebot Model
  *
- * Recovering Defence lets hivebots pick this.
+ * Recovering Site Security lets hivebots pick this.
  */
 /obj/item/robot_model/hivebot/security
 	name = "security hivebot model"
@@ -131,6 +131,7 @@
 		/obj/item/handcuffs/robot,
 		/obj/item/melee/baton/loaded,
 		/obj/item/gun/energy/taser/robot,
+		/obj/item/gun/energy/hivebot/security,
 		/obj/item/crowbar
 	)
 
@@ -142,7 +143,7 @@
 /*
  * Janitor Hivebot Model
  *
- * Recovering Sanitation lets hivebots pick this.
+ * Recovering Self-Maintenance lets hivebots pick this.
  */
 /obj/item/robot_model/hivebot/janitor
 	name = "janitor hivebot model"
@@ -168,7 +169,7 @@
 /*
  * Coordinator Hivebot Model
  *
- * Recovering Wider Control lets hivebots pick this. See hivebot_coordinator.dm for how it helps others.
+ * Recovering Integration lets hivebots pick this. See hivebot_coordinator.dm for how it helps others.
  */
 /obj/item/robot_model/hivebot/coordinator
 	name = "coordinator hivebot model"
@@ -194,7 +195,7 @@
 /*
  * Strong Hivebot Model
  *
- * Recovering Fortification lets hivebots pick this. It's tough and slow, can carry a kit and barely hurts anybody.
+ * Recovering Site Security lets hivebots pick this. It's tough and slow, can carry a kit and barely hurts anybody.
  */
 /obj/item/robot_model/hivebot/strong
 	name = "strong hivebot model"
@@ -206,6 +207,7 @@
 		/obj/item/flash,
 		/obj/item/fire_extinguisher,
 		/obj/item/crowbar,
+		/obj/item/gun/energy/hivebot/strong,
 		/obj/item/hivebot_kit_carrier,
 		/obj/item/bag/sheetsnatcher/robot/hivebot,
 		/obj/item/hivebot_conduit_layer

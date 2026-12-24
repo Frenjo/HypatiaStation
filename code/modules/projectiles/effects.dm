@@ -117,6 +117,11 @@
 /obj/effect/projectile/bullet/muzzle
 	icon_state = "muzzle_bullet"
 
+// These are only for show, unlike /obj/effect/sparks, which can start fires.
+/obj/effect/projectile/bullet/impact
+	icon = 'icons/effects/effects.dmi'
+	icon_state = "sparks"
+
 //----------------------------
 // Axis energy projector beams
 //----------------------------

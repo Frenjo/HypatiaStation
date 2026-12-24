@@ -164,8 +164,10 @@
 				feedback_inc("alert_keycard_auth_ert", 1)
 
 GLOBAL_GLOBL_INIT(maint_all_access, FALSE)
+GLOBAL_GLOBL_LIST_NEW(maint_access_sources) // Everything that needs maintenance to stay open, such as the heads of staff or a storm.
 
-/proc/make_maint_all_access()
+/proc/make_maint_all_access(source = "heads of staff")
+	GLOBL.maint_access_sources |= source
 	GLOBL.maint_all_access = TRUE
 	minor_announce("The maintenance access requirement has been revoked on all maintenance airlocks.", "Attention!")
 
@@ -174,7 +176,15 @@ GLOBAL_GLOBL_INIT(maint_all_access, FALSE)
 		if(isstationlevel(M.z))
 			M.update_icon()
 
-/proc/revoke_maint_all_access()
+// The heads of staff can always lock maintenance. Anything else has to pass itself, and only locks it once nothing else needs it to be open.
+/proc/revoke_maint_all_access(source = null)
+	if(isnull(source))
+		GLOBL.maint_access_sources.Cut()
+	else
+		GLOBL.maint_access_sources.Remove(source)
+		if(length(GLOBL.maint_access_sources) || !GLOBL.maint_all_access)
+			return
+
 	GLOBL.maint_all_access = FALSE
 	minor_announce("The maintenance access requirement has been readded on all maintenance airlocks.", "Attention!")
 

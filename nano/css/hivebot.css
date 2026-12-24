@@ -37,14 +37,9 @@ body.hivebot { background: #1d1e18 url(uiBackground-Hivebot.png) 50% 0 repeat-x;
 .hivebot .displayBarFill.average { background: #a35a12; }
 .hivebot .displayBarFill.bad { background: #9c2b2b; }
 
-/* Lists with details, from exosuit.css */
-.hivebot .link.exoItem { border-color: #5f604f; background: #2d2e27; }
-.hivebot .link.exoItem.linkActive:hover { background: #3c3d33; }
-.hivebot .link.exoItem.viewed, .hivebot .link.exoItem.viewed:hover { background: #55560f; border-color: #a4a400; }
-.hivebot .exoItem small { color: #bdbda9; }
+/* Pictures and details, from exosuit.css */
 .hivebot .exoView { border-color: #626200; background-color: #191a16; }
 .hivebot .exoDetail, .hivebot .fabBuild { border-color: #35362c; }
-.hivebot .exoEmpty { border-color: #626200; }
 
 .hivebot [data-scroll]::-webkit-scrollbar-track { background: #191a16; }
 .hivebot [data-scroll]::-webkit-scrollbar-thumb { background: #626200; }

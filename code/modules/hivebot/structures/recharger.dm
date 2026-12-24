@@ -5,7 +5,7 @@
  */
 /decl/hivebot_blueprint/recharger
 	structure_type = /obj/machinery/hivebot/recharger
-	description = "Recharges whoever is inside, and slowly repairs them too once we've recovered Self-Repair."
+	description = "Recharges whoever is inside, and slowly repairs them too once we've recovered Self-Maintenance."
 
 	kit_cost = alist(/decl/material/steel = 15 MATERIAL_SHEETS, /decl/material/glass = 5 MATERIAL_SHEETS)
 
@@ -40,7 +40,7 @@
 	if(isnotnull(occupant) && is_working())
 		occupant.cell?.give(recharge_rate)
 		occupant.model?.respawn_consumable(occupant)
-		if(hivebot_hive?.has_system(/decl/hivebot_system/self_repair))
+		if(hivebot_hive?.has_system(/decl/hivebot_system/self_maintenance))
 			hivebot_hive.repair_silicon(occupant, HIVEBOT_PROCESS_TIME, get_part_rating(/obj/item/stock_part/manipulator))
 	..()
 
@@ -64,7 +64,7 @@
 		if(/obj/item/stock_part/capacitor)
 			return get_speed_text("Recharges", rating)
 		if(/obj/item/stock_part/manipulator)
-			return hivebot_hive?.has_system(/decl/hivebot_system/self_repair) ? get_speed_text("Repairs", rating) : "Needs Self-Repair"
+			return hivebot_hive?.has_system(/decl/hivebot_system/self_maintenance) ? get_speed_text("Repairs", rating) : "Needs Self-Maintenance"
 
 /obj/machinery/hivebot/recharger/allow_drop()
 	return FALSE

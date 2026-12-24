@@ -129,6 +129,12 @@
 	griefProtection()
 	..()
 
+// Forgets everything that has been researched, after backing it up to Central Command.
+/obj/machinery/r_n_d/server/proc/wipe_database()
+	griefProtection()
+	qdel(files)
+	files = new /datum/research()
+
 //Backup files to centcom to help admins recover data after greifer attacks
 /obj/machinery/r_n_d/server/proc/griefProtection()
 	FOR_MACHINES_TYPED(server, /obj/machinery/r_n_d/server/centcom)

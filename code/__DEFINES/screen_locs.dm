@@ -25,6 +25,15 @@
 // The screentip is pinned below the action buttons, ROW is how many rows of them there are.
 #define UI_SCREENTIP(ROW) "WEST, NORTH-[(ROW) + 1]:[26 - (ROW) * 2]"
 
+/*
+ * Hivebot Mainframes
+ *
+ * OFFSET is how many pixels something's left edge is from the centre of the screen, which is halfway across the middle tile.
+ * These are high enough to stay clear of the status text in the bottom left corner.
+ */
+#define UI_HIVEBOT_BUILD(OFFSET) "CENTER:[16 + (OFFSET)], SOUTH:21"
+#define UI_HIVEBOT_MATERIAL(OFFSET) "CENTER:[16 + (OFFSET)], SOUTH+1:20"
+
 // Lower Left (Persistent Menu)
 #define UI_INVENTORY_TOGGLE "WEST:6, SOUTH:5"
 

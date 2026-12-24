@@ -1,7 +1,7 @@
 /*
  * Fortification
  *
- * Recovering Fortification lets engineering hivebots lay hivebot plating, and build hivebot walls and doors, with their hivebot builder.
+ * Recovering Site Security lets engineering hivebots lay hivebot plating, and build hivebot walls and doors, with their hivebot builder.
  * Plating and walls are made of steel, so the crew can take them apart like the station's own. See hivebot_door.dm for the doors.
  */
 #define HIVEBOT_PLATING_COST 1 // In sheets of steel.
@@ -76,8 +76,8 @@
 	var/datum/hivebot_hive/hivebot_hive = user.get_hivebot_hive()
 	if(isnull(hivebot_hive))
 		return
-	if(!hivebot_hive.has_system(/decl/hivebot_system/fortification))
-		to_chat(user, SPAN_WARNING("Your hive hasn't recovered Fortification."))
+	if(!hivebot_hive.has_system(/decl/hivebot_system/site_security))
+		to_chat(user, SPAN_WARNING("Your hive hasn't recovered Site Security."))
 		return
 
 	if(hivebot_hive.is_material_store(A))
@@ -159,10 +159,6 @@
 	target_type = /turf/open/floor/plating
 	result_type = /turf/open/floor/plating/hivebot
 	cost = HIVEBOT_PLATING_COST
-
-/decl/rcd_job/hivebot_plating/build/finish(turf/open/floor/target, mob/living/user)
-	. = ..()
-	user.get_hivebot_hive()?.laid_turfs |= target // Turfs keep the same reference when they change type.
 
 /decl/rcd_job/build_hivebot_wall
 	message = "Building Hivebot Wall..."

@@ -160,7 +160,7 @@
 // Returns how many hivebots we can have, including any that are being built.
 /datum/hivebot_hive/proc/get_max_hivebots()
 	. = HIVEBOT_MAX_HIVEBOTS
-	if(has_system(/decl/hivebot_system/wider_control))
+	if(has_system(/decl/hivebot_system/integration))
 		.++
 	for_no_type_check(var/mob/living/silicon/robot/hivebot/hivebot, hivebots)
 		if(hivebot.has_working_interface())

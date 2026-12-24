@@ -255,6 +255,16 @@
 /datum/radial_menu/proc/hide()
 	current_user?.images.Remove(menu_holder)
 
+// Shows this to a user and waits for them, then returns whatever they chose or null if it was closed.
+/datum/radial_menu/proc/ask(mob/user, atom/new_anchor, list/new_choices, new_radius = 32)
+	anchor = new_anchor
+	radius = new_radius
+	check_screen_border(user) //Do what's needed to make it look good near borders or on hud
+	set_choices(new_choices)
+	show_to(user)
+	wait()
+	return selected_choice
+
 /datum/radial_menu/proc/wait()
 	while(isnotnull(current_user) && !finished && !selected_choice && can_stay_open(current_user.mob))
 		stoplag(1)
@@ -291,13 +301,7 @@
 	if(isnotnull(held_item))
 		menu.held_item = held_item
 		user.held_item_menu = menu
-	menu.anchor = anchor
-	menu.radius = radius
-	menu.check_screen_border(user) //Do what's needed to make it look good near borders or on hud
-	menu.set_choices(choices)
-	menu.show_to(user)
-	menu.wait()
-	var/answer = menu.selected_choice
+	var/answer = menu.ask(user, anchor, choices, radius)
 	if(user?.held_item_menu == menu)
 		user.held_item_menu = null
 	qdel(menu)

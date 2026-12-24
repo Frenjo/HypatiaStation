@@ -97,14 +97,22 @@
 /mob/living/silicon/robot/hivebot/play_startup_sound()
 	playsound(src, 'sound/machines/twobeep.ogg', 50, 0)
 
+// About one in every 200 of us is numbered after the year that Mport made the first ones.
+/mob/living/silicon/robot/hivebot/get_new_ident()
+	return prob(0.5) ? 2010 : ..()
+
 /mob/living/silicon/robot/hivebot/updatename()
-	real_name = has_ai_inside() ? "[shell_controller.real_name] Hivebot-[ident]" : (custom_name || "Hivebot-[ident]")
+	real_name = has_ai_inside() ? "[shell_controller.real_name] HIVEBot-[ident]" : (custom_name || "HIVEBot-[ident]")
 	name = real_name
+
+// Returns TRUE if somebody's awake in here, so that our eyes are on.
+/mob/living/silicon/robot/hivebot/proc/is_lit()
+	return stat == CONSCIOUS && !is_empty_shell()
 
 // Only empty hivebots are missing their tools, which is how you can tell that nobody's using one.
 /mob/living/silicon/robot/hivebot/updateicon()
 	. = ..()
-	if(stat == CONSCIOUS && !is_empty_shell())
+	if(is_lit())
 		add_overlay("tools-[icon_state]")
 
 /mob/living/silicon/robot/hivebot/choose_icon(list/model_sprites)

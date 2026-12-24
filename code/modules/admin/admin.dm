@@ -846,27 +846,33 @@ var/global/floorIsLava = 0
 		return 0
 	if(!istype(M))
 		return 0
-	if(M.mind?.has_special_role(/decl/special_role/revolutionary/head) || M.mind?.has_special_role(/decl/special_role/revolutionary))
+
+	var/datum/mind/mind = M.mind
+	if(issilicon(M)) // Their player might be controlling a shell.
+		var/mob/living/silicon/silicon = M
+		mind = silicon.get_active_body().mind
+
+	if(mind?.has_special_role(/decl/special_role/revolutionary/head) || mind?.has_special_role(/decl/special_role/revolutionary))
 		if(IS_GAME_MODE(/datum/game_mode/revolution))
 			return 2
 		return 1
-	if(M.mind?.has_special_role(/decl/special_role/cultist))
+	if(mind?.has_special_role(/decl/special_role/cultist))
 		if(IS_GAME_MODE(/datum/game_mode/cult))
 			return 2
 		return 1
-	if(M.mind?.has_special_role(/decl/special_role/malf_ai))
+	if(mind?.has_special_role(/decl/special_role/malf_ai))
 		if(IS_GAME_MODE(/datum/game_mode/malfunction))
 			return 2
 		return 1
-	if(M.mind?.has_special_role(/decl/special_role/operative))
+	if(mind?.has_special_role(/decl/special_role/operative))
 		if(IS_GAME_MODE(/datum/game_mode/nuclear))
 			return 2
 		return 1
-	if(M.mind?.has_special_role(/decl/special_role/wizard))
+	if(mind?.has_special_role(/decl/special_role/wizard))
 		if(IS_GAME_MODE(/datum/game_mode/wizard))
 			return 2
 		return 1
-	if(M.mind?.has_special_role(/decl/special_role/changeling))
+	if(mind?.has_special_role(/decl/special_role/changeling))
 		if(IS_GAME_MODE(/datum/game_mode/changeling))
 			return 2
 		return 1
@@ -880,7 +886,7 @@ var/global/floorIsLava = 0
 		var/mob/living/silicon/robot/R = M
 		if(R.emagged)
 			return 1
-	if(M.mind?.has_special_role()) //If they have a mind and special role, they are some type of traitor or antagonist.
+	if(mind?.has_special_role()) //If they have a mind and special role, they are some type of traitor or antagonist.
 		return 1
 
 	return 0

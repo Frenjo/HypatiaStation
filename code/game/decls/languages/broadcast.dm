@@ -66,6 +66,10 @@
 
 		S.show_message("[listener_message_start] [message_body]", 2)
 
+	beep_beside(speaker)
+
+// Anybody beside the speaker who can't use this channel only hears them beep.
+/decl/language/binary/proc/beep_beside(mob/living/speaker)
 	var/list/listening = hearers(1, speaker)
 	listening.Remove(speaker)
 

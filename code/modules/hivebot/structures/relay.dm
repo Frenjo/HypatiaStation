@@ -54,16 +54,28 @@
 	..()
 	update_connection()
 	if(was_powered && is_online && !power_node.has_power)
-		hivebot_hive.tell_player(SPAN_WARNING("Your [name] is running from its power cell. You'll lose contact with the station when that's empty!"))
+		warn_of_power_loss()
 	was_powered = power_node.has_power
 	if(!is_online || isnull(decrypting_channel))
 		return
 	decryption_progress += HIVEBOT_PROCESS_TIME
 	if(decryption_progress >= DECRYPTION_TIME)
 		decrypted_channels.Add(decrypting_channel)
-		hivebot_hive?.tell_player(SPAN_NOTICE("Your [name] has decrypted the station's [lowertext(decrypting_channel)] channel."))
+		hivebot_hive?.tell_player(SPAN_NOTICE("Your [lowertext(get_label())] has decrypted the station's [lowertext(decrypting_channel)] channel."))
 		stop_decrypting()
 		hivebot_hive?.update_radios()
+
+// Warns our mainframe that it's about to lose the station, unless another relay still has power.
+/obj/machinery/hivebot/relay/proc/warn_of_power_loss()
+	var/list/obj/machinery/hivebot/relay/relays = hivebot_hive.get_online_relays()
+	for_no_type_check(var/obj/machinery/hivebot/relay/other, relays)
+		// If it's lost power at the same time as us but hasn't noticed yet, it gives the warning instead.
+		if(other != src && (other.power_node.has_power || other.was_powered))
+			return
+	if(length(relays) > 1)
+		hivebot_hive.tell_player(SPAN_WARNING("Your relays are running from their power cells. You'll lose contact with the station when they're all empty!"))
+	else
+		hivebot_hive.tell_player(SPAN_WARNING("Your [lowertext(get_label())] is running from its power cell. You'll lose contact with the station when that's empty!"))
 
 /obj/machinery/hivebot/relay/update_icon()
 	icon_state = is_working() ? "hivebot_relay" : "hivebot_relay-off"
@@ -81,10 +93,10 @@
 		if(isnull(network_relay))
 			network_relay = new /obj/machinery/telecoms/relay/hivebot(src)
 		network_relay.link_to_hubs()
-		hivebot_hive.tell_player(SPAN_NOTICE("Your [name] is online. You can control hivebots on the station, and speak on its common channel."))
+		hivebot_hive.tell_player(SPAN_NOTICE("Your [lowertext(get_label())] is online. You can control hivebots on the station, and speak on its common channel."))
 		hivebot_hive.warn_ais_of_relay()
 	else
-		hivebot_hive?.tell_player(SPAN_WARNING("Your [name] is offline!"))
+		hivebot_hive?.tell_player(SPAN_WARNING("Your [lowertext(get_label())] is offline!"))
 	network_relay?.process()
 	hivebot_hive?.update_radios()
 
@@ -104,7 +116,7 @@
 /obj/machinery/hivebot/relay/proc/start_decrypting(channel_name)
 	if(isnotnull(decrypting_channel) || !is_online || length(decrypted_channels) >= get_max_channels())
 		return FALSE
-	if(!(channel_name in weak_channels) || (channel_name in hivebot_hive.get_heard_channels()))
+	if(!(channel_name in weak_channels) || (channel_name in hivebot_hive.headset_channels) || isnotnull(hivebot_hive.get_relay_with_channel(channel_name)))
 		return FALSE
 	decrypting_channel = channel_name
 	return TRUE
@@ -139,6 +151,11 @@
 		.["button"] = "Stop"
 	else if(!(channel_name in decrypted_channels))
 		.["button"] = "Decrypt"
+		var/obj/machinery/hivebot/relay/other_relay = hivebot_hive.get_relay_with_channel(channel_name)
+		if(isnotnull(other_relay))
+			.["text"] = "On [other_relay.get_label()]"
+			.["available"] = FALSE
+			return
 		.["available"] = is_online && isnull(decrypting_channel) && length(decrypted_channels) < get_max_channels()
 
 /*

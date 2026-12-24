@@ -1,7 +1,7 @@
 /*
  * Hivebot Implants
  *
- * Once a hive has recovered Neural Links, its mainframe can make these. They link somebody to the hive without controlling them.
+ * Once a hive has recovered Integration, its mainframe can make these. They link somebody to the hive without controlling them.
  * They can talk in trinary, and feel it when the mainframe's attacked. The hive gets the access of the ID that they're wearing, and the
  * mainframe can look through their eyes, which they can feel as well.
  */
@@ -156,7 +156,7 @@
 /datum/hivebot_hive/proc/make_implant()
 	RETURN_TYPE(/obj/item/implantcase/hivebot)
 
-	if(isnull(mainframe) || !has_system(/decl/hivebot_system/neural_links) || !use_materials(implant_cost))
+	if(isnull(mainframe) || !has_system(/decl/hivebot_system/integration) || !use_materials(implant_cost))
 		return null
 	return dispense(/obj/item/implantcase/hivebot, src, mainframe)
 
@@ -164,7 +164,7 @@
 /datum/hivebot_hive/proc/get_viewable_things()
 	RETURN_TYPE(/list/atom/movable)
 
-	. = hivebots + structures
+	. = hivebots + structures + summoned
 	for_no_type_check(var/obj/item/implant/hivebot/implant, implants)
 		if(isnull(implant.get_view_problem()))
 			. += implant
@@ -196,9 +196,8 @@
 	for_no_type_check(var/obj/item/implant/hivebot/implant, hivebot_hive.implants)
 		data["implants"] += list(implant.get_ui_data(src))
 	data["implant_cost"] = get_cost_ui_data(hivebot_hive.implant_cost)
-	var/can_make = hivebot_hive.has_system(/decl/hivebot_system/neural_links)
-	data["implant_available"] = can_make && hivebot_hive.has_materials(hivebot_hive.implant_cost)
-	data["neural_problem"] = can_make ? null : "Recover [/decl/hivebot_system/neural_links::name] first."
+	data["has_integration"] = hivebot_hive.has_system(/decl/hivebot_system/integration)
+	data["implant_available"] = data["has_integration"] && hivebot_hive.has_materials(hivebot_hive.implant_cost)
 
 // We can't tell anything about somebody unless we can reach them.
 /obj/item/implant/hivebot/proc/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)

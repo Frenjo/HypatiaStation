@@ -16,6 +16,7 @@
 	power_state = USE_POWER_OFF
 
 	var/datum/hivebot_hive/hivebot_hive = null
+	var/number = 1 // Which of our kind we are, for telling us apart if our hive has several.
 
 	var/max_health = 100
 	var/health = 100
@@ -27,6 +28,7 @@
 	var/obj/item/cell/cell = null
 	var/cell_type = /obj/item/cell // The power cell that we're made with, or null if we don't use one.
 	var/datum/component/hivebot_node/power_node = null
+	var/node_type = /datum/component/hivebot_node/structure // The type of node that we connect to a powernet with.
 	var/power_use = 2 KILOWATTS // How many watts we use while we're running.
 
 /obj/machinery/hivebot/New()
@@ -50,7 +52,7 @@
 
 	if(isnotnull(cell_type))
 		cell = new cell_type(src)
-	power_node = add_component(/datum/component/hivebot_node/structure)
+	power_node = add_component(node_type)
 	update_demand()
 	power_node.connect()
 
@@ -76,6 +78,10 @@
 	if(stat & (BROKEN | EMPED))
 		return FALSE
 	return power_node.has_power || cell?.charge >= 1
+
+// Returns TRUE if we're working and our mainframe can reach us.
+/obj/machinery/hivebot/proc/is_reachable()
+	return is_working() && hivebot_hive?.is_in_range(src)
 
 // Returns TRUE if somebody's close enough to use us by hand.
 /obj/machinery/hivebot/proc/can_operate_by_hand(mob/user)
@@ -121,7 +127,8 @@
 /*
  * Damage
  */
-/obj/machinery/hivebot/proc/take_damage(amount)
+/obj/machinery/hivebot/proc/take_damage(amount, mob/living/attacker = null)
+	hivebot_hive?.call_for_help(src, attacker)
 	if(amount <= 0 || GC_DESTROYED(src))
 		return
 	health -= amount
@@ -144,19 +151,19 @@
 
 /obj/machinery/hivebot/bullet_act(obj/projectile/bullet)
 	if(bullet.damage_type == BRUTE || bullet.damage_type == BURN)
-		take_damage(bullet.damage)
+		take_damage(bullet.damage, bullet.firer)
 	. = ..()
 
 /obj/machinery/hivebot/attack_weapon(obj/item/W, mob/user)
 	. = ..()
 	if(. && (W.damtype == BRUTE || W.damtype == BURN))
-		take_damage(W.force)
+		take_damage(W.force, user)
 
 /obj/machinery/hivebot/attack_animal(mob/living/simple/user)
 	if(user.melee_damage_upper == 0)
 		return
 	visible_message(SPAN_DANGER("[user] [user.attacktext] \the [src]!"))
-	take_damage(rand(user.melee_damage_lower, user.melee_damage_upper))
+	take_damage(rand(user.melee_damage_lower, user.melee_damage_upper), user)
 
 /obj/machinery/hivebot/ex_act(severity)
 	switch(severity)
@@ -325,19 +332,35 @@
 /obj/machinery/hivebot/proc/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)
 	RETURN_TYPE(/alist)
 
+	var/area/place = GET_AREA(src)
 	return alist(
 		"id" = "\ref[src]",
-		"name" = name,
+		"name" = get_label(),
+		"desc" = get_blueprint()?.description,
 		"icon" = get_icon_css(icon, icon_state),
 		"status" = get_ui_status(),
-		"built" = TRUE,
-		"working" = is_working(),
+		"problem" = has_ui_problem(),
+		"place" = place?.name,
 		"bars" = get_ui_bars(),
 		"power" = get_ui_power(),
 		"parts" = get_part_ui_data(),
 		"in_range" = hivebot_hive.is_in_range(src),
 		"viewed" = mainframe.viewed_thing == src
 	)
+
+// Returns our name in the mainframe's window, such as "Radar 2".
+/obj/machinery/hivebot/proc/get_label()
+	. = get_title_text(replacetext(name, "hivebot ", ""))
+	if(hivebot_hive?.count_structures(type) > 1)
+		. += " [number]"
+
+// Returns TRUE if our tile should be red.
+/obj/machinery/hivebot/proc/has_ui_problem()
+	return !is_working()
+
+// Returns how full the second bar on our tile is as a percentage, or null if we don't have one.
+/obj/machinery/hivebot/proc/get_ui_charge()
+	return isnull(cell) ? null : round(cell.percent())
 
 /obj/machinery/hivebot/proc/get_ui_status()
 	if(is_working())
@@ -388,6 +411,13 @@
 // Returns a description of how quickly a part does something.
 /obj/machinery/hivebot/proc/get_speed_text(action, rating)
 	return rating > 1 ? "[action] [rating] times as fast" : "[action] at normal speed"
+
+// Returns some text with a capital at the start of each word.
+/proc/get_title_text(text)
+	var/list/words = splittext(text, " ")
+	for(var/i in 1 to length(words))
+		words[i] = capitalize(words[i])
+	return jointext(words, " ")
 
 // Returns a number of watts as kilowatts, such as "2.5 kW".
 /proc/get_kilowatt_text(watts)
