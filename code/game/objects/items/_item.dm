@@ -328,7 +328,7 @@
 
 	if(!(usr)) //BS12 EDIT
 		return
-	if(!usr.canmove || usr.stat || usr.restrained() || !Adjacent(usr))
+	if(!usr.is_free_to_act() || !Adjacent(usr))
 		return
 	if(!iscarbon(usr) || isbrain(usr))	//Is humanoid, and is not a brain
 		to_chat(usr, SPAN_WARNING("You can't pick things up!"))

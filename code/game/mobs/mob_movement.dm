@@ -143,7 +143,7 @@
 		for(var/mob/M in range(mob, 1))
 			if(M.pulling != mob)
 				continue
-			if(!M.restrained() && M.stat == CONSCIOUS && M.canmove && mob.Adjacent(M))
+			if(M.is_free_to_act() && mob.Adjacent(M))
 				to_chat(src, SPAN_INFO("You're restrained! You can't move!"))
 				return FALSE
 			M.stop_pulling()

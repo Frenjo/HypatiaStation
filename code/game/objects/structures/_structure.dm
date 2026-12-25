@@ -120,7 +120,7 @@
 /obj/structure/proc/can_touch(mob/user)
 	if(!user)
 		return FALSE
-	if(user.stat || user.restrained() || user.is_paralysed() || user.is_sleeping() || user.lying || user.is_weakened())
+	if(user.is_helpless() || user.is_paralysed() || user.is_sleeping() || user.is_weakened())
 		return FALSE
 	if(issilicon(user))
 		to_chat(user, SPAN_NOTICE("You need hands for this."))

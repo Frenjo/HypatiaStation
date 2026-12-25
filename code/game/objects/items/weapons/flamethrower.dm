@@ -70,7 +70,7 @@
 		atmos_scan(tool, user, src)
 		return TRUE
 
-	if(user.stat || user.restrained() || user.lying)
+	if(user.is_helpless())
 		return TRUE
 
 	if(iswrench(tool) && !status) // Taking this apart.
@@ -100,7 +100,7 @@
 	return ..()
 
 /obj/item/flamethrower/attack_by(obj/item/I, mob/user)
-	if(user.stat || user.restrained() || user.lying)
+	if(user.is_helpless())
 		return TRUE
 
 	if(isigniter(I))
@@ -126,7 +126,7 @@
 	return ..()
 
 /obj/item/flamethrower/attack_self(mob/user)
-	if(user.stat || user.restrained() || user.lying)
+	if(user.is_helpless())
 		return
 	user.set_machine(src)
 	if(!ptank)
@@ -141,7 +141,7 @@
 	. = ..()
 	if(!.)
 		return
-	if(loc != user || user.stat || user.restrained() || user.lying)
+	if(loc != user || user.is_helpless())
 		return FALSE
 
 /obj/item/flamethrower/handle_topic(mob/user, datum/topic_input/topic, topic_result)

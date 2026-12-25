@@ -162,7 +162,7 @@
  */
 // Returns TRUE if the user can press buttons in the window.
 /datum/component/musical_instrument/proc/can_use(mob/user)
-	return isliving(user) && !issilicon(user) && in_range(parent_datum, user) && user.canmove && !user.restrained()
+	return isliving(user) && !issilicon(user) && in_range(parent_datum, user) && user.is_free_to_act()
 
 /datum/component/musical_instrument/can_handle_topic(mob/user)
 	. = ..()

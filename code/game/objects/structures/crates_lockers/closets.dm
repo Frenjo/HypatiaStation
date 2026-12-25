@@ -298,7 +298,7 @@
 	set src in oview(1)
 	set name = "Toggle Open"
 
-	if(!usr.canmove || usr.stat || usr.restrained())
+	if(!usr.is_free_to_act())
 		return
 
 	if(ishuman(usr))

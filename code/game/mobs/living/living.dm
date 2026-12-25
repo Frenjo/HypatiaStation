@@ -22,7 +22,7 @@
 
 //mob verbs are faster than object verbs. See above.
 /mob/living/point(atom/A as mob|obj|turf in view())
-	if(src.stat || !src.canmove || src.restrained())
+	if(!is_free_to_act())
 		return FALSE
 	if(src.has_trait(/decl/trait/fake_death))
 		return FALSE
@@ -755,6 +755,31 @@ default behaviour is:
 
 /mob/living/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
 	return resting || ..()
+
+/mob/living/is_free_to_act()
+	return stat == CONSCIOUS && canmove && !restrained()
+
+/mob/living/is_helpless()
+	return stat != CONSCIOUS || lying || restrained()
+
+/mob/living/drag_pulled_towards(atom/destination, needs_to_move = TRUE)
+	if(isnull(pulling) || pulling.anchored || !isturf(pulling.loc))
+		return FALSE
+	if((needs_to_move && !canmove) || restrained())
+		return FALSE
+	if(pulling.loc != loc && get_dist(src, pulling) > 1)
+		return FALSE
+
+	// Somebody can't be dragged along while they're pulling something themselves, so they let go of it for a moment.
+	var/mob/pulled_mob = pulling
+	var/atom/movable/their_pulling = null
+	if(istype(pulled_mob))
+		their_pulling = pulled_mob.pulling
+		pulled_mob.stop_pulling()
+	step(pulling, get_dir(pulling.loc, destination))
+	if(isnotnull(their_pulling))
+		pulled_mob.start_pulling(their_pulling)
+	return TRUE
 
 /mob/living/show_inv(mob/user)
 	user.set_machine(src)

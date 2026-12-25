@@ -21,7 +21,7 @@
 /mob/living/carbon/proc/can_be_stripped_by(mob/living/user)
 	if(!istype(user) || issimple(user)) // Animals can't strip people.
 		return FALSE
-	return user.stat == CONSCIOUS && user.canmove && !user.restrained() && in_range(src, user)
+	return user.is_free_to_act() && in_range(src, user)
 
 // Makes somebody spend some time doing something to us, which we can stop by resisting.
 // Returns TRUE if they weren't interrupted.

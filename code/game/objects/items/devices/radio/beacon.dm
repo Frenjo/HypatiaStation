@@ -26,7 +26,7 @@
 	set name = "Alter Signal"
 	set src in oview(1)
 
-	if(usr.canmove && !usr.restrained())
+	if(usr.is_free_to_act())
 		src.code = t
 	if(!src.code)
 		src.code = "beacon"

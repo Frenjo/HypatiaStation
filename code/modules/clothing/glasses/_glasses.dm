@@ -179,7 +179,7 @@
 	var/up = FALSE
 
 /obj/item/clothing/glasses/welding/attack_self(mob/user)
-	if(user.canmove && !user.stat && !user.restrained())
+	if(user.is_free_to_act())
 		if(up)
 			SET_ITEM_FLAGS(src, ITEM_FLAG_COVERS_EYES)
 			SET_INV_FLAGS(src, INV_FLAG_HIDE_EYES)

@@ -261,7 +261,7 @@ var/bomb_set
 	set name = "Make Deployable"
 	set src in oview(1)
 
-	if(!usr.canmove || usr.stat || usr.restrained())
+	if(!usr.is_free_to_act())
 		return
 	if(!ishuman(usr) || !usr.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
@@ -278,7 +278,7 @@ var/bomb_set
 
 /obj/machinery/nuclearbomb/Topic(href, href_list)
 	..()
-	if(!usr.canmove || usr.stat || usr.restrained())
+	if(!usr.is_free_to_act())
 		return
 	if(usr.contents.Find(src) || (in_range(src, usr) && isturf(src.loc)))
 		usr.set_machine(src)

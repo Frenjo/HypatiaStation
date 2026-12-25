@@ -109,22 +109,12 @@
 
 // attack with hand, move pulled object onto conveyor
 /obj/machinery/conveyor/attack_hand(mob/user)
-	if(!user.canmove || user.restrained() || !user.pulling)
+	var/mob/pulled_mob = user.pulling
+	if(!user.drag_pulled_towards(src))
 		return
-	if(user.pulling.anchored)
-		return
-	if(user.pulling.loc != user.loc && get_dist(user, user.pulling) > 1)
-		return
-	if(ismob(user.pulling))
-		var/mob/M = user.pulling
-		M.stop_pulling()
-		step(user.pulling, get_dir(user.pulling.loc, src))
-		user.stop_pulling()
-	else
-		step(user.pulling, get_dir(user.pulling.loc, src))
-		user.stop_pulling()
-	return
-
+	user.stop_pulling()
+	if(istype(pulled_mob))
+		pulled_mob.stop_pulling()
 
 // make the conveyor broken
 // also propagate inoperability to any connected conveyor with the same ID

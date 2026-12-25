@@ -14,7 +14,7 @@
 	..()
 
 /obj/item/clothing/head/soft/attack_self(mob/user)
-	if(user.canmove && !user.stat && !user.restrained())
+	if(user.is_free_to_act())
 		flipped = !flipped
 		if(flipped)
 			icon_state = "[item_color]soft_flipped"

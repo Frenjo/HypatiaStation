@@ -245,7 +245,7 @@
 		buckled_mob.forceMove(loc)
 
 /obj/structure/stool/bed/chair/janicart/buckle_mob(mob/M, mob/user)
-	if(M != user || !ismob(M) || !in_range(src, user) || user.restrained() || user.lying || user.stat || M.buckled || issilicon(user))
+	if(M != user || !ismob(M) || !in_range(src, user) || user.is_helpless() || M.buckled || issilicon(user))
 		return
 
 	unbuckle()

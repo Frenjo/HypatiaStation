@@ -11,7 +11,7 @@
 	var/hanging = 0
 
 /obj/item/clothing/mask/breath/attack_self(mob/user)
-	if(user.canmove && !user.stat && !user.restrained())
+	if(user.is_free_to_act())
 		if(!hanging)
 			hanging = !hanging
 			gas_transfer_coefficient = 1 //gas is now escaping to the turf and vice versa

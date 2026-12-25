@@ -129,6 +129,14 @@
 /mob/proc/restrained()
 	return FALSE
 
+// Returns TRUE if we're conscious, able to move and not restrained. Only the living can do anything.
+/mob/proc/is_free_to_act()
+	return FALSE
+
+// Returns TRUE if we're unconscious, lying down or restrained. Unlike is_free_to_act(), it doesn't matter if we're stuck in place, such as in a chair.
+/mob/proc/is_helpless()
+	return TRUE
+
 //This proc is called whenever someone clicks an inventory ui slot.
 /mob/proc/attack_ui(slot)
 	var/obj/item/W = get_active_hand()
@@ -582,6 +590,11 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		pulling.pulledby = null
 		pulling = null
 		hud_used?.pull_icon?.icon_state = "pull0"
+
+// Drags whatever we're pulling one step towards the provided place, and returns TRUE if we were able to.
+// We need to be able to move ourselves unless needs_to_move is FALSE.
+/mob/proc/drag_pulled_towards(atom/destination, needs_to_move = TRUE)
+	return FALSE
 
 /mob/proc/start_pulling(atom/movable/AM)
 	if(isnull(AM) || isnull(usr) || src == AM || !isturf(src.loc)) // If there's no person pulling OR the person is pulling themself OR the object being pulled is inside something: abort!

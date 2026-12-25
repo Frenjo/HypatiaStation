@@ -105,7 +105,7 @@ Nah
 
 //Allow you to drag-drop disposal pipes into it
 /obj/machinery/pipedispenser/disposal/MouseDrop_T(obj/structure/disposalconstruct/pipe, mob/user)
-	if(!user.canmove || user.stat || user.restrained())
+	if(!user.is_free_to_act())
 		return
 
 	if (!istype(pipe) || get_dist(user, src) > 1 || get_dist(src,pipe) > 1 )

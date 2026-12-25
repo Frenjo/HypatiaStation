@@ -734,7 +734,7 @@
 	set category = null
 	set name = "Toggle Jumpsuit Zipper"
 
-	if(!usr.canmove || usr.stat || usr.restrained())
+	if(!usr.is_free_to_act())
 		return FALSE
 
 	if(src.icon_state == "jane_sid_suit_down")
