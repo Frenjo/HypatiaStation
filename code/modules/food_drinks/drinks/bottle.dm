@@ -124,6 +124,7 @@
 	attack_verb = list("stabbed", "slashed", "attacked")
 	sharp = 1
 	edge = 0
+	hostile_use = TRUE
 	var/icon/broken_outline = icon('icons/obj/items/drinks.dmi', "broken")
 
 /obj/item/broken_bottle/attack(mob/living/carbon/M, mob/living/carbon/user)

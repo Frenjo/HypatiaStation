@@ -4,6 +4,7 @@
 	icon = 'icons/obj/weapons/gun.dmi'
 	icon_state = "detective"
 	item_state = "gun"
+	hostile_use = TRUE
 
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT

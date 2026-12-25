@@ -36,6 +36,7 @@
 	item_state = "classic_baton"
 	slot_flags = SLOT_BELT
 	force = 10
+	hostile_use = TRUE
 
 /obj/item/melee/classic_baton/attack(mob/living/M, mob/living/user)
 	if(user.fumbles())
@@ -94,6 +95,7 @@
 	slot_flags = SLOT_BELT
 	w_class = WEIGHT_CLASS_SMALL
 	force = 3
+	hostile_use = TRUE
 
 /obj/item/melee/telebaton/initialise()
 	. = ..()

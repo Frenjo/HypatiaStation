@@ -6,6 +6,7 @@
 /obj/item/robot_module/stun
 	name = "electrified arm"
 	icon_state = "elecarm"
+	hostile_use = TRUE
 
 /obj/item/robot_module/stun/attack(mob/living/M, mob/living/silicon/robot/user)
 	M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been attacked with \the [src] by \the [user] ([user.ckey])</font>"

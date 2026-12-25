@@ -4,6 +4,7 @@
 	icon = 'icons/obj/weapons/gun.dmi'
 	icon_state = "pneumatic"
 	item_state = "pneumatic"
+	hostile_use = TRUE
 
 	w_class = WEIGHT_CLASS_HUGE
 	obj_flags = OBJ_FLAG_CONDUCT

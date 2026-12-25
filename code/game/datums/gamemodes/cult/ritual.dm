@@ -42,6 +42,7 @@ var/engwords = list(
 		"karazet" = "karazet",
 		"geeri" = "geeri"
 	)
+	hostile_use = TRUE
 
 // Returns the page that describes every rune, which is the same for every tome.
 /obj/item/tome/proc/get_scriptures()

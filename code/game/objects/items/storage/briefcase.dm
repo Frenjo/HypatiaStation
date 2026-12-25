@@ -10,6 +10,7 @@
 	throw_range = 4
 	w_class = WEIGHT_CLASS_BULKY
 	storage_type = /datum/storage/briefcase
+	hostile_use = TRUE
 
 /obj/item/briefcase/attack(mob/living/M, mob/living/user)
 	//..()

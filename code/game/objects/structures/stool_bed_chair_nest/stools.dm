@@ -59,6 +59,7 @@
 	force = 10
 	throwforce = 10
 	w_class = WEIGHT_CLASS_HUGE
+	hostile_use = TRUE
 	var/obj/structure/stool/origin = null
 
 /obj/item/stool/attack_self(mob/user)

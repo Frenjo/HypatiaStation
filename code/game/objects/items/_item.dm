@@ -29,6 +29,7 @@
 	var/burn_point = null
 	var/burning = null
 	var/hitsound = null
+	var/hostile_use = FALSE // Whether using this on somebody is always an attack, so nothing happens on help or grab intent.
 	var/w_class = WEIGHT_CLASS_NORMAL
 //	causeerrorheresoifixthis
 	var/obj/item/master = null
@@ -360,6 +361,9 @@
 	return FALSE
 
 /obj/item/proc/eyestab(mob/living/carbon/M, mob/living/carbon/user)
+	if(!user.has_hostile_intent())
+		return FALSE
+
 	var/mob/living/carbon/human/H = M
 	if(istype(H) && H.are_eyes_covered())
 		// you can't stab someone in the eyes wearing a mask!

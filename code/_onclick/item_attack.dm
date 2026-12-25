@@ -41,12 +41,15 @@
  */
 /obj/item/proc/handle_attack(atom/thing, mob/source)
 	// I think the general order of checks in this proc will be something like...
-	// attack_tool() -> attack_by() -> whack someone with it.
+	// attack_tool() -> attack_by() -> whack someone with it, or just use it on them.
 	. = thing.attack_tool(src, source) // First, checks for tool attacks.
 	if(!.)
 		. = thing.attack_by(src, source) // Secondly, checks for any other item interactions.
-	if(!. && (source.a_intent == INTENT_DISARM || source.a_intent == INTENT_HARM))
-		. = thing.attack_weapon(src, source) // Thirdly, checks for actual weapon attacks.
+	if(!.)
+		if(source.has_hostile_intent())
+			. = thing.attack_weapon(src, source) // Thirdly, checks for actual weapon attacks.
+		else if(isliving(thing) && !hostile_use)
+			. = attack(thing, source) // Things like food and medicine can still be used on people, but this won't hit them.
 
 	thing.after_attack(src, source, .) // Runs post-attack behaviour.
 
@@ -59,7 +62,11 @@
  * That way, things like explosives, hand labelers and scanners can still be used on it.
  */
 /obj/item/proc/would_hit(mob/user)
-	return !HAS_ITEM_FLAGS(src, ITEM_FLAG_NO_BLUDGEON) && (user.a_intent == INTENT_DISARM || user.a_intent == INTENT_HARM)
+	return !HAS_ITEM_FLAGS(src, ITEM_FLAG_NO_BLUDGEON) && user.has_hostile_intent()
+
+// Returns TRUE if using an item on something should hit it.
+/mob/proc/has_hostile_intent()
+	return a_intent == INTENT_DISARM || a_intent == INTENT_HARM
 
 /*
  * attack_tool()
@@ -141,9 +148,18 @@
 /obj/item/proc/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	return
 
+/*
+ * attack()
+ *
+ * Called when we're used on a mob, whichever intent the user is on unless we've got hostile_use set.
+ * Overridden on subtypes which do something else to people, like food and medicine.
+ * This is an ordinary hit, so it only happens on disarm or harm intent.
+ */
 /obj/item/proc/attack(mob/living/M, mob/living/user, def_zone)
 	if(!istype(M)) // not sure if this is the right thing...
 		return
+	if(!user.has_hostile_intent())
+		return FALSE
 
 	if(hitsound)
 		playsound(loc, hitsound, 50, 1, -1)

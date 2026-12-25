@@ -11,6 +11,7 @@
 	throwforce = 7
 	origin_tech = alist(/decl/tech/combat = 2)
 	attack_verb = list("beaten")
+	hostile_use = TRUE
 	var/stamina_damage = 60
 	var/knockdown_time = 5 SECONDS // How long it knocks somebody over for, which happens shortly after they're hit.
 	var/status = 0

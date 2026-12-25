@@ -21,6 +21,7 @@
 	throw_speed = 7
 	throw_range = 15
 	matter_amounts = alist(/decl/material/plastic = 10)
+	hostile_use = TRUE
 
 	pressure_resistance = 2
 
