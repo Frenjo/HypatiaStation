@@ -65,6 +65,9 @@ max volume of plasma storeable by the field = the total volume of a number of ti
 
 	req_access = list(ACCESS_ENGINE)
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/rust_core
+
 	var/obj/effect/rust_em_field/owned_field
 	var/field_strength = 1//0.01
 	var/field_frequency = 1
@@ -126,7 +129,7 @@ max volume of plasma storeable by the field = the total volume of a number of ti
 				state = RUST_STATE_ZERO
 				anchored = FALSE
 			if(RUST_STATE_TWO)
-				to_chat(user, SPAN_WARNING("\The [src] needs to be unwelded from the floor."))
+				FEEDBACK_UNWELD_FIRST(user)
 		return TRUE
 
 	if(iswelder(tool))
@@ -172,6 +175,15 @@ max volume of plasma storeable by the field = the total volume of a number of ti
 							disconnect_from_network()
 		return TRUE
 
+	return ..()
+
+/obj/machinery/power/rust_core/can_dismantle(mob/user)
+	if(isnotnull(owned_field))
+		FEEDBACK_TURN_OFF_FIRST(user)
+		return FALSE
+	if(state == RUST_STATE_TWO)
+		FEEDBACK_UNWELD_FIRST(user)
+		return FALSE
 	return ..()
 
 /obj/machinery/power/rust_core/attack_by(obj/item/I, mob/user)

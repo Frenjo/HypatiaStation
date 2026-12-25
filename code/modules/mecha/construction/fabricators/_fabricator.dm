@@ -54,16 +54,6 @@
 	part_sets.Cut()
 	return ..()
 
-/obj/machinery/robotics_fabricator/add_parts()
-	component_parts = list(
-		new /obj/item/stock_part/matter_bin(src),
-		new /obj/item/stock_part/matter_bin(src),
-		new /obj/item/stock_part/manipulator(src),
-		new /obj/item/stock_part/micro_laser(src),
-		new /obj/item/stock_part/console_screen(src)
-	)
-	return TRUE
-
 /obj/machinery/robotics_fabricator/refresh_parts()
 	var/total_rating = 0
 	for(var/obj/item/stock_part/matter_bin/bin in component_parts)

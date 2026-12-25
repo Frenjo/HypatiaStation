@@ -177,7 +177,7 @@
 	updateDialog()
 
 /obj/machinery/computer/rust_fuel_control/proc/check_injector_status(var/obj/machinery/power/rust_fuel_injector/I)
-	if(!I)
+	if(GC_DESTROYED(I))
 		return FALSE
 
 	if(I.stat & (BROKEN|NOPOWER) || !I.remote_access_enabled || !I.id_tag)

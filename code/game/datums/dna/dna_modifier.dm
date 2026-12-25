@@ -42,6 +42,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/clonescanner
+
 	power_usage = alist(
 		USE_POWER_IDLE = 50,
 		USE_POWER_ACTIVE = 300
@@ -50,19 +53,23 @@
 	var/locked = 0
 	var/mob/living/carbon/occupant = null
 	var/obj/item/reagent_holder/glass/beaker = null
-	var/opened = 0
 
-/obj/machinery/dna_scannernew/add_parts()
-	component_parts = list(
-		new /obj/item/circuitboard/clonescanner(src),
-		new /obj/item/stock_part/scanning_module(src),
-		new /obj/item/stock_part/manipulator(src),
-		new /obj/item/stock_part/micro_laser(src),
-		new /obj/item/stock_part/console_screen(src),
-		new /obj/item/stack/cable_coil(src),
-		new /obj/item/stack/cable_coil(src)
-	)
-	return TRUE
+/obj/machinery/dna_scannernew/Destroy()
+	for(var/obj/machinery/computer/scan_consolenew/console in orange(1, src))
+		if(console.connected == src)
+			console.connected = null
+	for(var/obj/machinery/computer/cloning/console in orange(1, src))
+		if(console.scanner == src)
+			console.scanner = null
+	occupant = null
+	beaker = null
+	return ..()
+
+/obj/machinery/dna_scannernew/can_dismantle(mob/user)
+	if(isnotnull(occupant))
+		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		return FALSE
+	return ..()
 
 /obj/machinery/dna_scannernew/allow_drop()
 	return FALSE
@@ -179,31 +186,16 @@
 
 /obj/machinery/dna_scannernew/ex_act(severity)
 	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			for_no_type_check(var/atom/movable/mover, src)
-				mover.forceMove(loc)
-				ex_act(severity)
-				//Foreach goto(35)
-			qdel(src)
-			return
 		if(EX_ACT_HEAVY)
 			if(prob(50))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-					//Foreach goto(108)
-				qdel(src)
 				return
 		if(EX_ACT_LIGHT)
-			if(prob(25))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-					//Foreach goto(181)
-				qdel(src)
+			if(prob(75))
 				return
-		else
-	return
+	eject_occupant()
+	occupant?.forceMove(loc) // They could be locked in.
+	beaker?.forceMove(loc)
+	qdel(src)
 
 
 /obj/machinery/dna_scannernew/blob_act()
@@ -291,15 +283,15 @@
 	..()
 	for(var/i = 0; i < 3; i++)
 		buffers[i + 1]=new /datum/dna2/record
-	spawn(5)
-		for(dir in list(NORTH, EAST, SOUTH, WEST))
-			connected = locate(/obj/machinery/dna_scannernew, get_step(src, dir))
-			if(isnotnull(connected))
-				break
-		spawn(250)
-			src.injector_ready = 1
-		return
-	return
+	spawn(255)
+		injector_ready = 1
+
+// Connects to the first DNA modifier that's next to this, if there is one.
+/obj/machinery/computer/scan_consolenew/proc/find_scanner()
+	for(var/direction in list(NORTH, EAST, SOUTH, WEST))
+		connected = locate(/obj/machinery/dna_scannernew, get_step(src, direction))
+		if(isnotnull(connected))
+			return
 
 /obj/machinery/computer/scan_consolenew/proc/all_dna_blocks(list/buffer)
 	. = list()
@@ -348,6 +340,12 @@
   * @return nothing
   */
 /obj/machinery/computer/scan_consolenew/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
+	if(isnull(connected)) // It could have been built or rebuilt since the last time.
+		find_scanner()
+	if(isnull(connected))
+		to_chat(user, SPAN_WARNING("\The [src] isn't connected to a DNA modifier."))
+		ui?.close()
+		return
 	if(user == connected.occupant || user.stat)
 		return
 

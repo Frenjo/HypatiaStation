@@ -12,7 +12,6 @@
 	var/obj/item/circuitboard/circuit = null
 	var/list/components = null
 	var/list/req_components = null
-	var/list/req_component_names = null
 	var/state = 1
 
 /obj/machinery/constructable_frame/proc/update_desc()
@@ -20,9 +19,10 @@
 	if(req_components)
 		D = "Requires "
 		var/first = 1
-		for(var/I in req_components)
-			if(req_components[I] > 0)
-				D += "[first?"":", "][num2text(req_components[I])] [req_component_names[I]]"
+		for(var/component_path in req_components)
+			var/obj/item/part_type = component_path
+			if(req_components[component_path] > 0)
+				D += "[first?"":", "][num2text(req_components[component_path])] [initial(part_type.name)]"
 				first = 0
 		if(first) // nothing needs to be added, then
 			D += "nothing"
@@ -107,13 +107,6 @@
 	state = 3
 	components = list()
 	req_components = circuit.req_components.Copy()
-	for(var/A in circuit.req_components)
-		req_components[A] = circuit.req_components[A]
-	req_component_names = circuit.req_components.Copy()
-	for(var/A in req_components)
-		var/cp = A
-		var/obj/ct = new cp() // have to quickly instantiate it get name
-		req_component_names[A] = ct.name
 	if(circuit.frame_desc)
 		desc = circuit.frame_desc
 	else
@@ -165,14 +158,6 @@
 		qdel(part)
 	new_machine.component_parts = list()
 	for_no_type_check(var/atom/movable/mover, src)
-		if(circuit.contain_parts) // things like disposal don't want their parts in them
-			mover.forceMove(new_machine)
-		else
-			mover.forceMove(null)
+		mover.forceMove(circuit.contain_parts ? new_machine : null) // things like disposal don't want their parts in them
 		new_machine.component_parts.Add(mover)
-	if(circuit.contain_parts)
-		circuit.forceMove(new_machine)
-	else
-		circuit.forceMove(null)
-	new_machine.refresh_parts()
-	qdel(src)
+	qdel(src) // The machine calls refresh_parts() by itself once it's initialised.

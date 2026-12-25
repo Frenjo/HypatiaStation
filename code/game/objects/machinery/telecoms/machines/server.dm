@@ -25,7 +25,7 @@
 	machinetype = 4
 	//heatgen = 50
 	operating_temperature = 50 + T0C
-	circuitboard = /obj/item/circuitboard/telecoms/server
+	board_path = /obj/item/circuitboard/telecoms/server
 
 	var/list/log_entries = list()
 	var/list/stored_names = list()
@@ -49,6 +49,10 @@
 	Compiler = new /datum/TCS_Compiler()
 	Compiler.Holder = src
 	server_radio = new /obj/item/radio/headset(src)
+
+/obj/machinery/telecoms/server/Destroy()
+	QDEL_NULL(server_radio)
+	return ..()
 
 /obj/machinery/telecoms/server/receive_information(datum/signal/signal, obj/machinery/telecoms/machine_from)
 	if(signal.data["message"])

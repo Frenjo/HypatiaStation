@@ -13,6 +13,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/shield_gen
+
 	power_usage = alist(
 		USE_POWER_IDLE = 20,
 		USE_POWER_ACTIVE = 100
@@ -44,6 +47,13 @@
 /obj/machinery/shield_gen/Destroy()
 	QDEL_LIST(field)
 	field = null
+	owned_capacitor = null
+	return ..()
+
+/obj/machinery/shield_gen/can_dismantle(mob/user)
+	if(active)
+		FEEDBACK_TURN_OFF_FIRST(user)
+		return FALSE
 	return ..()
 
 /obj/machinery/shield_gen/attack_emag(obj/item/card/emag/emag, mob/user, uses)

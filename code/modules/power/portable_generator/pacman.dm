@@ -1,11 +1,13 @@
 /obj/machinery/power/port_gen/pacman
 	name = "\improper P.A.C.M.A.N.-type portable generator"
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/pacman
+
 	var/sheets = 0
 	var/max_sheets = 100
 	var/sheet_left = 0 // How much is left of the sheet
 
-	var/board_path = /obj/item/circuitboard/pacman
 	var/decl/material/fuel_material = /decl/material/plasma
 	var/time_per_sheet = 40
 	var/heat = 0
@@ -20,17 +22,6 @@
 /obj/machinery/power/port_gen/pacman/Destroy()
 	drop_fuel()
 	return ..()
-
-/obj/machinery/power/port_gen/pacman/add_parts()
-	component_parts = list(
-		new /obj/item/stock_part/matter_bin(src),
-		new /obj/item/stock_part/micro_laser(src),
-		new /obj/item/stack/cable_coil(src),
-		new /obj/item/stack/cable_coil(src),
-		new /obj/item/stock_part/capacitor(src),
-		new board_path(src)
-	)
-	return TRUE
 
 /obj/machinery/power/port_gen/pacman/refresh_parts()
 	var/temp_rating = 0
@@ -112,10 +103,7 @@
 	return TRUE
 
 /obj/machinery/power/port_gen/pacman/attack_tool(obj/item/tool, mob/user)
-	if(active)
-		return ..()
-
-	if(iswrench(tool))
+	if(!active && iswrench(tool))
 		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(wrench.do_job(
 			tool, user, src,
@@ -130,23 +118,12 @@
 				disconnect_from_network()
 		return TRUE
 
-	if(isscrewdriver(tool))
-		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		if(screwdriver.do_job(
-			tool, user, src,
-			message = SPAN_NOTICE("You [panel_open ? "close" : "open"] \the [src]'s access panel."),
-			others_message = SPAN_NOTICE("[user] [panel_open ? "close" : "open"]s \the [src]'s access panel."),
-			heard_message = SPAN_INFO("You hear someone using a screwdriver.")
-		))
-			panel_open = !panel_open
-		return TRUE
+	return ..()
 
-	if(iscrowbar(tool) && panel_open)
-		var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		if(crowbar.do_job(tool, user, src))
-			dismantle()
-		return TRUE
-
+/obj/machinery/power/port_gen/pacman/can_dismantle(mob/user)
+	if(active)
+		FEEDBACK_TURN_OFF_FIRST(user)
+		return FALSE
 	return ..()
 
 /obj/machinery/power/port_gen/pacman/dismantle()

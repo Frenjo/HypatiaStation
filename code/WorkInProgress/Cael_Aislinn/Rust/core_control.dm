@@ -36,7 +36,7 @@
 		dat += "<i>The console is dark and nonresponsive.</i>"
 	else
 		dat += "<B>Reactor Core Primary Monitor</B><BR>"
-		if(cur_viewed_device && cur_viewed_device.stat & (BROKEN|NOPOWER))
+		if(GC_DESTROYED(cur_viewed_device) || cur_viewed_device.stat & (BROKEN|NOPOWER))
 			cur_viewed_device = null
 		if(cur_viewed_device && !cur_viewed_device.remote_access_enabled)
 			cur_viewed_device = null
@@ -122,7 +122,7 @@
 	updateDialog()
 
 /obj/machinery/computer/rust_core_control/proc/check_core_status(var/obj/machinery/power/rust_core/C)
-	if(!C)
+	if(GC_DESTROYED(C))
 		return FALSE
 
 	if(C.stat & (BROKEN|NOPOWER) || !C.remote_access_enabled || !C.id_tag)

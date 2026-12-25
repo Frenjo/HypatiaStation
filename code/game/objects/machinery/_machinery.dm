@@ -112,6 +112,11 @@
 	var/emagged = 0
 
 	var/list/obj/item/component_parts = null //list of all the parts used to build it, if made from certain kinds of frames.
+	var/board_path = null // The circuit board that this is built from, which also decides which parts it starts with.
+	var/list/starting_parts = null // An associative list of part types to amounts, only needed if it starts with different parts to the ones on its board.
+
+	// The component with the steps for taking this apart, used by MACHINERY_FLAG_CAN_DISMANTLE. Subtypes of it can have extra steps.
+	var/dismantling_type = /datum/component/construction/dismantling
 
 /obj/machinery/New()
 	SHOULD_CALL_PARENT(TRUE)
@@ -323,17 +328,18 @@
 	return FALSE
 
 /obj/machinery/attack_tool(obj/item/tool, mob/user)
-	if(HAS_MACHINERY_FLAGS(src, MACHINERY_FLAG_HAS_PANEL) && isscrewdriver(tool))
+	var/datum/component/construction/dismantling/dismantling = null
+	if(panel_open && HAS_MACHINERY_FLAGS(src, MACHINERY_FLAG_CAN_DISMANTLE))
+		// Most machines are never taken apart, so this is only added when it's needed.
+		dismantling = get_component(dismantling_type) || add_component(dismantling_type)
+		if(dismantling.is_right_key(tool))
+			dismantling.check_step(tool, user)
+			return TRUE
+
+	if(HAS_MACHINERY_FLAGS(src, MACHINERY_FLAG_HAS_PANEL) && isscrewdriver(tool) && !dismantling?.has_started())
 		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(screwdriver.do_job(tool, user, src, volume = 100))
 			toggle_panel(user)
-		return TRUE
-
-	if(HAS_MACHINERY_FLAGS(src, MACHINERY_FLAG_CAN_DISMANTLE) && panel_open && iscrowbar(tool))
-		if(can_dismantle(user))
-			var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-			if(crowbar.do_job(tool, user, src))
-				dismantle()
 		return TRUE
 
 	return ..()
@@ -369,17 +375,23 @@
 /*
  * dismantle()
  *
- * Turns the machine into a machine frame, dropping its component parts and any stored materials.
+ * Turns the machine into a machine frame, dropping its component parts, any stored materials and everything else inside.
  */
 /obj/machinery/proc/dismantle()
-	var/obj/machinery/constructable_frame/machine_frame/frame = new /obj/machinery/constructable_frame/machine_frame(loc)
-	frame.state = 2
-	frame.icon_state = "box_1"
+	create_frame()
 	for_no_type_check(var/obj/item/part, component_parts)
 		part.forceMove(loc)
+	for_no_type_check(var/atom/movable/mover, src) // Anything that's left isn't one of its parts.
+		mover.forceMove(loc)
 	GET_COMPONENT(container, /datum/component/material_container)
 	container?.eject_all_sheets()
 	qdel(src)
+
+// Creates the machine frame which is left behind by dismantle(), still with its cables.
+/obj/machinery/proc/create_frame()
+	var/obj/machinery/constructable_frame/machine_frame/frame = new /obj/machinery/constructable_frame/machine_frame(loc)
+	frame.state = 2
+	frame.icon_state = "box_1"
 
 // Returns how much power this constantly uses in its current state.
 /obj/machinery/proc/get_power_usage()
@@ -410,8 +422,25 @@
 	power_channel = new_power_channel
 	current_area?.power_use_change(usage, power_channel)
 
+/*
+ * add_parts()
+ *
+ * Gives the machine its circuit board and starting parts, if it has a board.
+ * Machines which are built from a frame have these replaced with the parts that were used.
+ */
 /obj/machinery/proc/add_parts()
-	return FALSE
+	if(isnull(board_path))
+		return FALSE
+
+	var/obj/item/circuitboard/board = new board_path(src)
+	component_parts = list(board)
+	for(var/part_type, amount in (starting_parts || board.req_components))
+		if(ispath(part_type, /obj/item/stack))
+			component_parts.Add(new part_type(src, amount))
+			continue
+		for(var/i in 1 to amount)
+			component_parts.Add(new part_type(src))
+	return TRUE
 
 /obj/machinery/proc/refresh_parts() //Placeholder proc for machines that are built using frames.
 	return FALSE

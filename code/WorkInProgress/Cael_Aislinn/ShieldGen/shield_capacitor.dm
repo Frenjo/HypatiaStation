@@ -10,6 +10,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/shield_cap
+
 	power_usage = alist(
 		USE_POWER_IDLE = 10,
 		USE_POWER_ACTIVE = 100
@@ -31,6 +34,13 @@
 		if(get_dir(src, possible_gen) == dir)
 			possible_gen.owned_capacitor = src
 			break
+
+/obj/machinery/shield_capacitor/Destroy()
+	for(var/obj/machinery/shield_gen/gen in range(1, src))
+		if(gen.owned_capacitor == src)
+			gen.owned_capacitor = null
+	owned_gen = null
+	return ..()
 
 /obj/machinery/shield_capacitor/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	if(prob(75))

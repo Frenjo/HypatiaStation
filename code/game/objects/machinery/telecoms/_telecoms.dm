@@ -33,7 +33,6 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/telecoms/telecoms_list)
 	var/delay = 10 // how many process() ticks to delay per heat
 	var/heating_power = 40000
 	var/long_range_link = FALSE // Can you link it across Z levels or on the otherside of the map? (Relay & Hub)
-	var/circuitboard = null // string pointing to a circuitboard type
 	var/hide = FALSE			// Is it a hidden machine?
 	var/listening_level = 0	// 0 = auto set in New() - this is the z level that the machine is listening to.
 

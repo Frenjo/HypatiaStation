@@ -8,6 +8,7 @@
 	anchored = TRUE
 
 	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/autolathe
 
 	power_usage = alist(
 		USE_POWER_IDLE = 10,
@@ -40,17 +41,6 @@
 	QDEL_NULL(wires)
 	return ..()
 
-/obj/machinery/autolathe/add_parts()
-	component_parts = list(
-		new /obj/item/circuitboard/autolathe(src),
-		new /obj/item/stock_part/matter_bin(src),
-		new /obj/item/stock_part/matter_bin(src),
-		new /obj/item/stock_part/matter_bin(src),
-		new /obj/item/stock_part/manipulator(src),
-		new /obj/item/stock_part/console_screen(src)
-	)
-	return TRUE
-
 /obj/machinery/autolathe/refresh_parts()
 	var/total_rating = 0
 	for(var/obj/item/stock_part/matter_bin/bin in component_parts)
@@ -71,10 +61,11 @@
 		return FALSE
 
 /obj/machinery/autolathe/attack_tool(obj/item/tool, mob/user)
-	if(stat)
-		return TRUE
 	if(isnotnull(being_built) && (isscrewdriver(tool) || iscrowbar(tool)))
 		to_chat(user, SPAN_WARNING("\The [src] is busy. Please wait for completion of the previous operation."))
+		return TRUE
+	if(stat) // It can still be opened and dismantled without any power, but nothing else.
+		..()
 		return TRUE
 	if(panel_open && (iswirecutter(tool) || ismultitool(tool)))
 		attack_hand(user)

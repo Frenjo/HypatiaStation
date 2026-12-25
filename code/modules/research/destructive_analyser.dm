@@ -11,17 +11,10 @@ Note: Must be placed within 3 tiles of the R&D Console
 	name = "destructive analyser"
 	icon_state = "d_analyser"
 
+	board_path = /obj/item/circuitboard/destructive_analyser
+
 	var/obj/item/loaded_item = null
 	var/decon_mod = 1
-
-/obj/machinery/r_n_d/destructive_analyser/add_parts()
-	component_parts = list(
-		new /obj/item/circuitboard/destructive_analyser(src),
-		new /obj/item/stock_part/scanning_module(src),
-		new /obj/item/stock_part/manipulator(src),
-		new /obj/item/stock_part/micro_laser(src)
-	)
-	return TRUE
 
 /obj/machinery/r_n_d/destructive_analyser/refresh_parts()
 	var/total_rating = 0

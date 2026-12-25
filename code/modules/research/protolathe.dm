@@ -12,6 +12,8 @@ Note: Must be placed west/left of and R&D console to function.
 	icon_state = "protolathe"
 	atom_flags = ATOM_FLAG_OPEN_CONTAINER
 
+	board_path = /obj/item/circuitboard/protolathe
+
 	build_type = DESIGN_TYPE_PROTOLATHE
 	build_animation = "protolathe_n"
 
@@ -22,18 +24,6 @@ Note: Must be placed west/left of and R&D console to function.
 		/decl/material/plasma, /decl/material/bananium, /decl/material/adamantine
 	), FALSE)
 	. = ..()
-
-/obj/machinery/r_n_d/protolathe/add_parts()
-	component_parts = list(
-		new /obj/item/circuitboard/protolathe(src),
-		new /obj/item/stock_part/matter_bin(src),
-		new /obj/item/stock_part/matter_bin(src),
-		new /obj/item/stock_part/manipulator(src),
-		new /obj/item/stock_part/manipulator(src),
-		new /obj/item/reagent_holder/glass/beaker(src),
-		new /obj/item/reagent_holder/glass/beaker(src)
-	)
-	return TRUE
 
 /obj/machinery/r_n_d/protolathe/refresh_parts()
 	var/total_rating = 0

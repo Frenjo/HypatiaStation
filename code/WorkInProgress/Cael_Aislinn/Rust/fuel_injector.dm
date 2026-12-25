@@ -15,6 +15,9 @@
 
 	req_access = list(ACCESS_ENGINE)
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/rust_injector
+
 	var/state = 0
 	var/locked = 0
 
@@ -78,7 +81,7 @@
 				playsound(src, 'sound/items/Ratchet.ogg', 75, 1)
 				anchored = FALSE
 			if(2)
-				to_chat(user, SPAN_WARNING("\The [src] needs to be unwelded from the floor."))
+				FEEDBACK_UNWELD_FIRST(user)
 		return TRUE
 
 	if(iswelder(tool))
@@ -123,6 +126,15 @@
 							disconnect_from_network()
 		return TRUE
 
+	return ..()
+
+/obj/machinery/power/rust_fuel_injector/can_dismantle(mob/user)
+	if(injecting)
+		FEEDBACK_TURN_OFF_FIRST(user)
+		return FALSE
+	if(state == 2)
+		FEEDBACK_UNWELD_FIRST(user)
+		return FALSE
 	return ..()
 
 /obj/machinery/power/rust_fuel_injector/attack_by(obj/item/I, mob/user)

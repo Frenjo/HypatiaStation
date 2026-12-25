@@ -21,7 +21,7 @@
 	machinetype = 2
 	//heatgen = 20
 	operating_temperature = 20 + T0C
-	circuitboard = /obj/item/circuitboard/telecoms/bus
+	board_path = /obj/item/circuitboard/telecoms/bus
 	netspeed = 40
 
 	var/change_frequency = 0

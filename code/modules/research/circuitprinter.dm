@@ -9,6 +9,8 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 	icon_state = "circuit_imprinter"
 	atom_flags = ATOM_FLAG_OPEN_CONTAINER
 
+	board_path = /obj/item/circuitboard/circuit_imprinter
+
 	build_type = DESIGN_TYPE_IMPRINTER
 	build_animation = "circuit_imprinter_ani"
 
@@ -18,16 +20,6 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 		/decl/material/diamond, /decl/material/uranium, /decl/material/plasma
 	), FALSE)
 	. = ..()
-
-/obj/machinery/r_n_d/circuit_imprinter/add_parts()
-	component_parts = list(
-		new /obj/item/circuitboard/circuit_imprinter(src),
-		new /obj/item/stock_part/matter_bin(src),
-		new /obj/item/stock_part/manipulator(src),
-		new /obj/item/reagent_holder/glass/beaker(src),
-		new /obj/item/reagent_holder/glass/beaker(src)
-	)
-	return TRUE
 
 /obj/machinery/r_n_d/circuit_imprinter/refresh_parts()
 	var/total_rating = 0

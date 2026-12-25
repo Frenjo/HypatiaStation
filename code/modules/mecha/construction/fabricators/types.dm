@@ -6,6 +6,8 @@
 	desc = "A machine that fabricates robot parts, internal components, upgrade modules, mechanical organs and power cells."
 	icon = 'icons/obj/machines/fabricators/robotic.dmi'
 
+	board_path = /obj/item/circuitboard/robofab
+
 	accepted_materials = list(
 		/decl/material/iron, /decl/material/steel, /decl/material/plastic,
 		/decl/material/glass, /decl/material/silver, /decl/material/gold,
@@ -23,10 +25,6 @@
 		"Other" = list("Power Cells")
 	)
 
-/obj/machinery/robotics_fabricator/robotic/add_parts()
-	. = ..()
-	component_parts.Add(new /obj/item/circuitboard/robofab(src))
-
 ////////////////////////////
 ///// Mecha Fabricator /////
 ////////////////////////////
@@ -34,6 +32,8 @@
 	name = "exosuit fabricator"
 	desc = "A machine that fabricates exosuit parts, equipment and power cells."
 	icon = 'icons/obj/machines/fabricators/mecha.dmi'
+
+	board_path = /obj/item/circuitboard/mechfab
 
 	// Durasteel, imperium, verdantium and morphium are considered "hidden materials" meaning they won't display unless present.
 	accepted_materials = list(
@@ -69,7 +69,3 @@
 		),
 		"Other" = list("Power Cells")
 	)
-
-/obj/machinery/robotics_fabricator/mecha/add_parts()
-	. = ..()
-	component_parts.Add(new /obj/item/circuitboard/mechfab(src))

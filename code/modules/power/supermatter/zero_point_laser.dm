@@ -143,7 +143,7 @@
 					anchored = FALSE
 					state = 0
 			if(2)
-				to_chat(user, SPAN_WARNING("\The [src] needs to be unwelded from the floor."))
+				FEEDBACK_UNWELD_FIRST(user)
 		return TRUE
 
 	if(iswelder(tool))

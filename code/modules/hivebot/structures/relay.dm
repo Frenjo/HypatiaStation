@@ -164,7 +164,7 @@
 /obj/machinery/telecoms/relay/hivebot
 	name = "hivebot relay"
 	id = "Unknown Relay"
-	circuitboard = null
+	board_path = null
 	power_state = USE_POWER_OFF
 	autolinkers = list("m_relay") // The same as the one in the mining outpost.
 

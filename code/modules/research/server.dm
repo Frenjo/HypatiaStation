@@ -5,6 +5,8 @@
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "server"
 
+	board_path = /obj/item/circuitboard/rdserver
+
 	power_usage = alist(
 		USE_POWER_IDLE = RDSERVER_POWER_USAGE
 	)
@@ -47,15 +49,6 @@
 /obj/machinery/r_n_d/server/Destroy()
 	griefProtection()
 	return ..()
-
-/obj/machinery/r_n_d/server/add_parts()
-	component_parts = list(
-		new /obj/item/circuitboard/rdserver(src),
-		new /obj/item/stock_part/scanning_module(src),
-		new /obj/item/stack/cable_coil(src),
-		new /obj/item/stack/cable_coil(src)
-	)
-	return TRUE
 
 /obj/machinery/r_n_d/server/refresh_parts()
 	var/total_rating = 0

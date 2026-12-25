@@ -19,7 +19,7 @@
 	machinetype = 1
 	//heatgen = 0
 	operating_temperature = null
-	circuitboard = /obj/item/circuitboard/telecoms/receiver
+	board_path = /obj/item/circuitboard/telecoms/receiver
 
 /obj/machinery/telecoms/receiver/receive_signal(datum/signal/signal)
 	if(!..())

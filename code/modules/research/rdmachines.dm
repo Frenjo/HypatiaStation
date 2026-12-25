@@ -73,13 +73,14 @@
 
 // This runs first for every item, so it blocks all item interactions while unusable.
 /obj/machinery/r_n_d/attack_tool(obj/item/tool, mob/user)
-	if(stat)
-		return TRUE
 	if(disabled)
 		to_chat(user, "\The [src] appears to not be working!")
 		return TRUE
 	if(busy || (isnotnull(currently_building) && (isscrewdriver(tool) || iscrowbar(tool))))
 		to_chat(user, SPAN_WARNING("\The [src] is busy. Please wait for completion of previous operation."))
+		return TRUE
+	if(stat) // It can still be opened and dismantled without any power, but nothing else.
+		..()
 		return TRUE
 
 	if(shocked)

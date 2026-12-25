@@ -6,6 +6,8 @@
 	icon_state = "cellrack"
 
 	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/cell_rack
+	starting_parts = list(/obj/item/cell/high = 3)
 
 	charge = 0 // You dont really want to make a potato ESU which is already overloaded.
 	output_attempt = 0
@@ -16,15 +18,6 @@
 
 	var/cells_amount = 0
 	var/capacitors_amount = 0
-
-/obj/machinery/power/smes/cell_rack/add_parts()
-	component_parts = list(
-		new /obj/item/circuitboard/cell_rack(src),
-		new /obj/item/cell/high(src),
-		new /obj/item/cell/high(src),
-		new /obj/item/cell/high(src)
-	)
-	return TRUE
 
 /obj/machinery/power/smes/cell_rack/refresh_parts()
 	capacitors_amount = 0
@@ -95,16 +88,9 @@
 	desc = "A rack of power cells connected by a mess of wires posing as a cell rack energy storage (CRES) unit."
 	icon_state = "makeshift"
 
-	var/overcharge_percent = 0
+	board_path = /obj/item/circuitboard/cell_rack/makeshift
 
-/obj/machinery/power/smes/cell_rack/makeshift/add_parts()
-	component_parts = list(
-		new /obj/item/circuitboard/cell_rack/makeshift(src),
-		new /obj/item/cell/high(src),
-		new /obj/item/cell/high(src),
-		new /obj/item/cell/high(src)
-	)
-	return TRUE
+	var/overcharge_percent = 0
 
 /obj/machinery/power/smes/cell_rack/makeshift/update_icon()
 	. = ..()

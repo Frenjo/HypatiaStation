@@ -25,7 +25,7 @@
 	//heatgen = 0
 	operating_temperature = null
 	delay = 7
-	circuitboard = /obj/item/circuitboard/telecoms/broadcaster
+	board_path = /obj/item/circuitboard/telecoms/broadcaster
 
 /obj/machinery/telecoms/broadcaster/receive_information(datum/signal/signal, obj/machinery/telecoms/machine_from)
 	// Don't broadcast rejected signals
@@ -114,6 +114,8 @@
 	desc = "A compact machine used for portable subspace telecommuniations processing."
 	density = TRUE
 	anchored = TRUE
+
+	machinery_flags = null // It doesn't have a circuit board, so it can't be taken apart.
 
 	power_state = USE_POWER_OFF
 

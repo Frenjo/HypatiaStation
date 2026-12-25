@@ -21,7 +21,7 @@
 	machinetype = 7
 	//heatgen = 40
 	operating_temperature = 40 + T0C
-	circuitboard = /obj/item/circuitboard/telecoms/hub
+	board_path = /obj/item/circuitboard/telecoms/hub
 	long_range_link = TRUE
 	netspeed = 40
 

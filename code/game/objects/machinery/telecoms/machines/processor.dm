@@ -20,7 +20,7 @@
 	//heatgen = 100
 	operating_temperature = 100 + T0C
 	delay = 5
-	circuitboard = /obj/item/circuitboard/telecoms/processor
+	board_path = /obj/item/circuitboard/telecoms/processor
 
 	var/process_mode = 1 // 1 = Uncompress Signals, 0 = Compress Signals
 

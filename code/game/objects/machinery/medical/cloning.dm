@@ -11,6 +11,10 @@
 	icon = 'icons/obj/cloning.dmi'
 	icon_state = "pod_0"
 	req_access = list(ACCESS_GENETICS) //For premature unlocking.
+
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/clonepod
+
 	var/mob/living/occupant
 	var/heal_level = 90 //The clone is released once its health reaches this level.
 	var/locked = 0
@@ -19,6 +23,19 @@
 	var/attempting = 0 //One clone attempt at a time thanks
 	var/eject_wait = 0 //Don't eject them as soon as they are created fuckkk
 	var/biomass = CLONE_BIOMASS * 3
+
+/obj/machinery/clonepod/Destroy()
+	if(connected?.pod1 == src)
+		connected.pod1 = null
+	connected = null
+	occupant = null
+	return ..()
+
+/obj/machinery/clonepod/can_dismantle(mob/user)
+	if(isnotnull(occupant) || mess)
+		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		return FALSE
+	return ..()
 
 /obj/item/cloning_charge
 	name = "Short-Term Biological Suspension Unit (SBSU)"
@@ -324,28 +341,14 @@
 
 /obj/machinery/clonepod/ex_act(severity)
 	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			for_no_type_check(var/atom/movable/mover, src)
-				mover.forceMove(loc)
-				ex_act(severity)
-			qdel(src)
-			return
 		if(EX_ACT_HEAVY)
 			if(prob(50))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-				qdel(src)
 				return
 		if(EX_ACT_LIGHT)
-			if(prob(25))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-				qdel(src)
+			if(prob(75))
 				return
-		else
-	return
+	occupant?.forceMove(loc)
+	qdel(src)
 
 /*
  *	Diskette Box

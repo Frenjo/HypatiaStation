@@ -12,6 +12,8 @@
  *	"desc" and "icon_state" - What the holder looks like while it's waiting for this step.
  *	"back_key" - Undoes the step before this one, which gives back whatever that used. Leave it out for steps that can't be undone.
  *	"back_message" - The balloon alert for undoing the step before this one.
+ *	"delay" and "back_delay" - How long it takes to complete or undo it. Only tools use these and the next ones, apart from welders.
+ *	"start_message" and "back_start_message" - Shown when the tool starts being used, as the usual messages are shown once it's done.
  *	"no_refund" - If TRUE, undoing this step doesn't give anything back.
  */
 #define FORWARD 1
@@ -48,25 +50,33 @@
 
 /datum/component/construction/proc/is_right_key(obj/item/used_item) // returns index step
 	var/list/step = steps[index]
-	if(is_tool_or_type(used_item, step["key"]))
+	if(isnotnull(step["key"]) && is_tool_or_type(used_item, step["key"]))
 		return FORWARD //to the first step -> forward
 	else if(isnotnull(step["back_key"]) && is_tool_or_type(used_item, step["back_key"]))
 		return BACKWARD //to the last step -> backwards
 	return FALSE
 
 /datum/component/construction/proc/custom_action(diff, obj/item/used_item, mob/living/user)
+	if(!use_item(diff, used_item, user))
+		return FALSE
+
+	// Undoing a step gives back whatever was used for it.
 	var/target_index = index + diff
-	var/list/current_step = steps[index]
-	var/list/target_step
+	if(diff == BACKWARD && target_index > 0)
+		refund_step(steps[target_index])
 
-	if(target_index > 0 && target_index <= length(steps))
-		target_step = steps[target_index]
+	var/list/step = steps[index]
+	var/message = diff == FORWARD ? step["message"] : step["back_message"]
+	if(isnotnull(message))
+		show_message(message, user)
+	return TRUE
 
-	. = TRUE
-
+// Uses the item for the current step, returns TRUE if that step can be completed or undone, otherwise tells the user why not.
+/datum/component/construction/proc/use_item(diff, obj/item/used_item, mob/living/user)
+	var/list/step = steps[index]
 	var/atom/holder = parent_datum
 	// The item could be several tools at once, so this goes by the one that the step asked for.
-	var/used_key = diff == FORWARD ? current_step["key"] : current_step["back_key"]
+	var/used_key = diff == FORWARD ? step["key"] : step["back_key"]
 	if(used_key == /decl/tool/welder)
 		var/obj/item/welding_torch/W = used_item
 		if(!W.remove_fuel(0, user))
@@ -74,44 +84,47 @@
 		playsound(holder, 'sound/items/Welder2.ogg', 50, 1)
 	else if(ispath(used_key, /decl/tool))
 		var/decl/tool/tool = GET_DECL_INSTANCE(used_key)
-		playsound(holder, tool.use_sound, 50, 1)
+		var/prefix = diff == BACKWARD ? "back_" : ""
+		var/old_index = index
+		if(!tool.do_job(used_item, user, holder, step["[prefix]delay"], step["[prefix]start_message"]))
+			return FALSE
+		if(index != old_index) // Somebody else could have changed this while they were working.
+			return FALSE
 
 	else if(iscable(used_item))
 		var/obj/item/stack/cable_coil/C = used_item
-		if(C.amount < current_step["amount"])
+		if(C.amount < step["amount"])
 			to_chat(user, SPAN_WARNING("There's not enough cable to finish the task."))
 			return FALSE
-		C.use(current_step["amount"])
+		C.use(step["amount"])
 		playsound(holder, 'sound/items/Deconstruct.ogg', 50, 1)
 	else if(istype(used_item, /obj/item/stack))
 		var/obj/item/stack/S = used_item
-		if(S.amount < current_step["amount"])
+		if(S.amount < step["amount"])
 			to_chat(user, SPAN_WARNING("There's not enough material in this stack."))
 			return FALSE
-		S.use(current_step["amount"])
+		S.use(step["amount"])
 
-	if(diff == FORWARD && current_step["action"] == CONSTRUCTION_ACTION_DELETE)
+	if(diff == FORWARD && step["action"] == CONSTRUCTION_ACTION_DELETE)
 		qdel(used_item)
+	return TRUE
 
-	if(. && diff == BACKWARD && isnotnull(target_step) && !target_step["no_refund"])
-		var/target_step_key = target_step["key"]
-		if(target_step["action"] == CONSTRUCTION_ACTION_DELETE)
-			new target_step_key(GET_TURF(holder))
-		else if(ispath(target_step_key, /obj/item/stack) && target_step["amount"])
-			new target_step_key(GET_TURF(holder), target_step["amount"])
+// Drops another of whatever was used up by the provided step.
+/datum/component/construction/proc/refund_step(list/step)
+	if(step["no_refund"])
+		return
+	var/step_key = step["key"]
+	if(step["action"] == CONSTRUCTION_ACTION_DELETE)
+		new step_key(GET_TURF(parent_datum))
+	else if(ispath(step_key, /obj/item/stack) && step["amount"])
+		new step_key(GET_TURF(parent_datum), step["amount"])
 
-	if(.)
-		var/list/step = steps[index]
-		var/message = null
-		if(diff == FORWARD && isnotnull(step["message"]))
-			message = step["message"]
-		else if(diff == BACKWARD && isnotnull(step["back_message"]))
-			message = step["back_message"]
-		if(isnotnull(message))
-			if(radial_messages)
-				holder.balloon_alert_visible(message)
-			else
-				holder.balloon_alert(user, message)
+/datum/component/construction/proc/show_message(message, mob/living/user)
+	var/atom/holder = parent_datum
+	if(radial_messages)
+		holder.balloon_alert_visible(message)
+	else
+		holder.balloon_alert(user, message)
 
 /datum/component/construction/proc/update_holder()
 	var/list/step = steps[index]

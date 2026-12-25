@@ -19,7 +19,7 @@
 	machinetype = 8
 	//heatgen = 0
 	operating_temperature = null
-	circuitboard = /obj/item/circuitboard/telecoms/relay
+	board_path = /obj/item/circuitboard/telecoms/relay
 	netspeed = 5
 	long_range_link = TRUE
 
