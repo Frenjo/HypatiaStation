@@ -211,7 +211,8 @@
 		var/brute_was = picked.brute_dam
 		var/burn_was = picked.burn_dam
 
-		update |= picked.take_damage(brute, burn, sharp, edge, used_weapon)
+		// The limb can't pass on what it doesn't have room for, as we already give that to the next one.
+		update |= picked.take_damage(brute, burn, sharp, edge, used_weapon, organs)
 		brute	-= (picked.brute_dam - brute_was) / brute_mod
 		burn	-= (picked.burn_dam - burn_was) / burn_mod
 

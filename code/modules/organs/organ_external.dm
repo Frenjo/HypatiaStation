@@ -235,6 +235,8 @@
 
 	// sync the organ's damage with its wounds
 	src.update_damages()
+	if(isnull(owner)) // The damage that we passed on tore off a limb that we're attached to.
+		return TRUE
 	owner.updatehealth()
 
 	var/result = update_icon()
