@@ -496,6 +496,13 @@ default behaviour is:
 			tased.pull_out(L)
 			return
 
+	//Wriggling out of a ball of nymphs.
+	var/obj/structure/diona_gestalt/gestalt = L.loc
+	if(istype(gestalt))
+		if(!L.stat && L.canmove)
+			gestalt.shed(L)
+		return
+
 	//unbuckling yourself
 	if(L.buckled && (L.last_special <= world.time))
 		if(iscarbon(L))

@@ -3,6 +3,7 @@
  *
  * Every diona is made up of at least three nymphs, which split apart when it dies.
  * Its player controls one of them, and can jump between any of the others that don't have a player of their own.
+ * Nymphs can also twine together into a rolling ball, see /obj/structure/diona_gestalt for that.
  */
 #define NYMPH_REQUEST_TIME (6 SECONDS) // How long ghosts have to take control of a nymph that's come from an organ or limb.
 
@@ -32,8 +33,9 @@
 	if(!ishuman(loc))
 		..()
 
-/mob/living/carbon/primitive/nymph/proc/join_gestalt(mob/living/carbon/human/H)
-	forceMove(H)
+// The gestalt can either be a full diona or a ball of nymphs.
+/mob/living/carbon/primitive/nymph/proc/join_gestalt(atom/movable/gestalt)
+	forceMove(gestalt)
 	verbs += /mob/living/carbon/primitive/nymph/proc/split
 	verbs -= /mob/living/carbon/primitive/nymph/proc/merge
 
@@ -41,6 +43,17 @@
 	forceMove(GET_TURF(src))
 	verbs -= /mob/living/carbon/primitive/nymph/proc/split
 	verbs += /mob/living/carbon/primitive/nymph/proc/merge
+
+// Rolls up into a ball with another nymph. Returns FALSE if we can't.
+/mob/living/carbon/primitive/nymph/proc/gestalt_with(mob/living/carbon/primitive/nymph/other)
+	if(!istype(other) || other == src || !isturf(loc) || !isturf(other.loc) || incapacitated() || other.incapacitated())
+		return FALSE
+
+	visible_message(SPAN_NOTICE("\The [src] and \the [other] twine together in gestalt!"))
+	var/obj/structure/diona_gestalt/gestalt = new /obj/structure/diona_gestalt(loc)
+	gestalt.engulf(src)
+	gestalt.engulf(other)
+	return TRUE
 
 /*
  * Splitting

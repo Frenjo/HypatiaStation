@@ -30,6 +30,13 @@
 
 	..()
 
+/mob/living/carbon/primitive/nymph/UnarmedAttack(atom/A, proximity_flag)
+	if(a_intent == INTENT_HELP && istype(A, /obj/machinery/hydroponics) && tend_tray(A))
+		return
+	if(a_intent != INTENT_HARM && gestalt_with(A))
+		return
+	return ..()
+
 /mob/living/carbon/primitive/nymph/New()
 	..()
 	gender = NEUTER
@@ -49,6 +56,9 @@
 	forget_split_nymphs()
 	. = ..()
 	update_icons() // They might've already been lying down.
+	var/obj/structure/diona_gestalt/gestalt = loc
+	if(istype(gestalt))
+		gestalt.shed(src)
 
 /mob/living/carbon/primitive/nymph/Destroy()
 	forget_split_nymphs()
@@ -145,6 +155,12 @@
 	set category = "Diona"
 	set name = "Split from gestalt"
 	set desc = "Split away from your gestalt as a lone nymph."
+
+	var/obj/structure/diona_gestalt/gestalt = loc
+	if(istype(gestalt))
+		to_chat(src, SPAN_INFO("You wriggle out of \the [gestalt]."))
+		gestalt.shed(src)
+		return
 
 	if(!iscarbon(src.loc))
 		src.verbs -= /mob/living/carbon/primitive/nymph/proc/split

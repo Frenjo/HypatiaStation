@@ -1243,6 +1243,8 @@
 #include "code\game\objects\structures\ai_core.dm"
 #include "code\game\objects\structures\bedsheet_bin.dm"
 #include "code\game\objects\structures\coathanger.dm"
+#include "code\game\objects\structures\diona_gestalt.dm"
+#include "code\game\objects\structures\diona_gestalt_vote.dm"
 #include "code\game\objects\structures\displaycase.dm"
 #include "code\game\objects\structures\door_assembly.dm"
 #include "code\game\objects\structures\extinguisher.dm"
