@@ -17,6 +17,8 @@
 
 	has_organ = list(
 		"battery" =	/obj/item/organ/internal/battery,
+		"cooling unit" =	/obj/item/organ/internal/cooling_unit,
+		"eyes" =	/obj/item/organ/internal/eyes/optical_sensors,
 	)
 	brain_choices = list(
 		"Robotic Intelligence Circuit" = /obj/item/organ/internal/brain/circuit,

@@ -40,6 +40,10 @@
 /decl/organ_function/power/handle_missing(mob/living/carbon/human/owner)
 	owner.shut_down()
 
+// Stops a machine from overheating, see get_heat_gain() for what happens without it.
+/decl/organ_function/cooling/handle_missing(mob/living/carbon/human/owner)
+	owner.warn_overheating()
+
 // Feeds on radiation instead of being hurt by it, see handle_mutations_and_radiation() for what happens without it.
 /decl/organ_function/radiation_absorption
 

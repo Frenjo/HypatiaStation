@@ -725,7 +725,7 @@
 
 /mob/living/carbon/human/proc/stabilize_body_temperature()
 	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC))
-		bodytemperature += species.synth_temp_gain		//just keep putting out heat.
+		bodytemperature += get_heat_gain()		//just keep putting out heat.
 		return
 
 	var/body_temperature_difference = species.body_temperature - bodytemperature

@@ -617,7 +617,7 @@
 /mob/living/carbon/human/eyecheck()
 	var/number = 0
 
-	if(!species.needs_organ_function(/decl/organ_function/sight)) //No eyes, can't hurt them.
+	if(!species.needs_organ_function(/decl/organ_function/sight) || runs_on_battery()) //No eyes, can't hurt them. Bright lights don't bother optical sensors either.
 		return 2
 
 	var/obj/item/organ/internal/eyes = get_organ_by_function(/decl/organ_function/sight)

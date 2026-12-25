@@ -8,6 +8,9 @@
 #define BATTERY_MOVING_MULTIPLIER 2 // How many times faster they drain while their owner's moving around.
 #define BATTERY_DAMAGE_MULTIPLIER 10 // How many times faster still they drain once they're about to break.
 
+#define COOLING_DAMAGED_MULTIPLIER 2 // How many times more heat machines give off with a damaged cooling unit.
+#define COOLING_BROKEN_MULTIPLIER 3.2 // The same, but without a working one. Ordinary air can't cool them down this quickly, so they'll keep getting hotter.
+
 /*
  * Batteries
  *
@@ -23,6 +26,7 @@
 	parent_organ = "chest"
 	origin_tech = alist(/decl/tech/engineering = 2, /decl/tech/power_storage = 2)
 	robotic = 2
+	emp_hardened = TRUE
 
 	var/obj/item/cell/cell = /obj/item/cell/machine
 	var/panel_open = FALSE // Whether the cell can be reached.
@@ -44,10 +48,6 @@
 		. += SPAN_WARNING("It doesn't have a power cell.")
 	else
 		. += SPAN_INFO("The charge meter reads <em>[round(get_charge_fraction() * 100)]%</em>.")
-	if(is_broken())
-		. += SPAN_WARNING("It's broken.")
-	else if(is_bruised())
-		. += SPAN_WARNING("It's damaged.")
 	. += SPAN_INFO("The panel is [panel_open ? "open" : "screwed shut"].")
 
 /obj/item/organ/internal/battery/attack_tool(obj/item/tool, mob/user)
@@ -82,9 +82,8 @@
 	to_chat(user, SPAN_NOTICE("You put \the [I] into \the [src]."))
 	return TRUE
 
-// This is gentler than it is for other mechanical organs, as it would shut its owner down every time otherwise.
 /obj/item/organ/internal/battery/emp_act(severity)
-	take_damage(severity == 1 ? rand(5, 15) : rand(2, 6))
+	. = ..()
 	cell?.emp_act(severity)
 
 /obj/item/organ/internal/battery/rejuvenate()
@@ -148,6 +147,47 @@
 		to_chat(owner, SPAN_WARNING("Your battery is down to [new_level]%. You'll shut down if it runs out."))
 	warning_level = new_level
 
+/*
+ * Cooling Units
+ *
+ * Machines give off heat all the time, and these stop it from building up.
+ * Without a working one they'll start to burn after about a minute and a half, unless they're shut down first.
+ */
+/obj/item/organ/internal/cooling_unit
+	name = "cooling unit"
+	desc = "A heatsink and a set of tiny pumps, which stop a machine from overheating."
+	icon_state = "cooling_unit"
+	organ_tag = "cooling unit"
+	organ_function = /decl/organ_function/cooling
+	parent_organ = "chest"
+	origin_tech = alist(/decl/tech/engineering = 2, /decl/tech/materials = 2)
+	robotic = 2
+	emp_hardened = TRUE
+
+/obj/item/organ/internal/cooling_unit/process()
+	. = ..()
+	if(isnull(owner) || cut_away) // Being cut away is the same as not being there at all, see /decl/organ_function/cooling.
+		return
+	if(is_broken())
+		owner.warn_overheating()
+	else if(is_bruised() && owner.life_tick % 60 == 0)
+		to_chat(owner, SPAN_WARNING("Your cooling unit is damaged, so you're running hotter than you should be."))
+
+/*
+ * Optical Sensors
+ *
+ * These are a machine's eyes, so they work in the same way as anybody else's.
+ */
+/obj/item/organ/internal/eyes/optical_sensors
+	name = "optical sensors"
+	desc = "A pair of cameras which let a machine see. They follow you around the room, and record it."
+	icon = 'icons/obj/eyes.dmi'
+	icon_state = "rseye"
+	origin_tech = alist(/decl/tech/engineering = 2, /decl/tech/magnets = 2)
+	robotic = 2
+	mechanical_type = null
+	emp_hardened = TRUE
+
 #undef BATTERY_DRAIN
 #undef BATTERY_MOVING_MULTIPLIER
 #undef BATTERY_DAMAGE_MULTIPLIER
@@ -177,3 +217,26 @@
 		to_chat(src, SPAN_DANGER("You don't have enough power to keep running!"))
 		visible_message(SPAN_WARNING("[src] suddenly shuts down."))
 	Paralyse(3)
+
+/*
+ * Overheating
+ */
+// Returns how much hotter we get each tick, if we're a kind of machine that gives off heat.
+/mob/living/carbon/human/proc/get_heat_gain()
+	. = species.synth_temp_gain
+	if(!species.needs_organ_function(/decl/organ_function/cooling))
+		return
+	if(is_out_of_power()) // Nothing's running.
+		return 0
+	var/obj/item/organ/internal/cooling_unit = get_working_organ(/decl/organ_function/cooling)
+	if(isnull(cooling_unit))
+		return . * COOLING_BROKEN_MULTIPLIER
+	if(cooling_unit.is_bruised())
+		return . * COOLING_DAMAGED_MULTIPLIER
+
+/mob/living/carbon/human/proc/warn_overheating()
+	if(life_tick % 15 == 0 && !is_out_of_power())
+		to_chat(src, SPAN_DANGER("Your cooling unit isn't working, so you're overheating!"))
+
+#undef COOLING_DAMAGED_MULTIPLIER
+#undef COOLING_BROKEN_MULTIPLIER

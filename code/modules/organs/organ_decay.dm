@@ -46,6 +46,11 @@
 
 /obj/item/organ/internal/get_examine_text()
 	. = ..()
+	if(robotic >= 2)
+		if(is_broken())
+			. += SPAN_WARNING("It's broken.")
+		else if(is_bruised())
+			. += SPAN_WARNING("It's damaged.")
 	if(!can_decay())
 		return
 	if(is_broken())

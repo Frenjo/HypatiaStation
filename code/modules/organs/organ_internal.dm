@@ -25,6 +25,7 @@
 	var/min_broken_damage = 30
 	var/robotic = 0 //For being a robot
 	var/mechanical_type = null // The typepath of the mechanical organ that this looks like after being mechanised, if there is one.
+	var/emp_hardened = FALSE // Whether EMPs do less damage to this than to other mechanical organs, for anything that its owner can't do without.
 	var/decays = TRUE // Whether this goes bad outside of a living body. Mechanical organs never do.
 	var/decay_ticks = 0 // How many ticks we've been decaying for since it last did any damage.
 
@@ -148,6 +149,10 @@
 	return damage > 1 ? 0.8 : 1
 
 /obj/item/organ/internal/emp_act(severity)
+	if(emp_hardened)
+		take_damage(severity == 1 ? rand(5, 15) : rand(2, 6))
+		return
+
 	switch(robotic)
 		if(0)
 			return
@@ -186,6 +191,8 @@
 	icon_state = initial(mechanical_organ.icon_state)
 
 /obj/item/organ/internal/proc/mechassist() //Used to add things like pacemakers, etc
+	if(robotic >= 2) // It's already mechanical.
+		return
 	robotic = 1
 	min_bruised_damage = 15
 	min_broken_damage = 35
