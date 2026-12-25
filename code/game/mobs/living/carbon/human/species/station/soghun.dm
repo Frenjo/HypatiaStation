@@ -3,6 +3,7 @@
 	name = "Soghun"
 	icobase = 'icons/mob/human_races/r_lizard.dmi'
 	deform = 'icons/mob/human_races/r_def_lizard.dmi'
+	organs_icon = 'icons/mob/human_races/organs/soghun.dmi'
 	language = /decl/language/soghun
 	tail = "sogtail"
 

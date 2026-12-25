@@ -2,6 +2,7 @@
 	name = "Skrell"
 	icobase = 'icons/mob/human_races/r_skrell.dmi'
 	deform = 'icons/mob/human_races/r_def_skrell.dmi'
+	organs_icon = 'icons/mob/human_races/organs/skrell.dmi'
 	language = /decl/language/skrell
 	lesser_form = /decl/species/monkey/neaera
 

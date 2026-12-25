@@ -2,6 +2,7 @@
 	name = "Tajaran"
 	icobase = 'icons/mob/human_races/r_tajaran.dmi'
 	deform = 'icons/mob/human_races/r_def_tajaran.dmi'
+	organs_icon = 'icons/mob/human_races/organs/tajaran.dmi'
 	language = /decl/language/tajaran
 	secondary_langs = list(/decl/language/tajaran_sign)
 	tail = "tajtail"

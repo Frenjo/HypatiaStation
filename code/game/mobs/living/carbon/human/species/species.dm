@@ -98,6 +98,9 @@
 		"eyes" =	/obj/item/organ/internal/eyes,
 		"appendix" =	/obj/item/organ/internal/appendix
 	)
+	// The icon file for its internal organs, or null if they look like human ones.
+	// This only matters for the ordinary organs above, which need all of their icon states to be in it.
+	var/organs_icon = null
 	// The limbs that it's born with, which are a basic humanoid setup by default.
 	// Each one has to come after the one that it's attached to, so that it can find its parent.
 	var/list/limb_types = list(

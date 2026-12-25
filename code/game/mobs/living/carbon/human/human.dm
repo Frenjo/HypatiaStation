@@ -1205,8 +1205,9 @@
 
 		var/new_type = species.has_organ[organ_name]
 		if(old_organ?.type == new_type)
+			old_organ.match_species()
 			continue
-		if(old_organ?.robotic == 2 && istype(old_organ, new_type)) // Mechanical organs work in anybody.
+		if(old_organ?.can_stand_in_for(new_type)) // Mechanical organs work in anybody.
 			continue
 		var/old_damage = old_organ?.damage
 		qdel(old_organ)

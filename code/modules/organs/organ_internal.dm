@@ -48,6 +48,7 @@
 	. = ..()
 	if(ishuman(new_loc))
 		attach(new_loc)
+		match_species()
 	else if(can_decay())
 		START_PROCESSING(PCobj, src)
 
@@ -59,6 +60,11 @@
 	owner.internal_organs_by_name[organ_tag] = src
 	if(isnotnull(organ_function))
 		owner.internal_organs_by_function[organ_function] = src
+
+// Makes us look like our owner's species grew us. Organs which came from somebody else shouldn't use this.
+/obj/item/organ/internal/proc/match_species()
+	if(robotic < 2)
+		icon = owner.species?.organs_icon || initial(icon)
 
 // Puts us inside of somebody, in place of any organ of the same kind that they've already got.
 /obj/item/organ/internal/proc/insert_into(mob/living/carbon/human/new_owner)
@@ -189,6 +195,12 @@
 	desc = initial(mechanical_organ.desc)
 	icon = initial(mechanical_organ.icon)
 	icon_state = initial(mechanical_organ.icon_state)
+
+// Returns TRUE if we're a mechanical organ which works just as well as the provided organ typepath would.
+/obj/item/organ/internal/proc/can_stand_in_for(obj/item/organ/internal/organ_type)
+	if(robotic < 2 || isnull(organ_type))
+		return FALSE
+	return istype(src, organ_type) || (isnotnull(mechanical_type) && mechanical_type == initial(organ_type.mechanical_type))
 
 /obj/item/organ/internal/proc/mechassist() //Used to add things like pacemakers, etc
 	if(robotic >= 2) // It's already mechanical.

@@ -27,6 +27,15 @@
 	blood_color = "#2299FC"
 	flesh_color = "#808D11"
 
+	has_organ = list(
+		"heart" =	/obj/item/organ/internal/heart/vox,
+		"lungs" =	/obj/item/organ/internal/lungs/vox,
+		"liver" =	/obj/item/organ/internal/liver/vox,
+		"kidneys" =	/obj/item/organ/internal/kidney/vox,
+		"brain" =	/obj/item/organ/internal/brain,
+		"eyes" =	/obj/item/organ/internal/eyes
+	)
+
 	has_appendix = FALSE
 
 	speech_sounds = list('sound/voice/shriek1.ogg')
