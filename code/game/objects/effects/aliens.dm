@@ -103,7 +103,7 @@
 	..()
 
 /obj/effect/alien/resin/attack_hand(mob/user)
-	if(MUTATION_HULK in user.mutations)
+	if(user.has_mutation(MUTATION_HULK))
 		user.visible_message(
 			SPAN_WARNING("[user] destroys \the [src]!"),
 			SPAN_INFO("You easily destroy \the [src].")

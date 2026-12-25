@@ -634,11 +634,12 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 	if(!global.PCticker)
 		alert(src, "Wait until the game starts")
 		return
-	if(iscarbon(M))
-		M.dna.SetSEState(block, !M.dna.GetSEState(block))
+	var/mob/living/carbon/target = M
+	if(istype(target))
+		target.dna.SetSEState(block, !target.dna.GetSEState(block))
 		domutcheck(M, null, MUTCHK_FORCED)
 		M.update_mutations()
-		var/state = "[M.dna.GetSEState(block) ? "on" : "off"]"
+		var/state = "[target.dna.GetSEState(block) ? "on" : "off"]"
 		var/blockname = assigned_blocks[block]
 		message_admins("[key_name_admin(src)] has toggled [M.key]'s [blockname] block [state]!")
 		log_admin("[key_name(src)] has toggled [M.key]'s [blockname] block [state]!")

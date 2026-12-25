@@ -36,27 +36,15 @@
 		charges--
 		insisting = 0
 
-		if (!(MUTATION_HULK in user.mutations))
-			user.mutations.Add(MUTATION_HULK)
-
-		if (!(LASER in user.mutations))
-			user.mutations.Add(LASER)
-
-		if (!(MUTATION_XRAY in user.mutations))
-			user.mutations.Add(MUTATION_XRAY)
-			user.sight |= (SEE_MOBS|SEE_OBJS|SEE_TURFS)
-			user.see_in_dark = 8
-			user.see_invisible = SEE_INVISIBLE_LEVEL_TWO
-
-		if (!(MUTATION_COLD_RESISTANCE in user.mutations))
-			user.mutations.Add(MUTATION_COLD_RESISTANCE)
-
-		if (!(MUTATION_TELEKINESIS in user.mutations))
-			user.mutations.Add(MUTATION_TELEKINESIS)
-
-		if(!(HEAL in user.mutations))
-			user.mutations.Add(HEAL)
-
+		var/mob/living/carbon/human/avatar = user
+		if(!(MUTATION_XRAY in avatar.mutations))
+			avatar.sight |= (SEE_MOBS|SEE_OBJS|SEE_TURFS)
+			avatar.see_in_dark = 8
+			avatar.see_invisible = SEE_INVISIBLE_LEVEL_TWO
+		avatar.mutations |= list(
+			MUTATION_HULK, LASER, MUTATION_XRAY, MUTATION_COLD_RESISTANCE,
+			MUTATION_TELEKINESIS, HEAL
+		)
 		user.update_mutations()
 
 		var/decl/special_role/wish_granter_avatar/avatar_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)

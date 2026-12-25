@@ -70,11 +70,6 @@
 
 	var/inertia_dir = 0
 
-	var/datum/dna/dna = null	//Carbon
-
-	var/list/mutations = list() //Carbon -- Doohl
-	//see: setup.dm for list of mutations
-
 //Changlings, but can be used in other modes
 //	var/obj/effect/proc_holder/changpower/list/power_list = list()
 

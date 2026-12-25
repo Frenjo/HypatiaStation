@@ -29,13 +29,13 @@
 	// Probability check.
 	return probinj(activation_prob, (flags & MUTCHK_FORCED))
 
-/decl/gene/basic/activate(mob/M)
+/decl/gene/basic/activate(mob/living/M)
 	M.mutations.Add(mutation)
 	if(length(activation_messages))
 		var/msg = pick(activation_messages)
 		to_chat(M, SPAN_INFO("[msg]"))
 
-/decl/gene/basic/deactivate(mob/M)
+/decl/gene/basic/deactivate(mob/living/M)
 	M.mutations.Remove(mutation)
 	if(length(deactivation_messages))
 		var/msg = pick(deactivation_messages)

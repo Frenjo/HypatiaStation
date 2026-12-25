@@ -317,7 +317,7 @@
 	var/list/creatures = list()
 	for(var/mob/living/carbon/h in GLOBL.mob_list)
 		creatures += h
-	var/mob/target = input ("Who do you want to project your mind to?") as null | anything in creatures
+	var/mob/living/carbon/target = input ("Who do you want to project your mind to?") as null | anything in creatures
 	if(isnull(target))
 		return
 

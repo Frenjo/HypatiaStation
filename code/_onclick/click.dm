@@ -160,12 +160,15 @@
 /*
 	Ranged unarmed attack:
 
-	This currently is just a default for all mobs, involving
+	This currently is just a default for all living mobs, involving
 	laser eyes and telekinesis.  You could easily add exceptions
 	for things like ranged glove touches, spitting alien acid/neurotoxin,
 	animals lunging, etc.
 */
 /mob/proc/RangedAttack(atom/A, params)
+	return
+
+/mob/living/RangedAttack(atom/A, params)
 	if(!length(mutations))
 		return
 	if((LASER in mutations) && a_intent == INTENT_HARM)

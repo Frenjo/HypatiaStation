@@ -14,7 +14,7 @@
 	for_no_type_check(var/decl/changeling_power/power, mind.changeling.purchasedpowers)
 		power.give_verb(src)
 
-	mind.changeling.add_dna(dna)
+	mind.changeling.add_dna(astype(src, /mob/living)?.dna)
 	return TRUE
 
 // Swaps our verbs for the ones that we can use now, for when we become a lesser form or turn back.

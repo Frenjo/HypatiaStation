@@ -149,7 +149,7 @@ It is possible to destroy the net by the occupant or someone else.
 		take_damage(thrown_object.throwforce)
 
 /obj/effect/energy_net/attack_hand(mob/user)
-	if(MUTATION_HULK in user.mutations)
+	if(user.has_mutation(MUTATION_HULK))
 		user.visible_message(
 			SPAN_WARNING("[user] rips the energy net apart!"),
 			SPAN_INFO("You easily destroy the energy net.")

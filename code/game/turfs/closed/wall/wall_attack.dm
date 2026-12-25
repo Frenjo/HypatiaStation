@@ -2,7 +2,7 @@
 
 // Hulks have a chance to break through, and so do species which smash walls if they mean to. Returns TRUE if the user tried to.
 /turf/closed/wall/proc/try_smash(mob/user)
-	var/is_hulk = (MUTATION_HULK in user.mutations)
+	var/is_hulk = user.has_mutation(MUTATION_HULK)
 	var/decl/species/user_species = user.get_species_instance()
 	if(!is_hulk && !(user_species?.smashes_walls && user.a_intent == INTENT_HARM))
 		return FALSE

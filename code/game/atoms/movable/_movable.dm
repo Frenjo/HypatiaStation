@@ -144,9 +144,8 @@
 
 	throwing = THROW_WEAK
 
-	if(isnotnull(usr))
-		if(MUTATION_HULK in usr.mutations)
-			throwing = THROW_STRONG // really strong throw!
+	if(usr?.has_mutation(MUTATION_HULK))
+		throwing = THROW_STRONG // really strong throw!
 
 	var/dist_x = abs(target.x - src.x)
 	var/dist_y = abs(target.y - src.y)

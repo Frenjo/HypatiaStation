@@ -785,6 +785,9 @@ default behaviour is:
 /mob/living/is_muzzled()
 	return istype(wear_mask, /obj/item/clothing/mask/muzzle)
 
+/mob/living/has_mutation(mutation)
+	return mutation in mutations
+
 /mob/living/is_free_to_act()
 	return stat == CONSCIOUS && canmove && !restrained()
 

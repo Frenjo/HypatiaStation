@@ -46,7 +46,7 @@
 	if(shock(user, 70))
 		return
 
-	if(MUTATION_HULK in user.mutations)
+	if(user.has_mutation(MUTATION_HULK))
 		damage_dealt += 5
 	else
 		damage_dealt += 1

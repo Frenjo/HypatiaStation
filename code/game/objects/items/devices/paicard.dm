@@ -257,12 +257,12 @@
 	if(topic.has("setdna"))
 		if(isnotnull(pai.master_dna))
 			return
-		if(!iscarbon(user))
+		var/mob/living/carbon/new_master = user
+		if(!istype(new_master))
 			to_chat(user, SPAN_WARNING("You don't have any DNA, or your DNA is incompatible with this device."))
 		else
-			var/datum/dna/dna = user.dna
-			pai.master = user.real_name
-			pai.master_dna = dna.unique_enzymes
+			pai.master = new_master.real_name
+			pai.master_dna = new_master.dna.unique_enzymes
 			to_chat(pai, SPAN_WARNING("<h3>You have been bound to a new master.</h3>"))
 
 	else if(topic.has("request"))

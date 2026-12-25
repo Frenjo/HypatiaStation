@@ -299,7 +299,7 @@ var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 // Works out what we can move through or over again.
 /mob/proc/update_pass_flags()
 	pass_flags = initial(pass_flags)
-	if(MUTATION_SMALL_SIZE in mutations)
+	if(has_mutation(MUTATION_SMALL_SIZE))
 		SET_PASS_FLAGS(src, PASS_FLAG_TABLE)
 
 /proc/is_blind(A)

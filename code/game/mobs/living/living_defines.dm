@@ -73,6 +73,9 @@
 	var/bodytemperature = 310.055	//98.7 F
 	var/radiation = 0.0
 	var/disabilities = 0
+
+	var/datum/dna/dna = null // Only carbons have any.
+	var/list/mutations = list() // Use has_mutation() to check these when we might not be a living mob.
 	var/list/active_genes = list()
 	var/status_flags = CANSTUN|CANWEAKEN|CANPARALYSE|CANPUSH	//bitflags defining which status effects can be inflicted (replaces canweaken, canstun, etc)
 	var/unacidable = 0

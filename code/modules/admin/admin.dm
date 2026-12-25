@@ -120,7 +120,8 @@ var/global/floorIsLava = 0
 				body += "<A href='byond://?src=\ref[src];makeanimal=\ref[M]'>Animalize</A> | "
 
 			// DNA2 - Admin Hax
-			if(iscarbon(M))
+			var/mob/living/carbon/target = M
+			if(istype(target))
 				body += "<br><br>"
 				body += "<b>DNA Blocks:</b><br><table border='0'><tr><th>&nbsp;</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>"
 				var/bname
@@ -130,7 +131,7 @@ var/global/floorIsLava = 0
 					bname = assigned_blocks[block]
 					body += "<td>"
 					if(bname)
-						var/bstate = M.dna.GetSEState(block)
+						var/bstate = target.dna.GetSEState(block)
 						var/bcolor = "[(bstate)?"#006600":"#ff0000"]"
 						body += "<A href='byond://?src=\ref[src];togmutate=\ref[M];block=[block]' style='color:[bcolor];'>[bname]</A><sub>[block]</sub>"
 					else

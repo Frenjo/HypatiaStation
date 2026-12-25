@@ -45,7 +45,7 @@
 			)
 			log_append_to_last("Armour saved.")
 		return
-	else if((MUTATION_HULK in user.mutations) && !prob(deflection_chance))
+	else if(user.has_mutation(MUTATION_HULK) && !prob(deflection_chance))
 		take_damage(round(15 * damage_coefficient))
 		check_for_internal_damage(list(MECHA_INT_TEMP_CONTROL, MECHA_INT_TANK_BREACH, MECHA_INT_CONTROL_LOST))
 		user.visible_message(

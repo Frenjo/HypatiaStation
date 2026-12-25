@@ -262,7 +262,8 @@
 	real_name = newname
 	name = newname
 	mind?.name = newname
-	dna?.real_name = real_name
+	var/datum/dna/our_dna = astype(src, /mob/living)?.dna
+	our_dna?.real_name = real_name
 
 	if(oldname)
 		//update the datacore records! This is goig to be a bit costly.

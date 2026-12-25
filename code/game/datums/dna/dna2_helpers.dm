@@ -22,6 +22,9 @@
 
 // Returns TRUE if we have DNA that can be read or altered by somebody else, changelings can always alter their own.
 /mob/proc/has_usable_dna()
+	return FALSE
+
+/mob/living/has_usable_dna()
 	return isnotnull(dna) && !(MUTATION_NO_CLONE in mutations)
 
 /mob/living/carbon/human/has_usable_dna()
@@ -61,7 +64,7 @@
 	M.dna.SetUIValue(rand(1, DNA_UI_LENGTH), rand(1, 4095))
 
 // Scramble UI or SE.
-/proc/scramble(UI, mob/M, prob)
+/proc/scramble(UI, mob/living/M, prob)
 	if(!M?.has_usable_dna())
 		return
 	M.dna.check_integrity()

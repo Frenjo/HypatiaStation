@@ -221,9 +221,9 @@
 		else
 			prot = TRUE
 
-		if(prot || (MUTATION_COLD_RESISTANCE in user.mutations))
+		if(prot || user.has_mutation(MUTATION_COLD_RESISTANCE))
 			to_chat(user, "You remove the light [get_fitting_name()].")
-		else if(MUTATION_TELEKINESIS in user.mutations)
+		else if(user.has_mutation(MUTATION_TELEKINESIS))
 			to_chat(user, "You telekinetically remove the light [get_fitting_name()].")
 		else
 			to_chat(user, "You try to remove the light [get_fitting_name()], but it's too hot and you don't want to burn your hand.")

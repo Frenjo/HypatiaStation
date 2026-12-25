@@ -212,7 +212,7 @@
 	if(M == assailant && state >= GRAB_AGGRESSIVE)
 		var/can_eat
 
-		if((MUTATION_FAT in user.mutations) && affecting.is_lesser_form())
+		if(user.has_mutation(MUTATION_FAT) && affecting.is_lesser_form())
 			can_eat = 1
 		else
 			var/mob/living/carbon/human/H = user

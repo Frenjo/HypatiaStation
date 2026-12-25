@@ -39,8 +39,10 @@
 		M.name = src.name
 		M.real_name = src.real_name
 
-	if(src.dna)
-		M.dna = src.dna.Clone()
+	var/mob/living/old_body = src
+	var/mob/living/new_body = M
+	if(istype(old_body) && istype(new_body) && isnotnull(old_body.dna))
+		new_body.dna = old_body.dna.Clone()
 		var/mob/living/carbon/human/lesser_form = M
 		if(istype(lesser_form) && lesser_form.is_lesser_form()) // This might be the DNA of a person, which would turn them straight back into one.
 			lesser_form.on_dna_copied()

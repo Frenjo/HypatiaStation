@@ -112,6 +112,10 @@
 /mob/proc/is_muzzled()
 	return FALSE
 
+// Returns TRUE if we have a mutation. Only the living can be mutated.
+/mob/proc/has_mutation(mutation)
+	return FALSE
+
 /mob/proc/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
 	if(stat || is_paralysed() || is_stunned() || is_weakened() || is_sleeping() || has_trait(/decl/trait/fake_death))
 		return TRUE
