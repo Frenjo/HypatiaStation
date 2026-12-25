@@ -22,6 +22,30 @@
 	pai = null
 	return ..()
 
+/obj/item/paicard/get_examine_text(mob/user)
+	. = ..()
+	// A pAI is always inside its card, so this is the only place anyone can see how it's doing.
+	if(isnull(pai))
+		. += SPAN_DEADSAY("It appears to be offline.")
+		return
+
+	. += SPAN_INFO("Its installed personality is <em>[pai.name]</em>.")
+
+	var/brute_loss = pai.getBruteLoss()
+	if(brute_loss >= 20)
+		. += SPAN_DANGER("Its casing appears cracked and broken!")
+	else if(brute_loss)
+		. += SPAN_WARNING("It looks slightly dented.")
+
+	var/fire_loss = pai.getFireLoss()
+	if(fire_loss >= 20)
+		. += SPAN_DANGER("Its casing is melted and heat-warped!")
+	else if(fire_loss)
+		. += SPAN_WARNING("It looks slightly charred!")
+
+	if(pai.stat == UNCONSCIOUS || pai.silence_time)
+		. += SPAN_WARNING("It doesn't seem to be responding and its text-output is lagging.")
+
 /obj/item/paicard/attack_self(mob/user)
 	if(!in_range(src, user))
 		return
@@ -314,6 +338,10 @@
 		SPAN_INFO("[src] flashes a message across its screen, \"Additional personalities available for download.\""),
 		SPAN_INFO("[src] bleeps electronically.")
 	)
+
+/obj/item/paicard/ex_act(severity)
+	..()
+	pai?.ex_act(severity) // If we were destroyed then our pAI is already gone.
 
 /obj/item/paicard/emp_act(severity)
 	for(var/mob/M in src)

@@ -103,6 +103,19 @@
 		return TRUE
 	return FALSE
 
+// Our card takes the worst of it, so this is half of what other silicons take.
+/mob/living/silicon/pai/ex_act(severity)
+	if(!blinded)
+		flash_screen()
+
+	switch(severity)
+		if(EX_ACT_HEAVY)
+			adjustBruteLoss(30)
+			adjustFireLoss(30)
+		if(EX_ACT_LIGHT)
+			adjustBruteLoss(15)
+	updatehealth()
+
 /mob/living/silicon/pai/emp_act(severity)
 	// Silence for 2 minutes
 	// 20% chance to kill

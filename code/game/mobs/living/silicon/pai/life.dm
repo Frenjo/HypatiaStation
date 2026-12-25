@@ -18,6 +18,10 @@
 
 	if(health <= 0)
 		death()
+		return
+
+	if(get_total_damage())
+		heal_overall_damage(0.1, 0.1) // Heals 15 damage of each kind in about five minutes.
 
 /mob/living/silicon/pai/handle_regular_hud_updates()
 	if(stat == DEAD)
