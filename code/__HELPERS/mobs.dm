@@ -124,7 +124,8 @@
 		else
 			return "health-100"
 
-/proc/do_mob(mob/user, mob/target, time = 30, uninterruptible = 0, progress = 1)
+// The target can stop this by resisting if can_be_resisted is TRUE.
+/proc/do_mob(mob/user, mob/target, time = 30, uninterruptible = 0, progress = 1, incapacitation_flags = INCAPACITATION_DEFAULT, can_be_resisted = FALSE)
 	if(isnull(user) || isnull(target))
 		return FALSE
 	var/user_loc = user.loc
@@ -134,6 +135,10 @@
 	var/datum/progressbar/progbar
 	if(progress)
 		progbar = new /datum/progressbar(user, time, target)
+
+	var/times_resisted = target.times_resisted
+	if(can_be_resisted)
+		target.times_handled++
 
 	var/endtime = world.time + time
 	var/starttime = world.time
@@ -148,13 +153,19 @@
 		if(uninterruptible)
 			continue
 
-		if(user.incapacitated() || user.loc != user_loc)
+		if(user.incapacitated(incapacitation_flags) || user.loc != user_loc)
+			. = FALSE
+			break
+
+		if(can_be_resisted && target.times_resisted != times_resisted)
 			. = FALSE
 			break
 
 		if(target.loc != target_loc || user.get_active_hand() != holding)
 			. = FALSE
 			break
+	if(can_be_resisted)
+		target?.times_handled--
 	if(isnotnull(progbar))
 		qdel(progbar)
 
@@ -251,7 +262,8 @@
 	real_name = newname
 	name = newname
 	mind?.name = newname
-	dna?.real_name = real_name
+	var/datum/dna/our_dna = astype(src, /mob/living)?.dna
+	our_dna?.real_name = real_name
 
 	if(oldname)
 		//update the datacore records! This is goig to be a bit costly.

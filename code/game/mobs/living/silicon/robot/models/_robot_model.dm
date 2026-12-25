@@ -209,7 +209,9 @@
 	for(var/obj/module in modules)
 		if(!(module.type in emag_modules))
 			continue
-		robby.u_equip(module)
+		var/slot = robby.module_slots.Find(module)
+		if(slot)
+			robby.empty_module_slot(slot)
 		modules.Remove(module)
 		qdel(module)
 	rebuild()

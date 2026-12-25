@@ -4,12 +4,14 @@
 	icon = 'icons/mob/blob.dmi'
 	icon_state = "blob_spore_temp"
 
+	maxHealth = 60
+	health = 60
+
 	hud_type = /datum/hud/blob
 
 	pass_flags = PASS_FLAG_BLOB
 	see_in_dark = 8
 	see_invisible = SEE_INVISIBLE_LEVEL_TWO
-	var/ghost_name = "Unknown"
 	var/creating_blob = 0
 	factions = list("blob")
 	use_me = FALSE //Blobs can't emote
@@ -32,23 +34,18 @@
 	set background = BACKGROUND_ENABLED
 
 	clamp_values()
-	UpdateDamage()
+	updatehealth()
 	if(health < 0)
 		src.dust()
 
+// We never sleep.
+/mob/living/blob/is_immune_to_status_effect(effect_type)
+	return ispath(effect_type, /datum/status_effect/incapacitating/sleeping) || ..()
+
 /mob/living/blob/proc/clamp_values()
-	AdjustStunned(0)
-	AdjustParalysis(0)
-	AdjustWeakened(0)
-	sleeping = 0
 	if(stat)
-		stat = CONSCIOUS
+		set_stat(CONSCIOUS)
 	return
-
-/mob/living/blob/proc/UpdateDamage()
-	health = 60 - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
-	return
-
 
 /mob/living/blob/death(gibbed)
 	ghostize()
@@ -226,7 +223,6 @@
 		var/obj/effect/blob/core/core = pick(GLOBL.blob_cores)
 		if(core)
 			B.forceMove(core.loc)
-	B.ghost_name = G_found.real_name
 	if (G_found.client)
 		G_found.client.mob = B
 	B.verbs += /mob/living/blob/verb/create_node

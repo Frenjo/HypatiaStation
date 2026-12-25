@@ -14,18 +14,7 @@ Gunshots/explosions/opening doors/less rare audio (done)
 /mob/living/carbon
 	var/hal_screwyhud = 0 //1 - critical, 2 - dead, 3 - oxygen indicator, 4 - toxin indicator
 	var/hal_crit = FALSE
-	var/handling_hal = FALSE
 	var/list/decl/hallucination/active_hallucinations // The hallucinations that are currently happening.
-
-/mob/living/carbon/proc/handle_hallucinations()
-	if(handling_hal)
-		return
-	handling_hal = TRUE
-	while(hallucination > 20)
-		sleep(rand(200, 500) / (hallucination / 25))
-		var/decl/hallucination/picked = pick_hallucination()
-		picked?.affect(src)
-	handling_hal = FALSE
 
 // Picks a random hallucination based on their chances, or null if nothing should happen this time.
 /mob/living/carbon/proc/pick_hallucination()
@@ -85,7 +74,6 @@ proc/check_panel(mob/M)
 
 	var/mob/living/carbon/human/my_target = null
 	var/weapon_name = null
-	var/obj/item/weap = null
 	var/image/stand_icon = null
 	var/image/currentimage = null
 	var/icon/base = null
@@ -159,16 +147,16 @@ proc/check_panel(mob/M)
 				if(weapon_name)
 					SOUND_TO(my_target, pick('sound/weapons/melee/genhit1.ogg', 'sound/weapons/melee/genhit2.ogg', 'sound/weapons/melee/genhit3.ogg'))
 					my_target.show_message(SPAN_DANGER("[my_target] has been attacked with [weapon_name] by [src.name]!"), 1)
-					my_target.halloss += 8
+					my_target.take_stamina_damage(8, STAMINA_LOSS_COLLAPSE - 1)
 					if(prob(20))
-						my_target.eye_blurry += 3
+						my_target.adjust_blurriness(3)
 					if(prob(33))
 						if(!locate(/obj/effect/overlay) in my_target.loc)
 							fake_blood(my_target)
 				else
 					SOUND_TO(my_target, pick('sound/weapons/melee/punch1.ogg', 'sound/weapons/melee/punch2.ogg', 'sound/weapons/melee/punch3.ogg', 'sound/weapons/melee/punch4.ogg'))
 					my_target.show_message(SPAN_DANGER("[src.name] has punched [my_target]!"), 1)
-					my_target.halloss += 4
+					my_target.take_stamina_damage(4, STAMINA_LOSS_COLLAPSE - 1)
 					if(prob(33))
 						if(!locate(/obj/effect/overlay) in my_target.loc)
 							fake_blood(my_target)
@@ -230,11 +218,9 @@ var/list/non_fakeattack_weapons = list(
 	if(clone.l_hand)
 		if(!(locate(clone.l_hand) in non_fakeattack_weapons))
 			clone_weapon = clone.l_hand.name
-			F.weap = clone.l_hand
 	else if (clone.r_hand)
 		if(!(locate(clone.r_hand) in non_fakeattack_weapons))
 			clone_weapon = clone.r_hand.name
-			F.weap = clone.r_hand
 
 	F.name = clone.name
 	F.my_target = target
@@ -246,28 +232,5 @@ var/list/non_fakeattack_weapons = list(
 	F.right = image(clone, dir = EAST)
 	F.up = image(clone, dir = NORTH)
 	F.down = image(clone, dir = SOUTH)
-
-//	F.base = new /icon(clone.stand_icon)
-//	F.currentimage = new /image(clone)
-
-/*
-
-
-
-	F.left = new /icon(clone.stand_icon,dir=WEST)
-	for(var/icon/i in clone.overlays)
-		F.left.Blend(i)
-	F.up = new /icon(clone.stand_icon,dir=NORTH)
-	for(var/icon/i in clone.overlays)
-		F.up.Blend(i)
-	F.down = new /icon(clone.stand_icon,dir=SOUTH)
-	for(var/icon/i in clone.overlays)
-		F.down.Blend(i)
-	F.right = new /icon(clone.stand_icon,dir=EAST)
-	for(var/icon/i in clone.overlays)
-		F.right.Blend(i)
-
-	target << F.up
-	*/
 
 	F.updateimage()

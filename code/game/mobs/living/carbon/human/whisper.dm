@@ -33,6 +33,10 @@
 	else
 		speaking = get_default_language()
 
+	// This is already done by handle_speech_problems() if we're whispering through say().
+	if(is_stuttering())
+		message = stutter(message)
+
 	whisper_say(message, speaking, alt_name)
 
 
@@ -49,7 +53,7 @@
 	message = capitalize(trim(message))
 
 	//TODO: handle_speech_problems for silent
-	if(!message || silent || miming)
+	if(!message || is_silenced() || miming)
 		return
 
 	// Mute disability
@@ -58,17 +62,13 @@
 		return
 
 	//TODO: handle_speech_problems
-	if(istype(src.wear_mask, /obj/item/clothing/mask/muzzle))
+	if(is_muzzled())
 		return
 
 	//looks like this only appears in whisper. Should it be elsewhere as well? Maybe handle_speech_problems?
 	var/obj/item/clothing/mask/gas/voice/ninja/ninja_mask = wear_mask
 	if(istype(ninja_mask) && !ninja_mask.is_mimicking())
 		message = ninja_mask.garble_message(message)
-
-	//TODO: handle_speech_problems
-	if(src.stuttering)
-		message = stutter(message)
 
 	var/list/listening = hearers(message_range, src)
 	listening |= src

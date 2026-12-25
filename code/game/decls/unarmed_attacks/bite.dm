@@ -11,7 +11,7 @@
 	edge = TRUE
 
 /decl/unarmed_attack/bite/is_usable(mob/living/carbon/human/user)
-	if(user.wear_mask && istype(user.wear_mask, /obj/item/clothing/mask/muzzle))
+	if(user.is_muzzled())
 		return FALSE
 	return TRUE
 

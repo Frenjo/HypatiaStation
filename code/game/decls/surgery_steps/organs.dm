@@ -1,5 +1,5 @@
 // Procedures in this file: Cutting away, removing, inserting and reattaching internal organs.
-// Brains have their own surgery, see brain.dm.
+// Brains have their own surgery, see brain.dm. Machines use different tools, see machine.dm.
 //////////////////////////////////////////////////////////////////
 //						ORGAN SURGERY							//
 //////////////////////////////////////////////////////////////////
@@ -9,9 +9,10 @@
 	blood_level = 1
 
 	var/uses_cut_away = FALSE // Whether this is for organs which have already been cut away, or ones which haven't.
+	var/for_machines = FALSE // Whether this is for Machines, or for everybody else. See machine.dm for the first kind.
 
 /decl/surgery_step/organ/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	return can_reach(target, target_zone) && length(get_organs(target, target_zone))
+	return can_reach(target, target_zone) && target.runs_on_battery() == for_machines && length(get_organs(target, target_zone))
 
 // Returns TRUE if somebody's opened up enough for the organs in the provided area to be reached.
 /decl/surgery_step/organ/proc/can_reach(mob/living/carbon/human/target, target_zone)
@@ -148,6 +149,7 @@
 	)
 	organ.remove()
 	organ.forceMove(GET_TURF(target))
+	organ.on_taken_out()
 
 /decl/surgery_step/organ/remove/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	..()
@@ -215,7 +217,7 @@
 
 /decl/surgery_step/organ/insert/prepare(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/internal/organ = tool
-	if(isnull(target.species.has_organ[organ.organ_tag]))
+	if(isnull(target.species.organ_types_by_tag[organ.organ_tag]))
 		to_chat(user, SPAN_WARNING("There's nowhere for \the [organ] to go inside of [target]."))
 		return FALSE
 	if(organ.get_surgery_zone() != target_zone)

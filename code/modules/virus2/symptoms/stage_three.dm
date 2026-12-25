@@ -35,7 +35,7 @@
 /decl/virus_symptom/mind/activate(mob/living/carbon/mob, multiplier)
 	if(ishuman(mob))
 		var/mob/living/carbon/human/H = mob
-		var/obj/item/organ/internal/brain/B = H.internal_organs_by_name["brain"]
+		var/obj/item/organ/internal/B = H.get_organ_by_function(/decl/organ_function/thought)
 		if(isnotnull(B) && !B.is_broken())
 			B.take_damage(5)
 	else
@@ -46,14 +46,14 @@
 	stage = 3
 
 /decl/virus_symptom/hallucinations/activate(mob/living/carbon/mob, multiplier)
-	mob.hallucination += 25
+	mob.adjust_hallucinations(25 SECONDS)
 
 /decl/virus_symptom/deaf
 	name = "Hard of Hearing Syndrome"
 	stage = 3
 
 /decl/virus_symptom/deaf/activate(mob/living/carbon/mob, multiplier)
-	mob.ear_deaf = 5
+	mob.set_deafness(5)
 
 /decl/virus_symptom/giggle
 	name = "Uncontrolled Laughter Effect"
@@ -68,7 +68,7 @@
 
 /decl/virus_symptom/confusion/activate(mob/living/carbon/mob, multiplier)
 	to_chat(mob, SPAN_NOTICE("You have trouble telling right and left apart all of a sudden."))
-	mob.confused += 10
+	mob.adjust_confusion(10)
 
 /decl/virus_symptom/mutation
 	name = "DNA Degradation"

@@ -16,13 +16,12 @@
 
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	melee_damage_type = HALLOSS
+	melee_damage_type = STAMINA
 	attacktext = "shocks"
 	attack_sound = 'sound/effects/EMPulse.ogg'
 	friendly = "pinches"
 
 	icon_living = "standard"
-	icon_dead = "unactivated"
 
 	harm_intent_damage = 5
 
@@ -33,6 +32,12 @@
 	max_tox = 0
 	max_co2 = 0
 	unsuitable_atoms_damage = 0
+
+	loot = list(
+		/obj/effect/decal/remains/robot,
+		/obj/item/bluespace_crystal/artificial // Need to ask Ergovisavi whether this should be regular or artificial.
+	)
+	deletes_on_death = TRUE
 
 	// The current amount of resources we have, and the maximum amount we can hold.
 	var/resources = 0
@@ -53,13 +58,9 @@
 	if(statpanel("Status"))
 		stat("Resources:", "[resources]/[max_resources]")
 
-/mob/living/simple/hostile/swarmer/Die()
-	. = ..()
-	var/turf/T = GET_TURF(src)
-	new /obj/effect/decal/remains/robot(T)
-	new /obj/item/bluespace_crystal/artificial(T) // Need to ask Ergovisavi whether this should be regular or artificial.
-	ghostize(FALSE)
-	qdel(src)
+/mob/living/simple/hostile/swarmer/drop_loot(gibbed)
+	..()
+	ghostize(FALSE) // Nothing's left for our player to go back to.
 
 /mob/living/simple/hostile/swarmer/CanPass(atom/movable/mover)
 	if(HAS_PASS_FLAGS(mover, PASS_FLAG_SWARMER))
@@ -79,9 +80,8 @@
 
 /mob/living/simple/hostile/swarmer/emp_act()
 	if(health > 1)
-		health = 1
 		. = ..()
-	health = 0
+	adjustBruteLoss(max(health, 0))
 
 /mob/living/simple/hostile/swarmer/CtrlClickOn(atom/clicked_on)
 	if(next_move > world.time)

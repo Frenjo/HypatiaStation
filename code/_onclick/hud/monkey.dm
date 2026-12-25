@@ -20,6 +20,7 @@
 		/decl/hud_element/toxin,
 		/decl/hud_element/fire,
 		/decl/hud_element/health,
+		/decl/hud_element/stamina,
 		/decl/hud_element/pressure,
 		/decl/hud_element/body_temperature,
 		/decl/hud_element/blind,

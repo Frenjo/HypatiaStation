@@ -288,7 +288,7 @@
 		return ..()
 	if(!match.lit) // Lit matches don't go back in the box.
 		match.lit = TRUE
-		match.damtype = "burn"
+		match.damtype = BURN
 		match.icon_state = "match_lit"
 		START_PROCESSING(PCobj, match)
 		match.update_icon()

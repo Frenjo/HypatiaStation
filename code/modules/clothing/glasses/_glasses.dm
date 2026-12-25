@@ -179,7 +179,7 @@
 	var/up = FALSE
 
 /obj/item/clothing/glasses/welding/attack_self(mob/user)
-	if(user.canmove && !user.stat && !user.restrained())
+	if(user.is_free_to_act())
 		if(up)
 			SET_ITEM_FLAGS(src, ITEM_FLAG_COVERS_EYES)
 			SET_INV_FLAGS(src, INV_FLAG_HIDE_EYES)
@@ -220,8 +220,8 @@
 		var/mob/living/carbon/human/M = loc
 		to_chat(M, SPAN_WARNING("\The [src] overloads and blinds you!"))
 		if(M.glasses == src)
-			M.eye_blind = 3
-			M.eye_blurry = 5
+			M.set_blindness(3)
+			M.set_blurriness(5)
 			M.add_temporary_trait(/decl/trait/nearsighted, /obj/item/clothing/glasses/thermal, 10 SECONDS)
 	..()
 

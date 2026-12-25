@@ -27,7 +27,14 @@
 	blood_color = "#2299FC"
 	flesh_color = "#808D11"
 
-	has_appendix = FALSE
+	organ_types = list(
+		/obj/item/organ/internal/heart/vox,
+		/obj/item/organ/internal/lungs/vox,
+		/obj/item/organ/internal/liver/vox,
+		/obj/item/organ/internal/kidney/vox,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/eyes
+	)
 
 	speech_sounds = list('sound/voice/shriek1.ogg')
 	speech_sound_chance = 20

@@ -96,6 +96,7 @@
 	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
 	sharp = 1
 	edge = 1
+	hostile_use = TRUE
 
 /obj/item/twohanded/dualsaber/initialise()
 	. = ..()

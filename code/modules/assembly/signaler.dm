@@ -74,7 +74,7 @@ Code:
 	. = ..()
 	if(!.)
 		return
-	if(!user.canmove || user.stat || user.restrained() || !in_range(loc, user))
+	if(!user.is_free_to_act() || !in_range(loc, user))
 		return FALSE
 
 /obj/item/assembly/signaler/handle_topic(mob/user, datum/topic_input/topic, topic_result)

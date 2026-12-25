@@ -37,8 +37,7 @@
 		if(isnotnull(beaker))
 			to_chat(user, SPAN_WARNING("The biogenerator is already loaded."))
 			return TRUE
-		user.before_take_item(I)
-		I.forceMove(src)
+		user.drop_from_inventory(I, src)
 		beaker = I
 		updateUsrDialog()
 		update_icon()
@@ -72,8 +71,7 @@
 		if(i >= 10)
 			to_chat(user, SPAN_WARNING("The biogenerator is full! Activate it."))
 			return TRUE
-		user.before_take_item(I)
-		I.forceMove(src)
+		user.drop_from_inventory(I, src)
 		to_chat(user, SPAN_INFO("You put [I.name] in [name]."))
 		return TRUE
 

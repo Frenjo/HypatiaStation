@@ -120,7 +120,8 @@ var/global/floorIsLava = 0
 				body += "<A href='byond://?src=\ref[src];makeanimal=\ref[M]'>Animalize</A> | "
 
 			// DNA2 - Admin Hax
-			if(iscarbon(M))
+			var/mob/living/carbon/target = M
+			if(istype(target))
 				body += "<br><br>"
 				body += "<b>DNA Blocks:</b><br><table border='0'><tr><th>&nbsp;</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>"
 				var/bname
@@ -130,7 +131,7 @@ var/global/floorIsLava = 0
 					bname = assigned_blocks[block]
 					body += "<td>"
 					if(bname)
-						var/bstate = M.dna.GetSEState(block)
+						var/bstate = target.dna.GetSEState(block)
 						var/bcolor = "[(bstate)?"#006600":"#ff0000"]"
 						body += "<A href='byond://?src=\ref[src];togmutate=\ref[M];block=[block]' style='color:[bcolor];'>[bname]</A><sub>[block]</sub>"
 					else
@@ -877,7 +878,7 @@ var/global/floorIsLava = 0
 			return 2
 		return 1
 
-	for(var/datum/disease/D in M.viruses)
+	for(var/datum/disease/D in astype(M, /mob/living)?.viruses)
 		if(istype(D, /datum/disease/jungle_fever))
 			if(IS_GAME_MODE(/datum/game_mode/monkey))
 				return 2
@@ -1039,7 +1040,7 @@ var/global/floorIsLava = 0
 	set name = "Weaken"
 	set desc = "Anti griffin', weaken!"
 
-	M.SetWeakened(200)
+	M.SetWeakened(200, TRUE)
 
 	log_admin("[key_name(usr)] weakened [key_name(M)].")
 	message_admins("\blue [key_name(usr)] weakened [key_name(M)].",1)

@@ -220,7 +220,7 @@
 	..()
 	if(stat & (NOPOWER | BROKEN))
 		return TRUE
-	if(usr.restrained() || usr.lying || usr.stat)
+	if(usr.is_helpless())
 		return TRUE
 	if(!usr.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(usr)
@@ -252,7 +252,7 @@
 		return FALSE
 	if((stat & NOPOWER) && power_usage[power_state] != 0)
 		return FALSE
-	if(user.restrained() || user.lying || user.stat)
+	if(user.is_helpless())
 		return FALSE
 	if(!can_access_topic(user))
 		FEEDBACK_ACCESS_DENIED(user)
@@ -300,7 +300,7 @@
 /obj/machinery/attack_hand(mob/user)
 	if(stat & (NOPOWER | BROKEN | MAINT))
 		return TRUE
-	if(user.lying || user.stat)
+	if(user.is_lying_down() || user.stat)
 		return TRUE
 	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)

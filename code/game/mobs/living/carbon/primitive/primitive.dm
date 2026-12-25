@@ -11,11 +11,11 @@
 	update_icon = 0		///no need to call regenerate_icon
 
 	hud_type = /datum/hud/nymph
+	strip_delay = 3 SECONDS
 
 	mob_swap_flags = MONKEY|SLIME|SIMPLE_ANIMAL
 	mob_push_flags = MONKEY|SLIME|SIMPLE_ANIMAL|ALIEN
 
-	var/obj/item/clothing/head/head = null	// The hat that it's wearing.
 	var/obj/item/card/id/id_store = null	// Fix for station bounced radios -- Skie
 	var/greaterform								// The species that this turns into when humanised.
 	var/original_name = null					// The name of the person that this used to be, or null if it's never been one.
@@ -40,10 +40,6 @@
 		dna.real_name = real_name
 		dna.ResetSE()
 		dna.ResetUI()
-		//dna.uni_identity = "00600200A00E0110148FC01300B009"
-		//dna.SetUI(list(0x006,0x002,0x00A,0x00E,0x011,0x014,0x8FC,0x013,0x00B,0x009))
-		//dna.struc_enzymes = "43359156756131E13763334D1C369012032164D4FE4CD61544B6C03F251B6C60A42821D26BA3B0FD6"
-		//dna.SetSE(list(0x433,0x591,0x567,0x561,0x31E,0x137,0x633,0x34D,0x1C3,0x690,0x120,0x321,0x64D,0x4FE,0x4CD,0x615,0x44B,0x6C0,0x3F2,0x51B,0x6C6,0x0A4,0x282,0x1D2,0x6BA,0x3B0,0xFD6))
 		dna.unique_enzymes = md5(name)
 
 		// We're a lesser form.
@@ -84,29 +80,6 @@
 
 	. += CONFIG_GET(/decl/configuration_entry/monkey_delay)
 
-/mob/living/carbon/primitive/can_handle_topic(mob/user)
-	. = ..()
-	if(!.)
-		return
-	if(user.stat || user.restrained())
-		return FALSE
-	if(!in_range(src, user))
-		return FALSE
-
-/mob/living/carbon/primitive/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("item"))
-		var/obj/effect/equip_e/primitive/O = new /obj/effect/equip_e/primitive()
-		O.source = user
-		O.target = src
-		O.item = user.get_active_hand()
-		O.s_loc = user.loc
-		O.t_loc = loc
-		O.place = topic.get_str("item")
-		requests += O
-		spawn(0)
-			O.process()
-
 /mob/living/carbon/primitive/meteorhit(obj/O as obj)
 	visible_message(SPAN_WARNING("[src] has been hit by [O]!"))
 	if(health > 0)
@@ -114,7 +87,7 @@
 		adjustBruteLoss(30)
 		if ((O.icon_state == "flaming" && !( shielded )))
 			adjustFireLoss(40)
-		health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+		updatehealth()
 	return
 
 //mob/living/carbon/primitive/bullet_act(var/obj/projectile/Proj)taken care of in living
@@ -125,13 +98,13 @@
 	if(M.a_intent == INTENT_HELP)
 		help_shake_act(M)
 	else
-		if(M.a_intent == INTENT_HARM && !istype(M.wear_mask, /obj/item/clothing/mask/muzzle))
+		if(M.a_intent == INTENT_HARM && !M.is_muzzled())
 			if ((prob(75) && health > 0))
 				playsound(loc, 'sound/weapons/melee/bite.ogg', 50, 1, -1)
 				visible_message(SPAN_DANGER("[M] bites [src]!")) // "bites" sounds much better than "has bit" or "has bitten"
 				var/damage = rand(1, 5)
 				adjustBruteLoss(damage)
-				health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+				updatehealth()
 				if(iscarbon(M))
 					var/mob/living/carbon/biter = M
 					biter.spread_jungle_fever(src)
@@ -155,8 +128,7 @@
 				if(G.cell.charge >= 2500)
 					G.cell.use(2500)
 					Weaken(5)
-					if (stuttering < 5)
-						stuttering = 5
+					make_stutter(5)
 					Stun(5)
 
 					visible_message(
@@ -179,7 +151,7 @@
 				var/damage = rand(5, 10)
 				if (prob(40))
 					damage = rand(10, 15)
-					if (paralysis < 5)
+					if (get_status_effect_time(/datum/status_effect/incapacitating/paralysed) < 10 SECONDS)
 						Paralyse(rand(10, 15))
 						spawn(0)
 							visible_message(SPAN_DANGER("[M] knocks out [src]!"))
@@ -194,19 +166,13 @@
 				if (M == src || anchored)
 					return
 
-				var/obj/item/grab/G = new /obj/item/grab(M, src )
-
-				M.put_in_active_hand(G)
-
-				grabbed_by += G
-				G.synch()
-
-				LAssailant = M
+				if(!get_grabbed_by(M))
+					return
 
 				playsound(loc, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)
 				visible_message(SPAN_WARNING("[M] grabs [src] passively."))
 			else
-				if (!( paralysis ))
+				if (!( is_paralysed() ))
 					if (prob(25))
 						Paralyse(2)
 						playsound(loc, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)
@@ -255,8 +221,7 @@
 				visible_message(SPAN_DANGER("\The [M] shocks [src]!"))
 
 				Weaken(power)
-				if(stuttering < power)
-					stuttering = power
+				make_stutter(power)
 				Stun(power)
 
 				make_sparks(5, TRUE, src)
@@ -281,8 +246,6 @@
 				stat("Genetic Damage Time", mind.changeling.geneticdamage)
 	return
 
-/mob/living/carbon/primitive/var/temperature_resistance = T0C + 75
-
 /mob/living/carbon/primitive/emp_act(severity)
 	if(id_store) id_store.emp_act(severity)
 	..()
@@ -295,16 +258,16 @@
 		if(EX_ACT_DEVASTATING)
 			if(stat != DEAD)
 				adjustBruteLoss(200)
-				health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+				updatehealth()
 		if(EX_ACT_HEAVY)
 			if(stat != DEAD)
 				adjustBruteLoss(60)
 				adjustFireLoss(60)
-				health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+				updatehealth()
 		if(EX_ACT_LIGHT)
 			if(stat != DEAD)
 				adjustBruteLoss(30)
-				health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+				updatehealth()
 			if(prob(50))
 				Paralyse(10)
 		else
@@ -313,7 +276,7 @@
 /mob/living/carbon/primitive/blob_act()
 	if(stat != DEAD)
 		adjustFireLoss(60)
-		health = 100 - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+		updatehealth()
 	if(prob(50))
 		Paralyse(10)
 	if(stat == DEAD && client)

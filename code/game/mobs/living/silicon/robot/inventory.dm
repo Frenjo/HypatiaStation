@@ -82,11 +82,17 @@
 	updateicon()
 
 // Empties the module slot of anything which gets used up or taken away.
-/mob/living/silicon/robot/u_equip(obj/W)
-	. = ..()
-	var/slot = module_slots.Find(W)
-	if(slot)
-		empty_module_slot(slot)
+/mob/living/silicon/robot/drop_from_inventory(obj/item/item, atom/destination = null)
+	var/slot = module_slots.Find(item)
+	if(!slot)
+		return ..()
+
+	empty_module_slot(slot)
+	if(!GC_DESTROYED(item))
+		item.reset_plane_and_layer()
+		item.forceMove(destination || loc)
+		item.dropped(src)
+	return TRUE
 
 // Opens our model's inventory, or closes it if it's already open.
 /mob/living/silicon/robot/proc/toggle_module_inventory()

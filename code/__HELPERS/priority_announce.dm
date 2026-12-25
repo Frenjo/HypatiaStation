@@ -28,7 +28,7 @@
 
 	// Actually does the announcement.
 	for_no_type_check(var/mob/M, GLOBL.player_list)
-		if(!M.ear_deaf)
+		if(!M.is_deaf())
 			to_chat(M, "<div class='priority_announce'>[announcement]</div>")
 			SOUND_TO(M, sound)
 
@@ -41,7 +41,7 @@
 		return
 
 	for_no_type_check(var/mob/M, GLOBL.player_list)
-		if(!M.ear_deaf)
+		if(!M.is_deaf())
 			var/announcement = "<b><font size=3><font color=red>[title]</font color><br>[message]</font size></b>"
 			to_chat(M, "<div class='minor_announce'>[announcement]</div>")
 			if(!silent)

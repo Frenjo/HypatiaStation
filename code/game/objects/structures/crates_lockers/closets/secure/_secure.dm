@@ -121,7 +121,7 @@
 	if(src.allowed(user))
 		src.locked = !src.locked
 		for(var/mob/O in viewers(user, 3))
-			if((O.client && !(O.blinded)))
+			if(O.client && !O.is_sightless())
 				to_chat(O, SPAN_NOTICE("The locker has been [locked ? null : "un"]locked by [user]."))
 		update_icon()
 	else
@@ -132,7 +132,7 @@
 	set name = "Toggle Lock"
 	set src in oview(1) // One square distance
 
-	if(!usr.canmove || usr.stat || usr.restrained()) // Don't use it if you're not able to! Checks for stuns, ghost and restrain
+	if(!usr.is_free_to_act()) // Don't use it if you're not able to! Checks for stuns, ghost and restrain
 		return
 
 	if(ishuman(usr))

@@ -28,7 +28,7 @@
 	var/up = 0
 
 /obj/item/clothing/head/welding/attack_self(mob/user)
-	if(user.canmove && !user.stat && !user.restrained())
+	if(user.is_free_to_act())
 		if(up)
 			up = !up
 			SET_ITEM_FLAGS(src, (ITEM_FLAG_COVERS_EYES | ITEM_FLAG_COVERS_MOUTH))
@@ -141,6 +141,11 @@
 	var/icon/mob
 	var/icon/mob2
 	siemens_coefficient = 1.5
+
+/obj/item/clothing/head/kitty/equipped(mob/user, slot)
+	. = ..()
+	if(slot == SLOT_ID_HEAD)
+		update_icon(user) // They match whatever colour hair somebody has.
 
 /obj/item/clothing/head/kitty/update_icon(mob/living/carbon/human/user)
 	if(!istype(user))

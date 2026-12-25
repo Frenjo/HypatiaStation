@@ -220,7 +220,7 @@
 		to_chat(src, "You cannot do that in your current state.")
 		return
 
-	if(isnull(host.internal_organs_by_name["brain"])) //this should only run in admin-weirdness situations, but it's here non the less - RR
+	if(!host.has_brain()) //this should only run in admin-weirdness situations, but it's here non the less - RR
 		to_chat(src, SPAN_WARNING("There is no brain here for us to command!"))
 		return
 

@@ -23,7 +23,7 @@
 			to_chat(src, "You are unable to emote.")
 		return
 
-	if(m_type == EMOTE_AUDIBLE && istype(wear_mask, /obj/item/clothing/mask/muzzle))
+	if(m_type == EMOTE_AUDIBLE && is_muzzled())
 		return
 
 	if(!message)

@@ -31,7 +31,7 @@
 	group = HUD_GROUP_PERMANENT
 
 /decl/hud_element/internals/setup(atom/movable/screen/screen, datum/hud/hud)
-	if(isnotnull(hud.owner.internal)) // They may already be running on internals.
+	if(isnotnull(astype(hud.owner, /mob/living)?.internal)) // They may already be running on internals.
 		screen.icon_state = "internal1"
 	hud.internals_icon = screen
 

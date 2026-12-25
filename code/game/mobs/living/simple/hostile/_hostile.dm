@@ -10,6 +10,8 @@
 	var/vision_range = 9
 	var/break_stuff_probability = 10
 	var/destroy_surroundings = 1
+	var/knockdown_chance = 0 // The percentage chance of each attack knocking somebody down.
+	var/knockdown_strength = 3 // How long for, passed to Weaken().
 
 /mob/living/simple/hostile/New()
 	. = ..()
@@ -100,6 +102,9 @@
 	if(isliving(target))
 		var/mob/living/L = target
 		L.attack_animal(src)
+		if(knockdown_chance && prob(knockdown_chance))
+			L.Weaken(knockdown_strength)
+			L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))
 		return L
 	if(ismecha(target))
 		var/obj/mecha/M = target
@@ -127,16 +132,9 @@
 			L.Add(M)
 	return L
 
-/mob/living/simple/hostile/Die()
-	. = ..()
-	walk(src, 0)
-
 /mob/living/simple/hostile/Life()
 	. = ..()
-	if(!.)
-		walk(src, 0)
-		return FALSE
-	if(client)
+	if(!. || client)
 		return FALSE
 
 	if(!stat)

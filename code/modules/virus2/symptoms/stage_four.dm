@@ -22,7 +22,7 @@
 	stage = 4
 
 /decl/virus_symptom/dead_ear/activate(mob/living/carbon/mob, multiplier)
-	mob.ear_deaf = max(mob.ear_deaf, 20)
+	mob.deafen(20)
 
 /decl/virus_symptom/monkey
 	name = "Monkism Syndrome"

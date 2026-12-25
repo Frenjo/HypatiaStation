@@ -9,12 +9,17 @@
 /decl/hud_element/health/human
 	screen_type = /atom/movable/screen/status/health/human
 
-/decl/hud_element/health/alien
-	screen_loc = UI_ALIEN_HEALTH
-
 /decl/hud_element/health/robot
 	screen_type = /atom/movable/screen/status/health/robot
-	screen_loc = UI_BORG_HEALTH
+
+/decl/hud_element/stamina
+	screen_type = /atom/movable/screen/status/stamina
+	uses_style = FALSE
+	group = HUD_GROUP_PERMANENT
+	updates = TRUE
+
+/decl/hud_element/stamina/setup(atom/movable/screen/screen, datum/hud/hud)
+	hud.stamina_icon = screen
 
 /decl/hud_element/oxygen
 	screen_type = /atom/movable/screen/status/oxygen
@@ -26,6 +31,7 @@
 
 // This and the fire warning don't do anything for cyborgs yet.
 /decl/hud_element/oxygen/robot
+	screen_loc = UI_BORG_OXYGEN
 	updates = FALSE
 
 /decl/hud_element/toxin
@@ -33,16 +39,10 @@
 	group = HUD_GROUP_PERMANENT
 	updates = TRUE
 
-/decl/hud_element/toxin/alien
-	screen_loc = UI_ALIEN_TOXIN
-
 /decl/hud_element/fire
 	screen_type = /atom/movable/screen/status/fire
 	group = HUD_GROUP_PERMANENT
 	updates = TRUE
-
-/decl/hud_element/fire/alien
-	screen_loc = UI_ALIEN_FIRE
 
 /decl/hud_element/fire/robot
 	updates = FALSE
@@ -60,7 +60,7 @@
 /decl/hud_element/body_temperature/human
 	screen_type = /atom/movable/screen/status/body_temperature/human
 
-// This has never been shown, it would be underneath the health indicator.
+// This has never been shown.
 /decl/hud_element/body_temperature/robot
 	screen_type = /atom/movable/screen/status/body_temperature/robot
 	uses_style = FALSE
@@ -68,6 +68,13 @@
 
 /decl/hud_element/nutrition
 	screen_type = /atom/movable/screen/status/nutrition
+	group = HUD_GROUP_PERMANENT
+	updates = TRUE
+
+// Machines have this instead of being hungry.
+/decl/hud_element/charge
+	screen_type = /atom/movable/screen/status/charge
+	uses_style = FALSE
 	group = HUD_GROUP_PERMANENT
 	updates = TRUE
 

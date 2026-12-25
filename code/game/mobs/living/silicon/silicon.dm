@@ -27,11 +27,24 @@
 	var/list/lawcheck = list() // Starts from law zero, so this is always one ahead of the law's number.
 	var/list/ioncheck = list()
 
+	// Generic list for proc holders. Only way I can see to enable certain verbs/procs. Should be modified if needed.
+	// Unlike the spell list, this would only store the object in contents, not an object in itself.
+	// It's also possible to attach verb procs from these objects to right-click menus, which requires creating a verb for the object proc holder.
+	var/list/proc_holder_list = list() // Right now unused.
+
 /mob/living/silicon/New()
 	LAZYINITALIST(hud_list)
 	speech_synthesizer_langs = list()
 	. = ..()
 	add_silicon_verbs()
+
+// Only being hit and burnt matters to us, as we can't suffocate or be poisoned. The AI has its own way of doing this.
+/mob/living/silicon/get_total_damage()
+	return getBruteLoss() + getFireLoss()
+
+// We never sleep.
+/mob/living/silicon/is_immune_to_status_effect(effect_type)
+	return ispath(effect_type, /datum/status_effect/incapacitating/sleeping) || ..()
 
 // Returns the body that our player is using, which is different from us while they're controlling a shell.
 /mob/living/silicon/proc/get_active_body()
@@ -107,6 +120,11 @@
 /mob/living/silicon/restrained()
 	return FALSE
 
+// Most of us can't ever move or fall over, only robots can.
+/mob/living/silicon/update_canmove()
+	canmove = FALSE
+	return canmove
+
 /mob/living/silicon/emp_act(severity)
 	switch(severity)
 		if(1)
@@ -144,25 +162,6 @@
 
 /mob/living/silicon/apply_effect(effect = 0, effecttype = STUN, blocked = 0)
 	return FALSE//The only effect that can hit them atm is flashes and they still directly edit so this works for now
-/*
-	if(!effect || (blocked >= 2))	return 0
-	switch(effecttype)
-		if(STUN)
-			stunned = max(stunned,(effect/(blocked+1)))
-		if(WEAKEN)
-			weakened = max(weakened,(effect/(blocked+1)))
-		if(PARALYZE)
-			paralysis = max(paralysis,(effect/(blocked+1)))
-		if(IRRADIATE)
-			radiation += min((effect - (effect*getarmor(null, "rad"))), 0)//Rads auto check armor
-		if(STUTTER)
-			stuttering = max(stuttering,(effect/(blocked+1)))
-		if(EYE_BLUR)
-			eye_blurry = max(eye_blurry,(effect/(blocked+1)))
-		if(DROWSY)
-			drowsyness = max(drowsyness,(effect/(blocked+1)))
-	updatehealth()
-	return 1*/
 
 /mob/living/silicon/ex_act(severity)
 	if(!blinded)
@@ -224,20 +223,6 @@
 
 /mob/living/silicon/binarycheck()
 	return on_station_network
-
-/proc/islinked(mob/living/silicon/robot/bot, mob/living/silicon/ai/ai)
-	if(!istype(bot) || !istype(ai))
-		return FALSE
-	if(bot.connected_ai == ai)
-		return TRUE
-	return FALSE
-
-/mob/living/silicon/proc/damage_mob(brute = 0, fire = 0, tox = 0)
-	return
-
-// Returns the health that we have to be below to die.
-/mob/living/silicon/proc/get_death_health()
-	return CONFIG_GET(/decl/configuration_entry/health_threshold_dead)
 
 // Returns the icon state that our HUD's health display uses while we're alive.
 /mob/living/silicon/proc/get_health_icon_state()

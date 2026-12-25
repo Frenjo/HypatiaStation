@@ -67,10 +67,6 @@
 		else if(M.stat == DEAD && (M.client.prefs.toggles & CHAT_DEAD)) // Show the message to regular ghosts with deadchat toggled on.
 			M.show_message("[chat_tag] [rendered]", 2) //Takes into account blindness and such.
 
-/mob/proc/say_understands_language(mob/other, decl/language/speaking = null)
-	if(isnotnull(speaking)) // Language check.
-		return universal_speak || (speaking in languages)
-
 /mob/proc/say_understands(mob/other, decl/language/speaking = null)
 	if(stat == DEAD) //Dead
 		return TRUE
@@ -95,7 +91,7 @@
 	if(!(speaking in languages))
 		return FALSE
 	if(HAS_LANGUAGE_FLAGS(speaking, LANGUAGE_FLAG_NONVERBAL))
-		if((has_trait(/decl/trait/blind) || blinded || stat) || !(other in view(src)))
+		if((has_trait(/decl/trait/blind) || is_sightless() || stat) || !(other in view(src)))
 			return FALSE
 	return TRUE
 
@@ -117,9 +113,9 @@
 		speech_style = speaking.colour
 	else if(length(speak_emote))
 		speech_verb = pick(speak_emote)
-	else if(src.stuttering)
+	else if(is_stuttering())
 		speech_verb = "stammers"
-	else if(src.slurring)
+	else if(is_slurring())
 		speech_verb = "slurrs"
 	else if(ending == "?")
 		speech_verb = "asks"
@@ -131,14 +127,6 @@
 			speech_verb = "gibbers"
 
 	return "<span class='say_quote'>[speech_verb],</span> \"<span class='[speech_style]'>[text]</span>\""
-
-/mob/proc/get_ear()
-	// returns an atom representing a location on the map from which this
-	// mob can hear things
-
-	// should be overloaded for all mobs whose "ear" is separate from their "mob"
-
-	return GET_TURF(src)
 
 /mob/proc/say_test(text)
 	var/ending = copytext(text, length(text))

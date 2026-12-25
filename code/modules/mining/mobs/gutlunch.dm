@@ -6,6 +6,7 @@
 	icon_state = "gutlunch"
 
 	death_message = "is pulped into bugmash."
+	deletes_on_death = TRUE
 
 	a_intent = "help"
 	factions = list("neutral", "mining")
@@ -13,7 +14,6 @@
 	friendly = "pinches"
 
 	icon_living = "gutlunch"
-	icon_dead = "gutlunch"
 
 	speak_emote = list("warbles", "quavers")
 	speak_chance = 1
@@ -44,11 +44,6 @@
 /mob/living/simple/gutlunch/Destroy()
 	QDEL_NULL(nutrient_sac)
 	return ..()
-
-/mob/living/simple/gutlunch/Die()
-	visible_message("<b>\The [src]</b> [get_death_message()]")
-	. = ..()
-	qdel(src)
 
 /mob/living/simple/gutlunch/regenerate_icons()
 	cut_overlays()

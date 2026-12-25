@@ -20,6 +20,7 @@
 	factions = list("goat")
 	attacktext = "kicks"
 	health = 40
+	maxHealth = 40
 	melee_damage_lower = 1
 	melee_damage_upper = 5
 	var/datum/reagents/udder = null

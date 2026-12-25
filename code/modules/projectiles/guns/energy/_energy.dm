@@ -84,6 +84,38 @@
 		return ..()
 	next_fire_mode(user)
 
+// Clicking on somebody that we're tasing lets go of them, and we can't do anything else until then.
+/obj/item/gun/energy/attack(atom/A, mob/living/user, def_zone)
+	var/datum/component/taser_wire/wires = get_component(/datum/component/taser_wire)
+	if(isnotnull(wires) && A == wires.victim)
+		wires.detach()
+		return
+	return ..()
+
+/obj/item/gun/energy/afterattack(atom/A, mob/living/user, adjacent, params)
+	var/datum/component/taser_wire/wires = get_component(/datum/component/taser_wire)
+	if(isnotnull(wires) && !adjacent)
+		wires.try_let_go(user, A)
+		return
+	return ..()
+
+/obj/item/gun/energy/Fire(atom/target, mob/living/user, params, point_blank = FALSE, reflex = FALSE)
+	var/datum/component/taser_wire/wires = get_component(/datum/component/taser_wire)
+	if(isnotnull(wires))
+		to_chat(user, SPAN_WARNING("You're still tasing [wires.victim]!"))
+		return
+	return ..()
+
+// We have to stay in their hands, and cyborgs have to keep us selected.
+/obj/item/gun/energy/keep_tasing(atom/movable/shooter, seconds)
+	var/mob/user = shooter
+	if(!istype(user) || (user.get_active_hand() != src && user.get_inactive_hand() != src))
+		return FALSE
+	if(!get_shot_cell()?.use(charge_cost * TASER_POWER_USE * seconds))
+		return FALSE
+	update_icon()
+	return TRUE
+
 /obj/item/gun/energy/emp_act(severity)
 	. = ..()
 	power_supply.use(round(power_supply.maxcharge / severity))

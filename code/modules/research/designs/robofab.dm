@@ -324,3 +324,31 @@
 	desc = "Allows for the construction of mechanical eyes."
 	materials = alist(/decl/material/steel = 2 MATERIAL_SHEETS, /decl/material/glass = 2 MATERIAL_SHEETS)
 	build_path = /obj/item/organ/internal/eyes/mechanical
+
+// Machine Organs
+// These are only ever replacements for what a Machine starts with, so they don't take any research.
+/datum/design/robofab/machine_organ
+	build_time = 25 SECONDS
+	categories = list("Machine Organs")
+	name_prefix = "Machine Organ Design"
+
+/datum/design/robofab/machine_organ/battery
+	name = "Microbattery"
+	desc = "Allows for the construction of the batteries that Machines run on."
+	req_tech = alist(/decl/tech/engineering = 1, /decl/tech/power_storage = 1)
+	materials = alist(/decl/material/steel = 4 MATERIAL_SHEETS, /decl/material/glass = 1 MATERIAL_SHEET)
+	build_path = /obj/item/organ/internal/battery
+
+/datum/design/robofab/machine_organ/cooling_unit
+	name = "Cooling Unit"
+	desc = "Allows for the construction of the cooling units that stop Machines from overheating."
+	req_tech = alist(/decl/tech/engineering = 1, /decl/tech/materials = 1)
+	materials = alist(/decl/material/steel = 5 MATERIAL_SHEETS)
+	build_path = /obj/item/organ/internal/cooling_unit
+
+/datum/design/robofab/machine_organ/optical_sensors
+	name = "Optical Sensors"
+	desc = "Allows for the construction of the optical sensors that Machines see with."
+	req_tech = alist(/decl/tech/engineering = 1, /decl/tech/magnets = 1)
+	materials = alist(/decl/material/steel = 2 MATERIAL_SHEETS, /decl/material/glass = 2 MATERIAL_SHEETS)
+	build_path = /obj/item/organ/internal/eyes/optical_sensors

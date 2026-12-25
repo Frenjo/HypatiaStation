@@ -117,6 +117,7 @@
 	throwforce = 10.0
 	sharp = 1
 	edge = 1
+	hostile_use = TRUE
 
 /obj/item/kitchen/utensil/knife/suicide_act(mob/user)
 	user.visible_message(pick( \
@@ -201,6 +202,7 @@
 	attack_verb = list("cleaved", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
 	sharp = 1
 	edge = 1
+	hostile_use = TRUE
 
 /obj/item/butch/attack(mob/living/carbon/M, mob/living/carbon/user)
 	playsound(loc, 'sound/weapons/melee/bladeslice.ogg', 50, 1, -1)
@@ -219,6 +221,7 @@
 	throw_speed = 2
 	throw_range = 7
 	attack_verb = list("bashed", "battered", "bludgeoned", "thrashed", "whacked") //I think the rollingpin attackby will end up ignoring this anyway.
+	hostile_use = TRUE
 
 /obj/item/kitchen/rollingpin/attack(mob/living/M, mob/living/user)
 	if(user.fumbles())
@@ -251,12 +254,12 @@
 				else
 					H.Stun(time)
 				if(H.stat != DEAD)
-					H.stat = 1
+					H.set_stat(UNCONSCIOUS)
 				user.visible_message("\red <B>[H] has been knocked unconscious!</B>", "\red <B>You knock [H] unconscious!</B>")
 				return
 			else
 				H.visible_message("\red [user] tried to knock [H] unconscious!", "\red [user] tried to knock you unconscious!")
-				H.eye_blurry += 3
+				H.adjust_blurriness(3)
 	return ..()
 
 /*
@@ -273,6 +276,7 @@
 	throw_range = 5
 	obj_flags = OBJ_FLAG_CONDUCT
 	matter_amounts = alist(/decl/material/steel = 3000)
+	hostile_use = TRUE
 	/* // NOPE
 	var/food_total= 0
 	var/burger_amt = 0

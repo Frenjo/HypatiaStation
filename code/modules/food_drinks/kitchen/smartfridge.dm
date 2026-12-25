@@ -129,8 +129,7 @@
 		if(length(contents) >= max_n_of_items)
 			to_chat(user, SPAN_NOTICE("\The [src] is full."))
 			return TRUE
-		user.before_take_item(I)
-		I.forceMove(src)
+		user.drop_from_inventory(I, src)
 		if(item_quants[I.name])
 			item_quants[I.name]++
 		else

@@ -28,6 +28,8 @@
 	max_co2 = 0
 	minbodytemp = 0
 
+	deletes_on_death = TRUE
+
 	factions = list("mimic")
 	move_to_delay = 8
 
@@ -35,10 +37,6 @@
 	. = ..()
 	if(. && . != target) // Only for new targets.
 		custom_emote(EMOTE_VISIBLE, "growls at [.]")
-
-/mob/living/simple/hostile/mimic/death()
-	..()
-	qdel(src)
 
 //
 // Crate Mimic
@@ -49,6 +47,9 @@
 /mob/living/simple/hostile/mimic/crate
 
 	attacktext = "bites"
+
+	knockdown_chance = 15
+	knockdown_strength = 2
 
 	stop_automated_movement = TRUE
 	wander = FALSE
@@ -87,9 +88,8 @@
 		visible_message("<b>[src]</b> starts to move!")
 		attempt_open = 1
 
-/mob/living/simple/hostile/mimic/crate/adjustBruteLoss(var/damage)
+/mob/living/simple/hostile/mimic/crate/react_to_damage()
 	trigger()
-	..(damage)
 
 /mob/living/simple/hostile/mimic/crate/LoseTarget()
 	..()
@@ -99,21 +99,12 @@
 	..()
 	icon_state = initial(icon_state)
 
-/mob/living/simple/hostile/mimic/crate/Die()
-
+/mob/living/simple/hostile/mimic/crate/drop_loot(gibbed)
 	var/obj/structure/closet/crate/C = new /obj/structure/closet/crate(GET_TURF(src))
 	// Put loot in crate
 	for(var/obj/O in src)
 		O.forceMove(C)
 	..()
-
-/mob/living/simple/hostile/mimic/crate/AttackingTarget()
-	. =..()
-	var/mob/living/L = .
-	if(istype(L))
-		if(prob(15))
-			L.Weaken(2)
-			L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))
 
 //
 // Copy Mimic
@@ -125,15 +116,17 @@ var/global/list/protected_objects = list(/obj/structure/table, /obj/structure/ca
 
 	health = 100
 	maxHealth = 100
+
+	knockdown_strength = 1
+
 	var/mob/living/creator = null // the creator
 	var/destroy_objects = 0
-	var/knockdown_people = 0
 
 /mob/living/simple/hostile/mimic/copy/New(loc, var/obj/copy, var/mob/living/creator)
 	..(loc)
 	CopyObject(copy, creator)
 
-/mob/living/simple/hostile/mimic/copy/Die()
+/mob/living/simple/hostile/mimic/copy/drop_loot(gibbed)
 	var/turf/T = GET_TURF(src)
 	for_no_type_check(var/atom/movable/mover, src)
 		mover.forceMove(T)
@@ -155,20 +148,20 @@ var/global/list/protected_objects = list(/obj/structure/table, /obj/structure/ca
 		icon_living = icon_state
 
 		if(istype(O, /obj/structure))
-			health = (anchored * 50) + 50
+			maxHealth = (anchored * 50) + 50
 			destroy_objects = 1
 			if(O.density && O.anchored)
-				knockdown_people = 1
+				knockdown_chance = 15
 				melee_damage_lower *= 2
 				melee_damage_upper *= 2
 		else if(isitem(O))
 			var/obj/item/I = O
-			health = 15 * I.w_class
+			maxHealth = 15 * I.w_class
 			melee_damage_lower = 2 + I.force
 			melee_damage_upper = 2 + I.force
 			move_to_delay = 2 * I.w_class
 
-		maxHealth = health
+		updatehealth()
 		if(creator)
 			src.creator = creator
 			factions += "\ref[creator]" // very unique
@@ -178,12 +171,3 @@ var/global/list/protected_objects = list(/obj/structure/table, /obj/structure/ca
 /mob/living/simple/hostile/mimic/copy/DestroySurroundings()
 	if(destroy_objects)
 		..()
-
-/mob/living/simple/hostile/mimic/copy/AttackingTarget()
-	. =..()
-	if(knockdown_people)
-		var/mob/living/L = .
-		if(istype(L))
-			if(prob(15))
-				L.Weaken(1)
-				L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))

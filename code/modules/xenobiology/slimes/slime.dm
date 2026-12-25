@@ -3,7 +3,6 @@
 	icon = 'icons/mob/simple/slimes.dmi'
 	icon_state = "grey baby slime"
 	icon_living = "grey baby slime"
-	icon_dead = "grey baby slime dead"
 
 	pass_flags = PASS_FLAG_TABLE
 	speak_emote = list("hums", "chirps")
@@ -17,6 +16,8 @@
 	response_harm = "stomps on"
 
 	emote_see = list("jiggles.", "bounces in place.")
+
+	death_message = /mob/living::death_message
 
 	see_in_dark = 8
 	update_slimes = 0
@@ -105,12 +106,9 @@
 			stat(null, "You can [isslimeadult(src) ? "reproduce" : "evolve"]!")
 		stat(null,"Power Level: [powerlevel]")
 
-// Other animals only change their health directly, but ours is worked out from our damage in updatehealth().
-/mob/living/simple/slime/adjustBruteLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE
-	bruteloss = clamp(bruteloss + amount, 0, maxHealth * 2)
-	updatehealth()
+// Every kind of damage matters to us, unlike to other animals. Burns still can't hurt us, as adjustFireLoss() only heals them.
+/mob/living/simple/slime/get_total_damage()
+	return getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss()
 
 /mob/living/simple/slime/adjustFireLoss(amount)
 	..(-abs(amount)) // Heals them
@@ -181,10 +179,6 @@
 	return
 
 
-/mob/living/simple/slime/u_equip(obj/item/W)
-	return
-
-
 /mob/living/simple/slime/attack_ui(slot)
 	return
 
@@ -234,7 +228,7 @@
 	if(M.a_intent == INTENT_HELP)
 		visible_message(SPAN_INFO("[M] [response_help] [src]."))
 		return
-	if(istype(wear_mask, /obj/item/clothing/mask/muzzle))
+	if(is_muzzled())
 		return
 	if(health > 0)
 		attacked += 10
@@ -328,14 +322,8 @@
 		if(INTENT_GRAB)
 			if(M == src)
 				return
-			var/obj/item/grab/G = new /obj/item/grab(M, src)
-
-			M.put_in_active_hand(G)
-
-			grabbed_by += G
-			G.synch()
-
-			LAssailant = M
+			if(!get_grabbed_by(M))
+				return
 
 			playsound(loc, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)
 			visible_message(SPAN_WARNING("[M] has grabbed [src] passively!"))
@@ -373,8 +361,6 @@
 	return FALSE
 
 
-/mob/living/simple/slime/var/co2overloadtime = null
-/mob/living/simple/slime/var/temperature_resistance = T0C+75
 
 
 /mob/living/simple/slime/show_inv(mob/user)
@@ -386,14 +372,6 @@
 	SHOW_BROWSER(user, dat, "window=mob[name];size=340x480")
 	onclose(user, "mob[name]")
 	return
-
-/mob/living/simple/slime/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = maxHealth
-		stat = CONSCIOUS
-	else
-		// slimes can't suffocate unless they suicide. They are also not harmed by fire
-		health = maxHealth - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
 
 /mob/living/simple/slime/can_use_vents()
 	if(Victim)
@@ -521,13 +499,11 @@
 	var/mob/living/simple/slime/pet/S1 = new /mob/living/simple/slime/pet(loc)
 	S1.icon_state = "[colour] baby slime"
 	S1.icon_living = "[colour] baby slime"
-	S1.icon_dead = "[colour] baby slime dead"
 	S1.colour = "[colour]"
 
 	var/mob/living/simple/slime/pet/S2 = new /mob/living/simple/slime/pet(loc)
 	S2.icon_state = "[colour] baby slime"
 	S2.icon_living = "[colour] baby slime"
-	S2.icon_dead = "[colour] baby slime dead"
 	S2.colour = "[colour]"
 
 /mob/living/simple/slime/attacked_by(obj/item/I, mob/living/user, def_zone)
@@ -610,3 +586,7 @@
 	apply_damage(power, I.damtype)
 	visible_message(SPAN_DANGER("[src] has been attacked with \the [I] by [user]."))
 	return TRUE
+
+// We don't have any eyes or ears to hurt.
+/mob/living/simple/slime/is_immune_to_status_effect(effect_type)
+	return ispath(effect_type, /datum/status_effect/sense) || ..()

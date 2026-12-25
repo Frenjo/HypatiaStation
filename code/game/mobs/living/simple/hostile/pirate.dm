@@ -3,7 +3,6 @@
 	desc = "Does what he wants cause a pirate is free."
 	icon_state = "piratemelee"
 	icon_living = "piratemelee"
-	icon_dead = "piratemelee_dead"
 	speak_chance = 0
 	turns_per_move = 5
 	response_help = "pushes the"
@@ -27,25 +26,16 @@
 
 	factions = list("pirate")
 
-	var/corpse = /obj/effect/landmark/mobcorpse/pirate
-	var/weapon1 = /obj/item/melee/energy/sword/pirate
+	corpse_type = /obj/effect/landmark/mobcorpse/pirate
+	loot = list(/obj/item/melee/energy/sword/pirate)
+	deletes_on_death = TRUE
 
 /mob/living/simple/hostile/pirate/ranged
 	name = "Pirate Gunner"
 	icon_state = "pirateranged"
 	icon_living = "pirateranged"
-	icon_dead = "piratemelee_dead"
-	corpse = /obj/effect/landmark/mobcorpse/pirate/ranged
-	weapon1 = /obj/item/gun/energy/laser
+	corpse_type = /obj/effect/landmark/mobcorpse/pirate/ranged
+	loot = list(/obj/item/gun/energy/laser)
 
 /mob/living/simple/hostile/pirate/ranged/add_ranged_attacker()
 	add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/laser, 'sound/weapons/gun/laser.ogg', 3)
-
-/mob/living/simple/hostile/pirate/death()
-	..()
-	if(corpse)
-		new corpse (src.loc)
-	if(weapon1)
-		new weapon1 (src.loc)
-	qdel(src)
-	return

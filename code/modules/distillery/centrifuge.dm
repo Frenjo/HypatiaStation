@@ -23,8 +23,7 @@
 
 /obj/machinery/centrifuge/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/reagent_holder/food))
-		user.u_equip(I)
-		I.forceMove(src)
+		user.drop_from_inventory(I, src)
 		input += I
 		return TRUE
 

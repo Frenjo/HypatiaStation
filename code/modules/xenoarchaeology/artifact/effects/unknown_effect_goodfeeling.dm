@@ -38,7 +38,7 @@
 					to_chat(H, "<font color='blue'>[pick(messages)]</font>")
 
 			if(prob(50))
-				H.dizziness += rand(3, 5)
+				H.adjust_dizziness(rand(3, 5))
 
 /datum/artifact_effect/goodfeeling/DoEffectAura()
 	if(holder)
@@ -50,7 +50,7 @@
 					to_chat(H, "<font color='blue' size='[num2text(rand(1, 5))]'><b>[pick(drastic_messages)]</b></font>")
 
 			if(prob(5))
-				H.dizziness += rand(3, 5)
+				H.adjust_dizziness(rand(3, 5))
 		return TRUE
 
 /datum/artifact_effect/goodfeeling/DoEffectPulse()
@@ -63,7 +63,7 @@
 					to_chat(H, "<font color='blue'>[pick(messages)]</font>")
 
 			if(prob(50))
-				H.dizziness += rand(3, 5)
+				H.adjust_dizziness(rand(3, 5))
 			else if(prob(25))
-				H.dizziness += rand(5, 15)
+				H.adjust_dizziness(rand(5, 15))
 		return TRUE

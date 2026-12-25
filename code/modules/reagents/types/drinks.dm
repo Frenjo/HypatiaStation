@@ -17,11 +17,11 @@
 
 /datum/reagent/drink/on_mob_life(mob/living/carbon/C)
 	if(adj_dizzy)
-		C.dizziness = max(0, C.dizziness + adj_dizzy)
+		C.adjust_dizziness(adj_dizzy)
 	if(adj_drowsy)
-		C.drowsyness = max(0, C.drowsyness + adj_drowsy)
+		C.adjust_drowsiness(adj_drowsy)
 	if(adj_sleepy)
-		C.sleeping = max(0, C.sleeping + adj_sleepy)
+		C.AdjustSleeping(adj_sleepy)
 	if(adj_temp)
 		if(C.bodytemperature < 310)//310 is the normal bodytemp. 310.055
 			C.bodytemperature = min(310, C.bodytemperature + (25 * TEMPERATURE_DAMAGE_COEFFICIENT))
@@ -84,8 +84,8 @@
 
 /datum/reagent/drink/carrotjuice/on_mob_life(mob/living/carbon/C)
 	. = ..()
-	C.eye_blurry = max(C.eye_blurry - 1, 0)
-	C.eye_blind = max(C.eye_blind - 1, 0)
+	C.adjust_blurriness(-1)
+	C.adjust_blindness(-1)
 	if(!data["special"])
 		data["special"] = 1
 	switch(data["special"])
@@ -194,7 +194,9 @@
 	glass_icon_state = "glass_white"
 
 /datum/reagent/drink/milk/on_mob_life(mob/living/carbon/C)
-	if(C.getBruteLoss() && prob(20))
+	if(type == /datum/reagent/drink/milk && C.can_process_plasma()) // Only real milk is any good for their bones.
+		C.heal_organ_damage(2.5, 0)
+	else if(C.getBruteLoss() && prob(20))
 		C.heal_organ_damage(1, 0)
 	holder.remove_reagent(/datum/reagent/capsaicin, 10 * REAGENTS_METABOLISM)
 	. = ..()
@@ -260,7 +262,7 @@
 
 /datum/reagent/drink/coffee/on_mob_life(mob/living/carbon/C)
 	. = ..()
-	C.make_jittery(5)
+	C.adjust_jitteriness(5)
 	if(adj_temp > 0)
 		holder.remove_reagent(/datum/reagent/frostoil, 10 * REAGENTS_METABOLISM)
 
@@ -291,7 +293,7 @@
 
 /datum/reagent/drink/coffee/soy_latte/on_mob_life(mob/living/carbon/C)
 	. = ..()
-	C.sleeping = 0
+	C.SetSleeping(0)
 	if(C.getBruteLoss() && prob(20))
 		C.heal_organ_damage(1, 0)
 
@@ -310,7 +312,7 @@
 
 /datum/reagent/drink/coffee/cafe_latte/on_mob_life(mob/living/carbon/C)
 	. = ..()
-	C.sleeping = 0
+	C.SetSleeping(0)
 	if(C.getBruteLoss() && prob(20))
 		C.heal_organ_damage(1, 0)
 
@@ -411,10 +413,10 @@
 	glass_icon_state = "nuka_colaglass"
 
 /datum/reagent/drink/coffee/nuka_cola/on_mob_life(mob/living/carbon/C)
-	C.make_jittery(20)
-	C.druggy = max(C.druggy, 30)
-	C.dizziness += 5
-	C.drowsyness = 0
+	C.adjust_jitteriness(20)
+	C.make_druggy(30)
+	C.adjust_dizziness(5)
+	C.set_drowsiness(0)
 	. = ..()
 
 /datum/reagent/drink/cold/spacemountainwind
@@ -540,7 +542,7 @@
 
 /datum/reagent/drink/cold/rewriter/on_mob_life(mob/living/carbon/C)
 	. = ..()
-	C.make_jittery(5)
+	C.adjust_jitteriness(5)
 
 /datum/reagent/doctor_delight
 	name = "The Doctor's Delight"
@@ -564,8 +566,6 @@
 		C.heal_organ_damage(0, 2)
 	if(C.getToxLoss() && prob(50))
 		C.adjustToxLoss(-2)
-	if(C.dizziness != 0)
-		C.dizziness = max(0, C.dizziness - 15)
-	if(C.confused != 0)
-		C.confused = max(0, C.confused - 5)
+	C.adjust_dizziness(-15)
+	C.adjust_confusion(-5)
 	. = ..()

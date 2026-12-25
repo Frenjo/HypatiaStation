@@ -269,7 +269,7 @@
 		if("carbon")
 			success = 1
 			for(var/mob/living/carbon/C in T)
-				C.weakened += 5
+				C.AdjustWeakened(5)
 				C.visible_message(
 					SPAN_INFO("[icon2html(C, viewers(C))] [C] begins to float in the air!"),
 					"You feel tingly and light, but it is difficult to move."
@@ -295,7 +295,7 @@
 		if("iron")
 			success = 1
 			for(var/mob/living/silicon/R in T)
-				R.weakened += 5
+				R.AdjustWeakened(5)
 				R.visible_message(
 					SPAN_INFO("[icon2html(R, viewers(R))] [R] begins to float in the air!"),
 					"You feel tingly and light, but it is difficult to move."
@@ -310,7 +310,7 @@
 			SPAN_INFO("[icon2html(C, viewers(C))] [C] begins to float in the air!"),
 			"You feel tingly and light, but it is difficult to move."
 		)
-		C.weakened += 5
+		C.AdjustWeakened(5)
 
 	suspension_field = new(T)
 	suspension_field.plane = UNLIT_EFFECTS_PLANE
@@ -338,7 +338,7 @@
 
 	for(var/mob/M in T)
 		to_chat(M, SPAN_INFO("You no longer feel like floating."))
-		M.weakened = min(M.weakened, 3)
+		M.set_status_effect(/datum/status_effect/incapacitating/weakened, min(M.get_status_effect_time(/datum/status_effect/incapacitating/weakened), STATUS_STEPS(3)))
 
 	visible_message(SPAN_INFO("[icon2html(src, viewers(src))] [src] deactivates with a gentle shudder."))
 	QDEL_NULL(suspension_field)

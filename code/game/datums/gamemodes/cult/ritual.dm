@@ -42,6 +42,7 @@ var/engwords = list(
 		"karazet" = "karazet",
 		"geeri" = "geeri"
 	)
+	hostile_use = TRUE
 
 // Returns the page that describes every rune, which is the same for every tome.
 /obj/item/tome/proc/get_scriptures()
@@ -131,7 +132,7 @@ var/engwords = list(
 	to_chat(user, SPAN_WARNING("You feel searing heat inside!")) // This has always confused me. Why does the person DOING the beating feel searing heat?
 
 /obj/item/tome/attack_self(mob/living/user)
-	if(!user.canmove || user.stat || user.restrained())
+	if(!user.is_free_to_act())
 		return
 
 	if(!cultwords["travel"])

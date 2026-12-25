@@ -14,7 +14,7 @@
 	universal_speak = FALSE // No, just no.
 
 	var/icon_living = ""
-	var/icon_dead = ""
+	var/icon_dead = "" // Not needed by anything that disappears when it dies.
 	var/icon_gib = null	//We only try to show a gibbing animation if this exists.
 
 	var/list/speak = list()
@@ -62,6 +62,12 @@
 	// In the event that you want to have a buffing effect on the mob, but don't want it to stack with other effects, any outside force that applies a buff to a simple mob should at least set this to 1, so we have something to check against.
 	var/buffed = 0
 
+	// Death.
+	death_message = null // Most animals die quietly.
+	var/list/loot = null // The typepaths of everything that we drop when we die. The same one can be listed more than once.
+	var/corpse_type = null // The typepath of the corpse landmark that takes our place when we die, unless we're gibbed.
+	var/deletes_on_death = FALSE // Whether we disappear when we die, instead of leaving our own body behind.
+
 /mob/living/simple/New()
 	..()
 	verbs.Remove(/mob/verb/observe)
@@ -70,34 +76,13 @@
 	client?.screen = null
 	..()
 
-/mob/living/simple/updatehealth()
-	return
-
+// Returns FALSE if we're dead, or shouldn't do anything at the moment.
 /mob/living/simple/Life()
-	refresh_action_buttons()
-
-	//Health
-	if(stat == DEAD)
-		if(health > 0)
-			icon_state = icon_living
-			GLOBL.dead_mob_list.Remove(src)
-			GLOBL.living_mob_list.Add(src)
-			stat = CONSCIOUS
-			density = TRUE
+	if(!begin_life())
 		return FALSE
-
-	if(health < 1)
-		Die()
-
-	if(health > maxHealth)
-		health = maxHealth
-
-	if(stunned)
-		AdjustStunned(-1)
-	if(weakened)
-		AdjustWeakened(-1)
-	if(paralysis)
-		AdjustParalysis(-1)
+	handle_fire()
+	if(!check_health())
+		return FALSE
 
 	// Movement.
 	if(isnull(client) && !stop_automated_movement && wander && !anchored)
@@ -126,6 +111,19 @@
 	var/datum/gas_mixture/environment = loc?.return_air()
 	if(isnotnull(environment))
 		handle_environment(environment)
+	return TRUE
+
+// Makes sure that we're dead if we've run out of health and alive if we've been healed. Returns FALSE if we're dead.
+/mob/living/simple/proc/check_health()
+	if(stat == DEAD)
+		if(health > 0) // Something must have healed us.
+			return_to_life()
+		return FALSE
+
+	updatehealth()
+	if(health < get_death_health())
+		death()
+		return FALSE
 	return TRUE
 
 /mob/living/simple/handle_environment(datum/gas_mixture/environment)
@@ -164,12 +162,22 @@
 
 	//Atmos effect
 	if(bodytemperature < minbodytemp)
-		adjustBruteLoss(cold_damage_per_tick)
+		adjustFireLoss(cold_damage_per_tick)
 	else if(bodytemperature > maxbodytemp)
-		adjustBruteLoss(heat_damage_per_tick)
+		adjustFireLoss(heat_damage_per_tick)
 
 	if(!atmos_suitable)
 		adjustBruteLoss(unsuitable_atoms_damage)
+
+// This only hurts us if the fire's hotter than we can stand.
+/mob/living/simple/handle_burning(burn_temperature)
+	if(burn_temperature > maxbodytemp)
+		adjustFireLoss(heat_damage_per_tick)
+
+// The same goes for standing in burning gas.
+/mob/living/simple/FireBurn(firelevel, last_temperature, pressure)
+	if(last_temperature > maxbodytemp)
+		..()
 
 /mob/living/simple/gib()
 	if(meat_amount && meat_type)
@@ -180,8 +188,8 @@
 /mob/living/simple/bullet_act(obj/projectile/bullet)
 	if(isnull(bullet))
 		return
-	if(bullet.damage_type != HALLOSS)
-		adjustBruteLoss(bullet.damage)
+	if(bullet.damage_type != STAMINA)
+		take_hit(bullet.damage, bullet.damage_type)
 		bullet.on_hit(src, 0)
 	return 0
 
@@ -198,14 +206,8 @@
 			if(!(status_flags & CANPUSH))
 				return
 
-			var/obj/item/grab/G = new /obj/item/grab(M, M, src)
-
-			M.put_in_active_hand(G)
-
-			grabbed_by += G
-			G.synch()
-			G.affecting = src
-			LAssailant = M
+			if(!get_grabbed_by(M))
+				return
 
 			visible_message(SPAN_WARNING("[M] has grabbed [src] passively!"))
 
@@ -238,7 +240,10 @@
 			return TRUE
 		var/obj/item/stack/medical/MED = I
 		if(health < maxHealth && MED.amount >= 1)
-			adjustBruteLoss(-MED.heal_brute)
+			if(!(MED.heal_brute && getBruteLoss()) && !(MED.heal_burn && getFireLoss()))
+				to_chat(user, SPAN_WARNING("\The [MED] won't help with [src]'s injuries."))
+				return TRUE
+			heal_overall_damage(MED.heal_brute, MED.heal_burn)
 			MED.use(1)
 			visible_message(SPAN_INFO("[user] applies \the [MED] on [src]."))
 		return TRUE
@@ -260,7 +265,7 @@
 		visible_message(SPAN_WARNING("[user] gently taps [src] with \the [I]."))
 		return TRUE
 
-	adjustBruteLoss(I.damtype == HALLOSS ? 0 : I.force)
+	take_hit(I.force, I.damtype)
 	visible_message(SPAN_DANGER("[src] has been attacked with \the [I] by [user]."))
 	return TRUE
 
@@ -273,14 +278,50 @@
 /mob/living/simple/Stat()
 	..()
 	statpanel(PANEL_STATUS)
-	stat("Health:", "[round((health / maxHealth) * 100)]%")
+	stat("Health:", "[max(round((health / maxHealth) * 100), 0)]%")
 
-/mob/living/simple/proc/Die()
-	GLOBL.living_mob_list.Remove(src)
-	GLOBL.dead_mob_list.Add(src)
+/mob/living/simple/get_death_health()
+	return 1
+
+/mob/living/simple/death(gibbed)
+	. = ..()
+	if(!.)
+		return
+
+	// Our health is worked out from our damage, so we need enough of it to stay dead if something else killed us.
+	updatehealth()
+	var/death_health = get_death_health()
+	if(health >= death_health)
+		bruteloss += health - death_health + 1
+		updatehealth()
+
+	walk(src, 0)
 	icon_state = icon_dead
-	stat = DEAD
 	density = FALSE
+	drop_loot(gibbed)
+	if(deletes_on_death && !gibbed) // If we're being gibbed, then gib() deletes us.
+		qdel(src)
+
+// Drops everything that we leave behind when we die.
+/mob/living/simple/proc/drop_loot(gibbed)
+	if(isnotnull(corpse_type) && !gibbed)
+		new corpse_type(loc)
+	for(var/loot_type in loot)
+		new loot_type(loc)
+
+// Undoes everything that death() did to us.
+/mob/living/simple/proc/return_to_life()
+	set_stat(CONSCIOUS)
+	icon_state = icon_living
+	sight = initial(sight)
+	see_in_dark = initial(see_in_dark)
+	see_invisible = initial(see_invisible)
+	update_canmove()
+
+/mob/living/simple/rejuvenate()
+	if(stat == DEAD)
+		return_to_life()
+	..()
 
 /mob/living/simple/ex_act(severity)
 	if(!blinded)
@@ -297,8 +338,35 @@
 		if(EX_ACT_LIGHT)
 			adjustBruteLoss(30)
 
-/mob/living/simple/adjustBruteLoss(damage)
-	health = clamp(health - damage, 0, maxHealth)
+// Only being hit and burnt matters to us, apart from to slimes.
+/mob/living/simple/get_total_damage()
+	return getBruteLoss() + getFireLoss()
+
+/mob/living/simple/adjustBruteLoss(amount)
+	. = ..()
+	updatehealth()
+	if(amount >= 0)
+		react_to_damage()
+
+/mob/living/simple/adjustFireLoss(amount)
+	. = ..()
+	updatehealth()
+	if(amount >= 0)
+		react_to_damage()
+
+// Called when we're attacked or hurt, even if it doesn't do any damage. Override this for anything that does something about it.
+/mob/living/simple/proc/react_to_damage()
+	return
+
+// Hurts us with an attack which does the provided type of damage. We'll still notice the ones that can't hurt us.
+/mob/living/simple/proc/take_hit(amount, damage_type)
+	switch(damage_type)
+		if(BRUTE)
+			adjustBruteLoss(amount)
+		if(BURN)
+			adjustFireLoss(amount)
+		else
+			react_to_damage()
 
 /mob/living/simple/proc/can_attack(atom/target_atom)
 	if(see_invisible < target_atom.invisibility)

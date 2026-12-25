@@ -89,10 +89,11 @@
 		update_icon()
 		return
 	else
-		to_chat(user, SPAN_WARNING("You kick the display case."))
-		for(var/mob/O in oviewers())
-			if((O.client && !( O.blinded )))
-				to_chat(O, SPAN_WARNING("[user] kicks the display case."))
+		user.visible_message(
+			SPAN_WARNING("[user] kicks the display case."),
+			SPAN_WARNING("You kick the display case."),
+			"You hear a loud thud."
+		)
 		src.health -= 2
 		healthcheck()
 		return

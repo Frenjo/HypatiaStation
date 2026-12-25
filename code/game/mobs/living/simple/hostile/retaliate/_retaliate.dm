@@ -43,6 +43,5 @@
 			H.enemies |= enemies
 	return FALSE
 
-/mob/living/simple/hostile/retaliate/adjustBruteLoss(damage)
-	..(damage)
+/mob/living/simple/hostile/retaliate/react_to_damage()
 	Retaliate()

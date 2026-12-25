@@ -1,20 +1,10 @@
 // At minimum every mob has a hear_say proc.
 /mob/proc/hear_say(message, verbage = "says", decl/language/language = null, alt_name = "", italics = 0, mob/speaker = null)
-	if(!client)
-		return
-
-	if(sleeping || stat == UNCONSCIOUS)
-		hear_sleep(message)
+	if(!can_hear_message(message))
 		return
 
 	var/style = "body"
-	if(!say_understands(speaker, language))
-		if(issimple(speaker))
-			var/mob/living/simple/S = speaker
-			message = pick(S.speak)
-		else
-			message = language ? language.scramble(message) : stars(message)
-
+	message = get_understood_message(message, language, speaker)
 	if(language)
 		verbage = language.get_speech_verb(speaker)
 		style = language.colour
@@ -37,7 +27,7 @@
 		if(client.prefs.toggles & CHAT_GHOSTEARS && (speaker in view(src)))
 			message = "<b>[message]</b>"
 
-	if(has_trait(/decl/trait/deaf) || ear_deaf)
+	if(is_deaf())
 		if(speaker == src)
 			to_chat(src, SPAN_WARNING("You cannot hear yourself speak!"))
 		else
@@ -47,23 +37,13 @@
 
 
 /mob/proc/hear_radio(message, verbage = "says", decl/language/language = null, part_a, part_b, mob/speaker = null, hard_to_hear = 0, vname = "")
-	if(!client)
-		return
-
-	if(sleeping || stat == UNCONSCIOUS)
-		hear_sleep(message)
+	if(!can_hear_message(message))
 		return
 
 	var/track = null
 
 	var/style = "body"
-	if(!say_understands(speaker, language))
-		if(issimple(speaker))
-			var/mob/living/simple/S = speaker
-			message = pick(S.speak)
-		else
-			message = language ? language.scramble(message) : stars(message)
-
+	message = get_understood_message(message, language, speaker)
 	if(language)
 		verbage = language.get_speech_verb(speaker)
 		style = language.colour
@@ -104,13 +84,33 @@
 			speaker_name = "[speaker.real_name] ([speaker_name])"
 		track = "[speaker_name] (<a href='byond://?src=\ref[src];track=\ref[speaker]'>follow</a>)"
 
-	if(has_trait(/decl/trait/deaf) || ear_deaf)
+	if(is_deaf())
 		if(prob(20))
 			to_chat(src, SPAN_WARNING("You feel your headset vibrate but can hear nothing from it!"))
 	else if(track)
 		to_chat(src, "[part_a][track][part_b][verbage], <span class=\"[style]\">\"[message]\"</span></span></span>")
 	else
 		to_chat(src, "[part_a][speaker_name][part_b][verbage], <span class=\"[style]\">\"[message]\"</span></span></span>")
+
+// Returns TRUE if we're awake enough to properly hear something. If we're asleep, then we might still hear parts of it.
+/mob/proc/can_hear_message(message)
+	if(!client)
+		return FALSE
+
+	if(is_sleeping() || stat == UNCONSCIOUS)
+		hear_sleep(message)
+		return FALSE
+
+	return TRUE
+
+// Returns what a message sounds like to us, which is garbled if we don't understand it.
+/mob/proc/get_understood_message(message, decl/language/language, mob/speaker)
+	if(say_understands(speaker, language))
+		return message
+	if(issimple(speaker))
+		var/mob/living/simple/S = speaker
+		return pick(S.speak)
+	return language ? language.scramble(message) : stars(message)
 
 /mob/proc/hear_sleep(message)
 	var/heard = ""

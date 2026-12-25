@@ -29,6 +29,7 @@
 	var/burn_point = null
 	var/burning = null
 	var/hitsound = null
+	var/hostile_use = FALSE // Whether using this on somebody is always an attack, so nothing happens on help or grab intent.
 	var/w_class = WEIGHT_CLASS_NORMAL
 //	causeerrorheresoifixthis
 	var/obj/item/master = null
@@ -162,7 +163,9 @@
 			//canremove==0 means that object may not be removed. You can still wear it. This only applies to clothing. /N
 			if(!C.can_remove)
 				return
-		user.u_equip(src)
+		user.drop_from_inventory(src)
+		if(GC_DESTROYED(src)) // Some things delete themselves when they're dropped.
+			return
 	else
 		if(isliving(loc))
 			return
@@ -185,7 +188,9 @@
 			var/obj/item/clothing/C = src
 			if(!C.can_remove)
 				return
-		user.u_equip(src)
+		user.drop_from_inventory(src)
+		if(GC_DESTROYED(src)) // Some things delete themselves when they're dropped.
+			return
 	else
 		if(isliving(src.loc))
 			return
@@ -294,190 +299,20 @@
 /obj/item/proc/fits_species(decl/species/wearer)
 	return TRUE
 
+// Returns TRUE if nobody can take this off whoever's wearing it.
+/obj/item/proc/is_stuck_on()
+	return FALSE
+
 //the mob M is attempting to equip this item into the slot passed through as 'slot'. Return TRUE if it can do this and FALSE if it can't.
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to TRUE if you wish it to not give you outputs.
 /obj/item/proc/mob_can_equip(mob/M, slot, disable_warning = FALSE)
-	if(!slot)
-		return FALSE
-	if(isnull(M))
-		return FALSE
-	if(!M.can_use_slot(slot))
+	var/mob/living/carbon/wearer = M
+	if(!istype(wearer) || !wearer.can_use_slot(slot) || !wearer.can_fit_in_slot(src, slot))
 		return FALSE
 
-	if(isprimitive(M) && slot == SLOT_ID_R_HAND)
-		var/mob/living/carbon/primitive/primitive = M
-		return isnull(primitive.r_hand) && primitive.fits_in_mouth(src)
-
-	if(iscarbon(M))
-		// START CARBON
-		var/mob/living/carbon/C = M
-		switch(slot)
-			if(SLOT_ID_L_HAND)
-				if(isnotnull(C.l_hand))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_R_HAND)
-				if(isnotnull(C.r_hand))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_WEAR_MASK)
-				if(isnotnull(C.wear_mask))
-					return FALSE
-				if(!(slot_flags & SLOT_MASK))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_BACK)
-				if(isnotnull(C.back))
-					return FALSE
-				if(!(slot_flags & SLOT_BACK))
-					return FALSE
-				return TRUE
-		// END CARBON
-
-	if(isprimitive(M) && slot == SLOT_ID_HEAD)
-		var/mob/living/carbon/primitive/primitive = M
-		// They're too small to carry anybody else on their head.
-		return isnull(primitive.head) && (slot_flags & SLOT_HEAD) && !istype(src, /obj/item/holder)
-
-	if(ishuman(M))
-		//START HUMAN
-		var/mob/living/carbon/human/H = M
-		switch(slot)
-			if(SLOT_ID_WEAR_SUIT)
-				if(isnotnull(H.wear_suit))
-					return FALSE
-				if(!(slot_flags & SLOT_OCLOTHING))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_GLOVES)
-				if(isnotnull(H.gloves))
-					return FALSE
-				if(!(slot_flags & SLOT_GLOVES))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_SHOES)
-				if(isnotnull(H.shoes))
-					return FALSE
-				if(!(slot_flags & SLOT_FEET))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_BELT)
-				if(isnotnull(H.belt))
-					return FALSE
-				if(!H.has_uniform_slots())
-					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
-					return FALSE
-				if(!(slot_flags & SLOT_BELT))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_GLASSES)
-				if(isnotnull(H.glasses))
-					return FALSE
-				if(!(slot_flags & SLOT_EYES))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_HEAD)
-				if(isnotnull(H.head))
-					return FALSE
-				if(!(slot_flags & SLOT_HEAD))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_L_EAR)
-				if(isnotnull(H.l_ear))
-					return FALSE
-				if(w_class < 2)
-					return TRUE
-				if(!(slot_flags & SLOT_EARS))
-					return FALSE
-				if((slot_flags & SLOT_TWOEARS) && isnotnull(H.r_ear))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_R_EAR)
-				if(isnotnull(H.r_ear))
-					return FALSE
-				if(w_class < 2)
-					return TRUE
-				if(!(slot_flags & SLOT_EARS))
-					return FALSE
-				if((slot_flags & SLOT_TWOEARS) && isnotnull(H.l_ear))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_WEAR_UNIFORM)
-				if(isnotnull(H.wear_uniform))
-					return FALSE
-				if(!(slot_flags & SLOT_ICLOTHING))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_ID_STORE)
-				if(isnotnull(H.id_store))
-					return FALSE
-				if(!H.has_uniform_slots())
-					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
-					return FALSE
-				if(!(slot_flags & SLOT_ID))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_L_POCKET)
-				if(isnotnull(H.l_pocket))
-					return FALSE
-				if(!H.has_uniform_slots())
-					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
-					return FALSE
-				if(slot_flags & SLOT_DENYPOCKET)
-					return FALSE
-				if(w_class <= 2 || (slot_flags & SLOT_POCKET))
-					return TRUE
-				return FALSE
-			if(SLOT_ID_R_POCKET)
-				if(isnotnull(H.r_pocket))
-					return FALSE
-				if(!H.has_uniform_slots())
-					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a jumpsuit before you can attach this [name]."))
-					return FALSE
-				if(slot_flags & SLOT_DENYPOCKET)
-					return FALSE
-				if(w_class <= 2 || (slot_flags & SLOT_POCKET))
-					return TRUE
-				return FALSE
-			if(SLOT_ID_SUIT_STORE)
-				if(isnotnull(H.suit_store))
-					return FALSE
-				if(isnull(H.wear_suit))
-					if(!disable_warning)
-						to_chat(H, SPAN_WARNING("You need a suit before you can attach this [name]."))
-					return FALSE
-				if(!H.wear_suit.can_store)
-					if(!disable_warning)
-						to_chat(usr, "You somehow have a suit with no defined allowed items for suit storage, stop that.")
-					return FALSE
-				if(istype(src, /obj/item/pda) || istype(src, /obj/item/pen) || is_type_in_list(src, H.wear_suit.can_store))
-					return TRUE
-				return FALSE
-			if(SLOT_ID_HANDCUFFED)
-				if(isnotnull(H.handcuffed))
-					return FALSE
-				if(!istype(src, /obj/item/handcuffs))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_LEGCUFFED)
-				if(isnotnull(H.legcuffed))
-					return FALSE
-				if(!istype(src, /obj/item/legcuffs))
-					return FALSE
-				return TRUE
-			if(SLOT_ID_IN_BACKPACK)
-				if(isnotnull(H.back) && (istype(H.back, /obj/item/backpack) || istype(H.back, /obj/item/satchel)))
-					var/obj/item/store = H.back
-					if(length(store.contents) < store.storage.storage_slots && w_class <= store.storage.max_w_class)
-						return TRUE
-				return FALSE
-		return FALSE //Unsupported slot
-		//END HUMAN
+	var/decl/inventory_slot/inventory_slot = GET_DECL_INSTANCE(slot)
+	return inventory_slot.can_equip(src, wearer, disable_warning)
 
 /obj/item/verb/verb_pickup()
 	set category = null
@@ -486,7 +321,7 @@
 
 	if(!(usr)) //BS12 EDIT
 		return
-	if(!usr.canmove || usr.stat || usr.restrained() || !Adjacent(usr))
+	if(!usr.is_free_to_act() || !Adjacent(usr))
 		return
 	if(!iscarbon(usr) || isbrain(usr))	//Is humanoid, and is not a brain
 		to_chat(usr, SPAN_WARNING("You can't pick things up!"))
@@ -519,6 +354,9 @@
 	return FALSE
 
 /obj/item/proc/eyestab(mob/living/carbon/M, mob/living/carbon/user)
+	if(!user.has_hostile_intent())
+		return FALSE
+
 	var/mob/living/carbon/human/H = M
 	if(istype(H) && H.are_eyes_covered())
 		// you can't stab someone in the eyes wearing a mask!
@@ -571,7 +409,7 @@
 				if(M.stat != DEAD)
 					to_chat(M, SPAN_WARNING("You drop what you're holding and clutch at your eyes!"))
 					M.drop_item()
-				M.eye_blurry += 10
+				M.adjust_blurriness(10)
 				M.Paralyse(1)
 				M.Weaken(4)
 			if(eyes.damage >= eyes.min_broken_damage)
@@ -582,7 +420,7 @@
 			H.UpdateDamageIcon()
 	else
 		M.take_organ_damage(7)
-	M.eye_blurry += rand(3, 4)
+	M.adjust_blurriness(rand(3, 4))
 	return
 
 /obj/item/clean_blood()
@@ -648,3 +486,7 @@
 
 /obj/item/proc/pwr_drain()
 	return FALSE // Process Kill
+
+// Returns how long it takes to get out of this when we're used as handcuffs or legcuffs.
+/obj/item/proc/get_breakout_time()
+	return 2 MINUTES

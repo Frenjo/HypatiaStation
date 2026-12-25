@@ -1,10 +1,32 @@
+/mob/living/New()
+	. = ..()
+	move_intent = GET_DECL_INSTANCE(/decl/move_intent/run) // Sets the initial move_intent.
+
 /mob/living/Destroy()
+	if(mind?.current == src)
+		spellremove()
+	for_no_type_check(var/datum/disease/D, viruses)
+		viruses.Remove(D)
+		D.cure(0)
 	for_no_type_check(var/datum/action/action, actions?.Copy())
 		if(action.target == src) // Nothing else is going to delete our own actions.
 			qdel(action)
 		else
 			action.remove()
 	return ..()
+
+/mob/living/Stat()
+	. = ..()
+
+	if(length(spell_list))
+		for(var/obj/effect/proc_holder/spell/S in spell_list)
+			switch(S.charge_type)
+				if("recharge")
+					statpanel("Spells", "[S.charge_counter / 10.0]/[S.charge_max / 10]", S)
+				if("charges")
+					statpanel("Spells", "[S.charge_counter]/[S.charge_max]", S)
+				if("holdervar")
+					statpanel("Spells", "[S.holder_var_type] [S.holder_var_amount]", S)
 
 /mob/living/Exited(atom/movable/mover)
 	. = ..()
@@ -15,7 +37,7 @@
 
 //mob verbs are faster than object verbs. See above.
 /mob/living/point(atom/A as mob|obj|turf in view())
-	if(src.stat || !src.canmove || src.restrained())
+	if(!is_free_to_act())
 		return FALSE
 	if(src.has_trait(/decl/trait/fake_death))
 		return FALSE
@@ -61,8 +83,13 @@ default behaviour is:
 		now_pushing = 1
 		if(isliving(AM))
 			var/mob/living/tmob = AM
+			var/held_by_others = FALSE // We can still push around anybody who we're grabbing ourselves.
+			for(var/obj/item/grab/grab in tmob.grabbed_by)
+				if(grab.assailant != src)
+					held_by_others = TRUE
+					break
 			for(var/mob/living/M in range(tmob, 1))
-				if(length(tmob.pinned) || ((M.pulling == tmob && (tmob.restrained() && !M.restrained() && M.stat == CONSCIOUS)) || locate(/obj/item/grab, length(tmob.grabbed_by))))
+				if(length(tmob.pinned) || ((M.pulling == tmob && (tmob.restrained() && !M.restrained() && M.stat == CONSCIOUS)) || held_by_others))
 					if(!(world.time % 5))
 						to_chat(src, SPAN_WARNING("[tmob] is restrained, you cannot push past."))
 					now_pushing = 0
@@ -148,15 +175,8 @@ default behaviour is:
 	set hidden = 1
 	if((src.health < 0 && src.health > -95.0))
 		src.adjustOxyLoss(src.health + 200)
-		src.health = 100 - src.getOxyLoss() - src.getToxLoss() - src.getFireLoss() - src.getBruteLoss()
+		updatehealth()
 		to_chat(src, SPAN_INFO("You have given up life and succumbed to death."))
-
-/mob/living/proc/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = 100
-		stat = CONSCIOUS
-	else
-		health = maxHealth - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss() - getCloneLoss() - halloss
 
 //This proc is used for mobs which are affected by pressure to calculate the amount of pressure that actually
 //affects them once clothing is factored in. ~Errorage
@@ -166,121 +186,6 @@ default behaviour is:
 //sort of a legacy burn method for /electrocute, /shock, and the e_chair
 /mob/living/proc/burn_skin(burn_amount)
 	return FALSE
-
-/mob/living/proc/adjustBodyTemp(actual, desired, incrementboost)
-	var/temperature = actual
-	var/difference = abs(actual - desired)	//get difference
-	var/increments = difference / 10 //find how many increments apart they are
-	var/change = increments * incrementboost	// Get the amount to change by (x per increment)
-
-	// Too cold
-	if(actual < desired)
-		temperature += change
-		if(actual > desired)
-			temperature = desired
-	// Too hot
-	if(actual > desired)
-		temperature -= change
-		if(actual < desired)
-			temperature = desired
-//	if(ishuman(src))
-		//to_world("[src] ~ [src.bodytemperature] ~ [temperature]")
-	return temperature
-
-
-// ++++ROCKDTBEN++++ MOB PROCS -- Ask me before touching.
-// Stop! ... Hammertime! ~Carn
-// I touched them without asking... I'm soooo edgy ~Erro (added nodamage checks)
-
-/mob/living/proc/getBruteLoss()
-	return bruteloss
-
-/mob/living/proc/adjustBruteLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	bruteloss = min(max(bruteloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/getOxyLoss()
-	return oxyloss
-
-/mob/living/proc/adjustOxyLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	oxyloss = min(max(oxyloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/setOxyLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	oxyloss = amount
-
-/mob/living/proc/getToxLoss()
-	return toxloss
-
-/mob/living/proc/adjustToxLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	toxloss = min(max(toxloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/setToxLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	toxloss = amount
-
-/mob/living/proc/getFireLoss()
-	return fireloss
-
-/mob/living/proc/adjustFireLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	fireloss = min(max(fireloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/getCloneLoss()
-	return cloneloss
-
-/mob/living/proc/adjustCloneLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	cloneloss = min(max(cloneloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/setCloneLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	cloneloss = amount
-
-/mob/living/proc/getBrainLoss()
-	return brainloss
-
-/mob/living/proc/adjustBrainLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	brainloss = min(max(brainloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/setBrainLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	brainloss = amount
-
-/mob/living/proc/getHalLoss()
-	return halloss
-
-/mob/living/proc/adjustHalLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	halloss = min(max(halloss + amount, 0), (maxHealth * 2))
-
-/mob/living/proc/setHalLoss(amount)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	halloss = amount
-
-/mob/living/proc/getMaxHealth()
-	return maxHealth
-
-/mob/living/proc/setMaxHealth(newMaxHealth)
-	maxHealth = newMaxHealth
-
-// ++++ROCKDTBEN++++ MOB PROCS //END
-
 
 /mob/proc/get_contents()
 
@@ -319,34 +224,6 @@ default behaviour is:
 	return def_zone
 
 
-// heal ONE external organ, organ gets randomly selected from damaged ones.
-/mob/living/proc/heal_organ_damage(brute, burn)
-	adjustBruteLoss(-brute)
-	adjustFireLoss(-burn)
-	src.updatehealth()
-
-// damage ONE external organ, organ gets randomly selected from damaged ones.
-/mob/living/proc/take_organ_damage(brute, burn)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	adjustBruteLoss(brute)
-	adjustFireLoss(burn)
-	src.updatehealth()
-
-// heal MANY external organs, in random order
-/mob/living/proc/heal_overall_damage(brute, burn)
-	adjustBruteLoss(-brute)
-	adjustFireLoss(-burn)
-	src.updatehealth()
-
-// damage MANY external organs, in random order
-/mob/living/proc/take_overall_damage(brute, burn, used_weapon = null)
-	if(has_trait(/decl/trait/godmode))
-		return FALSE	//godmode
-	adjustBruteLoss(brute)
-	adjustFireLoss(burn)
-	src.updatehealth()
-
 /mob/living/proc/restore_all_organs()
 	return
 
@@ -379,6 +256,7 @@ default behaviour is:
 	SetParalysis(0)
 	SetStunned(0)
 	SetWeakened(0)
+	remove_status_effect(/datum/status_effect/stamina_loss)
 
 	// shut down ongoing problems
 	radiation = 0
@@ -387,23 +265,34 @@ default behaviour is:
 
 	// fix blindness and deafness
 	blinded = 0
-	eye_blind = 0
-	eye_blurry = 0
-	ear_deaf = 0
+	set_blindness(0)
+	set_blurriness(0)
+	set_deafness(0)
 	ear_damage = 0
+
+	// fix their speech
+	set_stuttering(0)
+	set_slurring(0)
+	set_silence(0)
+
+	// fix their mind
+	set_confusion(0)
+	set_drowsiness(0)
+	remove_status_effect(/datum/status_effect/mental/druggy)
+	set_dizziness(0)
+	set_jitteriness(0)
+	set_hallucinations(0)
+
 	heal_overall_damage(getBruteLoss(), getFireLoss())
 
 	// fix all of our organs
 	restore_all_organs()
 
-	// remove the character from the list of the dead
 	if(stat == DEAD)
-		GLOBL.dead_mob_list.Remove(src)
-		GLOBL.living_mob_list.Add(src)
 		tod = null
 
 	// restore us to conciousness
-	stat = CONSCIOUS
+	set_stat(CONSCIOUS)
 
 	// make the icons look correct
 	regenerate_icons()
@@ -476,7 +365,7 @@ default behaviour is:
 								qdel(G)
 						else
 							ok = 0
-						if(locate(/obj/item/grab, length(M.grabbed_by)))
+						if(length(M.grabbed_by))
 							ok = 0
 					if(ok)
 						var/atom/movable/t = M.pulling
@@ -566,20 +455,24 @@ default behaviour is:
 			H.name = "host brain"
 			H.real_name = "host brain"
 
-			verbs -= /mob/living/carbon/proc/release_control
-			verbs -= /mob/living/carbon/proc/punish_host
-			verbs -= /mob/living/carbon/proc/spawn_larvae
+			B.host.verbs -= /mob/living/carbon/proc/release_control
+			B.host.verbs -= /mob/living/carbon/proc/punish_host
+			B.host.verbs -= /mob/living/carbon/proc/spawn_larvae
 
 			return
 
 	//resisting grabs (as if it helps anyone...)
 	if(!L.stat && !L.restrained())
 		var/resisting = 0
-		for(var/obj/O in L.requests)
-			L.requests.Remove(O)
-			qdel(O)
+		// Stops people from doing things to us, such as taking our clothes off, unless we're being held still.
+		var/held_still = !L.canmove
+		for(var/obj/item/grab/G in L.grabbed_by)
+			if(G.state >= GRAB_AGGRESSIVE)
+				held_still = TRUE
+		if(L.times_handled && !held_still)
+			L.times_resisted++
 			resisting++
-		for(var/obj/item/grab/G in usr.grabbed_by)
+		for(var/obj/item/grab/G in L.grabbed_by)
 			resisting++
 			switch(G.state)
 				if(GRAB_PASSIVE)
@@ -590,12 +483,26 @@ default behaviour is:
 						qdel(G)
 				if(GRAB_NECK)
 					//If the you move when grabbing someone then it's easier for them to break free. Same if the affected mob is immune to stun.
-					if(((world.time - G.assailant.l_move_time < 20 || !L.stunned) && prob(15)) || prob(3))
+					if(((world.time - G.assailant.l_move_time < 20 || !L.is_stunned()) && prob(15)) || prob(3))
 						L.visible_message(SPAN_WARNING("[L] has broken free of [G.assailant]'s headlock!"))
 						qdel(G)
 
 		if(resisting)
 			L.visible_message(SPAN_DANGER("[L] resists!"))
+
+	//pulling out taser electrodes
+	if(!L.incapacitated())
+		var/datum/status_effect/tased/tased = L.get_status_effect(/datum/status_effect/tased)
+		if(isnotnull(tased))
+			tased.pull_out(L)
+			return
+
+	//Wriggling out of a ball of nymphs.
+	var/obj/structure/diona_gestalt/gestalt = L.loc
+	if(istype(gestalt))
+		if(!L.stat && L.canmove)
+			gestalt.shed(L)
+		return
 
 	//unbuckling yourself
 	if(L.buckled && (L.last_special <= world.time))
@@ -708,89 +615,11 @@ default behaviour is:
 				)
 				ExtinguishMob()
 			return
-		if(CM.handcuffed && CM.canmove && (CM.last_special <= world.time))
-			CM.next_move = world.time + 100
-			CM.last_special = world.time + 100
-			if(MUTATION_HULK in usr.mutations) //Don't want to do a lot of logic gating here.
-				CM.visible_message(
-					SPAN_DANGER("[CM] is trying to break the handcuffs!"),
-					SPAN_WARNING("You attempt to break your handcuffs. (This will take around 5 seconds and you need to stand still.)")
-				)
-				spawn(0)
-					if(do_after(CM, 50))
-						if(!CM.handcuffed || CM.buckled)
-							return
-						CM.visible_message(
-							SPAN_DANGER("[CM] manages to break the handcuffs!"),
-							SPAN_WARNING("You successfully break your handcuffs.")
-						)
-						CM.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"))
-						qdel(CM.handcuffed)
-						CM.handcuffed = null
-						CM.update_inv_handcuffed()
-			else
-				var/obj/item/handcuffs/HC = CM.handcuffed
-				var/breakouttime = 1200 //A default in case you are somehow handcuffed with something that isn't an /obj/item/handcuffs type
-				var/displaytime = 2 //Minutes to display in the "this will take X minutes."
-				if(istype(HC)) //If you are handcuffed with actual handcuffs... Well what do I know, maybe someone will want to handcuff you with toilet paper in the future...
-					breakouttime = HC.breakouttime
-					displaytime = breakouttime / 600 //Minutes
-				CM.visible_message(
-					SPAN_DANGER("[usr] attempts to remove \the [HC]!"),
-					SPAN_WARNING("You attempt to remove \the [HC]. (This will take around [displaytime] minutes and you need to stand still.)")
-				)
-				spawn(0)
-					if(do_after(CM, breakouttime))
-						if(!CM.handcuffed || CM.buckled)
-							return // time leniency for lag which also might make this whole thing pointless but the server lags so hard that 40s isn't lenient enough - Quarxink
-						CM.visible_message(
-							SPAN_DANGER("[CM] manages to remove the handcuffs!"),
-							SPAN_INFO("You successfully remove \the [CM.handcuffed].")
-						)
-						CM.drop_from_inventory(CM.handcuffed)
-
-		else if(CM.legcuffed && CM.canmove && (CM.last_special <= world.time))
-			CM.next_move = world.time + 100
-			CM.last_special = world.time + 100
-			if(MUTATION_HULK in usr.mutations) //Don't want to do a lot of logic gating here.
-				CM.visible_message(
-					SPAN_DANGER("[CM] is trying to break the legcuffs!"),
-					SPAN_WARNING("You attempt to break your legcuffs. (This will take around 5 seconds and you need to stand still.)")
-				)
-				spawn(0)
-					if(do_after(CM, 50))
-						if(!CM.legcuffed || CM.buckled)
-							return
-						CM.visible_message(
-							SPAN_DANGER("[CM] manages to break the legcuffs!"),
-							SPAN_WARNING("You successfully break your legcuffs.")
-						)
-						CM.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"))
-						qdel(CM.legcuffed)
-						CM.legcuffed = null
-						CM.update_inv_legcuffed()
-			else
-				var/obj/item/legcuffs/HC = CM.legcuffed
-				var/breakouttime = 1200 //A default in case you are somehow legcuffed with something that isn't an /obj/item/legcuffs type
-				var/displaytime = 2 //Minutes to display in the "this will take X minutes."
-				if(istype(HC)) //If you are legcuffed with actual legcuffs... Well what do I know, maybe someone will want to legcuff you with toilet paper in the future...
-					breakouttime = HC.breakouttime
-					displaytime = breakouttime / 600 //Minutes
-				CM.visible_message(
-					SPAN_DANGER("[usr] attempts to remove \the [HC]!"),
-					SPAN_WARNING("You attempt to remove \the [HC]. (This will take around [displaytime] minutes and you need to stand still.)")
-				)
-				spawn(0)
-					if(do_after(CM, breakouttime))
-						if(!CM.legcuffed || CM.buckled)
-							return // time leniency for lag which also might make this whole thing pointless but the server lags so hard that 40s isn't lenient enough - Quarxink
-						CM.visible_message(
-							SPAN_DANGER("[CM] manages to remove the legcuffs!"),
-							SPAN_INFO("You successfully remove \the [CM.legcuffed].")
-						)
-						CM.drop_from_inventory(CM.legcuffed)
-						CM.legcuffed = null
-						CM.update_inv_legcuffed()
+		if(CM.canmove && CM.last_special <= world.time)
+			if(CM.handcuffed)
+				CM.break_out_of(SLOT_ID_HANDCUFFED, "handcuffs")
+			else if(CM.legcuffed)
+				CM.break_out_of(SLOT_ID_LEGCUFFED, "legcuffs")
 
 /mob/living/verb/lay_down()
 	set category = PANEL_IC
@@ -938,3 +767,147 @@ default behaviour is:
 			set_dir(D)
 			spintime -= speed
 	return
+
+/mob/living/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
+	return resting || ..()
+
+/mob/living/buckled()
+	// Preliminary work for a future buckle rewrite,
+	// where one might be fully restrained (like an elecrical chair), or merely secured (shuttle chair, keeping you safe but not otherwise restrained from acting)
+	return buckled ? FULLY_BUCKLED : UNBUCKLED
+
+/mob/living/is_lying_down()
+	return lying
+
+/mob/living/is_sightless()
+	return blinded
+
+/mob/living/is_muzzled()
+	return istype(wear_mask, /obj/item/clothing/mask/muzzle)
+
+/mob/living/has_mutation(mutation)
+	return mutation in mutations
+
+/mob/living/is_free_to_act()
+	return stat == CONSCIOUS && canmove && !restrained()
+
+/mob/living/is_helpless()
+	return stat != CONSCIOUS || lying || restrained()
+
+/mob/living/start_pulling(atom/movable/AM)
+	if(isnull(AM) || isnull(usr) || src == AM || !isturf(src.loc)) // If there's no person pulling OR the person is pulling themself OR the object being pulled is inside something: abort!
+		return
+
+	if(AM.anchored)
+		to_chat(usr, SPAN_NOTICE("It won't budge!"))
+		return
+
+	if(isliving(AM))
+		var/mob/living/M = AM
+		if(!iscarbon(src))
+			M.LAssailant = null
+		else
+			M.LAssailant = usr
+
+	if(isnotnull(pulling))
+		var/pulling_old = pulling
+		stop_pulling()
+		// Are we pulling the same thing twice? Just stop pulling.
+		if(pulling_old == AM)
+			return
+
+	src.pulling = AM
+	AM.pulledby = src
+	hud_used?.pull_icon?.icon_state = "pull1"
+
+	if(ishuman(AM))
+		var/mob/living/carbon/human/H = AM
+		if(H.pull_damage())
+			to_chat(src, SPAN_DANGER("Pulling \the [H] in their current condition would probably be a bad idea."))
+
+	//Attempted fix for people flying away through space when cuffed and dragged.
+	if(ismob(AM))
+		var/mob/pulled = AM
+		pulled.inertia_dir = 0
+
+/mob/living/stop_pulling()
+	if(isnotnull(pulling))
+		pulling.pulledby = null
+		pulling = null
+		hud_used?.pull_icon?.icon_state = "pull0"
+
+/mob/living/drag_pulled_towards(atom/destination, needs_to_move = TRUE)
+	if(isnull(pulling) || pulling.anchored || !isturf(pulling.loc))
+		return FALSE
+	if((needs_to_move && !canmove) || restrained())
+		return FALSE
+	if(pulling.loc != loc && get_dist(src, pulling) > 1)
+		return FALSE
+
+	// Somebody can't be dragged along while they're pulling something themselves, so they let go of it for a moment.
+	var/mob/living/pulled_mob = pulling
+	var/atom/movable/their_pulling = null
+	if(istype(pulled_mob))
+		their_pulling = pulled_mob.pulling
+		pulled_mob.stop_pulling()
+	step(pulling, get_dir(pulling.loc, destination))
+	if(isnotnull(their_pulling))
+		pulled_mob.start_pulling(their_pulling)
+	return TRUE
+
+/mob/living/show_inv(mob/user)
+	user.set_machine(src)
+	var/dat = {"
+	<B><HR><FONT size=3>[name]</FONT></B>
+	<BR><HR>
+	<BR><B>Head(Mask):</B> <A href='byond://?src=\ref[src];item=mask'>[(wear_mask ? wear_mask : "Nothing")]</A>
+	<BR><B>Left Hand:</B> <A href='byond://?src=\ref[src];item=l_hand'>[(l_hand ? l_hand  : "Nothing")]</A>
+	<BR><B>Right Hand:</B> <A href='byond://?src=\ref[src];item=r_hand'>[(r_hand ? r_hand : "Nothing")]</A>
+	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[(back ? back : "Nothing")]</A> [(istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !internal) ? " <A href='byond://?src=\ref[src];item=internal'>Set Internal</A>" : ""]
+	<BR>[internal ? "<A href='byond://?src=\ref[src];item=internal'>Remove Internal</A>" : ""]
+	<BR><A href='byond://?src=\ref[src];item=pockets'>Empty Pockets</A>
+	<BR><A href='byond://?src=\ref[user];refresh=1'>Refresh</A>
+	<BR>"}
+	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
+	onclose(user, "mob[name]")
+
+/mob/living/proc/is_same_faction(list/factions_to_check)
+	if(isnull(factions_to_check))
+		return FALSE
+	if(!islist(factions_to_check))
+		return FALSE
+	for(var/faction in factions)
+		for(var/faction_to_check in factions_to_check)
+			if(faction != faction_to_check)
+				continue
+			return TRUE
+	return FALSE
+
+// Updates the size of a mob by resize amount.
+/mob/living/proc/update_transform(resize = RESIZE_DEFAULT_SIZE)
+	if(resize == RESIZE_DEFAULT_SIZE)
+		return
+
+	var/matrix/new_transform = matrix(transform) //aka transform.Copy()
+	var/current_translation = get_transform_translation_size(current_size)
+	var/changed = FALSE
+
+	if(resize != RESIZE_DEFAULT_SIZE)
+		changed = TRUE
+		var/new_translation = get_transform_translation_size(resize * current_size)
+		if(current_translation) // Scaling also affects translation, so undo the old one beforehand.
+			new_transform.Translate(0, -current_translation)
+		// Applies the new translation.
+		new_transform.Scale(resize)
+		current_size *= resize
+		if(new_translation)
+			new_transform.Translate(0, new_translation)
+
+	if(!changed) // If nothing changed, we don't need to go any further!
+		return
+
+	animate(src, transform = new_transform, time = 2, easing = EASE_IN | EASE_OUT, flags = ANIMATION_PARALLEL)
+
+// Calculates how far vertically the mob's transform should translate according to its size.
+/mob/living/proc/get_transform_translation_size(size)
+	return (size - RESIZE_DEFAULT_SIZE) * 16

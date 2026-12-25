@@ -75,10 +75,11 @@
 	if(src.destroyed)
 		return
 	else
-		to_chat(user, SPAN_INFO("You kick the lab cage."))
-		for(var/mob/O in oviewers())
-			if(O.client && !O.blinded)
-				to_chat(O, SPAN_WARNING("[user] kicks the lab cage."))
+		user.visible_message(
+			SPAN_WARNING("[user] kicks the lab cage."),
+			SPAN_INFO("You kick the lab cage."),
+			"You hear a loud thud."
+		)
 		src.health -= 2
 		healthcheck()
 		return

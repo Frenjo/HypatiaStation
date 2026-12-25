@@ -111,7 +111,7 @@
 		pick_up(target, user)
 
 /obj/item/hivebot_kit_carrier/proc/pick_up(obj/item/hivebot_kit/kit, mob/user)
-	if(user.pulling == kit)
+	if(kit.pulledby == user)
 		user.stop_pulling()
 	kit.forceMove(src)
 	carried = kit

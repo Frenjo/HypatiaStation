@@ -38,7 +38,7 @@
 	if(length(contents))
 		var/obj/item/book/choice = input(user, "Which book would you like to remove from the shelf?") in contents
 		if(choice)
-			if(!usr.canmove || usr.stat || usr.restrained() || !in_range(loc, usr))
+			if(!usr.is_free_to_act() || !in_range(loc, usr))
 				return
 			if(ishuman(user))
 				if(!user.get_active_hand())

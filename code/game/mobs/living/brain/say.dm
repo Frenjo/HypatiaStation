@@ -1,6 +1,6 @@
 //TODO: Convert this over for languages.
 /mob/living/brain/say(var/message)
-	if (silent)
+	if(is_silenced())
 		return
 
 	if(!(container && (istype(container, /obj/item/mmi) || istype(container, /obj/item/mmi/digital))))

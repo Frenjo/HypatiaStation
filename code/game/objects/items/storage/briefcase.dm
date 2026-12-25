@@ -10,6 +10,7 @@
 	throw_range = 4
 	w_class = WEIGHT_CLASS_BULKY
 	storage_type = /datum/storage/briefcase
+	hostile_use = TRUE
 
 /obj/item/briefcase/attack(mob/living/M, mob/living/user)
 	//..()
@@ -38,11 +39,11 @@
 		else
 			M.Stun(time)
 		if(M.stat != DEAD)
-			M.stat = UNCONSCIOUS
+			M.set_stat(UNCONSCIOUS)
 		visible_message(
 			SPAN_DANGER("[M] has been knocked unconscious!"),
 			SPAN_WARNING("You hear someone fall.")
 		)
 	else
 		to_chat(M, SPAN_WARNING("[user] tried to knock you unconcious!"))
-		M.eye_blurry += 3
+		M.adjust_blurriness(3)

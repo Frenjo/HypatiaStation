@@ -1,9 +1,9 @@
 //Methods that need to be cleaned.
 /* INFORMATION
-Put (mob/proc)s here that are in dire need of a code cleanup.
+Put (mob/living/proc)s here that are in dire need of a code cleanup.
 */
 
-/mob/proc/has_disease(datum/disease/virus)
+/mob/living/proc/has_disease(datum/disease/virus)
 	for(var/datum/disease/D in viruses)
 		if(D.IsSame(virus))
 			//error("[D.name]/[D.type] is the same as [virus.name]/[virus.type]")
@@ -11,11 +11,11 @@ Put (mob/proc)s here that are in dire need of a code cleanup.
 	return FALSE
 
 // Returns TRUE if our clothes stop a disease from getting in through the provided part of our body.
-/mob/proc/clothing_stops_disease(body_part)
+/mob/living/proc/clothing_stops_disease(body_part)
 	return FALSE
 
 // This proc has some procs that should be extracted from it. I believe we can develop some helper procs from it - Rockdtben
-/mob/proc/contract_disease(datum/disease/virus, skip_this = 0, force_species_check = 1, spread_type = -5)
+/mob/living/proc/contract_disease(datum/disease/virus, skip_this = 0, force_species_check = 1, spread_type = -5)
 	//to_world("Contract_disease called by [src] with virus [virus]")
 	if(stat >= DEAD)
 		//to_world("He's dead jim.")
@@ -65,19 +65,6 @@ Put (mob/proc)s here that are in dire need of a code cleanup.
 		//return //
 
 
-/*
-	var/list/clothing_areas	= list()
-	var/list/covers = list(UPPER_TORSO,LOWER_TORSO,LEGS,FEET,ARMS,HANDS)
-	for(var/Covers in covers)
-		clothing_areas[Covers] = list()
-
-	for(var/obj/item/clothing/Clothing in src)
-		if(Clothing)
-			for(var/Covers in covers)
-				if(Clothing&Covers)
-					clothing_areas[Covers] += Clothing
-
-*/
 	if(prob(15/virus.permeability_mod))
 		return //the power of immunity compels this disease! but then you forgot resistances
 	//to_world("past prob()")
@@ -116,34 +103,6 @@ Put (mob/proc)s here that are in dire need of a code cleanup.
 	if(passed)
 		//to_world("Infection in the mob [src]. YAY")
 
-
-/*
-	var/score = 0
-	if(ishuman(src))
-		if(src:gloves) score += 5
-		if(istype(src:wear_suit, /obj/item/clothing/suit/space)) score += 10
-		if(istype(src:wear_suit, /obj/item/clothing/suit/bio_suit)) score += 10
-		if(istype(src:head, /obj/item/clothing/head/helmet/space)) score += 5
-		if(istype(src:head, /obj/item/clothing/head/bio_hood)) score += 5
-	if(wear_mask)
-		score += 5
-		if((istype(src:wear_mask, /obj/item/clothing/mask) || istype(src:wear_mask, /obj/item/clothing/mask/surgical)) && !internal)
-			score += 5
-		if(internal)
-			score += 5
-	if(score > 20)
-		return
-	else if(score == 20 && prob(95))
-		return
-	else if(score >= 15 && prob(75))
-		return
-	else if(score >= 10 && prob(55))
-		return
-	else if(score >= 5 && prob(35))
-		return
-	else if(prob(15))
-		return
-	else*/
 
 		var/datum/disease/v = new virus.type(1, virus, 0)
 		src.viruses += v

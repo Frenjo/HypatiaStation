@@ -16,7 +16,7 @@
 	if(stat == DEAD)
 		return say_dead(message)
 
-	if(istype(wear_mask, /obj/item/clothing/mask/muzzle))  //Todo:  Add this to speech_problem_flag checks.
+	if(is_muzzled())  //Todo:  Add this to speech_problem_flag checks.
 		return
 
 	if(copytext(message, 1, 2) == "*")
@@ -156,12 +156,6 @@
 		if(isslime(other))
 			return TRUE
 
-	//This is already covered by mob/say_understands()
-	//if(issimple(other))
-	//	if((other.universal_speak && !speaking) || src.universal_speak || src.universal_understand)
-	//		return 1
-	//	return 0
-
 	return ..()
 
 // Lesser forms can understand people, but not the other way around.
@@ -199,7 +193,7 @@
 	var/list/returns[3]
 	var/verbage = "says"
 	var/handled = 0
-	if(silent)
+	if(is_silenced())
 		message = ""
 		handled = 1
 	if(has_trait(/decl/trait/mute))
@@ -218,9 +212,13 @@
 		message = "[uppertext(message)]!!!"
 		verbage = pick("yells","roars","hollers")
 		handled = 1
-	if(slurring)
+	if(is_slurring())
 		message = slur(message)
 		verbage = pick("stammers","stutters")
+		handled = 1
+	if(is_stuttering())
+		message = stutter(message)
+		verbage = pick("stammers", "stutters")
 		handled = 1
 
 	var/braindam = getBrainLoss()

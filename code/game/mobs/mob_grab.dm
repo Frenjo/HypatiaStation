@@ -47,6 +47,20 @@
 	destroying = TRUE // Stops us calling qdel(src) on dropped()
 	return ..()
 
+// Makes somebody grab us, and returns TRUE if they managed to.
+/mob/living/proc/get_grabbed_by(mob/living/user)
+	var/obj/item/grab/grab = new /obj/item/grab(user, src)
+	if(GC_DESTROYED(grab)) // They can't reach us, or we can't be moved.
+		return FALSE
+	if(!user.put_in_active_hand(grab)) // They might be missing that hand.
+		qdel(grab)
+		return FALSE
+
+	grabbed_by += grab
+	grab.synch()
+	LAssailant = user
+	return TRUE
+
 // Handles using grabs on things.
 /obj/item/grab/handle_attack(atom/thing, mob/source)
 	. = thing.attack_grab(src, source, affecting)
@@ -212,7 +226,7 @@
 	if(M == assailant && state >= GRAB_AGGRESSIVE)
 		var/can_eat
 
-		if((MUTATION_FAT in user.mutations) && affecting.is_lesser_form())
+		if(user.has_mutation(MUTATION_FAT) && affecting.is_lesser_form())
 			can_eat = 1
 		else
 			var/mob/living/carbon/human/H = user

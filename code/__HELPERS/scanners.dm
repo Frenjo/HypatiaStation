@@ -39,7 +39,7 @@
 	var/fire_loss = target.getFireLoss()
 	var/tox_loss = target.getToxLoss()
 	var/oxy_loss = target.getOxyLoss()
-	var/target_status = (target.stat == DEAD ? "dead" : "[target.health - target.halloss]% healthy")
+	var/target_status = (target.stat == DEAD ? "dead" : "[target.health]% healthy")
 
 	// Handles mobs which are playing dead.
 	if(target.has_trait(/decl/trait/fake_death))
@@ -178,7 +178,7 @@
 	// Individual damage values.
 	var/brute_loss = target.getBruteLoss()
 	var/fire_loss = target.getFireLoss()
-	var/target_status = (target.stat == DEAD ? "fully disabled" : "[target.health - target.halloss]% functional")
+	var/target_status = (target.stat == DEAD ? "fully disabled" : "[target.health]% functional")
 
 	// Formatted strings for individual damage values.
 	var/brute_string = brute_loss > 50 ? "<b>[brute_loss]</b>" : brute_loss
@@ -222,7 +222,11 @@
 			for_no_type_check(var/obj/item/organ/external/organ, damaged_organs)
 				output.Add("\t [SPAN_INFO(capitalize(organ.display_name))]: <font color='red'>[organ.brute_dam]</font> - <font color='#FFA500'>[organ.burn_dam]</font>")
 		else
-			output.Add("\t [SPAN_INFO("Components are OK.")]")
+			output.Add("\t [SPAN_INFO(H.runs_on_battery() ? "Chassis is OK." : "Components are OK.")]")
+		if(H.runs_on_battery())
+			output.Add(SPAN_INFO("Internal Components:"))
+			for(var/line in H.get_organ_scan())
+				output.Add("\t [line]")
 
 	// Handles operating temperature.
 	output.Add(SPAN_INFO("Operating Temperature: [target.bodytemperature - T0C]&deg;C ([target.bodytemperature * 1.8-459.67]&deg;F)"))

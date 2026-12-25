@@ -24,7 +24,7 @@
 		var/mob/living/carbon/human/H = M
 		var/obj/item/organ/external/affecting = H.get_organ(user.get_target_zone())
 
-		if(affecting.display_name == "head")
+		if(affecting.organ_tag == "head")
 			if(isnotnull(H.head) && istype(H.head, /obj/item/clothing/head/helmet/space))
 				to_chat(user, SPAN_WARNING("You can't apply [src] through [H.head]!"))
 				return TRUE

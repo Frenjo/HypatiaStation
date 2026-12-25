@@ -18,6 +18,7 @@
 
 	part_sets = list(
 		"Robots" = list("Robot", "Robot Internal Components", "Robot Upgrade Modules"),
+		"Machines" = list("Machine Organs"),
 		"Medical" = list("Mechanical Organs"),
 		"Other" = list("Power Cells")
 	)

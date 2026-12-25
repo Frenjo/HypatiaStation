@@ -21,7 +21,7 @@
 /*
  * Is the gene active in this mob's DNA?
  */
-/decl/gene/proc/is_active(mob/M)
+/decl/gene/proc/is_active(mob/living/M)
 	return M.active_genes && (type in M.active_genes)
 
 /*
@@ -48,7 +48,7 @@
 /*
  * Turns the gene off in the provided mob's DNA as well as undoing its effects, so that it can be turned on again later.
  */
-/decl/gene/proc/switch_off(mob/M)
+/decl/gene/proc/switch_off(mob/living/M)
 	SHOULD_NOT_OVERRIDE(TRUE)
 
 	M.dna?.SetSEState(block, FALSE)

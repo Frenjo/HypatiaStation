@@ -31,6 +31,6 @@ Bonus
 				to_chat(M, SPAN_NOTICE("[pick("You feel confused.", "You forgot what you were thinking about.")]"))
 			else
 				to_chat(M, SPAN_NOTICE("You are unable to think straight!"))
-				M.confused = min(100, M.confused + 2)
+				M.adjust_confusion(2, 100)
 
 	return

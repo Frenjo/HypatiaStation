@@ -56,7 +56,7 @@
 		CtrlClickOn(A)
 		return
 
-	if(stat || paralysis || stunned || weakened)
+	if(stat || is_stopped())
 		return
 
 	face_atom(A) // change direction to face what you clicked on
@@ -160,12 +160,15 @@
 /*
 	Ranged unarmed attack:
 
-	This currently is just a default for all mobs, involving
+	This currently is just a default for all living mobs, involving
 	laser eyes and telekinesis.  You could easily add exceptions
 	for things like ranged glove touches, spitting alien acid/neurotoxin,
 	animals lunging, etc.
 */
 /mob/proc/RangedAttack(atom/A, params)
+	return
+
+/mob/living/RangedAttack(atom/A, params)
 	if(!length(mutations))
 		return
 	if((LASER in mutations) && a_intent == INTENT_HARM)
@@ -237,7 +240,7 @@
 
 // Simple helper to face what you clicked on, in case it should be needed in more than one place
 /mob/proc/face_atom(atom/A)
-	if(buckled || isnull(A) || !x || !y || !A.x || !A.y || (stat && !isghost(src)))
+	if(buckled() || isnull(A) || !x || !y || !A.x || !A.y || (stat && !isghost(src)))
 		return
 
 	var/dx = A.x - x

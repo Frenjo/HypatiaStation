@@ -27,7 +27,6 @@
 	var/mob/living/simple/slime/new_slime = new pet_slime_type(M.loc)
 	new_slime.icon_state = "[M.colour] baby slime"
 	new_slime.icon_living = "[M.colour] baby slime"
-	new_slime.icon_dead = "[M.colour] baby slime dead"
 	new_slime.colour = "[M.colour]"
 	to_chat(user, SPAN_INFO("You feed the slime the potion, removing it's powers and calming it."))
 	qdel(M)

@@ -22,7 +22,12 @@
 
 	reagent_tag = IS_PLASMALIN
 
-	has_appendix = FALSE
+	organ_types = list(
+		/obj/item/organ/internal/lungs/plasmalin,
+		/obj/item/organ/internal/liver/plasmalin,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/eyes
+	)
 	contamination_immune = TRUE
 
 	survival_kit = /obj/item/box/survival/plasmalin

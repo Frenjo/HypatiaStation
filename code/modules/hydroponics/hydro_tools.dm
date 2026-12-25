@@ -46,6 +46,7 @@
 	matter_amounts = alist(/decl/material/steel = 15000)
 	origin_tech = alist(/decl/tech/materials = 2, /decl/tech/combat = 1)
 	attack_verb = list("chopped", "torn", "cut")
+	hostile_use = TRUE
 
 /obj/item/hatchet/attack(mob/living/carbon/M, mob/living/carbon/user)
 	playsound(loc, 'sound/weapons/melee/bladeslice.ogg', 50, 1, -1)

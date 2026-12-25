@@ -7,7 +7,7 @@
 	can_infect = 1
 
 /decl/surgery_step/eye/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!hasorgans(target))
+	if(!hasorgans(target) || target.runs_on_battery()) // Machines have their own steps, see machine.dm.
 		return FALSE
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
@@ -102,7 +102,7 @@
 	max_duration = 100
 
 /decl/surgery_step/eye/mend_eyes/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	return ..() && target.op_stage.eyes == 2 && !target.lacks_organ("eyes")
+	return ..() && target.op_stage.eyes == 2 && !target.lacks_organ_function(/decl/organ_function/sight)
 
 /decl/surgery_step/eye/mend_eyes/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	user.visible_message(

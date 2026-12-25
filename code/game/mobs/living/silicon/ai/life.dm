@@ -1,6 +1,4 @@
-/mob/living/silicon/ai/Life()
-	refresh_action_buttons()
-
+/mob/living/silicon/ai/handle_regular_status_updates()
 	if(stat == DEAD)
 		return
 
@@ -35,6 +33,10 @@
 	check_power_status()
 	check_deployed_shell()
 
+/mob/living/silicon/ai/handle_regular_hud_updates()
+	if(stat == DEAD)
+		return
+
 	regular_hud_updates()
 	switch(sensor_mode)
 		if(SILICON_HUD_SECURITY)
@@ -42,15 +44,10 @@
 		if(SILICON_HUD_MEDICAL)
 			process_med_hud(src, 0, eyeobj)
 
-/mob/living/silicon/ai/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = maxHealth
-		stat = CONSCIOUS
-	else
-		if(fire_res_on_core)
-			health = maxHealth - getOxyLoss() - getToxLoss() - getBruteLoss()
-		else
-			health = maxHealth - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss()
+/mob/living/silicon/ai/get_total_damage()
+	. = getOxyLoss() + getToxLoss() + getBruteLoss()
+	if(!fire_res_on_core)
+		. += getFireLoss()
 
 /mob/living/silicon/ai/proc/update_power_status()
 	. = FALSE

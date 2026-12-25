@@ -44,16 +44,18 @@
 	move_inside(AM)
 
 /obj/machinery/recharge_station/proc/build_icon()
-	if(stat & (BROKEN | NOPOWER))
-		if(isnotnull(occupant))
-			icon_state = "borgcharger1"
-		else
-			icon_state = "borgcharger0"
-	else
-		icon_state = "borgcharger0"
+	icon_state = isnull(occupant) ? "borgcharger0" : "borgcharger1"
 
 /obj/machinery/recharge_station/proc/process_occupant()
 	if(isnull(occupant))
+		return
+	if(occupant.loc != src || occupant.stat == DEAD)
+		go_out()
+		return
+	if(ishuman(occupant))
+		var/mob/living/carbon/human/machine = occupant
+		var/obj/item/organ/internal/battery/battery = machine.get_working_organ(/decl/organ_function/power)
+		battery?.give_charge(power_usage[USE_POWER_ACTIVE] * CELLRATE)
 		return
 	if(isrobot(occupant))
 		var/mob/living/silicon/robot/robby = occupant
@@ -65,8 +67,9 @@
 		return
 	//for(var/obj/O in src)
 	//	O.forceMove(loc)
-	occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
-	occupant.forceMove(loc)
+	if(occupant.loc == src) // They could have already left some other way.
+		occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
+		occupant.forceMove(loc)
 	occupant = null
 	build_icon()
 	update_power_state(USE_POWER_IDLE) //update area power usage
@@ -89,6 +92,13 @@
 	if(isnull(user))
 		return
 
+	if(ishuman(user))
+		var/mob/living/carbon/human/machine = user
+		if(machine.runs_on_battery())
+			if(!machine.incapacitated())
+				insert_machine(machine, machine)
+			return
+
 	if(!isrobot(user))
 		to_chat(user, SPAN_INFO_B("Only non-organics may enter the recharger!"))
 		return
@@ -104,12 +114,67 @@
 		to_chat(R, SPAN_INFO("Without a powercell, you can't be recharged."))
 		//Make sure they actually HAVE a cell, now that they can get in while powerless. --NEO
 		return
-	R.stop_pulling()
-	R.client?.set_eye(src, EYE_PERSPECTIVE)
-	R.forceMove(src)
-	occupant = R
+	set_occupant(R)
 	/*for(var/obj/O in src)
 		O.forceMove(loc)*/
-	add_fingerprint(R)
+
+/obj/machinery/recharge_station/proc/set_occupant(mob/living/new_occupant)
+	new_occupant.stop_pulling()
+	new_occupant.client?.set_eye(src, EYE_PERSPECTIVE)
+	new_occupant.forceMove(src)
+	occupant = new_occupant
+	add_fingerprint(new_occupant)
 	build_icon()
 	update_power_state(USE_POWER_ACTIVE) //update area power usage
+
+/*
+ * Machines
+ *
+ * Anything with a battery inside of it can use us too, and can be put inside by somebody else if it's already run out.
+ */
+/obj/machinery/recharge_station/MouseDrop_T(atom/dropping, mob/user)
+	if(!ishuman(dropping) || !isliving(user) || issimple(user) || user.incapacitated())
+		return ..()
+	var/mob/living/carbon/human/machine = dropping
+	if(machine != user && !can_insert(machine, user))
+		return
+	if(machine != user)
+		user.visible_message(
+			SPAN_NOTICE("[user] starts putting [machine] into \the [src]."),
+			SPAN_NOTICE("You start putting [machine] into \the [src].")
+		)
+		if(!do_after(user, 2 SECONDS, machine) || !machine.Adjacent(src))
+			return
+	insert_machine(machine, user)
+
+// Returns TRUE if somebody can be put inside, or tells the user why not.
+/obj/machinery/recharge_station/proc/can_insert(mob/living/carbon/human/machine, mob/user)
+	if(!machine.runs_on_battery())
+		to_chat(user, SPAN_INFO_B("Only non-organics may enter the recharger!"))
+		return FALSE
+	if(isnotnull(occupant))
+		to_chat(user, SPAN_INFO_B("The cell is already occupied!"))
+		return FALSE
+	if(machine.stat == DEAD || !isturf(machine.loc) || isnotnull(machine.buckled))
+		return FALSE
+	var/obj/item/organ/internal/battery/battery = machine.get_working_organ(/decl/organ_function/power)
+	if(isnull(battery?.cell))
+		to_chat(user, SPAN_INFO("Without a working battery, [machine == user ? "you" : "[machine]"] can't be recharged."))
+		return FALSE
+	return TRUE
+
+/obj/machinery/recharge_station/proc/insert_machine(mob/living/carbon/human/machine, mob/user)
+	if(!can_insert(machine, user))
+		return
+	set_occupant(machine)
+	add_fingerprint(user)
+	if(machine == user)
+		user.visible_message(
+			SPAN_NOTICE("[user] climbs into \the [src]."),
+			SPAN_NOTICE("You climb into \the [src].")
+		)
+	else
+		user.visible_message(
+			SPAN_NOTICE("[user] puts [machine] into \the [src]."),
+			SPAN_NOTICE("You put [machine] into \the [src].")
+		)

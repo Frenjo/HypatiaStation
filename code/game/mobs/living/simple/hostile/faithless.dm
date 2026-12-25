@@ -25,6 +25,8 @@
 	minbodytemp = 0
 	speed = 4
 
+	knockdown_chance = 12
+
 	factions = list("faithless")
 
 /mob/living/simple/hostile/faithless/Process_Spacemove(var/check_drift = 0)
@@ -34,11 +36,3 @@
 	. = ..()
 	if(. && . != target) // Only for new targets.
 		custom_emote(EMOTE_VISIBLE, "wails at [.]")
-
-/mob/living/simple/hostile/faithless/AttackingTarget()
-	. =..()
-	var/mob/living/L = .
-	if(istype(L))
-		if(prob(12))
-			L.Weaken(3)
-			L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))

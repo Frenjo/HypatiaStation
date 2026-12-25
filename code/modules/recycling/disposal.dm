@@ -133,7 +133,7 @@
 
 // mouse drop another mob or self
 /obj/machinery/disposal/MouseDrop_T(mob/target, mob/user)
-	if(!istype(target) || target.buckled || get_dist(user, src) > 1 || get_dist(user, target) > 1 || user.stat || isAI(user))
+	if(!istype(target) || target.buckled() || get_dist(user, src) > 1 || get_dist(user, target) > 1 || user.stat || isAI(user))
 		return
 	if(issimple(user) && target != user)
 		return //animals cannot put mobs other than themselves into disposal
@@ -141,9 +141,9 @@
 	var/target_loc = target.loc
 	var/msg
 	for(var/mob/V in viewers(usr))
-		if(target == user && !user.stat && !user.weakened && !user.stunned && !user.paralysis)
+		if(target == user && !user.stat && !user.is_stopped())
 			V.show_message("[usr] starts climbing into the disposal.", 3)
-		if(target != user && !user.restrained() && !user.stat && !user.weakened && !user.stunned && !user.paralysis)
+		if(target != user && !user.restrained() && !user.stat && !user.is_stopped())
 			if(target.anchored)
 				return
 			V.show_message("[usr] starts stuffing [target.name] into the disposal.", 3)
@@ -151,11 +151,11 @@
 		return
 	if(target_loc != target.loc)
 		return
-	if(target == user && !user.stat && !user.weakened && !user.stunned && !user.paralysis)	// if drop self, then climbed in
+	if(target == user && !user.stat && !user.is_stopped())	// if drop self, then climbed in
 																							// must be awake, not stunned or whatever
 		msg = "[user.name] climbs into the [src]."
 		to_chat(user, "You climb into the [src].")
-	else if(target != user && !user.restrained() && !user.stat && !user.weakened && !user.stunned && !user.paralysis)
+	else if(target != user && !user.restrained() && !user.stat && !user.is_stopped())
 		msg = "[user.name] stuffs [target.name] into the [src]!"
 		to_chat(user, "You stuff [target.name] into the [src]!")
 
@@ -544,9 +544,9 @@
 					if(ishuman(L))
 						var/mob/living/carbon/human/H = L
 						if(!istype(H.wear_suit, /obj/item/clothing/suit/space/mailmanvoid) || !istype(H.head, /obj/item/clothing/head/helmet/space/mailmanvoid))
-							L.take_overall_damage(20, 0, "Blunt Trauma")//horribly maim any living creature jumping down disposals.  c'est la vie
+							L.take_overall_damage(20, 0, used_weapon = "Blunt Trauma")//horribly maim any living creature jumping down disposals.  c'est la vie
 					else
-						L.take_overall_damage(20, 0, "Blunt Trauma")//horribly maim any living creature jumping down disposals.  c'est la vie
+						L.take_overall_damage(20, 0, used_weapon = "Blunt Trauma")//horribly maim any living creature jumping down disposals.  c'est la vie
 
 		if(has_fat_guy && prob(2)) // chance of becoming stuck per segment if contains a fat guy
 			active = 0

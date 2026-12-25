@@ -11,6 +11,7 @@
 		/datum/job/officer, /datum/job/warden, /datum/job/detective,
 		/datum/job/hos, /datum/job/captain
 	)
+	restricted_species = list(/decl/species/machine) // They don't have any DNA to change.
 
 	report_name = "changelings"
 	report_objectives = TRUE

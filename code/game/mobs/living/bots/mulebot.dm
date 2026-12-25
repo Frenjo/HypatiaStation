@@ -120,7 +120,7 @@
 			message = SPAN_NOTICE("You repair [src]!"),
 			others_message = SPAN_NOTICE("[user] repairs [src]!")
 		))
-			health = min(maxHealth, health + 25)
+			repair_damage(25)
 		return TRUE
 
 	return ..()
@@ -266,7 +266,7 @@
 			if("cellremove")
 				if(open && cell && !user.get_active_hand())
 					cell.updateicon()
-					user.put_in_active_hand(cell)
+					user.put_in_hands(cell)
 					cell.add_fingerprint(usr)
 					cell = null
 
@@ -611,10 +611,6 @@
 					playsound(src, 'sound/machines/buzz-sigh.ogg', 50, 0)
 
 					mode = 7
-		//if(6)
-			//to_world("Pending path calc.")
-		//if(7)
-			//to_world("No dest / no route.")
 
 // calculates a path to the current destination
 // given an optional turf to avoid
@@ -684,8 +680,8 @@
 // called when bot bumps into anything
 /mob/living/bot/mulebot/Bump(atom/obs)
 	if(!wires.MobAvoid())		//usually just bumps, but if avoidance disabled knock over mobs
-		var/mob/M = obs
-		if(ismob(M))
+		var/mob/living/M = obs
+		if(istype(M))
 			if(isrobot(M))
 				visible_message(SPAN_WARNING("[src] bumps into [M]!"))
 			else
@@ -732,11 +728,6 @@
 	if(!on)
 		return
 
-	/*
-	to_world("rec signal: [signal.source]")
-	for(var/x in signal.data)
-		to_world("* [x] = [signal.data[x]]")
-	*/
 	var/recv = signal.data["command"]
 	// process all-bot input
 	if(recv == "bot_status" && wires.RemoteRX())

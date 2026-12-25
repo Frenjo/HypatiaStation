@@ -5,10 +5,10 @@
 
 	pass_flags = parent_type::pass_flags | PASS_FLAG_SWARMER
 
-	damage_type = HALLOSS
+	damage_type = STAMINA
 	nodamage = TRUE
-	weaken = 5
-	agony = 20
+	flag = "energy"
+	stamina = 30
 
 	beam_name = "disabler beam"
 	beam_muzzle_type = /obj/effect/projectile/laser_omni/muzzle
@@ -91,4 +91,4 @@
 	if(ishuman(target))
 		var/mob/living/carbon/human/M = target
 		M.adjustBrainLoss(20)
-		M.hallucination += 20
+		M.adjust_hallucinations(20 SECONDS)

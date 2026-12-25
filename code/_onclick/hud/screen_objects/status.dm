@@ -13,7 +13,7 @@
 	if(owner.stat == DEAD)
 		icon_state = "health7"
 		return
-	switch(owner.health)
+	switch(owner.health / owner.maxHealth * 100) // As a percentage, because not everything has 100 health.
 		if(100 to INFINITY)
 			icon_state = "health0"
 		if(80 to 100)
@@ -69,6 +69,26 @@
 		icon_state = "health7"
 		return
 	icon_state = owner.get_health_icon_state()
+
+// This is empty once they've collapsed.
+/atom/movable/screen/status/stamina
+	name = "stamina"
+	icon = 'icons/hud/stamina.dmi'
+	icon_state = "stamina_full"
+	screen_loc = UI_STAMINA
+	updates_when_dead = TRUE
+
+/atom/movable/screen/status/stamina/update_status(mob/living/owner)
+	if(owner.stat == DEAD)
+		icon_state = "stamina_dead"
+		return
+	var/stamina_loss = owner.get_stamina_loss()
+	if(stamina_loss >= STAMINA_LOSS_COLLAPSE)
+		icon_state = "stamina_crit"
+	else if(stamina_loss > 0)
+		icon_state = "stamina_[ceil(stamina_loss / (STAMINA_LOSS_COLLAPSE / 5))]"
+	else
+		icon_state = "stamina_full"
 
 /atom/movable/screen/status/oxygen
 	name = "oxygen"
@@ -198,12 +218,36 @@
 		else
 			icon_state = "nutrition4"
 
+/atom/movable/screen/status/charge
+	name = "charge"
+	icon = 'icons/hud/robot/robot.dmi'
+	icon_state = "charge-empty"
+	screen_loc = UI_NUTRITION
+
+/atom/movable/screen/status/charge/update_status(mob/living/carbon/human/owner)
+	var/obj/item/organ/internal/battery/battery = owner.get_working_organ(/decl/organ_function/power)
+	icon_state = isnull(battery?.cell) ? "charge-empty" : get_charge_icon_state(battery.get_charge_fraction())
+
+// Returns the icon state for a charge meter that's this full, from 0 to 1.
+/proc/get_charge_icon_state(fraction)
+	if(fraction <= 0)
+		return "charge0"
+	switch(fraction)
+		if(0.75 to INFINITY)
+			return "charge4"
+		if(0.5 to 0.75)
+			return "charge3"
+		if(0.25 to 0.5)
+			return "charge2"
+		else
+			return "charge1"
+
 /atom/movable/screen/status/blob_health
 	name = "blob health"
 	icon_state = "block"
-	screen_loc = UI_INTERNAL
+	screen_loc = UI_HEALTH
 
 /atom/movable/screen/status/blob_power
 	name = "blob power"
 	icon_state = "block"
-	screen_loc = UI_HEALTH
+	screen_loc = UI_BLOB_POWER

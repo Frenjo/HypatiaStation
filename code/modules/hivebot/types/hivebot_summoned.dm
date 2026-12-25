@@ -60,13 +60,13 @@
 /mob/living/simple/hostile/hivebot/summoned/get_hivebot_hive()
 	return hivebot_hive
 
-/mob/living/simple/hostile/hivebot/summoned/Die()
+/mob/living/simple/hostile/hivebot/summoned/drop_loot(gibbed)
+	..()
 	hivebot_hive?.tell_player(SPAN_WARNING("One of your summoned [name]s has been destroyed."))
-	return ..()
 
 /mob/living/simple/hostile/hivebot/summoned/Life()
 	. = ..()
-	if(!. || isnotnull(client) || GC_DESTROYED(src))
+	if(!. || isnotnull(client))
 		return
 	follow_order()
 
@@ -90,7 +90,7 @@
 
 // Returns TRUE if we're able to do anything.
 /mob/living/simple/hostile/hivebot/summoned/proc/can_act()
-	return stat == CONSCIOUS && isturf(loc) && isnull(buckled) && !stunned && !weakened && !paralysis && !GC_DESTROYED(src)
+	return stat == CONSCIOUS && isturf(loc) && isnull(buckled) && !is_stopped() && !GC_DESTROYED(src)
 
 /mob/living/simple/hostile/hivebot/summoned/proc/follow_order()
 	if(!can_act())
@@ -373,7 +373,6 @@
 	desc = "A small, battered robot with a gun on the end of each arm. It doesn't seem interested in you."
 	icon_state = "armed"
 	icon_living = "armed"
-	icon_dead = "armed"
 
 	burst_shots = /mob/living/simple/hostile/hivebot/range::burst_shots
 	shot_spread = /mob/living/simple/hostile/hivebot/range::shot_spread
@@ -389,7 +388,6 @@
 	desc = "A small, battered robot with a rapid-fire gun on the end of each arm. It doesn't seem interested in you."
 	icon_state = "rapid"
 	icon_living = "rapid"
-	icon_dead = "rapid"
 
 	burst_shots = /mob/living/simple/hostile/hivebot/rapid::burst_shots
 	shot_spread = /mob/living/simple/hostile/hivebot/rapid::shot_spread
@@ -405,7 +403,6 @@
 	desc = "A bulky, battered robot with heavy claws. It doesn't seem interested in you."
 	icon_state = "strong"
 	icon_living = "strong"
-	icon_dead = "strong"
 	health = /mob/living/simple/hostile/hivebot/strong::health
 	maxHealth = /mob/living/simple/hostile/hivebot/strong::maxHealth
 	melee_damage_lower = /mob/living/simple/hostile/hivebot/strong::melee_damage_lower

@@ -20,7 +20,7 @@
 	if(!user.is_person())
 		to_chat(src, SPAN_WARNING("You don't know how to use this!"))
 		return
-	if(user.silent)
+	if(user.is_silenced())
 		return
 	if(spamcheck)
 		to_chat(src, SPAN_WARNING("\The [src] needs to recharge!"))

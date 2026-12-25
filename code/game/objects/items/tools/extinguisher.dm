@@ -71,9 +71,9 @@
 
 		var/direction = get_dir(src,target)
 
-		if(usr.buckled && isobj(usr.buckled) && !usr.buckled.anchored)
+		var/obj/B = astype(usr, /mob/living)?.buckled
+		if(isnotnull(B) && !B.anchored)
 			spawn(0)
-				var/obj/B = usr.buckled
 				var/movementdirection = turn(direction, 180)
 				B.Move(get_step(usr, movementdirection), movementdirection)
 				sleep(1)

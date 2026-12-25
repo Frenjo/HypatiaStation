@@ -20,6 +20,7 @@
 	response_harm   = "kicks the"
 	attacktext = "kicks"
 	health = 50
+	maxHealth = 50
 
 	var/obj/item/udder/udder = null
 

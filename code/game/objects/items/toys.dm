@@ -278,7 +278,7 @@
 	src.add_fingerprint(user)
 
 // ******* Check
-	if(src.bullets > 0 && M.lying)
+	if(src.bullets > 0 && M.is_lying_down())
 		for(var/mob/O in viewers(M, null))
 			if(O.client)
 				O.show_message(SPAN_DANGER("[user] casually lines up a shot with [M]'s head and pulls the trigger!"), 1, SPAN_WARNING("You hear the sound of foam against skull."), 2)
@@ -287,7 +287,7 @@
 		playsound(user.loc, 'sound/items/syringeproj.ogg', 50, 1)
 		new /obj/item/toy/ammo/crossbow(M.loc)
 		src.bullets--
-	else if(M.lying && src.bullets == 0)
+	else if(M.is_lying_down() && src.bullets == 0)
 		for(var/mob/O in viewers(M, null))
 			if(O.client)
 				O.show_message(SPAN_DANGER("[user] casually lines up a shot with [M]'s head, pulls the trigger, then realizes they are out of ammo and drops to the floor in search of some!</B>"), 1, SPAN_WARNING("You hear someone fall."), 2)

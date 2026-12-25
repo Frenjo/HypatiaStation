@@ -157,7 +157,7 @@ Please contact me on #coderbus IRC. ~Carn x
 		I = overlays_standing[R_HAND_LAYER]
 		if(istype(I))
 			add_overlay(I)
-	else if(icon_update)
+	else
 		icon = stand_icon
 		for(var/image/I in overlays_standing)
 			add_overlay(I)
@@ -394,7 +394,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 		return
 
 	//masks and helmets can obscure our hair.
-	if((isnotnull(head) && HAS_ATOM_FLAGS(head, INV_FLAG_BLOCK_HAIR)) || (isnotnull(wear_mask) && HAS_ATOM_FLAGS(wear_mask, INV_FLAG_BLOCK_HAIR)))
+	if((isnotnull(head) && HAS_INV_FLAGS(head, INV_FLAG_BLOCK_HAIR)) || (isnotnull(wear_mask) && HAS_INV_FLAGS(wear_mask, INV_FLAG_BLOCK_HAIR)))
 		if(update_icons)
 			update_icons()
 		return
@@ -411,7 +411,7 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 
 			face_standing.Blend(facial_s, ICON_OVERLAY)
 
-	if(h_style && !(isnotnull(head) && HAS_ATOM_FLAGS(head, INV_FLAG_BLOCK_HEAD_HAIR)))
+	if(h_style && !(isnotnull(head) && HAS_INV_FLAGS(head, INV_FLAG_BLOCK_HEAD_HAIR)))
 		var/datum/sprite_accessory/hair_style = GLOBL.hair_styles_list[h_style]
 		if(hair_style && (src.species.type in hair_style.species_allowed))
 			var/icon/hair_s = new/icon("icon" = hair_style.icon, "icon_state" = "[hair_style.icon_state]_s")
@@ -446,20 +446,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 				add_image = 1
 	for(var/mut in mutations)
 		switch(mut)
-			/*
-			if(MUTATION_HULK)
-				if(fat)
-					standing.underlays	+= "hulk_[fat]_s"
-				else
-					standing.underlays	+= "hulk_[g]_s"
-				add_image = 1
-			if(MUTATION_COLD_RESISTANCE)
-				standing.underlays	+= "fire[fat]_s"
-				add_image = 1
-			if(MUTATION_TELEKINESIS)
-				standing.underlays	+= "telekinesishead[fat]_s"
-				add_image = 1
-			*/
 			if(LASER)
 				standing.add_overlay("lasereyes_s")
 				add_image = 1

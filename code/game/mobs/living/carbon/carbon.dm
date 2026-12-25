@@ -1,14 +1,36 @@
-/mob/living/carbon/Life()
+/mob/living/carbon/begin_life()
 	. = ..()
+	if(!.)
+		return
 
 	// Increase germ_level regularly
 	if(germ_level < GERM_LEVEL_AMBIENT && prob(80))	//if you're just standing there, you shouldn't get more germs beyond an ambient level
 		germ_level++
 
+/mob/living/carbon/finish_life()
+	. = ..()
+	// Grabbing
+	for(var/obj/item/grab/G in src)
+		G.process()
+
+/mob/living/carbon/handle_regular_hud_updates()
+	if(isnull(client))
+		return FALSE
+
+	update_sight()
+	hud_used?.update_elements()
+	update_vision_overlays()
+	return TRUE
+
+// The body temperature of anything except humans never settles back down, so this hurts us instead of heating us up.
+/mob/living/carbon/handle_burning(burn_temperature)
+	if(burn_temperature > BODYTEMP_HEAT_DAMAGE_LIMIT)
+		take_overall_damage(0, 3)
+
 /mob/living/carbon/Move(NewLoc, direct)
 	. = ..()
 	if(.)
-		if(nutrition && stat != DEAD)
+		if(nutrition && stat != DEAD && gets_hungry())
 			nutrition -= HUNGER_FACTOR/10
 			if(IS_RUNNING(src))
 				nutrition -= HUNGER_FACTOR / 10
@@ -40,13 +62,15 @@
 
 /mob/living/carbon/gib()
 	for(var/mob/M in src)
+		if(is_own_nymph(M)) // We'll split apart into these when we die.
+			continue
 		if(M in stomach_contents)
 			stomach_contents.Remove(M)
 		M.forceMove(loc)
 		visible_message(SPAN_DANGER("[M] bursts out of [src]!"))
 	. = ..(null, 1)
 
-/mob/living/carbon/attack_hand(mob/M)
+/mob/living/carbon/attack_hand(mob/living/carbon/M)
 	if(!iscarbon(M))
 		return
 
@@ -63,7 +87,7 @@
 		if(D.spread_by_touch())
 			contract_disease(D, 0, 1, CONTACT_HANDS)
 
-/mob/living/carbon/attack_paw(mob/M)
+/mob/living/carbon/attack_paw(mob/living/carbon/M)
 	if(!iscarbon(M))
 		return
 
@@ -100,6 +124,10 @@
 	. = ..()
 	nutrition = 400
 
+// Returns TRUE if we need to eat.
+/mob/living/carbon/proc/gets_hungry()
+	return TRUE
+
 /mob/living/carbon/proc/swap_hand()
 	var/obj/item/item_in_hand = get_active_hand()
 	if(item_in_hand?.is_wielded()) //this segment checks if the item in your hand is twohanded.
@@ -113,10 +141,6 @@
 		else
 			hud_used.l_hand_hud_object.icon_state = "hand_inactive"
 			hud_used.r_hand_hud_object.icon_state = "hand_active"
-	/*if (!( src.hand ))
-		src.hands.dir = NORTH
-	else
-		src.hands.dir = SOUTH*/
 	return
 
 /mob/living/carbon/proc/activate_hand(selhand) //0 or "r" or "right" for right hand; 1 or "l" or "left" for left hand.
@@ -139,13 +163,18 @@
 	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_crit))
 		return
 
+	var/datum/status_effect/tased/tased = get_status_effect(/datum/status_effect/tased)
+	if(isnotnull(tased))
+		tased.pull_out(M)
+		return
+
 	var/t_him = "it"
 	if(gender == MALE)
 		t_him = "him"
 	else if(gender == FEMALE)
 		t_him = "her"
-	sleeping = max(0, src.sleeping - 5)
-	if(!sleeping)
+	AdjustSleeping(-5)
+	if(!is_sleeping())
 		resting = 0
 	AdjustParalysis(-3)
 	AdjustStunned(-3)
@@ -155,6 +184,32 @@
 		SPAN_INFO("[M] shakes [src] trying to wake [t_him] up!"), \
 		SPAN_INFO("You shake [src] trying to wake [t_him] up!"), \
 	)
+
+// Helps us to breathe for a bit if we're in critical condition.
+/mob/living/carbon/proc/receive_cpr(mob/living/carbon/M)
+	set waitfor = FALSE
+
+	if(receiving_cpr)
+		to_chat(M, SPAN_WARNING("Somebody's already performing CPR on [src]!"))
+		return
+
+	receiving_cpr = TRUE
+	visible_message(SPAN_DANGER("[M] is trying to perform CPR on [src]!"))
+	var/finished = handled_by(M, HUMAN_STRIP_DELAY)
+	receiving_cpr = FALSE
+	if(!finished)
+		return
+	if(health <= CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || health >= CONFIG_GET(/decl/configuration_entry/health_threshold_crit))
+		return
+
+	adjustOxyLoss(-min(getOxyLoss(), 5)) //Pre-merge level, less healing, more prevention of dieing.
+	updatehealth()
+	M.visible_message(
+		SPAN_WARNING("[M] performs CPR on [src]!"),
+		SPAN_INFO("You perform CPR on [src]!")
+	)
+	to_chat(src, SPAN_INFO_B("You feel a breath of fresh air enter your lungs. It feels good."))
+	to_chat(M, SPAN_WARNING("Repeat at least every 7 seconds."))
 
 /mob/living/carbon/proc/eyecheck()
 	return 0
@@ -245,18 +300,14 @@
 	if(isnull(item))
 		return // Grab processing has a chance of returning null.
 
-	item.reset_plane_and_layer()
-	u_equip(item)
-	update_icons()
-
-	item.forceMove(loc)
-	client?.screen.Remove(item)
 	if(isitem(item))
-		var/obj/item/I = item
-		I.dropped(src) // let it know it's been dropped
+		drop_from_inventory(item)
+	else
+		item.reset_plane_and_layer()
+		item.forceMove(loc)
 
 	//actually throw it!
-	if(isnotnull(item))
+	if(!GC_DESTROYED(item)) // Some things delete themselves when they're dropped.
 		visible_message(SPAN_WARNING("[src] has thrown [item]."))
 
 		if(isnull(lastarea))
@@ -265,43 +316,58 @@
 			inertia_dir = get_dir(target, src)
 			step(src, inertia_dir)
 
-/*
-		if(isspace(src.loc) || (src.flags & NOGRAV)) //they're in space, move em one space in the opposite direction
-			src.inertia_dir = get_dir(target, src)
-			step(src, inertia_dir)
-*/
-
 		item.throw_at(target, item.throw_range, item.throw_speed)
 
 /mob/living/carbon/fire_act(datum/gas_mixture/air, exposed_temperature, exposed_volume)
 	..()
 	bodytemperature = max(bodytemperature, BODYTEMP_HEAT_DAMAGE_LIMIT + 10)
 
-/mob/living/carbon/can_use_hands()
-	if(isnotnull(handcuffed))
-		return FALSE
-	if(isnotnull(buckled) && !istype(buckled, /obj/structure/stool/bed/chair)) // buckling does not restrict hands
-		return FALSE
-	return TRUE
-
 /mob/living/carbon/restrained()
 	if(isnotnull(handcuffed))
 		return TRUE
 	return ..()
 
-/mob/living/carbon/u_equip(obj/item/W)
-	if(isnull(W))
-		return FALSE
+// Tries to get us out of whatever is in our handcuff or legcuff slot, which takes a while.
+/mob/living/carbon/proc/break_out_of(slot, cuff_name)
+	next_move = world.time + 100
+	last_special = world.time + 100
 
-	else if(W == handcuffed)
-		handcuffed = null
-		update_inv_handcuffed()
+	// Not every carbon mob lists its cuff slots, so this asks the slot itself.
+	var/decl/inventory_slot/cuff_slot = GET_DECL_INSTANCE(slot)
+	var/obj/item/cuffs = cuff_slot.get_item(src)
+	if(MUTATION_HULK in mutations)
+		visible_message(
+			SPAN_DANGER("[src] is trying to break the [cuff_name]!"),
+			SPAN_WARNING("You attempt to break your [cuff_name]. (This will take around 5 seconds and you need to stand still.)")
+		)
+		spawn(0)
+			if(do_after(src, 5 SECONDS))
+				cuffs = cuff_slot.get_item(src)
+				if(isnull(cuffs) || buckled)
+					return
+				visible_message(
+					SPAN_DANGER("[src] manages to break the [cuff_name]!"),
+					SPAN_WARNING("You successfully break your [cuff_name].")
+				)
+				say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"))
+				qdel(cuffs)
+		return
 
-	else if(W == legcuffed)
-		legcuffed = null
-		update_inv_legcuffed()
-	else
-		..()
+	var/breakout_time = cuffs.get_breakout_time()
+	visible_message(
+		SPAN_DANGER("[src] attempts to remove \the [cuffs]!"),
+		SPAN_WARNING("You attempt to remove \the [cuffs]. (This will take around [breakout_time / (1 MINUTE)] minutes and you need to stand still.)")
+	)
+	spawn(0)
+		if(do_after(src, breakout_time))
+			cuffs = cuff_slot.get_item(src)
+			if(isnull(cuffs) || buckled)
+				return // time leniency for lag which also might make this whole thing pointless but the server lags so hard that 40s isn't lenient enough - Quarxink
+			visible_message(
+				SPAN_DANGER("[src] manages to remove the [cuff_name]!"),
+				SPAN_INFO("You successfully remove \the [cuffs].")
+			)
+			drop_from_inventory(cuffs)
 
 // Wanders around and does the odd emote if there's nobody controlling us.
 // The emotes are a list of /decl/emote typepaths.
@@ -344,11 +410,11 @@
 	set category = PANEL_IC
 	set name = "Sleep"
 
-	if(usr.sleeping)
+	if(usr.is_sleeping())
 		to_chat(usr, SPAN_WARNING("You are already sleeping."))
 		return
 	if(alert(src, "You sure you want to sleep for a while?", "Sleep", "Yes", "No") == "Yes")
-		usr.sleeping = 20 //Short nap
+		usr.Sleeping(20) //Short nap
 
 /mob/living/carbon/Bump(atom/movable/AM, yes)
 	if(now_pushing || !yes)

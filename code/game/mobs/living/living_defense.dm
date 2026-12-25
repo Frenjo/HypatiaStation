@@ -141,8 +141,12 @@
 	if(on_fire)
 		on_fire = 0
 		fire_stacks = 0
-		src.set_light(0)
+		restore_light()
 		update_fire()
+
+// Goes back to whatever light we usually give off, for after we've been on fire.
+/mob/living/proc/restore_light()
+	set_light(0)
 
 /mob/living/proc/update_fire()
 	return
@@ -156,7 +160,7 @@
 
 /mob/living/proc/handle_fire()
 	if(fire_stacks < 0)
-		fire_stacks = max(0, fire_stacks++) //If we've doused ourselves in water to avoid fire, dry off slowly
+		fire_stacks = min(0, fire_stacks + 1) //If we've doused ourselves in water to avoid fire, dry off slowly
 
 	if(!on_fire)
 		return TRUE
@@ -165,12 +169,19 @@
 		return TRUE
 
 	var/datum/gas_mixture/G = loc.return_air() // Check if we're standing in an oxygenless environment
-	if(G.gas[/decl/xgm_gas/oxygen] < 1)
+	if(isnull(G) || G.gas[/decl/xgm_gas/oxygen] < 1)
 		ExtinguishMob() //If there's no oxygen in the tile we're on, put out the fire
 		return TRUE
 
 	var/turf/location = GET_TURF(src)
-	location?.hotspot_expose(fire_burn_temperature(), 50, 1)
+	var/burn_temperature = fire_burn_temperature()
+	location?.hotspot_expose(burn_temperature, 50, 1)
+	handle_burning(burn_temperature)
+	adjust_fire_stacks(-fire_burnout)
+
+// Called every time that Life() is while we're on fire, to do whatever the fire does to us.
+/mob/living/proc/handle_burning(burn_temperature)
+	return
 
 /mob/living/fire_act()
 	adjust_fire_stacks(0.5)
@@ -217,3 +228,82 @@
 // Applies the damage for attack_animal().
 /mob/living/proc/take_animal_damage(mob/living/attacker, damage)
 	apply_damage(damage, attacker.melee_damage_type)
+
+/mob/living/proc/get_visible_implants(class = 0)
+	var/list/visible_implants = list()
+	for(var/obj/item/O in embedded)
+		if(O.w_class > class)
+			visible_implants.Add(O)
+	return visible_implants
+
+/mob/living/proc/yank_out_object()
+	set category = null
+	set name = "Yank Out Object"
+	set desc = "Remove an embedded item at the cost of bleeding and pain."
+	set src in view(1)
+
+	if(!isliving(usr) || usr.next_move > world.time)
+		return
+	usr.next_move = world.time + 20
+
+	if(usr.stat == UNCONSCIOUS)
+		to_chat(usr, "You are unconscious and cannot do that!")
+		return
+
+	if(usr.restrained())
+		to_chat(usr, "You are restrained and cannot do that!")
+		return
+
+	var/mob/S = src
+	var/mob/U = usr
+	var/list/valid_objects = list()
+	var/self = FALSE
+
+	if(S == U)
+		self = TRUE // Removing object from yourself.
+
+	valid_objects = get_visible_implants(1)
+	if(!length(valid_objects))
+		if(self)
+			to_chat(src, "You have nothing stuck in your body that is large enough to remove.")
+		else
+			to_chat(U, "[src] has nothing stuck in their wounds that is large enough to remove.")
+		return
+
+	var/obj/item/selection = input(usr, "What do you want to yank out?", "Embedded objects") in valid_objects
+
+	if(self)
+		to_chat(src, SPAN_WARNING("You attempt to get a good grip on the [selection] in your body."))
+	else
+		to_chat(U, SPAN_WARNING("You attempt to get a good grip on the [selection] in [S]'s body."))
+
+	if(!do_after(U, 80))
+		return
+	if(!selection || !S || !U)
+		return
+
+	if(self)
+		visible_message(SPAN_DANGER("[src] rips [selection] out of their body."), SPAN_DANGER("You rip [selection] out of your body."))
+	else
+		visible_message(SPAN_DANGER("[usr] rips [selection] out of [src]'s body."), SPAN_DANGER("[usr] rips [selection] out of your body."))
+	valid_objects = get_visible_implants(0)
+	if(length(valid_objects) == 1) //Yanking out last object - removing verb.
+		verbs.Remove(/mob/living/proc/yank_out_object)
+
+	on_object_yanked(selection)
+	selection.forceMove(GET_TURF(src))
+
+	unpin(selection)
+	return TRUE
+
+// Called when the provided object is no longer inside of us, so it can't pin us to a wall anymore.
+/mob/living/proc/unpin(obj/object)
+	if(!(object in pinned))
+		return
+	pinned.Remove(object)
+	if(!length(pinned))
+		anchored = FALSE
+
+// Called when somebody yanks the provided object out of us, just before it leaves our body.
+/mob/living/proc/on_object_yanked(obj/item/object)
+	return

@@ -35,7 +35,7 @@
 		return FALSE
 	if(check_restrained && user.restrained())
 		return FALSE
-	if(check_buckled && isnotnull(user.buckled))
+	if(check_buckled && user.buckled())
 		return FALSE
 	return TRUE
 
@@ -46,7 +46,7 @@
 	return H.miming
 
 /decl/emote/proc/is_muzzled(mob/user)
-	return check_muzzle && istype(user.wear_mask, /obj/item/clothing/mask/muzzle)
+	return check_muzzle && user.is_muzzled()
 
 /decl/emote/proc/get_message_type(mob/user)
 	if(is_miming(user))

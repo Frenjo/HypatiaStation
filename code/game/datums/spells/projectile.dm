@@ -25,7 +25,7 @@
 	for(var/mob/living/target in targets)
 		spawn(0)
 			var/obj/effect/proc_holder/spell/targeted/projectile
-			if(istext(proj_type))
+			if(ispath(proj_type))
 				var/projectile_type = proj_type
 				projectile = new projectile_type(user)
 			if(istype(proj_type,/obj/effect/proc_holder/spell))

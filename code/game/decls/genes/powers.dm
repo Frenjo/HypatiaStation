@@ -155,7 +155,7 @@
 
 /decl/gene/basic/midget/can_activate(mob/M, flags)
 	// Can't be big and small.
-	if(MUTATION_HULK in M.mutations)
+	if(M.has_mutation(MUTATION_HULK))
 		return FALSE
 	return ..(M, flags)
 
@@ -179,7 +179,7 @@
 
 /decl/gene/basic/hulk/can_activate(mob/M, flags)
 	// Can't be big and small.
-	if(MUTATION_SMALL_SIZE in M.mutations)
+	if(M.has_mutation(MUTATION_SMALL_SIZE))
 		return FALSE
 	return ..(M, flags)
 

@@ -4,10 +4,6 @@
  * Diona nymphs can look after hydroponics trays with their mouths, by clicking on one with an empty hand on help intent.
  * Eating weeds, pests and dead plants feeds them, and they can use their own nutrition to refill the tray.
  */
-/mob/living/carbon/primitive/nymph/UnarmedAttack(atom/A, proximity_flag)
-	if(a_intent == INTENT_HELP && istype(A, /obj/machinery/hydroponics) && tend_tray(A))
-		return
-	return ..()
 
 // Does the first thing that the tray needs, and returns FALSE if we didn't do anything.
 /mob/living/carbon/primitive/nymph/proc/tend_tray(obj/machinery/hydroponics/tray)

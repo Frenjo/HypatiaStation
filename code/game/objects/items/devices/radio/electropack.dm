@@ -12,7 +12,7 @@
 	var/code = 2
 
 /obj/item/radio/electropack/attack_hand(mob/user)
-	if(src == user.back)
+	if(src == astype(user, /mob/living)?.back)
 		to_chat(user, SPAN_NOTICE("You need help taking this off!"))
 		return
 	..()

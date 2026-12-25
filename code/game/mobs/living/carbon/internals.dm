@@ -5,7 +5,7 @@
 /mob/living/carbon/ui_toggle_internals()
 	if(iscarbon(usr))
 		var/mob/living/carbon/C = usr
-		if(!C.stat && !C.stunned && !C.paralysis && !C.restrained())
+		if(!C.stat && !C.is_stunned() && !C.is_paralysed() && !C.restrained())
 			if(isnotnull(C.internal))
 				C.internal = null
 				to_chat(C, SPAN_NOTICE("No longer running on internals."))

@@ -1,5 +1,6 @@
 // Factor of how fast mob nutrition decreases
 #define HUNGER_FACTOR 0.05
+#define MAX_ABSORBED_NUTRITION 550 // The most nutrition that somebody can get from their organs feeding on light or radiation.
 
 // How many units of reagent are consumed per tick, by default.
 #define REAGENTS_METABOLISM 0.2

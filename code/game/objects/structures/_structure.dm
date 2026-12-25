@@ -16,7 +16,7 @@
 
 /obj/structure/attack_hand(mob/user)
 	if(breakable)
-		if(MUTATION_HULK in user.mutations)
+		if(user.has_mutation(MUTATION_HULK))
 			user.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"))
 			visible_message(SPAN_DANGER("[user] smashes the [src] apart!"))
 			qdel(src)
@@ -120,7 +120,7 @@
 /obj/structure/proc/can_touch(mob/user)
 	if(!user)
 		return FALSE
-	if(user.stat || user.restrained() || user.paralysis || user.sleeping || user.lying || user.weakened)
+	if(user.is_helpless() || user.is_paralysed() || user.is_sleeping() || user.is_weakened())
 		return FALSE
 	if(issilicon(user))
 		to_chat(user, SPAN_NOTICE("You need hands for this."))

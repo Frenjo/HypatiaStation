@@ -3,6 +3,7 @@
 	name = "Soghun"
 	icobase = 'icons/mob/human_races/r_lizard.dmi'
 	deform = 'icons/mob/human_races/r_def_lizard.dmi'
+	organs_icon = 'icons/mob/human_races/organs/soghun.dmi'
 	language = /decl/language/soghun
 	tail = "sogtail"
 
@@ -12,7 +13,6 @@
 	)
 
 	lesser_form = /decl/species/monkey/stok
-	darksight = 3
 	gluttonous = 1
 
 	cold_level_1 = 280 //Default 260 - Lower is better
@@ -29,6 +29,14 @@
 	reagent_tag = IS_SOGHUN
 
 	flesh_color = "#34AF10"
+
+	organ_types = list(
+		/obj/item/organ/internal/heart,
+		/obj/item/organ/internal/lungs,
+		/obj/item/organ/internal/liver/soghun,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/eyes/soghun
+	)
 
 /decl/species/soghun/equip_default_clothing(mob/living/carbon/human/H)
 	H.equip_to_slot_or_del(new /obj/item/clothing/shoes/sandal(H), SLOT_ID_SHOES)

@@ -48,7 +48,7 @@
 
 			visible_message(SPAN_DANGER("[M] has punched [src]!"))
 
-			apply_damage(damage, HALLOSS, affecting, armor_block)
+			apply_damage(damage, STAMINA, affecting, armor_block)
 			if(damage >= 9)
 				visible_message(SPAN_DANGER("[M] has weakened [src]!"))
 				apply_effect(4, WEAKEN, armor_block)
@@ -74,15 +74,7 @@
 				to_chat(M, SPAN_INFO_B("Remove your mask!"))
 				return FALSE
 
-			var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human()
-			O.source = M
-			O.target = src
-			O.s_loc = M.loc
-			O.t_loc = loc
-			O.place = "CPR"
-			requests += O
-			spawn(0)
-				O.process()
+			receive_cpr(M)
 			return TRUE
 
 		if(INTENT_GRAB)
@@ -91,15 +83,10 @@
 			if(wear_uniform)
 				wear_uniform.add_fingerprint(M)
 
-			var/obj/item/grab/G = new /obj/item/grab(M, src)
 			if(buckled)
 				to_chat(M, SPAN_NOTICE("You cannot grab [src], \he is buckled in!"))
-			if(!G)	//the grab will delete itself in New if affecting is anchored
-				return
-			M.put_in_active_hand(G)
-			grabbed_by += G
-			G.synch()
-			LAssailant = M
+			if(!get_grabbed_by(M))
+				return FALSE
 
 			playsound(loc, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)
 			visible_message(SPAN_WARNING("[M] has grabbed [src] passively!"))
@@ -247,15 +234,16 @@
 		SPAN_INFO("You check yourself for injuries.") \
 	)
 
+	var/imaginary_damage = is_hallucinating() ? get_stamina_loss() : 0
 	for(var/obj/item/organ/external/org in organs)
 		var/status = ""
 		var/brutedamage = org.brute_dam
 		var/burndamage = org.burn_dam
-		if(halloss > 0)
+		if(imaginary_damage > 0)
 			if(prob(30))
-				brutedamage += halloss
+				brutedamage += imaginary_damage
 			if(prob(30))
-				burndamage += halloss
+				burndamage += imaginary_damage
 
 		if(brutedamage > 0)
 			status = "bruised"

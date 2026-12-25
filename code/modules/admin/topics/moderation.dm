@@ -66,12 +66,7 @@
 	for(var/obj/item/I in M)
 		if(M.is_own_organ(I))
 			continue
-		M.u_equip(I)
-		if(I)
-			I.forceMove(locker)
-			I.reset_plane_and_layer()
-			I.dropped(M)
-	M.update_icons()
+		M.drop_from_inventory(I, locker)
 
 	//so they black out before warping
 	M.Paralyse(5)

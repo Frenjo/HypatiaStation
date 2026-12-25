@@ -1,6 +1,3 @@
-/proc/hsl2rgb(h, s, l)
-	return
-
 /proc/check_zone(zone)
 	if(!zone)
 		return "chest"
@@ -9,17 +6,6 @@
 			zone = "head"
 		if("mouth")
 			zone = "head"
-/*		if("l_hand")
-			zone = "l_arm"
-		if("r_hand")
-			zone = "r_arm"
-		if("l_foot")
-			zone = "l_leg"
-		if("r_foot")
-			zone = "r_leg"
-		if("groin")
-			zone = "chest"
-*/
 	return zone
 
 /proc/ran_zone(zone, probability)
@@ -52,7 +38,7 @@
 	zone = check_zone(zone)
 
 	// you can only miss if your target is standing and not restrained
-	if(isnull(target.buckled) && !target.lying)
+	if(!target.buckled() && !target.is_lying_down())
 		var/miss_chance = 10
 		switch(zone)
 			if("head")
@@ -126,12 +112,12 @@
 
 /proc/slur(phrase)
 	phrase = html_decode(phrase)
-	var/leng = length(phrase)
-	var/counter = length(phrase)
+	var/leng = length_char(phrase)
+	var/counter = length_char(phrase)
 	var/newphrase = ""
 	var/newletter = ""
 	while(counter >= 1)
-		newletter = copytext(phrase, (leng - counter) + 1, (leng - counter) + 2)
+		newletter = copytext_char(phrase, (leng - counter) + 1, (leng - counter) + 2)
 		if(rand(1, 3) == 3)
 			if(lowertext(newletter) == "o")
 				newletter = "u"
@@ -153,16 +139,16 @@
 			//if(13)	newletter="<small>[newletter]</small>"
 		newphrase += "[newletter]"
 		counter -= 1
-	return newphrase
+	return copytext(sanitize(newphrase), 1, MAX_MESSAGE_LEN)
 
 /proc/stutter(n)
 	var/te = html_decode(n)
 	var/t = ""//placed before the message. Not really sure what it's for.
-	n = length(n)//length of the entire word
+	n = length_char(te)//length of the entire word
 	var/p = null
 	p = 1//1 is the start of any word
 	while(p <= n)//while P, which starts at 1 is less or equal to N which is the length.
-		var/n_letter = copytext(te, p, p + 1)//copies text from a certain distance. In this case, only one letter at a time.
+		var/n_letter = copytext_char(te, p, p + 1)//copies text from a certain distance. In this case, only one letter at a time.
 		if(prob(80) && (ckey(n_letter) in list("b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "p", "q", "r", "s", "t", "v", "w", "x", "y", "z")))
 			if(prob(10))
 				n_letter = "[n_letter]-[n_letter]-[n_letter]-[n_letter]" //replaces the current letter with this instead.
@@ -243,13 +229,15 @@ It's fairly easy to fix if dealing with single letters but not so much with comp
 	return FALSE
 
 /mob/proc/abiotic(full_body = FALSE)
-	if(full_body && ((l_hand && !l_hand.abstract) || (r_hand && !r_hand.abstract) || (back || wear_mask)))
-		return TRUE
-
 	if((l_hand && !l_hand.abstract) || (r_hand && !r_hand.abstract))
 		return TRUE
 
 	return FALSE
+
+/mob/living/abiotic(full_body = FALSE)
+	if(full_body && (isnotnull(back) || isnotnull(wear_mask)))
+		return TRUE
+	return ..()
 
 //converts intent-strings into numbers and back
 var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
@@ -311,7 +299,7 @@ var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 // Works out what we can move through or over again.
 /mob/proc/update_pass_flags()
 	pass_flags = initial(pass_flags)
-	if(MUTATION_SMALL_SIZE in mutations)
+	if(has_mutation(MUTATION_SMALL_SIZE))
 		SET_PASS_FLAGS(src, PASS_FLAG_TABLE)
 
 /proc/is_blind(A)
@@ -321,21 +309,13 @@ var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 			return TRUE
 	return FALSE
 
-/mob/proc/is_same_faction(list/factions_to_check)
-	if(isnull(factions_to_check))
-		return FALSE
-	if(!islist(factions_to_check))
-		return FALSE
-	for(var/faction in factions)
-		for(var/faction_to_check in factions_to_check)
-			if(faction != faction_to_check)
-				continue
-			return TRUE
-	return FALSE
-
 /proc/notify_ghosts(message, sound = null) // Easy notification of ghosts.
 	for(var/mob/dead/ghost/casper in GLOBL.player_list)
 		if(isnotnull(casper.client))
 			to_chat(casper, SPAN("ghostalert", message))
 			if(isnotnull(sound))
 				SOUND_TO(casper, sound)
+
+// Returns TRUE if the provided item is one of our own organs, rather than something that we're carrying.
+/mob/proc/is_own_organ(obj/item/item)
+	return FALSE

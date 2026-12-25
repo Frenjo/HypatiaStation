@@ -33,7 +33,7 @@
 /obj/structure/holohoop/attack_by(obj/item/I, mob/user)
 	if(get_dist(src, user) > 2)
 		return ..()
-	user.drop_item(src)
+	user.drop_item(loc)
 	visible_message(SPAN_INFO("[user] dunks \the [I] into \the [src]!"))
 	return TRUE
 

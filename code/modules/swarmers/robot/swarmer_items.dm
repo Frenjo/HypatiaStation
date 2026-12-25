@@ -6,6 +6,7 @@
 	desc = "A cyborg module which mimics the innate forced teleportation ability of standard Swarmer constructs."
 	icon = 'icons/obj/effects/decals.dmi'
 	icon_state = "direction_evac"
+	hostile_use = TRUE
 
 /obj/item/robot_module/swarmer_disperser/attack(mob/living/target, mob/living/silicon/robot/robby)
 	swarmer_disperse_target(robby, target)

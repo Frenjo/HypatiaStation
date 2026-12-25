@@ -150,9 +150,9 @@
 						to_chat(U, "\red <b>Capture failed!</b>: \black The soul stone has already been imprinted with [C.imprinted]'s mind!")
 					else
 						T.forceMove(C) //put shade in stone
+						T.heal_overall_damage(T.getBruteLoss(), T.getFireLoss())
 						T.add_trait(/decl/trait/godmode, /obj/item/soulstone)
 						T.canmove = FALSE
-						T.health = T.maxHealth
 						C.icon_state = "soulstone2"
 						to_chat(T, "Your soul has been recaptured by the soul stone, its arcane energies are reknitting your ethereal form.")
 						to_chat(U, "\blue <b>Capture successful!</b>: \black [T.name]'s has been recaptured and stored within the soul stone.")

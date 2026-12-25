@@ -40,7 +40,7 @@
 
 /obj/projectile/hivebotbullet/proc/is_on_our_side(atom/A)
 	if(isnull(hive))
-		var/mob/other = A
+		var/mob/living/other = A
 		return istype(other) && other.is_same_faction(factions)
 
 	var/obj/machinery/hivebot/structure = A
@@ -73,7 +73,7 @@
 
 /datum/component/ranged_attacker/hivebot/can_keep_firing()
 	var/mob/living/parent = parent_datum
-	return ..() && !parent.stunned
+	return ..() && !parent.is_stunned()
 
 /mob/living/simple/hostile/hivebot
 	name = "hivebot"
@@ -81,7 +81,6 @@
 	icon = 'icons/mob/silicon/hivebot.dmi'
 	icon_state = "basic"
 	icon_living = "basic"
-	icon_dead = "basic"
 	health = 15
 	maxHealth = 15
 	melee_damage_lower = 2
@@ -90,6 +89,8 @@
 	factions = list("hivebot")
 
 	death_message = "blows apart!"
+	loot = list(/obj/effect/decal/cleanable/blood/gibs/robot)
+	deletes_on_death = TRUE
 
 	min_oxy = 0
 	max_tox = 0
@@ -122,7 +123,6 @@
 	desc = "A small, spindly robot with a gun on the end of each arm."
 	icon_state = "armed"
 	icon_living = "armed"
-	icon_dead = "armed"
 
 	burst_shots = 6
 	shot_spread = 16
@@ -132,7 +132,6 @@
 	desc = "A small, spindly robot with a rapid-fire gun on the end of each arm. It doesn't look like it aims them much."
 	icon_state = "rapid"
 	icon_living = "rapid"
-	icon_dead = "rapid"
 
 	burst_shots = 12
 	shot_spread = 22
@@ -142,7 +141,6 @@
 	desc = "A bulky robot with heavy claws. It looks tough, but slow."
 	icon_state = "strong"
 	icon_living = "strong"
-	icon_dead = "strong"
 	health = 80
 	maxHealth = 80
 	melee_damage_lower = 8
@@ -169,13 +167,9 @@
 		GET_COMPONENT(ranged_attacker, /datum/component/ranged_attacker)
 		ranged_attacker?.attack(target)
 
-/mob/living/simple/hostile/hivebot/Die()
+/mob/living/simple/hostile/hivebot/drop_loot(gibbed)
 	..()
-	visible_message("<b>\The [src]</b> [get_death_message()]")
-	new /obj/effect/decal/cleanable/blood/gibs/robot(src.loc)
 	make_sparks(3, TRUE, src)
-	qdel(src)
-	return
 
 // Hurts us, and stops us for a moment.
 /mob/living/simple/hostile/hivebot/emp_act(severity)
@@ -186,7 +180,7 @@
 	stop_automated_movement = TRUE
 
 /mob/living/simple/hostile/hivebot/FindTarget()
-	if(stunned)
+	if(is_stunned())
 		return null
 	return ..()
 
@@ -204,9 +198,7 @@
 
 	var/bot_type = "norm" // Which kind we bring, or "norm" for a mixture of them.
 	var/bot_amt = 10
-	var/spawn_delay = 600
 	var/turn_on = 0
-	var/auto_spawn = 1
 
 /mob/living/simple/hostile/hivebot/tele/New()
 	..()

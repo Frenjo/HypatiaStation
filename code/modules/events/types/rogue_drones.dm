@@ -46,7 +46,6 @@
 	for_no_type_check(var/mob/living/simple/hostile/retaliate/malf_drone/D, drones_list)
 		make_sparks(3, FALSE, D.loc)
 		D.z = GLOBL.current_map.admin_levels[1]
-		D.has_loot = 0
 
 		qdel(D)
 		num_recovered++

@@ -27,7 +27,7 @@
 /datum/action/ninja/ability/adrenaline_boost/use_ability(obj/item/clothing/suit/space/ninja/suit, mob/living/carbon/human/ninja, atom/chosen)
 	ninja.SetParalysis(0)
 	ninja.SetWeakened(0)
-	ninja.stat = CONSCIOUS // Otherwise they'd be helpless until the next time that Life() is called.
+	ninja.set_stat(CONSCIOUS) // Otherwise they'd be helpless until the next time that Life() is called.
 	suit.adrenaline_boosts--
 	show_after_effects(suit, ninja)
 	return TRUE

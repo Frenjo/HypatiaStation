@@ -7,7 +7,6 @@
 /////////////////////////////////
 
 /mob/living/carbon/primitive
-	var/list/overlays_lying[M_TOTAL_LAYERS]
 	var/list/overlays_standing[M_TOTAL_LAYERS]
 
 /mob/living/carbon/primitive/regenerate_icons()

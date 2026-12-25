@@ -24,9 +24,8 @@
 	blood_color = "#05FF9B"
 	flesh_color = "#05FFFB"
 
-	has_organ = list(
-		"brain" = /obj/item/organ/internal/brain/slime
+	organ_types = list(
+		/obj/item/organ/internal/brain/slime
 	)
 
-	has_appendix = FALSE
 	has_bones = FALSE

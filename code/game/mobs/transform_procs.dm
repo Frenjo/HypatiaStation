@@ -121,7 +121,7 @@
 
 	monkeyizing = TRUE
 	canmove = FALSE
-	stunned = 1
+	set_status_effect(/datum/status_effect/incapacitating/stunned, INFINITY, TRUE)
 	icon = null
 	invisibility = INVISIBILITY_MAXIMUM
 
@@ -136,7 +136,7 @@
 		return FALSE
 
 	monkeyizing = FALSE
-	stunned = 0
+	SetStunned(0)
 	icon = initial(icon)
 	invisibility = initial(invisibility)
 	update_canmove()
@@ -149,6 +149,8 @@
 	if(istype(borer))
 		borer.detatch() // This also gives us our body back if it was in control.
 	for(var/mob/living/passenger in src)
+		if(passenger.is_part_of_host())
+			continue
 		stomach_contents.Remove(passenger)
 		passenger.forceMove(loc)
 
@@ -160,7 +162,7 @@
 
 	// Anything that was stuck in us has just fallen out.
 	embedded.Cut()
-	verbs.Remove(/mob/proc/yank_out_object)
+	verbs.Remove(/mob/living/proc/yank_out_object)
 	if(length(pinned))
 		pinned.Cut()
 		anchored = FALSE
@@ -192,7 +194,7 @@
 	new_body.take_transformation_damage(getBruteLoss(), getFireLoss())
 	new_body.adjustToxLoss(getToxLoss())
 	new_body.adjustOxyLoss(getOxyLoss())
-	new_body.stat = stat
+	new_body.set_stat(stat)
 	new_body.suiciding = suiciding
 
 	for(var/datum/disease/disease in viruses)

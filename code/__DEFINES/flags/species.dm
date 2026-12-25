@@ -21,8 +21,7 @@
 #define SPECIES_FLAG_IS_SYNTHETIC	BITFLAG(15)
 
 #define SPECIES_FLAG_RAD_ABSORB		BITFLAG(16)
-#define SPECIES_FLAG_REQUIRE_LIGHT	BITFLAG(17)
 
-#define SPECIES_FLAG_NOT_RANDOM			BITFLAG(18) // Never picked at random, such as by a bolt of change.
-#define SPECIES_FLAG_NO_MUTATION_TOXIN	BITFLAG(19) // Can't be turned into a slime person by mutation toxin.
-#define SPECIES_FLAG_DISTRUSTED			BITFLAG(20) // Seen as a threat by security bots.
+#define SPECIES_FLAG_NOT_RANDOM			BITFLAG(17) // Never picked at random, such as by a bolt of change.
+#define SPECIES_FLAG_NO_MUTATION_TOXIN	BITFLAG(18) // Can't be turned into a slime person by mutation toxin.
+#define SPECIES_FLAG_DISTRUSTED			BITFLAG(19) // Seen as a threat by security bots.

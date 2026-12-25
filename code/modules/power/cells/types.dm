@@ -34,6 +34,15 @@
 	. = ..()
 	charge = 0
 
+// This is what the batteries inside of Machines come with.
+/obj/item/cell/machine
+	name = "compact power cell"
+	desc = "A rechargeable electrochemical power cell, which is the right size to fit inside of a Machine."
+	w_class = WEIGHT_CLASS_SMALL
+	origin_tech = alist(/decl/tech/power_storage = 1)
+	maxcharge = 5000
+	matter_amounts = alist(/decl/material/steel = 750, /decl/material/glass = 50)
+
 /obj/item/cell/high
 	name = "high-capacity power cell"
 	icon_state = "hcell"

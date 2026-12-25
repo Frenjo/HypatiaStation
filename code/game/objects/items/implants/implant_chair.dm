@@ -119,6 +119,8 @@
 				imp.forceMove(M)
 				imp.imp_in = M
 				imp.implanted = 1
+				var/mob/living/carbon/patient = M
+				BITSET(patient.hud_updateflag, IMPLOYAL_HUD)
 			implant_list -= imp
 			break
 	return

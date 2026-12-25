@@ -35,7 +35,7 @@
 	qdel(source)
 
 /decl/blood_rune/free_cultist/proc/is_restrained(mob/living/carbon/cultist)
-	if(isnotnull(cultist.buckled) || isnotnull(cultist.handcuffed) || istype(cultist.wear_mask, /obj/item/clothing/mask/muzzle))
+	if(isnotnull(cultist.buckled) || isnotnull(cultist.handcuffed) || cultist.is_muzzled())
 		return TRUE
 	if(istype(cultist.loc, /obj/structure/closet))
 		var/obj/structure/closet/closet = cultist.loc
@@ -55,8 +55,8 @@
 		cultist.drop_from_inventory(cultist.handcuffed)
 	if(isnotnull(cultist.legcuffed))
 		cultist.drop_from_inventory(cultist.legcuffed)
-	if(istype(cultist.wear_mask, /obj/item/clothing/mask/muzzle))
-		cultist.u_equip(cultist.wear_mask)
+	if(cultist.is_muzzled())
+		cultist.drop_from_inventory(cultist.wear_mask)
 	if(istype(cultist.loc, /obj/structure/closet))
 		var/obj/structure/closet/closet = cultist.loc
 		closet.welded = FALSE

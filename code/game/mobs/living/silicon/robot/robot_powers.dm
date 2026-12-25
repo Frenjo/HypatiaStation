@@ -1,3 +1,6 @@
+/mob/living/silicon/robot/restore_light()
+	update_lamp()
+
 /mob/living/silicon/robot/proc/toggle_lights()
 	luminosity = !luminosity
 	update_lamp()

@@ -45,9 +45,7 @@
 		brain.brainmob = null
 		brainmob.forceMove(src)
 		brainmob.container = src
-		brainmob.stat = 0
-		GLOBL.dead_mob_list.Remove(brainmob)//Update dem lists
-		GLOBL.living_mob_list.Add(brainmob)
+		brainmob.set_stat(CONSCIOUS)
 
 		name = "man-machine interface: [brainmob.real_name]"
 		icon_state = "mmi_full"
@@ -86,7 +84,6 @@
 	brain.forceMove(user.loc)
 	brainmob.container = null // Reset brainmob mmi var.
 	brainmob.forceMove(brain) // Throw mob into brain.
-	GLOBL.living_mob_list.Remove(brainmob) // Get outta here
 	brain.brainmob = brainmob // Set the brain to use the brainmob
 	brainmob = null // Set mmi brainmob var to null
 	brain = null
@@ -172,9 +169,6 @@
 	brainmob = new /mob/living/brain(src)
 	brainmob.forceMove(src)
 	brainmob.container = src
-	brainmob.stat = CONSCIOUS
-	brainmob.silent = FALSE
-	GLOBL.dead_mob_list.Remove(brainmob)
 
 /obj/item/mmi/digital/attack_self(mob/user)
 	if(isnotnull(brainmob) && isnull(brainmob.key) && !searching)

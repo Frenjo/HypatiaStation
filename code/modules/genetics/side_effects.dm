@@ -76,7 +76,7 @@
 
 /datum/genetics/side_effect/confuse/finish(mob/living/carbon/human/H)
 	if(!H.reagents.has_reagent(/datum/reagent/dylovene))
-		H.confused += 100
+		H.adjust_confusion(100)
 
 
 /proc/trigger_side_effect(mob/living/carbon/human/H)

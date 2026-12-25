@@ -10,8 +10,8 @@
 	glass_desc = "Are you sure this is tomato juice?"
 	glass_icon_state = "glass_red"
 
-/datum/reagent/blood/reaction_mob(mob/M, method = TOUCH, volume)
-	if(isnull(data))
+/datum/reagent/blood/reaction_mob(mob/living/M, method = TOUCH, volume)
+	if(isnull(data) || !isliving(M))
 		return
 
 	if(data["viruses"])
@@ -96,8 +96,8 @@
 	reagent_state = REAGENT_LIQUID
 	color = "#C81040" // rgb: 200, 16, 64
 
-/datum/reagent/vaccine/reaction_mob(mob/M, method = TOUCH, volume)
-	if(isnotnull(data) && method == INGEST)
+/datum/reagent/vaccine/reaction_mob(mob/living/M, method = TOUCH, volume)
+	if(isnotnull(data) && method == INGEST && isliving(M))
 		for(var/datum/disease/D in M.viruses)
 			if(istype(D, /datum/disease/advance))
 				var/datum/disease/advance/A = D
@@ -408,7 +408,7 @@
 				var/mob/living/carbon/human/H
 				if(ishuman(C))
 					H = C
-				if(isnull(H) || (isnotnull(H.species) && !HAS_SPECIES_FLAGS(H.species, SPECIES_FLAG_RAD_ABSORB)))
+				if(isnull(H) || !H.absorbs_radiation())
 					C.adjustToxLoss(100)
 			C.antibodies |= V.antigen
 	. = ..()

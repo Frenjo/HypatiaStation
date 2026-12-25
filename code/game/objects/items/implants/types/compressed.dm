@@ -79,7 +79,7 @@
 		c.scanned = A
 		if(ishuman(A.loc))
 			var/mob/living/carbon/human/H = A.loc
-			H.u_equip(A)
+			H.drop_from_inventory(A)
 		else
 			A.get_containing_storage()?.remove_from_storage(A)
 		A.loc.contents.Remove(A)

@@ -41,6 +41,7 @@
 /datum/beam/proc/Reset()
 	for(var/obj/effect/ebeam/B in elements)
 		qdel(B)
+	elements.Cut()
 
 /datum/beam/Destroy()
 	Reset()

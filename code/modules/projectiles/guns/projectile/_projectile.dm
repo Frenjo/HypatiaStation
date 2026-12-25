@@ -86,9 +86,8 @@
 				num_loaded++
 
 		if(load_method == MAGAZINE)
-			user.remove_from_mob(mag)
+			user.drop_from_inventory(mag, src)
 			empty_mag = mag
-			empty_mag.forceMove(src)
 
 	else if(istype(I, /obj/item/ammo_casing) && load_method == SPEEDLOADER)
 		var/obj/item/ammo_casing/case = I

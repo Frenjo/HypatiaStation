@@ -1,6 +1,8 @@
 /mob/living/carbon/human
 	hud_type = /datum/hud/human
 
+	fire_burnout = 0 // We have to be put out.
+
 	mob_bump_flag = HUMAN
 	mob_push_flags = ALLMOBS
 	mob_swap_flags = ALLMOBS
@@ -30,7 +32,6 @@
 	var/b_skin = 0
 
 	var/size_multiplier = 1 //multiplier for the mob's icon size
-	var/icon_update = 1 	//whether icon updating shall take place
 
 	var/lip_style = null	//no lipstick by default- arguably misleading, as it could be used for general makeup
 
@@ -47,7 +48,6 @@
 	 * Hands, backpack and mask are defined by /mob.
 	 */
 	// Head
-	var/obj/item/clothing/head/head = null
 	var/obj/item/clothing/glasses/glasses = null
 	var/obj/item/clothing/ears/l_ear = null
 	var/obj/item/clothing/ears/r_ear = null
@@ -69,7 +69,6 @@
 	var/list/skills = null
 
 	var/icon/stand_icon = null
-	var/icon/lying_icon = null
 
 	var/voice = ""	//Instead of new say code calling GetVoice() over and over and over, we're just going to ask this variable, which gets updated in Life()
 

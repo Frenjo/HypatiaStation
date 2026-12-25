@@ -30,6 +30,7 @@
 	var/robotic_icon = 'icons/mob/human_races/robotic.dmi'		// The icon file of its robotic limbs, or null to use its own limbs in grey.
 	var/slowdown = 0
 	var/gluttonous								// Can eat some mobs. 1 for monkeys, 2 for people.
+	var/hunger_factor = HUNGER_FACTOR			// How much nutrition it uses up each time it processes.
 
 	// For empty hand harm-intent attacks.
 	var/list/unarmed_attacks = list(
@@ -65,7 +66,7 @@
 	var/synth_temp_gain = 0			//IS_SYNTHETIC species will gain this much temperature every second
 	var/reagent_tag					//Used for metabolizing reagents.
 
-	var/darksight = 2
+	var/darksight = 2 // How many tiles away it can see in the dark, if it doesn't have any eyes to do that with. See get_darksight().
 	var/hazard_high_pressure = HAZARD_HIGH_PRESSURE		// Dangerously high pressure.
 	var/warning_high_pressure = WARNING_HIGH_PRESSURE	// High pressure warning.
 	var/warning_low_pressure = WARNING_LOW_PRESSURE		// Low pressure warning.
@@ -88,22 +89,45 @@
 
 	// Species-specific abilities. Anything with the ventcrawling verb can fit into vents.
 	var/list/inherent_verbs
-	var/list/has_organ = list(
-		"heart" =	/obj/item/organ/internal/heart,
-		"lungs" =	/obj/item/organ/internal/lungs,
-		"liver" =	/obj/item/organ/internal/liver,
-		"kidneys" =	/obj/item/organ/internal/kidney,
-		"brain" =	/obj/item/organ/internal/brain,
-		"eyes" =	/obj/item/organ/internal/eyes,
-		"appendix" =	/obj/item/organ/internal/appendix
+
+	// The internal organs that it's born with.
+	var/list/organ_types = list(
+		/obj/item/organ/internal/heart,
+		/obj/item/organ/internal/lungs,
+		/obj/item/organ/internal/liver,
+		/obj/item/organ/internal/kidney,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/eyes,
+		/obj/item/organ/internal/appendix
 	)
+	// The icon file for its internal organs, or null if they look like human ones.
+	// This only matters for the ordinary organs above, which need all of their icon states to be in it.
+	var/organs_icon = null
+	// The limbs that it's born with, which are a basic humanoid setup by default.
+	// Each one has to come after the one that it's attached to, so that it can find its parent.
+	var/list/limb_types = list(
+		/obj/item/organ/external/chest,
+		/obj/item/organ/external/groin,
+		/obj/item/organ/external/head,
+		/obj/item/organ/external/l_arm,
+		/obj/item/organ/external/r_arm,
+		/obj/item/organ/external/r_leg,
+		/obj/item/organ/external/l_leg,
+		/obj/item/organ/external/l_hand,
+		/obj/item/organ/external/r_hand,
+		/obj/item/organ/external/l_foot,
+		/obj/item/organ/external/r_foot
+	)
+	// These two are worked out from organ_types by themselves.
+	var/list/organ_types_by_tag = list()	// The organ_tag of each organ that it needs, with its typepath.
+	var/list/organ_functions = list()		// Each /decl/organ_function typepath that it needs, with the typepath of the organ that does it.
 	// The names and typepaths of the brains that it can pick from in character setup, or null if there's no choice.
-	// The first one is added to has_organ as the default.
+	// The first one is added to organ_types as the default.
 	var/list/brain_choices = null
 
-	var/has_appendix = TRUE				// Whether it's born with an appendix.
+	var/has_appendix = TRUE				// Whether it's born with an appendix, for species which use the default organs.
 	var/has_bones = TRUE				// Whether its limbs can be fractured.
-	var/contamination_immune = FALSE	// Whether wearing or carrying plasma contaminated items is harmless.
+	var/contamination_immune = FALSE	// Whether plasma burns, and wearing or carrying plasma contaminated items, are harmless.
 	var/is_telepathic = FALSE			// Whether it hears telepathy clearly, instead of it hurting.
 	var/smashes_walls = FALSE			// Whether it can punch through walls without being a hulk.
 	var/sleeps_without_player = TRUE	// Whether it stays asleep when nobody's controlling it.
@@ -140,34 +164,28 @@
 /decl/species/New()
 	. = ..()
 	if(!has_appendix)
-		has_organ -= "appendix"
+		organ_types -= /obj/item/organ/internal/appendix
 	if(length(brain_choices))
-		has_organ["brain"] = brain_choices[brain_choices[1]]
+		organ_types += brain_choices[brain_choices[1]]
+
+	for_no_type_check(var/obj/item/organ/internal/organ_type, organ_types)
+		organ_types_by_tag[initial(organ_type.organ_tag)] = organ_type
+		var/organ_function = initial(organ_type.organ_function)
+		if(isnotnull(organ_function))
+			organ_functions[organ_function] = organ_type
+
+// Returns TRUE if we need an organ that does the provided /decl/organ_function typepath.
+/decl/species/proc/needs_organ_function(function_type)
+	return isnotnull(organ_functions[function_type])
 
 // Returns TRUE if our brain is a synthetic one, which ordinary brains can't be swapped with.
 /decl/species/proc/has_digital_brain()
-	var/obj/item/organ/internal/brain/brain_type = has_organ["brain"]
+	var/obj/item/organ/internal/brain/brain_type = organ_types_by_tag["brain"]
 	return isnotnull(brain_type) && isnotnull(initial(brain_type.digital_type))
 
 // Handles creation of mob organs.
 /decl/species/proc/create_organs(mob/living/carbon/human/H)
 	SHOULD_CALL_PARENT(TRUE)
-
-	// This is a basic humanoid limb setup.
-	// Each limb is made after the one it's attached to, so that it can find its parent.
-	var/static/list/limb_types = list(
-		/obj/item/organ/external/chest,
-		/obj/item/organ/external/groin,
-		/obj/item/organ/external/head,
-		/obj/item/organ/external/l_arm,
-		/obj/item/organ/external/r_arm,
-		/obj/item/organ/external/r_leg,
-		/obj/item/organ/external/l_leg,
-		/obj/item/organ/external/l_hand,
-		/obj/item/organ/external/r_hand,
-		/obj/item/organ/external/l_foot,
-		/obj/item/organ/external/r_foot
-	)
 
 	for(var/obj/item/organ/internal/old_organ in H.internal_organs.Copy())
 		qdel(old_organ)
@@ -177,8 +195,7 @@
 
 	for(var/limb_type in limb_types)
 		new limb_type(H)
-	for(var/organ in has_organ)
-		var/organ_type = has_organ[organ]
+	for(var/organ_type in organ_types)
 		new organ_type(H)
 
 	for_no_type_check(var/obj/item/organ/external/old_limb, old_limbs)
@@ -214,6 +231,12 @@
 
 	add_inherent_verbs(H)
 
+// Called when somebody stops being this species.
+/decl/species/proc/handle_species_loss(mob/living/carbon/human/H)
+	SHOULD_CALL_PARENT(TRUE)
+
+	remove_inherent_verbs(H)
+
 // Handles any species-specific death events (such as dionaea nymph spawns).
 /decl/species/proc/handle_death(mob/living/carbon/human/H)
 	if(HAS_SPECIES_FLAGS(src, SPECIES_FLAG_IS_SYNTHETIC))
@@ -224,7 +247,7 @@
 			//H.jitteriness = 0
 			H.update_hair()
 
-// Only used for alien plasma weeds atm, but could be used for Dionaea later.
+// Called each time somebody processes, even if they're dead, before anything else about their environment is handled.
 /decl/species/proc/handle_environment_special(mob/living/carbon/human/H)
 	return
 

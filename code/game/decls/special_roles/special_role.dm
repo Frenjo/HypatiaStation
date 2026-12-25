@@ -11,6 +11,8 @@
 	// Jobs that can't be this special role at roundstart.
 	var/list/restricted_jobs = list()
 	var/list/protected_jobs = list()
+	// Species that can't be chosen for this special role, but admins can still give it to them.
+	var/list/restricted_species = list()
 
 	// Everybody who has this special role. Only add_antagonist() and remove_antagonist() should change this.
 	var/list/datum/mind/current_antagonists = list()
@@ -117,13 +119,13 @@
 /decl/special_role/proc/is_chosen(datum/mind/candidate)
 	return (candidate in current_antagonists) || (candidate in pending_antagonists)
 
-// Removes candidates who want to be antagonist but have a job that precludes it.
+// Removes candidates who want to be antagonist but have a job or species that precludes it.
 /decl/special_role/proc/get_candidates(list/datum/mind/candidates)
 	RETURN_TYPE(/list/datum/mind)
 
 	. = list()
 	for_no_type_check(var/datum/mind/candidate, candidates)
-		if(!has_restricted_job(candidate))
+		if(!has_restricted_job(candidate) && !has_restricted_species(candidate))
 			. += candidate
 
 // Returns TRUE if the provided mind has a job that can't be this special role.
@@ -133,6 +135,14 @@
 		if(istype(candidate.assigned_job, job_type))
 			return TRUE
 	return FALSE
+
+// Returns TRUE if the provided mind's species can't be this special role.
+/decl/special_role/proc/has_restricted_species(datum/mind/candidate)
+	var/mob/body = candidate.current
+	if(ishuman(body))
+		var/mob/living/carbon/human/human_body = body
+		return human_body.species.type in restricted_species
+	return body?.client?.prefs.species in restricted_species // They're still in the lobby, so this is what they'll be.
 
 // Deletes everything that the provided human is wearing or holding, so their new equipment has somewhere to go.
 /decl/special_role/proc/strip_equipment(mob/living/carbon/human/specialist)

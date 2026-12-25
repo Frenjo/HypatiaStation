@@ -39,6 +39,7 @@
 	icon_living = "aliend_running"
 	icon_dead = "aliend_l"
 	health = 60
+	maxHealth = 60
 	melee_damage_lower = 15
 	melee_damage_upper = 15
 
@@ -48,6 +49,7 @@
 	icon_living = "aliens_running"
 	icon_dead = "aliens_l"
 	health = 120
+	maxHealth = 120
 	melee_damage_lower = 15
 	melee_damage_upper = 15
 
@@ -83,7 +85,6 @@
 	damage = 30
 	icon_state = "toxin"
 
-/mob/living/simple/hostile/alien/Die()
+/mob/living/simple/hostile/alien/show_death_message()
 	..()
-	visible_message("[src] [get_death_message()]")
 	playsound(src, 'sound/voice/hiss6.ogg', 100, 1)

@@ -14,7 +14,6 @@
 	desc = "A small, battered robot with a furnace in its chest. It doesn't seem interested in you."
 	icon_state = "ember"
 	icon_living = "ember"
-	icon_dead = "ember"
 
 	attacktext = "burns"
 	melee_damage_type = BURN
@@ -60,9 +59,9 @@
 	if(. && !GC_DESTROYED(src))
 		update_furnace()
 
-/mob/living/simple/hostile/hivebot/summoned/ember/Die()
+/mob/living/simple/hostile/hivebot/summoned/ember/drop_loot(gibbed)
+	..()
 	drop_materials()
-	return ..()
 
 /mob/living/simple/hostile/hivebot/summoned/ember/give_order(decl/hivebot_order/new_order, atom/new_target = null)
 	. = ..()

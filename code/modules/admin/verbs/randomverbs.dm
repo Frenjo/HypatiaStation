@@ -672,7 +672,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	message_admins("[key_name_admin(usr)] has gibbed [key_name_admin(victim)]", 1)
 
 	if(isghost(victim))
-		gibs(victim.loc, victim.viruses)
+		gibs(victim.loc)
 		return
 
 	if(isliving(victim))

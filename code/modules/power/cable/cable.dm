@@ -512,7 +512,7 @@ By design, d1 is the smallest direction and d2 is the highest
 	set name = "Make Cable Restraints"
 
 	var/mob/M = usr
-	if(ishuman(M) && !M.restrained() && !M.stat && !M.paralysis && ! M.stunned)
+	if(ishuman(M) && !M.restrained() && !M.stat && !M.is_paralysed() && ! M.is_stunned())
 		if(!isturf(usr.loc))
 			return
 		if(src.amount <= 14)

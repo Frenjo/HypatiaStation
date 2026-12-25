@@ -48,7 +48,7 @@
 	maximum_stat = DEAD
 
 /decl/emote/deathgasp/get_emote_message(mob/living/user, param)
-	return " [user.get_death_message()]"
+	return " [user.get_death_message() || /mob/living::death_message]" // Most animals don't have their own.
 
 /decl/emote/drool
 	key = "drool"

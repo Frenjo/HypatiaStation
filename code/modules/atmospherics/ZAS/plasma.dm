@@ -86,6 +86,9 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 	//Anything else requires them to not be dead.
 	if(stat == DEAD)
 		return
+	// It doesn't hurt anybody who's immune to it, such as Plasmalins, who breathe it.
+	if(species.contamination_immune)
+		return
 
 	//Burn skin if exposed.
 	if(global.vsc.plc.SKIN_BURNS)
@@ -119,16 +122,16 @@ var/global/image/contamination_overlay = image('icons/effects/contamination.dmi'
 
 /mob/living/carbon/human/proc/burn_eyes()
 	//The proc that handles eye burning.
-	var/obj/item/organ/internal/eyes/E = internal_organs_by_name["eyes"]
-	if(isnull(E))
+	var/obj/item/organ/internal/E = get_organ_by_function(/decl/organ_function/sight)
+	if(isnull(E) || runs_on_battery()) // Optical sensors don't burn.
 		return
 	if(prob(20))
 		to_chat(src, SPAN_WARNING("Your eyes burn!"))
 	E.damage += 2.5
-	eye_blurry = min(eye_blurry + 1.5, 50)
-	if(prob(max(0, E.damage - 15) + 1) && !eye_blind)
+	adjust_blurriness(1.5, 50)
+	if(prob(max(0, E.damage - 15) + 1) && !is_temporarily_blind())
 		to_chat(src, SPAN_WARNING("You are blinded!"))
-		eye_blind += 20
+		adjust_blindness(20)
 
 /mob/living/carbon/human/proc/pl_head_protected()
 	//Checks if the head is adequately sealed.

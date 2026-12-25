@@ -36,6 +36,7 @@
 	item_state = "classic_baton"
 	slot_flags = SLOT_BELT
 	force = 10
+	hostile_use = TRUE
 
 /obj/item/melee/classic_baton/attack(mob/living/M, mob/living/user)
 	if(user.fumbles())
@@ -58,8 +59,8 @@
 		if(!..())
 			return
 		playsound(src, "swing_hit", 50, 1, -1)
-		if(M.stuttering < 8 && !(MUTATION_HULK in M.mutations) /*&& (!istype(H:wear_suit, /obj/item/clothing/suit/judgerobe))*/)
-			M.stuttering = 8
+		if(!(MUTATION_HULK in M.mutations) /*&& (!istype(H:wear_suit, /obj/item/clothing/suit/judgerobe))*/)
+			M.make_stutter(8)
 		M.Stun(8)
 		M.Weaken(8)
 
@@ -94,6 +95,7 @@
 	slot_flags = SLOT_BELT
 	w_class = WEIGHT_CLASS_SMALL
 	force = 3
+	hostile_use = TRUE
 
 /obj/item/melee/telebaton/initialise()
 	. = ..()

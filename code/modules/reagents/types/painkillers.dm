@@ -8,7 +8,7 @@
 
 /datum/reagent/paracetamol/on_mob_life(mob/living/carbon/C)
 	if(volume > overdose)
-		C.hallucination = max(C.hallucination, 2)
+		C.hallucinate(1 SECOND) // This wears off straight away, which clears any fake pain.
 	. = ..()
 
 /datum/reagent/tramadol
@@ -21,7 +21,7 @@
 
 /datum/reagent/tramadol/on_mob_life(mob/living/carbon/C)
 	if(volume > overdose)
-		C.hallucination = max(C.hallucination, 2)
+		C.hallucinate(1 SECOND) // This wears off straight away, which clears any fake pain.
 	. = ..()
 
 /datum/reagent/oxycodone
@@ -34,6 +34,6 @@
 
 /datum/reagent/oxycodone/on_mob_life(mob/living/carbon/C)
 	if(volume > overdose)
-		C.druggy = max(C.druggy, 10)
-		C.hallucination = max(C.hallucination, 3)
+		C.make_druggy(10)
+		C.hallucinate(3 SECONDS)
 	. = ..()

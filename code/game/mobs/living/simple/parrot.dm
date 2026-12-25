@@ -104,12 +104,10 @@
 			  /mob/living/simple/parrot/proc/perch_player)
 
 
-/mob/living/simple/parrot/Die()
-	if(held_item)
-		held_item.forceMove(loc)
-		held_item = null
-	walk(src,0)
+/mob/living/simple/parrot/drop_loot(gibbed)
 	..()
+	held_item?.forceMove(loc)
+	held_item = null
 
 /mob/living/simple/parrot/Stat()
 	..()
@@ -134,7 +132,7 @@
 
 /mob/living/simple/parrot/Topic(href, href_list)
 	//Can the usr physically do this?
-	if(!usr.canmove || usr.stat || usr.restrained() || !in_range(loc, usr))
+	if(!usr.is_free_to_act() || !in_range(loc, usr))
 		return
 
 	//Is the usr's mob type able to do this? (lolaliens)
@@ -624,9 +622,8 @@
 			stolen_item = C.r_hand
 
 		if(stolen_item)
-			C.u_equip(stolen_item)
+			C.drop_from_inventory(stolen_item, src)
 			held_item = stolen_item
-			stolen_item.forceMove(src)
 			visible_message("[src] grabs the [held_item] out of [C]'s hand!", "\blue You snag the [held_item] out of [C]'s hand!", "You hear the sounds of wings flapping furiously.")
 			return held_item
 

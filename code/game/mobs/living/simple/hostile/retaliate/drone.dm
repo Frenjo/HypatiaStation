@@ -5,7 +5,6 @@
 	desc = "An automated combat drone armed with state of the art weaponry and shielding."
 	icon_state = "drone3"
 	icon_living = "drone3"
-	icon_dead = "drone_dead"
 	speak_chance = 5
 	turns_per_move = 3
 	response_help = "pokes the"
@@ -21,6 +20,7 @@
 	destroy_surroundings = 0
 
 	death_message = "suddenly breaks apart."
+	deletes_on_death = TRUE
 
 	// Drones aren't affected by atmos.
 	min_oxy = 0
@@ -42,8 +42,6 @@
 	var/disabled = 0
 	var/exploding = 0
 
-	var/has_loot = 1
-
 /mob/living/simple/hostile/retaliate/malf_drone/New()
 	..()
 	ion_trail = new
@@ -59,26 +57,17 @@
 /mob/living/simple/hostile/retaliate/malf_drone/Process_Spacemove(check_drift = 0)
 	return TRUE
 
-/*
-// This did literally exactly the same thing as the new parent proc does.
-/mob/living/simple/hostile/retaliate/malf_drone/list_targets()
-	if(hostile_drone)
-		return view(src, 10)
-	else
-		return ..()
-*/
-
 //self repair systems have a chance to bring the drone back to life
 /mob/living/simple/hostile/retaliate/malf_drone/Life()
 	//emps and lots of damage can temporarily shut us down
 	if(disabled > 0)
-		stat = UNCONSCIOUS
+		set_stat(UNCONSCIOUS)
 		icon_state = "drone_dead"
 		disabled--
 		wander = FALSE
 		speak_chance = 0
 		if(disabled <= 0)
-			stat = CONSCIOUS
+			set_stat(CONSCIOUS)
 			icon_state = "drone0"
 			wander = TRUE
 			speak_chance = 5
@@ -87,7 +76,7 @@
 	if(prob(1))
 		visible_message(SPAN_WARNING("[icon2html(src, viewers(src))] [src] shudders and shakes as some of it's damaged systems come back online."))
 		make_sparks(3, TRUE, src)
-		health += rand(25,100)
+		repair_damage(rand(25, 100))
 
 	//spark for no reason
 	if(prob(5))
@@ -135,7 +124,7 @@
 
 	if(!exploding && !disabled && prob(explode_chance))
 		exploding = 1
-		stat = UNCONSCIOUS
+		set_stat(UNCONSCIOUS)
 		wander = TRUE
 		walk(src,0)
 		spawn(rand(50, 150))
@@ -146,81 +135,43 @@
 
 //ion rifle!
 /mob/living/simple/hostile/retaliate/malf_drone/emp_act(severity)
-	health -= rand(3,15) * (severity + 1)
+	// This doesn't use adjustFireLoss() as we'd get angry about it, but we're meant to be shutting down.
+	fireloss = get_changed_damage(fireloss, rand(3, 15) * (severity + 1))
+	updatehealth()
 	disabled = rand(150, 600)
 	hostile_drone = 0
 	walk(src,0)
 
-/mob/living/simple/hostile/retaliate/malf_drone/death()
-	..(null)
-	qdel(src)
+/mob/living/simple/hostile/retaliate/malf_drone/drop_loot(gibbed)
+	..()
+	make_sparks(3, TRUE, src)
 
-/mob/living/simple/hostile/retaliate/malf_drone/Destroy()
-	//some random debris left behind
-	if(has_loot)
-		make_sparks(3, TRUE, src)
-		var/obj/O
+	// Some random debris, with 1 to 4 of each type.
+	for(var/debris_type in list(/obj/item/shard, /obj/item/stack/rods, /obj/item/stack/sheet/plasteel))
+		for(var/chance in list(100, 75, 50, 25))
+			if(prob(chance))
+				var/obj/item/debris = new debris_type(loc)
+				step_to(debris, GET_TURF(pick(view(7, src))))
 
-		//shards
-		O = new /obj/item/shard(loc)
-		step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(75))
-			O = new /obj/item/shard(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(50))
-			O = new /obj/item/shard(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(25))
-			O = new /obj/item/shard(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-
-		//rods
-		O = new /obj/item/stack/rods(loc)
-		step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(75))
-			O = new /obj/item/stack/rods(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(50))
-			O = new /obj/item/stack/rods(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(25))
-			O = new /obj/item/stack/rods(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-
-		//plasteel
-		O = new /obj/item/stack/sheet/plasteel(loc)
-		step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(75))
-			O = new /obj/item/stack/sheet/plasteel(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(50))
-			O = new /obj/item/stack/sheet/plasteel(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-		if(prob(25))
-			O = new /obj/item/stack/sheet/plasteel(loc)
-			step_to(O, GET_TURF(pick(view(7, src))))
-
-		// Also drops 1 to 4 different dummy circuit boards, which can be deconstructed for research.
-		var/list/board_types = list( // The name of each board = the tech that it gives.
-			"drone CPU motherboard" = /decl/tech/programming,
-			"drone neural interface" = /decl/tech/biotech,
-			"drone suspension processor" = /decl/tech/magnets,
-			"drone shielding controller" = /decl/tech/bluespace,
-			"drone power capacitor" = /decl/tech/power_storage,
-			"drone hull reinforcer" = /decl/tech/materials,
-			"drone auto-repair system" = /decl/tech/engineering,
-			"drone plasma overcharge counter" = /decl/tech/plasma,
-			"drone targeting circuit" = /decl/tech/combat,
-			"corrupted drone morality core" = /decl/tech/syndicate
-		)
-		for(var/i in 1 to rand(1, 4))
-			var/board_name = pick(board_types)
-			var/obj/item/circuitboard/board = new /obj/item/circuitboard(loc)
-			board.name = "circuit board ([board_name])"
-			board.origin_tech = alist(board_types[board_name] = rand(3, 6))
-			board_types.Remove(board_name)
-
-	return ..()
+	// Also drops 1 to 4 different dummy circuit boards, which can be deconstructed for research.
+	var/list/board_types = list( // The name of each board = the tech that it gives.
+		"drone CPU motherboard" = /decl/tech/programming,
+		"drone neural interface" = /decl/tech/biotech,
+		"drone suspension processor" = /decl/tech/magnets,
+		"drone shielding controller" = /decl/tech/bluespace,
+		"drone power capacitor" = /decl/tech/power_storage,
+		"drone hull reinforcer" = /decl/tech/materials,
+		"drone auto-repair system" = /decl/tech/engineering,
+		"drone plasma overcharge counter" = /decl/tech/plasma,
+		"drone targeting circuit" = /decl/tech/combat,
+		"corrupted drone morality core" = /decl/tech/syndicate
+	)
+	for(var/i in 1 to rand(1, 4))
+		var/board_name = pick(board_types)
+		var/obj/item/circuitboard/board = new /obj/item/circuitboard(loc)
+		board.name = "circuit board ([board_name])"
+		board.origin_tech = alist(board_types[board_name] = rand(3, 6))
+		board_types.Remove(board_name)
 
 /obj/projectile/energy/beam/laser/drone
 	damage = 15

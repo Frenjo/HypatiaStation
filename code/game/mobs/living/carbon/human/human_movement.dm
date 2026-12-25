@@ -1,8 +1,7 @@
 /mob/living/carbon/human/movement_delay()
 	. = ..()
 
-	if(species.slowdown)
-		. = species.slowdown
+	. += species.slowdown
 
 	if(isspace(loc))
 		return -1 // It's hard to be slowed down in space by... anything
@@ -14,12 +13,12 @@
 		if(reagents.has_reagent(/datum/reagent/hyperzine) || reagents.has_reagent(/datum/reagent/drink/cold/nuka_cola))
 			return -1
 
-	var/health_deficiency = (100 - health + halloss)
+	var/health_deficiency = (100 - health)
 	if(health_deficiency >= 40)
 		. += (health_deficiency / 25)
 
 	var/hungry = (500 - nutrition) / 5 // So overeat would be 100 and default level would be 80
-	if(hungry >= 70)
+	if(hungry >= 70 && gets_hungry())
 		. += hungry / 50
 
 	if(isnotnull(wear_suit))

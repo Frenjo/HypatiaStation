@@ -77,7 +77,6 @@
 		H.apply_effect(10, STUN, 0)
 		H.apply_effect(10, WEAKEN, 0)
 		H.apply_effect(10, STUTTER, 0)
-		user.lastattacked = M
 		H.lastattacker = user
 		if(isrobot(src.loc))
 			var/mob/living/silicon/robot/R = src.loc

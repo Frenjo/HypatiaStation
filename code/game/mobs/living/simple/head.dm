@@ -38,16 +38,11 @@
 	)
 
 /mob/living/simple/head/Life()
-	if(stat == DEAD)
-		if(health > 0)
-			icon_state = icon_living
-			stat = CONSCIOUS
-			density = TRUE
-		return
-	else if(health < 1)
-		Die()
-	else if(health > maxHealth)
-		health = maxHealth
+	if(!begin_life())
+		return FALSE
+	handle_fire()
+	if(!check_health())
+		return FALSE
 	for(var/mob/A in viewers(world.view,src))
 		if(A.ckey)
 			say_something(A)

@@ -30,6 +30,6 @@ Bonus
 			if(1, 2, 3, 4)
 				to_chat(M, SPAN_NOTICE("[pick("You notice someone in the corner of your eye.", "Is that footsteps?.")]"))
 			else
-				M.hallucination += 5
+				M.adjust_hallucinations(5 SECONDS)
 
 	return

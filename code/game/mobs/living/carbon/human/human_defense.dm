@@ -10,23 +10,6 @@ emp_act
 
 /mob/living/carbon/human/bullet_act(obj/projectile/P, def_zone)
 
-// BEGIN TASER NERF
-					/* Commenting out new-old taser nerf.
-					if(C.siemens_coefficient == 0) //If so, is that clothing shock proof?
-						if(prob(deflectchance))
-							visible_message("\red <B>The [P.name] gets deflected by [src]'s [C.name]!</B>") //DEFLECT!
-							visible_message("\red <B> Taser hit for [P.damage] damage!</B>")
-							del P
-*/
-/* Commenting out old Taser nerf
-	if(wear_suit && istype(wear_suit, /obj/item/clothing/suit/armor))
-		if(istype(P, /obj/projectile/energy/electrode))
-			visible_message("\red <B>The [P.name] gets deflected by [src]'s [wear_suit.name]!</B>")
-			del P
-		return -1
-*/
-// END TASER NERF
-
 	if(isnotnull(wear_suit) && istype(wear_suit, /obj/item/clothing/suit/armor/laserproof))
 		if(istype(P, /obj/projectile/energy))
 			var/reflectchance = 40 - round(P.damage / 3)
@@ -55,11 +38,13 @@ emp_act
 			if(bp && istype(bp, /obj/item/clothing)) // If it exists, and it's clothed
 				var/obj/item/clothing/C = bp // Then call an argument C to be that clothing!
 				if(C.body_parts_covered & select_area.body_part) // Is that body part being targeted covered?
-					P.agony = P.agony * C.siemens_coefficient
-		apply_effect(P.agony, AGONY, 0)
+					P.stamina = P.stamina * C.siemens_coefficient
+		if(P.stamina <= 0)
+			visible_message(SPAN_WARNING("The electrodes fail to shock [src] through their clothing!"))
+			return
+		P.on_hit(src)
 		flash_pain()
 		to_chat(src, SPAN_WARNING("You have been shot!"))
-		qdel(P)
 
 		var/obj/item/cloaking_device/C = locate(/obj/item/cloaking_device) in src
 		if(C && C.active)
@@ -87,7 +72,7 @@ emp_act
 		organ.implants += SP
 		visible_message(SPAN_DANGER("The projectile sticks in the wound!"))
 		embedded_flag = 1
-		src.verbs += /mob/proc/yank_out_object
+		src.verbs += /mob/living/proc/yank_out_object
 		SP.add_blood(src)
 
 	return (..(P , def_zone))
@@ -167,10 +152,6 @@ emp_act
 	return FALSE
 
 /mob/living/carbon/human/emp_act(severity)
-	for(var/obj/O in src)
-		if(is_own_organ(O)) // These are handled below.
-			continue
-		O.emp_act(severity)
 	for(var/obj/item/organ/external/O  in organs)
 		if(O.status & ORGAN_DESTROYED)
 			continue
@@ -179,7 +160,7 @@ emp_act
 			if(I.robotic == 0)
 				continue
 			I.emp_act(severity)
-	..()
+	..() // This handles everything that we're carrying.
 
 /mob/living/carbon/human/was_attacked(mob/living/attacker, being_cuffed = FALSE)
 	if(isliving(attacker) && attacker != src)
@@ -234,7 +215,7 @@ emp_act
 	apply_damage(I.force, I.damtype, affecting, armor, is_sharp(I), has_edge(I), I)
 
 	var/bloody = 0
-	if(((I.damtype == BRUTE) || (I.damtype == HALLOSS)) && prob(25 + (I.force * 2)))
+	if(((I.damtype == BRUTE) || (I.damtype == STAMINA)) && prob(25 + (I.force * 2)))
 		I.add_blood(src)	//Make the weapon bloody, not the person.
 //		if(user.hand)	user.update_inv_l_hand()	//updates the attacker's overlay for the (now bloodied) weapon
 //		else			user.update_inv_r_hand()	//removed because weapons don't have on-mob blood overlays
@@ -332,3 +313,181 @@ emp_act
 // Our limbs handle this by themselves when they're hit.
 /mob/living/carbon/human/embed_thrown_object(obj/object)
 	return
+
+/mob/living/carbon/human/ex_act(severity)
+	if(!blinded)
+		flash_screen()
+
+	var/shielded = 0
+	var/b_loss = null
+	var/f_loss = null
+	switch(severity)
+		if(EX_ACT_DEVASTATING)
+			b_loss += 500
+			if(!prob(getarmor(null, "bomb")))
+				gib()
+				return
+			else
+				var/atom/target = get_edge_target_turf(src, get_dir(src, get_step_away(src, src)))
+				throw_at(target, 200, 4)
+			//return
+//				var/atom/target = get_edge_target_turf(user, get_dir(src, get_step_away(user, src)))
+				//user.throw_at(target, 200, 4)
+
+		if(2.0)
+			if(!shielded)
+				b_loss += 60
+
+			f_loss += 60
+
+			if(prob(getarmor(null, "bomb")))
+				b_loss = b_loss / 1.5
+				f_loss = f_loss / 1.5
+
+			if(!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
+				ear_damage += 30
+				adjust_deafness(120)
+			if(prob(70) && !shielded)
+				Paralyse(10)
+
+		if(3.0)
+			b_loss += 30
+			if(prob(getarmor(null, "bomb")))
+				b_loss = b_loss/2
+			if(!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
+				ear_damage += 15
+				adjust_deafness(60)
+			if(prob(50) && !shielded)
+				Paralyse(10)
+
+	var/update = 0
+
+	// focus most of the blast on one organ
+	var/obj/item/organ/external/take_blast = pick(organs)
+	update |= take_blast.take_damage(b_loss * 0.9, f_loss * 0.9, used_weapon = "Explosive blast")
+
+	// distribute the remaining 10% on all limbs equally
+	b_loss *= 0.1
+	f_loss *= 0.1
+
+	var/weapon_message = "Explosive Blast"
+
+	for(var/obj/item/organ/external/temp in organs)
+		switch(temp.organ_tag)
+			if("head")
+				update |= temp.take_damage(b_loss * 0.2, f_loss * 0.2, used_weapon = weapon_message)
+			if("chest")
+				update |= temp.take_damage(b_loss * 0.4, f_loss * 0.4, used_weapon = weapon_message)
+			if("l_arm")
+				update |= temp.take_damage(b_loss * 0.05, f_loss * 0.05, used_weapon = weapon_message)
+			if("r_arm")
+				update |= temp.take_damage(b_loss * 0.05, f_loss * 0.05, used_weapon = weapon_message)
+			if("l_leg")
+				update |= temp.take_damage(b_loss * 0.05, f_loss * 0.05, used_weapon = weapon_message)
+			if("r_leg")
+				update |= temp.take_damage(b_loss * 0.05, f_loss * 0.05, used_weapon = weapon_message)
+			if("r_foot")
+				update |= temp.take_damage(b_loss * 0.05, f_loss * 0.05, used_weapon = weapon_message)
+			if("l_foot")
+				update |= temp.take_damage(b_loss * 0.05, f_loss * 0.05, used_weapon = weapon_message)
+			if("r_hand")
+				update |= temp.take_damage(b_loss * 0.05, f_loss * 0.05, used_weapon = weapon_message)
+			if("l_hand")
+				update |= temp.take_damage(b_loss * 0.05, f_loss * 0.05, used_weapon = weapon_message)
+	if(update)
+		UpdateDamageIcon()
+
+/mob/living/carbon/human/blob_act()
+	if(stat == DEAD)
+		return
+	to_chat(src, SPAN_WARNING("The blob attacks you!"))
+	var/dam_zone = pick("chest", "l_hand", "r_hand", "l_leg", "r_leg")
+	var/obj/item/organ/external/affecting = get_organ(ran_zone(dam_zone))
+	apply_damage(rand(30, 40), BRUTE, affecting, run_armor_check(affecting, "melee"))
+
+/mob/living/carbon/human/meteorhit(obj/O)
+	visible_message(SPAN_DANGER("[src] has been hit by [O]!"))
+	if(health > 0)
+		var/obj/item/organ/external/affecting = get_organ(pick("chest", "chest", "chest", "head"))
+		if(!affecting)
+			return
+		if(istype(O, /obj/effect/immovablerod))
+			if(affecting.take_damage(101, 0))
+				UpdateDamageIcon()
+		else
+			if(affecting.take_damage((istype(O, /obj/effect/meteor/small) ? 10 : 25), 30))
+				UpdateDamageIcon()
+		updatehealth()
+	return
+
+/mob/living/carbon/human/take_animal_damage(mob/living/attacker, damage)
+	var/obj/item/organ/external/affecting = get_organ(ran_zone(pick("chest", "l_hand", "r_hand", "l_leg", "r_leg")))
+	apply_damage(damage, attacker.melee_damage_type, affecting, run_armor_check(affecting, "melee"))
+
+/mob/living/carbon/human/attack_slime(mob/living/simple/slime/M)
+	if(M.Victim)
+		return // can't attack while eating!
+
+	if(health > -100)
+		was_attacked(M)
+		visible_message(SPAN_DANGER("The [M.name] glomps [src]!"))
+
+		var/damage = rand(1, 3)
+
+		if(isslimeadult(M))
+			damage = rand(10, 35)
+		else
+			damage = rand(5, 25)
+
+
+		var/dam_zone = pick("head", "chest", "l_arm", "r_arm", "l_leg", "r_leg", "groin")
+
+		var/obj/item/organ/external/affecting = get_organ(ran_zone(dam_zone))
+		var/armor_block = run_armor_check(affecting, "melee")
+		apply_damage(damage, BRUTE, affecting, armor_block)
+
+		if(M.powerlevel > 0)
+			var/stunprob = 10
+			var/power = M.powerlevel + rand(0,3)
+
+			switch(M.powerlevel)
+				if(1 to 2)
+					stunprob = 20
+				if(3 to 4)
+					stunprob = 30
+				if(5 to 6)
+					stunprob = 40
+				if(7 to 8)
+					stunprob = 60
+				if(9)
+					stunprob = 70
+				if(10)
+					stunprob = 95
+
+			if(prob(stunprob))
+				M.powerlevel -= 3
+				if(M.powerlevel < 0)
+					M.powerlevel = 0
+
+				visible_message(SPAN_DANGER("The [M.name] has shocked [src]!"))
+
+				Weaken(power)
+				make_stutter(power)
+				Stun(power)
+
+				make_sparks(5, TRUE, src)
+
+				if(prob(stunprob) && M.powerlevel >= 8)
+					adjustFireLoss(M.powerlevel * rand(6, 10))
+
+		updatehealth()
+
+	return
+
+//Added a safety check in case you want to shock a human mob directly through electrocute_act.
+/mob/living/carbon/human/electrocute_act(shock_damage, obj/source, siemens_coeff = 1.0, safety = 0)
+	if(!safety)
+		if(gloves)
+			var/obj/item/clothing/gloves/G = gloves
+			siemens_coeff = G.siemens_coefficient
+	return ..(shock_damage, source, siemens_coeff)

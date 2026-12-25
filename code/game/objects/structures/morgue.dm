@@ -153,12 +153,12 @@
 		return
 	if(!ismob(O) && !istype(O, /obj/structure/closet/body_bag))
 		return
-	if(!ismob(user) || user.stat || user.lying || user.stunned)
+	if(!ismob(user) || user.stat || user.is_lying_down() || user.is_stunned())
 		return
 	O.forceMove(loc)
 	if(user != O)
 		for(var/mob/B in viewers(user, 3))
-			if(B.client && !B.blinded)
+			if(B.client && !B.is_sightless())
 				to_chat(B, SPAN_WARNING("[user] stuffs [O] into [src]!"))
 	return
 
@@ -361,12 +361,12 @@
 		return
 	if(!ismob(O) && !istype(O, /obj/structure/closet/body_bag))
 		return
-	if(!ismob(user) || user.stat || user.lying || user.stunned)
+	if(!ismob(user) || user.stat || user.is_lying_down() || user.is_stunned())
 		return
 	O.forceMove(loc)
 	if(user != O)
 		for(var/mob/B in viewers(user, 3))
-			if(B.client && !B.blinded)
+			if(B.client && !B.is_sightless())
 				to_chat(B, SPAN_WARNING("[user] stuffs [O] into [src]!"))
 			//Foreach goto(99)
 	return

@@ -178,11 +178,6 @@
 
 	else if(topic.has("track"))
 		var/mob/target = locate(topic.get("track")) in GLOBL.mob_list
-		/*
-		var/mob/living/silicon/ai/A = locate(href_list["track2"]) in mob_list
-		if(A && target)
-			A.ai_actual_track(target)
-		*/
 		if(isnotnull(target))
 			ai_actual_track(target)
 

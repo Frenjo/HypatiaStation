@@ -1,5 +1,5 @@
 /mob/living/simple/slime/say(message)
-	if(silent)
+	if(is_silenced())
 		return
 	else
 		return ..()

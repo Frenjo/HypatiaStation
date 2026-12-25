@@ -59,12 +59,12 @@
 	force = 10
 	throwforce = 10
 	w_class = WEIGHT_CLASS_HUGE
+	hostile_use = TRUE
 	var/obj/structure/stool/origin = null
 
 /obj/item/stool/attack_self(mob/user)
 	..()
 	origin.forceMove(GET_TURF(src))
-	user.u_equip(src)
 	user.visible_message(
 		SPAN_INFO("[user] puts [src] down."),
 		SPAN_INFO("You put [src] down.")
@@ -74,7 +74,6 @@
 /obj/item/stool/attack(mob/M, mob/user)
 	if(prob(5) && isliving(M))
 		user.visible_message(SPAN_WARNING("[user] breaks [src] over [M]'s back!"))
-		user.u_equip(src)
 		new /obj/item/stack/sheet/steel(GET_TURF(src))
 		qdel(src)
 		var/mob/living/T = M

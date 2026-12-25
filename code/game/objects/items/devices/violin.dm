@@ -13,7 +13,7 @@
 	add_component(/datum/component/musical_instrument/violin)
 
 /obj/item/violin/attack_self(mob/user)
-	if(!isliving(user) || user.stat || user.restrained() || user.lying)
+	if(!isliving(user) || user.is_helpless())
 		return
 	var/datum/component/musical_instrument/instrument = get_component(/datum/component/musical_instrument)
 	instrument?.open_window(user)

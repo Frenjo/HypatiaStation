@@ -62,10 +62,10 @@
 	var/toxpwr = 3
 
 /datum/reagent/plasma/on_mob_life(mob/living/carbon/C, alien)
-	if(alien && alien == IS_PLASMALIN)
+	if(C.can_process_plasma())
 		C.adjustBruteLoss(-5)
 		C.adjustFireLoss(-5)
-	if(!alien || alien != IS_PLASMALIN)
+	else if(alien != IS_PLASMALIN)
 		C.adjustToxLoss(toxpwr * REM)
 
 	holder.remove_reagent(/datum/reagent/inaprovaline, 2 * REM)
@@ -133,7 +133,7 @@
 
 /datum/reagent/toxin/cyanide/on_mob_life(mob/living/carbon/C)
 	C.adjustOxyLoss(4 * REM)
-	C.sleeping += 1
+	C.AdjustSleeping(1)
 	. = ..()
 
 /datum/reagent/toxin/minttoxin
@@ -172,7 +172,7 @@
 	C.add_trait(/decl/trait/fake_death, type)
 	C.adjustOxyLoss(0.5 * REM)
 	C.Weaken(10)
-	C.silent = max(C.silent, 10)
+	C.silence(10)
 	C.tod = worldtime2text()
 	. = ..()
 
@@ -245,12 +245,12 @@
 	data["special"]++
 	switch(data["special"])
 		if(1)
-			C.confused += 2
-			C.drowsyness += 2
+			C.adjust_confusion(2)
+			C.adjust_drowsiness(2)
 		if(2 to 199)
 			C.Weaken(30)
 		if(200 to INFINITY)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 	. = ..()
 
 /datum/reagent/toxin/potassium_chloride
@@ -308,12 +308,12 @@
 		data["special"] = 1
 	switch(data["special"])
 		if(1)
-			C.confused += 2
-			C.drowsyness += 2
+			C.adjust_confusion(2)
+			C.adjust_drowsiness(2)
 		if(2 to 50)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 		if(51 to INFINITY)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 			C.adjustToxLoss((data["special"] - 50) * REM)
 	data["special"]++
 	. = ..()
@@ -448,9 +448,7 @@
 			if(istype(W, /obj/item/implant))	//TODO: Carn. give implants a dropped() or something
 				qdel(W)
 				continue
-			W.reset_plane_and_layer()
-			W.forceMove(C.loc)
-			W.dropped(C)
+			C.drop_from_inventory(W)
 
 		var/mob/living/simple/slime/new_mob = new /mob/living/simple/slime(C.loc)
 		new_mob.a_intent = INTENT_HARM

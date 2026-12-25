@@ -1,15 +1,3 @@
-/mob/CanPass(atom/movable/mover, turf/target, height = 0, air_group = 0)
-	if(air_group || height == 0)
-		return TRUE
-
-	if(ismob(mover))
-		var/mob/moving_mob = mover
-		if(other_mobs && moving_mob.other_mobs)
-			return TRUE
-		return (!mover.density || !density || lying)
-	else
-		return (!mover.density || !density || lying)
-
 /client/Northeast()
 	swap_hand()
 
@@ -39,7 +27,7 @@
 /client/verb/delete_key_pressed()
 	set hidden = TRUE
 
-	if(isnull(usr.pulling))
+	if(isnull(astype(usr, /mob/living)?.pulling))
 		to_chat(usr, SPAN_INFO("You are not pulling anything."))
 		return
 	usr.stop_pulling()
@@ -83,8 +71,6 @@
 		return FALSE
 	if(isnull(mob?.loc))
 		return FALSE
-	if(mob.monkeyizing)
-		return FALSE // This is sorta the goto stop mobs from moving var.
 
 	if(!isliving(mob))
 		return mob.Move(new_loc, direction)
@@ -93,6 +79,8 @@
 		return FALSE
 
 	var/mob/living/living_mover = mob
+	if(living_mover.monkeyizing)
+		return FALSE // This is sorta the goto stop mobs from moving var.
 	if(living_mover.incorporeal_move) // Move though walls.
 		process_incorporeal_movement(direction)
 		return FALSE
@@ -119,10 +107,10 @@
 	if(process_grab())
 		return FALSE
 
-	if(isnotnull(mob.buckled)) // If we're buckled to something, tell it we moved.
-		return mob.buckled.relaymove(mob, direction)
+	if(isnotnull(living_mover.buckled)) // If we're buckled to something, tell it we moved.
+		return living_mover.buckled.relaymove(mob, direction)
 
-	if(!mob.canmove)
+	if(!living_mover.canmove)
 		return FALSE
 
 	if(isnull(mob.lastarea))
@@ -140,34 +128,40 @@
 		return FALSE
 
 	if(mob.restrained()) // Why being pulled while cuffed prevents you from moving.
-		for(var/mob/M in range(mob, 1))
+		for(var/mob/living/M in range(mob, 1))
 			if(M.pulling != mob)
 				continue
-			if(!M.restrained() && M.stat == CONSCIOUS && M.canmove && mob.Adjacent(M))
+			if(M.is_free_to_act() && mob.Adjacent(M))
 				to_chat(src, SPAN_INFO("You're restrained! You can't move!"))
 				return FALSE
 			M.stop_pulling()
 
-	if(length(mob.pinned))
-		to_chat(src, SPAN_INFO("You're pinned to a wall by [mob.pinned[1]]!"))
+	if(length(living_mover.pinned))
+		to_chat(src, SPAN_INFO("You're pinned to a wall by [living_mover.pinned[1]]!"))
 		return FALSE
 
 	// We are now going to move.
-	var/new_delay = mob.move_intent.move_delay // Sets the initial move delay.
+	var/new_delay = living_mover.move_intent.move_delay // Sets the initial move delay.
 	mob.last_move_intent = world.time + 10
 	new_delay += mob.movement_delay()
 	mob.glide_size = DELAY_TO_GLIDE_SIZE(new_delay)
 
-	// Something with pulling things.
+	// Anybody that we're grabbing has to follow us.
+	var/turf/old_loc = mob.loc
+	var/list/grabbed_mobs = null
 	if(locate(/obj/item/grab, mob))
-		process_pulling(mob, direction)
+		move_delay = max(move_delay, world.time + 7)
+		grabbed_mobs = mob.prepare_grabbed_mobs()
 
-	if(mob.confused)
+	if(mob.is_confused())
 		step(mob, pick(GLOBL.cardinal))
 	else
 		. = ..()
 		if(.)
 			mob.on_self_move()
+
+	if(length(grabbed_mobs))
+		mob?.move_grabbed_mobs(old_loc, grabbed_mobs)
 
 	move_delay += new_delay
 
@@ -257,43 +251,45 @@
 	return TRUE
 
 /*
- * process_pulling
- * Called by /client/Move()
+ * prepare_grabbed_mobs
+ * Called by /client/Move(), before we've moved.
+ * Returns everybody that's being grabbed by us or by somebody that we're grabbing, who are all able to move through each other for a moment.
  */
-/client/proc/process_pulling(mob/puller, direction)
-	move_delay = max(move_delay, world.time + 7)
-	var/list/L = puller.ret_grab()
-	if(!islist(L))
+/mob/proc/prepare_grabbed_mobs()
+	var/list/grabbed_mobs = ret_grab()
+	if(!islist(grabbed_mobs))
+		return null
+
+	grabbed_mobs -= src
+	if(length(grabbed_mobs) <= 1)
+		return grabbed_mobs
+
+	for(var/mob/grabbed in grabbed_mobs + src)
+		grabbed.other_mobs = 1
+		spawn(1)
+			grabbed?.other_mobs = null
+	return grabbed_mobs
+
+/*
+ * move_grabbed_mobs
+ * Called by /client/Move(), after we've moved.
+ */
+/mob/proc/move_grabbed_mobs(turf/old_loc, list/grabbed_mobs)
+	if(loc == old_loc)
 		return
 
-	if(length(L) == 2)
-		L.Remove(puller)
-		var/mob/M = L[1]
-		if(isnull(M))
-			return
+	if(length(grabbed_mobs) > 1) // Everybody moves in the same direction, so that they stay next to whoever's grabbing them.
+		var/direction = get_dir(old_loc, loc)
+		for(var/mob/grabbed in grabbed_mobs)
+			step(grabbed, direction)
+		return
 
-		if(get_dist(puller, M) <= 1 || M.loc == puller.loc)
-			var/turf/T = puller.loc
-			if(isturf(M.loc))
-				var/diag = get_dir(puller, M)
-				if((diag - 1) & diag)
-				else
-					diag = null
-				if(get_dist(puller, M) > 1 || diag)
-					step(M, get_dir(M.loc, T))
-	else
-		for(var/mob/M in L)
-			M.other_mobs = 1
-			if(puller != M)
-				M.animate_movement = SLIDE_STEPS
-		for(var/mob/M in L)
-			spawn(0)
-				step(M, direction)
-				return
-			spawn(1)
-				M.other_mobs = null
-				M.animate_movement = SLIDE_STEPS
-				return
+	var/mob/grabbed = grabbed_mobs[1]
+	if(isnull(grabbed) || !isturf(grabbed.loc) || get_dist(old_loc, grabbed) > 1)
+		return
+	var/pull_direction = get_dir(src, grabbed)
+	if(get_dist(src, grabbed) > 1 || (pull_direction & (pull_direction - 1))) // Diagonals count as being too far away.
+		step(grabbed, get_dir(grabbed.loc, old_loc))
 
 /*
  * Process_Spacemove
@@ -305,12 +301,6 @@
 	//First check to see if we can do things
 	if(restrained())
 		return FALSE
-
-	/*
-	if(iscarbon(src))
-		if(src.l_hand && src.r_hand)
-			return FALSE
-	*/
 
 	var/dense_object = 0
 	for(var/turf/turf in oview(1, src))

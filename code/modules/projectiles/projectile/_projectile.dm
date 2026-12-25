@@ -66,7 +66,7 @@
 	var/stutter = 0
 	var/eyeblur = 0
 	var/drowsy = 0
-	var/agony = 0
+	var/stamina = 0
 	var/embed = 0 // whether or not the projectile can embed itself in the mob
 	var/penetrating = 0 // How many more mobs and objects the projectile can go through after hitting them.
 
@@ -162,7 +162,7 @@
 /obj/projectile/proc/is_own_firer(atom/A)
 	if(isnull(firer))
 		return FALSE
-	return A == firer || (ismovable(A) && (A == firer.loc || A == firer.buckled))
+	return A == firer || (ismovable(A) && (A == firer.loc || A == astype(firer, /mob/living)?.buckled))
 
 /*
  * Movement
@@ -289,7 +289,7 @@
 		return FALSE
 
 	var/mob/living/L = target
-	L.apply_effects(stun, weaken, paralyze, irradiate, stutter, eyeblur, drowsy, agony, blocked) // add in AGONY!
+	L.apply_effects(stun, weaken, paralyze, irradiate, stutter, eyeblur, drowsy, stamina, blocked)
 	return TRUE
 
 // Called when the projectile stops flying because it hit something.
@@ -464,7 +464,7 @@
 		// There's no firer to jump to, so this goes to whoever got shot instead.
 		log_hit(target_mob, "UNKNOWN shot [target_mob] ([target_mob.ckey]) with a [src] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[target_mob.x];Y=[target_mob.y];Z=[target_mob.z]'>JMP</a>)") //BS12 EDIT ALG
 
-	if(isnotnull(firer) && ((damage && !nodamage) || stun || weaken || paralyze || agony))
+	if(isnotnull(firer) && ((damage && !nodamage) || stun || weaken || paralyze || stamina))
 		target_mob.was_attacked(firer)
 
 	// Sometimes bullet_act() wants the projectile to keep flying.

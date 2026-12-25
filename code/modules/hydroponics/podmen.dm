@@ -97,11 +97,8 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 
 /obj/item/seeds/replicapod/proc/request_player()
 	for(var/mob/dead/ghost/O in GLOBL.player_list)
-		if(jobban_isbanned(O, "Dionaea"))
-			continue
-		if(O.client)
-			if(O.client.prefs.be_special & BE_PLANT)
-				question(O.client)
+		if(can_play_diona(O))
+			question(O.client)
 
 /obj/item/seeds/replicapod/proc/question(client/C)
 	spawn(0)
@@ -142,8 +139,7 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 	to_chat(podman, SPAN_RADIOACTIVE("You awaken slowly, feeling your sap stir into sluggish motion as the warm air caresses your bark."))
 	if(source && is_donor)
 		to_chat(podman, "<B>Memories of a life as [source] drift oddly through a mind unsuited for them, like a skin of oil over a fathomless lake.</B>")
-	to_chat(podman, "<B>You are now one of the Dionaea, a race of drifting interstellar plantlike creatures that sometimes share their seeds with human traders.</B>")
-	to_chat(podman, "<B>Too much darkness will send you into shock and starve you, but light will help you heal.</B>")
+	podman.explain_dionaea()
 
 	parent.visible_message(SPAN_INFO("The pod disgorges a fully-formed plant creature!"))
 	parent.update_tray()

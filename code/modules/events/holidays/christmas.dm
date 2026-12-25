@@ -13,7 +13,6 @@
 		var/mob/living/simple/hostile/tree/evil_tree = new /mob/living/simple/hostile/tree(xmas.loc)
 		evil_tree.icon_state = xmas.icon_state
 		evil_tree.icon_living = evil_tree.icon_state
-		evil_tree.icon_dead = evil_tree.icon_state
 		evil_tree.icon_gib = evil_tree.icon_state
 		qdel(xmas)
 

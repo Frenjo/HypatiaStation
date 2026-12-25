@@ -444,6 +444,9 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 		popDown()
 		return
 
+	if(is_tasing()) // We stay up until we've finished tasing somebody.
+		return
+
 	var/list/targets = list()		   // list of primary targets
 	var/list/secondarytargets = list() // targets that are least important
 
@@ -623,6 +626,12 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 		if(H.lying)
 			return
 
+	if(is_tasing())
+		return
+	var/obj/projectile/shot_type = emagged ? eprojectile : projectile
+	if(get_dist(src, target) > initial(shot_type.range))
+		return
+
 	if(!emagged) // if it hasn't been emagged, it has to obey a cooldown rate
 		if(last_fired || !raised) return // prevents rapid-fire shooting, unless it's been emagged
 		last_fired = 1
@@ -647,16 +656,18 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 		icon_state = "[lasercolor]orange_target_prism"
 	if(sound)
 		playsound(src, 'sound/weapons/gun/taser.ogg', 75, 1)
-	var/obj/projectile/A
-	if(emagged)
-		A = new eprojectile( loc )
-	else
-		A = new projectile( loc )
+	var/obj/projectile/A = new shot_type(loc)
 	if(!emagged)
 		use_power(reqpower)
 	else
 		use_power((reqpower*2))
 	A.launch(target.loc, src)
+
+/obj/machinery/porta_turret/keep_tasing(atom/movable/shooter, seconds)
+	if(!on || disabled || stat & (NOPOWER | BROKEN))
+		return FALSE
+	use_power(reqpower * TASER_POWER_USE * seconds)
+	return TRUE
 
 
 

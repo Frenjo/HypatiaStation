@@ -41,7 +41,7 @@
 /obj/item/attack_tk(mob/user)
 	if(user.stat || !isturf(loc))
 		return
-	if((MUTATION_TELEKINESIS in user.mutations) && !user.get_active_hand()) // both should already be true to get here
+	if(user.has_mutation(MUTATION_TELEKINESIS) && !user.get_active_hand()) // both should already be true to get here
 		var/obj/item/tk_grab/O = new /obj/item/tk_grab(src)
 		if(!user.put_in_active_hand(O))
 			qdel(O)
@@ -49,7 +49,7 @@
 		O.host = user
 		O.focus_object(src)
 	else
-		warning("Strange attack_tk(): TK([MUTATION_TELEKINESIS in user.mutations]) empty hand([!user.get_active_hand()])")
+		warning("Strange attack_tk(): TK([user.has_mutation(MUTATION_TELEKINESIS)]) empty hand([!user.get_active_hand()])")
 
 
 /mob/attack_tk(mob/user)

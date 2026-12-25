@@ -71,6 +71,18 @@
 
 	return ..(gibbed)
 
+// Gets rid of our body straight after we've died, and leaves everything that we were carrying behind.
+/mob/living/carbon/human/proc/vanish_after_death(remains_type = null)
+	set waitfor = FALSE
+
+	sleep(1) // We have to finish dying first.
+	if(GC_DESTROYED(src) || monkeyizing) // Being gibbed or dusted gets rid of our body by itself.
+		return
+	drop_outside_items()
+	if(isnotnull(remains_type))
+		new remains_type(GET_TURF(src))
+	qdel(src)
+
 /mob/living/carbon/human/proc/makeSkeleton()
 	if(MUTATION_SKELETON in src.mutations)	return
 

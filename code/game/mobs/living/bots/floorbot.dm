@@ -188,14 +188,6 @@
 
 	if((!target || target == null) && emagged < 2)
 		if(targetdirection != null)
-			/*
-			for (var/turf/space/D in view(7,src))
-				if(!(D in floorbottargets) && D != oldtarget)			// Added for bridging mode -- TLE
-					if(get_dir(src, D) == targetdirection)
-						oldtarget = D
-						target = D
-						break
-			*/
 			var/turf/T = get_step(src, targetdirection)
 			if(isspace(T))
 				oldtarget = T

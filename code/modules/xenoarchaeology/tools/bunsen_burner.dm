@@ -15,7 +15,7 @@
 		if(isnotnull(held_container))
 			to_chat(user, SPAN_WARNING("You must remove \the [held_container] first."))
 		else
-			user.drop_item(src)
+			user.drop_item()
 			held_container = I
 			held_container.forceMove(src)
 			to_chat(user, SPAN_INFO("You put \the [held_container] onto \the [src]."))

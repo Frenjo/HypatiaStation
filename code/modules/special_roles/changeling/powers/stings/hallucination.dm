@@ -20,5 +20,5 @@
 
 /decl/changeling_power/sting/hallucination/affect_victim(mob/living/carbon/user, datum/changeling/changeling, mob/living/carbon/victim)
 	spawn(rand(300, 600))
-		victim?.hallucination += 400
+		victim?.adjust_hallucinations(400 SECONDS)
 	return TRUE

@@ -5,7 +5,6 @@
 
 	icon_state = "shade"
 	icon_living = "shade"
-	icon_dead = "shade_dead"
 
 	maxHealth = 50
 	health = 50
@@ -29,16 +28,14 @@
 	factions = list("cult")
 	status_flags = CANPUSH
 
-/mob/living/simple/shade/Life()
-	. = ..()
-	if(stat == DEAD)
-		new /obj/item/ectoplasm(loc)
-		visible_message(
-			"[src] lets out a contented sigh as their form unwinds.",
-			blind_message = "You hear a sigh."
-		)
-		ghostize()
-		qdel(src)
+	loot = list(/obj/item/ectoplasm)
+	deletes_on_death = TRUE
+
+/mob/living/simple/shade/show_death_message()
+	visible_message(
+		"[src] lets out a contented sigh as their form unwinds.",
+		blind_message = "You hear a sigh."
+	)
 
 /mob/living/simple/shade/attack_by(obj/item/I, mob/user) //Marker -Agouri
 	if(istype(I, /obj/item/soulstone))

@@ -1,4 +1,4 @@
-/mob/living/silicon/pai/Life()
+/mob/living/silicon/pai/handle_regular_status_updates()
 	if(stat == DEAD)
 		return
 
@@ -11,14 +11,6 @@
 			)
 			qdel(cable)
 
-	regular_hud_updates()
-
-	if(secHUD)
-		process_sec_hud(src, 1)
-
-	if(medHUD)
-		process_med_hud(src, 1)
-
 	if(silence_time)
 		if(world.timeofday >= silence_time)
 			silence_time = null
@@ -26,10 +18,19 @@
 
 	if(health <= 0)
 		death()
+		return
 
-/mob/living/silicon/pai/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = maxHealth
-		stat = CONSCIOUS
-	else
-		health = maxHealth - getBruteLoss() - getFireLoss()
+	if(get_total_damage())
+		heal_overall_damage(0.1, 0.1) // Heals 15 damage of each kind in about five minutes.
+
+/mob/living/silicon/pai/handle_regular_hud_updates()
+	if(stat == DEAD)
+		return
+
+	regular_hud_updates()
+
+	if(secHUD)
+		process_sec_hud(src, 1)
+
+	if(medHUD)
+		process_med_hud(src, 1)

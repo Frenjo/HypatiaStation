@@ -8,9 +8,7 @@
 /mob/living/silicon/robot/proc/reboot()
 	if(stat != DEAD)
 		return
-	GLOBL.dead_mob_list.Remove(src)
-	GLOBL.living_mob_list |= src
-	stat = CONSCIOUS
+	set_stat(CONSCIOUS)
 	tod = null
 	add_silicon_verbs()
 	update_canmove()

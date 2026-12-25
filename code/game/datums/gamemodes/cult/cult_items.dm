@@ -8,6 +8,7 @@
 	force = 30
 	throwforce = 10
 	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
+	hostile_use = TRUE
 
 /obj/item/melee/cultblade/attack(mob/living/target, mob/living/carbon/human/user)
 	if(iscultist(user))
@@ -25,7 +26,7 @@
 /obj/item/melee/cultblade/pickup(mob/living/user)
 	if(!iscultist(user))
 		to_chat(user, SPAN_WARNING("An overwhelming feeling of dread comes over you as you pick up the cultist's sword. It would be wise to be rid of this blade quickly."))
-		user.make_dizzy(120)
+		user.adjust_dizziness(120)
 
 /obj/item/clothing/head/culthood
 	name = "cult hood"

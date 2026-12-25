@@ -32,7 +32,7 @@
 		if(INTENT_HELP)
 			help_shake_act(M)
 		else
-			if (istype(wear_mask, /obj/item/clothing/mask/muzzle))
+			if(is_muzzled())
 				return
 			if (health > 0)
 				playsound(loc, 'sound/weapons/melee/bite.ogg', 50, 1, -1)
@@ -82,8 +82,7 @@
 					G.cell.use(2500)
 
 					Weaken(5)
-					if (stuttering < 5)
-						stuttering = 5
+					make_stutter(5)
 					Stun(5)
 
 					visible_message(
@@ -104,28 +103,13 @@
 					if(M.is_mouth_covered())
 						to_chat(M, SPAN_NOTICE("Remove [M]'s mask!"))
 						return
-					var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human(  )
-					O.source = M
-					O.target = src
-					O.s_loc = M.loc
-					O.t_loc = loc
-					O.place = "CPR"
-					requests += O
-					spawn( 0 )
-						O.process()
-						return
+					receive_cpr(M)
 
 		if(INTENT_GRAB)
 			if (M == src)
 				return
-			var/obj/item/grab/G = new /obj/item/grab( M, M, src )
-
-			M.put_in_active_hand(G)
-
-			grabbed_by += G
-			G.synch()
-
-			LAssailant = M
+			if(!get_grabbed_by(M))
+				return
 
 			playsound(loc, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)
 			visible_message(SPAN_WARNING("[M] has grabbed [src] passively!"))

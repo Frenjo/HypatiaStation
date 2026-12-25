@@ -2,9 +2,9 @@
 	if(isnotnull(hud_used?.pain))
 		flick("pain", hud_used.pain)
 
-/mob/var/list/pain_stored = list()
-/mob/var/last_pain_message = ""
-/mob/var/next_pain_time = 0
+/mob/living/carbon/human
+	var/last_pain_message = ""
+	var/next_pain_time = 0
 
 // partname is the name of a body part
 // amount is a num from 1 to 100
@@ -22,8 +22,7 @@
 	if(world.time < next_pain_time && !force)
 		return
 	if(amount > 10)
-		if(paralysis)
-			paralysis = max(0, paralysis - round(amount / 10))
+		AdjustParalysis(-round(amount / 10))
 	if(amount > 50 && prob(amount / 5))
 		drop_item()
 	var/msg

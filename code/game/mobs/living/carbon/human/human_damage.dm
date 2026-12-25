@@ -1,28 +1,25 @@
-//Updates the mob's health from organs and mob damage variables
+// This is what turns a badly burnt body into a husk.
 /mob/living/carbon/human/updatehealth()
-	if(has_trait(/decl/trait/godmode))
-		health = species.total_health
-		stat = CONSCIOUS
-		return
-	var/total_burn	= 0
-	var/total_brute	= 0
-	for(var/obj/item/organ/external/O in organs)	//hardcoded to streamline things a bit
-		total_brute	+= O.brute_dam
-		total_burn	+= O.burn_dam
-
-	var/oxy_l = (HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BREATHE) ? 0 : getOxyLoss())
-	var/tox_l = (HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_POISON) ? 0 : getToxLoss())
-	var/clone_l = getCloneLoss()
-
-	health = species.total_health - oxy_l - tox_l - clone_l - total_burn - total_brute
+	. = ..()
 	//TODO: fix husking
-	if(((species.total_health - total_burn) < CONFIG_GET(/decl/configuration_entry/health_threshold_dead)) && stat == DEAD)
+	if(stat == DEAD && get_full_health() - getFireLoss() < CONFIG_GET(/decl/configuration_entry/health_threshold_dead))
 		ChangeToHusk()
-	return
+
+/mob/living/carbon/human/get_full_health()
+	return species.total_health
+
+/mob/living/carbon/human/get_total_damage()
+	. = getCloneLoss()
+	for(var/obj/item/organ/external/limb in organs)
+		. += limb.brute_dam + limb.burn_dam
+	if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BREATHE))
+		. += getOxyLoss()
+	if(!HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_POISON))
+		. += getToxLoss()
 
 /mob/living/carbon/human/getBrainLoss()
 	var/res = brainloss
-	var/obj/item/organ/internal/brain/sponge = internal_organs_by_name["brain"]
+	var/obj/item/organ/internal/sponge = get_organ_by_function(/decl/organ_function/thought)
 	if(sponge?.is_bruised())
 		res += 20
 	if(sponge?.is_broken())
@@ -78,48 +75,15 @@
 
 	BITSET(hud_updateflag, HEALTH_HUD)
 
-/mob/living/carbon/human/proc/adjustBruteLossByPart(amount, organ_name, obj/damage_source = null)
-	amount = modify_brute(amount)
+// Hulks can't be stopped by anything except for falling asleep.
+/mob/living/carbon/human/is_immune_to_status_effect(effect_type)
+	if((MUTATION_HULK in mutations) && ispath(effect_type, /datum/status_effect/incapacitating) && !ispath(effect_type, /datum/status_effect/incapacitating/sleeping))
+		return TRUE
+	return ..()
 
-	if(organ_name in organs_by_name)
-		var/obj/item/organ/external/O = get_organ(organ_name)
-
-		if(amount > 0)
-			O.take_damage(amount, 0, sharp = is_sharp(damage_source), edge = has_edge(damage_source), used_weapon = damage_source)
-		else
-			//if you don't want to heal robot organs, they you will have to check that yourself before using this proc.
-			O.heal_damage(-amount, 0, internal = 0, robo_repair = (O.status & ORGAN_ROBOT))
-
-	BITSET(hud_updateflag, HEALTH_HUD)
-
-/mob/living/carbon/human/proc/adjustFireLossByPart(amount, organ_name, obj/damage_source = null)
-	amount = modify_burn(amount)
-
-	if (organ_name in organs_by_name)
-		var/obj/item/organ/external/O = get_organ(organ_name)
-
-		if(amount > 0)
-			O.take_damage(0, amount, sharp=is_sharp(damage_source), edge = has_edge(damage_source), used_weapon = damage_source)
-		else
-			//if you don't want to heal robot organs, they you will have to check that yourself before using this proc.
-			O.heal_damage(0, -amount, internal = 0, robo_repair = (O.status & ORGAN_ROBOT))
-
-	BITSET(hud_updateflag, HEALTH_HUD)
-
-/mob/living/carbon/human/Stun(amount)
-	if(MUTATION_HULK in mutations)
-		return
-	..()
-
-/mob/living/carbon/human/Weaken(amount)
-	if(MUTATION_HULK in mutations)
-		return
-	..()
-
-/mob/living/carbon/human/Paralyse(amount)
-	if(MUTATION_HULK in mutations)
-		return
-	..()
+// We don't wake up while our player is disconnected.
+/mob/living/carbon/human/stays_asleep()
+	return !((mind?.active && isnotnull(client)) || immune_to_ssd || !species.sleeps_without_player)
 
 // Species whose DNA can't be scanned can't have genetic damage either.
 /mob/living/carbon/human/getCloneLoss()
@@ -195,7 +159,9 @@
 //Damages ONE external organ, organ gets randomly selected from damagable ones.
 //It automatically updates damage overlays if necesary
 //It automatically updates health status
-/mob/living/carbon/human/take_organ_damage(brute, burn, sharp = 0, edge = 0)
+/mob/living/carbon/human/take_organ_damage(brute, burn, sharp = FALSE, edge = FALSE)
+	if(has_trait(/decl/trait/godmode))
+		return
 	var/list/obj/item/organ/external/parts = get_damageable_organs()
 	if(!length(parts))
 		return
@@ -231,7 +197,7 @@
 		UpdateDamageIcon()
 
 // damage MANY external organs, in random order
-/mob/living/carbon/human/take_overall_damage(brute, burn, sharp = 0, edge = 0, used_weapon = null)
+/mob/living/carbon/human/take_overall_damage(brute, burn, sharp = FALSE, edge = FALSE, used_weapon = null)
 	if(has_trait(/decl/trait/godmode))
 		return	//godmode
 	var/list/obj/item/organ/external/parts = get_damageable_organs()
@@ -275,16 +241,6 @@ This function restores all organs.
 	for(var/obj/item/organ/external/current_organ in organs)
 		current_organ.rejuvenate()
 
-/mob/living/carbon/human/proc/HealDamage(zone, brute, burn)
-	var/obj/item/organ/external/E = get_organ(zone)
-	if(isorgan(E))
-		if(E.heal_damage(brute, burn))
-			UpdateDamageIcon()
-			BITSET(hud_updateflag, HEALTH_HUD)
-	else
-		return FALSE
-	return
-
 /mob/living/carbon/human/proc/get_organ(zone)
 	if(!zone)
 		zone = "chest"
@@ -300,7 +256,7 @@ This function restores all organs.
 		..(damage, damagetype, def_zone, blocked)
 		return TRUE
 
-	if(blocked >= 2)
+	if(blocked >= 2 || has_trait(/decl/trait/godmode))
 		return FALSE
 
 	var/obj/item/organ/external/organ = null
@@ -337,17 +293,6 @@ This function restores all organs.
 		return
 	if(isitem(used_weapon))
 		var/obj/item/W = used_weapon  //Sharp objects will always embed if they do enough damage.
-		/*if( (damage > (10*W.w_class)) && ( (sharp && !ismob(W.loc)) || prob(damage/W.w_class) ) )
-			organ.implants += W
-			visible_message("<span class='danger'>\The [W] sticks in the wound!</span>")
-			embedded_flag = 1
-			src.verbs += /mob/proc/yank_out_object
-			W.add_blood(src)
-			if(ismob(W.loc))
-				var/mob/living/H = W.loc
-				H.drop_item()
-			W.forceMove(src)
-		*/
 		var/does_enough_damage = damage > (4 * W.w_class)
 		var/will_stick = FALSE
 		if(ismob(W.loc))
@@ -371,12 +316,12 @@ This function restores all organs.
 	limb.implants += weapon
 	visible_message(SPAN_DANGER("\The [weapon] sticks in the wound!"))
 	embedded_flag = 1
-	verbs |= /mob/proc/yank_out_object
+	verbs |= /mob/living/proc/yank_out_object
 	weapon.add_blood(src)
 	weapon.forceMove(src)
 
 /mob/living/carbon/human/pull_damage()
-	if(!lying || health - halloss > CONFIG_GET(/decl/configuration_entry/health_threshold_softcrit))
+	if(!lying || health > CONFIG_GET(/decl/configuration_entry/health_threshold_softcrit))
 		return FALSE
 	if(getBruteLoss() + getFireLoss() < 100)
 		return FALSE

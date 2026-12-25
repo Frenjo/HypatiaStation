@@ -1,6 +1,5 @@
 /mob/New()
 	. = ..()
-	move_intent = GET_DECL_INSTANCE(/decl/move_intent/run) // Sets the initial move_intent.
 	GLOBL.mob_list.Add(src)
 	if(stat == DEAD)
 		GLOBL.dead_mob_list.Add(src)
@@ -9,12 +8,12 @@
 
 /mob/Destroy()	//This makes sure that mobs with clients/keys are not just deleted from the game.
 	QDEL_NULL(hud_used)
-	if(mind?.current == src)
-		spellremove(src)
-	for_no_type_check(var/datum/disease/D, viruses)
-		viruses.Remove(D)
-		D.cure(0)
 	ghostize()
+	for(var/effect_type in status_effects)
+		var/datum/status_effect/effect = status_effects[effect_type]
+		effect.owner = null // Stops it from updating us, as there's no point.
+		qdel(effect)
+	status_effects = null
 	GLOBL.mob_list.Remove(src)
 	GLOBL.dead_mob_list.Remove(src)
 	GLOBL.living_mob_list.Remove(src)
@@ -38,12 +37,12 @@
 	if(!type)
 		return
 
-	if(type & 1 && (has_trait(/decl/trait/blind) || blinded || paralysis)) // Vision-related.
+	if(type & 1 && (has_trait(/decl/trait/blind) || is_sightless() || is_paralysed())) // Vision-related.
 		if(!alt || !alt_type)
 			return
 		msg = alt
 		type = alt_type
-	if(type & 2 && (has_trait(/decl/trait/deaf) || ear_deaf)) // Hearing-related.
+	if(type & 2 && is_deaf()) // Hearing-related.
 		if(!alt || !alt_type)
 			return
 		msg = alt
@@ -52,7 +51,7 @@
 			return
 
 	// Added voice muffling for Issue 41.
-	if(stat == UNCONSCIOUS || sleeping > 0)
+	if(stat == UNCONSCIOUS || is_sleeping())
 		to_chat(src, "<I>... You can almost hear someone talking ...</I>")
 	else
 		to_chat(src, msg)
@@ -89,22 +88,36 @@
 /mob/proc/movement_delay()
 	SHOULD_CALL_PARENT(TRUE)
 
-	return 0
+	. = 0
+	for(var/effect_type in status_effects)
+		var/datum/status_effect/effect = status_effects[effect_type]
+		. += effect.get_movement_delay()
 
 /mob/proc/Life()
-//	if(organStructure)
-//		organStructure.ProcessOrgans()
+	return
 
-#define UNBUCKLED 0
-#define PARTIALLY_BUCKLED 1
-#define FULLY_BUCKLED 2
+// Returns whether we're buckled to something, see the defines for the possible results.
 /mob/proc/buckled()
-	// Preliminary work for a future buckle rewrite,
-	// where one might be fully restrained (like an elecrical chair), or merely secured (shuttle chair, keeping you safe but not otherwise restrained from acting)
-	return buckled ? FULLY_BUCKLED : UNBUCKLED
+	return UNBUCKLED
+
+// Returns TRUE if we're lying down. Only the living can.
+/mob/proc/is_lying_down()
+	return FALSE
+
+// Returns TRUE if we can't see at the moment, such as from being asleep. Only the living can be stopped from seeing.
+/mob/proc/is_sightless()
+	return FALSE
+
+// Returns TRUE if we're wearing a muzzle, which stops us from biting or speaking.
+/mob/proc/is_muzzled()
+	return FALSE
+
+// Returns TRUE if we have a mutation. Only the living can be mutated.
+/mob/proc/has_mutation(mutation)
+	return FALSE
 
 /mob/proc/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
-	if(stat || paralysis || stunned || weakened || resting || sleeping || has_trait(/decl/trait/fake_death))
+	if(stat || is_stopped() || is_sleeping() || has_trait(/decl/trait/fake_death))
 		return TRUE
 
 	if((incapacitation_flags & INCAPACITATION_RESTRAINED) && restrained())
@@ -119,25 +132,22 @@
 
 	return FALSE
 
-#undef UNBUCKLED
-#undef PARTIALLY_BUCKLED
-#undef FULLY_BUCKLED
-
 /mob/proc/restrained()
 	return FALSE
+
+// Returns TRUE if we're conscious, able to move and not restrained. Only the living can do anything.
+/mob/proc/is_free_to_act()
+	return FALSE
+
+// Returns TRUE if we're unconscious, lying down or restrained. Unlike is_free_to_act(), it doesn't matter if we're stuck in place, such as in a chair.
+/mob/proc/is_helpless()
+	return TRUE
 
 //This proc is called whenever someone clicks an inventory ui slot.
 /mob/proc/attack_ui(slot)
 	var/obj/item/W = get_active_hand()
 	if(istype(W))
 		equip_to_slot_if_possible(W, slot)
-
-/mob/proc/put_in_any_hand_if_possible(obj/item/W, del_on_fail = 0, disable_warning = 1, redraw_mob = 1)
-	if(equip_to_slot_if_possible(W, SLOT_ID_L_HAND, del_on_fail, disable_warning, redraw_mob))
-		return TRUE
-	else if(equip_to_slot_if_possible(W, SLOT_ID_R_HAND, del_on_fail, disable_warning, redraw_mob))
-		return TRUE
-	return FALSE
 
 //This is a SAFE proc. Use this instead of equip_to_splot()!
 //set del_on_fail to have it delete W if it fails to equip
@@ -147,21 +157,42 @@
 	if(!istype(W))
 		return FALSE
 
-	if(!W.mob_can_equip(src, slot, disable_warning))
-		if(del_on_fail)
-			qdel(W)
-		else
-			if(!disable_warning)
-				to_chat(src, SPAN_WARNING("You are unable to equip that.")) //Only print if del_on_fail is false
-		return FALSE
+	if(W.mob_can_equip(src, slot, disable_warning) && equip_to_slot(W, slot, redraw_mob))
+		return TRUE
 
-	equip_to_slot(W, slot, redraw_mob) //This proc should not ever fail.
-	return TRUE
+	if(del_on_fail)
+		qdel(W)
+	else if(!disable_warning)
+		to_chat(src, SPAN_WARNING("You are unable to equip that.")) //Only print if del_on_fail is false
+	return FALSE
 
 //This is an UNSAFE proc. It merely handles the actual job of equipping. All the checks on whether you can or can't eqip need to be done before! Use mob_can_equip() for that task.
 //In most cases you will want to use equip_to_slot_if_possible()
-/mob/proc/equip_to_slot(obj/item/W, slot)
-	return
+//set redraw_mob to 0 if you don't wish the hud to be updated - if you're doing it manually in your own proc.
+// Returns TRUE if the item was equipped.
+/mob/proc/equip_to_slot(obj/item/W, slot, redraw_mob = 1)
+	return FALSE
+
+/mob/living/carbon/equip_to_slot(obj/item/W, slot, redraw_mob = 1)
+	if(!istype(W))
+		return FALSE
+	if(!(slot in get_inventory_slots()))
+		to_chat(src, SPAN_WARNING("You are trying to equip this item to an unsupported inventory slot. How the heck did you manage that? Stop it..."))
+		return FALSE
+	if(!has_limbs_for_slot(slot))
+		return FALSE
+
+	if(W == l_hand)
+		l_hand = null
+		update_inv_l_hand() //So items actually disappear from hands.
+	else if(W == r_hand)
+		r_hand = null
+		update_inv_r_hand()
+
+	W.forceMove(src)
+	var/decl/inventory_slot/inventory_slot = GET_DECL_INSTANCE(slot)
+	inventory_slot.equip(W, src, redraw_mob)
+	return TRUE
 
 //This is just a commonly used configuration for the equip_to_slot_if_possible() proc, used to equip people when the rounds tarts and when events happen and such.
 /mob/proc/equip_to_slot_or_del(obj/item/W, slot)
@@ -209,22 +240,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	else
 		client.set_eye(loc, EYE_PERSPECTIVE)
 
-/mob/proc/show_inv(mob/user)
-	user.set_machine(src)
-	var/dat = {"
-	<B><HR><FONT size=3>[name]</FONT></B>
-	<BR><HR>
-	<BR><B>Head(Mask):</B> <A href='byond://?src=\ref[src];item=mask'>[(wear_mask ? wear_mask : "Nothing")]</A>
-	<BR><B>Left Hand:</B> <A href='byond://?src=\ref[src];item=l_hand'>[(l_hand ? l_hand  : "Nothing")]</A>
-	<BR><B>Right Hand:</B> <A href='byond://?src=\ref[src];item=r_hand'>[(r_hand ? r_hand : "Nothing")]</A>
-	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[(back ? back : "Nothing")]</A> [(istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !internal) ? " <A href='byond://?src=\ref[src];item=internal'>Set Internal</A>" : ""]
-	<BR>[internal ? "<A href='byond://?src=\ref[src];item=internal'>Remove Internal</A>" : ""]
-	<BR><A href='byond://?src=\ref[src];item=pockets'>Empty Pockets</A>
-	<BR><A href='byond://?src=\ref[user];refresh=1'>Refresh</A>
-	<BR>"}
-	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
-	onclose(user, "mob[name]")
-
 //mob verbs are faster than object verbs. See http://www.byond.com/forum/?post=1326139&page=2#comment8198716 for why this isn't atom/verb/examine()
 /mob/verb/examinate(atom/A as mob|obj|turf in view())
 	set category = null
@@ -264,7 +279,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		else
 			return L.container
 	else
-		if(isnotnull(L))
+		if(isnull(L))
 			L = new /obj/effect/list_container/mobl(null)
 			L.container.Add(src)
 			L.master = src
@@ -309,17 +324,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 			update_inv_r_hand()
 	if(next_move < world.time)
 		next_move = world.time + 2
-
-/*
-/mob/verb/dump_source()
-
-	var/master = "<PRE>"
-	for(var/t in typesof(/area))
-		master += "[t]\n"
-		//Foreach goto(26)
-	src << browse(master)
-	return
-*/
 
 /mob/verb/memory()
 	set category = PANEL_IC
@@ -557,10 +561,19 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	else if(topic.has("flavor_more"))
 		SHOW_BROWSER(user, "<HTML><HEAD><TITLE>[name]</TITLE></HEAD><BODY><TT>[replacetext(flavor_text, "\n", "<BR>")]</TT></BODY></HTML>", "window=[name];size=500x200")
 		onclose(user, "[name]")
+	// This is for the windows from show_inv(), which send it to whoever's looking at them.
+	else if(topic.has("refresh"))
+		var/mob/shown_mob = machine
+		if(user == src && istype(shown_mob) && in_range(shown_mob, src))
+			shown_mob.show_inv(src)
 
 // Returns TRUE if being pulled along the floor would make our injuries worse.
 /mob/proc/pull_damage()
 	return FALSE
+
+// Shows the provided mob what we're wearing, so that they can take it off us.
+/mob/proc/show_inv(mob/user)
+	return
 
 /mob/MouseDrop(mob/M)
 	..()
@@ -578,49 +591,16 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		return
 	show_inv(usr)
 
-/mob/proc/stop_pulling()
-	if(isnotnull(pulling))
-		pulling.pulledby = null
-		pulling = null
-		hud_used?.pull_icon?.icon_state = "pull0"
-
+// Starts dragging something along behind us, or lets go of it if we already are. Only the living can pull things.
 /mob/proc/start_pulling(atom/movable/AM)
-	if(isnull(AM) || isnull(usr) || src == AM || !isturf(src.loc)) // If there's no person pulling OR the person is pulling themself OR the object being pulled is inside something: abort!
-		return
+	return
 
-	if(AM.anchored)
-		to_chat(usr, SPAN_NOTICE("It won't budge!"))
-		return
+/mob/proc/stop_pulling()
+	return
 
-	var/mob/M = AM
-	if(ismob(AM))
-		if(!iscarbon(src))
-			M.LAssailant = null
-		else
-			M.LAssailant = usr
-
-	if(isnotnull(pulling))
-		var/pulling_old = pulling
-		stop_pulling()
-		// Are we pulling the same thing twice? Just stop pulling.
-		if(pulling_old == AM)
-			return
-
-	src.pulling = AM
-	AM.pulledby = src
-	hud_used?.pull_icon?.icon_state = "pull1"
-
-	if(ishuman(AM))
-		var/mob/living/carbon/human/H = AM
-		if(H.pull_damage())
-			to_chat(src, SPAN_DANGER("Pulling \the [H] in their current condition would probably be a bad idea."))
-
-	//Attempted fix for people flying away through space when cuffed and dragged.
-	if(ismob(AM))
-		var/mob/pulled = AM
-		pulled.inertia_dir = 0
-
-/mob/proc/can_use_hands()
+// Drags whatever we're pulling one step towards the provided place, and returns TRUE if we were able to.
+// We need to be able to move ourselves unless needs_to_move is FALSE.
+/mob/proc/drag_pulled_towards(atom/destination, needs_to_move = TRUE)
 	return FALSE
 
 /mob/proc/is_active()
@@ -658,77 +638,27 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 					continue
 				statpanel(listed_turf.name, null, mover)
 
-	if(length(spell_list))
-		for(var/obj/effect/proc_holder/spell/S in spell_list)
-			switch(S.charge_type)
-				if("recharge")
-					statpanel("Spells", "[S.charge_counter / 10.0]/[S.charge_max / 10]", S)
-				if("charges")
-					statpanel("Spells", "[S.charge_counter]/[S.charge_max]", S)
-				if("holdervar")
-					statpanel("Spells", "[S.holder_var_type] [S.holder_var_amount]", S)
-
 // facing verbs
 /mob/proc/canface()
-	if(!canmove)
-		return FALSE
-	if(world.time < client.move_delay)
-		return FALSE
+	return FALSE
+
+// Sets whether we're conscious, unconscious or dead, and keeps the lists of living and dead mobs up to date.
+// This doesn't kill us or bring us back to life by itself, see death() and rejuvenate() for those.
+/mob/proc/set_stat(new_stat)
+	if(stat == new_stat)
+		return
+	var/was_dead = stat == DEAD
+	stat = new_stat
 	if(stat == DEAD)
-		return FALSE
-	if(anchored)
-		return FALSE
-	if(monkeyizing)
-		return FALSE
-	if(restrained())
-		return FALSE
-	return TRUE
+		GLOBL.living_mob_list.Remove(src)
+		GLOBL.dead_mob_list |= src
+	else if(was_dead)
+		GLOBL.dead_mob_list.Remove(src)
+		GLOBL.living_mob_list |= src
 
-//Updates canmove, lying and icons. Could perhaps do with a rename but I can't think of anything to describe it.
+// Works out whether we can move, and returns the result.
 /mob/proc/update_canmove()
-	if(buckled)
-		anchored = TRUE
-		canmove = FALSE
-		if(istype(buckled, /obj/structure/stool/bed/chair))
-			lying = FALSE
-		else
-			lying = TRUE
-	else if(stat || weakened || paralysis || resting || sleeping || has_trait(/decl/trait/fake_death))
-		lying = TRUE
-		canmove = FALSE
-	else if(stunned)
-//		lying = 0
-		canmove = FALSE
-	else if(captured)
-		anchored = TRUE
-		canmove = FALSE
-		lying = FALSE
-	else
-		lying = !can_stand
-		canmove = has_limbs
-
-	if(lying)
-		density = FALSE
-		drop_l_hand()
-		drop_r_hand()
-	else
-		density = initial(density)
-
-	for(var/obj/item/grab/G in grabbed_by)
-		if(G.state >= GRAB_AGGRESSIVE)
-			canmove = FALSE
-			break
-
-	//Temporarily moved here from the various life() procs
-	//I'm fixing stuff incrementally so this will likely find a better home.
-	//It just makes sense for now. ~Carn
-	if(update_icon)	//forces a full overlay update
-		update_icon = 0
-		regenerate_icons()
-	else if(lying != lying_prev)
-		update_icons()
-
-	return canmove
+	return FALSE
 
 /mob/verb/eastface()
 	set hidden = TRUE
@@ -762,78 +692,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	set_dir(SOUTH)
 	client.move_delay += movement_delay()
 
-/mob/proc/Stun(amount)
-	if(status_flags & CANSTUN)
-		stunned = max(max(stunned, amount), 0) //can't go below 0, getting a low amount of stun doesn't lower your current stun
-	return
-
-/mob/proc/SetStunned(amount) //if you REALLY need to set stun to a set amount without the whole "can't go below current stunned"
-	if(status_flags & CANSTUN)
-		stunned = max(amount, 0)
-	return
-
-/mob/proc/AdjustStunned(amount)
-	if(status_flags & CANSTUN)
-		stunned = max(stunned + amount, 0)
-	return
-
-/mob/proc/Weaken(amount)
-	if(status_flags & CANWEAKEN)
-		weakened = max(max(weakened, amount), 0)
-		update_canmove()	//updates lying, canmove and icons
-	return
-
-/mob/proc/SetWeakened(amount)
-	if(status_flags & CANWEAKEN)
-		weakened = max(amount, 0)
-		update_canmove()	//updates lying, canmove and icons
-	return
-
-/mob/proc/AdjustWeakened(amount)
-	if(status_flags & CANWEAKEN)
-		weakened = max(weakened + amount, 0)
-		update_canmove()	//updates lying, canmove and icons
-	return
-
-/mob/proc/Paralyse(amount)
-	if(status_flags & CANPARALYSE)
-		paralysis = max(max(paralysis, amount), 0)
-	return
-
-/mob/proc/SetParalysis(amount)
-	if(status_flags & CANPARALYSE)
-		paralysis = max(amount, 0)
-	return
-
-/mob/proc/AdjustParalysis(amount)
-	if(status_flags & CANPARALYSE)
-		paralysis = max(paralysis + amount, 0)
-	return
-
-/mob/proc/Sleeping(amount)
-	sleeping = max(max(sleeping, amount), 0)
-	return
-
-/mob/proc/SetSleeping(amount)
-	sleeping = max(amount, 0)
-	return
-
-/mob/proc/AdjustSleeping(amount)
-	sleeping = max(sleeping + amount, 0)
-	return
-
-/mob/proc/Resting(amount)
-	resting = max(max(resting, amount), 0)
-	return
-
-/mob/proc/SetResting(amount)
-	resting = max(amount, 0)
-	return
-
-/mob/proc/AdjustResting(amount)
-	resting = max(resting + amount, 0)
-	return
-
 // Returns the typepath of the mob's species, if it has one.
 /mob/proc/get_species()
 	return null
@@ -860,85 +718,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 // Returns the part of the body that the mob is aiming for, anything without a HUD to pick one always goes for the chest.
 /mob/proc/get_target_zone()
 	return hud_used?.zone_sel?.selecting || "chest"
-
-/mob/proc/get_visible_implants(class = 0)
-	var/list/visible_implants = list()
-	for(var/obj/item/O in embedded)
-		if(O.w_class > class)
-			visible_implants.Add(O)
-	return visible_implants
-
-/mob/proc/yank_out_object()
-	set category = null
-	set name = "Yank Out Object"
-	set desc = "Remove an embedded item at the cost of bleeding and pain."
-	set src in view(1)
-
-	if(!isliving(usr) || usr.next_move > world.time)
-		return
-	usr.next_move = world.time + 20
-
-	if(usr.stat == UNCONSCIOUS)
-		to_chat(usr, "You are unconscious and cannot do that!")
-		return
-
-	if(usr.restrained())
-		to_chat(usr, "You are restrained and cannot do that!")
-		return
-
-	var/mob/S = src
-	var/mob/U = usr
-	var/list/valid_objects = list()
-	var/self = FALSE
-
-	if(S == U)
-		self = TRUE // Removing object from yourself.
-
-	valid_objects = get_visible_implants(1)
-	if(!length(valid_objects))
-		if(self)
-			to_chat(src, "You have nothing stuck in your body that is large enough to remove.")
-		else
-			to_chat(U, "[src] has nothing stuck in their wounds that is large enough to remove.")
-		return
-
-	var/obj/item/selection = input(usr, "What do you want to yank out?", "Embedded objects") in valid_objects
-
-	if(self)
-		to_chat(src, SPAN_WARNING("You attempt to get a good grip on the [selection] in your body."))
-	else
-		to_chat(U, SPAN_WARNING("You attempt to get a good grip on the [selection] in [S]'s body."))
-
-	if(!do_after(U, 80))
-		return
-	if(!selection || !S || !U)
-		return
-
-	if(self)
-		visible_message(SPAN_DANGER("[src] rips [selection] out of their body."), SPAN_DANGER("You rip [selection] out of your body."))
-	else
-		visible_message(SPAN_DANGER("[usr] rips [selection] out of [src]'s body."), SPAN_DANGER("[usr] rips [selection] out of your body."))
-	valid_objects = get_visible_implants(0)
-	if(length(valid_objects) == 1) //Yanking out last object - removing verb.
-		verbs.Remove(/mob/proc/yank_out_object)
-
-	on_object_yanked(selection)
-	selection.forceMove(GET_TURF(src))
-
-	unpin(selection)
-	return TRUE
-
-// Called when the provided object is no longer inside of us, so it can't pin us to a wall anymore.
-/mob/proc/unpin(obj/object)
-	if(!(object in pinned))
-		return
-	pinned.Remove(object)
-	if(!length(pinned))
-		anchored = FALSE
-
-// Called when somebody yanks the provided object out of us, just before it leaves our body.
-/mob/proc/on_object_yanked(obj/item/object)
-	return
 
 /mob/proc/updateicon()
 	return

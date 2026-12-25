@@ -16,20 +16,25 @@
 	alien = IS_DIONA
 
 	var/list/donors = list()
-	var/ready_evolve = 0
 	var/glow_strength = 0	// How strongly it's glowing from radiation, or zero if it isn't.
-	var/flower_colour		// The colour of the flower growing between its antennae, or null if it doesn't have one.
+	var/flower_chance = 15	// The percentage chance of a flower growing between its antennae.
+	var/flower_colour		// The colour of the flower, or null if it doesn't have one.
 
 /mob/living/carbon/primitive/nymph/attack_hand(mob/living/carbon/human/M)
 	if(M.a_intent == INTENT_HELP && istype(M.species, /decl/species/diona))
 		to_chat(M, SPAN_INFO("You feel your being twine with that of [src] as it merges with your biomass."))
 		to_chat(src, SPAN_INFO("You feel your being twine with that of [M] as you merge with its biomass."))
-		src.verbs += /mob/living/carbon/primitive/nymph/proc/split
-		src.verbs -= /mob/living/carbon/primitive/nymph/proc/merge
-		forceMove(M)
+		join_gestalt(M)
 		return
 
 	..()
+
+/mob/living/carbon/primitive/nymph/UnarmedAttack(atom/A, proximity_flag)
+	if(a_intent == INTENT_HELP && istype(A, /obj/machinery/hydroponics) && tend_tray(A))
+		return
+	if(a_intent != INTENT_HARM && gestalt_with(A))
+		return
+	return ..()
 
 /mob/living/carbon/primitive/nymph/New()
 	..()
@@ -37,7 +42,7 @@
 	add_language(/decl/language/diona)
 	add_component(/datum/component/scoopable, /obj/item/holder/diona)
 	src.verbs += /mob/living/carbon/primitive/nymph/proc/merge
-	if(prob(15))
+	if(prob(flower_chance))
 		flower_colour = pick("#FF0000", "#FF7F00", "#FFFF00", "#00FF00", "#0000FF", "#4B0082", "#8F00FF")
 		update_icons()
 
@@ -45,19 +50,26 @@
 	return ..() + list(/decl/emote/monkey/chirp)
 
 /mob/living/carbon/primitive/nymph/death(gibbed)
+	if(stat != DEAD)
+		control_nymph(get_next_nymph())
+	forget_split_nymphs()
 	. = ..()
 	update_icons() // They might've already been lying down.
+	var/obj/structure/diona_gestalt/gestalt = loc
+	if(istype(gestalt))
+		gestalt.shed(src)
 
-/mob/living/carbon/primitive/nymph/Life()
+/mob/living/carbon/primitive/nymph/Destroy()
+	forget_split_nymphs()
+	return ..()
+
+/mob/living/carbon/primitive/nymph/finish_life()
 	. = ..()
 	update_glow()
 
 // Nymphs glow green when they've absorbed a lot of radiation.
 // This is too dim for them to feed on their own light.
 /mob/living/carbon/primitive/nymph/proc/update_glow()
-	if(isnull(loc))
-		return
-
 	if(on_fire) // Fire gives off its own light.
 		if(glow_strength)
 			glow_strength = 0
@@ -134,9 +146,7 @@
 	if(ishuman(M))
 		to_chat(M, SPAN_INFO("You feel your being twine with that of [src] as it merges with your biomass."))
 		to_chat(src, SPAN_INFO("You feel your being twine with that of [M] as you merge with its biomass."))
-		forceMove(M)
-		src.verbs += /mob/living/carbon/primitive/nymph/proc/split
-		src.verbs -= /mob/living/carbon/primitive/nymph/proc/merge
+		join_gestalt(M)
 	else
 		return
 
@@ -145,15 +155,19 @@
 	set name = "Split from gestalt"
 	set desc = "Split away from your gestalt as a lone nymph."
 
+	var/obj/structure/diona_gestalt/gestalt = loc
+	if(istype(gestalt))
+		to_chat(src, SPAN_INFO("You wriggle out of \the [gestalt]."))
+		gestalt.shed(src)
+		return
+
 	if(!iscarbon(src.loc))
 		src.verbs -= /mob/living/carbon/primitive/nymph/proc/split
 		return
 
 	to_chat(loc, SPAN_INFO("You feel a pang of loss as \the [src] splits away from your biomass."))
 	to_chat(src, SPAN_INFO("You wiggle out of the depths of [loc]'s biomass and plop to the ground."))
-	forceMove(GET_TURF(src))
-	src.verbs -= /mob/living/carbon/primitive/nymph/proc/split
-	src.verbs += /mob/living/carbon/primitive/nymph/proc/merge
+	leave_gestalt()
 
 /mob/living/carbon/primitive/nymph/verb/evolve()
 	set category = "Diona"
@@ -181,8 +195,7 @@
 		var/obj/item/holder/holder = loc
 		holder.release()
 
-	for_no_type_check(var/decl/language/L, languages)
-		adult.add_language(L.type)
+	adult.learn_languages(src, TRUE)
 	adult.regenerate_icons()
 
 	adult.name = "diona ([rand(100,999)])"
@@ -230,7 +243,6 @@
 		return
 
 	if(length(donors) == 5)
-		ready_evolve = 1
 		to_chat(src, SPAN_ALIUM("You feel ready to move on to your next stage of growth."))
 	else if(length(donors) == 3)
 		universal_understand = 1

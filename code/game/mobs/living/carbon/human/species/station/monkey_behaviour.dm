@@ -135,3 +135,8 @@
 		if((isnull(person.l_hand) || isnull(person.r_hand)) && person.Adjacent(H))
 			return person
 	return null
+
+// Our new species might not hold grudges.
+/decl/species/monkey/handle_species_loss(mob/living/carbon/human/H)
+	..()
+	H.remove_component(H.get_component(/datum/component/grudge_holder))

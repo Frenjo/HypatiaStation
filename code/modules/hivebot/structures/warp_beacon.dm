@@ -121,7 +121,7 @@
 	if(isnotnull(get_warp_problem(hivebot)))
 		return FALSE
 	var/turf/start = hivebot.loc
-	var/start_damage = hivebot.getBruteLoss() + hivebot.getFireLoss() // Its health isn't updated until its next Life().
+	var/start_damage = hivebot.getBruteLoss() + hivebot.getFireLoss()
 	var/end_time = world.time + warp_time
 	var/next_spark = 0
 	var/interrupted = FALSE

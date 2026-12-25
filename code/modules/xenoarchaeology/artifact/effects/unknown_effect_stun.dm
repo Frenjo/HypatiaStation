@@ -11,9 +11,9 @@
 		var/weakness = GetAnomalySusceptibility(C)
 		if(prob(weakness * 100))
 			to_chat(C, SPAN_WARNING("A powerful force overwhelms your consciousness."))
-			C.weakened += 45 * weakness
-			C.stuttering += 45 * weakness
-			C.stunned += rand(1,10) * weakness
+			C.AdjustWeakened(45 * weakness)
+			C.adjust_stuttering(45 * weakness)
+			C.AdjustStunned(rand(1,10) * weakness)
 
 /datum/artifact_effect/stun/DoEffectAura()
 	if(holder)
@@ -21,10 +21,10 @@
 			var/weakness = GetAnomalySusceptibility(C)
 			if(prob(10 * weakness))
 				to_chat(C, SPAN_WARNING("Your body goes numb for a moment."))
-				C.weakened += 2
-				C.stuttering += 2
+				C.AdjustWeakened(2)
+				C.adjust_stuttering(2)
 				if(prob(10))
-					C.stunned += 1
+					C.AdjustStunned(1)
 			else if(prob(10))
 				to_chat(C, SPAN_WARNING("You feel numb."))
 
@@ -34,7 +34,7 @@
 			var/weakness = GetAnomalySusceptibility(C)
 			if(prob(100 * weakness))
 				to_chat(C, SPAN_WARNING("A wave of energy overwhelms your senses!"))
-				C.weakened += 4 * weakness
-				C.stuttering += 4 * weakness
+				C.AdjustWeakened(4 * weakness)
+				C.adjust_stuttering(4 * weakness)
 				if(prob(10))
-					C.stunned += 1 * weakness
+					C.AdjustStunned(1 * weakness)

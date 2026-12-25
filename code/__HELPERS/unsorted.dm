@@ -318,13 +318,6 @@
 	else
 		return get_step(ref, base_dir)
 
-//Takes: Anything that could possibly have variables and a varname to check.
-//Returns: 1 if found, 0 if not.
-/proc/hasvar(datum/A, varname)
-	if(A.vars.Find(lowertext(varname)))
-		return TRUE
-	else return FALSE
-
 /proc/DuplicateObject(obj/original, perfectcopy = 0 , sameloc = 0)
 	if(isnull(original))
 		return null
@@ -484,9 +477,9 @@
 /proc/can_operate(mob/living/carbon/M)
 	return (locate(/obj/machinery/optable, M.loc) && M.resting) || \
 		(locate(/obj/structure/stool/bed/roller, M.loc) && \
-		(M.buckled || M.lying || M.weakened || M.stunned || M.paralysis || M.sleeping || M.stat)) && prob(75) || \
+		(M.buckled || M.lying || M.is_stopped() || M.is_sleeping() || M.stat)) && prob(75) || \
 		(locate(/obj/structure/table/, M.loc) && \
-		(M.lying || M.weakened || M.stunned || M.paralysis || M.sleeping || M.stat) && prob(66))
+		(M.lying || M.is_stopped() || M.is_sleeping() || M.stat) && prob(66))
 
 /proc/reverse_direction(dir)
 	switch(dir)

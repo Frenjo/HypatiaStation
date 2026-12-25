@@ -39,9 +39,9 @@
 		if((M.stat != DEAD) || (!M.client))
 			continue
 		//They need a brain!
-		if(ishuman("M"))
+		if(ishuman(M))
 			var/mob/living/carbon/human/H = M
-			if(H.species.has_organ["brain"] && !H.has_brain())
+			if(H.species.needs_organ_function(/decl/organ_function/thought) && !H.has_brain())
 				continue
 
 		if(M.ckey == find_key)

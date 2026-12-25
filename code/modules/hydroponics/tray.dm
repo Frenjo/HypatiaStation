@@ -495,7 +495,6 @@
 
 	if(istype(I, /obj/item/nutrient))
 		var/obj/item/nutrient/myNut = I
-		user.u_equip(I)
 		nutrilevel = 10
 		yieldmod = myNut.yieldmod
 		mutmod = myNut.mutmod
@@ -519,7 +518,7 @@
 		if(planted)
 			to_chat(user, SPAN_WARNING("\The [src] already has seeds in it!"))
 			return TRUE
-		user.u_equip(I)
+		user.drop_from_inventory(I, src)
 		to_chat(user, SPAN_INFO("You plant \the [I]."))
 		dead = 0
 		myseed = I
@@ -527,10 +526,6 @@
 		age = 1
 		health = myseed.endurance
 		lastcycle = world.time
-		I.forceMove(src)
-		if(isnotnull(user.client) && user.s_active != src)
-			user.client.screen -= I
-		I.dropped(user)
 		updateicon()
 		return TRUE
 
@@ -555,7 +550,6 @@
 
 	if(istype(I, /obj/item/weedspray))
 		var/obj/item/weedspray/myWKiller = I
-		user.u_equip(I)
 		toxic += myWKiller.toxicity
 		weedlevel -= myWKiller.strength
 		if(weedlevel < 0) // Make sure it won't go overoboard
@@ -570,7 +564,6 @@
 
 	if(istype(I, /obj/item/pestspray))
 		var/obj/item/pestspray/myPKiller = I
-		user.u_equip(I)
 		toxic += myPKiller.toxicity
 		pestlevel -= myPKiller.strength
 		if(pestlevel < 0) // Make sure it won't go overoboard

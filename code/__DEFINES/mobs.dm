@@ -12,6 +12,22 @@
 #define CANPUSH		BITFLAG(3)
 #define LEAPING		BITFLAG(4)
 
+// Stun(), Weaken(), Paralyse(), Sleeping() and similar all use steps, as they used to be counted down each time that Life() was called.
+#define STATUS_STEP	(2 SECONDS)
+// Converts a number of steps to how long they last. The first one was usually counted down early, which is why it's a second shorter.
+// This has to be longer than a step, otherwise anything that's applied by every Life() would keep wearing off for a moment.
+#define STATUS_STEPS(X)	((X) > 0 ? max((X) * STATUS_STEP - (1 SECOND), 2.5 SECONDS) : 0)
+
+// Being dizzy or jittery uses a strength instead of steps, which goes down by 3 every step.
+#define SHAKING_STRENGTH_DURATION	(STATUS_STEP / 3) // How long each point of strength lasts for.
+#define SHAKING_MIN_STRENGTH	100 // Nothing happens until it's stronger than this.
+#define SHAKING_MAX_STRENGTH	1000
+
+#define STAMINA_LOSS_MAX		120
+#define STAMINA_LOSS_COLLAPSE	100 // How much it takes to knock somebody over.
+#define STAMINA_LOSS_SLOWDOWN	40 // How much it takes to slow somebody down.
+#define STAMINA_RECOVERY_TIME	(10 SECONDS) // How long it takes to recover after the last hit.
+
 //Grab levels
 #define GRAB_PASSIVE	1
 #define GRAB_AGGRESSIVE	2
@@ -66,6 +82,11 @@
 
 #define INCAPACITATION_DEFAULT	(INCAPACITATION_RESTRAINED | INCAPACITATION_BUCKLED_FULLY)
 #define INCAPACITATION_ALL		(INCAPACITATION_RESTRAINED | INCAPACITATION_BUCKLED_PARTIALLY | INCAPACITATION_BUCKLED_FULLY)
+
+// Returned by mob/proc/buckled()
+#define UNBUCKLED			0
+#define PARTIALLY_BUCKLED	1
+#define FULLY_BUCKLED		2
 
 #define TK_MAXRANGE 15
 

@@ -211,6 +211,7 @@
 
 /mob/living/bot/farmbot/Life()
 	set background = BACKGROUND_ENABLED
+	. = ..()
 
 	if(!on)
 		return

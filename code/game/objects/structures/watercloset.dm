@@ -415,7 +415,7 @@
 		/*if (B.charges > 0 && B.status == 1)
 			flick("baton_active", src)
 			user.Stun(10)
-			user.stuttering = 10
+			user.set_stuttering(10)
 			user.Weaken(10)
 			if(isrobot(user))
 				var/mob/living/silicon/robot/R = user
@@ -430,7 +430,7 @@
 		if(B.bcell?.charge > 0 && B.status == 1)
 			flick("baton_active", src)
 			user.Stun(10)
-			user.stuttering = 10
+			user.set_stuttering(10)
 			user.Weaken(10)
 			if(isrobot(user))
 				var/mob/living/silicon/robot/R = user

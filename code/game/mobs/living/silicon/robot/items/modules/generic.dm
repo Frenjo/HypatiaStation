@@ -6,6 +6,7 @@
 /obj/item/robot_module/stun
 	name = "electrified arm"
 	icon_state = "elecarm"
+	hostile_use = TRUE
 
 /obj/item/robot_module/stun/attack(mob/living/M, mob/living/silicon/robot/user)
 	M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been attacked with \the [src] by \the [user] ([user.ckey])</font>"
@@ -16,8 +17,7 @@
 	user.cell.charge -= 30
 
 	M.Weaken(5)
-	if(M.stuttering < 5)
-		M.stuttering = 5
+	M.make_stutter(5)
 	M.Stun(5)
 
 	visible_message(

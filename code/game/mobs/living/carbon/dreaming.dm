@@ -7,7 +7,7 @@
 		for(var/i = rand(1, 4), i > 0, i--)
 			to_chat(src, SPAN_INFO("<i>... [pick(GLOBL.all_dreams)] ...</i>"))
 			sleep(rand(40, 70))
-			if(paralysis <= 0)
+			if(!is_paralysed())
 				dreaming = FALSE
 				return
 		dreaming = FALSE

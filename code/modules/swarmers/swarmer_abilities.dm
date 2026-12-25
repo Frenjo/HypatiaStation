@@ -91,12 +91,15 @@
 	set_light(3)
 	luminosity = TRUE
 
+/mob/living/simple/hostile/swarmer/restore_light()
+	set_light(luminosity ? 3 : 0)
+
 /mob/living/simple/hostile/swarmer/proc/repair_self()
 	if(!isturf(loc))
 		return
 	to_chat(src, SPAN_INFO("We attempt to repair damage to our body..."))
 	if(do_mob(src, src, 10 SECONDS))
-		adjustBruteLoss(-100)
+		repair_damage(100)
 		to_chat(src, SPAN_INFO("We successfully repair ourselves."))
 
 /mob/living/simple/hostile/swarmer/proc/replicate()

@@ -1,28 +1,22 @@
-/mob/living/silicon/robot/Life()
-	set background = BACKGROUND_ENABLED
-
+/mob/living/silicon/robot/begin_life()
 	. = ..()
-	blinded = null
+	if(.)
+		clamp_values()
 
-	//Status updates, death etc.
-	clamp_values()
-	handle_regular_status_updates()
-
+/mob/living/silicon/robot/finish_life()
+	. = ..()
 	if(isnotnull(client))
-		handle_regular_hud_updates()
 		update_items()
 		refresh_module_inventory()
 	if(stat != DEAD) //still using power
 		use_power()
 		process_killswitch()
 		process_locks()
-	update_canmove()
+	update_canmove() // Some of us can't move without power.
 
 /mob/living/silicon/robot/proc/clamp_values()
-//	SetStunned(min(stunned, 30))
-	SetParalysis(min(paralysis, 30))
-//	SetWeakened(min(weakened, 20))
-	sleeping = 0
+	if(get_status_effect_time(/datum/status_effect/incapacitating/paralysed) > 1 MINUTE)
+		set_status_effect(/datum/status_effect/incapacitating/paralysed, 1 MINUTE)
 	adjustBruteLoss(0)
 	adjustToxLoss(0)
 	adjustOxyLoss(0)
@@ -43,15 +37,11 @@
 			to_chat(src, SPAN_WARNING("You are now running on emergency backup power."))
 		has_power = FALSE
 
-/mob/living/silicon/robot/proc/handle_regular_status_updates()
+/mob/living/silicon/robot/handle_regular_status_updates()
 	if(isnotnull(camera) && !scrambledcodes)
 		camera.status = stat != DEAD && !wires.IsIndexCut(BORG_WIRE_CAMERA)
 
 	updatehealth()
-
-	if(sleeping)
-		Paralyse(3)
-		sleeping--
 
 	if(resting)
 		Weaken(5)
@@ -65,52 +55,27 @@
 			to_chat(src, SPAN_DANGER("SYSTEM ERROR: Critical damage sustained! All modules unresponsive!"))
 
 	if(stat != DEAD) //Alive.
-		if(paralysis || stunned || weakened || !has_power) //Stunned etc.
-			stat = 1
-			if(stunned > 0)
-				AdjustStunned(-1)
-			if(weakened > 0)
-				AdjustWeakened(-1)
-			if(paralysis > 0)
-				AdjustParalysis(-1)
+		if(is_stopped() || !has_power) //Stunned etc.
+			set_stat(UNCONSCIOUS)
+			if(is_paralysed())
 				blinded = 1
 			else
 				blinded = 0
 
 		else	//Not stunned.
-			stat = 0
+			set_stat(CONSCIOUS)
 
 	else //Dead.
 		blinded = 1
-		stat = 2
 
-	if(stuttering)
-		stuttering--
-
-	if(eye_blind)
-		eye_blind--
-		blinded = 1
-
-	if(ear_deaf > 0)
-		ear_deaf--
 	if(ear_damage < 25)
 		ear_damage -= 0.05
 		ear_damage = max(ear_damage, 0)
 
 	density = !( lying )
 
-	if(has_trait(/decl/trait/blind))
+	if(is_blinded())
 		blinded = 1
-	if(has_trait(/decl/trait/deaf))
-		ear_deaf = 1
-
-	if(eye_blurry > 0)
-		eye_blurry--
-		eye_blurry = max(0, eye_blurry)
-
-	if(druggy > 0)
-		druggy--
-		druggy = max(0, druggy)
 
 	//update the state of modules and components here
 	if(stat != 0)
@@ -121,9 +86,7 @@
 	else
 		radio.on = 1
 
-	if(is_component_functioning(ROBOT_SLOT_CAMERA))
-		blinded = 0
-	else
+	if(!is_component_functioning(ROBOT_SLOT_CAMERA))
 		blinded = 1
 
 	if(!is_component_functioning(ROBOT_SLOT_ACTUATOR))
@@ -131,7 +94,10 @@
 
 	return TRUE
 
-/mob/living/silicon/robot/proc/handle_regular_hud_updates()
+/mob/living/silicon/robot/handle_regular_hud_updates()
+	if(isnull(client))
+		return FALSE
+
 	if(stat == DEAD || (MUTATION_XRAY in mutations) || sight_mode & BORGXRAY)
 		sight |= SEE_TURFS
 		sight |= SEE_MOBS
@@ -183,26 +149,7 @@
 		if(isnotnull(mind))
 			mind.assign_special_role(/decl/special_role/traitor)
 
-	client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
-
-	if(stat != DEAD && !blinded)
-		if(has_trait(/decl/trait/nearsighted))
-			client.screen.Add(GLOBL.global_hud.vimpaired)
-
-		if(eye_blurry)
-			client.screen.Add(GLOBL.global_hud.blurry)
-
-		if(druggy)
-			client.screen.Add(GLOBL.global_hud.druggy)
-
-	if(stat != DEAD)
-		if(isnotnull(machine))
-			if(!machine.check_eye(src))
-				reset_view(null)
-		else
-			if(client && !client.adminobs)
-				reset_view(null)
-
+	update_vision_overlays()
 	return TRUE
 
 /mob/living/silicon/robot/proc/update_items()
@@ -243,7 +190,7 @@
 			weaponlock_time = 120
 
 /mob/living/silicon/robot/update_canmove()
-	if(paralysis || stunned || weakened || buckled || lockcharge)
+	if(is_stopped() || buckled || lockcharge)
 		canmove = FALSE
 	else if(frame_type::can_hover && !has_power) // Backup power isn't enough to keep us in the air, and we don't have any legs.
 		canmove = FALSE

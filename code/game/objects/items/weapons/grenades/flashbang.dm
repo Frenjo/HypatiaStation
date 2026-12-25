@@ -66,23 +66,23 @@
 				M.ear_damage += rand(1, 10)
 			else
 				M.ear_damage += rand(0, 5)
-				M.ear_deaf = max(M.ear_deaf,15)
+				M.deafen(15)
 
 	else if(get_dist(M, T) <= 5)
 		if(!ear_safety)
 			M.Stun(8)
 			M.ear_damage += rand(0, 3)
-			M.ear_deaf = max(M.ear_deaf,10)
+			M.deafen(10)
 
 	else if(!ear_safety)
 		M.Stun(4)
 		M.ear_damage += rand(0, 1)
-		M.ear_deaf = max(M.ear_deaf,5)
+		M.deafen(5)
 
 //This really should be in mob not every check
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		var/obj/item/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
+		var/obj/item/organ/internal/E = H.get_organ_by_function(/decl/organ_function/sight)
 		if(E?.is_bruised())
 			to_chat(M, SPAN_WARNING("Your eyes start to burn badly!"))
 			if(!banglet && !(istype(src , /obj/item/grenade/flashbang/clusterbang)))

@@ -3,31 +3,19 @@
 	var/dat = {"
 	<B><HR><FONT size=3>[name]</FONT></B>
 	<BR><HR>
-	<BR><B>Head:</B> <A href='byond://?src=\ref[src];item=head'>[(head ? head : "Nothing")]</A>
-	<BR><B>Mouth:</B> <A href='byond://?src=\ref[src];item=mouth'>[(r_hand ? r_hand : "Nothing")]</A>
-	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[(back ? back : "Nothing")]</A>
+	[get_inv_row("Head", SLOT_ID_HEAD)]
+	[get_inv_row("Mouth", SLOT_ID_R_HAND)]
+	[get_inv_row("Back", SLOT_ID_BACK)]
 	<BR><A href='byond://?src=\ref[user];refresh=1'>Refresh</A>
 	<BR>"}
 	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
 	onclose(user, "mob[name]")
 
-/mob/living/carbon/primitive/get_item_by_slot(slot)
-	return slot == SLOT_ID_HEAD ? head : ..()
-
 // Primitives don't have a face that would fit a mask or any hands, so they hold things in their mouth instead.
 // It uses the right hand's slot, which means that everything else can still treat it as their active hand.
-/mob/living/carbon/primitive/can_use_slot(slot)
-	switch(slot)
-		if(SLOT_ID_HEAD, SLOT_ID_BACK, SLOT_ID_R_HAND, SLOT_ID_IN_BACKPACK)
-			return TRUE
-	return FALSE
-
-/mob/living/carbon/primitive/u_equip(obj/item/W)
-	if(W == head)
-		head = null
-		update_inv_head(0)
-	else
-		..()
+/mob/living/carbon/primitive/get_inventory_slots()
+	var/static/list/slots = list(SLOT_ID_BACK, SLOT_ID_HEAD, SLOT_ID_R_HAND, SLOT_ID_IN_BACKPACK)
+	return slots
 
 /mob/living/carbon/primitive/swap_hand()
 	return
@@ -50,6 +38,14 @@
 // Returns TRUE if the item is small enough to be held in our mouth.
 /mob/living/carbon/primitive/proc/fits_in_mouth(obj/item/W)
 	return W.w_class <= WEIGHT_CLASS_SMALL
+
+/mob/living/carbon/primitive/can_fit_in_slot(obj/item/item, slot)
+	if(slot == SLOT_ID_R_HAND && !fits_in_mouth(item))
+		return FALSE
+	// We're too small to carry anybody else on our head.
+	if(slot == SLOT_ID_HEAD && istype(item, /obj/item/holder))
+		return FALSE
+	return ..()
 
 // Eats or drinks whatever just got put in our mouth, if that's possible.
 /mob/living/carbon/primitive/proc/swallow_held_item()
@@ -101,168 +97,7 @@
 		return TRUE
 	return ..()
 
-/obj/effect/equip_e/primitive/process()
-	if (item)
-		item.add_fingerprint(source)
-	if (!( item ))
-		switch(place)
-			if("head")
-				if (!( target.head ))
-					qdel(src)
-					return
-			if("mouth")
-				if (!( target.r_hand ))
-					qdel(src)
-					return
-			if("back")
-				if (!( target.back ))
-					qdel(src)
-					return
-			if("handcuff")
-				if (!( target.handcuffed ))
-					qdel(src)
-					return
-
-	if (item)
-		if(isrobot(source) && place != "handcuff")
-			var/list/L = list( "syringe", "pill", "drink", "dnainjector", "fuel")
-			if(!(L.Find(place)))
-				qdel(src)
-				return
-		target.visible_message(SPAN_DANGER("[source] is trying to put \a [item] on [target]!"))
-	else
-		var/message = null
-		switch(place)
-			if("head")
-				if(istype(target.head, /obj/item/clothing) && !target.head.can_remove)
-					message = SPAN_DANGER("[source] fails to take off \a [target.head] from [target]'s head!")
-				else
-					message = SPAN_DANGER("[source] is trying to take off \a [target.head] from [target]'s head!")
-			if("mouth")
-				message = SPAN_DANGER("[source] is trying to take \a [target.r_hand] out of [target]'s mouth!")
-			if("back")
-				message = SPAN_DANGER("[source] is trying to take off \a [target.back] from [target]'s back!")
-			if("handcuff")
-				message = SPAN_DANGER("[source] is trying to unhandcuff [target]!")
-			else
-		target.visible_message(message)
-	spawn(30)
-		done()
-
-/obj/effect/equip_e/primitive/done()
-	if(!source || !target)						return
-	if(source.loc != s_loc)						return
-	if(target.loc != t_loc)						return
-	if(LinkBlocked(s_loc,t_loc))				return
-	if(item && source.get_active_hand() != item)	return
-	if ((source.restrained() || source.stat))	return
-	switch(place)
-		if("head")
-			if (target.head)
-				if(istype(target.head, /obj/item/clothing) && !target.head.can_remove)
-					return
-				var/obj/item/W = target.head
-				target.u_equip(W)
-				if (target.client)
-					target.client.screen -= W
-				if (W)
-					W.forceMove(target.loc)
-					W.dropped(target)
-					W.reset_plane_and_layer()
-				W.add_fingerprint(source)
-			else
-				if(item?.mob_can_equip(target, SLOT_ID_HEAD, TRUE))
-					source.drop_item()
-					loc = target
-					target.equip_to_slot(item, SLOT_ID_HEAD)
-		if("mouth")
-			if (target.r_hand)
-				var/obj/item/W = target.r_hand
-				target.u_equip(W)
-				if (target.client)
-					target.client.screen -= W
-				if (W)
-					W.forceMove(target.loc)
-					W.reset_plane_and_layer()
-					W.dropped(target)
-				W.add_fingerprint(source)
-			else
-				if(item?.mob_can_equip(target, SLOT_ID_R_HAND, TRUE))
-					source.drop_item()
-					loc = target
-					target.equip_to_slot(item, SLOT_ID_R_HAND)
-				else if(isnotnull(item))
-					to_chat(source, SPAN_WARNING("\The [item] won't fit in [target]'s mouth!"))
-		if("back")
-			if (target.back)
-				var/obj/item/W = target.back
-				target.u_equip(W)
-				if (target.client)
-					target.client.screen -= W
-				if (W)
-					W.forceMove(target.loc)
-					W.dropped(target)
-					W.reset_plane_and_layer()
-				W.add_fingerprint(source)
-			else
-				if(isitem(item) && (item.slot_flags & SLOT_BACK))
-					source.drop_item()
-					loc = target
-					item.layer_to_hud()
-					target.back = item
-					item.forceMove(target)
-		if("handcuff")
-			if (target.handcuffed)
-				var/obj/item/W = target.handcuffed
-				target.u_equip(W)
-				if (target.client)
-					target.client.screen -= W
-				if (W)
-					W.forceMove(target.loc)
-					W.dropped(target)
-					W.reset_plane_and_layer()
-				W.add_fingerprint(source)
-			else
-				if(istype(item, /obj/item/handcuffs) && target.can_use_slot(SLOT_ID_HANDCUFFED))
-					source.drop_item()
-					target.handcuffed = item
-					item.forceMove(target)
-		else
-	source.regenerate_icons()
-	target.regenerate_icons()
-	qdel(src)
-	return
-
-
-
-//This is an UNSAFE proc. Use mob_can_equip() before calling this one! Or rather use equip_to_slot_if_possible() or advanced_equip_to_slot_if_possible()
-//set redraw_mob to 0 if you don't wish the hud to be updated - if you're doing it manually in your own proc.
 /mob/living/carbon/primitive/equip_to_slot(obj/item/W, slot, redraw_mob = 1)
-	if(!slot) return
-	if(!istype(W)) return
-
-	if(W == get_active_hand())
-		u_equip(W)
-
-	switch(slot)
-		if(SLOT_ID_BACK)
-			src.back = W
-			W.equipped(src, slot)
-			update_inv_back(redraw_mob)
-		if(SLOT_ID_HEAD)
-			src.head = W
-			W.equipped(src, slot)
-			update_inv_head(redraw_mob)
-		if(SLOT_ID_R_HAND)
-			src.r_hand = W
-			W.equipped(src, slot)
-			update_inv_r_hand(redraw_mob)
-			swallow_held_item()
-		if(SLOT_ID_IN_BACKPACK)
-			W.forceMove(back)
-			W.layer_to_hud()
-		else
-			to_chat(usr, SPAN_WARNING("You are trying to equip this item to an unsupported inventory slot. How the heck did you manage that? Stop it..."))
-			return
-
-	return
+	. = ..()
+	if(. && slot == SLOT_ID_R_HAND)
+		swallow_held_item()

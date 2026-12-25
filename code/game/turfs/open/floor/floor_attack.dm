@@ -2,25 +2,7 @@
 	return attack_hand(user)
 
 /turf/open/floor/attack_hand(mob/user)
-	if(!user.canmove || user.restrained() || !user.pulling)
-		return
-	if(user.pulling.anchored || !isturf(user.pulling.loc))
-		return
-	if((user.pulling.loc != user.loc && get_dist(user, user.pulling) > 1))
-		return
-	if(ismob(user.pulling))
-		var/mob/M = user.pulling
-
-//		if(M==user)					//temporary hack to stop runtimes. ~Carn
-//			user.stop_pulling()		//but...fixed the root of the problem
-//			return					//shoudn't be needed now, unless somebody fucks with pulling again.
-
-		var/mob/t = M.pulling
-		M.stop_pulling()
-		step(user.pulling, get_dir(user.pulling.loc, src))
-		M.start_pulling(t)
-	else
-		step(user.pulling, get_dir(user.pulling.loc, src))
+	user.drag_pulled_towards(src)
 
 /turf/open/floor/attack_tool(obj/item/tool, mob/user)
 	if(iscrowbar(tool))

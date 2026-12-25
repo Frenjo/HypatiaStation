@@ -982,8 +982,7 @@
 		to_chat(user, "Cannot refine into a reagent.")
 		return TRUE
 
-	user.before_take_item(I)
-	I.forceMove(src)
+	user.drop_from_inventory(I, src)
 	holdingitems += I
 	updateUsrDialog()
 	return TRUE

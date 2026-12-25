@@ -2,7 +2,9 @@
 /datum/reagent/disease
 	var/disease_path = null
 
-/datum/reagent/disease/reaction_mob(mob/M, method = TOUCH, volume)
+/datum/reagent/disease/reaction_mob(mob/living/M, method = TOUCH, volume)
+	if(!isliving(M))
+		return
 	if((prob(10) && method == TOUCH) || method == INGEST)
 		M.contract_disease(new disease_path(FALSE), 1)
 

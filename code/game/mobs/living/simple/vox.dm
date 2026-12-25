@@ -104,7 +104,7 @@
 		armour = I
 		speed = 1
 		maxHealth += 200
-		health += 200
+		updatehealth()
 		I.forceMove(src)
 		visible_message(SPAN_INFO("[src] is quickly outfitted in [I] by [user]."), SPAN_INFO("You quickly outfit [src] in [I]."))
 		regenerate_icons()

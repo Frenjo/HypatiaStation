@@ -34,24 +34,16 @@
 		if(!target)
 			continue
 		//damage
-		if(amt_dam_brute > 0)
-			if(amt_dam_fire >= 0)
-				target.take_overall_damage(amt_dam_brute, amt_dam_fire)
-			else if(amt_dam_fire < 0)
-				target.take_overall_damage(amt_dam_brute, 0)
-				target.heal_overall_damage(0, amt_dam_fire)
-		else if(amt_dam_brute < 0)
-			if(amt_dam_fire > 0)
-				target.take_overall_damage(0, amt_dam_fire)
-				target.heal_overall_damage(amt_dam_brute, 0)
-			else if(amt_dam_fire <= 0)
-				target.heal_overall_damage(amt_dam_brute, amt_dam_fire)
+		if(amt_dam_brute > 0 || amt_dam_fire > 0)
+			target.take_overall_damage(max(amt_dam_brute, 0), max(amt_dam_fire, 0))
+		if(amt_dam_brute < 0 || amt_dam_fire < 0)
+			target.heal_overall_damage(max(-amt_dam_brute, 0), max(-amt_dam_fire, 0))
 		target.adjustToxLoss(amt_dam_tox)
-		target.oxyloss += amt_dam_oxy
+		target.adjustOxyLoss(amt_dam_oxy)
 		//disabling
 		target.Weaken(amt_weakened)
 		target.Paralyse(amt_paralysis)
 		target.Stun(amt_stunned)
 
-		target.eye_blind += amt_eye_blind
-		target.eye_blurry += amt_eye_blurry
+		target.adjust_blindness(amt_eye_blind)
+		target.adjust_blurriness(amt_eye_blurry)

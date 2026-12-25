@@ -5,7 +5,11 @@ Contains helper procs for airflow, handled in /connection_group.
 /mob
 	COOLDOWN_DECLARE(tmp/airflow_stun_cooldown)
 
+// Knocks us over if the air is moving fast enough.
 /mob/proc/airflow_stun()
+	return
+
+/mob/living/airflow_stun()
 	if(stat == DEAD)
 		return FALSE
 	if(!COOLDOWN_FINISHED(src, airflow_stun_cooldown))
@@ -13,9 +17,9 @@ Contains helper procs for airflow, handled in /connection_group.
 	if(!(status_flags & CANSTUN) && !(status_flags & CANWEAKEN))
 		to_chat(src, SPAN_INFO("You stay upright as the air rushes past you."))
 		return FALSE
-	if(weakened <= 0)
+	if(!is_weakened())
 		to_chat(src, SPAN_WARNING("The sudden rush of air knocks you over!"))
-	weakened = max(weakened, 5)
+	Weaken(5)
 	COOLDOWN_START(src, airflow_stun_cooldown, global.vsc.airflow_stun_cooldown)
 
 /mob/living/silicon/airflow_stun()
@@ -34,7 +38,7 @@ Contains helper procs for airflow, handled in /connection_group.
 	if(!(status_flags & CANSTUN) && !(status_flags & CANWEAKEN))
 		to_chat(src, SPAN_INFO("You stay upright as the air rushes past you."))
 		return FALSE
-	if(weakened <= 0)
+	if(!is_weakened())
 		to_chat(src, SPAN_WARNING("The sudden rush of air knocks you over!"))
 	apply_effect(rand(1, 5), WEAKEN)
 	COOLDOWN_START(src, airflow_stun_cooldown, global.vsc.airflow_stun_cooldown)
@@ -218,7 +222,7 @@ Contains helper procs for airflow, handled in /connection_group.
 	for(var/mob/M in hearers(src))
 		M.show_message(SPAN_DANGER("\The [src] slams into \a [A]!"), 1, SPAN_WARNING("You hear a loud slam!"), 2)
 	playsound(src, "smash.ogg", 25, 1, -1)
-	weakened = max(weakened, (astype(A, /obj/item)?.w_class || rand(1, 5))) //Heheheh
+	Weaken(astype(A, /obj/item)?.w_class || rand(1, 5)) //Heheheh
 	. = ..()
 
 /obj/airflow_hit(atom/A)
@@ -250,10 +254,10 @@ Contains helper procs for airflow, handled in /connection_group.
 	apply_damage(b_loss / 3, BRUTE, "groin", blocked, used_weapon = "Airflow")
 
 	if(airflow_speed > 10)
-		paralysis += round(airflow_speed * global.vsc.airflow_stun)
-		stunned = max(stunned, paralysis + 3)
+		AdjustParalysis(round(airflow_speed * global.vsc.airflow_stun))
+		apply_status_effect(/datum/status_effect/incapacitating/stunned, get_status_effect_time(/datum/status_effect/incapacitating/paralysed) + 6 SECONDS)
 	else
-		stunned += round(airflow_speed * global.vsc.airflow_stun / 2)
+		AdjustStunned(round(airflow_speed * global.vsc.airflow_stun / 2))
 	. = ..()
 
 /zone/proc/movables()

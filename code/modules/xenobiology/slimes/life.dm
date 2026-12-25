@@ -12,12 +12,6 @@
 
 		handle_targets()
 
-	//Apparently, the person who wrote this code designed it so that
-	//blinded get reset each cycle and then get activated later in the
-	//code. Very ugly. I dont care. Moving this stuff here so its easy
-	//to find it.
-	blinded = null
-
 	// Basically just deletes any screen objects :<
 	regular_hud_updates()
 
@@ -185,6 +179,9 @@
 	AIproc = 0
 	//to_world("AI proc ended.")
 
+/mob/living/simple/slime/handle_burning(burn_temperature)
+	return // Only the cold hurts us.
+
 /mob/living/simple/slime/proc/adjust_body_temperature(current, loc_temp, boost)
 	var/temperature = current
 	var/difference = abs(current-loc_temp)	//get difference
@@ -202,7 +199,7 @@
 	temp_change = (temperature - current)
 	return temp_change
 
-/mob/living/simple/slime/proc/handle_chemicals_in_body()
+/mob/living/simple/slime/handle_chemicals_in_body()
 	if(reagents)
 		reagents.metabolize(src)
 
@@ -211,10 +208,10 @@
 	return //TODO: DEFERRED
 
 
-/mob/living/simple/slime/proc/handle_regular_status_updates()
+/mob/living/simple/slime/handle_regular_status_updates()
 	updatehealth()
 
-	if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) && stat != DEAD)
+	if(health < get_death_health() && stat != DEAD)
 		death()
 		return
 
@@ -226,7 +223,7 @@
 			src.adjustOxyLoss(10)
 
 		if(src.stat != DEAD)
-			src.stat = UNCONSCIOUS
+			set_stat(UNCONSCIOUS)
 
 	if(prob(30))
 		adjustOxyLoss(-1)
@@ -239,28 +236,16 @@
 		src.lying = 1
 		src.blinded = 1
 	else
-		if(src.stunned > 0)
-			AdjustStunned(-1)
-			src.stat = 0
-		if(src.weakened > 0)
-			AdjustWeakened(-1)
+		if(is_stunned())
+			set_stat(CONSCIOUS)
+		if(is_weakened())
 			src.lying = 0
-			src.stat = 0
-		if(src.paralysis > 0)
-			AdjustParalysis(-1)
+			set_stat(CONSCIOUS)
+		if(is_paralysed())
 			src.blinded = 0
 			src.lying = 0
-			src.stat = 0
+			set_stat(CONSCIOUS)
 
-	if(src.stuttering)
-		src.stuttering = 0
-
-	if(src.eye_blind)
-		src.eye_blind = 0
-		src.blinded = 1
-
-	if(src.ear_deaf > 0)
-		src.ear_deaf = 0
 	if(src.ear_damage < 25)
 		src.ear_damage = 0
 
@@ -268,14 +253,6 @@
 
 	if(has_trait(/decl/trait/blind))
 		src.blinded = 1
-	if(has_trait(/decl/trait/deaf))
-		src.ear_deaf = 1
-
-	if(src.eye_blurry > 0)
-		src.eye_blurry = 0
-
-	if(src.druggy > 0)
-		src.druggy = 0
 
 	return TRUE
 

@@ -61,19 +61,14 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 
 		// Damaged heart virtually reduces the blood volume, as the blood isn't
 		// being pumped properly anymore.
-		var/obj/item/organ/internal/heart/heart = internal_organs_by_name["heart"]
+		var/obj/item/organ/internal/heart = get_organ_by_function(/decl/organ_function/circulation)
 
-		if(lacks_organ("heart")) // None of it's going anywhere, which kills within a minute.
+		if(lacks_organ_function(/decl/organ_function/circulation)) // None of it's going anywhere, which kills within a minute.
 			blood_volume = min(blood_volume, BLOOD_VOLUME_SURVIVE)
 			if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_NO_BREATHE) && oxyloss >= 130) // They can't feel this, but don't last any longer than anybody else.
 				death()
 		else if(isnotnull(heart))
-			if(heart.damage > 1 && heart.damage < heart.min_bruised_damage)
-				blood_volume *= 0.8
-			else if(heart.damage >= heart.min_bruised_damage && heart.damage < heart.min_broken_damage)
-				blood_volume *= 0.6
-			else if(heart.damage >= heart.min_broken_damage && heart.damage < INFINITY)
-				blood_volume *= 0.3
+			blood_volume *= heart.get_blood_flow()
 
 		//Effects of bloodloss
 		switch(blood_volume)
@@ -91,22 +86,22 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 					var/word = pick("dizzy", "woosey", "faint")
 					to_chat(src, SPAN_WARNING("You feel [word]."))
 				if(oxyloss < 20)
-					oxyloss += 3
+					adjustOxyLoss(3)
 			if(BLOOD_VOLUME_BAD to BLOOD_VOLUME_OKAY)
 				if(!pale)
 					pale = 1
 					update_body()
-				eye_blurry += 6
+				adjust_blurriness(6)
 				if(oxyloss < 50)
-					oxyloss += 10
-				oxyloss += 1
+					adjustOxyLoss(10)
+				adjustOxyLoss(1)
 				if(prob(15))
 					Paralyse(rand(1, 3))
 					var/word = pick("dizzy", "woosey", "faint")
 					to_chat(src, SPAN_WARNING("You feel [word]."))
 			if(BLOOD_VOLUME_SURVIVE to BLOOD_VOLUME_BAD)
-				oxyloss += 5
-				toxloss += 3
+				adjustOxyLoss(5)
+				adjustToxLoss(3)
 				if(prob(15))
 					var/word = pick("dizzy", "woosey", "faint")
 					to_chat(src, SPAN_WARNING("You feel [word]."))
@@ -114,7 +109,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 				// There currently is a strange bug here. If the mob is not below -100 health
 				// when death() is called, apparently they will be just fine, and this way it'll
 				// spam deathgasp. Adjusting toxloss ensures the mob will stay dead.
-				toxloss += 300 // just to be safe!
+				setToxLoss(getToxLoss() + 300) // just to be safe!
 				death()
 
 		// Without enough blood you slowly go hungry.

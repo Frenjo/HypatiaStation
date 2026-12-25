@@ -230,7 +230,7 @@
 		..()
 
 /obj/structure/stool/bed/chair/janicart/relaymove(mob/user, direction)
-	if(user.stat || user.stunned || user.weakened || user.paralysis)
+	if(user.stat || user.is_stopped())
 		unbuckle()
 	if(istype(user.l_hand, /obj/item/key) || istype(user.r_hand, /obj/item/key))
 		step(src, direction)
@@ -244,8 +244,8 @@
 	if(buckled_mob?.buckled == src)
 		buckled_mob.forceMove(loc)
 
-/obj/structure/stool/bed/chair/janicart/buckle_mob(mob/M, mob/user)
-	if(M != user || !ismob(M) || !in_range(src, user) || user.restrained() || user.lying || user.stat || M.buckled || issilicon(user))
+/obj/structure/stool/bed/chair/janicart/buckle_mob(mob/living/M, mob/user)
+	if(M != user || !isliving(M) || !in_range(src, user) || user.is_helpless() || M.buckled || issilicon(user))
 		return
 
 	unbuckle()

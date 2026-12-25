@@ -177,8 +177,3 @@
 			qdel(src)
 		else if(strength <= 5)
 			icon_state = "bees[strength]"
-
-	//debugging
-	/*icon_state = "[strength]"
-	if(strength > 5)
-		icon_state = "unknown"*/

@@ -74,7 +74,10 @@
 	throwforce = 0
 	origin_tech = alist(/decl/tech/materials = 1)
 
-	var/breakouttime = 300	//Deciseconds = 30s = 0.5 minute
+	var/breakout_time = 30 SECONDS
+
+/obj/item/legcuffs/get_breakout_time()
+	return breakout_time
 
 /obj/item/legcuffs/beartrap
 	name = "bear trap"
@@ -115,7 +118,7 @@
 		if(issimple(AM) && !istype(AM, /mob/living/simple/parrot) && !istype(AM, /mob/living/simple/construct) && !istype(AM, /mob/living/simple/shade) && !istype(AM, /mob/living/simple/hostile/viscerator))
 			armed = 0
 			var/mob/living/simple/SA = AM
-			SA.health -= 20
+			SA.adjustBruteLoss(20)
 	..()
 
 
@@ -157,6 +160,7 @@
 	item_state = "shard-glass"
 	matter_amounts = alist(/decl/material/glass = 1 MATERIAL_SHEET)
 	attack_verb = list("stabbed", "slashed", "sliced", "cut")
+	hostile_use = TRUE
 
 	var/glass_type = /obj/item/stack/sheet/glass // What this turns into when it's welded.
 
@@ -335,6 +339,7 @@
 	throw_speed = 7
 	throw_range = 15
 	attack_verb = list("banned")
+	hostile_use = TRUE
 
 /obj/item/banhammer/suicide_act(mob/user)
 	user.visible_message(SPAN_DANGER("[user] is hitting \himself with \the [src]! It looks like \he's trying to ban \himself from life."))
@@ -406,6 +411,7 @@
 	sharp = 1
 	edge = 1
 	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
+	hostile_use = TRUE
 
 /obj/item/sord/suicide_act(mob/user)
 	user.visible_message(SPAN_DANGER("[user] is impaling \himself with \the [src]! It looks like \he's trying to commit suicide."))
@@ -428,6 +434,7 @@
 	sharp = 1
 	edge = 1
 	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
+	hostile_use = TRUE
 
 /obj/item/claymore/IsShield()
 	return TRUE
@@ -452,6 +459,7 @@
 	sharp = 1
 	edge = 1
 	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
+	hostile_use = TRUE
 
 /obj/item/katana/suicide_act(mob/user)
 	user.visible_message(SPAN_DANGER("[user] is slitting \his stomach open with \the [src]! It looks like \he's trying to commit seppuku."))

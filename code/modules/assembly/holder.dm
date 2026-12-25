@@ -38,8 +38,8 @@
 	if(D.secured || D2.secured)
 		return FALSE
 	if(user)
-		user.remove_from_mob(D)
-		user.remove_from_mob(D2)
+		user.drop_from_inventory(D, src)
+		user.drop_from_inventory(D2, src)
 	D.holder = src
 	D2.holder = src
 	D.forceMove(src)

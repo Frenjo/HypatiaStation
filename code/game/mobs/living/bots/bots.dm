@@ -51,6 +51,9 @@
 	on = FALSE
 	set_light(0)
 
+/mob/living/bot/restore_light()
+	set_light(on ? initial(light_range) : 0)
+
 /mob/living/bot/proc/explode()
 	SHOULD_CALL_PARENT(TRUE)
 	qdel(src)
@@ -139,7 +142,7 @@
 			message = SPAN_INFO("You repair [src]!"),
 			others_message = SPAN_WARNING("[user] repairs [src]!")
 		))
-			health = min(maxHealth, health + 10)
+			repair_damage(10)
 		return TRUE
 
 	return ..()

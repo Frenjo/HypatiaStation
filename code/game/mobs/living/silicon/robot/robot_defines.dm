@@ -56,10 +56,8 @@
 	var/has_power = 1
 	var/ident = 0
 	//var/list/laws = list()
-	var/lower_mod = 0
 	var/datum/effect/system/ion_trail_follow/ion_trail = null
 	var/datum/effect/system/spark_spread/spark_system //So they can initialize sparks whenever/N
-	var/jeton = 0
 	var/killswitch = 0
 	var/killswitch_time = 60
 	var/weapon_lock = FALSE

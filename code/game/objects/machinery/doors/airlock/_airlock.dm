@@ -107,10 +107,10 @@
 					return
 			else /*if(justzap)*/
 				return
-		else if(user.hallucination > 50 && prob(10) && operating == 0)
+		else if(user.get_status_effect_time(/datum/status_effect/hallucinating) > 50 SECONDS && prob(10) && operating == 0)
 			to_chat(user, SPAN_DANGER("You feel a powerful shock course through your body!"))
-			user.halloss += 10
-			user.stunned += 10
+			user.take_stamina_damage(10)
+			user.AdjustStunned(10)
 			return
 		// If the door's bolted, then flash as if we're denied. -Frenjo
 		if(locked)

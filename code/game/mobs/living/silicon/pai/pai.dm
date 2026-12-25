@@ -11,12 +11,7 @@
 
 	var/ram = 100	// Used as currency to purchase different abilities
 	var/list/software = list()
-	var/userDNA		// The DNA string of our assigned user
 	var/obj/item/paicard/card	// The card we inhabit
-
-	var/speakStatement = "states"
-	var/speakExclamation = "declares"
-	var/speakQuery = "queries"
 
 	var/obj/item/pai_cable/cable		// The cable we produce and use when door or camera jacking
 
@@ -107,6 +102,19 @@
 		updatehealth()
 		return TRUE
 	return FALSE
+
+// Our card takes the worst of it, so this is half of what other silicons take.
+/mob/living/silicon/pai/ex_act(severity)
+	if(!blinded)
+		flash_screen()
+
+	switch(severity)
+		if(EX_ACT_HEAVY)
+			adjustBruteLoss(30)
+			adjustFireLoss(30)
+		if(EX_ACT_LIGHT)
+			adjustBruteLoss(15)
+	updatehealth()
 
 /mob/living/silicon/pai/emp_act(severity)
 	// Silence for 2 minutes

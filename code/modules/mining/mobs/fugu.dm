@@ -25,10 +25,18 @@
 	icon_aggro = "fugu_big"
 	throw_message = "is avoided by the"
 
+	loot = list(/obj/item/fugu_gland)
+
 	var/wumbo = FALSE
 	COOLDOWN_DECLARE(inflate_cooldown)
 
-/mob/living/simple/hostile/asteroid/fugu/adjustBruteLoss(damage)
+// Nothing hurts us while we're inflated.
+/mob/living/simple/hostile/asteroid/fugu/get_changed_damage(current_damage, change)
+	if(wumbo && change > 0)
+		return current_damage
+	return ..()
+
+/mob/living/simple/hostile/asteroid/fugu/react_to_damage()
 	if(wumbo)
 		return
 	. = ..()
@@ -37,10 +45,9 @@
 	. = ..()
 	inflate()
 
-/mob/living/simple/hostile/asteroid/fugu/Die()
+/mob/living/simple/hostile/asteroid/fugu/death(gibbed)
 	deflate()
-	new /obj/item/fugu_gland(loc) // Drops a fugu gland on death.
-	. = ..()
+	return ..()
 
 /mob/living/simple/hostile/asteroid/fugu/verb/inflate()
 	set category = "Fugu"
@@ -117,7 +124,9 @@
 	simple_target.update_transform(RESIZE_DOUBLE_SIZE)
 
 	simple_target.maxHealth *= 1.5
-	simple_target.health = min(simple_target.maxHealth, simple_target.health * 1.5)
+	simple_target.bruteloss *= 1.5 // Whatever's already hurt gets bigger too.
+	simple_target.fireloss *= 1.5
+	simple_target.updatehealth()
 
 	simple_target.melee_damage_lower = max((simple_target.melee_damage_lower * 2), 10)
 	simple_target.melee_damage_upper = max((simple_target.melee_damage_lower * 2), 10)

@@ -51,7 +51,7 @@
 						affected.implants.Add(imp)
 						imp.part = affected
 
-						BITSET(H.hud_updateflag, WANTED_HUD)
+						BITSET(H.hud_updateflag, IMPTRACK_HUD) // This updates the icons for every kind of implant.
 
 				imp = null
 				update()

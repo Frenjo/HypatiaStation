@@ -26,6 +26,9 @@
 	var/is_listed = (wearer.type in species_restricted)
 	return ("exclude" in species_restricted) ? !is_listed : is_listed
 
+/obj/item/clothing/is_stuck_on()
+	return !can_remove
+
 /obj/item/clothing/mob_can_equip(mob/M, slot, disable_warning = FALSE)
 	if(ishuman(M) && slot != SLOT_ID_L_POCKET && slot != SLOT_ID_R_POCKET)
 		var/mob/living/carbon/human/H = M

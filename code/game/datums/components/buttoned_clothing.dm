@@ -42,7 +42,7 @@
 	set name = "Toggle Buttons"
 	set src in usr
 
-	if(!usr.canmove || usr.stat || usr.restrained())
+	if(!usr.is_free_to_act())
 		return
 	var/datum/component/buttoned_clothing/buttons = get_component(/datum/component/buttoned_clothing)
 	buttons?.toggle(usr)

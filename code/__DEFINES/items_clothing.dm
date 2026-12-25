@@ -7,34 +7,35 @@
 
 /*
  * Slot ID defines
+ *
+ * These are the typepaths of each slot, see code/game/decls/inventory_slot.dm.
  */
 // Common
-#define SLOT_ID_L_HAND		1
-#define SLOT_ID_R_HAND		2
-#define SLOT_ID_BACK		3
-#define SLOT_ID_WEAR_MASK	4
+#define SLOT_ID_L_HAND		/decl/inventory_slot/hand/left
+#define SLOT_ID_R_HAND		/decl/inventory_slot/hand/right
+#define SLOT_ID_BACK		/decl/inventory_slot/back
+#define SLOT_ID_WEAR_MASK	/decl/inventory_slot/mask
 // Head
-#define SLOT_ID_HEAD	5
-#define SLOT_ID_GLASSES 6
-#define SLOT_ID_L_EAR	7
-#define SLOT_ID_R_EAR	8
+#define SLOT_ID_HEAD	/decl/inventory_slot/head
+#define SLOT_ID_GLASSES /decl/inventory_slot/glasses
+#define SLOT_ID_L_EAR	/decl/inventory_slot/ear/left
+#define SLOT_ID_R_EAR	/decl/inventory_slot/ear/right
 // Uniform
-#define SLOT_ID_WEAR_UNIFORM	9
-#define SLOT_ID_ID_STORE		10
-#define SLOT_ID_L_POCKET		11
-#define SLOT_ID_R_POCKET		12
+#define SLOT_ID_WEAR_UNIFORM	/decl/inventory_slot/uniform
+#define SLOT_ID_ID_STORE		/decl/inventory_slot/id
+#define SLOT_ID_L_POCKET		/decl/inventory_slot/pocket/left
+#define SLOT_ID_R_POCKET		/decl/inventory_slot/pocket/right
 // Suit
-#define SLOT_ID_WEAR_SUIT	13
-#define SLOT_ID_SUIT_STORE	14
+#define SLOT_ID_WEAR_SUIT	/decl/inventory_slot/suit
+#define SLOT_ID_SUIT_STORE	/decl/inventory_slot/suit_storage
 // Other
-#define SLOT_ID_GLOVES		15
-#define SLOT_ID_BELT		16
-#define SLOT_ID_SHOES		17
+#define SLOT_ID_GLOVES		/decl/inventory_slot/gloves
+#define SLOT_ID_BELT		/decl/inventory_slot/belt
+#define SLOT_ID_SHOES		/decl/inventory_slot/shoes
 // Special
-#define SLOT_ID_IN_BACKPACK	18
-#define SLOT_ID_HANDCUFFED	19
-#define SLOT_ID_LEGS		20
-#define SLOT_ID_LEGCUFFED	21
+#define SLOT_ID_IN_BACKPACK	/decl/inventory_slot/in_backpack
+#define SLOT_ID_HANDCUFFED	/decl/inventory_slot/handcuffs
+#define SLOT_ID_LEGCUFFED	/decl/inventory_slot/legcuffs
 
 //Cant seem to find a mob bitflags area other than the powers one
 
@@ -114,6 +115,9 @@
 #define PRESSURE_HEAD_REDUCTION_COEFFICIENT 0.4 //This is how much (percentual) a helmet/hat with the flag STOPSPRESSUREDMAGE reduces pressure.
 
 // Whether something fires pulses or beams.
+#define TASER_WIRE_LENGTH	6 // How far away somebody has to get for taser electrodes to come loose.
+#define TASER_POWER_USE		0.25 // How much of a shot's power is used for every second that somebody is being tased.
+
 #define GUN_MODE_PULSE	"pulse"
 #define GUN_MODE_BEAM	"beam"
 

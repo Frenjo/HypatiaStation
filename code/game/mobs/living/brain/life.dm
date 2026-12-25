@@ -1,24 +1,3 @@
-/mob/living/brain/Life()
-	set background = BACKGROUND_ENABLED
-
-	. = ..()
-	if(stat != DEAD)
-		//Chemicals in the body
-		handle_chemicals_in_body()
-
-	//Apparently, the person who wrote this code designed it so that
-	//blinded get reset each cycle and then get activated later in the
-	//code. Very ugly. I dont care. Moving this stuff here so its easy
-	//to find it.
-	blinded = null
-
-	//Status updates, death etc.
-	handle_regular_status_updates()
-	update_canmove()
-
-	if(isnotnull(client))
-		handle_regular_hud_updates()
-
 /mob/living/brain/handle_mutations_and_radiation()
 	if(radiation)
 		if(radiation > 100)
@@ -52,9 +31,6 @@
 				updatehealth()
 
 /mob/living/brain/handle_environment(datum/gas_mixture/environment)
-	if(!environment)
-		return
-
 	var/environment_heat_capacity = environment.heat_capacity()
 	if(isspace(GET_TURF(src)))
 		var/turf/heat_turf = GET_TURF(src)
@@ -87,31 +63,22 @@
 		//adjustFireLoss(2.5*discomfort)
 		adjustFireLoss(5.0 * discomfort)
 
-/mob/living/brain/proc/handle_chemicals_in_body()
+/mob/living/brain/handle_chemicals_in_body()
 	reagents?.metabolize(src)
-
-	confused = max(0, confused - 1)
-	// decrement dizziness counter, clamped to 0
-	if(resting)
-		dizziness = max(0, dizziness - 5)
-	else
-		dizziness = max(0, dizziness - 1)
 
 	updatehealth()
 
 	return //TODO: DEFERRED
 
-/mob/living/brain/proc/handle_regular_status_updates()	//TODO: comment out the unused bits >_>
+/mob/living/brain/handle_regular_status_updates()	//TODO: comment out the unused bits >_>
 	updatehealth()
 
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
-		silent = 0
 	else				//ALIVE. LIGHTS ARE ON
 		if(isnull(container) && (health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || ((world.time - timeofhostdeath) > CONFIG_GET(/decl/configuration_entry/revival_brain_life))))
 			death()
 			blinded = 1
-			silent = 0
 			return TRUE
 
 		//Handling EMP effect in the Life(), it's made VERY simply, and has some additional effects handled elsewhere
@@ -124,10 +91,10 @@
 				if(31 to INFINITY)
 					emp_damage = 30//Let's not overdo it
 				if(21 to 30)//High level of EMP damage, unable to see, hear, or speak
-					eye_blind = 1
+					set_blindness(1)
 					blinded = 1
-					ear_deaf = 1
-					silent = 1
+					set_deafness(1)
+					set_silence(1)
 					if(!alert)//Sounds an alarm, but only once per 'level'
 						emote("alarm")
 						to_chat(src, SPAN_WARNING("Major electrical distruption detected: System rebooting."))
@@ -137,12 +104,12 @@
 				if(20)
 					alert = 0
 					blinded = 0
-					eye_blind = 0
-					ear_deaf = 0
-					silent = 0
+					set_blindness(0)
+					set_deafness(0)
+					set_silence(0)
 					emp_damage -= 1
 				if(11 to 19)//Moderate level of EMP damage, resulting in nearsightedness and ear damage
-					eye_blurry = 1
+					set_blurriness(1)
 					ear_damage = 1
 					if(!alert)
 						emote("alert")
@@ -152,7 +119,7 @@
 						emp_damage -= 1
 				if(10)
 					alert = 0
-					eye_blurry = 0
+					set_blurriness(0)
 					ear_damage = 0
 					emp_damage -= 1
 				if(2 to 9)//Low level of EMP damage, has few effects(handled elsewhere)
@@ -166,61 +133,15 @@
 					alert = 0
 					to_chat(src, SPAN_WARNING("All systems restored."))
 					emp_damage -= 1
-
-		//Other
-		if(stunned)
-			AdjustStunned(-1)
-
-		if(weakened)
-			weakened = max(weakened - 1,0)	//before you get mad Rockdtben: I done this so update_canmove isn't called multiple times
-
-		if(stuttering)
-			stuttering = max(stuttering - 1, 0)
-
-		if(silent)
-			silent = max(silent - 1, 0)
-
-		if(druggy)
-			druggy = max(druggy - 1, 0)
 	return TRUE
 
-/mob/living/brain/proc/handle_regular_hud_updates()
-	if(stat == DEAD || (MUTATION_XRAY in mutations))
-		sight |= SEE_TURFS
-		sight |= SEE_MOBS
-		sight |= SEE_OBJS
-		see_in_dark = 8
-		see_invisible = SEE_INVISIBLE_LEVEL_TWO
-	else if(stat != DEAD)
-		sight &= ~SEE_TURFS
-		sight &= ~SEE_MOBS
-		sight &= ~SEE_OBJS
-		see_in_dark = 2
-		see_invisible = SEE_INVISIBLE_LIVING
+/mob/living/brain/handle_regular_hud_updates()
+	if(isnull(client))
+		return FALSE
 
+	update_sight()
 	hud_used?.update_elements()
-
-	if(isnotnull(client))
-		client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
-
-	if(stat != DEAD && !blinded)
-		if(has_trait(/decl/trait/nearsighted))
-			client.screen.Add(GLOBL.global_hud.vimpaired)
-
-		if(eye_blurry)
-			client.screen.Add(GLOBL.global_hud.blurry)
-
-		if(druggy)
-			client.screen.Add(GLOBL.global_hud.druggy)
-
-	if(stat != DEAD)
-		if(isnotnull(machine))
-			if(!machine.check_eye(src))
-				reset_view(null)
-		else
-			if(isnotnull(client) && !client.adminobs)
-				reset_view(null)
-
+	update_vision_overlays()
 	return TRUE
 
 /*/mob/living/brain/emp_act(severity)

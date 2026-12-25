@@ -157,10 +157,7 @@
 			//new_item.add_to_stacks(usr)
 		amount -= R.req_amount * multiplier
 		if(amount <= 0)
-			var/oldsrc = src
-			qdel(src) //dont kill proc after del()
-			user.before_take_item(oldsrc)
-			qdel(oldsrc)
+			qdel(src)
 			if(isitem(O))
 				user.put_in_hands(O)
 		O.add_fingerprint(user)
@@ -181,11 +178,7 @@
 	amount -= used
 
 	if(amount <= 0)
-		var/oldsrc = src
-		qdel(src) //dont kill proc after del()
-		if(usr)
-			usr.before_take_item(oldsrc)
-		qdel(oldsrc)
+		qdel(src)
 	return TRUE
 
 /obj/item/stack/proc/add(extra)

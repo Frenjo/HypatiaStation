@@ -61,7 +61,8 @@
 			dat += "[(occupant.getOxyLoss() < 60 ? "<font color='blue'>" : "<font color='red'>")]\t-Respiratory Damage %: [occupant.getOxyLoss()]</FONT><BR>"
 			dat += "[(occupant.getToxLoss() < 60 ? "<font color='blue'>" : "<font color='red'>")]\t-Toxin Content %: [occupant.getToxLoss()]</FONT><BR>"
 			dat += "[(occupant.getFireLoss() < 60 ? "<font color='blue'>" : "<font color='red'>")]\t-Burn Severity %: [occupant.getFireLoss()]</FONT><BR>"
-			dat += "<HR>Paralysis Summary %: [occupant.paralysis] ([round(occupant.paralysis / 4)] seconds left!)<BR>"
+			var/paralysis_time = occupant.get_status_effect_time(/datum/status_effect/incapacitating/paralysed)
+			dat += "<HR>Paralysis Summary %: [round(paralysis_time / STATUS_STEP)] ([round(paralysis_time / (1 SECOND))] seconds left!)<BR>"
 			if(occupant.reagents)
 				for(var/chemical in connected.available_chemicals)
 					dat += "[connected.available_chemicals[chemical]]: [occupant.reagents.get_reagent_amount(chemical)] units<br>"
@@ -326,7 +327,7 @@
 		to_chat(user, "[(src.occupant.getToxLoss() < 60 ? "<font color='blue'>" : "<font color='red'>")]\t -Toxin Content %: [src.occupant.getToxLoss()]")
 		to_chat(user, "[(src.occupant.getFireLoss() < 60 ? "<font color='blue'>" : "<font color='red'>")]\t -Burn Severity %: [src.occupant.getFireLoss()]")
 		to_chat(user, SPAN_INFO("Expected time till occupant can safely awake: (note: If health is below 20% these times are inaccurate.)"))
-		to_chat(user, SPAN_INFO("\t [src.occupant.paralysis / 5] second\s (if around 1 or 2 the sleeper is keeping them asleep.)"))
+		to_chat(user, SPAN_INFO("\t [round(occupant.get_status_effect_time(/datum/status_effect/incapacitating/paralysed) / (1 SECOND))] second\s (if around 1 or 2 the sleeper is keeping them asleep.)"))
 		if(src.beaker)
 			to_chat(user, SPAN_INFO("\t Dialysis Output Beaker has [src.beaker.reagents.maximum_volume - src.beaker.reagents.total_volume] of free space remaining."))
 		else

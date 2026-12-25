@@ -46,7 +46,7 @@
 		qdel(src)
 
 /obj/machinery/optable/attack_paw(mob/user)
-	if((MUTATION_HULK in usr.mutations))
+	if(usr.has_mutation(MUTATION_HULK))
 		to_chat(usr, SPAN_INFO("You destroy the operating table."))
 		visible_message(SPAN_WARNING("[usr] destroys the operating table!"))
 		src.density = FALSE
@@ -59,7 +59,7 @@
 	return
 
 /obj/machinery/optable/attack_hand(mob/user)
-	if(MUTATION_HULK in usr.mutations)
+	if(usr.has_mutation(MUTATION_HULK))
 		to_chat(usr, SPAN_INFO("You destroy the table."))
 		visible_message(SPAN_WARNING("[usr] destroys the operating table!"))
 		src.density = FALSE
@@ -120,7 +120,7 @@
 	set name = "Climb On Table"
 	set src in oview(1)
 
-	if(usr.stat || !usr.is_person() || usr.buckled || usr.restrained())
+	if(usr.stat || !usr.is_person() || usr.buckled() || usr.restrained())
 		return
 
 	if(src.victim)

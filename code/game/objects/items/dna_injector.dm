@@ -5,7 +5,6 @@
 	icon_state = "dnainjector"
 	var/block=0
 	var/datum/dna2/record/buf=null
-	var/s_time = 10.0
 	throw_speed = 1
 	throw_range = 5
 	w_class = WEIGHT_CLASS_TINY
@@ -66,7 +65,7 @@
 	else
 		return buf.dna.SetUIValue(real_block,val)
 
-/obj/item/dnainjector/proc/inject(mob/M, mob/user)
+/obj/item/dnainjector/proc/inject(mob/living/M, mob/user)
 	if(isliving(M))
 		M.radiation += rand(5,20)
 
@@ -99,11 +98,28 @@
 		qdel(src)
 	return uses
 
+/obj/item/dnainjector/proc/inject_human(mob/living/carbon/human/target, mob/living/user)
+	set waitfor = FALSE
+
+	inuse = TRUE
+	target.visible_message(SPAN_DANGER("[user] is trying to inject [target] with \the [src]!"))
+	var/finished = target.handled_by(user, HUMAN_STRIP_DELAY)
+	inuse = FALSE
+	if(!finished)
+		return
+
+	add_fingerprint(user)
+	inject(target, user)
+	user.visible_message(SPAN_WARNING("[user] injects [target] with \the [src]!"))
+
 /obj/item/dnainjector/attack(mob/M, mob/user)
 	if(!ismob(M))
 		return
 	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
+		return
+	if(isnull(buf)) // The premade ones are empty if they're for a mutation that isn't in use.
+		to_chat(user, SPAN_WARNING("\The [src] doesn't have any DNA in it!"))
 		return
 
 	M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been injected with [name] by [user.name] ([user.ckey])</font>"
@@ -113,17 +129,6 @@
 	if (user)
 		if(ishuman(M))
 			if(!inuse)
-				var/obj/effect/equip_e/human/O = new /obj/effect/equip_e/human(  )
-				O.source = user
-				O.target = M
-				O.item = src
-				O.s_loc = user.loc
-				O.t_loc = M.loc
-				O.place = "dnainjector"
-				src.inuse = 1
-				spawn(50) // Not the best fix. There should be an failure proc, for /effect/equip_e/, which is called when the first initital checks fail
-					inuse = 0
-				M.requests += O
 				if (buf.types & DNA2_BUF_SE)
 					if(block)// Isolated injector
 						testing("Isolated block [block] injector with contents: [GetValue()]")
@@ -146,9 +151,7 @@
 	//				message_admins("[key_name_admin(user)] injected [key_name_admin(M)] with the [name]")
 					log_attack("[key_name(user)] injected [key_name(M)] with the [name]")
 
-				spawn( 0 )
-					O.process()
-					return
+				inject_human(M, user)
 		else
 			if(!inuse)
 				M.visible_message(SPAN_WARNING("[user] injects [M] with \the [src]."))

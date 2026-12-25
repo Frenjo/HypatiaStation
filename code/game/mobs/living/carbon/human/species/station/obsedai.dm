@@ -16,14 +16,13 @@
 	brute_mod = 0.1
 	burn_mod = 0.1
 
-	has_organ = list(
-		"heart" =	/obj/item/organ/internal/heart,
-		"lungs" =	/obj/item/organ/internal/lungs,
-		"liver" =	/obj/item/organ/internal/liver,
-		"kidneys" =	/obj/item/organ/internal/kidney,
-		"brain" =	/obj/item/organ/internal/brain/positronic,
-		"eyes" =	/obj/item/organ/internal/eyes,
-		"appendix" =	/obj/item/organ/internal/appendix
+	organ_types = list(
+		/obj/item/organ/internal/heart,
+		/obj/item/organ/internal/lungs,
+		/obj/item/organ/internal/liver,
+		/obj/item/organ/internal/kidney,
+		/obj/item/organ/internal/brain/positronic,
+		/obj/item/organ/internal/eyes
 	)
 
 	warning_low_pressure = 10
@@ -45,7 +44,6 @@
 	blood_color = "#BD3AC2"
 	flesh_color = "#4A4845"
 
-	has_appendix = FALSE
 	smashes_walls = TRUE
 
 	survival_kit = null

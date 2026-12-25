@@ -152,14 +152,11 @@
 	if(!istype(W))
 		return FALSE
 	if(isnotnull(usr))
-		usr.u_equip(W)
-		usr.update_icons()	//update our overlays
-	W.forceMove(holder)
+		usr.drop_from_inventory(W, holder)
+	else
+		W.forceMove(holder)
 	W.on_enter_storage(src)
 	if(isnotnull(usr))
-		if(usr.s_active != src)
-			usr.client?.screen.Remove(W)
-		W.dropped(usr)
 		holder.add_fingerprint(usr)
 
 		if(!prevent_warning && !istype(W, /obj/item/gun/energy/crossbow))
@@ -233,13 +230,9 @@
 /datum/storage/proc/handle_attack_hand(mob/user)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		if(H.l_pocket == holder && !H.get_active_hand())	//Prevents opening if it's in a pocket.
+		if((H.l_pocket == holder || H.r_pocket == holder) && !H.get_active_hand())	//Prevents opening if it's in a pocket.
+			H.drop_from_inventory(holder)
 			H.put_in_hands(holder)
-			H.l_pocket = null
-			return TRUE
-		if(H.r_pocket == holder && !H.get_active_hand())
-			H.put_in_hands(holder)
-			H.r_pocket = null
 			return TRUE
 
 	holder.add_fingerprint(user)
@@ -297,10 +290,7 @@
 				to_chat(user, SPAN_WARNING("The tray won't fit in [holder]."))
 				return TRUE
 			else
-				I.forceMove(user.loc)
-				if(user.s_active != src)
-					user.client?.screen.Remove(I)
-				I.dropped(user)
+				user.drop_from_inventory(I)
 				to_chat(user, SPAN_WARNING("God damnit!"))
 
 	I.add_fingerprint(user)
@@ -329,10 +319,10 @@
 	if(!user.restrained() && !user.stat)
 		switch(over.name)
 			if("r_hand", "mouth")
-				user.u_equip(holder)
+				user.drop_from_inventory(holder)
 				user.put_in_r_hand(holder)
 			if("l_hand")
-				user.u_equip(holder)
+				user.drop_from_inventory(holder)
 				user.put_in_l_hand(holder)
 		holder.add_fingerprint(user)
 	return FALSE

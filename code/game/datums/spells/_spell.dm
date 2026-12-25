@@ -41,7 +41,7 @@ var/list/spells = typesof(/obj/effect/proc_holder/spell) //needed for the badmin
 	var/centcom_cancast = 1 //Whether or not the spell should be allowed on admin levels
 
 /obj/effect/proc_holder/spell/proc/cast_check(skipcharge = 0, mob/user = usr) //checks if the spell can be cast based on its settings; skipcharge is used when an additional cast_check is called inside the spell
-	if(!(src in usr.spell_list))
+	if(!(src in astype(usr, /mob/living)?.spell_list))
 		to_chat(usr, SPAN_WARNING("You shouldn't have this spell! Something's wrong."))
 		return FALSE
 
@@ -65,7 +65,7 @@ var/list/spells = typesof(/obj/effect/proc_holder/spell) //needed for the badmin
 
 	if(ishuman(usr) || isprimitive(usr))
 		var/mob/living/carbon/C = usr
-		if(istype(C.wear_mask, /obj/item/clothing/mask/muzzle))
+		if(C.is_muzzled())
 			to_chat(C, "Mmmf mrrfff!")
 			return FALSE
 

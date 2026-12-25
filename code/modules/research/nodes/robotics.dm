@@ -41,6 +41,17 @@
 		/datum/design/robofab/robot_component/radio
 	)
 
+/decl/tech_node/machine_organs
+	name = "Machine Organs"
+	desc = "Spare organs for crew who were built instead of born."
+	category = /decl/tech_category/robotics
+	starts_unlocked = TRUE
+	designs = list(
+		/datum/design/robofab/machine_organ/battery,
+		/datum/design/robofab/machine_organ/cooling_unit,
+		/datum/design/robofab/machine_organ/optical_sensors
+	)
+
 /decl/tech_node/performance_modules
 	name = "Performance Modules"
 	desc = "Faster robots, and bigger ones."
@@ -87,7 +98,7 @@
 	name = "Robotic Brains"
 	desc = "Minds that never needed a body."
 	category = /decl/tech_category/robotics
-	parents = list(/decl/tech_node/brain_interfaces)
+	parents = list(/decl/tech_node/brain_interfaces, /decl/tech_node/machine_organs)
 	designs = list(
 		/datum/design/robobrain
 	)

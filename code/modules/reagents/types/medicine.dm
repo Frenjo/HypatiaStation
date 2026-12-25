@@ -65,8 +65,8 @@
 /datum/reagent/dylovene/on_mob_life(mob/living/carbon/C, alien)
 	if(!alien || alien != IS_DIONA)
 		C.reagents.remove_all_type(/datum/reagent/toxin, 1 * REM, 0, 1)
-		C.drowsyness = max(C.drowsyness - 2 * REM, 0)
-		C.hallucination = max(0, C.hallucination - 5 * REM)
+		C.adjust_drowsiness(-2 * REM)
+		C.adjust_hallucinations(-5 * REM * (1 SECOND))
 		C.adjustToxLoss(-2 * REM)
 	. = ..()
 
@@ -174,14 +174,14 @@
 			if(prob(5))
 				C.emote("yawn")
 		if(12 to 15)
-			C.eye_blurry = max(C.eye_blurry, 10)
+			C.blur_eyes(10)
 		if(15 to 49)
 			if(prob(50))
 				C.Weaken(2)
-			C.drowsyness = max(C.drowsyness, 20)
+			C.make_drowsy(20)
 		if(50 to INFINITY)
 			C.Weaken(20)
-			C.drowsyness = max(C.drowsyness, 30)
+			C.make_drowsy(30)
 	data["special"]++
 	. = ..()
 
@@ -316,20 +316,20 @@
 		C.losebreath = max(10, C.losebreath - 10)
 	switch(data["special"])
 		if(1 to 15)
-			C.eye_blurry = max(C.eye_blurry, 10)
+			C.blur_eyes(10)
 		if(15 to 25)
-			C.drowsyness = max(C.drowsyness, 20)
+			C.make_drowsy(20)
 		if(25 to INFINITY)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 			C.adjustOxyLoss(-C.getOxyLoss())
 			C.SetWeakened(0)
 			C.SetStunned(0)
 			C.SetParalysis(0)
-			C.dizziness = 0
-			C.drowsyness = 0
-			C.stuttering = 0
-			C.confused = 0
-			C.jitteriness = 0
+			C.set_dizziness(0)
+			C.set_drowsiness(0)
+			C.set_stuttering(0)
+			C.set_confusion(0)
+			C.set_jitteriness(0)
 	. = ..()
 
 // Special stuff.
@@ -377,12 +377,12 @@
 	color = "#C8A5DC" // rgb: 200, 165, 220
 
 /datum/reagent/imidazoline/on_mob_life(mob/living/carbon/C)
-	C.eye_blurry = max(C.eye_blurry - 5 , 0)
-	C.eye_blind = max(C.eye_blind - 5 , 0)
+	C.adjust_blurriness(-5)
+	C.adjust_blindness(-5)
 	if(ishuman(C))
 		var/mob/living/carbon/human/H = C
-		var/obj/item/organ/internal/eyes/E = H.internal_organs_by_name["eyes"]
-		if(istype(E))
+		var/obj/item/organ/internal/E = H.get_organ_by_function(/decl/organ_function/sight)
+		if(isnotnull(E))
 			if(E.damage > 0)
 				E.damage -= 1
 	. = ..()
@@ -397,12 +397,12 @@
 	color = "#C8A5DC" // rgb: 200, 165, 220
 
 /datum/reagent/synaptizine/on_mob_life(mob/living/carbon/C)
-	C.drowsyness = max(C.drowsyness - 5, 0)
+	C.adjust_drowsiness(-5)
 	C.AdjustParalysis(-1)
 	C.AdjustStunned(-1)
 	C.AdjustWeakened(-1)
 	holder.remove_reagent(/datum/reagent/toxin/mindbreaker, 5)
-	C.hallucination = max(0, C.hallucination - 10)
+	C.adjust_hallucinations(-10 SECONDS)
 	if(prob(60))
 		C.adjustToxLoss(1)
 	. = ..()
@@ -447,8 +447,8 @@
 				head?.disfigured = FALSE
 		if(35 to INFINITY)
 			C.adjustToxLoss(1)
-			C.make_dizzy(5)
-			C.make_jittery(5)
+			C.adjust_dizziness(5)
+			C.adjust_jitteriness(5)
 	. = ..()
 
 /datum/reagent/peridaxon
@@ -477,10 +477,10 @@
 	color = "#605048" // rgb: 96, 80, 72
 
 /datum/reagent/ethylredoxrazine/on_mob_life(mob/living/carbon/C)
-	C.dizziness = 0
-	C.drowsyness = 0
-	C.stuttering = 0
-	C.confused = 0
+	C.set_dizziness(0)
+	C.set_drowsiness(0)
+	C.set_stuttering(0)
+	C.set_confusion(0)
 	C.reagents.remove_all_type(/datum/reagent/ethanol, 1 * REM, 0, 1)
 	. = ..()
 
@@ -555,21 +555,21 @@
 	C.radiation = 0
 	C.heal_organ_damage(5,5)
 	C.adjustToxLoss(-5)
-	C.hallucination = 0
+	C.set_hallucinations(0)
 	C.setBrainLoss(0)
 	C.cure_disabilities()
-	C.eye_blurry = 0
-	C.eye_blind = 0
+	C.set_blurriness(0)
+	C.set_blindness(0)
 	C.SetWeakened(0)
 	C.SetStunned(0)
 	C.SetParalysis(0)
-	C.silent = 0
-	C.dizziness = 0
-	C.drowsyness = 0
-	C.stuttering = 0
-	C.confused = 0
-	C.sleeping = 0
-	C.jitteriness = 0
+	C.set_silence(0)
+	C.set_dizziness(0)
+	C.set_drowsiness(0)
+	C.set_stuttering(0)
+	C.set_confusion(0)
+	C.SetSleeping(0)
+	C.set_jitteriness(0)
 	for(var/datum/disease/D in C.viruses)
 		D.spread = "Remissive"
 		D.stage--

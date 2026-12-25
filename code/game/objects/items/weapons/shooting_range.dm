@@ -99,7 +99,7 @@
 		hp -= Proj.damage
 		if(hp <= 0)
 			for(var/mob/O in oviewers())
-				if((O.client && !(O.blinded)))
+				if(O.client && !O.is_sightless())
 					to_chat(O, SPAN_WARNING("[src] breaks into tiny pieces and collapses!"))
 			qdel(src)
 

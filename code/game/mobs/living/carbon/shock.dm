@@ -8,8 +8,7 @@
 	0.7	* src.getToxLoss() + 		\
 	1.5	* src.getFireLoss() + 		\
 	1.2	* src.getBruteLoss() + 		\
-	1.7	* src.getCloneLoss() + 		\
-	2	* src.halloss
+	1.7	* src.getCloneLoss()
 
 	if(reagents.has_reagent(/datum/reagent/alkysine))
 		src.traumatic_shock -= 10
@@ -23,7 +22,7 @@
 		src.traumatic_shock -= 80
 	if(reagents.has_reagent(/datum/reagent/oxycodone))
 		src.traumatic_shock -= 200
-	if(src.slurring)
+	if(is_slurring())
 		src.traumatic_shock -= 20
 	if(src.analgesic)
 		src.traumatic_shock = 0

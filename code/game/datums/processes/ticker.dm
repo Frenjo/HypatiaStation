@@ -232,7 +232,7 @@ PROCESS_DEF(ticker)
 			// This gets the turf so that it includes anybody inside a crate or something.
 			if(isstationlevel(GET_TURF_Z(M)))	//we don't use M.death(0) because it calls a for(/mob) loop and
 				M.health = 0
-				M.stat = DEAD
+				M.set_stat(DEAD)
 
 	//Now animate the cinematic
 	switch(station_missed)

@@ -17,9 +17,6 @@
 	var/dead_icon
 	var/amount_grown = 0
 	var/max_grown = 10
-	var/time_of_birth
-	var/co2overloadtime = null
-	var/temperature_resistance = T0C+75
 	var/language // Typepath of the language it knows from birth, if any.
 
 /mob/living/carbon/alien/New()
@@ -42,20 +39,14 @@
 	. = ..()
 	client.show_all_host_icons()
 
-/mob/living/carbon/alien/adjustToxLoss(amount)
-	..()
-
-/mob/living/carbon/alien/u_equip(obj/item/W)
-	return
-
 //This is fine, works the same as a human
 /mob/living/carbon/alien/Bump(atom/movable/AM, yes)
 	spawn(0)
 		if((!(yes) || now_pushing))
 			return
 		now_pushing = 1
-		if(ismob(AM))
-			var/mob/tmob = AM
+		if(isliving(AM))
+			var/mob/living/tmob = AM
 			if(ishuman(tmob) && (MUTATION_FAT in tmob.mutations))
 				if(prob(70))
 					to_chat(src, SPAN_DANGER("You fail to push [tmob]'s fat ass out of the way."))

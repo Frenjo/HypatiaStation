@@ -196,7 +196,7 @@
 
 		playsound(loc, 'sound/weapons/melee/bladeslice.ogg', 50, 1, -1)
 
-		M.eye_blurry += force / 7
+		M.adjust_blurriness(force / 7)
 		if(prob(20))
 			M.Paralyse(force / 6)
 			M.Weaken(force / 15)

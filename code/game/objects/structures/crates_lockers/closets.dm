@@ -111,7 +111,7 @@
 			break
 		if(isghost(M))
 			continue
-		if(M.buckled)
+		if(M.buckled())
 			continue
 
 		M.client?.set_eye(src, EYE_PERSPECTIVE)
@@ -249,7 +249,7 @@
 		return
 	if(O.loc == user)
 		return
-	if(user.restrained() || user.stat || user.weakened || user.stunned || user.paralysis)
+	if(user.restrained() || user.stat || user.is_stopped())
 		return
 	if(!ismovable(O) || O.anchored || get_dist(user, src) > 1 || get_dist(user, O) > 1 || user.contents.Find(src))
 		return
@@ -298,7 +298,7 @@
 	set src in oview(1)
 	set name = "Toggle Open"
 
-	if(!usr.canmove || usr.stat || usr.restrained())
+	if(!usr.is_free_to_act())
 		return
 
 	if(ishuman(usr))

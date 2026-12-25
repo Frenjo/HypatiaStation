@@ -233,7 +233,7 @@
 	if(user.restrained())
 		to_chat(user, SPAN_WARNING("You must have free hands to use [src]."))
 		return FALSE
-	if(user.lying)
+	if(user.is_lying_down())
 		to_chat(user, SPAN_WARNING("You must stand to use [src]!"))
 		return FALSE
 	autoflag = 5

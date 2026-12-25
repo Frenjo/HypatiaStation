@@ -27,9 +27,9 @@
 
 /datum/reagent/ethanol/on_mob_life(mob/living/carbon/C)
 	if(adj_drowsy)
-		C.drowsyness = max(0, C.drowsyness + adj_drowsy)
+		C.adjust_drowsiness(adj_drowsy)
 	if(adj_sleepy)
-		C.sleeping = max(0, C.sleeping + adj_sleepy)
+		C.AdjustSleeping(adj_sleepy)
 
 	if(!data["special"] || (!isnum(data["special"]) && length(data)))
 		data["special"] = 1				//if it doesn't exist we set it. if it's a list we're going to set it to 1 as well. This is to
@@ -42,25 +42,20 @@
 		if(isnum(A.data["special"]))
 			d += A.data["special"]
 
-	C.dizziness += dizzy_adj
+	C.adjust_dizziness(dizzy_adj)
 	if(d >= slur_start && d < pass_out)
-		if(!C.slurring)
-			C.slurring = 1
-		C.slurring += slurr_adj
+		C.adjust_slurring(slurr_adj)
 	if(d >= confused_start && prob(33))
-		if(!C.confused)
-			C.confused = 1
-		C.confused = max(C.confused + confused_adj, 0)
+		C.adjust_confusion(confused_adj)
 	if(d >= blur_start)
-		C.eye_blurry = max(C.eye_blurry, 10)
-		C.drowsyness = max(C.drowsyness, 0)
+		C.blur_eyes(10)
 	if(d >= pass_out)
-		C.paralysis = max(C.paralysis, 20)
-		C.drowsyness = max(C.drowsyness, 30)
+		C.Paralyse(20, TRUE)
+		C.make_drowsy(30)
 		if(ishuman(C))
 			var/mob/living/carbon/human/H = C
-			var/obj/item/organ/internal/liver/L = H.internal_organs_by_name["liver"]
-			if(istype(L))
+			var/obj/item/organ/internal/L = H.get_organ_by_function(/decl/organ_function/detoxification)
+			if(isnotnull(L))
 				L.take_damage(0.1, 1)
 			H.adjustToxLoss(0.1)
 	. = ..()
@@ -99,7 +94,7 @@
 	glass_icon_state = "beerglass"
 
 /datum/reagent/ethanol/beer/on_mob_life(mob/living/carbon/C)
-	C.jitteriness = max(C.jitteriness - 3, 0)
+	C.adjust_jitteriness(-3)
 	. = ..()
 
 /datum/reagent/ethanol/kahlua
@@ -118,7 +113,7 @@
 	glass_icon_state = "kahluaglass"
 
 /datum/reagent/ethanol/kahlua/on_mob_life(mob/living/carbon/C)
-	C.make_jittery(5)
+	C.adjust_jitteriness(5)
 	. = ..()
 
 /datum/reagent/ethanol/whiskey
@@ -158,10 +153,10 @@
 	glass_icon_state = "thirteen_loko_glass"
 
 /datum/reagent/ethanol/thirteenloko/on_mob_life(mob/living/carbon/C)
-	C.drowsyness = max(0, C.drowsyness - 7)
+	C.adjust_drowsiness(-7)
 	if(C.bodytemperature > 310)
 		C.bodytemperature = max(310, C.bodytemperature - (5 * TEMPERATURE_DAMAGE_COEFFICIENT))
-	C.make_jittery(5)
+	C.adjust_jitteriness(5)
 	. = ..()
 
 /datum/reagent/ethanol/vodka
@@ -206,7 +201,7 @@
 	glass_icon_state = "threemileislandglass"
 
 /datum/reagent/ethanol/threemileisland/on_mob_life(mob/living/carbon/C)
-	C.druggy = max(C.druggy, 50)
+	C.make_druggy(50)
 	. = ..()
 
 /datum/reagent/ethanol/gin
@@ -346,45 +341,41 @@
 	glass_icon_state = "pwineglass"
 
 /datum/reagent/ethanol/pwine/on_mob_life(mob/living/carbon/C)
-	C.druggy = max(C.druggy, 50)
+	C.make_druggy(50)
 	if(!data["special"])
 		data["special"] = 1
 	data["special"]++
 	switch(data["special"])
 		if(1 to 25)
-			if(!C.stuttering)
-				C.stuttering = 1
-			C.make_dizzy(1)
-			C.hallucination = max(C.hallucination, 3)
+			C.make_stutter(1)
+			C.adjust_dizziness(1)
+			C.hallucinate(3 SECONDS)
 			if(prob(1))
 				C.emote(pick("twitch", "giggle"))
 		if(25 to 75)
-			if(!C.stuttering)
-				C.stuttering = 1
-			C.hallucination = max(C.hallucination, 10)
-			C.make_jittery(2)
-			C.make_dizzy(2)
-			C.druggy = max(C.druggy, 45)
+			C.make_stutter(1)
+			C.hallucinate(10 SECONDS)
+			C.adjust_jitteriness(2)
+			C.adjust_dizziness(2)
+			C.make_druggy(45)
 			if(prob(5))
 				C.emote(pick("twitch", "giggle"))
 		if(75 to 150)
-			if(!C.stuttering)
-				C.stuttering = 1
-			C.hallucination = max(C.hallucination, 60)
-			C.make_jittery(4)
-			C.make_dizzy(4)
-			C.druggy = max(C.druggy, 60)
+			C.make_stutter(1)
+			C.hallucinate(60 SECONDS)
+			C.adjust_jitteriness(4)
+			C.adjust_dizziness(4)
+			C.make_druggy(60)
 			if(prob(10))
 				C.emote(pick("twitch", "giggle"))
 			if(prob(30))
 				C.adjustToxLoss(2)
 		if(150 to 300)
-			if(!C.stuttering)
-				C.stuttering = 1
-			C.hallucination = max(C.hallucination, 60)
-			C.make_jittery(4)
-			C.make_dizzy(4)
-			C.druggy = max(C.druggy, 60)
+			C.make_stutter(1)
+			C.hallucinate(60 SECONDS)
+			C.adjust_jitteriness(4)
+			C.adjust_dizziness(4)
+			C.make_druggy(60)
 			if(prob(10))
 				C.emote(pick("twitch", "giggle"))
 			if(prob(30))
@@ -392,14 +383,14 @@
 			if(prob(5))
 				if(ishuman(C))
 					var/mob/living/carbon/human/H = C
-					var/obj/item/organ/internal/heart/L = H.internal_organs_by_name["heart"]
-					if(istype(L))
+					var/obj/item/organ/internal/L = H.get_organ_by_function(/decl/organ_function/circulation)
+					if(isnotnull(L))
 						L.take_damage(5, 0)
 		if(300 to INFINITY)
 			if(ishuman(C))
 				var/mob/living/carbon/human/H = C
-				var/obj/item/organ/internal/heart/L = H.internal_organs_by_name["heart"]
-				if(istype(L))
+				var/obj/item/organ/internal/L = H.get_organ_by_function(/decl/organ_function/circulation)
+				if(isnotnull(L))
 					L.take_damage(100, 0)
 	. = ..()
 
@@ -413,7 +404,7 @@
 
 /datum/reagent/ethanol/deadrum/on_mob_life(mob/living/carbon/C)
 	. = ..()
-	C.dizziness += 5
+	C.adjust_dizziness(5)
 
 /datum/reagent/ethanol/sake
 	name = "Sake"
@@ -741,7 +732,7 @@
 	glass_icon_state = "proj_manhattanglass"
 
 /datum/reagent/ethanol/manhattan_proj/on_mob_life(mob/living/carbon/C)
-	C.druggy = max(C.druggy, 30)
+	C.make_druggy(30)
 	. = ..()
 
 /datum/reagent/ethanol/whiskeysoda
@@ -1137,13 +1128,11 @@
 	if(!data["special"])
 		data["special"] = 1
 	data["special"]++
-	C.dizziness += 10
+	C.adjust_dizziness(10)
 	if(data["special"] >= 55 && data["special"] < 115)
-		if(!C.stuttering)
-			C.stuttering = 1
-		C.stuttering += 10
+		C.adjust_stuttering(10)
 	else if(data["special"] >= 115 && prob(33))
-		C.confused = max(C.confused + 15, 15)
+		C.adjust_confusion(15)
 	. = ..()
 
 /datum/reagent/ethanol/tricordrazine_surprise
@@ -1171,20 +1160,18 @@
 	glass_icon_state = "atomicbombglass"
 
 /datum/reagent/atomicbomb/on_mob_life(mob/living/carbon/C)
-	C.druggy = max(C.druggy, 50)
-	C.confused = max(C.confused + 2, 0)
-	C.make_dizzy(10)
-	if(!C.stuttering)
-		C.stuttering = 1
-	C.stuttering += 3
+	C.make_druggy(50)
+	C.adjust_confusion(2)
+	C.adjust_dizziness(10)
+	C.adjust_stuttering(3)
 	if(!data["special"])
 		data["special"] = 1
 	data["special"]++
 	switch(data["special"])
 		if(51 to 200)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 		if(201 to INFINITY)
-			C.sleeping += 1
+			C.AdjustSleeping(1)
 			C.adjustToxLoss(2)
 	. = ..()
 
@@ -1203,15 +1190,15 @@
 	if(!data["special"])
 		data["special"] = 1
 	data["special"]++
-	C.dizziness += 6
+	C.adjust_dizziness(6)
 	switch(data["special"])
 		if(15 to 45)
-			C.stuttering = max(C.stuttering + 3, 0)
+			C.adjust_stuttering(3)
 		if(45 to 55)
 			if(prob(50))
-				C.confused = max(C.confused + 3, 0)
+				C.adjust_confusion(3)
 		if(55 to 200)
-			C.druggy = max(C.druggy, 55)
+			C.make_druggy(55)
 		if(200 to INFINITY)
 			C.adjustToxLoss(2)
 	. = ..()
@@ -1232,15 +1219,15 @@
 	if(!data["special"])
 		data["special"] = 1
 	data["special"]++
-	C.dizziness += 6
+	C.adjust_dizziness(6)
 	switch(data["special"])
 		if(15 to 45)
-			C.stuttering = max(C.stuttering + 3, 0)
+			C.adjust_stuttering(3)
 		if(45 to 55)
 			if(prob(50))
-				C.confused = max(C.confused + 3, 0)
+				C.adjust_confusion(3)
 		if(55 to 200)
-			C.druggy = max(C.druggy, 55)
+			C.make_druggy(55)
 		if(200 to INFINITY)
 			C.adjustToxLoss(2)
 	. = ..()
@@ -1257,39 +1244,35 @@
 	glass_icon_state = "hippiesdelightglass"
 
 /datum/reagent/hippies_delight/on_mob_life(mob/living/carbon/C)
-	C.druggy = max(C.druggy, 50)
+	C.make_druggy(50)
 	if(!data["special"])
 		data["special"] = 1
 	data["special"]++
 	switch(data["special"])
 		if(1 to 5)
-			if(!C.stuttering)
-				C.stuttering = 1
-			C.make_dizzy(10)
+			C.make_stutter(1)
+			C.adjust_dizziness(10)
 			if(prob(10))
 				C.emote(pick("twitch", "giggle"))
 		if(5 to 10)
-			if(!C.stuttering)
-				C.stuttering = 1
-			C.make_jittery(20)
-			C.make_dizzy(20)
-			C.druggy = max(C.druggy, 45)
+			C.make_stutter(1)
+			C.adjust_jitteriness(20)
+			C.adjust_dizziness(20)
+			C.make_druggy(45)
 			if(prob(20))
 				C.emote(pick("twitch", "giggle"))
 		if(10 to 200)
-			if(!C.stuttering)
-				C.stuttering = 1
-			C.make_jittery(40)
-			C.make_dizzy(40)
-			C.druggy = max(C.druggy, 60)
+			C.make_stutter(1)
+			C.adjust_jitteriness(40)
+			C.adjust_dizziness(40)
+			C.make_druggy(60)
 			if(prob(30))
 				C.emote(pick("twitch", "giggle"))
 		if(200 to INFINITY)
-			if(!C.stuttering)
-				C.stuttering = 1
-			C.make_jittery(60)
-			C.make_dizzy(60)
-			C.druggy = max(C.druggy, 75)
+			C.make_stutter(1)
+			C.adjust_jitteriness(60)
+			C.adjust_dizziness(60)
+			C.make_druggy(75)
 			if(prob(40))
 				C.emote(pick("twitch", "giggle"))
 			if(prob(30))

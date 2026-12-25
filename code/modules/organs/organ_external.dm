@@ -12,7 +12,6 @@
 	var/brute_dam = 0
 	var/burn_dam = 0
 	var/max_damage = 0
-	var/max_size = 0
 	var/last_dam = -1
 
 	var/display_name
@@ -30,7 +29,6 @@
 	// Internal organs of this body part
 	var/list/obj/item/organ/internal/internal_organs
 
-	var/damage_msg = "\red You feel an intense pain"
 	var/broken_description
 
 	var/status = 0
@@ -108,6 +106,21 @@
 	for_no_type_check(var/obj/item/organ/external/limb, attached_limbs)
 		limb.parent = new_limb
 		LAZYADD(new_limb.children, limb)
+
+// Swaps us with a new limb of the provided type, which takes on our injuries if keep_injuries is TRUE.
+// Anything that's still inside of us is kept.
+/obj/item/organ/external/proc/swap_type(new_type, keep_injuries)
+	RETURN_TYPE(/obj/item/organ/external)
+
+	var/obj/item/organ/external/new_limb = new new_type(null)
+	if(keep_injuries)
+		copy_injuries_to(new_limb)
+	move_items_to(new_limb)
+	new_limb.internal_organs = internal_organs
+	internal_organs = null
+	replace_with(new_limb)
+	qdel(src)
+	return new_limb
 
 // Moves any implants, shrapnel and hidden items over to the limb that's replacing us.
 /obj/item/organ/external/proc/move_items_to(obj/item/organ/external/new_limb)
@@ -649,15 +662,16 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 	switch(body_part)
 		if(HEAD)
-			H.u_equip(H.glasses)
-			H.u_equip(H.head)
-			H.u_equip(H.l_ear)
-			H.u_equip(H.r_ear)
-			H.u_equip(H.wear_mask)
+			H.drop_from_inventory(H.glasses)
+			H.drop_from_inventory(H.head)
+			H.drop_from_inventory(H.l_ear)
+			H.drop_from_inventory(H.r_ear)
+			H.drop_from_inventory(H.wear_mask)
 		if(HAND_RIGHT, HAND_LEFT)
-			H.u_equip(H.gloves)
+			H.drop_from_inventory(H.gloves)
+			H.drop_from_inventory(body_part == HAND_LEFT ? H.l_hand : H.r_hand)
 		if(FOOT_RIGHT, FOOT_LEFT)
-			H.u_equip(H.shoes)
+			H.drop_from_inventory(H.shoes)
 	if(isnull(dropped))
 		return
 
@@ -680,6 +694,9 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 	// OK so maybe your limb just flew off, but if it was attached to a pair of cuffs then hooray! Freedom!
 	release_restraints(H)
+
+	if(dropped == src)
+		on_taken_out()
 
 /****************************************************
 			   HELPERS
@@ -807,11 +824,11 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		return
 
 	if(is_broken())
-		owner.u_equip(c_hand)
+		owner.drop_from_inventory(c_hand)
 		var/emote_scream = pick("screams in pain and", "lets out a sharp cry and", "cries out and")
 		owner.emote("me", 1, "[(isnotnull(owner.species) && HAS_SPECIES_FLAGS(owner.species, SPECIES_FLAG_NO_PAIN)) ? "" : emote_scream ] drops what they were holding in their [hand_name]!")
-	if(is_malfunctioning())
-		owner.u_equip(c_hand)
+	else if(is_malfunctioning())
+		owner.drop_from_inventory(c_hand)
 		owner.emote("me", 1, "drops what they were holding, their [hand_name] malfunctioning!")
 		make_sparks(5, FALSE, src, src)
 
@@ -999,6 +1016,11 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 		if(burn_dam > 40)
 			disfigure("burn")
 
+/obj/item/organ/external/head/copy_injuries_to(obj/item/organ/external/new_limb)
+	..()
+	var/obj/item/organ/external/head/new_head = new_limb
+	new_head.disfigured = disfigured
+
 /obj/item/organ/external/head/proc/disfigure(type = "brute")
 	if(disfigured || isnull(owner))
 		return
@@ -1052,30 +1074,49 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	if(can_decay())
 		START_PROCESSING(PCobj, src)
 
+/obj/item/organ/external/on_taken_out()
+	for_no_type_check(var/obj/item/organ/internal/organ, internal_organs?.Copy())
+		organ.on_taken_out()
+		if(GC_DESTROYED(organ))
+			LAZYREMOVE(internal_organs, organ)
+	if(!(status & ORGAN_ROBOT))
+		..()
+
+// Whatever's inside of us is left behind.
+/obj/item/organ/external/turn_into_nymph()
+	while(isnotnull(take_out_next_item()))
+		continue
+	..()
+
 // Returns a new limb that's marked as destroyed, for keeping track of where we used to be.
 // It has the same injuries as us, as whoever we've come off of is still hurt by them.
 /obj/item/organ/external/proc/create_stand_in()
 	RETURN_TYPE(/obj/item/organ/external)
 
 	var/obj/item/organ/external/stand_in = new type(null)
+	copy_injuries_to(stand_in)
 	stand_in.status = (status | ORGAN_DESTROYED) & ~ORGAN_BROKEN
 	stand_in.destspawn = 1
-	stand_in.amputated = amputated
-	stand_in.open = open
-	stand_in.stage = stage
-	stand_in.cavity = cavity
-	stand_in.damage_state = damage_state
-	stand_in.brute_dam = brute_dam
-	stand_in.burn_dam = burn_dam
-	stand_in.last_dam = last_dam
-	stand_in.perma_injury = perma_injury
-	stand_in.number_wounds = number_wounds
-	stand_in.germ_level = germ_level
-	stand_in.autopsy_data = autopsy_data.Copy()
-	stand_in.trace_chemicals = trace_chemicals.Copy()
-	for_no_type_check(var/datum/wound/wound, wounds)
-		stand_in.wounds += wound.get_copy()
 	return stand_in
+
+/obj/item/organ/external/proc/copy_injuries_to(obj/item/organ/external/new_limb)
+	new_limb.status = status
+	new_limb.destspawn = destspawn
+	new_limb.amputated = amputated
+	new_limb.open = open
+	new_limb.stage = stage
+	new_limb.cavity = cavity
+	new_limb.damage_state = damage_state
+	new_limb.brute_dam = brute_dam
+	new_limb.burn_dam = burn_dam
+	new_limb.last_dam = last_dam
+	new_limb.perma_injury = perma_injury
+	new_limb.number_wounds = number_wounds
+	new_limb.germ_level = germ_level
+	new_limb.autopsy_data = autopsy_data.Copy()
+	new_limb.trace_chemicals = trace_chemicals.Copy()
+	for_no_type_check(var/datum/wound/wound, wounds)
+		new_limb.wounds += wound.get_copy()
 
 // Puts us back on to somebody in place of the limb that they're missing, along with everything that's inside of us.
 /obj/item/organ/external/proc/insert_into(mob/living/carbon/human/H)
@@ -1105,7 +1146,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			implant.implanted = TRUE
 		else
 			H.embedded_flag = 1
-			H.verbs |= /mob/proc/yank_out_object
+			H.verbs |= /mob/living/proc/yank_out_object
 		item.forceMove(H)
 	hidden?.forceMove(H)
 	BITSET(H.hud_updateflag, IMPSHIELD_HUD)
@@ -1261,14 +1302,18 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 	H.regenerate_icons()
 
-	brainmob.stat = 2
-	brainmob.death()
+	brainmob?.death()
 
 /obj/item/organ/external/head/proc/transfer_identity(mob/living/carbon/human/H)//Same deal as the regular brain proc. Used for human-->head
+	// Without a brain, their mind isn't in their head, so it stays with the rest of them.
+	if(!H.species.needs_organ_function(/decl/organ_function/thought) && !H.has_brain())
+		return
+
 	brainmob = new(src)
 	brainmob.name = H.real_name
 	brainmob.real_name = H.real_name
 	brainmob.dna = H.dna.Clone()
+	brainmob.timeofhostdeath = H.timeofdeath
 	if(H.mind)
 		H.mind.transfer_to(brainmob)
 	brainmob.container = src
@@ -1285,6 +1330,9 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 	brain = null
 
 /obj/item/organ/external/head/attack_by(obj/item/I, mob/user)
+	if(isnull(brainmob)) // Whoever we came from doesn't have a brain to cut out.
+		return ..()
+
 	if(istype(I, /obj/item/scalpel))
 		switch(brain_op_stage)
 			if(0)

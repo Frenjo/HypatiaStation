@@ -54,20 +54,7 @@
 					to_chat(usr, SPAN_WARNING("Their hands are full."))
 					to_chat(src, SPAN_WARNING("Your hands are full."))
 					return
-				else
-					usr.drop_item()
-					if(src.r_hand == null)
-						src.r_hand = I
-					else
-						src.l_hand = I
-				I.forceMove(src)
-				I.layer_to_hud()
-				I.add_fingerprint(src)
-				src.update_inv_l_hand()
-				src.update_inv_r_hand()
-				usr.update_inv_l_hand()
-				usr.update_inv_r_hand()
-				src.visible_message("\blue [usr.name] handed \the [I.name] to [src.name].")
+				take_from(usr, I)
 			if("No")
 				src.visible_message("\red [usr.name] tried to hand [I.name] to [src.name] but [src.name] didn't want it.")
 	else

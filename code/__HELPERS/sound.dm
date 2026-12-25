@@ -92,7 +92,7 @@ var/const/SURROUND_CAP = 255
 	SOUND_TO(src, S)
 
 /mob/living/playsound_local(turf/turf_source, soundin, vol as num, vary, frequency, falloff)
-	if(ear_deaf > 0)
+	if(is_deaf())
 		return
 	. = ..()
 

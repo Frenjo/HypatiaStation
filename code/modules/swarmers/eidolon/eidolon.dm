@@ -6,7 +6,7 @@
 
 	pass_flags = PASS_FLAG_SWARMER
 
-	damtype = HALLOSS
+	damtype = STAMINA
 	force = 35
 
 	health = 250
