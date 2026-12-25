@@ -66,7 +66,7 @@
 	var/synth_temp_gain = 0			//IS_SYNTHETIC species will gain this much temperature every second
 	var/reagent_tag					//Used for metabolizing reagents.
 
-	var/darksight = 2
+	var/darksight = 2 // How many tiles away it can see in the dark, if it doesn't have any eyes to do that with. See get_darksight().
 	var/hazard_high_pressure = HAZARD_HIGH_PRESSURE		// Dangerously high pressure.
 	var/warning_high_pressure = WARNING_HIGH_PRESSURE	// High pressure warning.
 	var/warning_low_pressure = WARNING_LOW_PRESSURE		// Low pressure warning.

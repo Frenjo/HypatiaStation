@@ -315,6 +315,8 @@
 	parent_organ = "head"
 	mechanical_type = /obj/item/organ/internal/eyes/mechanical
 
+	var/darksight = 2 // How many tiles away these can see in the dark.
+
 /obj/item/organ/internal/eyes/process() //Eye damage replaces the old eye_stat var.
 	. = ..()
 	if(isnull(owner))
@@ -326,6 +328,21 @@
 
 /obj/item/organ/internal/eyes/get_surgery_zone()
 	return "eyes"
+
+// Mechanical eyes all see the same, no matter who had them fitted.
+/obj/item/organ/internal/eyes/mechanize()
+	. = ..()
+	darksight = /obj/item/organ/internal/eyes/mechanical::darksight
+
+/obj/item/organ/internal/eyes/soghun
+	desc = "They have narrow pupils, which open up a little in the dark."
+	icon = 'icons/mob/human_races/organs/soghun.dmi'
+	darksight = 3
+
+/obj/item/organ/internal/eyes/tajaran
+	desc = "They shine when they catch the light, and are made for seeing in the dark."
+	icon = 'icons/mob/human_races/organs/tajaran.dmi'
+	darksight = 8
 
 
 /obj/item/organ/internal/appendix

@@ -1092,7 +1092,7 @@
 
 	else
 		sight &= ~(SEE_TURFS | SEE_MOBS | SEE_OBJS)
-		see_in_dark = species.darksight
+		see_in_dark = get_darksight()
 		see_invisible = see_in_dark > 2 ? SEE_INVISIBLE_LEVEL_ONE : SEE_INVISIBLE_LIVING
 
 		if(MUTATION_XRAY in mutations)
@@ -1160,6 +1160,13 @@
 				remoteview_target = null
 				reset_view(null)
 	return TRUE
+
+// Returns how many tiles away we can see in the dark, which depends on our eyes if our species has any.
+/mob/living/carbon/human/proc/get_darksight()
+	if(!species.needs_organ_function(/decl/organ_function/sight))
+		return species.darksight
+	var/obj/item/organ/internal/eyes/our_eyes = get_working_organ(/decl/organ_function/sight)
+	return our_eyes?.darksight || 0
 
 /mob/living/carbon/human/proc/process_glasses(obj/item/clothing/glasses/G)
 	if(G?.active)
