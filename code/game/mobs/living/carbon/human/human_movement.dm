@@ -18,7 +18,7 @@
 		. += (health_deficiency / 25)
 
 	var/hungry = (500 - nutrition) / 5 // So overeat would be 100 and default level would be 80
-	if(hungry >= 70)
+	if(hungry >= 70 && gets_hungry())
 		. += hungry / 50
 
 	if(isnotnull(wear_suit))

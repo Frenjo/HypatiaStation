@@ -60,7 +60,7 @@
 /mob/living/carbon/Move(NewLoc, direct)
 	. = ..()
 	if(.)
-		if(nutrition && stat != DEAD)
+		if(nutrition && stat != DEAD && gets_hungry())
 			nutrition -= HUNGER_FACTOR/10
 			if(IS_RUNNING(src))
 				nutrition -= HUNGER_FACTOR / 10
@@ -153,6 +153,10 @@
 /mob/living/carbon/rejuvenate()
 	. = ..()
 	nutrition = 400
+
+// Returns TRUE if we need to eat.
+/mob/living/carbon/proc/gets_hungry()
+	return TRUE
 
 /mob/living/carbon/proc/swap_hand()
 	var/obj/item/item_in_hand = get_active_hand()

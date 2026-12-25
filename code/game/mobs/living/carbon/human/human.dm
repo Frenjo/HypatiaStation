@@ -50,6 +50,9 @@
 
 	stat("Intent:", "[a_intent]")
 	stat("Move Mode:", "[move_intent.name]")
+	if(runs_on_battery())
+		var/obj/item/organ/internal/battery/battery = get_organ_by_function(/decl/organ_function/power)
+		stat("Battery:", isnull(battery) ? "Missing" : "[round(battery.get_charge_fraction() * 100)]%")
 	var/decl/special_role/malf_ai/malf_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	if(malf_role.takeover_declared)
 		stat(null, "Time left: [malf_role.get_takeover_time()]")

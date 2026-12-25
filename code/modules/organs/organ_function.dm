@@ -36,6 +36,10 @@
 		owner.adjustToxLoss(2)
 		owner.suffer_unfiltered_reagents(10)
 
+// Powers a machine, which can't do anything at all without it. See organ_machine.dm for how this works.
+/decl/organ_function/power/handle_missing(mob/living/carbon/human/owner)
+	owner.shut_down()
+
 // Feeds on radiation instead of being hurt by it, see handle_mutations_and_radiation() for what happens without it.
 /decl/organ_function/radiation_absorption
 

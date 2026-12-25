@@ -1,3 +1,20 @@
+// Lets a machine siphon off some of our charge into its battery.
+/obj/machinery/power/apc/proc/charge_battery(mob/living/carbon/human/user)
+	if(isnull(cell) || cell.charge <= 0)
+		to_chat(user, "There is no charge to draw from that APC.")
+		return
+	var/obj/item/organ/internal/battery/battery = user.get_working_organ(/decl/organ_function/power)
+	if(isnull(battery?.cell))
+		to_chat(user, SPAN_WARNING("You don't have a working battery to charge."))
+		return
+	if(battery.get_missing_charge() < 1)
+		to_chat(user, SPAN_INFO("You are already fully charged."))
+		return
+
+	cell.charge -= battery.give_charge(min(cell.charge, 500))
+	charging = 1
+	to_chat(user, SPAN_INFO("You slot your fingers into the APC interface and siphon off some of the stored charge for your own use."))
+
 // attack with hand - remove cell (if cover open) or interact with the APC
 /obj/machinery/power/apc/attack_hand(mob/user)
 	if(!user)
@@ -12,6 +29,8 @@
 				make_sparks(3, TRUE, src)
 				to_chat(H, SPAN_WARNING("The APC power currents surge eratically, damaging your chassis!"))
 				H.adjustFireLoss(10, 0)
+			else if(H.runs_on_battery())
+				charge_battery(H)
 			else if(src.cell && src.cell.charge > 0)
 				if(H.nutrition < 450)
 					if(src.cell.charge >= 500)

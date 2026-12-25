@@ -218,6 +218,30 @@
 		else
 			icon_state = "nutrition4"
 
+/atom/movable/screen/status/charge
+	name = "charge"
+	icon = 'icons/hud/robot/robot.dmi'
+	icon_state = "charge-empty"
+	screen_loc = UI_NUTRITION
+
+/atom/movable/screen/status/charge/update_status(mob/living/carbon/human/owner)
+	var/obj/item/organ/internal/battery/battery = owner.get_working_organ(/decl/organ_function/power)
+	icon_state = isnull(battery?.cell) ? "charge-empty" : get_charge_icon_state(battery.get_charge_fraction())
+
+// Returns the icon state for a charge meter that's this full, from 0 to 1.
+/proc/get_charge_icon_state(fraction)
+	if(fraction <= 0)
+		return "charge0"
+	switch(fraction)
+		if(0.75 to INFINITY)
+			return "charge4"
+		if(0.5 to 0.75)
+			return "charge3"
+		if(0.25 to 0.5)
+			return "charge2"
+		else
+			return "charge1"
+
 /atom/movable/screen/status/blob_health
 	name = "blob health"
 	icon_state = "block"

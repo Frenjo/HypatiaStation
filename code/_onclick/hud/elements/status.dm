@@ -71,6 +71,13 @@
 	group = HUD_GROUP_PERMANENT
 	updates = TRUE
 
+// Machines have this instead of being hungry.
+/decl/hud_element/charge
+	screen_type = /atom/movable/screen/status/charge
+	uses_style = FALSE
+	group = HUD_GROUP_PERMANENT
+	updates = TRUE
+
 /decl/hud_element/blob_health
 	screen_type = /atom/movable/screen/status/blob_health
 	group = HUD_GROUP_PERMANENT

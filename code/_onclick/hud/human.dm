@@ -61,6 +61,14 @@
 		/decl/hud_element/slot/belt
 	)
 
+// Machines run on a battery, so they don't get hungry.
+/decl/hud_data/human/machine/New()
+	. = ..()
+	elements -= /decl/hud_element/nutrition
+	elements += /decl/hud_element/charge
+	var/decl/hud_data/human_layout = GET_DECL_INSTANCE(/decl/hud_data/human)
+	slots = human_layout.slots // This is how update_inventory() can tell that they're the same.
+
 /datum/hud/human/update_inventory()
 	// Xenomorphs can wear things their layout has no slots for, so those go where a human's would.
 	var/decl/hud_data/human_layout = GET_DECL_INSTANCE(/decl/hud_data/human)

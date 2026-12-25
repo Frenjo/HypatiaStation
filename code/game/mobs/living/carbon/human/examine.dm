@@ -232,7 +232,13 @@
 	if(on_fire)
 		. += SPAN_DANGER("[t_He] [t_is] on fire!")
 
-	if(nutrition < 100)
+	if(!gets_hungry())
+		if(is_out_of_power() && stat != DEAD)
+			. += SPAN_WARNING("[t_He] [t_has] run out of power.")
+		var/obj/item/organ/external/chest = get_organ("chest")
+		if(chest.open && isnull(wear_suit))
+			. += SPAN_WARNING("The hatch on [t_his] chest is [chest.open == 2 ? "wide open" : "unscrewed"].")
+	else if(nutrition < 100)
 		. += SPAN_WARNING("[t_He] [t_is] severely malnourished.")
 	else if(nutrition >= 500)
 		/*if(user.nutrition < 100)
@@ -240,7 +246,7 @@
 		else*/
 		. += SPAN_WARNING("[t_He] [t_is] quite chubby.")
 
-	if(stat == UNCONSCIOUS)
+	if(stat == UNCONSCIOUS && !is_out_of_power())
 		. += SPAN_INFO("[t_He] [t_is]n't responding to anything around [t_him] and seems to be asleep.")
 	else if(getBrainLoss() >= 60)
 		. += SPAN_INFO("[t_He] [t_has] a stupid expression on [t_his] face.")

@@ -1,0 +1,179 @@
+/*
+ * Machine Organs
+ *
+ * These are what machines have instead of the usual kinds of organ.
+ * Anything about how machines are powered should go by runs_on_battery(), as not every synthetic species has a battery.
+ */
+#define BATTERY_DRAIN 1.3 // How much charge batteries use up each tick. This lasts for about two hours with the cell that they come with.
+#define BATTERY_MOVING_MULTIPLIER 2 // How many times faster they drain while their owner's moving around.
+#define BATTERY_DAMAGE_MULTIPLIER 10 // How many times faster still they drain once they're about to break.
+
+/*
+ * Batteries
+ *
+ * These hold a real power cell, which can be swapped after taking the battery out.
+ * Damaged ones drain faster and hold less charge.
+ */
+/obj/item/organ/internal/battery
+	name = "microbattery"
+	desc = "A small, powerful battery which keeps a machine running."
+	icon_state = "microbattery"
+	organ_tag = "battery"
+	organ_function = /decl/organ_function/power
+	parent_organ = "chest"
+	origin_tech = alist(/decl/tech/engineering = 2, /decl/tech/power_storage = 2)
+	robotic = 2
+
+	var/obj/item/cell/cell = /obj/item/cell/machine
+	var/panel_open = FALSE // Whether the cell can be reached.
+	var/warning_level = 100 // The percentage of charge that our owner was last warned about.
+
+/obj/item/organ/internal/battery/New(atom/new_loc)
+	cell = new cell(src)
+	cell.charge = cell.maxcharge // New cells take a moment to do this for themselves.
+	. = ..()
+
+/obj/item/organ/internal/battery/Exited(atom/movable/mover)
+	. = ..()
+	if(mover == cell)
+		cell = null
+
+/obj/item/organ/internal/battery/get_examine_text()
+	. = ..()
+	if(isnull(cell))
+		. += SPAN_WARNING("It doesn't have a power cell.")
+	else
+		. += SPAN_INFO("The charge meter reads <em>[round(get_charge_fraction() * 100)]%</em>.")
+	if(is_broken())
+		. += SPAN_WARNING("It's broken.")
+	else if(is_bruised())
+		. += SPAN_WARNING("It's damaged.")
+	. += SPAN_INFO("The panel is [panel_open ? "open" : "screwed shut"].")
+
+/obj/item/organ/internal/battery/attack_tool(obj/item/tool, mob/user)
+	if(isscrewdriver(tool))
+		panel_open = !panel_open
+		to_chat(user, SPAN_NOTICE("You [panel_open ? "unscrew" : "screw shut"] the panel on \the [src]."))
+		return TRUE
+
+	if(iscrowbar(tool) && panel_open)
+		if(isnull(cell))
+			to_chat(user, SPAN_WARNING("\The [src] doesn't have a power cell."))
+			return TRUE
+		var/obj/item/cell/old_cell = cell
+		old_cell.updateicon()
+		old_cell.forceMove(GET_TURF(src))
+		user.put_in_hands(old_cell)
+		to_chat(user, SPAN_NOTICE("You pry \the [old_cell] out of \the [src]."))
+		return TRUE
+
+	return ..()
+
+/obj/item/organ/internal/battery/attack_by(obj/item/I, mob/user)
+	if(!istype(I, /obj/item/cell) || !panel_open)
+		return ..()
+
+	if(isnotnull(cell))
+		to_chat(user, SPAN_WARNING("\The [src] already has a power cell."))
+		return TRUE
+	user.drop_item()
+	I.forceMove(src)
+	cell = I
+	to_chat(user, SPAN_NOTICE("You put \the [I] into \the [src]."))
+	return TRUE
+
+// This is gentler than it is for other mechanical organs, as it would shut its owner down every time otherwise.
+/obj/item/organ/internal/battery/emp_act(severity)
+	take_damage(severity == 1 ? rand(5, 15) : rand(2, 6))
+	cell?.emp_act(severity)
+
+/obj/item/organ/internal/battery/rejuvenate()
+	. = ..()
+	if(isnull(cell))
+		cell = new /obj/item/cell/machine(src)
+	cell.charge = cell.maxcharge
+
+/obj/item/organ/internal/battery/process()
+	. = ..()
+	if(isnull(owner))
+		return
+	if(!is_working() || !use_charge(get_drain()))
+		owner.shut_down()
+		return
+	warn_owner()
+
+// Returns how much charge we can hold, which is less than our cell can if we've been damaged.
+/obj/item/organ/internal/battery/proc/get_capacity()
+	if(isnull(cell))
+		return 0
+	return cell.maxcharge * max(1 - damage / min_broken_damage, 0)
+
+// Returns how full we are, from 0 to 1. Damaged batteries can't be filled all the way.
+/obj/item/organ/internal/battery/proc/get_charge_fraction()
+	if(isnull(cell))
+		return 0
+	return min(cell.charge, get_capacity()) / cell.maxcharge
+
+/obj/item/organ/internal/battery/proc/get_missing_charge()
+	return isnull(cell) ? 0 : max(get_capacity() - cell.charge, 0)
+
+// Returns how much charge our owner uses up each tick.
+/obj/item/organ/internal/battery/proc/get_drain()
+	. = BATTERY_DRAIN * (1 + BATTERY_DAMAGE_MULTIPLIER * damage / min_broken_damage)
+	if(isnotnull(owner) && world.time - owner.l_move_time < 15)
+		. *= BATTERY_MOVING_MULTIPLIER
+
+// Uses up some of our charge, and returns FALSE if we don't have enough.
+/obj/item/organ/internal/battery/proc/use_charge(amount)
+	if(isnull(cell))
+		return FALSE
+	cell.charge = min(cell.charge, get_capacity()) // We lose anything that we can't hold any more.
+	return cell.use(amount)
+
+// Charges us up by as much as we can hold, and returns how much that was.
+/obj/item/organ/internal/battery/proc/give_charge(amount)
+	amount = min(amount, get_missing_charge())
+	if(amount <= 0)
+		return 0
+	return cell.give(amount)
+
+// Lets our owner know that they're running low, but only once each time that it gets worse.
+/obj/item/organ/internal/battery/proc/warn_owner()
+	var/percentage = get_charge_fraction() * 100
+	var/new_level = 100
+	for(var/level in list(20, 10, 5))
+		if(percentage <= level)
+			new_level = level
+	if(new_level < warning_level)
+		to_chat(owner, SPAN_WARNING("Your battery is down to [new_level]%. You'll shut down if it runs out."))
+	warning_level = new_level
+
+#undef BATTERY_DRAIN
+#undef BATTERY_MOVING_MULTIPLIER
+#undef BATTERY_DAMAGE_MULTIPLIER
+
+/*
+ * Running On Batteries
+ */
+// Returns TRUE if our species is powered by a battery instead of by food, even if we don't have one at the moment.
+/mob/living/carbon/human/proc/runs_on_battery()
+	return species.needs_organ_function(/decl/organ_function/power)
+
+/mob/living/carbon/human/gets_hungry()
+	return !runs_on_battery()
+
+// Returns TRUE if we're meant to have power, but don't.
+/mob/living/carbon/human/proc/is_out_of_power()
+	if(!runs_on_battery())
+		return FALSE
+	var/obj/item/organ/internal/battery/battery = get_working_organ(/decl/organ_function/power)
+	return isnull(battery) || isnull(battery.cell) || battery.cell.charge < battery.get_drain()
+
+// Knocks us out for as long as this keeps being called.
+/mob/living/carbon/human/proc/shut_down()
+	if(has_trait(/decl/trait/godmode))
+		return
+	if(stat == CONSCIOUS)
+		to_chat(src, SPAN_DANGER("You don't have enough power to keep running!"))
+		visible_message(SPAN_WARNING("[src] suddenly shuts down."))
+	Paralyse(3)

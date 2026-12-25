@@ -1,5 +1,6 @@
 /decl/species/machine
 	name = "Machine"
+	hud_type = /decl/hud_data/human/machine
 	icobase = 'icons/mob/human_races/r_machine.dmi'
 	deform = 'icons/mob/human_races/r_machine.dmi'
 	language = /decl/language/machine
@@ -15,7 +16,7 @@
 	burn_mod = 1
 
 	has_organ = list(
-		"heart" =	/obj/item/organ/internal/heart/mechanical,
+		"battery" =	/obj/item/organ/internal/battery,
 	)
 	brain_choices = list(
 		"Robotic Intelligence Circuit" = /obj/item/organ/internal/brain/circuit,
@@ -32,6 +33,8 @@
 	heat_level_1 = 500		//gives them about 25 seconds in space before taking damage
 	heat_level_2 = 1000
 	heat_level_3 = 2000
+
+	hunger_factor = 0 // They have a battery instead.
 
 	synth_temp_gain = 10 //this should cause IPCs to stabilize at ~80 C in a 20 C environment.
 
