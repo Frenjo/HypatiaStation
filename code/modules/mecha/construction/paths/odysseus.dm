@@ -1,17 +1,17 @@
 // Odysseus Chassis
-/datum/component/construction/mecha_chassis/odysseus
-	result = /datum/component/construction/reversible/mecha/odysseus
+/datum/component/construction/unordered/mecha_chassis/odysseus
+	result = /datum/component/construction/mecha/odysseus
 	steps = list(
-		list("key" = /obj/item/mecha_part/part/odysseus/torso),
-		list("key" = /obj/item/mecha_part/part/odysseus/head),
-		list("key" = /obj/item/mecha_part/part/odysseus/left_arm),
-		list("key" = /obj/item/mecha_part/part/odysseus/right_arm),
-		list("key" = /obj/item/mecha_part/part/odysseus/left_leg),
-		list("key" = /obj/item/mecha_part/part/odysseus/right_leg)
+		/obj/item/mecha_part/part/odysseus/torso,
+		/obj/item/mecha_part/part/odysseus/head,
+		/obj/item/mecha_part/part/odysseus/left_arm,
+		/obj/item/mecha_part/part/odysseus/right_arm,
+		/obj/item/mecha_part/part/odysseus/left_leg,
+		/obj/item/mecha_part/part/odysseus/right_leg
 	)
 
 // Odysseus
-/datum/component/construction/reversible/mecha/odysseus
+/datum/component/construction/mecha/odysseus
 	result = /obj/mecha/medical/odysseus
 	steps = list(
 		// 9
@@ -71,6 +71,6 @@
 	central_circuit = /obj/item/circuitboard/mecha/odysseus/main
 	peripherals_circuit = /obj/item/circuitboard/mecha/odysseus/peripherals
 
-/datum/component/construction/reversible/mecha/odysseus/spawn_result()
+/datum/component/construction/mecha/odysseus/spawn_result()
 	. = ..()
 	feedback_inc("mecha_odysseus_created", 1)

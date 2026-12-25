@@ -1,9 +1,9 @@
 // Brigand Chassis
-/datum/component/construction/mecha_chassis/durand/brigand
-	result = /datum/component/construction/reversible/mecha/combat/brigand
+/datum/component/construction/unordered/mecha_chassis/durand/brigand
+	result = /datum/component/construction/mecha/combat/brigand
 
 // Brigand
-/datum/component/construction/reversible/mecha/combat/brigand
+/datum/component/construction/mecha/combat/brigand
 	result = /obj/mecha/combat/brigand
 
 	base_icon_state = "durand"
@@ -18,7 +18,7 @@
 	internal_armour = /obj/item/stack/sheet/plasteel
 	external_armour = /obj/item/mecha_part/part/durand/armour/brigand
 
-/datum/component/construction/reversible/mecha/combat/brigand/get_other_steps()
+/datum/component/construction/mecha/combat/brigand/get_other_steps()
 	. = ..()
 	. += list(
 		// 20
@@ -32,6 +32,6 @@
 		)
 	)
 
-/datum/component/construction/reversible/mecha/combat/brigand/spawn_result()
+/datum/component/construction/mecha/combat/brigand/spawn_result()
 	. = ..()
 	feedback_inc("mecha_brigand_created", 1)

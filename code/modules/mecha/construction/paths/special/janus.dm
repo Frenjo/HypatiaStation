@@ -1,17 +1,17 @@
 // Janus Chassis
-/datum/component/construction/mecha_chassis/janus
-	result = /datum/component/construction/reversible/mecha/special/janus
+/datum/component/construction/unordered/mecha_chassis/janus
+	result = /datum/component/construction/mecha/special/janus
 	steps = list(
-		list("key" = /obj/item/mecha_part/part/janus/torso),
-		list("key" = /obj/item/mecha_part/part/janus/head),
-		list("key" = /obj/item/mecha_part/part/janus/left_arm),
-		list("key" = /obj/item/mecha_part/part/janus/right_arm),
-		list("key" = /obj/item/mecha_part/part/janus/left_leg),
-		list("key" = /obj/item/mecha_part/part/janus/right_leg)
+		/obj/item/mecha_part/part/janus/torso,
+		/obj/item/mecha_part/part/janus/head,
+		/obj/item/mecha_part/part/janus/left_arm,
+		/obj/item/mecha_part/part/janus/right_arm,
+		/obj/item/mecha_part/part/janus/left_leg,
+		/obj/item/mecha_part/part/janus/right_leg
 	)
 
 // Janus
-/datum/component/construction/reversible/mecha/special/janus
+/datum/component/construction/mecha/special/janus
 	result = /obj/mecha/combat/phazon/janus
 
 	base_icon_state = "janus"
@@ -26,7 +26,7 @@
 	internal_armour = /obj/item/stack/sheet/durasteel
 	external_armour = /obj/item/stack/sheet/morphium
 
-/datum/component/construction/reversible/mecha/special/janus/get_circuit_steps()
+/datum/component/construction/mecha/special/janus/get_circuit_steps()
 	. = ..()
 	. += list(
 		list(
@@ -76,7 +76,7 @@
 		)
 	)
 
-/datum/component/construction/reversible/mecha/special/janus/get_stock_part_steps()
+/datum/component/construction/mecha/special/janus/get_stock_part_steps()
 	. += list(
 		list(
 			"desc" = "The Durand peripherals module is secured.",
@@ -110,6 +110,6 @@
 		)
 	)
 
-/datum/component/construction/reversible/mecha/special/janus/spawn_result()
+/datum/component/construction/mecha/special/janus/spawn_result()
 	. = ..()
 	feedback_inc("mecha_janus_created", 1)

@@ -4,8 +4,8 @@
 
 	matter_amounts = /datum/design/mechfab/part/dreadnought_chassis::materials
 
-	construct_type = /datum/component/construction/mecha_chassis/ripley/dreadnought
-	target_icon = 'icons/obj/mecha/construction/ripley.dmi'
+	construct_type = /datum/component/construction/unordered/mecha_chassis/ripley/dreadnought
+	target_icon = 'icons/obj/mecha/construction/durand.dmi'
 
 // Circuit Boards
 /obj/item/circuitboard/mecha/dreadnought

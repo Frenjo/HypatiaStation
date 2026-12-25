@@ -1,17 +1,17 @@
 // Imperion Chassis
-/datum/component/construction/mecha_chassis/imperion
-	result = /datum/component/construction/reversible/mecha/special/imperion
+/datum/component/construction/unordered/mecha_chassis/imperion
+	result = /datum/component/construction/mecha/special/imperion
 	steps = list(
-		list("key" = /obj/item/mecha_part/part/imperion/torso),
-		list("key" = /obj/item/mecha_part/part/imperion/head),
-		list("key" = /obj/item/mecha_part/part/imperion/left_arm),
-		list("key" = /obj/item/mecha_part/part/imperion/right_arm),
-		list("key" = /obj/item/mecha_part/part/imperion/left_leg),
-		list("key" = /obj/item/mecha_part/part/imperion/right_leg)
+		/obj/item/mecha_part/part/imperion/torso,
+		/obj/item/mecha_part/part/imperion/head,
+		/obj/item/mecha_part/part/imperion/left_arm,
+		/obj/item/mecha_part/part/imperion/right_arm,
+		/obj/item/mecha_part/part/imperion/left_leg,
+		/obj/item/mecha_part/part/imperion/right_leg
 	)
 
 // Imperion
-/datum/component/construction/reversible/mecha/special/imperion
+/datum/component/construction/mecha/special/imperion
 	result = /obj/mecha/combat/phazon/imperion
 
 	base_icon_state = "imperion"
@@ -26,7 +26,7 @@
 	internal_armour = /obj/item/stack/sheet/durasteel
 	external_armour = /obj/item/mecha_part/part/imperion/armour
 
-/datum/component/construction/reversible/mecha/special/imperion/get_circuit_steps()
+/datum/component/construction/mecha/special/imperion/get_circuit_steps()
 	. = ..()
 	. += list(
 		list(
@@ -54,7 +54,7 @@
 		)
 	)
 
-/datum/component/construction/reversible/mecha/special/imperion/get_stock_part_steps()
+/datum/component/construction/mecha/special/imperion/get_stock_part_steps()
 	. = list(
 		list(
 			"desc" = "The inner morphium layer is applied.",
@@ -119,7 +119,7 @@
 		)
 	)
 
-/datum/component/construction/reversible/mecha/special/imperion/get_other_steps()
+/datum/component/construction/mecha/special/imperion/get_other_steps()
 	. = list(
 		list(
 			"desc" = "\The [capacitor::name] has been absorbed.",
@@ -206,6 +206,6 @@
 		)
 	)
 
-/datum/component/construction/reversible/mecha/special/imperion/spawn_result()
+/datum/component/construction/mecha/special/imperion/spawn_result()
 	. = ..()
 	feedback_inc("mecha_imperion_created", 1)

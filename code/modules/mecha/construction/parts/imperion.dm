@@ -6,7 +6,7 @@
 	matter_amounts = /datum/design/mechfab/part/imperion_chassis::materials
 	origin_tech = /datum/design/mechfab/part/imperion_chassis::req_tech
 
-	construct_type = /datum/component/construction/mecha_chassis/imperion
+	construct_type = /datum/component/construction/unordered/mecha_chassis/imperion
 	target_icon = 'icons/obj/mecha/construction/imperion.dmi'
 
 /obj/item/mecha_part/part/imperion

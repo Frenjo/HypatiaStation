@@ -66,9 +66,9 @@
 
 /obj/item/inert_bag_of_holding/initialise()
 	. = ..()
-	add_component(/datum/component/construction/reversible/bag_of_holding)
+	add_component(/datum/component/construction/bag_of_holding)
 
-/datum/component/construction/reversible/bag_of_holding
+/datum/component/construction/bag_of_holding
 	result = /obj/item/backpack/holding
 
 	steps = list(
@@ -94,9 +94,3 @@
 			"back_message" = "disconnected artificial bluespace crystal"
 		)
 	)
-
-/obj/item/inert_bag_of_holding/attack_by(obj/item/I, mob/user)
-	GET_COMPONENT(construct, /datum/component/construction/reversible/bag_of_holding)
-	if(!construct?.action(I, user))
-		return ..()
-	return TRUE

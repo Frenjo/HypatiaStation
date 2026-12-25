@@ -1,7 +1,7 @@
 ////////////////////////////////
 ///// Construction datums //////
 ////////////////////////////////
-/datum/component/construction/reversible/mecha
+/datum/component/construction/mecha
 	radial_messages = TRUE // Displayed step messages should be visible to those nearby as well as the user.
 
 	var/base_icon_state = null
@@ -9,14 +9,18 @@
 	var/central_circuit = null
 	var/peripherals_circuit = null
 
-/datum/component/construction/reversible/mecha/initialise()
-	var/list/final_steps = steps // Not every exosuit has these.
-	steps = get_frame_steps() + get_circuit_steps() + get_stock_part_steps() + get_other_steps()
-	if(isnotnull(final_steps))
-		steps += final_steps
+/datum/component/construction/mecha/initialise()
+	steps = get_steps()
 	. = ..()
 
-/datum/component/construction/reversible/mecha/proc/get_frame_steps()
+/datum/component/construction/mecha/proc/get_steps()
+	RETURN_TYPE(/list)
+
+	. = get_frame_steps() + get_circuit_steps() + get_stock_part_steps() + get_other_steps()
+	if(isnotnull(steps)) // Not every exosuit has its own final steps.
+		. += steps
+
+/datum/component/construction/mecha/proc/get_frame_steps()
 	RETURN_TYPE(/list)
 
 	. = list(
@@ -49,7 +53,7 @@
 		)
 	)
 
-/datum/component/construction/reversible/mecha/proc/get_circuit_steps()
+/datum/component/construction/mecha/proc/get_circuit_steps()
 	RETURN_TYPE(/list)
 
 	. = list(
@@ -85,17 +89,17 @@
 		)
 	)
 
-/datum/component/construction/reversible/mecha/proc/get_stock_part_steps()
+/datum/component/construction/mecha/proc/get_stock_part_steps()
 	RETURN_TYPE(/list)
 
 	. = list()
 
-/datum/component/construction/reversible/mecha/proc/get_other_steps()
+/datum/component/construction/mecha/proc/get_other_steps()
 	RETURN_TYPE(/list)
 
 	. = list()
 
-/datum/component/construction/reversible/mecha/update_holder(step_index)
+/datum/component/construction/mecha/update_holder()
 	. = ..()
 	// By default, each step in mech construction has a single icon_state:
 	// "[base_icon_state][index - 1]"

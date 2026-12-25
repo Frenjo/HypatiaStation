@@ -1,19 +1,19 @@
 // Firefighter Chassis
-/datum/component/construction/mecha_chassis/firefighter
-	result = /datum/component/construction/reversible/mecha/firefighter
+/datum/component/construction/unordered/mecha_chassis/firefighter
+	result = /datum/component/construction/mecha/firefighter
 	steps = list(
-		list("key" = /obj/item/mecha_part/part/ripley/torso),
-		list("key" = /obj/item/mecha_part/part/ripley/left_arm),
-		list("key" = /obj/item/mecha_part/part/ripley/right_arm),
-		list("key" = /obj/item/mecha_part/part/ripley/left_leg),
-		list("key" = /obj/item/mecha_part/part/ripley/right_leg),
-		list("key" = /obj/item/clothing/suit/fire)
+		/obj/item/mecha_part/part/ripley/torso,
+		/obj/item/mecha_part/part/ripley/left_arm,
+		/obj/item/mecha_part/part/ripley/right_arm,
+		/obj/item/mecha_part/part/ripley/left_leg,
+		/obj/item/mecha_part/part/ripley/right_leg,
+		/obj/item/clothing/suit/fire
 	)
 
-/datum/component/construction/mecha_chassis/firefighter/custom_action(step, obj/item/used_item, mob/living/user)
+/datum/component/construction/unordered/mecha_chassis/firefighter/custom_action(key, obj/item/used_item, mob/living/user)
 	var/atom/holder = parent_datum
 	// This has to be very special snowflake for player-facing neatness reasons.
-	var/is_firesuit = used_item.type == /obj/item/clothing/suit/fire
+	var/is_firesuit = key == /obj/item/clothing/suit/fire
 	holder.balloon_alert_visible("[is_firesuit ? "added" : "connected"] [used_item.name]")
 	var/icon_to_use = is_firesuit ? 'icons/obj/mecha/parts/ripley.dmi' : used_item.icon
 	var/state_to_use = "[is_firesuit ? "firesuit" : used_item.icon_state]+o"
@@ -23,7 +23,7 @@
 	return TRUE
 
 // Firefighter
-/datum/component/construction/reversible/mecha/firefighter
+/datum/component/construction/mecha/firefighter
 	result = /obj/mecha/working/ripley/firefighter
 	steps = list(
 		// 9
@@ -92,6 +92,6 @@
 	central_circuit = /obj/item/circuitboard/mecha/ripley/main
 	peripherals_circuit = /obj/item/circuitboard/mecha/ripley/peripherals
 
-/datum/component/construction/reversible/mecha/firefighter/spawn_result()
+/datum/component/construction/mecha/firefighter/spawn_result()
 	. = ..()
 	feedback_inc("mecha_firefighter_created", 1)

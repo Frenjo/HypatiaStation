@@ -1,17 +1,17 @@
 // Phazon Chassis
-/datum/component/construction/mecha_chassis/phazon
-	result = /datum/component/construction/reversible/mecha/special/phazon
+/datum/component/construction/unordered/mecha_chassis/phazon
+	result = /datum/component/construction/mecha/special/phazon
 	steps = list(
-		list("key" = /obj/item/mecha_part/part/phazon/torso),
-		list("key" = /obj/item/mecha_part/part/phazon/head),
-		list("key" = /obj/item/mecha_part/part/phazon/left_arm),
-		list("key" = /obj/item/mecha_part/part/phazon/right_arm),
-		list("key" = /obj/item/mecha_part/part/phazon/left_leg),
-		list("key" = /obj/item/mecha_part/part/phazon/right_leg)
+		/obj/item/mecha_part/part/phazon/torso,
+		/obj/item/mecha_part/part/phazon/head,
+		/obj/item/mecha_part/part/phazon/left_arm,
+		/obj/item/mecha_part/part/phazon/right_arm,
+		/obj/item/mecha_part/part/phazon/left_leg,
+		/obj/item/mecha_part/part/phazon/right_leg
 	)
 
 // Phazon
-/datum/component/construction/reversible/mecha/special/phazon
+/datum/component/construction/mecha/special/phazon
 	result = /obj/mecha/combat/phazon
 
 	base_icon_state = "phazon"
@@ -26,6 +26,6 @@
 	internal_armour = /obj/item/stack/sheet/plasteel
 	external_armour = /obj/item/mecha_part/part/phazon/armour
 
-/datum/component/construction/reversible/mecha/special/phazon/spawn_result()
+/datum/component/construction/mecha/special/phazon/spawn_result()
 	. = ..()
 	feedback_inc("mecha_phazon_created", 1)

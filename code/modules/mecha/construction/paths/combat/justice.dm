@@ -1,16 +1,16 @@
 // Justice Chassis
-/datum/component/construction/mecha_chassis/justice
-	result = /datum/component/construction/reversible/mecha/combat/justice
+/datum/component/construction/unordered/mecha_chassis/justice
+	result = /datum/component/construction/mecha/combat/justice
 	steps = list(
-		list("key" = /obj/item/mecha_part/part/justice/torso),
-		list("key" = /obj/item/mecha_part/part/justice/left_arm),
-		list("key" = /obj/item/mecha_part/part/justice/right_arm),
-		list("key" = /obj/item/mecha_part/part/justice/left_leg),
-		list("key" = /obj/item/mecha_part/part/justice/right_leg)
+		/obj/item/mecha_part/part/justice/torso,
+		/obj/item/mecha_part/part/justice/left_arm,
+		/obj/item/mecha_part/part/justice/right_arm,
+		/obj/item/mecha_part/part/justice/left_leg,
+		/obj/item/mecha_part/part/justice/right_leg
 	)
 
 // Justice
-/datum/component/construction/reversible/mecha/combat/justice
+/datum/component/construction/mecha/combat/justice
 	result = /obj/mecha/combat/justice
 
 	base_icon_state = "justice"
@@ -19,7 +19,7 @@
 	capacitor = /obj/item/stock_part/capacitor/adv
 
 // This one is a weirdo and has no peripherals board.
-/datum/component/construction/reversible/mecha/combat/justice/get_circuit_steps()
+/datum/component/construction/mecha/combat/justice/get_circuit_steps()
 	. = list(
 		list(
 			"desc" = "The wiring is adjusted.",
@@ -53,7 +53,7 @@
 		)
 	)
 
-/datum/component/construction/reversible/mecha/combat/justice/get_other_steps()
+/datum/component/construction/mecha/combat/justice/get_other_steps()
 	. = list(
 		list(
 			"desc" = "The [capacitor::name] is secured.",
@@ -86,3 +86,7 @@
 			"back_message" = "unfastened external armour plates"
 		)
 	)
+
+/datum/component/construction/mecha/combat/justice/spawn_result()
+	. = ..()
+	feedback_inc("mecha_justice_created", 1)

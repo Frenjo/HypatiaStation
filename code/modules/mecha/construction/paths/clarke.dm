@@ -1,15 +1,15 @@
 // Clarke chassis
-/datum/component/construction/mecha_chassis/clarke
-	result = /datum/component/construction/reversible/mecha/clarke
+/datum/component/construction/unordered/mecha_chassis/clarke
+	result = /datum/component/construction/mecha/clarke
 	steps = list(
-		list("key" = /obj/item/mecha_part/part/clarke/torso),
-		list("key" = /obj/item/mecha_part/part/clarke/left_arm),
-		list("key" = /obj/item/mecha_part/part/clarke/right_arm),
-		list("key" = /obj/item/mecha_part/part/clarke/treads)
+		/obj/item/mecha_part/part/clarke/torso,
+		/obj/item/mecha_part/part/clarke/left_arm,
+		/obj/item/mecha_part/part/clarke/right_arm,
+		/obj/item/mecha_part/part/clarke/treads
 	)
 
 // Clarke
-/datum/component/construction/reversible/mecha/clarke
+/datum/component/construction/mecha/clarke
 	result = /obj/mecha/working/clarke
 	steps = list(
 		// 9
@@ -69,6 +69,6 @@
 	central_circuit = /obj/item/circuitboard/mecha/clarke/main
 	peripherals_circuit = /obj/item/circuitboard/mecha/clarke/peripherals
 
-/datum/component/construction/reversible/mecha/clarke/spawn_result()
+/datum/component/construction/mecha/clarke/spawn_result()
 	. = ..()
 	feedback_inc("mecha_clarke_created", 1)

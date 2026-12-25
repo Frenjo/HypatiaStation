@@ -135,6 +135,10 @@ PROCESS_DEF(garbage)
 /datum/gas_mixture/finalize_qdel()
 	queue_for_garbage()
 
+// These can delete themselves partway through doing something, which would stop them from finishing it.
+/datum/component/finalize_qdel()
+	queue_for_garbage()
+
 /datum/pipeline/finalize_qdel()
 	queue_for_garbage()
 

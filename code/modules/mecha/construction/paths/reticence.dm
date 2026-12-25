@@ -1,76 +1,83 @@
 // Chassis
-/datum/component/construction/mecha_chassis/reticence
+/datum/component/construction/unordered/mecha_chassis/reticence
+	result = /datum/component/construction/mecha/reticence
 	steps = list(
-		list("key" = /obj/item/mecha_part/part/reticence/torso),
-		list("key" = /obj/item/mecha_part/part/reticence/head),
-		list("key" = /obj/item/mecha_part/part/reticence/left_arm),
-		list("key" = /obj/item/mecha_part/part/reticence/right_arm),
-		list("key" = /obj/item/mecha_part/part/reticence/left_leg),
-		list("key" = /obj/item/mecha_part/part/reticence/right_leg)
+		/obj/item/mecha_part/part/reticence/torso,
+		/obj/item/mecha_part/part/reticence/head,
+		/obj/item/mecha_part/part/reticence/left_arm,
+		/obj/item/mecha_part/part/reticence/right_arm,
+		/obj/item/mecha_part/part/reticence/left_leg,
+		/obj/item/mecha_part/part/reticence/right_leg
 	)
-
-/datum/component/construction/mecha_chassis/reticence/spawn_result()
-	var/obj/item/mecha_part/chassis/const_holder = parent_datum
-	const_holder.remove_component(src)
-	const_holder.add_component(/datum/component/construction/mecha_reticence)
-	const_holder.density = TRUE
 
 // Reticence
-/datum/component/construction/mecha_reticence
+// This has its own steps instead of the usual ones, none of which can be undone.
+/datum/component/construction/mecha/reticence
 	result = /obj/mecha/combat/reticence
 	steps = list(
-		list("key" = /obj/item/toy/crayon/mime),							//1
-		list("key" = /obj/item/clothing/head/beret),						//2
-		list("key" = /obj/item/toy/crayon/mime),							//3
-		list("key" = /obj/item/clothing/mask/gas/mime),						//4
-		list("key" = /obj/item/toy/crayon/mime),							//5
-		list("key" = /obj/item/clothing/suit/suspenders),					//6
-		list("key" = /decl/tool/screwdriver),								//7
-		list("key" = /obj/item/circuitboard/mecha/reticence/targeting),		//8
-		list("key" = /decl/tool/screwdriver),								//9
-		list("key" = /obj/item/circuitboard/mecha/reticence/peripherals),	//10
-		list("key" = /decl/tool/screwdriver),								//11
-		list("key" = /obj/item/circuitboard/mecha/reticence/main),			//12
-		list("key" = /obj/item/toy/crayon/mime)								//13
+		list(
+			"key" = /obj/item/toy/crayon/mime,
+			"message" = "..."
+		),
+		list(
+			"key" = /obj/item/circuitboard/mecha/reticence/main,
+			"action" = CONSTRUCTION_ACTION_DELETE,
+			"message" = "installed central control module"
+		),
+		list(
+			"key" = /decl/tool/screwdriver,
+			"message" = "secured central control module"
+		),
+		list(
+			"key" = /obj/item/circuitboard/mecha/reticence/peripherals,
+			"action" = CONSTRUCTION_ACTION_DELETE,
+			"message" = "installed peripherals control module"
+		),
+		list(
+			"key" = /decl/tool/screwdriver,
+			"message" = "secured peripherals control module"
+		),
+		list(
+			"key" = /obj/item/circuitboard/mecha/reticence/targeting,
+			"action" = CONSTRUCTION_ACTION_DELETE,
+			"message" = "installed targeting module"
+		),
+		list(
+			"key" = /decl/tool/screwdriver,
+			"message" = "secured targeting module"
+		),
+		list(
+			"key" = /obj/item/clothing/suit/suspenders,
+			"action" = CONSTRUCTION_ACTION_DELETE,
+			"message" = "added suspenders"
+		),
+		list(
+			"key" = /obj/item/toy/crayon/mime,
+			"message" = "..."
+		),
+		list(
+			"key" = /obj/item/clothing/mask/gas/mime,
+			"action" = CONSTRUCTION_ACTION_DELETE,
+			"message" = "added mime mask"
+		),
+		list(
+			"key" = /obj/item/toy/crayon/mime,
+			"message" = "..."
+		),
+		list(
+			"key" = /obj/item/clothing/head/beret,
+			"action" = CONSTRUCTION_ACTION_DELETE,
+			"message" = "added beret"
+		),
+		list(
+			"key" = /obj/item/toy/crayon/mime,
+			"message" = "..."
+		)
 	)
 
-/datum/component/construction/mecha_reticence/custom_action(step, obj/item/used_item, mob/living/user)
-	if(!..())
-		return FALSE
+/datum/component/construction/mecha/reticence/get_steps()
+	return steps
 
-	var/atom/holder = parent_datum
-
-	if(istype(used_item, /obj/item/toy/crayon/mime))
-		holder.balloon_alert_visible("...")
-		return TRUE
-
-	switch(step)
-		if(12)
-			holder.balloon_alert_visible("installed central control module")
-			qdel(used_item)
-		if(11)
-			holder.balloon_alert_visible("secured central control module")
-		if(10)
-			holder.balloon_alert_visible("installed peripherals control module")
-			qdel(used_item)
-		if(9)
-			holder.balloon_alert_visible("secured peripherals control module")
-		if(8)
-			holder.balloon_alert_visible("installed targeting module")
-			qdel(used_item)
-		if(7)
-			holder.balloon_alert_visible("secured targeting module")
-		if(6)
-			holder.balloon_alert_visible("added suspenders")
-			qdel(used_item)
-		if(4)
-			holder.balloon_alert_visible("added mime mask")
-			qdel(used_item)
-		if(2)
-			holder.balloon_alert_visible("added beret")
-			qdel(used_item)
-	return TRUE
-
-/datum/component/construction/mecha_reticence/spawn_result()
+/datum/component/construction/mecha/reticence/spawn_result()
 	. = ..()
 	feedback_inc("mecha_reticence_created", 1)
