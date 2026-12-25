@@ -11,12 +11,6 @@
 
 	light_color = "#315ab4"
 
-	var/list/tracked
-
-/obj/machinery/computer/crew/New()
-	. = ..()
-	tracked = list()
-
 /obj/machinery/computer/crew/attack_ai(mob/user)
 	attack_hand(user)
 	ui_interact(user)
@@ -55,47 +49,46 @@
 	if(stat & (BROKEN|NOPOWER))
 		return
 	user.set_machine(src)
-	scan()
-	var/alist/data = alist()
-	var/list/crewmembers = list()
+	open_crew_monitor(user, src, z, ui_key, ui)
 
-	for(var/obj/item/clothing/under/C in tracked)
-		var/turf/pos = GET_TURF(C)
-		if(isnotnull(C) && C.has_sensor && pos?.z == z && C.sensor_mode)
-			if(ishuman(C.loc))
-				var/mob/living/carbon/human/H = C.loc
-				var/area/crew_area = GET_AREA(H)
-				var/alist/crew_data = alist(
-					"sensor_type" = C.sensor_mode,
-					"dead" = H.stat > 1,
-					"oxy" = round(H.getOxyLoss(), 1),
-					"tox" = round(H.getToxLoss(), 1),
-					"fire" = round(H.getFireLoss(), 1),
-					"brute" = round(H.getBruteLoss(), 1),
-					"name" = isnotnull(H.id_store) ? H.id_store.name : "Unknown",
-					"area" = crew_area.name,
-					"x" = pos.x,
-					"y" = pos.y
-				)
-
-				// Works around list += list2 merging lists; it's not pretty but it works
-				crewmembers += "temporary item"
-				crewmembers[length(crewmembers)] = crew_data
-
-	crewmembers = sortByKey(crewmembers, "name")
-	data["crewmembers"] = crewmembers
-
-	ui = global.PCnanoui.try_update_ui(user, src, ui_key, ui, data)
+/*
+ * Crew Monitor
+ *
+ * Opens or updates the window which lists everybody on the provided Z-level whose suit sensors are on.
+ * The source is whatever the window belongs to, which its ui_interact() should call this from.
+ */
+/proc/open_crew_monitor(mob/user, datum/source, z_level, ui_key, datum/nanoui/ui)
+	var/alist/data = alist("crewmembers" = get_crew_monitor_data(z_level))
+	ui = global.PCnanoui.try_update_ui(user, source, ui_key, ui, data)
 	if(isnull(ui))
-		ui = new /datum/nanoui(user, src, ui_key, "crew_monitor.tmpl", "Crew Monitoring Computer", 900, 600)
+		ui = new /datum/nanoui(user, source, ui_key, "crew_monitor.tmpl", "Crew Monitoring Computer", 900, 600)
 		ui.set_initial_data(data)
 		ui.open()
-		// should make the UI auto-update; doesn't seem to?
 		ui.set_auto_update()
 
-/obj/machinery/computer/crew/proc/scan()
-	for(var/mob/living/carbon/human/H in GLOBL.mob_list)
-		var/obj/item/clothing/under/C = H.wear_uniform
-		if(C?.has_sensor)
-			tracked |= C
-	return TRUE
+/proc/get_crew_monitor_data(z_level)
+	RETURN_TYPE(/list)
+
+	. = list()
+	for(var/mob/living/carbon/human/crewmember in GLOBL.mob_list)
+		var/obj/item/clothing/under/uniform = crewmember.wear_uniform
+		if(!uniform?.has_sensor || !uniform.sensor_mode)
+			continue
+		var/turf/position = GET_TURF(crewmember)
+		if(position?.z != z_level)
+			continue
+
+		var/area/crew_area = GET_AREA(crewmember)
+		. += list(alist(
+			"sensor_type" = uniform.sensor_mode,
+			"dead" = crewmember.stat == DEAD,
+			"oxy" = round(crewmember.getOxyLoss(), 1),
+			"tox" = round(crewmember.getToxLoss(), 1),
+			"fire" = round(crewmember.getFireLoss(), 1),
+			"brute" = round(crewmember.getBruteLoss(), 1),
+			"name" = isnotnull(crewmember.id_store) ? crewmember.id_store.name : "Unknown",
+			"area" = crew_area.name,
+			"x" = position.x,
+			"y" = position.y
+		))
+	return sortByKey(., "name")

@@ -12,6 +12,24 @@
 /mob/living/silicon/proc/show_laws(everyone = FALSE)
 	return
 
+// Returns our laws for showing in windows, in the same order that show_laws() has them.
+/mob/living/silicon/proc/get_law_ui_data()
+	RETURN_TYPE(/list)
+
+	var/static/ion_number = ionnum() // This would change with every update otherwise.
+
+	. = list()
+	if(isnotnull(laws.zeroth))
+		. += list(alist("number" = "0", "text" = laws.zeroth))
+	for(var/law in laws.ion)
+		if(length(law))
+			. += list(alist("number" = ion_number, "text" = law))
+	var/number = 1
+	for(var/law in laws.inherent + laws.supplied)
+		if(length(law))
+			. += list(alist("number" = "[number]", "text" = law))
+			number++
+
 // The second law is shown to any cyborgs which are synced to us, instead of the first.
 /mob/living/silicon/proc/set_zeroth_law(law, law_borg)
 	laws_sanity_check()

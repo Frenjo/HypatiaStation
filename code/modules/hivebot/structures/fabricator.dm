@@ -185,7 +185,7 @@
 	. = ..()
 	if(is_busy())
 		var/time_needed = get_time_needed()
-		. += list(get_hivebot_bar("Progress", progress / time_needed * 100, "[round(progress / (1 SECOND))] of [round(time_needed / (1 SECOND))] seconds", null, "good"))
+		. += list(get_ui_bar("Progress", progress / time_needed * 100, "[round(progress / (1 SECOND))] of [round(time_needed / (1 SECOND))] seconds", null, "good"))
 
 /obj/machinery/hivebot/fabricator/get_ui_data(mob/living/silicon/hivebot_mainframe/mainframe)
 	. = ..()

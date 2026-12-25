@@ -54,6 +54,11 @@
 .fabMain .fabIcon { zoom: 2; margin-right: 5px; }
 .fabMain + .fabSide { width: 300px; }
 
+/* A row of tabs along the top. */
+.fabTabs { display: flex; }
+.fabTabs .link { float: none; flex: 1; margin: 0 2px 0 0; padding: 3px 4px 6px; }
+.fabTabs .link:last-child { margin-right: 0; }
+
 /* Dark scrollbars, for anything which keeps its scroll position. */
 [data-scroll]::-webkit-scrollbar { width: 10px; height: 10px; }
 [data-scroll]::-webkit-scrollbar-track { background: #11181f; }

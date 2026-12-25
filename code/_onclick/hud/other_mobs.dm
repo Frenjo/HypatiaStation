@@ -8,15 +8,6 @@
 		/decl/hud_element/blind/brain
 	)
 
-/datum/hud/ai
-	layout = /decl/hud_data/ai
-
-/decl/hud_data/ai
-	elements = list(
-		/decl/hud_element/blind/ai,
-		/decl/hud_element/flash/ai
-	)
-
 /datum/hud/blob
 	layout = /decl/hud_data/blob
 

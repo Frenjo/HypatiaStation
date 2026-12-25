@@ -10,7 +10,6 @@
 		return
 	set_stat(CONSCIOUS)
 	tod = null
-	add_silicon_verbs()
 	update_canmove()
 	updateicon()
 

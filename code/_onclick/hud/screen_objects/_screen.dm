@@ -24,6 +24,10 @@
 		return FALSE
 	return TRUE
 
+// AIs move their view to whatever they double click, but these aren't anywhere.
+/atom/movable/screen/move_camera_by_click()
+	return
+
 // Updates this to show how the owner of the HUD is doing.
 /atom/movable/screen/proc/update_status(mob/living/owner)
 	return

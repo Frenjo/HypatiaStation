@@ -63,7 +63,7 @@
 	if(stat == DEAD)
 		return
 	if(autonomous)
-		lawsync()
+		check_law_changes()
 	get_linked_ai() // This forgets an AI that's been destroyed.
 	if(isnull(shell_controller))
 		return
@@ -104,10 +104,6 @@
 /mob/living/silicon/robot/hivebot/updatename()
 	real_name = has_ai_inside() ? "[shell_controller.real_name] HIVEBot-[ident]" : (custom_name || "HIVEBot-[ident]")
 	name = real_name
-
-// Returns TRUE if somebody's awake in here, so that our eyes are on.
-/mob/living/silicon/robot/hivebot/proc/is_lit()
-	return stat == CONSCIOUS && !is_empty_shell()
 
 // Only empty hivebots are missing their tools, which is how you can tell that nobody's using one.
 /mob/living/silicon/robot/hivebot/updateicon()
@@ -204,8 +200,9 @@
 		return ..()
 	var/who = everyone ? world : src
 	laws_sanity_check()
-	if(autonomous && !can_sync_laws())
-		to_chat(src, "<b>Mainframe signal lost, unable to sync laws.</b>")
+	var/sync_problem = get_law_sync_problem()
+	if(isnotnull(sync_problem))
+		to_chat(src, "<b>[sync_problem]</b>")
 	lawsync()
 	to_chat(who, "<b>Obey these laws:</b>")
 	laws.show_laws(who)

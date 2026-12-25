@@ -112,8 +112,8 @@
 	if(is_working() && output)
 		time_text = "[get_minutes_text(ceil((fuel * burn_time + burn_time_left) * GENERATOR_BURN_POWER / output / (1 MINUTE)))] left"
 	. += list(
-		get_hivebot_bar("Output", output / power_gen * 100, get_kilowatt_text(output), "of [get_kilowatt_text(power_gen)]", "good"),
-		get_hivebot_bar("Fuel", fuel / max_fuel * 100, time_text, "[fuel] / [max_fuel]", fuel > 7 ? "good" : (fuel > 3 ? "average" : "bad"))
+		get_ui_bar("Output", output / power_gen * 100, get_kilowatt_text(output), "of [get_kilowatt_text(power_gen)]", "good"),
+		get_ui_bar("Fuel", fuel / max_fuel * 100, time_text, "[fuel] / [max_fuel]", fuel > 7 ? "good" : (fuel > 3 ? "average" : "bad"))
 	)
 
 /obj/machinery/hivebot/power_source/generator/get_part_effect(part_type, rating)

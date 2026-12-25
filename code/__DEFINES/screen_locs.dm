@@ -34,6 +34,31 @@
 #define UI_HIVEBOT_BUILD(OFFSET) "CENTER:[16 + (OFFSET)], SOUTH:21"
 #define UI_HIVEBOT_MATERIAL(OFFSET) "CENTER:[16 + (OFFSET)], SOUTH+1:20"
 
+/*
+ * AIs
+ *
+ * These are in a row along the bottom of the screen, in three groups with a gap between them.
+ */
+#define UI_AI_SENSORS "WEST, SOUTH:6"
+#define UI_AI_CAMERA_LIGHT "WEST+1, SOUTH:6"
+#define UI_AI_TRACK "WEST+2, SOUTH:6"
+#define UI_AI_CAMERA_LIST "WEST+3, SOUTH:6"
+
+#define UI_AI_CREW_MONITOR "WEST+5, SOUTH:6"
+#define UI_AI_MANIFEST "WEST+6, SOUTH:6"
+#define UI_AI_ALERTS "WEST+7, SOUTH:6"
+
+#define UI_AI_CORE "WEST+9, SOUTH:6"
+#define UI_AI_CALL_SHUTTLE "WEST+10, SOUTH:6"
+#define UI_AI_ANNOUNCEMENT "WEST+11, SOUTH:6"
+#define UI_AI_STATE_LAWS "WEST+12, SOUTH:6"
+#define UI_AI_PDA_SEND "WEST+13, SOUTH:6"
+#define UI_AI_PDA_LOG "WEST+14, SOUTH:6"
+
+// These are only half as wide, and their pictures are on the right side of the tile.
+#define UI_AI_LANGUAGES "WEST+13:30, SOUTH+1:6"
+#define UI_AI_NOTES "WEST+13:30, SOUTH+1:22"
+
 // Lower Left (Persistent Menu)
 #define UI_INVENTORY_TOGGLE "WEST:6, SOUTH:5"
 

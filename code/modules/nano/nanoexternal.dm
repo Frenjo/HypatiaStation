@@ -55,3 +55,20 @@
   */
 /datum/proc/get_nanoui_status(mob/user)
 	return null
+
+// Returns the data for one of the window's bars, which show a percentage unless they're given some text. The amount goes on the right.
+/proc/get_ui_bar(label, percent, text = null, amount = null, bar_class = null)
+	RETURN_TYPE(/alist)
+
+	percent = clamp(round(percent), 0, 100)
+	if(isnull(bar_class))
+		bar_class = percent > 60 ? "good" : (percent > 25 ? "average" : "bad")
+	text ||= "[percent]%"
+	if(isnotnull(amount))
+		text += "<span class='exoAmount'>[amount]</span>"
+	return alist(
+		"label" = label,
+		"percent" = percent,
+		"text" = text,
+		"bar_class" = bar_class
+	)

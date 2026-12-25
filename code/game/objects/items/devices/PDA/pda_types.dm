@@ -193,12 +193,8 @@
 	ownjob = newjob
 	name = newname + " (" + ownjob + ")"
 
-// AI verb and proc for sending PDA messages.
-/obj/item/pda/ai/verb/cmd_send_pdamesg()
-	set category = PANEL_AI_IM
-	set name = "Send Message"
-	set src in usr
-
+// Asks the user who they want to send a message to.
+/obj/item/pda/ai/proc/pick_message_target()
 	if(usr.stat == DEAD)
 		to_chat(usr, "You can't send PDA messages because you are dead!")
 		return
@@ -210,33 +206,21 @@
 		var/selected = plist[c]
 		create_message(usr, selected)
 
-/obj/item/pda/ai/verb/cmd_toggle_pda_receiver()
-	set category = PANEL_AI_IM
-	set name = "Toggle Sender/Receiver"
-	set src in usr
-
+/obj/item/pda/ai/proc/toggle_receiver()
 	if(usr.stat == DEAD)
 		to_chat(usr, "You can't do that because you are dead!")
 		return
 	toff = !toff
 	to_chat(usr, SPAN_NOTICE("PDA sender/receiver toggled [(toff ? "Off" : "On")]!"))
 
-/obj/item/pda/ai/verb/cmd_toggle_pda_silent()
-	set category = PANEL_AI_IM
-	set name = "Toggle Ringer"
-	set src in usr
-
+/obj/item/pda/ai/proc/toggle_ringer()
 	if(usr.stat == DEAD)
 		to_chat(usr, "You can't do that because you are dead!")
 		return
 	silent = !silent
 	to_chat(usr, SPAN_NOTICE("PDA ringer toggled [(silent ? "Off" : "On")]!"))
 
-/obj/item/pda/ai/verb/cmd_show_message_log()
-	set category = PANEL_AI_IM
-	set name = "Show Message Log"
-	set src in usr
-
+/obj/item/pda/ai/proc/show_message_log()
 	if(usr.stat == DEAD)
 		to_chat(usr, "You can't do that because you are dead!")
 		return
@@ -249,5 +233,35 @@
 	HTML += "</body></html>"
 	SHOW_BROWSER(usr, HTML, "window=log;size=400x444;border=1;can_resize=1;can_close=1;can_minimize=0")
 
-/obj/item/pda/ai/pai
+// Robots have all of these in their panel, but AIs only have buttons for messages so they need verbs for the rest.
+/obj/item/pda/ai/core/verb/cmd_toggle_pda_receiver()
+	set category = PANEL_AI_IM
+	set name = "Toggle Sender/Receiver"
+	set src in usr
+
+	toggle_receiver()
+
+/obj/item/pda/ai/core/verb/cmd_toggle_pda_silent()
+	set category = PANEL_AI_IM
+	set name = "Toggle Ringer"
+	set src in usr
+
+	toggle_ringer()
+
+// pAIs don't have either.
+/obj/item/pda/ai/core/pai
 	ttone = "assist"
+
+/obj/item/pda/ai/core/pai/verb/cmd_send_pdamesg()
+	set category = PANEL_AI_IM
+	set name = "Send Message"
+	set src in usr
+
+	pick_message_target()
+
+/obj/item/pda/ai/core/pai/verb/cmd_show_message_log()
+	set category = PANEL_AI_IM
+	set name = "Show Message Log"
+	set src in usr
+
+	show_message_log()

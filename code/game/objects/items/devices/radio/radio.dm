@@ -145,7 +145,7 @@ var/GLOBAL_RADIO_TYPE = 1 // radio type to use
 
 			var/mob/living/tracker = usr
 			while(tracker.cameraFollow == target)
-				to_chat(usr, "Target is not on or near any active cameras on the station. We'll check again in 5 seconds (unless you use the cancel-camera verb).")
+				to_chat(usr, "Target is not on or near any active cameras on the station. We'll check again in 5 seconds (unless you use the AI Core button).")
 				sleep(40)
 				continue
 		return

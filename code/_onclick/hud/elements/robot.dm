@@ -1,5 +1,6 @@
 /decl/hud_element/robot_lights
 	screen_type = /atom/movable/screen/robot/lights
+	updates = TRUE
 
 /decl/hud_element/robot_radio
 	screen_type = /atom/movable/screen/robot/radio

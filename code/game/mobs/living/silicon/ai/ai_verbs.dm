@@ -2,26 +2,34 @@
  * AI Verbs
  */
 GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
-	/mob/living/silicon/ai/proc/ai_call_shuttle,
 	/mob/living/silicon/ai/proc/ai_cancel_call,
 	/mob/living/silicon/ai/proc/ai_network_change,
 	/mob/living/silicon/ai/proc/ai_statuschange,
-	/mob/living/silicon/ai/proc/ai_hologram_change,
-
-	/mob/living/silicon/ai/proc/ai_camera_track,
-	/mob/living/silicon/ai/proc/ai_camera_list,
-	/mob/living/silicon/ai/proc/toggle_camera_light
+	/mob/living/silicon/ai/proc/ai_hologram_change
 ))
+
+// Verbs which every other mob has, but AIs have buttons for instead. See /atom/movable/screen/ai.
+// Overridden verbs need to be listed separately from the original ones.
+GLOBAL_GLOBL_LIST_INIT(ai_verbs_replaced, list(
+	/mob/verb/check_languages,
+	/mob/living/silicon/check_languages,
+	/mob/verb/memory,
+	/mob/living/verb/cancel_camera,
+	/mob/living/silicon/ai/cancel_camera
+))
+
+/mob/living/silicon/ai/add_silicon_verbs()
+	. = ..()
+	verbs.Remove(GLOBL.ai_verbs_replaced)
 
 /mob/living/silicon/ai/proc/add_ai_verbs()
 	verbs |= GLOBL.ai_verbs_default
 	if(CONFIG_GET(/decl/configuration_entry/allow_ai_shells))
-		verbs |= /mob/living/silicon/ai/proc/deploy_to_shell
 		shell_action = new /datum/action/deploy_to_shell(src)
 		shell_action.grant(src)
 
 /mob/living/silicon/ai/proc/remove_ai_verbs()
-	verbs.Remove(GLOBL.ai_verbs_default, /mob/living/silicon/ai/proc/deploy_to_shell)
+	verbs.Remove(GLOBL.ai_verbs_default)
 	QDEL_NULL(shell_action)
 
 /*
@@ -67,9 +75,6 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
  * Call Emergency Shuttle
  */
 /mob/living/silicon/ai/proc/ai_call_shuttle()
-	set category = PANEL_AI_COMMANDS
-	set name = "Call Emergency Shuttle"
-
 	if(stat == DEAD)
 		to_chat(src, "You can't call the shuttle because you are dead!")
 		return
@@ -103,13 +108,7 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 
 	cancel_call_proc(src)
 
-/*
- * Cancel Camera View
- */
 /mob/living/silicon/ai/cancel_camera()
-	set category = PANEL_AI_COMMANDS
-	set name = "Cancel Camera View"
-
 	//cameraFollow = null
 	view_core()
 
@@ -249,15 +248,28 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 	apc.malfvacate()
 
 /*
+ * Crew Monitor
+ */
+/mob/living/silicon/ai/proc/show_crew_monitor()
+	if(control_disabled)
+		to_chat(src, SPAN_WARNING("Wireless control is disabled!"))
+		return
+
+	ui_interact(src)
+
+/mob/living/silicon/ai/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
+	if(user != src || stat != CONSCIOUS || control_disabled)
+		ui?.close()
+		return
+
+	open_crew_monitor(src, src, GET_TURF_Z(src), ui_key, ui)
+
+/*
  * Toggle Camera Light
  *
  * Toggles the luminosity and applies it by re-entereing the camera.
  */
 /mob/living/silicon/ai/proc/toggle_camera_light()
-	set category = PANEL_AI_COMMANDS
-	set name = "Toggle Camera Light"
-	set desc = "Toggles the light on the camera the AI is looking through."
-
 	camera_light_on = !camera_light_on
 	to_chat(src, "Camera lights [camera_light_on ? "activated" : "deactivated"].")
 	if(!camera_light_on)

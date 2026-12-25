@@ -1,55 +1,26 @@
-/mob/living/silicon/ai/proc/get_camera_list()
-	if(stat == DEAD)
-		return
+// Asks our player which camera they want to look through.
+/mob/living/silicon/ai/proc/choose_camera()
+	var/list/obj/machinery/camera/sorted_cameras = list()
+	for_no_type_check(var/obj/machinery/camera/camera, global.CTcameranet.cameras)
+		if(length(camera.network & network))
+			sorted_cameras.Add(camera)
+	camera_sort(sorted_cameras)
 
-	var/list/L = list()
-	for_no_type_check(var/obj/machinery/camera/C, global.CTcameranet.cameras)
-		L.Add(C)
+	var/list/options = list()
+	for_no_type_check(var/obj/machinery/camera/camera, sorted_cameras)
+		options["[camera.c_tag][(camera.can_use() ? null : " (Deactivated)")]"] = camera
 
-	camera_sort(L)
+	var/choice = input(src, "Which camera do you want to look through?", "Show Camera List") as null | anything in options
+	if(isnotnull(choice))
+		switchCamera(options[choice])
 
-	var/list/T = list()
-	T["Cancel"] = "Cancel"
-	for(var/obj/machinery/camera/C in L)
-		var/list/tempnetwork = C.network & network
-		if(length(tempnetwork))
-			T["[C.c_tag][(C.can_use() ? null : " (Deactivated)")]"] = C
-
-	track = new()
-	track.cameras = T
-	return T
-
-
-/mob/living/silicon/ai/proc/ai_camera_list(camera in get_camera_list())
-	set category = PANEL_AI_COMMANDS
-	set name = "Show Camera List"
-
-	if(stat == DEAD)
-		to_chat(src, SPAN_WARNING("You can't list the cameras because you are dead!"))
-		return
-
-	if(!camera || camera == "Cancel")
-		return FALSE
-
-	var/obj/machinery/camera/C = track.cameras[camera]
-	track = null
-	eyeobj.setLoc(C)
-
-	return
-
-// Used to allow the AI is write in mob names/camera name from the CMD line.
-/datum/trackable
-	var/list/names = list()
-	var/list/namecounts = list()
-	var/list/humans = list()
-	var/list/others = list()
-	var/list/cameras = list()
-
+// Returns everybody that we could follow by their name, sorted with people first.
 /mob/living/silicon/ai/proc/trackable_mobs()
-	if(usr.stat == DEAD)
-		return list()
+	RETURN_TYPE(/list)
 
-	var/datum/trackable/TB = new()
+	var/list/name_counts = list()
+	var/list/people = list()
+	var/list/others = list()
 	for(var/mob/living/M in GLOBL.mob_list)
 		// Easy checks first.
 		// Don't detect mobs on CentCom. The wizard's den is on an admin level as well, so we only need this.
@@ -58,7 +29,7 @@
 			continue
 		if(isnotplayerlevel(T.z))
 			continue
-		if(M == usr)
+		if(M == src)
 			continue
 		if(M.invisibility)//cloaked
 			continue
@@ -82,35 +53,30 @@
 			continue
 
 		var/name = M.name
-		if(name in TB.names)
-			TB.namecounts[name]++
-			name = "[name] ([TB.namecounts[name]])"
+		if(name in name_counts)
+			name_counts[name]++
+			name = "[name] ([name_counts[name]])"
 		else
-			TB.names.Add(name)
-			TB.namecounts[name] = 1
+			name_counts[name] = 1
 		if(human)
-			TB.humans[name] = M
+			people[name] = M
 		else
-			TB.others[name] = M
+			others[name] = M
 
-	var/list/targets = sortList(TB.humans) + sortList(TB.others)
-	track = TB
-	return targets
+	. = list()
+	for(var/name in sortList(people) + sortList(others)) // Sorting only keeps the names.
+		.[name] = people[name] || others[name]
 
-/mob/living/silicon/ai/proc/ai_camera_track(target_name in trackable_mobs())
-	set category = PANEL_AI_COMMANDS
-	set name = "Track With Camera"
-	set desc = "Select who you would like to track."
-
-	if(stat == DEAD)
-		to_chat(src, SPAN_WARNING("You can't track with camera because you are dead!"))
+// Asks our player who they want to follow.
+/mob/living/silicon/ai/proc/choose_tracked_mob()
+	var/list/targets = trackable_mobs()
+	if(!length(targets))
+		to_chat(src, SPAN_WARNING("There's nobody in view of any cameras."))
 		return
-	if(!target_name)
-		cameraFollow = null
 
-	var/mob/target = (isnull(track.humans[target_name]) ? track.others[target_name] : track.humans[target_name])
-	track = null
-	ai_actual_track(target)
+	var/choice = input(src, "Who do you want to track?", "Track With Camera") as null | anything in targets
+	if(isnotnull(choice))
+		ai_actual_track(targets[choice])
 
 /mob/living/silicon/ai/proc/ai_actual_track(mob/living/target)
 	if(!istype(target))
@@ -179,7 +145,8 @@
 
 
 /mob/living/silicon/ai/attack_ai(mob/user)
-	ai_camera_list()
+	if(user == src)
+		choose_camera()
 
 /proc/camera_sort(list/L)
 	var/obj/machinery/camera/a

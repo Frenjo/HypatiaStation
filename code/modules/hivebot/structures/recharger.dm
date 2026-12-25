@@ -57,7 +57,7 @@
 /obj/machinery/hivebot/recharger/get_ui_bars()
 	. = ..()
 	if(isnotnull(occupant?.cell))
-		. += list(get_hivebot_bar("[occupant]'s power cell", occupant.cell.percent()))
+		. += list(get_ui_bar("[occupant]'s power cell", occupant.cell.percent()))
 
 /obj/machinery/hivebot/recharger/get_part_effect(part_type, rating)
 	switch(part_type)

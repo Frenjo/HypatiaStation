@@ -1,0 +1,43 @@
+/* The robot panel (robot_panel.tmpl), which also uses fabrication.css, exosuit.css and hivebot.css. */
+
+#mainTemplate { display: block; height: auto; }
+
+/* Status */
+.robotColumns { display: flex; }
+.robotColumns .fabPanel { box-sizing: border-box; }
+.robotStatus { flex: none; width: 236px; margin-right: 6px; }
+.robotStatus .displayBar { float: none; width: 100%; box-sizing: border-box; height: 18px; margin: 0 0 4px; }
+.robotDetails { min-width: 0; line-height: 16px; }
+.robotDetails .fabMuted { padding-top: 4px; }
+.robotActions { flex: 1; min-width: 0; }
+.robotActions .exoLabel { width: 78px; }
+.robotActions .exoRow .link { line-height: 20px; margin: 0 2px 2px 0; }
+.robotLawProblem { line-height: 16px; padding-bottom: 5px; }
+.robotLaws { max-height: 152px; overflow-y: auto; line-height: 16px; }
+.robotLawProblem + .robotLaws { max-height: 131px; }
+.robotLaws div { padding: 0 6px 5px 20px; text-indent: -18px; }
+
+/* Parts */
+.robotPart { display: flex; align-items: center; min-height: 28px; border-bottom: 1px solid #22303d; }
+.robotPart:last-child { border: 0; }
+.robotPart > div { width: 78px; }
+.robotPart > .robotPartName { flex: 1; min-width: 0; }
+.robotPart > .robotCondition { width: 88px; }
+.robotPart > .robotToggle { width: 66px; }
+.robotToggle .link { float: none; line-height: 18px; height: 14px; margin: 2px 0; }
+.robotDiagnostics { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.robotDiagnostics .exoLabel { width: 130px; }
+
+/* Network */
+.robotNetwork { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-height: 360px; overflow-y: auto; }
+.robotMember { display: flex; border: 1px solid #22303d; padding: 5px; line-height: 15px; }
+.robotIcon { flex: none; width: 64px; height: 64px; background: center/64px no-repeat; image-rendering: pixelated; }
+.robotMemberText { flex: 1; min-width: 0; margin-left: 6px; }
+.robotMember b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.robotMember .displayBar { float: none; width: 100%; box-sizing: border-box; height: 14px; margin: 2px 0 0; font-size: 10px; }
+.robotMember .displayBarText { top: -1px; }
+
+/* Themes */
+.syndicate .robotPart, .syndicate .robotMember { border-color: #7a3a2a; }
+.syndicate .link.disabled { background: #3a2a2a; color: #a08a8a; }
+.hivebot .robotPart, .hivebot .robotMember { border-color: #35362c; }

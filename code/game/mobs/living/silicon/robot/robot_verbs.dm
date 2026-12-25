@@ -22,47 +22,6 @@
 		updateicon()
 
 /*
- * Self Diagnosis
- */
-/mob/living/silicon/robot/verb/self_diagnosis()
-	set category = "Robot Commands"
-	set name = "Self Diagnosis"
-
-	if(!is_component_functioning(ROBOT_SLOT_DIAGNOSIS_UNIT))
-		to_chat(src, SPAN_WARNING("Your self-diagnosis component isn't functioning."))
-		return
-
-	var/dat = "<HEAD><TITLE>[name] Self-Diagnosis Report</TITLE></HEAD><BODY>\n"
-	for(var/V in components)
-		var/datum/robot_component/C = components[V]
-		dat += "<b>[capitalize(C.get_display_name())]</b><br><table><tr><td>Power consumption</td><td>[C.get_energy_consumption()]</td></tr><tr><td>Brute Damage:</td><td>[C.brute_damage]</td></tr><tr><td>Electronics Damage:</td><td>[C.electronics_damage]</td></tr><tr><td>Powered:</td><td>[C.is_powered() ? "Yes" : "No"]</td></tr><tr><td>Toggled:</td><td>[ C.toggled ? "Yes" : "No"]</td></table><br>"
-	SHOW_BROWSER(src, dat, "window=robotdiagnosis")
-
-/*
- * Toggle Component
- */
-/mob/living/silicon/robot/verb/toggle_component()
-	set category = "Robot Commands"
-	set name = "Toggle Component"
-	set desc = "Toggle a component, conserving power."
-
-	var/list/installed_components = list()
-	for(var/V in components)
-		var/datum/robot_component/C = components[V]
-		if(!C.toggleable)
-			continue
-		if(C.installed == ROBOT_COMPONENT_INSTALLED)
-			installed_components.Add(V)
-
-	var/toggle = input(src, "Which component do you want to toggle?", "Toggle Component") as null | anything in installed_components
-	if(isnull(toggle))
-		return
-
-	var/datum/robot_component/C = components[toggle]
-	C.toggled = !C.toggled
-	to_chat(src, SPAN_WARNING("You [C.toggled ? "enable" : "disable"] your [C.get_display_name()]."))
-
-/*
  * Reset Identity Codes
  */
 /mob/living/silicon/robot/proc/reset_identity_codes()

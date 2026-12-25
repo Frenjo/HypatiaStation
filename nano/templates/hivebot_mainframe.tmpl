@@ -9,7 +9,7 @@ Used In File(s): \code\modules\hivebot\mainframe_ui.dm
 	{{if viewing}}{{:~link('Stop Viewing', 'home', {'stop_viewing' : 1})}}{{else at_radar}}{{:~link('Return', 'home', {'leave_radar' : 1})}}{{/if}}
 </div>
 {{if notice}}<div class="notice">{{:notice}}</div>{{/if}}
-<div class="hivebotTabs">
+<div class="fabTabs">
 	{{for tabs}}{{:~link(name, null, {'tab' : id}, null, ~root.tab == id ? 'selected' : '')}}{{/for}}
 </div>
 {{if tab == 'hive'}}

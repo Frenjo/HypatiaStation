@@ -466,7 +466,7 @@
 		"status" = get_ui_status(),
 		"problem" = has_ui_problem(),
 		"place" = place?.name,
-		"bars" = list(get_hivebot_bar("Health", health / maxHealth * 100)),
+		"bars" = list(get_ui_bar("Health", health / maxHealth * 100)),
 		"parts" = list(),
 		"in_range" = hivebot_hive.is_in_range(src),
 		"viewed" = mainframe.viewed_thing == src

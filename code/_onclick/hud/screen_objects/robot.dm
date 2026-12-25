@@ -19,8 +19,10 @@
 		return FALSE
 	var/mob/living/silicon/robot/robby = usr
 	robby.toggle_lights()
-	icon_state = "lights[robby.luminosity]"
 	return TRUE
+
+/atom/movable/screen/robot/lights/update_status(mob/living/silicon/robot/owner)
+	icon_state = "lights[owner.luminosity]"
 
 // Active modules
 /atom/movable/screen/robot/active_module
@@ -106,11 +108,21 @@
 	return TRUE
 
 // Panel
-// This doesn't do anything at the moment, as the model icon opens the modules.
 /atom/movable/screen/robot/panel
 	name = "panel"
 	icon_state = "panel"
 	screen_loc = UI_BORG_PANEL
+	mouse_over_pointer = MOUSE_HAND_POINTER
+
+/atom/movable/screen/robot/panel/Click(location, control, params)
+	. = ..()
+	if(!.)
+		return FALSE
+	var/mob/living/silicon/robot/robby = usr
+	if(robby.stat == DEAD)
+		return FALSE
+	robby.ui_interact(robby)
+	return TRUE
 
 // Cell charge
 /atom/movable/screen/robot/cell

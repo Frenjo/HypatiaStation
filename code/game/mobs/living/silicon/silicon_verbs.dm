@@ -1,45 +1,38 @@
 /*
  * Silicon Verbs
  *
- * These are verbs common to all silicon types unless explicitly removed.
+ * AIs have buttons for everything apart from Show Laws, and robots have a panel for all of it. Anything else needs verbs for the rest.
  */
-GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
-	/mob/living/silicon/verb/show_station_manifest,
-	/mob/living/silicon/verb/set_sensor_augmentation,
-	/mob/living/silicon/verb/show_laws_verb
-))
+/mob/living/silicon/proc/get_silicon_verbs()
+	RETURN_TYPE(/list)
+
+	return list(/mob/living/silicon/proc/show_laws_verb)
+
+/mob/living/silicon/robot/get_silicon_verbs()
+	return list()
+
+/mob/living/silicon/pai/get_silicon_verbs()
+	return ..() + list(
+		/mob/living/silicon/proc/show_station_manifest,
+		/mob/living/silicon/proc/set_sensor_augmentation,
+		/mob/living/silicon/proc/state_laws_verb
+	)
+
+/mob/living/silicon/hivebot_mainframe/get_silicon_verbs()
+	return ..() + /mob/living/silicon/proc/state_laws_verb
 
 /mob/living/silicon/proc/add_silicon_verbs()
-	verbs |= GLOBL.silicon_verbs_default
-	if(!on_station_network) // These use the station's own records.
-		verbs.Remove(/mob/living/silicon/verb/show_station_manifest, /mob/living/silicon/verb/set_sensor_augmentation)
+	verbs |= get_silicon_verbs()
 
 /mob/living/silicon/proc/remove_silicon_verbs()
-	verbs.Remove(GLOBL.silicon_verbs_default)
-
-/*
- * Show Alerts
- */
-// AI
-/mob/living/silicon/ai/verb/ai_alerts()
-	set category = PANEL_SILICON_COMMANDS
-	set name = "Show Alerts"
-
-	show_alerts()
-
-// Robot
-/mob/living/silicon/robot/verb/robot_alerts()
-	set category = PANEL_SILICON_COMMANDS
-	set name = "Show Alerts"
-
-	show_alerts()
+	verbs.Remove(get_silicon_verbs())
 
 /*
  * Show Station Manifest
  *
  * This verb lets silicons see the station's manifest.
  */
-/mob/living/silicon/verb/show_station_manifest()
+/mob/living/silicon/proc/show_station_manifest()
 	set category = PANEL_SILICON_COMMANDS
 	set name = "Show Station Manifest"
 
@@ -50,7 +43,7 @@ GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
  *
  * Medical/Security HUD controller for silicons.
  */
-/mob/living/silicon/verb/set_sensor_augmentation()
+/mob/living/silicon/proc/set_sensor_augmentation()
 	set category = PANEL_SILICON_COMMANDS
 	set name = "Set Sensor Augmentation"
 	set desc = "Augment visual feed with internal sensor overlays."
@@ -58,19 +51,26 @@ GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
 	var/sensor_type = input(src, "Please select sensor type.", "Sensor Integration", null) in list("Security", "Medical", "Disable")
 	switch(sensor_type)
 		if("Security")
-			sensor_mode = SILICON_HUD_SECURITY
-			to_chat(src, SPAN_NOTICE("Security records overlay enabled."))
+			set_sensor_mode(SILICON_HUD_SECURITY)
 		if("Medical")
-			sensor_mode = SILICON_HUD_MEDICAL
-			to_chat(src, SPAN_NOTICE("Life signs monitor overlay enabled."))
+			set_sensor_mode(SILICON_HUD_MEDICAL)
 		if("Disable")
-			sensor_mode = 0
+			set_sensor_mode(0)
+
+/mob/living/silicon/proc/set_sensor_mode(new_mode)
+	sensor_mode = new_mode
+	switch(sensor_mode)
+		if(SILICON_HUD_SECURITY)
+			to_chat(src, SPAN_NOTICE("Security records overlay enabled."))
+		if(SILICON_HUD_MEDICAL)
+			to_chat(src, SPAN_NOTICE("Life signs monitor overlay enabled."))
+		else
 			to_chat(src, "Sensor augmentations disabled.")
 
 /*
  * Show Laws
  */
-/mob/living/silicon/verb/show_laws_verb()
+/mob/living/silicon/proc/show_laws_verb()
 	set category = PANEL_SILICON_COMMANDS
 	set name = "Show Laws"
 
@@ -79,7 +79,7 @@ GLOBAL_GLOBL_LIST_INIT(silicon_verbs_default, list(
 /*
  * State Laws
  */
-/mob/living/silicon/verb/state_laws_verb() // Gives you a link-driven interface for deciding what laws the state_laws() proc will share with the crew. --NeoFite
+/mob/living/silicon/proc/state_laws_verb() // Gives you a link-driven interface for deciding what laws the state_laws() proc will share with the crew. --NeoFite
 	set category = PANEL_SILICON_COMMANDS
 	set name = "State Laws"
 

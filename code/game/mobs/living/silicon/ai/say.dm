@@ -77,16 +77,13 @@ var/const/VOX_DELAY = 100 // 10 seconds
 
 	SHOW_BROWSER(src, dat, "window=announce_help;size=500x400")
 
-/mob/living/silicon/ai/verb/announcement()
-	set category = PANEL_AI_COMMANDS
-	set name = "Announcement"
-	set desc = "Create a vocal announcement by typing in the available words to create a sentence."
-
+// Create a vocal announcement by typing in the available words to create a sentence.
+/mob/living/silicon/ai/proc/announcement()
 	if(announcing_vox > world.time)
 		to_chat(src, SPAN_NOTICE("Please wait [round((announcing_vox - world.time) / 10)] seconds."))
 		return
 
-	var/message = input(src, "WARNING: Misuse of this verb can result in you being job banned. More help is available in 'Announcement Help'", "Announcement", src.last_announcement) as text
+	var/message = input(src, "WARNING: Misuse of this can result in you being job banned. More help is available in 'Announcement Help'", "Announcement", src.last_announcement) as text
 
 	last_announcement = message
 

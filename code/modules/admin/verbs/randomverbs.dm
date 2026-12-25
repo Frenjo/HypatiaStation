@@ -512,7 +512,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		else
 			M.add_ion_law(input)
 			for(var/mob/living/silicon/ai/O in GLOBL.mob_list)
-				to_chat(O, "\red " + input + "\red...LAWS UPDATED")
+				to_chat(O.get_active_body(), "\red " + input + "\red...LAWS UPDATED")
 
 	log_admin("Admin [key_name(usr)] has added a new AI law - [input]")
 	message_admins("Admin [key_name_admin(usr)] has added a new AI law - [input]", 1)

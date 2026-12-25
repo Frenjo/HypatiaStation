@@ -29,7 +29,7 @@
 	var/screen				// Which screen our main window displays
 	var/subscreen			// Which specific function of the main screen is being displayed
 
-	var/obj/item/pda/ai/pai/pda = null
+	var/obj/item/pda/ai/core/pai/pda = null
 
 	var/secHUD = FALSE		// Toggles whether the Security HUD is active or not
 	var/medHUD = FALSE		// Toggles whether the Medical  HUD is active or not
@@ -56,7 +56,7 @@
 		radio = card.radio
 
 	//PDA
-	pda = new /obj/item/pda/ai/pai(src)
+	pda = new /obj/item/pda/ai/core/pai(src)
 	spawn(5)
 		pda.ownjob = "Personal Assistant"
 		pda.owner = "[src]"

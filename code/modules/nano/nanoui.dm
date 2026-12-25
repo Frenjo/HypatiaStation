@@ -123,7 +123,9 @@ nanoui is used to open and update nano browser uis
 	else if(isAI(user))
 		set_status(STATUS_INTERACTIVE, push_update) // interactive (green visibility)
 	else if(isrobot(user))
-		if(src_object in view(7, user)) // robots can see and interact with things they can see within 7 tiles
+		if(src_object == user) // This is their own panel.
+			set_status(user.get_nanoui_status(user), push_update)
+		else if(src_object in view(7, user)) // robots can see and interact with things they can see within 7 tiles
 			set_status(STATUS_INTERACTIVE, push_update) // interactive (green visibility)
 		else
 			set_status(STATUS_DISABLED, push_update) // no updates, completely disabled (red visibility)

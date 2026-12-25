@@ -380,11 +380,11 @@
 /obj/machinery/hivebot/proc/get_ui_bars()
 	RETURN_TYPE(/list)
 
-	. = list(get_hivebot_bar("Health", health / max_health * 100))
+	. = list(get_ui_bar("Health", health / max_health * 100))
 	if(isnotnull(cell))
-		. += list(get_hivebot_bar("Power cell", cell.percent()))
+		. += list(get_ui_bar("Power cell", cell.percent()))
 	else if(isnotnull(cell_type))
-		. += list(get_hivebot_bar("Power cell", 0, "None"))
+		. += list(get_ui_bar("Power cell", 0, "None"))
 
 /obj/machinery/hivebot/proc/get_part_ui_data()
 	RETURN_TYPE(/list)

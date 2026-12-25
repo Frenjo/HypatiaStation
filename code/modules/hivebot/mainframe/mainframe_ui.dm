@@ -306,16 +306,16 @@
 /mob/living/silicon/hivebot_mainframe/proc/get_integrity_ui_bar()
 	RETURN_TYPE(/alist)
 
-	return get_hivebot_bar("Integrity", health / maxHealth * 100, null, "[round(max(health, 0))] / [maxHealth]")
+	return get_ui_bar("Integrity", health / maxHealth * 100, null, "[round(max(health, 0))] / [maxHealth]")
 
 /mob/living/silicon/hivebot_mainframe/proc/get_power_ui_bar()
 	RETURN_TYPE(/alist)
 
 	GET_COMPONENT(node, /datum/component/hivebot_node)
 	if(!node.is_connected())
-		return get_hivebot_bar("Power", 0, isnull(hivebot_hive.get_powernet()) ? "Emergency" : "Disconnected")
+		return get_ui_bar("Power", 0, isnull(hivebot_hive.get_powernet()) ? "Emergency" : "Disconnected")
 	var/datum/powernet/hivebot/powernet = node.powernet
-	return get_hivebot_bar("Power", powernet.load / powernet.avail * 100, "Using [get_kilowatt_text(powernet.load)] of [get_kilowatt_text(powernet.avail)]", null, powernet.missing_power ? "bad" : "good")
+	return get_ui_bar("Power", powernet.load / powernet.avail * 100, "Using [get_kilowatt_text(powernet.load)] of [get_kilowatt_text(powernet.avail)]", null, powernet.missing_power ? "bad" : "good")
 
 // Returns a warning about our power to show above everything else, or null if it's fine.
 /mob/living/silicon/hivebot_mainframe/proc/get_ui_notice()
@@ -332,36 +332,6 @@
 			. = problem
 			highest_priority = source.ui_priority
 
-/mob/living/silicon/hivebot_mainframe/proc/get_law_ui_data()
-	RETURN_TYPE(/list)
-
-	. = list()
-	if(isnotnull(laws.zeroth))
-		. += list(alist("number" = "0", "text" = laws.zeroth))
-	for(var/law in laws.ion)
-		. += list(alist("number" = "?", "text" = law))
-	var/number = 1
-	for(var/law in laws.inherent + laws.supplied)
-		if(length(law))
-			. += list(alist("number" = "[number++]", "text" = law))
-
-// Returns the data for one of the window's bars, which show a percentage unless they're given some text. The amount goes on the right.
-/proc/get_hivebot_bar(label, percent, text = null, amount = null, bar_class = null)
-	RETURN_TYPE(/alist)
-
-	percent = clamp(round(percent), 0, 100)
-	if(isnull(bar_class))
-		bar_class = percent > 60 ? "good" : (percent > 25 ? "average" : "bad")
-	text ||= "[percent]%"
-	if(isnotnull(amount))
-		text += "<span class='exoAmount'>[amount]</span>"
-	return alist(
-		"label" = label,
-		"percent" = percent,
-		"text" = text,
-		"bar_class" = bar_class
-	)
-
 // Adds a bar for something that takes a while, and loses progress while it's paused. Its progress is from 0 to 1.
 /proc/add_timed_bar_ui_data(alist/data, progress, total_time, is_paused)
 	var/total_minutes = total_time / (1 MINUTE)
@@ -373,7 +343,7 @@
  * Hivebots
  */
 // Returns how far we are from being destroyed, as a percentage.
-/mob/living/silicon/robot/hivebot/proc/get_health_percent()
+/mob/living/silicon/robot/hivebot/get_health_percent()
 	var/death_health = get_death_health()
 	return clamp(round((health - death_health) / (maxHealth - death_health) * 100), 0, 100)
 
@@ -384,7 +354,7 @@
 	return opened ? "Its cover is open." : null
 
 // Returns the CSS for showing us in the window. Our eyes and tools are only there while they are on our sprite.
-/mob/living/silicon/robot/hivebot/proc/get_ui_icon()
+/mob/living/silicon/robot/hivebot/get_ui_icon()
 	return get_icon_css(icon, icon_state, is_lit() ? list(get_eyes_state(), "tools-[icon_state]") : null)
 
 // Returns our page for the Hive tab.
@@ -406,8 +376,8 @@
 		"model" = model?.display_name,
 		"place" = istype(loc, /obj/machinery/hivebot) ? capitalize(loc.name) : place?.name,
 		"bars" = list(
-			get_hivebot_bar("Health", get_health_percent()),
-			isnull(cell) ? get_hivebot_bar("Power cell", 0, "No Power Cell") : get_hivebot_bar("Power cell", cell.percent())
+			get_ui_bar("Health", get_health_percent()),
+			isnull(cell) ? get_ui_bar("Power cell", 0, "No Power Cell") : get_ui_bar("Power cell", cell.percent())
 		),
 		"problem" = get_control_problem(mainframe),
 		"cover_problem" = get_cover_problem(),

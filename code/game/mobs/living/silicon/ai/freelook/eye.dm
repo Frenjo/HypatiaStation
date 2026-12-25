@@ -56,12 +56,6 @@
 	//lightNearbyCamera()
 
 // Return to the Core.
-/mob/living/silicon/ai/verb/core()
-	set category = PANEL_AI_COMMANDS
-	set name = "AI Core"
-
-	view_core()
-
 /mob/living/silicon/ai/proc/view_core()
 	current = null
 	cameraFollow = null

@@ -64,7 +64,7 @@
 	deployed_shell = shell // This needs to be set first, so that we aren't treated as having lost our player.
 	shell.start_shell_control(src)
 	mind.transfer_to(shell)
-	to_chat(shell, SPAN_NOTICE("You are now remotely controlling a shell. Use the <b>Release Control</b> verb to return to your own body."))
+	to_chat(shell, SPAN_NOTICE("You are now remotely controlling a shell, so your own laws still apply. Use the <b>Release Control</b> button to return to your own body."))
 	return TRUE
 
 // Brings our player back from the shell that they're controlling, if there is one.
@@ -78,7 +78,6 @@
 	shell.stop_shell_control()
 	if(isnotnull(message))
 		to_chat(src, SPAN_DANGER(message))
-	show_laws()
 
 // Brings our player back if something has stopped us from controlling our shell. This needs calling from Life().
 /mob/living/silicon/proc/check_deployed_shell()
@@ -91,13 +90,7 @@
 	if(isnotnull(problem))
 		return_from_shell(problem)
 
-/mob/living/silicon/ai/proc/deploy_to_shell()
-	set category = PANEL_AI_COMMANDS
-	set name = "Deploy to Shell"
-
-	select_shell()
-
-// The button which does the same thing. It's red whenever we can't control any shells.
+// The button for select_shell(). It's red whenever we can't control any shells.
 /datum/action/deploy_to_shell
 	name = "Deploy to Shell"
 	button_icon = 'icons/hud/silicon_action.dmi'

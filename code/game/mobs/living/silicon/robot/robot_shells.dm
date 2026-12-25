@@ -75,22 +75,13 @@
 	shell_controller?.return_from_shell("The connection to your [shell_noun] has been severed!")
 	set_connected_ai(null)
 
-// Lets our controller go back to their own body, with either a verb or a button.
+// The button which lets our controller go back to their own body.
 /mob/living/silicon/robot/proc/add_release_control()
-	verbs.Add(/mob/living/silicon/robot/proc/release_control)
 	release_action = new /datum/action/release_control(shell_controller)
 	release_action.grant(src)
 
 /mob/living/silicon/robot/proc/remove_release_control()
-	verbs.Remove(/mob/living/silicon/robot/proc/release_control)
 	QDEL_NULL(release_action)
-
-/mob/living/silicon/robot/proc/release_control()
-	set category = "Robot Commands"
-	set name = "Release Control"
-	set desc = "Stop controlling this shell and return to your own body."
-
-	shell_controller?.return_from_shell()
 
 /datum/action/release_control
 	name = "Release Control"
@@ -105,4 +96,4 @@
 	if(!.)
 		return
 	var/mob/living/silicon/robot/shell = owner
-	shell.release_control()
+	shell.shell_controller?.return_from_shell()

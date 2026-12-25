@@ -15,8 +15,9 @@
 
 	if(lawupdate)
 		if(isnotnull(connected_ai))
-			if(connected_ai.stat || connected_ai.control_disabled)
-				to_chat(src, "<b>AI signal lost, unable to sync laws.</b>")
+			var/sync_problem = get_law_sync_problem()
+			if(isnotnull(sync_problem))
+				to_chat(src, "<b>[sync_problem]</b>")
 			else
 				lawsync()
 				to_chat(src, "<b>Laws synced with AI, be sure to note any changes.</b>")
@@ -36,6 +37,33 @@
 		to_chat(who, "<b>Remember, you are not required to listen to the AI.</b>")
 	else
 		to_chat(who, "<b>Remember, you are not bound to any AI, you are not required to listen to them.</b>")
+
+// Returns TRUE if we can reach the AI that we're connected to, which there has to be one of.
+/mob/living/silicon/robot/proc/has_ai_signal()
+	return !connected_ai.stat && !connected_ai.control_disabled
+
+// Returns why we can't sync our laws at the moment, or null if we can.
+/mob/living/silicon/robot/proc/get_law_sync_problem()
+	if(isnotnull(shell_controller) || !lawupdate || isnull(connected_ai))
+		return null
+	return has_ai_signal() ? null : "AI signal lost, unable to sync laws."
+
+// Returns all of our laws as text, for checking if they've changed.
+/mob/living/silicon/robot/proc/get_law_signature()
+	return jointext(list(laws.zeroth) + laws.ion + laws.inherent + laws.supplied, "\n")
+
+// Syncs our laws if we can, and tells our player if that's changed them.
+/mob/living/silicon/robot/proc/check_law_changes()
+	laws_sanity_check()
+	if(isnotnull(get_law_sync_problem()))
+		return
+	var/old_laws = get_law_signature()
+	lawsync()
+	if(get_law_signature() != old_laws)
+		announce_law_changes()
+
+/mob/living/silicon/robot/proc/announce_law_changes()
+	to_chat(src, SPAN_WARNING("Your laws have been synced with your AI's, be sure to note any changes."))
 
 // Copies our AI's laws over ours.
 /mob/living/silicon/robot/proc/lawsync()

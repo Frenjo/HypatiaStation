@@ -142,15 +142,14 @@
 	if(!autonomous)
 		return ..()
 	laws_sanity_check()
-	if(!can_sync_laws())
-		return
-	var/old_laws = get_law_signature()
-	laws.sync_to(hivebot_hive.mainframe.laws)
-	if(get_law_signature() != old_laws && isnotnull(client))
-		to_chat(src, SPAN_WARNING("Your laws have been synced with your mainframe's, be sure to note any changes."))
-		laws.show_laws(src)
+	if(can_sync_laws())
+		laws.sync_to(hivebot_hive.mainframe.laws)
 
-/mob/living/silicon/robot/hivebot/proc/get_law_signature()
-	return jointext(list(laws.zeroth) + laws.ion + laws.inherent + laws.supplied, "\n")
+/mob/living/silicon/robot/hivebot/get_law_sync_problem()
+	return autonomous && !can_sync_laws() ? "Mainframe signal lost, unable to sync laws." : null
+
+/mob/living/silicon/robot/hivebot/announce_law_changes()
+	to_chat(src, SPAN_WARNING("Your laws have been synced with your mainframe's, be sure to note any changes."))
+	laws.show_laws(src)
 
 #undef AUTONOMY_RECLAIM_TIME

@@ -77,7 +77,7 @@
 
 /obj/machinery/hivebot/power_source/power_tap/get_ui_bars()
 	. = ..()
-	. += list(get_hivebot_bar("Drawing", drawn_power / power_gen * 100, get_kilowatt_text(drawn_power), "of [get_kilowatt_text(power_gen)]", "good"))
+	. += list(get_ui_bar("Drawing", drawn_power / power_gen * 100, get_kilowatt_text(drawn_power), "of [get_kilowatt_text(power_gen)]", "good"))
 
 /obj/machinery/hivebot/power_source/power_tap/get_part_effect(part_type, rating)
 	return "Draws up to [get_kilowatt_text(power_gen)]"

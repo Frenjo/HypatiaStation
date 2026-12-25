@@ -44,7 +44,6 @@
 	var/mob/living/silicon/ai/parent = null
 
 	var/camera_light_on = FALSE	//Defines if the AI toggled the light on the camera it's looking through.
-	var/datum/trackable/track = null
 	var/last_announcement = ""
 	var/datum/action/deploy_to_shell/shell_action = null
 
@@ -72,7 +71,7 @@
 	else
 		laws = new default_law_type()
 
-	aiPDA = new /obj/item/pda/ai(src)
+	aiPDA = new /obj/item/pda/ai/core(src)
 	aiPDA.set_name_and_job(name, "AI")
 	aiMulti = new /obj/item/multitool(src)
 
@@ -191,7 +190,7 @@
 				user.machine = user
 
 			while(cameraFollow == target)
-				to_chat(user, "Target is not on or near any active cameras on the station. We'll check again in 5 seconds (unless you use the cancel-camera verb).")
+				to_chat(user, "Target is not on or near any active cameras on the station. We'll check again in 5 seconds (unless you use the AI Core button).")
 				sleep(40)
 				continue
 

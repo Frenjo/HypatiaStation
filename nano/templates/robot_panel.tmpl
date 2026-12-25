@@ -1,0 +1,108 @@
+<!--
+Title: Robot Panel
+Used In File(s): \code\game\mobs\living\silicon\robot\robot_panel.dm
+ -->
+{{if theme == 'syndicate'}}{{:~syndicateMode()}}{{else theme}}{{:~themeMode(theme)}}{{/if}}
+<div class="{{:theme}}">
+	<div class="fabTabs">
+		{{:~link('Status', null, {'panel_tab' : 'status'}, null, tab == 'status' ? 'selected' : '')}}
+		{{:~link('Parts', null, {'panel_tab' : 'parts'}, null, tab == 'parts' ? 'selected' : '')}}
+		{{:~link(network.tab_name, null, {'panel_tab' : 'network'}, null, tab == 'network' ? 'selected' : '')}}
+	</div>
+	{{if tab == 'status'}}
+		<div class="robotColumns">
+			<div class="fabPanel robotStatus">
+				<div class="exoTop">
+					<div class="exoView" style="{{:icon}}"></div>
+					<div class="robotDetails">
+						<b>{{:name}}</b>
+						<div class="fabMuted">Model</div><div>{{:model}}</div>
+						<div class="fabMuted">{{:network.label}}</div><div>{{:network.name ? network.name : 'None'}}</div>
+					</div>
+				</div>
+				{{for bars}}
+					<div class="fabMuted">{{:label}}</div>
+					{{:~displayBar(percent, 0, 100, bar_class, text)}}
+				{{/for}}
+			</div>
+			<div class="fabPanel robotActions">
+				<h3>Actions</h3>
+				<div class="exoRow">
+					<div class="exoLabel fabMuted">Lights</div>
+					<div class="exoValue">{{:~link('On', null, {'toggle_lights' : 1}, lights ? 'selected' : null)}}{{:~link('Off', null, {'toggle_lights' : 1}, lights ? null : 'selected')}}</div>
+				</div>
+				{{if sensors}}
+					<div class="exoRow">
+						<div class="exoLabel fabMuted">Sensors</div>
+						<div class="exoValue">{{for sensors}}{{:~link(name, null, {'sensor_mode' : mode}, selected ? 'selected' : null)}}{{/for}}</div>
+					</div>
+				{{/if}}
+				{{if pda}}
+					<div class="exoRow">
+						<div class="exoLabel fabMuted">Messages</div>
+						<div class="exoValue">
+							{{:~link('Send', 'mail-closed', {'send_message' : 1})}}{{:~link('Log', 'note', {'message_log' : 1})}}{{:~link('Ringer', pda.ringer ? 'volume-on' : 'volume-off', {'toggle_ringer' : 1}, null, pda.ringer ? 'selected' : '')}}{{:~link('Receiver', 'signal', {'toggle_receiver' : 1}, null, pda.receiver ? 'selected' : '')}}
+						</div>
+					</div>
+				{{/if}}
+				<div class="exoRow">
+					<div class="exoLabel fabMuted">Radio</div>
+					<div class="exoValue">{{:~link('Open Settings', 'gear', {'radio_settings' : 1})}}</div>
+				</div>
+				{{if alerts}}
+					<div class="exoRow">
+						<div class="exoLabel fabMuted">Station</div>
+						<div class="exoValue">{{:~link('Alerts', 'alert', {'view_alerts' : 1})}}{{if manifest}}{{:~link('Manifest', 'person', {'view_manifest' : 1})}}{{/if}}</div>
+					</div>
+				{{/if}}
+			</div>
+		</div>
+		<div class="fabPanel">
+			<div class="exoHead"><h3>Laws</h3>{{:~link('State Laws', 'comment', {'choose_laws' : 1})}}</div>
+			{{if law_problem}}<div class="fabMissing robotLawProblem">{{:law_problem}}</div>{{/if}}
+			<div class="robotLaws" data-scroll="laws">
+				{{for laws}}<div><span class="fabMuted">{{:number}}.</span> {{:text}}</div>{{/for}}
+			</div>
+		</div>
+	{{else tab == 'parts'}}
+		{{if !can_diagnose}}<div class="notice">Your self-diagnosis unit isn't working, so you can't check your parts.</div>{{/if}}
+		<div class="fabPanel">
+			<div class="robotPart fabMuted">
+				<div class="robotPartName">Part</div>
+				{{if can_diagnose}}<div class="robotCondition">Condition</div><div>Brute</div><div>Electronics</div><div>Power Use</div>{{/if}}
+				<div class="robotToggle"></div>
+			</div>
+			{{for parts}}
+				<div class="robotPart">
+					<div class="robotPartName">{{:name}}</div>
+					{{if ~root.can_diagnose}}<div class="robotCondition {{:condition_class}}">{{:condition}}</div><div>{{:brute}}</div><div>{{:electronics}}</div><div>{{:power}}</div>{{/if}}
+					<div class="robotToggle">{{if toggleable}}{{:~link(toggled ? 'Turn Off' : 'Turn On', null, {'toggle_part' : id}, installed ? null : 'disabled')}}{{/if}}</div>
+				</div>
+			{{/for}}
+		</div>
+		<div class="fabPanel">
+			<h3>Diagnostics</h3>
+			<div class="robotDiagnostics">
+				{{for diagnostics}}<div class="exoRow"><div class="exoLabel fabMuted">{{:name}}</div><div class="exoValue {{:good ? 'exoGood' : 'fabMissing'}}">{{:text}}</div></div>{{/for}}
+			</div>
+		</div>
+	{{else}}
+		<div class="fabPanel">
+			<div class="exoHead"><h3>{{:network.name ? network.name : 'No ' + network.label}}</h3><span class="{{:network.online ? 'exoGood' : 'exoBad'}}">{{:network.status}}</span></div>
+			<div class="robotNetwork" data-scroll="network">
+				{{for network.members}}
+					<div class="robotMember">
+						<div class="robotIcon" style="{{:icon}}"></div>
+						<div class="robotMemberText">
+							<b>{{:name}}</b>
+							<div class="{{:problem ? 'fabMissing' : 'fabMuted'}}">{{:problem ? problem : model}}</div>
+							{{for bars}}{{:~displayBar(percent, 0, 100, bar_class, label + ' ' + text)}}{{/for}}
+						</div>
+					</div>
+				{{else}}
+					<div class="fabMuted">You can't see anybody else without a connection.</div>
+				{{/for}}
+			</div>
+		</div>
+	{{/if}}
+</div>
