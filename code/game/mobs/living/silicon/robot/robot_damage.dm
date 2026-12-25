@@ -1,7 +1,3 @@
-// Only damage to our parts counts, which is always one of these.
-/mob/living/silicon/robot/get_total_damage()
-	return getBruteLoss() + getFireLoss()
-
 // Returns the health that we have to be below to lose the use of our modules.
 /mob/living/silicon/robot/proc/get_critical_health()
 	return CONFIG_GET(/decl/configuration_entry/health_threshold_crit)

@@ -14,7 +14,10 @@
 	origin_tech = /datum/design/autolathe/handcuffs::req_tech
 
 	var/dispenser = 0
-	var/breakouttime = 1200 //Deciseconds = 120s = 2 minutes
+	var/breakout_time = 2 MINUTES
+
+/obj/item/handcuffs/get_breakout_time()
+	return breakout_time
 
 /obj/item/handcuffs/attack(mob/living/carbon/C, mob/user)
 	if(!istype(C))
@@ -87,7 +90,7 @@ var/last_chew = 0
 	name = "cable restraints"
 	desc = "Looks like some cables tied together. Could be used to tie something up."
 	icon_state = "cuff_white"
-	breakouttime = 300 //Deciseconds = 30s
+	breakout_time = 30 SECONDS
 
 /obj/item/handcuffs/cable/red
 	color = COLOR_RED

@@ -486,3 +486,7 @@
 
 /obj/item/proc/pwr_drain()
 	return FALSE // Process Kill
+
+// Returns how long it takes to get out of this when we're used as handcuffs or legcuffs.
+/obj/item/proc/get_breakout_time()
+	return 2 MINUTES

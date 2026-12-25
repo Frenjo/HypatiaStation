@@ -38,9 +38,6 @@
 
 	set_stat(UNCONSCIOUS)
 
-/mob/living/silicon/hivebot_mainframe/get_total_damage()
-	return getBruteLoss() + getFireLoss()
-
 // We're destroyed as soon as our health runs out, the same as the rest of the hive's structures.
 /mob/living/silicon/hivebot_mainframe/get_death_health()
 	return 0

@@ -262,7 +262,6 @@
 /mob/living/carbon/human/handle_regular_status_updates()
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
-		set_silence(0)
 	else				//ALIVE. LIGHTS ARE ON
 		updatehealth()	//TODO
 		if(!in_stasis)
@@ -276,7 +275,6 @@
 		if(stat == DEAD || health <= CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || (needs_brain && !has_brain()))
 			death()
 			blinded = 1
-			set_silence(0)
 			return TRUE
 
 		// the analgesic effect wears off slowly

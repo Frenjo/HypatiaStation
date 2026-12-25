@@ -38,8 +38,11 @@
 	if(health < 0)
 		src.dust()
 
+// We never sleep.
+/mob/living/blob/is_immune_to_status_effect(effect_type)
+	return ispath(effect_type, /datum/status_effect/incapacitating/sleeping) || ..()
+
 /mob/living/blob/proc/clamp_values()
-	SetSleeping(0)
 	if(stat)
 		set_stat(CONSCIOUS)
 	return

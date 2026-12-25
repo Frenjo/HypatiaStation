@@ -34,6 +34,3 @@
 
 	if(medHUD)
 		process_med_hud(src, 1)
-
-/mob/living/silicon/pai/get_total_damage()
-	return getBruteLoss() + getFireLoss()

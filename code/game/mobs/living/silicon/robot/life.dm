@@ -17,7 +17,6 @@
 /mob/living/silicon/robot/proc/clamp_values()
 	if(get_status_effect_time(/datum/status_effect/incapacitating/paralysed) > 1 MINUTE)
 		set_status_effect(/datum/status_effect/incapacitating/paralysed, 1 MINUTE)
-	SetSleeping(0)
 	adjustBruteLoss(0)
 	adjustToxLoss(0)
 	adjustOxyLoss(0)

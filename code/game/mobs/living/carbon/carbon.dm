@@ -353,11 +353,7 @@
 				qdel(cuffs)
 		return
 
-	var/breakout_time = 2 MINUTES // A default in case we're somehow cuffed with something else, maybe someone will want to handcuff you with toilet paper in the future...
-	if(istype(cuffs, /obj/item/handcuffs))
-		breakout_time = astype(cuffs, /obj/item/handcuffs).breakouttime
-	else if(istype(cuffs, /obj/item/legcuffs))
-		breakout_time = astype(cuffs, /obj/item/legcuffs).breakouttime
+	var/breakout_time = cuffs.get_breakout_time()
 	visible_message(
 		SPAN_DANGER("[src] attempts to remove \the [cuffs]!"),
 		SPAN_WARNING("You attempt to remove \the [cuffs]. (This will take around [breakout_time / (1 MINUTE)] minutes and you need to stand still.)")

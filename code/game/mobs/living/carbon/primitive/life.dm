@@ -196,13 +196,11 @@
 /mob/living/carbon/primitive/handle_regular_status_updates()
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
-		set_silence(0)
 	else				//ALIVE. LIGHTS ARE ON
 		updatehealth()
 		if(health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || brain_op_stage == 4.0)
 			death()
 			blinded = 1
-			set_silence(0)
 			return TRUE
 
 		//UNCONSCIOUS. NO-ONE IS HOME

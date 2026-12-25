@@ -75,12 +75,10 @@
 
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
-		set_silence(0)
 	else				//ALIVE. LIGHTS ARE ON
 		if(isnull(container) && (health < CONFIG_GET(/decl/configuration_entry/health_threshold_dead) || ((world.time - timeofhostdeath) > CONFIG_GET(/decl/configuration_entry/revival_brain_life))))
 			death()
 			blinded = 1
-			set_silence(0)
 			return TRUE
 
 		//Handling EMP effect in the Life(), it's made VERY simply, and has some additional effects handled elsewhere

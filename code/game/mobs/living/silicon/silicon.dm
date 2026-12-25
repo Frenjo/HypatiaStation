@@ -38,6 +38,14 @@
 	. = ..()
 	add_silicon_verbs()
 
+// Only being hit and burnt matters to us, as we can't suffocate or be poisoned. The AI has its own way of doing this.
+/mob/living/silicon/get_total_damage()
+	return getBruteLoss() + getFireLoss()
+
+// We never sleep.
+/mob/living/silicon/is_immune_to_status_effect(effect_type)
+	return ispath(effect_type, /datum/status_effect/incapacitating/sleeping) || ..()
+
 // Returns the body that our player is using, which is different from us while they're controlling a shell.
 /mob/living/silicon/proc/get_active_body()
 	RETURN_TYPE(/mob/living/silicon)

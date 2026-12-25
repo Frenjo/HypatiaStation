@@ -37,12 +37,10 @@
 
 	if(stat == DEAD)
 		blinded = 1
-		set_silence(0)
 		return
 	if(health <= get_death_health())
 		death()
 		blinded = 1
-		set_silence(0)
 		return
 
 	// Critically hurt.

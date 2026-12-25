@@ -74,7 +74,10 @@
 	throwforce = 0
 	origin_tech = alist(/decl/tech/materials = 1)
 
-	var/breakouttime = 300	//Deciseconds = 30s = 0.5 minute
+	var/breakout_time = 30 SECONDS
+
+/obj/item/legcuffs/get_breakout_time()
+	return breakout_time
 
 /obj/item/legcuffs/beartrap
 	name = "bear trap"

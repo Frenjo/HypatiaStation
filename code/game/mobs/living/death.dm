@@ -23,6 +23,7 @@
 	set_stat(DEAD)
 	set_dizziness(0)
 	set_jitteriness(0)
+	set_silence(0)
 
 	update_canmove()
 
