@@ -58,11 +58,11 @@
 	basic_modules = list()
 
 /*
- * Engineering Hivebot Model
+ * Assembler Hivebot Model
  */
-/obj/item/robot_model/hivebot/engineering
-	name = "engineering hivebot model"
-	display_name = "Engineering"
+/obj/item/robot_model/hivebot/assembler
+	name = "assembler hivebot model"
+	display_name = "Assembler"
 
 	model_icon = "engineering"
 
@@ -80,8 +80,8 @@
 		/obj/item/hivebot_conduit_layer
 	)
 
-	sprites = list("Default" = "engineering")
-	model_select_sprite = "engineering"
+	sprites = list("Default" = "assembler")
+	model_select_sprite = "assembler"
 
 	action_types = list(/datum/action/robot_sight/meson)
 
@@ -91,24 +91,24 @@
 		/obj/item/stack/cable_coil
 	)
 
-/obj/item/robot_model/hivebot/engineering/New()
+/obj/item/robot_model/hivebot/assembler/New()
 	. = ..()
 	for(var/path in stack_types)
 		modules.Add(new path(src, 50))
 
-/obj/item/robot_model/hivebot/engineering/respawn_consumable(mob/living/silicon/robot/robby)
+/obj/item/robot_model/hivebot/assembler/respawn_consumable(mob/living/silicon/robot/robby)
 	. = ..()
 	for(var/path in stack_types)
 		refill_stack(path, 50)
 
 /*
- * Security Hivebot Model
+ * Interceptor Hivebot Model
  *
  * Recovering Site Security lets hivebots pick this.
  */
-/obj/item/robot_model/hivebot/security
-	name = "security hivebot model"
-	display_name = "Security"
+/obj/item/robot_model/hivebot/interceptor
+	name = "interceptor hivebot model"
+	display_name = "Interceptor"
 
 	model_icon = "security"
 
@@ -118,23 +118,23 @@
 		/obj/item/handcuffs/robot,
 		/obj/item/melee/baton/loaded,
 		/obj/item/gun/energy/taser/robot,
-		/obj/item/gun/energy/hivebot/security,
+		/obj/item/gun/energy/hivebot/interceptor,
 		/obj/item/crowbar
 	)
 
-	sprites = list("Default" = "security")
-	model_select_sprite = "security"
+	sprites = list("Default" = "interceptor")
+	model_select_sprite = "interceptor"
 
 	can_be_pushed = FALSE
 
 /*
- * Janitor Hivebot Model
+ * Sweeper Hivebot Model
  *
  * Recovering Self-Maintenance lets hivebots pick this.
  */
-/obj/item/robot_model/hivebot/janitor
-	name = "janitor hivebot model"
-	display_name = "Janitor"
+/obj/item/robot_model/hivebot/sweeper
+	name = "sweeper hivebot model"
+	display_name = "Sweeper"
 
 	model_icon = "janitorial"
 
@@ -146,10 +146,10 @@
 		/obj/item/lightreplacer
 	)
 
-	sprites = list("Default" = "janitor")
-	model_select_sprite = "janitor"
+	sprites = list("Default" = "sweeper")
+	model_select_sprite = "sweeper"
 
-/obj/item/robot_model/hivebot/janitor/on_move(mob/living/silicon/robot/robby)
+/obj/item/robot_model/hivebot/sweeper/on_move(mob/living/silicon/robot/robby)
 	. = ..()
 	clean_floor(robby)
 

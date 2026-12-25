@@ -27,9 +27,9 @@
 
 	var/datum/hivebot_hive/hivebot_hive = null
 
-/mob/living/silicon/robot/hivebot/engineering
-	icon_state = "engineering"
-	starting_model_type = /obj/item/robot_model/hivebot/engineering
+/mob/living/silicon/robot/hivebot/assembler
+	icon_state = "assembler"
+	starting_model_type = /obj/item/robot_model/hivebot/assembler
 
 // These pick a model when they're first used, like new cyborgs.
 /mob/living/silicon/robot/hivebot/unformatted
@@ -117,7 +117,7 @@
 
 /mob/living/silicon/robot/hivebot/get_available_models()
 	if(isnull(hivebot_hive))
-		return list("Basic" = /obj/item/robot_model/hivebot, "Engineering" = /obj/item/robot_model/hivebot/engineering)
+		return list("Basic" = /obj/item/robot_model/hivebot, "Assembler" = /obj/item/robot_model/hivebot/assembler)
 	return hivebot_hive.get_hivebot_models()
 
 /mob/living/silicon/robot/hivebot/has_picked_model()

@@ -1,7 +1,7 @@
 /*
  * Slag Sprayer
  *
- * What ember hivebots are armed with. It works like a shotgun, and blasts out a spread of glowing slag all at once.
+ * What smelter hivebots are armed with. It works like a shotgun, and blasts out a spread of glowing slag all at once.
  * This sets people alight, but there's never enough of it to burn them badly.
  */
 #define SLAG_MAX_FIRE_STACKS 2 // Any more than this is hot enough to hurt people while they burn.
@@ -31,7 +31,7 @@
 
 /obj/item/gun/energy/hivebot/slag
 	name = "slag sprayer"
-	desc = "A pair of short barrels that are fed by a hivebot's furnace. It blasts out a spread of hot slag, which doesn't go very far."
+	desc = "A pair of short barrels that are fed by a hivebot's ember furnace. It blasts out a spread of hot slag, which doesn't go very far."
 	icon_state = "slag_sprayer"
 	fire_sound_text = "blast"
 
@@ -39,8 +39,8 @@
 
 /obj/item/gun/energy/hivebot/slag/special_check(mob/living/user)
 	var/mob/living/silicon/robot/hivebot/hivebot = user
-	if(istype(hivebot) && hivebot.get_ember_model()?.is_furnace_out())
-		to_chat(user, SPAN_WARNING("Your furnace is out."))
+	if(istype(hivebot) && hivebot.get_smelter_model()?.is_furnace_out())
+		to_chat(user, SPAN_WARNING("Your ember furnace is out."))
 		return FALSE
 	return ..()
 

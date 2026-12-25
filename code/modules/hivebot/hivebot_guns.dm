@@ -13,8 +13,8 @@
 
 	fire_modes = list(/decl/fire_mode/energy/hivebot)
 
-/obj/item/gun/energy/hivebot/security
-	icon_state = "hivebot_gun-security"
+/obj/item/gun/energy/hivebot/interceptor
+	icon_state = "hivebot_gun-interceptor"
 
 	fire_modes = list(/decl/fire_mode/energy/hivebot, /decl/fire_mode/energy/hivebot/spray)
 

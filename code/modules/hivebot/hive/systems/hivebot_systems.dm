@@ -16,7 +16,7 @@
 
 /decl/hivebot_system/self_maintenance
 	name = "Self-Maintenance"
-	description = "The mainframe slowly repairs itself while it has power, and the hivebot recharger repairs whoever is inside. Hivebots can pick the janitor model."
+	description = "The mainframe slowly repairs itself while it has power, and the hivebot recharger repairs whoever is inside. Hivebots can pick the sweeper model."
 	recovery_time = 4 MINUTES
 	circuit_tech = alist(/decl/tech/materials = 5, /decl/tech/biotech = 3)
 
@@ -42,7 +42,7 @@
 
 /decl/hivebot_system/expansion
 	name = "Expansion"
-	description = "You can build the warp beacon, the radar and power transmitters, which share power between bases without any conduit. Hivebots can pick the ember model."
+	description = "You can build the warp beacon, the radar and power transmitters, which share power between bases without any conduit. Hivebots can pick the smelter model."
 	available_time = 15 MINUTES
 	recovery_time = 8 MINUTES
 	circuit_tech = alist(/decl/tech/power_storage = 6, /decl/tech/magnets = 3, /decl/tech/programming = 3)
@@ -56,7 +56,7 @@
 
 /decl/hivebot_system/site_security
 	name = "Site Security"
-	description = "Hivebots can pick the security and strong models. Engineering hivebots can lay hivebot plating, and build hivebot walls and doors."
+	description = "Hivebots can pick the interceptor and strong models. Assembler hivebots can lay hivebot plating, and build hivebot walls and doors."
 	available_time = 20 MINUTES
 	recovery_time = 8 MINUTES
 	circuit_tech = alist(/decl/tech/materials = 4, /decl/tech/engineering = 4, /decl/tech/combat = 5)

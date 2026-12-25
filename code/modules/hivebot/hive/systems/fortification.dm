@@ -1,7 +1,7 @@
 /*
  * Fortification
  *
- * Recovering Site Security lets engineering hivebots lay hivebot plating, and build hivebot walls and doors, with their hivebot builder.
+ * Recovering Site Security lets assembler hivebots lay hivebot plating, and build hivebot walls and doors, with their hivebot builder.
  * Plating and walls are made of steel, so the crew can take them apart like the station's own. See hivebot_door.dm for the doors.
  */
 #define HIVEBOT_PLATING_COST 1 // In sheets of steel.
@@ -48,7 +48,7 @@
 /*
  * Hivebot Builder
  *
- * An RCD which engineering hivebots have. It uses steel instead of matter, which it's filled with from the mainframe or silo.
+ * An RCD which assembler hivebots have. It uses steel instead of matter, which it's filled with from the mainframe or silo.
  */
 /obj/item/rcd/hivebot
 	name = "hivebot builder"

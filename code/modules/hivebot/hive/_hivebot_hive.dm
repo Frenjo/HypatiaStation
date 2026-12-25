@@ -134,13 +134,13 @@
 /datum/hivebot_hive/proc/get_hivebot_models()
 	RETURN_TYPE(/list)
 
-	. = list("Basic" = /obj/item/robot_model/hivebot, "Engineering" = /obj/item/robot_model/hivebot/engineering)
+	. = list("Basic" = /obj/item/robot_model/hivebot, "Assembler" = /obj/item/robot_model/hivebot/assembler)
 	if(has_system(/decl/hivebot_system/self_maintenance))
-		.["Janitor"] = /obj/item/robot_model/hivebot/janitor
+		.["Sweeper"] = /obj/item/robot_model/hivebot/sweeper
 	if(has_system(/decl/hivebot_system/expansion))
-		.["Ember"] = /obj/item/robot_model/hivebot/ember
+		.["Smelter"] = /obj/item/robot_model/hivebot/smelter
 	if(has_system(/decl/hivebot_system/site_security))
-		.["Security"] = /obj/item/robot_model/hivebot/security
+		.["Interceptor"] = /obj/item/robot_model/hivebot/interceptor
 		.["Strong"] = /obj/item/robot_model/hivebot/strong
 	if(has_system(/decl/hivebot_system/integration))
 		.["Coordinator"] = /obj/item/robot_model/hivebot/coordinator

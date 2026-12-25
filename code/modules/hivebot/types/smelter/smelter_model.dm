@@ -1,5 +1,5 @@
 /*
- * Ember Hivebot Model
+ * Smelter Hivebot Model
  *
  * Recovering Expansion lets hivebots pick this. It's a walking furnace, which smelts any ore that it walks over straight into its sheet
  * snatcher. Anybody else can use ore on it too. See slag_sprayer.dm for its weapon.
@@ -8,9 +8,9 @@
 #define FURNACE_OUT_TIME (30 SECONDS)
 #define FURNACE_WARNING_COOLDOWN (10 SECONDS)
 
-/obj/item/robot_model/hivebot/ember
-	name = "ember hivebot model"
-	display_name = "Ember"
+/obj/item/robot_model/hivebot/smelter
+	name = "smelter hivebot model"
+	display_name = "Smelter"
 
 	model_icon = "miner"
 
@@ -22,8 +22,8 @@
 		/obj/item/gun/energy/hivebot/slag
 	)
 
-	sprites = list("Default" = "ember")
-	model_select_sprite = "ember"
+	sprites = list("Default" = "smelter")
+	model_select_sprite = "smelter"
 
 	action_types = list(/datum/action/robot_sight/meson)
 
@@ -43,13 +43,13 @@
 
 	COOLDOWN_DECLARE(warning_cooldown)
 
-/obj/item/robot_model/hivebot/ember/on_move(mob/living/silicon/robot/robby)
+/obj/item/robot_model/hivebot/smelter/on_move(mob/living/silicon/robot/robby)
 	. = ..()
 	smelt_floor(robby)
 
 /obj/item/pickaxe/hivebot_cutter
 	name = "ember cutter"
-	desc = "A cutter that's kept hot by a hivebot's furnace. It melts through rock, but not walls."
+	desc = "A cutter that's kept hot by a hivebot's ember furnace. It melts through rock, but not walls."
 	icon_state = "plasmacutter"
 	item_state = "gun"
 	damtype = "fire"
@@ -63,13 +63,13 @@
 /*
  * The Furnace
  */
-/obj/item/robot_model/hivebot/ember/proc/is_furnace_out()
+/obj/item/robot_model/hivebot/smelter/proc/is_furnace_out()
 	return world.time < relight_time
 
 // Returns why the furnace can't smelt anything, or null if it can.
-/obj/item/robot_model/hivebot/ember/proc/get_furnace_problem(mob/living/silicon/robot/hivebot/hivebot)
+/obj/item/robot_model/hivebot/smelter/proc/get_furnace_problem(mob/living/silicon/robot/hivebot/hivebot)
 	if(is_furnace_out() || !hivebot.is_lit() || !hivebot.has_power)
-		return "The furnace is out."
+		return "The ember furnace is out."
 	if(hivebot.cell?.charge < SMELT_CHARGE)
 		return "There isn't enough charge to smelt anything."
 	var/datum/storage/bag/sheet_snatcher/storage = get_sheet_storage(hivebot)
@@ -77,14 +77,14 @@
 		return "There isn't room for any more sheets."
 	return null
 
-/obj/item/robot_model/hivebot/ember/proc/get_sheet_storage(mob/living/silicon/robot/hivebot/hivebot)
+/obj/item/robot_model/hivebot/smelter/proc/get_sheet_storage(mob/living/silicon/robot/hivebot/hivebot)
 	RETURN_TYPE(/datum/storage/bag/sheet_snatcher)
 
 	var/obj/item/bag/sheetsnatcher/snatcher = locate() in hivebot.model.modules
 	return snatcher?.storage
 
 // Smelts everything that we can out of a list. Returns how much ore was used.
-/obj/item/robot_model/hivebot/ember/proc/smelt(list/things, mob/living/silicon/robot/hivebot/hivebot)
+/obj/item/robot_model/hivebot/smelter/proc/smelt(list/things, mob/living/silicon/robot/hivebot/hivebot)
 	. = 0
 	for(var/obj/item/ore/ore in things)
 		var/sheet_type = ore_sheets[ore.type]
@@ -98,13 +98,13 @@
 		playsound(hivebot, 'sound/items/Welder2.ogg', 25, 1)
 
 // Adds a sheet to the hivebot's sheet snatcher. Returns TRUE if there was enough room and charge for it.
-/obj/item/robot_model/hivebot/ember/proc/make_sheet(sheet_type, mob/living/silicon/robot/hivebot/hivebot)
+/obj/item/robot_model/hivebot/smelter/proc/make_sheet(sheet_type, mob/living/silicon/robot/hivebot/hivebot)
 	if(isnotnull(get_furnace_problem(hivebot)) || !hivebot.cell.use(SMELT_CHARGE))
 		return FALSE
 	get_sheet_storage(hivebot).add_new_sheets(sheet_type, 1, hivebot)
 	return TRUE
 
-/obj/item/robot_model/hivebot/ember/proc/smelt_floor(mob/living/silicon/robot/hivebot/hivebot)
+/obj/item/robot_model/hivebot/smelter/proc/smelt_floor(mob/living/silicon/robot/hivebot/hivebot)
 	if(!isturf(hivebot.loc) || hivebot.stat != CONSCIOUS)
 		return
 	var/list/obj/item/ore/ores = list()
@@ -121,7 +121,7 @@
 		to_chat(hivebot, SPAN_WARNING(problem))
 
 // Smelts some ore, or everything in an ore satchel, for somebody else. The hivebot keeps the sheets.
-/obj/item/robot_model/hivebot/ember/proc/take_ore(obj/item/I, mob/user, mob/living/silicon/robot/hivebot/hivebot)
+/obj/item/robot_model/hivebot/smelter/proc/take_ore(obj/item/I, mob/user, mob/living/silicon/robot/hivebot/hivebot)
 	var/problem = get_furnace_problem(hivebot)
 	if(isnotnull(problem))
 		to_chat(user, SPAN_WARNING(problem))
@@ -135,12 +135,12 @@
 		to_chat(user, SPAN_WARNING("[hivebot] can't smelt \the [I]."))
 		return
 	user.visible_message(
-		SPAN_INFO("[user] puts some ore into [hivebot]'s furnace."),
-		SPAN_INFO("You put [amount] piece\s of ore into [hivebot]'s furnace.")
+		SPAN_INFO("[user] puts some ore into [hivebot]'s ember furnace."),
+		SPAN_INFO("You put [amount] piece\s of ore into [hivebot]'s ember furnace.")
 	)
 
 // Puts the furnace out for a while. Being put out again starts the wait from the beginning.
-/obj/item/robot_model/hivebot/ember/proc/put_furnace_out(mob/living/silicon/robot/hivebot/hivebot)
+/obj/item/robot_model/hivebot/smelter/proc/put_furnace_out(mob/living/silicon/robot/hivebot/hivebot)
 	set waitfor = FALSE
 
 	var/was_out = is_furnace_out()
@@ -148,8 +148,8 @@
 	if(was_out)
 		return
 	hivebot.visible_message(
-		SPAN_WARNING("[hivebot]'s furnace hisses and goes out!"),
-		SPAN_WARNING("Your furnace has been put out! It'll take [round(FURNACE_OUT_TIME / (1 SECOND))] seconds to light again.")
+		SPAN_WARNING("[hivebot]'s ember furnace hisses and goes out!"),
+		SPAN_WARNING("Your ember furnace has been put out! It'll take [round(FURNACE_OUT_TIME / (1 SECOND))] seconds to light again.")
 	)
 	hivebot.updateicon()
 	while(is_furnace_out())
@@ -158,7 +158,7 @@
 			return
 	if(GC_DESTROYED(hivebot))
 		return
-	to_chat(hivebot, SPAN_INFO("Your furnace lights itself again."))
+	to_chat(hivebot, SPAN_INFO("Your ember furnace lights itself again."))
 	hivebot.updateicon()
 
 // Adds some sheets that have just been made, instead of ones that somebody's holding. Returns how many there was room for.
@@ -181,35 +181,35 @@
 /*
  * The Hivebot
  */
-// Returns our model if we're an ember, as nobody else has a furnace.
-/mob/living/silicon/robot/hivebot/proc/get_ember_model()
-	RETURN_TYPE(/obj/item/robot_model/hivebot/ember)
+// Returns our model if we're a smelter, as nobody else has a furnace.
+/mob/living/silicon/robot/hivebot/proc/get_smelter_model()
+	RETURN_TYPE(/obj/item/robot_model/hivebot/smelter)
 
-	return istype(model, /obj/item/robot_model/hivebot/ember) ? model : null
+	return istype(model, /obj/item/robot_model/hivebot/smelter) ? model : null
 
 /mob/living/silicon/robot/hivebot/get_eyes_state()
 	. = ..()
-	var/obj/item/robot_model/hivebot/ember/ember = get_ember_model()
-	if(isnull(ember))
+	var/obj/item/robot_model/hivebot/smelter/smelter = get_smelter_model()
+	if(isnull(smelter))
 		return
-	if(ember.is_furnace_out())
+	if(smelter.is_furnace_out())
 		. += "-cold"
 	else if(isnotnull(installed_jetpack()))
 		. += "-jetpack" // The furnace's glow would show through it otherwise.
 
 /mob/living/silicon/robot/hivebot/on_doused()
 	. = ..()
-	get_ember_model()?.put_furnace_out(src)
+	get_smelter_model()?.put_furnace_out(src)
 
 /mob/living/silicon/robot/hivebot/fire_act()
-	if(isnull(get_ember_model()))
+	if(isnull(get_smelter_model()))
 		return ..()
 
 /mob/living/silicon/robot/hivebot/attack_by(obj/item/I, mob/user)
-	var/obj/item/robot_model/hivebot/ember/ember = get_ember_model()
-	if(isnull(ember) || user.a_intent == INTENT_HARM || (!istype(I, /obj/item/ore) && !istype(I, /obj/item/bag/ore)))
+	var/obj/item/robot_model/hivebot/smelter/smelter = get_smelter_model()
+	if(isnull(smelter) || user.a_intent == INTENT_HARM || (!istype(I, /obj/item/ore) && !istype(I, /obj/item/bag/ore)))
 		return ..()
-	ember.take_ore(I, user, src)
+	smelter.take_ore(I, user, src)
 	return TRUE
 
 #undef SMELT_CHARGE

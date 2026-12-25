@@ -15,7 +15,7 @@
 	require_model = TRUE
 	model_types = list(
 		/obj/item/robot_model/engineering,
-		/obj/item/robot_model/hivebot/engineering,
+		/obj/item/robot_model/hivebot/assembler,
 		/obj/item/robot_model/hivebot/coordinator
 	)
 
