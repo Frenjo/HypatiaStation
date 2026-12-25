@@ -46,10 +46,12 @@
 /obj/item/circuitboard/engineering_shuttle
 	name = "circuit board (engineering shuttle control console)"
 	build_path = /obj/machinery/computer/shuttle_control/engineering
+	origin_tech = alist(/decl/tech/programming = 3)
 
 /obj/item/circuitboard/area_atmos
 	name = "circuit board (area air control)"
 	build_path = /obj/machinery/computer/area_atmos
+	origin_tech = alist(/decl/tech/programming = 3)
 
 /*
  * Machines

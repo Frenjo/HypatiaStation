@@ -17,8 +17,8 @@
 	throw_speed = 5
 	throw_range = 10
 
-	matter_amounts = alist(/decl/material/plastic = 200, /decl/material/glass = 50)
-	origin_tech = alist(/decl/tech/magnets = 1, /decl/tech/biotech = 1)
+	matter_amounts = /datum/design/medical/robot_analyser::materials
+	origin_tech = /datum/design/medical/robot_analyser::req_tech
 
 /obj/item/robot_analyser/attack(mob/living/M, mob/living/user)
 	if(user.stat)

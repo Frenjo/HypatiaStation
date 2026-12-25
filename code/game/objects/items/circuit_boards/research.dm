@@ -53,6 +53,7 @@
 /obj/item/circuitboard/research_shuttle
 	name = "circuit board (research shuttle control console)"
 	build_path = /obj/machinery/computer/shuttle_control/research
+	origin_tech = alist(/decl/tech/programming = 3)
 
 /*
  * Machines

@@ -77,3 +77,4 @@
 /obj/item/circuitboard/prison_shuttle
 	name = "circuit board (prison shuttle control console)"
 	build_path = /obj/machinery/computer/shuttle_control/prison
+	origin_tech = alist(/decl/tech/programming = 3)

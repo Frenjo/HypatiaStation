@@ -12,6 +12,8 @@
 	w_class = WEIGHT_CLASS_SMALL
 	item_state = "electronic"
 	obj_flags = OBJ_FLAG_CONDUCT
+	matter_amounts = /datum/design/medical/antibody_scanner::materials
+	origin_tech = /datum/design/medical/antibody_scanner::req_tech
 
 /obj/item/antibody_scanner/attack(mob/living/carbon/M, mob/user)
 	if(!istype(M))

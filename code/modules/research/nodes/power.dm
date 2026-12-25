@@ -5,7 +5,8 @@
 	category = /decl/tech_category/power
 	designs = list(
 		/datum/design/circuit/powermonitor,
-		/datum/design/circuit/solarcontrol
+		/datum/design/circuit/solarcontrol,
+		/datum/design/circuit/turbine_control
 	)
 
 /decl/tech_node/cell_racks

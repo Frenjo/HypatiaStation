@@ -1,6 +1,7 @@
 /obj/item/circuitboard/atmoscontrol
 	name = "circuit board (central atmospherics computer)"
 	build_path = /obj/machinery/computer/atmoscontrol
+	origin_tech = alist(/decl/tech/programming = 3)
 
 /obj/machinery/computer/atmoscontrol
 	name = "\improper Central Atmospherics Computer"

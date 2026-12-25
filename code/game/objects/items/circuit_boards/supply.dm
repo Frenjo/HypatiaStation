@@ -47,3 +47,4 @@
 /obj/item/circuitboard/mining_shuttle
 	name = "circuit board (mining shuttle control console)"
 	build_path = /obj/machinery/computer/shuttle_control/mining
+	origin_tech = alist(/decl/tech/programming = 3)

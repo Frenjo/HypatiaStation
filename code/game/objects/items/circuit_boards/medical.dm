@@ -41,6 +41,7 @@
 /obj/item/circuitboard/splicer
 	name = "circuit board (disease splicer)"
 	build_path = /obj/machinery/computer/disease_splicer
+	origin_tech = alist(/decl/tech/biotech = 2, /decl/tech/programming = 2)
 
 /*
  * Machines

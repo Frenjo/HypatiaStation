@@ -40,3 +40,17 @@
 	materials = alist(/decl/material/steel = 5 MATERIAL_SHEETS, /decl/material/glass = 2.5 MATERIAL_SHEETS)
 	build_path = /obj/item/circular_saw
 	categories = list("Medical Tools")
+
+/datum/design/autolathe/bone_setter
+	name = "Bone Setter"
+	req_tech = alist(/decl/tech/materials = 1, /decl/tech/biotech = 1)
+	materials = alist(/decl/material/steel = 2.5 MATERIAL_SHEETS, /decl/material/glass = 1.25 MATERIAL_SHEETS)
+	build_path = /obj/item/bonesetter
+	categories = list("Medical Tools")
+
+/datum/design/autolathe/bone_gel
+	name = "Bone Gel"
+	req_tech = alist(/decl/tech/materials = 1, /decl/tech/biotech = 1)
+	materials = alist(/decl/material/plastic = 2.5 MATERIAL_SHEETS, /decl/material/glass = 1.25 MATERIAL_SHEETS)
+	build_path = /obj/item/bonegel
+	categories = list("Medical Tools")

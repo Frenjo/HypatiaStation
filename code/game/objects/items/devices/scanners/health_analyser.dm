@@ -19,8 +19,8 @@
 	throw_speed = 5
 	throw_range = 10
 
-	matter_amounts = alist(/decl/material/plastic = 200, /decl/material/glass = 50)
-	origin_tech = alist(/decl/tech/magnets = 1, /decl/tech/biotech = 1)
+	matter_amounts = /datum/design/medical/health_analyser::materials
+	origin_tech = /datum/design/medical/health_analyser::req_tech
 
 	var/mode = MODE_SHOW_LIMB_DAMAGE
 

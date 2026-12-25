@@ -96,6 +96,8 @@
 	desc = "A folded, non-reusable bag designed to prevent additional damage to an occupant at the cost of genetic damage."
 	icon = 'icons/obj/cryobag.dmi'
 	icon_state = "bodybag_folded"
+	matter_amounts = /datum/design/medical/stasis_bag::materials
+	origin_tech = /datum/design/medical/stasis_bag::req_tech
 
 /obj/item/bodybag/cryo/attack_self(mob/user)
 	var/obj/structure/closet/body_bag/cryo/R = new /obj/structure/closet/body_bag/cryo(user.loc)

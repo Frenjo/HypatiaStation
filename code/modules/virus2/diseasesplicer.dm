@@ -1,6 +1,7 @@
 /obj/machinery/computer/disease_splicer
 	name = "disease splicer"
 	icon_state = "crew"
+	board_path = /obj/item/circuitboard/splicer
 
 	var/datum/disease2/effectholder/memorybank = null
 	var/analysed = 0

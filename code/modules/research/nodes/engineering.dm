@@ -6,7 +6,18 @@
 	icon_type = /datum/design/circuit/air_management::build_path
 	designs = list(
 		/datum/design/circuit/atmosalerts,
-		/datum/design/circuit/air_management
+		/datum/design/circuit/air_management,
+		/datum/design/circuit/station_alert
+	)
+
+/decl/tech_node/atmospherics_control
+	name = "Atmospherics Control"
+	desc = "Control the station's air from afar."
+	category = /decl/tech_category/engineering
+	parents = list(/decl/tech_node/atmospherics_consoles)
+	designs = list(
+		/datum/design/circuit/atmoscontrol,
+		/datum/design/circuit/area_atmos
 	)
 
 /decl/tech_node/light_replacers
@@ -17,11 +28,20 @@
 		/datum/design/light_replacer
 	)
 
+/decl/tech_node/gps
+	name = "GPS"
+	desc = "Always know where you are."
+	category = /decl/tech_category/engineering
+	designs = list(
+		/datum/design/gps
+	)
+
 /decl/tech_node/telecoms
 	name = "Telecoms"
 	desc = "Machines for the station's radio network."
 	category = /decl/tech_category/engineering
 	icon_type = /datum/design/circuit/telecoms_hub::build_path
+	parents = list(/decl/tech_node/gps)
 	designs = list(
 		/datum/design/circuit/telecoms_bus,
 		/datum/design/circuit/telecoms_hub,

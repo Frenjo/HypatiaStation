@@ -13,14 +13,30 @@
 
 /obj/machinery/computer/turbine_control/initialise()
 	. = ..()
-	FOR_MACHINES_TYPED(comp, /obj/machinery/compressor)
-		if(id == comp.comp_id)
-			compressor = comp
-			break
+	find_compressor()
 	doors = list()
 	FOR_MACHINES_TYPED(pod_door, /obj/machinery/door/poddoor)
 		if(pod_door.id == id)
 			doors.Add(pod_door)
+
+// Links to the compressor with the same ID.
+// Newly built computers don't have an ID yet, so they use the closest compressor's instead.
+/obj/machinery/computer/turbine_control/proc/find_compressor()
+	var/closest_distance = INFINITY
+	FOR_MACHINES_TYPED(comp, /obj/machinery/compressor)
+		if(id)
+			if(id == comp.comp_id)
+				compressor = comp
+				return
+			continue
+		if(comp.z != z)
+			continue
+		var/distance = get_dist(src, comp)
+		if(distance < closest_distance)
+			compressor = comp
+			closest_distance = distance
+	if(isnotnull(compressor))
+		id = compressor.comp_id
 
 /obj/machinery/computer/turbine_control/get_board_settings()
 	return ..() + nameof(id)
@@ -66,6 +82,9 @@
 // Porting this to NanoUI, it looks way better honestly. -Frenjo
 /obj/machinery/computer/turbine_control/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
 	if(stat & BROKEN)
+		return
+	if(isnull(compressor?.turbine))
+		to_chat(user, SPAN_WARNING("\The [src] isn't connected to a gas turbine."))
 		return
 
 	var/alist/data = alist(

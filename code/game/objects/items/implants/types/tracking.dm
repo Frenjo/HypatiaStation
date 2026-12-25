@@ -1,6 +1,8 @@
 /obj/item/implant/tracking
 	name = "tracking implant"
 	desc = "Track with this."
+	matter_amounts = /datum/design/implant/tracking::materials
+	origin_tech = /datum/design/implant/tracking::req_tech
 	var/id = 1.0
 
 /obj/item/implant/tracking/get_data()

@@ -1,4 +1,13 @@
 // Medical
+/decl/tech_node/patient_scanners
+	name = "Patient Scanners"
+	desc = "Find out what's wrong with someone."
+	category = /decl/tech_category/medical
+	designs = list(
+		/datum/design/medical/health_analyser,
+		/datum/design/medical/robot_analyser
+	)
+
 /decl/tech_node/chemical_scanners
 	name = "Chemical Scanners"
 	desc = "Identify what's in a beaker, or a person."
@@ -34,6 +43,15 @@
 	category = /decl/tech_category/medical
 	designs = list(
 		/datum/design/medical/scalpel_laser1
+	)
+
+/decl/tech_node/vein_repair
+	name = "Vein Repair"
+	desc = "Stop internal bleeding."
+	category = /decl/tech_category/medical
+	parents = list(/decl/tech_node/laser_scalpels)
+	designs = list(
+		/datum/design/medical/fixovein
 	)
 
 /decl/tech_node/advanced_scalpels
@@ -78,7 +96,10 @@
 	designs = list(
 		/datum/design/implant/mindshield,
 		/datum/design/implant/loyal,
-		/datum/design/implant/chem
+		/datum/design/implant/chem,
+		/datum/design/implant/tracking,
+		/datum/design/implant/death_alarm,
+		/datum/design/implant/implanter
 	)
 
 /decl/tech_node/field_medicine
@@ -89,7 +110,8 @@
 	parents = list(/decl/tech_node/implants)
 	designs = list(
 		/datum/design/medical/nanopaste,
-		/datum/design/medical/hypospray
+		/datum/design/medical/hypospray,
+		/datum/design/medical/stasis_bag
 	)
 
 /decl/tech_node/sad_trombones
@@ -116,7 +138,9 @@
 	category = /decl/tech_category/medical
 	parents = list(/decl/tech_node/medical_consoles)
 	designs = list(
-		/datum/design/circuit/pandemic
+		/datum/design/circuit/pandemic,
+		/datum/design/circuit/disease_splicer,
+		/datum/design/medical/antibody_scanner
 	)
 
 /decl/tech_node/patient_monitoring

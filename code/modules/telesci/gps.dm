@@ -7,7 +7,8 @@ GLOBAL_GLOBL_LIST_NEW(gps_list)
 	icon_state = "gps-c"
 	w_class = WEIGHT_CLASS_SMALL
 	slot_flags = SLOT_BELT
-	origin_tech = alist(/decl/tech/engineering = 2, /decl/tech/programming = 3)
+	matter_amounts = /datum/design/gps::materials
+	origin_tech = /datum/design/gps::req_tech
 
 	var/gpstag = "COM0"
 	var/emped = FALSE

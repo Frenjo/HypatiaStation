@@ -24,3 +24,4 @@
 	name = "prison shuttle control console"
 	shuttle_tag = "Prison"
 	req_access = list(ACCESS_SECURITY)
+	board_path = /obj/item/circuitboard/prison_shuttle

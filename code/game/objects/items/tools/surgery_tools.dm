@@ -175,6 +175,8 @@
 	force = 0
 	w_class = WEIGHT_CLASS_SMALL
 	throwforce = 1.0
+	matter_amounts = /datum/design/autolathe/bone_gel::materials
+	origin_tech = /datum/design/autolathe/bone_gel::req_tech
 
 /*
  * FixOVein
@@ -185,7 +187,8 @@
 	icon_state = "fixovein"
 	force = 0
 	throwforce = 1.0
-	origin_tech = alist(/decl/tech/materials = 1, /decl/tech/biotech = 3)
+	matter_amounts = /datum/design/medical/fixovein::materials
+	origin_tech = /datum/design/medical/fixovein::req_tech
 	w_class = WEIGHT_CLASS_SMALL
 
 	var/usage_amount = 10
@@ -197,6 +200,8 @@
 	name = "bone setter"
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "bone setter"
+	matter_amounts = /datum/design/autolathe/bone_setter::materials
+	origin_tech = /datum/design/autolathe/bone_setter::req_tech
 	force = 8.0
 	throwforce = 9.0
 	throw_speed = 3

@@ -1,6 +1,8 @@
 /obj/item/implant/death_alarm
 	name = "death alarm implant"
 	desc = "An alarm which monitors host vital signs and transmits a radio message upon death."
+	matter_amounts = /datum/design/implant/death_alarm::materials
+	origin_tech = /datum/design/implant/death_alarm::req_tech
 	var/mobname = "Will Robinson"
 
 /obj/item/implant/death_alarm/get_data()

@@ -190,3 +190,66 @@
 	desc = "Allows for the construction of circuit boards used to build an AI system integrity restorer."
 	req_tech = alist(/decl/tech/biotech = 2, /decl/tech/programming = 3)
 	build_path = /obj/item/circuitboard/aifixer
+
+/datum/design/circuit/station_alert
+	name = "Station Alert Computer"
+	desc = "Allows for the construction of circuit boards used to build a station alert computer."
+	build_path = /obj/item/circuitboard/stationalert
+
+/datum/design/circuit/atmoscontrol
+	name = "Central Atmospherics Computer"
+	desc = "Allows for the construction of circuit boards used to build a central atmospherics computer."
+	req_tech = alist(/decl/tech/programming = 3)
+	build_path = /obj/item/circuitboard/atmoscontrol
+
+/datum/design/circuit/area_atmos
+	name = "Area Air Control"
+	desc = "Allows for the construction of circuit boards used to build an area air control computer."
+	req_tech = alist(/decl/tech/programming = 3)
+	build_path = /obj/item/circuitboard/area_atmos
+
+/datum/design/circuit/turbine_control
+	name = "Gas Turbine Control Computer"
+	desc = "Allows for the construction of circuit boards used to build a gas turbine control computer."
+	build_path = /obj/item/circuitboard/turbine_control
+
+/datum/design/circuit/employment_records
+	name = "Employment Records Console"
+	desc = "Allows for the construction of circuit boards used to build an employment records console."
+	build_path = /obj/item/circuitboard/skills
+
+/datum/design/circuit/comm_traffic
+	name = "Telecommunications Traffic Control Console"
+	desc = "Allows for the construction of circuit boards used to build a telecommunications traffic control console."
+	req_tech = alist(/decl/tech/programming = 3)
+	build_path = /obj/item/circuitboard/comm_traffic
+
+/datum/design/circuit/mining_shuttle
+	name = "Mining Shuttle Control Console"
+	desc = "Allows for the construction of circuit boards used to build a mining shuttle control console."
+	req_tech = alist(/decl/tech/programming = 3)
+	build_path = /obj/item/circuitboard/mining_shuttle
+
+/datum/design/circuit/engineering_shuttle
+	name = "Engineering Shuttle Control Console"
+	desc = "Allows for the construction of circuit boards used to build an engineering shuttle control console."
+	req_tech = alist(/decl/tech/programming = 3)
+	build_path = /obj/item/circuitboard/engineering_shuttle
+
+/datum/design/circuit/research_shuttle
+	name = "Research Shuttle Control Console"
+	desc = "Allows for the construction of circuit boards used to build a research shuttle control console."
+	req_tech = alist(/decl/tech/programming = 3)
+	build_path = /obj/item/circuitboard/research_shuttle
+
+/datum/design/circuit/prison_shuttle
+	name = "Prison Shuttle Control Console"
+	desc = "Allows for the construction of circuit boards used to build a prison shuttle control console."
+	req_tech = alist(/decl/tech/programming = 3)
+	build_path = /obj/item/circuitboard/prison_shuttle
+
+/datum/design/circuit/disease_splicer
+	name = "Disease Splicer"
+	desc = "Allows for the construction of circuit boards used to build a disease splicer."
+	req_tech = alist(/decl/tech/biotech = 2, /decl/tech/programming = 2)
+	build_path = /obj/item/circuitboard/splicer

@@ -9,6 +9,8 @@
 	throw_speed = 1
 	throw_range = 5
 	w_class = WEIGHT_CLASS_SMALL
+	matter_amounts = /datum/design/implant/implanter::materials
+	origin_tech = /datum/design/implant/implanter::req_tech
 
 	var/imp_type = null
 	var/obj/item/implant/imp = null

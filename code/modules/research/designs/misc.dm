@@ -97,3 +97,11 @@
 		/decl/material/plasma = HALF_SHEET_MATERIAL_AMOUNT * 1.5, /decl/material/uranium = HALF_SHEET_MATERIAL_AMOUNT * 1.5
 	)
 	build_path = /obj/item/welding_torch/experimental
+
+/datum/design/gps
+	name = "Tool Design (Global Positioning System)"
+	desc = "Shows its own position, along with that of every other GPS."
+	req_tech = alist(/decl/tech/engineering = 2, /decl/tech/programming = 3)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/steel = 0.25 MATERIAL_SHEETS, /decl/material/glass = 0.5 MATERIAL_SHEETS)
+	build_path = /obj/item/gps

@@ -112,6 +112,46 @@
 	materials = alist(/decl/material/plastic = 50, /decl/material/glass = 50)
 	build_path = /obj/item/clothing/glasses/hud/health
 
+/datum/design/medical/health_analyser
+	name = "Health Analyser"
+	desc = "A handheld body scanner able to distinguish vital signs of the subject."
+	req_tech = alist(/decl/tech/magnets = 1, /decl/tech/biotech = 1)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/plastic = 200, /decl/material/glass = 50)
+	build_path = /obj/item/health_analyser
+
+/datum/design/medical/robot_analyser
+	name = "Robot Analyser"
+	desc = "A handheld scanner able to diagnose robotic injuries."
+	req_tech = alist(/decl/tech/magnets = 1, /decl/tech/biotech = 1)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/plastic = 200, /decl/material/glass = 50)
+	build_path = /obj/item/robot_analyser
+
+/datum/design/medical/antibody_scanner
+	name = "Antibody Scanner"
+	desc = "Used to scan living beings for antibodies in their blood."
+	req_tech = alist(/decl/tech/biotech = 2)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/plastic = 200, /decl/material/glass = 50)
+	build_path = /obj/item/antibody_scanner
+
+/datum/design/medical/stasis_bag
+	name = "Stasis Bag"
+	desc = "A folded, non-reusable bag designed to prevent additional damage to an occupant at the cost of genetic damage."
+	req_tech = alist(/decl/tech/materials = 4, /decl/tech/biotech = 4)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/plastic = 5 MATERIAL_SHEETS, /decl/material/silver = 0.5 MATERIAL_SHEETS)
+	build_path = /obj/item/bodybag/cryo
+
+/datum/design/medical/fixovein
+	name = "FixOVein"
+	desc = "A surgical tool for repairing damaged veins and organs."
+	req_tech = alist(/decl/tech/materials = 1, /decl/tech/biotech = 3)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/steel = 2.5 MATERIAL_SHEETS, /decl/material/glass = 1.25 MATERIAL_SHEETS)
+	build_path = /obj/item/FixOVein
+
 //////////////////////////
 ////////// MMIs //////////
 //////////////////////////
@@ -182,3 +222,27 @@
 	build_type = DESIGN_TYPE_PROTOLATHE
 	materials = alist(/decl/material/plastic = 1 MATERIAL_SHEET, /decl/material/bananium = 1 MATERIAL_SHEET)
 	build_path = /obj/item/implantcase/sad_trombone
+
+/datum/design/implant/tracking
+	name = "Tracking"
+	desc = "Lets a locator or prisoner management console find you."
+	req_tech = alist(/decl/tech/materials = 2, /decl/tech/biotech = 3)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/plastic = 0.5 MATERIAL_SHEETS, /decl/material/glass = 0.5 MATERIAL_SHEETS)
+	build_path = /obj/item/implantcase/tracking
+
+/datum/design/implant/death_alarm
+	name = "Death Alarm"
+	desc = "Tells the crew over the radio if you die."
+	req_tech = alist(/decl/tech/materials = 2, /decl/tech/biotech = 3)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/plastic = 0.5 MATERIAL_SHEETS, /decl/material/glass = 0.5 MATERIAL_SHEETS)
+	build_path = /obj/item/implantcase/death_alarm
+
+/datum/design/implant/implanter
+	name = "Implanter"
+	desc = "Injects any implant from its case."
+	req_tech = alist(/decl/tech/materials = 1, /decl/tech/biotech = 1)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/steel = 0.5 MATERIAL_SHEETS, /decl/material/glass = 0.25 MATERIAL_SHEETS)
+	build_path = /obj/item/implanter

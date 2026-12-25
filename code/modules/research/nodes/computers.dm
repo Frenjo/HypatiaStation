@@ -17,7 +17,8 @@
 	parents = list(/decl/tech_node/arcade_machines)
 	designs = list(
 		/datum/design/circuit/comconsole,
-		/datum/design/circuit/idcardconsole
+		/datum/design/circuit/idcardconsole,
+		/datum/design/circuit/employment_records
 	)
 
 /decl/tech_node/supply_consoles
@@ -29,6 +30,18 @@
 	designs = list(
 		/datum/design/circuit/ordercomp,
 		/datum/design/circuit/supplycomp
+	)
+
+/decl/tech_node/shuttle_consoles
+	name = "Shuttle Consoles"
+	desc = "Fly the station's shuttles."
+	category = /decl/tech_category/computers
+	parents = list(/decl/tech_node/supply_consoles)
+	designs = list(
+		/datum/design/circuit/mining_shuttle,
+		/datum/design/circuit/engineering_shuttle,
+		/datum/design/circuit/research_shuttle,
+		/datum/design/circuit/prison_shuttle
 	)
 
 /decl/tech_node/pdas
@@ -47,7 +60,8 @@
 	parents = list(/decl/tech_node/command_consoles)
 	designs = list(
 		/datum/design/circuit/comm_monitor,
-		/datum/design/circuit/comm_server
+		/datum/design/circuit/comm_server,
+		/datum/design/circuit/comm_traffic
 	)
 
 /decl/tech_node/department_cartridges
