@@ -33,17 +33,11 @@
 	max_co2 = 0
 	minbodytemp = 0
 
+	knockdown_chance = 15
+
 	factions = list("carp")
 
 /mob/living/simple/hostile/tree/FindTarget()
 	. = ..()
 	if(. && . != target) // Only for new targets.
 		custom_emote(EMOTE_VISIBLE, "growls at [.]")
-
-/mob/living/simple/hostile/tree/AttackingTarget()
-	. =..()
-	var/mob/living/L = .
-	if(istype(L))
-		if(prob(15))
-			L.Weaken(3)
-			L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))

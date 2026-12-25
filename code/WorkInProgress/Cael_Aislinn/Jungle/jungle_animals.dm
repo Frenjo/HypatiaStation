@@ -77,6 +77,8 @@
 	attacktext = "slashes"
 	attack_sound = 'sound/weapons/melee/bite.ogg'
 
+	knockdown_chance = 15
+
 	layer = 3.1		//so they can stay hidde under the /obj/structure/bush
 	var/stalk_tick_delay = 3
 
@@ -90,14 +92,6 @@
 	. = ..()
 	if(. && . != target) // Only for new targets.
 		custom_emote(EMOTE_VISIBLE, "nashes at [.]")
-
-/mob/living/simple/hostile/panther/AttackingTarget()
-	. =..()
-	var/mob/living/L = .
-	if(istype(L))
-		if(prob(15))
-			L.Weaken(3)
-			L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))
 
 /mob/living/simple/hostile/panther/AttackTarget()
 	..()

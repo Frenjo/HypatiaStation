@@ -593,83 +593,11 @@ default behaviour is:
 				)
 				ExtinguishMob()
 			return
-		if(CM.handcuffed && CM.canmove && (CM.last_special <= world.time))
-			CM.next_move = world.time + 100
-			CM.last_special = world.time + 100
-			if(MUTATION_HULK in usr.mutations) //Don't want to do a lot of logic gating here.
-				CM.visible_message(
-					SPAN_DANGER("[CM] is trying to break the handcuffs!"),
-					SPAN_WARNING("You attempt to break your handcuffs. (This will take around 5 seconds and you need to stand still.)")
-				)
-				spawn(0)
-					if(do_after(CM, 50))
-						if(!CM.handcuffed || CM.buckled)
-							return
-						CM.visible_message(
-							SPAN_DANGER("[CM] manages to break the handcuffs!"),
-							SPAN_WARNING("You successfully break your handcuffs.")
-						)
-						CM.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"))
-						qdel(CM.handcuffed)
-			else
-				var/obj/item/handcuffs/HC = CM.handcuffed
-				var/breakouttime = 1200 //A default in case you are somehow handcuffed with something that isn't an /obj/item/handcuffs type
-				var/displaytime = 2 //Minutes to display in the "this will take X minutes."
-				if(istype(HC)) //If you are handcuffed with actual handcuffs... Well what do I know, maybe someone will want to handcuff you with toilet paper in the future...
-					breakouttime = HC.breakouttime
-					displaytime = breakouttime / 600 //Minutes
-				CM.visible_message(
-					SPAN_DANGER("[usr] attempts to remove \the [HC]!"),
-					SPAN_WARNING("You attempt to remove \the [HC]. (This will take around [displaytime] minutes and you need to stand still.)")
-				)
-				spawn(0)
-					if(do_after(CM, breakouttime))
-						if(!CM.handcuffed || CM.buckled)
-							return // time leniency for lag which also might make this whole thing pointless but the server lags so hard that 40s isn't lenient enough - Quarxink
-						CM.visible_message(
-							SPAN_DANGER("[CM] manages to remove the handcuffs!"),
-							SPAN_INFO("You successfully remove \the [CM.handcuffed].")
-						)
-						CM.drop_from_inventory(CM.handcuffed)
-
-		else if(CM.legcuffed && CM.canmove && (CM.last_special <= world.time))
-			CM.next_move = world.time + 100
-			CM.last_special = world.time + 100
-			if(MUTATION_HULK in usr.mutations) //Don't want to do a lot of logic gating here.
-				CM.visible_message(
-					SPAN_DANGER("[CM] is trying to break the legcuffs!"),
-					SPAN_WARNING("You attempt to break your legcuffs. (This will take around 5 seconds and you need to stand still.)")
-				)
-				spawn(0)
-					if(do_after(CM, 50))
-						if(!CM.legcuffed || CM.buckled)
-							return
-						CM.visible_message(
-							SPAN_DANGER("[CM] manages to break the legcuffs!"),
-							SPAN_WARNING("You successfully break your legcuffs.")
-						)
-						CM.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"))
-						qdel(CM.legcuffed)
-			else
-				var/obj/item/legcuffs/HC = CM.legcuffed
-				var/breakouttime = 1200 //A default in case you are somehow legcuffed with something that isn't an /obj/item/legcuffs type
-				var/displaytime = 2 //Minutes to display in the "this will take X minutes."
-				if(istype(HC)) //If you are legcuffed with actual legcuffs... Well what do I know, maybe someone will want to legcuff you with toilet paper in the future...
-					breakouttime = HC.breakouttime
-					displaytime = breakouttime / 600 //Minutes
-				CM.visible_message(
-					SPAN_DANGER("[usr] attempts to remove \the [HC]!"),
-					SPAN_WARNING("You attempt to remove \the [HC]. (This will take around [displaytime] minutes and you need to stand still.)")
-				)
-				spawn(0)
-					if(do_after(CM, breakouttime))
-						if(!CM.legcuffed || CM.buckled)
-							return // time leniency for lag which also might make this whole thing pointless but the server lags so hard that 40s isn't lenient enough - Quarxink
-						CM.visible_message(
-							SPAN_DANGER("[CM] manages to remove the legcuffs!"),
-							SPAN_INFO("You successfully remove \the [CM.legcuffed].")
-						)
-						CM.drop_from_inventory(CM.legcuffed)
+		if(CM.canmove && CM.last_special <= world.time)
+			if(CM.handcuffed)
+				CM.break_out_of(SLOT_ID_HANDCUFFED, "handcuffs")
+			else if(CM.legcuffed)
+				CM.break_out_of(SLOT_ID_LEGCUFFED, "legcuffs")
 
 /mob/living/verb/lay_down()
 	set category = PANEL_IC

@@ -1,183 +1,149 @@
 /mob/var/suiciding = 0
 
-/mob/living/carbon/human/verb/suicide()
-	set hidden = 1
-
+// Checks that we're able to commit suicide, and then asks if we're sure. Returns TRUE if we are.
+/mob/living/proc/confirm_suicide()
 	if(stat == DEAD)
 		to_chat(src, "You're already dead!")
-		return
+		return FALSE
 
 	if(!global.PCticker)
 		to_chat(src, "You can't commit suicide before the game starts!")
-		return
+		return FALSE
 
-	var/permitted = 0
+	if(!is_suicide_permitted())
+		return FALSE
+
+	if(suiciding)
+		to_chat(src, "You're already committing suicide! Be patient!")
+		return FALSE
+
+	return alert(src, "Are you sure you want to commit suicide?", "Confirm Suicide", "Yes", "No") == "Yes"
+
+/mob/living/carbon/confirm_suicide()
+	. = ..()
+	if(. && (!canmove || restrained()))	//just while I finish up the new 'fun' suiciding verb. This is to prevent metagaming via suicide
+		to_chat(src, "You can't commit suicide whilst restrained! ((You can type Ghost instead however.))")
+		return FALSE
+
+/mob/living/proc/is_suicide_permitted()
+	return TRUE
+
+/mob/living/carbon/human/is_suicide_permitted()
 	var/list/allowed = list(
 		/decl/special_role/operative, /decl/special_role/traitor, /decl/special_role/wizard,
 		/decl/special_role/revolutionary/head, /decl/special_role/cultist, /decl/special_role/changeling
 	)
 	for(var/T in allowed)
 		if(mind.has_special_role(T))
-			permitted = 1
-			break
+			return TRUE
 
-	if(!permitted)
-		message_admins("[ckey] has tried to suicide, but they were not permitted due to not being antagonist as human.", 1)
-		to_chat(src, "No. Adminhelp if there is a legitimate reason.")
+	message_admins("[ckey] has tried to suicide, but they were not permitted due to not being antagonist as human.", 1)
+	to_chat(src, "No. Adminhelp if there is a legitimate reason.")
+	return FALSE
+
+// Suffocates us until we've taken the provided amount of damage in total.
+/mob/living/proc/suffocate_ourselves(total_damage = 175)
+	adjustOxyLoss(max(total_damage - getToxLoss() - getFireLoss() - getBruteLoss() - getOxyLoss(), 0))
+	updatehealth()
+
+/mob/living/carbon/human/verb/suicide()
+	set hidden = 1
+
+	if(!confirm_suicide())
 		return
 
-	if(suiciding)
-		to_chat(src, "You're already committing suicide! Be patient!")
-		return
+	suiciding = 1
+	var/obj/item/held_item = get_active_hand()
+	if(held_item)
+		var/damagetype = held_item.suicide_act(src)
+		if(damagetype)
+			var/damage_mod = 1
+			switch(damagetype)	//Sorry about the magic numbers.
+								//brute = 1, burn = 2, tox = 4, oxy = 8
+				if(15) //4 damage types
+					damage_mod = 4
 
-	var/confirm = alert(src, "Are you sure you want to commit suicide?", "Confirm Suicide", "Yes", "No")
+				if(6, 11, 13, 14) //3 damage types
+					damage_mod = 3
 
-	if(confirm == "Yes")
-		if(!canmove || restrained())	//just while I finish up the new 'fun' suiciding verb. This is to prevent metagaming via suicide
-			to_chat(src, "You can't commit suicide whilst restrained! ((You can type Ghost instead however.))")
+				if(3, 5, 7, 9, 10, 12) //2 damage types
+					damage_mod = 2
+
+				if(1, 2, 4, 8) //1 damage type
+					damage_mod = 1
+
+				else //This should not happen, but if it does, everything should still work
+					damage_mod = 1
+
+			//Do 175 damage divided by the number of damage types applied.
+			if(damagetype & BRUTELOSS)
+				adjustBruteLoss(175 / damage_mod)
+
+			if(damagetype & FIRELOSS)
+				adjustFireLoss(175 / damage_mod)
+
+			if(damagetype & TOXLOSS)
+				adjustToxLoss(175 / damage_mod)
+
+			if(damagetype & OXYLOSS)
+				adjustOxyLoss(175 / damage_mod)
+
+			//If something went wrong, just do normal oxyloss
+			if(!(damagetype | BRUTELOSS) && !(damagetype | FIRELOSS) && !(damagetype | TOXLOSS) && !(damagetype | OXYLOSS))
+				adjustOxyLoss(max(175 - getToxLoss() - getFireLoss() - getBruteLoss() - getOxyLoss(), 0))
+
+			updatehealth()
 			return
-		suiciding = 1
-		var/obj/item/held_item = get_active_hand()
-		if(held_item)
-			var/damagetype = held_item.suicide_act(src)
-			if(damagetype)
-				var/damage_mod = 1
-				switch(damagetype)	//Sorry about the magic numbers.
-									//brute = 1, burn = 2, tox = 4, oxy = 8
-					if(15) //4 damage types
-						damage_mod = 4
 
-					if(6, 11, 13, 14) //3 damage types
-						damage_mod = 3
-
-					if(3, 5, 7, 9, 10, 12) //2 damage types
-						damage_mod = 2
-
-					if(1, 2, 4, 8) //1 damage type
-						damage_mod = 1
-
-					else //This should not happen, but if it does, everything should still work
-						damage_mod = 1
-
-				//Do 175 damage divided by the number of damage types applied.
-				if(damagetype & BRUTELOSS)
-					adjustBruteLoss(175 / damage_mod)
-
-				if(damagetype & FIRELOSS)
-					adjustFireLoss(175 / damage_mod)
-
-				if(damagetype & TOXLOSS)
-					adjustToxLoss(175 / damage_mod)
-
-				if(damagetype & OXYLOSS)
-					adjustOxyLoss(175 / damage_mod)
-
-				//If something went wrong, just do normal oxyloss
-				if(!(damagetype | BRUTELOSS) && !(damagetype | FIRELOSS) && !(damagetype | TOXLOSS) && !(damagetype | OXYLOSS))
-					adjustOxyLoss(max(175 - getToxLoss() - getFireLoss() - getBruteLoss() - getOxyLoss(), 0))
-
-				updatehealth()
-				return
-
-		visible_message(pick( \
-			SPAN_DANGER("[src] is attempting to bite \his tongue off! It looks like \he's trying to commit suicide."), \
-			SPAN_DANGER("[src] is jamming \his thumbs into \his eye sockets! It looks like \he's trying to commit suicide."), \
-			SPAN_DANGER("[src] is twisting \his own neck! It looks like \he's trying to commit suicide."), \
-			SPAN_DANGER("[src] is holding \his breath! It looks like \he's trying to commit suicide.") \
-		))
-		adjustOxyLoss(max(175 - getToxLoss() - getFireLoss() - getBruteLoss() - getOxyLoss(), 0))
-		updatehealth()
+	visible_message(pick( \
+		SPAN_DANGER("[src] is attempting to bite \his tongue off! It looks like \he's trying to commit suicide."), \
+		SPAN_DANGER("[src] is jamming \his thumbs into \his eye sockets! It looks like \he's trying to commit suicide."), \
+		SPAN_DANGER("[src] is twisting \his own neck! It looks like \he's trying to commit suicide."), \
+		SPAN_DANGER("[src] is holding \his breath! It looks like \he's trying to commit suicide.") \
+	))
+	suffocate_ourselves()
 
 /mob/living/brain/verb/suicide()
 	set hidden = 1
 
-	if(stat == DEAD)
-		to_chat(src, "You're already dead!")
+	if(!confirm_suicide())
 		return
 
-	if(!global.PCticker)
-		to_chat(src, "You can't commit suicide before the game starts!")
-		return
-
-	if(suiciding)
-		to_chat(src, "You're already committing suicide! Be patient!")
-		return
-
-	var/confirm = alert(src, "Are you sure you want to commit suicide?", "Confirm Suicide", "Yes", "No")
-
-	if(confirm == "Yes")
-		suiciding = 1
-		visible_message(SPAN_DANGER("[src]'s brain is growing dull and lifeless. It looks like it's lost the will to live."))
-		spawn(50)
-			death(0)
-			suiciding = 0
+	suiciding = 1
+	visible_message(SPAN_DANGER("[src]'s brain is growing dull and lifeless. It looks like it's lost the will to live."))
+	spawn(50)
+		death(0)
+		suiciding = 0
 
 /mob/living/carbon/primitive/verb/suicide()
 	set hidden = 1
 
-	if(stat == DEAD)
-		to_chat(src, "You're already dead!")
+	if(!confirm_suicide())
 		return
 
-	if(!global.PCticker)
-		to_chat(src, "You can't commit suicide before the game starts!")
-		return
-
-	if(suiciding)
-		to_chat(src, "You're already committing suicide! Be patient!")
-		return
-
-	var/confirm = alert(src, "Are you sure you want to commit suicide?", "Confirm Suicide", "Yes", "No")
-
-	if(confirm == "Yes")
-		if(!canmove || restrained())
-			to_chat(src, "You can't commit suicide whilst restrained! ((You can type Ghost instead however.))")
-			return
-		suiciding = 1
-		//instead of killing them instantly, just put them at -175 health and let 'em gasp for a while
-		visible_message(SPAN_DANGER("[src] is attempting to bite \his tongue. It looks like \he's trying to commit suicide."))
-		adjustOxyLoss(max(175 - getToxLoss() - getFireLoss() - getBruteLoss() - getOxyLoss(), 0))
-		updatehealth()
+	suiciding = 1
+	//instead of killing them instantly, just put them at -175 health and let 'em gasp for a while
+	visible_message(SPAN_DANGER("[src] is attempting to bite \his tongue. It looks like \he's trying to commit suicide."))
+	suffocate_ourselves()
 
 /mob/living/silicon/ai/verb/suicide()
 	set hidden = 1
 
-	if(stat == DEAD)
-		to_chat(src, "You're already dead!")
-		return
-
-	if(suiciding)
-		to_chat(src, "You're already committing suicide! Be patient!")
-		return
-
-	var/confirm = alert(src, "Are you sure you want to commit suicide?", "Confirm Suicide", "Yes", "No")
-
-	if(confirm == "Yes")
-		suiciding = 1
-		visible_message(SPAN_DANGER("[src] is powering down. It looks like \he's trying to commit suicide."))
-		//put em at -175
-		adjustOxyLoss(max(maxHealth * 2 - getToxLoss() - getFireLoss() - getBruteLoss() - getOxyLoss(), 0))
-		updatehealth()
+	power_down()
 
 /mob/living/silicon/robot/verb/suicide()
 	set hidden = 1
 
-	if(stat == DEAD)
-		to_chat(src, "You're already dead!")
+	power_down()
+
+/mob/living/silicon/proc/power_down()
+	if(!confirm_suicide())
 		return
 
-	if(suiciding)
-		to_chat(src, "You're already committing suicide! Be patient!")
-		return
-
-	var/confirm = alert(src, "Are you sure you want to commit suicide?", "Confirm Suicide", "Yes", "No")
-
-	if(confirm == "Yes")
-		suiciding = 1
-		visible_message(SPAN_DANGER("[src] is powering down. It looks like \he's trying to commit suicide."))
-		//put em at -175
-		adjustOxyLoss(max(maxHealth * 2 - getToxLoss() - getFireLoss() - getBruteLoss() - getOxyLoss(), 0))
-		updatehealth()
+	suiciding = 1
+	visible_message(SPAN_DANGER("[src] is powering down. It looks like \he's trying to commit suicide."))
+	//put em at -175
+	suffocate_ourselves(maxHealth * 2)
 
 /mob/living/silicon/pai/verb/suicide()
 	set category = "pAI Commands"
@@ -198,20 +164,13 @@
 
 /mob/living/simple/slime/verb/suicide()
 	set hidden = 1
-	if(stat == DEAD)
-		to_chat(src, "You're already dead!")
+
+	if(!confirm_suicide())
 		return
 
-	if(suiciding)
-		to_chat(src, "You're already committing suicide! Be patient!")
-		return
-
-	var/confirm = alert(src, "Are you sure you want to commit suicide?", "Confirm Suicide", "Yes", "No")
-
-	if(confirm == "Yes")
-		suiciding = 1
-		setOxyLoss(100)
-		adjustBruteLoss(100 - getBruteLoss())
-		setToxLoss(100)
-		setCloneLoss(100)
-		updatehealth()
+	suiciding = 1
+	setOxyLoss(100)
+	adjustBruteLoss(100 - getBruteLoss())
+	setToxLoss(100)
+	setCloneLoss(100)
+	updatehealth()

@@ -357,6 +357,52 @@
 		return TRUE
 	return ..()
 
+// Tries to get us out of whatever is in our handcuff or legcuff slot, which takes a while.
+/mob/living/carbon/proc/break_out_of(slot, cuff_name)
+	next_move = world.time + 100
+	last_special = world.time + 100
+
+	// Not every carbon mob lists its cuff slots, so this asks the slot itself.
+	var/decl/inventory_slot/cuff_slot = GET_DECL_INSTANCE(slot)
+	var/obj/item/cuffs = cuff_slot.get_item(src)
+	if(MUTATION_HULK in mutations)
+		visible_message(
+			SPAN_DANGER("[src] is trying to break the [cuff_name]!"),
+			SPAN_WARNING("You attempt to break your [cuff_name]. (This will take around 5 seconds and you need to stand still.)")
+		)
+		spawn(0)
+			if(do_after(src, 5 SECONDS))
+				cuffs = cuff_slot.get_item(src)
+				if(isnull(cuffs) || buckled)
+					return
+				visible_message(
+					SPAN_DANGER("[src] manages to break the [cuff_name]!"),
+					SPAN_WARNING("You successfully break your [cuff_name].")
+				)
+				say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"))
+				qdel(cuffs)
+		return
+
+	var/breakout_time = 2 MINUTES // A default in case we're somehow cuffed with something else, maybe someone will want to handcuff you with toilet paper in the future...
+	if(istype(cuffs, /obj/item/handcuffs))
+		breakout_time = astype(cuffs, /obj/item/handcuffs).breakouttime
+	else if(istype(cuffs, /obj/item/legcuffs))
+		breakout_time = astype(cuffs, /obj/item/legcuffs).breakouttime
+	visible_message(
+		SPAN_DANGER("[src] attempts to remove \the [cuffs]!"),
+		SPAN_WARNING("You attempt to remove \the [cuffs]. (This will take around [breakout_time / (1 MINUTE)] minutes and you need to stand still.)")
+	)
+	spawn(0)
+		if(do_after(src, breakout_time))
+			cuffs = cuff_slot.get_item(src)
+			if(isnull(cuffs) || buckled)
+				return // time leniency for lag which also might make this whole thing pointless but the server lags so hard that 40s isn't lenient enough - Quarxink
+			visible_message(
+				SPAN_DANGER("[src] manages to remove the [cuff_name]!"),
+				SPAN_INFO("You successfully remove \the [cuffs].")
+			)
+			drop_from_inventory(cuffs)
+
 // Wanders around and does the odd emote if there's nobody controlling us.
 // The emotes are a list of /decl/emote typepaths.
 /mob/living/carbon/proc/idle_about(wander_chance, list/idle_emotes)

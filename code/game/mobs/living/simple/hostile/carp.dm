@@ -31,6 +31,8 @@
 
 	break_stuff_probability = 2
 
+	knockdown_chance = 15
+
 	factions = list("carp")
 
 /mob/living/simple/hostile/carp/Process_Spacemove(var/check_drift = 0)
@@ -40,11 +42,3 @@
 	. = ..()
 	if(. && . != target) // Only for new targets.
 		custom_emote(EMOTE_VISIBLE, "nashes at [.]")
-
-/mob/living/simple/hostile/carp/AttackingTarget()
-	. =..()
-	var/mob/living/L = .
-	if(istype(L))
-		if(prob(15))
-			L.Weaken(3)
-			L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))
