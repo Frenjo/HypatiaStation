@@ -16,7 +16,7 @@
 	var/throw_speed = 2
 	var/throw_range = 7
 	var/moved_recently = FALSE
-	var/mob/pulledby = null
+	var/mob/living/pulledby = null
 
 	// Any clients who are looking through this, or through something inside of it.
 	var/list/client/viewing_clients = null

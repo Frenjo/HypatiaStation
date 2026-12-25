@@ -44,7 +44,7 @@
 		to_chat(usr, SPAN_INFO_B("Subject cannot have abiotic items on."))
 		return
 
-	usr.pulling = null
+	usr.stop_pulling()
 	usr.client.set_eye(src, EYE_PERSPECTIVE)
 	usr.forceMove(src)
 	src.occupant = usr

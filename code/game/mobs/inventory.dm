@@ -54,7 +54,7 @@
 // Puts the item into your l_hand if possible and calls all necessary triggers/updates.
 // Returns TRUE on success.
 /mob/proc/put_in_l_hand(obj/item/W)
-	if(lying)
+	if(is_lying_down())
 		return FALSE
 	if(!istype(W))
 		return FALSE
@@ -65,7 +65,7 @@
 //	l_hand.screen_loc = ui_lhand
 	W.equipped(src, SLOT_ID_L_HAND)
 	client?.screen |= W
-	if(pulling == W)
+	if(W.pulledby == src)
 		stop_pulling()
 	update_inv_l_hand()
 	return TRUE
@@ -73,7 +73,7 @@
 // Puts the item into your r_hand if possible and calls all necessary triggers/updates.
 // Returns TRUE on success.
 /mob/proc/put_in_r_hand(obj/item/W)
-	if(lying)
+	if(is_lying_down())
 		return FALSE
 	if(!istype(W))
 		return FALSE
@@ -84,7 +84,7 @@
 //	r_hand.screen_loc = ui_rhand
 	W.equipped(src, SLOT_ID_R_HAND)
 	client?.screen |= W
-	if(pulling == W)
+	if(W.pulledby == src)
 		stop_pulling()
 	update_inv_r_hand()
 	return TRUE

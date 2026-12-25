@@ -111,7 +111,7 @@
 			break
 		if(isghost(M))
 			continue
-		if(M.buckled)
+		if(M.buckled())
 			continue
 
 		M.client?.set_eye(src, EYE_PERSPECTIVE)

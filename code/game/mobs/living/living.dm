@@ -756,11 +756,61 @@ default behaviour is:
 /mob/living/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
 	return resting || ..()
 
+/mob/living/buckled()
+	// Preliminary work for a future buckle rewrite,
+	// where one might be fully restrained (like an elecrical chair), or merely secured (shuttle chair, keeping you safe but not otherwise restrained from acting)
+	return buckled ? FULLY_BUCKLED : UNBUCKLED
+
+/mob/living/is_lying_down()
+	return lying
+
 /mob/living/is_free_to_act()
 	return stat == CONSCIOUS && canmove && !restrained()
 
 /mob/living/is_helpless()
 	return stat != CONSCIOUS || lying || restrained()
+
+/mob/living/start_pulling(atom/movable/AM)
+	if(isnull(AM) || isnull(usr) || src == AM || !isturf(src.loc)) // If there's no person pulling OR the person is pulling themself OR the object being pulled is inside something: abort!
+		return
+
+	if(AM.anchored)
+		to_chat(usr, SPAN_NOTICE("It won't budge!"))
+		return
+
+	if(isliving(AM))
+		var/mob/living/M = AM
+		if(!iscarbon(src))
+			M.LAssailant = null
+		else
+			M.LAssailant = usr
+
+	if(isnotnull(pulling))
+		var/pulling_old = pulling
+		stop_pulling()
+		// Are we pulling the same thing twice? Just stop pulling.
+		if(pulling_old == AM)
+			return
+
+	src.pulling = AM
+	AM.pulledby = src
+	hud_used?.pull_icon?.icon_state = "pull1"
+
+	if(ishuman(AM))
+		var/mob/living/carbon/human/H = AM
+		if(H.pull_damage())
+			to_chat(src, SPAN_DANGER("Pulling \the [H] in their current condition would probably be a bad idea."))
+
+	//Attempted fix for people flying away through space when cuffed and dragged.
+	if(ismob(AM))
+		var/mob/pulled = AM
+		pulled.inertia_dir = 0
+
+/mob/living/stop_pulling()
+	if(isnotnull(pulling))
+		pulling.pulledby = null
+		pulling = null
+		hud_used?.pull_icon?.icon_state = "pull0"
 
 /mob/living/drag_pulled_towards(atom/destination, needs_to_move = TRUE)
 	if(isnull(pulling) || pulling.anchored || !isturf(pulling.loc))
@@ -771,7 +821,7 @@ default behaviour is:
 		return FALSE
 
 	// Somebody can't be dragged along while they're pulling something themselves, so they let go of it for a moment.
-	var/mob/pulled_mob = pulling
+	var/mob/living/pulled_mob = pulling
 	var/atom/movable/their_pulling = null
 	if(istype(pulled_mob))
 		their_pulling = pulled_mob.pulling

@@ -264,7 +264,7 @@
 		var/chance = 20
 		if(ismob(P.original))
 			var/mob/M = P.original
-			if(M.lying)
+			if(M.is_lying_down())
 				chance += 20				//Lying down lets you catch less bullets
 		if(flipped)
 			if(get_dir(loc, from) == dir)	//Flipped tables catch mroe bullets

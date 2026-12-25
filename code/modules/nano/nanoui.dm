@@ -139,7 +139,7 @@ nanoui is used to open and update nano browser uis
 			set_status(STATUS_DISABLED, push_update) // no updates, completely disabled (red visibility)
 		else if(isnotnull(object_status)) // Some objects decide this for themselves.
 			set_status(object_status, push_update)
-		else if(user.restrained() || user.lying)
+		else if(user.restrained() || user.is_lying_down())
 			set_status(STATUS_UPDATE, push_update) // update only (orange visibility)
 		else if(!(src_object in view(4, user))) // If the src object is not in visable, set status to 0
 			set_status(STATUS_DISABLED, push_update) // interactive (green visibility)

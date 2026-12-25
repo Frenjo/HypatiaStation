@@ -109,7 +109,7 @@
 
 // attack with hand, move pulled object onto conveyor
 /obj/machinery/conveyor/attack_hand(mob/user)
-	var/mob/pulled_mob = user.pulling
+	var/mob/living/pulled_mob = astype(user, /mob/living)?.pulling
 	if(!user.drag_pulled_towards(src))
 		return
 	user.stop_pulling()

@@ -67,7 +67,7 @@
 	alert_icon_state = "dizzy"
 
 /datum/status_effect/shaking/dizzy/get_examine_text(pronoun, verb_is)
-	return (is_shaking && owner.stat == CONSCIOUS && !owner.lying) ? SPAN_WARNING("[pronoun] [verb_is] swaying on the spot.") : null
+	return (is_shaking && owner.stat == CONSCIOUS && !owner.is_lying_down()) ? SPAN_WARNING("[pronoun] [verb_is] swaying on the spot.") : null
 
 /datum/status_effect/shaking/dizzy/update_shaking(strength)
 	var/client/owner_client = owner.client

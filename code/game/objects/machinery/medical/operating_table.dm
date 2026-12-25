@@ -120,7 +120,7 @@
 	set name = "Climb On Table"
 	set src in oview(1)
 
-	if(usr.stat || !usr.is_person() || usr.buckled || usr.restrained())
+	if(usr.stat || !usr.is_person() || usr.buckled() || usr.restrained())
 		return
 
 	if(src.victim)

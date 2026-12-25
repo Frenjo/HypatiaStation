@@ -115,14 +115,14 @@
 	for(var/mob/M in destination)
 		if(isnotnull(M.client))
 			spawn(0)
-				if(isnotnull(M.buckled))
+				if(M.buckled())
 					to_chat(M, SPAN_WARNING("Sudden acceleration presses you into your chair!"))
 					shake_camera(M, 3, 1)
 				else
 					to_chat(M, SPAN_WARNING("The floor lurches beneath you!"))
 					shake_camera(M, 10, 1)
 		if(iscarbon(M))
-			if(isnull(M.buckled))
+			if(!M.buckled())
 				M.Weaken(3)
 
 //returns TRUE if the shuttle has a valid arrive time

@@ -680,8 +680,8 @@
 // called when bot bumps into anything
 /mob/living/bot/mulebot/Bump(atom/obs)
 	if(!wires.MobAvoid())		//usually just bumps, but if avoidance disabled knock over mobs
-		var/mob/M = obs
-		if(ismob(M))
+		var/mob/living/M = obs
+		if(istype(M))
 			if(isrobot(M))
 				visible_message(SPAN_WARNING("[src] bumps into [M]!"))
 			else

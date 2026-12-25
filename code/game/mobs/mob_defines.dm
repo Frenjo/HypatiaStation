@@ -26,7 +26,6 @@
 	var/other_mobs = null
 	var/memory = ""
 
-	var/atom/movable/pulling = null
 	var/next_move = null
 
 	var/hand = null
@@ -36,8 +35,6 @@
 
 	var/blinded = null
 
-	var/lying = 0
-	var/canmove = TRUE
 	var/list/languages = list()			// For speaking/listening.
 	var/list/speak_emote = list("says")	// Verbs used when speaking. Defaults to 'say' if speak_emote is null.
 	var/emote_type = 1		// Define emote default type, 1 for seen emotes, 2 for heard emotes
@@ -50,7 +47,6 @@
 	var/a_intent = "help"	//Living
 
 	var/lastKnownIP = null
-	var/obj/structure/stool/bed/buckled = null	//Living
 	var/datum/storage/s_active = null	//Carbon
 
 	// The typepath of the HUD used by the mob.

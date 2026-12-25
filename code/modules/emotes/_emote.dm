@@ -35,7 +35,7 @@
 		return FALSE
 	if(check_restrained && user.restrained())
 		return FALSE
-	if(check_buckled && isnotnull(user.buckled))
+	if(check_buckled && user.buckled())
 		return FALSE
 	return TRUE
 

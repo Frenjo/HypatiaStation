@@ -98,13 +98,13 @@
 /mob/proc/Life()
 	return
 
-#define UNBUCKLED 0
-#define PARTIALLY_BUCKLED 1
-#define FULLY_BUCKLED 2
+// Returns whether we're buckled to something, see the defines for the possible results.
 /mob/proc/buckled()
-	// Preliminary work for a future buckle rewrite,
-	// where one might be fully restrained (like an elecrical chair), or merely secured (shuttle chair, keeping you safe but not otherwise restrained from acting)
-	return buckled ? FULLY_BUCKLED : UNBUCKLED
+	return UNBUCKLED
+
+// Returns TRUE if we're lying down. Only the living can.
+/mob/proc/is_lying_down()
+	return FALSE
 
 /mob/proc/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
 	if(stat || is_paralysed() || is_stunned() || is_weakened() || is_sleeping() || has_trait(/decl/trait/fake_death))
@@ -121,10 +121,6 @@
 			return TRUE
 
 	return FALSE
-
-#undef UNBUCKLED
-#undef PARTIALLY_BUCKLED
-#undef FULLY_BUCKLED
 
 /mob/proc/restrained()
 	return FALSE
@@ -585,52 +581,17 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		return
 	show_inv(usr)
 
+// Starts dragging something along behind us, or lets go of it if we already are. Only the living can pull things.
+/mob/proc/start_pulling(atom/movable/AM)
+	return
+
 /mob/proc/stop_pulling()
-	if(isnotnull(pulling))
-		pulling.pulledby = null
-		pulling = null
-		hud_used?.pull_icon?.icon_state = "pull0"
+	return
 
 // Drags whatever we're pulling one step towards the provided place, and returns TRUE if we were able to.
 // We need to be able to move ourselves unless needs_to_move is FALSE.
 /mob/proc/drag_pulled_towards(atom/destination, needs_to_move = TRUE)
 	return FALSE
-
-/mob/proc/start_pulling(atom/movable/AM)
-	if(isnull(AM) || isnull(usr) || src == AM || !isturf(src.loc)) // If there's no person pulling OR the person is pulling themself OR the object being pulled is inside something: abort!
-		return
-
-	if(AM.anchored)
-		to_chat(usr, SPAN_NOTICE("It won't budge!"))
-		return
-
-	if(isliving(AM))
-		var/mob/living/M = AM
-		if(!iscarbon(src))
-			M.LAssailant = null
-		else
-			M.LAssailant = usr
-
-	if(isnotnull(pulling))
-		var/pulling_old = pulling
-		stop_pulling()
-		// Are we pulling the same thing twice? Just stop pulling.
-		if(pulling_old == AM)
-			return
-
-	src.pulling = AM
-	AM.pulledby = src
-	hud_used?.pull_icon?.icon_state = "pull1"
-
-	if(ishuman(AM))
-		var/mob/living/carbon/human/H = AM
-		if(H.pull_damage())
-			to_chat(src, SPAN_DANGER("Pulling \the [H] in their current condition would probably be a bad idea."))
-
-	//Attempted fix for people flying away through space when cuffed and dragged.
-	if(ismob(AM))
-		var/mob/pulled = AM
-		pulled.inertia_dir = 0
 
 /mob/proc/is_active()
 	return (0 >= usr.stat)
@@ -679,17 +640,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 
 // facing verbs
 /mob/proc/canface()
-	if(!canmove)
-		return FALSE
-	if(world.time < client.move_delay)
-		return FALSE
-	if(stat == DEAD)
-		return FALSE
-	if(anchored)
-		return FALSE
-	if(restrained())
-		return FALSE
-	return TRUE
+	return FALSE
 
 // Sets whether we're conscious, unconscious or dead, and keeps the lists of living and dead mobs up to date.
 // This doesn't kill us or bring us back to life by itself, see death() and rejuvenate() for those.
@@ -707,7 +658,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 
 // Works out whether we can move, and returns the result.
 /mob/proc/update_canmove()
-	return canmove
+	return FALSE
 
 /mob/verb/eastface()
 	set hidden = TRUE

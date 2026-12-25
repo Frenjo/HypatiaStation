@@ -1,15 +1,3 @@
-/mob/CanPass(atom/movable/mover, turf/target, height = 0, air_group = 0)
-	if(air_group || height == 0)
-		return TRUE
-
-	if(ismob(mover))
-		var/mob/moving_mob = mover
-		if(other_mobs && moving_mob.other_mobs)
-			return TRUE
-		return (!mover.density || !density || lying)
-	else
-		return (!mover.density || !density || lying)
-
 /client/Northeast()
 	swap_hand()
 
@@ -39,7 +27,7 @@
 /client/verb/delete_key_pressed()
 	set hidden = TRUE
 
-	if(isnull(usr.pulling))
+	if(isnull(astype(usr, /mob/living)?.pulling))
 		to_chat(usr, SPAN_INFO("You are not pulling anything."))
 		return
 	usr.stop_pulling()
@@ -119,10 +107,10 @@
 	if(process_grab())
 		return FALSE
 
-	if(isnotnull(mob.buckled)) // If we're buckled to something, tell it we moved.
-		return mob.buckled.relaymove(mob, direction)
+	if(isnotnull(living_mover.buckled)) // If we're buckled to something, tell it we moved.
+		return living_mover.buckled.relaymove(mob, direction)
 
-	if(!mob.canmove)
+	if(!living_mover.canmove)
 		return FALSE
 
 	if(isnull(mob.lastarea))
@@ -140,7 +128,7 @@
 		return FALSE
 
 	if(mob.restrained()) // Why being pulled while cuffed prevents you from moving.
-		for(var/mob/M in range(mob, 1))
+		for(var/mob/living/M in range(mob, 1))
 			if(M.pulling != mob)
 				continue
 			if(M.is_free_to_act() && mob.Adjacent(M))

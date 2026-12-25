@@ -162,7 +162,7 @@
 /obj/projectile/proc/is_own_firer(atom/A)
 	if(isnull(firer))
 		return FALSE
-	return A == firer || (ismovable(A) && (A == firer.loc || A == firer.buckled))
+	return A == firer || (ismovable(A) && (A == firer.loc || A == astype(firer, /mob/living)?.buckled))
 
 /*
  * Movement

@@ -104,7 +104,7 @@
 // You know what if they have the uplink open let them use the UI.
 // The distance is checked by can_handle_topic() instead.
 /obj/item/uplink/get_nanoui_status(mob/user)
-	if(user.restrained() || user.lying)
+	if(user.restrained() || user.is_lying_down())
 		return STATUS_UPDATE
 	return STATUS_INTERACTIVE
 

@@ -30,15 +30,15 @@
 					SPAN_NOTICE("You hear squelching...")
 				)
 				spawn(NEST_RESIST_TIME)
-					if(user && buckled_mob && user.buckled == src)
+					if(buckled_mob && astype(user, /mob/living)?.buckled == src)
 						buckled_mob.last_special = world.time
 						buckled_mob.pixel_y = 0
 						unbuckle()
 			src.add_fingerprint(user)
 	return
 
-/obj/structure/stool/bed/nest/buckle_mob(mob/M, mob/user)
-	if(!ismob(M) || !in_range(src, user) || M.loc != src.loc || user.restrained() || usr.stat || M.buckled || ispAI(user))
+/obj/structure/stool/bed/nest/buckle_mob(mob/living/M, mob/user)
+	if(!isliving(M) || !in_range(src, user) || M.loc != src.loc || user.restrained() || usr.stat || M.buckled || ispAI(user))
 		return
 
 	unbuckle()

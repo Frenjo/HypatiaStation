@@ -10,8 +10,7 @@
 			randomturfs.Add(T)
 		if(length(randomturfs))
 			to_chat(user, SPAN_WARNING("You are suddenly zapped away elsewhere!"))
-			if(user.buckled)
-				user.buckled.unbuckle()
+			astype(user, /mob/living)?.buckled?.unbuckle()
 
 			make_sparks(3, FALSE, GET_TURF(user))
 			user.forceMove(pick(randomturfs))

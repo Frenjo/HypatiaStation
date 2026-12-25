@@ -27,7 +27,7 @@
 	. = ..()
 	if(!.)
 		return
-	if(unwrenched || !user.canmove)
+	if(unwrenched || !user.is_free_to_act())
 		return FALSE
 	if(wait) // Should probably add some feedback text here.
 		return FALSE

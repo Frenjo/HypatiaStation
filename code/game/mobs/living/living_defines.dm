@@ -80,12 +80,16 @@
 	var/current_size = RESIZE_DEFAULT_SIZE // Changed with update_transform(resize).
 
 	// These decide whether we can stand up and move around, see update_canmove().
-	var/resting = 0
+	var/canmove = TRUE
+	var/lying = 0
 	var/lying_prev = 0
+	var/resting = 0
+	var/obj/structure/stool/bed/buckled = null
 	var/has_limbs = 1 //Whether this mob have any limbs he can move with
 	var/can_stand = 1 //Whether this mob have ability to stand
 	var/captured = 0 //Functionally, should give the same effect as being buckled into a chair when true.
 	var/list/grabbed_by = list()
+	var/atom/movable/pulling = null // What we're dragging along behind us, see start_pulling().
 	var/update_icon = 1 //Set to 1 to trigger update_icons() at the next life() call
 
 	var/decl/move_intent/move_intent

@@ -582,7 +582,7 @@
 		return FALSE
 	if(ismob(target))
 		var/mob/M = target
-		if(!M.stat && !M.lying)	//ninjas can't catch you if you're lying
+		if(!M.stat && !M.is_lying_down())	//ninjas can't catch you if you're lying
 			return TRUE
 	else if(ismecha(target))
 		return TRUE

@@ -1,3 +1,15 @@
+/mob/living/CanPass(atom/movable/mover, turf/target, height = 0, air_group = 0)
+	if(air_group || height == 0)
+		return TRUE
+
+	if(ismob(mover))
+		var/mob/moving_mob = mover
+		if(other_mobs && moving_mob.other_mobs)
+			return TRUE
+		return (!mover.density || !density || lying)
+	else
+		return (!mover.density || !density || lying)
+
 /mob/living/proc/set_move_intent(decl/move_intent/intent)
 	if(!ispath(intent, /decl/move_intent))
 		return
@@ -12,7 +24,17 @@
 	to_chat(src, "Gravity!")
 
 /mob/living/canface()
-	return !monkeyizing && ..()
+	if(monkeyizing || !canmove)
+		return FALSE
+	if(world.time < client.move_delay)
+		return FALSE
+	if(stat == DEAD)
+		return FALSE
+	if(anchored)
+		return FALSE
+	if(restrained())
+		return FALSE
+	return TRUE
 
 //Updates canmove, lying and icons. Could perhaps do with a rename but I can't think of anything to describe it.
 /mob/living/update_canmove()

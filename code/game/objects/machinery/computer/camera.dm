@@ -18,7 +18,7 @@
 	return attack_hand(user)
 
 /obj/machinery/computer/security/check_eye(mob/user)
-	if ((get_dist(user, src) > 1 || !( user.canmove ) || user.blinded || !( current ) || !( current.status )) && (!issilicon(user)))
+	if ((get_dist(user, src) > 1 || !astype(user, /mob/living)?.canmove || user.blinded || !( current ) || !( current.status )) && (!issilicon(user)))
 		return null
 	user.reset_view(current)
 	return TRUE
@@ -68,7 +68,7 @@
 	return FALSE
 
 /obj/machinery/computer/security/proc/switch_to_camera(mob/user, obj/machinery/camera/C)
-	if((get_dist(user, src) > 1 || user.machine != src || user.blinded || !user.canmove || !C.can_use()) && !isAI(user))
+	if((get_dist(user, src) > 1 || user.machine != src || user.blinded || !astype(user, /mob/living)?.canmove || !C.can_use()) && !isAI(user))
 		if(!C.can_use() && !isAI(user))
 			src.current = null
 		return FALSE

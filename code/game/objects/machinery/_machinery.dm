@@ -300,7 +300,7 @@
 /obj/machinery/attack_hand(mob/user)
 	if(stat & (NOPOWER | BROKEN | MAINT))
 		return TRUE
-	if(user.lying || user.stat)
+	if(user.is_lying_down() || user.stat)
 		return TRUE
 	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)

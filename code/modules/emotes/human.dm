@@ -56,7 +56,7 @@
 	var/mob/target = get_target(user, param, 1)
 	if(isnull(target) || target == user || isnotnull(user.r_hand))
 		return null
-	if(target.canmove && isnull(target.r_hand) && !target.restrained())
+	if(target.is_free_to_act() && isnull(target.r_hand))
 		return "<B>\The [user]</B> shakes hands with [target]."
 	return "<B>\The [user]</B> holds out \his hand to [target]."
 

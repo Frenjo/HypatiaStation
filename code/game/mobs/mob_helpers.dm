@@ -38,7 +38,7 @@
 	zone = check_zone(zone)
 
 	// you can only miss if your target is standing and not restrained
-	if(isnull(target.buckled) && !target.lying)
+	if(!target.buckled() && !target.is_lying_down())
 		var/miss_chance = 10
 		switch(zone)
 			if("head")
