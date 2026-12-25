@@ -158,7 +158,7 @@
 	O.forceMove(loc)
 	if(user != O)
 		for(var/mob/B in viewers(user, 3))
-			if(B.client && !B.blinded)
+			if(B.client && !B.is_sightless())
 				to_chat(B, SPAN_WARNING("[user] stuffs [O] into [src]!"))
 	return
 
@@ -366,7 +366,7 @@
 	O.forceMove(loc)
 	if(user != O)
 		for(var/mob/B in viewers(user, 3))
-			if(B.client && !B.blinded)
+			if(B.client && !B.is_sightless())
 				to_chat(B, SPAN_WARNING("[user] stuffs [O] into [src]!"))
 			//Foreach goto(99)
 	return

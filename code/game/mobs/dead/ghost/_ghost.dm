@@ -5,7 +5,6 @@
 	icon_state = "ghost"
 	plane = GHOST_PLANE
 
-	blinded = 0
 	invisibility = INVISIBILITY_OBSERVER
 
 	hud_type = /datum/hud/ghost

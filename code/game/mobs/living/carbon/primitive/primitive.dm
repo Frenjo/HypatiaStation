@@ -98,7 +98,7 @@
 	if(M.a_intent == INTENT_HELP)
 		help_shake_act(M)
 	else
-		if(M.a_intent == INTENT_HARM && !istype(M.wear_mask, /obj/item/clothing/mask/muzzle))
+		if(M.a_intent == INTENT_HARM && !M.is_muzzled())
 			if ((prob(75) && health > 0))
 				playsound(loc, 'sound/weapons/melee/bite.ogg', 50, 1, -1)
 				visible_message(SPAN_DANGER("[M] bites [src]!")) // "bites" sounds much better than "has bit" or "has bitten"

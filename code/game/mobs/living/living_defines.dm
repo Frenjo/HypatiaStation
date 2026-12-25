@@ -53,9 +53,11 @@
 	 * These need to be sorted eventually.
 	 */
 	var/ear_damage = null	//Carbon
+	var/blinded = null // Whether we can't see at the moment, this gets worked out again by every Life().
 
 	var/job = null
 
+	var/list/spell_list = list() // The spells that we can cast, admins can add these with the "Give Spell" verb.
 	var/list/datum/action/actions = null // The actions that this mob has, see /datum/action.
 
 	var/immune_to_ssd = FALSE
@@ -101,6 +103,10 @@
 	// Things which are stuck in us.
 	var/list/pinned = list()			// List of things pinning this creature to walls (see living_defense.dm)
 	var/list/embedded = list()			// Embedded items, since simple mobs don't have organs.
+
+	// What we're wearing. Not everything can wear these, see get_inventory_slots().
+	var/obj/item/back = null
+	var/obj/item/clothing/mask/wear_mask = null
 
 	var/obj/item/tank/internal = null // The tank that we're breathing from.
 

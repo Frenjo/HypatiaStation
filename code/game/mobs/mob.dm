@@ -8,8 +8,6 @@
 
 /mob/Destroy()	//This makes sure that mobs with clients/keys are not just deleted from the game.
 	QDEL_NULL(hud_used)
-	if(mind?.current == src)
-		spellremove(src)
 	ghostize()
 	for(var/effect_type in status_effects)
 		var/datum/status_effect/effect = status_effects[effect_type]
@@ -39,7 +37,7 @@
 	if(!type)
 		return
 
-	if(type & 1 && (has_trait(/decl/trait/blind) || blinded || is_paralysed())) // Vision-related.
+	if(type & 1 && (has_trait(/decl/trait/blind) || is_sightless() || is_paralysed())) // Vision-related.
 		if(!alt || !alt_type)
 			return
 		msg = alt
@@ -104,6 +102,14 @@
 
 // Returns TRUE if we're lying down. Only the living can.
 /mob/proc/is_lying_down()
+	return FALSE
+
+// Returns TRUE if we can't see at the moment, such as from being asleep. Only the living can be stopped from seeing.
+/mob/proc/is_sightless()
+	return FALSE
+
+// Returns TRUE if we're wearing a muzzle, which stops us from biting or speaking.
+/mob/proc/is_muzzled()
 	return FALSE
 
 /mob/proc/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
@@ -627,16 +633,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 				if(mover.invisibility > see_invisible)
 					continue
 				statpanel(listed_turf.name, null, mover)
-
-	if(length(spell_list))
-		for(var/obj/effect/proc_holder/spell/S in spell_list)
-			switch(S.charge_type)
-				if("recharge")
-					statpanel("Spells", "[S.charge_counter / 10.0]/[S.charge_max / 10]", S)
-				if("charges")
-					statpanel("Spells", "[S.charge_counter]/[S.charge_max]", S)
-				if("holdervar")
-					statpanel("Spells", "[S.holder_var_type] [S.holder_var_amount]", S)
 
 // facing verbs
 /mob/proc/canface()

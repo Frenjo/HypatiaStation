@@ -62,7 +62,7 @@
 		return
 
 	//TODO: handle_speech_problems
-	if(istype(src.wear_mask, /obj/item/clothing/mask/muzzle))
+	if(is_muzzled())
 		return
 
 	//looks like this only appears in whisper. Should it be elsewhere as well? Maybe handle_speech_problems?

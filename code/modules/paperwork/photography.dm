@@ -87,7 +87,7 @@
 
 /obj/item/photo_album/MouseDrop(obj/over_object)
 	if((ishuman(usr) || IS_GAME_MODE(/datum/game_mode/monkey)))
-		var/mob/M = usr
+		var/mob/living/M = usr
 		if(!(istype(over_object, /atom/movable/screen)))
 			return ..()
 		playsound(loc, "rustle", 50, 1, -5)

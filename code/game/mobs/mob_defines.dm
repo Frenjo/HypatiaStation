@@ -33,8 +33,6 @@
 	var/real_name = null
 	var/flavor_text = ""
 
-	var/blinded = null
-
 	var/list/languages = list()			// For speaking/listening.
 	var/list/speak_emote = list("says")	// Verbs used when speaking. Defaults to 'say' if speak_emote is null.
 	var/emote_type = 1		// Define emote default type, 1 for seen emotes, 2 for heard emotes
@@ -58,8 +56,6 @@
 	 */
 	var/obj/item/l_hand = null // Living
 	var/obj/item/r_hand = null // Living
-	var/obj/item/back = null // Human/Monkey
-	var/obj/item/clothing/mask/wear_mask = null // Carbon
 
 	var/datum/hud/hud_used = null
 
@@ -78,9 +74,6 @@
 
 	var/list/mutations = list() //Carbon -- Doohl
 	//see: setup.dm for list of mutations
-
-//Wizard mode, but can be used in other modes thanks to the brand new "Give Spell" badmin button
-	var/list/spell_list = list()
 
 //Changlings, but can be used in other modes
 //	var/obj/effect/proc_holder/changpower/list/power_list = list()

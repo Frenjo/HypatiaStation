@@ -125,7 +125,7 @@ INVENTORY_SLOT(gloves, mob/living/carbon/human, gloves, update_inv_gloves)
 /*
  * Head
  */
-INVENTORY_SLOT(mask, mob, wear_mask, update_inv_wear_mask)
+INVENTORY_SLOT(mask, mob/living, wear_mask, update_inv_wear_mask)
 /decl/inventory_slot/mask
 	required_flag = SLOT_MASK
 	required_limbs = list("head")
@@ -297,7 +297,7 @@ INVENTORY_SLOT(shoes, mob/living/carbon/human, shoes, update_inv_shoes)
 	required_limbs = list("l_foot", "r_foot")
 	strip_place = "feet"
 
-INVENTORY_SLOT(back, mob, back, update_inv_back)
+INVENTORY_SLOT(back, mob/living, back, update_inv_back)
 /decl/inventory_slot/back
 	required_flag = SLOT_BACK
 	required_limbs = list("chest")

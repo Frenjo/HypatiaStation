@@ -91,7 +91,7 @@
 	else
 		to_chat(user, SPAN_WARNING("You kick the display case."))
 		for(var/mob/O in oviewers())
-			if((O.client && !( O.blinded )))
+			if(O.client && !O.is_sightless())
 				to_chat(O, SPAN_WARNING("[user] kicks the display case."))
 		src.health -= 2
 		healthcheck()

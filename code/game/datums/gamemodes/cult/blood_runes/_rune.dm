@@ -71,7 +71,7 @@ GLOBAL_GLOBL_LIST_NEW(obj/effect/rune/rune_list)
 	if(!iscultist(user))
 		to_chat(user, "You can't mouth the arcane scratchings without fumbling over them.")
 		return
-	if(istype(user.wear_mask, /obj/item/clothing/mask/muzzle))
+	if(user.is_muzzled())
 		to_chat(user, "You are unable to speak the words of the rune.")
 		return
 

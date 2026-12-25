@@ -229,13 +229,15 @@ It's fairly easy to fix if dealing with single letters but not so much with comp
 	return FALSE
 
 /mob/proc/abiotic(full_body = FALSE)
-	if(full_body && ((l_hand && !l_hand.abstract) || (r_hand && !r_hand.abstract) || (back || wear_mask)))
-		return TRUE
-
 	if((l_hand && !l_hand.abstract) || (r_hand && !r_hand.abstract))
 		return TRUE
 
 	return FALSE
+
+/mob/living/abiotic(full_body = FALSE)
+	if(full_body && (isnotnull(back) || isnotnull(wear_mask)))
+		return TRUE
+	return ..()
 
 //converts intent-strings into numbers and back
 var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)

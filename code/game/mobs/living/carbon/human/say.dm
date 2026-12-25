@@ -16,7 +16,7 @@
 	if(stat == DEAD)
 		return say_dead(message)
 
-	if(istype(wear_mask, /obj/item/clothing/mask/muzzle))  //Todo:  Add this to speech_problem_flag checks.
+	if(is_muzzled())  //Todo:  Add this to speech_problem_flag checks.
 		return
 
 	if(copytext(message, 1, 2) == "*")

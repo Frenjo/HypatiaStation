@@ -228,7 +228,7 @@
 	if(M.a_intent == INTENT_HELP)
 		visible_message(SPAN_INFO("[M] [response_help] [src]."))
 		return
-	if(istype(wear_mask, /obj/item/clothing/mask/muzzle))
+	if(is_muzzled())
 		return
 	if(health > 0)
 		attacked += 10

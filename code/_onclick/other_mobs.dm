@@ -74,7 +74,7 @@
 /mob/living/carbon/proc/bite_while_restrained(atom/A)
 	if(a_intent != INTENT_HARM || !isliving(A) || !A.Adjacent(src))
 		return
-	if(istype(wear_mask, /obj/item/clothing/mask/muzzle))
+	if(is_muzzled())
 		return
 	var/mob/living/carbon/ML = A
 	var/dam_zone = ran_zone(pick("chest", "l_hand", "r_hand", "l_leg", "r_leg"))

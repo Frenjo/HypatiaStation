@@ -3,7 +3,7 @@
 	if(M.a_intent == INTENT_HELP)
 		help_shake_act(M)
 	else
-		if(istype(wear_mask, /obj/item/clothing/mask/muzzle))
+		if(is_muzzled())
 			return
 
 		was_attacked(M)

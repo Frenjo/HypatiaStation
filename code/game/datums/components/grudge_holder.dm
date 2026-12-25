@@ -78,7 +78,7 @@
 	var/mob/living/parent = parent_datum
 	if(isnotnull(parent.client) || !isturf(parent.loc) || parent.incapacitated())
 		return FALSE
-	return !istype(parent.wear_mask, /obj/item/clothing/mask/muzzle)
+	return !parent.is_muzzled()
 
 /datum/component/grudge_holder/proc/can_move()
 	var/mob/living/parent = parent_datum

@@ -77,7 +77,7 @@
 	else
 		to_chat(user, SPAN_INFO("You kick the lab cage."))
 		for(var/mob/O in oviewers())
-			if(O.client && !O.blinded)
+			if(O.client && !O.is_sightless())
 				to_chat(O, SPAN_WARNING("[user] kicks the lab cage."))
 		src.health -= 2
 		healthcheck()

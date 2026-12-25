@@ -34,7 +34,7 @@
 	if(src.allowed(user))
 		src.locked = !src.locked
 		for(var/mob/O in viewers(user, 3))
-			if(O.client && !O.blinded)
+			if(O.client && !O.is_sightless())
 				to_chat(O, SPAN_NOTICE("The crate has been [locked ? null : "un"]locked by [user]."))
 		cut_overlays()
 		add_overlay(locked ? redlight : greenlight)

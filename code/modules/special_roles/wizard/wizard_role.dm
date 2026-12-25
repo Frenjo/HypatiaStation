@@ -47,7 +47,7 @@
 
 /decl/special_role/wizard/on_removal(datum/mind/wizard)
 	. = ..()
-	wizard.current?.spellremove()
+	astype(wizard.current, /mob/living)?.spellremove()
 
 /decl/special_role/wizard/is_alive(datum/mind/wizard)
 	return iscarbon(wizard.current) && ..()

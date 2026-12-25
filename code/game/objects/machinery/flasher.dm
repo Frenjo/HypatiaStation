@@ -93,7 +93,7 @@
 				O.flash_screen("e_flash")
 				E.damage += rand(1, 5)
 		else
-			if(!O.blinded)
+			if(!O.is_sightless())
 				O.flash_screen()
 
 
