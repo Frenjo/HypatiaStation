@@ -105,8 +105,7 @@
 	if(isnotnull(exhaustion) && !exhaustion.take_hit(amount))
 		return
 
-	apply_status_effect(/datum/status_effect/stamina_loss, STAMINA_RECOVERY_TIME)
-	var/datum/status_effect/stamina_loss/effect = get_status_effect(/datum/status_effect/stamina_loss)
+	var/datum/status_effect/stamina_loss/effect = apply_status_effect(/datum/status_effect/stamina_loss, STAMINA_RECOVERY_TIME)
 	effect?.add_damage(amount, limit)
 
 /*

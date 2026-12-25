@@ -7,9 +7,6 @@
 #define COLD_DAMAGE_LEVEL_3 3 //Amount of damage applied when your body temperature passes the 120K point
 
 /mob/living/carbon/human/handle_environment(datum/gas_mixture/environment)
-	if(isnull(environment))
-		return
-
 	//Stuff like the xenomorph's plasma regen happens here.
 	species.handle_environment_special(src)
 

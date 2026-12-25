@@ -106,7 +106,7 @@
 
 		// remove wizards spells
 		//If there are more special powers that need removal, they can be procced into here./N
-		current.spellremove(current)
+		current.spellremove()
 
 		// clear memory
 		memory = ""

@@ -28,7 +28,7 @@
 		CtrlClickOn(A)
 		return
 
-	if(stat || lockcharge || is_weakened() || is_stunned() || is_paralysed())
+	if(stat || lockcharge || is_stopped())
 		return
 
 	// Clicking on something in our model's inventory equips it.

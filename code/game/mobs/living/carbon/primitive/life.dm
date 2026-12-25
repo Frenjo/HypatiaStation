@@ -68,9 +68,6 @@
 				emote("gasp")
 
 /mob/living/carbon/primitive/handle_environment(datum/gas_mixture/environment)
-	if(!environment)
-		return
-
 	//Moved pressure calculations here for use in skip-processing check.
 	var/pressure = environment.return_pressure()
 	var/adjusted_pressure = calculate_affecting_pressure(pressure)
@@ -112,11 +109,6 @@
 				pressure_alert = -1
 
 	return
-
-// Our body temperature never settles back down, so this hurts us instead of heating us up.
-/mob/living/carbon/primitive/handle_burning(burn_temperature)
-	if(burn_temperature > BODYTEMP_HEAT_DAMAGE_LIMIT)
-		take_overall_damage(0, 3)
 
 /mob/living/carbon/primitive/calculate_affecting_pressure(var/pressure)
 	..()
@@ -237,7 +229,7 @@
 			set_stat(CONSCIOUS)
 
 		//Eyes
-		if(has_trait(/decl/trait/blind) || is_temporarily_blind())
+		if(is_blinded())
 			blinded = 1
 
 		//Ears

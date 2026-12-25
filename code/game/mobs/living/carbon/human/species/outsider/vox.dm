@@ -36,8 +36,6 @@
 		/obj/item/organ/internal/eyes
 	)
 
-	has_appendix = FALSE
-
 	speech_sounds = list('sound/voice/shriek1.ogg')
 	speech_sound_chance = 20
 

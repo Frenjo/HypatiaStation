@@ -56,7 +56,7 @@
 		CtrlClickOn(A)
 		return
 
-	if(stat || is_paralysed() || is_stunned() || is_weakened())
+	if(stat || is_stopped())
 		return
 
 	face_atom(A) // change direction to face what you clicked on

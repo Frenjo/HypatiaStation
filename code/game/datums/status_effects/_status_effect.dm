@@ -50,17 +50,17 @@
 	LAZYSET(owner.status_effects, type, src)
 	START_PROCESSING(PCstatus_effects, src)
 	on_apply()
-	owner.update_status_alerts()
+	if(isnotnull(alert_name))
+		owner.update_status_alerts()
 
 /datum/status_effect/Destroy()
 	STOP_PROCESSING(PCstatus_effects, src)
 	if(isnotnull(owner))
-		owner.status_effects.Remove(type)
-		if(!length(owner.status_effects))
-			owner.status_effects = null
+		LAZYREMOVE(owner.status_effects, type)
 		on_remove()
 		hide_alert()
-		owner.update_status_alerts()
+		if(isnotnull(alert_name))
+			owner.update_status_alerts()
 		owner = null
 	return ..()
 

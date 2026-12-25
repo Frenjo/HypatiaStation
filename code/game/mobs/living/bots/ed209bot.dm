@@ -78,7 +78,7 @@
 	set background = BACKGROUND_ENABLED
 
 	var/list/mob/living/carbon/targets = list()
-	for(var/mob/living/carbon/C in view(12, src)) //Let's find us a target
+	for(var/mob/living/carbon/C in view(sight_range, src)) //Let's find us a target
 		if(C.stat || C.lying || assess_carbon(C) < 4)
 			continue
 		if(get_dist(src, C) <= 1)
@@ -179,7 +179,7 @@
 				new /obj/item/clothing/suit/laser_tag/red(T)
 
 /mob/living/bot/security/ed209/proc/shootAt(mob/target)
-	if(isnotnull(get_component(/datum/component/taser_wire))) // We're already tasing somebody.
+	if(is_tasing()) // We're already tasing somebody.
 		return
 	if(lastfired && world.time - lastfired < shot_delay)
 		return
@@ -236,7 +236,7 @@
 		pulse2.set_dir(pick(GLOBL.cardinal))
 		QDEL_IN(pulse2, 1 SECOND)
 		var/list/mob/living/carbon/targets = list()
-		for(var/mob/living/carbon/C in view(12, src))
+		for(var/mob/living/carbon/C in view(sight_range, src))
 			if(C.stat == DEAD)
 				continue
 			targets.Add(C)

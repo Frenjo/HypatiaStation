@@ -31,9 +31,6 @@
 				updatehealth()
 
 /mob/living/brain/handle_environment(datum/gas_mixture/environment)
-	if(!environment)
-		return
-
 	var/environment_heat_capacity = environment.heat_capacity()
 	if(isspace(GET_TURF(src)))
 		var/turf/heat_turf = GET_TURF(src)
@@ -144,42 +141,9 @@
 	if(isnull(client))
 		return FALSE
 
-	if(stat == DEAD || (MUTATION_XRAY in mutations))
-		sight |= SEE_TURFS
-		sight |= SEE_MOBS
-		sight |= SEE_OBJS
-		see_in_dark = 8
-		see_invisible = SEE_INVISIBLE_LEVEL_TWO
-	else if(stat != DEAD)
-		sight &= ~SEE_TURFS
-		sight &= ~SEE_MOBS
-		sight &= ~SEE_OBJS
-		see_in_dark = 2
-		see_invisible = SEE_INVISIBLE_LIVING
-
+	update_sight()
 	hud_used?.update_elements()
-
-	if(isnotnull(client))
-		client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
-
-	if(stat != DEAD && !blinded)
-		if(has_trait(/decl/trait/nearsighted))
-			client.screen.Add(GLOBL.global_hud.vimpaired)
-
-		if(has_blurry_eyes())
-			client.screen.Add(GLOBL.global_hud.blurry)
-
-		if(is_druggy())
-			client.screen.Add(GLOBL.global_hud.druggy)
-
-	if(stat != DEAD)
-		if(isnotnull(machine))
-			if(!machine.check_eye(src))
-				reset_view(null)
-		else
-			if(isnotnull(client) && !client.adminobs)
-				reset_view(null)
-
+	update_vision_overlays()
 	return TRUE
 
 /*/mob/living/brain/emp_act(severity)

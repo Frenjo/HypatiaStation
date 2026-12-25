@@ -144,8 +144,7 @@
 	victim.apply_status_effect(/datum/status_effect/mental/confused, 10 SECONDS)
 	victim.make_jittery(40 SECONDS)
 
-	victim.apply_status_effect(/datum/status_effect/batoned, 2.5 SECONDS)
-	var/datum/status_effect/batoned/effect = victim.get_status_effect(/datum/status_effect/batoned)
+	var/datum/status_effect/batoned/effect = victim.apply_status_effect(/datum/status_effect/batoned, 2.5 SECONDS)
 	effect?.knockdown_time = knockdown_time
 
 /obj/item/melee/baton/emp_act(severity)

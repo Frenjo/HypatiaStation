@@ -193,7 +193,7 @@
 	if(src.cover == null)
 		src.cover = new /obj/machinery/turretcover(src.loc)
 		src.cover.host = src
-	if(isnotnull(get_component(/datum/component/taser_wire))) // We stay up until we've finished tasing somebody.
+	if(is_tasing()) // We stay up until we've finished tasing somebody.
 		return
 	protected_area = get_protected_area()
 	if(!enabled || !protected_area || !length(protected_area.turretTargets))
@@ -240,7 +240,7 @@
 	var/turf/U = GET_TURF(target)
 	if(isnull(T) || isnull(U))
 		return
-	if(isnotnull(get_component(/datum/component/taser_wire)))
+	if(is_tasing())
 		return
 	if(!lasers && get_dist(T, U) > /obj/projectile/energy/electrode/ai_turret::range)
 		return

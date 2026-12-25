@@ -131,7 +131,7 @@
 
 // Returns TRUE if we're a part of somebody's leg which can't hold them up.
 /obj/item/organ/external/proc/is_failing_leg()
-	if(!(organ_tag in list("l_leg", "l_foot", "r_leg", "r_foot")))
+	if(!(body_part & (LEGS | FEET)))
 		return FALSE
 	return !is_usable() || is_malfunctioning() || (is_broken() && !(status & ORGAN_SPLINTED))
 

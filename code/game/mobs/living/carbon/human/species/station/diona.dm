@@ -60,7 +60,6 @@
 	blood_color = "#004400"
 	flesh_color = "#907E4A"
 
-	has_appendix = FALSE
 	has_bones = FALSE
 
 	inherent_verbs = list(

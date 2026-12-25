@@ -27,5 +27,3 @@
 	organ_types = list(
 		/obj/item/organ/internal/brain/golem
 	)
-
-	has_appendix = FALSE

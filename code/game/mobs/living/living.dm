@@ -4,7 +4,7 @@
 
 /mob/living/Destroy()
 	if(mind?.current == src)
-		spellremove(src)
+		spellremove()
 	for_no_type_check(var/datum/disease/D, viruses)
 		viruses.Remove(D)
 		D.cure(0)

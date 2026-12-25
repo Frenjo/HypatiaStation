@@ -159,8 +159,6 @@ INVENTORY_SLOT(head, mob/living/carbon, head, update_inv_head)
 		wearer.update_hair(redraw_mob)
 		wearer.update_inv_ears(0)
 		wearer.update_inv_wear_mask(0)
-	if(istype(item, /obj/item/clothing/head/kitty))
-		item.update_icon(wearer)
 
 /decl/inventory_slot/head/on_emptied(obj/item/item, mob/living/carbon/human/wearer, redraw_mob = TRUE)
 	if(ishuman(wearer) && HAS_INV_FLAGS(item, (INV_FLAG_BLOCK_HAIR | INV_FLAG_BLOCK_HEAD_HAIR | INV_FLAG_HIDE_MASK)))

@@ -1,4 +1,5 @@
 // Alien larva are quite simple.
+//TODO: Work out if larvae breathe/suffer from pressure/suffer from heat.
 /mob/living/carbon/alien/handle_living_steps()
 	// GROW!
 	update_progression()
@@ -31,19 +32,6 @@
 	adjustToxLoss(-rads)
 	return
 
-/mob/living/carbon/alien/handle_environment(datum/gas_mixture/enviroment)
-	//TODO: Work out if larvae breathe/suffer from pressure/suffer from heat.
-	if(isnull(enviroment))
-		return
-
-// Our body temperature never settles back down, so this hurts us instead of heating us up.
-/mob/living/carbon/alien/handle_burning(burn_temperature)
-	if(burn_temperature > BODYTEMP_HEAT_DAMAGE_LIMIT)
-		take_overall_damage(0, 3)
-
-/mob/living/carbon/alien/handle_chemicals_in_body()
-	return // Nothing yet. Maybe check it out at a later date.
-
 /mob/living/carbon/alien/handle_regular_status_updates()
 	updatehealth()
 
@@ -69,7 +57,7 @@
 	else
 		set_stat(CONSCIOUS)
 
-	if(has_trait(/decl/trait/blind) || is_temporarily_blind())
+	if(is_blinded())
 		blinded = 1
 
 	if(!is_deaf() && ear_damage < 25) // Ear damage heals slowly under this threshold.

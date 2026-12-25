@@ -17,8 +17,12 @@
 	return get_status_effect(effect_type)?.get_time_left() || 0
 
 // Gives us an effect, or makes it last for the provided duration if it would've worn off sooner.
+// Returns the effect, or null if we're immune to it.
 /mob/proc/apply_status_effect(effect_type, duration, ignore_immunity = FALSE)
+	RETURN_TYPE(/datum/status_effect)
+
 	set_status_effect(effect_type, max(duration, get_status_effect_time(effect_type)), ignore_immunity)
+	return get_status_effect(effect_type)
 
 // Makes an effect last for exactly the provided duration, and removes it if that's 0.
 /mob/proc/set_status_effect(effect_type, duration, ignore_immunity = FALSE)
@@ -62,9 +66,13 @@
  * Everything below here uses steps of 2 seconds instead, see STATUS_STEPS().
  */
 // Makes an effect last for a number of steps more or less than it would've done, up to the provided limit.
-/mob/proc/adjust_status_steps(effect_type, amount, ignore_immunity = FALSE, limit = INFINITY)
+/mob/proc/adjust_status_steps(effect_type, amount, limit = INFINITY)
 	var/duration = get_status_effect_time(effect_type) + amount * STATUS_STEP
-	set_status_effect(effect_type, min(max(duration, STATUS_STEPS(amount)), STATUS_STEPS(limit)), ignore_immunity)
+	set_status_effect(effect_type, min(max(duration, STATUS_STEPS(amount)), STATUS_STEPS(limit)))
+
+// Returns TRUE if we're stunned, weakened or paralysed. See incapacitated() for everything else that stops us from acting.
+/mob/proc/is_stopped()
+	return is_paralysed() || is_stunned() || is_weakened()
 
 /*
  * Stunned
@@ -73,14 +81,14 @@
 /mob/proc/is_stunned()
 	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/stunned)) || is_exhausted()
 
-/mob/proc/Stun(amount, ignore_immunity = FALSE)
-	apply_status_effect(/datum/status_effect/incapacitating/stunned, STATUS_STEPS(amount), ignore_immunity)
+/mob/proc/Stun(amount)
+	apply_status_effect(/datum/status_effect/incapacitating/stunned, STATUS_STEPS(amount))
 
-/mob/proc/SetStunned(amount, ignore_immunity = FALSE)
-	set_status_effect(/datum/status_effect/incapacitating/stunned, STATUS_STEPS(amount), ignore_immunity)
+/mob/proc/SetStunned(amount)
+	set_status_effect(/datum/status_effect/incapacitating/stunned, STATUS_STEPS(amount))
 
-/mob/proc/AdjustStunned(amount, ignore_immunity = FALSE)
-	adjust_status_steps(/datum/status_effect/incapacitating/stunned, amount, ignore_immunity)
+/mob/proc/AdjustStunned(amount)
+	adjust_status_steps(/datum/status_effect/incapacitating/stunned, amount)
 
 /*
  * Weakened
@@ -88,14 +96,14 @@
 /mob/proc/is_weakened()
 	return isnotnull(get_status_effect(/datum/status_effect/incapacitating/weakened)) || is_exhausted()
 
-/mob/proc/Weaken(amount, ignore_immunity = FALSE)
-	apply_status_effect(/datum/status_effect/incapacitating/weakened, STATUS_STEPS(amount), ignore_immunity)
+/mob/proc/Weaken(amount)
+	apply_status_effect(/datum/status_effect/incapacitating/weakened, STATUS_STEPS(amount))
 
 /mob/proc/SetWeakened(amount, ignore_immunity = FALSE)
 	set_status_effect(/datum/status_effect/incapacitating/weakened, STATUS_STEPS(amount), ignore_immunity)
 
-/mob/proc/AdjustWeakened(amount, ignore_immunity = FALSE)
-	adjust_status_steps(/datum/status_effect/incapacitating/weakened, amount, ignore_immunity)
+/mob/proc/AdjustWeakened(amount)
+	adjust_status_steps(/datum/status_effect/incapacitating/weakened, amount)
 
 /*
  * Paralysed
@@ -106,11 +114,11 @@
 /mob/proc/Paralyse(amount, ignore_immunity = FALSE)
 	apply_status_effect(/datum/status_effect/incapacitating/paralysed, STATUS_STEPS(amount), ignore_immunity)
 
-/mob/proc/SetParalysis(amount, ignore_immunity = FALSE)
-	set_status_effect(/datum/status_effect/incapacitating/paralysed, STATUS_STEPS(amount), ignore_immunity)
+/mob/proc/SetParalysis(amount)
+	set_status_effect(/datum/status_effect/incapacitating/paralysed, STATUS_STEPS(amount))
 
-/mob/proc/AdjustParalysis(amount, ignore_immunity = FALSE)
-	adjust_status_steps(/datum/status_effect/incapacitating/paralysed, amount, ignore_immunity)
+/mob/proc/AdjustParalysis(amount)
+	adjust_status_steps(/datum/status_effect/incapacitating/paralysed, amount)
 
 /*
  * Exhausted
@@ -139,6 +147,10 @@
 // This doesn't include the blind trait, or anything else which stops us from seeing.
 /mob/proc/is_temporarily_blind()
 	return isnotnull(get_status_effect(/datum/status_effect/sense/blinded))
+
+// Returns TRUE if our eyes don't work, no matter if it's permanent or not. See is_sightless() for whether we can see at the moment.
+/mob/proc/is_blinded()
+	return has_trait(/decl/trait/blind) || is_temporarily_blind()
 
 /mob/proc/blind_eyes(amount)
 	apply_status_effect(/datum/status_effect/sense/blinded, STATUS_STEPS(amount))

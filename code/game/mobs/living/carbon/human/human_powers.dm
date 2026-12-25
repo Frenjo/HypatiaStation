@@ -9,7 +9,7 @@
 	if(last_special > world.time)
 		return
 
-	if(stat || is_paralysed() || is_stunned() || is_weakened() || lying || restrained() || buckled)
+	if(stat || is_stopped() || lying || restrained() || buckled)
 		to_chat(src, SPAN_WARNING("You cannot tackle someone in your current state."))
 		return
 
@@ -29,7 +29,7 @@
 	if(last_special > world.time)
 		return
 
-	if(stat || is_paralysed() || is_stunned() || is_weakened() || lying || restrained() || buckled)
+	if(stat || is_stopped() || lying || restrained() || buckled)
 		to_chat(src, SPAN_WARNING("You cannot leap in your current state."))
 		return
 
@@ -56,7 +56,7 @@
 	if(last_special > world.time)
 		return
 
-	if(stat || is_paralysed() || is_stunned() || is_weakened() || lying)
+	if(stat || is_stopped() || lying)
 		to_chat(src, SPAN_WARNING("You cannot leap in your current state."))
 		return
 
@@ -120,7 +120,7 @@
 	if(last_special > world.time)
 		return
 
-	if(stat || is_paralysed() || is_stunned() || is_weakened() || lying)
+	if(stat || is_stopped() || lying)
 		to_chat(src, SPAN_WARNING("You cannot do that in your current state."))
 		return
 

@@ -44,7 +44,6 @@
 	blood_color = "#BD3AC2"
 	flesh_color = "#4A4845"
 
-	has_appendix = FALSE
 	smashes_walls = TRUE
 
 	survival_kit = null

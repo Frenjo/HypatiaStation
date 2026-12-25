@@ -85,7 +85,10 @@
 	return isnull(organ) || organ.cut_away
 
 /mob/living/carbon/human/proc/handle_missing_organs()
+	// This is the same as lacks_organ_function(), but we already know that our species needs all of these.
 	for(var/function_type in species.organ_functions)
-		if(lacks_organ_function(function_type))
-			var/decl/organ_function/missing = GET_DECL_INSTANCE(function_type)
-			missing.handle_missing(src)
+		var/obj/item/organ/internal/organ = internal_organs_by_function[function_type]
+		if(isnotnull(organ) && !organ.cut_away)
+			continue
+		var/decl/organ_function/missing = GET_DECL_INSTANCE(function_type)
+		missing.handle_missing(src)

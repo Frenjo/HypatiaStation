@@ -108,16 +108,8 @@
 		if(INTENT_GRAB)
 			if (M == src)
 				return
-			var/obj/item/grab/G = new /obj/item/grab( M, M, src )
-
-			if(!M.put_in_active_hand(G)) // They might be missing that hand.
-				qdel(G)
+			if(!get_grabbed_by(M))
 				return
-
-			grabbed_by += G
-			G.synch()
-
-			LAssailant = M
 
 			playsound(loc, 'sound/weapons/melee/thudswoosh.ogg', 50, 1, -1)
 			visible_message(SPAN_WARNING("[M] has grabbed [src] passively!"))

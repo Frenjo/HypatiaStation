@@ -249,7 +249,7 @@
 		return
 	if(O.loc == user)
 		return
-	if(user.restrained() || user.stat || user.is_weakened() || user.is_stunned() || user.is_paralysed())
+	if(user.restrained() || user.stat || user.is_stopped())
 		return
 	if(!ismovable(O) || O.anchored || get_dist(user, src) > 1 || get_dist(user, O) > 1 || user.contents.Find(src))
 		return

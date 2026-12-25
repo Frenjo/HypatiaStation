@@ -142,6 +142,11 @@
 	var/icon/mob2
 	siemens_coefficient = 1.5
 
+/obj/item/clothing/head/kitty/equipped(mob/user, slot)
+	. = ..()
+	if(slot == SLOT_ID_HEAD)
+		update_icon(user) // They match whatever colour hair somebody has.
+
 /obj/item/clothing/head/kitty/update_icon(mob/living/carbon/human/user)
 	if(!istype(user))
 		return

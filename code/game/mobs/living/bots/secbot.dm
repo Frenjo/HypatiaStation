@@ -15,7 +15,6 @@
 /mob/living/bot/security/secbot/beepsky
 	name = "Officer Beep O'sky"
 	desc = "It's Officer Beep O'sky! Powered by a potato and a shot of whiskey."
-	idcheck = FALSE
 	auto_patrol = TRUE
 
 /mob/living/bot/security/secbot/armsky

@@ -361,42 +361,24 @@
 		. += wound_flavor_text["chest"]
 	else if(is_bleeding["chest"])
 		display_chest = 1
-	if(wound_flavor_text["l_arm"] && (is_destroyed["l_arm"] || (!wear_uniform && !skipjumpsuit)))
-		. += wound_flavor_text["l_arm"]
-	else if(is_bleeding["l_arm"])
-		display_chest = 1
-	if(wound_flavor_text["l_hand"] && (is_destroyed["l_hand"] || (!gloves && !skipgloves)))
-		. += wound_flavor_text["l_hand"]
-	else if(is_bleeding["l_hand"])
-		display_gloves = 1
-	if(wound_flavor_text["r_arm"] && (is_destroyed["r_arm"] || (!wear_uniform && !skipjumpsuit)))
-		. += wound_flavor_text["r_arm"]
-	else if(is_bleeding["r_arm"])
-		display_chest = 1
-	if(wound_flavor_text["r_hand"] && (is_destroyed["r_hand"] || (!gloves && !skipgloves)))
-		. += wound_flavor_text["r_hand"]
-	else if(is_bleeding["r_hand"])
-		display_gloves = 1
-	if(wound_flavor_text["groin"] && (is_destroyed["groin"] || (!wear_uniform && !skipjumpsuit)))
-		. += wound_flavor_text["groin"]
-	else if(is_bleeding["groin"])
-		display_chest = 1
-	if(wound_flavor_text["l_leg"] && (is_destroyed["l_leg"] || (!wear_uniform && !skipjumpsuit)))
-		. += wound_flavor_text["l_leg"]
-	else if(is_bleeding["l_leg"])
-		display_chest = 1
-	if(wound_flavor_text["l_foot"]&& (is_destroyed["l_foot"] || (!shoes && !skipshoes)))
-		. += wound_flavor_text["l_foot"]
-	else if(is_bleeding["l_foot"])
-		display_shoes = 1
-	if(wound_flavor_text["r_leg"] && (is_destroyed["r_leg"] || (!wear_uniform && !skipjumpsuit)))
-		. += wound_flavor_text["r_leg"]
-	else if(is_bleeding["r_leg"])
-		display_chest = 1
-	if(wound_flavor_text["r_foot"]&& (is_destroyed["r_foot"] || (!shoes  && !skipshoes)))
-		. += wound_flavor_text["r_foot"]
-	else if(is_bleeding["r_foot"])
-		display_shoes = 1
+	for(var/limb_tag in list("l_arm", "l_hand", "r_arm", "r_hand", "groin", "l_leg", "l_foot", "r_leg", "r_foot"))
+		var/is_hand = limb_tag == "l_hand" || limb_tag == "r_hand"
+		var/is_foot = limb_tag == "l_foot" || limb_tag == "r_foot"
+		var/is_covered = wear_uniform || skipjumpsuit
+		if(is_hand)
+			is_covered = gloves || skipgloves
+		else if(is_foot)
+			is_covered = shoes || skipshoes
+
+		if(wound_flavor_text[limb_tag] && (is_destroyed[limb_tag] || !is_covered))
+			. += wound_flavor_text[limb_tag]
+		else if(is_bleeding[limb_tag])
+			if(is_hand)
+				display_gloves = 1
+			else if(is_foot)
+				display_shoes = 1
+			else
+				display_chest = 1
 	if(display_chest)
 		. += SPAN_DANGER("[t_He] has blood soaking through from under [t_his] clothing!")
 	if(display_shoes)

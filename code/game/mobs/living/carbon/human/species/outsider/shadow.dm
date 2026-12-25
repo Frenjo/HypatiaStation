@@ -30,8 +30,6 @@
 
 	organ_types = list()
 
-	has_appendix = FALSE
-
 	var/light_tolerance = 2 // How much light they can stand before it starts to burn them, out of 10.
 
 /decl/species/shadow/handle_environment_special(mob/living/carbon/human/H)

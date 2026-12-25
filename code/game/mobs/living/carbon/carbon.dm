@@ -13,49 +13,19 @@
 	for(var/obj/item/grab/G in src)
 		G.process()
 
-// Works out what we can see through walls and in the dark. Humans have their own way of doing this.
-/mob/living/carbon/proc/update_sight()
-	if(stat == DEAD || (MUTATION_XRAY in mutations))
-		sight |= SEE_TURFS
-		sight |= SEE_MOBS
-		sight |= SEE_OBJS
-		see_in_dark = 8
-		see_invisible = SEE_INVISIBLE_LEVEL_TWO
-	else if(stat != DEAD)
-		sight &= ~SEE_TURFS
-		sight &= ~SEE_MOBS
-		sight &= ~SEE_OBJS
-		see_in_dark = 2
-		see_invisible = SEE_INVISIBLE_LIVING
-
 /mob/living/carbon/handle_regular_hud_updates()
 	if(isnull(client))
 		return FALSE
 
 	update_sight()
 	hud_used?.update_elements()
-
-	client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
-
-	if(stat != DEAD && !blinded)
-		if(has_trait(/decl/trait/nearsighted))
-			client.screen += GLOBL.global_hud.vimpaired
-
-		if(has_blurry_eyes())
-			client.screen += GLOBL.global_hud.blurry
-
-		if(is_druggy())
-			client.screen += GLOBL.global_hud.druggy
-
-	if(stat != DEAD)
-		if(machine)
-			if(!machine.check_eye(src))
-				reset_view(null)
-		else
-			if(client && !client.adminobs)
-				reset_view(null)
-
+	update_vision_overlays()
 	return TRUE
+
+// The body temperature of anything except humans never settles back down, so this hurts us instead of heating us up.
+/mob/living/carbon/handle_burning(burn_temperature)
+	if(burn_temperature > BODYTEMP_HEAT_DAMAGE_LIMIT)
+		take_overall_damage(0, 3)
 
 /mob/living/carbon/Move(NewLoc, direct)
 	. = ..()

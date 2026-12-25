@@ -28,7 +28,6 @@
 		/obj/item/organ/internal/brain,
 		/obj/item/organ/internal/eyes
 	)
-	has_appendix = FALSE
 	contamination_immune = TRUE
 
 	survival_kit = /obj/item/box/survival/plasmalin

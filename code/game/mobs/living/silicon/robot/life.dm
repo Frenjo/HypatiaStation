@@ -56,7 +56,7 @@
 			to_chat(src, SPAN_DANGER("SYSTEM ERROR: Critical damage sustained! All modules unresponsive!"))
 
 	if(stat != DEAD) //Alive.
-		if(is_paralysed() || is_stunned() || is_weakened() || !has_power) //Stunned etc.
+		if(is_stopped() || !has_power) //Stunned etc.
 			set_stat(UNCONSCIOUS)
 			if(is_paralysed())
 				blinded = 1
@@ -75,7 +75,7 @@
 
 	density = !( lying )
 
-	if(has_trait(/decl/trait/blind) || is_temporarily_blind())
+	if(is_blinded())
 		blinded = 1
 
 	//update the state of modules and components here
@@ -150,26 +150,7 @@
 		if(isnotnull(mind))
 			mind.assign_special_role(/decl/special_role/traitor)
 
-	client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
-
-	if(stat != DEAD && !blinded)
-		if(has_trait(/decl/trait/nearsighted))
-			client.screen.Add(GLOBL.global_hud.vimpaired)
-
-		if(has_blurry_eyes())
-			client.screen.Add(GLOBL.global_hud.blurry)
-
-		if(is_druggy())
-			client.screen.Add(GLOBL.global_hud.druggy)
-
-	if(stat != DEAD)
-		if(isnotnull(machine))
-			if(!machine.check_eye(src))
-				reset_view(null)
-		else
-			if(client && !client.adminobs)
-				reset_view(null)
-
+	update_vision_overlays()
 	return TRUE
 
 /mob/living/silicon/robot/proc/update_items()
@@ -210,7 +191,7 @@
 			weaponlock_time = 120
 
 /mob/living/silicon/robot/update_canmove()
-	if(is_paralysed() || is_stunned() || is_weakened() || buckled || lockcharge)
+	if(is_stopped() || buckled || lockcharge)
 		canmove = FALSE
 	else if(frame_type::can_hover && !has_power) // Backup power isn't enough to keep us in the air, and we don't have any legs.
 		canmove = FALSE

@@ -309,7 +309,7 @@
 
 
 		//Eyes
-		if(has_trait(/decl/trait/blind) || is_temporarily_blind())
+		if(is_blinded())
 			blinded = 1
 		else if(istype(glasses, /obj/item/clothing/glasses/sunglasses/blindfold))	//resting your eyes with a blindfold heals blurry eyes faster
 			adjust_blurriness(-2)	//this is on top of them healing on their own

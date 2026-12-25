@@ -25,7 +25,7 @@
 	if(blocked >= 2 || stamina <= 0 || !iscarbon(target))
 		return FALSE
 	var/atom/movable/source = shot_from || shooter
-	if(isnull(source) || isnotnull(source.get_component(/datum/component/taser_wire))) // It can only tase one person at a time.
+	if(isnull(source) || source.is_tasing()) // It can only tase one person at a time.
 		return FALSE
 
 	source.add_component(/datum/component/taser_wire, target, shooter, stamina)

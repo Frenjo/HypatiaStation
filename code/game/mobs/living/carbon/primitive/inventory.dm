@@ -39,6 +39,14 @@
 /mob/living/carbon/primitive/proc/fits_in_mouth(obj/item/W)
 	return W.w_class <= WEIGHT_CLASS_SMALL
 
+/mob/living/carbon/primitive/can_fit_in_slot(obj/item/item, slot)
+	if(slot == SLOT_ID_R_HAND && !fits_in_mouth(item))
+		return FALSE
+	// We're too small to carry anybody else on our head.
+	if(slot == SLOT_ID_HEAD && istype(item, /obj/item/holder))
+		return FALSE
+	return ..()
+
 // Eats or drinks whatever just got put in our mouth, if that's possible.
 /mob/living/carbon/primitive/proc/swallow_held_item()
 	set waitfor = FALSE

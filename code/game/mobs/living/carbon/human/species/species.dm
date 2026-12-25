@@ -125,7 +125,7 @@
 	// The first one is added to organ_types as the default.
 	var/list/brain_choices = null
 
-	var/has_appendix = TRUE				// Whether it's born with an appendix.
+	var/has_appendix = TRUE				// Whether it's born with an appendix, for species which use the default organs.
 	var/has_bones = TRUE				// Whether its limbs can be fractured.
 	var/contamination_immune = FALSE	// Whether plasma burns, and wearing or carrying plasma contaminated items, are harmless.
 	var/is_telepathic = FALSE			// Whether it hears telepathy clearly, instead of it hurting.

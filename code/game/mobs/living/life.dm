@@ -134,3 +134,40 @@
 // Updates what our player can see. This is called whether or not we have one.
 /mob/living/proc/handle_regular_hud_updates()
 	return
+
+// Works out what we can see through walls and in the dark. Humans and cyborgs have their own ways of doing this.
+/mob/living/proc/update_sight()
+	if(stat == DEAD || (MUTATION_XRAY in mutations))
+		sight |= SEE_TURFS
+		sight |= SEE_MOBS
+		sight |= SEE_OBJS
+		see_in_dark = 8
+		see_invisible = SEE_INVISIBLE_LEVEL_TWO
+	else if(stat != DEAD)
+		sight &= ~SEE_TURFS
+		sight &= ~SEE_MOBS
+		sight &= ~SEE_OBJS
+		see_in_dark = 2
+		see_invisible = SEE_INVISIBLE_LIVING
+
+// Blurs or darkens the screen of whoever's controlling us, and stops them from looking through cameras that they can't use any more.
+/mob/living/proc/update_vision_overlays()
+	client.screen.Remove(GLOBL.global_hud.blurry, GLOBL.global_hud.druggy, GLOBL.global_hud.vimpaired)
+
+	if(stat != DEAD && !blinded)
+		if(has_trait(/decl/trait/nearsighted))
+			client.screen.Add(GLOBL.global_hud.vimpaired)
+
+		if(has_blurry_eyes())
+			client.screen.Add(GLOBL.global_hud.blurry)
+
+		if(is_druggy())
+			client.screen.Add(GLOBL.global_hud.druggy)
+
+	if(stat != DEAD)
+		if(isnotnull(machine))
+			if(!machine.check_eye(src))
+				reset_view(null)
+		else
+			if(!client.adminobs)
+				reset_view(null)

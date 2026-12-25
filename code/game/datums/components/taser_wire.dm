@@ -15,8 +15,7 @@
 
 /datum/component/taser_wire/initialise(mob/living/carbon/new_victim, atom/movable/new_shooter, new_damage)
 	. = ..()
-	new_victim.apply_status_effect(/datum/status_effect/tased, INFINITY)
-	var/datum/status_effect/tased/effect = new_victim.get_status_effect(/datum/status_effect/tased)
+	var/datum/status_effect/tased/effect = new_victim.apply_status_effect(/datum/status_effect/tased, INFINITY)
 	if(isnull(effect))
 		return FALSE
 
@@ -109,6 +108,10 @@
 		tangled.apply_status_effect(/datum/status_effect/incapacitating/weakened, 5 SECONDS)
 		tangled.make_jittery(10 SECONDS)
 	detach()
+
+// Returns TRUE if we've got electrodes attached to somebody.
+/atom/movable/proc/is_tasing()
+	return isnotnull(get_component(/datum/component/taser_wire))
 
 // Called while we're tasing somebody, to use up some power. Returns FALSE if we can't anymore.
 /atom/movable/proc/keep_tasing(atom/movable/shooter, seconds)

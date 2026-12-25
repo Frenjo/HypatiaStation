@@ -83,5 +83,7 @@
 
 // Drops everything that needs a uniform to be attached to.
 /mob/living/carbon/human/proc/drop_uniform_slots()
-	for(var/obj/item/thing in list(r_pocket, l_pocket, id_store, belt))
-		drop_from_inventory(thing)
+	for(var/slot in get_inventory_slots())
+		var/decl/inventory_slot/inventory_slot = GET_DECL_INSTANCE(slot)
+		if(inventory_slot.needs_uniform)
+			drop_from_inventory(inventory_slot.get_item(src))

@@ -45,7 +45,29 @@
 	target.apply_damage(5, BRUTE, target_zone)
 
 
-/decl/surgery_step/hatch/unscrew
+// Opens or closes a hatch.
+/decl/surgery_step/hatch/move
+	var/new_stage = 0 // How far open the hatch is afterwards.
+	// What this gets called, such as "You screw the hatch shut" and "Somebody screws the hatch shut".
+	var/verb_first = null
+	var/verb_third = null
+	var/verb_suffix = ""
+
+/decl/surgery_step/hatch/move/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	user.visible_message(
+		SPAN_INFO("[user] starts to [verb_first] [get_hatch_name(target, target_zone)][verb_suffix] with \the [tool]."),
+		SPAN_INFO("You start to [verb_first] [get_hatch_name(target, target_zone)][verb_suffix] with \the [tool].")
+	)
+	..()
+
+/decl/surgery_step/hatch/move/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	user.visible_message(
+		SPAN_INFO_B("[user] [verb_third] [get_hatch_name(target, target_zone)][verb_suffix] with \the [tool]."),
+		SPAN_INFO_B("You [verb_first] [get_hatch_name(target, target_zone)][verb_suffix] with \the [tool].")
+	)
+	set_open_stage(target, target_zone, new_stage)
+
+/decl/surgery_step/hatch/move/unscrew
 	allowed_tools = list(
 		/decl/tool/screwdriver = 100,
 		/obj/item/coin = 50
@@ -54,22 +76,11 @@
 	min_duration = 30
 	max_duration = 50
 
-/decl/surgery_step/hatch/unscrew/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(
-		SPAN_INFO("[user] starts to unscrew [get_hatch_name(target, target_zone)] with \the [tool]."),
-		SPAN_INFO("You start to unscrew [get_hatch_name(target, target_zone)] with \the [tool].")
-	)
-	..()
+	new_stage = 1
+	verb_first = "unscrew"
+	verb_third = "unscrews"
 
-/decl/surgery_step/hatch/unscrew/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(
-		SPAN_INFO_B("[user] unscrews [get_hatch_name(target, target_zone)] with \the [tool]."),
-		SPAN_INFO_B("You unscrew [get_hatch_name(target, target_zone)] with \the [tool].")
-	)
-	set_open_stage(target, target_zone, 1)
-
-
-/decl/surgery_step/hatch/screw_shut
+/decl/surgery_step/hatch/move/screw_shut
 	allowed_tools = list(
 		/decl/tool/screwdriver = 100,
 		/obj/item/coin = 50
@@ -79,23 +90,11 @@
 	max_duration = 50
 
 	open_stage = 1
+	verb_first = "screw"
+	verb_third = "screws"
+	verb_suffix = " shut"
 
-/decl/surgery_step/hatch/screw_shut/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(
-		SPAN_INFO("[user] starts to screw [get_hatch_name(target, target_zone)] shut with \the [tool]."),
-		SPAN_INFO("You start to screw [get_hatch_name(target, target_zone)] shut with \the [tool].")
-	)
-	..()
-
-/decl/surgery_step/hatch/screw_shut/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(
-		SPAN_INFO_B("[user] screws [get_hatch_name(target, target_zone)] shut with \the [tool]."),
-		SPAN_INFO_B("You screw [get_hatch_name(target, target_zone)] shut with \the [tool].")
-	)
-	set_open_stage(target, target_zone, 0)
-
-
-/decl/surgery_step/hatch/pry_open
+/decl/surgery_step/hatch/move/pry_open
 	allowed_tools = list(
 		/decl/tool/crowbar = 100,
 		/obj/item/retractor = 75,
@@ -106,23 +105,11 @@
 	max_duration = 40
 
 	open_stage = 1
+	new_stage = 2
+	verb_first = "pry open"
+	verb_third = "pries open"
 
-/decl/surgery_step/hatch/pry_open/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(
-		SPAN_INFO("[user] starts to pry open [get_hatch_name(target, target_zone)] with \the [tool]."),
-		SPAN_INFO("You start to pry open [get_hatch_name(target, target_zone)] with \the [tool].")
-	)
-	..()
-
-/decl/surgery_step/hatch/pry_open/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(
-		SPAN_INFO_B("[user] pries open [get_hatch_name(target, target_zone)] with \the [tool]."),
-		SPAN_INFO_B("You pry open [get_hatch_name(target, target_zone)] with \the [tool].")
-	)
-	set_open_stage(target, target_zone, 2)
-
-
-/decl/surgery_step/hatch/close
+/decl/surgery_step/hatch/move/close
 	allowed_tools = list(
 		/decl/tool/crowbar = 100,
 		/obj/item/retractor = 75,
@@ -133,20 +120,10 @@
 	max_duration = 40
 
 	open_stage = 2
-
-/decl/surgery_step/hatch/close/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(
-		SPAN_INFO("[user] starts to push [get_hatch_name(target, target_zone)] shut with \the [tool]."),
-		SPAN_INFO("You start to push [get_hatch_name(target, target_zone)] shut with \the [tool].")
-	)
-	..()
-
-/decl/surgery_step/hatch/close/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(
-		SPAN_INFO_B("[user] pushes [get_hatch_name(target, target_zone)] shut with \the [tool]."),
-		SPAN_INFO_B("You push [get_hatch_name(target, target_zone)] shut with \the [tool].")
-	)
-	set_open_stage(target, target_zone, 1)
+	new_stage = 1
+	verb_first = "push"
+	verb_third = "pushes"
+	verb_suffix = " shut"
 
 
 // Organs in the chest have their own step for this, see ribcage.dm.

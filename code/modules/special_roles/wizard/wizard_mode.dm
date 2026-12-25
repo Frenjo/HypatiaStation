@@ -27,8 +27,8 @@
 //OTHER PROCS
 
 //To batch-remove wizard spells. Linked to mind.dm.
-/mob/living/proc/spellremove(mob/M)
-	for(var/obj/effect/proc_holder/spell/spell_to_remove in src.spell_list)
+/mob/living/proc/spellremove()
+	for(var/obj/effect/proc_holder/spell/spell_to_remove in spell_list)
 		qdel(spell_to_remove)
 
 /*Checks if the wizard can cast spells.

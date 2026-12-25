@@ -89,7 +89,7 @@
 	var/mob/living/carbon/user = usr
 	if(world.time <= user.next_move)
 		return FALSE
-	if(user.stat || user.is_paralysed() || user.is_stunned() || user.is_weakened())
+	if(user.stat || user.is_stopped())
 		return FALSE
 	if(ismecha(user.loc)) // stops inventory actions in a mech
 		return FALSE

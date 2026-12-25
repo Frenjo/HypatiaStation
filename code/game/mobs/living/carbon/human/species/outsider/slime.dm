@@ -28,5 +28,4 @@
 		/obj/item/organ/internal/brain/slime
 	)
 
-	has_appendix = FALSE
 	has_bones = FALSE

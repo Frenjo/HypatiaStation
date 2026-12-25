@@ -307,19 +307,12 @@
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to TRUE if you wish it to not give you outputs.
 /obj/item/proc/mob_can_equip(mob/M, slot, disable_warning = FALSE)
-	if(!iscarbon(M) || !M.can_use_slot(slot))
+	var/mob/living/carbon/wearer = M
+	if(!istype(wearer) || !wearer.can_use_slot(slot) || !wearer.can_fit_in_slot(src, slot))
 		return FALSE
 
-	if(isprimitive(M))
-		var/mob/living/carbon/primitive/primitive = M
-		if(slot == SLOT_ID_R_HAND && !primitive.fits_in_mouth(src))
-			return FALSE
-		// They're too small to carry anybody else on their head.
-		if(slot == SLOT_ID_HEAD && istype(src, /obj/item/holder))
-			return FALSE
-
 	var/decl/inventory_slot/inventory_slot = GET_DECL_INSTANCE(slot)
-	return inventory_slot.can_equip(src, M, disable_warning)
+	return inventory_slot.can_equip(src, wearer, disable_warning)
 
 /obj/item/verb/verb_pickup()
 	set category = null

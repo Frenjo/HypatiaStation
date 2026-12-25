@@ -117,7 +117,7 @@
 	return FALSE
 
 /mob/proc/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
-	if(stat || is_paralysed() || is_stunned() || is_weakened() || is_sleeping() || has_trait(/decl/trait/fake_death))
+	if(stat || is_stopped() || is_sleeping() || has_trait(/decl/trait/fake_death))
 		return TRUE
 
 	if((incapacitation_flags & INCAPACITATION_RESTRAINED) && restrained())

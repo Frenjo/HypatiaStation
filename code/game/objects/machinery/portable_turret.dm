@@ -444,7 +444,7 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 		popDown()
 		return
 
-	if(isnotnull(get_component(/datum/component/taser_wire))) // We stay up until we've finished tasing somebody.
+	if(is_tasing()) // We stay up until we've finished tasing somebody.
 		return
 
 	var/list/targets = list()		   // list of primary targets
@@ -626,7 +626,7 @@ Status: ["<A href='byond://?src=\ref[src];power=1'>[src.on ? "On" : "Off"]</A>"]
 		if(H.lying)
 			return
 
-	if(isnotnull(get_component(/datum/component/taser_wire)))
+	if(is_tasing())
 		return
 	var/obj/projectile/shot_type = emagged ? eprojectile : projectile
 	if(get_dist(src, target) > initial(shot_type.range))

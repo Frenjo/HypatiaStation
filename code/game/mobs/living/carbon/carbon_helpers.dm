@@ -9,3 +9,7 @@
 	if(isnotnull(wear_mask) && HAS_ITEM_FLAGS(wear_mask, ITEM_FLAG_COVERS_MOUTH))
 		return TRUE
 	return FALSE
+
+// Returns TRUE if there's room for an item in one of our inventory slots, for anybody who's too small for some things.
+/mob/living/carbon/proc/can_fit_in_slot(obj/item/item, slot)
+	return TRUE

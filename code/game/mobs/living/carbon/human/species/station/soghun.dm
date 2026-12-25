@@ -37,7 +37,6 @@
 		/obj/item/organ/internal/brain,
 		/obj/item/organ/internal/eyes/soghun
 	)
-	has_appendix = FALSE
 
 /decl/species/soghun/equip_default_clothing(mob/living/carbon/human/H)
 	H.equip_to_slot_or_del(new /obj/item/clothing/shoes/sandal(H), SLOT_ID_SHOES)
