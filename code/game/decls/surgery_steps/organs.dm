@@ -217,7 +217,7 @@
 
 /decl/surgery_step/organ/insert/prepare(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/internal/organ = tool
-	if(isnull(target.species.has_organ[organ.organ_tag]))
+	if(isnull(target.species.organ_types_by_tag[organ.organ_tag]))
 		to_chat(user, SPAN_WARNING("There's nowhere for \the [organ] to go inside of [target]."))
 		return FALSE
 	if(organ.get_surgery_zone() != target_zone)

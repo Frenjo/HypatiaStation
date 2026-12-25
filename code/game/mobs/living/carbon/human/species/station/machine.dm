@@ -15,10 +15,10 @@
 	brute_mod = 0.5
 	burn_mod = 1
 
-	has_organ = list(
-		"battery" =	/obj/item/organ/internal/battery,
-		"cooling unit" =	/obj/item/organ/internal/cooling_unit,
-		"eyes" =	/obj/item/organ/internal/eyes/optical_sensors,
+	organ_types = list(
+		/obj/item/organ/internal/battery,
+		/obj/item/organ/internal/cooling_unit,
+		/obj/item/organ/internal/eyes/optical_sensors,
 	)
 	brain_choices = list(
 		"Robotic Intelligence Circuit" = /obj/item/organ/internal/brain/circuit,

@@ -38,12 +38,12 @@
 	breath_type = null
 	poison_type = null
 
-	has_organ = list(
-		"heart" =			/obj/item/organ/internal/heart,
-		"lungs" =			/obj/item/organ/internal/lungs,
-		"brain" =			/obj/item/organ/internal/brain,
-		"plasma vessel" =	/obj/item/organ/internal/xenos/plasmavessel,
-		"hive node" =		/obj/item/organ/internal/xenos/hivenode
+	organ_types = list(
+		/obj/item/organ/internal/heart,
+		/obj/item/organ/internal/lungs,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/xenos/plasmavessel,
+		/obj/item/organ/internal/xenos/hivenode
 	)
 
 	bump_flag = ALIEN
@@ -95,14 +95,14 @@
 	icobase =	'icons/mob/human_races/xenos/r_xenos_drone.dmi'
 	deform =	'icons/mob/human_races/xenos/r_xenos_drone.dmi'
 
-	has_organ = list(
-		"heart" =			/obj/item/organ/internal/heart,
-		"lungs" =			/obj/item/organ/internal/lungs,
-		"brain" =			/obj/item/organ/internal/brain,
-		"plasma vessel" =	/obj/item/organ/internal/xenos/plasmavessel/queen,
-		"acid gland" =		/obj/item/organ/internal/xenos/acidgland,
-		"hive node" =		/obj/item/organ/internal/xenos/hivenode,
-		"resin spinner" =	/obj/item/organ/internal/xenos/resinspinner
+	organ_types = list(
+		/obj/item/organ/internal/heart,
+		/obj/item/organ/internal/lungs,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/xenos/plasmavessel/queen,
+		/obj/item/organ/internal/xenos/acidgland,
+		/obj/item/organ/internal/xenos/hivenode,
+		/obj/item/organ/internal/xenos/resinspinner
 	)
 
 	inherent_verbs = list(
@@ -125,12 +125,12 @@
 	icobase =	'icons/mob/human_races/xenos/r_xenos_hunter.dmi'
 	deform =	'icons/mob/human_races/xenos/r_xenos_hunter.dmi'
 
-	has_organ = list(
-		"heart" =			/obj/item/organ/internal/heart,
-		"lungs" =			/obj/item/organ/internal/lungs,
-		"brain" =			/obj/item/organ/internal/brain,
-		"plasma vessel" =	/obj/item/organ/internal/xenos/plasmavessel/hunter,
-		"hive node" =		/obj/item/organ/internal/xenos/hivenode
+	organ_types = list(
+		/obj/item/organ/internal/heart,
+		/obj/item/organ/internal/lungs,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/xenos/plasmavessel/hunter,
+		/obj/item/organ/internal/xenos/hivenode
 	)
 
 	inherent_verbs = list(
@@ -152,13 +152,13 @@
 	icobase =	'icons/mob/human_races/xenos/r_xenos_sentinel.dmi'
 	deform =	'icons/mob/human_races/xenos/r_xenos_sentinel.dmi'
 
-	has_organ = list(
-		"heart" =			/obj/item/organ/internal/heart,
-		"lungs" =			/obj/item/organ/internal/lungs,
-		"brain" =			/obj/item/organ/internal/brain,
-		"plasma vessel" =	/obj/item/organ/internal/xenos/plasmavessel/sentinel,
-		"acid gland" =		/obj/item/organ/internal/xenos/acidgland,
-		"hive node" =		/obj/item/organ/internal/xenos/hivenode
+	organ_types = list(
+		/obj/item/organ/internal/heart,
+		/obj/item/organ/internal/lungs,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/xenos/plasmavessel/sentinel,
+		/obj/item/organ/internal/xenos/acidgland,
+		/obj/item/organ/internal/xenos/hivenode
 	)
 
 	inherent_verbs = list(
@@ -180,15 +180,15 @@
 	icobase =	'icons/mob/human_races/xenos/r_xenos_queen.dmi'
 	deform =	'icons/mob/human_races/xenos/r_xenos_queen.dmi'
 
-	has_organ = list(
-		"heart" =			/obj/item/organ/internal/heart,
-		"lungs" =			/obj/item/organ/internal/lungs,
-		"brain" =			/obj/item/organ/internal/brain,
-		"egg sac" =			/obj/item/organ/internal/xenos/eggsac,
-		"plasma vessel" =	/obj/item/organ/internal/xenos/plasmavessel/queen,
-		"acid gland" =		/obj/item/organ/internal/xenos/acidgland,
-		"hive node" =		/obj/item/organ/internal/xenos/hivenode,
-		"resin spinner" =	/obj/item/organ/internal/xenos/resinspinner
+	organ_types = list(
+		/obj/item/organ/internal/heart,
+		/obj/item/organ/internal/lungs,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/xenos/eggsac,
+		/obj/item/organ/internal/xenos/plasmavessel/queen,
+		/obj/item/organ/internal/xenos/acidgland,
+		/obj/item/organ/internal/xenos/hivenode,
+		/obj/item/organ/internal/xenos/resinspinner
 	)
 
 	inherent_verbs = list(

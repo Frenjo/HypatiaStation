@@ -15,13 +15,13 @@
 	primitive = /mob/living/carbon/primitive/nymph
 	slowdown = 7
 
-	has_organ = list(
-		"nutrient vessel" = /obj/item/organ/internal/diona/nutrients,
-		"neural strata" = /obj/item/organ/internal/diona/strata,
-		"response node" = /obj/item/organ/internal/diona/node,
-		"gas bladder" = /obj/item/organ/internal/diona/bladder,
-		"polyp segment" = /obj/item/organ/internal/diona/polyp,
-		"anchoring ligament" = /obj/item/organ/internal/diona/ligament
+	organ_types = list(
+		/obj/item/organ/internal/diona/nutrients,
+		/obj/item/organ/internal/diona/strata,
+		/obj/item/organ/internal/diona/node,
+		/obj/item/organ/internal/diona/bladder,
+		/obj/item/organ/internal/diona/polyp,
+		/obj/item/organ/internal/diona/ligament
 	)
 	limb_types = list(
 		/obj/item/organ/external/chest/diona,

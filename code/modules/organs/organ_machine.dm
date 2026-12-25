@@ -243,13 +243,12 @@
 // Returns a line about each of the organs that our species should have, including any that are missing.
 /mob/living/carbon/human/proc/get_organ_scan()
 	. = list()
-	for(var/organ_tag in species.has_organ)
-		var/obj/item/organ/internal/organ = internal_organs_by_name[organ_tag]
+	for_no_type_check(var/obj/item/organ/internal/organ_type, species.organ_types)
+		var/obj/item/organ/internal/organ = internal_organs_by_name[initial(organ_type.organ_tag)]
 		if(isnotnull(organ))
 			. += "[SPAN_INFO(capitalize(organ.name))]: [organ.get_scan_status()]"
 			continue
-		var/obj/item/organ/internal/missing_type = species.has_organ[organ_tag]
-		. += "[SPAN_INFO(capitalize(initial(missing_type.name)))]: [SPAN_DANGER("Missing")]"
+		. += "[SPAN_INFO(capitalize(initial(organ_type.name)))]: [SPAN_DANGER("Missing")]"
 
 /*
  * Overheating

@@ -334,7 +334,7 @@
 						dat += "<tr>"
 						dat += "<td>[i.name]</td><td>N/A</td><td>[i.damage]</td><td>[infection]:[mech]</td><td></td>"
 						dat += "</tr>"
-					for(var/organ_tag in occupant.species.has_organ)
+					for(var/organ_tag in occupant.species.organ_types_by_tag)
 						if(isnull(occupant.internal_organs_by_name[organ_tag]))
 							dat += "<tr><td>[organ_tag]</td><td>-</td><td>-</td><td>Not Found</td><td></td></tr>"
 					dat += "</table>"

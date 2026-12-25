@@ -28,7 +28,7 @@
 	remains_type = /obj/effect/decal/cleanable/ash
 	death_message = "dissolves into ash..."
 
-	has_organ = list()
+	organ_types = list()
 
 	has_appendix = FALSE
 

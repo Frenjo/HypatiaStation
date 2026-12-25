@@ -7,7 +7,7 @@
 /obj/item/organ
 	germ_level = 0 // The germs inside of the organ, this is bad if it's greater than INFECTION_LEVEL_ONE.
 
-	var/organ_tag = null // Which organ this is, as used by organs_by_name, internal_organs_by_name and has_organ.
+	var/organ_tag = null // Which organ this is, as used by organs_by_name, internal_organs_by_name and organ_types_by_tag.
 	var/parent_organ = null // The tag of the limb that this is attached to or inside of, if there is one.
 	var/mob/living/carbon/human/owner = null // Whoever we're inside of, or null if we've been taken out.
 	var/nymph_chance = 0 // The percentage chance of us turning into a diona nymph when we're taken out of somebody.

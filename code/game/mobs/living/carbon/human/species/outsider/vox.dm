@@ -27,13 +27,13 @@
 	blood_color = "#2299FC"
 	flesh_color = "#808D11"
 
-	has_organ = list(
-		"heart" =	/obj/item/organ/internal/heart/vox,
-		"lungs" =	/obj/item/organ/internal/lungs/vox,
-		"liver" =	/obj/item/organ/internal/liver/vox,
-		"kidneys" =	/obj/item/organ/internal/kidney/vox,
-		"brain" =	/obj/item/organ/internal/brain,
-		"eyes" =	/obj/item/organ/internal/eyes
+	organ_types = list(
+		/obj/item/organ/internal/heart/vox,
+		/obj/item/organ/internal/lungs/vox,
+		/obj/item/organ/internal/liver/vox,
+		/obj/item/organ/internal/kidney/vox,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/eyes
 	)
 
 	has_appendix = FALSE

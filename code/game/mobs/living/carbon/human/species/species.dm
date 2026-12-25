@@ -89,14 +89,16 @@
 
 	// Species-specific abilities. Anything with the ventcrawling verb can fit into vents.
 	var/list/inherent_verbs
-	var/list/has_organ = list(
-		"heart" =	/obj/item/organ/internal/heart,
-		"lungs" =	/obj/item/organ/internal/lungs,
-		"liver" =	/obj/item/organ/internal/liver,
-		"kidneys" =	/obj/item/organ/internal/kidney,
-		"brain" =	/obj/item/organ/internal/brain,
-		"eyes" =	/obj/item/organ/internal/eyes,
-		"appendix" =	/obj/item/organ/internal/appendix
+
+	// The internal organs that it's born with.
+	var/list/organ_types = list(
+		/obj/item/organ/internal/heart,
+		/obj/item/organ/internal/lungs,
+		/obj/item/organ/internal/liver,
+		/obj/item/organ/internal/kidney,
+		/obj/item/organ/internal/brain,
+		/obj/item/organ/internal/eyes,
+		/obj/item/organ/internal/appendix
 	)
 	// The icon file for its internal organs, or null if they look like human ones.
 	// This only matters for the ordinary organs above, which need all of their icon states to be in it.
@@ -116,10 +118,11 @@
 		/obj/item/organ/external/l_foot,
 		/obj/item/organ/external/r_foot
 	)
-	// Each /decl/organ_function typepath that it needs, with the typepath of the organ in has_organ that does it. This is worked out by itself.
-	var/list/organ_functions = list()
+	// These two are worked out from organ_types by themselves.
+	var/list/organ_types_by_tag = list()	// The organ_tag of each organ that it needs, with its typepath.
+	var/list/organ_functions = list()		// Each /decl/organ_function typepath that it needs, with the typepath of the organ that does it.
 	// The names and typepaths of the brains that it can pick from in character setup, or null if there's no choice.
-	// The first one is added to has_organ as the default.
+	// The first one is added to organ_types as the default.
 	var/list/brain_choices = null
 
 	var/has_appendix = TRUE				// Whether it's born with an appendix.
@@ -161,12 +164,12 @@
 /decl/species/New()
 	. = ..()
 	if(!has_appendix)
-		has_organ -= "appendix"
+		organ_types -= /obj/item/organ/internal/appendix
 	if(length(brain_choices))
-		has_organ["brain"] = brain_choices[brain_choices[1]]
+		organ_types += brain_choices[brain_choices[1]]
 
-	for(var/organ_tag in has_organ)
-		var/obj/item/organ/internal/organ_type = has_organ[organ_tag]
+	for_no_type_check(var/obj/item/organ/internal/organ_type, organ_types)
+		organ_types_by_tag[initial(organ_type.organ_tag)] = organ_type
 		var/organ_function = initial(organ_type.organ_function)
 		if(isnotnull(organ_function))
 			organ_functions[organ_function] = organ_type
@@ -177,7 +180,7 @@
 
 // Returns TRUE if our brain is a synthetic one, which ordinary brains can't be swapped with.
 /decl/species/proc/has_digital_brain()
-	var/obj/item/organ/internal/brain/brain_type = has_organ["brain"]
+	var/obj/item/organ/internal/brain/brain_type = organ_types_by_tag["brain"]
 	return isnotnull(brain_type) && isnotnull(initial(brain_type.digital_type))
 
 // Handles creation of mob organs.
@@ -192,8 +195,7 @@
 
 	for(var/limb_type in limb_types)
 		new limb_type(H)
-	for(var/organ in has_organ)
-		var/organ_type = has_organ[organ]
+	for(var/organ_type in organ_types)
 		new organ_type(H)
 
 	for_no_type_check(var/obj/item/organ/external/old_limb, old_limbs)

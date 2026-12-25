@@ -1198,12 +1198,12 @@
 // Swaps the internal organs that our old species has for the ones that our new species should have, and keeps any that already fit.
 // If one takes the place of another, then it takes on its damage too.
 /mob/living/carbon/human/proc/swap_internal_organs(decl/species/old_species)
-	for(var/organ_name in (old_species.has_organ | species.has_organ))
+	for(var/organ_name in (old_species.organ_types_by_tag | species.organ_types_by_tag))
 		var/obj/item/organ/internal/old_organ = internal_organs_by_name[organ_name]
-		if(isnull(old_organ) && (organ_name in old_species.has_organ))
+		if(isnull(old_organ) && (organ_name in old_species.organ_types_by_tag))
 			continue // We'd already lost this one.
 
-		var/new_type = species.has_organ[organ_name]
+		var/new_type = species.organ_types_by_tag[organ_name]
 		if(old_organ?.type == new_type)
 			old_organ.match_species()
 			continue
@@ -1311,9 +1311,8 @@
 
 // Gives us back any internal organs that our species should have but we've lost, such as a removed brain.
 /mob/living/carbon/human/proc/restore_internal_organs()
-	for(var/organ_name in species.has_organ)
-		if(isnull(internal_organs_by_name[organ_name]))
-			var/organ_type = species.has_organ[organ_name]
+	for_no_type_check(var/obj/item/organ/internal/organ_type, species.organ_types)
+		if(isnull(internal_organs_by_name[initial(organ_type.organ_tag)]))
 			new organ_type(src)
 	if(brain_op_stage == 4)
 		brain_op_stage = 0
@@ -1321,7 +1320,7 @@
 /mob/living/carbon/human/take_brain(atom/new_loc)
 	var/obj/item/organ/internal/brain/brain = internal_organs_by_name["brain"]
 	if(isnull(brain))
-		return isnull(species.has_organ["brain"]) ? ..() : null
+		return isnull(species.organ_types_by_tag["brain"]) ? ..() : null
 	brain_op_stage = 4
 	brain.remove()
 	brain.forceMove(new_loc)
