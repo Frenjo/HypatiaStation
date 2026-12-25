@@ -1937,6 +1937,7 @@
 #include "code\modules\organs\organ_machine.dm"
 #include "code\modules\organs\organ_mechanical.dm"
 #include "code\modules\organs\organ_plasmalin.dm"
+#include "code\modules\organs\organ_soghun.dm"
 #include "code\modules\organs\organ_vox.dm"
 #include "code\modules\organs\pain.dm"
 #include "code\modules\organs\wound.dm"
