@@ -1,14 +1,8 @@
 /client
 	var/inquisitive_ghost = TRUE
 
-/mob/dead/ghost/verb/toggle_inquisition() // warning: unexpected inquisition
-	set category = PANEL_GHOST
-	set name = "Toggle Inquisitiveness"
-	set desc = "Sets whether your ghost examines everything on click by default"
-
-	if(isnull(client))
-		return
-
+// Sets whether we examine everything that we click on.
+/mob/dead/ghost/proc/toggle_inquisition() // warning: unexpected inquisition
 	client.inquisitive_ghost = !client.inquisitive_ghost
 	if(client.inquisitive_ghost)
 		to_chat(src, SPAN_INFO("You will now examine everything you click on."))

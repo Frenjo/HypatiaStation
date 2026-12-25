@@ -1,0 +1,11 @@
+<!--
+Title: Ghost Roles
+Used In File(s): \code\game\mobs\dead\ghost\join_menu.dm
+ -->
+{{for roles}}
+	<h3>{{:name}}</h3>
+	<div class="ghostRole">
+		<div>{{:desc}}<br><span class="{{:problem ? 'ghostProblem' : 'ghostReady'}}">{{:problem ? problem : 'Ready'}}</span></div>
+		{{:~link('Join', null, {'join' : type}, problem ? 'disabled' : null)}}
+	</div>
+{{/for}}

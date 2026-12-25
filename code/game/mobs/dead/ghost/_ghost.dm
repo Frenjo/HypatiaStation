@@ -21,12 +21,13 @@
 
 	var/atom/movable/following = null
 
+	COOLDOWN_DECLARE(teleport_cooldown)
+
 /mob/dead/ghost/New(mob/body)
 	. = ..()
 	sight |= SEE_TURFS | SEE_MOBS | SEE_OBJS | SEE_SELF
 	see_invisible = SEE_INVISIBLE_OBSERVER
 	see_in_dark = 100
-	verbs.Add(/mob/dead/ghost/proc/dead_tele)
 
 	var/turf/T
 	if(ismob(body))
@@ -78,6 +79,13 @@
 		if(isnotnull(target))
 			ManualFollow(target)
 
+	else if(topic.has("join"))
+		if(user != src)
+			return
+		var/decl/ghost_role/role = topic.get_decl("join", /decl/ghost_role)
+		if(isnotnull(role) && isnull(role.get_problem(src)))
+			role.join(src)
+
 /mob/dead/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/tome))
 		if(invisibility != 0)
@@ -108,6 +116,8 @@ Works together with spawning an observer, noted above.
 		return
 	if(isnull(client))
 		return
+
+	hud_used?.update_elements()
 
 	if(length(client.images))
 		for_no_type_check(var/image/hud, client.images)
@@ -153,8 +163,6 @@ Works together with spawning an observer, noted above.
 		ghost.can_reenter_corpse = can_reenter_corpse
 		ghost.timeofdeath = src.timeofdeath //BS12 EDIT
 		ghost.key = key
-		if(isnull(ghost.client.holder) && !CONFIG_GET(/decl/configuration_entry/antag_hud_allowed)) // For new ghosts we remove the verb from even showing up if it's not allowed.
-			ghost.verbs.Remove(/mob/dead/ghost/verb/toggle_antagHUD) // Poor guys, don't know what they are missing!
 		return ghost
 
 /mob/dead/ghost/Move(new_loc, direction)
@@ -196,31 +204,24 @@ Works together with spawning an observer, noted above.
 				if(timeleft)
 					stat(null, "ETA-[(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]")
 
+// Teleports us to a random part of an area that we choose.
 /mob/dead/ghost/proc/dead_tele()
-	set category = PANEL_GHOST
-	set name = "Teleport"
-	set desc = "Teleport to a location"
+	if(!COOLDOWN_FINISHED(src, teleport_cooldown))
+		return
+	COOLDOWN_START(src, teleport_cooldown, 3 SECONDS)
 
-	if(!isghost(usr))
-		to_chat(usr, "Not when you're not dead!")
+	var/area_name = input(src, "Area to jump to", "BOOYEA") as null | anything in GLOBL.ghostteleportlocs
+	var/area/area = GLOBL.ghostteleportlocs[area_name]
+	if(isnull(area))
 		return
 
-	usr.verbs.Remove(/mob/dead/ghost/proc/dead_tele)
-	spawn(30)
-		usr.verbs.Add(/mob/dead/ghost/proc/dead_tele)
-	var/A
-	A = input(src, "Area to jump to", "BOOYEA", A) as null|anything in GLOBL.ghostteleportlocs
-	var/area/thearea = GLOBL.ghostteleportlocs[A]
-	if(isnull(thearea))
+	var/list/turfs = get_area_turfs(area.type)
+	if(!length(turfs))
+		to_chat(src, "No area available.")
 		return
+	forceMove(pick(turfs))
 
-	var/list/turf/L = get_area_turfs(thearea.type)
-	if(!length(L))
-		to_chat(usr, "No area available.")
-
-	forceMove(pick(L))
-
-// This is the ghost's follow verb with an argument
+// Makes us follow something until we move away.
 /mob/dead/ghost/proc/ManualFollow(atom/movable/target)
 	if(isnotnull(target) && target != src)
 		if(isnotnull(following) && following == target)

@@ -1,5 +1,3 @@
-/datum/hud/ghost
-
 // For everything that's alive but doesn't have a HUD of its own, such as animals.
 /datum/hud/basic
 	layout = /decl/hud_data/basic

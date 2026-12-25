@@ -12,6 +12,8 @@
 #define CANPUSH		BITFLAG(3)
 #define LEAPING		BITFLAG(4)
 
+#define RESPAWN_WAIT	(30 MINUTES) // How long people have to be dead for before they can respawn.
+
 // Stun(), Weaken(), Paralyse(), Sleeping() and similar all use steps, as they used to be counted down each time that Life() was called.
 #define STATUS_STEP	(2 SECONDS)
 // Converts a number of steps to how long they last. The first one was usually counted down early, which is why it's a second shorter.

@@ -1,0 +1,7 @@
+/* The window for joining the round as a ghost (ghost_roles.tmpl). */
+
+.ghostRole { display: flex; align-items: center; border-top: 1px solid #40628a; padding: 6px 0 0 0; line-height: 18px; }
+.ghostRole > div { flex: 1; min-width: 0; }
+.ghostRole .link { float: none; flex: none; min-width: 60px; }
+.ghostReady { color: #6fae3a; }
+.ghostProblem { color: #e9c183; }

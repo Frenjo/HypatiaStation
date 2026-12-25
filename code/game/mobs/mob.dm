@@ -357,63 +357,40 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	return
 */
 
-/mob/verb/abandon_mob()
-	set category = PANEL_OOC
-	set name = "Respawn"
-
+// Returns why we can't respawn no matter how long we wait, or null if we can.
+/mob/proc/get_respawn_problem()
 	if(!CONFIG_GET(/decl/configuration_entry/respawn))
-		to_chat(usr, SPAN_INFO("Respawn is disabled."))
-		return
+		return "Respawn is disabled."
 	if(stat != DEAD || isnull(global.PCticker))
-		to_chat(usr, SPAN_INFO_B("You must be dead to use this!"))
+		return "You must be dead to use this!"
+	if(global.PCticker.mode?.name == "meteor" || global.PCticker.mode?.name == "epidemic")	//BS12 EDIT
+		return "Respawn is disabled for this roundtype."
+	return null
+
+// Returns how much longer we have to be dead for before we can respawn, or come back as something with a wait of its own.
+/mob/proc/get_respawn_wait(wait = RESPAWN_WAIT)
+	return max(0, wait - (world.time - timeofdeath))
+
+// Sends our player back to the lobby.
+/mob/proc/abandon_mob()
+	var/problem = get_respawn_problem()
+	if(isnotnull(problem))
+		to_chat(src, SPAN_INFO_B(problem))
 		return
-	if(global.PCticker.mode.name == "meteor" || global.PCticker.mode.name == "epidemic")	//BS12 EDIT
-		to_chat(usr, SPAN_INFO("Respawn is disabled for this roundtype."))
+
+	to_chat(src, "You have been dead for [get_duration_text(world.time - timeofdeath)].")
+	if(get_respawn_wait())
+		to_chat(src, "You must wait [RESPAWN_WAIT / (1 MINUTE)] minutes to respawn!")
 		return
-	else
-		var/deathtime = world.time - src.timeofdeath
-		if(isghost(src))
-			var/mob/dead/ghost/G = src
-			if(G.has_enabled_antagHUD == 1 && CONFIG_GET(/decl/configuration_entry/antag_hud_restricted))
-				to_chat(usr, SPAN_INFO_B("Upon using the antagHUD you forfeighted the ability to join the round."))
-				return
-		var/deathtimeminutes = round(deathtime / 600)
-		var/pluralcheck = "minute"
-		if(deathtimeminutes == 0)
-			pluralcheck = ""
-		else if(deathtimeminutes == 1)
-			pluralcheck = " [deathtimeminutes] minute and"
-		else if(deathtimeminutes > 1)
-			pluralcheck = " [deathtimeminutes] minutes and"
-		var/deathtimeseconds = round((deathtime - deathtimeminutes * 600) / 10, 1)
-		to_chat(usr, "You have been dead for[pluralcheck] [deathtimeseconds] seconds.")
+	to_chat(src, "You can respawn now, enjoy your new life!")
 
-		if(deathtime < 18000)
-			to_chat(usr, "You must wait 30 minutes to respawn!")
-			return
-		else
-			to_chat(usr, "You can respawn now, enjoy your new life!")
+	log_game("[name]/[key] used abandon mob.")
 
-	log_game("[usr.name]/[usr.key] used abandon mob.")
+	to_chat(src, SPAN_INFO_B("Make sure to play a different character, and please roleplay correctly!"))
 
-	to_chat(usr, SPAN_INFO_B("Make sure to play a different character, and please roleplay correctly!"))
-
-	if(isnull(client))
-		log_game("[usr.key] AM failed due to disconnect.")
-		return
 	client.screen.Cut()
-	if(isnull(client))
-		log_game("[usr.key] AM failed due to disconnect.")
-		return
-
-	var/mob/dead/new_player/M = new /mob/dead/new_player()
-	if(isnull(client))
-		log_game("[usr.key] AM failed due to disconnect.")
-		qdel(M)
-		return
-
-	M.key = key
-//	M.Login()	//wat
+	var/mob/dead/new_player/new_player = new /mob/dead/new_player()
+	new_player.key = key
 
 /client/verb/changes()
 	set category = null

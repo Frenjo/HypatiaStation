@@ -16,6 +16,13 @@
 		var/mob/dead/ghost/ghost = ghostize(0)	//0 parameter is so we can never re-enter our body, "Charlie, you can never come baaaack~" :3
 		ghost.timeofdeath = world.time	// Because the living mob won't have a time of death and we want the respawn timer to work properly.
 
+// Ghosts have a button for this instead.
+/mob/living/verb/respawn()
+	set category = PANEL_OOC
+	set name = "Respawn"
+
+	abandon_mob()
+
 /mob/living/verb/cancel_camera()
 	set category = PANEL_OOC
 	set name = "Cancel Camera View"

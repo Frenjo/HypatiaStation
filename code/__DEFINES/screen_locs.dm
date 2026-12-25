@@ -59,6 +59,26 @@
 #define UI_AI_LANGUAGES "WEST+13:30, SOUTH+1:22"
 #define UI_AI_NOTES "WEST+13:30, SOUTH+1:6"
 
+/*
+ * Ghosts
+ *
+ * These are in a row along the bottom of the screen, followed by two rows of smaller ones.
+ */
+#define UI_GHOST_RESPAWN "CENTER-4:6, SOUTH:6"
+#define UI_GHOST_JOIN "CENTER-3:6, SOUTH:6"
+#define UI_GHOST_JUMP "CENTER-2:6, SOUTH:6"
+#define UI_GHOST_FOLLOW "CENTER-1:6, SOUTH:6"
+#define UI_GHOST_CORPSE "CENTER:6, SOUTH:6"
+#define UI_GHOST_TELEPORT "CENTER+1:6, SOUTH:6"
+#define UI_GHOST_MANIFEST "CENTER+2:6, SOUTH:6"
+
+#define UI_GHOST_MEDICAL_HUD "CENTER+2:27, SOUTH:22"
+#define UI_GHOST_ANTAG_HUD "CENTER+2:42, SOUTH:22"
+#define UI_GHOST_DARKNESS "CENTER+2:57, SOUTH:22"
+#define UI_GHOST_EXAMINE "CENTER+2:27, SOUTH:6"
+#define UI_GHOST_ANALYSE_AIR "CENTER+2:42, SOUTH:6"
+#define UI_GHOST_BLOOD "CENTER+2:57, SOUTH:6"
+
 // Lower Left (Persistent Menu)
 #define UI_INVENTORY_TOGGLE "WEST:6, SOUTH:5"
 

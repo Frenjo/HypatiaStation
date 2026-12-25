@@ -123,8 +123,6 @@
 				client.prefs.real_name = random_name(client.prefs.gender)
 			observer.real_name = client.prefs.real_name
 			observer.name = observer.real_name
-			if(isnull(client.holder) && !CONFIG_GET(/decl/configuration_entry/antag_hud_allowed))			// For new ghosts we remove the verb from even showing up if it's not allowed.
-				observer.verbs.Remove(/mob/dead/ghost/verb/toggle_antagHUD)	// Poor guys, don't know what they are missing!
 			observer.key = key
 			qdel(src)
 

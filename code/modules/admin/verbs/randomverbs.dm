@@ -256,7 +256,7 @@ Ccomp's first proc.
 	if(G.has_enabled_antagHUD && CONFIG_GET(/decl/configuration_entry/antag_hud_restricted))
 		var/response = alert(src, "Are you sure you wish to allow this individual to play?","Ghost has used AntagHUD","Yes","No")
 		if(response == "No") return
-	G.timeofdeath=-19999						/* time of death is checked in /mob/verb/abandon_mob() which is the Respawn verb.
+	G.timeofdeath=-19999						/* time of death is checked in /mob/proc/abandon_mob() which is for respawning.
 									   timeofdeath is used for bodies on autopsy but since we're messing with a ghost I'm pretty sure
 									   there won't be an autopsy.
 									*/
@@ -278,8 +278,6 @@ Ccomp's first proc.
 	var/action=""
 	if(CONFIG_GET(/decl/configuration_entry/antag_hud_allowed))
 		for(var/mob/dead/ghost/g in get_ghosts())
-			if(!g.client.holder)						//Remove the verb from non-admin ghosts
-				g.verbs -= /mob/dead/ghost/verb/toggle_antagHUD
 			if(g.antagHUD)
 				g.antagHUD = 0						// Disable it on those that have it enabled
 				g.has_enabled_antagHUD = 2			// We'll allow them to respawn
@@ -289,8 +287,6 @@ Ccomp's first proc.
 		action = "disabled"
 	else
 		for(var/mob/dead/ghost/g in get_ghosts())
-			if(!g.client.holder)						// Add the verb back for all non-admin ghosts
-				g.verbs += /mob/dead/ghost/verb/toggle_antagHUD
 			to_chat(g, SPAN_INFO_B("The Administrator has enabled AntagHUD.")) // Notify all observers they can now use AntagHUD
 		CONFIG_SET(/decl/configuration_entry/antag_hud_allowed, TRUE)
 		action = "enabled"

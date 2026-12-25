@@ -55,7 +55,7 @@
 		return
 	if(count_drones() >= CONFIG_GET(/decl/configuration_entry/max_maint_drones))
 		return
-	. += "<B>A drone is prepared. Select 'Join As Drone' from the Ghost tab to spawn as a maintenance drone.</B>"
+	. += "<B>A drone is prepared. Press the 'Join As...' button to spawn as a maintenance drone.</B>"
 
 /obj/machinery/drone_fabricator/proc/count_drones()
 	var/drones = 0
@@ -64,11 +64,15 @@
 			drones++
 	return drones
 
+// Returns TRUE if there's a drone prepared which somebody could join as.
+/obj/machinery/drone_fabricator/proc/has_drone_ready()
+	return !(stat & NOPOWER) && produce_drones && drone_ready
+
 /obj/machinery/drone_fabricator/proc/create_drone(client/player)
-	if((stat & NOPOWER) || !drone_ready)
+	if(!has_drone_ready())
 		return
 
-	if(!produce_drones || !CONFIG_GET(/decl/configuration_entry/allow_drone_spawn) || count_drones() >= CONFIG_GET(/decl/configuration_entry/max_maint_drones))
+	if(!CONFIG_GET(/decl/configuration_entry/allow_drone_spawn) || count_drones() >= CONFIG_GET(/decl/configuration_entry/max_maint_drones))
 		return
 
 	if(isnull(player) || !isghost(player.mob))
@@ -83,45 +87,3 @@
 	drone_ready = FALSE
 	COOLDOWN_START(src, build_time, CONFIG_GET(/decl/configuration_entry/drone_build_time))
 	update_icon()
-
-/mob/dead/ghost/verb/join_as_drone()
-	set category = PANEL_GHOST
-	set name = "Join As Drone"
-	set desc = "If there is a powered, enabled fabricator in the game world with a prepared chassis, join as a maintenance drone."
-
-	if(!CONFIG_GET(/decl/configuration_entry/allow_drone_spawn))
-		to_chat(src, SPAN_WARNING("That verb is not currently permitted."))
-		return
-	if(!stat)
-		return
-	if(has_enabled_antagHUD == 1 && CONFIG_GET(/decl/configuration_entry/antag_hud_restricted))
-		to_chat(src, SPAN_INFO_B("Upon using the antagHUD you forfeited the ability to join the round."))
-		return
-
-	var/time_since_death = world.time - timeofdeath
-	var/minutes_since_death = round(time_since_death / (1 MINUTE))
-	var/plural_check = "minute"
-	if(minutes_since_death == 0)
-		plural_check = ""
-	else if(minutes_since_death == 1)
-		plural_check = " [minutes_since_death] minute and"
-	else if(minutes_since_death > 1)
-		plural_check = " [minutes_since_death] minutes and"
-	var/deathtimeseconds = round((time_since_death - minutes_since_death * (1 MINUTE)) / 10, 1)
-
-	if(time_since_death < (10 MINUTES))
-		to_chat(usr, SPAN_WARNING("You have been dead for[plural_check] [deathtimeseconds] seconds."))
-		to_chat(usr, SPAN_WARNING("You must wait 10 minutes to respawn as a drone!"))
-		return
-
-	FOR_MACHINES_TYPED(drone_fab, /obj/machinery/drone_fabricator)
-		if((drone_fab.stat & NOPOWER) || !drone_fab.produce_drones || !drone_fab.drone_ready)
-			continue
-		if(drone_fab.count_drones() >= CONFIG_GET(/decl/configuration_entry/max_maint_drones))
-			to_chat(src, SPAN_WARNING("There are too many active drones in the world for you to spawn."))
-			return
-
-		drone_fab.create_drone(client)
-		return
-
-	to_chat(src, SPAN_WARNING("There are no available drone spawn points, sorry."))

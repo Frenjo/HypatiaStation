@@ -181,7 +181,7 @@
 
 /obj/item/mmi/digital/proc/request_player()
 	for(var/mob/dead/ghost/O in GLOBL.player_list)
-		if(O.has_enabled_antagHUD && CONFIG_GET(/decl/configuration_entry/antag_hud_restricted))
+		if(O.has_forfeited_round())
 			continue
 		if(jobban_isbanned(O, "pAI"))
 			continue
