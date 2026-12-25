@@ -960,7 +960,7 @@
 */
 
 	// nutrition decrease
-	if(nutrition > 0 && stat != DEAD)
+	if(nutrition > 0 && stat != DEAD && !feeds_on_plasma())
 		nutrition = max(0, nutrition - species.hunger_factor)
 
 	if(nutrition > 450)

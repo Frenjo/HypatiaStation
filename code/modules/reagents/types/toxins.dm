@@ -62,10 +62,10 @@
 	var/toxpwr = 3
 
 /datum/reagent/plasma/on_mob_life(mob/living/carbon/C, alien)
-	if(alien && alien == IS_PLASMALIN)
+	if(C.can_process_plasma())
 		C.adjustBruteLoss(-5)
 		C.adjustFireLoss(-5)
-	if(!alien || alien != IS_PLASMALIN)
+	else if(alien != IS_PLASMALIN)
 		C.adjustToxLoss(toxpwr * REM)
 
 	holder.remove_reagent(/datum/reagent/inaprovaline, 2 * REM)

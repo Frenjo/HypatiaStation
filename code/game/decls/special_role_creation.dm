@@ -48,7 +48,7 @@
 		return FALSE
 	if(applicant.stat || isnull(applicant.mind))
 		return FALSE
-	if(applicant.mind.has_special_role(type) || has_restricted_job(applicant.mind))
+	if(applicant.mind.has_special_role(type) || has_restricted_job(applicant.mind) || has_restricted_species(applicant.mind))
 		return FALSE
 	return !is_banned(applicant)
 

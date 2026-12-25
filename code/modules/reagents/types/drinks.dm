@@ -194,7 +194,9 @@
 	glass_icon_state = "glass_white"
 
 /datum/reagent/drink/milk/on_mob_life(mob/living/carbon/C)
-	if(C.getBruteLoss() && prob(20))
+	if(type == /datum/reagent/drink/milk && C.can_process_plasma()) // Only real milk is any good for their bones.
+		C.heal_organ_damage(2.5, 0)
+	else if(C.getBruteLoss() && prob(20))
 		C.heal_organ_damage(1, 0)
 	holder.remove_reagent(/datum/reagent/capsaicin, 10 * REAGENTS_METABOLISM)
 	. = ..()
