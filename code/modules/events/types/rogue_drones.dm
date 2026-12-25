@@ -44,14 +44,19 @@
 /datum/round_event/rogue_drone/end()
 	var/num_recovered = 0
 	for_no_type_check(var/mob/living/simple/hostile/retaliate/malf_drone/D, drones_list)
+		if(GC_DESTROYED(D)) // Somebody destroyed it.
+			continue
 		make_sparks(3, FALSE, D.loc)
 		D.z = GLOBL.current_map.admin_levels[1]
 
 		qdel(D)
 		num_recovered++
 
-	if(num_recovered > length(drones_list) * 0.75)
+	var/num_sent = length(drones_list)
+	if(!num_sent || num_recovered > num_sent * 0.75) // None were lost if it was a false alarm.
 		priority_announce("Icarus drone control reports the malfunctioning wing has been recovered safely.", "Rogue Drone Alert")
+	else if(!num_recovered)
+		priority_announce("Icarus drone control registers disappointment at the loss of the drones.", "Rogue Drone Alert")
 	else
 		priority_announce(
 			"Icarus drone control registers disappointment at the loss of the drones, but the survivors have been recovered.",

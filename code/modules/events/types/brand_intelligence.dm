@@ -31,7 +31,7 @@
 	originMachine.shoot_inventory = TRUE
 
 /datum/round_event/brand_intelligence/tick()
-	if(!length(vendingMachines) || isnull(originMachine) || originMachine.shut_up)	//if every machine is infected, or if the original vending machine is missing or has it's voice switch flipped
+	if(!length(vendingMachines) || GC_DESTROYED(originMachine) || originMachine.shut_up)	//if every machine is infected, or if the original vending machine is missing or has it's voice switch flipped
 		end()
 		kill()
 		return
@@ -40,6 +40,8 @@
 		if(prob(15))
 			var/obj/machinery/vending/infectedMachine = pick(vendingMachines)
 			vendingMachines.Remove(infectedMachine)
+			if(GC_DESTROYED(infectedMachine)) // Somebody destroyed it.
+				return
 			infectedVendingMachines.Add(infectedMachine)
 			infectedMachine.shut_up = FALSE
 			infectedMachine.shoot_inventory = TRUE
@@ -55,5 +57,7 @@
 
 /datum/round_event/brand_intelligence/end()
 	for_no_type_check(var/obj/machinery/vending/infectedMachine, infectedVendingMachines)
+		if(GC_DESTROYED(infectedMachine))
+			continue
 		infectedMachine.shut_up = TRUE
 		infectedMachine.shoot_inventory = FALSE

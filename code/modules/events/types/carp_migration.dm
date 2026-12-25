@@ -24,6 +24,8 @@
 
 /datum/round_event/carp_migration/end()
 	for_no_type_check(var/mob/living/simple/hostile/carp/C, spawned_carp)
+		if(GC_DESTROYED(C)) // Somebody destroyed it.
+			continue
 		if(!C.stat)
 			var/turf/T = GET_TURF(C)
 			if(isspace(T))

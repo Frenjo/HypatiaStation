@@ -31,6 +31,8 @@
 /datum/round_event/wormholes/tick()
 	if(IsMultiple(active_for, shift_frequency))
 		for_no_type_check(var/obj/effect/portal/wormhole/hole, wormholes)
+			if(GC_DESTROYED(hole)) // It closed by itself.
+				continue
 			var/turf/open/floor/T = pick(pickable_turfs)
 			hole.forceMove(T)
 
