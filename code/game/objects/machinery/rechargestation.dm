@@ -44,13 +44,7 @@
 	move_inside(AM)
 
 /obj/machinery/recharge_station/proc/build_icon()
-	if(stat & (BROKEN | NOPOWER))
-		if(isnotnull(occupant))
-			icon_state = "borgcharger1"
-		else
-			icon_state = "borgcharger0"
-	else
-		icon_state = "borgcharger0"
+	icon_state = isnull(occupant) ? "borgcharger0" : "borgcharger1"
 
 /obj/machinery/recharge_station/proc/process_occupant()
 	if(isnull(occupant))

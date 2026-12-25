@@ -1,4 +1,4 @@
-// Lets a machine siphon off some of our charge into its battery.
+// Lets a Machine siphon off some of our charge into its battery.
 /obj/machinery/power/apc/proc/charge_battery(mob/living/carbon/human/user)
 	if(isnull(cell) || cell.charge <= 0)
 		to_chat(user, "There is no charge to draw from that APC.")

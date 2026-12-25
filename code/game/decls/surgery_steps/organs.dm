@@ -9,7 +9,7 @@
 	blood_level = 1
 
 	var/uses_cut_away = FALSE // Whether this is for organs which have already been cut away, or ones which haven't.
-	var/for_machines = FALSE // Whether this is for machines, or for everybody else. See machine.dm for the first kind.
+	var/for_machines = FALSE // Whether this is for Machines, or for everybody else. See machine.dm for the first kind.
 
 /decl/surgery_step/organ/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	return can_reach(target, target_zone) && target.runs_on_battery() == for_machines && length(get_organs(target, target_zone))

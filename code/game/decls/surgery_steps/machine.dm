@@ -1,4 +1,4 @@
-// Procedures in this file: Opening and closing a machine's chest or the cover over its optical sensors, and working on the organs inside.
+// Procedures in this file: Opening and closing a Machine's chest or the cover over its optical sensors, and working on the organs inside.
 // Damaged organs in the chest are mended in the same way as any other mechanical ones, see ribcage.dm.
 //////////////////////////////////////////////////////////////////
 //					MAINTENANCE HATCHES							//

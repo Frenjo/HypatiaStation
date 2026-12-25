@@ -36,11 +36,11 @@
 		owner.adjustToxLoss(2)
 		owner.suffer_unfiltered_reagents(10)
 
-// Powers a machine, which can't do anything at all without it. See organ_machine.dm for how this works.
+// Powers a Machine, which can't do anything at all without it. See organ_machine.dm for how this works.
 /decl/organ_function/power/handle_missing(mob/living/carbon/human/owner)
 	owner.shut_down()
 
-// Stops a machine from overheating, see get_heat_gain() for what happens without it.
+// Stops a Machine from overheating, see get_heat_gain() for what happens without it.
 /decl/organ_function/cooling/handle_missing(mob/living/carbon/human/owner)
 	owner.warn_overheating()
 

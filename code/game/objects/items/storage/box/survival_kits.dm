@@ -54,15 +54,16 @@
 		/obj/item/flashlight/flare
 	)
 
-// Machine survival kit containing (temporarily) a flashlight.
-// TODO: When Machines are converted to run off cells and need recharging, add a power cell, crowbar and screwdriver.
-// I honestly can't think what to put in these.
+// Machine survival kit with a flashlight, a spare power cell and the tools for opening them up.
 /obj/item/box/survival/machine
-	name = "machine survival kit"
-	desc = "A machine-issue survival kit for use in emergencies."
+	name = "Machine survival kit"
+	desc = "A Machine-issue survival kit for use in emergencies."
 
 	starts_with = list(
-		/obj/item/flashlight
+		/obj/item/flashlight,
+		/obj/item/cell/machine,
+		/obj/item/crowbar,
+		/obj/item/screwdriver
 	)
 
 // Bartender
