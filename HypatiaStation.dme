@@ -682,6 +682,7 @@
 #include "code\game\mobs\living\bots\medbot.dm"
 #include "code\game\mobs\living\bots\mulebot.dm"
 #include "code\game\mobs\living\bots\secbot.dm"
+#include "code\game\mobs\living\bots\securitybot.dm"
 #include "code\game\mobs\living\brain\brain.dm"
 #include "code\game\mobs\living\brain\death.dm"
 #include "code\game\mobs\living\brain\emote.dm"

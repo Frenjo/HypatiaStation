@@ -12252,7 +12252,7 @@
 /turf/closed/wall/reinforced,
 /area/station/engineering/storage)
 "eqv" = (
-/mob/living/bot/secbot/armsky,
+/mob/living/bot/security/secbot/armsky,
 /obj/machinery/atmospherics/mains_pipe/cap/hidden,
 /turf/open/floor/tiled/dark,
 /area/station/security/armoury)
@@ -23577,7 +23577,7 @@
 /turf/open/floor/wood,
 /area/station/crew/bar)
 "ilD" = (
-/mob/living/bot/secbot/pingsky,
+/mob/living/bot/security/secbot/pingsky,
 /obj/machinery/atmospherics/mains_pipe/manifold4w/hidden,
 /obj/structure/cable/orange{
 	icon_state = "1-4"
@@ -33755,7 +33755,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/hallway/primary/port)
 "lQe" = (
-/mob/living/bot/secbot/beepsky{
+/mob/living/bot/security/secbot/beepsky{
 	name = "Officer Beepsky"
 	},
 /obj/machinery/hologram/holopad,
