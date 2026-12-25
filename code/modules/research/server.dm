@@ -150,13 +150,9 @@
 	var/datum/gas_mixture/environment = T.return_air()
 	if(environment.temperature >= operating_temperature)
 		return
-	var/datum/gas_mixture/removed = environment.remove(0.25 * environment.total_moles)
-	if(isnull(removed))
-		return
 
 	// This can't produce more heat than the power that it draws.
-	removed.add_thermal_energy(min(removed.get_thermal_energy_change(operating_temperature), power_usage[USE_POWER_IDLE]))
-	environment.merge(removed)
+	environment.add_thermal_energy(min(environment.get_thermal_energy_change(operating_temperature), power_usage[USE_POWER_IDLE]))
 
 /obj/machinery/r_n_d/server/on_panel_toggled(mob/user)
 	icon_state = panel_open ? "server_o" : "server"

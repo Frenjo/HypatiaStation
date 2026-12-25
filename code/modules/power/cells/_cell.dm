@@ -18,15 +18,18 @@
 	throw_speed = 3
 	throw_range = 5
 
-	var/charge = 0	// note %age conveted to actual charge in New
+	var/charge = 0
 	var/maxcharge = 1000
 
 	var/rigged = 0		// true if rigged to explode
 	var/minor_fault = 0 //If not 100% reliable, it will build up faults.
 
+/obj/item/cell/New()
+	. = ..()
+	charge = maxcharge // This can't wait for initialise(), as it'd undo any charge that's set by whatever makes us.
+
 /obj/item/cell/initialise()
 	. = ..()
-	charge = maxcharge
 	updateicon()
 
 /obj/item/cell/suicide_act(mob/user)

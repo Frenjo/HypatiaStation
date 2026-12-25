@@ -150,7 +150,7 @@
 							if(!(Victim.LAssailant in Friends))
 								Friends.Add(Victim.LAssailant) // no idea why i was using the |= operator
 
-			if(M.client && ishuman(src))
+			if(M.client && M.is_person())
 				if(prob(85))
 					rabid = 1 // UUUNNBGHHHH GONNA EAT JUUUUUU
 

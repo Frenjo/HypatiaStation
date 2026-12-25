@@ -161,49 +161,31 @@
 			var/obj/item/soulstone/C = src
 			var/mob/living/simple/shade/A = locate() in C
 			if(A)
-				var/construct_class = alert(U, "Please choose which type of construct you wish to create.", , "Juggernaut", "Wraith", "Artificer")
-				switch(construct_class)
+				var/construct_type
+				var/introduction
+				switch(alert(U, "Please choose which type of construct you wish to create.", , "Juggernaut", "Wraith", "Artificer"))
 					if("Juggernaut")
-						var/mob/living/simple/construct/armoured/Z = new /mob/living/simple/construct/armoured(GET_TURF(T))
-						Z.key = A.key
-						if(iscultist(U))
-							var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-							cultist_role.convert(Z.mind)
-						qdel(T)
-						to_chat(Z, "<B>You are playing a Juggernaut. Though slow, you can withstand extreme punishment, and rip apart enemies and walls alike.</B>")
-						to_chat(Z, "<B>You are still bound to serve your creator, follow their orders and help them complete their goals at all costs.</B>")
-						Z.spell_list += new /obj/effect/proc_holder/spell/aoe_turf/conjure/lesserforcewall(Z)
-						Z.cancel_camera()
-						qdel(C)
-
+						construct_type = /mob/living/simple/construct/armoured
+						introduction = "You are playing a Juggernaut. Though slow, you can withstand extreme punishment, and rip apart enemies and walls alike."
 					if("Wraith")
-						var/mob/living/simple/construct/wraith/Z = new /mob/living/simple/construct/wraith(GET_TURF(T))
-						Z.key = A.key
-						if(iscultist(U))
-							var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-							cultist_role.convert(Z.mind)
-						qdel(T)
-						to_chat(Z, "<B>You are playing a Wraith. Though relatively fragile, you are fast, deadly, and even able to phase through walls.</B>")
-						to_chat(Z, "<B>You are still bound to serve your creator, follow their orders and help them complete their goals at all costs.</B>")
-						Z.spell_list += new /obj/effect/proc_holder/spell/targeted/ethereal_jaunt/shift(Z)
-						Z.cancel_camera()
-						qdel(C)
-
+						construct_type = /mob/living/simple/construct/wraith
+						introduction = "You are playing a Wraith. Though relatively fragile, you are fast, deadly, and even able to phase through walls."
 					if("Artificer")
-						var/mob/living/simple/construct/builder/Z = new /mob/living/simple/construct/builder(GET_TURF(T))
-						Z.key = A.key
-						if(iscultist(U))
-							var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-							cultist_role.convert(Z.mind)
-						qdel(T)
-						to_chat(Z, "<B>You are playing an Artificer. You are incredibly weak and fragile, but you are able to construct fortifications, repair allied constructs (by clicking on them), and even create new constructs.</B>")
-						to_chat(Z, "<B>You are still bound to serve your creator, follow their orders and help them complete their goals at all costs.</B>")
-						Z.spell_list += new /obj/effect/proc_holder/spell/aoe_turf/conjure/construct/lesser(Z)
-						Z.spell_list += new /obj/effect/proc_holder/spell/aoe_turf/conjure/wall(Z)
-						Z.spell_list += new /obj/effect/proc_holder/spell/aoe_turf/conjure/floor(Z)
-						Z.spell_list += new /obj/effect/proc_holder/spell/aoe_turf/conjure/soulstone(Z)
-						Z.cancel_camera()
-						qdel(C)
+						construct_type = /mob/living/simple/construct/builder
+						introduction = "You are playing an Artificer. You are incredibly weak and fragile, but you are able to construct fortifications, repair allied constructs (by clicking on them), and even create new constructs."
+				if(isnull(construct_type))
+					return
+
+				var/mob/living/simple/construct/Z = new construct_type(GET_TURF(T))
+				Z.key = A.key
+				if(iscultist(U))
+					var/decl/special_role/cultist/cultist_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+					cultist_role.convert(Z.mind)
+				qdel(T)
+				to_chat(Z, "<B>[introduction]</B>")
+				to_chat(Z, "<B>You are still bound to serve your creator, follow their orders and help them complete their goals at all costs.</B>")
+				Z.cancel_camera()
+				qdel(C)
 			else
 				to_chat(U, "\red <b>Creation failed!</b>: \black The soul stone is empty! Go kill someone!")
 	return

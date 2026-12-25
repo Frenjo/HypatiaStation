@@ -35,7 +35,6 @@
 
 /obj/item/organ/internal/battery/New(atom/new_loc)
 	cell = new cell(src)
-	cell.charge = cell.maxcharge // New cells take a moment to do this for themselves.
 	. = ..()
 
 /obj/item/organ/internal/battery/Exited(atom/movable/mover)

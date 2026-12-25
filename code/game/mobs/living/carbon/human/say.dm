@@ -238,5 +238,4 @@
 	return returns
 
 /mob/living/carbon/human/binarycheck()
-	var/obj/item/radio/headset/dongle = istype(l_ear, /obj/item/radio/headset) ? l_ear : r_ear
-	return istype(dongle) && dongle.translate_binary
+	return astype(l_ear, /obj/item/radio/headset)?.translate_binary || astype(r_ear, /obj/item/radio/headset)?.translate_binary

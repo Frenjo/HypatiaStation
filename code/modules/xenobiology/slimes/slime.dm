@@ -128,31 +128,19 @@
 	..()
 
 /mob/living/simple/slime/ex_act(severity)
-	if(stat == DEAD && client)
+	if(stat == DEAD)
+		if(!client)
+			qdel(src)
 		return
 
-	else if(stat == DEAD && !client)
-		qdel(src)
-		return
-
-	var/b_loss = null
-	var/f_loss = null
-	switch (severity)
+	switch(severity)
 		if(EX_ACT_DEVASTATING)
-			b_loss += 500
-			return
-
+			adjustBruteLoss(500)
 		if(EX_ACT_HEAVY)
-
-			b_loss += 60
-			f_loss += 60
-
-
+			adjustBruteLoss(60)
+			adjustFireLoss(60) // This only ever heals us.
 		if(EX_ACT_LIGHT)
-			b_loss += 30
-
-	adjustBruteLoss(b_loss)
-	adjustFireLoss(f_loss)
+			adjustBruteLoss(30)
 
 	updatehealth()
 

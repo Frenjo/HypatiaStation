@@ -15,21 +15,16 @@
 	var/id = null
 	var/on_icon = "sign_on"
 
+// This still counts without power, so that we don't end up the opposite way around to our switch.
 /obj/machinery/holosign/proc/toggle()
-	if(stat & (BROKEN | NOPOWER))
-		return
 	lit = !lit
 	update_icon()
 
 /obj/machinery/holosign/update_icon()
-	if(!lit)
-		icon_state = "sign_off"
-	else
-		icon_state = on_icon
+	icon_state = (lit && !(stat & (BROKEN | NOPOWER))) ? on_icon : "sign_off"
 
 /obj/machinery/holosign/power_change()
-	if(stat & NOPOWER)
-		lit = 0
+	. = ..()
 	update_icon()
 
 

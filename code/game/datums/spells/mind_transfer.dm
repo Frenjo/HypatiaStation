@@ -60,23 +60,22 @@ Also, you never added distance checking after target is selected. I've went ahea
 
 	//SPELL LOSS BEGIN
 	//NOTE: The caster must ALWAYS keep mind transfer, even when other spells are lost.
+	var/spell_loss_chance = base_spell_loss_chance
 	var/obj/effect/proc_holder/spell/targeted/mind_transfer/m_transfer = locate() in user.spell_list//Find mind transfer directly.
 	var/list/checked_spells = user.spell_list
 	checked_spells -= m_transfer //Remove Mind Transfer from the list.
 
-	if(length(caster.spell_list))//If they have any spells left over after mind transfer is taken out. If they don't, we don't need this.
-		for(var/i = spell_loss_amount, (i > 0 && length(checked_spells)), i--)//While spell loss amount is greater than zero and checked_spells has spells in it, run this proc.
-			for(var/j = length(checked_spells), (j > 0 && length(checked_spells)), j--)//While the spell list to check is greater than zero and has spells in it, run this proc.
-				if(prob(base_spell_loss_chance))
-					checked_spells -= pick(checked_spells)//Pick a random spell to remove.
-					spawn(msg_wait)
-						to_chat(victim, "The mind transfer has robbed you of a spell.")
-					break//Spell lost. Break loop, going back to the previous for() statement.
-				else//Or keep checking, adding spell chance modifier to increase chance of losing a spell.
-					base_spell_loss_chance += spell_loss_chance_modifier
+	for(var/i = spell_loss_amount, (i > 0 && length(checked_spells)), i--)//While spell loss amount is greater than zero and checked_spells has spells in it, run this proc.
+		for(var/j = length(checked_spells), j > 0, j--)//Check once for every spell in it.
+			if(prob(spell_loss_chance))
+				checked_spells -= pick(checked_spells)//Pick a random spell to remove.
+				spawn(msg_wait)
+					to_chat(victim, "The mind transfer has robbed you of a spell.")
+				break//Spell lost. Break loop, going back to the previous for() statement.
+			else//Or keep checking, adding spell chance modifier to increase chance of losing a spell.
+				spell_loss_chance += spell_loss_chance_modifier
 
 	checked_spells += m_transfer//Add back Mind Transfer.
-	user.spell_list = checked_spells//Set user spell list to whatever the new list is.
 	//SPELL LOSS END
 
 	//MIND TRANSFER BEGIN

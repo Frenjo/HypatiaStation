@@ -420,14 +420,14 @@
 /*
  * add_thermal_energy()
  *
- * Adds or removes thermal energy.
+ * Adds or removes thermal energy, which is shared between every tile of a zone.
  * Returns the actual thermal energy change, as in the case of removing energy we can't go below TCMB.
  */
 /datum/gas_mixture/proc/add_thermal_energy(thermal_energy)
 	if(total_moles == 0)
 		return 0
 
-	var/heat_capacity = heat_capacity()
+	var/heat_capacity = heat_capacity() * group_multiplier
 	if(thermal_energy < 0)
 		if(temperature < TCMB)
 			return 0
@@ -440,10 +440,10 @@
 /*
  * get_thermal_energy_change()
  *
- * Purpose: Determining how much thermal energy is required.
+ * Purpose: Determining how much thermal energy is required, for every tile of a zone.
  * Called by: Anyone. Machines that want to adjust the temperature of a gas mix.
  * Inputs: The target temperature.
  * Outputs: The amount of energy required to get to the new temperature in J. A negative value means that energy needs to be removed.
  */
 /datum/gas_mixture/proc/get_thermal_energy_change(new_temperature)
-	return heat_capacity() * (new_temperature - temperature)
+	return heat_capacity() * group_multiplier * (new_temperature - temperature)

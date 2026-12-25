@@ -110,8 +110,8 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 	return TRUE
 
 /obj/machinery/hologram/holopad/proc/clear_holo()
-	qdel(hologram)	//Get rid of hologram.
-	if(master.current == src)
+	QDEL_NULL(hologram)	//Get rid of hologram.
+	if(master?.current == src)
 		master.current = null
 	master = null	//Null the master, since no-one is using it now.
 	set_light(0)				//pad lighting (hologram lighting will be handled automatically since its owner was deleted)
@@ -157,12 +157,6 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 	)
 
 	var/obj/effect/overlay/hologram //The projection itself. If there is one, the instrument is on, off otherwise.
-
-/obj/machinery/hologram/power_change()
-	if(powered())
-		stat &= ~NOPOWER
-	else
-		stat |= ~NOPOWER
 
 //Destruction procs.
 /obj/machinery/hologram/ex_act(severity)

@@ -16,9 +16,7 @@
 	var/list/obj/effect/directional_shield/active_shields = list() // Shields that are active and deployed.
 	var/always_on = FALSE // If true, will always try to reactivate if disabled for whatever reason, ideal if AI mobs are holding this.
 
-	// These are only used by the exosuit variants.
-	var/obj/mecha/my_mecha = null
-	var/obj/item/mecha_equipment/shield_droid/my_tool = null
+	var/obj/item/mecha_equipment/shield_droid/my_tool = null // The exosuit equipment that we belong to, if any.
 
 	var/high_colour = "#0099FF" // Colour the shield will be when at max health. A light blue.
 	var/low_colour = "#FF0000" // Colour the shield will drift towards as health is lowered. Deep red.
@@ -31,6 +29,7 @@
 
 /obj/item/shield_projector/Destroy()
 	destroy_shields()
+	my_tool = null
 	STOP_PROCESSING(PCobj, src)
 	return ..()
 
@@ -74,6 +73,7 @@
 				playsound(GET_TURF(src), 'sound/machines/defibrillator/safety_on.ogg', 75, 0)
 		last_damaged_time = world.time
 	update_shield_colours()
+	my_tool?.on_shield_adjusted()
 
 // Makes shields become gradually more red as the projector's health decreases.
 /obj/item/shield_projector/proc/update_shield_colours()
@@ -102,7 +102,7 @@
 			return
 		destroy_shields()
 	else
-		set_dir(user.dir) // Needed for linear shields.
+		set_dir(my_tool?.chassis ? my_tool.chassis.dir : user.dir) // Needed for linear shields.
 		create_shields()
 	visible_message(SPAN_NOTICE("\The [user] [!active ? "de":""]activates \the [src]."))
 
@@ -115,6 +115,7 @@
 			playsound(GET_TURF(src), 'sound/machines/defibrillator/ready.ogg', 75, 0)
 		else
 			playsound(GET_TURF(src), 'sound/machines/defibrillator/safety_off.ogg', 75, 0)
+	my_tool?.on_shield_process()
 
 /obj/item/shield_projector/get_examine_text(mob/user)
 	. = ..()
@@ -238,43 +239,6 @@
 	size_x = 1
 	size_y = 1
 
-/obj/item/shield_projector/rectangle/weak/exosuit/process()
-	. = ..()
-	if((isnotnull(my_tool) && loc != my_tool) && (isnotnull(my_mecha) && loc != my_mecha))
-		forceMove(my_tool)
-	if(active)
-		my_tool.set_ready_state(0)
-		if(my_mecha.has_charge(2000)) // Stops at 2000 charge.
-			my_mecha.use_power(my_tool.energy_drain)
-		else
-			destroy_shields()
-			my_tool.set_ready_state(1)
-			my_tool.log_message("Power lost.")
-	else
-		my_tool.set_ready_state(1)
-
-/obj/item/shield_projector/rectangle/weak/exosuit/attack_self(mob/living/user)
-	if(active)
-		if(always_on)
-			to_chat(user, SPAN_WARNING("You can't seem to deactivate \the [src]."))
-			return
-
-		destroy_shields()
-	else
-		if(ismecha(user.loc))
-			set_dir(user.loc.dir)
-		else
-			set_dir(user.dir)
-		create_shields()
-	visible_message(SPAN_NOTICE("\The [user] [!active ? "de":""]activates \the [src]."))
-
-/obj/item/shield_projector/rectangle/weak/exosuit/adjust_health(amount)
-	. = ..()
-	my_mecha.use_power(my_tool.energy_drain)
-	if(!active && shield_health < shield_regen_amount)
-		my_tool.log_message("Shield overloaded.")
-		my_mecha.use_power(my_tool.energy_drain * 4)
-
 /obj/item/shield_projector/line
 	name = "linear combat shield projector"
 	desc = "This creates a shield in a straight line perpendicular to the direction the user was facing when it was activated. \
@@ -324,40 +288,3 @@
 	shield_health = 200
 	max_shield_health = 200 // Half as strong as the default.
 	offset_from_center = 1 // Snug against the exosuit.
-
-/obj/item/shield_projector/line/exosuit/process()
-	. = ..()
-	if((isnotnull(my_tool) && loc != my_tool) && (isnotnull(my_mecha) && loc != my_mecha))
-		forceMove(my_tool)
-	if(active)
-		my_tool.set_ready_state(0)
-		if(my_mecha.has_charge(2000)) // Stops at 2000 charge.
-			my_mecha.use_power(my_tool.energy_drain)
-		else
-			destroy_shields()
-			my_tool.set_ready_state(1)
-			my_tool.log_message("Power lost.")
-	else
-		my_tool.set_ready_state(1)
-
-/obj/item/shield_projector/line/exosuit/attack_self(mob/living/user)
-	if(active)
-		if(always_on)
-			to_chat(user, SPAN_WARNING("You can't seem to deactivate \the [src]."))
-			return
-
-		destroy_shields()
-	else
-		if(ismecha(user.loc))
-			set_dir(user.loc.dir)
-		else
-			set_dir(user.dir)
-		create_shields()
-	visible_message(SPAN_NOTICE("\The [user] [!active ? "de":""]activates \the [src]."))
-
-/obj/item/shield_projector/line/exosuit/adjust_health(amount)
-	. = ..()
-	my_mecha.use_power(my_tool.energy_drain)
-	if(!active && shield_health < shield_regen_amount)
-		my_tool.log_message("Shield overloaded.")
-		my_mecha.use_power(my_tool.energy_drain * 4)

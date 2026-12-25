@@ -24,11 +24,7 @@
 	shield.adjust_health(-200)
 
 /obj/item/mecha_equipment/shield_droid/Destroy()
-	chassis.remove_overlay(drone_overlay)
-	shield.forceMove(src)
-	shield.destroy_shields()
-	shield.my_tool = null
-	shield.my_mecha = null
+	chassis?.remove_overlay(drone_overlay)
 	QDEL_NULL(shield)
 	return ..()
 
@@ -36,7 +32,6 @@
 	. = ..()
 	if(isnotnull(chassis))
 		shield.shield_health = shield.shield_health / 2
-		shield.my_mecha = chassis
 		shield.forceMove(chassis)
 
 		drone_overlay = new /icon(icon, icon_state = "shield_droid_idle")
@@ -46,13 +41,35 @@
 	chassis.remove_overlay(drone_overlay)
 	. = ..()
 	shield.destroy_shields()
-	shield.my_mecha = null
 	shield.shield_health = shield.max_shield_health
 	shield.forceMove(src)
 
 /obj/item/mecha_equipment/shield_droid/handle_movement_action()
 	if(isnotnull(chassis))
 		shield.update_shield_positions()
+
+// Called whenever our shield processes, even if it's turned off.
+/obj/item/mecha_equipment/shield_droid/proc/on_shield_process()
+	if(isnotnull(chassis) && shield.loc != src && shield.loc != chassis)
+		shield.forceMove(src)
+	if(!shield.active)
+		set_ready_state(1)
+		return
+
+	set_ready_state(0)
+	if(chassis?.has_charge(2000)) // Stops at 2000 charge.
+		chassis.use_power(energy_drain)
+	else
+		shield.destroy_shields()
+		set_ready_state(1)
+		log_message("Power lost.")
+
+// Called whenever our shield is damaged or recharges.
+/obj/item/mecha_equipment/shield_droid/proc/on_shield_adjusted()
+	chassis?.use_power(energy_drain)
+	if(!shield.active && shield.shield_health < shield.shield_regen_amount)
+		log_message("Shield overloaded.")
+		chassis?.use_power(energy_drain * 4)
 
 /obj/item/mecha_equipment/shield_droid/is_active()
 	return shield.active

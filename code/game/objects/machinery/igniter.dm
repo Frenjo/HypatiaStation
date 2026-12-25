@@ -27,9 +27,8 @@
 	add_fingerprint(user)
 
 	use_power(50)
-	src.on = !src.on
-	src.icon_state = "igniter[src.on]"
-	return
+	on = !on
+	update_icon()
 
 /obj/machinery/igniter/process()	//ugh why is this even in process()?
 	if(src.on && !(stat & NOPOWER))
@@ -40,13 +39,14 @@
 
 /obj/machinery/igniter/New()
 	..()
-	icon_state = "igniter[on]"
+	update_icon()
 
 /obj/machinery/igniter/power_change()
-	if(!(stat & NOPOWER))
-		icon_state = "igniter[src.on]"
-	else
-		icon_state = "igniter0"
+	. = ..()
+	update_icon()
+
+/obj/machinery/igniter/update_icon()
+	icon_state = (on && !(stat & NOPOWER)) ? "igniter1" : "igniter0"
 
 // Wall mounted remote-control igniter.
 /obj/machinery/sparker
@@ -61,18 +61,12 @@
 	var/last_spark = 0
 	var/base_state = "migniter"
 
-/obj/machinery/sparker/New()
-	..()
-
 /obj/machinery/sparker/power_change()
-	if(powered() && disable == 0)
-		stat &= ~NOPOWER
-		icon_state = "[base_state]"
-//		src.sd_SetLuminosity(2)
+	. = ..()
+	if(disable)
+		icon_state = "[base_state]-d"
 	else
-		stat |= ~NOPOWER
-		icon_state = "[base_state]-p"
-//		src.sd_SetLuminosity(0)
+		icon_state = (stat & NOPOWER) ? "[base_state]-p" : base_state
 
 /obj/machinery/sparker/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
@@ -84,12 +78,7 @@
 			others_message = SPAN_WARNING("[user] has [disable ? "reconnected" : "disabled"] \the [src]!")
 		))
 			disable = !disable
-			if(disable)
-				icon_state = "[base_state]-d"
-			else if(powered())
-				icon_state = "[base_state]"
-			else
-				icon_state = "[base_state]-p"
+			power_change()
 		return TRUE
 
 	return ..()
@@ -167,7 +156,7 @@
 		if(ignis.id == src.id)
 			use_power(50)
 			ignis.on = !ignis.on
-			ignis.icon_state = "igniter[ignis.on]"
+			ignis.update_icon()
 
 	sleep(50)
 
