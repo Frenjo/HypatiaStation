@@ -8,19 +8,9 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 	/mob/living/silicon/ai/proc/ai_hologram_change
 ))
 
-// Verbs which every other mob has, but AIs have buttons for instead. See /atom/movable/screen/ai.
-// Overridden verbs need to be listed separately from the original ones.
-GLOBAL_GLOBL_LIST_INIT(ai_verbs_replaced, list(
-	/mob/verb/check_languages,
-	/mob/living/silicon/check_languages,
-	/mob/verb/memory,
-	/mob/living/verb/cancel_camera,
-	/mob/living/silicon/ai/cancel_camera
-))
-
 /mob/living/silicon/ai/add_silicon_verbs()
 	. = ..()
-	verbs.Remove(GLOBL.ai_verbs_replaced)
+	verbs.Remove(/mob/living/verb/cancel_camera, /mob/living/silicon/ai/cancel_camera) // They have a button for this instead.
 
 /mob/living/silicon/ai/proc/add_ai_verbs()
 	verbs |= GLOBL.ai_verbs_default

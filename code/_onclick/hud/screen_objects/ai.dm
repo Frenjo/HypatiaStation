@@ -151,23 +151,3 @@
 
 /atom/movable/screen/ai/pda_log/use(mob/living/silicon/ai/ai)
 	ai.aiPDA?.show_message_log()
-
-// Languages
-/atom/movable/screen/ai/languages
-	name = "Check Known Languages"
-	icon_state = "talk_wheel"
-	screen_loc = UI_AI_LANGUAGES
-	needs_consciousness = FALSE
-
-/atom/movable/screen/ai/languages/use(mob/living/silicon/ai/ai)
-	ai.check_languages()
-
-// Notes
-/atom/movable/screen/ai/notes
-	name = "Notes"
-	icon_state = "memories"
-	screen_loc = UI_AI_NOTES
-	needs_consciousness = FALSE
-
-/atom/movable/screen/ai/notes/use(mob/living/silicon/ai/ai)
-	ai.memory()

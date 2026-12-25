@@ -175,6 +175,6 @@
 	SHOULD_CALL_PARENT(FALSE)
 
 	if(hud_used)
-		to_chat(usr, SPAN_WARNING("Inventory hiding is currently only supported for human mobs, sorry."))
+		to_chat(usr, SPAN_WARNING("Hiding the HUD is currently only supported for humans and AIs, sorry."))
 	else
 		to_chat(usr, SPAN_WARNING("This mob type does not use a HUD."))

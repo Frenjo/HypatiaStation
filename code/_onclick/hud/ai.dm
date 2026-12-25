@@ -20,8 +20,8 @@
 		/decl/hud_element/ai_state_laws,
 		/decl/hud_element/ai_pda_send,
 		/decl/hud_element/ai_pda_log,
-		/decl/hud_element/ai_languages,
-		/decl/hud_element/ai_notes
+		/decl/hud_element/languages/ai,
+		/decl/hud_element/notes/ai
 	)
 
 // AIs don't have an inventory, so this only hides their buttons.

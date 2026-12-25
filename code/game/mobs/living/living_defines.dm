@@ -1,5 +1,6 @@
 /mob/living
 	see_invisible = SEE_INVISIBLE_LIVING
+	hud_type = /datum/hud/basic
 
 	//Health and life related vars
 	var/maxHealth = 100 //Maximum health that should be possible.

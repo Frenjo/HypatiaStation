@@ -58,7 +58,9 @@
 	elements = list(
 		/decl/hud_element/health/robot,
 		/decl/hud_element/blind,
-		/decl/hud_element/flash
+		/decl/hud_element/flash,
+		/decl/hud_element/languages/corner,
+		/decl/hud_element/notes/corner
 	)
 
 /*

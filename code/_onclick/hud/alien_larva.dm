@@ -8,6 +8,8 @@
 		/decl/hud_element/action_intent/basic,
 		/decl/hud_element/move_intent,
 		/decl/hud_element/pull,
+		/decl/hud_element/languages,
+		/decl/hud_element/notes,
 		/decl/hud_element/oxygen/alien,
 		/decl/hud_element/toxin,
 		/decl/hud_element/fire,

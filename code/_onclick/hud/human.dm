@@ -26,6 +26,8 @@
 		/decl/hud_element/resist,
 		/decl/hud_element/throw_icon,
 		/decl/hud_element/pull,
+		/decl/hud_element/languages,
+		/decl/hud_element/notes,
 		/decl/hud_element/internals,
 		/decl/hud_element/oxygen,
 		/decl/hud_element/toxin,

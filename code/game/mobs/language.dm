@@ -30,15 +30,15 @@
 
 	return null
 
-//TBD
-/mob/verb/check_languages()
-	set category = PANEL_IC
-	set name = "Check Known Languages"
-	set src = usr
-
+// Shows our player every language that we know.
+/mob/proc/check_languages()
 	var/dat = "<b><font size = 5>Known Languages</font></b><br/><br/>"
 
 	for_no_type_check(var/decl/language/L, languages)
-		dat += "<b>[L.name] ([can_speak(L) ? "[LANGUAGE_PREFIX_KEY][L.key]" : "only understood"])</b><br/>[L.desc]<br/><br/>"
+		dat += "[get_language_heading(L)]<br/>[L.desc]<br/><br/>"
 
 	SHOW_BROWSER(src, dat, "window=checklanguage")
+
+// Returns the name of a language and how we're able to use it.
+/mob/proc/get_language_heading(decl/language/L)
+	return "<b>[L.name] ([can_speak(L) ? "[LANGUAGE_PREFIX_KEY][L.key]" : "only understood"])</b>"

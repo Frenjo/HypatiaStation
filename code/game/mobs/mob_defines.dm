@@ -24,7 +24,6 @@
 
 	var/obj/machinery/machine = null
 	var/other_mobs = null
-	var/memory = ""
 
 	var/next_move = null
 

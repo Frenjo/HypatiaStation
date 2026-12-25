@@ -23,6 +23,8 @@
 		/decl/hud_element/oxygen/robot,
 		/decl/hud_element/fire/robot,
 		/decl/hud_element/pull/robot,
+		/decl/hud_element/languages,
+		/decl/hud_element/notes,
 		/decl/hud_element/blind,
 		/decl/hud_element/flash,
 		/decl/hud_element/zone_sel,

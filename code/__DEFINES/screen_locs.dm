@@ -55,9 +55,9 @@
 #define UI_AI_PDA_SEND "WEST+13, SOUTH:6"
 #define UI_AI_PDA_LOG "WEST+14, SOUTH:6"
 
-// These are only half as wide, and their pictures are on the right side of the tile.
-#define UI_AI_LANGUAGES "WEST+13:30, SOUTH+1:6"
-#define UI_AI_NOTES "WEST+13:30, SOUTH+1:22"
+// See the languages and notes buttons below.
+#define UI_AI_LANGUAGES "WEST+13:30, SOUTH+1:22"
+#define UI_AI_NOTES "WEST+13:30, SOUTH+1:6"
 
 // Lower Left (Persistent Menu)
 #define UI_INVENTORY_TOGGLE "WEST:6, SOUTH:5"
@@ -100,7 +100,21 @@
 #define UI_ZONESEL "14:28,1:5"
 #define UI_ACTI_ALT "14:28,1:5" //alternative intent switcher for when the interface is hidden (F12)
 
-#define UI_BORG_PULL "12:24,2:7"
+/*
+ * Languages and Notes
+ *
+ * These are only half as wide and tall as everything else, and their pictures are in the bottom right corner of the tile.
+ */
+#define UI_LANGUAGES "12:24,2:24"
+#define UI_NOTES "12:24,2:7"
+// Swarmer
+#define UI_SWARMER_LANGUAGES "14:28,2:7"
+#define UI_SWARMER_NOTES "14:12,2:7"
+// Everything else
+#define UI_CORNER_LANGUAGES "14:28,1:6"
+#define UI_CORNER_NOTES "14:12,1:6"
+
+#define UI_BORG_PULL "11:22,1:5"
 #define UI_BORG_MODEL "13:26,2:7"
 #define UI_BORG_PANEL "14:28,2:7"
 

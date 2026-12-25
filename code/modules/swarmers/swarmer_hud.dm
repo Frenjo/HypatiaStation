@@ -115,7 +115,9 @@
 		/decl/hud_element/swarmer/self_repair,
 		/decl/hud_element/swarmer/replicate,
 		/decl/hud_element/swarmer/trap,
-		/decl/hud_element/swarmer/barricade
+		/decl/hud_element/swarmer/barricade,
+		/decl/hud_element/languages/swarmer,
+		/decl/hud_element/notes/swarmer
 	)
 
 /decl/hud_element/swarmer

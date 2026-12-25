@@ -1,12 +1,14 @@
-/datum/mind/can_handle_topic(mob/user)
+/datum/mind/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
-	if(!.)
+	// This is the only one that isn't just for admins.
+	if(topic.has("add_note"))
+		if(user == current)
+			add_note(user)
 		return
+
 	if(!check_rights(R_ADMIN))
 		return FALSE
 
-/datum/mind/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
 	if(topic.has("role_edit"))
 		var/new_job = input(user, "Select new role", "Assigned role", assigned_job?.title) as null | anything in GLOBL.all_jobs
 		if(isnull(new_job))

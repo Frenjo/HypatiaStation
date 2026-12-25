@@ -325,41 +325,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	if(next_move < world.time)
 		next_move = world.time + 2
 
-/mob/verb/memory()
-	set category = PANEL_IC
-	set name = "Notes"
-
-	if(isnotnull(mind))
-		mind.show_memory(src)
-	else
-		to_chat(src, "The game appears to have misplaced your mind datum, so we can't show you your notes.")
-
-/mob/verb/add_memory(msg as message)
-	set category = PANEL_IC
-	set name = "Add Note"
-
-	msg = copytext(msg, 1, MAX_MESSAGE_LEN)
-	msg = sanitize(msg)
-
-	if(isnotnull(mind))
-		mind.store_memory(msg)
-	else
-		to_chat(src, "The game appears to have misplaced your mind datum, so we can't show you your notes.")
-
-/mob/proc/store_memory(msg as message, popup, sane = 1)
-	msg = copytext(msg, 1, MAX_MESSAGE_LEN)
-
-	if(sane)
-		msg = sanitize(msg)
-
-	if(length(memory) == 0)
-		memory += msg
-	else
-		memory += "<BR>[msg]"
-
-	if(popup)
-		memory()
-
 /mob/proc/update_flavor_text()
 	set src in usr
 	if(usr != src)

@@ -209,17 +209,8 @@
 	. = ..()
 	speech_synthesizer_langs.Remove(GET_DECL_INSTANCE(language_type))
 
-/mob/living/silicon/check_languages()
-	set category = PANEL_IC
-	set name = "Check Known Languages"
-	set src = usr
-
-	var/dat = "<b><font size = 5>Known Languages</font></b><br/><br/>"
-
-	for_no_type_check(var/decl/language/L, languages)
-		dat += "<b>[L.name] ([LANGUAGE_PREFIX_KEY][L.key])</b><br/>Speech Synthesizer: <i>[(L in speech_synthesizer_langs)? "YES" : "NOT SUPPORTED"]</i><br/>[L.desc]<br/><br/>"
-
-	SHOW_BROWSER(src, dat, "window=checklanguage")
+/mob/living/silicon/get_language_heading(decl/language/L)
+	return "<b>[L.name] ([LANGUAGE_PREFIX_KEY][L.key])</b><br/>Speech Synthesizer: <i>[(L in speech_synthesizer_langs) ? "YES" : "NOT SUPPORTED"]</i>"
 
 /mob/living/silicon/binarycheck()
 	return on_station_network

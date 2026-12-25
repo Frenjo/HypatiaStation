@@ -37,10 +37,3 @@
 
 /decl/hud_element/ai_pda_log
 	screen_type = /atom/movable/screen/ai/pda_log
-
-// These two are smaller, and sit above the right end of the others.
-/decl/hud_element/ai_languages
-	screen_type = /atom/movable/screen/ai/languages
-
-/decl/hud_element/ai_notes
-	screen_type = /atom/movable/screen/ai/notes
