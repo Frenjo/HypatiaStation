@@ -134,10 +134,7 @@
 	if(!idcheck && isnotnull(perp.id_store) && !istype(perp.id_store.get_id(), /obj/item/card/id/syndicate))
 		return 0
 
-	. = ..()
-	// Shotguns and any melee weapon besides a baton are fine in somebody's left hand, but not their right.
-	if(istype(perp.l_hand, /obj/item/gun/projectile/shotgun) || (istype(perp.l_hand, /obj/item/melee) && !istype(perp.l_hand, /obj/item/melee/baton)))
-		. -= 4
+	return ..()
 
 //They will not, however shoot at people who have guns, because it gets really fucking annoying
 /mob/living/bot/security/ed209/proc/assess_tag_equipment(mob/living/carbon/human/perp, suit_type, gun_type)

@@ -118,6 +118,9 @@
 	if(!user.is_advanced_tool_user())
 		FEEDBACK_NOT_ENOUGH_DEXTERITY(user)
 		return
+	if(isnull(buf)) // The premade ones are empty if they're for a mutation that isn't in use.
+		to_chat(user, SPAN_WARNING("\The [src] doesn't have any DNA in it!"))
+		return
 
 	M.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been injected with [name] by [user.name] ([user.ckey])</font>"
 	user.attack_log += "\[[time_stamp()]\] <font color='red'>Used the [name] to inject [M.name] ([M.ckey])</font>"

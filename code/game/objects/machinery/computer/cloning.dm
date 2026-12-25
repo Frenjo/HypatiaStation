@@ -313,11 +313,13 @@
 				qdel(C)
 				menu = 1
 			else
-
+				var/answer = "No"
 				var/mob/selected = find_dead_player("[C.ckey]")
-				SOUND_TO(selected, 'sound/machines/chime.ogg')	//probably not the best sound but I think it's reasonable
-				var/answer = alert(selected,"Do you want to return to life?","Cloning","Yes","No")
-				if(answer != "No" && pod1.growclone(C))
+				if(isnotnull(selected))
+					SOUND_TO(selected, 'sound/machines/chime.ogg')	//probably not the best sound but I think it's reasonable
+					answer = alert(selected,"Do you want to return to life?","Cloning","Yes","No")
+				// Somebody else could be in the pod by the time that they answer.
+				if(answer != "No" && isnotnull(pod1) && isnull(pod1.occupant) && pod1.growclone(C))
 					temp = "Initiating cloning cycle..."
 					records.Remove(C)
 					qdel(C)

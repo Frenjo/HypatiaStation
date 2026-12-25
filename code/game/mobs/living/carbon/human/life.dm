@@ -948,18 +948,12 @@
 				see_invisible = SEE_INVISIBLE_LIVING
 				seer = FALSE
 
-		var/glasses_processed = FALSE
 		var/obj/item/clothing/mask/gas/voice/ninja/ninja_mask = wear_mask
 		if(istype(ninja_mask))
-			glasses_processed = TRUE
 			process_glasses(ninja_mask.vision.glasses)
 
 		if(isnotnull(glasses))
-			glasses_processed = TRUE
 			process_glasses(glasses)
-
-		if(!seer && !glasses_processed)
-			see_invisible = SEE_INVISIBLE_LIVING
 
 		if(has_trait(/decl/trait/nearsighted))	//this looks meh but saves a lot of memory by not requiring to add var/prescription
 			if(isnotnull(glasses))		//to every /obj/item
