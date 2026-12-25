@@ -57,6 +57,15 @@
 
 	return ..()
 
+// These have their own controls for the network, so it's kept there instead of with the other settings.
+/obj/item/circuitboard/security/save_settings(obj/machinery/computer/security/console)
+	. = ..()
+	network = console.network
+
+/obj/item/circuitboard/security/load_settings(obj/machinery/computer/security/console)
+	. = ..()
+	console.network = network
+
 /obj/item/circuitboard/secure_data
 	name = "circuit board (security records)"
 	build_path = /obj/machinery/computer/secure_data

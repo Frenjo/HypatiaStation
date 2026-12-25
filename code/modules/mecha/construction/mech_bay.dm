@@ -124,7 +124,7 @@
 	density = TRUE
 	anchored = TRUE
 	icon_state = "recharge_comp"
-	circuit = /obj/item/circuitboard/mech_bay_power_console
+	board_path = /obj/item/circuitboard/mech_bay_power_console
 
 	light_color = "#a97faa"
 

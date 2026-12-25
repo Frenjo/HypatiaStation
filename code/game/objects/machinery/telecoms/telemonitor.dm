@@ -12,7 +12,7 @@
 	name = "telecommunications monitor"
 	icon_state = "comm_monitor"
 
-	circuit = /obj/item/circuitboard/comm_monitor
+	board_path = /obj/item/circuitboard/comm_monitor
 
 	var/screen = MONITOR_SCREEN_MAIN_MENU	// the screen number:
 	var/list/machinelist = list()			// the machines located by the computer

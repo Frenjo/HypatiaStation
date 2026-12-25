@@ -25,3 +25,35 @@
 	var/list/req_components = null
 	var/frame_desc = null
 	var/contain_parts = TRUE
+
+	// The settings that this has kept from the computer it was last inside, see save_settings().
+	var/alist/saved_settings = null
+
+// Builds the machine that this is for out of a finished frame, which this should be inside. Returns the machine.
+/obj/item/circuitboard/proc/build_machine(obj/frame)
+	var/obj/machinery/machine = new build_path(frame.loc)
+	machine.take_frame_parts(frame, contain_parts) // Things like disposal don't want their parts in them.
+	load_settings(machine)
+	return machine
+
+/*
+ * save_settings()
+ *
+ * Called when the computer that this is inside gets taken apart.
+ * This keeps its settings and exactly what kind of computer it was, as several of them can share a board.
+ */
+/obj/item/circuitboard/proc/save_settings(obj/machinery/computer)
+	if(computer.type != build_path)
+		build_path = computer.type
+		name = "circuit board ([computer.name])"
+
+	saved_settings = alist()
+	for(var/setting in computer.get_board_settings())
+		// Changing the board to build something else shouldn't leave it with this one's name.
+		if(computer.vars[setting] != initial(computer.vars[setting]))
+			saved_settings[setting] = computer.vars[setting]
+
+// Called when a computer is built with this, to give it back whatever was saved.
+/obj/item/circuitboard/proc/load_settings(obj/machinery/computer)
+	for(var/setting, value in saved_settings)
+		computer.vars[setting] = value

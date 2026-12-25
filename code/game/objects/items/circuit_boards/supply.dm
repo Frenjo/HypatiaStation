@@ -32,6 +32,14 @@
 
 	return ..()
 
+/obj/item/circuitboard/supplycomp/save_settings(obj/machinery/computer/supplycomp/console)
+	. = ..()
+	contraband_enabled = console.can_order_contraband
+
+/obj/item/circuitboard/supplycomp/load_settings(obj/machinery/computer/supplycomp/console)
+	. = ..()
+	console.can_order_contraband = contraband_enabled
+
 /obj/item/circuitboard/ordercomp
 	name = "circuit board (supply ordering console)"
 	build_path = /obj/machinery/computer/ordercomp

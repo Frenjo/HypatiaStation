@@ -628,7 +628,7 @@
 	anchored = TRUE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "mixer0"
-	circuit = /obj/item/circuitboard/pandemic
+	board_path = /obj/item/circuitboard/pandemic
 	//use_power = 1
 	//idle_power_usage = 20		//defaults make more sense.
 	var/temphtml = ""

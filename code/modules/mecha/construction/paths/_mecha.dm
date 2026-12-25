@@ -99,6 +99,17 @@
 
 	. = list()
 
+// Welding an exosuit is instant and doesn't use any fuel, as long as the welder is lit.
+/datum/component/construction/mecha/use_tool(tool_type, diff, obj/item/used_item, mob/living/user, amount = 0)
+	if(tool_type != /decl/tool/welder)
+		return ..()
+
+	var/obj/item/welding_torch/torch = used_item
+	if(!torch.remove_fuel(0, user))
+		return FALSE
+	playsound(parent_datum, 'sound/items/Welder2.ogg', 50, 1)
+	return TRUE
+
 /datum/component/construction/mecha/update_holder()
 	. = ..()
 	// By default, each step in mech construction has a single icon_state:

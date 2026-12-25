@@ -17,7 +17,7 @@ GLOBAL_GLOBL_LIST_NEW(frozen_items)
 	desc = "An interface between crew and the cryogenic storage oversight systems."
 	icon = 'icons/obj/Cryogenic2.dmi'
 	icon_state = "cellconsole"
-	circuit = /obj/item/circuitboard/cryopodcontrol
+	board_path = /obj/item/circuitboard/cryopodcontrol
 	var/mode = null
 
 /obj/machinery/computer/cryopod/attack_ai()

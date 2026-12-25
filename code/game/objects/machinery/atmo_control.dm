@@ -109,7 +109,7 @@
 
 	name = "Computer"
 
-	circuit = /obj/item/circuitboard/air_management
+	board_path = /obj/item/circuitboard/air_management
 
 	var/frequency = 1439
 	var/list/sensors = list()
@@ -125,6 +125,9 @@
 	unregister_radio(src, frequency)
 	radio_connection = null
 	return ..()
+
+/obj/machinery/computer/general_air_control/get_board_settings()
+	return ..() + list(nameof(frequency), nameof(sensors))
 
 /obj/machinery/computer/general_air_control/attack_hand(mob/user)
 	if(..(user))
@@ -206,6 +209,9 @@
 	var/list/output_info
 
 	var/pressure_setting = ONE_ATMOSPHERE * 45
+
+/obj/machinery/computer/general_air_control/large_tank_control/get_board_settings()
+	return ..() + list(nameof(input_tag), nameof(output_tag))
 
 /obj/machinery/computer/general_air_control/large_tank_control/return_text()
 	var/output = ..()
@@ -297,7 +303,7 @@ Max Output Pressure: [output_pressure] kPa<BR>"}
 /obj/machinery/computer/general_air_control/fuel_injection
 	icon_state = "atmos"
 
-	circuit = /obj/item/circuitboard/injector_control
+	board_path = /obj/item/circuitboard/injector_control
 
 	var/device_tag
 	var/list/device_info
@@ -306,6 +312,9 @@ Max Output Pressure: [output_pressure] kPa<BR>"}
 
 	var/cutoff_temperature = 2000
 	var/on_temperature = 1200
+
+/obj/machinery/computer/general_air_control/fuel_injection/get_board_settings()
+	return ..() + nameof(device_tag)
 
 /obj/machinery/computer/general_air_control/fuel_injection/process()
 	if(automation)

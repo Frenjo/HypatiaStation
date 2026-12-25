@@ -5,7 +5,7 @@
 	desc = "You can use this to change ID's."
 	icon_state = "id"
 	req_access = list(ACCESS_CHANGE_IDS)
-	circuit = /obj/item/circuitboard/card
+	board_path = /obj/item/circuitboard/card
 	var/obj/item/card/id/scan = null
 	var/obj/item/card/id/modify = null
 	var/authenticated = 0.0
@@ -318,5 +318,5 @@
 
 /obj/machinery/computer/card/centcom
 	name = "CentCom Identification Computer"
-	circuit = /obj/item/circuitboard/card/centcom
+	board_path = /obj/item/circuitboard/card/centcom
 	req_access = list(ACCESS_CENT_CAPTAIN)

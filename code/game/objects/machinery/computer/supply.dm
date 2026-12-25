@@ -6,7 +6,7 @@
 	name = "supply shuttle console"
 	icon_state = "supply"
 	req_access = list(ACCESS_CARGO)
-	circuit = /obj/item/circuitboard/supplycomp
+	board_path = /obj/item/circuitboard/supplycomp
 
 	var/temp = null
 	var/reqtime = 0 //Cooldown for requisitions - Quarxink
@@ -24,7 +24,7 @@
 /obj/machinery/computer/ordercomp
 	name = "supply ordering console"
 	icon_state = "request"
-	circuit = /obj/item/circuitboard/ordercomp
+	board_path = /obj/item/circuitboard/ordercomp
 
 	var/temp = null
 	var/reqtime = 0 //Cooldown for requisitions - Quarxink

@@ -3,7 +3,7 @@
 	name = "station alert computer"
 	desc = "Used to access the station's automated alert system."
 	icon_state = "alert:0"
-	circuit = /obj/item/circuitboard/stationalert
+	board_path = /obj/item/circuitboard/stationalert
 	var/alarms = list("Fire"=list(), "Atmosphere"=list(), "Power"=list())
 
 	light_color = "#e6ffff"

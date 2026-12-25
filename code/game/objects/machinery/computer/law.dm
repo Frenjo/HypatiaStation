@@ -39,7 +39,7 @@
 	name = "\improper AI upload console"
 	desc = "Used to upload laws to the AI. It will only function in areas with secure network access."
 	icon_state = "command"
-	circuit = /obj/item/circuitboard/ai_upload
+	board_path = /obj/item/circuitboard/ai_upload
 
 	var/mob/living/silicon/ai/current = null
 
@@ -81,7 +81,7 @@
 	name = "robot upload console"
 	desc = "Used to upload laws to Robots. It will only function in areas with secure network access."
 	icon_state = "command"
-	circuit = /obj/item/circuitboard/robot_upload
+	board_path = /obj/item/circuitboard/robot_upload
 
 	var/mob/living/silicon/robot/current = null
 

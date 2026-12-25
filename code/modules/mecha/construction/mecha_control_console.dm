@@ -2,7 +2,7 @@
 	name = "exosuit control"
 	icon_state = "mecha"
 	req_access = list(ACCESS_ROBOTICS)
-	circuit = /obj/item/circuitboard/mecha_control
+	board_path = /obj/item/circuitboard/mecha_control
 
 	light_color = "#a97faa"
 

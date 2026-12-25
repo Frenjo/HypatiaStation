@@ -8,7 +8,7 @@
 	icon_state = "computer_generic"
 	req_access = list(ACCESS_TCOMSAT)
 
-	circuit = /obj/item/circuitboard/comm_traffic
+	board_path = /obj/item/circuitboard/comm_traffic
 
 	var/screen = TRAFFIC_SCREEN_MAIN_MENU	// the screen number:
 	var/list/obj/machinery/telecoms/server/servers = list()				// the servers located by the computer

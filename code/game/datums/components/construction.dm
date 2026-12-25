@@ -7,19 +7,21 @@
  * Each step is a list, which can have:
  *	"key" - What it needs, which can be either a type of item or a /decl/tool type.
  *	"amount" - How much of the key it uses, if that's a stack.
- *	"action" - What happens to the item. CONSTRUCTION_ACTION_DELETE uses it up, otherwise the user keeps it.
+ *	"action" - What happens to the item. CONSTRUCTION_ACTION_DELETE uses it up and CONSTRUCTION_ACTION_MOVE_INSIDE puts it inside the holder, otherwise the user keeps it.
  *	"message" - The balloon alert for finishing it.
  *	"desc" and "icon_state" - What the holder looks like while it's waiting for this step.
  *	"back_key" - Undoes the step before this one, which gives back whatever that used. Leave it out for steps that can't be undone.
  *	"back_message" - The balloon alert for undoing the step before this one.
- *	"delay" and "back_delay" - How long it takes to complete or undo it. Only tools use these and the next ones, apart from welders.
+ *	"delay" and "back_delay" - How long it takes to complete or undo it. Only tools use these and the next ones.
  *	"start_message" and "back_start_message" - Shown when the tool starts being used, as the usual messages are shown once it's done.
+ *	"not_enough_message" - The warning for not having enough of the key, if it's a stack.
  *	"no_refund" - If TRUE, undoing this step doesn't give anything back.
  */
 #define FORWARD 1
 #define BACKWARD -1
 
 #define CONSTRUCTION_ACTION_DELETE "delete"
+#define CONSTRUCTION_ACTION_MOVE_INSIDE "move_inside"
 
 /datum/component/construction
 	var/list/steps
@@ -74,48 +76,54 @@
 // Uses the item for the current step, returns TRUE if that step can be completed or undone, otherwise tells the user why not.
 /datum/component/construction/proc/use_item(diff, obj/item/used_item, mob/living/user)
 	var/list/step = steps[index]
-	var/atom/holder = parent_datum
 	// The item could be several tools at once, so this goes by the one that the step asked for.
 	var/used_key = diff == FORWARD ? step["key"] : step["back_key"]
-	if(used_key == /decl/tool/welder)
-		var/obj/item/welding_torch/W = used_item
-		if(!W.remove_fuel(0, user))
+	if(ispath(used_key, /decl/tool))
+		if(!use_tool(used_key, diff, used_item, user))
 			return FALSE
-		playsound(holder, 'sound/items/Welder2.ogg', 50, 1)
-	else if(ispath(used_key, /decl/tool))
-		var/decl/tool/tool = GET_DECL_INSTANCE(used_key)
-		var/prefix = diff == BACKWARD ? "back_" : ""
-		var/old_index = index
-		if(!tool.do_job(used_item, user, holder, step["[prefix]delay"], step["[prefix]start_message"]))
-			return FALSE
-		if(index != old_index) // Somebody else could have changed this while they were working.
-			return FALSE
-
-	else if(iscable(used_item))
-		var/obj/item/stack/cable_coil/C = used_item
-		if(C.amount < step["amount"])
-			to_chat(user, SPAN_WARNING("There's not enough cable to finish the task."))
-			return FALSE
-		C.use(step["amount"])
-		playsound(holder, 'sound/items/Deconstruct.ogg', 50, 1)
 	else if(istype(used_item, /obj/item/stack))
-		var/obj/item/stack/S = used_item
-		if(S.amount < step["amount"])
-			to_chat(user, SPAN_WARNING("There's not enough material in this stack."))
+		if(!use_stack(step["amount"], used_item, user))
 			return FALSE
-		S.use(step["amount"])
 
-	if(diff == FORWARD && step["action"] == CONSTRUCTION_ACTION_DELETE)
-		qdel(used_item)
+	if(diff == FORWARD)
+		switch(step["action"])
+			if(CONSTRUCTION_ACTION_DELETE)
+				qdel(used_item)
+			if(CONSTRUCTION_ACTION_MOVE_INSIDE)
+				user.drop_from_inventory(used_item, parent_datum)
 	return TRUE
 
-// Drops another of whatever was used up by the provided step.
+// Uses a tool for the current step, returns TRUE if the job was finished.
+/datum/component/construction/proc/use_tool(tool_type, diff, obj/item/used_item, mob/living/user, amount = 0)
+	var/list/step = steps[index]
+	var/decl/tool/tool = GET_DECL_INSTANCE(tool_type)
+	var/prefix = diff == BACKWARD ? "back_" : ""
+	var/old_index = index
+	if(!tool.do_job(used_item, user, parent_datum, step["[prefix]delay"], step["[prefix]start_message"], amount = amount))
+		return FALSE
+	return index == old_index // Somebody else could have changed this while they were working.
+
+// Uses up some of a stack for the current step, returns TRUE if there was enough of it.
+/datum/component/construction/proc/use_stack(amount, obj/item/stack/used_stack, mob/living/user)
+	if(used_stack.amount < amount)
+		var/message = iscable(used_stack) ? "There's not enough cable to finish the task." : "There's not enough material in this stack."
+		to_chat(user, SPAN_WARNING(steps[index]["not_enough_message"] || message))
+		return FALSE
+	used_stack.use(amount)
+	if(iscable(used_stack))
+		playsound(parent_datum, 'sound/items/Deconstruct.ogg', 50, 1)
+	return TRUE
+
+// Drops whatever was put inside by the provided step, or another of whatever it used up.
 /datum/component/construction/proc/refund_step(list/step)
 	if(step["no_refund"])
 		return
 	var/step_key = step["key"]
 	if(step["action"] == CONSTRUCTION_ACTION_DELETE)
 		new step_key(GET_TURF(parent_datum))
+	else if(step["action"] == CONSTRUCTION_ACTION_MOVE_INSIDE)
+		var/atom/movable/mover = locate(step_key) in parent_datum
+		mover?.forceMove(GET_TURF(parent_datum))
 	else if(ispath(step_key, /obj/item/stack) && step["amount"])
 		new step_key(GET_TURF(parent_datum), step["amount"])
 
@@ -137,8 +145,14 @@
 /datum/component/construction/proc/on_step()
 	if(index > length(steps)) // The last step has been completed.
 		spawn_result()
+	else if(index < 1) // The first step has been undone.
+		on_fully_undone()
 	else
 		update_holder()
+
+// Called when even the first step has been undone, if it has a "back_key".
+/datum/component/construction/proc/on_fully_undone()
+	return
 
 /datum/component/construction/proc/update_index(diff)
 	index += diff

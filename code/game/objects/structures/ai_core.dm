@@ -302,7 +302,7 @@ That prevents a few funky behaviors.
 				switch(interaction)
 					if("AICARD")
 						var/obj/item/aicard/card = src
-						if(!length(target_fixer.contents))
+						if(isnull(target_fixer.occupant))
 							if(!length(card.contents))
 								to_chat(user, "No AI to copy over!") //Well duh
 							else for(var/mob/living/silicon/ai/A in card)
@@ -343,7 +343,7 @@ That prevents a few funky behaviors.
 								to_chat(user, "\red <b>ERROR</b>: \black Unable to locate artificial intelligence.")
 					if("NINJASUIT")
 						var/obj/item/clothing/suit/space/ninja/ninja_suit = src
-						if(!length(target_fixer.contents))
+						if(isnull(target_fixer.occupant))
 							if(!ninja_suit.AI)
 								to_chat(user, "No AI to copy over!")
 							else

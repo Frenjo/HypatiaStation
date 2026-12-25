@@ -10,7 +10,7 @@
 	icon = 'icons/obj/machines/telecoms.dmi'
 
 	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
-	dismantling_type = /datum/component/construction/dismantling/telecoms
+	dismantling_type = /datum/component/construction/machinery/dismantling/telecoms
 
 	var/temp = "" // output message
 
@@ -27,11 +27,8 @@
 	to_chat(user, "You [panel_open ? "unfasten" : "fasten"] the bolts.")
 	on_panel_toggled(user)
 
-/obj/machinery/telecoms/create_frame()
-	new /obj/machinery/constructable_frame/machine_frame(loc) // The cables have already been taken out.
-
 // The bolts, plating and cables all have to come off before the parts can be pried out.
-/datum/component/construction/dismantling/telecoms
+/datum/component/construction/machinery/dismantling/telecoms
 	steps = list(
 		// Cables removed.
 		list(
@@ -57,6 +54,10 @@
 			"back_message" = "You dislodge the external plating."
 		)
 	)
+
+/datum/component/construction/machinery/dismantling/telecoms/create_frame()
+	var/obj/machinery/machine = parent_datum
+	new /obj/machinery/constructable_frame/machine_frame(machine.loc) // The cables have already been taken out.
 
 /obj/machinery/telecoms/attack_by(obj/item/I, mob/user)
 	// REPAIRING: Use nanopaste to repair 10-20 integrity points.

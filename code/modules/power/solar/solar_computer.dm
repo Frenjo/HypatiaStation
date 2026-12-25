@@ -16,6 +16,10 @@
 	anchored = TRUE
 	density = TRUE
 
+	machinery_flags = MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/solar_control
+	dismantling_type = /datum/component/construction/machinery/dismantling/computer
+
 	power_state = USE_POWER_IDLE
 	power_usage = alist(
 		USE_POWER_IDLE = 250
@@ -95,35 +99,6 @@
 	var/datum/browser/popup = new /datum/browser(user, "solcon", name)
 	popup.set_content(html)
 	popup.open()
-
-/obj/machinery/power/solar_control/attack_tool(obj/item/tool, mob/user)
-	if(isscrewdriver(tool))
-		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		if(screwdriver.do_job(tool, user, src, 2 SECONDS))
-			if(stat & BROKEN)
-				FEEDBACK_BROKEN_GLASS_FALLS(user)
-				var/obj/structure/computerframe/frame = new /obj/structure/computerframe(GET_TURF(src))
-				new /obj/item/shard(GET_TURF(src))
-				frame.circuit = new /obj/item/circuitboard/solar_control(frame)
-				frame.state = 3
-				frame.icon_state = "3"
-				frame.anchored = TRUE
-				for(var/obj/C in src)
-					C.forceMove(loc)
-				qdel(src)
-			else
-				FEEDBACK_DISCONNECT_MONITOR(user)
-				var/obj/structure/computerframe/frame = new /obj/structure/computerframe(GET_TURF(src))
-				frame.circuit = new /obj/item/circuitboard/solar_control(frame)
-				frame.state = 4
-				frame.icon_state = "4"
-				frame.anchored = TRUE
-				for(var/obj/C in src)
-					C.forceMove(loc)
-				qdel(src)
-		return TRUE
-
-	return ..()
 
 /obj/machinery/power/solar_control/process()
 	// Panels keep generating power even if the computer is broken or doesn't have any.

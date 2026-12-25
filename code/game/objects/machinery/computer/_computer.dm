@@ -4,12 +4,14 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_CAN_DISMANTLE // This only does anything if it has a board_path.
+	dismantling_type = /datum/component/construction/machinery/dismantling/computer
+
 	power_usage = alist(
 		USE_POWER_IDLE = 300,
 		USE_POWER_ACTIVE = 300
 	)
 
-	var/obj/item/circuitboard/circuit = null //if circuit==null, computer can't disassembly
 	var/processing = 0
 
 	var/light_range_on = 3
@@ -86,30 +88,6 @@
 /obj/machinery/computer/proc/set_broken()
 	stat |= BROKEN
 	update_icon()
-
-/obj/machinery/computer/attack_tool(obj/item/tool, mob/user)
-	if(isscrewdriver(tool) && isnotnull(circuit))
-		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		if(screwdriver.do_job(tool, user, src, 2 SECONDS))
-			var/obj/structure/computerframe/frame = new /obj/structure/computerframe(loc)
-			var/obj/item/circuitboard/board = new circuit(frame)
-			frame.circuit = board
-			frame.anchored = TRUE
-			for(var/obj/C in src)
-				C.forceMove(loc)
-			if(stat & BROKEN)
-				FEEDBACK_BROKEN_GLASS_FALLS(user)
-				new /obj/item/shard(loc)
-				frame.state = 3
-				frame.icon_state = "3"
-			else
-				FEEDBACK_DISCONNECT_MONITOR(user)
-				frame.state = 4
-				frame.icon_state = "4"
-			qdel(src)
-		return TRUE
-
-	return ..()
 
 /obj/machinery/computer/attack_by(obj/item/I, mob/user)
 	. = attack_hand(user)

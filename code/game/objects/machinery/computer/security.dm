@@ -5,7 +5,7 @@
 	desc = "Used to view and edit personnel security records."
 	icon_state = "security"
 	req_one_access = list(ACCESS_SECURITY, ACCESS_FORENSICS_LOCKERS)
-	circuit = /obj/item/circuitboard/secure_data
+	board_path = /obj/item/circuitboard/secure_data
 
 	var/obj/item/card/id/scan = null
 	var/authenticated = null

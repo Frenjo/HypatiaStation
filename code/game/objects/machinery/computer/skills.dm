@@ -5,7 +5,7 @@
 	desc = "Used to view personnel employment records."
 	icon_state = "medlaptop"
 	req_one_access = list(ACCESS_BRIDGE)
-	circuit = /obj/item/circuitboard/skills
+	board_path = /obj/item/circuitboard/skills
 	var/obj/item/card/id/scan = null
 	var/authenticated = null
 	var/rank = null

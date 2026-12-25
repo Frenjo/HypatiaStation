@@ -153,11 +153,5 @@
 	if(!screwdriver.do_job(tool, user, src))
 		return
 
-	var/obj/machinery/new_machine = new circuit.build_path(loc)
-	for_no_type_check(var/obj/item/part, new_machine.component_parts)
-		qdel(part)
-	new_machine.component_parts = list()
-	for_no_type_check(var/atom/movable/mover, src)
-		mover.forceMove(circuit.contain_parts ? new_machine : null) // things like disposal don't want their parts in them
-		new_machine.component_parts.Add(mover)
+	circuit.build_machine(src)
 	qdel(src) // The machine calls refresh_parts() by itself once it's initialised.

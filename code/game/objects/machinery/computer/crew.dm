@@ -2,7 +2,7 @@
 	name = "crew monitoring computer"
 	desc = "Used to monitor active health sensors built into most of the crew's uniforms."
 	icon_state = "crew"
-	circuit = /obj/item/circuitboard/crew
+	board_path = /obj/item/circuitboard/crew
 
 	power_usage = alist(
 		USE_POWER_IDLE = 250,

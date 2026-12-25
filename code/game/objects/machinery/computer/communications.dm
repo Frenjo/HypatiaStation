@@ -22,7 +22,7 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/computer/communications/communications_conso
 	desc = "This can be used for various important functions. Still under developement."
 	icon_state = "comm"
 	req_access = list(ACCESS_BRIDGE)
-	circuit = /obj/item/circuitboard/communications
+	board_path = /obj/item/circuitboard/communications
 
 	light_color = "#0099ff"
 

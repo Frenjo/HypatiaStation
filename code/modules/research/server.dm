@@ -184,7 +184,7 @@
 /obj/machinery/computer/rdservercontrol
 	name = "\improper R&D server controller"
 	icon_state = "rdcomp"
-	circuit = /obj/item/circuitboard/rdservercontrol
+	board_path = /obj/item/circuitboard/rdservercontrol
 
 	var/screen = RDSCONTROL_SCREEN_MAIN_MENU
 	var/obj/machinery/r_n_d/server/temp_server

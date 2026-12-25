@@ -1,7 +1,7 @@
 /obj/machinery/computer/disease_curer
 	name = "cure research machine"
 	icon_state = "dna"
-	circuit = /obj/item/circuitboard/cure_research_machine
+	board_path = /obj/item/circuitboard/cure_research_machine
 
 	var/curing
 	var/virusing

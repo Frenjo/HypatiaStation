@@ -33,7 +33,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 /obj/machinery/computer/rdconsole
 	name = "\improper R&D console"
 	icon_state = "rdcomp"
-	circuit = /obj/item/circuitboard/rdconsole
+	board_path = /obj/item/circuitboard/rdconsole
 
 	req_access = list(ACCESS_RESEARCH) // Data and setting manipulation requires scientist access.
 

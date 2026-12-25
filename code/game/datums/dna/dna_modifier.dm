@@ -210,7 +210,7 @@
 	icon_state = "scanner"
 	density = TRUE
 	anchored = TRUE
-	circuit = /obj/item/circuitboard/scan_consolenew
+	board_path = /obj/item/circuitboard/scan_consolenew
 
 	power_usage = alist(
 		USE_POWER_IDLE = 10,

@@ -2,7 +2,7 @@
 	name = "gas turbine control computer"
 	desc = "A computer to remotely control a gas turbine."
 	icon_state = "airtunnel0e"
-	circuit = /obj/item/circuitboard/turbine_control
+	board_path = /obj/item/circuitboard/turbine_control
 	anchored = TRUE
 	density = TRUE
 
@@ -21,6 +21,9 @@
 	FOR_MACHINES_TYPED(pod_door, /obj/machinery/door/poddoor)
 		if(pod_door.id == id)
 			doors.Add(pod_door)
+
+/obj/machinery/computer/turbine_control/get_board_settings()
+	return ..() + nameof(id)
 
 /obj/machinery/computer/turbine_control/attack_hand(mob/user)
 	user.machine = src

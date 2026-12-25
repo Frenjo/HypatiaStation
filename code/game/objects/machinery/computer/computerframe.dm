@@ -10,133 +10,146 @@
 	density = TRUE
 	anchored = FALSE
 
-	var/state = 0
-	var/obj/item/circuitboard/circuit = null
 //	weight = 1.0E8
 
-/obj/structure/computerframe/attack_tool(obj/item/tool, mob/user)
-	switch(state)
-		if(0)
-			if(iswrench(tool))
-				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(wrench.do_job(tool, user, src, 2 SECONDS) && state == 0)
-					to_chat(user, SPAN_INFO("You wrench the frame into place."))
-					anchored = TRUE
-					state = 1
-				return TRUE
+/obj/structure/computerframe/New()
+	. = ..()
+	add_component(/datum/component/construction/machinery/computer_frame)
 
-			if(iswelder(tool))
-				var/decl/tool/welder/welder = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(welder.do_job(tool, user, src, 2 SECONDS) && state == 0)
-					to_chat(user, SPAN_INFO("You deconstruct the frame."))
-					new /obj/item/stack/sheet/steel(loc, 5)
-					circuit?.forceMove(loc)
-					qdel(src)
-				return TRUE
+/datum/component/construction/machinery/computer_frame
+	steps = list(
+		// Loose frame.
+		list(
+			"key" = /decl/tool/wrench,
+			"delay" = 2 SECONDS,
+			"message" = "You wrench the frame into place.",
+			"back_key" = /decl/tool/welder,
+			"back_delay" = 2 SECONDS,
+			"back_message" = "You deconstruct the frame.",
+			"icon_state" = "0"
+		),
+		// Frame wrenched into place.
+		list(
+			"key" = /obj/item/circuitboard,
+			"action" = CONSTRUCTION_ACTION_MOVE_INSIDE,
+			"message" = "You place the circuit board inside the frame.",
+			"back_key" = /decl/tool/wrench,
+			"back_delay" = 2 SECONDS,
+			"back_message" = "You unfasten the frame.",
+			"icon_state" = "0"
+		),
+		// Circuit board placed.
+		list(
+			"key" = /decl/tool/screwdriver,
+			"message" = "You screw the circuit board into place.",
+			"back_key" = /decl/tool/crowbar,
+			"back_message" = "You remove the circuit board.",
+			"icon_state" = "1"
+		),
+		// Circuit board fastened.
+		list(
+			"key" = /obj/item/stack/cable_coil,
+			"amount" = 5,
+			"delay" = 2 SECONDS,
+			"message" = "You add cables to the frame.",
+			"back_key" = /decl/tool/screwdriver,
+			"back_message" = "You unfasten the circuit board.",
+			"icon_state" = "2"
+		),
+		// Cables added.
+		list(
+			"key" = /obj/item/stack/sheet/glass,
+			"amount" = 2,
+			"delay" = 2 SECONDS,
+			"message" = "You put in the glass panel.",
+			"not_enough_message" = "You need two sheets of glass to do this.",
+			"back_key" = /decl/tool/wirecutters,
+			"back_message" = "You remove the cables.",
+			"icon_state" = "3"
+		),
+		// Glass panel added.
+		list(
+			"key" = /decl/tool/screwdriver,
+			"message" = "You connect the monitor.",
+			"back_key" = /decl/tool/crowbar,
+			"back_message" = "You remove the glass panel.",
+			"icon_state" = "4"
+		)
+	)
 
-		if(1)
-			if(iswrench(tool))
-				var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(wrench.do_job(tool, user, src, 2 SECONDS) && state == 1)
-					to_chat(user, SPAN_INFO("You unfasten the frame."))
-					anchored = FALSE
-					state = 0
-				return TRUE
-
-			if(isscrewdriver(tool) && isnotnull(circuit))
-				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(screwdriver.do_job(tool, user, src, message = SPAN_INFO("You screw the circuit board into place.")))
-					state = 2
-					icon_state = "2"
-				return TRUE
-
-			if(iscrowbar(tool) && isnotnull(circuit))
-				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(crowbar.do_job(tool, user, src, message = SPAN_INFO("You remove the circuit board.")))
-					icon_state = "0"
-					circuit.forceMove(loc)
-					circuit = null
-				return TRUE
-
-		if(2)
-			if(isscrewdriver(tool) && isnotnull(circuit))
-				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(screwdriver.do_job(tool, user, src, message = SPAN_INFO("You unfasten the circuit board.")))
-					state = 1
-					icon_state = "1"
-				return TRUE
-
-			if(iscable(tool))
-				var/decl/tool/cable_coil/cable = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(cable.do_job(tool, user, src, 2 SECONDS, amount = 5) && state == 2 && cable.use_up(tool, 5))
-					to_chat(user, SPAN_INFO("You add cables to the frame."))
-					state = 3
-					icon_state = "3"
-				return TRUE
-
-		if(3)
-			if(iswirecutter(tool))
-				var/decl/tool/wirecutters/wirecutters = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(wirecutters.do_job(tool, user, src, message = SPAN_INFO("You remove the cables.")))
-					state = 2
-					icon_state = "2"
-					new /obj/item/stack/cable_coil(loc, 5)
-				return TRUE
-
-		if(4)
-			if(iscrowbar(tool))
-				var/decl/tool/crowbar/crowbar = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(crowbar.do_job(tool, user, src, message = SPAN_INFO("You remove the glass panel.")))
-					state = 3
-					icon_state = "3"
-					new /obj/item/stack/sheet/glass(loc, 2)
-				return TRUE
-
-			if(isscrewdriver(tool))
-				var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-				if(screwdriver.do_job(tool, user, src, message = SPAN_INFO("You connect the monitor.")))
-					finish()
-				return TRUE
-
+/datum/component/construction/machinery/computer_frame/initialise()
+	var/obj/structure/computerframe/frame = parent_datum
+	if(frame.anchored) // Some of the ones on the maps are already wrenched into place.
+		index++
 	return ..()
 
-/obj/structure/computerframe/attack_by(obj/item/I, mob/user)
-	if(state == 1 && istype(I, /obj/item/circuitboard) && isnull(circuit))
-		var/obj/item/circuitboard/board = I
-		if(board.board_type != "computer")
+/datum/component/construction/machinery/computer_frame/use_item(diff, obj/item/used_item, mob/living/user)
+	if(istype(used_item, /obj/item/circuitboard))
+		var/obj/item/circuitboard/board = used_item
+		if(board.board_type != "computer" || isnull(board.build_path))
 			to_chat(user, SPAN_WARNING("This frame does not accept circuit boards of this type!"))
-			return TRUE
-		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-		to_chat(user, SPAN_INFO("You place the circuit board inside the frame."))
-		icon_state = "1"
-		circuit = board
-		user.drop_item()
-		board.forceMove(src)
-		return TRUE
-
-	if(state == 3 && istype(I, /obj/item/stack/sheet/glass))
-		var/obj/item/stack/sheet/glass/sheets = I
-		if(sheets.amount < 2)
-			to_chat(user, SPAN_WARNING("You need two sheets of glass to do this."))
-			return TRUE
-		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-		if(do_after(user, 2 SECONDS, src, bar_over_user = TRUE) && !GC_DESTROYED(src) && state == 3 && sheets.use(2))
-			to_chat(user, SPAN_INFO("You put in the glass panel."))
-			state = 4
-			icon_state = "4"
-		return TRUE
-
+			return FALSE
+		playsound(parent_datum, 'sound/items/Deconstruct.ogg', 50, 1)
 	return ..()
 
-// Replaces this with the computer that its circuit board is for.
-/obj/structure/computerframe/proc/finish()
-	var/B = new circuit.build_path(loc)
-	if(istype(circuit, /obj/item/circuitboard/supplycomp))
-		var/obj/machinery/computer/supplycomp/SC = B
-		var/obj/item/circuitboard/supplycomp/C = circuit
-		SC.can_order_contraband = C.contraband_enabled
-	else if(istype(circuit, /obj/item/circuitboard/security))
-		var/obj/machinery/computer/security/C = B
-		var/obj/item/circuitboard/security/CB = circuit
-		C.network = CB.network
-	qdel(src)
+/datum/component/construction/machinery/computer_frame/show_message(message, mob/living/user)
+	return ..(SPAN_INFO(message), user)
+
+/datum/component/construction/machinery/computer_frame/update_holder()
+	. = ..()
+	var/obj/structure/computerframe/frame = parent_datum
+	frame.anchored = index > 1
+	if(!frame.anchored) // It can't stay on a wall if it's loose.
+		frame.pixel_x = 0
+		frame.pixel_y = 0
+
+/datum/component/construction/machinery/computer_frame/on_fully_undone()
+	new /obj/item/stack/sheet/steel(GET_TURF(parent_datum), 5)
+	qdel(parent_datum)
+
+// Replaces the frame with the computer that its circuit board is for.
+/datum/component/construction/machinery/computer_frame/spawn_result()
+	var/obj/structure/computerframe/frame = parent_datum
+	var/obj/item/circuitboard/board = locate() in frame
+	var/obj/machinery/computer = board.build_machine(frame)
+	computer.pixel_x = frame.pixel_x
+	computer.pixel_y = frame.pixel_y
+	qdel(frame)
+
+/*
+ * Dismantling Computers
+ *
+ * These only need their monitor disconnected, which leaves a computer frame with everything else still in place.
+ */
+/datum/component/construction/machinery/dismantling/computer
+	steps = list(
+		list(
+			"back_key" = /decl/tool/screwdriver,
+			"back_delay" = 2 SECONDS,
+			"back_message" = "You disconnect the monitor."
+		)
+	)
+
+/datum/component/construction/machinery/dismantling/computer/show_message(message, mob/living/user)
+	var/obj/machinery/computer = parent_datum
+	return ..(SPAN_NOTICE(computer.stat & BROKEN ? "The broken glass falls out." : message), user)
+
+// The frame keeps the circuit board, and only needs its last step to be done again or the glass as well if that was broken.
+/datum/component/construction/machinery/dismantling/computer/create_frame()
+	var/obj/machinery/computer = parent_datum
+	var/obj/structure/computerframe/frame = new /obj/structure/computerframe(computer.loc)
+	var/obj/item/circuitboard/board = locate() in computer.component_parts
+	board.save_settings(computer)
+	computer.component_parts.Remove(board)
+	board.forceMove(frame)
+
+	GET_COMPONENT_FROM(construction, /datum/component/construction/machinery/computer_frame, frame)
+	construction.index = length(construction.steps)
+	if(computer.stat & BROKEN)
+		construction.index--
+		new /obj/item/shard(computer.loc)
+	construction.update_holder()
+
+	// Some of them are on a wall.
+	frame.pixel_x = computer.pixel_x
+	frame.pixel_y = computer.pixel_y

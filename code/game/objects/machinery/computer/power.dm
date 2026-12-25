@@ -8,6 +8,10 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/powermonitor
+	dismantling_type = /datum/component/construction/machinery/dismantling/computer
+
 	power_state = USE_POWER_ACTIVE
 	power_usage = alist(
 		USE_POWER_IDLE = 20,
@@ -39,37 +43,6 @@
 	if(stat & (BROKEN|NOPOWER))
 		return
 	interact(user)
-
-/obj/machinery/power/monitor/attack_tool(obj/item/tool, mob/user)
-	if(isscrewdriver(tool))
-		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		if(screwdriver.do_job(tool, user, src, 2 SECONDS))
-			if(stat & BROKEN)
-				FEEDBACK_BROKEN_GLASS_FALLS(user)
-				var/obj/structure/computerframe/frame = new /obj/structure/computerframe(loc)
-				new /obj/item/shard(loc)
-				var/obj/item/circuitboard/powermonitor/board = new /obj/item/circuitboard/powermonitor(frame)
-				for(var/obj/C in src)
-					C.forceMove(loc)
-				frame.circuit = board
-				frame.state = 3
-				frame.icon_state = "3"
-				frame.anchored = TRUE
-				qdel(src)
-			else
-				FEEDBACK_DISCONNECT_MONITOR(user)
-				var/obj/structure/computerframe/frame = new /obj/structure/computerframe(loc)
-				var/obj/item/circuitboard/powermonitor/board = new /obj/item/circuitboard/powermonitor(frame)
-				for (var/obj/C in src)
-					C.forceMove(loc)
-				frame.circuit = board
-				frame.state = 4
-				frame.icon_state = "4"
-				frame.anchored = TRUE
-				qdel(src)
-		return TRUE
-
-	return ..()
 
 /obj/machinery/power/monitor/attack_by(obj/item/I, mob/user)
 	. = attack_hand(user)

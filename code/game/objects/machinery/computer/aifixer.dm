@@ -1,7 +1,7 @@
 /obj/machinery/computer/aifixer
 	name = "\improper AI system integrity restorer"
 	icon_state = "ai-fixer"
-	circuit = /obj/item/circuitboard/aifixer
+	board_path = /obj/item/circuitboard/aifixer
 	req_access = list(ACCESS_CAPTAIN, ACCESS_ROBOTICS, ACCESS_BRIDGE)
 
 	var/mob/living/silicon/ai/occupant = null

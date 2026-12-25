@@ -4,7 +4,7 @@
 	name = "prisoner management"
 	icon_state = "explosive"
 	req_access = list(ACCESS_ARMOURY)
-	circuit = /obj/item/circuitboard/prisoner
+	board_path = /obj/item/circuitboard/prisoner
 
 	var/id = 0.0
 	var/temp = null

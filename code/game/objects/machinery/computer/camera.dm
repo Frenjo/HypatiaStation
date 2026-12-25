@@ -7,7 +7,7 @@
 
 	light_color = "#a91515"
 
-	circuit = /obj/item/circuitboard/security
+	board_path = /obj/item/circuitboard/security
 
 	var/obj/machinery/camera/current = null
 	var/last_pic = 1.0

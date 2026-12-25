@@ -2,7 +2,7 @@
 	name = "arcade machine"
 	desc = "Does not support Pin ball."
 	icon_state = "arcade"
-	circuit = /obj/item/circuitboard/arcade
+	board_path = /obj/item/circuitboard/arcade
 
 	var/enemy_name = "Space Villian"
 	var/temp = "Winners Don't Use Spacedrugs" //Temporary message, for attack messages, etc
@@ -39,7 +39,11 @@
 	var/turtle = 0
 
 /obj/machinery/computer/arcade/New()
-	..()
+	. = ..()
+	choose_enemy()
+
+// Picks a random enemy, and names the game after it.
+/obj/machinery/computer/arcade/proc/choose_enemy()
 	var/name_action
 	var/name_part1
 	var/name_part2
@@ -52,6 +56,10 @@
 	src.enemy_name = replacetext((name_part1 + name_part2), "the ", "")
 	src.name = (name_action + name_part1 + name_part2)
 
+
+// Every one of these gets a new name along with its new enemy.
+/obj/machinery/computer/arcade/get_board_settings()
+	return list()
 
 /obj/machinery/computer/arcade/attack_ai(mob/user)
 	return src.attack_hand(user)
@@ -132,7 +140,7 @@
 		turtle = 0
 
 		if(emagged)
-			src.New()
+			choose_enemy()
 			emagged = 0
 
 	src.add_fingerprint(usr)
@@ -151,9 +159,9 @@
 				new /obj/item/clothing/head/collectable/petehat(src.loc)
 				message_admins("[key_name_admin(usr)] has outbombed Cuban Pete and been awarded a bomb.")
 				log_game("[key_name_admin(usr)] has outbombed Cuban Pete and been awarded a bomb.")
-				src.New()
+				choose_enemy()
 				emagged = 0
-			else if(!length(contents))
+			else if(!length(contents - component_parts))
 				feedback_inc("arcade_win_normal")
 				var/prizeselect = pickweight(prizes)
 				new prizeselect(src.loc)
@@ -166,7 +174,7 @@
 
 			else
 				feedback_inc("arcade_win_normal")
-				var/atom/movable/prize = pick(contents)
+				var/atom/movable/prize = pick(contents - component_parts)
 				prize.forceMove(loc)
 
 	else if (emagged && (turtle >= 4))

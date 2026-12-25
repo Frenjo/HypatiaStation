@@ -4,7 +4,7 @@
 	desc = "Used to remotely lockdown or detonate linked cyborgs."
 	icon_state = "robot"
 	req_access = list(ACCESS_ROBOTICS)
-	circuit = /obj/item/circuitboard/robotics
+	board_path = /obj/item/circuitboard/robotics
 
 	var/id = 0.0
 	var/temp = null

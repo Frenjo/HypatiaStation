@@ -8,7 +8,7 @@
 	icon_state = "comm_logs"
 	req_access = list(ACCESS_TCOMSAT)
 
-	circuit = /obj/item/circuitboard/comm_server
+	board_path = /obj/item/circuitboard/comm_server
 
 	var/screen = SERVER_SCREEN_MAIN_MENU	// the screen number:
 	var/list/servers = list()				// the servers located by the computer

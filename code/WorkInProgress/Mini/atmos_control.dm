@@ -7,7 +7,7 @@
 	icon_state = "computer_generic"
 	density = TRUE
 	anchored = TRUE
-	circuit = /obj/item/circuitboard/atmoscontrol
+	board_path = /obj/item/circuitboard/atmoscontrol
 	req_access = list(ACCESS_CE)
 
 	var/obj/machinery/air_alarm/current

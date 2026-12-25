@@ -300,6 +300,7 @@
 #include "code\game\datums\components\grudge_holder.dm"
 #include "code\game\datums\components\gun_holster.dm"
 #include "code\game\datums\components\listen_and_repeat.dm"
+#include "code\game\datums\components\machinery_construction.dm"
 #include "code\game\datums\components\material_container.dm"
 #include "code\game\datums\components\musical_instrument.dm"
 #include "code\game\datums\components\ranged_attacker.dm"

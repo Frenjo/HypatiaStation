@@ -4,7 +4,7 @@
 	name = "pod launch control"
 	desc = "A control for launching pods. Some people prefer firing mechas."
 	icon_state = "computer_generic"
-	circuit = /obj/item/circuitboard/pod
+	board_path = /obj/item/circuitboard/pod
 	var/id = 1.0
 	var/obj/machinery/mass_driver/connected = null
 	var/timing = 0.0
@@ -18,6 +18,9 @@
 	FOR_MACHINES_TYPED(driver, /obj/machinery/mass_driver)
 		if(driver.id == id)
 			connected = driver
+
+/obj/machinery/computer/pod/get_board_settings()
+	return ..() + nameof(id)
 
 /obj/machinery/computer/pod/proc/alarm()
 	if(stat & (NOPOWER|BROKEN))
@@ -187,7 +190,7 @@
 /obj/machinery/computer/pod/old
 	icon_state = "old"
 	name = "DoorMex Control Computer"
-	circuit = /obj/item/circuitboard/olddoor
+	board_path = /obj/item/circuitboard/olddoor
 	title = "Door Controls"
 
 
@@ -195,7 +198,7 @@
 /obj/machinery/computer/pod/old/syndicate
 	name = "ProComp Executive IIc"
 	desc = "The Syndicate operate on a tight budget. Operates external airlocks."
-	circuit = /obj/item/circuitboard/syndicatedoor
+	board_path = /obj/item/circuitboard/syndicatedoor
 	title = "External Airlock Controls"
 	req_access = list(ACCESS_SYNDICATE)
 
@@ -208,5 +211,5 @@
 
 /obj/machinery/computer/pod/old/swf
 	name = "Magix System IV"
-	circuit = /obj/item/circuitboard/swfdoor
+	board_path = /obj/item/circuitboard/swfdoor
 	desc = "An arcane artifact that holds much magic. Running E-Knock 2.2: Sorceror's Edition"

@@ -1,7 +1,7 @@
 /obj/machinery/computer/cloning
 	name = "cloning console"
 	icon_state = "dna"
-	circuit = /obj/item/circuitboard/cloning
+	board_path = /obj/item/circuitboard/cloning
 	req_access = list(ACCESS_BRIDGE) //Only used for record deletion right now.
 
 	var/obj/machinery/dna_scannernew/scanner = null //Linked scanner. For scanning.
