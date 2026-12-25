@@ -307,21 +307,13 @@ var/list/intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, INTENT_HARM)
 			return TRUE
 	return FALSE
 
-/mob/proc/is_same_faction(list/factions_to_check)
-	if(isnull(factions_to_check))
-		return FALSE
-	if(!islist(factions_to_check))
-		return FALSE
-	for(var/faction in factions)
-		for(var/faction_to_check in factions_to_check)
-			if(faction != faction_to_check)
-				continue
-			return TRUE
-	return FALSE
-
 /proc/notify_ghosts(message, sound = null) // Easy notification of ghosts.
 	for(var/mob/dead/ghost/casper in GLOBL.player_list)
 		if(isnotnull(casper.client))
 			to_chat(casper, SPAN("ghostalert", message))
 			if(isnotnull(sound))
 				SOUND_TO(casper, sound)
+
+// Returns TRUE if the provided item is one of our own organs, rather than something that we're carrying.
+/mob/proc/is_own_organ(obj/item/item)
+	return FALSE

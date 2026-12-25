@@ -562,7 +562,7 @@ var/list/admin_verbs_mod = list(
 
 	var/datum/disease/D = input(src, "Choose the disease to give to that guy", "ACHOO") as null | anything in GLOBL.diseases
 	if(!D) return
-	T.contract_disease(new D, 1)
+	astype(T, /mob/living)?.contract_disease(new D, 1)
 	feedback_add_details("admin_verb","GD") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	log_admin("[key_name(usr)] gave [key_name(T)] the disease [D].")
 	message_admins("\blue [key_name_admin(usr)] gave [key_name(T)] the disease [D].", 1)

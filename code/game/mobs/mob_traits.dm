@@ -124,7 +124,7 @@
  * Disabilities
  */
 // Cures every disability, no matter what caused it.
-/mob/proc/cure_disabilities()
+/mob/living/proc/cure_disabilities()
 	disabilities = 0
 	cure_trait(/decl/trait/blind)
 	cure_trait(/decl/trait/deaf)

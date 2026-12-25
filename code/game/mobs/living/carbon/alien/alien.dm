@@ -45,8 +45,8 @@
 		if((!(yes) || now_pushing))
 			return
 		now_pushing = 1
-		if(ismob(AM))
-			var/mob/tmob = AM
+		if(isliving(AM))
+			var/mob/living/tmob = AM
 			if(ishuman(tmob) && (MUTATION_FAT in tmob.mutations))
 				if(prob(70))
 					to_chat(src, SPAN_DANGER("You fail to push [tmob]'s fat ass out of the way."))

@@ -100,7 +100,7 @@
 		visible_message(SPAN_DANGER("[M] bursts out of [src]!"))
 	. = ..(null, 1)
 
-/mob/living/carbon/attack_hand(mob/M)
+/mob/living/carbon/attack_hand(mob/living/carbon/M)
 	if(!iscarbon(M))
 		return
 
@@ -117,7 +117,7 @@
 		if(D.spread_by_touch())
 			contract_disease(D, 0, 1, CONTACT_HANDS)
 
-/mob/living/carbon/attack_paw(mob/M)
+/mob/living/carbon/attack_paw(mob/living/carbon/M)
 	if(!iscarbon(M))
 		return
 

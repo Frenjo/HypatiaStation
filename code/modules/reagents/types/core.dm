@@ -10,8 +10,8 @@
 	glass_desc = "Are you sure this is tomato juice?"
 	glass_icon_state = "glass_red"
 
-/datum/reagent/blood/reaction_mob(mob/M, method = TOUCH, volume)
-	if(isnull(data))
+/datum/reagent/blood/reaction_mob(mob/living/M, method = TOUCH, volume)
+	if(isnull(data) || !isliving(M))
 		return
 
 	if(data["viruses"])
@@ -96,8 +96,8 @@
 	reagent_state = REAGENT_LIQUID
 	color = "#C81040" // rgb: 200, 16, 64
 
-/datum/reagent/vaccine/reaction_mob(mob/M, method = TOUCH, volume)
-	if(isnotnull(data) && method == INGEST)
+/datum/reagent/vaccine/reaction_mob(mob/living/M, method = TOUCH, volume)
+	if(isnotnull(data) && method == INGEST && isliving(M))
 		for(var/datum/disease/D in M.viruses)
 			if(istype(D, /datum/disease/advance))
 				var/datum/disease/advance/A = D

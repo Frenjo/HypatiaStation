@@ -1,9 +1,9 @@
 //Methods that need to be cleaned.
 /* INFORMATION
-Put (mob/proc)s here that are in dire need of a code cleanup.
+Put (mob/living/proc)s here that are in dire need of a code cleanup.
 */
 
-/mob/proc/has_disease(datum/disease/virus)
+/mob/living/proc/has_disease(datum/disease/virus)
 	for(var/datum/disease/D in viruses)
 		if(D.IsSame(virus))
 			//error("[D.name]/[D.type] is the same as [virus.name]/[virus.type]")
@@ -11,11 +11,11 @@ Put (mob/proc)s here that are in dire need of a code cleanup.
 	return FALSE
 
 // Returns TRUE if our clothes stop a disease from getting in through the provided part of our body.
-/mob/proc/clothing_stops_disease(body_part)
+/mob/living/proc/clothing_stops_disease(body_part)
 	return FALSE
 
 // This proc has some procs that should be extracted from it. I believe we can develop some helper procs from it - Rockdtben
-/mob/proc/contract_disease(datum/disease/virus, skip_this = 0, force_species_check = 1, spread_type = -5)
+/mob/living/proc/contract_disease(datum/disease/virus, skip_this = 0, force_species_check = 1, spread_type = -5)
 	//to_world("Contract_disease called by [src] with virus [virus]")
 	if(stat >= DEAD)
 		//to_world("He's dead jim.")

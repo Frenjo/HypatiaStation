@@ -2,8 +2,9 @@
 	if(isnotnull(hud_used?.pain))
 		flick("pain", hud_used.pain)
 
-/mob/var/last_pain_message = ""
-/mob/var/next_pain_time = 0
+/mob/living/carbon/human
+	var/last_pain_message = ""
+	var/next_pain_time = 0
 
 // partname is the name of a body part
 // amount is a num from 1 to 100

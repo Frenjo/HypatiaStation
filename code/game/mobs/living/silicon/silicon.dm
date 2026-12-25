@@ -27,6 +27,11 @@
 	var/list/lawcheck = list() // Starts from law zero, so this is always one ahead of the law's number.
 	var/list/ioncheck = list()
 
+	// Generic list for proc holders. Only way I can see to enable certain verbs/procs. Should be modified if needed.
+	// Unlike the spell list, this would only store the object in contents, not an object in itself.
+	// It's also possible to attach verb procs from these objects to right-click menus, which requires creating a verb for the object proc holder.
+	var/list/proc_holder_list = list() // Right now unused.
+
 /mob/living/silicon/New()
 	LAZYINITALIST(hud_list)
 	speech_synthesizer_langs = list()

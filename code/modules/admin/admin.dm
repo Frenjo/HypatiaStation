@@ -877,7 +877,7 @@ var/global/floorIsLava = 0
 			return 2
 		return 1
 
-	for(var/datum/disease/D in M.viruses)
+	for(var/datum/disease/D in astype(M, /mob/living)?.viruses)
 		if(istype(D, /datum/disease/jungle_fever))
 			if(IS_GAME_MODE(/datum/game_mode/monkey))
 				return 2

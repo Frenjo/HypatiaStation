@@ -162,7 +162,7 @@
 
 	// Anything that was stuck in us has just fallen out.
 	embedded.Cut()
-	verbs.Remove(/mob/proc/yank_out_object)
+	verbs.Remove(/mob/living/proc/yank_out_object)
 	if(length(pinned))
 		pinned.Cut()
 		anchored = FALSE

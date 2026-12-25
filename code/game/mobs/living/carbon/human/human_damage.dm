@@ -316,7 +316,7 @@ This function restores all organs.
 	limb.implants += weapon
 	visible_message(SPAN_DANGER("\The [weapon] sticks in the wound!"))
 	embedded_flag = 1
-	verbs |= /mob/proc/yank_out_object
+	verbs |= /mob/living/proc/yank_out_object
 	weapon.add_blood(src)
 	weapon.forceMove(src)
 

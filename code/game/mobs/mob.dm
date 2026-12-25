@@ -1,6 +1,5 @@
 /mob/New()
 	. = ..()
-	move_intent = GET_DECL_INSTANCE(/decl/move_intent/run) // Sets the initial move_intent.
 	GLOBL.mob_list.Add(src)
 	if(stat == DEAD)
 		GLOBL.dead_mob_list.Add(src)
@@ -11,9 +10,6 @@
 	QDEL_NULL(hud_used)
 	if(mind?.current == src)
 		spellremove(src)
-	for_no_type_check(var/datum/disease/D, viruses)
-		viruses.Remove(D)
-		D.cure(0)
 	ghostize()
 	for(var/effect_type in status_effects)
 		var/datum/status_effect/effect = status_effects[effect_type]
@@ -111,7 +107,7 @@
 	return buckled ? FULLY_BUCKLED : UNBUCKLED
 
 /mob/proc/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
-	if(stat || is_paralysed() || is_stunned() || is_weakened() || resting || is_sleeping() || has_trait(/decl/trait/fake_death))
+	if(stat || is_paralysed() || is_stunned() || is_weakened() || is_sleeping() || has_trait(/decl/trait/fake_death))
 		return TRUE
 
 	if((incapacitation_flags & INCAPACITATION_RESTRAINED) && restrained())
@@ -229,22 +225,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		client.set_eye(src, MOB_PERSPECTIVE)
 	else
 		client.set_eye(loc, EYE_PERSPECTIVE)
-
-/mob/proc/show_inv(mob/user)
-	user.set_machine(src)
-	var/dat = {"
-	<B><HR><FONT size=3>[name]</FONT></B>
-	<BR><HR>
-	<BR><B>Head(Mask):</B> <A href='byond://?src=\ref[src];item=mask'>[(wear_mask ? wear_mask : "Nothing")]</A>
-	<BR><B>Left Hand:</B> <A href='byond://?src=\ref[src];item=l_hand'>[(l_hand ? l_hand  : "Nothing")]</A>
-	<BR><B>Right Hand:</B> <A href='byond://?src=\ref[src];item=r_hand'>[(r_hand ? r_hand : "Nothing")]</A>
-	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[(back ? back : "Nothing")]</A> [(istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !internal) ? " <A href='byond://?src=\ref[src];item=internal'>Set Internal</A>" : ""]
-	<BR>[internal ? "<A href='byond://?src=\ref[src];item=internal'>Remove Internal</A>" : ""]
-	<BR><A href='byond://?src=\ref[src];item=pockets'>Empty Pockets</A>
-	<BR><A href='byond://?src=\ref[user];refresh=1'>Refresh</A>
-	<BR>"}
-	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
-	onclose(user, "mob[name]")
 
 //mob verbs are faster than object verbs. See http://www.byond.com/forum/?post=1326139&page=2#comment8198716 for why this isn't atom/verb/examine()
 /mob/verb/examinate(atom/A as mob|obj|turf in view())
@@ -577,6 +557,10 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 /mob/proc/pull_damage()
 	return FALSE
 
+// Shows the provided mob what we're wearing, so that they can take it off us.
+/mob/proc/show_inv(mob/user)
+	return
+
 /mob/MouseDrop(mob/M)
 	..()
 	if(M != usr)
@@ -607,8 +591,8 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		to_chat(usr, SPAN_NOTICE("It won't budge!"))
 		return
 
-	var/mob/M = AM
-	if(ismob(AM))
+	if(isliving(AM))
+		var/mob/living/M = AM
 		if(!iscarbon(src))
 			M.LAssailant = null
 		else
@@ -690,8 +674,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		return FALSE
 	if(anchored)
 		return FALSE
-	if(monkeyizing)
-		return FALSE
 	if(restrained())
 		return FALSE
 	return TRUE
@@ -710,50 +692,8 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		GLOBL.dead_mob_list.Remove(src)
 		GLOBL.living_mob_list |= src
 
-//Updates canmove, lying and icons. Could perhaps do with a rename but I can't think of anything to describe it.
+// Works out whether we can move, and returns the result.
 /mob/proc/update_canmove()
-	if(buckled)
-		anchored = TRUE
-		canmove = FALSE
-		if(istype(buckled, /obj/structure/stool/bed/chair))
-			lying = FALSE
-		else
-			lying = TRUE
-	else if(stat || is_weakened() || is_paralysed() || resting || is_sleeping() || has_trait(/decl/trait/fake_death))
-		lying = TRUE
-		canmove = FALSE
-	else if(is_stunned())
-//		lying = 0
-		canmove = FALSE
-	else if(captured)
-		anchored = TRUE
-		canmove = FALSE
-		lying = FALSE
-	else
-		lying = !can_stand
-		canmove = has_limbs
-
-	if(lying)
-		density = FALSE
-		drop_l_hand()
-		drop_r_hand()
-	else
-		density = initial(density)
-
-	for(var/obj/item/grab/G in grabbed_by)
-		if(G.state >= GRAB_AGGRESSIVE)
-			canmove = FALSE
-			break
-
-	//Temporarily moved here from the various life() procs
-	//I'm fixing stuff incrementally so this will likely find a better home.
-	//It just makes sense for now. ~Carn
-	if(update_icon)	//forces a full overlay update
-		update_icon = 0
-		regenerate_icons()
-	else if(lying != lying_prev)
-		update_icons()
-
 	return canmove
 
 /mob/verb/eastface()
@@ -814,85 +754,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 // Returns the part of the body that the mob is aiming for, anything without a HUD to pick one always goes for the chest.
 /mob/proc/get_target_zone()
 	return hud_used?.zone_sel?.selecting || "chest"
-
-/mob/proc/get_visible_implants(class = 0)
-	var/list/visible_implants = list()
-	for(var/obj/item/O in embedded)
-		if(O.w_class > class)
-			visible_implants.Add(O)
-	return visible_implants
-
-/mob/proc/yank_out_object()
-	set category = null
-	set name = "Yank Out Object"
-	set desc = "Remove an embedded item at the cost of bleeding and pain."
-	set src in view(1)
-
-	if(!isliving(usr) || usr.next_move > world.time)
-		return
-	usr.next_move = world.time + 20
-
-	if(usr.stat == UNCONSCIOUS)
-		to_chat(usr, "You are unconscious and cannot do that!")
-		return
-
-	if(usr.restrained())
-		to_chat(usr, "You are restrained and cannot do that!")
-		return
-
-	var/mob/S = src
-	var/mob/U = usr
-	var/list/valid_objects = list()
-	var/self = FALSE
-
-	if(S == U)
-		self = TRUE // Removing object from yourself.
-
-	valid_objects = get_visible_implants(1)
-	if(!length(valid_objects))
-		if(self)
-			to_chat(src, "You have nothing stuck in your body that is large enough to remove.")
-		else
-			to_chat(U, "[src] has nothing stuck in their wounds that is large enough to remove.")
-		return
-
-	var/obj/item/selection = input(usr, "What do you want to yank out?", "Embedded objects") in valid_objects
-
-	if(self)
-		to_chat(src, SPAN_WARNING("You attempt to get a good grip on the [selection] in your body."))
-	else
-		to_chat(U, SPAN_WARNING("You attempt to get a good grip on the [selection] in [S]'s body."))
-
-	if(!do_after(U, 80))
-		return
-	if(!selection || !S || !U)
-		return
-
-	if(self)
-		visible_message(SPAN_DANGER("[src] rips [selection] out of their body."), SPAN_DANGER("You rip [selection] out of your body."))
-	else
-		visible_message(SPAN_DANGER("[usr] rips [selection] out of [src]'s body."), SPAN_DANGER("[usr] rips [selection] out of your body."))
-	valid_objects = get_visible_implants(0)
-	if(length(valid_objects) == 1) //Yanking out last object - removing verb.
-		verbs.Remove(/mob/proc/yank_out_object)
-
-	on_object_yanked(selection)
-	selection.forceMove(GET_TURF(src))
-
-	unpin(selection)
-	return TRUE
-
-// Called when the provided object is no longer inside of us, so it can't pin us to a wall anymore.
-/mob/proc/unpin(obj/object)
-	if(!(object in pinned))
-		return
-	pinned.Remove(object)
-	if(!length(pinned))
-		anchored = FALSE
-
-// Called when somebody yanks the provided object out of us, just before it leaves our body.
-/mob/proc/on_object_yanked(obj/item/object)
-	return
 
 /mob/proc/updateicon()
 	return

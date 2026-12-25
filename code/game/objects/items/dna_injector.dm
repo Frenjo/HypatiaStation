@@ -65,7 +65,7 @@
 	else
 		return buf.dna.SetUIValue(real_block,val)
 
-/obj/item/dnainjector/proc/inject(mob/M, mob/user)
+/obj/item/dnainjector/proc/inject(mob/living/M, mob/user)
 	if(isliving(M))
 		M.radiation += rand(5,20)
 

@@ -1,4 +1,11 @@
+/mob/living/New()
+	. = ..()
+	move_intent = GET_DECL_INSTANCE(/decl/move_intent/run) // Sets the initial move_intent.
+
 /mob/living/Destroy()
+	for_no_type_check(var/datum/disease/D, viruses)
+		viruses.Remove(D)
+		D.cure(0)
 	for_no_type_check(var/datum/action/action, actions?.Copy())
 		if(action.target == src) // Nothing else is going to delete our own actions.
 			qdel(action)
@@ -450,7 +457,7 @@ default behaviour is:
 		if(L.times_handled && !held_still)
 			L.times_resisted++
 			resisting++
-		for(var/obj/item/grab/G in usr.grabbed_by)
+		for(var/obj/item/grab/G in L.grabbed_by)
 			resisting++
 			switch(G.state)
 				if(GRAB_PASSIVE)
@@ -745,3 +752,63 @@ default behaviour is:
 			set_dir(D)
 			spintime -= speed
 	return
+
+/mob/living/incapacitated(incapacitation_flags = INCAPACITATION_DEFAULT)
+	return resting || ..()
+
+/mob/living/show_inv(mob/user)
+	user.set_machine(src)
+	var/dat = {"
+	<B><HR><FONT size=3>[name]</FONT></B>
+	<BR><HR>
+	<BR><B>Head(Mask):</B> <A href='byond://?src=\ref[src];item=mask'>[(wear_mask ? wear_mask : "Nothing")]</A>
+	<BR><B>Left Hand:</B> <A href='byond://?src=\ref[src];item=l_hand'>[(l_hand ? l_hand  : "Nothing")]</A>
+	<BR><B>Right Hand:</B> <A href='byond://?src=\ref[src];item=r_hand'>[(r_hand ? r_hand : "Nothing")]</A>
+	<BR><B>Back:</B> <A href='byond://?src=\ref[src];item=back'>[(back ? back : "Nothing")]</A> [(istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !internal) ? " <A href='byond://?src=\ref[src];item=internal'>Set Internal</A>" : ""]
+	<BR>[internal ? "<A href='byond://?src=\ref[src];item=internal'>Remove Internal</A>" : ""]
+	<BR><A href='byond://?src=\ref[src];item=pockets'>Empty Pockets</A>
+	<BR><A href='byond://?src=\ref[user];refresh=1'>Refresh</A>
+	<BR>"}
+	SHOW_BROWSER(user, dat, "window=mob[name];size=325x500")
+	onclose(user, "mob[name]")
+
+/mob/living/proc/is_same_faction(list/factions_to_check)
+	if(isnull(factions_to_check))
+		return FALSE
+	if(!islist(factions_to_check))
+		return FALSE
+	for(var/faction in factions)
+		for(var/faction_to_check in factions_to_check)
+			if(faction != faction_to_check)
+				continue
+			return TRUE
+	return FALSE
+
+// Updates the size of a mob by resize amount.
+/mob/living/proc/update_transform(resize = RESIZE_DEFAULT_SIZE)
+	if(resize == RESIZE_DEFAULT_SIZE)
+		return
+
+	var/matrix/new_transform = matrix(transform) //aka transform.Copy()
+	var/current_translation = get_transform_translation_size(current_size)
+	var/changed = FALSE
+
+	if(resize != RESIZE_DEFAULT_SIZE)
+		changed = TRUE
+		var/new_translation = get_transform_translation_size(resize * current_size)
+		if(current_translation) // Scaling also affects translation, so undo the old one beforehand.
+			new_transform.Translate(0, -current_translation)
+		// Applies the new translation.
+		new_transform.Scale(resize)
+		current_size *= resize
+		if(new_translation)
+			new_transform.Translate(0, new_translation)
+
+	if(!changed) // If nothing changed, we don't need to go any further!
+		return
+
+	animate(src, transform = new_transform, time = 2, easing = EASE_IN | EASE_OUT, flags = ANIMATION_PARALLEL)
+
+// Calculates how far vertically the mob's transform should translate according to its size.
+/mob/living/proc/get_transform_translation_size(size)
+	return (size - RESIZE_DEFAULT_SIZE) * 16

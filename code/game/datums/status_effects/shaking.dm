@@ -20,7 +20,8 @@
 
 // Resting makes these wear off faster.
 /datum/status_effect/shaking/get_speed()
-	return owner.resting ? 5 : ..()
+	var/mob/living/living_owner = owner
+	return living_owner.resting ? 5 : ..()
 
 // There's nothing to show until we're strong enough.
 /datum/status_effect/shaking/should_show_alert()

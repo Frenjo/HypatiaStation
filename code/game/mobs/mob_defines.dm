@@ -20,17 +20,14 @@
 	var/use_me = TRUE //Allows all mobs to use the me verb by default, will have to manually specify they cannot
 
 	var/computer_id = null
-	var/lastattacker = null
 	var/attack_log = list()
 
 	var/obj/machinery/machine = null
 	var/other_mobs = null
 	var/memory = ""
 
-	var/disabilities = 0	//Carbon
 	var/atom/movable/pulling = null
 	var/next_move = null
-	var/monkeyizing = null	//Carbon
 
 	var/hand = null
 
@@ -39,16 +36,9 @@
 
 	var/blinded = null
 
-
-	var/resting = 0			//Carbon
 	var/lying = 0
-	var/lying_prev = 0
 	var/canmove = TRUE
-	var/unacidable = 0
-	var/list/pinned = list()			// List of things pinning this creature to walls (see living_defense.dm)
-	var/list/embedded = list()			// Embedded items, since simple mobs don't have organs.
 	var/list/languages = list()			// For speaking/listening.
-	var/list/abilities = list()			// For species-derived or admin-given powers.
 	var/list/speak_emote = list("says")	// Verbs used when speaking. Defaults to 'say' if speak_emote is null.
 	var/emote_type = 1		// Define emote default type, 1 for seen emotes, 2 for heard emotes
 
@@ -56,20 +46,11 @@
 
 	var/timeofdeath = 0.0//Living
 
-	var/bodytemperature = 310.055	//98.7 F
-
 	var/shakecamera = 0
 	var/a_intent = "help"	//Living
 
-	var/decl/move_intent/move_intent	//Living
-	var/list/move_intents = list(
-		/decl/move_intent/run,
-		/decl/move_intent/walk
-	)
-
 	var/lastKnownIP = null
 	var/obj/structure/stool/bed/buckled = null	//Living
-	var/obj/item/tank/internal = null	//Human/Monkey
 	var/datum/storage/s_active = null	//Carbon
 
 	// The typepath of the HUD used by the mob.
@@ -86,8 +67,6 @@
 
 	var/datum/hud/hud_used = null
 
-	var/list/grabbed_by = list()
-
 	// How many things are being done to us that we could stop by resisting, see do_mob().
 	var/times_handled = 0
 	// How many times we've stopped them.
@@ -97,54 +76,18 @@
 
 	var/in_throw_mode = 0
 
-	var/coughedtime = null
-
 	var/inertia_dir = 0
 
 	var/datum/dna/dna = null	//Carbon
-	var/radiation = 0.0			//Carbon
 
 	var/list/mutations = list() //Carbon -- Doohl
 	//see: setup.dm for list of mutations
-
-	var/voice_name = "unidentifiable voice"
-
-	var/list/factions = list("neutral") //Used for checking whether hostile simple animals will attack you, possibly more stuff later
-	var/captured = 0 //Functionally, should give the same effect as being buckled into a chair when true.
-
-//Generic list for proc holders. Only way I can see to enable certain verbs/procs. Should be modified if needed.
-	var/list/proc_holder_list = list() // Right now unused.
-	//Also unlike the spell list, this would only store the object in contents, not an object in itself.
-
-	/* Add this line to whatever stat module you need in order to use the proc holder list.
-	Unlike the object spell system, it's also possible to attach verb procs from these objects to right-click menus.
-	This requires creating a verb for the object proc holder.
-
-	if(length(proc_holder_list)) //Generic list for proc_holder objects.
-		for(var/obj/effect/proc_holder/P in proc_holder_list)
-			statpanel("[P.panel]","",P)
-	*/
-
-//The last mob/living/carbon to push/drag/grab this mob (mostly used by slimes friend recognition)
-	var/mob/living/carbon/LAssailant = null
 
 //Wizard mode, but can be used in other modes thanks to the brand new "Give Spell" badmin button
 	var/list/spell_list = list()
 
 //Changlings, but can be used in other modes
 //	var/obj/effect/proc_holder/changpower/list/power_list = list()
-
-//List of active diseases
-
-	var/list/datum/disease/viruses = list() // replaces var/datum/disease/virus
-
-//Monkey/infected mode
-	var/list/resistances = list()
-	var/datum/disease/virus = null
-
-	var/update_icon = 1 //Set to 1 to trigger update_icons() at the next life() call
-
-	var/status_flags = CANSTUN|CANWEAKEN|CANPARALYSE|CANPUSH	//bitflags defining which status effects can be inflicted (replaces canweaken, canstun, etc)
 
 	var/area/lastarea = null
 
@@ -154,12 +97,4 @@
 	var/universal_speak = 0 // Set to 1 to enable the mob to speak to everyone -- TLE
 	var/universal_understand = 0 // Set to 1 to enable the mob to understand everyone, not necessarily speak
 
-	var/has_limbs = 1 //Whether this mob have any limbs he can move with
-	var/can_stand = 1 //Whether this mob have ability to stand
-
 	var/turf/listed_turf = null  //the current turf being examined in the stat panel
-
-	var/list/active_genes = list()
-
-	// Changed with update_transform(resize).
-	var/current_size = RESIZE_DEFAULT_SIZE

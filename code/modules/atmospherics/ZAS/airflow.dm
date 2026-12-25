@@ -5,7 +5,11 @@ Contains helper procs for airflow, handled in /connection_group.
 /mob
 	COOLDOWN_DECLARE(tmp/airflow_stun_cooldown)
 
+// Knocks us over if the air is moving fast enough.
 /mob/proc/airflow_stun()
+	return
+
+/mob/living/airflow_stun()
 	if(stat == DEAD)
 		return FALSE
 	if(!COOLDOWN_FINISHED(src, airflow_stun_cooldown))

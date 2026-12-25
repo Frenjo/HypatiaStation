@@ -38,8 +38,8 @@
 	var/temperature = 300
 
 /obj/projectile/temp/on_hit(atom/target, blocked = 0)//These two could likely check temp protection on the mob
-	if(ismob(target))
-		var/mob/M = target
+	if(isliving(target))
+		var/mob/living/M = target
 		M.bodytemperature = temperature
 	return TRUE
 

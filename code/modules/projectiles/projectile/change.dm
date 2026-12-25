@@ -10,7 +10,7 @@
 /obj/projectile/change/on_hit(atom/change)
 	wabbajack(change)
 
-/obj/projectile/change/proc/wabbajack(mob/M as mob in GLOBL.living_mob_list)
+/obj/projectile/change/proc/wabbajack(mob/living/M as mob in GLOBL.living_mob_list)
 	if(isliving(M) && M.stat != DEAD)
 		if(M.monkeyizing)
 			return

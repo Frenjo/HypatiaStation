@@ -44,7 +44,10 @@
 
 // Returns TRUE if we can't be given an effect.
 /mob/proc/is_immune_to_status_effect(datum/status_effect/effect_type)
-	if(!istype(src, initial(effect_type.required_mob_type)))
+	return !istype(src, initial(effect_type.required_mob_type))
+
+/mob/living/is_immune_to_status_effect(datum/status_effect/effect_type)
+	if(..())
 		return TRUE
 	var/required_flag = initial(effect_type.required_flag)
 	return isnotnull(required_flag) && !(status_flags & required_flag)

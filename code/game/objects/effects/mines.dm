@@ -26,7 +26,7 @@
 		triggered = TRUE
 		call(src, triggerproc)(AM)
 
-/obj/effect/mine/proc/triggerrad(mob/victim)
+/obj/effect/mine/proc/triggerrad(mob/living/victim)
 	make_sparks(3, TRUE, src)
 	victim.radiation += 50
 	randmutb(victim)

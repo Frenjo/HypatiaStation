@@ -83,8 +83,6 @@
 		return FALSE
 	if(isnull(mob?.loc))
 		return FALSE
-	if(mob.monkeyizing)
-		return FALSE // This is sorta the goto stop mobs from moving var.
 
 	if(!isliving(mob))
 		return mob.Move(new_loc, direction)
@@ -93,6 +91,8 @@
 		return FALSE
 
 	var/mob/living/living_mover = mob
+	if(living_mover.monkeyizing)
+		return FALSE // This is sorta the goto stop mobs from moving var.
 	if(living_mover.incorporeal_move) // Move though walls.
 		process_incorporeal_movement(direction)
 		return FALSE
@@ -148,12 +148,12 @@
 				return FALSE
 			M.stop_pulling()
 
-	if(length(mob.pinned))
-		to_chat(src, SPAN_INFO("You're pinned to a wall by [mob.pinned[1]]!"))
+	if(length(living_mover.pinned))
+		to_chat(src, SPAN_INFO("You're pinned to a wall by [living_mover.pinned[1]]!"))
 		return FALSE
 
 	// We are now going to move.
-	var/new_delay = mob.move_intent.move_delay // Sets the initial move delay.
+	var/new_delay = living_mover.move_intent.move_delay // Sets the initial move delay.
 	mob.last_move_intent = world.time + 10
 	new_delay += mob.movement_delay()
 	mob.glide_size = DELAY_TO_GLIDE_SIZE(new_delay)

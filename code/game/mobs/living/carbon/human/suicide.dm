@@ -1,5 +1,3 @@
-/mob/var/suiciding = 0
-
 // Checks that we're able to commit suicide, and then asks if we're sure. Returns TRUE if we are.
 /mob/living/proc/confirm_suicide()
 	if(stat == DEAD)

@@ -38,5 +38,6 @@
 	uses_colours = TRUE
 
 /decl/hud_element/move_intent/setup(atom/movable/screen/screen, datum/hud/hud)
-	screen.icon_state = hud.owner.move_intent.hud_icon_state
+	var/mob/living/living_owner = hud.owner
+	screen.icon_state = living_owner.move_intent.hud_icon_state
 	hud.move_intent = screen

@@ -61,3 +61,46 @@
 	var/immune_to_ssd = FALSE
 
 	var/losebreath = 0 //Carbon
+
+	// Our diseases, and what we're immune to.
+	var/list/datum/disease/viruses = list() // replaces var/datum/disease/virus
+	var/datum/disease/virus = null
+	var/list/resistances = list()
+
+	// The state that our body is in.
+	var/bodytemperature = 310.055	//98.7 F
+	var/radiation = 0.0
+	var/disabilities = 0
+	var/list/active_genes = list()
+	var/status_flags = CANSTUN|CANWEAKEN|CANPARALYSE|CANPUSH	//bitflags defining which status effects can be inflicted (replaces canweaken, canstun, etc)
+	var/unacidable = 0
+	var/monkeyizing = null // Whether we're in the middle of turning into something else.
+	var/suiciding = 0
+	var/coughedtime = null
+	var/current_size = RESIZE_DEFAULT_SIZE // Changed with update_transform(resize).
+
+	// These decide whether we can stand up and move around, see update_canmove().
+	var/resting = 0
+	var/lying_prev = 0
+	var/has_limbs = 1 //Whether this mob have any limbs he can move with
+	var/can_stand = 1 //Whether this mob have ability to stand
+	var/captured = 0 //Functionally, should give the same effect as being buckled into a chair when true.
+	var/list/grabbed_by = list()
+	var/update_icon = 1 //Set to 1 to trigger update_icons() at the next life() call
+
+	var/decl/move_intent/move_intent
+	var/list/move_intents = list(
+		/decl/move_intent/run,
+		/decl/move_intent/walk
+	)
+
+	// Things which are stuck in us.
+	var/list/pinned = list()			// List of things pinning this creature to walls (see living_defense.dm)
+	var/list/embedded = list()			// Embedded items, since simple mobs don't have organs.
+
+	var/obj/item/tank/internal = null // The tank that we're breathing from.
+
+	var/voice_name = "unidentifiable voice"
+	var/list/factions = list("neutral") //Used for checking whether hostile simple animals will attack you, possibly more stuff later
+	var/lastattacker = null
+	var/mob/living/carbon/LAssailant = null // The last mob/living/carbon to push/drag/grab this mob (mostly used by slimes friend recognition).

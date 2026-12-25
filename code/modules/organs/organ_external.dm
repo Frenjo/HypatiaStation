@@ -1146,7 +1146,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			implant.implanted = TRUE
 		else
 			H.embedded_flag = 1
-			H.verbs |= /mob/proc/yank_out_object
+			H.verbs |= /mob/living/proc/yank_out_object
 		item.forceMove(H)
 	hidden?.forceMove(H)
 	BITSET(H.hud_updateflag, IMPSHIELD_HUD)

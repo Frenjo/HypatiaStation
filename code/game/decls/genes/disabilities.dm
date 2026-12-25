@@ -26,7 +26,7 @@
 /decl/gene/disability/can_activate(mob/M, flags)
 	return TRUE // Always set!
 
-/decl/gene/disability/activate(mob/M, connected, flags)
+/decl/gene/disability/activate(mob/living/M, connected, flags)
 	if(mutation && !(mutation in M.mutations))
 		M.mutations.Add(mutation)
 	if(disability)
@@ -38,7 +38,7 @@
 	else
 		testing("[name] has no activation message.")
 
-/decl/gene/disability/deactivate(mob/M, connected, flags)
+/decl/gene/disability/deactivate(mob/living/M, connected, flags)
 	if(mutation && (mutation in M.mutations))
 		M.mutations.Remove(mutation)
 	if(disability)

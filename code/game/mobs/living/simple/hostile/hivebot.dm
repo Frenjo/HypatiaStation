@@ -40,7 +40,7 @@
 
 /obj/projectile/hivebotbullet/proc/is_on_our_side(atom/A)
 	if(isnull(hive))
-		var/mob/other = A
+		var/mob/living/other = A
 		return istype(other) && other.is_same_faction(factions)
 
 	var/obj/machinery/hivebot/structure = A

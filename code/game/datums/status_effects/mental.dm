@@ -34,7 +34,8 @@
 
 // Walking is already slow enough.
 /datum/status_effect/mental/drowsy/get_movement_delay()
-	return IS_RUNNING(owner) ? 6 : ..()
+	var/mob/living/living_owner = owner
+	return IS_RUNNING(living_owner) ? 6 : ..()
 
 /datum/status_effect/mental/drowsy/get_examine_text(pronoun, verb_is)
 	return owner.stat == CONSCIOUS ? SPAN_WARNING("[pronoun] [verb_is] struggling to stay awake.") : null
