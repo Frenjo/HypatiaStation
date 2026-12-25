@@ -621,9 +621,9 @@ default behaviour is:
 			else if(CM.legcuffed)
 				CM.break_out_of(SLOT_ID_LEGCUFFED, "legcuffs")
 
-/mob/living/verb/lay_down()
-	set category = PANEL_IC
-	set name = "Rest"
+/mob/living/proc/toggle_resting()
+	if(!can_rest)
+		return
 
 	resting = !resting
 	to_chat(src, SPAN_INFO("You are now [resting ? "resting" : "getting up"]."))

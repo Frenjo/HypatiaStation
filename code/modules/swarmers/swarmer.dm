@@ -9,6 +9,7 @@
 	light_color = "#0066FF"
 
 	hud_type = /datum/hud/swarmer
+	can_rest = FALSE
 	factions = list("swarmer")
 
 	maxHealth = 40

@@ -47,3 +47,19 @@
 
 /decl/hud_element/zone_sel/larva
 	uses_style = FALSE
+
+// These aren't in the hotkey group because there aren't any hotkeys for them.
+/decl/hud_element/rest
+	screen_type = /atom/movable/screen/action/rest
+	uses_colours = TRUE
+	updates = TRUE
+
+/decl/hud_element/rest/setup(atom/movable/screen/screen, datum/hud/hud)
+	screen.update_status(hud.owner)
+
+/decl/hud_element/rest/corner
+	screen_loc = UI_CORNER_REST
+
+/decl/hud_element/sleep
+	screen_type = /atom/movable/screen/action/sleep
+	uses_colours = TRUE

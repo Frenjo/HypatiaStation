@@ -1,5 +1,6 @@
 /mob/living/carbon
 	gender = MALE
+	can_rest = TRUE
 
 	var/list/stomach_contents = list()
 	var/brain_op_stage = 0.0

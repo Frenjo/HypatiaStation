@@ -81,6 +81,7 @@
 	icon = 'icons/mob/silicon/hivebot.dmi'
 	icon_state = "basic"
 	icon_living = "basic"
+	can_rest = FALSE
 	health = 15
 	maxHealth = 15
 	melee_damage_lower = 2

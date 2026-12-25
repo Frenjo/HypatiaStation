@@ -40,3 +40,39 @@
 
 /atom/movable/screen/action/pull/Click(location, control, params)
 	usr.stop_pulling()
+
+// Resting
+/atom/movable/screen/action/rest
+	name = "rest"
+	icon_state = "act_rest"
+	screen_loc = UI_REST
+	layer = HUD_ITEM_LAYER // This can still be used while the screen is black.
+
+/atom/movable/screen/action/rest/Click(location, control, params)
+	. = ..()
+	if(!. || !isliving(usr))
+		return FALSE
+
+	var/mob/living/user = usr
+	user.toggle_resting()
+	update_status(user)
+	return TRUE
+
+/atom/movable/screen/action/rest/update_status(mob/living/owner)
+	icon_state = owner.resting ? "act_rest_on" : "act_rest"
+
+// Sleeping
+/atom/movable/screen/action/sleep
+	name = "sleep"
+	icon_state = "act_sleep"
+	screen_loc = UI_SLEEP
+	layer = HUD_ITEM_LAYER
+
+/atom/movable/screen/action/sleep/Click(location, control, params)
+	. = ..()
+	if(!. || !iscarbon(usr))
+		return FALSE
+
+	var/mob/living/carbon/user = usr
+	user.ask_to_sleep()
+	return TRUE

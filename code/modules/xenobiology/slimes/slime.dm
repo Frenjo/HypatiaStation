@@ -4,6 +4,8 @@
 	icon_state = "grey baby slime"
 	icon_living = "grey baby slime"
 
+	can_rest = FALSE
+
 	pass_flags = PASS_FLAG_TABLE
 	speak_emote = list("hums", "chirps")
 

@@ -111,6 +111,7 @@
 	icon = 'icons/mob/simple/critter.dmi'
 	icon_state = "viscerator_attack"
 	icon_living = "viscerator_attack"
+	can_rest = FALSE
 	pass_flags = PASS_FLAG_TABLE
 	health = 15
 	maxHealth = 15

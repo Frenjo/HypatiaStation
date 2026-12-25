@@ -237,6 +237,8 @@
 		/decl/hud_element/pull,
 		/decl/hud_element/languages,
 		/decl/hud_element/notes,
+		/decl/hud_element/rest,
+		/decl/hud_element/sleep,
 		/decl/hud_element/oxygen/alien,
 		/decl/hud_element/toxin,
 		/decl/hud_element/fire,

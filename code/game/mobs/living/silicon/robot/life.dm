@@ -43,9 +43,6 @@
 
 	updatehealth()
 
-	if(resting)
-		Weaken(5)
-
 	if(health < get_death_health() && stat != DEAD) //die only once
 		death()
 

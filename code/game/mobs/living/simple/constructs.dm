@@ -2,6 +2,8 @@
 	name = "Construct"
 	icon = 'icons/mob/simple/construct.dmi'
 
+	can_rest = FALSE
+
 	death_message = "collapses in a shattered heap."
 	loot = list(/obj/item/ectoplasm)
 	deletes_on_death = TRUE

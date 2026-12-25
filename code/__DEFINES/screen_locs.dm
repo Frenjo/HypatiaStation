@@ -134,6 +134,15 @@
 #define UI_CORNER_LANGUAGES "14:28,1:6"
 #define UI_CORNER_NOTES "14:12,1:6"
 
+/*
+ * Rest and Sleep
+ *
+ * These are only half as tall as everything else, and their pictures are at the bottom of the tile.
+ */
+#define UI_REST "11:22,1:5"
+#define UI_SLEEP "11:22,1:22"
+#define UI_CORNER_REST "14:28,1:23"
+
 #define UI_BORG_PULL "11:22,1:5"
 #define UI_BORG_MODEL "13:26,2:7"
 #define UI_BORG_PANEL "14:28,2:7"
@@ -197,8 +206,6 @@
 #define UI_HAND "6:14,1:5"
 #define UI_HSTORE1 "5,5"
 //#define ui_resist "EAST+1,SOUTH-1"
-#define UI_SLEEP "EAST+1, NORTH-13"
-#define UI_REST "EAST+1, NORTH-14"
 
 #define UI_IARROWLEFT "SOUTH-1,11"
 #define UI_IARROWRIGHT "SOUTH-1,13"

@@ -39,6 +39,7 @@
 	icon_state = "brainslug"
 	icon_living = "brainslug"
 	icon_dead = "brainslug_dead"
+	can_rest = FALSE
 	pass_flags = PASS_FLAG_TABLE
 	speed = 5
 	a_intent = "harm"

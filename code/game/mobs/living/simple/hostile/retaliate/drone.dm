@@ -5,6 +5,7 @@
 	desc = "An automated combat drone armed with state of the art weaponry and shielding."
 	icon_state = "drone3"
 	icon_living = "drone3"
+	can_rest = FALSE
 	speak_chance = 5
 	turns_per_move = 3
 	response_help = "pokes the"

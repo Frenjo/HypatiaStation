@@ -12,6 +12,7 @@
 	icon_state = "spiderbot-chassis"
 	icon_living = "spiderbot-chassis"
 	wander = FALSE
+	can_rest = FALSE
 
 	health = 10
 	maxHealth = 10

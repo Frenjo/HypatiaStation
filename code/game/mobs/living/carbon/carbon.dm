@@ -406,15 +406,13 @@
 			return method ? ">250" : "extremely weak and fast, patient's artery feels like a thread"
 //			output for machines^	^^^^^^^output for people^^^^^^^^^
 
-/mob/living/carbon/verb/mob_sleep()
-	set category = PANEL_IC
-	set name = "Sleep"
-
-	if(usr.is_sleeping())
-		to_chat(usr, SPAN_WARNING("You are already sleeping."))
+// Has a nap, if our player's sure that they want to.
+/mob/living/carbon/proc/ask_to_sleep()
+	if(is_sleeping())
+		to_chat(src, SPAN_WARNING("You are already sleeping."))
 		return
 	if(alert(src, "You sure you want to sleep for a while?", "Sleep", "Yes", "No") == "Yes")
-		usr.Sleeping(20) //Short nap
+		Sleeping(20) //Short nap
 
 /mob/living/carbon/Bump(atom/movable/AM, yes)
 	if(now_pushing || !yes)

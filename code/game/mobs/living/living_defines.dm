@@ -90,6 +90,7 @@
 	var/lying = 0
 	var/lying_prev = 0
 	var/resting = 0
+	var/can_rest = FALSE // Whether we can lie down when we want to, which also decides if simple creatures have a button for it.
 	var/obj/structure/stool/bed/buckled = null
 	var/has_limbs = 1 //Whether this mob have any limbs he can move with
 	var/can_stand = 1 //Whether this mob have ability to stand

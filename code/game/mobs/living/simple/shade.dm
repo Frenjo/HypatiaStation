@@ -3,6 +3,8 @@
 	desc = "A bound spirit."
 	icon = 'icons/mob/simple/construct.dmi'
 
+	can_rest = FALSE
+
 	icon_state = "shade"
 	icon_living = "shade"
 

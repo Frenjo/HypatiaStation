@@ -4,6 +4,8 @@
 	health = 20
 	maxHealth = 20
 
+	can_rest = TRUE
+
 	//LETTING SIMPLE ANIMALS ATTACK? WHAT COULD GO WRONG. Defaults to zero so Ian can still be cuddly
 	melee_damage_lower = 0
 	melee_damage_upper = 0
