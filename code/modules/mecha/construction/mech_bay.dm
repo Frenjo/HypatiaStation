@@ -4,9 +4,31 @@
 	icon = 'icons/obj/mecha/mech_bay.dmi'
 	icon_state = "recharge_floor"
 
+	anchored = TRUE
+
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/mech_bay_recharge_floor
+
 	var/obj/machinery/mech_bay_recharge_port/recharge_port
 	var/obj/machinery/computer/mech_bay_power_console/recharge_console
 	var/obj/mecha/recharging_mecha = null
+
+/obj/machinery/mech_bay_recharge_floor/Destroy()
+	recharge_port?.stop_charge()
+	if(recharge_port?.recharge_floor == src)
+		recharge_port.recharge_floor = null
+	if(recharge_console?.recharge_floor == src)
+		recharge_console.recharge_floor = null
+	recharge_port = null
+	recharge_console = null
+	recharging_mecha = null
+	return ..()
+
+/obj/machinery/mech_bay_recharge_floor/can_dismantle(mob/user)
+	if(locate(/obj/mecha) in loc)
+		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		return FALSE
+	return ..()
 
 /obj/machinery/mech_bay_recharge_floor/Crossed(atom/movable/mover)
 	. = ..()
@@ -59,12 +81,25 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/mech_bay_recharge_port
+
 	var/obj/machinery/mech_bay_recharge_floor/recharge_floor = null
 	var/obj/machinery/computer/mech_bay_power_console/recharge_console = null
 
 	var/charging = FALSE
 	var/max_charge = 45
 	var/obj/mecha/target = null
+
+/obj/machinery/mech_bay_recharge_port/Destroy()
+	stop_charge()
+	if(recharge_floor?.recharge_port == src)
+		recharge_floor.recharge_port = null
+	if(recharge_console?.recharge_port == src)
+		recharge_console.recharge_port = null
+	recharge_floor = null
+	recharge_console = null
+	return ..()
 
 /obj/machinery/mech_bay_recharge_port/power_change()
 	if(powered())
@@ -132,6 +167,16 @@
 	var/voltage = 45
 	var/obj/machinery/mech_bay_recharge_floor/recharge_floor
 	var/obj/machinery/mech_bay_recharge_port/recharge_port
+
+/obj/machinery/computer/mech_bay_power_console/Destroy()
+	if(recharge_floor?.recharge_console == src)
+		recharge_floor.recharge_console = null
+	if(recharge_port?.recharge_console == src)
+		recharge_port.stop_charge()
+		recharge_port.recharge_console = null
+	recharge_floor = null
+	recharge_port = null
+	return ..()
 
 /obj/machinery/computer/mech_bay_power_console/proc/mecha_in(obj/mecha/mecha)
 	if(stat & (NOPOWER | BROKEN))

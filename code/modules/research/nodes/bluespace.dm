@@ -10,11 +10,13 @@
 
 /decl/tech_node/teleporters
 	name = "Teleporters"
-	desc = "Control teleporters."
+	desc = "Build and control teleporters."
 	category = /decl/tech_category/bluespace
 	parents = list(/decl/tech_node/tracking_beacons)
 	designs = list(
-		/datum/design/circuit/teleconsole
+		/datum/design/circuit/teleconsole,
+		/datum/design/circuit/teleporter_hub,
+		/datum/design/circuit/teleporter_station
 	)
 
 /decl/tech_node/satchels_of_holding

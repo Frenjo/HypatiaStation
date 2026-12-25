@@ -257,6 +257,12 @@
 	icon_state = "wood_tableparts"
 	atom_flags = null
 
+/obj/item/table_parts/operating
+	name = "operating table parts"
+	desc = "Parts of a table, plated with silver to keep it sterile."
+	icon_state = "operating_tableparts"
+	matter_amounts = alist(/decl/material/steel = 1 MATERIAL_SHEET, /decl/material/silver = 1 MATERIAL_SHEET)
+
 /obj/item/camera_bug
 	name = "camera bug"
 	icon = 'icons/obj/items/devices/device.dmi'

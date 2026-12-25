@@ -19,6 +19,13 @@
 			table.computer = src
 			break
 
+/obj/machinery/computer/operating/Destroy()
+	if(table?.computer == src)
+		table.computer = null
+	table = null
+	victim = null
+	return ..()
+
 /obj/machinery/computer/operating/attack_ai(mob/user)
 	add_fingerprint(user)
 	if(stat & (BROKEN|NOPOWER))

@@ -149,3 +149,30 @@
 		/obj/item/stock_part/micro_laser = 1,
 		/obj/item/stock_part/console_screen = 1
 	)
+
+/obj/item/circuitboard/mech_bay_recharge_port
+	name = "circuit board (mech bay power port)"
+	desc = "It only works directly to the west of a mech bay recharge station."
+	matter_amounts = /datum/design/circuit/mech_bay_recharge_port::materials
+	origin_tech = /datum/design/circuit/mech_bay_recharge_port::req_tech
+	build_path = /obj/machinery/mech_bay_recharge_port
+	board_type = "machine"
+	frame_desc = "Requires 5 capacitors and 2 pieces of cable."
+	req_components = list(
+		/obj/item/stock_part/capacitor = 5,
+		/obj/item/stack/cable_coil = 2
+	)
+
+/obj/item/circuitboard/mech_bay_recharge_floor
+	name = "circuit board (mech bay recharge station)"
+	desc = "It only works with a power port directly to the west of it, and a power control console next to it."
+	matter_amounts = /datum/design/circuit/mech_bay_recharge_floor::materials
+	origin_tech = /datum/design/circuit/mech_bay_recharge_floor::req_tech
+	build_path = /obj/machinery/mech_bay_recharge_floor
+	board_type = "machine"
+	frame_desc = "Requires 1 scanning module, 2 capacitors and 2 pieces of cable."
+	req_components = list(
+		/obj/item/stock_part/scanning_module = 1,
+		/obj/item/stock_part/capacitor = 2,
+		/obj/item/stack/cable_coil = 2
+	)

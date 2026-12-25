@@ -157,7 +157,9 @@
 	parents = list(/decl/tech_node/robot_parts)
 	designs = list(
 		/datum/design/circuit/mechacontrol,
-		/datum/design/circuit/mechapower
+		/datum/design/circuit/mechapower,
+		/datum/design/circuit/mech_bay_recharge_port,
+		/datum/design/circuit/mech_bay_recharge_floor
 	)
 
 /decl/tech_node/cyborg_control

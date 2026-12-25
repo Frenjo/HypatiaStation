@@ -26,6 +26,13 @@
 //	spawn(100) //Wont the MC just call this process() before and at the 10 second mark anyway?
 //		process()
 
+/obj/machinery/optable/Destroy()
+	if(computer?.table == src)
+		computer.table = null
+	computer = null
+	victim = null
+	return ..()
+
 /obj/machinery/optable/ex_act(severity)
 	switch(severity)
 		if(EX_ACT_DEVASTATING)
@@ -136,6 +143,25 @@
 	take_victim(grabbed, user)
 	qdel(grab)
 	return TRUE
+
+// Returns TRUE if there's nobody on the table, otherwise tells the user why it can't be taken apart and returns FALSE.
+/obj/machinery/optable/proc/can_disassemble(mob/user)
+	if(locate(/mob/living/carbon) in loc)
+		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		return FALSE
+	return TRUE
+
+/obj/machinery/optable/attack_tool(obj/item/tool, mob/user)
+	if(iswrench(tool))
+		if(!can_disassemble(user))
+			return TRUE
+		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(wrench.do_job(tool, user, src, 5 SECONDS, SPAN_INFO("Now disassembling \the [src]...")) && can_disassemble(user))
+			new /obj/item/table_parts/operating(loc)
+			qdel(src)
+		return TRUE
+
+	return ..()
 
 /obj/machinery/optable/attack_by(obj/item/I, mob/user)
 	SHOULD_CALL_PARENT(FALSE) // This is hacky as fuck.

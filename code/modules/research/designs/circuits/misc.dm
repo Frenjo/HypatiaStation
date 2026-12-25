@@ -49,6 +49,30 @@
 	req_tech = alist(/decl/tech/engineering = 3, /decl/tech/programming = 3)
 	build_path = /obj/item/circuitboard/robofab
 
+/datum/design/circuit/teleporter_hub
+	name = "Teleporter Hub"
+	desc = "Allows for the construction of circuit boards used to build a teleporter hub."
+	req_tech = alist(/decl/tech/programming = 3, /decl/tech/bluespace = 2)
+	build_path = /obj/item/circuitboard/teleporter_hub
+
+/datum/design/circuit/teleporter_station
+	name = "Teleporter Station"
+	desc = "Allows for the construction of circuit boards used to build a teleporter station."
+	req_tech = alist(/decl/tech/programming = 3, /decl/tech/bluespace = 2)
+	build_path = /obj/item/circuitboard/teleporter_station
+
+/datum/design/circuit/mech_bay_recharge_port
+	name = "Mech Bay Power Port"
+	desc = "Allows for the construction of circuit boards used to build a mech bay power port."
+	req_tech = alist(/decl/tech/power_storage = 3, /decl/tech/programming = 2)
+	build_path = /obj/item/circuitboard/mech_bay_recharge_port
+
+/datum/design/circuit/mech_bay_recharge_floor
+	name = "Mech Bay Recharge Station"
+	desc = "Allows for the construction of circuit boards used to build a mech bay recharge station."
+	req_tech = alist(/decl/tech/power_storage = 3, /decl/tech/programming = 2)
+	build_path = /obj/item/circuitboard/mech_bay_recharge_floor
+
 ////////////////////////////////////////
 ////////// Generator Circuits //////////
 ////////////////////////////////////////

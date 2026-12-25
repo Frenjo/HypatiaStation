@@ -140,12 +140,20 @@
 	desc = "It's the hub of a teleporting machine."
 	icon_state = "tele0"
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/teleporter_hub
+
 	power_usage = alist(
 		USE_POWER_IDLE = 10,
 		USE_POWER_ACTIVE = 2000
 	)
 
 	var/accurate = 0
+
+/obj/machinery/teleporter/hub/Destroy()
+	var/obj/machinery/teleporter/station/station = locate(/obj/machinery/teleporter/station, get_step(src, WEST))
+	station?.engaged = 0 // Otherwise it'd think that a new hub was already on.
+	return ..()
 
 /obj/machinery/teleporter/hub/Bumped(atom/movable/M)
 	spawn()
@@ -267,6 +275,9 @@
 	desc = "It's the station thingy of a teleport thingy." //seriously, wtf.
 	icon_state = "controller"
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/teleporter_station
+
 	power_usage = alist(
 		USE_POWER_IDLE = 10,
 		USE_POWER_ACTIVE = 2000
@@ -274,6 +285,11 @@
 
 	var/active = 0
 	var/engaged = 0
+
+/obj/machinery/teleporter/station/Destroy()
+	var/obj/machinery/teleporter/hub/hub = locate(/obj/machinery/teleporter/hub, get_step(src, EAST))
+	hub?.icon_state = "tele0" // Nothing else can turn it off.
+	return ..()
 
 /obj/machinery/teleporter/station/attack_by(obj/item/I, mob/user)
 	. = attack_hand()
