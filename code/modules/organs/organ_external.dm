@@ -12,7 +12,6 @@
 	var/brute_dam = 0
 	var/burn_dam = 0
 	var/max_damage = 0
-	var/max_size = 0
 	var/last_dam = -1
 
 	var/display_name
@@ -30,7 +29,6 @@
 	// Internal organs of this body part
 	var/list/obj/item/organ/internal/internal_organs
 
-	var/damage_msg = "\red You feel an intense pain"
 	var/broken_description
 
 	var/status = 0

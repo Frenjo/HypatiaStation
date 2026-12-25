@@ -611,10 +611,6 @@
 					playsound(src, 'sound/machines/buzz-sigh.ogg', 50, 0)
 
 					mode = 7
-		//if(6)
-			//to_world("Pending path calc.")
-		//if(7)
-			//to_world("No dest / no route.")
 
 // calculates a path to the current destination
 // given an optional turf to avoid
@@ -732,11 +728,6 @@
 	if(!on)
 		return
 
-	/*
-	to_world("rec signal: [signal.source]")
-	for(var/x in signal.data)
-		to_world("* [x] = [signal.data[x]]")
-	*/
 	var/recv = signal.data["command"]
 	// process all-bot input
 	if(recv == "bot_status" && wires.RemoteRX())

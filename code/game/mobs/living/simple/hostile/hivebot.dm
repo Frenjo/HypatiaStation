@@ -198,9 +198,7 @@
 
 	var/bot_type = "norm" // Which kind we bring, or "norm" for a mixture of them.
 	var/bot_amt = 10
-	var/spawn_delay = 600
 	var/turn_on = 0
-	var/auto_spawn = 1
 
 /mob/living/simple/hostile/hivebot/tele/New()
 	..()

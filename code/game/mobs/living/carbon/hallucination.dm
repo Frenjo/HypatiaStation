@@ -74,7 +74,6 @@ proc/check_panel(mob/M)
 
 	var/mob/living/carbon/human/my_target = null
 	var/weapon_name = null
-	var/obj/item/weap = null
 	var/image/stand_icon = null
 	var/image/currentimage = null
 	var/icon/base = null
@@ -219,11 +218,9 @@ var/list/non_fakeattack_weapons = list(
 	if(clone.l_hand)
 		if(!(locate(clone.l_hand) in non_fakeattack_weapons))
 			clone_weapon = clone.l_hand.name
-			F.weap = clone.l_hand
 	else if (clone.r_hand)
 		if(!(locate(clone.r_hand) in non_fakeattack_weapons))
 			clone_weapon = clone.r_hand.name
-			F.weap = clone.r_hand
 
 	F.name = clone.name
 	F.my_target = target
@@ -235,28 +232,5 @@ var/list/non_fakeattack_weapons = list(
 	F.right = image(clone, dir = EAST)
 	F.up = image(clone, dir = NORTH)
 	F.down = image(clone, dir = SOUTH)
-
-//	F.base = new /icon(clone.stand_icon)
-//	F.currentimage = new /image(clone)
-
-/*
-
-
-
-	F.left = new /icon(clone.stand_icon,dir=WEST)
-	for(var/icon/i in clone.overlays)
-		F.left.Blend(i)
-	F.up = new /icon(clone.stand_icon,dir=NORTH)
-	for(var/icon/i in clone.overlays)
-		F.up.Blend(i)
-	F.down = new /icon(clone.stand_icon,dir=SOUTH)
-	for(var/icon/i in clone.overlays)
-		F.down.Blend(i)
-	F.right = new /icon(clone.stand_icon,dir=EAST)
-	for(var/icon/i in clone.overlays)
-		F.right.Blend(i)
-
-	target << F.up
-	*/
 
 	F.updateimage()

@@ -164,7 +164,6 @@
 	if(hitsound)
 		playsound(loc, hitsound, 50, 1, -1)
 
-	user.lastattacked = M
 	M.lastattacker = user
 	if(force)
 		M.was_attacked(user)

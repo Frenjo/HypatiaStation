@@ -314,12 +314,6 @@
 	if(restrained())
 		return FALSE
 
-	/*
-	if(iscarbon(src))
-		if(src.l_hand && src.r_hand)
-			return FALSE
-	*/
-
 	var/dense_object = 0
 	for(var/turf/turf in oview(1, src))
 		if(isspace(turf))

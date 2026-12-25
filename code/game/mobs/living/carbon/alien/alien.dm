@@ -17,9 +17,6 @@
 	var/dead_icon
 	var/amount_grown = 0
 	var/max_grown = 10
-	var/time_of_birth
-	var/co2overloadtime = null
-	var/temperature_resistance = T0C+75
 	var/language // Typepath of the language it knows from birth, if any.
 
 /mob/living/carbon/alien/New()

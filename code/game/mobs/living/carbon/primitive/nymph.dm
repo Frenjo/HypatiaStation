@@ -16,7 +16,6 @@
 	alien = IS_DIONA
 
 	var/list/donors = list()
-	var/ready_evolve = 0
 	var/glow_strength = 0	// How strongly it's glowing from radiation, or zero if it isn't.
 	var/flower_chance = 15	// The percentage chance of a flower growing between its antennae.
 	var/flower_colour		// The colour of the flower, or null if it doesn't have one.
@@ -244,7 +243,6 @@
 		return
 
 	if(length(donors) == 5)
-		ready_evolve = 1
 		to_chat(src, SPAN_ALIUM("You feel ready to move on to your next stage of growth."))
 	else if(length(donors) == 3)
 		universal_understand = 1

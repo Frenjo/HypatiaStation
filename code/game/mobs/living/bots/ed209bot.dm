@@ -462,12 +462,6 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 	if(!on)
 		return
 
-	/*
-	to_world("rec signal: [signal.source]")
-	for(var/x in signal.data)
-		to_world("* [x] = [signal.data[x]]")
-	*/
-
 	var/recv = signal.data["command"]
 	// process all-bot input
 	if(recv == "bot_status")
@@ -689,14 +683,6 @@ Auto Patrol: ["<A href='byond://?src=\ref[src];operation=patrol'>[auto_patrol ? 
 	else if(isliving(M) && !anchored)
 		loc = M.loc
 		frustration = 0
-
-/* terrible
-/mob/living/bot/ed209/Bumped(atom/movable/M)
-	spawn(0)
-		if(M)
-			var/turf/T = GET_TURF(src)
-			M:loc = T
-*/
 
 /mob/living/bot/ed209/proc/speak(message)
 	for(var/mob/O in hearers(src, null))

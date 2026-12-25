@@ -100,8 +100,7 @@
 		. += effect.get_movement_delay()
 
 /mob/proc/Life()
-//	if(organStructure)
-//		organStructure.ProcessOrgans()
+	return
 
 #define UNBUCKLED 0
 #define PARTIALLY_BUCKLED 1
@@ -139,13 +138,6 @@
 	var/obj/item/W = get_active_hand()
 	if(istype(W))
 		equip_to_slot_if_possible(W, slot)
-
-/mob/proc/put_in_any_hand_if_possible(obj/item/W, del_on_fail = 0, disable_warning = 1, redraw_mob = 1)
-	if(equip_to_slot_if_possible(W, SLOT_ID_L_HAND, del_on_fail, disable_warning, redraw_mob))
-		return TRUE
-	else if(equip_to_slot_if_possible(W, SLOT_ID_R_HAND, del_on_fail, disable_warning, redraw_mob))
-		return TRUE
-	return FALSE
 
 //This is a SAFE proc. Use this instead of equip_to_splot()!
 //set del_on_fail to have it delete W if it fails to equip
@@ -338,17 +330,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 			update_inv_r_hand()
 	if(next_move < world.time)
 		next_move = world.time + 2
-
-/*
-/mob/verb/dump_source()
-
-	var/master = "<PRE>"
-	for(var/t in typesof(/area))
-		master += "[t]\n"
-		//Foreach goto(26)
-	src << browse(master)
-	return
-*/
 
 /mob/verb/memory()
 	set category = PANEL_IC
@@ -654,9 +635,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		var/mob/pulled = AM
 		pulled.inertia_dir = 0
 
-/mob/proc/can_use_hands()
-	return FALSE
-
 /mob/proc/is_active()
 	return (0 >= usr.stat)
 
@@ -809,18 +787,6 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 		return
 	set_dir(SOUTH)
 	client.move_delay += movement_delay()
-
-/mob/proc/Resting(amount)
-	resting = max(max(resting, amount), 0)
-	return
-
-/mob/proc/SetResting(amount)
-	resting = max(amount, 0)
-	return
-
-/mob/proc/AdjustResting(amount)
-	resting = max(resting + amount, 0)
-	return
 
 // Returns the typepath of the mob's species, if it has one.
 /mob/proc/get_species()

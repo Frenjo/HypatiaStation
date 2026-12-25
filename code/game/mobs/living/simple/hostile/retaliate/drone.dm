@@ -57,15 +57,6 @@
 /mob/living/simple/hostile/retaliate/malf_drone/Process_Spacemove(check_drift = 0)
 	return TRUE
 
-/*
-// This did literally exactly the same thing as the new parent proc does.
-/mob/living/simple/hostile/retaliate/malf_drone/list_targets()
-	if(hostile_drone)
-		return view(src, 10)
-	else
-		return ..()
-*/
-
 //self repair systems have a chance to bring the drone back to life
 /mob/living/simple/hostile/retaliate/malf_drone/Life()
 	//emps and lots of damage can temporarily shut us down

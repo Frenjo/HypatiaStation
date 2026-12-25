@@ -12,7 +12,6 @@
 	pass_flags = PASS_FLAG_BLOB
 	see_in_dark = 8
 	see_invisible = SEE_INVISIBLE_LEVEL_TWO
-	var/ghost_name = "Unknown"
 	var/creating_blob = 0
 	factions = list("blob")
 	use_me = FALSE //Blobs can't emote
@@ -221,7 +220,6 @@
 		var/obj/effect/blob/core/core = pick(GLOBL.blob_cores)
 		if(core)
 			B.forceMove(core.loc)
-	B.ghost_name = G_found.real_name
 	if (G_found.client)
 		G_found.client.mob = B
 	B.verbs += /mob/living/blob/verb/create_node

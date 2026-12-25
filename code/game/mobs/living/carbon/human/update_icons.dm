@@ -157,7 +157,7 @@ Please contact me on #coderbus IRC. ~Carn x
 		I = overlays_standing[R_HAND_LAYER]
 		if(istype(I))
 			add_overlay(I)
-	else if(icon_update)
+	else
 		icon = stand_icon
 		for(var/image/I in overlays_standing)
 			add_overlay(I)
@@ -446,20 +446,6 @@ GLOBAL_BYOND_LIST_NEW(damage_icon_parts)
 				add_image = 1
 	for(var/mut in mutations)
 		switch(mut)
-			/*
-			if(MUTATION_HULK)
-				if(fat)
-					standing.underlays	+= "hulk_[fat]_s"
-				else
-					standing.underlays	+= "hulk_[g]_s"
-				add_image = 1
-			if(MUTATION_COLD_RESISTANCE)
-				standing.underlays	+= "fire[fat]_s"
-				add_image = 1
-			if(MUTATION_TELEKINESIS)
-				standing.underlays	+= "telekinesishead[fat]_s"
-				add_image = 1
-			*/
 			if(LASER)
 				standing.add_overlay("lasereyes_s")
 				add_image = 1

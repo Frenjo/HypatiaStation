@@ -369,8 +369,6 @@
 	return FALSE
 
 
-/mob/living/simple/slime/var/co2overloadtime = null
-/mob/living/simple/slime/var/temperature_resistance = T0C+75
 
 
 /mob/living/simple/slime/show_inv(mob/user)

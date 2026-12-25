@@ -32,7 +32,6 @@
 	var/b_skin = 0
 
 	var/size_multiplier = 1 //multiplier for the mob's icon size
-	var/icon_update = 1 	//whether icon updating shall take place
 
 	var/lip_style = null	//no lipstick by default- arguably misleading, as it could be used for general makeup
 
@@ -70,7 +69,6 @@
 	var/list/skills = null
 
 	var/icon/stand_icon = null
-	var/icon/lying_icon = null
 
 	var/voice = ""	//Instead of new say code calling GetVoice() over and over and over, we're just going to ask this variable, which gets updated in Life()
 

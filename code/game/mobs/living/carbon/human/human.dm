@@ -283,9 +283,6 @@
 		return TRUE
 	return ..()
 
-/mob/living/carbon/human/var/co2overloadtime = null
-/mob/living/carbon/human/var/temperature_resistance = T0C + 75
-
 /mob/living/carbon/human/show_inv(mob/user)
 	user.set_machine(src)
 	var/dat = {"
@@ -845,12 +842,6 @@
 		return NEUTER
 	return gender
 
-/mob/living/carbon/human/proc/increase_germ_level(n)
-	if(gloves)
-		gloves.germ_level += n
-	else
-		germ_level += n
-
 /mob/living/carbon/human/revive()
 	for(var/obj/item/organ/external/O in organs)
 		O.status &= ~ORGAN_BROKEN
@@ -898,36 +889,6 @@
 		src.custom_pain("You feel a stabbing pain in your chest!", 1)
 		L.damage = L.min_bruised_damage
 
-/*
-/mob/living/carbon/human/verb/simulate()
-	set name = "sim"
-	set background = BACKGROUND_ENABLED
-
-	var/damage = input("Wound damage","Wound damage") as num
-
-	var/germs = 0
-	var/tdamage = 0
-	var/ticks = 0
-	while (germs < 2501 && ticks < 100000 && round(damage/10)*20)
-		log_misc("VIRUS TESTING: [ticks] : germs [germs] tdamage [tdamage] prob [round(damage/10)*20]")
-		ticks++
-		if (prob(round(damage/10)*20))
-			germs++
-		if (germs == 100)
-			to_world("Reached stage 1 in [ticks] ticks")
-		if (germs > 100)
-			if (prob(10))
-				damage++
-				germs++
-		if (germs == 1000)
-			to_world("Reached stage 2 in [ticks] ticks")
-		if (germs > 1000)
-			damage++
-			germs++
-		if (germs == 2500)
-			to_world("Reached stage 3 in [ticks] ticks")
-	to_world("Mob took [tdamage] tox damage")
-*/
 //returns TRUE if made bloody, returns FALSE otherwise
 
 /mob/living/carbon/human/add_blood(mob/living/carbon/human/M)

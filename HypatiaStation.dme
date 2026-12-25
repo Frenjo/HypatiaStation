@@ -789,7 +789,6 @@
 #include "code\game\mobs\living\silicon\decoy\decoy.dm"
 #include "code\game\mobs\living\silicon\decoy\life.dm"
 #include "code\game\mobs\living\silicon\pai\death.dm"
-#include "code\game\mobs\living\silicon\pai\examine.dm"
 #include "code\game\mobs\living\silicon\pai\life.dm"
 #include "code\game\mobs\living\silicon\pai\pai.dm"
 #include "code\game\mobs\living\silicon\pai\personality.dm"

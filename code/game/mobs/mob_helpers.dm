@@ -1,6 +1,3 @@
-/proc/hsl2rgb(h, s, l)
-	return
-
 /proc/check_zone(zone)
 	if(!zone)
 		return "chest"
@@ -9,17 +6,6 @@
 			zone = "head"
 		if("mouth")
 			zone = "head"
-/*		if("l_hand")
-			zone = "l_arm"
-		if("r_hand")
-			zone = "r_arm"
-		if("l_foot")
-			zone = "l_leg"
-		if("r_foot")
-			zone = "r_leg"
-		if("groin")
-			zone = "chest"
-*/
 	return zone
 
 /proc/ran_zone(zone, probability)

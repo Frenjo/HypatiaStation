@@ -118,7 +118,6 @@
 			to_chat(user, SPAN_WARNING("[L] is still twitching from the last time they were stunned!"))
 			return
 
-		user.lastattacked = L
 		L.lastattacker = user
 		L.was_attacked(user)
 

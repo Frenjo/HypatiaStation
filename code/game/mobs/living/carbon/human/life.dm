@@ -24,8 +24,6 @@
 
 /mob/living/carbon/human
 	var/co2_alert = 0
-	//var/prev_gender = null // Debug for plural genders
-	var/temperature_alert = 0
 	var/in_stasis = 0
 
 /mob/living/carbon/human/begin_life()
@@ -33,14 +31,6 @@
 	if(!.)
 		return
 
-	/*
-	//This code is here to try to determine what causes the gender switch to plural error. Once the error is tracked down and fixed, this code should be deleted
-	//Also delete var/prev_gender once this is removed.
-	if(prev_gender != gender)
-		prev_gender = gender
-		if(gender in list(PLURAL, NEUTER))
-			message_admins("[src] ([ckey]) gender has been changed to plural or neuter. Please record what has happened recently to the person and then notify coders. (<A href='byond://?_src_=holder;adminmoreinfo=\ref[src]'>?</A>)  (<A href='byond://?_src_=vars;Vars=\ref[src]'>VV</A>) (<A href='byond://?priv_msg=\ref[src]'>PM</A>) (<A href='byond://?_src_=holder;adminplayerobservejump=\ref[src]'>JMP</A>)")
-	*/
 	fire_alert = 0 //Reset this here, because both breathe() and handle_environment() have a chance to set it.
 
 	//TODO: seperate this out
@@ -428,11 +418,7 @@
 				breath = location_as_object.handle_internal_lifeform(src, BREATH_MOLES)
 			else if(isturf(loc))
 				var/breath_moles = 0
-				/*if(environment.return_pressure() > ONE_ATMOSPHERE)
-					// Loads of air around (pressure effect will be handled elsewhere), so lets just take a enough to fill our lungs at normal atmos pressure (using n = Pv/RT)
-					breath_moles = (ONE_ATMOSPHERE*BREATH_VOLUME/R_IDEAL_GAS_EQUATION*environment.temperature)
-				else*/
-					// Not enough air around, take a percentage of what's there to model this properly
+				// Not enough air around, take a percentage of what's there to model this properly
 				breath_moles = environment.total_moles * BREATH_PERCENTAGE
 
 				breath = loc.remove_air(breath_moles)
@@ -704,25 +690,6 @@
 		bodytemperature += temp_adj
 	return TRUE
 
-/*
-/mob/living/carbon/human/proc/adjust_body_temperature(current, loc_temp, boost)
-	var/temperature = current
-	var/difference = abs(current-loc_temp)	//get difference
-	var/increments// = difference/10			//find how many increments apart they are
-	if(difference > 50)
-		increments = difference/5
-	else
-		increments = difference/10
-	var/change = increments*boost	// Get the amount to change by (x per increment)
-	var/temp_change
-	if(current < loc_temp)
-		temperature = min(loc_temp, temperature+change)
-	else if(current > loc_temp)
-		temperature = max(loc_temp, temperature-change)
-	temp_change = (temperature - current)
-	return temp_change
-*/
-
 /mob/living/carbon/human/proc/stabilize_body_temperature()
 	if(HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC))
 		bodytemperature += get_heat_gain()		//just keep putting out heat.
@@ -869,64 +836,6 @@
 
 	return min(1, thermal_protection)
 
-/*
-/mob/living/carbon/human/proc/add_fire_protection(var/temp)
-	var/fire_prot = 0
-	if(head)
-		if(head.protective_temperature > temp)
-			fire_prot += (head.protective_temperature/10)
-	if(wear_mask)
-		if(wear_mask.protective_temperature > temp)
-			fire_prot += (wear_mask.protective_temperature/10)
-	if(glasses)
-		if(glasses.protective_temperature > temp)
-			fire_prot += (glasses.protective_temperature/10)
-	if(ears)
-		if(ears.protective_temperature > temp)
-			fire_prot += (ears.protective_temperature/10)
-	if(wear_suit)
-		if(wear_suit.protective_temperature > temp)
-			fire_prot += (wear_suit.protective_temperature/10)
-	if(wear_uniform)
-		if(wear_uniform.protective_temperature > temp)
-			fire_prot += (wear_uniform.protective_temperature/10)
-	if(gloves)
-		if(gloves.protective_temperature > temp)
-			fire_prot += (gloves.protective_temperature/10)
-	if(shoes)
-		if(shoes.protective_temperature > temp)
-			fire_prot += (shoes.protective_temperature/10)
-
-	return fire_prot
-
-/mob/living/carbon/human/proc/handle_temperature_damage(body_part, exposed_temperature, exposed_intensity)
-	if(nodamage)
-		return
-	//to_world("body_part = [body_part], exposed_temperature = [exposed_temperature], exposed_intensity = [exposed_intensity]")
-	var/discomfort = min(abs(exposed_temperature - bodytemperature)*(exposed_intensity)/2000000, 1.0)
-
-	if(exposed_temperature > bodytemperature)
-		discomfort *= 4
-
-	if(mutantrace == "plant")
-		discomfort *= TEMPERATURE_DAMAGE_COEFFICIENT * 2 //I don't like magic numbers. I'll make mutantraces a datum with vars sometime later. -- Urist
-	else
-		discomfort *= TEMPERATURE_DAMAGE_COEFFICIENT //Dangercon 2011 - now with less magic numbers!
-	//to_world(discomfort)
-
-	switch(body_part)
-		if(HEAD)
-			apply_damage(2.5*discomfort, BURN, "head")
-		if(UPPER_TORSO)
-			apply_damage(2.5*discomfort, BURN, "chest")
-		if(LEGS)
-			apply_damage(0.6*discomfort, BURN, "l_leg")
-			apply_damage(0.6*discomfort, BURN, "r_leg")
-		if(ARMS)
-			apply_damage(0.4*discomfort, BURN, "l_arm")
-			apply_damage(0.4*discomfort, BURN, "r_arm")
-*/
-
 /mob/living/carbon/human/handle_chemicals_in_body()
 	if(isnotnull(reagents) && !HAS_SPECIES_FLAGS(species, SPECIES_FLAG_IS_SYNTHETIC)) //Synths don't process reagents.
 		reagents.metabolize(src, species.reagent_tag) //Not the best way to handle it, but neater than checking this for every single reagent proc.
@@ -1003,13 +912,6 @@
 		//UNCONSCIOUS. NO-ONE IS HOME
 		if((getOxyLoss() > 50) || (CONFIG_GET(/decl/configuration_entry/health_threshold_crit) > health))
 			Paralyse(3)
-
-			/* Done by handle_breath()
-			if( health <= 20 && prob(1) )
-				spawn(0)
-					emote("gasp")
-			if(!reagents.has_reagent("inaprovaline"))
-				adjustOxyLoss(1)*/
 
 		if(is_paralysed())
 			blinded = 1

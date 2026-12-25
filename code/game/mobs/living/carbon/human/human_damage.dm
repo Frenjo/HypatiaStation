@@ -75,34 +75,6 @@
 
 	BITSET(hud_updateflag, HEALTH_HUD)
 
-/mob/living/carbon/human/proc/adjustBruteLossByPart(amount, organ_name, obj/damage_source = null)
-	amount = modify_brute(amount)
-
-	if(organ_name in organs_by_name)
-		var/obj/item/organ/external/O = get_organ(organ_name)
-
-		if(amount > 0)
-			O.take_damage(amount, 0, sharp = is_sharp(damage_source), edge = has_edge(damage_source), used_weapon = damage_source)
-		else
-			//if you don't want to heal robot organs, they you will have to check that yourself before using this proc.
-			O.heal_damage(-amount, 0, internal = 0, robo_repair = (O.status & ORGAN_ROBOT))
-
-	BITSET(hud_updateflag, HEALTH_HUD)
-
-/mob/living/carbon/human/proc/adjustFireLossByPart(amount, organ_name, obj/damage_source = null)
-	amount = modify_burn(amount)
-
-	if (organ_name in organs_by_name)
-		var/obj/item/organ/external/O = get_organ(organ_name)
-
-		if(amount > 0)
-			O.take_damage(0, amount, sharp=is_sharp(damage_source), edge = has_edge(damage_source), used_weapon = damage_source)
-		else
-			//if you don't want to heal robot organs, they you will have to check that yourself before using this proc.
-			O.heal_damage(0, -amount, internal = 0, robo_repair = (O.status & ORGAN_ROBOT))
-
-	BITSET(hud_updateflag, HEALTH_HUD)
-
 // Hulks can't be stopped by anything except for falling asleep.
 /mob/living/carbon/human/is_immune_to_status_effect(effect_type)
 	if((MUTATION_HULK in mutations) && ispath(effect_type, /datum/status_effect/incapacitating) && !ispath(effect_type, /datum/status_effect/incapacitating/sleeping))
@@ -269,16 +241,6 @@ This function restores all organs.
 	for(var/obj/item/organ/external/current_organ in organs)
 		current_organ.rejuvenate()
 
-/mob/living/carbon/human/proc/HealDamage(zone, brute, burn)
-	var/obj/item/organ/external/E = get_organ(zone)
-	if(isorgan(E))
-		if(E.heal_damage(brute, burn))
-			UpdateDamageIcon()
-			BITSET(hud_updateflag, HEALTH_HUD)
-	else
-		return FALSE
-	return
-
 /mob/living/carbon/human/proc/get_organ(zone)
 	if(!zone)
 		zone = "chest"
@@ -331,17 +293,6 @@ This function restores all organs.
 		return
 	if(isitem(used_weapon))
 		var/obj/item/W = used_weapon  //Sharp objects will always embed if they do enough damage.
-		/*if( (damage > (10*W.w_class)) && ( (sharp && !ismob(W.loc)) || prob(damage/W.w_class) ) )
-			organ.implants += W
-			visible_message("<span class='danger'>\The [W] sticks in the wound!</span>")
-			embedded_flag = 1
-			src.verbs += /mob/proc/yank_out_object
-			W.add_blood(src)
-			if(ismob(W.loc))
-				var/mob/living/H = W.loc
-				H.drop_item()
-			W.forceMove(src)
-		*/
 		var/does_enough_damage = damage > (4 * W.w_class)
 		var/will_stick = FALSE
 		if(ismob(W.loc))

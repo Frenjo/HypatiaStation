@@ -238,9 +238,6 @@
 /*
  * Drowsiness
  */
-/mob/proc/is_drowsy()
-	return isnotnull(get_status_effect(/datum/status_effect/mental/drowsy))
-
 /mob/proc/make_drowsy(amount)
 	apply_status_effect(/datum/status_effect/mental/drowsy, STATUS_STEPS(amount))
 

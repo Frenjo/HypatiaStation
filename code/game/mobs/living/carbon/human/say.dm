@@ -156,12 +156,6 @@
 		if(isslime(other))
 			return TRUE
 
-	//This is already covered by mob/say_understands()
-	//if(issimple(other))
-	//	if((other.universal_speak && !speaking) || src.universal_speak || src.universal_understand)
-	//		return 1
-	//	return 0
-
 	return ..()
 
 // Lesser forms can understand people, but not the other way around.

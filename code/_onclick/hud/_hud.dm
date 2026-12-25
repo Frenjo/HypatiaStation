@@ -9,7 +9,6 @@
 
 	var/hud_shown = TRUE			// Used for the HUD toggle (F12).
 	var/inventory_shown = TRUE		// Used for the inventory toggle.
-	var/show_intent_icons = 0
 
 	/*
 	 * Intents
@@ -53,8 +52,6 @@
 	// The button that hides or shows the action buttons.
 	var/action_buttons_shown = TRUE
 	var/atom/movable/screen/movable/action_button/toggle/action_toggle
-
-	var/atom/movable/screen/lingchemdisplay
 
 	// The typepath of the /decl/hud_data this is laid out by, or null if it has no elements of its own.
 	var/layout

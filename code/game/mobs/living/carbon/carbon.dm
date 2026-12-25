@@ -171,10 +171,6 @@
 		else
 			hud_used.l_hand_hud_object.icon_state = "hand_inactive"
 			hud_used.r_hand_hud_object.icon_state = "hand_active"
-	/*if (!( src.hand ))
-		src.hands.dir = NORTH
-	else
-		src.hands.dir = SOUTH*/
 	return
 
 /mob/living/carbon/proc/activate_hand(selhand) //0 or "r" or "right" for right hand; 1 or "l" or "left" for left hand.
@@ -350,24 +346,11 @@
 			inertia_dir = get_dir(target, src)
 			step(src, inertia_dir)
 
-/*
-		if(isspace(src.loc) || (src.flags & NOGRAV)) //they're in space, move em one space in the opposite direction
-			src.inertia_dir = get_dir(target, src)
-			step(src, inertia_dir)
-*/
-
 		item.throw_at(target, item.throw_range, item.throw_speed)
 
 /mob/living/carbon/fire_act(datum/gas_mixture/air, exposed_temperature, exposed_volume)
 	..()
 	bodytemperature = max(bodytemperature, BODYTEMP_HEAT_DAMAGE_LIMIT + 10)
-
-/mob/living/carbon/can_use_hands()
-	if(isnotnull(handcuffed))
-		return FALSE
-	if(isnotnull(buckled) && !istype(buckled, /obj/structure/stool/bed/chair)) // buckling does not restrict hands
-		return FALSE
-	return TRUE
 
 /mob/living/carbon/restrained()
 	if(isnotnull(handcuffed))
