@@ -95,6 +95,57 @@ should be listed in the changelog upon commit though. Thanks. -->
 <!-- DO NOT REMOVE, MOVE, OR COPY THIS COMMENT! THIS MUST BE THE LAST NON-EMPTY LINE BEFORE THE LOGS #ADDTOCHANGELOGMARKER# -->
 
 <div class='commit sansserif'>
+	<h2 class='date'>25th December 2026</h2>
+	<h3 class='author'>Frenjo updated:</h3>
+	<ul class='changes bgimages16'>
+		<li class='rscadd'>Added stamina damage, which replaces the pain damage from tasers, disablers, energy crossbows, swarmers and holographic weapons. Taking too much knocks you over, but you stay awake and recover 10 seconds after the last hit. There's a stamina bar next to the health display.</li>
+		<li class='rscadd'>Tasers now fire electrodes which reach up to 5 tiles and stay attached to people, draining their stamina and slowing down both of you. Click on them to let go, or pull the electrodes out by resisting or by helping somebody else. They come loose after 6 tiles, and walking through the wires stuns you. This includes the tasers on turrets, exosuits, cyborgs and ED-209s.</li>
+		<li class='rscadd'>Added icons to the right side of the screen which show when you're affected by something, such as being stunned, confused or blind. Clicking one tells you what it means. Examining somebody also shows when they're confused, swaying or struggling to stay awake. The other warnings, the health display and the cyborg charge meter have moved to make room.</li>
+		<li class='rscadd'>Dionaea now have organs which turn radiation and light into food. They use it to heal, mend their organs and regrow limbs instead of healing for free, which can be switched off with the Toggle Heal verb. They also get hungry much faster, so they'll starve if they stay in the dark.</li>
+		<li class='rscadd'>Dionaea now split apart into at least three nymphs when they die, which their player can jump between. Their limbs can't be broken but come off more easily, and lost limbs and organs can turn into nymphs for ghosts to control.</li>
+		<li class='rscadd'>Diona nymphs can now twine together into a rolling ball, which picks up other nymphs, loose items and small creatures. Hitting it knocks things back out. Three or more nymphs in a ball can vote to turn into a full diona.</li>
+		<li class='rscadd'>Machines now run on a battery instead of food. If it runs out, they shut down and stop giving off heat until it's charged or replaced. They can use APCs and cyborg rechargers, which other people can drag them into, have a charge meter instead of a hunger icon, and get a spare power cell and tools in their survival kit.</li>
+		<li class='rscadd'>Machines now have a cooling unit, which stops them from overheating until they catch fire, and optical sensors, which they can't see without. Their organs take less damage from EMPs than other mechanical ones, which all show if they're damaged when examined.</li>
+		<li class='rscadd'>Machines' organs can now be swapped. A screwdriver and crowbar open their chest or the cover over their optical sensors, then a multitool, wirecutters and cable coils do the rest. Robotic fabricators can build new ones without any research, and robot analysers show how damaged they are.</li>
+		<li class='rscadd'>Added a plasma filter and a plasma processor for Plasmalins, which replace their lungs and liver. They don't get hungry while the filter works. Liquid plasma only heals people with a working processor, which also lets milk heal bruises much faster.</li>
+		<li class='rscadd'>Added a filtration organ for Soghun, which replaces their liver and kidneys. Coffee and sugar poison them while it's damaged. Vox also have their own versions of lungs, kidneys and a liver now, and their heart is in their groin.</li>
+		<li class='rscadd'>Examining a pAI card now shows which personality is installed, and whether it's damaged or not responding. Explosions now damage a pAI if its card survives them, and pAIs slowly repair themselves over time.</li>
+		<li class='tweak'>Stuns, sleep, blindness, slurring, confusion, drugs and other effects now start straight away and wear off after an exact length of time. Hulks are now immune to every stun and knockdown.</li>
+		<li class='tweak'>Stun batons now do stamina damage and knock people over 2 seconds later, instead of stunning them instantly, and only work on the same person every 2.5 seconds. Disablers do more stamina damage, but don't knock people over until they collapse. Energy armour now protects against both, and armour reduces the stamina damage from energy crossbows.</li>
+		<li class='tweak'>Players who die as a brain, animal, construct or other simple creature, or by losing their head, now have to wait as long as everybody else before respawning.</li>
+		<li class='tweak'>Animals and other simple creatures are now hurt by burns as well as brute damage, but not by poison. Ointment and burn kits heal their burns, medical packs aren't wasted on injuries that they can't treat, and bandaging one which fights back no longer makes it angry.</li>
+		<li class='tweak'>Stripping, handcuffing, injecting DNA and performing CPR now show a progress bar, and get interrupted if you're stunned or move, or if they resist while they can move and aren't in an aggressive grab. Only one person can perform CPR on somebody at a time.</li>
+		<li class='tweak'>How well Tajaran and Soghun see in the dark now depends on their eyes, which also work for anybody else who's given them.</li>
+		<li class='tweak'>Machines can no longer be picked as changelings, although admins can still make them one by hand. Shadows now stay in their body when they're beheaded, as they don't have a brain.</li>
+		<li class='rscdel'>Removed the hearts of Machines, the hearts and kidneys of Plasmalins, and the appendixes of Soghun, who no longer get appendicitis.</li>
+		<li class='imageadd'>Added status effect icons from Polaris and /tg/station, stamina bar and taser wire sprites from /tg/station, and a sprite for the ball of nymphs from Nebula.</li>
+		<li class='imageadd'>Added new organ sprites. The Machine battery and cooling unit are from Polaris, the Skrell, Soghun, Tajaran and vox ones are from Baystation, the plasma filter is from vgstation, and the plasma processor is a recolour of our own liver.</li>
+		<li class='bugfix'>Fixed bandages, food, drinks, pills, injectors, scanners, handcuffs and various other items not working on people unless you were on disarm or harm intent, and cable coils and welding torches never repairing robotic limbs.</li>
+		<li class='bugfix'>Fixed space and vacuums not hurting people, extreme cold doing the least damage instead of the most, and plasma only contaminating clothes and burning eyes when the air was already dangerous. Thin air no longer hurts species which are meant to survive it, plasma no longer burns Plasmalins, and breathing freezing air now also hurts your face.</li>
+		<li class='bugfix'>Fixed fire never hurting animals, nymphs or larvae, cyborgs and bots losing their lights after being on fire, and being soaked with water only protecting you for a moment. Everything apart from people now stops burning by itself after a while.</li>
+		<li class='bugfix'>Fixed animals and other simple creatures not being stopped by stuns, and various creatures and robots never recovering from being stunned, asleep, blind, silenced, confused or drugged.</li>
+		<li class='bugfix'>Fixed animals and other simple creatures coming back to life after dying, or dying again straight after being revived by an admin. Various ones also no longer drop nothing or leave an invisible body behind.</li>
+		<li class='bugfix'>Fixed cows, goats and alien sentinels having less health than they were meant to, damage from beartraps not lasting on slimes, repairs to bots being undone the next time they're hit, and nymphs being hurt by the outside air while they're merged with a diona.</li>
+		<li class='bugfix'>Fixed alien larvae never dying or falling unconscious from damage, and their HUD never updating. They can also see people through walls and further in the dark again, but can no longer be handcuffed.</li>
+		<li class='bugfix'>Fixed people you're grabbing not following you when you move, others being able to push past or swap places with them, alien larvae making you grab yourself instead, and various other issues with grabbing and pulling, such as pulling things out of closed lockers.</li>
+		<li class='bugfix'>Fixed various issues with giving things to people and taking them off, including stripping repeating itself or ignoring mousetraps in pockets, hardsuit helmets going back into the suit, and action buttons not showing up.</li>
+		<li class='bugfix'>Fixed helmets, hoods and masks which cover your hair not hiding it, and earmuffs only working half of the time or getting a headset stuck inside you.</li>
+		<li class='bugfix'>Fixed people still holding things in hands that they've lost, and starting clothes ending up hidden inside people who are missing the limb to wear them on.</li>
+		<li class='bugfix'>Fixed cyborgs still being able to see while blinded or paralysed, empty the hands of somebody in a straitjacket, and give their modules away. Recharging stations no longer always look empty.</li>
+		<li class='bugfix'>Fixed EMPs hitting everything that somebody's carrying twice, explosions never hurting hands, and getting knocked around in disposals always cutting people instead of bruising them.</li>
+		<li class='bugfix'>Fixed stun batons not making people stutter, stuttering only changing whispers, slurring and stuttering garbling accented letters, and slurred speech being able to put HTML into the chat.</li>
+		<li class='bugfix'>Fixed strong drinks and alien artifacts never making your view sway, being drowsy never slowing down some species, and people who wake up while resting staying unconscious until they stand up.</li>
+		<li class='bugfix'>Fixed exosuit sleepers never treating paralysis, sleepers and body scanners showing the wrong time until somebody wakes up, and the cloning console not checking whether a body still has a brain or a pod is already in use.</li>
+		<li class='bugfix'>Fixed man-machine interfaces never beeping when the brain inside of them dies, and brains still being able to speak from one while they're rebooting after a strong EMP.</li>
+		<li class='bugfix'>Fixed securitrons giving up on every criminal after they lose one, and ED-209s freezing when somebody escapes while being handcuffed or ignoring weapons in somebody's left hand. Both now chase anybody who escapes.</li>
+		<li class='bugfix'>Fixed x-ray vision not showing hidden turrets and cloaked ninjas unless you were wearing glasses, and low pressure warnings and mindshield icons staying on when they shouldn't.</li>
+		<li class='bugfix'>Fixed the Magic Missile spell doing nothing, death commandos never getting their loyalty implant, and PDAs from character previews staying in the PDA list.</li>
+		<li class='bugfix'>Fixed god mode not stopping all damage, and admins rejuvenating somebody not curing stuttering, confusion, hallucinations and various other effects.</li>
+		<li class='bugfix'>Fixed kicking display cases and lab cages not making any noise for blind people.</li>
+	</ul>
+</div>
+
+<div class='commit sansserif'>
 	<h2 class='date'>24th December 2026</h2>
 	<h3 class='author'>Frenjo, Mport updated:</h3>
 	<ul class='changes bgimages16'>
