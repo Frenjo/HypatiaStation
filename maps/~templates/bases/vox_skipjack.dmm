@@ -112,7 +112,7 @@
 /turf/open/floor/plating/metal/shuttle,
 /area/shuttle/vox/start)
 "av" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "skipjack";
 	pixel_y = 24
 	},

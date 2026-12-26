@@ -1454,7 +1454,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "xenobio4";
 	name = "containment blast doors";
 	pixel_y = 4;
@@ -1853,7 +1853,7 @@
 /turf/open/floor/plating/metal,
 /area/station/engineering/engine/thermoelectric)
 "aIy" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "Medical_Psychiatry";
 	name = "privacy shutters";
 	pixel_y = -25
@@ -3351,7 +3351,7 @@
 /area/station/security/brig)
 "bmc" = (
 /obj/structure/stool/bed/chair,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	desc = "A remote control switch for the brig doors leading to cells 3 and 4.";
 	id = "BrigWest";
 	name = "brig cells 3-4 hallway doors";
@@ -3760,7 +3760,7 @@
 /obj/item/package_wrap,
 /obj/item/package_wrap,
 /obj/item/pen,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "kitchen";
 	name = "kitchen privacy shutters";
 	pixel_x = 24;
@@ -4032,14 +4032,14 @@
 /turf/open/floor/tiled/grey,
 /area/station/hallway/primary/starboard)
 "byu" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "Disposal Exit";
 	name = "disposal vent control";
 	pixel_x = -25;
 	pixel_y = 4;
 	req_access = list(12)
 	},
-/obj/machinery/driver_button{
+/obj/machinery/button/mass_driver{
 	id = "trash";
 	pixel_x = -26;
 	pixel_y = -6
@@ -4184,7 +4184,7 @@
 /turf/open/floor/tiled/white,
 /area/station/research/robotics/lab)
 "bAH" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "SMEngineRoomVent";
 	name = "engine room vent control";
 	pixel_x = -7;
@@ -5638,7 +5638,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "xenobio5";
 	name = "containment blast doors";
 	pixel_y = 4;
@@ -6063,7 +6063,7 @@
 /turf/open/floor/circuit_grid/blue,
 /area/turret_protected/messaging_server)
 "cdP" = (
-/obj/machinery/holosign_switch{
+/obj/machinery/button/holosign{
 	id = "Surgery_Two";
 	pixel_x = -24;
 	pixel_y = 4
@@ -9140,7 +9140,7 @@
 /turf/open/floor/linoleum,
 /area/station/crew/chapel/office)
 "diV" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "enginemonitoringshutter";
 	name = "monitoring shutters control";
 	pixel_x = 25;
@@ -11458,7 +11458,7 @@
 	pixel_y = 5
 	},
 /obj/item/pen,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "cmo";
 	name = "privacy shutters";
 	pixel_x = -6;
@@ -12213,7 +12213,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "vault_blast";
 	name = "vault blast door control";
 	pixel_x = 25;
@@ -12511,7 +12511,7 @@
 /turf/open/floor/tiled/freezer,
 /area/station/crew/dormitories/toilet)
 "evj" = (
-/obj/machinery/driver_button{
+/obj/machinery/button/mass_driver{
 	id = "psat_gun";
 	name = "Prison Satellite Mass Driver";
 	pixel_x = -25
@@ -12758,7 +12758,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/engineering/atmospherics/control)
 "eAf" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "chapel";
 	name = "privacy shutters";
 	pixel_y = 25
@@ -13642,7 +13642,7 @@
 /obj/machinery/faxmachine{
 	department = "Quartermaster"
 	},
-/obj/machinery/holosign_switch{
+/obj/machinery/button/holosign{
 	id = "Cargo_Exit";
 	name = "emergency exit holosign switch";
 	pixel_x = -23;
@@ -14563,7 +14563,7 @@
 /area/station/cargo/quartermaster)
 "ffU" = (
 /obj/structure/table/reinforced,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "xenobio3";
 	name = "containment blast doors";
 	pixel_y = 4;
@@ -16524,7 +16524,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "vault_outer";
 	name = "vault outer bolt control";
 	normaldoorcontrol = 1;
@@ -16860,7 +16860,7 @@
 /turf/open/floor/plating/metal,
 /area/station/maintenance/aft/port)
 "fVG" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "atmos";
 	name = "atmospherics lockdown";
 	pixel_y = -24;
@@ -25780,7 +25780,7 @@
 /area/station/command/office/hop)
 "iVx" = (
 /obj/structure/table/reinforced,
-/obj/machinery/ignition_switch{
+/obj/machinery/button/ignition{
 	id = "Miscresearch";
 	pixel_x = -6;
 	pixel_y = 4
@@ -25793,7 +25793,7 @@
 /obj/effect/decal/floor/coloured/light_purple{
 	dir = 4
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "misclab";
 	name = "test chamber blast doors";
 	pixel_x = -2;
@@ -26082,7 +26082,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/security/post/starboard)
 "iZu" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "sec_office";
 	name = "security office privacy shutters";
 	pixel_x = 24;
@@ -27158,7 +27158,7 @@
 /turf/open/floor/plating/metal,
 /area/station/engineering/engine/supermatter/monitoring)
 "juY" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "lawyer_shutters";
 	name = "privacy shutters";
 	pixel_y = -25
@@ -27991,13 +27991,13 @@
 /turf/open/floor/shuttle/blue,
 /area/shuttle/escape_pod/one/station)
 "jNM" = (
-/obj/machinery/driver_button{
+/obj/machinery/button/mass_driver{
 	id = "SMEngineCoreEject";
 	name = "Emergency Core Eject";
 	pixel_x = 7;
 	pixel_y = 22
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "SMEngineCoreVent";
 	name = "engine ventillatory control";
 	pixel_x = -7;
@@ -28512,7 +28512,7 @@
 	tag_exterior_door = "incinerator_airlock_exterior";
 	tag_interior_door = "incinerator_airlock_interior"
 	},
-/obj/machinery/ignition_switch{
+/obj/machinery/button/ignition{
 	id = "Incinerator";
 	pixel_x = -24;
 	pixel_y = -6
@@ -29305,7 +29305,7 @@
 	network = list("SS13","Research")
 	},
 /obj/structure/table/reinforced,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "xenobio1";
 	name = "containment blast doors";
 	pixel_y = 4;
@@ -29427,7 +29427,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/security/lobby)
 "kmG" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "qm_warehouse";
 	name = "warehouse door control";
 	pixel_x = -1;
@@ -29551,7 +29551,7 @@
 /area/station/medical/chemistry)
 "koZ" = (
 /obj/structure/table/reinforced,
-/obj/machinery/ignition_switch{
+/obj/machinery/button/ignition{
 	id = "telesci";
 	pixel_x = -6;
 	pixel_y = 4
@@ -31817,13 +31817,13 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "xenobio6";
 	name = "containment blast doors";
 	pixel_y = 4;
 	req_access = list(55)
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	desc = "A remote control-switch for a door to space.";
 	id = "xenobioout6";
 	name = "containment release switch";
@@ -32750,7 +32750,7 @@
 /turf/open/floor/plating/metal,
 /area/station/engineering/atmospherics/control)
 "lyu" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "heads_meeting";
 	name = "security shutters";
 	pixel_y = 24
@@ -33606,7 +33606,7 @@
 /area/station/hallway/primary/aft)
 "lOl" = (
 /obj/structure/table/reinforced,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "xenobio2";
 	name = "containment blast doors";
 	pixel_y = 4;
@@ -33665,14 +33665,14 @@
 /turf/open/floor/tiled/white,
 /area/station/research/miscellaneous)
 "lOT" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "atmos";
 	name = "atmospherics lockdown";
 	pixel_x = 10;
 	pixel_y = 24;
 	req_access = list(24)
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	desc = "A remote control-switch for the engineering security doors.";
 	id = "Engineering";
 	name = "engineering lockdown";
@@ -33680,21 +33680,21 @@
 	pixel_y = 24;
 	req_access = list(10)
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	desc = "A remote control-switch for secure storage.";
 	id = "EngineVent";
 	name = "engine ventillatory control";
 	pixel_y = 24;
 	req_access = list(11)
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "ce";
 	name = "privacy shutters";
 	pixel_y = 32;
 	req_access = list(57);
 	throw_range = 15
 	},
-/obj/machinery/holosign_switch{
+/obj/machinery/button/holosign{
 	id = "Engineering_Exit";
 	name = "emergency exit holosign switch";
 	pixel_x = 10;
@@ -35312,7 +35312,7 @@
 /obj/machinery/atmospherics/pipe/simple/visible/supply{
 	dir = 4
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "EngineRoomVent";
 	name = "engine room vent control";
 	pixel_x = 7;
@@ -36858,7 +36858,7 @@
 	name = "Custom Channel";
 	pixel_x = -28
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	desc = "A remote control switch for the AI chamber door.";
 	id = "AI Door";
 	name = "AI Chamber door control";
@@ -39523,12 +39523,12 @@
 /turf/open/floor/plating/metal,
 /area/external/prison/cell_block/B)
 "nOH" = (
-/obj/machinery/ignition_switch{
+/obj/machinery/button/ignition{
 	id = "thermenginesparker";
 	pixel_x = -7;
 	pixel_y = 25
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "thermengineshutter";
 	name = "core shutters control";
 	pixel_x = 7;
@@ -39537,7 +39537,7 @@
 	},
 /obj/machinery/meter,
 /obj/effect/decal/floor/industrial/warning/corner,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "thermenginevent";
 	name = "engine ventillatory control";
 	pixel_y = 33;
@@ -39578,7 +39578,7 @@
 /obj/machinery/atmospherics/pipe/simple/insulated{
 	dir = 4
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "disvent";
 	name = "incinerator vent control";
 	pixel_x = -8;
@@ -39586,7 +39586,7 @@
 	req_access = list(12)
 	},
 /obj/machinery/meter,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "disenginevent";
 	name = "incinerator engine vent control";
 	pixel_x = 8;
@@ -41399,7 +41399,7 @@
 /area/space)
 "ovv" = (
 /obj/structure/table,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "Biohazard";
 	name = "biohazard shutter control";
 	pixel_x = -5;
@@ -43170,7 +43170,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/cargo/bay)
 "pek" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	desc = "A remote control switch for the genetics doors.";
 	id = "GeneticsDoor";
 	name = "genetics exit button";
@@ -43571,7 +43571,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/crema_switch{
+/obj/machinery/button/crematorium{
 	pixel_x = 25
 	},
 /obj/machinery/light/small{
@@ -44167,7 +44167,7 @@
 	pixel_x = -5;
 	pixel_y = -23
 	},
-/obj/machinery/holosign_switch{
+/obj/machinery/button/holosign{
 	id = "Research_Exit";
 	name = "emergency exit holosign switch";
 	pixel_x = 5;
@@ -44338,7 +44338,7 @@
 /obj/item/reagent_holder/food/drinks/flask/barflask{
 	pixel_x = 7
 	},
-/obj/machinery/holosign_switch{
+/obj/machinery/button/holosign{
 	id = "Security_Exit";
 	name = "emergency exit holosign switch";
 	pixel_x = 6;
@@ -46110,7 +46110,7 @@
 "qgp" = (
 /obj/machinery/computer/records/skills,
 /obj/structure/table,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "hopprivacy";
 	name = "privacy shutters";
 	pixel_y = 24;
@@ -47343,28 +47343,28 @@
 /turf/closed/wall/reinforced,
 /area/station/engineering/hallway/auxiliary)
 "qBt" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "Prison Gate";
 	name = "prison wing lockdown";
 	pixel_x = -25;
 	pixel_y = 7;
 	req_access = list(58)
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "Secure Gate";
 	name = "brig lockdown";
 	pixel_x = -25;
 	pixel_y = -3;
 	req_access = list(58)
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "hossafety";
 	name = "windows safety shutters";
 	pixel_x = -38;
 	pixel_y = 7;
 	req_access = list(58)
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "hosprivacy";
 	name = "privacy shutters";
 	pixel_x = -38;
@@ -48035,7 +48035,7 @@
 	c_tag = "Medbay North";
 	network = list("SS13","Medical")
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "medexit";
 	name = "medbay exit door";
 	normaldoorcontrol = 1;
@@ -49132,7 +49132,7 @@
 /turf/open/floor/plating/metal,
 /area/station/engineering/engine/singularity)
 "rhk" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	desc = "You can see a label under the button: 'Only for heads use'.";
 	id = "bunker_blast";
 	name = "blast door control";
@@ -49141,7 +49141,7 @@
 	req_access = list(19);
 	specialfunctions = 0
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	desc = "You can see a label under the button: 'Only for heads use'.";
 	id = "bunker";
 	name = "door bolt control";
@@ -49351,7 +49351,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/engineering/atmospherics)
 "rkn" = (
-/obj/machinery/holosign_switch{
+/obj/machinery/button/holosign{
 	id = "Surgery_One";
 	pixel_x = 24;
 	pixel_y = 4
@@ -49413,7 +49413,7 @@
 /obj/effect/landmark/start{
 	name = "Scientist"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "telescilab";
 	name = "test chamber blast doors";
 	pixel_x = 6;
@@ -50639,7 +50639,7 @@
 /turf/open/floor/plating/metal,
 /area/station/storage/emergency/port)
 "rFs" = (
-/obj/machinery/driver_button{
+/obj/machinery/button/mass_driver{
 	id = "toxinsdriver";
 	pixel_y = 24
 	},
@@ -51928,14 +51928,14 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "Prison Gate";
 	name = "prison wing lockdown";
 	pixel_x = -28;
 	pixel_y = 7;
 	req_access = list(2)
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "Secure Gate";
 	name = "brig lockdown";
 	pixel_x = -28;
@@ -52336,7 +52336,7 @@
 /area/station/research/breakroom)
 "sia" = (
 /obj/structure/stool/bed/chair,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	desc = "A remote control switch for the brig foyer.";
 	id = "BrigFoyer";
 	name = "brig foyer doors";
@@ -52344,7 +52344,7 @@
 	pixel_x = 16;
 	pixel_y = -25
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	desc = "A remote control switch for the brig doors leading to cells 1 and 2.";
 	id = "BrigEast";
 	name = "brig cells 1-2 hallway doors";
@@ -55447,14 +55447,14 @@
 /turf/open/floor/plating/metal,
 /area/external/prison/cell_block/A)
 "tvx" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "SMEngineShutter";
 	name = "core shutters control";
 	pixel_x = -7;
 	pixel_y = 22;
 	req_access = list(10)
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "SMEngineMonitoringShutter";
 	name = "monitoring shutters control";
 	pixel_x = 7;
@@ -57177,7 +57177,7 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "bar";
 	name = "bar shutters";
 	pixel_y = 25;
@@ -57804,7 +57804,7 @@
 	},
 /area/station/hallway/secondary/arrivals)
 "unk" = (
-/obj/machinery/driver_button{
+/obj/machinery/button/mass_driver{
 	id = "chapelgun";
 	name = "Chapel Mass Driver";
 	pixel_x = 25
@@ -58080,7 +58080,7 @@
 /obj/effect/landmark/start{
 	name = "Captain"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "capdoor";
 	name = "office door opening";
 	normaldoorcontrol = 1;
@@ -58779,7 +58779,7 @@
 /area/station/medical/reception)
 "uFu" = (
 /obj/machinery/computer/crew,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "medentrance";
 	name = "medbay entrance door";
 	normaldoorcontrol = 1;
@@ -58788,7 +58788,7 @@
 	range = 20;
 	req_access = list(5)
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "medexit";
 	name = "medbay exit door";
 	normaldoorcontrol = 1;
@@ -62386,7 +62386,7 @@
 /turf/open/floor/tiled/white,
 /area/station/security/brig)
 "vYt" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "exam";
 	name = "privacy shutters";
 	pixel_x = 24;
@@ -62662,7 +62662,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/maintenance/fore/port_central)
 "wcA" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "qm_warehouse";
 	name = "warehouse door control";
 	pixel_x = -1;
@@ -62802,7 +62802,7 @@
 /turf/open/floor/tiled/cafeteria,
 /area/station/crew/kitchen)
 "wfD" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "bridge blast";
 	name = "bridge blast door control";
 	pixel_x = -1;
@@ -62994,7 +62994,7 @@
 /obj/effect/decal/floor/industrial/warning/border{
 	dir = 8
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "SinguloEngineShutter";
 	layer = 4;
 	name = "particle accelerator shutters";
@@ -63150,7 +63150,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "vault_inner";
 	name = "vault inner bolt control";
 	normaldoorcontrol = 1;
@@ -63784,14 +63784,14 @@
 /area/station/crew/fitness)
 "wya" = (
 /obj/machinery/meter,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "mixvent";
 	name = "mixing room vent control";
 	pixel_x = -25;
 	pixel_y = 5;
 	req_access = list(7)
 	},
-/obj/machinery/ignition_switch{
+/obj/machinery/button/ignition{
 	id = "mixingsparker";
 	pixel_x = -25;
 	pixel_y = -5
@@ -65806,7 +65806,7 @@
 /turf/open/floor/carpet,
 /area/station/crew/library)
 "xin" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "Skynet_launch";
 	name = "mech bay door control";
 	pixel_x = 6;
@@ -67209,7 +67209,7 @@
 	pixel_x = 23;
 	pixel_y = 6
 	},
-/obj/machinery/holosign_switch{
+/obj/machinery/button/holosign{
 	id = "Medbay_Exit";
 	name = "emergency exit holosign switch";
 	pixel_x = 23;
@@ -68396,14 +68396,14 @@
 	c_tag = "Cargo Recieving Dock";
 	dir = 4
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "QMLoaddoor";
 	layer = 4;
 	name = "loading doors";
 	pixel_x = -24;
 	pixel_y = -8
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "QMLoaddoor2";
 	layer = 4;
 	name = "loading doors";

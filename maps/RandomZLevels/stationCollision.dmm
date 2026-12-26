@@ -164,7 +164,7 @@
 "dh" = (/obj/structure/window/reinforced{dir = 1},/obj/structure/sign/securearea{pixel_x = 32},/obj/item/clothing/under/rank/security,/obj/item/clothing/suit/armor/riot,/obj/item/clothing/head/helmet/swat,/obj/effect/decal/remains/human,/obj/item/gun/energy/laser/practice/sc_laser,/turf/open/floor/tiled/showroom,/area/away_mission/research)
 "di" = (/obj/machinery/light/small{dir = 1},/turf/open/floor/tiled/dark,/area/away_mission/research)
 "dj" = (/obj/structure/sign/securearea{pixel_x = 32},/obj/item/clothing/under/rank/security,/obj/item/clothing/suit/armor/riot,/obj/item/clothing/head/helmet/swat,/obj/effect/decal/remains/human,/obj/item/gun/energy/laser/practice/sc_laser,/turf/open/floor/tiled/dark,/area/away_mission/research)
-"dk" = (/obj/machinery/door_control{id = "Narsiedoor"; name = "Blast Door Control"; pixel_x = -28},/turf/open/floor/tiled/dark,/area/away_mission/research)
+"dk" = (/obj/machinery/button/door{id = "Narsiedoor"; name = "Blast Door Control"; pixel_x = -28},/turf/open/floor/tiled/dark,/area/away_mission/research)
 "dl" = (/obj/machinery/door/poddoor{id = "Narsiedoor"; name = "Blast Doors"},/turf/open/floor/tiled/dark,/area/away_mission/research)
 "dm" = (/obj/machinery/power/emitter{anchored = TRUE; dir = 8; state = 2},/turf/open/floor/tiled/dark,/area/away_mission/research)
 "dn" = (/obj/machinery/atmospherics/pipe/simple,/turf/open/floor/airless{icon_state = "damaged2"},/area/away_mission/northblock)

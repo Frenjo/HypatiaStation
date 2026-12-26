@@ -1,36 +1,74 @@
 var/const/max_assembly_amount = 300
 
-/obj/machinery/rust_fuel_compressor
+/obj/machinery/rust_wallmount/fuel_compressor
 	name = "fuel compressor"
-	icon = 'code/WorkInProgress/Cael_Aislinn/Rust/rust.dmi'
 	icon_state = "fuel_compressor1"
-	anchored = TRUE
 	layer = 2.9
+
+	open_icon_state = "fuel_compressor0"
+	closed_icon_state = "fuel_compressor1"
+
+	module_type = /obj/item/module/rust_fuel_compressor
+	frame_type = /obj/item/frame/rust/fuel_compressor
 
 	var/list/new_assembly_quantities = list("Deuterium" = 150,"Tritium" = 150,"Rodinium-6" = 0,"Stravium-7" = 0, "Pergium" = 0, "Dilithium" = 0)
 	var/compressed_matter = 0
 
-	var/opened = 1 //0=closed, 1=opened
-	var/locked = 0
-	var/has_electronics = 0 // 0 - none, bit 1 - circuitboard, bit 2 - wires
+	var/locked = FALSE
 
-/obj/machinery/rust_fuel_compressor/attack_ai(mob/user)
+/obj/machinery/rust_wallmount/fuel_compressor/can_open_cover(mob/user)
+	if(compressed_matter > 0)
+		to_chat(user, SPAN_WARNING("You cannot open the cover while there is compressed matter inside!"))
+		return FALSE
+	return TRUE
+
+/obj/machinery/rust_wallmount/fuel_compressor/attack_ai(mob/user)
 	attack_hand(user)
 
-/obj/machinery/rust_fuel_compressor/attack_hand(mob/user)
+/obj/machinery/rust_wallmount/fuel_compressor/attack_hand(mob/user)
 	add_fingerprint(user)
 	/*if(stat & (BROKEN|NOPOWER))
 		return*/
 	interact(user)
 
-/obj/machinery/rust_fuel_compressor/attack_by(obj/item/I, mob/user)
+/obj/machinery/rust_wallmount/fuel_compressor/attack_emag(obj/item/card/emag/emag, mob/user, uses)
+	if(emagged)
+		FEEDBACK_ALREADY_EMAGGED(user)
+		return FALSE
+	if(opened)
+		to_chat(user, SPAN_WARNING("You must close the cover to swipe an ID card."))
+		return FALSE
+
+	flick("apc-spark", src)
+	if(do_after(user, 6))
+		if(prob(50))
+			FEEDBACK_EMAG_GENERIC(user)
+			emagged = TRUE
+			locked = FALSE
+		else
+			to_chat(user, SPAN_WARNING("You fail to [locked ? "unlock" : "lock"] \the [src]."))
+	return TRUE
+
+/obj/machinery/rust_wallmount/fuel_compressor/attack_by(obj/item/I, mob/user)
+	if(istype(I, /obj/item/card/id) || istype(I, /obj/item/pda)) // trying to unlock the interface with an ID card
+		if(opened)
+			to_chat(user, SPAN_WARNING("You must close the cover to swipe an ID card."))
+		else
+			if(allowed(user))
+				locked = !locked
+				FEEDBACK_TOGGLE_CONTROLS_LOCK(user, locked)
+				update_icon()
+			else
+				FEEDBACK_ACCESS_DENIED(user)
+		return TRUE
+
 	if(istype(I, /obj/item/rcd_ammo))
 		compressed_matter += 10
 		qdel(I)
 		return TRUE
 	return ..()
 
-/obj/machinery/rust_fuel_compressor/interact(mob/user)
+/obj/machinery/rust_wallmount/fuel_compressor/interact(mob/user)
 	if(!in_range(src, user) || (stat & (BROKEN|NOPOWER)))
 		if (!issilicon(user))
 			user.unset_machine()
@@ -55,7 +93,7 @@ var/const/max_assembly_amount = 300
 	//var/locked
 	//var/coverlocked
 
-/obj/machinery/rust_fuel_compressor/handle_topic(mob/user, datum/topic_input/topic, topic_result)
+/obj/machinery/rust_wallmount/fuel_compressor/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("eject_matter"))
 		if(compressed_matter > 0)

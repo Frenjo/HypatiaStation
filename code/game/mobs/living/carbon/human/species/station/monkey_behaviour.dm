@@ -8,7 +8,7 @@
 	// The things that it likes to press.
 	var/list/pressable_types = list(
 		/obj/machinery/light_switch,
-		/obj/machinery/door_control
+		/obj/machinery/button/door
 	)
 
 /decl/species/monkey/handle_idle(mob/living/carbon/human/H)

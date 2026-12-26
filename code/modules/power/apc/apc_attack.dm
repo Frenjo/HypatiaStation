@@ -162,7 +162,7 @@
 			insert_board(I, user)
 			return TRUE
 
-		if(istype(I, /obj/item/apc_frame))
+		if(istype(I, /obj/item/frame/apc))
 			if(emagged)
 				replace_panel(I, user)
 				return TRUE
@@ -338,7 +338,7 @@
 			SPAN_WARNING("You hear welding.")
 		)
 	else
-		new /obj/item/apc_frame(loc)
+		new /obj/item/frame/apc(loc)
 		user.visible_message(
 			SPAN_WARNING("[src] has been cut from the wall by [user.name] with the weldingtool."),
 			SPAN_NOTICE("You cut the APC frame from the wall."),
@@ -397,7 +397,7 @@
 	qdel(board)
 
 // Repairs an emagged APC.
-/obj/machinery/power/apc/proc/replace_panel(obj/item/apc_frame/frame, mob/user)
+/obj/machinery/power/apc/proc/replace_panel(obj/item/frame/apc/frame, mob/user)
 	emagged = FALSE
 	if(opened == 2)
 		opened = 1
@@ -409,7 +409,7 @@
 	update_icon()
 
 // Repairs a broken or hacked APC.
-/obj/machinery/power/apc/proc/replace_frame(obj/item/apc_frame/frame, mob/user)
+/obj/machinery/power/apc/proc/replace_frame(obj/item/frame/apc/frame, mob/user)
 	if(has_electronics)
 		to_chat(user, SPAN_WARNING("You cannot repair this APC until you remove the electronics still inside."))
 		return

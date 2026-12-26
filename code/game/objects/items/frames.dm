@@ -7,7 +7,7 @@
 	var/build_machine_type
 	var/refund_amt = 2
 	var/refund_type = /obj/item/stack/sheet/steel
-	var/reverse = 0 // if resulting object faces opposite its dir (like light fixtures)
+	var/reverse = FALSE // Whether the resulting object faces towards the wall instead of away from it, like light fixtures do.
 
 /obj/item/frame/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
@@ -19,29 +19,66 @@
 
 	return ..()
 
-/obj/item/frame/proc/try_build(turf/on_wall)
-	if(get_dist(on_wall, usr) > 1)
+// Tries to put this up on a wall, on the side that the user's standing on.
+/obj/item/frame/proc/try_build(turf/on_wall, mob/user)
+	if(get_dist(on_wall, user) > 1)
 		return
 
-	var/ndir = get_dir(on_wall, usr)
-	if(!(ndir in GLOBL.cardinal))
+	var/direction = get_dir(on_wall, user)
+	if(!(direction in GLOBL.cardinal))
 		return
 
-	var/turf/loc = GET_TURF(usr)
-	var/area/A = loc.loc
-	if(!isfloorturf(loc))
-		to_chat(usr, SPAN_WARNING("\The [src] cannot be placed on this spot."))
+	var/turf/location = GET_TURF(user)
+	var/area/area = GET_AREA(location)
+	if(!isfloorturf(location))
+		to_chat(user, SPAN_WARNING("\The [src] cannot be placed on this spot."))
 		return
-	if(!A.requires_power || A.always_unpowered)
-		to_chat(usr, SPAN_WARNING("\The [src] cannot be placed in this area."))
+	if(!area.requires_power || area.always_unpowered)
+		to_chat(user, SPAN_WARNING("\The [src] cannot be placed in this area."))
 		return
-
-	if(has_wall_item(loc, ndir))
-		to_chat(usr, SPAN_WARNING("There's already an item on this wall!"))
+	if(!can_build_at(location, direction, user))
 		return
 
-	new build_machine_type(loc, ndir, src)
+	build_at(location, reverse ? GLOBL.reverse_dir[direction] : direction)
 	qdel(src)
+
+// Returns TRUE if there's room for this, otherwise tells the user why not. The direction is the one facing away from the wall.
+/obj/item/frame/proc/can_build_at(turf/location, direction, mob/user)
+	if(has_wall_item(location, direction))
+		to_chat(user, SPAN_WARNING("There's already an item on this wall!"))
+		return FALSE
+	return TRUE
+
+/obj/item/frame/proc/build_at(turf/location, direction)
+	new build_machine_type(location, direction, src)
+
+/*
+APC ITEM
+Handheld APC frame, for placing on walls
+The original which most of the others were shamelessly copied from
+*/
+/obj/item/frame/apc
+	name = "\improper APC frame"
+	desc = "Used for repairing or building APCs"
+	icon = 'icons/obj/items/apc_repair.dmi'
+	icon_state = "apc_frame"
+	build_machine_type = /obj/machinery/power/apc
+	reverse = TRUE
+
+/obj/item/frame/apc/can_build_at(turf/location, direction, mob/user)
+	var/area/area = GET_AREA(location)
+	if(isnotnull(area.get_apc()))
+		to_chat(user, SPAN_WARNING("This area already has an APC."))
+		return FALSE // Only one APC per area.
+
+	for(var/obj/machinery/power/terminal/terminal in location)
+		if(isnotnull(terminal.master))
+			to_chat(user, SPAN_WARNING("There is another network terminal here."))
+			return FALSE
+		new /obj/item/stack/cable_coil(location, 10)
+		to_chat(user, "You cut the cables and disassemble the unused power terminal.")
+		qdel(terminal)
+	return TRUE
 
 /*
 AIR ALARM ITEM
@@ -75,7 +112,12 @@ Code not shamelessly copied from apc_frame. -Frenjo
 	icon = 'icons/obj/lighting.dmi'
 	icon_state = "tube-construct-item"
 	build_machine_type = /obj/machinery/light_frame
-	reverse = 1
+	reverse = TRUE
+
+// The second argument for these is the light that they were made from, not a direction.
+/obj/item/frame/light_fixture/build_at(turf/location, direction)
+	var/obj/machinery/light_frame/light_frame = new build_machine_type(location)
+	light_frame.set_dir(direction)
 
 /*
 BULB LIGHT FIXTURE ITEM

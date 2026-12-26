@@ -50,7 +50,7 @@
 "aX" = (/obj/machinery/door/airlock/medical,/turf/open/floor/tiled/white,/area/away_mission/example)
 "aY" = (/obj/structure/window/reinforced,/obj/structure/window/reinforced{dir = 1},/obj/structure/window/reinforced{dir = 8},/obj/structure/grille,/obj/machinery/door/poddoor/shutters{density = FALSE; icon_state = "shutter0"; id = "example"; name = "Privacy Shutters"; opacity = FALSE},/turf/open/floor/plating/metal,/area/away_mission/example)
 "aZ" = (/obj/structure/window/reinforced,/obj/structure/window/reinforced{dir = 1},/obj/structure/window/reinforced{dir = 4},/obj/structure/grille,/obj/machinery/door/poddoor/shutters{density = FALSE; icon_state = "shutter0"; id = "example"; name = "Privacy Shutters"; opacity = FALSE},/turf/open/floor/plating/metal,/area/away_mission/example)
-"ba" = (/obj/machinery/door_control{id = "example"; name = "Privacy Shutters"; pixel_y = 25},/turf/open/floor/tiled/white,/area/away_mission/example)
+"ba" = (/obj/machinery/button/door{id = "example"; name = "Privacy Shutters"; pixel_y = 25},/turf/open/floor/tiled/white,/area/away_mission/example)
 "bb" = (/obj/structure/table,/obj/item/health_analyser,/turf/open/floor/tiled/white,/area/away_mission/example)
 "bc" = (/obj/structure/stool/bed,/turf/open/floor/tiled/white,/area/away_mission/example)
 "bd" = (/obj/structure/stool,/turf/open/floor/tiled/white,/area/away_mission/example)

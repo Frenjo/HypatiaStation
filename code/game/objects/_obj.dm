@@ -60,6 +60,12 @@
 		return
 	return ..()
 
+// Moves the sprite this far in a direction, so that it looks like it's mounted on the wall there.
+// Things which face away from their wall need a negative distance.
+/obj/proc/offset_to_wall(direction, distance)
+	pixel_x = (direction & (NORTH | SOUTH)) ? 0 : (direction == EAST ? distance : -distance)
+	pixel_y = (direction & (NORTH | SOUTH)) ? (direction == NORTH ? distance : -distance) : 0
+
 /obj/emp_act(severity)
 	storage?.handle_emp_act(severity)
 	return ..()

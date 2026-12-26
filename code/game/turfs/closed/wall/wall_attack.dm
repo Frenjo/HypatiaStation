@@ -105,24 +105,9 @@
 	if(cut_through(I, user))
 		return TRUE
 
-	if(istype(I, /obj/item/apc_frame))
-		var/obj/item/apc_frame/AH = I
-		AH.try_build(src)
-		return TRUE
-
 	if(istype(I, /obj/item/frame))
-		var/obj/item/frame/AH = I
-		AH.try_build(src)
-		return TRUE
-
-	if(istype(I, /obj/item/rust_fuel_compressor_frame))
-		var/obj/item/rust_fuel_compressor_frame/AH = I
-		AH.try_build(src)
-		return TRUE
-
-	if(istype(I, /obj/item/rust_fuel_assembly_port_frame))
-		var/obj/item/rust_fuel_assembly_port_frame/AH = I
-		AH.try_build(src)
+		var/obj/item/frame/frame = I
+		frame.try_build(src, user)
 		return TRUE
 
 	//Poster stuff

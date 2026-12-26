@@ -329,7 +329,7 @@
 "gt" = (/obj/structure/closet/crate/secure/weapon,/obj/item/ammo_magazine/a357,/turf/open/floor/plating/metal,/area/away_mission/spacebattle/cruiser)
 "gu" = (/obj/structure/closet/crate,/obj/item/lipstick/black,/obj/item/lipstick/jade,/turf/open/floor/plating/metal,/area/away_mission/spacebattle/cruiser)
 "gv" = (/obj/structure/closet/crate,/obj/item/clothing/gloves/rainbow,/turf/open/floor/plating/metal,/area/away_mission/spacebattle/cruiser)
-"gw" = (/obj/machinery/door_control{id = "spacebattlestorage"; name = "Secure Storage"; pixel_x = 24},/turf/open/floor/plating/metal,/area/away_mission/spacebattle/cruiser)
+"gw" = (/obj/machinery/button/door{id = "spacebattlestorage"; name = "Secure Storage"; pixel_x = 24},/turf/open/floor/plating/metal,/area/away_mission/spacebattle/cruiser)
 "gx" = (/obj/machinery/computer/operating,/turf/open/floor{icon_state = "whitehall"},/area/away_mission/spacebattle/cruiser)
 "gy" = (/obj/structure/table/reinforced,/obj/item/scalpel,/obj/item/circular_saw,/turf/open/floor{icon_state = "whitehall"},/area/away_mission/spacebattle/cruiser)
 "gz" = (/obj/structure/table/reinforced,/obj/item/retractor,/turf/open/floor{icon_state = "whitehall"},/area/away_mission/spacebattle/cruiser)

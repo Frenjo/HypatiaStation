@@ -48,8 +48,7 @@
 	if(building)
 		buildstage = 0
 		wiresexposed = 1
-		pixel_x = (dir & 3)? 0 : (dir == 4 ? -24 : 24)
-		pixel_y = (dir & 3)? (dir ==1 ? -24 : 24) : 0
+		offset_to_wall(dir, -24)
 
 /obj/machinery/fire_alarm/initialise()
 	. = ..()

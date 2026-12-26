@@ -597,7 +597,7 @@
 /obj/machinery/light/small{
 	dir = 4
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "miningdorm1";
 	name = "door bolt control";
 	normaldoorcontrol = 1;
@@ -1022,7 +1022,7 @@
 /turf/open/floor/tiled/grey,
 /area/external/research_outpost/hallway)
 "eV" = (
-/obj/machinery/driver_button{
+/obj/machinery/button/mass_driver{
 	id = "research";
 	pixel_x = 6;
 	pixel_y = -26
@@ -1919,7 +1919,7 @@
 /turf/open/floor/tiled/white,
 /area/external/research_outpost/hallway)
 "iQ" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "rdorm2";
 	name = "door bolt control";
 	normaldoorcontrol = 1;
@@ -4242,7 +4242,7 @@
 /obj/machinery/light/small{
 	dir = 4
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "miningdorm3";
 	name = "door bolt control";
 	normaldoorcontrol = 1;
@@ -4836,7 +4836,7 @@
 /turf/open/floor/tiled/grey,
 /area/external/research_outpost/harvesting)
 "wM" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "rbath";
 	name = "door bolt control";
 	normaldoorcontrol = 1;
@@ -4951,7 +4951,7 @@
 	d2 = 8;
 	icon_state = "0-8"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "riso3";
 	name = "door bolt control";
 	normaldoorcontrol = 1;
@@ -5094,7 +5094,7 @@
 	d2 = 8;
 	icon_state = "0-8"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "riso2";
 	name = "door bolt control";
 	normaldoorcontrol = 1;
@@ -8685,7 +8685,7 @@
 /turf/closed/wall/reinforced,
 /area/external/research_outpost/isolation/one)
 "NY" = (
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "rdorm1";
 	name = "door bolt control";
 	normaldoorcontrol = 1;
@@ -9818,7 +9818,7 @@
 	d2 = 8;
 	icon_state = "0-8"
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "riso1";
 	name = "door bolt control";
 	normaldoorcontrol = 1;
@@ -10786,7 +10786,7 @@
 /obj/machinery/light/small{
 	dir = 4
 	},
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "miningdorm2";
 	name = "door bolt control";
 	normaldoorcontrol = 1;

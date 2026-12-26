@@ -221,29 +221,3 @@
 	name = "crematorium tray"
 	desc = "Apply body before burning."
 	icon_state = "cremat"
-
-/*
- * Crematorium Switch
- */
-/obj/machinery/crema_switch
-	desc = "Burn baby burn!"
-	name = "crematorium igniter"
-	icon = 'icons/obj/power.dmi'
-	icon_state = "crema_switch"
-	anchored = TRUE
-	req_access = list(ACCESS_CREMATORIUM)
-
-	var/on = FALSE
-	var/area/area = null
-	var/otherarea = null
-	var/id = 1
-
-/obj/machinery/crema_switch/attack_hand(mob/user)
-	if(src.allowed(user))
-		for(var/obj/structure/body_container/crematorium/C in GLOBL.movable_atom_list)
-			if(C.id == id)
-				if(!C.cremating)
-					C.cremate(user)
-	else
-		FEEDBACK_ACCESS_DENIED(user)
-	return

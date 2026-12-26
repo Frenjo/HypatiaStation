@@ -86,7 +86,7 @@
 		new /datum/stack_recipe("light fixture frame", /obj/item/frame/light_fixture, 2),
 		new /datum/stack_recipe("small light fixture frame", /obj/item/frame/light_fixture/small, 1),
 		null,
-		new /datum/stack_recipe("apc frame", /obj/item/apc_frame, 2),
+		new /datum/stack_recipe("apc frame", /obj/item/frame/apc, 2),
 		new /datum/stack_recipe("air alarm frame", /obj/item/frame/alarm, 2),
 		new /datum/stack_recipe("fire alarm frame", /obj/item/frame/firealarm, 2),
 		null,
@@ -106,8 +106,8 @@
 	. += list(
 		new /datum/stack_recipe("AI core", /obj/structure/ai_core, 4, time = 50, one_per_turf = TRUE),
 		new /datum/stack_recipe("Metal crate", /obj/structure/closet/crate, 10, time = 50, one_per_turf = TRUE),
-		new /datum/stack_recipe("RUST fuel assembly port frame", /obj/item/rust_fuel_assembly_port_frame, 12, time = 50, one_per_turf = TRUE),
-		new /datum/stack_recipe("RUST fuel compressor frame", /obj/item/rust_fuel_compressor_frame, 12, time = 50, one_per_turf = TRUE)
+		new /datum/stack_recipe("RUST fuel assembly port frame", /obj/item/frame/rust/fuel_assembly_port, 12, time = 50, one_per_turf = TRUE),
+		new /datum/stack_recipe("RUST fuel compressor frame", /obj/item/frame/rust/fuel_compressor, 12, time = 50, one_per_turf = TRUE)
 	)
 
 /decl/material/silver

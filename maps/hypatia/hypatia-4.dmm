@@ -2046,7 +2046,7 @@
 /turf/open/floor/plating/metal,
 /area/external/engineering_outpost/construction)
 "eY" = (
-/obj/machinery/driver_button{
+/obj/machinery/button/mass_driver{
 	id = "engineering_outpost_driver_3";
 	name = "Construction Driver #3";
 	pixel_x = 25
@@ -2055,7 +2055,7 @@
 /turf/open/floor/plating/metal,
 /area/external/engineering_outpost/construction)
 "eZ" = (
-/obj/machinery/driver_button{
+/obj/machinery/button/mass_driver{
 	id = "engineering_outpost_driver_2";
 	name = "Construction Driver #2";
 	pixel_x = 25
@@ -2064,7 +2064,7 @@
 /turf/open/floor/plating/metal,
 /area/external/engineering_outpost/construction)
 "fb" = (
-/obj/machinery/driver_button{
+/obj/machinery/button/mass_driver{
 	id = "engineering_outpost_driver_1";
 	name = "Construction Driver #1";
 	pixel_x = 25

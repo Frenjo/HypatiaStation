@@ -390,7 +390,7 @@
 /area/shuttle/syndicate/mercenary/start)
 "bn" = (
 /obj/structure/table,
-/obj/machinery/door_control{
+/obj/machinery/button/door{
 	id = "syndieshutters";
 	name = "remote shutter control";
 	req_access = list(150)

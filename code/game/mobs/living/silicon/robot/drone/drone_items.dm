@@ -15,7 +15,7 @@
 		/obj/item/module/power_control,
 		/obj/item/stock_part,
 		/obj/item/frame/light_fixture,
-		/obj/item/apc_frame,
+		/obj/item/frame/apc,
 		/obj/item/frame/alarm,
 		/obj/item/frame/firealarm,
 		/obj/item/table_parts,

@@ -67,8 +67,7 @@
 	src.tdir = dir		// to fix Vars bug
 	dir = SOUTH
 
-	pixel_x = (src.tdir & 3) ? 0 : (src.tdir == 4 ? 24 : -24)
-	pixel_y = (src.tdir & 3) ? (src.tdir == 1 ? 24 : -24) : 0
+	offset_to_wall(tdir, 24)
 	if(building == 0)
 		init()
 	else
