@@ -19,6 +19,7 @@ GLOBAL_GLOBL_LIST_NEW(turf/closed/closed_turf_list) // A list of all closed turf
 
 // Landmarks
 GLOBAL_GLOBL_LIST_NEW(obj/effect/landmark/landmark_list) // A list of all created landmarks.
+GLOBAL_GLOBL_LIST_NEW(obj/effect/landmark/zcontroller/zcontrollers_list) // A list of all multi-level controllers. Most maps don't have any.
 
 // Starts
 GLOBAL_GLOBL_LIST_NEW(monkeystart)

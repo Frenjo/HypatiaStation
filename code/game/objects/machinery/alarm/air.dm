@@ -121,7 +121,8 @@
 
 /obj/machinery/air_alarm/initialise()
 	. = ..()
-	radio_connection = register_radio(src, null, frequency, RADIO_TO_AIRALARM)
+	var/area/our_area = GET_AREA(src) // Alarms which are still being built don't have alarm_area yet.
+	radio_connection = register_radio(src, null, frequency, RADIO_TO_AREA_AIRALARM(our_area))
 
 /obj/machinery/air_alarm/Destroy()
 	unregister_radio(src, frequency)

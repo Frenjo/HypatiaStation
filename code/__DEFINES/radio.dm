@@ -95,6 +95,7 @@
 
 /* filters */
 #define RADIO_TO_AIRALARM	"1"
+#define RADIO_TO_AREA_AIRALARM(AREA) "[RADIO_TO_AIRALARM]-[AREA.uid]" // Only reaches the air alarms in the provided area.
 #define RADIO_FROM_AIRALARM	"2"
 #define RADIO_CHAT			"3"
 #define RADIO_ATMOSIA		"4"

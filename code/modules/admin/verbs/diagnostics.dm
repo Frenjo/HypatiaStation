@@ -99,10 +99,11 @@
 			continue
 		for(var/filter in fqs.devices)
 			var/list/f = fqs.devices[filter]
+			var/filter_name = filters[splittext(filter, "-")[1]] // Air alarms have a separate filter for each area, such as "1-25".
 			if(!f)
-				output += "&nbsp;&nbsp;[filters[filter]]: ERROR<br>"
+				output += "&nbsp;&nbsp;[filter_name]: ERROR<br>"
 				continue
-			output += "&nbsp;&nbsp;[filters[filter]]: [length(f)]<br>"
+			output += "&nbsp;&nbsp;[filter_name]: [length(f)]<br>"
 			for(var/device in f)
 				if(isobj(device))
 					var/obj/radio_object = device

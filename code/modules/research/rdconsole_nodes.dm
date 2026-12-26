@@ -15,6 +15,7 @@
 // Adds the data for the research screen.
 /obj/machinery/computer/rdconsole/proc/add_research_data(alist/data)
 	var/decl/hierarchy/tech_category/category = select_node_category(data)
+	category.arrange_map()
 	data["map_width"] = category.map_width
 	data["map_height"] = category.map_height
 

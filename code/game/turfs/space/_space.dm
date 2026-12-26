@@ -36,6 +36,8 @@
 	// New levels are only space, so there's nothing on them for it to come from.
 	if(global.PClighting?.lighting_overlays_initialised && !GLOBL.current_map.adding_level)
 		update_starlight()
+	if(length(GLOBL.zcontrollers_list))
+		report_to_zcontroller()
 
 /turf/space/proc/update_starlight()
 	if(!CONFIG_GET(/decl/configuration_entry/starlight))

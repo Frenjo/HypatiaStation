@@ -316,6 +316,21 @@
 			if(count_row_crossings(row_index - 1) + count_row_crossings(row_index) >= before)
 				swap_items(row, i)
 
+// Returns the horizontal position of every item, so that they can be put back without spreading the rows again.
+/datum/tech_map_group/proc/get_positions()
+	RETURN_TYPE(/list)
+	. = list()
+	for(var/list/row in rows)
+		for_no_type_check(var/datum/tech_map_item/item, row)
+			. += item.x
+
+// Puts every item back where it was. The rows must be in the same order as they were for get_positions().
+/datum/tech_map_group/proc/restore_positions(list/positions)
+	var/i = 1
+	for(var/list/row in rows)
+		for_no_type_check(var/datum/tech_map_item/item, row)
+			item.x = positions[i++]
+
 // Swaps neighbouring items wherever that straightens the lines without crossing any more of them.
 // Returns the number of crossed lines.
 /datum/tech_map_group/proc/straighten_rows(crossings)
@@ -331,13 +346,16 @@
 					continue
 
 				var/before = get_slant() // Nothing moves until the rows are spread again.
+				var/old_width = width
+				var/list/old_positions = get_positions()
 				spread_rows()
 				if(get_slant() < before - 0.01)
 					changed = TRUE
 					crossings = new_crossings
 					continue
+				restore_positions(old_positions)
+				width = old_width
 				swap_items(row, i)
-				spread_rows()
 	return crossings
 
 // Tries several arrangements of the group and keeps the best one.

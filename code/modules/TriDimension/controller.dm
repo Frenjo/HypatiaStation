@@ -15,6 +15,10 @@
 	var/normal_time
 	var/fast_time
 
+/obj/effect/landmark/zcontroller/New()
+	. = ..()
+	GLOBL.zcontrollers_list.Add(src)
+
 /obj/effect/landmark/zcontroller/initialise()
 	. = ..()
 	for(var/turf/T in world)
@@ -27,6 +31,7 @@
 	initialized = TRUE
 
 /obj/effect/landmark/zcontroller/Destroy()
+	GLOBL.zcontrollers_list.Remove(src)
 	slow.Cut()
 	normal.Cut()
 	fast.Cut()
@@ -242,17 +247,9 @@
 /turf
 	var/list/z_overlays
 
-/turf/New()
-	. = ..()
-	var/turf/controller = locate(1, 1, z)
-	for(var/obj/effect/landmark/zcontroller/c in controller)
-		if(c.initialized)
-			var/list/turf = list()
-			turf.Add(src)
-			c.add(turf, 3, 1)
-
-/turf/space/New()
-	. = ..()
+// Tells the level's controller about a new turf, if it has one.
+// This is called for every turf as it's created, so check that there are any controllers first.
+/turf/proc/report_to_zcontroller()
 	var/turf/controller = locate(1, 1, z)
 	for(var/obj/effect/landmark/zcontroller/c in controller)
 		if(c.initialized)
@@ -262,6 +259,8 @@
 
 /atom/movable/Move() //Hackish
 	. = ..()
+	if(!length(GLOBL.zcontrollers_list))
+		return
 	var/turf/controllerlocation = locate(1, 1, z)
 	for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)
 		if(controller.up || controller.down)

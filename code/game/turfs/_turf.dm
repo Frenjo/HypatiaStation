@@ -29,6 +29,8 @@
 	var/area/turf_area = loc
 	turf_area.turf_list?.Add(src)
 	levelupdate()
+	if(length(GLOBL.zcontrollers_list))
+		report_to_zcontroller()
 
 /turf/Destroy()
 	SHOULD_CALL_PARENT(TRUE)

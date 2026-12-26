@@ -16,6 +16,8 @@
 /turf/open/initialise()
 	. = ..()
 	for_no_type_check(var/atom/movable/mover, src)
+		if(!ismob(mover) && !mover.opacity) // Nothing else needs to know which floor it starts on, and there are tens of thousands of them.
+			continue
 		spawn(0)
 			if(mover?.loc == src) // It might have been moved or deleted by now.
 				Entered(mover)

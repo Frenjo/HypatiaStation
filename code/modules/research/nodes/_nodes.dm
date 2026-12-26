@@ -8,11 +8,20 @@
 	name = "Tech Categories"
 	sort_children = FALSE
 
-	// Everything below is filled in by initialise_tech_nodes().
-	var/list/decl/tech_node/nodes = list()		// Every node in this category.
+	var/list/decl/tech_node/nodes = list()		// Every node in this category. This is filled in by initialise_tech_nodes().
+
+	// Everything below is filled in by arrange_map().
 	var/list/datum/tech_node_line/lines = list()	// The lines to draw between nodes on the map.
 	var/map_width = 0							// The size of the map in pixels.
 	var/map_height = 0
+
+// Arranges the map if that hasn't been done yet. This is slow, so it waits until somebody opens the tab instead of being done during startup.
+/decl/hierarchy/tech_category/proc/arrange_map()
+	if(map_width) // It's already been arranged.
+		return
+	var/datum/tech_map/map = new /datum/tech_map(src)
+	map.arrange()
+	qdel(map)
 
 // Returns the department that this is shown under, which is itself if it's one of them.
 /decl/hierarchy/tech_category/proc/get_department()
@@ -91,9 +100,8 @@
 	var/list/designs = list()			// The typepaths of the designs that this unlocks.
 	var/starts_unlocked = FALSE			// If TRUE, this is already unlocked when the round starts, no matter which levels it needs.
 
-	// Everything below is filled in by initialise_tech_nodes().
-	var/alist/req_tech = alist()		// The highest level of each tech that's needed by any of the designs. /decl/tech/* = level
-	var/map_x = 0						// The position of the top left corner on the category's map in pixels.
+	var/alist/req_tech = alist()		// The highest level of each tech that's needed by any of the designs. /decl/tech/* = level. This is filled in by initialise_tech_nodes().
+	var/map_x = 0						// The position of the top left corner on the category's map in pixels. This is filled in by the category's arrange_map().
 	var/map_y = 0
 
 // Works out the node's required levels and icon from its designs.
@@ -121,7 +129,7 @@
 /*
  * initialise_tech_nodes()
  *
- * Fills in everything about the nodes which is worked out from their designs, then arranges each category's map.
+ * Fills in everything about the nodes which is worked out from their designs, then adds them to their categories.
  * This must be called after GLOBL.all_designs has been filled.
  */
 /proc/initialise_tech_nodes()
@@ -134,13 +142,6 @@
 		node.read_designs()
 		var/decl/hierarchy/tech_category/category = GET_DECL_INSTANCE(node.category)
 		category.nodes.Add(node)
-
-	for_no_type_check(var/decl/hierarchy/tech_category/category, GET_DECL_SUBTYPE_INSTANCES(/decl/hierarchy/tech_category))
-		if(!length(category.nodes))
-			continue
-		var/datum/tech_map/map = new /datum/tech_map(category)
-		map.arrange()
-		qdel(map)
 
 /*
  * check_tech_nodes()
