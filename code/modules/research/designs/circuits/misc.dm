@@ -73,6 +73,48 @@
 	req_tech = alist(/decl/tech/power_storage = 3, /decl/tech/programming = 2)
 	build_path = /obj/item/circuitboard/mech_bay_recharge_floor
 
+/datum/design/circuit/sleeper
+	name = "Sleeper"
+	desc = "Allows for the construction of circuit boards used to build a sleeper."
+	req_tech = alist(/decl/tech/magnets = 2, /decl/tech/biotech = 2, /decl/tech/programming = 2)
+	build_path = /obj/item/circuitboard/sleeper
+
+/datum/design/circuit/sleep_console
+	name = "Sleeper Console"
+	desc = "Allows for the construction of circuit boards used to build a sleeper console."
+	req_tech = alist(/decl/tech/magnets = 2, /decl/tech/biotech = 2, /decl/tech/programming = 2)
+	build_path = /obj/item/circuitboard/sleep_console
+
+/datum/design/circuit/body_scanner
+	name = "Body Scanner"
+	desc = "Allows for the construction of circuit boards used to build a body scanner."
+	req_tech = alist(/decl/tech/magnets = 2, /decl/tech/biotech = 2, /decl/tech/programming = 2)
+	build_path = /obj/item/circuitboard/body_scanner
+
+/datum/design/circuit/body_scanconsole
+	name = "Body Scanner Console"
+	desc = "Allows for the construction of circuit boards used to build a body scanner console."
+	req_tech = alist(/decl/tech/magnets = 2, /decl/tech/biotech = 2, /decl/tech/programming = 2)
+	build_path = /obj/item/circuitboard/body_scanconsole
+
+/datum/design/circuit/recharger
+	name = "Recharger"
+	desc = "Allows for the construction of circuit boards used to build a recharger for energy weapons, stun batons and power cells."
+	req_tech = alist(/decl/tech/engineering = 2, /decl/tech/power_storage = 2, /decl/tech/programming = 2)
+	build_path = /obj/item/circuitboard/recharger
+
+/datum/design/circuit/cell_charger
+	name = "Heavy-Duty Cell Charger"
+	desc = "Allows for the construction of circuit boards used to build a heavy-duty cell charger."
+	req_tech = alist(/decl/tech/engineering = 2, /decl/tech/power_storage = 2, /decl/tech/programming = 2)
+	build_path = /obj/item/circuitboard/cell_charger
+
+/datum/design/circuit/recharge_station
+	name = "Cyborg Recharging Station"
+	desc = "Allows for the construction of circuit boards used to build a cyborg recharging station."
+	req_tech = alist(/decl/tech/engineering = 3, /decl/tech/programming = 3)
+	build_path = /obj/item/circuitboard/recharge_station
+
 ////////////////////////////////////////
 ////////// Generator Circuits //////////
 ////////////////////////////////////////

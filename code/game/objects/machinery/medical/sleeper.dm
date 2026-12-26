@@ -9,12 +9,31 @@
 	anchored = TRUE //About time someone fixed this.
 	density = FALSE
 
+	machinery_flags = MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/sleep_console
+	dismantling_type = /datum/component/construction/machinery/dismantling/computer
+
 	var/orientation = WEST
 	var/obj/machinery/sleeper/connected = null
 
 /obj/machinery/sleep_console/initialise()
 	. = ..()
-	connected = locate(/obj/machinery/sleeper, get_step(src, orientation))
+	find_sleeper()
+
+/obj/machinery/sleep_console/Destroy()
+	connected = null
+	return ..()
+
+// Connects this to a sleeper on either side of it, and makes both of them face each other.
+/obj/machinery/sleep_console/proc/find_sleeper()
+	for(var/direction in list(orientation, turn(orientation, 180)))
+		connected = locate(/obj/machinery/sleeper, get_step(src, direction))
+		if(isnull(connected))
+			continue
+		orientation = direction
+		icon_state = direction == EAST ? "sleeperconsole-r" : "sleeperconsole"
+		connected.set_facing_right(direction == EAST)
+		return
 
 /obj/machinery/sleep_console/process()
 	if(stat & (NOPOWER|BROKEN))
@@ -97,6 +116,9 @@
 		return
 	if((usr.contents.Find(src) || (in_range(src, usr) && isturf(loc))) || issilicon(usr))
 		usr.set_machine(src)
+		if(isnull(connected))
+			updateUsrDialog()
+			return
 		if(href_list["chemical"])
 			if(src.connected)
 				if(src.connected.occupant)
@@ -141,6 +163,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/sleeper
+
 	var/idle_icon_state = "sleeper_0"
 	var/active_icon_state = "sleeper_1"
 
@@ -160,6 +185,37 @@
 	..()
 	beaker = new /obj/item/reagent_holder/glass/beaker/large(src)
 
+/obj/machinery/sleeper/initialise()
+	. = ..()
+	for(var/direction in list(EAST, WEST))
+		var/obj/machinery/sleep_console/console = locate(/obj/machinery/sleep_console, get_step(src, direction))
+		if(isnotnull(console) && isnull(console.connected))
+			console.find_sleeper()
+
+/obj/machinery/sleeper/Destroy()
+	for(var/obj/machinery/sleep_console/console in orange(1, src))
+		if(console.connected == src)
+			console.connected = null
+	go_out()
+	beaker = null
+	return ..()
+
+/obj/machinery/sleeper/take_frame_parts(atom/frame, keep_inside = TRUE)
+	QDEL_NULL(beaker) // Only the ones on the map start with a beaker.
+	return ..()
+
+/obj/machinery/sleeper/can_dismantle(mob/user)
+	if(isnotnull(occupant))
+		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		return FALSE
+	return ..()
+
+// Changes which side of the sleeper its console is on.
+/obj/machinery/sleeper/proc/set_facing_right(facing_right)
+	idle_icon_state = facing_right ? "sleeper_0-r" : "sleeper_0"
+	active_icon_state = facing_right ? "sleeper_1-r" : "sleeper_1"
+	icon_state = isnull(occupant) ? idle_icon_state : active_icon_state
+
 /obj/machinery/sleeper/allow_drop()
 		return FALSE
 
@@ -176,8 +232,10 @@
 
 /obj/machinery/sleeper/blob_act()
 	if(prob(75))
-		for_no_type_check(var/atom/movable/mover, src)
-			mover.forceMove(loc)
+		var/list/contained = list(occupant, beaker)
+		go_out()
+		beaker?.forceMove(loc)
+		for(var/atom/movable/mover in contained)
 			mover.blob_act()
 		qdel(src)
 	return
@@ -230,27 +288,14 @@
 	if(filtering)
 		toggle_filter()
 	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			for_no_type_check(var/atom/movable/mover, src)
-				mover.forceMove(loc)
-				ex_act(severity)
-			qdel(src)
-			return
 		if(EX_ACT_HEAVY)
 			if(prob(50))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-				qdel(src)
 				return
 		if(EX_ACT_LIGHT)
-			if(prob(25))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-				qdel(src)
+			if(prob(75))
 				return
-	return
+	beaker?.forceMove(loc)
+	qdel(src) // This lets the occupant out.
 
 /obj/machinery/sleeper/emp_act(severity)
 	if(filtering)
@@ -391,8 +436,6 @@
 
 		to_chat(usr, SPAN_INFO_B("You feel cool air surround you. You go numb as your senses turn inward."))
 
-		for(var/obj/O in src)
-			qdel(O)
 		src.add_fingerprint(usr)
 		return
 	return

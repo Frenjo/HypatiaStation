@@ -41,6 +41,15 @@
 		/datum/design/robofab/robot_component/radio
 	)
 
+/decl/tech_node/cyborg_rechargers
+	name = "Cyborg Rechargers"
+	desc = "Keep robots running."
+	category = /decl/tech_category/robotics
+	parents = list(/decl/tech_node/robot_maintenance)
+	designs = list(
+		/datum/design/circuit/recharge_station
+	)
+
 /decl/tech_node/machine_organs
 	name = "Machine Organs"
 	desc = "Spare organs for crew who were built instead of born."
@@ -196,7 +205,7 @@
 	name = "AI Cores"
 	desc = "House and control an artificial intelligence."
 	category = /decl/tech_category/robotics
-	parents = list(/decl/tech_node/brain_interfaces)
+	parents = list(/decl/tech_node/robotic_brains, /decl/tech_node/radio_interfaces)
 	designs = list(
 		/datum/design/circuit/aicore,
 		/datum/design/circuit/ai_upload

@@ -6,6 +6,9 @@
 	icon_state = "recharger0"
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/recharger
+
 	power_usage = alist(
 		USE_POWER_IDLE = 4,
 		USE_POWER_ACTIVE = 250
@@ -13,6 +16,12 @@
 
 	var/power_rating = 15000	//15 kW
 	var/obj/item/charging = null
+
+/obj/machinery/recharger/can_dismantle(mob/user)
+	if(isnotnull(charging))
+		to_chat(user, SPAN_WARNING("Remove \the [charging] first!"))
+		return FALSE
+	return ..()
 
 /obj/machinery/recharger/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
@@ -134,6 +143,10 @@
 	name = "wall recharger"
 	icon = 'icons/obj/machines/rechargers.dmi'
 	icon_state = "wrecharger0"
+
+	machinery_flags = null // These are part of the wall.
+	board_path = null
+
 	power_rating = 25000	//25 kW, It's more specialized than the standalone recharger but more powerful
 
 /obj/machinery/recharger/wallcharger/process()

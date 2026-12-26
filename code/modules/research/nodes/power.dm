@@ -13,7 +13,7 @@
 	name = "Cell Racks"
 	desc = "Store power in racks of cells."
 	category = /decl/tech_category/power
-	parents = list(/decl/tech_node/power_consoles)
+	parents = list(/decl/tech_node/chargers)
 	designs = list(
 		/datum/design/circuit/cell_rack
 	)
@@ -43,6 +43,15 @@
 	parents = list(/decl/tech_node/pacman)
 	designs = list(
 		/datum/design/circuit/mrspacman
+	)
+
+/decl/tech_node/chargers
+	name = "Chargers"
+	desc = "Recharge weapons and power cells."
+	category = /decl/tech_category/power
+	designs = list(
+		/datum/design/circuit/recharger,
+		/datum/design/circuit/cell_charger
 	)
 
 /decl/tech_node/high_capacity_cells

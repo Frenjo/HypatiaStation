@@ -176,3 +176,16 @@
 		/obj/item/stock_part/capacitor = 2,
 		/obj/item/stack/cable_coil = 2
 	)
+
+/obj/item/circuitboard/recharge_station
+	name = "circuit board (cyborg recharging station)"
+	matter_amounts = /datum/design/circuit/recharge_station::materials
+	origin_tech = /datum/design/circuit/recharge_station::req_tech
+	build_path = /obj/machinery/recharge_station
+	board_type = "machine"
+	frame_desc = "Requires 2 capacitors, 1 micro-manipulator and 1 power cell."
+	req_components = list(
+		/obj/item/stock_part/capacitor = 2,
+		/obj/item/stock_part/manipulator = 1,
+		/obj/item/cell = 1
+	)

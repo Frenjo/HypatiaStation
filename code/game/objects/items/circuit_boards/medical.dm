@@ -43,6 +43,20 @@
 	build_path = /obj/machinery/computer/disease_splicer
 	origin_tech = alist(/decl/tech/biotech = 2, /decl/tech/programming = 2)
 
+/obj/item/circuitboard/sleep_console
+	name = "circuit board (sleeper console)"
+	desc = "It only works directly to the east or west of a sleeper."
+	matter_amounts = /datum/design/circuit/sleep_console::materials
+	origin_tech = /datum/design/circuit/sleep_console::req_tech
+	build_path = /obj/machinery/sleep_console
+
+/obj/item/circuitboard/body_scanconsole
+	name = "circuit board (body scanner console)"
+	desc = "It only works directly to the east of a body scanner."
+	matter_amounts = /datum/design/circuit/body_scanconsole::materials
+	origin_tech = /datum/design/circuit/body_scanconsole::req_tech
+	build_path = /obj/machinery/body_scanconsole
+
 /*
  * Machines
  */
@@ -71,4 +85,32 @@
 		/obj/item/stock_part/micro_laser = 1,
 		/obj/item/stock_part/console_screen = 1,
 		/obj/item/stack/cable_coil = 2
+	)
+
+/obj/item/circuitboard/sleeper
+	name = "circuit board (sleeper)"
+	desc = "It needs a sleeper console directly to the east or west of it."
+	matter_amounts = /datum/design/circuit/sleeper::materials
+	origin_tech = /datum/design/circuit/sleeper::req_tech
+	build_path = /obj/machinery/sleeper
+	board_type = "machine"
+	frame_desc = "Requires 1 matter bin, 1 micro-manipulator, 1 console screen and 1 piece of cable."
+	req_components = list(
+		/obj/item/stock_part/matter_bin = 1,
+		/obj/item/stock_part/manipulator = 1,
+		/obj/item/stock_part/console_screen = 1,
+		/obj/item/stack/cable_coil = 1
+	)
+
+/obj/item/circuitboard/body_scanner
+	name = "circuit board (body scanner)"
+	desc = "It needs a body scanner console directly to the east of it."
+	matter_amounts = /datum/design/circuit/body_scanner::materials
+	origin_tech = /datum/design/circuit/body_scanner::req_tech
+	build_path = /obj/machinery/bodyscanner
+	board_type = "machine"
+	frame_desc = "Requires 3 scanning modules and 1 console screen."
+	req_components = list(
+		/obj/item/stock_part/scanning_module = 3,
+		/obj/item/stock_part/console_screen = 1
 	)

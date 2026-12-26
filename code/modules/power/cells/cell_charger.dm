@@ -7,6 +7,9 @@
 	icon_state = "ccharger0"
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/cell_charger
+
 	power_usage = alist(
 		USE_POWER_IDLE = 5,
 		USE_POWER_ACTIVE = 60
@@ -35,6 +38,12 @@
 	. += SPAN_INFO("There's <em>[charging ? "\a [charging]" : "no cell"]</em> in the charger.")
 	if(isnotnull(charging))
 		. += SPAN_INFO("Current charge: <em>[charging.charge]</em>.")
+
+/obj/machinery/cell_charger/can_dismantle(mob/user)
+	if(isnotnull(charging))
+		to_chat(user, SPAN_WARNING("Remove the cell first!"))
+		return FALSE
+	return ..()
 
 /obj/machinery/cell_charger/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))

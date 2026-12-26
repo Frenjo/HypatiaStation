@@ -10,6 +10,34 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/body_scanner
+
+/obj/machinery/bodyscanner/initialise()
+	. = ..()
+	var/obj/machinery/body_scanconsole/console = locate(/obj/machinery/body_scanconsole, get_step(src, EAST))
+	if(isnotnull(console) && isnull(console.connected))
+		console.connected = src
+
+/obj/machinery/bodyscanner/Destroy()
+	for(var/obj/machinery/body_scanconsole/console in orange(1, src))
+		if(console.connected == src)
+			console.connected = null
+	go_out()
+	return ..()
+
+/obj/machinery/bodyscanner/can_dismantle(mob/user)
+	if(isnotnull(occupant))
+		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		return FALSE
+	return ..()
+
+// Drops anything that managed to get inside, apart from the scanner's own parts.
+/obj/machinery/bodyscanner/proc/drop_items()
+	for(var/obj/item in src)
+		if(!(item in component_parts))
+			item.forceMove(loc)
+
 /*/obj/machinery/bodyscanner/allow_drop()
 	return 0*/
 
@@ -49,19 +77,14 @@
 	usr.forceMove(src)
 	src.occupant = usr
 	src.icon_state = "body_scanner_1"
-	for(var/obj/O in src)
-		//O = null
-		qdel(O)
-		//Foreach goto(124)
+	drop_items()
 	src.add_fingerprint(usr)
 	return
 
 /obj/machinery/bodyscanner/proc/go_out()
 	if((!(src.occupant) || src.locked))
 		return
-	for(var/obj/O in src)
-		O.forceMove(loc)
-		//Foreach goto(30)
+	drop_items()
 	occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
 	occupant.forceMove(loc)
 	src.occupant = null
@@ -80,45 +103,24 @@
 	grabbed.forceMove(src)
 	occupant = grabbed
 	icon_state = "body_scanner_1"
-	for(var/obj/O in src)
-		O.forceMove(loc)
+	drop_items()
 	add_fingerprint(user)
 	qdel(grab)
 	return TRUE
 
 /obj/machinery/bodyscanner/ex_act(severity)
 	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			for_no_type_check(var/atom/movable/mover, src)
-				mover.forceMove(loc)
-				ex_act(severity)
-				//Foreach goto(35)
-			qdel(src)
-			return
 		if(EX_ACT_HEAVY)
 			if(prob(50))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-					//Foreach goto(108)
-				qdel(src)
 				return
 		if(EX_ACT_LIGHT)
-			if(prob(25))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-					//Foreach goto(181)
-				qdel(src)
+			if(prob(75))
 				return
-		else
-	return
+	qdel(src) // This lets the occupant out.
 
 /obj/machinery/bodyscanner/blob_act()
 	if(prob(50))
-		for_no_type_check(var/atom/movable/mover, src)
-			mover.forceMove(loc)
-		qdel(src)
+		qdel(src) // This lets the occupant out.
 
 /obj/machinery/body_scanconsole/ex_act(severity)
 	switch(severity)
@@ -164,9 +166,20 @@
 	density = FALSE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/body_scanconsole
+	dismantling_type = /datum/component/construction/machinery/dismantling/computer
+
 /obj/machinery/body_scanconsole/initialise()
 	. = ..()
 	connected = locate(/obj/machinery/bodyscanner, get_step(src, WEST))
+
+/obj/machinery/body_scanconsole/Destroy()
+	connected = null
+	return ..()
+
+/obj/machinery/body_scanconsole/get_board_settings()
+	return ..() + nameof(known_implants)
 
 /*
 
@@ -197,7 +210,7 @@
 /obj/machinery/body_scanconsole/attack_hand(mob/user)
 	if(..())
 		return
-	if(!ishuman(connected.occupant))
+	if(isnotnull(connected) && !ishuman(connected.occupant))
 		to_chat(user, SPAN_WARNING("This device can only scan compatible lifeforms."))
 		return
 	var/dat

@@ -98,3 +98,27 @@
 	matter_amounts = /datum/design/autolathe/power_control_module::materials
 	origin_tech = /datum/design/autolathe/power_control_module::req_tech
 	build_path = /obj/machinery/power/smes/cell_rack/makeshift
+
+/obj/item/circuitboard/recharger
+	name = "circuit board (recharger)"
+	matter_amounts = /datum/design/circuit/recharger::materials
+	origin_tech = /datum/design/circuit/recharger::req_tech
+	build_path = /obj/machinery/recharger
+	board_type = "machine"
+	frame_desc = "Requires 1 capacitor and 5 pieces of cable."
+	req_components = list(
+		/obj/item/stock_part/capacitor = 1,
+		/obj/item/stack/cable_coil = 5
+	)
+
+/obj/item/circuitboard/cell_charger
+	name = "circuit board (heavy-duty cell charger)"
+	matter_amounts = /datum/design/circuit/cell_charger::materials
+	origin_tech = /datum/design/circuit/cell_charger::req_tech
+	build_path = /obj/machinery/cell_charger
+	board_type = "machine"
+	frame_desc = "Requires 1 capacitor and 5 pieces of cable."
+	req_components = list(
+		/obj/item/stock_part/capacitor = 1,
+		/obj/item/stack/cable_coil = 5
+	)

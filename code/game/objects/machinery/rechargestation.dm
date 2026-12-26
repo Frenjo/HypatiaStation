@@ -5,6 +5,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/recharge_station
+
 	power_usage = alist(
 		USE_POWER_IDLE = 5, // Internal circuitry.
 		USE_POWER_ACTIVE = 75000 // 75 kW charging station.
@@ -15,6 +18,16 @@
 /obj/machinery/recharge_station/New()
 	. = ..()
 	build_icon()
+
+/obj/machinery/recharge_station/Destroy()
+	go_out()
+	return ..()
+
+/obj/machinery/recharge_station/can_dismantle(mob/user)
+	if(isnotnull(occupant))
+		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		return FALSE
+	return ..()
 
 /obj/machinery/recharge_station/process()
 	if(stat & (BROKEN | NOPOWER))

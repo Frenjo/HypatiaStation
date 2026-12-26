@@ -132,6 +132,18 @@
 		/datum/design/circuit/operating
 	)
 
+/decl/tech_node/patient_pods
+	name = "Patient Pods"
+	desc = "Sleepers and body scanners."
+	category = /decl/tech_category/medical
+	parents = list(/decl/tech_node/patient_scanners, /decl/tech_node/medical_consoles)
+	designs = list(
+		/datum/design/circuit/sleeper,
+		/datum/design/circuit/sleep_console,
+		/datum/design/circuit/body_scanner,
+		/datum/design/circuit/body_scanconsole
+	)
+
 /decl/tech_node/virology
 	name = "Virology"
 	desc = "Study and cure diseases."
