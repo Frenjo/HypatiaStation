@@ -64,6 +64,8 @@
 		updating_icon = 1
 		// Start the update
 		spawn(APC_UPDATE_ICON_COOLDOWN)
+			if(GC_DESTROYED(src))
+				return
 			update_icon()
 			updating_icon = 0
 

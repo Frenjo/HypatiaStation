@@ -24,6 +24,7 @@
 		cell.charge = rand(0, cell.charge)
 		cell = null
 	if(isnotnull(internal_tank))
+		disconnect() // This has to happen while we've still got the tank, as it takes our gas out of the pipe network.
 		new_wreck.crowbar_salvage.Add(internal_tank)
 		internal_tank.forceMove(new_wreck)
 		internal_tank = null

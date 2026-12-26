@@ -44,7 +44,7 @@
 /obj/item/pinpointer/process()
 	if(!active)
 		return PROCESS_KILL
-	if(isnull(thing_to_find) || GET_TURF_Z(thing_to_find) != GET_TURF_Z(src))
+	if(GC_DESTROYED(thing_to_find) || GET_TURF_Z(thing_to_find) != GET_TURF_Z(src))
 		icon_state = "pinonnull"
 		return
 
@@ -143,9 +143,6 @@
 /obj/item/pinpointer/nukeop/process()
 	if(!active)
 		return PROCESS_KILL
-	if(isnull(thing_to_find) || GET_TURF_Z(thing_to_find) != GET_TURF_Z(src))
-		icon_state = "pinonnull"
-		return
 
 	if(global.bomb_set && mode != PINPOINTER_MODE_SHUTTLE) // If the bomb is armed while we're active
 		mode = PINPOINTER_MODE_SHUTTLE
@@ -158,15 +155,6 @@
 		playsound(loc, 'sound/machines/twobeep.ogg', 50, 1) // Plays a beep.
 		loc.visible_message(SPAN_NOTICE("Authentication disk locator active.")) // Displays a message.
 
-	dir = get_dir(src, thing_to_find)
-	switch(get_dist(src, thing_to_find))
-		if(0)
-			icon_state = "pinondirect"
-		if(1 to 8)
-			icon_state = "pinonclose"
-		if(9 to 16)
-			icon_state = "pinonmedium"
-		if(16 to INFINITY)
-			icon_state = "pinonfar"
+	return ..()
 #undef PINPOINTER_MODE_SHUTTLE
 #undef PINPOINTER_MODE_DISK

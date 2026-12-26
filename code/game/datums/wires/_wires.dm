@@ -261,9 +261,11 @@ var/const/POWER = 8
 		wires_status |= index
 		UpdateCut(index, 0)
 
-/datum/wires/proc/RandomCut()
-	var/r = rand(1, length(wires))
-	CutWireIndex(r)
+// Cuts a random wire. If it's already cut then it gets mended instead, unless can_mend is FALSE.
+/datum/wires/proc/RandomCut(can_mend = TRUE)
+	var/index = 1 << rand(0, wire_count - 1)
+	if(can_mend || !IsIndexCut(index))
+		CutWireIndex(index)
 
 /datum/wires/proc/CutAll()
 	for(var/i = 1; i < MAX_FLAG && i < (1 << wire_count); i += i)

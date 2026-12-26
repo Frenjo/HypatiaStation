@@ -55,17 +55,16 @@
 
 	if(usr == user && opened && !issilicon(user))
 		if(cell)
-			user.put_in_hands(cell)
-			cell.add_fingerprint(user)
-			cell.updateicon()
+			var/obj/item/cell/old_cell = cell
+			old_cell.forceMove(GET_TURF(src))
+			user.put_in_hands(old_cell)
+			old_cell.add_fingerprint(user)
+			old_cell.updateicon()
 
-			src.cell = null
 			user.visible_message(
 				SPAN_WARNING("[user.name] removes the power cell from [src.name]!"),
 				SPAN_NOTICE("You remove the power cell.")
 			)
-			charging = 0
-			src.update_icon()
 		return
 	if(stat & (BROKEN|MAINT))
 		return

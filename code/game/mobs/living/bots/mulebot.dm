@@ -157,11 +157,10 @@
 	unload(0)
 	switch(severity)
 		if(EX_ACT_HEAVY)
-			BITRESET(wires, rand(0, 9))
-			BITRESET(wires, rand(0, 9))
-			BITRESET(wires, rand(0, 9))
+			for(var/i in 1 to 3)
+				wires.RandomCut(FALSE)
 		if(EX_ACT_LIGHT)
-			BITRESET(wires, rand(0, 9))
+			wires.RandomCut(FALSE)
 	..()
 
 /mob/living/bot/mulebot/bullet_act()
@@ -172,11 +171,7 @@
 			SPAN_WARNING("Something shorts out inside [src]!"),
 			SPAN_WARNING("You hear an electrical sparking.")
 		)
-		var/index = 1 << rand(0, 9)
-		if(wires & index)
-			wires &= ~index
-		else
-			wires |= index
+		wires.RandomCut()
 	..()
 
 /mob/living/bot/mulebot/attack_ai(mob/user)

@@ -66,5 +66,6 @@
 			occupant.forceMove(loc)
 			src.occupant.death()
 			src.occupant.gib()
+			var/obj/item/disk/nuclear/disk = locate()
 			for(var/obj/item/pinpointer/point in GLOBL.movable_atom_list)
-				point.thing_to_find = null //the pinpointer will go back to pointing at the nuke disc.
+				point.thing_to_find = disk //the pinpointer will go back to pointing at the nuke disc.

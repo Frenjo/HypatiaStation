@@ -1153,6 +1153,13 @@
 
 	update()
 
+/obj/structure/disposalpipe/trunk/Destroy()
+	var/obj/machinery/disposal/bin = linked
+	if(istype(bin) && bin.trunk == src)
+		bin.trunk = null
+	linked = null
+	return ..()
+
 /obj/structure/disposalpipe/trunk/proc/getlinked()
 	linked = null
 	var/obj/machinery/disposal/D = locate() in src.loc
@@ -1255,6 +1262,12 @@
 
 	var/obj/structure/disposalpipe/trunk/trunk = locate() in loc
 	trunk?.linked = src // link the pipe trunk to self
+
+/obj/structure/disposaloutlet/Destroy()
+	var/obj/structure/disposalpipe/trunk/trunk = locate() in loc
+	if(trunk?.linked == src)
+		trunk.linked = null
+	return ..()
 
 // expel the contents of the holder object, then delete it
 // called when the holder exits the outlet

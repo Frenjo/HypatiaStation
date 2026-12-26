@@ -79,10 +79,11 @@
 		terminal.connect_to_network()
 	update_icon()
 
-/obj/machinery/power/smes/Destroy()
-	if(isnotnull(terminal))
-		disconnect_terminal()
-	return ..()
+/obj/machinery/power/smes/disconnect_terminal()
+	if(isnull(terminal))
+		return
+	terminal.master = null
+	terminal = null
 
 /obj/machinery/power/smes/update_icon()
 	cut_overlays()
@@ -141,6 +142,8 @@
 			inputting = 1
 		else // Or not at all?
 			inputting = 0
+	else
+		inputting = 0
 
 	///outputting
 	if(outputting)

@@ -42,7 +42,7 @@
 	if(!src.malfhack && isstationlevel(src.z))
 		if(prob(3))
 			src.locked = 1
-			if(src.cell.charge > 0)
+			if(cell?.charge > 0)
 				//to_world("\red blew APC in [src.loc.loc]")
 				src.cell.charge = 0
 				cell.corrupt()

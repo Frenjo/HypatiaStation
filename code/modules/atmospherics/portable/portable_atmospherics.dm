@@ -26,8 +26,8 @@
 		update_icon()
 
 /obj/machinery/portable_atmospherics/Destroy()
+	disconnect() // This has to happen first, as it takes our gas out of the pipe network.
 	QDEL_NULL(air_contents)
-	connected_port = null
 	QDEL_NULL(holding)
 	return ..()
 
@@ -71,9 +71,7 @@
 	if(isnull(connected_port))
 		return FALSE
 
-	var/datum/pipe_network/network = connected_port.return_network(src)
-	if(isnotnull(network))
-		network.gases.Remove(air_contents)
+	connected_port.network?.gases.Remove(air_contents) // This doesn't use return_network() as that'd rebuild the whole network if it's broken.
 
 	anchored = FALSE
 

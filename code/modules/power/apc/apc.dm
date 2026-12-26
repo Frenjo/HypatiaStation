@@ -99,6 +99,14 @@
 	QDEL_NULL(terminal)
 	return ..()
 
+// Our cell can be destroyed without us, such as by an explosion.
+/obj/machinery/power/apc/Exited(atom/movable/mover)
+	. = ..()
+	if(mover == cell)
+		cell = null
+		charging = 0
+		update_icon()
+
 /obj/machinery/power/apc/get_examine_text()
 	. = ..()
 	if(stat & BROKEN)

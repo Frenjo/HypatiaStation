@@ -485,8 +485,13 @@ var/bomb_set
 #undef MELTDOWN_ALARM_TIME
 
 /obj/item/disk/nuclear/Destroy()
+	var/obj/item/disk/nuclear/D = null
 	if(length(GLOBL.blobstart))
-		var/obj/D = new /obj/item/disk/nuclear(pick(GLOBL.blobstart))
+		D = new /obj/item/disk/nuclear(pick(GLOBL.blobstart))
 		message_admins("[src] has been destroyed. Spawning [D] at ([D.x], [D.y], [D.z]).")
 		log_game("[src] has been destroyed. Spawning [D] at ([D.x], [D.y], [D.z]).")
+	// Any pinpointers that were looking for us have to look for the new one instead.
+	for(var/obj/item/pinpointer/pointer in GLOBL.movable_atom_list)
+		if(pointer.thing_to_find == src)
+			pointer.thing_to_find = D
 	return ..()

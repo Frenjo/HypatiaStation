@@ -155,6 +155,7 @@
 	var/last_onln = output_attempt
 	var/last_overcharge = overcharge_percent
 
+	inputting = 0
 	if(isnotnull(terminal))
 		var/excess = terminal.surplus()
 
@@ -166,8 +167,6 @@
 
 				if(actual_load >= target_load) // did the powernet have enough power available for us?
 					inputting = 1
-				else
-					inputting = 0
 
 	if(output_attempt) // if outputting
 		output_used = min(charge / SMESRATE, output_level) // limit output to that stored

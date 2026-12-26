@@ -99,6 +99,7 @@
 			equip.attach(src)
 
 /obj/mecha/Destroy()
+	disconnect() // This has to happen first, as it takes our gas out of the pipe network.
 	go_out()
 	remove_actions()
 	for(var/mob/M in src)
@@ -248,8 +249,7 @@
 	if(isnull(connected_port))
 		return FALSE
 
-	var/datum/pipe_network/network = connected_port.return_network(src)
-	network?.gases.Remove(internal_tank.return_air())
+	connected_port.network?.gases.Remove(internal_tank.return_air()) // This doesn't use return_network() as that'd rebuild the whole network if it's broken.
 
 	connected_port.connected_device = null
 	connected_port = null
