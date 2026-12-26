@@ -21,17 +21,6 @@ using metal and glass, it uses glass and reagents (usually sulfuric acis).
 	), FALSE)
 	. = ..()
 
-/obj/machinery/r_n_d/circuit_imprinter/refresh_parts()
-	var/total_rating = 0
-	for(var/obj/item/reagent_holder/glass/container in component_parts)
-		total_rating += container.reagents.maximum_volume
-	create_reagents(total_rating) // Holder for the reagents used as materials.
-	total_rating = 0
-	for(var/obj/item/stock_part/matter_bin/bin in component_parts)
-		total_rating += bin.rating
-	GET_COMPONENT(container, /datum/component/material_container)
-	container.set_max_capacity(total_rating * 75000)
-
 /obj/machinery/r_n_d/circuit_imprinter/blob_act()
 	if(prob(50))
 		qdel(src)

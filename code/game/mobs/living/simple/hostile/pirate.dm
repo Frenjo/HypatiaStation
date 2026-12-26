@@ -26,7 +26,7 @@
 
 	factions = list("pirate")
 
-	corpse_type = /obj/effect/landmark/mobcorpse/pirate
+	corpse_type = /obj/effect/landmark/corpse/mob/pirate
 	loot = list(/obj/item/melee/energy/sword/pirate)
 	deletes_on_death = TRUE
 
@@ -34,7 +34,7 @@
 	name = "Pirate Gunner"
 	icon_state = "pirateranged"
 	icon_living = "pirateranged"
-	corpse_type = /obj/effect/landmark/mobcorpse/pirate/ranged
+	corpse_type = /obj/effect/landmark/corpse/mob/pirate/ranged
 	loot = list(/obj/item/gun/energy/laser)
 
 /mob/living/simple/hostile/pirate/ranged/add_ranged_attacker()

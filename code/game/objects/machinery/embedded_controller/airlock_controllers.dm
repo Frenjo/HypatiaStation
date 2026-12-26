@@ -20,6 +20,25 @@
 	. = ..()
 	program = new /datum/computer/file/embedded_program/airlock(src)
 
+/obj/machinery/embedded_controller/radio/airlock/Topic(href, href_list)
+	if(..())
+		return
+
+	usr.set_machine(src)
+	add_fingerprint(usr)
+
+	if(is_allowed_command(href_list["command"]))
+		program.receive_user_command(href_list["command"])
+
+	return TRUE
+
+// Returns TRUE if the command can be sent from this controller's window, this prevents HTML hacking.
+/obj/machinery/embedded_controller/radio/airlock/proc/is_allowed_command(command)
+	switch(command)
+		if("cycle_ext", "cycle_int", "force_ext", "force_int", "abort")
+			return TRUE
+	return FALSE
+
 //Advanced airlock controller for when you want a more versatile airlock controller - useful for turning simple access control rooms into airlocks
 /obj/machinery/embedded_controller/radio/airlock/advanced_airlock_controller
 	name = "advanced airlock controller"
@@ -41,35 +60,8 @@
 		ui.open()
 		ui.set_auto_update()
 
-/obj/machinery/embedded_controller/radio/airlock/advanced_airlock_controller/Topic(href, href_list)
-	if(..())
-		return
-
-	usr.set_machine(src)
-	src.add_fingerprint(usr)
-
-	var/clean = 0
-	switch(href_list["command"])	//anti-HTML-hacking checks
-		if("cycle_ext")
-			clean = 1
-		if("cycle_int")
-			clean = 1
-		if("force_ext")
-			clean = 1
-		if("force_int")
-			clean = 1
-		if("abort")
-			clean = 1
-		if("purge")
-			clean = 1
-		if("secure")
-			clean = 1
-
-	if(clean)
-		program.receive_user_command(href_list["command"])
-
-	return TRUE
-
+/obj/machinery/embedded_controller/radio/airlock/advanced_airlock_controller/is_allowed_command(command)
+	return ..() || command == "purge" || command == "secure"
 
 //Airlock controller for airlock control - most airlocks on the station use this
 /obj/machinery/embedded_controller/radio/airlock/airlock_controller
@@ -91,32 +83,6 @@
 		ui.open()
 		ui.set_auto_update()
 
-/obj/machinery/embedded_controller/radio/airlock/airlock_controller/Topic(href, href_list)
-	if(..())
-		return
-
-	usr.set_machine(src)
-	src.add_fingerprint(usr)
-
-	var/clean = 0
-	switch(href_list["command"])	//anti-HTML-hacking checks
-		if("cycle_ext")
-			clean = 1
-		if("cycle_int")
-			clean = 1
-		if("force_ext")
-			clean = 1
-		if("force_int")
-			clean = 1
-		if("abort")
-			clean = 1
-
-	if(clean)
-		program.receive_user_command(href_list["command"])
-
-	return TRUE
-
-
 //Access controller for door control - used in virology and the like
 /obj/machinery/embedded_controller/radio/airlock/access_controller
 	icon = 'icons/obj/machines/airlock_machines.dmi'
@@ -124,7 +90,6 @@
 
 	name = "access controller"
 	tag_secure = 1
-
 
 /obj/machinery/embedded_controller/radio/airlock/access_controller/update_icon()
 	if(on && program)
@@ -149,27 +114,12 @@
 		ui.open()
 		ui.set_auto_update()
 
-/obj/machinery/embedded_controller/radio/airlock/access_controller/Topic(href, href_list)
-	if(..())
-		return
-
-	usr.set_machine(src)
-	src.add_fingerprint(usr)
-
-	var/clean = 0
-	switch(href_list["command"])	//anti-HTML-hacking checks
-		if("cycle_ext_door")
-			clean = 1
-		if("cycle_int_door")
-			clean = 1
+/obj/machinery/embedded_controller/radio/airlock/access_controller/is_allowed_command(command)
+	switch(command)
+		if("cycle_ext_door", "cycle_int_door")
+			return TRUE
 		if("force_ext")
-			if(program.memory["interior_status"]["state"] == "closed")
-				clean = 1
+			return program.memory["interior_status"]["state"] == "closed"
 		if("force_int")
-			if(program.memory["exterior_status"]["state"] == "closed")
-				clean = 1
-
-	if(clean)
-		program.receive_user_command(href_list["command"])
-
-	return TRUE
+			return program.memory["exterior_status"]["state"] == "closed"
+	return FALSE

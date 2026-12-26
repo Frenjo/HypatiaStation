@@ -46,6 +46,13 @@
 	return
 
 //Called when attack_self is called
+/obj/item/assembly/can_handle_topic(mob/user)
+	. = ..()
+	if(!.)
+		return
+	if(!user.is_free_to_act() || !in_range(loc, user))
+		return FALSE
+
 /obj/item/assembly/interact(mob/user)
 	return
 

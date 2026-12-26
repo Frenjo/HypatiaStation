@@ -118,13 +118,6 @@
 	onclose(user, "prox")
 	return
 
-/obj/item/assembly/prox_sensor/can_handle_topic(mob/user)
-	. = ..()
-	if(!.)
-		return
-	if(!user.is_free_to_act() || !in_range(loc, user))
-		return FALSE
-
 /obj/item/assembly/prox_sensor/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("scanning"))

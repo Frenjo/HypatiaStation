@@ -24,7 +24,7 @@
 	factions = list("syndicate")
 	status_flags = CANPUSH
 
-	corpse_type = /obj/effect/landmark/mobcorpse/syndicatesoldier
+	corpse_type = /obj/effect/landmark/corpse/mob/syndicatesoldier
 	deletes_on_death = TRUE
 
 ///////////////Sword and shield////////////
@@ -69,7 +69,7 @@
 	icon_state = "syndicatemeleespace"
 	icon_living = "syndicatemeleespace"
 	name = "Syndicate Commando"
-	corpse_type = /obj/effect/landmark/mobcorpse/syndicatecommando
+	corpse_type = /obj/effect/landmark/corpse/mob/syndicatecommando
 	speed = 0
 
 /mob/living/simple/hostile/syndicate/melee/space/Process_Spacemove(var/check_drift = 0)
@@ -97,7 +97,7 @@
 	min_n2 = 0
 	max_n2 = 0
 	minbodytemp = 0
-	corpse_type = /obj/effect/landmark/mobcorpse/syndicatecommando
+	corpse_type = /obj/effect/landmark/corpse/mob/syndicatecommando
 	speed = 0
 
 /mob/living/simple/hostile/syndicate/ranged/space/Process_Spacemove(var/check_drift = 0)

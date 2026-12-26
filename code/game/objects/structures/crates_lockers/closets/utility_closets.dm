@@ -84,6 +84,7 @@
 	icon_state = "firecloset"
 	icon_closed = "firecloset"
 	icon_opened = "fireclosetopen"
+	simple_icon = TRUE
 
 	starts_with = list(
 		/obj/item/clothing/suit/fire/firefighter,
@@ -104,12 +105,6 @@
 		/obj/item/clothing/head/hardhat/red,
 		/obj/item/clothing/glasses/meson
 	)
-
-/obj/structure/closet/fire_safety/update_icon()
-	if(!opened)
-		icon_state = icon_closed
-	else
-		icon_state = icon_opened
 
 /*
  * Tool Closet
@@ -232,6 +227,7 @@
 	icon_state = "medical_wall"
 	icon_closed = "medical_wall"
 	icon_opened = "medical_wall_open"
+	simple_icon = TRUE
 	anchored = TRUE
 	density = FALSE
 	wall_mounted = TRUE
@@ -245,9 +241,3 @@
 		/obj/item/stack/medical/bruise_pack,
 		/obj/item/stack/medical/bruise_pack
 	)
-
-/obj/structure/closet/medical_wall/update_icon()
-	if(!opened)
-		icon_state = icon_closed
-	else
-		icon_state = icon_opened

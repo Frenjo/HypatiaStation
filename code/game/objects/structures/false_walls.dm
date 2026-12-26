@@ -137,14 +137,6 @@
 	if(isnotnull(used_item) && !is_plasma) // Stupid shit keeps me from pushing the attack to plasma walls -Sieve
 		used_item.handle_attack(T, user)
 
-/obj/structure/falsewall/update_icon()//Calling icon_update will refresh the smoothwalls if it's closed, otherwise it will make sure the icon is correct if it's open
-	..()
-	if(density)
-		icon_state = "[material.icon_prefix]0"
-		src.relativewall()
-	else
-		icon_state = "[material.icon_prefix]fwall_open"
-
 /*
  * False Steel Walls
  */

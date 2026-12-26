@@ -7,6 +7,7 @@
 
 	var/icon_closed = "closed"
 	var/icon_opened = "open"
+	var/simple_icon = FALSE // Set on anything which doesn't look like a normal closet, these have no welded overlay.
 	var/opened = 0
 	var/welded = 0
 	var/wall_mounted = FALSE //never solid (You can always pass over it)
@@ -16,6 +17,7 @@
 							  //then open it in a populated area to crash clients.
 
 	var/list/starts_with = null // A list of typepaths for things this closet will spawn with.
+	var/list/bag_types = null // A list of typepaths, this will also spawn with one of them at random.
 
 /obj/structure/closet/New()
 	SHOULD_CALL_PARENT(TRUE)
@@ -25,6 +27,9 @@
 	if(isnotnull(starts_with))
 		for(var/type in starts_with)
 			new type(src)
+	if(isnotnull(bag_types))
+		var/bag_type = pick(bag_types)
+		new bag_type(src)
 
 /obj/structure/closet/initialise()
 	. = ..()
@@ -307,14 +312,13 @@
 	else
 		to_chat(usr, SPAN_WARNING("This mob type can't use this verb."))
 
-/obj/structure/closet/update_icon()//Putting the welded stuff in updateicon() so it's easy to overwrite for special cases (Fridges, cabinets, and whatnot)
+/obj/structure/closet/update_icon()
+	icon_state = opened ? icon_opened : icon_closed
+	if(simple_icon)
+		return
 	cut_overlays()
-	if(!opened)
-		icon_state = icon_closed
-		if(welded)
-			add_overlay("welded")
-	else
-		icon_state = icon_opened
+	if(welded && !opened)
+		add_overlay("welded")
 
 /obj/structure/closet/hear_talk(mob/speaker, message, verbage, decl/language/speaking, alt_name, italics)
 	for_no_type_check(var/atom/movable/mover, src)

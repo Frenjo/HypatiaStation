@@ -194,14 +194,6 @@
 				sleep(40)
 				continue
 
-/mob/living/silicon/ai/meteorhit(obj/O)
-	visible_message(SPAN_DANGER("[src] has been hit by [O]!"))
-	if(health > 0)
-		adjustBruteLoss(30)
-		if(O.icon_state == "flaming")
-			adjustFireLoss(40)
-		updatehealth()
-
 /mob/living/silicon/ai/reset_view(atom/A)
 	if(isnotnull(current))
 		//current.SetLuminosity(0)

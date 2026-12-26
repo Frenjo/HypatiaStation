@@ -515,7 +515,7 @@
 "kc" = (/obj/machinery/gateway{dir = 1},/obj/structure/cable{d1 = 2; d2 = 8; icon_state = "2-8"; tag = ""},/turf/open/floor/plating/metal,/area/away_mission/academy/academygate)
 "kd" = (/obj/machinery/gateway{dir = 5},/turf/open/floor/plating/metal,/area/away_mission/academy/academygate)
 "ke" = (/obj/machinery/gateway{dir = 8},/turf/open/floor/plating/metal,/area/away_mission/academy/academygate)
-"kf" = (/obj/structure/cable,/obj/machinery/gateway/centeraway{calibrated = 0},/turf/open/floor/plating/metal,/area/away_mission/academy/academygate)
+"kf" = (/obj/structure/cable,/obj/machinery/gateway/centre/away{calibrated = 0},/turf/open/floor/plating/metal,/area/away_mission/academy/academygate)
 "kg" = (/obj/machinery/gateway{dir = 4},/turf/open/floor/plating/metal,/area/away_mission/academy/academygate)
 "kh" = (/obj/machinery/gateway{dir = 10},/turf/open/floor/plating/metal,/area/away_mission/academy/academygate)
 "ki" = (/obj/machinery/gateway,/turf/open/floor/plating/metal,/area/away_mission/academy/academygate)

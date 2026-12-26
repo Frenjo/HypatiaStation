@@ -5,7 +5,7 @@
 "e" = (/turf/open/floor/beach/sand,/area/away_mission/beach)
 "f" = (/obj/effect/overlay/palmtree_r,/turf/open/floor/beach/sand,/area/away_mission/beach)
 "g" = (/obj/machinery/gateway{dir = 8},/turf/open/floor/beach/sand,/area/away_mission/beach)
-"h" = (/obj/machinery/gateway/centeraway,/turf/open/floor/beach/sand,/area/away_mission/beach)
+"h" = (/obj/machinery/gateway/centre/away,/turf/open/floor/beach/sand,/area/away_mission/beach)
 "i" = (/obj/machinery/gateway{dir = 4},/turf/open/floor/beach/sand,/area/away_mission/beach)
 "j" = (/obj/effect/overlay/palmtree_l,/obj/effect/overlay/coconut,/turf/open/floor/beach/sand,/area/away_mission/beach)
 "k" = (/obj/machinery/gateway{dir = 10},/turf/open/floor/beach/sand,/area/away_mission/beach)

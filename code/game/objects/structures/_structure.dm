@@ -42,19 +42,23 @@
 		qdel(src)
 
 /obj/structure/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			qdel(src)
-			return
-		if(EX_ACT_HEAVY)
-			if(prob(50))
-				qdel(src)
-				return
-		if(EX_ACT_LIGHT)
-			return
+	destroy_by_explosion(severity)
 
 /obj/structure/meteorhit(obj/O)
 	qdel(src)
+
+// Returns TRUE if someone can open or close us, for doors which aren't machines.
+/obj/structure/proc/can_push_open(atom/user)
+	if(ismecha(user))
+		return TRUE
+	if(!ismob(user) || world.time - user.last_bumped <= 60) //NOTE do we really need that?
+		return FALSE
+
+	var/mob/M = user
+	if(isnull(M.client))
+		return FALSE
+	var/mob/living/carbon/C = M
+	return !istype(C) || !C.handcuffed
 
 /obj/structure/proc/do_climb()
 	set category = null

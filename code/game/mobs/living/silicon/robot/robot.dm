@@ -122,14 +122,6 @@
 		show_cell_power()
 		show_jetpack_pressure()
 
-/mob/living/silicon/robot/meteorhit(obj/O)
-	visible_message(SPAN_DANGER("[src] has been hit by [O]!"))
-	if(health > 0)
-		adjustBruteLoss(30)
-		if((O.icon_state == "flaming"))
-			adjustFireLoss(40)
-		updatehealth()
-
 /mob/living/silicon/robot/bullet_act(obj/projectile/proj)
 	..(proj)
 	if(prob(75) && proj.damage > 0)

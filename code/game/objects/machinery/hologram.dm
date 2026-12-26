@@ -160,16 +160,7 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 
 //Destruction procs.
 /obj/machinery/hologram/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			qdel(src)
-		if(EX_ACT_HEAVY)
-			if (prob(50))
-				qdel(src)
-		if(EX_ACT_LIGHT)
-			if (prob(5))
-				qdel(src)
-	return
+	destroy_by_explosion(severity, 5)
 
 /obj/machinery/hologram/blob_act()
 	qdel(src)

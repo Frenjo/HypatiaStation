@@ -130,6 +130,14 @@
 		mag.update_icon()
 		to_chat(user, SPAN_INFO("You unload the magazine from \the [src]!"))
 
+// Drops our magazine onto the ground if we've run out of ammo. Returns TRUE if there was one to drop.
+/obj/item/gun/projectile/proc/drop_empty_mag()
+	if(length(loaded) || isnull(empty_mag))
+		return FALSE
+	empty_mag.forceMove(GET_TURF(src))
+	empty_mag = null
+	return TRUE
+
 /obj/item/gun/projectile/get_examine_text()
 	. = ..()
 	if(length(fire_modes) > 1)

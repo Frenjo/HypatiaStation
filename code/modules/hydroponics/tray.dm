@@ -873,13 +873,14 @@
 
 	parent.update_tray()
 
-/obj/item/seeds/gibtomato/harvest(mob/user = usr)
+// Harvests plants which grow into something other than food.
+/obj/item/seeds/proc/harvest_inedible(mob/user)
 	var/produce = productname
 	var/obj/machinery/hydroponics/parent = loc //for ease of access
 	var/t_amount = 0
 
 	while(t_amount < (yield * parent.yieldmod))
-		var/obj/item/reagent_holder/food/snacks/grown/t_prod = new produce(user.loc, potency) // User gets a consumable
+		var/obj/item/grown/t_prod = new produce(user.loc, potency) // User gets a consumable -QualityVan
 		t_prod.seed = type
 		t_prod.species = species
 		t_prod.lifespan = lifespan
@@ -887,51 +888,17 @@
 		t_prod.maturation = maturation
 		t_prod.production = production
 		t_prod.yield = yield
-		t_prod.potency = potency
+		t_prod.changePotency(potency) // -QualityVan
 		t_prod.plant_type = plant_type
 		t_amount++
 
 	parent.update_tray()
 
 /obj/item/seeds/nettle/harvest(mob/user = usr)
-	var/produce = productname
-	var/obj/machinery/hydroponics/parent = loc //for ease of access
-	var/t_amount = 0
+	harvest_inedible(user)
 
-	while(t_amount < (yield * parent.yieldmod))
-		var/obj/item/grown/t_prod = new produce(user.loc, potency) // User gets a consumable -QualityVan
-		t_prod.seed = type
-		t_prod.species = species
-		t_prod.lifespan = lifespan
-		t_prod.endurance = endurance
-		t_prod.maturation = maturation
-		t_prod.production = production
-		t_prod.yield = yield
-		t_prod.changePotency(potency) // -QualityVan
-		t_prod.plant_type = plant_type
-		t_amount++
-
-	parent.update_tray()
-
-/obj/item/seeds/deathnettleseed/harvest(mob/user = usr) //isn't a nettle subclass yet, so
-	var/produce = productname
-	var/obj/machinery/hydroponics/parent = loc //for ease of access
-	var/t_amount = 0
-
-	while(t_amount < (yield * parent.yieldmod))
-		var/obj/item/grown/t_prod = new produce(user.loc, potency) // User gets a consumable -QualityVan
-		t_prod.seed = type
-		t_prod.species = species
-		t_prod.lifespan = lifespan
-		t_prod.endurance = endurance
-		t_prod.maturation = maturation
-		t_prod.production = production
-		t_prod.yield = yield
-		t_prod.changePotency(potency) // -QualityVan
-		t_prod.plant_type = plant_type
-		t_amount++
-
-	parent.update_tray()
+/obj/item/seeds/deathnettleseed/harvest(mob/user = usr)
+	harvest_inedible(user)
 
 /obj/item/seeds/eggy/harvest(mob/user = usr)
 	var/produce = productname

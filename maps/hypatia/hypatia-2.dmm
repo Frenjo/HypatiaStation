@@ -575,7 +575,7 @@
 /turf/open/floor/plating/metal/airless,
 /area/external/tcomsat/exterior)
 "jn" = (
-/obj/machinery/atmospherics/unary/cold_sink/freezer{
+/obj/machinery/atmospherics/unary/thermomachine/freezer{
 	current_temperature = 80;
 	dir = 1;
 	icon_state = "freezer_1";

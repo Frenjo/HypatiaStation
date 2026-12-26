@@ -68,7 +68,7 @@
 
 /obj/item/circuitboard/secure_data
 	name = "circuit board (security records)"
-	build_path = /obj/machinery/computer/secure_data
+	build_path = /obj/machinery/computer/records/secure_data
 
 /obj/item/circuitboard/prisoner
 	name = "circuit board (prisoner management)"

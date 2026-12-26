@@ -26,15 +26,7 @@
 	return ..()
 
 /obj/structure/plasticflaps/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			qdel(src)
-		if(EX_ACT_HEAVY)
-			if(prob(50))
-				qdel(src)
-		if(EX_ACT_LIGHT)
-			if(prob(5))
-				qdel(src)
+	destroy_by_explosion(severity, 5)
 
 /obj/structure/plasticflaps/mining //A specific type for mining that doesn't allow airflow because of them damn crates
 	name = "airtight plastic flaps"

@@ -81,21 +81,8 @@ periods of time. There is some small print on top, \n \
 
 /obj/structure/closet/crate/secure/large/close()
 	. = ..()
-	if(.)//we can hold up to one large item
-		var/found = 0
-		for(var/obj/structure/S in src.loc)
-			if(S == src)
-				continue
-			if(!S.anchored)
-				found = 1
-				S.forceMove(src)
-				break
-		if(!found)
-			for(var/obj/machinery/M in src.loc)
-				if(!M.anchored)
-					M.forceMove(src)
-					break
-	return
+	if(.)
+		take_large_object()
 
 /*
  * Reinforced

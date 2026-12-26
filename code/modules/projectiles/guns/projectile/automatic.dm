@@ -51,9 +51,7 @@
 
 /obj/item/gun/projectile/automatic/c20r/afterattack(atom/target, mob/living/user, flag)
 	. = ..()
-	if(!length(loaded) && empty_mag)
-		empty_mag.forceMove(GET_TURF(src))
-		empty_mag = null
+	if(drop_empty_mag())
 		playsound(user, 'sound/weapons/gun/smg_empty_alarm.ogg', 40, 1)
 		update_icon()
 

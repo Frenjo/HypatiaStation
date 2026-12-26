@@ -41,7 +41,7 @@
 // shock user with probability prb (if all connections & power are working)
 // returns TRUE if shocked, FALSE otherwise
 // The preceding comment was borrowed from the grille's shock script
-/obj/machinery/door/airlock/proc/shock(mob/user, prb)
+/obj/machinery/door/airlock/shock(mob/user, prb)
 	if(!has_power()) // Unpowered, no shock.
 		return FALSE
 	if(hasShocked)

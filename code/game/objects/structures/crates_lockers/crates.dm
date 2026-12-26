@@ -90,6 +90,17 @@
 /obj/structure/closet/crate/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
 	return FALSE // People don't fit in these.
 
+// Puts one unanchored structure or machine that's on top of us inside, for crates which are big enough.
+/obj/structure/closet/crate/proc/take_large_object()
+	for(var/obj/structure/thing in loc)
+		if(thing != src && !thing.anchored)
+			thing.forceMove(src)
+			return
+	for(var/obj/machinery/machine in loc)
+		if(!machine.anchored)
+			machine.forceMove(src)
+			return
+
 /obj/structure/closet/crate/use_on_closed(obj/item/I, mob/user)
 	if(iswirecutter(I))
 		return FALSE

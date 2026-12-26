@@ -23,6 +23,6 @@
 		if(G)
 			G.drop_item()
 
-	sql_report_cyborg_death(src)
+	sql_report_death(src)
 
 	..(gibbed)

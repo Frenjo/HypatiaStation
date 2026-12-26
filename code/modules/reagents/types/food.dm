@@ -215,25 +215,7 @@
 	condiment_icon_state = "coldsauce"
 
 /datum/reagent/frostoil/on_mob_life(mob/living/carbon/C)
-	if(!data["special"])
-		data["special"] = 1
-	switch(data["special"])
-		if(1 to 15)
-			C.bodytemperature -= 5 * TEMPERATURE_DAMAGE_COEFFICIENT
-			holder.remove_reagent(/datum/reagent/capsaicin, 5)
-			if(isslime(C))
-				C.bodytemperature -= rand(5, 20)
-		if(15 to 25)
-			C.bodytemperature -= 10 * TEMPERATURE_DAMAGE_COEFFICIENT
-			if(isslime(C))
-				C.bodytemperature -= rand(10, 20)
-		if(25 to INFINITY)
-			C.bodytemperature -= 15 * TEMPERATURE_DAMAGE_COEFFICIENT
-			if(prob(1))
-				C.emote("shiver")
-			if(isslime(C))
-				C.bodytemperature -= rand(15, 20)
-	data["special"]++
+	chill(C)
 	. = ..()
 
 /datum/reagent/frostoil/reaction_turf(turf/open/T, volume)

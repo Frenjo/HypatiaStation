@@ -1532,7 +1532,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/hallway/primary/central)
 "aDF" = (
-/obj/structure/crematorium,
+/obj/structure/body_container/crematorium,
 /turf/open/floor/tiled/dark,
 /area/station/crew/chapel/office)
 "aDR" = (
@@ -5602,7 +5602,7 @@
 /turf/open/floor/reinforced/vacuum,
 /area/station/research/toxins/mixing)
 "bXk" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /turf/open/floor/tiled/dark,
 /area/station/command/office/hos)
 "bXz" = (
@@ -9433,7 +9433,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/engineering/hallway/main)
 "doy" = (
-/obj/machinery/atmospherics/unary/cold_sink/freezer{
+/obj/machinery/atmospherics/unary/thermomachine/freezer{
 	dir = 1
 	},
 /obj/machinery/light/small,
@@ -9613,7 +9613,7 @@
 /turf/open/floor/plating/metal,
 /area/station/maintenance/central)
 "drm" = (
-/obj/machinery/gateway/centerstation,
+/obj/machinery/gateway/centre/station,
 /turf/open/floor/tiled/dark,
 /area/station/command/gateway)
 "drt" = (
@@ -13859,7 +13859,7 @@
 /turf/open/floor/shuttle/blue,
 /area/shuttle/research/station)
 "eSH" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /obj/effect/decal/floor/coloured/red{
 	dir = 8
 	},
@@ -17209,7 +17209,7 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /obj/machinery/door/poddoor{
 	density = FALSE;
 	icon_state = "pdoor0";
@@ -20764,7 +20764,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/hallway/primary/central)
 "hoL" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /obj/effect/decal/floor/coloured/red{
 	dir = 4
 	},
@@ -22618,7 +22618,7 @@
 /turf/open/floor/tiled/cmo,
 /area/station/command/office/cmo)
 "hTr" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /obj/effect/decal/floor/coloured/red{
 	dir = 1
 	},
@@ -24411,7 +24411,7 @@
 	layer = 4;
 	pixel_y = 32
 	},
-/obj/machinery/atmospherics/unary/cold_sink/freezer{
+/obj/machinery/atmospherics/unary/thermomachine/freezer{
 	dir = 8;
 	req_access = list(10)
 	},
@@ -27293,7 +27293,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/hallway/primary/aft)
 "jyo" = (
-/obj/machinery/atmospherics/unary/cold_sink/freezer{
+/obj/machinery/atmospherics/unary/thermomachine/freezer{
 	dir = 8
 	},
 /obj/effect/decal/floor/industrial/warning/border{
@@ -30860,7 +30860,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/cargo/office)
 "kNl" = (
-/obj/machinery/computer/secure_data/detective_computer,
+/obj/machinery/computer/records/secure_data/detective_computer,
 /obj/effect/decal/floor/industrial/bot/vault,
 /turf/open/floor/tiled/dark,
 /area/station/command/vault)
@@ -31041,7 +31041,7 @@
 /area/station/cargo/mining_dock)
 "kRw" = (
 /obj/structure/table/woodentable,
-/obj/machinery/computer/skills,
+/obj/machinery/computer/records/skills,
 /obj/item/hand_teleporter,
 /turf/open/floor/wood,
 /area/station/command/office/captain)
@@ -34311,7 +34311,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/engineering/atmospherics)
 "mbj" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /obj/effect/decal/floor/coloured/red{
 	dir = 6
 	},
@@ -36700,7 +36700,7 @@
 /turf/open/floor/wood,
 /area/station/crew/theatre)
 "mQh" = (
-/obj/machinery/atmospherics/unary/heat_reservoir/heater{
+/obj/machinery/atmospherics/unary/thermomachine/heater{
 	dir = 4
 	},
 /turf/open/floor/tiled/grey,
@@ -38608,7 +38608,7 @@
 /turf/open/floor/wood,
 /area/station/crew/bar)
 "nxZ" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /obj/effect/decal/floor/coloured/red{
 	dir = 1
 	},
@@ -39645,7 +39645,7 @@
 /area/station/command/teleporter)
 "nQb" = (
 /obj/structure/table,
-/obj/machinery/computer/skills,
+/obj/machinery/computer/records/skills,
 /turf/open/floor/tiled/cmo,
 /area/station/command/office/cmo)
 "nQr" = (
@@ -40522,7 +40522,7 @@
 /turf/open/floor/plating/metal,
 /area/station/maintenance/fore/starboard_central)
 "ogN" = (
-/obj/structure/morgue{
+/obj/structure/body_container/morgue{
 	dir = 8
 	},
 /turf/open/floor/tiled/dark,
@@ -41406,7 +41406,7 @@
 	pixel_y = 5;
 	req_access = list(47)
 	},
-/obj/machinery/computer/skills,
+/obj/machinery/computer/records/skills,
 /turf/open/floor/tiled/cafeteria,
 /area/station/command/office/rd)
 "ovT" = (
@@ -43508,7 +43508,7 @@
 	name = "east bump";
 	pixel_x = 24
 	},
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /obj/effect/decal/floor/coloured/red{
 	dir = 6
 	},
@@ -44587,7 +44587,7 @@
 /area/station/hallway/secondary/arrivals)
 "pAl" = (
 /obj/structure/table/reinforced,
-/obj/machinery/computer/skills,
+/obj/machinery/computer/records/skills,
 /obj/item/lighter/zippo,
 /obj/item/fancy/cigarettes,
 /obj/structure/disposalpipe/segment{
@@ -45881,7 +45881,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/cargo/quartermaster)
 "qci" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /turf/open/floor/tiled/white,
 /area/station/security/detective)
 "qcn" = (
@@ -46108,7 +46108,7 @@
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/arrival/station)
 "qgp" = (
-/obj/machinery/computer/skills,
+/obj/machinery/computer/records/skills,
 /obj/structure/table,
 /obj/machinery/door_control{
 	id = "hopprivacy";
@@ -49580,7 +49580,7 @@
 /area/station/engineering/atmospherics)
 "rmR" = (
 /obj/effect/decal/cleanable/cobweb2,
-/obj/machinery/atmospherics/binary/volume_pump{
+/obj/machinery/atmospherics/binary/pump/volume{
 	dir = 1;
 	name = "Hot Loop Buffer"
 	},
@@ -49808,7 +49808,7 @@
 	dir = 4;
 	network = list("SS13","Research")
 	},
-/obj/machinery/atmospherics/unary/cold_sink/freezer,
+/obj/machinery/atmospherics/unary/thermomachine/freezer,
 /obj/effect/decal/floor/industrial/warning/border,
 /turf/open/floor/tiled/white,
 /area/station/research/toxins/mixing)
@@ -50019,7 +50019,7 @@
 /turf/space,
 /area/space)
 "rvI" = (
-/obj/machinery/atmospherics/binary/volume_pump{
+/obj/machinery/atmospherics/binary/pump/volume{
 	dir = 1;
 	name = "Cold Loop Buffer"
 	},
@@ -54823,7 +54823,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/cargo/bay/warehouse)
 "tkD" = (
-/obj/machinery/atmospherics/unary/cold_sink/freezer{
+/obj/machinery/atmospherics/unary/thermomachine/freezer{
 	current_temperature = 80;
 	on = 1
 	},
@@ -54930,7 +54930,7 @@
 /turf/open/floor/plating/metal,
 /area/station/engineering/hallway/auxiliary)
 "tnb" = (
-/obj/machinery/atmospherics/unary/cold_sink/freezer{
+/obj/machinery/atmospherics/unary/thermomachine/freezer{
 	dir = 4
 	},
 /turf/open/floor/tiled/grey,
@@ -58264,7 +58264,7 @@
 /turf/open/floor/tiled/white,
 /area/station/medical/treatment)
 "uwa" = (
-/obj/structure/morgue,
+/obj/structure/body_container/morgue,
 /turf/open/floor/tiled/dark,
 /area/station/medical/morgue)
 "uwj" = (
@@ -59833,7 +59833,7 @@
 /obj/machinery/newscaster/security_unit{
 	pixel_y = -28
 	},
-/obj/machinery/computer/skills,
+/obj/machinery/computer/records/skills,
 /turf/open/floor/tiled/dark,
 /area/station/command/office/hos)
 "vcg" = (
@@ -62639,7 +62639,7 @@
 /turf/closed/wall/reinforced,
 /area/station/security/armoury)
 "wco" = (
-/obj/structure/morgue,
+/obj/structure/body_container/morgue,
 /turf/open/floor/tiled/dark,
 /area/station/crew/chapel/office)
 "wcy" = (
@@ -64984,7 +64984,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/security/main)
 "wTJ" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /obj/effect/decal/floor/coloured/red{
 	dir = 8
 	},
@@ -67729,7 +67729,7 @@
 /obj/machinery/light/small{
 	dir = 4
 	},
-/obj/structure/morgue{
+/obj/structure/body_container/morgue{
 	dir = 8
 	},
 /turf/open/floor/tiled/dark,

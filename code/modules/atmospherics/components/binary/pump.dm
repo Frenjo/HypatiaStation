@@ -38,11 +38,6 @@ Thus, the two variables affect pump operation are set in New():
 	on = TRUE
 	icon_state = "intact_on"
 
-/obj/machinery/atmospherics/binary/pump/initialise()
-	. = ..()
-	air1.volume = 200
-	air2.volume = 200
-
 /obj/machinery/atmospherics/binary/pump/atmos_initialise()
 	. = ..()
 	radio_connection = register_radio(src, null, frequency, RADIO_ATMOSIA)
@@ -131,9 +126,7 @@ Thus, the two variables affect pump operation are set in New():
 	if(isnotnull(signal.data["power_toggle"]))
 		on = !on
 
-	var/signal_set_output_pressure = signal.data["set_output_pressure"]
-	if(isnotnull(signal_set_output_pressure))
-		target_pressure = clamp(text2num(signal_set_output_pressure), 0, ONE_ATMOSPHERE * 50)
+	receive_setting(signal)
 
 	if(isnotnull(signal.data["status"]))
 		spawn(2)
@@ -143,6 +136,12 @@ Thus, the two variables affect pump operation are set in New():
 	spawn(2)
 		broadcast_status()
 	update_icon()
+
+// Sets how much gas this moves to match a signal, if it says anything about it.
+/obj/machinery/atmospherics/binary/pump/proc/receive_setting(datum/signal/signal)
+	var/new_pressure = signal.data["set_output_pressure"]
+	if(isnotnull(new_pressure))
+		target_pressure = clamp(text2num(new_pressure), 0, ONE_ATMOSPHERE * 50)
 
 /obj/machinery/atmospherics/binary/pump/attack_hand(mob/user)
 	if(..())
@@ -166,17 +165,21 @@ Thus, the two variables affect pump operation are set in New():
 				on = FALSE
 
 	else if(topic.has("set_press"))
-		switch(topic.get_str("set_press"))
-			if("min")
-				target_pressure = 0
-			if("max")
-				target_pressure = max_pressure
-			if("set")
-				var/new_pressure = input(user, "Enter new output pressure (0 - [max_pressure]kPa)", "Pressure Control", target_pressure) as num
-				target_pressure = max(0, min(max_pressure, new_pressure))
+		change_setting(user, topic.get_str("set_press"))
 
 	update_icon()
 	updateUsrDialog()
+
+// Sets how much gas this moves to the "min", the "max" or whatever the user enters.
+/obj/machinery/atmospherics/binary/pump/proc/change_setting(mob/user, setting)
+	switch(setting)
+		if("min")
+			target_pressure = 0
+		if("max")
+			target_pressure = max_pressure
+		if("set")
+			var/new_pressure = input(user, "Enter new output pressure (0 - [max_pressure]kPa)", "Pressure Control", target_pressure) as num
+			target_pressure = clamp(new_pressure, 0, max_pressure)
 
 /obj/machinery/atmospherics/binary/pump/power_change()
 	..()

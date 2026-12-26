@@ -74,34 +74,24 @@
 		/obj/item/radio/headset/med,
 		/obj/item/belt/medical
 	)
+	bag_types = list(/obj/item/backpack/medic, /obj/item/satchel/med)
+
+// Adds a random colour of scrubs and the hat to match, this has to be called before the parent's New().
+/obj/structure/closet/secure/medical/proc/add_scrubs()
+	switch(pick("blue", "green", "purple"))
+		if("blue")
+			starts_with.Add(/obj/item/clothing/under/rank/medical/blue)
+			starts_with.Add(/obj/item/clothing/head/surgery/blue)
+		if("green")
+			starts_with.Add(/obj/item/clothing/under/rank/medical/green)
+			starts_with.Add(/obj/item/clothing/head/surgery/green)
+		if("purple")
+			starts_with.Add(/obj/item/clothing/under/rank/medical/purple)
+			starts_with.Add(/obj/item/clothing/head/surgery/purple)
 
 /obj/structure/closet/secure/medical/doctor/New()
-	if(prob(50))
-		starts_with.Add(/obj/item/backpack/medic)
-	else
-		starts_with.Add(/obj/item/satchel/med)
-
-	switch(pick("blue", "green", "purple"))
-		if("blue")
-			starts_with.Add(/obj/item/clothing/under/rank/medical/blue)
-			starts_with.Add(/obj/item/clothing/head/surgery/blue)
-		if("green")
-			starts_with.Add(/obj/item/clothing/under/rank/medical/green)
-			starts_with.Add(/obj/item/clothing/head/surgery/green)
-		if("purple")
-			starts_with.Add(/obj/item/clothing/under/rank/medical/purple)
-			starts_with.Add(/obj/item/clothing/head/surgery/purple)
-
-	switch(pick("blue", "green", "purple"))
-		if("blue")
-			starts_with.Add(/obj/item/clothing/under/rank/medical/blue)
-			starts_with.Add(/obj/item/clothing/head/surgery/blue)
-		if("green")
-			starts_with.Add(/obj/item/clothing/under/rank/medical/green)
-			starts_with.Add(/obj/item/clothing/head/surgery/green)
-		if("purple")
-			starts_with.Add(/obj/item/clothing/under/rank/medical/purple)
-			starts_with.Add(/obj/item/clothing/head/surgery/purple)
+	add_scrubs()
+	add_scrubs()
 	. = ..()
 
 /*
@@ -131,23 +121,10 @@
 		/obj/item/flash,
 		/obj/item/reagent_holder/hypospray/preloaded
 	)
+	bag_types = list(/obj/item/backpack/medic, /obj/item/satchel/med)
 
 /obj/structure/closet/secure/medical/cmo/New()
-	if(prob(50))
-		starts_with.Add(/obj/item/backpack/medic)
-	else
-		starts_with.Add(/obj/item/satchel/med)
-
-	switch(pick("blue", "green", "purple"))
-		if("blue")
-			starts_with.Add(/obj/item/clothing/under/rank/medical/blue)
-			starts_with.Add(/obj/item/clothing/head/surgery/blue)
-		if("green")
-			starts_with.Add(/obj/item/clothing/under/rank/medical/green)
-			starts_with.Add(/obj/item/clothing/head/surgery/green)
-		if("purple")
-			starts_with.Add(/obj/item/clothing/under/rank/medical/purple)
-			starts_with.Add(/obj/item/clothing/head/surgery/purple)
+	add_scrubs()
 	. = ..()
 
 /*
@@ -196,18 +173,7 @@
 	icon_opened = "medical_wall_open"
 	icon_broken = "medical_wall_spark"
 	icon_off = "medical_wall_off"
+	simple_icon = TRUE
 	anchored = TRUE
 	density = FALSE
 	wall_mounted = TRUE
-
-/obj/structure/closet/secure/medical/wall/update_icon()
-	if(broken)
-		icon_state = icon_broken
-	else
-		if(!opened)
-			if(locked)
-				icon_state = icon_locked
-			else
-				icon_state = icon_closed
-		else
-			icon_state = icon_opened

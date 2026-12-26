@@ -163,18 +163,8 @@
 		A.launch(get_step(src, dir), src)
 
 /obj/machinery/power/emitter/attack_emag(obj/item/card/emag/emag, mob/user, uses)
-	if(stat & (BROKEN | NOPOWER))
-		FEEDBACK_MACHINE_UNRESPONSIVE(user)
+	if(!short_out_lock(user))
 		return FALSE
-	if(emagged)
-		FEEDBACK_ALREADY_EMAGGED(user)
-		return FALSE
-
-	user.visible_message(
-		SPAN_WARNING("[user] emags \the [src]."),
-		SPAN_WARNING("You short out the lock on \the [src].")
-	)
-	emagged = TRUE
 	locked = FALSE
 	return TRUE
 

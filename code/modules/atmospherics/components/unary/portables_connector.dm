@@ -14,20 +14,6 @@
 
 	unwrenchable = TRUE
 
-/obj/machinery/atmospherics/unary/portables_connector/atmos_initialise()
-	. = ..()
-	if(isnotnull(node))
-		return
-
-	var/node_connect = dir
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, node_connect))
-		if(target.initialize_directions & get_dir(target, src))
-			node = target
-			break
-
-	update_icon()
-
 /obj/machinery/atmospherics/unary/portables_connector/Destroy()
 	connected_device?.disconnect()
 	connected_device = null

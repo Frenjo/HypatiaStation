@@ -29,7 +29,7 @@
 
 /obj/item/circuitboard/skills
 	name = "circuit board (employment records)"
-	build_path = /obj/machinery/computer/skills
+	build_path = /obj/machinery/computer/records/skills
 
 /*
  * Machines

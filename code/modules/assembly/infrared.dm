@@ -110,13 +110,6 @@
 	onclose(user, "infra")
 	return
 
-/obj/item/assembly/infra/can_handle_topic(mob/user)
-	. = ..()
-	if(!.)
-		return
-	if(!user.is_free_to_act() || !in_range(loc, user))
-		return FALSE
-
 /obj/item/assembly/infra/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("state"))

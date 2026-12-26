@@ -3085,7 +3085,7 @@
 	},
 /area/external/abandoned/derelict/hallway/primary)
 "jc" = (
-/obj/structure/morgue,
+/obj/structure/body_container/morgue,
 /turf/open/floor/tiled/dark,
 /area/external/abandoned/derelict/medical/chapel)
 "jd" = (

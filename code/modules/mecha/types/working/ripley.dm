@@ -166,6 +166,7 @@
 	add_req_access = FALSE
 
 	mecha_type = MECHA_TYPE_SINDY
+	cell_type = /obj/item/cell/hyper
 	max_equip = 4
 
 	wreckage = /obj/structure/mecha_wreckage/ripley/sindy
@@ -175,13 +176,6 @@
 	cargo_capacity = 10
 
 	custom_goliath_overlay = TRUE
-
-/obj/mecha/working/ripley/sindy/add_cell(obj/item/cell/C = null)
-	if(isnotnull(C))
-		C.forceMove(src)
-		cell = C
-		return
-	cell = new /obj/item/cell/hyper(src)
 
 // Equipped variant
 /obj/mecha/working/ripley/sindy/equipped

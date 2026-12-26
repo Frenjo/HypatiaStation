@@ -20,20 +20,6 @@
 	external_armour = /obj/item/mecha_part/part/gygax/armour/serenity
 	is_external_carapace = TRUE
 
-/datum/component/construction/mecha/combat/serenity/get_other_steps()
-	. = ..()
-	. += list(
-		// 20
-		list(
-			"desc" = "The external carapace is wrenched.",
-			"key" = /decl/tool/welder,
-			"icon_state" = "serenity19",
-			"message" = "welded external carapace",
-			"back_key" = /decl/tool/wrench,
-			"back_message" = "unfastened external carapace"
-		)
-	)
-
 /datum/component/construction/mecha/combat/serenity/spawn_result()
 	. = ..()
 	feedback_inc("mecha_serenity_created", 1)

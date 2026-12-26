@@ -251,16 +251,7 @@
 	return ..()
 
 /obj/machinery/computer/scan_consolenew/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			qdel(src)
-			return
-		if(EX_ACT_HEAVY)
-			if (prob(50))
-				qdel(src)
-				return
-		else
-	return
+	destroy_by_explosion(severity)
 
 /obj/machinery/computer/scan_consolenew/blob_act()
 	if(prob(75))

@@ -117,7 +117,7 @@
 	var/static/list/cold_storage_types = list(
 		/obj/structure/closet/crate/freezer,
 		/obj/structure/closet/body_bag/cryo,
-		/obj/structure/morgue
+		/obj/structure/body_container/morgue
 	)
 	var/atom/holder = loc
 	while(isnotnull(holder) && !isturf(holder))

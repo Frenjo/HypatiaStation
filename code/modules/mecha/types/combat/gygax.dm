@@ -74,18 +74,12 @@
 	deflect_chance = 25
 	damage_resistance = alist(brute = 40, fire = 20, bullet = 40, laser = 50, energy = 35, bomb = 20)
 
+	cell_type = /obj/item/cell/hyper
 	max_equip = 5
 
 	wreckage = /obj/structure/mecha_wreckage/gygax/dark
 
 	overload_coeff = 1
-
-/obj/mecha/combat/gygax/dark/add_cell(obj/item/cell/C = null)
-	if(isnotnull(C))
-		C.forceMove(src)
-		cell = C
-		return
-	cell = new /obj/item/cell/hyper(src)
 
 // Equipped variant
 /obj/mecha/combat/gygax/dark/equipped

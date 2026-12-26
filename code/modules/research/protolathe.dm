@@ -25,17 +25,6 @@ Note: Must be placed west/left of and R&D console to function.
 	), FALSE)
 	. = ..()
 
-/obj/machinery/r_n_d/protolathe/refresh_parts()
-	var/total_rating = 0
-	for(var/obj/item/reagent_holder/glass/container in component_parts)
-		total_rating += container.reagents.maximum_volume
-	create_reagents(total_rating) // Holder for the reagents used as materials.
-	total_rating = 0
-	for(var/obj/item/stock_part/matter_bin/bin in component_parts)
-		total_rating += bin.rating
-	GET_COMPONENT(container, /datum/component/material_container)
-	container.set_max_capacity(total_rating * 75000)
-
 /obj/machinery/r_n_d/protolathe/on_panel_toggled(mob/user)
 	. = ..()
 	icon_state = panel_open ? "protolathe_t" : "protolathe"

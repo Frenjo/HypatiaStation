@@ -9,19 +9,7 @@
 	var/dismantle_path = /obj/item/stack/sheet/steel // What this leaves when it's taken apart with a wrench. If null, it can't be.
 
 /obj/structure/stool/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			qdel(src)
-			return
-		if(EX_ACT_HEAVY)
-			if(prob(50))
-				qdel(src)
-				return
-		if(EX_ACT_LIGHT)
-			if(prob(5))
-				qdel(src)
-				return
-	return
+	destroy_by_explosion(severity, 5)
 
 /obj/structure/stool/blob_act()
 	if(prob(75))

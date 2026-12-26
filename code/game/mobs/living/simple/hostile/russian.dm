@@ -23,14 +23,14 @@
 	factions = list("russian")
 	status_flags = CANPUSH
 
-	corpse_type = /obj/effect/landmark/mobcorpse/russian
+	corpse_type = /obj/effect/landmark/corpse/mob/russian
 	loot = list(/obj/item/kitchenknife)
 	deletes_on_death = TRUE
 
 /mob/living/simple/hostile/russian/ranged
 	icon_state = "russianranged"
 	icon_living = "russianranged"
-	corpse_type = /obj/effect/landmark/mobcorpse/russian/ranged
+	corpse_type = /obj/effect/landmark/corpse/mob/russian/ranged
 	loot = list(/obj/item/gun/projectile/mateba)
 
 /mob/living/simple/hostile/russian/ranged/add_ranged_attacker()

@@ -20,96 +20,91 @@
 		return
 	icon_state = "off"
 
-
-//this is da important part wot makes things go
-/obj/machinery/gateway/centerstation
-	density = TRUE
+/*
+ * Gateway Centres
+ *
+ * These need all eight of the surrounding pieces before they can be turned on.
+ */
+/obj/machinery/gateway/centre
 	icon_state = "offcenter"
 
-	//warping vars
-	var/list/linked = list()
-	var/ready = FALSE			//have we got all the parts for a gateway?
-	var/wait = 0				//this just grabs world.time at world start
-	var/obj/machinery/gateway/centeraway/awaygate = null
+	var/list/obj/machinery/gateway/linked = list() // All of the pieces around this.
+	var/ready = FALSE // Whether we've got all of the pieces.
 
-/obj/machinery/gateway/centerstation/initialise()
+/obj/machinery/gateway/centre/initialise()
 	. = ..()
+	density = TRUE // Things have to bump into this to go through, the only piece they can walk over is the southern one.
+
+/obj/machinery/gateway/centre/update_icon()
+	icon_state = active ? "oncenter" : "offcenter"
+
+/obj/machinery/gateway/centre/attack_hand(mob/user)
+	if(!ready)
+		detect()
+	else if(!active)
+		if(length(linked) == 8 && can_activate(user))
+			set_active(TRUE)
+	else
+		set_active(FALSE)
+
+// Finds all of the pieces around this, and turns everything off if any are missing.
+/obj/machinery/gateway/centre/proc/detect()
+	linked = list()
+	for(var/direction in GLOBL.alldirs)
+		var/obj/machinery/gateway/piece = locate() in get_step(src, direction)
+		if(isnull(piece))
+			ready = FALSE
+			set_active(FALSE)
+			return
+		linked.Add(piece)
+	ready = TRUE
+
+// Returns TRUE if this can be turned on, otherwise tells the user why not.
+/obj/machinery/gateway/centre/proc/can_activate(mob/user)
+	return TRUE
+
+// Turns this and all of the pieces around it on or off.
+/obj/machinery/gateway/centre/proc/set_active(new_active)
+	for_no_type_check(var/obj/machinery/gateway/piece, linked)
+		piece.active = new_active
+		piece.update_icon()
+	active = new_active
 	update_icon()
+
+/*
+ * Station
+ */
+/obj/machinery/gateway/centre/station
+	var/wait = 0 // The world.time that this can first be turned on at.
+	var/obj/machinery/gateway/centre/away/awaygate = null
+
+/obj/machinery/gateway/centre/station/initialise()
+	. = ..()
 	wait = world.time + CONFIG_GET(/decl/configuration_entry/gateway_delay)	//+ thirty minutes default
-	awaygate = locate(/obj/machinery/gateway/centeraway)
+	awaygate = locate(/obj/machinery/gateway/centre/away)
 
-/obj/machinery/gateway/centerstation/update_icon()
-	if(active)
-		icon_state = "oncenter"
-		return
-	icon_state = "offcenter"
-
-/obj/machinery/gateway/centerstation/process()
+/obj/machinery/gateway/centre/station/process()
 	if(stat & (NOPOWER))
 		if(active)
-			toggleoff()
+			set_active(FALSE)
 		return
 
 	if(active)
 		use_power(5000)
 
-/obj/machinery/gateway/centerstation/proc/detect()
-	linked = list()	//clear the list
-	var/turf/T = loc
-
-	for(var/i in GLOBL.alldirs)
-		T = get_step(loc, i)
-		var/obj/machinery/gateway/G = locate(/obj/machinery/gateway) in T
-		if(G)
-			linked.Add(G)
-			continue
-
-		//this is only done if we fail to find a part
-		ready = FALSE
-		toggleoff()
-		break
-
-	if(length(linked) == 8)
-		ready = TRUE
-
-/obj/machinery/gateway/centerstation/proc/toggleon(mob/user)
-	if(!ready)
-		return
-	if(length(linked) != 8)
-		return
+/obj/machinery/gateway/centre/station/can_activate(mob/user)
 	if(!powered())
-		return
-	if(!awaygate)
+		return FALSE
+	if(isnull(awaygate))
 		to_chat(user, SPAN_NOTICE("Error: No destination found."))
-		return
+		return FALSE
 	if(world.time < wait)
 		to_chat(user, SPAN_NOTICE("Error: Warpspace triangulation in progress. Estimated time to completion: [round(((wait - world.time) / 10) / 60)] minutes."))
-		return
-
-	for(var/obj/machinery/gateway/G in linked)
-		G.active = TRUE
-		G.update_icon()
-	active = TRUE
-	update_icon()
-
-/obj/machinery/gateway/centerstation/proc/toggleoff()
-	for(var/obj/machinery/gateway/G in linked)
-		G.active = FALSE
-		G.update_icon()
-	active = FALSE
-	update_icon()
-
-/obj/machinery/gateway/centerstation/attack_hand(mob/user)
-	if(!ready)
-		detect()
-		return
-	if(!active)
-		toggleon(user)
-		return
-	toggleoff()
+		return FALSE
+	return TRUE
 
 //okay, here's the good teleporting stuff
-/obj/machinery/gateway/centerstation/Bumped(atom/movable/M)
+/obj/machinery/gateway/centre/station/Bumped(atom/movable/M)
 	if(!ready)
 		return
 	if(!active)
@@ -128,87 +123,32 @@
 			use_power(5000)
 		return
 
-/obj/machinery/gateway/centerstation/attack_tool(obj/item/tool, mob/user)
+/obj/machinery/gateway/centre/station/attack_tool(obj/item/tool, mob/user)
 	if(ismultitool(tool))
 		to_chat(user, "\black The gate is already calibrated, there is no work for you to do here.")
 		return TRUE
 	return ..()
 
-
-/////////////////////////////////////Away////////////////////////
-/obj/machinery/gateway/centeraway
-	density = TRUE
-	icon_state = "offcenter"
-
+/*
+ * Away
+ */
+/obj/machinery/gateway/centre/away
 	power_state = USE_POWER_OFF
 
 	var/calibrated = TRUE
-	var/list/linked = list()	//a list of the connected gateway chunks
-	var/ready = FALSE
-	var/obj/machinery/gateway/centeraway/stationgate = null
+	var/obj/machinery/gateway/centre/station/stationgate = null
 
-/obj/machinery/gateway/centeraway/initialise()
+/obj/machinery/gateway/centre/away/initialise()
 	. = ..()
-	update_icon()
-	stationgate = locate(/obj/machinery/gateway/centerstation)
+	stationgate = locate(/obj/machinery/gateway/centre/station)
 
-/obj/machinery/gateway/centeraway/update_icon()
-	if(active)
-		icon_state = "oncenter"
-		return
-	icon_state = "offcenter"
-
-/obj/machinery/gateway/centeraway/proc/detect()
-	linked = list()	//clear the list
-	var/turf/T = loc
-
-	for(var/i in GLOBL.alldirs)
-		T = get_step(loc, i)
-		var/obj/machinery/gateway/G = locate(/obj/machinery/gateway) in T
-		if(G)
-			linked.Add(G)
-			continue
-
-		//this is only done if we fail to find a part
-		ready = FALSE
-		toggleoff()
-		break
-
-	if(length(linked) == 8)
-		ready = TRUE
-
-/obj/machinery/gateway/centeraway/proc/toggleon(mob/user)
-	if(!ready)
-		return
-	if(length(linked) != 8)
-		return
-	if(!stationgate)
+/obj/machinery/gateway/centre/away/can_activate(mob/user)
+	if(isnull(stationgate))
 		to_chat(user, SPAN_NOTICE("Error: No destination found."))
-		return
+		return FALSE
+	return TRUE
 
-	for(var/obj/machinery/gateway/G in linked)
-		G.active = TRUE
-		G.update_icon()
-	active = TRUE
-	update_icon()
-
-/obj/machinery/gateway/centeraway/proc/toggleoff()
-	for(var/obj/machinery/gateway/G in linked)
-		G.active = FALSE
-		G.update_icon()
-	active = FALSE
-	update_icon()
-
-/obj/machinery/gateway/centeraway/attack_hand(mob/user)
-	if(!ready)
-		detect()
-		return
-	if(!active)
-		toggleon(user)
-		return
-	toggleoff()
-
-/obj/machinery/gateway/centeraway/Bumped(atom/movable/M)
+/obj/machinery/gateway/centre/away/Bumped(atom/movable/M)
 	if(!ready)
 		return
 	if(!active)
@@ -221,8 +161,7 @@
 	M.forceMove(get_step(stationgate.loc, SOUTH))
 	M.set_dir(SOUTH)
 
-
-/obj/machinery/gateway/centeraway/attack_tool(obj/item/tool, mob/user)
+/obj/machinery/gateway/centre/away/attack_tool(obj/item/tool, mob/user)
 	if(ismultitool(tool))
 		if(calibrated)
 			to_chat(user, "\black The gate is already calibrated, there is no work for you to do here.")

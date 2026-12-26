@@ -118,15 +118,14 @@
 
 /obj/structure/door_assembly/multi_tile/initialise()
 	. = ..()
-	if(dir in list(EAST, WEST))
-		bound_width = width * world.icon_size
-		bound_height = world.icon_size
-	else
-		bound_width = world.icon_size
-		bound_height = width * world.icon_size
+	update_bounds()
 
 /obj/structure/door_assembly/multi_tile/Move()
 	. = ..()
+	update_bounds()
+
+// Makes us cover the right tiles for the direction that we're facing.
+/obj/structure/door_assembly/multi_tile/proc/update_bounds()
 	if(dir in list(EAST, WEST))
 		bound_width = width * world.icon_size
 		bound_height = world.icon_size

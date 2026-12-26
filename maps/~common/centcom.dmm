@@ -2249,7 +2249,7 @@
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/one)
 "nJ" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /turf/open/floor/tiled/grey,
 /area/centcom/control)
 "nK" = (
@@ -2869,7 +2869,7 @@
 /turf/open/floor/shuttle/yellow,
 /area/shuttle/administration/centcom)
 "rh" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /obj/machinery/light/small{
 	dir = 8
 	},
@@ -3676,7 +3676,7 @@
 /turf/open/floor/tiled/grey,
 /area/centcom)
 "wO" = (
-/obj/machinery/computer/secure_data,
+/obj/machinery/computer/records/secure_data,
 /obj/machinery/light/small{
 	dir = 4
 	},
@@ -4563,7 +4563,7 @@
 /turf/open/floor/shuttle/blue,
 /area/centcom/rescue_shuttle/two)
 "Db" = (
-/obj/machinery/atmospherics/unary/cold_sink/freezer{
+/obj/machinery/atmospherics/unary/thermomachine/freezer{
 	current_temperature = 80;
 	on = 1
 	},

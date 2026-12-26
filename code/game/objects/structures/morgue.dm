@@ -1,228 +1,122 @@
 /* Morgue stuff
  * Contains:
+ *		Body Containers
  *		Morgue
- *		Morgue Trays
  *		Crematorium
- *		Crematorium Trays
+ *		Trays
  *		Crematorium Switches
  */
 
 /*
- * Morgue
+ * Body Containers
+ *
+ * Things which keep bodies on a tray that slides in and out.
  */
-/obj/structure/morgue
-	name = "morgue"
-	desc = "Used to keep bodies in untill someone fetches them."
+/obj/structure/body_container
 	icon = 'icons/obj/stationobjs.dmi'
-	icon_state = "morgue1"
-	dir = EAST
 	density = TRUE
 	anchored = TRUE
 
-	var/obj/structure/m_tray/connected = null
+	var/icon_prefix = null
+	var/tray_type = null
+	var/obj/structure/body_tray/tray = null // This only exists while we're open.
 
-/obj/structure/morgue/initialise()
-	. = ..()
-	add_component(/datum/component/renameable, "Morgue - '%LABEL%'", MAX_MESSAGE_LEN)
+/obj/structure/body_container/Destroy()
+	for_no_type_check(var/atom/movable/mover, src)
+		mover.forceMove(loc)
+	QDEL_NULL(tray)
+	return ..()
 
-/obj/structure/morgue/proc/update()
-	if(src.connected)
-		src.icon_state = "morgue0"
+/obj/structure/body_container/update_icon()
+	if(isnotnull(tray))
+		icon_state = "[icon_prefix]0"
 	else
-		if(length(contents))
-			src.icon_state = "morgue2"
-		else
-			src.icon_state = "morgue1"
-	return
+		icon_state = length(contents) ? "[icon_prefix]2" : "[icon_prefix]1"
 
-/obj/structure/morgue/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			for_no_type_check(var/atom/movable/mover, src)
-				mover.forceMove(loc)
-				ex_act(severity)
-			qdel(src)
-			return
-		if(EX_ACT_HEAVY)
-			if(prob(50))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-				qdel(src)
-				return
-		if(EX_ACT_LIGHT)
-			if(prob(5))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-				qdel(src)
-				return
-	return
+/obj/structure/body_container/ex_act(severity)
+	destroy_by_explosion(severity, 5)
 
-/obj/structure/morgue/alter_health()
-	return src.loc
+/obj/structure/body_container/alter_health()
+	return loc
 
-/obj/structure/morgue/attack_paw(mob/user)
-	return src.attack_hand(user)
+/obj/structure/body_container/attack_paw(mob/user)
+	return attack_hand(user)
 
-/obj/structure/morgue/attack_hand(mob/user)
-	if(src.connected)
-		for(var/atom/movable/A as mob|obj in src.connected.loc)
-			if(!A.anchored)
-				A.forceMove(src)
-		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-		//src.connected = null
-		qdel(src.connected)
+/obj/structure/body_container/attack_hand(mob/user)
+	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
+	if(isnotnull(tray))
+		close()
 	else
-		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-		src.connected = new /obj/structure/m_tray(src.loc)
-		step(src.connected, src.dir)
-		src.connected.layer = OBJ_LAYER
-		var/turf/T = get_step(src, src.dir)
-		if(T.contents.Find(src.connected))
-			src.connected.connected = src
-			src.icon_state = "morgue0"
-			for_no_type_check(var/atom/movable/mover, src)
-				mover.forceMove(connected.loc)
-			src.connected.icon_state = "morguet"
-			src.connected.set_dir(src.dir)
-		else
-			//src.connected = null
-			qdel(src.connected)
-	src.add_fingerprint(user)
-	update()
-	return
+		open()
+	add_fingerprint(user)
 
-/obj/structure/morgue/attack_by(obj/item/I, mob/user)
+/obj/structure/body_container/attack_by(obj/item/I, mob/user)
 	add_fingerprint(user)
 	return ..()
 
-/obj/structure/morgue/relaymove(mob/user)
-	if(user.stat)
+/obj/structure/body_container/relaymove(mob/user)
+	if(user.stat || isnotnull(tray))
 		return
-	src.connected = new /obj/structure/m_tray(src.loc)
-	step(src.connected, EAST)
-	src.connected.layer = OBJ_LAYER
-	var/turf/T = get_step(src, EAST)
-	if(T.contents.Find(src.connected))
-		src.connected.connected = src
-		src.icon_state = "morgue0"
-		for_no_type_check(var/atom/movable/mover, src)
-			mover.forceMove(connected.loc)
-			//Foreach goto(106)
-		src.connected.icon_state = "morguet"
-	else
-		//src.connected = null
-		qdel(src.connected)
-	return
+	open()
+
+// Slides the tray out along with everything inside, as long as there's nothing in the way.
+/obj/structure/body_container/proc/open()
+	tray = new tray_type(loc)
+	step(tray, dir)
+	if(tray.loc != get_step(src, dir))
+		QDEL_NULL(tray)
+		return
+
+	tray.layer = OBJ_LAYER
+	tray.set_dir(dir)
+	tray.container = src
+	for_no_type_check(var/atom/movable/mover, src)
+		mover.forceMove(tray.loc)
+	update_icon()
+
+// Slides the tray back in along with everything that's on top of it.
+/obj/structure/body_container/proc/close()
+	for(var/atom/movable/mover as mob|obj in tray.loc)
+		if(!mover.anchored)
+			mover.forceMove(src)
+	QDEL_NULL(tray)
+	update_icon()
 
 /*
- * Morgue Tray
+ * Morgue
  */
-/obj/structure/m_tray
-	name = "morgue tray"
-	desc = "Apply corpse before closing."
-	icon = 'icons/obj/stationobjs.dmi'
-	icon_state = "morguet"
-	density = TRUE
-	layer = 2.0
-	anchored = TRUE
-	throwpass = TRUE
+/obj/structure/body_container/morgue
+	name = "morgue"
+	desc = "Used to keep bodies in untill someone fetches them."
+	icon_state = "morgue1"
+	dir = EAST
 
-	var/obj/structure/morgue/connected = null
+	icon_prefix = "morgue"
+	tray_type = /obj/structure/body_tray/morgue
 
-/obj/structure/m_tray/attack_paw(mob/user)
-	return src.attack_hand(user)
-
-/obj/structure/m_tray/attack_hand(mob/user)
-	if(src.connected)
-		for(var/atom/movable/A as mob|obj in src.loc)
-			if(!A.anchored)
-				A.forceMove(connected)
-			//Foreach goto(26)
-		src.connected.connected = null
-		src.connected.update()
-		add_fingerprint(user)
-		//SN del(src)
-		qdel(src)
-		return
-	return
-
-/obj/structure/m_tray/MouseDrop_T(atom/movable/O, mob/user)
-	if(!ismovable(O) || O.anchored || get_dist(user, src) > 1 || get_dist(user, O) > 1 || user.contents.Find(src) || user.contents.Find(O))
-		return
-	if(!ismob(O) && !istype(O, /obj/structure/closet/body_bag))
-		return
-	if(!ismob(user) || user.stat || user.is_lying_down() || user.is_stunned())
-		return
-	O.forceMove(loc)
-	if(user != O)
-		for(var/mob/B in viewers(user, 3))
-			if(B.client && !B.is_sightless())
-				to_chat(B, SPAN_WARNING("[user] stuffs [O] into [src]!"))
-	return
+/obj/structure/body_container/morgue/initialise()
+	. = ..()
+	add_component(/datum/component/renameable, "Morgue - '%LABEL%'", MAX_MESSAGE_LEN)
 
 /*
  * Crematorium
  */
-/obj/structure/crematorium
+/obj/structure/body_container/crematorium
 	name = "crematorium"
 	desc = "A human incinerator. Works well on barbeque nights."
-	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "crema1"
-	density = TRUE
-	anchored = TRUE
 
-	var/obj/structure/c_tray/connected = null
+	icon_prefix = "crema"
+	tray_type = /obj/structure/body_tray/crematorium
+
 	var/cremating = FALSE
 	var/id = 1
-	var/locked = FALSE
 
-/obj/structure/crematorium/initialise()
+/obj/structure/body_container/crematorium/initialise()
 	. = ..()
 	add_component(/datum/component/renameable, "Crematorium - '%LABEL%'", MAX_MESSAGE_LEN)
 
-/obj/structure/crematorium/proc/update()
-	if(src.connected)
-		src.icon_state = "crema0"
-	else
-		if(length(contents))
-			src.icon_state = "crema2"
-		else
-			src.icon_state = "crema1"
-	return
-
-/obj/structure/crematorium/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			for_no_type_check(var/atom/movable/mover, src)
-				mover.forceMove(loc)
-				ex_act(severity)
-			qdel(src)
-			return
-		if(EX_ACT_HEAVY)
-			if(prob(50))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-				qdel(src)
-				return
-		if(EX_ACT_LIGHT)
-			if(prob(5))
-				for_no_type_check(var/atom/movable/mover, src)
-					mover.forceMove(loc)
-					ex_act(severity)
-				qdel(src)
-				return
-	return
-
-/obj/structure/crematorium/alter_health()
-	return src.loc
-
-/obj/structure/crematorium/attack_paw(mob/user)
-	return src.attack_hand(user)
-
-/obj/structure/crematorium/attack_hand(mob/user)
+/obj/structure/body_container/crematorium/attack_hand(mob/user)
 //	if (cremating) AWW MAN! THIS WOULD BE SO MUCH MORE FUN ... TO WATCH
 //		user.show_message("\red Uh-oh, that was a bad idea.", 1)
 //		//usr << "Uh-oh, that was a bad idea."
@@ -232,55 +126,14 @@
 	if(cremating)
 		to_chat(user, SPAN_WARNING("It's locked."))
 		return
-	if(src.connected && !src.locked)
-		for(var/atom/movable/A as mob|obj in src.connected.loc)
-			if(!A.anchored)
-				A.forceMove(src)
-		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-		//src.connected = null
-		qdel(src.connected)
-	else if(!src.locked)
-		playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-		src.connected = new /obj/structure/c_tray(src.loc)
-		step(src.connected, SOUTH)
-		src.connected.layer = OBJ_LAYER
-		var/turf/T = get_step(src, SOUTH)
-		if(T.contents.Find(src.connected))
-			src.connected.connected = src
-			src.icon_state = "crema0"
-			for_no_type_check(var/atom/movable/mover, src)
-				mover.forceMove(connected.loc)
-			src.connected.icon_state = "cremat"
-		else
-			//src.connected = null
-			qdel(src.connected)
-	src.add_fingerprint(user)
-	update()
-
-/obj/structure/crematorium/attack_by(obj/item/I, mob/user)
-	add_fingerprint(user)
 	return ..()
 
-/obj/structure/crematorium/relaymove(mob/user)
-	if(user.stat || locked)
+/obj/structure/body_container/crematorium/relaymove(mob/user)
+	if(cremating)
 		return
-	src.connected = new /obj/structure/c_tray(src.loc)
-	step(src.connected, SOUTH)
-	src.connected.layer = OBJ_LAYER
-	var/turf/T = get_step(src, SOUTH)
-	if(T.contents.Find(src.connected))
-		src.connected.connected = src
-		src.icon_state = "crema0"
-		for_no_type_check(var/atom/movable/mover, src)
-			mover.forceMove(connected.loc)
-			//Foreach goto(106)
-		src.connected.icon_state = "cremat"
-	else
-		//src.connected = null
-		qdel(src.connected)
-	return
+	return ..()
 
-/obj/structure/crematorium/proc/cremate(atom/A, mob/user)
+/obj/structure/body_container/crematorium/proc/cremate(mob/user)
 //	for(var/obj/machinery/crema_switch/O in src) //trying to figure a way to call the switch, too drunk to sort it out atm
 //		if(var/on == 1)
 //		return
@@ -301,7 +154,6 @@
 		)
 
 		cremating = TRUE
-		locked = TRUE
 
 		for(var/mob/living/M in contents)
 			if(M.stat != DEAD)
@@ -320,43 +172,34 @@
 		new /obj/effect/decal/cleanable/ash(src)
 		sleep(30)
 		cremating = FALSE
-		locked = FALSE
 		playsound(src, 'sound/machines/ding.ogg', 50, 1)
-	return
 
 /*
- * Crematorium Tray
+ * Trays
  */
-/obj/structure/c_tray
-	name = "crematorium tray"
-	desc = "Apply body before burning."
+/obj/structure/body_tray
 	icon = 'icons/obj/stationobjs.dmi'
-	icon_state = "cremat"
 	density = TRUE
 	layer = 2.0
 	anchored = TRUE
 	throwpass = TRUE
 
-	var/obj/structure/crematorium/connected = null
+	var/obj/structure/body_container/container = null
 
-/obj/structure/c_tray/attack_paw(mob/user)
-	return src.attack_hand(user)
+/obj/structure/body_tray/Destroy()
+	if(container?.tray == src)
+		container.tray = null
+		container.update_icon()
+	container = null
+	return ..()
 
-/obj/structure/c_tray/attack_hand(mob/user)
-	if(src.connected)
-		for(var/atom/movable/A as mob|obj in src.loc)
-			if(!A.anchored)
-				A.forceMove(connected)
-			//Foreach goto(26)
-		src.connected.connected = null
-		src.connected.update()
-		add_fingerprint(user)
-		//SN del(src)
-		qdel(src)
-		return
-	return
+/obj/structure/body_tray/attack_paw(mob/user)
+	return attack_hand(user)
 
-/obj/structure/c_tray/MouseDrop_T(atom/movable/O, mob/user)
+/obj/structure/body_tray/attack_hand(mob/user)
+	container?.close()
+
+/obj/structure/body_tray/MouseDrop_T(atom/movable/O, mob/user)
 	if(!ismovable(O) || O.anchored || get_dist(user, src) > 1 || get_dist(user, O) > 1 || user.contents.Find(src) || user.contents.Find(O))
 		return
 	if(!ismob(O) && !istype(O, /obj/structure/closet/body_bag))
@@ -368,8 +211,16 @@
 		for(var/mob/B in viewers(user, 3))
 			if(B.client && !B.is_sightless())
 				to_chat(B, SPAN_WARNING("[user] stuffs [O] into [src]!"))
-			//Foreach goto(99)
-	return
+
+/obj/structure/body_tray/morgue
+	name = "morgue tray"
+	desc = "Apply corpse before closing."
+	icon_state = "morguet"
+
+/obj/structure/body_tray/crematorium
+	name = "crematorium tray"
+	desc = "Apply body before burning."
+	icon_state = "cremat"
 
 /*
  * Crematorium Switch
@@ -389,7 +240,7 @@
 
 /obj/machinery/crema_switch/attack_hand(mob/user)
 	if(src.allowed(user))
-		for(var/obj/structure/crematorium/C in GLOBL.movable_atom_list)
+		for(var/obj/structure/body_container/crematorium/C in GLOBL.movable_atom_list)
 			if(C.id == id)
 				if(!C.cremating)
 					C.cremate(user)

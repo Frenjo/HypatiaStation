@@ -70,13 +70,6 @@ Code:
 	onclose(user, "radio")
 	return
 
-/obj/item/assembly/signaler/can_handle_topic(mob/user)
-	. = ..()
-	if(!.)
-		return
-	if(!user.is_free_to_act() || !in_range(loc, user))
-		return FALSE
-
 /obj/item/assembly/signaler/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("freq"))

@@ -208,18 +208,7 @@
 	..()
 
 /obj/machinery/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			qdel(src)
-			return
-		if(EX_ACT_HEAVY)
-			if(prob(50))
-				qdel(src)
-				return
-		if(EX_ACT_LIGHT)
-			if(prob(25))
-				qdel(src)
-				return
+	destroy_by_explosion(severity, 25)
 
 /obj/machinery/blob_act()
 	if(prob(50))
@@ -346,6 +335,41 @@
 		return TRUE
 
 	return ..()
+
+/*
+ * short_out_lock()
+ *
+ * The usual result of using a cryptographic sequencer on something with a control lock.
+ * Returns TRUE if it worked, the actual lock is up to whatever called this.
+ */
+/obj/machinery/proc/short_out_lock(mob/user)
+	if(stat & (BROKEN | NOPOWER))
+		FEEDBACK_MACHINE_UNRESPONSIVE(user)
+		return FALSE
+	if(emagged)
+		FEEDBACK_ALREADY_EMAGGED(user)
+		return FALSE
+
+	user.visible_message(
+		SPAN_WARNING("[user] emags \the [src]."),
+		SPAN_WARNING("You short out the lock on \the [src].")
+	)
+	emagged = TRUE
+	return TRUE
+
+/*
+ * shock()
+ *
+ * Has the provided chance to shock the user, as long as we're working.
+ * Returns TRUE if they were shocked.
+ */
+/obj/machinery/proc/shock(mob/user, prb)
+	if(stat & (BROKEN | NOPOWER)) // Unpowered, no shock.
+		return FALSE
+	if(!prob(prb))
+		return FALSE
+	make_sparks(5, TRUE, src)
+	return electrocute_mob(user, GET_AREA(src), src, 0.7) ? TRUE : FALSE
 
 /*
  * toggle_panel()

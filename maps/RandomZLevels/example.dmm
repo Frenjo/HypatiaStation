@@ -12,7 +12,7 @@
 "al" = (/obj/structure/cable{d1 = 1; d2 = 8; icon_state = "1-8"; tag = ""},/obj/structure/cable{d1 = 4; d2 = 8; icon_state = "4-8"; tag = ""},/turf/open/floor,/area/away_mission/example)
 "am" = (/obj/structure/cable{d1 = 1; d2 = 8; icon_state = "1-8"; tag = ""},/turf/open/floor,/area/away_mission/example)
 "an" = (/obj/machinery/gateway{dir = 8},/turf/open/floor,/area/away_mission/example)
-"ao" = (/obj/structure/cable{d2 = 2; icon_state = "0-2"; pixel_y = 1},/obj/machinery/gateway/centeraway,/turf/open/floor,/area/away_mission/example)
+"ao" = (/obj/structure/cable{d2 = 2; icon_state = "0-2"; pixel_y = 1},/obj/machinery/gateway/centre/away,/turf/open/floor,/area/away_mission/example)
 "ap" = (/obj/machinery/gateway{dir = 4},/turf/open/floor,/area/away_mission/example)
 "aq" = (/obj/structure/cable{d1 = 1; d2 = 2; icon_state = "1-2"; tag = ""},/turf/open/floor,/area/away_mission/example)
 "ar" = (/obj/item/cigbutt,/turf/open/floor,/area/away_mission/example)

@@ -10,7 +10,7 @@
 		C.forceMove(src)
 		cell = C
 		return
-	cell = new /obj/item/cell/high(src)
+	cell = new cell_type(src)
 
 /obj/mecha/proc/add_cabin()
 	cabin_air = new /datum/gas_mixture()

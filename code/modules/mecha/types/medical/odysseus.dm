@@ -49,16 +49,10 @@
 	deflect_chance = 25
 	damage_resistance = alist(brute = 35, fire = 20, bullet = 30, laser = 20, energy = 20, bomb = 20)
 
+	cell_type = /obj/item/cell/hyper
 	max_equip = 5
 
 	wreckage = /obj/structure/mecha_wreckage/odysseus/dark
-
-/obj/mecha/medical/odysseus/dark/add_cell(obj/item/cell/C = null)
-	if(isnotnull(C))
-		C.forceMove(src)
-		cell = C
-		return
-	cell = new /obj/item/cell/hyper(src)
 
 // Equipped variant
 /obj/mecha/medical/odysseus/dark/equipped
@@ -88,6 +82,7 @@
 	add_req_access = FALSE
 
 	mecha_type = MECHA_TYPE_EURYMACHUS
+	cell_type = /obj/item/cell/hyper
 	max_equip = 4
 
 	wreckage = /obj/structure/mecha_wreckage/odysseus/eurymachus
@@ -110,13 +105,6 @@
 		use_power(camouflage_energy_drain)
 	else
 		do_camouflage(TRUE)
-
-/obj/mecha/medical/odysseus/eurymachus/add_cell(obj/item/cell/C = null)
-	if(isnotnull(C))
-		C.forceMove(src)
-		cell = C
-		return
-	cell = new /obj/item/cell/hyper(src)
 
 /obj/mecha/medical/odysseus/eurymachus/proc/do_camouflage(failed = FALSE)
 	if(camouflage)

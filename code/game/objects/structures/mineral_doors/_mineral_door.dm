@@ -52,20 +52,7 @@
 	return !density
 
 /obj/structure/mineral_door/proc/TryToSwitchState(atom/user)
-	if(isSwitchingStates)
-		return
-	if(ismob(user))
-		var/mob/M = user
-		if(world.time - user.last_bumped <= 60)
-			return //NOTE do we really need that?
-		if(M.client)
-			if(iscarbon(M))
-				var/mob/living/carbon/C = M
-				if(!C.handcuffed)
-					SwitchState()
-			else
-				SwitchState()
-	else if(ismecha(user))
+	if(!isSwitchingStates && can_push_open(user))
 		SwitchState()
 
 /obj/structure/mineral_door/proc/SwitchState()

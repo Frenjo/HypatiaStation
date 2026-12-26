@@ -32,13 +32,7 @@
 		/obj/item/pickaxe,
 		/obj/item/clothing/glasses/meson
 	)
-
-/obj/structure/closet/secure/miner/initialise()
-	if(prob(50))
-		starts_with.Add(/obj/item/backpack/industrial)
-	else
-		starts_with.Add(/obj/item/satchel/eng)
-	. = ..()
+	bag_types = list(/obj/item/backpack/industrial, /obj/item/satchel/eng)
 
 /*
  * Shuttle Computer

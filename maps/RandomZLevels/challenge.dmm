@@ -150,7 +150,7 @@
 "cU" = (/obj/machinery/light{dir = 4},/obj/machinery/door/poddoor{id = "challenge"; name = "Gateway Shutters"},/turf/open/floor/circuit_grid/blue,/area/away_mission/challenge/end)
 "cV" = (/obj/machinery/door/poddoor{id = "challenge"; name = "Gateway Shutters"},/turf/open/floor/circuit_grid/blue,/area/away_mission/challenge/end)
 "cW" = (/obj/machinery/gateway{dir = 8},/obj/effect/decal/floor/industrial/bot/vault,/turf/open/floor/tiled/dark,/area/away_mission/challenge/end)
-"cX" = (/obj/machinery/gateway/centeraway{calibrated = 0},/turf/open/floor/tiled/dark,/area/away_mission/challenge/end)
+"cX" = (/obj/machinery/gateway/centre/away{calibrated = 0},/turf/open/floor/tiled/dark,/area/away_mission/challenge/end)
 "cY" = (/obj/machinery/gateway{dir = 4},/obj/effect/decal/floor/industrial/bot/vault,/turf/open/floor/tiled/dark,/area/away_mission/challenge/end)
 "cZ" = (/obj/machinery/gateway{dir = 10},/obj/effect/decal/floor/industrial/vault/right,/turf/open/floor/tiled/dark,/area/away_mission/challenge/end)
 "da" = (/obj/machinery/gateway,/obj/structure/cable{d2 = 2; icon_state = "0-2"; pixel_y = 1},/obj/effect/decal/floor/industrial/bot/vault,/turf/open/floor/tiled/dark,/area/away_mission/challenge/end)

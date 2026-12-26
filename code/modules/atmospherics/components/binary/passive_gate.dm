@@ -1,4 +1,4 @@
-/obj/machinery/atmospherics/binary/passive_gate
+/obj/machinery/atmospherics/binary/pump/passive_gate
 	//Tries to achieve target pressure at output (like a normal pump) except
 	//	Uses no power but can not transfer gases from a low pressure area to a high pressure area
 	icon = 'icons/obj/atmospherics/passive_gate.dmi'
@@ -7,39 +7,8 @@
 	name = "passive gate"
 	desc = "A one-way air valve that does not require power"
 
-	var/on = FALSE
-	var/target_pressure = ONE_ATMOSPHERE
-
-	var/frequency = 0
-	var/datum/radio_frequency/radio_connection
-
-	unwrenchable = TRUE
-
-/obj/machinery/atmospherics/binary/passive_gate/atmos_initialise()
-	. = ..()
-	radio_connection = register_radio(src, null, frequency, RADIO_ATMOSIA)
-
-/obj/machinery/atmospherics/binary/passive_gate/Destroy()
-	unregister_radio(src, frequency)
-	radio_connection = null
-	return ..()
-
-/obj/machinery/atmospherics/binary/passive_gate/update_icon()
-	if(stat & NOPOWER)
-		icon_state = "intact_off"
-	else if(isnotnull(node1) && isnotnull(node2))
-		icon_state = "intact_[on?("on"):("off")]"
-	else
-		if(isnotnull(node1))
-			icon_state = "exposed_1_off"
-		else if(isnotnull(node2))
-			icon_state = "exposed_2_off"
-		else
-			icon_state = "exposed_3_off"
-	return
-
-/obj/machinery/atmospherics/binary/passive_gate/process()
-	..()
+/obj/machinery/atmospherics/binary/pump/passive_gate/process()
+	build_network() // This works without any power, so it can't use the parent's process().
 	if(!on)
 		return 0
 
@@ -68,83 +37,16 @@
 		if(isnotnull(network2))
 			network2.update = TRUE
 
-/obj/machinery/atmospherics/binary/passive_gate/proc/broadcast_status()
-	if(isnull(radio_connection))
-		return FALSE
-
-	var/datum/signal/signal = new /datum/signal()
-	signal.transmission_method = TRANSMISSION_RADIO
-	signal.source = src
-
-	signal.data = list(
-		"tag" = id_tag,
-		"device" = "AGP",
-		"power" = on,
-		"target_output" = target_pressure,
-		"sigtype" = "status"
-	)
-
-	radio_connection.post_signal(src, signal, filter = RADIO_ATMOSIA)
-	return TRUE
-
-/obj/machinery/atmospherics/binary/passive_gate/interact(mob/user)
-	var/dat = {"<b>Power: </b><a href='byond://?src=\ref[src];power=1'>[on?"On":"Off"]</a><br>
+/obj/machinery/atmospherics/binary/pump/passive_gate/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
+	var/dat = {"<b>Power: </b><a href='byond://?src=\ref[src];power=[on ? "off" : "on"]'>[on?"On":"Off"]</a><br>
 				<b>Desirable output pressure: </b>
-				[round(target_pressure, 0.1)]kPa | <a href='byond://?src=\ref[src];set_press=1'>Change</a>
+				[round(target_pressure, 0.1)]kPa | <a href='byond://?src=\ref[src];set_press=set'>Change</a>
 				"}
 
 	SHOW_BROWSER(user, "<HEAD><TITLE>[src.name] control</TITLE></HEAD><TT>[dat]</TT>", "window=atmo_pump")
 	onclose(user, "atmo_pump")
 
-/obj/machinery/atmospherics/binary/passive_gate/receive_signal(datum/signal/signal)
-	if(!..())
-		return
-
-	var/signal_power = signal.data["power"]
-	if(isnotnull(signal_power))
-		on = text2num(signal_power)
-	if(isnotnull(signal.data["power_toggle"]))
-		on = !on
-
-	var/signal_set_output_pressure = signal.data["set_output_pressure"]
-	if(isnotnull(signal_set_output_pressure))
-		target_pressure = clamp(text2num(signal_set_output_pressure), 0, ONE_ATMOSPHERE * 50)
-
-	if(isnotnull(signal.data["status"]))
-		spawn(2)
-			broadcast_status()
-		return //do not update_icon
-
-	spawn(2)
-		broadcast_status()
-	update_icon()
-
-/obj/machinery/atmospherics/binary/passive_gate/attack_hand(mob/user)
-	if(..())
-		return
-	add_fingerprint(usr)
-	if(!allowed(user))
-		FEEDBACK_ACCESS_DENIED(user)
-		return
-	usr.set_machine(src)
-	interact(user)
-
-/obj/machinery/atmospherics/binary/passive_gate/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("power"))
-		on = !on
-	else if(topic.has("set_press"))
-		var/new_pressure = input(user, "Enter new output pressure (0-4500kPa)", "Pressure control", target_pressure) as num
-		target_pressure = max(0, min(4500, new_pressure))
-
-	update_icon()
-	updateUsrDialog()
-
-/obj/machinery/atmospherics/binary/passive_gate/power_change()
-	..()
-	update_icon()
-
-/obj/machinery/atmospherics/binary/passive_gate/can_unwrench(mob/user)
+/obj/machinery/atmospherics/binary/pump/passive_gate/can_unwrench(mob/user)
 	if(on)
 		to_chat(user, SPAN_WARNING("You cannot unwrench this [src], turn it off first."))
 		return FALSE

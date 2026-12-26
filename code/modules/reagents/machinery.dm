@@ -92,14 +92,7 @@
 		recharged -= 1
 
 /obj/machinery/chem_dispenser/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			qdel(src)
-			return
-		if(EX_ACT_HEAVY)
-			if (prob(50))
-				qdel(src)
-				return
+	destroy_by_explosion(severity)
 
 /obj/machinery/chem_dispenser/blob_act()
 	if(prob(50))
@@ -352,14 +345,7 @@
 	create_reagents(100)
 
 /obj/machinery/chem_master/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			qdel(src)
-			return
-		if(EX_ACT_HEAVY)
-			if (prob(50))
-				qdel(src)
-				return
+	destroy_by_explosion(severity)
 
 /obj/machinery/chem_master/blob_act()
 	if(prob(50))

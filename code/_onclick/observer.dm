@@ -57,13 +57,13 @@
 	if(isnotnull(target))
 		user.forceMove(GET_TURF(target))
 
-/obj/machinery/gateway/centerstation/attack_ghost(mob/user)
+/obj/machinery/gateway/centre/station/attack_ghost(mob/user)
 	if(isnotnull(awaygate))
 		user.forceMove(awaygate.loc)
 	else
 		to_chat(user, "[src] has no destination.")
 
-/obj/machinery/gateway/centeraway/attack_ghost(mob/user)
+/obj/machinery/gateway/centre/away/attack_ghost(mob/user)
 	if(isnotnull(stationgate))
 		user.forceMove(stationgate.loc)
 	else

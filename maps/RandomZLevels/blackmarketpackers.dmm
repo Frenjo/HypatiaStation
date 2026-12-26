@@ -74,7 +74,7 @@
 "by" = (/obj/structure/cable{d1 = 2; d2 = 8; icon_state = "2-8"; tag = ""},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
 "bz" = (/obj/structure/closet/crate/freezer,/obj/item/reagent_holder/food/drinks/cans/beer,/obj/item/reagent_holder/food/drinks/cans/beer,/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
 "bA" = (/obj/machinery/gateway{dir = 8},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
-"bB" = (/obj/machinery/gateway/centeraway{calibrated = 0},/obj/structure/cable{d2 = 4; icon_state = "0-4"},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
+"bB" = (/obj/machinery/gateway/centre/away{calibrated = 0},/obj/structure/cable{d2 = 4; icon_state = "0-4"},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
 "bC" = (/obj/structure/cable{d1 = 4; d2 = 8; icon_state = "4-8"; tag = ""},/obj/machinery/gateway{dir = 4},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
 "bD" = (/obj/structure/cable{d2 = 8; icon_state = "0-8"},/turf/open/floor/plating/metal,/area/away_mission/BMPship1)
 "bE" = (/turf/open/floor/wood,/area/away_mission/BMPship3)

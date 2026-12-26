@@ -1327,12 +1327,3 @@
 		dirs = GLOBL.alldirs.Copy()
 
 	src.streak(dirs)
-
-/obj/effect/decal/cleanable/blood/gibs/robot/pipe_eject(direction)
-	var/list/dirs
-	if(direction)
-		dirs = list(direction, turn(direction, -45), turn(direction, 45))
-	else
-		dirs = GLOBL.alldirs.Copy()
-
-	src.streak(dirs)

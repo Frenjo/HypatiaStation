@@ -22,7 +22,7 @@
 			initialize_mains_directions = SOUTH|WEST
 
 /obj/machinery/atmospherics/mains_pipe/simple/atmos_initialise()
-	normalize_dir()
+	normalise_dir()
 
 	var/node1_dir
 	var/node2_dir
@@ -47,12 +47,6 @@
 	var/turf/T = loc			// hide if turf is not intact
 	hide(T.intact)
 	update_icon()
-
-/obj/machinery/atmospherics/mains_pipe/simple/proc/normalize_dir()
-	if(dir == 3)
-		dir = 1
-	else if(dir == 12)
-		dir = 4
 
 /obj/machinery/atmospherics/mains_pipe/simple/update_icon()
 	if(nodes[1] && nodes[2])

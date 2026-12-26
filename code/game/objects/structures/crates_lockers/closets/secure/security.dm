@@ -27,13 +27,7 @@
 		/obj/item/melee/telebaton,
 		/obj/item/clothing/under/dress/dress_cap
 	)
-
-/obj/structure/closet/secure/captains/New()
-	if(prob(50))
-		starts_with.Add(/obj/item/backpack/captain)
-	else
-		starts_with.Add(/obj/item/satchel/cap)
-	. = ..()
+	bag_types = list(/obj/item/backpack/captain, /obj/item/satchel/cap)
 
 /*
  * Head of Personnel
@@ -124,13 +118,7 @@
 		/obj/item/clothing/tie/holster/waist,
 		/obj/item/melee/telebaton
 	)
-
-/obj/structure/closet/secure/hos/New()
-	if(prob(50))
-		starts_with.Add(/obj/item/backpack/security)
-	else
-		starts_with.Add(/obj/item/satchel/sec)
-	. = ..()
+	bag_types = list(/obj/item/backpack/security, /obj/item/satchel/sec)
 
 /*
  * Warden
@@ -162,13 +150,7 @@
 		/obj/item/gun/energy/taser,
 		/obj/item/box/holobadge
 	)
-
-/obj/structure/closet/secure/warden/New()
-	if(prob(50))
-		starts_with.Add(/obj/item/backpack/security)
-	else
-		starts_with.Add(/obj/item/satchel/sec)
-	. = ..()
+	bag_types = list(/obj/item/backpack/security, /obj/item/satchel/sec)
 
 /*
  * Security Officer
@@ -202,13 +184,7 @@
 		/obj/item/clothing/under/rank/security/corp,
 		/obj/item/flashlight/flare
 	)
-
-/obj/structure/closet/secure/security/New()
-	if(prob(50))
-		starts_with.Add(/obj/item/backpack/security)
-	else
-		starts_with.Add(/obj/item/satchel/sec)
-	. = ..()
+	bag_types = list(/obj/item/backpack/security, /obj/item/satchel/sec)
 
 /obj/structure/closet/secure/security/cargo/New()
 	starts_with.Add(/obj/item/clothing/tie/armband/cargo)
@@ -242,6 +218,7 @@
 	icon_opened = "cabinetdetective_open"
 	icon_broken = "cabinetdetective_broken"
 	icon_off = "cabinetdetective_broken"
+	simple_icon = TRUE
 
 	starts_with = list(
 		/obj/item/clothing/under/det,
@@ -265,18 +242,6 @@
 		/obj/item/gun/projectile/detective/semiauto,
 		/obj/item/clothing/tie/holster/armpit
 	)
-
-/obj/structure/closet/secure/detective/update_icon()
-	if(broken)
-		icon_state = icon_broken
-	else
-		if(!opened)
-			if(locked)
-				icon_state = icon_locked
-			else
-				icon_state = icon_closed
-		else
-			icon_state = icon_opened
 
 /*
  * Lethal Injections
@@ -336,18 +301,7 @@
 	icon_opened = "wall-lockeropen"
 	icon_broken = "wall-lockerbroken"
 	icon_off = "wall-lockeroff"
+	simple_icon = TRUE
 
 	//too small to put a man in
 	large = 0
-
-/obj/structure/closet/secure/wall/update_icon()
-	if(broken)
-		icon_state = icon_broken
-	else
-		if(!opened)
-			if(locked)
-				icon_state = icon_locked
-			else
-				icon_state = icon_closed
-		else
-			icon_state = icon_opened

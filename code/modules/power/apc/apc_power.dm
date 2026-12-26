@@ -205,7 +205,7 @@
 	else
 		return 0
 
-/obj/machinery/power/apc/proc/shock(mob/user, prb)
+/obj/machinery/power/apc/shock(mob/user, prb)
 	if(!prob(prb))
 		return FALSE
 	make_sparks(5, TRUE, src)

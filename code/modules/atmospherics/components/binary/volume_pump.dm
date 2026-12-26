@@ -12,50 +12,21 @@ Thus, the two variables affect pump operation are set in New():
 			but overall network volume is also increased as this increases...
 */
 
-/obj/machinery/atmospherics/binary/volume_pump
+/obj/machinery/atmospherics/binary/pump/volume
 	icon = 'icons/obj/atmospherics/volume_pump.dmi'
 	icon_state = "intact_off"
 
 	name = "volumetric gas pump"
 	desc = "A volumetric pump"
 
-	var/on = FALSE
 	var/transfer_rate = 200
 	var/max_transfer_rate = 200
 
-	var/frequency = 0
-	var/datum/radio_frequency/radio_connection
-
-	unwrenchable = TRUE
-
-/obj/machinery/atmospherics/binary/volume_pump/on
+/obj/machinery/atmospherics/binary/pump/volume/on
 	on = TRUE
 	icon_state = "intact_on"
 
-/obj/machinery/atmospherics/binary/volume_pump/atmos_initialise()
-	. = ..()
-	radio_connection = register_radio(src, null, frequency, RADIO_ATMOSIA)
-
-/obj/machinery/atmospherics/binary/volume_pump/Destroy()
-	unregister_radio(src, frequency)
-	radio_connection = null
-	return ..()
-
-/obj/machinery/atmospherics/binary/volume_pump/update_icon()
-	if(stat & NOPOWER)
-		icon_state = "intact_off"
-	else if(isnotnull(node1) && isnotnull(node2))
-		icon_state = "intact_[on?("on"):("off")]"
-	else
-		if(isnotnull(node1))
-			icon_state = "exposed_1_off"
-		else if(isnotnull(node2))
-			icon_state = "exposed_2_off"
-		else
-			icon_state = "exposed_3_off"
-	return
-
-/obj/machinery/atmospherics/binary/volume_pump/process()
+/obj/machinery/atmospherics/binary/pump/volume/process()
 	if(stat & (NOPOWER|BROKEN))
 		return
 
@@ -80,7 +51,7 @@ Thus, the two variables affect pump operation are set in New():
 
 	return 1
 
-/obj/machinery/atmospherics/binary/volume_pump/proc/broadcast_status()
+/obj/machinery/atmospherics/binary/pump/volume/broadcast_status()
 	if(isnull(radio_connection))
 		return FALSE
 
@@ -108,74 +79,23 @@ Thus, the two variables affect pump operation are set in New():
 		SHOW_BROWSER(user, "<HEAD><TITLE>[src.name] control</TITLE></HEAD><TT>[dat]</TT>", "window=atmo_pump")
 		onclose(user, "atmo_pump")*/
 
-/obj/machinery/atmospherics/binary/volume_pump/receive_signal(datum/signal/signal)
-	if(!..())
-		return
+/obj/machinery/atmospherics/binary/pump/volume/receive_setting(datum/signal/signal)
+	var/new_transfer_rate = signal.data["set_transfer_rate"]
+	if(isnotnull(new_transfer_rate))
+		transfer_rate = clamp(text2num(new_transfer_rate), 0, air1.volume)
 
-	var/signal_power = signal.data["power"]
-	if(isnotnull(signal_power))
-		on = text2num(signal_power)
-	if(isnotnull(signal.data["power_toggle"]))
-		on = !on
-
-	var/signal_set_transfer_rate = signal.data["set_transfer_rate"]
-	if(isnotnull(signal_set_transfer_rate))
-		transfer_rate = clamp(text2num(signal_set_transfer_rate), 0, air1.volume)
-
-	if(isnotnull(signal.data["status"]))
-		spawn(2)
-			broadcast_status()
-		return //do not update_icon
-
-	spawn(2)
-		broadcast_status()
-	update_icon()
-
-/obj/machinery/atmospherics/binary/volume_pump/attack_hand(mob/user)
-	if(..())
-		return
-	add_fingerprint(usr)
-	if(!allowed(user))
-		FEEDBACK_ACCESS_DENIED(user)
-		return
-
-	usr.set_machine(src)
-	ui_interact(user) // Edited this to reflect NanoUI port. -Frenjo
-
-/obj/machinery/atmospherics/binary/volume_pump/handle_topic(mob/user, datum/topic_input/topic, topic_result)
-	. = ..()
-	if(topic.has("power"))
-		switch(topic.get_str("power"))
-			if("on")
-				on = TRUE
-			if("off")
-				on = FALSE
-
-	else if(topic.has("set_press"))
-		switch(topic.get_str("set_press"))
-			if("min")
-				transfer_rate = 0
-			if("max")
-				transfer_rate = max_transfer_rate
-			if("set")
-				var/new_transfer_rate = input(user, "Enter new output volume (0 - [max_transfer_rate]l/s)", "Flow Control", transfer_rate) as num
-				transfer_rate = max(0, min(max_transfer_rate, new_transfer_rate))
-
-	update_icon()
-	updateUsrDialog()
-
-/obj/machinery/atmospherics/binary/volume_pump/power_change()
-	..()
-	update_icon()
-
-/obj/machinery/atmospherics/binary/volume_pump/can_unwrench(mob/user)
-	if(!(stat & NOPOWER) && on)
-		to_chat(user, SPAN_WARNING("You cannot unwrench this [src], turn it off first."))
-		return FALSE
-	return ..()
+/obj/machinery/atmospherics/binary/pump/volume/change_setting(mob/user, setting)
+	switch(setting)
+		if("min")
+			transfer_rate = 0
+		if("max")
+			transfer_rate = max_transfer_rate
+		if("set")
+			var/new_transfer_rate = input(user, "Enter new output volume (0 - [max_transfer_rate]l/s)", "Flow Control", transfer_rate) as num
+			transfer_rate = clamp(new_transfer_rate, 0, max_transfer_rate)
 
 // Porting this to NanoUI, it looks way better honestly. -Frenjo
-/obj/machinery/atmospherics/binary/volume_pump/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
+/obj/machinery/atmospherics/binary/pump/volume/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
 	if(stat & BROKEN)
 		return
 

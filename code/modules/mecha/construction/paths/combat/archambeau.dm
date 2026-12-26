@@ -18,20 +18,6 @@
 	internal_armour = /obj/item/stack/sheet/steel
 	external_armour = /obj/item/mecha_part/part/durand/armour/archambeau
 
-/datum/component/construction/mecha/combat/archambeau/get_other_steps()
-	. = ..()
-	. += list(
-		// 20
-		list(
-			"desc" = "The external armour plates are wrenched.",
-			"icon_state" = "archambeau19",
-			"key" = /decl/tool/welder,
-			"message" = "welded external armour plates",
-			"back_key" = /decl/tool/wrench,
-			"back_message" = "unfastened external armour plates"
-		)
-	)
-
 /datum/component/construction/mecha/combat/archambeau/spawn_result()
 	. = ..()
 	feedback_inc("mecha_archambeau_created", 1)

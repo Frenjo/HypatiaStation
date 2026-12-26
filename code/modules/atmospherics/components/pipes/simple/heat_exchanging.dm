@@ -20,7 +20,7 @@
 
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging/atmos_initialise()
 	color = "#404040" //we don't make use of the fancy overlay system for colours, use this to set the default.
-	normalize_dir()
+	normalise_dir()
 
 	var/node1_dir
 	var/node2_dir

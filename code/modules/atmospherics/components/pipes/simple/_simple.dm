@@ -40,7 +40,7 @@
 			initialize_directions = SOUTH|WEST
 
 /obj/machinery/atmospherics/pipe/simple/atmos_initialise()
-	normalize_dir()
+	normalise_dir()
 	var/node1_dir
 	var/node2_dir
 
@@ -100,12 +100,6 @@
 	playsound(src, 'sound/effects/bang.ogg', 25, 1)
 	make_smoke(1, FALSE, loc, 0)
 	qdel(src)
-
-/obj/machinery/atmospherics/pipe/simple/proc/normalize_dir()
-	if(dir == 3)
-		dir = 1
-	else if(dir == 12)
-		dir = 4
 
 /obj/machinery/atmospherics/pipe/simple/pipeline_expansion()
 	return list(node1, node2)

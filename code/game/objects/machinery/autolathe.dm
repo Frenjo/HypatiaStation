@@ -49,17 +49,6 @@
 	GET_COMPONENT(container, /datum/component/material_container)
 	container.set_max_capacity(total_rating * 2)
 
-/obj/machinery/autolathe/proc/shock(mob/user, prb)
-	if(stat & (BROKEN | NOPOWER))		// unpowered, no shock
-		return FALSE
-	if(!prob(prb))
-		return FALSE
-	make_sparks(5, TRUE, src)
-	if(electrocute_mob(user, GET_AREA(src), src, 0.7))
-		return TRUE
-	else
-		return FALSE
-
 /obj/machinery/autolathe/attack_tool(obj/item/tool, mob/user)
 	if(isnotnull(being_built) && (isscrewdriver(tool) || iscrowbar(tool)))
 		to_chat(user, SPAN_WARNING("\The [src] is busy. Please wait for completion of the previous operation."))

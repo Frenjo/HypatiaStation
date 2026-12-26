@@ -39,13 +39,7 @@
 	starts_with = list(
 		/obj/item/radio/headset
 	)
-
-/obj/structure/closet/secure/personal/standard/New()
-	if(prob(50))
-		starts_with.Add(/obj/item/backpack)
-	else
-		starts_with.Add(/obj/item/satchel/norm)
-	. = ..()
+	bag_types = list(/obj/item/backpack, /obj/item/satchel/norm)
 
 /obj/structure/closet/secure/personal/patient
 	name = "patient's closet"
@@ -62,20 +56,9 @@
 	icon_opened = "cabinetdetective_open"
 	icon_broken = "cabinetdetective_broken"
 	icon_off = "cabinetdetective_broken"
+	simple_icon = TRUE
 
 	starts_with = list(
 		/obj/item/satchel/withwallet,
 		/obj/item/radio/headset
 	)
-
-/obj/structure/closet/secure/personal/cabinet/update_icon()
-	if(broken)
-		icon_state = icon_broken
-	else
-		if(!opened)
-			if(locked)
-				icon_state = icon_locked
-			else
-				icon_state = icon_closed
-		else
-			icon_state = icon_opened

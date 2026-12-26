@@ -81,6 +81,23 @@
 			material_names += "<em>[lowertext(material_type::name)]</em>"
 		. += SPAN_INFO("It is made from [english_list(material_names)].")
 
+/*
+ * destroy_by_explosion()
+ *
+ * The usual result of an explosion, for things which don't do anything special.
+ * Devastating ones always destroy this, heavy ones do so half of the time and light ones have the provided chance to.
+ */
+/obj/proc/destroy_by_explosion(severity, light_chance = 0)
+	switch(severity)
+		if(EX_ACT_DEVASTATING)
+			qdel(src)
+		if(EX_ACT_HEAVY)
+			if(prob(50))
+				qdel(src)
+		if(EX_ACT_LIGHT)
+			if(prob(light_chance))
+				qdel(src)
+
 /obj/proc/process()
 	return PROCESS_KILL
 

@@ -224,16 +224,7 @@ Alien plants should do something if theres a lot of poison
 		new /obj/effect/alien/weeds(T, linked_node)
 
 /obj/effect/alien/weeds/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			qdel(src)
-		if(EX_ACT_HEAVY)
-			if(prob(50))
-				qdel(src)
-		if(EX_ACT_LIGHT)
-			if(prob(5))
-				qdel(src)
-	return
+	destroy_by_explosion(severity, 5)
 
 /obj/effect/alien/weeds/attack_tool(obj/item/tool, mob/user)
 	if(iswelder(tool))

@@ -17,6 +17,7 @@
 
 	step_sound = 'sound/mecha/movement/eidolon/sbdwalk0.ogg'
 
+	cell_type = /obj/item/cell/bluespace
 	max_equip = 6 // It gets 6 equipment slots, but 4 come pre-fitted and 2 of those aren't removable. So it effectively has 4 total.
 
 	mecha_type = MECHA_TYPE_THALES
@@ -40,13 +41,6 @@
 /obj/mecha/working/thales/play_step_sound() // Uses the same looping movement sound as the Eidolon.
 	step_loop = (step_loop++) % 3
 	playsound(src, "sound/mecha/movement/eidolon/sbdwalk[step_loop].ogg", step_sound_volume, TRUE)
-
-/obj/mecha/working/thales/add_cell(obj/item/cell/C = null)
-	if(isnotnull(C))
-		C.forceMove(src)
-		cell = C
-		return
-	cell = new /obj/item/cell/bluespace(src)
 
 /obj/mecha/working/thales/equipped
 	starts_with = list(

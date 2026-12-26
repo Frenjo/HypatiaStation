@@ -51,6 +51,19 @@
 	currently_building = null
 	return ..()
 
+/obj/machinery/r_n_d/refresh_parts()
+	if(isnull(build_type))
+		return ..()
+	var/total_rating = 0
+	for(var/obj/item/reagent_holder/glass/container in component_parts)
+		total_rating += container.reagents.maximum_volume
+	create_reagents(total_rating) // Holder for the reagents used as materials.
+	total_rating = 0
+	for(var/obj/item/stock_part/matter_bin/bin in component_parts)
+		total_rating += bin.rating
+	GET_COMPONENT(container, /datum/component/material_container)
+	container.set_max_capacity(total_rating * 75000)
+
 // Keeps trying to build whatever is next, in case the machine has regained power or been given more materials.
 /obj/machinery/r_n_d/process()
 	if(!length(build_queue))
@@ -245,17 +258,6 @@
 				shocked = !shocked
 				shock(usr, 50)
 	updateUsrDialog()
-
-/obj/machinery/r_n_d/proc/shock(mob/user, prb)
-	if(stat & (BROKEN | NOPOWER))		// unpowered, no shock
-		return FALSE
-	if(!prob(prb))
-		return FALSE
-	make_sparks(5, TRUE, src)
-	if(electrocute_mob(user, GET_AREA(src), src, 0.7))
-		return TRUE
-	else
-		return FALSE
 
 /*
  * Build Orders

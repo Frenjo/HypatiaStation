@@ -96,13 +96,6 @@
 	user.reset_view(current)
 	return TRUE
 
-/mob/living/silicon/pai/blob_act()
-	if(stat != DEAD)
-		adjustBruteLoss(60)
-		updatehealth()
-		return TRUE
-	return FALSE
-
 // Our card takes the worst of it, so this is half of what other silicons take.
 /mob/living/silicon/pai/ex_act(severity)
 	if(!blinded)
@@ -149,14 +142,6 @@
 			to_chat(src, SPAN_ALIUM("You feel an electric surge run through your circuitry and become acutely aware at how lucky you are that you can still feel at all."))
 
 // See software.dm for Topic()
-
-/mob/living/silicon/pai/meteorhit(obj/O)
-	visible_message(SPAN_DANGER("[src] has been hit by [O]!"))
-	if(health > 0)
-		adjustBruteLoss(30)
-		if((O.icon_state == "flaming"))
-			adjustFireLoss(40)
-		updatehealth()
 
 /mob/living/silicon/pai/proc/switchCamera(obj/machinery/camera/C)
 	cameraFollow = null

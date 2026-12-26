@@ -1,591 +1,178 @@
 //This file was auto-corrected by findeclaration.exe on 25.5.2012 20:42:31
 
-/obj/machinery/computer/secure_data//TODO:SANITY
+/obj/machinery/computer/records/secure_data//TODO:SANITY
 	name = "security records"
 	desc = "Used to view and edit personnel security records."
 	icon_state = "security"
 	req_one_access = list(ACCESS_SECURITY, ACCESS_FORENSICS_LOCKERS)
 	board_path = /obj/item/circuitboard/secure_data
 
-	var/obj/item/card/id/scan = null
-	var/authenticated = null
-	var/rank = null
-	var/screen = null
-	var/datum/record/active1 = null
-	var/datum/record/active2 = null
-	var/a_id = null
-	var/temp = null
-	var/printing = null
-	var/can_change_id = 0
-	var/list/Perp
-	var/tempname = null
-	//Sorting Variables
-	var/sortBy = "name"
-	var/order = 1 // -1 = Descending - 1 = Ascending
-
 	light_color = "#a91515"
 
-/obj/machinery/computer/secure_data/attack_by(obj/item/I, mob/user)
-	if(isnull(scan) && istype(I, /obj/item/card/id))
-		user.drop_item()
-		I.forceMove(src)
-		scan = I
-		to_chat(user, SPAN_INFO("You insert \the [I]."))
-		return TRUE
-	return ..()
+	record_type = "Security"
 
-/obj/machinery/computer/secure_data/attack_ai(mob/user)
-	return attack_hand(user)
+	var/datum/record/active_security = null
 
-//Someone needs to break down the dat += into chunks instead of long ass lines.
-/obj/machinery/computer/secure_data/attack_hand(mob/user)
-	if(..())
-		return
-	if(isremotelevel(z))
-		to_chat(user, SPAN_WARNING("<b>Unable to establish a connection</b>: ") + "\black You're too far away from the station!")
-		return
-	var/dat
+/obj/machinery/computer/records/secure_data/get_extra_header()
+	return "<th>Criminal Status</th>"
 
-	if(temp)
-		dat = "<TT>[temp]</TT><BR><BR><A href='byond://?src=\ref[src];choice=Clear Screen'>Clear Screen</A>"
-	else
-		dat = "Confirm Identity: <A href='byond://?src=\ref[src];choice=Confirm Identity'>[(scan ? "[scan.name]" : "----------")]</A><HR>"
-		if(authenticated)
-			switch(screen)
-				if(1.0)
-					dat += {"
-<p style='text-align:center;'>"}
-					dat += "<A href='byond://?src=\ref[src];choice=Search Records'>Search Records</A><BR>"
-					dat += "<A href='byond://?src=\ref[src];choice=New Record (General)'>New Record</A><BR>"
-					dat += {"
-</p>
-<table style="text-align:center;" cellspacing="0" width="100%">
-<tr>
-<th>Records:</th>
-</tr>
-</table>
-<table style="text-align:center;" border="1" cellspacing="0" width="100%">
-<tr>
-<th><A href='byond://?src=\ref[src];choice=Sorting;sort=name'>Name</A></th>
-<th><A href='byond://?src=\ref[src];choice=Sorting;sort=id'>ID</A></th>
-<th><A href='byond://?src=\ref[src];choice=Sorting;sort=rank'>Rank</A></th>
-<th><A href='byond://?src=\ref[src];choice=Sorting;sort=fingerprint'>Fingerprints</A></th>
-<th>Criminal Status</th>
-</tr>"}
-					if(isnotnull(GLOBL.data_core.general))
-						for(var/datum/record/R in sortRecord(GLOBL.data_core.general, sortBy, order))
-							var/crimstat = ""
-							for_no_type_check(var/datum/record/E, GLOBL.data_core.security)
-								if(E.fields["name"] == R.fields["name"] && E.fields["id"] == R.fields["id"])
-									crimstat = E.fields["criminal"]
-							var/background
-							switch(crimstat)
-								if("*Arrest*")
-									background = "'background-color:#DC143C;'"
-								if("Incarcerated")
-									background = "'background-color:#CD853F;'"
-								if("Parolled")
-									background = "'background-color:#CD853F;'"
-								if("Released")
-									background = "'background-color:#3BB9FF;'"
-								if("None")
-									background = "'background-color:#00FF7F;'"
-								if("")
-									background = "'background-color:#FFFFFF;'"
-									crimstat = "No Record."
-							dat += "<tr style=[background]><td><A href='byond://?src=\ref[src];choice=Browse Record;d_rec=\ref[R]'>[R.fields["name"]]</a></td>"
-							dat += "<td>[R.fields["id"]]</td>"
-							dat += "<td>[R.fields["rank"]]</td>"
-							dat += "<td>[R.fields["fingerprint"]]</td>"
-							dat += "<td>[crimstat]</td></tr>"
-						dat += "</table><hr width='75%' />"
-					dat += "<A href='byond://?src=\ref[src];choice=Record Maintenance'>Record Maintenance</A><br><br>"
-					dat += "<A href='byond://?src=\ref[src];choice=Log Out'>{Log Out}</A>"
-				if(2.0)
-					dat += "<B>Records Maintenance</B><HR>"
-					dat += "<BR><A href='byond://?src=\ref[src];choice=Delete All Records'>Delete All Records</A><BR><BR><A href='byond://?src=\ref[src];choice=Return'>Back</A>"
-				if(3.0)
-					dat += "<CENTER><B>Security Record</B></CENTER><BR>"
-					if(istype(active1, /datum/record) && GLOBL.data_core.general.Find(active1))
-						var/icon/front = new(active1.fields["photo"], dir = SOUTH)
-						var/icon/side = new(active1.fields["photo"], dir = WEST)
-						SEND_RSC(user, front, "front.png")
-						SEND_RSC(user, side, "side.png")
-						dat += "<table><tr><td>	\
-						Name: <A href='byond://?src=\ref[src];choice=Edit Field;field=name'>[active1.fields["name"]]</A><BR> \
-						ID: <A href='byond://?src=\ref[src];choice=Edit Field;field=id'>[active1.fields["id"]]</A><BR>\n	\
-						Sex: <A href='byond://?src=\ref[src];choice=Edit Field;field=sex'>[active1.fields["sex"]]</A><BR>\n	\
-						Age: <A href='byond://?src=\ref[src];choice=Edit Field;field=age'>[active1.fields["age"]]</A><BR>\n	\
-						Rank: <A href='byond://?src=\ref[src];choice=Edit Field;field=rank'>[active1.fields["rank"]]</A><BR>\n	\
-						Fingerprint: <A href='byond://?src=\ref[src];choice=Edit Field;field=fingerprint'>[active1.fields["fingerprint"]]</A><BR>\n	\
-						Physical Status: [active1.fields["p_stat"]]<BR>\n	\
-						Mental Status: [active1.fields["m_stat"]]<BR></td>	\
-						<td align = center valign = top>Photo:<br><img src=front.png height=80 width=80 border=4>	\
-						<img src=side.png height=80 width=80 border=4></td></tr></table>"
-					else
-						dat += "<B>General Record Lost!</B><BR>"
-					if(istype(active2, /datum/record) && GLOBL.data_core.security.Find(active2))
-						dat += "<BR>\n<CENTER><B>Security Data</B></CENTER><BR>\nCriminal Status: <A href='byond://?src=\ref[src];choice=Edit Field;field=criminal'>[active2.fields["criminal"]]</A><BR>\n<BR>\nMinor Crimes: <A href='byond://?src=\ref[src];choice=Edit Field;field=mi_crim'>[active2.fields["mi_crim"]]</A><BR>\nDetails: <A href='byond://?src=\ref[src];choice=Edit Field;field=mi_crim_d'>[active2.fields["mi_crim_d"]]</A><BR>\n<BR>\nMajor Crimes: <A href='byond://?src=\ref[src];choice=Edit Field;field=ma_crim'>[active2.fields["ma_crim"]]</A><BR>\nDetails: <A href='byond://?src=\ref[src];choice=Edit Field;field=ma_crim_d'>[active2.fields["ma_crim_d"]]</A><BR>\n<BR>\nImportant Notes:<BR>\n\t<A href='byond://?src=\ref[src];choice=Edit Field;field=notes'>[active2.fields["notes"]]</A><BR>\n<BR>\n<CENTER><B>Comments/Log</B></CENTER><BR>"
-						var/counter = 1
-						while(active2.fields["com_[counter]"])
-							dat += "[active2.fields["com_[counter]"]]<BR><A href='byond://?src=\ref[src];choice=Delete Entry;del_c=[counter]'>Delete Entry</A><BR><BR>"
-							counter++
-						dat += "<A href='byond://?src=\ref[src];choice=Add Entry'>Add Entry</A><BR><BR>"
-						dat += "<A href='byond://?src=\ref[src];choice=Delete Record (Security)'>Delete Record (Security Only)</A><BR><BR>"
-					else
-						dat += "<B>Security Record Lost!</B><BR>"
-						dat += "<A href='byond://?src=\ref[src];choice=New Record (Security)'>New Security Record</A><BR><BR>"
-					dat += "\n<A href='byond://?src=\ref[src];choice=Delete Record (ALL)'>Delete Record (ALL)</A><BR><BR>\n<A href='byond://?src=\ref[src];choice=Print Record'>Print Record</A><BR>\n<A href='byond://?src=\ref[src];choice=Return'>Back</A><BR>"
-				if(4.0)
-					if(!length(Perp))
-						dat += "ERROR.  String could not be located.<br><br><A href='byond://?src=\ref[src];choice=Return'>Back</A>"
-					else
-						dat += {"
-<table style="text-align:center;" cellspacing="0" width="100%">
-<tr>					"}
-						dat += "<th>Search Results for '[tempname]':</th>"
-						dat += {"
-</tr>
-</table>
-<table style="text-align:center;" border="1" cellspacing="0" width="100%">
-<tr>
-<th>Name</th>
-<th>ID</th>
-<th>Rank</th>
-<th>Fingerprints</th>
-<th>Criminal Status</th>
-</tr>					"}
-						for(var/i in 1 to length(Perp) step 2)
-							var/crimstat = ""
-							var/datum/record/R = Perp[i]
-							if(istype(Perp[i+1], /datum/record))
-								var/datum/record/E = Perp[i+1]
-								crimstat = E.fields["criminal"]
-							var/background
-							switch(crimstat)
-								if("*Arrest*")
-									background = "'background-color:#DC143C;'"
-								if("Incarcerated")
-									background = "'background-color:#CD853F;'"
-								if("Parolled")
-									background = "'background-color:#CD853F;'"
-								if("Released")
-									background = "'background-color:#3BB9FF;'"
-								if("None")
-									background = "'background-color:#00FF7F;'"
-								if("")
-									background = "'background-color:#FFFFFF;'"
-									crimstat = "No Record."
-							dat += "<tr style=[background]><td><A href='byond://?src=\ref[src];choice=Browse Record;d_rec=\ref[R]'>[R.fields["name"]]</a></td>"
-							dat += "<td>[R.fields["id"]]</td>"
-							dat += "<td>[R.fields["rank"]]</td>"
-							dat += "<td>[R.fields["fingerprint"]]</td>"
-							dat += "<td>[crimstat]</td></tr>"
-						dat += "</table><hr width='75%' />"
-						dat += "<br><A href='byond://?src=\ref[src];choice=Return'>Return to index.</A>"
-				else
+/obj/machinery/computer/records/secure_data/get_extra_cell(datum/record/general_record)
+	return "<td>[get_criminal_status(general_record) || "No Record."]</td>"
+
+/obj/machinery/computer/records/secure_data/get_row_style(datum/record/general_record)
+	switch(get_criminal_status(general_record))
+		if("*Arrest*")
+			return "'background-color:#DC143C;'"
+		if("Incarcerated", "Parolled")
+			return "'background-color:#CD853F;'"
+		if("Released")
+			return "'background-color:#3BB9FF;'"
+		if("None")
+			return "'background-color:#00FF7F;'"
+		if(null)
+			return "'background-color:#FFFFFF;'"
+
+// Returns the criminal status of the person that a general record is for, or null if they don't have a security record.
+/obj/machinery/computer/records/secure_data/proc/get_criminal_status(datum/record/general_record)
+	for_no_type_check(var/datum/record/E, GLOBL.data_core.security)
+		if(E.fields["name"] == general_record.fields["name"] && E.fields["id"] == general_record.fields["id"])
+			return E.fields["criminal"]
+	return null
+
+/obj/machinery/computer/records/secure_data/get_extra_record()
+	if(isnull(active_security) || !GLOBL.data_core.security.Find(active_security))
+		return "<B>Security Record Lost!</B><BR><A href='byond://?src=\ref[src];choice=New Record (Security)'>New Security Record</A><BR><BR>"
+
+	. = "<BR>\n<CENTER><B>Security Data</B></CENTER><BR>\nCriminal Status: [get_field_link(active_security, "criminal")]<BR>\n<BR>\n"
+	. += "Minor Crimes: [get_field_link(active_security, "mi_crim")]<BR>\nDetails: [get_field_link(active_security, "mi_crim_d")]<BR>\n<BR>\n"
+	. += "Major Crimes: [get_field_link(active_security, "ma_crim")]<BR>\nDetails: [get_field_link(active_security, "ma_crim_d")]<BR>\n<BR>\n"
+	. += "Important Notes:<BR>\n\t[get_field_link(active_security, "notes")]<BR>\n<BR>\n<CENTER><B>Comments/Log</B></CENTER><BR>"
+	var/counter = 1
+	while(active_security.fields["com_[counter]"])
+		. += "[active_security.fields["com_[counter]"]]<BR><A href='byond://?src=\ref[src];choice=Delete Entry;del_c=[counter]'>Delete Entry</A><BR><BR>"
+		counter++
+	. += "<A href='byond://?src=\ref[src];choice=Add Entry'>Add Entry</A><BR><BR>"
+	. += "<A href='byond://?src=\ref[src];choice=Delete Record (Security)'>Delete Record (Security Only)</A><BR><BR>"
+
+/obj/machinery/computer/records/secure_data/get_printed_extra_record()
+	if(isnull(active_security) || !GLOBL.data_core.security.Find(active_security))
+		return "<B>Security Record Lost!</B><BR>"
+
+	. = "<BR>\n<CENTER><B>Security Data</B></CENTER><BR>\nCriminal Status: [active_security.fields["criminal"]]<BR>\n<BR>\n"
+	. += "Minor Crimes: [active_security.fields["mi_crim"]]<BR>\nDetails: [active_security.fields["mi_crim_d"]]<BR>\n<BR>\n"
+	. += "Major Crimes: [active_security.fields["ma_crim"]]<BR>\nDetails: [active_security.fields["ma_crim_d"]]<BR>\n<BR>\n"
+	. += "Important Notes:<BR>\n\t[active_security.fields["notes"]]<BR>\n<BR>\n<CENTER><B>Comments/Log</B></CENTER><BR>"
+	var/counter = 1
+	while(active_security.fields["com_[counter]"])
+		. += "[active_security.fields["com_[counter]"]]<BR>"
+		counter++
+
+/obj/machinery/computer/records/secure_data/handle_choice(mob/user, choice, list/href_list)
+	if(!GLOBL.data_core.security.Find(active_security))
+		active_security = null
+
+	switch(choice)
+		if("Add Entry")
+			if(isnull(active_security))
+				return
+			var/datum/record/record = active_security
+			var/comment = copytext(sanitize(input(user, "Add Comment:", "Secure. records", null, null) as message), 1, MAX_MESSAGE_LEN)
+			if(!comment || !can_edit(user) || record != active_security)
+				return
+			var/counter = 1
+			while(record.fields["com_[counter]"])
+				counter++
+			record.fields["com_[counter]"] = "Made by [authenticated] ([rank]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOBL.game_year]<BR>[comment]"
+
+		if("Delete Entry")
+			var/entry = "com_[href_list["del_c"]]"
+			if(active_security?.fields[entry])
+				active_security.fields[entry] = "<B>Deleted</B>"
+
+		if("New Record (Security)")
+			if(isnull(active_general) || isnotnull(active_security))
+				return
+			var/datum/record/R = new /datum/record()
+			R.fields["name"] = active_general.fields["name"]
+			R.fields["id"] = active_general.fields["id"]
+			R.name = "Security Record #[R.fields["id"]]"
+			R.fields["criminal"] = "None"
+			R.fields["mi_crim"] = "None"
+			R.fields["mi_crim_d"] = "No minor crime convictions."
+			R.fields["ma_crim"] = "None"
+			R.fields["ma_crim_d"] = "No major crime convictions."
+			R.fields["notes"] = "No notes."
+			GLOBL.data_core.security += R
+			active_security = R
+
+		if("Delete Record (Security)")
+			if(isnotnull(active_security))
+				ask_to_confirm("<h5>Are you sure you wish to delete the record (Security Portion Only)?</h5>", "Delete Record (Security) Execute")
+
+		if("Delete Record (Security) Execute")
+			temp = null
+			QDEL_NULL(active_security)
+
+		if("Change Criminal Status")
+			temp = null
+			if(isnull(active_security) || !(href_list["criminal2"] in list("None", "*Arrest*", "Incarcerated", "Parolled", "Released")))
+				return
+			active_security.fields["criminal"] = href_list["criminal2"]
+			for(var/mob/living/carbon/human/H in GLOBL.player_list)
+				BITSET(H.hud_updateflag, WANTED_HUD)
+
 		else
-			dat += "<A href='byond://?src=\ref[src];choice=Log In'>{Log In}</A>"
-	SHOW_BROWSER(user, "<HEAD><TITLE>Security Records</TITLE></HEAD><TT>[dat]</TT>", "window=secure_rec;size=600x400")
-	onclose(user, "secure_rec")
-	return
+			return ..()
 
-/*Revised /N
-I can't be bothered to look more of the actual code outside of switch but that probably needs revising too.
-What a mess.*/
-/obj/machinery/computer/secure_data/Topic(href, href_list)
-	if(..())
-		return
-	if(!GLOBL.data_core.general.Find(active1))
-		active1 = null
-	if(!GLOBL.data_core.security.Find(active2))
-		active2 = null
-	if ((usr.contents.Find(src) || (in_range(src, usr) && isturf(loc))) || (issilicon(usr)))
-		usr.set_machine(src)
-		switch(href_list["choice"])
-// SORTING!
-			if("Sorting")
-				// Reverse the order if clicked twice
-				if(sortBy == href_list["sort"])
-					if(order == 1)
-						order = -1
-					else
-						order = 1
-				else
-				// New sorting order!
-					sortBy = href_list["sort"]
-					order = initial(order)
-//BASIC FUNCTIONS
-			if("Clear Screen")
-				temp = null
+/obj/machinery/computer/records/secure_data/get_records()
+	return GLOBL.data_core.security
 
-			if ("Return")
-				screen = 1
-				active1 = null
-				active2 = null
+/obj/machinery/computer/records/secure_data/scramble_job_field(datum/record/record)
+	record.fields["criminal"] = pick("None", "*Arrest*", "Incarcerated", "Parolled", "Released")
 
-			if("Confirm Identity")
-				if (scan)
-					if(ishuman(usr) && !usr.get_active_hand())
-						usr.put_in_hands(scan)
-					else
-						scan.forceMove(GET_TURF(src))
-					scan = null
-				else
-					var/obj/item/I = usr.get_active_hand()
-					if (istype(I, /obj/item/card/id))
-						usr.drop_item()
-						I.forceMove(src)
-						scan = I
+/obj/machinery/computer/records/secure_data/open_record(datum/record/general_record)
+	. = ..()
+	active_security = null
+	for_no_type_check(var/datum/record/E, GLOBL.data_core.security)
+		if(E.fields["name"] == general_record.fields["name"] || E.fields["id"] == general_record.fields["id"])
+			active_security = E
 
-			if("Log Out")
-				authenticated = null
-				screen = null
-				active1 = null
-				active2 = null
+/obj/machinery/computer/records/secure_data/close_records()
+	. = ..()
+	active_security = null
 
-			if("Log In")
-				if(isAI(usr))
-					src.active1 = null
-					src.active2 = null
-					src.authenticated = usr.name
-					src.rank = "AI"
-					src.screen = 1
-				else if(isrobot(usr))
-					src.active1 = null
-					src.active2 = null
-					src.authenticated = usr.name
-					var/mob/living/silicon/robot/R = usr
-					src.rank = "[R.model.display_name] [R.braintype]"
-					src.screen = 1
-				else if (istype(scan, /obj/item/card/id))
-					active1 = null
-					active2 = null
-					if(check_access(scan))
-						authenticated = scan.registered_name
-						rank = scan.assignment
-						screen = 1
-//RECORD FUNCTIONS
-			if("Search Records")
-				var/t1 = input(usr, "Search String: (Partial Name or ID or Fingerprints or Rank)", "Secure. records", null, null)  as text
-				if ((!( t1 ) || usr.stat || !( authenticated ) || usr.restrained() || !in_range(src, usr)))
-					return
-				Perp = list()
-				t1 = lowertext(t1)
-				var/list/components = splittext(t1, " ")
-				if(length(components) > 5)
-					return //Lets not let them search too greedily.
-				for_no_type_check(var/datum/record/R, GLOBL.data_core.general)
-					var/temptext = R.fields["name"] + " " + R.fields["id"] + " " + R.fields["fingerprint"] + " " + R.fields["rank"]
-					for(var/i in 1 to length(components))
-						if(findtext(temptext,components[i]))
-							var/prelist = list(2)
-							prelist[1] = R
-							Perp += prelist
-				for(var/i in 1 to length(Perp) step 2)
-					for_no_type_check(var/datum/record/E, GLOBL.data_core.security)
-						var/datum/record/R = Perp[i]
-						if(E.fields["name"] == R.fields["name"] && E.fields["id"] == R.fields["id"])
-							Perp[i+1] = E
-				tempname = t1
-				screen = 4
+/obj/machinery/computer/records/secure_data/is_record_open(datum/record/record)
+	return ..() || record == active_security
 
-			if("Record Maintenance")
-				screen = 2
-				active1 = null
-				active2 = null
+/obj/machinery/computer/records/secure_data/delete_open_records()
+	. = ..()
+	QDEL_NULL(active_security)
 
-			if ("Browse Record")
-				var/datum/record/R = locate(href_list["d_rec"])
-				var/S = locate(href_list["d_rec"])
-				if(!GLOBL.data_core.general.Find(R))
-					temp = "Record Not Found!"
-				else
-					for_no_type_check(var/datum/record/E, GLOBL.data_core.security)
-						if(E.fields["name"] == R.fields["name"] || E.fields["id"] == R.fields["id"])
-							S = E
-					active1 = R
-					active2 = S
-					screen = 3
+/obj/machinery/computer/records/secure_data/edit_field(mob/user, field)
+	switch(field)
+		if("mi_crim", "mi_crim_d", "ma_crim", "ma_crim_d", "notes", "criminal")
+			if(isnull(active_security))
+				return
+		else
+			return ..()
 
-/*			if ("Search Fingerprints")
-				var/t1 = input("Search String: (Fingerprint)", "Secure. records", null, null)  as text
-				if ((!( t1 ) || usr.stat || !( authenticated ) || usr.restrained() || (!in_range(src, usr)) && (!issilicon(usr))))
-					return
-				active1 = null
-				active2 = null
-				t1 = lowertext(t1)
-				for(var/datum/record/R in data_core.general)
-					if (lowertext(R.fields["fingerprint"]) == t1)
-						active1 = R
-				if (!( active1 ))
-					temp = text("Could not locate record [].", t1)
-				else
-					for(var/datum/record/E in data_core.security)
-						if ((E.fields["name"] == active1.fields["name"] || E.fields["id"] == active1.fields["id"]))
-							active2 = E
-					screen = 3	*/
+	switch(field)
+		if("mi_crim")
+			ask_for_text(user, active_security, field, "Please input minor disabilities list:")
+		if("mi_crim_d")
+			ask_for_text(user, active_security, field, "Please summarize minor dis.:", TRUE)
+		if("ma_crim")
+			ask_for_text(user, active_security, field, "Please input major diabilities list:")
+		if("ma_crim_d")
+			ask_for_text(user, active_security, field, "Please summarize major dis.:", TRUE)
+		if("notes")
+			ask_for_text(user, active_security, field, "Please summarize notes:", TRUE)
+		if("criminal")
+			temp = "<h5>Criminal Status:</h5>"
+			temp += "<ul>"
+			for(var/status in list("None", "*Arrest*", "Incarcerated", "Parolled", "Released"))
+				temp += "<li><a href='byond://?src=\ref[src];choice=Change Criminal Status;criminal2=[status]'>[status]</a></li>"
+			temp += "</ul>"
 
-			if ("Print Record")
-				if (!( printing ))
-					printing = 1
-					sleep(50)
-					var/obj/item/paper/P = new /obj/item/paper( loc )
-					P.info = "<CENTER><B>Security Record</B></CENTER><BR>"
-					if(istype(active1, /datum/record) && GLOBL.data_core.general.Find(active1))
-						P.info += "Name: [active1.fields["name"]] ID: [active1.fields["id"]]<BR>\nSex: [active1.fields["sex"]]<BR>\nAge: [active1.fields["age"]]<BR>\nFingerprint: [active1.fields["fingerprint"]]<BR>\nPhysical Status: [active1.fields["p_stat"]]<BR>\nMental Status: [active1.fields["m_stat"]]<BR>"
-					else
-						P.info += "<B>General Record Lost!</B><BR>"
-					if(istype(active2, /datum/record) && GLOBL.data_core.security.Find(active2))
-						P.info += "<BR>\n<CENTER><B>Security Data</B></CENTER><BR>\nCriminal Status: [active2.fields["criminal"]]<BR>\n<BR>\nMinor Crimes: [active2.fields["mi_crim"]]<BR>\nDetails: [active2.fields["mi_crim_d"]]<BR>\n<BR>\nMajor Crimes: [active2.fields["ma_crim"]]<BR>\nDetails: [active2.fields["ma_crim_d"]]<BR>\n<BR>\nImportant Notes:<BR>\n\t[active2.fields["notes"]]<BR>\n<BR>\n<CENTER><B>Comments/Log</B></CENTER><BR>"
-						var/counter = 1
-						while(active2.fields["com_[counter]"])
-							P.info += "[active2.fields["com_[counter]"]]<BR>"
-							counter++
-					else
-						P.info += "<B>Security Record Lost!</B><BR>"
-					P.info += "</TT>"
-					P.name = "paper - 'Security Record'"
-					printing = null
-					updateUsrDialog()
-//RECORD DELETE
-			if ("Delete All Records")
-				temp = ""
-				temp += "Are you sure you wish to delete all Security records?<br>"
-				temp += "<a href='byond://?src=\ref[src];choice=Purge All Records'>Yes</a><br>"
-				temp += "<a href='byond://?src=\ref[src];choice=Clear Screen'>No</a>"
-
-			if ("Purge All Records")
-				for_no_type_check(var/datum/record/R, GLOBL.data_core.security)
-					qdel(R)
-				temp = "All Security records deleted."
-
-			if ("Add Entry")
-				if(!istype(active2, /datum/record))
-					return
-				var/a2 = active2
-				var/t1 = copytext(sanitize(input(usr, "Add Comment:", "Secure. records", null, null)  as message),1,MAX_MESSAGE_LEN)
-				if ((!( t1 ) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active2 != a2))
-					return
-				var/counter = 1
-				while(active2.fields["com_[counter]"])
-					counter++
-				active2.fields["com_[counter]"] = "Made by [authenticated] ([rank]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOBL.game_year]<BR>[t1]"
-
-			if ("Delete Record (ALL)")
-				if (active1)
-					temp = "<h5>Are you sure you wish to delete the record (ALL)?</h5>"
-					temp += "<a href='byond://?src=\ref[src];choice=Delete Record (ALL) Execute'>Yes</a><br>"
-					temp += "<a href='byond://?src=\ref[src];choice=Clear Screen'>No</a>"
-
-			if ("Delete Record (Security)")
-				if (active2)
-					temp = "<h5>Are you sure you wish to delete the record (Security Portion Only)?</h5>"
-					temp += "<a href='byond://?src=\ref[src];choice=Delete Record (Security) Execute'>Yes</a><br>"
-					temp += "<a href='byond://?src=\ref[src];choice=Clear Screen'>No</a>"
-
-			if ("Delete Entry")
-				if(istype(active2, /datum/record) && active2.fields["com_[href_list["del_c"]]"])
-					active2.fields["com_[href_list["del_c"]]"] = "<B>Deleted</B>"
-//RECORD CREATE
-			if ("New Record (Security)")
-				if(istype(active1, /datum/record) && !istype(active2, /datum/record))
-					var/datum/record/R = new /datum/record()
-					R.fields["name"] = active1.fields["name"]
-					R.fields["id"] = active1.fields["id"]
-					R.name = "Security Record #[R.fields["id"]]"
-					R.fields["criminal"] = "None"
-					R.fields["mi_crim"] = "None"
-					R.fields["mi_crim_d"] = "No minor crime convictions."
-					R.fields["ma_crim"] = "None"
-					R.fields["ma_crim_d"] = "No major crime convictions."
-					R.fields["notes"] = "No notes."
-					GLOBL.data_core.security += R
-					active2 = R
-					screen = 3
-
-			if ("New Record (General)")
-				var/datum/record/G = new /datum/record()
-				G.fields["name"] = "New Record"
-				G.fields["id"] = "[add_zero(num2hex(rand(1, 1.6777215E7)), 6)]"
-				G.fields["rank"] = "Unassigned"
-				G.fields["real_rank"] = "Unassigned"
-				G.fields["sex"] = "Male"
-				G.fields["age"] = "Unknown"
-				G.fields["fingerprint"] = "Unknown"
-				G.fields["p_stat"] = "Active"
-				G.fields["m_stat"] = "Stable"
-				G.fields["species"] = /decl/species/human::name
-				GLOBL.data_core.general += G
-				active1 = G
-				active2 = null
-
-//FIELD FUNCTIONS
-			if ("Edit Field")
-				var/a1 = active1
-				var/a2 = active2
-				switch(href_list["field"])
-					if("name")
-						if(istype(active1, /datum/record))
-							var/t1 = input(usr, "Please input name:", "Secure. records", active1.fields["name"], null)  as text
-							if ((!( t1 ) || !length(trim(t1)) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr)))) || active1 != a1)
-								return
-							active1.fields["name"] = t1
-					if("id")
-						if(istype(active2, /datum/record))
-							var/t1 = copytext(sanitize(input(usr, "Please input id:", "Secure. records", active1.fields["id"], null)  as text),1,MAX_MESSAGE_LEN)
-							if ((!( t1 ) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active1 != a1))
-								return
-							active1.fields["id"] = t1
-					if("fingerprint")
-						if(istype(active1, /datum/record))
-							var/t1 = copytext(sanitize(input(usr, "Please input fingerprint hash:", "Secure. records", active1.fields["fingerprint"], null)  as text),1,MAX_MESSAGE_LEN)
-							if ((!( t1 ) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active1 != a1))
-								return
-							active1.fields["fingerprint"] = t1
-					if("sex")
-						if(istype(active1, /datum/record))
-							if (active1.fields["sex"] == "Male")
-								active1.fields["sex"] = "Female"
-							else
-								active1.fields["sex"] = "Male"
-					if("age")
-						if(istype(active1, /datum/record))
-							var/t1 = input(usr, "Please input age:", "Secure. records", active1.fields["age"], null)  as num
-							if ((!( t1 ) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active1 != a1))
-								return
-							active1.fields["age"] = t1
-					if("mi_crim")
-						if(istype(active2, /datum/record))
-							var/t1 = copytext(sanitize(input(usr, "Please input minor disabilities list:", "Secure. records", active2.fields["mi_crim"], null)  as text),1,MAX_MESSAGE_LEN)
-							if ((!( t1 ) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active2 != a2))
-								return
-							active2.fields["mi_crim"] = t1
-					if("mi_crim_d")
-						if(istype(active2, /datum/record))
-							var/t1 = copytext(sanitize(input(usr, "Please summarize minor dis.:", "Secure. records", active2.fields["mi_crim_d"], null)  as message),1,MAX_MESSAGE_LEN)
-							if ((!( t1 ) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active2 != a2))
-								return
-							active2.fields["mi_crim_d"] = t1
-					if("ma_crim")
-						if(istype(active2, /datum/record))
-							var/t1 = copytext(sanitize(input(usr, "Please input major diabilities list:", "Secure. records", active2.fields["ma_crim"], null)  as text),1,MAX_MESSAGE_LEN)
-							if ((!( t1 ) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active2 != a2))
-								return
-							active2.fields["ma_crim"] = t1
-					if("ma_crim_d")
-						if(istype(active2, /datum/record))
-							var/t1 = copytext(sanitize(input(usr, "Please summarize major dis.:", "Secure. records", active2.fields["ma_crim_d"], null)  as message),1,MAX_MESSAGE_LEN)
-							if ((!( t1 ) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active2 != a2))
-								return
-							active2.fields["ma_crim_d"] = t1
-					if("notes")
-						if(istype(active2, /datum/record))
-							var/t1 = copytext(sanitize(input(usr, "Please summarize notes:", "Secure. records", active2.fields["notes"], null)  as message),1,MAX_MESSAGE_LEN)
-							if ((!( t1 ) || !( authenticated ) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active2 != a2))
-								return
-							active2.fields["notes"] = t1
-					if("criminal")
-						if(istype(active2, /datum/record))
-							temp = "<h5>Criminal Status:</h5>"
-							temp += "<ul>"
-							temp += "<li><a href='byond://?src=\ref[src];choice=Change Criminal Status;criminal2=none'>None</a></li>"
-							temp += "<li><a href='byond://?src=\ref[src];choice=Change Criminal Status;criminal2=arrest'>*Arrest*</a></li>"
-							temp += "<li><a href='byond://?src=\ref[src];choice=Change Criminal Status;criminal2=incarcerated'>Incarcerated</a></li>"
-							temp += "<li><a href='byond://?src=\ref[src];choice=Change Criminal Status;criminal2=parolled'>Parolled</a></li>"
-							temp += "<li><a href='byond://?src=\ref[src];choice=Change Criminal Status;criminal2=released'>Released</a></li>"
-							temp += "</ul>"
-					if("rank")
-						var/list/L = list( "Head of Personnel", "Captain", "AI" )
-						//This was so silly before the change. Now it actually works without beating your head against the keyboard. /N
-						if((istype(active1, /datum/record) && L.Find(rank)))
-							temp = "<h5>Rank:</h5>"
-							temp += "<ul>"
-							for(var/rank in GLOBL.all_jobs)
-								temp += "<li><a href='byond://?src=\ref[src];choice=Change Rank;rank=[rank]'>[rank]</a></li>"
-							temp += "</ul>"
-						else
-							alert(usr, "You do not have the required rank to do this!")
-					if("species")
-						if(istype(active1, /datum/record))
-							var/t1 = copytext(sanitize(input(usr, "Please enter race:", "General records", active1.fields["species"], null)  as message),1,MAX_MESSAGE_LEN)
-							if((!(t1) || !(authenticated) || usr.stat || usr.restrained() || (!in_range(src, usr) && (!issilicon(usr))) || active1 != a1))
-								return
-							active1.fields["species"] = t1
-
-//TEMPORARY MENU FUNCTIONS
-			else//To properly clear as per clear screen.
-				temp=null
-				switch(href_list["choice"])
-					if("Change Rank")
-						if(active1)
-							active1.fields["rank"] = href_list["rank"]
-							if(href_list["rank"] in GLOBL.all_jobs)
-								active1.fields["real_rank"] = href_list["real_rank"]
-
-					if("Change Criminal Status")
-						if(active2)
-							for(var/mob/living/carbon/human/H in GLOBL.player_list)
-								BITSET(H.hud_updateflag, WANTED_HUD)
-							switch(href_list["criminal2"])
-								if("none")
-									active2.fields["criminal"] = "None"
-								if("arrest")
-									active2.fields["criminal"] = "*Arrest*"
-								if("incarcerated")
-									active2.fields["criminal"] = "Incarcerated"
-								if("parolled")
-									active2.fields["criminal"] = "Parolled"
-								if("released")
-									active2.fields["criminal"] = "Released"
-
-					if("Delete Record (Security) Execute")
-						if(active2)
-							qdel(active2)
-
-					if("Delete Record (ALL) Execute")
-						if(active1)
-							for_no_type_check(var/datum/record/R, GLOBL.data_core.medical)
-								if((R.fields["name"] == active1.fields["name"] || R.fields["id"] == active1.fields["id"]))
-									qdel(R)
-								else
-							qdel(active1)
-						if(active2)
-							qdel(active2)
-					else
-						temp = "This function does not appear to be working at the moment. Our apologies."
-
-	add_fingerprint(usr)
-	updateUsrDialog()
-	return
-
-/obj/machinery/computer/secure_data/emp_act(severity)
-	if(stat & (BROKEN|NOPOWER))
-		..(severity)
-		return
-
-	for_no_type_check(var/datum/record/R, GLOBL.data_core.security)
-		if(prob(10/severity))
-			switch(rand(1,6))
-				if(1)
-					R.fields["name"] = "[pick(pick(GLOBL.first_names_male), pick(GLOBL.first_names_female))] [pick(GLOBL.last_names)]"
-				if(2)
-					R.fields["sex"]	= pick("Male", "Female")
-				if(3)
-					R.fields["age"] = rand(5, 85)
-				if(4)
-					R.fields["criminal"] = pick("None", "*Arrest*", "Incarcerated", "Parolled", "Released")
-				if(5)
-					R.fields["p_stat"] = pick("*Unconcious*", "Active", "Physically Unfit")
-				if(6)
-					R.fields["m_stat"] = pick("*Insane*", "*Unstable*", "*Watch*", "Stable")
-			continue
-
-		else if(prob(1))
-			qdel(R)
-			continue
-
-	..(severity)
-
-/obj/machinery/computer/secure_data/detective_computer
+/obj/machinery/computer/records/secure_data/detective_computer
 	icon_state = "messyfiles"

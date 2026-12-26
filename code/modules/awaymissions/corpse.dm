@@ -26,72 +26,52 @@
 
 /obj/effect/landmark/corpse/initialise()
 	. = ..()
-	createCorpse()
+	create_corpse()
 
-/obj/effect/landmark/corpse/Destroy()
-	corpseuniform = null
-	corpsesuit = null
-	corpseshoes = null
-	corpsegloves = null
-	corpseradio = null
-	corpseglasses = null
-	corpsemask = null
-	corpsehelmet = null
-	corpsebelt = null
-	corpsepocket1 = null
-	corpsepocket2 = null
-	corpseback = null
-	return ..()
+// Creates a body with all of our gear on it, then deletes us.
+/obj/effect/landmark/corpse/proc/create_corpse()
+	var/mob/living/carbon/human/M = new /mob/living/carbon/human(loc)
+	M.real_name = name
+	kill_corpse(M)
 
-/obj/effect/landmark/corpse/proc/createCorpse() //Creates a mob and checks for gear in each slot before attempting to equip it.
-	var/mob/living/carbon/human/M = new /mob/living/carbon/human(src.loc)
-	M.real_name = src.name
-	M.death(1) //Kills the new mob
-	if(src.corpseuniform)
-		M.equip_to_slot_or_del(new src.corpseuniform(M), SLOT_ID_WEAR_UNIFORM)
-	if(src.corpsesuit)
-		M.equip_to_slot_or_del(new src.corpsesuit(M), SLOT_ID_WEAR_SUIT)
-	if(src.corpseshoes)
-		M.equip_to_slot_or_del(new src.corpseshoes(M), SLOT_ID_SHOES)
-	if(src.corpsegloves)
-		M.equip_to_slot_or_del(new src.corpsegloves(M), SLOT_ID_GLOVES)
-	if(src.corpseradio)
-		M.equip_to_slot_or_del(new src.corpseradio(M), SLOT_ID_L_EAR)
-	if(src.corpseglasses)
-		M.equip_to_slot_or_del(new src.corpseglasses(M), SLOT_ID_GLASSES)
-	if(src.corpsemask)
-		M.equip_to_slot_or_del(new src.corpsemask(M), SLOT_ID_WEAR_MASK)
-	if(src.corpsehelmet)
-		M.equip_to_slot_or_del(new src.corpsehelmet(M), SLOT_ID_HEAD)
-	if(src.corpsebelt)
-		M.equip_to_slot_or_del(new src.corpsebelt(M), SLOT_ID_BELT)
-	if(src.corpsepocket1)
-		M.equip_to_slot_or_del(new src.corpsepocket1(M), SLOT_ID_R_POCKET)
-	if(src.corpsepocket2)
-		M.equip_to_slot_or_del(new src.corpsepocket2(M), SLOT_ID_L_POCKET)
-	if(src.corpseback)
-		M.equip_to_slot_or_del(new src.corpseback(M), SLOT_ID_BACK)
-	if(src.corpseid == 1)
-		var/obj/item/card/id/W = new(M)
-		W.name = "[M.real_name]'s ID Card"
-		var/datum/job/jobdatum
-		for(var/jobtype in typesof(/datum/job))
-			var/datum/job/J = new jobtype
-			if(J.title == corpseidaccess)
-				jobdatum = J
-				break
-		if(src.corpseidicon)
-			W.icon_state = corpseidicon
-		if(src.corpseidaccess)
-			if(jobdatum)
-				W.access = jobdatum.get_access()
-			else
-				W.access = list()
-		if(corpseidjob)
-			W.assignment = corpseidjob
-		W.registered_name = M.real_name
-		M.equip_to_slot_or_del(W, SLOT_ID_ID_STORE)
+	var/list/equipment = list(
+		SLOT_ID_WEAR_UNIFORM = corpseuniform,
+		SLOT_ID_WEAR_SUIT = corpsesuit,
+		SLOT_ID_SHOES = corpseshoes,
+		SLOT_ID_GLOVES = corpsegloves,
+		SLOT_ID_L_EAR = corpseradio,
+		SLOT_ID_GLASSES = corpseglasses,
+		SLOT_ID_WEAR_MASK = corpsemask,
+		SLOT_ID_HEAD = corpsehelmet,
+		SLOT_ID_BELT = corpsebelt,
+		SLOT_ID_R_POCKET = corpsepocket1,
+		SLOT_ID_L_POCKET = corpsepocket2,
+		SLOT_ID_BACK = corpseback
+	)
+	for(var/slot_id, item_type in equipment)
+		if(isnotnull(item_type))
+			M.equip_to_slot_or_del(new item_type(M), slot_id)
+	if(corpseid)
+		M.equip_to_slot_or_del(create_id(M), SLOT_ID_ID_STORE)
 	qdel(src)
+
+/obj/effect/landmark/corpse/proc/kill_corpse(mob/living/carbon/human/M)
+	M.death(1)
+
+/obj/effect/landmark/corpse/proc/create_id(mob/living/carbon/human/M)
+	RETURN_TYPE(/obj/item/card/id)
+
+	var/obj/item/card/id/W = new /obj/item/card/id(M)
+	W.name = "[M.real_name]'s ID Card"
+	W.registered_name = M.real_name
+	if(corpseidicon)
+		W.icon_state = corpseidicon
+	if(corpseidaccess)
+		var/datum/job/job = GLOBL.all_jobs[corpseidaccess]
+		W.access = job?.get_access() || list()
+	if(corpseidjob)
+		W.assignment = corpseidjob
+	return W
 
 
 // I'll work on making a list of corpses people request for maps, or that I think will be commonly used. Syndicate operatives for example.

@@ -96,17 +96,12 @@
 	else
 		src.toggle(user)
 
-/obj/structure/closet/secure/update_icon()//Putting the welded stuff in updateicon() so it's easy to overwrite for special cases (Fridges, cabinets, and whatnot)
-	cut_overlays()
-	if(!opened)
-		if(locked)
-			icon_state = icon_locked
-		else
-			icon_state = icon_closed
-		if(welded)
-			add_overlay("welded")
-	else
-		icon_state = icon_opened
+/obj/structure/closet/secure/update_icon()
+	. = ..()
+	if(broken && simple_icon)
+		icon_state = icon_broken
+	else if(locked && !opened)
+		icon_state = icon_locked
 
 /obj/structure/closet/secure/proc/togglelock(mob/user)
 	if(src.opened)

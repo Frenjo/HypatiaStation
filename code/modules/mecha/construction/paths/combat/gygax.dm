@@ -26,19 +26,6 @@
 	internal_armour = /obj/item/stack/sheet/steel
 	external_armour = /obj/item/mecha_part/part/gygax/armour
 
-/datum/component/construction/mecha/combat/gygax/get_other_steps()
-	. = ..()
-	. += list(
-		// 20
-		list(
-			"desc" = "The external armour plates are wrenched.",
-			"key" = /decl/tool/welder,
-			"message" = "welded external armour plates",
-			"back_key" = /decl/tool/wrench,
-			"back_message" = "unfastened external armour plates"
-		)
-	)
-
 /datum/component/construction/mecha/combat/gygax/spawn_result()
 	. = ..()
 	feedback_inc("mecha_gygax_created", 1)

@@ -149,6 +149,14 @@
 		return TRUE
 	return FALSE
 
+/mob/living/silicon/meteorhit(obj/O)
+	visible_message(SPAN_DANGER("[src] has been hit by [O]!"))
+	if(health > 0)
+		adjustBruteLoss(30)
+		if(O.icon_state == "flaming")
+			adjustFireLoss(40)
+		updatehealth()
+
 /mob/living/silicon/bullet_act(obj/projectile/bullet)
 	switch(bullet.damage_type)
 		if(BRUTE)

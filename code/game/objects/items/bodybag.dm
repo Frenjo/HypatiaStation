@@ -30,6 +30,7 @@
 	icon_state = "bodybag_closed"
 	icon_closed = "bodybag_closed"
 	icon_opened = "bodybag_open"
+	simple_icon = TRUE
 	var/item_path = /obj/item/bodybag
 	density = FALSE
 
@@ -83,12 +84,6 @@
 		visible_message("[usr] folds up the [src.name]")
 		new item_path(GET_TURF(src))
 		QDEL_IN(src, 0)
-
-/obj/structure/closet/bodybag/update_icon()
-	if(!opened)
-		icon_state = icon_closed
-	else
-		icon_state = icon_opened
 
 
 /obj/item/bodybag/cryo

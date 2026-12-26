@@ -19,7 +19,7 @@
 "as" = (/obj/machinery/gateway{dir = 1},/turf/open/floor/plating/metal/shuttle{icon_state = "gcircuitoff"; tag = "icon-gcircuitoff"},/area/away_mission/wwvault)
 "at" = (/obj/machinery/gateway{dir = 5},/turf/open/floor/plating/metal/shuttle{icon_state = "gcircuitoff"; tag = "icon-gcircuitoff"},/area/away_mission/wwvault)
 "au" = (/obj/machinery/gateway{dir = 8},/turf/open/floor/plating/metal/shuttle{icon_state = "gcircuitoff"; tag = "icon-gcircuitoff"},/area/away_mission/wwvault)
-"av" = (/obj/machinery/gateway/centeraway{calibrated = 0},/turf/open/floor/plating/metal/shuttle{icon_state = "gcircuitoff"; tag = "icon-gcircuitoff"},/area/away_mission/wwvault)
+"av" = (/obj/machinery/gateway/centre/away{calibrated = 0},/turf/open/floor/plating/metal/shuttle{icon_state = "gcircuitoff"; tag = "icon-gcircuitoff"},/area/away_mission/wwvault)
 "aw" = (/obj/machinery/gateway{dir = 4},/turf/open/floor/plating/metal/shuttle{icon_state = "gcircuitoff"; tag = "icon-gcircuitoff"},/area/away_mission/wwvault)
 "ax" = (/obj/machinery/gateway{dir = 10},/turf/open/floor/plating/metal/shuttle{icon_state = "gcircuitoff"; tag = "icon-gcircuitoff"},/area/away_mission/wwvault)
 "ay" = (/obj/machinery/gateway,/turf/open/floor/plating/metal/shuttle{icon_state = "gcircuitoff"; tag = "icon-gcircuitoff"},/area/away_mission/wwvault)

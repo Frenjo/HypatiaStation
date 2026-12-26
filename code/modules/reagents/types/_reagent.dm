@@ -79,6 +79,28 @@
 	C.nutrition += nutriment_factor
 	holder.remove_reagent(type, custom_metabolism) //By default it slowly disappears.
 
+// Cools the person that we're inside of, more so the longer that we've been there.
+/datum/reagent/proc/chill(mob/living/carbon/C)
+	if(!data["special"])
+		data["special"] = 1
+	switch(data["special"])
+		if(1 to 15)
+			C.bodytemperature -= 5 * TEMPERATURE_DAMAGE_COEFFICIENT
+			holder.remove_reagent(/datum/reagent/capsaicin, 5)
+			if(isslime(C))
+				C.bodytemperature -= rand(5, 20)
+		if(15 to 25)
+			C.bodytemperature -= 10 * TEMPERATURE_DAMAGE_COEFFICIENT
+			if(isslime(C))
+				C.bodytemperature -= rand(10, 20)
+		if(25 to INFINITY)
+			C.bodytemperature -= 15 * TEMPERATURE_DAMAGE_COEFFICIENT
+			if(prob(1))
+				C.emote("shiver")
+			if(isslime(C))
+				C.bodytemperature -= rand(15, 20)
+	data["special"]++
+
 /datum/reagent/proc/on_move(mob/M)
 	return
 

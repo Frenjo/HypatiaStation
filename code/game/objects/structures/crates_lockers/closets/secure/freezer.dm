@@ -1,14 +1,6 @@
-/obj/structure/closet/secure/freezer/update_icon()
-	if(broken)
-		icon_state = icon_broken
-	else
-		if(!opened)
-			if(locked)
-				icon_state = icon_locked
-			else
-				icon_state = icon_closed
-		else
-			icon_state = icon_opened
+// These are fridges and cupboards.
+/obj/structure/closet/secure/freezer
+	simple_icon = TRUE
 
 /*
  * Kitchen

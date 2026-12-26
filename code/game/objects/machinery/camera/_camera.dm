@@ -99,7 +99,7 @@
 	view_range = num
 	global.CTcameranet.update_visibility(src, 0)
 
-/obj/machinery/camera/proc/shock(mob/living/user)
+/obj/machinery/camera/shock(mob/living/user)
 	if(!istype(user))
 		return
 	user.electrocute_act(10, src)

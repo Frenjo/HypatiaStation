@@ -136,18 +136,12 @@
 	deflect_chance = 40
 	damage_resistance = alist(brute = 35, fire = 25, bullet = 35, laser = 40, energy = 32.5, bomb = 25)
 
+	cell_type = /obj/item/cell/hyper
 	max_equip = 5
 
 	wreckage = /obj/structure/mecha_wreckage/phazon/dark
 
 	phasing_energy_drain = 100
-
-/obj/mecha/combat/phazon/dark/add_cell(obj/item/cell/C = null)
-	if(isnotnull(C))
-		C.forceMove(src)
-		cell = C
-		return
-	cell = new /obj/item/cell/hyper(src)
 
 // Equipped variant
 /obj/mecha/combat/phazon/dark/equipped

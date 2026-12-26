@@ -66,6 +66,19 @@
 
 	return TRUE
 
+// Follows a command that was sent by radio, for the digital ones.
+/obj/machinery/atmospherics/trinary/tvalve/proc/follow_command(command)
+	switch(command)
+		if("valve_open")
+			go_to_side()
+		if("valve_close")
+			go_straight()
+		if("valve_toggle")
+			if(state)
+				go_straight()
+			else
+				go_to_side()
+
 /obj/machinery/atmospherics/trinary/tvalve/attack_ai(mob/user)
 	return
 
@@ -125,23 +138,8 @@
 	..()
 
 /obj/machinery/atmospherics/trinary/tvalve/digital/receive_signal(datum/signal/signal)
-	if(!..())
-		return
-
-	switch(signal.data["command"])
-		if("valve_open")
-			if(!state)
-				go_to_side()
-
-		if("valve_close")
-			if(state)
-				go_straight()
-
-		if("valve_toggle")
-			if(state)
-				go_straight()
-			else
-				go_to_side()
+	if(..())
+		follow_command(signal.data["command"])
 
 /obj/machinery/atmospherics/trinary/tvalve/digital/can_unwrench(mob/user)
 	to_chat(user, SPAN_WARNING("You cannot unwrench this [src], it's too complicated."))
@@ -218,20 +216,5 @@
 	..()
 
 /obj/machinery/atmospherics/trinary/tvalve/mirrored/digital/receive_signal(datum/signal/signal)
-	if(!..())
-		return
-
-	switch(signal.data["command"])
-		if("valve_open")
-			if(!state)
-				go_to_side()
-
-		if("valve_close")
-			if(state)
-				go_straight()
-
-		if("valve_toggle")
-			if(state)
-				go_straight()
-			else
-				go_to_side()
+	if(..())
+		follow_command(signal.data["command"])

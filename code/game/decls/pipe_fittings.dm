@@ -234,7 +234,7 @@
 /decl/pipe_fitting/passive_gate
 	name = "passive gate"
 	icon_state = "passivegate"
-	constructed_path = /obj/machinery/atmospherics/binary/passive_gate
+	constructed_path = /obj/machinery/atmospherics/binary/pump/passive_gate
 
 	dispenser_order = 13
 	dispenser_name = "Passive Gate"
@@ -243,7 +243,7 @@
 /decl/pipe_fitting/volume_pump
 	name = "volume pump"
 	icon_state = "volumepump"
-	constructed_path = /obj/machinery/atmospherics/binary/volume_pump
+	constructed_path = /obj/machinery/atmospherics/binary/pump/volume
 
 	dispenser_order = 14
 	dispenser_name = "Volume Pump"

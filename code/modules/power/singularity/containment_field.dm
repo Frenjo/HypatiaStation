@@ -52,7 +52,7 @@
 		return TRUE
 	return FALSE
 
-/obj/machinery/containment_field/proc/shock(mob/living/user)
+/obj/machinery/containment_field/shock(mob/living/user)
 	if(hasShocked)
 		return FALSE
 	if(!FG1 || !FG2)

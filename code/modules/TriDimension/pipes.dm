@@ -98,12 +98,6 @@
 	make_smoke(1, FALSE, loc, 0)
 	qdel(src)
 
-/obj/machinery/atmospherics/pipe/zpipe/proc/normalize_dir()
-	if(dir == 3)
-		dir = 1
-	else if(dir == 12)
-		dir = 4
-
 /////////////////////////
 // the elusive up pipe //
 /////////////////////////
@@ -115,7 +109,7 @@
 	desc = "A pipe segment to connect upwards."
 
 /obj/machinery/atmospherics/pipe/zpipe/up/atmos_initialise()
-	normalize_dir()
+	normalise_dir()
 	var/node1_dir
 
 	for(var/direction in GLOBL.cardinal)
@@ -152,7 +146,7 @@
 	desc = "A pipe segment to connect downwards."
 
 /obj/machinery/atmospherics/pipe/zpipe/down/atmos_initialise()
-	normalize_dir()
+	normalise_dir()
 	var/node1_dir
 
 	for(var/direction in GLOBL.cardinal)

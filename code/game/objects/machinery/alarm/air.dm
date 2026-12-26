@@ -435,7 +435,7 @@
 					E:air_locked = null
 					E.update_icon()*/
 
-/obj/machinery/air_alarm/proc/shock(mob/user, prb)
+/obj/machinery/air_alarm/shock(mob/user, prb)
 	if((stat & NOPOWER))		// unpowered, no shock
 		return FALSE
 	if(!prob(prb))

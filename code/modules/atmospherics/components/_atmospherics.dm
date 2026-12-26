@@ -39,6 +39,13 @@ Pipelines + Other Objects -> Pipe network
 /obj/machinery/atmospherics/proc/atmos_initialise()
 	return
 
+// Straight pipes and valves look the same from both ends, so they only use one direction for each.
+/obj/machinery/atmospherics/proc/normalise_dir()
+	if(dir == (NORTH | SOUTH))
+		dir = NORTH
+	else if(dir == (EAST | WEST))
+		dir = EAST
+
 // Returns a list of everything that this is connected to, which can contain nulls.
 /obj/machinery/atmospherics/proc/get_nodes()
 	RETURN_TYPE(/list/obj/machinery/atmospherics)

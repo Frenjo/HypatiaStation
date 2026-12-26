@@ -766,7 +766,7 @@
 /turf/open/floor/plating/asteroid,
 /area/external/mining_outpost/gutlunch_farm)
 "dy" = (
-/obj/machinery/atmospherics/unary/heat_reservoir/heater{
+/obj/machinery/atmospherics/unary/thermomachine/heater{
 	dir = 1
 	},
 /turf/open/floor/plating/metal,
@@ -3483,7 +3483,7 @@
 /turf/open/floor/plating/metal,
 /area/external/research_outpost/maintenance)
 "qc" = (
-/obj/machinery/atmospherics/unary/cold_sink/freezer{
+/obj/machinery/atmospherics/unary/thermomachine/freezer{
 	dir = 4
 	},
 /turf/open/floor/plating/metal,
@@ -5441,7 +5441,7 @@
 /turf/open/floor/tiled/white,
 /area/external/mining_outpost/infirmary)
 "yZ" = (
-/obj/machinery/atmospherics/unary/heat_reservoir/heater{
+/obj/machinery/atmospherics/unary/thermomachine/heater{
 	dir = 4
 	},
 /obj/structure/sign/nosmoking_1{
@@ -8118,7 +8118,7 @@
 /turf/open/floor/plating/asteroid/airless,
 /area/external/asteroid/mine/explored)
 "Lw" = (
-/obj/machinery/atmospherics/unary/cold_sink/freezer{
+/obj/machinery/atmospherics/unary/thermomachine/freezer{
 	dir = 1
 	},
 /turf/open/floor/plating/metal,

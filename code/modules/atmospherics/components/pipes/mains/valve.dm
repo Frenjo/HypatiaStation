@@ -28,7 +28,7 @@
 		icon_state = "[hide?"h":""]mvalve[open]"
 
 /obj/machinery/atmospherics/mains_pipe/valve/atmos_initialise()
-	normalize_dir()
+	normalise_dir()
 
 	var/node1_dir
 	var/node2_dir
@@ -52,12 +52,6 @@
 		..() // initialize internal pipes
 
 	update_icon()
-
-/obj/machinery/atmospherics/mains_pipe/valve/proc/normalize_dir()
-	if(dir == 3)
-		dir = 1
-	else if(dir == 12)
-		dir = 4
 
 /obj/machinery/atmospherics/mains_pipe/valve/proc/open()
 	if(open)

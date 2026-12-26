@@ -128,7 +128,7 @@
 	desc = "It connects to a pipe next to it."
 	matter_amounts = /datum/design/circuit/gas_cooler::materials
 	origin_tech = /datum/design/circuit/gas_cooler::req_tech
-	build_path = /obj/machinery/atmospherics/unary/cold_sink/freezer
+	build_path = /obj/machinery/atmospherics/unary/thermomachine/freezer
 	board_type = "machine"
 	frame_desc = "Requires 2 matter bins, 2 micro-lasers, 1 console screen and 1 piece of cable."
 	req_components = list(
@@ -143,7 +143,7 @@
 	desc = "It connects to a pipe next to it."
 	matter_amounts = /datum/design/circuit/gas_heater::materials
 	origin_tech = /datum/design/circuit/gas_heater::req_tech
-	build_path = /obj/machinery/atmospherics/unary/heat_reservoir/heater
+	build_path = /obj/machinery/atmospherics/unary/thermomachine/heater
 	board_type = "machine"
 	frame_desc = "Requires 2 matter bins, 2 micro-lasers, 1 console screen and 1 piece of cable."
 	req_components = list(

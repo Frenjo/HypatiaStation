@@ -310,7 +310,7 @@
 	src.visible_message("\red <b>[src] launches [throw_item.name] at [target.name]!</b>")
 	return TRUE
 
-/obj/machinery/smartfridge/secure/proc/shock(mob/user, prb)
+/obj/machinery/smartfridge/secure/shock(mob/user, prb)
 	if(!src.ispowered)		// unpowered, no shock
 		return FALSE
 	if(!prob(prb))

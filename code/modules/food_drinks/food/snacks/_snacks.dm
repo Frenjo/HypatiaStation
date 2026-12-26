@@ -303,19 +303,24 @@
 	icon_state = "donut1"
 	filling_color = "#D9C386"
 
+	var/frosted_name = null // The name and icon state that this has if it's been frosted, which has extra sprinkles.
+	var/frosted_icon_state = null
+
+/obj/item/reagent_holder/food/snacks/donut/New()
+	. = ..()
+	if(isnotnull(frosted_name) && prob(30))
+		name = frosted_name
+		icon_state = frosted_icon_state
+		starting_reagents[/datum/reagent/sprinkles] += 2
+
 /obj/item/reagent_holder/food/snacks/donut/normal
 	name = "donut"
 	desc = "Goes great with Robust Coffee."
 	icon_state = "donut1"
 	starting_reagents = alist(/datum/reagent/nutriment = 3, /datum/reagent/sprinkles = 1)
 	bitesize = 3
-
-/obj/item/reagent_holder/food/snacks/donut/normal/New()
-	. = ..()
-	if(prob(30))
-		name = "frosted donut"
-		icon_state = "donut2"
-		starting_reagents[/datum/reagent/sprinkles] += 2
+	frosted_name = "frosted donut"
+	frosted_icon_state = "donut2"
 
 /obj/item/reagent_holder/food/snacks/donut/chaos
 	name = "chaos donut"
@@ -324,13 +329,8 @@
 	starting_reagents = alist(/datum/reagent/nutriment = 2, /datum/reagent/sprinkles = 1)
 	filling_color = "#ED11E6"
 	bitesize = 10
-
-/obj/item/reagent_holder/food/snacks/donut/chaos/New()
-	. = ..()
-	if(prob(30))
-		name = "frosted chaos donut"
-		icon_state = "donut2"
-		starting_reagents[/datum/reagent/sprinkles] += 2
+	frosted_name = "frosted chaos donut"
+	frosted_icon_state = "donut2"
 
 /obj/item/reagent_holder/food/snacks/donut/chaos/initialise()
 	. = ..()
@@ -364,13 +364,8 @@
 	starting_reagents = alist(/datum/reagent/drink/berryjuice = 5, /datum/reagent/nutriment = 3, /datum/reagent/sprinkles = 1)
 	filling_color = "#ED1169"
 	bitesize = 5
-
-/obj/item/reagent_holder/food/snacks/donut/jelly/New()
-	. = ..()
-	if(prob(30))
-		name = "frosted jelly donut"
-		icon_state = "jdonut2"
-		starting_reagents[/datum/reagent/sprinkles] += 2
+	frosted_name = "frosted jelly donut"
+	frosted_icon_state = "jdonut2"
 
 /obj/item/reagent_holder/food/snacks/donut/slimejelly
 	name = "jelly donut"
@@ -379,13 +374,8 @@
 	starting_reagents = alist(/datum/reagent/nutriment = 3, /datum/reagent/toxin/slimejelly = 5, /datum/reagent/sprinkles = 1)
 	filling_color = "#ED1169"
 	bitesize = 5
-
-/obj/item/reagent_holder/food/snacks/donut/slimejelly/New()
-	. = ..()
-	if(prob(30))
-		name = "frosted jelly donut"
-		icon_state = "jdonut2"
-		starting_reagents[/datum/reagent/sprinkles] += 2
+	frosted_name = "frosted jelly donut"
+	frosted_icon_state = "jdonut2"
 
 /obj/item/reagent_holder/food/snacks/donut/cherryjelly
 	name = "jelly donut"
@@ -394,13 +384,8 @@
 	starting_reagents = alist(/datum/reagent/cherryjelly = 5, /datum/reagent/nutriment = 3, /datum/reagent/sprinkles = 1)
 	filling_color = "#ED1169"
 	bitesize = 5
-
-/obj/item/reagent_holder/food/snacks/donut/cherryjelly/New()
-	. = ..()
-	if(prob(30))
-		name = "frosted jelly donut"
-		icon_state = "jdonut2"
-		starting_reagents[/datum/reagent/sprinkles] += 2
+	frosted_name = "frosted jelly donut"
+	frosted_icon_state = "jdonut2"
 
 /obj/item/reagent_holder/food/snacks/egg
 	name = "egg"

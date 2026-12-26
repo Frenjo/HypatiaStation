@@ -66,6 +66,7 @@
 	var/mecha_type = null // This exosuit's type bitflag.
 	var/list/excluded_equipment = list() // A list of equipment typepaths this exosuit CANNOT equip, even if their type bitflags match.
 	var/obj/item/cell/cell
+	var/cell_type = /obj/item/cell/high // The type of cell that the exosuit is made with.
 	var/list/obj/item/mecha_equipment/equipment = list()
 	var/obj/item/mecha_equipment/selected
 	var/obj/item/mecha_equipment/viewed_equipment // The equipment that the pilot's window is showing the details of.

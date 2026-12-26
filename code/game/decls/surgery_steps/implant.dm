@@ -29,6 +29,14 @@
 			return "abdominal"
 	return ""
 
+/decl/surgery_step/cavity/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
+	user.visible_message(
+		SPAN_WARNING("[user]'s hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!"),
+		SPAN_WARNING("Your hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!")
+	)
+	affected.createwound(CUT, 20)
+
 
 /decl/surgery_step/cavity/make_space
 	allowed_tools = list(
@@ -60,14 +68,6 @@
 		SPAN_INFO_B("[user] makes some space inside [target]'s [get_cavity(affected)] cavity with \the [tool]."),
 		SPAN_INFO_B("You make some space inside [target]'s [get_cavity(affected)] cavity with \the [tool].")
 	)
-
-/decl/surgery_step/cavity/make_space/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
-	user.visible_message(
-		SPAN_WARNING("[user]'s hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!"),
-		SPAN_WARNING("Your hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!")
-	)
-	affected.createwound(CUT, 20)
 
 
 /decl/surgery_step/cavity/close_space
@@ -102,14 +102,6 @@
 		SPAN_INFO_B("[user] mends [target]'s [get_cavity(affected)] cavity walls with \the [tool]."),
 		SPAN_INFO_B("You mend [target]'s [get_cavity(affected)] cavity walls with \the [tool].")
 	)
-
-/decl/surgery_step/cavity/close_space/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
-	user.visible_message(
-		SPAN_WARNING("[user]'s hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!"),
-		SPAN_WARNING("Your hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!")
-	)
-	affected.createwound(CUT, 20)
 
 
 /decl/surgery_step/cavity/place_item
@@ -149,14 +141,6 @@
 	affected.hidden = tool
 	tool.forceMove(target)
 	affected.cavity = 0
-
-/decl/surgery_step/cavity/place_item/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
-	user.visible_message(
-		SPAN_WARNING("[user]'s hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!"),
-		SPAN_WARNING("Your hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!")
-	)
-	affected.createwound(CUT, 20)
 
 //////////////////////////////////////////////////////////////////
 //					IMPLANT/ITEM REMOVAL SURGERY						//
@@ -242,12 +226,8 @@
 		)
 
 /decl/surgery_step/cavity/implant_removal/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	. = ..()
 	var/obj/item/organ/external/chest/affected = target.get_organ(target_zone)
-	user.visible_message(
-		SPAN_WARNING("[user]'s hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!"),
-		SPAN_WARNING("Your hand slips, scraping tissue inside [target]'s [affected.display_name] with \the [tool]!")
-	)
-	affected.createwound(CUT, 20)
 	if(length(affected.implants))
 		var/fail_prob = 10
 		fail_prob += 100 - tool_quality(tool)

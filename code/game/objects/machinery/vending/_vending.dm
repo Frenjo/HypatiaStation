@@ -507,18 +507,6 @@
 	visible_message(SPAN_DANGER("\The [src] launches [throw_item.name] at [target.name]!"))
 	return TRUE
 
-/obj/machinery/vending/proc/shock(mob/user, prb)
-	if(stat & (BROKEN | NOPOWER))	// unpowered, no shock
-		return FALSE
-	if(!prob(prb))
-		return FALSE
-
-	make_sparks(5, TRUE, src)
-	if(electrocute_mob(user, GET_AREA(src), src, 0.7))
-		return TRUE
-	else
-		return FALSE
-
 /*
 /obj/machinery/vending/[vendors name here]   // --vending machine template   :)
 	name = ""

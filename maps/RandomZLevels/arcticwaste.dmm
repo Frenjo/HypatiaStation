@@ -28,7 +28,7 @@
 "B" = (/obj/machinery/vending/assist,/turf/open/floor/plating/metal{tag = "icon-warnplate (WEST)"; icon_state = "warnplate"; dir = 8},/area/away_mission)
 "C" = (/obj/machinery/vending/cigarette,/turf/open/floor/plating/metal{tag = "icon-warnplate (EAST)"; icon_state = "warnplate"; dir = 4},/area/away_mission)
 "D" = (/obj/machinery/gateway{dir = 8},/turf/open/floor/plating/metal,/area/away_mission)
-"E" = (/obj/machinery/gateway/centeraway{calibrated = 0},/turf/open/floor/plating/metal,/area/away_mission)
+"E" = (/obj/machinery/gateway/centre/away{calibrated = 0},/turf/open/floor/plating/metal,/area/away_mission)
 "F" = (/obj/machinery/gateway{dir = 4},/turf/open/floor/plating/metal,/area/away_mission)
 "G" = (/obj/machinery/vending/engivend,/turf/open/floor/plating/metal{tag = "icon-warnplate (WEST)"; icon_state = "warnplate"; dir = 8},/area/away_mission)
 "H" = (/turf/open/floor/plating/metal{tag = "icon-warnplate (SOUTHWEST)"; icon_state = "warnplate"; dir = 10},/area/away_mission)

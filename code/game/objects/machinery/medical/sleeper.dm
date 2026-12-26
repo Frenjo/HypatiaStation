@@ -42,16 +42,7 @@
 	return
 
 /obj/machinery/sleep_console/ex_act(severity)
-	switch(severity)
-		if(EX_ACT_DEVASTATING)
-			qdel(src)
-			return
-		if(EX_ACT_HEAVY)
-			if(prob(50))
-				qdel(src)
-				return
-		else
-	return
+	destroy_by_explosion(severity)
 
 /obj/machinery/sleep_console/attack_ai(mob/user)
 	return src.attack_hand(user)

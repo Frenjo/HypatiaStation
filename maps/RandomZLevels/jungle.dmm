@@ -156,7 +156,7 @@
 "cZ" = (/obj/structure/rack,/obj/item/pill_bottle/antitox,/turf/open/floor,/area/jungle)
 "da" = (/obj/structure/rack,/turf/open/floor,/area/jungle)
 "db" = (/obj/machinery/gateway{dir = 8; tag = "icon-off (WEST)"},/turf/open/floor,/area/jungle)
-"dc" = (/obj/machinery/gateway/centeraway,/turf/open/floor,/area/jungle)
+"dc" = (/obj/machinery/gateway/centre/away,/turf/open/floor,/area/jungle)
 "dd" = (/obj/machinery/gateway{dir = 4; tag = "icon-off (EAST)"},/turf/open/floor,/area/jungle)
 "de" = (/obj/structure/reagent_dispenser,/turf/open/jungle/clear,/area/jungle)
 "df" = (/obj/structure/rack,/obj/item/pen,/turf/open/floor,/area/jungle)

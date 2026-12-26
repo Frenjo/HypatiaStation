@@ -31,6 +31,13 @@
 	if(prob(60))
 		src.pixel_y = rand(0, 4)
 
+// Returns TRUE if the user is aiming at somewhere that this could stab them in the eyes.
+/obj/item/kitchen/utensil/proc/can_eyestab(mob/M, mob/user)
+	if(!iscarbon(M))
+		return FALSE
+	var/target_zone = user.get_target_zone()
+	return target_zone == "eyes" || target_zone == "head"
+
 /*
  * Spoons
  */
@@ -56,10 +63,7 @@
 	sharp = 1
 
 /obj/item/kitchen/utensil/fork/attack(mob/living/carbon/M, mob/living/carbon/user)
-	if(!istype(M))
-		return ..()
-
-	if(user.get_target_zone() != "eyes" && user.get_target_zone() != "head")
+	if(!can_eyestab(M, user))
 		return ..()
 
 	if (src.icon_state == "forkloaded") //This is a poor way of handling it, but a proper rewrite of the fork to allow for a more varied foodening can happen when I'm in the mood. --NEO
@@ -73,10 +77,8 @@
 				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
 		src.icon_state = "fork"
 		return
-	else
-		if(user.fumbles())
-			M = user
-		return eyestab(M,user)
+
+	return eyestab(user.fumbles() ? user : M, user)
 
 /obj/item/kitchen/utensil/pfork
 	name = "plastic fork"
@@ -84,27 +86,9 @@
 	icon_state = "pfork"
 
 /obj/item/kitchen/utensil/pfork/attack(mob/living/carbon/M, mob/living/carbon/user)
-	if(!istype(M))
+	if(!can_eyestab(M, user))
 		return ..()
-
-	if(user.get_target_zone() != "eyes" && user.get_target_zone() != "head")
-		return ..()
-
-	if (src.icon_state == "forkloaded") //This is a poor way of handling it, but a proper rewrite of the fork to allow for a more varied foodening can happen when I'm in the mood. --NEO
-		if(M == user)
-			for(var/mob/O in viewers(M, null))
-				O.show_message("\blue [user] eats a delicious forkful of omelette!", 1)
-				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
-		else
-			for(var/mob/O in viewers(M, null))
-				O.show_message("\blue [user] feeds [M] a delicious forkful of omelette!", 1)
-				M.reagents.add_reagent(/datum/reagent/nutriment, 1)
-		src.icon_state = "fork"
-		return
-	else
-		if(user.fumbles())
-			M = user
-		return eyestab(M,user)
+	return eyestab(user.fumbles() ? user : M, user)
 
 /*
  * Knives

@@ -17,6 +17,7 @@
 	operation_req_access = list(ACCESS_CENT_SPECOPS)
 	add_req_access = FALSE
 
+	cell_type = /obj/item/cell/hyper
 	max_equip = 5
 	mecha_type = MECHA_TYPE_MARAUDER
 
@@ -95,13 +96,6 @@
 		return
 	var/obj/mecha/combat/marauder/mech = target
 	mech.smoke()
-
-/obj/mecha/combat/marauder/add_cell(obj/item/cell/C = null)
-	if(isnotnull(C))
-		C.forceMove(src)
-		cell = C
-		return
-	cell = new /obj/item/cell/hyper(src)
 
 // Equipped variant
 /obj/mecha/combat/marauder/equipped

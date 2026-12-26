@@ -100,10 +100,8 @@
 	mag_type = /obj/item/ammo_magazine/c45r/empty
 
 /obj/item/gun/projectile/detective/semiauto/afterattack(atom/target, mob/living/user, flag)
-	..()
-	if(!length(loaded) && empty_mag)
-		empty_mag.forceMove(GET_TURF(src))
-		empty_mag = null
+	. = ..()
+	if(drop_empty_mag())
 		to_chat(user, SPAN_NOTICE("The magazine falls out and clatters on the floor!"))
 
 /obj/item/gun/projectile/mateba
