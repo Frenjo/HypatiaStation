@@ -1,3 +1,14 @@
+/proc/ext_python(script, args, scriptsprefix = 1)
+	if(scriptsprefix)
+		script = "scripts/" + script
+
+	if(world.system_type == MS_WINDOWS)
+		script = replacetext(script, "/", "\\")
+
+	var/command = CONFIG_GET(/decl/configuration_entry/python_path) + " " + script + " " + args
+
+	return shell(command)
+
 /proc/send2irc(channel, msg)
 	var/irc_bot_host = CONFIG_GET(/decl/configuration_entry/irc_bot_host)
 	if(CONFIG_GET(/decl/configuration_entry/use_irc_bot) && isnotnull(irc_bot_host))

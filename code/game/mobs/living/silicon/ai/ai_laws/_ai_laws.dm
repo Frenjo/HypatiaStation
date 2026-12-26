@@ -1,5 +1,3 @@
-#define BASE_LAW_TYPE /datum/ai_laws/corporate
-
 /datum/ai_laws
 	var/name = "Unknown Laws"
 	var/randomly_selectable = FALSE

@@ -107,6 +107,9 @@
 #define AI_POWER_RESTORATION_SEARCH 2
 #define AI_POWER_RESTORATION_FOUND 3
 
+// The type of laws that silicons start with by default.
+#define BASE_LAW_TYPE /datum/ai_laws/corporate
+
 // Robot component installation statuses.
 #define ROBOT_COMPONENT_BROKEN -1
 #define ROBOT_COMPONENT_UNINSTALLED 0

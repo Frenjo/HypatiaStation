@@ -1,7 +1,7 @@
 /*
  * Rapid Construction Device
  *
- * What it can build, along with the costs and timings, is in code/game/decls/rcd.dm.
+ * What it can build, along with the costs and timings, is in code/modules/rcd/rcd_modes.dm.
  */
 /obj/item/rcd
 	name = "rapid-construction-device (RCD)"

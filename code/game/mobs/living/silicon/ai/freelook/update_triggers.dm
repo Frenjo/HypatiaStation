@@ -1,5 +1,5 @@
 //UPDATE TRIGGERS, when the chunk (and the surrounding chunks) should update.
-// Cameras are in code/game/objects/machinery/camera/visibility.dm.
+// Cameras are in code/modules/cameras/camera/visibility.dm.
 // Doors are in code/game/objects/machinery/doors/visibility.dm.
 
 // TURFS
