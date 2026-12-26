@@ -1,3 +1,19 @@
+/obj/item/poster
+	name = "rolled-up poster"
+	desc = "The poster comes with its own automatic adhesive mechanism, for easy pinning to any vertical surface."
+	icon = 'icons/obj/posters/poster.dmi'
+	icon_state = "rolled_poster"
+
+	var/serial_number = 0
+
+/obj/item/poster/New(turf/loc, given_serial = 0)
+	if(given_serial == 0)
+		serial_number = rand(1, length(GET_DECL_SUBTYPE_INSTANCES(/decl/poster_design)))
+	else
+		serial_number = given_serial
+	name += " - No. [serial_number]"
+	. = ..(loc)
+
 //############################## THE ACTUAL DECALS ###########################
 /obj/structure/sign/poster
 	name = "poster"

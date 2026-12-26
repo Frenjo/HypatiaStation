@@ -148,7 +148,7 @@
 /*
  * Preset Uplinks
  *
- * The uplink implant is in code\game\objects\items\implants\uplink.dm.
+ * The uplink implant is in code\modules\implants\uplink.dm.
  */
 /obj/item/radio/uplink/New(atom/new_loc, telecrystals)
 	. = ..()

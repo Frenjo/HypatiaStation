@@ -49,3 +49,55 @@
 #define COUGHING	BITFLAG(2)
 #define TOURETTES	BITFLAG(3)
 #define NERVOUS		BITFLAG(4)
+
+// What each index means:
+#define DNA_OFF_LOWERBOUND 1
+#define DNA_OFF_UPPERBOUND 2
+#define DNA_ON_LOWERBOUND  3
+#define DNA_ON_UPPERBOUND  4
+
+// Define block bounds (off-low,off-high,on-low,on-high)
+// Used in setupgame.dm
+#define DNA_DEFAULT_BOUNDS	list(1, 2049, 2050, 4095)
+#define DNA_HARDER_BOUNDS	list(1, 3049, 3050, 4095)
+#define DNA_HARD_BOUNDS		list(1, 3490, 3500, 4095)
+
+// UI Indices (can change to mutblock style, if desired)
+#define DNA_UI_HAIR_R		1
+#define DNA_UI_HAIR_G		2
+#define DNA_UI_HAIR_B		3
+#define DNA_UI_BEARD_R		4
+#define DNA_UI_BEARD_G		5
+#define DNA_UI_BEARD_B		6
+#define DNA_UI_SKIN_TONE	7
+#define DNA_UI_SKIN_R		8
+#define DNA_UI_SKIN_G		9
+#define DNA_UI_SKIN_B		10
+#define DNA_UI_EYES_R		11
+#define DNA_UI_EYES_G		12
+#define DNA_UI_EYES_B		13
+#define DNA_UI_GENDER		14
+#define DNA_UI_BEARD_STYLE	15
+#define DNA_UI_HAIR_STYLE	16
+#define DNA_UI_LENGTH		16 // Update this when you add something, or you WILL break shit.
+
+#define DNA_SE_LENGTH 27
+// For later:
+//#define DNA_SE_LENGTH 50 // Was STRUCDNASIZE, size 27. 15 new blocks added = 42, plus room to grow.
+
+/////////////////
+// GENE DEFINES
+/////////////////
+// Skip checking if it's already active.
+// Used for genes that check for value rather than a binary on/off.
+#define GENE_ALWAYS_ACTIVATE 1
+
+// Flags for domutcheck().
+#define MUTCHK_FORCED	1
+
+#define DNA_BLOCK_SIZE 3
+
+// Buffer datatype flags.
+#define DNA2_BUF_UI 1
+#define DNA2_BUF_UE 2
+#define DNA2_BUF_SE 4
