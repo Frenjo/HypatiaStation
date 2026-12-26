@@ -7,6 +7,9 @@
 	anchored = TRUE
 	atom_flags = ATOM_FLAG_OPEN_CONTAINER | ATOM_FLAG_NO_REACT
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/microwave
+
 	power_usage = alist(
 		USE_POWER_IDLE = 5,
 		USE_POWER_ACTIVE = 100
@@ -47,6 +50,12 @@
 		// impure carbon. ~Z
 		// Monkeys are left out, as they could be somebody who's been turned into one.
 		acceptable_items |= list(/obj/item/holder/diona, /obj/item/holder/drone)
+
+/obj/machinery/microwave/can_dismantle(mob/user)
+	if(operating)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
+	return ..()
 
 /*******************
 *   Item Adding

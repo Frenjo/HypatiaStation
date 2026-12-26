@@ -85,7 +85,7 @@
 		return
 	unlocked_nodes.Remove(node.type)
 	known_designs.Remove(node.designs)
-	var/decl/tech_category/category = GET_DECL_INSTANCE(node.category)
+	var/decl/hierarchy/tech_category/category = GET_DECL_INSTANCE(node.category)
 	for_no_type_check(var/decl/tech_node/child, category.nodes)
 		if(node.type in child.parents)
 			lock_node(child)

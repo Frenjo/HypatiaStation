@@ -395,7 +395,7 @@
  * The map of an entire category.
  */
 /datum/tech_map
-	var/decl/tech_category/category
+	var/decl/hierarchy/tech_category/category
 	var/list/datum/tech_map_group/groups = list()
 	var/list/decl/tech_node/single_nodes = list()
 
@@ -403,7 +403,7 @@
 	var/alist/node_y = alist()
 	var/list/datum/tech_node_line/lines = list() // Every line that's been placed, also in columns and rows until finish() is called.
 
-/datum/tech_map/New(decl/tech_category/new_category)
+/datum/tech_map/New(decl/hierarchy/tech_category/new_category)
 	. = ..()
 	category = new_category
 

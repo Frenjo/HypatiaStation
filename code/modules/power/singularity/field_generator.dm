@@ -22,6 +22,9 @@ field_generator power level display
 	anchored = FALSE
 	density = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/field_generator
+
 	power_state = USE_POWER_OFF
 
 	var/const/num_power_levels = 6	// Total number of power level icon has
@@ -43,6 +46,12 @@ field_generator power level display
 
 /obj/machinery/field_generator/Destroy()
 	cleanup()
+	return ..()
+
+/obj/machinery/field_generator/can_dismantle(mob/user)
+	if(state != 0)
+		to_chat(user, SPAN_WARNING("\The [src] needs to be unfastened from the floor first."))
+		return FALSE
 	return ..()
 
 /obj/machinery/field_generator/update_icon()

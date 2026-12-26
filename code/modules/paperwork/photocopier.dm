@@ -5,6 +5,9 @@
 	anchored = TRUE
 	density = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/photocopier
+
 	power_usage = alist(
 		USE_POWER_IDLE = 30,
 		USE_POWER_ACTIVE = 200

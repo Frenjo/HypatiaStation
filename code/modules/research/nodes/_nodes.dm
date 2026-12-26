@@ -1,10 +1,12 @@
 /*
  * Tech Categories
  *
- * Each of these is a tab on the research map, shown in the order that they're defined here.
+ * The tabs on the R&D console, shown in the order that they're defined here.
+ * Each direct child is a department, which is one of the main tabs. It's also the first of its own sub-tabs, followed by all of its children.
  */
-/decl/tech_category
-	var/name
+/decl/hierarchy/tech_category
+	name = "Tech Categories"
+	sort_children = FALSE
 
 	// Everything below is filled in by initialise_tech_nodes().
 	var/list/decl/tech_node/nodes = list()		// Every node in this category.
@@ -12,38 +14,66 @@
 	var/map_width = 0							// The size of the map in pixels.
 	var/map_height = 0
 
-/decl/tech_category/fabrication
-	name = "Fabrication"
+// Returns the department that this is shown under, which is itself if it's one of them.
+/decl/hierarchy/tech_category/proc/get_department()
+	RETURN_TYPE(/decl/hierarchy/tech_category)
 
-/decl/tech_category/power
-	name = "Power"
+	return isnull(parent?.parent) ? src : parent
 
-/decl/tech_category/engineering
-	name = "Engineering"
+/decl/hierarchy/tech_category/command
+	name = "Command"
 
-/decl/tech_category/exosuits
-	name = "Exosuits"
+/decl/hierarchy/tech_category/security
+	name = "Security"
 
-/decl/tech_category/exosuit_gear
-	name = "Exosuit Gear"
-
-/decl/tech_category/robotics
-	name = "Robotics"
-
-/decl/tech_category/medical
-	name = "Medical"
-
-/decl/tech_category/weapons
+/decl/hierarchy/tech_category/security/weapons
 	name = "Weapons"
 
-/decl/tech_category/computers
-	name = "Computers"
+/decl/hierarchy/tech_category/engineering
+	name = "Engineering"
 
-/decl/tech_category/bluespace
+/decl/hierarchy/tech_category/engineering/power
+	name = "Power"
+
+/decl/hierarchy/tech_category/medical
+	name = "Medical"
+
+/decl/hierarchy/tech_category/medical/surgery
+	name = "Surgery"
+
+/decl/hierarchy/tech_category/medical/chemistry
+	name = "Chemistry"
+
+/decl/hierarchy/tech_category/science
+	name = "Science"
+
+/decl/hierarchy/tech_category/science/robotics
+	name = "Robotics"
+
+/decl/hierarchy/tech_category/science/ai
+	name = "AI"
+
+/decl/hierarchy/tech_category/science/exosuits
+	name = "Exosuits"
+
+/decl/hierarchy/tech_category/science/exosuit_gear
+	name = "Exosuit Gear"
+
+/decl/hierarchy/tech_category/supply
+	name = "Supply"
+
+/decl/hierarchy/tech_category/service
+	name = "Service"
+
+/decl/hierarchy/tech_category/bluespace
 	name = "Bluespace"
 
-/decl/tech_category/covert
+/decl/hierarchy/tech_category/covert
 	name = "Covert"
+
+// Holds any known designs which aren't in a node, so this only appears if there are some.
+/decl/hierarchy/tech_category/other
+	name = "Other"
 
 /*
  * Tech Nodes
@@ -55,7 +85,7 @@
 /decl/tech_node
 	var/name
 	var/desc
-	var/decl/tech_category/category		// The typepath of the category that this is shown in.
+	var/decl/hierarchy/tech_category/category	// The typepath of the category that this is shown in.
 	var/atom/icon_type					// The typepath of the object to use the icon of. Defaults to whatever the first design builds.
 	var/list/parents = list()			// The typepaths of the nodes which must be unlocked before this one. These must be in the same category.
 	var/list/designs = list()			// The typepaths of the designs that this unlocks.
@@ -95,15 +125,17 @@
  * This must be called after GLOBL.all_designs has been filled.
  */
 /proc/initialise_tech_nodes()
+	GET_DECL_INSTANCE(/decl/hierarchy/tech_category) // The categories don't know their parents until this exists.
+
 	var/list/decl/tech_node/all_nodes = GET_DECL_SUBTYPE_INSTANCES(/decl/tech_node)
 	check_tech_nodes(all_nodes)
 
 	for_no_type_check(var/decl/tech_node/node, all_nodes)
 		node.read_designs()
-		var/decl/tech_category/category = GET_DECL_INSTANCE(node.category)
+		var/decl/hierarchy/tech_category/category = GET_DECL_INSTANCE(node.category)
 		category.nodes.Add(node)
 
-	for_no_type_check(var/decl/tech_category/category, GET_DECL_SUBTYPE_INSTANCES(/decl/tech_category))
+	for_no_type_check(var/decl/hierarchy/tech_category/category, GET_DECL_SUBTYPE_INSTANCES(/decl/hierarchy/tech_category))
 		if(!length(category.nodes))
 			continue
 		var/datum/tech_map/map = new /datum/tech_map(category)

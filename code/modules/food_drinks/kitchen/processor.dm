@@ -6,6 +6,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/processor
+
 	power_usage = alist(
 		USE_POWER_IDLE = 5,
 		USE_POWER_ACTIVE = 50
@@ -118,6 +121,12 @@
 			continue
 		return P
 	return 0
+
+/obj/machinery/processor/can_dismantle(mob/user)
+	if(processing)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
+	return ..()
 
 /obj/machinery/processor/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
 	insert(grabbed, user)

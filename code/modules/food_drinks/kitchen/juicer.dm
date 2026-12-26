@@ -6,6 +6,9 @@
 	density = FALSE
 	anchored = FALSE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/juicer
+
 	power_usage = alist(
 		USE_POWER_IDLE = 5,
 		USE_POWER_ACTIVE = 100
@@ -26,9 +29,13 @@
 		/obj/item/reagent_holder/food/snacks/grown/poisonberries = /datum/reagent/drink/poisonberryjuice,
 	)
 
-/obj/machinery/juicer/New()
-	beaker = new /obj/item/reagent_holder/glass/beaker/large(src)
+/obj/machinery/juicer/initialise()
 	. = ..()
+	if(newly_built)
+		verbs -= /obj/machinery/juicer/verb/detach
+	else
+		beaker = new /obj/item/reagent_holder/glass/beaker/large(src)
+	update_icon()
 
 /obj/machinery/juicer/update_icon()
 	icon_state = "juicer" + num2text(isnotnull(beaker))

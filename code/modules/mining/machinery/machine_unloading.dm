@@ -8,6 +8,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/unloading_machine
+
 	var/input_dir = null
 	var/output_dir = null
 

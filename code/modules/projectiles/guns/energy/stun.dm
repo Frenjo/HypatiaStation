@@ -27,7 +27,8 @@
 	desc = "A non-lethal self-defence weapon that exhausts organic targets, weakening them until they collapse."
 	icon_state = "disabler"
 
-	origin_tech = alist(/decl/tech/materials = 3, /decl/tech/combat = 3, /decl/tech/power_storage = 1)
+	matter_amounts = /datum/design/weapon/disabler::materials
+	origin_tech = /datum/design/weapon/disabler::req_tech
 
 	fire_modes = list(/decl/fire_mode/energy/disable)
 

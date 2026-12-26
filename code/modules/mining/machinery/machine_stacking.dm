@@ -8,16 +8,30 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/stacking_unit_console
+	dismantling_type = /datum/component/construction/machinery/dismantling/computer
+
 	var/obj/machinery/stacking_machine/machine = null
 	var/machinedir = SOUTHEAST
 
 /obj/machinery/stacking_unit_console/initialise()
 	. = ..()
-	machine = locate(/obj/machinery/stacking_machine, get_step(src, machinedir))
-	if(isnotnull(machine))
-		machine.console = src
-	else
-		return INITIALISE_QDEL
+	find_machine()
+
+/obj/machinery/stacking_unit_console/Destroy()
+	machine?.console = null
+	machine = null
+	return ..()
+
+// Connects this to a stacking machine next to it which doesn't have a console yet.
+/obj/machinery/stacking_unit_console/proc/find_machine()
+	for(var/obj/machinery/stacking_machine/nearby in orange(1, src))
+		if(isnotnull(nearby.console))
+			continue
+		if(isnull(machine) || get_dir(src, nearby) == machinedir) // This side is preferred if there are several.
+			machine = nearby
+	machine?.console = src
 
 /obj/machinery/stacking_unit_console/process()
 	updateDialog()
@@ -29,6 +43,12 @@
 #define ADD_MATERIAL(NAME, STACK) \
 if(machine.stack_amounts[STACK]) html += "[NAME]: [machine.stack_amounts[STACK]] (<A href='byond://?src=\ref[src];release=[STACK]'>Release</A>)<br>"
 /obj/machinery/stacking_unit_console/interact(mob/user)
+	if(isnull(machine))
+		find_machine()
+	if(isnull(machine))
+		user.unset_machine()
+		to_chat(user, SPAN_WARNING("\The [src] isn't connected to a stacking machine."))
+		return
 	user.set_machine(src)
 
 	var/html = "<b>Stacking Unit Console</b><br><br>"
@@ -64,6 +84,8 @@ if(machine.stack_amounts[STACK]) html += "[NAME]: [machine.stack_amounts[STACK]]
 
 /obj/machinery/stacking_unit_console/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
+	if(isnull(machine))
+		return
 	if(topic.has("release"))
 		var/stack_path = topic.get_path("release")
 		if(!(stack_path in machine.stack_amounts))
@@ -84,6 +106,9 @@ if(machine.stack_amounts[STACK]) html += "[NAME]: [machine.stack_amounts[STACK]]
 	icon_state = "stacker"
 	density = TRUE
 	anchored = TRUE
+
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/stacking_machine
 
 	var/obj/machinery/stacking_unit_console/console
 	var/turf/input_turf = null
@@ -114,10 +139,23 @@ if(machine.stack_amounts[STACK]) html += "[NAME]: [machine.stack_amounts[STACK]]
 	)
 	var/max_stack_amount = 50	//ammount to stack before releassing
 
+/obj/machinery/stacking_machine/Destroy()
+	console?.machine = null
+	console = null
+	return ..()
+
 /obj/machinery/stacking_machine/initialise()
 	. = ..()
 	input_turf = get_step(src, EAST)
 	output_turf = get_step(src, WEST)
+
+// Gives back everything that hasn't been stacked yet.
+/obj/machinery/stacking_machine/dismantle()
+	for(var/stack_type, amount in stack_amounts)
+		while(amount > 0)
+			new stack_type(loc, min(amount, max_stack_amount))
+			amount -= max_stack_amount
+	return ..()
 
 /obj/machinery/stacking_machine/process()
 	if(isnotnull(input_turf) && isnotnull(output_turf))

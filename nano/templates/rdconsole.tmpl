@@ -114,10 +114,15 @@
 	</div>
 {{/if}}
 
-{{if categories}}
-	<div class="rdTabs">
+{{if departments}}
+	<div class="rdTabs rdDepartments">
+		{{for departments}}
+			{{:~link(name + (count ? ' <span class="rdCount">' + count + '</span>' : ''), null, {'department' : id}, selected ? 'selected' : null)}}
+		{{/for}}
+	</div>
+	<div class="rdTabs rdSubTabs">
 		{{for categories}}
-			{{:~link(name + (ready ? ' <span class="rdCount">' + ready + '</span>' : ''), null, {'category' : name}, name == ~root.selected_category ? 'selected' : null)}}
+			{{:~link(name + (count ? ' <span class="rdCount">' + count + '</span>' : ''), null, {'category' : id}, selected ? 'selected' : null)}}
 		{{/for}}
 	</div>
 {{/if}}

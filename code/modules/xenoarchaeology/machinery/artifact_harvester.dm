@@ -5,6 +5,9 @@
 	anchored = TRUE
 	density = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/particle_harvester
+
 	power_usage = alist(
 		USE_POWER_IDLE = 50,
 		USE_POWER_ACTIVE = 750
@@ -17,15 +20,18 @@
 
 /obj/machinery/artifact_harvester/initialise()
 	. = ..()
-	//connect to a nearby scanner pad
-	owned_scanner = locate(/obj/machinery/artifact_scanpad) in get_step(src, dir)
-	if(isnull(owned_scanner))
-		owned_scanner = locate(/obj/machinery/artifact_scanpad) in orange(1, src)
+	owned_scanner = find_scanpad()
 
 /obj/machinery/artifact_harvester/Destroy()
 	release_artifact()
-	QDEL_NULL(inserted_battery)
+	inserted_battery = null
 	owned_scanner = null
+	return ..()
+
+/obj/machinery/artifact_harvester/can_dismantle(mob/user)
+	if(harvesting)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
 	return ..()
 
 /obj/machinery/artifact_harvester/attack_by(obj/item/I, mob/user)
@@ -48,6 +54,8 @@
 /obj/machinery/artifact_harvester/interact(mob/user)
 	if(stat & (NOPOWER | BROKEN))
 		return
+	if(isnull(owned_scanner))
+		owned_scanner = find_scanpad()
 	user.set_machine(src)
 	var/dat = "<B>Artifact Power Harvester</B><BR>"
 	dat += "<HR><BR>"

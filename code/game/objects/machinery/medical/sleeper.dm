@@ -181,12 +181,10 @@
 	var/obj/item/reagent_holder/glass/beaker = null
 	var/filtering = 0
 
-/obj/machinery/sleeper/New()
-	..()
-	beaker = new /obj/item/reagent_holder/glass/beaker/large(src)
-
 /obj/machinery/sleeper/initialise()
 	. = ..()
+	if(!newly_built)
+		beaker = new /obj/item/reagent_holder/glass/beaker/large(src)
 	for(var/direction in list(EAST, WEST))
 		var/obj/machinery/sleep_console/console = locate(/obj/machinery/sleep_console, get_step(src, direction))
 		if(isnotnull(console) && isnull(console.connected))
@@ -200,13 +198,9 @@
 	beaker = null
 	return ..()
 
-/obj/machinery/sleeper/take_frame_parts(atom/frame, keep_inside = TRUE)
-	QDEL_NULL(beaker) // Only the ones on the map start with a beaker.
-	return ..()
-
 /obj/machinery/sleeper/can_dismantle(mob/user)
 	if(isnotnull(occupant))
-		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		FEEDBACK_EMPTY_FIRST(user)
 		return FALSE
 	return ..()
 

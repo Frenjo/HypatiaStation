@@ -37,6 +37,14 @@
 	reliability_base = 74
 	build_path = /obj/item/reagent_scanner/adv
 
+/datum/design/medical/autopsy_scanner
+	name = "Autopsy Scanner"
+	desc = "Extracts information on wounds."
+	req_tech = alist(/decl/tech/materials = 1, /decl/tech/biotech = 1)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/plastic = 0.5 MATERIAL_SHEETS, /decl/material/glass = 0.5 MATERIAL_SHEETS)
+	build_path = /obj/item/autopsy_scanner
+
 /datum/design/medical/nanopaste
 	name = "Nanopaste"
 	desc = "A tube of paste containing swarms of repair nanites. Very effective in repairing robotic machinery."

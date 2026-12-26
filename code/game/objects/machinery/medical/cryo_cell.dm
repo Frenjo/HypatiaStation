@@ -6,6 +6,9 @@
 	anchored = TRUE
 	layer = 2.8
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/cryo_cell
+
 	var/on = 0
 	var/temperature_archived
 	var/mob/living/carbon/occupant = null
@@ -20,10 +23,13 @@
 /obj/machinery/atmospherics/unary/cryo_cell/Destroy()
 	beaker?.forceMove(get_step(loc, SOUTH)) //Beaker is carefully ejected from the wreckage of the cryotube
 	beaker = null
-	var/turf/T = GET_TURF(src)
-	for_no_type_check(var/atom/movable/mover, src)
-		mover.forceMove(T)
 	occupant = null
+	return ..()
+
+/obj/machinery/atmospherics/unary/cryo_cell/can_dismantle(mob/user)
+	if(isnotnull(occupant))
+		FEEDBACK_EMPTY_FIRST(user)
+		return FALSE
 	return ..()
 
 /obj/machinery/atmospherics/unary/cryo_cell/process()

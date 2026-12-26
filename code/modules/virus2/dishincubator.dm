@@ -5,6 +5,9 @@
 	icon = 'icons/obj/machines/virology.dmi'
 	icon_state = "incubator"
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/disease_incubator
+
 	var/obj/item/virusdish/dish
 	var/obj/item/reagent_holder/glass/beaker = null
 	var/radiation = 0
@@ -16,6 +19,12 @@
 	var/toxins = 0
 
 	var/virusing
+
+/obj/machinery/disease_incubator/can_dismantle(mob/user)
+	if(on)
+		FEEDBACK_TURN_OFF_FIRST(user)
+		return FALSE
+	return ..()
 
 /obj/machinery/disease_incubator/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/reagent_holder/glass) || istype(I, /obj/item/reagent_holder/syringe))

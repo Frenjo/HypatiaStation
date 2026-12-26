@@ -7,28 +7,31 @@
 	anchored = FALSE
 	density = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/space_heater
+
 	var/obj/item/cell/cell
 	var/on = 0
-	var/open = 0
 	var/set_temperature = 50		// in celcius, add T0C for kelvin
 	var/heating_power = 40000
 
-/obj/machinery/space_heater/New()
+/obj/machinery/space_heater/initialise()
 	. = ..()
-	cell = new /obj/item/cell(src)
+	if(!newly_built)
+		cell = new /obj/item/cell(src)
 	update_icon()
 
 /obj/machinery/space_heater/update_icon()
 	cut_overlays()
 	icon_state = "sheater[on]"
-	if(open)
+	if(panel_open)
 		overlays  += "sheater-open"
 	return
 
 /obj/machinery/space_heater/get_examine_text()
 	. = ..()
-	. += SPAN_INFO("It is <em>[on ? "on" : "off"]</em> and the hatch is <em>[open ? "open" : "closed"]</em>.")
-	if(open)
+	. += SPAN_INFO("It is <em>[on ? "on" : "off"]</em> and the maintenance panel is <em>[panel_open ? "open" : "closed"]</em>.")
+	if(panel_open)
 		. += SPAN_INFO("The power cell is <em>[cell ? "installed" : "missing"]</em>.")
 	else
 		. += SPAN_INFO("The charge meter reads <em>[cell ? round(cell.percent(), 1) : 0]%</em>.")
@@ -41,27 +44,16 @@
 		cell.emp_act(severity)
 	..(severity)
 
-/obj/machinery/space_heater/attack_tool(obj/item/tool, mob/user)
-	if(isscrewdriver(tool))
-		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
-		if(screwdriver.do_job(
-			tool, user, src,
-			message = SPAN_INFO("You [open ? "close" : "open"] the hatch on \the [src]."),
-			others_message = SPAN_INFO("[user] [open ? "closes" : "opens"] the hatch on \the [src].")
-		))
-			open = !open
-			update_icon()
-			if(!open && user.machine == src)
-				CLOSE_BROWSER(user, "window=spaceheater")
-				user.unset_machine()
-		return TRUE
-
-	return ..()
+/obj/machinery/space_heater/on_panel_toggled(mob/user)
+	update_icon()
+	if(!panel_open && user.machine == src)
+		CLOSE_BROWSER(user, "window=\ref[src]")
+		user.unset_machine()
 
 /obj/machinery/space_heater/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/cell))
-		if(!open)
-			to_chat(user, "The hatch must be open to insert a power cell.")
+		if(!panel_open)
+			to_chat(user, "The maintenance panel must be open to insert a power cell.")
 			return TRUE
 		if(isnotnull(cell))
 			to_chat(user, "There is already a power cell inside.")
@@ -85,7 +77,7 @@
 	interact(user)
 
 /obj/machinery/space_heater/interact(mob/user)
-	if(open)
+	if(panel_open)
 		var/dat
 		dat = "Power cell: "
 		if(cell)
@@ -124,7 +116,7 @@
 				set_temperature = dd_range(0, 90, set_temperature + value)
 
 			if("cellremove")
-				if(open && isnotnull(cell) && !user.get_active_hand())
+				if(panel_open && isnotnull(cell) && !user.get_active_hand())
 					cell.updateicon()
 					user.put_in_hands(cell)
 					cell.add_fingerprint(user)
@@ -135,7 +127,7 @@
 					)
 
 			if("cellinstall")
-				if(open && isnull(cell))
+				if(panel_open && isnull(cell))
 					var/obj/item/cell/C = user.get_active_hand()
 					if(istype(C))
 						user.drop_item()

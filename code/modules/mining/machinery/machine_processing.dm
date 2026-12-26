@@ -19,16 +19,30 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/processing_unit_console
+	dismantling_type = /datum/component/construction/machinery/dismantling/computer
+
 	var/obj/machinery/processing_unit/machine = null
 	var/machinedir = EAST
 
 /obj/machinery/processing_unit_console/initialise()
 	. = ..()
-	machine = locate(/obj/machinery/processing_unit, get_step(src, machinedir))
-	if(isnotnull(machine))
-		machine.console = src
-	else
-		return INITIALISE_QDEL
+	find_machine()
+
+/obj/machinery/processing_unit_console/Destroy()
+	machine?.console = null
+	machine = null
+	return ..()
+
+// Connects this to a furnace next to it which doesn't have a console yet.
+/obj/machinery/processing_unit_console/proc/find_machine()
+	for(var/obj/machinery/processing_unit/nearby in orange(1, src))
+		if(isnotnull(nearby.console))
+			continue
+		if(isnull(machine) || get_dir(src, nearby) == machinedir) // This side is preferred if there are several.
+			machine = nearby
+	machine?.console = src
 
 /obj/machinery/processing_unit_console/process()
 	updateDialog()
@@ -38,6 +52,12 @@
 	interact(user)
 
 /obj/machinery/processing_unit_console/interact(mob/user)
+	if(isnull(machine))
+		find_machine()
+	if(isnull(machine))
+		user.unset_machine()
+		to_chat(user, SPAN_WARNING("\The [src] isn't connected to a furnace."))
+		return
 	user.set_machine(src)
 
 	var/html = "<b>Smelter Control Console</b><br><br>"
@@ -177,7 +197,7 @@
 	onclose(user, "console_processing_unit")
 
 /obj/machinery/processing_unit_console/Topic(href, href_list)
-	if(..())
+	if(..() || isnull(machine))
 		return
 	usr.set_machine(src)
 	add_fingerprint(usr)
@@ -248,6 +268,10 @@
 	icon_state = "furnace"
 	density = TRUE
 	anchored = TRUE
+
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/processing_unit
+
 	light_range = 3	//Big fire with window, yeah it puts out a little light.
 
 	var/turf/input_turf = null
@@ -269,10 +293,22 @@
 	var/on = FALSE // This should be fairly self-explanatory.
 	var/selected = 0
 
+/obj/machinery/processing_unit/Destroy()
+	console?.machine = null
+	console = null
+	return ..()
+
 /obj/machinery/processing_unit/initialise()
 	. = ..()
 	input_turf = get_step(src, NORTH)
 	output_turf = get_step(src, SOUTH)
+
+// Gives back all of the ore that hasn't been smelted yet.
+/obj/machinery/processing_unit/dismantle()
+	for(var/ore_type, amount in ore_amounts)
+		for(var/i in 1 to amount)
+			new ore_type(loc)
+	return ..()
 
 /obj/machinery/processing_unit/process()
 	if(isnotnull(input_turf) && isnotnull(output_turf))

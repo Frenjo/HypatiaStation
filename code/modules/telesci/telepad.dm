@@ -6,10 +6,25 @@
 	icon_state = "pad-idle"
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/telepad
+
 	power_usage = alist(
 		USE_POWER_IDLE = 200,
 		USE_POWER_ACTIVE = 5000
 	)
+
+/obj/machinery/telepad/initialise()
+	. = ..()
+	for(var/obj/machinery/computer/telescience/console in range(src, 7))
+		if(isnull(console.telepad))
+			console.link_telepad()
+
+/obj/machinery/telepad/Destroy()
+	for(var/obj/machinery/computer/telescience/console in range(src, 7))
+		if(console.telepad == src)
+			console.telepad = null
+	return ..()
 
 //CARGO TELEPAD//
 /obj/machinery/telepad_cargo

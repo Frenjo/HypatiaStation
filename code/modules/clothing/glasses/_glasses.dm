@@ -76,6 +76,7 @@
 	desc = "You can totally see in the dark now!"
 	icon_state = "night"
 	item_state = "glasses"
+	matter_amounts = /datum/design/night_vision_goggles::materials
 	origin_tech = alist(/decl/tech/magnets = 2)
 	darkness_view = 7
 
@@ -101,7 +102,8 @@
 	icon_state = "material"
 	item_state = "glasses"
 	action_type = /datum/action/item_action
-	origin_tech = alist(/decl/tech/magnets = 3, /decl/tech/engineering = 3)
+	matter_amounts = /datum/design/material_scanners::materials
+	origin_tech = /datum/design/material_scanners::req_tech
 	toggleable = TRUE
 	vision_flags = SEE_OBJS
 

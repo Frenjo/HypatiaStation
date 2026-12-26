@@ -15,12 +15,12 @@
 
 #define MAX_BAR_LEVEL 10 // The level at which the bars are full.
 #define MAX_BUILD_AMOUNT 5 // The most copies of a design that can be ordered at once.
-#define OTHER_CATEGORY "Other" // Holds any designs which aren't in a tech node.
 
 /obj/machinery/computer/rdconsole
 	var/screen = SCREEN_MAIN		// Which screen is currently showing.
 	var/notice = null				// The result of the last action, shown at the top of the window.
-	var/selected_category = null	// The name of the category of designs that's currently showing.
+	var/decl/hierarchy/tech_category/selected_category = /decl/hierarchy/tech_category/science // The typepath of the category of designs that's currently showing.
+	var/alist/last_categories = alist() // The typepath of each department = that of the category which was last open in it.
 	var/alist/open_sections = alist("analyser" = TRUE, "disk" = TRUE, "settings" = FALSE, "links" = FALSE) // Which parts of the main menu are unfolded.
 
 /obj/machinery/computer/rdconsole/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null)
@@ -244,7 +244,7 @@
 /obj/machinery/computer/rdconsole/proc/select_design_groups(alist/data, build_type = null)
 	RETURN_TYPE(/list)
 
-	var/alist/used_categories = alist() // /decl/tech_category/* = TRUE
+	var/alist/used_categories = alist() // /decl/hierarchy/tech_category/* = TRUE
 	var/list/datum/design/other_designs = list()
 	for(var/design_type in files.known_designs)
 		var/datum/design/design = files.get_design(design_type, build_type)
@@ -252,33 +252,86 @@
 			continue
 		if(isnull(design.tech_node))
 			other_designs.Add(design)
+			used_categories[/decl/hierarchy/tech_category/other] = TRUE
 		else
 			used_categories[design.tech_node.category] = TRUE
 
-	var/list/categories = list() // The name of each tab = the category that it shows, which is null for other designs.
-	for_no_type_check(var/decl/tech_category/category, GET_DECL_SUBTYPE_INSTANCES(/decl/tech_category))
+	var/list/categories = list()
+	for_no_type_check(var/decl/hierarchy/tech_category/category, GET_DECL_SUBTYPE_INSTANCES(/decl/hierarchy/tech_category))
 		if(used_categories[category.type])
-			categories[category.name] = category
-	if(length(other_designs))
-		categories[OTHER_CATEGORY] = null
+			categories[category] = 0
 
-	if(!(selected_category in categories))
-		selected_category = length(categories) ? categories[1] : null
-
-	var/list/tabs = list()
-	for(var/category_name in categories)
-		tabs += list(alist("name" = category_name))
-	data["categories"] = tabs
-	data["selected_category"] = selected_category
-
-	if(isnull(selected_category))
+	var/decl/hierarchy/tech_category/selected = add_category_tabs(data, categories, selected_category)
+	if(isnull(selected))
 		return list()
-	if(selected_category == OTHER_CATEGORY)
-		return list(OTHER_CATEGORY = other_designs)
-	return get_category_groups(categories[selected_category], build_type)
+	selected_category = selected.type
+	if(selected.type == /decl/hierarchy/tech_category/other)
+		return list("[selected.name]" = other_designs)
+	return get_category_groups(selected, build_type)
+
+/*
+ * add_category_tabs()
+ *
+ * Adds a tab to the data for every department with any of the provided categories in it, and for each one in the selected department.
+ * The categories are an associative list, with the number to show on each one's tab. Departments show the total of theirs.
+ * Returns the category with the wanted typepath, or if that isn't one of them then the first from the same department.
+ */
+/obj/machinery/computer/rdconsole/proc/add_category_tabs(alist/data, list/categories, decl/hierarchy/tech_category/wanted_type)
+	RETURN_TYPE(/decl/hierarchy/tech_category)
+
+	if(!length(categories))
+		return null
+
+	var/decl/hierarchy/tech_category/wanted = GET_DECL_INSTANCE(wanted_type)
+	var/decl/hierarchy/tech_category/selected = null
+	var/list/department_counts = list()
+	for(var/decl/hierarchy/tech_category/category in categories)
+		var/decl/hierarchy/tech_category/department = category.get_department()
+		department_counts[department] += categories[category]
+		if(category == wanted || (isnull(selected) && department == wanted.get_department()))
+			selected = category
+	selected ||= categories[1]
+
+	var/decl/hierarchy/tech_category/selected_department = selected.get_department()
+	last_categories[selected_department.type] = selected.type
+
+	var/list/department_tabs = list()
+	for(var/decl/hierarchy/tech_category/department in department_counts)
+		department_tabs += list(alist(
+			"id" = "[department.type]",
+			"name" = department.name,
+			"count" = department_counts[department],
+			"selected" = (department == selected_department)
+		))
+	data["departments"] = department_tabs
+
+	var/list/category_tabs = list()
+	for(var/decl/hierarchy/tech_category/category in categories)
+		if(category.get_department() != selected_department)
+			continue
+		category_tabs += list(alist(
+			"id" = "[category.type]",
+			"name" = category.name,
+			"count" = categories[category],
+			"selected" = (category == selected)
+		))
+	data["categories"] = category_tabs
+	data["selected_category"] = "[selected.type]"
+	return selected
+
+// Returns the typepath of the category that an action is trying to open, or null if it isn't for opening one.
+// Opening a department goes back to whichever of its categories was last open. This might not be visible, which is checked by add_category_tabs().
+/obj/machinery/computer/rdconsole/proc/get_topic_category(datum/topic_input/topic)
+	var/category_type = null
+	if(topic.has("category"))
+		category_type = topic.get_path("category")
+	else if(topic.has("department"))
+		var/department_type = topic.get_path("department")
+		category_type = last_categories[department_type] || department_type
+	return ispath(category_type, /decl/hierarchy/tech_category) ? category_type : null
 
 // Returns the known designs from each node in a category, as an associative list of node names to lists of designs.
-/obj/machinery/computer/rdconsole/proc/get_category_groups(decl/tech_category/category, build_type = null)
+/obj/machinery/computer/rdconsole/proc/get_category_groups(decl/hierarchy/tech_category/category, build_type = null)
 	RETURN_TYPE(/list)
 
 	. = list()
@@ -347,8 +400,9 @@
 	if(screen == SCREEN_RESEARCH)
 		return handle_research_topic(topic)
 
-	if(topic.has("category"))
-		selected_category = topic.get_str("category") // This is checked by select_design_groups().
+	var/new_category = get_topic_category(topic)
+	if(isnotnull(new_category))
+		selected_category = new_category
 		return TRUE
 
 	switch(screen)
@@ -536,4 +590,3 @@
 
 #undef MAX_BAR_LEVEL
 #undef MAX_BUILD_AMOUNT
-#undef OTHER_CATEGORY

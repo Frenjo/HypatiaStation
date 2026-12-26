@@ -6,6 +6,10 @@
 	icon_state = "hydrotray3"
 	density = TRUE
 	anchored = TRUE
+
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/hydroponics
+
 	var/waterlevel = 100 // The amount of water in the tray (max 100)
 	var/nutrilevel = 10 // The amount of nutrient in the tray (max 10)
 	var/pestlevel = 0 // The amount of pests in the tray (max 10)
@@ -22,6 +26,18 @@
 	var/planted = 0 // Is it occupied?
 	var/harvest = 0 //Ready to harvest?
 	var/obj/item/seeds/myseed = null // The currently planted seed
+
+// Newly built ones need to be filled up first.
+/obj/machinery/hydroponics/take_frame_parts(atom/frame, keep_inside = TRUE)
+	. = ..()
+	waterlevel = 0
+	nutrilevel = 0
+
+/obj/machinery/hydroponics/can_dismantle(mob/user)
+	if(planted)
+		to_chat(user, SPAN_WARNING("\The [src] needs to be cleared first."))
+		return FALSE
+	return ..()
 
 /obj/machinery/hydroponics/bullet_act(obj/projectile/Proj) //Works with the Somatoray to modify plant variables.
 	if(istype(Proj, /obj/projectile/energy/floramut))
@@ -947,6 +963,9 @@
 	icon = 'icons/obj/flora/hydroponics.dmi'
 	icon_state = "soil"
 	density = FALSE
+
+	machinery_flags = null // This isn't a machine.
+	board_path = null
 
 	power_state = USE_POWER_OFF
 

@@ -5,6 +5,7 @@
 
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = SLOT_BACK
+	matter_amounts = /datum/design/weapon/ion_rifle::materials
 	origin_tech = alist(/decl/tech/magnets = 4, /decl/tech/combat = 2)
 
 	fire_modes = list(/decl/fire_mode/energy/ion)

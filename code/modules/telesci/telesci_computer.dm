@@ -2,6 +2,7 @@
 	name = "telepad control console"
 	desc = "Used to teleport objects to and from a telepad."
 	icon_state = "teleport"
+	board_path = /obj/item/circuitboard/telescience_console
 
 	var/sending = TRUE
 	var/obj/machinery/telepad/telepad = null
@@ -41,9 +42,10 @@
 /obj/machinery/computer/telescience/initialise()
 	. = ..()
 	link_telepad()
-	for(var/i in 1 to starting_crystals)
-		crystals.Add(new /obj/item/bluespace_crystal/artificial(src)) // starting crystals
-	power = power_options[1]
+	if(!newly_built)
+		for(var/i in 1 to starting_crystals)
+			crystals.Add(new /obj/item/bluespace_crystal/artificial(src)) // starting crystals
+	power = length(crystals) ? power_options[1] : 0
 
 /obj/machinery/computer/telescience/proc/link_telepad()
 	telepad = locate() in range(src, 7)
@@ -172,11 +174,10 @@
 
 
 		spawn(round(proj_data.time) * 10) // in seconds
-			if(isnull(telepad))
-				return
-			if(telepad.stat & NOPOWER)
-				return
 			teleporting = FALSE
+			if(isnull(telepad) || telepad.stat & NOPOWER)
+				temp_msg = "ERROR!<BR>Lost connection to telepad."
+				return
 			COOLDOWN_START(src, teleport_cooldown, power * 2)
 			teles_left -= 1
 

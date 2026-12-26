@@ -1,5 +1,4 @@
 var/list/obj/machinery/faxmachine/allfaxes = list()
-var/list/alldepartments = list("Central Command")
 
 /obj/machinery/faxmachine
 	name = "fax machine"
@@ -8,6 +7,9 @@ var/list/alldepartments = list("Central Command")
 	req_one_access = list(ACCESS_LAWYER, ACCESS_BRIDGE)
 	anchored = TRUE
 	density = TRUE
+
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/fax_machine
 
 	power_usage = alist(
 		USE_POWER_IDLE = 30,
@@ -28,8 +30,13 @@ var/list/alldepartments = list("Central Command")
 	. = ..()
 	allfaxes += src
 
-	if(!("[department]" in alldepartments))
-		alldepartments += department
+	if(newly_built) // These don't belong to a department.
+		var/area/A = GET_AREA(src)
+		department = format_text(A.name)
+
+/obj/machinery/faxmachine/Destroy()
+	allfaxes -= src
+	return ..()
 
 /obj/machinery/faxmachine/attack_ai(mob/user as mob)
 	return attack_hand(user)
@@ -126,7 +133,10 @@ var/list/alldepartments = list("Central Command")
 		authenticated = 0
 
 	if(href_list["dept"])
-		dpt = input(usr, "Which department?", "Choose a department", "") as null|anything in alldepartments
+		var/list/departments = list("Central Command")
+		for_no_type_check(var/obj/machinery/faxmachine/fax, allfaxes)
+			departments |= fax.department
+		dpt = input(usr, "Which department?", "Choose a department", "") as null|anything in departments
 
 	if(href_list["auth"])
 		if ( (!( authenticated ) && (scan)) )

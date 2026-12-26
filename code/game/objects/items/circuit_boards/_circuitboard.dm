@@ -24,10 +24,37 @@
 	var/board_type = "computer"
 	var/list/req_components = null
 	var/frame_desc = null
-	var/contain_parts = TRUE
+	var/contain_parts = TRUE // If FALSE, the parts are kept outside of the machine, for ones which would mistake them for whatever else is inside.
+
+	// An associative list of machine types to descriptions, for boards which can build several kinds of machine. A multitool chooses between them.
+	var/alist/build_choices = null
 
 	// The settings that this has kept from the computer it was last inside, see save_settings().
 	var/alist/saved_settings = null
+
+/obj/item/circuitboard/get_examine_text()
+	. = ..()
+	if(isnotnull(build_choices))
+		. += SPAN_INFO("A <em>multitool</em> can change what it builds.")
+
+/obj/item/circuitboard/attack_tool(obj/item/tool, mob/user)
+	if(isnotnull(build_choices) && ismultitool(tool))
+		var/list/options = list()
+		for(var/machine_path, description in build_choices)
+			options[capitalize(description)] = machine_path
+		var/choice = input(user, "What should this circuit board build?", "Multitool-Circuitboard Interface") as null | anything in options
+		if(isnull(choice) || GC_DESTROYED(src) || user.incapacitated() || !user.Adjacent(src))
+			return TRUE
+		set_build_choice(options[choice])
+		to_chat(user, SPAN_NOTICE("You set \the [src] to build a [build_choices[build_path]]."))
+		return TRUE
+
+	return ..()
+
+// Makes this build one of its build_choices.
+/obj/item/circuitboard/proc/set_build_choice(machine_path)
+	build_path = machine_path
+	name = "circuit board ([build_choices[machine_path]])"
 
 // Builds the machine that this is for out of a finished frame, which this should be inside. Returns the machine.
 /obj/item/circuitboard/proc/build_machine(obj/frame)

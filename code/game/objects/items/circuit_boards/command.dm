@@ -60,3 +60,31 @@
 		/obj/item/stock_part/capacitor = 2,
 		/obj/item/stock_part/console_screen = 1
 	)
+
+/obj/item/circuitboard/photocopier
+	name = "circuit board (photocopier)"
+	matter_amounts = /datum/design/circuit/photocopier::materials
+	origin_tech = /datum/design/circuit/photocopier::req_tech
+	build_path = /obj/machinery/photocopier
+	board_type = "machine"
+	frame_desc = "Requires 1 scanning module, 1 micro-laser and 1 matter bin."
+	req_components = list(
+		/obj/item/stock_part/scanning_module = 1,
+		/obj/item/stock_part/micro_laser = 1,
+		/obj/item/stock_part/matter_bin = 1
+	)
+
+/obj/item/circuitboard/fax_machine
+	name = "circuit board (fax machine)"
+	desc = "It's named after the area that it's built in."
+	matter_amounts = /datum/design/circuit/fax_machine::materials
+	origin_tech = /datum/design/circuit/fax_machine::req_tech
+	build_path = /obj/machinery/faxmachine
+	board_type = "machine"
+	frame_desc = "Requires 1 scanning module, 1 micro-laser, 1 micro-manipulator and 1 console screen."
+	req_components = list(
+		/obj/item/stock_part/scanning_module = 1,
+		/obj/item/stock_part/micro_laser = 1,
+		/obj/item/stock_part/manipulator = 1,
+		/obj/item/stock_part/console_screen = 1
+	)

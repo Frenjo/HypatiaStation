@@ -1,6 +1,9 @@
 /* R&D console (rdconsole.tmpl), on top of everything in fabrication.css. */
 
 .rdTabs { clear: both; overflow: hidden; padding: 4px 0; }
+.rdDepartments { padding-bottom: 2px; }
+.rdDepartments .link { font-weight: bold; padding-left: 10px; padding-right: 10px; }
+.rdSubTabs { padding: 2px 0; }
 .rdRow { display: flex; align-items: center; min-height: 34px; padding: 1px 0; line-height: 15px; }
 .rdRow + .fabButtons, .rdTech + .fabButtons { padding-top: 8px; }
 .rdCount { color: #e9c183; font-weight: bold; }

@@ -6,6 +6,9 @@
 	anchored = TRUE
 	density = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/anomaly_analyser
+
 	var/scan_in_progress = 0
 	var/scan_num = 0
 	var/obj/scanned_obj
@@ -17,18 +20,18 @@
 
 /obj/machinery/artifact_analyser/initialise()
 	. = ..()
-	reconnect_scanner()
+	owned_scanner = find_scanpad()
 
 /obj/machinery/artifact_analyser/Destroy()
 	release_artifact()
 	owned_scanner = null
 	return ..()
 
-/obj/machinery/artifact_analyser/proc/reconnect_scanner()
-	//connect to a nearby scanner pad
-	owned_scanner = locate(/obj/machinery/artifact_scanpad) in get_step(src, dir)
-	if(isnull(owned_scanner))
-		owned_scanner = locate(/obj/machinery/artifact_scanpad) in orange(1, src)
+/obj/machinery/artifact_analyser/can_dismantle(mob/user)
+	if(scan_in_progress)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
+	return ..()
 
 /obj/machinery/artifact_analyser/attack_hand(mob/user)
 	src.add_fingerprint(user)
@@ -42,7 +45,7 @@
 	var/dat = "<B>Anomalous material analyser</B><BR>"
 	dat += "<HR>"
 	if(!owned_scanner)
-		owned_scanner = locate() in orange(1, src)
+		owned_scanner = find_scanpad()
 
 	if(!owned_scanner)
 		dat += "<b><font color=red>Unable to locate analysis pad.</font></b><br>"
@@ -69,7 +72,7 @@
 		//print results
 		var/results = ""
 		if(!owned_scanner)
-			reconnect_scanner()
+			owned_scanner = find_scanpad()
 		if(!owned_scanner)
 			results = "Error communicating with scanner."
 		else if(!scanned_object || scanned_object.loc != owned_scanner.loc)
@@ -105,7 +108,7 @@
 	. = ..()
 	if(topic.has("begin_scan") && !scan_in_progress)
 		if(!owned_scanner)
-			reconnect_scanner()
+			owned_scanner = find_scanpad()
 		if(owned_scanner)
 			var/artifact_in_use = 0
 			for(var/obj/O in owned_scanner.loc)

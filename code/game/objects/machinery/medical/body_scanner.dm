@@ -28,7 +28,7 @@
 
 /obj/machinery/bodyscanner/can_dismantle(mob/user)
 	if(isnotnull(occupant))
-		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		FEEDBACK_EMPTY_FIRST(user)
 		return FALSE
 	return ..()
 

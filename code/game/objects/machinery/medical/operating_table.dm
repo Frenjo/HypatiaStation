@@ -147,7 +147,7 @@
 // Returns TRUE if there's nobody on the table, otherwise tells the user why it can't be taken apart and returns FALSE.
 /obj/machinery/optable/proc/can_disassemble(mob/user)
 	if(locate(/mob/living/carbon) in loc)
-		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		FEEDBACK_EMPTY_FIRST(user)
 		return FALSE
 	return TRUE
 

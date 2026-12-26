@@ -5,10 +5,19 @@
 	anchored = TRUE
 	density = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/disease_analyser
+
 	var/scanning = 0
 	var/pause = 0
 
 	var/obj/item/virusdish/dish = null
+
+/obj/machinery/disease_analyser/can_dismantle(mob/user)
+	if(scanning || pause)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
+	return ..()
 
 /obj/machinery/disease_analyser/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/virusdish))

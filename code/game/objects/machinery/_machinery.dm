@@ -115,6 +115,8 @@
 	var/board_path = null // The circuit board that this is built from, which also decides which parts it starts with.
 	var/list/starting_parts = null // An associative list of part types to amounts, only needed if it starts with different parts to the ones on its board.
 
+	var/newly_built = FALSE // Whether this was built from a frame. It's already set by the time that initialise() is called.
+
 	// The component with the steps for taking this apart, used by MACHINERY_FLAG_CAN_DISMANTLE. Subtypes of it can have extra steps.
 	var/dismantling_type = /datum/component/construction/machinery/dismantling
 
@@ -138,17 +140,19 @@
 	set_current_area(null)
 	global.PCmachinery.unregister_machine(src)
 
-	if(length(component_parts))
-		for_no_type_check(var/obj/item/part, component_parts)
-			if(part.loc == src) // If the components are inside the machine, delete them.
-				component_parts.Remove(part)
-				qdel(part)
-			else // Otherwise we assume they were dropped to the ground during deconstruction, and were not removed from the component_parts list by deconstruction code.
-				component_parts.Remove(part)
-		component_parts.Cut()
-	if(length(contents)) // The same for contents.
+	for_no_type_check(var/obj/item/part, component_parts)
+		if(part.loc == src || isnull(part.loc)) // Any that are somewhere else were dropped when this was taken apart.
+			qdel(part)
+	component_parts = null
+	if(length(contents)) // The same for contents, apart from anybody who's inside.
+		var/turf/T = GET_TURF(src)
 		for_no_type_check(var/atom/movable/mover, src)
-			qdel(mover)
+			if(isliving(mover) && isnotnull(T))
+				var/mob/living/occupant = mover
+				occupant.client?.set_eye(occupant, MOB_PERSPECTIVE)
+				occupant.forceMove(T)
+			else
+				qdel(mover)
 	return ..()
 
 /obj/machinery/on_moved(atom/old_loc)
@@ -429,18 +433,23 @@
 	if(isnull(board_path))
 		return FALSE
 
-	var/obj/item/circuitboard/board = new board_path(src)
+	var/obj/item/circuitboard/board_type = board_path
+	var/atom/parts_loc = board_type::contain_parts ? src : null
+	var/obj/item/circuitboard/board = new board_path(parts_loc)
+	if(type in board.build_choices)
+		board.set_build_choice(type)
 	component_parts = list(board)
 	for(var/part_type, amount in (starting_parts || board.req_components))
 		if(ispath(part_type, /obj/item/stack))
-			component_parts.Add(new part_type(src, amount))
+			component_parts.Add(new part_type(parts_loc, amount))
 			continue
 		for(var/i in 1 to amount)
-			component_parts.Add(new part_type(src))
+			component_parts.Add(new part_type(parts_loc))
 	return TRUE
 
 // Replaces the machine's parts with everything inside of the frame that it was just built from.
 /obj/machinery/proc/take_frame_parts(atom/frame, keep_inside = TRUE)
+	newly_built = TRUE
 	QDEL_LIST(component_parts)
 	component_parts = list()
 	for_no_type_check(var/atom/movable/mover, frame)

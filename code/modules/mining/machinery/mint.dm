@@ -6,6 +6,9 @@
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "coinpress0"
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/coin_press
+
 	var/turf/input_turf = null
 	var/turf/output_turf = null
 	var/newCoins = 0	//how many coins the machine made in it's last load
@@ -25,6 +28,12 @@
 	container.set_max_capacity(INFINITY)
 	input_turf = get_step(src, WEST)
 	output_turf = get_step(src, EAST)
+
+/obj/machinery/mint/can_dismantle(mob/user)
+	if(processing)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
+	return ..()
 
 /obj/machinery/mint/process()
 	if(isnotnull(input_turf))

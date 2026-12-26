@@ -31,6 +31,8 @@ USER.visible_message( \
 )
 #define FEEDBACK_NOT_ENOUGH_WELDING_FUEL(T)	to_chat(T, SPAN_WARNING("You need more welding fuel to complete this task."))
 #define FEEDBACK_TURN_OFF_FIRST(T)			to_chat(T, SPAN_WARNING("Turn off \the [src] first."))
+#define FEEDBACK_WAIT_TO_FINISH(T)			to_chat(T, SPAN_WARNING("Wait for \the [src] to finish first."))
+#define FEEDBACK_EMPTY_FIRST(T)				to_chat(T, SPAN_WARNING("\The [src] needs to be emptied first."))
 #define FEEDBACK_UNWELD_FIRST(T)			to_chat(T, SPAN_WARNING("\The [src] needs to be unwelded from the floor."))
 #define FEEDBACK_LOCK_SEEMS_BROKEN(T)		to_chat(T, SPAN_WARNING("The lock seems to be broken."))
 #define FEEDBACK_CONTROLS_LOCKED(T) to_chat(T, SPAN_WARNING("The controls are locked!"))

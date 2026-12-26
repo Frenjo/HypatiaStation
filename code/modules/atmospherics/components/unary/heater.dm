@@ -6,6 +6,8 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/gas_heater
 	current_heat_capacity = 1000
 
 /obj/machinery/atmospherics/unary/heat_reservoir/heater/initialise()

@@ -22,6 +22,25 @@
 	build_path = /obj/item/gun/energy/stunrevolver
 	locked = 1
 
+/datum/design/weapon/disabler
+	name = "Disabler"
+	desc = "A non-lethal weapon that exhausts people until they collapse."
+	req_tech = alist(/decl/tech/materials = 3, /decl/tech/combat = 3, /decl/tech/power_storage = 1)
+	materials = alist(/decl/material/steel = 2 MATERIAL_SHEETS, /decl/material/glass = 0.5 MATERIAL_SHEETS)
+	build_path = /obj/item/gun/energy/disabler
+	locked = 1
+
+/datum/design/weapon/ion_rifle
+	name = "Ion Rifle"
+	desc = "Disables robots, exosuits and anything else electronic."
+	req_tech = alist(/decl/tech/materials = 4, /decl/tech/magnets = 4, /decl/tech/combat = 4, /decl/tech/power_storage = 4)
+	materials = alist(
+		/decl/material/steel = 5 MATERIAL_SHEETS, /decl/material/glass = 0.5 MATERIAL_SHEETS,
+		/decl/material/silver = 1 MATERIAL_SHEET, /decl/material/uranium = 1 MATERIAL_SHEET
+	)
+	build_path = /obj/item/gun/energy/ion
+	locked = 1
+
 /datum/design/weapon/lasercannon
 	name = "Laser Cannon"
 	desc = "A heavy duty laser cannon."

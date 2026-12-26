@@ -9,7 +9,8 @@
 	anchored = TRUE
 	density = TRUE
 
-	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/suit_storage_unit
 
 	var/mob/living/carbon/human/occupant = null
 
@@ -39,6 +40,15 @@
 		suit = new suit_type(src)
 	if(isnotnull(mask_type))
 		mask = new mask_type(src)
+
+/obj/machinery/suit_storage_unit/can_dismantle(mob/user)
+	if(isnotnull(occupant))
+		FEEDBACK_EMPTY_FIRST(user)
+		return FALSE
+	if(islocked || isUV)
+		to_chat(user, SPAN_WARNING("\The [src] is locked."))
+		return FALSE
+	return ..()
 
 /obj/machinery/suit_storage_unit/update_icon()
 	var/hashelmet = FALSE
@@ -305,12 +315,9 @@
 				suit?.clean_blood()
 				mask?.clean_blood()
 			else //It was supercycling, destroy everything
-				if(isnotnull(helmet))
-					helmet = null
-				if(isnotnull(suit))
-					suit = null
-				if(isnotnull(mask))
-					mask = null
+				QDEL_NULL(helmet)
+				QDEL_NULL(suit)
+				QDEL_NULL(mask)
 				visible_message(SPAN_WARNING("With a loud whining noise, the Suit Storage Unit's door grinds open. Puffs of ashen smoke come out of its chamber."), 3)
 				isbroken = TRUE
 				isopen = TRUE

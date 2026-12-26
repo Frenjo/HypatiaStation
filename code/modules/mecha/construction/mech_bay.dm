@@ -26,7 +26,7 @@
 
 /obj/machinery/mech_bay_recharge_floor/can_dismantle(mob/user)
 	if(locate(/obj/mecha) in loc)
-		to_chat(user, SPAN_WARNING("\The [src] needs to be emptied first."))
+		FEEDBACK_EMPTY_FIRST(user)
 		return FALSE
 	return ..()
 

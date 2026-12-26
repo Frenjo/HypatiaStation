@@ -6,6 +6,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/gibber
+
 	power_usage = alist(
 		USE_POWER_IDLE = 2,
 		USE_POWER_ACTIVE = 500
@@ -19,6 +22,15 @@
 /obj/machinery/gibber/New()
 	..()
 	add_overlay("grjam")
+
+/obj/machinery/gibber/can_dismantle(mob/user)
+	if(operating)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
+	if(isnotnull(occupant))
+		FEEDBACK_EMPTY_FIRST(user)
+		return FALSE
+	return ..()
 
 /obj/machinery/gibber/update_icon()
 	cut_overlays()
@@ -177,7 +189,7 @@
 		occupant.death(1)
 		occupant.ghostize()
 
-	qdel(occupant)
+	QDEL_NULL(occupant)
 
 	spawn(src.gibtime)
 		playsound(src, 'sound/effects/splat.ogg', 50, 1)

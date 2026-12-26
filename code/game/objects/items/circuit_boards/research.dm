@@ -55,6 +55,13 @@
 	build_path = /obj/machinery/computer/shuttle_control/research
 	origin_tech = alist(/decl/tech/programming = 3)
 
+/obj/item/circuitboard/telescience_console
+	name = "circuit board (telepad control console)"
+	desc = "It needs a telepad within seven tiles of it."
+	matter_amounts = /datum/design/circuit/telescience_console::materials
+	origin_tech = /datum/design/circuit/telescience_console::req_tech
+	build_path = /obj/machinery/computer/telescience
+
 /*
  * Machines
  */
@@ -188,4 +195,83 @@
 		/obj/item/stock_part/capacitor = 2,
 		/obj/item/stock_part/manipulator = 1,
 		/obj/item/cell = 1
+	)
+
+/obj/item/circuitboard/radiocarbon_spectrometer
+	name = "circuit board (radiocarbon spectrometer)"
+	matter_amounts = /datum/design/circuit/radiocarbon_spectrometer::materials
+	origin_tech = /datum/design/circuit/radiocarbon_spectrometer::req_tech
+	build_path = /obj/machinery/radiocarbon_spectrometer
+	board_type = "machine"
+	frame_desc = "Requires 2 scanning modules, 1 micro-laser and 1 console screen."
+	req_components = list(
+		/obj/item/stock_part/scanning_module = 2,
+		/obj/item/stock_part/micro_laser = 1,
+		/obj/item/stock_part/console_screen = 1
+	)
+
+/obj/item/circuitboard/suspension_generator
+	name = "circuit board (suspension field generator)"
+	matter_amounts = /datum/design/circuit/suspension_generator::materials
+	origin_tech = /datum/design/circuit/suspension_generator::req_tech
+	build_path = /obj/machinery/suspension_gen
+	board_type = "machine"
+	frame_desc = "Requires 2 micro-lasers and 1 capacitor."
+	req_components = list(
+		/obj/item/stock_part/micro_laser = 2,
+		/obj/item/stock_part/capacitor = 1
+	)
+
+/obj/item/circuitboard/anomaly_analyser
+	name = "circuit board (anomaly analyser)"
+	desc = "It needs an anomaly scanner pad next to it."
+	matter_amounts = /datum/design/circuit/anomaly_analyser::materials
+	origin_tech = /datum/design/circuit/anomaly_analyser::req_tech
+	build_path = /obj/machinery/artifact_analyser
+	board_type = "machine"
+	frame_desc = "Requires 3 scanning modules and 1 console screen."
+	req_components = list(
+		/obj/item/stock_part/scanning_module = 3,
+		/obj/item/stock_part/console_screen = 1
+	)
+
+/obj/item/circuitboard/anomaly_scanner_pad
+	name = "circuit board (anomaly scanner pad)"
+	desc = "It needs an anomaly analyser or an exotic particle harvester next to it."
+	matter_amounts = /datum/design/circuit/anomaly_scanner_pad::materials
+	origin_tech = /datum/design/circuit/anomaly_scanner_pad::req_tech
+	build_path = /obj/machinery/artifact_scanpad
+	board_type = "machine"
+	frame_desc = "Requires 2 scanning modules."
+	req_components = list(
+		/obj/item/stock_part/scanning_module = 2
+	)
+
+/obj/item/circuitboard/particle_harvester
+	name = "circuit board (exotic particle harvester)"
+	desc = "It needs an anomaly scanner pad next to it."
+	matter_amounts = /datum/design/circuit/particle_harvester::materials
+	origin_tech = /datum/design/circuit/particle_harvester::req_tech
+	build_path = /obj/machinery/artifact_harvester
+	board_type = "machine"
+	frame_desc = "Requires 1 matter bin, 1 micro-laser and 1 capacitor."
+	req_components = list(
+		/obj/item/stock_part/matter_bin = 1,
+		/obj/item/stock_part/micro_laser = 1,
+		/obj/item/stock_part/capacitor = 1
+	)
+
+/obj/item/circuitboard/telepad
+	name = "circuit board (telepad)"
+	desc = "It needs a telepad control console within seven tiles of it."
+	matter_amounts = /datum/design/circuit/telepad::materials
+	origin_tech = /datum/design/circuit/telepad::req_tech
+	build_path = /obj/machinery/telepad
+	board_type = "machine"
+	frame_desc = "Requires 2 artificial bluespace crystals, 1 capacitor, 1 console screen and 1 piece of cable."
+	req_components = list(
+		/obj/item/bluespace_crystal/artificial = 2,
+		/obj/item/stock_part/capacitor = 1,
+		/obj/item/stock_part/console_screen = 1,
+		/obj/item/stack/cable_coil = 1
 	)

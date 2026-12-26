@@ -4,6 +4,9 @@
 	icon_state = "wm_10"
 	density = TRUE
 	anchored = TRUE
+
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/washing_machine
 	var/state = 1
 	//1 = empty, open door
 	//2 = empty, closed door
@@ -13,14 +16,20 @@
 	//6 = blood, open door
 	//7 = blood, closed door
 	//8 = blood, running
-	var/panel = 0
-	//0 = closed
-	//1 = open
 	var/hacked = 1 //Bleh, screw hacking, let's have it hacked by default.
 	//0 = not hacked
 	//1 = hacked
 	var/gibs_ready = 0
 	var/obj/crayon
+
+/obj/machinery/washing_machine/can_dismantle(mob/user)
+	if(state == 5 || state == 8)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
+	return ..()
+
+/obj/machinery/washing_machine/on_panel_toggled(mob/user)
+	update_icon()
 
 /obj/machinery/washing_machine/verb/start()
 	set category = null
@@ -191,7 +200,7 @@
 
 
 /obj/machinery/washing_machine/update_icon()
-	icon_state = "wm_[state][panel]"
+	icon_state = "wm_[state][panel_open]"
 
 /obj/machinery/washing_machine/attack_grab(obj/item/grab/grab, mob/user, mob/grabbed)
 	if(state == 1 && hacked && ishuman(grab.assailant) && iscorgi(grabbed))

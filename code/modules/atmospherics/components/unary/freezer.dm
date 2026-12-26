@@ -6,6 +6,8 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/gas_cooler
 	current_heat_capacity = 1000
 
 /obj/machinery/atmospherics/unary/cold_sink/freezer/initialise()

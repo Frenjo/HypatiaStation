@@ -6,6 +6,10 @@
 	density = TRUE
 	req_access = list(ACCESS_RESEARCH)
 
+	machinery_flags = MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/suspension_generator
+	dismantling_type = /datum/component/construction/machinery/dismantling/suspension_generator
+
 	var/obj/item/cell/cell
 	var/obj/item/card/id/auth_card
 	var/locked = 1
@@ -18,12 +22,25 @@
 
 /obj/machinery/suspension_gen/initialise()
 	. = ..()
-	cell = new /obj/item/cell/high(src)
+	if(!newly_built)
+		cell = new /obj/item/cell/high(src)
 
 /obj/machinery/suspension_gen/Destroy()
 	//safety checks: clear the field and drop anything it's holding
-	deactivate()
-	QDEL_NULL(cell)
+	if(isnotnull(suspension_field))
+		deactivate()
+	cell = null
+	auth_card = null
+	return ..()
+
+// This has a battery panel instead of a maintenance panel.
+/obj/machinery/suspension_gen/can_reach_parts()
+	return open
+
+/obj/machinery/suspension_gen/can_dismantle(mob/user)
+	if(isnotnull(cell))
+		to_chat(user, SPAN_WARNING("Remove \the [cell] first!"))
+		return FALSE
 	return ..()
 
 /obj/machinery/suspension_gen/process()
@@ -122,7 +139,7 @@
 
 	if(href_list["toggle_field"])
 		if(!suspension_field)
-			if(cell.charge > 0)
+			if(cell?.charge > 0)
 				if(anchored)
 					activate()
 				else
@@ -171,7 +188,7 @@
 /obj/machinery/suspension_gen/attack_tool(obj/item/tool, mob/user)
 	if(isscrewdriver(tool))
 		if(open)
-			return TRUE
+			return ..()
 		var/decl/tool/screwdriver/screwdriver = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(screwdriver.do_job(
 			tool, user, src,
@@ -249,7 +266,7 @@
 
 /obj/machinery/suspension_gen/proc/attempt_unlock(obj/item/card/C)
 	if(!open)
-		if(istype(C, /obj/item/card/emag) && cell.charge > 0)
+		if(istype(C, /obj/item/card/emag) && cell?.charge > 0)
 			//put sparks here
 			if(prob(95))
 				locked = 0
@@ -354,6 +371,12 @@
 	else
 		dir = turn(dir, 90)
 
+
+// Crowbars close its battery panel, so this uses a screwdriver instead.
+/datum/component/construction/machinery/dismantling/suspension_generator
+	steps = list(
+		list("back_key" = /decl/tool/screwdriver)
+	)
 
 /obj/effect/suspension_field
 	name = "energy field"

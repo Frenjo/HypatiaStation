@@ -9,6 +9,9 @@
 	anchored = TRUE
 	atom_flags = ATOM_FLAG_NO_REACT
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/smartfridge
+
 	power_usage = alist(
 		USE_POWER_IDLE = 5,
 		USE_POWER_ACTIVE = 100
@@ -22,6 +25,18 @@
 	var/ispowered = 1 //starts powered
 	var/isbroken = 0
 
+/obj/machinery/smartfridge/can_dismantle(mob/user)
+	if(!isopenturf(loc))
+		to_chat(user, SPAN_WARNING("\The [src] is built into the wall."))
+		return FALSE
+	return ..()
+
+/obj/machinery/smartfridge/on_panel_toggled(mob/user)
+	cut_overlays()
+	if(panel_open)
+		add_overlay(icon_panel)
+	updateUsrDialog()
+
 /obj/machinery/smartfridge/proc/accept_check(obj/item/O)
 	return istype(O, /obj/item/reagent_holder/food/snacks/grown) || istype(O, /obj/item/seeds)
 
@@ -32,13 +47,12 @@
 	icon_state = "seeds"
 	icon_on = "seeds"
 	icon_off = "seeds-off"
+	icon_panel = "seeds-panel"
 
 /obj/machinery/smartfridge/seeds/accept_check(obj/item/O)
 	return istype(O, /obj/item/seeds)
 
 /obj/machinery/smartfridge/secure
-	machinery_flags = MACHINERY_FLAG_HAS_PANEL
-
 	var/seconds_electrified = 0
 	var/shoot_inventory = FALSE
 	var/locked = 0 // 1 if the ID scan wire is cut, -1 if it's been pulsed, which bypasses the access check.
@@ -51,6 +65,13 @@
 
 /obj/machinery/smartfridge/secure/Destroy()
 	QDEL_NULL(wires)
+	return ..()
+
+// Taking this apart would get around its lock, as that drops everything inside.
+/obj/machinery/smartfridge/secure/can_dismantle(mob/user)
+	if(!allowed(user) && !emagged && locked != -1)
+		FEEDBACK_ACCESS_DENIED(user)
+		return FALSE
 	return ..()
 
 /obj/machinery/smartfridge/secure/extract
@@ -179,12 +200,6 @@
 	emagged = TRUE
 	to_chat(user, SPAN_WARNING("You short out the product lock on \the [src]."))
 	return TRUE
-
-/obj/machinery/smartfridge/secure/on_panel_toggled(mob/user)
-	cut_overlays()
-	if(panel_open)
-		add_overlay(icon_panel)
-	updateUsrDialog()
 
 /obj/machinery/smartfridge/secure/attack_tool(obj/item/tool, mob/user)
 	if(ismultitool(tool) || iswirecutter(tool))

@@ -2,7 +2,7 @@
 /decl/tech_node/ripley
 	name = "Ripley"
 	desc = "An autonomous power loader unit for heavy lifting."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/working/ripley
 	starts_unlocked = TRUE // Cargo can order its circuit boards, so it can be built without any research.
 	designs = list(
@@ -19,7 +19,7 @@
 /decl/tech_node/ripley_kits
 	name = "Ripley Kits"
 	desc = "Converts a Ripley into a Paddy or a Rogue."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /datum/design/mechfab/equipment/conversion_kit/paddy::build_path
 	parents = list(/decl/tech_node/ripley)
 	designs = list(
@@ -31,7 +31,7 @@
 /decl/tech_node/rescue_ranger
 	name = "Rescue Ranger"
 	desc = "A medical refit of the Ripley."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/working/ripley/rescue_ranger
 	parents = list(/decl/tech_node/ripley)
 	designs = list(
@@ -41,7 +41,7 @@
 /decl/tech_node/odysseus
 	name = "Odysseus"
 	desc = "A fast medical rescue exosuit."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/medical/odysseus
 	parents = list(/decl/tech_node/rescue_ranger)
 	designs = list(
@@ -60,7 +60,7 @@
 /decl/tech_node/clarke
 	name = "Clarke"
 	desc = "A tracked exosuit for hazardous mining."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/working/clarke
 	parents = list(/decl/tech_node/ripley)
 	designs = list(
@@ -77,7 +77,7 @@
 /decl/tech_node/dreadnought
 	name = "Dreadnought"
 	desc = "An armoured variant of the Ripley."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/working/dreadnought
 	parents = list(/decl/tech_node/ripley)
 	designs = list(
@@ -89,7 +89,7 @@
 /decl/tech_node/firefighter
 	name = "Firefighter"
 	desc = "A fireproof variant of the Ripley."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/working/ripley/firefighter
 	parents = list(/decl/tech_node/ripley)
 	designs = list(
@@ -99,7 +99,7 @@
 /decl/tech_node/honk
 	name = "H.O.N.K."
 	desc = "Comedy in exosuit form."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/combat/honk
 	parents = list(/decl/tech_node/gygax)
 	designs = list(
@@ -118,7 +118,7 @@
 /decl/tech_node/gygax
 	name = "Gygax"
 	desc = "A lightweight security exosuit, built for speed."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/combat/gygax
 	parents = list(/decl/tech_node/ripley)
 	designs = list(
@@ -138,7 +138,7 @@
 /decl/tech_node/durand
 	name = "Durand"
 	desc = "A heavily armoured combat exosuit."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/combat/durand
 	parents = list(/decl/tech_node/ripley)
 	designs = list(
@@ -158,7 +158,7 @@
 /decl/tech_node/bulwark
 	name = "Bulwark"
 	desc = "A Dreadnought fitted with Durand armour."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/working/dreadnought/bulwark
 	parents = list(/decl/tech_node/dreadnought, /decl/tech_node/durand)
 	designs = list(
@@ -169,7 +169,7 @@
 /decl/tech_node/reticence
 	name = "Reticence"
 	desc = "..."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/combat/reticence
 	parents = list(/decl/tech_node/gygax)
 	designs = list(
@@ -188,7 +188,7 @@
 /decl/tech_node/serenity
 	name = "Serenity"
 	desc = "A medical refit of the Gygax."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/combat/gygax/serenity
 	parents = list(/decl/tech_node/gygax)
 	designs = list(
@@ -200,7 +200,7 @@
 /decl/tech_node/phazon
 	name = "Phazon"
 	desc = "An experimental exosuit that can walk through walls."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/combat/phazon
 	parents = list(/decl/tech_node/gygax)
 	designs = list(
@@ -220,7 +220,7 @@
 /decl/tech_node/archambeau
 	name = "Archambeau"
 	desc = "A defensive variant of the Durand."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/combat/durand/archambeau
 	parents = list(/decl/tech_node/durand)
 	designs = list(
@@ -234,7 +234,7 @@
 /decl/tech_node/brigand
 	name = "Brigand"
 	desc = "An aggressive variant of the Durand."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/combat/brigand
 	parents = list(/decl/tech_node/durand)
 	designs = list(
@@ -248,7 +248,7 @@
 /decl/tech_node/paladin_kits
 	name = "Paladin Kits"
 	desc = "Convert a Durand into a Paladin."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	parents = list(/decl/tech_node/durand)
 	designs = list(
 		/datum/design/mechfab/equipment/conversion_kit/paladin
@@ -257,7 +257,7 @@
 /decl/tech_node/janus
 	name = "Janus"
 	desc = "A prototype built from things that shouldn't work together."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/combat/phazon/janus
 	parents = list(/decl/tech_node/phazon, /decl/tech_node/durand)
 	designs = list(
@@ -274,7 +274,7 @@
 /decl/tech_node/imperion
 	name = "Imperion"
 	desc = "The exosuit the Janus was trying to be."
-	category = /decl/tech_category/exosuits
+	category = /decl/hierarchy/tech_category/science/exosuits
 	icon_type = /obj/mecha/combat/phazon/imperion
 	parents = list(/decl/tech_node/janus)
 	designs = list(

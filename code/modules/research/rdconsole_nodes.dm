@@ -9,12 +9,12 @@
 #define NODE_LOCKED "locked"
 
 /obj/machinery/computer/rdconsole
-	var/research_category = null			// The name of the category of nodes that's currently showing.
+	var/decl/hierarchy/tech_category/research_category = /decl/hierarchy/tech_category/science // The typepath of the category of nodes that's currently showing.
 	var/decl/tech_node/selected_node = null	// The node that's currently showing next to the map.
 
 // Adds the data for the research screen.
 /obj/machinery/computer/rdconsole/proc/add_research_data(alist/data)
-	var/decl/tech_category/category = select_node_category(data)
+	var/decl/hierarchy/tech_category/category = select_node_category(data)
 	data["map_width"] = category.map_width
 	data["map_height"] = category.map_height
 
@@ -54,31 +54,23 @@
 
 // Adds a tab to the data for every category with any visible nodes in it, and returns the one that's selected.
 /obj/machinery/computer/rdconsole/proc/select_node_category(alist/data)
-	RETURN_TYPE(/decl/tech_category)
+	RETURN_TYPE(/decl/hierarchy/tech_category)
 
-	var/decl/tech_category/first_category = null
-	var/list/tabs = list()
-	for_no_type_check(var/decl/tech_category/category, GET_DECL_SUBTYPE_INSTANCES(/decl/tech_category))
+	var/list/categories = list()
+	for_no_type_check(var/decl/hierarchy/tech_category/category, GET_DECL_SUBTYPE_INSTANCES(/decl/hierarchy/tech_category))
 		var/is_visible = FALSE
 		var/ready_count = 0
 		for_no_type_check(var/decl/tech_node/node, category.nodes)
-			if(files.can_see_node(node))
+			if(!is_visible && files.can_see_node(node))
 				is_visible = TRUE
 			if(files.can_unlock_node(node))
 				ready_count++
-		if(!is_visible)
-			continue
-		tabs += list(alist("name" = category.name, "ready" = ready_count))
-		if(isnull(first_category))
-			first_category = category
-		if(category.name == research_category)
-			. = category
+		if(is_visible)
+			categories[category] = ready_count
 
-	if(isnull(.)) // Either nothing has been selected yet, or it's become hidden.
-		. = first_category
-		research_category = first_category.name
-	data["categories"] = tabs
-	data["selected_category"] = research_category
+	var/decl/hierarchy/tech_category/selected = add_category_tabs(data, categories, research_category)
+	research_category = selected.type
+	return selected
 
 /obj/machinery/computer/rdconsole/proc/get_node_state(decl/tech_node/node)
 	if(node.type in files.unlocked_nodes)
@@ -130,8 +122,9 @@
 // Handles the actions on the research screen which anyone can use.
 // Returns TRUE if the action was one of them, even if it couldn't be done.
 /obj/machinery/computer/rdconsole/proc/handle_research_topic(datum/topic_input/topic)
-	if(topic.has("category"))
-		research_category = topic.get_str("category") // This is checked by select_node_category().
+	var/new_category = get_topic_category(topic)
+	if(isnotnull(new_category))
+		research_category = new_category
 		return TRUE
 
 	if(topic.has("node"))

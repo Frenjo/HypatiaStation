@@ -122,3 +122,105 @@
 		/obj/item/stock_part/capacitor = 1,
 		/obj/item/stack/cable_coil = 5
 	)
+
+/obj/item/circuitboard/gas_cooler
+	name = "circuit board (gas cooling system)"
+	desc = "It connects to a pipe next to it."
+	matter_amounts = /datum/design/circuit/gas_cooler::materials
+	origin_tech = /datum/design/circuit/gas_cooler::req_tech
+	build_path = /obj/machinery/atmospherics/unary/cold_sink/freezer
+	board_type = "machine"
+	frame_desc = "Requires 2 matter bins, 2 micro-lasers, 1 console screen and 1 piece of cable."
+	req_components = list(
+		/obj/item/stock_part/matter_bin = 2,
+		/obj/item/stock_part/micro_laser = 2,
+		/obj/item/stock_part/console_screen = 1,
+		/obj/item/stack/cable_coil = 1
+	)
+
+/obj/item/circuitboard/gas_heater
+	name = "circuit board (gas heating system)"
+	desc = "It connects to a pipe next to it."
+	matter_amounts = /datum/design/circuit/gas_heater::materials
+	origin_tech = /datum/design/circuit/gas_heater::req_tech
+	build_path = /obj/machinery/atmospherics/unary/heat_reservoir/heater
+	board_type = "machine"
+	frame_desc = "Requires 2 matter bins, 2 micro-lasers, 1 console screen and 1 piece of cable."
+	req_components = list(
+		/obj/item/stock_part/matter_bin = 2,
+		/obj/item/stock_part/micro_laser = 2,
+		/obj/item/stock_part/console_screen = 1,
+		/obj/item/stack/cable_coil = 1
+	)
+
+/obj/item/circuitboard/space_heater
+	name = "circuit board (space heater)"
+	matter_amounts = /datum/design/circuit/space_heater::materials
+	origin_tech = /datum/design/circuit/space_heater::req_tech
+	build_path = /obj/machinery/space_heater
+	board_type = "machine"
+	frame_desc = "Requires 1 micro-laser, 1 capacitor and 3 pieces of cable."
+	req_components = list(
+		/obj/item/stock_part/micro_laser = 1,
+		/obj/item/stock_part/capacitor = 1,
+		/obj/item/stack/cable_coil = 3
+	)
+
+/obj/item/circuitboard/suit_storage_unit
+	name = "circuit board (suit storage unit)"
+	matter_amounts = /datum/design/circuit/suit_storage_unit::materials
+	origin_tech = /datum/design/circuit/suit_storage_unit::req_tech
+	build_path = /obj/machinery/suit_storage_unit
+	board_type = "machine"
+	frame_desc = "Requires 1 capacitor, 1 console screen and 5 pieces of cable."
+	req_components = list(
+		/obj/item/stock_part/capacitor = 1,
+		/obj/item/stock_part/console_screen = 1,
+		/obj/item/stack/cable_coil = 5
+	)
+
+/obj/item/circuitboard/suit_cycler
+	name = "circuit board (suit cycler)"
+	matter_amounts = /datum/design/circuit/suit_cycler::materials
+	origin_tech = /datum/design/circuit/suit_cycler::req_tech
+	build_path = /obj/machinery/suit_cycler
+	board_type = "machine"
+	frame_desc = "Requires 1 micro-manipulator, 1 micro-laser, 1 console screen and 5 pieces of cable."
+	req_components = list(
+		/obj/item/stock_part/manipulator = 1,
+		/obj/item/stock_part/micro_laser = 1,
+		/obj/item/stock_part/console_screen = 1,
+		/obj/item/stack/cable_coil = 5
+	)
+	contain_parts = FALSE
+	build_choices = alist(
+		/obj/machinery/suit_cycler = "suit cycler",
+		/obj/machinery/suit_cycler/engineering = "engineering suit cycler",
+		/obj/machinery/suit_cycler/mining = "mining suit cycler",
+		/obj/machinery/suit_cycler/security = "security suit cycler"
+	)
+
+/obj/item/circuitboard/emitter
+	name = "circuit board (emitter)"
+	matter_amounts = /datum/design/circuit/emitter::materials
+	origin_tech = /datum/design/circuit/emitter::req_tech
+	build_path = /obj/machinery/power/emitter
+	board_type = "machine"
+	frame_desc = "Requires 1 micro-laser and 1 micro-manipulator."
+	req_components = list(
+		/obj/item/stock_part/micro_laser = 1,
+		/obj/item/stock_part/manipulator = 1
+	)
+
+/obj/item/circuitboard/field_generator
+	name = "circuit board (field generator)"
+	matter_amounts = /datum/design/circuit/field_generator::materials
+	origin_tech = /datum/design/circuit/field_generator::req_tech
+	build_path = /obj/machinery/field_generator
+	board_type = "machine"
+	frame_desc = "Requires 2 capacitors, 1 micro-laser and 5 pieces of cable."
+	req_components = list(
+		/obj/item/stock_part/capacitor = 2,
+		/obj/item/stock_part/micro_laser = 1,
+		/obj/item/stack/cable_coil = 5
+	)

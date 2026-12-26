@@ -14,7 +14,8 @@
 
 	w_class = WEIGHT_CLASS_BULKY
 
-	origin_tech = alist(/decl/tech/materials = 2, /decl/tech/magnets = 2)
+	matter_amounts = /datum/design/suit_cooling_unit::materials
+	origin_tech = /datum/design/suit_cooling_unit::req_tech
 
 	var/on = 0				//is it turned on?
 	var/cover_open = 0		//is the cover open?

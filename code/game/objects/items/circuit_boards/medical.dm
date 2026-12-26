@@ -114,3 +114,82 @@
 		/obj/item/stock_part/scanning_module = 3,
 		/obj/item/stock_part/console_screen = 1
 	)
+
+/obj/item/circuitboard/chem_dispenser
+	name = "circuit board (chem dispenser)"
+	matter_amounts = /datum/design/circuit/chem_dispenser::materials
+	origin_tech = /datum/design/circuit/chem_dispenser::req_tech
+	build_path = /obj/machinery/chem_dispenser
+	board_type = "machine"
+	frame_desc = "Requires 2 matter bins, 1 capacitor, 1 micro-manipulator, 1 console screen and 1 power cell."
+	req_components = list(
+		/obj/item/stock_part/matter_bin = 2,
+		/obj/item/stock_part/capacitor = 1,
+		/obj/item/stock_part/manipulator = 1,
+		/obj/item/stock_part/console_screen = 1,
+		/obj/item/cell = 1
+	)
+
+/obj/item/circuitboard/chem_master
+	name = "circuit board (ChemMaster 3000)"
+	matter_amounts = /datum/design/circuit/chem_master::materials
+	origin_tech = /datum/design/circuit/chem_master::req_tech
+	build_path = /obj/machinery/chem_master
+	board_type = "machine"
+	frame_desc = "Requires 2 beakers, 1 micro-manipulator and 1 console screen."
+	req_components = list(
+		/obj/item/reagent_holder/glass/beaker = 2,
+		/obj/item/stock_part/manipulator = 1,
+		/obj/item/stock_part/console_screen = 1
+	)
+
+/obj/item/circuitboard/reagentgrinder
+	name = "circuit board (All-In-One Grinder)"
+	matter_amounts = /datum/design/circuit/reagentgrinder::materials
+	origin_tech = /datum/design/circuit/reagentgrinder::req_tech
+	build_path = /obj/machinery/reagentgrinder
+	board_type = "machine"
+	frame_desc = "Requires 1 matter bin and 1 micro-manipulator."
+	req_components = list(
+		/obj/item/stock_part/matter_bin = 1,
+		/obj/item/stock_part/manipulator = 1
+	)
+
+/obj/item/circuitboard/cryo_cell
+	name = "circuit board (cryo cell)"
+	desc = "It connects to a pipe next to it."
+	matter_amounts = /datum/design/circuit/cryo_cell::materials
+	origin_tech = /datum/design/circuit/cryo_cell::req_tech
+	build_path = /obj/machinery/atmospherics/unary/cryo_cell
+	board_type = "machine"
+	frame_desc = "Requires 1 matter bin, 1 console screen and 1 piece of cable."
+	req_components = list(
+		/obj/item/stock_part/matter_bin = 1,
+		/obj/item/stock_part/console_screen = 1,
+		/obj/item/stack/cable_coil = 1
+	)
+
+/obj/item/circuitboard/disease_incubator
+	name = "circuit board (pathogenic incubator)"
+	matter_amounts = /datum/design/circuit/disease_incubator::materials
+	origin_tech = /datum/design/circuit/disease_incubator::req_tech
+	build_path = /obj/machinery/disease_incubator
+	board_type = "machine"
+	frame_desc = "Requires 1 matter bin, 1 micro-laser and 1 console screen."
+	req_components = list(
+		/obj/item/stock_part/matter_bin = 1,
+		/obj/item/stock_part/micro_laser = 1,
+		/obj/item/stock_part/console_screen = 1
+	)
+
+/obj/item/circuitboard/disease_analyser
+	name = "circuit board (disease analyser)"
+	matter_amounts = /datum/design/circuit/disease_analyser::materials
+	origin_tech = /datum/design/circuit/disease_analyser::req_tech
+	build_path = /obj/machinery/disease_analyser
+	board_type = "machine"
+	frame_desc = "Requires 2 scanning modules and 1 console screen."
+	req_components = list(
+		/obj/item/stock_part/scanning_module = 2,
+		/obj/item/stock_part/console_screen = 1
+	)

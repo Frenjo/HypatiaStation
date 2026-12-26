@@ -9,6 +9,9 @@
 	density = TRUE
 	req_access = list(ACCESS_ENGINE_EQUIP)
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/emitter
+
 	power_usage = alist(
 		USE_POWER_IDLE = 10,
 		USE_POWER_ACTIVE = 300
@@ -33,6 +36,12 @@
 	message_admins("Emitter deleted at ([x],[y],[z] - <A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)",0,1)
 	log_game("Emitter deleted at ([x],[y],[z])")
 	investigate_log("<font color='red'>deleted</font> at ([x],[y],[z])","singulo")
+	return ..()
+
+/obj/machinery/power/emitter/can_dismantle(mob/user)
+	if(state != 0)
+		to_chat(user, SPAN_WARNING("\The [src] needs to be unfastened from the floor first."))
+		return FALSE
 	return ..()
 
 /obj/machinery/power/emitter/get_examine_text()

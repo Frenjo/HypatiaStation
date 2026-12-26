@@ -9,7 +9,8 @@
 	icon_state = "autopsy"
 	obj_flags = OBJ_FLAG_CONDUCT
 	w_class = WEIGHT_CLASS_TINY
-	origin_tech = alist(/decl/tech/materials = 1, /decl/tech/biotech = 1)
+	matter_amounts = /datum/design/medical/autopsy_scanner::materials
+	origin_tech = /datum/design/medical/autopsy_scanner::req_tech
 	var/list/datum/autopsy_data_scanner/wdata = list()
 	var/list/datum/autopsy_data_scanner/chemtraces = list()
 	var/target_name = null

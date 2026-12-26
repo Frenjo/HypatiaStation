@@ -8,6 +8,9 @@
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "dispenser"
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/chem_dispenser
+
 	power_state = USE_POWER_OFF
 	power_usage = alist(
 		USE_POWER_IDLE = 40
@@ -196,6 +199,17 @@
 	add_fingerprint(usr)
 	return TRUE // update UIs attached to this object
 
+// Newly built ones need to recharge first.
+/obj/machinery/chem_dispenser/take_frame_parts(atom/frame, keep_inside = TRUE)
+	. = ..()
+	energy = 0
+
+/obj/machinery/chem_dispenser/can_dismantle(mob/user)
+	if(length(broken_requirements))
+		to_chat(user, SPAN_WARNING("\The [src] needs to be fixed first."))
+		return FALSE
+	return ..()
+
 /obj/machinery/chem_dispenser/attack_by(obj/item/I, mob/user)
 	if(isrobot(user))
 		return ..()
@@ -242,6 +256,7 @@
 	icon_state = "soda_dispenser"
 	name = "soda fountain"
 	desc = "A drink fabricating machine, capable of producing many sugary drinks with just one touch."
+	board_path = /obj/item/circuitboard/chem_dispenser/soda
 	ui_title = "Soda Dispens-o-matic"
 	energy = 100
 	accept_glass = 1
@@ -271,6 +286,7 @@
 /obj/machinery/chem_dispenser/beer
 	icon_state = "booze_dispenser"
 	name = "booze dispenser"
+	board_path = /obj/item/circuitboard/chem_dispenser/booze
 	ui_title = "Booze Portal 9001"
 	energy = 100
 	accept_glass = 1
@@ -312,6 +328,9 @@
 	anchored = TRUE
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "mixer0"
+
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/chem_master
 
 	power_usage = alist(
 		USE_POWER_IDLE = 20
@@ -617,6 +636,7 @@
 
 /obj/machinery/chem_master/condimaster
 	name = "CondiMaster 3000"
+	board_path = /obj/item/circuitboard/chem_master/condimaster
 	condi = 1
 
 ////////////////////////////////////////////////////////////////////////
@@ -885,6 +905,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/reagentgrinder
+
 	power_usage = alist(
 		USE_POWER_IDLE = 5,
 		USE_POWER_ACTIVE = 100
@@ -938,7 +961,15 @@
 
 /obj/machinery/reagentgrinder/initialise()
 	. = ..()
-	beaker = new /obj/item/reagent_holder/glass/beaker/large(src)
+	if(!newly_built)
+		beaker = new /obj/item/reagent_holder/glass/beaker/large(src)
+	update_icon()
+
+/obj/machinery/reagentgrinder/can_dismantle(mob/user)
+	if(inuse)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
+	return ..()
 
 /obj/machinery/reagentgrinder/update_icon()
 	icon_state = "juicer" + num2text(isnotnull(beaker))

@@ -105,3 +105,30 @@
 	build_type = DESIGN_TYPE_PROTOLATHE
 	materials = alist(/decl/material/steel = 0.25 MATERIAL_SHEETS, /decl/material/glass = 0.5 MATERIAL_SHEETS)
 	build_path = /obj/item/gps
+
+/datum/design/night_vision_goggles
+	name = "Tool Design (Night Vision Goggles)"
+	desc = "Goggles that let you see further in the dark."
+	req_tech = alist(/decl/tech/magnets = 4, /decl/tech/engineering = 3)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(
+		/decl/material/plastic = 0.5 MATERIAL_SHEETS, /decl/material/glass = 0.5 MATERIAL_SHEETS,
+		/decl/material/uranium = 0.25 MATERIAL_SHEETS
+	)
+	build_path = /obj/item/clothing/glasses/night
+
+/datum/design/material_scanners
+	name = "Tool Design (Optical Material Scanners)"
+	desc = "Glasses that let you see objects through walls."
+	req_tech = alist(/decl/tech/magnets = 3, /decl/tech/engineering = 3)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/plastic = 0.5 MATERIAL_SHEETS, /decl/material/glass = 0.5 MATERIAL_SHEETS)
+	build_path = /obj/item/clothing/glasses/material
+
+/datum/design/suit_cooling_unit
+	name = "Tool Design (Portable Suit Cooling Unit)"
+	desc = "Keeps whoever is inside of a space suit cool."
+	req_tech = alist(/decl/tech/materials = 2, /decl/tech/magnets = 2)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/steel = 4 MATERIAL_SHEETS, /decl/material/glass = 1 MATERIAL_SHEET)
+	build_path = /obj/item/suit_cooling_unit

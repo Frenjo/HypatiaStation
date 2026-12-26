@@ -6,6 +6,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/seed_extractor
+
 /obj/machinery/seed_extractor/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/reagent_holder/food/snacks/grown) || istype(I, /obj/item/grown))
 		var/obj/item/grown/F = I // Edible produce isn't a subtype of this, but it has all of the same vars.

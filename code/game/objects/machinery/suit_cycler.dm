@@ -9,7 +9,8 @@
 	icon = 'icons/obj/suitstorage.dmi'
 	icon_state = "suitstorage000000100"
 
-	machinery_flags = MACHINERY_FLAG_HAS_PANEL
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/suit_cycler
 
 	req_access = list(ACCESS_CAPTAIN, ACCESS_BRIDGE)
 
@@ -42,6 +43,15 @@
 
 /obj/machinery/suit_cycler/Destroy()
 	QDEL_NULL(wires)
+	return ..()
+
+/obj/machinery/suit_cycler/can_dismantle(mob/user)
+	if(isnotnull(occupant))
+		FEEDBACK_EMPTY_FIRST(user)
+		return FALSE
+	if(active || (locked && !emagged))
+		to_chat(user, SPAN_WARNING("\The [src] is locked."))
+		return FALSE
 	return ..()
 
 /obj/machinery/suit_cycler/engineering

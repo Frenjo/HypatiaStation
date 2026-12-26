@@ -6,6 +6,9 @@
 	icon = 'icons/obj/machines/virology.dmi'
 	icon_state = "analyser"
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/radiocarbon_spectrometer
+
 	power_usage = alist(
 		USE_POWER_IDLE = 20,
 		USE_POWER_ACTIVE = 300
@@ -59,6 +62,12 @@
 	coolant_reagents_purity[/datum/reagent/cryoxadone] = 0.9
 	coolant_reagents_purity[/datum/reagent/coolant] = 1
 	coolant_reagents_purity[/datum/reagent/adminordrazine] = 2
+
+/obj/machinery/radiocarbon_spectrometer/can_dismantle(mob/user)
+	if(scanning)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
+	return ..()
 
 /obj/machinery/radiocarbon_spectrometer/attack_hand(mob/user)
 	ui_interact(user)

@@ -6,6 +6,9 @@
 	density = TRUE
 	anchored = TRUE
 
+	machinery_flags = MACHINERY_FLAG_HAS_PANEL | MACHINERY_FLAG_CAN_DISMANTLE
+	board_path = /obj/item/circuitboard/biogenerator
+
 	power_usage = alist(
 		USE_POWER_IDLE = 40
 	)
@@ -18,7 +21,15 @@
 /obj/machinery/biogenerator/initialise()
 	. = ..()
 	create_reagents(1000)
-	beaker = new /obj/item/reagent_holder/glass/beaker/large(src)
+	if(!newly_built)
+		beaker = new /obj/item/reagent_holder/glass/beaker/large(src)
+	update_icon()
+
+/obj/machinery/biogenerator/can_dismantle(mob/user)
+	if(processing)
+		FEEDBACK_WAIT_TO_FINISH(user)
+		return FALSE
+	return ..()
 
 /obj/machinery/biogenerator/on_reagent_change()			//When the reagents change, change the icon as well.
 	update_icon()
