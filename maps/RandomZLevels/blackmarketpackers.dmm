@@ -7,7 +7,7 @@
 "ag" = (/turf/closed/wall/shuttle{icon_state = "swall14"; tag = "icon-swall14"},/area/away_mission/BMPship3)
 "ah" = (/turf/closed/wall/shuttle/corner/exterior/white/ne,/area/away_mission/BMPship3)
 "ai" = (/obj/structure/window/reinforced{dir = 4},/obj/structure/window/reinforced{dir = 1},/obj/structure/window/reinforced{dir = 8},/obj/structure/grille,/turf/open/floor/reinforced,/area/away_mission/BMPship3)
-"aj" = (/obj/machinery/porta_turret{dir = 8; emagged = 1; installation = /obj/item/gun/energy/lasercannon},/turf/open/floor/reinforced,/area/away_mission/BMPship3)
+"aj" = (/obj/machinery/turret/portable{dir = 8; emagged = 1; installation = /obj/item/gun/energy/lasercannon},/turf/open/floor/reinforced,/area/away_mission/BMPship3)
 "ak" = (/turf/open/floor/reinforced,/area/away_mission/BMPship3)
 "am" = (/obj/machinery/light/small{dir = 8},/turf/open/floor/plating/metal,/area/away_mission/BMPship3)
 "an" = (/turf/closed/wall/shuttle/corner/interior/white/sw{icon_state = "swall_plating"},/turf/closed/wall/shuttle{icon_state = "swall_f5"; tag = "icon-swall_f5"},/area/away_mission/BMPship3)

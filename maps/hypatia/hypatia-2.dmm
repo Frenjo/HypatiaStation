@@ -1260,7 +1260,7 @@
 /turf/space,
 /area/turret_protected/tcomsat)
 "vf" = (
-/obj/machinery/turret{
+/obj/machinery/turret/ai{
 	dir = 8
 	},
 /obj/structure/sign/securearea{
@@ -1815,7 +1815,7 @@
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/entrance)
 "Cl" = (
-/obj/machinery/turret{
+/obj/machinery/turret/ai{
 	lasers = 1;
 	lasertype = 2
 	},
@@ -3026,7 +3026,7 @@
 /turf/open/floor/tiled/grey,
 /area/external/tcomsat/computer)
 "XG" = (
-/obj/machinery/turret{
+/obj/machinery/turret/ai{
 	dir = 4
 	},
 /obj/structure/sign/securearea{

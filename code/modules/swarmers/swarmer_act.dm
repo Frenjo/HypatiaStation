@@ -36,7 +36,7 @@
 	to_chat(sammy, SPAN_WARNING("This object does not contain enough materials to work with."))
 	return FALSE
 
-/obj/machinery/porta_turret/swarmer_act(mob/living/simple/hostile/swarmer/sammy)
+/obj/machinery/turret/portable/swarmer_act(mob/living/simple/hostile/swarmer/sammy)
 	to_chat(sammy, SPAN_WARNING("Attempting to dismantle this machine would result in an immediate counterattack. Aborting."))
 	return FALSE
 

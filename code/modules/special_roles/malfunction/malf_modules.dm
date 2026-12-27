@@ -54,7 +54,7 @@ rcd light flash thingy on matter drain
 	set name = "Upgrade Turrets"
 
 	usr.verbs -= /client/proc/upgrade_turrets
-	FOR_MACHINES_SUBTYPED(turret, /obj/machinery/turret)
+	FOR_MACHINES_SUBTYPED(turret, /obj/machinery/turret/ai)
 		turret.health += 30
 		turret.shot_delay = 20
 

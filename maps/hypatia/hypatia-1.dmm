@@ -7044,7 +7044,7 @@
 /turf/open/floor/tiled/grey,
 /area/station/hallway/primary/port)
 "cwF" = (
-/obj/machinery/turret{
+/obj/machinery/turret/ai{
 	dir = 4
 	},
 /obj/machinery/light/small{
@@ -15614,7 +15614,7 @@
 /turf/open/floor/tiled/white,
 /area/station/medical/aft)
 "fBJ" = (
-/obj/machinery/turret{
+/obj/machinery/turret/ai{
 	dir = 4
 	},
 /turf/open/floor/circuit_grid/blue,
@@ -26422,7 +26422,7 @@
 /turf/open/floor/wood,
 /area/station/crew/theatre)
 "jgt" = (
-/obj/machinery/turret{
+/obj/machinery/turret/ai{
 	dir = 8
 	},
 /obj/machinery/light/small{
@@ -32047,7 +32047,7 @@
 	},
 /area/turret_protected/ai_upload_foyer)
 "ljW" = (
-/obj/machinery/turret{
+/obj/machinery/turret/ai{
 	dir = 8
 	},
 /turf/open/floor/circuit_grid/blue,
@@ -43607,7 +43607,7 @@
 /turf/open/floor/tiled/white,
 /area/station/medical/ward)
 "piz" = (
-/obj/machinery/turret,
+/obj/machinery/turret/ai,
 /turf/open/floor/circuit_grid/blue,
 /area/turret_protected/ai_chamber)
 "pjh" = (
@@ -47483,7 +47483,7 @@
 /turf/open/floor/tiled/dark,
 /area/station/security/armoury)
 "qDT" = (
-/obj/machinery/turret,
+/obj/machinery/turret/ai,
 /obj/machinery/air_alarm{
 	name = "north bump";
 	pixel_y = 24
@@ -63871,7 +63871,7 @@
 /turf/open/floor/tiled/grey,
 /area/external/prison/control)
 "wzv" = (
-/obj/machinery/turret{
+/obj/machinery/turret/ai{
 	dir = 1
 	},
 /turf/open/floor/circuit_grid/blue,
