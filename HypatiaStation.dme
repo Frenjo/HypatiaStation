@@ -1956,6 +1956,7 @@
 #include "code\modules\projectiles\projectile\bullets.dm"
 #include "code\modules\projectiles\projectile\change.dm"
 #include "code\modules\projectiles\projectile\force.dm"
+#include "code\modules\projectiles\projectile\magic.dm"
 #include "code\modules\projectiles\projectile\special.dm"
 #include "code\modules\projectiles\projectile\energy\_energy.dm"
 #include "code\modules\projectiles\projectile\energy\flora.dm"

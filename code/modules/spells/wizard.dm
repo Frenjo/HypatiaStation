@@ -10,21 +10,7 @@
 	invocation_type = "shout"
 	max_targets = 0
 
-	proj_icon_state = "magicm"
-	proj_name = "a magic missile"
-	proj_lingering = TRUE
-	proj_type = /datum/action/spell/targeted/inflict_handler/magic_missile
-
-	proj_lifespan = 20
-	proj_step_delay = 5
-
-	proj_trail = TRUE
-	proj_trail_lifespan = 5
-	proj_trail_icon_state = "magicmd"
-
-/datum/action/spell/targeted/inflict_handler/magic_missile
-	amt_weakened = 5
-	amt_dam_fire = 10
+	projectile_type = /obj/projectile/magic/missile
 
 
 /datum/action/spell/targeted/genetic/mutate
@@ -223,17 +209,8 @@
 	clothes_req = FALSE
 	invocation = "ONI SOMA"
 	invocation_type = "shout"
-	range = 20
 
-	proj_icon_state = "fireball"
-	proj_name = "a fireball"
-	proj_type = /datum/action/spell/turf/fireball
-
-	proj_lifespan = 200
-
-/datum/action/spell/turf/fireball/cast(list/targets, mob/living/user)
-	for(var/turf/T in targets)
-		explosion(T, -1, 1, 2, 3)
+	projectile_type = /obj/projectile/magic/fireball
 
 /datum/action/spell/targeted/inflict_handler/fireball
 	amt_dam_brute = 20

@@ -106,6 +106,8 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='tweak'>Knives, kitchen knives, cleavers and scalpels can now all do the same jobs. They can slice food, butcher animals, cut up meat and potatoes, carve pumpkins, corn cobs and books, and cut the hair off hides.</li>
 		<li class='tweak'>Hatchets, fire axes, circular saws and energy weapons can now all do the same jobs too. They can chop logs, clear jungle bushes, carve pumpkins and corn cobs, cut the hair off hides, and roughly slice food. Fire axes need to be held in both hands for this, and energy weapons need to be switched on.</li>
 		<li class='tweak'>Choosing a spell's target, or where to teleport to, can now be cancelled without wasting the spell.</li>
+		<li class='tweak'>Magic Missile and Fireball now fire real projectiles. Magic Missiles can be blocked by shields, fly over tables and damage exosuits, but stop at walls and windows instead of trying to go around them.</li>
+		<li class='tweak'>Magic Missile and Fireball hits now show up in the attack logs.</li>
 		<li class='imageadd'>Added spell button sprites from /tg/station and Baystation12.</li>
 		<li class='bugfix'>Fixed EMPs turning the AI's turrets off until somebody uses their control panel. They now recover by themselves within a minute, and keep their lethal setting.</li>
 		<li class='bugfix'>Fixed EMPs taking up to a minute to affect everything if they hit a portable turret.</li>
@@ -116,6 +118,7 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='bugfix'>Fixed cutting the hair off a hide using up two of them, or giving an extra one, if there are already hairless ones where you're standing.</li>
 		<li class='bugfix'>Fixed jetpacks not changing how they look on your back when their thrust is turned on or off.</li>
 		<li class='bugfix'>Fixed spells which need a target being wasted if there's nobody nearby, and Fireball never recharging if it's cast while facing the edge of the map from close by.</li>
+		<li class='bugfix'>Fixed Fireball always flying south if it's cast right next to a wall. It now explodes there instead, so be careful.</li>
 		<li class='bugfix'>Fixed the wizard's spellbook showing the wrong recharge times for various spells.</li>
 		<li class='spellcheck'>Fixed a typo in the name of the Lesser Construction spell.</li>
 	</ul>

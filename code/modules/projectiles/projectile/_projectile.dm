@@ -47,6 +47,7 @@
 	var/speed = 1 // How many tiles it moves every tenth of a second.
 	var/range = 50 // How many tiles it can still travel before it disappears.
 	var/angle = 0 // The direction it's going in, in degrees clockwise from north.
+	var/homing = FALSE // Whether it turns to follow whatever it was fired at.
 	var/tmp/moving = FALSE // Whether it's being moved by the projectiles process.
 	var/tmp/redirected = FALSE // Whether it was sent somewhere else by the last thing it hit.
 	var/tmp/arrives_at = 0 // When it'll reach the edge of the tile that it's on.
@@ -246,8 +247,18 @@
 	offset_y += vector_y * edge_distance - next_y * world.icon_size
 	pixel_x = offset_x
 	pixel_y = offset_y
+	if(homing)
+		home_in()
 	cross_tile()
 	return TRUE
+
+// Turns us to face whatever we were fired at, as it could've moved since the last tile.
+// If we've been reflected then there's only a turf to aim for, so we carry on in a straight line instead.
+/obj/projectile/proc/home_in()
+	var/turf/target_turf = GET_TURF(original)
+	if(isnull(target_turf) || isturf(original) || target_turf.z != z || (original in permutated))
+		return
+	set_angle(Get_Angle(src, target_turf))
 
 // Moves us onto the next tile, hitting whatever's in the way.
 /obj/projectile/proc/enter_turf(turf/next_turf)
