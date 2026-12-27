@@ -35,11 +35,7 @@ The code that the abilities share. Each ability is in its own file in this folde
 /datum/action/ninja/ability/trigger()
 	. = ..()
 	if(.)
-		pressed()
-
-// Called when the button is pressed, if the ability can be used.
-/datum/action/ninja/ability/proc/pressed()
-	activate()
+		activate()
 
 /*
  * activate()
@@ -84,55 +80,27 @@ The code that the abilities share. Each ability is in its own file in this folde
 
 //=======//TARGETED ABILITIES//=======//
 
-/*
- * These are turned on by their button and then used on whatever the ninja clicks with an empty hand.
- * The click comes from the gloves, see /obj/item/clothing/gloves/ninja/Touch().
- */
+// These are used on whatever the ninja clicks after pressing their button, see aim_at().
 /datum/action/ninja/ability/targeted
-	/// What the ninja is told when they press the button.
-	var/instructions = null
 	/// What the targets are called when an AI can't find any.
 	var/target_description = "targets"
 
-/datum/action/ninja/ability/targeted/Destroy()
-	if(is_active())
-		var/obj/item/clothing/suit/space/ninja/suit = target
-		suit.n_gloves.selected_ability = null
-	return ..()
+/datum/action/ninja/ability/targeted/needs_aiming()
+	return TRUE
 
 /datum/action/ninja/ability/targeted/is_active()
-	var/obj/item/clothing/suit/space/ninja/suit = target
-	return suit?.n_gloves?.selected_ability == src
+	return is_aiming()
 
-/datum/action/ninja/ability/targeted/trigger()
-	if(is_active()) // This can always be cancelled, even if it can't be used any more.
-		select(FALSE)
-		to_chat(owner, SPAN_INFO("You decide not to use [name]."))
-		return TRUE
-	return ..()
-
-/datum/action/ninja/ability/targeted/pressed()
-	select(TRUE)
-	to_chat(owner, SPAN_INFO("[instructions] Press the button again to cancel."))
-
-// Sets if this will be used on the next thing that the ninja clicks.
-/datum/action/ninja/ability/targeted/proc/select(selected)
-	var/obj/item/clothing/suit/space/ninja/suit = target
-	suit.n_gloves.selected_ability = selected ? src : null
-	suit.update_actions()
-
-// Called when the ninja clicks something while this is turned on.
-/datum/action/ninja/ability/targeted/proc/click_on(atom/clicked)
-	var/atom/chosen = get_target(clicked)
-	if(isnull(chosen))
-		to_chat(owner, SPAN_WARNING("You cannot use [name] on that."))
+/datum/action/ninja/ability/targeted/aim_at(atom/clicked)
+	if(owner.is_stopped() || owner.restrained() || !isturf(owner.loc))
+		to_chat(owner, SPAN_WARNING("You can't use [name] at the moment."))
 		return
-	if(activate(chosen))
-		select(FALSE)
+	owner.face_atom(clicked)
+	..()
 
-// Returns what the ability should be used on when the ninja clicks the provided thing, or null if it can't be.
-/datum/action/ninja/ability/targeted/proc/get_target(atom/clicked)
-	return null
+/datum/action/ninja/ability/targeted/use_on(atom/chosen)
+	if(!activate(chosen))
+		start_aiming() // It didn't work, so they can try again.
 
 // Returns a list of things which an AI could use this on.
 /datum/action/ninja/ability/targeted/proc/get_nearby_targets()

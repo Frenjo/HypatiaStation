@@ -31,14 +31,9 @@
 	var/min_drain = 200
 	/// The most power that can be drained each second.
 	var/max_drain = 400
-	/// The targeted ability which will be used on the next thing that the ninja clicks, if any.
-	var/datum/action/ninja/ability/targeted/selected_ability = null
 
 // What the gloves do depends on what they touched, see attack_ninja() on each thing.
 /obj/item/clothing/gloves/ninja/Touch(atom/A, proximity)
-	if(isnotnull(selected_ability))
-		selected_ability.click_on(A)
-		return TRUE
 	if(!proximity || !interaction || draining)
 		return FALSE
 

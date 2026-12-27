@@ -99,6 +99,7 @@
 		return FALSE
 	if(needs_aiming())
 		start_aiming()
+		to_chat(owner, SPAN_INFO("Click on a target to use [name], or press the button again to cancel."))
 		return FALSE
 	return TRUE
 
@@ -170,7 +171,6 @@
 	owner.aimed_action = src
 	owner.update_mouse_cursor()
 	update_button()
-	to_chat(owner, SPAN_INFO("Click on a target to use [name], or press the button again to cancel."))
 
 /datum/action/proc/stop_aiming()
 	owner.aimed_action = null

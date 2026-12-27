@@ -10,9 +10,8 @@ Throwing the net, see ninja/energy_net.dm for the net itself.
 	name = "Energy Net"
 	button_icon_state = "energy_net"
 	energy_cost = 7000 // This should be most of a standard battery, since it takes somebody out of the round.
-	instructions = "Click who you want to catch with an empty hand."
 
-/datum/action/ninja/ability/targeted/energy_net/get_target(atom/clicked)
+/datum/action/ninja/ability/targeted/energy_net/get_aimed_target(atom/clicked)
 	return (iscarbon(clicked) && (clicked in oview(owner))) ? clicked : null
 
 /datum/action/ninja/ability/targeted/energy_net/get_nearby_targets()

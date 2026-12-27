@@ -10,10 +10,9 @@
 	button_icon_state = "phase_shift"
 	energy_cost = 400
 	cancels_stealth = TRUE
-	instructions = "Click where you want to go with an empty hand."
 	target_description = "destinations"
 
-/datum/action/ninja/ability/targeted/phase_shift/get_target(atom/clicked)
+/datum/action/ninja/ability/targeted/phase_shift/get_aimed_target(atom/clicked)
 	var/turf/destination = GET_TURF(clicked)
 	return (destination in oview(owner)) ? destination : null
 
