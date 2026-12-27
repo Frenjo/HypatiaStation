@@ -70,31 +70,23 @@
 	var/list/datum/action/spell/victim_spells = victim.get_spells()
 
 	//MIND TRANSFER BEGIN
-	if(length(caster.mind.special_verbs))//If the caster had any special verbs, remove them from the mob verb list.
-		for(var/V in caster.mind.special_verbs)//Since the caster is using an object spell system, this is mostly moot.
-			caster.verbs -= V//But a safety nontheless.
-
-	if(length(victim.mind.special_verbs))//Now remove all of the victim's verbs.
-		for(var/V in victim.mind.special_verbs)
-			victim.verbs -= V
+	// So do any special verbs that belong to their minds, such as a mime's.
+	caster.verbs.Remove(caster.mind.special_verbs)
+	victim.verbs.Remove(victim.mind.special_verbs)
 
 	var/mob/dead/ghost/ghost = victim.ghostize(0)
 	caster.mind.transfer_to(victim)
 	for_no_type_check(var/datum/action/spell/spell, caster_spells)
 		spell.grant(victim)
 
-	if(length(victim.mind.special_verbs))//To add all the special verbs for the original caster.
-		for(var/V in caster.mind.special_verbs)//Not too important but could come into play.
-			caster.verbs += V
-
 	ghost.mind.transfer_to(caster)
 	caster.key = ghost.key	//have to transfer the key since the mind was not active
 	for_no_type_check(var/datum/action/spell/spell, victim_spells)
 		spell.grant(caster)
 
-	if(length(caster.mind.special_verbs))//If they had any special verbs, we add them here.
-		for(var/V in caster.mind.special_verbs)
-			caster.verbs += V
+	// Each of these is in the other's body now.
+	caster.verbs.Add(caster.mind.special_verbs)
+	victim.verbs.Add(victim.mind.special_verbs)
 	//MIND TRANSFER END
 
 	//Here we paralyze both mobs and knock them out for a time.

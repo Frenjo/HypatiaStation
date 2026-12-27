@@ -135,6 +135,9 @@
 /obj/machinery/late_initialise()
 	. = ..()
 	refresh_parts()
+	// When a map is being set up, its areas tell all of their machines whether there's any power instead.
+	if(!global.PCinitialisation.initialising_map && isnotnull(current_area))
+		power_change()
 
 /obj/machinery/Destroy()
 	set_current_area(null)
@@ -488,6 +491,25 @@
  */
 /obj/machinery/proc/get_board_settings()
 	return list(nameof(name), nameof(desc))
+
+/*
+ * heat_surroundings()
+ *
+ * Warms the surrounding air towards the provided temperature, using the machine's idle power.
+ * This heats the room's air directly, as merging a small amount of warm air back into it can lose the heat.
+ */
+/obj/machinery/proc/heat_surroundings(target_temperature)
+	if(stat & (NOPOWER | BROKEN))
+		return
+	var/turf/open/T = loc
+	if(!istype(T))
+		return
+	var/datum/gas_mixture/environment = T.return_air()
+	if(environment.temperature >= target_temperature)
+		return
+
+	// This can't produce more heat than the power that it draws.
+	environment.add_thermal_energy(min(environment.get_thermal_energy_change(target_temperature), power_usage[USE_POWER_IDLE]))
 
 /obj/machinery/proc/refresh_parts() //Placeholder proc for machines that are built using frames.
 	return FALSE

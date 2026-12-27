@@ -222,32 +222,6 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/telecoms/telecoms_list)
 	else
 		// If the machine is on, ready to produce heat, and has positive traffic, genn some heat
 		if(on && traffic > 0)
-			//produce_heat(heatgen)
-			produce_heat(operating_temperature)
+			if(isnotnull(operating_temperature)) // Some of these don't get warm.
+				heat_surroundings(operating_temperature)
 			delay = initial(delay)
-
-/obj/machinery/telecoms/proc/produce_heat(/*heat_amt*/new_temperature)
-	//if(heatgen == 0)
-	//	return
-	if(isnull(new_temperature))
-		return
-
-	if(!(stat & (NOPOWER|BROKEN))) //Blatently stolen from space heater.
-		var/turf/open/L = loc
-		if(istype(L))
-			var/datum/gas_mixture/env = L.return_air()
-			//if(env.temperature < (heat_amt+T0C))
-			if(env.temperature < new_temperature)
-				var/transfer_moles = 0.25 * env.total_moles
-				var/datum/gas_mixture/removed = env.remove(transfer_moles)
-				if(removed)
-					/*
-					var/heat_capacity = removed.heat_capacity()
-					if(heat_capacity == 0 || heat_capacity == null)
-						heat_capacity = 1
-					removed.temperature = min((removed.temperature*heat_capacity + heating_power)/heat_capacity, 1000)
-					*/
-					var/heat_produced = min(removed.get_thermal_energy_change(new_temperature), power_usage[USE_POWER_IDLE])	//obviously can't produce more heat than the machine draws from it's power source
-					removed.add_thermal_energy(heat_produced)
-
-				env.merge(removed)

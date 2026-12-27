@@ -135,17 +135,7 @@
 
 // Warms the surrounding air towards the operating temperature. This happens regularly, and whenever a console syncs with this.
 /obj/machinery/r_n_d/server/proc/produce_heat()
-	if(stat & (NOPOWER | BROKEN))
-		return
-	var/turf/open/T = loc
-	if(!istype(T))
-		return
-	var/datum/gas_mixture/environment = T.return_air()
-	if(environment.temperature >= operating_temperature)
-		return
-
-	// This can't produce more heat than the power that it draws.
-	environment.add_thermal_energy(min(environment.get_thermal_energy_change(operating_temperature), power_usage[USE_POWER_IDLE]))
+	heat_surroundings(operating_temperature)
 
 /obj/machinery/r_n_d/server/on_panel_toggled(mob/user)
 	icon_state = panel_open ? "server_o" : "server"

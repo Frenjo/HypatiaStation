@@ -36,6 +36,10 @@
 		icon_state = initial(icon_state)
 		handle_inactive()
 
+// These make their own power, so they have to be usable in rooms which don't have any.
+/obj/machinery/power/port_gen/power_change()
+	return
+
 /obj/machinery/power/port_gen/attack_hand(mob/user)
 	. = ..()
 	if(.)

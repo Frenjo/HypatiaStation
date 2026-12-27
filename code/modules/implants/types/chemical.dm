@@ -71,7 +71,7 @@ the implant may become unstable and either pre-maturely inject the subject or si
 /obj/item/implant/adrenalin
 	name = "adrenalin implant"
 	desc = "Removes all stuns and knockdowns."
-	var/uses
+	var/uses = 3
 
 /obj/item/implant/adrenalin/get_data()
 	var/dat = {"
@@ -99,7 +99,7 @@ the implant may become unstable and either pre-maturely inject the subject or si
 
 /obj/item/implant/adrenalin/implanted(mob/source)
 	source.mind.store_memory("A implant can be activated by using the pale emote, <B>say *pale</B> to attempt to activate.", 0, 0)
-	to_chat(source, "The implanted freedom implant can be activated by using the pale emote, <B>say *pale</B> to attempt to activate.")
+	to_chat(source, "The implanted adrenalin implant can be activated by using the pale emote, <B>say *pale</B> to attempt to activate.")
 	return TRUE
 
 // Implanter
