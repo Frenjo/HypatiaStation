@@ -11,8 +11,8 @@
 	filling_color = "#FF1C1C"
 	bitesize = 3
 
-/obj/item/reagent_holder/food/snacks/meat/slab/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/kitchenknife))
+/obj/item/reagent_holder/food/snacks/meat/slab/attack_tool(obj/item/tool, mob/user)
+	if(isknife(tool))
 		var/turf/T = GET_TURF(src)
 		new /obj/item/reagent_holder/food/snacks/meat/rawcutlet(T)
 		new /obj/item/reagent_holder/food/snacks/meat/rawcutlet(T)

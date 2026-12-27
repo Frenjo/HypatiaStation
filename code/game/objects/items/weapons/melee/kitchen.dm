@@ -102,6 +102,7 @@
 	sharp = 1
 	edge = 1
 	hostile_use = TRUE
+	tool_types = alist(/decl/tool/knife = 1)
 
 /obj/item/kitchen/utensil/knife/suicide_act(mob/user)
 	user.visible_message(pick( \
@@ -126,14 +127,6 @@
 	force = 10.0
 	throwforce = 10.0
 
-/obj/item/kitchen/utensil/knife/attack(mob/target, mob/living/user)
-	if(user.fumbles())
-		to_chat(user, SPAN_WARNING("You somehow manage to cut yourself with \the [src]."))
-		user.take_organ_damage(20)
-		return
-	playsound(loc, 'sound/weapons/melee/bladeslice.ogg', 50, 1, -1)
-	return ..()
-
 /*
  * Kitchen knives
  */
@@ -152,6 +145,7 @@
 	matter_amounts = /datum/design/autolathe/kitchen_knife::materials
 	origin_tech = /datum/design/autolathe/kitchen_knife::req_tech
 	attack_verb = list("slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
+	tool_types = alist(/decl/tool/knife = 1)
 
 /obj/item/kitchenknife/suicide_act(mob/user)
 	user.visible_message(pick( \
@@ -187,6 +181,7 @@
 	sharp = 1
 	edge = 1
 	hostile_use = TRUE
+	tool_types = alist(/decl/tool/knife = 1)
 
 /obj/item/butch/attack(mob/living/carbon/M, mob/living/carbon/user)
 	playsound(loc, 'sound/weapons/melee/bladeslice.ogg', 50, 1, -1)

@@ -35,26 +35,27 @@
 	icon_state = "xeno"
 
 // Step one - dehairing.
-/obj/item/stack/sheet/animalhide/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/kitchenknife) || istype(I, /obj/item/kitchen/utensil/knife) || istype(I, /obj/item/twohanded/fireaxe) || istype(I, /obj/item/hatchet))
-		//visible message on mobs is defined as visible_message(var/message, var/self_message, var/blind_message)
-		user.visible_message(
-			SPAN_INFO("[user] starts cutting the hair off \the [src]."),
-			SPAN_INFO("You start cutting the hair off \the [src]."),
-			SPAN_WARNING("You hear the sound of a knife rubbing against flesh.")
-		)
-		if(do_after(user, 5 SECONDS))
+/obj/item/stack/sheet/animalhide/attack_tool(obj/item/tool, mob/user)
+	var/decl/tool/blade = get_blade_type(tool)
+	if(isnotnull(blade))
+		if(blade.do_job(
+			tool, user, src, 5 SECONDS,
+			message = SPAN_INFO("You start cutting the hair off \the [src]."),
+			others_message = SPAN_INFO("[user] starts cutting the hair off \the [src]."),
+			heard_message = SPAN_WARNING("You hear the sound of a knife rubbing against flesh.")
+		))
 			to_chat(user, SPAN_INFO("You cut the hair from the [singular_name]."))
 			// Try locating an existing stack on the tile and add to there if possible
 			for(var/obj/item/stack/sheet/hairlesshide/sheet in user.loc)
 				if(sheet.amount < 50)
 					sheet.amount++
 					use(1)
-					break
+					return TRUE
 			// If it gets to here it means it did not find a suitable stack on the tile.
 			new /obj/item/stack/sheet/hairlesshide(user.loc, 1)
 			use(1)
 		return TRUE
+
 	return ..()
 
 //Step two - washing..... it's actually in washing machine code.

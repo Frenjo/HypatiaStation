@@ -235,6 +235,21 @@
 
 	adjustBruteLoss(damage)
 
+/mob/living/simple/attack_tool(obj/item/tool, mob/user)
+	. = ..()
+	if(.)
+		return
+
+	// Butchering, if the animal has meat and is dead.
+	if(isknife(tool) && isnotnull(meat_type) && stat == DEAD)
+		. = TRUE // Mobs are deleted straight away, which stops this proc before it can get to a return.
+		new meat_type(GET_TURF(src))
+		if(prob(95))
+			qdel(src)
+		else
+			gib()
+		return TRUE
+
 /mob/living/simple/attack_by(obj/item/I, mob/user)
 	if(istype(I, /obj/item/stack/medical))
 		if(stat == DEAD)
@@ -248,15 +263,6 @@
 			heal_overall_damage(MED.heal_brute, MED.heal_burn)
 			MED.use(1)
 			visible_message(SPAN_INFO("[user] applies \the [MED] on [src]."))
-		return TRUE
-
-	// Butchering, if the animal has meat and is dead.
-	if(isnotnull(meat_type) && stat == DEAD && (istype(I, /obj/item/kitchenknife) || istype(I, /obj/item/butch)))
-		new meat_type(GET_TURF(src))
-		if(prob(95))
-			qdel(src)
-		else
-			gib()
 		return TRUE
 
 	return ..()

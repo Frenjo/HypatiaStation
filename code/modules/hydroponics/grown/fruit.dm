@@ -270,13 +270,12 @@
 	reagents.add_reagent(/datum/reagent/nutriment, 1 + round((potency / 6), 1))
 	bitesize = 1 + round(reagents.total_volume / 2, 1)
 
-/obj/item/reagent_holder/food/snacks/grown/pumpkin/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/circular_saw) || istype(I, /obj/item/hatchet) \
-	|| istype(I, /obj/item/twohanded/fireaxe) || istype(I, /obj/item/kitchen/utensil/knife) \
-	|| istype(I, /obj/item/kitchenknife) || istype(I, /obj/item/melee/energy))
-		user.show_message(SPAN_NOTICE("You carve a face into [src]!"), 1)
-		new /obj/item/clothing/head/pumpkinhead(user.loc)
-		qdel(src)
+/obj/item/reagent_holder/food/snacks/grown/pumpkin/attack_tool(obj/item/tool, mob/user)
+	var/decl/tool/blade = get_blade_type(tool)
+	if(isnotnull(blade))
+		if(blade.do_job(tool, user, src, message = SPAN_NOTICE("You carve a face into [src]!")))
+			new /obj/item/clothing/head/pumpkinhead(user.loc)
+			qdel(src)
 		return TRUE
 
 	return ..()

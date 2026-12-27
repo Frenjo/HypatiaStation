@@ -161,6 +161,12 @@
 			carve_out(user)
 		return TRUE
 
+	if(isknife(tool) && !carved)
+		var/decl/tool/knife/knife = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(knife.do_job(tool, user, src, 3 SECONDS, SPAN_NOTICE("You begin to carve out [title].")) && !carved)
+			carve_out(user)
+		return TRUE
+
 	return ..()
 
 /obj/item/book/attack_by(obj/item/I, mob/user)
@@ -232,12 +238,6 @@
 					return TRUE
 				scanner.computer.inventory.Add(src)
 				to_chat(user, "[I]'s screen flashes: 'Book stored in buffer. Title added to general inventory.'")
-		return TRUE
-
-	if(istype(I, /obj/item/kitchenknife))
-		to_chat(user, SPAN_NOTICE("You begin to carve out [title]."))
-		if(do_after(user, 3 SECONDS, src, bar_over_user = TRUE) && !GC_DESTROYED(src) && !carved)
-			carve_out(user)
 		return TRUE
 
 	return ..()

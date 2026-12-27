@@ -56,21 +56,20 @@
 	seed = /obj/item/seeds/towercap
 	attack_verb = list("bashed", "battered", "bludgeoned", "whacked")
 
-/obj/item/grown/log/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/circular_saw) || istype(I, /obj/item/hatchet) \
-	|| (istype(I, /obj/item/twohanded/fireaxe) && I.is_wielded()) \
-	|| istype(I, /obj/item/melee/energy))
-		to_chat(user, SPAN_NOTICE("You make planks out of \the [src]!"))
-		for(var/i = 0, i < 2, i++)
-			var/obj/item/stack/sheet/wood/NG = new(user.loc)
-			for(var/obj/item/stack/sheet/wood/G in user.loc)
-				if(G == NG)
-					continue
-				if(G.amount >= G.max_amount)
-					continue
-				NG.handle_attack(G, user)
-				to_chat(user, "You add the newly-formed wood to the stack. It now contains [NG.amount] planks.")
-		qdel(src)
+/obj/item/grown/log/attack_tool(obj/item/tool, mob/user)
+	if(isaxe(tool))
+		var/decl/tool/axe/axe = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(axe.do_job(tool, user, src, message = SPAN_NOTICE("You make planks out of \the [src]!")))
+			for(var/i = 0, i < 2, i++)
+				var/obj/item/stack/sheet/wood/NG = new(user.loc)
+				for(var/obj/item/stack/sheet/wood/G in user.loc)
+					if(G == NG)
+						continue
+					if(G.amount >= G.max_amount)
+						continue
+					NG.handle_attack(G, user)
+					to_chat(user, "You add the newly-formed wood to the stack. It now contains [NG.amount] planks.")
+			qdel(src)
 		return TRUE
 
 	return ..()

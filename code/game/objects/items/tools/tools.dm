@@ -128,7 +128,7 @@
 	..()
 
 /obj/item/wirecutters/attack(mob/living/carbon/C, mob/user)
-	if(C.handcuffed && (istype(C.handcuffed, /obj/item/handcuffs/cable)))
+	if(iscarbon(C) && istype(C.handcuffed, /obj/item/handcuffs/cable)) // Animals and robots can't be cuffed.
 		user.visible_message(
 			"\The [user] cuts \the [C]'s restraints with \the [src]!",
 			"You cut \the [C]'s restraints with \the [src]!",

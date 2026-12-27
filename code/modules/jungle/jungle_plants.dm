@@ -29,17 +29,18 @@
 		A.forceMove(GET_TURF(src))
 
 /obj/structure/bush/attack_tool(obj/item/tool, mob/user)
-	// Hatchets can clear away undergrowth.
-	if(istype(tool, /obj/item/hatchet) && !stump)
+	// Axes can clear away undergrowth.
+	if(isaxe(tool) && !stump)
 		if(indestructible) // You can't destroy bushes that mark the edge of the map.
 			to_chat(user, SPAN_WARNING("You flail away at the undergrowth, but it's too thick here."))
 			return TRUE
 
-		user.visible_message(
-			SPAN_NOTICE("[user] begins clearing away \the [src]..."),
-			SPAN_NOTICE("You begin clearing away \the [src]...")
-		)
-		if(do_after(user, rand(1.5 SECONDS, 3 SECONDS)))
+		var/decl/tool/axe/axe = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+		if(axe.do_job(
+			tool, user, src, rand(1.5 SECONDS, 3 SECONDS),
+			message = SPAN_NOTICE("You begin clearing away \the [src]..."),
+			others_message = SPAN_NOTICE("[user] begins clearing away \the [src]...")
+		) && !stump)
 			user.visible_message(
 				SPAN_NOTICE("[user] clears away \the [src]."),
 				SPAN_NOTICE("You clear away \the [src].")

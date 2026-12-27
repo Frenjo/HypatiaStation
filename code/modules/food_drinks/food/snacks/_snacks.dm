@@ -115,18 +115,26 @@
 	else
 		. += SPAN_INFO("It was bitten multiple times!")
 
+/obj/item/reagent_holder/food/snacks/attack_tool(obj/item/tool, mob/user)
+	if(slices_num > 0 && isnotnull(slice_path))
+		if(isknife(tool))
+			slice_up(tool, user)
+			return TRUE
+		if(isaxe(tool))
+			var/decl/tool/axe/axe = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+			if(axe.is_ready(tool)) // Otherwise it might be small enough to hide inside of this, like an energy sword that's switched off.
+				slice_up(tool, user, TRUE)
+				return TRUE
+
+	return ..()
+
 /obj/item/reagent_holder/food/snacks/attack_by(obj/item/I, mob/user)
 	if(I.storage?.use_to_pickup) // Lets bags pick this up.
 		return ..()
 	if(slices_num <= 0 || isnull(slice_path))
 		return ..()
 
-	if(istype(I, /obj/item/kitchenknife) || istype(I, /obj/item/butch) || istype(I, /obj/item/scalpel) || istype(I, /obj/item/kitchen/utensil/knife))
-		slice_up(I, user)
-		return TRUE
-
-	if(istype(I, /obj/item/circular_saw) || (istype(I, /obj/item/melee/energy/sword) && I.is_extended()) || istype(I, /obj/item/melee/energy/blade) \
-	|| istype(I, /obj/item/shovel) || istype(I, /obj/item/hatchet))
+	if(istype(I, /obj/item/shovel))
 		slice_up(I, user, TRUE)
 		return TRUE
 

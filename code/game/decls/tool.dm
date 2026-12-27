@@ -118,3 +118,33 @@
 
 /decl/tool/cable_coil/use_up(obj/item/stack/cable_coil/coil, amount)
 	return coil.use(amount)
+
+// Kitchen knives, scalpels and anything else for careful cutting.
+/decl/tool/knife
+	name = "knife"
+	menu_icon = /obj/item/kitchenknife::icon
+	menu_icon_state = /obj/item/kitchenknife::icon_state
+
+// Anything for chopping, including saws and energy weapons.
+/decl/tool/axe
+	name = "axe"
+	menu_icon = /obj/item/hatchet::icon
+	menu_icon_state = /obj/item/hatchet::icon_state
+
+// Two-handed axes have to be held in both hands, and energy weapons have to be switched on.
+/decl/tool/axe/can_use(obj/item/tool, mob/user, amount = 0)
+	if(!..())
+		return FALSE
+	if(!is_ready(tool))
+		GET_COMPONENT_FROM(grip, /datum/component/two_handed, tool)
+		to_chat(user, SPAN_WARNING("\The [tool] needs to be [isnotnull(grip) ? "held in both hands" : "switched on"] to do this."))
+		return FALSE
+	return TRUE
+
+// Returns TRUE if the axe can chop things right now. Unlike can_use(), this doesn't tell the user why not.
+/decl/tool/axe/proc/is_ready(obj/item/tool)
+	GET_COMPONENT_FROM(grip, /datum/component/two_handed, tool)
+	if(isnotnull(grip))
+		return grip.is_wielded()
+	GET_COMPONENT_FROM(extension, /datum/component/extendable_weapon, tool)
+	return isnull(extension) || extension.is_extended()

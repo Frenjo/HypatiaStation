@@ -1,5 +1,6 @@
 /obj/item/melee/energy
 	atom_flags = ATOM_FLAG_NO_BLOODY
+	tool_types = alist(/decl/tool/axe = 1)
 
 /obj/item/melee/energy/suicide_act(mob/user)
 	user.visible_message(pick( \

@@ -40,10 +40,7 @@
 			qdel(src)
 		return TRUE
 
-	return ..()
-
-/obj/item/reagent_holder/food/snacks/grown/potato/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/kitchen/utensil/knife))
+	if(isknife(tool))
 		new /obj/item/reagent_holder/food/snacks/rawsticks(loc)
 		to_chat(user, SPAN_INFO("You cut \the [src]."))
 		qdel(src)

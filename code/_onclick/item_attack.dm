@@ -51,7 +51,7 @@
 		else if(isliving(thing) && !hostile_use)
 			. = attack(thing, source) // Things like food and medicine can still be used on people, but this won't hit them.
 
-	thing.after_attack(src, source, .) // Runs post-attack behaviour.
+	thing?.after_attack(src, source, .) // Runs post-attack behaviour, unless it was deleted straight away.
 
 /*
  * would_hit()

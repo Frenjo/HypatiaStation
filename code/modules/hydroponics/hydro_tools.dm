@@ -47,6 +47,7 @@
 	origin_tech = alist(/decl/tech/materials = 2, /decl/tech/combat = 1)
 	attack_verb = list("chopped", "torn", "cut")
 	hostile_use = TRUE
+	tool_types = alist(/decl/tool/axe = 1)
 
 /obj/item/hatchet/attack(mob/living/carbon/M, mob/living/carbon/user)
 	playsound(loc, 'sound/weapons/melee/bladeslice.ogg', 50, 1, -1)
@@ -262,12 +263,12 @@
 	throw_speed = 4
 	throw_range = 20
 
-/obj/item/corncob/attack_by(obj/item/I, mob/user)
-	if(istype(I, /obj/item/circular_saw) || istype(I, /obj/item/hatchet) \
-	|| istype(I, /obj/item/kitchen/utensil/knife) || istype(I, /obj/item/kitchenknife))
-		to_chat(user, SPAN_NOTICE("You use [I] to fashion a pipe out of the corn cob!"))
-		new /obj/item/clothing/mask/cigarette/pipe/cobpipe(user.loc)
-		qdel(src)
+/obj/item/corncob/attack_tool(obj/item/tool, mob/user)
+	var/decl/tool/blade = get_blade_type(tool)
+	if(isnotnull(blade))
+		if(blade.do_job(tool, user, src, message = SPAN_NOTICE("You use [tool] to fashion a pipe out of the corn cob!")))
+			new /obj/item/clothing/mask/cigarette/pipe/cobpipe(user.loc)
+			qdel(src)
 		return TRUE
 
 	return ..()

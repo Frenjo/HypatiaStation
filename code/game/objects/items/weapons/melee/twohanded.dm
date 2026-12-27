@@ -51,6 +51,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = SLOT_BACK
 	attack_verb = list("attacked", "chopped", "cleaved", "torn", "cut")
+	tool_types = alist(/decl/tool/axe = 1)
 
 /obj/item/twohanded/fireaxe/initialise()
 	. = ..()

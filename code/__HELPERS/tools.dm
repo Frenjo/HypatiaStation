@@ -22,6 +22,19 @@
 /proc/iscable(obj/item/I)
 	return istype(I) && I.has_tool_type(/decl/tool/cable_coil)
 
+/proc/isknife(obj/item/I)
+	return istype(I) && I.has_tool_type(/decl/tool/knife)
+
+/proc/isaxe(obj/item/I)
+	return istype(I) && I.has_tool_type(/decl/tool/axe)
+
+// Returns the tool type for jobs which either a knife or an axe can do, or null if this isn't one of them.
+/proc/get_blade_type(obj/item/I)
+	if(isknife(I))
+		return GET_DECL_INSTANCE(/decl/tool/knife)
+	if(isaxe(I))
+		return GET_DECL_INSTANCE(/decl/tool/axe)
+
 // Returns TRUE if this counts as the provided type of tool.
 /obj/item/proc/has_tool_type(tool_type)
 	return isnotnull(tool_types?[tool_type])

@@ -95,6 +95,7 @@
 	matter_amounts = /datum/design/autolathe/scalpel::materials
 	origin_tech = /datum/design/autolathe/scalpel::req_tech
 	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
+	tool_types = alist(/decl/tool/knife = 1)
 
 /obj/item/scalpel/suicide_act(mob/user)
 	user.visible_message(pick( \
@@ -162,6 +163,7 @@
 	attack_verb = list("attacked", "slashed", "sawed", "cut")
 	sharp = 1
 	edge = 1
+	tool_types = alist(/decl/tool/axe = 1)
 
 
 //misc, formerly from code/defines/weapons.dm
