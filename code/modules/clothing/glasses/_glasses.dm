@@ -44,7 +44,7 @@
 	desc = "Used for seeing walls, floors, and stuff through anything."
 	icon_state = "meson"
 	item_state = "glasses"
-	action_type = /datum/action/item_action
+	item_action_types = list(/datum/action/item_action)
 	matter_amounts = /datum/design/mining/mesons::materials
 	origin_tech = /datum/design/mining/mesons::req_tech
 	toggleable = TRUE
@@ -64,7 +64,7 @@
 	desc = "The goggles do nothing!"
 	icon_state = "purple"
 	item_state = "glasses"
-	action_type = /datum/action/item_action
+	item_action_types = list(/datum/action/item_action)
 	toggleable = TRUE
 
 /obj/item/clothing/glasses/science/initialise()
@@ -101,7 +101,7 @@
 	desc = "Very confusing glasses."
 	icon_state = "material"
 	item_state = "glasses"
-	action_type = /datum/action/item_action
+	item_action_types = list(/datum/action/item_action)
 	matter_amounts = /datum/design/material_scanners::materials
 	origin_tech = /datum/design/material_scanners::req_tech
 	toggleable = TRUE
@@ -176,7 +176,7 @@
 	desc = "Protects the eyes from welders, approved by the mad scientist association."
 	icon_state = "welding-g"
 	item_state = "welding-g"
-	action_type = /datum/action/item_action
+	item_action_types = list(/datum/action/item_action)
 
 	var/up = FALSE
 
@@ -207,7 +207,7 @@
 	desc = "Thermals in the shape of glasses."
 	icon_state = "thermal"
 	item_state = "glasses"
-	action_type = /datum/action/item_action
+	item_action_types = list(/datum/action/item_action)
 	origin_tech = alist(/decl/tech/magnets = 3)
 	toggleable = TRUE
 	vision_flags = SEE_MOBS

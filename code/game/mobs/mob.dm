@@ -317,7 +317,7 @@ GLOBAL_GLOBL_LIST_INIT(slot_equipment_priority, list(
 	var/obj/item/W = using_left_hand ? l_hand : r_hand
 	if(isnotnull(W))
 		W.attack_self(src)
-		W?.action?.update_button() // Using the item could have deleted it.
+		W?.update_item_actions() // Using the item could have deleted it.
 		if(using_left_hand)
 			update_inv_l_hand()
 		else

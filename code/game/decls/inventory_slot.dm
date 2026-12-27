@@ -143,8 +143,7 @@ INVENTORY_SLOT(mask, mob/living, wear_mask, update_inv_wear_mask)
 		wearer.update_hair(redraw_mob)
 		wearer.update_inv_ears(0)
 	if(isnotnull(wearer.internal))
-		wearer.internal = null
-		wearer.update_internals_icon()
+		wearer.set_internal(null)
 
 INVENTORY_SLOT(head, mob/living/carbon, head, update_inv_head)
 /decl/inventory_slot/head

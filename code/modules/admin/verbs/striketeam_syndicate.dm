@@ -77,8 +77,7 @@ GLOBAL_GLOBL_INIT(sent_syndicate_strike_team, 0)
 			if(length(commandos))
 				new_syndicate_commando.key = pick(commandos)
 				commandos -= new_syndicate_commando.key
-				new_syndicate_commando.internal = new_syndicate_commando.suit_store
-				new_syndicate_commando.update_internals_icon()
+				new_syndicate_commando.set_internal(new_syndicate_commando.suit_store)
 
 			//So they don't forget their code or mission.
 			if(nuke_code)

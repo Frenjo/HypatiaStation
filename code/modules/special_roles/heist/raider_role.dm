@@ -119,7 +119,7 @@
 		limb.status &= ~(ORGAN_DESTROYED | ORGAN_ROBOT)
 	strip_equipment(vox)
 	equip_vox_raider(vox)
-	vox.internal = vox.back
+	vox.set_internal(vox.back)
 	vox.regenerate_icons()
 
 	if(isnotnull(raider_objectives))
@@ -300,6 +300,6 @@
 
 	strip_equipment(new_vox) // New vox come with a nitrogen tank in their hand.
 	equip_vox_raider(new_vox)
-	new_vox.internal = new_vox.back
+	new_vox.set_internal(new_vox.back)
 
 	return new_vox

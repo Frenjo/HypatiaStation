@@ -12,6 +12,7 @@
 	pressure_resistance = ONE_ATMOSPHERE * 5
 
 	slot_flags = SLOT_BACK
+	item_action_types = list(/datum/action/item_action/tank_valve)
 
 	force = 5
 	throwforce = 10
@@ -22,8 +23,6 @@
 	var/distribute_pressure = ONE_ATMOSPHERE
 	var/integrity = 3
 	var/volume = 70
-	var/manipulated_by = null	// Used by _onclick/hud/screen_objects.dm internals to determine if someone has messed with our tank or not.
-								// If they have and we haven't scanned it with the PDA or gas analyser then we might just breath whatever they put in it.
 
 	// The /decl/xgm_gas/X typepath of the gas which should trigger low air warnings.
 	var/alert_gas_type = null
@@ -179,21 +178,26 @@
 				distribute_pressure += cp
 		distribute_pressure = min(max(round(distribute_pressure), 0), TANK_MAX_RELEASE_PRESSURE)
 
-	if(topic.has("stat") && iscarbon(user))
-		var/mob/living/carbon/carbon = user
-		if(carbon.internal == src)
-			carbon.internal = null
-			to_chat(user, SPAN_INFO("You close the tank release valve."))
-			carbon.update_internals_icon()
-		else
-			if(isnotnull(carbon.wear_mask) && HAS_ITEM_FLAGS(carbon.wear_mask, ITEM_FLAG_AIRTIGHT))
-				carbon.internal = src
-				to_chat(user, SPAN_INFO("You open \the [src] valve."))
-				carbon.update_internals_icon()
-			else
-				to_chat(user, SPAN_INFO("You need something to connect to \the [src]."))
+	if(topic.has("stat"))
+		toggle_valve(user)
 
 	add_fingerprint(user)
+
+// Starts or stops the user breathing from this tank.
+/obj/item/tank/proc/toggle_valve(mob/living/carbon/user)
+	if(!iscarbon(user))
+		return
+
+	if(user.internal == src)
+		user.set_internal(null)
+		to_chat(user, SPAN_INFO("You close the tank release valve."))
+		return
+
+	if(isnull(user.wear_mask) || !HAS_ITEM_FLAGS(user.wear_mask, ITEM_FLAG_AIRTIGHT))
+		to_chat(user, SPAN_INFO("You need something to connect to \the [src]."))
+		return
+	user.set_internal(src)
+	to_chat(user, SPAN_INFO("You open \the [src] valve."))
 
 /obj/item/tank/remove_air(amount)
 	return air_contents.remove(amount)
@@ -269,6 +273,25 @@
 
 	else if(integrity < 3)
 		integrity++
+
+/*
+ * Valve Action
+ *
+ * Unlike most item actions this can be used while lying down, as somebody who's fallen over might need air in a hurry.
+ */
+/datum/action/item_action/tank_valve
+	check_flags = ACTION_CHECK_CONSCIOUS | ACTION_CHECK_RESTRAINED | ACTION_CHECK_STUNNED
+	uses_click_delay = FALSE
+
+// The button lights up while the owner is breathing from the tank.
+/datum/action/item_action/tank_valve/is_active()
+	return astype(owner, /mob/living)?.internal == target
+
+/datum/action/item_action/tank_valve/get_button_name()
+	return "[is_active() ? "Close" : "Open"] the valve on the [target.name]"
+
+/datum/action/item_action/tank_valve/use_item(obj/item/tank/item)
+	item.toggle_valve(owner)
 
 #undef TANK_MAX_RELEASE_PRESSURE
 #undef TANK_DEFAULT_RELEASE_PRESSURE

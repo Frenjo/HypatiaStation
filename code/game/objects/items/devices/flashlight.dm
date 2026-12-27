@@ -8,7 +8,7 @@
 	obj_flags = OBJ_FLAG_CONDUCT
 	slot_flags = SLOT_BELT
 	matter_amounts = /datum/design/autolathe/flashlight::materials
-	action_type = /datum/action/item_action
+	item_action_types = list(/datum/action/item_action)
 
 	var/starts_on = FALSE
 	var/brightness_on = 4 // How far the light reaches when it's on.
@@ -118,7 +118,7 @@
 	brightness_on = 7 // Pretty bright.
 	icon_state = "flare"
 	item_state = "flare"
-	action_type = null	//just pull it manually, neckbeard.
+	item_action_types = null	//just pull it manually, neckbeard.
 
 	var/fuel = 0
 	var/on_damage = 7

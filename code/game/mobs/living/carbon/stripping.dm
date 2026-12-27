@@ -156,14 +156,14 @@
 
 	if(isnotnull(internal))
 		internal.add_fingerprint(user)
-		internal = null
+		set_internal(null)
 	else
-		internal = get_strip_tank()
-		if(isnull(internal))
+		var/obj/item/tank/tank = get_strip_tank()
+		if(isnull(tank))
 			return
-		internal.add_fingerprint(user)
+		tank.add_fingerprint(user)
+		set_internal(tank)
 		visible_message("[src] is now running on internals.")
-	update_internals_icon()
 	refresh_inv(user)
 
 // Returns the tank that somebody else would connect to our mask, or null if they can't.

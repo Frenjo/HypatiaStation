@@ -32,24 +32,6 @@
 /atom/movable/screen/proc/update_status(mob/living/owner)
 	return
 
-// Internals
-/atom/movable/screen/internals
-	name = "internals"
-	icon_state = "internal0"
-	screen_loc = UI_INTERNAL
-	mouse_over_pointer = MOUSE_HAND_POINTER
-
-/atom/movable/screen/internals/Click(location, control, params)
-	. = ..()
-	if(!.)
-		return FALSE
-	if(!isliving(usr))
-		return FALSE
-
-	var/mob/living/L = usr
-	L.ui_toggle_internals()
-	return TRUE
-
 // Equip
 /atom/movable/screen/equip
 	name = "equip"

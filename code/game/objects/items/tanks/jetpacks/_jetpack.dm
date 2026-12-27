@@ -10,7 +10,11 @@
 	item_state = "jetpack"
 	w_class = WEIGHT_CLASS_BULKY
 	distribute_pressure = ONE_ATMOSPHERE * O2STANDARD
-	action_type = /datum/action/item_action
+	item_action_types = list(
+		/datum/action/item_action/jetpack,
+		/datum/action/item_action/jetpack_stabilisation,
+		/datum/action/item_action/tank_valve
+	)
 
 	alert_gas_amount = 10
 
@@ -33,6 +37,7 @@
 
 	stabilization_on = !stabilization_on
 	to_chat(usr, "You toggle the stabilization [stabilization_on ? "on" : "off"].")
+	update_item_actions()
 
 /obj/item/tank/jetpack/verb/toggle()
 	set category = null
@@ -47,7 +52,12 @@
 		icon_state = initial(icon_state)
 //		item_state = initial(item_state)
 		ion_trail.stop()
-	action?.update_button()
+	update_item_actions()
+
+	// The jetpack also looks different on the back of whoever's wearing it.
+	var/mob/living/wearer = loc
+	if(istype(wearer) && wearer.back == src)
+		wearer.update_inv_back()
 
 /obj/item/tank/jetpack/proc/allow_thrust(num, mob/living/user)
 	if(!on)
@@ -62,3 +72,24 @@
 		return TRUE
 
 	qdel(G)
+
+/*
+ * Thrust Action
+ */
+/datum/action/item_action/jetpack/is_active()
+	var/obj/item/tank/jetpack/jetpack = target
+	return jetpack.on
+
+/*
+ * Stabilisation Action
+ */
+/datum/action/item_action/jetpack_stabilisation
+	name = "Toggle Jetpack Stabilization"
+	button_symbol = "stabilisation"
+
+/datum/action/item_action/jetpack_stabilisation/is_active()
+	var/obj/item/tank/jetpack/jetpack = target
+	return jetpack.stabilization_on
+
+/datum/action/item_action/jetpack_stabilisation/use_item(obj/item/tank/jetpack/item)
+	item.toggle_rockets()

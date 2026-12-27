@@ -58,7 +58,7 @@
 	action.trigger()
 	action?.update_button() // Triggering the action could have deleted it.
 
-/atom/movable/screen/movable/action_button/action/proc/set_picture(new_icon, new_icon_state)
+/atom/movable/screen/movable/action_button/action/proc/set_picture(new_icon, new_icon_state, symbol)
 	if(picture_icon == new_icon && picture_icon_state == new_icon_state)
 		return
 	picture_icon = new_icon
@@ -67,6 +67,8 @@
 	cut_overlays()
 	if(isnotnull(picture_icon))
 		add_overlay(image(picture_icon, icon_state = picture_icon_state))
+	if(isnotnull(symbol))
+		add_overlay(image('icons/hud/screen1_action.dmi', icon_state = symbol))
 
 /*
  * The button which hides or shows all of the others.

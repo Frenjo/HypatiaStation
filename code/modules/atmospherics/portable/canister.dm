@@ -295,8 +295,6 @@
 
 	else if(topic.has("remove_tank"))
 		if(isnotnull(holding))
-			if(istype(holding, /obj/item/tank))
-				holding.manipulated_by = user.real_name
 			holding.forceMove(loc)
 			holding = null
 

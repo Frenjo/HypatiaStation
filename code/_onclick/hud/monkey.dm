@@ -19,7 +19,6 @@
 		/decl/hud_element/notes,
 		/decl/hud_element/rest,
 		/decl/hud_element/sleep,
-		/decl/hud_element/internals,
 		/decl/hud_element/oxygen,
 		/decl/hud_element/toxin,
 		/decl/hud_element/fire,

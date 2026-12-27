@@ -29,7 +29,6 @@
 	var/atom/movable/screen/screentip/screentip_text
 
 	// Buttons.
-	var/atom/movable/screen/internals/internals_icon
 	var/atom/movable/screen/action/throw_icon/throw_icon
 	var/atom/movable/screen/action/pull/pull_icon
 	var/atom/movable/screen/zone_sel/zone_sel

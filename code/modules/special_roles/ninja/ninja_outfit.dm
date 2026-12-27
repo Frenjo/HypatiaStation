@@ -25,8 +25,7 @@
 /decl/hierarchy/outfit/space_ninja/post_equip(mob/living/carbon/human/user)
 	. = ..()
 
-	user.internal = user.suit_store
-	user.update_internals_icon()
+	user.set_internal(user.suit_store)
 
 	var/obj/item/clothing/suit/space/ninja/ninja_suit = user.wear_suit
 	if(istype(ninja_suit))

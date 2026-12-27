@@ -30,7 +30,6 @@
 		/decl/hud_element/notes,
 		/decl/hud_element/rest,
 		/decl/hud_element/sleep,
-		/decl/hud_element/internals,
 		/decl/hud_element/oxygen,
 		/decl/hud_element/toxin,
 		/decl/hud_element/fire,
@@ -122,7 +121,6 @@
 			human_hud.action_intent.screen_loc = UI_ACTI_ALT	//move this to the alternative position, where zone_select usually is.
 		else
 			client.screen.Remove(human_hud.health_icon)
-			client.screen.Remove(human_hud.internals_icon)
 			client.screen.Remove(human_hud.gun_setting_icon)
 
 		//These ones are not a part of 'adding', 'other' or 'hotkey_buttons' but we want them gone.
@@ -137,8 +135,6 @@
 			client.screen.Add(human_hud.hotkey_buttons)
 		if(isnotnull(human_hud.health_icon))
 			client.screen |= human_hud.health_icon
-		if(isnotnull(human_hud.internals_icon))
-			client.screen |= human_hud.internals_icon
 		if(isnotnull(human_hud.gun_setting_icon))
 			client.screen |= human_hud.gun_setting_icon
 

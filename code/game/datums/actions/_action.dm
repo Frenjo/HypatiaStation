@@ -16,6 +16,7 @@
 	var/background_icon_state = "action_blank"
 	var/button_icon = null
 	var/button_icon_state = null
+	var/button_symbol = null // If set, this state from screen1_action.dmi is drawn over the picture.
 
 	var/atom/movable/screen/movable/action_button/action/button = null
 
@@ -119,5 +120,5 @@
 	button.name = get_button_name()
 	button.icon = background_icon
 	button.icon_state = background_icon_state
-	button.set_picture(button_icon, button_icon_state)
+	button.set_picture(button_icon, button_icon_state, button_symbol)
 	button.color = is_available() ? null : "#80000080"

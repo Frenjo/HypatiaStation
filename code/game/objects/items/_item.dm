@@ -34,10 +34,10 @@
 //	causeerrorheresoifixthis
 	var/obj/item/master = null
 
-	// If this is set then the item gives an action button to whoever is holding or wearing it.
-	// This should be a typepath of /datum/action/item_action.
-	var/action_type = null
-	var/datum/action/item_action/action = null // Created the first time that the item is equipped.
+	// The action buttons that the item gives to whoever is holding or wearing it, if any.
+	// These should be typepaths of /datum/action/item_action.
+	var/list/item_action_types = null
+	var/list/datum/action/item_action/item_actions = null // Created the first time that the item is equipped.
 
 	//Since any item can now be a piece of clothing, this has to be put here so all items share it.
 	var/item_color = null
@@ -73,7 +73,7 @@
 
 /obj/item/Destroy()
 	QDEL_NULL(hidden_uplink)
-	QDEL_NULL(action)
+	QDEL_LIST(item_actions)
 	if(ismob(loc))
 		var/mob/M = loc
 		M.drop_from_inventory(src)
@@ -271,16 +271,26 @@
 
 // Gives this item's actions to whoever just picked it up or put it on.
 /obj/item/proc/grant_actions(mob/living/user)
-	if(isnull(action_type))
+	if(isnull(item_action_types))
 		return
-	if(isnull(action))
-		action = new action_type(src)
-	action.grant(user)
+	if(isnull(item_actions))
+		item_actions = list()
+		for(var/action_type in item_action_types)
+			item_actions.Add(new action_type(src))
+	for_no_type_check(var/datum/action/item_action/action, item_actions)
+		action.grant(user, FALSE)
+	user.update_action_buttons()
 
 // Takes this item's actions away again, called when it leaves the user.
 /obj/item/proc/remove_actions(mob/living/user)
-	if(action?.owner == user)
-		action.remove()
+	for_no_type_check(var/datum/action/item_action/action, item_actions)
+		if(action.owner == user)
+			action.remove()
+
+// Updates how each of this item's action buttons looks, called when it's been used or something about it has changed.
+/obj/item/proc/update_item_actions()
+	for_no_type_check(var/datum/action/item_action/action, item_actions)
+		action.update_button()
 
 // Returns TRUE if this item could be worn by the provided species.
 /obj/item/proc/fits_species(decl/species/wearer)

@@ -95,8 +95,7 @@
 	equip_default_clothing(H)
 	if(isnull(H.r_hand))
 		H.equip_to_slot_or_del(new /obj/item/tank/nitrogen(src), SLOT_ID_R_HAND)
-		H.internal = H.r_hand
+		H.set_internal(H.r_hand)
 	else if(isnull(H.l_hand))
 		H.equip_to_slot_or_del(new /obj/item/tank/nitrogen(src), SLOT_ID_L_HAND)
-		H.internal = H.l_hand
-	H.update_internals_icon()
+		H.set_internal(H.l_hand)

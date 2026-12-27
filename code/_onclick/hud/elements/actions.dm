@@ -26,15 +26,6 @@
 /decl/hud_element/pull/robot
 	screen_loc = UI_BORG_PULL
 
-/decl/hud_element/internals
-	screen_type = /atom/movable/screen/internals
-	group = HUD_GROUP_PERMANENT
-
-/decl/hud_element/internals/setup(atom/movable/screen/screen, datum/hud/hud)
-	if(isnotnull(astype(hud.owner, /mob/living)?.internal)) // They may already be running on internals.
-		screen.icon_state = "internal1"
-	hud.internals_icon = screen
-
 /decl/hud_element/zone_sel
 	screen_type = /atom/movable/screen/zone_sel
 	uses_colours = TRUE

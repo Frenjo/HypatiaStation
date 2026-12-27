@@ -107,15 +107,12 @@
 					spread_disease_to(M)
 
 /mob/living/carbon/human/proc/get_breath_from_internal(volume_needed)
-	if(isnotnull(internal))
-		if(!contents.Find(internal))
-			internal = null
-		if(isnull(wear_mask) || !HAS_ITEM_FLAGS(wear_mask, ITEM_FLAG_AIRTIGHT))
-			internal = null
-		if(internal)
-			return internal.remove_air_volume(volume_needed)
-		update_internals_icon()
-	return null
+	if(isnull(internal))
+		return null
+	if(!contents.Find(internal) || isnull(wear_mask) || !HAS_ITEM_FLAGS(wear_mask, ITEM_FLAG_AIRTIGHT))
+		set_internal(null)
+		return null
+	return internal.remove_air_volume(volume_needed)
 
 /mob/living/carbon/human/proc/handle_breath(datum/gas_mixture/breath)
 	if(has_trait(/decl/trait/godmode))

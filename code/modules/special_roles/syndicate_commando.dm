@@ -29,8 +29,7 @@
 			var/is_leader = !. // The first one that's spawned is in charge.
 			var/mob/living/carbon/human/commando = create_commando(L.loc, is_leader)
 			commando.key = candidate.key
-			commando.internal = commando.suit_store
-			commando.update_internals_icon()
+			commando.set_internal(commando.suit_store)
 
 			to_chat(commando, SPAN_INFO("You are an Elite Syndicate [is_leader ? "<B>LEADER</B>" : "commando"] in the service of the Syndicate."))
 			to_chat(commando, "Your current mission is: [SPAN_DANGER(mission)]")
