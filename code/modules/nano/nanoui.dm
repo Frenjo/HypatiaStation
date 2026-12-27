@@ -402,7 +402,7 @@ nanoui is used to open and update nano browser uis
 	. = ..()
 	if(isnull(src_object))
 		return
-	src_object.Topic(topic._href, topic._href_list)
+	topic.pass_on(src_object)
 	if(isnotnull(src_object)) // It could have been deleted by its own Topic().
 		global.PCnanoui.update_uis(src_object)
 

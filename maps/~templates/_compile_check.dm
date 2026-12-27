@@ -33,4 +33,8 @@
 	#include "ruins\derelict.dmm"
 	#include "ruins\dj_station.dmm"
 	#include "ruins\white_ship.dmm"
+	// The other away missions still use some things that don't exist, so they aren't included.
+	#include "..\RandomZLevels\assistantChamber.dmm"
+	#include "..\RandomZLevels\beach.dmm"
+	#include "..\RandomZLevels\example.dmm"
 #endif

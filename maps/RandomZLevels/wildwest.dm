@@ -52,7 +52,7 @@
 
 	anchored = TRUE
 	density = TRUE
-	use_power = 0
+	power_state = USE_POWER_OFF
 
 	var/chargesa = 1
 	var/insistinga = 0
@@ -109,16 +109,11 @@
 			if("To Kill")
 				to_chat(user, "<B>Your wish is granted, but at a terrible cost...</B>")
 				to_chat(user, "The Wish Granter punishes you for your wickedness, claiming your soul and warping your body to match the darkness in your heart.")
-				global.PCticker.mode.traitors += user.mind
-				user.mind.special_role = "traitor"
-				var/datum/objective/hijack/hijack = new
-				hijack.owner = user.mind
-				user.mind.objectives += hijack
+				var/decl/special_role/traitor/traitor_role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
+				traitor_role.add_antagonist(user.mind)
+				traitor_role.add_objective(user.mind, /datum/objective/hijack)
 				to_chat(user, "<B>Your inhibitions are swept away, the bonds of loyalty broken, you are free to murder as you please!</B>")
-				var/obj_count = 1
-				for_no_type_check(var/datum/objective/OBJ, user.mind.objectives)
-					to_chat(user, "<B>Objective #[obj_count]</B>: [OBJ.explanation_text]")
-					obj_count++
+				traitor_role.show_objectives(user)
 				user.change_species(/decl/species/shadow)
 			if("Peace")
 				to_chat(user, "<B>Whatever alien sentience that the Wish Granter possesses is satisfied with your wish. There is a distant wailing as the last of the Faithless begin to die, then silence.</B>")
@@ -140,11 +135,7 @@
 	layer = 3
 	icon = 'icons/mob/simple/critter.dmi'
 	icon_state = "blob"
-	var/triggerproc = "explode" //name of the proc thats called when the mine is triggered
 	var/triggered = 0
-
-/obj/effect/meatgrinder/New()
-	icon_state = "blob"
 
 /obj/effect/meatgrinder/Crossed(AM as mob|obj)
 	Bumped(AM)
@@ -153,10 +144,10 @@
 	if(triggered)
 		return
 
-	if(ishuman(M) || ismonkey(M))
+	if(ishuman(M))
 		visible_message(SPAN_WARNING("[M] triggers [icon2html(src, viewers(src))] \the [src]!"))
 		triggered = 1
-		call(src, triggerproc)(M)
+		triggerrad1(M)
 
 /obj/effect/meatgrinder/proc/triggerrad1(mob)
 	var/datum/effect/system/spark_spread/s = new /datum/effect/system/spark_spread
@@ -165,12 +156,6 @@
 		s.start()
 		explosion(mob, 1, 0, 0, 0)
 		QDEL_IN(src, 0)
-
-
-/obj/effect/meatgrinder
-	name = "Meat Grinder"
-	icon_state = "blob"
-	triggerproc = "triggerrad1"
 
 
 /////For the Wishgranter///////////

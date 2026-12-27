@@ -133,6 +133,9 @@
 	return TRUE
 
 /obj/machinery/processor/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
 	insert(I, user)
 	return TRUE
 

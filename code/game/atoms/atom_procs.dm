@@ -22,6 +22,8 @@
 
 // Creates text that will float from the atom upwards to the viewer.
 /atom/proc/balloon_alert(mob/viewer, text)
+	set waitfor = FALSE // Measuring the text has to wait for the client to reply.
+
 	var/client/viewer_client = viewer.client
 	if(isnull(viewer_client))
 		return

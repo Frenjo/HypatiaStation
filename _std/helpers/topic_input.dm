@@ -7,6 +7,10 @@
 	_href = href
 	_href_list = href_list.Copy()
 
+// Passes these on to something else's Topic(), such as when a window has links for the things inside of it.
+/datum/topic_input/proc/pass_on(datum/target)
+	target.Topic(_href, _href_list)
+
 /datum/topic_input/proc/has(i)
 	return isnotnull(_href_list[i])
 

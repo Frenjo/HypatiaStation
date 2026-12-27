@@ -43,6 +43,9 @@
 
 
 /obj/machinery/juicer/attack_by(obj/item/I, mob/user)
+	if(..())
+		return TRUE
+
 	if(istype(I, /obj/item/reagent_holder/glass) || istype(I, /obj/item/reagent_holder/food/drinks/drinkingglass))
 		if(isnotnull(beaker))
 			return TRUE

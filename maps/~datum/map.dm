@@ -18,6 +18,7 @@ GLOBAL_GLOBL_INIT(datum/map/current_map, new CURRENT_MAP_DATUM())
 	var/list/deep_space_levels = list()	// Defines which Z-levels failed teleports end up on.
 	var/list/empty_levels = list()		// Defines which Z-levels things that fall out of a shuttle in transit end up on.
 	var/list/ruin_levels = list()		// Defines which Z-levels random space ruins can be placed on.
+	var/list/away_levels = list()		// Defines which Z-levels have an away mission.
 
 	// The types of the space ruins that are placed each round, see maps/~templates/ruins/_ruins.dm.
 	// Bigger ones should come first, as they're harder to find room for.
@@ -74,6 +75,8 @@ GLOBAL_GLOBL_INIT(datum/map/current_map, new CURRENT_MAP_DATUM())
 		empty_levels.Add(level.z)
 	if(level.flags & MAP_LEVEL_FLAG_RUINS)
 		ruin_levels.Add(level.z)
+	if(level.flags & MAP_LEVEL_FLAG_AWAY)
+		away_levels.Add(level.z)
 
 	if(level.space_travel_weight)
 		accessible_z_levels["[level.z]"] = level.space_travel_weight

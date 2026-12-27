@@ -20,7 +20,7 @@
 	if(topic.has("equip"))
 		var/obj/item/mecha_equipment/equip = topic.get_obj("equip")
 		if(equip in equipment)
-			equip.Topic(topic._href, topic._href_list)
+			topic.pass_on(equip)
 
 	else if(topic.has("view_equip"))
 		var/obj/item/mecha_equipment/equip = topic.get_obj("view_equip")

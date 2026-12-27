@@ -47,8 +47,6 @@ PROCESS_DEF(ticker)
 /datum/process/ticker/setup()
 	last_time = world.timeofday
 
-	// Loads an away mission.
-	createRandomZlevel()
 	to_world(SPAN_DANGER("↪ Generating mining asteroid..."))
 	// Sets up the mining asteroid's caves and secret rooms.
 	for(var/i = 0, i < ASTEROID_MAX_CAVES, i++)

@@ -118,5 +118,5 @@
 			)
 		if(30)
 			starts_with = list(/obj/item/melee/baton)
-		//if(3, 7, 8, 14, 17 to 29)
-		//	return
+		else // The other half of the time, there's nothing inside.
+			return

@@ -118,15 +118,14 @@
 			return pick(GLOBL.clown_names)
 		if(81 to 90) // Small chance of a wizard name.
 			return "[pick(GLOBL.wizard_first)] [pick(GLOBL.wizard_second)]"
-
-	// Small chance of an existing crew name.
-	var/list/names = list()
-	for(var/mob/living/carbon/human/person in GLOBL.player_list)
-		if(person.is_lesser_form())
-			continue
-		if(person != user && isnotnull(person.client) && person.real_name)
-			names.Add(person.real_name)
-	return length(names) ? pick(names) : "Cuban Pete"
+		else // Small chance of an existing crew name.
+			var/list/names = list()
+			for(var/mob/living/carbon/human/person in GLOBL.player_list)
+				if(person.is_lesser_form())
+					continue
+				if(person != user && isnotnull(person.client) && person.real_name)
+					names.Add(person.real_name)
+			return length(names) ? pick(names) : "Cuban Pete"
 
 // Distorts some of the words in a message, this is what whispers sound like while the mask isn't mimicking anybody.
 /obj/item/clothing/mask/gas/voice/ninja/proc/garble_message(message)

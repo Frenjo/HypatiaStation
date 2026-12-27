@@ -11,10 +11,12 @@
 	var/name
 	// The template's .dmm file, starting from the main folder.
 	var/path
+	// The type of level that this gets if it's loaded onto a new one.
+	var/level_path = /datum/map_level/template
 
 	var/datum/parsed_map/parsed_map
 
-// The type of level that templates get if they're loaded onto a new one.
+// The type of level that most templates get if they're loaded onto a new one.
 // Nobody can get to or from these without a shuttle or a teleporter.
 /datum/map_level/template
 	flags = MAP_LEVEL_FLAG_ADMIN
@@ -104,7 +106,7 @@
 	if(!map.width || !map.height)
 		return null
 
-	var/datum/map_level/level = GLOBL.current_map.add_level(/datum/map_level/template)
+	var/datum/map_level/level = GLOBL.current_map.add_level(level_path)
 	level.name = name
 	var/turf/corner = locate(floor((world.maxx - map.width) / 2) + 1, floor((world.maxy - map.height) / 2) + 1, level.z)
 	if(!load(corner))

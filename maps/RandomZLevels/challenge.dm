@@ -23,9 +23,10 @@
 	anchored = TRUE
 	density = TRUE
 
-	use_power = 0
-	idle_power_usage = 0
-	active_power_usage = 0
+	power_usage = alist(
+		USE_POWER_IDLE = 0,
+		USE_POWER_ACTIVE = 0
+	)
 
 	active = 1
 	locked = 1

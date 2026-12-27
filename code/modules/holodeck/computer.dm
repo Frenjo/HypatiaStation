@@ -34,7 +34,6 @@
 //This could all be done better, but it works for now.
 /obj/machinery/computer/holodeck_control/Destroy()
 	emergencyShutdown()
-	linked_holodeck = null
 	return ..()
 
 /obj/machinery/computer/holodeck_control/attack_ai(mob/user)
@@ -228,5 +227,7 @@
 				new /mob/living/simple/hostile/carp(L.loc)
 
 /obj/machinery/computer/holodeck_control/proc/emergencyShutdown()
+	set waitfor = FALSE // This might take a while if the server's busy, and whatever's destroying us can't wait for it.
+
 	//Turn it back to the regular non-holographic room
 	change_program(off_program)

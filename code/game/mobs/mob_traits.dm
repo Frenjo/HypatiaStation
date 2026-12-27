@@ -63,7 +63,8 @@
 /mob/proc/cure_trait(trait_type)
 	SHOULD_NOT_OVERRIDE(TRUE)
 
-	for(var/source in added_traits?[trait_type]?.Copy())
+	var/list/sources = added_traits?[trait_type]
+	for(var/source in sources?.Copy())
 		remove_trait(trait_type, source)
 
 // Stops us from having a trait, no matter where it's from, until the same source unblocks it.

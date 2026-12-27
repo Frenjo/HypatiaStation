@@ -7,7 +7,7 @@
  *	Generates syndicate code phrases and responses.
  *	Initialises job, radio and economy controllers.
  *	Creates all processes, then sets them up in order, with deferred processes last.
- *		The ticker's setup loads an away mission and generates the mining asteroid.
+ *		The ticker's setup generates the mining asteroid.
  *		The initialisation process's setup, deferred until last, calls initialise() and late_initialise() on all atoms.
  *		Atmospherics machinery connects to its neighbours and broadcasts its status from atmos_initialise(), called in late_initialise().
  *	Builds the powernets.

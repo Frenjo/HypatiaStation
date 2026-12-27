@@ -10,3 +10,4 @@
 #define MAP_LEVEL_FLAG_DEEP_SPACE BITFLAG(6) // Where failed teleports end up.
 #define MAP_LEVEL_FLAG_EMPTY BITFLAG(7) // Has nothing but space and random ruins, things that fall out of a shuttle in transit end up here.
 #define MAP_LEVEL_FLAG_RUINS BITFLAG(8) // Random space ruins can be placed here.
+#define MAP_LEVEL_FLAG_AWAY BITFLAG(9) // Has an away mission.

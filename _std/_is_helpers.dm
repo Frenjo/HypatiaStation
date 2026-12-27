@@ -119,8 +119,7 @@
 #define istelecomslevel(LEVEL) (LEVEL in GLOBL.current_map.telecoms_levels)
 #define isnottelecomslevel(LEVEL) !istelecomslevel(LEVEL)
 
-// Away missions are loaded on top of the map's own levels.
-#define isawaylevel(LEVEL) (LEVEL > length(GLOBL.current_map.levels))
+#define isawaylevel(LEVEL) (LEVEL in GLOBL.current_map.away_levels)
 #define isnotawaylevel(LEVEL) !isawaylevel(LEVEL)
 
 // Anywhere cut off from the rest of the map, IE shuttle transit and away missions.

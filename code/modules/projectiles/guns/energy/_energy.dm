@@ -123,6 +123,8 @@
 
 // Returns the cell which powers our shots.
 /obj/item/gun/energy/proc/get_shot_cell()
+	RETURN_TYPE(/obj/item/cell)
+
 	if(!use_robot_cell)
 		return power_supply
 	if(isrobot(loc))

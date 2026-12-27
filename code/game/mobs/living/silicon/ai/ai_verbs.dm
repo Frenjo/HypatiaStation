@@ -10,7 +10,7 @@ GLOBAL_GLOBL_LIST_INIT(ai_verbs_default, list(
 
 /mob/living/silicon/ai/add_silicon_verbs()
 	. = ..()
-	verbs.Remove(/mob/living/verb/cancel_camera, /mob/living/silicon/ai/cancel_camera) // They have a button for this instead.
+	verbs.Remove(/mob/living/verb/cancel_camera, /mob/living/silicon/ai::cancel_camera()) // They have a button for this instead.
 
 /mob/living/silicon/ai/proc/add_ai_verbs()
 	verbs |= GLOBL.ai_verbs_default

@@ -8,8 +8,9 @@
  *	Post-loads the configuration files.
  *	Sets up the hub visibility variables.
  *	Puts the current map's space ruins in random places.
+ *	Loads an away mission.
  *	Calls the startup hook.
- *	Loads an away mission and generates the mining asteroid's secrets.
+ *	Generates the mining asteroid's secrets.
  *	Activates the master_controller and process_scheduler, starting the game loop that causes everything else to begin setting up and processing.
  *
  * Nothing happens until something moves. ~ Albert Einstein
@@ -37,8 +38,9 @@
 
 	. = ..()
 
-	// This has to be before the startup hooks and the master controller, so that everything in the ruins is set up along with the rest of the map.
+	// This has to be before the startup hooks and the master controller, so that everything in the ruins and the away mission is set up along with the rest of the map.
 	GLOBL.current_map.place_ruins()
+	createRandomZlevel()
 
 	call_hook(/hook/startup)
 

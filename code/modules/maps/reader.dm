@@ -65,11 +65,7 @@
 	var/y_depth = 0
 
 	//Iterate through all z-levels to load the tiles.
-	for(var/z_position = findtext(input_file, "\n(1,1,"); TRUE; z_position = findtext(input_file, "\n(1,1,", z_position + 1))
-		//break when there are no more z-levels.
-		if(z_position == 0)
-			break
-
+	for(var/z_position = findtext(input_file, "\n(1,1,"); z_position != 0; z_position = findtext(input_file, "\n(1,1,", z_position + 1))
 		//Increment the z_coordinate and update the world's borders
 		z_coordinate++
 		world.maxz = max(world.maxz, z_coordinate + z_offset)

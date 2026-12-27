@@ -3,6 +3,8 @@
 
 // Returns the thing in our active hand.
 /mob/proc/get_active_hand()
+	RETURN_TYPE(/obj/item)
+
 	return hand ? l_hand : r_hand
 
 /mob/living/silicon/get_active_hand()
