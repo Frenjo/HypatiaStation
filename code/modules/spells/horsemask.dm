@@ -1,6 +1,7 @@
 /datum/action/spell/targeted/horsemask
 	name = "Curse of the Horseman"
 	button_icon_state = "horsemask"
+	aim_cursor_state = "horsemask"
 	desc = "This spell triggers a curse on a target, causing them to wield an unremovable horse head mask. They will speak like a horse! Any masks they are wearing will be disintegrated. This spell does not require robes."
 	school = "transmutation"
 	cooldown_time = 15 SECONDS

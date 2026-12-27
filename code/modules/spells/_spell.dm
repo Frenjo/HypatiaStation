@@ -10,6 +10,7 @@
 	name = "Spell"
 	background_icon = 'icons/hud/spell_action.dmi'
 	button_icon = 'icons/hud/spell_action.dmi'
+	aim_cursor_icon = 'icons/hud/spell_cursors.dmi'
 	unavailable_colour = "#909090" // These already have a dimmer background, so this just keeps the picture recognisable.
 
 	var/desc = "A wizard spell"
@@ -69,7 +70,12 @@
 		return
 	if(!check_available()) // Something could have happened to them as well.
 		return
+	pay_and_perform(targets, user)
 
+/datum/action/spell/use_on(atom/chosen)
+	pay_and_perform(list(chosen), owner)
+
+/datum/action/spell/proc/pay_and_perform(list/targets, mob/living/user)
 	if(isnotnull(charges))
 		charges--
 	if(isnotnull(holder_var_type))
@@ -105,7 +111,10 @@
 	return isnotnull(charges) ? "[name] ([charges])" : name
 
 /datum/action/spell/update_button(available = is_available())
-	background_icon_state = "[theme]_[available ? "ready" : "base"]"
+	var/state = available ? "ready" : "base"
+	if(is_aiming())
+		state = "aiming"
+	background_icon_state = "[theme]_[state]"
 	. = ..(available)
 
 // Returns everything that the spell is going to affect, or an empty list if it shouldn't be cast.
@@ -210,36 +219,46 @@
  * These affect either one mob, or several of the ones nearby.
  */
 /datum/action/spell/targeted
-	var/max_targets = 1 // 1 lets the caster choose somebody, more picks that many at random and 0 affects everybody in range.
+	var/max_targets = 1 // 1 lets the caster aim at somebody, more picks that many at random and 0 affects everybody in range.
 	var/target_ignore_prev = TRUE // If more than one is picked at random, this stops the same one from being picked twice.
 	var/include_user = FALSE // Whether this can affect the caster.
 
+// Spells without any range are always cast on the caster.
+/datum/action/spell/targeted/needs_aiming()
+	return max_targets == 1 && range >= 0
+
 /datum/action/spell/targeted/choose_targets(mob/living/user)
-	if(max_targets == 1 && range < 0)
+	if(range < 0)
 		return include_user ? list(user) : list()
 
-	var/list/possible_targets = list()
-	for(var/mob/living/possible_target in view_or_range(range, user, selection_type))
-		possible_targets.Add(possible_target)
-	if(!include_user)
-		possible_targets.Remove(user)
+	var/list/mob/living/possible_targets = get_possible_targets(user)
+	if(!max_targets)
+		return possible_targets
 
 	. = list()
-	switch(max_targets)
-		if(0)
-			. = possible_targets
-		if(1)
-			if(!length(possible_targets))
-				to_chat(user, SPAN_NOTICE("No target found in range."))
-				return
-			var/mob/living/chosen = input(user, "Choose the target for the spell.", "Targeting") as null | mob in possible_targets
-			if(isnotnull(chosen))
-				. += chosen
-		else
-			for(var/i in 1 to max_targets)
-				if(!length(possible_targets))
-					break
-				. += target_ignore_prev ? pick_n_take(possible_targets) : pick(possible_targets)
+	for(var/i in 1 to max_targets)
+		if(!length(possible_targets))
+			break
+		. += target_ignore_prev ? pick_n_take(possible_targets) : pick(possible_targets)
+
+/datum/action/spell/targeted/proc/get_possible_targets(mob/living/user)
+	RETURN_TYPE(/list/mob/living)
+
+	. = list()
+	for(var/mob/living/possible_target in view_or_range(range, user, selection_type))
+		if(include_user || possible_target != user)
+			. += possible_target
+
+// Clicking on the same turf as somebody counts too, as they could be hard to click on.
+/datum/action/spell/targeted/get_aimed_target(atom/clicked)
+	var/list/mob/living/possible_targets = get_possible_targets(owner)
+	if(clicked in possible_targets)
+		return clicked
+	var/turf/clicked_turf = GET_TURF(clicked)
+	for_no_type_check(var/mob/living/possible_target, possible_targets)
+		if(possible_target.loc == clicked_turf)
+			return possible_target
+	return null
 
 /*
  * Area Spells

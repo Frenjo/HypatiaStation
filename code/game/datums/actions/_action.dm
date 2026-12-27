@@ -21,6 +21,9 @@
 
 	var/atom/movable/screen/movable/action_button/action/button = null
 
+	var/aim_cursor_icon = null // The owner's mouse cursor while they're aiming this, see get_aim_cursor().
+	var/aim_cursor_state = null
+
 	COOLDOWN_DECLARE(cooldown_end) // When this can be used again, see start_cooldown().
 	var/counting_down = FALSE
 
@@ -68,6 +71,8 @@
 
 	if(isnull(owner))
 		return
+	if(is_aiming())
+		stop_aiming()
 	var/mob/living/old_owner = owner
 	owner = null
 	LAZYREMOVE(old_owner.actions, src)
@@ -81,11 +86,21 @@
  *
  * Called when the button is clicked.
  * Overrides should call the parent first and stop if it returns FALSE.
+ * This is always the case for anything which needs aiming, as use_on() is called for those once they've been aimed.
  */
 /datum/action/proc/trigger()
 	SHOULD_CALL_PARENT(TRUE)
 
-	return check_available()
+	if(is_aiming()) // This can always be cancelled, even if it can't be used any more.
+		to_chat(owner, SPAN_INFO("You decide not to use [name]."))
+		stop_aiming()
+		return FALSE
+	if(!check_available())
+		return FALSE
+	if(needs_aiming())
+		start_aiming()
+		return FALSE
+	return TRUE
 
 // Returns TRUE if the owner can currently use this action, or tells them what the problem is if they can't.
 /datum/action/proc/check_available()
@@ -137,6 +152,61 @@
 	button.set_picture(button_icon, button_icon_state, button_symbol)
 	button.set_countdown(is_on_cooldown() ? ceil((cooldown_end - world.time) / (1 SECOND)) : null)
 	button.color = available ? null : unavailable_colour
+
+/*
+ * Aiming
+ *
+ * Some actions are used on whatever the owner clicks next, instead of as soon as their button is pressed.
+ * Only one of a mob's actions can be aimed at a time.
+ */
+/datum/action/proc/needs_aiming()
+	return FALSE
+
+/datum/action/proc/is_aiming()
+	return isnotnull(owner) && owner.aimed_action == src
+
+/datum/action/proc/start_aiming()
+	owner.aimed_action?.stop_aiming()
+	owner.aimed_action = src
+	owner.update_mouse_cursor()
+	update_button()
+	to_chat(owner, SPAN_INFO("Click on a target to use [name], or press the button again to cancel."))
+
+/datum/action/proc/stop_aiming()
+	owner.aimed_action = null
+	owner.update_mouse_cursor()
+	update_button()
+
+// Returns the mouse cursor for aiming this, or null if it doesn't have its own.
+// BYOND needs each cursor to be in a file of its own with the state "all", so they're made from the shared file when first used.
+/datum/action/proc/get_aim_cursor()
+	if(isnull(aim_cursor_state))
+		return null
+	var/static/list/cursors_by_type = list()
+	if(isnull(cursors_by_type[type]))
+		var/icon/cursor = new /icon()
+		cursor.Insert(icon(aim_cursor_icon, aim_cursor_state), "all")
+		cursors_by_type[type] = fcopy_rsc(cursor)
+	return cursors_by_type[type]
+
+// Called when the owner clicks on something while they're aiming this.
+/datum/action/proc/aim_at(atom/clicked)
+	if(!check_available()) // Something has happened to them since they pressed the button.
+		stop_aiming()
+		return
+	var/atom/chosen = get_aimed_target(clicked)
+	if(isnull(chosen))
+		to_chat(owner, SPAN_WARNING("You can't use [name] on that."))
+		return
+	stop_aiming()
+	use_on(chosen)
+
+// Returns what this should be used on when the owner clicks the provided thing, or null if it can't be.
+/datum/action/proc/get_aimed_target(atom/clicked)
+	return clicked
+
+/datum/action/proc/use_on(atom/chosen)
+	return
 
 /*
  * start_cooldown()

@@ -1,6 +1,7 @@
 /datum/action/spell/targeted/mind_transfer
 	name = "Mind Transfer"
 	button_icon_state = "mind_transfer"
+	aim_cursor_state = "mind_transfer"
 	desc = "This spell allows the user to switch bodies with a target."
 
 	school = "transmutation"

@@ -87,8 +87,7 @@
 			if(isnotnull(mmi.brainmob))
 				occupant.forceMove(mmi)
 			occupant.canmove = FALSE
-		if(custom_cursor)
-			occupant.client.mouse_pointer_icon = initial(occupant.client.mouse_pointer_icon)
+		occupant.update_mouse_cursor()
 		remove_actions()
 		occupant = null
 		icon_state = initial(icon_state) + "-open"

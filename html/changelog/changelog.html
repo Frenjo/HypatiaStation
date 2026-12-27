@@ -105,10 +105,11 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='rscdel'>Removed the Spells tab, as spells have their own buttons now.</li>
 		<li class='tweak'>Knives, kitchen knives, cleavers and scalpels can now all do the same jobs. They can slice food, butcher animals, cut up meat and potatoes, carve pumpkins, corn cobs and books, and cut the hair off hides.</li>
 		<li class='tweak'>Hatchets, fire axes, circular saws and energy weapons can now all do the same jobs too. They can chop logs, clear jungle bushes, carve pumpkins and corn cobs, cut the hair off hides, and roughly slice food. Fire axes need to be held in both hands for this, and energy weapons need to be switched on.</li>
-		<li class='tweak'>Choosing a spell's target, or where to teleport to, can now be cancelled without wasting the spell.</li>
+		<li class='tweak'>Blind, Mind Transfer, Curse of the Horseman, Disintegrate and Fireball are now aimed by pressing their button and then clicking on a target, instead of choosing from a list or firing in the direction you're facing. Pressing the button again cancels it.</li>
+		<li class='tweak'>Choosing where to teleport to can now be cancelled without wasting the spell.</li>
 		<li class='tweak'>Magic Missile and Fireball now fire real projectiles. Magic Missiles can be blocked by shields, fly over tables and damage exosuits, but stop at walls and windows instead of trying to go around them.</li>
 		<li class='tweak'>Magic Missile and Fireball hits now show up in the attack logs.</li>
-		<li class='imageadd'>Added spell button sprites from /tg/station and Baystation12.</li>
+		<li class='imageadd'>Added spell button sprites from /tg/station and Baystation12, and mouse cursors from /tg/station for aiming some of them.</li>
 		<li class='bugfix'>Fixed EMPs turning the AI's turrets off until somebody uses their control panel. They now recover by themselves within a minute, and keep their lethal setting.</li>
 		<li class='bugfix'>Fixed EMPs taking up to a minute to affect everything if they hit a portable turret.</li>
 		<li class='bugfix'>Fixed the AI's turrets popping up for animals while they're set to stun, and leaving their cover behind when they're destroyed by claws.</li>
@@ -120,6 +121,7 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='bugfix'>Fixed spells which need a target being wasted if there's nobody nearby, and Fireball never recharging if it's cast while facing the edge of the map from close by.</li>
 		<li class='bugfix'>Fixed Fireball always flying south if it's cast right next to a wall. It now explodes there instead, so be careful.</li>
 		<li class='bugfix'>Fixed the wizard's spellbook showing the wrong recharge times for various spells.</li>
+		<li class='bugfix'>Fixed combat exosuits getting stuck as occupied, and not being destroyed properly, if their pilot is disconnected.</li>
 		<li class='spellcheck'>Fixed a typo in the name of the Lesser Construction spell.</li>
 	</ul>
 </div>

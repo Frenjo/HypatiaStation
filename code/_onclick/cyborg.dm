@@ -27,6 +27,8 @@
 	if(modifiers["ctrl"])
 		CtrlClickOn(A)
 		return
+	if(click_with_action(A))
+		return
 
 	if(stat || lockcharge || is_stopped())
 		return

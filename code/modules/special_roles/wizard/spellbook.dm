@@ -117,7 +117,7 @@
 							temp = "This spell fires several, slow moving, magic projectiles at nearby targets. If they hit a target, it is paralyzed and takes minor damage."
 						if("fireball")
 							feedback_add_details("wizard_spell_learned", "FB") //please do not change the abbreviation to keep data processing consistent. Add a unique id to any new spells
-							temp = "This spell fires a fireball in the direction you're facing and does not require wizard garb. Be careful not to fire it at people that are standing next to you."
+							temp = "This spell fires a fireball in the direction you aim it and does not require wizard garb. Be careful not to fire it at people that are standing next to you."
 						if("disintegrate")
 							feedback_add_details("wizard_spell_learned", "DG") //please do not change the abbreviation to keep data processing consistent. Add a unique id to any new spells
 							temp = "This spell instantly kills somebody adjacent to you with the vilest of magick. It has a long cooldown."

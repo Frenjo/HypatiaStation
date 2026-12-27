@@ -59,6 +59,7 @@
 	var/job = null
 
 	var/list/datum/action/actions = null // The actions that this mob has, see /datum/action.
+	var/datum/action/aimed_action = null // The action which will be used on whatever we click next, if any.
 
 	var/immune_to_ssd = FALSE
 

@@ -37,6 +37,22 @@
 
 	client.apply_parallax()
 
+// Changes our player's mouse cursor to match what we're doing.
+/mob/proc/update_mouse_cursor()
+	client?.mouse_pointer_icon = initial(client.mouse_pointer_icon)
+
+/mob/living/update_mouse_cursor()
+	if(isnull(client))
+		return
+	var/obj/mecha/exosuit = loc
+	var/aim_cursor = aimed_action?.get_aim_cursor()
+	if(isnotnull(aim_cursor))
+		client.mouse_pointer_icon = aim_cursor
+	else if(istype(exosuit) && exosuit.custom_cursor)
+		client.mouse_pointer_icon = exosuit.custom_cursor_icon
+	else
+		..()
+
 /mob/Login()
 	GLOBL.player_list |= src
 	update_Login_details()
@@ -53,6 +69,8 @@
 		client.set_eye(loc, EYE_PERSPECTIVE)
 	else
 		client.set_eye(src, MOB_PERSPECTIVE)
+
+	update_mouse_cursor()
 
 	// Send NanoUI resources to this client
 	global.PCnanoui.send_resources(src)

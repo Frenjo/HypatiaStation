@@ -48,6 +48,8 @@
 	if(modifiers["ctrl"])
 		CtrlClickOn(A)
 		return
+	if(click_with_action(A))
+		return
 
 	if(world.time <= next_move)
 		return

@@ -2,6 +2,9 @@
 	name = "Area teleport"
 	desc = "This spell teleports you to a type of area of your selection."
 
+	range = -1
+	include_user = TRUE
+
 	var/randomise_selection = FALSE // If this is TRUE then the area is picked at random, instead of by the caster.
 	var/invocation_area = TRUE // Whether the caster also says the name of the area.
 

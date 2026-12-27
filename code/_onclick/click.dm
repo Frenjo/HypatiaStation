@@ -55,6 +55,8 @@
 	if(modifiers["ctrl"])
 		CtrlClickOn(A)
 		return
+	if(click_with_action(A))
+		return
 
 	if(stat || is_stopped())
 		return
@@ -139,6 +141,18 @@
 				W.afterattack(A, src, 0, params) // 0: not Adjacent
 			else
 				RangedAttack(A, params)
+
+// Uses the action that we're aiming on what we clicked, if there is one. Returns TRUE if there was.
+/mob/proc/click_with_action(atom/A)
+	return FALSE
+
+/mob/living/click_with_action(atom/A)
+	if(isnull(aimed_action))
+		return FALSE
+	if(!isturf(A) && !isturf(A.loc)) // Anything that we're holding or wearing still works like usual.
+		return FALSE
+	aimed_action.aim_at(A)
+	return TRUE
 
 // Default behavior: ignore double clicks, consider them normal clicks instead
 /mob/proc/DblClickOn(atom/A, params)

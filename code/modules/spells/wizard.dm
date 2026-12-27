@@ -109,8 +109,6 @@
 	clothes_req = TRUE
 	invocation = "SCYAR NILA"
 	invocation_type = "shout"
-	range = -1
-	include_user = TRUE
 
 	smoke_spread = 1
 	smoke_amt = 5
@@ -180,6 +178,7 @@
 	name = "Blind"
 	desc = "This spell temporarily blinds a single person and does not require wizard garb."
 	button_icon_state = "blind"
+	aim_cursor_state = "blind"
 
 	school = "transmutation"
 	cooldown_time = 30 SECONDS
