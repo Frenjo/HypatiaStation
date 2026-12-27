@@ -548,13 +548,13 @@ var/list/admin_verbs_mod = list(
 	set name = "Give Spell"
 	set desc = "Gives a spell to a mob."
 
-	var/obj/effect/proc_holder/spell/S = input(src, "Choose the spell to give to that guy", "ABRAKADABRA") as null|anything in spells
+	var/S = input(src, "Choose the spell to give to that guy", "ABRAKADABRA") as null | anything in typesof(/datum/action/spell)
 	if(!S) return
 	var/mob/living/target = T
 	if(!istype(target))
 		to_chat(src, SPAN_WARNING("Only living mobs can have spells."))
 		return
-	target.spell_list += new S
+	target.add_spell(S)
 	feedback_add_details("admin_verb","GS") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	log_admin("[key_name(usr)] gave [key_name(T)] the spell [S].")
 	message_admins("\blue [key_name_admin(usr)] gave [key_name(T)] the spell [S].", 1)

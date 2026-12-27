@@ -26,9 +26,6 @@
 	|| istype(A, /obj/item/reagent_holder) || istype(A, /obj/structure/sink) || istype(A, /obj/structure/janitorialcart))
 		return
 
-	if(istype(A, /obj/effect/proc_holder/spell))
-		return
-
 	if(istype(A, /obj/structure/reagent_dispenser) && get_dist(src, A) <= 1) //this block copypasted from reagent_containers/glass, for lack of a better solution
 		if(!A.reagents.total_volume && A.reagents)
 			to_chat(user, SPAN_NOTICE("\The [A] is empty."))

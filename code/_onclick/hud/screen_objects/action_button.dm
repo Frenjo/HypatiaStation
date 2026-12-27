@@ -41,6 +41,8 @@
 	// The current picture, so that it's only redrawn when it changes.
 	var/picture_icon = null
 	var/picture_icon_state = null
+	var/picture_symbol = null
+	var/countdown = null // How many seconds are left until the action can be used again, if it's recharging.
 
 /atom/movable/screen/movable/action_button/action/New(loc, datum/action/new_action)
 	. = ..()
@@ -59,16 +61,30 @@
 	action?.update_button() // Triggering the action could have deleted it.
 
 /atom/movable/screen/movable/action_button/action/proc/set_picture(new_icon, new_icon_state, symbol)
-	if(picture_icon == new_icon && picture_icon_state == new_icon_state)
+	if(picture_icon == new_icon && picture_icon_state == new_icon_state && picture_symbol == symbol)
 		return
 	picture_icon = new_icon
 	picture_icon_state = new_icon_state
+	picture_symbol = symbol
+	redraw()
 
+/atom/movable/screen/movable/action_button/action/proc/set_countdown(new_countdown)
+	if(countdown == new_countdown)
+		return
+	countdown = new_countdown
+	redraw()
+
+/atom/movable/screen/movable/action_button/action/proc/redraw()
 	cut_overlays()
 	if(isnotnull(picture_icon))
 		add_overlay(image(picture_icon, icon_state = picture_icon_state))
-	if(isnotnull(symbol))
-		add_overlay(image('icons/hud/screen1_action.dmi', icon_state = symbol))
+	if(isnotnull(picture_symbol))
+		add_overlay(image('icons/hud/screen1_action.dmi', icon_state = picture_symbol))
+	if(isnotnull(countdown))
+		var/image/text = new /image()
+		text.appearance_flags = RESET_COLOR | RESET_ALPHA // The button changes colour while it's recharging.
+		text.maptext = "<span style='text-align: center; vertical-align: middle; -dm-text-outline: 1px #000'>[countdown]</span>"
+		add_overlay(text)
 
 /*
  * The button which hides or shows all of the others.

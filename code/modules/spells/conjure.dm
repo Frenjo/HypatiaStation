@@ -1,60 +1,52 @@
-/obj/effect/proc_holder/spell/aoe_turf/conjure
+/datum/action/spell/aoe_turf/conjure
 	name = "Conjure"
 	desc = "This spell conjures objs of the specified types in range."
 
-	var/list/summon_type = list() //determines what exactly will be summoned
-	//should be text, like list("/mob/living/bot/security/ed209")
+	var/list/summon_type = list() // The typepaths of what could be summoned.
 
-	var/summon_lifespan = 0 // 0=permanent, any other time in deciseconds
-	var/summon_amt = 1 //amount of objects summoned
-	var/summon_ignore_density = 0 //if set to 1, adds dense tiles to possible spawn places
-	var/summon_ignore_prev_spawn_points = 0 //if set to 1, each new object is summoned on a new spawn point
+	var/summon_lifespan = 0 // How long they last for, or 0 if they're permanent.
+	var/summon_amt = 1 // How many are summoned.
+	var/summon_ignore_density = FALSE // Whether they can be summoned on dense turfs.
+	var/summon_ignore_prev_spawn_points = FALSE // Whether each of them has to be summoned on a different turf.
 
-	var/list/newVars = list() //vars of the summoned objects will be replaced with those where they meet
-	//should have format of list("emagged" = 1,"name" = "Wizard's Justicebot"), for example
-	var/delay = 1//Go Go Gadget Inheritance
+	// The vars of the summoned objects will be replaced with those where they meet.
+	// This should have a format of list("emagged" = 1, "name" = "Wizard's Justicebot"), for example.
+	var/list/newVars = list()
+	var/delay = 1 // How long the caster has to stand still for.
 
-/obj/effect/proc_holder/spell/aoe_turf/conjure/cast(list/targets)
-	for(var/turf/T in targets)
-		if(T.density && !summon_ignore_density)
-			targets -= T
-	playsound(src, 'sound/items/welder.ogg', 50, 1)
+/datum/action/spell/aoe_turf/conjure/cast(list/targets, mob/living/user)
+	if(!summon_ignore_density)
+		for(var/turf/T in targets)
+			if(T.density)
+				targets.Remove(T)
+	playsound(user, 'sound/items/welder.ogg', 50, 1)
 
-	if(do_after(usr, delay))
-		for(var/i = 0, i < summon_amt, i++)
-			if(!length(targets))
-				break
-			var/summoned_object_type = pick(summon_type)
-			var/spawn_place = pick(targets)
-			if(summon_ignore_prev_spawn_points)
-				targets -= spawn_place
-			if(ispath(summoned_object_type, /turf))
-				var/turf/O = spawn_place
-				var/turf/N = summoned_object_type
-				O.change_turf(N)
-			else
-				var/atom/summoned_object = new summoned_object_type(spawn_place)
+	if(!do_after(user, delay))
+		revert_cast(user)
+		return
 
-				for(var/varName in newVars)
-					if(varName in summoned_object.vars)
-						summoned_object.vars[varName] = newVars[varName]
+	for(var/i in 1 to summon_amt)
+		if(!length(targets))
+			break
+		var/turf/spawn_place = pick(targets)
+		if(summon_ignore_prev_spawn_points)
+			targets.Remove(spawn_place)
+		var/summoned_type = pick(summon_type)
+		if(ispath(summoned_type, /turf))
+			spawn_place.change_turf(summoned_type)
+			continue
 
-				if(summon_lifespan)
-					spawn(summon_lifespan)
-						if(summoned_object)
-							qdel(summoned_object)
-	else
-		switch(charge_type)
-			if("recharge")
-				charge_counter = charge_max - 5//So you don't lose charge for a failed spell(Also prevents most over-fill)
-			if("charges")
-				charge_counter++//Ditto, just for different spell types
+		var/atom/summoned = new summoned_type(spawn_place)
+		for(var/var_name in newVars)
+			if(var_name in summoned.vars)
+				summoned.vars[var_name] = newVars[var_name]
+		if(summon_lifespan)
+			QDEL_IN(summoned, summon_lifespan)
 
-	return
-
-/obj/effect/proc_holder/spell/aoe_turf/conjure/summonEdSwarm //test purposes
+/datum/action/spell/aoe_turf/conjure/summonEdSwarm //test purposes
 	name = "Dispense Wizard Justice"
 	desc = "This spell dispenses wizard justice."
+	button_icon_state = "ed209"
 
 	summon_type = list(/mob/living/bot/security/ed209)
 	summon_amt = 10

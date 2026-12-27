@@ -1,20 +1,20 @@
-/obj/effect/proc_holder/spell/aoe_turf/knock
+/datum/action/spell/aoe_turf/knock
 	name = "Knock"
+	button_icon_state = "knock"
 	desc = "This spell opens nearby doors and does not require wizard garb."
 
 	school = "transmutation"
-	charge_max = 100
-	clothes_req = 0
+	cooldown_time = 10 SECONDS
+	clothes_req = FALSE
 	invocation = "AULIE OXIN FIERA"
 	invocation_type = "whisper"
 	range = 3
 
-/obj/effect/proc_holder/spell/aoe_turf/knock/cast(list/targets)
+/datum/action/spell/aoe_turf/knock/cast(list/targets, mob/living/user)
 	for(var/turf/T in targets)
 		for(var/obj/machinery/door/door in T.contents)
 			spawn(1)
 				if(istype(door, /obj/machinery/door/airlock))
 					var/obj/machinery/door/airlock/airlock = door
-					airlock.locked = 0
+					airlock.locked = FALSE
 				door.open()
-	return

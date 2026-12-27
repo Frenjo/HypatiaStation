@@ -3,8 +3,6 @@
 	move_intent = GET_DECL_INSTANCE(/decl/move_intent/run) // Sets the initial move_intent.
 
 /mob/living/Destroy()
-	if(mind?.current == src)
-		spellremove()
 	for_no_type_check(var/datum/disease/D, viruses)
 		viruses.Remove(D)
 		D.cure(0)
@@ -14,19 +12,6 @@
 		else
 			action.remove()
 	return ..()
-
-/mob/living/Stat()
-	. = ..()
-
-	if(length(spell_list))
-		for(var/obj/effect/proc_holder/spell/S in spell_list)
-			switch(S.charge_type)
-				if("recharge")
-					statpanel("Spells", "[S.charge_counter / 10.0]/[S.charge_max / 10]", S)
-				if("charges")
-					statpanel("Spells", "[S.charge_counter]/[S.charge_max]", S)
-				if("holdervar")
-					statpanel("Spells", "[S.holder_var_type] [S.holder_var_amount]", S)
 
 /mob/living/Exited(atom/movable/mover)
 	. = ..()

@@ -100,9 +100,13 @@ should be listed in the changelog upon commit though. Thanks. -->
 	<ul class='changes bgimages16'>
 		<li class='rscadd'>Tanks now have their own button at the top of the screen while you're holding or wearing them, which opens or closes their valve. It lights up green while you're breathing from that tank, and works while you're lying down.</li>
 		<li class='rscadd'>Jetpacks now have buttons for their stabilisation and valve as well as their thrust. Each one lights up green while it's on.</li>
+		<li class='rscadd'>Wizard and construct spells now have their own buttons at the top of the screen. They go dim while they can't be cast, and count down the seconds until they've recharged.</li>
 		<li class='rscdel'>Removed the internals button from the side of the screen, as tanks have their own buttons now. This means that the fullest tank is no longer chosen for you.</li>
+		<li class='rscdel'>Removed the Spells tab, as spells have their own buttons now.</li>
 		<li class='tweak'>Knives, kitchen knives, cleavers and scalpels can now all do the same jobs. They can slice food, butcher animals, cut up meat and potatoes, carve pumpkins, corn cobs and books, and cut the hair off hides.</li>
 		<li class='tweak'>Hatchets, fire axes, circular saws and energy weapons can now all do the same jobs too. They can chop logs, clear jungle bushes, carve pumpkins and corn cobs, cut the hair off hides, and roughly slice food. Fire axes need to be held in both hands for this, and energy weapons need to be switched on.</li>
+		<li class='tweak'>Choosing a spell's target, or where to teleport to, can now be cancelled without wasting the spell.</li>
+		<li class='imageadd'>Added spell button sprites from /tg/station and Baystation12.</li>
 		<li class='bugfix'>Fixed EMPs turning the AI's turrets off until somebody uses their control panel. They now recover by themselves within a minute, and keep their lethal setting.</li>
 		<li class='bugfix'>Fixed EMPs taking up to a minute to affect everything if they hit a portable turret.</li>
 		<li class='bugfix'>Fixed the AI's turrets popping up for animals while they're set to stun, and leaving their cover behind when they're destroyed by claws.</li>
@@ -111,6 +115,9 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='bugfix'>Fixed wirecutters not being able to hurt animals, and dead bears not being able to be butchered unless they were attacking somebody when they died.</li>
 		<li class='bugfix'>Fixed cutting the hair off a hide using up two of them, or giving an extra one, if there are already hairless ones where you're standing.</li>
 		<li class='bugfix'>Fixed jetpacks not changing how they look on your back when their thrust is turned on or off.</li>
+		<li class='bugfix'>Fixed spells which need a target being wasted if there's nobody nearby, and Fireball never recharging if it's cast while facing the edge of the map from close by.</li>
+		<li class='bugfix'>Fixed the wizard's spellbook showing the wrong recharge times for various spells.</li>
+		<li class='spellcheck'>Fixed a typo in the name of the Lesser Construction spell.</li>
 	</ul>
 </div>
 

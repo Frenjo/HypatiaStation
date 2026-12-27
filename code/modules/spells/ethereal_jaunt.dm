@@ -1,78 +1,65 @@
-/obj/effect/proc_holder/spell/targeted/ethereal_jaunt
+/datum/action/spell/targeted/ethereal_jaunt
 	name = "Ethereal Jaunt"
+	button_icon_state = "ethereal_jaunt"
 	desc = "This spell creates your ethereal form, temporarily making you invisible and able to pass through walls."
 
 	school = "transmutation"
-	charge_max = 300
-	clothes_req = 1
-	invocation = "none"
-	invocation_type = "none"
+	cooldown_time = 30 SECONDS
+	clothes_req = TRUE
 	range = -1
-	include_user = 1
-	centcom_cancast = 0 //Prevent people from getting to centcom
+	include_user = TRUE
+	centcom_cancast = FALSE //Prevent people from getting to centcom
 
-	var/phaseshift = 0
+	var/phaseshift = FALSE
 	var/jaunt_duration = 50 //in deciseconds
 
-/obj/effect/proc_holder/spell/targeted/ethereal_jaunt/cast(list/targets) //magnets, so mostly hardcoded
-	for(var/mob/living/target in targets)
+/datum/action/spell/targeted/ethereal_jaunt/cast(list/targets, mob/living/user)
+	for(var/mob/living/subject in targets)
 		spawn(0)
-			var/mobloc = GET_TURF(target)
-			var/obj/effect/dummy/spell_jaunt/holder = new /obj/effect/dummy/spell_jaunt(mobloc)
-			var/atom/movable/overlay/animation = new /atom/movable/overlay(mobloc)
-			animation.name = "water"
-			animation.density = FALSE
-			animation.anchored = TRUE
-			animation.icon = 'icons/mob/mob.dmi'
-			animation.icon_state = "liquify"
-			animation.layer = 5
-			animation.master = holder
-			if(phaseshift == 1)
-				animation.set_dir(target.dir)
-				flick("phase_shift", animation)
-				target.forceMove(holder)
-				target.client?.set_eye(holder)
-				sleep(jaunt_duration)
-				mobloc = GET_TURF(target)
-				animation.forceMove(mobloc)
-				target.canmove = FALSE
-				sleep(20)
-				animation.set_dir(target.dir)
-				flick("phase_shift2", animation)
-				sleep(5)
-				if(!target.Move(mobloc))
-					for(var/direction in list(1, 2, 4, 8, 5, 6, 9, 10))
-						var/turf/T = get_step(mobloc, direction)
-						if(T)
-							if(target.Move(T))
-								break
-				target.canmove = TRUE
-				target.client?.set_eye(target)
-				qdel(animation)
-				qdel(holder)
-			else
-				flick("liquify", animation)
-				target.forceMove(holder)
-				target.client?.set_eye(holder)
-				make_steam(10, FALSE, mobloc)
-				sleep(jaunt_duration)
-				mobloc = GET_TURF(target)
-				animation.forceMove(mobloc)
-				make_steam(10, FALSE, mobloc)
-				target.canmove = FALSE
-				sleep(20)
-				flick("reappear", animation)
-				sleep(5)
-				if(!target.Move(mobloc))
-					for(var/direction in list(1, 2, 4, 8, 5, 6, 9, 10))
-						var/turf/T = get_step(mobloc, direction)
-						if(T)
-							if(target.Move(T))
-								break
-				target.canmove = TRUE
-				target.client?.set_eye(target)
-				qdel(animation)
-				qdel(holder)
+			jaunt(subject)
+
+/datum/action/spell/targeted/ethereal_jaunt/proc/jaunt(mob/living/subject)
+	var/turf/mobloc = GET_TURF(subject)
+	var/obj/effect/dummy/spell_jaunt/holder = new /obj/effect/dummy/spell_jaunt(mobloc)
+	var/atom/movable/overlay/animation = new /atom/movable/overlay(mobloc)
+	animation.name = "water"
+	animation.density = FALSE
+	animation.anchored = TRUE
+	animation.icon = 'icons/mob/mob.dmi'
+	animation.icon_state = "liquify"
+	animation.layer = 5
+	animation.master = holder
+
+	if(phaseshift)
+		animation.set_dir(subject.dir)
+	flick(phaseshift ? "phase_shift" : "liquify", animation)
+	subject.forceMove(holder)
+	subject.client?.set_eye(holder)
+	if(!phaseshift)
+		make_steam(10, FALSE, mobloc)
+	sleep(jaunt_duration)
+
+	mobloc = GET_TURF(subject)
+	animation.forceMove(mobloc)
+	if(!phaseshift)
+		make_steam(10, FALSE, mobloc)
+	subject.canmove = FALSE
+	sleep(20)
+
+	if(phaseshift)
+		animation.set_dir(subject.dir)
+	flick(phaseshift ? "phase_shift2" : "reappear", animation)
+	sleep(5)
+
+	if(!subject.Move(mobloc))
+		for(var/direction in list(1, 2, 4, 8, 5, 6, 9, 10))
+			var/turf/T = get_step(mobloc, direction)
+			if(isnotnull(T) && subject.Move(T))
+				break
+	subject.canmove = TRUE
+	subject.client?.set_eye(subject)
+	qdel(animation)
+	qdel(holder)
 
 
 /obj/effect/dummy/spell_jaunt

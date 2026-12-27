@@ -1,4 +1,4 @@
-/obj/effect/proc_holder/spell/targeted/projectile
+/datum/action/spell/targeted/projectile
 	name = "Projectile"
 	desc = "This spell summons projectiles which try to hit the targets."
 
@@ -6,78 +6,90 @@
 	var/proj_icon_state = "spell"
 	var/proj_name = "a spell projectile"
 
-	var/proj_trail = 0 //if it leaves a trail
-	var/proj_trail_lifespan = 0 //deciseconds
+	var/proj_trail = FALSE // Whether it leaves a trail.
+	var/proj_trail_lifespan = 0
 	var/proj_trail_icon = 'icons/obj/wizard.dmi'
 	var/proj_trail_icon_state = "trail"
 
-	var/proj_type = /obj/effect/proc_holder/spell/targeted //IMPORTANT use only subtypes of this
+	var/proj_type = /datum/action/spell/targeted // The type of the spell which is cast on whoever this hits.
+	var/datum/action/spell/hit_spell = null
 
-	var/proj_lingering = 0 //if it lingers or disappears upon hitting an obstacle
-	var/proj_homing = 1 //if it follows the target
-	var/proj_insubstantial = 0 //if it can pass through dense objects or not
-	var/proj_trigger_range = 0 //the range from target at which the projectile triggers cast(target)
+	var/proj_lingering = FALSE // Whether it stays there upon hitting an obstacle, instead of disappearing.
+	var/proj_homing = TRUE // Whether it follows the target.
+	var/proj_insubstantial = FALSE // Whether it can pass through dense objects.
+	var/proj_trigger_range = 0 // How close it has to be to the target to hit them.
 
-	var/proj_lifespan = 15 //in deciseconds * proj_step_delay
-	var/proj_step_delay = 1 //lower = faster
+	var/proj_lifespan = 15 // How many steps it takes before disappearing.
+	var/proj_step_delay = 1 // How long there is between each step, lower is faster.
 
-/obj/effect/proc_holder/spell/targeted/projectile/cast(list/targets, mob/user = usr)
-	for(var/mob/living/target in targets)
-		spawn(0)
-			var/obj/effect/proc_holder/spell/targeted/projectile
-			if(ispath(proj_type))
-				var/projectile_type = proj_type
-				projectile = new projectile_type(user)
-			if(istype(proj_type,/obj/effect/proc_holder/spell))
-				var/obj/effect/proc_holder/spell/targeted/trigger/trigger = new(user)
-				trigger.linked_spells += proj_type
-				projectile = trigger
-			projectile.icon = proj_icon
-			projectile.icon_state = proj_icon_state
-			projectile.set_dir(get_dir(target, projectile))
-			projectile.name = proj_name
+/datum/action/spell/targeted/projectile/New()
+	. = ..()
+	hit_spell = new proj_type()
 
-			var/current_loc = usr.loc
+/datum/action/spell/targeted/projectile/Destroy()
+	QDEL_NULL(hit_spell)
+	return ..()
 
-			projectile.forceMove(current_loc)
+/datum/action/spell/targeted/projectile/cast(list/targets, mob/living/user)
+	for(var/destination in targets)
+		fire_at(destination, user)
 
-			for(var/i = 0,i < proj_lifespan,i++)
-				if(!projectile)
-					break
+/datum/action/spell/targeted/projectile/proc/fire_at(atom/destination, mob/living/user)
+	set waitfor = FALSE
 
-				if(proj_homing)
-					if(proj_insubstantial)
-						projectile.set_dir(get_dir(projectile, target))
-						projectile.forceMove(get_step_to(projectile, target))
-					else
-						step_to(projectile,target)
-				else
-					if(proj_insubstantial)
-						projectile.forceMove(get_step(projectile, dir))
-					else
-						step(projectile,dir)
+	var/datum/action/spell/on_hit = hit_spell // We could lose this if the caster dies before it lands.
+	var/obj/effect/spell_projectile/projectile = new /obj/effect/spell_projectile(user.loc, proj_name, proj_icon, proj_icon_state)
+	projectile.set_dir(get_dir(projectile, destination))
 
-				if(!proj_lingering && projectile.loc == current_loc) //if it didn't move since last time
-					qdel(projectile)
-					break
+	for(var/i in 1 to proj_lifespan)
+		var/old_loc = projectile.loc
+		if(proj_insubstantial)
+			if(proj_homing)
+				projectile.set_dir(get_dir(projectile, destination))
+			projectile.forceMove(get_step(projectile, projectile.dir))
+		else if(proj_homing)
+			step_to(projectile, destination)
+		else
+			step(projectile, projectile.dir)
+		if(GC_DESTROYED(projectile))
+			return
 
-				if(proj_trail && projectile)
-					spawn(0)
-						if(projectile)
-							var/obj/effect/overlay/trail = new /obj/effect/overlay(projectile.loc)
-							trail.icon = proj_trail_icon
-							trail.icon_state = proj_trail_icon_state
-							trail.density = FALSE
-							spawn(proj_trail_lifespan)
-								qdel(trail)
+		var/is_blocked = projectile.loc == old_loc
+		var/hit = get_hit(projectile, destination, user, is_blocked)
+		if(isnotnull(hit))
+			on_hit.perform(list(hit), user, FALSE)
+			break
+		if(is_blocked && !proj_lingering)
+			break
 
-				if(projectile.loc in range(target.loc, proj_trigger_range))
-					projectile.perform(list(target))
-					break
+		if(proj_trail)
+			projectile.leave_trail(proj_trail_icon, proj_trail_icon_state, proj_trail_lifespan)
+		sleep(proj_step_delay)
+		if(GC_DESTROYED(projectile))
+			return
 
-				current_loc = projectile.loc
+	qdel(projectile)
 
-				sleep(proj_step_delay)
+// Returns whatever the projectile has just hit, or null if it should keep going.
+/datum/action/spell/targeted/projectile/proc/get_hit(obj/effect/spell_projectile/projectile, atom/destination, mob/living/user, is_blocked)
+	return (projectile.loc in range(destination.loc, proj_trigger_range)) ? destination : null
 
-			if(projectile)
-				qdel(projectile)
+/*
+ * What a spell looks like while it's flying towards somebody.
+ */
+/obj/effect/spell_projectile
+	density = FALSE
+	opacity = FALSE
+
+/obj/effect/spell_projectile/New(loc, new_name, new_icon, new_icon_state)
+	. = ..()
+	name = new_name
+	icon = new_icon
+	icon_state = new_icon_state
+
+/obj/effect/spell_projectile/proc/leave_trail(trail_icon, trail_icon_state, lifespan)
+	var/obj/effect/overlay/trail = new /obj/effect/overlay(loc)
+	trail.icon = trail_icon
+	trail.icon_state = trail_icon_state
+	trail.density = FALSE
+	QDEL_IN(trail, lifespan)

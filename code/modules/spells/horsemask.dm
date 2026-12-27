@@ -1,42 +1,35 @@
-/obj/effect/proc_holder/spell/targeted/horsemask
+/datum/action/spell/targeted/horsemask
 	name = "Curse of the Horseman"
+	button_icon_state = "horsemask"
 	desc = "This spell triggers a curse on a target, causing them to wield an unremovable horse head mask. They will speak like a horse! Any masks they are wearing will be disintegrated. This spell does not require robes."
 	school = "transmutation"
-	charge_type = "recharge"
-	charge_max = 150
-	charge_counter = 0
-	clothes_req = 0
-	stat_allowed = 0
+	cooldown_time = 15 SECONDS
+	clothes_req = FALSE
 	invocation = "KN'A FTAGHU, PUCK 'BTHNK!"
 	invocation_type = "shout"
-	range = 7
 	selection_type = "range"
 
 	var/list/compatible_mobs = list(/mob/living/carbon/human, /mob/living/carbon/human/monkey)
 
-/obj/effect/proc_holder/spell/targeted/horsemask/cast(list/targets, mob/user = usr)
-	if(!length(targets))
-		to_chat(user, SPAN_NOTICE("No target found in range."))
+/datum/action/spell/targeted/horsemask/cast(list/targets, mob/living/user)
+	var/mob/living/carbon/victim = targets[1]
+
+	if(!(victim.type in compatible_mobs))
+		to_chat(user, SPAN_NOTICE("It'd be stupid to curse [victim] with a horse's head!"))
 		return
 
-	var/mob/living/carbon/target = targets[1]
-
-	if(!(target.type in compatible_mobs))
-		to_chat(user, SPAN_NOTICE("It'd be stupid to curse [target] with a horse's head!"))
-		return
-
-	if(!(target in oview(range)))//If they are not  in overview after selection.
+	if(!(victim in oview(range, user)))// If they are not in view after selection.
 		to_chat(user, SPAN_NOTICE("They are too far away!"))
 		return
 
 	var/obj/item/clothing/mask/horsehead/magic/magichead = new /obj/item/clothing/mask/horsehead/magic
-	target.visible_message(
-		SPAN_DANGER("[target]'s face  lights up in fire, and after the event a horse's head takes its place!"),
+	victim.visible_message(
+		SPAN_DANGER("[victim]'s face  lights up in fire, and after the event a horse's head takes its place!"),
 		SPAN_DANGER("Your face burns up, and shortly after the fire you realise you have the face of a horse!")
 	)
-	target.equip_to_slot(magichead, SLOT_ID_WEAR_MASK)
+	victim.equip_to_slot(magichead, SLOT_ID_WEAR_MASK)
 
-	target.flash_screen("e_flash")
+	victim.flash_screen("e_flash")
 
 //item used by the horsehead spell
 /obj/item/clothing/mask/horsehead/magic

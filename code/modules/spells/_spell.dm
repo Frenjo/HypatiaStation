@@ -1,275 +1,276 @@
-/obj/effect/proc_holder
-	var/panel = PANEL_DEBUG//What panel the proc holder needs to go on.
-
-var/list/spells = typesof(/obj/effect/proc_holder/spell) //needed for the badmin verb for now
-
-/obj/effect/proc_holder/spell
+/*
+ * Spells
+ *
+ * These are cast by clicking their action button, and given to a mob by add_spell().
+ * The targets are picked by choose_targets(), then cast() does something to each of them.
+ *
+ * Some are only used as a part of another spell, those are never given to a mob.
+ */
+/datum/action/spell
 	name = "Spell"
-	desc = "A wizard spell"
-	density = FALSE
-	opacity = FALSE
+	background_icon = 'icons/hud/spell_action.dmi'
+	button_icon = 'icons/hud/spell_action.dmi'
+	unavailable_colour = "#909090" // These already have a dimmer background, so this just keeps the picture recognisable.
+
+	var/desc = "A wizard spell"
+	var/theme = "wizard" // Which of the backgrounds in spell_action.dmi the button uses.
 
 	var/school = "evocation" //not relevant at now, but may be important later if there are changes to how spells work. the ones I used for now will probably be changed... maybe spell presets? lacking flexibility but with some other benefit?
 
-	var/charge_type = "recharge" //can be recharge or charges, see charge_max and charge_counter descriptions; can also be based on the holder's vars now, use "holder_var" for that
+	var/cooldown_time = 10 SECONDS // How long it takes until this can be cast again.
+	var/charges = null // How many more times this can be cast, or null if there's no limit.
 
-	var/charge_max = 100 //recharge time in deciseconds if charge_type = "recharge" or starting charges if charge_type = "charges"
-	var/charge_counter = 0 //can only cast spells if it equals recharge, ++ each decisecond if charge_type = "recharge" or -- each cast if charge_type = "charges"
+	// If set, casting this also adjusts one of the caster's vars. See adjust_var().
+	var/holder_var_type = null
+	var/holder_var_amount = 20
 
-	var/holder_var_type = "bruteloss" //only used if charge_type equals to "holder_var"
-	var/holder_var_amount = 20 //same. The amount adjusted with the mob's var when the spell is used
+	var/clothes_req = TRUE // Whether the caster has to be wearing wizard clothes.
+	var/stat_allowed = FALSE // Whether this can be cast while unconscious or dead.
+	var/invocation = "HURP DURP" // What the caster says.
+	var/invocation_type = "none" // Can be none, whisper or shout.
+	var/range = 7 // The outer radius for spells which affect an area.
+	var/message = "" // What anybody affected by this is told.
+	var/selection_type = "view" // Can be "range" or "view".
 
-	var/clothes_req = 1 //see if it requires clothes
-	var/stat_allowed = 0 //see if it requires being conscious/alive, need to set to 1 for ghostpells
-	var/invocation = "HURP DURP" //what is uttered when the wizard casts the spell
-	var/invocation_type = "none" //can be none, whisper and shout
-	var/range = 7 //the range of the spell; outer radius for aoe spells
-	var/message = "" //whatever it says to the guy affected by it
-	var/selection_type = "view" //can be "range" or "view"
-
-	var/overlay = 0
+	var/overlay = FALSE
 	var/overlay_icon = 'icons/obj/wizard.dmi'
 	var/overlay_icon_state = "spell"
 	var/overlay_lifespan = 0
 
-	var/sparks_spread = 0
-	var/sparks_amt = 0 //cropped at 10
-	var/smoke_spread = 0 //1 - harmless, 2 - harmful
-	var/smoke_amt = 0 //cropped at 10
+	var/sparks_spread = FALSE
+	var/sparks_amt = 0 // Up to 10.
+	var/smoke_spread = 0 // 1 is harmless, 2 is harmful.
+	var/smoke_amt = 0 // Up to 10.
 
 	var/critfailchance = 0
-	var/centcom_cancast = 1 //Whether or not the spell should be allowed on admin levels
+	var/centcom_cancast = TRUE // Whether this can be cast on admin levels.
 
-/obj/effect/proc_holder/spell/proc/cast_check(skipcharge = 0, mob/user = usr) //checks if the spell can be cast based on its settings; skipcharge is used when an additional cast_check is called inside the spell
-	if(!(src in astype(usr, /mob/living)?.spell_list))
-		to_chat(usr, SPAN_WARNING("You shouldn't have this spell! Something's wrong."))
-		return FALSE
+	var/choosing = FALSE // Whether the caster is currently choosing a target.
 
-	if(isadminlevel(usr.z) && !centcom_cancast) //Certain spells are not allowed on the centcom zlevel
-		return FALSE
+// The target is always whoever has the spell, so that it's deleted along with them.
+/datum/action/spell/grant(mob/living/new_owner, update_buttons = TRUE)
+	target = new_owner
+	. = ..()
 
-	if(!skipcharge)
-		switch(charge_type)
-			if("recharge")
-				if(charge_counter < charge_max)
-					to_chat(usr, "[name] is still recharging.")
-					return FALSE
-			if("charges")
-				if(!charge_counter)
-					to_chat(usr, "[name] has no charges left.")
-					return FALSE
+/datum/action/spell/trigger()
+	. = ..()
+	if(!.)
+		return
 
-	if(usr.stat && !stat_allowed)
-		to_chat(usr, "Not when you're incapacitated.")
-		return FALSE
+	var/mob/living/user = owner
+	choosing = TRUE
+	update_button()
+	var/list/targets = choose_targets(user)
+	choosing = FALSE
 
-	if(ishuman(usr) || isprimitive(usr))
-		var/mob/living/carbon/C = usr
-		if(C.is_muzzled())
-			to_chat(C, "Mmmf mrrfff!")
-			return FALSE
+	if(GC_DESTROYED(src) || owner != user) // They could have lost the spell while they were choosing.
+		return
+	if(!length(targets)) // This doesn't waste the spell.
+		return
+	if(!check_available()) // Something could have happened to them as well.
+		return
 
-	if(clothes_req) //clothes check
-		if(!ishuman(usr))
-			to_chat(usr, "You aren't a human, Why are you trying to cast a human spell, silly non-human? Casting human spells is for humans.")
-			return FALSE
-		var/mob/living/carbon/human/caster = usr
-		if(!istype(caster.wear_suit, /obj/item/clothing/suit/wizrobe) && !istype(caster.wear_suit, /obj/item/clothing/suit/space/rig/wizard))
-			to_chat(usr, "I don't feel strong enough without my robe.")
-			return FALSE
-		if(!istype(caster.shoes, /obj/item/clothing/shoes/sandal))
-			to_chat(usr, "I don't feel strong enough without my sandals.")
-			return FALSE
-		if(!istype(caster.head, /obj/item/clothing/head/wizard) && !istype(caster.head, /obj/item/clothing/head/helmet/space/rig/wizard))
-			to_chat(usr, "I don't feel strong enough without my hat.")
-			return FALSE
+	if(isnotnull(charges))
+		charges--
+	if(isnotnull(holder_var_type))
+		adjust_var(user, holder_var_type, holder_var_amount)
+	perform(targets, user)
 
-	if(!skipcharge)
-		switch(charge_type)
-			if("recharge")
-				charge_counter = 0 //doesn't start recharging until the targets selecting ends
-			if("charges")
-				charge_counter-- //returns the charge if the targets selecting fails
-			if("holdervar")
-				adjust_var(user, holder_var_type, holder_var_amount)
+/datum/action/spell/get_problem()
+	if(choosing)
+		return "You're already casting [name]."
+	if(isadminlevel(owner.z) && !centcom_cancast)
+		return "[name] doesn't work here."
+	if(isnotnull(charges) && charges < 1)
+		return "[name] has no charges left."
+	if(owner.stat && !stat_allowed)
+		return "Not when you're incapacitated."
+	if(owner.is_muzzled())
+		return "Mmmf mrrfff!"
+	return clothes_req ? get_clothes_problem() : null
 
-	return TRUE
+/datum/action/spell/proc/get_clothes_problem()
+	if(!ishuman(owner))
+		return "You aren't a human, Why are you trying to cast a human spell, silly non-human? Casting human spells is for humans."
+	var/mob/living/carbon/human/caster = owner
+	if(!istype(caster.wear_suit, /obj/item/clothing/suit/wizrobe) && !istype(caster.wear_suit, /obj/item/clothing/suit/space/rig/wizard))
+		return "I don't feel strong enough without my robe."
+	if(!istype(caster.shoes, /obj/item/clothing/shoes/sandal))
+		return "I don't feel strong enough without my sandals."
+	if(!istype(caster.head, /obj/item/clothing/head/wizard) && !istype(caster.head, /obj/item/clothing/head/helmet/space/rig/wizard))
+		return "I don't feel strong enough without my hat."
+	return null
 
-/obj/effect/proc_holder/spell/proc/invocation(mob/user = usr) //spelling the spell out and setting it on recharge/reducing charges amount
-	switch(invocation_type)
-		if("shout")
-			if(prob(50))//Auto-mute? Fuck that noise
-				usr.say(invocation)
-			else
-				usr.say(replacetext(invocation, " ", "`"))
-			if(usr.gender == MALE)
-				playsound(usr.loc, pick('sound/misc/null.ogg', 'sound/misc/null.ogg'), 100, 1)
-			else
-				playsound(usr.loc, pick('sound/misc/null.ogg', 'sound/misc/null.ogg'), 100, 1)
-		if("whisper")
-			if(prob(50))
-				usr.whisper(invocation)
-			else
-				usr.whisper(replacetext(invocation, " ", "`"))
+/datum/action/spell/get_button_name()
+	return isnotnull(charges) ? "[name] ([charges])" : name
 
-/obj/effect/proc_holder/spell/New()
-	..()
-	charge_counter = charge_max
+/datum/action/spell/update_button(available = is_available())
+	background_icon_state = "[theme]_[available ? "ready" : "base"]"
+	. = ..(available)
 
-/obj/effect/proc_holder/spell/Click()
-	if(cast_check())
-		choose_targets()
-	return TRUE
+// Returns everything that the spell is going to affect, or an empty list if it shouldn't be cast.
+/datum/action/spell/proc/choose_targets(mob/living/user)
+	RETURN_TYPE(/list)
 
-/obj/effect/proc_holder/spell/proc/choose_targets(mob/user = usr) //depends on subtype - /targeted or /aoe_turf
-	return
+	return list()
 
-/obj/effect/proc_holder/spell/proc/start_recharge()
-	while(charge_counter < charge_max)
-		sleep(1)
-		charge_counter++
-
-/obj/effect/proc_holder/spell/proc/perform(list/targets, recharge = 1) //if recharge is started is important for the trigger spells
+/*
+ * perform()
+ *
+ * Casts the spell on the provided targets.
+ * If recharge is FALSE then it can be used again straight away, for spells which are a part of another one.
+ */
+/datum/action/spell/proc/perform(list/targets, mob/living/user, recharge = TRUE)
 	before_cast(targets)
-	invocation()
-	spawn(0)
-		if(charge_type == "recharge" && recharge)
-			start_recharge()
+	speak_invocation(user)
+	if(recharge)
+		start_cooldown(cooldown_time)
 	if(prob(critfailchance))
-		critfail(targets)
+		critfail(targets, user)
 	else
-		cast(targets)
+		cast(targets, user)
 	after_cast(targets)
 
-/obj/effect/proc_holder/spell/proc/before_cast(list/targets)
-	if(overlay)
-		for(var/atom/target in targets)
-			var/location
-			if(isliving(target))
-				location = target.loc
-			else if(isturf(target))
-				location = target
-			var/obj/effect/overlay/spell = new /obj/effect/overlay(location)
-			spell.icon = overlay_icon
-			spell.icon_state = overlay_icon_state
-			spell.anchored = TRUE
-			spell.density = FALSE
-			QDEL_IN(spell, overlay_lifespan)
+// Returns what the caster says.
+// Half of the time the spaces are replaced, as saying the same thing over and over would get them automatically muted.
+/datum/action/spell/proc/get_invocation()
+	return prob(50) ? invocation : replacetext(invocation, " ", "`")
 
-/obj/effect/proc_holder/spell/proc/after_cast(list/targets)
-	for(var/atom/target in targets)
-		var/location
-		if(isliving(target))
-			location = target.loc
-		else if(isturf(target))
-			location = target
-		if(isliving(target) && message)
-			to_chat(target, message)
+/datum/action/spell/proc/speak_invocation(mob/living/user)
+	if(invocation_type == "none")
+		return
+	if(invocation_type == "whisper")
+		user.whisper(get_invocation())
+	else
+		user.say(get_invocation())
+
+/datum/action/spell/proc/before_cast(list/targets)
+	if(!overlay)
+		return
+	for(var/atom/subject in targets)
+		var/obj/effect/overlay/spell = new /obj/effect/overlay(isliving(subject) ? subject.loc : subject)
+		spell.icon = overlay_icon
+		spell.icon_state = overlay_icon_state
+		spell.anchored = TRUE
+		spell.density = FALSE
+		QDEL_IN(spell, overlay_lifespan)
+
+/datum/action/spell/proc/after_cast(list/targets)
+	for(var/atom/subject in targets)
+		var/location = subject
+		if(isliving(subject))
+			location = subject.loc
+			if(message)
+				to_chat(subject, message)
 		if(sparks_spread)
 			make_sparks(sparks_amt, FALSE, location)
-		if(smoke_spread)
-			if(smoke_spread == 1)
+		switch(smoke_spread)
+			if(1)
 				make_smoke(smoke_amt, FALSE, location)
-			else if(smoke_spread == 2)
+			if(2)
 				make_bad_smoke(smoke_amt, FALSE, location)
 
-/obj/effect/proc_holder/spell/proc/cast(list/targets)
+/datum/action/spell/proc/cast(list/targets, mob/living/user)
 	return
 
-/obj/effect/proc_holder/spell/proc/critfail(list/targets)
+/datum/action/spell/proc/critfail(list/targets, mob/living/user)
 	return
 
-/obj/effect/proc_holder/spell/proc/revert_cast(mob/user = usr) //resets recharge or readds a charge
-	switch(charge_type)
-		if("recharge")
-			charge_counter = charge_max
-		if("charges")
-			charge_counter++
-		if("holdervar")
-			adjust_var(user, holder_var_type, -holder_var_amount)
-	return
+// Gives back whatever casting this cost, for when it turns out not to have worked.
+/datum/action/spell/proc/revert_cast(mob/living/user)
+	if(isnotnull(charges))
+		charges++
+	if(isnotnull(holder_var_type))
+		adjust_var(user, holder_var_type, -holder_var_amount)
+	reset_cooldown()
 
-/obj/effect/proc_holder/spell/proc/adjust_var(mob/living/target = usr, type, amount) //handles the adjustment of the var when the spell is used. has some hardcoded types
+// Adjusts one of the provided mob's vars, some of which need to be done in a certain way.
+/datum/action/spell/proc/adjust_var(mob/living/subject, type, amount)
 	switch(type)
 		if("bruteloss")
-			target.adjustBruteLoss(amount)
+			subject.adjustBruteLoss(amount)
 		if("fireloss")
-			target.adjustFireLoss(amount)
+			subject.adjustFireLoss(amount)
 		if("toxloss")
-			target.adjustToxLoss(amount)
+			subject.adjustToxLoss(amount)
 		if("oxyloss")
-			target.adjustOxyLoss(amount)
+			subject.adjustOxyLoss(amount)
 		if("stunned")
-			target.AdjustStunned(amount)
+			subject.AdjustStunned(amount)
 		if("weakened")
-			target.AdjustWeakened(amount)
+			subject.AdjustWeakened(amount)
 		if("paralysis")
-			target.AdjustParalysis(amount)
+			subject.AdjustParalysis(amount)
 		else
-			target.vars[type] += amount //I bear no responsibility for the runtimes that'll happen if you try to adjust non-numeric or even non-existant vars
-	return
+			subject.vars[type] += amount //I bear no responsibility for the runtimes that'll happen if you try to adjust non-numeric or even non-existant vars
 
-/obj/effect/proc_holder/spell/targeted //can mean aoe for mobs (limited/unlimited number) or one target mob
-	var/max_targets = 1 //leave 0 for unlimited targets in range, 1 for one selectable target in range, more for limited number of casts (can all target one guy, depends on target_ignore_prev) in range
-	var/target_ignore_prev = 1 //only important if max_targets > 1, affects if the spell can be cast multiple times at one person from one cast
-	var/include_user = 0 //if it includes usr in the target list
+/*
+ * Targeted Spells
+ *
+ * These affect either one mob, or several of the ones nearby.
+ */
+/datum/action/spell/targeted
+	var/max_targets = 1 // 1 lets the caster choose somebody, more picks that many at random and 0 affects everybody in range.
+	var/target_ignore_prev = TRUE // If more than one is picked at random, this stops the same one from being picked twice.
+	var/include_user = FALSE // Whether this can affect the caster.
 
-/obj/effect/proc_holder/spell/aoe_turf //affects all turfs in view or range (depends)
-	var/inner_radius = -1 //for all your ring spell needs
+/datum/action/spell/targeted/choose_targets(mob/living/user)
+	if(max_targets == 1 && range < 0)
+		return include_user ? list(user) : list()
 
-/obj/effect/proc_holder/spell/targeted/choose_targets(mob/user = usr)
-	var/list/targets = list()
+	var/list/possible_targets = list()
+	for(var/mob/living/possible_target in view_or_range(range, user, selection_type))
+		possible_targets.Add(possible_target)
+	if(!include_user)
+		possible_targets.Remove(user)
 
+	. = list()
 	switch(max_targets)
-		if(0) //unlimited
-			for(var/mob/living/target in view_or_range(range, user, selection_type))
-				targets += target
-		if(1) //single target can be picked
-			if(range < 0)
-				targets += user
-			else
-				var/possible_targets = list()
-
-				for(var/mob/living/M in view_or_range(range, user, selection_type))
-					if(!include_user && user == M)
-						continue
-					possible_targets += M
-
-				targets += input(user, "Choose the target for the spell.", "Targeting") as mob in possible_targets
+		if(0)
+			. = possible_targets
+		if(1)
+			if(!length(possible_targets))
+				to_chat(user, SPAN_NOTICE("No target found in range."))
+				return
+			var/mob/living/chosen = input(user, "Choose the target for the spell.", "Targeting") as null | mob in possible_targets
+			if(isnotnull(chosen))
+				. += chosen
 		else
-			var/list/possible_targets = list()
-			for(var/mob/living/target in view_or_range(range, user, selection_type))
-				possible_targets += target
 			for(var/i in 1 to max_targets)
 				if(!length(possible_targets))
 					break
-				if(target_ignore_prev)
-					var/target = pick(possible_targets)
-					possible_targets -= target
-					targets += target
-				else
-					targets += pick(possible_targets)
+				. += target_ignore_prev ? pick_n_take(possible_targets) : pick(possible_targets)
 
-	if(!include_user && (user in targets))
-		targets -= user
+/*
+ * Area Spells
+ *
+ * These affect all of the nearby turfs.
+ */
+/datum/action/spell/aoe_turf
+	var/inner_radius = -1 // Any turfs within this are left out, for making rings.
 
-	if(!length(targets)) //doesn't waste the spell
-		revert_cast(user)
-		return
+/datum/action/spell/aoe_turf/choose_targets(mob/living/user)
+	. = list()
+	for(var/turf/T in view_or_range(range, user, selection_type))
+		. += T
+	if(inner_radius >= 0)
+		. -= view_or_range(inner_radius, user, selection_type)
 
-	perform(targets)
-	return
+/*
+ * Mob Procs
+ */
+// Gives us a new spell of the provided type.
+/mob/living/proc/add_spell(spell_type)
+	var/datum/action/spell/spell = new spell_type()
+	spell.grant(src)
 
-/obj/effect/proc_holder/spell/aoe_turf/choose_targets(mob/user = usr)
-	var/list/targets = list()
+/mob/living/proc/get_spells()
+	RETURN_TYPE(/list/datum/action/spell)
 
-	for(var/turf/target in view_or_range(range, user, selection_type))
-		if(!(target in view_or_range(inner_radius, user, selection_type)))
-			targets += target
+	. = list()
+	for(var/datum/action/spell/spell in actions)
+		. += spell
 
-	if(!length(targets)) //doesn't waste the spell
-		revert_cast()
-		return
-
-	perform(targets)
-	return
+/mob/living/proc/remove_spells()
+	for_no_type_check(var/datum/action/spell/spell, get_spells())
+		qdel(spell)

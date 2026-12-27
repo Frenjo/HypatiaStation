@@ -1,82 +1,55 @@
-/obj/effect/proc_holder/spell/targeted/area_teleport
+/datum/action/spell/targeted/area_teleport
 	name = "Area teleport"
 	desc = "This spell teleports you to a type of area of your selection."
 
-	var/randomise_selection = 0 //if it lets the usr choose the teleport loc or picks it from the list
-	var/invocation_area = 1 //if the invocation appends the selected area
+	var/randomise_selection = FALSE // If this is TRUE then the area is picked at random, instead of by the caster.
+	var/invocation_area = TRUE // Whether the caster also says the name of the area.
 
-/obj/effect/proc_holder/spell/targeted/area_teleport/perform(list/targets, recharge = 1)
-	var/thearea = before_cast(targets)
-	if(!thearea || !cast_check(1))
-		revert_cast()
+	var/area/chosen_area = null
+
+/datum/action/spell/targeted/area_teleport/choose_targets(mob/living/user)
+	. = ..()
+	if(!length(.))
 		return
-	invocation(thearea)
-	spawn(0)
-		if(charge_type == "recharge" && recharge)
-			start_recharge()
-	cast(targets,thearea)
-	after_cast(targets)
 
-/obj/effect/proc_holder/spell/targeted/area_teleport/before_cast(list/targets)
-	var/A = null
-
-	if(!randomise_selection)
-		A = input(usr, "Area to teleport to", "Teleport", A) in GLOBL.teleportlocs
+	var/area_name = null
+	if(randomise_selection)
+		area_name = pick(GLOBL.teleportlocs)
 	else
-		A = pick(GLOBL.teleportlocs)
+		area_name = input(user, "Area to teleport to", "Teleport") as null | anything in GLOBL.teleportlocs
+	chosen_area = GLOBL.teleportlocs[area_name]
+	if(isnull(chosen_area))
+		return list()
 
-	var/area/thearea = GLOBL.teleportlocs[A]
+/datum/action/spell/targeted/area_teleport/cast(list/targets, mob/living/user)
+	for(var/mob/living/subject in targets)
+		var/list/turf/turfs = list()
+		for_no_type_check(var/turf/T, get_area_turfs(chosen_area.type))
+			if(T.density)
+				continue
+			var/clear = TRUE
+			for(var/obj/O in T)
+				if(O.density)
+					clear = FALSE
+					break
+			if(clear)
+				turfs.Add(T)
 
-	return thearea
-
-/obj/effect/proc_holder/spell/targeted/area_teleport/cast(list/targets, area/thearea)
-	for(var/mob/living/target in targets)
-		var/list/L = list()
-		for_no_type_check(var/turf/T, get_area_turfs(thearea.type))
-			if(!T.density)
-				var/clear = 1
-				for(var/obj/O in T)
-					if(O.density)
-						clear = 0
-						break
-				if(clear)
-					L+=T
-
-		if(!length(L))
-			to_chat(usr, "The spell matrix was unable to locate a suitable teleport destination for an unknown reason. Sorry.")
+		if(!length(turfs))
+			to_chat(user, "The spell matrix was unable to locate a suitable teleport destination for an unknown reason. Sorry.")
 			return
 
-		if(target && target.buckled)
-			target.buckled.unbuckle()
+		subject.buckled?.unbuckle()
 
-		var/list/tempL = L
-		var/attempt = null
-		var/success = 0
-		while(length(tempL))
-			attempt = pick(tempL)
-			success = target.Move(attempt)
-			if(!success)
-				tempL.Remove(attempt)
-			else
-				break
+		var/turf/destination = null
+		var/moved = FALSE
+		while(!moved && length(turfs))
+			destination = pick_n_take(turfs)
+			moved = subject.Move(destination)
+		if(!moved) // None of them let us in, so we're just put on the last one.
+			subject.forceMove(destination)
 
-		if(!success)
-			target.forceMove(pick(L))
-
-	return
-
-/obj/effect/proc_holder/spell/targeted/area_teleport/invocation(area/chosenarea = null)
-	if(!invocation_area || !chosenarea)
-		..()
-	else
-		switch(invocation_type)
-			if("shout")
-				usr.say("[invocation] [uppertext(chosenarea.name)]")
-				if(usr.gender == MALE)
-					playsound(usr.loc, pick('sound/misc/null.ogg','sound/misc/null.ogg'), 100, 1)
-				else
-					playsound(usr.loc, pick('sound/misc/null.ogg','sound/misc/null.ogg'), 100, 1)
-			if("whisper")
-				usr.whisper("[invocation] [uppertext(chosenarea.name)]")
-
-	return
+/datum/action/spell/targeted/area_teleport/get_invocation()
+	. = ..()
+	if(invocation_area)
+		. = "[.] [uppertext(chosen_area.name)]"

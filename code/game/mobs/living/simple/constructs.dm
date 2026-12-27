@@ -39,7 +39,7 @@
 	add_language(/decl/language/cult)
 	add_language(/decl/language/occult)
 	for(var/spell in construct_spells)
-		spell_list.Add(new spell(src))
+		add_spell(spell)
 	updateicon()
 
 /mob/living/simple/construct/get_examine_text()
@@ -83,7 +83,7 @@
 	wall_smash = 1
 	attack_sound = 'sound/weapons/melee/punch3.ogg'
 	status_flags = 0
-	construct_spells = list(/obj/effect/proc_holder/spell/aoe_turf/conjure/lesserforcewall)
+	construct_spells = list(/datum/action/spell/aoe_turf/conjure/lesserforcewall)
 
 /mob/living/simple/construct/armoured/bullet_act(obj/projectile/P)
 	if(istype(P, /obj/projectile/energy))
@@ -118,7 +118,7 @@
 	speed = -1
 	see_in_dark = 7
 	attack_sound = 'sound/weapons/melee/bladeslice.ogg'
-	construct_spells = list(/obj/effect/proc_holder/spell/targeted/ethereal_jaunt/shift)
+	construct_spells = list(/datum/action/spell/targeted/ethereal_jaunt/shift)
 
 
 /////////////////////////////Artificer/////////////////////////
@@ -139,10 +139,10 @@
 	wall_smash = 1
 	attack_sound = 'sound/weapons/melee/punch2.ogg'
 	construct_spells = list(
-		/obj/effect/proc_holder/spell/aoe_turf/conjure/construct/lesser,
-		/obj/effect/proc_holder/spell/aoe_turf/conjure/wall,
-		/obj/effect/proc_holder/spell/aoe_turf/conjure/floor,
-		/obj/effect/proc_holder/spell/aoe_turf/conjure/soulstone
+		/datum/action/spell/aoe_turf/conjure/construct/lesser,
+		/datum/action/spell/aoe_turf/conjure/wall,
+		/datum/action/spell/aoe_turf/conjure/floor,
+		/datum/action/spell/aoe_turf/conjure/soulstone
 	)
 
 

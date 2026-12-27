@@ -58,7 +58,6 @@
 
 	var/job = null
 
-	var/list/spell_list = list() // The spells that we can cast, admins can add these with the "Give Spell" verb.
 	var/list/datum/action/actions = null // The actions that this mob has, see /datum/action.
 
 	var/immune_to_ssd = FALSE

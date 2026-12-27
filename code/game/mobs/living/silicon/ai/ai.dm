@@ -64,8 +64,6 @@
 
 	holo_icon = getHologramIcon(icon('icons/mob/silicon/AI.dmi',"holo1"))
 
-	proc_holder_list = list()
-
 	if(istype(L))
 		laws = L
 	else

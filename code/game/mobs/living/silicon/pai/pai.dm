@@ -86,10 +86,6 @@
 	if(client.statpanel == PANEL_STATUS)
 		show_silenced()
 
-	if(length(proc_holder_list)) //Generic list for proc_holder objects.
-		for(var/obj/effect/proc_holder/P in proc_holder_list)
-			statpanel("[P.panel]", "", P)
-
 /mob/living/silicon/pai/check_eye(mob/user)
 	if(isnull(current))
 		return null

@@ -1,25 +1,20 @@
-/obj/effect/proc_holder/spell/targeted/trigger
+/datum/action/spell/targeted/trigger
 	name = "Trigger"
 	desc = "This spell triggers another spell or a few."
 
-	var/list/linked_spells = list() //those are just referenced by the trigger spell and are unaffected by it directly
-	var/list/starting_spells = list() //those are added on New() to contents from default spells and are deleted when the trigger spell is deleted to prevent memory leaks
+	var/list/starting_spells = list() // The typepaths of the spells which this casts.
+	var/list/datum/action/spell/linked_spells = list()
 
-/obj/effect/proc_holder/spell/targeted/trigger/New()
-	..()
-	for(var/spell in starting_spells)
-		var/spell_to_add = spell
-		new spell_to_add(src) //should result in adding to contents, needs testing
+/datum/action/spell/targeted/trigger/New()
+	. = ..()
+	for(var/spell_type in starting_spells)
+		linked_spells.Add(new spell_type())
 
-/obj/effect/proc_holder/spell/targeted/trigger/Destroy()
-	QDEL_LIST(contents)
+/datum/action/spell/targeted/trigger/Destroy()
+	QDEL_LIST(linked_spells)
 	return ..()
 
-/obj/effect/proc_holder/spell/targeted/trigger/cast(list/targets)
-	for(var/mob/living/target in targets)
-		for(var/obj/effect/proc_holder/spell/spell in contents)
-			spell.perform(list(target),0)
-		for(var/obj/effect/proc_holder/spell/spell in linked_spells)
-			spell.perform(list(target),0)
-
-	return
+/datum/action/spell/targeted/trigger/cast(list/targets, mob/living/user)
+	for(var/mob/living/victim in targets)
+		for_no_type_check(var/datum/action/spell/spell, linked_spells)
+			spell.perform(list(victim), user, FALSE)

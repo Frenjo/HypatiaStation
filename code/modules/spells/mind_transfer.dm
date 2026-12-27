@@ -1,10 +1,11 @@
-/obj/effect/proc_holder/spell/targeted/mind_transfer
+/datum/action/spell/targeted/mind_transfer
 	name = "Mind Transfer"
+	button_icon_state = "mind_transfer"
 	desc = "This spell allows the user to switch bodies with a target."
 
 	school = "transmutation"
-	charge_max = 600
-	clothes_req = 0
+	cooldown_time = 60 SECONDS
+	clothes_req = FALSE
 	invocation = "GIN'YU CAPAN"
 	invocation_type = "whisper"
 	range = 1
@@ -18,65 +19,54 @@
 	var/paralysis_amount_caster = 20 //how much the caster is paralysed for after the spell
 	var/paralysis_amount_victim = 20 //how much the victim is paralysed for after the spell
 
-/*
-Urist: I don't feel like figuring out how you store object spells so I'm leaving this for you to do.
-Make sure spells that are removed from spell_list are actually removed and deleted when mind transfering.
-Also, you never added distance checking after target is selected. I've went ahead and did that.
-*/
-/obj/effect/proc_holder/spell/targeted/mind_transfer/cast(list/targets, mob/living/user = usr)
-	if(!length(targets))
-		to_chat(user, "No mind found.")
-		return
-
+/datum/action/spell/targeted/mind_transfer/cast(list/targets, mob/living/caster)
 	if(length(targets) > 1)
-		to_chat(user, "Too many minds! You're not a hive damnit!")//Whaa...aat?
+		to_chat(caster, "Too many minds! You're not a hive damnit!")//Whaa...aat?
 		return
 
-	var/mob/living/target = targets[1]
+	var/mob/living/victim = targets[1] // Whoever's body the caster is moving to.
 
-	if(!(target in oview(range)))//If they are not in overview after selection. Do note that !() is necessary for in to work because ! takes precedence over it.
-		to_chat(user, "They are too far away!")
+	if(!(victim in oview(range, caster)))//If they are not in overview after selection. Do note that !() is necessary for in to work because ! takes precedence over it.
+		to_chat(caster, "They are too far away!")
 		return
 
-	if(!(target.type in compatible_mobs))
-		to_chat(user, "Their mind isn't compatible with yours.")
+	if(!(victim.type in compatible_mobs))
+		to_chat(caster, "Their mind isn't compatible with yours.")
 		return
 
-	if(target.stat == DEAD)
-		to_chat(user, "You didn't study necromancy back at the Space Wizard Federation academy.")
+	if(victim.stat == DEAD)
+		to_chat(caster, "You didn't study necromancy back at the Space Wizard Federation academy.")
 		return
 
-	if(!target.key || !target.mind)
-		to_chat(user, "They appear to be catatonic. Not even magic can affect their vacant mind.")
+	if(!victim.key || !victim.mind)
+		to_chat(caster, "They appear to be catatonic. Not even magic can affect their vacant mind.")
 		return
 
 	for(var/protected in protected_roles)
-		if(target.mind.has_special_role(protected))
-			to_chat(user, "Their mind is resisting your spell.")
+		if(victim.mind.has_special_role(protected))
+			to_chat(caster, "Their mind is resisting your spell.")
 			return
-
-	var/mob/living/victim = target//The target of the spell whos body will be transferred to.
-	var/mob/living/caster = user//The wizard/whomever doing the body transferring.
 
 	//SPELL LOSS BEGIN
 	//NOTE: The caster must ALWAYS keep mind transfer, even when other spells are lost.
 	var/spell_loss_chance = base_spell_loss_chance
-	var/obj/effect/proc_holder/spell/targeted/mind_transfer/m_transfer = locate() in user.spell_list//Find mind transfer directly.
-	var/list/checked_spells = user.spell_list
-	checked_spells -= m_transfer //Remove Mind Transfer from the list.
+	var/list/datum/action/spell/checked_spells = caster.get_spells() - src
 
 	for(var/i = spell_loss_amount, (i > 0 && length(checked_spells)), i--)//While spell loss amount is greater than zero and checked_spells has spells in it, run this proc.
 		for(var/j = length(checked_spells), j > 0, j--)//Check once for every spell in it.
 			if(prob(spell_loss_chance))
-				checked_spells -= pick(checked_spells)//Pick a random spell to remove.
+				qdel(pick_n_take(checked_spells)) // Pick a random spell to remove.
 				spawn(msg_wait)
 					to_chat(victim, "The mind transfer has robbed you of a spell.")
 				break//Spell lost. Break loop, going back to the previous for() statement.
 			else//Or keep checking, adding spell chance modifier to increase chance of losing a spell.
 				spell_loss_chance += spell_loss_chance_modifier
 
-	checked_spells += m_transfer//Add back Mind Transfer.
 	//SPELL LOSS END
+
+	// Everybody keeps their own spells.
+	var/list/datum/action/spell/caster_spells = caster.get_spells()
+	var/list/datum/action/spell/victim_spells = victim.get_spells()
 
 	//MIND TRANSFER BEGIN
 	if(length(caster.mind.special_verbs))//If the caster had any special verbs, remove them from the mob verb list.
@@ -88,10 +78,9 @@ Also, you never added distance checking after target is selected. I've went ahea
 			victim.verbs -= V
 
 	var/mob/dead/ghost/ghost = victim.ghostize(0)
-	var/list/victim_spells = victim.spell_list//If they have spells, remember them. Now we basically have a backup mob.
-
 	caster.mind.transfer_to(victim)
-	victim.spell_list = caster.spell_list//Now they are inside the victim's body.
+	for_no_type_check(var/datum/action/spell/spell, caster_spells)
+		spell.grant(victim)
 
 	if(length(victim.mind.special_verbs))//To add all the special verbs for the original caster.
 		for(var/V in caster.mind.special_verbs)//Not too important but could come into play.
@@ -99,7 +88,8 @@ Also, you never added distance checking after target is selected. I've went ahea
 
 	ghost.mind.transfer_to(caster)
 	caster.key = ghost.key	//have to transfer the key since the mind was not active
-	caster.spell_list = victim_spells
+	for_no_type_check(var/datum/action/spell/spell, victim_spells)
+		spell.grant(caster)
 
 	if(length(caster.mind.special_verbs))//If they had any special verbs, we add them here.
 		for(var/V in caster.mind.special_verbs)

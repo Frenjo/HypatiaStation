@@ -1,83 +1,27 @@
-/obj/effect/proc_holder/spell/dumbfire
-	var/projectile_type
-	var/activate_on_collision = 1
+/*
+ * Dumbfire Spells
+ *
+ * These fly in the direction that the caster is facing, until they hit something.
+ */
+/datum/action/spell/targeted/projectile/dumbfire
+	proj_type = /datum/action/spell
 
-	var/proj_icon = 'icons/obj/weapons/projectiles.dmi'
-	var/proj_icon_state = "spell"
-	var/proj_name = "a spell projectile"
+	proj_homing = FALSE
+	proj_trigger_range = 1
+	proj_lifespan = 100
 
-	var/proj_trail = 0 //if it leaves a trail
-	var/proj_trail_lifespan = 0 //deciseconds
-	var/proj_trail_icon = 'icons/obj/wizard.dmi'
-	var/proj_trail_icon_state = "trail"
-
-	var/proj_type = /obj/effect/proc_holder/spell //IMPORTANT use only subtypes of this
-
-	var/proj_insubstantial = 0 //if it can pass through dense objects or not
-	var/proj_trigger_range = 1 //the range from target at which the projectile triggers cast(target)
-
-	var/proj_lifespan = 100 //in deciseconds * proj_step_delay
-	var/proj_step_delay = 1 //lower = faster
-
-/obj/effect/proc_holder/spell/dumbfire/choose_targets(mob/user = usr)
-	var/turf/T = GET_TURF(usr)
-	for(var/i = 1; i < range; i++)
-		var/turf/new_turf = get_step(T, usr.dir)
-		if(new_turf.density)
+/datum/action/spell/targeted/projectile/dumbfire/choose_targets(mob/living/user)
+	var/turf/T = GET_TURF(user)
+	for(var/i in 1 to range - 1)
+		var/turf/new_turf = get_step(T, user.dir)
+		if(isnull(new_turf) || new_turf.density)
 			break
 		T = new_turf
-	perform(list(T))
+	return list(T)
 
-/obj/effect/proc_holder/spell/dumbfire/cast(list/targets, mob/user = usr)
-	for(var/turf/target in targets)
-		spawn(0)
-			var/obj/effect/proc_holder/spell/targeted/projectile
-			if(ispath(proj_type))
-				var/projectile_type = proj_type
-				projectile = new projectile_type(user)
-			if(istype(proj_type, /obj/effect/proc_holder/spell))
-				var/obj/effect/proc_holder/spell/targeted/trigger/trigger = new(user)
-				trigger.linked_spells += proj_type
-				projectile = trigger
-			projectile.icon = proj_icon
-			projectile.icon_state = proj_icon_state
-			projectile.set_dir(get_dir(projectile, target))
-			projectile.name = proj_name
-
-			var/current_loc = usr.loc
-
-			projectile.forceMove(current_loc)
-
-			for(var/i = 0,i < proj_lifespan, i++)
-				if(!projectile)
-					break
-
-				if(proj_insubstantial)
-					projectile.forceMove(get_step(projectile, projectile.dir))
-				else
-					step(projectile, projectile.dir)
-
-				if(projectile.loc == current_loc || i == proj_lifespan)
-					projectile.cast(current_loc)
-					break
-
-				var/mob/living/L = locate(/mob/living) in range(projectile, proj_trigger_range) - usr
-				if(L)
-					projectile.cast(L.loc)
-					break
-
-				if(proj_trail && projectile)
-					spawn(0)
-						if(projectile)
-							var/obj/effect/overlay/trail = new /obj/effect/overlay(projectile.loc)
-							trail.icon = proj_trail_icon
-							trail.icon_state = proj_trail_icon_state
-							trail.density = FALSE
-							QDEL_IN(trail, proj_trail_lifespan)
-
-				current_loc = projectile.loc
-
-				sleep(proj_step_delay)
-
-			if(projectile)
-				qdel(projectile)
+// Anybody nearby or anything in the way sets this off, it affects their turf instead of them.
+/datum/action/spell/targeted/projectile/dumbfire/get_hit(obj/effect/spell_projectile/projectile, atom/destination, mob/living/user, is_blocked)
+	if(is_blocked)
+		return projectile.loc
+	var/mob/living/victim = locate(/mob/living) in range(projectile, proj_trigger_range) - user
+	return victim?.loc
