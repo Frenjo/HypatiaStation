@@ -141,7 +141,7 @@
 	. = ..()
 	user.status_flags |= LEAPING
 	user.visible_message(SPAN_WARNING("<b>\The [user]</b> leaps at [chosen]!"))
-	user.throw_at(get_step(GET_TURF(chosen), GET_TURF(user)), 5, 1)
+	user.throw_at(get_step(GET_TURF(chosen), GET_TURF(user)), 5, 1, user)
 	playsound(user.loc, 'sound/voice/shriek1.ogg', 50, 1)
 
 	sleep(5)

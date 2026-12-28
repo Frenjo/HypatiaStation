@@ -139,7 +139,8 @@
 
 /obj/item/reagent_holder/food/snacks/grown/bluespacetomato/throw_impact(atom/hit_atom)
 	..()
-	var/mob/M = usr
+	var/mob/M = thrown_by
+	var/atom/centre = M || src
 	var/outer_teleport_radius = potency / 10 //Plant potency determines radius of teleport.
 	var/inner_teleport_radius = potency / 15
 	var/list/turfs = list()
@@ -152,9 +153,8 @@
 		)
 		qdel(src)
 		return
-	for_no_type_check(var/turf/T, RANGE_TURFS(M, outer_teleport_radius))
-		if(T in RANGE_TURFS(M, inner_teleport_radius))
-			continue
+	var/list/turf/ring = RANGE_TURFS(centre, outer_teleport_radius) - RANGE_TURFS(centre, inner_teleport_radius)
+	for_no_type_check(var/turf/T, ring)
 		if(isspace(T))
 			continue
 		if(T.density)
@@ -165,32 +165,27 @@
 			continue
 		turfs += T
 	if(!length(turfs))
-		var/list/turfs_to_pick_from = list()
-		for_no_type_check(var/turf/T, RANGE_TURFS(M, outer_teleport_radius))
-			if(!(T in RANGE_TURFS(M, inner_teleport_radius)))
-				turfs_to_pick_from += T
-		turfs += pick(/turf in turfs_to_pick_from)
+		turfs += pick(/turf in ring)
 	var/turf/picked = pick(turfs)
 	if(!isturf(picked))
 		return
-	switch(rand(1, 2))//Decides randomly to teleport the thrower or the throwee.
-		if(1) // Teleports the person who threw the tomato.
-			s.set_up(3, 1, M)
+	if(isnotnull(M) && prob(50)) // Teleports the person who threw the tomato.
+		s.set_up(3, 1, M)
+		s.start()
+		new/obj/effect/decal/cleanable/molten_item(M.loc) //Leaves a pile of goo behind for dramatic effect.
+		M.forceMove(picked) //
+		sleep(1)
+		s.set_up(3, 1, M)
+		s.start() //Two set of sparks, one before the teleport and one after.
+	else //Teleports mob the tomato hit instead.
+		for(var/mob/A in GET_TURF(hit_atom))//For the mobs in the tile that was hit...
+			s.set_up(3, 1, A)
 			s.start()
-			new/obj/effect/decal/cleanable/molten_item(M.loc) //Leaves a pile of goo behind for dramatic effect.
-			M.forceMove(picked) //
+			new/obj/effect/decal/cleanable/molten_item(A.loc) //Leave a pile of goo behind for dramatic effect...
+			A.forceMove(picked) //And teleport them to the chosen location.
 			sleep(1)
-			s.set_up(3, 1, M)
-			s.start() //Two set of sparks, one before the teleport and one after.
-		if(2) //Teleports mob the tomato hit instead.
-			for(var/mob/A in GET_TURF(hit_atom))//For the mobs in the tile that was hit...
-				s.set_up(3, 1, A)
-				s.start()
-				new/obj/effect/decal/cleanable/molten_item(A.loc) //Leave a pile of goo behind for dramatic effect...
-				A.forceMove(picked) //And teleport them to the chosen location.
-				sleep(1)
-				s.set_up(3, 1, A)
-				s.start()
+			s.set_up(3, 1, A)
+			s.start()
 	new/obj/effect/decal/cleanable/blood/oil(src.loc)
 	src.visible_message(
 		SPAN_NOTICE("The [src.name] has been squashed, causing a distortion in space-time."),

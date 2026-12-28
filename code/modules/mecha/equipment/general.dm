@@ -193,7 +193,7 @@
 				return TRUE
 			else if(target != locked)
 				if(locked in view(chassis))
-					locked.throw_at(target, 14, 1.5)
+					locked.throw_at(target, 14, 1.5, chassis.occupant)
 					locked = null
 					start_cooldown()
 				else

@@ -13,6 +13,7 @@
 	var/l_move_time = 1
 
 	var/throwing = THROW_NONE
+	var/mob/thrown_by = null // Whoever threw this, while it's being thrown. Null if nobody did, such as when it comes out of disposals.
 	var/throw_speed = 2
 	var/throw_range = 7
 	var/moved_recently = FALSE
@@ -86,8 +87,8 @@
 
 /atom/movable/Bump(atom/A, yes)
 	if(throwing)
-		throw_impact(A)
 		throwing = THROW_NONE
+		throw_impact(A)
 
 	spawn(0)
 		if(isnotnull(A) && yes)
@@ -119,32 +120,36 @@
 	on_moved(old_loc)
 	return TRUE
 
+// Hits the first thing in the way, which ends the throw.
 /atom/movable/proc/hit_check(speed)
-	if(throwing)
-		for_no_type_check(var/atom/movable/mover, GET_TURF(src))
-			if(mover == src)
-				continue
-			if(isliving(mover))
-				var/mob/living/living = mover
-				if(living.lying)
-					continue
-				throw_impact(living, speed)
-				if(throwing)
-					throwing = THROW_NONE
-			if(isobj(mover))
-				var/obj/object = mover
-				if(object.density && !object.throwpass)	// **TODO: Better behaviour for windows which are dense, but shouldn't always stop movement
-					throw_impact(object, speed)
-					throwing = THROW_NONE
+	if(!throwing)
+		return
 
-/atom/movable/proc/throw_at(atom/target, range, speed)
+	// People come first, as they might share their tile with something like a window.
+	var/turf/current_turf = GET_TURF(src)
+	for(var/mob/living/living in current_turf)
+		if(living == src || living.lying)
+			continue
+		throwing = THROW_NONE
+		throw_impact(living, speed)
+		return
+
+	for(var/obj/object in current_turf)
+		if(object == src || !object.density || object.throwpass)	// **TODO: Better behaviour for windows which are dense, but shouldn't always stop movement
+			continue
+		throwing = THROW_NONE
+		throw_impact(object, speed)
+		return
+
+/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower = null)
 	if(isnull(target) || isnull(src))
 		return FALSE
 	//use a modified version of Bresenham's algorithm to get from the atom's current position to that of the target
 
 	throwing = THROW_WEAK
+	thrown_by = thrower
 
-	if(usr?.has_mutation(MUTATION_HULK))
+	if(thrower?.has_mutation(MUTATION_HULK))
 		throwing = THROW_STRONG // really strong throw!
 
 	var/dist_x = abs(target.x - src.x)
@@ -195,7 +200,7 @@
 			a = GET_AREA(src)
 	else
 		var/error = dist_y / 2 - dist_x
-		while(isnotnull(src) && isnotnull(target) &&((((y < target.y && dy == NORTH) || (y > target.y && dy == SOUTH)) && dist_travelled < range) || !a.has_gravity || isspace(loc)) && throwing && isturf(loc))
+		while(isnotnull(src) && isnotnull(target) &&((((y < target.y && dy == NORTH) || (y > target.y && dy == SOUTH)) && dist_travelled < range) || (a && !a.has_gravity) || isspace(loc)) && throwing && isturf(loc))
 			// only stop when we've gone the whole distance (or max throw range) and are on a non-space tile, or hit something, or hit the end of the map, or someone picks it up
 			if(error < 0)
 				var/atom/step = get_step(src, dx)
@@ -225,6 +230,8 @@
 			a = GET_AREA(src)
 
 	//done throwing, either because it hit something or it finished moving
-	throwing = THROW_NONE
-	if(isobj(src))
-		throw_impact(GET_TURF(src), speed)
+	if(throwing) // It only lands if it didn't hit anything and nobody caught it.
+		throwing = THROW_NONE
+		if(isobj(src) && !GC_DESTROYED(src))
+			throw_impact(GET_TURF(src), speed)
+	thrown_by = null

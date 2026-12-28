@@ -81,7 +81,6 @@
 			if(!R.use(1))
 				return TRUE
 			arrow = new /obj/item/arrow/rod(src)
-			arrow.last_fingerprints = last_fingerprints
 			icon_state = "crossbow-nocked"
 			user.visible_message("[user] haphazardly jams [arrow] into [src].", "You jam [arrow] into [src].")
 			heat_rod(user)
@@ -206,7 +205,7 @@
 
 	var/obj/item/arrow/A = arrow
 	A.forceMove(GET_TURF(user))
-	A.throw_at(target, 10, tension * release_speed)
+	A.throw_at(target, 10, tension * release_speed, user)
 	arrow = null
 	tension = 0
 	icon_state = "crossbow"

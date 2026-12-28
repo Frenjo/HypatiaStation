@@ -74,19 +74,22 @@
 		if(armor < 2)
 			apply_damage(O.throwforce * (speed / 5), dtype, zone, armor, used_weapon = O, sharp = is_sharp(O), edge = has_edge(O))
 
-		if(!O.last_fingerprints)
-			return
+		// Blames whoever threw it, or whoever last touched it if nobody did.
+		var/mob/M = O.thrown_by
+		var/blame = "thrown by"
+		if(isnull(M) && O.last_fingerprints)
+			var/client/toucher = GLOBL.directory[ckey(O.last_fingerprints)]
+			M = toucher?.mob
+			blame = "last touched by"
 
-		var/client/assailant = GLOBL.directory[ckey(O.last_fingerprints)]
-		if(assailant && assailant.mob && ismob(assailant.mob))
-			var/mob/M = assailant.mob
+		if(isnotnull(M?.client))
 			if(O.throwforce)
 				was_attacked(M)
 
-			attack_log += "\[[time_stamp()]\] <font color='orange'>Has been hit with a thrown [O], last touched by [M.name] ([assailant.ckey])</font>"
+			attack_log += "\[[time_stamp()]\] <font color='orange'>Has been hit with a thrown [O], [blame] [M.name] ([M.ckey])</font>"
 			M.attack_log += "\[[time_stamp()]\] <font color='red'>Hit [src.name] ([src.ckey]) with a thrown [O]</font>"
 			if(!istype(src, /mob/living/simple/mouse))
-				msg_admin_attack("[src.name] ([src.ckey]) was hit by a thrown [O], last touched by [M.name] ([assailant.ckey]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[src.x];Y=[src.y];Z=[src.z]'>JMP</a>)")
+				msg_admin_attack("[src.name] ([src.ckey]) was hit by a thrown [O], [blame] [M.name] ([M.ckey]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[src.x];Y=[src.y];Z=[src.z]'>JMP</a>)")
 
 // Begin BS12 momentum-transfer code.
 
@@ -96,7 +99,7 @@
 				var/dir = get_dir(M, src)
 
 				visible_message("\red [src] staggers under the impact!", "\red You stagger under the impact!")
-				src.throw_at(get_edge_target_turf(src, dir), 1, momentum)
+				src.throw_at(get_edge_target_turf(src, dir), 1, momentum, M)
 
 				if(isliving(W.loc) && W.sharp) //Projectile is embedded and suitable for pinning.
 

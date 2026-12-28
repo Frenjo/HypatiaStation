@@ -426,7 +426,7 @@
 	if(emagged) // Warning, hungry humans detected: throw fertilizer at them
 		spawn(0)
 			fert.forceMove(loc)
-			fert.throw_at(to_fertilize, 16, 3)
+			fert.throw_at(to_fertilize, 16, 3, src)
 		visible_message(SPAN_DANGER("[src] launches [fert.name] at [to_fertilize.name]!"))
 		flick("farmbot_broke", src)
 		spawn(FARMBOT_EMAG_DELAY)

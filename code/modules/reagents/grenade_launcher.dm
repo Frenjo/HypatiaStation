@@ -53,7 +53,7 @@
 	var/obj/item/grenade/chemical/F = grenades[1] //Now with less copypasta!
 	grenades -= F
 	F.forceMove(user.loc)
-	F.throw_at(target, 30, 2)
+	F.throw_at(target, 30, 2, user)
 	message_admins("[key_name_admin(user)] fired a grenade ([F.name]) from a grenade launcher ([src.name]).")
 	log_game("[key_name_admin(user)] used a grenade ([src.name]).")
 	F.active = 1

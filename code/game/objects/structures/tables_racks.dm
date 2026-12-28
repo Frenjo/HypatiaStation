@@ -375,7 +375,7 @@
 	if(!can_touch(usr) || ismouse(usr))
 		return
 
-	if(!flip(get_cardinal_dir(usr, src)))
+	if(!flip(get_cardinal_dir(usr, src), usr))
 		to_chat(usr, SPAN_NOTICE("It won't budge."))
 		return
 
@@ -417,7 +417,7 @@
 		return
 	unflip()
 
-/obj/structure/table/proc/flip(direction)
+/obj/structure/table/proc/flip(direction, mob/user)
 	if(!straight_table_check(turn(direction, 90)) || !straight_table_check(turn(direction, -90)))
 		return FALSE
 
@@ -428,7 +428,7 @@
 	for_no_type_check(var/atom/movable/mover, GET_TURF(src))
 		if(!mover.anchored)
 			spawn(0)
-				mover.throw_at(pick(targets), 1, 1)
+				mover.throw_at(pick(targets), 1, 1, user)
 
 	dir = direction
 	if(dir != NORTH)
@@ -438,7 +438,7 @@
 	for(var/D in list(turn(direction, 90), turn(direction, -90)))
 		var/obj/structure/table/T = locate() in get_step(src, D)
 		if(T && !T.flipped)
-			T.flip(direction)
+			T.flip(direction, user)
 	update_icon()
 	update_adjacent()
 
@@ -481,7 +481,7 @@
 	var/status = 2
 	parts = /obj/item/table_parts/reinforced
 
-/obj/structure/table/reinforced/flip(direction)
+/obj/structure/table/reinforced/flip(direction, mob/user)
 	if(status == 2)
 		return FALSE
 	else

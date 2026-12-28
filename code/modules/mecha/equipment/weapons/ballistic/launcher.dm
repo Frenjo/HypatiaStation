@@ -4,7 +4,7 @@
 	var/missile_range = 30
 
 /obj/item/mecha_equipment/weapon/ballistic/launcher/Fire(atom/movable/AM, atom/target, turf/aimloc)
-	AM.throw_at(target, missile_range, missile_speed)
+	AM.throw_at(target, missile_range, missile_speed, chassis.occupant)
 
 // Missile
 /obj/item/mecha_equipment/weapon/ballistic/launcher/missile_rack

@@ -120,7 +120,6 @@
 	if(prob(50))
 		var/turf/target = locate(H.x + rand(-7, 7), H.y + rand(-7, 7), H.z)
 		if(isnotnull(target) && target != H.loc)
-			I.last_fingerprints = null // Otherwise whoever last touched it would get the blame if it hits somebody.
 			spawn(0) // This waits for it to land.
 				H.throw_item(target)
 			return

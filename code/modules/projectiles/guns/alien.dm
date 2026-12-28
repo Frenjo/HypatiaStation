@@ -111,7 +111,7 @@
 		SPAN_WARNING("You fire [src]!")
 	)
 	spike.forceMove(GET_TURF(src))
-	spike.throw_at(target, 10, fire_force)
+	spike.throw_at(target, 10, fire_force, user)
 	spike = null
 	update_icon()
 
