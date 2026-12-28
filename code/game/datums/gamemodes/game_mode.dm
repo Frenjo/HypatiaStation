@@ -462,7 +462,7 @@
 
 			continue //Happy connected client
 		for(var/mob/dead/ghost/D in GLOBL.mob_list)
-			if(isnotnull(D.mind) && (D.mind.original == L || D.mind.current == L))
+			if(isnotnull(D.mind) && (D.mind.original == L.get_weakref() || D.mind.current == L))
 				if(L.stat == DEAD)
 					if(L.suiciding)	//Suicider
 						msg += "<b>[L.name]</b> ([ckey(D.mind.key)]), the [L.job] (<font color='red'><b>Suicide</b></font>)<br>"

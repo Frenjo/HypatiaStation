@@ -4,7 +4,7 @@
 		mind.key = key
 	else
 		mind = new /datum/mind(key)
-		mind.original = src
+		mind.original = get_weakref()
 		if(isnotnull(global.PCticker))
 			global.PCticker.minds.Add(mind)
 		else

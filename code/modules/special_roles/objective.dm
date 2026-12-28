@@ -391,7 +391,7 @@ GLOBAL_GLOBL_LIST_NEW(all_objectives)
 /datum/objective/survive/check_completion()
 	if(isnull(owner.current) || owner.current.stat == DEAD || isbrain(owner.current))
 		return FALSE		//Brains no longer win survive objectives. --NEO
-	if(issilicon(owner.current) && owner.current != owner.original)
+	if(issilicon(owner.current) && owner.original != owner.current.get_weakref())
 		return FALSE
 	return TRUE
 

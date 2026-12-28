@@ -6,9 +6,9 @@
  * Based on how /tg/station's monkeys hold grudges.
  */
 /datum/component/grudge_holder
-	VAR_PRIVATE/list/grudges = list() // The mobs that we hold a grudge against, and how strong each one is.
+	VAR_PRIVATE/list/datum/weakref/grudges = list() // The mobs that we hold a grudge against, and how strong each one is.
 	VAR_PRIVATE/is_busy = FALSE // Whether we're already chasing or running away from somebody.
-	VAR_PRIVATE/mob/living/hiding_behind // Whoever we've hidden behind while running away.
+	VAR_PRIVATE/datum/weakref/hiding_behind // Whoever we've hidden behind while running away.
 
 	COOLDOWN_DECLARE(attack_cooldown)
 
@@ -18,25 +18,22 @@
 		. = FALSE
 		CRASH("A grudge holder component was added to a non-living parent: [parent_datum.type]!")
 
-/datum/component/grudge_holder/Destroy()
-	grudges.Cut()
-	hiding_behind = null
-	return ..()
-
 // Starts holding a grudge against somebody, or refreshes the one that we already have.
 /datum/component/grudge_holder/proc/add_grudge(mob/living/enemy, strength = 4)
 	var/mob/living/parent = parent_datum
-	if(!(enemy in grudges) && parent.stat == CONSCIOUS)
+	if(!has_grudge(enemy) && parent.stat == CONSCIOUS)
 		parent.visible_message(SPAN_WARNING("\The [parent] bares \his teeth at \the [enemy]!"))
-	grudges[enemy] = max(grudges[enemy], strength)
+	var/datum/weakref/enemy_ref = enemy.get_weakref()
+	grudges[enemy_ref] = max(grudges[enemy_ref], strength)
 
 /datum/component/grudge_holder/proc/has_grudge(mob/living/enemy)
-	return (enemy in grudges)
+	return (enemy.weak_reference in grudges)
 
 /datum/component/grudge_holder/proc/ease_grudge(mob/living/enemy, amount = 1)
-	grudges[enemy] -= amount
-	if(grudges[enemy] <= 0)
-		grudges.Remove(enemy)
+	var/datum/weakref/enemy_ref = enemy.get_weakref()
+	grudges[enemy_ref] -= amount
+	if(grudges[enemy_ref] <= 0)
+		grudges.Remove(enemy_ref)
 
 // Goes after somebody if we can. Returns TRUE if we're still angry with anybody.
 /datum/component/grudge_holder/proc/act()
@@ -64,10 +61,10 @@
 /datum/component/grudge_holder/proc/find_enemy()
 	var/mob/living/parent = parent_datum
 	var/list/seen = view(9, GET_TURF(parent))
-	grudges.Remove(null) // In case somebody was deleted while we were knocked out.
-	for(var/mob/living/enemy in grudges.Copy())
-		if(GC_DESTROYED(enemy) || enemy.stat != CONSCIOUS)
-			grudges.Remove(enemy)
+	for_no_type_check(var/datum/weakref/enemy_ref, grudges.Copy())
+		var/mob/living/enemy = enemy_ref.resolve()
+		if(isnull(enemy) || enemy.stat != CONSCIOUS)
+			grudges.Remove(enemy_ref)
 		else if(!(enemy in seen))
 			if(prob(10))
 				ease_grudge(enemy)
@@ -153,8 +150,8 @@
 
 		var/turf/cover = isnotnull(protector) ? get_step(protector, get_dir(enemy, protector)) : null
 		if(isnotnull(cover) && parent.loc == cover)
-			if(hiding_behind != protector)
-				hiding_behind = protector
+			if(hiding_behind != protector.get_weakref())
+				hiding_behind = protector.get_weakref()
 				parent.emote("me", EMOTE_VISIBLE, "hides behind [protector]!")
 		else if(isnull(cover) || !step_to(parent, cover))
 			protector = null

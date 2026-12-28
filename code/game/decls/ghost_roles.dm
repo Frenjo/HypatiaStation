@@ -97,7 +97,7 @@
 /decl/ghost_role/response_team/get_problem(mob/dead/ghost/ghost)
 	if(!GLOBL.send_emergency_team)
 		return "No team is being sent"
-	if(length(GLOBL.response_team_members) >= max_members)
+	if(GLOBL.response_team_size >= max_members)
 		return "The team is full"
 	var/decl/special_role/response_team/role = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	if(role.is_banned(ghost) || jobban_isbanned(ghost, "Security Officer"))
@@ -114,7 +114,7 @@
 		if(!new_name || isnull(ghost?.client))//Somebody changed his mind, place is available again.
 			L.name = "Commando"
 			return
-		var/leader_selected = isemptylist(GLOBL.response_team_members)
+		var/leader_selected = GLOBL.response_team_size == 0
 		var/mob/living/carbon/human/new_commando = ghost.client.create_response_team(L.loc, leader_selected, new_name)
 		qdel(L)
 		new_commando.mind.key = ghost.key

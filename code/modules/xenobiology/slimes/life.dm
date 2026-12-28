@@ -409,8 +409,7 @@
 
 		if(starving && !client) // if a slime is starving, it starts losing its friends
 			if(length(Friends) && prob(1))
-				var/mob/nofriend = pick(Friends)
-				Friends -= nofriend
+				Friends -= pick(Friends)
 
 		if(!Target)
 			var/list/targets = list()
@@ -445,7 +444,7 @@
 							if(!starving && Discipline > 0)
 								continue
 
-						if(L in Friends) //No eating friends!
+						if(L.weak_reference in Friends) //No eating friends!
 							continue
 
 						if(tame && L.is_person()) //Tame slimes dont eat people.

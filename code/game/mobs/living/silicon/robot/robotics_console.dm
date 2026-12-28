@@ -68,7 +68,7 @@
 					dat += " [R.braintype] Unit |<BR>"
 					continue
 				if (issilicon(user))
-					if((user.mind.has_special_role() && user.mind.original == user) && !R.emagged && !R.is_shell)
+					if((user.mind.has_special_role() && user.mind.original == user.get_weakref()) && !R.emagged && !R.is_shell)
 						dat += "<A href='byond://?src=\ref[src];magbot=\ref[R]'>(<font color=blue><i>Hack</i></font>)</A> "
 				dat += "<A href='byond://?src=\ref[src];stopbot=\ref[R]'>(<font color=green><i>[R.canmove ? "Lockdown" : "Release"]</i></font>)</A> "
 				dat += "<A href='byond://?src=\ref[src];killbot=\ref[R]'>(<font color=red><i>Destroy</i></font>)</A>"

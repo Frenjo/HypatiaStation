@@ -147,8 +147,7 @@
 				if(Victim && !rabid && !attacked)
 					if(Victim.LAssailant && Victim.LAssailant != Victim)
 						if(prob(50))
-							if(!(Victim.LAssailant in Friends))
-								Friends.Add(Victim.LAssailant) // no idea why i was using the |= operator
+							Friends |= Victim.LAssailant.get_weakref()
 
 			if(M.client && M.is_person())
 				if(prob(85))

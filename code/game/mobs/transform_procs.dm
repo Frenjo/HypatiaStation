@@ -248,7 +248,7 @@
 
 	if(mind)
 		mind.transfer_to(O)
-		O.mind.original = O
+		O.mind.original = O.get_weakref()
 	else
 		O.key = key
 
@@ -315,7 +315,7 @@
 	if(mind)	//TODO
 		mind.transfer_to(O)
 		if(istype(O.mind.assigned_job, /datum/job/robot))
-			O.mind.original = O
+			O.mind.original = O.get_weakref()
 		else if(mind?.has_special_role())
 			O.mind.store_memory("In case you look at this after being borged, the objectives are only here until I find a way to make them not show up for you, as I can't simply delete them without screwing up round-end reporting. --NeoFite")
 	else

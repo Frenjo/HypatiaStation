@@ -132,6 +132,13 @@ PROCESS_DEF(garbage)
 		if(. && A)
 			A.finalize_qdel()
 
+// Used by QDEL_IN(). This has to be its own proc, as a spawn() would hold onto every variable in the caller until the delay is over.
+/proc/qdel_in(datum/A, delay)
+	set waitfor = FALSE
+
+	sleep(delay)
+	qdel(A)
+
 /datum/proc/finalize_qdel()
 	del(src)
 

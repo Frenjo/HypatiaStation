@@ -1,7 +1,7 @@
 //STRIKE TEAMS
 //Thanks to Kilakk for the admin-button portion of this code.
 
-GLOBAL_GLOBL_LIST_NEW(response_team_members)
+GLOBAL_GLOBL_INIT(response_team_size, 0)	// How many people have joined the team.
 GLOBAL_GLOBL_INIT(send_emergency_team, FALSE)	// Used for automagic response teams
 												// 'admin_emergency_team' for admin-spawned response teams
 GLOBAL_GLOBL_INIT(ert_base_chance, 10)	// Default base chance. Will be incremented by increment ERT chance.
@@ -130,7 +130,7 @@ GLOBAL_GLOBL(can_call_ert)
 	//return
 
 	var/mob/living/carbon/human/M = new(null)
-	GLOBL.response_team_members |= M
+	GLOBL.response_team_size++
 
 	//todo: god damn this.
 	//make it a panel, like in character creation
@@ -189,7 +189,7 @@ GLOBAL_GLOBL(can_call_ert)
 	//Creates mind stuff.
 	M.mind = new
 	M.mind.current = M
-	M.mind.original = M
+	M.mind.original = M.get_weakref()
 	M.mind.assign_special_role(/decl/special_role/response_team)
 	if(!(M.mind in global.PCticker.minds))
 		global.PCticker.minds.Add(M.mind)	//Adds them to regular mind list.

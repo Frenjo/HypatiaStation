@@ -21,7 +21,7 @@
 			else
 				lawsync()
 				to_chat(src, "<b>Laws synced with AI, be sure to note any changes.</b>")
-				if(isnotnull(mind) && mind.has_special_role(/decl/special_role/traitor) && mind.original == src)
+				if(isnotnull(mind) && mind.has_special_role(/decl/special_role/traitor) && mind.original == get_weakref())
 					to_chat(src, "<b>Remember, your AI does NOT share or know about your law 0.")
 		else
 			to_chat(src, "<b>No AI selected to sync laws with, disabling lawsync protocol.</b>")
@@ -29,7 +29,7 @@
 
 	to_chat(who, "<b>Obey these laws:</b>")
 	laws.show_laws(who)
-	if(isnotnull(mind) && (mind.has_special_role(/decl/special_role/traitor) && mind.original == src) && isnotnull(connected_ai))
+	if(isnotnull(mind) && (mind.has_special_role(/decl/special_role/traitor) && mind.original == get_weakref()) && isnotnull(connected_ai))
 		to_chat(who, "<b>Remember, [connected_ai.name] is technically your master, but your objective comes first.</b>")
 	else if(isnotnull(connected_ai))
 		to_chat(who, "<b>Remember, [connected_ai.name] is your master, other AIs can be ignored.</b>")
@@ -77,5 +77,5 @@
 		return
 
 	// Anyone who started out as a special role keeps their own law zero.
-	var/sync_zeroth = !is_special_character(src) || mind.original != src
+	var/sync_zeroth = !is_special_character(src) || mind.original != get_weakref()
 	laws.sync_to(connected_ai.laws, sync_zeroth)

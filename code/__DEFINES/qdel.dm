@@ -17,8 +17,5 @@ if(isnotnull(X)) \
 	X?.Cut(); \
 }
 
-#define QDEL_IN(ITEM, TIME) \
-spawn(TIME) \
-{ \
-	qdel(ITEM) \
-}
+// Deletes something after a delay, without holding up whatever called it.
+#define QDEL_IN(ITEM, TIME) qdel_in(ITEM, TIME)

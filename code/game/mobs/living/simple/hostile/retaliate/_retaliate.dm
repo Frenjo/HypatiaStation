@@ -1,5 +1,5 @@
 /mob/living/simple/hostile/retaliate
-	var/list/enemies = list()
+	var/list/datum/weakref/enemies = list() // Everybody that we're angry with.
 
 /mob/living/simple/hostile/retaliate/Found(atom/A)
 	if(isliving(A))
@@ -8,7 +8,7 @@
 			stance = HOSTILE_STANCE_ATTACK
 			return L
 		else
-			enemies -= L
+			enemies -= L.get_weakref()
 	else if(ismecha(A))
 		var/obj/mecha/M = A
 		if(M.occupant)
@@ -16,11 +16,12 @@
 			return A
 
 /mob/living/simple/hostile/retaliate/list_targets()
+	. = list()
 	if(!length(enemies))
-		return list()
-	var/list/see = ..()
-	see &= enemies // Remove all entries that aren't in enemies
-	return see
+		return
+	for_no_type_check(var/atom/movable/target_atom, ..())
+		if(target_atom.weak_reference in enemies) // Anybody who doesn't have one yet can't be an enemy.
+			. += target_atom
 
 /mob/living/simple/hostile/retaliate/proc/Retaliate()
 	var/list/around = view(src, vision_range)
@@ -31,12 +32,12 @@
 		if(isliving(A))
 			var/mob/living/M = A
 			if(!attack_same && !M.is_same_faction(factions))
-				enemies |= M
+				enemies |= M.get_weakref()
 		else if(ismecha(A))
 			var/obj/mecha/M = A
 			if(M.occupant)
-				enemies |= M
-				enemies |= M.occupant
+				enemies |= M.get_weakref()
+				enemies |= M.occupant.get_weakref()
 
 	for(var/mob/living/simple/hostile/retaliate/H in around)
 		if(!attack_same && !H.attack_same && H.is_same_faction(factions))

@@ -36,7 +36,7 @@
 		global.PCticker.minds.Remove(new_ninja.mind)
 		remove_antagonist(new_ninja.mind)
 		ninja.transfer_to(new_ninja)
-		ninja.original = new_ninja
+		ninja.original = new_ninja.get_weakref()
 		ninja.name = new_ninja.real_name
 		add_antagonist(ninja)
 		qdel(old_body)
