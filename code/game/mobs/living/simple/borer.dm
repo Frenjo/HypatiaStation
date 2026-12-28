@@ -91,9 +91,16 @@
 				if(prob(host.brainloss/20))
 					host.say("*[pick(list("blink", "blink_r", "choke", "aflap", "drool", "twitch", "twitch_s", "gasp"))]")
 
+/mob/living/simple/borer/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/ventcrawler)
+	return innate_traits
+
+/mob/living/simple/borer/get_innate_actions()
+	var/static/list/innate_actions = list(/datum/action/ability/innate/hide)
+	return innate_actions
+
 /mob/living/simple/borer/New()
 	..()
-	verbs.Add(/mob/living/proc/ventcrawl, /mob/living/proc/hide)
 	truename = "[pick("Primary", "Secondary", "Tertiary", "Quaternary")] [rand(1000, 9999)]"
 	host_brain = new/mob/living/captive_brain(src)
 

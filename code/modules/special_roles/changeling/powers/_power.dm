@@ -13,7 +13,10 @@
 	var/genome_cost = 0 // How many evolution points this costs, any that are free are given to every changeling.
 	var/allow_during_lesser_form = FALSE // Whether this can still be used as a monkey.
 
-	var/verb_path = null // The verb that uses this power, or null if it's passive.
+	// The button that uses this power.
+	var/button_icon_state = null // This is from changeling_action.dmi. Passive powers don't have one.
+	var/button_name = null // What the button is called, if it isn't the same as the power.
+	var/aimed = FALSE // Whether this is used by clicking on somebody.
 
 	// What's needed to use this power.
 	var/chemical_cost = 0
@@ -21,7 +24,7 @@
 	var/max_genetic_damage = 100
 	var/max_stat = CONSCIOUS
 
-	var/cooldown = 0 // How long the verb goes away for after being used.
+	var/cooldown = 0 // How long it takes until this can be used again.
 	var/feedback_tag = null // What this is called in the feedback statistics.
 
 // Returns every power that can be evolved, in the order that they're listed in the evolution menu.
@@ -30,66 +33,31 @@
 
 	return get_ordered_decls(/decl/changeling_power, "menu_order")
 
-// Uses the provided type of power, this is what every power's verb calls.
-/mob/proc/use_changeling_power(power_type)
-	var/decl/changeling_power/power = GET_DECL_INSTANCE(power_type)
-	return power.use(src)
+// Returns the reason why the provided user can't use this power at the moment, or null if they can.
+/decl/changeling_power/proc/get_problem(mob/living/carbon/user, datum/changeling/changeling)
+	if(changeling.in_stasis)
+		return "We are regenerating."
+	if(user.stat > max_stat)
+		return "We are incapacitated."
+	if(length(changeling.absorbed_dna) < required_dna)
+		return "We require at least [required_dna] samples of compatible DNA."
+	if(changeling.chem_charges < chemical_cost)
+		return "We require at least [chemical_cost] units of chemicals to do that!"
+	if(changeling.geneticdamage > max_genetic_damage)
+		return "Our genomes are still reassembling. We need time to recover first."
+	return null
 
-/*
- * use()
- *
- * Checks that the user is able to use this power, then pays for it and applies it.
- * Returns TRUE if it worked.
- */
-/decl/changeling_power/proc/use(mob/living/carbon/user)
-	SHOULD_NOT_OVERRIDE(TRUE)
+// Returns TRUE if this power is currently turned on, which gives its button a green border.
+/decl/changeling_power/proc/is_active(mob/living/carbon/user, datum/changeling/changeling)
+	return FALSE
 
-	var/datum/changeling/changeling = get_usable_changeling(user)
-	if(isnull(changeling))
-		return FALSE
-
-	var/chosen = choose_target(user, changeling)
-	if(isnull(chosen))
-		return FALSE
-	if(get_usable_changeling(user) != changeling) // Choosing can take a while, so they might not be able to use this any more.
-		return FALSE
-
-	pay_costs(user, changeling)
-	if(!apply_power(user, changeling, chosen))
-		return FALSE
-	if(isnotnull(feedback_tag))
-		feedback_add_details("changeling_powers", feedback_tag)
+// Called before the user starts aiming, for anything which they have to choose first. Returns FALSE if they decide not to.
+/decl/changeling_power/proc/choose_before_aiming(mob/living/carbon/user, datum/changeling/changeling)
 	return TRUE
 
-// Returns the provided user's changeling datum if they meet this power's requirements, or tells them why they don't.
-/decl/changeling_power/proc/get_usable_changeling(mob/living/carbon/user)
-	RETURN_TYPE(/datum/changeling)
-
-	if(isnull(user?.mind) || !iscarbon(user))
-		return null
-
-	var/datum/changeling/changeling = user.mind.changeling
-	if(isnull(changeling))
-		TO_WORLD_LOG("[user] has the [type] verb but is not a changeling.")
-		return null
-
-	if(changeling.in_stasis)
-		to_chat(user, SPAN_WARNING("We are regenerating."))
-		return null
-	if(user.stat > max_stat)
-		to_chat(user, SPAN_WARNING("We are incapacitated."))
-		return null
-	if(length(changeling.absorbed_dna) < required_dna)
-		to_chat(user, SPAN_WARNING("We require at least [required_dna] samples of compatible DNA."))
-		return null
-	if(changeling.chem_charges < chemical_cost)
-		to_chat(user, SPAN_WARNING("We require at least [chemical_cost] units of chemicals to do that!"))
-		return null
-	if(changeling.geneticdamage > max_genetic_damage)
-		to_chat(user, SPAN_WARNING("Our genomes are still reassembling. We need time to recover first."))
-		return null
-
-	return changeling
+// Returns the reason why this can't be used on somebody that the user clicked, or null if it can.
+/decl/changeling_power/proc/get_aim_problem(mob/living/carbon/user, datum/changeling/changeling, mob/living/carbon/chosen)
+	return null
 
 // Returns whatever the power is being used on, which is passed to apply_power(). Returning null stops it from being used.
 /decl/changeling_power/proc/choose_target(mob/living/carbon/user, datum/changeling/changeling)
@@ -97,21 +65,16 @@
 
 /decl/changeling_power/proc/pay_costs(mob/living/carbon/user, datum/changeling/changeling)
 	changeling.chem_charges -= chemical_cost
-	if(!cooldown)
-		return
 
-	user.verbs.Remove(verb_path)
-	spawn(cooldown)
-		give_verb(user) // They might not be able to use this any more.
-
-// Gives the provided user our verb, if they have this power and are able to use it at the moment.
-/decl/changeling_power/proc/give_verb(mob/user)
-	var/datum/changeling/changeling = user?.mind?.changeling
-	if(isnull(verb_path) || isnull(changeling) || changeling.in_stasis || !(src in changeling.purchasedpowers))
+// Gives the provided user the button for this power, if they're able to use it in their current form.
+// If update_buttons is FALSE then update_action_buttons() needs to be called on them afterwards.
+/decl/changeling_power/proc/give_button(mob/living/user, update_buttons = TRUE)
+	if(isnull(button_icon_state) || !iscarbon(user))
 		return
 	if(!allow_during_lesser_form && !user.is_person())
 		return
-	user.verbs.Add(verb_path)
+	var/datum/action/ability/changeling/power/action = new /datum/action/ability/changeling/power(null, src)
+	action.grant(user, update_buttons)
 
 // What the power does. Returns TRUE if it worked, but it's been paid for either way.
 /decl/changeling_power/proc/apply_power(mob/living/carbon/user, datum/changeling/changeling, chosen)

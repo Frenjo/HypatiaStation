@@ -136,6 +136,8 @@
 	var/position = 0
 	for_no_type_check(var/datum/action/action, actions)
 		if(show_buttons)
+			if(isnull(action.button))
+				action.button = new /atom/movable/screen/movable/action_button/action(null, action)
 			action.update_button()
 			position = action.button.show_to(client, position)
 		else

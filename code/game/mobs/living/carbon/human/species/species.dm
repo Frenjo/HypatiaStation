@@ -87,8 +87,9 @@
 
 	var/icon/icon_template
 
-	// Species-specific abilities. Anything with the ventcrawling verb can fit into vents.
+	// Species-specific abilities.
 	var/list/inherent_verbs
+	var/list/inherent_actions // Abilities which have a button, see /datum/action/ability/innate.
 
 	// The internal organs that it's born with.
 	var/list/organ_types = list(
@@ -230,12 +231,15 @@
 	SHOULD_CALL_PARENT(TRUE)
 
 	add_inherent_verbs(H)
+	if(isnotnull(inherent_actions))
+		H.add_innate_actions(inherent_actions)
 
 // Called when somebody stops being this species.
 /decl/species/proc/handle_species_loss(mob/living/carbon/human/H)
 	SHOULD_CALL_PARENT(TRUE)
 
 	remove_inherent_verbs(H)
+	H.remove_actions_by_type(/datum/action/ability/innate)
 
 // Handles any species-specific death events (such as dionaea nymph spawns).
 /decl/species/proc/handle_death(mob/living/carbon/human/H)

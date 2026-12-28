@@ -6,18 +6,12 @@
 	menu_order = 11
 	genome_cost = 4
 	allow_during_lesser_form = TRUE
-	verb_path = /mob/proc/changeling_extract_dna_sting
+	button_icon_state = "extract_dna_sting"
+	button_name = "Extract DNA Sting"
 
 	chemical_cost = 40
 
 	feedback_tag = "ED"
-
-/mob/proc/changeling_extract_dna_sting()
-	set category = PANEL_CHANGELING
-	set name = "Extract DNA Sting (40)"
-	set desc = "Stealthily sting a target to extract their DNA."
-
-	use_changeling_power(/decl/changeling_power/sting/extract_dna)
 
 /decl/changeling_power/sting/extract_dna/affect_victim(mob/living/carbon/user, datum/changeling/changeling, mob/living/carbon/victim)
 	if(!victim.has_usable_dna())

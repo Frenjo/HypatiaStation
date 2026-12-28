@@ -6,20 +6,13 @@
 
 	menu_order = 21
 	genome_cost = 8
-	verb_path = /mob/proc/changeling_rapidregen
+	button_icon_state = "rapid_regeneration"
 
 	chemical_cost = 30
 	max_stat = UNCONSCIOUS
 
 	cooldown = 5
 	feedback_tag = "RR"
-
-/mob/proc/changeling_rapidregen()
-	set category = PANEL_CHANGELING
-	set name = "Rapid Regeneration (30)"
-	set desc = "Begin rapidly regenerating. Does not affect stuns or chemicals."
-
-	use_changeling_power(/decl/changeling_power/rapid_regeneration)
 
 /decl/changeling_power/rapid_regeneration/apply_power(mob/living/carbon/user, datum/changeling/changeling, chosen)
 	spawn(0)

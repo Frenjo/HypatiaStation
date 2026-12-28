@@ -59,8 +59,7 @@
 	if(isnull(body) || isnull(changeling))
 		return
 
-	body.remove_changeling_powers(changeling)
-	body.verbs.Remove(/datum/changeling/proc/EvolutionMenu)
+	body.remove_actions_by_type(/datum/action/ability/changeling)
 	if(changeling.in_stasis)
 		changeling.end_stasis(body)
 	if(iscarbon(body))

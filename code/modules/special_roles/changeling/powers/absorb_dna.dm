@@ -5,13 +5,10 @@
 	desc = "Permits us to syphon the DNA from a human. They become one with us, and we become stronger."
 
 	menu_order = 1
-	verb_path = /mob/proc/changeling_absorb_dna
+	button_icon_state = "absorb_dna"
 
-/mob/proc/changeling_absorb_dna()
-	set category = PANEL_CHANGELING
-	set name = "Absorb DNA"
-
-	use_changeling_power(/decl/changeling_power/absorb_dna)
+/decl/changeling_power/absorb_dna/get_problem(mob/living/carbon/user, datum/changeling/changeling)
+	return changeling.isabsorbing ? "We are already absorbing!" : ..()
 
 /decl/changeling_power/absorb_dna/choose_target(mob/living/carbon/user, datum/changeling/changeling)
 	var/obj/item/grab/grab = user.get_active_hand()
@@ -28,9 +25,6 @@
 		return null
 	if(grab.state != GRAB_KILL)
 		to_chat(user, SPAN_WARNING("We must have a tighter grip to absorb this creature."))
-		return null
-	if(changeling.isabsorbing)
-		to_chat(user, SPAN_WARNING("We are already absorbing!"))
 		return null
 	return victim
 
@@ -88,11 +82,8 @@
 		victim.absorbed_dna.len = 1
 
 	for_no_type_check(var/decl/changeling_power/power, victim.purchasedpowers)
-		if(power in changeling.purchasedpowers)
-			continue
-		changeling.purchasedpowers.Add(power)
-		power.on_gain(changeling)
-		power.give_verb(user)
+		if(changeling.gain_power(power))
+			power.give_button(user)
 
 	changeling.chem_charges += victim.chem_charges
 	changeling.geneticpoints += victim.geneticpoints

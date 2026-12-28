@@ -33,11 +33,17 @@
 
 	var/selected_icon = FALSE
 
+/mob/living/silicon/robot/drone/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/advanced_tool_user, /decl/trait/literate, /decl/trait/ventcrawler)
+	return innate_traits
+
+/mob/living/silicon/robot/drone/get_innate_actions()
+	var/static/list/innate_actions = list(/datum/action/ability/innate/hide)
+	return innate_actions
+
 /mob/living/silicon/robot/drone/New()
 	. = ..()
 
-	verbs.Add(/mob/living/proc/ventcrawl)
-	verbs.Add(/mob/living/proc/hide)
 	verbs.Remove(/mob/living/silicon/robot/verb/namepick)
 	add_component(/datum/component/scoopable, /obj/item/holder/drone)
 
@@ -54,9 +60,9 @@
 		selected_icon = TRUE
 
 // Redefining some robot procs...
-// Everything that we carry is built in, but somebody could have picked us up while we were choosing a vent.
+// Everything that we carry is built in.
 /mob/living/silicon/robot/drone/get_vent_item_problem()
-	return can_use_vents()
+	return null
 
 // There's a specific console for drones.
 /mob/living/silicon/robot/drone/is_on_robotics_console()

@@ -29,8 +29,12 @@
 	universal_understand = 1
 
 /mob/living/simple/mouse/get_innate_traits()
-	var/static/list/innate_traits = list(/decl/trait/small)
+	var/static/list/innate_traits = list(/decl/trait/small, /decl/trait/ventcrawler)
 	return innate_traits
+
+/mob/living/simple/mouse/get_innate_actions()
+	var/static/list/innate_actions = list(/datum/action/ability/innate/hide)
+	return innate_actions
 
 /mob/living/simple/mouse/Life()
 	..()
@@ -54,7 +58,6 @@
 
 /mob/living/simple/mouse/New()
 	..()
-	verbs.Add(/mob/living/proc/ventcrawl, /mob/living/proc/hide)
 	name = "[name] ([rand(1, 1000)])"
 	if(!body_color)
 		body_color = pick( list("brown","gray","white") )

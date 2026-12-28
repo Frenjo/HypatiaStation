@@ -44,8 +44,12 @@
 	var/syndie = 0                //IS WE SYNDICAT? (currently unused)
 
 /mob/living/simple/spiderbot/get_innate_traits()
-	var/static/list/innate_traits = list(/decl/trait/small)
+	var/static/list/innate_traits = list(/decl/trait/small, /decl/trait/ventcrawler)
 	return innate_traits
+
+/mob/living/simple/spiderbot/get_innate_actions()
+	var/static/list/innate_actions = list(/datum/action/ability/innate/hide)
+	return innate_actions
 
 /mob/living/simple/spiderbot/attack_emag(obj/item/card/emag/emag, mob/user, uses)
 	if(emagged)
@@ -182,7 +186,6 @@
 	camera.network = list("SS13")
 
 	..()
-	verbs.Add(/mob/living/proc/ventcrawl, /mob/living/proc/hide)
 
 // Everything inside of us is built in, besides the small item that we can carry.
 /mob/living/simple/spiderbot/get_vent_item_problem()

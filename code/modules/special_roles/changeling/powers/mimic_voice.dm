@@ -6,16 +6,12 @@
 
 	menu_order = 10
 	genome_cost = 3
-	verb_path = /mob/proc/changeling_mimicvoice
+	button_icon_state = "mimic_voice"
 
 	feedback_tag = "MV"
 
-/mob/proc/changeling_mimicvoice()
-	set category = PANEL_CHANGELING
-	set name = "Mimic Voice"
-	set desc = "Shape our vocal glands to form a voice of someone we choose. We cannot regenerate chemicals when mimicing."
-
-	use_changeling_power(/decl/changeling_power/mimic_voice)
+/decl/changeling_power/mimic_voice/is_active(mob/living/carbon/user, datum/changeling/changeling)
+	return !!changeling.mimicing
 
 /decl/changeling_power/mimic_voice/choose_target(mob/living/carbon/user, datum/changeling/changeling)
 	if(changeling.mimicing)

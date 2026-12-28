@@ -5,39 +5,21 @@
 
 	menu_order = 12
 	genome_cost = 3
-	verb_path = /mob/proc/changeling_transformation_sting
+	button_icon_state = "transformation_sting"
 
 	chemical_cost = 40
 
 	feedback_tag = "TS"
 
-/mob/proc/changeling_transformation_sting()
-	set category = PANEL_CHANGELING
-	set name = "Transformation Sting (40)"
-	set desc = "Causes the target to transform into the chosen form."
+/decl/changeling_power/sting/transformation/choose_before_aiming(mob/living/carbon/user, datum/changeling/changeling)
+	changeling.sting_dna = changeling.choose_dna(user)
+	return isnotnull(changeling.sting_dna)
 
-	use_changeling_power(/decl/changeling_power/sting/transformation)
-
-// This needs to know what the victim will turn into as well as who they are.
-/decl/changeling_power/sting/transformation/choose_target(mob/living/carbon/user, datum/changeling/changeling)
-	var/datum/dna/chosen_dna = changeling.choose_dna(user)
-	if(isnull(chosen_dna) || isnull(get_usable_changeling(user)))
-		return null
-
-	var/mob/living/carbon/victim = choose_victim(user, changeling)
-	if(isnull(victim))
-		return null
-	return list("victim" = victim, "dna" = chosen_dna)
-
-/decl/changeling_power/sting/transformation/apply_power(mob/living/carbon/user, datum/changeling/changeling, list/chosen)
-	var/mob/living/carbon/victim = chosen["victim"]
-	var/datum/dna/chosen_dna = chosen["dna"]
-	if(!deliver_sting(user, victim))
-		return FALSE
+/decl/changeling_power/sting/transformation/affect_victim(mob/living/carbon/user, datum/changeling/changeling, mob/living/carbon/victim)
 	if((MUTATION_HUSK in victim.mutations) || (!ishuman(victim) && !isprimitive(victim)) || !victim.has_usable_dna())
 		to_chat(user, SPAN_WARNING("Our sting appears ineffective against its DNA."))
 		return FALSE
 
 	victim.visible_message(SPAN_WARNING("[victim] transforms!"))
-	victim.copy_dna(chosen_dna)
+	victim.copy_dna(changeling.sting_dna)
 	return TRUE

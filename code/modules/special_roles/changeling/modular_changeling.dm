@@ -1,14 +1,7 @@
 // READ: Don't use the apostrophe in a power's name, desc or helptext. Causes script errors.
 
 // Modularchangling, totally stolen from the new player panel.  YAYY
-/datum/changeling/proc/EvolutionMenu()//The new one
-	set category = "Changeling"
-	set desc = "Level up!"
-
-	if(!usr || !usr.mind || !usr.mind.changeling)
-		return
-	src = usr.mind.changeling
-
+/datum/changeling/proc/show_evolution_menu(mob/user)
 	var/dat = "<html><head><title>Changling Evolution Menu</title></head>"
 
 	//javascript, the part that does most of the work~
@@ -262,7 +255,7 @@
 	</body></html>
 	"}
 
-	SHOW_BROWSER(usr, dat, "window=powers;size=900x480")
+	SHOW_BROWSER(user, dat, "window=powers;size=900x480")
 
 /datum/changeling/can_handle_topic(mob/user)
 	. = ..()
@@ -278,10 +271,9 @@
 		if(!istype(M))
 			return
 		purchasePower(M, topic.get_str("P"))
-		call(/datum/changeling/proc/EvolutionMenu)()
+		show_evolution_menu(user)
 
-
-/datum/changeling/proc/purchasePower(datum/mind/M, Pname, remake_verbs = TRUE)
+/datum/changeling/proc/purchasePower(datum/mind/M, Pname)
 	if(isnull(M?.changeling))
 		return
 
@@ -303,7 +295,5 @@
 
 	geneticpoints -= power.genome_cost
 
-	purchasedpowers.Add(power)
-	power.on_gain(src)
-	if(remake_verbs)
-		power.give_verb(M.current)
+	gain_power(power)
+	power.give_button(M.current)

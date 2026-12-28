@@ -6,19 +6,13 @@
 
 	menu_order = 3
 	allow_during_lesser_form = TRUE
-	verb_path = /mob/proc/changeling_fakedeath
+	button_icon_state = "regenerative_stasis"
 
 	chemical_cost = 20
 	required_dna = 1
 	max_stat = DEAD
 
 	feedback_tag = "FD"
-
-/mob/proc/changeling_fakedeath()
-	set category = PANEL_CHANGELING
-	set name = "Regenerative Stasis (20)"
-
-	use_changeling_power(/decl/changeling_power/regenerative_stasis)
 
 /decl/changeling_power/regenerative_stasis/choose_target(mob/living/carbon/user, datum/changeling/changeling)
 	if(!user.stat && alert(user, "Are we sure we wish to fake our death?", , "Yes", "No") == "No") //Confirmation for living changelings if they want to fake their death
@@ -33,7 +27,6 @@
 	to_chat(user, SPAN_NOTICE("We will attempt to regenerate our form."))
 
 	user.add_trait(/decl/trait/fake_death, type) //play dead
-	user.remove_changeling_powers()
 	changeling.in_stasis = TRUE
 
 	user.emote("gasp")
@@ -56,8 +49,8 @@
 	// remove our fake death flag and let us move again
 	changeling.end_stasis(user)
 
-	// re-add out changeling powers
-	user.make_changeling()
+	// we can use our powers again
+	user.refresh_action_buttons()
 
 	// sending display messages
 	to_chat(user, SPAN_NOTICE("We have regenerated."))

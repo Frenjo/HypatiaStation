@@ -33,18 +33,11 @@
 	helptext = "Allows other changelings to absorb the DNA you channel from the airwaves. Will not help them towards their absorb objectives."
 
 	menu_order = 4
-	verb_path = /mob/proc/changeling_hiveupload
+	button_icon_state = "hive_channel"
 
 	chemical_cost = 10
 
 	feedback_tag = "HU"
-
-/mob/proc/changeling_hiveupload()
-	set category = PANEL_CHANGELING
-	set name = "Hive Channel (10)"
-	set desc = "Allows you to channel DNA in the airwaves to allow other changelings to absorb it."
-
-	use_changeling_power(/decl/changeling_power/hivemind/channel)
 
 /decl/changeling_power/hivemind/channel/choose_target(mob/living/carbon/user, datum/changeling/changeling)
 	return choose_new_dna(user, changeling.absorbed_dna, hivemind_bank, "Select a DNA to channel: ", "Channel DNA", "The airwaves already have all of our DNA.")
@@ -61,18 +54,11 @@
 	helptext = "Allows you to absorb a single DNA and use it. Does not count towards your absorb objective."
 
 	menu_order = 5
-	verb_path = /mob/proc/changeling_hivedownload
+	button_icon_state = "hive_absorb"
 
 	chemical_cost = 20
 
 	feedback_tag = "HD"
-
-/mob/proc/changeling_hivedownload()
-	set category = PANEL_CHANGELING
-	set name = "Hive Absorb (20)"
-	set desc = "Allows you to absorb DNA that is being channeled in the airwaves."
-
-	use_changeling_power(/decl/changeling_power/hivemind/absorb)
 
 /decl/changeling_power/hivemind/absorb/choose_target(mob/living/carbon/user, datum/changeling/changeling)
 	return choose_new_dna(user, hivemind_bank, changeling.absorbed_dna, "Select a DNA absorb from the air: ", "Absorb DNA", "There's no new DNA to absorb from the air.")

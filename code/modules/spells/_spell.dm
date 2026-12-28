@@ -249,16 +249,8 @@
 		if(include_user || possible_target != user)
 			. += possible_target
 
-// Clicking on the same turf as somebody counts too, as they could be hard to click on.
 /datum/action/spell/targeted/get_aimed_target(atom/clicked)
-	var/list/mob/living/possible_targets = get_possible_targets(owner)
-	if(clicked in possible_targets)
-		return clicked
-	var/turf/clicked_turf = GET_TURF(clicked)
-	for_no_type_check(var/mob/living/possible_target, possible_targets)
-		if(possible_target.loc == clicked_turf)
-			return possible_target
-	return null
+	return get_clicked_mob(clicked, get_possible_targets(owner))
 
 /*
  * Area Spells
@@ -291,5 +283,4 @@
 		. += spell
 
 /mob/living/proc/remove_spells()
-	for_no_type_check(var/datum/action/spell/spell, get_spells())
-		qdel(spell)
+	remove_actions_by_type(/datum/action/spell)

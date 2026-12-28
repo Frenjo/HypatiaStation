@@ -4,7 +4,6 @@
 #define PANEL_PROCESSES "Processes"
 #define PANEL_LOBBY "Lobby"
 #define PANEL_ADMIN "Admin"
-#define PANEL_CHANGELING "Changeling"
 #define PANEL_DEBUG "Debug"
 #define PANEL_FUN "Fun"
 #define PANEL_GHOST "Ghost"

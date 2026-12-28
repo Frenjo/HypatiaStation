@@ -77,8 +77,8 @@
 				stat("Tank Pressure", internal.air_contents.return_pressure())
 				stat("Distribution Pressure", internal.distribute_pressure)
 
-		var/obj/item/organ/internal/xenos/plasmavessel/P = internal_organs_by_name["plasma vessel"]
-		if(P)
+		var/obj/item/organ/internal/xenos/plasmavessel/P = get_plasma_vessel()
+		if(isnotnull(P))
 			stat(null, "Plasma Stored: [P.stored_plasma]/[P.max_plasma]")
 
 		if(mind)
@@ -250,9 +250,6 @@
 /mob/living/carbon/human/get_vent_item_problem()
 	if(!is_lesser_form())
 		return ..()
-	. = can_use_vents() // Somebody could have picked us up while we were choosing a vent.
-	if(.)
-		return
 	if(isnotnull(handcuffed) || isnotnull(legcuffed))
 		return "You can't crawl through vents while you're cuffed!"
 	if(isnotnull(l_hand) || isnotnull(r_hand))

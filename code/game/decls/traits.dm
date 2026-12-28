@@ -65,3 +65,13 @@
 
 // The mob is too small to open doors by walking into them, or to reach a door's wires.
 /decl/trait/small
+
+// Lets a mob crawl through vents by alt-clicking on one.
+/decl/trait/ventcrawler
+
+/decl/trait/ventcrawler/on_gain(mob/target)
+	explain(target)
+
+// This is also called whenever somebody logs into a mob with this trait.
+/decl/trait/ventcrawler/proc/explain(mob/target)
+	to_chat(target, SPAN_INFO("You can crawl through vents! Alt-click one next to you to travel through the pipes."))

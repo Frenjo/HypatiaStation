@@ -12,6 +12,10 @@
 		var/decl/special_role/role = GET_DECL_INSTANCE(role_path)
 		role.update_team_icons()
 
+	if(has_trait(/decl/trait/ventcrawler))
+		var/decl/trait/ventcrawler/ventcrawler = GET_DECL_INSTANCE(/decl/trait/ventcrawler)
+		ventcrawler.explain(src)
+
 // Moves a ghost into us, along with their mind. Whoever was here before doesn't leave theirs behind.
 /mob/living/proc/take_over_from(mob/dead/ghost/ghost)
 	var/ghost_ckey = ghost.ckey // Moving their mind usually moves them too.

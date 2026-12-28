@@ -31,7 +31,7 @@
 
 	speak_emote = list("chimpers")
 	unarmed_attacks = list(/decl/unarmed_attack/bite/monkey)
-	traits = list() // They can't read or use most tools.
+	traits = list(/decl/trait/ventcrawler) // They can't read or use most tools.
 
 	gibbed_anim = "gibbed-m"
 	dusted_anim = "dust-m"
@@ -60,7 +60,6 @@
 	pass_flags = PASS_FLAG_TABLE
 
 	holder_type = /obj/item/holder/monkey
-	inherent_verbs = list(/mob/living/proc/ventcrawl)
 
 	wander_chance = 33
 	idle_emotes = list(/decl/emote/scratch, /decl/emote/jump, /decl/emote/roll, /decl/emote/tail)

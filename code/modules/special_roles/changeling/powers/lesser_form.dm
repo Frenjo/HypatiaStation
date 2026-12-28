@@ -5,18 +5,12 @@
 
 	menu_order = 6
 	genome_cost = 1
-	verb_path = /mob/proc/changeling_lesser_form
+	button_icon_state = "lesser_form"
 
 	chemical_cost = 1
 	max_genetic_damage = 0
 
 	feedback_tag = "LF"
-
-/mob/proc/changeling_lesser_form()
-	set category = PANEL_CHANGELING
-	set name = "Lesser Form (1)"
-
-	use_changeling_power(/decl/changeling_power/lesser_form)
 
 /decl/changeling_power/lesser_form/choose_target(mob/living/carbon/user, datum/changeling/changeling)
 	if(user.has_brain_worms())
@@ -29,7 +23,6 @@
 		return FALSE
 
 	var/mob/living/carbon/human/old_body = user
-	old_body.remove_changeling_powers() // Becoming a monkey gives back the ones that we can still use.
 	old_body.visible_message(SPAN_WARNING("[old_body] transforms!"))
 	changeling.geneticdamage = 30
 	to_chat(old_body, SPAN_WARNING("Our genes cry out!"))
@@ -51,19 +44,13 @@
 	menu_order = null
 	genome_cost = 0
 	allow_during_lesser_form = TRUE
-	verb_path = /mob/proc/changeling_lesser_transform
+	button_icon_state = "human_form"
 
 	required_dna = 1
 
 	feedback_tag = "LFT"
 
-/mob/proc/changeling_lesser_transform()
-	set category = PANEL_CHANGELING
-	set name = "Transform (1)"
-
-	use_changeling_power(/decl/changeling_power/lesser_form/revert)
-
-/decl/changeling_power/lesser_form/revert/give_verb(mob/user)
+/decl/changeling_power/lesser_form/revert/give_button(mob/living/user, update_buttons = TRUE)
 	if(user.is_lesser_form()) // It's only any use as a monkey.
 		..()
 
@@ -75,7 +62,6 @@
 		return FALSE
 
 	var/mob/living/carbon/old_body = user
-	old_body.remove_changeling_powers() // Turning back gives them back.
 	old_body.visible_message(SPAN_WARNING("[old_body] transforms!"))
 	old_body.dna = chosen_dna.Clone()
 	old_body.on_dna_copied()

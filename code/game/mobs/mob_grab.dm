@@ -47,19 +47,21 @@
 	destroying = TRUE // Stops us calling qdel(src) on dropped()
 	return ..()
 
-// Makes somebody grab us, and returns TRUE if they managed to.
-/mob/living/proc/get_grabbed_by(mob/living/user)
+// Makes somebody grab us, and returns the grab if they managed to. They only use their active hand unless any_hand is TRUE.
+/mob/living/proc/get_grabbed_by(mob/living/user, any_hand = FALSE)
+	RETURN_TYPE(/obj/item/grab)
+
 	var/obj/item/grab/grab = new /obj/item/grab(user, src)
 	if(GC_DESTROYED(grab)) // They can't reach us, or we can't be moved.
-		return FALSE
-	if(!user.put_in_active_hand(grab)) // They might be missing that hand.
+		return null
+	if(!user.put_in_active_hand(grab) && !(any_hand && user.put_in_inactive_hand(grab))) // They might be missing that hand.
 		qdel(grab)
-		return FALSE
+		return null
 
 	grabbed_by += grab
 	grab.synch()
 	LAssailant = user
-	return TRUE
+	return grab
 
 // Handles using grabs on things.
 /obj/item/grab/handle_attack(atom/thing, mob/source)

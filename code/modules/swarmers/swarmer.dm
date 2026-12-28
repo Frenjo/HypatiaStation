@@ -47,9 +47,13 @@
 	// The materials that we can use.
 	var/static/list/accepted_materials = list(/decl/material/iron, /decl/material/steel, /decl/material/plastic, /decl/material/glass)
 
-/mob/living/simple/hostile/swarmer/New()
-	. = ..()
-	verbs.Add(/mob/living/proc/ventcrawl, /mob/living/proc/hide)
+/mob/living/simple/hostile/swarmer/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/ventcrawler)
+	return innate_traits
+
+/mob/living/simple/hostile/swarmer/get_innate_actions()
+	var/static/list/innate_actions = list(/datum/action/ability/innate/hide)
+	return innate_actions
 
 /mob/living/simple/hostile/swarmer/add_ranged_attacker()
 	add_component(/datum/component/ranged_attacker, /obj/projectile/energy/beam/disabler, 'sound/weapons/gun/taser2.ogg', 1, 4 SECONDS)

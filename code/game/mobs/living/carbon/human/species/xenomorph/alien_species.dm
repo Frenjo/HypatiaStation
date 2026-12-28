@@ -105,13 +105,13 @@
 		/obj/item/organ/internal/xenos/resinspinner
 	)
 
-	inherent_verbs = list(
-		/mob/living/carbon/human/proc/regurgitate,
-		/mob/living/carbon/human/proc/plant,
-		/mob/living/carbon/human/proc/transfer_plasma,
-		/mob/living/carbon/human/proc/evolve,
-		/mob/living/carbon/human/proc/resin,
-		/mob/living/carbon/human/proc/corrosive_acid
+	inherent_actions = list(
+		/datum/action/ability/innate/regurgitate,
+		/datum/action/ability/innate/xenomorph/plant_weeds,
+		/datum/action/ability/innate/xenomorph/transfer_plasma,
+		/datum/action/ability/innate/xenomorph/evolve,
+		/datum/action/ability/innate/xenomorph/resin,
+		/datum/action/ability/innate/xenomorph/corrosive_acid
 	)
 
 /decl/species/xenos/hunter
@@ -133,12 +133,12 @@
 		/obj/item/organ/internal/xenos/hivenode
 	)
 
-	inherent_verbs = list(
-		/mob/living/carbon/human/proc/tackle,
-		/mob/living/carbon/human/proc/gut,
-		/mob/living/carbon/human/proc/leap,
-		/mob/living/carbon/human/proc/psychic_whisper,
-		/mob/living/carbon/human/proc/regurgitate
+	inherent_actions = list(
+		/datum/action/ability/innate/physical/targeted/tackle,
+		/datum/action/ability/innate/physical/gut,
+		/datum/action/ability/innate/physical/targeted/leap/xenomorph,
+		/datum/action/ability/innate/psychic_whisper,
+		/datum/action/ability/innate/regurgitate
 	)
 
 /decl/species/xenos/sentinel
@@ -161,12 +161,12 @@
 		/obj/item/organ/internal/xenos/hivenode
 	)
 
-	inherent_verbs = list(
-		/mob/living/carbon/human/proc/tackle,
-		/mob/living/carbon/human/proc/regurgitate,
-		/mob/living/carbon/human/proc/transfer_plasma,
-		/mob/living/carbon/human/proc/corrosive_acid,
-		/mob/living/carbon/human/proc/neurotoxin
+	inherent_actions = list(
+		/datum/action/ability/innate/physical/targeted/tackle,
+		/datum/action/ability/innate/regurgitate,
+		/datum/action/ability/innate/xenomorph/transfer_plasma,
+		/datum/action/ability/innate/xenomorph/corrosive_acid,
+		/datum/action/ability/innate/xenomorph/neurotoxin
 	)
 
 /decl/species/xenos/queen
@@ -191,15 +191,15 @@
 		/obj/item/organ/internal/xenos/resinspinner
 	)
 
-	inherent_verbs = list(
-		/mob/living/carbon/human/proc/psychic_whisper,
-		/mob/living/carbon/human/proc/regurgitate,
-		/mob/living/carbon/human/proc/lay_egg,
-		/mob/living/carbon/human/proc/plant,
-		/mob/living/carbon/human/proc/transfer_plasma,
-		/mob/living/carbon/human/proc/corrosive_acid,
-		/mob/living/carbon/human/proc/neurotoxin,
-		/mob/living/carbon/human/proc/resin
+	inherent_actions = list(
+		/datum/action/ability/innate/psychic_whisper,
+		/datum/action/ability/innate/regurgitate,
+		/datum/action/ability/innate/xenomorph/lay_egg,
+		/datum/action/ability/innate/xenomorph/plant_weeds,
+		/datum/action/ability/innate/xenomorph/transfer_plasma,
+		/datum/action/ability/innate/xenomorph/corrosive_acid,
+		/datum/action/ability/innate/xenomorph/neurotoxin,
+		/datum/action/ability/innate/xenomorph/resin
 	)
 
 	//maxHealth = 250

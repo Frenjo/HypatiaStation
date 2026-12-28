@@ -58,9 +58,12 @@
 	var/adulttype = /mob/living/simple/slime/adult
 	var/coretype = /obj/item/slime_extract/grey
 
+/mob/living/simple/slime/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/ventcrawler)
+	return innate_traits
+
 /mob/living/simple/slime/New()
 	create_reagents(100)
-	verbs.Add(/mob/living/proc/ventcrawl)
 	if(name == "baby slime")
 		name = "[colour] baby slime ([rand(1, 1000)])"
 	else

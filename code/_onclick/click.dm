@@ -264,11 +264,11 @@
 
 	if(abs(dx) < abs(dy))
 		if(dy > 0)
-			usr.set_dir(NORTH)
+			set_dir(NORTH)
 		else
-			usr.set_dir(SOUTH)
+			set_dir(SOUTH)
 	else
 		if(dx > 0)
-			usr.set_dir(EAST)
+			set_dir(EAST)
 		else
-			usr.set_dir(WEST)
+			set_dir(WEST)

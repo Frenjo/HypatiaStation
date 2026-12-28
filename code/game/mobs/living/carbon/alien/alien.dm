@@ -19,10 +19,16 @@
 	var/max_grown = 10
 	var/language // Typepath of the language it knows from birth, if any.
 
+/mob/living/carbon/alien/get_innate_traits()
+	var/static/list/innate_traits = list(/decl/trait/ventcrawler)
+	return innate_traits
+
+/mob/living/carbon/alien/get_innate_actions()
+	var/static/list/innate_actions = list(/datum/action/ability/innate/evolve, /datum/action/ability/innate/hide/xenomorph)
+	return innate_actions
+
 /mob/living/carbon/alien/New()
 	. = ..()
-	verbs += /mob/living/proc/ventcrawl
-	verbs += /mob/living/proc/hide
 
 	create_reagents(100)
 

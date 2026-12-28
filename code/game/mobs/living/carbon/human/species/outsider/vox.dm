@@ -39,8 +39,8 @@
 	speech_sounds = list('sound/voice/shriek1.ogg')
 	speech_sound_chance = 20
 
-	inherent_verbs = list(
-		/mob/living/carbon/human/proc/leap
+	inherent_actions = list(
+		/datum/action/ability/innate/physical/targeted/leap
 	)
 
 /decl/species/vox/armalis

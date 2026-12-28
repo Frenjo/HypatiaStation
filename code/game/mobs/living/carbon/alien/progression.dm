@@ -1,28 +1,28 @@
-/mob/living/carbon/alien/verb/evolve()
-	set name = "Evolve"
-	set desc = "Evolve into your adult form."
-	set category = "Abilities"
+// Growing into an adult.
+/datum/action/ability/innate/evolve
+	name = "Evolve"
+	button_icon_state = "evolve_larva"
 
-	if(stat != CONSCIOUS)
+/datum/action/ability/innate/evolve/get_problem()
+	. = ..()
+	if(isnotnull(.))
 		return
+	var/mob/living/carbon/alien/larva = owner
+	if(isnotnull(larva.handcuffed) || isnotnull(larva.legcuffed))
+		return "You cannot evolve when you are cuffed."
+	if(larva.amount_grown < larva.max_grown)
+		return "You are not fully grown."
+	return null
 
-	if(!adult_form)
-		verbs -= /mob/living/carbon/alien/verb/evolve
-		return
+// confirm_evolution() handles choices and other specific requirements.
+/datum/action/ability/innate/evolve/choose_target(mob/living/carbon/alien/user, atom/aimed_at)
+	return user.confirm_evolution()
 
-	if(handcuffed || legcuffed)
-		to_chat(src, SPAN_WARNING("You cannot evolve when you are cuffed."))
-		return
+/datum/action/ability/innate/evolve/perform(mob/living/carbon/alien/user, chosen)
+	user.evolve(chosen)
 
-	if(amount_grown < max_grown)
-		to_chat(src, SPAN_WARNING("You are not fully grown."))
-		return
-
-	// confirm_evolution() handles choices and other specific requirements.
-	var/new_species = confirm_evolution()
-	if(!new_species || !adult_form)
-		return
-
+// Replaces us with an adult of the provided species.
+/mob/living/carbon/alien/proc/evolve(new_species)
 	var/mob/living/carbon/human/adult = new adult_form(GET_TURF(src), new_species)
 	show_evolution_blurb()
 

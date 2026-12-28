@@ -69,6 +69,7 @@ var/list/possible_changeling_IDs = list(
 	var/chem_recharge_rate = 0.5
 	var/chem_storage = 50
 	var/sting_range = 1
+	var/datum/dna/sting_dna = null // Whose DNA we're going to give to whoever we use a transformation sting on.
 	var/changelingID = "Changeling"
 	var/geneticdamage = 0
 	var/isabsorbing = 0
@@ -106,6 +107,14 @@ var/list/possible_changeling_IDs = list(
 /datum/changeling/proc/end_stasis(mob/living/body)
 	in_stasis = FALSE
 	body.remove_trait(/decl/trait/fake_death, /decl/changeling_power/regenerative_stasis)
+
+// Gives us the provided power. Returns FALSE if we already have it.
+/datum/changeling/proc/gain_power(decl/changeling_power/power)
+	if(power in purchasedpowers)
+		return FALSE
+	purchasedpowers.Add(power)
+	power.on_gain(src)
+	return TRUE
 
 // Adds the provided DNA to our collection. Returns FALSE if we already have it.
 /datum/changeling/proc/add_dna(datum/dna/new_dna)

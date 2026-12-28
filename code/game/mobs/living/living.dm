@@ -1,6 +1,7 @@
 /mob/living/New()
 	. = ..()
 	move_intent = GET_DECL_INSTANCE(/decl/move_intent/run) // Sets the initial move_intent.
+	add_innate_actions(get_innate_actions())
 
 /mob/living/Destroy()
 	for_no_type_check(var/datum/disease/D, viruses)
@@ -613,32 +614,17 @@ default behaviour is:
 	resting = !resting
 	to_chat(src, SPAN_INFO("You are now [resting ? "resting" : "getting up"]."))
 
-/mob/living/proc/handle_ventcrawl(obj/machinery/atmospherics/unary/vent_pump/vent_found = null, ignore_items = 0) // -- TLE -- Merged by Carn
-	if(stat)
-		to_chat(src, "You must be conscious to do this!")
-		return
-	if(lying)
-		to_chat(src, "You can't vent crawl while you're stunned!")
-		return
-
-	var/special_fail_msg = can_use_vents()
-	if(special_fail_msg)
-		to_chat(src, SPAN_WARNING("[special_fail_msg]"))
+// Asks where we want to go from the provided vent, then takes us there.
+/mob/living/proc/handle_ventcrawl(obj/machinery/atmospherics/unary/vent_pump/vent_found)
+	var/problem = can_use_vents()
+	if(isnotnull(problem))
+		to_chat(src, SPAN_WARNING(problem))
 		return
 
-	if(vent_found) // one was passed in, probably from vent/AltClick()
-		if(vent_found.welded)
-			to_chat(src, "That vent is welded shut.")
-			return
-		if(!vent_found.Adjacent(src))
-			return // don't even acknowledge that
-	else
-		for(var/obj/machinery/atmospherics/unary/vent_pump/v in range(1, src))
-			if(!v.welded)
-				if(v.Adjacent(src))
-					vent_found = v
-	if(!vent_found)
-		to_chat(src, "You'll need a non-welded vent to crawl into!")
+	if(!vent_found.Adjacent(src))
+		return // don't even acknowledge that
+	if(vent_found.welded)
+		to_chat(src, "That vent is welded shut.")
 		return
 
 	if(!vent_found.network || !length(vent_found.network.normal_members))
@@ -674,17 +660,10 @@ default behaviour is:
 		to_chat(src, "Never mind, you left.")
 		return
 
-	if(!ignore_items)
-		special_fail_msg = get_vent_item_problem()
-		if(special_fail_msg)
-			to_chat(src, SPAN_WARNING("[special_fail_msg]"))
-			return
-
-	if(isslime(src))
-		var/mob/living/simple/slime/S = src
-		if(S.Victim)
-			to_chat(src, SPAN_WARNING("You'll have to let [S.Victim] go or finish eating \him first."))
-			return
+	problem = can_use_vents() || get_vent_item_problem() // Something could have happened to us while we were choosing.
+	if(isnotnull(problem))
+		to_chat(src, SPAN_WARNING(problem))
+		return
 
 	var/obj/machinery/atmospherics/unary/vent_pump/target_vent = vents[selection]
 	if(!target_vent)
@@ -715,7 +694,11 @@ default behaviour is:
 
 // Returns the reason why we can't crawl through vents, or null if we can.
 /mob/living/proc/can_use_vents()
-	if(!(/mob/living/proc/ventcrawl in verbs))
+	if(stat)
+		return "You must be conscious to do this!"
+	if(lying)
+		return "You can't vent crawl while you're stunned!"
+	if(!has_trait(/decl/trait/ventcrawler))
 		return "You can't fit into that vent."
 	if(istype(loc, /obj/item/holder))
 		return "You can't reach a vent while you're being carried!"

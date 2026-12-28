@@ -19,7 +19,7 @@
 	var/button_symbol = null // If set, this state from screen1_action.dmi is drawn over the picture.
 	var/unavailable_colour = "#80000080" // The colour of the whole button while the action can't be used.
 
-	var/atom/movable/screen/movable/action_button/action/button = null
+	var/atom/movable/screen/movable/action_button/action/button = null // This is created the first time that it's shown to a player.
 
 	var/aim_cursor_icon = null // The owner's mouse cursor while they're aiming this, see get_aim_cursor().
 	var/aim_cursor_state = null
@@ -54,8 +54,6 @@
 		return
 	remove()
 	owner = new_owner
-	if(isnull(button)) // Some actions are never given to anybody, so those don't need one.
-		button = new /atom/movable/screen/movable/action_button/action(null, src)
 	LAZYADD(owner.actions, src)
 	if(update_buttons)
 		owner.update_action_buttons()
@@ -77,7 +75,7 @@
 	owner = null
 	LAZYREMOVE(old_owner.actions, src)
 	old_owner.client?.screen.Remove(button)
-	button.moved = FALSE
+	button?.moved = FALSE
 	if(update_buttons)
 		old_owner.update_action_buttons()
 
@@ -98,6 +96,8 @@
 	if(!check_available())
 		return FALSE
 	if(needs_aiming())
+		if(!prepare_to_aim() || !check_available()) // This can take a while, so something could have happened to them.
+			return FALSE
 		start_aiming()
 		to_chat(owner, SPAN_INFO("Click on a target to use [name], or press the button again to cancel."))
 		return FALSE
@@ -108,7 +108,13 @@
 	. = is_available()
 	if(. || isnull(owner))
 		return
-	var/problem = is_on_cooldown() ? "[name] is still recharging." : get_problem()
+	var/problem = null
+	if(is_on_cooldown())
+		problem = "[name] is still recharging."
+	else if(owner.monkeyizing)
+		problem = "You can't do that while you're transforming."
+	else
+		problem = get_problem()
 	if(isnotnull(problem))
 		to_chat(owner, SPAN_WARNING(problem))
 
@@ -118,7 +124,7 @@
  * Returns TRUE if the owner can currently use this action, the button changes colour if they can't.
  */
 /datum/action/proc/is_available()
-	if(isnull(owner) || is_on_cooldown())
+	if(isnull(owner) || owner.monkeyizing || is_on_cooldown())
 		return FALSE
 	if(HAS_ACTION_CHECK_FLAGS(src, ACTION_CHECK_CONSCIOUS) && owner.stat)
 		return FALSE
@@ -145,7 +151,7 @@
  * Overrides should change the icon vars before calling the parent.
  */
 /datum/action/proc/update_button(available = is_available())
-	if(isnull(button)) // We've never been given to anybody.
+	if(isnull(button)) // Nobody has seen it yet.
 		return
 	button.name = get_button_name()
 	button.icon = background_icon
@@ -162,6 +168,10 @@
  */
 /datum/action/proc/needs_aiming()
 	return FALSE
+
+// Called before the owner starts aiming, for anything which they have to choose first. Returns FALSE if they decide not to.
+/datum/action/proc/prepare_to_aim()
+	return TRUE
 
 /datum/action/proc/is_aiming()
 	return isnotnull(owner) && owner.aimed_action == src
@@ -198,12 +208,41 @@
 	if(isnull(chosen))
 		to_chat(owner, SPAN_WARNING("You can't use [name] on that."))
 		return
+	if(!check_aim(chosen))
+		return
 	stop_aiming()
 	use_on(chosen)
 
 // Returns what this should be used on when the owner clicks the provided thing, or null if it can't be.
 /datum/action/proc/get_aimed_target(atom/clicked)
 	return clicked
+
+// Returns the reason why this can't be used on the provided target at the moment, or null if it can. The owner can still pick another one.
+/datum/action/proc/get_aim_problem(atom/chosen)
+	return null
+
+// Returns TRUE if this can be used on the provided thing, or tells the owner what the problem is if it can't.
+/datum/action/proc/check_aim(atom/chosen)
+	if(GC_DESTROYED(chosen))
+		return FALSE
+	var/problem = get_aim_problem(chosen)
+	if(isnull(problem))
+		return TRUE
+	to_chat(owner, SPAN_WARNING(problem))
+	return FALSE
+
+// Returns whichever of the provided mobs was clicked, or null if none of them were.
+// Clicking on the same turf as somebody counts too, as they could be hard to click on.
+/datum/action/proc/get_clicked_mob(atom/clicked, list/mob/living/possible_targets)
+	RETURN_TYPE(/mob/living)
+
+	if(clicked in possible_targets)
+		return clicked
+	var/turf/clicked_turf = GET_TURF(clicked)
+	for_no_type_check(var/mob/living/possible_target, possible_targets)
+		if(possible_target.loc == clicked_turf)
+			return possible_target
+	return null
 
 /datum/action/proc/use_on(atom/chosen)
 	return
@@ -238,3 +277,12 @@
 			return
 	counting_down = FALSE
 	update_button()
+
+// Deletes all of our actions of the provided type.
+/mob/living/proc/remove_actions_by_type(action_type)
+	for_no_type_check(var/datum/action/action, actions?.Copy())
+		if(!istype(action, action_type))
+			continue
+		action.remove(FALSE)
+		qdel(action)
+	update_action_buttons()
