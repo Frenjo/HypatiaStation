@@ -68,7 +68,7 @@
 
 		if(ishuman(O))
 			var/mob/living/carbon/human/H = O
-			if(!H.eyecheck() <= 0)
+			if(H.eyecheck() > 0)
 				continue
 
 		if(isalien(O))//So aliens don't get flashed (they have no external eyes)/N

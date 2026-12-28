@@ -311,6 +311,22 @@
 	var/area/A = GET_AREA(holder.my_atom)
 	notify_ghosts("Golem rune created in \the [A].")
 
+// Slime people, see organ_slime.dm.
+/datum/chemical_reaction/slime_regrowth
+	name = "Slime Regrowth"
+	required_reagents = alist(/datum/reagent/plasma = 40)
+	result_amount = 1
+	required_container = /obj/item/organ/internal/brain/slime
+
+/datum/chemical_reaction/slime_regrowth/on_reaction(datum/reagents/holder)
+	var/obj/item/organ/internal/brain/slime/core = holder.my_atom
+	var/turf/location = GET_TURF(core)
+	var/core_name = core.name
+	if(core.regrow_body())
+		location.visible_message(SPAN_NOTICE("\The [core_name] bubbles, and surrounds itself with a rapidly growing mass of slime!"))
+	else
+		location.visible_message(SPAN_WARNING("\The [core_name] shifts strangely, but falls still."))
+
 /////////////////////////////////////OLD SLIME CORE REACTIONS ///////////////////////////////
 /*
 /datum/chemical_reaction/slimepepper

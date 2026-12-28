@@ -316,6 +316,7 @@
 	mechanical_type = /obj/item/organ/internal/eyes/mechanical
 
 	var/darksight = 2 // How many tiles away these can see in the dark.
+	var/flash_protection = 0 // How well these cope with bright lights by themselves, see eyecheck().
 
 /obj/item/organ/internal/eyes/process() //Eye damage replaces the old eye_stat var.
 	. = ..()
@@ -333,6 +334,7 @@
 /obj/item/organ/internal/eyes/mechanize()
 	. = ..()
 	darksight = /obj/item/organ/internal/eyes/mechanical::darksight
+	flash_protection = /obj/item/organ/internal/eyes/mechanical::flash_protection
 
 /obj/item/organ/internal/eyes/soghun
 	desc = "They have narrow pupils, which open up a little in the dark."
@@ -343,6 +345,13 @@
 	desc = "They shine when they catch the light, and are made for seeing in the dark."
 	icon = 'icons/mob/human_races/organs/tajaran.dmi'
 	darksight = 8
+
+/obj/item/organ/internal/eyes/shadow
+	name = "burning red eyes"
+	desc = "Even without their shadowy owner, looking at these eyes gives you a sense of dread."
+	icon_state = "burning_eyes"
+	darksight = 8
+	flash_protection = -1
 
 
 /obj/item/organ/internal/appendix

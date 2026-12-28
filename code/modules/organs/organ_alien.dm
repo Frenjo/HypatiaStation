@@ -149,13 +149,6 @@
 	icon_state = /obj/item/mmi/digital/positronic::icon_state
 	digital_type = /obj/item/mmi/digital/positronic
 
-//SLIME PERSON ORGANS.
-/obj/item/organ/internal/brain/slime
-	name = "slime core"
-	desc = "A complex, organic knot of jelly and crystalline particles."
-	icon = 'icons/mob/simple/slimes.dmi'
-	icon_state = "green slime extract"
-
 /*
 //CORTICAL BORER ORGANS.
 /obj/item/organ/internal/borer

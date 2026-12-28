@@ -17,7 +17,6 @@
 	lesser_form = /decl/species/monkey
 
 	eyes = "blank_eyes"
-	darksight = 8
 
 	species_flags = SPECIES_FLAG_NO_BLOOD | SPECIES_FLAG_NO_SCAN | SPECIES_FLAG_NO_SLIP | SPECIES_FLAG_NO_POISON \
 		| SPECIES_FLAG_NOT_RANDOM | SPECIES_FLAG_NO_MUTATION_TOXIN | SPECIES_FLAG_DISTRUSTED
@@ -28,7 +27,9 @@
 	remains_type = /obj/effect/decal/cleanable/ash
 	death_message = "dissolves into ash..."
 
-	organ_types = list()
+	organ_types = list(
+		/obj/item/organ/internal/eyes/shadow
+	)
 
 	var/light_tolerance = 2 // How much light they can stand before it starts to burn them, out of 10.
 

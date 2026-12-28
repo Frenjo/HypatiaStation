@@ -102,16 +102,17 @@
 		mulebot.RunOver(src)
 
 ///eyecheck()
-///Returns a number between -1 to 2
+///Returns how well we're protected from bright lights. They affect us at 0 or below, and below that is worse than usual
 /mob/living/carbon/human/eyecheck()
 	var/number = 0
 
 	if(!species.needs_organ_function(/decl/organ_function/sight) || runs_on_battery()) //No eyes, can't hurt them. Bright lights don't bother optical sensors either.
 		return 2
 
-	var/obj/item/organ/internal/eyes = get_organ_by_function(/decl/organ_function/sight)
+	var/obj/item/organ/internal/eyes/eyes = get_organ_by_function(/decl/organ_function/sight)
 	if(isnull(eyes) || eyes.is_broken()) // Eyes are fucked, not a 'weak point'.
 		return 2
+	number += eyes.flash_protection
 
 	if(istype(head, /obj/item/clothing/head/welding))
 		var/obj/item/clothing/head/welding/welding = head

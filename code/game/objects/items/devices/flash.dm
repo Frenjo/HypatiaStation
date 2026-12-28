@@ -165,7 +165,7 @@
 					S.active = 0
 					S.icon_state = "shield0"
 		var/safety = M.eyecheck()
-		if(!safety)
+		if(safety <= 0)
 			if(!M.blinded)
 				M.flash_screen()
 	return

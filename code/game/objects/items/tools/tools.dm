@@ -370,8 +370,11 @@
 				E.damage += rand(2, 4)
 				if(E.damage > 10)
 					E.damage += rand(4, 10)
-			if(-1)
-				to_chat(H, SPAN_WARNING("Your thermals intensify the welder's glow. Your eyes itch and burn severely."))
+			if(-INFINITY to -1)
+				if(istype(H.glasses, /obj/item/clothing/glasses/thermal))
+					to_chat(H, SPAN_WARNING("Your thermals intensify the welder's glow. Your eyes itch and burn severely."))
+				else
+					to_chat(H, SPAN_WARNING("The welder's glow is far too bright for you. Your eyes itch and burn severely."))
 				H.adjust_blurriness(rand(12, 20))
 				E.damage += rand(12, 16)
 		if(safety < 2)

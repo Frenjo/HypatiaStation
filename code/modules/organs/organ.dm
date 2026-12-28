@@ -13,9 +13,11 @@
 	var/nymph_chance = 0 // The percentage chance of us turning into a diona nymph when we're taken out of somebody.
 
 /obj/item/organ/Destroy()
+	var/was_inside = isnotnull(owner)
 	remove()
 	STOP_PROCESSING(PCobj, src)
-	forceMove(null) // Otherwise our old owner would try to drop us.
+	if(was_inside)
+		forceMove(null) // Otherwise our old owner would try to drop us.
 	return ..()
 
 // Makes us work as a part of somebody who we're already inside of.
