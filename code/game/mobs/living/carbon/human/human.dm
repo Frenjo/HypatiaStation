@@ -44,6 +44,10 @@
 	//prev_gender = gender // Debug for plural genders
 	make_blood()
 
+/mob/living/carbon/human/Destroy()
+	QDEL_NULL(vessel)
+	return ..()
+
 /mob/living/carbon/human/Stat()
 	..()
 	statpanel(PANEL_STATUS)

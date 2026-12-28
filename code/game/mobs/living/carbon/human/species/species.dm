@@ -249,7 +249,8 @@
 		spawn(100)
 			//H.is_jittery = 0
 			//H.jitteriness = 0
-			H.update_hair()
+			if(!GC_DESTROYED(H)) // We could have been gibbed or dusted.
+				H.update_hair()
 
 // Called each time somebody processes, even if they're dead, before anything else about their environment is handled.
 /decl/species/proc/handle_environment_special(mob/living/carbon/human/H)

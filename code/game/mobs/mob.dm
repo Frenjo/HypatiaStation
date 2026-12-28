@@ -9,6 +9,8 @@
 /mob/Destroy()	//This makes sure that mobs with clients/keys are not just deleted from the game.
 	QDEL_NULL(hud_used)
 	ghostize()
+	if(mind?.current == src) // It'll be in another body if it was moved out of this one.
+		mind.current = null
 	for(var/effect_type in status_effects)
 		var/datum/status_effect/effect = status_effects[effect_type]
 		effect.owner = null // Stops it from updating us, as there's no point.

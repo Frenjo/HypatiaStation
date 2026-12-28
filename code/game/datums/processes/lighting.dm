@@ -46,7 +46,7 @@ PROCESS_DEF(lighting)
 			lighting_update_lights.Add(L)
 			continue // DON'T break, we're adding stuff back into the update queue.
 
-		if(L.check() || L.destroyed || L.force_update)
+		if(L.destroyed || L.check() || L.force_update)
 			L.remove_lum()
 			if(!L.destroyed)
 				L.apply_lum()

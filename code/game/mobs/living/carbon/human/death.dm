@@ -5,7 +5,9 @@
 		// Only make the limb drop if it's not too damaged
 		if(prob(100 - E.get_damage()))
 			// Override the current limb status and don't cause an explosion
-			E.droplimb(1,1)
+			E.droplimb(1, 1, FALSE)
+	if(key) // Nobody's going to see our body again, but our ghost will look like it.
+		update_body(0)
 
 	..(species ? species.gibbed_anim : "gibbed-h")
 

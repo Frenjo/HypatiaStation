@@ -17,9 +17,13 @@ PROCESS_DEF(garbage)
 	var/tick_dels	= 0			// number of del()'s we've done this tick
 	var/soft_dels	= 0
 	var/hard_dels	= 0			// number of hard dels in total
-	var/list/destroyed = list() // list of refID's of things that should be garbage collected
-								// refID's are associated with the time at which they time out and need to be manually del()
-								// we do this so we aren't constantly locating them and preventing them from being gc'd
+
+	// The things that should be garbage collected, oldest first. Each one has an entry at the same position in all three of these lists.
+	// We only keep their refIDs so that we aren't constantly locating them and preventing them from being gc'd.
+	// These are split into two numbers because remembering a new piece of text for every deletion is much slower.
+	var/list/queued_ref_starts = list()	// Everything before the last six digits of the refID.
+	var/list/queued_ref_ends = list()	// The last six digits, as numbers can't hold any more than that accurately.
+	var/list/queued_times = list()		// When they were deleted.
 
 	var/list/logging = list()	// list of all types that have failed to GC associated with the number of times that's happened.
 								// the types are stored as strings
@@ -38,22 +42,21 @@ PROCESS_DEF(garbage)
 	var/checkRemain = GC_COLLECTIONS_PER_RUN
 	var/remaining_force_dels = GC_FORCE_DEL_PER_RUN
 
-	while(length(destroyed) && --checkRemain >= 0)
+	while(length(queued_times) && --checkRemain >= 0)
 		if(remaining_force_dels <= 0)
 			#ifdef GC_DEBUG
-			testing("GC: Reached max force dels per tick [dels] vs [maxDels]")
+			testing("GC: Reached max force dels per run [GC_FORCE_DEL_PER_RUN]")
 			#endif
 			break // Server's already pretty pounded, everything else can wait 2 seconds
-		var/refID = destroyed[1]
-		var/GCd_at_time = destroyed[refID]
+		var/GCd_at_time = queued_times[1]
 		if(GCd_at_time > time_to_kill)
 			#ifdef GC_DEBUG
-			testing("GC: [refID] not old enough, breaking at [world.time] for [GCd_at_time - time_to_kill] deciseconds until [GCd_at_time + collection_timeout]")
+			testing("GC: not old enough, breaking at [world.time] for [GCd_at_time - time_to_kill] deciseconds until [GCd_at_time + GC_COLLECTION_TIMEOUT]")
 			#endif
 			break // Everything else is newer, skip them
-		var/atom/A = locate(refID)
+		var/atom/A = locate_oldest()
 		#ifdef GC_DEBUG
-		testing("GC: [refID] old enough to test: GCd_at_time: [GCd_at_time] time_to_kill: [time_to_kill] current: [world.time]")
+		testing("GC: \ref[A] old enough to test: GCd_at_time: [GCd_at_time] time_to_kill: [time_to_kill] current: [world.time]")
 		#endif
 		if(A?.gc_destroyed == GCd_at_time) // So if something else coincidently gets the same ref, it's not deleted by mistake
 			// Something's still referring to the qdel'd object. Kill it.
@@ -65,12 +68,12 @@ PROCESS_DEF(garbage)
 			remaining_force_dels--
 		else
 			#ifdef GC_DEBUG
-			testing("GC: [refID] properly GC'd at [world.time] with timeout [GCd_at_time]")
+			testing("GC: properly GC'd at [world.time] with timeout [GCd_at_time]")
 			#endif
 			soft_dels++
 		tick_dels++
 		total_dels++
-		destroyed.Cut(1, 2)
+		remove_oldest()
 		SCHECK
 
 //#undef GC_FORCE_DEL_PER_TICK
@@ -84,14 +87,26 @@ PROCESS_DEF(garbage)
 	testing("GC: AddTrash(\ref[A] - [A.type])")
 	#endif
 	A.gc_destroyed = world.time
-	var/ref_id = "\ref[A]"
-	if(isnotnull(destroyed[ref_id])) // Checked first because looking up a key is much faster than searching the whole queue for it.
-		destroyed.Remove(ref_id) // Removing any previous references that were GC'd so that the current object will be at the end of the list.
-	destroyed[ref_id] = world.time
+	// An older entry could have the same refID if whatever it was for has already been GC'd, but do_work() checks the times as well.
+	var/refID = "\ref[A]" // This looks like "[0x21014227]".
+	queued_ref_starts.Add(text2num(copytext(refID, 4, -7), 16))
+	queued_ref_ends.Add(text2num(copytext(refID, -7, -1), 16))
+	queued_times.Add(world.time)
+
+/*
+ * Returns whatever has the oldest refID in the queue, or null if there's nothing left with it.
+ */
+/datum/process/garbage/proc/locate_oldest()
+	return locate("\[0x[num2text(queued_ref_starts[1], 0, 16)][num2text(queued_ref_ends[1], 6, 16)]\]")
+
+/datum/process/garbage/proc/remove_oldest()
+	queued_ref_starts.Cut(1, 2)
+	queued_ref_ends.Cut(1, 2)
+	queued_times.Cut(1, 2)
 
 /datum/process/garbage/stat_entry()
 	return list(
-		"[garbage_collect ? "On" : "Off"], [length(destroyed)] queued",
+		"[garbage_collect ? "On" : "Off"], [length(queued_times)] queued",
 		"Dels: [total_dels], [soft_dels] soft, [hard_dels] hard, [tick_dels] last run"
 	)
 
@@ -191,8 +206,9 @@ PROCESS_DEF(garbage)
 	if(alert(usr, "Running this will create a lot of lag until it finishes. You can cancel it by running it again. Would you like to begin the search?", "Find References", "Yes", "No") == "No")
 		return
 
-	// Remove this object from the list of things to be auto-deleted.
-	global.garbage_collector?.destroyed.Remove("\ref[src]")
+	// Stop this object from being auto-deleted, as its time won't match the one in the queue.
+	if(isnotnull(gc_destroyed))
+		gc_destroyed = TRUE
 
 	usr.client.running_find_references = type
 	testing("Beginning search for references to a [type].")
@@ -220,13 +236,13 @@ PROCESS_DEF(garbage)
 /client/verb/purge_all_destroyed_objects()
 	set category = PANEL_DEBUG
 
-	if(global.garbage_collector)
-		while(length(global.garbage_collector.destroyed))
-			var/datum/o = locate(global.garbage_collector.destroyed[1])
-			if(istype(o) && o.gcDestroyed)
-				del(o)
-				global.garbage_collector.dels++
-			global.garbage_collector.destroyed.Cut(1, 2)
+	while(length(global.PCgarbage?.queued_times))
+		var/datum/D = global.PCgarbage.locate_oldest()
+		if(D?.gc_destroyed == global.PCgarbage.queued_times[1])
+			del(D)
+			global.PCgarbage.total_dels++
+			global.PCgarbage.hard_dels++
+		global.PCgarbage.remove_oldest()
 #endif
 
 #ifdef GC_DEBUG

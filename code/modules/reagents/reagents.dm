@@ -16,6 +16,7 @@
 	reagent_list = null
 	if(my_atom?.reagents == src)
 		my_atom.reagents = null
+	my_atom = null
 	return ..()
 
 /datum/reagents/proc/remove_any(amount = 1)

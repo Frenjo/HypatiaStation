@@ -37,7 +37,6 @@
 	if(top_atom != source_atom)
 		LAZYADD(top_atom.light_sources, src)
 
-	source_turf = top_atom
 	light_power = source_atom.light_power
 	light_range = source_atom.light_range
 	light_color = source_atom.light_color
@@ -55,11 +54,14 @@
 /datum/light_source/proc/destroy()
 	destroyed = TRUE
 	force_update()
+	// We're still around until the next lighting update, so these need to be cleared to stop us from holding onto something that's been deleted.
 	if(isnotnull(source_atom))
 		source_atom.light_sources.Remove(src)
+		source_atom = null
 
 	if(isnotnull(top_atom))
 		top_atom.light_sources.Remove(src)
+		top_atom = null
 
 // Call it dirty, I don't care.
 // This is here so there's no performance loss on non-instant updates from the fact that the engine can also do instant updates.

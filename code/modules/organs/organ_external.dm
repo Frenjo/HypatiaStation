@@ -631,7 +631,8 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 //Handles dismemberment
 // We come off ourselves, leaving a stand-in behind to mark where we were. Robotic limbs leave a robot part and stay behind as the stand-in instead.
-/obj/item/organ/external/proc/droplimb(override = 0, no_explode = 0)
+// Our owner's body isn't redrawn if redraw_body is FALSE, for when several limbs are coming off at once.
+/obj/item/organ/external/proc/droplimb(override = 0, no_explode = 0, redraw_body = TRUE)
 	if(destspawn || isnull(owner))
 		return
 	if(override)
@@ -644,7 +645,7 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 	// If any limbs are attached to this, they come off as well.
 	for_no_type_check(var/obj/item/organ/external/child, children?.Copy())
-		child.droplimb(1)
+		child.droplimb(1, redraw_body = FALSE)
 
 	var/obj/item/dropped = null	//Dropped limb object
 	if(body_part == LOWER_TORSO)
@@ -674,6 +675,8 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 			H.drop_from_inventory(body_part == HAND_LEFT ? H.l_hand : H.r_hand)
 		if(FOOT_RIGHT, FOOT_LEFT)
 			H.drop_from_inventory(H.shoes)
+	if(redraw_body)
+		H.update_body(1)
 	if(isnull(dropped))
 		return
 
@@ -691,8 +694,6 @@ player's body, though, antitox and spaceacillin are easy enough to get I doubt i
 
 	//Throw organs around
 	step(dropped, pick(GLOBL.cardinal))
-
-	H.update_body(1)
 
 	// OK so maybe your limb just flew off, but if it was attached to a pair of cuffs then hooray! Freedom!
 	release_restraints(H)
