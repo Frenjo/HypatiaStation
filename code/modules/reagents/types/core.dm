@@ -46,7 +46,8 @@
 		return
 
 	//var/datum/disease/D = data["virus"]
-	var/mob/donor = data["donor"]
+	var/datum/weakref/donor_ref = data["donor"]
+	var/mob/donor = donor_ref?.resolve()
 	if(isnull(donor) || (ishuman(donor) && !donor.is_lesser_form()))
 		var/obj/effect/decal/cleanable/blood/blood_prop = locate() in T //find some blood here
 		if(isnull(blood_prop)) //first blood!
@@ -71,7 +72,7 @@
 			blood_prop.viruses.Add(newVirus)
 			newVirus.holder = blood_prop
 
-	else if(isalien(data["donor"]))
+	else if(isalien(donor))
 		var/obj/effect/decal/cleanable/blood/xeno/blood_prop = locate() in T
 		if(isnull(blood_prop))
 			blood_prop = new /obj/effect/decal/cleanable/blood(T)

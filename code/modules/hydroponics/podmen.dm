@@ -22,7 +22,7 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 
 	var/ckey = null
 	var/realName = null
-	var/mob/living/carbon/human/source //Donor of blood, if any.
+	var/datum/weakref/source // Donor of blood, if any.
 
 	var/obj/machinery/hydroponics/parent = null
 	var/found_player = 0
@@ -47,18 +47,19 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 
 	source = B.data["donor"]
 	to_chat(user, "The strange, sluglike seeds quiver gently and swell with blood.")
-	if(!source.client && source.mind)
+	var/mob/living/carbon/human/donor = source?.resolve()
+	if(!istype(donor))
+		return TRUE
+
+	if(!donor.client && donor.mind)
 		for(var/mob/dead/ghost/O in GLOBL.player_list)
-			if(O.mind == source.mind && CONFIG_GET(/decl/configuration_entry/revival_pod_plants))
+			if(O.mind == donor.mind && CONFIG_GET(/decl/configuration_entry/revival_pod_plants))
 				to_chat(O, "<b><font color = #330033><font size = 3>Your blood has been placed into a replica pod seed. Return to your body if you want to be returned to life as a pod person!</b> (Verbs -> Ghost -> Re-enter corpse)</font color>")
 				break
 
-	if(!istype(source))
-		return TRUE
-
-	if(source.ckey)
-		realName = source.real_name
-		ckey = source.ckey
+	if(donor.ckey)
+		realName = donor.real_name
+		ckey = donor.ckey
 
 	container.reagents.clear_reagents()
 	return TRUE
@@ -76,8 +77,9 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 	)
 
 	//If a sample is injected (and revival is allowed) the plant will be controlled by the original donor.
-	if(source && source.stat == DEAD && source.client && source.ckey && CONFIG_GET(/decl/configuration_entry/revival_pod_plants))
-		transfer_personality(source.client)
+	var/mob/living/carbon/human/donor = source?.resolve()
+	if(donor?.stat == DEAD && donor.client && CONFIG_GET(/decl/configuration_entry/revival_pod_plants))
+		transfer_personality(donor.client)
 	else // If no sample was injected or revival is not allowed, we grab an interested observer.
 		request_player()
 
@@ -137,8 +139,9 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 	podman.dna.real_name = podman.real_name
 
 	to_chat(podman, SPAN_RADIOACTIVE("You awaken slowly, feeling your sap stir into sluggish motion as the warm air caresses your bark."))
-	if(source && is_donor)
-		to_chat(podman, "<B>Memories of a life as [source] drift oddly through a mind unsuited for them, like a skin of oil over a fathomless lake.</B>")
+	var/mob/living/carbon/human/donor = source?.resolve()
+	if(isnotnull(donor) && is_donor)
+		to_chat(podman, "<B>Memories of a life as [donor] drift oddly through a mind unsuited for them, like a skin of oil over a fathomless lake.</B>")
 	podman.explain_dionaea()
 
 	parent.visible_message(SPAN_INFO("The pod disgorges a fully-formed plant creature!"))

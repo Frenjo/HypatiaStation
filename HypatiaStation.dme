@@ -290,6 +290,7 @@
 #include "code\game\datums\_recipe.dm"
 #include "code\game\datums\hooks.dm"
 #include "code\game\datums\religion.dm"
+#include "code\game\datums\weakref.dm"
 #include "code\game\datums\actions\_action.dm"
 #include "code\game\datums\actions\ability.dm"
 #include "code\game\datums\actions\item_action.dm"

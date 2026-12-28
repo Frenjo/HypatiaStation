@@ -29,7 +29,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 /mob/living/carbon/human/proc/fixblood()
 	for(var/datum/reagent/blood/B in vessel.reagent_list)
 		B.data = list(
-			"donor" = src, "viruses" = null, "blood_DNA" = dna.unique_enzymes, "blood_type" = dna.b_type,
+			"donor" = get_weakref(), "viruses" = null, "blood_DNA" = dna.unique_enzymes, "blood_type" = dna.b_type,
 			"resistances" = null, "trace_chem" = null, "virus2" = null, "antibodies" = null
 		)
 
@@ -43,14 +43,8 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 
 		//Blood regeneration if there is some space
 		if(blood_volume < 560 && blood_volume)
-			var/datum/reagent/blood/B = locate() in vessel.reagent_list //Grab some blood
+			var/datum/reagent/blood/B = get_blood(vessel)
 			if(isnotnull(B)) // Make sure there's some blood at all
-				if(B.data["donor"] != src) //If it's not theirs, then we look for theirs
-					for(var/datum/reagent/blood/D in vessel.reagent_list)
-						if(D.data["donor"] == src)
-							B = D
-							break
-
 				B.volume += 0.1 // regenerate blood VERY slowly
 				if(reagents.has_reagent(/datum/reagent/nutriment))	//Getting food speeds it up
 					B.volume += 0.4
@@ -181,7 +175,7 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 	B.volume += amount
 
 	//set reagent data
-	B.data["donor"] = src
+	B.data["donor"] = get_weakref()
 	if(!B.data["virus2"])
 		B.data["virus2"] = list()
 	B.data["virus2"] |= virus_copylist(src.virus2)
@@ -251,15 +245,9 @@ var/const/BLOOD_VOLUME_SURVIVE = 122
 		vessel.update_total()
 	..()
 
-//Gets human's own blood.
+// Gets the blood out of a container. There's only ever one, as any more that's added gets mixed into it.
 /mob/living/carbon/proc/get_blood(datum/reagents/container)
-	var/datum/reagent/blood/res = locate() in container.reagent_list //Grab some blood
-	if(isnotnull(res)) // Make sure there's some blood at all
-		if(res.data["donor"] != src) //If it's not theirs, then we look for theirs
-			for(var/datum/reagent/blood/D in container.reagent_list)
-				if(D.data["donor"] == src)
-					return D
-	return res
+	return locate(/datum/reagent/blood) in container.reagent_list
 
 /proc/blood_incompatible(donor, receiver)
 	if(!donor || !receiver)

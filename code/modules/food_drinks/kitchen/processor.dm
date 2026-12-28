@@ -99,7 +99,7 @@
 	B.holder = bucket_of_blood
 	B.volume = 70
 	//set reagent data
-	B.data["donor"] = O
+	B.data["donor"] = O.get_weakref()
 
 	for(var/datum/disease/D in O.viruses)
 		if(D.spread_type != SPECIAL)
