@@ -48,7 +48,7 @@ GLOBAL_GLOBL_LIST_INIT(uneatable, list(
 /obj/singularity/initialise()
 	. = ..()
 	START_PROCESSING(PCobj, src)
-	FOR_MACHINES_TYPED(beacon, /obj/machinery/singularity_beacon)
+	FOR_MACHINES_SUBTYPED(beacon, /obj/machinery/singularity_beacon)
 		if(beacon.active)
 			target = beacon
 			break

@@ -6,10 +6,9 @@
 	press_time = 7 SECONDS
 
 /obj/machinery/button/mass_driver/press(mob/user)
-	FOR_MACHINES_TYPED(pod_door, /obj/machinery/door/poddoor)
+	FOR_MACHINES_SUBTYPED(pod_door, /obj/machinery/door/poddoor)
 		if(pod_door.id == id)
-			spawn(0)
-				pod_door.open()
+			pod_door.open()
 
 	spawn(2 SECONDS)
 		FOR_MACHINES_TYPED(driver, /obj/machinery/mass_driver)
@@ -18,7 +17,6 @@
 
 /obj/machinery/button/mass_driver/release()
 	. = ..()
-	FOR_MACHINES_TYPED(pod_door, /obj/machinery/door/poddoor)
+	FOR_MACHINES_SUBTYPED(pod_door, /obj/machinery/door/poddoor)
 		if(pod_door.id == id)
-			spawn(0)
-				pod_door.close()
+			pod_door.close()

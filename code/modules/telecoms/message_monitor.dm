@@ -72,12 +72,11 @@
 	else
 		icon_state = normal_icon
 
-/obj/machinery/computer/message_monitor/initialise()
+/obj/machinery/computer/message_monitor/late_initialise()
 	. = ..()
-	//Is the server isn't linked to a server, and there's a server available, default it to the first one in the list.
-	if(isnull(linkedServer))
-		if(length(GLOBL.message_servers))
-			linkedServer = GLOBL.message_servers[1]
+	// If this isn't linked to a server and there's one available, default to the first one in the list.
+	if(isnull(linkedServer) && length(GLOBL.message_servers))
+		linkedServer = GLOBL.message_servers[1]
 
 /obj/machinery/computer/message_monitor/attack_hand(mob/living/user)
 	if(stat & (NOPOWER|BROKEN))

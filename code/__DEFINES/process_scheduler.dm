@@ -33,7 +33,8 @@
 #define GET_MACHINES_TYPED(TYPE) global.PCmachinery.get_machines_by_type(TYPE)
 // Returns an explicitly typed list of all machinery of TYPE (including subtypes).
 #define GET_MACHINES_SUBTYPED(TYPE) global.PCmachinery.get_machines_by_type_and_subtypes(TYPE)
-// Shortforms of some commonly used iterator functions for neatness.
+// Shortforms of some commonly used iterator functions for neatness, TYPED excludes subtypes and SUBTYPED includes them.
+// Machines are only registered in initialise(), so anything that looks for others as a map is set up should do it in late_initialise().
 #define FOR_MACHINES_TYPED(VAR, TYPE) for_no_type_check(var##TYPE/##VAR, GET_MACHINES_TYPED(TYPE))
 #define FOR_MACHINES_SUBTYPED(VAR, TYPE) for_no_type_check(var##TYPE/##VAR, GET_MACHINES_SUBTYPED(TYPE))
 

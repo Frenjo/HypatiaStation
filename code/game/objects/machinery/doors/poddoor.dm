@@ -44,6 +44,8 @@
 	operating = 0
 
 /obj/machinery/door/poddoor/open()
+	set waitfor = FALSE // Linked doors all move together, instead of each one waiting for the last.
+
 	if(operating == 1) //doors can still open when emag-disabled
 		return
 	if(!global.PCticker)
@@ -66,6 +68,8 @@
 	return TRUE
 
 /obj/machinery/door/poddoor/close()
+	set waitfor = FALSE // Linked doors all move together, instead of each one waiting for the last.
+
 	if(operating)
 		return
 	operating = 1

@@ -466,7 +466,7 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		if(!(A.type in areas_with_APC))
 			areas_with_APC.Add(A.type)
 
-	FOR_MACHINES_TYPED(alarm, /obj/machinery/air_alarm)
+	FOR_MACHINES_SUBTYPED(alarm, /obj/machinery/air_alarm)
 		var/area/A = GET_AREA(alarm)
 		if(!(A.type in areas_with_air_alarm))
 			areas_with_air_alarm.Add(A.type)

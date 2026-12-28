@@ -160,12 +160,16 @@
 
 	add_fingerprint(user)
 	if(can_activate(user))
-		if(density)
-			open()
-		else
-			close()
+		toggle()
 	else if(density)
 		deny()
+
+// Opens the door if it's closed, or closes it if it's open.
+/obj/machinery/door/proc/toggle()
+	if(density)
+		open()
+	else
+		close()
 
 // Returns TRUE if the mob has access to the door. Mobs which aren't next to it can only use doors that don't need an ID.
 /obj/machinery/door/proc/can_activate(mob/user)

@@ -287,6 +287,12 @@
 	var/id = null
 	health = 300.0 //Stronger doors for prison (regular window door health is 150)
 
+/obj/machinery/door/window/brigdoor/Destroy()
+	if(isnotnull(id))
+		FOR_MACHINES_SUBTYPED(timer, /obj/machinery/door_timer)
+			timer.targets.Remove(src)
+	return ..()
+
 
 /obj/machinery/door/window/northleft
 	dir = NORTH

@@ -11,11 +11,11 @@
 	var/id = 0
 	var/door_status = 0
 
-/obj/machinery/computer/turbine_control/initialise()
+/obj/machinery/computer/turbine_control/late_initialise()
 	. = ..()
 	find_compressor()
 	doors = list()
-	FOR_MACHINES_TYPED(pod_door, /obj/machinery/door/poddoor)
+	FOR_MACHINES_SUBTYPED(pod_door, /obj/machinery/door/poddoor)
 		if(pod_door.id == id)
 			doors.Add(pod_door)
 
@@ -62,12 +62,10 @@
 				src.compressor.starter = 0
 			if("doors_open")
 				for(var/obj/machinery/door/poddoor/D in src.doors)
-					spawn(0)
 					D.open()
 					door_status = 1
 			if("doors_close")
 				for(var/obj/machinery/door/poddoor/D in src.doors)
-					spawn(0)
 					D.close()
 					door_status = 0
 

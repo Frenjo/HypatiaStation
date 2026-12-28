@@ -19,6 +19,8 @@
 	operating = 0
 
 /obj/machinery/door/poddoor/shutters/open()
+	set waitfor = FALSE
+
 	if(operating == 1) //doors can still open when emag-disabled
 		return
 	if(!global.PCticker)
@@ -40,6 +42,8 @@
 	return TRUE
 
 /obj/machinery/door/poddoor/shutters/close()
+	set waitfor = FALSE
+
 	if(operating)
 		return
 	operating = 1

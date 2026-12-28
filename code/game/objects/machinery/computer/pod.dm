@@ -13,7 +13,7 @@
 
 	light_color = "#00b000"
 
-/obj/machinery/computer/pod/initialise()
+/obj/machinery/computer/pod/late_initialise()
 	. = ..()
 	FOR_MACHINES_TYPED(driver, /obj/machinery/mass_driver)
 		if(driver.id == id)
@@ -22,7 +22,10 @@
 /obj/machinery/computer/pod/get_board_settings()
 	return ..() + nameof(id)
 
+// Opens the outer doors, fires the mass drivers, then closes the doors again.
 /obj/machinery/computer/pod/proc/alarm()
+	set waitfor = FALSE // The timer runs this from process(), which would hold up every other machine.
+
 	if(stat & (NOPOWER|BROKEN))
 		return
 
@@ -30,25 +33,29 @@
 		visible_message(SPAN_WARNING("Cannot locate mass driver connector. Cancelling firing sequence!"))
 		return
 
-	FOR_MACHINES_TYPED(pod_door, /obj/machinery/door/poddoor)
+	FOR_MACHINES_SUBTYPED(pod_door, /obj/machinery/door/poddoor)
 		if(pod_door.id == id)
 			pod_door.open()
-			return
 
 	sleep(20)
+
+	fire_drivers()
+
+	sleep(50)
+
+	FOR_MACHINES_SUBTYPED(pod_door, /obj/machinery/door/poddoor)
+		if(pod_door.id == id)
+			pod_door.close()
+
+// Fires every linked mass driver at the power that this is set to, without opening any doors.
+/obj/machinery/computer/pod/proc/fire_drivers()
+	if(isnull(connected))
+		return
 
 	FOR_MACHINES_TYPED(driver, /obj/machinery/mass_driver)
 		if(driver.id == id)
 			driver.power = connected.power
 			driver.drive()
-
-	sleep(50)
-
-	FOR_MACHINES_TYPED(pod_door, /obj/machinery/door/poddoor)
-		if(pod_door.id == id)
-			pod_door.close()
-			return
-	return
 
 /*
 /obj/machinery/computer/pod/attackby(obj/item/I, mob/user)
@@ -169,6 +176,8 @@
 				connected.power = t
 		if(href_list["alarm"])
 			alarm()
+		if(href_list["drive"])
+			fire_drivers()
 		if(href_list["time"])
 			timing = text2num(href_list["time"])
 		if(href_list["tp"])
@@ -176,12 +185,9 @@
 			time += tp
 			time = min(max(round(time), 0), 120)
 		if(href_list["door"])
-			FOR_MACHINES_TYPED(pod_door, /obj/machinery/door/poddoor)
+			FOR_MACHINES_SUBTYPED(pod_door, /obj/machinery/door/poddoor)
 				if(pod_door.id == id)
-					if(pod_door.density)
-						pod_door.open()
-					else
-						pod_door.close()
+					pod_door.toggle()
 		updateUsrDialog()
 	return
 

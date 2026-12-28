@@ -205,7 +205,7 @@
 				break
 		if(href_list["access"])
 			screen = RDSCONTROL_SCREEN_ACCESS_MENU
-			FOR_MACHINES_TYPED(console, /obj/machinery/computer/rdconsole)
+			FOR_MACHINES_SUBTYPED(console, /obj/machinery/computer/rdconsole)
 				if(console.sync)
 					consoles += console
 		else if(href_list["data"])

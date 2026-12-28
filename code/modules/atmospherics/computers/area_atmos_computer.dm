@@ -12,9 +12,8 @@
 	//Simple variable to prevent me from doing attack_hand in both this and the child computer
 	var/zone = "This computer is working on a wireless range, the range is currently limited to 25 meters."
 
-/obj/machinery/computer/area_atmos/initialise()
+/obj/machinery/computer/area_atmos/late_initialise()
 	. = ..()
-	//So the scrubbers have time to spawn
 	scanscrubbers()
 
 /obj/machinery/computer/area_atmos/attack_ai(mob/user)
@@ -114,14 +113,11 @@
 
 /obj/machinery/computer/area_atmos/proc/scanscrubbers()
 	connectedscrubbers = list()
-
-	var/found = 0
-	for(var/obj/machinery/portable_atmospherics/scrubber/huge/scrubber in range(range, src.loc))
-		if(istype(scrubber))
-			found = 1
+	FOR_MACHINES_SUBTYPED(scrubber, /obj/machinery/portable_atmospherics/scrubber/huge)
+		if(validscrubber(scrubber))
 			connectedscrubbers += scrubber
 
-	if(!found)
+	if(!length(connectedscrubbers))
 		status = "ERROR: No scrubber found!"
 
 	src.updateUsrDialog()
@@ -134,37 +130,5 @@
 	if(!isobj(scrubber))
 		return FALSE
 
-	/*
-	wow this is stupid, someone help me
-	*/
-	var/area/A_src = GET_AREA(src)
-	if(isnull(A_src))
-		return FALSE
-
-	var/area/A_scrub = GET_AREA(scrubber)
-	if(isnull(A_scrub))
-		return FALSE
-
-	if(A_scrub != A_src)
-		return FALSE
-
-	return TRUE
-
-/obj/machinery/computer/area_atmos/area/scanscrubbers()
-	connectedscrubbers = list()
-
-	var/found = 0
-
-	var/area/A = GET_AREA(src)
-	if(isnull(A))
-		return
-	FOR_MACHINES_TYPED(scrubber, /obj/machinery/portable_atmospherics/scrubber/huge)
-		var/area/A2 = GET_AREA(scrubber)
-		if(istype(A2) && A2 == A)
-			connectedscrubbers += scrubber
-			found = 1
-
-	if(!found)
-		status = "ERROR: No scrubber found!"
-
-	src.updateUsrDialog()
+	var/area/our_area = GET_AREA(src)
+	return isnotnull(our_area) && GET_AREA(scrubber) == our_area

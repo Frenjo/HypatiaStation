@@ -452,12 +452,9 @@
 
 		if("Toggle Door")
 			if(cartridge && cartridge.access_remote_door)
-				FOR_MACHINES_TYPED(pod_door, /obj/machinery/door/poddoor)
+				FOR_MACHINES_SUBTYPED(pod_door, /obj/machinery/door/poddoor)
 					if(pod_door.id == cartridge.remote_door_id)
-						if(pod_door.density)
-							pod_door.open()
-						else
-							pod_door.close()
+						pod_door.toggle()
 
 		if("Detonate")//Detonate PDA... maybe
 			// check if telecoms I/O route FREQUENCY_COMMON (1459) is stable

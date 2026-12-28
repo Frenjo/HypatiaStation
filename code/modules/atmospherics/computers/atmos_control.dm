@@ -36,7 +36,7 @@
 	if(current)
 		dat += specific()
 	else
-		FOR_MACHINES_TYPED(alarm, /obj/machinery/air_alarm)
+		FOR_MACHINES_SUBTYPED(alarm, /obj/machinery/air_alarm)
 			dat += "<a href='byond://?src=\ref[src]&alarm=\ref[alarm]'>"
 			switch(max(alarm.danger_level, alarm.alarm_area.atmos_alarm))
 				if (0)

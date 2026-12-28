@@ -86,14 +86,8 @@
 		for(var/obj/machinery/door/airlock/D in range(range))
 			if(D.id_tag == id)
 				if(specialfunctions & OPEN)
-					if(D.density)
-						spawn(0)
-							D.open()
-							return
-					else
-						spawn(0)
-							D.close()
-							return
+					spawn(0)
+						D.toggle()
 				if(desiredstate == 1)
 					if(specialfunctions & IDSCAN)
 						D.aiDisabledIdScanner = TRUE
@@ -117,15 +111,8 @@
 						D.safe = TRUE
 
 	else
-		FOR_MACHINES_TYPED(pod_door, /obj/machinery/door/poddoor)
+		FOR_MACHINES_SUBTYPED(pod_door, /obj/machinery/door/poddoor)
 			if(pod_door.id == id)
-				if(pod_door.density)
-					spawn(0)
-						pod_door.open()
-						return
-				else
-					spawn(0)
-						pod_door.close()
-						return
+				pod_door.toggle()
 
 	desiredstate = !desiredstate

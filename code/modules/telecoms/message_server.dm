@@ -70,6 +70,9 @@ GLOBAL_GLOBL_LIST_NEW(obj/machinery/message_server/message_servers)
 
 /obj/machinery/message_server/Destroy()
 	GLOBL.message_servers.Remove(src)
+	FOR_MACHINES_SUBTYPED(monitor, /obj/machinery/computer/message_monitor)
+		if(monitor.linkedServer == src)
+			monitor.linkedServer = null
 	return ..()
 
 /obj/machinery/message_server/proc/GenerateKey()

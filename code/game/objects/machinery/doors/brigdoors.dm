@@ -36,9 +36,9 @@
 	pixel_x = (dir & 3) ? 0 : (dir == 4 ? 32 : -32)
 	pixel_y = (dir & 3) ? (dir == 1 ? 24 : -32) : 0
 
-/obj/machinery/door_timer/initialise()
+/obj/machinery/door_timer/late_initialise()
 	. = ..()
-	FOR_MACHINES_TYPED(brig_door, /obj/machinery/door/window/brigdoor)
+	FOR_MACHINES_SUBTYPED(brig_door, /obj/machinery/door/window/brigdoor)
 		if(brig_door.id == id)
 			targets += brig_door
 

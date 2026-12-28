@@ -107,6 +107,7 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='tweak'>Crawling through vents is now done by alt-clicking a vent next to you, instead of with a command. A message explains this if you're something that can fit into one.</li>
 		<li class='tweak'>Thrown items now only hit one thing, instead of hitting everybody on the same tile and then the floor as well. Eggs and other fragile items no longer smash if somebody grabs them out of the air.</li>
 		<li class='tweak'>Attack logs now say who threw an item at somebody, instead of who last touched it. This includes items thrown with telekinesis, crossbows, launchers and exosuits.</li>
+		<li class='tweak'>Blast doors which are linked to the same pod computer or PDA now all open and close together, instead of one after another.</li>
 		<li class='experiment'>Reduced the lag from bodies and bots being deleted, including bodies whose blood has been drawn, along with people being gibbed and large explosions. Startup is slightly faster too.</li>
 		<li class='imageadd'>Added new sprites for slime cores, recoloured from Polaris, and for shadows' eyes, from /tg/station.</li>
 		<li class='imageadd'>Added icons for changeling powers and the vox's leap from Baystation12, and for xenomorph abilities from /tg/station, along with the backgrounds.</li>
@@ -116,6 +117,12 @@ should be listed in the changelog upon commit though. Thanks. -->
 		<li class='bugfix'>Fixed Machines who had lost a hand still looking like they had it.</li>
 		<li class='bugfix'>Fixed items which were put into a disposal chute by a conveyor belt dropping on the spot when they come out, instead of being thrown clear. They could also hurt the next person they were pushed into.</li>
 		<li class='bugfix'>Fixed various thrown items going off twice, such as water balloons splashing twice and bluespace tomatoes teleporting two people.</li>
+		<li class='bugfix'>Fixed shutters not responding to their buttons.</li>
+		<li class='bugfix'>Fixed brig cell timers not working their cell doors, and most of them not finding their flasher. Cell doors now stay open unless a sentence is being served.</li>
+		<li class='bugfix'>Fixed the pod computers on the derelict and the abandoned ship not finding their mass drivers, and the firing sequence stopping as soon as the door opens. Their test fire option now works too.</li>
+		<li class='bugfix'>Fixed new singularities ignoring syndicate beacons which are already switched on.</li>
+		<li class='bugfix'>Fixed message monitors not being linked to the message server at the start of the round.</li>
+		<li class='bugfix'>Fixed the R&D server controller not listing any research consoles, and the central atmospherics computer missing the air alarms in the kitchen's cold room, server rooms and the research outpost's isolation rooms.</li>
 		<li class='spellcheck'>Fixed the spelling of Digital Camouflage in the changeling evolution menu.</li>
 	</ul>
 </div>
