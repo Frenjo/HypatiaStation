@@ -4,6 +4,8 @@
 	icon_state = "intact"
 	level = 2
 
+	paintable = FALSE
+
 	minimum_temperature_difference = 20
 	thermal_conductivity = OPEN_HEAT_TRANSFER_COEFFICIENT
 

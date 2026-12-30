@@ -1,0 +1,14 @@
+/* The rapid pipe dispenser (rapid_pipe_dispenser.tmpl), which also uses fabrication.css. */
+
+#mainTemplate { height: 651px; }
+
+.rpdSettings { flex: none; width: 236px; margin-left: 8px; }
+.fabCards h3:not(:first-child) { padding-top: 8px; }
+
+.link.rpdFitting { display: flex; align-items: center; padding: 2px 4px; height: auto; }
+.rpdGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.rpdGrid .link { float: none; margin: 0; }
+.link.rpdDirection { height: auto; padding: 4px 0; }
+.rpdDirection .fabIcon { zoom: 2; margin: 0 auto; }
+.link.rpdColour { text-align: left; text-transform: capitalize; }
+.rpdSwatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border: 1px solid #000000; vertical-align: -2px; }

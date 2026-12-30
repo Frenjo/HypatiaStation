@@ -35,11 +35,8 @@
 /obj/machinery/pipedispenser/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("make"))
-		var/fitting_type = topic.get_path("make")
-		if(wait || !ispath(fitting_type, /decl/pipe_fitting))
-			return
-		var/decl/pipe_fitting/fitting = GET_DECL_INSTANCE(fitting_type)
-		if(isnull(fitting?.dispenser_order))
+		var/decl/dispenser_fitting/fitting = get_dispenser_fitting(topic.get_path("make"), /decl/pipe_fitting)
+		if(wait || isnull(fitting))
 			return
 		fitting.dispense(loc)
 		wait = TRUE
@@ -130,15 +127,12 @@ Nah
 /obj/machinery/pipedispenser/disposal/handle_topic(mob/user, datum/topic_input/topic, topic_result)
 	. = ..()
 	if(topic.has("dmake"))
-		var/fitting_type = topic.get_path("dmake")
-		if(!ispath(fitting_type, /decl/disposal_fitting))
+		var/decl/dispenser_fitting/fitting = get_dispenser_fitting(topic.get_path("dmake"), /decl/disposal_fitting)
+		if(isnull(fitting))
 			return
-		var/decl/disposal_fitting/fitting = GET_DECL_INSTANCE(fitting_type)
-		if(isnull(fitting?.dispenser_order))
-			return
-		new /obj/structure/disposalconstruct(loc, fitting_type)
+		fitting.dispense(loc)
 		wait = TRUE
-		spawn(1.5 SECONDS)
+		spawn(fitting.dispenser_delay)
 			wait = FALSE
 
 // adding a pipe dispensers that spawn unhooked from the ground

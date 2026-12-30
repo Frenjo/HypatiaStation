@@ -14,6 +14,7 @@
 	var/obj/machinery/atmospherics/node1
 
 	unwrenchable = FALSE
+	paintable = FALSE
 
 /obj/machinery/atmospherics/pipe/tank/initialise()
 	. = ..()

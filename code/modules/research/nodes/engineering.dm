@@ -158,6 +158,15 @@
 		/datum/design/circuit/space_heater
 	)
 
+/decl/tech_node/rapid_piping
+	name = "Rapid Piping"
+	desc = "Build pipes without a pipe dispenser machine."
+	category = /decl/hierarchy/tech_category/engineering
+	parents = list(/decl/tech_node/atmospherics_consoles)
+	designs = list(
+		/datum/design/rpd
+	)
+
 /decl/tech_node/suit_storage
 	name = "Suit Storage"
 	desc = "Store, clean and refit space suits."

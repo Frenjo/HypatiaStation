@@ -98,6 +98,14 @@
 	)
 	build_path = /obj/item/welding_torch/experimental
 
+/datum/design/rpd
+	name = "Tool Design (Rapid Pipe Dispenser)"
+	desc = "A device used to rapidly build, fasten, remove and paint pipes."
+	req_tech = alist(/decl/tech/materials = 2, /decl/tech/engineering = 3)
+	build_type = DESIGN_TYPE_PROTOLATHE
+	materials = alist(/decl/material/steel = 25 MATERIAL_SHEETS)
+	build_path = /obj/item/rpd
+
 /datum/design/gps
 	name = "Tool Design (Global Positioning System)"
 	desc = "Shows its own position, along with that of every other GPS."

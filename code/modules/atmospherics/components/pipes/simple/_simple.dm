@@ -90,21 +90,6 @@
 	return list(node1, node2)
 
 /obj/machinery/atmospherics/pipe/simple/update_icon()
-	switch(pipe_color)
-		if("red")
-			color = COLOR_RED
-		if("blue")
-			color = COLOR_BLUE
-		if("cyan")
-			color = COLOR_CYAN
-		if("green")
-			color = COLOR_GREEN
-		if("yellow")
-			color = COLOR_YELLOW_PIPE
-		if("purple")
-			color = COLOR_PURPLE_PIPE
-		if("grey")
-			color = null
 	if(isnotnull(node1) && isnotnull(node2))
 		icon_state = "intact[invisibility ? "-f" : "" ]"
 
@@ -206,3 +191,5 @@
 	alert_pressure = 900 * ONE_ATMOSPHERE
 
 	level = 2
+
+	paintable = FALSE

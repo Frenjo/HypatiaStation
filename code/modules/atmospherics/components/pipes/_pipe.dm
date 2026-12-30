@@ -1,3 +1,9 @@
+// The names of the colours that pipes can be painted, with what each of them looks like.
+GLOBAL_GLOBL_ALIST_INIT(pipe_colours, list(
+	"grey" = null, "red" = COLOR_RED, "blue" = COLOR_BLUE, "cyan" = COLOR_CYAN,
+	"green" = COLOR_GREEN, "yellow" = COLOR_YELLOW_PIPE, "purple" = COLOR_PURPLE_PIPE
+))
+
 /obj/machinery/atmospherics/pipe
 	layer = 2.4 //under wires with their 2.44
 
@@ -13,6 +19,8 @@
 
 	unwrenchable = TRUE
 
+	var/paintable = TRUE
+
 /obj/machinery/atmospherics/pipe/Destroy()
 	QDEL_NULL(parent)
 	if(isnotnull(air_temporary))
@@ -25,6 +33,15 @@
 		..()
 	else
 		. = PROCESS_KILL
+
+// Paints this with one of the colours from pipe_colours. Returns FALSE if it can't be painted.
+/obj/machinery/atmospherics/pipe/proc/paint(colour, mob/user)
+	if(!paintable)
+		return FALSE
+
+	color = GLOBL.pipe_colours[colour]
+	user.visible_message(SPAN_NOTICE("[user] paints \the [src] [colour]."), SPAN_NOTICE("You paint \the [src] [colour]."))
+	return TRUE
 
 /obj/machinery/atmospherics/pipe/proc/pipeline_expansion()
 	return null

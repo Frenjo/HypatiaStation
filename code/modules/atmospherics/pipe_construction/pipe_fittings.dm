@@ -5,6 +5,8 @@
  * These also make up the pipe dispenser's menu.
  */
 /decl/pipe_fitting
+	parent_type = /decl/dispenser_fitting
+
 	var/name = "pipe" // The item is called this followed by "fitting".
 	var/icon_state = "simple"
 	var/constructed_path = null // The type of machine that this turns into, which is also used to find the right fitting when taking one apart.
@@ -19,19 +21,22 @@
 	var/hides_under_floors = TRUE // Whether the machine goes underneath floor tiles if it's built on plating.
 	var/fits_in_girders = FALSE
 
-	// Where the fitting goes in the dispenser's menu. Any without an order aren't in the menu.
-	var/dispenser_order = null
-	var/dispenser_name = null
-	var/dispenser_category = null
-	var/dispenser_dir = NORTH
-	var/dispenser_delay = 1 SECOND // How long the dispenser has to wait after making one of these.
+/decl/pipe_fitting/dispense(atom/location, dir = dispenser_dir, colour = null)
+	var/obj/item/pipe/pipe = new /obj/item/pipe(location, type, dir)
+	if(keeps_colour)
+		pipe.color = colour
+	return pipe
 
-// Creates the item for this fitting, as if it came from a dispenser.
-/decl/pipe_fitting/proc/dispense(atom/location)
-	new /obj/item/pipe(location, type, dispenser_dir)
+/decl/pipe_fitting/can_place_at(turf/location, mob/user)
+	. = ..()
+	if(. && !fits_in_girders && (locate(/obj/structure/girder) in location))
+		to_chat(user, SPAN_WARNING("That doesn't fit into a girder."))
+		return FALSE
 
-// Returns the closest direction that this fitting is allowed to face.
-/decl/pipe_fitting/proc/get_allowed_dir(dir)
+/decl/pipe_fitting/get_ui_icon(dir = dispenser_dir)
+	return get_icon_css(/obj/item/pipe::icon, icon_state, dir = dir)
+
+/decl/pipe_fitting/get_allowed_dir(dir)
 	switch(rotation)
 		if(PIPE_ROTATE_TWO_WAY)
 			if(dir == SOUTH)
@@ -185,7 +190,7 @@
 	ends = PIPE_END_FRONT
 
 	dispenser_order = 8
-	dispenser_name = "upward Pipe"
+	dispenser_name = "Upward Pipe"
 	dispenser_category = "Regular pipes"
 
 /decl/pipe_fitting/down
@@ -195,7 +200,7 @@
 	ends = PIPE_END_FRONT
 
 	dispenser_order = 9
-	dispenser_name = "downward Pipe"
+	dispenser_name = "Downward Pipe"
 	dispenser_category = "Regular pipes"
 
 /*
@@ -260,13 +265,16 @@
 
 // Meters aren't pipes, so these only exist to be in the menu. See /obj/item/pipe_meter.
 /decl/pipe_fitting/meter
+	icon_state = "meter"
+	rotation = PIPE_ROTATE_ONE_WAY
+
 	dispenser_order = 16
 	dispenser_name = "Meter"
 	dispenser_category = "Devices"
 	dispenser_delay = 1.5 SECONDS
 
-/decl/pipe_fitting/meter/dispense(atom/location)
-	new /obj/item/pipe_meter(location)
+/decl/pipe_fitting/meter/dispense(atom/location, dir, colour)
+	return new /obj/item/pipe_meter(location)
 
 /decl/pipe_fitting/filter
 	name = "gas filter"

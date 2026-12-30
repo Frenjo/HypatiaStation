@@ -896,10 +896,10 @@ as a single icon. Useful for when you want to manipulate an icon via the above a
 
 // Returns the CSS for showing an icon in a window, which browsers can load straight from the game's icon files.
 // Any overlays are states from the same file, with the ones at the top last.
-/proc/get_icon_css(icon, icon_state, list/overlay_states = null)
-	var/layers = "url(\ref[icon]?state=[url_encode(icon_state)])"
+/proc/get_icon_css(icon, icon_state, list/overlay_states = null, dir = SOUTH)
+	var/layers = "url(\ref[icon]?state=[url_encode(icon_state)]&dir=[dir])"
 	for(var/overlay_state in overlay_states)
-		layers = "url(\ref[icon]?state=[url_encode(overlay_state)]), [layers]" // The first one is at the top.
+		layers = "url(\ref[icon]?state=[url_encode(overlay_state)]&dir=[dir]), [layers]" // The first one is at the top.
 	return "background-image: [layers];"
 
 // Returns the CSS for showing the icon of the provided typepath in a window, or null if there isn't one.

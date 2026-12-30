@@ -54,6 +54,7 @@
 		/obj/item/clothing/mask/gas,
 		/obj/item/multitool,
 		/obj/item/flash,
+		/obj/item/rpd,
 		/obj/item/taperoll/engineering
 	)
 
@@ -135,5 +136,6 @@
 		/obj/item/clothing/suit/storage/hazardvest,
 		/obj/item/clothing/mask/gas,
 		/obj/item/cartridge/atmos,
+		/obj/item/rpd,
 		/obj/item/taperoll/engineering
 	)

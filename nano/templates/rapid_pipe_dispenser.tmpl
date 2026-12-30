@@ -1,0 +1,40 @@
+<!--
+Title: Rapid Pipe Dispenser UI
+Used In File(s): \code\modules\atmospherics\pipe_construction\rapid_pipe_dispenser.dm
+ -->
+<div class="fabTabs">
+	{{:~link('Pipes', null, {'disposal' : 0}, null, is_disposal ? '' : 'selected')}}
+	{{:~link('Disposals', null, {'disposal' : 1}, null, is_disposal ? 'selected' : '')}}
+</div>
+<div class="fabColumns">
+	<div class="fabPanel fabCards" data-scroll="fittings {{:is_disposal}}">
+		{{for categories}}
+			<h3>{{:name}}</h3>
+			{{for fittings}}
+				{{:~link('<div class="fabIcon" style="' + icon + '"></div>' + name, null, {'type' : type}, null, 'fabMenuButton rpdFitting' + (selected ? ' selected' : ''))}}
+			{{/for}}
+		{{/for}}
+	</div>
+	<div class="rpdSettings">
+		<div class="fabPanel">
+			<h3>Modes</h3>
+			<div class="rpdGrid">
+				{{for modes}}{{:~link(name, null, {'toggle_mode' : name}, null, selected ? 'selected' : '')}}{{/for}}
+			</div>
+		</div>
+		<div class="fabPanel">
+			<h3>Direction</h3>
+			<div class="rpdGrid">
+				{{for directions}}{{:~link('<div class="fabIcon" style="' + icon + '"></div>', null, {'type' : type, 'dir' : dir}, null, 'rpdDirection' + (selected ? ' selected' : ''))}}{{/for}}
+			</div>
+		</div>
+		{{if !is_disposal}}
+			<div class="fabPanel">
+				<h3>Colour</h3>
+				<div class="rpdGrid">
+					{{for colours}}{{:~link('<span class="rpdSwatch" style="background: ' + hex + ';"></span>' + name, null, {'colour' : name}, null, 'rpdColour' + (selected ? ' selected' : ''))}}{{/for}}
+				</div>
+			</div>
+		{{/if}}
+	</div>
+</div>

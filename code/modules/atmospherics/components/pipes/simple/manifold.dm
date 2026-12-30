@@ -78,21 +78,6 @@
 
 /obj/machinery/atmospherics/pipe/manifold/update_icon()
 	if(isnotnull(node1) && isnotnull(node2) && isnotnull(node3))
-		switch(pipe_color)
-			if("red")
-				color = COLOR_RED
-			if("blue")
-				color = COLOR_BLUE
-			if("cyan")
-				color = COLOR_CYAN
-			if("green")
-				color = COLOR_GREEN
-			if("yellow")
-				color = COLOR_YELLOW_PIPE
-			if("purple")
-				color = COLOR_PURPLE_PIPE
-			if("grey")
-				color = null
 		icon_state = "manifold[invisibility ? "-f" : "" ]"
 	else
 		var/connected = 0
@@ -266,21 +251,6 @@
 /obj/machinery/atmospherics/pipe/manifold4w/update_icon()
 	cut_overlays()
 	if(isnotnull(node1) && isnotnull(node2) && isnotnull(node3) && isnotnull(node4))
-		switch(pipe_color)
-			if("red")
-				color = COLOR_RED
-			if("blue")
-				color = COLOR_BLUE
-			if("cyan")
-				color = COLOR_CYAN
-			if("green")
-				color = COLOR_GREEN
-			if("yellow")
-				color = COLOR_YELLOW_PIPE
-			if("purple")
-				color = COLOR_PURPLE_PIPE
-			if("grey")
-				color = null
 		icon_state = "manifold4w[invisibility ? "-f" : "" ]"
 
 	else

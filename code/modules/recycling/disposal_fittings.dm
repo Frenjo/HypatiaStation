@@ -5,6 +5,8 @@
  * These also make up the disposal pipe dispenser's menu.
  */
 /decl/disposal_fitting
+	parent_type = /decl/dispenser_fitting
+
 	var/name = "pipe" // What this is called in messages.
 	var/icon_state = null // The icon state of the finished pipe or machine.
 	var/construct_icon_state = null // The icon state before it's been welded in place.
@@ -14,9 +16,29 @@
 	var/under_floor = TRUE // Whether this goes underneath the floor. Anything that doesn't needs a trunk below it instead.
 	var/flipped_type = null // The type of fitting that this turns into when it's flipped, if it's different.
 
-	// Where the fitting goes in the dispenser's menu. Any without an order aren't in the menu.
-	var/dispenser_order = null
-	var/dispenser_name = null
+	dispenser_category = "Disposal pipes"
+	dispenser_dir = SOUTH
+	dispenser_delay = 1.5 SECONDS
+
+/decl/disposal_fitting/dispense(atom/location, dir = dispenser_dir, colour = null)
+	return new /obj/structure/disposalconstruct(location, type, dir)
+
+/decl/disposal_fitting/can_place_at(turf/location, mob/user)
+	. = ..()
+	if(. && !under_floor && is_blocked_turf(location))
+		to_chat(user, SPAN_WARNING("There's something in the way."))
+		return FALSE
+
+/decl/disposal_fitting/get_menu_fitting()
+	return isnull(dispenser_order) && isnotnull(flipped_type) ? GET_DECL_INSTANCE(flipped_type) : src
+
+/decl/disposal_fitting/get_versions()
+	. = list(get_menu_fitting())
+	if(isnotnull(flipped_type))
+		. |= list(src, GET_DECL_INSTANCE(flipped_type))
+
+/decl/disposal_fitting/get_ui_icon(dir = dispenser_dir)
+	return get_icon_css(/obj/structure/disposalconstruct::icon, construct_icon_state, dir = dir)
 
 // Returns the icon state to use before this has been welded in place.
 /decl/disposal_fitting/proc/get_construct_icon_state(anchored)
@@ -151,6 +173,9 @@
 
 	dispenser_order = 6
 	dispenser_name = "Bin"
+
+/decl/disposal_fitting/bin/get_allowed_dir(dir)
+	return SOUTH // It looks the same from every side.
 
 /decl/disposal_fitting/bin/get_construct_icon_state(anchored)
 	return anchored ? icon_state : construct_icon_state

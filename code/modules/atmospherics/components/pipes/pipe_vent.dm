@@ -16,6 +16,7 @@
 	var/obj/machinery/atmospherics/node1
 
 	unwrenchable = FALSE
+	paintable = FALSE
 
 /obj/machinery/atmospherics/pipe/vent/high_volume
 	name = "large pipe vent"
