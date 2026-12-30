@@ -42,7 +42,7 @@
 		return
 
 	node1 = find_node(turn(dir, 180))
-	node2 = find_node(turn(dir, -90))
+	node2 = find_node(initialize_directions & ~(dir | turn(dir, 180))) // Whichever side this connects to.
 	node3 = find_node(dir)
 	update_icon()
 

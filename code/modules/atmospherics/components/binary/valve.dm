@@ -10,11 +10,7 @@
 
 /obj/machinery/atmospherics/binary/valve/atmos_initialise()
 	normalise_dir()
-
-	var/list/node_directions = get_node_directions(initialize_directions)
-	node1 = find_node(node_directions[1])
-	node2 = find_node(node_directions[2])
-
+	. = ..()
 	build_network()
 
 	if(openDuringInit)

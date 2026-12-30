@@ -160,11 +160,6 @@
 		if(WEST)
 			initialize_directions = EAST|WEST|SOUTH
 
-/obj/machinery/atmospherics/trinary/tvalve/mirrored/atmos_initialise()
-	node1 = find_node(turn(dir, 180))
-	node2 = find_node(turn(dir, 90))
-	node3 = find_node(dir)
-
 /obj/machinery/atmospherics/trinary/tvalve/mirrored/update_icon(animation)
 	if(animation)
 		flick("tvalvem[state][!state]", src)

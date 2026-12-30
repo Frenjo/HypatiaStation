@@ -7,7 +7,7 @@
 	name = "layer adapter"
 	desc = "A wide pipe that joins pipes on different layers together."
 	icon = 'icons/obj/pipes/manifold.dmi'
-	icon_state = "layer_adapter"
+	icon_state = "layer_adapter_map" // Shows pipes from every layer on maps, update_icon() replaces it.
 
 	volume = 200
 
@@ -51,6 +51,7 @@
 
 // Shows a stub for each pipe that's connected.
 /obj/machinery/atmospherics/pipe/layer_adapter/update_icon()
+	icon_state = "layer_adapter"
 	cut_overlays()
 	var/list/stubs = list()
 	for_no_type_check(var/obj/machinery/atmospherics/node, nodes)
