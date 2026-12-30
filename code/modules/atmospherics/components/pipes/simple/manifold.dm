@@ -31,37 +31,10 @@
 			initialize_directions = NORTH|EAST|SOUTH
 
 /obj/machinery/atmospherics/pipe/manifold/atmos_initialise()
-	var/connect_directions = (NORTH|SOUTH|EAST|WEST) & (~dir)
-
-	for(var/direction in GLOBL.cardinal)
-		if(direction & connect_directions)
-			for(var/obj/machinery/atmospherics/target in get_step(src, direction))
-				if(target.initialize_directions & get_dir(target, src))
-					node1 = target
-					connect_directions &= ~direction
-					break
-			if(node1)
-				break
-
-	for(var/direction in GLOBL.cardinal)
-		if(direction & connect_directions)
-			for(var/obj/machinery/atmospherics/target in get_step(src, direction))
-				if(target.initialize_directions & get_dir(target, src))
-					node2 = target
-					connect_directions &= ~direction
-					break
-			if(node2)
-				break
-
-	for(var/direction in GLOBL.cardinal)
-		if(direction & connect_directions)
-			for(var/obj/machinery/atmospherics/target in get_step(src, direction))
-				if(target.initialize_directions & get_dir(target, src))
-					node3 = target
-					connect_directions &= ~direction
-					break
-			if(node3)
-				break
+	var/list/node_directions = get_node_directions((NORTH|SOUTH|EAST|WEST) & (~dir))
+	node1 = find_node(node_directions[1])
+	node2 = find_node(node_directions[2])
+	node3 = find_node(node_directions[3])
 
 	var/turf/T = loc			// hide if turf is not intact
 	hide(T.intact)
@@ -238,25 +211,10 @@
 	alpha = 255
 
 /obj/machinery/atmospherics/pipe/manifold4w/atmos_initialise()
-	for(var/obj/machinery/atmospherics/target in get_step(src, 1))
-		if(target.initialize_directions & 2)
-			node1 = target
-			break
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, 2))
-		if(target.initialize_directions & 1)
-			node2 = target
-			break
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, 4))
-		if(target.initialize_directions & 8)
-			node3 = target
-			break
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, 8))
-		if(target.initialize_directions & 4)
-			node4 = target
-			break
+	node1 = find_node(NORTH)
+	node2 = find_node(SOUTH)
+	node3 = find_node(EAST)
+	node4 = find_node(WEST)
 
 	var/turf/T = loc			// hide if turf is not intact
 	hide(T.intact)

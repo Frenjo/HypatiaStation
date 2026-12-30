@@ -42,9 +42,8 @@
 	var/new_dir = dir
 	for(var/i in 1 to 4)
 		new_dir = turn(new_dir, -90)
-		for(var/obj/machinery/atmospherics/target in get_step(src, new_dir))
-			if(target.initialize_directions & turn(new_dir, 180))
-				return new_dir
+		if(isnotnull(find_node(new_dir)))
+			return new_dir
 	return null
 
 // Disconnects this from whatever it's connected to, then connects it to whatever's in the provided direction.
@@ -63,13 +62,7 @@
 	if(isnotnull(node))
 		return
 
-	var/node_connect = dir
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, node_connect))
-		if(target.initialize_directions & get_dir(target, src))
-			node = target
-			break
-
+	node = find_node(dir)
 	update_icon()
 
 /obj/machinery/atmospherics/unary/Destroy()

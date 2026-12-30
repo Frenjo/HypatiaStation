@@ -23,26 +23,7 @@
 
 /obj/machinery/atmospherics/mains_pipe/simple/atmos_initialise()
 	normalise_dir()
-
-	var/node1_dir
-	var/node2_dir
-	for(var/direction in GLOBL.cardinal)
-		if(direction & initialize_mains_directions)
-			if(!node1_dir)
-				node1_dir = direction
-			else if(!node2_dir)
-				node2_dir = direction
-
-	for(var/obj/machinery/atmospherics/mains_pipe/target in get_step(src, node1_dir))
-		if(target.initialize_mains_directions & get_dir(target, src))
-			nodes[1] = target
-			break
-	for(var/obj/machinery/atmospherics/mains_pipe/target in get_step(src, node2_dir))
-		if(target.initialize_mains_directions & get_dir(target, src))
-			nodes[2] = target
-			break
-
-	..() // initialize internal pipes
+	..() // Finds our nodes and connects the internal pipes to them.
 
 	var/turf/T = loc			// hide if turf is not intact
 	hide(T.intact)

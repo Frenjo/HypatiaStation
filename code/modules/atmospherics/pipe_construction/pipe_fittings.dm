@@ -59,10 +59,6 @@
 	if(which_ends & PIPE_END_ANTICLOCKWISE)
 		. |= turn(dir, 90)
 
-// Sets which directions a newly built machine connects in.
-/decl/pipe_fitting/proc/set_directions(obj/machinery/atmospherics/machine)
-	machine.initialize_directions = get_pipe_end_directions(machine.dir, ends)
-
 // Builds the machine on the provided turf and connects it to its neighbours.
 // Returns FALSE if it couldn't be built because there was nothing to connect it to.
 /decl/pipe_fitting/proc/build(turf/location, dir, colour, custom_name)
@@ -72,9 +68,12 @@
 	if(keeps_name && custom_name)
 		machine.name = custom_name
 	machine.set_dir(dir)
-	set_directions(machine)
 	if(hides_under_floors)
 		machine.level = location.intact ? 2 : 1
+
+	initialise_immediately(machine) // It needs its own air and area before it can join a network.
+	if(GC_DESTROYED(machine)) // Most pipes delete themselves if there's nothing to connect to.
+		return FALSE
 	machine.connect_to_neighbours()
 	return !GC_DESTROYED(machine)
 
@@ -306,10 +305,6 @@
 	dispenser_order = 19
 	dispenser_name = "Pipe"
 	dispenser_category = "Heat exchange"
-
-/decl/pipe_fitting/heat_exchanging/set_directions(obj/machinery/atmospherics/pipe/simple/heat_exchanging/machine)
-	..()
-	machine.initialize_directions_he = get_pipe_end_directions(machine.dir, heat_ends)
 
 /decl/pipe_fitting/heat_exchanging/bent
 	name = "bent h/e pipe"

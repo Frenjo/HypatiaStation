@@ -26,10 +26,7 @@
 		 initialize_directions = WEST
 
 /obj/machinery/atmospherics/pipe/cap/atmos_initialise()
-	for(var/obj/machinery/atmospherics/target in get_step(src, dir))
-		if(target.initialize_directions & get_dir(target, src))
-			node = target
-			break
+	node = find_node(dir)
 
 	var/turf/T = loc			// hide if turf is not intact
 	hide(T.intact)

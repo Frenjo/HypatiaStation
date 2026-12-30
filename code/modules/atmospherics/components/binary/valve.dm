@@ -11,24 +11,9 @@
 /obj/machinery/atmospherics/binary/valve/atmos_initialise()
 	normalise_dir()
 
-	var/node1_dir
-	var/node2_dir
-
-	for(var/direction in GLOBL.cardinal)
-		if(direction & initialize_directions)
-			if(!node1_dir)
-				node1_dir = direction
-			else if(!node2_dir)
-				node2_dir = direction
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, node1_dir))
-		if(target.initialize_directions & get_dir(target, src))
-			node1 = target
-			break
-	for(var/obj/machinery/atmospherics/target in get_step(src, node2_dir))
-		if(target.initialize_directions & get_dir(target, src))
-			node2 = target
-			break
+	var/list/node_directions = get_node_directions(initialize_directions)
+	node1 = find_node(node_directions[1])
+	node2 = find_node(node_directions[2])
 
 	build_network()
 

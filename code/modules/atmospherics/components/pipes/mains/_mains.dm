@@ -87,8 +87,24 @@
 /obj/machinery/atmospherics/mains_pipe/process()
 	return PROCESS_KILL
 
+// Finds the mains pipes that this connects to, in the same order as get_node_directions().
+/obj/machinery/atmospherics/mains_pipe/proc/find_mains_nodes()
+	var/list/node_directions = get_node_directions(initialize_mains_directions)
+	for(var/i in 1 to length(nodes))
+		nodes[i] = find_mains_node(node_directions[i])
+
+// The same as find_node(), but for the ends which connect to other mains pipes.
+/obj/machinery/atmospherics/mains_pipe/proc/find_mains_node(direction)
+	RETURN_TYPE(/obj/machinery/atmospherics/mains_pipe)
+
+	for(var/obj/machinery/atmospherics/mains_pipe/target in get_step(src, direction))
+		if(target.initialize_mains_directions & get_dir(target, src))
+			return target
+	return null
+
 /obj/machinery/atmospherics/mains_pipe/atmos_initialise()
 	. = ..()
+	find_mains_nodes()
 	for(var/i in 1 to length(nodes))
 		var/obj/machinery/atmospherics/mains_pipe/node = nodes[i]
 		if(isnotnull(node))

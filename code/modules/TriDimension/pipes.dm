@@ -110,17 +110,7 @@
 
 /obj/machinery/atmospherics/pipe/zpipe/up/atmos_initialise()
 	normalise_dir()
-	var/node1_dir
-
-	for(var/direction in GLOBL.cardinal)
-		if(direction&initialize_directions)
-			if(!node1_dir)
-				node1_dir = direction
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, node1_dir))
-		if(target.initialize_directions & get_dir(target, src))
-			node1 = target
-			break
+	node1 = find_node(initialize_directions)
 
 	var/turf/controllerlocation = locate(1, 1, src.z)
 	for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)
@@ -147,17 +137,7 @@
 
 /obj/machinery/atmospherics/pipe/zpipe/down/atmos_initialise()
 	normalise_dir()
-	var/node1_dir
-
-	for(var/direction in GLOBL.cardinal)
-		if(direction&initialize_directions)
-			if(!node1_dir)
-				node1_dir = direction
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, node1_dir))
-		if(target.initialize_directions & get_dir(target, src))
-			node1 = target
-			break
+	node1 = find_node(initialize_directions)
 
 	var/turf/controllerlocation = locate(1, 1, src.z)
 	for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)

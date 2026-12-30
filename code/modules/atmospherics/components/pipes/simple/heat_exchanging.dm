@@ -18,27 +18,22 @@
 	initialize_directions_he = initialize_directions	// The auto-detection from /pipe is good enough for a simple HE pipe
 // BubbleWrap END
 
+// The same as find_node(), but for the ends which connect to other heat exchanging pipes.
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging/proc/find_heat_node(direction)
+	RETURN_TYPE(/obj/machinery/atmospherics/pipe/simple/heat_exchanging)
+
+	for(var/obj/machinery/atmospherics/pipe/simple/heat_exchanging/target in get_step(src, direction))
+		if(target.initialize_directions_he & get_dir(target, src))
+			return target
+	return null
+
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging/atmos_initialise()
 	color = "#404040" //we don't make use of the fancy overlay system for colours, use this to set the default.
 	normalise_dir()
 
-	var/node1_dir
-	var/node2_dir
-	for(var/direction in GLOBL.cardinal)
-		if(direction & initialize_directions_he)
-			if(!node1_dir)
-				node1_dir = direction
-			else if(!node2_dir)
-				node2_dir = direction
-
-	for(var/obj/machinery/atmospherics/pipe/simple/heat_exchanging/target in get_step(src, node1_dir))
-		if(target.initialize_directions_he & get_dir(target, src))
-			node1 = target
-			break
-	for(var/obj/machinery/atmospherics/pipe/simple/heat_exchanging/target in get_step(src, node2_dir))
-		if(target.initialize_directions_he & get_dir(target, src))
-			node2 = target
-			break
+	var/list/node_directions = get_node_directions(initialize_directions_he)
+	node1 = find_heat_node(node_directions[1])
+	node2 = find_heat_node(node_directions[2])
 
 	if(isnull(node1) && isnull(node2))
 		qdel(src)
@@ -115,14 +110,8 @@
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction/atmos_initialise()
 	color = "#404040" //we don't make use of the fancy overlay system for colours, use this to set the default.
 
-	for(var/obj/machinery/atmospherics/target in get_step(src, initialize_directions))
-		if(target.initialize_directions & get_dir(target, src))
-			node1 = target
-			break
-	for(var/obj/machinery/atmospherics/pipe/simple/heat_exchanging/target in get_step(src, initialize_directions_he))
-		if(target.initialize_directions_he & get_dir(target, src))
-			node2 = target
-			break
+	node1 = find_node(initialize_directions)
+	node2 = find_heat_node(initialize_directions_he)
 
 	if(isnull(node1) && isnull(node2))
 		qdel(src)

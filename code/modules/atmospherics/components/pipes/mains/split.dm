@@ -13,24 +13,9 @@
 	initialize_directions = dir // actually have a normal connection too
 
 /obj/machinery/atmospherics/mains_pipe/split/atmos_initialise()
-	var/node1_dir = turn(dir, 90)
-	var/node2_dir = turn(dir, -90)
-	var/node3_dir = dir
+	node3 = find_node(dir)
 
-	for(var/obj/machinery/atmospherics/mains_pipe/target in get_step(src, node1_dir))
-		if(target.initialize_mains_directions & get_dir(target, src))
-			nodes[1] = target
-			break
-	for(var/obj/machinery/atmospherics/mains_pipe/target in get_step(src, node2_dir))
-		if(target.initialize_mains_directions & get_dir(target, src))
-			nodes[2] = target
-			break
-	for(var/obj/machinery/atmospherics/target in get_step(src, node3_dir))
-		if(target.initialize_directions & get_dir(target, src))
-			node3 = target
-			break
-
-	..() // initialize internal pipes
+	..() // Finds our nodes and connects the internal pipes to them.
 
 	var/turf/T = loc			// hide if turf is not intact
 	hide(T.intact)
@@ -134,36 +119,15 @@
 	aux.is_split = TRUE
 
 /obj/machinery/atmospherics/mains_pipe/split3/atmos_initialise()
-	var/node1_dir = dir
-	var/supply_node_dir
-	var/scrubbers_node_dir
-	var/aux_node_dir = turn(dir, 180)
-
 	if(dir & (NORTH|SOUTH))
-		supply_node_dir = EAST
-		scrubbers_node_dir = WEST
+		supply_node = find_node(EAST)
+		scrubbers_node = find_node(WEST)
 	else
-		supply_node_dir = SOUTH
-		scrubbers_node_dir = NORTH
+		supply_node = find_node(SOUTH)
+		scrubbers_node = find_node(NORTH)
+	aux_node = find_node(turn(dir, 180))
 
-	for(var/obj/machinery/atmospherics/mains_pipe/target in get_step(src, node1_dir))
-		if(target.initialize_mains_directions & get_dir(target, src))
-			nodes[1] = target
-			break
-	for(var/obj/machinery/atmospherics/target in get_step(src, supply_node_dir))
-		if(target.initialize_directions & get_dir(target, src))
-			supply_node = target
-			break
-	for(var/obj/machinery/atmospherics/target in get_step(src, scrubbers_node_dir))
-		if(target.initialize_directions & get_dir(target, src))
-			scrubbers_node = target
-			break
-	for(var/obj/machinery/atmospherics/target in get_step(src, aux_node_dir))
-		if(target.initialize_directions & get_dir(target, src))
-			aux_node = target
-			break
-
-	..() // initialize internal pipes
+	..() // Finds our nodes and connects the internal pipes to them.
 
 	var/turf/T = loc			// hide if turf is not intact
 	hide(T.intact)

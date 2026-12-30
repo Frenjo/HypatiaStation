@@ -36,19 +36,8 @@
 	if(isnotnull(node1) && isnotnull(node2))
 		return
 
-	var/node2_connect = dir
-	var/node1_connect = turn(dir, 180)
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, node1_connect))
-		if(target.initialize_directions & get_dir(target, src))
-			node1 = target
-			break
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, node2_connect))
-		if(target.initialize_directions & get_dir(target, src))
-			node2 = target
-			break
-
+	node1 = find_node(turn(dir, 180))
+	node2 = find_node(dir)
 	update_icon()
 
 /obj/machinery/atmospherics/binary/Destroy()

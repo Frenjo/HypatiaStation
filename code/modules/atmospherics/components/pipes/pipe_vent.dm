@@ -27,13 +27,7 @@
 	initialize_directions = dir
 
 /obj/machinery/atmospherics/pipe/vent/atmos_initialise()
-	var/connect_direction = dir
-
-	for(var/obj/machinery/atmospherics/target in get_step(src, connect_direction))
-		if(target.initialize_directions & get_dir(target, src))
-			node1 = target
-			break
-
+	node1 = find_node(dir)
 	update_icon()
 
 /obj/machinery/atmospherics/pipe/vent/Destroy()

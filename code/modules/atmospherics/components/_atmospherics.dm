@@ -46,6 +46,24 @@ Pipelines + Other Objects -> Pipe network
 	else if(dir == (EAST | WEST))
 		dir = EAST
 
+// Returns the machine that this connects to in the provided direction, or null if there isn't one.
+/obj/machinery/atmospherics/proc/find_node(direction)
+	RETURN_TYPE(/obj/machinery/atmospherics)
+
+	for(var/obj/machinery/atmospherics/target in get_step(src, direction))
+		if(target.initialize_directions & get_dir(target, src))
+			return target
+	return null
+
+// Splits the provided directions into a list of separate ones, which are always in the same order.
+/obj/machinery/atmospherics/proc/get_node_directions(directions)
+	RETURN_TYPE(/list)
+
+	. = list()
+	for(var/direction in GLOBL.cardinal)
+		if(directions & direction)
+			. += direction
+
 // Returns a list of everything that this is connected to, which can contain nulls.
 /obj/machinery/atmospherics/proc/get_nodes()
 	RETURN_TYPE(/list/obj/machinery/atmospherics)

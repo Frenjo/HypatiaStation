@@ -128,5 +128,10 @@ PROCESS_DEF(initialisation)
 /proc/dequeue_for_initialisation(atom/A)
 	GLOBL.queued_initialisations.Remove(A)
 
+// Initialises a newly created atom right away, for when something needs to use it before the queue would get to it.
+/proc/initialise_immediately(atom/A)
+	dequeue_for_initialisation(A)
+	global.PCinitialisation.initialise_atom(A, FALSE)
+
 /datum/process/initialisation/stat_entry()
 	return list("[length(GLOBL.queued_initialisations)] pending object\s")

@@ -14,11 +14,6 @@
 	icon_state = "cap[invisibility ? "-f" : ""]"
 
 /obj/machinery/atmospherics/mains_pipe/cap/atmos_initialise()
-	for(var/obj/machinery/atmospherics/mains_pipe/target in get_step(src, dir))
-		if(target.initialize_mains_directions & get_dir(target, src))
-			nodes[1] = target
-			break
-
 	..()
 
 	var/turf/T = loc	// hide if turf is not intact
