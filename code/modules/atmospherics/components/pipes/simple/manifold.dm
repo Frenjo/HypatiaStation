@@ -49,11 +49,6 @@
 	node3 = null
 	return ..()
 
-/obj/machinery/atmospherics/pipe/manifold/hide(i)
-	if(level == 1 && isopenturf(loc))
-		invisibility = i ? 101 : 0
-	update_icon()
-
 /obj/machinery/atmospherics/pipe/manifold/pipeline_expansion()
 	return list(node1, node2, node3)
 
@@ -216,11 +211,6 @@
 	node4 = null
 	return ..()
 
-/obj/machinery/atmospherics/pipe/manifold4w/hide(i)
-	if(level == 1 && isopenturf(loc))
-		invisibility = i ? 101 : 0
-	update_icon()
-
 /obj/machinery/atmospherics/pipe/manifold4w/pipeline_expansion()
 	return list(node1, node2, node3, node4)
 
@@ -255,16 +245,15 @@
 
 	else
 		icon_state = "manifold4w_ex"
-		var/icon/con = new /icon('icons/obj/pipes/manifold.dmi',"manifold4w_con") //Since 4-ways are supposed to be directionless, they need an overlay instead it seems.
-
+		// Since 4-ways are supposed to be directionless, they need overlays instead.
 		if(isnotnull(node1))
-			add_overlay(new /image(con, dir = 1))
+			add_overlay(image(icon, "manifold4w_con", dir = NORTH))
 		if(isnotnull(node2))
-			add_overlay(new /image(con, dir = 2))
+			add_overlay(image(icon, "manifold4w_con", dir = SOUTH))
 		if(isnotnull(node3))
-			add_overlay(new /image(con, dir = 4))
+			add_overlay(image(icon, "manifold4w_con", dir = EAST))
 		if(isnotnull(node4))
-			add_overlay(new /image(con, dir = 8))
+			add_overlay(image(icon, "manifold4w_con", dir = WEST))
 
 		if(isnull(node1) && isnull(node2) && isnull(node3) && isnull(node4))
 			src = null

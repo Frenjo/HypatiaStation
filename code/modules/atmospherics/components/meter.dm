@@ -12,12 +12,15 @@
 	)
 
 	var/obj/machinery/atmospherics/pipe/target = null
+	var/pipe_layer = PIPE_LAYER_DEFAULT // The layer of the pipe that this reads.
 	var/frequency = 0
 	var/id
 
 /obj/machinery/meter/initialise()
 	. = ..()
 	target = get_target()
+	if(istype(target))
+		offset_for_pipe_layer(src, pipe_layer, target.initialize_directions)
 
 /obj/machinery/meter/process()
 	if(isnull(target))
@@ -93,8 +96,7 @@
 				SPAN_INFO("You have unfastened \the [src]."),
 				"You hear a ratchet."
 			)
-			new /obj/item/pipe_meter(loc)
-			qdel(src)
+			disassemble()
 		return TRUE
 
 	return ..()
@@ -112,7 +114,21 @@
 	return t
 
 /obj/machinery/meter/proc/get_target()
-	return locate(/obj/machinery/atmospherics/pipe) in loc
+	return find_pipe_on_layer(loc, pipe_layer)
+
+// Turns this into a meter item.
+/obj/machinery/meter/proc/disassemble()
+	new /obj/item/pipe_meter(loc, pipe_layer)
+	qdel(src)
+
+// Returns a pipe on the provided turf that a meter could read from that layer, or null if there isn't one.
+/proc/find_pipe_on_layer(turf/location, pipe_layer)
+	RETURN_TYPE(/obj/machinery/atmospherics/pipe)
+
+	for(var/obj/machinery/atmospherics/pipe/pipe in location)
+		if(pipe.is_on_pipe_layer(pipe_layer))
+			return pipe
+	return null
 
 // TURF METER - REPORTS A TILE'S AIR CONTENTS
 /obj/machinery/meter/turf/get_target()

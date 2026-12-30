@@ -60,11 +60,6 @@
 	node2 = null
 	return ..()
 
-/obj/machinery/atmospherics/pipe/simple/hide(i)
-	if(level == 1 && isopenturf(loc))
-		invisibility = i ? 101 : 0
-	update_icon()
-
 /obj/machinery/atmospherics/pipe/simple/check_pressure(pressure)
 	var/datum/gas_mixture/environment = loc.return_air()
 

@@ -7,6 +7,7 @@
 
 .link.rpdFitting { display: flex; align-items: center; padding: 2px 4px; height: auto; }
 .rpdGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.rpdLayers { grid-template-columns: repeat(5, 1fr); }
 .rpdGrid .link { float: none; margin: 0; }
 .link.rpdDirection { height: auto; padding: 4px 0; }
 .rpdDirection .fabIcon { zoom: 2; margin: 0 auto; }

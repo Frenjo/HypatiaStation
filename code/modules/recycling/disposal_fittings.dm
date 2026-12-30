@@ -20,7 +20,7 @@
 	dispenser_dir = SOUTH
 	dispenser_delay = 1.5 SECONDS
 
-/decl/disposal_fitting/dispense(atom/location, dir = dispenser_dir, colour = null)
+/decl/disposal_fitting/dispense(atom/location, dir = dispenser_dir, colour = null, pipe_layer)
 	return new /obj/structure/disposalconstruct(location, type, dir)
 
 /decl/disposal_fitting/can_place_at(turf/location, mob/user)

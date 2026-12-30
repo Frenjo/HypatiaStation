@@ -11,8 +11,12 @@
 	var/dispenser_dir = NORTH
 	var/dispenser_delay = 1 SECOND // How long a dispenser machine has to wait after making one of these.
 
+	// The pipe layers that this can be on.
+	var/min_pipe_layer = PIPE_LAYER_DEFAULT
+	var/max_pipe_layer = PIPE_LAYER_DEFAULT
+
 // Creates and returns the unfastened version of this fitting, as if it came from a dispenser.
-/decl/dispenser_fitting/proc/dispense(atom/location, dir = dispenser_dir, colour = null)
+/decl/dispenser_fitting/proc/dispense(atom/location, dir = dispenser_dir, colour = null, pipe_layer = PIPE_LAYER_DEFAULT)
 	RETURN_TYPE(/obj)
 
 	CRASH("[type] doesn't override dispense()!")
@@ -35,6 +39,10 @@
 	. = list()
 	for(var/direction in GLOBL.cardinal)
 		. |= get_allowed_dir(direction)
+
+// Returns the closest pipe layer that this fitting can be on.
+/decl/dispenser_fitting/proc/get_allowed_pipe_layer(pipe_layer)
+	return clamp(pipe_layer, min_pipe_layer, max_pipe_layer)
 
 // Returns the fitting whose menu entry covers this one, which is only different for flipped fittings.
 /decl/dispenser_fitting/proc/get_menu_fitting()

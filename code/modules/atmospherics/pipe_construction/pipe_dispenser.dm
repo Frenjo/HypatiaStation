@@ -6,12 +6,16 @@
 	anchored = TRUE
 	var/unwrenched = 0
 	var/wait = 0
+	var/pipe_layer = PIPE_LAYER_DEFAULT // The layer that new pipes are set to.
 
 /obj/machinery/pipedispenser/attack_hand(mob/user)
 	if(..())
 		return
 
-	var/dat = ""
+	var/dat = "<b>Pipe layer:</b>"
+	for(var/i in PIPE_LAYER_MIN to PIPE_LAYER_MAX)
+		dat += i == pipe_layer ? " <b>[i]</b>" : " <A href='byond://?src=\ref[src];layer=[i]'>[i]</A>"
+	dat += "<BR><BR>"
 	var/category = null
 	for_no_type_check(var/decl/pipe_fitting/fitting, get_ordered_decls(/decl/pipe_fitting, "dispenser_order"))
 		if(category != fitting.dispenser_category)
@@ -38,10 +42,16 @@
 		var/decl/dispenser_fitting/fitting = get_dispenser_fitting(topic.get_path("make"), /decl/pipe_fitting)
 		if(wait || isnull(fitting))
 			return
-		fitting.dispense(loc)
+		fitting.dispense(loc, pipe_layer = pipe_layer)
 		wait = TRUE
 		spawn(fitting.dispenser_delay)
 			wait = FALSE
+
+	else if(topic.has("layer"))
+		var/new_layer = round(topic.get_num("layer"))
+		if(new_layer in PIPE_LAYER_MIN to PIPE_LAYER_MAX)
+			pipe_layer = new_layer
+			updateUsrDialog()
 
 /obj/machinery/pipedispenser/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))

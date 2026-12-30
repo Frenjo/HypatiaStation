@@ -26,6 +26,7 @@
 	var/modes = RPD_MODE_BUILD | RPD_MODE_WRENCH | RPD_MODE_DESTROY
 	var/build_delay = 0.4 SECONDS
 	var/colour = "grey" // The name of the colour for new and painted pipes, see pipe_colours.
+	var/pipe_layer = PIPE_LAYER_DEFAULT // The layer for new pipes. Some fittings use the closest one that they can be on instead.
 
 	var/decl/dispenser_fitting/fitting
 	var/fitting_dir = NORTH
@@ -105,6 +106,7 @@
 	var/decl/dispenser_fitting/new_fitting = fitting
 	var/new_dir = fitting_dir
 	var/new_colour = colour
+	var/new_layer = pipe_layer
 	if(!new_fitting.can_place_at(location, user))
 		return
 
@@ -115,7 +117,7 @@
 		return
 
 	playsound(src, 'sound/items/Deconstruct.ogg', 50, 1)
-	var/obj/built = new_fitting.dispense(location, new_dir, GLOBL.pipe_colours[new_colour])
+	var/obj/built = new_fitting.dispense(location, new_dir, GLOBL.pipe_colours[new_colour], new_layer)
 	built.add_fingerprint(user)
 
 	if(modes & RPD_MODE_WRENCH)
@@ -135,7 +137,8 @@
 		"is_disposal" = is_disposal,
 		"categories" = get_category_data(is_disposal ? /decl/disposal_fitting : /decl/pipe_fitting),
 		"directions" = get_direction_data(),
-		"colours" = is_disposal ? null : get_colour_data()
+		"colours" = is_disposal ? null : get_colour_data(),
+		"layers" = is_disposal ? null : get_layer_data()
 	)
 
 	ui = global.PCnanoui.try_update_ui(user, src, ui_key, ui, data)
@@ -185,6 +188,14 @@
 	for(var/colour_name in GLOBL.pipe_colours)
 		. += list(alist("name" = colour_name, "hex" = GLOBL.pipe_colours[colour_name] || "#808080", "selected" = colour == colour_name))
 
+/obj/item/rpd/proc/get_layer_data()
+	RETURN_TYPE(/list)
+
+	. = list()
+	var/selected_layer = fitting.get_allowed_pipe_layer(pipe_layer)
+	for(var/i in PIPE_LAYER_MIN to PIPE_LAYER_MAX)
+		. += list(alist("number" = i, "allowed" = fitting.get_allowed_pipe_layer(i) == i, "selected" = i == selected_layer))
+
 /obj/item/rpd/can_handle_topic(mob/user)
 	. = ..()
 	if(!.)
@@ -204,6 +215,11 @@
 		var/colour_name = topic.get_str("colour")
 		if(colour_name in GLOBL.pipe_colours)
 			colour = colour_name
+
+	else if(topic.has("layer"))
+		var/new_layer = round(topic.get_num("layer"))
+		if(new_layer in PIPE_LAYER_MIN to PIPE_LAYER_MAX)
+			pipe_layer = new_layer
 
 	else if(topic.has("disposal"))
 		var/is_disposal = topic.get_num("disposal")

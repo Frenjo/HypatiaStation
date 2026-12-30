@@ -9,21 +9,13 @@
 	volume = 35
 
 	dir = SOUTH
-	initialize_directions = NORTH
+	initialize_directions = SOUTH
 
 	var/obj/machinery/atmospherics/node
 
 /obj/machinery/atmospherics/pipe/cap/initialise()
 	. = ..()
-	switch(dir)
-		if(SOUTH)
-		 initialize_directions = NORTH
-		if(NORTH)
-		 initialize_directions = SOUTH
-		if(WEST)
-		 initialize_directions = EAST
-		if(EAST)
-		 initialize_directions = WEST
+	initialize_directions = dir
 
 /obj/machinery/atmospherics/pipe/cap/atmos_initialise()
 	node = find_node(dir)
@@ -36,11 +28,6 @@
 	node?.disconnect(src)
 	node = null
 	return ..()
-
-/obj/machinery/atmospherics/pipe/cap/hide(i)
-	if(level == 1 && isopenturf(loc))
-		invisibility = i ? 101 : 0
-	update_icon()
 
 /obj/machinery/atmospherics/pipe/cap/pipeline_expansion()
 	return list(node)

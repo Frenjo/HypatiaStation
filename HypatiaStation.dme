@@ -1255,6 +1255,7 @@
 #include "code\modules\atmospherics\components\binary\valve.dm"
 #include "code\modules\atmospherics\components\binary\volume_pump.dm"
 #include "code\modules\atmospherics\components\pipes\_pipe.dm"
+#include "code\modules\atmospherics\components\pipes\layer_adapter.dm"
 #include "code\modules\atmospherics\components\pipes\pipe_vent.dm"
 #include "code\modules\atmospherics\components\pipes\tank.dm"
 #include "code\modules\atmospherics\components\pipes\mains\_mains.dm"

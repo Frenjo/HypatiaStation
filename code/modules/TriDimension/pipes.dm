@@ -46,11 +46,6 @@
 		if(SOUTHWEST)
 			initialize_directions = SOUTH
 
-/obj/machinery/atmospherics/pipe/zpipe/hide(i)
-	if(level == 1 && isopenturf(loc))
-		invisibility = i ? 101 : 0
-	update_icon()
-
 /obj/machinery/atmospherics/pipe/zpipe/check_pressure(pressure)
 	var/datum/gas_mixture/environment = loc.return_air()
 
@@ -118,7 +113,7 @@
 			var/turf/above = locate(src.x, src.y, controller.up_target)
 			if(above)
 				for(var/obj/machinery/atmospherics/target in above)
-					if(target.initialize_directions && istype(target, /obj/machinery/atmospherics/pipe/zpipe/down))
+					if(target.initialize_directions && target.is_on_pipe_layer(pipe_layer) && istype(target, /obj/machinery/atmospherics/pipe/zpipe/down))
 						node2 = target
 						break
 
@@ -145,7 +140,7 @@
 			var/turf/below = locate(src.x, src.y, controller.down_target)
 			if(below)
 				for(var/obj/machinery/atmospherics/target in below)
-					if(target.initialize_directions && istype(target, /obj/machinery/atmospherics/pipe/zpipe/up))
+					if(target.initialize_directions && target.is_on_pipe_layer(pipe_layer) && istype(target, /obj/machinery/atmospherics/pipe/zpipe/up))
 						node2 = target
 						break
 

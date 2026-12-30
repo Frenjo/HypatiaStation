@@ -10,6 +10,22 @@ Pipelines + Other Objects -> Pipe network
 
 */
 
+// The icon files with sprites for each pipe layer, which replace the one that they're listed under.
+GLOBAL_GLOBL_ALIST_INIT(pipe_layer_icons, list(
+	'icons/obj/pipes/pipes.dmi' = list(
+		'icons/obj/pipes/layers/pipes_1.dmi', 'icons/obj/pipes/layers/pipes_2.dmi', 'icons/obj/pipes/pipes.dmi',
+		'icons/obj/pipes/layers/pipes_4.dmi', 'icons/obj/pipes/layers/pipes_5.dmi'
+	),
+	'icons/obj/pipes/manifold.dmi' = list(
+		'icons/obj/pipes/layers/manifold_1.dmi', 'icons/obj/pipes/layers/manifold_2.dmi', 'icons/obj/pipes/manifold.dmi',
+		'icons/obj/pipes/layers/manifold_4.dmi', 'icons/obj/pipes/layers/manifold_5.dmi'
+	),
+	'icons/obj/pipes/insulated.dmi' = list(
+		'icons/obj/pipes/layers/insulated_1.dmi', 'icons/obj/pipes/layers/insulated_2.dmi', 'icons/obj/pipes/insulated.dmi',
+		'icons/obj/pipes/layers/insulated_4.dmi', 'icons/obj/pipes/layers/insulated_5.dmi'
+	)
+))
+
 /obj/machinery/atmospherics
 	anchored = TRUE
 
@@ -23,6 +39,9 @@ Pipelines + Other Objects -> Pipe network
 	var/initialize_directions = 0
 	var/pipe_color
 
+	var/pipe_layer = PIPE_LAYER_DEFAULT // This only connects to others on the same layer.
+	var/joins_layers = FALSE // Whether this connects to every layer instead.
+
 	// Whether using a wrench on this tries to unfasten it, see can_unwrench().
 	var/unwrenchable = FALSE
 
@@ -34,7 +53,44 @@ Pipelines + Other Objects -> Pipe network
 
 /obj/machinery/atmospherics/late_initialise()
 	. = ..()
+	update_pipe_layer()
 	atmos_initialise()
+
+// Moves this to where its layer is on the tile. Anything on the default layer is already in the right place.
+/obj/machinery/atmospherics/proc/update_pipe_layer()
+	if(pipe_layer == PIPE_LAYER_DEFAULT)
+		return
+
+	layer = initial(layer) + (pipe_layer - PIPE_LAYER_DEFAULT) * 0.001 // Keeps the ones sharing a tile in order.
+	var/list/layer_icons = GLOBL.pipe_layer_icons[initial(icon)]
+	if(isnotnull(layer_icons))
+		icon = layer_icons[pipe_layer]
+		return
+
+	offset_for_pipe_layer(src, pipe_layer, initialize_directions)
+	underlays.Cut()
+	if(!pixel_x || !pixel_y)
+		return
+	// Moving both ways leaves a gap between this and the pipes on one side of it, so this fills it in.
+	for(var/direction in get_node_directions(initialize_directions))
+		var/image/stub = image(GLOBL.pipe_layer_icons['icons/obj/pipes/pipes.dmi'][pipe_layer], "cap", dir = direction)
+		stub.pixel_x = -pixel_x
+		stub.pixel_y = -pixel_y
+		underlays += stub
+
+// Moves something to line up with a pipe on the provided layer, which goes in the provided directions.
+/proc/offset_for_pipe_layer(atom/A, pipe_layer, directions)
+	if(pipe_layer == PIPE_LAYER_DEFAULT) // These can have offsets from the map.
+		return
+
+	var/offset = (pipe_layer - PIPE_LAYER_DEFAULT) * PIPE_LAYER_OFFSET
+	A.pixel_x = (directions & (NORTH | SOUTH)) ? offset : 0
+	A.pixel_y = (directions & (EAST | WEST)) ? offset : 0
+
+/obj/machinery/atmospherics/get_examine_text()
+	. = ..()
+	if(pipe_layer != PIPE_LAYER_DEFAULT)
+		. += SPAN_INFO("It is on pipe layer <em>[pipe_layer]</em>.")
 
 /obj/machinery/atmospherics/proc/atmos_initialise()
 	return
@@ -51,9 +107,25 @@ Pipelines + Other Objects -> Pipe network
 	RETURN_TYPE(/obj/machinery/atmospherics)
 
 	for(var/obj/machinery/atmospherics/target in get_step(src, direction))
-		if(target.initialize_directions & get_dir(target, src))
+		if(can_connect_to(target))
 			return target
 	return null
+
+// The same as find_node(), but returns a list of everything on that side for machines which join layers.
+/obj/machinery/atmospherics/proc/find_nodes(direction)
+	RETURN_TYPE(/list/obj/machinery/atmospherics)
+
+	. = list()
+	for(var/obj/machinery/atmospherics/target in get_step(src, direction))
+		if(can_connect_to(target))
+			. += target
+
+// Returns TRUE if the provided machine, which is next to this, faces this and is on a layer that this can connect to.
+/obj/machinery/atmospherics/proc/can_connect_to(obj/machinery/atmospherics/target)
+	return (target.initialize_directions & get_dir(target, src)) && (target.is_on_pipe_layer(pipe_layer) || joins_layers)
+
+/obj/machinery/atmospherics/proc/is_on_pipe_layer(layer_to_check)
+	return pipe_layer == layer_to_check || joins_layers
 
 // Splits the provided directions into a list of separate ones, which are always in the same order.
 /obj/machinery/atmospherics/proc/get_node_directions(directions)

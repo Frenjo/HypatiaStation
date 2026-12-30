@@ -46,6 +46,12 @@ GLOBAL_GLOBL_ALIST_INIT(pipe_colours, list(
 /obj/machinery/atmospherics/pipe/proc/pipeline_expansion()
 	return null
 
+// Pipes that can go under floors can't be seen while there's a tile over them.
+/obj/machinery/atmospherics/pipe/hide(i)
+	if(level == 1 && isopenturf(loc))
+		invisibility = i ? 101 : 0
+	update_icon()
+
 /obj/machinery/atmospherics/pipe/get_nodes()
 	return pipeline_expansion()
 
@@ -86,5 +92,4 @@ GLOBAL_GLOBL_ALIST_INIT(pipe_colours, list(
 /obj/machinery/atmospherics/pipe/on_disassembled()
 	for(var/obj/machinery/meter/meter in loc)
 		if(meter.target == src)
-			new /obj/item/pipe_meter(loc)
-			qdel(meter)
+			meter.disassemble()

@@ -18,22 +18,30 @@
 	level = 2
 
 	var/decl/pipe_fitting/fitting // What this turns into when it's fastened.
+	var/pipe_layer = PIPE_LAYER_DEFAULT // The layer that this will be on when it's fastened.
 	var/pipename // The name of the machine that this was made from, if any.
 
-/obj/item/pipe/New(loc, fitting_type = /decl/pipe_fitting/simple, new_dir = NORTH, obj/machinery/atmospherics/make_from = null)
+/obj/item/pipe/New(loc, fitting_type = /decl/pipe_fitting/simple, new_dir = NORTH, new_layer = PIPE_LAYER_DEFAULT, obj/machinery/atmospherics/make_from = null)
 	. = ..()
 	if(isnotnull(make_from))
 		fitting_type = get_pipe_fitting_type(make_from)
 		new_dir = make_from.dir
+		new_layer = make_from.pipe_layer
 		pipename = make_from.name
 		color = make_from.color
 
 	fitting = GET_DECL_INSTANCE(fitting_type)
 	name = "[fitting.name] fitting"
 	icon_state = fitting.icon_state
+	pipe_layer = fitting.get_allowed_pipe_layer(new_layer)
 	set_dir(new_dir)
 	pixel_x = rand(-5, 5)
 	pixel_y = rand(-5, 5)
+
+/obj/item/pipe/get_examine_text()
+	. = ..()
+	if(fitting.min_pipe_layer != fitting.max_pipe_layer)
+		. += SPAN_INFO("It is set to pipe layer <em>[pipe_layer]</em>.")
 
 // Rotates the pipe item clockwise.
 /obj/item/pipe/verb/rotate()
@@ -62,16 +70,13 @@
 // Turns this into the machine that it's for, unless there's already something in the way.
 /obj/item/pipe/proc/fasten(obj/item/tool, mob/user)
 	set_dir(fitting.get_allowed_dir(dir))
-	var/pipe_directions = get_pipe_end_directions(dir, fitting.ends | fitting.heat_ends)
-	for(var/obj/machinery/atmospherics/machine in loc)
-		if(machine.initialize_directions & pipe_directions) // Matches at least one direction on either type of pipe.
-			to_chat(user, SPAN_WARNING("There is already a pipe at that location."))
-			return
+	if(!fitting.has_room_at(loc, dir, pipe_layer, user))
+		return
 
 	var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 	if(!wrench.do_job(tool, user, src))
 		return
-	if(!fitting.build(loc, dir, color, pipename))
+	if(!fitting.build(loc, dir, color, pipename, pipe_layer))
 		to_chat(user, SPAN_WARNING("There's nothing to connect \the [src] to!"))
 		return
 
@@ -93,14 +98,27 @@
 	item_state = "buildpipe"
 	w_class = WEIGHT_CLASS_BULKY
 
+	var/pipe_layer = PIPE_LAYER_DEFAULT // The layer of the pipe that this will read.
+
+/obj/item/pipe_meter/New(loc, new_layer = PIPE_LAYER_DEFAULT)
+	. = ..()
+	pipe_layer = new_layer
+
+/obj/item/pipe_meter/get_examine_text()
+	. = ..()
+	. += SPAN_INFO("It is set to pipe layer <em>[pipe_layer]</em>.")
+
 /obj/item/pipe_meter/attack_tool(obj/item/tool, mob/user)
 	if(iswrench(tool))
-		if(!locate(/obj/machinery/atmospherics/pipe, loc))
+		// This uses whichever pipe is there if none of them are on the right layer.
+		var/obj/machinery/atmospherics/pipe/pipe = find_pipe_on_layer(loc, pipe_layer) || locate(/obj/machinery/atmospherics/pipe) in loc
+		if(isnull(pipe))
 			to_chat(user, SPAN_WARNING("You need to fasten it to a pipe."))
 			return TRUE
 		var/decl/tool/wrench/wrench = GET_DECL_INSTANCE(__IMPLIED_TYPE__)
 		if(wrench.do_job(tool, user, src, message = SPAN_NOTICE("You fasten the meter to the pipe.")))
-			new /obj/machinery/meter(loc)
+			var/obj/machinery/meter/meter = new /obj/machinery/meter(loc)
+			meter.pipe_layer = pipe.pipe_layer
 			qdel(src)
 		return TRUE
 	return ..()

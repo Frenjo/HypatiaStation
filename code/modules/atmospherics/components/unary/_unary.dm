@@ -53,6 +53,7 @@
 		disconnect(node)
 	set_dir(new_dir)
 	initialize_directions = dir
+	update_pipe_layer()
 	connect_to_neighbours()
 
 /obj/machinery/atmospherics/unary/get_nodes()

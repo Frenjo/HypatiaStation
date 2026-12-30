@@ -30,6 +30,12 @@ Used In File(s): \code\modules\atmospherics\pipe_construction\rapid_pipe_dispens
 		</div>
 		{{if !is_disposal}}
 			<div class="fabPanel">
+				<h3>Layer</h3>
+				<div class="rpdGrid rpdLayers">
+					{{for layers}}{{:~link(number, null, {'layer' : number}, allowed ? null : 'disabled', selected ? 'selected' : '')}}{{/for}}
+				</div>
+			</div>
+			<div class="fabPanel">
 				<h3>Colour</h3>
 				<div class="rpdGrid">
 					{{for colours}}{{:~link('<span class="rpdSwatch" style="background: ' + hex + ';"></span>' + name, null, {'colour' : name}, null, 'rpdColour' + (selected ? ' selected' : ''))}}{{/for}}

@@ -21,8 +21,11 @@
 	var/hides_under_floors = TRUE // Whether the machine goes underneath floor tiles if it's built on plating.
 	var/fits_in_girders = FALSE
 
-/decl/pipe_fitting/dispense(atom/location, dir = dispenser_dir, colour = null)
-	var/obj/item/pipe/pipe = new /obj/item/pipe(location, type, dir)
+	min_pipe_layer = PIPE_LAYER_MIN
+	max_pipe_layer = PIPE_LAYER_MAX
+
+/decl/pipe_fitting/dispense(atom/location, dir = dispenser_dir, colour = null, pipe_layer = PIPE_LAYER_DEFAULT)
+	var/obj/item/pipe/pipe = new /obj/item/pipe(location, type, dir, pipe_layer)
 	if(keeps_colour)
 		pipe.color = colour
 	return pipe
@@ -64,10 +67,25 @@
 	if(which_ends & PIPE_END_ANTICLOCKWISE)
 		. |= turn(dir, 90)
 
+// Returns TRUE if nothing that's already built on the provided turf is in the way, otherwise tells the user what is.
+/decl/pipe_fitting/proc/has_room_at(turf/location, dir, pipe_layer, mob/user)
+	var/obj/machinery/atmospherics/machine_type = constructed_path
+	var/is_device = !ispath(constructed_path, /obj/machinery/atmospherics/pipe)
+	var/pipe_directions = get_pipe_end_directions(dir, ends | heat_ends)
+	for(var/obj/machinery/atmospherics/machine in location)
+		if((machine.initialize_directions & pipe_directions) && (machine.is_on_pipe_layer(pipe_layer) || machine_type::joins_layers)) // Matches at least one direction on either type of pipe.
+			to_chat(user, SPAN_WARNING("There is already a pipe at that location."))
+			return FALSE
+		if(is_device && machine.pipe_layer != pipe_layer && !istype(machine, /obj/machinery/atmospherics/pipe)) // Pipes can go past a device, but two of them would overlap.
+			to_chat(user, SPAN_WARNING("\The [machine] is in the way."))
+			return FALSE
+	return TRUE
+
 // Builds the machine on the provided turf and connects it to its neighbours.
 // Returns FALSE if it couldn't be built because there was nothing to connect it to.
-/decl/pipe_fitting/proc/build(turf/location, dir, colour, custom_name)
+/decl/pipe_fitting/proc/build(turf/location, dir, colour, custom_name, pipe_layer = PIPE_LAYER_DEFAULT)
 	var/obj/machinery/atmospherics/machine = new constructed_path(location)
+	machine.pipe_layer = pipe_layer
 	if(keeps_colour)
 		machine.color = colour
 	if(keeps_name && custom_name)
@@ -97,6 +115,11 @@
 	if(isnotnull(closest.bent_type) && !(machine.initialize_directions in list(NORTH | SOUTH, EAST | WEST)))
 		return closest.bent_type
 	return closest.type
+
+// Anything that's wider than a pipe.
+/decl/pipe_fitting/device
+	min_pipe_layer = PIPE_LAYER_DEVICE_MIN
+	max_pipe_layer = PIPE_LAYER_DEVICE_MAX
 
 /*
  * Regular Pipes
@@ -139,6 +162,8 @@
 	dispenser_category = "Regular pipes"
 
 /decl/pipe_fitting/valve
+	parent_type = /decl/pipe_fitting/device
+
 	name = "mvalve"
 	icon_state = "mvalve"
 	constructed_path = /obj/machinery/atmospherics/binary/valve
@@ -152,7 +177,7 @@
 	name = "pipe cap"
 	icon_state = "cap"
 	constructed_path = /obj/machinery/atmospherics/pipe/cap
-	ends = PIPE_END_BACK
+	ends = PIPE_END_FRONT
 	keeps_name = FALSE
 	hides_under_floors = FALSE
 
@@ -174,6 +199,8 @@
 	dispenser_category = "Regular pipes"
 
 /decl/pipe_fitting/tvalve
+	parent_type = /decl/pipe_fitting/device
+
 	name = "t-valve"
 	icon_state = "mtvalve"
 	constructed_path = /obj/machinery/atmospherics/trinary/tvalve
@@ -203,63 +230,89 @@
 	dispenser_name = "Downward Pipe"
 	dispenser_category = "Regular pipes"
 
+/decl/pipe_fitting/layer_adapter
+	name = "layer adapter"
+	icon_state = "layer_adapter"
+	constructed_path = /obj/machinery/atmospherics/pipe/layer_adapter
+	rotation = PIPE_ROTATE_TWO_WAY
+	keeps_colour = TRUE
+
+	min_pipe_layer = PIPE_LAYER_DEFAULT
+	max_pipe_layer = PIPE_LAYER_DEFAULT
+
+	dispenser_order = 10
+	dispenser_name = "Layer Adapter"
+	dispenser_category = "Regular pipes"
+
 /*
  * Devices
  */
 /decl/pipe_fitting/connector
+	parent_type = /decl/pipe_fitting/device
+
 	name = "connector"
 	icon_state = "connector"
 	constructed_path = /obj/machinery/atmospherics/unary/portables_connector
 	ends = PIPE_END_FRONT
 
-	dispenser_order = 10
+	dispenser_order = 11
 	dispenser_name = "Connector"
 	dispenser_category = "Devices"
 
 /decl/pipe_fitting/vent
+	parent_type = /decl/pipe_fitting/device
+
 	name = "uvent"
 	icon_state = "uvent"
 	constructed_path = /obj/machinery/atmospherics/unary/vent_pump
 	ends = PIPE_END_FRONT
 
-	dispenser_order = 11
+	dispenser_order = 12
 	dispenser_name = "Unary Vent"
 	dispenser_category = "Devices"
 
 /decl/pipe_fitting/pump
+	parent_type = /decl/pipe_fitting/device
+
 	name = "pump"
 	icon_state = "pump"
 	constructed_path = /obj/machinery/atmospherics/binary/pump
 
-	dispenser_order = 12
+	dispenser_order = 13
 	dispenser_name = "Gas Pump"
 	dispenser_category = "Devices"
 
 /decl/pipe_fitting/passive_gate
+	parent_type = /decl/pipe_fitting/device
+
 	name = "passive gate"
 	icon_state = "passivegate"
 	constructed_path = /obj/machinery/atmospherics/binary/pump/passive_gate
 
-	dispenser_order = 13
+	dispenser_order = 14
 	dispenser_name = "Passive Gate"
 	dispenser_category = "Devices"
 
 /decl/pipe_fitting/volume_pump
+	parent_type = /decl/pipe_fitting/device
+
 	name = "volume pump"
 	icon_state = "volumepump"
 	constructed_path = /obj/machinery/atmospherics/binary/pump/volume
 
-	dispenser_order = 14
+	dispenser_order = 15
 	dispenser_name = "Volume Pump"
 	dispenser_category = "Devices"
 
 /decl/pipe_fitting/scrubber
+	parent_type = /decl/pipe_fitting/device
+
 	name = "scrubber"
 	icon_state = "scrubber"
 	constructed_path = /obj/machinery/atmospherics/unary/vent_scrubber
 	ends = PIPE_END_FRONT
 
-	dispenser_order = 15
+	dispenser_order = 16
 	dispenser_name = "Scrubber"
 	dispenser_category = "Devices"
 
@@ -268,31 +321,35 @@
 	icon_state = "meter"
 	rotation = PIPE_ROTATE_ONE_WAY
 
-	dispenser_order = 16
+	dispenser_order = 17
 	dispenser_name = "Meter"
 	dispenser_category = "Devices"
 	dispenser_delay = 1.5 SECONDS
 
-/decl/pipe_fitting/meter/dispense(atom/location, dir, colour)
-	return new /obj/item/pipe_meter(location)
+/decl/pipe_fitting/meter/dispense(atom/location, dir, colour, pipe_layer = PIPE_LAYER_DEFAULT)
+	return new /obj/item/pipe_meter(location, pipe_layer)
 
 /decl/pipe_fitting/filter
+	parent_type = /decl/pipe_fitting/device
+
 	name = "gas filter"
 	icon_state = "filter"
 	constructed_path = /obj/machinery/atmospherics/trinary/filter
 	ends = PIPE_END_FRONT | PIPE_END_BACK | PIPE_END_CLOCKWISE
 
-	dispenser_order = 17
+	dispenser_order = 18
 	dispenser_name = "Gas Filter"
 	dispenser_category = "Devices"
 
 /decl/pipe_fitting/mixer
+	parent_type = /decl/pipe_fitting/device
+
 	name = "gas mixer"
 	icon_state = "mixer"
 	constructed_path = /obj/machinery/atmospherics/trinary/mixer
 	ends = PIPE_END_FRONT | PIPE_END_BACK | PIPE_END_CLOCKWISE
 
-	dispenser_order = 18
+	dispenser_order = 19
 	dispenser_name = "Gas Mixer"
 	dispenser_category = "Devices"
 
@@ -310,7 +367,10 @@
 	keeps_name = FALSE
 	hides_under_floors = FALSE
 
-	dispenser_order = 19
+	min_pipe_layer = PIPE_LAYER_DEFAULT
+	max_pipe_layer = PIPE_LAYER_DEFAULT
+
+	dispenser_order = 20
 	dispenser_name = "Pipe"
 	dispenser_category = "Heat exchange"
 
@@ -320,7 +380,7 @@
 	rotation = PIPE_ROTATE_DIAGONAL
 	bent_type = null
 
-	dispenser_order = 20
+	dispenser_order = 21
 	dispenser_name = "Bent Pipe"
 	dispenser_dir = NORTHEAST
 
@@ -333,7 +393,7 @@
 	rotation = PIPE_ROTATE_ANY
 	bent_type = null
 
-	dispenser_order = 21
+	dispenser_order = 22
 	dispenser_name = "Junction"
 
 /decl/pipe_fitting/heat_exchanger
@@ -342,7 +402,10 @@
 	constructed_path = /obj/machinery/atmospherics/unary/heat_exchanger
 	ends = PIPE_END_FRONT
 
-	dispenser_order = 22
+	min_pipe_layer = PIPE_LAYER_DEFAULT
+	max_pipe_layer = PIPE_LAYER_DEFAULT
+
+	dispenser_order = 23
 	dispenser_name = "Heat Exchanger"
 	dispenser_category = "Heat exchange"
 
@@ -357,7 +420,7 @@
 	bent_type = /decl/pipe_fitting/insulated/bent
 	keeps_name = FALSE
 
-	dispenser_order = 23
+	dispenser_order = 24
 	dispenser_name = "Pipe"
 	dispenser_category = "Insulated pipes"
 
@@ -367,6 +430,6 @@
 	rotation = PIPE_ROTATE_DIAGONAL
 	bent_type = null
 
-	dispenser_order = 24
+	dispenser_order = 25
 	dispenser_name = "Bent Pipe"
 	dispenser_dir = NORTHEAST
