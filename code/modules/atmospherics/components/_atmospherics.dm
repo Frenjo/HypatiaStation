@@ -42,6 +42,8 @@ GLOBAL_GLOBL_ALIST_INIT(pipe_layer_icons, list(
 	var/pipe_layer = PIPE_LAYER_DEFAULT // This only connects to others on the same layer.
 	var/joins_layers = FALSE // Whether this connects to every layer instead.
 
+	var/paintable = FALSE // Whether this can be painted. If so, it also keeps its colour when it's unfastened and fastened again.
+
 	// Whether using a wrench on this tries to unfasten it, see can_unwrench().
 	var/unwrenchable = FALSE
 
@@ -73,10 +75,17 @@ GLOBAL_GLOBL_ALIST_INIT(pipe_layer_icons, list(
 		return
 	// Moving both ways leaves a gap between this and the pipes on one side of it, so this fills it in.
 	for(var/direction in get_node_directions(initialize_directions))
-		var/image/stub = image(GLOBL.pipe_layer_icons['icons/obj/pipes/pipes.dmi'][pipe_layer], "cap", dir = direction)
+		var/image/stub = get_pipe_stub(GLOBL.pipe_layer_icons['icons/obj/pipes/pipes.dmi'][pipe_layer], "cap", direction)
 		stub.pixel_x = -pixel_x
 		stub.pixel_y = -pixel_y
 		underlays += stub
+
+// Returns an image of a pipe end which points in the provided direction.
+// This only contains that direction, as overlays which face south get drawn facing the same way as whatever they're on.
+/proc/get_pipe_stub(stub_icon, stub_state, direction)
+	RETURN_TYPE(/image)
+
+	return image(icon(stub_icon, stub_state, direction))
 
 // Moves something to line up with a pipe on the provided layer, which goes in the provided directions.
 /proc/offset_for_pipe_layer(atom/A, pipe_layer, directions)

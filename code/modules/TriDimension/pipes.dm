@@ -3,10 +3,6 @@
 ////////////////////////////
 /obj/machinery/atmospherics/pipe/zpipe
 		icon = 'icons/obj/structures/structures.dmi'
-		icon_state = "up"
-
-		name = "upwards pipe"
-		desc = "A pipe segment to connect upwards."
 
 		volume = 70
 
@@ -45,6 +41,22 @@
 			initialize_directions = EAST
 		if(SOUTHWEST)
 			initialize_directions = SOUTH
+
+/obj/machinery/atmospherics/pipe/zpipe/atmos_initialise()
+	node1 = find_node(initialize_directions)
+
+	var/obj/effect/landmark/zcontroller/controller = locate() in locate(1, 1, z)
+	if(isnotnull(controller))
+		node2 = find_linked_pipe(controller)
+
+	var/turf/T = loc // hide if turf is not intact
+	hide(T.intact)
+
+// Returns the pipe on another level that this connects to, which depends on whether this goes up or down.
+/obj/machinery/atmospherics/pipe/zpipe/proc/find_linked_pipe(obj/effect/landmark/zcontroller/controller)
+	RETURN_TYPE(/obj/machinery/atmospherics/pipe/zpipe)
+
+	return null
 
 /obj/machinery/atmospherics/pipe/zpipe/check_pressure(pressure)
 	var/datum/gas_mixture/environment = loc.return_air()
@@ -97,52 +109,26 @@
 // the elusive up pipe //
 /////////////////////////
 /obj/machinery/atmospherics/pipe/zpipe/up
-	icon = 'icons/obj/structures/structures.dmi'
 	icon_state = "up"
 
 	name = "upwards pipe"
 	desc = "A pipe segment to connect upwards."
 
-/obj/machinery/atmospherics/pipe/zpipe/up/atmos_initialise()
-	normalise_dir()
-	node1 = find_node(initialize_directions)
-
-	var/turf/controllerlocation = locate(1, 1, src.z)
-	for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)
-		if(controller.up)
-			var/turf/above = locate(src.x, src.y, controller.up_target)
-			if(above)
-				for(var/obj/machinery/atmospherics/target in above)
-					if(target.initialize_directions && target.is_on_pipe_layer(pipe_layer) && istype(target, /obj/machinery/atmospherics/pipe/zpipe/down))
-						node2 = target
-						break
-
-	var/turf/T = src.loc	// hide if turf is not intact
-	hide(T.intact)
+// Returns the downwards pipe on the level above that this connects to, or null if there isn't one.
+/obj/machinery/atmospherics/pipe/zpipe/up/find_linked_pipe(obj/effect/landmark/zcontroller/controller)
+	if(controller.up)
+		return find_pipe_on_layer(locate(x, y, controller.up_target), pipe_layer, /obj/machinery/atmospherics/pipe/zpipe/down)
 
 ///////////////////////
 // and the down pipe //
 ///////////////////////
 /obj/machinery/atmospherics/pipe/zpipe/down
-	icon = 'icons/obj/structures/structures.dmi'
 	icon_state = "down"
 
 	name = "downwards pipe"
 	desc = "A pipe segment to connect downwards."
 
-/obj/machinery/atmospherics/pipe/zpipe/down/atmos_initialise()
-	normalise_dir()
-	node1 = find_node(initialize_directions)
-
-	var/turf/controllerlocation = locate(1, 1, src.z)
-	for(var/obj/effect/landmark/zcontroller/controller in controllerlocation)
-		if(controller.down)
-			var/turf/below = locate(src.x, src.y, controller.down_target)
-			if(below)
-				for(var/obj/machinery/atmospherics/target in below)
-					if(target.initialize_directions && target.is_on_pipe_layer(pipe_layer) && istype(target, /obj/machinery/atmospherics/pipe/zpipe/up))
-						node2 = target
-						break
-
-	var/turf/T = src.loc	// hide if turf is not intact
-	hide(T.intact)
+// Returns the upwards pipe on the level below that this connects to, or null if there isn't one.
+/obj/machinery/atmospherics/pipe/zpipe/down/find_linked_pipe(obj/effect/landmark/zcontroller/controller)
+	if(controller.down)
+		return find_pipe_on_layer(locate(x, y, controller.down_target), pipe_layer, /obj/machinery/atmospherics/pipe/zpipe/up)

@@ -9,6 +9,7 @@
 		/obj/item/flash,
 		/obj/item/fire_extinguisher,
 		/obj/item/rcd/robot,
+		/obj/item/rpd,
 		/obj/item/welding_torch/industrial,
 		/obj/item/screwdriver,
 		/obj/item/wrench,

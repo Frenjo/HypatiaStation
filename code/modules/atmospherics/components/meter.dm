@@ -121,12 +121,12 @@
 	new /obj/item/pipe_meter(loc, pipe_layer)
 	qdel(src)
 
-// Returns a pipe on the provided turf that a meter could read from that layer, or null if there isn't one.
-/proc/find_pipe_on_layer(turf/location, pipe_layer)
+// Returns a pipe of the provided type which is on that layer of the provided turf, or null if there isn't one.
+/proc/find_pipe_on_layer(turf/location, pipe_layer, pipe_type = /obj/machinery/atmospherics/pipe)
 	RETURN_TYPE(/obj/machinery/atmospherics/pipe)
 
 	for(var/obj/machinery/atmospherics/pipe/pipe in location)
-		if(pipe.is_on_pipe_layer(pipe_layer))
+		if(istype(pipe, pipe_type) && pipe.is_on_pipe_layer(pipe_layer))
 			return pipe
 	return null
 

@@ -19,7 +19,7 @@ GLOBAL_GLOBL_ALIST_INIT(pipe_colours, list(
 
 	unwrenchable = TRUE
 
-	var/paintable = TRUE
+	paintable = TRUE
 
 /obj/machinery/atmospherics/pipe/Destroy()
 	QDEL_NULL(parent)

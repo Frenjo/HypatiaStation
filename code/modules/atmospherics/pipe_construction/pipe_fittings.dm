@@ -16,7 +16,6 @@
 	var/rotation = PIPE_ROTATE_ANY
 	var/bent_type = null // The bent version of this fitting, if there is one.
 
-	var/keeps_colour = FALSE // Whether the machine gets the colour of the item.
 	var/keeps_name = TRUE // Whether the machine keeps its old name after being taken apart and fastened again.
 	var/hides_under_floors = TRUE // Whether the machine goes underneath floor tiles if it's built on plating.
 	var/fits_in_girders = FALSE
@@ -26,7 +25,8 @@
 
 /decl/pipe_fitting/dispense(atom/location, dir = dispenser_dir, colour = null, pipe_layer = PIPE_LAYER_DEFAULT)
 	var/obj/item/pipe/pipe = new /obj/item/pipe(location, type, dir, pipe_layer)
-	if(keeps_colour)
+	var/obj/machinery/atmospherics/machine_type = constructed_path
+	if(machine_type::paintable)
 		pipe.color = colour
 	return pipe
 
@@ -86,7 +86,7 @@
 /decl/pipe_fitting/proc/build(turf/location, dir, colour, custom_name, pipe_layer = PIPE_LAYER_DEFAULT)
 	var/obj/machinery/atmospherics/machine = new constructed_path(location)
 	machine.pipe_layer = pipe_layer
-	if(keeps_colour)
+	if(machine.paintable)
 		machine.color = colour
 	if(keeps_name && custom_name)
 		machine.name = custom_name
@@ -130,7 +130,6 @@
 	constructed_path = /obj/machinery/atmospherics/pipe/simple
 	rotation = PIPE_ROTATE_TWO_WAY
 	bent_type = /decl/pipe_fitting/simple/bent
-	keeps_colour = TRUE
 	keeps_name = FALSE
 	fits_in_girders = TRUE
 
@@ -153,7 +152,6 @@
 	icon_state = "manifold"
 	constructed_path = /obj/machinery/atmospherics/pipe/manifold
 	ends = PIPE_END_BACK | PIPE_END_CLOCKWISE | PIPE_END_ANTICLOCKWISE
-	keeps_colour = TRUE
 	keeps_name = FALSE
 	fits_in_girders = TRUE
 
@@ -191,7 +189,6 @@
 	constructed_path = /obj/machinery/atmospherics/pipe/manifold4w
 	ends = PIPE_END_FRONT | PIPE_END_BACK | PIPE_END_CLOCKWISE | PIPE_END_ANTICLOCKWISE
 	rotation = PIPE_ROTATE_ONE_WAY
-	keeps_colour = TRUE
 	keeps_name = FALSE
 
 	dispenser_order = 6
@@ -235,7 +232,6 @@
 	icon_state = "layer_adapter"
 	constructed_path = /obj/machinery/atmospherics/pipe/layer_adapter
 	rotation = PIPE_ROTATE_TWO_WAY
-	keeps_colour = TRUE
 
 	min_pipe_layer = PIPE_LAYER_DEFAULT
 	max_pipe_layer = PIPE_LAYER_DEFAULT

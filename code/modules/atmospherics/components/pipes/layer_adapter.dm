@@ -54,5 +54,5 @@
 	cut_overlays()
 	var/list/stubs = list()
 	for_no_type_check(var/obj/machinery/atmospherics/node, nodes)
-		stubs += image(icon, "layer_adapter_[node.pipe_layer]", dir = get_dir(src, node))
+		stubs += get_pipe_stub(icon, "layer_adapter_[node.pipe_layer]", get_dir(src, node))
 	add_overlay(stubs)
